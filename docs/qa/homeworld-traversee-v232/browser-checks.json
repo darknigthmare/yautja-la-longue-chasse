@@ -1,0 +1,328 @@
+{
+  "route": "http://127.0.0.1:4173/dev?lieu=dev-homeworld-open",
+  "shortInteraction": {
+    "durationMs": 30,
+    "result": {
+      "explorationDiscovered": "1",
+      "explorationVersion": "232",
+      "homeworldOpenWorldV225": "foot",
+      "houndOrder": "recall",
+      "openWorldDistance": "0",
+      "openWorldPaused": "true",
+      "openWorldSpeed": "0",
+      "openWorldTick": "501",
+      "openWorldVersion": "231",
+      "openWorldX": "32874.66985199131",
+      "openWorldY": "51406.26848492138"
+    },
+    "journalEntry": "HALTE · CONSIGNÉ\nHalte · Piliers des hautes branches\n\nLa halte est adossée à une racine maîtresse. Une ouverture dans la végétation laisse voir l’accès au palier.\n\nPlacer un repère · 0 u"
+  },
+  "mapBefore": {
+    "explorationDiscovered": "1",
+    "explorationVersion": "232",
+    "homeworldOpenWorldV225": "foot",
+    "houndOrder": "recall",
+    "openWorldDistance": "0",
+    "openWorldPaused": "true",
+    "openWorldSpeed": "0",
+    "openWorldTick": "501",
+    "openWorldVersion": "231",
+    "openWorldX": "32874.66985199131",
+    "openWorldY": "51406.26848492138"
+  },
+  "mapAfter": {
+    "explorationDiscovered": "1",
+    "explorationVersion": "232",
+    "homeworldOpenWorldV225": "foot",
+    "houndOrder": "recall",
+    "openWorldDistance": "0",
+    "openWorldPaused": "true",
+    "openWorldSpeed": "0",
+    "openWorldTick": "501",
+    "openWorldVersion": "231",
+    "openWorldX": "32874.66985199131",
+    "openWorldY": "51406.26848492138"
+  },
+  "houndKeyboard": "track",
+  "houndButton": "track",
+  "pauseBefore": {
+    "explorationDiscovered": "1",
+    "explorationVersion": "232",
+    "homeworldOpenWorldV225": "foot",
+    "houndOrder": "track",
+    "openWorldDistance": "0",
+    "openWorldPaused": "true",
+    "openWorldSpeed": "0",
+    "openWorldTick": "791",
+    "openWorldVersion": "231",
+    "openWorldX": "32874.66985199131",
+    "openWorldY": "51406.26848492138"
+  },
+  "pauseAfter": {
+    "explorationDiscovered": "1",
+    "explorationVersion": "232",
+    "homeworldOpenWorldV225": "foot",
+    "houndOrder": "track",
+    "openWorldDistance": "0",
+    "openWorldPaused": "true",
+    "openWorldSpeed": "0",
+    "openWorldTick": "791",
+    "openWorldVersion": "231",
+    "openWorldX": "32874.66985199131",
+    "openWorldY": "51406.26848492138"
+  },
+  "pauseFocus": {
+    "tag": "BUTTON",
+    "text": "Rentrer à la capitale"
+  },
+  "houndRecall": "recall",
+  "movement": {
+    "explorationDiscovered": "1",
+    "explorationVersion": "232",
+    "homeworldOpenWorldV225": "foot",
+    "houndOrder": "recall",
+    "openWorldDistance": "0",
+    "openWorldPaused": "false",
+    "openWorldSpeed": "0",
+    "openWorldTick": "1014",
+    "openWorldVersion": "231",
+    "openWorldX": "32874.66985199131",
+    "openWorldY": "51406.26848492138"
+  },
+  "movementButtons": {
+    "explorationDiscovered": "1",
+    "explorationVersion": "232",
+    "homeworldOpenWorldV225": "foot",
+    "houndOrder": "recall",
+    "openWorldDistance": "273.19833333337243",
+    "openWorldPaused": "false",
+    "openWorldSpeed": "106.21",
+    "openWorldTick": "2077",
+    "openWorldVersion": "231",
+    "openWorldX": "32889.23969555652",
+    "openWorldY": "51676.7590657732"
+  },
+  "expanded": {
+    "data": {
+      "explorationDiscovered": "0",
+      "explorationVersion": "232",
+      "homeworldOpenWorldV225": "foot",
+      "houndOrder": "recall",
+      "openWorldDistance": "0",
+      "openWorldPaused": "false",
+      "openWorldSpeed": "0",
+      "openWorldTick": "15",
+      "openWorldVersion": "231",
+      "openWorldX": "32874.66985199131",
+      "openWorldY": "51406.26848492138",
+      "traversalExpanded": "true"
+    },
+    "rect": {
+      "height": 936,
+      "width": 1363,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "expandedTabLast": "Interagir",
+  "expandedShortTap": {
+    "explorationDiscovered": "1",
+    "explorationVersion": "232",
+    "homeworldOpenWorldV225": "foot",
+    "houndOrder": "recall",
+    "openWorldDistance": "0",
+    "openWorldPaused": "true",
+    "openWorldSpeed": "0",
+    "openWorldTick": "1390",
+    "openWorldVersion": "231",
+    "openWorldX": "32874.66985199131",
+    "openWorldY": "51406.26848492138",
+    "traversalExpanded": "true"
+  },
+  "regions": [
+    {
+      "region": "pillar-jungle",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "6",
+        "visibleWorldObjects": "54",
+        "weatherKind": "canopy-rain",
+        "weatherParticles": "38"
+      }
+    },
+    {
+      "region": "leviathan-coast",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "6",
+        "visibleWorldObjects": "35",
+        "weatherKind": "spray",
+        "weatherParticles": "30"
+      }
+    },
+    {
+      "region": "forbidden-reserve",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "5",
+        "visibleWorldObjects": "38",
+        "weatherKind": "pollen",
+        "weatherParticles": "22"
+      }
+    },
+    {
+      "region": "ash-marches",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "7",
+        "visibleWorldObjects": "4",
+        "weatherKind": "ash",
+        "weatherParticles": "40"
+      }
+    },
+    {
+      "region": "cold-crown",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "5",
+        "visibleWorldObjects": "4",
+        "weatherKind": "snow",
+        "weatherParticles": "48"
+      }
+    },
+    {
+      "region": "storm-chain",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "5",
+        "visibleWorldObjects": "30",
+        "weatherKind": "rain",
+        "weatherParticles": "64"
+      }
+    },
+    {
+      "region": "luminous-marshes",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "8",
+        "visibleWorldObjects": "35",
+        "weatherKind": "spores",
+        "weatherParticles": "30"
+      }
+    },
+    {
+      "region": "glass-desert",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "5",
+        "visibleWorldObjects": "25",
+        "weatherKind": "sand",
+        "weatherParticles": "44"
+      }
+    },
+    {
+      "region": "thermal-caves",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "5",
+        "visibleWorldObjects": "54",
+        "weatherKind": "steam",
+        "weatherParticles": "8"
+      }
+    },
+    {
+      "region": "first-city-ruins",
+      "canvas": {
+        "loadedExplorationSprites": "1",
+        "loadingExplorationSprites": "0",
+        "missingExplorationSprites": "0",
+        "terrainElevation": "0",
+        "terrainVersion": "231",
+        "visibleExplorationSites": "1",
+        "visibleTerrainFeatures": "6",
+        "visibleWorldObjects": "39",
+        "weatherKind": "dust",
+        "weatherParticles": "20"
+      }
+    }
+  ],
+  "reduced": {
+    "explorationDiscovered": "1",
+    "explorationVersion": "232",
+    "homeworldOpenWorldV225": "foot",
+    "houndOrder": "recall",
+    "openWorldDistance": "0",
+    "openWorldPaused": "false",
+    "openWorldSpeed": "0",
+    "openWorldTick": "1427",
+    "openWorldVersion": "231",
+    "openWorldX": "32874.66985199131",
+    "openWorldY": "51406.26848492138",
+    "traversalExpanded": "false"
+  },
+  "buttonInteraction": {
+    "explorationDiscovered": "1",
+    "explorationVersion": "232",
+    "homeworldOpenWorldV225": "foot",
+    "houndOrder": "recall",
+    "openWorldDistance": "0",
+    "openWorldPaused": "false",
+    "openWorldSpeed": "0",
+    "openWorldTick": "810",
+    "openWorldVersion": "231",
+    "openWorldX": "45229.88762649472",
+    "openWorldY": "43786.24578441279",
+    "traversalExpanded": "true"
+  },
+  "exitReceipt": "Retour à la capitale\nDistance jouée\n0\nÉnergie restante\n100\nÉtat\n100\nRégions visitées\nfirst-city-ruins\nSegments d’ordres natifs\n3\nLieux découverts\n1\n\nCe relevé vient du moteur natif. Il reste local à l’essai et n’attribue ni territoire, ni prise, ni marques à une campagne.",
+  "consoleSummary": {
+    "queriedEntries": 30,
+    "applicationErrorsInReturnedEntries": 0,
+    "extensionMetadataErrors": 30
+  }
+}

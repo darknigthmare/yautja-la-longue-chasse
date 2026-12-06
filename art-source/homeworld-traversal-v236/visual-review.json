@@ -1,0 +1,266 @@
+{
+  "schema": "yautja.traversal-functional-sites-model-review.v236",
+  "date": "2026-12-04",
+  "reviewer": "assistant visual inspection",
+  "status": "generated-awaiting-human-review",
+  "humanReviewCompleted": false,
+  "canon1to1Validated": false,
+  "scope": "All 30 individual generated outputs or final runtime WebP sprites were visually inspected; no contact sheet was substituted for individual assets.",
+  "checks": [
+    "One coherent isolated prop per file",
+    "No people or readable lettering observed",
+    "Functional distinction between observation post, sealed cache and memorial",
+    "Top surfaces visible in an elevated three-quarter view",
+    "Biome materials consistent with the V232 world palette",
+    "No opaque scenery rectangle at the image boundary"
+  ],
+  "limits": [
+    "This is assistant inspection, not human artistic approval.",
+    "Camera consistency and world scale are qualitative; pivots and draw widths are authored integration values.",
+    "Gameplay screenshots and placement checks are tracked separately in V236 runtime QA.",
+    "All images are static single poses.",
+    "Source dimensions are approximately 1.57MP, not 4K."
+  ],
+  "assets": [
+    {
+      "id": "cold-crown-vista",
+      "region": "cold-crown",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Frosted blue-grey basalt, bronze fittings and snow ledges. The post has an exposed sighting lectern; the chest is closed; the memorial reads as an upright monument."
+    },
+    {
+      "id": "cold-crown-cache",
+      "region": "cold-crown",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Frosted blue-grey basalt, bronze fittings and snow ledges. The post has an exposed sighting lectern; the chest is closed; the memorial reads as an upright monument."
+    },
+    {
+      "id": "cold-crown-archive",
+      "region": "cold-crown",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Frosted blue-grey basalt, bronze fittings and snow ledges. The post has an exposed sighting lectern; the chest is closed; the memorial reads as an upright monument."
+    },
+    {
+      "id": "storm-chain-vista",
+      "region": "storm-chain",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Dark storm-weathered stone with copper or bronze conductor accents. Slender observation instruments, sealed supply vessel and upright remembrance panels remain visually distinct."
+    },
+    {
+      "id": "storm-chain-cache",
+      "region": "storm-chain",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Dark storm-weathered stone with copper or bronze conductor accents. Slender observation instruments, sealed supply vessel and upright remembrance panels remain visually distinct."
+    },
+    {
+      "id": "storm-chain-archive",
+      "region": "storm-chain",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Dark storm-weathered stone with copper or bronze conductor accents. Slender observation instruments, sealed supply vessel and upright remembrance panels remain visually distinct."
+    },
+    {
+      "id": "leviathan-coast-vista",
+      "region": "leviathan-coast",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Salt-worn stone, rib-like pale trim and maritime weathering distinguish the coastal set without a scenery background."
+    },
+    {
+      "id": "leviathan-coast-cache",
+      "region": "leviathan-coast",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Salt-worn stone, rib-like pale trim and maritime weathering distinguish the coastal set without a scenery background."
+    },
+    {
+      "id": "leviathan-coast-archive",
+      "region": "leviathan-coast",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Salt-worn stone, rib-like pale trim and maritime weathering distinguish the coastal set without a scenery background."
+    },
+    {
+      "id": "forbidden-reserve-vista",
+      "region": "forbidden-reserve",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Green vegetation, roots, mossy basalt and weathered bronze make the protected reserve set legible. Archive panels are abstract marks rather than readable labels."
+    },
+    {
+      "id": "forbidden-reserve-cache",
+      "region": "forbidden-reserve",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Green vegetation, roots, mossy basalt and weathered bronze make the protected reserve set legible. Archive panels are abstract marks rather than readable labels."
+    },
+    {
+      "id": "forbidden-reserve-archive",
+      "region": "forbidden-reserve",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Green vegetation, roots, mossy basalt and weathered bronze make the protected reserve set legible. Archive panels are abstract marks rather than readable labels."
+    },
+    {
+      "id": "luminous-marshes-vista",
+      "region": "luminous-marshes",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Small restrained cyan details, fungi and organic feet distinguish the wetland props. The vista includes an integrated map-like luminous display; its shape remains one connected prop."
+    },
+    {
+      "id": "luminous-marshes-cache",
+      "region": "luminous-marshes",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Small restrained cyan details, fungi and organic feet distinguish the wetland props. The vista includes an integrated map-like luminous display; its shape remains one connected prop."
+    },
+    {
+      "id": "luminous-marshes-archive",
+      "region": "luminous-marshes",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Small restrained cyan details, fungi and organic feet distinguish the wetland props. The vista includes an integrated map-like luminous display; its shape remains one connected prop."
+    },
+    {
+      "id": "pillar-jungle-vista",
+      "region": "pillar-jungle",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Root structures, leaves, heavy basalt and bronze create three grounded silhouettes. The cache remains recognizable as a closed coffer inside its root cradle."
+    },
+    {
+      "id": "pillar-jungle-cache",
+      "region": "pillar-jungle",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Root structures, leaves, heavy basalt and bronze create three grounded silhouettes. The cache remains recognizable as a closed coffer inside its root cradle."
+    },
+    {
+      "id": "pillar-jungle-archive",
+      "region": "pillar-jungle",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Root structures, leaves, heavy basalt and bronze create three grounded silhouettes. The cache remains recognizable as a closed coffer inside its root cradle."
+    },
+    {
+      "id": "glass-desert-vista",
+      "region": "glass-desert",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Angular dry mineral surfaces and glasslike crystal details keep the desert set coherent. The observation instrument and vertical archive have distinct profiles."
+    },
+    {
+      "id": "glass-desert-cache",
+      "region": "glass-desert",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Angular dry mineral surfaces and glasslike crystal details keep the desert set coherent. The observation instrument and vertical archive have distinct profiles."
+    },
+    {
+      "id": "glass-desert-archive",
+      "region": "glass-desert",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Angular dry mineral surfaces and glasslike crystal details keep the desert set coherent. The observation instrument and vertical archive have distinct profiles."
+    },
+    {
+      "id": "thermal-caves-vista",
+      "region": "thermal-caves",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Basalt and mineral details, ceramic-like feet and narrow warm recesses distinguish the cave set. The chest stays closed; the memorial uses three upright panels."
+    },
+    {
+      "id": "thermal-caves-cache",
+      "region": "thermal-caves",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Basalt and mineral details, ceramic-like feet and narrow warm recesses distinguish the cave set. The chest stays closed; the memorial uses three upright panels."
+    },
+    {
+      "id": "thermal-caves-archive",
+      "region": "thermal-caves",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Basalt and mineral details, ceramic-like feet and narrow warm recesses distinguish the cave set. The chest stays closed; the memorial uses three upright panels."
+    },
+    {
+      "id": "ash-marches-vista",
+      "region": "ash-marches",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Charcoal basalt, worn bronze and sparse ember accents form the ash set. The archive is an upright stele with an ember niche and a compact stone foot."
+    },
+    {
+      "id": "ash-marches-cache",
+      "region": "ash-marches",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Charcoal basalt, worn bronze and sparse ember accents form the ash set. The archive is an upright stele with an ember niche and a compact stone foot."
+    },
+    {
+      "id": "ash-marches-archive",
+      "region": "ash-marches",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Charcoal basalt, worn bronze and sparse ember accents form the ash set. The archive is an upright stele with an ember niche and a compact stone foot."
+    },
+    {
+      "id": "first-city-ruins-vista",
+      "region": "first-city-ruins",
+      "kind": "vista",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Ancient basalt masonry, ochre bronze, dust and small red ferns bind the set. The vista carries a top-visible relief map; the chest is closed; the archive has a broken crown and two empty niches."
+    },
+    {
+      "id": "first-city-ruins-cache",
+      "region": "first-city-ruins",
+      "kind": "cache",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Ancient basalt masonry, ochre bronze, dust and small red ferns bind the set. The vista carries a top-visible relief map; the chest is closed; the archive has a broken crown and two empty niches."
+    },
+    {
+      "id": "first-city-ruins-archive",
+      "region": "first-city-ruins",
+      "kind": "archive",
+      "modelVisuallyReviewed": true,
+      "artisticStatus": "generated-awaiting-human-review",
+      "regionObservation": "Ancient basalt masonry, ochre bronze, dust and small red ferns bind the set. The vista carries a top-visible relief map; the chest is closed; the archive has a broken crown and two empty niches."
+    }
+  ]
+}

@@ -1,0 +1,1930 @@
+TAP version 13
+# Subtest: V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+ok 1 - V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+  ---
+  duration_ms: 1188.880211
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+ok 2 - V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+  ---
+  duration_ms: 0.996616
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+ok 3 - V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+  ---
+  duration_ms: 0.637087
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+ok 4 - V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+  ---
+  duration_ms: 0.645519
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+ok 5 - V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+  ---
+  duration_ms: 0.45524
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+ok 6 - V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+  ---
+  duration_ms: 0.395882
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+ok 7 - V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+  ---
+  duration_ms: 2.000613
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+ok 8 - V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+  ---
+  duration_ms: 134.996536
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+ok 9 - V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+  ---
+  duration_ms: 0.415441
+  type: 'test'
+  ...
+# Subtest: V242 elite panel exposes six sectors, three major quarry, eight patrols and the actual parked transport
+ok 10 - V242 elite panel exposes six sectors, three major quarry, eight patrols and the actual parked transport
+  ---
+  duration_ms: 12.128924
+  type: 'test'
+  ...
+# Subtest: V242 elite journal tracks the two shelters independently and the destination callback uses the real boarding approach
+ok 11 - V242 elite journal tracks the two shelters independently and the destination callback uses the real boarding approach
+  ---
+  duration_ms: 4.28257
+  type: 'test'
+  ...
+# Subtest: V242 elite map hit testing uses the same letterboxed projection and ignores foreign or invalid maps
+ok 12 - V242 elite map hit testing uses the same letterboxed projection and ignores foreign or invalid maps
+  ---
+  duration_ms: 0.721351
+  type: 'test'
+  ...
+# Subtest: V242 elite entrances enforce rank, regional expedition and a returned cave contract independently
+ok 13 - V242 elite entrances enforce rank, regional expedition and a returned cave contract independently
+  ---
+  duration_ms: 2131.519624
+  type: 'test'
+  ...
+# Subtest: V242 every regional threshold accepts all three travel modes and restores the exact exterior point, direction and mode
+ok 14 - V242 every regional threshold accepts all three travel modes and restores the exact exterior point, direction and mode
+  ---
+  duration_ms: 1127.987882
+  type: 'test'
+  ...
+# Subtest: V242 entrance and interior held actions preserve F priority, require a stop and never bounce through a portal
+ok 15 - V242 entrance and interior held actions preserve F priority, require a stop and never bounce through a portal
+  ---
+  duration_ms: 86.375445
+  type: 'test'
+  ...
+# Subtest: V242 a parked exterior transport never teleports into the elite zone or loses its own reserves during a foot visit
+ok 16 - V242 a parked exterior transport never teleports into the elite zone or loses its own reserves during a foot visit
+  ---
+  duration_ms: 49.6878
+  type: 'test'
+  ...
+# Subtest: V242 local dismount/remount keeps resources on the transport and requires taking it back through the exit
+ok 17 - V242 local dismount/remount keeps resources on the transport and requires taking it back through the exit
+  ---
+  duration_ms: 81.692416
+  type: 'test'
+  ...
+# Subtest: V242 local movement denies the wrong shortcut and applies real periodic terrain damage
+ok 18 - V242 local movement denies the wrong shortcut and applies real periodic terrain damage
+  ---
+  duration_ms: 76.912953
+  type: 'test'
+  ...
+# Subtest: V242 the return camp and forward shelter each grant one rest, never a repeated healing loop
+ok 19 - V242 the return camp and forward shelter each grant one rest, never a repeated healing loop
+  ---
+  duration_ms: 38.675869
+  type: 'test'
+  ...
+# Subtest: V242 hierarchical guidance respects the active travel mode and safe wide return circuit
+ok 20 - V242 hierarchical guidance respects the active travel mode and safe wide return circuit
+  ---
+  duration_ms: 1721.377992
+  type: 'test'
+  ...
+# Subtest: V242 exact bounded Voronoi regions partition the original world outside the capital; each playable extension is larger
+ok 21 - V242 exact bounded Voronoi regions partition the original world outside the capital; each playable extension is larger
+  ---
+  duration_ms: 3.912786
+  type: 'test'
+  ...
+# Subtest: V242 ten physical entry points preserve the old terrain and leave their entire approach traversable
+ok 22 - V242 ten physical entry points preserve the old terrain and leave their entire approach traversable
+  ---
+  duration_ms: 1034.106341
+  type: 'test'
+  ...
+# Subtest: V242 actual swept terrain supports every authored road and distinguishes walking, mount and vehicle shortcuts
+ok 23 - V242 actual swept terrain supports every authored road and distinguishes walking, mount and vehicle shortcuts
+  ---
+  duration_ms: 2.607316
+  type: 'test'
+  ...
+# Subtest: V242 all records, return gates, camps and major arenas have bidirectional foot routes using the real collision contract
+ok 24 - V242 all records, return gates, camps and major arenas have bidirectional foot routes using the real collision contract
+  ---
+  duration_ms: 15469.68136
+  type: 'test'
+  ...
+# Subtest: V242 world boss footprints fit their real arenas, and no encounter starts on the return point
+ok 25 - V242 world boss footprints fit their real arenas, and no encounter starts on the return point
+  ---
+  duration_ms: 0.53717
+  type: 'test'
+  ...
+# Subtest: V242 terrain cells remain deterministic after bounded cache eviction; hazards block or hurt according to their real state
+ok 26 - V242 terrain cells remain deterministic after bounded cache eviction; hazards block or hurt according to their real state
+  ---
+  duration_ms: 5.773263
+  type: 'test'
+  ...
+# Subtest: V240 makes a real lookout survey legible and reconstructs its six districts from campaign reports in all ten regions
+ok 27 - V240 makes a real lookout survey legible and reconstructs its six districts from campaign reports in all ten regions
+  ---
+  duration_ms: 473.692984
+  type: 'test'
+  ...
+# Subtest: V240 keeps campaign and outing provenance distinct, deduplicates surveys and rejects foreign identifiers
+ok 28 - V240 keeps campaign and outing provenance distinct, deduplicates surveys and rejects foreign identifiers
+  ---
+  duration_ms: 13.714417
+  type: 'test'
+  ...
+# Subtest: V240 distinguishes a used halt this outing from the same halt already reported on a later outing
+ok 29 - V240 distinguishes a used halt this outing from the same halt already reported on a later outing
+  ---
+  duration_ms: 36.284922
+  type: 'test'
+  ...
+# Subtest: V240 presents known sites as consultations while preserving real refusal rules and an unused halt
+ok 30 - V240 presents known sites as consultations while preserving real refusal rules and an unused halt
+  ---
+  duration_ms: 68.406169
+  type: 'test'
+  ...
+# Subtest: V240 returns deterministic catalogue-bounded frozen views and stays disabled for historical non-exploration worlds
+ok 31 - V240 returns deterministic catalogue-bounded frozen views and stays disabled for historical non-exploration worlds
+  ---
+  duration_ms: 19.667665
+  type: 'test'
+  ...
+# Subtest: V240 feedback follows accepted production visits and rests, with a separate reread and no held-key repetition
+ok 32 - V240 feedback follows accepted production visits and rests, with a separate reread and no held-key repetition
+  ---
+  duration_ms: 84.525814
+  type: 'test'
+  ...
+# Subtest: V240 feedback excludes denied E, simultaneous F priority, unrelated POIs and restoration snapshots
+ok 33 - V240 feedback excludes denied E, simultaneous F priority, unrelated POIs and restoration snapshots
+  ---
+  duration_ms: 96.872027
+  type: 'test'
+  ...
+# Subtest: V240 campaign knowledge never enters replay state, rest charges, site rewards or settlement idempotence
+ok 34 - V240 campaign knowledge never enters replay state, rest charges, site rewards or settlement idempotence
+  ---
+  duration_ms: 97.829196
+  type: 'test'
+  ...
+# Subtest: V240: absent exploration presentation retains exact V239 native vehicle and mount drawings with both route legs
+ok 35 - V240: absent exploration presentation retains exact V239 native vehicle and mount drawings with both route legs
+  ---
+  duration_ms: 3335.727655
+  type: 'test'
+  ...
+# Subtest: V240: an accepted lookout adds real sector bounds and approaches outside the base cache, below both V239 legs
+ok 36 - V240: an accepted lookout adds real sector bounds and approaches outside the base cache, below both V239 legs
+  ---
+  duration_ms: 807.496186
+  type: 'test'
+  ...
+# Subtest: V240: a complete campaign remains bounded to six focused atlas labels and leaves the minimap without sector text
+ok 37 - V240: a complete campaign remains bounded to six focused atlas labels and leaves the minimap without sector text
+  ---
+  duration_ms: 1212.805076
+  type: 'test'
+  ...
+# Subtest: V240: four functions have distinct silhouettes and consistent statuses and prompts without changing interaction availability
+ok 38 - V240: four functions have distinct silhouettes and consistent statuses and prompts without changing interaction availability
+  ---
+  duration_ms: 673.578937
+  type: 'test'
+  ...
+# Subtest: V240: accepted feedback for every function is terrain-anchored, simulation-timed and static with reduced motion
+ok 39 - V240: accepted feedback for every function is terrain-anchored, simulation-timed and static with reduced motion
+  ---
+  duration_ms: 887.188429
+  type: 'test'
+  ...
+# Subtest: V240: absent, future and distant feedback never creates a local confirmation or new physical route
+ok 40 - V240: absent, future and distant feedback never creates a local confirmation or new physical route
+  ---
+  duration_ms: 1010.963477
+  type: 'test'
+  ...
+# Subtest: V232 : 60 sites distincts, six par région, avec une approche praticable dans les deux sens
+ok 41 - V232 : 60 sites distincts, six par région, avec une approche praticable dans les deux sens
+  ---
+  duration_ms: 118.84217
+  type: 'test'
+  ...
+# Subtest: V232 : chaque site est utilisable avec E, sans répétition des récompenses sur touche maintenue
+ok 42 - V232 : chaque site est utilisable avec E, sans répétition des récompenses sur touche maintenue
+  ---
+  duration_ms: 667.635834
+  type: 'test'
+  ...
+# Subtest: V232 : les interactions exigent portée, arrêt et activation explicite de la nouvelle exploration
+ok 43 - V232 : les interactions exigent portée, arrêt et activation explicite de la nouvelle exploration
+  ---
+  duration_ms: 42.8702
+  type: 'test'
+  ...
+# Subtest: V232 : la halte soigne une seule fois, refuse une menace proche et ne répare/recharge aucun véhicule
+ok 44 - V232 : la halte soigne une seule fois, refuse une menace proche et ne répare/recharge aucun véhicule
+  ---
+  duration_ms: 72.071681
+  type: 'test'
+  ...
+# Subtest: V232 : le prompt cède E à une frappe prête, et laisse les sites disponibles hors de cette priorité
+ok 45 - V232 : le prompt cède E à une frappe prête, et laisse les sites disponibles hors de cette priorité
+  ---
+  duration_ms: 61.112949
+  type: 'test'
+  ...
+# Subtest: V232 : cache, mémoire et découvertes restent uniques après règlement et rechargement du registre
+ok 46 - V232 : cache, mémoire et découvertes restent uniques après règlement et rechargement du registre
+  ---
+  duration_ms: 49.838583
+  type: 'test'
+  ...
+# Subtest: V232 : ordres du chien compressés puis rejoués identiques, droits de lien toujours respectés
+ok 47 - V232 : ordres du chien compressés puis rejoués identiques, droits de lien toujours respectés
+  ---
+  duration_ms: 45.282319
+  type: 'test'
+  ...
+# Subtest: V232 : les drapeaux historiques 0–7 et les versions de terrain rejouent sans activer les nouveaux sites
+ok 48 - V232 : les drapeaux historiques 0–7 et les versions de terrain rejouent sans activer les nouveaux sites
+  ---
+  duration_ms: 160.16899
+  type: 'test'
+  ...
+# Subtest: V242 old V241 cave visits stay peaceful and additional combat inputs cannot alter their historical state
+ok 49 - V242 old V241 cave visits stay peaceful and additional combat inputs cannot alter their historical state
+  ---
+  duration_ms: 1664.884357
+  type: 'test'
+  ...
+# Subtest: V242 setup and command versions reject incomplete upgrades, unknown bits and forged progression against campaign authority
+ok 50 - V242 setup and command versions reject incomplete upgrades, unknown bits and forged progression against campaign authority
+  ---
+  duration_ms: 2.999072
+  type: 'test'
+  ...
+# Subtest: V242 real cave combat, record and return reconstruct exactly from the persisted command stream
+ok 51 - V242 real cave combat, record and return reconstruct exactly from the persisted command stream
+  ---
+  duration_ms: 22059.464818
+  type: 'test'
+  ...
+# Subtest: V242 a pause return inside the cave forfeits unsecured loot while the physical clan return commits it once
+ok 52 - V242 a pause return inside the cave forfeits unsecured loot while the physical clan return commits it once
+  ---
+  duration_ms: 12314.976354
+  type: 'test'
+  ...
+# Subtest: V242 secure-return rules reject death, a disabled transport, caves and elite wilderness; accept the actual clan rooms
+ok 53 - V242 secure-return rules reject death, a disabled transport, caves and elite wilderness; accept the actual clan rooms
+  ---
+  duration_ms: 15.783352
+  type: 'test'
+  ...
+# Subtest: V242 campaign normalization preserves valid receipts and discards a foreign or malformed hunt ledger
+ok 54 - V242 campaign normalization preserves valid receipts and discards a foreign or malformed hunt ledger
+  ---
+  duration_ms: 2.792409
+  type: 'test'
+  ...
+# Subtest: V242 all ten regions have a real unlock path through their delivered survey and deep-hunt contracts
+ok 55 - V242 all ten regions have a real unlock path through their delivered survey and deep-hunt contracts
+  ---
+  duration_ms: 3.34356
+  type: 'test'
+  ...
+# Subtest: V242 art bindings reference existing complete six-pose sheets and distinguish roles without inventing asset counts
+ok 56 - V242 art bindings reference existing complete six-pose sheets and distinguish roles without inventing asset counts
+  ---
+  duration_ms: 1350.440786
+  type: 'test'
+  ...
+# Subtest: V242 art loader owns at most one regional pack, is idempotent and never loads through an image lookup
+ok 57 - V242 art loader owns at most one regional pack, is idempotent and never loads through an image lookup
+  ---
+  duration_ms: 598.706123
+  type: 'test'
+  ...
+# Subtest: V242 art loader ignores stale scene callbacks, rejects invalid sheets and retries a failed pack
+ok 58 - V242 art loader ignores stale scene callbacks, rejects invalid sheets and retries a failed pack
+  ---
+  duration_ms: 415.869728
+  type: 'test'
+  ...
+# Subtest: V242 telegraphs project the simulation cone, charge capsule, disc and ring with its safe centre
+ok 59 - V242 telegraphs project the simulation cone, charge capsule, disc and ring with its safe centre
+  ---
+  duration_ms: 440.336364
+  type: 'test'
+  ...
+# Subtest: V242 renderer selects native poses, preserves the simulation and joins the scene depth queue
+ok 60 - V242 renderer selects native poses, preserves the simulation and joins the scene depth queue
+  ---
+  duration_ms: 494.154477
+  type: 'test'
+  ...
+# Subtest: V242 map and world culling keep local positions and omit other scenes
+ok 61 - V242 map and world culling keep local positions and omit other scenes
+  ---
+  duration_ms: 377.977801
+  type: 'test'
+  ...
+# Subtest: V242 HUD and journal expose actual boss phases, combat costs and pending versus claimed rewards
+ok 62 - V242 HUD and journal expose actual boss phases, combat costs and pending versus claimed rewards
+  ---
+  duration_ms: 426.013417
+  type: 'test'
+  ...
+# Subtest: V242 integration draws native cave opponents in the real renderer and keeps legacy cave frames free of hunts
+ok 63 - V242 integration draws native cave opponents in the real renderer and keeps legacy cave frames free of hunts
+  ---
+  duration_ms: 1871.384209
+  type: 'test'
+  ...
+# Subtest: V242 integration selects elite thresholds, renders an outdoor extension and preserves a truly local parked transport pose
+ok 64 - V242 integration selects elite thresholds, renders an outdoor extension and preserves a truly local parked transport pose
+  ---
+  duration_ms: 1847.800856
+  type: 'test'
+  ...
+# Subtest: V242 progression is explicit, strictly validated and gates every elite region by rank, report and delivered deep contract
+ok 65 - V242 progression is explicit, strictly validated and gates every elite region by rank, report and delivered deep contract
+  ---
+  duration_ms: 1.331398
+  type: 'test'
+  ...
+# Subtest: V242 all twenty cave floors have collision-safe fauna, ten deep bosses and a protected initial grace period
+ok 66 - V242 all twenty cave floors have collision-safe fauna, ten deep bosses and a protected initial grace period
+  ---
+  duration_ms: 1940.004525
+  type: 'test'
+  ...
+# Subtest: V242 ten elite maps safely place twenty-four patrol enemies and three boss grades each
+ok 67 - V242 ten elite maps safely place twenty-four patrol enemies and three boss grades each
+  ---
+  duration_ms: 5.22696
+  type: 'test'
+  ...
+# Subtest: V242 forward melee kills through timed commands, freezes inactive zones and leaves input snapshots immutable
+ok 68 - V242 forward melee kills through timed commands, freezes inactive zones and leaves input snapshots immutable
+  ---
+  duration_ms: 2.981547
+  type: 'test'
+  ...
+# Subtest: V242 plasma uses its cooldown and finite energy, and neither weapon damages through a solid wall
+ok 69 - V242 plasma uses its cooldown and finite energy, and neither weapon damages through a solid wall
+  ---
+  duration_ms: 0.526325
+  type: 'test'
+  ...
+# Subtest: V242 anticipation freezes aim and allows walking clear before the attack
+ok 70 - V242 anticipation freezes aim and allows walking clear before the attack
+  ---
+  duration_ms: 0.65904
+  type: 'test'
+  ...
+# Subtest: V242 a strike damages at most once and respects physical cover using the same displayed hit shape
+ok 71 - V242 a strike damages at most once and respects physical cover using the same displayed hit shape
+  ---
+  duration_ms: 0.369374
+  type: 'test'
+  ...
+# Subtest: V242 evasion is edge triggered, costs stamina and sweeps against walls
+ok 72 - V242 evasion is edge triggered, costs stamina and sweeps against walls
+  ---
+  duration_ms: 0.627603
+  type: 'test'
+  ...
+# Subtest: V242 live and dormant bosses block bodies and swept evasion without trapping an overlapping hunter
+ok 73 - V242 live and dormant bosses block bodies and swept evasion without trapping an overlapping hunter
+  ---
+  duration_ms: 0.241886
+  type: 'test'
+  ...
+# Subtest: V242 bosses expose recovery weaknesses and cross two real health phases
+ok 74 - V242 bosses expose recovery weaknesses and cross two real health phases
+  ---
+  duration_ms: 0.430273
+  type: 'test'
+  ...
+# Subtest: V242 a charge hurts only when its moving body arrives, not along its future telegraph
+ok 75 - V242 a charge hurts only when its moving body arrives, not along its future telegraph
+  ---
+  duration_ms: 0.26513
+  type: 'test'
+  ...
+# Subtest: V242 a leashed enemy returns and heals only after reaching its home
+ok 76 - V242 a leashed enemy returns and heals only after reaching its home
+  ---
+  duration_ms: 0.804904
+  type: 'test'
+  ...
+# Subtest: V242 world boss stays sealed until both named dominants are defeated and uses distinct slam/ring patterns
+ok 77 - V242 world boss stays sealed until both named dominants are defeated and uses distinct slam/ring patterns
+  ---
+  duration_ms: 0.93169
+  type: 'test'
+  ...
+# Subtest: V242 quests require their own floor evidence and are ready before they are returned
+ok 78 - V242 quests require their own floor evidence and are ready before they are returned
+  ---
+  duration_ms: 2.013122
+  type: 'test'
+  ...
+# Subtest: V242 settlement denies carried rewards on rescue/death and deduplicates delivered contracts and named trophies across runs
+ok 79 - V242 settlement denies carried rewards on rescue/death and deduplicates delivered contracts and named trophies across runs
+  ---
+  duration_ms: 1.379219
+  type: 'test'
+  ...
+# Subtest: V242 serialized command replay reconstructs exact HP, phases, cooldowns and quarry evidence
+ok 80 - V242 serialized command replay reconstructs exact HP, phases, cooldowns and quarry evidence
+  ---
+  duration_ms: 1.518313
+  type: 'test'
+  ...
+# Subtest: V242 combat effects belong to a scene and are cleared across a level change or a suspended visit
+ok 81 - V242 combat effects belong to a scene and are cleared across a level change or a suspended visit
+  ---
+  duration_ms: 1.909089
+  type: 'test'
+  ...
+# Subtest: V242 failed path requests are throttled instead of recomputed at every step
+ok 82 - V242 failed path requests are throttled instead of recomputed at every step
+  ---
+  duration_ms: 0.799617
+  type: 'test'
+  ...
+# Subtest: V241 assets: a level owns one twelve-piece pack plus its continuous ground material and repeated requests keep a stable snapshot
+ok 83 - V241 assets: a level owns one twelve-piece pack plus its continuous ground material and repeated requests keep a stable snapshot
+  ---
+  duration_ms: 1023.203976
+  type: 'test'
+  ...
+# Subtest: V241 assets: failure is explicit, retry creates a complete replacement and stale callbacks cannot complete it
+ok 84 - V241 assets: failure is explicit, retry creates a complete replacement and stale callbacks cannot complete it
+  ---
+  duration_ms: 487.328591
+  type: 'test'
+  ...
+# Subtest: V241 assets: changing floors releases pending decode results and rejects a different pack inside the active level
+ok 85 - V241 assets: changing floors releases pending decode results and rejects a different pack inside the active level
+  ---
+  duration_ms: 432.791593
+  type: 'test'
+  ...
+# Subtest: V241 assets: exterior sprites load only on lookup and entering an instance evicts their decoded ownership
+ok 86 - V241 assets: exterior sprites load only on lookup and entering an instance evicts their decoded ownership
+  ---
+  duration_ms: 409.26483
+  type: 'test'
+  ...
+# Subtest: V242 exterior instance guidance keeps every regional cave-to-hall journey on its two real approaches
+ok 87 - V242 exterior instance guidance keeps every regional cave-to-hall journey on its two real approaches
+  ---
+  duration_ms: 2643.429529
+  type: 'test'
+  ...
+# Subtest: V242 the recorded First City cave return uses its reserved approach instead of cutting through the assembled entrance
+ok 88 - V242 the recorded First City cave return uses its reserved approach instead of cutting through the assembled entrance
+  ---
+  duration_ms: 165.526819
+  type: 'test'
+  ...
+# Subtest: V242 a pedestrian doorway previews a real F stop, then a separate foot route around the parked body
+ok 89 - V242 a pedestrian doorway previews a real F stop, then a separate foot route around the parked body
+  ---
+  duration_ms: 76.135859
+  type: 'test'
+  ...
+# Subtest: V242 doorway guidance rejects unsafe source positions instead of presenting a line through a building
+ok 90 - V242 doorway guidance rejects unsafe source positions instead of presenting a line through a building
+  ---
+  duration_ms: 86.630619
+  type: 'test'
+  ...
+# Subtest: V242 route progress rejects a new diagonal through a doorway post after a real sideways deviation
+ok 91 - V242 route progress rejects a new diagonal through a doorway post after a real sideways deviation
+  ---
+  duration_ms: 35.069264
+  type: 'test'
+  ...
+# Subtest: V242 wrapper leaves historical planners and ordinary destinations exactly unchanged
+ok 92 - V242 wrapper leaves historical planners and ordinary destinations exactly unchanged
+  ---
+  duration_ms: 49.360768
+  type: 'test'
+  ...
+# Subtest: V241 every authored portal and feature is reachable from its level spawn through actual collision geometry
+ok 93 - V241 every authored portal and feature is reachable from its level spawn through actual collision geometry
+  ---
+  duration_ms: 2832.23058
+  type: 'test'
+  ...
+# Subtest: V241 the ravine route crosses the authored bridge, not the void or a diagonal through the wall
+ok 94 - V241 the ravine route crosses the authored bridge, not the void or a diagonal through the wall
+  ---
+  duration_ms: 17.152822
+  type: 'test'
+  ...
+# Subtest: V241 local intent rejects void, nonfinite and alien levels; a floor change cannot reuse its route
+ok 95 - V241 local intent rejects void, nonfinite and alien levels; a floor change cannot reuse its route
+  ---
+  duration_ms: 0.586492
+  type: 'test'
+  ...
+# Subtest: V241 render: entering loads only the current pack and draws a separate floor map without exterior actors or geography
+ok 96 - V241 render: entering loads only the current pack and draws a separate floor map without exterior actors or geography
+  ---
+  duration_ms: 2618.075632
+  type: 'test'
+  ...
+# Subtest: V241 render: internal floor seams stay open and every visible wall separates floor from void
+ok 97 - V241 render: internal floor seams stay open and every visible wall separates floor from void
+  ---
+  duration_ms: 1747.681355
+  type: 'test'
+  ...
+# Subtest: V241 render: local atlas click matches aspect-preserving projection, snaps portals and refuses walls and surface targets
+ok 98 - V241 render: local atlas click matches aspect-preserving projection, snaps portals and refuses walls and surface targets
+  ---
+  duration_ms: 1886.058093
+  type: 'test'
+  ...
+# Subtest: V241 render: moving to the lower floor changes the plan and suppresses a stale previous-floor route
+ok 99 - V241 render: moving to the lower floor changes the plan and suppresses a stale previous-floor route
+  ---
+  duration_ms: 1967.948329
+  type: 'test'
+  ...
+# Subtest: V241 render: exterior settlements and cave thresholds draw several native pieces and atlas clicks lead to their true entrances
+ok 100 - V241 render: exterior settlements and cave thresholds draw several native pieces and atlas clicks lead to their true entrances
+  ---
+  duration_ms: 1974.243237
+  type: 'test'
+  ...
+# Subtest: V241 render: vertical boundary faces have area and an incomplete or failed pack never reveals the exterior world
+ok 101 - V241 render: vertical boundary faces have area and an incomplete or failed pack never reveals the exterior world
+  ---
+  duration_ms: 2204.255576
+  type: 'test'
+  ...
+# Subtest: V241 render: architecture bounds oversized scenery without moving or hiding an uncovered collision foot
+ok 102 - V241 render: architecture bounds oversized scenery without moving or hiding an uncovered collision foot
+  ---
+  duration_ms: 2350.560867
+  type: 'test'
+  ...
+# Subtest: V241 catalogue has 21 safe entrances and 31 independently addressable levels in the ten existing regions
+ok 103 - V241 catalogue has 21 safe entrances and 31 independently addressable levels in the ten existing regions
+  ---
+  duration_ms: 5.256122
+  type: 'test'
+  ...
+# Subtest: V241 every entrance accepts E, preserves its exterior point, and returns to that exact point without visiting lower floors
+ok 104 - V241 every entrance accepts E, preserves its exterior point, and returns to that exact point without visiting lower floors
+  ---
+  duration_ms: 356.706751
+  type: 'test'
+  ...
+# Subtest: V241 regional routes and the short natural approaches reach every real threshold without crossing assembled walls
+ok 105 - V241 regional routes and the short natural approaches reach every real threshold without crossing assembled walls
+  ---
+  duration_ms: 693.89962
+  type: 'test'
+  ...
+# Subtest: V241 transitions descend and ascend real local maps, retain original return point and suppress a held E
+ok 106 - V241 transitions descend and ascend real local maps, retain original return point and suppress a held E
+  ---
+  duration_ms: 18.83535
+  type: 'test'
+  ...
+# Subtest: V241 entrances refuse mounted, moving, threatened, distant and terminal hunters; F retains priority
+ok 107 - V241 entrances refuse mounted, moving, threatened, distant and terminal hunters; F retains priority
+  ---
+  duration_ms: 104.513742
+  type: 'test'
+  ...
+# Subtest: V241 local simulation freezes exterior actors and transport resources, never mutates the previous state
+ok 108 - V241 local simulation freezes exterior actors and transport resources, never mutates the previous state
+  ---
+  duration_ms: 17.743294
+  type: 'test'
+  ...
+# Subtest: V241 swept local collision blocks walls, voids and teleport segments while preserving connected routes
+ok 109 - V241 swept local collision blocks walls, voids and teleport segments while preserving connected routes
+  ---
+  duration_ms: 100.160508
+  type: 'test'
+  ...
+# Subtest: V241 marks and sheltered rests are once per outing, survive a level revisit, and grant no invented loot or honour
+ok 110 - V241 marks and sheltered rests are once per outing, survive a level revisit, and grant no invented loot or honour
+  ---
+  duration_ms: 39.359246
+  type: 'test'
+  ...
+# Subtest: V241 old village approach points cannot refill or repair the waiting vehicle
+ok 111 - V241 old village approach points cannot refill or repair the waiting vehicle
+  ---
+  duration_ms: 188.668995
+  type: 'test'
+  ...
+# Subtest: V241 hall service doors restore the exterior before emitting real village or capital events
+ok 112 - V241 hall service doors restore the exterior before emitting real village or capital events
+  ---
+  duration_ms: 187.77118
+  type: 'test'
+  ...
+# Subtest: V241 recorded commands reproduce an entered interior exactly across checkpoint persistence and keep local guidance separate
+ok 113 - V241 recorded commands reproduce an entered interior exactly across checkpoint persistence and keep local guidance separate
+  ---
+  duration_ms: 1287.543457
+  type: 'test'
+  ...
+# Subtest: V241 opt-in validates complete versions and preserves old departure/checkpoint semantics
+ok 114 - V241 opt-in validates complete versions and preserves old departure/checkpoint semantics
+  ---
+  duration_ms: 15.393878
+  type: 'test'
+  ...
+# Subtest: V241: all real cave, clan and capital entrances have distinct composed exteriors with the existing lore identities
+ok 115 - V241: all real cave, clan and capital entrances have distinct composed exteriors with the existing lore identities
+  ---
+  duration_ms: 1.721844
+  type: 'test'
+  ...
+# Subtest: V241: the three capital services retain their exact historical approach positions and do not invent an interior
+ok 116 - V241: the three capital services retain their exact historical approach positions and do not invent an interior
+  ---
+  duration_ms: 0.204111
+  type: 'test'
+  ...
+# Subtest: V241: real sprite files and measured pivots define every rendered image, with independent feet and canopy layers
+ok 117 - V241: real sprite files and measured pivots define every rendered image, with independent feet and canopy layers
+  ---
+  duration_ms: 2.133048
+  type: 'test'
+  ...
+# Subtest: V241: solid footprints block point and swept movement while every actual entrance keeps its 140-unit forecourt open
+ok 118 - V241: solid footprints block point and swept movement while every actual entrance keeps its 140-unit forecourt open
+  ---
+  duration_ms: 6.310404
+  type: 'test'
+  ...
+# Subtest: V241: assembling the settlements never blocks a V237 road, trail, mount pass or natural corridor
+ok 119 - V241: assembling the settlements never blocks a V237 road, trail, mount pass or natural corridor
+  ---
+  duration_ms: 11.077987
+  type: 'test'
+  ...
+# Subtest: V241: all physical feet stay on safe ground, in their named region, without overlapping another solid
+ok 120 - V241: all physical feet stay on safe ground, in their named region, without overlapping another solid
+  ---
+  duration_ms: 3.893338
+  type: 'test'
+  ...
+# Subtest: V241: structural pairs keep their reference alignment and raised headers independently of their collision feet
+ok 121 - V241: structural pairs keep their reference alignment and raised headers independently of their collision feet
+  ---
+  duration_ms: 0.334763
+  type: 'test'
+  ...
+# Subtest: V241: regional arrangements use distinct props and remain immutable, bounded and deterministically repeatable
+ok 122 - V241: regional arrangements use distinct props and remain immutable, bounded and deterministically repeatable
+  ---
+  duration_ms: 1648.742968
+  type: 'test'
+  ...
+# Subtest: V238 compatibility: unchanged V237 setups reproduce complete pre-change state fingerprints
+ok 123 - V238 compatibility: unchanged V237 setups reproduce complete pre-change state fingerprints
+  ---
+  duration_ms: 1547.175271
+  type: 'test'
+  ...
+# Subtest: V238 recording: bit64 requires the full opt-in, keeps dog bits distinct and respects existing record caps
+ok 124 - V238 recording: bit64 requires the full opt-in, keeps dog bits distinct and respects existing record caps
+  ---
+  duration_ms: 39.319386
+  type: 'test'
+  ...
+# Subtest: V238 resume: a complete drive/walk/return sequence preserves the exact state and parked latch across storage reload
+ok 125 - V238 resume: a complete drive/walk/return sequence preserves the exact state and parked latch across storage reload
+  ---
+  duration_ms: 2438.473205
+  type: 'test'
+  ...
+# Subtest: V238 resources: pedestrian rest and repeated boarding preserve injuries, separate heat and never refill the vehicle
+ok 126 - V238 resources: pedestrian rest and repeated boarding preserve injuries, separate heat and never refill the vehicle
+  ---
+  duration_ms: 39.220962
+  type: 'test'
+  ...
+# Subtest: V238 guards: speed, mount-only passages, dangerous ground and absent transports refuse switching
+ok 127 - V238 guards: speed, mount-only passages, dangerous ground and absent transports refuse switching
+  ---
+  duration_ms: 67.744976
+  type: 'test'
+  ...
+# Subtest: V238 actions: F owns simultaneous E, loaded cargo blocks dismounting, and parked cargo cannot be carried by the pedestrian
+ok 128 - V238 actions: F owns simultaneous E, loaded cargo blocks dismounting, and parked cargo cannot be carried by the pedestrian
+  ---
+  duration_ms: 52.571114
+  type: 'test'
+  ...
+# Subtest: V238 return: proximity alone never permits boarding through a parked body or a real terrain barrier
+ok 129 - V238 return: proximity alone never permits boarding through a parked body or a real terrain barrier
+  ---
+  duration_ms: 33.290297
+  type: 'test'
+  ...
+# Subtest: V238 settlement: returning while on foot applies only the original vehicle resources and driven distance once
+ok 130 - V238 settlement: returning while on foot applies only the original vehicle resources and driven distance once
+  ---
+  duration_ms: 335.906289
+  type: 'test'
+  ...
+# Subtest: V238 mount ledger: walking beside a parked mount adds no ridden fatigue or distance-derived bond
+ok 131 - V238 mount ledger: walking beside a parked mount adds no ridden fatigue or distance-derived bond
+  ---
+  duration_ms: 1984.235563
+  type: 'test'
+  ...
+# Subtest: V238 checkpoint compatibility: old road outings remain unmodified and unknown mobility revisions are preserved but refused
+ok 132 - V238 checkpoint compatibility: old road outings remain unmodified and unknown mobility revisions are preserved but refused
+  ---
+  duration_ms: 17.008534
+  type: 'test'
+  ...
+# Subtest: V239: without a transfer, V238 native foot, vehicle, mount and parked drawing fingerprints remain exact
+ok 133 - V239: without a transfer, V238 native foot, vehicle, mount and parked drawing fingerprints remain exact
+  ---
+  duration_ms: 4284.426021
+  type: 'test'
+  ...
+# Subtest: V239: atlas separates the active transport leg, future walking leg, dismount point and final destination
+ok 134 - V239: atlas separates the active transport leg, future walking leg, dismount point and final destination
+  ---
+  duration_ms: 939.36659
+  type: 'test'
+  ...
+# Subtest: V239: world dismount signal uses terrain elevation while the minimap alone draws the secondary walking route
+ok 135 - V239: world dismount signal uses terrain elevation while the minimap alone draws the secondary walking route
+  ---
+  duration_ms: 715.076248
+  type: 'test'
+  ...
+# Subtest: V239: secondary route never paints an unmarked desert corridor into a physical road
+ok 136 - V239: secondary route never paints an unmarked desert corridor into a physical road
+  ---
+  duration_ms: 791.670278
+  type: 'test'
+  ...
+# Subtest: V239: after dismounting, removing the transfer leaves the same final destination and the independent parked marker
+ok 137 - V239: after dismounting, removing the transfer leaves the same final destination and the independent parked marker
+  ---
+  duration_ms: 819.122001
+  type: 'test'
+  ...
+# Subtest: V239: distant dismount points stay on the map without a floating world label, and route work is bounded
+ok 138 - V239: distant dismount points stay on the map without a floating world label, and route work is bounded
+  ---
+  duration_ms: 709.114377
+  type: 'test'
+  ...
+# Subtest: V239 proposes verified transport and foot legs for ten regions and both vehicle and mount
+ok 139 - V239 proposes verified transport and foot legs for ten regions and both vehicle and mount
+  ---
+  duration_ms: 2627.318068
+  type: 'test'
+  ...
+# Subtest: V239 continues toward the final destination from the real F approach rather than a previewed pose
+ok 140 - V239 continues toward the final destination from the real F approach rather than a previewed pose
+  ---
+  duration_ms: 278.510247
+  type: 'test'
+  ...
+# Subtest: V239 keeps a compatible previous transfer instead of switching ends during a replan
+ok 141 - V239 keeps a compatible previous transfer instead of switching ends during a replan
+  ---
+  duration_ms: 556.822783
+  type: 'test'
+  ...
+# Subtest: V239 leaves direct and legacy navigation byte-for-byte compatible, including the parked body correction
+ok 142 - V239 leaves direct and legacy navigation byte-for-byte compatible, including the parked body correction
+  ---
+  duration_ms: 58.645599
+  type: 'test'
+  ...
+# Subtest: V239 never proposes walking through a mount-only passage or an unchecked connection
+ok 143 - V239 never proposes walking through a mount-only passage or an unchecked connection
+  ---
+  duration_ms: 36.067743
+  type: 'test'
+  ...
+# Subtest: V239 explains actual dismount restrictions and cannot drive an empty transport to a remote transfer
+ok 144 - V239 explains actual dismount restrictions and cannot drive an empty transport to a remote transfer
+  ---
+  duration_ms: 116.486116
+  type: 'test'
+  ...
+# Subtest: V239 bounds planner calls to the selected candidates and never advances the simulation
+ok 145 - V239 bounds planner calls to the selected candidates and never advances the simulation
+  ---
+  duration_ms: 118.707644
+  type: 'test'
+  ...
+# Subtest: V239 validation: only bounded coherent guidance is accepted, without cached routes or gameplay snapshots
+ok 146 - V239 validation: only bounded coherent guidance is accepted, without cached routes or gameplay snapshots
+  ---
+  duration_ms: 1.987253
+  type: 'test'
+  ...
+# Subtest: V239 cloning: live marker metadata is projected to persisted fields and resumed targets never alias the stored record
+ok 147 - V239 cloning: live marker metadata is projected to persisted fields and resumed targets never alias the stored record
+  ---
+  duration_ms: 1035.680321
+  type: 'test'
+  ...
+# Subtest: V239 Garage: choosing and clearing a destination during pause persists without recording any simulation tick
+ok 148 - V239 Garage: choosing and clearing a destination during pause persists without recording any simulation tick
+  ---
+  duration_ms: 25.12919
+  type: 'test'
+  ...
+# Subtest: V239 Garage: an older caller preserves guidance, and unchanged navigation performs no redundant write
+ok 149 - V239 Garage: an older caller preserves guidance, and unchanged navigation performs no redundant write
+  ---
+  duration_ms: 5.296212
+  type: 'test'
+  ...
+# Subtest: V239 Garage: quota failure retains the exact cloned navigation attempt and retry does not regenerate its timestamp
+ok 150 - V239 Garage: quota failure retains the exact cloned navigation attempt and retry does not regenerate its timestamp
+  ---
+  duration_ms: 4.272005
+  type: 'test'
+  ...
+# Subtest: V239 Garage: ambiguous successful write is reconciled byte-for-byte before accepting the next paused selection
+ok 151 - V239 Garage: ambiguous successful write is reconciled byte-for-byte before accepting the next paused selection
+  ---
+  duration_ms: 4.016729
+  type: 'test'
+  ...
+# Subtest: V239 ownership: a stale tab cannot replace another lease navigation and claiming cannot change its intent in the same write
+ok 152 - V239 ownership: a stale tab cannot replace another lease navigation and claiming cannot change its intent in the same write
+  ---
+  duration_ms: 3.933797
+  type: 'test'
+  ...
+# Subtest: V239 compatibility: historical absent metadata stays absent; malformed or future guidance never overwrites a checkpoint
+ok 153 - V239 compatibility: historical absent metadata stays absent; malformed or future guidance never overwrites a checkpoint
+  ---
+  duration_ms: 17.297557
+  type: 'test'
+  ...
+# Subtest: V239 authority: navigation never changes a replayed pose, discovery, transport wear or settlement reward
+ok 154 - V239 authority: navigation never changes a replayed pose, discovery, transport wear or settlement reward
+  ---
+  duration_ms: 422.26337
+  type: 'test'
+  ...
+# Subtest: V236 guidance reaches all 60 field sites from their region gate, using actual movement clearance
+ok 155 - V236 guidance reaches all 60 field sites from their region gate, using actual movement clearance
+  ---
+  duration_ms: 753.017443
+  type: 'test'
+  ...
+# Subtest: V236 keeps a surveyed detour when the direct ramp approach is physically blocked
+ok 156 - V236 keeps a surveyed detour when the direct ramp approach is physically blocked
+  ---
+  duration_ms: 3.484657
+  type: 'test'
+  ...
+# Subtest: V236 connects distant regions through real junctions and supports the foot collision radius
+ok 157 - V236 connects distant regions through real junctions and supports the foot collision radius
+  ---
+  duration_ms: 255.988093
+  type: 'test'
+  ...
+# Subtest: V236 attaches a player in the middle of a long road without returning to its end
+ok 158 - V236 attaches a player in the middle of a long road without returning to its end
+  ---
+  duration_ms: 10.817105
+  type: 'test'
+  ...
+# Subtest: V236 refuses dangerous destinations and reports missing off-network connections without a false path
+ok 159 - V236 refuses dangerous destinations and reports missing off-network connections without a false path
+  ---
+  duration_ms: 1.949047
+  type: 'test'
+  ...
+# Subtest: V236 progress follows the checked route, recognises arrival, and requests replanning off the corridor
+ok 160 - V236 progress follows the checked route, recognises arrival, and requests replanning off the corridor
+  ---
+  duration_ms: 1.639642
+  type: 'test'
+  ...
+# Subtest: V237 routes all 60 field sites for foot, mount and vehicle with four-unit physical verification
+ok 161 - V237 routes all 60 field sites for foot, mount and vehicle with four-unit physical verification
+  ---
+  duration_ms: 2429.185244
+  type: 'test'
+  ...
+# Subtest: V237 chooses every authorised shortcut, provides a longer common alternative, and explains denied midpoint targets
+ok 162 - V237 chooses every authorised shortcut, provides a longer common alternative, and explains denied midpoint targets
+  ---
+  duration_ms: 73.443632
+  type: 'test'
+  ...
+# Subtest: V237 interregional guidance uses the lateral triangle without returning to the capital
+ok 163 - V237 interregional guidance uses the lateral triangle without returning to the capital
+  ---
+  duration_ms: 2.15461
+  type: 'test'
+  ...
+# Subtest: V237 progress follows the mode-aware route, requests replanning after deviation and keeps fixed caches
+ok 164 - V237 progress follows the mode-aware route, requests replanning after deviation and keeps fixed caches
+  ---
+  duration_ms: 0.792626
+  type: 'test'
+  ...
+# Subtest: V237 refuses invalid, dangerous and genuinely off-network targets without manufacturing a route
+ok 165 - V237 refuses invalid, dangerous and genuinely off-network targets without manufacturing a route
+  ---
+  duration_ms: 1.567996
+  type: 'test'
+  ...
+# Subtest: V225 : dix régions placées par climat, routes depuis la capitale, sentiers ouverts par expédition
+ok 166 - V225 : dix régions placées par climat, routes depuis la capitale, sentiers ouverts par expédition
+  ---
+  duration_ms: 9.956238
+  type: 'test'
+  ...
+# Subtest: V225 : on roule de la capitale jusqu'à la porte du Désert de Verre et on y entre
+ok 167 - V225 : on roule de la capitale jusqu'à la porte du Désert de Verre et on y entre
+  ---
+  duration_ms: 892.30367
+  type: 'test'
+  ...
+# Subtest: V225 : convoi des Forges chargé puis livré aux Grottes Thermiques
+ok 168 - V225 : convoi des Forges chargé puis livré aux Grottes Thermiques
+  ---
+  duration_ms: 1286.324083
+  type: 'test'
+  ...
+# Subtest: V225 : chien — ordres selon le lien, pister puis attaquer une harde
+ok 169 - V225 : chien — ordres selon le lien, pister puis attaquer une harde
+  ---
+  duration_ms: 6189.371092
+  type: 'test'
+  ...
+# Subtest: V225 : aisance de terrain lue dans le catalogue
+ok 170 - V225 : aisance de terrain lue dans le catalogue
+  ---
+  duration_ms: 0.204241
+  type: 'test'
+  ...
+# Subtest: V232: crossed-road ramps follow physical heights, preserving the other 57 ramps and the terrain
+ok 171 - V232: crossed-road ramps follow physical heights, preserving the other 57 ramps and the terrain
+  ---
+  duration_ms: 57.631078
+  type: 'test'
+  ...
+# Subtest: V232: bounded mesh covers the complete native image, including its margins
+ok 172 - V232: bounded mesh covers the complete native image, including its margins
+  ---
+  duration_ms: 1.016476
+  type: 'test'
+  ...
+# Subtest: V232: corrected ramp textures compose once, then reuse one bounded raster in subsequent frames
+ok 173 - V232: corrected ramp textures compose once, then reuse one bounded raster in subsequent frames
+  ---
+  duration_ms: 1090.817785
+  type: 'test'
+  ...
+# Subtest: V237 compatibility: historical V225, V231 and V232 full replays retain the pre-change fingerprints
+ok 174 - V237 compatibility: historical V225, V231 and V232 full replays retain the pre-change fingerprints
+  ---
+  duration_ms: 1248.145381
+  type: 'test'
+  ...
+# Subtest: V237 compatibility: the additive setup revision accepts only the supported expanded world
+ok 175 - V237 compatibility: the additive setup revision accepts only the supported expanded world
+  ---
+  duration_ms: 0.420279
+  type: 'test'
+  ...
+# Subtest: V237 compatibility: an old checkpoint remains resumable without upgrading its geometry or replacing its owner
+ok 176 - V237 compatibility: an old checkpoint remains resumable without upgrading its geometry or replacing its owner
+  ---
+  duration_ms: 124.76087
+  type: 'test'
+  ...
+# Subtest: V237 compatibility: road revision survives checkpoint reload, continuation and one campaign settlement
+ok 177 - V237 compatibility: road revision survives checkpoint reload, continuation and one campaign settlement
+  ---
+  duration_ms: 1412.954475
+  type: 'test'
+  ...
+# Subtest: V237 simulation: prohibited modes cannot jump across a route; refusal is visible and causes no repeated impact damage
+ok 178 - V237 simulation: prohibited modes cannot jump across a route; refusal is visible and causes no repeated impact damage
+  ---
+  duration_ms: 213.963326
+  type: 'test'
+  ...
+# Subtest: V237 simulation: unmarked desert corridors retain natural ground and exposure to glass storms
+ok 179 - V237 simulation: unmarked desert corridors retain natural ground and exposure to glass storms
+  ---
+  duration_ms: 16.711266
+  type: 'test'
+  ...
+# Subtest: V237 simulation: field-site prompts and interactions share the active ground sampler, including elevated approaches
+ok 180 - V237 simulation: field-site prompts and interactions share the active ground sampler, including elevated approaches
+  ---
+  duration_ms: 273.925938
+  type: 'test'
+  ...
+# Subtest: V237 topology has ten genuine sector loops, lateral alternatives and usable region/POI labels
+ok 181 - V237 topology has ten genuine sector loops, lateral alternatives and usable region/POI labels
+  ---
+  duration_ms: 2.837074
+  type: 'test'
+  ...
+# Subtest: V237 constructed shared roads are continuous for all three modes, including restricted-route junctions
+ok 182 - V237 constructed shared roads are continuous for all three modes, including restricted-route junctions
+  ---
+  duration_ms: 55.692746
+  type: 'test'
+  ...
+# Subtest: V237 exclusive passages admit their full authorised route, refuse other modes and cannot be crossed in a fast step
+ok 183 - V237 exclusive passages admit their full authorised route, refuse other modes and cannot be crossed in a fast step
+  ---
+  duration_ms: 3.733973
+  type: 'test'
+  ...
+# Subtest: V237 unmarked corridors are physically safe on unchanged V231 terrain, including desert site ramps
+ok 184 - V237 unmarked corridors are physically safe on unchanged V231 terrain, including desert site ramps
+  ---
+  duration_ms: 116.721011
+  type: 'test'
+  ...
+# Subtest: V237 visible clearance and terrain sampling agree while unrelated hazards and historical geometry remain unchanged
+ok 185 - V237 visible clearance and terrain sampling agree while unrelated hazards and historical geometry remain unchanged
+  ---
+  duration_ms: 3.76517
+  type: 'test'
+  ...
+# Subtest: V237: journeys without a road version retain recorded V225/V231 Canvas commands
+ok 186 - V237: journeys without a road version retain recorded V225/V231 Canvas commands
+  ---
+  duration_ms: 1518.300921
+  type: 'test'
+  ...
+# Subtest: V237: an unmarked corridor has no ground stroke, including legacy site approaches; selected atlas guidance stays dashed
+ok 187 - V237: an unmarked corridor has no ground stroke, including legacy site approaches; selected atlas guidance stays dashed
+  ---
+  duration_ms: 898.004199
+  type: 'test'
+  ...
+# Subtest: V237: world road widths follow the physical lanes and clearly distinguish vehicle, mount and foot passages
+ok 188 - V237: world road widths follow the physical lanes and clearly distinguish vehicle, mount and foot passages
+  ---
+  duration_ms: 794.974056
+  type: 'test'
+  ...
+# Subtest: V237: small deterministic road materials are composed once and reused on following frames
+ok 189 - V237: small deterministic road materials are composed once and reused on following frames
+  ---
+  duration_ms: 1053.937324
+  type: 'test'
+  ...
+# Subtest: V237: atlas cache separates mode and road version; incompatible passages carry closure marks
+ok 190 - V237: atlas cache separates mode and road version; incompatible passages carry closure marks
+  ---
+  duration_ms: 729.125655
+  type: 'test'
+  ...
+# Subtest: V237: nearby exclusive entrances explain the restriction in the world view
+ok 191 - V237: nearby exclusive entrances explain the restriction in the world view
+  ---
+  duration_ms: 708.658328
+  type: 'test'
+  ...
+# Subtest: V237: the sixty ramp textures follow the versioned physical ground between mesh vertices
+ok 192 - V237: the sixty ramp textures follow the versioned physical ground between mesh vertices
+  ---
+  duration_ms: 1262.051391
+  type: 'test'
+  ...
+# Subtest: V237: switching road versions cannot reuse a raster composed for an older ramp profile
+ok 193 - V237: switching road versions cannot reuse a raster composed for an older ramp profile
+  ---
+  duration_ms: 661.561655
+  type: 'test'
+  ...
+# Subtest: V238 transport target uses the recorded approach and a stable identity without mutating or impersonating a site
+ok 194 - V238 transport target uses the recorded approach and a stable identity without mutating or impersonating a site
+  ---
+  duration_ms: 2.080221
+  type: 'test'
+  ...
+# Subtest: V238 transport guidance is absent for old outings, mounted actors, missing transports and invalid coordinates
+ok 195 - V238 transport guidance is absent for old outings, mounted actors, missing transports and invalid coordinates
+  ---
+  duration_ms: 82.349163
+  type: 'test'
+  ...
+# Subtest: V238 atlas selection hits the physical parked marker and returns its separate boarding approach
+ok 196 - V238 atlas selection hits the physical parked marker and returns its separate boarding approach
+  ---
+  duration_ms: 0.366209
+  type: 'test'
+  ...
+# Subtest: V238 real dismount and walking retain a reachable foot route to the recorded transport approach
+ok 197 - V238 real dismount and walking retain a reachable foot route to the recorded transport approach
+  ---
+  duration_ms: 389.157213
+  type: 'test'
+  ...
+# Subtest: V238 transport targets cannot bypass foot restrictions, dangerous terrain or an unverified off-network connection
+ok 198 - V238 transport targets cannot bypass foot restrictions, dangerous terrain or an unverified off-network connection
+  ---
+  duration_ms: 2.299232
+  type: 'test'
+  ...
+# Subtest: V238 returns around the physical parked body from the opposite side and remounts through real movement inputs
+ok 199 - V238 returns around the physical parked body from the opposite side and remounts through real movement inputs
+  ---
+  duration_ms: 425.440432
+  type: 'test'
+  ...
+# Subtest: V238 local progression refuses a shortcut through parking and leaves ordinary V237 routes unchanged
+ok 200 - V238 local progression refuses a shortcut through parking and leaves ordinary V237 routes unchanged
+  ---
+  duration_ms: 20.896583
+  type: 'test'
+  ...
+# Subtest: V238 local correction never advertises a path from inside the occupied transport footprint
+ok 201 - V238 local correction never advertises a path from inside the occupied transport footprint
+  ---
+  duration_ms: 16.376163
+  type: 'test'
+  ...
+# Subtest: V238: absence of the mobility version preserves the three native V237 drawing references
+ok 202 - V238: absence of the mobility version preserves the three native V237 drawing references
+  ---
+  duration_ms: 1726.439181
+  type: 'test'
+  ...
+# Subtest: V238: the parked native pose keeps its world position and heading while the hunter moves independently
+ok 203 - V238: the parked native pose keeps its world position and heading while the hunter moves independently
+  ---
+  duration_ms: 1718.510083
+  type: 'test'
+  ...
+# Subtest: V238: atlas and minimap mark the physical parked location outside the cached map layer
+ok 204 - V238: atlas and minimap mark the physical parked location outside the cached map layer
+  ---
+  duration_ms: 736.919338
+  type: 'test'
+  ...
+# Subtest: V238: selecting the parked atlas marker returns the boarding approach, without creating an exploration site
+ok 205 - V238: selecting the parked atlas marker returns the boarding approach, without creating an exploration site
+  ---
+  duration_ms: 764.787213
+  type: 'test'
+  ...
+# Subtest: V238: boarding prompts follow the shared action helper and parking markers disappear after remounting
+ok 206 - V238: boarding prompts follow the shared action helper and parking markers disappear after remounting
+  ---
+  duration_ms: 706.616371
+  type: 'test'
+  ...
+# Subtest: V231 : chaque région conserve son identité dans un monde de surface multipliée par 64
+ok 207 - V231 : chaque région conserve son identité dans un monde de surface multipliée par 64
+  ---
+  duration_ms: 1.837964
+  type: 'test'
+  ...
+# Subtest: V231 : routes, frontières, lieux et 60 approches restent praticables dans les deux sens
+ok 208 - V231 : routes, frontières, lieux et 60 approches restent praticables dans les deux sens
+  ---
+  duration_ms: 189.505492
+  type: 'test'
+  ...
+# Subtest: V231 : les 60 rampes permettent une montée puis une descente continues
+ok 209 - V231 : les 60 rampes permettent une montée puis une descente continues
+  ---
+  duration_ms: 118.509383
+  type: 'test'
+  ...
+# Subtest: V231 : les falaises bloquent un accès latéral, les ravins bloquent le joueur et les ponts franchissent les chenaux
+ok 210 - V231 : les falaises bloquent un accès latéral, les ravins bloquent le joueur et les ponts franchissent les chenaux
+  ---
+  duration_ms: 8.75465
+  type: 'test'
+  ...
+# Subtest: V231 : lave localisée dangereuse, chaussée sûre et retour de sécurité après épuisement de la santé
+ok 211 - V231 : lave localisée dangereuse, chaussée sûre et retour de sécurité après épuisement de la santé
+  ---
+  duration_ms: 14.38925
+  type: 'test'
+  ...
+# Subtest: V231 : décor par cellule reproductible après éviction, requête locale indépendante de la surface totale
+ok 212 - V231 : décor par cellule reproductible après éviction, requête locale indépendante de la surface totale
+  ---
+  duration_ms: 7.984036
+  type: 'test'
+  ...
+# Subtest: V231 : un relevé ancien sans version rejoue exactement la référence V225 du commit 15c78e7
+ok 213 - V231 : un relevé ancien sans version rejoue exactement la référence V225 du commit 15c78e7
+  ---
+  duration_ms: 502.043161
+  type: 'test'
+  ...
+# Subtest: V231 : version du monde persistée, simulation et relevé compressé donnent le même état
+ok 214 - V231 : version du monde persistée, simulation et relevé compressé donnent le même état
+  ---
+  duration_ms: 221.816385
+  type: 'test'
+  ...
+# Subtest: V231 : garage — une porte refusée ne règle rien, une entrée acceptée règle une seule fois après acceptation
+ok 215 - V231 : garage — une porte refusée ne règle rien, une entrée acceptée règle une seule fois après acceptation
+  ---
+  duration_ms: 26.580975
+  type: 'test'
+  ...
+# Subtest: V231 : garage — fatigue et blessures de monture identiques au départ visible et au rejeu
+ok 216 - V231 : garage — fatigue et blessures de monture identiques au départ visible et au rejeu
+  ---
+  duration_ms: 71.970353
+  type: 'test'
+  ...
+# Subtest: V231 : à 30 minutes la dernière commande reste valide et la suivante ne détruit pas le relevé
+ok 217 - V231 : à 30 minutes la dernière commande reste valide et la suivante ne détruit pas le relevé
+  ---
+  duration_ms: 0.545333
+  type: 'test'
+  ...
+# Subtest: V231 : 20 000 segments restent fusionnables mais une nouvelle commande déclenche le retour avant dépassement
+ok 218 - V231 : 20 000 segments restent fusionnables mais une nouvelle commande déclenche le retour avant dépassement
+  ---
+  duration_ms: 16.003835
+  type: 'test'
+  ...
+# Subtest: V229 : densité de monde partagé — bestiaire régional, camps nombreux mais tous sur leur territoire
+ok 219 - V229 : densité de monde partagé — bestiaire régional, camps nombreux mais tous sur leur territoire
+  ---
+  duration_ms: 3.030408
+  type: 'test'
+  ...
+# Subtest: V229 : code d'honneur — trophée au tueur, rien pour la prise d'une recrue, Bad Blood = Enforcer, plafond par espèce
+ok 220 - V229 : code d'honneur — trophée au tueur, rien pour la prise d'une recrue, Bad Blood = Enforcer, plafond par espèce
+  ---
+  duration_ms: 2.2158
+  type: 'test'
+  ...
+# Subtest: V229 : filet sur une bête blessée qui fuit ; réapparition du camp ; charge montée au lien 75
+ok 221 - V229 : filet sur une bête blessée qui fuit ; réapparition du camp ; charge montée au lien 75
+  ---
+  duration_ms: 6.251526
+  type: 'test'
+  ...
+# Subtest: V229 : la prise est attribuée (joueur) et enregistrée dans la traversée
+ok 222 - V229 : la prise est attribuée (joueur) et enregistrée dans la traversée
+  ---
+  duration_ms: 2.14131
+  type: 'test'
+  ...
+# Subtest: catalogue retains exactly the fifty bible identities and all acquisition text
+ok 223 - catalogue retains exactly the fifty bible identities and all acquisition text
+  ---
+  duration_ms: 2.240296
+  type: 'test'
+  ...
+# Subtest: legacy absent register grants no vehicle or permit
+ok 224 - legacy absent register grants no vehicle or permit
+  ---
+  duration_ms: 0.495028
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: blade_fighter_k93
+ok 225 - non-sale acquisition is protected: blade_fighter_k93
+  ---
+  duration_ms: 1.052088
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: blade_fighter_viper
+ok 226 - non-sale acquisition is protected: blade_fighter_viper
+  ---
+  duration_ms: 0.126476
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: hunter_hoverbike
+ok 227 - non-sale acquisition is protected: hunter_hoverbike
+  ---
+  duration_ms: 0.148889
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: scout_grav_sled
+ok 228 - non-sale acquisition is protected: scout_grav_sled
+  ---
+  duration_ms: 0.111373
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: hunter_speeder
+ok 229 - non-sale acquisition is protected: hunter_speeder
+  ---
+  duration_ms: 0.122941
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: thunder_fang_warbike
+ok 230 - non-sale acquisition is protected: thunder_fang_warbike
+  ---
+  duration_ms: 0.10223
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: sand_skimmer
+ok 231 - non-sale acquisition is protected: sand_skimmer
+  ---
+  duration_ms: 0.162419
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: swamp_skimmer
+ok 232 - non-sale acquisition is protected: swamp_skimmer
+  ---
+  duration_ms: 0.218882
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: ice_skimmer
+ok 233 - non-sale acquisition is protected: ice_skimmer
+  ---
+  duration_ms: 0.149369
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: jungle_strider
+ok 234 - non-sale acquisition is protected: jungle_strider
+  ---
+  duration_ms: 0.200445
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: cliff_crawler
+ok 235 - non-sale acquisition is protected: cliff_crawler
+  ---
+  duration_ms: 0.085486
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: burrower_tunnel_rig
+ok 236 - non-sale acquisition is protected: burrower_tunnel_rig
+  ---
+  duration_ms: 0.055572
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: river_manta
+ok 237 - non-sale acquisition is protected: river_manta
+  ---
+  duration_ms: 0.048131
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: canopy_glider
+ok 238 - non-sale acquisition is protected: canopy_glider
+  ---
+  duration_ms: 0.055461
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: hunt_deployment_skiff
+ok 239 - non-sale acquisition is protected: hunt_deployment_skiff
+  ---
+  duration_ms: 0.050704
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: war_skiff
+ok 240 - non-sale acquisition is protected: war_skiff
+  ---
+  duration_ms: 0.042682
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: siege_crawler
+ok 241 - non-sale acquisition is protected: siege_crawler
+  ---
+  duration_ms: 0.040038
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: trophy_carrier
+ok 242 - non-sale acquisition is protected: trophy_carrier
+  ---
+  duration_ms: 0.042722
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: grand_trophy_hauler
+ok 243 - non-sale acquisition is protected: grand_trophy_hauler
+  ---
+  duration_ms: 0.039799
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: mobile_forge
+ok 244 - non-sale acquisition is protected: mobile_forge
+  ---
+  duration_ms: 0.042803
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: medivac_scarab
+ok 245 - non-sale acquisition is protected: medivac_scarab
+  ---
+  duration_ms: 0.041661
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: drop_spear_capsule
+ok 246 - non-sale acquisition is protected: drop_spear_capsule
+  ---
+  duration_ms: 0.076983
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: escape_orb
+ok 247 - non-sale acquisition is protected: escape_orb
+  ---
+  duration_ms: 0.060739
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: blood_runner
+ok 248 - non-sale acquisition is protected: blood_runner
+  ---
+  duration_ms: 0.076683
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: bone_grinder
+ok 249 - non-sale acquisition is protected: bone_grinder
+  ---
+  duration_ms: 0.048391
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: scavenger_raider
+ok 250 - non-sale acquisition is protected: scavenger_raider
+  ---
+  duration_ms: 0.077294
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: trophy_thief_sled
+ok 251 - non-sale acquisition is protected: trophy_thief_sled
+  ---
+  duration_ms: 0.044085
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: enforcer_pursuit_bike
+ok 252 - non-sale acquisition is protected: enforcer_pursuit_bike
+  ---
+  duration_ms: 0.055532
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: enforcer_interceptor
+ok 253 - non-sale acquisition is protected: enforcer_interceptor
+  ---
+  duration_ms: 0.044986
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: enforcer_prison_skiff
+ok 254 - non-sale acquisition is protected: enforcer_prison_skiff
+  ---
+  duration_ms: 0.041711
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: arbiter_command_chariot
+ok 255 - non-sale acquisition is protected: arbiter_command_chariot
+  ---
+  duration_ms: 0.083783
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: tracker_drone_sled
+ok 256 - non-sale acquisition is protected: tracker_drone_sled
+  ---
+  duration_ms: 0.117493
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: barrier_carrier
+ok 257 - non-sale acquisition is protected: barrier_carrier
+  ---
+  duration_ms: 0.087108
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: kha_rha
+ok 258 - non-sale acquisition is protected: kha_rha
+  ---
+  duration_ms: 0.04781
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: war_kha_rha
+ok 259 - non-sale acquisition is protected: war_kha_rha
+  ---
+  duration_ms: 0.051576
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: forest_stalker_mount
+ok 260 - non-sale acquisition is protected: forest_stalker_mount
+  ---
+  duration_ms: 0.078896
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: sand_mauler
+ok 261 - non-sale acquisition is protected: sand_mauler
+  ---
+  duration_ms: 0.090494
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: stoneback
+ok 262 - non-sale acquisition is protected: stoneback
+  ---
+  duration_ms: 0.052757
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: ice_fang
+ok 263 - non-sale acquisition is protected: ice_fang
+  ---
+  duration_ms: 0.044536
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: swamp_strider_mount
+ok 264 - non-sale acquisition is protected: swamp_strider_mount
+  ---
+  duration_ms: 0.049623
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: night_stalker_mount
+ok 265 - non-sale acquisition is protected: night_stalker_mount
+  ---
+  duration_ms: 0.038546
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: blood_beast
+ok 266 - non-sale acquisition is protected: blood_beast
+  ---
+  duration_ms: 0.084965
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: elder_great_beast
+ok 267 - non-sale acquisition is protected: elder_great_beast
+  ---
+  duration_ms: 0.043535
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: bone_bison_war_mount
+ok 268 - non-sale acquisition is protected: bone_bison_war_mount
+  ---
+  duration_ms: 0.036514
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: razorwing
+ok 269 - non-sale acquisition is protected: razorwing
+  ---
+  duration_ms: 0.033149
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: cliff_leaper
+ok 270 - non-sale acquisition is protected: cliff_leaper
+  ---
+  duration_ms: 0.032668
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: burrow_wyrm_mount
+ok 271 - non-sale acquisition is protected: burrow_wyrm_mount
+  ---
+  duration_ms: 0.032738
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: ash_horn
+ok 272 - non-sale acquisition is protected: ash_horn
+  ---
+  duration_ms: 0.031517
+  type: 'test'
+  ...
+# Subtest: non-sale acquisition is protected: storm_runner
+ok 273 - non-sale acquisition is protected: storm_runner
+  ---
+  duration_ms: 0.032748
+  type: 'test'
+  ...
+# Subtest: purchase requires permit, adequate rank and exact price
+ok 274 - purchase requires permit, adequate rank and exact price
+  ---
+  duration_ms: 0.545613
+  type: 'test'
+  ...
+# Subtest: upgrade cap and exact geometric cost: drive
+ok 275 - upgrade cap and exact geometric cost: drive
+  ---
+  duration_ms: 0.522288
+  type: 'test'
+  ...
+# Subtest: upgrade cap and exact geometric cost: armor
+ok 276 - upgrade cap and exact geometric cost: armor
+  ---
+  duration_ms: 0.294083
+  type: 'test'
+  ...
+# Subtest: upgrade cap and exact geometric cost: cargo
+ok 277 - upgrade cap and exact geometric cost: cargo
+  ---
+  duration_ms: 0.248836
+  type: 'test'
+  ...
+# Subtest: upgrade cap and exact geometric cost: cooling
+ok 278 - upgrade cap and exact geometric cost: cooling
+  ---
+  duration_ms: 0.186254
+  type: 'test'
+  ...
+# Subtest: repair and charge are independent; no cost/no-op exploit
+ok 279 - repair and charge are independent; no cost/no-op exploit
+  ---
+  duration_ms: 0.245862
+  type: 'test'
+  ...
+# Subtest: stale revision, foreign owner and changed quote cannot spend marks
+ok 280 - stale revision, foreign owner and changed quote cannot spend marks
+  ---
+  duration_ms: 0.087028
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 0
+ok 281 - invalid/future ledger rejected without normalization loss 0
+  ---
+  duration_ms: 0.161958
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 1
+ok 282 - invalid/future ledger rejected without normalization loss 1
+  ---
+  duration_ms: 0.257028
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 2
+ok 283 - invalid/future ledger rejected without normalization loss 2
+  ---
+  duration_ms: 0.102781
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 3
+ok 284 - invalid/future ledger rejected without normalization loss 3
+  ---
+  duration_ms: 0.163791
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 4
+ok 285 - invalid/future ledger rejected without normalization loss 4
+  ---
+  duration_ms: 0.159314
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 5
+ok 286 - invalid/future ledger rejected without normalization loss 5
+  ---
+  duration_ms: 0.14974
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 6
+ok 287 - invalid/future ledger rejected without normalization loss 6
+  ---
+  duration_ms: 0.107559
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 7
+ok 288 - invalid/future ledger rejected without normalization loss 7
+  ---
+  duration_ms: 0.307853
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 8
+ok 289 - invalid/future ledger rejected without normalization loss 8
+  ---
+  duration_ms: 0.109952
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 9
+ok 290 - invalid/future ledger rejected without normalization loss 9
+  ---
+  duration_ms: 0.105005
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 10
+ok 291 - invalid/future ledger rejected without normalization loss 10
+  ---
+  duration_ms: 0.116281
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 11
+ok 292 - invalid/future ledger rejected without normalization loss 11
+  ---
+  duration_ms: 0.0879
+  type: 'test'
+  ...
+# Subtest: invalid/future ledger rejected without normalization loss 12
+ok 293 - invalid/future ledger rejected without normalization loss 12
+  ---
+  duration_ms: 0.116041
+  type: 'test'
+  ...
+# Subtest: machine upgrades have actual tradeoffs and cargo mass affects handling
+ok 294 - machine upgrades have actual tradeoffs and cargo mass affects handling
+  ---
+  duration_ms: 0.199083
+  type: 'test'
+  ...
+# Subtest: loaner tutorial is actually driven: gates, physical cargo, stop, permit only
+ok 295 - loaner tutorial is actually driven: gates, physical cargo, stop, permit only
+  ---
+  duration_ms: 17.920945
+  type: 'test'
+  ...
+# Subtest: parking at start or recovery never grants permit
+ok 296 - parking at start or recovery never grants permit
+  ---
+  duration_ms: 0.257819
+  type: 'test'
+  ...
+# Subtest: own driving consumes energy, persists damage, blocks garage transactions
+ok 297 - own driving consumes energy, persists damage, blocks garage transactions
+  ---
+  duration_ms: 3.917303
+  type: 'test'
+  ...
+# Subtest: course serialization is lossless and input counts cannot fast-forward
+ok 298 - course serialization is lossless and input counts cannot fast-forward
+  ---
+  duration_ms: 0.529269
+  type: 'test'
+  ...
+# Subtest: fixed timestep clamps motion before obstacles and never tunnels through
+ok 299 - fixed timestep clamps motion before obstacles and never tunnels through
+  ---
+  duration_ms: 2.035544
+  type: 'test'
+  ...
+# Subtest: overheat suppresses boost and power exhaustion does not teleport
+ok 300 - overheat suppresses boost and power exhaustion does not teleport
+  ---
+  duration_ms: 0.106797
+  type: 'test'
+  ...
+# Subtest: NPC logistics remains in its lane and actually yields to nearby driver
+ok 301 - NPC logistics remains in its lane and actually yields to nearby driver
+  ---
+  duration_ms: 0.377345
+  type: 'test'
+  ...
+# Subtest: profils : seize montures du catalogue, faiblesses citées exactement
+ok 302 - profils : seize montures du catalogue, faiblesses citées exactement
+  ---
+  duration_ms: 2.212655
+  type: 'test'
+  ...
+# Subtest: aucun animal par défaut : état neuf vide, ancienne sauvegarde sans monture
+ok 303 - aucun animal par défaut : état neuf vide, ancienne sauvegarde sans monture
+  ---
+  duration_ms: 17.280562
+  type: 'test'
+  ...
+# Subtest: recrutement explicite : refus sans preuve complète
+ok 304 - recrutement explicite : refus sans preuve complète
+  ---
+  duration_ms: 3.41902
+  type: 'test'
+  ...
+# Subtest: recrutement : rang, monture sans voie et preuve falsifiée refusés
+ok 305 - recrutement : rang, monture sans voie et preuve falsifiée refusés
+  ---
+  duration_ms: 1.752098
+  type: 'test'
+  ...
+# Subtest: événement déjà consommé : sans effet
+ok 306 - événement déjà consommé : sans effet
+  ---
+  duration_ms: 1.681744
+  type: 'test'
+  ...
+# Subtest: BOND plafonné à 5 par séance, avec identifiant de séance
+ok 307 - BOND plafonné à 5 par séance, avec identifiant de séance
+  ---
+  duration_ms: 2.318531
+  type: 'test'
+  ...
+# Subtest: fatigue : le lien ne la fait pas retomber, refus au seuil, charge exige une pause
+ok 308 - fatigue : le lien ne la fait pas retomber, refus au seuil, charge exige une pause
+  ---
+  duration_ms: 1.408282
+  type: 'test'
+  ...
+# Subtest: peur selon le BOND : feu sous 25 = panique et blessure, dès 25 = exercice
+ok 309 - peur selon le BOND : feu sous 25 = panique et blessure, dès 25 = exercice
+  ---
+  duration_ms: 2.601027
+  type: 'test'
+  ...
+# Subtest: blessure : refus au seuil ; soins distincts de la réparation, sans BOND
+ok 310 - blessure : refus au seuil ; soins distincts de la réparation, sans BOND
+  ---
+  duration_ms: 2.715175
+  type: 'test'
+  ...
+# Subtest: aire des convois occupée ou registre de mobilité invalide : aucune action
+ok 311 - aire des convois occupée ou registre de mobilité invalide : aucune action
+  ---
+  duration_ms: 1.071476
+  type: 'test'
+  ...
+# Subtest: sauvegarde : aller-retour, ancienne sauvegarde intacte, version future refusée
+ok 312 - sauvegarde : aller-retour, ancienne sauvegarde intacte, version future refusée
+  ---
+  duration_ms: 16.270928
+  type: 'test'
+  ...
+# Subtest: garage SSR : recrutement ordinaire, tournoi et prestige maximal verrouillés
+ok 313 - garage SSR : recrutement ordinaire, tournoi et prestige maximal verrouillés
+  ---
+  duration_ms: 467.101855
+  type: 'test'
+  ...
+# Subtest: adoption de l’élevage : preuve complète, devis exact et débit unique
+ok 314 - adoption de l’élevage : preuve complète, devis exact et débit unique
+  ---
+  duration_ms: 3.863764
+  type: 'test'
+  ...
+# Subtest: les trois réglages de la monture sont durables, locaux et sans effet sur le lien
+ok 315 - les trois réglages de la monture sont durables, locaux et sans effet sur le lien
+  ---
+  duration_ms: 2.671219
+  type: 'test'
+  ...
+# Subtest: V227 : peu d'ennemis par région, chacun à sa place (désert : 3 fouisseurs, aucun ailleurs)
+ok 316 - V227 : peu d'ennemis par région, chacun à sa place (désert : 3 fouisseurs, aucun ailleurs)
+  ---
+  duration_ms: 1.274105
+  type: 'test'
+  ...
+# Subtest: V227 : le fouisseur reste caché, prévient (tremblement), puis jaillit
+ok 317 - V227 : le fouisseur reste caché, prévient (tremblement), puis jaillit
+  ---
+  duration_ms: 67.199853
+  type: 'test'
+  ...
+# Subtest: V227 : à pied, on frappe une bête (E) ; village = repos ; lieux découverts
+ok 318 - V227 : à pied, on frappe une bête (E) ; village = repos ; lieux découverts
+  ---
+  duration_ms: 111.30562
+  type: 'test'
+  ...
+# Subtest: V227 : convoi attaqué par des pillards, les recrues le défendent
+ok 319 - V227 : convoi attaqué par des pillards, les recrues le défendent
+  ---
+  duration_ms: 1411.980284
+  type: 'test'
+  ...
+# Subtest: V227 : la traversée est rejouée par le registre (usure et énergie inscrites)
+ok 320 - V227 : la traversée est rejouée par le registre (usure et énergie inscrites)
+  ---
+  duration_ms: 1563.513721
+  type: 'test'
+  ...
+1..320
+# tests 320
+# suites 0
+# pass 320
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 230638.848907

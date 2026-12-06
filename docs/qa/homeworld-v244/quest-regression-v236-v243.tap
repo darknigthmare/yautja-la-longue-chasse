@@ -1,0 +1,425 @@
+TAP version 13
+# Subtest: V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+ok 1 - V236 checkpoint: interruption and replay preserve the exact state and continued inputs
+  ---
+  duration_ms: 1331.831815
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+ok 2 - V236 checkpoint: resume changes the lease, keeps reward identity and rejects the old tab
+  ---
+  duration_ms: 0.956802
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+ok 3 - V236 checkpoint: failed storage retains the previous confirmed record and a retry is safe
+  ---
+  duration_ms: 0.496609
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+ok 4 - V236 checkpoint: successful write with failed readback reconciles the exact attempt without overwriting a newer lease
+  ---
+  duration_ms: 0.634577
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+ok 5 - V236 checkpoint: corrupt, future, foreign and occupied records are never silently replaced
+  ---
+  duration_ms: 0.555377
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+ok 6 - V236 checkpoint: malformed commands, excessive duration, altered history and transfer writes are refused
+  ---
+  duration_ms: 0.439672
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+ok 7 - V236 checkpoint: changed vehicle, campaign owner or expedition inputs cannot resume against a new baseline
+  ---
+  duration_ms: 2.228248
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+ok 8 - V236 checkpoint: reward and vehicle wear form one pure save update, accepted only once
+  ---
+  duration_ms: 144.500562
+  type: 'test'
+  ...
+# Subtest: V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+ok 9 - V236 checkpoint: no-tick departure awards nothing, legacy setup and arbitrary snapshots are rejected
+  ---
+  duration_ms: 0.450419
+  type: 'test'
+  ...
+# Subtest: V242 old V241 cave visits stay peaceful and additional combat inputs cannot alter their historical state
+ok 10 - V242 old V241 cave visits stay peaceful and additional combat inputs cannot alter their historical state
+  ---
+  duration_ms: 1297.307472
+  type: 'test'
+  ...
+# Subtest: V242 setup and command versions reject incomplete upgrades, unknown bits and forged progression against campaign authority
+ok 11 - V242 setup and command versions reject incomplete upgrades, unknown bits and forged progression against campaign authority
+  ---
+  duration_ms: 2.599197
+  type: 'test'
+  ...
+# Subtest: V242 real cave combat, record and return reconstruct exactly from the persisted command stream
+ok 12 - V242 real cave combat, record and return reconstruct exactly from the persisted command stream
+  ---
+  duration_ms: 22505.041119
+  type: 'test'
+  ...
+# Subtest: V242 a pause return inside the cave forfeits unsecured loot while the physical clan return commits it once
+ok 13 - V242 a pause return inside the cave forfeits unsecured loot while the physical clan return commits it once
+  ---
+  duration_ms: 12119.857791
+  type: 'test'
+  ...
+# Subtest: V242 secure-return rules reject death, a disabled transport, caves and elite wilderness; accept the actual clan rooms
+ok 14 - V242 secure-return rules reject death, a disabled transport, caves and elite wilderness; accept the actual clan rooms
+  ---
+  duration_ms: 17.301877
+  type: 'test'
+  ...
+# Subtest: V242 campaign normalization preserves valid receipts and discards a foreign or malformed hunt ledger
+ok 15 - V242 campaign normalization preserves valid receipts and discards a foreign or malformed hunt ledger
+  ---
+  duration_ms: 3.006432
+  type: 'test'
+  ...
+# Subtest: V242 all ten regions have a real unlock path through their delivered survey and deep-hunt contracts
+ok 16 - V242 all ten regions have a real unlock path through their delivered survey and deep-hunt contracts
+  ---
+  duration_ms: 3.979127
+  type: 'test'
+  ...
+# Subtest: V243 opt-in captures authoritative discovery progress while historical V242 outings keep their exact revision
+ok 17 - V243 opt-in captures authoritative discovery progress while historical V242 outings keep their exact revision
+  ---
+  duration_ms: 1155.551968
+  type: 'test'
+  ...
+# Subtest: V243 a real expedition examines three clues, defeats its designated patrol and physically returns to the clan
+ok 18 - V243 a real expedition examines three clues, defeats its designated patrol and physically returns to the clan
+  ---
+  duration_ms: 21075.633127
+  type: 'test'
+  ...
+# {"nativeExpedition":"Forges → Désert de Verre → trois indices → patrouille → camp → clan","ticks":31578,"seconds":526.3,"distance":68359.39800003124,"health":16.859999999998024,"kills":["elite-glass-desert-approach-patrol-guard-1","elite-glass-desert-approach-patrol-guard-2","elite-glass-desert-approach-patrol-guard-3","elite-glass-desert-encounter-1-guard-1","elite-glass-desert-encounter-1-guard-2","elite-glass-desert-encounter-1-guard-3","elite-glass-desert-patrol-1-guard-1","elite-glass-desert-patrol-1-guard-2","elite-glass-desert-patrol-1-guard-3"],"stages":["discovery-glass-desert-site-1","discovery-glass-desert-site-2","discovery-glass-desert-site-3","discovery-glass-desert-hunt"],"rested":["elite-glass-desert-base-rest"]}
+# Subtest: V243 serialized checkpoints resume the exact examination, discoveries, enemies and physical return
+ok 19 - V243 serialized checkpoints resume the exact examination, discoveries, enemies and physical return
+  ---
+  duration_ms: 46064.957562
+  type: 'test'
+  ...
+# Subtest: V243 a safe partial return preserves the clue without awarding the unfinished contract
+ok 20 - V243 a safe partial return preserves the clue without awarding the unfinished contract
+  ---
+  duration_ms: 18611.788969
+  type: 'test'
+  ...
+# Subtest: V243 extraction inside the territory forfeits discoveries; the physical return rewards a completed contract once
+ok 21 - V243 extraction inside the territory forfeits discoveries; the physical return rewards a completed contract once
+  ---
+  duration_ms: 43494.724996
+  type: 'test'
+  ...
+# Subtest: V243 campaign normalization refuses foreign, invented and out-of-order discovery evidence
+ok 22 - V243 campaign normalization refuses foreign, invented and out-of-order discovery evidence
+  ---
+  duration_ms: 4.078447
+  type: 'test'
+  ...
+# Subtest: V243 the HUD advertises the same nearby interaction that E actually performs
+ok 23 - V243 the HUD advertises the same nearby interaction that E actually performs
+  ---
+  duration_ms: 17.205081
+  type: 'test'
+  ...
+# Subtest: V243 native E examination is interrupted by F and attacks, and consumes no old feature action
+ok 24 - V243 native E examination is interrupted by F and attacks, and consumes no old feature action
+  ---
+  duration_ms: 33.353369
+  type: 'test'
+  ...
+# Subtest: V243 parked cover agrees for combat hazards, field examinations and old rest interactions
+ok 25 - V243 parked cover agrees for combat hazards, field examinations and old rest interactions
+  ---
+  duration_ms: 26.358787
+  type: 'test'
+  ...
+# Subtest: V243 thirty stable sites give ten regional contracts four distinct ordered progressions and precise quarry destinations
+ok 26 - V243 thirty stable sites give ten regional contracts four distinct ordered progressions and precise quarry destinations
+  ---
+  duration_ms: 8.090143
+  type: 'test'
+  ...
+# Subtest: V243 every fieldwork site and its return route use the unchanged physical roads outside hazards
+ok 27 - V243 every fieldwork site and its return route use the unchanged physical roads outside hazards
+  ---
+  duration_ms: 2060.810197
+  type: 'test'
+  ...
+# Subtest: V243 an examination requires ninety held simulation ticks and cannot repeat while E stays down
+ok 28 - V243 an examination requires ninety held simulation ticks and cannot repeat while E stays down
+  ---
+  duration_ms: 5.982176
+  type: 'test'
+  ...
+# Subtest: V243 release, motion, damage, fighting, mobility, discontinuity and hazards interrupt the current examination
+ok 29 - V243 release, motion, damage, fighting, mobility, discontinuity and hazards interrupt the current examination
+  ---
+  duration_ms: 5.793573
+  type: 'test'
+  ...
+# Subtest: V243 nearby blocked, mounted, threatened, invalid or wrong-region actors cannot complete a field study
+ok 30 - V243 nearby blocked, mounted, threatened, invalid or wrong-region actors cannot complete a field study
+  ---
+  duration_ms: 0.844493
+  type: 'test'
+  ...
+# Subtest: V243 an announced or active residual regional hazard prevents examination after its enemy is dead
+ok 31 - V243 an announced or active residual regional hazard prevents examination after its enemy is dead
+  ---
+  duration_ms: 1.602315
+  type: 'test'
+  ...
+# Subtest: V243 all ten contracts finish through their own four-stage sequence, without awarding anything at the site
+ok 32 - V243 all ten contracts finish through their own four-stage sequence, without awarding anything at the site
+  ---
+  duration_ms: 30.100146
+  type: 'test'
+  ...
+# Subtest: V243 tracks refuse out-of-order examination and require two distinct kills from the designated patrol
+ok 33 - V243 tracks refuse out-of-order examination and require two distinct kills from the designated patrol
+  ---
+  duration_ms: 4.030715
+  type: 'test'
+  ...
+# Subtest: V243 a boss killed before its survey stays uncredited; safe return preserves the survey for a fresh hunt
+ok 34 - V243 a boss killed before its survey stays uncredited; safe return preserves the survey for a fresh hunt
+  ---
+  duration_ms: 3.966879
+  type: 'test'
+  ...
+# Subtest: V243 safe approaches accumulate actual continuous foot motion and reset on transport, injury or discontinuity
+ok 35 - V243 safe approaches accumulate actual continuous foot motion and reset on transport, injury or discontinuity
+  ---
+  duration_ms: 5.654783
+  type: 'test'
+  ...
+# Subtest: V243 recovery in the ruins accepts the neutralized automaton giant, never the organic boss
+ok 36 - V243 recovery in the ruins accepts the neutralized automaton giant, never the organic boss
+  ---
+  duration_ms: 3.699086
+  type: 'test'
+  ...
+# Subtest: V243 settlement is owner-bound, immutable, safe-return-only and deduplicated across runs and reloads
+ok 37 - V243 settlement is owner-bound, immutable, safe-return-only and deduplicated across runs and reloads
+  ---
+  duration_ms: 3.578353
+  type: 'test'
+  ...
+# Subtest: V243 campaign/setup validation rejects missing prerequisites, unknown stages, foreign owners and malformed ledgers
+ok 38 - V243 campaign/setup validation rejects missing prerequisites, unknown stages, foreign owners and malformed ledgers
+  ---
+  duration_ms: 0.580034
+  type: 'test'
+  ...
+# Subtest: V243 identical held inputs and serialized mid-examination snapshots produce identical evidence
+ok 39 - V243 identical held inputs and serialized mid-examination snapshots produce identical evidence
+  ---
+  duration_ms: 1.906824
+  type: 'test'
+  ...
+# Subtest: V242 progression is explicit, strictly validated and gates every elite region by rank, report and delivered deep contract
+ok 40 - V242 progression is explicit, strictly validated and gates every elite region by rank, report and delivered deep contract
+  ---
+  duration_ms: 2.055118
+  type: 'test'
+  ...
+# Subtest: V242 all twenty cave floors have collision-safe fauna, ten deep bosses and a protected initial grace period
+ok 41 - V242 all twenty cave floors have collision-safe fauna, ten deep bosses and a protected initial grace period
+  ---
+  duration_ms: 1867.178767
+  type: 'test'
+  ...
+# Subtest: V242 ten elite maps safely place twenty-four patrol enemies and three boss grades each
+ok 42 - V242 ten elite maps safely place twenty-four patrol enemies and three boss grades each
+  ---
+  duration_ms: 5.341751
+  type: 'test'
+  ...
+# Subtest: V242 forward melee kills through timed commands, freezes inactive zones and leaves input snapshots immutable
+ok 43 - V242 forward melee kills through timed commands, freezes inactive zones and leaves input snapshots immutable
+  ---
+  duration_ms: 3.308636
+  type: 'test'
+  ...
+# Subtest: V242 plasma uses its cooldown and finite energy, and neither weapon damages through a solid wall
+ok 44 - V242 plasma uses its cooldown and finite energy, and neither weapon damages through a solid wall
+  ---
+  duration_ms: 0.579423
+  type: 'test'
+  ...
+# Subtest: V242 anticipation freezes aim and allows walking clear before the attack
+ok 45 - V242 anticipation freezes aim and allows walking clear before the attack
+  ---
+  duration_ms: 0.720435
+  type: 'test'
+  ...
+# Subtest: V242 a strike damages at most once and respects physical cover using the same displayed hit shape
+ok 46 - V242 a strike damages at most once and respects physical cover using the same displayed hit shape
+  ---
+  duration_ms: 0.381675
+  type: 'test'
+  ...
+# Subtest: V242 evasion is edge triggered, costs stamina and sweeps against walls
+ok 47 - V242 evasion is edge triggered, costs stamina and sweeps against walls
+  ---
+  duration_ms: 0.721287
+  type: 'test'
+  ...
+# Subtest: V242 live and dormant bosses block bodies and swept evasion without trapping an overlapping hunter
+ok 48 - V242 live and dormant bosses block bodies and swept evasion without trapping an overlapping hunter
+  ---
+  duration_ms: 0.261134
+  type: 'test'
+  ...
+# Subtest: V242 bosses expose recovery weaknesses and cross two real health phases
+ok 49 - V242 bosses expose recovery weaknesses and cross two real health phases
+  ---
+  duration_ms: 0.456978
+  type: 'test'
+  ...
+# Subtest: V242 a charge hurts only when its moving body arrives, not along its future telegraph
+ok 50 - V242 a charge hurts only when its moving body arrives, not along its future telegraph
+  ---
+  duration_ms: 0.332472
+  type: 'test'
+  ...
+# Subtest: V242 a leashed enemy returns and heals only after reaching its home
+ok 51 - V242 a leashed enemy returns and heals only after reaching its home
+  ---
+  duration_ms: 0.90244
+  type: 'test'
+  ...
+# Subtest: V242 world boss stays sealed until both named dominants are defeated and uses distinct slam/ring patterns
+ok 52 - V242 world boss stays sealed until both named dominants are defeated and uses distinct slam/ring patterns
+  ---
+  duration_ms: 1.049572
+  type: 'test'
+  ...
+# Subtest: V242 quests require their own floor evidence and are ready before they are returned
+ok 53 - V242 quests require their own floor evidence and are ready before they are returned
+  ---
+  duration_ms: 2.181638
+  type: 'test'
+  ...
+# Subtest: V242 settlement denies carried rewards on rescue/death and deduplicates delivered contracts and named trophies across runs
+ok 54 - V242 settlement denies carried rewards on rescue/death and deduplicates delivered contracts and named trophies across runs
+  ---
+  duration_ms: 1.437557
+  type: 'test'
+  ...
+# Subtest: V242 serialized command replay reconstructs exact HP, phases, cooldowns and quarry evidence
+ok 55 - V242 serialized command replay reconstructs exact HP, phases, cooldowns and quarry evidence
+  ---
+  duration_ms: 1.891211
+  type: 'test'
+  ...
+# Subtest: V242 combat effects belong to a scene and are cleared across a level change or a suspended visit
+ok 56 - V242 combat effects belong to a scene and are cleared across a level change or a suspended visit
+  ---
+  duration_ms: 1.979494
+  type: 'test'
+  ...
+# Subtest: V242 failed path requests are throttled instead of recomputed at every step
+ok 57 - V242 failed path requests are throttled instead of recomputed at every step
+  ---
+  duration_ms: 1.725461
+  type: 'test'
+  ...
+# Subtest: V241 catalogue has 21 safe entrances and 31 independently addressable levels in the ten existing regions
+ok 58 - V241 catalogue has 21 safe entrances and 31 independently addressable levels in the ten existing regions
+  ---
+  duration_ms: 7.455877
+  type: 'test'
+  ...
+# Subtest: V241 every entrance accepts E, preserves its exterior point, and returns to that exact point without visiting lower floors
+ok 59 - V241 every entrance accepts E, preserves its exterior point, and returns to that exact point without visiting lower floors
+  ---
+  duration_ms: 379.324698
+  type: 'test'
+  ...
+# Subtest: V241 regional routes and the short natural approaches reach every real threshold without crossing assembled walls
+ok 60 - V241 regional routes and the short natural approaches reach every real threshold without crossing assembled walls
+  ---
+  duration_ms: 802.518755
+  type: 'test'
+  ...
+# Subtest: V241 transitions descend and ascend real local maps, retain original return point and suppress a held E
+ok 61 - V241 transitions descend and ascend real local maps, retain original return point and suppress a held E
+  ---
+  duration_ms: 21.797913
+  type: 'test'
+  ...
+# Subtest: V241 entrances refuse mounted, moving, threatened, distant and terminal hunters; F retains priority
+ok 62 - V241 entrances refuse mounted, moving, threatened, distant and terminal hunters; F retains priority
+  ---
+  duration_ms: 114.275944
+  type: 'test'
+  ...
+# Subtest: V241 local simulation freezes exterior actors and transport resources, never mutates the previous state
+ok 63 - V241 local simulation freezes exterior actors and transport resources, never mutates the previous state
+  ---
+  duration_ms: 21.538713
+  type: 'test'
+  ...
+# Subtest: V241 swept local collision blocks walls, voids and teleport segments while preserving connected routes
+ok 64 - V241 swept local collision blocks walls, voids and teleport segments while preserving connected routes
+  ---
+  duration_ms: 90.093196
+  type: 'test'
+  ...
+# Subtest: V241 marks and sheltered rests are once per outing, survive a level revisit, and grant no invented loot or honour
+ok 65 - V241 marks and sheltered rests are once per outing, survive a level revisit, and grant no invented loot or honour
+  ---
+  duration_ms: 21.003285
+  type: 'test'
+  ...
+# Subtest: V241 old village approach points cannot refill or repair the waiting vehicle
+ok 66 - V241 old village approach points cannot refill or repair the waiting vehicle
+  ---
+  duration_ms: 457.241923
+  type: 'test'
+  ...
+# Subtest: V241 hall service doors restore the exterior before emitting real village or capital events
+ok 67 - V241 hall service doors restore the exterior before emitting real village or capital events
+  ---
+  duration_ms: 193.038773
+  type: 'test'
+  ...
+# Subtest: V241 recorded commands reproduce an entered interior exactly across checkpoint persistence and keep local guidance separate
+ok 68 - V241 recorded commands reproduce an entered interior exactly across checkpoint persistence and keep local guidance separate
+  ---
+  duration_ms: 1270.204869
+  type: 'test'
+  ...
+# Subtest: V241 opt-in validates complete versions and preserves old departure/checkpoint semantics
+ok 69 - V241 opt-in validates complete versions and preserves old departure/checkpoint semantics
+  ---
+  duration_ms: 21.786221
+  type: 'test'
+  ...
+1..69
+# tests 69
+# suites 0
+# pass 69
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 199629.94711

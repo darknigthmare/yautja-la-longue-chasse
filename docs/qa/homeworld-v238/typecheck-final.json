@@ -1,0 +1,37 @@
+{
+  "strict": true,
+  "checkedTargets": [
+    "app/game/HomeworldOpenWorldV225.tsx",
+    "app/game/homeworldTraversalRendererV231.ts",
+    "app/game/systems/homeworldTraversalTransportGuidanceV238.ts",
+    "app/game/systems/homeworldTraversalParkingV238.ts",
+    "app/game/systems/homeworldOpenWorldV225.ts",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts",
+    "app/game/MobilityGarage.tsx",
+    "app/game/systems/mobility/ledger.ts",
+    "app/game/systems/mobility/mountsV153.ts",
+    "app/game/GameClient.tsx",
+    "app/dev/campaign-exercise.tsx",
+    "app/dev/updates.ts",
+    "tests/browser/homeworld-traversal-v236.fixture.tsx"
+  ],
+  "sourceSha256": {
+    "app/game/HomeworldOpenWorldV225.tsx": "c7e475618e753e83cf6cfb5f96374310e487e109e7cad271562ae2ac98472b8b",
+    "app/game/homeworldTraversalRendererV231.ts": "4c7b329a0f3b3d0ed1367a4f4b29e3116bb79bb2daa96d915c55cee7a74e1418",
+    "app/game/systems/homeworldTraversalTransportGuidanceV238.ts": "6269351badddc578a655459804b43bc4f87f0ddfd8752145368023966a9bb593",
+    "app/game/systems/homeworldTraversalParkingV238.ts": "d3d308281d4a5098c506405cca0a33f927fadc94cb3939c5b0316cdb4fe4dec3",
+    "app/game/systems/homeworldOpenWorldV225.ts": "3e260b8c645cc0e59bf565b0176cf9681693529da2ba37dfef9ea294a8f5b478",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts": "34b23498673275a4166810f506bc073a777797bf1b96989edc0da4971a846db6",
+    "app/game/MobilityGarage.tsx": "e8b09a7be0a8f4709a856a7171aa8947ea808b61afbaa1407452e39928c5511c",
+    "app/game/systems/mobility/ledger.ts": "45d5af51a9a920b888d4bd162541384b97012f71d17f81ea3c055621b72d9d98",
+    "app/game/systems/mobility/mountsV153.ts": "3e0f15972960981c94d4864ff03d244809ad13f35cca0b33237cfca75cca2830",
+    "app/game/GameClient.tsx": "7303ec7867170c254427d4b8c27ca5dc48363ba3f656e6fa21fce1f087009d64",
+    "app/dev/campaign-exercise.tsx": "02a5ec78a71779a45b85035f06eba70f9ad3e8f0e7519684cb725b179ac0eaaf",
+    "app/dev/updates.ts": "7b0619b1b4d6aaefa221543590e8f7e6e5534f4008f6b1d72a190c6b42e62184",
+    "tests/browser/homeworld-traversal-v236.fixture.tsx": "5b444471a26aeb454a7d16d431496b428c60ef39f208e6dc5c7a41eb704be940"
+  },
+  "dependencySourceFiles": 2304,
+  "diagnostics": [],
+  "limitation": "Syntactic and semantic diagnostics for listed changed targets only; dependencies resolved with their real declarations but their implementation bodies are not checked globally. This includes the real GameClient.tsx; the full application build is excluded.",
+  "sourceHashesVerifiedAfterCheck": true
+}

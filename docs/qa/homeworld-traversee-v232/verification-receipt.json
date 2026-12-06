@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-04",
+  "baseHead": "a7840447388ec58c532ba6e0a3288475f177960b",
+  "node": "v24.22.3",
+  "nextBuildId": "To9CWeq8vAOzrmunl_97d",
+  "build": {
+    "command": "NODE_OPTIONS=--max-old-space-size=8192 node scripts/build-production-v94.mjs",
+    "exitCode": 0,
+    "log": "build-production.log",
+    "scope": "complete Next production build and TypeScript; native-host guards skipped outside their Vercel root",
+    "rawLog": "build-production.raw.log.gz",
+    "rawLogSha256": "a9fa02c97f1709f9502d0d803f6cb2fb4c5b593cd7d08c31879319c9376b798b",
+    "readableLogNormalization": "terminal progress carriage returns and trailing whitespace only"
+  },
+  "tests": {
+    "files": 6,
+    "tests": 37,
+    "passed": 37,
+    "failed": 0,
+    "skipped": 0,
+    "log": "tests.log"
+  },
+  "lint": {
+    "sourceFiles": 10,
+    "exitCode": 0,
+    "diagnostics": 0,
+    "log": "lint.log"
+  },
+  "preview": {
+    "kind": "sites-preview-managed",
+    "runtime": "existing Next production entry point",
+    "route": "/dev?lieu=dev-homeworld-open",
+    "publicDeployment": false
+  },
+  "sourceSha256": {
+    "app/dev/campaign-exercise.tsx": "3a653adfd66ac0c26cb93d431ef3eb4b9bc5e622b4fbfd396223c75bc510801f",
+    "app/dev/session.module.css": "c47a0608b8f3b5a2e939458e1a55f6ae93a19c18af3c72b967fc81fd273a0dbf",
+    "app/dev/updates.ts": "b793fe8a441346ddef2ec405ba071dcccf36b7d5aee01a8f7ce66e10e65f0bb7",
+    "app/game/HomeworldOpenWorldV225.tsx": "fc20a3416f531dce5d529268564a3ec30909cd16f25ea1d43137cd17748d1ece",
+    "app/game/HomeworldOpenWorldV231.module.css": "92dad2d7aac5646dc49474ea03f13e25148ae8d10e3825bcc411d127f6831706",
+    "app/game/MobilityGarage.tsx": "b92f3d2d5e976f1e8e186569fd900eb9800dda335a780e45495a3eb95e265a06",
+    "app/game/homeworldTraversalAtmosphereV232.ts": "e073f940c0a2cd6a5d72d6a62f29550ab6891f5c6ec5388ee11877d76e040681",
+    "app/game/homeworldTraversalRampProjectionV232.ts": "935fc132469145ea375ec7329b941a5b635107f5426157e725b3ba3ea28e9574",
+    "app/game/homeworldTraversalRendererV231.ts": "c74500bb7d7530bd398e02b7baa04d899b337866c9514326f472544d595ef8d7",
+    "app/game/systems/homeworldExplorationV232.ts": "157a2a17c670b6090d2fffdf376de8667e36a30b31f23b64413a657fcf5ed738",
+    "app/game/systems/homeworldOpenWorldV225.ts": "e4d530ea180696172f453a81c633c38c7cfaccb6be953f7d241fec937d39da9f",
+    "app/game/systems/homeworldWildsV229.ts": "f794a4c6b76621e0b74ca529b30598f33c42ac3e87540e9d7dabcfde846f71a9"
+  }
+}

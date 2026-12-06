@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: V244 supplies twenty distinct stories per region, with real acts, exclusive decisions and valid chapter dependencies
+ok 1 - V244 supplies twenty distinct stories per region, with real acts, exclusive decisions and valid chapter dependencies
+  ---
+  duration_ms: 4.441905
+  type: 'test'
+  ...
+# Subtest: V244 every act has a supported physical destination, all initial sites are distinct, and twenty hall returns fit clear of portals
+ok 2 - V244 every act has a supported physical destination, all initial sites are distinct, and twenty hall returns fit clear of portals
+  ---
+  duration_ms: 26445.687507
+  type: 'test'
+  ...
+# Subtest: V244 starts only new opted-in outings and rejects malformed, foreign or historically incompatible inputs
+ok 3 - V244 starts only new opted-in outings and rejects malformed, foreign or historically incompatible inputs
+  ---
+  duration_ms: 55.864377
+  type: 'test'
+  ...
+# Subtest: V244 discovery requires a stationary held action and a release prevents one E from consuming subsequent acts
+ok 4 - V244 discovery requires a stationary held action and a release prevents one E from consuming subsequent acts
+  ---
+  duration_ms: 255.08721
+  type: 'test'
+  ...
+# Subtest: V244 danger, movement, damage and an unavailable elite authorization cannot validate field work
+ok 5 - V244 danger, movement, damage and an unavailable elite authorization cannot validate field work
+  ---
+  duration_ms: 52.665295
+  type: 'test'
+  ...
+# Subtest: V244 an E hold that completed a story act cannot also open a portal or validate a V243 clue
+ok 6 - V244 an E hold that completed a story act cannot also open a portal or validate a V243 clue
+  ---
+  duration_ms: 62.894773
+  type: 'test'
+  ...
+# Subtest: V244 each choice requires its local act, changes exactly the next action and persists a mutually exclusive flag
+ok 7 - V244 each choice requires its local act, changes exactly the next action and persists a mutually exclusive flag
+  ---
+  duration_ms: 7696.169311
+  type: 'test'
+  ...
+# Subtest: V244 unfinished chapters stay hidden, while a field-completed chapter opens its sequel during the same outing
+ok 8 - V244 unfinished chapters stay hidden, while a field-completed chapter opens its sequel during the same outing
+  ---
+  duration_ms: 79.790453
+  type: 'test'
+  ...
+# Subtest: V244 normalization and settlement preserve partial choices, award once, and discard unreported death/rescue progress
+ok 9 - V244 normalization and settlement preserve partial choices, award once, and discard unreported death/rescue progress
+  ---
+  duration_ms: 20.96566
+  type: 'test'
+  ...
+# Subtest: V244 a fresh native quarry is required for a hunt, even after ordinary enemies died, and its kill does not pay an old contract
+ok 10 - V244 a fresh native quarry is required for a hunt, even after ordinary enemies died, and its kill does not pay an old contract
+  ---
+  duration_ms: 27.280768
+  type: 'test'
+  ...
+# Subtest: V244 a full quest walks native roads, both cave levels and the hall, while recording its local decision
+ok 11 - V244 a full quest walks native roads, both cave levels and the hall, while recording its local decision
+  ---
+  duration_ms: 21030.18096
+  type: 'test'
+  ...
+# {"nativeQuest":"Le traîneau revenu vide","acts":6,"ticks":29206,"seconds":486.76666666666665,"distance":64636.158333348954,"health":100,"choices":{"s3":"b"},"visited":["cave-ash-marches-upper","cave-ash-marches-lower","clan-cendre-cour-hall"]}
+# Subtest: V244 the saved command stream restores an unfinished hold, the selected branch and exact final state
+ok 12 - V244 the saved command stream restores an unfinished hold, the selected branch and exact final state
+  ---
+  duration_ms: 50339.946971
+  type: 'test'
+  ...
+# Subtest: V244 only the physical hall return commits a completed quest, and saving/reloading cannot award it again
+ok 13 - V244 only the physical hall return commits a completed quest, and saving/reloading cannot award it again
+  ---
+  duration_ms: 38720.184924
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150106.681517

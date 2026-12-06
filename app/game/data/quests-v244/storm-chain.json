@@ -1,0 +1,2234 @@
+[
+  {
+    "id": "storm-chain-q01",
+    "regionId": "storm-chain",
+    "number": 1,
+    "title": "Une plume contre le vent",
+    "tier": "surface",
+    "arc": {
+      "id": "storm-chain-arc-a",
+      "title": "Sous l’aile du troisième vent",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Rha’thar trouve une plume rigide sur le versant opposé au dernier passage du planeur."
+    },
+    "premise": "Le chasseur croit que la créature a changé de direction derrière lui. La plume peut avoir suivi un courant qu’il ne lisait pas depuis sa crête.",
+    "giver": {
+      "name": "Rha’thar",
+      "role": "Chasseur de retour",
+      "motive": "Reprendre une approche choisie sans donner à la proie une ruse imaginaire.",
+      "limitedKnowledge": "Il a vu la silhouette partir, pas la plume se détacher."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La plume déposée",
+        "objective": "Examiner l’usure du bord et les grains retenus.",
+        "revelation": "Le dépôt ne correspond pas au versant du départ.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le vent de dessous",
+        "objective": "Observer les poussières qui remontent sous la corniche.",
+        "revelation": "Un courant inférieur traverse la direction dominante.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "La route de la plume",
+        "objective": "Choisir entre lire les dépôts et observer les courants.",
+        "revelation": "La trace détachée ne suit plus nécessairement son propriétaire.",
+        "choices": [
+          {
+            "label": "Comparer les dépôts",
+            "consequence": "Tu privilégies les surfaces touchées par la plume.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les dépôts sur les appuis du passage profond.",
+            "id": "a",
+            "flag": "storm-chain-q01:a"
+          },
+          {
+            "label": "Suivre l’air",
+            "consequence": "Tu privilégies le trajet offert au fragment.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les poussières depuis le retrait inférieur.",
+            "id": "b",
+            "flag": "storm-chain-q01:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le second fragment",
+        "objective": "Relever un fragment semblable resté contre une paroi.",
+        "revelation": "Les deux pièces ont suivi le même courant secondaire.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une direction rectifiée",
+        "objective": "Rapporter à Rha’thar ce qui appartient au vent.",
+        "revelation": "Le perchoir réel de la créature reste à retrouver.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le perchoir qui n’était pas vide poursuivra la présence réelle.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Rha’thar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : une trace détachée peut raconter le milieu après avoir quitté la proie.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Rha’thar tourne la plume puis laisse le vent saisir son bord.",
+      "line": "Elle ne revenait pas. Cette plume, oui.",
+      "environmentalCue": "La poussière monte sous un courant qui descend au-dessus."
+    }
+  },
+  {
+    "id": "storm-chain-q02",
+    "regionId": "storm-chain",
+    "number": 2,
+    "title": "Le perchoir qui n’était pas vide",
+    "tier": "surface",
+    "arc": {
+      "id": "storm-chain-arc-a",
+      "title": "Sous l’aile du troisième vent",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "storm-chain-q01"
+    ],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Drak’esh distingue une ombre sur un perchoir qu’elle croyait abandonné après l’envol."
+    },
+    "premise": "La veilleuse pense voir un second planeur. Le joueur doit vérifier si la première créature est revenue par un angle invisible ou si l’ombre vient du terrain.",
+    "giver": {
+      "name": "Drak’esh",
+      "role": "Veilleuse",
+      "motive": "Conserver une veille fiable avant de recommander l’approche d’un chasseur.",
+      "limitedKnowledge": "Elle observe le sommet, jamais la face inférieure du perchoir."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "L’ombre immobile",
+        "objective": "Observer l’ombre pendant les variations du vent.",
+        "revelation": "Son bord change sans qu’une aile se déploie.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le dessous du perchoir",
+        "objective": "Examiner les griffures et les abris sous la plateforme.",
+        "revelation": "Une position inférieure permet de rester hors du regard.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La griffe de passage",
+        "objective": "Relever un fragment de kératine déjà détaché.",
+        "revelation": "Le passage inférieur est récent, sans prouver un second individu.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "La présence à vérifier",
+        "objective": "Choisir une confrontation actuelle ou une observation du retrait.",
+        "revelation": "L’ombre et le corps doivent être distingués avant de parler de couple.",
+        "choices": [
+          {
+            "label": "Rencontrer le planeur",
+            "consequence": "Tu assumes une chasse dans la galerie d’approche.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le planeur régional près de son passage inférieur.",
+            "id": "a",
+            "flag": "storm-chain-q02:a"
+          },
+          {
+            "label": "Observer la remontée",
+            "consequence": "Tu privilégies le trajet entre les deux positions.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la remontée depuis le renfoncement profond.",
+            "id": "b",
+            "flag": "storm-chain-q02:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le perchoir retourné",
+        "objective": "Établir comment le corps rejoint la face visible.",
+        "revelation": "Un seul individu peut occuper successivement les deux positions.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Un regard incomplet",
+        "objective": "Rapporter à Drak’esh l’occupation réelle et l’ombre trompeuse.",
+        "revelation": "Le récit conserve une présence confirmée sans multiplier les proies.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Sous l’aile du troisième vent confrontera la chasse à ce trajet caché.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Drak’esh."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un poste de veille peut manquer un corps qui change de face plutôt que de lieu.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Drak’esh incline sa visière sous le perchoir au lieu de suivre le ciel.",
+      "line": "Il n’était peut-être jamais parti d’ici.",
+      "environmentalCue": "Des griffures fraîches rejoignent le dessous de la plateforme."
+    }
+  },
+  {
+    "id": "storm-chain-q03",
+    "regionId": "storm-chain",
+    "number": 3,
+    "title": "Sous l’aile du troisième vent",
+    "tier": "surface",
+    "arc": {
+      "id": "storm-chain-arc-a",
+      "title": "Sous l’aile du troisième vent",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "storm-chain-q02"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les relevés du perchoir montrent une troisième direction d’approche entre les courants."
+    },
+    "premise": "Vhar’ko veut que le joueur choisisse son épreuve après avoir compris la plume, l’ombre et le corps. Le planeur garde des options malgré ce savoir.",
+    "giver": {
+      "name": "Vhar’ko",
+      "role": "Pisteur du clan",
+      "motive": "Faire éprouver une lecture du vent sans promettre de maîtriser la créature.",
+      "limitedKnowledge": "Il connaît les courants habituels, pas la décision du planeur au contact."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les trois directions",
+        "objective": "Comparer le départ, le dépôt de plume et la remontée.",
+        "revelation": "Les trois mouvements n’appartiennent pas au même instant.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "L’approche visible",
+        "objective": "Observer le perchoir depuis l’angle du chasseur initial.",
+        "revelation": "Le courant secondaire masque une partie de la remontée.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le retrait disponible",
+        "objective": "Examiner les passages qui restent ouverts au corps.",
+        "revelation": "Une sortie basse subsiste même quand le sommet paraît fermé.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Choisir l’épreuve",
+        "objective": "Décider entre rencontre préparée et observation du détour.",
+        "revelation": "Comprendre le trajet ne donne pas une victoire par avance.",
+        "choices": [
+          {
+            "label": "Affronter après lecture",
+            "consequence": "Tu assumes la chasse et son risque présent.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le planeur de galerie après repérage de l’issue basse.",
+            "id": "a",
+            "flag": "storm-chain-q03:a"
+          },
+          {
+            "label": "Observer le détour",
+            "consequence": "Tu privilégies la décision de la créature.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux sorties depuis l’abri profond.",
+            "id": "b",
+            "flag": "storm-chain-q03:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère du souffle",
+        "objective": "Reprendre le repère détaché placé près du courant secondaire.",
+        "revelation": "Le vent change avant que le sommet retrouve son calme.",
+        "id": "s5"
+      },
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le premier poste repris",
+        "objective": "Relire le perchoir depuis le point initial.",
+        "revelation": "Le regard dispose désormais d’une explication sans tout voir.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une chasse dans plusieurs vents",
+        "objective": "Rapporter à Vhar’ko la méthode et la limite conservée.",
+        "revelation": "L’arc reconnaît l’épreuve choisie sans attribuer de vol au joueur.",
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance garde la confrontation ou l’observation finale et les trois directions distinguées.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Méthode reconnue par Vhar’ko."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : le savoir d’un pisteur prépare une chasse sans décider du mouvement de sa proie.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vhar’ko trace trois directions avec deux doigts puis son poignet.",
+      "line": "Le troisième vent passe sous ta certitude.",
+      "environmentalCue": "Le perchoir semble calme alors que la poussière remonte dessous."
+    }
+  },
+  {
+    "id": "storm-chain-q04",
+    "regionId": "storm-chain",
+    "number": 4,
+    "title": "La pierre du troisième abri",
+    "tier": "surface",
+    "arc": {
+      "id": "storm-chain-arc-c",
+      "title": "La promesse du troisième abri",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Rhaz’ta découvre une pierre de lest gravée sous l’entrée d’un ancien abri."
+    },
+    "premise": "Le porteur reconnaît le signe d’une promesse de passage, mais le lest a été déplacé. Il veut savoir si l’engagement fut abandonné ou tenu ailleurs.",
+    "giver": {
+      "name": "Rhaz’ta",
+      "role": "Porteur",
+      "motive": "Comprendre ce qu’un prédécesseur garantissait avant d’en reprendre le signe.",
+      "limitedKnowledge": "Il connaît l’usage local du signe, pas celui qui l’a gravé."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le signe sous le poids",
+        "objective": "Examiner la face gravée et ses marques de contact.",
+        "revelation": "La pierre n’a pas toujours reposé dans cette orientation.",
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "choose",
+        "title": "L’engagement déplacé",
+        "objective": "Choisir la lecture de l’usure ou du trajet.",
+        "revelation": "Le déplacement du signe ne prouve pas une promesse rompue.",
+        "choices": [
+          {
+            "label": "Lire l’ancien appui",
+            "consequence": "Tu privilégies la place du lest avant son déplacement.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les dépôts de contact sur la pierre et le sol.",
+            "id": "a",
+            "flag": "storm-chain-q04:a"
+          },
+          {
+            "label": "Observer les abris",
+            "consequence": "Tu privilégies les routes possibles du retour.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les passages entre le troisième abri et la galerie supérieure.",
+            "id": "b",
+            "flag": "storm-chain-q04:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La ligature ancienne",
+        "objective": "Relever une ligature détachée qui correspond au lest.",
+        "revelation": "La pierre servait aussi à retenir un équipement de retour.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le logement inférieur",
+        "objective": "Comparer la ligature à un point d’appui sous l’abri.",
+        "revelation": "Le signe a pu suivre un passage devenu plus bas.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une promesse à situer",
+        "objective": "Rapporter à Rhaz’ta l’usage probable sans attribuer de faute.",
+        "revelation": "Le dessous de l’abri permettra de chercher ce qui fut réellement garanti.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Ce que l’abri promettait poursuivra l’ancien logement.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Rhaz’ta."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un signe de passage engage son auteur dans une situation précise, pas tous ses descendants.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Rhaz’ta retourne la pierre pour laisser le signe visible.",
+      "line": "Qu’est-ce qu’il tenait quand il a gravé cela ?",
+      "environmentalCue": "La face portant le signe a frotté contre une ancienne ligature."
+    }
+  },
+  {
+    "id": "storm-chain-q05",
+    "regionId": "storm-chain",
+    "number": 5,
+    "title": "La lame qui chantait faux",
+    "tier": "surface",
+    "arc": {
+      "id": "storm-chain-arc-d",
+      "title": "La lame qui chantait faux",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Tha’tar reçoit une lame dont le son a changé après une traversée orageuse."
+    },
+    "premise": "Le propriétaire vante une arme transformée par l’orage. Tha’tar veut identifier la déformation réelle avant que le récit transforme un défaut en pouvoir.",
+    "giver": {
+      "name": "Tha’tar",
+      "role": "Artisane des balises",
+      "motive": "Distinguer une arme altérée d’une amélioration proclamée.",
+      "limitedKnowledge": "Elle connaît le métal avant le départ, pas les chocs subis en route."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le fil inchangé",
+        "objective": "Comparer le tranchant et le dos de la lame.",
+        "revelation": "Le son a changé malgré un fil presque intact.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le souffle dans la garde",
+        "objective": "Observer les vibrations près des ouvertures de la garde.",
+        "revelation": "Le vent fait sonner une pièce desserrée.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le son et la matière",
+        "objective": "Choisir l’examen de la fixation ou des marques d’impact.",
+        "revelation": "Un bruit spectaculaire ne mesure pas la qualité d’une arme.",
+        "choices": [
+          {
+            "label": "Examiner la garde",
+            "consequence": "Tu privilégies l’origine mécanique du son.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les points de contact de la garde dans l’abri inférieur.",
+            "id": "a",
+            "flag": "storm-chain-q05:a"
+          },
+          {
+            "label": "Retrouver l’éclat",
+            "consequence": "Tu privilégies le choc qui a précédé le changement.",
+            "nextActivity": "recover",
+            "nextObjective": "Relever l’éclat de fixation tombé dans la galerie profonde.",
+            "id": "b",
+            "flag": "storm-chain-q05:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La fixation tordue",
+        "objective": "Comparer l’éclat au déplacement de la garde.",
+        "revelation": "Un choc latéral explique le chant sans démontrer sa cause exacte.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Un changement sans miracle",
+        "objective": "Rapporter à Tha’tar la déformation établie.",
+        "revelation": "Une seconde étude cherchera le lieu du choc plutôt qu’un pouvoir de foudre.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "L’acier contre la pierre poursuivra la déformation matérielle.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Tha’tar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : une arme ne gagne pas une vertu nouvelle parce que son histoire devient spectaculaire.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tha’tar immobilise la garde et laisse le son s’éteindre.",
+      "line": "Quand je tiens cela, ton orage se tait.",
+      "environmentalCue": "La vibration vient d’un intervalle minuscule dans la garde."
+    }
+  },
+  {
+    "id": "storm-chain-q06",
+    "regionId": "storm-chain",
+    "number": 6,
+    "title": "Le planeur au perchoir bas",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Kra’ta trouve un planeur sur un perchoir bas qu’elle réservait aux approches faciles."
+    },
+    "premise": "La chasseuse croit d’abord l’animal affaibli. Sa position peut pourtant lui offrir un avantage dans le courant actuel ; elle veut vérifier avant de revendiquer une prise.",
+    "giver": {
+      "name": "Kra’ta",
+      "role": "Chasseuse",
+      "motive": "Choisir une rencontre pour son risque réel, pas pour son apparence facile.",
+      "limitedKnowledge": "Elle n’a pas vu la créature se poser."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "La hauteur trompeuse",
+        "objective": "Observer l’orientation du corps depuis le poste haut.",
+        "revelation": "Le planeur garde le bec vers un courant remontant.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’appui protégé",
+        "objective": "Examiner les traces sous le perchoir bas.",
+        "revelation": "La position évite les rafales les plus violentes.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Éprouver l’avantage",
+        "objective": "Choisir une confrontation ou l’observation du courant.",
+        "revelation": "Une faible hauteur ne renseigne pas sur la force de l’animal.",
+        "choices": [
+          {
+            "label": "Rencontrer le planeur",
+            "consequence": "Tu assumes une chasse dans son angle actuel.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le planeur de la galerie proche du perchoir bas.",
+            "id": "a",
+            "flag": "storm-chain-q06:a"
+          },
+          {
+            "label": "Observer le souffle",
+            "consequence": "Tu privilégies le bénéfice du retrait.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le courant depuis l’abri profond derrière le perchoir.",
+            "id": "b",
+            "flag": "storm-chain-q06:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le départ favorisé",
+        "objective": "Établir quelle sortie devient accessible depuis le point bas.",
+        "revelation": "Le courant donne un départ que le poste haut ne permet pas.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La facilité réexaminée",
+        "objective": "Rapporter à Kra’ta l’avantage situé du perchoir.",
+        "revelation": "La reconnaissance garde la chasse ou la lecture sans inventer une blessure.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve l’approche choisie.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Kra’ta."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : la valeur d’une rencontre se lit dans ses possibilités réelles, pas sa hauteur apparente.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Kra’ta suit le courant montant au lieu de viser le corps immobile.",
+      "line": "Il s’est mis plus bas pour partir plus haut.",
+      "environmentalCue": "Les plumes rigides se lèvent avant la rafale visible."
+    }
+  },
+  {
+    "id": "storm-chain-q07",
+    "regionId": "storm-chain",
+    "number": 7,
+    "title": "Le filet resté au perchoir",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Vhar’tar retrouve un filet d’équipement pris sous un ancien poste de chasse."
+    },
+    "premise": "Le filet porte des marques de découpe qui pourraient signaler un abandon volontaire. Vhar’tar veut comprendre ce qui a été allégé avant de juger le retour de son propriétaire.",
+    "giver": {
+      "name": "Vhar’tar",
+      "role": "Convoyeuse",
+      "motive": "Distinguer une décision sous contrainte d’un équipement simplement perdu.",
+      "limitedKnowledge": "Elle connaît le nouage, pas le contenu du filet au départ."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les mailles coupées",
+        "objective": "Comparer les coupures au sens des tensions.",
+        "revelation": "Plusieurs mailles ont été sectionnées depuis l’intérieur.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La charge détachée",
+        "objective": "Relever un fragment d’attache sous le perchoir.",
+        "revelation": "Le propriétaire a séparé un poids avant de repartir.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce qu’il a choisi",
+        "objective": "Choisir entre la lecture de la charge et du retrait.",
+        "revelation": "L’allègement ne renseigne pas sur le courage du chasseur.",
+        "choices": [
+          {
+            "label": "Examiner l’attache",
+            "consequence": "Tu privilégies la nature du poids abandonné.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’attache et ses marques dans la niche inférieure.",
+            "id": "a",
+            "flag": "storm-chain-q07:a"
+          },
+          {
+            "label": "Observer le retrait",
+            "consequence": "Tu privilégies les options conservées après l’allègement.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les passages de sortie depuis le renfoncement profond.",
+            "id": "b",
+            "flag": "storm-chain-q07:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le poids sans prise",
+        "objective": "Comparer l’attache aux logements du filet.",
+        "revelation": "Une réserve de matériel a été abandonnée, sans preuve de trophée perdu.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le retour allégé",
+        "objective": "Rapporter à Vhar’tar le choix matériel établi.",
+        "revelation": "La reconnaissance garde le geste sans convertir une perte en faute automatique.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve la charge ou le retrait étudié.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Vhar’tar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un chasseur peut abandonner du matériel pour conserver son retour sans renier une prise.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vhar’tar passe la main à travers la coupure intérieure.",
+      "line": "Il l’a ouvert lui-même. Pour sortir de quoi ?",
+      "environmentalCue": "Les mailles intactes entourent un logement plus léger."
+    }
+  },
+  {
+    "id": "storm-chain-q08",
+    "regionId": "storm-chain",
+    "number": 8,
+    "title": "La main ouverte au bord du pont",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Tha’zhak raconte qu’un rival a montré sa main ouverte avant de quitter le passage."
+    },
+    "premise": "Le veilleur y a lu un défi humiliant. La position des chasseurs et de leurs armes peut donner au geste un sens plus limité.",
+    "giver": {
+      "name": "Tha’zhak",
+      "role": "Veilleur",
+      "motive": "Comprendre ce qui lui était adressé avant de préparer une réponse.",
+      "limitedKnowledge": "Il a vu la paume, mais pas ce que le rival tenait dans l’autre main."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "La distance du geste",
+        "objective": "Observer le passage depuis les deux positions déclarées.",
+        "revelation": "Le vent empêchait de garder une posture stable près du bord.",
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "choose",
+        "title": "Le geste incomplet",
+        "objective": "Choisir une lecture des appuis ou de l’objet porté.",
+        "revelation": "Une paume ouverte ne possède pas ici un sens universel.",
+        "choices": [
+          {
+            "label": "Lire les appuis",
+            "consequence": "Tu privilégies la posture imposée par le lieu.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les traces de maintien près du bord abrité.",
+            "id": "a",
+            "flag": "storm-chain-q08:a"
+          },
+          {
+            "label": "Chercher la charge",
+            "consequence": "Tu privilégies ce qui occupait l’autre main.",
+            "nextActivity": "recover",
+            "nextObjective": "Relever la ligature tombée dans la galerie supérieure.",
+            "id": "b",
+            "flag": "storm-chain-q08:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La main indisponible",
+        "objective": "Comparer la ligature aux marques de charge près du retour.",
+        "revelation": "Le rival portait un objet encombrant dans l’autre main.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le retrait rendu visible",
+        "objective": "Observer l’issue depuis l’angle opposé du passage.",
+        "revelation": "La paume pouvait montrer une intention de retrait sans défi.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Répondre à ce qui est connu",
+        "objective": "Rapporter à Tha’zhak le contexte et l’intention encore incertaine.",
+        "revelation": "Le récit suspend l’interprétation insultante sans dicter une amitié.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance conserve la lecture choisie.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Tha’zhak."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un geste entre rivaux se lit avec distance, charge et armes, pas comme un code universel.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tha’zhak ouvre sa paume puis regarde l’autre main restée près de son équipement.",
+      "line": "Je n’avais regardé que celle-là.",
+      "environmentalCue": "Les appuis reculent vers l’abri au lieu d’avancer."
+    }
+  },
+  {
+    "id": "storm-chain-q09",
+    "regionId": "storm-chain",
+    "number": 9,
+    "title": "Les lests dans la faille",
+    "tier": "depths",
+    "arc": {
+      "id": "storm-chain-arc-b",
+      "title": "La cordée sans dernier nœud",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Rhaz’ta découvre des lests successifs au fond d’une faille traversée par les anciens retours."
+    },
+    "premise": "Le porteur pense qu’une cordée a perdu ses charges en chaîne. Les lests peuvent aussi marquer un allègement décidé avant l’orage.",
+    "giver": {
+      "name": "Rhaz’ta",
+      "role": "Porteur",
+      "motive": "Comprendre une technique de retour sans transformer ses restes en catastrophe certaine.",
+      "limitedKnowledge": "Il connaît le poids des lests, pas leur ordre de chute."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le premier lest",
+        "objective": "Examiner les attaches et leur rupture près de la lèvre.",
+        "revelation": "Une coupure nette précède l’usure due à la chute.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Les dépôts séparés",
+        "objective": "Observer les positions des lests dans la faille.",
+        "revelation": "Ils ont atteint des renfoncements à des moments différents.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Perdre ou délester",
+        "objective": "Choisir la lecture des coupures ou des positions.",
+        "revelation": "Une charge tombée ne signifie pas un porteur tombé.",
+        "choices": [
+          {
+            "label": "Examiner les attaches",
+            "consequence": "Tu privilégies les gestes qui ont séparé les poids.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer les coupures des lests conservés dans le retrait.",
+            "id": "a",
+            "flag": "storm-chain-q09:a"
+          },
+          {
+            "label": "Observer les chutes",
+            "consequence": "Tu privilégies les trajets offerts par la faille.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les parois qui dévient les charges depuis la lèvre basse.",
+            "id": "b",
+            "flag": "storm-chain-q09:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le lien conservé",
+        "objective": "Relever un lien encore fixé au passage supérieur.",
+        "revelation": "La corde de retour a été préservée malgré les poids abandonnés.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La cordée encore possible",
+        "objective": "Rapporter à Rhaz’ta l’allègement volontaire probable.",
+        "revelation": "Le dernier nœud manque encore pour comprendre le retour.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le nœud jamais serré poursuivra la corde conservée.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Rhaz’ta."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : la perte d’un poids et la perte d’un chasseur doivent rester deux événements distincts.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Rhaz’ta montre la coupure puis l’attache intacte plus haut.",
+      "line": "Ils ont lâché cela. Pas forcément la corde.",
+      "environmentalCue": "Les lests portent des coupures nettes sous les impacts de chute."
+    }
+  },
+  {
+    "id": "storm-chain-q10",
+    "regionId": "storm-chain",
+    "number": 10,
+    "title": "Le nœud jamais serré",
+    "tier": "depths",
+    "arc": {
+      "id": "storm-chain-arc-b",
+      "title": "La cordée sans dernier nœud",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "storm-chain-q09"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Tha’tar retrouve une corde de retour dont la dernière boucle est restée ouverte."
+    },
+    "premise": "L’artisane veut comprendre pourquoi une préparation presque achevée n’a pas été utilisée. La cordée a peut-être choisi une autre issue avant d’en avoir besoin.",
+    "giver": {
+      "name": "Tha’tar",
+      "role": "Artisane des balises",
+      "motive": "Distinguer un geste interrompu d’une décision de renoncer au passage.",
+      "limitedKnowledge": "Elle connaît le montage, pas la menace qui l’a précédé."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La boucle ouverte",
+        "objective": "Examiner les fibres qui auraient été serrées.",
+        "revelation": "La boucle n’a jamais porté de tension.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le passage préparé",
+        "objective": "Observer l’issue que la corde aurait permis de rejoindre.",
+        "revelation": "Le vent y concentre des projections de pierre.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le second repère",
+        "objective": "Relever un repère de trajet plus récent que la boucle.",
+        "revelation": "Une autre direction a été indiquée après la préparation.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "L’abandon du montage",
+        "objective": "Choisir entre vérifier le danger et lire le nouveau trajet.",
+        "revelation": "Renoncer à un montage achevé peut conserver l’initiative.",
+        "choices": [
+          {
+            "label": "Examiner les impacts",
+            "consequence": "Tu privilégies le coût du passage préparé.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les impacts conservés dans le renfoncement profond.",
+            "id": "a",
+            "flag": "storm-chain-q10:a"
+          },
+          {
+            "label": "Observer l’autre sortie",
+            "consequence": "Tu privilégies les options choisies ensuite.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la voie basse désignée par le second repère.",
+            "id": "b",
+            "flag": "storm-chain-q10:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le choix après le travail",
+        "objective": "Établir l’ordre entre préparation, danger et nouveau repère.",
+        "revelation": "La cordée a changé de plan avant de tendre la dernière boucle.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le travail auquel on renonce",
+        "objective": "Rapporter à Tha’tar l’abandon volontaire du montage.",
+        "revelation": "La nouvelle voie doit encore montrer comment la cordée est repartie.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le retour avant l’orage poursuivra la voie choisie.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Méthode reconnue par Tha’tar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : le temps investi dans une préparation n’oblige pas à persister quand le terrain change.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tha’tar laisse la boucle ouverte sur la table.",
+      "line": "Ils avaient travaillé. Ils ont quand même changé.",
+      "environmentalCue": "Le second repère coupe une trace de projection plus ancienne."
+    }
+  },
+  {
+    "id": "storm-chain-q11",
+    "regionId": "storm-chain",
+    "number": 11,
+    "title": "Le retour avant l’orage",
+    "tier": "depths",
+    "arc": {
+      "id": "storm-chain-arc-b",
+      "title": "La cordée sans dernier nœud",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "storm-chain-q10"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "La voie basse de la cordée rejoint un abri absent du récit de leur expédition."
+    },
+    "premise": "Vhar’ko veut savoir si les chasseurs ont renoncé à une proie ou simplement déplacé leur retour. La décision doit être lue dans les traces, pas dans leur réputation.",
+    "giver": {
+      "name": "Vhar’ko",
+      "role": "Pisteur du clan",
+      "motive": "Faire reconnaître une adaptation précise sans glorifier tous les replis.",
+      "limitedKnowledge": "Il connaît la destination annoncée, pas la décision prise dans la faille."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La destination ancienne",
+        "objective": "Observer la crête que la cordée visait au départ.",
+        "revelation": "L’approche s’exposait davantage à chaque changement de vent.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le trajet abandonné",
+        "objective": "Examiner où les traces quittent la direction de chasse.",
+        "revelation": "Le groupe a choisi l’abri avant d’atteindre la zone d’affrontement.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le risque encore présent",
+        "objective": "Choisir une confrontation actuelle ou la lecture du retrait.",
+        "revelation": "La menace rencontrée aujourd’hui ne devient pas leur prise ancienne.",
+        "choices": [
+          {
+            "label": "Tenir la voie basse",
+            "consequence": "Tu assumes une chasse distincte dans le trajet de retour.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le planeur régional près du renfoncement profond.",
+            "id": "a",
+            "flag": "storm-chain-q11:a"
+          },
+          {
+            "label": "Lire les haltes",
+            "consequence": "Tu privilégies l’organisation du retour choisi.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis de repos entre la faille et l’abri.",
+            "id": "b",
+            "flag": "storm-chain-q11:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le dernier lien",
+        "objective": "Relever un lien de cordée dénoué près de l’abri.",
+        "revelation": "Le groupe avait atteint un endroit où il pouvait se séparer sans chute.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "La route suivante",
+        "objective": "Observer la voie qui quitte l’abri hors de la faille.",
+        "revelation": "Le retour continuait ailleurs ; la chasse prévue restait inachevée.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Un retour sans victoire ajoutée",
+        "objective": "Rapporter à Vhar’ko l’adaptation et la chasse non menée.",
+        "revelation": "L’arc reconnaît le choix de retour sans distribuer de trophée rétroactif.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance conserve ton épreuve et distingue l’expédition passée de ta chasse éventuelle.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Méthode reconnue par Vhar’ko."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : le retour peut être reconnu pour ses décisions sans devenir une victoire sur une proie non affrontée.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vhar’ko écarte le signe de chasse du trait de retour.",
+      "line": "Ils sont passés ici. La prise attendait ailleurs.",
+      "environmentalCue": "Le lien final est dénoué, sans rupture ni tension de chute."
+    }
+  },
+  {
+    "id": "storm-chain-q12",
+    "regionId": "storm-chain",
+    "number": 12,
+    "title": "Ce que l’abri promettait",
+    "tier": "depths",
+    "arc": {
+      "id": "storm-chain-arc-c",
+      "title": "La promesse du troisième abri",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "storm-chain-q04"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Rhaz’ta reconnaît dans le logement inférieur une préparation destinée à un retour chargé."
+    },
+    "premise": "La promesse du troisième abri ne garantissait pas une victoire. Elle offrait un appui précis au retour, que la montée du danger a déplacé plus bas.",
+    "giver": {
+      "name": "Rhaz’ta",
+      "role": "Porteur",
+      "motive": "Comprendre la portée d’un engagement avant de le raconter aux suivants.",
+      "limitedKnowledge": "Il connaît le signe, mais ignore quel chasseur attendait ce retour."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le logement repris",
+        "objective": "Comparer la ligature au support inférieur découvert.",
+        "revelation": "Le montage retenait un poids pendant une reprise d’appui.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le retour chargé",
+        "objective": "Observer les espaces accessibles autour du logement.",
+        "revelation": "Le lieu protège un geste bref, pas un long séjour.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La marque déplacée",
+        "objective": "Relever un fragment portant le même signe que le lest.",
+        "revelation": "La promesse a suivi le nouvel appui.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "La portée du signe",
+        "objective": "Choisir entre lire le montage et observer son exposition.",
+        "revelation": "Un engagement local ne garantit pas la sécurité de toute la route.",
+        "choices": [
+          {
+            "label": "Examiner le soutien",
+            "consequence": "Tu privilégies l’aide matérielle promise.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les surfaces portant la charge dans le logement profond.",
+            "id": "a",
+            "flag": "storm-chain-q12:a"
+          },
+          {
+            "label": "Observer le moment",
+            "consequence": "Tu privilégies les conditions où l’appui devient utilisable.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’accalmie depuis le retrait inférieur.",
+            "id": "b",
+            "flag": "storm-chain-q12:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "L’engagement limité",
+        "objective": "Rapprocher le signe du geste qu’il rend possible.",
+        "revelation": "Le garant promettait ce soutien, sans maîtriser l’orage.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une promesse à sa mesure",
+        "objective": "Rapporter à Rhaz’ta la limite précise de l’ancien engagement.",
+        "revelation": "Un autre signe semblable apparaît sur les routes Élite.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le garant absent prolongera l’étude en territoire Élite.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Méthode reconnue par Rhaz’ta."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un engagement de passage peut porter sur un geste précis sans promettre le destin du chasseur.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Rhaz’ta pose sa paume sous une charge imaginée puis la retire.",
+      "line": "Il promettait cet appui. Pas le ciel.",
+      "environmentalCue": "L’usure se concentre à l’endroit d’une reprise de prise."
+    }
+  },
+  {
+    "id": "storm-chain-q13",
+    "regionId": "storm-chain",
+    "number": 13,
+    "title": "L’acier contre la pierre",
+    "tier": "depths",
+    "arc": {
+      "id": "storm-chain-arc-d",
+      "title": "La lame qui chantait faux",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "storm-chain-q05"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "L’éclat de garde retrouvé correspond à une marque métallique dans la galerie sous l’orage."
+    },
+    "premise": "Tha’tar cherche le choc qui a changé le son de la lame. Les traces peuvent montrer une arme utilisée comme appui, sans prouver un affrontement extraordinaire.",
+    "giver": {
+      "name": "Tha’tar",
+      "role": "Artisane des balises",
+      "motive": "Comprendre un usage imprévu avant d’en attribuer la cause à la foudre.",
+      "limitedKnowledge": "Elle reconnaît le métal, mais n’a pas vu le geste qui l’a déposé."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le métal sur la roche",
+        "objective": "Comparer l’éclat aux traces incrustées dans la paroi.",
+        "revelation": "La matière s’est étirée sous une pression latérale.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’angle du corps",
+        "objective": "Observer les appuis disponibles autour de la marque.",
+        "revelation": "Une arme pouvait retenir un glissement sans être brandie pour frapper.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le geste à départager",
+        "objective": "Choisir une lecture des pressions ou des impacts voisins.",
+        "revelation": "Un outil détourné de son usage peut sauver un appui tout en s’abîmant.",
+        "choices": [
+          {
+            "label": "Examiner la pression",
+            "consequence": "Tu privilégies l’hypothèse d’un soutien.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le bord de métal étiré contre la roche.",
+            "id": "a",
+            "flag": "storm-chain-q13:a"
+          },
+          {
+            "label": "Observer les impacts",
+            "consequence": "Tu privilégies la direction des chocs autour de la marque.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les surfaces exposées aux projections depuis le retrait profond.",
+            "id": "b",
+            "flag": "storm-chain-q13:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le fragment de garde",
+        "objective": "Relever le fragment déjà détaché à la sortie du passage.",
+        "revelation": "La déformation s’est propagée depuis la prise d’appui.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La lame employée autrement",
+        "objective": "Comparer les fragments sans attribuer un ennemi absent.",
+        "revelation": "Le son modifié découle d’un effort contre la pierre.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "L’arme et le retour",
+        "objective": "Rapporter à Tha’tar le geste matériel établi.",
+        "revelation": "Une marque comparable sur une crête Élite permettra d’éprouver cette lecture.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le chant après l’orage clôturera l’étude en territoire Élite.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Méthode reconnue par Tha’tar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un usage de retour peut abîmer une arme sans lui donner un pouvoir ni effacer le geste utile.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tha’tar appuie le dos de la lame contre sa paume.",
+      "line": "Il s’est retenu avec ce qui lui restait en main.",
+      "environmentalCue": "Le métal est étiré dans une direction de glissement."
+    }
+  },
+  {
+    "id": "storm-chain-q14",
+    "regionId": "storm-chain",
+    "number": 14,
+    "title": "Le froid sous la chaleur",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Drak’thar voit un planeur presque invisible sur un fond de roche chauffée."
+    },
+    "premise": "Le contraste de la scène trompe la lecture du corps. La soigneuse veut comparer mouvement, silhouette et environnement avant qu’un chasseur ne considère la zone vide.",
+    "giver": {
+      "name": "Drak’thar",
+      "role": "Soigneuse",
+      "motive": "Faire lire une présence sans réduire toute perception à la température.",
+      "limitedKnowledge": "Il connaît le fond chaud, pas l’état thermique précis de l’animal."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le fond trompeur",
+        "objective": "Observer les mouvements devant la roche exposée.",
+        "revelation": "La silhouette se détache brièvement lorsqu’elle change d’angle.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La trace indépendante",
+        "objective": "Examiner les griffures récentes sous la zone de repos.",
+        "revelation": "Des appuis prouvent une présence malgré le faible contraste.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Vérifier autrement",
+        "objective": "Choisir une rencontre ou une observation latérale.",
+        "revelation": "Une image peu contrastée ne permet pas de diagnostiquer une faiblesse.",
+        "choices": [
+          {
+            "label": "Rencontrer la présence",
+            "consequence": "Tu assumes une chasse fondée sur plusieurs indices.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le planeur de galerie après repérage de ses appuis.",
+            "id": "a",
+            "flag": "storm-chain-q14:a"
+          },
+          {
+            "label": "Observer le mouvement",
+            "consequence": "Tu privilégies la silhouette et ses changements.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le planeur depuis le retrait latéral profond.",
+            "id": "b",
+            "flag": "storm-chain-q14:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère de contraste",
+        "objective": "Reprendre le repère détaché utilisé pour retrouver l’angle.",
+        "revelation": "Le même corps devient lisible devant un autre fond.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La présence sans contraste",
+        "objective": "Rapporter à Drak’thar les indices indépendants du fond.",
+        "revelation": "La reconnaissance ne change ni biologie ni vision du joueur.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve la chasse ou l’observation.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Drak’thar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : une faible lisibilité visuelle ne signifie pas absence ou incapacité de la proie.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Drak’thar déplace sa main devant deux surfaces différentes.",
+      "line": "Même corps. Autre fond.",
+      "environmentalCue": "Le contour réapparaît devant la pierre restée à l’ombre."
+    }
+  },
+  {
+    "id": "storm-chain-q15",
+    "regionId": "storm-chain",
+    "number": 15,
+    "title": "Le lest du chasseur impatient",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Rha’thar retrouve le lest qu’il avait abandonné pour gagner rapidement une hauteur."
+    },
+    "premise": "Le chasseur veut savoir si son allègement lui avait donné une avance ou retiré une possibilité de retour. Il ne demande pas que le joueur transforme son choix en morale.",
+    "giver": {
+      "name": "Rha’thar",
+      "role": "Chasseur de retour",
+      "motive": "Évaluer une décision passée avant de répéter son approche.",
+      "limitedKnowledge": "Il connaît son arrivée, mais n’a pas examiné la route qu’il aurait pu reprendre."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’attache abandonnée",
+        "objective": "Examiner le lest et sa coupure volontaire.",
+        "revelation": "L’allègement a modifié la tension de son équipement.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le retour perdu",
+        "objective": "Observer les appuis disponibles sans le point d’équilibre initial.",
+        "revelation": "Un reposoir devient moins accessible à une charge déplacée.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le prix de l’avance",
+        "objective": "Choisir la lecture du trajet rapide ou des options de retour.",
+        "revelation": "La quête ne mesure pas une course inexistante.",
+        "choices": [
+          {
+            "label": "Lire l’approche",
+            "consequence": "Tu privilégies ce que l’allègement rendait possible.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’angle de chasse depuis le passage profond.",
+            "id": "a",
+            "flag": "storm-chain-q15:a"
+          },
+          {
+            "label": "Lire les tensions",
+            "consequence": "Tu privilégies le coût matériel du choix.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques laissées par la charge déplacée.",
+            "id": "b",
+            "flag": "storm-chain-q15:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le lien de rééquilibrage",
+        "objective": "Relever un lien tombé sur la route suivante.",
+        "revelation": "Rha’thar avait dû corriger plus tard ce qu’il avait gagné au départ.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "L’avance payée ailleurs",
+        "objective": "Rapporter les deux effets sans classer le choix comme toujours mauvais.",
+        "revelation": "La reconnaissance conserve la comparaison et sa portée située.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le journal garde l’approche ou les tensions étudiées.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Rha’thar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un choix de vitesse peut déplacer l’effort plutôt que le supprimer.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Rha’thar soupèse le lest puis montre le lien retrouvé.",
+      "line": "J’ai gagné ici. J’ai serré plus loin.",
+      "environmentalCue": "Le second lien est tendu dans le sens opposé au premier."
+    }
+  },
+  {
+    "id": "storm-chain-q16",
+    "regionId": "storm-chain",
+    "number": 16,
+    "title": "Le premier silence de Threk’shak",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Threk’shak garde le silence pendant un exercice où elle devait signaler le planeur."
+    },
+    "premise": "L’apprentie accompagnée a attendu que la silhouette sorte d’un angle trompeur. Son instructeur veut comprendre ce délai sans lui souffler après coup une justification.",
+    "giver": {
+      "name": "Threk’shak",
+      "role": "Apprentie accompagnée",
+      "motive": "Expliquer une décision d’observation avec ses propres indices.",
+      "limitedKnowledge": "Elle connaît l’instant où elle a douté, pas la route complète du planeur."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le signal retenu",
+        "objective": "Observer la silhouette depuis la place de l’exercice.",
+        "revelation": "Le premier contour se confond avec une arête rocheuse.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Aider à préciser",
+        "objective": "Choisir la comparaison proposée à l’apprentie.",
+        "revelation": "Le joueur accompagne la lecture sans lui attribuer une chasse.",
+        "choices": [
+          {
+            "label": "Comparer les contours",
+            "consequence": "Tu rends visible le détail qui pouvait justifier l’attente.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la silhouette depuis l’angle latéral inférieur.",
+            "id": "a",
+            "flag": "storm-chain-q16:a"
+          },
+          {
+            "label": "Lire les appuis",
+            "consequence": "Tu proposes une preuve différente du premier regard.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les traces de repos sous le perchoir.",
+            "id": "b",
+            "flag": "storm-chain-q16:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le doute précisé",
+        "objective": "Comparer les indices accessibles depuis le retrait inférieur.",
+        "revelation": "La comparaison précise le doute initial ; le mouvement qui l’a levé reste à observer.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le mouvement décisif",
+        "objective": "Observer le changement d’angle qui sépare la silhouette du planeur de la roche.",
+        "revelation": "Une aile repliée devient lisible lorsque le corps se décale.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère de l’exercice",
+        "objective": "Reprendre le repère placé lors du premier arrêt.",
+        "revelation": "Le délai correspond à une information nouvelle, pas à une absence d’attention.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Nommer son attente",
+        "objective": "Rapporter le raisonnement de Threk’shak en distinguant ton aide.",
+        "revelation": "La reconnaissance porte sur son signal situé, sans victoire ajoutée.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve la méthode transmise ; l’apprentie n’est jamais envoyée seule dans les profondeurs.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Threk’shak."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un silence d’apprentissage peut être examiné avant d’être interprété comme faiblesse.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Threk’shak garde sa main basse puis la lève au changement d’angle.",
+      "line": "Avant, je voyais aussi la pierre.",
+      "environmentalCue": "Une aile apparaît seulement lorsque le corps se décale."
+    }
+  },
+  {
+    "id": "storm-chain-q17",
+    "regionId": "storm-chain",
+    "number": 17,
+    "title": "Le garant absent",
+    "tier": "elite",
+    "arc": {
+      "id": "storm-chain-arc-c",
+      "title": "La promesse du troisième abri",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "storm-chain-q12"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Un signe de soutien semblable à celui du troisième abri subsiste sur une route Élite."
+    },
+    "premise": "Rhaz’ta veut savoir ce qu’un ancien garant laissait derrière lui. Le joueur doit distinguer une aide matérielle encore lisible d’une présence vivante que le signe ne promet plus.",
+    "giver": {
+      "name": "Rhaz’ta",
+      "role": "Porteur",
+      "motive": "Transmettre l’engagement sans faire parler un chasseur absent.",
+      "limitedKnowledge": "Il connaît le signe local, pas son âge sur la crête."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La promesse reprise",
+        "objective": "Relire le soutien limité établi sous le troisième abri.",
+        "revelation": "Le signe Élite doit être comparé à son propre contexte.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le passage exposé",
+        "objective": "Observer les moments où l’abri protège l’approche.",
+        "revelation": "Le retrait garde un côté vulnérable pendant les rafales.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’appui préparé",
+        "objective": "Examiner les contacts portant encore la trace d’une charge.",
+        "revelation": "Le montage retenait un équipement, pas toute une cordée.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Éprouver la limite",
+        "objective": "Choisir une confrontation actuelle ou la lecture du soutien.",
+        "revelation": "Le signe n’annonce ni gardien vivant ni passage garanti.",
+        "choices": [
+          {
+            "label": "Tenir l’approche",
+            "consequence": "Tu assumes une chasse près de l’abri exposé.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le planeur Élite à l’approche du point de soutien.",
+            "id": "a",
+            "flag": "storm-chain-q17:a"
+          },
+          {
+            "label": "Lire les appuis",
+            "consequence": "Tu privilégies ce qui reste matériellement promis.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les surfaces de soutien et leurs limites d’usage.",
+            "id": "b",
+            "flag": "storm-chain-q17:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le lien déjà libre",
+        "objective": "Relever le lien détaché qui complète l’ancien montage.",
+        "revelation": "Le garant avait laissé une préparation identifiable aux suivants.",
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "L’issue non garantie",
+        "objective": "Observer ce qui reste exposé après la reprise d’appui.",
+        "revelation": "Le chasseur devait encore choisir son propre départ.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le geste laissé aux suivants",
+        "objective": "Rapporter à Rhaz’ta l’aide attestée et le risque conservé.",
+        "revelation": "L’arc reconnaît une promesse située, sans invoquer un protecteur absent.",
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance garde l’épreuve ou l’analyse.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Rhaz’ta."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un signe hérité peut transmettre une préparation sans engager une présence éternelle.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Rhaz’ta montre le lien puis laisse son regard suivre la sortie.",
+      "line": "Il a préparé ceci. Le départ reste le tien.",
+      "environmentalCue": "Le soutien est abrité d’un côté seulement."
+    }
+  },
+  {
+    "id": "storm-chain-q18",
+    "regionId": "storm-chain",
+    "number": 18,
+    "title": "Le chant après l’orage",
+    "tier": "elite",
+    "arc": {
+      "id": "storm-chain-arc-d",
+      "title": "La lame qui chantait faux",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "storm-chain-q13"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Une marque métallique sur une crête Élite ressemble au glissement qui a déformé la lame."
+    },
+    "premise": "Tha’tar veut vérifier si la même forme de trace peut provenir d’un autre usage. Le joueur doit éprouver son explication, pas seulement accumuler des ressemblances.",
+    "giver": {
+      "name": "Tha’tar",
+      "role": "Artisane des balises",
+      "motive": "Conserver une conclusion technique capable d’être corrigée.",
+      "limitedKnowledge": "Elle connaît la première trace, pas l’arme qui a laissé celle-ci."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’hypothèse reprise",
+        "objective": "Comparer le relevé de glissement au nouveau fragment décrit.",
+        "revelation": "La ressemblance porte sur la direction, pas sur le métal exact.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le corps contre la rafale",
+        "objective": "Observer les appuis autour de la marque de crête.",
+        "revelation": "Le retrait favorise un maintien latéral semblable.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’autre empreinte",
+        "objective": "Examiner les bords métalliques conservés sur la roche.",
+        "revelation": "La trace vient d’un appui plus large qu’une lame.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Mettre l’explication à l’épreuve",
+        "objective": "Choisir une confrontation ou la comparaison des supports.",
+        "revelation": "Une forme semblable ne prouve pas le même objet.",
+        "choices": [
+          {
+            "label": "Éprouver le retrait",
+            "consequence": "Tu assumes une chasse dans cet espace d’appui contraint.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le planeur Élite près du retrait de la crête.",
+            "id": "a",
+            "flag": "storm-chain-q18:a"
+          },
+          {
+            "label": "Comparer les contacts",
+            "consequence": "Tu privilégies la largeur et la pression des supports.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les zones d’appui autour de l’empreinte métallique.",
+            "id": "b",
+            "flag": "storm-chain-q18:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le fragment du support",
+        "objective": "Relever un fragment déjà détaché de la marque.",
+        "revelation": "Un outil de maintien a laissé le second glissement.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une cause, plusieurs outils",
+        "objective": "Rapporter à Tha’tar la mécanique commune et l’identité différente.",
+        "revelation": "L’arc explique le chant de la lame sans fabriquer une arme de foudre.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance garde la chasse ou l’examen.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Tha’tar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : une bonne explication conserve ses limites lorsque des traces semblables viennent d’objets différents.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tha’tar pose les deux fragments à distance l’un de l’autre.",
+      "line": "Même effort. Pas le même outil.",
+      "environmentalCue": "L’empreinte Élite est plus large que le dos d’une lame."
+    }
+  },
+  {
+    "id": "storm-chain-q19",
+    "regionId": "storm-chain",
+    "number": 19,
+    "title": "Le planeur derrière le tonnerre",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Drak’esh aperçoit un planeur Élite au moment où le tonnerre masque tout autre bruit."
+    },
+    "premise": "La veilleuse veut savoir si la créature profite des chocs sonores ou si le rapprochement vient de son propre moment d’attention.",
+    "giver": {
+      "name": "Drak’esh",
+      "role": "Veilleuse",
+      "motive": "Préparer une approche sans prêter une intention certaine à une coïncidence.",
+      "limitedKnowledge": "Elle n’a observé que quelques apparitions séparées par l’orage."
+    },
+    "estimatedMinutes": [
+      35,
+      60
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "L’apparition brève",
+        "objective": "Observer le passage depuis le poste où la veilleuse regardait.",
+        "revelation": "L’éclair rend aussi la silhouette plus visible.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Les appuis antérieurs",
+        "objective": "Examiner les griffures qui précèdent la dernière pluie.",
+        "revelation": "Le lieu est fréquenté hors des seuls coups de tonnerre.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Vérifier la coïncidence",
+        "objective": "Choisir une rencontre ou une observation indépendante du bruit.",
+        "revelation": "Le tonnerre ne doit pas servir de commande magique à la créature.",
+        "choices": [
+          {
+            "label": "Rencontrer la présence",
+            "consequence": "Tu assumes une chasse dans les conditions actuelles.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le planeur Élite après confirmation physique de sa présence.",
+            "id": "a",
+            "flag": "storm-chain-q19:a"
+          },
+          {
+            "label": "Observer les intervalles",
+            "consequence": "Tu privilégies les passages hors des chocs sonores.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la route depuis le retrait abrité pendant les accalmies.",
+            "id": "b",
+            "flag": "storm-chain-q19:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "La plume d’avant-pluie",
+        "objective": "Relever une plume protégée sous un appui.",
+        "revelation": "Sa position complète les traces antérieures à l’orage.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Voir au bon moment",
+        "objective": "Rapporter à Drak’esh la présence confirmée et l’intention non démontrée.",
+        "revelation": "La reconnaissance garde une approche située sans inventer une tactique certaine du planeur.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve la chasse ou l’observation.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 80,
+      "recognition": "Méthode reconnue par Drak’esh."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : un chasseur peut séparer ce qui attire son attention de ce qui motive réellement sa proie.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Drak’esh regarde l’appui dans le silence qui suit.",
+      "line": "Je le voyais quand le ciel le montrait.",
+      "environmentalCue": "Une plume sèche reste sous les dépôts de la dernière pluie."
+    }
+  },
+  {
+    "id": "storm-chain-q20",
+    "regionId": "storm-chain",
+    "number": 20,
+    "title": "La crête que deux chasseurs lisaient",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Kra’ta et un rival décrivent la même crête Élite comme favorable puis impraticable."
+    },
+    "premise": "Leur désaccord vient peut-être de deux moments de vent différents. Kra’ta veut comparer leurs décisions sans déclarer que l’un ment pour protéger sa réputation.",
+    "giver": {
+      "name": "Kra’ta",
+      "role": "Chasseuse",
+      "motive": "Choisir la valeur de chaque lecture dans son contexte précis.",
+      "limitedKnowledge": "Elle connaît son approche, pas les conditions exactes du passage rival."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Deux relevés situés",
+        "objective": "Comparer les dépôts et directions notés par les deux chasseurs.",
+        "revelation": "Les récits ne décrivent pas la même orientation du souffle.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le premier versant",
+        "objective": "Observer les retraits disponibles lorsque le vent longe la crête.",
+        "revelation": "Une voie reste protégée tandis qu’une autre s’expose.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’autre contact",
+        "objective": "Examiner les impacts sur le versant opposé.",
+        "revelation": "Une inversion du vent change les possibilités sans déplacer la roche.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Choisir son propre moment",
+        "objective": "Décider entre une confrontation actuelle et une comparaison prolongée.",
+        "revelation": "Le joueur ne rejoue pas exactement le passage des deux témoins.",
+        "choices": [
+          {
+            "label": "Affronter dans le présent",
+            "consequence": "Tu assumes une chasse selon les conditions observées.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le planeur Élite après repérage du retrait actuellement protégé.",
+            "id": "a",
+            "flag": "storm-chain-q20:a"
+          },
+          {
+            "label": "Comparer les retraits",
+            "consequence": "Tu privilégies la dépendance des routes au vent.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux voies depuis le point abrité de la crête.",
+            "id": "b",
+            "flag": "storm-chain-q20:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le repère déposé",
+        "objective": "Relever le repère détaché utilisé pour situer les deux angles.",
+        "revelation": "Une même hauteur peut offrir deux rencontres différentes.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Deux lectures recevables",
+        "objective": "Rapporter à Kra’ta les conditions qui rendent chaque récit plausible.",
+        "revelation": "La reconnaissance conserve ton choix sans résoudre la rivalité par un duel inventé.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le journal distingue les conditions et ton épreuve.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Kra’ta."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Veilleurs des Crêtes : deux chasseurs peuvent lire justement un même lieu à des moments différents.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Kra’ta retourne le repère entre ses doigts au changement de souffle.",
+      "line": "Sa crête et la mienne n’avaient pas le même vent.",
+      "environmentalCue": "Les impacts récents alternent entre les deux faces de roche."
+    }
+  }
+]

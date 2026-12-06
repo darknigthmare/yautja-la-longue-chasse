@@ -1,0 +1,201 @@
+{
+  "status": "passed-scoped",
+  "version": 245,
+  "date": "2026-12-05T08:59:00.686019+01:00",
+  "timezone": "Europe/Paris",
+  "sourceBaseCommit": "4cf6730892774c20d75b8b4a4e376c7f7a7f8141",
+  "catalogue": {
+    "version": 245,
+    "baseline": "4cf6730892774c20d75b8b4a4e376c7f7a7f8141",
+    "quests": 200,
+    "actionQuests": 160,
+    "respiteQuests": 40,
+    "dialogueActs": 247,
+    "dialogueLines": 988,
+    "guaranteedHuntActs": 359,
+    "guaranteedQuarry": 555,
+    "auditedPaths": 406,
+    "stages": 1405,
+    "decisions": 203,
+    "alternatives": 406,
+    "arcs": 40,
+    "standaloneQuests": 80,
+    "comparisonV244": {
+      "mandatoryCombat": 6,
+      "optionalCombat": 74,
+      "noCombat": 120
+    },
+    "durationStatus": "design-estimates-not-measured",
+    "loreStatus": "original-stories-reviewed-against-project-and-licensed-sources"
+  },
+  "verification": {
+    "distinctNodeTests": 105,
+    "tapReports": {
+      "quest-runtime-v245.tap": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "quests-regression-result.tap": {
+        "tests": 23,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "historical-regression-result.tap": {
+        "tests": 69,
+        "pass": 69,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    },
+    "browserScenarios": 7,
+    "browserUncaughtErrors": 0,
+    "browserFailedRequests": 0,
+    "strictTypecheckTargets": 21,
+    "resolvedTypeScriptFiles": 795,
+    "lintFiles": 29,
+    "preexistingLintErrors": 16,
+    "newLintDiagnostics": 0,
+    "contacts": 85,
+    "existingAdultPngSources": 63
+  },
+  "nativeRoute": {
+    "nativeQuest": "Le traîneau disputé",
+    "acts": 8,
+    "ticks": 35187,
+    "seconds": 586.45,
+    "distance": 73920.25833336206,
+    "health": 76,
+    "quarry": 3,
+    "choices": {
+      "s4": "b"
+    },
+    "visited": [
+      "cave-ash-marches-upper",
+      "cave-ash-marches-lower",
+      "clan-cendre-cour-hall"
+    ]
+  },
+  "postVerificationFormatting": {
+    "file": "tests/homeworld-quests-v245.test.mjs",
+    "change": "Removed exactly one trailing LF after the completed test file; all executable bytes are identical. No runtime or catalogue source changed.",
+    "sha256Before": "2c07c4e7a36047350f45429bbdad907bb4d19bd9c10585d7e9e6d2c4b436dec1",
+    "sha256After": "4ad528fc8d7970c514171139b37682efcc111a88825677449ebc27cbb31a5da7",
+    "atUtc": "2026-12-05T07:58:19.788893+00:00"
+  },
+  "browser": {
+    "engine": "Chromium 153.0.8010.0",
+    "viewports": {
+      "desktop": [
+        1440,
+        1000
+      ],
+      "mobile": [
+        390,
+        844
+      ]
+    },
+    "scope": "Real components and inputs. Field positions and previous acts are prepared by the fixture; one new native Garage recording is reloaded. This is not a full human playthrough of all quests."
+  },
+  "limits": [
+    "No global repository TypeScript check or production build is claimed.",
+    "All final catalogue branches are audited; the 200 stories were not all played end to end by humans.",
+    "586.45 seconds is automated simulation time for one quest, not human playtime or catalogue duration certification.",
+    "Existing static adult art and written subtitles are reused; no new animation, audio, mobile escort, dynamic door or bespoke prop set is claimed.",
+    "Incomplete V244 campaign progress is preserved historically, not translated into rewritten V245 acts.",
+    "Local Chromium verification is separate from the V245 CI workflow."
+  ],
+  "sourceSha256": {
+    ".github/workflows/homeworld-quests-v245.yml": "e1f71eb496bfe0389e574e215e1d910d7130511f592896189717ec978e8dfda6",
+    "app/dev/campaign-exercise.tsx": "017b64e2656c5490224b4888146dc55d7941eb6459e6c333626d1e5ddb46af88",
+    "app/dev/updates.ts": "78113f0c42d22c2a9f075963d734338b77ddac90c32fa3019610bc61cdebd881",
+    "app/game/HomeworldOpenWorldV225.tsx": "3f341541e9403b057c0788507096730f3ac103ca2eaea5451c7c46f30b334ddb",
+    "app/game/HomeworldQuestPanelV245.module.css": "0db823168cb9fd803ce3fea78e0d1317d673c13c31729152360e3d65193c5289",
+    "app/game/HomeworldQuestPanelV245.tsx": "874aa24b190cc52573831fe9d520374f5600f94fbd8e8e37854608e069450b57",
+    "app/game/MobilityGarage.tsx": "67577ee5b315c8b230be710899af16f6b08dcbc21d5191a04da45936e488c311",
+    "app/game/data/quests-v245/ash-marches.json": "1db6f60a3039551f1c15f138c5ae7a2ce2c19de15f3057f6c4595519affc192b",
+    "app/game/data/quests-v245/cold-crown.json": "f75e0b120512bb04c86a55f2d804ee00f1608fc65d8da25ad7c8c9c618a4a550",
+    "app/game/data/quests-v245/first-city-ruins.json": "80237dd74c213d513de336162019753d573a78fb6a0bf76bb84d848c5599c41f",
+    "app/game/data/quests-v245/forbidden-reserve.json": "98c479ec85a4ba36ff335d44794258184b92171d4d47e3b0a9e1e5cff92167ed",
+    "app/game/data/quests-v245/glass-desert.json": "7d06cbee8bf46f4b95ef8d78632dd397ea8cbfa33f9c97c32ff1158b54ae8912",
+    "app/game/data/quests-v245/leviathan-coast.json": "f4494eda9e6df640b594662c885a49138eac79b7093c94b9de8bf342ed479770",
+    "app/game/data/quests-v245/luminous-marshes.json": "86d90701ee78e3f15e2453ccb3734ee5450e43ced356adb6414745c7f0be4057",
+    "app/game/data/quests-v245/pillar-jungle.json": "66c565920d0d3648a0832bfddb217ad40c5a9730986de31b2c23c6b62e0fc7b6",
+    "app/game/data/quests-v245/storm-chain.json": "04bbd68a89ed3002d952d8acacb2af17a0dc422a8ba0d0d0bb2d7fe08cd79867",
+    "app/game/data/quests-v245/thermal-caves.json": "4f69117c5187bd725d9df5d67bd02d86af3a515a35370cb2375e47f1b79b95a6",
+    "app/game/homeworldEliteRendererV242.ts": "a0d6500c287cf16975ee8123a479cce5371366cfad80f01e318d18e8fe86f771",
+    "app/game/homeworldInstanceRendererV241.ts": "af9d90069226a2ba38f5344c56411d95a37fabaabe444f159ee68259ea3d3888",
+    "app/game/homeworldQuestRendererV245.ts": "472f7ca3afc4dd4da61d7761b3a5c00d2c50ce112847f3c1c5ba164e6af2f098",
+    "app/game/homeworldTraversalRendererV231.ts": "8b382af587ce2c2a4be0b6d2c9169cb7d8debdab7d10dc624031e59c838fbf5a",
+    "app/game/save.ts": "4bf16482b13f845022262bdbb9af195ace24825e241cdfe72c1613c09c08ad2d",
+    "app/game/systems/homeworldHuntIntegrationV242.ts": "d061ff60d8408d78e1d1cab34997f22407817f3d2d47768d5a70f93ad58e9681",
+    "app/game/systems/homeworldHuntsV242.ts": "2ce9505a582654ab58e7dd28b9ac4ee6f2119be796b1f53fc42b2c20b08f9d0b",
+    "app/game/systems/homeworldInstancesV241.ts": "2e7cd9f2ce996f31275d9b5bd47985cd105d3fa1349a04e23282fdb22d8960c8",
+    "app/game/systems/homeworldOpenWorldV225.ts": "371cca364c4901d3315a495935c132c3121ba7c8276a4c0ff2cd009a3c64121f",
+    "app/game/systems/homeworldQuestCatalogueV245.ts": "c2ffa4e8a39dd447ed4627cd50f58b9de4521ef509676606c2aaa6e9365164b1",
+    "app/game/systems/homeworldQuestTypesV245.ts": "b59fa96f0721b03b64d539f42fbf5cbb8ae713411586e75634044fcb33cb82c8",
+    "app/game/systems/homeworldQuestsV244.ts": "bff0b1efa4d3017974b4d7f370df2b7ab60e91b6f9b9712717a5942cdbc56673",
+    "app/game/systems/homeworldQuestsV245.ts": "89908915d43e8b3c0e89ed6a1f3dd669024acb31813eaeabfe6d1de8114fe536",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts": "d0a6d0dd735c3bcb61c6e9354b8e6d4480141b9a4d34fe51facb3311ffe793c9",
+    "app/game/types.ts": "a82ed644c79307409359477c9e5beb2853863e75e09c3f627977357a8c0a62c6",
+    "scripts/build-homeworld-quest-bible-v245.mjs": "cacaad6ae0a014c753bec51a944e4060542e59bba53a1caa596bb0c4568f9191",
+    "scripts/check-homeworld-quest-contact-assets-v245.mjs": "41aa998c47cb127ff9e05001ebf3b63aea6428bce2e428ee2a771baf1ef69079",
+    "scripts/check-homeworld-quests-v245-lint.mjs": "85c3aad15c87f9ae70ee5188db1f8a042bb1de0477a194694f11ca9a0597a6b6",
+    "scripts/check-homeworld-quests-v245-types.mjs": "7991094a5500a8a46d459af1ddff17d071edf49e37e229512a496c3571aff162",
+    "scripts/qa-homeworld-quests-v245.mjs": "dca4c682710bd6fa50352efc81d1c64af5ab1c6bc35e0f314d98ec8e16963319",
+    "scripts/verify-homeworld-quests-v245-browser.mjs": "cada56189e80dbf9914c327e6bb739308d77165831de04fa4002488620450ab6",
+    "tests/browser/homeworld-quests-v245.fixture.tsx": "85a941dd2e36998607bcba456419284c3e68d3ab380a70b2538563693b99ed74",
+    "tests/homeworld-quest-presentation-v245.test.mjs": "677d8091ef207bcda328ea397220a4836d19e99699340fe923477627d934d9a4",
+    "tests/homeworld-quests-v245.test.mjs": "4ad528fc8d7970c514171139b37682efcc111a88825677449ebc27cbb31a5da7"
+  },
+  "reportSha256": {
+    "docs/campagne/BIBLE_DE_CAMPAGNE.md": "4d0ecfcfac563222e3388e472e2868d064e270dfa0994f29b3cf5507c9c9d50f",
+    "docs/campagne/README.md": "62eec3b84481971b01053dd2d9d28a116fec220873937f336fb818ba6f1f284b",
+    "docs/campagne/quetes-regionales-v245/README.md": "b57c4ae2522c70bcd866d8c686e7927c86f84f065f2dd246de5e67dfd381127c",
+    "docs/campagne/quetes-regionales-v245/ash-marches.md": "68ea2ac9a3497c2788333a7e752137776a7eb29ceebfc3f922c6cdd948191fbf",
+    "docs/campagne/quetes-regionales-v245/catalogue-summary.json": "fcccf80261129154e315f1740dea1c1d8904e7a7ca86453b81f5150fdd52997d",
+    "docs/campagne/quetes-regionales-v245/cold-crown.md": "d241b263bb4634ce9ec7042843f11c1775099b0dbb57a78034d98094955727a8",
+    "docs/campagne/quetes-regionales-v245/conception.md": "15920fbd5c282ae449176a33942f1fcbef02ea8cebce47e9627979a326f2f4a0",
+    "docs/campagne/quetes-regionales-v245/first-city-ruins.md": "e66531ecf16a3d871426f9765ab315ae7fbe9e4f6ff96701a533016af6239f47",
+    "docs/campagne/quetes-regionales-v245/forbidden-reserve.md": "2347bd5cb29c89c83509898d1eb48a8325074a7726191939b287674e1893b81a",
+    "docs/campagne/quetes-regionales-v245/glass-desert.md": "42bd9127917ad9c31c5e18835a21cd26b26cb16e5e22f7b7ebdbe6d9a40ad0aa",
+    "docs/campagne/quetes-regionales-v245/leviathan-coast.md": "b1c835852b37b6a69b86fbf1120e1119a59738ca7fd6877a5c3b7f738142e41d",
+    "docs/campagne/quetes-regionales-v245/luminous-marshes.md": "2080f669c00aba7eaef56d0497e47cae96c6460945d85bfc065664f25af49fb0",
+    "docs/campagne/quetes-regionales-v245/pillar-jungle.md": "f2310e440004be9df20e9256a9147836e254a748d59ddc71fa948b04a83ca51c",
+    "docs/campagne/quetes-regionales-v245/sources.json": "a1454771202bba36da5d4479897a44a39b5cb90a1ab6b74dcd9ea6d017e5df29",
+    "docs/campagne/quetes-regionales-v245/storm-chain.md": "31e5890fd57def2833d4e58003fda6b7305d400d76a46991f867193009423b3b",
+    "docs/campagne/quetes-regionales-v245/thermal-caves.md": "342d6dfdbb9ee18c23d18b04cf298a9b1be57078ca3d07c8cc7b43888ca803a4",
+    "docs/homeworld-quests-v245.md": "7cd50b94bd829bf327cc2949ee5c39494e61eabce8c4a22d49c8b057c7f11831",
+    "docs/qa/homeworld-v245/README.md": "6c9e86f6c8fb8844847d554fddde4e7db3f4806d84e9e07ab68f10cd2e471eb9",
+    "docs/qa/homeworld-v245/browser-result.json": "e333695b5501ea4efcaf0d66e2325badce7bc6ab62be688e9b826f5a84df2b01",
+    "docs/qa/homeworld-v245/catalogue-result.json": "85f01eadc1138bf252d13fa0cd9a0a64196d5a0082b1f31b5f2027e4a01c4ce7",
+    "docs/qa/homeworld-v245/contact-assets-result.json": "8dad6401c8eecf1d6a3530790ee3bf7cb0038355a2249f890818beb11968dddc",
+    "docs/qa/homeworld-v245/historical-regression-result.tap": "afe2b63ddf212e032ca82d6c843e5720e02b62fc271153eec3041662895bdc51",
+    "docs/qa/homeworld-v245/lint-result.json": "bad03342ebaaa032dca9d0676139c0cef1cf5944a610ea31a9831cc16a9774bc",
+    "docs/qa/homeworld-v245/quest-branch.jpg": "de4ed19b38f64e47d4213355b8b240d1a0fcfbb1ef8bdb652980885db5fdd633",
+    "docs/qa/homeworld-v245/quest-choice-mobile.jpg": "53b49a916edf03d0824813354f48fa01b2a7e921c93f935f0d337bcd7732005f",
+    "docs/qa/homeworld-v245/quest-combat-resolution.jpg": "3dc4502c55f911ea53ecafbad86a62135278b46e87a0f84479310c0d0ba0fb00",
+    "docs/qa/homeworld-v245/quest-dialogue-desktop.jpg": "27e07bbf2b8e65c9185d3a7c16dccd19645303a53973038c3405ba56aac9927b",
+    "docs/qa/homeworld-v245/quest-dialogue-mobile.jpg": "bfa0bb5abb342873477b18f09fb14cb61b61b2c8927c157478911e5a2d530a0f",
+    "docs/qa/homeworld-v245/quest-discovery.jpg": "60244e3118e87d5304e21a80e2f85ed5688fc0c489818798fc27d266a5ea2de3",
+    "docs/qa/homeworld-v245/quest-final-reply-mobile.jpg": "83e497ab6be39eea325b70504565109602c3070f455a9dc7fc04fc7c8e318e40",
+    "docs/qa/homeworld-v245/quest-final-reply.jpg": "77b19471082e62014b548cd178c8e6e00f1bf41b794effb3c79dc842a2054479",
+    "docs/qa/homeworld-v245/quest-garage-resume.jpg": "699c522a119ec6e7cb7c6eb3248956b17d0344261d93bf5b5a559e0dd133b959",
+    "docs/qa/homeworld-v245/quest-group-encounter.jpg": "77fdb90ed98fe403a1b8ef726a643437720d0bcd457392f0932a50a2eb3f30ac",
+    "docs/qa/homeworld-v245/quest-journal-desktop.jpg": "b7188414cd30f02cf478d5b63c0a65107f3f53da320aab823117fdb162b0fd3f",
+    "docs/qa/homeworld-v245/quest-journal-mobile.jpg": "2b6ca293b6ed0dab21d53a5dfae469b6b7a62104dc0637e42f85e2668ce1a50e",
+    "docs/qa/homeworld-v245/quest-personal-reaction.jpg": "1e1e34975f7c70e86b59db19c0a503503778985ff17e733d901068950fd7ff8b",
+    "docs/qa/homeworld-v245/quest-runtime-v245.tap": "ab8a394c91a74d0109bfa3588339495307ef15aa943e8f2cf7fdadcc6e99c872",
+    "docs/qa/homeworld-v245/quests-regression-result.tap": "2b31ed1afc1c336920e6e666dfe9b1fe1bd27271e3f5e5c7f20d8587bf9dcb1c",
+    "docs/qa/homeworld-v245/runtime-audit-result.json": "612897623bd748e0edc4496911072fb9e87f79a50681a94f17f3fe20758918b9",
+    "docs/qa/homeworld-v245/typecheck-result.json": "9dd424de9659a8753e53a1af1e4bd76169cd9b45885b48402229d712a9c3fadc"
+  }
+}

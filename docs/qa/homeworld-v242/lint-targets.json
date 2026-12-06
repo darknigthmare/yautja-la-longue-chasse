@@ -1,0 +1,402 @@
+{
+  "baseline": "375c8ae621231ec6de12f810e41655ec849e283c",
+  "eslintVersion": "9.39.4",
+  "configSha256": "ee26c7f6c87f42d6960a31584c5a40561f97427d43f7a52dd04a00244a92d452",
+  "configUnchangedSinceBaseline": true,
+  "sourceFreezeUnchanged": true,
+  "method": "ESLint.lintText(final contents, {filePath: absoluteCurrentPath}); unchanged project configuration; fix=false; cache=false",
+  "addedLintDirectives": [],
+  "files": [
+    {
+      "path": "app/dev/campaign-exercise.tsx",
+      "sha256": "232870324c269ca5fb558b8d2bbcc457084b7e8af051eac6d7a6836e6361c0a5",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/dev/updates.ts",
+      "sha256": "497346d1423583679316a397518e89c15f0b0240f22994766595d6e47de4d084",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/HomeworldHuntPanelV242.tsx",
+      "sha256": "81e090d85208e41d2fd30936ee1321a607169ac1c9e0f3beac9597cb05bf658f",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/HomeworldInstancePanelV241.tsx",
+      "sha256": "58fb4593ade5273e1c555382f9a1fc26adb81ceffe2c9c6d75bbd57f85dc01a4",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/HomeworldOpenWorldV225.tsx",
+      "sha256": "bb27243a0bdeb50ad378a7285db4a1a8ce1d5a832b17b2fdbddf62cc47a4b73f",
+      "errors": 4,
+      "warnings": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/HomeworldOpenWorldV225.tsx:170:3\n  168 |   const checkpointTick = useRef(initial.tick);\n  169 |   const checkpointCallback = useRef(onCheckpoint);\n> 170 |   checkpointCallback.current = onCheckpoint;\n      |   ^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot update ref during render\n  171 |   const exitCallback = useRef(onExit); exitCallback.current = onExit;\n  172 |   const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;\n  173 |   const [sessionRunId] = useState(restored?.runId ?? runId);",
+          "line": 170,
+          "column": 3,
+          "nodeType": null,
+          "endLine": 170,
+          "endColumn": 29
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/HomeworldOpenWorldV225.tsx:171:40\n  169 |   const checkpointCallback = useRef(onCheckpoint);\n  170 |   checkpointCallback.current = onCheckpoint;\n> 171 |   const exitCallback = useRef(onExit); exitCallback.current = onExit;\n      |                                        ^^^^^^^^^^^^^^^^^^^^ Cannot update ref during render\n  172 |   const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;\n  173 |   const [sessionRunId] = useState(restored?.runId ?? runId);\n  174 |   const [setup] = useState<OpenTravelSetupV227>(() => restored?.setup ?? ({ worldVersion: initial.worldVersion ?? 225, explorationVersion: initial.explorationVersion,",
+          "line": 171,
+          "column": 40,
+          "nodeType": null,
+          "endLine": 171,
+          "endColumn": 60
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/HomeworldOpenWorldV225.tsx:172:49\n  170 |   checkpointCallback.current = onCheckpoint;\n  171 |   const exitCallback = useRef(onExit); exitCallback.current = onExit;\n> 172 |   const regionCallback = useRef(onEnterRegion); regionCallback.current = onEnterRegion;\n      |                                                 ^^^^^^^^^^^^^^^^^^^^^^ Cannot update ref during render\n  173 |   const [sessionRunId] = useState(restored?.runId ?? runId);\n  174 |   const [setup] = useState<OpenTravelSetupV227>(() => restored?.setup ?? ({ worldVersion: initial.worldVersion ?? 225, explorationVersion: initial.explorationVersion,\n  175 |     ...(initial.roadNetworkVersion === 237 ? { roadNetworkVersion: 237 as const } : {}),",
+          "line": 172,
+          "column": 49,
+          "nodeType": null,
+          "endLine": 172,
+          "endColumn": 71
+        },
+        {
+          "ruleId": "react-hooks/set-state-in-effect",
+          "severity": 2,
+          "message": "Error: Calling setState synchronously within an effect can trigger cascading renders\n\nEffects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:\n* Update external systems with the latest state from React.\n* Subscribe for updates from some external system, calling setState in a callback function when external state changes.\n\nCalling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).\n\n/mnt/data/yautja-traversal-v236/app/game/HomeworldOpenWorldV225.tsx:261:64\n  259 |   useEffect(() => {\n  260 |     if (!waypoint || initial.worldVersion !== 231 || activeZone) {\n> 261 |       plannedRoute.current = null; routeOrigin.current = null; setNavigation(null); return;\n      |                                                                ^^^^^^^^^^^^^ Avoid calling setState() directly within an effect\n  262 |     }\n  263 |     const key = `${hud.roadNetworkVersion ?? 236}:${hud.mode}:${waypoint.siteId ?? `${waypoint.x}:${waypoint.y}`}:${!!hud.convoy?.loaded && !hud.convoy.delivered}:${hud.condition > 0}:${hud.energy > 0}:${hud.health > 0}`;\n  264 |     const previous = routeOrigin.current, route = plannedRoute.current;",
+          "line": 261,
+          "column": 64,
+          "nodeType": null,
+          "endLine": 261,
+          "endColumn": 77
+        }
+      ]
+    },
+    {
+      "path": "app/game/MobilityGarage.tsx",
+      "sha256": "648b1df263779654abbf9cafcde02e2fefd442bc714cac1aa3a1066287f0476c",
+      "errors": 12,
+      "warnings": 0,
+      "messages": [
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:160:14\n  158 |      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}\n  159 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}\n> 160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n      |              ^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n  162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}",
+          "line": 160,
+          "column": 14,
+          "nodeType": null,
+          "endLine": 160,
+          "endColumn": 35
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:160:14\n  158 |      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}\n  159 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}\n> 160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n  162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}",
+          "line": 160,
+          "column": 14,
+          "nodeType": null,
+          "endLine": 160,
+          "endColumn": 45
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:160:14\n  158 |      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}\n  159 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}\n> 160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n  162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}",
+          "line": 160,
+          "column": 14,
+          "nodeType": null,
+          "endLine": 160,
+          "endColumn": 52
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:160:14\n  158 |      onCheckpoint={openWorld.onTraversalReturnV236?preserveTraversal:undefined}\n  159 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}\n> 160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n  162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}",
+          "line": 160,
+          "column": 14,
+          "nodeType": null,
+          "endLine": 160,
+          "endColumn": 107
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:161:14\n  159 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}\n  160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n> 161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n      |              ^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}\n  164 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>",
+          "line": 161,
+          "column": 14,
+          "nodeType": null,
+          "endLine": 161,
+          "endColumn": 35
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:161:14\n  159 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}\n  160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n> 161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}\n  164 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>",
+          "line": 161,
+          "column": 14,
+          "nodeType": null,
+          "endLine": 161,
+          "endColumn": 45
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:161:14\n  159 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}\n  160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n> 161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}\n  164 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>",
+          "line": 161,
+          "column": 14,
+          "nodeType": null,
+          "endLine": 161,
+          "endColumn": 52
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:161:14\n  159 |      net={travel.resume?.setup.net??!!openWorld.net} mountBond={travel.resume?.setup.mountBond??save.mountsV153?.mounts.find(m=>m.id===travel.modelId)?.bond??0}\n  160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n> 161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n      |              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}\n  164 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>",
+          "line": 161,
+          "column": 14,
+          "nodeType": null,
+          "endLine": 161,
+          "endColumn": 170
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:162:17\n  160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n  161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n> 162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n      |                 ^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}\n  164 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>\n  165 |   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>",
+          "line": 162,
+          "column": 17,
+          "nodeType": null,
+          "endLine": 162,
+          "endColumn": 38
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:162:17\n  160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n  161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n> 162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}\n  164 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>\n  165 |   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>",
+          "line": 162,
+          "column": 17,
+          "nodeType": null,
+          "endLine": 162,
+          "endColumn": 48
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:162:17\n  160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n  161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n> 162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}\n  164 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>\n  165 |   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>",
+          "line": 162,
+          "column": 17,
+          "nodeType": null,
+          "endLine": 162,
+          "endColumn": 58
+        },
+        {
+          "ruleId": "react-hooks/refs",
+          "severity": 2,
+          "message": "Error: Cannot access refs during render\n\nReact refs are values that are not needed for rendering. Refs should only be accessed outside of render, such as in event handlers or effects. Accessing a ref value (the `current` property) during render can cause your component not to update as expected (https://react.dev/reference/react/useRef).\n\n/mnt/data/yautja-traversal-v236/app/game/MobilityGarage.tsx:162:17\n  160 |      levels={checkpointRef.current?.baseline.levels??ledger.owned.find(v=>v.id===travel.modelId)?.upgrades}\n  161 |      energy={checkpointRef.current?.baseline.energy??(travel.isMount?(travelMount?100-travelMount.fatigue:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.energy)}\n> 162 |      condition={checkpointRef.current?.baseline.condition??(travel.isMount?(travelMount?100-travelMount.injury:undefined):ledger.owned.find(v=>v.id===travel.modelId)?.condition)}\n      |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ Cannot access ref value during render\n  163 |      companions={travel.resume?.setup.companions??openWorld.companions} expeditions={travel.resume?Object.fromEntries(travel.resume.setup.expeditions.map(id=>[id,true])):openWorld.expeditions} suspended={suspended}\n  164 |      onEnterRegion={(id,exit)=>finishTraversal(exit,id)} onExit={exit=>finishTraversal(exit)}/>\n  165 |   : ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>",
+          "line": 162,
+          "column": 17,
+          "nodeType": null,
+          "endLine": 162,
+          "endColumn": 178
+        }
+      ]
+    },
+    {
+      "path": "app/game/homeworldEliteRendererV242.ts",
+      "sha256": "93f62b038ee496ddadbbf7da974e3d02f82ecabf4de776372070e981bbdca145",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/homeworldHuntAssetsV242.ts",
+      "sha256": "c8c5d3fb8581df22a311e5b5c95afb9b085bce5e4321ab9af6748b203eb713c3",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/homeworldHuntRendererV242.ts",
+      "sha256": "335a731b2c78faae9ac1b6bc4c9fe5b264b21efd94707456545524060187d7df",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/homeworldInstanceAssetsV241.ts",
+      "sha256": "8033ff67e102dfe45d12a4cf1760e1f987985badb9460b24bd122251986048ca",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/homeworldInstanceRendererV241.ts",
+      "sha256": "b66e990166d7263f5a672be9f2db963d3f6f50af91cec9eb4f82cac36f839290",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/homeworldTraversalRendererV231.ts",
+      "sha256": "a5e304383548a64abe4c9e6a8585fef31db4ead5563f5dc6f4f549efd9626d85",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/save.ts",
+      "sha256": "ce2bdf393ebf37ca44c80225ddcdf2755381ca8f517d5ce0787d0b64099eaa8b",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/systems/homeworldEliteZonesV242.ts",
+      "sha256": "231a0efe4dc2ddd516a70fbd61644d376e64e43c85f7f26792cf0dfe71e1c9cd",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/systems/homeworldHuntCampaignV242.ts",
+      "sha256": "e75e9a8b6d63f11206b24048f05746eeb054e86d2ff535fbea30cf589ca1a235",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/systems/homeworldHuntIntegrationV242.ts",
+      "sha256": "44480a625372f042cef3fd1a8d09783af58ca1352d9d791a3410cd062bc94173",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/systems/homeworldHuntsV242.ts",
+      "sha256": "5f69a3a9bc51439755804f0e95d9f947fbc6293020cf3abe64adbd05db07a5bd",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/systems/homeworldInstanceAwareNavigationV242.ts",
+      "sha256": "a44908d396474c57784286b0032e42af4beb08f76f81037055b5585781ac1a83",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/systems/homeworldInstanceNavigationV241.ts",
+      "sha256": "8942a83fb9dfabe3c79343ba0540934010aa26276744b70d7c43009e9a6201be",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/systems/homeworldInstancesV241.ts",
+      "sha256": "c3a1c14830cbe3e185599c8ab89876af94c8b53d57d0507ac36e984580f8a42b",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/systems/homeworldOpenWorldV225.ts",
+      "sha256": "5887cb67e720ec2e60979ea5ac20f6e0f1ef8d74677ffef14dda8211130805d5",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/systems/homeworldTraversalCheckpointV236.ts",
+      "sha256": "9f42a2046154f1f28e8dde85e4a74b0a6c11fa1a3294b5b370ae5ec4b6049a96",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "app/game/types.ts",
+      "sha256": "81032c19a22a0fc1899040dc9315d30a12260f209688e7ddf712685c6ad5f4d1",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "scripts/qa-homeworld-hunts-v242.mjs",
+      "sha256": "8ec1bc80affc41b056e3c05e54a43b8f5099085e0d3537cc7c14b2ae5c8a6420",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "tests/browser/homeworld-hunts-v242.fixture.tsx",
+      "sha256": "c90912fe2db1f10471ce08af33107917f5109e137491e2c5244531476239f827",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "tests/homeworld-elite-presentation-v242.test.mjs",
+      "sha256": "db1617659ca743badbe5565cb1417dc70762d95159db202fa9cbcd46b2f8c439",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "tests/homeworld-elite-traversal-v242.test.mjs",
+      "sha256": "52b3535d37bb76726962d12efa6a75d0318c92b0f27d6d44c6f16d0bdc10c07b",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "tests/homeworld-elite-zones-v242.test.mjs",
+      "sha256": "43e44463a6543d0bbd139b4b0b09176452e67686c08c96cddcb1cf3732707332",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "tests/homeworld-hunt-campaign-v242.test.mjs",
+      "sha256": "79f40a0873eb39cdc2c7f8d342127e02c35e4de002a8166d90aa73567d49cd3e",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "tests/homeworld-hunt-presentation-v242.test.mjs",
+      "sha256": "7a6e00059057070ef07f38ddfd4507aaed29e2d49982fcecb6b39844e305d97c",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "tests/homeworld-hunts-v242.test.mjs",
+      "sha256": "a32b1e7c2c757381b77f44a03c0199b9637f33295e3ea6f24d91ccdb89db9c2b",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    },
+    {
+      "path": "tests/homeworld-instance-aware-navigation-v242.test.mjs",
+      "sha256": "2081307a9c82ee47757ed786b72db605251186e6fe1fabe0ce389527eccfd528",
+      "errors": 0,
+      "warnings": 0,
+      "messages": []
+    }
+  ],
+  "totals": {
+    "files": 32,
+    "errors": 16,
+    "warnings": 0
+  }
+}
