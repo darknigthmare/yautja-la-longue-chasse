@@ -1,6 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element -- world-space native sprites */
+import { fieldGlyphsV208 } from "./fieldGlyphsV208";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import type { SaveGame } from './types';
 import HunterRigPreview from './HunterRigPreview';
@@ -30,14 +31,14 @@ const controls = [
 type Control = typeof controls[number][0];
 interface Props { save: SaveGame; onCommand(command: QuatzaCommand): boolean; suspended?: boolean }
 
-function markers(frame: QuatzaFrame, mode: QuatzaMode) {
+function markers(frame: QuatzaFrame, mode: QuatzaMode): { x: number; label: string; current: boolean; verified?: boolean }[] {
   const { rack, map, care, mobility, departure, refuge, trail, witness } = QUATZA_POSTS;
   if (frame.phase === 'preparation') return [
-    { x: rack, label: frame.checked ? 'Lames vérifiées' : 'Vérifier les lames', current: !frame.checked },
-    { x: map, label: frame.route ? 'Itinéraire reconnu' : 'Lire l’itinéraire et les règles', current: frame.checked && !frame.route },
+    { x: rack, verified: frame.checked, label: frame.checked ? 'Lames vérifiées' : 'Vérifier les lames', current: !frame.checked },
+    { x: map, verified: frame.route, label: frame.route ? 'Itinéraire reconnu' : 'Lire l’itinéraire et les règles', current: frame.checked && !frame.route },
     ...(mode === 'solo' ? [
-      { x: care, label: frame.kit === 'care' ? 'Marge de soin choisie' : 'Marge de soin', current: frame.route && !frame.kit },
-      { x: mobility, label: frame.kit === 'mobility' ? 'Mobilité choisie' : 'Outil de mobilité', current: frame.route && !frame.kit },
+      { x: care, verified: frame.kit === 'care', label: frame.kit === 'care' ? 'Marge de soin choisie' : 'Marge de soin', current: frame.route && !frame.kit },
+      { x: mobility, verified: frame.kit === 'mobility', label: frame.kit === 'mobility' ? 'Mobilité choisie' : 'Outil de mobilité', current: frame.route && !frame.kit },
     ] : []),
     { x: departure, label: 'Départ vers le territoire', current: frame.route && (mode === 'triad' || !!frame.kit) },
   ];
@@ -270,7 +271,8 @@ function Expedition({ save, mode, attempt, attempts, onCommand, suspended = fals
         {frame.phase === 'field' && QUATZA_PLATFORMS.map(place => <span key={place.left} className={styles.platform}
           style={{ left: place.left, top: place.y, width: place.right - place.left }} />)}
         {markers(frame, mode).map(marker => <span key={marker.x} className={styles.marker} data-ready={marker.current}
-          style={{ left: marker.x, top: QUATZA_FLOOR - 28 }}>{marker.label}</span>)}
+          data-verified={mode === 'solo' ? marker.verified : undefined} style={{ left: marker.x, top: QUATZA_FLOOR - 28 }}>
+          {mode === 'solo' && marker.verified && <img className={styles.verifiedSignal} src="/game/interface/postes/verifie.webp" width={17} height={16} alt="" />}{marker.label}</span>)}
         {frame.phase === 'field' && frame.trail && <>
           {(frame.beast.stage === 'warning' || frame.beast.stage === 'charge') && <span className={styles.groundWarning}
             style={{ left: frame.beast.x - (frame.beast.direction < 0 ? 236 : 20), width: 250 }} />}
@@ -279,6 +281,12 @@ function Expedition({ save, mode, attempt, attempts, onCommand, suspended = fals
               backgroundImage: `url(${BEAST})`, backgroundSize: `${beastWidth * 4}px ${beastHeight * 2}px`,
               backgroundPosition: `${-(pose % 4) * beastWidth}px ${-Math.floor(pose / 4) * beastHeight}px`,
               transform: frame.beast.direction > 0 ? 'translate(-48%, -100%) scaleX(-1)' : undefined }} />
+          {frame.beast.stage === 'recover' && (mode === 'solo' ||
+            (frame.partnerOpeningEnds ?? 0) > frame.tick && frame.companions.every(ally => ally.health > 0)) && <img
+              src={mode === 'solo' ? fieldGlyphsV208.soloWindow : fieldGlyphsV208.partnerWindow}
+              alt={mode === 'solo' ? 'Ouverture solitaire' : 'Ouverture créée par les partenaires'}
+              width={42} height={42} style={{position: 'absolute', pointerEvents: 'none', left: frame.beast.x - 21,
+                top: QUATZA_FLOOR - beastHeight - 35}} />}
           {frame.beast.stage === 'dead' && !frame.skull && <img className={styles.proof} src={frame.hide ? SKULL : HIDE}
             style={{ left: frame.beast.x + 12, top: QUATZA_FLOOR }} alt={frame.hide ? 'Crâne à prélever' : 'Peau à prélever'} />}
         </>}

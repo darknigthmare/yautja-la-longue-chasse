@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import sharp from "sharp";
+import { verifyV19MasterCanvas } from "./frame-biome-decor-v19-master.mjs";
 
 import { ENVIRONMENT_PROP_SPECS } from "../app/game/environmentPropCatalogue.ts";
 import { ENVIRONMENT_PROP_AVAILABLE_RUNTIME_IDS } from "../app/game/environmentPropAvailabilityData.ts";
@@ -145,7 +146,9 @@ export async function auditBiomeDecorV19Batch({ manifestPath } = {}) {
       if (master.family !== expectedFamily) {
         errors.push(`${id}: chroma ${master.family}, ${spec.chroma} (${expectedFamily}) attendu`);
       }
-      if (source.width !== master.width || source.height !== master.height) {
+      if (asset.masterCanvas !== undefined) {
+        await verifyV19MasterCanvas(sourceBuffer, masterFile.absolutePath, spec.chroma, asset.masterCanvas);
+      } else if (source.width !== master.width || source.height !== master.height) {
         errors.push(`${id}: dimensions du master différentes de la source PNG`);
       }
       for (const [label, details, file] of [

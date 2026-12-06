@@ -1,0 +1,16 @@
+.shutter { min-inline-size: 0; padding: .8rem; margin: .85rem 0; border: 1px solid #7e765b; }
+.shutter legend { color: #f3d39b; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.shutter button { min-height: 2.65rem; }
+.shutter button[aria-pressed=true] { outline: 2px solid #dec286; outline-offset: -3px; }
+.frame { position: relative; height: 5rem; overflow: hidden; border: .26rem solid #615c4c; background: linear-gradient(117deg,#4c503d,#33382e 48%,#22261f 51%,#46493d); }
+.frame i, .frame b { position: absolute; top: 0; width: 40%; height: 95%; border: 1px solid #777667; background: repeating-linear-gradient(0deg,#353a31 0 16%,#514f42 17% 19%,#2b2d28 20% 22%); }
+.frame i { left: 7%; } .frame b { right: 7%; }
+.frame[data-loaded="chaînes"] i, .frame[data-loaded="dalle"] b { transform: skewY(-4deg); box-shadow: 0 3px #d1b17a; }
+.frame[data-loaded="chaînes"][data-brace="chaînes"] i, .frame[data-loaded="dalle"][data-brace="dalle"] b { transform: skewY(-1deg); }
+.frame span { position: absolute; width: 51%; height: .52rem; left: 49%; bottom: 10%; background: #bdab85; border: 1px solid #504737; transform-origin: left center; transform: rotate(-2deg); }
+.frame[data-brace="chaînes"] span { transform: rotate(-151deg); }
+.frame[data-brace="dalle"] span { transform: rotate(-28deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .frame span, .frame i, .frame b { transition: transform .22s ease-out; }
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-predateur-cybernetique-en-armure-de-combat",
+  "arenaId": "arena-dlc-user-predateur-cybernetique-en-armure-de-combat-duel",
+  "runtimeArenaId": "arena-081-cercle-obsidienne",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/2d4d8b15e84c0ea18a5ac43e5b54644a5047633467fd99929f45e32faefb0915.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/2d4d8b15e84c0ea18a5ac43e5b54644a5047633467fd99929f45e32faefb0915.png",
+    "stanceSha256": "2d4d8b15e84c0ea18a5ac43e5b54644a5047633467fd99929f45e32faefb0915",
+    "defaultVariantId": "predateur-cybernetique-en-armure-de-combat-pose-2d4d8b15e8"
+  },
+  "variants": [
+    {
+      "id": "predateur-cybernetique-en-armure-de-combat-pose-2d4d8b15e8",
+      "name": "Pose fournie",
+      "sprite": "/game/sprites/v44/user-hunters/2d4d8b15e84c0ea18a5ac43e5b54644a5047633467fd99929f45e32faefb0915.png",
+      "sha256": "2d4d8b15e84c0ea18a5ac43e5b54644a5047633467fd99929f45e32faefb0915"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": []
+}

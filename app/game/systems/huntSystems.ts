@@ -468,6 +468,8 @@ export interface AiStep {
   brain: AiBrain;
   intent: AiIntent;
   raisedAlert: boolean;
+  /** Fresh perception can authorize a strike; remembered evidence cannot. */
+  hasDirectContact: boolean;
 }
 
 export interface BossMechanicInput {
@@ -477,6 +479,7 @@ export interface BossMechanicInput {
   distanceToPlayer: number;
   lineOfSight: boolean;
   guardianHasSignal?: boolean;
+  disabledHydraAttacks?: readonly string[];
   playerCloaked: boolean;
   playerOnHighGround: boolean;
   playerUsedRangedWeapon: boolean;
@@ -1365,6 +1368,15 @@ export function receiveAiAlert(
   const alertedAllyIds = allyIds
     ? [...new Set(allyIds.filter((allyId) => allyId !== brain.agentId))].sort()
     : [...brain.alertedAllyIds];
+  if (
+    brain.mode === "flee" ||
+    (brain.lastKnownTarget !== null && brain.lostContactSeconds === 0 &&
+      (brain.mode === "engage" || brain.mode === "cover" || brain.mode === "coordinate"))
+  ) {
+    // A report does not replace the receiver's current sight or revoke a
+    // survival decision. Other receivers investigate the transmitted point.
+    return { ...brain, alertedAllyIds };
+  }
   return {
     ...brain,
     mode: "search",
@@ -1550,9 +1562,14 @@ export function stepAiBrain(
   config: AiConfig = DEFAULT_AI_CONFIG[previous.role],
 ): AiStep {
   const delta = Math.max(0, observation.deltaSeconds);
-  const visualSignal =
-    Math.max(observation.visualContact, observation.thermalContact * 0.82) *
-    config.visionWeight;
+  const contactStrength = Math.max(
+    observation.visualContact,
+    observation.thermalContact * 0.82,
+  );
+  // Sensitivity changes how suspicion builds, not whether a fully visible
+  // target exists. In particular, a beast's 0.42 weight must not make the
+  // 0.46 engagement threshold impossible to reach.
+  const visualSignal = contactStrength * config.visionWeight;
   const hearingSignal =
     (observation.heardNoise?.strength ?? 0) * config.hearingWeight;
   const scentSignal = observation.scentStrength * config.scentWeight;
@@ -1563,7 +1580,7 @@ export function stepAiBrain(
     scentSignal,
     trackSignal,
   );
-  const hasContact = visualSignal >= 0.34;
+  const hasContact = contactStrength >= 0.34;
   const scentPosition =
     observation.scentDirection
       ? {
@@ -1596,18 +1613,15 @@ export function stepAiBrain(
     morale,
     timeInMode: previous.timeInMode + delta,
     lostContactSeconds: hasContact ? 0 : previous.lostContactSeconds + delta,
-    lastKnownTarget: signalPosition ?? previous.lastKnownTarget,
+    lastKnownTarget: signalPosition ? { ...signalPosition } : previous.lastKnownTarget,
   };
   let raisedAlert = false;
 
   const fleeThreshold =
     config.fleeHealthRatio * (1.25 - clamp(brain.morale) * 0.5);
-  if (
-    observation.healthRatio <= fleeThreshold &&
-    previous.role !== "yautja"
-  ) {
+  if (observation.healthRatio <= fleeThreshold) {
     brain = setAiMode(brain, "flee");
-  } else if (hasContact && visualSignal >= 0.46) {
+  } else if (hasContact && contactStrength >= 0.46) {
     if (
       observation.underRangedThreat &&
       previous.role === "human" &&
@@ -1636,13 +1650,14 @@ export function stepAiBrain(
   ) {
     brain = setAiMode(brain, "search");
   } else if (
-    brain.mode === "engage" &&
+    (brain.mode === "engage" || brain.mode === "cover" || brain.mode === "coordinate") &&
     brain.lostContactSeconds >= 1.4
   ) {
     brain = setAiMode(brain, "search");
   } else if (
     brain.mode === "cover" &&
     brain.timeInMode >= 1.5 &&
+    brain.lastKnownTarget !== null &&
     observation.alliesInRange.length > 0
   ) {
     brain = {
@@ -1664,13 +1679,18 @@ export function stepAiBrain(
     brain = setAiMode(brain, "patrol");
   }
 
-  const targetDirection = signDirection(
-    (brain.lastKnownTarget?.x ?? observation.target.x) - observation.self.x,
-  );
-  const awayDirection = signDirection(
-    observation.self.x - observation.target.x,
-  );
-  const targetRange = distance(observation.self, observation.target);
+  // Every decision after perception uses the same remembered point. The live
+  // target coordinates are only evidence when current contact refreshed it.
+  const knownTarget = brain.lastKnownTarget;
+  const targetDirection = knownTarget
+    ? signDirection(knownTarget.x - observation.self.x)
+    : brain.searchDirection;
+  const awayDirection = knownTarget
+    ? signDirection(observation.self.x - knownTarget.x)
+    : (-(brain.searchDirection) as -1 | 1);
+  const targetRange = knownTarget
+    ? distance(observation.self, knownTarget)
+    : Infinity;
   let intent: AiIntent = {
     moveX: 0,
     speedMultiplier: 0,
@@ -1716,8 +1736,8 @@ export function stepAiBrain(
         ...intent,
         moveX: cover ? signDirection(cover.position.x - observation.self.x) : awayDirection,
         speedMultiplier: 1,
-        aimAt: observation.target,
-        action: cover && cover.distance > 24 ? "take-cover" : "suppress",
+        aimAt: knownTarget,
+        action: cover && cover.distance > 24 ? "take-cover" : hasContact ? "suppress" : "observe",
         targetCoverId: cover?.id ?? brain.coverId,
       };
       break;
@@ -1734,7 +1754,7 @@ export function stepAiBrain(
         ...intent,
         moveX: flankDirection,
         speedMultiplier: 0.82,
-        aimAt: observation.target,
+        aimAt: knownTarget,
         action: brain.timeInMode < 0.25 ? "share-contact" : "flank",
       };
       break;
@@ -1749,8 +1769,8 @@ export function stepAiBrain(
               ? awayDirection
               : 0,
         speedMultiplier: previous.role === "beast" ? 1.08 : 0.9,
-        aimAt: observation.target,
-        action: "attack",
+        aimAt: knownTarget,
+        action: hasContact ? "attack" : "inspect",
       };
       break;
     case "flee":
@@ -1758,13 +1778,13 @@ export function stepAiBrain(
         ...intent,
         moveX: awayDirection || (-(brain.searchDirection) as -1 | 1),
         speedMultiplier: 1.15,
-        aimAt: observation.target,
+        aimAt: knownTarget,
         action: "retreat",
       };
       break;
   }
 
-  return { brain, intent, raisedAlert };
+  return { brain, intent, raisedAlert, hasDirectContact: hasContact };
 }
 
 export function createBossMechanicState(
@@ -2270,13 +2290,16 @@ function stepExpansionBoss(
     input.guardianHasSignal !== false;
 
   if (attackCooldownSeconds <= 0 && !pursuingDecoy && mayAcquireAttack) {
-    const selected =
-      input.distanceToPlayer <= attacks.melee.rangePx * 1.2
-        ? attacks.melee
-        : attacks.ranged[sequence % attacks.ranged.length];
-    attackId = selected.id;
-    attackCooldownSeconds = selected.cooldownSeconds;
-    sequence += 1;
+    const disabled = previous.missionId === "swamp-hydra" ? input.disabledHydraAttacks : undefined;
+    const ranged = disabled?.length ? attacks.ranged.filter(attack => !disabled.includes(attack.id)) : attacks.ranged;
+    const meleeAvailable = !disabled?.includes(attacks.melee.id);
+    const selected = meleeAvailable && input.distanceToPlayer <= attacks.melee.rangePx * 1.2
+      ? attacks.melee : ranged.length ? ranged[sequence % ranged.length] : undefined;
+    if (selected) {
+      attackId = selected.id;
+      attackCooldownSeconds = selected.cooldownSeconds;
+      sequence += 1;
+    }
   }
 
   const guardianStep = previous.missionId === "ruins-ancient-guardian"

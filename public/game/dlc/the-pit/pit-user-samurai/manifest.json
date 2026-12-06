@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-samurai",
+  "fighterId": "user-samurai",
+  "title": "Samurai — Hunting Grounds — Overgrowth — rivière des ruines",
+  "stageIds": [
+    "arena-dlc-user-samurai-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1816,
+      "sha256": "eb752a4bc32cb608b2356f3e0d1a8ecd337855f4b6290f0c9d1a4da8e9431a48"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 26248,
+      "sha256": "2d4fd8c5b8f0aec45f331e9c7b468d5bf037f9d2fddde55e2f7ae53aa43d7a01"
+    }
+  ],
+  "content": {
+    "id": "pit-user-samurai",
+    "fighterId": "user-samurai",
+    "title": "Samurai — Hunting Grounds — Overgrowth — rivière des ruines",
+    "sourceWork": "Predator: Hunting Grounds · interprétation des figurines NECA fournies",
+    "sourceUrls": [
+      "https://store.necaonline.com/products/predator-hunting-grounds-ultimate-samurai-predator-7-inch-scale-action-figure",
+      "https://blog.playstation.com/?p=332767",
+      "https://predator.illfonic.com/"
+    ],
+    "continuityNote": "La classe Samurai de Hunting Grounds partage les cartes du jeu. Son Japon féodal ne permet pas d’identifier un château précis. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Samurai — Hunting Grounds entre en lice sur le terrain « Overgrowth — rivière des ruines ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-samurai-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-samurai-duel",
+        "slug": "duel",
+        "name": "Overgrowth — rivière des ruines · Samurai — Hunting Grounds",
+        "setting": "Vallée cachée d'Overgrowth : rivière sinueuse, ruines et jungle montagneuse sud-américaine.",
+        "sector": 0,
+        "visualTheme": "Overgrowth — rivière des ruines",
+        "landmarks": [],
+        "canonicalStatus": "La classe Samurai de Hunting Grounds partage les cartes du jeu. Son Japon féodal ne permet pas d’identifier un château précis. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#2e4236",
+          "ground": "#494b31",
+          "accent": "#c8bd78"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-samurai-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Samurai — Hunting Grounds dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-samurai",
+        "role": "play-fighter",
+        "cosmeticReward": "user-samurai-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-samurai-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-samurai-title-duel",
+        "type": "title",
+        "label": "Samurai — Hunting Grounds · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Overgrowth — rivière des ruines.",
+        "exclusiveToPack": "user-samurai"
+      }
+    ]
+  }
+}

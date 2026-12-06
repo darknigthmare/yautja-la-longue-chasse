@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-emissary-2",
+  "arenaId": "arena-dlc-user-emissary-2-duel",
+  "runtimeArenaId": "arena-112-the-predator-2018-forest-crash",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/a2a301c7c8aba81c51f7988e2109c45828ddac55aaa08362b2123d058b213ee0.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/a2a301c7c8aba81c51f7988e2109c45828ddac55aaa08362b2123d058b213ee0.png",
+    "stanceSha256": "a2a301c7c8aba81c51f7988e2109c45828ddac55aaa08362b2123d058b213ee0",
+    "defaultVariantId": "emissary-2-avec-casque-a2a301c7c8"
+  },
+  "variants": [
+    {
+      "id": "emissary-2-avec-casque-a2a301c7c8",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/a2a301c7c8aba81c51f7988e2109c45828ddac55aaa08362b2123d058b213ee0.png",
+      "sha256": "a2a301c7c8aba81c51f7988e2109c45828ddac55aaa08362b2123d058b213ee0"
+    },
+    {
+      "id": "emissary-2-sans-casque-c181be48da",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/c181be48dad2e094117e1840d3dc21c3259ad7860b72b8b825123dba20513cdc.png",
+      "sha256": "c181be48dad2e094117e1840d3dc21c3259ad7860b72b8b825123dba20513cdc"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-emissary-predator-3",
+    "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-emissary-2/"
+  ]
+}

@@ -100,7 +100,7 @@ test('C37 hearing stays the only conversation for gathered witnesses, and closur
 test('contradictory mission counters refuse interpretation rather than infer a win', () => {
   for (const patch of [{ status:'locked' },{ attempts:0 },{ completions:0 }]) {
     const save=clone(base); Object.assign(save.missionProgress['jungle-vey'],patch);
-    assert.equal(ask(save,'iron-claw').status,'inconsistent'); assert.equal(ask(save,'iron-claw').options.length,0);
+    assert.equal(ask(save,'iron-claw'),null, 'the enclosing conversation now refuses the same contradictory campaign');
   }
 });
 test('an unknown, removed, or non-field selection never silently selects a different victory', () => {

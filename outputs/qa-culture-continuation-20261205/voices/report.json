@@ -1,0 +1,68 @@
+{
+  "scope": "Real contract panel/reducers and registry reload; declared field-event/position fixtures, no physical region traversal.",
+  "passed": true,
+  "checks": [
+    {
+      "width": 1100,
+      "label": "Accept, registry reload and pause keep the actual narrative phase."
+    },
+    {
+      "width": 1100,
+      "label": "market-artisan: completed voice displayed without horizontal overflow."
+    },
+    {
+      "width": 1100,
+      "label": "clan-healer: completed voice displayed without horizontal overflow."
+    },
+    {
+      "width": 1100,
+      "label": "dock-officer: completed voice displayed without horizontal overflow."
+    },
+    {
+      "width": 1100,
+      "label": "forge-artisan: completed voice displayed without horizontal overflow."
+    },
+    {
+      "width": 1100,
+      "label": "memory-keeper: completed voice displayed without horizontal overflow."
+    },
+    {
+      "width": 390,
+      "label": "Accept, registry reload and pause keep the actual narrative phase."
+    },
+    {
+      "width": 390,
+      "label": "market-artisan: completed voice displayed without horizontal overflow."
+    },
+    {
+      "width": 390,
+      "label": "clan-healer: completed voice displayed without horizontal overflow."
+    },
+    {
+      "width": 390,
+      "label": "dock-officer: completed voice displayed without horizontal overflow."
+    },
+    {
+      "width": 390,
+      "label": "forge-artisan: completed voice displayed without horizontal overflow."
+    },
+    {
+      "width": 390,
+      "label": "memory-keeper: completed voice displayed without horizontal overflow."
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "screenshots": [
+    "1100-artisane.png",
+    "1100-soigneuse.png",
+    "390-artisane.png",
+    "390-soigneuse.png"
+  ],
+  "sourceSha256": {
+    "app/game/HomeworldContractsV68.tsx": "9fceab4ac9ffbe79703e26e4d9c34f2b7eb1d06f6fb205c9326f029c6d0180df",
+    "app/game/systems/homeworldContractNarrativeV70.ts": "124f8b78b8bad54f8e2c124c9e32cb8b955fd32d5605b59fb223278e5b9794b0",
+    "scripts/qa-culture-voices-20261205.mjs": "7a84f151ea869d87eb934ddfa7443e2ddfbcf90e5e2bb646cc776f1bbd6613c4"
+  },
+  "browserVersion": "153.0.8010.0"
+}

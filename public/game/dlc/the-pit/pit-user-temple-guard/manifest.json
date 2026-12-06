@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-temple-guard",
+  "fighterId": "user-temple-guard",
+  "title": "Temple Guard — Chambre sacrificielle",
+  "stageIds": [
+    "arena-dlc-user-temple-guard-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1804,
+      "sha256": "788e8d48df78c6af69e1db62a84129981794631b98023a8a2f7db249a71a7909"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 23360,
+      "sha256": "cb5ef2f0c39c574511fb7b810eee4249ecc37e34adb8f7ddfc860ce6f2bd9335"
+    }
+  ],
+  "content": {
+    "id": "pit-user-temple-guard",
+    "fighterId": "user-temple-guard",
+    "title": "Temple Guard — Chambre sacrificielle",
+    "sourceWork": "AVP — figurines NECA",
+    "sourceUrls": [
+      "https://necaonline.com/2016/04/closer-look-predator-series-15-action-figures/",
+      "https://necaonline.com/2015/12/predator-7-scale-action-figures-series-15-assortment/"
+    ],
+    "continuityNote": "Lieu commun de l’œuvre. Aucune présence individuelle dans cette salle exacte déclarée. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Temple Guard entre en lice sur le terrain « Chambre sacrificielle ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-temple-guard-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-temple-guard-duel",
+        "slug": "duel",
+        "name": "Chambre sacrificielle · Temple Guard",
+        "setting": "Chambre des hôtes dans la pyramide",
+        "sector": 0,
+        "visualTheme": "Chambre sacrificielle",
+        "landmarks": [],
+        "canonicalStatus": "Lieu commun de l’œuvre. Aucune présence individuelle dans cette salle exacte déclarée. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-122-avp-2004-sacrificial-chamber",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-temple-guard-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Temple Guard dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-temple-guard",
+        "role": "play-fighter",
+        "cosmeticReward": "user-temple-guard-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-temple-guard-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-temple-guard-title-duel",
+        "type": "title",
+        "label": "Temple Guard · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Chambre sacrificielle.",
+        "exclusiveToPack": "user-temple-guard"
+      }
+    ]
+  }
+}

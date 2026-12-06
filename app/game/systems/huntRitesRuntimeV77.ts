@@ -5,8 +5,9 @@ import { CARCASS_HANG_DROP_V112, carcassFitsSocketV112 } from "./carcassSupports
 import type { FieldSpecimenV112 } from "./harvestInventoryV112";
 import {fieldLoadV112,TOOL_WEAR_PER_COMPLETION_V112} from "./harvestInventoryV112.ts";
 import type { ArmorId } from "../types";
+import { expeditionMember } from "./planetInsertion.ts";
 import type { RiteSupportV77 } from "./ritesOfHuntV77";
-import {createRitesOfHuntV77,normalizeRitesOfHuntV77,nearbyRiteCorpsesV77,riteAnalysisLockedReasonV77,ritePhysicalActionLockedReasonV77,riteWorksiteLockedReasonV77,riteOperationSecondsV77,
+import {createRitesOfHuntV77,normalizeRitesOfHuntV77,nearbyRiteCorpsesV77,riteAnalysisLockedReasonV77,ritePhysicalActionLockedReasonV77,riteWorksiteLockedReasonV77,riteOperationSecondsV77,riteClaimLockedReasonV18,
   type RitesOfHuntV77,type RitePreyProofV77,type RiteLiveContextV77,type HuntRiteActionV77,type RiteWorksiteTargetV77} from './ritesOfHuntV77.ts';
 
 /** Physical runtime adapters only. No quest, honor, trophy, inventory or rank
@@ -15,6 +16,7 @@ export interface RiteRuntimeActorV77 {
   id:string;archetype:string;kind:'human'|'beast'|'yautja';x:number;y:number;width:number;height:number;
   health:number;maxHealth:number;alive:boolean;active:boolean;boss:boolean;
   riteDefeatedAt?:number;riteFallVelocity?:number;riteIntegrityLossV112?:number;
+  riteClaimantV18?:string;
   riteInvestigate?:{x:number;y:number;until:number};
 }
 export interface RiteRuntimeOptionsV111 {
@@ -34,7 +36,9 @@ const DEFAULT_RITE_RUNTIME_OPTIONS_V111:RiteRuntimeOptionsV111={flayingToolOwned
 export const huntRitesRunIdV77=(missionId:string,encounterRun:string|number)=>`${missionId}:${encounterRun}`;
 export function ritePreyProofsV77(actors:readonly RiteRuntimeActorV77[],label:(id:string)=>string):RitePreyProofV77[]{
   return actors.filter(a=>!a.boss&&!a.alive&&a.active&&a.health===0&&Number.isFinite(a.riteDefeatedAt)&&a.riteDefeatedAt!>=0)
-    .map(a=>({id:a.id,sourceEnemyId:a.archetype,label:label(a.archetype),kind:a.kind,
+    .map(a=>({id:a.id,sourceEnemyId:a.archetype,
+      label:a.riteClaimantV18?`${label(a.archetype)} · prise de ${expeditionMember(a.riteClaimantV18)?.name??a.riteClaimantV18}`:label(a.archetype),kind:a.kind,
+      ...(a.riteClaimantV18?{claimedBy:a.riteClaimantV18}:{}),
       x:a.x+a.width/2,y:a.y+a.height,health:0,defeated:true,active:true,
       worthy:a.maxHealth>0,protectedPrey:false,defeatedAt:a.riteDefeatedAt!,integrity:anatomyIntegrityV112(a.riteIntegrityLossV112),massKg:anatomyBodyMassV112(a.archetype,a.width,a.height)}));
 }
@@ -57,13 +61,14 @@ export function restoreRitesRuntimeV77(raw:unknown,runId:string,missionId:string
   const proofs=ritePreyProofsV77(actors,label),seenActors=new Set<string>();
   for(const actor of actors){
     if(seenActors.has(actor.id))return null;seenActors.add(actor.id);
+    if(actor.riteClaimantV18!==undefined&&(!expeditionMember(actor.riteClaimantV18)||actor.alive||actor.health!==0||actor.boss||actor.riteDefeatedAt===undefined))return null;
     if(actor.riteDefeatedAt!==undefined&&(!Number.isFinite(actor.riteDefeatedAt)||actor.riteDefeatedAt<0||actor.riteDefeatedAt>elapsed))return null;
     if(actor.riteIntegrityLossV112!==undefined&&(!Number.isFinite(actor.riteIntegrityLossV112)||actor.riteIntegrityLossV112<0||actor.riteIntegrityLossV112>100))return null;
     if(actor.riteFallVelocity!==undefined&&(!Number.isFinite(actor.riteFallVelocity)||actor.riteFallVelocity<0||actor.riteFallVelocity>2000))return null;
     const point=actor.riteInvestigate;if(point&&(![point.x,point.y,point.until].every(Number.isFinite)||point.until<0||point.until>elapsed+6.01))return null;
   }
   for(const corpse of state.corpses){const proof=proofs.find(p=>p.id===corpse.id);
-    if(!proof||corpse.sourceEnemyId!==proof.sourceEnemyId||corpse.kind!==proof.kind||corpse.label!==proof.label
+    if(!proof||corpse.sourceEnemyId!==proof.sourceEnemyId||corpse.kind!==proof.kind||corpse.label!==proof.label||corpse.claimedBy!==proof.claimedBy
       ||Math.abs(corpse.x-proof.x)>1e-6||Math.abs(corpse.y-proof.y)>1e-6||corpse.defeatedAt!==proof.defeatedAt
       ||corpse.worthy!==proof.worthy||corpse.protectedPrey!==proof.protectedPrey||corpse.flayed&&options.flayingToolOwned!==true||corpse.integrity!==undefined&&corpse.integrity!==proof.integrity||corpse.massKg!==undefined&&corpse.massKg!==proof.massKg)return null;
     if(corpse.integrity===undefined||corpse.massKg===undefined){
@@ -124,6 +129,8 @@ export function reactToRiteWitnessV77<T extends {mode:string;suspicion:number;mo
 export interface HuntRiteMenuSnapshotV77 {
   corpseId:string;label:string;analyzed:boolean;marked:boolean;flayed:boolean;canFlay:boolean;flayLockedReason:string|null;open:boolean;
   canAnalyze:boolean;analysisLockedReason:string|null;fieldLoad?:HuntRiteFieldLoadV112;
+  claimLockedReason?:string|null;
+  markLockedReason?:string|null;eraseLockedReason?:string|null;
   nextCorpseId?:string;
   operation:{action:HuntRiteActionV77;progress:number;label?:string;secondsTotal?:number;secondsRemaining?:number;toolWear?:number}|null;witnessCount:number;
   /** Effective real-world duration, including the current field-tool wear. */
@@ -155,24 +162,27 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
     ?nearby.filter(candidate=>options.worksiteBlocked?.(candidate)!==true):[];
   const currentIndex=selectable.indexOf(corpse);
   const nextCorpse=selectable.length?selectable[(currentIndex+1)%selectable.length]:undefined;
-  const analysisLockedReason=riteAnalysisLockedReasonV77(state,corpse);
-  const flayLockedReason=corpse.flayed?'Dépeçage déjà terminé.':options.flayingToolOwned!==true?'Acheter le Flaying Tool à l’armurerie.':
-    corpse.protectedPrey||!corpse.worthy?'Le Code protège cette proie.':ritePhysicalActionLockedReasonV77(state,corpse,'flay',options);
+  const analysisLockedReason=riteAnalysisLockedReasonV77(state,corpse)??ritePhysicalActionLockedReasonV77(state,corpse,'analyze',options);
+  const claimLockedReason=riteClaimLockedReasonV18(corpse,'mark');
+  const markLockedReason=claimLockedReason??(corpse.marked?'Ce geste est déjà inscrit pour cette proie.':ritePhysicalActionLockedReasonV77(state,corpse,'mark',options));
+  const eraseLockedReason=claimLockedReason??ritePhysicalActionLockedReasonV77(state,corpse,'erase',options);
+  const flayLockedReason=claimLockedReason??(corpse.flayed?'Dépeçage déjà terminé.':options.flayingToolOwned!==true?'Obtenir le Flaying Tool à l’armurerie.':
+    corpse.protectedPrey||!corpse.worthy?'Le Code protège cette proie.':ritePhysicalActionLockedReasonV77(state,corpse,'flay',options));
   const carrying=state.carryingCorpseId===corpse.id;
   const worksiteLockedReason=riteWorksiteLockedReasonV77(corpse,options);
-  const carryLockedReason=state.carryingCorpseId?'Une carcasse est déjà portée.':!corpse.flayed?'Dépecer d’abord la carcasse.':
+  const carryLockedReason=claimLockedReason??(state.carryingCorpseId?'Une carcasse est déjà portée.':!corpse.flayed?'Dépecer d’abord la carcasse.':
     corpse.supportId?'La carcasse est déjà suspendue.':(corpse.massKg??70)>170?'Ce corps dépasse la limite de portage de 170 kg.':
-      ritePhysicalActionLockedReasonV77(state,corpse,'carry',options);
+      ritePhysicalActionLockedReasonV77(state,corpse,'carry',options));
   const support=(options.supports??[]).filter(s=>s.suitable&&s.maximumMass>=(corpse.massKg??70)&&
     Math.hypot(s.x-actor.x,s.y-actor.y)<=180&&corpse.y-s.y>=90&&!state.corpses.some(c=>c.id!==corpse.id&&c.supportId===s.id))
     .sort((a,b)=>Math.hypot(a.x-actor.x,a.y-actor.y)-Math.hypot(b.x-actor.x,b.y-actor.y))[0];
-  const canHang=carrying&&corpse.flayed&&!corpse.supportId&&!!support&&!worksiteLockedReason;
+  const canHang=!claimLockedReason&&carrying&&corpse.flayed&&!corpse.supportId&&!!support&&!worksiteLockedReason;
   const parts=anatomyPartsV112(corpse.sourceEnemyId).map(part=>{
     const item=makeAnatomySpecimenV112(state.runId,corpse.id,corpse.sourceEnemyId,part.action,corpse.integrity??100,corpse.analyzed)!;
     const harvested=state.completedEventIds.includes(part.action+':'+corpse.id);
     const preview=harvested?undefined:options.specimenPreview?.(item);
-    const prerequisite=harvested?'Déjà prélevé.':!options.flayingToolOwned?'Flaying Tool requis.':
-      part.requiresFlay&&!corpse.flayed?'Dépecer d’abord.':ritePhysicalActionLockedReasonV77(state,corpse,part.action,options)??'';
+    const prerequisite=claimLockedReason??(harvested?'Déjà prélevé.':!options.flayingToolOwned?'Flaying Tool requis.':
+      part.requiresFlay&&!corpse.flayed?'Dépecer d’abord.':ritePhysicalActionLockedReasonV77(state,corpse,part.action,options)??'');
     const reason=prerequisite||(options.acceptSpecimen?.(item)===true?'':
       preview?.accepted===false&&preview.reason?preview.reason:'Emport ou dépôt plein.');
     return {action:part.action,label:part.label,quality:specimenQualityV112(corpse.integrity??100,part,corpse.analyzed),
@@ -190,8 +200,8 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
   return {flaySeconds:riteOperationSecondsV77('flay',corpse.sourceEnemyId,options.toolWorkMultiplier),integrity:corpse.integrity??100,massKg:corpse.massKg??70,carrying,canCarry:carryLockedReason===null,
     carryLockedReason,worksiteLockedReason,tool:{owned:options.flayingToolOwned===true,condition,wearPerCompletion:TOOL_WEAR_PER_COMPLETION_V112,
       conditionAfterCompletion:condition===null?null:Math.max(0,condition-TOOL_WEAR_PER_COMPLETION_V112)},stock:{total:parts.length,remaining:parts.filter(part=>!part.harvested).length},
-    canHang,hangSupportId:canHang?support!.id:null,hangReason:corpse.supportId?'Corps déjà suspendu.':!carrying?'Dépecer puis porter la carcasse jusqu’au crochet.':worksiteLockedReason??(!support?'Pas de crochet libre et assez solide à portée.':''),
-    parts,corpseId:corpse.id,label:corpse.label,analyzed:corpse.analyzed,canAnalyze:analysisLockedReason===null,analysisLockedReason,
+    canHang,hangSupportId:canHang?support!.id:null,hangReason:claimLockedReason??(corpse.supportId?'Corps déjà suspendu.':!carrying?'Dépecer puis porter la carcasse jusqu’au crochet.':worksiteLockedReason??(!support?'Pas de crochet libre et assez solide à portée.':'')),
+    parts,corpseId:corpse.id,label:corpse.label,analyzed:corpse.analyzed,canAnalyze:analysisLockedReason===null,analysisLockedReason,claimLockedReason,markLockedReason,eraseLockedReason,
     fieldLoad:options.fieldLoad?.(),marked:corpse.marked,flayed:corpse.flayed,canFlay:flayLockedReason===null,flayLockedReason,open,
     ...(nextCorpse&&nextCorpse.id!==corpse.id?{nextCorpseId:nextCorpse.id}:{}),
     operation:operation?{action:operation.action,progress:Math.min(1,operation.elapsed/operationDuration),label:operationLabel,

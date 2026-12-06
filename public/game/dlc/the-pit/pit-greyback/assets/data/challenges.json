@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "greyback-challenge-1",
+      "title": "Respect de l’ancien",
+      "objective": "Remporter un match complet avec Greyback.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "greyback-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "prises",
+        "sas"
+      ],
+      "playerFighterId": "greyback",
+      "role": "play-fighter"
+    },
+    {
+      "id": "greyback-challenge-2",
+      "title": "Patience éprouvée",
+      "objective": "Remporter le match complet après trois contres de technique confirmés.",
+      "kind": "parries",
+      "target": 3,
+      "cosmeticReward": "greyback-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "prises",
+        "sas"
+      ],
+      "playerFighterId": "greyback",
+      "role": "play-fighter"
+    },
+    {
+      "id": "greyback-challenge-3",
+      "title": "Autorité intacte",
+      "objective": "Remporter le match entier sans perdre de vie ni concéder de manche.",
+      "kind": "perfect",
+      "target": 1,
+      "cosmeticReward": "greyback-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "prises",
+        "sas"
+      ],
+      "playerFighterId": "greyback",
+      "role": "play-fighter"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "greyback-cosmetic-1",
+      "type": "title",
+      "label": "Respect de l’ancien",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "greyback"
+    },
+    {
+      "id": "greyback-cosmetic-2",
+      "type": "banner",
+      "label": "Galerie ambrée",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "greyback"
+    },
+    {
+      "id": "greyback-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Silex du souvenir",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "greyback"
+    }
+  ]
+}

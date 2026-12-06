@@ -1,0 +1,131 @@
+{
+  "scope": "Real ritual menu, structural barrier, runtime adapters, reducer and ledger normalization. Fixed defeated-actor fixture and localStorage ledger; no full Canvas battle, campaign writer or artistic certification.",
+  "startedAt": "2026-12-06T14:11:41.396Z",
+  "passed": true,
+  "checks": [
+    {
+      "width": 1100,
+      "label": "A real solid barrier disables analysis, marking and erasure; the reducer also rejects direct commands",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "Leaving remains possible behind the obstacle without recording a gesture",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "Unobstructed observation stays available while physical gestures wait for an appui",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "A newly closed passage interrupts the timed analysis before any completion",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "Restored sight allows a real timed analysis with no invented honor or specimen",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "Reload preserves completed analysis and refuses to finish a blocked partial mark",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "A completed mark survives a later obstruction and reload; remote erasure remains unavailable",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "No horizontal overflow in the native ritual menu",
+      "passed": true
+    },
+    {
+      "width": 1100,
+      "label": "Reaching the same side permits timed erasure once, without loot or a replacement body",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "A real solid barrier disables analysis, marking and erasure; the reducer also rejects direct commands",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "Leaving remains possible behind the obstacle without recording a gesture",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "Unobstructed observation stays available while physical gestures wait for an appui",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "A newly closed passage interrupts the timed analysis before any completion",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "Restored sight allows a real timed analysis with no invented honor or specimen",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "Reload preserves completed analysis and refuses to finish a blocked partial mark",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "A completed mark survives a later obstruction and reload; remote erasure remains unavailable",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "No horizontal overflow in the native ritual menu",
+      "passed": true
+    },
+    {
+      "width": 390,
+      "label": "Reaching the same side permits timed erasure once, without loot or a replacement body",
+      "passed": true
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "1100-blocked-rites.png",
+      "width": 1100,
+      "sha256": "25fda208a8818bd70485b7ada23d3556db157f959aed6758b1785af46a77dfe5"
+    },
+    {
+      "file": "390-mark-preserved.png",
+      "width": 390,
+      "sha256": "75b113077838e42d21963f3fa5cd7277a5f90abfa8dab36b44ed2570494e6f29"
+    }
+  ],
+  "errors": [],
+  "missingAssets": [],
+  "sourceSha256": {
+    "app/game/HuntRitesMenuV77.tsx": "a0b6b7fb391a2de7b5d5b258c563a09456e407f0682715f3afccf26a428dd962",
+    "app/game/HuntRitesMenuV77.module.css": "4ae4aafacd2903aec731c96f2dc9463b18c1fcc91c3335dbce16d3eb563fa22d",
+    "app/game/systems/ritesOfHuntV77.ts": "e042b702b064729eb6c66b9e92f3baf84c7cbdfc798c7065a09990f7e81bac8e",
+    "app/game/systems/huntRitesRuntimeV77.ts": "f740f24d318b9e8ee8aaea21c6d3eab876e0615ce40f28e79b3037a8ebe02ffa",
+    "app/game/systems/huntStructuralBarrierV94.ts": "e4d0adc94c7737ce2f84963359ecaf23fd98545856da25fbc211a92a8a1c520b",
+    "public/game/ui/v112/field-harvest-symbols.svg": "bea22b01bbf8a6b394932abc705b850e40d5037f077add9e6e347b3b65fee1ad",
+    "scripts/qa-culture-rites-v20-20261206.mjs": "2f1ea3aa6173cc2e267eb65ef62c8e054c1acf9a4d50df057b01c35335c428e4"
+  },
+  "browserVersion": "158.0.8127.0",
+  "endingSourceSha256": {
+    "app/game/HuntRitesMenuV77.tsx": "a0b6b7fb391a2de7b5d5b258c563a09456e407f0682715f3afccf26a428dd962",
+    "app/game/HuntRitesMenuV77.module.css": "4ae4aafacd2903aec731c96f2dc9463b18c1fcc91c3335dbce16d3eb563fa22d",
+    "app/game/systems/ritesOfHuntV77.ts": "e042b702b064729eb6c66b9e92f3baf84c7cbdfc798c7065a09990f7e81bac8e",
+    "app/game/systems/huntRitesRuntimeV77.ts": "f740f24d318b9e8ee8aaea21c6d3eab876e0615ce40f28e79b3037a8ebe02ffa",
+    "app/game/systems/huntStructuralBarrierV94.ts": "e4d0adc94c7737ce2f84963359ecaf23fd98545856da25fbc211a92a8a1c520b",
+    "public/game/ui/v112/field-harvest-symbols.svg": "bea22b01bbf8a6b394932abc705b850e40d5037f077add9e6e347b3b65fee1ad",
+    "scripts/qa-culture-rites-v20-20261206.mjs": "2f1ea3aa6173cc2e267eb65ef62c8e054c1acf9a4d50df057b01c35335c428e4"
+  },
+  "finishedAt": "2026-12-06T14:11:51.897Z"
+}

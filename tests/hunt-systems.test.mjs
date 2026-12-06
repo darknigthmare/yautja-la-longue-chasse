@@ -74,6 +74,26 @@ function bossInput(overrides = {}) {
   };
 }
 
+function aiObservation(overrides = {}) {
+  return {
+    deltaSeconds: 0.1,
+    elapsedSeconds: 2,
+    self: { x: 500, y: 600 },
+    target: { x: 850, y: 600 },
+    healthRatio: 1,
+    visualContact: 0,
+    thermalContact: 0,
+    heardNoise: null,
+    scentStrength: 0,
+    trackStrength: 0,
+    underRangedThreat: false,
+    alliesInRange: [],
+    alliesEngaged: 0,
+    nearbyCovers: [],
+    ...overrides,
+  };
+}
+
 const expansionBossEffects = {
   "swamp-hydra": "hydra-tidal-surge",
   "desert-sandmaw": "sandmaw-burrow",
@@ -520,6 +540,73 @@ test("a relayed AI alert immediately turns an isolated patrol into a real search
   });
   assert.equal(nextStep.brain.mode, "search");
   assert.equal(nextStep.intent.moveX, 1);
+});
+
+test("combat, cover, coordination and retreat use remembered evidence after contact is lost", async () => {
+  const hunt = await huntPromise;
+  for (const role of ["human", "beast", "yautja"]) {
+    for (const mode of ["engage", "cover", "coordinate", "flee"]) {
+      const brain = {
+        ...hunt.createAiBrain(`memory-${role}-${mode}`, role),
+        mode,
+        lastKnownTarget: { x: 850, y: 600 },
+      };
+      const left = hunt.stepAiBrain(brain, aiObservation({ target: { x: 480, y: 200 } }));
+      const right = hunt.stepAiBrain(brain, aiObservation({ target: { x: 1800, y: 900 } }));
+      assert.deepEqual(left, right, `${role}/${mode}: an unseen move must not steer or aim the enemy`);
+      assert.deepEqual(left.intent.aimAt, brain.lastKnownTarget);
+      assert.equal(left.hasDirectContact, false);
+      assert.notEqual(left.intent.action, "attack");
+      assert.notEqual(left.intent.action, "suppress");
+    }
+  }
+});
+
+test("an AI with no known target cannot infer the hidden hunter from fallback coordinates", async () => {
+  const hunt = await huntPromise;
+  for (const mode of ["suspicion", "search", "engage", "cover", "coordinate", "flee"]) {
+    const brain = { ...hunt.createAiBrain(`blind-${mode}`, "yautja"), mode };
+    const left = hunt.stepAiBrain(brain, aiObservation({ target: { x: 100, y: 600 } }));
+    const right = hunt.stepAiBrain(brain, aiObservation({ target: { x: 900, y: 600 } }));
+    assert.deepEqual(left, right, mode);
+    assert.equal(left.brain.lastKnownTarget, null);
+    assert.equal(left.intent.aimAt, null);
+    assert.equal(left.raisedAlert, false);
+  }
+});
+
+test("every configured role can engage a visible target and reacquire it after a real search", async () => {
+  const hunt = await huntPromise;
+  for (const role of ["human", "beast", "yautja"]) {
+    const target = { x: 850, y: 600 };
+    const seen = hunt.stepAiBrain(hunt.createAiBrain(`contact-${role}`, role), aiObservation({ visualContact: 1, target }));
+    assert.equal(seen.brain.mode, "engage", role);
+    assert.equal(seen.intent.action, "attack", role);
+    assert.equal(seen.hasDirectContact, true);
+    assert.notEqual(seen.brain.lastKnownTarget, target, "contact is a snapshot, not an alias of a moving actor");
+    const lost = hunt.stepAiBrain(seen.brain, aiObservation({ deltaSeconds: 1.5, target: { x: 100, y: 600 } }));
+    assert.equal(lost.brain.mode, "search");
+    assert.deepEqual(lost.brain.lastKnownTarget, target);
+    const reacquired = hunt.stepAiBrain(lost.brain, aiObservation({ visualContact: 1, target: { x: 100, y: 600 } }));
+    assert.equal(reacquired.brain.mode, "engage");
+    assert.deepEqual(reacquired.intent.aimAt, { x: 100, y: 600 });
+  }
+});
+
+test("relayed reports preserve a receiver's own direct contact and configured survival response", async () => {
+  const hunt = await huntPromise;
+  const seen = hunt.stepAiBrain(hunt.createAiBrain("receiver", "yautja"), aiObservation({ visualContact: 1 }));
+  const relayed = hunt.receiveAiAlert(seen.brain, { x: 100, y: 600 }, ["sender"]);
+  assert.equal(relayed.mode, "engage");
+  assert.deepEqual(relayed.lastKnownTarget, seen.brain.lastKnownTarget);
+  assert.deepEqual(relayed.alertedAllyIds, ["sender"]);
+  const retreat = hunt.stepAiBrain(seen.brain, aiObservation({ healthRatio: 0.02 }));
+  assert.equal(retreat.brain.mode, "flee", "the yautja profile's survival threshold is usable");
+  assert.equal(retreat.intent.action, "retreat");
+  assert.equal(hunt.receiveAiAlert(retreat.brain, { x: 100, y: 600 }).mode, "flee");
+  const committed = hunt.stepAiBrain(seen.brain, aiObservation({ healthRatio: 0.02, visualContact: 1 }),
+    { ...hunt.DEFAULT_AI_CONFIG.yautja, fleeHealthRatio: 0 });
+  assert.equal(committed.brain.mode, "engage", "an explicitly authored no-retreat profile remains possible");
 });
 
 test("AI coordination factions group only plausible allies", async () => {

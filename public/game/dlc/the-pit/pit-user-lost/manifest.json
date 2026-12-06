@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-lost",
+  "fighterId": "user-lost",
+  "title": "Lost Predator — Salle des trophées du vaisseau",
+  "stageIds": [
+    "arena-dlc-user-lost-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2713,
+      "sha256": "02f530fe61df27c76f0fe2753a5a7ea3c42598434bf4b4d240fea64a2677011f"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 24496,
+      "sha256": "7636438a36421e3aaf8279ae6f7e0dc72ce72000a698ae2c490f64169eee30dc"
+    }
+  ],
+  "content": {
+    "id": "pit-user-lost",
+    "fighterId": "user-lost",
+    "title": "Lost Predator — Salle des trophées du vaisseau",
+    "sourceWork": "Lost Tribe",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator-2",
+      "https://necaonline.com/2020/02/predator-2-7-scale-action-figure-ultimate-armored-lost-predator/",
+      "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515851.jpg",
+      "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/5158513.jpg",
+      "https://necaonline.com/2012/08/predators-introducing-the-lost-tribe-from-our-series-6-action-figures/"
+    ],
+    "continuityNote": "Vaisseau des trophées de Predator 2 : scène commune du film, pas une salle personnelle inventée pour chaque membre.",
+    "intro": "Lost Predator entre en lice sur le terrain « Salle des trophées du vaisseau ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-lost-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-lost-duel",
+        "slug": "duel",
+        "name": "Salle des trophées du vaisseau · Lost Predator",
+        "setting": "Intérieur du vaisseau découvert par Harrigan",
+        "sector": 0,
+        "visualTheme": "Salle des trophées du vaisseau",
+        "landmarks": [],
+        "canonicalStatus": "Vaisseau des trophées de Predator 2 : scène commune du film, pas une salle personnelle inventée pour chaque membre.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-106-predator-2-1990-trophy-ship",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-lost-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Lost Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-lost",
+        "role": "play-fighter",
+        "cosmeticReward": "user-lost-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-lost-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-lost-title-duel",
+        "type": "title",
+        "label": "Lost Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Salle des trophées du vaisseau.",
+        "exclusiveToPack": "user-lost"
+      }
+    ]
+  }
+}

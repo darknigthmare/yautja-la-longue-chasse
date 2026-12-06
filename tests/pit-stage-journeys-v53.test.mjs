@@ -45,8 +45,9 @@ function project(state, tech = false) {
 
 test('V53 adds eight original two-sector choices and preserves distinct entries and pure-duel arenas', () => {
   assert.equal(routes.length, 8);
-  assert.equal(p.PIT_STAGE_JOURNEY_ROUTES.length, 13);
-  for (const key of ['id', 'entry']) assert.equal(new Set(p.PIT_STAGE_JOURNEY_ROUTES.map(route => route[key])).size, 13);
+  const base = p.PIT_STAGE_JOURNEY_ROUTES.filter(route => route.release !== "DLC-ThePIT-v1");
+  assert.equal(base.length, 13);
+  for (const key of ['id', 'entry']) assert.equal(new Set(base.map(route => route[key])).size, 13);
   for (const route of routes) {
     assert.equal(p.getPitStageJourneyForArena(route.entry).id, route.id);
     assert.equal(p.getPitStageJourneyForArena(route.destination), undefined, 'No hidden multi-hop route');

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-warrior",
+  "fighterId": "user-warrior",
+  "title": "Warrior — Salle des trophées du vaisseau",
+  "stageIds": [
+    "arena-dlc-user-warrior-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1875,
+      "sha256": "4227badfea3497e12ab82ce9f0c70ea146a9ca4569a80342819758d7b7d17609"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 21786,
+      "sha256": "8e8f45be4b7ca54d3101c21d8a24a4447b53649f3dff84d564cd4e10dd430c64"
+    }
+  ],
+  "content": {
+    "id": "pit-user-warrior",
+    "fighterId": "user-warrior",
+    "title": "Warrior — Salle des trophées du vaisseau",
+    "sourceWork": "Lost Tribe",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator-2",
+      "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/",
+      "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2022/01/Warrior-Predator-scaled.jpg"
+    ],
+    "continuityNote": "Vaisseau des trophées de Predator 2 : scène commune du film, pas une salle personnelle inventée pour chaque membre.",
+    "intro": "Warrior entre en lice sur le terrain « Salle des trophées du vaisseau ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-warrior-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-warrior-duel",
+        "slug": "duel",
+        "name": "Salle des trophées du vaisseau · Warrior",
+        "setting": "Intérieur du vaisseau découvert par Harrigan",
+        "sector": 0,
+        "visualTheme": "Salle des trophées du vaisseau",
+        "landmarks": [],
+        "canonicalStatus": "Vaisseau des trophées de Predator 2 : scène commune du film, pas une salle personnelle inventée pour chaque membre.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-106-predator-2-1990-trophy-ship",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-warrior-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Warrior dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-warrior",
+        "role": "play-fighter",
+        "cosmeticReward": "user-warrior-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-warrior-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-warrior-title-duel",
+        "type": "title",
+        "label": "Warrior · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Salle des trophées du vaisseau.",
+        "exclusiveToPack": "user-warrior"
+      }
+    ]
+  }
+}

@@ -172,7 +172,7 @@ try {
     assert.equal(await hub.getAttribute('data-homeworld-interior-id'), 'deep-forge');
     await page.locator('[data-homeworld-interior-target="point"]').click();
     await page.locator('[data-mobility-forge-entry]').waitFor();
-    await click('Ouvrir le comptoir et le garage');
+    await click('Ouvrir le comptoir et le hangar');
     await page.locator('[data-mobility-garage]').waitFor();
     assert(domain.atMobilityForge(await read()));
   }
@@ -285,7 +285,7 @@ try {
     assert(reloaded, 'The native route never reached its loading point: ' + JSON.stringify(active.course));
     assert.equal(active.course.checkpoint, 3);
     assert(active.course.cargoDelivered, JSON.stringify(active.course));
-    await click('Remiser au garage');
+    await click('Remiser au hangar');
     await yard.waitFor({ state: 'hidden' });
     const after = await read();
     assert.equal(after.mobilityV1.lastReport.result, 'passed');

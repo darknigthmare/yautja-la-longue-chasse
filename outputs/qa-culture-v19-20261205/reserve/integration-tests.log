@@ -1,0 +1,32 @@
+✔ Only the played killings after Mira's and Strand's recorded disarmament supply a case (1170.302415ms)
+✔ The campaign atomically stores the killing and its case, including quota failure and retry (318.818589ms)
+✔ Mercy and historical imports incur no retroactive or invented accusation (175.078975ms)
+✔ An unmasked hunter supplies no invented recording or distant witness (143.890388ms)
+✔ The recorded case receives its local sentence only through the played tribunal (299.536092ms)
+✔ an arena escape removes exactly the engaged captive occurrence, without merit or unrelated losses (2.300827ms)
+✔ the hunter's arena defeat does not invent an escape or consume the captive (0.354304ms)
+✔ a lost defence removes one regular captive before touching the native reserve (0.455346ms)
+✔ a reserve containing only native captures loses exactly one occurrence on defeat (19.861043ms)
+✔ an old ongoing defence with an empty reserve neither invents an escape nor creates native captures (4.251428ms)
+✔ a resumed arena escape survives real export/import and cannot consume another occurrence twice (6.313736ms)
+✔ a newly played unarmed arena killing supplies only its actual mask record (1.985141ms)
+✔ an unmasked scene, mercy and an unrelated counter cannot invent a case (41.747049ms)
+✔ the source requires the matching campaign, a present captive and the exact played successor (1.777379ms)
+✔ the durable write commits act and case together, with refusal, retry and stale-write protection (19.103557ms)
+✔ two distinct acts retain two sources; the existing tribunal alone determines a sentence (11.297475ms)
+✔ historical imports and explicit replacement do not create a retroactive accusation (3.909632ms)
+✔ ordinary writes preserve a recorded unmasked act and a known mask is rendered only when equipped (4.489746ms)
+✔ save writes report durable persistence (265.828849ms)
+✔ a fresh hunt owner stays stable after its bootstrap write and reload (13.65703ms)
+✔ save writes distinguish unavailable storage and quota failures (5.912489ms)
+✔ legacy writeSave callers keep receiving an in-memory snapshot (2.356561ms)
+✔ the game shell reports autosave failures instead of promising persistence (11.004192ms)
+✔ PR25 texture-save format migrates to owned V113 chromatics and survives durable reload (7.310316ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 39811.204192

@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {build} from 'esbuild';
-const built=await build({stdin:{contents:"export * from './app/game/systems/pitTribalDirectionV94';export {PIT_FIGHTERS} from './app/game/systems/pitCombat';export {PIT_PRESENTATION_CATALOG_V93} from './app/game/systems/pitPresentationPlansV93';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false,logLevel:'silent'});
+const built=await build({stdin:{contents:"export * from './app/game/systems/pitTribalDirectionV94';export {PIT_ARCHIVE_VERSUS_FIGHTER_IDS} from './app/game/systems/pitRosterExpansion';export {PIT_PRESENTATION_CATALOG_V93} from './app/game/systems/pitPresentationPlansV93';",resolveDir:process.cwd()},bundle:true,platform:'node',format:'esm',write:false,logLevel:'silent'});
 const p=await import('data:text/javascript;base64,'+Buffer.from(built.outputFiles[0].text).toString('base64'));
-test('all201 identities and437 exact costumes retain six bounded directions without admitting artwork',()=>{
+test('the 201 archived identities and437 exact costumes retain six bounded directions without admitting artwork',()=>{
  const queue=p.getPitTribalProductionQueueV94();assert.equal(queue.length,437*6);
- assert.deepEqual([...new Set(queue.map(item=>item.fighterId))].sort(),Object.keys(p.PIT_FIGHTERS).sort());
+ assert.deepEqual([...new Set(queue.map(item=>item.fighterId))].sort(),[...p.PIT_ARCHIVE_VERSUS_FIGHTER_IDS].sort());
  assert.equal(new Set(queue.map(item=>[item.fighterId,item.appearanceId,item.category].join(':'))).size,queue.length);
  for(const item of queue){assert.equal(item.nativeCycleComplete,false);assert.equal(item.oneToOneCertified,false);assert.equal(item.documentedGesture,false);
   assert.equal(item.frameDurations.length,item.targetDistinctDrawingsPerFacing);assert(item.frameDurations.every(n=>Number.isInteger(n)&&n>0));

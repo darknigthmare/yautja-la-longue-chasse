@@ -447,7 +447,8 @@ export function killHonorV147(input: {
   if (input.boss) {
     return { id: "boss-honorable-kill", creditedTo: "player",
       label: input.source === "hound" ? `Victoire sur ${input.targetName} (par ton chien)` : `Victoire sur ${input.targetName}`,
-      value: close ? 18 : 10, kind: close ? "duel" : "honorable-kill" };
+      // The weapon used for a kill cannot establish an agreed duel.
+      value: close ? 18 : 10, kind: "honorable-kill" };
   }
   return { id: `kill-${input.enemyId}`, creditedTo: "player",
     label: close ? "Mise à mort rapprochée" : input.source === "hound" ? "Proie abattue par ton chien" : "Proie neutralisée",
@@ -465,6 +466,8 @@ export interface FieldPreyV147 {
   readonly alive: boolean;
   /** Seconds since the prey left its trail; lower = fresher. */
   readonly trailAge?: number;
+  /** An observed footprint, not the unseen animal's current position. */
+  readonly trailId?: string;
 }
 
 export interface HoundFieldV147 {
@@ -488,6 +491,7 @@ export interface HoundFieldV147 {
 export type HoundFieldEventV147 =
   | { type: "returned" }
   | { type: "marked"; preyId: string; visibleSeconds?: number }
+  | { type: "trail-found"; preyId: string }
   | { type: "push"; preyId: string; dx: number; dy: number }
   | { type: "driven"; preyId: string }
   | { type: "bite"; preyId: string; damage: number }
@@ -496,6 +500,7 @@ export type HoundFieldEventV147 =
 
 export const HOUND_MARK_SECONDS_V147 = 6;
 const HOUND_SIGNATURE_MARK_SECONDS_V147 = 12;
+const HOUND_MAX_MARKS_V147 = 512;
 
 export interface HoundMarkV147 {
   houndId: string;
@@ -557,16 +562,38 @@ export function damageHoundFieldV147(field: HoundFieldV147, amount: number): Hou
     ...(wounded && !field.wounded ? { order: "recall" as const, targetId: null, orderDone: true } : {}) };
 }
 
-function moveToward(field: HoundFieldV147, x: number, y: number, dt: number): number {
+/** A retry rewinds the encounter, not the companion's injuries or recorded death.
+ * Commands, marks and completed-order counts still belong to the checkpoint;
+ * they are not added to the discarded attempt a second time. */
+export function retainHoundInjuryV147(restored: HoundFieldV147, current: HoundFieldV147): HoundFieldV147 {
+  if (restored.houndId !== current.houndId || restored.aptitude !== current.aptitude) return restored;
+  const health = Math.min(restored.health, current.health);
+  const dead = restored.dead || current.dead || health <= 0;
+  const wounded = restored.wounded || current.wounded || !dead && health <= restored.maxHealth * HOUND_FIELD_V147.woundedShare;
+  return { ...restored, health: dead ? 0 : health, dead, wounded,
+    ...(dead || wounded ? { order: "recall", targetId: null, orderDone: true } : {}) };
+}
+
+type HoundMotionResolverV147 = (
+  from: { x: number; y: number }, desired: { x: number; y: number },
+) => { x: number; y: number };
+
+function moveToward(field: HoundFieldV147, x: number, y: number, dt: number,
+  resolveMotion?: HoundMotionResolverV147): number {
   const dx = x - field.x, dy = y - field.y, distance = Math.hypot(dx, dy);
   const speed = field.aptitude ? HOUND_APTITUDES_V147[field.aptitude].speed : HOUND_FIELD_V147.speed;
   const step = Math.min(distance, speed * dt);
-  if (distance > 0) { field.x += dx / distance * step; field.y += dy / distance * step; }
-  return distance - step;
+  if (distance > 0) {
+    const desired = { x: field.x + dx / distance * step, y: field.y + dy / distance * step };
+    const reached = resolveMotion?.({ x: field.x, y: field.y }, desired) ?? desired;
+    field.x = reached.x; field.y = reached.y;
+  }
+  // Completion is measured at the resolved body, never beyond a blocking wall.
+  return Math.hypot(x - field.x, y - field.y);
 }
 
 function freshestPrey(prey: readonly FieldPreyV147[], from: HoundFieldV147, skip: readonly string[]): FieldPreyV147 | null {
-  const candidates = prey.filter(entry => entry.alive && !skip.includes(entry.id));
+  const candidates = prey.filter(entry => entry.alive && !skip.includes(entry.trailId ?? entry.id));
   candidates.sort((a, b) => (a.trailAge ?? Infinity) - (b.trailAge ?? Infinity) ||
     Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y));
   return candidates[0] ?? null;
@@ -575,7 +602,9 @@ function freshestPrey(prey: readonly FieldPreyV147[], from: HoundFieldV147, skip
 /** One simulation step. The caller applies `push` moves and `bite` damage. */
 export function stepHoundFieldV147(
   current: HoundFieldV147,
-  input: { dt: number; player: { x: number; y: number }; prey: readonly FieldPreyV147[] },
+  input: { dt: number; player: { x: number; y: number }; prey: readonly FieldPreyV147[];
+    /** Supplied by the live world; standalone historical simulations remain supported. */
+    resolveMotion?: HoundMotionResolverV147 },
 ): { field: HoundFieldV147; events: HoundFieldEventV147[] } {
   const field: HoundFieldV147 = { ...current, markedIds: [...current.markedIds] };
   const events: HoundFieldEventV147[] = [];
@@ -584,7 +613,8 @@ export function stepHoundFieldV147(
   field.biteCooldown = Math.max(0, field.biteCooldown - dt);
   const complete = () => { if (!field.orderDone) { field.orderDone = true; field.ordersCompleted += 1; } };
   const target = () => input.prey.find(entry => entry.id === field.targetId && entry.alive) ?? null;
-  const heel = () => moveToward(field, input.player.x, input.player.y, dt) <= HOUND_FIELD_V147.heelDistance;
+  const move = (x: number, y: number) => moveToward(field, x, y, dt, input.resolveMotion);
+  const heel = () => move(input.player.x, input.player.y) <= HOUND_FIELD_V147.heelDistance;
 
   const mode = houndOrderModeV147(field.order, field.aptitude);
   const role = field.aptitude ? HOUND_APTITUDES_V147[field.aptitude] : null;
@@ -603,14 +633,17 @@ export function stepHoundFieldV147(
     }
     case "track": {
       if (field.orderDone) { heel(); break; }
+      // Retain every recognised clue without exceeding the archive contract.
+      if (field.markedIds.length >= HOUND_MAX_MARKS_V147) { heel(); break; }
       let prey = target();
       if (!prey) { prey = freshestPrey(input.prey, field, field.markedIds); field.targetId = prey?.id ?? null; }
       if (!prey) { heel(); break; }
       const markDistance = (role?.markDistance ?? HOUND_FIELD_V147.markDistance) + (signature ? 65 : 0);
-      if (moveToward(field, prey.x, prey.y, dt) <= markDistance) {
-        field.markedIds.push(prey.id);
+      if (move(prey.x, prey.y) <= markDistance) {
+        field.markedIds.push(prey.trailId ?? prey.id);
         complete();
-        events.push({ type: "marked", preyId: prey.id, ...(signature ? { visibleSeconds: HOUND_SIGNATURE_MARK_SECONDS_V147 } : {}) });
+        events.push(prey.trailId ? { type: "trail-found", preyId: prey.id }
+          : { type: "marked", preyId: prey.id, ...(signature ? { visibleSeconds: HOUND_SIGNATURE_MARK_SECONDS_V147 } : {}) });
       }
       break;
     }
@@ -621,7 +654,7 @@ export function stepHoundFieldV147(
       if (!prey) { heel(); break; }
       const away = Math.sign(prey.x - input.player.x) || 1;
       const flankX = prey.x + away * HOUND_FIELD_V147.flankOffset;
-      if (moveToward(field, flankX, prey.y, dt) <= 20) {
+      if (move(flankX, prey.y) <= 20) {
         const dx = input.player.x - prey.x, dy = input.player.y - prey.y, distance = Math.hypot(dx, dy);
         const drivenDistance = signature ? 105 : HOUND_FIELD_V147.drivenDistance;
         if (distance <= drivenDistance) { complete(); events.push({ type: "driven", preyId: prey.id }); }
@@ -648,7 +681,7 @@ export function stepHoundFieldV147(
         break;
       }
       if (field.orderDone) { heel(); break; }
-      if (moveToward(field, prey.x, prey.y, dt) <= HOUND_FIELD_V147.biteDistance && field.biteCooldown === 0) {
+      if (move(prey.x, prey.y) <= HOUND_FIELD_V147.biteDistance && field.biteCooldown === 0) {
         field.biteCooldown = HOUND_FIELD_V147.biteInterval;
         const damage = HOUND_FIELD_V147.biteDamage + (signature ? 8 : 0);
         events.push({ type: "bite", preyId: prey.id, damage });
@@ -756,19 +789,22 @@ export function restoreHoundFieldV147(raw: unknown): HoundFieldV147 | null {
   if (typeof raw.order !== "string" || !(HOUND_ORDER_IDS_V147 as readonly string[]).includes(raw.order) ||
       (raw.order === "signature" && aptitude === undefined)) return null;
   if (raw.targetId !== null && (typeof raw.targetId !== "string" || raw.targetId.length > 160)) return null;
-  if (!Array.isArray(raw.markedIds) || raw.markedIds.length > 512 ||
+  if (!Array.isArray(raw.markedIds) || raw.markedIds.length > HOUND_MAX_MARKS_V147 ||
       raw.markedIds.some(id => typeof id !== "string" || id.length > 160)) return null;
   if (typeof raw.orderDone !== "boolean" || typeof raw.wounded !== "boolean" || typeof raw.dead !== "boolean") return null;
   const orders = raw.ordersCompleted as number;
   if (!Number.isInteger(orders) || orders < 0 || orders > 9_999) return null;
   const dead = raw.dead as boolean;
   if (dead !== (health <= 0)) return null;
+  const wounded = raw.wounded || !dead && health <= maxHealth * HOUND_FIELD_V147.woundedShare;
   return {
     houndId: raw.houndId, ...(aptitude === undefined ? {} : { aptitude: aptitude as HoundAptitudeV147 }),
     x: raw.x as number, y: raw.y as number, health, maxHealth,
     order: raw.order as HoundOrderIdV147, targetId: raw.targetId as string | null,
     biteCooldown: Math.max(0, Math.min(HOUND_FIELD_V147.biteInterval, raw.biteCooldown as number)),
     orderDone: raw.orderDone, ordersCompleted: orders, markedIds: [...raw.markedIds as string[]],
-    wounded: raw.wounded as boolean, dead,
+    wounded, dead,
+    // Historical or edited low-health fields must still obey the retreat rule.
+    ...(wounded && raw.order !== "recall" ? { order: "recall", targetId: null, orderDone: true } : {}),
   };
 }

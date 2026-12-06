@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-dek",
+  "arenaId": "arena-dlc-user-dek-duel",
+  "runtimeArenaId": "arena-121-badlands-2025-clan-prologue",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/fb324d3ef04571df533fdd6093101842ce80f7ed8c41220f68f9d427e392a43e.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/fb324d3ef04571df533fdd6093101842ce80f7ed8c41220f68f9d427e392a43e.png",
+    "stanceSha256": "fb324d3ef04571df533fdd6093101842ce80f7ed8c41220f68f9d427e392a43e",
+    "defaultVariantId": "dek-training-armor-avec-casque-fb324d3ef0"
+  },
+  "variants": [
+    {
+      "id": "dek-training-armor-avec-casque-fb324d3ef0",
+      "name": "Dek — Training Armor · Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/fb324d3ef04571df533fdd6093101842ce80f7ed8c41220f68f9d427e392a43e.png",
+      "sha256": "fb324d3ef04571df533fdd6093101842ce80f7ed8c41220f68f9d427e392a43e"
+    },
+    {
+      "id": "dek-training-armor-sans-casque-4529d8b1ed",
+      "name": "Dek — Training Armor · Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/4529d8b1edcc29aec5c419b120097db5ff412169bab95197ff38c7c9f93c37ea.png",
+      "sha256": "4529d8b1edcc29aec5c419b120097db5ff412169bab95197ff38c7c9f93c37ea"
+    },
+    {
+      "id": "dek-bone-bison-avec-casque-bf0b33ebb9",
+      "name": "Dek — Bone Bison Armor · Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/bf0b33ebb990dd0c69b489b79fc662dc6c1a4dea057bdcc3f7a7e7dfacc9992b.png",
+      "sha256": "bf0b33ebb990dd0c69b489b79fc662dc6c1a4dea057bdcc3f7a7e7dfacc9992b"
+    },
+    {
+      "id": "dek-bone-bison-sans-casque-b770bdbee7",
+      "name": "Dek — Bone Bison Armor · Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/b770bdbee762287705dd083f9a7801cc72ef37486f86d01534f443c3538ad9c0.png",
+      "sha256": "b770bdbee762287705dd083f9a7801cc72ef37486f86d01534f443c3538ad9c0"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/predator-badlands",
+    "https://www.youtube.com/watch?v=LkBqjfg8TGM",
+    "https://www.youtube.com/watch?v=i8dKccr9OiU",
+    "https://store.necaonline.com/products/predator-badlands-ultimate-dek-training-armor-7-inch-scale-action-figure",
+    "https://cdn.shopify.com/s/files/1/1227/0654/files/Legal_and_logo_51752_UNP_13_jpg.png?v=1764783932",
+    "https://www.avpgalaxy.net/2026/06/25/neca-announces-predator-badlands-bone-bison-armor-ultimate-dek-figure/",
+    "https://www.facebook.com/necaofficial/posts/pfbid02Qm39b9TzrZoMdkKB5QcPSzRzRqYBEmCLEzrutHqXfy2rRpGotDvqeznMqNJeECPMl"
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-mega-city-one",
+  "arenaId": "arena-dlc-user-mega-city-one-duel",
+  "runtimeArenaId": "arena-155-judge-dredd-megacity",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/0a438333d1149961d25127360371f6035c6a165ab333b84b87b9a7e3b33ff9fe.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/0a438333d1149961d25127360371f6035c6a165ab333b84b87b9a7e3b33ff9fe.png",
+    "stanceSha256": "0a438333d1149961d25127360371f6035c6a165ab333b84b87b9a7e3b33ff9fe",
+    "defaultVariantId": "mega-city-one-avec-casque-0a438333d1"
+  },
+  "variants": [
+    {
+      "id": "mega-city-one-avec-casque-0a438333d1",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/0a438333d1149961d25127360371f6035c6a165ab333b84b87b9a7e3b33ff9fe.png",
+      "sha256": "0a438333d1149961d25127360371f6035c6a165ab333b84b87b9a7e3b33ff9fe"
+    },
+    {
+      "id": "mega-city-one-sans-casque-6440d79c54",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/6440d79c547100dc0e93f33745364a1601d9d68c403de98983c4181fcee29940.png",
+      "sha256": "6440d79c547100dc0e93f33745364a1601d9d68c403de98983c4181fcee29940"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://books.google.com/books?id=o6sBDAAAQBAJ",
+    "https://digital.darkhorse.com/series/755/predator-vs-judge-dredd-vs-aliens",
+    "https://www.avpcentral.com/underrated-predators"
+  ]
+}

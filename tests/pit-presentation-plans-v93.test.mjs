@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 const built = await build({ stdin: { contents: `
 export * from './app/game/systems/pitPresentationPlansV93';
 export { PIT_FIGHTERS } from './app/game/systems/pitCombat';
-export { PIT_VERSUS_FIGHTER_IDS } from './app/game/systems/pitRosterExpansion';
+export { PIT_ARCHIVE_VERSUS_FIGHTER_IDS } from './app/game/systems/pitRosterExpansion';
 export { getPitFighterVariants } from './app/game/systems/pitUserRoster';
 export { PIT_SPRITE_SHEET_REGISTRY } from './app/game/pitSpriteSheetRegistry';
 export { getPitFighterPresentationCue } from './app/game/pitFighterPresentation';
@@ -21,11 +21,11 @@ const snapshotRegistry = p.PIT_SPRITE_SHEET_REGISTRY.filter(definition => snapsh
 const historicalAtlasIds = new Set(catalog.historicalSnapshot.atlasIds);
 const historicalRegistry = snapshotRegistry.filter(definition=>historicalAtlasIds.has(definition.atlas.id)).sort((a,b)=>a.atlas.id.localeCompare(b.atlas.id));
 
-test('catalog covers all201 actual identities, all416 explicit variants and all21 historical defaults exactly', () => {
+test('catalog covers all 201 historical identities, all416 explicit variants and all21 historical defaults exactly', () => {
  assert.equal(catalog.sourceBaseline,'bd88961');
  assert.equal(catalog.sourceSnapshot,'v93-native-admission-11-pages');
- assert.deepEqual(catalog.entries.map(entry=>entry.fighterId).sort(), Object.keys(p.PIT_FIGHTERS).sort());
- assert.deepEqual(catalog.entries.map(entry=>entry.fighterId).sort(), [...p.PIT_VERSUS_FIGHTER_IDS].sort());
+ assert.ok(catalog.entries.every(entry => p.PIT_FIGHTERS[entry.fighterId]));
+ assert.deepEqual(catalog.entries.map(entry=>entry.fighterId).sort(), [...p.PIT_ARCHIVE_VERSUS_FIGHTER_IDS].sort());
  assert.equal(catalog.entries.length,201); assert.equal(new Set(catalog.entries.map(entry=>entry.fighterId)).size,201);
  for (const entry of catalog.entries) {
   assert.deepEqual(entry.appearances.filter(appearance=>appearance.kind==='supplied-variant').map(appearance=>appearance.variantId).sort(), p.getPitFighterVariants(entry.fighterId).map(variant=>variant.id).sort());

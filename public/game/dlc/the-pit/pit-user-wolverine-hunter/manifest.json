@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-wolverine-hunter",
+  "fighterId": "user-wolverine-hunter",
+  "title": "Predator — Predator vs. Wolverine — Canada — la longue traque",
+  "stageIds": [
+    "arena-dlc-user-wolverine-hunter-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1868,
+      "sha256": "70510ebee94793125088932fc5405e4894a5ddc81b10bee7b893dece399ce6b7"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 29144,
+      "sha256": "8d5b748c825b1b54a11e4f44fa028eed00666705adcc381950ad0798672c1611"
+    }
+  ],
+  "content": {
+    "id": "pit-user-wolverine-hunter",
+    "fighterId": "user-wolverine-hunter",
+    "title": "Predator — Predator vs. Wolverine — Canada — la longue traque",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.marvel.com/comics/collection/110482/predator_vs_wolverine_2024_1",
+      "https://www.marvel.com/comics/issue/112525/predator_vs_wolverine_2023_2_variant",
+      "https://www.avpcentral.com/predator-vs-wolverine-comic"
+    ],
+    "continuityNote": "Le nom du pack désigne Predator vs. Wolverine ; Marvel atteste la première rencontre dans la nature canadienne enneigée. Clairière originale, sans coordonnées inventées.",
+    "intro": "Predator — Predator vs. Wolverine entre en lice sur le terrain « Canada — la longue traque ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-wolverine-hunter-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-wolverine-hunter-duel",
+        "slug": "duel",
+        "name": "Canada — la longue traque · Predator — Predator vs. Wolverine",
+        "setting": "Forêt enneigée du Canada : clairière entre conifères et rochers, sans coordonnées inventées.",
+        "sector": 0,
+        "visualTheme": "Canada — la longue traque",
+        "landmarks": [],
+        "canonicalStatus": "Le nom du pack désigne Predator vs. Wolverine ; Marvel atteste la première rencontre dans la nature canadienne enneigée. Clairière originale, sans coordonnées inventées.",
+        "palette": {
+          "sky": "#293c47",
+          "ground": "#54636a",
+          "accent": "#aac6cd"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-151-wolverine-canada",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-wolverine-hunter-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Predator — Predator vs. Wolverine dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-wolverine-hunter",
+        "role": "play-fighter",
+        "cosmeticReward": "user-wolverine-hunter-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-wolverine-hunter-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-wolverine-hunter-title-duel",
+        "type": "title",
+        "label": "Predator — Predator vs. Wolverine · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Canada — la longue traque.",
+        "exclusiveToPack": "user-wolverine-hunter"
+      }
+    ]
+  }
+}

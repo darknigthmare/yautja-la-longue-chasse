@@ -10,6 +10,8 @@ import {
   type WarpInstallChoiceR2,
 } from "./systems/warpCommonRouteR2";
 import type { WarpSurveyActionR2, WarpSurveyR2 } from "./systems/warpEpochsV165";
+import { campaignInstrument } from "./campaignInstrumentsV210";
+import { CampaignSignalV208 } from "./CampaignSignalV208";
 import styles from "./WarpCommonSceneR2.module.css";
 
 const rooms = {
@@ -26,12 +28,12 @@ const withinReach = (x: number, target: number) => Math.abs(x - target) <= 1;
 const styleAt = (position: number) => ({ left: 6 + 88 * position / WARP_COMMON_LIMIT_R2 + "%" });
 
 type WarpHunter = Pick<SaveGame, "appearance" | "loadout">;
-export function WarpWalker({ identity, position, facing, limit = WARP_COMMON_LIMIT_R2, floor, inset = 6, crouched = false, lightLoadout = false }: {
-  identity: WarpHunter; position: number; facing: -1 | 1; limit?: number; floor?: string; inset?: number; crouched?: boolean; lightLoadout?: boolean;
+export function WarpWalker({ identity, position, facing, limit = WARP_COMMON_LIMIT_R2, floor, inset = 6, crouched = false, lightLoadout = false, airborne = false }: {
+  identity: WarpHunter; position: number; facing: -1 | 1; limit?: number; floor?: string; inset?: number; crouched?: boolean; lightLoadout?: boolean; airborne?: boolean;
 }) {
   const size = 64;
   const footY = HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width * size;
-  return <div className={styles.actor} aria-hidden="true" style={{ left: inset + (100 - 2 * inset) * position / limit + "%", bottom: floor }}>
+  return <div className={styles.actor} aria-hidden="true" style={{ left: inset + (100 - 2 * inset) * position / limit + "%", bottom: floor, translate: airborne ? "0 -26px" : undefined }} data-airborne={airborne || undefined}>
     <HunterRigPreview appearance={identity.appearance} armorId={identity.loadout.armorId} weaponIds={lightLoadout ? [] : identity.loadout.weaponIds}
       gearIds={lightLoadout ? [] : identity.loadout.gearIds} size={size} facing={facing}
       style={{ position: "absolute", top: -footY, left: -size / 2,
@@ -39,20 +41,26 @@ export function WarpWalker({ identity, position, facing, limit = WARP_COMMON_LIM
   </div>;
 }
 
-function TuningControls({ label, dialReference, disabled, onCheck }: {
+function TuningControls({ label, dialReference, disabled, onCheck, showFailureLamp = false }: {
   label: string;
   dialReference: number;
   disabled: boolean;
   onCheck: (dial: number) => void;
+  showFailureLamp?: boolean;
 }) {
   const [dial, setDial] = useState(0);
+  const [failedDial, setFailedDial] = useState<number | null>(null);
   return <div className={styles.tuning}>
     <p>Repère indiqué par l’instrument <strong>{dialReference}</strong></p>
     <label>Réglage <select value={dial} disabled={disabled} data-warp-common-dial
-      onChange={event => setDial(Number(event.currentTarget.value))}>
+      onChange={event => { setFailedDial(null); setDial(Number(event.currentTarget.value)); }}>
       {[0, 1, 2, 3, 4].map(value => <option key={value} value={value}>{value}</option>)}
     </select></label>
-    <button type="button" disabled={disabled} onClick={() => onCheck(dial)} data-warp-common-check>{label}</button>
+    <button type="button" disabled={disabled} onClick={() => {
+      if (showFailureLamp) setFailedDial(dial !== dialReference ? dial : null);
+      onCheck(dial);
+    }} data-warp-common-check>{label}</button>
+    {showFailureLamp && failedDial !== null && <span role="status"><CampaignSignalV208 id="test-reprendre" size={20} /> Réglage à reprendre</span>}
   </div>;
 }
 
@@ -68,7 +76,7 @@ function WorkshopPanel({ at, disabled, view, onCommand }: {
   const method = selection && selection.partId === nearby?.id ? selection.method : "reparer";
   return <>
     <ul className={styles.checklist}>{WARP_COMMON_PARTS_R2.map(item => <li key={item.id}>
-      {item.title} · {view.parts[item.id]?.method ? "testée" : view.parts[item.id] ? "examinée" : "à examiner"}
+      <CampaignSignalV208 id={item.id} /> {item.title} {view.parts[item.id]?.method && <CampaignSignalV208 id="test-ok" size={18} />} · {view.parts[item.id]?.method ? "testée" : view.parts[item.id] ? "examinée" : "à examiner"}
     </li>)}</ul>
     {nearby && !part && <button type="button" disabled={disabled} data-warp-common-action="inspect"
       onClick={() => onCommand({ kind: "inspect", part: nearby.id, at })}>Examiner · {nearby.title}</button>}
@@ -78,7 +86,7 @@ function WorkshopPanel({ at, disabled, view, onCommand }: {
         <option value="reparer">Réparer l’original</option>
         <option value="variante">Tester une variante</option>
       </select></label>
-      <TuningControls key={nearby.id + ":" + method} label="Tester à l’établi" disabled={disabled}
+      <TuningControls key={nearby.id + ":" + method} label="Tester à l’établi" showFailureLamp disabled={disabled}
         dialReference={warpTestDialR2(nearby.id, method, view.survey!)}
         onCheck={dial => onCommand({ kind: "bench", part: nearby.id, choice: method, dial, at })} />
     </div>}
@@ -191,6 +199,11 @@ export function WarpSurveySceneR2({ survey, identity, onAction }: {
   return <section className={styles.scene} data-warp-survey-r2 data-warp-survey-position={at}>
     <h4>M033 · Premier relevé au col des cèdres</h4>
     <p>Pose le repère du passage. Tu peux visiter l’alcôve ou revenir par la fenêtre réservée.</p>
+    <div className={styles.windowStatus} data-warp-window={ready(0) ? "in-reach" : "reserved"}>
+      <img src={campaignInstrument.window} width="38" height="38" alt="" />
+      <span>Fenêtre de retour réservée · {ready(0) ? "seuil à portée" : at + " pas jusqu’au seuil"}</span>
+      {survey && <span data-warp-marker-anchored><CampaignSignalV208 id="repere-retour" /> Repère ancré</span>}
+    </div>
     <div className={styles.walkway} style={{ backgroundImage: "url(/game/warp/w02/cedar-pass-1629.webp)" }} tabIndex={0}
       role="group" aria-label="Sentier du col des cèdres" onKeyDown={event => {
         if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey) return;

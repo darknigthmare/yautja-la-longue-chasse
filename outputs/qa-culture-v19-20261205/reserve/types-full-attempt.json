@@ -1,0 +1,8 @@
+{
+  "actualCommand": "node --max-old-space-size=3072 scripts/verify-culture-v19-types.mjs",
+  "scriptAtExecution": "Initial script version checked roots and dependency diagnostics by default.",
+  "reproductionCommand": "node --max-old-space-size=3072 scripts/verify-culture-v19-types.mjs --dependencies",
+  "scope": "All diagnostics in the program rooted in the nine changed sources",
+  "exitCode": 137,
+  "output": "Process killed before any diagnostic report; cause not established. This is not a passed check."
+}

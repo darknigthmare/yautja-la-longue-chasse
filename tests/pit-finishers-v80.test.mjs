@@ -18,7 +18,7 @@ const start=(c,patch={})=>p.observePitFinisherV80(p.createPitFinisherViewV80(),c
 const advance=(view,ms)=>{for(let remaining=ms;remaining>0;remaining-=100)view=p.advancePitFinisherV80(view,Math.min(remaining,100),true);return view;};
 
 test('201 exact identities and804 playable choices keep equipment evidence and original compositions explicit',()=>{
- assert.equal(p.PIT_FINISHER_PROFILES_V80.length,201);assert.deepEqual(new Set(p.PIT_FINISHER_PROFILES_V80.map(x=>x.fighterId)),new Set(p.PIT_VERSUS_FIGHTER_IDS));
+ assert.equal(p.PIT_FINISHER_PROFILES_V80.length,201);assert.deepEqual(new Set(p.PIT_FINISHER_PROFILES_V80.map(x=>x.fighterId)),new Set(p.PIT_ARCHIVE_VERSUS_FIGHTER_IDS));
  assert.equal(p.PIT_FINISHER_COUNTS_V80.playableSequences,804);assert.equal(p.PIT_FINISHER_COUNTS_V80.attestedEquipment,18);assert.equal(p.PIT_FINISHER_COUNTS_V80.identityDerived,13);assert.equal(p.PIT_FINISHER_COUNTS_V80.originalContact,170);
  for(const profile of p.PIT_FINISHER_PROFILES_V80){assert.equal(profile.canonical,false);assert.equal(profile.nativeFinisherAnimation,false);assert(profile.sourceFiles.length);
   if(profile.evidence==='attested-equipment')assert(profile.sourceUrls.every(url=>/^https:\/\/(necaonline\.com|store\.necaonline\.com|lumiere-a\.akamaihd\.net)\//.test(url))&&profile.sourceUrls.length);
@@ -115,7 +115,7 @@ test('Canvas owns an independent frozen-clock presentation and keeps receipt/rep
  const source=fs.readFileSync('app/game/PitCanvas.tsx','utf8');
  assert.match(source,/advancePitFinisherV80\(finisherRefV80.current, delta, roundPresentationRef.current.resultVisible,[\s\S]{0,100}pausedRef.current \|\| document.hidden/);
  assert.match(source,/finisherV80.key === finisherKeyV80 && finisherV80.phase === 'complete'/);
- assert.match(source,/if \(!combat \|\| playbackReplay \|\| combat.phase !== "match-over"/);
+ assert.match(source,/if \(!combat \|\| playbackReplay \|\| combat.rules.mode === "training" \|\| bonusTrialRef.current \|\| combat.phase !== "match-over"/);
  assert.match(source,/reportedMatchFrameRef.current !== null/);assert.match(source,/Promise.resolve\(\)\.then\(\(\) => onNarrativeComplete/);
  assert.match(source,/const finisherDrawn = finisher \? drawPitFinisherActorsV80/);
  assert.match(source,/\(finisherDrawn \? \[\] : state.fighters\)/);

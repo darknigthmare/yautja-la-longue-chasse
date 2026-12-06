@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-homeworld-tatoue",
+  "arenaId": "arena-dlc-user-homeworld-tatoue-duel",
+  "runtimeArenaId": "arena-047-bassin-des-chasses",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/07ba67b4f5fba368367ac61bc898f453413ab5b7b2385c6da72510f3f5d65e59.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/07ba67b4f5fba368367ac61bc898f453413ab5b7b2385c6da72510f3f5d65e59.png",
+    "stanceSha256": "07ba67b4f5fba368367ac61bc898f453413ab5b7b2385c6da72510f3f5d65e59",
+    "defaultVariantId": "homeworld-tatoue-avec-casque-07ba67b4f5"
+  },
+  "variants": [
+    {
+      "id": "homeworld-tatoue-avec-casque-07ba67b4f5",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/07ba67b4f5fba368367ac61bc898f453413ab5b7b2385c6da72510f3f5d65e59.png",
+      "sha256": "07ba67b4f5fba368367ac61bc898f453413ab5b7b2385c6da72510f3f5d65e59"
+    },
+    {
+      "id": "homeworld-tatoue-sans-casque-e6f96278c1",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/e6f96278c161a72d6a3ef17041cf7bd925d776d8c92e6337df28049808b92526.png",
+      "sha256": "e6f96278c161a72d6a3ef17041cf7bd925d776d8c92e6337df28049808b92526"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.avpcentral.com/bad-blood-predators"
+  ]
+}

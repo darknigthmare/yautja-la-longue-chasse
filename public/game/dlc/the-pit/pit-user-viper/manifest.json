@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-viper",
+  "fighterId": "user-viper",
+  "title": "Viper Predator — Quais du Premier Sang",
+  "stageIds": [
+    "arena-dlc-user-viper-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 2430,
+      "sha256": "88df1db44a4e63f730a0ce97bf7a00c520e989791a6076dabd49ba8f17f135a0"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 21696,
+      "sha256": "d7c072b2c4aacd9f75a381ea9063c207068a78abbf0da7d32801a0ccccafbc70"
+    }
+  ],
+  "content": {
+    "id": "pit-user-viper",
+    "fighterId": "user-viper",
+    "title": "Viper Predator — Quais du Premier Sang",
+    "sourceWork": "Comics et jeux — figurines NECA",
+    "sourceUrls": [
+      "https://necaonline.com/2014/09/closer-look-viper-predator-action-figure-series-12/",
+      "https://necaonline.com/2015/06/2015-summer-convention-and-retail-exclusives-roundup/"
+    ],
+    "continuityNote": "Le quai est une mise en scène originale ; ce n’est pas le port d’attache attesté du Blade Fighter. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Viper Predator entre en lice sur le terrain « Quais du Premier Sang ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-viper-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-viper-duel",
+        "slug": "duel",
+        "name": "Quais du Premier Sang · Viper Predator",
+        "setting": "Anneau d'amarrage entre navettes de chasse",
+        "sector": 0,
+        "visualTheme": "Quais du Premier Sang",
+        "landmarks": [],
+        "canonicalStatus": "Le quai est une mise en scène originale ; ce n’est pas le port d’attache attesté du Blade Fighter. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#101924",
+          "ground": "#2a3038",
+          "accent": "#a7c7cd"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-009-quais-du-premier-sang",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-viper-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Viper Predator dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-viper",
+        "role": "play-fighter",
+        "cosmeticReward": "user-viper-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-viper-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-viper-title-duel",
+        "type": "title",
+        "label": "Viper Predator · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Quais du Premier Sang.",
+        "exclusiveToPack": "user-viper"
+      }
+    ]
+  }
+}

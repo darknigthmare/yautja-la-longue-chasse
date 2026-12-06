@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-extinction-hunter",
+  "fighterId": "user-extinction-hunter",
+  "title": "Hunter — AvP Extinction — LV-742 — front de chasse",
+  "stageIds": [
+    "arena-dlc-user-extinction-hunter-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1927,
+      "sha256": "71f4f2bfd220044af022ae49e58905eb3721317ddbc85854a33db1db726f24c0"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 26704,
+      "sha256": "bfc9fb76c0322b8bc2e48a4ac45a8cdcc00eb76c1fc41b471b55d5bd3c674265"
+    }
+  ],
+  "content": {
+    "id": "pit-user-extinction-hunter",
+    "fighterId": "user-extinction-hunter",
+    "title": "Hunter — AvP Extinction — LV-742 — front de chasse",
+    "sourceWork": "Jeux — compléments",
+    "sourceUrls": [
+      "https://gamingalexandria.com/ps2/Aliens%20Versus%20Predator%20Extinction/Aliens%20Versus%20Predator%20Extinction%20-%20Manual.pdf",
+      "https://www.avpgalaxy.net/games/avp-extinction/predators/",
+      "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/09/predator08.jpg"
+    ],
+    "continuityNote": "Un théâtre de guerre commun suffit aux unités ; pas neuf planètes ou vies de chasseurs inventées. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Hunter — AvP Extinction entre en lice sur le terrain « LV-742 — front de chasse ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-extinction-hunter-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-extinction-hunter-duel",
+        "slug": "duel",
+        "name": "LV-742 — front de chasse · Hunter — AvP Extinction",
+        "setting": "Champ de bataille froid de LV-742 partagé par les classes Yautja du jeu.",
+        "sector": 0,
+        "visualTheme": "LV-742 — front de chasse",
+        "landmarks": [],
+        "canonicalStatus": "Un théâtre de guerre commun suffit aux unités ; pas neuf planètes ou vies de chasseurs inventées. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#28323b",
+          "ground": "#45443c",
+          "accent": "#95b0b5"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-147-extinction-lv742",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-extinction-hunter-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Hunter — AvP Extinction dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-extinction-hunter",
+        "role": "play-fighter",
+        "cosmeticReward": "user-extinction-hunter-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-extinction-hunter-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-extinction-hunter-title-duel",
+        "type": "title",
+        "label": "Hunter — AvP Extinction · Victoire en exhibition",
+        "description": "Titre de profil gagné sur LV-742 — front de chasse.",
+        "exclusiveToPack": "user-extinction-hunter"
+      }
+    ]
+  }
+}

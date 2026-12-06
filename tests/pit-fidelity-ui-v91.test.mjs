@@ -51,7 +51,7 @@ test('actual fighter profiles expose scoped notices for every live identity and 
       appearances++;
     }
   }
-  assert.equal(appearances, 437);
+  assert.equal(appearances, 467);
   assert.equal(JSON.stringify(p.PIT_FIGHTERS), before, 'SSR never rewrites move timings or equipment');
 });
 
@@ -112,7 +112,7 @@ test('real production-lab SSR mounts the same notice and complete scoped count w
   const rendered = html(p.Lab);
   assert.match(rendered, /data-pit-production-lab/);
   assert.match(rendered, /data-pit-fidelity-notice="jungle-hunter"/);
-  assert.match(rendered, /201\/201 combattants répertoriés/);
+  assert.match(rendered, /231\/231 combattants répertoriés/);
   assert.match(rendered, /180 profils de duel partagés/);
   assert.match(rendered, /Aucune fidélité 1:1 certifiée/);
   assert.match(rendered, /ne signifie ni autant de Yautja officiels/);

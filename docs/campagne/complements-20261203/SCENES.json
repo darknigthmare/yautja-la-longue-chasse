@@ -1,0 +1,596 @@
+{
+  "formatVersion": 1,
+  "referenceMain": "843c3e21a7a7f4f7e23facdeff85818a2e623f84",
+  "scenes": [
+    {
+      "id": "CIN-01",
+      "title": "Le loquet et la cour",
+      "mission": "R2-M001",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Jeune du clan, Saar, Tov et proie d’exercice",
+      "durationTargetSeconds": [
+        55,
+        85
+      ],
+      "precondition": "Le loquet vient de céder ; le joueur conserve son corps de jeunesse et ses commandes.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Plan large bas, cour et issue ensemble",
+          "visibleAction": "La proie pousse le loquet. Tov se fige près de la barrière ; Saar regarde d’abord l’appui qui va céder.",
+          "playerAction": "Le joueur observe puis saisit l’outil à portée. La caméra ne le retire pas du jeu.",
+          "frenchSubtitle": "Saar : « Le loquet. Maintenant. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Plan de profil sur outil et barrière",
+          "visibleAction": "Le bras et l’outil touchent le mécanisme ; l’échec laisse lire la contrainte et autorise un nouvel essai.",
+          "playerAction": "Choisir l’appui, pousser puis lâcher pour se replacer.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Plan élargi sur Tov et refuge",
+          "visibleAction": "Tov voit l’ouverture faite pour lui et gagne lui-même l’abri. Saar conserve sa position près de la proie.",
+          "playerAction": "Couvrir le passage et appeler quand il est libre.",
+          "frenchSubtitle": "Tov : « J’y suis. Garde le filet ouvert. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Retour au champ de jeu",
+          "visibleAction": "Le filet et la proie restent visibles. Le dernier geste ferme réellement le parcours.",
+          "playerAction": "Rabattre selon le tutoriel existant ; le résultat ouvre le duel prévu.",
+          "frenchSubtitle": "Saar : « Tu as regardé la porte avant la bête. Souviens-t’en. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-01",
+        "SFXDOC-02",
+        "SFXDOC-03"
+      ],
+      "saveConclusion": "Consigner outil, passage de Tov et capture une fois ; reprendre au dernier geste confirmé.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    },
+    {
+      "id": "CIN-02",
+      "title": "Trois places au retour",
+      "mission": "L-02",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Joueur, deux membres effectifs de la triade, témoin Elite",
+      "durationTargetSeconds": [
+        60,
+        100
+      ],
+      "precondition": "Le Quatza-Rij a été résolu selon le parcours joué ; peau, crâne, survivants et blessés sont connus.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Large sur le retour et le seuil",
+          "visibleAction": "Le porteur ralentit devant l’appui étroit. Le second libère la sangle plutôt que de se placer en pose de victoire.",
+          "playerAction": "Poser la charge ou demander l’appui du partenaire disponible.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Profil sur les trois mains et la pièce",
+          "visibleAction": "Les prises se relâchent dans l’ordre. La dépouille ne flotte pas d’une position à l’autre.",
+          "playerAction": "Déposer crâne et peau au point d’usage.",
+          "frenchSubtitle": "Yena, si présente : « Là. La sangle tient encore. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Témoin à hauteur du trio",
+          "visibleAction": "Le témoin regarde les blessures et demande qui a fixé la bête et qui l’a arrêtée.",
+          "playerAction": "Attribuer les gestes d’après les événements du combat.",
+          "frenchSubtitle": "Témoin : « J’ai vu l’ouverture. Qui a tenu la sortie ? »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Large avec une place libre si nécessaire",
+          "visibleAction": "Le trio répond par ses présents et les corps ramenés. L’absence est conservée, sans apparition de substitution.",
+          "playerAction": "Achever le rapport ; la cérémonie reste une étape distincte.",
+          "frenchSubtitle": "Tov, si présent : « Nous sommes revenus par le même passage. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-04",
+        "SFXDOC-05",
+        "SFXDOC-06"
+      ],
+      "saveConclusion": "Déposer les objets et enregistrer l’auteur de chaque rôle ; ne pas attribuer Blooded.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    },
+    {
+      "id": "CIN-03",
+      "title": "La cérémonie du masque",
+      "mission": "L-03",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Trois Anciens célébrants et triade effective",
+      "durationTargetSeconds": [
+        80,
+        120
+      ],
+      "precondition": "Le retour du Quatza-Rij et l’état des trois chasseurs sont établis.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Large, cercle ouvert vers le trio",
+          "visibleAction": "Les Anciens portent le masque de peau et d’os. Les trois cercles restent lisibles ; aucun laser ne s’allume.",
+          "playerAction": "Avancer au point de présentation.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Gros plan sur crâne et appuis",
+          "visibleAction": "Le joueur présente la prise réelle ; les mains visibles correspondent à la charge et à l’équipement.",
+          "playerAction": "Poser la pièce puis retirer les mains.",
+          "frenchSubtitle": "Ancien : « Trois ont trouvé l’ouverture. Trois noms reviennent avec elle. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Contrechamp sur chacun des membres",
+          "visibleAction": "Chaque nom est reconnu séparément. Un membre mort et ramené reçoit la mémoire prévue, pas un avatar vivant.",
+          "playerAction": "Écouter ou passer le segment sans supprimer les faits.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Profil du joueur vers le cercle",
+          "visibleAction": "Les trois cercles sont présentés comme signe du rite de ce clan. L’interface confirme la reconnaissance prévue seulement après le dernier acte.",
+          "playerAction": "Confirmer la réception et retrouver les commandes.",
+          "frenchSubtitle": "Ancien : « Porte ce que vous avez fait ensemble. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-06",
+        "SFXDOC-07",
+        "SFXDOC-08"
+      ],
+      "saveConclusion": "Écrire le reçu Young Blood une seule fois selon le contrat de progression ; aucune marque Blooded ni propriété de navire.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    },
+    {
+      "id": "CIN-04",
+      "title": "L’acide et le témoin",
+      "mission": "L-04 / R2-M017",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Joueur, triade et témoin du retour",
+      "durationTargetSeconds": [
+        75,
+        115
+      ],
+      "precondition": "Les mises à mort qualifiantes, leur auteur, la salle et la prise ont été enregistrés.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Plan moyen sur le membre désigné et sa prise",
+          "visibleAction": "Le geste de chacun est présenté sans attribuer au joueur la frappe d’un partenaire.",
+          "playerAction": "Choisir la prise qualifiante du personnage actif.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Gros plan sur doigt brisé, masque et front",
+          "visibleAction": "L’acide reste rattaché à l’outil. La fumée signale le contact ; le visage n’est pas remplacé par une image générique.",
+          "playerAction": "Tracer le symbole autorisé par le système de marque ; alternative de commande accessible.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Plan sur la sortie et les partenaires",
+          "visibleAction": "Le marquage achevé ne fait pas disparaître le blessé, le corps ou les armes laissées.",
+          "playerAction": "Préparer le retour et récupérer le matériel prévu.",
+          "frenchSubtitle": "Partenaire : « Le passage est ouvert. Ramène aussi ce qui reste. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Plan du débrief au seuil du clan",
+          "visibleAction": "Le témoin rapproche prise, geste et retour. Une marque seule sans reçu qualifiant ne conclut pas l’épreuve.",
+          "playerAction": "Remettre le rapport et retrouver le hub.",
+          "frenchSubtitle": "Témoin : « Je reconnais la prise. Et la main qui l’a faite. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-09",
+        "SFXDOC-10",
+        "SFXDOC-11"
+      ],
+      "saveConclusion": "La marque, les prises qualifiantes et le retour demeurent des faits distincts ; la reconnaissance Blooded suit leur vérification.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    },
+    {
+      "id": "CIN-05",
+      "title": "Une coque vraiment acquise",
+      "mission": "R2-M021",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Joueur et responsable du quai",
+      "durationTargetSeconds": [
+        60,
+        100
+      ],
+      "precondition": "Le joueur Blooded remplit les conditions d’acquisition de la coque choisie.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Large depuis la passerelle du quai",
+          "visibleAction": "Le navire se révèle par ses volumes et points d’accès ; la passerelle mène réellement à sa porte.",
+          "playerAction": "Marcher jusqu’au responsable et à l’installation.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Plan sur le transfert de commande",
+          "visibleAction": "L’objet ou la commande d’accès change de main ; le responsable conserve ce qui lui appartient.",
+          "playerAction": "Confirmer la transaction et le navire exacts.",
+          "frenchSubtitle": "Responsable : « Cette coque attendra ton retour. Prévois-lui une place. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Travelling court vers la porte",
+          "visibleAction": "Le sas répond à la commande du propriétaire. Le chasseur entre avec son équipement actif.",
+          "playerAction": "Ouvrir et franchir la porte, sans téléportation de présentation.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Plan intérieur tourné vers les huit fonctions",
+          "visibleAction": "Les installations restent à découvrir physiquement ; aucun allié non recruté n’est déjà installé.",
+          "playerAction": "Choisir la première installation et reprendre le parcours M022.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-12",
+        "SFXDOC-13",
+        "SFXDOC-14"
+      ],
+      "saveConclusion": "Utiliser le reçu d’acquisition existant et son propriétaire ; ne pas accorder le Clan Ship ni des recrues.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    },
+    {
+      "id": "CIN-06",
+      "title": "La crête au débrief",
+      "mission": "R2-M027 / L-07",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Joueur, témoins disponibles et prise du Berceau",
+      "durationTargetSeconds": [
+        70,
+        110
+      ],
+      "precondition": "La reine active XP-Z12 est vaincue ; la crête a été prélevée, transportée et extraite.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Large, arrivée du porteur dans l’aire de dépôt",
+          "visibleAction": "Le poids fait choisir un appui ; les blessures et l’aide réellement reçue restent visibles.",
+          "playerAction": "Amener la crête au dépôt et demander une halte si nécessaire.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Profil, crête et registre dans le même champ",
+          "visibleAction": "La pièce est posée. Sa qualité et ses traces correspondent au prélèvement effectué.",
+          "playerAction": "Confirmer le dépôt de l’original.",
+          "frenchSubtitle": "Témoin : « Où la membrane a-t-elle cédé ? »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Plan moyen du rapport",
+          "visibleAction": "Le joueur peut désigner la méthode et les personnes qui l’ont assisté ; le récit ne transforme pas cette aide en acte solitaire.",
+          "playerAction": "Répondre sur la provenance effectivement conservée.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Retour sur le dossier de carrière",
+          "visibleAction": "Le témoin reconnaît la reine. Si d’autres preuves Elite manquent, il les nomme sans donner le rang.",
+          "playerAction": "Ouvrir le dossier ou retourner au quai.",
+          "frenchSubtitle": "Témoin : « La crête est ici. Il reste ce que tu dois accomplir seul. » — uniquement si cette preuve manque.",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-15",
+        "SFXDOC-16",
+        "SFXDOC-07"
+      ],
+      "saveConclusion": "Marquer la crête déposée une fois ; Elite reste conditionné par l’ensemble des preuves.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    },
+    {
+      "id": "CIN-07",
+      "title": "L’arbitrage du terrain",
+      "mission": "G-8",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Représentants des clans concernés, Matriarche reconnue par ces groupes",
+      "durationTargetSeconds": [
+        90,
+        140
+      ],
+      "precondition": "Le conflit et le duel ont une issue ; les pertes, balises et prises sont connus.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Large sur carte, balises et représentants",
+          "visibleAction": "Chaque clan montre son emplacement réel sur le terrain ; aucun empire abstrait n’efface les morts de l’arc.",
+          "playerAction": "Présenter la preuve de contrôle ou la proposition de retrait.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Plan sur celui qui conteste",
+          "visibleAction": "Le représentant nomme le passage qu’il veut conserver. Le vaincu garde une voix et un intérêt propre.",
+          "playerAction": "Écouter puis choisir partage, alliance ou issue d’exil autorisée.",
+          "frenchSubtitle": "Représentant : « La piste traverse nos deux eaux. Qui la fermera au prochain retour ? »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Plan sur les marques déplacées",
+          "visibleAction": "La décision prend forme dans le déplacement d’une balise et l’échange prévu, pas par une simple bannière de victoire.",
+          "playerAction": "Valider l’accord et son coût affiché.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Retour vers le chemin de départ",
+          "visibleAction": "La Matriarche engage l’autorité que ces clans lui reconnaissent. La route libre correspond aux termes décidés.",
+          "playerAction": "Quitter la salle et constater le nouvel accès.",
+          "frenchSubtitle": "Matriarche : « Ces témoins garderont le passage. Revenez devant eux si vous rompez votre parole. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-17",
+        "SFXDOC-18",
+        "SFXDOC-06"
+      ],
+      "saveConclusion": "Un accord versionné met à jour les territoires de cette campagne ; la session multijoueur indépendante reste distincte.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    },
+    {
+      "id": "CIN-08",
+      "title": "Ceux qui ramènent Saar",
+      "mission": "Transmission / scène conditionnelle O6",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Joueur et membres vivants ayant connu Saar",
+      "durationTargetSeconds": [
+        80,
+        140
+      ],
+      "precondition": "La mort de Saar est établie par le parcours ; si elle n’a pas eu lieu, cette scène n’est pas déclenchée.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Large fixe sur le retour",
+          "visibleAction": "Le groupe s’arrête là où le porteur doit changer d’appui. Le silence laisse entendre la charge et les pas.",
+          "playerAction": "Demander l’appui d’un survivant réel ou poser la charge.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Plan sur les objets revenus",
+          "visibleAction": "Corps ou masque seul suivent ce qui a pu être récupéré. Une absence n’est pas cachée par un corps de remplacement.",
+          "playerAction": "Déposer ce qui est réellement revenu.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Plan des anciens compagnons",
+          "visibleAction": "Yena regarde la sangle qu’il utilisait ; Tov répare l’appui du support. Leurs gestes sont conditionnels à leur présence.",
+          "playerAction": "Choisir un souvenir ancré dans un fait de la chronique.",
+          "frenchSubtitle": "Tov, si présent : « Ce n’était jamais assez solide pour lui. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Plan vers le départ de la relève",
+          "visibleAction": "Une place demeure vide. Le joueur retrouve un geste à enseigner, sans que la scène efface la perte.",
+          "playerAction": "Reprendre la prochaine tâche ou rester au mémorial.",
+          "frenchSubtitle": "Yena, si présente : « Alors montrons-leur où poser le pied. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-19",
+        "SFXDOC-20",
+        "SFXDOC-06"
+      ],
+      "saveConclusion": "Le mémorial et l’absence de Saar sont persistants ; une relecture ne rejoue ni la mort ni le legs.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    },
+    {
+      "id": "CIN-09",
+      "title": "La planète cesse de répondre",
+      "mission": "Black God, après phase 3c",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Joueur et survivants de l’opération",
+      "durationTargetSeconds": [
+        75,
+        125
+      ],
+      "precondition": "Les deux reines, l’Ancienne et les phases mentales et vivantes ont été résolues dans le combat.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Large de l’arène vers l’issue stable",
+          "visibleAction": "Les pulsations s’éteignent depuis le point de rupture. Les appendices quittent les routes de retour prévues.",
+          "playerAction": "Rejoindre l’appui sûr ; aucun coup final n’est simulé par la cinématique.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Gros plan du masque puis champ dégagé",
+          "visibleAction": "Les visions cessent ; le HUD retrouve son état effectif. Le joueur reste un individu, pas une représentation littérale de Cetanu.",
+          "playerAction": "Observer ou retirer le masque selon l’équipement disponible.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Plan sur les survivants et les absences",
+          "visibleAction": "Les alliés qui ont survécu préparent la sortie. Les morts ne reviennent pas dans une composition triomphale.",
+          "playerAction": "Choisir qui aider et ce qui peut être rapporté dans la route prévue.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Retour de contrôle à l’extraction",
+          "visibleAction": "La reconnaissance légendaire reste à déposer ; le sacrifice ultime n’est pas imposé à la sortie de ce combat.",
+          "playerAction": "Revenir ou entreprendre ensuite le choix final autorisé.",
+          "frenchSubtitle": "Survivant disponible : « La route tient. Pas pour toujours. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-21",
+        "SFXDOC-22",
+        "SFXDOC-23"
+      ],
+      "saveConclusion": "Consigner la victoire originale du projet et le retour ; le choix de sacrifice est une décision séparée.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    },
+    {
+      "id": "CIN-10",
+      "title": "La main de l’héritier",
+      "mission": "R2-M060 / héritage",
+      "status": "script de conception original, non rendu",
+      "loreClassification": "project-original",
+      "cast": "Héritier, archiviste et objets réellement transmis",
+      "durationTargetSeconds": [
+        90,
+        150
+      ],
+      "precondition": "Une mort Hardcore ou un sacrifice a créé un legs admissible ; ses exceptions de voie sont connues.",
+      "shots": [
+        {
+          "number": 1,
+          "framing": "Large, galerie de lignée et entrée",
+          "visibleAction": "L’héritier découvre le masque à son emplacement. Une fin sans masque ne le fait pas apparaître.",
+          "playerAction": "Marcher jusqu’au casier ou à la plaque de légende.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 2,
+          "framing": "Plan rapproché de la provenance",
+          "visibleAction": "Le registre donne ce qui est attesté, et laisse les lacunes visibles. Le trophée n’est pas attribué à l’héritier.",
+          "playerAction": "Examiner une trace disponible et choisir une question.",
+          "frenchSubtitle": "Archiviste : « Ici, nous savons qui l’a rapporté. Pour le reste, il faudra marcher. »",
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 3,
+          "framing": "Plan sur l’arme transmise si présente",
+          "visibleAction": "Le casier montre une arme unique, encore soumise au rang requis. L’absence d’arme donne un autre cadrage.",
+          "playerAction": "Prendre si autorisé, ou laisser en dépôt avec son reçu.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        },
+        {
+          "number": 4,
+          "framing": "Plan d’ouverture vers la cité",
+          "visibleAction": "Le nouveau personnage retrouve son âge, son rang et son propre départ. La légende influe sur les rencontres sans accomplir ses rites.",
+          "playerAction": "Reprendre le jeu avec l’objectif de lignée prévu.",
+          "frenchSubtitle": null,
+          "languagePolicy": "Réplique française de travail ; annotation yautja seulement si attestée."
+        }
+      ],
+      "audioEvents": [
+        "SFXDOC-24",
+        "SFXDOC-25",
+        "SFXDOC-14"
+      ],
+      "saveConclusion": "Le legs n’est réclamé qu’une fois ; l’ancienne carrière reste consultable et aucun rang n’est donné au descendant.",
+      "skipAndResume": "Ne sauter aucun choix non effectué. Reprendre au dernier geste confirmé ; passer les plans déjà acquis conserve les mêmes faits et rend les commandes sans action tenue résiduelle.",
+      "acceptance": [
+        "Vérifier corps, équipement et membres réellement présents.",
+        "Lire la décision en parcours muet avec sous-titres.",
+        "Comparer scène vue, passée et reprise : aucune récompense supplémentaire."
+      ]
+    }
+  ]
+}

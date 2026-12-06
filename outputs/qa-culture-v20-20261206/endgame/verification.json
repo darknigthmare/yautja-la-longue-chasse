@@ -1,0 +1,56 @@
+{
+  "baseHead": "906c9baa20088103f29985ced00cda086a843984",
+  "scope": "New Adjudicator trial actions require current honor >=18000. Philosopher requires current honor >=25000 and inspected completed successor/memory records. Existing title archives and ordinary reserve actions remain valid.",
+  "nativeBefore": {
+    "command": "node --experimental-strip-types --test --test-reporter=spec tests/endgame-honor-v20.test.mjs",
+    "passed": 1,
+    "failed": 5,
+    "log": "native-before.log"
+  },
+  "nativeAfter": {
+    "command": "node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/endgame-honor-v20.test.mjs tests/endgame-v213.test.mjs tests/reserve-tribunal-culture-v19.test.mjs tests/endgame-consequences-v19.test.mjs tests/endgame-culture-v18.test.mjs tests/endgame-hunt-captures-v221.test.mjs tests/endgame-hunted-origins-v218.test.mjs",
+    "suites": [
+      "tests/endgame-honor-v20.test.mjs",
+      "tests/endgame-v213.test.mjs",
+      "tests/reserve-tribunal-culture-v19.test.mjs",
+      "tests/endgame-consequences-v19.test.mjs",
+      "tests/endgame-culture-v18.test.mjs",
+      "tests/endgame-hunt-captures-v221.test.mjs",
+      "tests/endgame-hunted-origins-v218.test.mjs"
+    ],
+    "passed": 31,
+    "failed": 0,
+    "durationMs": 51279.372989,
+    "log": "native-after.log"
+  },
+  "browser": {
+    "command": "node scripts/qa-culture-endgame-v20-20261206.mjs",
+    "passed": true,
+    "checks": 14,
+    "layouts": 6,
+    "screenshots": 2,
+    "trackedFiles": 458,
+    "changedSourcesDuringRun": [],
+    "errors": 0,
+    "missingAssets": 0,
+    "durationMs": 7461,
+    "report": "browser/report.json"
+  },
+  "lint": {
+    "command": "node node_modules/eslint/bin/eslint.js app/game/systems/endgameV213.ts app/game/systems/endgameCampaignV213.ts app/game/EndgamePanelV213.tsx tests/endgame-honor-v20.test.mjs tests/helpers/endgame-honor-fixture-v20.mjs tests/endgame-v213.test.mjs",
+    "exitCode": 0,
+    "log": "lint.log"
+  },
+  "sourceSha256": {
+    "app/game/systems/endgameV213.ts": "d3a0d859ac2613d4a9373ed90298730610641d34160de0afab06088ec738ec4b",
+    "app/game/systems/endgameCampaignV213.ts": "58a09e023fb9488092f52318ebd305f98171e6cef22aafb61d330c4132845122",
+    "app/game/EndgamePanelV213.tsx": "adb934ac602d2727547dd846206752288a46703100f5f57f4415ef4f9b6423c9",
+    "tests/endgame-honor-v20.test.mjs": "abe66deaffda68fbd3b30c3ed65b64bbfa3911fa9f7b888249d498dac2da7aba",
+    "tests/helpers/endgame-honor-fixture-v20.mjs": "563c1bd52cef13e6c8f16d584480b17535399ec5fa9149e4ca15c5f7d6691b03",
+    "tests/endgame-v213.test.mjs": "bcffdfe5175ec689312c6c0afb5c5cebbd91b23dbc753876c0702b90dc7b29f1",
+    "scripts/qa-culture-endgame-v20-20261206.mjs": "c25c253ed0b91a1ed484e42383480f4539856d9986b37862106f8d59bc08d00d"
+  },
+  "visualInspection": "Both final screenshots inspected: suspended front and current honor are visible at 1100px; the 390px Philosopher view shows the missing honor and disabled control. This is a functional/layout review, not artistic validation.",
+  "fixtures": "Rank, mission receipts, honor changes, reserve survey and prior captive are admitted. Helpers play workshop, Oseris return, successor trial, five total hives, foundation, nine defenses, fronts, Queen Mother and memory handover. Browser starts at prepared encounter/decision states.",
+  "limits": "No full GameClient navigation, regional campaign traversal or browser playthrough of the preceding admission/transmission. No artistic validation."
+}

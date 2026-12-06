@@ -139,7 +139,7 @@ try {
   await run("achat-et-conduite-vehicule", async () => {
     await open("dev-vehicles");
     const garage = page.locator("[data-mobility-garage]");
-    await garage.getByRole("button", { name: /Confirmer l’achat · 420/ }).click();
+    await garage.getByRole("button", { name: /Confirmer l’échange · 420/ }).click();
     await garage.locator('[data-mobility-owned-count="1"]').waitFor();
     assert.match(await garage.innerText(), /80\s*marques de clan/);
     const delivery = garage.getByRole("button", { name: "Prendre le contrat des Forges", exact: true });
@@ -533,7 +533,7 @@ try {
     await enlarged.waitFor();
     await enlarged.focus();
     await page.keyboard.press("KeyE");
-    await page.getByRole("button", { name: "Ouvrir le garage de l’essai", exact: true }).click();
+    await page.getByRole("button", { name: "Ouvrir le hangar de l’essai", exact: true }).click();
     await page.locator('[data-mobility-model="trophy_carrier"]').click();
     await page.getByRole("button", { name: "Piloter le porteur personnel", exact: true }).click();
     await page.locator('[data-mobility-yard][data-route="trophy-convoy"]').waitFor();

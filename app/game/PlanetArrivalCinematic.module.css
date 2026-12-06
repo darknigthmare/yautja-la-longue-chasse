@@ -172,3 +172,7 @@
 @media (prefers-reduced-motion: reduce) {
   .arrival *, .arrival *::before, .arrival *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
 }
+
+.orbitalHorizon, .podRear { position: absolute; inset: 0; pointer-events: none; }
+.orbitalHorizon { z-index: 1; }
+.podRear { z-index: 2; }

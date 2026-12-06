@@ -51,6 +51,7 @@ jobs:
             !/*/
             /app/
             /desktop/
+            /content/the-pit/les-masques-brises/*.json
             /scripts/
             /tests/
             /db/

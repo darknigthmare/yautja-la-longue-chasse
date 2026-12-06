@@ -1,3 +1,7 @@
+import { isPitCareerProgress } from "./systems/pitCampaignCareerSave";
+import { isLastLooksLedger, lastLooksSuccessor } from "./systems/lastLooks";
+import { EQUIPPABLE_BIOMASK_EDITIONS } from "./biomaskEditions.ts";
+import { EARTH_EMERGENCY_HONOR } from "./systems/earthExtractionWindows";
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import {
   HONOR_RANK_THRESHOLDS_V166,
@@ -6,7 +10,7 @@ import {
   resolveAcquiredRankV166,
 } from "./systems/honorProgressionV166";
 import { applyCampaignCoopGuestReward, projectCampaignCoopGuestReward, type CampaignCoopGuestReward, type CommittedCampaignCoopHunt } from "./systems/campaignCoopRewards";
-import { honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
+import { hasEarthGiftHonorReceipt, honorForCampaignRankV169, honorSourcesStatusV169, settleHonorSourcesV169 } from "./systems/honorSourcesV169";
 import { inspectMobilityLedger } from "./systems/mobility/ledger";
 import { isFutureResidenceV149, normalizeResidenceV149 } from "./systems/residenceV149";
 import { isFutureResidenceLifeV150, normalizeResidenceLifeV150 } from "./systems/residenceLifeV150";
@@ -51,9 +55,10 @@ import { isFutureRegionalLoopM014, isRegionalLoopSuccessorM014, regionalLoopMatc
 import { archiveTransferPending } from "./systems/archiveTransferGuard";
 import { defaultJusticeProgress, normalizeJusticeProgress } from "./systems/justice";
 import {
-  applyTribunalActionV147, effectiveRankV147, normalizeHonorTribunalV147, recordInfractionV147,
+  applyTribunalActionV147, effectiveRankV147, keepsTribunalDossierV147, normalizeHonorTribunalV147, recordInfractionV147,
   tribunalVersionStatusV147, type RecordInfractionInputV147, type TribunalActionResultV147, type TribunalActionV147,
 } from "./systems/honorTribunalV147";
+import { isTribunalSaveSuccessorV147, tribunalEvidenceMatchesCampaignV147 } from "./systems/tribunalReparationSaveV147";
 import { defaultHomeworldProgress, normalizeHomeworldProgress } from "./systems/homeworld";
 import { triadCityHasNewTempleOrderM016, triadCityMatchesSaveM016, triadCityMatchesWriteM016 } from "./systems/homeworldTriadM016";
 import {normalizeCntlipLedgerV77} from './systems/cntlipLedgerV77';
@@ -81,8 +86,10 @@ import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
+import { earthPackInfraction, PACK_SITES } from "./systems/earthPackOuting";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
   inspectEarthOkavangoV171 } from "./systems/earthOkavangoV171";
+import { earthHuntInfractionV171 } from "./systems/earthHuntInfractionV171";
 import { shipReceiptV161 } from "./systems/shipReceiptV161";
 import { inspectClanShipDocking } from "./systems/clanShipDocking";
 import { evaluateClanShipAccess, evaluateClanShipOperationsCampaign, inspectClanShipOperations } from "./systems/clanShipOperations";
@@ -107,11 +114,15 @@ import { expeditionTrioReady, inspectExpeditionRoster } from "./systems/planetIn
 import { hasShipInsertionDebit, inspectShipInsertionEnergy } from "./systems/shipInsertionEnergy";
 import { isFutureShipAppearance, normalizeShipAppearance } from "./systems/shipAppearance";
 import { isFuturePlayerAnchorage, normalizePlayerAnchorage } from "./systems/playerAnchorage";
+import { normalizeClanLeaderV212 } from "./systems/clanLeaderV212";
+import { normalizeEndgameV213 } from "./systems/endgameV213";
+import { endgameArenaInfractionV213, keepsEndgameConductV213 } from "./systems/endgameCampaignV213";
+import { normalizeWildsV229 } from "./systems/homeworldWildsV229";
 import { emptyGauntletCampaignV134, normalizeGauntletCampaignV134 } from "./systems/gauntletCampaignV134";
 import { inspectMinorArcsV160, recordMinorArcsHuntResultV160 } from "./systems/minorArcsV160";
 import { inspectQueenHuntV163, normalizeQueenHuntV163, QUEEN_HUNT_VERSION_V163 } from "./systems/queenHuntV163";
 import { mainMenuShipContextV81 } from "./systems/mainMenuModesV81";
-import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
+import { inspectWarpEpochsV165, isWarpBranchEncounterSuccessorV165, isWarpContractSuccessorV165, warpConditionsV165, warpAccessContextFromSaveV165, isWarpFieldSurveySuccessorV165, isWarpFjordSuccessorW01, isWarpHarborSuccessorW03, isWarpPlainsSuccessorW04, isWarpSurveySuccessorR2 } from "./systems/warpEpochsV165";
 import { legacyFinaleMatchesSaveR2, legacyFinaleSuccessorR2, normalizeLegacyFinaleR2 } from "./systems/legacyFinaleR2";
 import { isWarpCommonSuccessorR2, warpCommonViewR2 } from "./systems/warpCommonRouteR2";
 import { inspectTantalusLedgerV164, normalizeTantalusLedgerV164 } from "./systems/tantalusV164";
@@ -133,6 +144,7 @@ import {
 import { ENEMY_V7_DEFINITIONS } from "./enemyRosterV7";
 import { normalizeHunterArmorPlateStyles } from "./hunterArmorAppearance";
 import { normalizeHunterExtrasV180 } from "./hunterCustomizationV180";
+import { normalizeAssembliesV188 } from "./hunterAssembliesV188";
 import { normalizeHunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
 import { normalizeOfficialSelectionsV181 } from "./hunterOfficialVariantsV181";
 import { HUNTER_PIECE_IDS_V146, hasCustomPiecesV146, normalizeLightsV146,
@@ -252,6 +264,7 @@ const HUNTER_ARMOR_STYLE_IDS = [
   "feral",
 ] as const;
 const BIOMASK_IDS = [
+  ...EQUIPPABLE_BIOMASK_EDITIONS.map(edition => edition.key),
   "jungle",
   "city",
   "elder",
@@ -783,6 +796,9 @@ function normalizeAppearance(source: unknown): HunterAppearance {
   if(morphologyProfileV185)appearance.morphologyProfileIdV185=morphologyProfileV185;
   const officialSelectionsV181 = normalizeOfficialSelectionsV181(source.officialSelectionsV181);
   if (officialSelectionsV181) appearance.officialSelectionsV181 = officialSelectionsV181;
+  // V188: structural normalisation only; unlock conditions are checked by the forge.
+  const assembliesV188 = normalizeAssembliesV188(source.assembliesV188);
+  if (assembliesV188) appearance.assembliesV188 = assembliesV188;
   // V146 fields are written only when present, so older appearances keep
   // their exact shape (and their bytes) after normalisation.
   const armorPlateStyles = normalizeHunterArmorPlateStyles(source.armorPlateStyles);
@@ -831,7 +847,7 @@ function normalizeAppearance(source: unknown): HunterAppearance {
       armorPlateStyles !== undefined || hasCustomPiecesV146(appearance.piecesV146, appearance.lightsV146) ||
       appearance.marksV146 !== undefined || appearance.skinPatternIdV146 !== undefined ||
       appearance.phgBodyReferenceIdV177 !== undefined ||
-      (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined)) appearance.presetId = "custom";
+      (Object.keys(extrasV180).length > 0 || officialSelectionsV181 !== undefined || morphologyProfileV185 !== undefined || assembliesV188 !== undefined)) appearance.presetId = "custom";
   }
 
   return appearance;
@@ -1346,6 +1362,7 @@ export function normalizeSave(value: unknown): SaveGame {
       armorUpgrades,
     ),
     appearance: normalizeAppearance(source.appearance),
+    ...(isPitCareerProgress(source.pitCareer, validIsoDate(source.createdAt, fallback.createdAt)) ? { pitCareer: source.pitCareer } : {}),
     ...(source.trophyTutorialV6 === undefined ? {} : {
       trophyTutorialV6: inspectTrophyTutorialV6(source.trophyTutorialV6, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
@@ -1493,6 +1510,9 @@ export function normalizeSave(value: unknown): SaveGame {
     }),
     ...(source.shipAppearance === undefined ? {} : { shipAppearance: normalizeShipAppearance(source.shipAppearance) }),
     ...(source.playerAnchorage === undefined ? {} : { playerAnchorage: normalizePlayerAnchorage(source.playerAnchorage) }),
+    ...(normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) ? { homeworldWildsV229: normalizeWildsV229(source.homeworldWildsV229, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) ? { endgameV213: normalizeEndgameV213(source.endgameV213, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
+    ...(normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) ? { clanLeaderV212: normalizeClanLeaderV212(source.clanLeaderV212, validIsoDate(source.createdAt, fallback.createdAt)) } : {}),
     codex: { unlockedEntryIds, scanCounts, discoveredEnemyIds },
     exploration: normalizeExplorationProgress(source.exploration),
     statistics: {
@@ -1581,6 +1601,7 @@ export function normalizeSave(value: unknown): SaveGame {
     homeworldRegionV68: normalizeHomeworldRegionV68(source.homeworldRegionV68),
     homeworldPassageV67: normalizeHomeworldPassageV67(source.homeworldPassageV67),
     gameReserveV66: normalizeGameReserveV66(source.gameReserveV66),
+    ...(isLastLooksLedger(source.lastLooks) ? { lastLooks: source.lastLooks } : {}),
     ...(source.reserveSurvey === undefined ? {} : {
       reserveSurvey: normalizeReserveSurvey(source.reserveSurvey, validIsoDate(source.createdAt, fallback.createdAt)),
     }),
@@ -1891,6 +1912,10 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
     if (routes.status === "future-version" || routes.status === "invalid-save") return { save: null, failure: routes.status };
   }
   const campaignOwner = typeof value.createdAt === "string" ? value.createdAt : "";
+  if (value.pitCareer !== undefined) {
+    if (isRecord(value.pitCareer) && Number(value.pitCareer.version) > 1) return { save: null, failure: "future-version" };
+    if (!isPitCareerProgress(value.pitCareer, campaignOwner)) return { save: null, failure: "invalid-save" };
+  }
   const firstInterstellar = inspectFirstInterstellarV173(value.firstInterstellarV173, campaignOwner);
   if (firstInterstellar.status === "future-version")
     return { save: null, failure: "future-version" };
@@ -2137,6 +2162,8 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   }
   if (isRecord(value.gameReserveV66) && Number(value.gameReserveV66.version) > 6) return { save: null, failure: "future-version" };
   if (!gameReserveV66Supported(value.gameReserveV66) || value.gameReserveV66 && isRecord(value.prologue)) return { save: null, failure: "invalid-save" };
+  if (isRecord(value.lastLooks) && Number(value.lastLooks.version) > 1) return { save: null, failure: "future-version" };
+  if (value.lastLooks !== undefined && !isLastLooksLedger(value.lastLooks)) return { save: null, failure: "invalid-save" };
   if (isRecord(value.reserveSurvey) && Number(value.reserveSurvey.version) > 1) return { save: null, failure: "future-version" };
   if (value.reserveSurvey != null && !normalizeReserveSurvey(value.reserveSurvey, campaignOwner)) {
     return { save: null, failure: "invalid-save" };
@@ -2168,6 +2195,9 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   const selectedAdjutant = isRecord(value.homeworld) ? value.homeworld.adjutantM029 : undefined;
   if (isRecord(selectedAdjutant) && Number(selectedAdjutant.version) > 1) return { save: null, failure: "future-version" };
   const save = normalizeSave(value);
+  if (!tribunalEvidenceMatchesCampaignV147(save)) {
+    return { save: null, failure: "invalid-save" };
+  }
   if (isRecord(value.legacyFinaleR2) && Number(value.legacyFinaleR2.version) > 2) {
     return { save: null, failure: "future-version" };
   }
@@ -2396,6 +2426,18 @@ function persistCampaign(
           !keepsHeritageLineageV152(previous.heritageV152, requested.heritageV152)) {
         return failed("save-conflict", previous);
       }
+      const previousVerdict = previous.warpEpochsV165?.cinderVerdict;
+      const requestedVerdict = requested.warpEpochsV165?.cinderVerdict;
+      const previousChapter = previous.warpEpochsV165?.cinderChapter ?? 0;
+      const requestedChapter = requested.warpEpochsV165?.cinderChapter ?? 0;
+      if ((previousVerdict && requestedVerdict !== previousVerdict) || requestedChapter < previousChapter) {
+        return failed("save-conflict", previous);
+      }
+      if ((previousVerdict !== requestedVerdict || requestedChapter > previousChapter) && (
+          previous.warpEpochsV165?.activeWarpTripId || warpConditionsV165(previous.warpEpochsV165 ?? null,
+            warpAccessContextFromSaveV165(previous, mainMenuShipContextV81(previous, storage))).length > 0)) {
+        return failed("save-conflict", previous);
+      }
       const previousWarp = previous.warpEpochsV165?.commonRouteR2;
       const nextWarp = requested.warpEpochsV165?.commonRouteR2;
       if (JSON.stringify(previousWarp ?? null) !== JSON.stringify(nextWarp ?? null) &&
@@ -2442,12 +2484,20 @@ function persistCampaign(
       }
       const previousEarth = previous.earthV171;
       const requestedEarth = requested.earthV171;
+      if (!keepsTribunalDossierV147(previous.tribunalV147, requested.tribunalV147) ||
+          !isTribunalSaveSuccessorV147(previous, requested, RANK_THRESHOLDS[previous.profile.rankId])) {
+        return failed("save-conflict", previous);
+      }
+      if (!keepsEndgameConductV213(previous.endgameV213, requested.endgameV213)) {
+        return failed("save-conflict", previous);
+      }
       if (JSON.stringify(previousEarth ?? null) !== JSON.stringify(requestedEarth ?? null)) {
         const hull = shipReceiptV161(previous).receipt;
         const access = hull && earthOkavangoAccessV171(previous, hull.shipId);
         if (!requestedEarth || !access?.allowed ||
             !earthOkavangoSuccessorV171(previousEarth, requestedEarth, access.fieldAdmission)) return failed("save-conflict", previous);
       }
+      if (!lastLooksSuccessor(previous.lastLooks, requested.lastLooks)) return failed("save-conflict", previous);
       if (!reserveSurveySuccessor(previous.reserveSurvey, requested.reserveSurvey, previous.createdAt)) {
         return failed("save-conflict", previous);
       }
@@ -2532,8 +2582,18 @@ function persistCampaign(
 
   let snapshot = requested;
   if (!replaceExisting) {
+    for (const infraction of [earthHuntInfractionV171(previous, snapshot), endgameArenaInfractionV213(previous, snapshot)]) {
+      if (!infraction) continue;
+      const recorded = recordInfractionV147(snapshot.tribunalV147, infraction);
+      // The action and its mask record must persist together, including retries.
+      if (!recorded) return failed("save-conflict", previous ?? requested);
+      snapshot = { ...snapshot, tribunalV147: recorded.tribunal };
+    }
     const earth = requested.earthV171;
     const lastEarthOrder = earth?.orders.at(-1);
+    if (previous && earth && lastEarthOrder?.kind === "window-emergency" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1) {
+      snapshot = { ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, previous.profile.honor - EARTH_EMERGENCY_HONOR) } };
+    }
     if (previous && earth && lastEarthOrder?.kind === "field-argos" &&
         (lastEarthOrder.action.kind === "tick" || lastEarthOrder.action.kind === "exit") &&
         earth.orders.length !== previous.earthV171?.orders.length) {
@@ -2544,7 +2604,18 @@ function persistCampaign(
         ...snapshot, profile: { ...snapshot.profile, honor: Math.max(0, snapshot.profile.honor - honorLoss) },
       };
     }
+    if (previous && earth && lastEarthOrder?.kind === "field-act" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1) {
+      const lastDeparture = earth.orders.findLast(order => order.kind === "field-prepare");
+      if (lastDeparture?.kind === "field-prepare" && PACK_SITES.some(site => site.id === lastDeparture.contractId)) {
+        const journal = inspectEarthOkavangoV171(earth, requested.createdAt).view.field;
+        const evidence = !journal.active && earthPackInfraction(journal.last, requested.updatedAt);
+        const accusation = evidence && recordInfractionV147(snapshot.tribunalV147, evidence);
+        if (accusation) snapshot = { ...snapshot, tribunalV147: accusation.tribunal };
+      }
+    }
     snapshot = settleHonorSourcesV169(snapshot, previous);
+    if (previous && earth && lastEarthOrder?.kind === "field-gift" && earth.orders.length === (previous.earthV171?.orders.length ?? 0) + 1 &&
+        !hasEarthGiftHonorReceipt(snapshot.honorSourcesV169, lastEarthOrder.gift)) return failed("save-conflict", previous);
   }
   if (coopReward) {
     // Award only against the current, already persisted guest campaign.
@@ -3156,6 +3227,8 @@ export interface TribunalSaveUpdateV147 {
 export function applyTribunalActionToSaveV147(save: SaveGame, action: TribunalActionV147, now = new Date().toISOString()): TribunalSaveUpdateV147 {
   const tribunal = save.tribunalV147 ?? null;
   const result = applyTribunalActionV147(tribunal, action, {
+    ownerCreatedAt: save.createdAt,
+    missionProgress: save.missionProgress,
     honor: save.profile.honor, rankId: save.profile.rankId,
     currentRankThreshold: RANK_THRESHOLDS[save.profile.rankId],
     missionsCompleted: save.statistics.missionsCompleted,

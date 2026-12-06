@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-two-stripes",
+  "arenaId": "arena-dlc-user-two-stripes-duel",
+  "runtimeArenaId": "arena-011-reserve-des-crocs",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/1b7734c10fab1cd3c34bd465cf211988517a5a32228110663ad5cac2742958cb.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/1b7734c10fab1cd3c34bd465cf211988517a5a32228110663ad5cac2742958cb.png",
+    "stanceSha256": "1b7734c10fab1cd3c34bd465cf211988517a5a32228110663ad5cac2742958cb",
+    "defaultVariantId": "two-stripes-avec-casque-1b7734c10f"
+  },
+  "variants": [
+    {
+      "id": "two-stripes-avec-casque-1b7734c10f",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/1b7734c10fab1cd3c34bd465cf211988517a5a32228110663ad5cac2742958cb.png",
+      "sha256": "1b7734c10fab1cd3c34bd465cf211988517a5a32228110663ad5cac2742958cb"
+    },
+    {
+      "id": "two-stripes-sans-casque-04f2ac146e",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/04f2ac146ee0dc2ce092d1e838ce59783006ed05e1cfc4252b0b3ab2062aedab.png",
+      "sha256": "04f2ac146ee0dc2ce092d1e838ce59783006ed05e1cfc4252b0b3ab2062aedab"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.avpcentral.com/bad-blood-predators"
+  ]
+}

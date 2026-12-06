@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-emissary-phg",
+  "arenaId": "arena-dlc-user-emissary-phg-duel",
+  "runtimeArenaId": "arena-134-predator-hunting-grounds-overgrowth",
+  "association": "cosmetic-no-exclusive-location",
+  "sourceStatus": "unresolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v62/fighters/emissary-phg/roster-icon.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v62/fighters/emissary-phg/portrait.png",
+    "stanceSha256": "6a4ac039b29387ce9290d8a48132bf40635ad6cb40dd23e5cc69f61f6dbdcf34",
+    "defaultVariantId": "emissary-phg-official-armour-v62"
+  },
+  "variants": [
+    {
+      "id": "emissary-phg-official-armour-v62",
+      "name": "Hunting Grounds · tenue militaire référencée",
+      "sprite": "/game/sprites/v62/fighters/emissary-phg/portrait.png",
+      "sha256": "6a4ac039b29387ce9290d8a48132bf40635ad6cb40dd23e5cc69f61f6dbdcf34"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://forum.predator.illfonic.com/t/patch-notes-2-39/27316",
+    "https://store.steampowered.com/app/1919280",
+    "https://store.playstation.com/en-us/product/UP3095-PPSA24179_00-PHGD17PDLC000000/"
+  ]
+}

@@ -38,13 +38,20 @@ const POSTS = {
   },
 } as const;
 
-export default function PlayerAnchorage({ state, appearance, loadout, suspended, onAction, onBack }: {
+/** V210 — services de l'Ancrage mis en service (bible : salle des trophées, atelier, chenil, quai ; port d'attache du navire de clan). */
+export type AnchorageServiceV210 = "forge" | "gallery" | "dock";
+const SERVICE_LABELS_V210: Record<AnchorageServiceV210, string> = {
+  forge: "Ouvrir l’atelier de l’Ancrage", gallery: "Exposer les trophées dans la galerie", dock: "Rejoindre le navire de clan à son port d’attache",
+};
+
+export default function PlayerAnchorage({ state, appearance, loadout, suspended, onAction, onBack, onService }: {
   state: AnchorageLedger;
   appearance: HunterAppearance;
   loadout: Loadout;
   suspended?: boolean;
   onAction: (action: AnchorageAction) => void;
   onBack: () => void;
+  onService?: (service: AnchorageServiceV210) => void;
 }) {
   const root = useRef<HTMLElement>(null);
   useEffect(() => { if (!suspended) root.current?.focus(); }, [suspended]);
@@ -98,6 +105,10 @@ export default function PlayerAnchorage({ state, appearance, loadout, suspended,
           <button type="button" className="alien-button" disabled={state.tested.includes(state.position)}
             onClick={() => onAction({ type: "test" })}>{current.action}</button>
         )}
+        {state.commissioned && onService && state.position !== "kennel" &&
+          <button type="button" className="alien-button" data-anchorage-service={state.position}
+            onClick={() => onService(state.position as AnchorageServiceV210)}>{SERVICE_LABELS_V210[state.position as AnchorageServiceV210]}</button>}
+        {state.commissioned && state.position === "kennel" && <p data-anchorage-service="kennel">Le chenil accueille les compagnons affectés à l’Ancrage ; leur soin reste celui du chenil du clan.</p>}
         <p role="status">{state.commissioned ? "Ancrage mis en service · relevé conservé." :
           state.tested.length + "/3 postes vérifiés" + (complete ? " · retourne au quai." : ".")}</p>
       </div>

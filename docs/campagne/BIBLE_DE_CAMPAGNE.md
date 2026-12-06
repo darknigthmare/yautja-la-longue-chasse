@@ -2,9 +2,35 @@
 
 Nov 5, 2026 · @darknigthmare
 
+## Du cercle des slums au titre de champion
+
+La carrière de The PIT suit le chasseur de ta sauvegarde au fil de six rangs. Les trente adversaires issus du monde natal sont également jouables en combat libre. La [bible de la carrière](../the-pit/CARRIERE_DE_L_ARENE.md) réunit les affiches, les tenues, les règles du relais et de la mêlée ainsi que les titres gagnés.
+
+## Le Serment des Trois Cendres
+
+[La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes de Sa’ren, les trois enquêtes et les neuf contrats facultatifs des maisons. Les 27 terrains annexes s’ouvrent dans le journal et prolongent le récit sur Orun-Kel, Néméthis et Varkhess. Les planches des personnages, des armes et des pièces à conviction figurent dans la [bible illustrée](trois-cendres/Bible-illustree.pdf). Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.
+
 ## Mode d'emploi
 
+**Culture et comportement des Yautja.** Pour écrire une quête, faire réagir un PNJ ou animer une chasse, retrouver la scène de référence, le clan qui en suit l’usage et le geste que le joueur peut lire. Le chapitre relie les neuf films, les récits sous licence et les cas du jeu. [Consulter le référentiel culturel](culture-yautja/README.md) · [Fiche de relecture des créations](culture-yautja/RELECTURE_DES_CREATIONS.md)
+
+**Échanges au poste.** Comment une relation à bord change, du premier travail confié à la Veille Partagée : [les échanges au poste](culture-yautja/ECHANGES_AU_POSTE.md).
+
+**4 décembre 2026 · Lectures de la culture yautja.** Les approfondissements comparent les [manuels et récits des jeux](culture-yautja/JEUX_ET_REGLES_DE_CHASSE.md), les [conduites de groupe dans les comics](culture-yautja/COMICS_ET_PRESTIGE.md) et les [points de vue des romans et nouvelles](culture-yautja/ROMANS_ET_POINTS_DE_VUE.md). Le [corpus consulté](culture-yautja/CORPUS_ET_PISTES.md) distingue les extraits lus, les intentions de production, les annonces et les passages encore à vérifier. Pour chaque création, conserver le motif du personnage, ce qu'il sait et le geste qui rend sa décision lisible.
+
+**Apprentissage, gestes et écoute.** Pour une tâche ordinaire, préciser l’objectif confié et ce que le novice voudrait prouver. Pour une pose, vérifier les appuis et le matériel du personnage retenu. Pour un son, distinguer ce qu’entend le chasseur de la musique destinée au joueur. Les nouveaux repères et leurs limites figurent dans les [compléments de recherche](culture-yautja/CORPUS_ET_PISTES.md#complément--apprentissage-corps-son-et-intentions-dauteur) et dans la [proposition aux Citernes](culture-yautja/RELECTURE_DES_CREATIONS.md#une-récupération-aux-citernes--ce-que-le-novice-veut-prouver).
+
+**Quand un adversaire repart vivant.** À Kimberley, le pilote lâche son arme et le chasseur rapporte la cargaison. À Norilsk, Varga peut repartir avec un gage. Pour une nouvelle quête, vérifier ce que le Yautja a reconnu, qui rompt la rencontre et ce que le survivant pourra en raconter. [Renoncer à la prise](culture-yautja/RENONCER_A_LA_PRISE.md)
+
+**Un Yautja parmi les siens.** Pour faire marcher un duo, décider qui donne l’élan et qui regarde derrière. Pour faire réagir un clan, établir ce que chaque membre abandonne ou protège quand le groupe se sépare. À bord, la manière dont un interlocuteur invite le joueur à le rejoindre dépend de ce qu’il a pu constater à son retour. [Déplacements en duo](culture-yautja/PORTER_ET_SE_DEPLACER_ENSEMBLE.md) · [Le groupe face à un imprévu](culture-yautja/GROUPE_ET_RIVALITES.md) · [Dette et liberté de repartir](culture-yautja/DETTE_ET_RECIPROCITE.md) · [Les voix de l’équipage](QUETES_VIVANTES_20261109.md)
+
+**2 décembre 2026 · Les Derniers Regards.** Quarante enquêtes de biomasques se découvrent sur le monde natal, sur Terre, dans la Grande Réserve, au vaisseau, dans le Warp, dans The PIT, sur le front des clans et au Temple Blooded. On peut reprendre la chasse qui a coûté la vie à Serr, Valek ou Vassa, intercepter un Bad Blood avec une Enforcer ou ramener au clan le corps d’Osha, tombée d’un rail fendu dans le Gobi. Les huit annexes détaillent les derniers plans enregistrés, les épreuves de terrain, les décisions d’honneur et les scènes à produire. [Chapitre de campagne et quarante fiches](derniers-regards/README.md) · [Honneur, conduites et provenance des rites](derniers-regards/relecture-lore.md) · [Qui a vu tomber le chasseur ?](culture-yautja/RITES_ET_MEMOIRE.md#ceux-qui-ont-vu-tomber-le-chasseur)
+
+Les [planches et raccordements du HUD V210](../art/hud-v210/README.md) couvrent les instruments de campagne, Terre, The Isles, le mausolée et les distinctions de The PIT. Chaque fiche indique les états jouables et les ressources encore en réserve.
+
 **Avenant du 21 novembre 2026 :** [Terre — Le Terrain de Chasse](TERRE_TERRAIN_DE_CHASSE_20261121.md) ouvre la Terre après R2-M023 : 20 sites réels hors des films, en quatre paliers (Blooded, Adjutant, Elite, Elder), datés au présent du joueur, avec un Indice de Discrétion persistant et la Division ARGOS, antagoniste distincte de l'OWLF. Le déroulé jouable des missions, phase par phase, et la liste de ce qu'il faut produire sont dans [Terre — Gameplay des missions](TERRE_GAMEPLAY_MISSIONS_20261121.md). L'inventaire complet de production (musiques MUS-74 → MUS-94, sons, PNJ, faune, IA, zones, bâtiments, props, textures, scènes, 54 contrats, missions annexes) est dans [Terre — Inventaire complet de production](TERRE_PRODUCTION_COMPLETE_20261121.md). Les 54 contrats sont écrits en fiches jouables, et les 21 scènes avec leurs répliques, dans [Terre — Fiches de mission et scènes écrites](TERRE_FICHES_MISSIONS_20261122.md). Lore, chronologie, monde humain par époque, level design des 20 sites et kits modulaires (terrain, bâtiments, PNJ, météo, époques) : [Terre — Lore, monde, level design et modularité](TERRE_MONDE_LEVEL_DESIGN_20261122.md). Première mission guidée, apprentissage, difficulté, accessibilité, succès et codex : [Terre — Accueil, difficulté, succès](TERRE_ACCUEIL_DIFFICULTE_SUCCES_20261122.md). Prompts d'image (gabarits, personnages, faune, décors des 20 sites, props, images clés) : [Terre — Catalogue de prompts d'image](TERRE_PROMPTS_IMAGE_20261122.md).
+
+**Avenant du 30 novembre 2026 :** le [Lexique lore Yautja](LEXIQUE_LORE_YAUTJA.md) remplace, dans les textes affichés en contexte yautja, le vocabulaire administratif et marchand humain : marque de pilote (et non permis), hangar (garage), échange (achat, vente), engin confié par le clan (prêt), estimation (devis), dû envers le clan (dette financière), glisseur (moto), captif (prisonnier), Enforcers (police). Les identifiants, sauvegardes et règles ne changent pas ; « contrat », « mandat », « tribunal », « dossier » et les Marques restent canon. Les entrées du journal concernées ci-dessous sont mises à jour.
 
 **Avenant du 9 novembre 2026 :** [Quêtes et voix du clan](QUETES_VIVANTES_20261109.md) précise la réécriture des opérations, les conversations contextuelles OPS-B05 et leurs limites. Les fiches historiques et leurs états de production sont conservés ci-dessous.
 
@@ -102,7 +128,7 @@ Le lot part de `42cd446`, après #197 et #198. Le classeur suit les 68 fiches, l
 - **R2-M017** · Le glyphe annonce l’ouverture. Le temps tenu au pupitre confirme de vrais appuis dans la Nef. Les anciens checkpoints conservent leur géométrie. L’ordre global de V70 et V90 reste en chantier. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46007580696)
 - **R2-M051** · Le conseil lit les actes vérifiés d’Elite, du mentorat et du passage puis le joueur joue sa relève. Le registre et le rang Elder sont sauvegardés ensemble. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46006711626)
 - **R2-M056** · Le joueur règle la dette aux postes du navire et transmet le passage d’une génération à l’autre. Les ellipses narratives totalisent 325 ans. L’audience choisie accorde Ancient et le rang reprend à froid. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46006377978)
-- **R2-M058** · Le mausolée ouvre cette chronique au rang Ancient. Le joueur pose le masque puis joue l’une des deux lectures du passage, chacune dans son propre registre local. L’habillage cinéma et les autres chroniques restent ouverts. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46007077359)
+- **R2-M058** · Le mausolée ouvre cette chronique au rang Ancient. Le joueur pose le masque puis joue l’une des deux lectures du passage, chacune dans son propre registre local. Le [lecteur illustré de Korthas](../art/hud-v210/korthas.md) affiche la passe, le sas et les neuf signes de progression. Les autres chroniques restent à produire. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46007077359)
 - **R2-M059** · Les deux issues reprennent au dernier geste confirmé. La campagne attend encore le reçu de clôture joué d’O6-E1 dans sa demeure, avec Ancient réellement reconnu. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46007526012)
 - **R2-M060** · Le foyer et le vaisseau lisent les objets exposés et les liens existants. Les actes admis dépendent du lieu et du récit joué. La fin d’origine reste le prérequis d’accès en campagne. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46007526012)
 
@@ -219,20 +245,20 @@ La chaîne de jeunesse va de la nurserie à l’accueil Unblooded sur le Homewor
 
 Chaque grande étape est confrontée au canon publié, avec la décision retenue. Le Quatza-Rij, que je croyais inventé, vient bien du lore officiel du masque cérémoniel Sideshow. La section « Campagne révisée lore 1:1 », plus bas, applique ces décisions et remplace l'ordre des rites des actes II à VII.
 
-| Étape | Ce que dit le canon | Décision retenue (5 novembre 2026) |
+| Étape | Précédent et portée dans son œuvre | Décision pour la campagne |
 | --- | --- | --- |
-| Pack d'Unblooded | Le Leader forme les jeunes et mène leur blooding ; l'Adjutant, second du Leader, supervise les élèves (*Hunter's Planet*) ; *Prey* : « chasser la viande molle est interdit aux unBlooded » | Packs de 12 à 40 Unblooded encadrés par des Adjutants et des Élites (effectif fixé par le projet, aucune source chiffrée trouvée) |
+| Pack d'Unblooded | L'encadrement attribué à *Hunter's Planet* et l'interdiction des humains attribuée au roman *Prey* restent des pistes secondaires à vérifier dans les textes. [Passages recherchés et portée](culture-yautja/ROMANS_ET_POINTS_DE_VUE.md#lectures-à-compléter-avant-daffirmer-davantage). | Packs de 12 à 40 Unblooded encadrés par des Adjutants et des Élites (effectif fixé par le projet, aucune source chiffrée trouvée) |
 | Quatza-Rij | Créature du monde natal yautja (lore Sideshow Collectibles du masque cérémoniel de Steve Wang) ; les jeunes chassent par trois ; tuer un Quatza-Rij fait d'eux des membres adultes du clan ; après des années, un chasseur peut en tuer un seul pour quitter le pack et chasser plus gros hors du monde | Trio contre Quatza-Rij → rang Young Blood ; Quatza-Rij seul plus tard → droit de chasser seul hors du monde |
 | Masque cérémoniel | Fait de peau et d'os de Quatza-Rij ; porté par les Anciens pendant le rite ; sans visée laser ; trois cercles au front pour les trois chasseurs, symbole d'unité dont s'inspire la visée yautja | Porté par les Anciens seulement |
 | Blooding | AVP (2004) : trois jeunes (Scar, Celtic, Chopper) dans une pyramide sous la glace de l'île Bouvet, visitée une fois par siècle ; reine captive réveillée qui pond ; humains comme hôtes ; salles qui se déplacent ; marque à l'acide sur le masque et le front ; un Ancien observe du vaisseau ; autodestruction si débordés. Proie : *Kainde Amedha* (*Prey*, 1994) | Trio dans une pyramide contre les Kainde Amedha → rang Blooded |
 | Marque Blooded | Symbole tracé avec un doigt de Xénomorphe brisé ; forme propre au clan (éclair dans les comics, deux traits dans AVP 2004) | Symbole du clan du joueur à dessiner |
 | Elite | AVP (2010) : Dark passe les rites d'initiation et d'ascension sous le chef Spartan et le vétéran Wolf et obtient Elite | Rites du clan de type AVP 2010 + tuer une reine |
 | Reine | Aucun rang attaché dans le canon trouvé ; « l'un des plus hauts honneurs » ; crête = trophée majeur ; des rois en font des trônes | Condition d'Elite (choix du projet appuyé sur cet honneur) |
-| Fonder son clan | « Les Yautja ne suivent que le plus fort » ; défier le chef (Tichinde, *Prey*) ; succession d'un Élite après défis (*Hunter's Planet*) ; rupture et nouveau clan (Dek, *Badlands*) | Les trois voies, au choix du joueur |
-| Navire de clan | Jusqu'à 1 km, en forme de créatures marines ou d'oiseaux de proie ; les mâles y vivent | Acquis par la voie de clan choisie |
+| Fonder son clan | Défi d’autorité dans le roman *Aliens vs. Predator: Prey*, succession dans *Hunter’s Planet*, rupture familiale et appartenance choisie pour Dek dans *Badlands*. Les conditions de reconnaissance dépendent de l’histoire du groupe. | Les trois voies, au choix du joueur |
+| Navire de clan | Le vaisseau de *Predator 2* accueille plusieurs chasseurs et une galerie de trophées. *AvP Unleashed* décrit des rôles liés au sexe dans sa propre société. Les dimensions et les rôles à bord demandent une référence propre au vaisseau choisi. | Acquis par la voie de clan choisie |
 | Guerre des clans | Querelles idéologiques ou territoriales ; clans qui se disputent un terrain (*War*) ; Temple Guards diplomates ; le Conseil des Anciens oppose parfois des clans à leur insu | Ouverte une fois le clan dirigé par le joueur |
-| Code d'honneur | Pas d'enceintes ni d'enfants ; proies dignes ; rester caché ; armes égales ; récupérer matériel et frères ; petits groupes ; pas de meurtre de Yautja sauf Bad Blood ; pas d'hybridation | Règles d'honneur appliquées à toutes les chasses |
-| Portail Warp | Aucun voyage dans le temps dans le canon ; chasses historiques en temps réel : 1715 (pistolet de *Predator 2*), 1719 (*Prey*), Vikings, Japon féodal et 1942 (*Predator: Killer of Killers*) | Gardé comme invention annoncée du projet, vers ces cadres d'époque, sans personnages des films |
+| Code d'honneur | City Hunter épargne Leona après son scan. Greyback honore le vainqueur d’un congénère. Le Jungle Hunter accepte un duel découvert. *Predators* montre le conflit entre chasseurs et le film de 2018 une faction qui pratique l’augmentation génétique. [Scènes et portée](culture-yautja/FILMS_ET_SCENES.md) | Le clan jouable applique son code dans ses chasses. Il protège les enfants et les personnes enceintes, exige une proie digne, encadre armes, discrétion, format de chasse et duels, réclame le retour du matériel et des frères, et proscrit l’hybridation. Un autre clan peut juger différemment. |
+| Portail Warp | Les récits terrestres de *Killer of Killers* et les Grandes Plaines de *Prey* fournissent plusieurs cadres. La gravure du pistolet de *Predator 2* inspire la date de W-03. | Le prototype reprend la tradition sous licence de la Rogue Space Tribe. Le portail pédestre, le port de Mateo Vela et ses rencontres appartiennent au jeu. [Cadres du Warp](WARP_UNIVERSE.md) |
 
 Sources : [AVP 2004 (Wikipedia)](<https://en.wikipedia.org/wiki/Alien_vs._Predator_(film)>), [Blooding](https://avpcentral.com/predator-blooding-ritual-becoming-a-blooded-yautja), [rangs et titres](https://www.avpcentral.com/predator-ranks-titles-and-hierarchy), [Young Bloods](https://avpcentral.com/young-blood-predators), [clans](https://avp.fandom.com/wiki/Clan), [reines tuées ou capturées](https://www.avpcentral.com/predator-vs-alien-queen-fights), [Dark, AVP 2010](https://www.avpcentral.com/dark-predator-elite-clan-yautja), [Predator: Badlands (Wikipedia)](https://en.wikipedia.org/wiki/Predator:_Badlands), [code d'honneur](https://www.avpcentral.com/predator-honor-code-yautja-rules-of-the-hunt). Ce sont des sites de fans qui compilent films, romans, comics et jeux ; ils mélangent plusieurs continuités.
 
@@ -256,7 +282,7 @@ Nouvelle chaîne : Youngling → Unblooded en pack → **Young Blood** par le Qu
 
 ### L-01 — Le pack
 
-**Déroulé :** après la cérémonie Unblooded, le joueur rejoint un pack de 12 à 40 jeunes (24 proposés pour la scène) sous un Adjutant et deux Élites. Le pack vit au camp, s'entraîne aux outils (M007 → M013) et part en sorties encadrées (M014). Règle canon rappelée par l'Adjutant : un Unblooded ne chasse pas les humains (*Prey*). Le pack part aussi, par le transport du spatioport, sur une planète d'entraînement combattre des Xénomorphes de base sous encadrement (note du 27 juin 2022). Il débloque le hub autour de la cité : Désert, Slums, Jungle humide. Les rivalités du pack décident qui formera les trios.
+**Déroulé :** après la cérémonie Unblooded, le joueur rejoint un pack de 12 à 40 jeunes (24 proposés pour la scène) sous un Adjutant et deux Élites. Le pack vit au camp, s'entraîne aux outils (M007 → M013) et part en sorties encadrées (M014). Règle du clan jouable rappelée par l'Adjutant : un Unblooded ne chasse pas les humains. L'attribution de cet interdit au roman *Prey* reste à vérifier dans un passage primaire. Le pack part aussi, par le transport du spatioport, sur une planète d'entraînement combattre des Xénomorphes de base sous encadrement (note du 27 juin 2022). Il débloque le hub autour de la cité : Désert, Slums, Jungle humide. Les rivalités du pack décident qui formera les trios.
 
 **Validation :** formation aux outils validée, place obtenue dans un trio. **Échec :** un jeune non retenu reste au pack pour le cycle suivant.
 
@@ -279,6 +305,8 @@ Nouvelle chaîne : Youngling → Unblooded en pack → **Young Blood** par le Qu
 **Validation :** `rank.YoungBlood=true`. **Production (proposé) :** masque cérémoniel porté par 3 Anciens, crâne de Quatza-Rij sur un autel, braseros ; SFX `clan-chant-long`, `drum-ritual` ; MUS-06.
 
 ### L-04 — La pyramide des Kainde Amedha
+
+Dans *Alien vs. Predator*, les trois jeunes entrent déjà équipés. Scar marque son masque et son front. Plus tard, il marque Lex avant leur rencontre avec la reine. Les conditions de promotion et d’échec ci-dessous sont celles du clan jouable de *La Longue Chasse*. [Bouvetøya, scènes et portée du rite](culture-yautja/EPREUVE_DE_BOUVETOYA.md)
 
 **Déroulé :** un Ancien emmène le trio sur un monde-terrain de chasse. Sous la glace ou la roche dort une pyramide bâtie par le clan. Une reine captive y est réveillée ; elle pond ; une expédition humaine attirée par un signal sert d'hôtes, comme dans AVP 2004. Les armes à plasma du trio reposent dans la chambre du sarcophage : il faut y aller les reprendre. Les salles se déplacent par cycles. L'Ancien observe depuis le vaisseau.
 
@@ -320,21 +348,21 @@ Nouvelle chaîne : Youngling → Unblooded en pack → **Young Blood** par le Qu
 
 **Production :** silhouette du navire, Temple Guards (sprites), salle diplomatique ; MUS-45, MUS-46.
 
-### L-10 — Le Warp, époques canon
+### L-10 — Le Warp et les époques de ses expéditions
 
-Technologie du vaisseau prototype de la Rogue Space Tribe (voir « Warp gate d'après le lore NECA »). Les destinations suivent les époques où le canon place des chasses, sans y faire paraître les personnages des films :
+Le vaisseau prototype de la Rogue Space Tribe ouvre les expéditions du jeu. Certaines empruntent leur époque à un film, d’autres partent d’un objet ou d’un récit sous licence. La table indique l’origine de chaque cadre. [Sources et continuités du Warp](WARP_UNIVERSE.md)
 
-| Branche | Cadre canon | Scène proposée |
+| Branche | Origine du cadre | Scène de campagne |
 | --- | --- | --- |
-| W-01 | Scandinavie viking, 841 (*Killer of Killers*) | fjord en hiver, chasse d'un guerrier champion |
+| W-01 | Le récit d’Ursa en 841 dans *Killer of Killers* situe sa forteresse près de l’actuelle Saint-Pétersbourg. | Le fjord scandinave est un lieu créé pour l’expédition du jeu. |
 | W-02 | Japon féodal, 1629 (duel des frères en 1609) (*Killer of Killers*) | château de nuit, duel au sabre |
-| W-03 | 1715 (pistolet de *Predator 2*) | Première reconnaissance du port et archivage du relevé jouables. Chasse et trophée du capitaine à produire. |
-| W-04 | Grandes Plaines, 1719 (*Prey*) | Première reconnaissance jouable. La chasse finale et le contrat rejouable restent à produire. |
-| W-05 | 1942 (*Killer of Killers*) | Reconnaissance de l’aérodrome et relevé en vol jouables. La chasse du champion garde son suivi. |
+| W-03 | Port des Caraïbes imaginé pour 1715, année gravée sur le pistolet de *Predator 2* | Après la reconnaissance, le capitaine Mateo Vela cède le passage et remet la plaque de sa chaloupe. La prise est scellée au retour. |
+| W-04 | Grandes Plaines en 1719, époque de Naru dans *Prey* | La reconnaissance mène à un second voyage. L’éclaireur de la lisière dépose sa pointe de défi. |
+| W-05 | Au large de Casablanca en 1942 pour le chapitre aérien de *Killer of Killers*. L’arène appartient à une séquence ultérieure dont la date reste ouverte. | Au retour sur l’aérodrome du jeu, le duel contre Marcel Duret donne l’insigne de sa patrouille. |
 
 Règles du classeur conservées (WARP-R01 → R24). Musique : MUS-43, MUS-44.
 
-Sources ajoutées : [Quatza-Rij (Alien Species Wiki)](https://aliens.fandom.com/wiki/Quatza-Rij), [masque cérémoniel Sideshow](https://dailydead.com/sideshow-reveal-predator-ceremonial-mask/), [« soft meat » interdit aux unBlooded](https://avp.fandom.com/wiki/%27Aseigan). Dates vérifiées le 6 novembre 2026 : 841 (Scandinavie) et 1942 (Afrique du Nord) d'après AvP Central ; 1629 pour le Japon d'après la fiche de Kenji Kawakami ; 1715 est la date gravée sur le pistolet de Raphael Adolini (Predator 2), remis en 1719 dans Prey.
+Sources ajoutées : [Quatza-Rij (Alien Species Wiki)](https://aliens.fandom.com/wiki/Quatza-Rij), [masque cérémoniel Sideshow](https://dailydead.com/sideshow-reveal-predator-ceremonial-mask/), [« soft meat » interdit aux unBlooded](https://avp.fandom.com/wiki/%27Aseigan). Dates vérifiées le 6 novembre 2026 : 841 (Scandinavie) et 1942 (Afrique du Nord) d'après AvP Central ; 1629 pour le Japon d'après la fiche de Kenji Kawakami ; 1715 est la date gravée sur le pistolet de Raphael Adolini. Pour le port, la rencontre de Naru et la scène de l’arène, voir le [dossier de l’objet](culture-yautja/PROVENANCE_DES_TROPHEES.md).
 
 ## Échelle des rangs (note du 27 juin 2022, complétée)
 
@@ -354,7 +382,7 @@ Règle de la note : le rang monte avec l'histoire et la professionnalisation ; c
 | 9 | Philosopher | *(proposé)* L'épreuve de la longue mémoire (R2-M055) et un successeur formé (M054) ; le titre d'âge Ancient est reconnu à ce stade | *(proposé)* guide spirituel du clan sur le modèle du Shaman de la Lost Tribe (NECA) : visions, bénédiction des chasses et des rites, conseil aux chefs ; ouverture du mausolée et des chroniques |
 | 10 | Black God | *(proposé)* épreuve finale jouable : une chasse mythique digne du Black Warrior ; la victoire donne un statut quasi divin (hors canon, annoncé comme tel) ; ensuite, quand le joueur le décide, le sacrifice ultime : il est « réclamé » par le Black Warrior | *(proposé)* après la victoire : capacités de figure légendaire (hors canon) ; après le sacrifice : épilogue (R2-M060), masque au mausolée, héritage transmis à la partie suivante |
 
-**Repères canon.** Adjutant : second d'un Leader qui supervise les élèves (*Hunter's Planet*). Reine Mère : la « San Drad Queen Mother » tuée dans *Alien vs. Predator* (arcade, 1994). Black Warrior (*Cetanu*, « Destructeur ») : dieu de la chasse, de la mort et de l'honneur, qui « réclame » les morts honorables (*Prey*, *War*, AVP 2010) ; le canon ne prévoit pas qu'un Yautja le devienne. Adjudicator et Philosopher : aucune source canon trouvée, ce sont des rangs du projet. Elder remplace Ancient au Level 6 (décision du 5 novembre 2026) ; Ancient devient un titre d'âge reconnu au Level 9. Shaman : guide spirituel de la Lost Tribe (bio NECA).
+**Repères des œuvres et choix de campagne.** Adjutant : fonction d'encadrement attribuée à *Hunter's Planet* par des sources secondaires ; passage primaire à retrouver. Son emploi comme rang Level 4 relève du projet. [Suivi de cette attribution](culture-yautja/ROMANS_ET_POINTS_DE_VUE.md#lectures-à-compléter-avant-daffirmer-davantage). Reine Mère : catégorie retenue pour notre progression. Le combat de San Drad examiné dans *Alien vs. Predator* (Capcom, arcade, 1994) affiche **Alien Queen** ; son classement comme Reine Mère n'est pas attesté par les documents primaires consultés. [Captation et repère précis](culture-yautja/JEUX_ET_REGLES_DE_CHASSE.md#12-capcom-1994--terminer-une-alliance-sans-expliquer-lavenir). Dans notre campagne, le Black Warrior réclame le chasseur au terme du sacrifice du Black God. L’équivalence du nom « Cetanu » et du Guerrier noir se retrouve dans une présentation commerciale espagnole de *Partida de Caza*. Son attribution aux romans des Perry et le sens « Destructeur » demandent encore un passage primaire précis. [Portée des sources et croyances du clan](culture-yautja/RITES_ET_MEMOIRE.md) Adjudicator et Philosopher : aucune source canon trouvée, ce sont des rangs du projet. Elder remplace Ancient au Level 6 (décision du 5 novembre 2026) ; Ancient devient un titre d'âge reconnu au Level 9. Shaman : guide spirituel de la Lost Tribe (bio NECA).
 
 **Ce que la note change dans la campagne révisée :**
 
@@ -364,18 +392,20 @@ Règle de la note : le rang monte avec l'histoire et la professionnalisation ; c
 - le pack Unblooded part déjà hors du monde, encadré, contre des Xénomorphes de base : c'est un transport du clan, pas un vaisseau personnel ;
 - après Elite, la progression passe par les ruches (Queen Hunt) : 3 pour Clan Leader, 5 + Reine Mère pour Adjudicator.
 
-### Titres canon hors de l'échelle
+<a id="titres-canon-hors-de-léchelle"></a>
 
-Ces titres existent dans le canon et s'obtiennent en parallèle des Levels, selon le parcours. Leurs conditions sont *(proposées)*.
+### Titres parallèles et précédents des œuvres
 
-| Titre | Canon | Condition proposée | Effet proposé |
+Les désignations citées viennent de continuités différentes. La campagne en fait des fonctions parallèles aux Levels, selon le parcours. Leurs conditions d’accès, leur succession et leurs prérogatives sont des choix du jeu ; elles ne forment pas une hiérarchie universelle de la franchise.
+
+| Titre | Précédent et portée | Condition proposée | Effet proposé |
 | --- | --- | --- | --- |
-| Battlemaster | Choisit la bataille ouverte plutôt que la voie de chef de clan ; Ny'ytap l'obtient en battant un clan rival qui vendait de la technologie yautja (*Rift War*) | Elite ou plus ; vaincre en guerre ouverte un clan coupable de trafic de technologie, sans prendre la tête d'un clan | commande des troupes de choc en guerre des clans ; exclusif avec Clan Leader tant qu'il le garde |
+| Battlemaster | *AvP Unleashed* décrit une spécialisation de l'Elite pour les crises et la guerre, sans candidature à la fonction d'Elder. [Source et limites](culture-yautja/JEUX_ET_REGLES_DE_CHASSE.md#11-avp-unleashed--des-moyens-adaptés-à-la-mission). Le récit précis attribué à Ny'ytap reste à vérifier dans le roman. | Elite ou plus ; vaincre en guerre ouverte un clan coupable de trafic de technologie, sans prendre la tête d'un clan | commande des troupes de choc en guerre des clans ; exclusif avec Clan Leader tant qu'il le garde |
 | Warlord | Commande un territoire par la guerre organisée, avec arènes et chasse de captifs (*Killer of Killers*) | Clan Leader ; tenir 3 territoires en guerre des clans | arènes sur les mondes conquis ; armées plus grandes ; risque d'honneur si captifs indignes |
-| Prince | Fils du Roi, dans la lignée royale ; l'aîné ou le plus fort doit succéder (*Predator vs. Black Panther*, AVP 2) | Clan Leader ; être reconnu héritier par un Roi (alliance par la guerre ou mission d'honneur pour lui) ; O2 Héritier du masque peut y accéder par sa lignée | siège à la cour ; peut être défié par les autres Princes |
-| King | Commande de nombreux clans sur une région de chasse (trilogie *Rage War*, *Predator vs. Black Panther*) | Warlord ou Prince ; rassembler 5 clans sous sa bannière | contrôle d'une région entière de la carte des Guerres des clans ; trône fait de crêtes de reines |
+| Prince | Héritier reconnu par le Roi dans la campagne. Le père roi et les fils rivaux de *Predator vs. Black Panther* donnent un précédent situé, sans loi de succession attestée dans l’extrait lu. | Clan Leader ; être reconnu héritier par un Roi (alliance par la guerre ou mission d'honneur pour lui) ; O2 Héritier du masque peut y accéder par sa lignée | siège à la cour ; peut être défié par les autres Princes |
+| King | Souverain de plusieurs clans sur une région dans la campagne. Le précédent royal du crossover *Predator vs. Black Panther* ne définit pas la juridiction de tous les chefs yautja. | Warlord ou Prince ; rassembler 5 clans sous sa bannière | contrôle d'une région entière de la carte des Guerres des clans ; trône fait de crêtes de reines |
 
-Source : [rangs et titres](https://www.avpcentral.com/predator-ranks-titles-and-hierarchy).
+Sources du contrôle : [planches de Black Panther et portée du crossover](culture-yautja/COMICS_ET_PRESTIGE.md#8-predator-vs-black-panther-2024--rechercher-une-ressource-pour-surpasser-son-frère) ; [mandats, parenté et succession](culture-yautja/JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée). L’[inventaire secondaire des titres](https://www.avpcentral.com/predator-ranks-titles-and-hierarchy) sert au repérage des œuvres.
 
 ## Influence des six départs
 
@@ -398,17 +428,19 @@ O1 suit de près *Predator: Badlands* : un fils jugé trop faible par son père 
 
 Le joueur peut devenir Bad Blood par ses actes, ou chasser les Bad Bloods comme Enforcer. Conformément à JUST-19 du classeur, le statut dépend d'actes établis et d'un jugement, pas d'une jauge cachée.
 
-### Les infractions (code canon)
+### Les infractions du clan jouable
 
-| Infraction | Source canon | Gravité proposée |
+Les peines et la procédure JUST constituent les règles de *La Longue Chasse*. Les précédents indiquent comment un individu ou son groupe s’est conduit dans une œuvre. Une accusation dans la campagne doit établir le fait, la coutume locale applicable et les témoins. [Culture et conduite](culture-yautja/README.md) · [Faute et réparation dans les récits sous licence](culture-yautja/JEUX_RECITS_ET_CLANS.md)
+
+| Infraction | Précédent ou origine du choix | Gravité proposée |
 | --- | --- | --- |
-| Tuer une femme enceinte ou un enfant | code d'honneur | exil immédiat |
-| Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood | code d'honneur | exil immédiat |
-| Hybridation ou technologie interdite | code d'honneur ; Rogue Space Tribe (NECA) | exil immédiat |
-| Unblooded qui chasse des humains | *Prey* : la viande molle est interdite aux unBlooded | jugement |
-| Tuer une proie sans défense ou indigne | code d'honneur | jugement |
-| Laisser sa technologie ou un frère tombé à l'ennemi | code d'honneur | blâme, puis jugement si répété |
-| Autodestruction dans une zone habitée | exil de Scarface (100 ans) | jugement |
+| Tuer une femme enceinte ou un enfant | Dans *Predator 2*, Leona est épargnée après le scan. Au cimetière, City Hunter identifie le jouet d’un enfant. L’interdit et la peine sont ceux du clan jouable. | exil immédiat |
+| Tuer un Yautja hors duel sanctionné ou hors traque d'un Bad Blood | Interdit du clan jouable. *Predators* et *Badlands* montrent des conflits meurtriers internes sous d’autres autorités. | exil immédiat |
+| Hybridation ou technologie interdite | Choix du clan jouable. Le film de 2018 atteste l’augmentation dans une faction. Le vol de matériel renvoie aux bios de la Rogue Space Tribe (NECA). | exil immédiat |
+| Unblooded qui chasse des humains | Interdit des novices dans le roman *Aliens vs. Predator: Prey* (1994), repris pour la formation du clan jouable. | jugement |
+| Tuer une proie sans défense ou indigne | Code du clan jouable. Dutch interprète le sort d’Anna dans *Predator*. Feral laisse passer Naru immobilisée dans *Prey*. | jugement |
+| Laisser sa technologie ou un frère tombé à l'ennemi | Deux précédents distincts. *Concrete Jungle* met en cause la perte de technologie. Dans *AVP*, le clan emporte le corps de Scar. | blâme, puis jugement si répété |
+| Autodestruction dans une zone habitée | Interdit du clan jouable. Dans *Concrete Jungle*, la sanction de Scarface suit un échec qui a exposé la technologie des chasseurs aux humains. | jugement |
 | Voler un mérite ou un trophée | Two-Stripes devient Bad Blood pour une prise qui n'était pas la sienne | jugement |
 
 Chaque infraction est enregistrée avec ses témoins et ses traces. Au retour, un tribunal (JUST-06) décide : blâme, épreuve de réparation, ou exil.
@@ -418,7 +450,7 @@ Chaque infraction est enregistrée avec ses témoins et ses traces. Au retour, u
 - **Exil :** le joueur perd l'accès à la cité et au navire de clan ; ses rangs restent écrits mais il ne peut plus en gagner dans le clan.
 - **Traque :** des Enforcers apparaissent pendant ses chasses (rencontres aléatoires, puis un Enforcer nommé en boss).
 - **Ralliement :** il peut rejoindre la Rogue Space Tribe (Spiked Tail, Armored Lost, Lasershot, d'après les bios NECA), qui chasse des machines et des IA contre paiement, avec de la technologie volée. C'est une seconde porte vers le Warp (voir section suivante).
-- **Rédemption :** selon le code, l'honneur peut être restauré, plus souvent à partir d'Elite, avec une seule seconde chance après une punition sévère. Le joueur peut se rendre (JUST-09), subir l'épreuve imposée et revenir ; une seconde faute rend l'exil définitif.
+- **Rédemption :** dans la progression du clan jouable, l'honneur peut être restauré, plus souvent à partir d'Elite, avec une seule seconde chance après une punition sévère. Le joueur peut se rendre (JUST-09), subir l'épreuve imposée et revenir ; une seconde faute rend l'exil définitif.
 
 ### La voie Enforcer
 
@@ -441,7 +473,7 @@ Le Warp n'est plus une invention isolée : il s'appuie sur les bios des figurine
 - **Armored Lost Predator :** maître d'armes, ancien de l'équipage de Greyback (la Lost Tribe). Entraîné par ruse dans le vol de technologie expérimentale sur Yautja Prime par Spiked Tail et Lasershot, il est condamné comme complice ; renié par le conseil des Anciens et poursuivi par ses Enforcers, il fuit avec ces deux complices, dont il se méfie désormais, à bord d'un vaisseau prototype volé.
 - **Spiked Tail :** chef de la Rogue Space Tribe, exilé pour méthodes non orthodoxes et armes illégales ; allié d'Armored Lost et de Lasershot.
 - **Lasershot :** Bad Blood obsédé par la technologie, en partie cybernétique.
-- **Greyback :** Ancien venu sur Terre au XVIIIe siècle contre des pirates, revenu en 1997 avec la Lost Tribe (dont le City Hunter de *Predator 2*).
+- **Greyback.** Dans *Predator 2*, l’Ancien remet le pistolet Adolini à Harrigan en 1997. Le jeune chasseur du récit pirate de 1718 est identifié à Greyback dans l’édition *Golden Angel* de NECA. Cette version nourrit la crique de notre campagne. [Dons et provenance du pistolet](culture-yautja/PROVENANCE_DES_TROPHEES.md)
 
 ### La storyline *(proposée)*
 
@@ -450,7 +482,7 @@ Le Warp n'est plus une invention isolée : il s'appuie sur les bios des figurine
    - **Enforcer :** traquer la Space Tribe, récupérer le module de portail sur le prototype et le faire installer dans son vaisseau avec l'accord du conseil (R2-M031, M032). Le joueur peut découvrir qu'Armored Lost a été entraîné par ruse et choisir de plaider sa cause ; il devient alors l'allié méfiant du joueur.
    - **Bad Blood :** rejoindre la Space Tribe et utiliser le module volé, sans protection du conseil ; chaque portail ouvert attire les Enforcers. (Décision du 6 novembre : Spiked Tail et Lasershot restent les antagonistes de l'arc ; en voie Bad Blood, ils trahissent le joueur à la fin de l'arc \*(proposé)\*, et Armored Lost choisit son camp.)
 3. **Les portails :** le module crée un portail sur place ; le joueur le traverse à pied (règles WARP-R01 → R24 conservées).
-4. **Les époques :** celles où le canon place des chasses (W-01 → W-05), plus une branche XVIIIe siècle sur la piste de Greyback et des pirates.
+4. **Les époques.** W-01 à W-05 emmènent le joueur dans trois périodes de *Killer of Killers*, sur les Grandes Plaines de *Prey* et dans le port original de 1715. Une branche distincte suit Greyback au XVIIIe siècle.
 5. **Fin de l'arc :** le prototype est détruit, rendu au conseil ou gardé par le clan du joueur ; ce choix décide si le Warp reste ouvert.
 
 **Conditions d'accès mises à jour :** Blooded, vaisseau personnel, rang Adjutant (Level 4), module installé, et soit un mandat d'Enforcer, soit l'appartenance à la Space Tribe.
@@ -593,7 +625,7 @@ roster et les distinctions de l'arène ne modifient pas automatiquement la campa
 
 **Cités :** chaque clan a sa cité sur Yautja Prime. La cité déjà construite (12 quartiers) devient celle du clan d'origine du joueur ; les cités des clans alliés et rivaux se visitent par les régions et les skiffs. *(Proposé : 3 cités visitables au départ, plus la cité du clan fondé par le joueur.)*
 
-**Matriarches :** pouvoir politique. Les Matriarches arbitrent les clans et choisissent les alliances ; la fondation d'un clan, le titre de King et l'entrée en guerre passent par leur reconnaissance. Canon : la Matriarche est la consort du Roi et gère les affaires internes (*Prey*, *The Hunt Begins*) ; la mère de Dek commande son propre vaisseau (*Badlands*).
+**Matriarches : pouvoir politique de notre campagne.** Les Matriarches arbitrent les clans et choisissent les alliances ; la fondation d'un clan, le titre de King et l'entrée en guerre passent par leur reconnaissance. Le conseil et cette articulation des pouvoirs sont des choix de *La Longue Chasse*. Le [mandat décrit dans AvP Unleashed](culture-yautja/JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée) constitue un précédent distinct ; il ne fixe pas de lien conjugal avec un roi.
 
 **Langue :** les Yautja parlent leur langue (cliquetis et voix yautja), sous-titrée en français ; les humains parlent normalement.
 
@@ -769,10 +801,12 @@ Les noms yautja de ce tableau sont des propositions, à valider ; aucun n'est un
 
 *(proposé)* En mode réalisme et hardcore, les seuils sont identiques mais l'honneur gagné est réduit de 20 % et les pertes doublées.
 
+**Raccord au jeu — 6 décembre 2026 :** les voies Clan Leader, Adjudicator et Philosopher recontrôlent leur seuil pendant une épreuve inachevée. Une suspension conserve les étapes déjà accomplies et le rang acquis reste. La transmission et la longue mémoire sont reconnues à leur accomplissement réel, pas à l'ouverture de leur dossier. [Corrections et vérifications de ces trois voies](culture-yautja/CORRECTIONS_DU_JEU_20261206_GESTES_ET_PRESENCE.md)
+
 **Ellipses — décision :** un mélange cohérent des trois logiques, selon la situation.
 
 - **Âge affiché partout :** chaque ellipse affiche l'âge du Yautja et le temps écoulé (« 40 ans plus tard »).
-- **Dates terrestres quand la mission touche la Terre ou une époque des films :** chasses sur Terre, arc Warp, crossover Tantalus. Elles se calent sur les dates des films (1718, 1987, 1997, 2004, 2010, 2022, 2025…).
+- **Dates terrestres.** Pour une chasse sur Terre, l’arc Warp ou le crossover Tantalus, dater l’action dans son récit. Le comic des pirates se déroule en 1718, *Prey* en 1719 et *Predator 2* en 1997. La station de Tantalus et le port de Mateo Vela ont leurs propres dates de campagne. [Repères de chronologie](culture-yautja/PROVENANCE_DES_TROPHEES.md)
 - **Durée variable pour les contrats et les chasses libres :** chaque contrat consomme du temps (*proposé :* de quelques mois à 10 ans selon la distance et le type), plafonné par rang pour que le Yautja ne vieillisse pas avant d'avoir passé les épreuves principales.
 - **Cohérence :** l'âge ne recule jamais, sauf par le Warp ; dans ce cas l'âge du Yautja continue d'avancer, seule la date de destination change.
 
@@ -840,9 +874,9 @@ Luminescents── Jungle des Piliers    Désert de Verre
 | Viper | canon | chef ; recrute le joueur Enforcer ou le traque s'il devient Bad Blood |
 | Snake | canon | assassin ; contrats d'élimination discrets pour les Elders |
 | Ssik'thar | *(proposé)* | second de Viper, négocie l'immunité ; peut trahir le joueur selon son honneur |
-| Vhar'nesh | *(proposé)* | maître des poisons et des pièges du clan ; vend les améliorations discrétion |
+| Vhar'nesh | *(proposé)* | maître des poisons et des pièges du clan ; échange les améliorations de discrétion |
 
-**Matriarches** — le canon donne la fonction (consort du Roi, affaires internes ; la mère de Dek commande son propre vaisseau dans *Badlands*) mais aucun nom utilisable. Conseil de trois *(proposé)* :
+**Matriarches du jeu** — leurs fonctions et leurs noms sont des créations pour les communautés de la campagne. Les [sources de comparaison](culture-yautja/JEUX_RECITS_ET_CLANS.md#délégation-parenté-et-succession--identifier-lautorité-exercée) gardent leur portée propre. Conseil de trois *(proposé)* :
 
 | Personnage | Rôle |
 | --- | --- |
@@ -969,7 +1003,7 @@ Instrumental 90-second leitmotif for a mercenary alien hunter clan of assassins 
 | trophée prélevé et rapporté | + 20 % |
 | plasma caster sur une proie désarmée ou faible | gain annulé + infraction |
 | technologie yautja laissée sur place | − 50 par objet |
-| proie non digne (malade, enceinte, désarmée, enfant) | gain annulé + infraction (code canon) |
+| proie non digne (malade, enceinte, désarmée, enfant) | gain annulé + infraction au code du clan jouable |
 
 Les multiplicateurs se cumulent (mêlée sans être repéré : × 1,875). Repère : le pack et les sorties d'entraînement rapportent assez pour atteindre 500 (Young Blood) en une dizaine de missions.
 
@@ -982,6 +1016,8 @@ Les multiplicateurs se cumulent (mêlée sans être repéré : × 1,875). Repèr
 **The Pit — décision :** un mode à part, construit comme un jeu de combat (écran de sélection, roster, arènes, tournois). Le roster a une case de plus : le Yautja de sa campagne, avec son apparence et son équipement. *(proposé : en classé en ligne, ses statistiques sont ramenées à l'équilibre du roster ; en local et en partie libre, il garde celles de sa campagne.)*
 
 **Guerre des clans en multijoueur — décision :** toute la guerre des clans, avec tous ses sous-gameplays, se joue dans une partie dédiée en multijoueur : escarmouches en 2,5D, phases RTS, raids sur dépôt, sièges, duel des chefs dans The Pit, diplomatie et arbitrage des Matriarches. *(proposé : 2 à 4 clans de joueurs, de 1 à 3 joueurs par clan, sur la carte de Korthas du classeur V6 — 36 territoires et 70 passages ; une partie se joue en plusieurs sessions et se sauvegarde.)* Chaque joueur y entre avec son Yautja et son clan de campagne ; le résultat ne modifie pas sa campagne.
+
+Pour écrire une trêve dans la partie dédiée, préciser qui a obtenu le passage et qui garde l’objet disputé à la fin de la session. [Exemple de Korthas et précédents de Machiko](culture-yautja/CLANS_EN_CONFLIT.md)
 
 **The Isles — avenant du 21 novembre 2026 :** un mode de chasse en monde ouvert, en 3D isométrique, sur un archipel fictif de la Terre où chaque île a son biome ; présent fixe (années 2020), carte de 12 × 12 km sous three.js avec Calder et Dustwater ; seul ou en ligne jusqu'à 8 joueurs ; sans effet sur la campagne ; mode phare **Chasse inversée** (1 Yautja contre 4 à 6 humains joués, qui gagnent en fuyant l'île ou en tenant). Détail dans [Mode The Isles](MODE_THE_ISLES_20261121.md). Inventaire complet de production (musiques MUS-95 → MUS-123, sons, PNJ, faune, IA, lieux, bâtiments, véhicules, tuiles, arc Hale, 30 annexes, Chasse inversée, saisons) : [The Isles — Inventaire complet de production](ISLES_PRODUCTION_COMPLETE_20261121.md). Arc Hale, annexes, cartes de Chasse inversée et scènes écrites : [The Isles — Fiches de mission et scènes écrites](ISLES_FICHES_MISSIONS_20261122.md). Histoire de l'archipel, factions, level design isométrique et modularité (tuiles, bâtiments, quartiers, PNJ, peuplement, météo) : [The Isles — Lore, monde, level design et modularité](ISLES_MONDE_LEVEL_DESIGN_20261122.md). **Révision du 22 novembre :** Calder devient une métropole type New York avec Eastbank (Maple Hollow, Bayview, stades, Gull Pier et sa fête foraine), métro à 4 lignes, autoroutes, tunnels, train régional ; Grayhaven, île en quarantaine ravagée par l'autodestruction d'un Yautja en 2003, ouverte après l'arc Hale ; biomes complétés. Détail : [Métropole, transports, zone de quarantaine](ISLES_EXTENSION_METROPOLE_QUARANTAINE_20261122.md) ; missions et récit de Grayhaven : [Grayhaven](ISLES_GRAYHAVEN_FICHES_20261122.md). Première heure, économie du mode, cosmétiques, difficulté, accessibilité, règles en ligne, succès et codex : [The Isles — Première heure, économie, succès](ISLES_ACCUEIL_ECONOMIE_SUCCES_20261122.md). Prompts d'image isométriques (rotations, îles, quartiers, kits de bâtiments, tuiles, véhicules, Grayhaven) : [The Isles — Catalogue de prompts d'image](ISLES_PROMPTS_IMAGE_20261122.md).
 
@@ -1074,6 +1110,8 @@ Les multiplicateurs se cumulent (mêlée sans être repéré : × 1,875). Repèr
 
 Un chien blessé se soigne au Chenil des Pisteurs (CITY-28). Il suit la règle de mort définitive des compagnons. Une mise à mort faite par le chien compte comme faite par le joueur pour le code d'honneur *(proposé)*.
 
+**Raccord joué, 5 décembre 2026.** Le rapport de chasse nomme le chien lorsqu'il porte le coup décisif ; cette attribution ne change pas les valeurs d'honneur existantes et ne certifie pas un duel. La reprise d'un checkpoint conserve une blessure ou une mort survenue depuis ce checkpoint. Dans les nouvelles traversées du monde natal, le relevé conserve aussi les ordres donnés au chien pour reproduire son action au règlement. [Correction, compatibilité et recette](culture-yautja/CORRECTIONS_DU_JEU_20261205_RETOURS_ET_PREUVES.md#2-compagnons-ordre-soin-et-reprise)
+
 ### Montures
 
 **Décision :** les 16 montures du classeur V6 (MOUNT-01 → 16, liées aux régions) servent à traverser le monde natal et les sentiers de frontière ; certaines planètes de chasse ont leur monture locale à apprivoiser ; les montures servent aussi au combat.
@@ -1131,6 +1169,14 @@ En coop, les deux invités prennent la place des alliés IA en phases 1 et 2 ; l
 
 Un procès bien mené (preuve d'une contrainte, témoin qui confirme) peut faire descendre la peine d'un cran.
 
+**Application dans le jeu, 5 décembre 2026 :** une accusation encore en attente ou un acquittement n'établit pas une récidive. Pour la réparation et l'épreuve imposée après reddition, le clan lie le prochain départ à une chasse existante : objectifs, extraction et consignes du briefing doivent être accomplis, puis le retour présenté au tribunal. Un échec ou un repli laisse l'épreuve ouverte sans ajouter de faute. Le seul compteur des chasses ne suffit plus. Ce choix de campagne ne crée ni loi universelle yautja ni nouvelle mission dédiée ; les anciennes réparations déjà terminées restent acquises. [Raccords jouables, sauvegardes et limites](culture-yautja/CORRECTIONS_DU_JEU_20261205_SUITE.md#8-réparer-demande-un-départ-et-un-retour-reconnaissables).
+
+**Précision de la passe suivante :** les bonus facultatifs du briefing restent distincts des consignes assorties d'une pénalité. Le soin d'urgence consomme le médicomp prévu et peut faire perdre un bonus d'endurance ; il n'entraîne plus une faute générale ni, à lui seul, l'échec de la réparation. La même passe conserve les prises des compagnons, impose une capture vivante accomplie pour la réserve et ne compte plus un civil désarmé comme une victoire de chasse. [Prises, soin, réserve et vérifications](culture-yautja/CORRECTIONS_DU_JEU_20261205_CHASSE_ET_RESERVE.md).
+
+**Consolidation des retours :** une accusation sans pièce ni témoignage entendu à charge conduit à l'acquittement. Une nouvelle condamnation renouvelle la preuve attendue ; une accusation ou un acquittement ne l'effacent pas. Le départ, le retour et la présentation sont contrôlés dans leurs écritures de campagne, avec conservation du rang et sans seconde récompense. [Gardes, reprises et recette](culture-yautja/CORRECTIONS_DU_JEU_20261205_RETOURS_ET_PREUVES.md#1-tribunal--du-fait-jugé-au-retour-de-chasse).
+
+**Raccord de l'arène au tribunal :** la mise à mort d'un civil sans arme, réellement accomplie avec un biomasque porté, ajoute son enregistrement au dossier lors de la sauvegarde confirmée. Aucun témoin ni verdict n'est ajouté d'office. Une écriture refusée conserve l'état précédent ; l'import d'une ancienne campagne ne crée pas d'accusation rétroactive. L'épargne ne donne pas de prestige de chasse. [Perception, interlocuteurs et conséquences vérifiées](culture-yautja/CORRECTIONS_DU_JEU_20261205_PERCEPTION_ET_RETOURS.md).
+
 ### Langue yautja
 
 Le français s’affiche dès l’ouverture des dialogues. Une annotation en caractères latins peut accompagner le texte quand une forme documentée correspond à la notion ou à la réplique.
@@ -1143,7 +1189,7 @@ Le français s’affiche dès l’ouverture des dialogues. Une annotation en car
 
 #### Repères historiques du registre V147
 
-Ce tableau conserve les choix du registre de production. Leur emploi dans le jeu suit les attestations du codex.
+Ce tableau conserve les quatorze lignes du registre historique V147 avec le sens qu’on leur attribuait à l’époque. Pour réutiliser une forme, consulter le [registre des attestations](LANGUE_YAUTJA.md). Les précisions sur [Cetanu](culture-yautja/RITES_ET_MEMOIRE.md) et [Kaail](culture-yautja/ALPHA_ET_AMENGI.md) indiquent à quelle source et à quel usage ils se rattachent.
 
 | Forme recensée | Sens attribué | Contexte prévu |
 | --- | --- | --- |
@@ -1166,7 +1212,7 @@ Ce tableau conserve les choix du registre de production. Leur emploi dans le jeu
 
 Les noms des personnages du clan, des habitants et des animaux du chenil suivent le [registre des noms yautja du projet](NOMS_YAUTJA.md). Les noms d’auteur y restent distincts des noms issus des œuvres.
 
-**Passe de vérification (6 novembre 2026) :** les 68 noms composés de la bible (clans, communautés, régions, personnages proposés) ont été comparés au dictionnaire ci-dessus. Aucun nom inventé ne reprend un mot canon ; les seuls mots canon présents sont ceux employés volontairement dans ce tableau. Dans le dépôt, le système `system-kaail` porte un mot canon (*Kaail*, « rage ») : compatible comme nom de lieu, à garder.
+**Vérification des noms, 6 novembre 2026.** Les 68 noms composés du projet ont été comparés à la recension employée à cette date. Le système `system-kaail` conserve son nom. Le feuillet de la figurine Alpha nomme le Premier Chasseur Kaail et donne à ce nom le sens de « rage ». Cette attestation est propre à l’histoire NECA. [Notice photographiée et raccord à la réserve](culture-yautja/ALPHA_ET_AMENGI.md)
 
 ### Combat du Black God : déroulé
 
@@ -1839,7 +1885,7 @@ Comparaison du catalogue avec les index d'AvP Central (armes, technologie, équi
 | OT-49 harpoons | *Fire and Stone* ; *Killer of Killers* ; *Predator vs. Judge Dredd* | vérifié | Ahab's harpoon gun, sometimes tethered; ground harpoon turret worked by one Yautja; harpoon on a cable pulled back by a drone; handheld launcher with a barbed head on a cable. |
 | OT-50 plasma pistol | *Aliens vs. Predator* (jeux PC) | vérifié (fonction) | Pistol firing an electric charge, no ammunition (energy). |
 | OT-51 scout sniper rifle | Scout, Lost Tribe (NECA) | vérifié | Long-range plasma rifle shaped like the Lost Tribe ship, much longer. |
-| OT-52 flintlock pistol | Greyback, *Predator 2* ; *Killer of Killers* | vérifié | 1715 Raphael Adolini flintlock pistol, human trophy. |
+| OT-52 flintlock pistol | Greyback et Harrigan dans *Predator 2*, Naru dans *Prey*, Torres dans *Killer of Killers* | objet et remises à l’écran | Le pistolet porte la gravure « Raphael Adolini 1715 ». Le mérite que Greyback reconnaît à Harrigan se lit dans leur rencontre. [Provenance selon chaque œuvre](culture-yautja/PROVENANCE_DES_TROPHEES.md) |
 | OT-53 trophy wear | *AvP* (2010) ; *Predator vs. Magnus Robot Fighter* ; arcade | vérifié | Skull trophy necklace (Spartan); vertebrae necklace (North Am); skeleton necklace (Mad). |
 | OT-54 grendel king weapons | Grendel King, *Killer of Killers* | vérifié | Massive axe, combistick and a curved scimitar-like blade. |
 | OT-55 oni KoK combistick | Samurai Killer, *Killer of Killers* | vérifié | Combistick whose blades extend under force. |
@@ -2023,6 +2069,8 @@ La passation joue une réponse sonore originale à chaque dépôt confirmé de l
 Un outil par fiche (masque, lames, camouflage, combistick, speargun, mines, medicomp), puis une boucle régionale et le rang Young Blood. V68 accorde déjà Young Blood par un autre chemin (cohorte des Aspirants).
 
 ### R2-M007 — Le masque et ses lectures
+
+Au moment de dessiner la remise du masque, noter ce que l’élève sait déjà faire, la pièce à régler et l’archétype qui doit rester reconnaissable sous cette pièce. [Tenues d’apprentissage, de Dek aux variantes du jeu](culture-yautja/EQUIPEMENT_D_APPRENTISSAGE.md)
 
 **Entrée :** rang Unblooded, atelier de masque accessible. **Déroulé :** le joueur assemble les attaches du masque d’apprentissage, règle la lecture de cibles et traverse une salle où les surfaces donnent des informations contrastées. L’instructeur demande ce que le masque montre et ce qu’il ne permet pas de conclure.
 
@@ -2588,7 +2636,7 @@ Navire de clan, résidence, opérations collectives, conséquences de guerre, me
 
 ### R2-M049 — Former sans remplacer
 
-**Déroulé :** accompagner un novice dans une chasse d’exercice, préparer ses appuis, lui laisser une décision réelle ; un mentor observe. **Choix :** donner un indice ou laisser la tentative complète. **Sauvegarde :** `elder.mentoringObserved`.
+Le joueur prépare les deux appuis et choisit de signaler un bruit ou de laisser le novice lire les traces. Avec l’indice, le novice regarde vers le bruit. En autonomie, il change d’orientation sur place avant de faire son premier pas. Il choisit lui-même sa rive dans les deux cas. Depuis le belvédère, le joueur voit le brouteur se déplacer et le novice se tourner vers lui. Au retour, le témoin attribue le repérage au novice et précise quelle aide il a reçue. [Scène et critères de relecture](culture-yautja/RELECTURE_DES_CREATIONS.md#former-sans-remplacer--le-mérite-du-novice)
 
 Le dossier ouvre le terrain à Elite et 8 000 d’honneur de carrière. Le registre `elderMentoringV168` conserve les appuis, le choix, les observations et la confirmation du mentor.
 
@@ -3336,7 +3384,7 @@ Les recettes couvrent les étapes jouées en navigateur, la reprise et les crit�
 
 - **Banc développeur** · L’onglet Ajouts récents rassemble 14 essais jouables avec étapes de vérification pour la mobilité, le Warp, la forge, les rites, la relève coopérative, Achéron, Mycora et le chenil. Les essais sont recommençables et isolés des sauvegardes de campagne. Les jalons de campagne M044 et M055 exigent une sauvegarde qui remplit leurs prérequis. Les invitations coopératives entre onglets passent par le salon principal. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46142491764)
 
-- **Moto du clan et livraison des Forges** · Après le rite Blooded et le permis, le comptoir des Forges vend la moto du clan pour 420 Marques. La livraison des Forges fait piloter la moto personnelle avec une charge de 25 kg, trois balises et un retour au sas. La gratification est de 30 Marques. Les autres véhicules conservent leurs conditions de quête ou de faction. Le transport par skiff reste suivi dans W3‑S09. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46141674196)
+- **Glisseur du clan et livraison des Forges** · Après le rite Blooded et la marque de pilote, le comptoir des Forges échange le glisseur du clan contre 420 Marques. La livraison des Forges fait piloter le glisseur personnel avec une charge de 25 kg, trois balises et un retour au sas. La gratification est de 30 Marques. Les autres véhicules conservent leurs conditions de quête ou de faction. Le transport par skiff reste suivi dans W3‑S09. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46141674196)
 
 - **Adoption et chevauchée Kha’Rha** · Le registre des Forges propose l’adoption d’élevage Kha’Rha pour 180 Marques après trois exercices de confiance. Le lien part de zéro, le circuit monté s’ouvre à 50 et la reprise restaure la position et la fatigue. L’adoption payante est une proposition du jeu. Les montures militaires, leurs gardiens et leurs parcours de déploiement restent suivis dans W3‑S10. [Recette 1](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46140774478) [Recette 2](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46140186343)
 
@@ -3352,7 +3400,7 @@ Les recettes et les critères encore ouverts sont repris dans le lot XI. [Classe
 
 - **Langue yautja dans les dialogues et le codex** · Les dialogues du lecteur commun se lisent immédiatement en français. Le codex donne cinq formes confirmées par Britton Watkins, conserve séparément les formes classiques des romans et les répliques du film dont la romanisation est recensée. Des repères alimentent aussi le bestiaire, les rites et le tribunal. Les phrases sans équivalent documenté restent en français. Les noms d’auteur gardent leur provenance. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46157575966)
 
-- **Skimmer des dunes et Porteur de trophées** · Les mandibules de la Sandmaw extraites sur Serekh‑9 ouvrent la remise du Skimmer des dunes. Un trophée exposé à bord ouvre le prêt du Porteur de trophées, avec son convoi de 75 kg. Les deux modèles roulent sur leurs trajets et reprennent avec leur état. Les acquisitions des autres modèles restent liées à leurs quêtes, ateliers ou factions dans le catalogue. Le skiff de campagne garde son scénario W3‑S09. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46159090445)
+- **Skimmer des dunes et Porteur de trophées** · Les mandibules de la Sandmaw extraites sur Serekh‑9 ouvrent la remise du Skimmer des dunes. Un trophée exposé à bord permet au clan de confier le Porteur de trophées, avec son convoi de 75 kg. Les deux modèles roulent sur leurs trajets et reprennent avec leur état. Les acquisitions des autres modèles restent liées à leurs quêtes, ateliers ou factions dans le catalogue. Le skiff de campagne garde son scénario W3‑S09. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46159090445)
 
 - **Montures supplémentaires aux Forges** · Forest Stalker, Sand Mauler, Ice Fang et Stoneback possèdent chacun un parcours d’obtention. Les montures rejoignent le registre à l’issue des étapes requises et se montent à 50 de lien. Le sauvetage de Stoneback demande le rang Elite. Les parcours des autres espèces, le tournoi du Kha’Rha de guerre et le déploiement militaire restent ouverts. [Recette](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46157600360)
 
@@ -3374,7 +3422,7 @@ Le lot de jeu reprend la carte de l’archipel fusionnée sur `main`. La PR #217
 
 - **Yautja dans les récits et la Chronique** · Les récits du Bad Blood et du Berceau, l’ellipse de la nurserie et les seuils d’honneur de la Chronique présentent leur terme aux endroits où le récit l’emploie. Le français s’affiche directement et la provenance reste accessible. Les répliques pour lesquelles aucune forme documentée n’existe restent en français. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46198842464)
 
-- **Porteur personnel et agrandissement à bord** · L’agrandissement de la Salle des trophées coûte 120 Marques après exposition d’une prise. La salle passe de quatre à six places et le Porteur rejoint le garage en une transaction. Le prêt reste accessible par le parcours existant. Les acquisitions des autres véhicules restent suivies par leurs quêtes et services du catalogue. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46200004444)
+- **Porteur personnel et agrandissement à bord** · L’agrandissement de la Salle des trophées coûte 120 Marques après exposition d’une prise. La salle passe de quatre à six places et le Porteur rejoint le hangar en une seule opération. Le Porteur confié par le clan reste accessible par le parcours existant. Les acquisitions des autres véhicules restent suivies par leurs quêtes et services du catalogue. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46200004444)
 
 - **Tournoi des Bêtes et Kha’Rha de guerre** · Le Tournoi des Bêtes s’ouvre au rang Elite avec un Kha’Rha à BOND 80. La charge à la deuxième balise, le temps, les chocs et l’arrêt au sas déterminent la victoire. Le Kha’Rha de guerre se gagne une fois et se monte à 50 de lien. Le déploiement militaire, les gardiens et la monte hors de l’aire des convois restent ouverts. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46198933714)
 
@@ -3386,7 +3434,7 @@ Le lot de jeu reprend la carte de l’archipel fusionnée sur `main`. La PR #217
 
 - **W‑01 · Guet de la falaise** · Le troisième voyage ouvre le guet de la falaise. Le champion dispose de quatre poses et le décor de la tour reprend les compositions originales du projet. Le joueur choisit son abri, lit les signaux et ramène l’agrafe au Warp. La reprise du duel, le repli et le rejeu sont vérifiés, y compris en mouvement réduit. Les autres époques du Warp gardent leurs propres suivis. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46198758662)
 
-- **Banc /dev · The Isles, Tournoi et Porteur** · Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le garage du même essai. Les sessions de test préservent les profils existants. Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46200506300)
+- **Banc /dev · The Isles, Tournoi et Porteur** · Le banc ouvre l’archipel et Verdant avec une graine répétable et un profil de test en mémoire. Il permet aussi d’entrer dans le Tournoi et d’agrandir la vraie salle avant d’ouvrir le hangar du même essai. Les sessions de test préservent les profils existants. Les guides du chenil et des récits ouvrent les étapes dépendantes de la progression en campagne. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46200506300)
 
 - **The Isles · Habitants à bord et couloirs aériens** · La PR #219 met des équipages à bord, leurs réactions, les conditions qui changent le droit de chasse, les chiens, l’observatoire d’Ember et les couloirs aériens. Sa recette d’archipel sur la dernière tête compte 36 étapes sans erreur de page. Les modèles propres aux nouveaux types et la mesure sur un vrai GPU restent ouverts. [Recettes](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/46197745923)
 

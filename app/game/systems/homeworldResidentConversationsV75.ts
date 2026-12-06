@@ -14,73 +14,73 @@ export type HomeworldResidentTopicV75 = typeof HOMEWORLD_RESIDENT_TOPICS_V75[num
  * never a universal Yautja government, invented canon rite or free reward. */
 const districts = {
   port: {
-    daily: ['Les caisses sont regroupées près des dépôts avant leur transfert. Le passage piéton reste à côté du pad ; nous ne travaillons pas sous les appareils.', 'Les navettes du clan assurent le dernier trajet. Les gros appareils restent en orbite ; leurs cargaisons passent par le contrôle d’amarrage.'],
+    daily: ['Quand les moteurs couvrent les appels, regarde les équipes du quai : elles attendent que la charge repose avant de passer dessous. Le chemin longe le pad.', 'Les gros appareils restent en orbite. Ici, nous attendons leurs navettes ; une coque brûlante peut encore cacher une attache rompue. Les équipes vérifient la charge avant le prochain départ.'],
     customs: 'Ici, nous identifions le destinataire avant d’ouvrir une caisse. Un bien confié au convoi ne devient pas un trophée du porteur.',
     buildings: ['dock-control'],
   },
   market: {
-    daily: ['Les échanges se préparent sous la halle. L’armurerie, à côté, conserve les demandes des commanditaires : lis les conditions avant une sortie.', 'Nous séparons les outils, les parures et les prises consignées. Une étiquette de commande permet de rendre chaque objet à la bonne personne.'],
+    daily: ['Sous la halle, les porteurs déposent leurs charges à l’écart des lames exposées. Pour préparer une sortie, rejoins l’armurerie voisine : les demandes y attendent leurs chasseurs.', 'Une ligature peut tenir pendant tout un échange et céder au premier bond. Prends le temps de regarder l’usure sous les parures avant de repartir en chasse.'],
     customs: 'Dans ce marché, une parure ne prouve ni un rang ni une chasse. Les matériaux se négocient ; les exploits restent attachés à ceux qui les ont accomplis.',
     buildings: ['market-canopy', 'market-armory'],
   },
   forges: {
-    daily: ['Les pièces arrivent des convois, puis passent au poste de travail. Nous contrôlons les fixations avant de rendre une arme à son propriétaire.', 'Le travail des parures et celui d’une lame demandent des gestes différents. Les commandes restent repérées jusqu’à leur remise dans l’atelier.'],
+    daily: ['Écoute les coups derrière l’entrée de la forge. Le travail s’interrompt quand une lame revient fendue : les artisans cherchent où l’effort a porté avant de refaire sa fixation.', 'Les parures reposent loin du poste des lames. La maîtresse laisse visibles les anciennes réparations quand leur porteur veut les garder ; la nouvelle pièce doit pourtant tenir sous le choc.'],
     customs: 'Les artisans de ce quartier conservent les marques des commandes. Modifier une arme n’autorise pas à revendiquer l’histoire de son ancien porteur.',
     buildings: ['deep-forge'],
   },
   clans: {
-    daily: ['Les délégations passent par la maison commune ; les soins se donnent dans son aile dédiée. Les logements alentour restent des demeures, pas des ateliers ouverts.', 'Nous transmettons les réponses aux visiteurs avant leur retour vers les villages. Chaque délégation garde ses anciens et ses usages.'],
-    customs: 'Cette cité accueille plusieurs clans. Une décision de notre maison ne commande pas à tous les Yautja ni à toutes leurs communautés.',
+    daily: ['À la maison commune, laisse libre le passage vers l’aile des soins. Une délégation peut rentrer avec un blessé avant que les autres aient fini leur récit.', 'Les visiteurs attendent la réponse de leurs anciens avant de reprendre la route des villages. Leurs armes restent à portée ; leur présence ici ne les fait pas entrer dans notre maison.'],
+    customs: 'Sous ce toit, nous recevons plusieurs clans. Nos anciens répondent de notre maison ; chaque délégation porte la parole de la sienne et peut refuser un engagement.',
     buildings: ['clan-lodge'],
   },
   memory: {
-    daily: ['Les récits sont rapprochés des marques consignées dans le registre. Quand une origine manque, nous la laissons incertaine au lieu de lui inventer une chasse.', 'La conservatrice garde les archives dans leurs salles propres. Les témoignages sont consultés puis remis à leur place, à l’écart du passage principal.'],
-    customs: 'Nous distinguons le récit transmis de la prise réellement reconnue. Lire une archive aide à comprendre ; cela ne donne aucun exploit à son lecteur.',
+    daily: ['Devant une prise sans nom, la conservatrice laisse une place vide au registre. Elle attend le récit de celui qui l’a rapportée ou d’un témoin de la chasse.', 'Ceux qui reviennent reconnaissent parfois une ancienne réparation sur un masque avant de reconnaître son porteur dans le récit. La conservatrice les écoute dans la salle des archives.'],
+    customs: 'Nous gardons ensemble le nom du chasseur et le récit de sa prise. Celui qui l’a portée jusqu’ici peut avoir sauvé la mémoire d’un autre ; ce mérite a aussi son nom.',
     buildings: ['memory-vault'],
   },
   terraces: {
-    daily: ['Les aspirants rejoignent leur maître dans la salle des maîtres. Les exercices se préparent au dojo ; le chemin public sert aux déplacements, pas aux duels.', 'Une cohorte se rassemble avant de partir. Au retour, le maître reçoit son bilan avant de reconnaître la prochaine étape de formation.'],
-    customs: 'Dans cette cohorte, nous apprenons la maîtrise avant de demander une reconnaissance. Une visite du dojo ne suffit pas à achever une épreuve.',
+    daily: ['Les aspirants reprennent leurs appuis dans le dojo. Depuis le chemin, on entend la cadence se briser quand l’un frappe trop tôt. Leur maître les fait recommencer avant le départ.', 'Au retour, le maître écoute la cohorte avant de parler. Celui qui a atteint la proie doit aussi expliquer où il a laissé les autres et comment il a retrouvé le chemin.'],
+    customs: 'Dans notre cohorte, le maître veut voir quand tu frappes et quand tu retiens ta lame. Une ouverture perdue se travaille ; prétendre l’avoir saisie ne t’apprendra rien.',
     buildings: ['training-hall'],
   },
   temple: {
-    daily: ['La gardienne reçoit les récits dans le sanctuaire. Le vestibule reste libre pour laisser passer ceux qui attendent, sans encombrer le seuil.', 'Les braseros et les supports du sanctuaire appartiennent aux lieux. Nous les entretenons ; nous n’y exposons pas les prises d’une autre personne comme les nôtres.'],
-    customs: 'Ici, la gardienne vérifie les étapes du parcours avant une reconnaissance. Entrer dans la salle ne remplace jamais l’épreuve qui lui est liée.',
+    daily: ['La gardienne reçoit les chasseurs dans le sanctuaire. Ceux qui attendent restent dans le vestibule ; laisse le seuil libre pour le retour de la prochaine cohorte.', 'Les braseros brûlent près des supports du sanctuaire. Une prise arrive parfois avant son récit ; la gardienne attend que son porteur puisse parler pour la présenter.'],
+    customs: 'La gardienne de ce sanctuaire reçoit la marque et le récit de notre épreuve. Si les chasseurs se contredisent, elle les fait parler avant d’accorder sa reconnaissance.',
     buildings: ['rite-sanctum'],
   },
   arenas: {
-    daily: ['Les visiteurs se rassemblent près de l’entrée de la Fosse. Les passages restent libres pour les combattants et les gardiens, même quand l’attente grandit.', 'Les Chroniques de la Fosse mettent en scène des récits de combat. Nous préparons les lieux pour leurs participants ; les prises reconnues restent consignées dans leurs propres archives.'],
-    customs: 'Nous séparons les duels et les récits reconstitués des chasses réellement accomplies. Les maîtres reçoivent les retours de leur cohorte avant de reconnaître ses étapes de formation.',
+    daily: ['Près de la Fosse, les visiteurs se serrent pour laisser passer les combattants. Garde un œil sur les gardiens de l’entrée : une sortie doit rester libre même quand l’attente grandit.', 'Les Chroniques reprennent des combats anciens. Certains viennent pour les affronter ; d’autres observent la distance à laquelle le vainqueur de chaque récit avait choisi de frapper.'],
+    customs: 'Dans la Fosse, reprendre un combat des Chroniques permet d’éprouver sa maîtrise. Le nom de la chasse racontée demeure celui de ses participants ; ta propre chasse t’attend ailleurs.',
     buildings: ['pit-gate'],
   },
   undercity: {
-    daily: ['Le refuge permet aux habitants des galeries de se rencontrer à l’abri. Les espaces de repos et de témoignage ne sont pas un couloir de chargement.', 'Les galeries ont leurs propres habitants. Nous attendons qu’un témoin termine son récit avant de le confronter aux autres informations.'],
-    customs: 'Dans ce refuge, nous distinguons ce qu’une personne a vu de ce qu’elle a entendu. Une accusation mérite plusieurs faits, pas une simple rumeur.',
+    daily: ['Dans les galeries, un pas résonne bien avant que son auteur apparaisse. Au refuge, nous attendons de voir qui arrive avant de l’appeler par son nom.', 'Le refuge garde une place à l’écart du passage pour ceux qui veulent parler. Certains surveillent encore la porte pendant leur récit ; les habitants leur laissent le temps.'],
+    customs: 'Ici, demande à celui qui accuse d’où il a vu la scène. Un nom transmis de bouche en bouche peut devenir une cible avant que le premier témoin ait été entendu.',
     buildings: ['undercity-refuge'],
   },
   enforcers: {
-    daily: ['Les dossiers sont reçus dans la salle des preuves. Les gardiens contrôlent leur origine avant de soutenir une intervention ou un accès réservé.', 'Les relevés d’un retour doivent correspondre à la demande reçue. Le bastion garde une place pour les témoignages ; une marque isolée ne suffit pas à leur donner un sens.'],
-    customs: 'Les gardiens de ce clan demandent des éléments durables avant d’autoriser une route sensible. Un conseil entendu dans la rue ne constitue pas une permission.',
+    daily: ['Au bastion, ceux qui reviennent d’intervention déposent leurs relevés dans la salle des preuves. Les gardiens cherchent qui a donné l’ordre et ce qui s’est réellement passé sur place.', 'Une marque arrachée peut désigner son porteur ou celui qui l’a dépouillé. Les gardiens gardent le fragment avec le récit de sa découverte jusqu’à ce que leurs traces concordent.'],
+    customs: 'Le capitaine engage les siens sur un mandat du clan. Si tu veux franchir une route gardée, présente-toi à son seuil : ceux qui la tiennent répondent de son accès.',
     buildings: ['enforcer-bastion'],
   },
   citadel: {
-    daily: ['Les émissaires attendent dans l’aile publique avant l’audience. Le chef du clan reçoit les dossiers ; les sièges et l’axe central restent dégagés.', 'Les réponses de cette cour sont transmises aux délégations. Au-delà des murs, les villages gardent leur propre organisation.'],
-    customs: 'Le chef parle pour notre clan. Les délégations apportent les paroles de leurs propres anciens ; nous les recevons sans prétendre commander à toutes leurs communautés.',
+    daily: ['Les émissaires se tiennent dans l’aile publique avant l’audience. Ils observent qui traverse le seuil avec eux : une réponse du chef peut engager leurs chasseurs loin d’ici.', 'Après l’audience, chaque délégation emporte la réponse vers les siens. Il faut encore qu’elle soit reçue dans les villages ; la cour ne connaît pas toutes les rivalités qui les divisent.'],
+    customs: 'Le chef répond pour notre clan. Un émissaire porte la parole de ses anciens ; avant de compter sur ses chasseurs, nous devons savoir quel engagement il peut prendre.',
     buildings: ['throne-audience'],
   },
   'convoy-works': {
-    daily: ['Le dépôt reçoit les caisses, puis l’atelier prépare leur transfert. L’abri de cour permet aux équipes d’attendre sans couper le passage des porteurs.', 'Nous séparons les outils à réparer des colis prêts à repartir. Les scellés et les destinataires restent visibles jusqu’à la remise.'],
+    daily: ['Les caisses passent du dépôt à l’atelier avant de reprendre la route. Les équipes attendent sous l’abri de cour ; les porteurs ont besoin de toute la largeur du passage.', 'Regarde le dessous d’une caisse avant sa remise. Une pierre prise dans la ligature peut l’avoir entamée pendant le trajet ; les outils à réparer attendent à part du prochain convoi.'],
     customs: 'Dans ces ateliers, la garde d’un colis engage son porteur. Les biens confiés ne sont ni un butin personnel ni une preuve de chasse.',
     buildings: ['convoy-workshop', 'convoy-store', 'convoy-south-shelter'],
   },
   'rampart-walk': {
-    daily: ['Les relais accueillent les équipes entre les voies hautes. Le poste des remparts permet de comparer les observations avant un départ.', 'Nous observons les abords depuis les relais, puis transmettons les changements. Une silhouette de rocher n’est pas une passerelle : suis le sol public jusqu’au seuil réel.'],
-    customs: 'Les guides de ces relais demandent que chacun conserve une route de retour. Les permissions du passage sont reconnues à son seuil, pas déduites du paysage.',
+    daily: ['Depuis le poste des remparts, les équipes comparent les passages observés avant de repartir. Celui qui a vu une piste depuis le relais n’a pas forcément éprouvé le sol qui la porte.', 'La lumière écrase les écarts entre les rochers. Suis la voie jusqu’au prochain relais ; de là, tu distingueras le passage et le vide que la crête dissimule.'],
+    customs: 'Nos guides repèrent le retour avant de quitter les voies hautes. Montrer une route depuis le rempart engage celui qui la conseille ; au seuil gardé, le passage reste à obtenir.',
     buildings: ['rampart-watch', 'rampart-north-lodge', 'rampart-south-lodge'],
   },
   esplanade: {
-    daily: ['Le héraut reçoit les récits au mausolée public. Les prises ne sont présentées que si elles appartiennent réellement au parcours enregistré.', 'La galerie sépare la consultation des récits du registre des prises. Les visiteurs peuvent regarder sans recevoir les exploits exposés.'],
-    customs: 'Le récit d’un autre peut t’apprendre quelque chose. Le reconnaître dans la galerie ne fait pas de sa prise ton trophée.',
+    daily: ['Au mausolée, le héraut écoute ceux qui reconnaissent une prise ou son porteur. Il demande ce qu’ils ont vu avant d’ajouter leur récit auprès du trophée.', 'Certains visiteurs s’arrêtent devant une marque longtemps avant de chercher le nom. Le héraut attend : ils ont parfois chassé avec celui dont elle garde le souvenir.'],
+    customs: 'Une place laissée vide attend encore un récit. Nous ne la remplissons pas du trophée d’un autre ; ceux qui reviennent doivent pouvoir reconnaître ce qui leur appartient.',
     buildings: ['trophy-mausoleum'],
   },
 } as const;
@@ -96,9 +96,9 @@ export function homeworldResidentPlacesV75(resident: HomeworldResidentV69) {
 }
 export function homeworldResidentConversationV75(resident: HomeworldResidentV69, topic: HomeworldResidentTopicV75, seconds: number) {
   const district = districts[resident.districtId as keyof typeof districts];
-  if (!district) return 'Nous habitons cette cité. Les repères indiquent les lieux et leurs conditions actuelles ; une visite ne donne aucune autorisation nouvelle.';
+  if (!district) return 'Je connais cette cité mieux que ta route. Suis les repères jusqu’au prochain seuil ; ceux qui gardent le lieu pourront te dire ce qui t’y attend.';
   if (topic === 'customs') return district.customs;
-  if (topic === 'places') return homeworldResidentPlacesV75(resident).map(place => `${place.label} — ${place.description}`).join(' ') + ' Marque le lieu sur ton registre et rejoins sa porte à pied. La personne qui t’y recevra te dira ce qu’elle peut faire pour toi.';
+  if (topic === 'places') return homeworldResidentPlacesV75(resident).map(place => `${place.label} — ${place.description}`).join(' ') + ' Rejoins la porte par les voies de la cité. Présente-toi à celui qui garde le seuil et dis-lui ce qui t’amène.';
   const slot = Math.floor((Math.max(0, seconds) + resident.phaseSeconds) / 60) % 2;
   return `${resident.name ?? resident.role} — ${homeworldResidentActivityV69(resident, seconds)}. ${district.daily[slot]}`;
 }

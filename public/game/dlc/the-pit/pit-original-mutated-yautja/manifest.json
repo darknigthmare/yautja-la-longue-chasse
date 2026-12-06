@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-original-mutated-yautja",
+  "fighterId": "original-mutated-yautja",
+  "title": "Yautja Mutated — Cercle Sang",
+  "stageIds": [
+    "arena-dlc-original-mutated-yautja-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 907,
+      "sha256": "d85b2ce43ee141f628b2747ed6213e6a476d15859ebff3dc168f4883a2989ee4"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 18226,
+      "sha256": "d105a55a2c3052fd2df7dcbc618f1ddd9997f21c7ec4359c9816468c8440da57"
+    }
+  ],
+  "content": {
+    "id": "pit-original-mutated-yautja",
+    "fighterId": "original-mutated-yautja",
+    "title": "Yautja Mutated — Cercle Sang",
+    "sourceWork": "Pack utilisateur V56 · Yautja Mutated.png · création originale du projet",
+    "sourceUrls": [],
+    "continuityNote": "Cercle Sang : lieu d’exposition original du jeu, sans lien canonique ou cause de mutation attribuée à Yautja Mutated. Aucune scène de film réécrite.",
+    "intro": "Yautja Mutated entre en lice sur le terrain « Cercle Sang ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-original-mutated-yautja-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-original-mutated-yautja-duel",
+        "slug": "duel",
+        "name": "Cercle Sang · Yautja Mutated",
+        "setting": "Dalle rouge désaturée, sans gore ni obstacle",
+        "sector": 0,
+        "visualTheme": "Cercle Sang",
+        "landmarks": [],
+        "canonicalStatus": "Cercle Sang : lieu d’exposition original du jeu, sans lien canonique ou cause de mutation attribuée à Yautja Mutated. Aucune scène de film réécrite.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-085-cercle-sang",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "original-mutated-yautja-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Yautja Mutated dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "original-mutated-yautja",
+        "role": "play-fighter",
+        "cosmeticReward": "original-mutated-yautja-title-duel"
+      }
+    ],
+    "rewards": [
+      "original-mutated-yautja-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "original-mutated-yautja-title-duel",
+        "type": "title",
+        "label": "Yautja Mutated · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle Sang.",
+        "exclusiveToPack": "original-mutated-yautja"
+      }
+    ]
+  }
+}

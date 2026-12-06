@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import { hunterMorphologyProfileV185, hunterPartMatchesMorphologyV185 } from "./hunterMorphologyProfilesV185";
 import {
-  HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_VARIANTS_V181, officialMaterialAvailableV181,
+  HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181 as HUNTER_OFFICIAL_VARIANTS_V181, officialMaterialAvailableV181,
   hunterOfficialContinuityV184, type HunterOfficialContinuityV184,
   type HunterOfficialIntegrationV181, type HunterOfficialMediaV181,
 } from "./hunterOfficialVariantsV181";

@@ -112,20 +112,23 @@ test('V79 additions retain their exact native sources and small transparent SHA-
 const bundle = await build({ stdin: { contents: `
 export {default as Selection} from './app/game/PitSelectionFlow';
 export {getPitRosterIcon} from './app/game/pitRosterIcons';
-export {PIT_VERSUS_FIGHTER_IDS} from './app/game/systems/pitRosterExpansion';
+export {PIT_ORDERED_VERSUS_FIGHTER_IDS, refreshPitDlc} from './app/game/systems/pitDlcRuntime';
 export {createElement} from 'react';
 export {renderToStaticMarkup} from 'react-dom/server';
 `, loader: 'tsx', resolveDir: process.cwd() }, bundle: true, write: false, platform: 'node', format: 'cjs', jsx: 'automatic', loader: { '.module.css': 'empty' }, logLevel: 'silent' });
 const evaluated = { exports: {} };
 new Function('require', 'module', 'exports', bundle.outputFiles[0].text)(createRequire(import.meta.url), evaluated, evaluated.exports);
-const { Selection, getPitRosterIcon, PIT_VERSUS_FIGHTER_IDS, createElement, renderToStaticMarkup } = evaluated.exports;
+const { Selection, getPitRosterIcon, PIT_ORDERED_VERSUS_FIGHTER_IDS, refreshPitDlc, createElement, renderToStaticMarkup } = evaluated.exports;
 const noop = () => {};
 
-test('every roster page requests supplied thumbnails only, while historical portraits stay unchanged', () => {
+test('every installed roster page requests lightweight thumbnails or its historical portraits', async () => {
+  const campaignRoster = JSON.parse(await fs.readFile('app/game/data/pitCampaignRivals.json', 'utf8'));
+  const snapshot = await refreshPitDlc(async url => new Response(await fs.readFile('public' + url)));
+  assert.equal(snapshot.phase, 'ready');
   const seen = new Set();
-  for (let start = 0; start < PIT_VERSUS_FIGHTER_IDS.length; start += 24) {
+  for (let start = 0; start < PIT_ORDERED_VERSUS_FIGHTER_IDS.length; start += 24) {
     const html = renderToStaticMarkup(createElement(Selection, {
-      playerId: PIT_VERSUS_FIGHTER_IDS[start], opponentId: 'city-hunter', arenaId: 'temple',
+      playerId: PIT_ORDERED_VERSUS_FIGHTER_IDS[start], opponentId: 'city-hunter', arenaId: 'temple',
       playerVariantId: null, opponentVariantId: null, mode: 'cpu', locked: false, imposed: false,
       eventOnly: false, playerPreview: null, opponentPreview: null, onPlayerChange: noop,
       onOpponentChange: noop, onPlayerVariantChange: noop, onOpponentVariantChange: noop,
@@ -135,10 +138,11 @@ test('every roster page requests supplied thumbnails only, while historical port
     let pageBytes = 0;
     for (const match of html.matchAll(/<button[^>]*role="option"[^>]*data-choice-id="([^"]+)"[^>]*>(.*?)<\/button>/gs)) {
       const [, id, tile] = match;
-      if (id.startsWith('user-') || originalsV56.fighters.some(fighter => fighter.fighterId === id)) {
+      if (id.startsWith('user-') || id.startsWith('campaign-') || originalsV56.fighters.some(fighter => fighter.fighterId === id)) {
         const icon = getPitRosterIcon(id);
         assert(icon, id);
-        assert(tile.includes(`src="${icon.src}"`), `${id}: missing lightweight portrait`);
+        const packIcon = `/game/dlc/the-pit/pit-${id}/assets/roster-icon.webp`;
+        assert(tile.includes(`src="${icon.src}"`) || tile.includes(`src="${packIcon}"`), `${id}: missing lightweight portrait`);
         assert(tile.includes(`data-pit-roster-icon="${id}"`));
         assert.doesNotMatch(tile, /\/v44\/user-hunters\//, `${id}: original source leaked into grid`);
         assert.doesNotMatch(tile, /\/user-pack\/v56\/(?:source|cutouts)\//, `${id}: full-resolution source leaked into grid`);
@@ -153,6 +157,6 @@ test('every roster page requests supplied thumbnails only, while historical port
     }
     assert(pageBytes < 960 * 1024, 'a supplied roster page must stay below 960 KiB');
   }
-  assert.deepEqual([...seen].sort(), [...Object.keys(manifest.icons), ...originalsV56.fighters.map(fighter => fighter.fighterId), ...additionsV62.map(fighter => fighter.id), ...additionsV79.map(fighter => fighter.id)].sort());
+  assert.deepEqual([...seen].sort(), [...Object.keys(manifest.icons), ...originalsV56.fighters.map(fighter => fighter.fighterId), ...additionsV62.map(fighter => fighter.id), ...additionsV79.map(fighter => fighter.id), ...campaignRoster.map(fighter => fighter.id)].sort());
   for (const invalid of ['city-hunter', 'user-missing', '__proto__', 'constructor']) assert.equal(getPitRosterIcon(invalid), null);
 });

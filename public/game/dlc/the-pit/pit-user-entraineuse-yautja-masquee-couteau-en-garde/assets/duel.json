@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-entraineuse-yautja-masquee-couteau-en-garde",
+  "arenaId": "arena-dlc-user-entraineuse-yautja-masquee-couteau-en-garde-duel",
+  "runtimeArenaId": "arena-081-cercle-obsidienne",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/be29723fefd75590a450875deb2da936e94e1fbb7141a1fbe3c7e5807a1b6cdd.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/be29723fefd75590a450875deb2da936e94e1fbb7141a1fbe3c7e5807a1b6cdd.png",
+    "stanceSha256": "be29723fefd75590a450875deb2da936e94e1fbb7141a1fbe3c7e5807a1b6cdd",
+    "defaultVariantId": "entraineuse-yautja-masquee-couteau-en-garde-pose-be29723fef"
+  },
+  "variants": [
+    {
+      "id": "entraineuse-yautja-masquee-couteau-en-garde-pose-be29723fef",
+      "name": "Avec masque",
+      "sprite": "/game/sprites/v44/user-hunters/be29723fefd75590a450875deb2da936e94e1fbb7141a1fbe3c7e5807a1b6cdd.png",
+      "sha256": "be29723fefd75590a450875deb2da936e94e1fbb7141a1fbe3c7e5807a1b6cdd"
+    },
+    {
+      "id": "yautja-sans-biomasque-en-garde-de-combat-pose-d533afc47b",
+      "name": "Sans masque",
+      "sprite": "/game/sprites/v44/user-hunters/d533afc47b136a51fe2bc7cab298def72747e56b242ab923c44cae95b424fd45.png",
+      "sha256": "d533afc47b136a51fe2bc7cab298def72747e56b242ab923c44cae95b424fd45"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": []
+}

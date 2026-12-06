@@ -6,14 +6,14 @@ export const HOMEWORLD_SIDE_STORY_V66 = {
 } as const;
 export const SIDE_STORY_CLUES_V66 = [
   { id: "casting-seam", label: "Examiner la jointure", detail: "Une ligne régulière fait le tour de la pièce. La maîtresse reconnaît la jointure d’un moulage d’exercice, pas une fracture de chasse." },
-  { id: "buried-stamp", label: "Examiner le revers", detail: "Sous la nouvelle marque subsiste le numéro d’un lot de la forge. La pièce n’est pas anonyme : ce numéro peut être confronté à son registre." },
+  { id: "buried-stamp", label: "Examiner le revers", detail: "Sous la nouvelle marque subsiste le glyphe de fonte de la forge. La pièce n’est pas anonyme : ce glyphe peut être confronté à son registre." },
   { id: "fresh-cut", label: "Examiner la gravure", detail: "Les sillons de la marque traversent la patine du moulage. La marque a donc été ajoutée après sa fabrication. Cela ne prouve pas encore qui l’a gravée." },
 ] as const;
 export type SideStoryClueV66 = typeof SIDE_STORY_CLUES_V66[number]["id"];
 export const SIDE_STORY_RECORDS_V66 = [
   { id: "claimed-return", time: "06:10", label: "Retour déclaré", text: "La déclaration du novice situe son retour avec cette prise au premier relevé du jour." },
-  { id: "blank-issued", time: "07:40", label: "Moulage remis", text: "Le même numéro de lot figure dans une remise de matériel d’exercice, enregistrée après le retour déclaré." },
-  { id: "mark-requested", time: "08:15", label: "Marque demandée", text: "Une demande de gravure personnelle porte ce même numéro. Le registre conserve une demande, pas une validation de chasse." },
+  { id: "blank-issued", time: "07:40", label: "Moulage remis", text: "Le même glyphe de fonte figure dans une remise de matériel d’exercice, enregistrée après le retour déclaré." },
+  { id: "mark-requested", time: "08:15", label: "Marque demandée", text: "Une demande de gravure personnelle porte ce même glyphe. Le registre conserve une demande, pas une validation de chasse." },
 ] as const;
 export type SideStoryResolutionV66 = "supervised-correction" | "recorded-review";
 export interface HomeworldSideStoryV66Progress {
@@ -75,7 +75,7 @@ export function homeworldSideStoryV66Journal(value: HomeworldSideStoryV66Progres
     locked: { pointId: null, label: "Après le rite Blooded", objective: "Cette enquête adulte ne remplace pas l’accueil ni la formation du jeune chasseur." },
     invitation: { pointId: "training-service", label: "Instructeur · Terrasses", objective: "Écouter sa demande avant d’examiner la marque contestée d’un novice." },
     inspection: { pointId: "forge-service", label: "Maîtresse des parures · Forge", objective: "Inspecter jointure, revers et gravure ; distinguer observation et accusation." },
-    archive: { pointId: "memory-register-point", label: "Conservatrice · Maison de la Mémoire", objective: "Consulter les trois relevés du numéro de lot. Ce dossier est distinct du trophée du convoi." },
+    archive: { pointId: "memory-register-point", label: "Conservatrice · Maison de la Mémoire", objective: "Consulter les trois relevés du glyphe de fonte. Ce dossier est distinct du trophée du convoi." },
     chronology: { pointId: "memory-register-point", label: "Conservatrice · Maison de la Mémoire", objective: "Reconstituer la chronologie des trois relevés avant de conclure." },
     deduction: { pointId: "memory-register-point", label: "Conservatrice · Maison de la Mémoire", objective: "Déterminer ce que prouve réellement la contradiction, sans prononcer de condamnation." },
     testimony: { pointId: "training-service", label: "Instructeur · Terrasses", objective: "Revenir avec les relevés et écouter la réponse du novice transmise par son instructeur." },
@@ -123,7 +123,7 @@ export function applyHomeworldSideStoryV66(value: HomeworldSideStoryV66Progress,
     case "listen": state.testimonyHeard = true; return reply(true, true, "L’instructeur transmet la réponse reçue : le novice reconnaît avoir présenté le moulage comme une prise, par peur d’avouer son retour sans trophée. L’aveu est conservé séparément des observations matérielles.");
     case "choose":
       if (!["supervised-correction", "recorded-review"].includes(action.resolution)) return reply(false, false, "Suite inconnue.");
-      state.resolution = action.resolution; return reply(true, true, action.resolution === "supervised-correction" ? "Rectification encadrée choisie. Rejoins la gardienne pour corriger la déclaration ; aucune chasse n’est rétroactivement validée." : "Examen institutionnel choisi. Rejoins le capitaine avec les faits et leurs limites ; aucune condamnation n’est automatique.");
+      state.resolution = action.resolution; return reply(true, true, action.resolution === "supervised-correction" ? "Rectification encadrée choisie. Rejoins la gardienne pour corriger la déclaration ; aucune chasse n’est rétroactivement validée." : "Examen par les Enforcers choisi. Rejoins le capitaine des Enforcers avec les faits et leurs limites ; aucune condamnation n’est automatique.");
     case "correct":
       if (action.origin !== "training" || action.status !== "unverified") return reply(false, false, "La rectification doit conserver l’origine d’exercice et l’absence de chasse authentifiée. Un simple changement de titre ne suffit pas.");
       state.branchVerified = true; return reply(true, true, "La gardienne inscrit : moulage d’exercice, prise non authentifiée. Cette copie de déclaration reste au dossier, jamais dans ta collection de trophées.");

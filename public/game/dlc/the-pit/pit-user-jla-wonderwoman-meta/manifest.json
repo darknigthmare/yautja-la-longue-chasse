@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-jla-wonderwoman-meta",
+  "fighterId": "user-jla-wonderwoman-meta",
+  "title": "Meta-Predator — Wonder Woman — Salle des Routes Stellaires",
+  "stageIds": [
+    "arena-dlc-user-jla-wonderwoman-meta-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1863,
+      "sha256": "201c5d9697f46dde347c833580cfc1722f18aa17c189a470f991c81a8640270c"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 29674,
+      "sha256": "d182777f0f122a2dfe6104a4413ed6fd115c36e6a1a765fceb2cd104d574768d"
+    }
+  ],
+  "content": {
+    "id": "pit-user-jla-wonderwoman-meta",
+    "fighterId": "user-jla-wonderwoman-meta",
+    "title": "Meta-Predator — Wonder Woman — Salle des Routes Stellaires",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.reddit.com/r/respectthreads/comments/1edfy6j/respect_the_predators_darkhorsedc_comics/",
+      "https://4thletter.net/2012/10/crossover-celebration-part-1-jla-vs-predators/"
+    ],
+    "continuityNote": "Exposition crossover originale commune dans la Salle des Routes Stellaires du projet. Aucun lieu JLA primaire n’est suffisamment vérifié : ce décor n’est ni Watchtower ni laboratoire Dominator, et les pouvoirs/costumes ne servent pas à attribuer Atlantis, Mars ou Metropolis.",
+    "intro": "Meta-Predator — Wonder Woman entre en lice sur le terrain « Salle des Routes Stellaires ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-jla-wonderwoman-meta-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-jla-wonderwoman-meta-duel",
+        "slug": "duel",
+        "name": "Salle des Routes Stellaires · Meta-Predator — Wonder Woman",
+        "setting": "Carte galactique projetée derrière un sol sobre",
+        "sector": 0,
+        "visualTheme": "Salle des Routes Stellaires",
+        "landmarks": [],
+        "canonicalStatus": "Exposition crossover originale commune dans la Salle des Routes Stellaires du projet. Aucun lieu JLA primaire n’est suffisamment vérifié : ce décor n’est ni Watchtower ni laboratoire Dominator, et les pouvoirs/costumes ne servent pas à attribuer Atlantis, Mars ou Metropolis.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-079-salle-des-routes-stellaires",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-jla-wonderwoman-meta-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Meta-Predator — Wonder Woman dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-jla-wonderwoman-meta",
+        "role": "play-fighter",
+        "cosmeticReward": "user-jla-wonderwoman-meta-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-jla-wonderwoman-meta-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-jla-wonderwoman-meta-title-duel",
+        "type": "title",
+        "label": "Meta-Predator — Wonder Woman · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Salle des Routes Stellaires.",
+        "exclusiveToPack": "user-jla-wonderwoman-meta"
+      }
+    ]
+  }
+}

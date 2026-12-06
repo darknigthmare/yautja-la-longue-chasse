@@ -406,7 +406,7 @@ export const V6_ARMORY_RACK_ORDER = [
   "gear-proximity-mine",
 ] as const satisfies readonly V6VisualId[];
 
-export const V6_MASK_VISUAL_BY_ID = {
+export const V6_MASK_VISUAL_BY_ID: Readonly<Partial<Record<BiomaskId, V6VisualId>>> = {
   jungle: "mask-hunter-bronze",
   city: "mask-city-gunmetal",
   elder: "mask-elder-runes",
@@ -442,7 +442,7 @@ export const V6_MASK_VISUAL_BY_ID = {
   "concept-v133-tyrant": "mask-elite-crown",
   "concept-v133-warlord": "mask-city-gunmetal",
   "concept-v133-paroxysm": "mask-scarred-bone",
-} as const satisfies Readonly<Record<BiomaskId, V6VisualId>>;
+} as const satisfies Readonly<Record<Exclude<BiomaskId, import("./biomaskEditions").EquippedBiomaskEditionId>, V6VisualId>>;
 
 export const V6_TROPHY_VISUAL_BY_PART_ID = {
   skull: "trophy-horned-skull",

@@ -1,0 +1,79 @@
+{
+  "pieceId": "wristblade-housing",
+  "slot": "assemblies",
+  "familyId": "wristblades",
+  "source": "project-sprite",
+  "sourceRef": "public/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp",
+  "asymmetric": true,
+  "mirrorable": false,
+  "compatibleMorphs": [
+    "classic"
+  ],
+  "compatibleBuilds": [
+    "balanced"
+  ],
+  "views": {
+    "SR": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "0ef29a49e90e7c5ca964b76b29fcb8870e7d3566de5e22259e57aabc0618e3a3"
+    },
+    "SL": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "14a995d6f8127f9ca5cabbc834b312e19fefc8df455e49a1b367db4abf7643d8"
+    },
+    "F": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "763ec938b3bb9f4e087416981e1558dce48b71903e1a69bbdc52151382dd45b4"
+    },
+    "B": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "a90c54386d38d9e9d7ee7eddae79b8c01981bbef09977b4864432499bda046a1"
+    },
+    "CU-BACK": {
+      "poses": [
+        "idle"
+      ],
+      "layers": [
+        "base"
+      ],
+      "status": "generated",
+      "hasZoneMask": true,
+      "baseHash": "2ac54328842a61bfedcdab4643aba0959b704cf9cb33d58f4b429e521f837b7b"
+    }
+  },
+  "zones": [
+    "primary",
+    "secondary",
+    "accent",
+    "emissive"
+  ],
+  "visualCertified1to1": false
+}

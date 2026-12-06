@@ -1,0 +1,522 @@
+[
+  {
+    "id": "alert-argos",
+    "fiche": "I-UI-03",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/alert-argos.svg",
+    "jeu": "public/game/hud/isles/alert-argos.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "89cac552105b3c5f58e47b6703d84c7765dc96deeee66cb1042b2f35bd0deaac"
+  },
+  {
+    "id": "alert-cordon",
+    "fiche": "I-UI-03",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/alert-cordon.svg",
+    "jeu": "public/game/hud/isles/alert-cordon.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "1af3512be6f9017b259412ab51b439275a11fbc44b1470e7c261176ab22c05f2"
+  },
+  {
+    "id": "alert-garrison",
+    "fiche": "I-UI-03",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/alert-garrison.svg",
+    "jeu": "public/game/hud/isles/alert-garrison.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "73bc4da8f927b6511b13809e593bfd5f1878ed379d7fe7caabe12a8fdf5fa0e8"
+  },
+  {
+    "id": "alert-tactical",
+    "fiche": "I-UI-03",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/alert-tactical.svg",
+    "jeu": "public/game/hud/isles/alert-tactical.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "1bd74500c5287329e7eb78852771889849b6705645d81f0fc3303d9a8a5a4018"
+  },
+  {
+    "id": "alert-watch",
+    "fiche": "I-UI-03",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/alert-watch.svg",
+    "jeu": "public/game/hud/isles/alert-watch.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "8088424b0ec2bc3c10a4759668ddd8e7ef9be779df0e3eb264f421a084b054f3"
+  },
+  {
+    "id": "altar-accepted",
+    "fiche": "I-UI-04 / I-UI-12",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/altar-accepted.svg",
+    "jeu": "public/game/hud/isles/altar-accepted.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "65f4c1ad192e1811c6bc340b0da80aba30477ad68b013c95edbc65a964eb0671"
+  },
+  {
+    "id": "altar-done",
+    "fiche": "I-UI-04 / I-UI-12",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/altar-done.svg",
+    "jeu": "public/game/hud/isles/altar-done.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "3702e47a26fb569d73d48d73c711536a8597ba7e1a5d531b91bc1256048e9d99"
+  },
+  {
+    "id": "altar-fragment",
+    "fiche": "I-UI-12",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/altar-fragment.svg",
+    "jeu": "public/game/hud/isles/altar-fragment.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "e268d0f5fe80daa749de3bab48a2589ebc5c8ce11988b1fca0f2a435518fe534"
+  },
+  {
+    "id": "altar-offered",
+    "fiche": "I-UI-04 / I-UI-12",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/altar-offered.svg",
+    "jeu": "public/game/hud/isles/altar-offered.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "94177ed1690a93b3493cab4ba662542acdcaa38e0d72a9df8ba493fbcef5f769"
+  },
+  {
+    "id": "den-gear",
+    "fiche": "I-UI-05",
+    "etat": "production",
+    "source": "art-source/isles-hud/den-gear.svg",
+    "jeu": "public/game/hud/isles/den-gear.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "dc792869196ed02464097b8043ac92c50d7e22ace4df539f519eda8631f3ad24"
+  },
+  {
+    "id": "den-save",
+    "fiche": "I-UI-05",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/den-save.svg",
+    "jeu": "public/game/hud/isles/den-save.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "a1a6d37ce209e7a0749a38d4b74bc6319cce2bfc4710280f962b32f7c70feb1b"
+  },
+  {
+    "id": "den-travel",
+    "fiche": "I-UI-05",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/den-travel.svg",
+    "jeu": "public/game/hud/isles/den-travel.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "037cf94bcd0a97ba1668f8954c417b324877652ed5fc389c4cf632ecead7804f"
+  },
+  {
+    "id": "den-trophies",
+    "fiche": "I-UI-05",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/den-trophies.svg",
+    "jeu": "public/game/hud/isles/den-trophies.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "be82ab8a6e82aa48b727fc96086d2a815c828ffe8219dae97272b6705f7a1961"
+  },
+  {
+    "id": "exit-calling",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/exit-calling.svg",
+    "jeu": "public/game/hud/isles/exit-calling.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "a98fe0ad385664eaddb86f7486dea0168f4e9363f25d93513faf9523a5aa3333"
+  },
+  {
+    "id": "exit-gone",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/exit-gone.svg",
+    "jeu": "public/game/hud/isles/exit-gone.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "a4a998184b73371b15badd954042ab9592f8f7bb52c3d265b7a60f515540178c"
+  },
+  {
+    "id": "exit-inbound",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/exit-inbound.svg",
+    "jeu": "public/game/hud/isles/exit-inbound.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "bfb47a85714e9b8b3f8d2f1e419f14f3ac0960d04770e22d07820b5a4bad2ad5"
+  },
+  {
+    "id": "exit-landed",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/exit-landed.svg",
+    "jeu": "public/game/hud/isles/exit-landed.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "3d2ce0996dbc1b3f405616a2e5d6e812181470ec74d0bbc7860797075df87027"
+  },
+  {
+    "id": "exit-none",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/exit-none.svg",
+    "jeu": "public/game/hud/isles/exit-none.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "24bd81cf1ef45ef4c67f5c63a31a5ab10896c824f063a511510c9f2b8dce522b"
+  },
+  {
+    "id": "hunt-human",
+    "fiche": "I-UI-09",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/hunt-human.svg",
+    "jeu": "public/game/hud/isles/hunt-human.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "78fd9e8429c0e6b1fa63a11483d6cbb1cbafa4cd32b3503f2d8595f44052c075"
+  },
+  {
+    "id": "hunt-humanWin",
+    "fiche": "I-UI-09",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/hunt-humanWin.svg",
+    "jeu": "public/game/hud/isles/hunt-humanWin.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "ee4a467f5452ea6f65529518b41d584fc2f5138d5dc17174cf44030de2b2f121"
+  },
+  {
+    "id": "hunt-hunter",
+    "fiche": "I-UI-09",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/hunt-hunter.svg",
+    "jeu": "public/game/hud/isles/hunt-hunter.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "2becfee24daad6cf543553af871d880c9a2c3b4d57f571289d000ac1e40a5303"
+  },
+  {
+    "id": "hunt-hunterWin",
+    "fiche": "I-UI-09",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/hunt-hunterWin.svg",
+    "jeu": "public/game/hud/isles/hunt-hunterWin.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "cdf519ad19440ec6b7b59f536f7c6789b19a92a366ad3f1ab9cc95d2c9fe7b20"
+  },
+  {
+    "id": "map-alert",
+    "fiche": "I-UI-01",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/map-alert.svg",
+    "jeu": "public/game/hud/isles/map-alert.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "60e9c915d84175aab52943edb8b91d590b7f3c2043c315aa06f1830b6914b025"
+  },
+  {
+    "id": "map-companion",
+    "fiche": "I-UI-01",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/map-companion.svg",
+    "jeu": "public/game/hud/isles/map-companion.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "757608ace4a3f740827a39b0ae627a54f7608a98bc3f9d6dbf4e71b121a4c208"
+  },
+  {
+    "id": "map-lair",
+    "fiche": "I-UI-01",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/map-lair.svg",
+    "jeu": "public/game/hud/isles/map-lair.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "c47f16f4dbc461eb00e61c0397525189ded0f73f83eedaba02e903da1e6f6cba"
+  },
+  {
+    "id": "map-site",
+    "fiche": "I-UI-01",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/map-site.svg",
+    "jeu": "public/game/hud/isles/map-site.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "db760ed42524e8d522220658b444ae4947b6f4a913d249f97671b4f15453870a"
+  },
+  {
+    "id": "photo-capture",
+    "fiche": "I-UI-13",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/photo-capture.svg",
+    "jeu": "public/game/hud/isles/photo-capture.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "12d45127f14588afc0684fb132d2aab81c7828d2ccb82862bfa550708237f94b"
+  },
+  {
+    "id": "photo-frame",
+    "fiche": "I-UI-13",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/photo-frame.svg",
+    "jeu": "public/game/hud/isles/photo-frame.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "217bcebd6ae3e465e65bcde86d664b996ae3182be6ef205f40aa68e9c251b710"
+  },
+  {
+    "id": "piece-battery",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/piece-battery.svg",
+    "jeu": "public/game/hud/isles/piece-battery.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "df80d4dbbf0ac7863766707e90ffd8fc730a46b37addc5823e02fbb3d9c63a97"
+  },
+  {
+    "id": "piece-flares",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/piece-flares.svg",
+    "jeu": "public/game/hud/isles/piece-flares.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "33c471d6bc61b1b85d7a81cb35c7f82ca4136fde5b33a9cdc42fe13580c4fc54"
+  },
+  {
+    "id": "piece-radio",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/piece-radio.svg",
+    "jeu": "public/game/hud/isles/piece-radio.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "84be4ac824ce62fcbebf1b74d0cf464483b930f79b9a57c333793465fb0e0e3a"
+  },
+  {
+    "id": "progress-bounty",
+    "fiche": "I-UI-04",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/progress-bounty.svg",
+    "jeu": "public/game/hud/isles/progress-bounty.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "b494b562d0716bf80d53b6eb29debf814b684d85dcbf5161921e7b245bef0df2"
+  },
+  {
+    "id": "progress-journal",
+    "fiche": "I-UI-11",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/progress-journal.svg",
+    "jeu": "public/game/hud/isles/progress-journal.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "30016dc948671ee4a08ead96674c0c4cfa698a2c1c30b7871225459b5a7ed11e"
+  },
+  {
+    "id": "progress-legend",
+    "fiche": "I-UI-04",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/progress-legend.svg",
+    "jeu": "public/game/hud/isles/progress-legend.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "cf0f2f8e4f9f591705badb8fbd48edfc2d629887d67fb67a79fb58f6a474a0ae"
+  },
+  {
+    "id": "progress-recovered",
+    "fiche": "I-UI-12",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/progress-recovered.svg",
+    "jeu": "public/game/hud/isles/progress-recovered.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "c313848bd717cd77a9ea21e261a60a07a2d58d2bdb292815d25d29dd93f1beb5"
+  },
+  {
+    "id": "progress-reward",
+    "fiche": "I-UI-06",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/progress-reward.svg",
+    "jeu": "public/game/hud/isles/progress-reward.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "186271f1a0a88d1e4420595987a421ef7d8eb9354c42728b9fb5dbc2ee55aedd"
+  },
+  {
+    "id": "progress-standing",
+    "fiche": "I-UI-06",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/progress-standing.svg",
+    "jeu": "public/game/hud/isles/progress-standing.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "8cc8f33f2b5b71b6bee65029e254bbc31df87182a4b9e6dcd08d03228c870cf7"
+  },
+  {
+    "id": "progress-unread",
+    "fiche": "I-UI-12",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/progress-unread.svg",
+    "jeu": "public/game/hud/isles/progress-unread.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "f6dcf942744797fc87665bb8fe22e57b185e4dfd9610a8b02d6fe14ac7551e83"
+  },
+  {
+    "id": "role-demolition",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/role-demolition.svg",
+    "jeu": "public/game/hud/isles/role-demolition.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "fd998bdef5b01c59b4dbd37db804172c8a0ccc66a5f46bb4e86de25490ee5772"
+  },
+  {
+    "id": "role-marksman",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/role-marksman.svg",
+    "jeu": "public/game/hud/isles/role-marksman.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "a2ae822a52ac97873d412ebc41ff5be9f4ef49728ead6b1a56ba1f9a7a929763"
+  },
+  {
+    "id": "role-medic",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/role-medic.svg",
+    "jeu": "public/game/hud/isles/role-medic.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "6d4e102517295f0fd736b23d19c34e995cb7e88a1b79f750d5a8df0fc858c213"
+  },
+  {
+    "id": "role-radio",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/role-radio.svg",
+    "jeu": "public/game/hud/isles/role-radio.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "35b7539876c38112186f6d6d82686a622d33cbaaaa8885791f1b9d0a563b99d1"
+  },
+  {
+    "id": "role-tracker",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/role-tracker.svg",
+    "jeu": "public/game/hud/isles/role-tracker.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "95ba8d24ff17233d70ea48b1d21c52954ce06c46acea80a015f443f14ea79003"
+  },
+  {
+    "id": "role-warden",
+    "fiche": "I-UI-09 / I-INV-07",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/role-warden.svg",
+    "jeu": "public/game/hud/isles/role-warden.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "1c6e53e21a96f3c52261cf9aeeaf39736fc1713b024b257325e370bd30a228ca"
+  },
+  {
+    "id": "room-channel",
+    "fiche": "I-UI-07 / I-UI-08",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/room-channel.svg",
+    "jeu": "public/game/hud/isles/room-channel.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "9a45b11fc8be83bb4805103667dcfa9ba15ad24638142d6e9500a128c9371c2e"
+  },
+  {
+    "id": "room-create",
+    "fiche": "I-UI-07 / I-UI-08",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/room-create.svg",
+    "jeu": "public/game/hud/isles/room-create.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "acf3540a65623945d861a5ee724db03098905014a3a7249558aea6443e5ec2c3"
+  },
+  {
+    "id": "room-group",
+    "fiche": "I-UI-07 / I-UI-08",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/room-group.svg",
+    "jeu": "public/game/hud/isles/room-group.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "d79889dc8c65b60f26439f8d0d19989cc8e63c08f28715524ab0d573b5cb3f6a"
+  },
+  {
+    "id": "room-invite",
+    "fiche": "I-UI-07 / I-UI-08",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/room-invite.svg",
+    "jeu": "public/game/hud/isles/room-invite.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "302b1f1792663045d258eb3c77c6d5f147132ebed58ce0cb3a3f8528211f96d1"
+  },
+  {
+    "id": "room-join",
+    "fiche": "I-UI-07 / I-UI-08",
+    "etat": "raccordé",
+    "source": "art-source/isles-hud/room-join.svg",
+    "jeu": "public/game/hud/isles/room-join.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "1371ddcd4021a309ebe731077c8820a34d9bfd95c9bc46e9ce7d7385c8f12563"
+  },
+  {
+    "id": "season-calendar",
+    "fiche": "I-UI-10",
+    "etat": "production",
+    "source": "art-source/isles-hud/season-calendar.svg",
+    "jeu": "public/game/hud/isles/season-calendar.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "8d03e207384310b69c2b283f1055c7352c34511f42d930fe0abcade76d253188"
+  },
+  {
+    "id": "season-challenge",
+    "fiche": "I-UI-10",
+    "etat": "production",
+    "source": "art-source/isles-hud/season-challenge.svg",
+    "jeu": "public/game/hud/isles/season-challenge.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "3de2904e95adf2b01801c6897025163c0bed402ebaef4d8487230d9332eb2ea5"
+  },
+  {
+    "id": "season-standings",
+    "fiche": "I-UI-10",
+    "etat": "production",
+    "source": "art-source/isles-hud/season-standings.svg",
+    "jeu": "public/game/hud/isles/season-standings.png",
+    "largeur": 128,
+    "hauteur": 128,
+    "sha256": "6e69ba56966b367f71a46cf805999052b9c35f3bbcc454d04569474e5d307db7"
+  }
+]

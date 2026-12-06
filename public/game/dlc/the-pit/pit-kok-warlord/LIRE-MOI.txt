@@ -1,0 +1,20 @@
+Warlord — Les portes des captifs
+
+Installer ce dossier dans DLC/ThePIT/pit-kok-warlord/. Nécessite la mise à jour PIT DLC v1 du jeu.
+
+La porte s’ouvre sur les gradins. Au-delà des captifs, le Warlord attend que quelqu’un ose entrer dans son cercle.
+
+SCÈNES
+Vestibule des captifs — Complexe d’arène extraterrestre ; vestibule original d’après le film.
+Cercle du Warlord — Plateforme principale dans la même enceinte d’arène.
+
+DÉFIS
+Ouvrir le cercle : Remporter un match complet contre Warlord avec un combattant installé.
+Déplacer le colosse : Remporter le match complet contre Warlord après deux projections réussies.
+Le défi du cercle : Remporter le match entier en 110 secondes actives de simulation ou moins, toutes manches comprises.
+
+Warlord, boss de Killer of Killers identifié par le roster du projet. Le cercle et les captifs évoquent l’arène du film ; la fiche studio ne nomme pas sa planète et ne permet pas de déclarer ce personnage roi de tous les Yautja. Pack de boss : les défis se gagnent en l’affrontant, sans le rendre automatiquement sélectionnable.
+
+Les dessins et mouvements du combattant reprennent le lot V42 existant. Les états sans animation complète conservent sa pose de repli. Les scènes sont des adaptations originales pour le combat latéral, pas des relevés 1:1.
+
+Retirer le pack rend son contenu indisponible ; la progression sauvegardée reste conservée.

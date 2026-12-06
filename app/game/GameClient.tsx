@@ -1,4 +1,8 @@
 "use client";
+import { settlePitCareerWin } from "./systems/pitCampaignCareerSave";
+import { LastLooksContext } from "./LastLooksContext";
+import { advanceLook, type LookChange } from "./systems/lastLooks";
+import stationStyles from "./StationReadouts.module.css";
 import { applyResidenceActionV149, emptyResidenceV149, houseForBuildingV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149, type ResidenceActionV149 } from "./systems/residenceV149";
 import ResidencePanelV149 from "./ResidencePanelV149";
 import { residenceTrophiesR2M038 } from "./systems/trophyIntroductionR2M038";
@@ -34,6 +38,11 @@ import type { TwilightReturnRecordO6 } from "./systems/originTwilightReturnO6";
 import type { HorizonsRecordO6 } from "./systems/originHorizonsO6";
 import { applyPathMissionActionV158, applySceneActionWithStockV158, buyMaterialV158, emptyPathObjectsV158, heldPathOriginalIdsV158, isFuturePathObjectsV158, normalizePathObjectsV158, trophyChooseWithOriginalsV158, type PathMissionActionV158, type PathPlaceContextV158 } from "./systems/pathObjectsV158";
 import { houseTransitionChooseV151, houseTransitionStepV151, isFutureOriginV151, originOfSaveV151 } from "./systems/originsV151";
+import OriginCompanionsPanelO6M27, { type O6M27ActionV217 } from "./OriginCompanionsPanelO6M27";
+import { o6M27ChooseV217, o6M27StepV217 } from "./systems/originCompanionsO6M27";
+import { rankAtLeastV149 } from "./systems/residenceV149";
+import OriginProloguePanelV219 from "./OriginProloguePanelV219";
+import { recordPrologueV219, type PrologueRunV219 } from "./systems/originProloguesV219";
 import { emptyResidenceLifeV150, guestsInSceneV150, inspectThresholdMarkV150, inviteGuestV150, isFutureResidenceLifeV150, normalizeResidenceLifeV150, readReminderV150, settleResidenceLifeV150 } from "./systems/residenceLifeV150";
 import { actMobility, mobilityTrophyHallSlots, type MobilityCommand } from "./systems/mobility/ledger";
 import {
@@ -76,12 +85,16 @@ import { applyHunterOfficialAssemblyV183, officialAssemblyByIdV183 } from "./hun
 import { applyHunterOfficialVariantV181, officialMaterialAvailableV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
+import { progressFromSaveV196 } from "./hunterAssembliesV188";
 import { applyHunterLookChoice, type HunterLookField } from "./hunterLookAppearance";
 import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
   DREAD_TINT_OPTIONS, MASK_OPTIONS,
 } from "./hunterLookOptions";
-import { HOUND_KENNEL_LOCATION_V147 } from "./systems/huntingHoundsV147";
+import { HOUND_KENNEL_LOCATION_V147, activeHoundV147, houndAptitudeV147 } from "./systems/huntingHoundsV147";
+import { CLAN_SHIP_CREW_NAMES } from "./systems/clanShipCrewNames";
+import { prepareOpenTravelSettlementV229, type OpenTravelDepartureV229 } from "./systems/openTravelSettlementV229";
+import type { OpenTravelCommitResultV229, OpenWorldExitV225 } from "./HomeworldOpenWorldV225";
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
 import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
@@ -125,6 +138,9 @@ import { recordNpcMissionReportV66 } from "./systems/homeworldNpcMissionsV66";
 import { createGameReserveV66, createGameReserveV104, createGameReserveV107, createGameReserveV108, createGameReserveV109, canAdvanceGameReserveV66, type GameReserveV66State, type GameReserveChoiceV109 } from "./systems/gameReserveV66";
 import { mainMenuModeAccessV81, mainMenuBrowserShipContextV81 } from './systems/mainMenuModesV81';
 import { reserveSurveyAccess, runReserveSurvey, type ReserveSurveyCommand, type ReserveSurveyResponse } from "./systems/reserveSurvey";
+import { actClanLeaderV212, type ClanLeaderCommandV212 } from "./systems/clanLeaderV212";
+import { actEndgameV213, type EndgameCommandV213 } from "./systems/endgameV213";
+import { endgameContextFromSaveV213 as endgameContextV213 } from "./systems/endgameCampaignV213";
 import { abandonQueenHuntContractV163, emptyQueenHuntV163, evaluateQueenHuntAccessV163, normalizeQueenHuntV163,
   playQueenDescentV163, QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
 import type { QueenDescentAction } from './systems/queenDescent';
@@ -140,7 +156,11 @@ import { commitEarthOkavangoV171, earthOkavangoAccessV171, inspectEarthOkavangoV
 import { actShipAcquisitionV89, normalizeShipAcquisitionV89, shipAcquisitionEligibleV89, shipAcquisitionSceneFactsV89, type ShipAcquisitionContextV89, type ShipAcquisitionActionV89, type ShipAcquisitionResultV89 } from './systems/shipAcquisitionV89';
 import { withNurseryCheckpoint, withNurseryCompletion } from "./systems/nurseryCampaign";
 import type { NurseryState, NurseryCompletionReceipt } from "./systems/nurseryPrologue";
-import { getChronicleRank, CHRONICLE_RANK_LABELS, recordChronicleEvidence, CHRONICLE_EVIDENCE } from "./systems/clanChronicle";
+import { TrainingPortraitV214 } from "./TrainingBodyChoiceV214";
+import { usesHomeworldYouthAppearanceV69 } from "./systems/homeworldAccessV69";
+import { trainingCityAtlasV214 } from "./systems/trainingCityArtV214";
+import { trainingArchetypeV214, trainingSpritePathV214 } from "./trainingArchetypesV214";
+import { getChronicleRank, CHRONICLE_RANK_LABELS, recordChronicleEvidence, CHRONICLE_EVIDENCE, chronicleRankLabelV211 } from "./systems/clanChronicle";
 import campaignMenuStyles from "./CampaignMainMenu.module.css";
 import CampaignFrontEnd, { type CampaignSessionEntry } from "./CampaignFrontEnd";
 import { CampaignSavePanel } from "./CampaignMainMenu";
@@ -388,6 +408,8 @@ import { recordGlassDesertExpedition, type HomeworldProgress, type HomeworldServ
 import type { GlassDesertProof } from "./systems/glassDesert";
 
 import { tribunalAccessV147, tribunalBlocksChroniclePromotionV147, tribunalClanShipDepartureV147 } from "./systems/honorTribunalV147";
+import { bindTribunalReparationDepartureV147 } from "./systems/tribunalReparationSaveV147";
+import { settleTribunalReparationHuntV147 } from "./systems/tribunalReparationHuntV147";
 import { advanceJusticeTime, applyJusticeAction, getJusticeStatus, getJusticeRouteControl, type JusticeProgress, type JusticeJurisdictionId } from "./systems/justice";
 
 import { normalizeHomeworldExpeditionProof, type HomeworldExpeditionProof } from "./systems/homeworldExpedition";
@@ -401,6 +423,7 @@ const GlassDesertExpedition = React.lazy(() => import("./GlassDesertExpedition")
 const MobilityGarage = React.lazy(() => import("./MobilityGarage"));
 const JusticePanel = React.lazy(() => import("./JusticePanel"));
 const HonorTribunalPanelV147 = React.lazy(() => import("./HonorTribunalPanelV147"));
+const LastLooksArchive = React.lazy(() => import("./LastLooksPanel").then(m => ({ default: m.LastLooksArchive })));
 const ClanChroniclePanel = React.lazy(() => import("./ClanChroniclePanel"));
 const ClanWarPanelV85 = React.lazy(() => import("./ClanWarPanelV85"));
 const WarpEpochsPanelV165 = React.lazy(() => import("./WarpEpochsPanelV165"));
@@ -426,6 +449,8 @@ const HomeworldRegionalLoopM014 = React.lazy(() => import("./HomeworldRegionalLo
 const HomeworldPassageV67 = React.lazy(() => import("./HomeworldPassageV67"));
 const GameReserveV66 = React.lazy(() => import("./GameReserveV66"));
 const ReserveSurveyPanel = React.lazy(() => import("./ReserveSurveyPanel"));
+const ClanLeaderPanelV212 = React.lazy(() => import("./ClanLeaderPanelV212"));
+const EndgamePanelV213 = React.lazy(() => import("./EndgamePanelV213"));
 const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
 const PitCanvas = React.lazy(() => import("./PitExperienceV79"));
 const PitNarrativeTrials = React.lazy(() => import("./PitNarrativeTrials"));
@@ -1079,6 +1104,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   );
   // Runtime discoveries and terminal callbacks may occur before React commits.
   // Update this ref alongside every local save so their unions never use stale state.
+  const trainingKey = trainingArchetypeV214(save.appearance).key;
   const saveRef = useRef(save);
   const hunterGauntlet = useHunterGauntletV133(save.createdAt,save.profile.rankId,save.gauntletV134);
   const expeditionOwnerRef = useRef<string | null>(null);
@@ -1362,7 +1388,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     void Promise.all([import("./HomeworldHub"), import("./systems/homeworld")]).then(async ([, world]) => {
       if (cancelled || settled) return;
       const sources = [...new Set([
-        "/game/prologue/v47/unblooded-player.png",
+        trainingSpritePathV214(trainingKey, "youth", "right"),
+        ...(trainingCityAtlasV214(trainingKey) ? [trainingCityAtlasV214(trainingKey)!.src] : []),
         ...world.HOMEWORLD_PROPS.map(prop => prop.asset),
         ...world.HOMEWORLD_NPCS.flatMap(npc => {
           const body = world.homeworldNpcPlate(npc.id);
@@ -1399,7 +1426,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       cancelled = true; settled = true; window.clearTimeout(deadline);
       for (const cancel of cancelLoads) cancel();
     };
-  }, [hydrated, nurseryChapterLoadAttempt, screen]);
+  }, [hydrated, nurseryChapterLoadAttempt, screen, trainingKey]);
 
   useEffect(() => {
     const archiveChanged = (event: StorageEvent) => {
@@ -1593,7 +1620,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         if (trophyTutorialOpen) closeTrophyTutorial();
         else if (newGamePhase === "identity") setSettingsOpen(true);
         else if (newGamePhase === "briefing") { setNewGamePhase("identity"); setScreen("customization"); }
-        else if (screen === "mobility" && saveRef.current.mobilityV1?.active) setToast("Mets la conduite en pause puis remise au garage ou retour de sécurité.");
+        else if (screen === "mobility" && saveRef.current.mobilityV1?.active) setToast("Mets la conduite en pause puis remise au hangar ou retour de sécurité.");
         else setScreen(hubLocation);
       } else if (event.key === "Tab") {
         const controls = Array.from(dialog.querySelectorAll<HTMLElement>(
@@ -2244,7 +2271,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "lastLooks" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "clanLeaderV212" | "endgameV213" | "homeworldWildsV229" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (pendingTrophyCommitRef.current) {
@@ -2254,7 +2281,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, lastLooks: update.lastLooks, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, clanLeaderV212: update.clanLeaderV212, endgameV213: update.endgameV213, homeworldWildsV229: update.homeworldWildsV229, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (pending) {
       const recovered = reconcileSaveWrite(pending.attempt, current.createdAt);
@@ -2297,6 +2324,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return true;
   }, [reconcileHuntWrite]);
 
+  const commitLastLook = useCallback((change: LookChange) => {
+    if (!sessionAliveRef.current || !gameFocusedV89 || settingsOpen || campaignSaveBusy || archiveTransferBusy ||
+        archiveRecoveryIssue || saveRef.current.createdAt !== entry.ownerCreatedAt) return false;
+    const lastLooks = advanceLook(saveRef.current.lastLooks, change);
+    return lastLooks !== null && persistSocialProgress({ lastLooks });
+  }, [gameFocusedV89, settingsOpen, campaignSaveBusy, archiveTransferBusy, archiveRecoveryIssue,
+    entry.ownerCreatedAt, persistSocialProgress]);
+
   const elderRiteAvailable = useCallback(() => sessionAliveRef.current &&
     saveRef.current.createdAt === entry.ownerCreatedAt && screen === "clan-chronicle" &&
     gameFocusedV89 && !settingsOpen && !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy &&
@@ -2311,6 +2346,27 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return persistSocialProgress({ eliteRecognitionV174: outcome.state, ...(outcome.prologue ? { prologue: outcome.prologue } : {}) })
       ? { ok: true, message: outcome.message }
       : { ok: false, retryable: true, message: "Le résultat attend la confirmation de sauvegarde." };
+  }, [elderRiteAvailable, persistSocialProgress]);
+
+  const clanLeaderContextV212 = (current: SaveGame) => ({ owner: current.createdAt, honor: current.profile.honor,
+    rank: current.prologue ? getChronicleRank(current.prologue.chronicle) : current.profile.rankId,
+    reserveSurveyArchived: current.reserveSurvey?.phase === "archived" });
+  const onClanLeaderCommandV212 = useCallback((command: ClanLeaderCommandV212) => {
+    if (!elderRiteAvailable()) return { ok: false, message: "Rouvre le dossier depuis la campagne active." };
+    const current = saveRef.current;
+    const outcome = actClanLeaderV212(current.clanLeaderV212, command, clanLeaderContextV212(current));
+    if (!outcome.ok) return outcome;
+    return persistSocialProgress({ clanLeaderV212: outcome.state })
+      ? { ok: true, message: outcome.message } : { ok: false, message: "Le geste attend la confirmation de sauvegarde." };
+  }, [elderRiteAvailable, persistSocialProgress]);
+
+  const onEndgameCommandV213 = useCallback((command: EndgameCommandV213) => {
+    if (!elderRiteAvailable()) return { ok: false, message: "Rouvre le dossier depuis la campagne active." };
+    const current = saveRef.current;
+    const outcome = actEndgameV213(current.endgameV213, command, endgameContextV213(current));
+    if (!outcome.ok) return outcome;
+    return persistSocialProgress({ endgameV213: outcome.state })
+      ? { ok: true, message: outcome.message } : { ok: false, message: "Le geste attend la confirmation de sauvegarde." };
   }, [elderRiteAvailable, persistSocialProgress]);
 
   const onBloodedTempleCommandV174 = useCallback((command: TempleCommandV174) => {
@@ -2447,7 +2503,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt) return { ok: false, message: "Session expirée." };
     const change = recordBlackGodTrialV162(current, run, new Date().toISOString());
     if (!change.ok) return { ok: false, message: change.reason };
-    return persistSocialProgress({ blackGodV162: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a été inscrit." };
+    return persistSocialProgress(change.hardcore ? { blackGodV162: change.state, hardcoreV155: change.hardcore } : { blackGodV162: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a été inscrit." };
   }, [entry.ownerCreatedAt, persistSocialProgress]);
   const sacrificeBlackGodSession = useCallback((choice: BlackGodSacrificeChoiceV162): { ok: boolean; message: string } => {
     const current = saveRef.current;
@@ -3017,7 +3073,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen) => {
-      if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au garage ou retour de sécurité requis avant de quitter l’aire."); return; }
+      if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au hangar ou retour de sécurité requis avant de quitter l’aire."); return; }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez la sauvegarde du rite ou exportez son résultat avant de changer de lieu."); return; }
       const currentFirstTrip = saveRef.current;
       if (["homeworld", "map", "mission", "briefing", "game-reserve", "clan-ship", "wolf-castle"].includes(next) &&
@@ -3357,30 +3413,88 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setScreen("homeworld");
   }, [entry.ownerCreatedAt, regionalLoopSuspendedM014, screen]);
 
-  const openHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09): boolean => {
+  const canCommitOpenTravelV229 = useCallback((owner: string): boolean => {
     const current = saveRef.current;
-    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || current.homeworldPassageV67) return false;
-    if (!tribunalAccessV147(current.tribunalV147).city) { setToast("La cité est fermée pendant l’exil."); return false; }
+    return sessionAliveRef.current && current.createdAt === entry.ownerCreatedAt && owner === current.createdAt &&
+      screen === "mobility" && stationReturnScreen === "homeworld" && atMobilityForge(current) &&
+      !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy && !resumableHunt &&
+      !activeHuntSessionRef.current && gameFocusedV89 && !settingsOpen;
+  }, [entry.ownerCreatedAt, screen, stationReturnScreen, archiveTransferBusy, archiveRecoveryIssue,
+    campaignSaveBusy, resumableHunt, gameFocusedV89, settingsOpen]);
+
+  const commitHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09,
+    terminal?: { exit: OpenWorldExitV225; travel: OpenTravelDepartureV229 }): OpenTravelCommitResultV229 => {
+    const current = saveRef.current;
+    const refused = (message: string): OpenTravelCommitResultV229 => ({ status: "gate-refused", message });
+    if (terminal && !canCommitOpenTravelV229(terminal.travel.ownerCreatedAt))
+      return { status: "write-refused", message: "Service suspendu ou départ de traversée non confirmé." };
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || current.homeworldPassageV67)
+      return refused("Reviens au terme du passage en cours avant de rejoindre cette région.");
+    if (!tribunalAccessV147(current.tribunalV147).city) return refused("La cité est fermée pendant l’exil.");
     const access = canEnterHomeworldRegionV68(current, regionId);
-    if (!access.allowed) { setToast(access.reason); return false; }
+    if (!access.allowed) return refused(access.reason);
     const previous = current.homeworldRegionV68;
-    if (previous && previous.status !== "at-city" && previous.regionId !== regionId) { setToast("Reviens au seuil de la cité avant de changer de région."); return false; }
+    if (previous && previous.status !== "at-city" && previous.regionId !== regionId)
+      return refused("Reviens au seuil de la cité avant de changer de région.");
     const resumed = previous && previous.status !== "at-city" ? previous : null;
-    const runId = resumed?.runId ?? globalThis.crypto.randomUUID();
+    // A terminal retry keeps both the travel receipt and its destination stable.
+    const runId = resumed?.runId ?? terminal?.travel.runId ?? globalThis.crypto.randomUUID();
     const skiffReceipt = regionId === "thermal-caves" && !resumed ? skiffArrivalReceiptW3S09(arrival, runId) : null;
-    if (regionId === "thermal-caves" && !resumed && !skiffReceipt) {
-      setToast("Termine la traversée avec le passeur pour ouvrir cette rive.");
-      return false;
-    }
+    if (regionId === "thermal-caves" && !resumed && !skiffReceipt)
+      return refused("Termine la traversée avec le passeur pour ouvrir cette rive.");
     const state = resumed ?? createHomeworldRegionV68(regionId, runId, false, skiffReceipt ?? undefined);
     const binding = bindContractsVillageRunV68(current.homeworld.contractsV68, regionId, state.runId);
     // V160 : la même sortie est liée aux épreuves de mini-arc suivies, dans la même écriture.
     const arcsBinding = bindMinorArcsRunV160(current.minorArcsV160, current.createdAt, regionId, state.runId);
-    if (!binding.ok || !arcsBinding.ok || !persistSocialProgress({ homeworldRegionV68: state, homeworld: { ...current.homeworld, contractsV68: binding.state },
-      ...(arcsBinding.changed && arcsBinding.state ? { minorArcsV160: arcsBinding.state } : {}) })) return false;
+    if (!binding.ok || !arcsBinding.ok) return refused("Le registre régional ne permet pas ce départ.");
+    // Admission comes first: a refused gate never consumes the continuing journey.
+    const settled = terminal ? prepareOpenTravelSettlementV229(current, terminal.exit, terminal.travel) : null;
+    if (settled?.status === "refused") return { status: "write-refused", message: settled.message };
+    if (settled?.status === "already-settled") {
+      if (resumed) { setHubLocation("homeworld"); setScreen("homeworld-region-v68"); }
+      return { status: "already-settled" };
+    }
+    if (!persistSocialProgress({ ...(settled?.status === "ready" ? settled.update : {}),
+      homeworldRegionV68: state, homeworld: { ...current.homeworld, contractsV68: binding.state },
+      ...(arcsBinding.changed && arcsBinding.state ? { minorArcsV160: arcsBinding.state } : {}) }))
+      return { status: "write-refused", message: "Entrée et traversée non confirmées. Réessaie leur sauvegarde." };
+    if (settled?.status === "ready" && settled.lines.length) setToast(settled.lines.join(" "));
     if (arrival) acknowledgeSkiffReceiptW3S09(arrival);
-    setHubLocation("homeworld"); setScreen("homeworld-region-v68"); return true;
-  }, [entry.ownerCreatedAt, persistSocialProgress]);
+    setHubLocation("homeworld"); setScreen("homeworld-region-v68"); return { status: "accepted" };
+  }, [entry.ownerCreatedAt, persistSocialProgress, canCommitOpenTravelV229]);
+  const openHomeworldRegionV68 = useCallback((regionId: HomeworldRegionIdV68, arrival?: HomeworldSkiffArrivalW3S09): boolean => {
+    const result = commitHomeworldRegionV68(regionId, arrival);
+    if (result.status === "gate-refused" || result.status === "write-refused") { setToast(result.message); return false; }
+    return true;
+  }, [commitHomeworldRegionV68]);
+  // The same durable receipt covers rewards, companion changes and transport wear.
+  const onWildsReportV229 = useCallback((exit: OpenWorldExitV225, travel: OpenTravelDepartureV229): OpenTravelCommitResultV229 => {
+    if (!canCommitOpenTravelV229(travel.ownerCreatedAt))
+      return { status: "write-refused", message: "Service suspendu ou départ de traversée non confirmé." };
+    const current = saveRef.current;
+    const settled = prepareOpenTravelSettlementV229(current, exit, travel);
+    if (settled.status === "already-settled") return { status: "already-settled" };
+    if (settled.status === "refused") return { status: "write-refused", message: settled.message };
+    if (Object.keys(settled.update).length && !persistSocialProgress(settled.update))
+      return { status: "write-refused", message: "Traversée non confirmée. Réessaie la sauvegarde du relevé." };
+    if (settled.lines.length) setToast(settled.lines.join(" "));
+    return { status: "accepted" };
+  }, [canCommitOpenTravelV229, persistSocialProgress]);
+  // V225 : traversée du monde natal depuis les Forges ; les portes ouvrent la vraie région.
+  const activeHoundForTravel = activeHoundV147(save.houndsV147);
+  const mobilityOpenWorldV225 = useMemo(() => ({
+    companions: [
+      ...(activeHoundForTravel ? [{ kind: "hound" as const, id: activeHoundForTravel.id, name: activeHoundForTravel.name, bond: activeHoundForTravel.bond,
+        aptitude: houndAptitudeV147(activeHoundForTravel.catalogueId) }] : []),
+      ...(save.clanShipOperations?.recruitedNpcIds ?? []).slice(0, 2).map(id => ({ kind: "recruit" as const, id, name: CLAN_SHIP_CREW_NAMES[id], bond: 100 })),
+    ],
+    expeditions: save.homeworld.expeditions as Readonly<Record<string, unknown>>,
+    onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225, travel: OpenTravelDepartureV229) =>
+      commitHomeworldRegionV68(regionId, undefined, { exit, travel }),
+    onWildsReport: onWildsReportV229,
+    net: save.inventory.unlockedGearIds.includes("netgun" as never),
+    wilds: save.homeworldWildsV229,
+  }), [activeHoundForTravel, save.clanShipOperations?.recruitedNpcIds, save.homeworld.expeditions, commitHomeworldRegionV68, onWildsReportV229, save.inventory.unlockedGearIds, save.homeworldWildsV229]);
   /** V150: guests set out / go home and absence is counted with each region checkpoint (same write). */
   const settleResidenceLifeForRegionV150 = useCallback((current: SaveGame, state: HomeworldRegionStateV68): { residenceLifeV150?: SaveGame["residenceLifeV150"] } => {
     if (isFutureResidenceLifeV150(current.residenceLifeV150) || isFutureResidenceV149(current.residenceV149)) return {};
@@ -3502,6 +3616,26 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const update = change.objects === objects ? { residenceScenesV154: change.scenes } : { residenceScenesV154: change.scenes, pathObjectsV158: change.objects };
     return persistSocialProgress(update) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a changé." };
   }, [entry.ownerCreatedAt, persistSocialProgress]);
+  // V219 : prologue de voie O1–O5 ; l'issue est rejouée depuis le départ avant d'être écrite.
+  const originPrologueRecordV219 = useCallback((run: PrologueRunV219, giveUp: boolean): { ok: boolean; message: string } => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt) return { ok: false, message: "Session expirée." };
+    if (isFutureOriginV151(current.originV151)) return { ok: false, message: "Registre d’une version plus récente : rien n’est modifié." };
+    const change = recordPrologueV219(originOfSaveV151(current.originV151), run, current.prologue?.status === "completed", giveUp);
+    if (!change.ok) return { ok: false, message: change.reason };
+    return persistSocialProgress({ originV151: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a changé." };
+  }, [entry.ownerCreatedAt, persistSocialProgress]);
+  // V217 : O6-M27, gestes et choix écrits une fois dans originV151.consumed.
+  const originCompanionsActionV217 = useCallback((action: O6M27ActionV217): { ok: boolean; message: string } => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt) return { ok: false, message: "Session expirée." };
+    if (isFutureOriginV151(current.originV151)) return { ok: false, message: "Registre d’une version plus récente : rien n’est modifié." };
+    const origin = originOfSaveV151(current.originV151);
+    const elite = rankAtLeastV149(current.profile.rankId, "elite");
+    const change = action.kind === "step" ? o6M27StepV217(origin, action.step, elite) : o6M27ChooseV217(origin, action.choice, elite);
+    if (!change.ok) return { ok: false, message: change.reason };
+    return persistSocialProgress({ originV151: change.state }) ? { ok: true, message: change.message } : { ok: false, message: "Sauvegarde refusée ; rien n’a changé." };
+  }, [entry.ownerCreatedAt, persistSocialProgress]);
   const originActionV151 = useCallback((action: { kind: "step"; index: number } | { kind: "choose"; choice: 0 | 1 }): { ok: boolean; message: string } => {
     const current = saveRef.current;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt) return { ok: false, message: "Session expirée." };
@@ -3595,7 +3729,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       host:state.regionId===b.regionId&&state.zone==='village'?{id:b.npcId,present:true,alive:true,conscious:true}:null,
       table:state.regionId===b.regionId&&state.zone==='village'?{id:b.tableId,...b.table}:null});
     try{
-      if(!validRegion())return fail('Le trajet ou le propriétaire a changé ; aucun reçu remplacé.');
+      if(!validRegion())return fail('Le trajet ou le propriétaire a changé ; aucune preuve remplacée.');
       return createBibleSceneTransactionV86(()=>saveRef.current.homeworld.bibleScenesV86,context,next=>{
         if(!validRegion())return false;
         return persistSocialProgress({homeworldRegionV68:state,homeworld:{...saveRef.current.homeworld,bibleScenesV86:next}});
@@ -4076,7 +4210,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const launchMission = useCallback(() => {
     if (blackGodStatusV162(saveRef.current) === "sacrificed") return;
-    if(saveRef.current.mobilityV1?.active){setToast("Remise au garage requise avant une chasse : reprends la sortie depuis le comptoir des Forges.");return;}
+    if(saveRef.current.mobilityV1?.active){setToast("Remise au hangar requise avant une chasse : reprends la sortie depuis le comptoir des Forges.");return;}
     if (pendingTrophyCommitRef.current) { setToast("Confirmez le rite en attente avant de lancer une chasse."); return; }
     if (!sessionAliveRef.current) return;
     if (resumableHunt || activeHuntSessionRef.current) {
@@ -4163,10 +4297,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       encounterRun: runtimeSave.missionProgress[selectedMission.id].attempts, shipId: personalShipId, insertion: chosenInsertion,
     });
     if (!companions.accepted) { setToast(companions.message); return; }
+    const tribunal = bindTribunalReparationDepartureV147(runtimeSave, arrival, run);
     if (!persistSocialProgress({ planetArrival: arrival, planetArrivalRun: run,
       ...(cloakDebit ? { shipInsertionEnergy: cloakDebit.state } : {}),
       ...(binding?.changed ? { clanShipOperations: binding.state } : {}),
       ...(companions.changed ? { companionResidence: companions.state } : {}),
+      ...(tribunal !== runtimeSave.tribunalV147 ? { tribunalV147: tribunal } : {}),
     })) {
       setToast('Le départ n’a pas été confirmé dans la campagne. Réessaie depuis le briefing.'); return;
     }
@@ -4423,7 +4559,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Le résultat ne correspond pas à la tentative active. La chasse et ses archives sont conservées.");
         return;
       }
-      let next = { ...settled, planetArrival: null, planetArrivalRun: null };
+      let next: SaveGame = { ...settled, planetArrival: null, planetArrivalRun: null };
       const runInsertion = normalizePlanetInsertionPlan(session?.configuration.insertion);
       if (runInsertion?.team === 'triad' && session) {
         const shipId = session.configuration.insertionShipId;
@@ -4467,6 +4603,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         if (queen.changed) next = { ...next, queenHuntV163: queen.state };
         if (queen.changed || !queen.accepted) queenHuntMessage = queen.message;
       }
+      // The tribunal accepts only this bound departure's actual, settled return.
+      if (session) next = settleTribunalReparationHuntV147(current, next, result, session);
       setPendingHuntResult(null);
       missionSettlementRef.current = true;
       const written = writeSaveWithStatus(next);
@@ -4586,11 +4724,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         ? "Cet outil de terrain est déjà acquis."
         : result.quote.failure === "insufficient-clan-marks"
           ? `Cet outil requiert ${result.quote.cost ?? 0} marques du clan.`
-          : "Achat indisponible : vérifie l’outil et le solde du clan.");
+          : "Échange indisponible : vérifie l’outil et le solde du clan.");
       return;
     }
     if (!persistSocialProgress({profile: result.save.profile, inventory: result.save.inventory})) {
-      setToast("Achat non confirmé : aucun outil accordé. Réessaie son enregistrement avant de poursuivre.");
+      setToast("Échange non confirmé : aucun outil accordé. Réessaie son enregistrement avant de poursuivre.");
       return;
     }
     setToast(`Outil de dépeçage acquis pour ${result.spentClanMarks} marques du clan.`);
@@ -4626,7 +4764,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       const displayedQuote = quoteUpgrade(save, request);
       const result = purchaseUpgrade(current, request);
       if (result.quote.nextLevel !== displayedQuote.nextLevel || result.quote.cost !== displayedQuote.cost) {
-        setToast("Le devis de forge a changé. Vérifie le niveau et le prix avant de confirmer.");
+        setToast("L’estimation du forgeron a changé. Vérifie le niveau et le coût avant de confirmer.");
         return;
       }
       if (!result.ok || result.newLevel === null) {
@@ -4640,7 +4778,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
 
       if (!persistSocialProgress({ profile: result.save.profile, inventory: result.save.inventory })) {
-        setToast("Amélioration non confirmée. Vérifie la sauvegarde et réessaie le même achat.");
+        setToast("Amélioration non confirmée. Vérifie la sauvegarde et réessaie le même échange.");
         return;
       }
       setToast(
@@ -4843,7 +4981,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return;
     }
     if (!persistSocialProgress({ mobilityV1: result.state, profile: { ...current.profile, clanMarks: result.clanMarks } })) {
-      setToast("Écriture non confirmée. Vérifie le devis et reprends la confirmation.");
+      setToast("Écriture non confirmée. Vérifie l’estimation et reprends la confirmation.");
       return;
     }
     setToast(result.message);
@@ -5398,6 +5536,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   );
 
   return (
+    <LastLooksContext.Provider value={{ ledger: save.lastLooks, commit: commitLastLook, playSound: playGameplaySound,
+      effectsLevel: save.settings.masterVolume * save.settings.effectsVolume }}>
     <main
       ref={gameShellRef}
       className="game-shell"
@@ -5442,7 +5582,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v90" && hydrated && save.soloV90 && <section inert={settingsOpen} data-solo-v90-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV90 key={save.createdAt} checkpoint={save.soloV90.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV90 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV90.checkpoint} bindings={save.settings.controlBindings}
             reducedMotion={reducedMotionV90}
             templeBeforeCombat={save.prologue?.templeTriadFirstM017 === true && save.soloV70?.status !== "completed"}
             onEnterTemple={enterSoloV70}
@@ -5456,7 +5596,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v70" && hydrated && save.soloV70 && <section inert={settingsOpen} data-solo-v70-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV70 key={save.createdAt} checkpoint={save.soloV70.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV70 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV70.checkpoint} bindings={save.settings.controlBindings}
             reducedMotion={reducedMotionV90}
             continueTriad={save.prologue?.templeTriadFirstM017 === true && soloV90NeedsScene(save.soloV90)}
             soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
@@ -5469,7 +5609,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v69" && hydrated && save.soloV69 && <section inert={settingsOpen} data-solo-v69-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV69 key={save.createdAt} checkpoint={save.soloV69.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV69 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV69.checkpoint} bindings={save.settings.controlBindings}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} persistenceError={nurseryPersistenceError}
             onOpenSettings={() => setSettingsOpen(true)} onCheckpoint={checkpointSoloV69} onProgress={progressSoloV69}
             onExit={returnToMainMenu} onReturnToCity={returnFromSoloV69} />
@@ -5478,7 +5618,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v68" && hydrated && save.soloV68 && <section inert={settingsOpen} data-solo-v68-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV68 key={save.createdAt} checkpoint={save.soloV68.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV68 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV68.checkpoint} bindings={save.settings.controlBindings}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} persistenceError={nurseryPersistenceError}
             onOpenSettings={() => setSettingsOpen(true)} onCheckpoint={checkpointSoloV68} onProgress={progressSoloV68}
             onExit={returnToMainMenu} onReturnToCity={returnFromSoloV68} onRecognitionAudio={setRecognitionAudio} />
@@ -5487,7 +5627,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v67" && hydrated && save.soloV67 && <section inert={settingsOpen} data-solo-v67-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstHuntSoloV67 key={save.createdAt} checkpoint={save.soloV67.checkpoint} bindings={save.settings.controlBindings}
+          <FirstHuntSoloV67 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV67.checkpoint} bindings={save.settings.controlBindings}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} persistenceError={nurseryPersistenceError}
             onOpenSettings={() => setSettingsOpen(true)} onCheckpoint={checkpointSoloV67} onProgress={progressSoloV67}
             onExit={returnToMainMenu} onReturnToCity={returnFromSoloV67} />
@@ -5496,7 +5636,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "solo-v66" && hydrated && save.soloV66 && <section inert={settingsOpen} data-solo-v66-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
-          <FirstTracksSoloV66 key={save.createdAt} checkpoint={save.soloV66.checkpoint} bindings={save.settings.controlBindings}
+          <FirstTracksSoloV66 key={save.createdAt} trainingKey={trainingKey} checkpoint={save.soloV66.checkpoint} bindings={save.settings.controlBindings}
             externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} persistenceError={nurseryPersistenceError}
             onOpenSettings={() => setSettingsOpen(true)} onCheckpoint={checkpointSoloV66} onProgress={progressSoloV66}
             onExit={returnToMainMenu} onReturnToCity={returnFromSoloV66} />
@@ -5505,7 +5645,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "youth-training" && hydrated && save.youthTraining && <section inert={settingsOpen} data-youth-campaign>
           <Suspense fallback={<DeferredGameScreen />}>
-            <YouthTrainingScreen key={save.createdAt} checkpoint={save.youthTraining.checkpoint}
+            <YouthTrainingScreen key={save.createdAt} trainingKey={trainingKey} checkpoint={save.youthTraining.checkpoint}
               bindings={save.settings.controlBindings} externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
               persistenceError={nurseryPersistenceError} soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
               masterVolume={save.settings.masterVolume} effectsVolume={save.settings.effectsVolume}
@@ -5518,7 +5658,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <div className="physical-deck-toolbar"><button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button></div>
           {nurseryChapterError && <div role="status" className="save-transfer"><p>{nurseryChapterError}</p><button type="button" onClick={() => { setNurseryChapterError(null); setNurseryChapterLoadAttempt(value => value + 1); }}>Réessayer le chargement de la cité</button></div>}
           <Suspense fallback={<DeferredGameScreen />}>
-            <NurseryPrologueScreen key={save.createdAt} hunterName={save.profile.hunterName} checkpoint={save.prologue.checkpoint}
+            <NurseryPrologueScreen key={save.createdAt} trainingKey={trainingKey} hunterName={save.profile.hunterName} checkpoint={save.prologue.checkpoint}
               bindings={save.settings.controlBindings} nextChapterReady={nurseryNextChapterReady}
               externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
               persistenceError={nurseryPersistenceError} soundEnabled={save.settings.masterVolume > 0 && save.settings.effectsVolume > 0}
@@ -5628,10 +5768,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <section className="screen panel-screen" inert={settingsOpen}>
           <div className="screen-safe">
             <Suspense fallback={<DeferredGameScreen />}>
+              <LastLooksArchive />
               <ClanChroniclePanel save={save} onGameReserveV66={openGameReserveV66} onClose={() => go(chronicleReturnScreen)}
                 reserveSurveyPanel={<ReserveSurveyPanel save={save} onOrder={orderReserveSurvey}
                   blocked={reserveSurveyAccess(save, mainMenuBrowserShipContextV81(save))}
                   disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt} />}
+                clanLeaderPanel={<ClanLeaderPanelV212 state={save.clanLeaderV212} ctx={clanLeaderContextV212(save)} onCommand={onClanLeaderCommandV212}
+                  disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt} />}
+                endgamePanel={<EndgamePanelV213 state={save.endgameV213} ctx={endgameContextV213(save)} onCommand={onEndgameCommandV213}
+                  disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt} />}
                 onQuatzaCommand={onQuatzaCommand} onBloodedTempleCommand={onBloodedTempleCommandV174} onEliteRecognitionCommand={onEliteRecognitionCommandV174}
                 quatzaSuspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || !gameFocusedV89}
                 onPassageCommand={onElderPassageCommand} onMentoringCommand={onElderMentoringCommand} onAssemblyCommand={onElderAssemblyCommand} onMasteryCommand={onEliteMasteryCommand}
@@ -5676,7 +5821,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <div className="screen-safe">
           <div className="physical-deck-toolbar"><button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button><button type="button" className="ghost-button" onClick={() => void returnToMainMenu()}>Menu principal</button></div>
           <Suspense fallback={<DeferredGameScreen />}>
-            <OriginFirstShockO6 key={save.createdAt} record={firstShock} checkpoint={save.prologue.checkpoint}
+            <OriginFirstShockO6 key={save.createdAt} trainingKey={trainingKey} record={firstShock} checkpoint={save.prologue.checkpoint}
               bindings={save.settings.controlBindings} paused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
               persistenceError={nurseryPersistenceError} onOrder={advanceFirstShock} />
           </Suspense>
@@ -5687,7 +5832,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <div className="screen-safe">
           <div className="physical-deck-toolbar"><button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button><button type="button" className="ghost-button" onClick={() => void returnToMainMenu()}>Menu principal</button></div>
           <Suspense fallback={<DeferredGameScreen />}>
-            <OriginCohortRaceO6 key={save.createdAt} record={cohortRace} checkpoint={save.prologue.checkpoint}
+            <OriginCohortRaceO6 key={save.createdAt} trainingKey={trainingKey} record={cohortRace} checkpoint={save.prologue.checkpoint}
               bindings={save.settings.controlBindings} paused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy}
               persistenceError={nurseryPersistenceError} onOrder={advanceCohortRace} />
           </Suspense>
@@ -5701,7 +5846,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             <button type="button" className="ghost-button" onClick={() => void returnToMainMenu()}>Menu principal</button>
           </div>
           <Suspense fallback={<DeferredGameScreen />}>
-            <OriginRivalRaceO6 key={save.createdAt} record={rivalRace} bindings={save.settings.controlBindings}
+            <OriginRivalRaceO6 key={save.createdAt} trainingKey={trainingKey} record={rivalRace} bindings={save.settings.controlBindings}
               paused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} onOrder={advanceRivalRace} />
           </Suspense>
         </div>
@@ -5714,7 +5859,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             <button type="button" className="ghost-button" onClick={() => void returnToMainMenu()}>Menu principal</button>
           </div>
           <Suspense fallback={<DeferredGameScreen />}>
-            <OriginLittleTrailO6 key={save.createdAt} record={littleTrail} bindings={save.settings.controlBindings}
+            <OriginLittleTrailO6 key={save.createdAt} trainingKey={trainingKey} record={littleTrail} bindings={save.settings.controlBindings}
               paused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy} onOrder={advanceLittleTrail} onCue={playLittleTrailCue} />
           </Suspense>
         </div>
@@ -5746,6 +5891,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <button type="button" className="ghost-button" onClick={() => { setArchiveReturnV85("homeworld"); setScreen("sprite-library"); }}>Archives visuelles</button>
                 </>}
                 welcome={save.prologue?.status === "completed" && <section className="save-transfer" aria-label="Accueil Unblooded" data-unblooded-welcome>
+                  {usesHomeworldYouthAppearanceV69(save) && <TrainingPortraitV214 appearance={save.appearance} />}
                 <h2>{campaignWelcomeV69(save).title}</h2>
                 <p>{save.profile.hunterName}, {campaignWelcomeV69(save).intro}</p>
                 <p>{campaignWelcomeV69(save).next}</p>
@@ -5785,6 +5931,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "earth-okavango-v171" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
           <EarthOkavangoV171 key={save.createdAt} view={earthViewV171} appearance={save.appearance} loadout={save.loadout}
+            voiceVolume={save.settings.masterVolume * save.settings.effectsVolume}
             fieldAdmission={earthAccessV171.allowed ? earthAccessV171.fieldAdmission : undefined}
             blocked={settingsOpen || !earthAccessV171.allowed || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
             notice={earthNoticeV171} onOrder={commandEarthV171}
@@ -5805,7 +5952,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <Suspense fallback={<DeferredGameScreen />}>
             <PlayerAnchorage key={save.createdAt} state={save.playerAnchorage} appearance={save.appearance} loadout={save.loadout}
               suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
-              onAction={commandPlayerAnchorage} onBack={() => go("deck")} />
+              onAction={commandPlayerAnchorage} onBack={() => go("deck")}
+              onService={service => service === "forge" ? openStationScreen("armory", "deck") : service === "gallery" ? openStationScreen("trophies", "deck") : go("clan-ship")} />
           </Suspense>
         </div>
       </section>}
@@ -5820,7 +5968,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "homeworld-regional-loop-m014" && hydrated && save.homeworld.regionalLoopM014 && (
         <section className="screen panel-screen" inert={settingsOpen}>
           <Suspense fallback={<DeferredGameScreen />}>
-            <HomeworldRegionalLoopM014 loop={save.homeworld.regionalLoopM014} suspended={regionalLoopSuspendedM014}
+            <HomeworldRegionalLoopM014 trainingKey={trainingKey} loop={save.homeworld.regionalLoopM014} suspended={regionalLoopSuspendedM014}
               notice={regionalLoopNoticeM014} onCommand={commandRegionalLoopM014} onCity={reachCityRegionalLoopM014}
               onSettings={() => setSettingsOpen(true)} />
           </Suspense>
@@ -6178,7 +6326,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               Réglages
             </button>
           </div>}
-      {screen === "mobility" && (<Suspense fallback={<DeferredGameScreen />}><MobilityGarage key={save.createdAt} save={save} suspended={settingsOpen || Boolean(trophyWorkshop) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy} onCommand={commitMobility} onMountCommand={commitMounts} onRideCommand={commitMountRide} onClose={() => go("homeworld")} onSound={playGameplaySound} createSceneAudio={createSceneAudio} /></Suspense>)}
+      {screen === "mobility" && (<Suspense fallback={<DeferredGameScreen />}><MobilityGarage key={save.createdAt} save={save} openWorld={mobilityOpenWorldV225} suspended={settingsOpen || Boolean(trophyWorkshop) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy} onCommand={commitMobility} onMountCommand={commitMounts} onRideCommand={commitMountRide} onClose={() => go("homeworld")} onSound={playGameplaySound} createSceneAudio={createSceneAudio} /></Suspense>)}
       {screen === "justice" && (
         <Suspense fallback={<DeferredGameScreen />}>
           <JusticePanel progress={save.justice} jurisdictionId={justiceJurisdiction}
@@ -6335,7 +6483,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <strong>{selectedMission.targetName}</strong>
                 </div>
               </div>
-              <div className="briefing-panel">
+              <div className={`briefing-panel ${stationStyles.briefingDrawer}`}>
                 <p className="mission-planet">{selectedMission.planetName}</p>
                 <h2 id="briefing-title">{selectedMission.title}</h2>
                 {newGamePhase === "briefing" && <section className="save-transfer" aria-label="Première chasse guidée" data-first-hunt-briefing>
@@ -6345,7 +6493,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   <button type="button" className="alien-button" data-launch-mission onClick={launchMission}>Commencer la première chasse guidée</button>
                   <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Vérifier mes commandes</button>
                 </section>}
-                <details open={!newGamePhase} data-full-hunt-briefing>
+                <details key={selectedMission.id} className={stationStyles.readout} data-full-hunt-briefing>
                 <summary>Briefing complet, objectifs, code et équipement</summary>
                 <p>{selectedMission.briefing}</p>
                 {lineageField?.stage === "travel" && lineageField.missionId === selectedMission.id && (
@@ -6453,7 +6601,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   </div>
                 </div>
                 </details>
-                <InsertionPlanPanel plan={insertionPlan} missionId={selectedMission.id} shipId={selectedShipId}
+                <details className={stationStyles.readout}>
+                  <summary>Plan d’insertion et équipage</summary>
+                  <InsertionPlanPanel plan={insertionPlan} missionId={selectedMission.id} shipId={selectedShipId}
                   shipEnergy={save.shipInsertionEnergy} onRecharge={rechargeInsertionShip}
                   ownerCreatedAt={save.createdAt} roster={save.expeditionRoster} clanMarks={save.profile.clanMarks}
                   campaignAccess={evaluateClanShipAccess(save)}
@@ -6461,6 +6611,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   busy={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt}
                   onChange={setInsertionPlan} onRecruit={recruitExpeditionHunter} onAssign={assignExpeditionHunter}
                   onReserve={reserveExpeditionHunter} onCare={careForExpeditionHunter} />
+                </details>
                 {resumableHunt && <p role="status">Une chasse est suspendue. Reprends-la avant un nouveau départ.</p>}
                 <div className="briefing-actions">
                   {resumableHunt && <button type="button" className="alien-button" onClick={resumeActiveHunt}>
@@ -6830,7 +6981,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <button type="button" className="alien-button" onClick={() => { setSelectedMission(MISSIONS.find(mission => mission.id === "jungle-vey")!); setBriefingAtAirlock(true); setNewGamePhase("briefing"); setScreen("briefing"); }}>Confirmer le chasseur et ouvrir le premier briefing</button>
               <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages et sauvegardes</button>
             </section>}
-            <HunterLookBasics
+            <HunterLookBasics trainingPreview={usesHomeworldYouthAppearanceV69(save)}
               appearance={save.appearance}
               skinOptions={SKIN_OPTIONS}
               armorName={selectedArmor.name}
@@ -6843,6 +6994,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               onChange={confirmHunterLook}
               onInspectFace={() => { setPreviewMaskWorn(false); setPreviewViewV180("right"); }}
               onInspectRear={() => setPreviewViewV180("rear")}
+              assemblyProgressV188={progressFromSaveV196(save)}
             />
             <HunterOfficialAssemblyPickerV183
               appearance={save.appearance}
@@ -7391,6 +7543,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               place={{ atWorkshop: !trophyWorkshop && pendingTrophyCommit === null, region: null }}
               disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
               onAction={(action: PathMissionActionV158) => pathMissionActionV158(action, { atWorkshop: true, region: null })} />
+            <OriginProloguePanelV219 origin={save.originV151} commonPrologueDone={save.prologue?.status === "completed"}
+              disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
+              onRecord={originPrologueRecordV219} />
+            <OriginCompanionsPanelO6M27 origin={save.originV151} eliteReached={rankAtLeastV149(save.profile.rankId, "elite")}
+              disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
+              onAction={originCompanionsActionV217} />
             <OriginEndingPanelV170 origin={save.originV151} rankId={save.profile.rankId} departure={noviceDeparture} atWorkshop={!trophyWorkshop && pendingTrophyCommit === null}
               disabled={settingsOpen || Boolean(pendingHuntResult) || archiveTransferBusy || Boolean(archiveRecoveryIssue) || campaignSaveBusy}
               onAction={originEndingActionV170} />
@@ -7728,6 +7886,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             highContrast={save.settings.highContrastVision}
             lastReplay={lastPitReplay}
             personalFighterV147={pitPersonalV147}
+            campaignCareer={{ completed: save.pitCareer?.completedEvents ?? 0,
+              onWin: (index: number) => {
+                if (!sessionAliveRef.current || !reconcileNurseryAttempt()) return false;
+                const next = settlePitCareerWin(saveRef.current, entry.ownerCreatedAt, index);
+                return next !== null && persistNursery(next);
+              } }}
             reducedGore={save.settings.reducedGore}
             screenShake={save.settings.screenShake}
             unlockedCosmeticIds={pitUnlockedCosmeticIds}
@@ -8184,6 +8348,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         </div>
       )}
     </main>
+    </LastLooksContext.Provider>
   );
 }
 
@@ -8217,7 +8382,7 @@ function TopBar({
       <div className="hunter-stats" aria-label="Progression">
         <span className="stat-chip">
           <small>Rang</small>
-          <strong>{save.prologue ? CHRONICLE_RANK_LABELS[getChronicleRank(save.prologue.chronicle) ?? "youngling"] : RANK_LABELS[save.profile.rankId]}</strong>
+          <strong>{save.prologue ? chronicleRankLabelV211(save.prologue.chronicle) ?? CHRONICLE_RANK_LABELS.youngling : RANK_LABELS[save.profile.rankId]}</strong>
         </span>
         <span className="stat-chip">
           <small>Honneur</small>

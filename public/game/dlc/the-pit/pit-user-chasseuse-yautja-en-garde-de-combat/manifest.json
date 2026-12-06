@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-chasseuse-yautja-en-garde-de-combat",
+  "fighterId": "user-chasseuse-yautja-en-garde-de-combat",
+  "title": "Chasseresse au combistick — Cercle Obsidienne",
+  "stageIds": [
+    "arena-dlc-user-chasseuse-yautja-en-garde-de-combat-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1700,
+      "sha256": "52dee7a8b2e85b51260c40ed4cf1c94bba9b5b232a531c9aa5aad409f5ab6fe3"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 25258,
+      "sha256": "698f164bef8da89318bc70f753ba1d102ab6b6dff9d8eacf6618796f5d281d40"
+    }
+  ],
+  "content": {
+    "id": "pit-user-chasseuse-yautja-en-garde-de-combat",
+    "fighterId": "user-chasseuse-yautja-en-garde-de-combat",
+    "title": "Chasseresse au combistick — Cercle Obsidienne",
+    "sourceWork": "Images fournies",
+    "sourceUrls": [],
+    "continuityNote": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Chasseresse au combistick entre en lice sur le terrain « Cercle Obsidienne ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-chasseuse-yautja-en-garde-de-combat-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-chasseuse-yautja-en-garde-de-combat-duel",
+        "slug": "duel",
+        "name": "Cercle Obsidienne · Chasseresse au combistick",
+        "setting": "Sol noir mat, deux piliers et aucune interaction compétitive",
+        "sector": 0,
+        "visualTheme": "Cercle Obsidienne",
+        "landmarks": [],
+        "canonicalStatus": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-081-cercle-obsidienne",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-chasseuse-yautja-en-garde-de-combat-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Chasseresse au combistick dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-chasseuse-yautja-en-garde-de-combat",
+        "role": "play-fighter",
+        "cosmeticReward": "user-chasseuse-yautja-en-garde-de-combat-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-chasseuse-yautja-en-garde-de-combat-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-chasseuse-yautja-en-garde-de-combat-title-duel",
+        "type": "title",
+        "label": "Chasseresse au combistick · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle Obsidienne.",
+        "exclusiveToPack": "user-chasseuse-yautja-en-garde-de-combat"
+      }
+    ]
+  }
+}

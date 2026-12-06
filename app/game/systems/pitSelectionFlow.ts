@@ -36,7 +36,13 @@ export function movePitSelectionIndex(index: number, direction: "left" | "right"
   const delta = direction === "left" ? -1 : direction === "right" ? 1 : direction === "up" ? -Math.max(1, columns) : Math.max(1, columns);
   for (let distance = 1; distance <= available.length; distance++) {
     const next = (current + delta * distance % available.length + available.length) % available.length;
+    if (next !== current && available[next]) return next;
+  }
+  // A vertical stride can revisit its own column when the other packs are missing.
+  const step = delta < 0 ? -1 : 1;
+  for (let distance = 1; distance <= available.length; distance++) {
+    const next = (current + step * distance + available.length) % available.length;
     if (available[next]) return next;
   }
-  return current;
+  return -1;
 }

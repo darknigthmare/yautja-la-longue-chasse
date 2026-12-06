@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-predateur-viking-en-armure-runique",
+  "fighterId": "user-predateur-viking-en-armure-runique",
+  "title": "Prédateur viking en armure runique — Cercle Obsidienne",
+  "stageIds": [
+    "arena-dlc-user-predateur-viking-en-armure-runique-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1393,
+      "sha256": "c6e280b90aca92d00473e824cdb450fcaff074b24e524526382bbad1d69d1a03"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 31874,
+      "sha256": "76cb3bcd7b520ec8c57794c22afcf1b9eb348011555c5c29be0836232aec4405"
+    }
+  ],
+  "content": {
+    "id": "pit-user-predateur-viking-en-armure-runique",
+    "fighterId": "user-predateur-viking-en-armure-runique",
+    "title": "Prédateur viking en armure runique — Cercle Obsidienne",
+    "sourceWork": "Images fournies",
+    "sourceUrls": [],
+    "continuityNote": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Prédateur viking en armure runique entre en lice sur le terrain « Cercle Obsidienne ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-predateur-viking-en-armure-runique-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-predateur-viking-en-armure-runique-duel",
+        "slug": "duel",
+        "name": "Cercle Obsidienne · Prédateur viking en armure runique",
+        "setting": "Sol noir mat, deux piliers et aucune interaction compétitive",
+        "sector": 0,
+        "visualTheme": "Cercle Obsidienne",
+        "landmarks": [],
+        "canonicalStatus": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-081-cercle-obsidienne",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-predateur-viking-en-armure-runique-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Prédateur viking en armure runique dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-predateur-viking-en-armure-runique",
+        "role": "play-fighter",
+        "cosmeticReward": "user-predateur-viking-en-armure-runique-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-predateur-viking-en-armure-runique-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-predateur-viking-en-armure-runique-title-duel",
+        "type": "title",
+        "label": "Prédateur viking en armure runique · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle Obsidienne.",
+        "exclusiveToPack": "user-predateur-viking-en-armure-runique"
+      }
+    ]
+  }
+}
