@@ -205,9 +205,10 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           {destroyed && <div className={styles.cinematicBlast} role="img" aria-label="Explosion de la coque sabotée" />}
         </div>
         <p className={styles.lead} role="status">{!escaped ?
-          "La surcharge détruit le bâtiment alors que la sortie n'a pas été atteinte. L'opération est perdue." :
+          (destroyed ? "La rupture du réacteur survient avant l'évacuation. L'opération est perdue." :
+            "Le chasseur tombe avant de rejoindre son navire. Le sort du bâtiment demeure incertain.") :
           destroyed ? "Le navire s'éloigne du rayon de débris. Derrière lui, le bâtiment saboté se disloque." :
-          result.shipFate === "prize" ? "La passerelle est sécurisée. Le navire du chasseur se désamarre et le clan reçoit l'avis de prise." :
+          result.shipFate === "prize" ? "La passerelle est sécurisée. Le chasseur transmet une déclaration de prise. Son intégration à la flotte reste à confirmer par le clan." :
           "Tous les sas sont refermés. Le bâtiment reste intact et le chasseur reprend sa route."}</p>
         <div className={styles.actions}>
           <button type="button" className={styles.primary} onClick={() => setPhase("debrief")} data-boarding-cinematic-continue>
@@ -224,7 +225,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         result.outcome === "extracted" ? { title: "Retour au vaisseau", body: "Chasse achevée sans détruire le bâtiment." } :
         { title: "Abordage terminé", body: "" });
     const fate = result.shipFate === "destroyed" ? "Détruit" :
-      result.shipFate === "spared" ? "Épargné" : result.shipFate === "prize" ? "Prise du clan" : "Non consigné";
+      result.shipFate === "spared" ? "Épargné" : result.shipFate === "prize" ? "Prise déclarée" :
+      result.shipFate === "undetermined" ? "Non confirmé" : "Non consigné";
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
       data-ship-boarding-v1="debrief" data-direction={direction} data-outcome={result.outcome}>
       <div className={styles.plate}>
@@ -238,6 +240,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           {result.shipFate && <div><dt>Sort du bâtiment</dt><dd>{fate}</dd></div>}
           {result.escapeSeconds !== undefined &&
             <div><dt>Fuite sous chrono</dt><dd>{result.escapeSeconds} s · protection {result.escapeIntegrity}%</dd></div>}
+          {result.sabotageMethod && <div><dt>Sabotage</dt><dd>{result.sabotageMethod === "overload" ? "Surcharge" :
+            result.sabotageMethod === "charges" ? "Charges" : "Différé"}</dd></div>}
           <div data-dishonour={result.dishonour}><dt>Marques de déshonneur</dt>
             <dd>{result.dishonour === 0 ? "Aucune" : result.dishonour}</dd></div>
         </dl>

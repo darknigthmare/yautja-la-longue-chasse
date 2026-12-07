@@ -42,7 +42,9 @@ export interface ShipBoardingResultV1 {
   /** Marks of dishonour: one per distinct honour-code violation of the hunt. */
   dishonour: number;
   /** V2 explicit fate: capture, leave intact or destroy. Absence means legacy V1. */
-  shipFate?: "prize" | "spared" | "destroyed";
+  shipFate?: "prize" | "spared" | "destroyed" | "undetermined";
+  /** Reactor/charge method actually initiated before the exit. */
+  sabotageMethod?: import("./shipBoardingResolutionV2").BoardingSabotageV2;
   approach?: BoardingApproachV2;
   escapeSeconds?: number;
   escapeIntegrity?: number;

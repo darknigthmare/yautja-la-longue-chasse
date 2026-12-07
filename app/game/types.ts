@@ -811,6 +811,8 @@ export interface SaveGame {
   blackGodV162?: import("./systems/blackGodV162").BlackGodStateV162 | null;
   /** V159: routes spatiales typées, voyage engagé et position du vaisseau (STATE5-18/19); absent des anciennes sauvegardes. */
   spaceRoutesV159?: import("./systems/spaceRoutesV159").SpaceRoutesStateV159 | null;
+  /** V2: verified fate of boarded route contacts; independent of ship ownership. */
+  spaceBoardingJournalV2?: import("./systems/shipBoardingJournalV2").ShipBoardingJournalV2 | null;
   /** Owner-bound journal of the independent first interstellar journey. */
   firstInterstellarV173?: import("./systems/firstInterstellarV173").FirstInterstellarStateV173 | null;
   /** Optional survey journal tied to the registered hull and R2-M023 return. */

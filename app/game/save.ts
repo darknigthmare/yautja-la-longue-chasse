@@ -80,6 +80,7 @@ import { normalizeReserveSurvey, reserveSurveySuccessor } from "./systems/reserv
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
+import { inspectShipBoardingJournalV2 } from "./systems/shipBoardingJournalV2";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
   inspectEarthOkavangoV171 } from "./systems/earthOkavangoV171";
@@ -1435,6 +1436,11 @@ export function normalizeSave(value: unknown): SaveGame {
     ...(source.spaceRoutesV159 === undefined ? {} : {
       spaceRoutesV159: inspectSpaceRoutesV159(source.spaceRoutesV159, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
+    // V2: keep the historical route-boarding journal only when it exists.
+    ...(source.spaceBoardingJournalV2 === undefined ? {} : {
+      spaceBoardingJournalV2: inspectShipBoardingJournalV2(source.spaceBoardingJournalV2,
+        validIsoDate(source.createdAt, fallback.createdAt)).state,
+    }),
     ...(source.firstInterstellarV173 === undefined ? {} : {
       firstInterstellarV173: inspectFirstInterstellarV173(source.firstInterstellarV173, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
@@ -1878,6 +1884,11 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (value.spaceRoutesV159 !== undefined && value.spaceRoutesV159 !== null) {
     const routes = inspectSpaceRoutesV159(value.spaceRoutesV159, typeof value.createdAt === "string" ? value.createdAt : "");
     if (routes.status === "future-version" || routes.status === "invalid-save") return { save: null, failure: routes.status };
+  }
+  const boardingJournal = inspectShipBoardingJournalV2(value.spaceBoardingJournalV2,
+    typeof value.createdAt === "string" ? value.createdAt : "");
+  if (boardingJournal.status === "future-version" || boardingJournal.status === "invalid-save") {
+    return { save: null, failure: boardingJournal.status };
   }
   const campaignOwner = typeof value.createdAt === "string" ? value.createdAt : "";
   const firstInterstellar = inspectFirstInterstellarV173(value.firstInterstellarV173, campaignOwner);

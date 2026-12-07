@@ -163,7 +163,9 @@ export function resolveBoardingDepartureV2(
   if (!escape || escape.status === "running") throw new Error("Cannot settle an unfinished reactor escape.");
   return {
     ...base, outcome: escape.status === "docked" ? "destroyed" : "lost",
-    approach, shipFate: "destroyed",
+    approach,
+    shipFate: escape.status === "docked" || escape.secondsLeft <= 0 ? "destroyed" : "undetermined",
+    sabotageMethod: escape.method,
     escapeSeconds: Math.round(escape.secondsTotal - escape.secondsLeft),
     escapeIntegrity: escape.integrity,
   };

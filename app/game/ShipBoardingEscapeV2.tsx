@@ -7,8 +7,10 @@ import {
 } from "./systems/shipBoardingResolutionV2";
 import styles from "./ShipBoardingV1.module.css";
 
-const asTime = (seconds: number) =>
-  Math.floor(seconds / 60) + ":" + String(Math.ceil(seconds) % 60).padStart(2, "0");
+const asTime = (seconds: number) => {
+  const remaining = Math.max(0, Math.ceil(seconds));
+  return Math.floor(remaining / 60) + ":" + String(remaining % 60).padStart(2, "0");
+};
 
 interface Props {
   initial: BoardingEscapeStateV2;
