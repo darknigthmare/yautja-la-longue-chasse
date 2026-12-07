@@ -1,4 +1,4 @@
-import { TROPHY_WALL_PLAYABLE_ANALOGUES_V5, TROPHY_WALL_SOURCE_META_V5, type TrophyWallPreyV5 } from "./trophyWallPreyV5";
+import { TROPHY_WALL_PREY_V5, TROPHY_WALL_PLAYABLE_ANALOGUES_V5, TROPHY_WALL_SOURCE_META_V5, type TrophyWallPreyV5 } from "./trophyWallPreyV5";
 import type { SpaceHuntSiteV4, SpaceHuntReferenceV4 } from "./spaceHuntSitesV4";
 import type { MissionId } from "../types";
 
@@ -70,8 +70,8 @@ export const TROPHY_WALL_HUNTS_V5: readonly SpaceHuntSiteV4[] =
   });
 
 export const TROPHY_WALL_PREY_HUNT_COVERAGE_V5 = Object.freeze({
-  sourceSkulls: Object.values(TROPHY_WALL_SOURCE_META_V5).length,
-  skullEntries: TROPHY_WALL_PLAYABLE_ANALOGUES_V5.length,
+  sourceCollections: Object.values(TROPHY_WALL_SOURCE_META_V5).length,
+  skullEntries: TROPHY_WALL_PREY_V5.length,
   playableOriginalAnalogues: TROPHY_WALL_HUNTS_V5.length,
-  archiveOnly: 3, // humans and crossover-only Harvester stay archive-only
+  archiveOnly: TROPHY_WALL_PREY_V5.length - TROPHY_WALL_PLAYABLE_ANALOGUES_V5.length,
 });
