@@ -119,9 +119,10 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
            })}
          </details>
         <details data-living-young-blood-recruitment className={styles.preparation}>
-          <summary>Young Blood historiques encore vivants · {HISTORICAL_YOUNG_BLOODS_V1.length} individus</summary>
-          <p>Scar, Celtic et Chopper peuvent véritablement rejoindre l'équipe AVANT le rite de 2004.
-            Leur présence n'empêche pas leur départ historique ; après le seuil de 2004, seules les mémoires et les Yautja originaux sont proposés.</p>
+          <summary>Chasseurs historiques avant leur film · {HISTORICAL_YOUNG_BLOODS_V1.length} individus</summary>
+          <p>Jungle Hunter peut accompagner avant 1987, City Hunter avant 1997, puis Scar, Celtic et Chopper
+            jusqu'au rite de 2004. Chacun repart dans sa propre continuité à l'année correspondante. Son représentant original
+            n'apparaît qu'après cette échéance ; les masques et armes du mort ne sont jamais copiés comme récompenses.</p>
           {HISTORICAL_YOUNG_BLOODS_V1.map(person=>{
             const issue=historicalYoungBloodGateV1(save,person.id),contact=state.contacts.find(c=>c.id===person.id);
             return <div key={person.id} data-living-young-blood-offer={person.id}>
@@ -137,7 +138,8 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         <details data-known-young-blood-recruitment className={styles.preparation}>
           <summary>Acolytes connus et héritiers mémoriels · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} parcours</summary>
           <p>Trois Young Blood d'AVP 2004 sont morts ; leurs représentants sont des personnages originaux sans filiation canonique imposée.
-            Exalted et Dark restent des individus historiques connus : leur collaboration est une histoire alternative du fan-game, pas une réécriture officielle.</p>
+            Exalted et Dark restent des individus historiques connus : leur collaboration est une histoire alternative du fan-game, pas une réécriture officielle.
+            Jungle Hunter et City Hunter possèdent également des représentants originaux qui n'apparaissent qu'après 1987/1997.</p>
           {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile=>{
             const issue=knownYoungBloodGateV1(save,profile.id),contact=state.contacts.find(row=>row.id===profile.id);
             return <div key={profile.id} data-known-young-blood-offer={profile.id}>
