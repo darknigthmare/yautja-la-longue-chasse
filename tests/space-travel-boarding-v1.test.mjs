@@ -283,3 +283,101 @@ test("the system holds no hidden randomness, clock or franchise name", () => {
   const data = readFileSync(new URL("../app/game/data/spaceTravelBoardingV1.json", import.meta.url), "utf8");
   assert.doesNotMatch(data, /weyland|yutani|xénomorphe|xenomorph|nostromo|sulaco|predator|engineer/i);
 });
+
+
+test("V9 sabotage evacuation is saved in the V159 route journal, never rewarded as capturing a destroyed hull", () => {
+  const { owner, contact } = PASSANT;
+  const state = travelToContact(owner, contact.routeId);
+  const escape = { approach: "furtif", fate: "destroyed", secondsLeft: 26.5, alarmCount: 2 };
+  const action = {
+    ...boarding(contact, "captured"),
+    result: { outcome: "captured", dishonour: 0, aftermathV9: escape },
+  };
+  const before = structuredClone(state);
+  const result = m.resolveSpaceTravelContactV1(state, START_MARKS, action, context(owner));
+  assert.equal(result.accepted, true, result.message);
+  assert.equal(result.clanMarksDelta, 0, "a detonated hull is not a captured vessel");
+  assert.equal(result.clanMarks, START_MARKS);
+  assert.match(result.message, /Réacteur saboté/);
+  assert.deepEqual(state, before);
+  assert.deepEqual(result.state.boardingClosuresV9, [{
+    tripId: contact.tripId, contactId: contact.contactId,
+    shipClassId: contact.shipClassId, aftermath: escape,
+  }]);
+  assert.equal(routes.inspectSpaceRoutesV159(structuredClone(result.state), owner).status, "valid");
+  assert.equal(m.resolveSpaceTravelContactV1(result.state, START_MARKS, action, context(owner)).accepted,
+    false, "same contact cannot be claimed twice");
+});
+
+test("V9 intact and failed escape create distinct valid closures and accurate route stakes", () => {
+  const { owner, contact } = PASSANT;
+  const state = travelToContact(owner, contact.routeId);
+  const intact = m.resolveSpaceTravelContactV1(state, START_MARKS, {
+    ...boarding(contact, "captured"),
+    result: { outcome: "captured", dishonour: 0,
+      aftermathV9: { approach: "assaut", fate: "intact", secondsLeft: null, alarmCount: 0 } },
+  }, context(owner));
+  assert.equal(intact.accepted, true, intact.message);
+  assert.equal(intact.clanMarksDelta, DATA.classStakes[contact.shipClassId].captured);
+  assert.equal(intact.state.boardingClosuresV9[0].aftermath.fate, "intact");
+  const failed = m.resolveSpaceTravelContactV1(state, START_MARKS, {
+    ...boarding(contact, "lost"),
+    result: { outcome: "lost", dishonour: 0,
+      aftermathV9: { approach: "furtif", fate: "lost-in-blast", secondsLeft: 0, alarmCount: 1 } },
+  }, context(owner));
+  assert.equal(failed.accepted, true, failed.message);
+  assert.equal(failed.clanMarksDelta, -DATA.classStakes[contact.shipClassId].attackLost);
+  assert.equal(failed.state.boardingClosuresV9[0].aftermath.fate, "lost-in-blast");
+});
+
+test("route settlement refuses forged V9 fate, invalid counters and defence sabotage", () => {
+  const { owner, contact } = PASSANT;
+  const state = travelToContact(owner, contact.routeId);
+  const invalid = [
+    { approach: "furtif", fate: "destroyed", secondsLeft: null, alarmCount: 0 },
+    { approach: "assaut", fate: "destroyed", secondsLeft: -2, alarmCount: 0 },
+    { approach: "lore", fate: "destroyed", secondsLeft: 10, alarmCount: 0 },
+    { approach: "furtif", fate: "intact", secondsLeft: 10, alarmCount: 0 },
+    { approach: "furtif", fate: "lost-in-blast", secondsLeft: 4, alarmCount: 0 },
+    { approach: "furtif", fate: "destroyed", secondsLeft: 30, alarmCount: -1 },
+    { approach: "furtif", fate: "destroyed", secondsLeft: 30, alarmCount: 0, grantShip: true },
+  ];
+  for (const aftermathV9 of invalid) {
+    const attempted = m.resolveSpaceTravelContactV1(state, START_MARKS, {
+      ...boarding(contact, "captured"),
+      result: { outcome: "captured", dishonour: 0, aftermathV9 },
+    }, context(owner));
+    assert.equal(attempted.accepted, false, JSON.stringify(aftermathV9));
+    assert.equal(attempted.clanMarksDelta, 0);
+  }
+  const { owner: ownerHostile, contact: hostile } = HOSTILE;
+  const hostileState = travelToContact(ownerHostile, hostile.routeId);
+  const falseDefence = m.resolveSpaceTravelContactV1(hostileState, START_MARKS, {
+    ...boarding(hostile, "repelled"),
+    result: { outcome: "repelled", dishonour: 0,
+      aftermathV9: { approach: "assaut", fate: "destroyed", secondsLeft: 32, alarmCount: 0 } },
+  }, context(ownerHostile));
+  assert.equal(falseDefence.accepted, false);
+});
+
+test("V159 refuses forged saved boarding closure entries while remaining compatible with legacy saves", () => {
+  const { owner, contact } = PASSANT;
+  const before = travelToContact(owner, contact.routeId);
+  const after = m.resolveSpaceTravelContactV1(before, START_MARKS, {
+    ...boarding(contact, "captured"),
+    result: { outcome: "captured", dishonour: 0,
+      aftermathV9: { approach: "assaut", fate: "destroyed", secondsLeft: 12, alarmCount: 3 } },
+  }, context(owner)).state;
+  const legacy = structuredClone(after);
+  delete legacy.boardingClosuresV9;
+  assert.equal(routes.inspectSpaceRoutesV159(legacy, owner).status, "valid");
+  const fake = structuredClone(after);
+  fake.boardingClosuresV9[0].tripId = "voyage-v159-9999";
+  assert.equal(routes.inspectSpaceRoutesV159(fake, owner).status, "invalid-save");
+  const extra = structuredClone(after);
+  extra.boardingClosuresV9[0].aftermath.trophyCredit = 100;
+  assert.equal(routes.inspectSpaceRoutesV159(extra, owner).status, "invalid-save");
+  const duplicated = structuredClone(after);
+  duplicated.boardingClosuresV9.push(structuredClone(duplicated.boardingClosuresV9[0]));
+  assert.equal(routes.inspectSpaceRoutesV159(duplicated, owner).status, "invalid-save");
+});
