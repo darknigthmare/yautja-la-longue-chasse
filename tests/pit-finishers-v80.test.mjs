@@ -115,7 +115,7 @@ test('Canvas owns an independent frozen-clock presentation and keeps receipt/rep
  const source=fs.readFileSync('app/game/PitCanvas.tsx','utf8');
  assert.match(source,/advancePitFinisherV80\(finisherRefV80.current, delta, roundPresentationRef.current.resultVisible,[\s\S]{0,100}pausedRef.current \|\| document.hidden/);
  assert.match(source,/finisherV80.key === finisherKeyV80 && finisherV80.phase === 'complete'/);
- assert.match(source,/if \(!combat \|\| playbackReplay \|\| combat.phase !== "match-over"/);
+ assert.match(source,/if \(!combat \|\| playbackReplay \|\| combat.rules.mode === "training" \|\| bonusTrialRef.current \|\| combat.phase !== "match-over"/);
  assert.match(source,/reportedMatchFrameRef.current !== null/);assert.match(source,/Promise.resolve\(\)\.then\(\(\) => onNarrativeComplete/);
  assert.match(source,/const finisherDrawn = finisher \? drawPitFinisherActorsV80/);
  assert.match(source,/\(finisherDrawn \? \[\] : state.fighters\)/);

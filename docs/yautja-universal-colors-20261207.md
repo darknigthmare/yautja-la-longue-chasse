@@ -1,5 +1,7 @@
 # Personnalisation universelle des couleurs Yautja
 
+> État de la première livraison. Le [complément du 7 décembre 2026](yautja-colors-continuation-20261207.md) contient l’inventaire actualisé, les prélèvements de toutes les pièces et le raccord complet du combattant personnel du Pit.
+
 Livraison du 7 décembre 2026, construite sur la continuation `4b14dcd0658d5edd87ebfdcc7c903cf4feeee7c9` de la PR #265.
 
 ## Ce que le joueur peut faire

@@ -2,6 +2,9 @@
 import measured from "./data/yautjaColorLibrary.json" with { type: "json" };
 import arsenal from "./data/yautjaArsenalColorPalettes.json" with { type: "json" };
 import historical from "./data/yautjaArchiveColorPalettes.json" with { type: "json" };
+import extended from "./data/yautjaExtendedPigments.json" with { type: "json" };
+import phgContinuation from "./data/yautjaPhgColorContinuation.json" with { type: "json" };
+import expandedUniverseContinuation from "./data/yautjaExpandedUniverseColorContinuation.json" with { type: "json" };
 import sources from "./data/yautjaColorSources.json" with { type: "json" };
 import referenceLinks from "./data/yautjaColorReferenceLinks.json" with { type: "json" };
 import { CHROMATIC_PALETTE_PRESETS_V115, maskOriginForCustomizationV135, normalizeHunterChromaticsV113,
@@ -22,13 +25,15 @@ export interface HunterColorSample {
   readonly label: string;
   readonly channel: HunterColorSourceChannel;
   readonly colors: HunterPigments;
+  readonly partId?: string;
+  readonly pigments?: readonly { readonly hex: string; readonly sampledShare: number }[];
 }
 export interface HunterColorPalette {
   readonly id: string;
   readonly label: string;
   readonly origin: string;
   readonly family: string;
-  readonly evidence: "sampled-game-art" | "sampled-reconstruction" | "project-preset" | "project-original";
+  readonly evidence: "sampled-game-art" | "sampled-reconstruction" | "sampled-reference-art" | "project-preset" | "project-original";
   readonly note: string;
   readonly channels: Readonly<Partial<Record<ChromaticChannelV113, HunterPigments>>>;
   readonly samples: readonly HunterColorSample[];
@@ -47,6 +52,7 @@ export const HUNTER_COLOR_ORIGINS: Readonly<Record<string, string>> = {
   "animated-film": "Films d’animation", comic: "Comics", "video-game": "Autres jeux",
   "licensed-figure": "Figurines sous licence", novel: "Romans · interprétations", clan: "Créations du clan",
   "licensed-fan-film": "Dead End · figurines sous licence",
+  "licensed-game": "Autres jeux sous licence",
   "project-archive": "Planches des chasseurs", "produced-arsenal": "Arsenal produit",
 };
 const COLOR_FIELDS = { skin: "skinHex", dreads: "dreadHex", outfit: "outfitHex", armor: "armorHex", biomask: "maskHex" } as const;
@@ -81,10 +87,32 @@ const presets: HunterColorPalette[] = HUNTER_PRESETS.map(preset => {
   };
 });
 
+const extraSamples = new Map<string, HunterColorSample[]>();
+for (const entry of extended.additionalSamples as readonly { readonly paletteId: string; readonly sample: HunterColorSample }[]) {
+  if (!extraSamples.has(entry.paletteId)) extraSamples.set(entry.paletteId, []);
+  extraSamples.get(entry.paletteId)!.push(entry.sample);
+}
+const extraPigments = new Map(extended.entries.map(entry => [`${entry.paletteId}/${entry.sampleId}`, entry.pigments]));
+interface HunterColorContinuation {
+  readonly palettes: readonly HunterColorPalette[];
+  readonly records?: readonly HunterColorReference[];
+  readonly links?: readonly { readonly paletteId: string; readonly referenceIds: readonly string[] }[];
+  readonly sources?: readonly { readonly id: string; readonly [key: string]: unknown }[];
+  readonly resolutions?: readonly HunterColorReferenceResolution[];
+}
+const continuations = [phgContinuation, expandedUniverseContinuation] as unknown as readonly HunterColorContinuation[];
+
+/** Additional opaque colours are independent swatches; the saved three zones stay unchanged. */
+export function hunterSampleAdditionalPigments(paletteId: string, sampleId: string): readonly { readonly hex: string; readonly sampledShare: number }[] {
+  return extraPigments.get(`${paletteId}/${sampleId}`) ?? byId.get(paletteId)?.samples.find(sample => sample.id === sampleId)?.pigments ?? [];
+}
+
 export const HUNTER_COLOR_PALETTES: readonly HunterColorPalette[] = Object.freeze([
-  ...(measured.palettes as readonly HunterColorPalette[]), ...presets, ...original,
+  ...(measured.palettes as readonly HunterColorPalette[]).map(palette => extraSamples.has(palette.id)
+    ? { ...palette, samples: [...palette.samples, ...extraSamples.get(palette.id)!] } : palette), ...presets, ...original,
   ...(arsenal.palettes as readonly HunterColorPalette[]),
   ...(historical.palettes as readonly HunterColorPalette[]),
+  ...continuations.flatMap(catalogue => catalogue.palettes),
 ]);
 const byId = new Map(HUNTER_COLOR_PALETTES.map(palette => [palette.id, palette]));
 
@@ -96,22 +124,43 @@ export interface HunterColorReference {
   readonly nameMapping?: { readonly menuLabel?: string };
   readonly assetRefs: readonly { readonly sourceAssetId?: string; readonly materialId: string; readonly path: string; readonly status: string }[];
 }
-export const HUNTER_COLOR_REFERENCES = sources.records as readonly HunterColorReference[];
+const referenceById = new Map((sources.records as readonly HunterColorReference[]).map(record => [record.id, record]));
+for (const record of continuations.flatMap(catalogue => catalogue.records ?? [])) {
+  referenceById.set(record.id, { ...referenceById.get(record.id), ...record });
+}
+export const HUNTER_COLOR_REFERENCES: readonly HunterColorReference[] = Object.freeze([...referenceById.values()]);
+export interface HunterColorReferenceResolution {
+  readonly referenceId: string;
+  readonly status: string;
+  readonly reason: string;
+  readonly scope?: string;
+  readonly coveredChannels?: readonly string[];
+  readonly paletteIds?: readonly string[];
+}
+export const HUNTER_COLOR_RESOLUTIONS: readonly HunterColorReferenceResolution[] = Object.freeze(continuations.flatMap(catalogue => catalogue.resolutions ?? []));
+export const HUNTER_COLOR_SOURCE_RECORDS = Object.freeze([...new Map([
+  ...sources.sources, ...continuations.flatMap(catalogue => catalogue.sources ?? []),
+].map(source => [source.id, source])).values()]);
+const explicitLinks = new Map<string, Set<string>>();
+for (const link of [...referenceLinks.links, ...continuations.flatMap(catalogue => catalogue.links ?? [])]) {
+  if (!explicitLinks.has(link.paletteId)) explicitLinks.set(link.paletteId, new Set());
+  for (const id of link.referenceIds) explicitLinks.get(link.paletteId)!.add(id);
+}
 
 export function hunterColorPalette(id: unknown): HunterColorPalette | null {
   return typeof id === "string" ? byId.get(id) ?? null : null;
 }
 export function hunterPaletteReferences(palette: HunterColorPalette): readonly HunterColorReference[] {
-  const explicit = referenceLinks.links.find(link => link.paletteId === palette.id)?.referenceIds ?? [];
+  const explicit = explicitLinks.get(palette.id);
   return HUNTER_COLOR_REFERENCES.filter(record =>
-    explicit.includes(record.id) || palette.referenceIds?.includes(record.id) || (palette.variantId && record.variantId === palette.variantId)
+    explicit?.has(record.id) || palette.referenceIds?.includes(record.id) || (palette.variantId && record.variantId === palette.variantId)
     || (palette.materialId && record.existingMaterialIds.includes(palette.materialId))
     || (palette.archiveAssetId && record.assetRefs.some(ref => ref.sourceAssetId === palette.archiveAssetId
       || ref.materialId === "phg-drive-" + palette.archiveAssetId)));
 }
 const searchable = (value: string): string => value.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("fr");
 const searchIndex = new Map(HUNTER_COLOR_PALETTES.map(palette => [palette.id,
-  searchable([palette.label, palette.family, palette.origin, palette.id,
+  searchable([palette.label, palette.family, palette.origin, palette.id, ...palette.samples.flatMap(sample => [sample.label, sample.id]),
     ...hunterPaletteReferences(palette).flatMap(ref => [ref.name, ref.family, ...ref.variantNames, ref.nameMapping?.menuLabel ?? ""])].join(" "))]));
 
 /** Origin/channel only filter the catalogue; they never restrict the destination of a pigment. */

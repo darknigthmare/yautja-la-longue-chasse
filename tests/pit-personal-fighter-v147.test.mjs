@@ -165,22 +165,22 @@ test("V147 the personal slot draws each piece with its own colour", async () => 
     },
   };
   try {
-    const layers = m.getPitFighterArtLayers("jungle-hunter");
-    const images = new Map(layers.map(layer => [layer.src, { complete: true, naturalWidth: 4, naturalHeight: 4, src: layer.src }]));
-    const bank = { images, readyIds: new Set(["jungle-hunter"]), failedIds: new Set() };
     const fighter = m.createPitCombatState("jungle-hunter", "berserker").fighters[0];
     const appearance = { chromaticsV113: {}, piecesV146: { chest: { primary: "#aa1111" }, shoulder: { primary: "#11aa11" }, skin: { primary: "#1111aa" } } };
+    const plan = m.getPitPersonalFighterArtPlan(appearance);
+    const images = new Map(plan.requiredSources.map(src => [src, { complete: true, naturalWidth: 4, naturalHeight: 4, src }]));
+    const bank = { images, plan, ready: true, missingSources: [], supports: new Map() };
     const screen = recordingContext(log, "screen");
     assert.equal(m.drawPitPersonalFighterV147(screen, bank, fighter, 0, 500, appearance), true);
     const fills = new Set(log.filter(entry => entry.call === "fillRect" && entry.label !== "screen").map(entry => entry.fillStyle));
     for (const hex of ["#aa1111", "#11aa11", "#1111aa"]) assert.ok(fills.has(hex), "missing tint " + hex);
     const drawn = log.filter(entry => entry.label === "screen" && entry.call === "drawImage");
     assert.ok(drawn.some(entry => entry.args[0].kind === "recoloured"), "recoloured plates reach the screen");
-    assert.ok(drawn.some(entry => entry.args[0].src?.includes("gauntlet")), "untinted equipment keeps its bitmap");
+    assert.ok(log.some(entry => entry.call === "drawImage" && entry.args[0]?.src?.includes("gauntlet")), "untinted equipment keeps its authored source");
     // Another fighter or an incomplete rig never draws: the published art stays.
     const berserker = m.createPitCombatState("jungle-hunter", "berserker").fighters[1];
     assert.equal(m.drawPitPersonalFighterV147(screen, bank, berserker, 0, 500, appearance), false);
-    assert.equal(m.drawPitPersonalFighterV147(screen, { ...bank, readyIds: new Set() }, fighter, 0, 500, appearance), false);
+    assert.equal(m.drawPitPersonalFighterV147(screen, { ...bank, ready: false }, fighter, 0, 500, appearance), false);
     assert.equal(m.drawPitPersonalFighterV147(screen, null, fighter, 0, 500, appearance), false);
   } finally {
     if (previousDocument === undefined) delete globalThis.document; else globalThis.document = previousDocument;

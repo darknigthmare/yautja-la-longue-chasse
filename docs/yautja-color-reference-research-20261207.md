@@ -1,5 +1,7 @@
 # Références de pigments et teintes Yautja
 
+> Ce relevé initial est conservé comme historique. Consulter le [complément et l’inventaire actualisé](yautja-colors-continuation-20261207.md) pour les associations PHG, comics et AvP 2010 ajoutées ensuite.
+
 Relevé documentaire du **7 décembre 2026**, pour la personnalisation universelle de **Yautja The Long Hunt**.
 
 Le registre exploitable est `app/game/data/yautjaColorSources.json`. Il relie les noms de cosmétiques PHG, les identités de personnages et les références utilisateur aux matériaux déjà catalogués par le projet. Il ne contient **aucune valeur hex inventée**. Une source qui confirme un nom ne fournit pas nécessairement sa couleur, et une reconstruction du projet ne devient pas un shader officiel parce que son nom est attesté.

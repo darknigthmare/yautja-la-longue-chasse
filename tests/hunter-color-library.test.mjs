@@ -174,7 +174,7 @@ test("every runtime pigment is valid and source identities never become invented
   assert.equal(measured.officialColorCertification, false);
   assert.equal(measured.method, receipt.method);
   for (const palette of m.HUNTER_COLOR_PALETTES) {
-    assert.ok(["sampled-game-art", "sampled-reconstruction", "project-preset", "project-original"].includes(palette.evidence));
+    assert.ok(["sampled-game-art", "sampled-reconstruction", "sampled-reference-art", "project-preset", "project-original"].includes(palette.evidence));
     assert.ok(palette.note.length > 0);
     for (const sample of palette.samples) {
       assert.ok(sample.channel === "reference" || m.HUNTER_COLOR_CHANNELS.includes(sample.channel), palette.id);

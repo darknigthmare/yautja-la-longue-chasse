@@ -4,8 +4,8 @@ import type { HunterAppearance } from "./types";
 import { HUNTER_PIECES_V146, type HunterPieceIdV146, type PieceZoneV146 } from "./hunterPiecesV146";
 import {
   HUNTER_COLOR_CHANNELS, HUNTER_COLOR_CHANNEL_LABELS, HUNTER_COLOR_ORIGINS, HUNTER_COLOR_PALETTES,
-  HUNTER_COLOR_REFERENCES, applyHunterColorPalette, applyHunterPigmentToPiece, applyHunterPigmentsToPiece, hunterPaletteReferences,
-  resetHunterPigments, searchHunterColorPalettes,
+  HUNTER_COLOR_REFERENCES, HUNTER_COLOR_RESOLUTIONS, applyHunterColorPalette, applyHunterPigmentToPiece, applyHunterPigmentsToPiece, hunterPaletteReferences,
+  resetHunterPigments, searchHunterColorPalettes, hunterSampleAdditionalPigments,
   type HunterColorPalette, type HunterPigments, type HunterColorSourceChannel,
 } from "./hunterColorCatalog.ts";
 import type { ChromaticChannelV113 } from "./hunterChromaticsV113";
@@ -14,6 +14,7 @@ import styles from "./HunterColorLibrary.module.css";
 const ZONES: readonly [PieceZoneV146, string][] = [["primary", "Principale"], ["secondary", "Secondaire"], ["accent", "Accent"]];
 const PROVENANCE = {
   "sampled-game-art": "Prélevée sur nos sprites", "sampled-reconstruction": "Prélevée sur une matière reconstituée",
+  "sampled-reference-art": "Prélevée sur une illustration de référence",
   "project-preset": "Palette du préréglage", "project-original": "Création du clan",
 } as const;
 type BrowserProps = {
@@ -36,12 +37,18 @@ function PaletteBrowser({ disabled = false, compact = false, initialChannel, cur
   const [selectedId, setSelectedId] = useState(() => HUNTER_COLOR_PALETTES.find(palette =>
     !initialChannel || palette.channels[initialChannel])?.id ?? "");
   const [feedback, setFeedback] = useState("");
+  const [sampleQuery, setSampleQuery] = useState("");
+  const [sampleLimit, setSampleLimit] = useState(12);
   const filtered = useMemo(() => searchHunterColorPalettes(query, origin, channel), [query, origin, channel]);
   const size = compact ? 6 : 12;
   const pages = Math.max(1, Math.ceil(filtered.length / size));
   const currentPage = Math.min(page, pages - 1);
   const visible = filtered.slice(currentPage * size, (currentPage + 1) * size);
   const selected = filtered.find(palette => palette.id === selectedId) ?? visible[0];
+  const fold = (value: string) => value.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("fr");
+  const sampleWords = fold(sampleQuery).trim().split(/\s+/).filter(Boolean);
+  const matchingSamples = selected?.samples.filter(sample => sampleWords.every(word =>
+    fold(`${sample.label} ${sample.id} ${sample.channel === "reference" ? "référence" : HUNTER_COLOR_CHANNEL_LABELS[sample.channel]}`).includes(word))) ?? [];
   const references = selected ? hunterPaletteReferences(selected) : [];
   const links = [...new Set([...(selected?.sourceUrls ?? []), ...references.map(ref => ref.sourceUrl)])]
     .filter(url => /^https:\/\//.test(url) || url.startsWith("/assets/"));
@@ -56,18 +63,18 @@ function PaletteBrowser({ disabled = false, compact = false, initialChannel, cur
       <label className={styles.search} htmlFor={`${instance}-search`}>Rechercher une palette
         <input id={`${instance}-search`} type="search" value={query} data-palette-search
           placeholder="Personnage, PHG, Hydra, comic…"
-          onChange={event => { setQuery(event.target.value); setPage(0); }} />
+          onChange={event => { setQuery(event.target.value); setPage(0); setSampleQuery(""); setSampleLimit(12); }} />
       </label>
       <label htmlFor={`${instance}-origin`}>Origine
         <select id={`${instance}-origin`} value={origin} data-palette-origin
-          onChange={event => { setOrigin(event.target.value); setPage(0); }}>
+          onChange={event => { setOrigin(event.target.value); setPage(0); setSampleQuery(""); setSampleLimit(12); }}>
           <option value="all">Toutes les origines</option>
           {origins.map(key => <option value={key} key={key}>{HUNTER_COLOR_ORIGINS[key]}</option>)}
         </select>
       </label>
       <label htmlFor={`${instance}-channel`}>Surface de la référence
         <select id={`${instance}-channel`} value={channel} data-palette-source-channel
-          onChange={event => { setChannel(event.target.value as HunterColorSourceChannel | "all"); setPage(0); }}>
+          onChange={event => { setChannel(event.target.value as HunterColorSourceChannel | "all"); setPage(0); setSampleQuery(""); setSampleLimit(12); }}>
           <option value="all">Toutes les surfaces</option>
           {HUNTER_COLOR_CHANNELS.map(key => <option value={key} key={key}>{HUNTER_COLOR_CHANNEL_LABELS[key]}</option>)}
           <option value="reference">Palette générale d’une référence</option>
@@ -78,12 +85,12 @@ function PaletteBrowser({ disabled = false, compact = false, initialChannel, cur
       {filtered.length} palette{filtered.length === 1 ? "" : "s"} · les pigments restent utilisables sur chaque pièce.
     </p>
     {!filtered.length && <p className={styles.empty} role="status">Aucune palette ne correspond à ces filtres.
-      <button type="button" onClick={() => { setQuery(""); setOrigin("all"); setChannel("all"); setPage(0); }}>Voir tout le nuancier</button>
+      <button type="button" onClick={() => { setQuery(""); setOrigin("all"); setChannel("all"); setPage(0); setSampleQuery(""); setSampleLimit(12); }}>Voir tout le nuancier</button>
     </p>}
     <div className={styles.cards} data-palette-cards>
       {visible.map(palette => <button type="button" key={palette.id} className={styles.card}
         data-palette-id={palette.id} aria-pressed={selected?.id === palette.id}
-        onClick={() => setSelectedId(palette.id)}>
+        onClick={() => { setSelectedId(palette.id); setSampleQuery(""); setSampleLimit(12); }}>
         <span className={styles.strip} aria-hidden="true">{palette.samples.slice(0, 5).flatMap(sample =>
           Object.entries(sample.colors).filter(([, hex]) => hex).map(([zone, hex]) =>
             <i key={`${sample.id}-${zone}`} style={{ backgroundColor: hex! }} />))}</span>
@@ -100,8 +107,15 @@ function PaletteBrowser({ disabled = false, compact = false, initialChannel, cur
     </nav>}
     {selected && <section className={styles.selection} aria-label={`Pigments de ${selected.label}`} data-selected-palette={selected.id}>
       <header><h4>{selected.label}</h4><span className={styles.badge}>{PROVENANCE[selected.evidence]}</span></header>
+      {selected.samples.length > 12 && <label className={styles.sampleSearch}>Trouver une pièce source
+        <input type="search" value={sampleQuery} data-palette-sample-search placeholder="Tête, gantelet, étoffes…"
+          onChange={event => { setSampleQuery(event.target.value); setSampleLimit(12); }} />
+      </label>}
+      {selected.samples.length > 12 && <p className={styles.count} data-palette-sample-count>
+        {Math.min(sampleLimit, matchingSamples.length)} / {matchingSamples.length} prélèvements affichés.
+      </p>}
       <div className={styles.samples}>
-        {selected.samples.map(sample => <div className={styles.sample} key={sample.id}>
+        {matchingSamples.slice(0, sampleLimit).map(sample => <div className={styles.sample} key={sample.id} data-palette-sample={sample.id}>
           <span>{sample.label}</span>
           <div className={styles.swatches}>
             {ZONES.flatMap(([zone, title]) => {
@@ -115,12 +129,26 @@ function PaletteBrowser({ disabled = false, compact = false, initialChannel, cur
               </button>] : [];
             })}
           </div>
+          {!!hunterSampleAdditionalPigments(selected.id, sample.id).length && <details className={styles.extraPigments} data-extra-pigments>
+            <summary>{hunterSampleAdditionalPigments(selected.id, sample.id).length} autres nuances de cette source</summary>
+            <div className={styles.swatches}>{hunterSampleAdditionalPigments(selected.id, sample.id).map(pigment =>
+              <button type="button" key={pigment.hex} disabled={disabled} data-pigment={pigment.hex} data-extra-pigment
+                aria-pressed={currentHex?.toLowerCase() === pigment.hex.toLowerCase()}
+                aria-label={`${selected.label} — ${sample.label} — pigment supplémentaire ${pigment.hex}`}
+                title={`${sample.label} · ${pigment.hex.toUpperCase()}`}
+                onClick={() => pick(pigment.hex, `${selected.label} · ${sample.label}`)}>
+                <i style={{ backgroundColor: pigment.hex }} aria-hidden="true" /><span>{pigment.hex.toUpperCase()}</span>
+              </button>)}</div>
+          </details>}
           {onPickColors && <button className={styles.threeColors} type="button" disabled={disabled}
             data-palette-triplet={sample.id} onClick={() => { onPickColors(sample.colors); setFeedback(`Les trois pigments ${sample.label} sont appliqués.`); }}>
-            Appliquer ces trois pigments
+            Appliquer les trois couleurs de base
           </button>}
         </div>)}
       </div>
+      {!matchingSamples.length && <p className={styles.hint}>Aucune pièce source ne correspond à cette recherche.</p>}
+      {matchingSamples.length > sampleLimit && <button type="button" className={styles.moreSamples} data-palette-more-samples
+        onClick={() => setSampleLimit(limit => limit + 12)}>Afficher les 12 prélèvements suivants</button>}
       {onApply && Object.keys(selected.channels).length > 0 && <button type="button" className={styles.apply} disabled={disabled} data-apply-hunter-palette
         onClick={() => { onApply(selected); setFeedback(`Palette ${selected.label} appliquée aux surfaces correspondantes.`); }}>
         Appliquer la palette complète
@@ -194,6 +222,7 @@ export default function HunterColorLibrary({ appearance, disabled = false, onCha
 }
 
 const coveredReferences = new Set(HUNTER_COLOR_PALETTES.flatMap(palette => hunterPaletteReferences(palette).map(ref => ref.id)));
+const referenceResolutions = new Map(HUNTER_COLOR_RESOLUTIONS.map(resolution => [resolution.referenceId, resolution]));
 function ReferenceRegister() {
   const [query, setQuery] = useState("");
   const [onlyMissing, setOnlyMissing] = useState(true);
@@ -212,6 +241,7 @@ function ReferenceRegister() {
     <ul>{listed.map(ref => <li key={ref.id}><strong>{ref.family} · {ref.name}</strong>
       {coveredReferences.has(ref.id) ? " · palette associée" : " · couleur à relever"} {/^https:\/\//.test(ref.sourceUrl)
         && <a href={ref.sourceUrl} target="_blank" rel="noreferrer">Référence</a>}
+      {referenceResolutions.get(ref.id)?.reason && <p>{referenceResolutions.get(ref.id)!.reason}</p>}
     </li>)}</ul>
   </details>;
 }

@@ -10,8 +10,12 @@ on:
       - 'types/**'
       - 'tests/**'
       - 'scripts/build-yautja-*color*.py'
+      - 'scripts/build-yautja-extended-pigments.py'
       - 'scripts/qa-*color*.mjs'
+      - 'scripts/qa-pit-personal-appearance.mjs'
+      - 'scripts/audit-yautja-color-coverage.mjs'
       - 'production/yautja-colors-20261207/*.json'
+      - 'production/yautja-colors-continuation-20261207/**'
       - 'public/**/*.json'
       - 'public/assets/user-variants/**'
       - 'public/assets/produced-arsenal/**'
@@ -19,6 +23,11 @@ on:
       - 'public/game/assets/v113/phg/**'
       - 'public/game/assets/v12[5-9]/**'
       - 'public/game/assets/v132/phg-biomask/**'
+      - 'public/game/assets/v3/actors/yautja/hunter/**'
+      - 'public/game/assets/v139/rig-gauntlets/jungle-hunter/**'
+      - 'public/game/sprites/v62/heads/**'
+      - 'public/game/sprites/v62/masks/**'
+      - 'public/game/customisation/biomasks/**'
       - 'package.json'
       - 'package-lock.json'
       - 'tsconfig.json'
@@ -33,8 +42,12 @@ on:
       - 'types/**'
       - 'tests/**'
       - 'scripts/build-yautja-*color*.py'
+      - 'scripts/build-yautja-extended-pigments.py'
       - 'scripts/qa-*color*.mjs'
+      - 'scripts/qa-pit-personal-appearance.mjs'
+      - 'scripts/audit-yautja-color-coverage.mjs'
       - 'production/yautja-colors-20261207/*.json'
+      - 'production/yautja-colors-continuation-20261207/**'
       - 'public/**/*.json'
       - 'public/assets/user-variants/**'
       - 'public/assets/produced-arsenal/**'
@@ -42,6 +55,11 @@ on:
       - 'public/game/assets/v113/phg/**'
       - 'public/game/assets/v12[5-9]/**'
       - 'public/game/assets/v132/phg-biomask/**'
+      - 'public/game/assets/v3/actors/yautja/hunter/**'
+      - 'public/game/assets/v139/rig-gauntlets/jungle-hunter/**'
+      - 'public/game/sprites/v62/heads/**'
+      - 'public/game/sprites/v62/masks/**'
+      - 'public/game/customisation/biomasks/**'
       - 'package.json'
       - 'package-lock.json'
       - 'tsconfig.json'
@@ -95,8 +113,42 @@ jobs:
             /public/game/assets/v128/phg-platform/
             /public/game/assets/v129/phg-patches/
             /public/game/assets/v132/phg-biomask/
+            /public/game/assets/v3/actors/yautja/hunter/
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/
+            /public/game/sprites/v62/heads/
+            /public/game/sprites/v62/masks/
+            /public/game/sprites/v31/film-plates/city-hunter.png
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/customisation/biomasks/comics/captain-hunter/
+            /public/game/customisation/biomasks/comics/cracked-tusk/
+            /public/game/customisation/biomasks/comics/djinn-hunters-ii/
+            /public/game/customisation/biomasks/comics/djinn-kandahar/
+            /public/game/customisation/biomasks/comics/forest-devil/
+            /public/game/customisation/biomasks/comics/hishinde/
+            /public/game/customisation/biomasks/comics/hive-wars/
+            /public/game/customisation/biomasks/comics/killer-clan/
+            /public/game/customisation/biomasks/comics/mystery-competitor/
+            /public/game/customisation/biomasks/comics/north-am/
+            /public/game/customisation/biomasks/comics/ozarks/
+            /public/game/customisation/biomasks/comics/predator-x/
+            /public/game/customisation/biomasks/comics/sea-hunter/
+            /public/game/customisation/biomasks/comics/see-through-slasher/
+            /public/game/customisation/biomasks/comics/sky-devil/
+            /public/game/customisation/biomasks/comics/splitter/
+            /public/game/customisation/biomasks/comics/springheeled-jack/
+            /public/game/customisation/biomasks/comics/three-mandibled/
+            /public/game/customisation/biomasks/comics/three-spot/
+            /public/game/customisation/biomasks/legacy/biomask-avp2010-claw-avp-2010/
+            /public/game/customisation/biomasks/legacy/biomask-avp2010-serpent-alien-avp-2010-precommande/
+            /public/game/customisation/biomasks/legacy/biomask-avp2010-stalker-demi-masque-avp-2010/
             /production/yautja-colors-20261207/*.json
+            /production/yautja-colors-continuation-20261207/**/*.json
+            /production/yautja-colors-continuation-20261207/expanded-universe/
+            /production/yautja-colors-continuation-20261207/phg/
+            /production/yautja-colors-continuation-20261207/qa/pit/public-asset-paths.txt
             /.github/workflows/yautja-universal-colors.yml
+      - name: Materialize the exact arena and fighter images exercised by the Pit browser check
+        run: sed 's#^#/#' production/yautja-colors-continuation-20261207/qa/pit/public-asset-paths.txt | git sparse-checkout add --stdin
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -110,6 +162,16 @@ jobs:
           "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m pip install --disable-pip-version-check Pillow==13.0.0 numpy==2.3.5
       - name: Verify that all arsenal pigments still match their native PNGs
         run: '"$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-arsenal-colors.py --check'
+      - name: Verify small coloured details and every checked-out modular source
+        run: |
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m unittest discover -s tests -p test_yautja_extended_pigments.py -v
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-extended-pigments.py --check --verify-local
+      - name: Verify the attributed comics, licensed games and PHG reference samples
+        run: |
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m unittest discover -s tests -p test_yautja_expanded_universe_colors.py -v
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-expanded-universe-colors.py --check
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" production/yautja-colors-continuation-20261207/phg/build-continuation.py --check
+          node scripts/audit-yautja-color-coverage.mjs --check
       - name: Verify colours, saves, local overrides and existing renderers
         run: |
           mkdir -p outputs/qa-yautja-universal-colors
@@ -117,6 +179,8 @@ jobs:
             tests/hunter-color-library.test.mjs \
             tests/yautja-archive-colors.test.mjs \
             tests/yautja-arsenal-colors.test.mjs \
+            tests/yautja-extended-pigments.test.mjs \
+            tests/yautja-expanded-universe-colors.test.mjs \
             tests/user-hunter-colors.test.mjs \
             tests/user-hunter-variants.test.mjs \
             tests/hunter-equipment-colors.test.mjs \
@@ -131,6 +195,11 @@ jobs:
             tests/produced-arsenal-save.test.mjs \
             tests/hunter-armor-chromatic-clipping.test.mjs \
             tests/pit-personal-fighter-v147.test.mjs \
+            tests/pit-personal-appearance.test.mjs \
+            tests/pit-fighter-animation.test.mjs \
+            tests/pit-fighter-rendering.test.mjs \
+            tests/pit-finishers-v80.test.mjs \
+            tests/pit-finishers-rendering-v80.test.mjs \
             | tee outputs/qa-yautja-universal-colors/node-tests.txt
       - name: Install Chromium from the locked Playwright version
         run: |
@@ -150,6 +219,10 @@ jobs:
         run: node scripts/qa-user-hunter-colors.mjs --out outputs/qa-yautja-universal-colors/modular-pixels
       - name: Exercise the palette browser, per-part editor and saved appearance
         run: node scripts/qa-hunter-color-library.mjs --out outputs/qa-yautja-universal-colors/palette-ui
+      - name: Exercise the personal Pit fighter with native and modular appearances
+        env:
+          YAUTJA_PIT_COLOR_QA_OUTPUT: outputs/qa-yautja-universal-colors/pit-personal
+        run: node scripts/qa-pit-personal-appearance.mjs
       - name: Preserve test results, screenshots and exact source fingerprints
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

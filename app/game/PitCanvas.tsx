@@ -205,11 +205,12 @@ import { getPitUserVariant, normalizePitUserVariant } from "./systems/pitUserRos
 import { PIT_JUNGLE_FINAL_DUEL_VARIANT, pitTechniqueUnavailableReason } from './systems/pitEquipmentV57';
 import { PIT_FALCONER_RECON_DRONE } from './systems/pitFalconerDrone';
 import type { PitNarrativeResultInput } from './systems/pitNarrativeTrialsV57';
+import type { PitFighterState } from "./systems/pitCombat";
 import jungleFinalArt from './data/pitJungleFinalArtV57.json';
 import PitSelectionFlow, { type PitSelectionFlowHandle } from "./PitSelectionFlow";
 import PitPersonalFighterCardV147, { type PitPersonalFighterPropV147 } from "./PitPersonalFighterCardV147";
-import { drawPitPersonalFighterV147, isPitPersonalFighterArtReadyV147, loadPitPersonalFighterArtV147 } from "./pitPersonalFighterRenderingV147";
-import type { PitFighterArtBank } from "./pitFighterRendering";
+import { drawPitPersonalFighterV147, getPitPersonalFighterBounds, isPitPersonalFighterArtReadyV147, loadPitPersonalFighterArtV147,
+  pitPersonalFighterArtKey, pitPersonalFinisherActorV147, pitPersonalLightColor, preparePitPersonalFighterColors, type PitPersonalFighterArtBank } from "./pitPersonalFighterRenderingV147";
 import {
   PIT_PERSONAL_FIGHTER_BASE_V147, canPitPersonalFighterEnterModeV147, cyclePitPersonalModeV147,
   isPitPersonalFighterLiveV147, pitSlotDisplayNameV147,
@@ -354,7 +355,8 @@ interface PitCanvasProps {
 /** V147: what drawArena needs to paint the personal slot instead of the base art. */
 interface PitPersonalDrawV147 {
   readonly appearance: PitPersonalFighterPropV147["appearance"];
-  readonly bank: PitFighterArtBank | null;
+  readonly loadout: PitPersonalFighterPropV147["loadout"];
+  readonly bank: PitPersonalFighterArtBank | null;
 }
 
 type ImpactFlash = PitImpactFlash;
@@ -593,6 +595,7 @@ function drawTechniqueEffect(
   companionArt: PitCompanionArtBank | null,
   falconerArt: PitFalconerDroneArtBank | null,
   reducedCharacterMotion: boolean,
+  personalAppearance?: PitPersonalFighterPropV147["appearance"],
 ): void {
   const technique = getPitTechniqueDefinitionForEffect(state, effect);
   if (technique.device === 'bolt') {
@@ -612,7 +615,9 @@ function drawTechniqueEffect(
   const y = groundY - box.y - box.height;
   const centerX = x + box.width / 2;
   const centerY = y + box.height / 2;
-  const color = highContrast ? "#ffffff" : TECHNIQUE_DEVICE_COLORS[technique.device];
+  const authoredColor = TECHNIQUE_DEVICE_COLORS[technique.device];
+  const color = highContrast ? "#ffffff" : personalAppearance && effect.ownerSlot === 0 && technique.device === "plasma"
+    ? pitPersonalLightColor(personalAppearance, "plasma", authoredColor) : authoredColor;
   const pulse = 0.72 + Math.sin((state.frame + effect.id * 11) * 0.22) * 0.18;
 
   context.save();
@@ -862,7 +867,7 @@ function drawArena(
   canvas.dataset.pitWorkbookInventoryV107 = JSON.stringify(state.fighters.map(fighter => fighter.workbookDeviceV107 ?? null));
   canvas.dataset.pitWorkbookDevicesDrawnV107 = String(paintedDevicesV107);
   for (const effect of combatEffectsVisible ? state.techniqueEffects : []) {
-    drawTechniqueEffect(context, state, effect, groundY, highContrast, showHitboxes, companionArt, falconerArt, reducedCharacterMotion);
+    drawTechniqueEffect(context, state, effect, groundY, highContrast, showHitboxes, companionArt, falconerArt, reducedCharacterMotion, personalV147?.appearance);
   }
 
   const fighterArtOptions = { simulationFrame: state.frame, combat: state, presentation,
@@ -877,7 +882,20 @@ function drawArena(
   canvas.dataset.pitWorkbookConclusionQualificationV107 = JSON.stringify(sourceSceneV107?.qualification ?? null);
   canvas.dataset.pitWorkbookObjectiveV107 = JSON.stringify(workbookConclusionV107?.session ?? objectiveSessionV107);
   const sourceDrawnV107 = workbookConclusionV107 ? drawPitWorkbookConclusionActorsV107(context, state, workbookConclusionV107, workbookConclusionArtV107, fighterArt, highContrast) : false;
-  const finisherDrawn = finisher ? drawPitFinisherActorsV80(context, state, finisher, fighterArt, highContrast, engineVersion, companionArt, falconerArt) : false;
+  const personalFinisher = personalV147 && isPitPersonalFighterArtReadyV147(personalV147.bank, personalV147.appearance, personalV147.loadout) ? {
+    appliesTo: (fighter: PitFighterState) => fighter.slot === 0 && fighter.definitionId === PIT_PERSONAL_FIGHTER_BASE_V147,
+    bounds: (fighter: PitFighterState, frame: number, floor: number) => getPitPersonalFighterBounds(personalV147.bank, pitPersonalFinisherActorV147(fighter), frame, floor,
+      personalV147.appearance, personalV147.loadout),
+    draw: (ctx: CanvasRenderingContext2D, fighter: PitFighterState, frame: number, floor: number) =>
+      drawPitPersonalFighterV147(ctx, personalV147.bank, pitPersonalFinisherActorV147(fighter), frame, floor, personalV147.appearance,
+        { highContrast, loadout: personalV147.loadout }),
+    effectColor: (family: string, authored: string) => highContrast ? "#ffffff" : family === "plasma"
+      ? pitPersonalLightColor(personalV147.appearance, "plasma", authored) : authored,
+  } : undefined;
+  const finisherDrawn = finisher ? drawPitFinisherActorsV80(context, state, finisher, fighterArt, highContrast, engineVersion, companionArt, falconerArt, personalFinisher) : false;
+  canvas.dataset.pitPersonalFighterV147 = !personalV147 ? "" : personalFinisher ? "campaign-rig-tinted" : "base-art-fallback";
+  canvas.dataset.pitPersonalVariantV147 = personalV147?.bank?.plan.variantId ?? "";
+  canvas.dataset.pitPersonalMissingV147 = JSON.stringify(personalV147?.bank?.missingSources ?? []);
   canvas.dataset.pitFinisherPhase = finisher?.phase ?? 'idle';
   canvas.dataset.pitFinisherFamily = finisher?.profile?.family ?? '';
   canvas.dataset.pitFinisherChoice = String(finisher?.choice ?? '');
@@ -917,7 +935,8 @@ function drawArena(
     // V147: the personal slot paints the campaign rig; the base fighter's
     // published art stays the fallback while the rig is incomplete.
     const personalDrawn = Boolean(personalV147) && fighter.slot === 0 &&
-      drawPitPersonalFighterV147(context, personalV147!.bank, fighter, state.frame, groundY, personalV147!.appearance, { highContrast, accent });
+      drawPitPersonalFighterV147(context, personalV147!.bank, fighter, state.frame, groundY, personalV147!.appearance,
+        { highContrast, accent, loadout: personalV147!.loadout });
     if (fighter.slot === 0) canvas.dataset.pitPersonalFighterV147 = !personalV147 ? "" : personalDrawn ? "campaign-rig-tinted" : "base-art-fallback";
     const bitmapDrawn = personalDrawn || drawPitWorkbookDeviceBodyV107(context, fighterArt, fighter, groundY, {highContrast, accent, ...fighterArtOptions}) || drawPitCombatBitmapFighter(context, fighterArt, fighter, groundY, { highContrast, accent, ...fighterArtOptions });
     const humanCombatant = fighter.definitionId === "theta" || fighter.definitionId === "machiko-noguchi" || Boolean(fighter.variantId) || fighter.definitionId.startsWith("user-") || isPitOriginalFighterIdV56(fighter.definitionId);
@@ -994,7 +1013,8 @@ function drawArena(
     if (fighter.cloakPhase !== "inactive") {
       context.save();
       context.globalAlpha = fighter.cloakPhase === "active" ? 0.82 : 0.58;
-      context.strokeStyle = highContrast ? "#ffffff" : "#72d8c2";
+      context.strokeStyle = highContrast ? "#ffffff" : personalV147 && fighter.slot === 0
+        ? pitPersonalLightColor(personalV147.appearance, "cloak", "#72d8c2") : "#72d8c2";
       context.lineWidth = fighter.cloakPhase === "active" ? 2 : 1;
       context.setLineDash([7, 5]);
       context.lineDashOffset = -(state.frame % 12);
@@ -1321,7 +1341,7 @@ function PitDuelScreen({
   const [rightVariantId, setRightVariantId] = useState<string | null>(null);
   // V147: J1 plays the campaign Yautja over the base fighter (presentation only).
   const [personalSelectedV147, setPersonalSelectedV147] = useState(false);
-  const [personalArtV147, setPersonalArtV147] = useState<PitFighterArtBank | null>(null);
+  const [personalArtV147, setPersonalArtV147] = useState<PitPersonalFighterArtBank | null>(null);
   const personalNameRefV147 = useRef<string | null>(null);
   const [arenaId, setArenaId] = useState<PitArenaId>(narrativeEncounter?.arenaId ?? "the-pit");
   const [arcadeRun, setArcadeRun] = useState<PitArcadeRun | null>(null);
@@ -1580,14 +1600,23 @@ function PitDuelScreen({
     personalNameRefV147.current = personalNameV147;
   }, [personalNameV147]);
   const personalDrawV147 = useMemo<PitPersonalDrawV147 | null>(() => personalLiveV147 && personalFighterV147
-    ? { appearance: personalFighterV147.appearance, bank: personalArtV147 } : null,
+    ? { appearance: personalFighterV147.appearance, loadout: personalFighterV147.loadout, bank: personalArtV147 } : null,
   [personalLiveV147, personalFighterV147, personalArtV147]);
+  const personalArtKeyV147 = useMemo(() => personalFighterV147
+    ? pitPersonalFighterArtKey(personalFighterV147.appearance, personalFighterV147.loadout) : null, [personalFighterV147]);
   useEffect(() => {
-    if (!personalChosenV147 || isPitPersonalFighterArtReadyV147(personalArtV147)) return;
+    if (!personalChosenV147 || !personalFighterV147) return;
+    // A failed selection waits for an explicit retry. Changing the look starts
+    // one new atomic load; an older promise cannot publish over that look.
+    if (personalArtV147?.plan.key === personalArtKeyV147) {
+      void preparePitPersonalFighterColors(personalFighterV147.appearance, personalArtV147.plan);
+      return;
+    }
     let cancelled = false;
-    void loadPitPersonalFighterArtV147().then(bank => { if (!cancelled) setPersonalArtV147(bank); });
+    void loadPitPersonalFighterArtV147(personalFighterV147.appearance, personalFighterV147.loadout)
+      .then(bank => { if (!cancelled) setPersonalArtV147(bank); });
     return () => { cancelled = true; };
-  }, [personalChosenV147, personalArtV147]);
+  }, [personalChosenV147, personalArtV147, personalArtKeyV147, personalFighterV147]);
   const choosePersonalFighterV147 = useCallback(() => {
     if (!personalAvailableV147 || !canPitPersonalFighterEnterModeV147(mode)) return;
     setPersonalSelectedV147(true);
@@ -3110,8 +3139,12 @@ function PitDuelScreen({
   const feralNativeArtPending = feralNativeArtFailed || feralNativeArtStatuses.includes('loading');
   const feralNativeArtStatus = feralNativeArtFailed ? 'missing' : feralNativeArtStatuses.includes('loading')
     ? 'loading' : feralNativeArtStatuses.includes('ready') ? 'ready' : 'not-required';
+  const personalArtPendingV147 = Boolean(personalDrawV147 && !isPitPersonalFighterArtReadyV147(personalDrawV147.bank,
+    personalDrawV147.appearance, personalDrawV147.loadout));
+  const personalArtFailedV147 = personalArtPendingV147 && personalArtV147?.plan.key === personalArtKeyV147
+    && Boolean(personalArtV147.missingSources.length);
   const matchAssetsPending = combat !== null && (
-    houndArtPending || falconerArtPending || feralNativeArtPending ||
+    houndArtPending || falconerArtPending || feralNativeArtPending || personalArtPendingV147 ||
     ((combat.rules.normalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V109 || combat.rules.normalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V112) && workbookThrowArtReadinessV109 !== 'ready') ||
     ((combat.rules.normalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V107 || (combat.rules.normalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V109 || combat.rules.normalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V112)) && !workbookDeviceArtV107?.ready) ||
     suppliedFighterArtFailed || (objectiveSessionV107 !== null && (!workbookConclusionArtReadyV107 || !workbookConclusionActorsReadyV107)) ||
@@ -3915,7 +3948,9 @@ function PitDuelScreen({
           onPlayerVariantChange={setLeftVariantId} onOpponentVariantChange={setRightVariantId}
           locked={runTransitionSelectionLocked} imposed={mode === "arcade" || mode === "circuit" || mode === "descent"}
           eventOnly={Boolean(mode === "descent" && previewDescentNode && !previewDescentNode.opponentId)}
-          playerPreview={personalChosenV147 && personalFighterV147 ? <PitPersonalFighterCardV147 personal={personalFighterV147} /> : <FighterCard fighterId={leftId} variantId={leftVariantId} trackerTechnique={previewTrackerTechnique} side="GAUCHE" paletteOverride={equippedArcadeCosmetic?.palette} />}
+          playerPreview={personalChosenV147 && personalFighterV147 ? <PitPersonalFighterCardV147 personal={personalFighterV147}
+            artStatus={personalArtV147?.plan.key !== personalArtKeyV147 ? "loading" : personalArtV147.ready ? "ready" : "missing"}
+            onRetry={() => setPersonalArtV147(null)} /> : <FighterCard fighterId={leftId} variantId={leftVariantId} trackerTechnique={previewTrackerTechnique} side="GAUCHE" paletteOverride={equippedArcadeCosmetic?.palette} />}
           personalOption={personalAvailableV147 && personalFighterV147 ? { name: personalFighterV147.name, selected: personalChosenV147, available: canPitPersonalFighterEnterModeV147(mode) } : null}
           onPersonalSelect={choosePersonalFighterV147}
           opponentPreview={mode === "descent" && previewDescentNode && !previewDescentNode.opponentId ? <article className={styles.descentEventCard}><span className={styles.sideLabel}>BRANCHE</span><strong>{previewDescentNode.relicId ? PIT_DESCENT_RELICS[previewDescentNode.relicId].name : "Récupération rituelle"}</strong><p>{previewDescentNode.relicId ? PIT_DESCENT_RELICS[previewDescentNode.relicId].description : "+" + previewDescentNode.recoveryHealth + " santé de Descente"}</p><small>Aucun résultat de combat n’est forgé pour cet étage.</small></article> : <FighterCard fighterId={previewRightId} variantId={previewRightId === rightId ? rightVariantId : null} trackerTechnique={previewTrackerTechnique} side="DROITE" />}
@@ -4465,8 +4500,9 @@ function PitDuelScreen({
         {activeAriaAnnouncement}
       </div>
       {matchAssetsPending ? <div className={styles.matchLoading} role="status" aria-live="polite" data-pit-match-loading="true">
-        <strong>{houndArtFailed ? "IMAGE DU CHIEN INDISPONIBLE" : falconerArtFailed ? "IMAGE DU CAPTEUR INDISPONIBLE" : feralNativeArtFailed ? "ANIMATIONS DE FERAL INDISPONIBLES" : suppliedFighterArtFailed ? "IMAGE DU CHASSEUR INDISPONIBLE" : "CHARGEMENT DU COMBAT"}</strong>
-        <span>{houndArtFailed ? "Une vue du Hellhound manque. Combat suspendu : aucun chien de remplacement ni attaque invisible." : falconerArtFailed ? "Une vue native du drone manque. Le duel reste suspendu, sans capteur invisible ni forme de remplacement." : feralNativeArtFailed ? "Une vue native des actions de Feral manque. Le duel reste suspendu jusqu’au chargement des deux directions." : suppliedFighterArtFailed ? "La variante choisie n’a pas pu être chargée. Le duel reste en pause, sans personnage de remplacement." : "Préparation des combattants et des plans de l’arène. Le chronomètre est en pause."}</span>
+        <strong>{personalArtFailedV147 ? "APPARENCE PERSONNELLE INDISPONIBLE" : houndArtFailed ? "IMAGE DU CHIEN INDISPONIBLE" : falconerArtFailed ? "IMAGE DU CAPTEUR INDISPONIBLE" : feralNativeArtFailed ? "ANIMATIONS DE FERAL INDISPONIBLES" : suppliedFighterArtFailed ? "IMAGE DU CHASSEUR INDISPONIBLE" : "CHARGEMENT DU COMBAT"}</strong>
+        <span>{personalArtFailedV147 ? "Une pièce de ton apparence n’a pas pu être chargée. Ta sélection est conservée et le chronomètre reste en pause." : personalArtPendingV147 ? "Préparation de toutes les pièces et couleurs de ton Yautja. Le chronomètre est en pause." : houndArtFailed ? "Une vue du Hellhound manque. Combat suspendu : aucun chien de remplacement ni attaque invisible." : falconerArtFailed ? "Une vue native du drone manque. Le duel reste suspendu, sans capteur invisible ni forme de remplacement." : feralNativeArtFailed ? "Une vue native des actions de Feral manque. Le duel reste suspendu jusqu’au chargement des deux directions." : suppliedFighterArtFailed ? "La variante choisie n’a pas pu être chargée. Le duel reste en pause, sans personnage de remplacement." : "Préparation des combattants et des plans de l’arène. Le chronomètre est en pause."}</span>
+        {personalArtFailedV147 && <button type="button" data-pit-personal-art-retry onClick={() => setPersonalArtV147(null)}>Réessayer mon apparence</button>}
         {houndArtFailed && <button type="button" data-pit-hound-retry onClick={() => setCompanionArtRetry(value => value + 1)}>Réessayer le Hellhound</button>}
         {falconerArtFailed && <button type="button" data-pit-falconer-retry onClick={() => { setFalconerArt(null); setFalconerArtRetry(value => value + 1); }}>Réessayer le capteur</button>}
         {feralNativeArtFailed && <button type="button" data-pit-feral-art-retry onClick={() => { setFighterArt(null); setFighterArtRetry(value => value + 1); }}>Réessayer les animations de Feral</button>}
