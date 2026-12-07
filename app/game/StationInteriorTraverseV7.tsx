@@ -21,7 +21,7 @@ export default function StationInteriorTraverseV7({
 }:{
   room: StationRoomSpecV6; rooms: readonly StationRoomSpecV6[];
   stationId:string; completedServiceIds:readonly string[]; disabled: boolean;
-  onEnterRoom:(roomId:StationRoomV6)=>void;
+  onEnterRoom:(roomId:StationRoomV6, point:StationWalkPointV7)=>void;
   onCounterNearChange?: (near:boolean)=>void;
   onPositionChange?: (point:StationWalkPointV7)=>void;
   onServicesNearChange?: (ids:readonly string[])=>void;
@@ -73,6 +73,7 @@ export default function StationInteriorTraverseV7({
         autoRoute.current=[];
         const moved=stationWalkStepV7(positionRef.current,{x,y},dt,obstacles);
         positionRef.current=moved;
+        onPositionChange?.(moved);
         setPosition(moved);
         if(x<-.15)setFacing("left");
         if(x>.15)setFacing("right");
@@ -134,7 +135,7 @@ export default function StationInteriorTraverseV7({
     if(reachable(target)){
       autoRoute.current=[];
       setGuidance(null);
-      onEnterRoom(target);
+      onEnterRoom(target,positionRef.current);
       return;
     }
     const door=doors.find(item=>item.target===target);
