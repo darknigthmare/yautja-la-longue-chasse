@@ -585,5 +585,23 @@
   "unqualifiedTypecheckAttempt": "typecheck-catalogues.json",
   "finalSourceCheck": "final-source-check.json",
   "deliveryFiles": "delivery-file-checks.json",
-  "paintedCannonAxisReview": "narin-painted-axis/native-and-rendered-axis.json"
+  "paintedCannonAxisReview": "narin-painted-axis/native-and-rendered-axis.json",
+  "ciFollowup": {
+    "initialPublishedCommit": "e4cd38e01e1b272a7a79e1d3af659d9664103032",
+    "initialGithubRuns": "ci-followup/github-initial.json",
+    "arsenalSparseRecheck": "ci-arsenal-sparse-recheck.json",
+    "arsenalDependencyRegression": {
+      "uniqueCases": 1,
+      "passed": 1,
+      "failed": 0
+    },
+    "phgV182Recheck": "ci-followup/phg-v182-receipt.json",
+    "note": "Supplementary CI repair results are separate from the 92 unique series03 cases. Final GitHub status is published on PR265; original runtime, assets and catalogue bytes are unchanged by the CI fixes.",
+    "liveChecks": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/265/checks",
+    "phgV182Regression": {
+      "uniqueCases": 11,
+      "passed": 11,
+      "failed": 0
+    }
+  }
 }

@@ -17,6 +17,23 @@ on:
       - 'public/assets/produced-arsenal/**'
       - 'public/assets/user-variants/series02-radiant-equipment/**'
       - 'public/assets/user-variants/series02-radiant-dreads-ref.webp'
+      - 'production/user-variants-series03/reference-inventory.json'
+      - 'production/user-variants-series03/layouts/series03-black-bronze-biomask.json'
+      - 'production/user-variants-series03/layouts/series03-ivory-gold-engraved-mask.json'
+      - 'production/user-variants-series03/layouts/series03-white-slotted-tusk-mask.json'
+      - 'production/user-variants-series03/generated/series03-black-bronze-biomask-kit.png'
+      - 'production/user-variants-series03/generated/series03-ivory-gold-engraved-mask-kit.png'
+      - 'production/user-variants-series03/generated/series03-white-slotted-tusk-mask-kit.png'
+      - 'production/user-variants-series03/source/ed957ff7fe612189d905611bc203a39e.webp'
+      - 'production/user-variants-series03/source/f4d7ff8ef77c3e2244007d7dd8485f88.webp'
+      - 'production/user-variants-series03/source/73fab9a788735aab373938cffb84ae9c.webp'
+      - 'public/assets/user-variants/series03-black-bronze-biomask/**'
+      - 'public/assets/user-variants/series03-ivory-gold-engraved-mask/**'
+      - 'public/assets/user-variants/series03-white-slotted-tusk-mask/**'
+      - 'public/assets/user-variants/series03-black-bronze-biomask-ref.webp'
+      - 'public/assets/user-variants/series03-ivory-gold-engraved-mask-ref.webp'
+      - 'public/assets/user-variants/series03-white-slotted-tusk-mask-ref.webp'
+      - 'tests/produced-arsenal-ci-inputs.test.mjs'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   push:
@@ -37,6 +54,23 @@ on:
       - 'public/assets/produced-arsenal/**'
       - 'public/assets/user-variants/series02-radiant-equipment/**'
       - 'public/assets/user-variants/series02-radiant-dreads-ref.webp'
+      - 'production/user-variants-series03/reference-inventory.json'
+      - 'production/user-variants-series03/layouts/series03-black-bronze-biomask.json'
+      - 'production/user-variants-series03/layouts/series03-ivory-gold-engraved-mask.json'
+      - 'production/user-variants-series03/layouts/series03-white-slotted-tusk-mask.json'
+      - 'production/user-variants-series03/generated/series03-black-bronze-biomask-kit.png'
+      - 'production/user-variants-series03/generated/series03-ivory-gold-engraved-mask-kit.png'
+      - 'production/user-variants-series03/generated/series03-white-slotted-tusk-mask-kit.png'
+      - 'production/user-variants-series03/source/ed957ff7fe612189d905611bc203a39e.webp'
+      - 'production/user-variants-series03/source/f4d7ff8ef77c3e2244007d7dd8485f88.webp'
+      - 'production/user-variants-series03/source/73fab9a788735aab373938cffb84ae9c.webp'
+      - 'public/assets/user-variants/series03-black-bronze-biomask/**'
+      - 'public/assets/user-variants/series03-ivory-gold-engraved-mask/**'
+      - 'public/assets/user-variants/series03-white-slotted-tusk-mask/**'
+      - 'public/assets/user-variants/series03-black-bronze-biomask-ref.webp'
+      - 'public/assets/user-variants/series03-ivory-gold-engraved-mask-ref.webp'
+      - 'public/assets/user-variants/series03-white-slotted-tusk-mask-ref.webp'
+      - 'tests/produced-arsenal-ci-inputs.test.mjs'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
   workflow_dispatch:
@@ -74,6 +108,26 @@ jobs:
             /public/assets/produced-arsenal/
             /public/assets/user-variants/series02-radiant-equipment/
             /public/assets/user-variants/series02-radiant-dreads-ref.webp
+            /production/user-variants-series03/reference-inventory.json
+            /production/user-variants-series03/layouts/series03-black-bronze-biomask.json
+            /production/user-variants-series03/layouts/series03-ivory-gold-engraved-mask.json
+            /production/user-variants-series03/layouts/series03-white-slotted-tusk-mask.json
+            /production/user-variants-series03/generated/series03-black-bronze-biomask-kit.png
+            /production/user-variants-series03/generated/series03-ivory-gold-engraved-mask-kit.png
+            /production/user-variants-series03/generated/series03-white-slotted-tusk-mask-kit.png
+            /production/user-variants-series03/source/ed957ff7fe612189d905611bc203a39e.webp
+            /production/user-variants-series03/source/f4d7ff8ef77c3e2244007d7dd8485f88.webp
+            /production/user-variants-series03/source/73fab9a788735aab373938cffb84ae9c.webp
+            /public/assets/user-variants/series03-black-bronze-biomask/
+            /public/assets/user-variants/series03-ivory-gold-engraved-mask/
+            /public/assets/user-variants/series03-white-slotted-tusk-mask/
+            /public/assets/user-variants/series03-black-bronze-biomask-ref.webp
+            /public/assets/user-variants/series03-ivory-gold-engraved-mask-ref.webp
+            /public/assets/user-variants/series03-white-slotted-tusk-mask-ref.webp
+            /tests/produced-arsenal-ci-inputs.test.mjs
+            /.github/workflows/produced-arsenal-assets.yml
             /scripts/build-produced-arsenal-manifest.py
+      - name: Verify that CI includes every standalone equipment input
+        run: node --test tests/produced-arsenal-ci-inputs.test.mjs
       - name: Verify coverage, PNG integrity and catalogue freshness
         run: python3 scripts/build-produced-arsenal-manifest.py --check
