@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Premier raccord runtime (PR #272, à qualifier) :** [repli physique et cargaison récupérée](SYS01-REPLI-PHYSIQUE-R1.md). Ce lot implémente uniquement un chemin de repli sans victoire Apex. L'ensemble du système SYS-01 reste **partiel** et ses recettes de validation doivent être exécutées avant qualification. Les proies fugitives inter-régions/planètes, rivaux et événements différés restent ouverts.
+
 > **Périmètre et priorité.** La chasse n'est pas un niveau qui finit à zéro point de vie : c'est une opération de terrain dont la proie, le terrain, le clan et la mémoire changent jusqu'au retour du trophée.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [HuntCanvas.tsx](../../../app/game/HuntCanvas.tsx) · [activeHuntSave.ts](../../../app/game/systems/activeHuntSave.ts) · [BIBLE_DE_CAMPAGNE.md](../../../docs/campagne/BIBLE_DE_CAMPAGNE.md) · [AVENANT_REPRISE_CHASSE_BIBLE_20261109.md](../../../docs/campagne/AVENANT_REPRISE_CHASSE_BIBLE_20261109.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.
