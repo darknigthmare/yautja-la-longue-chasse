@@ -1,5 +1,6 @@
 import type { HunterAppearance, Loadout, MissionId, RankId, SaveGame } from "../types";
 import { rankIndexV166 } from "./honorProgressionV166";
+import { galacticChronologyV1, HISTORICAL_AVP_EVENT_YEAR_V1 } from './galacticChronologyV1';
 
 /**
  * Known Young Blood figures & original memorial candidates.
@@ -607,9 +608,15 @@ export const KNOWN_YOUNG_BLOOD_DEFERRED_V1 = [
   { sourceId:"chopper", status:"deceased", reason:"Young Blood décédé dans AVP 2004 ; mémoire uniquement." },
   { sourceId:"temple-guard", status:"unit-designation", reason:"Temple Guard est un rôle, pas un héros personnel automatiquement recrutable." },
 ] as const;
-type CandidateSaveV1=Pick<SaveGame,"createdAt"|"profile"|"justice"|"missionProgress"|"warpEpochsV165">;
+type CandidateSaveV1=Pick<SaveGame,"createdAt"|"spaceRoutesV159"|"profile"|"justice"|"missionProgress"|"warpEpochsV165">;
 export function knownYoungBloodGateV1(save:CandidateSaveV1,id:KnownYoungBloodIdV1):string|null {
   const profile=knownYoungBloodProfileV1(id)!;
+  const year=galacticChronologyV1(save).year;
+  if(profile.sourceStatus.startsWith("original-memorial")){
+    if(year===null) return "Aucune ligne galactique datée : le mémorial n'est pas disponible avant l'accès spatial.";
+    if(year<HISTORICAL_AVP_EVENT_YEAR_V1)
+      return profile.sourceCharacter+" est encore vivant à cette époque. Son propre contrat existe jusqu'au départ pour Bouvetøya ; la mémoire et le représentant original apparaîtront ensuite.";
+  }
   const earned=save.profile.acquiredRankIdV166??save.profile.rankId;
   if(rankIndexV166(earned)<rankIndexV166(profile.requiredRank as RankId))return "Rang "+profile.requiredRank+" reconnu requis pour la rencontre.";
   if(save.profile.honor<profile.minimumHonor)return "Honneur de chasse insuffisant (minimum "+profile.minimumHonor+").";
