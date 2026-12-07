@@ -4,7 +4,7 @@
 
 ## État de la livraison réelle
 
-Lire d'abord **[V3 — Code raccordé, limites et tests](livraison-code-intermediaire-v3.md)** avant de qualifier un élément de jouable. La PR a ajouté des interfaces et actions contrôlées dans les six domaines, mais **les 120 chapitres de loyauté restent non implémentés**. Les couleurs de pigments ne sont pas un éditeur génétique ; les plans de véhicules ne sont pas une carrosserie modulaire.
+Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economie-acquisitions-niveaux-statistiques-v4.md)** puis **[V3 — Code raccordé, limites et tests](livraison-code-intermediaire-v3.md)** avant de qualifier un élément de jouable. La PR a ajouté des interfaces et actions contrôlées dans les six domaines, mais **les 120 chapitres de loyauté restent non implémentés**. Les couleurs de pigments ne sont pas un éditeur génétique ; les plans de véhicules ne sont pas une carrosserie modulaire.
 
 ## Démarrer
 
@@ -12,6 +12,12 @@ Lire d'abord **[V3 — Code raccordé, limites et tests](livraison-code-intermed
 2. **[Matrice de factions et de recrutement rare](matrice-recrutement-rare-et-factions-v1.md)** — Chasseur / Enforcer / Bad Blood, JusticeDeclaration distincte de l'affiliation et du mandat, quêtes spécifiques, absence de « vente d'individu ».
 3. **[Bible des Acolytes, héritiers et missions de loyauté](acolytes-loyaute-heritage-narration-v2.md)** — mort du personnage historique ≠ résurrection ; nouveau membre de clan original, quête de vengeance, six chapitres, conséquences, IA, dialogue, animation, QA.
 4. **[Personnages connus et vivants : loyauté propre](recrues-connues-loyaute-et-transmission-v2.md)** — audit de survie/époque, recrutement temporaire ou permanent, mentor/chef non rétrogradé, six quêtes sur mesure avant d'être considéré jouable.
+
+## Catalogue technique V4
+
+- **[Économie, 15 modes d'acquisition, niveau/rareté/stats](economie-acquisitions-niveaux-statistiques-v4.md)** : sources, voies en place et manquants de chaque domaine.
+- **Catalogue de jeu :** acquisitionProgressionV1.ts construit une fiche pour chaque modèle connu et lit uniquement les états natifs ; AcquisitionProgressionPanelV1.tsx est consultable sur le Clan Ship. Les niveaux 1–50 et indices de coque restent de **l'équilibrage proposé**, non du gameplay déjà connecté.
+- **[Tests du catalogue](../../tests/acquisition-progression-v1.test.mjs)** : refus des faux droits, prix effectifs, tous domaines, stats et provenance ; contrôle CI encore à confirmer.
 
 ## Catalogues scénaristiques structurés (tous `design-only`)
 
@@ -26,8 +32,8 @@ Lire d'abord **[V3 — Code raccordé, limites et tests](livraison-code-intermed
 
 ## Suivi et validations
 
-- [Backlog CSV pour Excel : 170 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
-- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 170 tâches et ID uniques.
+- [Backlog CSV pour Excel : 220 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
+- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 220 tâches et ID uniques.
 - **Preuves statiques du connecteur** : fichiers JSON et CSV relus et cohérence structurelle contrôlée. Les tests Node et le parcours navigateur **ne sont pas déclarés exécutés** par les documents.
 - **Excel et bibles** : `docs/YAUTJA_V112_SUIVI.xlsx` et classeurs précédents, bible V6 et suivi Clan War V140 restent sources à rapprocher **cellule par cellule** par les futures tâches INT-009/KNOWN-001 ; ne jamais écrire « Excel entièrement intégré » sur la base de cette PR.
 
