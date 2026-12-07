@@ -90,6 +90,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
         sprint: held("ShiftLeft") || held("ShiftRight") || held("sprint") || !!pad?.buttons[7]?.pressed,
         interact: held("KeyE") || held("Space") || held("interact") || !!pad?.buttons[0]?.pressed,
         cloak: held("KeyC") || held("cloak") || !!pad?.buttons[4]?.pressed,
+        repel: held("KeyF") || held("KeyJ") || held("repel") || !!pad?.buttons[2]?.pressed,
       };
       if (input.forward !== input.backward) setFacing(input.forward ? 1 : -1);
       setState(previous => stepBoardingEscapeV2(previous, input, dt));
@@ -115,6 +116,8 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     else if (state.status === "docked") soundRef.current?.("objective");
     else if (state.event.includes("Vapeur")) soundRef.current?.("hit");
     else if (state.event.includes("Verrou")) soundRef.current?.("field-secure");
+    else if (state.event.includes("Adversaire repoussé")) soundRef.current?.("slash");
+    else if (state.event.includes("hostile survivant contourné")) soundRef.current?.("cloak-on");
     else if (state.event.includes("Cloison")) soundRef.current?.("vacuum-impact");
   }, [state.event, state.status]);
 
@@ -134,6 +137,8 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     "calc(36% + " + ((routeX - state.progress) * PIXELS_PER_WORLD_UNIT).toFixed(2) + "px)";
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
+  const contact = state.contacts.find(enemy => enemy.status === "active" &&
+    Math.abs(enemy.at - state.progress) <= 100) ?? null;
   const blockingHazard = pending && (pending.kind === "bulkhead" || pending.kind === "security") &&
     state.progress >= pending.at - 75 &&
     state.progress <= pending.at + 35 ? pending : null;
@@ -175,6 +180,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       <span>État du chasseur : {state.integrity}%</span>
       <span>Camouflage : {state.energyPercent}% {state.cloaked ? "· actif" : ""}</span>
       <span>Alertes réelles de l'équipage : {state.hostileAlerts}</span>
+      <span>Adversaires survivants sur le trajet : {state.contacts.filter(enemy => enemy.status === "active").length}</span>
       <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
       <span>{sabotage ? "Sabotage : " + (state.method === "overload" ? "Surcharge immédiate" :
         state.method === "delayed" ? "Surcharge différée" : "Charges de démolition") : "Retour normal · sans explosion"}</span>
@@ -199,6 +205,13 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
           bottom: 42 + (world.floorY - hazard.y - hazard.height) * PIXELS_PER_WORLD_UNIT,
           width: Math.max(12, hazard.width * PIXELS_PER_WORLD_UNIT),
           height: Math.max(14, hazard.height * PIXELS_PER_WORLD_UNIT) }} />)}
+      {state.contacts.filter(enemy => enemy.status === "active" &&
+        Math.abs(enemy.at - state.progress) < 630).map(enemy =>
+        <div className={styles.escapeStageContact} key={enemy.id}
+          aria-hidden="true" data-contact-kind={enemy.kind}
+          style={{ left: screenX(enemy.at) }}>
+          <span>{enemy.kind === "human" ? "H" : enemy.kind === "yautja" ? "Y" : "?"}</span>
+        </div>)}
       {sabotage && <div className={styles.escapeEmergencyLamp} aria-hidden="true" />}
       <div className={styles.escapeStageGround} aria-hidden="true" />
       {pending && Math.abs(pending.at - state.progress) < 560 && (
@@ -239,6 +252,15 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
         pending?.kind === "sentry" && Math.abs(pending.at - state.progress) < 180 ?
           "Tourelle armée : maintien du camouflage recommandé." : "Direction : sas d'amarrage du chasseur."}</strong>
       <p>{state.event}</p>
+      {contact && <p data-boarding-survivor={contact.id}>
+        {contact.kind === "human" ? "Combattant survivant" :
+          contact.kind === "yautja" ? "Chasseur adverse survivant" : "Créature hostile survivante"} ·
+        {contact.status === "active" ? " Maintenir F / X pour repousser. " : ""}
+        {contact.kind === "human" ? "Camouflage possible." :
+          "Camouflage seul insuffisant face aux sens de cette proie."}
+      </p>}
+      {contact && <progress aria-label="Riposte contre un hostile survivant"
+        value={contact.encounterSeconds} max={.65 + contact.healthRatio * 1.15} />}
       {blockingHazard && <progress aria-label="Ouverture du passage" value={state.cuttingSeconds} max={blockingHazard.holdSeconds} />}
     </div>
     <div className={styles.escapeControls}>
@@ -247,10 +269,11 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       <button type="button" {...hold("sprint")}>Sprint · Maj</button>
       <button type="button" {...hold("interact")}>Forcer / pirater · E</button>
       <button type="button" {...hold("cloak")}>Camouflage · C</button>
+      <button type="button" {...hold("repel")}>Repousser · F / X</button>
     </div>
     <p className={styles.escapeHelp}>Maintiens D ou → pour avancer, Maj pour sprinter, E près d'une porte pour l'ouvrir.
       Échap ou Start permet de suspendre et reprendre la simulation sans perdre le temps restant.
-      Manette : stick horizontal, gâchette droite, A pour interagir, LB pour se camoufler.
+      Manette : stick horizontal, gâchette droite, A pour interagir, X pour repousser, LB pour se camoufler.
       Maintiens C pour traverser une tourelle en restant invisible, mais conserve suffisamment d'énergie.
       Les touches tactiles se maintiennent.
       Le chrono se suspend si la fenêtre n'est plus active.</p>

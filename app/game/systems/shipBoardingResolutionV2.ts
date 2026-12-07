@@ -260,7 +260,7 @@ export function stepBoardingEscapeV2(
     if (progress < threshold || state.progress > hostile.at + 24) continue;
     const canEvade = cloaked && hostile.kind === "human";
     if (canEvade && progress >= threshold) {
-      contacts = contacts.map((contact, n) => n === index ? { ...contact, status: "evaded" } : contact);
+      contacts = contacts.map((contact, n) => n === index ? { ...contact, status: "evaded" as const } : contact);
       event = "Camouflage : hostile survivant contourné sans nouvel affrontement.";
       continue;
     }
@@ -271,7 +271,7 @@ export function stepBoardingEscapeV2(
       const required = .65 + hostile.healthRatio * 1.15;
       if (encounterSeconds >= required) {
         contacts = contacts.map((contact, n) => n === index ?
-          { ...contact, status: "repelled", encounterSeconds: required, retaliationSeconds: 0 } : contact);
+          { ...contact, status: "repelled" as const, encounterSeconds: required, retaliationSeconds: 0 } : contact);
         event = "Adversaire repoussé dans la coursive. Aucun trophée supplémentaire.";
       } else {
         const retaliation = retaliationSeconds >= 1.8 ? 0 : retaliationSeconds;

@@ -112,14 +112,16 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const selectDeparture = (decision: "leave" | "claim") => {
     if (!baseResult) return;
     setDepartureChoice(decision);
-    setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach, baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2));
+    setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach, baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
+      baseResult.survivingHostilesV3 ?? []));
     setPhase("escape");
   };
   const sabotage = () => {
     if (!baseResult) return;
     setDepartureChoice(null);
     const state = prepareBoardingEscapeV2(briefing.decks, seed, method, effectiveApproach,
-      baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2);
+      baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
+      baseResult.survivingHostilesV3 ?? []);
     setEscape(state);
     setPhase("escape");
   };

@@ -213,3 +213,15 @@
 .escapePaused { display:grid; gap:4px; padding:12px 16px; background:#273b3e;
   color:#ddf0ec; border:1px solid #90adaa; margin:9px 0; }
 .escapeShell[data-escape-paused="true"] .escapeStage { filter:saturate(.6) brightness(.65); }
+
+/* Actual outbound living enemies can be encountered again in the return route.
+   Marker = gameplay placeholder, never a new source-authentic sprite or kill. */
+.escapeStageContact { position:absolute; z-index:2; bottom:40px; width:24px;
+  height:105px; border:2px solid #c06f58; border-radius:12px 12px 4px 4px;
+  background:linear-gradient(90deg,#363330,#665040,#29272b);
+  transform:translateX(-50%); display:grid; place-items:center;
+  color:#f0d7b1; font-weight:700; font-size:12px; box-shadow:0 0 15px #ae492e77; }
+.escapeStageContact[data-contact-kind="yautja"] { width:33px; height:125px;
+  border-color:#a9b29a; background:linear-gradient(90deg,#252f2c,#575c4c,#1c2924); }
+.escapeStageContact[data-contact-kind="beast"] { width:50px; height:65px;
+  border-radius:50% 40% 3px 4px; background:linear-gradient(90deg,#2c3932,#5b6856,#1d2729); }
