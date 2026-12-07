@@ -58,6 +58,13 @@ test("dog adoption requires marks and physical kennel, then tracks its actual id
     "invalid kennel must not be silently reset to an empty shop");
   const future={...rich,houndsV147:{version:99,hounds:[]}};
   assert.equal(find(future,"hound","original-companion-01","shop").state,"unverifiable");
+  const malformed={...rich,houndsV147:{version:1,hounds:[{invalid:true}]}};
+  assert.equal(find(malformed,"hound","original-companion-01","shop").state,"unverifiable",
+    "malformed dog cannot be skipped and replaced by a free kennel slot");
+  const duplicated={...rich,houndsV147:{...dog.state,
+    hounds:[dog.state.hounds[0],structuredClone(dog.state.hounds[0])]}};
+  assert.equal(find(duplicated,"hound","original-companion-01","shop").state,"unverifiable",
+    "duplicate old IDs cannot create more space or a second physical dog");
 });
 
 test("mobility, future saves and non-implemented mounts never gain a remote grant",()=>{
