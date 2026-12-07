@@ -235,3 +235,29 @@ export function matchingShipBoardingResumeV4(
     snapshot.atLeg === contact.atLeg && snapshot.shipClassId === contact.shipClassId &&
     snapshot.seed === contact.seed ? snapshot : null;
 }
+
+/** Reconstruct the exact physical deck ordering before accepting a recovered
+ * checkpoint. Structural validation alone must not trust a shortened path
+ * drawn by a tampered or mismatched archive. */
+export function resumeMatchesAuthoredRouteV4(
+  snapshot: ShipBoardingResumeV4, authoredDecks: readonly {
+    kind: string; label: string; width: number;
+  }[],
+): boolean {
+  if (!authoredDecks.length || authoredDecks.length !== snapshot.escape.route.length) return false;
+  let cursor = 0;
+  const reverse = [...authoredDecks].reverse();
+  for (let i = 0; i < reverse.length; i++) {
+    const deck = reverse[i], saved = snapshot.escape.route[i];
+    if (!Number.isFinite(deck.width) || deck.width <= 0 ||
+      saved.kind !== deck.kind || saved.label !== deck.label ||
+      saved.from !== cursor || saved.to !== cursor + deck.width) return false;
+    cursor += deck.width;
+  }
+  if (cursor !== snapshot.escape.distance) return false;
+  if (snapshot.escape.mission === "sabotage") {
+    const engine = snapshot.escape.route.find(deck => deck.kind === "engine-room" || deck.kind === "bridge");
+    if (!engine || snapshot.escape.armingAt !== Math.round((engine.from + engine.to) / 2)) return false;
+  }
+  return true;
+}
