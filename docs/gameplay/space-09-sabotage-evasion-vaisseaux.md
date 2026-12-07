@@ -43,3 +43,13 @@ Après un combat HuntCanvas gagné sur une coque ennemie abordée, le chasseur d
 Les couloirs de fuite sont actuellement une scène latérale originale basée sur les compartiments de la coque. Ce n'est pas encore un deuxième niveau HuntCanvas vertical complet, avec escorte et nouvelles vagues de boss. Les gardes de secours utilisent des zones d'alerte et de dégâts, pas une IA USCM militaire complète. L'explosion reste une cinématique originale stylisée, et non le rendu 1:1 des vaisseaux historiques. Les véhicules propres aux films, animations d'ascenseurs/sas haut de gamme, pièces séparées, tirs et SFX multicanaux et persistance complète des dommages de coque restent à produire.
 
 **Statut QA : modifications et tests committés dans la PR, mais aucune réussite de tests Node/TypeScript/lint/build/browser n'est attestée ici. Pas de merge ou de publication Vercel.**
+
+## Correctif depuis SPACE-10 — le retour intact est lui aussi une vraie mission
+
+Le scénario de **retrait sans sabotage** n'est plus une sortie instantanée du menu de décision. Après la victoire en abordage, les deux choix passent par un **trajet physique de retour à la navette**. Le retrait intact n'a ni bombe ni compte à rebours et possède sa propre cinématique de départ où la coque adverse demeure visible et entière.
+
+L'échec d'un retour sans sabotage porte désormais le sort **lost-on-retreat**, distinct de **lost-in-blast**. Le chronomètre du sabotage reste obligatoire pour les scènes de destruction. Les deux issues sont consignées sans double attribution d'un trophée ou d'une coque ennemie.
+
+Le retour inclut marche accroupie, gardes spécifiques (marines, synthétiques, Bad Blood), capteurs/renforts selon alerte, véritable lecture des fuites de pression des plans V5, isolation par les sas et réparations locales par les mêmes dalles de pression que HuntCanvas. Ces étapes sont détaillées dans [SPACE-10](space-10-retour-abordage-pression-equipages.md).
+
+**Limite de production inchangée :** il ne s'agit pas encore d'une reconstitution 1:1, ni d'une extraction multietage complète utilisant tous les ascenseurs V8. Les tests V10 et la recette navigateur sont encore à faire sur un checkout capable de les exécuter.
