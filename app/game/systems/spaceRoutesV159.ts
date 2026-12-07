@@ -557,6 +557,12 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       ...(result.purchase ? { stationPurchaseV6: result.purchase } : {}) };
   }
 
+  // A stationary dock is an actual location. No survey, patrol watching,
+  // signal collection, new hunt or route step can be performed while its
+  // compartment journal is active. Undock through the station action above.
+  if (state.stationPortV6?.active)
+    return deny('Désamarre le vaisseau de la station avant toute action spatiale.');
+
   if (action.kind === 'space-hunt-start' || action.kind === 'space-hunt-settle' ||
       action.kind === 'space-hunt-cancel') {
     if (!context.ship.owned || !context.ship.shipId || context.ship.docked)
