@@ -6,6 +6,8 @@ import type { CompanionResidenceState } from './companionResidence';
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
 import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, isRareHuntCompanionV1 } from './rareHuntCompanionsV1';
+import { HISTORICAL_YOUNG_BLOODS_V1, historicalYoungBloodV1, historicalYoungBloodAppearanceV1,
+  historicalYoungBloodLoadoutV1, isHistoricalYoungBloodV1 } from './historicalYoungBloodsV1';
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, knownYoungBloodProfileV1,
   knownYoungBloodAppearanceV1, knownYoungBloodLoadoutV1, isKnownYoungBloodV1 } from './knownYoungBloodCompanionsV1';
 
@@ -45,6 +47,10 @@ const FIELD_CREW = [
     invitation:'Termine ses chasses, les trois épreuves et l’alcôve. '+profile.sourceContinuity+
       ' : recrue mémorielle originale ou allié invité de fan-game ; aucun personnage mort n’est ressuscité.',
   })),
+  ...HISTORICAL_YOUNG_BLOODS_V1.map(person=>({
+    id:person.id,name:person.name,role:'Young Blood historique avant 2004',color:'#aea38f',
+    invitation:'Contrat temporaire avant le départ pour Bouvetøya : chasse, trois décisions, alcôve et départ canonique à l’année 2004.',
+  })),
 ] as const;
 export const EXPEDITION_MEMBERS = [...TRIO_MEMBERS, ...FIELD_CREW] as const;
 export type ExpeditionMemberId = typeof EXPEDITION_MEMBERS[number]['id'];
@@ -67,6 +73,9 @@ export const EXPEDITION_MEMBER_HEALTH: Readonly<Record<ExpeditionMemberId, numbe
   'avp-chopper-memory': knownYoungBloodProfileV1('avp-chopper-memory')!.health,
   'phg-exalted-guest': knownYoungBloodProfileV1('phg-exalted-guest')!.health,
   'avp-dark-guest': knownYoungBloodProfileV1('avp-dark-guest')!.health,
+  'avp-scar-pre2004': historicalYoungBloodV1('avp-scar-pre2004')!.health,
+  'avp-celtic-pre2004': historicalYoungBloodV1('avp-celtic-pre2004')!.health,
+  'avp-chopper-pre2004': historicalYoungBloodV1('avp-chopper-pre2004')!.health,
 });
 export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { cooldown: number; damage: number }>> = Object.freeze({
   karhek: { cooldown: 1.55, damage: 9 }, saketh: { cooldown: 1.8, damage: 12 },
@@ -80,6 +89,9 @@ export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { coo
   'avp-chopper-memory': { ...knownYoungBloodProfileV1('avp-chopper-memory')!.attack },
   'phg-exalted-guest': { ...knownYoungBloodProfileV1('phg-exalted-guest')!.attack },
   'avp-dark-guest': { ...knownYoungBloodProfileV1('avp-dark-guest')!.attack },
+  'avp-scar-pre2004': { ...historicalYoungBloodV1('avp-scar-pre2004')!.attack },
+  'avp-celtic-pre2004': { ...historicalYoungBloodV1('avp-celtic-pre2004')!.attack },
+  'avp-chopper-pre2004': { ...historicalYoungBloodV1('avp-chopper-pre2004')!.attack },
 });
 
 export function expeditionMemberIds(plan: Pick<PlanetInsertionPlan, 'team' | 'memberIds'>): readonly ExpeditionMemberId[] {
@@ -92,6 +104,7 @@ export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppear
   if (isAcolyteCandidateV1(id)) return acolyteAppearanceV1(id);
   if (isRareHuntCompanionV1(id)) return rareHuntAppearanceV1(id);
   if (isKnownYoungBloodV1(id)) return knownYoungBloodAppearanceV1(id);
+  if (isHistoricalYoungBloodV1(id)) return historicalYoungBloodAppearanceV1(id);
   const tracker = id === 'karhek' || id === 'cold-trace';
   const instructor = id === 'lance-fendue';
   return { presetId: 'custom', bodyMorphId: instructor ? 'elder' : 'classic', headStyleId: 'legacy-clan',
@@ -106,6 +119,7 @@ export function expeditionMemberLoadout(id: ExpeditionMemberId): Loadout {
   if (isAcolyteCandidateV1(id)) return acolyteLoadoutV1(id);
   if (isRareHuntCompanionV1(id)) return rareHuntLoadoutV1(id);
   if (isKnownYoungBloodV1(id)) return knownYoungBloodLoadoutV1(id);
+  if (isHistoricalYoungBloodV1(id)) return historicalYoungBloodLoadoutV1(id);
   const tracker = id === 'karhek' || id === 'cold-trace';
   return { armorId: tracker ? 'scout' : 'hunter', weaponIds: ['combistick', 'wristblades'],
     gearIds: tracker ? ['motion-sensor', 'audio-decoy'] : ['snare', 'motion-sensor'] };
@@ -205,7 +219,9 @@ export function recruitExpeditionMember(roster: ExpeditionRoster | null | undefi
   clan?: ClanShipOperationsState | null, residence?: CompanionResidenceState | null): ExpeditionRoster {
   if (!owner || !expeditionMember(id)) throw new TypeError('Recrutement de triade invalide.');
   if (isExpeditionCrewId(id)) {
-    const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id)
+    const authoredPilot = id === 'lance-fendue' || isAcolyteCandidateV1(id) ||
+      isRareHuntCompanionV1(id) || isKnownYoungBloodV1(id) || isHistoricalYoungBloodV1(id);
+    const agreed = authoredPilot
       ? residence?.ownerCreatedAt === owner && residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')
       : clan?.ownerCreatedAt === owner && clan.recruitedNpcIds.includes(id);
     if (!agreed) throw new TypeError('Recrutement de triade invalide.');
