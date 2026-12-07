@@ -353,7 +353,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     : null;
   if (Object.hasOwn(raw, 'spaceHuntsV4') && !spaceHuntsV4) return invalid;
   if (spaceHuntsV4?.active && (raw.trip !== null ||
-      raw.location?.kind !== 'system' ||
+      !record(raw.location) || raw.location.kind !== 'system' ||
       spaceHuntsV4.active.systemId !== raw.currentSystemId)) return invalid;
   const sequence = Number(raw.tripSequence);
   const tripIdValid = (id: unknown): id is string => typeof id === 'string' &&
