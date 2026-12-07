@@ -20,9 +20,10 @@ test("nine chronicles retain their records; only the Badlands player is installe
       assert.equal(item.production, "standalone");
       assert.equal(museum.mausoleumDlcState(item.id), "ready");
     } else {
-      assert.equal(item.production, "not-produced");
+      // PREY 1719 is a runtime-detected prototype: unavailable until its pack adapter is supplied.
+      assert.equal(item.production, item.id === "prey" ? "prototype" : "not-produced");
       assert.equal(museum.mausoleumDlcState(item.id), "unavailable");
-      assert.match(item.unavailableReason, /non produite et non installée/);
+      assert.match(item.unavailableReason, item.id === "prey" ? /PREY 1719/ : /non produite et non installée/);
     }
     for (const mask of item.masks) if (mask.src) assert(existsSync("public" + mask.src), mask.src);
   }
@@ -103,6 +104,20 @@ test("unavailable DLC and invalid access cannot even save a launch ticket", asyn
   assert.equal(saves, 0);
 });
 
+test("campaign return restores this hunter's allowed pedestal and ignores stale or invalid tickets", () => {
+  const point = { ...ticket, galleryId: "first", chronicleId: "prey", actorX: 180 };
+  const progress = museum.normalizeMausoleumProgress({ ...museum.defaultMausoleumProgress(), lastCampaignReturn: point });
+  assert.deepEqual(museum.mausoleumReturnPosition(progress, point.ownerCreatedAt, point.source, access()),
+    { gallery: "first", page: 0, x: 180 });
+  for (const [owner, source, visitor] of [
+    ["another", point.source, access()], [point.ownerCreatedAt, "menu", access()],
+    [point.ownerCreatedAt, point.source, access("youngling")],
+  ]) assert.equal(museum.mausoleumReturnPosition(progress, owner, source, visitor), undefined);
+  for (const bad of [null, { ...point, actorX: Infinity }, { ...point, galleryId: "great" }]) {
+    assert.equal(museum.normalizeMausoleumProgress({ ...progress, lastCampaignReturn: bad }).lastCampaignReturn, undefined);
+  }
+});
+
 test("Badlands opens the installed player only after an eligible hunter saves the return pedestal", async () => {
   const point = { ...ticket, chronicleId: "badlands", galleryId: "great", actorX: 188 };
   const progress = museum.defaultMausoleumProgress();
@@ -128,6 +143,29 @@ test("Badlands opens the installed player only after an eligible hunter saves th
   assert.equal(museum.normalizeMausoleumProgress({
     ...progress, lastCampaignReturn: { ...point, actorX: Infinity },
   }).lastCampaignReturn, undefined);
+});
+
+test("one adapter list launches Badlands and a detected PREY pack, each with its own pause and return protocol", async () => {
+  const prey = await load("app/game/systems/preyMausoleum.ts");
+  const adapters = [...museum.MAUSOLEUM_INSTALLED_CAMPAIGNS, prey.preyAdapter(false)];
+  assert.equal(museum.mausoleumDlcState("prey"), "unavailable");
+  assert.equal(museum.mausoleumDlcState("prey", adapters), "ready");
+  assert.equal(museum.mausoleumDlcState("badlands", adapters), "ready");
+  const saved = [];
+  const launch = point => museum.launchMausoleumChronicle(point, access(), value => { saved.push(value.chronicleId); return true; }, adapters);
+  const badlands = await launch({ ...ticket, chronicleId: "badlands", galleryId: "great", actorX: 188 });
+  const pack = await launch({ ...ticket, chronicleId: "prey", galleryId: "first", actorX: 180 });
+  assert.equal(new URL(badlands.playerUrl, "https://game.example").pathname, "/game/dlc/predator-badlands/index.html");
+  assert.equal(new URL(pack.playerUrl, "https://game.example").pathname, "/game/dlc/prey-1719/index.html");
+  assert.deepEqual(saved, ["badlands", "prey"]);
+  const protocol = id => adapters.find(item => item.chronicleId === id).player;
+  assert.deepEqual(museum.mausoleumPlayerSignal("badlands", true, protocol("badlands")), { kind: "message", data: "yautja:badlands:suspend" });
+  assert.equal(museum.mausoleumPlayerSignal("badlands", false, protocol("badlands")), null);
+  for (const paused of [true, false]) {
+    assert.deepEqual(museum.mausoleumPlayerSignal("prey", paused, protocol("prey")), { kind: "event", type: "prey-1719:pause", paused });
+  }
+  assert.equal(protocol("prey").returnMessage, "prey-1719:return");
+  assert.deepEqual(museum.mausoleumPlayerSignal("predator", true), { kind: "message", data: "yautja:predator:suspend" });
 });
 
 test("future executable adapter starts only after durable return coordinates; storage failure refuses launch", async () => {

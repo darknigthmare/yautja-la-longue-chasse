@@ -91,4 +91,7 @@
   padding: .35rem max(.75rem, env(safe-area-inset-right)) .35rem max(.75rem, env(safe-area-inset-left));
   border-bottom: 1px solid #9d87624d;
 }
+.playerToolbar small { color: #c8b48a; font-size: .78rem; }
+.playerToolbar button { padding: .4rem .8rem; }
+.playerError { margin: .5rem 1rem; color: #f0c98a; }
 .campaignPlayer iframe { width: 100%; flex: 1; min-height: 0; border: 0; background: #080b0c; }
