@@ -8,7 +8,8 @@ import ShipHullImage from "./ShipHullImage";
 import { shipForId, shipProfileAssetPath, type ShipId } from "./shipCatalogue";
 const HunterRigPreview = lazy(() => import("./HunterRigPreview"));
 import {
-  cancelBoardingSabotageV3, nextBoardingEscapeHazardV2, stepBoardingEscapeV2,
+  BOARDING_REACTOR_DISARM_SECONDS_V5, cancelBoardingSabotageV3,
+  nextBoardingEscapeHazardV2, stepBoardingEscapeV2,
   type BoardingEscapeInputV2, type BoardingEscapeStateV2,
 } from "./systems/shipBoardingResolutionV2";
 import styles from "./ShipBoardingV1.module.css";
@@ -51,6 +52,13 @@ export default function ShipBoardingEscapeV2({
   const lastCheckpointAt = useRef(0);
   const [checkpointError, setCheckpointError] = useState(false);
   useEffect(() => { activeState.current = state; }, [state]);
+  const disarmReported = useRef(false);
+  useEffect(() => {
+    if (!state.reactorDisarmedV5 || disarmReported.current) return;
+    disarmReported.current = true;
+    onCancelSabotage?.();
+    checkpoint(state);
+  }, [state.reactorDisarmedV5]);
   useEffect(() => { checkpointRef.current = onCheckpoint; }, [onCheckpoint]);
   const checkpoint = (snapshot: BoardingEscapeStateV2) => {
     if (!checkpointRef.current || snapshot.status !== "running") return true;
@@ -133,6 +141,7 @@ export default function ShipBoardingEscapeV2({
         interact: held("KeyE") || held("Space") || held("interact") || !!pad?.buttons[0]?.pressed,
         cloak: held("KeyC") || held("cloak") || !!pad?.buttons[4]?.pressed,
         repel: held("KeyF") || held("KeyJ") || held("repel") || !!pad?.buttons[2]?.pressed,
+        disarm: held("KeyR") || held("disarm") || !!pad?.buttons[3]?.pressed,
       };
       if (input.forward !== input.backward) setFacing(input.forward ? 1 : -1);
       setState(previous => stepBoardingEscapeV2(previous, input, dt));
@@ -169,6 +178,7 @@ export default function ShipBoardingEscapeV2({
     else if (state.event.includes("Vapeur")) soundRef.current?.("hit");
     else if (state.event.includes("Verrou")) soundRef.current?.("field-secure");
     else if (state.event.includes("Vanne de sécurité")) soundRef.current?.("field-secure");
+    else if (state.event.includes("Réacteur désarmé")) soundRef.current?.("field-secure");
     else if (state.event.includes("dépressurisé")) soundRef.current?.("vacuum-field-warning");
     else if (state.event.includes("Incendie") || state.event.includes("cryogénique")) soundRef.current?.("hit");
     else if (state.event.includes("Adversaire repoussé")) soundRef.current?.("slash");
@@ -264,6 +274,18 @@ export default function ShipBoardingEscapeV2({
           checkpoint(next);
         }}>Renoncer au sabotage et rentrer sans détruire la coque</button>
       </div>}
+    {sabotage && state.sabotageArmed && !state.hatchSealed &&
+      <div className={styles.escapeArming} data-boarding-disarm>
+        <strong>Désarmement d’urgence · retour à la console des machines</strong>
+        <span>Option risquée : reviens physiquement au terminal à {Math.max(0, Math.round(Math.abs(state.armingAt - 24 - state.progress)))} unités,
+          immobilise-toi et maintiens R / Y pendant {BOARDING_REACTOR_DISARM_SECONDS_V5.toFixed(1)} s.
+          La destruction n’est annulée qu’une fois l’opération terminée ; le compte à rebours continue.</span>
+        <progress aria-label="Désarmement manuel du réacteur" max={BOARDING_REACTOR_DISARM_SECONDS_V5}
+          value={state.disarmHoldSecondsV5 ?? 0} />
+      </div>}
+    {state.reactorDisarmedV5 && <p role="status" className={styles.escapeCancellation}>
+      Désarmement effectué à la console. Le bâtiment ne sera pas détruit : rejoins et verrouille le sas, puis désamarre.
+    </p>}
     {escapingInShip && <div className={styles.escapeDocking} data-boarding-escape-thrust>
       <strong>Propulsion d'évasion · sécurité des débris</strong>
       <span>Le sas est scellé. Maintiens D / → pour décoller et mettre ton navire
@@ -428,6 +450,7 @@ export default function ShipBoardingEscapeV2({
       <button type="button" {...hold("interact")}>Forcer / pirater · E</button>
       <button type="button" {...hold("cloak")}>Camouflage · C</button>
       <button type="button" {...hold("repel")}>Repousser · F / X</button>
+      {sabotage && state.sabotageArmed && <button type="button" {...hold("disarm")}>Désarmer au terminal · R / Y</button>}
     </div>
     <p className={styles.escapeHelp}>Maintiens D ou → pour avancer, Maj pour sprinter, E près d'une porte pour l'ouvrir.
       Échap ou Start permet de suspendre et reprendre la simulation sans perdre le temps restant.
@@ -436,6 +459,7 @@ export default function ShipBoardingEscapeV2({
       La mission se termine seulement lorsque la distance de sécurité est atteinte.
       Manette : stick horizontal, gâchette droite, A pour interagir, X pour repousser, LB pour se camoufler.
       Maintiens C pour traverser une tourelle en restant invisible, mais conserve suffisamment d'énergie.
+      R / Y est réservé au désarmement manuel après armement et seulement à la console d’origine.
       Les touches tactiles se maintiennent.
       Le chrono se suspend si la fenêtre n'est plus active.</p>
   </section>;
