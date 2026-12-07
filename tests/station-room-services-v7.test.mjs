@@ -122,3 +122,10 @@ test("UI renders physical service terminals instead of an inert lore-only catalo
   assert.match(panel,/kind:"station-service"/);
   assert.match(client,/action.kind === "station-service"/);
 });
+
+test("archive terminals are initially out of the spawn's interaction range",()=>{
+  const first=services.stationRoomServiceV7("pilgrim-archive-index");
+  assert(first);
+  assert(!services.stationServiceInReachV7(first,walking.stationWalkSpawnV7()));
+  assert(services.stationServiceInReachV7(first,{x:360,y:276}));
+});
