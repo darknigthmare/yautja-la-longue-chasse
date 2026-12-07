@@ -36,6 +36,8 @@ export interface ShipBoardingV1Props {
   enemyName: string;
   /** Resolved from the player's actual owned ship; optional for legacy battles. */
   playerShipId?: ShipId;
+  /** Only the actual HUNTER ship hull %, when handed off from piloted battle. */
+  playerHullPercent?: number;
   loadout: Loadout;
   inventory: PlayerInventory;
   appearance: HunterAppearance;
@@ -109,13 +111,14 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       setDepartureChoice("withdraw");
       setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
         base.hostileAlertsV2 ?? 0, base.exitVitalsV2,
-        base.survivingHostilesV3 ?? [], base.exitPositionV3));
+        base.survivingHostilesV3 ?? [], base.exitPositionV3,
+        props.playerHullPercent));
       setPhase("escape");
     } else {
       setResult({ ...base, approach: effectiveApproach });
       setPhase("debrief");
     }
-  }, [direction, effectiveApproach, briefing.decks, seed]);
+  }, [direction, effectiveApproach, briefing.decks, seed, props.playerHullPercent]);
   const finish = useCallback((missionResult: MissionResult) => settle(missionResult, false), [settle]);
   const abort = useCallback((missionResult: MissionResult) => settle(missionResult, true), [settle]);
 
@@ -123,7 +126,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     if (!baseResult) return;
     setDepartureChoice(decision);
     setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach, baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
-      baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3));
+      baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
+      props.playerHullPercent));
     setPhase("escape");
   };
   const sabotage = () => {
@@ -131,7 +135,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     setDepartureChoice(null);
     const state = prepareBoardingEscapeV2(briefing.decks, seed, method, effectiveApproach,
       baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
-      baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3);
+      baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
+      props.playerHullPercent);
     setEscape(state);
     setPhase("escape");
   };

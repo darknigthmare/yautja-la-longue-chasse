@@ -328,3 +328,17 @@ sinon un blockout CSS identifié comme provisoire. La cinématique
 de détonation reste ensuite conditionnée à la réussite de la
 séparation. Il manque encore un pilotage libre de combat spatial
 et une cinématique 2D 1:1 de chacune des classes ciblées.
+
+## V3.8 — état réel de coque lors du désamarrage
+
+Le résultat de `ClanShipSpaceBattleV1` expose déjà `hullLeft` en
+pourcentage, mais ce chiffre correspond à la **coque du vaisseau du
+joueur** et NON à la coque ennemie. La transition du combat piloté
+le transmet désormais explicitement comme `playerHullPercent`.
+Lors de la poussée d'évasion, un navire endommagé accélère moins
+vite (facteur borné de 55 % à 100 %). Il ne retrouve pas
+magiquement une propulsion intacte.
+
+Les rencontres d'itinéraire sans combat piloté reçoivent une valeur
+neutre de 100 %. Cela ne crée ni nouvelles avaries à la flotte,
+ni état ennemi extrapolé depuis les dégâts reçus par le joueur.

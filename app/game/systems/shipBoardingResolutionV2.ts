@@ -93,6 +93,9 @@ export interface BoardingEscapeStateV2 {
    * stays live until the hunter ship is safely clear of the target hull. */
   shipSeparation: number;
   requiredSeparation: number;
+  /** Actual own-hull condition from the space battle; the enemy ship's hull
+   * is not inferred from this number. 100 is the neutral route-contact case. */
+  playerHullPercent: number;
   event: string;
 }
 export interface BoardingEscapeInputV2 {
@@ -119,6 +122,7 @@ export function prepareBoardingEscapeV2(
     x: number; health: number; maxHealth: number; damage: number;
   }[] = [],
   exitPosition?: { x: number; worldWidth: number },
+  playerHullPercent = 100,
 ): BoardingEscapeStateV2 {
   if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
     throw new Error("An escape needs a complete, valid boarding-deck route.");
@@ -244,6 +248,8 @@ export function prepareBoardingEscapeV2(
     secondsTotal, secondsLeft: secondsTotal,
     hatchSeconds: 0, hatchRequiredSeconds: 1.65, hatchSealed: false,
     shipSeparation: 0, requiredSeparation: Math.round(320 + distance * .045),
+    playerHullPercent: Number.isFinite(playerHullPercent)
+      ? clamp(Math.round(playerHullPercent), 0, 100) : 100,
     event: "Rejoins la console réelle des machines pour armer le sabotage. Le compte à rebours n'a pas commencé.",
   };
 }
@@ -259,8 +265,10 @@ export function prepareBoardingReturnV2(
     x: number; health: number; maxHealth: number; damage: number;
   }[] = [],
   exitPosition?: { x: number; worldWidth: number },
+  playerHullPercent = 100,
 ): BoardingEscapeStateV2 {
-  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals, survivors, exitPosition);
+  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals,
+    survivors, exitPosition, playerHullPercent);
   return {
     ...planned, mission: "return", method: "none", secondsTotal: 0, secondsLeft: 0,
     sabotageArmed: false, armingAt: 0, armingSeconds: 0, armingRequiredSeconds: 0,
@@ -296,7 +304,8 @@ export function stepBoardingEscapeV2(
         event: "Le bâtiment explose avant que ton navire ne sorte du rayon de débris." };
     }
     const shipSeparation = Math.min(state.requiredSeparation,
-      state.shipSeparation + (input.forward ? (input.sprint ? 345 : 240) * dt : 0));
+      state.shipSeparation + (input.forward ? (input.sprint ? 345 : 240) *
+        (0.55 + 0.45 * state.playerHullPercent / 100) * dt : 0));
     const safelyClear = shipSeparation >= state.requiredSeparation;
     return {
       ...state, secondsLeft, shipSeparation, status: safelyClear ? "docked" : "running",

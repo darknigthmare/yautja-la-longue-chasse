@@ -591,6 +591,8 @@ export interface ShipBoardingLaunchV1 {
   shipClassId: string;
   seed: number;
   enemyName: string;
+  /** Space battle hullLeft is the HUNTER'S ship, never enemy vessel integrity. */
+  playerHullPercent?: number;
 }
 
 /**
@@ -603,7 +605,12 @@ export function spaceBattleBoardingToShipBoardingV1(result: SpaceBattleBoardingI
   const direction: ShipBoardingDirectionV1 = result.outcome === "boarding-defence" ? "defence" : "attack";
   const requested = result.outcome === "boarding-defence" ? result.attackerShipClassId : result.targetShipClassId;
   const { id } = resolveShipBoardingClassIdV1(requested);
-  return { direction, shipClassId: id, seed: normaliseSeed(result.seed), enemyName: D.classes.find((cls) => cls.id === id)!.label };
+  return {
+    direction, shipClassId: id, seed: normaliseSeed(result.seed),
+    enemyName: D.classes.find((cls) => cls.id === id)!.label,
+    ...(Number.isFinite(result.hullLeft) ? { playerHullPercent: Math.min(100,
+      Math.max(0, Math.round(Number(result.hullLeft)))) } : {}),
+  };
 }
 
 /** captured / repelled → "victory", lost → "defeat", withdrawn → "retreat". */

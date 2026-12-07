@@ -260,6 +260,7 @@ export default function ShipBoardingEscapeV2({
       <span>État du chasseur : {state.integrity}%</span>
       <span>Camouflage : {Math.round(state.energyPercent)}% {state.cloaked ? "· actif" : ""}</span>
       {sabotage && <span>Réserve atmosphérique : {Math.round(state.oxygenPercent)}%</span>}
+      {state.hatchSealed && <span>Intégrité de ton navire : {state.playerHullPercent}%</span>}
       <span>Alertes réelles de l'équipage : {state.hostileAlerts}</span>
       <span>Adversaires survivants sur le trajet : {state.contacts.filter(enemy => enemy.status === "active").length}</span>
       <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
