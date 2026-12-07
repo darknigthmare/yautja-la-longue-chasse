@@ -369,11 +369,13 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   if (contacts.filter(contact => contact.stage === 'accepted').length > 1) return invalid;
   const loyalty: LoyaltyArcV1[] = [];
   if (hasLoyalty) {
-    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 4) return invalid;
+    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 7) return invalid;
     for (const arc of raw.loyalty) {
       if (!object(arc) || !exact(arc, ['id', 'chapterIndex', 'status', 'receipts', 'lastChoiceId']) ||
           !isLoyalPilotV1(arc.id) || loyalty.some(existing => existing.id === arc.id) ||
-          !contacts.some(contact => contact.id === arc.id && contact.stage === 'recruited') ||
+          !(companionResidenceDefinition(arc.id)?.source === 'clan'
+            ? members.some(member => member.id === arc.id)
+            : contacts.some(contact => contact.id === arc.id && contact.stage === 'recruited')) ||
           !count(arc.chapterIndex) || arc.chapterIndex > LOYALTY_CHAPTERS_COUNT_V1 ||
           !['active', 'awaiting-debrief', 'pledged', 'independent'].includes(String(arc.status)) ||
           !Array.isArray(arc.receipts) || arc.receipts.length > LOYALTY_CHAPTERS_COUNT_V1 ||
@@ -520,9 +522,9 @@ export function evaluateCompanionResidenceCampaign(state: CompanionResidenceStat
   // Every recorded field receipt must refer to an earlier genuinely completed
   // campaign attempt. The original owner of mission progression stays SaveGame.
   for (const arc of state.loyalty ?? []) {
-    const recruit = state.contacts.find(contact => contact.id === arc.id);
-    if (!recruit || recruit.stage !== 'recruited')
-      return { allowed:false, reason:'Un allié sans accord ne peut avoir de serment personnel.' };
+    if (!companionHasRecruitment(save, arc.id) ||
+        !state.members.some(member => member.id === arc.id))
+      return { allowed:false, reason:'Un allié sans accord réel de clan ou de campagne ne peut avoir de serment personnel.' };
     for (const receipt of arc.receipts) {
       const progress = save.missionProgress?.[receipt.missionId];
       if (!progress || progress.status !== 'completed' ||
@@ -668,7 +670,7 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     const existing = completed.find(entry => entry.id === action.id);
     if (action.type === 'begin-loyalty') {
       if (existing) return same('Cet arc personnel a déjà commencé ou son serment est consigné.');
-      if (completed.length >= 4) return refuse('Le registre des quatre histoires est déjà rempli.');
+      if (completed.length >= 7) return refuse('Le registre des sept histoires est déjà rempli.');
       next.loyalty = [...completed, { id: action.id, chapterIndex: 0, status: 'active',
         receipts: [], lastChoiceId: null }];
       return finish('Première étape personnelle acceptée. Pars en chasse avec ce compagnon physiquement affecté à la triade.');
