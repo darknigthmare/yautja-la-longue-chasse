@@ -85,10 +85,10 @@ test('known companions remain in their original recruitment owner; group arcs do
   assert.deepEqual(found, extant);
 });
 
-test('production CSV keeps 515 unique deliverables, including arcs and 90 live loyalty contracts', () => {
+test('production CSV keeps 523 unique deliverables, including arcs and 90 live loyalty contracts', () => {
   const csv = readFileSync(new URL('../docs/gameplay/plan-production-ecosysteme-v1.csv', import.meta.url), 'utf8').replace(/^\uFEFF/, '');
   const lines = csv.trim().split(/\r?\n/);
-  assert.equal(lines.length, 516);  // header + 515 work items
+  assert.equal(lines.length, 524);  // header + 523 work items
   const ids = lines.slice(1).map(line => line.split(',')[0]);
   assert.equal(new Set(ids).size, ids.length);
   for (let i = 1; i <= 20; i++) {
@@ -99,6 +99,7 @@ test('production CSV keeps 515 unique deliverables, including arcs and 90 live l
   }
   assert.ok(ids.includes('RARE-001'));
   assert.ok(ids.includes('RARE-002'));
+  for(let n=1;n<=8;n++)assert.ok(ids.includes('TMWARN-'+String(n).padStart(3,'0')));
   for (const forbidden of ['IMPLEMENTE', 'CERTIFIE_1:1']) {
     assert.ok(!lines.some(line => line.includes(forbidden + ',')), 'no pretend-delivery status');
   }
