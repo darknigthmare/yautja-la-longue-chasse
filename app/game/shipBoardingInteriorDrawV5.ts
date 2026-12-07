@@ -1,5 +1,6 @@
 import type { ShipInteriorPlanV5, BoardingFixtureV5, BoardingRoomV5 } from "./systems/shipInteriorPlanV5";
 import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
+import type { ShipPressureNetworkV8, ShipRoomPressureV8 } from "./systems/shipPressureNetworkV8";
 
 /**
  * Original 2D modular scene illustration in world coordinates. This is not a
@@ -28,6 +29,7 @@ function drawRoom(
   room: BoardingRoomV5,
   elapsed: number,
   reducedMotion: boolean,
+  air?: ShipRoomPressureV8,
 ) {
   const scheme = COLORS[room.kind];
   const gradient = context.createLinearGradient(room.startX, 155, room.startX, 615);
@@ -42,6 +44,11 @@ function drawRoom(
 
   context.fillStyle = "#050b0e";
   context.fillRect(room.startX + 15, 490, room.width - 30, 114);
+  if (air && air.state !== "nominal") {
+    const critical=air.state==="critical";
+    context.fillStyle=critical?"rgba(150,45,38,.22)":"rgba(147,104,48,.11)";
+    context.fillRect(room.startX+12,170,room.width-24,426);
+  }
   context.fillStyle = scheme.accent + "35";
   for (let x = room.startX + 30; x < room.startX + room.width - 30; x += 74) {
     context.fillRect(x, 185, 7, 300);
@@ -56,6 +63,18 @@ function drawRoom(
   context.fillText(room.title.toLocaleUpperCase("fr"), room.startX + 22, 214);
   context.font = "10px monospace";
   context.fillText(room.deckLevel + " // " + room.atmosphere, room.startX + 22, 231);
+  if (air) {
+    context.font="bold 11px monospace";
+    context.fillStyle=air.state==="critical"?"#f49d81":
+      air.state==="low"?"#f0c482":"#95e4bf";
+    context.fillText("PRESSION "+air.pressurePercent+"% · "+
+      (air.state==="critical"?"DANGER":air.state==="low"?"DÉPRESSURISÉ":"STABLE"),
+      room.startX+22,250);
+    context.fillRect(room.startX+22,257,Math.min(room.width-50,134),5);
+    context.fillStyle="#1d252a";
+    context.fillRect(room.startX+22+Math.min(room.width-50,134)*air.pressure,257,
+      Math.min(room.width-50,134)*(1-air.pressure),5);
+  }
   context.restore();
 
   const pulse = reducedMotion ? 0.55 : 0.42 + Math.sin(elapsed * 1.5 + room.startX) * 0.2;
@@ -199,13 +218,15 @@ export function drawShipBoardingInteriorV5(
   viewportWidth: number,
   reducedMotion: boolean,
   sourceImages?: Readonly<Partial<Record<string, HTMLImageElement | null>>>,
+  pressure?: ShipPressureNetworkV8,
 ): void {
   context.save();
   context.translate(-cameraX, -cameraY);
   for (const room of plan.rooms) {
     if (room.startX > cameraX + viewportWidth + 40 ||
         room.startX + room.width < cameraX - 40) continue;
-    drawRoom(context, room, elapsed, reducedMotion);
+    drawRoom(context, room, elapsed, reducedMotion,
+      pressure?.rooms.find(item=>item.roomId===room.id));
   }
   for (const item of plan.fixtures) {
     if (item.x + item.width < cameraX - 40 || item.x > cameraX + viewportWidth + 40) continue;
