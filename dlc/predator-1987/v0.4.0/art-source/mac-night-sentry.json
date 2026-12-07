@@ -1,0 +1,49 @@
+{
+  "id": "mac-night-sentry",
+  "label": "Mac — veille nocturne, buste",
+  "kind": "sprite",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "useCase": "identity-preserve",
+  "prompt": "Use case: identity-preserve. Asset type: transparent cinematic sprite for Predator (1987) 2D game, Mac during the night watch. Image1 (film frame375) is the authoritative pose/face/light reference: shaved head, camouflage streaks, weary nearly closed eyes, tilted head, left hand holding upright dark M60 at screen right by his face. Image2 is the existing game Mac, ONLY the reference for realistic painted rendering, face identity, uniform camouflage, straps and gloves. Reproduce the observed head, shoulders, upper chest and upright weapon pose from image1 as one isolated upper-body sprite. Show from mid-chest up, with straight lower cut designed to be hidden by foreground foliage. Keep the gun and hand as visible in film; don't fabricate its cropped ends or show a full weapon diagram. Natural dark blue night rim light but readable face. Dark worn olive camouflage jacket and original gear. Same viewpoint as the film, no legs invented, no full body. Single upper-body character, close cinematic framing and clean true alpha around head, arms and visible gear. No background, tree, text, frame, scenery, new props, muzzle flash, injuries or gore.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-375.jpg",
+      "role": "film-pose-reference",
+      "sha256": "b7edfad1a3a22af86426641a542b7095b407723aaf122c6e853d017179382094",
+      "bytes": 78569
+    },
+    {
+      "path": "assets/mac-hunt.png",
+      "role": "existing-game-art-reference",
+      "sha256": "5aa30fe9e153427aaf2d1aeaf596c8f6fe6146abfb8ed032539688e9f7320bb9",
+      "bytes": 1991942
+    }
+  ],
+  "file": "assets/mac-night-sentry.png",
+  "generatedSource": "/workspace/scratch/e12f9ee964d2/generated_images/exec-8e1e2c93-d7d3-48a9-a16b-b07ba1ac4eca.png",
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "animationStatus": "static-pose",
+  "pixelEdits": [],
+  "limitations": [
+    "Buste cadré comme le plan du film ; arme et torse coupés volontairement par le cadre cinématique, pas un personnage entier.",
+    "Visage, tenue et lumière guidés par les références, détails de peinture et camouflage non certifiés au pixel près."
+  ],
+  "width": 1712,
+  "height": 919,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 5,
+    "y": 0,
+    "width": 1705,
+    "height": 919
+  },
+  "sha256": "25cd426ccf883ea988d8de7d8a8dadbe2ea84dce573ec818e43a145188444f18"
+}

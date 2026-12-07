@@ -3,7 +3,7 @@
   "contentClass": "film-dlc-art-candidate",
   "id": "predator-1987-dual-campaign",
   "title": "PREDATOR 1987 — Chasseur / Proie",
-  "version": "0.4.0-candidate.8",
+  "version": "0.4.0-candidate.11",
   "base": {
     "repository": "darknigthmare/yautja-la-longue-chasse",
     "commit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979"

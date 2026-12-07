@@ -1,4 +1,11 @@
-# Predator (1987) — V0.4.0 candidate 10
+# Predator (1987) — V0.4.0 candidate 11
+
+Le **lot E** poursuit la reprise du DLC avec **six nouveaux PNG** : lune/brume, veille et alerte de Mac en bustes, deux battements de vautour et volée de feuilles du filet. Le manifeste courant compte **198 images : 190 en scène normale, cinq secours actifs et trois études désactivées**. Les trois poses du cycle des vautours ont des pivots et échelles anatomiques propres ; les nouveaux événements du feuillage et des pièges utilisent les horloges existantes.
+
+Voir le [bilan candidate.11](docs/DELIVERY_FILM_CONTINUATION_20261207E.md), les [six images E](docs/FILM_CONTINUATION_ASSETS_20261207E.json), le [registre de couverture](docs/FILM_CONTINUATION_COVERAGE_20261207E.md) et les [contrôles courants](../qa/film-continuation-20261207E/README.md). 160 tests moteur/packaging réussis ; les captures et mesures navigateur sont attribuées à leur version exacte.
+
+### Historique conservé — candidate.10
+
 
 Le lot D du 7 décembre 2026 reprend l’intégration de tous les sprites actifs, corrige leurs supports et leurs couches, et ajoute **six PNG natifs** : le chef barbu du camp, le chapeau de paille abandonné, le panneau fermé du Médicomp et trois bases modulaires pour le briefing et le nécessaire de soins. Le dossier contient **192 PNG indexés : 184 sélectionnés dans les scènes normales, cinq réservés aux secours et trois études désactivées**. Les quatre séquences / vingt cellules dessinées sont conservées.
 
@@ -67,13 +74,13 @@ Les 16 chapitres humains H01–H16 et les 12 chapitres Jungle Hunter P01–P12 g
 
 Le build produit des WebP sans perte dans `runtime-assets/`, sans remise à l’échelle. Il contrôle les pixels visibles et tout le canal alpha par comparaison au PNG. `ASSET_BUILD.json` décrit les fichiers livrés, leur taille et SHA256 ainsi que les comptes actifs, réemployés et archivés. Le chargement partiel d’une image conserve les comportements de secours; une liaison dépendant d’un support absent n’est pas rendue.
 
-Le lot actuel est décrit dans [la couverture candidate.10](docs/FILM_INTEGRATION_COVERAGE_20261207D.md) et [son registre JSON](docs/FILM_INTEGRATION_COVERAGE_20261207D.json). L’audit courant trouve une route normale pour 184 images et réserve explicitement cinq originaux aux secours. Il ne prétend pas avoir joué toutes ces routes au navigateur. Les [résultats candidate.9](docs/FILM_COMPLETION_COVERAGE_20261207C.md) restent un reçu historique distinct.
+Le lot D historique est décrit dans [la couverture candidate.10](docs/FILM_INTEGRATION_COVERAGE_20261207D.md) et [son registre JSON](docs/FILM_INTEGRATION_COVERAGE_20261207D.json). L’audit courant trouve une route normale pour 184 images et réserve explicitement cinq originaux aux secours. Il ne prétend pas avoir joué toutes ces routes au navigateur. Les [résultats candidate.9](docs/FILM_COMPLETION_COVERAGE_20261207C.md) restent un reçu historique distinct.
 
 **Repère historique candidate.8, conservé sans réattribution :** les nombres exacts, les correspondances aux 26 séquences et les manques de ce lot restent dans [son rapport de couverture](docs/SCENE_COVERAGE_CONTINUATION_20261207B.md). **27 concepts sur 246 restent sans ressource spécifique**. Les éclats de bois ont une image propre ; les dépôts de sang vert sont représentés dans la pose affaissée, sans effet de projection indépendant. Les deux atlas de frappe améliorent des actions déjà partiellement couvertes. Les rapports précédents restent des reçus historiques.
 
 ## Reproduction et contrôle
 
-La validation courante et ses empreintes sont dans le [bilan candidate.10](docs/DELIVERY_FILM_INTEGRATION_20261207D.md#validation) et le [dossier QA D](../qa/film-integration-20261207D/README.md). Les tests moteur et packaging s’exécutent avec les dépendances verrouillées et un Chromium fonctionnel :
+La validation courante et ses empreintes sont dans le [bilan candidate.11](docs/DELIVERY_FILM_CONTINUATION_20261207E.md#vérification) et le [dossier QA E](../qa/film-continuation-20261207E/README.md). Les preuves D restent dans leur dossier historique. Les tests moteur et packaging s’exécutent avec les dépendances verrouillées et un Chromium fonctionnel :
 
 ```sh
 node dlc/predator-1987/v0.4.0/scripts/build.mjs
@@ -106,4 +113,4 @@ La clé autonome reste `yautja.predator1987.v04`. La lecture reprend V0.3, V0.2 
 
 **La fidélité artistique 1:1 n’est pas déclarée acquise.** Silhouettes, matériel et costumes sont guidés par les captures; parties cachées, sièges, intérieur complet, distances et certaines poses entières sont reconstruits. Chaque provenance indique ses inférences. Une vérification technique ne transforme pas un candidat en validation artistique humaine. Le registre de génération consigne les sorties bloquées sans inventer d’image ni masquer le besoin restant.
 
-La garde, le ramper, la foulée, les frappes et le corps affaissé sont des reconstructions de jeu à partir de plans partiels. La flèche de H15:0 est un projectile visible, mais les gestes complets d’arc et de lance restent incomplets. Le lot D ajoute le flash initial sur référence ; les tubes détachés et une onde de choc indépendante restent ouverts faute de preuve suffisante. Les cinq refus de génération historiques sont conservés sans nouvelle tentative. Voir les [besoins restants D](docs/FILM_INTEGRATION_COVERAGE_20261207D.md), le [bilan historique candidate.8](docs/DELIVERY_CONTINUATION_20261207B.md) et le [registre de ses références](docs/VISUAL_REFERENCE_CONTINUATION_20261207B.md).
+La garde, le ramper, la foulée, les frappes et le corps affaissé sont des reconstructions de jeu à partir de plans partiels. La flèche de H15:0 est un projectile visible, mais les gestes complets d’arc et de lance restent incomplets. Le lot D ajoute le flash initial sur référence ; les tubes détachés et une onde de choc indépendante restent ouverts faute de preuve suffisante. Les cinq refus de génération historiques sont conservés sans nouvelle tentative. Voir les [besoins restants E](docs/FILM_CONTINUATION_COVERAGE_20261207E.md), le [bilan historique candidate.8](docs/DELIVERY_CONTINUATION_20261207B.md) et le [registre de ses références](docs/VISUAL_REFERENCE_CONTINUATION_20261207B.md).

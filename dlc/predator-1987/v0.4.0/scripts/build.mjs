@@ -59,7 +59,7 @@ export async function buildPredatorDlc({ root = DEFAULT_ROOT } = {}) {
     return source;
   }
   const modules = bundle('src/art-runtime.mjs', '__PREDATOR_ART_API__', ['normalizeArtManifest', 'createSpriteBank', 'spriteRect', 'selectMotionFrame', 'selectActionFrame', 'insertionCabinShot', 'characterArtId', 'guerrillaArtId', 'sceneArtPlan', 'mayRenderSceneProp'])
-    + '\n' + bundle('src/film-completion.mjs', '__PREDATOR_FILM_COMPLETION_API__', ['completeFilmArtPlan', 'advanceVultureFlight', 'MEDICAL_DETAILS'])
+    + '\n' + bundle('src/film-completion.mjs', '__PREDATOR_FILM_COMPLETION_API__', ['completeFilmArtPlan', 'advanceVultureFlight', 'MEDICAL_DETAILS', 'sceneMotionState', 'selectVultureFlightPose', 'VULTURE_FLIGHT_POSES'])
     + '\n' + bundle('src/progress.mjs', '__PREDATOR_PROGRESS_API__', ['freshProgress', 'migrateProgress', 'readProgress']);
   const engine = read('src/browser-engine.js');
   new Script(engine, { filename: 'browser-engine.js' });

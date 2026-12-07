@@ -13,6 +13,84 @@ export function advanceVultureFlight(previous, {chapterId = '', playerX = 0, dt 
   return Math.min(3, previous + Math.max(0, Number.isFinite(dt) ? dt : 0));
 }
 
+/** Body registration, measured within each image's visible bounds. */
+export const VULTURE_FLIGHT_POSES = {
+  'vulture-flight': {widthScale: 1, selfU: .729993, selfV: .689162, offsetX: 0, offsetY: 0},
+  'vulture-flight-level': {widthScale: 1.293194, selfU: .628687, selfV: .541085, offsetX: 0, offsetY: 0},
+  'vulture-flight-down': {widthScale: .906507, selfU: .715347, selfV: .142191, offsetX: 0, offsetY: 0},
+};
+
+/** Three drawn wing positions share the existing, paused departure clock. */
+export function selectVultureFlightPose(elapsed = 0, birdIndex = 0, hasAsset = () => true, registration = VULTURE_FLIGHT_POSES) {
+  const time = Number.isFinite(elapsed) ? Math.max(0, elapsed) : 0;
+  const phase = ((time + (birdIndex ? .09 : 0)) % .8) / .8;
+  const requested = phase < .3 ? 'vulture-flight' : phase < .45 ? 'vulture-flight-level'
+    : phase < .8 ? 'vulture-flight-down' : 'vulture-flight-level';
+  const asset = [requested, 'vulture-flight', 'vulture-flight-level', 'vulture-flight-down'].find(hasAsset);
+  if (!asset) return null;
+  return {asset, phase, ...VULTURE_FLIGHT_POSES[asset], ...(registration?.[asset] || {})};
+}
+
+/** Read-only presentation derived from progression; it cannot advance a beat. */
+export function sceneMotionState({chapterId = '', stepIndex = 0, stepElapsed = 0, hawkinsX = 900} = {}) {
+  const elapsed = Number.isFinite(stepElapsed) ? Math.max(0, stepElapsed) : 0;
+  const foliageBeat = (chapterId === 'H07' && stepIndex === 1) || (chapterId === 'P03' && stepIndex === 3);
+  const escapeBeat = (chapterId === 'H09' && stepIndex === 4) || (chapterId === 'P06' && stepIndex === 2);
+  const watchBeat = chapterId === 'H09' && stepIndex === 0;
+  return {
+    foliage: foliageBeat && elapsed < 2.8 ? {id: 'hawkins-foliage', elapsed, duration: 2.8,
+      x: chapterId === 'H07' ? 1360 : Number.isFinite(hawkinsX) ? hawkinsX : 900} : null,
+    netEscape: escapeBeat && elapsed < 2.4 ? {id: 'net-escape-leaves', elapsed, duration: 2.4, x: 1510} : null,
+    sentry: watchBeat ? {id: 'mac-night-watch', elapsed, phase: elapsed < 2.2 ? 'watch' : 'alert',
+      x: 875, facing: -1, establishingShot: elapsed < .9, insertVisible: elapsed >= .95 && elapsed < 3.8} : null,
+  };
+}
+
+function addSceneMotion(plan, chapter, state, has) {
+  const motion = state.sceneMotion || sceneMotionState({chapterId: chapter.id, ...state});
+  if (['H07', 'P03'].includes(chapter.id)) {
+    // Keep the plants in place before and after the disturbance. Their roots
+    // never translate with the player, and rendering never changes their clock.
+    const center = chapter.id === 'H07' ? 1360 : Number.isFinite(state.hawkinsX) ? state.hawkinsX : 900;
+    const t = motion.foliage?.elapsed ?? 0;
+    const envelope = motion.foliage ? Math.sin(Math.PI * Math.min(1, t / motion.foliage.duration)) : 0;
+    for (const [index, offset] of [-82, 92].entries()) if (has('fern-cluster')) plan.props.push({
+      asset: 'fern-cluster', x: center + offset, y: 582, height: index ? 100 : 87,
+      depth: 'foreground', groundContact: {u: .5, v: 1},
+      rotation: envelope * .17 * Math.sin(t * 11 + index * 1.8),
+    });
+    if (has('hanging-vines')) plan.props.push({asset: 'hanging-vines', x: center + 48, y: -8,
+      height: 325, depth: 'back', groundContact: {u: .5, v: 0},
+      rotation: envelope * .06 * Math.sin(t * 7.5), alpha: .9});
+  }
+  if (motion.netEscape && has('trap-falling-leaf-cluster')) {
+    // Broad clouds of small leaves fall from the canopy above the net. Their
+    // trajectories end above the ground on the current objective's clock.
+    for (const [index, direction] of [-1, 1, -.4].entries()) {
+      const age = motion.netEscape.elapsed - index * .11;
+      if (age < 0 || age >= 2.1) continue;
+      const fade = Math.min(1, age / .12) * Math.min(1, (2.1 - age) / .55);
+      const width = [180, 210, 160][index], rotation = direction * (.15 + age * .42);
+      const bounds = state.assetBounds?.('trap-falling-leaf-cluster');
+      const height = width * (bounds?.width > 0 ? bounds.height / bounds.width : .7);
+      const halfExtent = (Math.abs(width * Math.sin(rotation)) + Math.abs(height * Math.cos(rotation))) / 2;
+      plan.props.push({asset: 'trap-falling-leaf-cluster', x: 1510 + direction * (20 + age * 67),
+        y: Math.min(578 - halfExtent, 330 + index * 24 + age * 44 + age * age * 37),
+        width, rotation,
+        groundContact: {u: .5, v: .5}, depth: 'foreground', alpha: fade * .88});
+    }
+  }
+  if (motion.sentry) {
+    for (const [x, width] of [[535, 165], [1030, 190]]) if (has('fern-cluster'))
+      plan.props.push({asset: 'fern-cluster', x, y: 582, width, depth: 'back', alpha: .85});
+    const asset = motion.sentry.phase === 'watch' ? 'mac-night-sentry' : 'mac-night-alert';
+    if (motion.sentry.insertVisible && has(asset)) plan.props.unshift({asset, x: 0, y: 0, width: 500,
+      depth: 'detail', panelTop: 175, panelWidth: 500, panelHeight: 306, fillPanel: true,
+      alpha: Math.min(1, (motion.sentry.elapsed - .95) / .15, (3.8 - motion.sentry.elapsed) / .25),
+      label: motion.sentry.phase === 'watch' ? 'MAC · VEILLE NOCTURNE' : 'MAC · BRUIT DANS LA JUNGLE'});
+  }
+}
+
 function detailGroup(plan, items, x, proximity, group, title, has) {
   for (const [asset, label] of items) if (has(asset)) plan.props.push({asset, x, y: 0, width: 180,
     depth: 'detail', proximity, detailGroup: group, groupTitle: title, label});
@@ -52,6 +130,13 @@ export function completeFilmArtPlan(base = {}, location = {}, chapter = {}, stat
         assembleMedicalKit(plan, kit, has, state.assetBounds);
       }
     }
+    return plan;
+  }
+  if (id === 'H09' && step === 0 && (state.stepElapsed || 0) < .9 && has('night-moon-background')) {
+    // A short establishing view, not a second moon painted above the canopy.
+    // The existing objective clock and input keep running under this cutaway.
+    plan.background = 'night-moon-background';
+    plan.props = []; plan.links = []; plan.cutaway = 'night-moon-establishing';
     return plan;
   }
   if (theme === 'briefing' && step === 0) {
@@ -153,15 +238,26 @@ export function completeFilmArtPlan(base = {}, location = {}, chapter = {}, stat
       add('vulture-perched', 1405, 565, null, {height: 48, depth: 'foreground', flip: true});
     } else if (elapsed < 2.4) {
       const t = Math.max(0, elapsed);
-      // One spread-wing still follows a trajectory; no wingbeat cycle is claimed.
-      add('vulture-flight', 1210 - t * 155, 550 - t * 180, 118, {depth: 'foreground'});
-      add('vulture-flight', 1405 + t * 180, 550 - t * 160, 112, {depth: 'foreground', flip: true});
+      for (let bird = 0; bird < 2; bird++) {
+        const pose = selectVultureFlightPose(t, bird, has, state.vulturePoseRegistration);
+        if (!pose) continue;
+        const direction = bird ? 1 : -1;
+        add(pose.asset, (bird ? 1405 : 1210) + direction * t * (bird ? 180 : 155) + direction * pose.offsetX,
+          535 - t * (bird ? 160 : 180) + pose.offsetY, (bird ? 112 : 118) * pose.widthScale,
+          {depth: 'foreground', flip: !bird, groundContact: {u: bird ? pose.selfU : 1 - pose.selfU, v: pose.selfV}});
+      }
     }
   }
   if ((id === 'H09' && step >= 2 && step < 4) || (id === 'P06' && step < 2)) {
     add('trap-leaf-cover', 1510, 580, 330, {depth: 'ground-overlay'});
     if (has('trap-leaf-cover')) plan.links.push({id: 'trap-low-tripwire', kind: 'rope', width: 1,
       from: {asset: 'trap-leaf-cover', u: .06, v: .78}, to: {asset: 'trap-leaf-cover', u: .94, v: .78}});
+    const net = plan.props.find(p => ['trap-net', 'trap-net-occupied'].includes(p.asset));
+    if (net && has(net.asset) && has('trap-leaf-cover')) plan.links.push({id: 'trap-trigger-cord', kind: 'rope', width: 1,
+      from: {asset: 'trap-leaf-cover', u: .94, v: .58}, to: {asset: net.asset, u: .97, v: .83}});
+  } else if ((id === 'H09' && step >= 4) || (id === 'P06' && step >= 2)) {
+    if (has('trap-net-torn') && plan.props.some(p => p.asset === 'trap-net-torn')) plan.links.push({id: 'trap-trigger-cord-cut', kind: 'rope', width: 1,
+      from: {asset: 'trap-net-torn', u: .94, v: .78}, to: {asset: 'trap-net-torn', u: .92, v: 1.12}});
   }
 
   const medical = (id === 'P05' && step >= 1) || location.id === 'L19';
@@ -186,5 +282,6 @@ export function completeFilmArtPlan(base = {}, location = {}, chapter = {}, stat
       if (kit.attachment) kit.attachment = {...kit.attachment, selfU: .42, selfV: .97};
     } else assembleMedicalKit(plan, kit, has, state.assetBounds);
   }
+  addSceneMotion(plan, chapter, state, has);
   return plan;
 }

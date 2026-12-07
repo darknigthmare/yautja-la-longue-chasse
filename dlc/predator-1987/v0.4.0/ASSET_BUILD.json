@@ -1,21 +1,21 @@
 {
   "schema": "yautja-local-image-runtime/1",
-  "version": "0.4.0-candidate.10",
+  "version": "0.4.0-candidate.11",
   "delivery": "relative-images",
   "entry": "JOUER_PREDATOR_1987.html",
-  "htmlBytes": 359605,
-  "htmlSha256": "4eacbee749fa75d7c456d0b871e2c0d5ceae77415c55bdbe76e68d89c6b504cc",
-  "runtimeAssetBytes": 176303606,
-  "runtimeFileCount": 192,
-  "totalRuntimeBytes": 176663211,
-  "totalAssetCount": 192,
-  "generatedAssetCount": 188,
+  "htmlBytes": 372723,
+  "htmlSha256": "6287e3f63b157c304155f993f04b4fe125c867bd7ecaea1bc9e10036a39a8556",
+  "runtimeAssetBytes": 182311188,
+  "runtimeFileCount": 198,
+  "totalRuntimeBytes": 182683911,
+  "totalAssetCount": 198,
+  "generatedAssetCount": 194,
   "reusedAssetCount": 2,
-  "activeAssetCount": 189,
+  "activeAssetCount": 195,
   "fallbackAssetCount": 5,
-  "normalSceneAssetCount": 184,
+  "normalSceneAssetCount": 190,
   "archivedStudyCount": 3,
-  "activeGeneratedAssetCount": 187,
+  "activeGeneratedAssetCount": 193,
   "activeReusedAssetCount": 2,
   "articulatedSequenceCount": 4,
   "articulatedFrameCount": 20,
@@ -54,8 +54,8 @@
   "files": [
     {
       "path": "JOUER_PREDATOR_1987.html",
-      "bytes": 359605,
-      "sha256": "4eacbee749fa75d7c456d0b871e2c0d5ceae77415c55bdbe76e68d89c6b504cc"
+      "bytes": 372723,
+      "sha256": "6287e3f63b157c304155f993f04b4fe125c867bd7ecaea1bc9e10036a39a8556"
     },
     {
       "path": "runtime-assets/anna-captured.webp",
@@ -1016,6 +1016,36 @@
       "path": "runtime-assets/wet-jungle-ground.webp",
       "bytes": 533248,
       "sha256": "568d1dc1f546a14502a47602f7f3596fd7b5e132d19b6f3a2b6c960ed8b352e3"
+    },
+    {
+      "path": "runtime-assets/mac-night-alert.webp",
+      "bytes": 1034544,
+      "sha256": "44a19627557cf32e15a41fbe0b1d22876191213d4db7f79087a237d439662ffd"
+    },
+    {
+      "path": "runtime-assets/mac-night-sentry.webp",
+      "bytes": 1265978,
+      "sha256": "a57df57b1e997607eea349425a88d1c37b1af172037410b369aa04ed0a5a1da0"
+    },
+    {
+      "path": "runtime-assets/night-moon-background.webp",
+      "bytes": 1086500,
+      "sha256": "c2b181bbce9d0f5c9825c573cd811dc22feba5b84b228f11acd09f1fb0ec74fa"
+    },
+    {
+      "path": "runtime-assets/trap-falling-leaf-cluster.webp",
+      "bytes": 1038108,
+      "sha256": "2468e927ba47ef4ca46be2e4b8b7406788557186f0514fc7d352703d4e9e1d09"
+    },
+    {
+      "path": "runtime-assets/vulture-flight-down.webp",
+      "bytes": 755962,
+      "sha256": "7b9ec999d27c3f8e2eae5c7f973e2cb3940b010a25a14df84218eeafa9e532f6"
+    },
+    {
+      "path": "runtime-assets/vulture-flight-level.webp",
+      "bytes": 826490,
+      "sha256": "780380a452191dbc46ffa184064d9c20e550a3a96f6a3f77e63fff565a8731ee"
     }
   ],
   "assets": [
@@ -2937,6 +2967,66 @@
       "runtimePath": "runtime-assets/wet-jungle-ground.webp",
       "runtimeBytes": 533248,
       "runtimeSha256": "568d1dc1f546a14502a47602f7f3596fd7b5e132d19b6f3a2b6c960ed8b352e3",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "mac-night-alert",
+      "path": "assets/mac-night-alert.png",
+      "bytes": 1481992,
+      "sha256": "a268664a3908bf6253ae414b76d69c4fdf538c3dc20edc461b8dc27edded767d",
+      "runtimePath": "runtime-assets/mac-night-alert.webp",
+      "runtimeBytes": 1034544,
+      "runtimeSha256": "44a19627557cf32e15a41fbe0b1d22876191213d4db7f79087a237d439662ffd",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "mac-night-sentry",
+      "path": "assets/mac-night-sentry.png",
+      "bytes": 1841427,
+      "sha256": "25cd426ccf883ea988d8de7d8a8dadbe2ea84dce573ec818e43a145188444f18",
+      "runtimePath": "runtime-assets/mac-night-sentry.webp",
+      "runtimeBytes": 1265978,
+      "runtimeSha256": "a57df57b1e997607eea349425a88d1c37b1af172037410b369aa04ed0a5a1da0",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "night-moon-background",
+      "path": "assets/night-moon-background.png",
+      "bytes": 1627975,
+      "sha256": "3e81729d64522fbb20f9b4ddca68d35ce6e43d6b08866f3bd4a5c7b23a1d2cee",
+      "runtimePath": "runtime-assets/night-moon-background.webp",
+      "runtimeBytes": 1086500,
+      "runtimeSha256": "c2b181bbce9d0f5c9825c573cd811dc22feba5b84b228f11acd09f1fb0ec74fa",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "trap-falling-leaf-cluster",
+      "path": "assets/trap-falling-leaf-cluster.png",
+      "bytes": 2036199,
+      "sha256": "2133c83a605e1787089a491d9586c254c7e2100762b9c8a9d89c17095249df74",
+      "runtimePath": "runtime-assets/trap-falling-leaf-cluster.webp",
+      "runtimeBytes": 1038108,
+      "runtimeSha256": "2468e927ba47ef4ca46be2e4b8b7406788557186f0514fc7d352703d4e9e1d09",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "vulture-flight-down",
+      "path": "assets/vulture-flight-down.png",
+      "bytes": 1938430,
+      "sha256": "17c0b9ce1b53d77fc5c29d447ab1ed6ab294bd5d425534c69e335ff690651be3",
+      "runtimePath": "runtime-assets/vulture-flight-down.webp",
+      "runtimeBytes": 755962,
+      "runtimeSha256": "7b9ec999d27c3f8e2eae5c7f973e2cb3940b010a25a14df84218eeafa9e532f6",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "vulture-flight-level",
+      "path": "assets/vulture-flight-level.png",
+      "bytes": 1305767,
+      "sha256": "9a5cda9138f633cb2937443b59c5ad1acfd48019d7de418b6621419b424a2c88",
+      "runtimePath": "runtime-assets/vulture-flight-level.webp",
+      "runtimeBytes": 826490,
+      "runtimeSha256": "780380a452191dbc46ffa184064d9c20e550a3a96f6a3f77e63fff565a8731ee",
       "visiblePixelsPreserved": true
     }
   ]
