@@ -2977,7 +2977,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       spacePersonalShipV159(current));
     if (fought) return refused(fought);
     const result = actSpaceRoutesV159(current.spaceRoutesV159, action,
-      { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current) });
+      {
+        ownerCreatedAt: current.createdAt,
+        ship: spacePersonalShipV159(current),
+        confirmedYear: current.warpEpochsV165?.activeWarpTripId &&
+          current.warpEpochsV165.activeTripBranchId === "warp-tantalus-2204" ? 2204 : null,
+      });
     if (!result.accepted || !result.changed) return result;
     if (!persistSocialProgress({ spaceRoutesV159: result.state })) return refused('Route non confirmée dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
     return { ...result, state: saveRef.current.spaceRoutesV159 ?? null };
