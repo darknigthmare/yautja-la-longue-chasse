@@ -1,5 +1,13 @@
 import { GALAXY_SYSTEM_REGISTRY } from "../galaxyRegistry";
-import { spaceRouteHashV159 } from "./spaceRoutesV159";
+/** Same FNV-1a basis as V159, kept local to avoid a save/parser import cycle. */
+function trafficHashV2(text: string): number {
+  let hash = 0x811c9dc5;
+  for (let index = 0; index < text.length; index += 1) {
+    hash ^= text.charCodeAt(index);
+    hash = Math.imul(hash, 0x01000193) >>> 0;
+  }
+  return hash >>> 0;
+}
 import type { ShipId } from "../shipCatalogue";
 
 /**
@@ -83,7 +91,7 @@ export function interstellarTrafficForV2(context: InterstellarTrafficContextV2):
   if (!KNOWN_SYSTEMS.has(context.systemId) ||
       typeof context.campaignOwner !== "string" || !context.campaignOwner.trim()) return [];
   const seed = context.campaignOwner + "|" + context.systemId;
-  const roll = (key: string) => spaceRouteHashV159(seed + "|" + key);
+  const roll = (key: string) => trafficHashV2(seed + "|" + key);
   const position = (i: number) => anchors[i % anchors.length];
   const contacts: InterstellarTrafficV2[] = [];
   const add = (
