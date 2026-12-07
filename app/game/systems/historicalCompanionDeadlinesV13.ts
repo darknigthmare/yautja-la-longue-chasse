@@ -22,6 +22,11 @@ export interface HistoricalCompanionDeadlineV13 {
   /** Number of actual mainline V159 arrivals before the proposed film threshold. */
   arrivalsRemaining: number;
   nextArrivalCrossesThreshold: boolean;
+  /** Caution level for player planning, without changing the film's fate. */
+  priority:"imminent"|"nearby"|"later"|"past-due";
+  inFieldRoster:boolean;
+  paidBerth:boolean;
+  nextAction:string;
   loyaltyCompleted: number;
   loyaltyTotal: number;
   loyaltyPendingDebrief: boolean;
@@ -94,10 +99,33 @@ export function historicalCompanionDeadlinesV13(save: HistoryReadV13):
       ? story.status : null;
     const step = state === "active" && !ending ?
       contract?.chapters[complete] : undefined;
+    const priority:HistoricalCompanionDeadlineV13["priority"]=
+      state==="pending-reconciliation"?"past-due":
+      state==="archived"||state==="suspended"?"later":
+      arrivalsRemaining===1?"imminent":arrivalsRemaining<=3?"nearby":"later";
+    const nextAction=state==="pending-reconciliation"
+      ? "Dossier ancien à réconcilier : aucun nouveau chapitre n'est jouable."
+      : state==="archived"
+        ? "Rapports et serments conservés dans les archives."
+      : state==="suspended"
+        ? "Allié indisponible : vérifie son poste et ses obligations avant une nouvelle chasse."
+      : state==="contact"
+        ? "Terminer la reconnaissance et les décisions personnelles avant le départ historique."
+      : story?.status==="awaiting-debrief"
+        ? "Revenir aux archives pour conclure le chapitre déjà accompli."
+      : ending==="pledged"
+        ? "Serment terminé. Préparer ses adieux sans emprunter ses armes historiques."
+      : ending==="independent"
+        ? "Respecter son autonomie et conserver le dossier de loyauté."
+      : step
+        ? "Chasse personnelle suivante : "+step.title+" — "+step.missionId
+        : "Commencer l'histoire de loyauté aux archives du clan.";
     entries.push({
       id: fate.id, name: fate.sourceCharacter, film: fate.film,
       fateYear: fate.fateYear, successorId: fate.successorId,
-      state, arrivalsRemaining,
+      state, arrivalsRemaining,priority, nextAction,
+      inFieldRoster:!!partner,
+      paidBerth:!!member?.installation||member?.refit?.stage==="funded",
       nextArrivalCrossesThreshold:
         (state === "active" || state === "contact") && arrivalsRemaining === 1,
       loyaltyCompleted: complete,
