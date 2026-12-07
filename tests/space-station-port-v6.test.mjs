@@ -91,6 +91,10 @@ test("dock movement follows real room adjacency and blocks space travel until un
   const route=routes.spaceRoutesFromV159(systemFor(id))[0];
   assert(route);
   assert.equal(routes.actSpaceRoutesV159(market,{kind:"engage",routeId:route.id},context()).accepted,false);
+  assert.equal(routes.actSpaceRoutesV159(market,{
+    kind:"survey-pulse",systemId:systemFor(id),flightHull:hull,
+    position:probes.stationLocationV3(id).station.position,aspect:16/9,
+  },context()).accepted,false,"docked ship must not scan or pilot from the station");
   const undocked=accepted(market,{kind:"station-undock",flightHull:hull});
   assert.equal(undocked.stationPortV6.active,null);
   assert.equal(routes.inspectSpaceRoutesV159(undocked,owner).status,"valid");
@@ -173,4 +177,27 @@ test("the map exposes 2.5D room exploration without fictional civilians or free 
   assert.match(port,/data-dock-station=/);
   assert.match(port,/data-station-offer=/);
   assert.match(styles,/perspective:/);
+});
+
+
+test("native armory quotes equal the station purchase receipts, and full save import preserves the dock",()=>{
+  const arsenal=qa.load("app/game/systems/arsenal.ts");
+  const funded={...acquired,profile:{...acquired.profile,clanMarks:1200}};
+  const first=arsenal.quoteUpgrade(funded,{domain:"gear",id:"motion-sensor"});
+  assert(first.canPurchase);
+  assert.equal(first.cost,150);
+  assert.equal(first.nextLevel,1);
+  const upgrade=arsenal.purchaseUpgrade(funded,{domain:"gear",id:"motion-sensor"});
+  assert(upgrade.ok);
+  assert.equal(upgrade.spentClanMarks,150);
+  assert.equal(upgrade.save.inventory.gearUpgrades["motion-sensor"],1);
+  const second=arsenal.quoteUpgrade(upgrade.save,{domain:"gear",id:"motion-sensor"});
+  assert(second.canPurchase);
+  assert.equal(second.cost,350);
+  assert.equal(second.nextLevel,2);
+  const docked=accepted(observed("station-pilgrim-relay"),docking("station-pilgrim-relay"));
+  const imported=saves.parseSaveImport(JSON.stringify({...acquired,spaceRoutesV159:docked}));
+  assert(imported.save,JSON.stringify(imported.failure));
+  assert.equal(imported.save.spaceRoutesV159.stationPortV6.active.stationId,"station-pilgrim-relay");
+  assert.equal(imported.save.spaceRoutesV159.stationPortV6.active.shipId,hull);
 });
