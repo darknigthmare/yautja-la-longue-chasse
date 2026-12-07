@@ -1,7 +1,7 @@
 import type { HunterAppearance, Loadout, MissionId, SaveGame } from "../types";
 import { appearanceForPreset, loadoutForPreset } from "../hunterLore";
 import { rankIndexV166 } from "./honorProgressionV166";
-import { galacticChronologyV1, HISTORICAL_AVP_EVENT_YEAR_V1 } from "./galacticChronologyV1";
+import { galacticChronologyV1, HISTORICAL_FILM_FATES_V1 } from "./galacticChronologyV1";
 
 /**
  * The original film personalities are alive on the early mainline and
@@ -9,6 +9,188 @@ import { galacticChronologyV1, HISTORICAL_AVP_EVENT_YEAR_V1 } from "./galacticCh
  * permanent player property. Recruitment does not change their film fate.
  */
 export const HISTORICAL_YOUNG_BLOODS_V1 = [
+  {
+    "id": "pred2-city-pre1997",
+    "name": "City Hunter · Avant 1997",
+    "sourceCharacter": "City Hunter",
+    "sourcePresetId": "city-hunter",
+    "sourceRosterId": "Y-053",
+    "sourceContinuity": "Predator 2 (1997)",
+    "status": "historical-individual-living-before-event",
+    "fateYear": 1997,
+    "requiredRank": "blooded",
+    "minimumHonor": 1300,
+    "requiredMissionIds": [
+      "jungle-vey",
+      "swamp-hydra"
+    ],
+    "missionId": "volcano-bad-blood",
+    "minimumScore": 79,
+    "minimumScans": 3,
+    "health": 137,
+    "attack": {
+      "damage": 15,
+      "cooldown": 1.68
+    },
+    "discipline": "Traque urbaine, smart disc et camouflage",
+    "priority": "temporal-contract-not-permanent",
+    "recruitmentSteps": [
+      {
+        "id": "city-codex",
+        "title": "La proie et l'interdit",
+        "description": "Les relevés évoquent des proies civiles et une cible équipée.",
+        "personalRoom": "clan-archives",
+        "clanRoom": "archives",
+        "choices": [
+          {
+            "id": "hunter-code",
+            "label": "Identifier la menace réelle et épargner les non-combattants",
+            "accepted": true,
+            "response": "Il reconnaît la compétence du chasseur."
+          },
+          {
+            "id": "slaughter",
+            "label": "Faire de la ville un abattoir aveugle",
+            "accepted": false,
+            "response": "Il refuse un ordre sans distinction."
+          }
+        ]
+      },
+      {
+        "id": "city-disc",
+        "title": "La courbe du disque",
+        "description": "Le disque intelligent a un chemin de retour que seul son porteur maîtrise.",
+        "personalRoom": "training-arena",
+        "clanRoom": "entrainement",
+        "choices": [
+          {
+            "id": "recall",
+            "label": "Laisser son arme rejoindre sa propre main",
+            "accepted": true,
+            "response": "Le chasseur garde son arme et sa trajectoire."
+          },
+          {
+            "id": "confiscate",
+            "label": "Voler le disque pendant l'exercice",
+            "accepted": false,
+            "response": "Le contrat ne transfère pas ses armes."
+          }
+        ]
+      },
+      {
+        "id": "city-depart",
+        "title": "L'appel de la chasse urbaine",
+        "description": "La mission de 1997 appartient à son clan.",
+        "personalRoom": "clan-archives",
+        "clanRoom": "archives",
+        "choices": [
+          {
+            "id": "free",
+            "label": "Accepter qu'il parte lorsque son clan l'appelle",
+            "accepted": true,
+            "response": "Il accepte le pacte temporaire de chasse."
+          },
+          {
+            "id": "freeze",
+            "label": "Modifier la chronologie du film par contrainte",
+            "accepted": false,
+            "response": "Il refuse d'effacer son futur."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pred-jungle-pre1987",
+    "name": "Jungle Hunter · Avant 1987",
+    "sourceCharacter": "Jungle Hunter",
+    "sourcePresetId": "jungle-hunter",
+    "sourceRosterId": "Y-119",
+    "sourceContinuity": "Predator (1987)",
+    "status": "historical-individual-living-before-event",
+    "fateYear": 1987,
+    "requiredRank": "blooded",
+    "minimumHonor": 1100,
+    "requiredMissionIds": [
+      "jungle-vey",
+      "ruins-ancient-guardian"
+    ],
+    "missionId": "jungle-vey",
+    "minimumScore": 77,
+    "minimumScans": 3,
+    "health": 130,
+    "attack": {
+      "damage": 14,
+      "cooldown": 1.75
+    },
+    "discipline": "Traque invisible, biomask et précision en jungle",
+    "priority": "temporal-contract-not-permanent",
+    "recruitmentSteps": [
+      {
+        "id": "jungle-mask",
+        "title": "Les yeux dans la canopée",
+        "description": "Le chasseur ne tolère pas un bombardement aveugle du territoire de ses proies.",
+        "personalRoom": "clan-archives",
+        "clanRoom": "archives",
+        "choices": [
+          {
+            "id": "survey",
+            "label": "Scanner le territoire et identifier la proie",
+            "accepted": true,
+            "response": "Il consent à une reconnaissance avant la traque."
+          },
+          {
+            "id": "collateral",
+            "label": "Frapper sans distinguer les civils",
+            "accepted": false,
+            "response": "Il refuse une chasse sans code."
+          }
+        ]
+      },
+      {
+        "id": "jungle-trial",
+        "title": "La discipline de l'ombre",
+        "description": "Un duel de simulation examine le contrôle du camouflage et des pièges.",
+        "personalRoom": "training-arena",
+        "clanRoom": "entrainement",
+        "choices": [
+          {
+            "id": "control",
+            "label": "Préserver le repli et les alliés",
+            "accepted": true,
+            "response": "Le chasseur estime qu'une proie doit être affrontée loyalement."
+          },
+          {
+            "id": "overheat",
+            "label": "Brûler les équipements des partenaires",
+            "accepted": false,
+            "response": "La chasse s'arrête avant le carnage."
+          }
+        ]
+      },
+      {
+        "id": "jungle-oath",
+        "title": "La liberté du premier chasseur",
+        "description": "Il sait que son clan lui confiera une mission mortelle.",
+        "personalRoom": "clan-archives",
+        "clanRoom": "archives",
+        "choices": [
+          {
+            "id": "release",
+            "label": "Accepter son départ pour la mission de 1987",
+            "accepted": true,
+            "response": "Un accord temporaire, sans possession ni changement du film."
+          },
+          {
+            "id": "retcon",
+            "label": "Le forcer à rester hors de son histoire",
+            "accepted": false,
+            "response": "Il refuse d'abandonner son propre rite."
+          }
+        ]
+      }
+    ]
+  },
   {
     "id": "avp-scar-pre2004",
     "name": "Scar · Avant Bouvetøya",
@@ -286,11 +468,9 @@ export const HISTORICAL_YOUNG_BLOODS_V1 = [
 export type HistoricalYoungBloodIdV1=typeof HISTORICAL_YOUNG_BLOODS_V1[number]["id"];
 export const historicalYoungBloodV1=(id:unknown)=>HISTORICAL_YOUNG_BLOODS_V1.find(entry=>entry.id===id);
 export const isHistoricalYoungBloodV1=(id:unknown):id is HistoricalYoungBloodIdV1=>historicalYoungBloodV1(id)!==undefined;
-export const HISTORICAL_YOUNG_BLOOD_DEPARTURES_V1 = [
- { id:"avp-scar-pre2004",historical:"scar",successor:"avp-scar-memory",year:2004 },
- { id:"avp-celtic-pre2004",historical:"celtic",successor:"avp-celtic-memory",year:2004 },
- { id:"avp-chopper-pre2004",historical:"chopper",successor:"avp-chopper-memory",year:2004 },
-] as const;
+export const HISTORICAL_YOUNG_BLOOD_DEPARTURES_V1 =
+  HISTORICAL_FILM_FATES_V1.map(item=>({id:item.id,historical:item.sourceCharacter,
+    successor:item.successorId,year:item.fateYear}));
 
 /** No date from the operating system, PHG release or Warp archive can satisfy
  * this check. A completed real travel receipt must establish the main year.
@@ -300,8 +480,9 @@ export function historicalYoungBloodGateV1(save:HistoricalSaveV1,id:HistoricalYo
  const person=historicalYoungBloodV1(id)!;
  const period=galacticChronologyV1(save);
  if(period.year===null)return "Accède réellement à l'espace pour établir l'époque des rencontres.";
- if(period.year>=HISTORICAL_AVP_EVENT_YEAR_V1)
-   return person.name+" est parti pour le rite historique de Bouvetøya en 2004 ; consulte ensuite ses mémoires et les nouveaux chasseurs.";
+ if(period.year>=person.fateYear)
+   return person.name+" est parti pour "+person.sourceContinuity+" en "+person.fateYear+
+     " ; son destin historique ne peut être changé, mais sa mémoire et son héritier original deviennent accessibles.";
  if(save.warpEpochsV165?.activeWarpTripId)return "Un voyage Warp engagé ne peut recruter un chasseur de la ligne principale.";
  const earned=save.profile.acquiredRankIdV166??save.profile.rankId;
  if(rankIndexV166(earned)<rankIndexV166(person.requiredRank))return "Rang Blooded reconnu requis pour cette alliance provisoire.";
