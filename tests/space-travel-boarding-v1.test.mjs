@@ -308,3 +308,14 @@ test("V2 departure outcomes are distinct from capturing the hull and persist thr
   assert.equal(resolve({ outcome: "destroyed", shipFate: "destroyed", returnedToAirlock: true, dishonour: 0 }).accepted, false,
     "a claimed explosion without real sabotage data is rejected");
 });
+
+test("a genuine withdrawn boarding advances only one travel leg with zero capture marks", () => {
+  const { owner, contact } = PASSANT;
+  const state = travelToContact(owner, contact.routeId);
+  const resolution = m.resolveSpaceTravelContactV1(state, START_MARKS, boarding(contact, "withdrawn"), context(owner));
+  assert.equal(resolution.accepted, true);
+  assert.equal(resolution.clanMarksDelta, 0);
+  assert.equal(resolution.clanMarks, START_MARKS);
+  const legsDone = resolution.state.trip?.legsDone ?? contact.atLeg + 1;
+  assert.equal(legsDone, contact.atLeg + 1);
+});

@@ -239,3 +239,47 @@ test("normal extraction never arms a reactor even while interacting with ship ma
   assert.equal(state.sabotageArmed, false);
   assert.equal(state.secondsTotal, 0);
 });
+
+test("mid-hull abandonment returns from the real position and grants no capture", () => {
+  const actual = { x: 1000, worldWidth: 3100 };
+  let retreat = m.prepareBoardingReturnV2(DECKS, 20, "assault", 0, undefined, [], actual);
+  assert.equal(retreat.progress, actual.worldWidth - actual.x);
+  assert.ok(retreat.cleared.every(id => retreat.hazards.find(h => h.id === id)?.at <= retreat.progress));
+  for (let i = 0; i < 1500 && retreat.status === "running"; i++) {
+    retreat = m.stepBoardingEscapeV2(retreat, { forward: true, sprint: true, interact: true }, .1);
+  }
+  assert.equal(retreat.status, "docked");
+  const report = m.resolveBoardingWithdrawalV3({ outcome: "withdrawn", dishonour: 1 }, "assault", retreat);
+  assert.deepEqual(report, {
+    outcome: "withdrawn", dishonour: 1, shipFate: "undetermined",
+    approach: "assault", returnedToAirlock: true,
+  });
+  assert.throws(() => m.resolveBoardingWithdrawalV3({ outcome: "captured", dishonour: 0 }, "assault", retreat),
+    "a victory cannot be disguised as an abandoned hunt");
+});
+
+test("withdrawal killed during the retreat is a real defeat and has no captured ship", () => {
+  const initial = m.prepareBoardingReturnV2(DECKS, 18, "stealth", 0, undefined, [],
+    { x: 2500, worldWidth: 3100 });
+  assert.equal(initial.progress, 600);
+  const lost = { ...initial, status: "lost", integrity: 0 };
+  const outcome = m.resolveBoardingWithdrawalV3({ outcome: "withdrawn", dishonour: 0 }, "stealth", lost);
+  assert.equal(outcome.outcome, "lost");
+  assert.equal(outcome.shipFate, "undetermined");
+  assert.equal(outcome.returnedToAirlock, false);
+  assert.throws(() => m.resolveBoardingWithdrawalV3({ outcome: "withdrawn", dishonour: 0 },
+    "stealth", initial));
+});
+
+test("a physical live spawn never clears future hazards and rejects a mismatched hull width", () => {
+  const future = m.prepareBoardingReturnV2(DECKS, 1, "assault", 0, undefined, [],
+    { x: 1800, worldWidth: 3100 });
+  assert.equal(future.progress, 1300);
+  assert.ok(future.hazards.filter(h => h.at <= future.progress)
+    .every(h => future.cleared.includes(h.id)));
+  assert.ok(future.hazards.filter(h => h.at > future.progress)
+    .every(h => !future.cleared.includes(h.id)));
+  const mismatched = m.prepareBoardingReturnV2(DECKS, 1, "assault", 0, undefined, [],
+    { x: 1800, worldWidth: 4100 });
+  assert.equal(mismatched.progress, 0);
+});

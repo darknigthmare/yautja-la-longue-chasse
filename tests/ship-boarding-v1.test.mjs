@@ -291,3 +291,15 @@ test("real end-of-hunt survivors pass through without resurrecting invalid or de
     boardingHostilesV3: [{ ...exposed[0], health: NaN }] }, "attack");
   assert.deepEqual(invalid.survivingHostilesV3, []);
 });
+
+test("real early-abort coordinates are preserved; unknown coordinates never spoof a location", () => {
+  const pos = { x: 1480, worldWidth: 3500 };
+  const advanced = m.shipBoardingOutcomeV1({ outcome: "abandoned", honorEvents: [],
+    boardingExitPositionV3: pos }, "attack");
+  assert.deepEqual(advanced, {
+    outcome: "withdrawn", dishonour: 0, exitPositionV3: pos,
+  });
+  assert.deepEqual(m.shipBoardingOutcomeV1({ outcome: "abandoned", honorEvents: [],
+    boardingExitPositionV3: { x: 99999, worldWidth: 3500 } }, "attack"),
+    { outcome: "withdrawn", dishonour: 0 });
+});
