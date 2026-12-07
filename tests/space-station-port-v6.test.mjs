@@ -20,6 +20,7 @@ const hull=ship.shipId;
 const economy={
   marks:1200,honor:900,
   unlockedGearIds:acquired.inventory.unlockedGearIds,
+  gearUpgrades:acquired.inventory.gearUpgrades,
   completedMissionIds:["jungle-vey","ice-cryostalker"],
 };
 const context=(confirmedYear=null,e=economy)=>({
@@ -95,32 +96,47 @@ test("dock movement follows real room adjacency and blocks space travel until un
   assert.equal(routes.inspectSpaceRoutesV159(undocked,owner).status,"valid");
 });
 
-test("the neutral gear shop checks real honor, mission progress, prices and signed one-time receipts",()=>{
+test("station shop uses native armory upgrade prices, level progression and signed one-time receipts",()=>{
   const id="station-pilgrim-relay";
   let state=accepted(observed(id),docking(id));
   state=accepted(state,{kind:"station-move",roomId:"concourse",flightHull:hull});
   state=accepted(state,{kind:"station-move",roomId:"market",flightHull:hull});
-  const buy={kind:"station-purchase",gearId:"netgun",flightHull:hull};
+  const buy={kind:"station-purchase",gearId:"motion-sensor",flightHull:hull};
+  assert(acquired.inventory.unlockedGearIds.includes("motion-sensor"));
+  assert.equal(acquired.inventory.gearUpgrades["motion-sensor"],0);
   assert.equal(routes.actSpaceRoutesV159(state,buy,
     context(null,{...economy,marks:0})).accepted,false);
-  assert.equal(routes.actSpaceRoutesV159(state,buy,
-    context(null,{...economy,completedMissionIds:[]})).accepted,false);
-  assert.equal(routes.actSpaceRoutesV159(state,buy,
-    context(null,{...economy,honor:0})).accepted,false);
+  assert.equal(routes.actSpaceRoutesV159(state,{...buy,gearId:"netgun"},
+    context(null,{...economy,unlockedGearIds:["motion-sensor","audio-decoy"]})).accepted,false);
+
   const first=routes.actSpaceRoutesV159(state,buy,context());
   assert(first.accepted,first.message);
-  assert.deepEqual(first.stationPurchaseV6,{gearId:"netgun",cost:250});
+  assert.deepEqual(first.stationPurchaseV6,{gearId:"motion-sensor",nextLevel:1,cost:150});
   assert.equal(first.state.stationPortV6.sequence,1);
-  assert.equal(first.state.stationPortV6.receipts[0].purchaseId,"port-v6-1");
+  assert.deepEqual(first.state.stationPortV6.receipts[0],{
+    purchaseId:"port-v6-1",stationId:id,shipId:hull,
+    gearId:"motion-sensor",level:1,cost:150,
+  });
   assert.equal(routes.inspectSpaceRoutesV159(first.state,owner).status,"valid");
+  // Replaying the same level against the exact same owner inventory is denied.
   assert.equal(routes.actSpaceRoutesV159(first.state,buy,context()).accepted,false);
-  assert.equal(routes.actSpaceRoutesV159(first.state,{...buy,gearId:"motion-sensor"},context()).accepted,false);
-  // The GameClient saves {spaceRoutesV159, profile debit, inventory unlock}
-  // atomically: no double gear or currency credit exists in the reducer.
+
+  const nextEconomy={...economy,marks:1050,
+    gearUpgrades:{...economy.gearUpgrades,"motion-sensor":1}};
+  const second=routes.actSpaceRoutesV159(first.state,buy,context(null,nextEconomy));
+  assert(second.accepted,second.message);
+  assert.deepEqual(second.stationPurchaseV6,{gearId:"motion-sensor",nextLevel:2,cost:350});
+  assert.equal(second.state.stationPortV6.receipts.length,2);
+  assert.equal(second.state.stationPortV6.receipts[1].level,2);
+  assert.equal(routes.inspectSpaceRoutesV159(second.state,owner).status,"valid");
+  assert.equal(routes.actSpaceRoutesV159(second.state,buy,
+    context(null,{...nextEconomy,gearUpgrades:{...nextEconomy.gearUpgrades,"motion-sensor":2}})).accepted,false);
+
   const client=fs.readFileSync("app/game/GameClient.tsx","utf8");
-  assert.match(client,/stationPurchaseV6/);
-  assert.match(client,/clanMarks: current\.profile\.clanMarks - stationPurchase\.cost/);
-  assert.match(client,/unlockedGearIds: \[\.\.\.current\.inventory\.unlockedGearIds, stationPurchase\.gearId\]/);
+  assert.match(client,/quoteUpgrade\(current, stationRequest\)/);
+  assert.match(client,/purchaseUpgrade\(current, stationRequest\)/);
+  assert.match(client,/stationUpgrade\.save\.inventory/);
+  assert.match(client,/spaceRoutesV159: result\.state/);
 });
 
 test("human archival stations cannot be docked outside a confirmed compatible era",()=>{
@@ -144,7 +160,7 @@ test("strict import rejects fake station, invalid receipts and remote active por
   remote.currentSystemId="system-oseris";remote.location={kind:"system",systemId:"system-oseris"};
   assert.equal(routes.inspectSpaceRoutesV159(remote,owner).status,"invalid-save");
   const purchase=structuredClone(docked);
-  purchase.stationPortV6.receipts=[{purchaseId:"port-v6-999",stationId:id,shipId:hull,gearId:"snare",cost:350}];
+  purchase.stationPortV6.receipts=[{purchaseId:"port-v6-999",stationId:id,shipId:hull,gearId:"snare",level:2,cost:999}];
   assert.equal(routes.inspectSpaceRoutesV159(purchase,owner).status,"invalid-save");
 });
 
