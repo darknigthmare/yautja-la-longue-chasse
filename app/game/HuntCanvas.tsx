@@ -11238,6 +11238,9 @@ function updateBoss(
     );
   if (bossReacting && !persistentHazardNeedsTick) return;
 
+  const preyRestrainedV1 = boss.restrainedUntil > state.elapsed;
+  // A net/restriction must genuinely interrupt the running escape, not leave
+  // an invisible timer advancing while the physical target is immobilized.
   // SYS-01 R3: two source-compatible prey types can withdraw visibly. The
   // warning and run consume real frames; the player may kill the prey before
   // it reaches the arena boundary. Other Apex mechanics are unchanged.
@@ -11245,11 +11248,11 @@ function updateBoss(
     missionId: mission.id,
     enabled: !state.customLevel && boss.alive && boss.active &&
       (state.phase === "target" || state.preyFlightV1 !== null),
-    damagedAfterContact: state.preyReengagedV1 === true,
+    damagedAfterContact: state.preyReengagedV1 === true && !preyRestrainedV1,
     escapeCount: state.preyEscapeCountV1 ?? 0,
     healthFraction: boss.health / boss.maxHealth,
     x: boss.x, left: boss.patrolLeft, right: boss.patrolRight,
-    speed: boss.moveSpeed, deltaSeconds: delta,
+    speed: boss.moveSpeed, deltaSeconds: preyRestrainedV1 ? 0 : delta,
     // Only Vey has a reviewed, on-foot link in the existing world-screen graph.
     // Cryostalker retains its R3 escape until a distinct geological route exists.
     routeR4: state.preyFlightV1 ? null :
@@ -11295,7 +11298,7 @@ function updateBoss(
   }
 
   const difficultyDef = DIFFICULTY_BY_ID[difficulty];
-  const bossRestrained = boss.restrainedUntil > state.elapsed;
+  const bossRestrained = preyRestrainedV1;
   if (bossRestrained) {
     boss.velocityX = 0;
   }
