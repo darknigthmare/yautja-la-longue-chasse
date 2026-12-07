@@ -53,6 +53,7 @@ export default function SpaceStationPortV6({
           room={current}
           rooms={port?.rooms ?? []}
           stationId={active.stationId}
+          completedServiceIds={(routes.stationPortV6?.servicesV7??[]).map(item=>item.serviceId)}
           disabled={disabled||!hull}
           onCounterNearChange={setAtCounter}
           onServicesNearChange={setNearServices}
