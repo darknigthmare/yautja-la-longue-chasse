@@ -109,3 +109,9 @@ test("assisted routing still requires a separate physical door action",()=>{
   assert.match(src,/confirme l'entrée au sas/);
   assert.match(src,/setGuidance/);
 });
+
+test("counter requires a real approach from room entry, not simply having boarded", () => {
+  const spawn=walk.stationWalkSpawnV7();
+  assert.equal(walk.stationWalkNearV7(spawn,{x:360,y:261},43),false);
+  assert.equal(walk.stationWalkNearV7({x:360,y:277},{x:360,y:261},43),true);
+});
