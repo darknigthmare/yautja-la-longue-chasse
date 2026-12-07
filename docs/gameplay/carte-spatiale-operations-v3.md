@@ -80,7 +80,7 @@ Rappels utiles pour le **cadrage** (les sources citées ne prouvent pas la prés
 
 Les patrouilles NPC de la carte utilisent uniquement les **adaptations explicitement originales** du projet (`project-original-avpr-scout-ship`, `project-original-wolf-ship`, `project-original-feral-spaceship`, `project-original-fugitive-spaceship`, `project-original-avp-predator-mothership`, `project-original-upgrade-spaceship`). Elles réemploient leurs anciens masters V13 et ne représentent **pas** Wolf, Prince, Dek ou un vaisseau individuel de film réellement revenu dans une autre époque. Le catalogue complet des coques historiques reste consultable dans l'onglet « Flottes Yautja » mais n'alimente pas automatiquement le générateur de trafic. Test de continuité dans `tests/interstellar-atlas-v2.test.mjs`.
 
-## 6. Chantiers jouables SPACE-04 à SPACE-10 — liens de bible
+## 6. Chantiers jouables SPACE-04 à SPACE-11 — liens de bible
 
 Cette partie de la bible réunit les développements réalisés après le registre V3 et distingue **fonctionnalités codées**, **artefacts originaux** et **fidélité film 1:1 encore non validée**.
 
@@ -91,5 +91,6 @@ Cette partie de la bible réunit les développements réalisés après le regist
 - [SPACE-08 — cabines d'ascenseur, pression et PNJ](space-08-ascenseurs-pression-equipages.md) : vrais planchers mobiles, pression calculée entre compartiments, 11 résidents originaux avec rondes et dialogue.
 - [SPACE-09 — surcharge du réacteur et fuite](space-09-sabotage-evasion-vaisseaux.md) : fuite jouable depuis les machines jusqu'à la navette, minuteur, gardes, sas et cinématique originale d'explosion.
 - [SPACE-10 — deux fins physiques, pression d'évacuation et équipages de poursuite](space-10-retour-abordage-pression-equipages.md) : **retour obligatoire même sans sabotage**, accroupissement, perte du retour sans explosion, restauration de pression, doctrines marines/synth/Bad Blood, journal V159 et sprite top-view du **vrai vaisseau personnel acquis** dans la cinématique de départ.
+- [SPACE-11 — ascenseurs V8 obligatoires pendant le retour multi-ponts](space-11-extraction-multi-ponts.md) : vraie zone finale de réacteur/passerelle, deux trajets verticaux sur les nouvelles coques, contrôle de position, cabine avec arrêt et durée, chrono ajusté, visuels accessibles et tests CI.
 
 **Ne pas présenter l'ensemble comme un jeu final validé :** les scripts ciblés ont été écrits, mais aucune exécution verte du build et des tests n'est attestée depuis cette session. Les véritables corps UHD inconnus et intérieurs historiques 1:1 restent à créer, contrôler et intégrer. Vercel était limité par son quota de builds et la PR demeure non fusionnée.
