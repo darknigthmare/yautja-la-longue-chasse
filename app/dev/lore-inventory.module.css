@@ -37,3 +37,16 @@
 .empty { padding: 16px; border: 1px dashed #51675a; font-size: 12px; color: #b1c6b4; }
 @media (max-width:680px) { .content { padding: 12px; } .list { grid-template-columns: 1fr; max-height: 570px; } .facts > div { grid-template-columns: 1fr; gap: 3px; } }
 @media (prefers-reduced-motion:reduce) { .root * { scroll-behavior: auto!important; } }
+
+.balance { display: grid; gap: 5px; background: #24352e; border-left: 3px solid #c7b17c; border-radius: 2px; padding: 9px 10px; }
+.balance span { color: #d3b682; font-size: 11px; }
+.balance strong { color: #eee8d1; font-size: 14px; }
+.balance small { color: #b6c7b8; font-size: 10px; line-height: 1.4; }
+.statDetails { padding: 10px; border: 1px solid #546356; border-radius: 5px; background: #1b2b2a; }
+.statDetails > summary { color: #decc98; font-size: 12px; cursor: pointer; }
+.statDetails > p { font-size: 11px; color: #b5c5b7; line-height: 1.55; }
+.statGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr)); gap: 6px; margin: 9px 0 0; max-height: 430px; overflow-y: auto; }
+.statGrid > div { background: #102323; border: 1px solid #37544b; border-radius: 4px; padding: 8px; min-width: 0; }
+.statGrid dt { color: #abbdad; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
+.statGrid dd { color: #e5dfcd; font-size: 11px; margin: 4px 0 0; overflow-wrap: anywhere; }
+.statGrid dd small { color: #bbbea3; font-size: 10px; margin-top: 3px; display: block; }
