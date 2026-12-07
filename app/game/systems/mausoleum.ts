@@ -10,7 +10,8 @@ export interface MausoleumMask { id: string; name: string; src: string | null; n
 export interface MausoleumChronicle {
   id: string; title: string; gallery: "first" | "great" | "forbidden" | "temporal";
   era: string; summary: string; masks: readonly MausoleumMask[]; archive: readonly string[];
-  production: "not-produced" | "prototype"; unavailableReason: string;
+  /** `prototype`: pack detected at runtime (PREY 1719); `standalone`: player shipped with the game (Badlands). */
+  production: "not-produced" | "prototype" | "standalone"; unavailableReason: string;
 }
 const m = (id: string, name: string, src: string | null = mask(id)): MausoleumMask => ({ id, name, src, note: src ? "Bitmap du projet ; fidélité intégrale non certifiée." : "Représentation propre à produire ; aucun autre masque ne lui est substitué." });
 const entry = (value: Omit<MausoleumChronicle, "production" | "unavailableReason">): MausoleumChronicle => ({ ...value, production: "not-produced", unavailableReason: "Campagne DLC non produite et non installée. Les arènes THE PIT ne constituent pas cette campagne." });
@@ -25,7 +26,12 @@ export const MAUSOLEUM_CHRONICLES: readonly MausoleumChronicle[] = [
   entry({ id: "avp-requiem", title: "AVP Requiem", gallery: "great", era: "Intervention de Wolf", summary: "Le dossier de Wolf distingue les traces récupérées d’une reconstitution humaine. Aucun trophée n’est accordé par cette consultation.", masks: [m("wolf", "Wolf")], archive: ["Équipement de nettoyage", "Données du biomask", "Reconstitution de l’incident à produire"] }),
   entry({ id: "the-predator", title: "The Predator", gallery: "great", era: "Fugitive et Upgrade", summary: "Le masque de Fugitive accompagne un dossier séparé sur l’Upgrade Predator. Aucun biomask inconnu n’est inventé pour ce dernier.", masks: [m("fugitive", "Fugitive Predator"), m("upgrade", "Upgrade Predator · dossier sans masque", null)], archive: ["Fugitive Predator", "Upgrade Predator", "Pièces du laboratoire à documenter"] }),
   entry({ id: "predators", title: "Predators", gallery: "forbidden", era: "Réserve des Super Predators", summary: "Une galerie séparée conserve les traces des Super Predators ; elle ne les présente pas comme des héros honorés du clan.", masks: [m("berserker", "Berserker"), m("falconer", "Falconer"), m("tracker", "Tracker", null)], archive: ["Royce et les captifs", "Berserker, Falconer, Tracker", "Réserve de chasse à produire"] }),
-  entry({ id: "badlands", title: "Badlands", gallery: "great", era: "Chronique de Dek", summary: "Le dossier de Dek possède sa propre alcôve. Sa place sur une chronologie interne n’est pas déduite de l’année de sortie du film.", masks: [m("dek", "Dek")], archive: ["Dek", "Campagne à produire", "Chronologie interne à documenter"] }),
+  {
+    id: "badlands", title: "Badlands", gallery: "great", era: "Chronique de Dek",
+    summary: "Sur Genna, suis l’expédition de Weyland-Yutani, puis la chasse de Dek.",
+    masks: [m("dek", "Dek")], archive: ["Weyland-Yutani · point de vue synthétique", "Dek · point de vue Yautja"],
+    production: "standalone", unavailableReason: "Le lecteur Badlands est indisponible.",
+  },
   entry({ id: "jim-hopper", title: "Jim Hopper", gallery: "first", era: "Expédition antérieure", summary: "Projet de reconstitution de l’expédition de Hopper. Le responsable précis et le masque doivent être établis avant une illustration ou un lancement.", masks: [m("hopper-hunter", "Chasseur de l’expédition · attribution à vérifier", null)], archive: ["Jim Hopper et son expédition", "Reconstitution cérémonielle à documenter", "Aucun masque attribué par supposition"] }),
 ];
 export const MAUSOLEUM_GALLERIES = [
@@ -171,6 +177,33 @@ export interface MausoleumDlcAdapter {
   chronicleId: string; installed: boolean; owned: boolean; campaignVersion: string;
   status: "ready" | "completed" | "mastered";
   start(ticket: MausoleumReturnTicket): Promise<{ started: boolean; reason?: string; playerUrl?: string }>;
+  /** How the shared Mausoleum player frames, pauses and leaves this campaign. */
+  player?: MausoleumPlayerProtocol;
+}
+/** Per-DLC contract for the single Mausoleum player overlay. */
+export interface MausoleumPlayerProtocol {
+  /** Accessible name of the player dialog. */
+  label: string;
+  /** Title of the embedded campaign frame. */
+  frameTitle: string;
+  /** Optional controller reminder shown in the player toolbar. */
+  hint?: string;
+  /** Window event dispatched in the frame with `detail: paused` whenever the pause state changes. */
+  pauseEvent?: string;
+  /** Message posted to the frame when the host pauses, if no pause event is declared. Defaults to `yautja:<id>:suspend`. */
+  suspendMessage?: string;
+  /** Message the frame posts to its parent to return to the pedestal. */
+  returnMessage?: string;
+  /** Element and global the loaded frame must expose, otherwise the start is reported as failed. */
+  readySelector?: string; readyGlobal?: string;
+}
+export type MausoleumPlayerSignal =
+  | { kind: "event"; type: string; paused: boolean }
+  | { kind: "message"; data: string };
+/** Pause signal the host sends to a running campaign frame, or `null` when nothing is to be sent. */
+export function mausoleumPlayerSignal(chronicleId: string, paused: boolean, player?: MausoleumPlayerProtocol): MausoleumPlayerSignal | null {
+  if (player?.pauseEvent) return { kind: "event", type: player.pauseEvent, paused };
+  return paused ? { kind: "message", data: player?.suspendMessage ?? `yautja:${chronicleId}:suspend` } : null;
 }
 export interface MausoleumReturnTicket { ownerCreatedAt: string; chronicleId: string; galleryId: string; actorX: number; source: "homeworld" | "menu" }
 function readMausoleumTicket(value: unknown): MausoleumReturnTicket | undefined {
@@ -192,7 +225,15 @@ export function mausoleumReturnPosition(progress: MausoleumProgress, owner: stri
   return { gallery: ticket.galleryId, page: Math.floor(alcoveIndex / MAUSOLEUM_ALCOVE_PAGE_SIZE), x: ticket.actorX };
 }
 
-export const MAUSOLEUM_INSTALLED_CAMPAIGNS: readonly MausoleumDlcAdapter[] = [];
+/** Campaigns shipped with every build. Packs detected at runtime (PREY 1719) are appended by the Mausoleum. */
+export const MAUSOLEUM_INSTALLED_CAMPAIGNS: readonly MausoleumDlcAdapter[] = [{
+  chronicleId: "badlands", installed: true, owned: true, campaignVersion: "0.2.0", status: "ready",
+  player: { label: "Predator Badlands", frameTitle: "Campagnes Weyland-Yutani et Dek", suspendMessage: "yautja:badlands:suspend" },
+  async start(ticket) {
+    const owner = encodeURIComponent(ticket.ownerCreatedAt);
+    return { started: true, playerUrl: `/game/dlc/predator-badlands/index.html?owner=${owner}` };
+  },
+}];
 export const MAUSOLEUM_DLC_LABELS = {
   unavailable: "Campagne non installée",
   ready: "Campagne accessible",

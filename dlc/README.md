@@ -6,11 +6,21 @@ Les sous-dossiers conservent les prototypes et livraisons historiques retrouvés
 | --- | --- | --- |
 | [`predator-1987/`](predator-1987/) | V0.3 et archives V0.1–V0.3 | Import antérieur conservé. |
 | [PREY — La Chasse de 1719](prey-2022/) | V0.1–V0.6 | Six ZIP originaux. La V0.6 est jouable depuis le Mausolée dans les éditions locales et sur PC. |
-| [`predator-badlands/`](predator-badlands/RECOVERY_20261117.md) | V0.1 et V0.2 reconstruite | 28 compléments restaurés ; 79 fichiers de la livraison source conservés, dont son ancien statut archivé à un chemin historique. |
+| [Predator Badlands](predator-badlands/runtime/README.md) | V0.1 et V0.2 reconstruite | 79 fichiers source conservés ([récupération](predator-badlands/RECOVERY_20261117.md)). Les campagnes Weyland-Yutani et Dek sont jouables au Mausolée. |
 | [`avp-2004-predator/`](avp-2004-predator/) | V0.5 | 108 originaux inchangés, provenant du prototype Tantalus. |
 | [`avpr-wolf/`](avpr-wolf/) | V0.7.0-candidate.1 | 139 originaux inchangés, provenant du prototype Tantalus. |
 
 La récupération du 17 novembre 2026 ajoute **275 fichiers de contenu auparavant absents** : 28 Badlands, 108 AVP et 139 AVP:R. Le statut d'origine du paquet Badlands est conservé en complément ; il n'est pas compté comme un nouveau dessin ou une nouvelle fonctionnalité. Les inventaires et rapports d'import sont séparés des documents historiques.
+
+## Jouer à Predator Badlands
+
+Depuis le monde natal d’un chasseur au rang **Blooded** ou supérieur, entre dans le Mausolée par l’esplanade. Choisis **Grandes Chasses**, avance à la deuxième alcôve et approche le piédestal **Badlands**. Examine-le puis sélectionne **Jouer à Badlands**. Le lecteur propose la campagne de Weyland-Yutani et celle de Dek. **Retour au piédestal** retrouve la position du chasseur.
+
+Le menu principal **Archives & chroniques → DLC / Chroniques de chasse** permet de consulter les dossiers sans charger une sauvegarde. Pour un accès direct aux deux campagnes, ouvre le [lecteur autonome](../public/game/dlc/predator-badlands/index.html) après avoir téléchargé le fichier, ou visite `/game/dlc/predator-badlands/index.html` sur une installation web du jeu. Le lecteur direct conserve sa propre progression.
+
+## Jouer à PREY — La Chasse de 1719
+
+Dans les éditions locales et sur PC, la préparation du build assemble le pack V0.6 dans `public/game/dlc/prey-1719/`. Le Mausolée le détecte alors : dans **Premières Chasses**, approche le piédestal **Prey** puis sélectionne **Jouer à Prey**. Les campagnes de Naru et Taabe et du Feral Predator s’ouvrent dans le même lecteur que Badlands ; **Retour au piédestal** ou **Vue / Select** à la manette retrouve la position du chasseur.
 
 ## Vérifier les fichiers récupérés
 

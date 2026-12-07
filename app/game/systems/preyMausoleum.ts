@@ -28,6 +28,11 @@ export function preyAdapter(completed: boolean): MausoleumDlcAdapter {
   return {
     chronicleId: "prey", installed: true, owned: true, campaignVersion: "0.6.0",
     status: completed ? "completed" : "ready",
+    player: {
+      label: "PREY 1719", frameTitle: "Campagnes de PREY 1719",
+      hint: "LT / L2 · rappeler le tomahawk · RT / R2 · Sarii ou bouclier · Vue / Select · retour",
+      pauseEvent: "prey-1719:pause", returnMessage: "prey-1719:return", readySelector: "#game", readyGlobal: "__PREY_QA__",
+    },
     async start(ticket) {
       return { started: true, playerUrl: PREY_ROOT + "index.html#slot=" + encodeURIComponent(ticket.ownerCreatedAt) };
     },
