@@ -2,7 +2,7 @@ import { GEAR } from "../data";
 import { isShipId, type ShipId } from "../shipCatalogue";
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from "../galaxyFlight";
 import { stationLocationV3, stationProfileV3, type StationReconJournalV3 } from "./spaceStationOpsV3";
-import type { GearId, MissionId } from "../types";
+import type { GearId, MissionId, UpgradeLevel } from "../types";
 
 /**
  * REAL dock permission and navigable station interior journal (not a mission
@@ -95,7 +95,7 @@ export interface StationDockSessionV6 {
   stationId: string; shipId: ShipId; roomId: StationRoomV6; visited: StationRoomV6[];
 }
 export interface StationPurchaseReceiptV6 {
-  purchaseId: string; stationId: string; shipId: ShipId; gearId: GearId; cost: number;
+  purchaseId: string; stationId: string; shipId: ShipId; gearId: GearId; level: 1 | 2; cost: number;
 }
 export interface StationPortJournalV6 {
   version: 1; sequence: number; active: StationDockSessionV6 | null; receipts: StationPurchaseReceiptV6[];
@@ -111,11 +111,14 @@ const exact = (value: Record<string, unknown>, keys: readonly string[]) =>
 const count = (v: unknown,max: number): v is number =>
   typeof v === "number" && Number.isSafeInteger(v) && v >= 0 && v <= max;
 
+/** Same gear-upgrade prices and item behavior as the native armory; not a second unlock path. */
 export const STATION_SHOP_V6: readonly {
-  gearId: GearId; cost: number; stationId: "station-pilgrim-relay";
+  gearId: GearId; stationId: "station-pilgrim-relay";
 }[] = Object.freeze([
-  {gearId:"netgun",cost:250,stationId:"station-pilgrim-relay"},
-  {gearId:"snare",cost:350,stationId:"station-pilgrim-relay"},
+  {gearId:"motion-sensor",stationId:"station-pilgrim-relay"},
+  {gearId:"audio-decoy",stationId:"station-pilgrim-relay"},
+  {gearId:"netgun",stationId:"station-pilgrim-relay"},
+  {gearId:"snare",stationId:"station-pilgrim-relay"},
 ]);
 export const stationShopListingV6 = (gearId: string) =>
   STATION_SHOP_V6.find(item => item.gearId === gearId) ?? null;
@@ -127,17 +130,21 @@ export function readStationPortV6(raw: unknown): StationPortJournalV6 | null {
   const receipts: StationPurchaseReceiptV6[]=[];
   let previous=0;
   for (const item of raw.receipts) {
-    if (!record(item) || !exact(item,["purchaseId","stationId","shipId","gearId","cost"]) ||
+    if (!record(item) || !exact(item,["purchaseId","stationId","shipId","gearId","level","cost"]) ||
         !isShipId(item.shipId) || !stationPortSpecV6(String(item.stationId)) ||
         !/^port-v6-[1-9][0-9]*$/.test(String(item.purchaseId))) return null;
     const listing=stationShopListingV6(String(item.gearId));
     const n=Number(String(item.purchaseId).slice(8));
-    if (!listing || item.stationId !== listing.stationId || item.cost !== listing.cost ||
-        !count(n,1024) || n<=previous || n>raw.sequence || receipts.some(r=>r.gearId===item.gearId))
+    const gear = GEAR.find(entry => entry.id === item.gearId);
+    if (!listing || item.stationId !== listing.stationId || !gear ||
+        !count(item.level,2) || item.level===0 ||
+        item.cost !== gear.upgradeCosts[(item.level as 1|2)-1] ||
+        !count(n,1024) || n<=previous || n>raw.sequence ||
+        receipts.some(r=>r.gearId===item.gearId && r.level>=Number(item.level)))
       return null;
     previous=n;
     receipts.push({purchaseId:String(item.purchaseId),stationId:String(item.stationId),
-      shipId:item.shipId,gearId:listing.gearId,cost:listing.cost});
+      shipId:item.shipId,gearId:listing.gearId,level:item.level as 1|2,cost:item.cost as number});
   }
   let active:StationDockSessionV6|null=null;
   if (raw.active !== null) {
@@ -165,11 +172,12 @@ export interface StationPortContextV6 {
   stationRecon:StationReconJournalV3;
   marks:number; honor:number;
   unlockedGearIds: readonly GearId[];
+  gearUpgrades: Readonly<Record<GearId,UpgradeLevel>>;
   completedMissionIds: readonly MissionId[];
 }
 export interface StationPortDecisionV6 {
   accepted:boolean; journal:StationPortJournalV6; message:string;
-  purchase?:{gearId:GearId;cost:number};
+  purchase?:{gearId:GearId;nextLevel:1|2;cost:number};
 }
 export function actStationPortV6(
   original:StationPortJournalV6, action:StationPortActionV6, ctx:StationPortContextV6,
@@ -217,19 +225,22 @@ export function actStationPortV6(
   if(active.roomId!=="market"||!port.commerce)return deny("Un achat doit être effectué au comptoir autorisé.");
   const listing=stationShopListingV6(action.gearId);
   const gear=GEAR.find(item=>item.id===action.gearId);
-  if(!listing||listing.stationId!==port.stationId||!gear)return deny("Cet équipement n'est pas vendu dans cette station.");
-  if(!Number.isSafeInteger(ctx.marks)||ctx.marks<listing.cost)return deny("Marques de clan insuffisantes.");
-  if(!Number.isSafeInteger(ctx.honor)||ctx.honor<gear.unlock.minimumHonor ||
-      (gear.unlock.requiredMissionId && !ctx.completedMissionIds.includes(gear.unlock.requiredMissionId)))
-    return deny("L'honneur et la mission requise n'ont pas encore été acquis.");
-  if(ctx.unlockedGearIds.includes(gear.id)||original.receipts.some(item=>item.gearId===gear.id))
-    return deny("L'équipement est déjà enregistré : aucun débit supplémentaire.");
+  if(!listing||listing.stationId!==port.stationId||!gear)return deny("Amélioration inconnue dans ce comptoir.");
+  if(!ctx.unlockedGearIds.includes(gear.id))return deny("Cet équipement n'a pas encore été débloqué dans la campagne.");
+  const current=ctx.gearUpgrades[gear.id];
+  if(!count(current,2))return deny("Niveau d'équipement invalide.");
+  if(current===2)return deny("Amélioration maximale déjà atteinte.");
+  const nextLevel=(current+1) as 1|2;
+  const cost=gear.upgradeCosts[current as 0|1];
+  if(!Number.isSafeInteger(ctx.marks)||ctx.marks<cost)return deny("Marques de clan insuffisantes.");
+  if(original.receipts.some(item=>item.gearId===gear.id&&item.level>=nextLevel))
+    return deny("Ce palier d'amélioration est déjà enregistré : aucun second débit.");
   if(original.sequence>=1024||original.receipts.length>=STATION_PORT_RECEIPT_LIMIT_V6)
     return deny("Le registre d'achats est plein.");
   const seq=original.sequence+1;
   return {accepted:true,journal:{...original,sequence:seq,
     receipts:[...original.receipts,{purchaseId:"port-v6-"+seq,stationId:port.stationId,
-      shipId:ctx.shipId,gearId:gear.id,cost:listing.cost}]},
-    message:gear.name+" transféré dans l'inventaire contre "+listing.cost+" marques.",
-    purchase:{gearId:gear.id,cost:listing.cost}};
+      shipId:ctx.shipId,gearId:gear.id,level:nextLevel,cost}]},
+    message:gear.name+" amélioré au palier "+nextLevel+" pour "+cost+" marques.",
+    purchase:{gearId:gear.id,nextLevel,cost}};
 }
