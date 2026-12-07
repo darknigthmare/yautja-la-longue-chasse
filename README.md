@@ -1,5 +1,7 @@
 # Yautja : La Longue Chasse
 
+La [bible systémique du 7 décembre 2026](docs/campagne/approfondissement-systemique-20261207/README.md) ajoute **19 parcours de gameplay complets à concevoir/implémenter**, leurs règles transversales, scénarios QA et étapes de production. Elle est reliée à la [bible de campagne](docs/campagne/BIBLE_DE_CAMPAGNE.md) par un [avenant dédié](docs/campagne/AVENANT_CYCLES_SYSTEMIQUES_20261207.md) ; ce lot est documentaire et ne représente pas une livraison de gameplay.
+
 Jeu d'action 2D en vue latérale, original et non commercial, inspiré de l'univers
 *Predator*. Le joueur prépare son chasseur dans un vaisseau, choisit son contrat
 et son arsenal, puis traque des proies sur plusieurs planètes.

@@ -1,5 +1,7 @@
 # Bible de campagne
 
+**Nouveau complément transversal (7 décembre 2026) :** [Avenant des cycles systémiques](AVENANT_CYCLES_SYSTEMIQUES_20261207.md) — [19 dossiers de gameplay](approfondissement-systemique-20261207/README.md), [règles communes](approfondissement-systemique-20261207/REGLES_TRANSVERSALES.md) et [feuille de route](approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md). Statut de ce lot : documentation conçue, sans intégration runtime ou nouveaux sprites.
+
 ## Document principal et note de référence
 
 - [BIBLE_DE_CAMPAGNE.md](BIBLE_DE_CAMPAGNE.md) : export du 5 novembre 2026 du document vivant

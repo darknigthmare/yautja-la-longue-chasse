@@ -1,0 +1,60 @@
+# Avenant systémique — les 19 cycles complets
+
+**Version documentaire : 2026-12-07 · Lot de conception, aucun gameplay ajouté dans cette PR.**
+
+Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index](../README.md), les [annexes de compagnons](../COMPAGNONS_ET_ALLIES_PREMIUM.md), la [mobilité](../mobilite/README.md), [Warp Universe](../WARP_UNIVERSE.md) et la [bible de THE PIT](../../the-pit/BIBLE_THE_PIT.md). Il **ne remplace ni les 68 missions historiques, ni les décisions L-01 à L-10, ni les systèmes déjà livrés, ni la version vivante extérieure**. Toute contradiction doit être remontée et tranchée avant le code.
+
+## Lecture et méthode
+
+1. Lire les [règles communes](REGLES_TRANSVERSALES.md), notamment les états, l'idempotence, le statut lore et la non-duplication.
+2. Reprendre les cycles **dans l'ordre SYS-01 → SYS-19** ci-dessous ; chaque fiche possède 10 sections : parcours, règles, sorties, persistance, art, scénario et recettes.
+3. Utiliser la [feuille de route](FEUILLE_DE_ROUTE.md) et les [scénarios transversaux](MATRICE_SCENARIOS_QA.md) pour passer de **conçu** à **jouable et vérifié** sans mélanger les preuves.
+
+## Index des chantiers
+
+| Ordre | Dossier | Dépendances majeures |
+| --- | --- | --- |
+| SYS-01 | [Chasse et trophées](01-chasse-de-la-traque-au-trophee.md) | SYS-13 / 17 / 07 / 09 / 18 |
+| SYS-02 | [Voyages spatiaux](02-voyage-spatial-depart-retour-secours.md) | SYS-08 / 09 / 10 / 16 / 19 |
+| SYS-03 | [Exploration planétaire](03-exploration-planetaire-expedition.md) | SYS-10 / 13 / 12 / 18 |
+| SYS-04 | [Compagnons et acolytes](04-compagnons-loyaute-et-lignees.md) | SYS-07 / 11 / 12 / 16 |
+| SYS-05 | [Guerre et occupation](05-guerre-des-clans-conquete-occupation.md) | SYS-07 / 09 / 11 / 13 |
+| SYS-06 | [Honneur et Enforcers](06-honneur-rites-et-bad-blood.md) | SYS-01 / 04 / 12 / 15 |
+| SYS-07 | [Blessures, mort et secours](07-mort-blessures-secours-et-recuperation.md) | SYS-04 / 08 / 10 / 11 |
+| SYS-08 | [Armes, modules et statistiques](08-armes-armures-stats-modularite.md) | SYS-09 / 14 / 17 |
+| SYS-09 | [Économie et acquisition](09-economie-provenance-et-circulation.md) | SYS-05 / 08 / 10 / 11 |
+| SYS-10 | [Montures et véhicules](10-montures-vehicules-cycle-de-vie.md) | SYS-02 / 03 / 07 / 11 |
+| SYS-11 | [Habitations et Clan Ships](11-habitations-bases-clan-ships-vie.md) | SYS-04 / 05 / 07 / 09 |
+| SYS-12 | [Quêtes et ramifications](12-quetes-arcs-et-consequences-durables.md) | SYS-01 / 04 / 06 / 16 / 18 |
+| SYS-13 | [IA et écosystèmes](13-ia-ecosystemes-et-memoire.md) | SYS-01 / 03 / 05 / 17 |
+| SYS-14 | [THE PIT](14-the-pit-carriere-rituels-et-resultats.md) | SYS-07 / 08 / 15 / 18 |
+| SYS-15 | [Rangs, rites et responsabilités](15-progression-rangs-rites-et-pouvoir.md) | SYS-06 / 12 / 16 |
+| SYS-16 | [Chronologie et héritiers](16-timeline-vivante-canon-et-heritage.md) | SYS-04 / 06 / 12 / 15 |
+| SYS-17 | [Furtivité, alarmes et poursuite](17-furtivite-suspicion-alarme-poursuite.md) | SYS-01 / 13 / 19 |
+| SYS-18 | [Transitions et cinématiques](18-transitions-cinematiques-et-continuite.md) | SYS-01–19 |
+| SYS-19 | [Abordage et fins de mission](19-abordage-infiltration-sabotage-extraction.md) | SYS-02 / 07 / 08 / 17 / 18 |
+
+## Registre de livraison honnête
+
+| Champ | Valeur pour cette révision documentaire |
+| --- | --- |
+| Fiches de système | 19 fiches avec états, règles, issues, persistance, besoins de production et scénarios d'essai |
+| Statut d'implémentation | **Non évalué ici pour chaque exigence** ; les modules cités sont des points de raccord, pas un certificat |
+| État de cette livraison | **Conception détaillée dans GitHub** uniquement |
+| Sprites/animations nouveaux | Aucun |
+| Code runtime modifié | Aucun |
+| QA de gameplay effectuée dans ce lot | Aucune |
+| Référence maîtresse des sauvegardes | Contrats existants dans le jeu, à auditer et conserver avant migration |
+
+## Invariants prioritaires
+
+- Une mission ne distribue pas un trophée, objet, titre, compagnon, rang ou navire non acquis par les actions réalisées.
+- Aucun personnage, véhicule, compagnon ou navire ne peut exister physiquement à deux endroits par import ou transition de mode.
+- L'honneur, la chronologie, les alliances et les règles de chasse sont décidés par les textes de campagne applicables, non par un barème moral inventé.
+- Une issue a sa propre scène jouable de **retour ou perte** avant le débrief lorsque cela s'impose ; une cinématique ne remplace pas un trajet jouable.
+- Les concepts et fichiers graphiques sans revue de sources ne sont jamais présentés comme une fidélité visuelle officielle 1:1.
+- Les DLC, les Chroniques cinéma et les Réécritures restent isolés de la continuité principale, sauf transfert explicitement autorisé.
+
+## Traitement des ajouts futurs
+
+Tout nouveau système (masque, personnage, vaisseau, biome, station, quête, équipement, créature, base ou événement) reprend la même structure de fiche, avec son **avant / pendant / après / échec / conséquence différée** et au minimum une recette de sortie physique, de sauvegarde et de compatibilité inter-systèmes. Utiliser des IDs stables et ne jamais renuméroter ceux déjà publiés.
