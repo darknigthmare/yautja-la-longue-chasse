@@ -41,7 +41,6 @@ export interface ShipEscapeDeckFrameV11 {
   phase: ShipElevatorPhaseV8 | null;
   warning: string | null;
 }
-const clamp=(value:number,min:number,max:number)=>Math.min(max,Math.max(min,value));
 
 /** Only these newly authored hulls have verified V8 cabin geometry. */
 const CABIN_HULLS_V11 = new Set([
@@ -137,7 +136,7 @@ export function stepShipEscapeDeckV11(
   const crossing=beforeX>=next.x+21 && intendedX<next.x+21;
   const nearby=Math.abs(beforeX-next.x)<=75;
   if(!crossing&&!nearby)return same(intendedX);
-  const stoppedX=crossing?next.x+22:intendedX;
+  const stoppedX=Math.max(next.x+22,intendedX);
   if(previous.deckV11!==next.from)return {
     ...same(next.x+22),blocked:true,
     warning:"Ce sas de pont exige d'abord l'étage "+next.from+".",
