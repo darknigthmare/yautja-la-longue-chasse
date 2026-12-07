@@ -163,6 +163,36 @@ export const TROPHY_WALL_SOURCE_META_V5: Readonly<Record<TrophyWallSourceV5, {
   "primal-hunt-ancient-room": { label: "Salle ancienne", filmOrGame: "AVP 2: Primal Hunt", year: 2002, sourceUrl: ROOMS },
 });
 
+/** Already generated original-art trophy study, NEVER proof of 1:1 living prey. */
+const SKULL_VISUAL_IDS_V5: Readonly<Record<string, string>> = Object.freeze({
+  "p2-alien-warrior": "franchise-p2-xenomorph-skull",
+  "p2-human-spine": "franchise-human-skull-spine",
+  "p2-mutated-saurian": "franchise-p2-dinosauriform-skull",
+  "p2-large-mandible": "franchise-p2-four-orbit-skull",
+  "p2-mid-humanoid": "franchise-p2-horn-chin-skull",
+  "p2-pronged": "franchise-p2-tusked-skull",
+  "avpr-xeno": "franchise-avpr-xenomorph-skull-set",
+  "avpr-jockey": "franchise-avpr-space-jockey-helmet",
+  "avpr-large-beast": "franchise-avpr-three-horn-skull",
+  "badlands-tusked": "franchise-badlands-wall-01-flat-tusked",
+  "badlands-giant-humanoid": "franchise-badlands-wall-02-long-dome-humanoid",
+  "badlands-human": "franchise-human-skull-spine",
+  "badlands-trunk": "franchise-badlands-wall-04-tubular-snout",
+  "badlands-giant-ape": "franchise-badlands-wall-05-primate-like",
+  "badlands-small-alien": "franchise-badlands-wall-06-wedge-toothed",
+  "badlands-small-primate": "franchise-badlands-wall-07-small-insectoid",
+  "badlands-harvester": "franchise-badlands-wall-08-harvester",
+  "badlands-orc-like": "franchise-badlands-wall-09-punctured-humanoid",
+  "badlands-reptile": "franchise-badlands-wall-10-reptile-like",
+  "badlands-rex": "franchise-badlands-wall-11-theropod-like",
+  "primal-hunt-queen": "franchise-avp2-primal-hunt-zeta-skull-set",
+  "primal-hunt-warriors": "franchise-avp2-primal-hunt-zeta-skull-set",
+  "primal-hunt-humans": "franchise-avp2-primal-hunt-zeta-skull-set",
+});
+export function trophyWallVisualIdV5(id: string): string | null {
+  return SKULL_VISUAL_IDS_V5[id] ?? null;
+}
+
 export const trophyWallPreyV5 = (id: string) => TROPHY_WALL_PREY_V5.find(item => item.id === id) ?? null;
 export const trophyWallPreyInV5 = (source: TrophyWallSourceV5) =>
   TROPHY_WALL_PREY_V5.filter(item => item.source === source);
