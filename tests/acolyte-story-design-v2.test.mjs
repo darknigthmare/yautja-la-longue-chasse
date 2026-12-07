@@ -85,7 +85,7 @@ test('known companions remain in their original recruitment owner; group arcs do
   assert.deepEqual(found, extant);
 });
 
-test('production CSV keeps 358 unique deliverables, including arcs and 42 live loyalty contracts', () => {
+test('production CSV keeps 358 unique deliverables, including arcs and 72 live loyalty contracts', () => {
   const csv = readFileSync(new URL('../docs/gameplay/plan-production-ecosysteme-v1.csv', import.meta.url), 'utf8').replace(/^\uFEFF/, '');
   const lines = csv.trim().split(/\r?\n/);
   assert.equal(lines.length, 359);  // header + 358 work items
@@ -107,13 +107,15 @@ test('production CSV keeps 358 unique deliverables, including arcs and 42 live l
 
 // V7 contracts replay the existing eight physical hunts; they are not the
 // 120 bespoke V2 chapters. The identity map and stage sequence must be stable.
-test('seven loyal companion arcs stage 42 actual campaign contracts without duplicating narrative maps',()=>{
+test('twelve loyal companion arcs stage 72 actual campaign contracts without duplicating narrative maps',()=>{
   const text=readFileSync(new URL('../app/game/systems/companionLoyaltyContractsV1.ts',import.meta.url),'utf8');
   const match=text.match(/export const COMPANION_LOYALTY_CONTRACTS_V1 = (\[[\s\S]*?\]) as const;/);
   assert.ok(match,'literal V1 contract catalogue must remain auditable');
   const arcs=JSON.parse(match[1]);
-  assert.equal(arcs.length,7);
-  const allowed=new Set(['cadet-sable','cadet-cendre','serpent-vanguard','cinder-warden','lance-fendue','ash-scar','cold-trace']);
+  assert.equal(arcs.length,12);
+  const allowed=new Set(['cadet-sable','cadet-cendre','serpent-vanguard','cinder-warden',
+    'lance-fendue','ash-scar','cold-trace','avp-scar-memory','avp-celtic-memory',
+    'avp-chopper-memory','phg-exalted-guest','avp-dark-guest']);
   assert.deepEqual(new Set(arcs.map(arc=>arc.id)),allowed);
   const ids=new Set();
   for(const arc of arcs) {
@@ -131,5 +133,5 @@ test('seven loyal companion arcs stage 42 actual campaign contracts without dupl
       else assert.deepEqual(chapter.choiceOptions.map(c=>c.id),['respect','rupture']);
     }
   }
-  assert.equal(ids.size,42);
+  assert.equal(ids.size,72);
 });
