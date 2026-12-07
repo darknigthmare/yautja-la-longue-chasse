@@ -16,6 +16,7 @@ import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMem
 import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './systems/acolyteProfilesV1';
 import { isRareHuntCompanionV1 } from './systems/rareHuntCompanionsV1';
 import { isKnownYoungBloodV1 } from './systems/knownYoungBloodCompanionsV1';
+import { isHistoricalYoungBloodV1 } from './systems/historicalYoungBloodsV1';
 import type { ClanShipNpcId } from './systems/clanShipOperations';
 import { projectShipInterior25d } from './systems/shipInterior25d';
 import {
@@ -119,18 +120,19 @@ function ResidentActor({ entry, site }: { entry: CompanionPresence; site: Compan
   const isAcolyte = isAcolyteCandidateV1(definition.id);
   const isRare = isRareHuntCompanionV1(definition.id);
   const isKnownYoungBlood = isKnownYoungBloodV1(definition.id);
-  if (definition.source === 'pilot' && !art && !isAcolyte && !isRare && !isKnownYoungBlood) return null;
+  const isHistorical = isHistoricalYoungBloodV1(definition.id);
+  if (definition.source === 'pilot' && !art && !isAcolyte && !isRare && !isKnownYoungBlood && !isHistorical) return null;
   const width = site === 'personal' ? 108 : 120;
   const height = site === 'personal' ? 147 : 168;
   return <div className={styles.resident} data-companion-avatar={entry.id} data-companion-actor-location={entry.location}
-    data-companion-motion={definition.source === 'triad' || isAcolyte || isRare || isKnownYoungBlood ? 'existing-rig-idle' : 'static'} role="img" aria-label={`${definition.name} · ${locationLabel[entry.location]}`}>
+    data-companion-motion={definition.source === 'triad' || isAcolyte || isRare || isKnownYoungBlood || isHistorical ? 'existing-rig-idle' : 'static'} role="img" aria-label={`${definition.name} · ${locationLabel[entry.location]}`}>
     <span className={styles.actorShadow} aria-hidden="true" />
     {isAcolyte && <HunterRigPreview appearance={acolyteAppearanceV1(definition.id as 'cadet-sable' | 'cadet-cendre')}
       {...acolyteLoadoutV1(definition.id as 'cadet-sable' | 'cadet-cendre')}
       size={width} pose="idle" phase={0} speed={0} facing={1}
       label={definition.name} style={{ position: 'absolute', left: -width / 2,
         top: -width * HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width }} />}
-    {(isRare || isKnownYoungBlood) && <HunterRigPreview appearance={expeditionMemberAppearance(definition.id as ExpeditionMemberId)}
+    {(isRare || isKnownYoungBlood || isHistorical) && <HunterRigPreview appearance={expeditionMemberAppearance(definition.id as ExpeditionMemberId)}
       {...expeditionMemberLoadout(definition.id as ExpeditionMemberId)}
       size={width} pose="idle" phase={0} speed={0} facing={1}
       label={definition.name} style={{ position: 'absolute', left: -width / 2,
