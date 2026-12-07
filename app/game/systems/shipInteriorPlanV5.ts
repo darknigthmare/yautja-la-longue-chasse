@@ -44,8 +44,8 @@ export interface ShipInteriorPlanV5 {
   width: number;
   rooms: readonly BoardingRoomV5[];
   fixtures: readonly BoardingFixtureV5[];
-  /** A seal is open by default; locking it requires real campaign/physics data. */
-  doorways: readonly { x: number; leftRoomId: string; rightRoomId: string; locked: false }[];
+  /** A sealed passage has a real floor pressure-plate primitive in HuntCanvas. */
+  doorways: readonly { x: number; leftRoomId: string; rightRoomId: string; locked: boolean; plateId: string | null }[];
 }
 const roomKind = new Set<BoardingRoomKindV5>([
   "airlock", "crew", "corridor", "maintenance", "hangar", "cargo", "medbay", "armory",
@@ -92,7 +92,8 @@ export function validateShipInteriorPlanV5(plan: ShipInteriorPlanV5): string[] {
   plan.doorways.forEach((door, i) => {
     const current = plan.rooms[i];
     const next = plan.rooms[i + 1];
-    if (!current || !next || door.locked !== false ||
+    if (!current || !next || typeof door.locked !== "boolean" ||
+        (door.locked ? !door.plateId : door.plateId !== null) ||
         door.leftRoomId !== current.id || door.rightRoomId !== next.id ||
         Math.abs(door.x - (current.startX + current.width)) > 0.01)
       issues.push("invalid doorway #" + i);
