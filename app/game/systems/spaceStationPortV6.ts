@@ -292,7 +292,7 @@ export function actStationPortV6(
   }
   if(active.roomId!=="market"||!port.commerce)return deny("Une amélioration doit être acquise au comptoir autorisé.");
   if(!validStationFloorV7(action.position)||
-      !stationWalkNearV7(action.position,{x:360,y:261},85))
+      !stationWalkNearV7(action.position,{x:360,y:261},43))
     return deny("Approche réellement le comptoir avant de payer cet équipement.");
   const listing=stationShopListingV6(action.gearId);
   const gear=GEAR.find(item=>item.id===action.gearId);
