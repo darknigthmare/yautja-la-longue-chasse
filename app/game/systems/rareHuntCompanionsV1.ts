@@ -6,7 +6,7 @@ export const RARE_HUNT_COMPANIONS_V1 = [
     id: "serpent-vanguard", name: "Sevrak · Lame du Serpent",
     role: "Champion original du clan du Serpent", sourceCharacter: "Viper Predator",
     sourceStatus: "original-new-individual-not-viper", reference:
-      "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "https://necaonline.com/2014/09/closer-look-viper-predator-action-figure-series-12/",
     rarity: "élite", targetLevel: 31, requiredRank: "elite" as RankId,
     minimumHonor: 5000, requiredMissionIds: ["jungle-vey", "ruins-ancient-guardian"] as readonly MissionId[],
     missionId: "fungal-hivemind" as MissionId, minimumScore: 80, minimumScans: 3,
