@@ -10,6 +10,7 @@ import { useMenuGamepad } from "./useMenuGamepad";
 import { tribunalAccessV147, tribunalClanShipDepartureV147 } from "./systems/honorTribunalV147";
 import ClanShipInterior from "./ClanShipInterior";
 import OwnershipRegistryPanelV1 from "./OwnershipRegistryPanelV1";
+import AcquisitionProgressionPanelV1 from "./AcquisitionProgressionPanelV1";
 import ClanShipOperationsPanel from "./ClanShipOperationsPanel";
 import type { CompanionResidenceControlled } from "./CompanionResidencePanel";
 import type { ClanShipIncidentControlled } from "./ClanShipIncidentPanel";
@@ -246,7 +247,7 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
                 Rejoindre le prochain poste
               </button>
             </div>}
-            {!temporarySession && <OwnershipRegistryPanelV1 save={save} />}
+            {!temporarySession && <><OwnershipRegistryPanelV1 save={save} /><AcquisitionProgressionPanelV1 save={save} /></>}
             <ClanShipInterior
               roomId={state.roomId}
               save={save}
