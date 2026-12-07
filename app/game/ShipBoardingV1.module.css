@@ -77,3 +77,63 @@
   .deck { flex-basis: 30%; }
   .actions > button { width: 100%; }
 }
+
+/* V2: diegetic mission decisions, playable evacuation and departure vignette.
+ * Decorative ships are vector-like CSS placeholders, NOT 1:1 film sprites. */
+.approachChoices, .departureChoices, .methodChoices { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
+.approachChoices button, .departureChoices button, .methodChoices button {
+  color: var(--boarding-ink); background: #1c242a; border: 1px solid var(--boarding-line);
+  padding: 12px 16px; min-height: 44px; font: inherit; cursor: pointer; text-align: left;
+}
+.approachChoices button[aria-pressed="true"], .methodChoices button[aria-pressed="true"] {
+  border-color: var(--boarding-amber); box-shadow: inset 0 -3px 0 var(--boarding-amber);
+}
+.approachChoices button:focus-visible, .departureChoices button:focus-visible, .methodChoices button:focus-visible {
+  outline: 2px solid #fff; outline-offset: 2px;
+}
+.departureChoices button { flex: 1 1 215px; }
+.departureChoices strong { display: block; margin-bottom: 5px; }
+.departureChoices small { display: block; opacity: .8; font-size: .85rem; line-height: 1.5; }
+.honorWarning { padding: 12px 16px; border-left: 3px solid var(--boarding-amber); background: #291c18; }
+.escapeShell { padding: clamp(15px,3vw,32px); background: #10151b; border: 1px solid #4e3831; box-shadow: inset 0 3px 0 #dd604d; min-height: 450px; }
+.escapeHeader { display:flex; justify-content:space-between; align-items:start; flex-wrap:wrap; gap:20px; }
+.escapeClock { min-width: 160px; display:grid; padding:9px 16px; background:#2b1615; border:1px solid #ba5143; color:#ffe4d5; text-align:center; }
+.escapeClock span { text-transform:uppercase; font-size:.68rem; letter-spacing:.12em; }
+.escapeClock strong { font-variant-numeric:tabular-nums; font-size:clamp(1.5rem,5vw,2.7rem); font-weight:700; }
+.escapeStats { display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px; margin:20px 0; color:#d6c6b2; font-size:.9rem; }
+.escapeCorridor { position:relative; height:175px; overflow:hidden; border:2px solid #5e5952; background:repeating-linear-gradient(90deg,#0e1419 0 60px,#141b21 60px 63px); }
+.escapeRoute { position:absolute; inset:15px 0 20px; display:flex; gap:0; }
+.escapeRoom { box-sizing:border-box; border-left:2px solid #606e70; border-top:8px solid #526267; border-bottom:8px solid #37454c; padding:8px 5px; font-size:.65rem; color:#abb7b4; min-width:0; overflow:hidden; }
+.escapeRoom span { display:inline-block; overflow-wrap:anywhere; }
+.escapeHazard { position:absolute; top:22%; height:56%; width:8px; background:#dd674f; border:1px solid #ffc19a; z-index:2; }
+.escapeHazard[data-kind="steam"] { background:#d1d8de; opacity:.66; }
+.escapeHazard[data-cleared="true"] { opacity:.14; }
+.escapeActor { position:absolute; bottom:10%; height:53%; width:12px; border:2px solid #d1b17a; border-radius:45% 45% 3px 3px; background:linear-gradient(90deg,#594c3d,#ada075,#423e30); z-index:3; transform:translateX(-50%); transition:left 75ms linear; box-shadow:0 0 18px #b2c6a655; }
+.escapeEvent { min-height:95px; padding:13px; margin:12px 0; border:1px solid #495159; background:#181e22; }
+.escapeEvent p { margin:4px 0; color:#b3b3ae; }
+.escapeEvent progress { display:block; max-width:320px; width:100%; accent-color:#e5ad70; margin-top:10px; }
+.escapeControls { display:flex; gap:10px; flex-wrap:wrap; }
+.escapeControls button { flex: 1 1 140px; min-height:54px; padding:12px; touch-action:none; color:#fff0db; background:#303a3f; border:1px solid #7d8a8a; font:inherit; font-weight:600; cursor:pointer; user-select:none; }
+.escapeControls button:active { background:#90644b; }
+.escapeControls button:focus-visible { outline:2px solid white; }
+.escapeHelp { color:#a9b3b4; font-size:.82rem; margin:17px 0 0; }
+.cinematicSpace { height:280px; margin:18px 0; position:relative; overflow:hidden; border:1px solid #4d6370;
+ background:radial-gradient(ellipse at 80% 80%,#223845 0,transparent 55%),radial-gradient(#76838d 1px,transparent 2px) 0 0/47px 53px,#03090e; isolation:isolate; }
+.cinematicEnemyHull { position:absolute; top:30%; right:22%; width:39%; height:33%; border-radius:45% 15% 15% 45%;
+ transform:rotate(-8deg); background:linear-gradient(#58636a,#1e292f 48%,#48515a 51%,#11171a); box-shadow:0 0 12px #b7c7db55; }
+.cinematicEnemyHull::after { content:""; position:absolute; inset:35% -11% 35% 20%; background:#51616a; clip-path:polygon(0 0,85% 0,100% 50%,85% 100%,0 100%); z-index:-1; }
+.cinematicHunterShip { position:absolute; bottom:14%; left:12%; width:18%; height:13%;
+ clip-path:polygon(0 50%,40% 0,100% 30%,80% 50%,100% 70%,40% 100%); background:linear-gradient(#9aa58e,#293a32); animation:boardShipFly 5.5s ease-in forwards; }
+.cinematicBlast { position:absolute; top:46%; right:37%; width:17%; aspect-ratio:1; border-radius:50%;
+ background:radial-gradient(circle,#fffacb 0 13%,#ffcf78 20%,#f77b36 42%,#b82018 64%,transparent 75%);
+ box-shadow:0 0 48px #dd5c35; opacity:0; animation:boardBlast 5.5s ease-out forwards; }
+.cinematicSpace[data-destroyed="true"] .cinematicEnemyHull { animation:boardHullBreak 5.5s ease-in forwards; }
+@keyframes boardShipFly { 0% { transform:translate(0,0) scale(.9) } 35% { transform:translate(40%,-15%) scale(1) } 100% { transform:translate(-80%,40%) scale(.45) } }
+@keyframes boardHullBreak { 0%,43% { transform:rotate(-8deg) scale(1); opacity:1 } 72%,100% { transform:rotate(13deg) scale(1.5); opacity:0 } }
+@keyframes boardBlast { 0%,39% { opacity:0; transform:scale(.1) } 50% { opacity:1; transform:scale(1.5) } 80% { opacity:.8; transform:scale(3.1) } 100% { opacity:0; transform:scale(4.3) } }
+@media (max-width:760px) { .escapeRoom span { font-size:.57rem } .cinematicSpace { height:200px } }
+@media (prefers-reduced-motion: reduce) {
+ .escapeActor { transition:none }
+ .cinematicHunterShip,.cinematicBlast,.cinematicSpace[data-destroyed="true"] .cinematicEnemyHull { animation:none }
+ .cinematicBlast { opacity:.75; transform:scale(2.5); }
+}

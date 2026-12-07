@@ -1,4 +1,5 @@
 import rawData from "../data/shipBoardingV1.json";
+import type { BoardingApproachV2 } from "./shipBoardingResolutionV2";
 import { MISSION_BY_ID } from "../data";
 import type {
   BiomeId, EnemyArchetype, HonorRuleCondition, MissionDefinition, MissionId, MissionResult, ObjectiveKind,
@@ -32,7 +33,7 @@ import type {
  */
 
 export type ShipBoardingDirectionV1 = "attack" | "defence";
-export type ShipBoardingOutcomeIdV1 = "captured" | "repelled" | "lost" | "withdrawn";
+export type ShipBoardingOutcomeIdV1 = "captured" | "repelled" | "lost" | "withdrawn" | "destroyed" | "extracted";
 export type ShipBoardingEncounterOutcomeV1 = "victory" | "defeat" | "retreat";
 
 /** Result handed back to the space layer, exactly once per boarding. */
@@ -40,6 +41,11 @@ export interface ShipBoardingResultV1 {
   outcome: ShipBoardingOutcomeIdV1;
   /** Marks of dishonour: one per distinct honour-code violation of the hunt. */
   dishonour: number;
+  /** V2 explicit fate: capture, leave intact or destroy. Absence means legacy V1. */
+  shipFate?: "prize" | "spared" | "destroyed";
+  approach?: BoardingApproachV2;
+  escapeSeconds?: number;
+  escapeIntegrity?: number;
 }
 
 export interface ShipBoardingRequestV1 {
@@ -47,6 +53,8 @@ export interface ShipBoardingRequestV1 {
   /** Space-battle enemy class id; an unknown id falls back to the default class. */
   shipClassId: string;
   seed: number;
+  /** Entry style; absent means legacy assault. */
+  approach?: BoardingApproachV2;
   /** Display name of the hostile ship; defaults to the class label. */
   enemyName?: string;
 }
@@ -402,7 +410,7 @@ function buildWorld(
 
 const fill = (text: string, ship: string, boss: string): string => text.replaceAll("{ship}", ship).replaceAll("{boss}", boss);
 
-function buildMission(direction: ShipBoardingDirectionV1, cls: ClassDef, shipLabel: string): MissionDefinition {
+function buildMission(direction: ShipBoardingDirectionV1, cls: ClassDef, shipLabel: string, approach: BoardingApproachV2): MissionDefinition {
   const template = MISSION_BY_ID[cls.hostMissionId as MissionId];
   const text = D.text[direction];
   const leader = direction === "attack" ? cls.master : cls.boardingChief;
@@ -431,7 +439,12 @@ function buildMission(direction: ShipBoardingDirectionV1, cls: ClassDef, shipLab
       id: wave.id, trigger: wave.trigger as "start" | "objective",
       triggerId: wave.trigger === "objective"
         ? template.objectives.find((objective) => objective.kind === wave.objectiveKind)?.id ?? null : null,
-      archetype: wave.archetype as EnemyArchetype, count: wave.count, health: wave.health, damage: wave.damage,
+      archetype: wave.archetype as EnemyArchetype,
+      // Silent infiltration changes REAL initial enemy density; HuntCanvas keeps its
+      // existing sight, sound and combat AI. Subsequent objective waves remain intact.
+      count: direction === "attack" && approach === "stealth" && wave.trigger === "start"
+        ? Math.max(1, Math.ceil(wave.count / 2)) : wave.count,
+      health: wave.health, damage: wave.damage,
       moveSpeed: wave.moveSpeed, threatLevel: wave.threatLevel as 1 | 2 | 3, spawnDelaySeconds: wave.spawnDelaySeconds,
     })),
     boss: { ...template.boss, name: leader.name, title: leader.title,
@@ -458,19 +471,20 @@ export function createShipBoardingV1(request: ShipBoardingRequestV1): ShipBoardi
   const resolved = resolveShipBoardingClassIdV1(request.shipClassId);
   const cls = D.classes.find((item) => item.id === resolved.id)!;
   const seed = normaliseSeed(request.seed);
+  const approach: BoardingApproachV2 = direction === "attack" && request.approach === "stealth" ? "stealth" : "assault";
   const shipLabel = typeof request.enemyName === "string" && request.enemyName.trim()
     ? request.enemyName.trim().slice(0, 60) : cls.label;
-  const key = `${direction}|${cls.id}|${seed}|${shipLabel}`;
+  const key = `${direction}|${cls.id}|${seed}|${shipLabel}|${approach}`;
   const cached = cache.get(key);
   if (cached) return cached;
 
-  const mission = buildMission(direction, cls, shipLabel);
+  const mission = buildMission(direction, cls, shipLabel, approach);
   const host: Required<HuntCustomLevelHostV1> = {
     missionId: mission.id,
     recoverCount: mission.objectives.find((objective) => objective.kind === "recover")?.targetCount ?? 0,
     checkpointCount: D.world.checkpointCount,
   };
-  const baseId = `ship-boarding-${direction}-${cls.id}-${seed.toString(16)}`;
+  const baseId = `ship-boarding-${direction}-${cls.id}-${seed.toString(16)}` + (approach === "stealth" ? "-stealth" : "");
   let level: HuntCustomLevelV1 | null = null;
   let segments: PlacedSegment[] = [];
   let errors: readonly string[] = [];
@@ -562,5 +576,5 @@ export function shipBoardingToEncounterOutcomeV1(
   result: ShipBoardingOutcomeIdV1 | Pick<ShipBoardingResultV1, "outcome">,
 ): ShipBoardingEncounterOutcomeV1 {
   const outcome = typeof result === "string" ? result : result.outcome;
-  return outcome === "captured" || outcome === "repelled" ? "victory" : outcome === "withdrawn" ? "retreat" : "defeat";
+  return outcome === "captured" || outcome === "repelled" || outcome === "destroyed" || outcome === "extracted" ? "victory" : outcome === "withdrawn" ? "retreat" : "defeat";
 }
