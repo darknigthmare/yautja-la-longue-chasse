@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState, type CSSProperties } from "react";
-import { ORIGINAL_SHIP_PAINT, SHIP_PAINT_ZONES, shipPaintMatches, type ShipPaint } from "./systems/shipAppearance";
+import { ORIGINAL_SHIP_PAINT, SHIP_LIVERIES_V1, SHIP_PAINT_ZONES, shipPaintMatches, type ShipPaint } from "./systems/shipAppearance";
 import { shipForId, shipTopAssetPath, type ShipId } from "./shipCatalogue";
 import ShipHullImage from "./ShipHullImage";
 import styles from "./ShipAppearancePanel.module.css";
@@ -45,6 +45,16 @@ export default function ShipAppearancePanel({
         <span className={styles.light} aria-hidden="true"
           style={{ "--gallery-sample": draft.trophyLight ?? ZONES.trophyLight.originalSwatch } as CSSProperties} />
       </div>
+      <fieldset data-ship-livery-presets disabled={disabled}>
+        <legend>Livrées précomposées · aperçu avant enregistrement</legend>
+        <div className={styles.actions}>
+          {SHIP_LIVERIES_V1.map(preset => <button key={preset.id} type="button" className="ghost-button"
+            aria-label={"Prévisualiser " + preset.label} data-ship-livery={preset.id}
+            aria-pressed={shipPaintMatches(draft, preset.paint)}
+            onClick={() => setChanges({ ...preset.paint })}>{preset.label}</button>)}
+        </div>
+        <small>Ces peintures n'accordent aucun mandat Enforcer ou Bad Blood, ni changement de moteur.</small>
+      </fieldset>
       <div className={styles.controls}>
         {SHIP_PAINT_ZONES.map(zone => (
           <div key={zone} className={styles.row}>
