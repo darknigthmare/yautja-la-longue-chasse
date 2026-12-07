@@ -46,7 +46,7 @@ export function boardingTerrainContinuityV12(
     if(!terrain.some(item=>item.kind==="sealed-door"&&item.id===id))return;
     // After a reactor sabotage, emergency security relocks alternate
     // bulkheads. Otherwise the same physical doors remain open.
-    if(mode==="sabotage" && i%2!==0)return;
+    if(mode==="sabotage" && Math.floor(i/4)%2===1)return;
     gates.push("escape-gate-"+i);
   });
   const sealedLeakTimesV10:Record<string,number>={};
