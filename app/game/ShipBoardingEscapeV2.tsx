@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, lazy, useEffect, useRef, useState, type PointerEvent } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type PointerEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
 import type { HunterAppearance, Loadout } from "./types";
 import type { GameSfxId } from "./sound";
 import type { WorldBlueprint } from "./systems/worldBlueprints";
@@ -40,6 +40,8 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
   useEffect(() => { pausedRef.current = paused; }, [paused]);
   const lastPaintedPosition = useRef(initial.progress);
   const pressed = useRef(new Set<string>());
+  const rootRef = useRef<HTMLElement>(null);
+  useEffect(() => { rootRef.current?.focus({ preventScroll: true }); }, []);
   const touch = useRef(new Set<string>());
   const reported = useRef(false);
   const lastSoundEvent = useRef(initial.event);
@@ -154,8 +156,18 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     onLostPointerCapture: () => touch.current.delete(key),
   });
 
-  return <section className={styles.escapeShell} data-ship-boarding-v2="escape"
-    data-escape-status={state.status} data-escape-paused={paused}>
+  return <section ref={rootRef} tabIndex={-1} className={styles.escapeShell}
+    data-ship-boarding-v2="escape" data-escape-status={state.status} data-escape-paused={paused}
+    onKeyDownCapture={(event: ReactKeyboardEvent<HTMLElement>) => {
+      // The parent ClanShip operations dialog also owns Escape. Capture here
+      // before it bubbles, otherwise pausing would close the entire boarding.
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      if (event.repeat) return;
+      pressed.current.clear(); touch.current.clear();
+      setPaused(value => !value);
+    }}>
     <div className={styles.escapeHeader}>
       <div>
         <p className={styles.eyebrow}>{sabotage ? "Code d'urgence · Réacteur instable" : "Extraction · SAS de retour"}</p>
