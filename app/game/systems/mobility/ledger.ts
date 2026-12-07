@@ -2,6 +2,7 @@ import { mobilityDefinition, mobilityRankIndex, MOBILITY_MODULES, SAND_SKIMMER_M
 import { createMobilityCourse, isMobilityRoute, validMobilityCourse, validMobilityInput, stepMobilityCourse, mobilityCoursePassed, parkedAtDepot, type MobilityCourseState, type MobilityInput, type MobilityRoute } from './course.ts';
 import type { SaveGame } from '../../types';
 import { evaluateClanShipAccess } from '../clanShipOperations';
+import { inspectCompanionResidence } from '../companionResidence';
 export interface OwnedMobility {
   id: string; acquiredBy: 'purchase'|'quest'; condition: number; energy: number; bond: number;
   upgrades: MobilityLevels; distance: number;
@@ -13,6 +14,14 @@ export const TROPHY_HALL_REFIT_MARKS = 120;
 interface TrophyHallRefitReceipt { trophyId: string; marks: typeof TROPHY_HALL_REFIT_MARKS }
 interface ForgeDeliveryReceipt { runId: number; marks: typeof FORGE_DELIVERY_MARKS }
 interface SandSkimmerReceipt { trophyId: string; claimedAt: string }
+/** One authenticated transfer of an ordinary clan hoverbike, never Viper's
+ * unique NECA Blade Fighter. A bike bought earlier remains the same bike. */
+export interface SerpentHuntRewardReceiptV1 {
+  allyId: 'serpent-vanguard'; questId: string; claimedAt: string;
+  fulfillment: 'granted-bike' | 'acknowledged-existing-bike';
+}
+export const SERPENT_HUNT_BIKE_V1 = FORGE_DELIVERY_MODEL;
+export const SERPENT_HUNT_QUEST_V1 = 'LOYPLAY-SERPENT-VANGUARD-6';
 export interface MobilityReport { runId: number; modelId: string; result: 'passed'|'returned'|'recovered'; distance: number; impacts: number; ticks: number }
 /** An earned, owner-bound receipt. Never inferred from a legacy permit or report. */
 export interface MobilityTrainingReward {
@@ -26,11 +35,13 @@ export interface MobilityLedger {
   forgeDelivery?: ForgeDeliveryReceipt;
   sandSkimmer?: SandSkimmerReceipt;
   trophyHallRefit?: TrophyHallRefitReceipt;
+  serpentHuntRewardV1?: SerpentHuntRewardReceiptV1;
 }
 export const mobilityTrophyHallSlots = (ledger?: MobilityLedger | null): 4|6 => ledger?.trophyHallRefit ? 6 : 4;
 export type MobilityOrder =
   | { type:'claim-training'; rewardRunId:number }
   | { type:'claim-sand-skimmer'; trophyId:string }
+  | { type:'claim-serpent-bike'; questId:typeof SERPENT_HUNT_QUEST_V1 }
   | { type:'refit-trophy-hall'; trophyId:string; expectedCost:number }
   | { type:'settle-recovery'; expectedCost:number }
   | { type:'buy'; modelId:string; expectedCost:number }
@@ -61,7 +72,8 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   if(record(raw.trainingReward)&&typeof raw.trainingReward.version==='number'&&raw.trainingReward.version>1)return {status:'future-version',state:null};
   if(raw.version!==1||raw.ownerCreatedAt!==owner||!Number.isFinite(Date.parse(owner))||!keys(raw,['version','ownerCreatedAt','revision','circulationPermit','owned','active','nextRunId','lastReport','spentMarks','repairCount','recoveryDebt','recoveryCount','trainingReward',
        ...(Object.hasOwn(raw,'forgeDelivery')?['forgeDelivery']:[]),...(Object.hasOwn(raw,'sandSkimmer')?['sandSkimmer']:[]),
-       ...(Object.hasOwn(raw,'trophyHallRefit')?['trophyHallRefit']:[])])||
+       ...(Object.hasOwn(raw,'trophyHallRefit')?['trophyHallRefit']:[]),
+       ...(Object.hasOwn(raw,'serpentHuntRewardV1')?['serpentHuntRewardV1']:[])])||
      !integer(raw.revision)||typeof raw.circulationPermit!=='boolean'||!Array.isArray(raw.owned)||raw.owned.length>50||!integer(raw.nextRunId,1)||!integer(raw.spentMarks)||!integer(raw.repairCount)||!integer(raw.recoveryDebt)||!integer(raw.recoveryCount))return bad;
   const reward=raw.trainingReward;
   if(reward!==null&&(!record(reward)||!keys(reward,['version','runId','status','course'])||reward.version!==1||
@@ -95,6 +107,18 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
      typeof hall.trophyId!=='string'||hall.trophyId.length===0||hall.trophyId.length>300||
      hall.marks!==TROPHY_HALL_REFIT_MARKS||raw.spentMarks<TROPHY_HALL_REFIT_MARKS||
      !raw.circulationPermit||!ids.has(TROPHY_CARRIER_MODEL)))return bad;
+  if (Object.hasOwn(raw,'serpentHuntRewardV1')) {
+    const reward=raw.serpentHuntRewardV1;
+    const bike=raw.owned.find(item=>item.id===SERPENT_HUNT_BIKE_V1);
+    if(!record(reward)||!keys(reward,['allyId','questId','claimedAt','fulfillment'])||
+       reward.allyId!=='serpent-vanguard'||reward.questId!==SERPENT_HUNT_QUEST_V1||
+       typeof reward.claimedAt!=='string'||!Number.isFinite(Date.parse(reward.claimedAt))||
+       !['granted-bike','acknowledged-existing-bike'].includes(String(reward.fulfillment))||
+       !bike||!raw.circulationPermit||
+       (reward.fulfillment==='granted-bike'&&bike.acquiredBy!=='quest')||
+       (reward.fulfillment==='acknowledged-existing-bike'&&bike.acquiredBy!=='purchase'))
+      return bad;
+  }
   if(raw.active!==null){
     const a=raw.active;
     if(!record(a)||!keys(a,['id','modelId','loaned','course',...(Object.hasOwn(a,'route')?['route']:[])])||
@@ -135,7 +159,7 @@ export function mobilityServiceQuote(state:MobilityLedger,id:string,type:'repair
 }
 export function mobilityCampaignEligible(campaign:Pick<SaveGame,'prologue'>):boolean {return evaluateClanShipAccess(campaign).allowed;}
 
-type MobilityCampaignEvidence = Partial<Pick<SaveGame,'missionProgress'|'trophies'|'trophyUsagesV147'>>;
+type MobilityCampaignEvidence = Partial<Pick<SaveGame,'missionProgress'|'trophies'|'trophyUsagesV147'|'companionResidence'>>;
 const SANDMAW_MISSION = 'desert-sandmaw';
 export function mobilitySandSkimmerProof(campaign:MobilityCampaignEvidence, trophyId?:string):SandSkimmerReceipt|null {
   const hunt=campaign.missionProgress?.[SANDMAW_MISSION];
@@ -155,6 +179,28 @@ function exhibitedTrophyId(campaign:MobilityCampaignEvidence, expectedId?:string
   })?.id??null;
 }
 
+/** Read-only offer. Only a six-chapter *pledged* arc is a reward, and the
+ * physical garage remains the sole place to claim it. */
+export function mobilitySerpentHuntOffer(campaign:MobilityCampaignEvidence & Pick<SaveGame,'createdAt'|'profile'>,
+  state:MobilityLedger|null): { eligible:boolean; reason:string; alreadyOwned:boolean } {
+  const bike=state?.owned.some(item=>item.id===SERPENT_HUNT_BIKE_V1)??false;
+  const fail=(reason:string)=>({eligible:false,reason,alreadyOwned:bike});
+  if(!state?.circulationPermit)return fail('Le permis de conduite des Forges doit être reconnu avant une remise.');
+  if(state.active||state.recoveryDebt>0)return fail('Remise l’engin et règle toute récupération avant la gratification.');
+  if(state.serpentHuntRewardV1)return fail('Le don du Serpent a déjà été reconnu une fois, sans duplication.');
+  if(mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('elite'))
+    return fail('Un champion du Serpent exige le rang Elite confirmé.');
+  const inspected=inspectCompanionResidence(campaign.companionResidence,campaign.createdAt);
+  if(inspected.status!=='valid')return fail('Registre des compagnons invalide ou non établi.');
+  const arc=inspected.state?.loyalty?.find(item=>item.id==='serpent-vanguard');
+  if(!arc||arc.status!=='pledged'||arc.chapterIndex!==6||
+     arc.receipts.length!==6||arc.receipts[5]?.questId!==SERPENT_HUNT_QUEST_V1)
+    return fail('Termine les six chasses et le serment de Sevrak : une alliance indépendante ne confère pas cette remise.');
+  return {eligible:true,reason:bike
+    ? 'Moto déjà possédée : le clan peut reconnaître le serment sans créer un second exemplaire.'
+    : 'Sevrak peut confier une moto ordinaire de son groupe ; le Blade Fighter unique de Viper n’est pas offert.',
+    alreadyOwned:bike};
+}
 export function mobilityTrophyConvoyAvailable(campaign:MobilityCampaignEvidence):boolean {
   return exhibitedTrophyId(campaign)!==null;
 }
@@ -195,6 +241,20 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     state.owned.push({id:'scout_grav_sled',acquiredBy:'quest',condition:reward.course.condition,energy:reward.course.energy,
       bond:0,upgrades:emptyMobilityLevels(),distance:reward.course.distance});
     reward.status='claimed';message='Le clan te confie ce Grav-Sled. Son usure et sa réserve restent celles du retour ; aucune place à bord n’est créée.';
+  }else if(command.type==='claim-serpent-bike'){
+    if(command.questId!==SERPENT_HUNT_QUEST_V1)
+      return refuse('Ce rite n’est pas la conclusion de la chasse personnelle de Sevrak.');
+    const offer=mobilitySerpentHuntOffer(campaign,state);
+    if(!offer.eligible)return refuse(offer.reason);
+    if(!integer(Date.parse(campaign.createdAt),0,1e15))return refuse('Propriétaire de campagne invalide.');
+    if(!offer.alreadyOwned)
+      state.owned.push({id:SERPENT_HUNT_BIKE_V1,acquiredBy:'quest',
+        condition:100,energy:100,bond:0,upgrades:emptyMobilityLevels(),distance:0});
+    state.serpentHuntRewardV1={allyId:'serpent-vanguard',questId:command.questId,
+      claimedAt:campaign.createdAt,fulfillment:offer.alreadyOwned?'acknowledged-existing-bike':'granted-bike'};
+    message=offer.alreadyOwned
+      ? 'Serment du Serpent consigné. Ton engin existant reste unique, avec son usure et ses modules inchangés.'
+      : 'Sevrak confie une moto de clan ordinaire. Le véhicule rejoint le garage sans pièces de Viper ni réparations gratuites.';
   }else if(command.type==='claim-sand-skimmer'){
     if(state.active||state.recoveryDebt>0||state.sandSkimmer)return refuse('Remise déjà inscrite, sortie en cours ou récupération à régler.');
     const rank=mobilityRankIndex(campaign.profile.rankId);
