@@ -48,7 +48,7 @@ export default function ShipBoardingEscapeV9({
   const report=useCallback((escaped:boolean)=>{
     if(reported.current)return;
     reported.current=true;
-    onComplete({escaped,secondsLeft:escaped?Math.round(gameRef.current.secondsLeft*10)/10:0,
+    onComplete({escaped,secondsLeft:escaped?Math.max(.1,Math.round(gameRef.current.secondsLeft*10)/10):0,
       alarmCount:gameRef.current.alarmCount});
   },[onComplete]);
   useEffect(()=>{
