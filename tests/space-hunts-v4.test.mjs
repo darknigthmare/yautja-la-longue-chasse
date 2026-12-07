@@ -88,7 +88,7 @@ function successfulReport(site, sequence) {
 }
 
 test("original space sites plus all trophy-skull analogues use real systems and preexisting V8 fauna", () => {
-  assert.equal(catalog.SPACE_HUNT_SITES_V4.length, 19 + trophyHunts.TROPHY_WALL_HUNTS_V5.length);
+  assert.equal(catalog.SPACE_HUNT_SITES_V4.length, 22 + trophyHunts.TROPHY_WALL_HUNTS_V5.length);
   assert.deepEqual(catalog.auditSpaceHuntSitesV4(), []);
   const ids = new Set();
   for (const site of catalog.SPACE_HUNT_SITES_V4) {
