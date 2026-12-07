@@ -4,7 +4,7 @@ import type {SaveGame} from './types';
 import type {GameSfxId} from './sound';
 import type {SceneAudioPort} from './systems/sceneAudio';
 import {MOBILITY_CATALOGUE,MOBILITY_MODULES,SAND_SKIMMER_MODEL,TROPHY_CARRIER_MODEL,mobilityStats,mobilityRankIndex} from './systems/mobility/catalogue';
-import {createMobilityLedger,FORGE_DELIVERY_MARKS,FORGE_DELIVERY_MODEL,mobilitySandSkimmerProof,mobilityServiceQuote,mobilityTrophyConvoyAvailable,type MobilityOrder} from './systems/mobility/ledger';
+import {createMobilityLedger,FORGE_DELIVERY_MARKS,FORGE_DELIVERY_MODEL,mobilitySandSkimmerProof,mobilityServiceQuote,mobilityTrophyConvoyAvailable,SERPENT_HUNT_BIKE_V1,SERPENT_HUNT_QUEST_V1,mobilitySerpentHuntOffer,type MobilityOrder} from './systems/mobility/ledger';
 import {mobilityUpgradePreview,MOBILITY_BUILD_PLANS_V1,mobilityBuildNextV1,MOBILITY_STAT_LABELS} from './systems/mobility/workshop';
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
@@ -29,6 +29,9 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
  const entries=MOBILITY_CATALOGUE.filter(d=>filter==='all'||filter==='owned'&&(ledger.owned.some(v=>v.id===d.id)||!!save.mountsV153?.mounts.some(v=>v.id===d.id))||filter==='sale'&&d.shopEnabled||filter==='pilotable'&&d.trialEnabled||filter===d.kind);
  const paidAllowed=allowed&&ledger.recoveryDebt===0;
  const reward=ledger.trainingReward;
+ const serpentKnown=save.companionResidence?.contacts.some(entry=>entry.id==='serpent-vanguard') ||
+    !!ledger.serpentHuntRewardV1;
+ const serpentOffer=mobilitySerpentHuntOffer(save,ledger);
  const claimAllowed=paidAllowed&&reward?.status==='available'&&mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded');
  const purchaseRequirements=[
   !ledger.circulationPermit?'Passer le permis avec le Grav-Sled de formation.':null,
@@ -53,6 +56,19 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
     <strong>Le sceau du convoyeur</strong>
     {reward?.status==='available'?<><p>Le chargement est rentré et le trajet est consigné. Le clan peut te confier le Grav-Sled de cette formation, une seule fois, après reconnaissance du rang Blooded.</p><p>État à la remise : {reward.course.condition.toFixed(1)} % · réserve : {reward.course.energy.toFixed(1)} %. Aucune réparation ou recharge offerte.</p><button disabled={!claimAllowed} onClick={()=>{if(reward){const result=order({type:'claim-training',rewardRunId:reward.runId});if(result?.accepted)setSelected('scout_grav_sled');}}}>Recevoir le Grav-Sled du clan</button></>:reward?.status==='claimed'?<p>La remise est inscrite au registre. Ton Grav-Sled apparaît dans « Au garage » ; les prochains prêts ne le réparent pas et ne créent pas un second engin.</p>:<p>Termine une formation en tant que Blooded, ramène le colis et remise le prêt au sas. Le permis seul, une ancienne attestation ou un retour de sécurité ne vaut pas remise.</p>}
    </section>
+   {serpentKnown && <section className={styles.notice} aria-label="Le serment du Serpent" data-mobility-serpent-reward={ledger.serpentHuntRewardV1?'claimed':serpentOffer.eligible?'ready':'locked'}>
+     <strong>Le serment du Serpent · moto de clan</strong>
+     <p>Cette récompense réclame les six missions personnelles de Sevrak et son serment final. Elle remet une moto de clan ordinaire, jamais le Blade Fighter de Viper.</p>
+     <p>{ledger.serpentHuntRewardV1
+       ? ledger.serpentHuntRewardV1.fulfillment==='granted-bike'
+         ? "Moto remise après serment : l'unique exemplaire figure dans ton garage."
+         : "Une moto était déjà possédée : serment reconnu sans créer un double."
+       : serpentOffer.reason}</p>
+     {serpentOffer.eligible && <button type="button" disabled={!paidAllowed}
+       onClick={()=>{const result=order({type:'claim-serpent-bike',questId:SERPENT_HUNT_QUEST_V1});if(result?.accepted)setSelected(SERPENT_HUNT_BIKE_V1);}}>
+       {serpentOffer.alreadyOwned?"Reconnaître le serment sans second véhicule":"Recevoir la moto du Serpent"}
+     </button>}
+   </section>}
    <div className={styles.layout}>
     <aside className={styles.catalogue}><label htmlFor="mobility-filter">Registre du clan</label><select id="mobility-filter" value={filter} onChange={e=>setFilter(e.target.value)} disabled={suspended}><option value="all">Tous les modèles · 50</option><option value="sale">Modèles vendus aux Forges</option><option value="owned">Mon garage</option><option value="pilotable">Modèles pilotables</option><option value="machine">Machines</option><option value="mount">Montures</option></select>
      <div role="list" className={styles.items}>{entries.map(d=><div role="listitem" key={d.id}><button type="button" data-mobility-model={d.id} aria-pressed={selected===d.id} onClick={()=>setSelected(d.id)} disabled={suspended} className={selected===d.id?styles.selected:''}><small>{String(d.index).padStart(2,'0')} · {d.kind==='mount'?'MONTURE':'MACHINE'}</small><strong>{d.name}</strong><span>{ledger.owned.some(v=>v.id===d.id)?'Au garage':save.mountsV153?.mounts.some(v=>v.id===d.id)?'Monture recrutée':modeLabels[d.acquisitionMode]}</span></button></div>)}</div>{entries.length===0&&<p>Aucun modèle dans cette sélection.</p>}
