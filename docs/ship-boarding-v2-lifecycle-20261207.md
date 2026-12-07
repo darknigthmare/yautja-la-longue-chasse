@@ -86,3 +86,12 @@ Ne pas déclarer ces parcours ni la revue artistique réussis sans preuve.
 - Une défaite par blessures avant l'explosion ne prétend plus que la destruction
   de la coque a été observée ; elle reste non confirmée.
 - Ce registre est un historique, pas un système de propriété navale.
+
+## V2.1 — raccord personnage modulaire à la fuite
+
+L'évacuation possède une scène latérale en DOM avec le véritable
+`HunterRigPreview` du joueur (gabarit, armure, armes, couleurs, masque,
+poses idle/run et orientation). Cette scène utilise encore des décors de
+coursive procéduraux en CSS ; elle n'est **pas** une reconstruction 1:1
+du film ni le moteur de collisions physique du `HuntCanvas`.
+La carte d'extraction conserve les distances et obstacles déterministes.

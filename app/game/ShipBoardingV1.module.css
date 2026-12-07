@@ -137,3 +137,35 @@
  .cinematicHunterShip,.cinematicBlast,.cinematicSpace[data-destroyed="true"] .cinematicEnemyHull { animation:none }
  .cinematicBlast { opacity:.75; transform:scale(2.5); }
 }
+
+/* V2.1: physical modular hunter rig over a layered ship-deck backdrop.
+   Native HunterRigPreview draws the real equipped Yautja; backgrounds remain
+   original procedural blockouts pending production-quality 2D hull art. */
+.escapeStage { height: 290px; position: relative; overflow: hidden; isolation: isolate;
+  background: linear-gradient(180deg,#0a1218 0%,#1c242a 48%,#192227 49%,#090e11 100%);
+  border: 2px solid #49545c; }
+.escapeStage[data-stage-deck="engine-room"],.escapeStage[data-stage-deck="bridge"] {
+  background: radial-gradient(ellipse at 70% 58%, #59372a 0, #1a2124 45%, #070d11 100%);
+}
+.escapeRibs { position:absolute; inset:0;
+  background: repeating-linear-gradient(90deg,transparent 0,transparent 105px,#889b9e22 107px,#10171c 113px,#56636a33 126px,transparent 137px),
+    repeating-linear-gradient(0deg,transparent 0,transparent 46px,#b8c9ce13 48px,transparent 50px);
+  opacity:.9; }
+.escapeStageGround { position:absolute; bottom:0; height:41px; width:100%; border-top:8px solid #586268;
+ background:repeating-linear-gradient(90deg,#162024 0,#162024 35px,#3e484e 37px,#0b1114 46px); box-shadow:0 -7px 20px #050709; }
+.escapeEmergencyLamp { position:absolute; top:10px; left:48%; width:60px; height:11px; background:#ff6a42;
+  box-shadow:0 0 30px 16px #d8442355; animation:boardingAlarm 1.8s ease-in-out infinite alternate; }
+.escapeStageObstacle { position:absolute; top:48px; bottom:40px; width:29px; z-index:1; display:grid; place-items:center;
+ color:#ffa87e; border:3px solid #bb7465; background:repeating-linear-gradient(180deg,#2b333b 0 15px,#5d646c 15px 20px);
+ font-size:1.6rem; box-shadow:0 0 16px #e06d5055; }
+.escapeStageObstacle[data-obstacle="steam"] { width:52px; color:#e0edf1; border:0;
+ background:linear-gradient(90deg,transparent,#b9c5cf55,transparent); }
+.escapeRig { position:absolute; bottom:27px; left:27%; transform:translateX(-50%); z-index:2;
+ filter:drop-shadow(0 4px 5px #030609dd); }
+.escapeRigFallback { display:grid; place-items:center; width:120px; height:180px; border:1px solid #c0a577; }
+.escapeStageOverlay { position:absolute; inset:0; z-index:3; pointer-events:none;
+ background:linear-gradient(90deg,#05090eaa,transparent 20% 80%,#05090e99);
+ box-shadow:inset 0 0 55px #000b; }
+@keyframes boardingAlarm { from { opacity:.4; box-shadow:0 0 15px 5px #d844231e } to { opacity:1; box-shadow:0 0 45px 20px #d8442366 } }
+@media (max-width:760px) { .escapeStage { height:235px } .escapeRig { left:38%; transform:translateX(-50%) scale(.82); transform-origin:bottom center; } }
+@media (prefers-reduced-motion:reduce) { .escapeEmergencyLamp { animation:none } }

@@ -146,7 +146,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
 
   if (phase === "escape" && escape) {
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="escape">
-      <ShipBoardingEscapeV2 initial={escape} onFinish={finishEscape} />
+      <ShipBoardingEscapeV2 initial={escape} appearance={props.appearance} loadout={props.loadout} onFinish={finishEscape} />
     </section>;
   }
 

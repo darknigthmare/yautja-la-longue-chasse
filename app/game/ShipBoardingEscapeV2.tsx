@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState, type PointerEvent } from "react";
+import { Suspense, lazy, useEffect, useRef, useState, type PointerEvent } from "react";
+import type { HunterAppearance, Loadout } from "./types";
+const HunterRigPreview = lazy(() => import("./HunterRigPreview"));
 import {
   nextBoardingEscapeHazardV2, stepBoardingEscapeV2,
   type BoardingEscapeInputV2, type BoardingEscapeStateV2,
@@ -14,6 +16,8 @@ const asTime = (seconds: number) => {
 
 interface Props {
   initial: BoardingEscapeStateV2;
+  appearance: HunterAppearance;
+  loadout: Loadout;
   onFinish(state: BoardingEscapeStateV2): void;
 }
 
@@ -22,8 +26,10 @@ interface Props {
  * Keyboard, gamepad and holdable touch controls share the same pure simulation.
  * Browser backgrounding pauses simulation, including the reactor clock.
  */
-export default function ShipBoardingEscapeV2({ initial, onFinish }: Props) {
+export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, loadout }: Props) {
   const [state, setState] = useState(initial);
+  const [facing, setFacing] = useState<1 | -1>(1);
+  const lastPaintedPosition = useRef(initial.progress);
   const pressed = useRef(new Set<string>());
   const touch = useRef(new Set<string>());
   const reported = useRef(false);
@@ -55,6 +61,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish }: Props) {
         sprint: held("ShiftLeft") || held("ShiftRight") || held("sprint") || !!pad?.buttons[7]?.pressed,
         interact: held("KeyE") || held("Space") || held("interact") || !!pad?.buttons[0]?.pressed,
       };
+      if (input.forward !== input.backward) setFacing(input.forward ? 1 : -1);
       setState(previous => stepBoardingEscapeV2(previous, input, dt));
     }, 80);
     const visibility = () => { last = performance.now(); };
@@ -74,6 +81,8 @@ export default function ShipBoardingEscapeV2({ initial, onFinish }: Props) {
     finishRef.current(state);
   }, [state]);
 
+  const moving = Math.abs(state.progress - lastPaintedPosition.current) > 0.05;
+  useEffect(() => { lastPaintedPosition.current = state.progress; }, [state.progress]);
   const pending = nextBoardingEscapeHazardV2(state);
   const blocked = pending && pending.kind !== "steam" && state.progress >= pending.at - 75 && state.progress <= pending.at + 35;
   const room = state.route.find(deck => state.progress >= deck.from && state.progress < deck.to) ?? state.route.at(-1);
@@ -104,6 +113,28 @@ export default function ShipBoardingEscapeV2({ initial, onFinish }: Props) {
       <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
       <span>Sabotage : {state.method === "overload" ? "Surcharge immédiate" :
         state.method === "delayed" ? "Surcharge différée" : "Charges de démolition"}</span>
+    </div>
+    <div className={styles.escapeStage} data-stage-deck={room?.kind ?? "corridor"}
+      aria-label={"Coursive d'évacuation : " + (room?.label ?? "pont de retour")}>
+      <div className={styles.escapeRibs} aria-hidden="true" />
+      <div className={styles.escapeEmergencyLamp} aria-hidden="true" />
+      <div className={styles.escapeStageGround} aria-hidden="true" />
+      {pending && Math.abs(pending.at - state.progress) < 560 && (
+        <div className={styles.escapeStageObstacle} data-obstacle={pending.kind}
+          aria-hidden="true"
+          style={{ left: Math.max(6, Math.min(91, 48 + (pending.at - state.progress) / 12)) + "%" }}>
+          {pending.kind === "steam" ? "〰" : "⛨"}
+        </div>
+      )}
+      <div className={styles.escapeRig} data-moving={moving}>
+        <Suspense fallback={<span className={styles.escapeRigFallback}>Chasseur</span>}>
+          <HunterRigPreview appearance={appearance} armorId={loadout.armorId} weaponIds={loadout.weaponIds}
+            gearIds={loadout.gearIds} size={124} pose={moving ? "run" : "idle"}
+            phase={(state.progress % 190) / 190} facing={facing}
+            label="Chasseur Yautja dans la coursive" />
+        </Suspense>
+      </div>
+      <div className={styles.escapeStageOverlay} aria-hidden="true" />
     </div>
     <div className={styles.escapeCorridor} role="img"
       aria-label={"Plan d'évacuation : " + state.route.map(deck => deck.label).join(", ")}>
