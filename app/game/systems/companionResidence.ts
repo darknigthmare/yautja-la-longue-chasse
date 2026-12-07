@@ -261,10 +261,10 @@ export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = 
   ...HISTORICAL_YOUNG_BLOODS_V1.map(person=>({
     id:person.id,rumour:"Un Young Blood prépare un rite encore à venir : "+person.name,
     missionId:person.missionId as MissionId,
-    world:"Ligne galactique avant 2004 · préparation de Bouvetøya",
+    world:"Ligne galactique avant "+person.fateYear+" · "+person.sourceContinuity,
     minimumScans:person.minimumScans,minimumScore:person.minimumScore,
-    briefing:person.name+" est toujours vivant. Une chasse personnelle et trois préparations peuvent précéder son départ pour la mission historique AVP. Les contrats ne changent pas son destin connu.",
-    consent:person.name+" accepte de chasser temporairement avec toi. Il garde ses armes, son masque, son identité et son obligation de partir en 2004. Son alcôve coûte 25 marques.",
+    briefing:person.name+" est toujours vivant. Une chasse personnelle et trois préparations peuvent précéder son départ pour "+person.sourceContinuity+" en "+person.fateYear+". Les contrats ne changent pas son destin connu.",
+    consent:person.name+" accepte de chasser temporairement avec toi. Il garde ses armes, son masque, son identité et son obligation de partir pour "+person.sourceContinuity+" en "+person.fateYear+". Son alcôve coûte 25 marques.",
     steps:person.recruitmentSteps.map(step=>({...step,
       personalRoom:step.personalRoom as ShipInterior25dRoomId,
       clanRoom:step.clanRoom as ClanShipRoomId})),
