@@ -5,6 +5,8 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 
 const qa=homeworldSceneSsrV78();
 const temporal=qa.load('app/game/systems/temporalDepartureWarningV1.ts');
+const countdown=qa.load('app/game/systems/temporalCompanionCountdownV1.ts');
+const loyalty=qa.load('app/game/systems/companionLoyaltyContractsV1.ts');
 const chrono=qa.load('app/game/systems/galacticChronologyV1.ts');
 const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
 const residence=qa.load('app/game/systems/companionResidence.ts');
@@ -167,4 +169,71 @@ test('visible game dialog provides reversible confirmation and names affected co
  assert.match(game,/const nextTime=confirmedMainlineYearV1\(next\),previousTime=confirmedMainlineYearV1\(current\)/);
  assert.match(game,/newTrip\.manifest\.temporalConsentV1=/);
  assert.match(game,/pendingTemporalRouteRefV1\.current/);
+});
+
+
+test('the clan dashboard counts only real historic allies and shows how many safe routes remain',()=>{
+  assert.deepEqual(countdown.temporalCompanionCountdownV1(campaign(3)),[]);
+  assert.deepEqual(countdown.temporalCompanionCountdownV1(saves.defaultSave(OWNER)),[]);
+  const future=withHistoricalCompanion(campaign(2),'pred-jungle-pre1987');
+  const two=countdown.temporalCompanionCountdownV1(future);
+  assert.equal(two.length,1);
+  assert.equal(two[0].arrivalsRemaining,2);
+  assert.equal(two[0].priority,'nearby');
+  assert.equal(two[0].relationship,'recruited');
+  assert.equal(two[0].paidBerth,true);
+  assert.equal(two[0].departureYear,1987);
+  assert.equal(two[0].lastSafeYear,1986);
+  assert.equal(two[0].loyaltyChapter,0);
+  assert.equal(two[0].loyaltyTotal,6);
+  assert.match(two[0].nextAction,/Quête personnelle suivante/);
+  assert.equal(two[0].originalMemorySuccessorId,'pred-jungle-memory');
+  const last=withHistoricalCompanion(campaign(3),'pred-jungle-pre1987');
+  assert.equal(countdown.urgentTemporalCompanionsV1(last)[0].arrivalsRemaining,1);
+  assert.equal(countdown.urgentTemporalCompanionsV1(last)[0].priority,'imminent');
+  const beyond=withHistoricalCompanion(campaign(4),'pred-jungle-pre1987');
+  assert.equal(countdown.urgentTemporalCompanionsV1(beyond)[0].priority,'past-due',
+    'older imports keep a visible reconciliation notice rather than a silent loss');
+});
+
+test('a started contact and a completed field receipt produce different pre-departure advice',()=>{
+  const contact=withHistoricalCompanion(campaign(19),'avp-celtic-pre2004','accepted');
+  const list=countdown.temporalCompanionCountdownV1(contact);
+  assert.equal(list.length,1);
+  assert.equal(list[0].relationship,'accepted-contact');
+  assert.match(list[0].nextAction,/reconnaissance/);
+  const save=withHistoricalCompanion(campaign(19),'avp-celtic-pre2004');
+  const arc=loyalty.companionLoyaltyContractV1('avp-celtic-pre2004');
+  assert.equal(arc.chapters.length,6);
+  const first=arc.chapters[0];
+  const draft={id:'avp-celtic-pre2004',chapterIndex:0,status:'awaiting-debrief',
+    receipts:[{questId:first.questId,missionId:first.missionId,encounterRun:1,
+      score:first.requiredScore,scans:first.requiredScans,completedAt:OWNER}],
+    lastChoiceId:null};
+  const withProof={...save,companionResidence:{...save.companionResidence,loyalty:[draft]}};
+  assert.equal(residence.inspectCompanionResidence(withProof.companionResidence,OWNER).status,'valid');
+  const read=countdown.temporalCompanionCountdownV1(withProof);
+  assert.equal(read[0].loyaltyStatus,'awaiting-debrief');
+  assert.equal(read[0].loyaltyChapter,0);
+  assert.match(read[0].nextAction,/Revenir aux archives/);
+  const next=clone(withProof);
+  next.companionResidence.loyalty=[{...draft,status:'active',chapterIndex:1,lastChoiceId:'respect'}];
+  const progressed=countdown.temporalCompanionCountdownV1(next);
+  assert.equal(progressed[0].loyaltyChapter,1);
+  assert.match(progressed[0].nextAction,/Quête personnelle suivante/);
+});
+
+test('dashboard previews are read-only and the timeline panel renders real loyalty deadlines',()=>{
+  const save=withHistoricalCompanion(campaign(7),'pred2-city-pre1997');
+  const before=JSON.stringify(save);
+  const entries=countdown.temporalCompanionCountdownV1(save);
+  assert.equal(JSON.stringify(save),before);
+  assert.equal(entries[0].id,'pred2-city-pre1997');
+  assert.equal(entries[0].arrivalRemaining,undefined);
+  const panel=readFileSync(new URL('../app/game/GalacticChronologyPanelV1.tsx',import.meta.url),'utf8');
+  assert.match(panel,/data-personal-quest-deadlines-v1/);
+  assert.match(panel,/data-personal-quest-deadline/);
+  assert.match(panel,/loyaltyChapter/);
+  assert.match(panel,/arrivalsRemaining/);
+  assert.match(panel,/nextAction/);
 });
