@@ -12,10 +12,17 @@ import { isShipId, type ShipId } from "../shipCatalogue";
 export const STATION_RECON_RANGE_V3 = 7;
 export const STATION_RECON_STAGE_COUNT_V3 = 3;
 
+export interface StationReconObservationV3 {
+  order: StationReconOrderV3;
+  position: GalaxyFlightPoint;
+  aspect: number;
+}
 export interface StationReconRecordV3 {
   stationId: string;
   shipId: ShipId;
+  /** Must equal the number of verified, ordered flight observations. */
   stage: 1 | 2 | 3;
+  observations: StationReconObservationV3[];
 }
 export type StationReconJournalV3 = StationReconRecordV3[];
 
@@ -115,15 +122,34 @@ export function readStationReconV3(raw: unknown): StationReconJournalV3 | null {
   if (!Array.isArray(raw) || raw.length < 1 || raw.length > max) return null;
   const journal: StationReconJournalV3 = [];
   for (const value of raw) {
-    if (!record(value) || !keys(value, ["stationId", "shipId", "stage"]) ||
+    if (!record(value) || !keys(value, ["stationId", "shipId", "stage", "observations"]) ||
         typeof value.stationId !== "string" || !stationLocationV3(value.stationId) ||
         !stationProfileV3(value.stationId) || !isShipId(value.shipId) ||
         (value.stage !== 1 && value.stage !== 2 && value.stage !== 3) ||
+        !Array.isArray(value.observations) || value.observations.length !== value.stage ||
         journal.some(entry => entry.stationId === value.stationId)) return null;
+    const steps = stationReconStepsV3(value.stationId);
+    const observations: StationReconObservationV3[] = [];
+    for (const rawStep of value.observations) {
+      const expected = steps[observations.length];
+      if (!expected || !record(rawStep) || !keys(rawStep, ["order", "position", "aspect"]) ||
+          rawStep.order !== expected.order || !finite(rawStep.aspect, 0.25, 10) ||
+          !record(rawStep.position) ||
+          !keys(rawStep.position, ["x", "y"]) ||
+          !finite(rawStep.position.x, 0, 100) || !finite(rawStep.position.y, 0, 100)) return null;
+      const position = { x: rawStep.position.x, y: rawStep.position.y };
+      if (!isGalaxyFlightNear(
+        galaxyFlightPointFromMapPosition(position, rawStep.aspect),
+        galaxyFlightPointFromMapPosition(expected.position, rawStep.aspect),
+        STATION_RECON_RANGE_V3,
+      )) return null;
+      observations.push({ order: expected.order, position, aspect: rawStep.aspect });
+    }
     journal.push({
       stationId: value.stationId,
       shipId: value.shipId,
       stage: value.stage,
+      observations,
     });
   }
   return journal;
@@ -163,6 +189,14 @@ export function performStationReconV3(
   const next: StationReconRecordV3 = {
     stationId: action.stationId, shipId: action.flightHull,
     stage: ((old?.stage ?? 0) + 1) as 1 | 2 | 3,
+    observations: [
+      ...(old?.observations ?? []),
+      {
+        order: expected.order,
+        position: { x: action.position.x, y: action.position.y },
+        aspect: action.aspect,
+      },
+    ],
   };
   return {
     accepted: true,
