@@ -13,6 +13,7 @@ const bundled = await build({ stdin: {
     'export * as residence from "./app/game/systems/residenceV149.ts";',
     'export * as clan from "./app/game/systems/clanShipOperations.ts";',
     'export * as companions from "./app/game/systems/companionResidence.ts";',
+    'export * as young from "./app/game/systems/knownYoungBloodCompanionsV1.ts";',
     'export * as blueprints from "./app/game/systems/acquisitionStatBlueprintsV1.ts";',
   ].join('\n'),
   resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts',
@@ -269,4 +270,28 @@ test('six planned clan ship classes have unique prototypes, full target stats an
   }
   assert.equal(entry(rows,'clan-ship','avp-clan-mothership').owned,false,
     'existing collective Clan Ship retains distinct identity and rights');
+});
+
+
+test('known Young Bloods are distinct individuals or alternate guest allies, never purchasable people',()=>{
+  const entries=profiles(fresh());
+  assert.equal(api.young.KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length,5);
+  assert.equal(api.young.KNOWN_YOUNG_BLOOD_DEFERRED_V1.some(x=>x.sourceId==='dek'),true);
+  for(const p of api.young.KNOWN_YOUNG_BLOOD_COMPANIONS_V1){
+    const entryRow=entries.find(x=>x.id===p.id);
+    assert.ok(entryRow,p.id);
+    assert.equal(entryRow.kind,'companion');
+    assert.equal(entryRow.owned,false);
+    assert.equal(entryRow.stats.find(x=>x.id==='historicalReference')?.value,p.sourceCharacter);
+    assert.equal(entryRow.stats.find(x=>x.id==='knownYoungBloodEra')?.value,p.sourceContinuity);
+    assert.equal(entryRow.stats.find(x=>x.id==='knownYoungBloodStatus')?.value,p.sourceStatus);
+    assert.ok(entryRow.acquisition.some(x=>x.way==='agreement'&&x.status==='runtime'));
+    assert.equal(entryRow.acquisition.find(x=>x.way==='shop')?.status,'non-ownership');
+    assert.equal(entryRow.levelSource,'proposal');
+    assert.equal(entryRow.recommendedLevel, (entryRow.tier-1)*10+1);
+    assert.ok(entryRow.stats.some(x=>x.id==='health'&&x.evidence==='runtime'));
+    assert.ok(entryRow.stats.some(x=>x.id==='loyaltyChapter'&&x.value===null));
+    assert.ok(!entryRow.acquisition.some(x=>x.way==='shop'&&x.fixedMarks!==undefined),
+      'no known person has a shop price');
+  }
 });
