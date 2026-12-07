@@ -131,6 +131,9 @@ export interface GalaxyMapPanelProps {
   confirmedYear?: number | null;
   /** A real, pending V159/V1 route contact; no fictitious boarding from ambient traffic. */
   routeContact?: SpaceTravelContactV1 | null;
+  /** Direct handoff to the existing V1 boarding scene; never spawns a new fight. */
+  onEngageRouteContact?: () => void;
+  routeContactBoardingBlocked?: boolean;
   orbitalLog?: {
     routes: SpaceRoutesStateV159;
     ship: SpacePersonalShipV159;
@@ -266,6 +269,8 @@ export default function GalaxyMapPanel({
   activeReserveId,
   confirmedYear = null,
   routeContact = null,
+  onEngageRouteContact,
+  routeContactBoardingBlocked = false,
 }: GalaxyMapPanelProps) {
   const rootRef = useRef<HTMLElement | null>(null);
   const suspendedRef = useRef(suspended);
@@ -1100,7 +1105,15 @@ export default function GalaxyMapPanel({
                 <aside className={strategicStyles.contactPanel} aria-label="Contact d'abordage réel" data-real-route-contact={routeContact.contactId}>
                   <p><strong>Contact de route confirmé</strong> · {routeContact.shipName}</p>
                   <p>{routeContact.stance === "hostile" ? "Alerte : l'ennemi monte à bord." : "Vaisseau à portée d'abordage."}</p>
-                  <a href="#space-routes-v159-title">Ouvrir les actions d'abordage réelles</a>
+                  <div className={strategicStyles.trafficActions}>
+                    {onEngageRouteContact && (
+                      <button type="button" disabled={suspended || routeContactBoardingBlocked}
+                        onClick={() => { if (!suspendedRef.current && !routeContactBoardingBlocked) onEngageRouteContact(); }}>
+                        {routeContact.stance === "hostile" ? "Défendre le vaisseau" : "Aborder le contact"}
+                      </button>
+                    )}
+                    <a href="#space-routes-v159-title">Voir le dossier de route</a>
+                  </div>
                 </aside>
               )}
 
