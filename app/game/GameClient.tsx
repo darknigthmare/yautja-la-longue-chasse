@@ -127,6 +127,8 @@ import type { QueenDescentAction } from './systems/queenDescent';
 import { settleQueenDescentActionV1, type QueenDescentActionResultV1 } from './systems/queenDescentActionV1';
 import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparationFleetV88, type ShipPreparationObservationV88, type ShipPreparationResultV88 } from './systems/shipPreparationV88';
 import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
+import { confirmedMainlineYearV1 } from './systems/galacticChronologyV1';
+import { historicalDepartureOnArrivalV1 } from './systems/historicalDepartureV1';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -2991,11 +2993,18 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         ownerCreatedAt: current.createdAt,
         ship: spacePersonalShipV159(current),
         confirmedYear: current.warpEpochsV165?.activeWarpTripId &&
-          current.warpEpochsV165.activeTripBranchId === "warp-tantalus-2204" ? 2204 : null,
+          current.warpEpochsV165.activeTripBranchId === "warp-tantalus-2204" ? 2204 : confirmedMainlineYearV1(current),
       });
     if (!result.accepted || !result.changed) return result;
-    if (!persistSocialProgress({ spaceRoutesV159: result.state })) return refused('Route non confirmée dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
-    return { ...result, state: saveRef.current.spaceRoutesV159 ?? null };
+    if (!result.state) return refused('Le carnet de route ne contient pas de voyage validé.');
+    const fate = result.arrivedAt ? historicalDepartureOnArrivalV1(current,result.state) : null;
+    if (fate && !fate.accepted) return refused(fate.reason);
+    // Space arrival, film departure, roster and cabin release are ONE durable
+    // snapshot, never independent saves that could resurrect an absent actor.
+    if (!persistSocialProgress({ spaceRoutesV159: result.state,...(fate?.patch??{}) }))
+      return refused('Route et conséquences chronologiques non confirmées dans la sauvegarde. Réessaie avant le départ suivant.');
+    return { ...result,state: saveRef.current.spaceRoutesV159 ?? null,
+      message:fate?.departedIds.length ? result.message+' '+fate.reason : result.message };
   };
 
   // Ship contacts of a space route (exploration): the route leg and the clan marks are written together,
@@ -6550,7 +6559,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             onStateChange={setGalaxyNavigationState}
             activeReserveId={save.gameReserveV66?.reserveId ?? null}
             confirmedYear={save.warpEpochsV165?.activeWarpTripId &&
-              save.warpEpochsV165.activeTripBranchId === "warp-tantalus-2204" ? 2204 : null}
+              save.warpEpochsV165.activeTripBranchId === "warp-tantalus-2204" ? 2204 : confirmedMainlineYearV1(save)}
             routeContact={spaceTravelContactV1}
             routeContactBoardingBlocked={!!spaceTravelUnsettledV1 || spaceTravelFightingV1 ||
               settingsOpen || !!archiveRecoveryIssue || archiveTransferBusy || campaignSaveBusy}
