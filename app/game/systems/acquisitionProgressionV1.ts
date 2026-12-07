@@ -1,5 +1,5 @@
 import type { SaveGame } from "../types";
-import { SHIP_CATALOGUE, type ShipRole } from "../shipCatalogue";
+import { SHIP_CATALOGUE, getShipAvailability, type ShipRole } from "../shipCatalogue";
 import { CLAN_SHIP_RECRUITS } from "./clanShipOperations";
 import {
   COMPANION_RESIDENCE_DEFINITIONS, companionHasRecruitment, inspectCompanionResidence,
@@ -219,14 +219,18 @@ const shipTier = (role: ShipRole): number =>
 
 function shipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   const ownership = shipReceiptV161(save);
-  return SHIP_CATALOGUE.filter(ship => ship.selectable).map(ship => {
+  return SHIP_CATALOGUE.map(ship => {
     const tier = shipTier(ship.role), actual = ownership.receipt?.shipId === ship.id;
+    const unlock = getShipAvailability(ship.id, save);
     const stats = SHIP_BALANCE_LABELS.map(([id,label], i) =>
       stat(id, label, SHIP_ROLE_BALANCE_V1[ship.role][i], "/10 (proposition)", "design-only"));
     stats.push(
       stat("requiredHonor", "Honneur de déblocage", ship.unlock.minimumHonor, "honneur", "source-catalogue"),
       stat("missions", "Missions terminées requises", ship.unlock.minimumCompletedMissions, "missions", "source-catalogue"),
       stat("trophies", "Trophées requis", ship.unlock.minimumTrophies, "trophées", "source-catalogue"),
+      stat("catalogueUnlocked", "Accès au modèle (sans propriété)", unlock.available ? "débloqué" : "verrouillé", "", "runtime"),
+      stat("unmetUnlocks", "Conditions de déblocage manquantes", unlock.unmetLabels.join(" ; ") || "aucune", "", "runtime"),
+      stat("selectable", "Modèle utilisable dans le catalogue", ship.selectable ? "oui" : "référence uniquement", "", "runtime"),
       stat("shipModules", "Réacteurs modulaires", null, "pièces", "design-only"),
     );
     return {
@@ -235,7 +239,7 @@ function shipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       levelSource: "proposal", currentStage: null, currentStageLabel: "Classe de coque proposée ; pas de niveau XP",
       owned: actual,
       acquisition: [
-        way("quest", "runtime", "Déblocage de catalogue par honneur, missions, trophées et prérequis, SANS transfert de propriété."),
+        way("quest", ship.selectable ? "runtime" : "non-ownership", ship.selectable ? "Déblocage de catalogue par honneur, missions, trophées et prérequis, SANS transfert de propriété." : "Fiche de référence non sélectionnable : ni déblocage jouable ni propriété."),
         way("agreement", ship.id === SHIP_ACQUISITION_BINDING_V89.shipId ? "runtime" : "design-only", ship.id === ownership.receipt?.shipId ? "Reçu de coque personnel V89/V161 réellement émis." : ship.id === SHIP_ACQUISITION_BINDING_V89.shipId ? "Chantier R2-M021 : inspection, accord, remise des droits et entrée physique requis." : "Chantier propre à ce modèle non implémenté : déblocage de catalogue ≠ propriété."),
         way("shop", "design-only", "Achat de coque au chantier agréé : rang, licence, monnaie et coque physique à créer."),
         way("salvage", "design-only", "Épave trouvée, remise en état et droit de propriété validé."),
@@ -243,7 +247,7 @@ function shipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         way("event", "design-only", "Course/événement spatial, récompense et hangar réel."),
         way("faction", "design-only", "Classe Enforcer ou Bad Blood : mandat/réseau effectif et provenance."),
       ],
-      stats, source: ship.originLabel + " · " + ship.role + " · " + ship.provenance.status,
+      stats, source: ship.originLabel + " · " + ship.role + " · " + ship.provenance.status + " · " + (ship.selectable ? "sélection possible avec conditions" : "fiche seulement"),
     };
   });
 }
