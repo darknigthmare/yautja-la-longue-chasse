@@ -8461,7 +8461,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             hunter={{ loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
               controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
               reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
-              highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound }}
+              highContrastVision: save.settings.highContrastVision,
+              personalShipId: spacePersonalShipV159(save).owned ? spacePersonalShipV159(save).shipId : null,
+              onSound: playGameplaySound }}
             onComplete={result => concludeSpaceTravelBoardingV1(spaceTravelBoardingV1.contact, result)}
             onExit={() => setSpaceTravelBoardingV1(null)} />
         </Suspense>
