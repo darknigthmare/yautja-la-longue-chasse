@@ -184,7 +184,7 @@
   font-size: .55rem;
   text-shadow: 0 1px 5px #000;
   cursor: pointer;
-  transition: filter .2s ease;
+  transition: filter .2s ease, left .95s ease-in-out, top .95s ease-in-out;
 }
 .trafficMarker:hover, .trafficMarker[data-selected="true"] { border-color: #e7d2a3; color: #ffeed0; filter: drop-shadow(0 0 9px rgba(222,207,167,.52)); }
 .trafficMarker[data-faction="renegade"], .trafficMarker[data-faction="engineer"] { border-color: rgba(234,124,111,.65); }
@@ -241,3 +241,5 @@
 @media (prefers-reduced-motion: reduce) {
   .trafficMarker { transition: none; }
 }
+
+@media (prefers-reduced-motion: reduce) { .trafficMarker { transition: none; } }
