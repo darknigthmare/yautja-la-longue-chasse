@@ -1,0 +1,43 @@
+# Production gameplay — Recrutements, fidélité, équipements et propriétés
+
+> **Branche documentaire de la PR #269 (07/12/2026)** — contenus de planification, pas de nouveau gameplay publié. `main` conserve ses modules et contrats existants tant qu'une PR d'implémentation ne les modifie pas après tests.
+
+## Démarrer
+
+1. **[Écosystème de propriétés et personnalisation](ecosysteme-propriete-recrutement-personnalisation-v1.md)** — audits des modules existants ; Acolytes, compagnons, montures, véhicules, vaisseaux personnels, Clan Ships, personnel et habitation ; règles d'acquisition, identité, sauvegarde, 8 domaines et critères.
+2. **[Matrice de factions et de recrutement rare](matrice-recrutement-rare-et-factions-v1.md)** — Chasseur / Enforcer / Bad Blood, JusticeDeclaration distincte de l'affiliation et du mandat, quêtes spécifiques, absence de « vente d'individu ».
+3. **[Bible des Acolytes, héritiers et missions de loyauté](acolytes-loyaute-heritage-narration-v2.md)** — mort du personnage historique ≠ résurrection ; nouveau membre de clan original, quête de vengeance, six chapitres, conséquences, IA, dialogue, animation, QA.
+4. **[Personnages connus et vivants : loyauté propre](recrues-connues-loyaute-et-transmission-v2.md)** — audit de survie/époque, recrutement temporaire ou permanent, mentor/chef non rétrogradé, six quêtes sur mesure avant d'être considéré jouable.
+
+## Catalogues scénaristiques structurés (tous `design-only`)
+
+| Fichier | Arcs | Missions prévues | Nature |
+| --- | ---: | ---: | --- |
+| [Héritiers originaux](arcs-heritage-v2.json) | 8 | 48 | Nouveaux Yautja liés à des morts historiques sans parenté canonique inventée |
+| [Compagnons et Acolytes](arcs-loyaute-compagnons-v2.json) | 12 | 72 | Recrues originales déjà en jeu + candidats Acolytes/voies de faction ; aucun déblocage direct |
+| [Index et contrat des catalogues](acolytes-quetes-loyaute-v2.json) | **20** | **120** | Manifeste de design et garanties |
+| [Personnages connus et vivants](recrues-connues-loyaute-et-transmission-v2.md) | à qualifier individuellement | six par recruté | Chaque personnage nommé exige son dossier source et **un arc sur mesure** ; ne pas compter comme missions écrites tant que la source n'est pas approuvée |
+
+**Le mot « mission » dans ce tableau désigne une fiche narrative à développer, non un niveau jouable.** Les lieux proposés ne sont pas déclarés intégrés. Les relations à des personnages connus sont des créations du jeu quand non attestées.
+
+## Suivi et validations
+
+- [Backlog CSV pour Excel : 170 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
+- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 170 tâches et ID uniques.
+- **Preuves statiques du connecteur** : fichiers JSON et CSV relus et cohérence structurelle contrôlée. Les tests Node et le parcours navigateur **ne sont pas déclarés exécutés** par les documents.
+- **Excel et bibles** : `docs/YAUTJA_V112_SUIVI.xlsx` et classeurs précédents, bible V6 et suivi Clan War V140 restent sources à rapprocher **cellule par cellule** par les futures tâches INT-009/KNOWN-001 ; ne jamais écrire « Excel entièrement intégré » sur la base de cette PR.
+
+## Architecture de jeu à préserver
+
+`companionResidence` = recrutement/réserve/installation ; `clanShipOperations` = six contrats de bord ; `huntingHoundsV147` = chenil animal ; `mountsV153` = montures ; `mobilityV1` = machines/garage ; `shipAcquisitionV89` = chantier et droits de coque ; `residenceV149` = droits de résidence et meubles ; `justice`/`honorTribunalV147` = déclarations légales ; `clanChronicle` = rangs et rites. Le futur `acolyteStoriesV1` doit être **un sidecar d'histoires et de preuves**, non un second inventaire d'êtres.
+
+## Prochain ordre de réalisation recommandé
+
+1. Vérifier les feuilles Excel et les individus réellement disponibles selon version/branche.
+2. Développer reçus d'alignement, mandat, provenance et sidecar de loyauté avec migration de sauvegarde.
+3. Livrer un **Acolyte original de référence** : recrutement réel → six missions complètes → fin → retour au Clan Ship, avec tests QA.
+4. Livrer un **héritier original** d'un chasseur mort après vérification de la source, avec une branche d'honneur non létale et une branche de vengeance sanctionnable.
+5. Généraliser ensuite aux six membres de bord, à la triade, aux autres candidats, puis aux personnages connus vivants individuellement approuvés.
+6. Étendre l'éditeur universel et les infrastructures aux animaux, montures, véhicules, vaisseaux, Clan Ships et maisons, avec QA rig, pivots, transactions et persistance.
+
+Aucun nouvel objet ou PNJ présenté dans le design ne doit être compté comme réellement possédé, recruté ou utilisable avant preuve métier, tests navigateur et validation 1:1.
