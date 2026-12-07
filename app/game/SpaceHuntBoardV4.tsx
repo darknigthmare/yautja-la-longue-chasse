@@ -21,12 +21,13 @@ const categories: readonly { id: SpaceHuntKindV4 | "all"; title: string }[] = [
   { id: "planet", title: "Mondes" },
   { id: "station", title: "Stations" },
   { id: "derelict", title: "Épaves" },
+  { id: "ship", title: "Vaisseaux à aborder" },
   { id: "memory", title: "Échos des films" },
 ];
 
 export default function SpaceHuntBoardV4({
   displayedSystemId, routes, selectedShipId, actualShipId, disabled,
-  flightPosition, aspect, onApproach, onAction,
+  flightPosition, aspect, confirmedYear, onApproach, onAction,
 }: {
   displayedSystemId: string | null;
   routes: SpaceRoutesStateV159 | null;
@@ -35,6 +36,7 @@ export default function SpaceHuntBoardV4({
   disabled: boolean;
   flightPosition: GalaxyFlightPoint;
   aspect: number;
+  confirmedYear: number | null;
   onApproach: (bodyId: string, label: string) => void;
   onAction: (action: SpaceRoutesActionV159) => SpaceRoutesResultV159;
 }) {
@@ -79,7 +81,7 @@ export default function SpaceHuntBoardV4({
       {local.map(site => {
         const anchor = system?.bodies.find(body => body.id === site.anchorBodyId);
         const access = spaceHuntAccessV4(site, {
-          currentSystemId, shipId: actualShipId ?? "", confirmedYear: null,
+          currentSystemId, shipId: actualShipId ?? "", confirmedYear,
           surveyRecords: routes.galaxySurveys ?? [], stationReceipts: routes.stationReconV3 ?? [],
         });
         const near = !!anchor && isGalaxyFlightNear(
@@ -98,7 +100,8 @@ export default function SpaceHuntBoardV4({
           data-kind={site.kind} data-access={available ? "ready" : "locked"}>
           <div className={styles.siteHeading}>
             <span className={styles.category}>{site.kind === "memory" ? "Simulation d'archive" :
-              site.kind === "planet" ? "Chasse planétaire" : site.kind === "station" ? "Station" : "Épave à explorer"}</span>
+              site.kind === "planet" ? "Chasse planétaire" : site.kind === "station" ? "Station" :
+              site.kind === "ship" ? "Vaisseau à aborder" : "Épave à explorer"}</span>
             {completedIds.has(site.id) && <span className={styles.completed}>Rapport archivé</span>}
           </div>
           <h3>{site.title}</h3>
@@ -106,6 +109,7 @@ export default function SpaceHuntBoardV4({
           <dl>
             <div><dt>Lieu</dt><dd>{site.location}</dd></div>
             <div><dt>Menace</dt><dd>{site.difficulty}/4</dd></div>
+            {site.requiredEra && <div><dt>Époque requise</dt><dd>{site.requiredEra[0]}–{site.requiredEra[1]}</dd></div>}
             {site.reference !== "none" && <div><dt>Clin d'œil</dt><dd>{site.reference}</dd></div>}
           </dl>
           <div className={styles.actions}>
@@ -114,7 +118,8 @@ export default function SpaceHuntBoardV4({
               {near ? "À portée" : "Approcher"}
             </button>
             <button type="button" className={styles.launch} data-launch-space-hunt={site.id}
-              disabled={!available} onClick={() => starts(site)}>Préparer la chasse</button>
+              disabled={!available} onClick={() => starts(site)}>
+              {site.kind === "ship" ? "Préparer l'abordage" : "Préparer la chasse"}</button>
           </div>
           {missing && <small className={styles.reason}>{missing}</small>}
         </article>;
