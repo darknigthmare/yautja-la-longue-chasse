@@ -156,3 +156,38 @@ L'économie doit lier prix de base, rareté, stock, zone, taxes éventuelles du 
 - `tests/acquisition-progression-v1.test.mjs` étend les vérifications : 8 familles de stats, 20+ propriétés par famille, chaque ID unique, conservation des valeurs runtime, 15 voies, distinction capture/confiance et absence de droits gratuits.
 
 **Important :** cette extension livre un **catalogue technique plus complet et un outil de planification**, pas encore une nouvelle économie de loot, des mutations, une vente de vaisseaux rares ou un système de XP actif. Les vrais prix/reçus, périmètres d'alignement, animations 1:1, dialogues et conditions de niveau devront être validés par les futurs travaux du backlog. Des erreurs TypeScript remontées sur une révision précédente de la PR ont été corrigées, mais aucune réussite de CI de cette dernière révision n'est revendiquée avant vérification.
+
+## 13. Identités individuelles et classes de Clan Ship (V4.2)
+
+### 13.1. Une race de chien n'est pas un individu
+
+**Correction de l'index :** les chiens utilisent des identifiants uniques de garde/soin dans `huntingHoundsV147`. Le catalogue sépare désormais :
+- **Fiche de race/modèle** : aptitude source (pisteur, rabatteur, gardien), statistiques techniques de l'espèce et voies de recrutement envisageables.
+- **Fiche individuelle** (ID `hound-instance:<identifiant physique>`) : nom réellement acquis, BOND personnel, condition blessé/tombé, sélection pour la prochaine chasse et statut durable.
+- Deux animaux ayant la même source catalogue ne partagent **ni leur identité, ni leurs blessures, ni leur BOND**. Une seule fiche correspond au même chien physique ; on ne compte pas une race et son individu comme deux possessions.
+- Animal de provenance illisible/ancienne : fiche individuelle conservée avec origine manquante, sans le transformer en nouveau chien gratuit.
+
+Tests ciblés : deux chiens de même race ayant deux BOND et une sélection différents, aucune double possession.
+
+### 13.2. Six classes **proposées** de Clan Ships (créations originales du jeu)
+
+Ces classes donnent un **axe de production**, **pas des coques achetables ou dessinées aujourd'hui**. Toutes leurs voies sont `design-only`. Les valeurs sont des **objectifs de conception**, sans effet sur la simulation spatiale du Clan Ship actuel.
+
+| ID stable de design | Classe originale | Tier / niveau conseillé | Effectif cible | Baies de chasseurs cibles | Salles cibles | Acquisition à développer |
+| --- | --- | --- | ---: | ---: | ---: | --- |
+| `design-clan-scout-barge` | Barge de reconnaissance clanique | T2 / 11 | 12 | 1 | 5 | Contrat de clan + chantier local |
+| `design-clan-raid-corvette` | Corvette des chasses de clan | T3 / 21 | 24 | 2 | 8 | Réputation + escorte / récupération |
+| `design-clan-war-frigate` | Frégate des Enforcers de clan | T4 / 31 | 48 | 4 | 12 | **Mandat** judiciaire, construction et équipage |
+| `design-clan-hunt-carrier` | Porte-chasseurs des longues traques | T4 / 31 | 72 | 6 | 16 | Expéditions de clan, contrat + modules |
+| `design-clan-ancestral-mothership` | Vaisseau-mère de la Veille ancestrale | T5 / 41 | 240 | 12 | 24 | Conseil/Elder, grande campagne et chantier |
+| `design-clan-royal-ark` | Arche du conseil des clans | T5 / 41 | 420 | 18 | 32 | Autorité collective exceptionnelle et ressources |
+
+**À vérifier avant mise en production :** volume réel 2,5D, modèle HD avec pièces séparées, équipages/missions/capacité, loyauté du clan, contraintes des sas, recettes et ressources, trajectoires, interactions de rooms et animation des réacteurs/portes. Les coques de classe ne remplacent pas le navire-mère collectif existant, qui conserve les droits de `clanShipDocking` et les six employés originaux. Les nombres proposés ne sont **pas** des chiffres de films/NECA/PHG.
+
+Le moteur de catalogue expose ces six entrées à côté du vaisseau collectif **avec aucun droit de possession et aucune méthode d'achat active**. La règle « Enforcer » s'appliquera via mandat effectif ; une armure ou un skin ne confère pas d'accès à la frégate.
+
+### 13.3. Éligibilité contextualisée par les vrais registres
+
+Les fiches de véhicules montrent le permis effectivement attesté, rang minimal, mode de vente et statut de production. Les Acolytes/compagnons montrent la progression de contact, les trois étapes de préparation, contrats de clan requis et affectations. Les chiens indiquent l'occupation du chenil et la sélection réelle. Les propriétés montrent droits acquis, rang et résidence active. Le Clan Ship affiche mandat et accès collectif.
+
+Ces indices sont **des lectures** ; une fiche indiquant « mécanisme existant » n'autorise toujours pas à cliquer pour acheter depuis n'importe quelle planète. L'interaction et la transaction doivent avoir lieu au comptoir, chenil, écurie, quai, conseil ou seuil déjà prévu par le jeu.
