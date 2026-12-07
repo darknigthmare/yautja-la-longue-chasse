@@ -11,6 +11,7 @@ import {
   stepShipEscapeV9, type ShipBoardingApproachV9, type ShipEscapeStateV9, type ShipReturnModeV10,
 } from "./systems/shipBoardingEscapeV9";
 import { shipEscapeCrewContactsV10 } from "./systems/shipEscapeCrewV10";
+import { shipEscapeLiftPassagesV11 } from "./systems/shipEscapeDeckV11";
 import styles from "./ShipBoardingEscapeV9.module.css";
 
 type Phase = "escape" | "detonation" | "departure" | "failed";
@@ -38,7 +39,7 @@ export default function ShipBoardingEscapeV9({
   reducedMotion?:boolean;
   interactButton?:number;
 }){
-  const [game,setGame]=useState<ShipEscapeStateV9>(()=>createShipEscapeV9(plan,approach,mode));
+  const [game,setGame]=useState<ShipEscapeStateV9>(()=>createShipEscapeV9(plan,approach,mode,pressurePrimitives));
   const gameRef=useRef(game);
   const [phase,setPhase]=useState<Phase>("escape");
   const phaseRef=useRef<Phase>("escape");
@@ -110,6 +111,8 @@ export default function ShipBoardingEscapeV9({
   const arming=game.status==="arming";
   const gates=shipEscapeGatesV9(plan);
   const guards=shipEscapeCrewContactsV10(plan,game.elapsed,approach,game.alarm);
+  const liftStationsV11=shipEscapeLiftPassagesV11(plan,pressurePrimitives,
+    game.startingX,game.shuttleX);
   const confirmedHull=isShipId(personalShipId)?personalShipId:null;
   const confirmedHullName=confirmedHull?shipForId(confirmedHull).name:"Navette du chasseur";
   const repairPads=pressurePrimitives.flatMap(primitive=>{
@@ -149,6 +152,9 @@ export default function ShipBoardingEscapeV9({
         <span>Alerte {Math.ceil(game.alarm)}%</span>
         <span data-evac-guards-v10>Patrouilles {guards.length}</span>
         <span>Endurance {Math.ceil(game.stamina)}%</span>
+        {liftStationsV11.length>0&&<span data-ship-deck-v11>
+          Pont {game.deckV11} · {game.completedLiftIdsV11.length}/{liftStationsV11.length} cabine(s)
+        </span>}
       </div>
       <div ref={stage} className={styles.stage} role="img"
         aria-label="Coursives du navire saboté : retour en deux dimensions au sas de la navette vers la gauche.">
@@ -175,6 +181,21 @@ export default function ShipBoardingEscapeV9({
                 width:fixture.width, height:(fixture.height/720*100)+"%",
               }} />;
           })}
+          {liftStationsV11.map(lift=><div key={lift.id}
+            className={styles.deckLiftV11}
+            data-deck-lift-v11={lift.id}
+            data-lift-completed={game.completedLiftIdsV11.includes(lift.id)}
+            data-lift-active={game.activeLiftIdV11===lift.id}
+            style={{left:lift.x-18,width:lift.width+36}}>
+            <span className={styles.liftRailV11}/>
+            <span className={styles.liftCabinV11}
+              style={{bottom:game.activeLiftIdV11===lift.id
+                ? Math.round(game.liftProgressV11*140)+"px":"0px"}}/>
+            <strong>{lift.from.toUpperCase()} → {lift.to.toUpperCase()}</strong>
+            <small>{game.completedLiftIdsV11.includes(lift.id)
+              ?"PASSAGE EFFECTUÉ":game.activeLiftIdV11===lift.id
+              ?"DESCENTE EN COURS":"APPROCHER · INTERAGIR"}</small>
+          </div>)}
           {repairPads.map(item=><div key={item.id} className={styles.pressureRepair}
             data-pressure-repair-v10={item.id}
             data-patched={item.patched}
@@ -198,7 +219,9 @@ export default function ShipBoardingEscapeV9({
             data-reinforcement-v10={guard.reinforcement}
             style={{left:guard.x}} aria-hidden="true"
             title={guard.label}><span/><i/></div>)}
-          <div className={styles.yautja} style={{left:game.x}}
+          <div className={styles.yautja}
+            style={{left:game.x,bottom:game.activeLiftIdV11
+              ? 25+game.liftProgressV11*140:25}}
             data-running={game.stamina<99} data-crouch={input.current.crouch} aria-hidden="true">
             <span className={styles.head}/><span className={styles.torso}/>
             <span className={styles.legs}/>
@@ -206,10 +229,10 @@ export default function ShipBoardingEscapeV9({
         </div>
       </div>
       <p className={styles.help}>{mode==="intact"
-        ? "Rejoins réellement ta navette à gauche sans détruire le vaisseau ennemi. Marche discrètement et maintiens C / Ctrl pour te baisser, Maj pour courir. E force un sas ou colmate une fuite près de sa vanne : l'alerte et les blessures restent possibles."
+        ? "Rejoins réellement ta navette sans saboter la coque. Marche discrètement, C / Ctrl pour te baisser, Maj pour courir. E force un sas, colmate une fuite ou embarque dans une cabine à l'étage supérieur : l'alerte et les blessures restent possibles."
         : arming
         ? "Maintiens d'abord E / Interagir au cœur du réacteur pour amorcer la surcharge. Le chrono ne démarre qu'après la pose."
-        : "Rejoins ta navette à gauche avant la destruction. ←/→ ou Q/D : marcher, C : se baisser, Maj : sprinter. Maintiens E à un sas pour le déverrouiller ou près d'une vanne pour colmater une fuite. L'air peut manquer au-delà des cloisons ouvertes."}</p>
+        : "Rejoins ta navette à gauche avant la destruction. ←/→ ou Q/D : marcher, C : se baisser, Maj : sprinter. Maintiens E à un sas, à une vanne de fuite, ou dans une vraie cabine lorsque son étage supérieur est ouvert. Les cabines descendent entre les ponts."}</p>
       <div className={styles.controls}>
         {keys.map(name=><button type="button" key={name}
           aria-label={{left:"Marcher vers la gauche",right:"Marcher vers la droite",
