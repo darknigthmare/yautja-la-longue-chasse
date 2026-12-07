@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import * as Art from '../src/art-runtime.mjs';
+import * as Film from '../src/film-completion.mjs';
 import {GAME_DATA} from '../src/game-data.mjs';
 
 const engine = readFileSync(new URL('../src/browser-engine.js', import.meta.url), 'utf8');
@@ -23,7 +24,7 @@ function finalScenario({chapterId = 'H15', stepIndex = 0, lane = 0, ammo = 30} =
   const calls = [], messages = [], writes = [], progress = {totalPlaySeconds: 0, trophies: [], trapCraft: {}, intel: []};
   const bank = new Map(manifest.assets.map(asset => [asset.id, {asset,
     image: {naturalWidth: asset.width, naturalHeight: asset.height}}]));
-  const context = {S, Art, progress, keys: new Set(), toastTimer: 0, canvas: {width: 1280, height: 720},
+  const context = {S, Art, Film, progress, keys: new Set(), toastTimer: 0, canvas: {width: 1280, height: 720},
     chapter: () => chapter, loc: () => ({width: 3200}), currentStep: () => chapter.steps[S.stepIndex],
     worldX: x => x - S.camera, charById: id => ({name: id}), SPRITES: {get: id => bank.get(id)},
     showToast: message => messages.push(message), updateHud() {}, updateMenuProgress() {},

@@ -131,6 +131,14 @@ function isFinalCrawl(chapterId, stepIndex, worldX) {
   return chapterId === 'H15' && stepIndex === 3 && Number.isFinite(worldX) && worldX >= 1360 && worldX <= 1660;
 }
 
+/** Assign art once from the actor's spawn order, never from movement or combat state. */
+export function guerrillaArtId(index = 0) {
+  const variants = ['guerrilla-rifle', 'guerrilla-straw-hat', 'guerrilla-olive-beret',
+    'guerrilla-machine-gunner', 'guerrilla-camp-camo'];
+  const stableIndex = Number.isSafeInteger(index) && index >= 0 ? index : 0;
+  return variants[stableIndex % variants.length];
+}
+
 export function characterArtId(kind, { civilian = false, chapterId = '', stepIndex = 0, worldX, moving = false } = {}) {
   if (kind === 'jungle-hunter' && ((chapterId === 'H15' && stepIndex === 4)
     || (chapterId === 'P12' && stepIndex === 5))) return ['jungle-hunter-fallen', 'jungle-hunter-unmasked'];
@@ -160,6 +168,9 @@ export function characterArtId(kind, { civilian = false, chapterId = '', stepInd
   if (kind === 'poncho' && ['H09', 'H10', 'H11', 'H12', 'P06', 'P07', 'P08', 'P09'].includes(chapterId)) return ['poncho-hunt'];
   if (civilian && ['dutch', 'mac', 'blain', 'billy', 'poncho', 'hawkins', 'dillon'].includes(kind)) return [kind + '-civilian'];
   if (kind === 'rifle' || kind === 'guerrilla') return ['guerrilla-rifle'];
+  if (['guerrilla-rifle', 'guerrilla-straw-hat', 'guerrilla-olive-beret', 'guerrilla-machine-gunner', 'guerrilla-camp-camo'].includes(kind)) {
+    return kind === 'guerrilla-rifle' ? [kind] : [kind, 'guerrilla-rifle'];
+  }
   if (['anna', 'phillips'].includes(kind)) return [kind];
   return [kind + '-combat'];
 }

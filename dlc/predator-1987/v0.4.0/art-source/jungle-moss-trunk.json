@@ -1,0 +1,41 @@
+{
+  "id": "jungle-moss-trunk",
+  "label": "Tronc moussu de la jungle",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-07",
+  "prompt": "Generate ONE isolated native transparent PNG environment sprite for a 2D cinematic side-scrolling game set in Predator (1987). Use the supplied actual film frame for the thick irregular rain-forest tree trunk and its mossy branching shape. A single tall dark-brown rough-bark tree with a sturdy rooted base and a large diagonal upper branch, small patches of green moss and a few clinging vines, no full leafy canopy. Preserve the dense humid forest bark material and natural irregular silhouette visible in this frame. Full object entirely in frame with a little transparent margin; roots touch one consistent ground baseline. Painterly realistic high-detail retro game art, muted rainforest greens and earthy browns, directional diffuse daylight. True transparent background, no scenery, humans, weapons, animals, letters or decorative frame. One tree prop only, do not recreate the complete photo.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-225.jpg",
+      "sha256": "31e145ebf4289ea56dd77a599bd9e645138688704bc10b76fa16de42cb744adc"
+    }
+  ],
+  "file": "assets/jungle-moss-trunk.png",
+  "generatedSourceBasename": "exec-56407e7f-5c10-45ee-9f38-ca2e11a2329a.png",
+  "sha256": "330a80bbbecfba54efb6f1de89463f28c6f44cfd035e229bc12f5c9da5715573",
+  "width": 1312,
+  "height": 1199,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 9,
+    "y": 9,
+    "width": 1296,
+    "height": 1174
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+    "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
+  ],
+  "runtimeUsage": "scene",
+  "runtimeIntegrated": true
+}

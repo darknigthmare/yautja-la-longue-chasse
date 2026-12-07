@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext, Script} from 'node:vm';
 import * as Art from '../src/art-runtime.mjs';
+import * as Film from '../src/film-completion.mjs';
 import {GAME_DATA} from '../src/game-data.mjs';
 
 const engine = readFileSync(new URL('../src/browser-engine.js', import.meta.url), 'utf8');
@@ -74,7 +75,7 @@ test('barrage damage persists after its own scene beat without entering the inta
   assert.ok(!unrelated.props.some(prop => prop.asset.startsWith('barrage-')));
 });
 
-function barrageScenario({chapterId = 'P05', stepIndex = 0, ammo = 0, missing = [], art = Art} = {}) {
+function barrageScenario({chapterId = 'P05', stepIndex = 0, ammo = 0, missing = [], art = Art, film = Film} = {}) {
   const ch = GAME_DATA.campaigns.flatMap(campaign => campaign.chapters).find(chapter => chapter.id === chapterId);
   const S = {mode: 'play', campaignId: chapterId.startsWith('H') ? 'human' : 'predator',
     x: 1500, lane: 0, facing: 1, stepIndex, stepElapsed: 0, demo: false, netCaptured: false,
@@ -82,7 +83,7 @@ function barrageScenario({chapterId = 'P05', stepIndex = 0, ammo = 0, missing = 
     huntPressure: 0, companionPhase: 0, motionDistance: 0, moving: false};
   const entries = new Map(['dutch-hunt', 'mac-minigun'].map(id => [id, nativeEntry(id)]));
   const calls = [], procedural = [], events = [];
-  const context = {Art: art, S, keys: new Set(), toastTimer: 0, progress: {totalPlaySeconds: 0}, canvas: {width: 1280, height: 720},
+  const context = {Art: art, Film: film, S, keys: new Set(), toastTimer: 0, progress: {totalPlaySeconds: 0}, canvas: {width: 1280, height: 720},
     chapter: () => ch, loc: () => ({width: 3200}), currentStep: () => ch.steps[S.stepIndex],
     updateCinematic: () => false, isHelicopterScene: () => false, updateNetCapture: () => false,
     SPRITES: {get: id => missing.includes(id) ? null : entries.get(id)},
@@ -230,7 +231,10 @@ test('the actual HTML module export list supports the final crawl simulation', (
   const packaging = {Script, read: path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')};
   runInNewContext(build.slice(start, end) + '\nglobalThis.output=modules;', packaging);
   const browser = {window: {}}; runInNewContext(packaging.output, browser);
-  const scene = barrageScenario({chapterId: 'H15', stepIndex: 3, art: browser.window.__PREDATOR_ART_API__});
+  const bundledFilm = browser.window.__PREDATOR_FILM_COMPLETION_API__;
+  assert.equal(typeof bundledFilm?.advanceVultureFlight, 'function');
+  assert.equal(typeof bundledFilm.completeFilmArtPlan, 'function');
+  const scene = barrageScenario({chapterId: 'H15', stepIndex: 3, art: browser.window.__PREDATOR_ART_API__, film: bundledFilm});
   scene.S.lane = 2; scene.tick(.01);
   assert.equal(scene.S.lane, 0, 'No private helper needs to leak into the browser API.');
 });

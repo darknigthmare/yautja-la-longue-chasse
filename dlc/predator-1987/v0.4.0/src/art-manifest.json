@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "predator-1987-film-art-20261206",
-  "version": "0.4.0-candidate.8",
+  "version": "0.4.0-candidate.9",
   "scope": "Reference-guided stills and explicitly measured articulated sheets integrated into the existing dual campaign",
   "fidelityGoal": "Reference-guided film identity; no automatic 1:1 approval",
   "assets": [
@@ -649,6 +649,90 @@
       ]
     },
     {
+      "id": "briefing-bottles",
+      "label": "Bouteille brune et verre du briefing",
+      "path": "assets/briefing-bottles.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1373,
+      "height": 1146,
+      "bounds": {
+        "x": 433,
+        "y": 69,
+        "width": 476,
+        "height": 995
+      },
+      "sha256": "2fd9f354806360fd433707caed7ea1ccdf18e6ab0c3a08c331fe7ffb30a18803",
+      "bytes": 588802,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/briefing-bottles.json",
+      "fidelityNotes": [
+        "Un groupe bouteille brune/verre inspiré de025, pas une collection de bouteilles arbitraire. Marques non lisibles au film. Petites surfaces masquées reconstruites."
+      ]
+    },
+    {
+      "id": "briefing-ceiling-fan",
+      "label": "Ventilateur du briefing",
+      "path": "assets/briefing-ceiling-fan.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 40,
+        "y": 57,
+        "width": 2093,
+        "height": 587
+      },
+      "sha256": "cab5346882a7f92e4b6fdaf4c9c062a3d32748241391ac35b595daf52532df79",
+      "bytes": 506887,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/briefing-ceiling-fan.json",
+      "fidelityNotes": [
+        "Vue fixe reconstruite depuis le ventilateur en mouvement du photogramme025. Nombre total et géométrie des pales partiellement masqués par le flou. Aucune animation de rotation dessinée."
+      ]
+    },
+    {
+      "id": "briefing-green-lamp",
+      "label": "Lanterne à pression du briefing",
+      "path": "assets/briefing-green-lamp.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 157,
+        "y": 104,
+        "width": 714,
+        "height": 1332
+      },
+      "sha256": "5584e7d4b9a869a3fd98ba7fd1f2c9ffda7a5b71790120a60f8ca8cf0e4327fc",
+      "bytes": 1855423,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/briefing-green-lamp.json",
+      "fidelityNotes": [
+        "Silhouette globale du photogramme025 reprise. Détails de quincaillerie et surfaces fines reconstruits depuis un petit objet filmé. Éclairage et glow prépeints."
+      ]
+    },
+    {
       "id": "briefing-hanging-cable",
       "label": "Câble suspendu — poste de Phillips",
       "path": "assets/briefing-hanging-cable.png",
@@ -711,6 +795,35 @@
       "provenance": "art-source/briefing-interior-background.json",
       "fidelityNotes": [
         "Disposition latérale reconstruite depuis deux angles partiels; la métrique intérieure ne peut pas être certifiée."
+      ]
+    },
+    {
+      "id": "camp-earth-ground",
+      "label": "Sol de terre sèche du camp",
+      "path": "assets/camp-earth-ground.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 3,
+        "y": 475,
+        "width": 2164,
+        "height": 116
+      },
+      "sha256": "17f43211027ba9dba37368675447bc7116cc4ab23c21fab677bb296e31c61c0a",
+      "bytes": 774631,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-earth-ground.json",
+      "fidelityNotes": [
+        "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+        "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
       ]
     },
     {
@@ -819,6 +932,66 @@
       ]
     },
     {
+      "id": "camp-fuel-jerrycan-red",
+      "label": "Étude rouge — objet non identifié",
+      "path": "assets/camp-fuel-jerrycan-red.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "gallery-only",
+      "enabled": false,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 211,
+        "y": 132,
+        "width": 1746,
+        "height": 462
+      },
+      "sha256": "0491138ab6ac07d81f2247359d68dc7df82ce4468476d03029148861b4cc662e",
+      "bytes": 1231720,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-fuel-jerrycan-red.json",
+      "fidelityNotes": [
+        "Révision après seconde inspection croisée du photogramme137 : la pièce rouge supérieure gauche peut être le panneau intérieur de cabine/porte derrière l’ouvrant turquoise. Aucune preuve suffisante ne confirme son identité comme bidon.",
+        "La poignée, le bouchon et la partie inférieure de l’étude générée sont des reconstructions non attestées. Ne pas utiliser comme référence film exacte ni comme fermeture du manque fuel_can.",
+        "PNG natif conservé sans modification en étude, disabled / gallery-only.",
+        "Le rouge du photogramme137 pourrait appartenir au panneau de cabine ; le statut de bidon est non attesté. Étude écartée des scènes et du compte des manques résolus."
+      ]
+    },
+    {
+      "id": "camp-helicopter-burned",
+      "label": "Hélicoptère incendié du camp",
+      "path": "assets/camp-helicopter-burned.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1983,
+      "height": 793,
+      "bounds": {
+        "x": 26,
+        "y": 9,
+        "width": 1932,
+        "height": 765
+      },
+      "sha256": "b976ace93fbbc5e024ff64c8b7d2f0739246ffb3eaff6661b086f25b1f9de4d3",
+      "bytes": 1446350,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-helicopter-burned.json",
+      "fidelityNotes": [
+        "Hélicoptère du camp visible en207, camouflage et état incendié observés. Queue, rotor et parties masquées par les acteurs reconstruits.",
+        "Modèle exact non établi par cette seule vue ; pose fixe, flammes peintes, pas de cycle animé."
+      ]
+    },
+    {
       "id": "camp-metal-drum",
       "label": "Camp metal drum",
       "path": "assets/camp-metal-drum.png",
@@ -905,6 +1078,34 @@
         "The screen is partly obscured by actors and hut framing in the source; unobstructed leaf overlap, complete panel dimensions and supports are reconstructed.",
         "Single static environment prop, not an animated or destructible state.",
         "The screen is a palm-leaf panel; it must not be presented as a verified standalone fence measured 1:1."
+      ]
+    },
+    {
+      "id": "camp-pump-outflow",
+      "label": "Eau à la sortie de la pompe",
+      "path": "assets/camp-pump-outflow.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 245,
+        "y": 196,
+        "width": 515,
+        "height": 1235
+      },
+      "sha256": "9ef95d9122042c0be08eec6d4ce401b03d0f14b8f41a135a71829292c4266594",
+      "bytes": 1294953,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-pump-outflow.json",
+      "fidelityNotes": [
+        "Une phase d'eau fixe guidée par133, sans cycle de débit dessiné. À ancrer sur l'ouverture avant de camp-water-pump. Courbure et opacité reconstruites pour le format sprite."
       ]
     },
     {
@@ -2683,6 +2884,68 @@
       ]
     },
     {
+      "id": "guerrilla-airborne",
+      "label": "guerrilla airborne",
+      "path": "assets/guerrilla-airborne.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 150,
+        "y": 38,
+        "width": 1293,
+        "height": 952
+      },
+      "sha256": "04062cf3b839195b7417425237b4c5f26206909fcb07f1d5f8471f7c9455032e",
+      "bytes": 2014453,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/guerrilla-airborne.json",
+      "fidelityNotes": [
+        "Une pose de cascadeur projeté attestée par153 et170 ; ce n'est pas un cycle d'animation.",
+        "Caméra/face cachée et parties masquées par fumée reconstruits.",
+        "Corps intégralement habillé et intact ; aucun détail graphique généré.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ]
+    },
+    {
+      "id": "guerrilla-camp-camo",
+      "label": "guerrilla camp camo",
+      "path": "assets/guerrilla-camp-camo.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 57,
+        "y": 43,
+        "width": 901,
+        "height": 1475
+      },
+      "sha256": "7bacc5da9deba4736d3acaa51f3cb2c5c6e4bd3d845d0e3e971693ee5b0baff1",
+      "bytes": 1939315,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/guerrilla-camp-camo.json",
+      "fidelityNotes": [
+        "Figure basée exclusivement sur le guérillero à gauche de150, pas le tireur aux cheveux longs déjà disponible.",
+        "Moitié inférieure largement hors cadre dans la source : pantalon/bottes sobres reconstruits.",
+        "Motif de camouflage et détails du fusil simplifiés à la résolution de jeu.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ]
+    },
+    {
       "id": "guerrilla-hut-burned",
       "label": "Guerrilla hut burned",
       "path": "assets/guerrilla-hut-burned.png",
@@ -2745,6 +3008,93 @@
       ]
     },
     {
+      "id": "guerrilla-machine-gunner",
+      "label": "Garde à casquette du camp",
+      "path": "assets/guerrilla-machine-gunner.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1145,
+      "height": 1374,
+      "bounds": {
+        "x": 15,
+        "y": 58,
+        "width": 1100,
+        "height": 1285
+      },
+      "sha256": "be0624f7980e7e8e6c5fea599bdda02854b91f329ae97f406c49ce9d66cf61db",
+      "bytes": 1138807,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/guerrilla-machine-gunner.json",
+      "fidelityNotes": [
+        "Figure basée sur le servant au premier plan droit de151.",
+        "Bas des jambes occulté par emplacement : reconstruction sobre.",
+        "Arme et pose de service reconstruites depuis une seule vue latérale sombre ; modèle exact non revendiqué.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ]
+    },
+    {
+      "id": "guerrilla-olive-beret",
+      "label": "guerrilla olive beret",
+      "path": "assets/guerrilla-olive-beret.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1385,
+      "height": 1136,
+      "bounds": {
+        "x": 288,
+        "y": 4,
+        "width": 838,
+        "height": 1128
+      },
+      "sha256": "74f423130cae9eeb87d69ee42b55cc6af6a7e8a8836484f7adb175db40bad1ed",
+      "bytes": 1326417,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/guerrilla-olive-beret.json",
+      "fidelityNotes": [
+        "Vêtement et pose assise basés sur le garde au premier plan de139 ; face cachée du fusil et chaussures peu visibles reconstruites sobrement.",
+        "Pas d'identification comme chef revendiquée.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ]
+    },
+    {
+      "id": "guerrilla-pickup-on-blocks",
+      "label": "Pick-up sur cales entraînant la pompe",
+      "path": "assets/guerrilla-pickup-on-blocks.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 29,
+        "y": 22,
+        "width": 1708,
+        "height": 852
+      },
+      "sha256": "3b49902d2a145165a781d5f4b89fe2f3315e98cb34336132b948638f49b1aaf3",
+      "bytes": 1833389,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/guerrilla-pickup-on-blocks.json",
+      "fidelityNotes": []
+    },
+    {
       "id": "guerrilla-pickup",
       "label": "Pick-up du camp guérillero",
       "path": "assets/guerrilla-pickup.png",
@@ -2797,6 +3147,36 @@
       "canonical1to1Validated": false,
       "provenance": "art-source/guerrilla-rifle.json",
       "fidelityNotes": []
+    },
+    {
+      "id": "guerrilla-straw-hat",
+      "label": "guerrilla straw hat",
+      "path": "assets/guerrilla-straw-hat.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 41,
+        "y": 106,
+        "width": 968,
+        "height": 1354
+      },
+      "sha256": "6d56d691386f88612793a9cf657467011ebf4e0e347a26a70a339102ade3a1fa",
+      "bytes": 1736580,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/guerrilla-straw-hat.json",
+      "fidelityNotes": [
+        "Pose complète et bas des jambes reconstruits conservativement à partir des vues partiellement occultées.",
+        "Le modèle exact de l'arme n'est pas revendiqué ; silhouette longue noire observée dans la référence130.",
+        "Candidat guidé par références, sans validation humaine1:1."
+      ]
     },
     {
       "id": "hanging-vines",
@@ -3478,6 +3858,153 @@
       ]
     },
     {
+      "id": "jungle-canopy",
+      "label": "Frange végétale de la canopée",
+      "path": "assets/jungle-canopy.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 9,
+        "y": 0,
+        "width": 2160,
+        "height": 692
+      },
+      "sha256": "20c631fdd7c146586440c442a549395a5730105f9315ad5908f45561a853fbcb",
+      "bytes": 2074345,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/jungle-canopy.json",
+      "fidelityNotes": [
+        "Couche de frange végétale dérivée des feuilles/lianes visibles225 et des palmes111. Nom canopy fonctionnel pour placement en haut de la scène.",
+        "111 regarde le sol entre des palmes ; aucun relevé d’une cime complète n’est revendiqué. Arrangement horizontal, raccords et chevauchements hors champ reconstruits.",
+        "Le haut de certaines feuilles/branches touche le bord natif ; couche destinée au haut du cadre, ce raccord doit rester masqué en composition."
+      ]
+    },
+    {
+      "id": "jungle-fallen-branches",
+      "label": "Branches mortes de la jungle",
+      "path": "assets/jungle-fallen-branches.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 35,
+        "y": 23,
+        "width": 2102,
+        "height": 677
+      },
+      "sha256": "17a4f269ac1b72fd75b278da601c9f218a276b5148b50869d6e817a55a65171f",
+      "bytes": 867820,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/jungle-fallen-branches.json",
+      "fidelityNotes": [
+        "Branches mortes couchées et rameaux nus attestés au premier plan du photogramme548. Groupe décor autonome, pas animation de chute.",
+        "Bas de certaines branches coupé et matière sombre en source : prolongements et détail d’écorce conservateurs reconstruits. Ne ferme pas à lui seul falling_branches comme événement."
+      ]
+    },
+    {
+      "id": "jungle-ground-leaflitter",
+      "label": "Sol de jungle — litière de feuilles",
+      "path": "assets/jungle-ground-leaflitter.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 0,
+        "y": 246,
+        "width": 2172,
+        "height": 329
+      },
+      "sha256": "296991218f6b684e97b19fc40b499e8db13a9f25a3e3ab531d07e1ef81c13025",
+      "bytes": 1650509,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/jungle-ground-leaflitter.json",
+      "fidelityNotes": [
+        "Bande de matière reconstruite à partir du sol observé ; répartition des feuilles et continuité hors champ adaptées au jeu.",
+        "Pose fixe ; raccord de répétition et échelle à contrôler dans le moteur."
+      ]
+    },
+    {
+      "id": "jungle-hanging-moss-curtain",
+      "label": "Rideau de mousse et de lianes",
+      "path": "assets/jungle-hanging-moss-curtain.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 46,
+        "y": 29,
+        "width": 1154,
+        "height": 1206
+      },
+      "sha256": "69314b4da3ff5ae5d0e330ccb753d9887d59c1ec5a1180f40b526339134a870e",
+      "bytes": 1992662,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/jungle-hanging-moss-curtain.json",
+      "fidelityNotes": [
+        "Mousse grise filamenteuse et lianes pendantes attestées aux photogrammes093/095. Objet généré strictement végétal, sans aucun corps.",
+        "Arrangement en rideau et branche de suspension reconstruits à partir des fragments visibles ; aucun nœud ou cordage de corps identifié."
+      ]
+    },
+    {
+      "id": "jungle-heart-leaf",
+      "label": "Grande feuille en cœur de la jungle",
+      "path": "assets/jungle-heart-leaf.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 44,
+        "y": 35,
+        "width": 932,
+        "height": 1465
+      },
+      "sha256": "e29efcc80049e36bcbb46d313da8eeca4d5092615a155eb7a91990083da5dff2",
+      "bytes": 1958518,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/jungle-heart-leaf.json",
+      "fidelityNotes": [
+        "Grande feuille verte large et nervurée attestée derrière Dillon au photogramme430. Une seule feuille autonome, pas de plante complète inventée.",
+        "Contour complet, pointe et portion de pétiole reconstruits car le film coupe et masque une partie de la feuille. Espèce botanique non certifiée.",
+        "Le PNG natif comporte une frange diffuse verte autour du bord de la feuille ; vérifier en composition. Aucune retouche effectuée."
+      ]
+    },
+    {
       "id": "jungle-hunter-duel-strike-sheet",
       "label": "Jungle Hunter — quatre poses du duel sans armes",
       "path": "assets/jungle-hunter-duel-strike-sheet.png",
@@ -3595,6 +4122,64 @@
         "Réemploi intégral de l’image du dépôt ; seule la première pose est sélectionnée par le rectangle Canvas.",
         "Les six poses dessinées ne sont pas déclarées comme un cycle d’animation validé.",
         "Le style et les détails de cette ressource existante ne sont pas certifiés 1:1 au film."
+      ]
+    },
+    {
+      "id": "jungle-moss-trunk",
+      "label": "Tronc moussu de la jungle",
+      "path": "assets/jungle-moss-trunk.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1312,
+      "height": 1199,
+      "bounds": {
+        "x": 9,
+        "y": 9,
+        "width": 1296,
+        "height": 1174
+      },
+      "sha256": "330a80bbbecfba54efb6f1de89463f28c6f44cfd035e229bc12f5c9da5715573",
+      "bytes": 1261366,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/jungle-moss-trunk.json",
+      "fidelityNotes": [
+        "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+        "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
+      ]
+    },
+    {
+      "id": "jungle-orb-web",
+      "label": "Toile d’araignée de la chasse nocturne",
+      "path": "assets/jungle-orb-web.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1312,
+      "height": 1199,
+      "bounds": {
+        "x": 32,
+        "y": 11,
+        "width": 1269,
+        "height": 1178
+      },
+      "sha256": "aee693fd26dd7a6932287a86df3f67a49c8fd8f431cd526a8a2231116ace4947",
+      "bytes": 1637767,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/jungle-orb-web.json",
+      "fidelityNotes": [
+        "Toile orbiculaire humide attestée au photogramme550. Prop indépendant ; aucun animal ajouté.",
+        "Le pourtour masqué/coupé et certaines liaisons fines sont reconstruits. Densité et arrangement des fils ne sont pas une copie pixel à pixel."
       ]
     },
     {
@@ -3829,6 +4414,146 @@
       "fidelityNotes": [
         "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
         "Pose fixe; aucun mouvement dessiné image par image."
+      ]
+    },
+    {
+      "id": "medical-oval-instrument-large",
+      "label": "Grand instrument ovale du médicomp",
+      "path": "assets/medical-oval-instrument-large.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 144,
+        "y": 53,
+        "width": 450,
+        "height": 1856
+      },
+      "sha256": "f2c9e8d79cece736642bd0181c0daffb81194eaa8461399f48dcd6c2bb355d94",
+      "bytes": 853504,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/medical-oval-instrument-large.json",
+      "fidelityNotes": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+      ]
+    },
+    {
+      "id": "medical-oval-instrument-small",
+      "label": "Petit instrument ovale du médicomp",
+      "path": "assets/medical-oval-instrument-small.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 353,
+        "y": 152,
+        "width": 315,
+        "height": 1234
+      },
+      "sha256": "2d9b23e6b9984c0dde870becdf3a5a076087d63d7f17f78db6dda56e1f32ba8f",
+      "bytes": 1037647,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/medical-oval-instrument-small.json",
+      "fidelityNotes": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+      ]
+    },
+    {
+      "id": "medical-surgical-clamp",
+      "label": "Pince articulée du médicomp",
+      "path": "assets/medical-surgical-clamp.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 95,
+        "y": 249,
+        "width": 834,
+        "height": 1033
+      },
+      "sha256": "d4a6bf6ae929a9059a33a8158e405fc342e20fa634cfe7e9625c57ff5d13b897",
+      "bytes": 1643298,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/medical-surgical-clamp.json",
+      "fidelityNotes": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+      ]
+    },
+    {
+      "id": "medical-tree-perch",
+      "label": "Fourche d’arbre de la séquence de soins",
+      "path": "assets/medical-tree-perch.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 20,
+        "y": 4,
+        "width": 1488,
+        "height": 1008
+      },
+      "sha256": "a299ab7c51e057b7bbf1f28cbedab9d19b2430fea15b0b5a44437019ddf7eefc",
+      "bytes": 2087436,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/medical-tree-perch.json",
+      "fidelityNotes": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
+      ]
+    },
+    {
+      "id": "medical-veterinary-injector",
+      "label": "Injecteur métallique du médicomp",
+      "path": "assets/medical-veterinary-injector.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 17,
+        "y": 32,
+        "width": 1415,
+        "height": 966
+      },
+      "sha256": "8ace85adf1ea9fc6167e97523dc8324dd34c8c17f374ea3f324e39b64d2e8858",
+      "bytes": 1522119,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/medical-veterinary-injector.json",
+      "fidelityNotes": [
+        "Forme guidée par les instruments visibles en345/348 et la fourche visible en350 ; petites surfaces et parties masquées reconstruites."
       ]
     },
     {
@@ -4298,6 +5023,64 @@
       ]
     },
     {
+      "id": "previous-team-hanging-shadow",
+      "label": "Équipe précédente — silhouettes suspendues",
+      "path": "assets/previous-team-hanging-shadow.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 116,
+        "y": 0,
+        "width": 817,
+        "height": 1380
+      },
+      "sha256": "5bb64af222d76330ac0809a115027f77e7a6aecdeab0f361a95bbd2534cb91bc",
+      "bytes": 1120048,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/previous-team-hanging-shadow.json",
+      "fidelityNotes": [
+        "Adaptation volontaire en silhouettes ombrées des trois dépouilles suspendues de093. La composition et les directions des bras sont guidées par le plan ; les détails anatomiques du film ne sont pas reproduits.",
+        "Les figures sont traitées comme accessoire narratif distant, avec cordages et surfaces reconstruits. Relation partielle ; aucune fidélité visuelle 1:1 déclarée."
+      ]
+    },
+    {
+      "id": "previous-team-support-branch",
+      "label": "Fourche support de la découverte de Hopper",
+      "path": "assets/previous-team-support-branch.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 322,
+        "y": 14,
+        "width": 1139,
+        "height": 860
+      },
+      "sha256": "d1d7810c27b5be0c39c5c6d88203a7f6cac148e491eb02e366587cb1fe830ae1",
+      "bytes": 444699,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/previous-team-support-branch.json",
+      "fidelityNotes": [
+        "Fourche végétale pâle visible à gauche093, orientée obliquement vers le haut et la droite. Support nu seulement, sans cordage ni corps.",
+        "Parties masquées par végétation/personnages et extrémités coupées reconstruites ; il ne s’agit pas d’un relevé exact de toute la branche support du film. Aucun nœud ou point de suspension particulier affirmé."
+      ]
+    },
+    {
       "id": "recon-photographs",
       "label": "Photographies de reconnaissance — briefing",
       "path": "assets/recon-photographs.png",
@@ -4424,6 +5207,36 @@
       ]
     },
     {
+      "id": "scorpion-yellow",
+      "label": "scorpion yellow",
+      "path": "assets/scorpion-yellow.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 178,
+        "y": 71,
+        "width": 1171,
+        "height": 803
+      },
+      "sha256": "6066157a66e706f5caf0049f4e8f3a688a53732b7e619aef336499663a6d4c38",
+      "bytes": 1508132,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/scorpion-yellow.json",
+      "fidelityNotes": [
+        "Pose vivante, face supérieure et membres partiellement occultés reconstruits à partir du scorpion de la capture211.",
+        "Espèce zoologique non attribuée.",
+        "Candidat guidé par référence ; fidélité1:1 non validée humainement."
+      ]
+    },
+    {
       "id": "spike-trap",
       "label": "Piège final — pieux sur branches",
       "path": "assets/spike-trap.png",
@@ -4450,6 +5263,34 @@
       "fidelityNotes": [
         "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
         "Pose fixe; aucun mouvement dessiné image par image."
+      ]
+    },
+    {
+      "id": "trap-leaf-cover",
+      "label": "Couverture de feuilles du piège",
+      "path": "assets/trap-leaf-cover.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 17,
+        "y": 195,
+        "width": 2140,
+        "height": 468
+      },
+      "sha256": "9d393b5a7774fe1ffd018c1e10d997f69df6fc25c356fb41ff6607d37fbd4dd3",
+      "bytes": 1830709,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/trap-leaf-cover.json",
+      "fidelityNotes": [
+        "Matière de couverture végétale du photogramme405, autonome du fond. Aucune mécanique de piège dessinée. Arrangement exact des feuilles reconstruit, pas copie pixel à pixel."
       ]
     },
     {
@@ -4541,6 +5382,69 @@
       ]
     },
     {
+      "id": "vulture-flight",
+      "label": "vulture flight",
+      "path": "assets/vulture-flight.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 94,
+        "y": 9,
+        "width": 1337,
+        "height": 978
+      },
+      "sha256": "7b56bc64e697f81845ea5a163ce034c632e109741136f706348a4b87f9e82871",
+      "bytes": 2026318,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/vulture-flight.json",
+      "fidelityNotes": [
+        "Vol attesté par les oiseaux de92, silhouette alaire floue dans le mouvement film.",
+        "Pose unique ailes déployées, pas un cycle d'animation.",
+        "Espèce zoologique non attribuée.",
+        "Seul l'oiseau est représenté, aucun corps ni détail graphique.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ]
+    },
+    {
+      "id": "vulture-perched",
+      "label": "vulture perched",
+      "path": "assets/vulture-perched.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 257,
+        "y": 44,
+        "width": 985,
+        "height": 960
+      },
+      "sha256": "923250dac0983cf998742d47e8419e29b0380e06bfcfb37a48239413e60c0703",
+      "bytes": 1599052,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/vulture-perched.json",
+      "fidelityNotes": [
+        "Vautour attesté dans la découverte de Hopper, captures92/93 ; espèce zoologique non attribuée.",
+        "Pose isolée et détails masqués par végétation reconstruits ; référence93 le montre au coin inférieur droit.",
+        "Seul l'oiseau est représenté, aucun corps ni détail graphique.",
+        "Candidat guidé par référence ; fidélité1:1 à valider."
+      ]
+    },
+    {
       "id": "waterfall-background",
       "label": "Cascade et bassin",
       "path": "assets/waterfall-background.png",
@@ -4598,6 +5502,35 @@
         "La capture489 atteste l’écume et les embruns au pied de la cascade ; elle ne permet pas d’isoler exactement la couronne produite par la chute de Dutch.",
         "Forme isolée reconstruite pour masquer le raccord de la silhouette avec la surface. Le plan du film n’est pas reproduit au pixel près.",
         "Un seul dessin fixe ; apparition, fondu et déplacement éventuels calculés par le moteur."
+      ]
+    },
+    {
+      "id": "wet-jungle-ground",
+      "label": "Sol humide de la chasse finale",
+      "path": "assets/wet-jungle-ground.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 0,
+        "y": 370,
+        "width": 2172,
+        "height": 176
+      },
+      "sha256": "e6fa68e87d74f1a26d6570bc4a1d4be83d7c3d51a8d4130219a90f4c63665255",
+      "bytes": 842400,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/wet-jungle-ground.json",
+      "fidelityNotes": [
+        "Projection latérale et continuité hors champ reconstruites pour le jeu depuis le matériau visible dans le film.",
+        "Pose fixe ; aucune validation artistique humaine ni métrique 1:1."
       ]
     }
   ],

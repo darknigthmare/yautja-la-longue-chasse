@@ -1,13 +1,13 @@
 (()=>{
 'use strict';
 const D=window.__GAME_DATA__;
-const Art=window.__PREDATOR_ART_API__, Progress=window.__PREDATOR_PROGRESS_API__;
+const Art=window.__PREDATOR_ART_API__, Progress=window.__PREDATOR_PROGRESS_API__, Film=window.__PREDATOR_FILM_COMPLETION_API__;
 const artManifest=window.__PREDATOR_ART_MANIFEST__||{assets:[]};
 const SPRITES=Art.createSpriteBank(artManifest,window.__PREDATOR_ART_SOURCES__||{});
 SPRITES.ready.then(()=>{window.__PREDATOR_ART_STATUS__=SPRITES.summary();document.body.dataset.artReady='true';});
 const drawnAssets=new Set(),drawnSprites=[],drawnLinks=[];
 let canopyBarkPattern=null;
-function currentArtPlan(){return Art.sceneArtPlan(loc()||{},chapter()||{},{stepIndex:S.stepIndex,stepElapsed:S.stepElapsed,playerX:S.x,cinematic:S.cinematic?.id,cinematicElapsed:S.cinematic?.elapsed||0,netCaptured:S.netCaptured,hasAsset:id=>!!SPRITES.get(id)});}
+function currentArtPlan(){const location=loc()||{},ch=chapter()||{},state={stepIndex:S.stepIndex,stepElapsed:S.stepElapsed,playerX:S.x,cinematic:S.cinematic?.id,cinematicElapsed:S.cinematic?.elapsed||0,netCaptured:S.netCaptured,vultureFlightElapsed:S.vultureFlightElapsed,hasAsset:id=>!!SPRITES.get(id),assetBounds:id=>{const entry=SPRITES.get(id);return entry?Art.spriteRect(entry):null}};return Film.completeFilmArtPlan(Art.sceneArtPlan(location,ch,state),location,ch,state);}
 function sprite(id,x,y,height,options={}){
  const entry=SPRITES.get(id);if(!entry)return false;
  const rect=options.sourceRect||Art.spriteRect(entry),pixelScale=options.referenceHeight?height/options.referenceHeight:null;
@@ -153,7 +153,20 @@ function drawSceneDetails(){
  for(const placement of plan.props){
   if(placement.depth!=='detail'||(placement.proximity&&Math.abs(S.x-placement.x)>placement.proximity))continue;
   const entry=SPRITES.get(placement.asset);if(!Art.mayRenderSceneProp(entry?.asset,placement))continue;
-  const x=canvas.width-154,top=96;
+  if(placement.detailGroup){
+   const group=plan.props.filter(p=>p.depth==='detail'&&p.detailGroup===placement.detailGroup&&(!p.proximity||Math.abs(S.x-p.x)<=p.proximity)&&Art.mayRenderSceneProp(SPRITES.get(p.asset)?.asset,p)).slice(0,4);
+   const left=canvas.width-388,top=90,width=366,height=344;
+   ctx.save();ctx.fillStyle='rgba(3,10,7,.90)';ctx.fillRect(left,top,width,height);ctx.strokeStyle='#56634f';ctx.lineWidth=1;ctx.strokeRect(left,top,width,height);
+   ctx.fillStyle='#ced6c2';ctx.textAlign='center';ctx.font='12px sans-serif';ctx.fillText(placement.groupTitle||'',left+width/2,top+24);ctx.restore();
+   group.forEach((item,index)=>{
+    const itemEntry=SPRITES.get(item.asset),rect=Art.spriteRect(itemEntry),cx=left+width*(index%2===0?.25:.75),bottom=top+154+Math.floor(index/2)*158;
+    const imageWidth=Math.min(148,108*rect.width/rect.height);
+    sprite(item.asset,cx,bottom,0,{width:imageWidth,layer:'detail'});
+    ctx.save();ctx.fillStyle='#c1cdbd';ctx.font='10px sans-serif';ctx.textAlign='center';ctx.fillText(item.label||'',cx,bottom+17,170);ctx.restore();
+   });
+   break;
+  }
+  const x=canvas.width-154,top=chapter()?.id==='H03'?366:96;
   ctx.save();ctx.fillStyle='rgba(3,10,7,.86)';ctx.fillRect(x-126,top,252,236);ctx.strokeStyle='#56634f';ctx.lineWidth=1;ctx.strokeRect(x-126,top,252,236);
   ctx.fillStyle='#ced6c2';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText(placement.label||'',x,top+23);ctx.restore();
   const rect=Art.spriteRect(entry),width=Math.min(placement.width||210,210,174*rect.width/rect.height);
@@ -251,8 +264,8 @@ function startCampaign(id,idx=0){S.review=false;S.prologue=false;S.campaignId=id
 function startArrival(idx=0,withPrologue=true){S.review=false;S.prologue=true;S.campaignId='human';S.chapterIndex=idx;els.menu.classList.add('hidden');els.chapter.classList.add('hidden');loadChapter();if(idx===0&&withPrologue)beginCinematicFor('arrival-start');}
 // Keep the historical reserve for chapter mastery; attack availability and the
 // ammunition display independently hide it in the disarmed final chapters.
-function loadChapter(){clearCinematic();S.netCaptured=false;S.playerAction=null;const c=campaign(),ch=c.chapters[S.chapterIndex];S.chapter=ch;S.location=locationById(ch.location);S.mode='play';S.demo=false;keys.clear();S.x=150;S.facing=1;S.lane=0;S.hp=100;S.energy=100;S.ammo=S.campaignId==='human'&&!ch.peaceful?30:0;S.stepIndex=0;S.kills=0;S.bossHits=0;S.targetsHit=[];S.cloak=false;S.thermal=false;S.chapterDone=false;S.camera=0;S.bullets=[];S.effects=[];S.intelTaken=progress.intel.includes(ch.location);S.hpLost=0;S.startAmmo=S.ammo;S.huntPressure=0;S.medicalTreated=false;S.trapParts=0;S.trophiesThisRun=[];S.duelPhase=0;S.moving=false;S.motionDistance=0;resetStepFlags();spawnActors();updateHud();showToast(ch.canonBeat);}
-function spawnActors(){S.enemies=[];S.targets=[];const ch=chapter(),L=loc();if(ch.enemies){for(let i=0;i<ch.enemies;i++)S.enemies.push({id:'g'+i,kind:'guerrilla',x:620+i*((L.width-820)/ch.enemies),lane:i%4===0?1:0,hp:2,alive:true,cool:Math.random()*2});}
+function loadChapter(){clearCinematic();S.netCaptured=false;S.playerAction=null;S.vultureFlightElapsed=null;const c=campaign(),ch=c.chapters[S.chapterIndex];S.chapter=ch;S.location=locationById(ch.location);S.mode='play';S.demo=false;keys.clear();S.x=150;S.facing=1;S.lane=0;S.hp=100;S.energy=100;S.ammo=S.campaignId==='human'&&!ch.peaceful?30:0;S.stepIndex=0;S.kills=0;S.bossHits=0;S.targetsHit=[];S.cloak=false;S.thermal=false;S.chapterDone=false;S.camera=0;S.bullets=[];S.effects=[];S.intelTaken=progress.intel.includes(ch.location);S.hpLost=0;S.startAmmo=S.ammo;S.huntPressure=0;S.medicalTreated=false;S.trapParts=0;S.trophiesThisRun=[];S.duelPhase=0;S.moving=false;S.motionDistance=0;resetStepFlags();spawnActors();updateHud();showToast(ch.canonBeat);}
+function spawnActors(){S.enemies=[];S.targets=[];const ch=chapter(),L=loc();if(ch.enemies){for(let i=0;i<ch.enemies;i++)S.enemies.push({id:'g'+i,kind:'guerrilla',artId:Art.guerrillaArtId(i),x:620+i*((L.width-820)/ch.enemies),lane:i%4===0?1:0,hp:2,alive:true,cool:Math.random()*2});}
   for(const [i,id] of (ch.targets||[]).entries())S.targets.push({id,kind:id,x:900+i*520,lane:id==='mac'?1:0,hp:1,alive:true});
   if(ch.boss)S.targets.push({id:ch.boss,kind:ch.boss,x:1900,lane:1,hp:8,alive:true,boss:true});
   if(S.campaignId==='predator'&&ch.id==='P12'&&!S.targets.some(t=>t.id==='dutch'))S.targets.push({id:'dutch',kind:'dutch',x:1950,lane:0,hp:99,alive:true,boss:true});
@@ -413,7 +426,28 @@ function primaryAttack(){
 }
 function secondaryAttack(){if(S.playerAction)return;if(S.campaignId==='human'&&['H13','H14','H15','H16'].includes(chapter()?.id)){showToast('Dutch ne dispose plus de grenades dans cette séquence.');return;}if(S.campaignId==='predator'&&chapter()?.id==='P12'&&S.stepIndex>=3){showToast('Le plasmacaster a été retiré pour le duel.');return}if(chapter()?.peaceful){showToast('Le détachement rejoint son briefing.');return}if(S.campaignId==='human'){if(S.ammo<3){showToast('Pas assez de munition secondaire');return}S.ammo-=3;faceTarget(nearestTarget(360));S.effects.push({x:S.x+120*S.facing,type:'blast',t:.45});for(const t of [...S.enemies].filter(a=>a.alive&&Math.abs(a.x-S.x)<360))damageActor(t,2,'grenade');}
  else{if(S.energy<18){showToast('Énergie insuffisante');return}S.energy-=18;const t=nearestTarget(900);faceTarget(t);S.effects.push({x:S.x+100*S.facing,type:'plasma',t:.35});if(t){const st=currentStep();if(st?.type==='plasmaTarget'&&st.target===t.id){if(st.nonLethal){t.wounded=true;S.effects.push({x:t.x,type:'plasmaHit',t:.4});showToast((charById(t.id)?.name||t.id)+' est blessé : le duel continue à courte portée.');}else damageActor(t,99,'plasma');if(!S.targetsHit.includes(t.id))S.targetsHit.push(t.id)}else if(t.id==='dutch'&&chapter().id==='P12'){S.targetsHit.push('dutch');showToast('Impact canonique : Dutch reste en vie pour le duel');}else showToast('Le code de la chasse bloque ce tir à ce stade');}}updateHud();advanceStep();}
-function damageActor(t,amount,kind){if(S.campaignId==='predator'&&chapter()?.id==='P12'&&t.id==='dutch'){t.hp=Math.max(1,t.hp);t.alive=true;if(kind==='plasma')S.effects.push({x:t.x,y:(t.lane===1?550:575)-75,type:'plasmaHit',t:.4});showToast('Dutch survit à cet échange; le duel continue.');return}t.hp-=amount;if(t.boss&&S.campaignId==='human'){S.bossHits++;t.hp=Math.max(t.hp,1);showToast('Le chasseur est touché, mais le duel continue');return}if(t.hp<=0){t.alive=false;if(t.kind==='guerrilla'){S.kills++;showToast(`Hostile neutralisé · ${S.kills}`)}else {showToast(`${charById(t.id)?.name||t.id} · résultat canonique verrouillé`);if(S.campaignId==='predator'&&TROPHY_TARGETS.has(t.id)&&!progress.trophies.includes(t.id)){progress.trophies.push(t.id);S.trophiesThisRun.push(t.id);saveProgress();showToast('Trophée de chasse enregistré · '+(charById(t.id)?.name||t.id));}}}S.effects.push({x:t.x,type:kind==='plasma'?'plasmaHit':'hit',t:.4});}
+function damageActor(t,amount,kind){
+ if(S.campaignId==='predator'&&chapter()?.id==='P12'&&t.id==='dutch'){t.hp=Math.max(1,t.hp);t.alive=true;if(kind==='plasma')S.effects.push({x:t.x,y:(t.lane===1?550:575)-75,type:'plasmaHit',t:.4});showToast('Dutch survit à cet échange; le duel continue.');return}
+ const wasAlive=t.alive===true;
+ t.hp-=amount;
+ if(t.boss&&S.campaignId==='human'){S.bossHits++;t.hp=Math.max(t.hp,1);showToast('Le chasseur est touché, mais le duel continue');return}
+ if(t.hp<=0){
+  t.alive=false;
+  if(t.kind==='guerrilla'){
+   S.kills++;showToast(`Hostile neutralisé · ${S.kills}`);
+   // A single intact stunt pose follows an actual grenade death in the camp.
+   // Its remaining lifetime is owned by update(), so pause freezes the flight.
+   if(wasAlive&&kind==='grenade'&&S.mode==='play'&&chapter()?.id==='H05'){
+    S.effects.push({x:t.x,y:t.lane===1?550:575,type:'guerrillaAirborne',t:1.1,duration:1.1,
+     facing:Math.sign(t.x-S.x)||S.facing||1,scale:t.lane===1?.86:1});
+   }
+  }else{
+   showToast(`${charById(t.id)?.name||t.id} · résultat canonique verrouillé`);
+   if(S.campaignId==='predator'&&TROPHY_TARGETS.has(t.id)&&!progress.trophies.includes(t.id)){progress.trophies.push(t.id);S.trophiesThisRun.push(t.id);saveProgress();showToast('Trophée de chasse enregistré · '+(charById(t.id)?.name||t.id));}
+  }
+ }
+ S.effects.push({x:t.x,type:kind==='plasma'?'plasmaHit':'hit',t:.4});
+}
 function update(dt){
  S.moving=false;
  if(updateCinematic(dt))return;
@@ -429,6 +463,7 @@ function update(dt){
  const ch=chapter(),L=loc();
  const restrained=S.campaignId==='predator'&&ch.id==='P12'&&S.stepIndex>=5;
  if(restrained){S.x=2230;S.lane=0;S.playerAction=null;S.cloak=false;S.thermal=false;}
+ S.vultureFlightElapsed=Film.advanceVultureFlight(S.vultureFlightElapsed,{chapterId:ch.id,playerX:S.x,dt});
  for(const e of S.effects)e.t-=dt;S.effects=S.effects.filter(e=>e.t>0);
  if(!S.demo){
   let dir=0;if(keys.has('KeyQ')||keys.has('ArrowLeft'))dir--;if(keys.has('KeyD')||keys.has('ArrowRight'))dir++;
@@ -471,6 +506,7 @@ function drawBackground(w,h){const t=S.location?.theme||'jungle',c=themeColors[t
 function drawCinematic(w,h){
  drawSceneProps();
  drawSceneProps(true);
+ drawSceneDetails();
  if(S.cinematic.id==='orbital-prologue'&&S.cinematic.elapsed>2.1){
   // The distant entry is a light trace only; no unseen capsule hull is supplied.
   const phase=Math.min(1,(S.cinematic.elapsed-2.1)/2.7),x=770-315*phase,y=455-260*phase;
@@ -536,8 +572,13 @@ function drawActors(){
  const controlledMotion={distance:S.motionDistance,moving:S.moving,motion:ch.id==='H13'&&S.stepIndex===0?'swim':'walk'};
  const playerMotion={...controlledMotion,action:S.playerAction||null};
  const add=(id,position,lane,scale,color,facing,cloak=false,motion=null)=>actors.push({id,...actorProjection(position,lane,scale),color,facing,cloak,motion});
- for(const observer of ch.observers||[]){if(carried?.active&&carried.participants.includes(observer.id))continue;const supportedPoncho=ch.id==='P09'&&observer.id==='dutch'?S.targets.find(t=>t.id==='poncho'&&t.alive):null;const groupPosition=carried?.positions[observer.id],position=groupPosition??(supportedPoncho?supportedPoncho.x+50*towardPlayer(supportedPoncho.x):observer.x);const facing=groupPosition!==undefined?carried.facing:supportedPoncho?towardPlayer(supportedPoncho.x):observer.facing||(observer.id==='guerrilla'?-1:S.campaignId==='human'?towardPlayer(observer.x):1);add(observer.id,position,observer.lane||0,.96,'#9a866a',facing);}
- for(const e of S.enemies)if(e.alive)add('rifle',e.x,e.lane,.78,'#82785f',towardPlayer(e.x));
+ const addGuerrilla=(artId,position,lane,scale,color,facing)=>{
+  const id=SPRITES.get(artId)?artId:'guerrilla-rifle';
+  // The seated guard has the same body scale; the capped guard's native pose faces left.
+  add(id,position,lane,scale*(id==='guerrilla-olive-beret'?.72:1),color,id==='guerrilla-machine-gunner'?-facing:facing);
+ };
+ for(const [index,observer] of (ch.observers||[]).entries()){if(carried?.active&&carried.participants.includes(observer.id))continue;const supportedPoncho=ch.id==='P09'&&observer.id==='dutch'?S.targets.find(t=>t.id==='poncho'&&t.alive):null;const groupPosition=carried?.positions[observer.id],position=groupPosition??(supportedPoncho?supportedPoncho.x+50*towardPlayer(supportedPoncho.x):observer.x);const facing=groupPosition!==undefined?carried.facing:supportedPoncho?towardPlayer(supportedPoncho.x):observer.facing||(observer.id==='guerrilla'?-1:S.campaignId==='human'?towardPlayer(observer.x):1);if(observer.id==='guerrilla'||observer.id==='rifle')addGuerrilla(Art.guerrillaArtId(index),position,observer.lane||0,.96,'#9a866a',facing);else add(observer.id,position,observer.lane||0,.96,'#9a866a',facing);}
+ for(const [index,e] of S.enemies.entries())if(e.alive)addGuerrilla(e.artId||Art.guerrillaArtId(index),e.x,e.lane,.78,'#82785f',towardPlayer(e.x));
  for(const t of S.targets)if(t.alive&&!(carried?.active&&t.id==='poncho')&&!(ch.id==='P10'&&t.id==='dutch'&&S.thermal))add(t.id,t.x,t.lane,targetActorScale(t),t.id==='dutch'?'#899a67':'#9a866a',towardPlayer(t.x));
  if(S.campaignId==='human'){
   const comps=(ch.companions||[]).filter(id=>!(ch.id==='H07'&&id==='hawkins'&&S.stepIndex>=2)&&!(ch.id==='H08'&&id==='blain'&&S.stepIndex>=1)&&!(ch.id==='H11'&&id==='billy'&&S.stepIndex>=1)&&!(ch.id==='H12'&&id==='poncho'&&S.stepIndex>=2));
@@ -567,7 +608,10 @@ function drawFinalArrow(action){
 }
 function drawEffects(){
  if(S.playerAction?.kind==='arrow')drawFinalArrow(S.playerAction);
- for(const e of S.effects){
+ // Keep the native airborne silhouette readable above the short impact flashes.
+ // Sort a copy: rendering must not reorder the simulation's effects.
+ const visibleEffects=[...S.effects].sort((a,b)=>Number(a.type==='guerrillaAirborne')-Number(b.type==='guerrillaAirborne'));
+ for(const e of visibleEffects){
   const x=worldX(e.x);ctx.save();ctx.globalAlpha=Math.min(1,e.t*3);
   if(e.type==='unarmedHit'){
    ctx.strokeStyle='#c2b69a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,e.y,7+(1-e.t/.3)*7,0,Math.PI*2);ctx.stroke();
@@ -576,6 +620,12 @@ function drawEffects(){
   if(e.type==='arrowHit'){
    sprite('night-impact-fire',x,e.y+45,90,{layer:'combat-effect'});
    sprite('impact-sparks',x,e.y+50,100,{layer:'combat-effect'});
+   ctx.restore();continue;
+  }
+  if(e.type==='guerrillaAirborne'){
+   const duration=e.duration||1.1,age=Math.max(0,Math.min(duration,duration-e.t)),phase=age/duration,facing=e.facing||1;
+   sprite('guerrilla-airborne',x+facing*age*150,(e.y??575)-320*age+280*age*age,90*(e.scale||1),
+    {rotation:facing*phase*.5,flip:facing>0,layer:'combat-effect'});
    ctx.restore();continue;
   }
   if(e.type==='barrageSmoke'){
@@ -634,7 +684,7 @@ function startSceneReview(locationId){
 window.addEventListener('blur',()=>keys.clear());
 for(const b of document.querySelectorAll('[data-campaign]'))b.onclick=()=>showChapterSelector(b.dataset.campaign);
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();if(!e.repeat)onAction(e.code);keys.add(e.code);if(e.code==='Escape'&&S.mode!=='menu')openMenu();});window.addEventListener('keyup',e=>keys.delete(e.code));
-Object.defineProperty(window,'Predator1987ReadOnly',{value:Object.freeze({snapshot(){return {mode:S.mode,prologue:S.prologue,campaignId:S.campaignId,chapterId:S.chapter?.id,locationId:S.location?.id,x:S.x,facing:S.facing,lane:S.lane,camera:S.camera,moving:S.moving,motionDistance:S.motionDistance,playerAction:S.playerAction?{...S.playerAction}:null,bossHits:S.bossHits,insertionShot:isInsertionFlight()?(currentArtPlan().insertionShot??null):null,insertionView:isInsertionFlight()?currentArtPlan().insertionView:null,stepIndex:S.stepIndex,cinematic:S.cinematic?{id:S.cinematic.id,elapsed:S.cinematic.elapsed,seconds:S.cinematic.seconds}:null,netCaptured:S.netCaptured,hp:S.hp,energy:S.energy,medicalTreated:S.medicalTreated,ammo:S.ammo,cloak:S.cloak,thermal:S.thermal,kills:S.kills,targets:S.targets.map(t=>({id:t.id,alive:t.alive,wounded:!!t.wounded})),trophies:[...progress.trophies],intel:[...progress.intel],completedArrival:[...progress.arrival.completed],drawnAssets:[...drawnAssets],drawnSprites:drawnSprites.map(sprite=>({...sprite})),drawnLinks:drawnLinks.map(link=>({...link,from:{...link.from},to:{...link.to}})),art:SPRITES.summary()};}})});
+Object.defineProperty(window,'Predator1987ReadOnly',{value:Object.freeze({snapshot(){return {mode:S.mode,prologue:S.prologue,campaignId:S.campaignId,chapterId:S.chapter?.id,locationId:S.location?.id,x:S.x,facing:S.facing,lane:S.lane,camera:S.camera,moving:S.moving,motionDistance:S.motionDistance,playerAction:S.playerAction?{...S.playerAction}:null,bossHits:S.bossHits,insertionShot:isInsertionFlight()?(currentArtPlan().insertionShot??null):null,insertionView:isInsertionFlight()?currentArtPlan().insertionView:null,stepIndex:S.stepIndex,cinematic:S.cinematic?{id:S.cinematic.id,elapsed:S.cinematic.elapsed,seconds:S.cinematic.seconds}:null,netCaptured:S.netCaptured,hp:S.hp,energy:S.energy,medicalTreated:S.medicalTreated,vultureFlightElapsed:S.vultureFlightElapsed??null,ammo:S.ammo,cloak:S.cloak,thermal:S.thermal,kills:S.kills,enemies:S.enemies.map(e=>({id:e.id,artId:e.artId||'guerrilla-rifle',alive:e.alive,x:e.x,lane:e.lane})),targets:S.targets.map(t=>({id:t.id,alive:t.alive,wounded:!!t.wounded})),trophies:[...progress.trophies],intel:[...progress.intel],completedArrival:[...progress.arrival.completed],drawnAssets:[...drawnAssets],drawnSprites:drawnSprites.map(sprite=>({...sprite})),drawnLinks:drawnLinks.map(link=>({...link,from:{...link.from},to:{...link.to}})),art:SPRITES.summary()};}})});
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame)}
 updateMenuProgress();updateHud();const demo=setupDemo();if(!demo)openMenu();requestAnimationFrame(frame);setTimeout(()=>document.body.setAttribute('data-ready','1'),150);
 })();

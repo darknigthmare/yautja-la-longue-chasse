@@ -1,4 +1,13 @@
-# Predator (1987) — V0.4.0 candidate 8
+# Predator (1987) — V0.4.0 candidate 9
+
+
+Le lot C du 7 décembre 2026 ajoute **32 PNG natifs : 31 candidats actifs et 1 étude désactivée**. Le dossier contient maintenant **186 PNG indexés, dont 183 actifs**. Les **quatre séquences dessinées / 20 cellules** de candidate.8 sont préservées ; les nouvelles poses, accessoires, outils, animaux et composants de décor n’ajoutent pas de cellules dessinées.
+
+Le [bilan de livraison candidate.9](docs/DELIVERY_FILM_COMPLETION_20261207C.md) recense les 32 identifiants et leurs raccords. La [couverture courante](docs/FILM_COMPLETION_COVERAGE_20261207C.md) conserve **23 concepts sans asset spécifique**, plus `tripwire` représenté dans un autre moment que sa scène historique, soit **24 concepts encore sans représentation dans leur scène attendue**. La validation finale compte **144 tests réussis** et **11 contrôles navigateur avec 15 captures**, sans exception ni requête en échec ; les reçus sont liés dans le bilan. La fidélité artistique 1:1 n’est pas déclarée acquise.
+
+Accès aux preuves : [inventaire des 32 PNG](docs/FILM_COMPLETION_ASSETS_20261207C.json), [raccords source](docs/FILM_COMPLETION_ROUTES_20261207C.json), [QA native](../qa/film-completion-20261207C/native/README.md), [références et manques](../qa/film-completion-20261207C/references/AUDIT_SUMMARY.md), [revue visuelle intermédiaire](../qa/film-completion-20261207C/qa-scenes-independent.md) et [dossier navigateur final](../qa/film-completion-20261207C/browser-final/).
+
+### Historique conservé — candidate.8
 
 Le second lot du 7 décembre ajoute **4 PNG natifs** : deux atlas de frappe à mains nues, le Jungle Hunter affaissé sous le contrepoids et les éclats de bois du barrage. Le dossier contient **154 PNG indexés, dont 152 actifs**, plus six études archivées hors manifeste. Les quatre atlas totalisent **20 poses natives** : huit de marche, quatre de nage et quatre de frappe pour chacun des deux protagonistes. Les 11 images de candidate.7 et tous les lots précédents restent inclus.
 
@@ -13,6 +22,19 @@ node scripts/prepare-archive-dlc-runtime.mjs predator-1987
 ```
 
 La commande prépare `public/game/dlc/predator-1987/` avec ses images relatives et le pont du Mausolée. Elle ne fusionne aucune branche et ne lance pas un déploiement.
+
+## Complément de scènes — candidate.9
+
+- **Briefing :** bouteille/verre, lanterne de pression et ventilateur séparés, détails rapprochés, bureau remis à l’échelle.
+- **Hopper :** vautours posés puis en vol, fourche nue, mousse et trois silhouettes sombres. Les silhouettes sont une adaptation déclarée, pas une copie 1:1 des corps du film.
+- **Camp et départ :** quatre apparences de guérilleros, pose intacte projetée lors d’une mort par grenade, pickup sur supports entraînant la pompe à eau, écoulement séparé, hélicoptère du camp incendié et insert du scorpion.
+- **Médicomp :** quatre outils indépendants, vues rapprochées et perchoir raccordé au nécessaire et au Hunter.
+- **Sols et végétation :** terre du camp, litière, sol humide, grand tronc, frange de canopée, branches mortes, grande feuille, toile et couverture végétale du piège. Les fils bas sont procéduraux.
+- **Références corrigées :** les oiseaux sont des vautours/urubus ; le sanglier `boar` était déjà présent et reste dans la scène nocturne. L’étude `camp-fuel-jerrycan-red` est désactivée, son identité comme bidon n’étant pas confirmée.
+
+**Tentative supplémentaire consignée :** le fusil abandonné de Billy a fait l’objet d’une génération en reconstruction partielle, refusée par le générateur. Aucun PNG ni réessai ; les comptes restent 32 produits / 31 actifs et les quatre refus historiques ne sont pas relancés. Ce nouveau refus distinct possède son [reçu](art-source/blocked/billy-dropped-rifle.json).
+
+Les détails, limites et références sont dans [la livraison du lot C](docs/DELIVERY_FILM_COMPLETION_20261207C.md). Les scènes suivantes décrivent le socle historique conservé et ses raccords déjà présents avant ce complément.
 
 ## Scènes et raccords
 
@@ -38,9 +60,15 @@ Les 16 chapitres humains H01–H16 et les 12 chapitres Jungle Hunter P01–P12 g
 
 Le build produit des WebP sans perte dans `runtime-assets/`, sans remise à l’échelle. Il contrôle les pixels visibles et tout le canal alpha par comparaison au PNG. `ASSET_BUILD.json` décrit les fichiers livrés, leur taille et SHA256 ainsi que les comptes actifs, réemployés et archivés. Le chargement partiel d’une image conserve les comportements de secours; une liaison dépendant d’un support absent n’est pas rendue.
 
-Les nombres exacts, les correspondances aux 26 séquences et les manques restants sont dans [le rapport de couverture courant](docs/SCENE_COVERAGE_CONTINUATION_20261207B.md). **27 concepts sur 246 restent sans ressource spécifique**. Les éclats de bois ont une image propre ; les dépôts de sang vert sont représentés dans la pose affaissée, sans effet de projection indépendant. Les deux atlas de frappe améliorent des actions déjà partiellement couvertes. Les rapports précédents restent des reçus historiques.
+Le lot actuel est décrit dans [la couverture candidate.9](docs/FILM_COMPLETION_COVERAGE_20261207C.md) et [son registre JSON](docs/SCENE_COVERAGE_CONTINUATION_20261207C.json). Les 31 nouveaux actifs possèdent des routes source ; cela ne certifie pas à lui seul un parcours navigateur.
+
+**Repère historique candidate.8, conservé sans réattribution :** les nombres exacts, les correspondances aux 26 séquences et les manques de ce lot restent dans [son rapport de couverture](docs/SCENE_COVERAGE_CONTINUATION_20261207B.md). **27 concepts sur 246 restent sans ressource spécifique**. Les éclats de bois ont une image propre ; les dépôts de sang vert sont représentés dans la pose affaissée, sans effet de projection indépendant. Les deux atlas de frappe améliorent des actions déjà partiellement couvertes. Les rapports précédents restent des reçus historiques.
 
 ## Reproduction et contrôle
+
+La validation de candidate.9 est détaillée dans [la rubrique du bilan](docs/DELIVERY_FILM_COMPLETION_20261207C.md#validation-finale) : 144 tests réussis, 0 échec et 0 test ignoré, puis 11 contrôles navigateur, 15 captures, 31 nouveaux actifs observés et sources stables pendant le parcours. Son audit incrémental se régénère avec `node dlc/predator-1987/v0.4.0/scripts/report-film-coverage-20261207c.mjs`. Les reçus précédents restent historiques et ne doivent pas être écrasés par le contrôle final.
+
+### Procédure et reçus historiques — candidate.8
 
 Avec les dépendances verrouillées du projet installées et Python/Pillow :
 
@@ -52,7 +80,7 @@ node scripts/prepare-archive-dlc-runtime.mjs predator-1987
 python3 dlc/predator-1987/tools/build-continuation-coverage-20261207B.py
 ```
 
-Les contrôles courants sont dans `../qa/continuation-20261207B/`. Les **129 tests moteur et packaging** ont réussi, sans test ignoré, avec `PREDATOR_CHROMIUM_PATH=/tmp/chromium`. Le parcours navigateur vérifie neuf scénarios par de vraies entrées, dans le dossier autonome et le lecteur installé, avec les quatre poses de chaque frappe, la pause, les impacts, le contrepoids, les chapitres désarmés et une vue de 390 pixels. Le test de chargement puis de fin des chapitres H13/H14/H16 préserve leurs maîtrises existantes. Chaque reçu conserve le hash exact du HTML inspecté. Le script utilise `playwright-core` et un Chromium fonctionnel ; son rapport distingue environnement, actions réelles, erreurs et captures. Les cinq tests de packaging incluent décodage `file://`, empreintes, corruption d’une image et chemins invalides. Ces vérifications n’équivalent pas à un parcours intégral des 28 chapitres de campagne ou à un build de production de l’application principale.
+Les contrôles historiques de candidate.8 sont dans `../qa/continuation-20261207B/`. Les **129 tests moteur et packaging** ont réussi, sans test ignoré, avec `PREDATOR_CHROMIUM_PATH=/tmp/chromium`. Le parcours navigateur vérifie neuf scénarios par de vraies entrées, dans le dossier autonome et le lecteur installé, avec les quatre poses de chaque frappe, la pause, les impacts, le contrepoids, les chapitres désarmés et une vue de 390 pixels. Le test de chargement puis de fin des chapitres H13/H14/H16 préserve leurs maîtrises existantes. Chaque reçu conserve le hash exact du HTML inspecté. Le script utilise `playwright-core` et un Chromium fonctionnel ; son rapport distingue environnement, actions réelles, erreurs et captures. Les cinq tests de packaging incluent décodage `file://`, empreintes, corruption d’une image et chemins invalides. Ces vérifications n’équivalent pas à un parcours intégral des 28 chapitres de campagne ou à un build de production de l’application principale.
 
 Les trois anciens scripts de revue navigateur sont également conservés. Leur import utilise la dépendance verrouillée `playwright-core`, et leur dossier de sortie par défaut est unique sous `../qa/manual-rechecks/` pour préserver les captures historiques. Leurs anciens rapports ne sont pas réattribués à candidate.8.
 
@@ -64,4 +92,4 @@ La clé autonome reste `yautja.predator1987.v04`. La lecture reprend V0.3, V0.2 
 
 **La fidélité artistique 1:1 n’est pas déclarée acquise.** Silhouettes, matériel et costumes sont guidés par les captures; parties cachées, sièges, intérieur complet, distances et certaines poses entières sont reconstruits. Chaque provenance indique ses inférences. Une vérification technique ne transforme pas un candidat en validation artistique humaine. Le registre de génération consigne les sorties bloquées sans inventer d’image ni masquer le besoin restant.
 
-La garde, le ramper, la foulée, les frappes et le corps affaissé sont des reconstructions de jeu à partir de plans partiels. La flèche de H15:0 est maintenant un projectile visible, mais les gestes complets d’arc et de lance restent incomplets. Les tubes détachés, le flash initial et l’onde de choc restent ouverts faute de preuve suffisante dans les références inspectées. Aucun refus historique de génération n’a été relancé dans ce lot. Voir le [bilan courant](docs/DELIVERY_CONTINUATION_20261207B.md) et le [registre des références](docs/VISUAL_REFERENCE_CONTINUATION_20261207B.md).
+La garde, le ramper, la foulée, les frappes et le corps affaissé sont des reconstructions de jeu à partir de plans partiels. La flèche de H15:0 est maintenant un projectile visible, mais les gestes complets d’arc et de lance restent incomplets. Les tubes détachés, le flash initial et l’onde de choc restent ouverts faute de preuve suffisante dans les références inspectées. Aucun refus historique de génération n’a été relancé dans ce lot. Voir le [bilan historique candidate.8](docs/DELIVERY_CONTINUATION_20261207B.md) et le [registre des références](docs/VISUAL_REFERENCE_CONTINUATION_20261207B.md).

@@ -31,7 +31,7 @@ async function fixture(t) {
   await writeFile(join(packRoot, 'src/art-manifest.json'), JSON.stringify({ assets: [
     { id: 'sample-art', path: 'assets/sample-art.png', sha256: digest(png), status: 'generated-candidate' },
   ] }));
-  for (const name of ['art-runtime.mjs', 'progress.mjs']) await copyFile(join(source, name), join(packRoot, 'src', name));
+  for (const name of ['art-runtime.mjs', 'film-completion.mjs', 'progress.mjs']) await copyFile(join(source, name), join(packRoot, 'src', name));
   await writeFile(join(packRoot, 'src/styles.css'), 'body{margin:0}');
   await writeFile(join(packRoot, 'src/template.html'), '<!doctype html><html><head><title>__TITLE__</title><style>__CSS__</style></head><body><canvas></canvas><script>window.__GAME_DATA__=__DATA__;window.__PREDATOR_ART_MANIFEST__=__ART_MANIFEST__;window.__PREDATOR_ART_SOURCES__=__ART_SOURCES__;</script><script>__MODULES__</script><script>__ENGINE__</script></body></html>');
   await writeFile(join(packRoot, 'src/browser-engine.js'), 'window.__packagingBank=window.__PREDATOR_ART_API__.createSpriteBank(window.__PREDATOR_ART_MANIFEST__,window.__PREDATOR_ART_SOURCES__);window.__packagingBank.ready.then(()=>{window.__packagingStatus=window.__packagingBank.summary();document.body.dataset.packagingReady="true";});');
@@ -46,8 +46,15 @@ test('the folder build retains native PNGs and declares exact local WebP bytes w
   assert.doesNotMatch(html, /data:image\//);
   assert.match(html, /name="yautja-runtime-manifest" content="ASSET_BUILD.json"/);
   const window = {};
-  runInNewContext([...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)][0][1], { window });
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)];
+  runInNewContext(scripts[0][1], { window });
+  runInNewContext(scripts[1][1], { window });
   assert.deepEqual({ ...window.__PREDATOR_ART_SOURCES__ }, { 'sample-art': 'runtime-assets/sample-art.webp' });
+  const film = window.__PREDATOR_FILM_COMPLETION_API__;
+  assert.equal(film.advanceVultureFlight(undefined, { chapterId: 'H03', playerX: 1040 }), 0);
+  const treatment = film.completeFilmArtPlan({}, {}, {}, { cinematic: 'hunter-treatment' });
+  assert.ok(treatment.props.some(prop => prop.asset === 'medical-surgical-clamp' && prop.depth === 'detail'),
+    'The real film completion module is exported and usable in the copied HTML package.');
   assert.equal(build.delivery, 'relative-images');
   assert.equal(build.htmlBytes, Buffer.byteLength(html));
   assert.equal(build.htmlSha256, digest(html));

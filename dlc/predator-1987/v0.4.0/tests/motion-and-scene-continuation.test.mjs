@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 import * as Art from '../src/art-runtime.mjs';
+import * as Film from '../src/film-completion.mjs';
 
 const engine = readFileSync(new URL('../src/browser-engine.js', import.meta.url), 'utf8');
 const between = (from, to) => engine.slice(engine.indexOf(from), engine.indexOf(to, engine.indexOf(from)));
@@ -79,7 +80,7 @@ function motionScenario({chapterId = 'H02', mode = 'play', x = 200, cinematic = 
     campaignId: 'human', effects: [], camera: 0, energy: 100, cloak: false, damageCooldown: 0,
     huntPressure: 0, companionPhase: 0, motionDistance: 0, moving: false};
   const keys = new Set();
-  const context = {S, keys, toastTimer: 0, progress: {totalPlaySeconds: 0},
+  const context = {S, Film, keys, toastTimer: 0, progress: {totalPlaySeconds: 0},
     chapter: () => ({id: chapterId, allowCanopy: true, allowDepth: true}), loc: () => ({width: 1000}),
     updateCinematic: () => cinematic, isHelicopterScene: () => cabin, updateNetCapture: () => false,
     SPRITES: {get: () => null}, advanceStep() {}, updateHud() {}, updateEnemies() {}, showToast() {},
