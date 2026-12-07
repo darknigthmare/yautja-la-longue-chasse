@@ -9,12 +9,16 @@ import type { HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
  */
 export interface ShipBoardingTerrainSnapshotV12 {
   openedAt: Readonly<Record<string, number>>;
+  healthRatio?:number;
+  staminaRatio?:number;
 }
 export interface ShipBoardingContinuityV12 {
   openedGateIds: string[];
   sealedLeakTimesV10: Record<string,number>;
   alreadyOpenDoors: number;
   alreadySealedLeaks: number;
+  hunterHealthPercent:number;
+  hunterStaminaPercent:number;
 }
 
 const isObject=(value:unknown):value is Record<string,unknown> =>
@@ -33,10 +37,16 @@ export function boardingTerrainContinuityV12(
   const empty=():ShipBoardingContinuityV12=>({
     openedGateIds:[],sealedLeakTimesV10:{},
     alreadyOpenDoors:0,alreadySealedLeaks:0,
+    hunterHealthPercent:100,hunterStaminaPercent:100,
   });
   if(!isObject(raw)||!Object.hasOwn(raw,"openedAt")||
-      Object.keys(raw).length!==1||!isObject(raw.openedAt)||
-      Object.keys(raw.openedAt).length>128)return empty();
+      !Object.keys(raw).every(key=>["openedAt","healthRatio","staminaRatio"].includes(key))||
+      !isObject(raw.openedAt)||Object.keys(raw.openedAt).length>128||
+      (raw.healthRatio!==undefined&&(typeof raw.healthRatio!=="number"||
+        !Number.isFinite(raw.healthRatio)||raw.healthRatio<0||raw.healthRatio>1))||
+      (raw.staminaRatio!==undefined&&(typeof raw.staminaRatio!=="number"||
+        !Number.isFinite(raw.staminaRatio)||raw.staminaRatio<0||raw.staminaRatio>1)))
+    return empty();
 
   const opened=raw.openedAt;
   const gates:string[]=[];
@@ -63,11 +73,14 @@ export function boardingTerrainContinuityV12(
     sealedLeakTimesV10,
     alreadyOpenDoors:gates.length,
     alreadySealedLeaks:Object.keys(sealedLeakTimesV10).length,
+    hunterHealthPercent:Math.round((typeof raw.healthRatio==="number"?raw.healthRatio:1)*10000)/100,
+    hunterStaminaPercent:Math.round((typeof raw.staminaRatio==="number"?raw.staminaRatio:1)*10000)/100,
   };
 }
 
 export function snapshotBoardingTerrainV12(
   rawOpened:Readonly<Record<string,number>>,
+  vitals?:{healthRatio:number;staminaRatio:number},
 ):ShipBoardingTerrainSnapshotV12 {
   const openedAt:Record<string,number>={};
   for(const [id,t] of Object.entries(rawOpened)){
@@ -75,5 +88,10 @@ export function snapshotBoardingTerrainV12(
     if(Object.keys(openedAt).length>=128)break;
     openedAt[id]=t;
   }
-  return {openedAt};
+  return {openedAt,
+    ...(vitals&&Number.isFinite(vitals.healthRatio)&&vitals.healthRatio>=0&&vitals.healthRatio<=1
+      ? {healthRatio:vitals.healthRatio}:{}),
+    ...(vitals&&Number.isFinite(vitals.staminaRatio)&&vitals.staminaRatio>=0&&vitals.staminaRatio<=1
+      ? {staminaRatio:vitals.staminaRatio}:{}),
+  };
 }
