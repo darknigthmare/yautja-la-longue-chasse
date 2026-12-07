@@ -101,7 +101,7 @@ export default function StationInteriorTraverseV7({
     return ()=>cancelAnimationFrame(frame);
   },[disabled,obstacles]);
 
-  const counterNear=room.id==="market"&&stationWalkNearV7(position,{x:360,y:261},85);
+  const counterNear=room.id==="market"&&stationWalkNearV7(position,{x:360,y:261},43);
   useEffect(()=>{
     onPositionChange?.(position);
     const nearby=services.filter(service=>stationServiceInReachV7(service,position)).map(item=>item.id);
