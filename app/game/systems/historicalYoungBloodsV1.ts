@@ -4,8 +4,9 @@ import { rankIndexV166 } from "./honorProgressionV166";
 import { galacticChronologyV1, HISTORICAL_FILM_FATES_V1 } from "./galacticChronologyV1";
 
 /**
- * The original film personalities are alive on the early mainline and
- * depart for the canonical AVP 2004 rite. Historical guests are NOT
+ * The five early-film personalities are alive before their own film events:
+ * Jungle Hunter in 1987, City Hunter in 1997, and Scar/Celtic/Chopper at the
+ * AVP 2004 rite. Historical guests are NOT
  * permanent player property. Recruitment does not change their film fate.
  */
 export const HISTORICAL_YOUNG_BLOODS_V1 = [
