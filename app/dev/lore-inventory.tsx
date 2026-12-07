@@ -7,6 +7,7 @@ import {
 } from "../game/systems/loreCoverageAuditV5";
 import { loreCandidateStatsV5 } from "../game/systems/loreCandidateStatsV5";
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1 } from "../game/systems/knownYoungBloodCompanionsV1";
+import { KNOWN_HUNTER_MODULAR_ART_V1, KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1 } from "../game/systems/knownHunterModularArtV1";
 import { HUNTER_ARCHETYPE_DESIGNS_V5, HUNTER_ARCHETYPE_COUNTS_V5 } from "../game/systems/hunterArchetypeDesignV5";
 import styles from "./lore-inventory.module.css";
 
@@ -60,6 +61,27 @@ export default function LoreCoverageInventoryV5() {
         {!!countSummary.sourceAnchorDrift.length && <p role="alert" className={styles.drift}>
           Références devenues incohérentes : {countSummary.sourceAnchorDrift.join(", ")}.
         </p>}
+        <details className={styles.statDetails} data-dev-modular-weapon-art-v9>
+          <summary>Production des armes, masques et pièces modulaires · {KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1.assemblies} ensembles,
+            {" "}{KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1.pieces} pièces à réaliser</summary>
+          <p>Les fiches définissent la décomposition visuelle attendue des armes d'Exalted, de Dark et des trois chasseurs d'AVP 2004.
+            Les images, les pivots et les perspectives ne sont PAS encore vérifiés en 1:1. Aucun modèle 3D, sprite, animation ou objet de jeu n'est généré ici.</p>
+          <div className={styles.archetypes}>
+            {KNOWN_HUNTER_MODULAR_ART_V1.map(assembly=><article key={assembly.id} data-weapon-art-blueprint={assembly.id}>
+              <strong>{assembly.source}</strong>
+              <small>{assembly.actorId} · {assembly.style}</small>
+              <p>{assembly.parts.length} pièces indépendantes, {assembly.requiredViews.length} vues,
+                {" "}{assembly.actions.length} clips prévus, gabarits à contrôler séparément.</p>
+              <details>
+                <summary>Liste des pièces, fixations et états d'animation</summary>
+                <ul>{assembly.parts.map(part=><li key={part.id}>
+                  {part.id} — {part.attachment} — {part.purpose}
+                  <small> · {part.status} · pivot non calibré, aucun atlas validé</small>
+                </li>)}</ul>
+              </details>
+            </article>)}
+          </div>
+        </details>
         <details className={styles.statDetails} data-dev-known-young-blood-v8>
           <summary>Acolytes connus et héritiers · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} dossiers recrutables sous conditions, 30 chasses personnelles</summary>
           <p>Les trois Young Blood morts d'AVP 2004 restent morts : leurs représentants sont des personnages originaux.
