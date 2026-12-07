@@ -90,9 +90,11 @@ export function validateShipInteriorPlanV5(plan: ShipInteriorPlanV5): string[] {
   if (plan.doorways.length !== plan.rooms.length - 1)
     issues.push("missing internal doorways");
   plan.doorways.forEach((door, i) => {
-    if (door.locked !== false || door.leftRoomId !== plan.rooms[i]?.id ||
-        door.rightRoomId !== plan.rooms[i + 1]?.id ||
-        Math.abs(door.x - (plan.rooms[i]?.startX + plan.rooms[i]?.width)) > 0.01)
+    const current = plan.rooms[i];
+    const next = plan.rooms[i + 1];
+    if (!current || !next || door.locked !== false ||
+        door.leftRoomId !== current.id || door.rightRoomId !== next.id ||
+        Math.abs(door.x - (current.startX + current.width)) > 0.01)
       issues.push("invalid doorway #" + i);
   });
   return issues;
