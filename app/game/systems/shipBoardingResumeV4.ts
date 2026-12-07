@@ -1,4 +1,5 @@
 import type { ShipBoardingResultV1 } from "./shipBoardingV1";
+import { BOARDING_REACTOR_DISARM_SECONDS_V5 } from "./shipBoardingResolutionV2";
 import type { BoardingApproachV2, BoardingEscapeStateV2 } from "./shipBoardingResolutionV2";
 
 /** A single active escape belonging to an actual encountered space-route ship.
@@ -107,7 +108,8 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
     "hatchRequiredSeconds", "hatchSealed", "shipSeparation",
     "requiredSeparation", "playerHullPercent", "event",
   ];
-  if (!exact(raw, keys) || raw.status !== "running" || raw.approach !== approach ||
+  const optionalV5 = ["disarmHoldSecondsV5", "reactorDisarmedV5"].filter(key => key in raw);
+  if (!exact(raw, [...keys, ...optionalV5]) || raw.status !== "running" || raw.approach !== approach ||
       !include(["return", "sabotage"], raw.mission) ||
       raw.mission !== (decision === "sabotage" ? "sabotage" : "return") ||
       !include(["none", ...sabotageMethods], raw.method) ||
@@ -126,7 +128,10 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
       typeof raw.hatchSealed !== "boolean" ||
       !finite(raw.requiredSeparation, 250, 100_000) ||
       !finite(raw.shipSeparation, 0, raw.requiredSeparation) ||
-      !finite(raw.playerHullPercent, 0, 100) || !boundedText(raw.event, 600)) return false;
+      !finite(raw.playerHullPercent, 0, 100) || !boundedText(raw.event, 600) ||
+      (raw.disarmHoldSecondsV5 !== undefined &&
+        !finite(raw.disarmHoldSecondsV5, 0, BOARDING_REACTOR_DISARM_SECONDS_V5)) ||
+      (raw.reactorDisarmedV5 !== undefined && typeof raw.reactorDisarmedV5 !== "boolean")) return false;
   if (raw.mission === "return" && (raw.sabotageArmed || raw.secondsTotal !== 0 ||
       raw.secondsLeft !== 0 || raw.armingRequiredSeconds !== 0 ||
       raw.armingAt !== 0 || raw.armingSeconds !== 0)) return false;
@@ -189,6 +194,14 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
     breachIds.add(b.id);
   }
   if (raw.mission === "return" && breaches.length > 0) return false;
+  if (raw.reactorDisarmedV5 === true &&
+      (raw.mission !== "return" || raw.sabotageArmed || raw.method !== "none" ||
+       raw.disarmHoldSecondsV5 !== BOARDING_REACTOR_DISARM_SECONDS_V5 ||
+       breaches.length !== 0 || raw.secondsTotal !== 0 || raw.secondsLeft !== 0)) return false;
+  if (raw.reactorDisarmedV5 !== true &&
+      raw.mission === "return" && (raw.disarmHoldSecondsV5 ?? 0) !== 0) return false;
+  if (raw.mission === "sabotage" && !raw.sabotageArmed &&
+      (raw.disarmHoldSecondsV5 ?? 0) !== 0) return false;
   if (!raw.sealedBreaches.every(id => typeof id === "string" && breachIds.has(id)) ||
       !distinct(raw.sealedBreaches)) return false;
   return true;
