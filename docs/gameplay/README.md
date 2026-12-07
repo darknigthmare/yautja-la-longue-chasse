@@ -4,7 +4,7 @@
 
 ## V12 — Confirmation avant un saut temporel entraînant le départ d'Acolytes
 
-- **[Dossier de production V12](alerte-saut-temporel-compagnons-v12.md)** : une action qui fait réellement progresser la chronologie prévient **avant l'engagement de la mission ou du voyage**. Les rangs actuels qui n'avancent pas le temps n'affichent aucune alerte trompeuse.
+- **[Dossier de production V12](alerte-saut-temporel-compagnons-v12.md)** : les voyages entraînant réellement un changement d'époque avertissent **avant leur lancement**. Un futur rang/mission avançant l'année est protégé **avant sa validation en sauvegarde** ; une véritable alerte au briefing de ces futures missions nécessitera d'ajouter leur année cible dans la bible/code. Les rangs actuels qui n'avancent pas le temps n'affichent aucune alerte trompeuse.
 - **[Moteur de prévision](../../app/game/systems/temporalDepartureWarningV1.ts)** : noms, dates de films, compagnons recrutés, états des quartiers et reconnaissances encore ouvertes. Un personnage seulement dans le codex n'est pas compté comme perdu.
 - **[Dialogue Annuler / Confirmer](../../app/game/TemporalDepartureDialogV1.tsx)** : permet de terminer les six missions personnelles avant de partir, informe sur les alcôves libérées et la mémoire conservée.
 - **[Consentement rattaché au vrai voyage](../../app/game/systems/spaceRoutesV159.ts)** : unique au propriétaire, au numéro de voyage et aux personnes concernées. Départ annoncé avant `engage` ; contrôle à l'arrivée pour les sauvegardes anciennes ou modifiées.
