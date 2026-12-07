@@ -945,7 +945,7 @@ export default function GalaxyMapPanel({
             />
           ) : null}
 
-          {supportsFlight && state.level === "system" && lastSurveyPulse?.systemId === displayedSystemId && (
+          {supportsFlight && state.level === "system" && lastSurveyPulse !== null && lastSurveyPulse.systemId === displayedSystemId && (
             <span
               key={lastSurveyPulse.sequence}
               className={strategicStyles.radarEcho}
