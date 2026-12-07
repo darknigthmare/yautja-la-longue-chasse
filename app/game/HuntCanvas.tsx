@@ -70,6 +70,7 @@ import { applyExplorationWorld, discoverExplorationRooms, interactWithExploratio
 import { huntCustomLevelBindingV1, huntCustomLevelResumeIssueV1, resolveHuntWorldV1,
   type HuntCustomLevelBindingV1, type HuntCustomLevelV1 } from "./systems/huntCustomLevelV1";
 import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
+import { drawShipBoardingInteriorV5 } from "./shipBoardingInteriorDrawV5";
 import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
   stepHuntEscortV1, type HuntBossMotionPhaseV1, type HuntBossMotionStateV1, type HuntEscortEventV1,
   type HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
@@ -5612,6 +5613,10 @@ function renderGame(
   if (customBackdropV1) {
     drawHuntCustomBackdropV1(context, customBackdropV1, cameraX, state.elapsed, reducedMotion,
       VIEW_WIDTH, VIEW_HEIGHT, state.world.floorY - cameraY, assets.customBackdropV1 ?? null, cameraY);
+  }
+  if (state.customLevel?.shipInterior) {
+    drawShipBoardingInteriorV5(context, state.customLevel.shipInterior,
+      cameraX, cameraY, state.elapsed, VIEW_WIDTH, reducedMotion);
   }
   if (assets.background && !customBackdropV1) {
     const image = assets.background;
