@@ -1645,7 +1645,7 @@
         "recommendedLevel": 41,
         "targetCap": 50,
         "rarity": "légendaire",
-        "statsBlueprintKind": "hound",
+        "statsBlueprintKind": "fauna-boss",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -1711,7 +1711,7 @@
         "recommendedLevel": 11,
         "targetCap": 50,
         "rarity": "inhabituel",
-        "statsBlueprintKind": "hound",
+        "statsBlueprintKind": "fauna-companion",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -1777,7 +1777,7 @@
         "recommendedLevel": 21,
         "targetCap": 50,
         "rarity": "rare",
-        "statsBlueprintKind": "hound",
+        "statsBlueprintKind": "fauna-enemy",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -1840,7 +1840,7 @@
         "recommendedLevel": 11,
         "targetCap": 50,
         "rarity": "inhabituel",
-        "statsBlueprintKind": "hound",
+        "statsBlueprintKind": "fauna-enemy",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -1902,7 +1902,7 @@
         "recommendedLevel": 11,
         "targetCap": 50,
         "rarity": "inhabituel",
-        "statsBlueprintKind": "hound",
+        "statsBlueprintKind": "fauna-enemy",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -1965,7 +1965,7 @@
         "recommendedLevel": 21,
         "targetCap": 50,
         "rarity": "rare",
-        "statsBlueprintKind": "hound",
+        "statsBlueprintKind": "fauna-enemy",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -2028,7 +2028,7 @@
         "recommendedLevel": 1,
         "targetCap": 50,
         "rarity": "commun",
-        "statsBlueprintKind": "hound",
+        "statsBlueprintKind": "fauna-enemy",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -2091,7 +2091,7 @@
         "recommendedLevel": 11,
         "targetCap": 50,
         "rarity": "inhabituel",
-        "statsBlueprintKind": "house",
+        "statsBlueprintKind": "hazard-flora",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -2156,7 +2156,7 @@
         "recommendedLevel": 21,
         "targetCap": 50,
         "rarity": "rare",
-        "statsBlueprintKind": "house",
+        "statsBlueprintKind": "hazard-flora",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -2797,7 +2797,7 @@
         "recommendedLevel": 21,
         "targetCap": 50,
         "rarity": "rare",
-        "statsBlueprintKind": "vehicle",
+        "statsBlueprintKind": "weapon-asset",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -2860,7 +2860,7 @@
         "recommendedLevel": 31,
         "targetCap": 50,
         "rarity": "élite",
-        "statsBlueprintKind": "vehicle",
+        "statsBlueprintKind": "weapon-asset",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -2923,7 +2923,7 @@
         "recommendedLevel": 31,
         "targetCap": 50,
         "rarity": "élite",
-        "statsBlueprintKind": "vehicle",
+        "statsBlueprintKind": "weapon-asset",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -2986,7 +2986,7 @@
         "recommendedLevel": 21,
         "targetCap": 50,
         "rarity": "rare",
-        "statsBlueprintKind": "vehicle",
+        "statsBlueprintKind": "gear-asset",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -3049,7 +3049,7 @@
         "recommendedLevel": 21,
         "targetCap": 50,
         "rarity": "rare",
-        "statsBlueprintKind": "vehicle",
+        "statsBlueprintKind": "weapon-asset",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
@@ -3112,7 +3112,7 @@
         "recommendedLevel": 21,
         "targetCap": 50,
         "rarity": "rare",
-        "statsBlueprintKind": "vehicle",
+        "statsBlueprintKind": "gear-asset",
         "status": "design-only-no-runtime-xp",
         "nativeStatsPreserved": true,
         "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
