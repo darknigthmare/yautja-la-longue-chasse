@@ -53,6 +53,11 @@ test("dog adoption requires marks and physical kennel, then tracks its actual id
   const saved={...rich,houndsV147:dog.state};
   assert.equal(find(saved,"hound","original-companion-01","shop").state,"blocked");
   assert.equal(find(saved,"hound","hound-instance:hound-first","shop").state,"acquired");
+  const invalid={...rich,houndsV147:{version:1,hounds:"not-an-array"}};
+  assert.equal(find(invalid,"hound","original-companion-01","shop").state,"unverifiable",
+    "invalid kennel must not be silently reset to an empty shop");
+  const future={...rich,houndsV147:{version:99,hounds:[]}};
+  assert.equal(find(future,"hound","original-companion-01","shop").state,"unverifiable");
 });
 
 test("mobility, future saves and non-implemented mounts never gain a remote grant",()=>{
