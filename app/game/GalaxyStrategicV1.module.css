@@ -258,3 +258,9 @@
 .stationRecon p { margin: 0; line-height: 1.5; font-size: .77rem; }
 .stationRecon .trafficActions { display: flex; flex-wrap: wrap; gap: 7px; }
 .stationRecon .surveyButton { min-height: 42px; }
+
+
+.coursePicker { display:flex; flex-wrap:wrap; align-items:center; gap:9px; font-size:.78rem; color:#e4d7b4; }
+.coursePicker select { border:1px solid #6b9a91; border-radius:3px; background:#0b2428; padding:7px; color:#e5f4e9; font:inherit; }
+.coursePicker small { color:#9cc1b8; font-size:.7rem; }
+.coursePicker select:focus-visible { outline:2px solid #f6dab3; outline-offset:3px; }
