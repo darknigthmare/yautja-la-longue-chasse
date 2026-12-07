@@ -20,6 +20,7 @@ import {
 import ShipBoardingEscapeV2 from "./ShipBoardingEscapeV2";
 import type { GameMusicContext, GameSfxId } from "./sound";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
+import type { ShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
 
@@ -50,19 +51,28 @@ export interface ShipBoardingV1Props {
   onSound?(sound: GameSfxId): void;
   onMusicContext?(context: GameMusicContext | null): void;
   onComplete(result: ShipBoardingResultV1): void;
+  /** Only route-encounter boardings have durable checkpoint ownership. */
+  resume?: ShipBoardingResumeV4 | null;
+  /** Must confirm the initial checkpoint before the evacuation begins. */
+  onEscapeCheckpoint?(state: BoardingEscapeStateV2,
+    decision: ShipBoardingResumeV4["decision"], base: ShipBoardingResultV1): boolean;
   onExit?(): void;
 }
 type Phase = "briefing" | "hunt" | "decision" | "escape" | "departure" | "debrief";
 
 export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const { direction, shipClassId, seed, enemyName, onComplete, onExit } = props;
-  const [phase, setPhase] = useState<Phase>("briefing");
-  const [approach, setApproach] = useState<BoardingApproachV2>("assault");
+  const [phase, setPhase] = useState<Phase>(() => props.resume ? "escape" : "briefing");
+  const [approach, setApproach] = useState<BoardingApproachV2>(() => props.resume?.approach ?? "assault");
   const [method, setMethod] = useState<BoardingSabotageV2>("overload");
-  const [baseResult, setBaseResult] = useState<ShipBoardingResultV1 | null>(null);
+  const [baseResult, setBaseResult] = useState<ShipBoardingResultV1 | null>(
+    () => props.resume?.baseResult ?? null);
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
-  const [escape, setEscape] = useState<BoardingEscapeStateV2 | null>(null);
-  const [departureChoice, setDepartureChoice] = useState<"claim" | "leave" | "withdraw" | null>(null);
+  const [escape, setEscape] = useState<BoardingEscapeStateV2 | null>(
+    () => props.resume?.escape ?? null);
+  const [departureChoice, setDepartureChoice] = useState<"claim" | "leave" | "withdraw" | null>(
+    () => props.resume?.decision === "sabotage" ? null : props.resume?.decision ?? null);
+  const [checkpointError, setCheckpointError] = useState(false);
   const effectiveApproach = direction === "attack" ? approach : "assault";
   const boarding = useMemo(
     () => createShipBoardingV1({ direction, shipClassId, seed, enemyName, approach: effectiveApproach }),
@@ -107,36 +117,57 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     } else if (base.outcome === "withdrawn" && direction === "attack") {
       // Aborting a hunt does not teleport the hunter back to their bridge.
       // Resume at the exact x recorded by the live HuntCanvas engine.
-      setBaseResult(base);
-      setDepartureChoice("withdraw");
-      setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
+      const planned = prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
         base.hostileAlertsV2 ?? 0, base.exitVitalsV2,
         base.survivingHostilesV3 ?? [], base.exitPositionV3,
-        props.playerHullPercent));
+        props.playerHullPercent);
+      if (props.onEscapeCheckpoint?.(planned, "withdraw", base) === false) {
+        setCheckpointError(true);
+        setBaseResult(base);
+        setPhase("decision");
+        return;
+      }
+      setCheckpointError(false);
+      setBaseResult(base);
+      setDepartureChoice("withdraw");
+      setEscape(planned);
       setPhase("escape");
     } else {
       setResult({ ...base, approach: effectiveApproach });
       setPhase("debrief");
     }
-  }, [direction, effectiveApproach, briefing.decks, seed, props.playerHullPercent]);
+  }, [direction, effectiveApproach, briefing.decks, seed,
+    props.playerHullPercent, props.onEscapeCheckpoint]);
   const finish = useCallback((missionResult: MissionResult) => settle(missionResult, false), [settle]);
   const abort = useCallback((missionResult: MissionResult) => settle(missionResult, true), [settle]);
 
   const selectDeparture = (decision: "leave" | "claim") => {
     if (!baseResult) return;
-    setDepartureChoice(decision);
-    setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach, baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
+    const planned = prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
+      baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
       baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
-      props.playerHullPercent));
+      props.playerHullPercent);
+    if (props.onEscapeCheckpoint?.(planned, decision, baseResult) === false) {
+      setCheckpointError(true);
+      return;
+    }
+    setCheckpointError(false);
+    setDepartureChoice(decision);
+    setEscape(planned);
     setPhase("escape");
   };
   const sabotage = () => {
     if (!baseResult) return;
-    setDepartureChoice(null);
     const state = prepareBoardingEscapeV2(briefing.decks, seed, method, effectiveApproach,
       baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
       baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
       props.playerHullPercent);
+    if (props.onEscapeCheckpoint?.(state, "sabotage", baseResult) === false) {
+      setCheckpointError(true);
+      return;
+    }
+    setCheckpointError(false);
+    setDepartureChoice(null);
     setEscape(state);
     setPhase("escape");
   };
@@ -195,7 +226,11 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       <ShipBoardingEscapeV2 initial={escape} appearance={props.appearance} loadout={props.loadout}
         playerShipId={props.playerShipId}
         world={level.world} withdrawal={departureChoice === "withdraw"}
-        onCancelSabotage={cancelSabotage} onFinish={finishEscape} onSound={props.onSound} />
+        onCancelSabotage={cancelSabotage} onFinish={finishEscape} onSound={props.onSound}
+        onCheckpoint={state => baseResult && props.onEscapeCheckpoint
+          ? props.onEscapeCheckpoint(state,
+            state.mission === "sabotage" ? "sabotage" : departureChoice ?? "leave", baseResult)
+          : true} />
     </section>;
   }
 
@@ -203,12 +238,27 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
       data-ship-boarding-v1="decision" data-approach={effectiveApproach}>
       <div className={styles.plate}>
-        <p className={styles.eyebrow}>Mission de chasse accomplie · {briefing.shipLabel}</p>
-        <h2 className={styles.title}>Décide du sort du bâtiment</h2>
+        {checkpointError && <p role="alert" className={styles.honorWarning}>
+          Le point de reprise n'a pas été confirmé : vérifie la sauvegarde avant de quitter le vaisseau.
+          Relance ton choix pour réessayer.</p>}
+        <p className={styles.eyebrow}>{baseResult.outcome === "withdrawn"
+          ? "Repli en attente · " : "Mission de chasse accomplie · "}{briefing.shipLabel}</p>
+        <h2 className={styles.title}>{baseResult.outcome === "withdrawn"
+          ? "Regagne ton sas sans revendiquer la coque" : "Décide du sort du bâtiment"}</h2>
         <p className={styles.lead}>Le maître du bord est défait. Les trophées appartiennent à la chasse,
           mais la coque, les captifs et les ressources restent des responsabilités distinctes.
           Ton vaisseau attend à son sas d'amarrage. Choisis la fin de l'opération.</p>
-        <div className={styles.departureChoices}>
+        {baseResult.outcome === "withdrawn" && <button type="button"
+          className={styles.primary} onClick={() => {
+            const planned = prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
+              baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
+              baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3, props.playerHullPercent);
+            if (props.onEscapeCheckpoint?.(planned, "withdraw", baseResult) === false) {
+              setCheckpointError(true); return;
+            }
+            setCheckpointError(false); setDepartureChoice("withdraw"); setEscape(planned); setPhase("escape");
+          }}>Retraite physique vers le sas</button>}
+        {baseResult.outcome === "captured" && <div className={styles.departureChoices}>
           <button type="button" onClick={() => selectDeparture("leave")} data-boarding-departure="leave">
             <strong>Extraction discrète</strong>
             <small>Fermer les sas, quitter le bâtiment intact et regagner la carte spatiale.</small>
@@ -218,6 +268,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
             <small>Sécuriser la passerelle et remettre le bâtiment sous garde du clan.</small>
           </button>
         </div>
+        {baseResult.outcome === "captured" && <>
         <h3>Sabotage : armer physiquement les machines</h3>
         <p>Il faut quitter ce sas, traverser jusqu'aux machines ou à la passerelle
           pour programmer le réacteur ou poser les charges sur place. Aucun compte à rebours
@@ -236,6 +287,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
             Rejoindre les machines et préparer le sabotage
           </button>
         </div>
+        </>}
       </div>
     </section>;
   }
