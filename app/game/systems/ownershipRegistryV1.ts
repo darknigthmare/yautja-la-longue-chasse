@@ -31,7 +31,7 @@ export interface OwnershipRowV1 {
   name: string;
   state: string;
   location: string;
-  right: "recruited" | "owned" | "residence" | "collective-access" | "inactive-agreement";
+  right: "recruited" | "owned" | "residence" | "collective-access" | "inactive-agreement" | "memorial";
   source: string;
   provenance?: string;
   progress?: string;
@@ -81,7 +81,8 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       hound.condition === "wounded" ? "Blessé · soins au chenil" :
       hound.id === hounds.activeHoundId ? "Sélectionné pour la chasse" : "Disponible";
     result.push(row("hound", hound.id, hound.name, state,
-      "Chenil des Pisteurs · CITY-28", "owned", "huntingHoundsV147",
+      "Chenil des Pisteurs · CITY-28", hound.condition === "dead" ? "memorial" : "owned",
+      "huntingHoundsV147",
       "Identité source " + (hound.catalogueId ?? "inconnue") +
         " · voie d'obtention non conservée par V147",
       "Lien " + hound.bond + "/100"));
