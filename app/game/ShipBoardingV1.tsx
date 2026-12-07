@@ -53,6 +53,7 @@ export interface ShipBoardingV1Props {
   reducedGore?: boolean;
   screenShake?: boolean;
   highContrastVision?: boolean;
+  reducedMotion?: boolean;
   onSound?(sound: GameSfxId): void;
   onMusicContext?(context: GameMusicContext | null): void;
   onComplete(result: ShipBoardingResultV1): void;
@@ -72,6 +73,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const magneticLiftCount = level.terrain?.primitives?.filter(p => p.kind === "ship-gravlift").length ?? 0;
   const [phase, setPhase] = useState<Phase>("briefing");
   const [approach, setApproach] = useState<ShipBoardingApproachV9>("furtif");
+  const [returnModeV10,setReturnModeV10] = useState<"intact"|"sabotage">("intact");
   const approachMission = useMemo(() => tuneShipBoardingApproachV9(mission,approach),[mission,approach]);
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -99,16 +101,23 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const abort = useCallback((missionResult: MissionResult) => settle(missionResult, true), [settle]);
   const leaveIntact = () => {
     if(!result || result.outcome!=="captured" || phase!=="decision")return;
-    setResult({...result,aftermathV9:{
-      approach,fate:"intact",secondsLeft:null,alarmCount:0,
-    }});
-    setPhase("debrief");
+    setReturnModeV10("intact");
+    setPhase("escape");
+  };
+  const startSabotage = () => {
+    if(!result || result.outcome!=="captured" || phase!=="decision")return;
+    setReturnModeV10("sabotage");
+    setPhase("escape");
   };
   const finishEvacuation = (escape:{escaped:boolean;secondsLeft:number;alarmCount:number}) => {
     if(!result || result.outcome!=="captured" || phase!=="escape")return;
     const aftermathV9={
-      approach,fate:escape.escaped?"destroyed" as const:"lost-in-blast" as const,
-      secondsLeft:escape.escaped?escape.secondsLeft:0,alarmCount:escape.alarmCount,
+      approach,
+      fate:returnModeV10==="intact"
+        ? (escape.escaped?"intact" as const:"lost-on-retreat" as const)
+        : (escape.escaped?"destroyed" as const:"lost-in-blast" as const),
+      secondsLeft:returnModeV10==="intact"?null:escape.escaped?escape.secondsLeft:0,
+      alarmCount:escape.alarmCount,
     };
     setResult({
       ...result,
@@ -155,14 +164,18 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       <div className={styles.plate}>
         <p className={styles.eyebrow}>Maître du bord neutralisé · décision de chasse</p>
         <h2 className={styles.title}>Comment terminer cet abordage ?</h2>
-        <p className={styles.lead}>Le navire ennemi est sous ton contrôle temporaire. Tu peux reprendre
-          ta propre coque et conserver le relevé, ou surcharger son réacteur puis fuir réellement vers
-          ta navette. Aucune coque adverse n'est attribuée sans reçu du système de possession.</p>
+        <p className={styles.lead}>Le navire ennemi est temporairement sécurisé. Les deux issues exigent de
+          rejoindre physiquement ta navette par les coursives et sas du navire.
+          Laisser la coque intacte évite le compte à rebours, alors qu'une
+          surcharge du réacteur attire des renforts. Aucune coque adverse
+          n'est attribuée sans reçu de propriété.</p>
         <div className={styles.actions}>
           <button type="button" className={styles.secondary} data-boarding-v9-intact
-            onClick={leaveIntact}>Quitter le navire intact · aucune explosion</button>
+            data-boarding-return-v10 onClick={leaveIntact}>
+            Rejoindre la navette · coque ennemie intacte
+          </button>
           <button type="button" className={styles.primary} data-boarding-v9-sabotage
-            onClick={()=>setPhase("escape")}>Saboter le réacteur · évacuation sous chrono</button>
+            onClick={startSabotage}>Saboter le réacteur · évacuation sous chrono</button>
         </div>
       </div>
     </section>;
@@ -171,7 +184,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     return <section ref={rootRef} className={styles.shell} data-ship-boarding-v1="escape"
       data-direction={direction}>
       <Suspense fallback={<p role="status">Activation de la surcharge, ouverture des issues de secours…</p>}>
-        <ShipBoardingEscapeV9 plan={interior} approach={approach}
+        <ShipBoardingEscapeV9 key={returnModeV10} plan={interior} approach={approach}
+          mode={returnModeV10} reducedMotion={props.reducedMotion ?? false}
           interactButton={props.huntAccessibility?.gamepadButtons.interact ?? 1}
           onComplete={finishEvacuation} />
       </Suspense>
@@ -184,6 +198,10 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       ? {title:"Retour confirmé · navire détruit",body:"La navette a quitté les coursives avant l'explosion. Le navire ennemi ne peut plus être capturé ni pillé."}
       : ending==="lost-in-blast"
       ? {title:"Surcharge fatale",body:"L'évacuation a échoué. Le rapport enregistre une perte et aucune prise."}
+      : ending==="lost-on-retreat"
+      ? {title:"Retrait manqué",body:"Le chasseur n'a pas regagné son propre vaisseau. L'ennemi reste intact, sans aucune prise."}
+      : ending==="intact"
+      ? {title:"Retour à bord",body:"Le chasseur est revenu physiquement à sa navette. Le navire ennemi est laissé intact."}
       : briefing.debrief[result.outcome] ?? { title: "Abordage terminé", body: "" };
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="debrief" data-direction={direction} data-outcome={result.outcome}>
       <div className={styles.plate}>
@@ -195,7 +213,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           <div><dt>{direction === "attack" ? "Maître du bord" : "Chef d’abordage"}</dt><dd>{briefing.bossName}</dd></div>
           {result.aftermathV9 && <div data-boarding-aftermath-v9={result.aftermathV9.fate}>
             <dt>Sort du navire</dt><dd>{result.aftermathV9.fate==="destroyed"?"Détruit après évacuation":
-              result.aftermathV9.fate==="intact"?"Resté intact":"Détruit avant extraction"}</dd>
+              result.aftermathV9.fate==="intact"?"Resté intact":
+              result.aftermathV9.fate==="lost-on-retreat"?"Intact · retrait échoué":"Détruit avant extraction"}</dd>
             <dt>Approche</dt><dd>{result.aftermathV9.approach==="furtif"?"Furtive":"Assaut frontal"}</dd>
             <dt>Alerte</dt><dd>{result.aftermathV9.alarmCount} alarme(s) majeure(s)</dd>
           </div>}
