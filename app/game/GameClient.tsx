@@ -2984,7 +2984,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       spaceRouteIncidentBattleV1 && !spaceRouteIncidentBattleV1.fighting && spaceRouteIncidentBattleV1.report ? spaceRouteIncidentBattleV1.pilot : null,
       spacePersonalShipV159(current));
     if (fought) return refused(fought);
-    if (action.kind === "space-hunt-start" &&
+    if ((action.kind === "space-hunt-start" || action.kind === "station-dock" ||
+         action.kind === "station-purchase" || action.kind === "station-move" ||
+         action.kind === "station-undock") &&
         (spaceTravelFightingV1 || activeHuntSessionRef.current || resumableHunt || screen !== "map")) {
       return refused("Termine le combat ou la chasse de campagne avant une nouvelle expédition spatiale.");
     }
@@ -2994,15 +2996,36 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         ship: spacePersonalShipV159(current),
         confirmedYear: current.warpEpochsV165?.activeWarpTripId &&
           current.warpEpochsV165.activeTripBranchId === "warp-tantalus-2204" ? 2204 : confirmedMainlineYearV1(current),
+        stationEconomyV6: {
+          marks: current.profile.clanMarks,
+          honor: current.profile.honor,
+          unlockedGearIds: current.inventory.unlockedGearIds,
+          completedMissionIds: Object.entries(current.missionProgress)
+            .filter(([, progress]) => progress.completions > 0)
+            .map(([id]) => id as MissionId),
+        },
       });
     if (!result.accepted || !result.changed) return result;
     if (!result.state) return refused('Le carnet de route ne contient pas de voyage validé.');
     const fate = result.arrivedAt ? historicalDepartureOnArrivalV1(current,result.state) : null;
     if (fate && !fate.accepted) return refused(fate.reason);
-    // Space arrival, film departure, roster and cabin release are ONE durable
-    // snapshot, never independent saves that could resurrect an absent actor.
-    if (!persistSocialProgress({ spaceRoutesV159: result.state,...(fate?.patch??{}) }))
-      return refused('Route et conséquences chronologiques non confirmées dans la sauvegarde. Réessaie avant le départ suivant.');
+    // Station purchases debit marks and unlock existing tactical gear in the
+    // SAME durable save snapshot as their one-time V6 receipt. Never debit
+    // without owning the item or credit it without the authorized spending.
+    const stationPurchase = result.stationPurchaseV6;
+    if (stationPurchase && (!Number.isSafeInteger(stationPurchase.cost) ||
+        current.profile.clanMarks < stationPurchase.cost ||
+        current.inventory.unlockedGearIds.includes(stationPurchase.gearId)))
+      return refused('Achat rejeté : solde et équipement doivent correspondre au reçu.');
+    const stationPatch = stationPurchase ? {
+      profile: { ...current.profile, clanMarks: current.profile.clanMarks - stationPurchase.cost },
+      inventory: { ...current.inventory,
+        unlockedGearIds: [...current.inventory.unlockedGearIds, stationPurchase.gearId] },
+    } : {};
+    // Space arrival, film departure, roster, purchase and cabin release are
+    // ONE durable snapshot, never independent saves.
+    if (!persistSocialProgress({ spaceRoutesV159: result.state,...(fate?.patch??{}), ...stationPatch }))
+      return refused('Route et transaction non confirmées dans la sauvegarde. Réessaie sans quitter le poste.');
     return { ...result,state: saveRef.current.spaceRoutesV159 ?? null,
       message:fate?.departedIds.length ? result.message+' '+fate.reason : result.message };
   };
