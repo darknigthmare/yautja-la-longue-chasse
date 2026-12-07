@@ -149,10 +149,10 @@ export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = 
   /** Two NEW original cadets. Acquisition follows the existing network:
    * completed hunt -> accepted contact -> fresh bound hunt -> three training
    * decisions -> explicit agreement -> reserve -> physical quarter.
-   * Their fieldReady=false status deliberately forbids unsupported combat use. */
+   * Their field duty uses the original expedition lease after training and berth. */
   { id: 'cadet-sable', rumour: 'Un cadet relève les anciennes pistes des dunes', missionId: 'desert-sandmaw', world: 'Serekh-9 · lignée de pisteurs originale', minimumScans: 2, minimumScore: 55,
     briefing: 'Un jeune Yautja cherche un mentor. Accepte le dossier et rapporte une NOUVELLE reconnaissance des dunes, puis présente les preuves au lieu de déclarer sa chasse terminée.',
-    consent: 'Saar-Kesh reconnaît ton mentorat. Il rejoint la réserve, pas une équipe de chasse prête au combat. Installe son alcôve depuis le quai : ses autres rites et six quêtes de loyauté restent à développer.',
+    consent: 'Saar-Kesh reconnaît ton mentorat. Il rejoint d'abord la réserve ; pour une chasse en trio, achète et confirme son alcôve sur une coque autorisée. Ses quêtes de loyauté et sa progression de rang restent à produire.',
     steps: [
       { id: 'lecture', title: 'Lire la piste avant d\'attaquer', description: 'Le novice signale une proie au-delà des roches et un retour difficile.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
         { id: 'map-return', label: 'Baliser le retour et attendre les preuves', accepted: true, response: 'Il consigne le retour et l\'incertitude de la piste.' },
