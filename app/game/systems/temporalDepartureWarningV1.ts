@@ -40,7 +40,7 @@ export function temporalDepartureWarningV1(save:Pick<SaveGame,
   "createdAt"|"spaceRoutesV159"|"companionResidence"|"expeditionRoster">,
   targetYear:number|null):TemporalDepartureWarningV1|null {
   const before=galacticChronologyV1(save).year;
-  if(before===null||targetYear===null||!Number.isSafeInteger(targetYear)||targetYear<=before)return null;
+  if(before===null||targetYear===null||!Number.isSafeInteger(targetYear)||targetYear<before)return null;
   const residence=inspectCompanionResidence(save.companionResidence,save.createdAt);
   const roster=inspectExpeditionRoster(save.expeditionRoster,save.createdAt);
   if(["invalid-save","future-version"].includes(residence.status)||
