@@ -98,3 +98,13 @@ test("map UI uses authentic pending route contact and scaled small hull, not new
   assert.match(shell, /routeContact=\{spaceTravelContactV1\}/);
   assert.match(shell, /onOpenClanWar=/);
 });
+
+
+test("fleet archive lists the existing catalogue instead of spawning every historical unique hull", () => {
+  const component = fs.readFileSync("app/game/InterstellarAtlasV2.tsx", "utf8");
+  assert(ships.SHIP_CATALOGUE.length > 30);
+  assert.match(component, /SHIP_CATALOGUE/);
+  assert.match(component, /shipTopAssetPath/);
+  assert.match(component, /data-catalogue-ship/);
+  assert.match(component, /Fiche patrimoniale, non sélectionnable/);
+});
