@@ -57,7 +57,7 @@ import {
 import {
   SPACE_ROUTES_V159,
   SPACE_ROUTE_TYPES_V159,
-    spaceSystemNameV159,
+  spaceSystemNameV159,
 } from "./systems/spaceRoutesV159";
 import strategicStyles from "./GalaxyStrategicV1.module.css";
 import {
