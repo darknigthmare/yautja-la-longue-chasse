@@ -88,7 +88,9 @@
       "existing": {
         "mobilityModelId": "blade_fighter_viper",
         "masterRosterId": "Y-241",
-        "presetId": null
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -152,7 +154,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-202",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -215,7 +220,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-110",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -279,7 +287,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-128",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -343,7 +354,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-178",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -406,7 +420,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-108",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -469,7 +486,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-150",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -532,7 +552,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-014",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -596,7 +619,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-080",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -659,7 +685,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-096",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -722,7 +751,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-009",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -785,7 +817,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-157",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -849,7 +884,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-081",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -912,7 +950,10 @@
       "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
       "existing": {
         "masterRosterId": "Y-240",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -977,7 +1018,10 @@
       "existing": {
         "existingKokPreset": "kok-oni",
         "masterRosterId": "Y-154",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1042,7 +1086,9 @@
       "existing": {
         "hunterPresetId": "kok-jotun",
         "masterRosterId": "Y-116",
-        "presetId": "kok-jotun"
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1107,7 +1153,9 @@
       "existing": {
         "hunterPresetId": "dek-father",
         "masterRosterId": "Y-084",
-        "presetId": "dek-father"
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1171,7 +1219,9 @@
       "existing": {
         "hunterPresetId": "witch",
         "masterRosterId": "Y-249",
-        "presetId": "witch"
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1234,7 +1284,10 @@
       "assetGap": "Rig original quad-bras complet avant équipement: collision, prises, toutes poses et version dos.",
       "existing": {
         "masterRosterId": "Y-090",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1297,7 +1350,10 @@
       "assetGap": "Mandibules/yeux/masque compatible, SFX clicks/growls, deux perspectives de visage.",
       "existing": {
         "masterRosterId": "Y-216",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1362,7 +1418,10 @@
       "assetGap": "Corps massifs et équipements par membre existant, non une nouvelle entité 'Super Predator' recrutée.",
       "existing": {
         "masterRosterId": "Y-210",
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1426,7 +1485,9 @@
       "existing": {
         "hunterPresetId": "feral-hunter",
         "masterRosterId": "Y-085",
-        "presetId": "feral-hunter"
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1490,7 +1551,9 @@
       "existing": {
         "hunterPresetId": "bionic",
         "masterRosterId": "Y-029",
-        "presetId": "bionic"
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1553,7 +1616,10 @@
       "assetGap": "Sprite humain 2D et rig propre, non tête Yautja.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1619,7 +1685,9 @@
       "existing": {
         "enemyId": "kalisk-juvenile",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1685,7 +1753,9 @@
       "existing": {
         "enemyId": "kalisk-juvenile",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1751,7 +1821,9 @@
       "existing": {
         "mobilityModelId": "bone_bison_war_mount",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1814,7 +1886,10 @@
       "assetGap": "Micro-poses, effets nocturnes, collision canopée.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1876,7 +1951,10 @@
       "assetGap": "Vol aile par aile, nid, animations atterrissage.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -1939,7 +2017,10 @@
       "assetGap": "Découper mâchoire, body-rock et particules.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2002,7 +2083,10 @@
       "assetGap": "VFX/SFX propre, explosion avec effets persistants et limite gore.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2065,7 +2149,9 @@
       "existing": {
         "enemyId": "razor-reed",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2130,7 +2216,9 @@
       "existing": {
         "enemyId": "carnivore-vine",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2195,7 +2283,10 @@
       "assetGap": "Rig synth distinct, bipède et version endommagée, dos, communication, animations portage.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2258,7 +2349,10 @@
       "assetGap": "Rig humain-synth, armement et états de destruction, non humain dreads.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2323,7 +2417,9 @@
       "existing": {
         "mobilityModelId": "blade_fighter_viper",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2387,7 +2483,9 @@
       "existing": {
         "mobilityModelId": "blade_fighter_k93",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2451,7 +2549,9 @@
       "existing": {
         "mobilityModelId": "hunter_hoverbike",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2515,7 +2615,9 @@
       "existing": {
         "mobilityModelId": "clan_hoverbike",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2579,7 +2681,9 @@
       "existing": {
         "mobilityModelId": "trophy_carrier",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2643,7 +2747,9 @@
       "existing": {
         "mobilityModelId": "escape_orb",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2707,7 +2813,9 @@
       "existing": {
         "shipId": "kwei-ship",
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2771,7 +2879,10 @@
       "assetGap": "8+ segments, manche, tête/lames, filet colliders, recharge, SFX fouet/traction.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2834,7 +2945,10 @@
       "assetGap": "Brassard, pivots, onde, cranks, VFX sonic et riposte.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2897,7 +3011,10 @@
       "assetGap": "Lame/poignée/émission, VFX sur coup, orientation G/D, états chaud/froid.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -2960,7 +3077,10 @@
       "assetGap": "Drone déployé, icônes HUD, VFX scan et SFX signal/expiration.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -3023,7 +3143,10 @@
       "assetGap": "2 armes G/D, rig différent 6 gabarits, effet de fente, VFX et hitboxes.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
@@ -3086,7 +3209,10 @@
       "assetGap": "Drone articulé, animation vol/retour, synchronisation Falconer.",
       "existing": {
         "masterRosterId": null,
-        "presetId": null
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
       },
       "production": {
         "assetStatus": "unverified-1to1",
