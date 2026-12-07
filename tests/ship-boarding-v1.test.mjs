@@ -235,3 +235,19 @@ test("V2 stealth entry changes the live hunt's initial roster without altering l
   assert.equal(m.shipBoardingToEncounterOutcomeV1("destroyed"), "victory");
   assert.equal(m.shipBoardingToEncounterOutcomeV1("extracted"), "victory");
 });
+
+test("real boarding alerts and airlock vitals are carried without changing legacy outcomes", () => {
+  const survival = { health: 62, maxHealth: 100, energy: 31, maxEnergy: 120 };
+  const advanced = m.shipBoardingOutcomeV1({
+    outcome: "success", honorEvents: [], boardingHostileAlertsV2: 3, boardingExitVitalsV2: survival,
+  }, "attack");
+  assert.deepEqual(advanced, {
+    outcome: "captured", dishonour: 0, hostileAlertsV2: 3, exitVitalsV2: survival,
+  });
+  assert.deepEqual(m.shipBoardingOutcomeV1({ outcome: "success", honorEvents: [] }, "attack"),
+    { outcome: "captured", dishonour: 0 });
+  assert.deepEqual(m.shipBoardingOutcomeV1({
+    outcome: "success", honorEvents: [], boardingHostileAlertsV2: -1,
+    boardingExitVitalsV2: { health: Infinity, maxHealth: 100, energy: 20, maxEnergy: 30 },
+  }, "attack"), { outcome: "captured", dishonour: 0 });
+});

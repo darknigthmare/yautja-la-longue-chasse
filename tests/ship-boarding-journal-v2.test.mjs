@@ -61,3 +61,19 @@ test("the journal keeps a failed sabotage with unconfirmed destruction without f
   assert.equal(journal.entries[0].outcome, "lost");
   assert.equal(m.inspectShipBoardingJournalV2(journal, owner).status, "valid");
 });
+
+test("real hostile alerts are optional on old journals, bounded and never fabricated", () => {
+  const a = m.appendShipBoardingJournalV2(null, owner, event(13, {
+    outcome: "destroyed", shipFate: "destroyed", approach: "stealth", dishonour: 0,
+    sabotageMethod: "charges", hostileAlertsV2: 4, escapeSeconds: 30, escapeIntegrity: 80,
+  }));
+  assert.ok(a);
+  assert.equal(a.entries[0].hostileAlertsV2, 4);
+  assert.equal(m.inspectShipBoardingJournalV2(a, owner).status, "valid");
+  const invalid = structuredClone(a);
+  invalid.entries[0].hostileAlertsV2 = -1;
+  assert.equal(m.inspectShipBoardingJournalV2(invalid, owner).status, "invalid-save");
+  const old = m.appendShipBoardingJournalV2(null, owner, event(14));
+  assert.equal(m.inspectShipBoardingJournalV2(old, owner).status, "valid");
+  assert.equal(old.entries[0].hostileAlertsV2, undefined);
+});

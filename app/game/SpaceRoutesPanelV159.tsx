@@ -267,7 +267,9 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
                 entry.outcome === "captured" ? "Prise déclarée" : entry.outcome === "repelled" ? "Attaque repoussée" :
                 entry.outcome === "lost" ? "Échec d'abordage" : "Retrait"}
                 {" · "}{entry.approach === "stealth" ? "Infiltration" : "Assaut"}
-                {" · "}{entry.marksDelta >= 0 ? "+" : ""}{entry.marksDelta} marques</span>
+                {" · "}{entry.marksDelta >= 0 ? "+" : ""}{entry.marksDelta} marques
+                {entry.hostileAlertsV2 !== undefined && <> · {entry.hostileAlertsV2} alerte(s) confirmée(s)</>}
+              </span>
             </li>)}
         </ol>
       </section>}

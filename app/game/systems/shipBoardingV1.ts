@@ -52,6 +52,8 @@ export interface ShipBoardingResultV1 {
   returnedToAirlock?: boolean;
   /** Count of unique enemy AI alerts actually raised in HuntCanvas. */
   hostileAlertsV2?: number;
+  /** Actual health and energy at completion of the boarded-hull HuntCanvas. */
+  exitVitalsV2?: MissionResult["boardingExitVitalsV2"];
 }
 
 export interface ShipBoardingRequestV1 {
@@ -547,11 +549,17 @@ export function shipBoardingOutcomeV1(
   const violations = new Set(events.filter((event) => event?.kind === "violation").map((event) => event.id));
   const dishonour = Math.round(violations.size * D.dishonourPerViolation);
   const success = result?.outcome === "success";
-  const alerts = Number.isSafeInteger((result as MissionResult)?.boardingHostileAlertsV2) &&
-    Number((result as MissionResult).boardingHostileAlertsV2) >= 0
-    ? { hostileAlertsV2: Number((result as MissionResult).boardingHostileAlertsV2) } : {};
-  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts };
-  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts };
+  const missionResult = result as MissionResult;
+  const alerts = Number.isSafeInteger(missionResult?.boardingHostileAlertsV2) &&
+    Number(missionResult.boardingHostileAlertsV2) >= 0
+    ? { hostileAlertsV2: Number(missionResult.boardingHostileAlertsV2) } : {};
+  const v = missionResult?.boardingExitVitalsV2;
+  const vitals = v && Number.isFinite(v.health) && Number.isFinite(v.maxHealth) &&
+    Number.isFinite(v.energy) && Number.isFinite(v.maxEnergy) &&
+    v.maxHealth > 0 && v.maxEnergy > 0 && v.health >= 0 && v.energy >= 0 &&
+    v.health <= v.maxHealth && v.energy <= v.maxEnergy ? { exitVitalsV2: { ...v } } : {};
+  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts, ...vitals };
+  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts, ...vitals };
 }
 
 /** The two boarding results of the piloted space battle (structural: that module is owned elsewhere). */

@@ -3673,7 +3673,13 @@ function resultFor(
   return {
     missionId: mission.id,
     ...(state.customLevel?.id.startsWith("ship-boarding-")
-      ? { boardingHostileAlertsV2: shipBoardingRaisedAlertsV2.get(state)?.size ?? 0 } : {}),
+      ? {
+          boardingHostileAlertsV2: shipBoardingRaisedAlertsV2.get(state)?.size ?? 0,
+          boardingExitVitalsV2: {
+            health: state.player.health, maxHealth: state.player.maxHealth,
+            energy: state.player.energy, maxEnergy: state.player.maxEnergy,
+          },
+        } : {}),
     insertionOutcome: state.insertion ? huntInsertionOutcome(state.insertion, state.insertionRunId) : undefined,
     ...(state.houndFieldV147 ? { houndV147: houndHuntReportFromFieldV147(state.houndFieldV147) } : {}),
     exploration: normalizeExplorationProgress(state.exploration),

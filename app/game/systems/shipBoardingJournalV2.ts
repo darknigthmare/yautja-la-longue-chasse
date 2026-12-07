@@ -18,6 +18,8 @@ export interface ShipBoardingJournalEntryV2 {
   escapeSeconds: number | null;
   escapeIntegrity: number | null;
   sabotageMethod: "overload" | "charges" | "delayed" | null;
+  /** Optional for historical reports before real HuntCanvas alerts were exposed. */
+  hostileAlertsV2?: number;
 }
 export interface ShipBoardingJournalV2 {
   version: 1;
@@ -45,7 +47,8 @@ const FATES: readonly unknown[] = ["prize", "spared", "destroyed", "undetermined
 const METHODS: readonly unknown[] = ["overload", "charges", "delayed", null];
 
 function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
-  if (!record(raw) || !hasOnly(raw, ENTRY_KEYS)) return false;
+  if (!record(raw) || !(hasOnly(raw, ENTRY_KEYS) || hasOnly(raw, [...ENTRY_KEYS, "hostileAlertsV2"]))) return false;
+  if (Object.hasOwn(raw, "hostileAlertsV2") && !validInteger(raw.hostileAlertsV2, 0, 10000)) return false;
   if (typeof raw.tripId !== "string" || !TRIP.test(raw.tripId) ||
       typeof raw.contactId !== "string" || !ID.test(raw.contactId) || raw.contactId.length > 100 ||
       typeof raw.shipClassId !== "string" || !ID.test(raw.shipClassId) || raw.shipClassId.length > 80 ||
@@ -119,6 +122,8 @@ export function appendShipBoardingJournalV2(
     escapeSeconds: recordInput.result.escapeSeconds ?? null,
     escapeIntegrity: recordInput.result.escapeIntegrity ?? null,
     sabotageMethod: recordInput.result.sabotageMethod ?? null,
+    ...(recordInput.result.hostileAlertsV2 === undefined ? {} :
+      { hostileAlertsV2: recordInput.result.hostileAlertsV2 }),
   };
   if (!validEntry(entry)) return null;
   const previous = inspected.state?.entries ?? [];
