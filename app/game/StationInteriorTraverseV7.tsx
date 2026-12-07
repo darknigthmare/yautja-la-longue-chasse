@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { StationRoomSpecV6, StationRoomV6 } from "./systems/spaceStationPortV6";
+import { stationServicesInRoomV7, stationServiceInReachV7 } from "./systems/stationRoomServicesV7";
 import {
   stationWalkSpawnV7, stationWalkStepV7, stationRoomDoorsV7,
   stationRoomObstaclesV7, stationWalkCanEnterV7, stationWalkNearV7,
@@ -15,21 +16,24 @@ import styles from "./StationInteriorTraverseV7.module.css";
  * Room/visited is saved through V159, while local x/y resets on room entry.
  */
 export default function StationInteriorTraverseV7({
-  room, rooms, disabled, onEnterRoom, onCounterNearChange, onPositionChange,
+  room, rooms, stationId, disabled, onEnterRoom, onCounterNearChange, onPositionChange, onServicesNearChange,
 }:{
   room: StationRoomSpecV6; rooms: readonly StationRoomSpecV6[];
-  disabled: boolean;
+  stationId:string; disabled: boolean;
   onEnterRoom:(roomId:StationRoomV6)=>void;
   onCounterNearChange?: (near:boolean)=>void;
   onPositionChange?: (point:StationWalkPointV7)=>void;
+  onServicesNearChange?: (ids:readonly string[])=>void;
 }) {
   const [position,setPosition]=useState<StationWalkPointV7>(stationWalkSpawnV7);
   const [facing,setFacing]=useState<"left"|"right">("right");
   const keys=useRef(new Set<string>());
   const stage=useRef<HTMLDivElement>(null);
   const counterPrevious=useRef(false);
+  const servicesPrevious=useRef("");
   const obstacles=useMemo(()=>stationRoomObstaclesV7(room.id),[room.id]);
   const doors=useMemo(()=>stationRoomDoorsV7(room,rooms),[room,rooms]);
+  const services=useMemo(()=>stationServicesInRoomV7(stationId,room.id),[stationId,room.id]);
   useEffect(()=>{
     const start=stationWalkSpawnV7();
     setPosition(start);
@@ -37,7 +41,9 @@ export default function StationInteriorTraverseV7({
     keys.current.clear();
     counterPrevious.current=false;
     onCounterNearChange?.(false);
-  },[room.id,onCounterNearChange,onPositionChange]);
+    servicesPrevious.current="";
+    onServicesNearChange?.([]);
+  },[room.id,onCounterNearChange,onPositionChange,onServicesNearChange]);
   useEffect(()=>{
     if(disabled){keys.current.clear();return;}
     let frame=0,last=0;
@@ -67,11 +73,17 @@ export default function StationInteriorTraverseV7({
   const counterNear=room.id==="market"&&stationWalkNearV7(position,{x:360,y:261},85);
   useEffect(()=>{
     onPositionChange?.(position);
+    const nearby=services.filter(service=>stationServiceInReachV7(service,position)).map(item=>item.id);
+    const nearKey=nearby.join("|");
+    if(nearKey!==servicesPrevious.current){
+      servicesPrevious.current=nearKey;
+      onServicesNearChange?.(nearby);
+    }
     if(counterNear!==counterPrevious.current){
       counterPrevious.current=counterNear;
       onCounterNearChange?.(counterNear);
     }
-  },[counterNear,position,onCounterNearChange,onPositionChange]);
+  },[counterNear,position,onCounterNearChange,onPositionChange,onServicesNearChange,services]);
   const parseKey=(name:string):"up"|"down"|"left"|"right"|null=>{
     const k=name.toLowerCase();
     if(["arrowleft","a","q"].includes(k))return "left";
@@ -122,6 +134,12 @@ export default function StationInteriorTraverseV7({
           <span className={styles.doorGlyph}>◈</span>
           <span className={styles.doorLabel}>{door.label}</span>
         </button>)}
+        {services.map(service=><span key={service.id} className={styles.service}
+          data-station-service-beacon={service.id}
+          style={{left:(service.position.x/720*100)+"%",
+            top:(service.position.y/400*100)+"%"}} aria-hidden="true">
+          {service.kind==="repair"?"⚙":"◇"} {service.title}
+        </span>)}
         {room.id==="market"&&<span className={styles.vendor}
           style={{left:"50%",top:"63%"}} aria-hidden="true">
           Comptoir {counterNear?"· À PORTÉE":"· APPROCHER"}
