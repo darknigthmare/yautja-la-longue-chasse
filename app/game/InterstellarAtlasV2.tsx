@@ -10,10 +10,11 @@ import { SHIP_CATALOGUE, shipTopAssetPath } from "./shipCatalogue";
 import { GAME_RESERVE_CATALOGUE_V109 } from "./systems/gameReserveExpeditionV109";
 import { GAME_RESERVE_GRAND_CATALOGUE } from "./systems/gameReserveGrandHunt";
 import { INTERSTELLAR_TEMPORAL_RULES_V2 } from "./systems/interstellarTrafficV2";
+import type { ShipBoardingClosureRecordV9 } from "./systems/shipBoardingAftermathV9";
 import styles from "./InterstellarAtlasV2.module.css";
 const TrophyWallPreyPanelV5 = lazy(() => import("./TrophyWallPreyPanelV5"));
 
-type Tab = "cranes" | "chasses" | "flottes" | "fronts" | "reserves" | "stations" | "chronologie";
+type Tab = "cranes" | "chasses" | "abordages" | "flottes" | "fronts" | "reserves" | "stations" | "chronologie";
 
 export interface InterstellarAtlasV2Props {
   onOpenClanWar?: (planetId?: string) => void;
@@ -22,6 +23,7 @@ export interface InterstellarAtlasV2Props {
   onLocateHunt?: (systemId: string, bodyId: string) => void;
   activeReserveId?: string | null;
   confirmedYear?: number | null;
+  boardingClosuresV9?: readonly ShipBoardingClosureRecordV9[];
 }
 
 const STATIONS = GALAXY_SYSTEM_REGISTRY.flatMap(system =>
@@ -50,6 +52,7 @@ export default function InterstellarAtlasV2({
   onLocateHunt,
   activeReserveId,
   confirmedYear,
+  boardingClosuresV9,
 }: InterstellarAtlasV2Props) {
   const [tab, setTab] = useState<Tab>("cranes");
   const [query, setQuery] = useState("");
@@ -84,6 +87,7 @@ export default function InterstellarAtlasV2({
         {([
           ["cranes", "Origine des crânes"],
           ["chasses", "Sites de chasse"],
+          ["abordages", "Journal d’abordage"],
           ["flottes", "Flottes Yautja"],
           ["fronts", "Guerre des clans"],
           ["reserves", "Réserves de chasse"],
@@ -102,6 +106,36 @@ export default function InterstellarAtlasV2({
           <Suspense fallback={<p role="status">Ouverture des archives des crânes…</p>}>
             <TrophyWallPreyPanelV5 onLocateHunt={onLocateHunt} />
           </Suspense>
+        </div>
+      )}
+
+      {tab === "abordages" && (
+        <div role="tabpanel" className={styles.content} data-space-boardings-v9>
+          <p>Les résultats ci-dessous proviennent des véritables contacts de route réglés en jeu et
+            enregistrés avec leur voyage. Un navire détruit ne devient pas une coque capturée
+            et ne donne aucune prime de prise.</p>
+          <div className={styles.grid}>
+            {(boardingClosuresV9 ?? []).length === 0 && <p>Aucun retour de mission d’abordage n’a encore été archivé.</p>}
+            {(boardingClosuresV9 ?? []).slice().reverse().map(record => (
+              <article key={record.tripId} className={styles.item} data-boarding-closure-v9={record.aftermath.fate}>
+                <span className={styles.stationMark} aria-hidden="true">
+                  {record.aftermath.fate === "destroyed" ? "✶" : record.aftermath.fate === "intact" ? "◇" : "×"}
+                </span>
+                <div>
+                  <h3>{record.aftermath.fate === "destroyed" ? "Réacteur saboté et explosion" :
+                    record.aftermath.fate === "intact" ? "Vaisseau abandonné intact" : "Retraite perdue dans l'explosion"}</h3>
+                  <small>{record.tripId} · {record.contactId} · coque {record.shipClassId}</small>
+                  <p>{record.aftermath.approach === "furtif" ? "Approche furtive" : "Assaut frontal"}
+                    {" · "}Alarmes majeures : {record.aftermath.alarmCount}</p>
+                  <p>{record.aftermath.secondsLeft !== null
+                    ? "Chronomètre à la conclusion : " + record.aftermath.secondsLeft + " s"
+                    : "Navire laissé sans autodestruction"}</p>
+                  <small>Conséquence enregistrée dans le carnet du voyage. Aucun trophée ou vaisseau
+                    historique n’est créé par ce rapport.</small>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
       )}
 
