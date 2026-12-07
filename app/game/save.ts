@@ -2921,7 +2921,9 @@ export function applyMissionResult(
       : undefined,
   );
   const physicalRetreatConfirmedV1 = result.outcome === "abandoned" && result.physicalExtractionV1 === true;
-  const confirmedPreyV1 = physicalRetreatConfirmedV1
+  // The target's observed wounds/death persist after failure; loot and honor
+  // are still governed separately by the actual physical return.
+  const confirmedPreyV1 = result.outcome !== "success"
     ? normalizePreyContinuityV1(result.preyContinuityV1, mission.trophy.id, previous.attempts + 1)
     : null;
   const nextPreyV1 = confirmedPreyV1?.sourceAttempt === previous.attempts ? confirmedPreyV1 : previous.preyContinuityV1;
