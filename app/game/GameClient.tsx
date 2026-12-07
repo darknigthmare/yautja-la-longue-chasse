@@ -6603,6 +6603,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <details open={!newGamePhase} data-full-hunt-briefing>
                 <summary>Briefing complet, objectifs, code et équipement</summary>
                 <p>{selectedMission.briefing}</p>
+                {save.missionProgress[selectedMission.id].preyContinuityV1 && (() => {
+                  const trace = save.missionProgress[selectedMission.id].preyContinuityV1!;
+                  return <p className="source-badge" data-hunt-prey-continuity>
+                    Piste ancienne · {trace.disposition === "unclaimed" ? "Dépouille non récupérée" :
+                      trace.disposition === "escaped" ? "Cible blessée ayant quitté l'arène" :
+                      "Cible blessée lors de la dernière rencontre"} ·
+                    {" "}État vital relevé : {Math.round(trace.healthFraction * 100)} % ·
+                    {" "}Le même individu reste à retrouver dans le secteur.
+                  </p>;
+                })()}
                 {save.missionProgress[selectedMission.id].lastPhysicalRetreatV1 && (() => {
                   const retreat = save.missionProgress[selectedMission.id].lastPhysicalRetreatV1!;
                   return <p className="source-badge" data-hunt-retreat-memory>
@@ -7947,6 +7957,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             houndV147={activeKennelHoundV147(save, huntResumePayload?.insertionShipId ?? selectedShipId)}
             firstHuntGuideEnabled={selectedMission.id === "jungle-vey" && save.missionProgress["jungle-vey"].status !== "completed"}
             encounterRun={save.missionProgress[selectedMission.id].attempts}
+            preyContinuityV1={activeMissionSave.missionProgress[selectedMission.id].preyContinuityV1 ?? null}
             insertionPlan={huntResumePayload?.insertionPlan}
             insertionRunId={huntResumePayload?.insertionRunId}
             insertionShipId={huntResumePayload?.insertionShipId}
