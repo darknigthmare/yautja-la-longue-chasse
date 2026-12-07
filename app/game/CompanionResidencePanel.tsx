@@ -103,7 +103,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         <GalacticChronologyPanelV1 save={save} />
         <details className={styles.preparation} data-historical-companion-deadlines-v13>
           <summary>Échéances et loyautés historiques · {historicalDeadlines.status === 'ready'
-            ? historicalDeadlines.entries.filter(entry => entry.state !== 'archived').length
+            ? historicalDeadlines.entries.filter(entry => entry.state === 'active' || entry.state === 'contact' || entry.state === 'suspended').length
             : '—'} dossier(s)</summary>
           {historicalDeadlines.status === 'pre-space' && <p>La date de campagne n'est pas établie avant le premier voyage spatial réellement enregistré. Aucun compte à rebours inventé.</p>}
           {historicalDeadlines.status === 'invalid-save' && <p role="status">Les registres historiques ne peuvent pas être lus en sécurité. Vérifie la sauvegarde avant de décider d'une transition.</p>}
@@ -114,10 +114,11 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
                 data-historical-deadline-id={entry.id} data-historical-deadline-state={entry.state}>
                 <strong>{entry.name}</strong> · {entry.film} · échéance {entry.fateYear}.
                 {' '}{entry.state === 'archived' ? 'Départ déjà archivé.'
+                  : entry.state === 'pending-reconciliation' ? 'Échéance atteinte mais ancienne sauvegarde non réconciliée : départ à confirmer avant une nouvelle progression.'
                   : entry.state === 'contact' ? 'Reconnaissance acceptée, pas encore recruté.'
                   : entry.state === 'suspended' ? 'Accord suspendu : pas de combattant actif.'
                   : 'Compagnon en service temporaire.'}
-                {entry.state !== 'archived' && <span> Seuil dans {entry.arrivalsRemaining} arrivée(s) spatiale(s) achevée(s) sur la ligne principale.</span>}
+                {entry.state !== 'archived' && entry.state !== 'pending-reconciliation' && <span> Seuil dans {entry.arrivalsRemaining} arrivée(s) spatiale(s) achevée(s) sur la ligne principale.</span>}
                 {entry.nextArrivalCrossesThreshold && <strong> Le prochain voyage achevé franchit son échéance.</strong>}
                 {entry.loyaltyTotal > 0 && <span> Loyauté : {entry.loyaltyCompleted} / {entry.loyaltyTotal} chapitres conclus.
                   {entry.loyaltyPendingDebrief ? ' Débrief à terminer aux archives avant le départ.'
@@ -302,6 +303,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     {historicalDeadline && <p className={styles.requirement}
       data-historical-loyalty-deadline={historicalDeadline.id}>
       {historicalDeadline.state === 'archived' ? 'Archive de départ : les preuves restent conservées.' :
+        historicalDeadline.state === 'pending-reconciliation' ? 'Échéance atteinte, mais départ historique encore à réconcilier dans la sauvegarde.' :
         historicalDeadline.state === 'suspended' ? 'Accord suspendu : ce combattant n’est plus en service.' :
         'Échéance dans ' + historicalDeadline.arrivalsRemaining + ' arrivée(s) achevée(s).'}
       {' '}Chapitres personnels conclus : {historicalDeadline.loyaltyCompleted} / {historicalDeadline.loyaltyTotal}.
