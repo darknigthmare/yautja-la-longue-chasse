@@ -14,6 +14,7 @@ import residentHoundArt from './data/residentHoundArtV147.json';
 import { isResidentHoundIdV147 } from './systems/huntingHoundsV147';
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
 import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './systems/acolyteProfilesV1';
+import { isRareHuntCompanionV1 } from './systems/rareHuntCompanionsV1';
 import type { ClanShipNpcId } from './systems/clanShipOperations';
 import { projectShipInterior25d } from './systems/shipInterior25d';
 import {
@@ -115,14 +116,20 @@ function ResidentActor({ entry, site }: { entry: CompanionPresence; site: Compan
   const definition = entry.definition;
   const art = definition.source === 'pilot' ? pilotArt[definition.id as CompanionPilotId] : null;
   const isAcolyte = isAcolyteCandidateV1(definition.id);
-  if (definition.source === 'pilot' && !art && !isAcolyte) return null;
+  const isRare = isRareHuntCompanionV1(definition.id);
+  if (definition.source === 'pilot' && !art && !isAcolyte && !isRare) return null;
   const width = site === 'personal' ? 108 : 120;
   const height = site === 'personal' ? 147 : 168;
   return <div className={styles.resident} data-companion-avatar={entry.id} data-companion-actor-location={entry.location}
-    data-companion-motion={definition.source === 'triad' || isAcolyte ? 'existing-rig-idle' : 'static'} role="img" aria-label={`${definition.name} · ${locationLabel[entry.location]}`}>
+    data-companion-motion={definition.source === 'triad' || isAcolyte || isRare ? 'existing-rig-idle' : 'static'} role="img" aria-label={`${definition.name} · ${locationLabel[entry.location]}`}>
     <span className={styles.actorShadow} aria-hidden="true" />
     {isAcolyte && <HunterRigPreview appearance={acolyteAppearanceV1(definition.id as 'cadet-sable' | 'cadet-cendre')}
       {...acolyteLoadoutV1(definition.id as 'cadet-sable' | 'cadet-cendre')}
+      size={width} pose="idle" phase={0} speed={0} facing={1}
+      label={definition.name} style={{ position: 'absolute', left: -width / 2,
+        top: -width * HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width }} />}
+    {isRare && <HunterRigPreview appearance={expeditionMemberAppearance(definition.id as ExpeditionMemberId)}
+      {...expeditionMemberLoadout(definition.id as ExpeditionMemberId)}
       size={width} pose="idle" phase={0} speed={0} facing={1}
       label={definition.name} style={{ position: 'absolute', left: -width / 2,
         top: -width * HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width }} />}
