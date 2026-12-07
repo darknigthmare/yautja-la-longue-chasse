@@ -1,5 +1,7 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element -- native alpha ship previews use catalogue art */
+
 import { useMemo, useState } from "react";
 import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
 import { WAR_PLANETS_V96 } from "./systems/clanWarPlanetsV96";
