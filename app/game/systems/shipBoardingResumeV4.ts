@@ -126,12 +126,15 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
       !finite(raw.shipSeparation, 0, raw.requiredSeparation) ||
       !finite(raw.playerHullPercent, 0, 100) || !boundedText(raw.event, 600)) return false;
   if (raw.mission === "return" && (raw.sabotageArmed || raw.secondsTotal !== 0 ||
-      raw.secondsLeft !== 0 || raw.armingRequiredSeconds !== 0)) return false;
+      raw.secondsLeft !== 0 || raw.armingRequiredSeconds !== 0 ||
+      raw.armingAt !== 0 || raw.armingSeconds !== 0)) return false;
   if (raw.mission === "sabotage" &&
       (raw.armingRequiredSeconds <= 0 || raw.secondsTotal <= 0 ||
         (!raw.sabotageArmed && raw.secondsLeft !== raw.secondsTotal))) return false;
   if (raw.hatchSealed && (raw.progress !== raw.distance ||
       raw.hatchSeconds < raw.hatchRequiredSeconds)) return false;
+  if (raw.shipSeparation >= raw.requiredSeparation ||
+      (!raw.hatchSealed && raw.hatchSeconds >= raw.hatchRequiredSeconds)) return false;
   if (!raw.hatchSealed && raw.shipSeparation !== 0) return false;
   const route = raw.route;
   if (!Array.isArray(route) || route.length < 3 || route.length > 20) return false;

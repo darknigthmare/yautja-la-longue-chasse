@@ -3060,8 +3060,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             !(previous.decision === "sabotage" && checkpoint.decision === "leave" &&
               !previous.escape.sabotageArmed)) ||
           previous.escape.cleared.some(id => !checkpoint.escape.cleared.includes(id)) ||
-          previous.escape.contacts.some(contact => contact.status !== "active" &&
-            checkpoint.escape.contacts.some(next => next.id === contact.id && next.status === "active"))) {
+          previous.escape.integrity < checkpoint.escape.integrity - .001 ||
+          previous.escape.playerHullPercent !== checkpoint.escape.playerHullPercent ||
+          previous.escape.shipSeparation > checkpoint.escape.shipSeparation ||
+          JSON.stringify(previous.escape.route) !== JSON.stringify(checkpoint.escape.route) ||
+          previous.escape.contacts.length !== checkpoint.escape.contacts.length ||
+          previous.escape.contacts.some(contact => {
+            const next = checkpoint.escape.contacts.find(item => item.id === contact.id);
+            return !next || (contact.status !== "active" && next.status === "active");
+          })) {
         setToast("Reprise refusée : ce point reviendrait avant un événement irréversible.");
         return false;
       }
