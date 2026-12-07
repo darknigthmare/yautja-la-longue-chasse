@@ -143,6 +143,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
   const PIXELS_PER_WORLD_UNIT = .43;
   const screenX = (routeX: number) =>
     "calc(36% + " + ((routeX - state.progress) * PIXELS_PER_WORLD_UNIT).toFixed(2) + "px)";
+  const atDockingHatch = state.progress >= state.distance && state.status === "running";
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
   const contact = state.contacts.find(enemy => enemy.status === "active" &&
@@ -196,6 +197,13 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
         <strong>{state.sabotageArmed ? asTime(state.secondsLeft) : "EN ATTENTE"}</strong>
       </div>}
     </div>
+    {atDockingHatch && <div className={styles.escapeDocking} data-boarding-airlock-interlock>
+      <strong>Sas d'amarrage — fermeture manuelle</strong>
+      <span>Maintiens E / A pour fermer la trappe, égaliser la pression et rejoindre ton propre navire.
+        L'explosion reste possible tant que le sas n'est pas verrouillé.</span>
+      <progress aria-label="Fermeture du sas d'amarrage"
+        value={state.hatchSeconds} max={state.hatchRequiredSeconds} />
+    </div>}
     {paused && <div className={styles.escapePaused} role="status">
       <strong>Évacuation suspendue</strong>
       <span>Le chronomètre et les dangers sont gelés. Appuie sur Échap, Start ou Reprendre.</span>
@@ -284,7 +292,8 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       <span className={styles.escapeActor} style={{ left: state.progress / state.distance * 100 + "%" }} aria-hidden="true" />
     </div>
     <div className={styles.escapeEvent} role="status">
-      <strong>{blockingHazard ? blockingHazard.label + " · Maintenir Interaction pour dégager le passage." :
+      <strong>{atDockingHatch ? "Sas atteint · fermeture et pressurisation encore nécessaires." :
+        blockingHazard ? blockingHazard.label + " · Maintenir Interaction pour dégager le passage." :
         pending?.kind === "steam" && Math.abs(pending.at - state.progress) < 150 ?
           "Attention : vapeur brûlante dans la coursive." :
         pending?.kind === "sentry" && Math.abs(pending.at - state.progress) < 180 ?
@@ -311,6 +320,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     </div>
     <p className={styles.escapeHelp}>Maintiens D ou → pour avancer, Maj pour sprinter, E près d'une porte pour l'ouvrir.
       Échap ou Start permet de suspendre et reprendre la simulation sans perdre le temps restant.
+      Arrivé au sas, maintiens E / A pour sceller la trappe avant le départ.
       Manette : stick horizontal, gâchette droite, A pour interagir, X pour repousser, LB pour se camoufler.
       Maintiens C pour traverser une tourelle en restant invisible, mais conserve suffisamment d'énergie.
       Les touches tactiles se maintiennent.

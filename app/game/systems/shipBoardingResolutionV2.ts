@@ -65,6 +65,11 @@ export interface BoardingEscapeStateV2 {
   cuttingSeconds: number;
   secondsTotal: number;
   secondsLeft: number;
+  /** Closing the target hull's hatch and cycling the hunter ship's airlock
+   * are real interactions, not an automatic award for reaching the x marker. */
+  hatchSeconds: number;
+  hatchRequiredSeconds: number;
+  hatchSealed: boolean;
   event: string;
 }
 export interface BoardingEscapeInputV2 {
@@ -194,6 +199,7 @@ export function prepareBoardingEscapeV2(
     distance, progress: startProgress, integrity, energyPercent, cloaked: false,
     hostileAlerts: Math.max(0, Math.min(10000, Math.floor(hostileAlerts) || 0)), cuttingSeconds: 0,
     secondsTotal, secondsLeft: secondsTotal,
+    hatchSeconds: 0, hatchRequiredSeconds: 1.65, hatchSealed: false,
     event: "Rejoins la console réelle des machines pour armer le sabotage. Le compte à rebours n'a pas commencé.",
   };
 }
@@ -328,9 +334,20 @@ export function stepBoardingEscapeV2(
   if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
     sabotageArmed, armingSeconds,
     status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
-  if (progress >= state.distance) return { ...state, secondsLeft, integrity, progress: state.distance,
-    cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds,
-    cuttingSeconds: 0, status: "docked", event: "Sas atteint. Le chasseur remonte à bord." };
+  if (progress >= state.distance) {
+    // At the return lock the player must consciously secure the hatch. During
+    // sabotage the countdown remains live until the hatch is sealed: arriving
+    // with 0.2 s remaining is NOT an automatic escape.
+    const hatchSeconds = input.interact
+      ? Math.min(state.hatchRequiredSeconds, state.hatchSeconds + dt) : 0;
+    const hatchSealed = hatchSeconds >= state.hatchRequiredSeconds;
+    return { ...state, secondsLeft, integrity, progress: state.distance,
+      cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds,
+      cuttingSeconds: 0, hatchSeconds, hatchSealed,
+      status: hatchSealed ? "docked" : "running",
+      event: hatchSealed ? "Sas pressurisé et verrouillé. Le chasseur embarque ; les amarres peuvent être larguées." :
+        "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
+  }
   return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
     contacts, sabotageArmed, armingSeconds, event };
 }
@@ -346,6 +363,9 @@ export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {
     state.route[0]?.from === 0 && end?.to === state.distance &&
     state.hazards.every(hazard => state.cleared.includes(hazard.id)) &&
     state.contacts.every(hostile => hostile.status !== "active") &&
+    state.hatchSealed === true &&
+    state.hatchSeconds >= state.hatchRequiredSeconds &&
+    state.hatchRequiredSeconds >= 1 &&
     (state.mission !== "sabotage" || state.sabotageArmed);
 }
 

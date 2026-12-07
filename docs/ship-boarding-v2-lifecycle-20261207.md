@@ -262,3 +262,17 @@ Le bouton de repli planétaire est masqué dans ces seuls niveaux : l'action
 depuis la position réelle du chasseur. Les autres chasses conservent
 le système SYS-01. Le workflow ciblé inclut la vérification de ces
 deux contrats.
+
+## V3.4 — interverrouillage physique du sas de retour
+
+Atteindre la dernière coordonnée du chemin ne suffit plus : une fois
+au sas d'amarrage du vaisseau du joueur, il faut maintenir l'interaction
+pour verrouiller la trappe et accomplir le cycle de pression (~1,65 s).
+Si le joueur relâche, l'interverrouillage repart de zéro.
+
+Le compte à rebours continue même après l'arrivée au sas jusqu'à
+sa fermeture réelle. Une détonation pendant ce cycle provoque une
+défaite ; aucun succès n'est accordé par une simple arrivée à
+l'extrémité du niveau. Le cycle est aussi nécessaire aux prises et
+retraits non sabotés. Les contrôles clavier / manette / tactile
+sont déjà communs au bouton d'interaction existant.

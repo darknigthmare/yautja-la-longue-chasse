@@ -237,3 +237,9 @@
   border:3px solid #b68b53; display:grid; place-items:center; font-size:26px;
   color:#e7bc7a; box-shadow:0 0 25px #c0854966; pointer-events:none; }
 .escapeClock strong { overflow-wrap:anywhere; }
+
+/* Actual airlock interlock: countdown continues until pressure cycle completes. */
+.escapeDocking { border:1px solid #aeb8a1; padding:13px 15px; margin:9px 0;
+ background:linear-gradient(100deg,#1d3430,#1d2527); display:grid; gap:7px; color:#e4eedc; }
+.escapeDocking span { font-size:.86rem; line-height:1.55; }
+.escapeDocking progress { display:block; width:100%; max-width:410px; accent-color:#b9e3bc; }

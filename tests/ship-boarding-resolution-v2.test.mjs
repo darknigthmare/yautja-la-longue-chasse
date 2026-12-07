@@ -283,3 +283,39 @@ test("a physical live spawn never clears future hazards and rejects a mismatched
     { x: 1800, worldWidth: 4100 });
   assert.equal(mismatched.progress, 0);
 });
+
+test("reaching the original airlock is not boarding: hatch and pressure cycle require input", () => {
+  let state = m.prepareBoardingReturnV2(DECKS, 12, "stealth");
+  for(let i=0;i<500 && state.progress < state.distance;i++){
+    state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true},.1);
+  }
+  assert.equal(state.progress,state.distance);
+  assert.equal(state.status,"running");
+  assert.equal(state.hatchSealed,false);
+  assert.equal(m.boardingEscapeDockedV2(state),false);
+  assert.throws(()=>m.resolveBoardingDepartureV2(base,"claim","stealth",state));
+  for(let i=0;i<40 && state.status==="running";i++){
+    state=m.stepBoardingEscapeV2(state,{interact:true},.1);
+  }
+  assert.equal(state.status,"docked");
+  assert.equal(state.hatchSealed,true);
+  assert.equal(m.boardingEscapeDockedV2(state),true);
+});
+
+test("letting go during hatch cycle resets interlock and prevents a fake escape",()=>{
+  let state={...m.prepareBoardingReturnV2(DECKS,12,"stealth"),progress:3100};
+  state=m.stepBoardingEscapeV2(state,{interact:true},.1);
+  assert.ok(state.hatchSeconds>0);
+  state=m.stepBoardingEscapeV2(state,{},.1);
+  assert.equal(state.hatchSeconds,0);
+  assert.equal(state.status,"running");
+});
+
+test("reactor blast can catch player at the hatch during the last pressure seconds",()=>{
+  let state=m.prepareBoardingEscapeV2(DECKS,12,"charges","stealth");
+  state={...state,progress:state.distance,sabotageArmed:true,secondsLeft:.2};
+  for(let i=0;i<10 && state.status==="running";i++)state=m.stepBoardingEscapeV2(state,{interact:true},.1);
+  assert.equal(state.status,"lost");
+  assert.equal(state.hatchSealed,false);
+  assert.equal(m.resolveBoardingDepartureV2(base,"sabotage","stealth",state).outcome,"lost");
+});
