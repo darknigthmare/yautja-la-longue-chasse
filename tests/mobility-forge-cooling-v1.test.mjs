@@ -20,7 +20,7 @@ const base=(cooling=0)=>{
   return {createdAt:OWNER,prologue:null,profile:{clanMarks:1200,rankId:'blooded',honor:300},mobilityV1:state};
 };
 const run=(save,overrides={})=>m.actMobility(save,{
-  type:'claim-forge-cooling',runId:save.mobilityV1.forgeDelivery.runId,
+  type:'claim-forge-cooling',runId:save.mobilityV1.forgeDelivery?.runId ?? 1,
   expectedRevision:save.mobilityV1.revision,ownerCreatedAt:OWNER,...overrides,
 });
 test('a completed physical Forge delivery offers one salvage cooling module on the same bike',()=>{
@@ -65,7 +65,8 @@ test('the reward cannot overfill cooling cap or bypass garage repairs and unsett
   assert.equal(m.mobilityForgeCoolingOfferV1(base(3).mobilityV1).eligible,false);
   assert.equal(run(base(3)).accepted,false);
   const busy=base();
-  busy.mobilityV1.active={id:1,modelId:BIKE,loaned:false,
+  busy.mobilityV1.nextRunId=3;
+  busy.mobilityV1.active={id:2,modelId:BIKE,loaned:false,
     course:{x:140,y:490,heading:0,speed:0,tick:0,energy:67,heat:0,condition:83,
       distance:0,impacts:0,hitCooldown:0,npcTicks:[0,0],checkpoint:0,cargoKg:0,cargoDelivered:false,overheated:false}};
   assert.equal(m.inspectMobilityLedger(busy.mobilityV1,OWNER).status,'valid');
