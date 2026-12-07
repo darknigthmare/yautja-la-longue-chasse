@@ -71,6 +71,7 @@ import { huntCustomLevelBindingV1, huntCustomLevelResumeIssueV1, resolveHuntWorl
   type HuntCustomLevelBindingV1, type HuntCustomLevelV1 } from "./systems/huntCustomLevelV1";
 import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
 import { drawShipBoardingInteriorV5 } from "./shipBoardingInteriorDrawV5";
+import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./systems/shipPressureNetworkV8";
 import { drawTrophyWallCreatureV6 } from "./trophyWallCreatureV6";
 import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
@@ -5625,7 +5626,10 @@ function renderGame(
   if (state.customLevel?.shipInterior) {
     drawShipBoardingInteriorV5(context, state.customLevel.shipInterior,
       cameraX, cameraY, state.elapsed, VIEW_WIDTH, reducedMotion,
-      assets.shipBoardingInteriorV5);
+      assets.shipBoardingInteriorV5,
+      shipPressureNetworkV8(state.customLevel.shipInterior,
+        state.customLevel.terrain?.primitives??[],
+        state.customTerrainV1?.state.openedAt??{},state.elapsed));
   }
   if (assets.background && !customBackdropV1) {
     const image = assets.background;
@@ -12281,8 +12285,16 @@ function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, d
     }
   }
   player.x = clamp(player.x, 0, state.world.width - player.width);
-  if (frame.damagePerSecond > 0 && !trophyExtractionProtected(state)) {
-    state.environmentDamage += frame.damagePerSecond * delta;
+  const pressureAtHunter = state.customLevel?.shipInterior
+    ? shipPressureAtWorldX_V8(
+        state.customLevel.shipInterior,
+        shipPressureNetworkV8(state.customLevel.shipInterior,primitives,frame.state.openedAt,state.elapsed),
+        player.x+player.width/2,
+      )
+    : null;
+  const totalEnvironmentalDamage=frame.damagePerSecond+(pressureAtHunter?.respiratoryDamagePerSecond??0);
+  if (totalEnvironmentalDamage > 0 && !trophyExtractionProtected(state)) {
+    state.environmentDamage += totalEnvironmentalDamage * delta;
     if (state.environmentDamage >= 1 && player.invulnerability <= 0) {
       const damage = state.environmentDamage;
       state.environmentDamage = 0;
