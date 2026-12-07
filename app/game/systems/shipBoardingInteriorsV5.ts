@@ -1,0 +1,188 @@
+import {
+  createShipBoardingV1,
+  type ShipBoardingRequestV1, type ShipBoardingV1,
+} from "./shipBoardingV1";
+import { validateHuntCustomLevelV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
+import {
+  validateShipInteriorPlanV5,
+  type ShipInteriorPlanV5, type BoardingRoomKindV5, type BoardingFixtureKindV5,
+  type BoardingRoomV5, type BoardingFixtureV5,
+} from "./shipInteriorPlanV5";
+import type { WorldPlatform, WorldClimbable, CoverNode } from "./worldBlueprints";
+
+/**
+ * Extended, ACTUAL geometry and scene plans for ship boarding.
+ * Reuses V1's deterministic source-room order and live enemy wave mechanics;
+ * adds physical raised walkways, ladders and covers per compartment.
+ * Other fixtures are drawn in the game but NOT fake solid locked doors.
+ *
+ * The original V1 factory is left stable for preexisting saved combat runs.
+ * All new actual boarding screens use this richer layout and validated IDs.
+ */
+export interface DeepShipBoardingV5 extends ShipBoardingV1 {
+  interior: ShipInteriorPlanV5;
+}
+
+const roomKindFor = (source: string, secondary: boolean, direction: "attack" | "defence"): BoardingRoomKindV5 => {
+  switch (source) {
+    case "airlock": case "breach": return "airlock";
+    case "exit-airlock": return "extraction";
+    case "quarters": return secondary ? "medbay" : "crew";
+    case "corridor": return secondary ? "armory" : "corridor";
+    case "crawlway": return secondary ? "maintenance" : "engineering";
+    case "cargo-bay": return secondary ? "hangar" : "cargo";
+    case "engine-room": return "reactor";
+    case "trophy-hall": return "trophy";
+    case "bridge": return "bridge";
+    default: return direction === "defence" ? "brig" : "corridor";
+  }
+};
+const labels: Readonly<Record<BoardingRoomKindV5, string>> = {
+  airlock: "Sas de pression", crew: "Quartiers d'équipage", corridor: "Coursive d'accès",
+  maintenance: "Conduit de maintenance", hangar: "Hangar de navettes",
+  cargo: "Soute de fret", medbay: "Infirmerie",
+  armory: "Armurerie du bord", reactor: "Cœur du réacteur",
+  bridge: "Passerelle tactique", trophy: "Mausolée des trophées",
+  brig: "Cellules sécurisées", engineering: "Maintenance des propulseurs",
+  extraction: "Sas de retour",
+};
+const propsFor = (kind: BoardingRoomKindV5): readonly BoardingFixtureKindV5[] => {
+  switch (kind) {
+    case "airlock": return ["bulkhead", "pressure-panel", "sensor"];
+    case "extraction": return ["bulkhead", "emergency-light", "pressure-panel"];
+    case "crew": return ["crew-locker", "cryopod", "sensor"];
+    case "corridor": return ["sensor", "duct", "bulkhead"];
+    case "maintenance": return ["duct", "repair-rig", "sensor"];
+    case "engineering": return ["repair-rig", "duct", "pressure-panel"];
+    case "hangar": return ["shuttle", "cargo-crate", "holo-console"];
+    case "cargo": return ["cargo-crate", "containment-capsule", "sensor"];
+    case "medbay": return ["med-table", "cryopod", "pressure-panel"];
+    case "armory": return ["hunting-rack", "crew-locker", "holo-console"];
+    case "reactor": return ["reactor-core", "repair-rig", "pressure-panel"];
+    case "bridge": return ["holo-console", "sensor", "tribal-glyph"];
+    case "trophy": return ["trophy-case", "bone-display", "tribal-glyph"];
+    case "brig": return ["containment-capsule", "bulkhead", "sensor"];
+  }
+};
+
+function createPlanV5(base: ShipBoardingV1): ShipInteriorPlanV5 {
+  const rooms: BoardingRoomV5[] = [];
+  let cursor = 0;
+  base.briefing.decks.forEach((deck, deckIndex) => {
+    const canSplit = deck.width >= 700 && deckIndex > 0 &&
+      deckIndex < base.briefing.decks.length - 2;
+    const portions = canSplit ? [Math.round(deck.width * 0.53), deck.width - Math.round(deck.width * 0.53)] : [deck.width];
+    portions.forEach((width, part) => {
+      const kind = roomKindFor(deck.kind, part > 0, base.briefing.direction);
+      const heavy = kind === "reactor" || kind === "trophy" || kind === "bridge";
+      const room: BoardingRoomV5 = {
+        id: "room-" + deckIndex + "-" + part,
+        sourceDeck: deck.kind, kind, title: labels[kind],
+        startX: cursor, width,
+        deckLevel: heavy ? "command" : part === 1 ? "upper" : "lower",
+        resistance: heavy ? "heavy" : kind === "armory" || kind === "hangar" ? "medium" : "light",
+        atmosphere: kind === "reactor" || kind === "engineering" ? "low-pressure" :
+          kind === "cargo" || kind === "brig" ? "contaminated" : "stable",
+        objectives: kind === "trophy" ? ["Observer les prises", "Préserver le code Yautja"] :
+          kind === "reactor" ? ["Contourner les fuites", "Garder le cœur stable"] :
+          kind === "hangar" ? ["Traverser les navettes", "Éviter le tir croisé"] :
+          kind === "bridge" ? ["Défaire le chef du bord", "Rejoindre le sas"] :
+          kind === "medbay" ? ["Sécuriser les systèmes médicaux"] :
+          kind === "airlock" ? ["Contrôler le sas"] : ["Observer la trajectoire ennemie"],
+      };
+      rooms.push(room);
+      cursor += width;
+    });
+  });
+  const fixtures: BoardingFixtureV5[] = [];
+  for (const room of rooms) {
+    const props = propsFor(room.kind);
+    props.forEach((kind, index) => {
+      const width = kind === "shuttle" ? 140 : kind === "reactor-core" ? 105 :
+        kind === "trophy-case" ? 105 : kind === "holo-console" ? 80 :
+        kind === "bulkhead" ? 44 : 70;
+      const x = Math.round(room.startX + 25 + index * (room.width - 100) / 3);
+      fixtures.push({
+        id: room.id + "-fixture-" + index,
+        roomId: room.id,
+        kind, x, y: kind === "duct" ? 215 :
+          kind === "emergency-light" ? 180 : kind === "tribal-glyph" ? 250 : 425,
+        width, height: kind === "shuttle" ? 95 : kind === "reactor-core" ? 170 : 115,
+        collisionOwner: "visual",
+      });
+    });
+  }
+  return {
+    version: 1, classId: base.briefing.shipClassId, direction: base.briefing.direction,
+    width: base.level.world.width, rooms, fixtures,
+    doorways: rooms.slice(0, -1).map((room, index) => ({
+      x: room.startX + room.width, leftRoomId: room.id, rightRoomId: rooms[index + 1].id,
+      locked: false as const,
+    })),
+  };
+}
+
+function addPhysicalCoverAndGalleriesV5(level: HuntCustomLevelV1, plan: ShipInteriorPlanV5): HuntCustomLevelV1 {
+  const platforms: WorldPlatform[] = [...level.world.platforms];
+  const climbables: WorldClimbable[] = [...level.world.climbables];
+  const covers: CoverNode[] = [...level.world.covers];
+  for (const [index, room] of plan.rooms.entries()) {
+    // All gallery collisions are one-way, leaving the full ground route free.
+    // Avoid the first/last rooms and the boss arena to preserve combat timings.
+    if (room.kind === "extraction" || room.kind === "airlock" ||
+        room.kind === "reactor" || room.kind === "bridge" || room.kind === "trophy")
+      continue;
+    if (room.width >= 340 && index % 2 === 0) {
+      const x = room.startX + Math.max(50, Math.round(room.width * 0.24));
+      const y = 362;
+      const width = Math.min(205, Math.round(room.width * 0.48));
+      if (x + width < room.startX + room.width - 28) {
+        platforms.push({
+          id: level.id + "-gallery-" + index, x, y, width, height: 22,
+          material: "metal", routeId: "ground", collision: "one-way",
+          noiseMultiplier: 1.28, trackPersistence: 0.03,
+        });
+        climbables.push({
+          id: level.id + "-ladder-" + index, kind: "ladder",
+          x: x + 24, y, width: 34, height: level.world.floorY - y, routeId: "ground",
+          climbSpeedMultiplier: 1.05, staminaPerSecond: 2,
+          dismounts: [{ x: x + 72, y }],
+        });
+      }
+    }
+    if (room.width >= 300 && room.kind !== "medbay" && room.kind !== "crew") {
+      const x = room.startX + Math.round(room.width * 0.19);
+      covers.push({
+        id: level.id + "-bulkhead-cover-" + index,
+        x, y: level.world.floorY - 79, width: 90, height: 79,
+        routeId: "ground", protection: 0.8, approach: "either", destructible: true,
+      });
+    }
+  }
+  return {
+    ...level,
+    world: { ...level.world, platforms, climbables, covers },
+    shipInterior: plan,
+  };
+}
+
+const cache = new Map<string, DeepShipBoardingV5>();
+const CACHE_LIMIT = 48;
+
+export function createDeepShipBoardingV5(request: ShipBoardingRequestV1): DeepShipBoardingV5 {
+  const base = createShipBoardingV1(request);
+  const key = base.level.id + "|" + base.briefing.shipLabel + "|" + base.briefing.direction;
+  const cached = cache.get(key);
+  if (cached) return cached;
+  const interior = createPlanV5(base);
+  const level = addPhysicalCoverAndGalleriesV5(base.level, interior);
+  const errors = [...base.errors, ...validateShipInteriorPlanV5(interior),
+    ...validateHuntCustomLevelV1(level, {
+      ...base.host,
+      waveIds: base.mission.enemyWaves.map(wave => wave.id),
+    })];
+  const result: DeepShipBoardingV5 = { ...base, level, errors, interior };
+  if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value as string);
+  cache.set(key, result);
+  return result;
+}
