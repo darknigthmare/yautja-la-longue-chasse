@@ -6,11 +6,14 @@ import { galacticChronologyV1, HISTORICAL_AVP_EVENT_YEAR_V1,
 
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1 } from "./systems/knownYoungBloodCompanionsV1";
 import { historicalDeparturePendingV1 } from "./systems/historicalDepartureV1";
+import { temporalCompanionCountdownV1 } from "./systems/temporalCompanionCountdownV1";
 
 /** Read-only clock derived from real completed routes, not the browser time.
  * No date buttons or fake "jump to film" purchases. */
 export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) {
   const t=galacticChronologyV1(save);
+  const threatened=temporalCompanionCountdownV1(save);
+  const urgent=threatened.filter(entry=>entry.priority!=="later");
   const before=t.year!==null&&t.year<HISTORICAL_AVP_EVENT_YEAR_V1;
   const after=t.year!==null&&t.year>=HISTORICAL_AVP_EVENT_YEAR_V1;
   const living=HISTORICAL_FILM_FATES_V1.filter(person=>t.year!==null&&t.year<person.fateYear);
@@ -33,6 +36,35 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
         "Dernier cycle de l'échelle actuellement disponible."}
     </p>
     {t.status!=="mainline" && <p>Termine un accès au voyage spatial et un journal de route valide avant de rencontrer les chasseurs de l'histoire principale.</p>}
+    {!!threatened.length && <section data-personal-quest-deadlines-v1 style={{padding:"12px",
+      border:"1px solid #806d47",borderRadius:6,background:"#1e2728"}}>
+      <strong>Préparer les départs de tes compagnons · {threatened.length} dossier(s)</strong>
+      {!!urgent.length && <p role="status">Attention : {urgent.length} compagnon(s) ou reconnaissance(s) doivent être
+        terminés avant un prochain seuil historique. Tu peux retarder le voyage pour finir leurs missions
+        de loyauté. Un rang qui ne change pas l'année ne déclenche aucune disparition.</p>}
+      <ul>{threatened.map(entry=><li key={entry.id} data-personal-quest-deadline={entry.id}
+        data-departure-priority={entry.priority}
+        style={{padding:"7px 0",borderBottom:"1px solid #42544a"}}>
+        <strong>{entry.name}</strong> — {entry.film}, départ {entry.departureYear}.
+        {" "}{entry.arrivalsRemaining===0
+          ?"Échéance déjà atteinte : départ en attente de réconciliation."
+          : entry.arrivalsRemaining===1
+            ?"Dernier voyage possible : le prochain départ interstellaire déclenchera sa sortie."
+            : entry.arrivalsRemaining+" arrivées spatiales restent avant le seuil."}
+        <div style={{fontSize:12,opacity:.9,marginTop:4}}>
+          {entry.relationship==="accepted-contact"?"Contact personnel en cours. ":
+            "Loyauté "+entry.loyaltyChapter+"/"+entry.loyaltyTotal+" chapitre(s) terminé(s). "}
+          {entry.loyaltyStatus==="awaiting-debrief"?"Débrief en attente aux archives. ":""}
+          {entry.paidBerth?"Alcôve installée ou chantier réservé. ":""}
+          {entry.inFieldRoster?"Présent au roster de chasse. ":""}
+        </div>
+        <div style={{fontSize:12,marginTop:4,color:"#ead9ae"}}>{entry.nextAction}</div>
+        <div style={{fontSize:11,marginTop:4}}>
+          Après son départ, un porteur original de mémoire ({entry.originalMemorySuccessorId})
+          pourra être rencontré sous conditions, sans copie de l'acteur historique.
+        </div>
+      </li>)}</ul>
+    </section>}
     <div data-historical-yautja-phase={t.year===null?"unreached":after?"avp-fate":departed.length?"early-film-events":"alive"}>
       <strong>{t.year===null?"Aucun ancrage galactique attesté":
         before?"Le monde évolue avant le rite AVP de 2004":
