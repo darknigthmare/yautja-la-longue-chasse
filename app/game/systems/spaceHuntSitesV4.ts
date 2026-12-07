@@ -12,7 +12,7 @@ import { trophyWallPreyV5 } from "./trophyWallPreyV5";
  * The species ids already exist in ecology V8 and have native sprite slots.
  * A screen-accurate likeness is a separate art audit, not implied by the id.
  */
-export type SpaceHuntKindV4 = "planet" | "station" | "derelict" | "memory";
+export type SpaceHuntKindV4 = "planet" | "station" | "derelict" | "memory" | "ship";
 export type SpaceHuntReferenceV4 = "none" | "badlands" | "predator-2" | "avp-2004" | "predators-2010"
   | "avpr-2007" | "avp2-primal-hunt";
 
@@ -36,6 +36,10 @@ export interface SpaceHuntSiteV4 {
   original: boolean;
   /** A source skull, only for playable ANALOGUE memory training scenarios. */
   trophySkullId?: string;
+  /** A full native boarding class; allowed only on these authored sites. */
+  shipClassId?: string;
+  /** Verified in-game epoch. An archive year never unlocks a future ship. */
+  requiredEra?: readonly [minYear: number, maxYear: number];
 }
 
 export const SPACE_HUNT_SITES_V4: readonly SpaceHuntSiteV4[] = Object.freeze([
@@ -212,6 +216,36 @@ export const SPACE_HUNT_SITES_V4: readonly SpaceHuntSiteV4[] = Object.freeze([
     objective: "Affronter le dominant dans un environnement contrôlé sans tuer de younglings.",
     reference: "predators-2010", referenceYear: 2010, difficulty: 3, original: true,
   },
+  {
+    id: "sh-future-marine-escort", title: "L'escorte des frontières",
+    systemId: "system-vardos", anchorBodyId: "station-vardos-shipyard",
+    kind: "ship", hostMissionId: "jungle-vey", shipClassId: "escorte-coloniale",
+    waveSpeciesId: "oseris-iv--vey-jungle-marine", bossSpeciesId: "oseris-iv--corporate-juggernaut",
+    description: "Patrouilleur militaire humain original d'une époque future compatible avec les USCM. L'escorte est armée ; aucun civil ni marine historique nommé n'est ajouté au film.",
+    location: "Vardos · escorte militaire interstellaire",
+    objective: "Passer les sas, la soute, l'armurerie et la passerelle ; défier les soldats armés et regagner le vaisseau.",
+    reference: "none", referenceYear: null, requiredEra: [2179, 2204], difficulty: 4, original: true,
+  },
+  {
+    id: "sh-future-synth-freighter", title: "Le transport des automates",
+    systemId: "system-pelagos", anchorBodyId: "station-watcher-platform",
+    kind: "ship", hostMissionId: "jungle-vey", shipClassId: "transport-synth",
+    waveSpeciesId: "acheron-sigma--sentinel-drone", bossSpeciesId: "acheron-sigma--war-construct",
+    description: "Transport civil original désormais isolé et contrôlé par des systèmes de sécurité hors service. Aucun équipage civil n'est une proie.",
+    location: "Pelagos · transport de récupération autonome",
+    objective: "Neutraliser les robots hostiles, accéder au réacteur puis extraire les données de navigation.",
+    reference: "none", referenceYear: null, requiredEra: [2104, 2385], difficulty: 3, original: true,
+  },
+  {
+    id: "sh-renegade-scout", title: "Le rôdeur brouilleur",
+    systemId: "system-cinder", anchorBodyId: "moon-pyre",
+    kind: "ship", hostMissionId: "volcano-bad-blood", shipClassId: "brouilleur-renegat",
+    waveSpeciesId: "cinder-12--bad-blood-initiate", bossSpeciesId: "cinder-12--bad-blood-duelist",
+    description: "Rôdeur original abandonné par des parias armés, remobilisé pour une chasse d'abordage. La criminalité Yautja se décide par jugement réel, pas par silhouette.",
+    location: "Pyre · rôdeur renégat capturé",
+    objective: "Traverser les passerelles, éviter les pièges, affronter le meneur et sortir par le sas de sécurité.",
+    reference: "none", referenceYear: null, difficulty: 4, original: true,
+  },
   ...TROPHY_WALL_HUNTS_V5,
 ]);
 
@@ -242,6 +276,11 @@ export function auditSpaceHuntSitesV4(): readonly string[] {
       issues.push(site.id + ": archive mission needs a reference");
     if (site.trophySkullId && !trophyWallPreyV5(site.trophySkullId))
       issues.push(site.id + ": referenced wall skull is not in the source catalogue");
+    if (site.kind === "ship" && !site.shipClassId)
+      issues.push(site.id + ": a physical ship requires a registered boarding class");
+    if (site.requiredEra && (!Number.isSafeInteger(site.requiredEra[0]) ||
+      !Number.isSafeInteger(site.requiredEra[1]) || site.requiredEra[0] > site.requiredEra[1]))
+      issues.push(site.id + ": invalid era window");
     if (site.kind !== "memory" && site.reference === "badlands" && site.referenceYear !== null)
       issues.push(site.id + ": unproven future canonical year");
   }
