@@ -246,12 +246,14 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       return refuse('Ce rite n’est pas la conclusion de la chasse personnelle de Sevrak.');
     const offer=mobilitySerpentHuntOffer(campaign,state);
     if(!offer.eligible)return refuse(offer.reason);
-    if(!integer(Date.parse(campaign.createdAt),0,1e15))return refuse('Propriétaire de campagne invalide.');
+    const loyalty=inspectCompanionResidence(campaign.companionResidence,campaign.createdAt)
+      .state?.loyalty?.find(entry=>entry.id==='serpent-vanguard');
+    if(!loyalty?.receipts[5]?.completedAt)return refuse('Dernier résultat de chasse introuvable.');
     if(!offer.alreadyOwned)
       state.owned.push({id:SERPENT_HUNT_BIKE_V1,acquiredBy:'quest',
         condition:100,energy:100,bond:0,upgrades:emptyMobilityLevels(),distance:0});
     state.serpentHuntRewardV1={allyId:'serpent-vanguard',questId:command.questId,
-      claimedAt:campaign.createdAt,fulfillment:offer.alreadyOwned?'acknowledged-existing-bike':'granted-bike'};
+      claimedAt:loyalty.receipts[5].completedAt,fulfillment:offer.alreadyOwned?'acknowledged-existing-bike':'granted-bike'};
     message=offer.alreadyOwned
       ? 'Serment du Serpent consigné. Ton engin existant reste unique, avec son usure et ses modules inchangés.'
       : 'Sevrak confie une moto de clan ordinaire. Le véhicule rejoint le garage sans pièces de Viper ni réparations gratuites.';
