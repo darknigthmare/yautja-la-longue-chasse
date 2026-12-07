@@ -3,12 +3,13 @@
 import { useMemo, useState } from "react";
 import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
 import { WAR_PLANETS_V96 } from "./systems/clanWarPlanetsV96";
+import { SHIP_CATALOGUE, shipTopAssetPath } from "./shipCatalogue";
 import { GAME_RESERVE_CATALOGUE_V109 } from "./systems/gameReserveExpeditionV109";
 import { GAME_RESERVE_GRAND_CATALOGUE } from "./systems/gameReserveGrandHunt";
 import { INTERSTELLAR_TEMPORAL_RULES_V2 } from "./systems/interstellarTrafficV2";
 import styles from "./InterstellarAtlasV2.module.css";
 
-type Tab = "fronts" | "reserves" | "stations" | "chronologie";
+type Tab = "flottes" | "fronts" | "reserves" | "stations" | "chronologie";
 
 export interface InterstellarAtlasV2Props {
   onOpenClanWar?: () => void;
@@ -52,6 +53,14 @@ export default function InterstellarAtlasV2({
     WAR_PLANETS_V96.filter(planet => [planet.name, planet.subtitle, planet.landBiome]
       .some(text => text.toLocaleLowerCase("fr").includes(normalized))),
     [normalized]);
+  const filteredFleet = useMemo(() => SHIP_CATALOGUE.filter(ship =>
+    [ship.name, ship.role, ship.media, ship.originLabel, ship.id]
+      .some(value => value.toLocaleLowerCase("fr").includes(normalized))),
+    [normalized]);
+  const fleetPageSize = 10;
+  const fleetPages = Math.max(1, Math.ceil(filteredFleet.length / fleetPageSize));
+  const shownFleet = filteredFleet.slice(Math.min(page, fleetPages - 1) * fleetPageSize,
+    (Math.min(page, fleetPages - 1) + 1) * fleetPageSize);
   const pageSize = 9;
   const pages = Math.max(1, Math.ceil(warPlanets.length / pageSize));
   const shown = warPlanets.slice(Math.min(page, pages - 1) * pageSize, (Math.min(page, pages - 1) + 1) * pageSize);
@@ -67,6 +76,7 @@ export default function InterstellarAtlasV2({
       </header>
       <div role="tablist" className={styles.tabs} aria-label="Catégories de l’atlas interstellaire">
         {([
+          ["flottes", "Flottes Yautja"],
           ["fronts", "Guerre des clans"],
           ["reserves", "Réserves de chasse"],
           ["stations", "Stations & relais"],
@@ -78,6 +88,39 @@ export default function InterstellarAtlasV2({
           </button>
         ))}
       </div>
+
+      {tab === "flottes" && (
+        <div role="tabpanel" className={styles.content} data-theatre-fleets>
+          <div className={styles.toolbar}>
+            <p><strong>{SHIP_CATALOGUE.length} profils de coques</strong> du catalogue de vaisseaux, avec provenance, rôle et vue de dessus enregistrés. Une classe ou une variante n'est pas une coque NPC possédée.</p>
+            <label>Rechercher un modèle
+              <input value={query} onChange={event => { setQuery(event.target.value); setPage(0); }}
+                placeholder="Vaisseau, rôle, œuvre…" />
+            </label>
+          </div>
+          <div className={styles.grid}>
+            {shownFleet.map(ship => (
+              <article key={ship.id} className={styles.item} data-catalogue-ship={ship.id}>
+                <img className={styles.shipPreview} src={shipTopAssetPath(ship.id)}
+                  alt={"Vue de dessus de " + ship.name} loading="lazy" />
+                <div>
+                  <h3>{ship.name}</h3>
+                  <p>{ship.originLabel}</p>
+                  <small>{ship.role} · {ship.media} · {ship.projectOriginal ? "adaptation originale" : ship.canonTier}</small>
+                  <small>{ship.selectable ? "Choix de coque référencé" : "Fiche patrimoniale, non sélectionnable"}</small>
+                </div>
+              </article>
+            ))}
+          </div>
+          {!shownFleet.length && <p>Aucun profil ne correspond à la recherche.</p>}
+          <div className={styles.pagination}>
+            <button type="button" disabled={page === 0} onClick={() => setPage(current => Math.max(0, current - 1))}>Précédent</button>
+            <span>Page {Math.min(page, fleetPages - 1) + 1}/{fleetPages}</span>
+            <button type="button" disabled={page >= fleetPages - 1} onClick={() => setPage(current => Math.min(fleetPages - 1, current + 1))}>Suivant</button>
+          </div>
+          <p className={styles.caution}>Les vrais contacts en vol sont limités aux coques anonymes et aux rencontres autorisées ; les appareils historiques uniques restent dans l'archive tant que leur scénario n'existe pas.</p>
+        </div>
+      )}
 
       {tab === "fronts" && (
         <div role="tabpanel" className={styles.content} data-theatre-fronts>
