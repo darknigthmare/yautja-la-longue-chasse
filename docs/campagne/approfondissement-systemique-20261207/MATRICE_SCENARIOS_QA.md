@@ -1,0 +1,64 @@
+# Matrice de scénarios de vérification — 19 cycles
+
+**À exécuter pendant les PR de code futures ; aucune de ces recettes n'est validée par la seule rédaction du document.** Les IDs de recettes détaillées par système sont dans chaque fiche.
+
+## Scénarios par cycle
+
+| Système | Situation à provoquer | Invariant attendu |
+| --- | --- | --- |
+| SYS-01 | proie fuit, revient ou change de planète | proie unique, piste datée, pas de prime sans trophée |
+| SYS-02 | panne, secours, dérive et atterrissage | coque/destination cohérentes après reprise |
+| SYS-03 | crue et grotte à étages | entrée de retour exacte et sortie valide |
+| SYS-04 | compagnon blessé, capturé et indisponible par époque | une seule instance et arcs de loyauté corrects |
+| SYS-05 | convoi détruit après victoire | pénurie, garnison et frontière cohérentes |
+| SYS-06 | rumeur contredite par preuve | pas de condamnation automatique |
+| SYS-07 | mort en The PIT vs campagne, portage interrompu | règles de mode et corps non dupliqué |
+| SYS-08 | module de canon arraché et réparé | socket, stats et inventaire alignés |
+| SYS-09 | vente puis double validation/reload | stock et débit une seule fois |
+| SYS-10 | monture abandonnée sur planète | position exacte conservée, aucun teleport |
+| SYS-11 | attaque d'un hangar et atelier hors service | service inutilisable tant que dégâts persistent |
+| SYS-12 | mission rapportée par PNJ décédé | rapport alternatif correct, récompense conditionnelle |
+| SYS-13 | alarme inaudible et proie blessée | détection non omnisciente, mémoire cohérente |
+| SYS-14 | replay d'ancienne recette | combat reproductible et récompense unique |
+| SYS-15 | rite échoué puis réussi | certificat à la cérémonie et une seule fois |
+| SYS-16 | disparition canonique puis héritier | personnages distincts, même calendrier |
+| SYS-17 | réseau de sécurité coupé | alerte reste locale, identification conditionnelle |
+| SYS-18 | cutscene passée puis retour navigateur | état final identique sans duplication |
+| SYS-19 | sabotage T=0 avant extraction | dangers réels, pas de victoire fictive ni cargo gratuit |
+
+## Tests croisés obligatoires
+
+1. **Hunt → cargo → economy :** tuer la proie sans prélever ; vérifier qu'aucun trophée n'arrive au clan, puis prélever et embarquer correctement sur nouvelle partie.
+2. **Hunt → honor → rite :** un duel honorable ne délivre pas un rang avant audience et rite ; l'honneur est évalué par preuves et coutume.
+3. **Travel → boarding → economy :** saboter un navire avec des objets dans sa soute ; aucun objet abandonné ne passe dans le cargo du joueur.
+4. **Boarding → stealth → war :** infiltrer furtivement, déclencher une alerte partielle puis un combat ; les témoins identifiés et communications déterminent le degré de représailles, pas le premier mode choisi.
+5. **Exploration → mounts → companions :** monture sans place en navire et compagnon blessé ; le jeu distingue le rapatriement de la personne et celui de l'animal.
+6. **Companion → timeline :** recruter personnage connu, faire loyauté, avancer à son départ du film ; le compagnon ne reste pas disponible ni physiquement dupliqué.
+7. **War → economy → base :** couper convoyage après siège ; l'atelier s'arrête faute de matériaux et une garnison mal ravitaillée se dégrade.
+8. **Injury → Pit → save :** perdre un match de THE PIT en mode non létal ; ne pas créer une mort dans la campagne.
+9. **Quest → memory biomask → honor :** preuve mémoire d'une chasse interdite ; déclencher audience, pas jugement automatique.
+10. **Cinematic → save → continuity :** skipper une fin d'extraction, fermer navigateur puis relancer ; la même issue et les mêmes instances sont conservées.
+11. **Hunt → AI → stealth :** la cible blessée garde une mémoire de tactique mais ne sait pas où se trouve un joueur camouflé hors perception.
+12. **Housing → companions → war :** affecter un compagnon dans un hangar puis l'envoyer sur un front ; sa chambre peut rester mais le PNJ ne s'y tient plus physiquement.
+
+## Barème de qualification et preuves
+
+| Type de preuve | Outils et contenu exigés | Ce que cela n'atteste pas |
+| --- | --- | --- |
+| Statique | lint, typecheck, schéma/links, inventaire de fichiers | Aucun comportement de jeu |
+| Simulation | tests déterministes d'états/événements et sauvegardes | Fluidité, collision réelle, qualité artistique |
+| Intégration | API jeu/save/scene reliées avec débrief correct | Gameplay complet sur matériel cible |
+| Navigateur | parcours au clavier/tactile/manette avec capture vidéo ou log | Exactitude de source d'une image |
+| Art | revue face/profil/dos, proportions, pivots, frame, VFX/source | Compatibilité de sauvegarde ou IA |
+| Performance | mesure FPS/mémoire/chargements sur scènes cibles | Fidélité lore ou intégrité des objectifs |
+
+## Grille des états d'incident
+
+- **Utilisateur ferme pendant une transition :** checkpoint avant/après, aucune double écriture.
+- **Sauvegarde importée d'un lot antérieur :** migration non destructive, aucun compagnon créé sans recrutement.
+- **Événement d'époque concurrent au chargement :** un seul changement de destin, journal horodaté.
+- **DLC désactivé :** identités inconnues conservées sans charger un sprite inexistant ; pas de crash ou remplacement par personnage canon erroné.
+- **Aucun audio et animations réduites :** l'information critique (alarme, compte à rebours, mission) reste accessible en texte/UI.
+- **Navigation bloquée :** collision et génération doivent préserver une issue cohérente ; sinon afficher un échec du scénario avec preuve de blocage en QA.
+- **Inventaire plein :** transfert explicite refusé ou en attente ; jamais une récompense invisible.
+- **Réseau/local multi-onglets :** pas de double transaction/récompense ; suivre le verrou propre au jeu.
