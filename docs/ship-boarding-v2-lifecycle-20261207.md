@@ -140,3 +140,12 @@ désormais cohérents en x et en longueur avec les vrais niveaux.
 ainsi dessinés ne sont encore que des représentations : seule la simulation
 d'évacuation gère la collision des portes et les dégâts des obstacles V2.
 Cela ne constitue pas une relecture complète des acteurs du HuntCanvas.
+
+## V2.5 — identité réelle du vaisseau personnel en cinématique
+
+Le handoff de route transmet le `ShipId` effectivement inscrit dans la
+sauvegarde; la cinématique de désamarrage charge désormais le profil natif
+du catalogue (`shipProfileAssetPath`) et son nom. Les anciennes rencontres
+qui n'ont pas cet identifiant conservent le blockout géométrique.
+Ceci utilise des ressources déjà présentes ; aucune nouvelle image
+film 1:1 n'est prétendue générée.

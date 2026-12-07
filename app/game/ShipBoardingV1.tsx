@@ -2,6 +2,8 @@
 
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./ShipBoardingV1.module.css";
+import ShipHullImage from "./ShipHullImage";
+import { shipForId, shipProfileAssetPath, type ShipId } from "./shipCatalogue";
 import { controlActionShortcut } from "./controlBindingLabels";
 import { useMenuGamepad } from "./useMenuGamepad";
 import { controlBindingsForContext, type ControlBindings } from "./systems/controlBindings";
@@ -31,6 +33,8 @@ export interface ShipBoardingV1Props {
   shipClassId: string;
   seed: number;
   enemyName: string;
+  /** Resolved from the player's actual owned ship; optional for legacy battles. */
+  playerShipId?: ShipId;
   loadout: Loadout;
   inventory: PlayerInventory;
   appearance: HunterAppearance;
@@ -220,7 +224,12 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           result.shipFate === "prize" ? "La prise est remise au clan" : "Le chasseur quitte le bâtiment"}</h2>
         <div className={styles.cinematicSpace} data-destroyed={destroyed}>
           <div className={styles.cinematicEnemyHull} role="img" aria-label={"Coque du " + briefing.shipLabel} />
-          {escaped && <div className={styles.cinematicHunterShip} role="img" aria-label="Vaisseau du chasseur en décollage" />}
+          {escaped && <div className={styles.cinematicHunterShip}
+            data-native-hull={!!props.playerShipId} role="img" aria-label="Vaisseau du chasseur en décollage">
+            {props.playerShipId &&
+              <ShipHullImage src={shipProfileAssetPath(props.playerShipId)}
+                alt={shipForId(props.playerShipId).name} paint={null} />}
+          </div>}
           {destroyed && <div className={styles.cinematicBlast} role="img" aria-label="Explosion de la coque sabotée" />}
         </div>
         <p className={styles.lead} role="status">{!escaped ?
