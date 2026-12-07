@@ -5,7 +5,7 @@
 ## Périmètre effectivement raccordé au runtime
 
 - Pour les **deux missions pilotes uniquement**, la cible Apex a une identité de continuité stable : **l'ID de son trophée de mission**, indépendant du numéro de tentative. Il ne s'agit pas d'un nouvel ennemi généré à chaque visite.
-- Après une **extraction physique confirmée sans victoire Apex**, si le chasseur a réellement combattu ou trouvé sa cible, le résultat peut conserver un état `wounded` (blessée), `escaped` (sortie de l'arène) ou `unclaimed` (morte, mais trophée non prélevé).
+- Après une **rencontre réelle avec la cible non définitivement résolue**, y compris lorsque le chasseur échoue ou abandonne, le résultat peut conserver un état `wounded` (blessée), `escaped` (sortie de l'arène) ou `unclaimed` (morte, mais trophée non prélevé).
 - La fiche persiste dans le **MissionProgress existant** : ID, numéro de tentative, état, ratio de santé, blessure anatomique, position relative dans l'arène, hauteur, nombre de fuites (max. 2), scan observé et horodatage. Elle est bornée, validée et liée à la mission. Les sauvegardes anciennes ne sont pas enrichies rétroactivement.
 - Lors d'une **nouvelle tentative**, cette même cible est replacée dans le boss patrol corridor de son terrain, avec la blessure réelle et la position mémorisée (après fuite : nouvelle position plausible dans le même couloir). Les éléments de jeu l'affichent avec sa santé propre au niveau de difficulté actuel. Les scans et objectifs du nouveau parcours restent à effectuer.
 - Une dépouille non réclamée **reste morte** lors de la reprise. Elle n'est rendue disponible au prélèvement qu'après le parcours de repérage et les objectifs de terrain réels. Aucun deuxième honneur de mise à mort n'est attribué.
@@ -30,19 +30,19 @@ La progression de fuite passe par des **frames simulées** : avertissement, cour
 - **Jamais de duplication :** la cible a un seul ID, elle ne réapparaît pas sur deux cartes ou sur une planète inventée.
 - **Aucune résurrection d'une dépouille non réclamée :** même si la chasse n'a pas été validée, elle reste morte si la proie a été vaincue et que le chasseur est physiquement rentré.
 - **Aucun transport fictif :** une fuite en arène ne devient pas automatiquement un voyage spatial, un enlèvement ou un refuge sur une autre planète.
-- **Aucune trace inventée :** si la cible n'a pas été rencontrée, si elle n'a pas été blessée, si le joueur abandonne immédiatement ou s'il est tué avant le retour, le lot ne fabrique pas une nouvelle mémoire. La vieille trace peut rester connue sans être remplacée.
+- **Aucune trace inventée :** si la cible n'a pas été rencontrée ou blessée, aucun dossier nouveau n'est créé. Une vraie blessure, une vraie fuite ou une vraie mort de la cible reste un fait du monde même si le joueur abandonne ou échoue ; **cela ne rapporte jamais un trophée ni une cargaison sans extraction**.
 - **Exclusion des niveaux hébergés personnalisés :** le pilote s'applique aux missions natives de campagne, pas aux copies de boss utilisées dans d'autres modes.
 - **Checkpoint unique :** `preyFlightV1`, `preyEscapeCountV1` et le nouveau-contact sont stockés dans le checkpoint existant avec validation stricte. Un retour navigateur ne redéclenche pas une fuite déjà accomplie.
 - **Altérations d'art :** les silhouettes, rigs et VFX déjà raccordés demeurent tels quels ; aucune nouvelle animation 1:1, aucune nouvelle tête/sprite ou cutscene n'est revendiquée.
 
 ## Critères d'acceptation prévus
 
-- [ ] R3-A : cible blessée puis retour physique → santé et position conservées à la nouvelle tentative.
+- [ ] R3-A : cible blessée puis retour physique (ou échec) → santé et position conservées à la nouvelle tentative.
 - [ ] R3-B : un boss jamais rencontré ne devient pas un souvenir de chasse.
 - [ ] R3-C : Vey/Cryostalker avertissent, courent réellement puis quittent l'arène, sans mission validée.
 - [ ] R3-D : tirer pendant la fuite peut encore vaincre l'Apex ; l'issue de trophée reste possible.
 - [ ] R3-E : après deux fuites du même individu, la mécanique ne crée pas une boucle sans fin.
-- [ ] R3-F : dépouille non prélevée reste morte et le rituel peut être relancé avec ses prérequis, sans deuxième kill.
+- [ ] R3-F : dépouille non prélevée reste morte même après l’échec du chasseur ; rituel relancé avec ses prérequis, sans deuxième kill ni butin fictif.
 - [ ] R3-G : ancienne sauvegarde et sauvegarde restaurée ne créent pas de proie/individus ni récompenses gratuites.
 - [ ] R3-H : un résultat de succès efface la trace de chasse inachevée.
 - [ ] R3-I : fiche d'une autre mission, tentative future, date mal formée ou données incohérentes refusées à la normalisation.
