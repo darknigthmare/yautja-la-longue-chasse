@@ -62,6 +62,9 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const boarding = useMemo(() => createDeepShipBoardingV5({ direction, shipClassId, seed, enemyName }),
     [direction, shipClassId, seed, enemyName]);
   const { briefing, mission, level, errors, interior } = boarding;
+  const cabinCount = level.terrain?.primitives?.filter(p => p.kind === "ship-cabin-lift").length ?? 0;
+  const breachCount = level.terrain?.primitives?.filter(p => p.kind === "vacuum-leak").length ?? 0;
+  const magneticLiftCount = level.terrain?.primitives?.filter(p => p.kind === "ship-gravlift").length ?? 0;
   const [phase, setPhase] = useState<Phase>("briefing");
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -153,6 +156,12 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       </div>
       <details className={styles.interiorPlan} data-boarding-interior-v5>
         <summary>Plan complet du bord · {interior.rooms.length} compartiments, {interior.doorways.length} passages, {interior.doorways.filter(door => door.locked).length} sas scellés</summary>
+        <p data-board-systems-v8>
+          {cabinCount} cabine(s) mobile(s) · {magneticLiftCount} champ(s) de levage · {breachCount} fuite(s) de pression potentielle(s).
+          Les cabines ont deux arrêts et transportent le chasseur lorsqu'il se tient sur leur plateforme.
+          Les compartiments perdent de l'air si une fuite reste active ; une cloison scellée limite la propagation.
+          Approche la dalle de réparation pour colmater le conduit.
+        </p>
         <p>Les passerelles, échelles, couvertures, portes scellées et dalles de pression sont de vrais éléments du moteur de combat.
           Marche sur la dalle avant le sas pour le déverrouiller ; les panneaux et trophées restent décoratifs.</p>
         <ol>
