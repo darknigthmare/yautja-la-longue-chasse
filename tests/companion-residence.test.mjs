@@ -476,6 +476,18 @@ test('already purchased clan bike is acknowledged without a duplicate or repair'
   assert.equal(mobility.inspectMobilityLedger(gift.state,OWNER).status,'valid');
 });
 
+test('the noncanonical guest alliances observe authored future campaign windows',()=>{
+  let save=withMainlineVoyages(travelled(),20);
+  save={...save,profile:{...save.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:7000}};
+  assert.match(known.knownYoungBloodGateV1(save,'avp-dark-guest'),/2010/);
+  assert.match(known.knownYoungBloodGateV1(save,'phg-exalted-guest'),/2025/);
+  const later2010=withMainlineVoyages(save,36);
+  assert.equal(known.knownYoungBloodGateV1(later2010,'avp-dark-guest'),null);
+  assert.match(known.knownYoungBloodGateV1(later2010,'phg-exalted-guest'),/2025/);
+  const later2025=withMainlineVoyages(save,52);
+  assert.equal(known.knownYoungBloodGateV1(later2025,'phg-exalted-guest'),null);
+});
+
 test('five known Young Blood or memorial candidates preserve historical identities and real availability gates',()=>{
   const candidates=known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1;
   assert.equal(candidates.length,7);
@@ -486,7 +498,7 @@ test('five known Young Blood or memorial candidates preserve historical identiti
   const already=perform(travelled(),{type:'discover'});
   assert.ok(candidates.every(p=>!already.companionResidence.contacts.some(x=>x.id===p.id)),
     'historical characters are not free recruits from an old completed hunt');
-  let eligible=withMainlineVoyages(travelled(),20);
+  let eligible=withMainlineVoyages(travelled(),52);
   eligible={...eligible,profile:{...eligible.profile,honor:7000,rankId:'elite',acquiredRankIdV166:'elite'}};
   for(const profile of candidates){
     assert.equal(known.knownYoungBloodGateV1(eligible,profile.id),null,
@@ -510,7 +522,7 @@ test('five known Young Blood or memorial candidates preserve historical identiti
 
 test('five source-aware acolytes can join native triad only after fresh hunt, choices, real berth and preserves saves',()=>{
   for(const profile of known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1){
-    let save=withMainlineVoyages(travelled(),20);save={...save,profile:{...save.profile,honor:7000,rankId:'elite',acquiredRankIdV166:'elite'}};
+    let save=withMainlineVoyages(travelled(),profile.id==='phg-exalted-guest'?52:profile.id==='avp-dark-guest'?36:20);save={...save,profile:{...save.profile,honor:7000,rankId:'elite',acquiredRankIdV166:'elite'}};
     save=recruitTriad(save);
     save=pilot(save,profile.id);
     assert.equal(save.expeditionRoster.members.some(x=>x.id===profile.id),false,
@@ -540,7 +552,7 @@ test('five source-aware acolytes can join native triad only after fresh hunt, ch
 });
 
 test('known guest Exalted finishes six personal field proofs while retaining identity and right to independence',()=>{
-  let save=travelled();save={...save,profile:{...save.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:7000}};
+  let save=withMainlineVoyages(travelled(),52);save={...save,profile:{...save.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:7000}};
   save=recruitTriad(save);
   save=pilot(save,'phg-exalted-guest');
   save=refit(save,'phg-exalted-guest');
