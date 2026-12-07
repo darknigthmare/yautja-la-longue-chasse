@@ -397,6 +397,14 @@ test('Sevrak pledge grants exactly one ordinary clan bike after six live hunts, 
   assert.equal(gifted.state.serpentHuntRewardV1.questId,quest);
   assert.equal(gifted.state.serpentHuntRewardV1.claimedAt,save.companionResidence.loyalty[0].receipts[5].completedAt);
   assert.equal(mobility.inspectMobilityLedger(gifted.state,OWNER).status,'valid');
+  const missingGiftReceipt=clone(gifted.state);
+  delete missingGiftReceipt.serpentHuntRewardV1;
+  assert.equal(mobility.inspectMobilityLedger(missingGiftReceipt,OWNER).status,'invalid-save',
+    'a quest-owned commercial bike cannot be imported without its authenticated gift receipt');
+  const forgedExisting=clone(gifted.state);
+  forgedExisting.serpentHuntRewardV1.fulfillment='acknowledged-existing-bike';
+  assert.equal(mobility.inspectMobilityLedger(forgedExisting,OWNER).status,'invalid-save',
+    'receipt fulfillment must match the original ownership mode');
   const prepared={...save,mobilityV1:gifted.state};
   const delivery=mobility.actMobility(prepared,{type:'start',modelId:'clan_hoverbike',loaned:false,
     route:'forge-delivery',ownerCreatedAt:OWNER,expectedRevision:gifted.state.revision});
