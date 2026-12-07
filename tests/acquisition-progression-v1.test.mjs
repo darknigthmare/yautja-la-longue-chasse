@@ -275,7 +275,7 @@ test('six planned clan ship classes have unique prototypes, full target stats an
 
 test('known Young Bloods are distinct individuals or alternate guest allies, never purchasable people',()=>{
   const entries=profiles(fresh());
-  assert.equal(api.young.KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length,5);
+  assert.equal(api.young.KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length,7);
   assert.equal(api.young.KNOWN_YOUNG_BLOOD_DEFERRED_V1.some(x=>x.sourceId==='dek'),true);
   for(const p of api.young.KNOWN_YOUNG_BLOOD_COMPANIONS_V1){
     const entryRow=entries.find(x=>x.id===p.id);
