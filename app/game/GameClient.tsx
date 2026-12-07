@@ -3156,6 +3156,45 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     setToast(result.message);
     return true;
   };
+  const cancelTemporalDepartureV1=() => {
+    pendingTemporalRouteRefV1.current=null;
+    pendingTemporalProgressionRefV1.current=null;
+    setPendingTemporalRouteV1(null);
+    setPendingTemporalProgressionV1(null);
+    setToast("Le saut d'époque est annulé. Tes compagnons et leurs missions restent disponibles.");
+  };
+  const confirmTemporalDepartureV1=() => {
+    const pendingRoute=pendingTemporalRouteRefV1.current;
+    const pendingProgression=pendingTemporalProgressionRefV1.current;
+    if(pendingRoute){
+      if(temporalWarningFingerprintV1(saveRef.current)!==pendingRoute.fingerprint){
+        cancelTemporalDepartureV1();
+        setToast("La campagne a changé : la décision est périmée. Relis le nouveau calendrier avant de partir.");
+        return;
+      }
+      const result=onSpaceRouteActionV159(pendingRoute.action,pendingRoute);
+      if(result.accepted && result.changed){
+        pendingTemporalRouteRefV1.current=null;
+        setPendingTemporalRouteV1(null);
+      }
+      setToast(result.message);
+      return;
+    }
+    if(pendingProgression){
+      if(temporalWarningFingerprintV1(saveRef.current)!==pendingProgression.fingerprint) {
+        cancelTemporalDepartureV1();
+        setToast("Le rang, la mission ou l'escouade ont changé. Aucune confirmation ancienne n'est réutilisée.");
+        return;
+      }
+      const ticket=temporalConsentForTripV1(pendingProgression.warning,
+        "mission-or-rank:"+pendingProgression.warning.owner);
+      if(persistSocialProgress(pendingProgression.update,ticket)){
+        pendingTemporalProgressionRefV1.current=null;
+        setPendingTemporalProgressionV1(null);
+        setToast("Progression temporelle confirmée dans les archives. Les départs connus restent fidèles aux films.");
+      }else setToast("Progression non sauvegardée. Le choix reste disponible ou peut être annulé.");
+    }
+  };
   const engageSpaceTravelContactV1 = (contact: SpaceTravelContactStateV1) => {
     const refusal = spaceRouteRefusalV159(saveRef.current);
     if (refusal) { setToast(refusal); return; }
@@ -8583,6 +8622,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             onExit={() => setSpaceRouteIncidentBattleV1(null)} />
         </Suspense>
       )}
+
+      {(pendingTemporalRouteV1||pendingTemporalProgressionV1) && <TemporalDepartureDialogV1
+        warning={(pendingTemporalRouteV1??pendingTemporalProgressionV1)!.warning}
+        trigger={pendingTemporalRouteV1?.trigger??"rank-or-mission"}
+        disabled={archiveTransferBusy||campaignSaveBusy||!!archiveRecoveryIssue}
+        onCancel={cancelTemporalDepartureV1}
+        onConfirm={confirmTemporalDepartureV1} />}
 
       {toast && (
         <div className="toast" role="status">
