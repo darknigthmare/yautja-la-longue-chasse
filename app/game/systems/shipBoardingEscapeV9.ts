@@ -67,7 +67,7 @@ export function shipEscapeGatesV9(plan:ShipInteriorPlanV5):ShipEscapeGateV9[] {
   }]:[]);
 }
 export function shipEscapeShuttleX_V9(plan:ShipInteriorPlanV5):number {
-  return Math.min(plan.width-50,Math.max(125,plan.rooms[0]?.startX+180??180));
+  return Math.min(plan.width-50,Math.max(125,(plan.rooms[0]?.startX??0)+180));
 }
 export function shipEscapeStartX_V9(plan:ShipInteriorPlanV5):number {
   const boss=plan.rooms.find(room=>room.kind==="reactor"||room.kind==="bridge"||room.kind==="trophy");
