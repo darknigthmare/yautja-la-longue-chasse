@@ -77,7 +77,8 @@
     "qa:next-production": "node scripts/qa-next-production-v94.mjs",
     "qa:menu-controls:v94": "node scripts/qa-menu-controls-browser-v94.mjs",
     "test:menu-controls:v94": "node --experimental-strip-types --test tests/menu-disabled-controls-v94.test.mjs tests/menu-navigation.test.mjs",
-    "test:space:v7": "node --experimental-strip-types --test --test-concurrency=1 tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs"
+    "test:space:v7": "node --experimental-strip-types --test --test-concurrency=1 tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs",
+    "test:space:v8": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-elevator-cabin-v8.test.mjs tests/ship-pressure-network-v8.test.mjs tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",
