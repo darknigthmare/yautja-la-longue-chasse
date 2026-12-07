@@ -10,33 +10,26 @@ import {
   createShipBoardingV1, shipBoardingOutcomeV1,
   type ShipBoardingDirectionV1, type ShipBoardingResultV1,
 } from "./systems/shipBoardingV1";
+import {
+  prepareBoardingEscapeV2, resolveBoardingDepartureV2,
+  type BoardingApproachV2, type BoardingEscapeStateV2, type BoardingSabotageV2,
+} from "./systems/shipBoardingResolutionV2";
+import ShipBoardingEscapeV2 from "./ShipBoardingEscapeV2";
 import type { GameMusicContext, GameSfxId } from "./sound";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
 
 /**
- * Ship boarding on foot (V1): diegetic briefing → real-time hunt level inside
- * the ship → debrief. Space exploration only; it never touches the campaign
- * active-hunt slot, mission progress or rewards.
- *
- * `onComplete` fires exactly once, when the player leaves the debrief.
- * `onExit` (attack only) lets the player cast off from the briefing before any
- * fighting; it reports no result. Main thread, client component.
- *
- * @example
- * <ShipBoardingV1 {...spaceBattleBoardingToShipBoardingV1(battleResult)} loadout={save.loadout}
- *   inventory={save.inventory} appearance={save.appearance} difficulty={save.settings.difficultyId}
- *   reducedGore={save.settings.reducedGore} screenShake={save.settings.screenShake}
- *   highContrastVision={save.settings.highContrastVision}
- *   onComplete={(result) => record(shipBoardingToEncounterOutcomeV1(result), result.dishonour)} />
+ * Space boarding: approach -> live hunt -> chosen disposition -> (optional
+ * sabotage and playable return to airlock) -> departure -> single debrief.
+ * Doesn't claim campaign active-hunt rewards; its parent settles space stakes.
+ * An aborted battle is NOT converted into a successful ship destruction.
  */
 export interface ShipBoardingV1Props {
   direction: ShipBoardingDirectionV1;
-  /** Space-battle enemy class id; unknown ids fall back to the default class. */
   shipClassId: string;
   seed: number;
-  /** Display name of the hostile ship. */
   enemyName: string;
   loadout: Loadout;
   inventory: PlayerInventory;
@@ -52,27 +45,35 @@ export interface ShipBoardingV1Props {
   onComplete(result: ShipBoardingResultV1): void;
   onExit?(): void;
 }
+type Phase = "briefing" | "hunt" | "decision" | "escape" | "departure" | "debrief";
 
-type Phase = "briefing" | "hunt" | "debrief";
-
-/** See {@link ShipBoardingV1Props}. */
 export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const { direction, shipClassId, seed, enemyName, onComplete, onExit } = props;
-  const boarding = useMemo(() => createShipBoardingV1({ direction, shipClassId, seed, enemyName }),
-    [direction, shipClassId, seed, enemyName]);
-  const { briefing, mission, level, errors } = boarding;
   const [phase, setPhase] = useState<Phase>("briefing");
+  const [approach, setApproach] = useState<BoardingApproachV2>("assault");
+  const [method, setMethod] = useState<BoardingSabotageV2>("overload");
+  const [baseResult, setBaseResult] = useState<ShipBoardingResultV1 | null>(null);
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
+  const [escape, setEscape] = useState<BoardingEscapeStateV2 | null>(null);
+  const effectiveApproach = direction === "attack" ? approach : "assault";
+  const boarding = useMemo(
+    () => createShipBoardingV1({ direction, shipClassId, seed, enemyName, approach: effectiveApproach }),
+    [direction, shipClassId, seed, enemyName, effectiveApproach],
+  );
+  const { briefing, mission, level, errors } = boarding;
   const rootRef = useRef<HTMLElement>(null);
-  // Pad on the briefing and debrief plates (A confirms, B casts off like the exit button, d-pad focus).
-  // During the hunt phase HuntCanvas owns the pad, pause menu included.
-  useMenuGamepad(rootRef, phase !== "hunt", `ship-boarding:${phase}:${errors.length}`, () => { if (phase === "briefing" || errors.length > 0) onExit?.(); });
   const settled = useRef(false);
   const reported = useRef(false);
+
+  // HuntCanvas and the real-time escape own their gamepads; menu navigation
+  // must not steal buttons or synthesize an exit during those phases.
+  useMenuGamepad(rootRef, phase !== "hunt" && phase !== "escape",
+    "ship-boarding:" + phase + ":" + errors.length,
+    () => { if (phase === "briefing" || errors.length > 0) onExit?.(); });
   const controls = useMemo(() => {
     const entries = controlBindingsForContext("hunt", props.controlBindings);
-    return briefing.controlActionIds.flatMap((actionId) => {
-      const entry = entries.find((item) => item.actionId === actionId);
+    return briefing.controlActionIds.flatMap(actionId => {
+      const entry = entries.find(item => item.actionId === actionId);
       return entry ? [{ id: entry.actionId, label: entry.label, keys: controlActionShortcut(entry.actionId, props.controlBindings) }] : [];
     });
   }, [briefing.controlActionIds, props.controlBindings]);
@@ -80,11 +81,36 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const settle = useCallback((missionResult: MissionResult, aborted: boolean) => {
     if (settled.current) return;
     settled.current = true;
-    setResult(shipBoardingOutcomeV1(aborted ? { ...missionResult, outcome: "abandoned" } : missionResult, direction));
-    setPhase("debrief");
-  }, [direction]);
+    const base = shipBoardingOutcomeV1(
+      aborted ? { ...missionResult, outcome: "abandoned" } : missionResult, direction,
+    );
+    if (base.outcome === "captured" && direction === "attack") {
+      setBaseResult(base);
+      setPhase("decision");
+    } else {
+      setResult({ ...base, approach: effectiveApproach });
+      setPhase("debrief");
+    }
+  }, [direction, effectiveApproach]);
   const finish = useCallback((missionResult: MissionResult) => settle(missionResult, false), [settle]);
   const abort = useCallback((missionResult: MissionResult) => settle(missionResult, true), [settle]);
+
+  const selectDeparture = (decision: "leave" | "claim") => {
+    if (!baseResult) return;
+    setResult(resolveBoardingDepartureV2(baseResult, decision, effectiveApproach));
+    setPhase("departure");
+  };
+  const sabotage = () => {
+    if (!baseResult) return;
+    const state = prepareBoardingEscapeV2(briefing.decks, seed, method, effectiveApproach);
+    setEscape(state);
+    setPhase("escape");
+  };
+  const finishEscape = useCallback((state: BoardingEscapeStateV2) => {
+    if (!baseResult) return;
+    setResult(resolveBoardingDepartureV2(baseResult, "sabotage", effectiveApproach, state));
+    setPhase("departure");
+  }, [baseResult, effectiveApproach]);
   const report = () => {
     if (reported.current || !result) return;
     reported.current = true;
@@ -103,7 +129,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   }
 
   if (phase === "hunt") {
-    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="hunt" data-direction={direction} data-level-id={level.id}>
+    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="hunt"
+      data-direction={direction} data-level-id={level.id} data-approach={effectiveApproach}>
       <div className={styles.field}>
         <Suspense fallback={<p className={styles.loading} role="status">Ouverture du sas…</p>}>
           <HuntCanvas key={level.id} mission={mission} customLevel={level} encounterRun={boarding.encounterRun}
@@ -117,44 +144,144 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     </section>;
   }
 
-  if (phase === "debrief" && result) {
-    const text = briefing.debrief[result.outcome] ?? { title: "Abordage terminé", body: "" };
-    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="debrief" data-direction={direction} data-outcome={result.outcome}>
+  if (phase === "escape" && escape) {
+    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="escape">
+      <ShipBoardingEscapeV2 initial={escape} onFinish={finishEscape} />
+    </section>;
+  }
+
+  if (phase === "decision" && baseResult) {
+    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
+      data-ship-boarding-v1="decision" data-approach={effectiveApproach}>
       <div className={styles.plate}>
-        <p className={styles.eyebrow}>Rapport de bord · {briefing.shipLabel}</p>
-        <h2 className={styles.title}>{text.title}</h2>
-        <p className={styles.lead} role="status">{text.body}</p>
-        <dl className={styles.ledger}>
-          <div><dt>Navire</dt><dd>{briefing.shipLabel}</dd></div>
-          <div><dt>{direction === "attack" ? "Maître du bord" : "Chef d’abordage"}</dt><dd>{briefing.bossName}</dd></div>
-          <div data-dishonour={result.dishonour}><dt>Marques de déshonneur</dt>
-            <dd>{result.dishonour === 0 ? "Aucune" : result.dishonour}</dd></div>
-        </dl>
+        <p className={styles.eyebrow}>Mission de chasse accomplie · {briefing.shipLabel}</p>
+        <h2 className={styles.title}>Décide du sort du bâtiment</h2>
+        <p className={styles.lead}>Le maître du bord est défait. Les trophées appartiennent à la chasse,
+          mais la coque, les captifs et les ressources restent des responsabilités distinctes.
+          Ton vaisseau attend à son sas d'amarrage. Choisis la fin de l'opération.</p>
+        <div className={styles.departureChoices}>
+          <button type="button" onClick={() => selectDeparture("leave")} data-boarding-departure="leave">
+            <strong>Extraction discrète</strong>
+            <small>Fermer les sas, quitter le bâtiment intact et regagner la carte spatiale.</small>
+          </button>
+          <button type="button" onClick={() => selectDeparture("claim")} data-boarding-departure="claim">
+            <strong>Revendiquer la prise</strong>
+            <small>Sécuriser la passerelle et remettre le bâtiment sous garde du clan.</small>
+          </button>
+        </div>
+        <h3>Sabotage à partir de la console du sas</h3>
+        <p>La liaison de secours permet d'armer une surcharge à distance. Le navire du chasseur
+          doit rejoindre le premier sas : il faudra traverser les coursives en sens inverse.</p>
+        <div className={styles.methodChoices} role="group" aria-label="Méthode de sabotage">
+          <button type="button" aria-pressed={method === "overload"} onClick={() => setMethod("overload")}>Surcharge rapide</button>
+          <button type="button" aria-pressed={method === "charges"} onClick={() => setMethod("charges")}>Charges de démolition</button>
+          <button type="button" aria-pressed={method === "delayed"} onClick={() => setMethod("delayed")}>Surcharge différée</button>
+        </div>
+        <p className={styles.honorWarning}>Code d'honneur : la destruction ne vaut pas automatiquement un trophée.
+          Vérifie les captifs et les non-combattants avant de condamner une coque. Toute violation constatée pendant la
+          chasse reste dans le rapport, quelle que soit l'approche choisie.</p>
         <div className={styles.actions}>
-          <button type="button" className={styles.primary} data-ship-boarding-continue onClick={report} autoFocus>Regagner la passerelle</button>
+          <button type="button" className={styles.primary} onClick={sabotage} data-boarding-departure="sabotage">
+            Armer le sabotage et lancer l'évacuation
+          </button>
         </div>
       </div>
     </section>;
   }
 
-  return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="briefing" data-direction={direction} data-level-id={level.id}>
+  if (phase === "departure" && result) {
+    const destroyed = result.shipFate === "destroyed";
+    const escaped = result.outcome !== "lost";
+    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
+      data-ship-boarding-v1="departure" data-ship-fate={result.shipFate ?? "unknown"}>
+      <div className={styles.plate}>
+        <p className={styles.eyebrow}>Vue externe · désamarrage</p>
+        <h2 className={styles.title}>{!escaped ? "Perte de la liaison du chasseur" :
+          destroyed ? "Sas verrouillé. Propulsion d'évasion." :
+          result.shipFate === "prize" ? "La prise est remise au clan" : "Le chasseur quitte le bâtiment"}</h2>
+        <div className={styles.cinematicSpace} data-destroyed={destroyed}>
+          <div className={styles.cinematicEnemyHull} role="img" aria-label={"Coque du " + briefing.shipLabel} />
+          {escaped && <div className={styles.cinematicHunterShip} role="img" aria-label="Vaisseau du chasseur en décollage" />}
+          {destroyed && <div className={styles.cinematicBlast} role="img" aria-label="Explosion de la coque sabotée" />}
+        </div>
+        <p className={styles.lead} role="status">{!escaped ?
+          "La surcharge détruit le bâtiment alors que la sortie n'a pas été atteinte. L'opération est perdue." :
+          destroyed ? "Le navire s'éloigne du rayon de débris. Derrière lui, le bâtiment saboté se disloque." :
+          result.shipFate === "prize" ? "La passerelle est sécurisée. Le navire du chasseur se désamarre et le clan reçoit l'avis de prise." :
+          "Tous les sas sont refermés. Le bâtiment reste intact et le chasseur reprend sa route."}</p>
+        <div className={styles.actions}>
+          <button type="button" className={styles.primary} onClick={() => setPhase("debrief")} data-boarding-cinematic-continue>
+            Voir le rapport final
+          </button>
+        </div>
+      </div>
+    </section>;
+  }
+
+  if (phase === "debrief" && result) {
+    const debrief = briefing.debrief[result.outcome] ??
+      (result.outcome === "destroyed" ? { title: "Bâtiment détruit", body: "Évacuation réussie et coque ennemie perdue." } :
+        result.outcome === "extracted" ? { title: "Retour au vaisseau", body: "Chasse achevée sans détruire le bâtiment." } :
+        { title: "Abordage terminé", body: "" });
+    const fate = result.shipFate === "destroyed" ? "Détruit" :
+      result.shipFate === "spared" ? "Épargné" : result.shipFate === "prize" ? "Prise du clan" : "Non consigné";
+    return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
+      data-ship-boarding-v1="debrief" data-direction={direction} data-outcome={result.outcome}>
+      <div className={styles.plate}>
+        <p className={styles.eyebrow}>Rapport de bord · {briefing.shipLabel}</p>
+        <h2 className={styles.title}>{debrief.title}</h2>
+        <p className={styles.lead} role="status">{debrief.body}</p>
+        <dl className={styles.ledger}>
+          <div><dt>Navire</dt><dd>{briefing.shipLabel}</dd></div>
+          <div><dt>{direction === "attack" ? "Maître du bord" : "Chef d'abordage"}</dt><dd>{briefing.bossName}</dd></div>
+          <div><dt>Approche</dt><dd>{result.approach === "stealth" ? "Infiltration" : "Assaut"}</dd></div>
+          {result.shipFate && <div><dt>Sort du bâtiment</dt><dd>{fate}</dd></div>}
+          {result.escapeSeconds !== undefined &&
+            <div><dt>Fuite sous chrono</dt><dd>{result.escapeSeconds} s · protection {result.escapeIntegrity}%</dd></div>}
+          <div data-dishonour={result.dishonour}><dt>Marques de déshonneur</dt>
+            <dd>{result.dishonour === 0 ? "Aucune" : result.dishonour}</dd></div>
+        </dl>
+        <div className={styles.actions}>
+          <button type="button" className={styles.primary} data-ship-boarding-continue onClick={report} autoFocus>
+            {direction === "defence" ? "Retourner au poste de commandement" : "Regagner la carte spatiale"}
+          </button>
+        </div>
+      </div>
+    </section>;
+  }
+
+  return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding"
+    data-ship-boarding-v1="briefing" data-direction={direction} data-level-id={level.id}>
     <div className={styles.plate}>
       <header className={styles.header}>
-        <p className={styles.eyebrow}>{direction === "attack" ? "Ordre d’abordage" : "Alerte de coque"} · {briefing.location}</p>
+        <p className={styles.eyebrow}>{direction === "attack" ? "Ordre d'abordage" : "Alerte de coque"} · {briefing.location}</p>
         <h2 className={styles.title}>{briefing.title}</h2>
         <p className={styles.subtitle}>{briefing.subtitle}</p>
       </header>
       <p className={styles.lead}>{briefing.text}</p>
+      {direction === "attack" && <section aria-label="Approche d'abordage">
+        <h3>Choisir l'approche</h3>
+        <div className={styles.approachChoices}>
+          <button type="button" aria-pressed={approach === "stealth"} onClick={() => setApproach("stealth")} data-boarding-approach="stealth">
+            Infiltration · présence initiale réduite
+          </button>
+          <button type="button" aria-pressed={approach === "assault"} onClick={() => setApproach("assault")} data-boarding-approach="assault">
+            Assaut direct · résistance maximale
+          </button>
+        </div>
+        <p className={styles.subtitle}>Le camouflage, les sons et les réactions des ennemis restent gérés par le moteur de chasse.
+          L'infiltration ne garantit pas une traversée sans être repéré.</p>
+      </section>}
       <div className={styles.hull} role="img"
-        aria-label={`Plan des ponts : ${briefing.decks.map((deck) => deck.label).join(", ")}`}>
+        aria-label={"Plan des ponts : " + briefing.decks.map(deck => deck.label).join(", ")}>
         {briefing.decks.map((deck, index) => <div key={index} className={styles.deck} data-deck={deck.kind}
           style={{ flexGrow: deck.width }}><span>{deck.label}</span></div>)}
       </div>
       <div className={styles.columns}>
         <section>
-          <h3>Ce qu’il faut accomplir</h3>
+          <h3>Ce qu'il faut accomplir</h3>
           <ol className={styles.objectives}>
-            {briefing.objectives.map((objective) => <li key={objective.id}>
+            {briefing.objectives.map(objective => <li key={objective.id}>
               <strong>{objective.label}</strong><span>{objective.description}</span></li>)}
           </ol>
         </section>
@@ -162,15 +289,15 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           <h3>À bord</h3>
           <dl className={styles.ledger}>
             <div><dt>Équipage</dt><dd>{briefing.crew}</dd></div>
-            <div><dt>{direction === "attack" ? "Maître du bord" : "Chef d’abordage"}</dt><dd>{briefing.bossName}</dd></div>
+            <div><dt>{direction === "attack" ? "Maître du bord" : "Chef d'abordage"}</dt><dd>{briefing.bossName}</dd></div>
           </dl>
           <h3>Le code</h3>
-          <ul className={styles.code}>{briefing.honourCode.map((line) => <li key={line}>{line}</li>)}</ul>
+          <ul className={styles.code}>{briefing.honourCode.map(line => <li key={line}>{line}</li>)}</ul>
         </section>
         <section>
           <h3>Gestes</h3>
           <dl className={styles.controls}>
-            {controls.map((control) => <div key={control.id}><dt>{control.label}</dt><dd>{control.keys}</dd></div>)}
+            {controls.map(control => <div key={control.id}><dt>{control.label}</dt><dd>{control.keys}</dd></div>)}
           </dl>
         </section>
       </div>
