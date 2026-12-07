@@ -106,6 +106,11 @@ const POLICY: Readonly<Record<string, { threshold: number; warningSeconds: numbe
   "ice-cryostalker": { threshold: .29, warningSeconds: 2.5, speed: 205 },
 };
 
+/** Only pilots with an authored escape/return policy may use R3 persistence. */
+export function preyContinuityEnabledV1(missionId: string): boolean {
+  return Object.prototype.hasOwnProperty.call(POLICY, missionId);
+}
+
 /** A telegraphed, interceptable flight, never a frame-instant teleport. */
 export function stepPreyFlightV1(
   previous: PreyFlightV1 | null, input: PreyFlightInputV1,
