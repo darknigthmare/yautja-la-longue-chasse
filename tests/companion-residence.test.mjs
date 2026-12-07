@@ -358,7 +358,7 @@ test('existing veteran Ash-Scar earns a real six-hunt personal storyline without
   save=recruitTriad(save);
   save=refit(save,'karhek');
   const story=loyaltyRules.companionLoyaltyContractV1('ash-scar');
-  assert.equal(loyaltyRules.COMPANION_LOYALTY_CONTRACTS_V1.length,15);
+  assert.equal(loyaltyRules.COMPANION_LOYALTY_CONTRACTS_V1.length,19);
   assert.equal(story.chapters.length,6);
   save=perform(save,{type:'begin-loyalty',id:'ash-scar'});
   const incomplete=loyaltyRules.loyaltyCooperationLevelV1(save.companionResidence.loyalty[0]);
@@ -478,11 +478,11 @@ test('already purchased clan bike is acknowledged without a duplicate or repair'
 
 test('five known Young Blood or memorial candidates preserve historical identities and real availability gates',()=>{
   const candidates=known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1;
-  assert.equal(candidates.length,5);
+  assert.equal(candidates.length,7);
   assert.equal(new Set(candidates.map(x=>x.id)).size,5);
-  const official=new Set(['Scar','Celtic','Chopper','Exalted Predator','Dark']);
+  const official=new Set(['Scar','Celtic','Chopper','Jungle Hunter','City Hunter','Exalted Predator','Dark']);
   assert.deepEqual(new Set(candidates.map(p=>p.sourceCharacter)),official);
-  const deceased=new Set(['Scar','Celtic','Chopper']);
+  const deceased=new Set(['Scar','Celtic','Chopper','Jungle Hunter','City Hunter']);
   const already=perform(travelled(),{type:'discover'});
   assert.ok(candidates.every(p=>!already.companionResidence.contacts.some(x=>x.id===p.id)),
     'historical characters are not free recruits from an old completed hunt');
