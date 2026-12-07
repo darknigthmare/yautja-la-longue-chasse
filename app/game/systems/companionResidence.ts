@@ -2,6 +2,7 @@ import { isShipId, shipForId, type ShipId } from '../shipCatalogue';
 import type { MissionId, SaveGame } from '../types';
 import { isResidentHoundIdV147 } from './huntingHoundsV147';
 import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
+import { RARE_HUNT_COMPANIONS_V1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from './rareHuntCompanionsV1';
 import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
 import { CLAN_SHIP_INTERIOR_METRICS, CLAN_SHIP_INTERIOR_ROOMS } from './clanShipInterior';
 import { isClanShipRoomId, type ClanShipRoomId } from './clanShipDocking';
@@ -13,7 +14,7 @@ import { TRIO_MEMBERS, assignExpeditionMember, expeditionMemberIds, inspectExped
  * triad and the clan circle. This ledger owns their refits, never a second copy
  * of the person. New contacts require a fresh, bound campaign hunt. */
 export const COMPANION_RESIDENCE_VERSION = 1 as const;
-export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale', 'silex', 'rhazor', 'cadet-sable', 'cadet-cendre'] as const;
+export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale', 'silex', 'rhazor', 'cadet-sable', 'cadet-cendre', 'serpent-vanguard', 'cinder-warden'] as const;
 export type CompanionPilotId = typeof COMPANION_PILOT_IDS[number];
 export type CompanionResidentId = ExpeditionMemberId | ClanShipNpcId | CompanionPilotId;
 export type CompanionQuarterKey = 'hunterAlcove' | 'humanCabin' | 'syntheticBay' | 'arborealPerch' |
@@ -48,6 +49,11 @@ export const COMPANION_RESIDENCE_DEFINITIONS: readonly CompanionResidenceDefinit
     module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: true },
   { id: 'cadet-cendre', name: 'Vrakh-Sen · Cadet des cendres', role: 'Acolyte Yautja original · garde novice', source: 'pilot',
     module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: true },
+  ...RARE_HUNT_COMPANIONS_V1.map(profile => ({
+    id: profile.id, name: profile.name, role: profile.role, source: 'pilot' as const,
+    module: 'hunterAlcove' as const, moduleLabel: 'Alcôve de champion rare',
+    installationCost: 60, fieldReady: true,
+  })),
 ];
 export const companionResidenceDefinition = (id: unknown) => COMPANION_RESIDENCE_DEFINITIONS.find(entry => entry.id === id);
 
@@ -182,6 +188,42 @@ export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = 
       { id: 'serment', title: 'Droit au rang et formation', description: 'Le cadet souhaite conserver son biomask et ses preuves sous le contrôle de son clan.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
         { id: 'mentor', label: 'Former le cadet sans attribuer un grade fictif', accepted: true, response: 'Il signe un accord d\'apprentissage et reste autonome.' },
         { id: 'instant-elite', label: 'Lui attribuer Elite sans rite', accepted: false, response: 'Il rejette un titre non gagné.' },
+      ] },
+    ] },
+  /** Two rare, original late-game hunters. They remain entirely separate
+   * from licensed Viper and deceased Wolf, and enter the normal reserve. */
+  { id: 'serpent-vanguard', rumour: "Une lame mercenaire du Serpent exige une preuve d'Elite", missionId: 'fungal-hivemind', world: "Mycora-V · Serpent Clan (allié original)",
+    minimumScans: 3, minimumScore: 80,
+    briefing: "Sevrak vient d'une cellule fictive du Serpent Clan. Son chef Viper existe dans les archives NECA, mais Sevrak est un autre Yautja. Il ne vendra ni son honneur ni ses lames. Deviens Elite, conserve 5 000 d'honneur, termine les chasses de canopée et de ruines ; après acceptation, reviens de la ruche avec trois scans et score 80 minimum.", consent: "Sevrak consent à accompagner les chasseurs reconnus, en réservant ses propres contrats. Le Blade Fighter et les insignes de Viper ne sont pas inclus ; installe une alcôve de champion avant tout déploiement.",
+    steps: [
+      { id: "serpent-proof", title: "Identifier la vraie proie", description: "L'éclaireur propose trois signaux; l'un est un faux appel utilisé pour déplacer le clan dans une ruche.", personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'cross-check', label: "Comparer la piste aux scans et noter l'incertitude", accepted: true, response: "Le pisteur admet une route sûre au lieu d'un trophée facile." },
+        { id: 'blind-hunt', label: "Entrer sans vérification", accepted: false, response: "Sevrak refuse une chasse sans retour vers le clan." },
+      ] },
+      { id: "serpent-blades", title: "Les lames et la retenue", description: "En entraînement, un novice s'expose à une double lame pendant un duel de prestige.", personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
+        { id: 'safe-stance', label: "Stopper la lame et assurer le retrait du novice", accepted: true, response: "Sevrak reconnaît le contrôle du geste comme la vraie maîtrise." },
+        { id: 'flourish', label: "Terminer le duel malgré l'apprenti", accepted: false, response: "Il rompt l'exercice avant qu'un cadet ne soit mutilé." },
+      ] },
+      { id: "serpent-oath", title: "Le contrat libre du Serpent", description: "Sevrak n'obéit pas automatiquement aux étrangers et exige un droit de refus sur les trophées de son clan.", personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'respect-clan', label: "Confirmer son autonomie et les droits des deux clans", accepted: true, response: "Un champion du Serpent accepte le pacte en gardant son serment propre." },
+        { id: 'purchase-viper', label: "Acheter l'allégeance ou le masque de Viper", accepted: false, response: "Sevrak rappelle qu'un chef et ses armes ne sont pas à vendre." },
+      ] },
+    ] },
+  { id: 'cinder-warden', rumour: "Un porteur de mémoire de confinement cherche justice", missionId: 'volcano-bad-blood', world: "Cinder-12 · tradition mémorielle originale",
+    minimumScans: 3, minimumScore: 85,
+    briefing: "Cendre-de-Fer garde une mémoire de chasseurs de confinement sans être Wolf, son fils ou son apprenti canonique. Pour faire alliance, obtiens le rang Elite, 5 000 honneur, chasse réellement la ruche et le cryostalker, puis termine une nouvelle contre-chasse sur Cinder-12 avec trois scans et score 85.", consent: "Cendre-de-Fer accepte un pacte de confinement responsable et rejoint la réserve. Le chasseur Wolf demeure mort ; ses masques, armes et prestations du film ne sont pas attribués. L'alcôve de champion doit être construite avant toute expédition.",
+    steps: [
+      { id: "warden-evidence", title: "Une preuve avant la vendetta", description: "Un signal accuse un étranger d'avoir transmis une contamination, mais le biomask est partiellement corrompu.", personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'preserve-proof', label: "Préserver le dossier et comparer les témoins", accepted: true, response: "Il préfère un coupable prouvé à une vengeance déshonorante." },
+        { id: 'condemn-unknown', label: "Exécuter immédiatement le premier suspect", accepted: false, response: "Le veilleur refuse de punir une proie dont la faute n'est pas établie." },
+      ] },
+      { id: "warden-containment", title: "La porte du dernier vivant", description: "Une simulation met le clan face à une brèche et à un blessé à l'extérieur du sas.", personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
+        { id: 'close-safe', label: "Organiser l'extraction protégée et isoler la zone", accepted: true, response: "Il prépare la route des survivants avant le verrou." },
+        { id: 'shut-on-wounded', label: "Fermer sur le blessé pour récupérer le trophée", accepted: false, response: "Le rite de confinement n'est pas une permission de tuer des innocents." },
+      ] },
+      { id: "warden-memory", title: "Transmettre sans usurper", description: "Devant les archives, le porteur doit choisir comment conserver la mémoire des derniers instants d'un chasseur mort.", personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'memorial-oath', label: "Rendre les preuves au mausolée et conserver l'identité originale", accepted: true, response: "La mémoire est honorée sans donner aux vivants le nom d'un mort." },
+        { id: 'revive-master', label: "Faire revenir Wolf comme membre de l'escouade", accepted: false, response: "Il refuse de falsifier l'histoire pour obtenir une arme." },
       ] },
     ] },
 ];
@@ -334,7 +376,7 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
     clanCapacity: raw.clanCapacity as 7 | 13 | 19, contacts, members } };
 }
 
-export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'expeditionRoster' |
+export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' | 'expeditionRoster' |
   'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'houndsV147'>;
 
 export function companionHasRecruitment(save: CompanionCampaign, id: CompanionResidentId): boolean {
@@ -355,7 +397,7 @@ export function expeditionCrewMatchesCabins(save: CompanionCampaign): boolean {
   return !!residence && fieldCrew.every(entry => {
     const id = entry.id;
     if (!isExpeditionCrewId(id)) return false;
-    const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id)
+    const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id)
       ? residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')
       : clan?.recruitedNpcIds.includes(id);
     const member = residence.members.find(member => member.id === id);
@@ -372,7 +414,7 @@ export function registerInstalledExpeditionCrew(save: CompanionCampaign, id: Com
   const member = residence?.members.find(entry => entry.id === id);
   const owner = save.createdAt;
   const old = inspectExpeditionRoster(save.expeditionRoster, owner);
-  const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id)
+  const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id)
     ? !!residence && evaluateCompanionResidenceCampaign(residence, save).allowed && companionHasRecruitment(save, id)
     : clan?.recruitedNpcIds.includes(id);
   if (!agreed || !member?.installation || member.assignment?.kind !== 'personal' ||
@@ -396,6 +438,7 @@ export function expeditionBoardingIssue(save: CompanionCampaign, id: ExpeditionM
   if (isExpeditionCrewId(id) && (!member?.installation || !sameCompanionHost(member.assignment, host) || !companionHasRecruitment(save, id)))
     return id === 'lance-fendue' ? 'Accord de terrain du vétéran et alcôve équipée sur cette coque requis.'
       : isAcolyteCandidateV1(id) ? 'Formation du cadet, recrutement et alcôve réellement équipée sur cette coque requis.'
+      : isRareHuntCompanionV1(id) ? 'Épreuve d’Elite, accord personnel et alcôve de champion installée requis.'
       : 'Recrutement du clan et alcôve équipée sur cette coque requis.';
   if (!member) return 'Dossier du compagnon indisponible.';
   if (member.relation !== 'active') return 'Accord de chasse suspendu.';
@@ -548,7 +591,8 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     if (!archive) return refuse('Consulte les appels du réseau au poste des archives.');
     for (const definition of COMPANION_RECRUITMENT) {
       const progress = save.missionProgress[definition.missionId];
-      if (progress?.status !== 'completed' || state.contacts.some(contact => contact.id === definition.id)) continue;
+      if (progress?.status !== 'completed' || state.contacts.some(contact => contact.id === definition.id) ||
+        (isRareHuntCompanionV1(definition.id) && rareHuntCompanionGateV1(save, definition.id))) continue;
       next.contacts.push({ id: definition.id, stage: 'discovered', step: 0, baselineAttempts: progress.attempts,
         baselineCompletions: progress.completions, encounterRun: null, proof: null });
     }
@@ -557,6 +601,10 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   if (action.type === 'accept-contact' || action.type === 'cancel-contact' || action.type === 'prepare-contact' || action.type === 'recruit') {
     const contact = next.contacts.find(entry => entry.id === action.id), definition = companionRecruitmentDefinition(action.id)!;
     if (!contact) return refuse('Ce contact n’a pas été découvert dans la campagne.');
+    if ((action.type === 'accept-contact' || action.type === 'recruit') && isRareHuntCompanionV1(definition.id)) {
+      const locked = rareHuntCompanionGateV1(save, definition.id);
+      if (locked) return refuse(locked);
+    }
     if (action.type === 'accept-contact') {
       if (!archive || contact.stage !== 'discovered') return refuse('Accepte l’appel découvert depuis les archives.');
       if (next.contacts.some(entry => entry.stage === 'accepted')) return refuse('Un appel suit déjà ta prochaine chasse. Termine-le ou retire-le.');
