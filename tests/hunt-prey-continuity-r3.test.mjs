@@ -143,7 +143,10 @@ test("R3 native wounded target moves and stays wounded after a REAL return and c
   assert.ok(Math.abs(next.state.boss.x-(f.state.boss.x))<.5);
   assert.equal(next.state.preyEscapeCountV1,0);
   const quick=game.resultFor(f.state,f.mission,"hunter","failed");
-  assert.equal(quick.preyContinuityV1,undefined,"death cannot forge a physical return");
+  assert.equal(quick.physicalExtractionV1,undefined,"death cannot forge a physical return");
+  assert.equal(quick.trophyClaims.length,0,"dead hunter never receives field cargo");
+  assert.equal(quick.preyContinuityV1.disposition,"wounded",
+    "the target's injury is a world fact even when the hunter fails");
 });
 
 test("R3 native target performs a timed escape with no instant victory and remains one target",()=>{
@@ -233,4 +236,25 @@ test("R3 never overwrites cinematic boss identities with an unreviewed continuit
   assert.equal(game.orderHuntRetreatV1(f.state),null);
   f.state.dropShip.phase="complete";
   assert.equal(game.resultFor(f.state,f.mission,"hunter","abandoned").preyContinuityV1,undefined);
+});
+
+
+test("R3 an Apex killed before extraction remains a corpse after failure, with zero cargo",()=>{
+  const f=fixture();
+  f.state.phase="trophy"; f.state.boss.active=true;
+  f.state.boss.alive=false; f.state.boss.health=0;
+  f.state.boss.riteIntegrityLossV112=31;
+  const report=game.resultFor(f.state,f.mission,"hunter","failed");
+  assert.equal(report.outcome,"failed");
+  assert.equal(report.preyContinuityV1.disposition,"unclaimed");
+  assert.equal(report.trophyClaims.length,0);
+  assert.equal(report.physicalExtractionV1,undefined);
+  const next=game.applyMissionResult(f.save,report);
+  assert.equal(next.missionProgress[f.mission.id].completions,0);
+  const saved=game.normalizeSave(plain(next));
+  const resumed=fixture(f.mission.id,1,plain(saved.missionProgress[f.mission.id].preyContinuityV1));
+  assert.equal(resumed.state.boss.alive,false,"real death cannot respawn a living target");
+  assert.equal(resumed.state.boss.health,0);
+  assert.equal(resumed.state.boss.riteIntegrityLossV112,31);
+  assert.equal(saved.trophies.length,f.save.trophies.length,"death never grants an uncollected trophy");
 });
