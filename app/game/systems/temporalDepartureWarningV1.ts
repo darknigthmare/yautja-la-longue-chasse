@@ -3,6 +3,7 @@ import { galacticChronologyV1, GALACTIC_CHRONOLOGY_STAGES_V1,
   HISTORICAL_FILM_FATES_V1 } from "./galacticChronologyV1";
 import { inspectCompanionResidence } from "./companionResidence";
 import { inspectExpeditionRoster } from "./planetInsertion";
+import { companionLoyaltyContractV1, LOYALTY_CHAPTERS_COUNT_V1 } from "./companionLoyaltyContractsV1";
 
 /** No rank is intrinsically a time jump. Check the real old/new dates; this
  * helper also works for a future rank or mission action whose SAVE projection
@@ -20,6 +21,9 @@ export interface TemporalCompanionLossV1 {
   id:string; name:string; film:string; fateYear:number;
   stage:"companion"|"accepted-contact";
   cabinLost:boolean; expeditionLost:boolean; loyaltyArchived:boolean;
+  /** Read-only personal quest preview, never a grant of XP or a quest receipt. */
+  loyaltyCompleted:number; loyaltyTotal:number; loyaltyPendingDebrief:boolean;
+  loyaltyNextMission:string|null;
 }
 export interface TemporalDepartureWarningV1 {
   owner:string; beforeYear:number; afterYear:number;
@@ -56,11 +60,18 @@ export function temporalDepartureWarningV1(save:Pick<SaveGame,
       member.relation!=="suspended"||member.installation!==null||member.assignment!==null||
       member.refit!==null||member.deployment!==null);
     const alreadyLeft=member?.relation==="suspended"&&!member.assignment&&!member.installation&&!deployed;
+    const arc=residence.state?.loyalty?.find(entry=>entry.id===fate.id);
+    const quest=companionLoyaltyContractV1(fate.id);
+    const nextChapter=quest?.chapters[arc?.chapterIndex??0];
     const personal={
       id:fate.id,name:fate.sourceCharacter,film:fate.film,fateYear:fate.fateYear,
       cabinLost:!!member?.installation||!!member?.refit,
       expeditionLost:!!deployed,
-      loyaltyArchived:!!residence.state?.loyalty?.some(arc=>arc.id===fate.id),
+      loyaltyArchived:!!arc,
+      loyaltyCompleted:arc?.chapterIndex??0,
+      loyaltyTotal:quest?LOYALTY_CHAPTERS_COUNT_V1:0,
+      loyaltyPendingDebrief:arc?.status==="awaiting-debrief",
+      loyaltyNextMission:nextChapter?.missionId??null,
     };
     if((current||deployed)&&!alreadyLeft)affected.push({...personal,stage:"companion"});
     else if(contact?.stage==="accepted")contacts.push({...personal,stage:"accepted-contact"});
