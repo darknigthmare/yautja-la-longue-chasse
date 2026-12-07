@@ -188,6 +188,7 @@ export function createPlayableSpaceHuntV4(
     ),
     backdrop: backdropForV4(site),
     ...(templateBoarding?.level.shipInterior ? { shipInterior: templateBoarding.level.shipInterior } : {}),
+    ...(site.trophySkullId ? { skullAnalogueV6: { skullId: site.trophySkullId } } : {}),
     roster: {
       waveSpecies: Object.fromEntries(
         mission.enemyWaves.map((wave: EnemyWaveDefinition) => [wave.id, site.waveSpeciesId]),
