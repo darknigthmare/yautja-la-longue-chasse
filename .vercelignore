@@ -56,3 +56,6 @@ tests
 
 # Archives et contrôles du DLC. Les campagnes jouables sont servies depuis public/game.
 /dlc/killer-of-killers
+
+# Generated for the local game and desktop package.
+/public/game/dlc/prey-1719/

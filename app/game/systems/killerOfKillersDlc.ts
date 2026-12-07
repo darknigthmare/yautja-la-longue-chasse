@@ -8,6 +8,10 @@ export const KILLER_OF_KILLERS_RETURN_MESSAGE = "yautja:killer-of-killers:return
 
 export const killerOfKillersAdapter: MausoleumDlcAdapter = {
   chronicleId: KILLER_OF_KILLERS_ID, installed: true, owned: true, campaignVersion: "0.5.0", status: "ready",
+  player: {
+    label: "Killer of Killers", frameTitle: "Killer of Killers · campagnes humaine et yautja",
+    returnMessage: KILLER_OF_KILLERS_RETURN_MESSAGE,
+  },
   async start(ticket) {
     const query = new URLSearchParams({ host: "mausoleum", owner: ticket.ownerCreatedAt });
     return { started: true, playerUrl: PLAYER_PATH + "?" + query };

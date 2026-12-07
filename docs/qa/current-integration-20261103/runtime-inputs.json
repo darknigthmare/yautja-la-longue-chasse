@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3238,
-  "bytes": 1354181991,
+  "bytes": 1354187383,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -30,8 +30,8 @@
     },
     {
       "path": ".vercelignore",
-      "bytes": 1416,
-      "sha256": "46a1ab064cef99b58b98d2c51b4855e311da5904bd90b729fdbdc38cb263271a"
+      "bytes": 1384,
+      "sha256": "22ba8264e0b8b985d7601d860b2839e072232805ff18f6d8b2d59cc798b87a6e"
     },
     {
       "path": "app/chatgpt-auth.ts",
@@ -255,8 +255,8 @@
     },
     {
       "path": "app/game/CampaignMainMenu.tsx",
-      "bytes": 48451,
-      "sha256": "c8707588185d0e8dbb3a35490ce6ee18729d452d5ffdc3fb0ed49b9fe5821f88"
+      "bytes": 47412,
+      "sha256": "8c02bcb6cef9a25b60f51a6ab500fc7dd1127702db924fa71f9058829190ab5c"
     },
     {
       "path": "app/game/CatalogueHunterBrowser.tsx",
@@ -2085,13 +2085,13 @@
     },
     {
       "path": "app/game/Mausoleum.module.css",
-      "bytes": 7697,
-      "sha256": "9ae3cbf2b9b4eaebc8359f3e0c79987a72b15380b068719e82ee15e019d6379c"
+      "bytes": 8258,
+      "sha256": "d939897614fa753dfea243acafd4afe0f9eb5e64f88d8657d07304dfc723e423"
     },
     {
       "path": "app/game/Mausoleum.tsx",
-      "bytes": 38574,
-      "sha256": "d2ab60136c71f6d6be7f8b98b4f5ab1d141382dbbc3f2fdb61178baf28e0b7fd"
+      "bytes": 41045,
+      "sha256": "4cb1f5d29f61006ae8ef1f847689c1ea58d1a94589ab2c197421cad2e35c7ce0"
     },
     {
       "path": "app/game/MausoleumCinemaM058.module.css",
@@ -7744,11 +7744,6 @@
       "sha256": "83be712c776cf47d64aba9102276d00eb9868e7d21b578d136c1bd30ff3a35ac"
     },
     {
-      "path": "app/game/systems/killerOfKillersDlc.ts",
-      "bytes": 1470,
-      "sha256": "5457106afa4a955e239eb4c433a9c736c634211fba46b67b2e27af4d0b8289f3"
-    },
-    {
       "path": "app/game/systems/legacyFinaleR2.ts",
       "bytes": 38105,
       "sha256": "75693a1d602c6c35a5b5f086fd194f6024ac25c802e9c7a2e1744c5e86ced291"
@@ -7780,8 +7775,8 @@
     },
     {
       "path": "app/game/systems/mausoleum.ts",
-      "bytes": 16364,
-      "sha256": "0c361a340268cdb81f940c9f6f25cb405687c6e04c66885d4c52800ab2a5ed03"
+      "bytes": 19332,
+      "sha256": "98eda22dfa62653041a512e8c9f3aa6d15e2e32e90de0f9887edb7c6ed99d8ed"
     },
     {
       "path": "app/game/systems/mausoleumCinemaM058.ts",
@@ -8587,6 +8582,11 @@
       "path": "app/game/systems/playerAnchorage.ts",
       "bytes": 2541,
       "sha256": "e4daa3ec7bd50040a8b0c81d68a02a88c2ab0d65de5e341ed5390c5b471e85e3"
+    },
+    {
+      "path": "app/game/systems/preyMausoleum.ts",
+      "bytes": 1775,
+      "sha256": "0d1320fd2e45878af12abd2e39f1d614822e7b7436d4d14243abbfb0866371e0"
     },
     {
       "path": "app/game/systems/progression.ts",
@@ -9985,8 +9985,8 @@
     },
     {
       "path": "package.json",
-      "bytes": 8617,
-      "sha256": "dd4a60d60f348fec3db004aa64189a0c1aba49098d1251964e9873a4685d62df"
+      "bytes": 8775,
+      "sha256": "fde7dba19b5a164c7be43c669705679a29edfc1702ddb841c2a5f5b1cb1a4598"
     },
     {
       "path": "production/clan-war-command-20261109/qa/ci/runtime-file-inputs.json",

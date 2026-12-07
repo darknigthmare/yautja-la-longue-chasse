@@ -67,6 +67,31 @@
 @media (max-width: 600px) { .root .wallMarker { max-width: 5.5rem; } }
 @media (prefers-reduced-motion: reduce) { .museumLight::after { animation: none; } }
 
-.filmPlayer[open]{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#080b0c;color:#e7d6aa;display:flex;flex-direction:column}
-.filmPlayer button{align-self:flex-end}
-.filmPlayer iframe{width:100%;flex:1;min-height:0;border:0}
+.campaignPlayer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: #080b0c;
+  color: #e7d6aa;
+}
+.campaignPlayer[open] { display: flex; flex-direction: column; }
+.campaignPlayer::backdrop { background: #080b0c; }
+.playerToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .35rem max(.75rem, env(safe-area-inset-right)) .35rem max(.75rem, env(safe-area-inset-left));
+  border-bottom: 1px solid #9d87624d;
+}
+.playerToolbar small { color: #c8b48a; font-size: .78rem; }
+.playerToolbar button { padding: .4rem .8rem; }
+.playerError { margin: .5rem 1rem; color: #f0c98a; }
+.campaignPlayer iframe { width: 100%; flex: 1; min-height: 0; border: 0; background: #080b0c; }

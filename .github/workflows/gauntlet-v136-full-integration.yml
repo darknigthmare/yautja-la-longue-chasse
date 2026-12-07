@@ -94,6 +94,11 @@ jobs:
             /public/game/assets/v136/gauntlets/
             /public/game/assets/v139/rig-gauntlets/
             /public/game/assets/v3/actors/yautja/hunter/
+            /dlc/prey-2022/tools/
+            /dlc/prey-2022/runtime/
+            /dlc/prey-2022/v0.6.0/src/
+            /dlc/prey-2022/v0.6.0/assets/icons/
+            /dlc/prey-2022/v0.6.0/JOUER_PREY_DLC_V0_6.html
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
