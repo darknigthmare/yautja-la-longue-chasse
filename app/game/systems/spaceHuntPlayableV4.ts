@@ -190,6 +190,9 @@ export function createPlayableSpaceHuntV4(
     ),
     backdrop: backdropForV4(site),
     ...(templateBoarding?.level.shipInterior ? { shipInterior: templateBoarding.level.shipInterior } : {}),
+    // Carry real doors, gravity lifts and vacuum repair pads into space-site
+    // boarding instances. A decorative room plan alone is not a playable hull.
+    ...(templateBoarding?.level.terrain ? { terrain: templateBoarding.level.terrain } : {}),
     // A confirmed Xenomorph or other identified species keeps its original
     // V8 art route; the new skeletal illustration is ONLY for mysterious skulls.
     ...(site.trophySkullId && skullSource &&
