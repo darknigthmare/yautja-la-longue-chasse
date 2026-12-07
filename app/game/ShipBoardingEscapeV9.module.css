@@ -152,3 +152,33 @@ pointer-events:none;filter:drop-shadow(0 5px 5px #000b);opacity:.88}
   width:180px;height:96px;left:0;top:0;overflow:visible;
 }
 @media(max-width:640px){.playerShuttle:has(.personalHullArtV10){width:130px;height:74px}}
+
+/* SPACE-11: staged deck exits reuse the actual V8 two-stop cabin primitives.
+   The shaft graphic is the presentation of a physical, timed lift transition. */
+.deckLiftV11{
+  position:absolute;z-index:5;bottom:23px;height:246px;
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  padding:8px 3px;border:5px ridge #88b9b5;
+  background:linear-gradient(90deg,#1b3943bb,#19333980 46%,#1a3944bb);
+  box-shadow:inset 0 0 12px #030a0d,0 0 18px #67b3bc44;
+  color:#e8dbb7;text-align:center;pointer-events:none;
+}
+.deckLiftV11 strong{z-index:3;font:bold 10px monospace;letter-spacing:.04em;
+  background:#12262cbc;padding:3px 4px}
+.deckLiftV11 small{z-index:3;font:9px monospace;color:#9bd3c6;
+  background:#10262cc9;padding:2px 3px}
+.liftRailV11{
+  position:absolute;inset:44px 12px 4px;
+  border-left:5px solid #77918b;border-right:5px solid #77918b;
+  background:repeating-linear-gradient(0deg,transparent 0 27px,#7a9d9b50 28px 31px);
+}
+.liftCabinV11{
+  position:absolute;left:4px;right:4px;height:18px;z-index:3;
+  border:3px solid #ddd3aa;border-radius:4px;background:#3d7779;
+  box-shadow:0 0 12px #93e6cc88;
+  transition:bottom .08s linear;
+}
+.deckLiftV11[data-lift-active="true"]{border-color:#b3f1d2;box-shadow:0 0 21px #6fdbb18c}
+.deckLiftV11[data-lift-completed="true"]{opacity:.56;border-color:#69847c}
+@media(max-width:640px){.deckLiftV11 strong{font-size:8px}.deckLiftV11 small{font-size:7px}.deckLiftV11{padding:3px 0;height:213px}}
+@media(prefers-reduced-motion:reduce){.liftCabinV11{transition:none}}
