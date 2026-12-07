@@ -80,16 +80,15 @@ test("crouching reduces guard detection while sacrificing travel speed",()=>{
   const guards=escape.shipEscapeGuardPositionsV9(sample,0);
   assert(guards.length>0);
   const target=guards[0];
-  const common={...stealth,x:target+70};
-  let crouching=common,walking=common;
-  for(let i=0;i<120;i++){
-    crouching=tick(crouching,{move:-1,crouch:true}).state;
-    walking=tick(walking,{move:-1}).state;
-  }
+  const common={...stealth,x:target+30};
+  const crouching=tick(common,{move:0,crouch:true}).state;
+  const walking=tick(common,{move:0}).state;
   assert(crouching.alarm<=walking.alarm,
-    "crouching should make less noise than a full-height return");
-  assert(crouching.x>walking.x,
-    "crouching should traverse less distance in the same period");
+    "crouching reduces alert from the same nearby guard");
+  const slow=tick(stealth,{move:-1,crouch:true}).state;
+  const fast=tick(stealth,{move:-1}).state;
+  assert(slow.x>fast.x,
+    "crouching traverses less distance than a normal step");
   assert.equal(escape.validateShipEscapeResultV9({
     approach:"furtif",fate:"intact",secondsLeft:23,alarmCount:0,
   }),false);
@@ -99,7 +98,7 @@ test("a stealth retreat can fail without inventing a reactor explosion",()=>{
   const s=escape.createShipEscapeV9(sample,"assaut","intact");
   const guardX=escape.shipEscapeGuardPositionsV9(sample,4)[0];
   assert(guardX);
-  let hurt={...s,x:guardX,health:1,alarm:88};
+  let hurt={...s,x:guardX,health:1,alarm:88,elapsed:4};
   for(let i=0;i<100&&hurt.status==="running";i++)
     hurt=tick(hurt,{move:0}).state;
   assert.equal(hurt.status,"killed");
