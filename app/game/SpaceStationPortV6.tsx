@@ -7,18 +7,19 @@ import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
 import { isShipId } from "./shipCatalogue";
 import { STATION_SHOP_V6, SPACE_STATION_PORTS_V6, stationPortSpecV6 } from "./systems/spaceStationPortV6";
 import type { SpaceRoutesActionV159, SpaceRoutesResultV159, SpaceRoutesStateV159 } from "./systems/spaceRoutesV159";
-import type { GearId, MissionId } from "./types";
+import type { GearId, UpgradeLevel } from "./types";
 import styles from "./SpaceStationPortV6.module.css";
 
 export default function SpaceStationPortV6({
   displayedSystemId, routes, shipId, disabled, flightPosition, aspect,
-  confirmedYear, marks, honor, unlockedGearIds, completedMissionIds,
+  confirmedYear, marks, unlockedGearIds, gearUpgrades,
   onAction, onApproach,
 }:{
   displayedSystemId:string|null; routes:SpaceRoutesStateV159;
   shipId:string|null; disabled:boolean; flightPosition:GalaxyFlightPoint;
-  aspect:number; confirmedYear:number|null; marks:number; honor:number;
-  unlockedGearIds:readonly GearId[]; completedMissionIds:readonly MissionId[];
+  aspect:number; confirmedYear:number|null; marks:number;
+  unlockedGearIds:readonly GearId[];
+  gearUpgrades:Readonly<Record<GearId,UpgradeLevel>>;
   onAction:(action:SpaceRoutesActionV159)=>SpaceRoutesResultV159;
   onApproach:(stationId:string,label:string)=>void;
 }) {
@@ -64,20 +65,21 @@ export default function SpaceStationPortV6({
         </div>
         {active.roomId==="market"&&port?.commerce&&<section className={styles.shop}>
           <h3>Comptoir · {marks} marques de clan</h3>
-          <p>Équipements réels du jeu. Achat unique validé par le solde, l'honneur et la progression ; reçu et déblocage écrits ensemble.</p>
+          <p>Améliorations réelles du jeu, au même prix que l'armurerie. Une transaction applique le palier, débite le solde et inscrit son reçu ensemble.</p>
           <div className={styles.shopGrid}>
             {STATION_SHOP_V6.filter(item=>item.stationId===active.stationId).map(item=>{
               const gear=GEAR.find(entry=>entry.id===item.gearId)!;
               const owned=unlockedGearIds.includes(item.gearId);
-              const qualified=honor>=gear.unlock.minimumHonor&&
-                (!gear.unlock.requiredMissionId||completedMissionIds.includes(gear.unlock.requiredMissionId));
-              const ready=!!hull&&!disabled&&!owned&&qualified&&marks>=item.cost;
+              const level=gearUpgrades[item.gearId]??0;
+              const maxed=level>=2;
+              const price=maxed?null:gear.upgradeCosts[level];
+              const ready=!!hull&&!disabled&&owned&&!maxed&&price!==null&&marks>=price;
               return <div className={styles.offer} key={item.gearId} data-station-offer={item.gearId}>
                 <strong>{gear.name}</strong><p>{gear.description}</p>
-                <small>{item.cost} marques · {gear.unlock.minimumHonor} honneur minimum</small>
+                <small>Niveau {level}/2 · {price===null?"Amélioration maximale":price+" marques pour le niveau "+(level+1)}</small>
                 <button type="button" disabled={!ready}
                   onClick={()=>hull&&action({kind:"station-purchase",gearId:item.gearId,flightHull:hull})}>
-                  {owned?"Déjà acquis":!qualified?"Chasse/honneur requis":marks<item.cost?"Solde insuffisant":"Acheter"}
+                  {!owned?"Équipement verrouillé":maxed?"Niveau maximal":price!==null&&marks<price?"Solde insuffisant":"Améliorer"}
                 </button>
               </div>;
             })}
