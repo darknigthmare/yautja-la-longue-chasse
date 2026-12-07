@@ -59,7 +59,7 @@ const clanHulls: readonly ShipId[] = [
   "royal-predator-ship",
   "lunar-mothership",
 ];
-const rogueHulls: readonly ShipId[] = ["bad-blood-ship", "bullet-ship", "raider" as ShipId].slice(0, 2);
+const rogueHulls: readonly ShipId[] = ["bad-blood-ship", "bullet-ship"];
 const anchors = [
   { x: 14, y: 22 }, { x: 68, y: 22 }, { x: 22, y: 76 }, { x: 73, y: 73 },
   { x: 10, y: 57 }, { x: 59, y: 79 },
