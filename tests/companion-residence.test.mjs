@@ -186,6 +186,32 @@ test('each pilot requires a fresh bound hunt, station preparations and explicit 
   }
 });
 
+test('cadets join a real two-member expedition only after fresh hunt, three choices and a paid berth', () => {
+  for (const id of ['cadet-sable', 'cadet-cendre']) {
+    let save = recruitTriad(travelled());
+    const design = residence.companionRecruitmentDefinition(id);
+    assert.equal(design.steps.length, 3);
+    assert.equal(save.expeditionRoster.members.some(entry => entry.id === id), false, 'no combatant from catalogue');
+    save = pilot(save, id);
+    assert.equal(save.expeditionRoster.members.some(entry => entry.id === id), false, 'recruitment only enters reserve');
+    save = refit(save, 'karhek');
+    save = refit(save, id);
+    const cadet = save.expeditionRoster.members.find(entry => entry.id === id);
+    assert.ok(cadet, 'the completed personal alcove registers the real partner in the field roster');
+    assert.equal(cadet.assignedShipId, SHIP);
+    assert.equal(cadet.availability, 'ready');
+    assert.equal(residence.expeditionBoardingIssue(save, id, SHIP), null);
+    const plan = { version: 1, method: 'ship', team: 'triad', memberIds: ['karhek', id] };
+    assert.equal(triad.expeditionTrioReady(save.expeditionRoster, OWNER, SHIP, plan), true);
+    assert.equal(triad.EXPEDITION_MEMBER_HEALTH[id] < triad.EXPEDITION_MEMBER_HEALTH.karhek, true);
+    assert.equal(triad.EXPEDITION_MEMBER_ATTACK[id].damage < triad.EXPEDITION_MEMBER_ATTACK.karhek.damage, true);
+    const normalized = saves.normalizeSave(save);
+    assert.ok(normalized);
+    assert.equal(normalized.expeditionRoster.members.find(entry => entry.id === id)?.assignedShipId, SHIP);
+    assert.equal(normalized.companionResidence.members.filter(member => member.id === id).length, 1, 'one identity');
+  }
+});
+
 test('insufficient proof and failed hunt keep the contact optional, and a later new hunt can satisfy it', () => {
   let save = perform(travelled(), { type: 'discover' });
   save = perform(save, { type: 'accept-contact', id: 'lance-fendue' });
