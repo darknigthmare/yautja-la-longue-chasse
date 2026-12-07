@@ -6,3 +6,5 @@ color:#e6dbb7;font:.63rem/1.2 monospace;pointer-events:none;box-shadow:0 0 11px 
 @media(max-width:570px){.service{max-width:100px;font-size:.52rem;padding:2px 4px}}
 
 .guidance{padding:7px 10px;border-left:3px solid #b3d5af;background:#15312f;color:#e7dbb8;font-size:.75rem;line-height:1.45;margin:0}
+
+.service[data-completed="true"]{background:rgba(20,66,54,.93);border-color:#72cbb0;color:#dbf1d3;box-shadow:0 0 10px #5ad7aa55}
