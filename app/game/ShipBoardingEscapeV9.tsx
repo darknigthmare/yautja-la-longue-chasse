@@ -13,6 +13,7 @@ import styles from "./ShipBoardingEscapeV9.module.css";
 
 type Phase = "escape" | "detonation" | "departure" | "failed";
 const keys = ["left","right","sprint","crouch","interact"] as const;
+const EMPTY_ESCAPE_PRIMITIVES_V10:readonly HuntTerrainPrimitiveV1[]=Object.freeze([]);
 type Key = typeof keys[number];
 
 /**
@@ -22,7 +23,7 @@ type Key = typeof keys[number];
  * Post-escape cinematic is original code art, not footage from any film.
  */
 export default function ShipBoardingEscapeV9({
-  plan,approach,mode="sabotage",pressurePrimitives=[],onComplete,reducedMotion=false,interactButton=1,
+  plan,approach,mode="sabotage",pressurePrimitives=EMPTY_ESCAPE_PRIMITIVES_V10,onComplete,reducedMotion=false,interactButton=1,
 }:{
   plan:ShipInteriorPlanV5;
   approach:ShipBoardingApproachV9;
