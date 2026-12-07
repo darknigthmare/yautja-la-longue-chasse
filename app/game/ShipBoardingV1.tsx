@@ -12,9 +12,14 @@ import {
 } from "./systems/shipBoardingV1";
 import type { GameMusicContext, GameSfxId } from "./sound";
 import { createDeepShipBoardingV5 } from "./systems/shipBoardingInteriorsV5";
+import {
+  tuneShipBoardingApproachV9,
+  type ShipBoardingApproachV9,
+} from "./systems/shipBoardingEscapeV9";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
+const ShipBoardingEscapeV9 = lazy(() => import("./ShipBoardingEscapeV9"));
 
 /**
  * Ship boarding on foot (V1): diegetic briefing → real-time hunt level inside
@@ -54,7 +59,7 @@ export interface ShipBoardingV1Props {
   onExit?(): void;
 }
 
-type Phase = "briefing" | "hunt" | "debrief";
+type Phase = "briefing" | "hunt" | "decision" | "escape" | "debrief";
 
 /** See {@link ShipBoardingV1Props}. */
 export function ShipBoardingV1(props: ShipBoardingV1Props) {
@@ -66,11 +71,13 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const breachCount = level.terrain?.primitives?.filter(p => p.kind === "vacuum-leak").length ?? 0;
   const magneticLiftCount = level.terrain?.primitives?.filter(p => p.kind === "ship-gravlift").length ?? 0;
   const [phase, setPhase] = useState<Phase>("briefing");
+  const [approach, setApproach] = useState<ShipBoardingApproachV9>("furtif");
+  const approachMission = useMemo(() => tuneShipBoardingApproachV9(mission,approach),[mission,approach]);
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
   const rootRef = useRef<HTMLElement>(null);
   // Pad on the briefing and debrief plates (A confirms, B casts off like the exit button, d-pad focus).
   // During the hunt phase HuntCanvas owns the pad, pause menu included.
-  useMenuGamepad(rootRef, phase !== "hunt", `ship-boarding:${phase}:${errors.length}`, () => { if (phase === "briefing" || errors.length > 0) onExit?.(); });
+  useMenuGamepad(rootRef, phase !== "hunt" && phase !== "escape", `ship-boarding:${phase}:${errors.length}`, () => { if (phase === "briefing" || errors.length > 0) onExit?.(); });
   const settled = useRef(false);
   const reported = useRef(false);
   const controls = useMemo(() => {
@@ -84,11 +91,32 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const settle = useCallback((missionResult: MissionResult, aborted: boolean) => {
     if (settled.current) return;
     settled.current = true;
-    setResult(shipBoardingOutcomeV1(aborted ? { ...missionResult, outcome: "abandoned" } : missionResult, direction));
-    setPhase("debrief");
+    const combat=shipBoardingOutcomeV1(aborted ? { ...missionResult, outcome: "abandoned" } : missionResult, direction);
+    setResult(combat);
+    setPhase(direction==="attack"&&combat.outcome==="captured"?"decision":"debrief");
   }, [direction]);
   const finish = useCallback((missionResult: MissionResult) => settle(missionResult, false), [settle]);
   const abort = useCallback((missionResult: MissionResult) => settle(missionResult, true), [settle]);
+  const leaveIntact = () => {
+    if(!result || result.outcome!=="captured" || phase!=="decision")return;
+    setResult({...result,aftermathV9:{
+      approach,fate:"intact",secondsLeft:null,alarmCount:0,
+    }});
+    setPhase("debrief");
+  };
+  const finishEvacuation = (escape:{escaped:boolean;secondsLeft:number;alarmCount:number}) => {
+    if(!result || result.outcome!=="captured" || phase!=="escape")return;
+    const aftermathV9={
+      approach,fate:escape.escaped?"destroyed" as const:"lost-in-blast" as const,
+      secondsLeft:escape.escaped?escape.secondsLeft:0,alarmCount:escape.alarmCount,
+    };
+    setResult({
+      ...result,
+      outcome:escape.escaped?"captured":"lost",
+      aftermathV9,
+    });
+    setPhase("debrief");
+  };
   const report = () => {
     if (reported.current || !result) return;
     reported.current = true;
@@ -110,7 +138,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="hunt" data-direction={direction} data-level-id={level.id}>
       <div className={styles.field}>
         <Suspense fallback={<p className={styles.loading} role="status">Ouverture du sas…</p>}>
-          <HuntCanvas key={level.id} mission={mission} customLevel={level} encounterRun={boarding.encounterRun}
+          <HuntCanvas key={level.id+"-"+approach} mission={approachMission} customLevel={level} encounterRun={boarding.encounterRun}
             loadout={props.loadout} inventory={props.inventory} appearance={props.appearance} difficulty={props.difficulty}
             controlBindings={props.controlBindings} huntAccessibility={props.huntAccessibility}
             reducedGore={props.reducedGore ?? false} screenShake={props.screenShake ?? true}
@@ -121,8 +149,42 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     </section>;
   }
 
+  if (phase === "decision" && result?.outcome==="captured") {
+    return <section ref={rootRef} className={styles.shell} data-ship-boarding-v1="decision"
+      data-direction={direction} data-approach={approach}>
+      <div className={styles.plate}>
+        <p className={styles.eyebrow}>Maître du bord neutralisé · décision de chasse</p>
+        <h2 className={styles.title}>Comment terminer cet abordage ?</h2>
+        <p className={styles.lead}>Le navire ennemi est sous ton contrôle temporaire. Tu peux reprendre
+          ta propre coque et conserver le relevé, ou surcharger son réacteur puis fuir réellement vers
+          ta navette. Aucune coque adverse n'est attribuée sans reçu du système de possession.</p>
+        <div className={styles.actions}>
+          <button type="button" className={styles.secondary} data-boarding-v9-intact
+            onClick={leaveIntact}>Quitter le navire intact · aucune explosion</button>
+          <button type="button" className={styles.primary} data-boarding-v9-sabotage
+            onClick={()=>setPhase("escape")}>Saboter le réacteur · évacuation sous chrono</button>
+        </div>
+      </div>
+    </section>;
+  }
+  if (phase === "escape" && result?.outcome==="captured") {
+    return <section ref={rootRef} className={styles.shell} data-ship-boarding-v1="escape"
+      data-direction={direction}>
+      <Suspense fallback={<p role="status">Activation de la surcharge, ouverture des issues de secours…</p>}>
+        <ShipBoardingEscapeV9 plan={interior} approach={approach}
+          reducedMotion={props.huntAccessibility?.reducedMotion ?? false}
+          onComplete={finishEvacuation} />
+      </Suspense>
+    </section>;
+  }
+
   if (phase === "debrief" && result) {
-    const text = briefing.debrief[result.outcome] ?? { title: "Abordage terminé", body: "" };
+    const ending=result.aftermathV9?.fate;
+    const text = ending==="destroyed"
+      ? {title:"Retour confirmé · navire détruit",body:"La navette a quitté les coursives avant l'explosion. Le navire ennemi ne peut plus être capturé ni pillé."}
+      : ending==="lost-in-blast"
+      ? {title:"Surcharge fatale",body:"L'évacuation a échoué. Le rapport enregistre une perte et aucune prise."}
+      : briefing.debrief[result.outcome] ?? { title: "Abordage terminé", body: "" };
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="debrief" data-direction={direction} data-outcome={result.outcome}>
       <div className={styles.plate}>
         <p className={styles.eyebrow}>Rapport de bord · {briefing.shipLabel}</p>
@@ -131,6 +193,12 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <dl className={styles.ledger}>
           <div><dt>Navire</dt><dd>{briefing.shipLabel}</dd></div>
           <div><dt>{direction === "attack" ? "Maître du bord" : "Chef d’abordage"}</dt><dd>{briefing.bossName}</dd></div>
+          {result.aftermathV9 && <div data-boarding-aftermath-v9={result.aftermathV9.fate}>
+            <dt>Sort du navire</dt><dd>{result.aftermathV9.fate==="destroyed"?"Détruit après évacuation":
+              result.aftermathV9.fate==="intact"?"Resté intact":"Détruit avant extraction"}</dd>
+            <dt>Approche</dt><dd>{result.aftermathV9.approach==="furtif"?"Furtive":"Assaut frontal"}</dd>
+            <dt>Alerte</dt><dd>{result.aftermathV9.alarmCount} alarme(s) majeure(s)</dd>
+          </div>}
           <div data-dishonour={result.dishonour}><dt>Marques de déshonneur</dt>
             <dd>{result.dishonour === 0 ? "Aucune" : result.dishonour}</dd></div>
         </dl>
@@ -196,6 +264,18 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           </dl>
         </section>
       </div>
+      {direction === "attack" && <div className={styles.boardingStyleV9}
+        aria-label="Approche de l'abordage" data-boarding-approach-v9>
+        <h3>Choisir la méthode d'abordage</h3>
+        <button type="button" aria-pressed={approach==="furtif"} onClick={()=>setApproach("furtif")}>
+          Furtif · patrouilles réduites, alerte plus tardive
+        </button>
+        <button type="button" aria-pressed={approach==="assaut"} onClick={()=>setApproach("assaut")}>
+          Assaut · renforts immédiats, résistance plus forte
+        </button>
+        <p>Cette décision modifie les véritables vagues ennemies dans le moteur HuntCanvas.
+          Le choix du sabotage se fera après la victoire, et l'extraction restera obligatoire.</p>
+      </div>}
       <div className={styles.actions}>
         {direction === "attack" && onExit &&
           <button type="button" className={styles.secondary} data-ship-boarding-exit onClick={onExit}>Larguer les grappins</button>}
