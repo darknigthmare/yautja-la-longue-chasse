@@ -1,0 +1,137 @@
+"use client";
+
+import { useEffect, useRef, useState, type PointerEvent } from "react";
+import {
+  nextBoardingEscapeHazardV2, stepBoardingEscapeV2,
+  type BoardingEscapeInputV2, type BoardingEscapeStateV2,
+} from "./systems/shipBoardingResolutionV2";
+import styles from "./ShipBoardingV1.module.css";
+
+const asTime = (seconds: number) =>
+  Math.floor(seconds / 60) + ":" + String(Math.ceil(seconds) % 60).padStart(2, "0");
+
+interface Props {
+  initial: BoardingEscapeStateV2;
+  onFinish(state: BoardingEscapeStateV2): void;
+}
+
+/**
+ * Playable return through the SAME procedural decks visited on the hunt.
+ * Keyboard, gamepad and holdable touch controls share the same pure simulation.
+ * Browser backgrounding pauses simulation, including the reactor clock.
+ */
+export default function ShipBoardingEscapeV2({ initial, onFinish }: Props) {
+  const [state, setState] = useState(initial);
+  const pressed = useRef(new Set<string>());
+  const touch = useRef(new Set<string>());
+  const reported = useRef(false);
+  const finishRef = useRef(onFinish);
+  useEffect(() => { finishRef.current = onFinish; }, [onFinish]);
+
+  useEffect(() => {
+    const down = (event: KeyboardEvent) => {
+      if (["ArrowLeft", "ArrowRight", "Space"].includes(event.code)) event.preventDefault();
+      pressed.current.add(event.code);
+    };
+    const up = (event: KeyboardEvent) => pressed.current.delete(event.code);
+    const blur = () => { pressed.current.clear(); touch.current.clear(); };
+    window.addEventListener("keydown", down);
+    window.addEventListener("keyup", up);
+    window.addEventListener("blur", blur);
+    let last = performance.now();
+    const timer = window.setInterval(() => {
+      const now = performance.now();
+      if (document.hidden) { last = now; return; }
+      const dt = Math.min(0.12, Math.max(0, (now - last) / 1000));
+      last = now;
+      const pad = navigator.getGamepads?.()[0];
+      const axis = pad?.axes?.[0] ?? 0;
+      const held = (code: string) => pressed.current.has(code) || touch.current.has(code);
+      const input: BoardingEscapeInputV2 = {
+        forward: held("ArrowRight") || held("KeyD") || held("forward") || axis > 0.45 || !!pad?.buttons[15]?.pressed,
+        backward: held("ArrowLeft") || held("KeyQ") || held("KeyA") || held("backward") || axis < -0.45 || !!pad?.buttons[14]?.pressed,
+        sprint: held("ShiftLeft") || held("ShiftRight") || held("sprint") || !!pad?.buttons[7]?.pressed,
+        interact: held("KeyE") || held("Space") || held("interact") || !!pad?.buttons[0]?.pressed,
+      };
+      setState(previous => stepBoardingEscapeV2(previous, input, dt));
+    }, 80);
+    const visibility = () => { last = performance.now(); };
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener("keydown", down);
+      window.removeEventListener("keyup", up);
+      window.removeEventListener("blur", blur);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (state.status === "running" || reported.current) return;
+    reported.current = true;
+    finishRef.current(state);
+  }, [state]);
+
+  const pending = nextBoardingEscapeHazardV2(state);
+  const blocked = pending && pending.kind !== "steam" && state.progress >= pending.at - 75 && state.progress <= pending.at + 35;
+  const room = state.route.find(deck => state.progress >= deck.from && state.progress < deck.to) ?? state.route.at(-1);
+  const hold = (key: string) => ({
+    onPointerDown: (event: PointerEvent<HTMLButtonElement>) => {
+      event.preventDefault();
+      event.currentTarget.setPointerCapture(event.pointerId);
+      touch.current.add(key);
+    },
+    onPointerUp: () => touch.current.delete(key),
+    onPointerCancel: () => touch.current.delete(key),
+    onLostPointerCapture: () => touch.current.delete(key),
+  });
+
+  return <section className={styles.escapeShell} data-ship-boarding-v2="escape" data-escape-status={state.status}>
+    <div className={styles.escapeHeader}>
+      <div>
+        <p className={styles.eyebrow}>Code d'urgence · Réacteur instable</p>
+        <h2 className={styles.title}>Rejoins ton vaisseau avant la rupture de la coque</h2>
+        <p className={styles.subtitle}>Pont actuel : {room?.label ?? "Coursive"} · Le sas de retour est à l'autre extrémité.</p>
+      </div>
+      <div className={styles.escapeClock} role="timer" aria-label="Temps avant destruction">
+        <span>Destruction dans</span><strong>{asTime(state.secondsLeft)}</strong>
+      </div>
+    </div>
+    <div className={styles.escapeStats}>
+      <span>Combinaison : {state.integrity}%</span>
+      <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
+      <span>Sabotage : {state.method === "overload" ? "Surcharge immédiate" :
+        state.method === "delayed" ? "Surcharge différée" : "Charges de démolition"}</span>
+    </div>
+    <div className={styles.escapeCorridor} role="img"
+      aria-label={"Plan d'évacuation : " + state.route.map(deck => deck.label).join(", ")}>
+      <div className={styles.escapeRoute}>
+        {state.route.map((deck, index) =>
+          <div key={index} className={styles.escapeRoom} style={{ width: deck.to / state.distance * 100 - deck.from / state.distance * 100 + "%" }}>
+            <span>{deck.label}</span>
+          </div>)}
+      </div>
+      {state.hazards.map(hazard => <span key={hazard.id} className={styles.escapeHazard}
+        data-cleared={state.cleared.includes(hazard.id)} data-kind={hazard.kind}
+        style={{ left: hazard.at / state.distance * 100 + "%" }}
+        title={hazard.label} aria-hidden="true" />)}
+      <span className={styles.escapeActor} style={{ left: state.progress / state.distance * 100 + "%" }} aria-hidden="true" />
+    </div>
+    <div className={styles.escapeEvent} role="status">
+      <strong>{blocked ? pending.label + " · Maintenir Interaction pour dégager le passage." :
+        pending?.kind === "steam" && Math.abs(pending.at - state.progress) < 150 ?
+          "Attention : vapeur brûlante dans la coursive." : "Direction : sas d'amarrage du chasseur."}</strong>
+      <p>{state.event}</p>
+      {blocked && <progress aria-label="Ouverture du passage" value={state.cuttingSeconds} max={pending.holdSeconds} />}
+    </div>
+    <div className={styles.escapeControls}>
+      <button type="button" {...hold("backward")}>Reculer · Q / ←</button>
+      <button type="button" {...hold("forward")}>Courir vers le sas · D / →</button>
+      <button type="button" {...hold("sprint")}>Sprint · Maj</button>
+      <button type="button" {...hold("interact")}>Forcer / pirater · E</button>
+    </div>
+    <p className={styles.escapeHelp}>Maintiens D ou → pour avancer, Maj pour sprinter, E près d'une porte pour l'ouvrir.
+      Manette : stick horizontal, gâchette droite, A pour interagir. Les touches tactiles se maintiennent.
+      Le chrono se suspend si la fenêtre n'est plus active.</p>
+  </section>;
+}
