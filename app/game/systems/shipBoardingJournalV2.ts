@@ -1,0 +1,132 @@
+import type { ShipBoardingOutcomeIdV1, ShipBoardingResultV1 } from "./shipBoardingV1";
+
+/**
+ * An additive, bounded, owner-scoped journal for encounters actually concluded
+ * on an interstellar route. This is a historical record, NOT a ship inventory.
+ * No claim of fleet ownership is made by a "prize" until a shipyard accepts it.
+ */
+export interface ShipBoardingJournalEntryV2 {
+  tripId: string;
+  contactId: string;
+  shipClassId: string;
+  shipName: string;
+  approach: "stealth" | "assault";
+  outcome: ShipBoardingOutcomeIdV1;
+  fate: "prize" | "spared" | "destroyed" | null;
+  dishonour: number;
+  marksDelta: number;
+  escapeSeconds: number | null;
+  escapeIntegrity: number | null;
+  sabotageMethod: "overload" | "charges" | "delayed" | null;
+}
+export interface ShipBoardingJournalV2 {
+  version: 1;
+  ownerCreatedAt: string;
+  entries: ShipBoardingJournalEntryV2[];
+}
+export type ShipBoardingJournalInspectionV2 = {
+  status: "absent" | "valid" | "future-version" | "invalid-save";
+  state: ShipBoardingJournalV2 | null;
+};
+export const SHIP_BOARDING_JOURNAL_LIMIT_V2 = 40;
+const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const TRIP = /^voyage-v159-[1-9][0-9]*$/;
+const validInteger = (v: unknown, low: number, high: number): v is number =>
+  typeof v === "number" && Number.isSafeInteger(v) && v >= low && v <= high;
+const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v === "object" && !Array.isArray(v);
+const hasOnly = (v: Record<string, unknown>, keys: readonly string[]) =>
+  Object.keys(v).length === keys.length && keys.every(key => Object.hasOwn(v, key));
+const ENTRY_KEYS = [
+  "tripId", "contactId", "shipClassId", "shipName", "approach", "outcome",
+  "fate", "dishonour", "marksDelta", "escapeSeconds", "escapeIntegrity", "sabotageMethod",
+] as const;
+const OUTCOMES: readonly string[] = ["captured", "destroyed", "extracted", "repelled", "lost", "withdrawn"];
+const FATES: readonly unknown[] = ["prize", "spared", "destroyed", null];
+const METHODS: readonly unknown[] = ["overload", "charges", "delayed", null];
+
+function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
+  if (!record(raw) || !hasOnly(raw, ENTRY_KEYS)) return false;
+  if (typeof raw.tripId !== "string" || !TRIP.test(raw.tripId) ||
+      typeof raw.contactId !== "string" || !ID.test(raw.contactId) || raw.contactId.length > 100 ||
+      typeof raw.shipClassId !== "string" || !ID.test(raw.shipClassId) || raw.shipClassId.length > 80 ||
+      typeof raw.shipName !== "string" || !raw.shipName.trim() || raw.shipName.length > 100 ||
+      (raw.approach !== "stealth" && raw.approach !== "assault") ||
+      !OUTCOMES.includes(String(raw.outcome)) || !FATES.includes(raw.fate) || !METHODS.includes(raw.sabotageMethod) ||
+      !validInteger(raw.dishonour, 0, 1_000_000) ||
+      !validInteger(raw.marksDelta, -1_000_000_000, 1_000_000_000) ||
+      !(raw.escapeSeconds === null || validInteger(raw.escapeSeconds, 0, 100_000)) ||
+      !(raw.escapeIntegrity === null || validInteger(raw.escapeIntegrity, 0, 100))) return false;
+  // Disjoint outcomes must not masquerade as a captured or destroyed ship.
+  if (raw.outcome === "destroyed" && raw.fate !== "destroyed") return false;
+  if (raw.outcome === "extracted" && raw.fate !== "spared") return false;
+  if (raw.outcome === "captured" && raw.fate !== "prize" && raw.fate !== null) return false;
+  if (raw.outcome === "repelled" && raw.fate !== null) return false;
+  return true;
+}
+
+/** Reject foreign owners, future schemas and inconsistent records on import. */
+export function inspectShipBoardingJournalV2(raw: unknown, ownerCreatedAt: string): ShipBoardingJournalInspectionV2 {
+  if (raw == null) return { status: "absent", state: null };
+  if (record(raw) && typeof raw.version === "number" && raw.version > 1) {
+    return { status: "future-version", state: null };
+  }
+  const invalid: ShipBoardingJournalInspectionV2 = { status: "invalid-save", state: null };
+  if (!record(raw) || !hasOnly(raw, ["version", "ownerCreatedAt", "entries"]) ||
+      raw.version !== 1 || typeof ownerCreatedAt !== "string" || !ownerCreatedAt ||
+      raw.ownerCreatedAt !== ownerCreatedAt || !Array.isArray(raw.entries) ||
+      raw.entries.length > SHIP_BOARDING_JOURNAL_LIMIT_V2 || !raw.entries.every(validEntry)) return invalid;
+  const seen = new Set<string>();
+  for (const entry of raw.entries) {
+    const key = entry.tripId + ":" + entry.contactId;
+    if (seen.has(key)) return invalid;
+    seen.add(key);
+  }
+  return { status: "valid", state: {
+    version: 1, ownerCreatedAt,
+    entries: raw.entries.map(entry => ({ ...entry })) as ShipBoardingJournalEntryV2[],
+  } };
+}
+
+export interface ShipBoardingJournalRecordV2 {
+  tripId: string;
+  contactId: string;
+  shipClassId: string;
+  shipName: string;
+  result: ShipBoardingResultV1;
+  marksDelta: number;
+}
+
+/**
+ * Returns null when the journal is stale/corrupt or the same encounter was
+ * already recorded inconsistently. Never replaces a previous committed result.
+ * The caller must write journal, route and clan marks in ONE save transaction.
+ */
+export function appendShipBoardingJournalV2(
+  raw: unknown, ownerCreatedAt: string, recordInput: ShipBoardingJournalRecordV2,
+): ShipBoardingJournalV2 | null {
+  const inspected = inspectShipBoardingJournalV2(raw, ownerCreatedAt);
+  if (inspected.status !== "absent" && inspected.status !== "valid") return null;
+  const entry: ShipBoardingJournalEntryV2 = {
+    tripId: recordInput.tripId,
+    contactId: recordInput.contactId,
+    shipClassId: recordInput.shipClassId,
+    shipName: recordInput.shipName,
+    approach: recordInput.result.approach ?? "assault",
+    outcome: recordInput.result.outcome,
+    fate: recordInput.result.shipFate ?? null,
+    dishonour: recordInput.result.dishonour,
+    marksDelta: recordInput.marksDelta,
+    escapeSeconds: recordInput.result.escapeSeconds ?? null,
+    escapeIntegrity: recordInput.result.escapeIntegrity ?? null,
+    sabotageMethod: recordInput.result.sabotageMethod ?? null,
+  };
+  if (!validEntry(entry)) return null;
+  const previous = inspected.state?.entries ?? [];
+  const existing = previous.find(value => value.tripId === entry.tripId && value.contactId === entry.contactId);
+  if (existing) {
+    if (JSON.stringify(existing) !== JSON.stringify(entry)) return null;
+    return inspected.state;
+  }
+  const entries = [...previous, entry].slice(-SHIP_BOARDING_JOURNAL_LIMIT_V2);
+  return { version: 1, ownerCreatedAt, entries };
+}

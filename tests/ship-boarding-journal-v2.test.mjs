@@ -1,0 +1,53 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { build } from "esbuild";
+import { fileURLToPath } from "node:url";
+const root = fileURLToPath(new URL("../", import.meta.url));
+const bundle = await build({ stdin: {
+  contents: "export * from './app/game/systems/shipBoardingJournalV2';",
+  resolveDir: root,
+}, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent" });
+const m = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+
+const owner = "2026-12-07T12:00:00.000Z";
+const event = (n, result = { outcome: "destroyed", shipFate: "destroyed", approach: "stealth",
+  dishonour: 1, escapeSeconds: 40, escapeIntegrity: 80, sabotageMethod: "charges" }, marksDelta = 25) => ({
+  tripId: "voyage-v159-" + n, contactId: "epine-ronce-grise", shipClassId: "rodeur-epine",
+  shipName: "Rôdeur Épine", result, marksDelta,
+});
+
+test("optional journal preserves legacy saves and is tied to exact campaign owner", () => {
+  assert.deepEqual(m.inspectShipBoardingJournalV2(undefined, owner), { status: "absent", state: null });
+  const journal = m.appendShipBoardingJournalV2(null, owner, event(1));
+  assert.equal(m.inspectShipBoardingJournalV2(journal, owner).status, "valid");
+  assert.equal(m.inspectShipBoardingJournalV2(journal, "foreign-owner").status, "invalid-save");
+  assert.equal(m.inspectShipBoardingJournalV2({ ...journal, version: 2 }, owner).status, "future-version");
+});
+
+test("journal stores real fate, honour and evacuation timing; retries cannot overwrite", () => {
+  const a = m.appendShipBoardingJournalV2(null, owner, event(1));
+  assert.ok(a);
+  assert.equal(a.entries[0].fate, "destroyed");
+  assert.equal(a.entries[0].sabotageMethod, "charges");
+  assert.deepEqual(m.appendShipBoardingJournalV2(a, owner, event(1)), a);
+  assert.equal(m.appendShipBoardingJournalV2(a, owner,
+    event(1, { outcome: "captured", dishonour: 0, shipFate: "prize" })), null);
+  assert.equal(m.appendShipBoardingJournalV2(a, owner,
+    event(2, { outcome: "extracted", shipFate: "prize", dishonour: 0 })), null);
+});
+
+test("bounded history keeps latest results and refuses corrupted or duplicate imports", () => {
+  let journal = null;
+  for (let i = 1; i <= 45; i++) {
+    journal = m.appendShipBoardingJournalV2(journal, owner, event(i));
+    assert.ok(journal);
+  }
+  assert.equal(journal.entries.length, m.SHIP_BOARDING_JOURNAL_LIMIT_V2);
+  assert.equal(journal.entries[0].tripId, "voyage-v159-6");
+  const dup = structuredClone(journal);
+  dup.entries.push({ ...dup.entries[0] });
+  assert.equal(m.inspectShipBoardingJournalV2(dup, owner).status, "invalid-save");
+  const broken = structuredClone(journal);
+  broken.entries[0].marksDelta = NaN;
+  assert.equal(m.inspectShipBoardingJournalV2(broken, owner).status, "invalid-save");
+});
