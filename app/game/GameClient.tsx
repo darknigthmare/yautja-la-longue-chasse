@@ -6603,6 +6603,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <details open={!newGamePhase} data-full-hunt-briefing>
                 <summary>Briefing complet, objectifs, code et équipement</summary>
                 <p>{selectedMission.briefing}</p>
+                {save.missionProgress[selectedMission.id].lastPhysicalRetreatV1 && (() => {
+                  const retreat = save.missionProgress[selectedMission.id].lastPhysicalRetreatV1!;
+                  return <p className="source-badge" data-hunt-retreat-memory>
+                    Mémoire du chasseur · Dernier repli confirmé ·
+                    {" "}{retreat.secondaryTrophies} prise(s) secondaire(s) et {retreat.anatomicalSpecimens} prélèvement(s) rapatriés ·
+                    {" "}{retreat.scans} scan(s) · Aucun trophée Apex obtenu lors de ce repli.
+                  </p>;
+                })()}
                 {lineageField?.stage === "travel" && lineageField.missionId === selectedMission.id && (
                   <p className="source-badge" data-lineage-field-briefing>
                     Enquête de lignée · Relève la balise de {lineageField.hunterName} à l’arrivée sur {lineageField.planetName}.

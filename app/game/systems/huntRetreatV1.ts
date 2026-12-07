@@ -67,3 +67,36 @@ export function huntCargoWasExtractedV1(result: HuntExtractedResultV1): boolean 
   return result.outcome === "success" ||
     (result.outcome === "abandoned" && result.physicalExtractionV1 === true);
 }
+
+/** The most recent *confirmed physical* retreat for a mission, not a second run ledger. */
+export interface ConfirmedHuntRetreatV1 {
+  at: string;
+  encounterRun: number;
+  secondaryTrophies: number;
+  anatomicalSpecimens: number;
+  kills: number;
+  scans: number;
+}
+
+/**
+ * Validated optional data under the existing MissionProgress record.
+ * The archived run must be one of the attempts ALREADY counted by the campaign.
+ * Old saves have no record and receive no fictional history.
+ */
+export function normalizeConfirmedHuntRetreatV1(raw: unknown, attempts: number): ConfirmedHuntRetreatV1 | null {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const r = raw as Record<string, unknown>;
+  if (typeof r.at !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(r.at) ||
+    !Number.isFinite(Date.parse(r.at)) || !Number.isSafeInteger(attempts) || attempts < 1 ||
+    !Number.isSafeInteger(r.encounterRun) || (r.encounterRun as number) < 0 ||
+    (r.encounterRun as number) >= attempts) return null;
+  for (const key of ["secondaryTrophies", "anatomicalSpecimens", "kills", "scans"]) {
+    if (!Number.isSafeInteger(r[key]) || (r[key] as number) < 0 || (r[key] as number) > 100_000) return null;
+  }
+  return {
+    at: r.at, encounterRun: r.encounterRun as number,
+    secondaryTrophies: r.secondaryTrophies as number,
+    anatomicalSpecimens: r.anatomicalSpecimens as number,
+    kills: r.kills as number, scans: r.scans as number,
+  };
+}
