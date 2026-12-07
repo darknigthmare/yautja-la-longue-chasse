@@ -446,7 +446,7 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
     .map(def => {
       const sourceValid = def.source === "clan" ? clan.status === "valid" :
         residence.status === "valid" || (def.source === "triad" && residence.status === "absent");
-      const owned = sourceValid && companionHasRecruitment(save, def.id);
+      const agreementRecorded = sourceValid && companionHasRecruitment(save, def.id);
       const isCadet = isAcolyteCandidateV1(def.id);
       const field = expeditionMember(def.id);
       const health = field ? EXPEDITION_MEMBER_HEALTH[field.id] : null;
@@ -457,6 +457,12 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       const rare = rareHuntCompanionProfileV1(def.id);
       const young = knownYoungBloodProfileV1(def.id);
       const historical=historicalYoungBloodV1(def.id);
+      // A historical contact is kept as a memory after the film departure.
+      // Only an active, time-valid agreement is counted as a current service.
+      const mainlineYear = historical ? galacticChronologyV1(save).year : null;
+      const departedHistorical = historical && mainlineYear !== null &&
+        mainlineYear >= historical.fateYear;
+      const owned = agreementRecorded && member?.relation !== "suspended" && !departedHistorical;
       const loyalty = residence.state?.loyalty?.find(record => record.id === def.id);
       const story = companionLoyaltyContractV1(def.id);
       const tier = young ? (young.rarity === "légendaire" ? 5 : young.rarity === "élite" ? 4 : 3)
@@ -493,6 +499,10 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
           "",historical?"source-catalogue":"missing"),
         stat("historicalDeparture", "Départ pour Bouvetøya", historical?.fateYear??null,"année",
           historical?"source-catalogue":"missing"),
+        stat("historicalServiceActive", "Service historique actuellement disponible",
+          historical ? (owned ? "oui" : "non") : null,"",historical?"runtime":"missing"),
+        stat("historicAccordRetained", "Serment historique archivé",
+          historical ? (agreementRecorded ? "oui" : "non") : null,"",historical?"runtime":"missing"),
         stat("historicalGate", "Disponibilité du personnage historique",
           historical?(historicalYoungBloodGateV1(save,historical.id)??"Rencontre possible avant le rite"):null,
           "",historical?"runtime":"missing"),
