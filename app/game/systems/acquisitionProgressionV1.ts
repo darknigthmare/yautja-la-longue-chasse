@@ -157,11 +157,15 @@ function mobileWays(model: MobilityDefinition): AcquisitionWayEntryV1[] {
     : method === "clan-service" ? way("clan-contract", "design-only", "Service, affectation et matériel du clan, pas de propriété personnelle automatique.")
     : method === "non-pilotable" ? way("quest", "non-ownership", "Présence scénaristique : pas de véhicule pilotable achetable.")
     : method === "insertion" || method === "narrative" ? way("quest", "non-ownership", "Usage de mise en scène ; aucune remise de propriété.")
-    : way("quest", model.id === "sand_skimmer" ? "runtime" : "design-only",
-      model.id === "sand_skimmer" ? "Récompense après chasse et trophée source confirmé." : "Contrat narratif et remise dans le garage à réaliser.");
+    : way("quest", ["sand_skimmer","trophy_carrier"].includes(model.id) ? "runtime" : "design-only",
+      model.id === "sand_skimmer" ? "Mandibules de la Matriarche et chasse de Serekh-9 confirmées, permis et remise aux Forges." :
+      model.id === "trophy_carrier" ? "Porteur reçu après agrandissement réel de la Salle des trophées (120 marques, trophée exposé)." :
+        "Contrat narratif et remise dans le garage à réaliser.");
   return [methodRoute,
-    way("reward", model.id === "scout_grav_sled" ? "runtime" : "design-only",
-      model.id === "scout_grav_sled" ? "Remise de formation après parcours, rang et reçu (distincte du prêt)." : "Remise honorifique après quête et droit validés."),
+    way("reward", ["scout_grav_sled","clan_hoverbike"].includes(model.id) ? "runtime" : "design-only",
+      model.id === "scout_grav_sled" ? "Remise de formation après parcours, rang et reçu (distincte du prêt)." :
+      model.id === "clan_hoverbike" ? "Gratification unique du serment de Sevrak après six chasses. Une moto déjà possédée reste unique." :
+        "Remise honorifique après quête et droit validés."),
     way("discovery", "design-only", "Trouvaille en exploration : scan, pièces et droit de récupération."),
     way("salvage", "design-only", "Épave récupérée, transfert de droits, réparation avant pilotage."),
     way("event", "design-only", "Course de clan, raid ou événement sourcé ; récompense unique."),
