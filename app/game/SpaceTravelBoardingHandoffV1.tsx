@@ -2,6 +2,8 @@
 
 import { ShipBoardingV1, type ShipBoardingV1Props } from "./ShipBoardingV1";
 import type { ShipBoardingResultV1 } from "./systems/shipBoardingV1";
+import type { ShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
+import type { BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
 import { spaceTravelBoardingLaunchV1, type SpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 
 /** The hunter and settings the on-foot boarding needs, taken from the campaign save by the owner. */
@@ -21,14 +23,20 @@ export type SpaceTravelBoardingHunterV1 = Pick<ShipBoardingV1Props, "loadout" | 
  * const SpaceTravelBoardingHandoffV1 = lazy(() => import("./SpaceTravelBoardingHandoffV1"));
  * <SpaceTravelBoardingHandoffV1 contact={contact} hunter={hunter} onComplete={settle} onExit={close} />
  */
-export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComplete, onExit }: {
+export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComplete, onExit,
+  resume, onCheckpoint }: {
   contact: SpaceTravelContactV1;
   hunter: SpaceTravelBoardingHunterV1;
   onComplete(result: ShipBoardingResultV1): void;
   onExit(): void;
+  resume?: ShipBoardingResumeV4 | null;
+  onCheckpoint?(state: BoardingEscapeStateV2,
+    decision: ShipBoardingResumeV4["decision"], base: ShipBoardingResultV1): boolean;
 }) {
   return <div data-space-travel-boarding={contact.direction} data-contact-id={contact.contactId}
     style={{ position: "fixed", inset: 0, zIndex: 2147483000, overflow: "auto", background: "#05080a" }}>
-    <ShipBoardingV1 {...spaceTravelBoardingLaunchV1(contact)} {...hunter} onComplete={onComplete} onExit={onExit} />
+    <ShipBoardingV1 {...spaceTravelBoardingLaunchV1(contact)} {...hunter}
+      resume={resume} onEscapeCheckpoint={onCheckpoint}
+      onComplete={onComplete} onExit={onExit} />
   </div>;
 }

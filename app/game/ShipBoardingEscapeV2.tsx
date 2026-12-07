@@ -29,6 +29,9 @@ interface Props {
    * into the reverse route. This is a visual spatial registration only. */
   world?: WorldBlueprint;
   onFinish(state: BoardingEscapeStateV2): void;
+  /** Synchronous acknowledgement for a durable, owner-bound checkpoint.
+   * Never displays success when the game save refuses the write. */
+  onCheckpoint?(state: BoardingEscapeStateV2): boolean;
   onCancelSabotage?(): void;
   onSound?(id: GameSfxId): void;
 }
@@ -40,9 +43,28 @@ interface Props {
  */
 export default function ShipBoardingEscapeV2({
   initial, onFinish, appearance, loadout, world, onSound, withdrawal = false, onCancelSabotage,
-  playerShipId,
+  playerShipId, onCheckpoint,
 }: Props) {
   const [state, setState] = useState(initial);
+  const activeState = useRef(initial);
+  const checkpointRef = useRef(onCheckpoint);
+  const lastCheckpointAt = useRef(0);
+  const [checkpointError, setCheckpointError] = useState(false);
+  useEffect(() => { activeState.current = state; }, [state]);
+  useEffect(() => { checkpointRef.current = onCheckpoint; }, [onCheckpoint]);
+  const checkpoint = (snapshot: BoardingEscapeStateV2) => {
+    if (!checkpointRef.current || snapshot.status !== "running") return true;
+    const accepted = checkpointRef.current(snapshot);
+    setCheckpointError(accepted === false);
+    lastCheckpointAt.current = performance.now();
+    return accepted !== false;
+  };
+  useEffect(() => {
+    if (state.status !== "running") return;
+    const now = performance.now();
+    if (lastCheckpointAt.current === 0) lastCheckpointAt.current = now;
+    else if (now - lastCheckpointAt.current >= 4_000) checkpoint(state);
+  }, [state]);
   const [facing, setFacing] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
   const pausedRef = useRef(false);
@@ -81,7 +103,11 @@ export default function ShipBoardingEscapeV2({
       if (!pausedRef.current) pressed.current.add(event.code);
     };
     const up = (event: KeyboardEvent) => pressed.current.delete(event.code);
-    const blur = () => { clearHeld(); setPaused(true); };
+    const blur = () => {
+      clearHeld();
+      setPaused(true);
+      checkpoint(activeState.current);
+    };
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
     window.addEventListener("blur", blur);
@@ -115,12 +141,15 @@ export default function ShipBoardingEscapeV2({
       last = performance.now();
       if (document.hidden) blur();
     };
+    const pagehide = () => checkpoint(activeState.current);
+    window.addEventListener("pagehide", pagehide);
     document.addEventListener("visibilitychange", visibility);
     return () => {
       window.clearInterval(timer);
       window.removeEventListener("keydown", down);
       window.removeEventListener("keyup", up);
       window.removeEventListener("blur", blur);
+      window.removeEventListener("pagehide", pagehide);
       document.removeEventListener("visibilitychange", visibility);
     };
   }, []);
@@ -211,7 +240,11 @@ export default function ShipBoardingEscapeV2({
       </div>
       <button type="button" className={styles.escapePauseButton}
         data-escape-pause aria-pressed={paused}
-        onClick={() => { pressed.current.clear(); touch.current.clear(); setPaused(value => !value); }}>
+        onClick={() => {
+          pressed.current.clear(); touch.current.clear();
+          if (!paused) checkpoint(state);
+          setPaused(value => !value);
+        }}>
         {paused ? "Reprendre" : "Pause"}
       </button>
       {sabotage && <div className={styles.escapeClock} role="timer"
@@ -225,8 +258,10 @@ export default function ShipBoardingEscapeV2({
         <span>La destruction n'est pas encore engagée : tu peux laisser ce navire intact.</span>
         <button type="button" data-boarding-cancel-sabotage onClick={() => {
           pressed.current.clear(); touch.current.clear();
-          setState(previous => cancelBoardingSabotageV3(previous));
+          const next = cancelBoardingSabotageV3(state);
+          setState(next);
           onCancelSabotage?.();
+          checkpoint(next);
         }}>Renoncer au sabotage et rentrer sans détruire la coque</button>
       </div>}
     {escapingInShip && <div className={styles.escapeDocking} data-boarding-escape-thrust>
@@ -244,6 +279,10 @@ export default function ShipBoardingEscapeV2({
       <progress aria-label="Fermeture du sas d'amarrage"
         value={state.hatchSeconds} max={state.hatchRequiredSeconds} />
     </div>}
+    {checkpointError && <p className={styles.honorWarning} role="alert">
+      Point de reprise non enregistré. Le jeu continue, mais la progression récente risque
+      d'être perdue si cette fenêtre est fermée. Vérifie la sauvegarde avant de quitter.
+    </p>}
     {paused && <div className={styles.escapePaused} role="status">
       <strong>Évacuation suspendue</strong>
       <span>Le chronomètre et les dangers sont gelés. Appuie sur Échap, Start ou Reprendre.</span>
