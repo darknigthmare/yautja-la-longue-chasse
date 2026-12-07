@@ -2,6 +2,7 @@ import type { ShipInteriorPlanV5 } from "./shipInteriorPlanV5";
 import type { MissionDefinition } from "../types";
 import type { HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
 import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./shipPressureNetworkV8";
+import { shipEscapeCrewContactsV10 } from "./shipEscapeCrewV10";
 
 /**
  * V9 closure after the *real HuntCanvas boarding*. A successful assault may
@@ -116,12 +117,8 @@ export function createShipEscapeV9(
 export function shipEscapeGuardPositionsV9(
   plan:ShipInteriorPlanV5,elapsed:number,
 ):number[] {
-  return plan.rooms.flatMap((room,i)=>{
-    if(["airlock","extraction","medbay","crew"].includes(room.kind)||
-        room.width<240||i%3!==1)return [];
-    const radius=Math.min(75,room.width*.18);
-    return [room.startX+room.width*.54+Math.sin(elapsed*1.75+i)*radius];
-  });
+  // Compatibility adapter: V9 callers still see the base patrol positions.
+  return shipEscapeCrewContactsV10(plan,elapsed,"furtif",0).map(contact=>contact.x);
 }
 function roomAtV9(plan:ShipInteriorPlanV5,x:number) {
   return plan.rooms.find(room=>x>=room.startX&&x<room.startX+room.width)??null;
@@ -233,18 +230,24 @@ export function stepShipEscapeV9(
     : null;
   const pressureAt=pressureNet?shipPressureAtWorldX_V8(plan,pressureNet,x):null;
   const room=roomAtV9(plan,x);
-  const guards=shipEscapeGuardPositionsV9(plan,elapsed);
-  const nearbyGuards=guards.filter(guardX=>Math.abs(guardX-x)<(crouch?43:125)).length;
-  // A quiet, intact extraction does not automatically trigger reactor
-  // reinforcements. Sprinting or entering direct line of sight still does.
+  const guards=shipEscapeCrewContactsV10(plan,elapsed,previous.approach,alarm);
+  const detected=guards.filter(guard=>
+    Math.abs(guard.x-x)<(crouch?guard.crouchDetectionRange:guard.detectionRange));
+  const nearbyGuards=detected.length;
+  // Marines suppress farther away; synth drones retain infrared acquisition;
+  // Bad Bloods are more dangerous at close range. Their detected alerts
+  // actually differ by class, not simply by a recoloured sprite.
   const alertGain=(canSprint?13:crouch?0:Math.abs(move)>.05?3:0)+
-    nearbyGuards*(previous.approach==="assaut"?17:7)*
+    detected.reduce((sum,guard)=>sum+guard.alertMultiplier*
+      (previous.approach==="assaut"?17:7),0)*
     (previous.mode==="intact" ? 0.65 : 1);
   alarm=clamp(alarm+(alertGain-(crouch?4:!canSprint?2:0))*dt,0,100);
   const alarmCount=previous.alarmCount+(previous.alarm<75&&alarm>=75?1:0);
-  const guardsHarming=guards.filter(guardX=>Math.abs(guardX-x)<(crouch&&alarm<75?27:55)).length;
-  let damage=guardsHarming*(previous.approach==="assaut"?13:6)*
-    (alarm>=75?1.5:1)*dt;
+  const guardsHarming=guards.filter(guard=>
+    Math.abs(guard.x-x)<guard.attackRange*
+      (crouch&&alarm<75?.65:1));
+  let damage=guardsHarming.reduce((total,guard)=>
+    total+guard.damagePerSecond,0)*(alarm>=75?1.5:1)*dt;
   if(room?.atmosphere==="low-pressure"){
     // The global ship-pressure network remains active during boarding;
     // post-sabotage this original evacuation lane has a separate local risk.
