@@ -59,7 +59,11 @@ test("every skull-origin hunt uses a valid optional original rig, stable fingerp
     const level=playable.createPlayableSpaceHuntV4(site.id,1);
     assert(level,site.id);
     assert.deepEqual(level.errors,[],site.id+" "+level.errors.join("; "));
-    assert.equal(level.level.skullAnalogueV6.skullId,site.trophySkullId);
+    const source=skulls.trophyWallPreyV5(site.trophySkullId);
+    if(source.certainty==="unidentified"||source.certainty==="likely")
+      assert.equal(level.level.skullAnalogueV6?.skullId,site.trophySkullId);
+    else assert.equal(level.level.skullAnalogueV6,undefined,
+      "confirmed Xenomorph identity must keep its existing V8 artwork");
     const hash=validator.huntCustomLevelFingerprintV1(level.level);
     assert.match(hash,/^[a-f0-9]{16}$/);
     const tampered=structuredClone(level.level);
