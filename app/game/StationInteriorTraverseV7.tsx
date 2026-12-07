@@ -17,10 +17,10 @@ import styles from "./StationInteriorTraverseV7.module.css";
  * Room/visited is saved through V159, while local x/y resets on room entry.
  */
 export default function StationInteriorTraverseV7({
-  room, rooms, stationId, disabled, onEnterRoom, onCounterNearChange, onPositionChange, onServicesNearChange,
+  room, rooms, stationId, completedServiceIds, disabled, onEnterRoom, onCounterNearChange, onPositionChange, onServicesNearChange,
 }:{
   room: StationRoomSpecV6; rooms: readonly StationRoomSpecV6[];
-  stationId:string; disabled: boolean;
+  stationId:string; completedServiceIds:readonly string[]; disabled: boolean;
   onEnterRoom:(roomId:StationRoomV6)=>void;
   onCounterNearChange?: (near:boolean)=>void;
   onPositionChange?: (point:StationWalkPointV7)=>void;
@@ -183,9 +183,10 @@ export default function StationInteriorTraverseV7({
         </button>)}
         {services.map(service=><span key={service.id} className={styles.service}
           data-station-service-beacon={service.id}
+          data-completed={completedServiceIds.includes(service.id)}
           style={{left:(service.position.x/720*100)+"%",
             top:(service.position.y/400*100)+"%"}} aria-hidden="true">
-          {service.kind==="repair"?"⚙":"◇"} {service.title}
+          {completedServiceIds.includes(service.id)?"✓":service.kind==="repair"?"⚙":"◇"} {service.title}
         </span>)}
         {room.id==="market"&&<span className={styles.vendor}
           style={{left:"50%",top:"63%"}} aria-hidden="true">
