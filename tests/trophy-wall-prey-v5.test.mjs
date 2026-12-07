@@ -94,3 +94,21 @@ test("gallery displays actual trophy art, provenance, uncertainty and links to r
   assert.match(atlas, /Origine des crânes/);
   assert.match(src, /fidélité 1:1 de la proie vivante n'est pas certifiée/);
 });
+
+
+test("archive reconciles all 92 franchise trophy images and exposes the remaining unmatched cranial art", () => {
+  const coverage = qa.load("app/game/systems/trophyWallAssetCoverageV5.ts");
+  assert.deepEqual(coverage.trophyWallArchiveMissingV5(), []);
+  assert.equal(coverage.TROPHY_WALL_ARCHIVE_COVERAGE_V5.archiveAssets, 92);
+  assert.equal(coverage.TROPHY_WALL_ARCHIVE_COVERAGE_V5.archiveAvailable, 92);
+  assert.equal(coverage.TROPHY_WALL_ARCHIVE_COVERAGE_V5.mappedSkullOwnerDossiers, 23);
+  assert(coverage.TROPHY_WALL_ARCHIVE_COVERAGE_V5.distinctMappedArt > 0);
+  assert(coverage.TROPHY_WALL_UNMAPPED_ART_V5.length > 0);
+  assert(coverage.TROPHY_WALL_UNMAPPED_CRANIAL_ART_V5.length > 0);
+  assert(coverage.TROPHY_WALL_UNMAPPED_CRANIAL_ART_V5.every(item =>
+    item.runtimeUrl.startsWith("/game/") && item.available));
+  const component = fs.readFileSync("app/game/TrophyWallPreyPanelV5.tsx", "utf8");
+  assert.match(component, /data-unmapped-skulls-v5/);
+  assert.match(component, /data-unclassified-art=/);
+  assert.match(component, /TROPHY_WALL_ARCHIVE_COVERAGE_V5/);
+});
