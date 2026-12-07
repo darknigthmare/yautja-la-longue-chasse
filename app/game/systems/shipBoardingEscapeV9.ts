@@ -199,7 +199,7 @@ export function stepShipEscapeV9(
   // reinforcements. Sprinting or entering direct line of sight still does.
   const alertGain=(canSprint?13:crouch?0:Math.abs(move)>.05?3:0)+
     nearbyGuards*(previous.approach==="assaut"?17:7)*
-    (previous.mode==="intact"?.65:1);
+    (previous.mode==="intact" ? 0.65 : 1);
   alarm=clamp(alarm+(alertGain-(crouch?4:!canSprint?2:0))*dt,0,100);
   const alarmCount=previous.alarmCount+(previous.alarm<75&&alarm>=75?1:0);
   const guardsHarming=guards.filter(guardX=>Math.abs(guardX-x)<(crouch&&alarm<75?27:55)).length;
