@@ -235,7 +235,7 @@ Ne pas faire passer une fiche NECA pour une texture de plastique : reconstruire 
 
 ## 15. Ne pas surdéclarer la livraison
 
-**Historique V1 :** cette section décrivait la PR avant l'ajout du code V3. **La PR #269 contient désormais des changements d'application ciblés** : deux Acolytes originaux recrutables en réserve après une nouvelle chasse et trois épreuves, palettes cosmétiques des chiens/montures et des vaisseaux, plans d'upgrade du garage, plan d'occupation de maison, état du personnel du Clan Ship et registre consolidé en lecture seule. La totalité de la liste des fonctions V1/V2 n'est **pas** réalisée ; pas encore de vraie génétique, coque/réacteur modulaire, quêtes de loyauté jouables, marchands de factions complets ni images certifiées 1:1. Les tests Node et le parcours navigateur restent à vérifier. Lire **[Livraison code intermédiaire V3](livraison-code-intermediaire-v3.md)** avant toute affirmation « livré » ; le CSV demeure le backlog des fonctions finales.
+**Historique V1 :** cette section décrivait la PR avant l'ajout du code V3. **La PR #269 contient désormais des changements d'application ciblés** : deux Acolytes originaux recrutables en réserve après une nouvelle chasse et trois épreuves, puis déployables en trio seulement après alcôve installée, palettes cosmétiques des chiens/montures et des vaisseaux, plans d'upgrade du garage, plan d'occupation de maison, état du personnel du Clan Ship et registre consolidé en lecture seule. La totalité de la liste des fonctions V1/V2 n'est **pas** réalisée ; pas encore de vraie génétique, coque/réacteur modulaire, quêtes de loyauté jouables, marchands de factions complets ni images certifiées 1:1. Les tests Node et le parcours navigateur restent à vérifier. Lire **[Livraison code intermédiaire V3](livraison-code-intermediaire-v3.md)** avant toute affirmation « livré » ; le CSV demeure le backlog des fonctions finales.
 
 ## 16. Extension V2 — Héritiers distincts, quêtes de loyauté et relations
 
@@ -261,7 +261,7 @@ Les livrables de code V3 ne substituent pas le contrat intégral ci-dessus. Ils 
 - Véhicules : quatre plans de préparation qui invoquent les vraies transactions de `mobility/ledger`, un module par achat.
 - Clan Ships : les six spécialistes d'origine et les locaux réellement occupés sont consultables ; le vaisseau de clan demeure collectif.
 - House : plan d'aménagement P1/P2/P3 fondé sur les objets V149 et leurs capacités.
-- Acolytes : deux nouvelles identités Yautja originales `cadet-sable` et `cadet-cendre`, trois préparatifs après chasse source et accord ; `fieldReady=false` interdit le combat non écrit.
+- Acolytes : deux nouvelles identités Yautja originales `cadet-sable` et `cadet-cendre`, trois préparatifs après chasse source et accord ; `fieldReady=true` ouvre uniquement le combat de base du roster natif après accord et quartier (sans talents ni quêtes personnelles encore).
 - Index : registre en lecture seule `ownershipRegistryV1` et panneau dans le Clan Ship ; aucune propriété générée à partir d'un catalogue.
 
 **[État de preuve et manquants de la PR V3](livraison-code-intermediaire-v3.md).** Cette section ne décrit ni une fusion sur `main`, ni un déploiement, ni une campagne de loyauté jouable. Toutes les quêtes de loyauté restent des fiches de design jusqu'à mise en production.
