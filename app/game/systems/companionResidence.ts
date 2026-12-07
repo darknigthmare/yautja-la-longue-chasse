@@ -152,7 +152,7 @@ export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = 
    * Their field duty uses the original expedition lease after training and berth. */
   { id: 'cadet-sable', rumour: 'Un cadet relève les anciennes pistes des dunes', missionId: 'desert-sandmaw', world: 'Serekh-9 · lignée de pisteurs originale', minimumScans: 2, minimumScore: 55,
     briefing: 'Un jeune Yautja cherche un mentor. Accepte le dossier et rapporte une NOUVELLE reconnaissance des dunes, puis présente les preuves au lieu de déclarer sa chasse terminée.',
-    consent: 'Saar-Kesh reconnaît ton mentorat. Il rejoint d'abord la réserve ; pour une chasse en trio, achète et confirme son alcôve sur une coque autorisée. Ses quêtes de loyauté et sa progression de rang restent à produire.',
+    consent: "Saar-Kesh reconnaît ton mentorat. Il rejoint d’abord la réserve ; pour une chasse en trio, achète et confirme son alcôve sur une coque autorisée. Ses quêtes de loyauté et sa progression de rang restent à produire.",
     steps: [
       { id: 'lecture', title: 'Lire la piste avant d\'attaquer', description: 'Le novice signale une proie au-delà des roches et un retour difficile.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
         { id: 'map-return', label: 'Baliser le retour et attendre les preuves', accepted: true, response: 'Il consigne le retour et l\'incertitude de la piste.' },
@@ -169,7 +169,7 @@ export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = 
     ] },
   { id: 'cadet-cendre', rumour: 'Le jeune gardien du feu cherche un maître de repli', missionId: 'volcano-bad-blood', world: 'Cinder-12 · communauté des veilleurs originale', minimumScans: 2, minimumScore: 55,
     briefing: 'Vrakh-Sen a perdu la piste de son mentor pendant une contre-chasse. Accepte l\'appel, effectue une NOUVELLE chasse à Cinder-12, distingue un suspect d\'un Bad Blood condamné et prépare un repli.',
-    consent: 'Vrakh-Sen accepte la formation. L\'accord le place en réserve, sans grade ni aptitude d\'Elite et sans déploiement au combat tant que le système d\'Acolytes n\'est pas raccordé.',
+    consent: "Vrakh-Sen accepte la formation. L’accord le place en réserve, sans grade d’Elite ; après l’installation d’une alcôve et son affectation il peut accompagner deux chasseurs, avec statistiques de novice.",
     steps: [
       { id: 'preuve', title: 'La preuve avant la lame', description: 'Un masque accuse un chasseur, mais le relevé ne prouve pas sa culpabilité.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
         { id: 'verify', label: 'Comparer les traces et écouter un deuxième témoin', accepted: true, response: 'Il refuse de confondre accusation et condamnation.' },
