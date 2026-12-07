@@ -6531,6 +6531,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             confirmedYear={save.warpEpochsV165?.activeWarpTripId &&
               save.warpEpochsV165.activeTripBranchId === "warp-tantalus-2204" ? 2204 : null}
             routeContact={spaceTravelContactV1}
+            routeContactBoardingBlocked={!!spaceTravelUnsettledV1 || spaceTravelFightingV1 ||
+              settingsOpen || !!archiveRecoveryIssue || archiveTransferBusy || campaignSaveBusy}
+            onEngageRouteContact={spaceTravelContactV1
+              ? () => { if (!spaceTravelUnsettledV1 && !spaceTravelFightingV1 &&
+                    !settingsOpen && !archiveTransferBusy && !campaignSaveBusy && !archiveRecoveryIssue)
+                  engageSpaceTravelContactV1(spaceTravelContactV1); }
+              : undefined}
             onOpenClanWar={settingsOpen || archiveTransferBusy || campaignSaveBusy || !!archiveRecoveryIssue
               ? undefined : () => { setArchiveReturnV85("deck"); go("clan-war"); }}
             onOpenReserveDossier={settingsOpen || archiveTransferBusy || campaignSaveBusy || !!archiveRecoveryIssue
