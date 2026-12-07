@@ -2737,7 +2737,9 @@ function deserializeActiveHuntCheckpoint(
             !isJsonObject(flight.routeR4) ||
             !lastSeenPreyAfterRouteR4(flight.routeR4 as unknown as import("./systems/huntPreyIntersectorR4").PreyIntersectorRouteR4,
               checkpoint.boss.x as number)
-          : checkpoint.phase !== "target" || checkpoint.boss.active !== true ||
+          : (checkpoint.phase !== "target" &&
+              (checkpoint.phase !== "extraction" || checkpoint.retreatRequestedV1 !== true)) ||
+            checkpoint.boss.active !== true ||
             (flight.phase === "warning" && flight.enteredSectorR4 === true))) return null;
   }
   if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
@@ -3434,7 +3436,7 @@ function currentObjective(
       };
     }
   }
-  if (state.preyFlightV1?.phase === "warning" || state.preyFlightV1?.phase === "running") {
+  if (state.phase === "target" && (state.preyFlightV1?.phase === "warning" || state.preyFlightV1?.phase === "running")) {
     const pursuitSector = state.preyFlightV1.routeR4
       ? preySectorLabelR4(state.preyFlightV1.routeR4.toScreenId) : null;
     return {
