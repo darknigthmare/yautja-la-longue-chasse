@@ -231,6 +231,7 @@ import {
   type TrophyRitualState,
   type TrophyVictoryState,
 } from "./systems/trophyRitual";
+import { huntRetreatRefusalV1, physicalHuntRetreatCompletedV1, huntRetreatCheckpointValidV1 } from "./systems/huntRetreatV1";
 import { drawMudFootstep, drawWorldHazard } from "./worldHazardRendering";
 import { drawAcheronRefraction } from "./acheronRefraction";
 import { canReadHeritageFieldMarkerV152, heritageFieldMarkerV152, type HeritageFieldMarkerV152 } from "./systems/heritageFieldV152";
@@ -726,6 +727,8 @@ interface MissionCheckpointPayload {
   trophyExtracting: boolean;
   trophyExtraction: number;
   trophyCarried: boolean;
+  /** SYS-01: an active physical retreat without an Apex trophy (checkpointed). */
+  retreatRequestedV1?: boolean;
   trophyRitual: TrophyRitualState | null;
   trophyVictory: TrophyVictoryState | null;
   dropShip: DropShipState | null;
@@ -991,6 +994,8 @@ interface GameState {
   trophyExtracting: boolean;
   trophyExtraction: number;
   trophyCarried: boolean;
+  /** SYS-01: an active physical retreat without an Apex trophy (checkpointed). */
+  retreatRequestedV1?: boolean;
   trophyRitual: TrophyRitualState | null;
   trophyVictory: TrophyVictoryState | null;
   dropShip: DropShipState | null;
@@ -1888,6 +1893,7 @@ function makeGameState(
     trophyExtracting: false,
     trophyExtraction: 0,
     trophyCarried: false,
+    retreatRequestedV1: false,
     trophyRitual: null,
     trophyVictory: null,
     dropShip: null,
@@ -2298,6 +2304,7 @@ function captureCheckpoint(
     trophyExtracting: state.trophyExtracting,
     trophyExtraction: state.trophyExtraction,
     trophyCarried: state.trophyCarried,
+    retreatRequestedV1: state.retreatRequestedV1 === true,
     trophyRitual: cloneTrophyRitual(state.trophyRitual),
     trophyVictory: state.trophyVictory ? { ...state.trophyVictory } : null,
     dropShip: state.dropShip ? { ...state.dropShip } : null,
@@ -2648,6 +2655,14 @@ function deserializeActiveHuntCheckpoint(
     !(checkpoint.projectiles as JsonObject[]).every(isValidSerializedHuntProjectile)
   ) return null;
 
+  if (!huntRetreatCheckpointValidV1({
+    requested: checkpoint.retreatRequestedV1,
+    phase: checkpoint.phase,
+    carriesApexTrophy: checkpoint.trophyCarried === true,
+    hasApexClaim: checkpoint.trophyClaim !== null,
+    dropShipPhase: isJsonObject(checkpoint.dropShip) && typeof checkpoint.dropShip.phase === "string"
+      ? checkpoint.dropShip.phase : null,
+  })) return null;
   if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
   if (checkpoint.huntRites !== undefined) {
     const raw = checkpoint.huntRites;
@@ -2915,6 +2930,7 @@ function restoreCheckpoint(
     trophyExtracting: checkpoint.trophyExtracting,
     trophyExtraction: checkpoint.trophyExtraction,
     trophyCarried: checkpoint.trophyCarried,
+    retreatRequestedV1: checkpoint.retreatRequestedV1 === true,
     trophyRitual: cloneTrophyRitual(checkpoint.trophyRitual),
     trophyVictory: checkpoint.trophyVictory
       ? { ...checkpoint.trophyVictory }
@@ -3388,6 +3404,16 @@ function currentObjective(
           : `Intégrité ${anatomyIntegrityV112(state.boss.riteIntegrityLossV112)}/100 · approche la dépouille puis [E] pour le rite. Le prélèvement est définitif.`,
     };
   }
+  if (state.retreatRequestedV1 && state.phase === "extraction") {
+    const vesselPhase = state.dropShip?.phase;
+    return {
+      title: vesselPhase === "boarding" || vesselPhase === "departure"
+        ? "Retour du chasseur en cours" : "Repli tactique demandé",
+      detail: vesselPhase === "boarding" || vesselPhase === "departure"
+        ? "Le sas accueille les survivants et les prises réellement transportées. Aucun trophée Apex n'est revendiqué."
+        : "Reviens au sol à la balise d'extraction à l'est. Attends le vaisseau, puis embarque avec [E]. La cible reste invaincue.",
+    };
+  }
   if (state.trophyVictory && !state.trophyVictory.complete) {
     return {
       title: "Trophée revendiqué",
@@ -3643,6 +3669,13 @@ function resultFor(
   difficulty: DifficultyId,
   outcome: MissionResult["outcome"],
 ): MissionResult {
+  const physicalRetreat = outcome === "abandoned" && physicalHuntRetreatCompletedV1({
+    requested: state.retreatRequestedV1 === true,
+    dropShipPhase: state.dropShip?.phase ?? null,
+    health: state.player.health,
+    carriesApexTrophy: state.trophyCarried,
+  });
+  const cargoDelivered = outcome === "success" || physicalRetreat;
   if (outcome === "success") {
     resolveMissionHonorRules(state, mission);
   }
@@ -3701,21 +3734,22 @@ function resultFor(
     exploration: normalizeExplorationProgress(state.exploration),
     difficultyId: difficulty,
     outcome,
+    ...(physicalRetreat ? { physicalExtractionV1: true } : {}),
     score,
     elapsedSeconds: Math.round(state.elapsed),
     completedObjectiveIds: [...state.completedObjectives],
     honorEvents: [...state.honorEvents],
     trophyQuality: outcome === "success" ? state.trophyQuality : null,
     trophyClaims:
-      outcome === "success"
+      cargoDelivered
         ? [
-            ...(state.trophyClaim ? [state.trophyClaim] : []),
+            ...(outcome === "success" && state.trophyClaim ? [state.trophyClaim] : []),
             ...state.regularTrophyDrops
               .filter((drop) => drop.collected)
               .map((drop) => ({ ...drop.claim })),
           ]
         : [],
-    specimensV112: outcome === "success" ? carriedFieldSpecimensV112(state.huntRites).map(item=>({...item})) : [],
+    specimensV112: cargoDelivered ? carriedFieldSpecimensV112(state.huntRites).map(item=>({...item})) : [],
     toolUseIdsV112: state.huntRites.completedEventIds.filter(id=>id.startsWith("flay:")||id.startsWith("harvest-"))
       .map(id=>state.huntRites.runId+":"+id),
     harvestEncounterRunV112: Number.isInteger(Number(state.huntRites.runId.slice(mission.id.length+1))) ? Number(state.huntRites.runId.slice(mission.id.length+1)) : undefined,
@@ -9063,6 +9097,28 @@ function finishTrophyExtraction(
   );
 }
 
+/**
+ * SYS-01: request a physical retreat. Does not grant mission success, trophy,
+ * cargo or honor. The player still has to traverse the level and board alive.
+ * This follows the same hostile extraction, boarding and companion rules as
+ * a successful Apex hunt.
+ */
+function orderHuntRetreatV1(state: GameState): string | null {
+  const refusal = huntRetreatRefusalV1({
+    phase: state.phase,
+    health: state.player.health,
+    isHarvesting: state.trophyExtracting,
+    hasFieldOperation: Boolean(state.huntRites?.operation || state.huntRites?.carryingCorpseId || state.riteMenuCorpseId),
+    carriesApexTrophy: state.trophyCarried,
+    dropShipPhase: state.dropShip?.phase ?? null,
+  });
+  if (refusal) return refusal;
+  state.retreatRequestedV1 = true;
+  state.phase = "extraction";
+  state.dropShip = createDropShipArrival();
+  return null;
+}
+
 const EXTRACTION_BEACON_REACH = 115;
 
 function hasExtractionFootingV112(state: GameState): boolean {
@@ -9716,7 +9772,7 @@ function updatePlayer(
       );
       state.phase = "finished";
       state.paused = true;
-      finish(resultFor(state, mission, difficulty, "success"));
+      finish(resultFor(state, mission, difficulty, state.retreatRequestedV1 ? "abandoned" : "success"));
       return;
     }
   }
@@ -12614,6 +12670,7 @@ export default function HuntCanvas({
   const togglePauseRef = useRef<() => void>(() => undefined);
   const reportFailureRef = useRef<() => void>(() => undefined);
   const requestAbortRef = useRef<() => void>(() => undefined);
+  const requestRetreatRefV1 = useRef<() => void>(() => undefined);
   const requestSuspendRef = useRef<() => void>(() => undefined);
   const ritualAssistRefV112 = useRef<(event:RitualAssistEventV112|"abort")=>void>(()=>undefined);
   const fieldPackActionRefV112=useRef<(action:"drop"|"take",id:string)=>void>(()=>undefined);
@@ -13531,6 +13588,28 @@ export default function HuntCanvas({
         resultFor(game, mission, difficulty, "abandoned"),
       );
     };
+    requestRetreatRefV1.current = () => {
+      if (!game.paused || openingActive || game.phase === "dead" || game.phase === "finished") return;
+      const refusal = orderHuntRetreatV1(game);
+      if (refusal) {
+        announce(game, refusal, 3.2);
+        setUi(snapshot(game, mission));
+        return;
+      }
+      input.pressed.clear();
+      input.keyboardHeld.clear();
+      input.touchHeld.clear();
+      input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true;
+      input.gamepadDialogActions.length = 0;
+      game.plasmaLock = null;
+      game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      game.paused = false;
+      lastObservedPaused = false;
+      announce(game, "Repli ordonné : rejoins la balise. Seules les prises embarquées seront conservées.", 4.5, "narrative");
+      setUi(snapshot(game, mission));
+      emitPersistence(persistHuntRef.current);
+    };
     requestSuspendRef.current = () => {
       if (game.phase === "dead" || game.phase === "finished") return;
       input.pressed.clear();
@@ -13868,6 +13947,7 @@ export default function HuntCanvas({
       togglePauseRef.current = () => undefined;
       reportFailureRef.current = () => undefined;
       requestAbortRef.current = () => undefined;
+      requestRetreatRefV1.current = () => undefined;
       requestSuspendRef.current = () => undefined;
       pauseForHostRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
@@ -14391,6 +14471,14 @@ export default function HuntCanvas({
                   style={styles.secondaryButton}
                 >
                   Suspendre et sauvegarder
+                </button>
+                <button
+                  type="button"
+                  onClick={() => requestRetreatRefV1.current()}
+                  style={styles.secondaryButton}
+                  disabled={ui.phase === "extraction"}
+                >
+                  Ordonner le repli vers le vaisseau
                 </button>
                 <button
                   type="button"

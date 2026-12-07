@@ -1,4 +1,5 @@
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
+import { huntCargoWasExtractedV1, normalizeConfirmedHuntRetreatV1 } from "./systems/huntRetreatV1";
 import {
   HONOR_RANK_THRESHOLDS_V166,
   LEGACY_REPLAY_HONOR_RULES_V35,
@@ -851,10 +852,13 @@ function normalizeMissionProgress(
   )
     ? source.bestDifficultyId
     : null;
+  const attempts = nonNegativeInteger(source.attempts, fallback.attempts);
+  const lastPhysicalRetreatV1 = normalizeConfirmedHuntRetreatV1(source.lastPhysicalRetreatV1, attempts);
 
   return {
     status,
-    attempts: nonNegativeInteger(source.attempts, fallback.attempts),
+    attempts,
+    ...(lastPhysicalRetreatV1 ? { lastPhysicalRetreatV1 } : {}),
     completions: nonNegativeInteger(
       source.completions,
       fallback.completions,
@@ -2912,7 +2916,7 @@ export function applyMissionResult(
     }
   }
 
-  const harvestDeliveryV112=deliverHarvestV112(save,rawResult.specimensV112,rawResult.toolUseIdsV112,result.outcome==="success",mission.id,rawResult.harvestEncounterRunV112);
+  const harvestDeliveryV112=deliverHarvestV112(save,rawResult.specimensV112,rawResult.toolUseIdsV112,huntCargoWasExtractedV1(result),mission.id,rawResult.harvestEncounterRunV112);
   if (!harvestDeliveryV112.ok ||
       (rawResult.harvestEncounterRunV112 !== undefined && harvestDeliveryV112.inventory === save.inventory)) return save;
   save.inventory = harvestDeliveryV112.inventory;
@@ -2924,10 +2928,22 @@ export function applyMissionResult(
       ? explorationForMission(mission.id, rawResult.exploration)
       : undefined,
   );
+  const physicalRetreatConfirmedV1 = result.outcome === "abandoned" && result.physicalExtractionV1 === true;
   const baseProgress: MissionProgress = {
     ...previous,
     attempts: previous.attempts + 1,
     lastPlayedAt: completedAt,
+    ...(physicalRetreatConfirmedV1 ? {
+      lastPhysicalRetreatV1: {
+        at: completedAt,
+        encounterRun: previous.attempts,
+        secondaryTrophies: result.trophyClaims.filter(claim =>
+          Boolean(claim.sourceEnemyId) && claim.definitionId !== mission.trophy.id).length,
+        anatomicalSpecimens: Array.isArray(result.specimensV112) ? result.specimensV112.length : 0,
+        kills,
+        scans,
+      },
+    } : {}),
   };
   const baseStatistics = {
     ...save.statistics,
@@ -2942,10 +2958,19 @@ export function applyMissionResult(
     // V155: a death report in a Hardcore chronicle inscribes the final death (closure stays a player choice).
     const hardcoreDeath = result.outcome === "failed" && hardcoreStatusV155(save) === "alive"
       ? recordHardcoreDeathV155(save, mission.id, /^\d{4}-\d{2}-\d{2}T/.test(completedAt) ? completedAt : now) : null;
+    // A real interrupted extraction keeps only claims already recovered from
+    // regular prey. An Apex claim never travels with an uncompleted hunt.
+    const recoveredSecondaryClaims = result.outcome === "abandoned" && result.physicalExtractionV1 === true
+      ? result.trophyClaims.filter(claim => claim.sourceEnemyId && claim.definitionId !== mission.trophy.id)
+      : [];
+    const returnedTrophies = recoveredSecondaryClaims.length
+      ? updatedTrophies(save.trophies, { ...result, trophyQuality: null, trophyClaims: recoveredSecondaryClaims })
+      : save.trophies;
     return withDefenselessInfractionsV147(withHoundAfterMissionV147(withCustomizationAfterMissionV146({
       ...save,
       ...(hardcoreDeath?.ok ? { hardcoreV155: hardcoreDeath.hardcore } : {}),
       updatedAt: now,
+      trophies: returnedTrophies,
       exploration,
       profile: {
         ...save.profile,

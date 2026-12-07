@@ -621,6 +621,8 @@ export interface MissionResult {
   missionId: MissionId;
   difficultyId: DifficultyId;
   outcome: MissionOutcome;
+  /** SYS-01: only a boarded return without an Apex claim; not the quick abandon button. */
+  physicalExtractionV1?: boolean;
   score: number;
   elapsedSeconds: number;
   completedObjectiveIds: string[];
@@ -667,6 +669,8 @@ export interface TrophyRecord extends TrophyClaim {
 }
 
 export interface MissionProgress {
+  /** SYS-01: last actually boarded tactical withdrawal; old saves have none. */
+  lastPhysicalRetreatV1?: import("./systems/huntRetreatV1").ConfirmedHuntRetreatV1;
   status: MissionProgressStatus;
   attempts: number;
   completions: number;
