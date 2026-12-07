@@ -1,5 +1,6 @@
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from '../galaxyFlight';
 import { isShipId, type ShipId } from '../shipCatalogue';
+import { GALAXY_SYSTEM_REGISTRY } from '../galaxyRegistry';
 
 /** Signaux locaux du chapitre Espace de la Bible, indépendants des incidents d'un trajet. */
 type SignalOrder = 'analyser' | 'aligner' | 'recuperer' | 'rejoindre' | 'relayer';
@@ -30,7 +31,7 @@ const rescue = (start: GalaxyFlightPoint, middle: GalaxyFlightPoint, end: Galaxy
   { order: 'relayer', label: 'Transmettre la position au relais', position: end },
 ];
 
-export const ORBITAL_SIGNALS_V175: readonly OrbitalSignalV175[] = [
+const BASE_ORBITAL_SIGNALS_V175: readonly OrbitalSignalV175[] = [
   {
     id: 'oseris-sonde', systemId: 'system-oseris', title: 'Sonde de la ceinture',
     report: 'Module ramené à bord. La télémétrie de la ceinture est lisible.',
@@ -51,6 +52,45 @@ export const ORBITAL_SIGNALS_V175: readonly OrbitalSignalV175[] = [
     report: 'Le relais reçoit la dernière position de la capsule hors occultation.',
     steps: rescue({ x: 63, y: 70 }, { x: 74, y: 55 }, { x: 62, y: 29 }),
   },
+];
+
+/**
+ * SPACE-03: ten further local, three-gesture telemetric reports, each anchored
+ * to a REAL authored body in the galactic registry. They are original gameplay
+ * observations, not recovered film artifacts or invented planetary missions.
+ * Previously completed V175 receipts retain their IDs and exact positions.
+ */
+const chartPoint = (x: number, y: number): GalaxyFlightPoint => ({
+  x: Math.min(77, Math.max(12, Math.round(x * 100) / 100)),
+  y: Math.min(75, Math.max(16, Math.round(y * 100) / 100)),
+});
+export const ORBITAL_SIGNALS_V175: readonly OrbitalSignalV175[] = [
+  ...BASE_ORBITAL_SIGNALS_V175,
+  ...GALAXY_SYSTEM_REGISTRY
+    .filter(system => !['system-oseris', 'system-nivalis'].includes(system.id))
+    .map(system => {
+      const body = system.bodies.find(candidate =>
+        candidate.type === 'station' || candidate.type === 'anomaly' ||
+        candidate.type === 'asteroid-belt',
+      ) ?? system.bodies[0];
+      // The registry has at least one body per star system; this fallback is
+      // deliberate for a future expansion that registers an empty system.
+      const centre = body?.position ?? { x: 40, y: 50 };
+      return {
+        id: 'releve-' + system.id,
+        systemId: system.id,
+        title: 'Relevé orbital · ' + (body?.name ?? system.name),
+        report: 'Trois mesures archivées : télémétrie locale consignée au carnet de chasse.',
+        steps: [
+          { order: 'analyser' as const, label: 'Localiser la signature orbitale',
+            position: chartPoint(centre.x - 12, centre.y + 13) },
+          { order: 'aligner' as const, label: 'Affiner le spectre au poste de veille',
+            position: chartPoint(centre.x + 13, centre.y - 8) },
+          { order: 'relayer' as const, label: 'Archiver le dossier de télémétrie',
+            position: chartPoint(centre.x - 6, centre.y - 16) },
+        ],
+      };
+    }),
 ];
 
 export const ORBITAL_SIGNAL_RANGE_V175 = 4.5;
