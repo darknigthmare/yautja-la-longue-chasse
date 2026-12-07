@@ -151,3 +151,24 @@ test('workshop ownership reads actual purchase provenance and modular level with
   assert.match(panel,/data-ownership-progress/);
   assert.match(panel,/entry.right !== "memorial"/);
 });
+
+
+test('companion registry reads native recovering/missing status without inventing a new death or berth',()=>{
+  const saves=qa.load('app/game/save.ts');
+  const roster=qa.load('app/game/systems/planetInsertion.ts');
+  const registry=qa.load('app/game/systems/ownershipRegistryV1.ts');
+  const owner='2026-12-07T08:00:00.000Z';
+  const base=saves.defaultSave(owner);
+  const state={version:roster.EXPEDITION_ROSTER_VERSION,ownerCreatedAt:owner,settledRunIds:[],
+    members:[{id:'karhek',assignedShipId:'classic-predator-spaceship',availability:'missing'},
+      {id:'saketh',assignedShipId:'classic-predator-spaceship',availability:'recovering'}]};
+  assert.equal(roster.inspectExpeditionRoster(state,owner).status,'valid');
+  const rows=registry.ownershipRegistryV1({...base,expeditionRoster:state});
+  const missing=rows.find(x=>x.id==='karhek');
+  const wounded=rows.find(x=>x.id==='saketh');
+  assert.ok(missing&&wounded,'a real roster partner has a distinct identity');
+  assert.match(missing.state,/Disparu/);
+  assert.match(wounded.state,/Blessé/);
+  assert.equal(missing.right,'recruited','missing can be recovered, not declared dead');
+  assert.equal(wounded.right,'recruited','recovering companion has not broken the contract');
+});
