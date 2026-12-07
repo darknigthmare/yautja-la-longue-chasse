@@ -1,4 +1,9 @@
 import type { MissionResult } from "../types";
+import { GALAXY_SYSTEM_REGISTRY } from "../galaxyRegistry";
+import {
+  galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint,
+} from "../galaxyFlight";
+import { isShipId } from "../shipCatalogue";
 import { spaceHuntSiteV4, type SpaceHuntSiteV4 } from "./spaceHuntSitesV4";
 import { createPlayableSpaceHuntV4 } from "./spaceHuntPlayableV4";
 
@@ -9,6 +14,7 @@ import { createPlayableSpaceHuntV4 } from "./spaceHuntPlayableV4";
 export const SPACE_HUNT_VERSION_V4 = 1 as const;
 export const SPACE_HUNT_MAX_RUNS_V4 = 256;
 export const SPACE_HUNT_LOG_LIMIT_V4 = 32;
+export const SPACE_HUNT_APPROACH_RANGE_V4 = 7;
 
 export interface SpaceHuntActiveV4 {
   runId: string;
@@ -36,7 +42,8 @@ export interface SpaceHuntJournalV4 {
 }
 
 export type SpaceHuntActionV4 =
-  | { kind: "space-hunt-start"; siteId: string; flightHull: string }
+  | { kind: "space-hunt-start"; siteId: string; flightHull: string;
+      position: GalaxyFlightPoint; aspect: number }
   | { kind: "space-hunt-cancel"; runId: string; flightHull: string }
   | {
       kind: "space-hunt-settle";
@@ -113,7 +120,7 @@ export function readSpaceHuntsV4(raw: unknown): SpaceHuntJournalV4 | null {
   if (raw.active !== null) {
     const a = raw.active;
     if (!record(a) || !exact(a, ["runId", "siteId", "systemId", "shipId", "year"]) ||
-        typeof a.siteId !== "string" || typeof a.shipId !== "string" || !a.shipId ||
+        typeof a.siteId !== "string" || !isShipId(a.shipId) ||
         !supportedYear(a.year) || numberFromRunId(a.runId) !== raw.sequence)
       return null;
     const site = spaceHuntSiteV4(a.siteId);
@@ -170,6 +177,17 @@ export function actSpaceHuntsV4(
     if (previous.sequence >= SPACE_HUNT_MAX_RUNS_V4) return deny("Carnet de chasse arrivé à sa limite.");
     const access = spaceHuntAccessV4(site, context);
     if (!access.allowed) return deny(access.reason);
+    const system = GALAXY_SYSTEM_REGISTRY.find(item => item.id === site.systemId);
+    const anchor = system?.bodies.find(body => body.id === site.anchorBodyId);
+    if (!anchor || !record(action.position) ||
+        !finite(action.position.x, 0, 100) || !finite(action.position.y, 0, 100) ||
+        !finite(action.aspect, 0.25, 10))
+      return deny("Coordonnées de départ de chasse invalides.");
+    if (!isGalaxyFlightNear(
+      galaxyFlightPointFromMapPosition(action.position, action.aspect),
+      galaxyFlightPointFromMapPosition(anchor.position, action.aspect),
+      SPACE_HUNT_APPROACH_RANGE_V4,
+    )) return deny("Approche réellement le corps ou la station d'ancrage avant de lancer la chasse.");
     const sequence = previous.sequence + 1;
     const playable = createPlayableSpaceHuntV4(site.id, sequence);
     if (!playable || playable.errors.length) return deny(
