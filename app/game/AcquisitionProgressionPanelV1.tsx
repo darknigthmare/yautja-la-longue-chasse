@@ -7,6 +7,7 @@ import {
   type AcquisitionProgressionProfileV1, type AcquisitionWayV1,
 } from "./systems/acquisitionProgressionV1";
 import type { OwnershipKindV1 } from "./systems/ownershipRegistryV1";
+import { acquisitionReadinessV2 } from "./systems/acquisitionReadinessV2";
 import styles from "./AcquisitionProgressionPanelV1.module.css";
 
 const LABELS: Record<OwnershipKindV1, string> = {
@@ -82,13 +83,13 @@ export default function AcquisitionProgressionPanelV1({ save }: { save: SaveGame
             <span>{item.acquisition.filter(route=>route.status==="runtime").length} voie(s) existante(s) · {item.acquisition.filter(route=>route.status==="design-only").length} piste(s) à créer</span>
           </button>)}
         </nav>
-        {active && <Profile key={active.kind + ":" + active.id} entry={active} />}
+        {active && <Profile key={active.kind + ":" + active.id} entry={active} save={save} />}
       </div>
     </div>}
   </details>;
 }
 
-function Profile({ entry }: { entry: AcquisitionProgressionProfileV1 }) {
+function Profile({ entry, save }: { entry: AcquisitionProgressionProfileV1; save: SaveGame }) {
   return <article className={styles.profile} data-acquisition-profile={entry.id}>
     <header>
       <small>{LABELS[entry.kind]} · ID {entry.id}</small>
@@ -101,13 +102,18 @@ function Profile({ entry }: { entry: AcquisitionProgressionProfileV1 }) {
       <div><small>{entry.currentStageLabel}</small><strong>{entry.currentStage??"—"}</strong></div>
     </div>
     <h4>Voies d'acquisition</h4>
-    <ul className={styles.routes}>{entry.acquisition.map((route,index)=><li key={route.way + ":" + index}
-      data-acquisition-way={route.way} data-acquisition-status={route.status}>
-      <strong>{ACQUISITION_WAYS_V1[route.way]}</strong>
-      <span>{route.status==="runtime"?"Mécanique présente, conditions à vérifier":
-        route.status==="non-ownership"?"Ne confère aucune propriété":"À développer"}</span>
-      <p>{route.requirement}{route.fixedMarks !== undefined ? " · coût existant : " + route.fixedMarks + " marques" : ""}</p>
-    </li>)}</ul>
+    <ul className={styles.routes}>{entry.acquisition.map((route,index)=>{
+      const access = acquisitionReadinessV2(save, entry, route);
+      return <li key={route.way + ":" + index}
+        data-acquisition-way={route.way} data-acquisition-status={route.status}
+        data-acquisition-readiness={access.state}>
+        <strong>{ACQUISITION_WAYS_V1[route.way]}</strong>
+        <span>{access.label}</span>
+        <p>{route.requirement}{route.fixedMarks !== undefined ? " · coût existant : " + route.fixedMarks + " marques" : ""}</p>
+        <p className={styles.gateExplanation}>{access.reasons.join(" ")}</p>
+      </li>;
+    })}</ul>
+    <p className={styles.gateDisclaimer}>Le terminal est informatif : aucune transaction ne peut s'effectuer ici. Les postes physiques contrôlent encore les preuves, le propriétaire et la révision au moment de confirmer.</p>
     <h4>Statistiques et caractéristiques</h4>
     <dl className={styles.stats}>{entry.stats.map((s,i)=><div key={s.id + ":" + i} data-stat-evidence={s.evidence}>
       <dt>{s.label}</dt><dd>{statValue(s.value)} {s.unit}
