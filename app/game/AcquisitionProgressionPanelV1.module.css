@@ -42,3 +42,10 @@
 .source { font-size: 10px; color: #97ada9; line-height: 1.6; margin: 12px 0 0; overflow-wrap: anywhere; }
 .panel :is(button,input,select,summary):focus-visible { outline: 3px solid #a9dec5; outline-offset: 3px; }
 @media (max-width: 700px) { .layout { grid-template-columns: 1fr; max-height: none; } .list { display: flex; gap: 5px; flex-wrap: nowrap; overflow-x: auto; max-height: 110px; } .list button { flex: 0 0 170px; } .profile { max-height: min(500px, 50vh); } .content { padding: 10px; } .summary > span { padding: 5px 7px; } }
+
+.gateExplanation { padding: 7px 9px; border-radius: 4px; background: rgba(126, 164, 142, .10); border-left: 2px solid #879c8c; color: #dae2cd; overflow-wrap: anywhere; }
+.gateDisclaimer { margin: 12px 0 0; color: #bbd0c6; font-size: 11px; line-height: 1.65; border-top: 1px solid rgba(126,164,142,.20); padding-top: 8px; }
+.routes li[data-acquisition-readiness="blocked"] .gateExplanation { border-left-color: #cc916b; }
+.routes li[data-acquisition-readiness="acquired"] .gateExplanation { border-left-color: #9acb8f; }
+.routes li[data-acquisition-readiness="unverifiable"] .gateExplanation { border-left-color: #d3bd88; }
+.routes li[data-acquisition-readiness="not-implemented"] .gateExplanation { opacity: .85; }
