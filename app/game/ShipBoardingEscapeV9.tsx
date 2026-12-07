@@ -247,9 +247,10 @@ export default function ShipBoardingEscapeV9({
     {phase==="failed"&&<div className={styles.failure}>
       <h2>{mode==="sabotage"&&game.status==="expired"?
         "La surcharge s'est déclenchée avant le retour":
-        "Le chasseur a succombé dans les coursives"}</h2>
-      <p>La perte du chasseur ne peut pas être enregistrée comme une victoire.
-        Le rapport de mission doit refléter le retrait manqué, avec ou sans sabotage.</p>
+        "Le chasseur est hors combat dans les coursives"}</h2>
+      <p>L'extraction principale a échoué : aucune victoire, prime ou propriété n'est attribuée.
+        Ce résultat est un échec de chasse et non une mort canonique automatiquement imposée
+        au personnage de campagne. Le système de récupération est encore à développer.</p>
       <button type="button" data-ship-escape-v9-failed onClick={()=>report(false)}>
         Consigner la perte de bord
       </button>
