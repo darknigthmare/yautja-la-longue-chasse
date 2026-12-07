@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Second raccord runtime (R3, PR à qualifier) :** [continuité des proies Apex, blessures, fuite annoncée et dépouilles non récupérées](SYS01-PROIES-PERSISTANTES-R3.md). Les captures de cible ne sont pas encore transportées entre planètes ; le chantier global reste **partiel**.
+
 **Premier raccord runtime (PR #272, à qualifier) :** [repli physique et cargaison récupérée](SYS01-REPLI-PHYSIQUE-R1.md). Ce lot implémente uniquement un chemin de repli sans victoire Apex. L'ensemble du système SYS-01 reste **partiel** et ses recettes de validation doivent être exécutées avant qualification. Les proies fugitives inter-régions/planètes, rivaux et événements différés restent ouverts.
 
 > **Périmètre et priorité.** La chasse n'est pas un niveau qui finit à zéro point de vie : c'est une opération de terrain dont la proie, le terrain, le clan et la mémoire changent jusqu'au retour du trophée.
