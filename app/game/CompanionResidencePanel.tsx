@@ -5,7 +5,7 @@ import { memo, useId, useMemo, useState } from 'react';
 import type { SaveGame } from './types';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
-import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1, isAcolyteCandidateV1 } from './systems/acolyteProfilesV1';
+import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
