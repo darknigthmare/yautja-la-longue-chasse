@@ -89,9 +89,16 @@ export function temporalDeparturePreflightBlockV1(save:Pick<SaveGame,
   "createdAt"|"companionResidence"|"expeditionRoster"|"spaceRoutesV159">,
   warning:TemporalDepartureWarningV1):string|null {
   const residence=inspectCompanionResidence(save.companionResidence,save.createdAt);
-  if(residence.status==="invalid-save"||residence.status==="future-version")
-    return "Registre des compagnons incompatible : répare la sauvegarde avant un saut d'époque.";
+  const roster=inspectExpeditionRoster(save.expeditionRoster,save.createdAt);
+  if(residence.status==="invalid-save"||residence.status==="future-version" ||
+     roster.status==="invalid-save"||roster.status==="future-version")
+    return "Registre des compagnons ou de triade incompatible : répare la sauvegarde avant un saut d'époque.";
   for(const person of warning.companions) {
+    const field=roster.state?.members.find(member=>member.id===person.id);
+    if(field?.availability==="missing") return person.name+
+      " est encore porté disparu dans les archives de mission. Résous son sort avant de déclencher sa mission historique.";
+    if(field?.availability==="recovering") return person.name+
+      " se trouve encore en récupération. Termine les soins ou le suivi prévu avant le saut temporel.";
     const member=residence.state?.members.find(m=>m.id===person.id);
     if(member?.deployment) return person.name+
       " est encore engagé dans une chasse. Termine cette mission avant de lancer le voyage historique.";
