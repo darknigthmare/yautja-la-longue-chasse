@@ -18,7 +18,8 @@ test('seven ship liveries remain cosmetic and use the exact three persistent V1 
       assert.equal(draft, null);
     } else {
       assert.ok(draft, preset.id);
-      assert.equal(m.shipPaintMatches(m.shipPaintFor(draft, 'classic-predator-spaceship'), preset.paint), true);
+      assert.deepEqual(m.shipPaintFor(draft, 'classic-predator-spaceship'),
+        Object.fromEntries(Object.entries(preset.paint).map(([key, value]) => [key, value?.toLowerCase() ?? null])));
     }
   }
   assert.match(read('app/game/ShipAppearancePanel.tsx'), /data-ship-livery-presets/);
