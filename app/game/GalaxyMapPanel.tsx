@@ -60,6 +60,7 @@ import {
   spaceSystemNameV159,
 } from "./systems/spaceRoutesV159";
 import strategicStyles from "./GalaxyStrategicV1.module.css";
+import SpaceHuntBoardV4 from "./SpaceHuntBoardV4";
 import {
   planSpaceCourseV3,
   SPACE_COURSE_PREFERENCES_V3,
@@ -650,6 +651,17 @@ export default function GalaxyMapPanel({
     // open-planet already resolves the sector/system path atomically in the
     // authoritative reducer; never step through transient, mismatched levels.
     dispatch({ type: "open-planet", planetId: bodyId });
+    setShowTheatre(false);
+    setSelectedTrafficId(null);
+  };
+
+  const locateSpaceHuntSite = (systemId: string, bodyId: string) => {
+    if (suspendedRef.current) return;
+    const system = GALAXY_NAVIGATION.systems.find(entry => entry.id === systemId);
+    if (!system?.bodies.some(body => body.id === bodyId)) return;
+    // A site may be situated on a planet, an orbital station or a nearby
+    // derelict. Open the SYSTEM so the flight and hunt board stay available.
+    dispatch({ type: "open-system", systemId });
     setShowTheatre(false);
     setSelectedTrafficId(null);
   };
@@ -1372,12 +1384,32 @@ export default function GalaxyMapPanel({
                 onOpenClanWar={onOpenClanWar}
                 onOpenReserveDossier={onOpenReserveDossier}
                 onLocateStation={locateSpaceStation}
+                onLocateHunt={locateSpaceHuntSite}
                 activeReserveId={activeReserveId}
                 confirmedYear={confirmedYear}
               />
             </Suspense>
           )}
         </div>
+        {displayedSystemId && orbitalLog && (
+          <SpaceHuntBoardV4
+            displayedSystemId={displayedSystemId}
+            routes={orbitalLog.routes}
+            selectedShipId={selectedShipId}
+            actualShipId={orbitalLog.ship.owned ? orbitalLog.ship.shipId : null}
+            disabled={orbitalControlsDisabled}
+            flightPosition={{ x: flight.position.x / stageAspect, y: flight.position.y }}
+            aspect={stageAspect}
+            onApproach={(bodyId, label) => {
+              const anchor = selection.system?.bodies.find(body => body.id === bodyId);
+              if (!anchor || suspendedRef.current || orbitalControlsDisabled) return;
+              stageRef.current?.focus({ preventScroll: true });
+              traceFlightTarget("hunt-" + bodyId, label,
+                galaxyFlightPointFromMapPosition(anchor.position, stageAspectRef.current));
+            }}
+            onAction={orbitalLog.onAction}
+          />
+        )}
         {orbitalLog && orbitalEntries.length > 0 && (
           <section className={orbitalStyles.log} aria-label="Signaux orbitaux">
             <h2>Signaux orbitaux</h2>
