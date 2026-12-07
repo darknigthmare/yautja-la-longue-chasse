@@ -205,7 +205,7 @@ export function actSpaceTrafficPatrolV3(
       SPACE_TRAFFIC_INTERACTION_RANGE_V3,
     )) return deny("Le contact a quitté la portée de ton poste de veille.");
     const prevReport = old.reports.find(report => report.id === contact.id);
-    const report: SpaceTrafficContactReportV3 = prevReport ?? {
+    const report: SpaceTrafficContactReportV3 = prevReport ? { ...prevReport } : {
       id: contact.id, identified: true, hailed: false, tracks: 0, lastTrackTick: -1,
     };
     if (action.kind === "traffic-identify") {
