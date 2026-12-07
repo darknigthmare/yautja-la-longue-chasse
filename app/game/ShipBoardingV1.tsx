@@ -198,7 +198,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     const text = ending==="destroyed"
       ? {title:"Retour confirmé · navire détruit",body:"La navette a quitté les coursives avant l'explosion. Le navire ennemi ne peut plus être capturé ni pillé."}
       : ending==="lost-in-blast"
-      ? {title:"Surcharge fatale",body:"L'évacuation a échoué. Le rapport enregistre une perte et aucune prise."}
+      ? {title:"Surcharge et évacuation manquée",body:"La navette n'a pas été atteinte avant l'explosion. La chasse est perdue sans butin ni prime ; le destin du personnage suit encore les règles de campagne."}
       : ending==="lost-on-retreat"
       ? {title:"Retrait manqué",body:"Le chasseur n'a pas regagné son propre vaisseau. L'ennemi reste intact, sans aucune prise."}
       : ending==="intact"
