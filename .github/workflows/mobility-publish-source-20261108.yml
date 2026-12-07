@@ -59,6 +59,7 @@ jobs:
             /production/homeworld-sectors-20261103/YAUTJA_MARCHE_MONTURES_CHENILS_20261103.xlsx
             /public/**/*.json
             /public/game/mobility/
+            /content/the-pit/les-masques-brises/poses.v209.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

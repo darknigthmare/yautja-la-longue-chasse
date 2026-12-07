@@ -14,7 +14,7 @@ import {chromium} from "playwright-core";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const publicRoot=resolve(root,"public");
 const out=resolve(root,"outputs/clan-war-30-planets-v146");
-const bundle=await build({
+const bundle=await build({external:['/game/*'],
   absWorkingDir:root,entryPoints:["tests/browser/clan-war-v143.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
   outfile:"real-30-worlds-v146.js",write:false,logLevel:"warning",

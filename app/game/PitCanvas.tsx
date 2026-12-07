@@ -3056,7 +3056,7 @@ function PitDuelScreen({
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
     };
-  }, [beginPreparedTrainingLesson, beginBonusTrial, closeSelectionOptions, controlBindings, gameplayKeyCodes, onExit, playbackReplay, openMenu, resume, pausedRef, requestPitTauntV93, tauntKeyCodesV93, chooseWorkbookConclusionV107]);
+  }, [beginPreparedTrainingLesson, beginBonusTrial, closeSelectionOptions, controlBindings, gameplayKeyCodes, onExit, playbackReplay, openMenu, resume, pausedRef, menuRef, requestPitTauntV93, tauntKeyCodesV93, chooseWorkbookConclusionV107]);
 
   const viewPhase = combat === null
     ? "selection"

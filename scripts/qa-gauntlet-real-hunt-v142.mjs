@@ -12,7 +12,7 @@ import {chromium} from "playwright-core";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const publicRoot=resolve(root,"public");
 const output=resolve(root,process.env.HUNT_GAUNTLET_V142_OUTPUT??"outputs/gauntlet-real-hunt-v142");
-const app=await build({
+const app=await build({external:['/game/*'],
   absWorkingDir:root,entryPoints:["tests/browser/gauntlet-real-hunt-v142.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
   outfile:"real-hunt-v142.js",logLevel:"warning",write:false,

@@ -12,7 +12,7 @@ const root = process.cwd();
 const output = path.resolve(process.env.YAUTJA_ATLAS_MATERIAL_QA_OUTPUT ?? "outputs/qa-planet-material-v101");
 await fs.mkdir(output, { recursive: true });
 const temporary = await fs.mkdtemp(path.join(os.tmpdir(), "yautja-atlas-v101-"));
-const bundled = await build({
+const bundled = await build({external:['/game/*'],
   stdin: {
     contents: `import { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";

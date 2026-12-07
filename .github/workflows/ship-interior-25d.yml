@@ -82,6 +82,7 @@ jobs:
             /public/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp
             /public/game/ships/v12/classic-predator-spaceship.webp
             /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Materialize real service assets and every canonical runtime input
         run: |
           node --input-type=module <<'NODE'

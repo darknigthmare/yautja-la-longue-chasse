@@ -81,6 +81,8 @@ jobs:
             /public/game/cinematics/batch-01-20261105/
             /production/wolf-castle-arrival-20261104/art-manifest*.json
             /production/wolf-castle-arrival-20261104/runtime-art-v2.json
+            /public/game/interface/
+            /public/game/customisation/biomasks/rig-heads/
       - name: Include the castle, arrival and real campaign artwork
         run: |
           node --input-type=module <<'NODE'

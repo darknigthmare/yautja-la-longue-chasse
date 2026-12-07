@@ -12,7 +12,7 @@ import {chromium} from "playwright-core";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 const output=resolve(root,"outputs/qa-clan-war-rts-groups-20261202");
-const bundle=await build({absWorkingDir:root,entryPoints:["tests/browser/clan-war-rts-group-orders.fixture.tsx"],
+const bundle=await build({external:['/game/*'],absWorkingDir:root,entryPoints:["tests/browser/clan-war-rts-group-orders.fixture.tsx"],
  bundle:true,platform:"browser",format:"iife",jsx:"automatic",write:false,outfile:"groups.js",logLevel:"warning"});
 const js=bundle.outputFiles.find(file=>file.path.endsWith(".js"))?.contents;
 const css=bundle.outputFiles.find(file=>file.path.endsWith(".css"))?.contents;

@@ -50,7 +50,7 @@ return <main><Panel value={value} npcId={npc} eligible disabled={false} reducedM
 const out=applyHomeworldContractV68(value,action,contexts[action.contractId]);
 if(out.changed){localStorage.setItem(key,JSON.stringify(out.state));setValue(out.state);}}}/></main>;}
 createRoot(document.getElementById('root')).render(<Fixture/>);`;
-const bundle=await build({absWorkingDir:root,stdin:{contents:entry,resolveDir:root,loader:'tsx'},outfile:'voices.js',
+const bundle=await build({external:['/game/*'],absWorkingDir:root,stdin:{contents:entry,resolveDir:root,loader:'tsx'},outfile:'voices.js',
   bundle:true,write:false,format:'esm',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"development"'},logLevel:'silent'});
 const files=new Map(bundle.outputFiles.map(f=>[path.basename(f.path),f.contents]));
 const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/voices.css"><style>body{margin:0;background:#050b0e;color:#e8dcc5;font:16px sans-serif}main{max-width:1000px;margin:auto}button{font:inherit}</style><div id="root"></div><script type="module" src="/voices.js"></script></html>';

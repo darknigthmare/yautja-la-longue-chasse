@@ -57,7 +57,7 @@ function Fixture() {
 }
 createRoot(document.getElementById('root')).render(<Fixture/>);
 `;
-const bundle = await build({ absWorkingDir: root, stdin: { contents: entry, resolveDir: root, loader: 'tsx', sourcefile: 'culture-endgame-fixture.tsx' },
+const bundle = await build({external:['/game/*'], absWorkingDir: root, stdin: { contents: entry, resolveDir: root, loader: 'tsx', sourcefile: 'culture-endgame-fixture.tsx' },
   outfile: 'culture-endgame.js', bundle: true, write: false, format: 'esm', platform: 'browser', jsx: 'automatic',
   define: { 'process.env.NODE_ENV': '"development"' }, logLevel: 'silent' });
 const generated = new Map(bundle.outputFiles.map(file => [path.basename(file.path), file.contents]));

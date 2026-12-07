@@ -13,7 +13,7 @@ const output = resolve(root, "docs/qa/culture-20261205-suite/openworld-return");
 const temporary = await mkdtemp(resolve(tmpdir(), "culture-openworld-return-20261205-"));
 await mkdir(output, { recursive: true });
 const hash = data => createHash("sha256").update(data).digest("hex");
-const bundle = await build({ entryPoints: [resolve(root, "tests/browser/culture-openworld-return-20261205.fixture.tsx")],
+const bundle = await build({external:['/game/*'], entryPoints: [resolve(root, "tests/browser/culture-openworld-return-20261205.fixture.tsx")],
   bundle: true, format: "esm", platform: "browser", target: "es2022", jsx: "automatic",
   outfile: resolve(temporary, "fixture.js"), metafile: true, logLevel: "silent" });
 const sourceHashes = {};

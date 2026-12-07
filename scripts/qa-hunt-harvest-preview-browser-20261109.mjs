@@ -24,7 +24,7 @@ const report={schemaVersion:1,startedAt:new Date().toISOString(),checkoutCommit:
 const fingerprints=async files=>Object.fromEntries(await Promise.all(files.map(async file=>[file,digest(await fs.readFile(path.join(root,file)))])));
 const sourceFiles=['app/game/HuntCanvas.tsx','app/game/HuntRitesMenuV77.tsx','app/game/HuntRitesMenuV77.module.css','app/game/systems/huntRitesRuntimeV77.ts','app/game/systems/ritesOfHuntV77.ts','app/game/systems/anatomyHarvestV112.ts','app/game/systems/harvestInventoryV112.ts','tests/browser/hunt-harvest-preview-20261109.fixture.jsx','scripts/qa-hunt-harvest-preview-browser-20261109.mjs'];
 report.sourceSha256=await fingerprints(sourceFiles);
-const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-harvest-preview-20261109.fixture.jsx'],bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',
+const bundle=await build({external:['/game/*'],absWorkingDir:root,entryPoints:['tests/browser/hunt-harvest-preview-20261109.fixture.jsx'],bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',
  plugins:[{name:'actual-harvest-preview-runtime',setup(builder){
   builder.onResolve({filter:/^harvest-preview-native-runtime$/},()=>({path:'actual-harvest-native-runtime',namespace:'harvest-native'}));
   builder.onLoad({filter:/.*/,namespace:'harvest-native'},async()=>{

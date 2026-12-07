@@ -12,7 +12,7 @@ import {chromium} from "playwright-core";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const out=resolve(root,process.env.CLAN_FIELD_QA_OUTPUT||"outputs/clan-field-20261103");
 const key="yautja.clan-war.v115.operations.fenced.v2";
-const bundle=await build({absWorkingDir:root,
+const bundle=await build({external:['/game/*'],absWorkingDir:root,
   entryPoints:["tests/browser/clan-field-20261103.fixture.tsx"],bundle:true,
   platform:"browser",format:"iife",jsx:"automatic",write:false,
   outfile:"field-20261103.js",logLevel:"warning"});

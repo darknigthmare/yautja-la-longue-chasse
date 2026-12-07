@@ -22,7 +22,7 @@ function extractCallback(source,name){
  assert.ok(expression&&(ts.isArrowFunction(expression)||ts.isFunctionExpression(expression)),name);
  return expression.getText(ast);
 }
-const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-lifecycle-v112.fixture.jsx'],
+const bundle=await build({external:['/game/*'],absWorkingDir:root,entryPoints:['tests/browser/hunt-lifecycle-v112.fixture.jsx'],
  bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',
  plugins:[{name:'actual-mounted-hunt-and-callbacks',setup(builder){
   builder.onResolve({filter:/^hunt-lifecycle-(native|callbacks)-v112$/},args=>({path:args.path,namespace:'v112-lifecycle'}));

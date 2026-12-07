@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import {chromium} from 'playwright-core';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/menu-controls-v94.fixture.tsx'],bundle:true,write:false,jsx:'automatic',platform:'browser'});
+const bundle=await build({external:['/game/*'],absWorkingDir:root,entryPoints:['tests/browser/menu-controls-v94.fixture.tsx'],bundle:true,write:false,jsx:'automatic',platform:'browser'});
 const html='<!doctype html><html lang="en"><meta charset="utf-8"><title>Menu control QA</title><body><div id="root"></div><script src="/fixture.js"></script></body></html>';
 const server=createServer((request,response)=>{
   if(request.url==='/'){response.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});response.end(html);}

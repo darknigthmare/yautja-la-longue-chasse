@@ -43,6 +43,7 @@ jobs:
             /tests/clan-war-four-modes-v147.test.mjs
             /docs/Yautja_ClanWar_V148_Securite_Multionglets.xlsx
             /docs/Yautja_ClanWar_V149_Verrou_Local.xlsx
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

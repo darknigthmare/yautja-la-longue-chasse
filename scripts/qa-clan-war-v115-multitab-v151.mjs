@@ -14,7 +14,7 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const out=resolve(root,process.env.CLAN_WAR_V151_QA_OUTPUT||"outputs/clan-war-v115-multitab-v151");
 const key="yautja.clan-war.v115.operations.fenced.v2";
 const sentinel="v151-unrelated-hunter-campaign";
-const bundle=await build({absWorkingDir:root,
+const bundle=await build({external:['/game/*'],absWorkingDir:root,
   entryPoints:["tests/browser/clan-war-v151-four-modes.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
   write:false,outfile:"v151-real-ops.js",logLevel:"warning"});

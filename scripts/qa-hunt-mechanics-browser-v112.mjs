@@ -15,7 +15,7 @@ import {runAccessibilityBrowserV112} from './lib/qa-hunt-accessibility-v112.mjs'
 import {runFieldGuideBrowserV112} from './lib/qa-hunt-field-guide-v112.mjs';
 const root=fileURLToPath(new URL('../',import.meta.url)),out=path.resolve(root,process.env.YAUTJA_HUNT_CONTROLS_OUTPUT??'outputs/qa-hunt-v112');
 await fs.mkdir(out,{recursive:true});
-const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/hunt-mechanics-v112.fixture.jsx'],
+const bundle=await build({external:['/game/*'],absWorkingDir:root,entryPoints:['tests/browser/hunt-mechanics-v112.fixture.jsx'],
  bundle:true,write:false,jsx:'automatic',platform:'browser',outfile:'fixture.js',logLevel:'silent',
  plugins:[{name:'actual-hunt-runtime-test-exports',setup(builder){
   builder.onResolve({filter:/^hunt-runtime-v112$/},()=>({path:'actual-native-runtime',namespace:'v112-native'}));

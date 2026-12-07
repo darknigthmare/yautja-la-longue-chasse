@@ -14,7 +14,7 @@ const lock = await fs.open(path.join(folder, 'run.lock'), 'wx'); await lock.clos
 const sha = data => createHash('sha256').update(data).digest('hex');
 const { build } = await import(pathToFileURL(path.join(root, 'node_modules/esbuild/lib/main.js')).href);
 const { chromium } = await import(pathToFileURL(path.join(root, 'node_modules/playwright-core/index.mjs')).href);
-const built = await build({ entryPoints: [path.join(root, 'tests/browser/trophy-tutorial-v6.fixture.tsx')], bundle: true, write: false, outdir: folder,
+const built = await build({external:['/game/*'], entryPoints: [path.join(root, 'tests/browser/trophy-tutorial-v6.fixture.tsx')], bundle: true, write: false, outdir: folder,
   metafile: true, jsx: 'automatic', define: { 'process.env.NODE_ENV': '"production"' }, loader: { '.png': 'file', '.webp': 'file' },
   absWorkingDir: root, logLevel: 'warning' });
 const outputs = new Map();

@@ -1111,6 +1111,7 @@ jobs:
             /public/game/sprites/v93/pit/scar/003-scar-masked-dizzy-r2-v93.png
             /public/game/sprites/v93/pit/scar/004-scar-masked-taunt-r2-v93.png
             /public/game/sprites/v93/pit/scar/006-scar-masked-idle-r2-v93.png
+            /public/game/the-pit/campaign-rivals/
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

@@ -15,7 +15,7 @@ import { chromium } from "playwright-core";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.resolve(process.env.PIT_QA_OUTPUT ?? mkdtempSync(path.join(os.tmpdir(), "pit-honors-gallery-")));
 mkdirSync(output, { recursive: true });
-const bundle = await build({ absWorkingDir: root, entryPoints: ["tests/browser/pit-honors-gallery-v1.fixture.tsx"],
+const bundle = await build({external:['/game/*'], absWorkingDir: root, entryPoints: ["tests/browser/pit-honors-gallery-v1.fixture.tsx"],
   bundle: true, write: false, outdir: "out", jsx: "automatic", platform: "browser", target: "es2022", loader: { ".module.css": "local-css" },
   define: { "process.env.NODE_ENV": '"development"' },
 });

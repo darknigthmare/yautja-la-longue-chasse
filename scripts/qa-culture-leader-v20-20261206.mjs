@@ -125,7 +125,7 @@ function Fixture() {
 }
 createRoot(document.getElementById('root')).render(<Fixture/>);
 `;
-const bundle = await build({ absWorkingDir: root, stdin: { contents: entrySource, resolveDir: root, loader: "tsx", sourcefile: "culture-leader-v20-fixture.tsx" },
+const bundle = await build({external:['/game/*'], absWorkingDir: root, stdin: { contents: entrySource, resolveDir: root, loader: "tsx", sourcefile: "culture-leader-v20-fixture.tsx" },
   outfile: "culture-leader-v20.js", bundle: true, write: false, metafile: true, format: "esm", platform: "browser", jsx: "automatic",
   define: { "process.env.NODE_ENV": '"development"' }, logLevel: "silent" });
 const sourceFiles = [...new Set([...Object.keys(bundle.metafile.inputs).filter(file => !file.startsWith("node_modules/") && file !== "culture-leader-v20-fixture.tsx"),

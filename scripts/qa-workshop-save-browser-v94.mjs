@@ -35,7 +35,7 @@ function Fixture(){
  {!trophyWorkshop&&pendingTrophyCommit&&<button onClick={retryTrophyWorkshopSave}>Réessayer après fermeture</button>}
  </main>;
 }createRoot(document.getElementById('root')).render(<StrictMode><Fixture/></StrictMode>);`;
-const bundle=await build({stdin:{contents:fixture,loader:'tsx',resolveDir:process.cwd()},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',logLevel:'silent'});
+const bundle=await build({external:['/game/*'],stdin:{contents:fixture,loader:'tsx',resolveDir:process.cwd()},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',logLevel:'silent'});
 const server=http.createServer((req,res)=>{res.setHeader('Content-Type',req.url==='/fixture.js'?'text/javascript; charset=utf-8':'text/html; charset=utf-8');res.end(req.url==='/fixture.js'?bundle.outputFiles[0].contents:'<!doctype html><html lang="fr"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Workshop saved result</title><div id="root"></div><script src="/fixture.js"></script></html>');});
 await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));const origin=`http://127.0.0.1:${server.address().port}`,results=[],errors=[];let browser;
 try{

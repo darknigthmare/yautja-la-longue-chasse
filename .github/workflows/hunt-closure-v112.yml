@@ -61,6 +61,7 @@ jobs:
             /public/game/homeworld/v84/maintenance-console-right.png
             /public/**/manifest.json
             /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -232,6 +233,7 @@ jobs:
             /.openai/hosting.json
             /public/**/manifest.json
             /docs/qa/current-integration-20261103/runtime-inputs.json
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -324,6 +326,7 @@ jobs:
             /public/game/assets/v112/discovery/
             /public/**/manifest.json
             /public/game/sprites/v7/enemies/flora-other/xeno-drone-sheet.png
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

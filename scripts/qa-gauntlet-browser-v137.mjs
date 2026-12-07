@@ -13,7 +13,7 @@ const root=fileURLToPath(new URL("../",import.meta.url));
 const outputDir=resolve(root,process.env.GAUNTLET_BROWSER_QA_OUTPUT??"outputs/gauntlet-v137-browser");
 const catalogue=JSON.parse(await readFile(resolve(root,"app/game/data/clanWarGauntletCatalogV132.json"),"utf8")).catalog;
 assert.equal(catalogue.length,54);
-const compiled=await build({
+const compiled=await build({external:['/game/*'],
   absWorkingDir:root,entryPoints:["tests/browser/gauntlet-v136.fixture.tsx"],
   bundle:true,write:false,jsx:"automatic",platform:"browser",format:"iife",outfile:"fixture.js",
   logLevel:"warning",loader:{".svg":"text"},

@@ -81,7 +81,7 @@ function Fixture() {
 }
 createRoot(document.getElementById('root')).render(<Fixture/>);
 `;
-const built = await build({ absWorkingDir: root,
+const built = await build({external:['/game/*'], absWorkingDir: root,
   stdin: { contents: entry, loader: 'tsx', resolveDir: root, sourcefile: 'culture-residence-v20-fixture.tsx' },
   outfile: 'culture-residence-v20.js', bundle: true, write: false, metafile: true, platform: 'browser', format: 'esm',
   jsx: 'automatic', define: { 'process.env.NODE_ENV': '"development"' }, logLevel: 'silent' });

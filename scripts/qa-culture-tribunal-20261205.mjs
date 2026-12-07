@@ -13,7 +13,7 @@ const output = resolve(root, "docs/qa/culture-20261205-suite/tribunal");
 const temporary = await mkdtemp(resolve(tmpdir(), "culture-tribunal-20261205-"));
 const hash = data => createHash("sha256").update(data).digest("hex");
 await mkdir(output, { recursive: true });
-const bundled = await build({
+const bundled = await build({external:['/game/*'],
   entryPoints: [resolve(root, "tests/browser/culture-tribunal-20261205.fixture.tsx")],
   bundle: true, format: "esm", platform: "browser", target: "es2022", jsx: "automatic",
   outdir: temporary, entryNames: "fixture", metafile: true, logLevel: "silent",

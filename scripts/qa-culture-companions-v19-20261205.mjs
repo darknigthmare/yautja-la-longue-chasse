@@ -117,7 +117,7 @@ function Fixture() {
 }
 createRoot(document.getElementById('root')).render(<Fixture/>);
 `;
-const bundle = await build({ absWorkingDir: root,
+const bundle = await build({external:['/game/*'], absWorkingDir: root,
   stdin: { contents: entry, resolveDir: root, loader: 'tsx', sourcefile: 'culture-companions-v19-fixture.tsx' },
   outfile: 'culture-companions-v19.js', bundle: true, write: false, format: 'esm', platform: 'browser', jsx: 'automatic',
   define: { 'process.env.NODE_ENV': '"development"' }, logLevel: 'silent' });

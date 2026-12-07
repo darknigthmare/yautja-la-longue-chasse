@@ -54,7 +54,7 @@ function Fixture(){
 }
 createRoot(document.getElementById('root')).render(<Fixture/>);
 `;
-const bundle=await build({absWorkingDir:root,stdin:{contents:entry,resolveDir:root,loader:'tsx',sourcefile:'culture-v20-rites-fixture.tsx'},
+const bundle=await build({external:['/game/*'],absWorkingDir:root,stdin:{contents:entry,resolveDir:root,loader:'tsx',sourcefile:'culture-v20-rites-fixture.tsx'},
   outfile:'rites.js',bundle:true,write:false,format:'esm',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"development"'},logLevel:'silent'});
 const generated=new Map(bundle.outputFiles.map(file=>[path.basename(file.path),file.contents]));
 const html='<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/rites.css"><style>html,body,#root,main{margin:0;width:100%;height:100%;background:#08110e;color:#ecdfc3;font:14px sans-serif}main{position:relative}#result{position:absolute;bottom:8px;left:12px;max-width:calc(100% - 24px)}</style><div id="root"></div><script type="module" src="/rites.js"></script></html>';

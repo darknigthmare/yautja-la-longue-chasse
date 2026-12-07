@@ -53,6 +53,7 @@ jobs:
             /public/game/assets/v135/gauntlets/
             /public/game/assets/v136/gauntlets/
             /public/game/assets/v139/rig-gauntlets/
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Node 22
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

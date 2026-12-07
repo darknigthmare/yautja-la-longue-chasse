@@ -20,7 +20,7 @@ const native = source.replace(lensImport, 'import { drawAcheronRefraction as ref
   '  if (!Reflect.get(globalThis, "hideLensForComparison")) refract(...args);',
   "}\n",
 ].join("");
-const bundle = await build({
+const bundle = await build({external:['/game/*'],
   stdin: { contents: [
     'export {makeGameState, renderGame, updateBoss, stepGame, damageEnemy, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint, isRestorableHuntArchive, VIEW_WIDTH, VIEW_HEIGHT, nativeAssets} from "./app/game/HuntCanvas";',
     'export {MISSION_BY_ID} from "./app/game/data";',
