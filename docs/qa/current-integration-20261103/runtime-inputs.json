@@ -5,8 +5,8 @@
     "bytes": 264999,
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
-  "files": 3464,
-  "bytes": 1357527951,
+  "files": 3465,
+  "bytes": 1357532689,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -30,8 +30,8 @@
     },
     {
       "path": ".vercelignore",
-      "bytes": 1465,
-      "sha256": "e6f4dc9fc0b92d74b81090173a75c32b1be8cc4161e6dc9308573b8e590a9f75"
+      "bytes": 1578,
+      "sha256": "4b19530e0c9d126cb60f404b828aaa4942472c67ab5c73dc2bb9636d8f592e9b"
     },
     {
       "path": "app/chatgpt-auth.ts",
@@ -315,8 +315,8 @@
     },
     {
       "path": "app/game/CampaignMainMenu.tsx",
-      "bytes": 48580,
-      "sha256": "c6976ca8abde94db29d5b79fd6724de4a03b5d65d06a43d7cfe943ee8e936dea"
+      "bytes": 49651,
+      "sha256": "7ff11eea576b0ccfa80e224c405e7fe2f785cee91f3e65f7f2ca976a282a849f"
     },
     {
       "path": "app/game/CampaignSignalV208.tsx",
@@ -2565,8 +2565,8 @@
     },
     {
       "path": "app/game/Mausoleum.tsx",
-      "bytes": 41045,
-      "sha256": "4cb1f5d29f61006ae8ef1f847689c1ea58d1a94589ab2c197421cad2e35c7ce0"
+      "bytes": 42141,
+      "sha256": "2e6c1cb93f07540267c68c90e58fac6ce4f5a987e91a36c1aadc1e96d1c21299"
     },
     {
       "path": "app/game/MausoleumCinemaM058.module.css",
@@ -8694,6 +8694,11 @@
       "sha256": "83be712c776cf47d64aba9102276d00eb9868e7d21b578d136c1bd30ff3a35ac"
     },
     {
+      "path": "app/game/systems/killerOfKillersDlc.ts",
+      "bytes": 1636,
+      "sha256": "7e0d2d80d1c82e8b240acb97f6a25ca593bee1a82bdfc737cfdf2af98924d2ce"
+    },
+    {
       "path": "app/game/systems/lastLooks.ts",
       "bytes": 4387,
       "sha256": "7ae3d479e4371c5731b648a445b516305c18bdc838eb654bd1b377df9d726968"
@@ -8750,8 +8755,8 @@
     },
     {
       "path": "app/game/systems/mausoleum.ts",
-      "bytes": 19372,
-      "sha256": "317f9c6271ecb7320ac1046bb1dcd1f57b7af448de25b62ef8a8433f84ef18ae"
+      "bytes": 20194,
+      "sha256": "ae0b4e300e8095893bb324c9acd8938fde0360f1061aaf7b4293c4a9e25e054c"
     },
     {
       "path": "app/game/systems/mausoleumCinemaM058.ts",
