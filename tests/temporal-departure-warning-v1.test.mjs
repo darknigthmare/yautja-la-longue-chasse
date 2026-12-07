@@ -274,3 +274,23 @@ test('controller and keyboard isolate the irreversible warning from background b
   assert.match(game,/data-rank-temporal-preview-v1/,
     'rank ceremonies display their personal quest countdown even when current promotions do not jump time');
 });
+
+
+test('future-version and unreadable companion registers block a film threshold before route engagement',()=>{
+  const early=campaign(3);
+  const future={...early,companionResidence:{version:999,ownerCreatedAt:OWNER}};
+  assert.match(temporal.temporalHistoricalSaveIntegrityV1(future,1987),/version plus récente/);
+  assert.equal(temporal.temporalHistoricalSaveIntegrityV1(future,1986),null,
+    'an unrelated non-film journey can still be inspected without rewriting newer data');
+  const malformed={...early,companionResidence:{version:1,wrong:'unreadable'}};
+  assert.match(temporal.temporalHistoricalSaveIntegrityV1(malformed,1987),/pas lisibles/);
+  const badRoster={...early,expeditionRoster:{version:2,ownerCreatedAt:OWNER,members:[{id:'invalid-id'}]}};
+  assert.match(temporal.temporalHistoricalSaveIntegrityV1(badRoster,1987),/pas lisibles/);
+  const current=withHistoricalCompanion(early,'pred-jungle-pre1987');
+  assert.equal(temporal.temporalHistoricalSaveIntegrityV1(current,1987),null);
+  const game=readFileSync(new URL('../app/game/GameClient.tsx',import.meta.url),'utf8');
+  assert.match(game,/temporalHistoricalSaveIntegrityV1\(current,futureYear\)/,
+    'a corrupt save cannot be sent on a voyage ending in film death');
+  assert.match(game,/temporalHistoricalSaveIntegrityV1\(stagedBefore,nextTime\)/,
+    'a rank-related year jump cannot bypass a corrupt register either');
+});
