@@ -177,6 +177,44 @@ function addPhysicalCoverAndGalleriesV5(level: HuntCustomLevelV1, plan: ShipInte
       });
     }
   }
+  // Working gravity lift: x/z world positions overlap the elevated walkway.
+  // The combat runtime applies vertical liftSpeed and the actual one-way
+  // platform, so the hunter can enter the upper gallery without teleporting.
+  const liftPrimitives: HuntTerrainPrimitiveV1[] = plan.rooms.flatMap((room, index) => {
+    const gallery = platforms.find(item => item.id === level.id + "-gallery-" + index);
+    if (!gallery) return [];
+    return [{
+      kind: "ship-gravlift" as const,
+      id: "sh5-lift-" + index,
+      x: Math.round(gallery.x + 14),
+      width: Math.min(90, gallery.width - 28),
+      height: level.world.floorY - gallery.y + 32,
+      lift: 370,
+      cycle: { periodSeconds: 9, activeSeconds: 7, phase: index % 3 },
+    }];
+  });
+  // Intermittent breaches in empty/industrial rooms. A repair pressure plate
+  // AFTER the leak is required; its completion latches the breach closed.
+  const pressurePrimitives: HuntTerrainPrimitiveV1[] = plan.rooms.flatMap((room, index) => {
+    if (!["maintenance", "engineering", "cargo", "reactor"].includes(room.kind) ||
+        room.width < 340 || room.startX + room.width > level.world.bossArena.x - 60 ||
+        room.startX < level.world.spawn.x + 310) return [];
+    const x = Math.round(room.startX + Math.max(65, room.width * 0.16));
+    const width = Math.min(105, Math.round(room.width * 0.26));
+    const plateX = Math.round(x + width + 52);
+    if (plateX + 58 >= room.startX + room.width - 15) return [];
+    const plateId = "sh5-pressure-" + index;
+    return [
+      { kind: "vacuum-leak" as const, id: "sh5-breach-" + index,
+        x, width, height: 235,
+        force: index % 2 ? -310 : 310,
+        damagePerSecond: 9 + (index % 3) * 3,
+        cycle: { periodSeconds: 11, activeSeconds: 8, phase: 0 },
+        sealPlateId: plateId,
+      },
+      { kind: "pressure-plate" as const, id: plateId, x: plateX, width: 58 },
+    ];
+  });
   const sealPrimitives: HuntTerrainPrimitiveV1[] = plan.doorways.flatMap((door, index) =>
     door.locked && door.plateId ? [
       {
@@ -194,13 +232,13 @@ function addPhysicalCoverAndGalleriesV5(level: HuntCustomLevelV1, plan: ShipInte
         plateId: door.plateId,
       },
     ] : []);
+  const primitives = [...(level.terrain?.primitives ?? []), ...sealPrimitives,
+    ...liftPrimitives, ...pressurePrimitives];
   return {
     ...level,
     world: { ...level.world, platforms, climbables, covers },
-    ...(sealPrimitives.length ? {
-      terrain: { ...level.terrain,
-        primitives: [...(level.terrain?.primitives ?? []), ...sealPrimitives],
-      },
+    ...(primitives.length ? {
+      terrain: { ...level.terrain, primitives },
     } : {}),
     shipInterior: plan,
   };
