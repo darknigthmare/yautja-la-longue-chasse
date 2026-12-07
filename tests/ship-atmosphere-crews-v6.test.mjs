@@ -86,3 +86,22 @@ test("colonials, synthetic patrols and Bad Blood raiders use actual V8 species a
   }
   assert.equal(crews.shipBoardingCrewForV6("rodeur-epine"),null);
 });
+
+
+test("deep station and ship hunt instances keep physical pressure and lift primitives",()=>{
+  const sites=qa.load("app/game/systems/spaceHuntSitesV4.ts");
+  const playable=qa.load("app/game/systems/spaceHuntPlayableV4.ts");
+  for(const site of sites.SPACE_HUNT_SITES_V4.filter(item=>
+    item.kind==="ship"||item.kind==="station"||item.kind==="derelict")){
+    const battle=playable.createPlayableSpaceHuntV4(site.id,1);
+    assert(battle,site.id);
+    assert.deepEqual(battle.errors,[],site.id+": "+battle.errors.join("; "));
+    assert(battle.level.shipInterior,site.id);
+    const original=levels.createDeepShipBoardingV5({
+      direction:"attack",shipClassId:site.shipClassId??
+        (site.hostMissionId==="volcano-bad-blood"?"barge-ecorcheuse":"rodeur-epine"),
+      seed:1,enemyName:site.title});
+    assert.deepEqual(battle.level.terrain?.primitives??[],original.level.terrain?.primitives??[],
+      site.id+" pressure/gravlifts lost during portal handoff");
+  }
+});
