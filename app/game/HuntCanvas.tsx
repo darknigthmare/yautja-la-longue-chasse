@@ -2724,6 +2724,22 @@ function deserializeActiveHuntCheckpoint(
       (checkpoint.preyReengagedV1 !== undefined && typeof checkpoint.preyReengagedV1 !== "boolean") ||
       (isJsonObject(checkpoint.preyFlightV1) && checkpoint.preyFlightV1.phase === "escaped" &&
         (checkpoint.retreatRequestedV1 !== true || checkpoint.phase !== "extraction"))) return null;
+  // The route ID alone is not sufficient: bind it to the original Vey
+  // mission, its real actor and the correct extraction/checkpoint phase.
+  if (isJsonObject(checkpoint.preyFlightV1) && checkpoint.preyFlightV1.routeR4 !== undefined) {
+    const flight = checkpoint.preyFlightV1;
+    const isEscape = flight.phase === "escaped";
+    if (!isJsonObject(checkpoint.huntRites) || checkpoint.huntRites.missionId !== "jungle-vey" ||
+        !isJsonObject(checkpoint.boss) || checkpoint.boss.alive !== true ||
+        (isEscape
+          ? checkpoint.phase !== "extraction" || checkpoint.boss.active !== false ||
+            flight.enteredSectorR4 !== true ||
+            !isJsonObject(flight.routeR4) ||
+            !lastSeenPreyAfterRouteR4(flight.routeR4 as unknown as import("./systems/huntPreyIntersectorR4").PreyIntersectorRouteR4,
+              checkpoint.boss.x as number)
+          : checkpoint.phase !== "target" || checkpoint.boss.active !== true ||
+            (flight.phase === "warning" && flight.enteredSectorR4 === true))) return null;
+  }
   if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
   if (checkpoint.huntRites !== undefined) {
     const raw = checkpoint.huntRites;
