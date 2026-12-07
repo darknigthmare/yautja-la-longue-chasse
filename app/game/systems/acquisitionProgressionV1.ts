@@ -8,7 +8,7 @@ import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
 import { EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_ATTACK, expeditionMember } from "./planetInsertion";
 import { HOUND_CATALOGUE_V147, HOUND_KENNEL_ADOPTION_PRICE_V147, houndCatalogueEntryV147 } from "./houndKennelV147";
 import {
-  RESIDENT_HOUND_IDS_V147, HOUND_APTITUDES_V147, houndAptitudeV147,
+  RESIDENT_HOUND_IDS_V147, HOUND_APTITUDES_V147, houndAptitudeV147, isResidentHoundIdV147,
   normalizeHuntingHoundsV147,
 } from "./huntingHoundsV147";
 import { MOBILITY_CATALOGUE, mobilityStats, type MobilityDefinition } from "./mobility/catalogue";
@@ -20,6 +20,7 @@ import { inspectClanShipDocking } from "./clanShipDocking";
 import { inspectClanShipOperations } from "./clanShipOperations";
 import { inspectClanHullProject } from "./clanHullProjectV171";
 import { shipReceiptV161 } from "./shipReceiptV161";
+import { SHIP_ACQUISITION_BINDING_V89 } from "./shipAcquisitionV89";
 import { tribunalAccessV147 } from "./honorTribunalV147";
 import type { OwnershipKindV1 } from "./ownershipRegistryV1";
 
@@ -235,7 +236,7 @@ function shipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       owned: actual,
       acquisition: [
         way("quest", "runtime", "Déblocage de catalogue par honneur, missions, trophées et prérequis, SANS transfert de propriété."),
-        way("agreement", "runtime", ship.id === ownership.receipt?.shipId ? "Reçu de coque personnel V89/V161 réellement émis." : "Droits de chantier : aucune propriété attribuée sans reçu V89/V161."),
+        way("agreement", ship.id === SHIP_ACQUISITION_BINDING_V89.shipId ? "runtime" : "design-only", ship.id === ownership.receipt?.shipId ? "Reçu de coque personnel V89/V161 réellement émis." : ship.id === SHIP_ACQUISITION_BINDING_V89.shipId ? "Chantier R2-M021 : inspection, accord, remise des droits et entrée physique requis." : "Chantier propre à ce modèle non implémenté : déblocage de catalogue ≠ propriété."),
         way("shop", "design-only", "Achat de coque au chantier agréé : rang, licence, monnaie et coque physique à créer."),
         way("salvage", "design-only", "Épave trouvée, remise en état et droit de propriété validé."),
         way("reward", "design-only", "Classe obtenue après mission de prestige/rite de clan."),
@@ -327,7 +328,7 @@ function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
 function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
   const occupants = residence.status === "valid" ? residence.state?.members ?? [] : [];
-  return COMPANION_RESIDENCE_DEFINITIONS.filter(def => !RESIDENT_HOUND_IDS_V147.includes(def.id as never))
+  return COMPANION_RESIDENCE_DEFINITIONS.filter(def => !isResidentHoundIdV147(def.id))
     .map(def => {
       const owned = (residence.status === "valid" || residence.status === "absent") && companionHasRecruitment(save, def.id);
       const isCadet = isAcolyteCandidateV1(def.id);
