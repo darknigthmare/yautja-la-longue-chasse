@@ -34,11 +34,11 @@ function isolateWorldV4(world: WorldBlueprint, id: string): WorldBlueprint {
     known.set(entry.id, id + "-" + entry.id);
     entry.id = id + "-" + entry.id;
   }
-  copy.routes = copy.routes.map(route => ({
+  const routes = copy.routes.map(route => ({
     ...route,
     waypointIds: route.waypointIds.map(waypointId => known.get(waypointId) ?? waypointId),
   }));
-  return copy;
+  return { ...copy, routes };
 }
 
 function backdropForV4(site: SpaceHuntSiteV4): HuntCustomLevelV1["backdrop"] {
