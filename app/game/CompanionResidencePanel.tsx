@@ -98,7 +98,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         <p className={styles.hint}>Les routes déjà reconnues peuvent révéler un appel. Accepte la reconnaissance avant de repartir : un ancien rapport n’établit pas ce nouvel accord.</p>
         {state.contacts.filter(contact => contact.stage !== 'recruited').length === 0 && <p className={styles.empty}>Aucun appel en cours. Les archives restent le point de contact du réseau.</p>}
         <div className={styles.grid}>{state.contacts.filter(contact => contact.stage !== 'recruited').map(contact => <ContactCard key={contact.id}
-          contact={contact} site={site} stationId={stationId} ready={stationReady} canNavigate={available} act={act} navigate={navigate} />)}</div>
+          contact={contact} save={save} site={site} stationId={stationId} ready={stationReady} canNavigate={available} act={act} navigate={navigate} />)}</div>
       </section>
       <section className={styles.section} aria-label="Alliés recrutés">
         <div className={styles.sectionTitle}><h4>Accords de recrutement</h4><span>{known.length} accord{known.length > 1 ? 's' : ''}</span></div>
@@ -118,8 +118,8 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
   </details>;
 });
 
-function ContactCard({ contact, site, stationId, ready, canNavigate, act, navigate }: {
-  contact: CompanionContact; site: 'personal' | 'clan'; stationId: string | null; ready: boolean; canNavigate: boolean;
+function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, navigate }: {
+  contact: CompanionContact; save: SaveGame; site: 'personal' | 'clan'; stationId: string | null; ready: boolean; canNavigate: boolean;
   act: (action: CompanionResidenceCommand) => void; navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
 }) {
   const definition = companionRecruitmentDefinition(contact.id)!;
