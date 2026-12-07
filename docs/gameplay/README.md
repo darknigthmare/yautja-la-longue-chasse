@@ -13,6 +13,12 @@ Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economi
 3. **[Bible des Acolytes, héritiers et missions de loyauté](acolytes-loyaute-heritage-narration-v2.md)** — mort du personnage historique ≠ résurrection ; nouveau membre de clan original, quête de vengeance, six chapitres, conséquences, IA, dialogue, animation, QA.
 4. **[Personnages connus et vivants : loyauté propre](recrues-connues-loyaute-et-transmission-v2.md)** — audit de survie/époque, recrutement temporaire ou permanent, mentor/chef non rétrogradé, six quêtes sur mesure avant d'être considéré jouable.
 
+## Catalogue technique V4.1
+
+- **[Statistiques cibles complètes pour 8 familles](../../app/game/systems/acquisitionStatBlueprintsV1.ts)** : champs par type, non définis quand le gameplay manque, jamais de chiffres de combat imaginaires.
+- Le terminal du Clan Ship peut être filtré par **15 voies d'acquisition**, par statut de mise en œuvre, par domaine et par possession. Il indique niveau conseillé, stade réel (lorsqu'il existe), provenance et verrouillage.
+- La **capture sauvage** d'une monture ne doit pas être confondue avec les épreuves de confiance actuellement implémentées. Aucune découverte/capture d'une créature ou d'une épave n'attribue une propriété sans reçus.
+
 ## Catalogue technique V4
 
 - **[Économie, 15 modes d'acquisition, niveau/rareté/stats](economie-acquisitions-niveaux-statistiques-v4.md)** : sources, voies en place et manquants de chaque domaine.
