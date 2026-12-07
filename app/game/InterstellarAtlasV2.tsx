@@ -50,7 +50,7 @@ export default function InterstellarAtlasV2({
   activeReserveId,
   confirmedYear,
 }: InterstellarAtlasV2Props) {
-  const [tab, setTab] = useState<Tab>("fronts");
+  const [tab, setTab] = useState<Tab>("chasses");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const normalized = query.trim().toLocaleLowerCase("fr");
