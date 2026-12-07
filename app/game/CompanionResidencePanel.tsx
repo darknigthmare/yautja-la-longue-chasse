@@ -6,6 +6,7 @@ import type { SaveGame } from './types';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
+import { rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, RARE_HUNT_COMPANIONS_V1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
@@ -129,6 +130,13 @@ function ContactCard({ contact, site, stationId, ready, canNavigate, act, naviga
   return <article className={styles.card} data-companion-contact={contact.id} data-contact-stage={contact.stage}>
     <span className={styles.eyebrow}>{definition.world} · {contact.stage === 'discovered' ? 'APPEL DÉCOUVERT' : contact.stage === 'accepted' ? 'RECONNAISSANCE ACCEPTÉE' : 'RAPPORT REÇU'}</span>
     <h5>{contact.stage === 'discovered' ? definition.rumour : ally.name}</h5><p>{definition.briefing}</p>
+    {rareHuntCompanionProfileV1(contact.id) && <p className={styles.requirement}
+      data-companion-rare-gate={contact.id}>
+      Rang Elite · 5 000 honneur · plusieurs missions achevées · 3 scans et score élevé à la nouvelle chasse.
+      {rareHuntCompanionGateV1(save, contact.id as "serpent-vanguard" | "cinder-warden")
+        ? " Condition manquante : " + rareHuntCompanionGateV1(save, contact.id as "serpent-vanguard" | "cinder-warden")
+        : " Tu remplis les conditions préalables au contrat."}
+    </p>}
     {contact.stage === 'discovered' && <button type="button" disabled={!ready || stationId !== archive} data-companion-action={`accept-contact:${contact.id}`}
       onClick={() => act({ type: 'accept-contact', id: contact.id })}>Accepter la reconnaissance</button>}
     {contact.stage === 'accepted' && <><p className={styles.requirement}>{contact.encounterRun !== null ? 'Reconnaissance liée à la chasse en cours. Reprends-la depuis le suivi de campagne.' : `Nouvelle extraction réussie · ${definition.minimumScans} scan(s) · score ${definition.minimumScore} minimum.`}</p>
@@ -154,6 +162,7 @@ function ResidentCard({ definition, member, state, controlled, site, ready, atDo
   const selectId = useId();
   const { save, ownedShipIds } = controlled;
   const cadet = acolyteProfileV1(definition.id);
+  const rare = rareHuntCompanionProfileV1(definition.id);
   const availability = member ? companionResidenceAvailability(save, member) : definition.source === 'triad'
     ? save.expeditionRoster?.members.find(entry => entry.id === definition.id)?.availability ?? 'missing' : 'ready';
   const oldTriad = definition.source === 'triad' ? save.expeditionRoster?.members.find(entry => entry.id === definition.id) : null;
@@ -168,6 +177,18 @@ function ResidentCard({ definition, member, state, controlled, site, ready, atDo
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
     <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
+    {rare && <>
+      <figure className={styles.preview} data-companion-rare-rig={rare.id}>
+        <HunterRigPreview appearance={rareHuntAppearanceV1(rare.id)} {...rareHuntLoadoutV1(rare.id)}
+          size={148} pose="idle" phase={0} speed={0} facing={1} label={rare.name} />
+        <figcaption>{rare.discipline} · chasse compatible avec le roster existant, art spécifique 1:1 à produire</figcaption>
+      </figure>
+      <p className={styles.hint} data-companion-rare-policy={rare.id}>
+        Recrue rare et unique de création originale ; {rare.sourceCharacter} conserve son identité et sa continuité.
+        Statistiques : {rare.health} PV, {rare.attack.damage} dégâts, {rare.attack.cooldown} s entre attaques.
+        Les conditions de rang, de chasses, de justice et de serment restent obligatoires.
+      </p>
+    </>}
     {cadet && <>
       <figure className={styles.preview} data-companion-acolyte-rig={cadet.id}>
         <HunterRigPreview appearance={acolyteAppearanceV1(cadet.id)} {...acolyteLoadoutV1(cadet.id)}
