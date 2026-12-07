@@ -563,9 +563,8 @@ export default function GalaxyMapPanel({
     if (suspendedRef.current) return;
     const sector = GALAXY_NAVIGATION.sectors.find(entry => entry.systems.some(system => system.id === systemId));
     if (!sector || !sector.systems.find(system => system.id === systemId)?.bodies.some(body => body.id === bodyId)) return;
-    dispatch({ type: "reset" });
-    dispatch({ type: "open-sector", sectorId: sector.id });
-    dispatch({ type: "open-system", systemId });
+    // open-planet already resolves the sector/system path atomically in the
+    // authoritative reducer; never step through transient, mismatched levels.
     dispatch({ type: "open-planet", planetId: bodyId });
     setShowTheatre(false);
     setSelectedTrafficId(null);
