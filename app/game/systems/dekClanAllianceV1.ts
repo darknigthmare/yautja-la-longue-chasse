@@ -1,4 +1,4 @@
-import type { SaveGame } from "../types";
+import type { SaveGame, MissionId } from "../types";
 import { galacticChronologyV1 } from "./galacticChronologyV1";
 
 /**
@@ -28,7 +28,9 @@ export interface DekClanAllianceRecordV1 {
 export type DekClanAllianceActionV1 = "contact"|"first-proof"|"pledge"|"independent";
 
 type Mission= {status:string;attempts:number;completions:number};
-type DekCampaign=Pick<SaveGame,"createdAt"|"spaceRoutesV159"|"missionProgress"|"justice">;
+type DekCampaign=Pick<SaveGame,"createdAt"|"spaceRoutesV159"|"justice"> & {
+  missionProgress:Partial<Record<MissionId,{status:string;attempts:number;completions:number}>>;
+};
 const nonnegative=(v:unknown)=>Number.isSafeInteger(v)&&Number(v)>=0;
 const validProof=(v:unknown):v is {attempts:number;completions:number}=>
   !!v&&typeof v==="object"&&!Array.isArray(v)&&
