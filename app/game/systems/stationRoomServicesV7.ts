@@ -87,7 +87,7 @@ export const stationServicesInRoomV7=(stationId:string,roomId:StationRoomV6)=>
 export function stationServiceInReachV7(
   service:StationRoomServiceV7, point:StationWalkPointV7,
 ):boolean {
-  return stationWalkNearV7(service.position,point,80);
+  return stationWalkNearV7(service.position,point,43);
 }
 export function auditStationRoomServicesV7():string[] {
   const issues:string[]=[];
