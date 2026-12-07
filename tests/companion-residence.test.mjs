@@ -515,9 +515,12 @@ test('five source-aware acolytes can join native triad only after fresh hunt, ch
     const copy=saves.parseSaveImport(saves.exportSave(group));
     assert.ok(copy.save,copy.failure);
     assert.equal(copy.save.expeditionRoster.members.filter(x=>x.id===profile.id).length,1);
-    const crew=qa.render('app/game/CompanionQuartersScene.tsx',{save:group,site:'personal',shipId:SHIP,roomId:'launch-airlock'});
-    assert.match(crew,new RegExp('data-companion-module="'+profile.id+'"|data-companion-avatar="'+profile.id+'"'),
-      'the model is represented by an existing modular rig or its real quarter');
+    const presence=residence.companionResidencePresence(group,PERSONAL).find(x=>x.id===profile.id);
+    assert.ok(presence,'physical room and occupant have a stable slot');
+    const crew=qa.render('app/game/CompanionQuartersScene.tsx',{save:group,site:'personal',shipId:SHIP,
+      roomId:presence.avatarRoomId});
+    assert.match(crew,new RegExp('data-companion-avatar="'+profile.id+'"'),
+      'an installed known acolyte has its own native modular actor in its real room');
   }
 });
 
