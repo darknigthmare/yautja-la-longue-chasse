@@ -51,23 +51,25 @@ export interface InterstellarTrafficContextV2 {
 }
 
 const KNOWN_SYSTEMS = new Set(GALAXY_SYSTEM_REGISTRY.map(system => system.id));
+/**
+ * Ambient NPCs must NEVER be the actual craft of Wolf, Prince, Dek or a
+ * film's named clan. These are the project's expressly non-canonical V12/V13
+ * adaptations: only the silhouette is used for anonymous traffic. The screen
+ * identities remain in the read-only fleet museum.
+ */
 const patrolHulls: readonly ShipId[] = [
-  "classic-predator-spaceship",
-  "lost-tribe-spaceship",
-  "wolf-ship",
-  "avpr-scout-ship",
-  "feral-spaceship",
-  "hunting-grounds-ship",
-  "enforcer-ship",
-  "blade-fighter",
+  "project-original-avpr-scout-ship",
+  "project-original-wolf-ship",
+  "project-original-feral-spaceship",
+  "project-original-fugitive-spaceship",
 ];
 const clanHulls: readonly ShipId[] = [
-  "avp-predator-mothership",
-  "feral-clan-ships",
-  "royal-predator-ship",
-  "lunar-mothership",
+  "project-original-avp-predator-mothership",
 ];
-const rogueHulls: readonly ShipId[] = ["bad-blood-ship", "bullet-ship"];
+const rogueHulls: readonly ShipId[] = [
+  "project-original-upgrade-spaceship",
+  "project-original-fugitive-spaceship",
+];
 const anchors = [
   { x: 14, y: 22 }, { x: 68, y: 22 }, { x: 22, y: 76 }, { x: 73, y: 73 },
   { x: 10, y: 57 }, { x: 59, y: 79 },
