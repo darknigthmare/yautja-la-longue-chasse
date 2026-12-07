@@ -6614,6 +6614,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               ship: spaceShipV159 ?? spacePersonalShipV159(save),
               disabled: settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy,
               onAction: onSpaceRouteActionV159,
+              stationEconomyV6: {
+                marks: save.profile.clanMarks,
+                honor: save.profile.honor,
+                unlockedGearIds: save.inventory.unlockedGearIds,
+                completedMissionIds: Object.entries(save.missionProgress)
+                  .filter(([, progress]) => progress.completions > 0)
+                  .map(([id]) => id as MissionId),
+              },
             }}
             routesPanel={
               <SpaceRoutesPanelV159
