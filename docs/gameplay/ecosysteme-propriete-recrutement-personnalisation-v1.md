@@ -265,3 +265,7 @@ Les livrables de code V3 ne substituent pas le contrat intégral ci-dessus. Ils 
 - Index : registre en lecture seule `ownershipRegistryV1` et panneau dans le Clan Ship ; aucune propriété générée à partir d'un catalogue.
 
 **[État de preuve et manquants de la PR V3](livraison-code-intermediaire-v3.md).** Cette section ne décrit ni une fusion sur `main`, ni un déploiement, ni une campagne de loyauté jouable. Toutes les quêtes de loyauté restent des fiches de design jusqu'à mise en production.
+
+## 18. V4 — Acquisition multimodale et leveling
+
+Après la V3, la PR contient maintenant **un catalogue de consultation** qui recense 15 façons d'obtenir des biens/compagnons et associe à chaque modèle une rareté (T1–T5), un niveau cible d'équilibrage (1/11/21/31/41, plafond proposé 50) et des statistiques classées par preuve. Ce n'est pas un niveau d'XP encore enregistré, une boutique universelle ni un nouvel événement jouable. L'ancien BOND des chiens/montures, les quatre modules de véhicules, l'honneur, les droits de propriétés et le rang Yautja restent des axes distincts. **[Spécification complète V4](economie-acquisitions-niveaux-statistiques-v4.md)** ; 50 tâches supplémentaires dans le suivi CSV, total **220**.
