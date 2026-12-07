@@ -4,6 +4,7 @@ import { useCallback, useRef, useState } from "react";
 import { GEAR } from "./data";
 import StationInteriorTraverseV7 from "./StationInteriorTraverseV7";
 import { stationWalkSpawnV7, type StationWalkPointV7 } from "./systems/stationInteriorTraversalV7";
+import { stationServicesInRoomV7 } from "./systems/stationRoomServicesV7";
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from "./galaxyFlight";
 import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
 import { isShipId } from "./shipCatalogue";
@@ -27,6 +28,7 @@ export default function SpaceStationPortV6({
 }) {
   const [message,setMessage]=useState<string|null>(null);
   const [atCounter,setAtCounter]=useState(false);
+  const [nearServices,setNearServices]=useState<readonly string[]>([]);
   const floorPosition=useRef<StationWalkPointV7>(stationWalkSpawnV7());
   const onFloorMove=useCallback((point:StationWalkPointV7)=>{floorPosition.current=point;},[]);
   const active=routes.stationPortV6?.active ?? null;
@@ -50,8 +52,10 @@ export default function SpaceStationPortV6({
           key={active.stationId+":"+active.roomId}
           room={current}
           rooms={port?.rooms ?? []}
+          stationId={active.stationId}
           disabled={disabled||!hull}
           onCounterNearChange={setAtCounter}
+          onServicesNearChange={setNearServices}
           onPositionChange={onFloorMove}
           onEnterRoom={id=>{
             if(hull&&!disabled)action({kind:"station-move",roomId:id,flightHull:hull,
@@ -64,6 +68,28 @@ export default function SpaceStationPortV6({
           <small>{active.visited.length}/{port?.rooms.length} salles découvertes. Les passages sont
             maintenant accessibles uniquement après déplacement jusqu'aux portes.</small>
         </div>
+        {stationServicesInRoomV7(active.stationId,active.roomId).length>0&&
+          <section className={styles.shop} data-station-services-v7>
+            <h3>Opérations du compartiment</h3>
+            <p>Approche un terminal pour effectuer l'opération correspondante. Les rapports sont archivés une seule fois,
+              sans gain fictif de trophée, de navire ou de ressources.</p>
+            <div className={styles.shopGrid}>
+              {stationServicesInRoomV7(active.stationId,active.roomId).map(service=>{
+                const completed=routes.stationPortV6?.servicesV7?.some(entry=>entry.serviceId===service.id)??false;
+                const near=nearServices.includes(service.id);
+                return <article className={styles.offer} key={service.id} data-station-service={service.id}>
+                  <strong>{service.title}</strong>
+                  <p>{service.description}</p>
+                  <small>{completed?"Opération consignée":near?"Terminal à portée":"Approche le terminal dans la pièce"}</small>
+                  <button type="button" disabled={disabled||!hull||completed||!near}
+                    onClick={()=>hull&&near&&action({kind:"station-service",
+                      serviceId:service.id,flightHull:hull,position:floorPosition.current})}>
+                    {completed?"Archivé":near?"Effectuer l'opération":"Approche requise"}
+                  </button>
+                </article>;
+              })}
+            </div>
+          </section>}
         {active.roomId==="market"&&port?.commerce&&<section className={styles.shop}>
           <h3>Comptoir · {marks} marques de clan</h3>
           <p>Améliorations réelles du jeu, au même prix que l'armurerie. Une transaction applique le palier, débite le solde et inscrit son reçu ensemble.</p>
