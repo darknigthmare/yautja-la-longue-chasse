@@ -36,6 +36,7 @@ export default function StationInteriorTraverseV7({
   const [residentSeconds,setResidentSeconds]=useState(0);
   const [speakingTo,setSpeakingTo]=useState<string|null>(null);
   const lastResidentPaint=useRef(0);
+  const residentElapsed=useRef(0);
   const autoRoute=useRef<StationWalkPointV7[]>([]);
   const keys=useRef(new Set<string>());
   const stage=useRef<HTMLDivElement>(null);
@@ -59,6 +60,8 @@ export default function StationInteriorTraverseV7({
     setGuidance(null);
     setSpeakingTo(null);
     lastResidentPaint.current=0;
+    residentElapsed.current=0;
+    setResidentSeconds(0);
     counterPrevious.current=false;
     onCounterNearChange?.(false);
     servicesPrevious.current="";
@@ -70,11 +73,12 @@ export default function StationInteriorTraverseV7({
     const animate=(now:number)=>{
       const dt=last?Math.min(.08,(now-last)/1000):0;
       last=now;
+      residentElapsed.current+=dt;
       // Ambient residents do not simulate while the station view is disabled
       // or a dialogue is open. A 5 Hz pose refresh is enough for CSS motion.
       if(now-lastResidentPaint.current>=200){
         lastResidentPaint.current=now;
-        setResidentSeconds(now/1000);
+        setResidentSeconds(residentElapsed.current);
       }
       const pressed=keys.current;
       let x=Number(pressed.has("right"))-Number(pressed.has("left"));
