@@ -1,0 +1,102 @@
+import type { SaveGame } from "../types";
+import { galacticChronologyV1, GALACTIC_CHRONOLOGY_STAGES_V1,
+  HISTORICAL_FILM_FATES_V1 } from "./galacticChronologyV1";
+import { inspectCompanionResidence } from "./companionResidence";
+import { inspectExpeditionRoster } from "./planetInsertion";
+
+/** No rank is intrinsically a time jump. Check the real old/new dates; this
+ * helper also works for a future rank or mission action whose SAVE projection
+ * actually advances the campaign year. */
+export const galacticYearAfterArrivalsV1=(completedSequence:number):number|null=>{
+  if(!Number.isSafeInteger(completedSequence)||completedSequence<0)return null;
+  let current:number=GALACTIC_CHRONOLOGY_STAGES_V1[0].year;
+  for(const stage of GALACTIC_CHRONOLOGY_STAGES_V1)
+    if(completedSequence>=stage.minArrivalSequence)current=stage.year;
+    else break;
+  return current;
+};
+
+export interface TemporalCompanionLossV1 {
+  id:string; name:string; film:string; fateYear:number;
+  stage:"companion"|"accepted-contact";
+  cabinLost:boolean; expeditionLost:boolean; loyaltyArchived:boolean;
+}
+export interface TemporalDepartureWarningV1 {
+  owner:string; beforeYear:number; afterYear:number;
+  /** The user sees who really leaves; a never-met film character is not loss. */
+  companions:TemporalCompanionLossV1[];
+  contacts:TemporalCompanionLossV1[];
+  films:string[];
+  irreversible:true;
+}
+export interface TemporalConsentV1 {
+  version:1; ownerCreatedAt:string; tripId:string;
+  beforeYear:number; afterYear:number; affectedIds:string[];
+}
+
+/** Only discovered/recruited persons matter; an empty inventory never causes
+ * a scary warning merely because a historical film year is crossed. */
+export function temporalDepartureWarningV1(save:Pick<SaveGame,
+  "createdAt"|"spaceRoutesV159"|"companionResidence"|"expeditionRoster">,
+  targetYear:number|null):TemporalDepartureWarningV1|null {
+  const before=galacticChronologyV1(save).year;
+  if(before===null||targetYear===null||!Number.isSafeInteger(targetYear)||targetYear<=before)return null;
+  const residence=inspectCompanionResidence(save.companionResidence,save.createdAt);
+  const roster=inspectExpeditionRoster(save.expeditionRoster,save.createdAt);
+  if(["invalid-save","future-version"].includes(residence.status)||
+     ["invalid-save","future-version"].includes(roster.status))return null;
+  const affected:TemporalCompanionLossV1[]=[];
+  const contacts:TemporalCompanionLossV1[]=[];
+  for(const fate of HISTORICAL_FILM_FATES_V1) {
+    if(fate.fateYear>targetYear)continue;
+    const member=residence.state?.members.find(m=>m.id===fate.id);
+    const deployed=roster.state?.members.find(m=>m.id===fate.id);
+    const contact=residence.state?.contacts.find(m=>m.id===fate.id);
+    const current=member&&(
+      member.relation!=="suspended"||member.installation!==null||member.assignment!==null||
+      member.refit!==null||member.deployment!==null);
+    const alreadyLeft=member?.relation==="suspended"&&!member.assignment&&!member.installation&&!deployed;
+    const personal={
+      id:fate.id,name:fate.sourceCharacter,film:fate.film,fateYear:fate.fateYear,
+      cabinLost:!!member?.installation||!!member?.refit,
+      expeditionLost:!!deployed,
+      loyaltyArchived:!!residence.state?.loyalty?.some(arc=>arc.id===fate.id),
+    };
+    if((current||deployed)&&!alreadyLeft)affected.push({...personal,stage:"companion"});
+    else if(contact?.stage==="accepted")contacts.push({...personal,stage:"accepted-contact"});
+  }
+  if(!affected.length&&!contacts.length)return null;
+  return {owner:save.createdAt,beforeYear:before,afterYear:targetYear,
+    companions:affected,contacts,films:[...new Set([...affected,...contacts].map(item=>item.film))],
+    irreversible:true};
+}
+
+export function temporalConsentForTripV1(warning:TemporalDepartureWarningV1,tripId:string):TemporalConsentV1 {
+  return {version:1,ownerCreatedAt:warning.owner,tripId,
+    beforeYear:warning.beforeYear,afterYear:warning.afterYear,
+    affectedIds:[...warning.companions,...warning.contacts].map(x=>x.id).sort()};
+}
+
+/** Prevent a previous "yes" from agreeing to a DIFFERENT crew, later era,
+ * owner or trip. This token is an acknowledgement only, not proof of rank.
+ */
+export function temporalConsentMatchesV1(raw:unknown,warning:TemporalDepartureWarningV1,
+  tripId:string):raw is TemporalConsentV1 {
+  if(!raw||typeof raw!=="object"||Array.isArray(raw))return false;
+  const r=raw as Record<string,unknown>,expected=temporalConsentForTripV1(warning,tripId);
+  return Object.keys(r).length===6&&r.version===1&&r.ownerCreatedAt===expected.ownerCreatedAt&&
+    r.tripId===tripId&&r.beforeYear===expected.beforeYear&&r.afterYear===expected.afterYear&&
+    Array.isArray(r.affectedIds)&&r.affectedIds.length===expected.affectedIds.length&&
+    r.affectedIds.every((id,i)=>id===expected.affectedIds[i]);
+}
+
+/** Safe UI snapshot: do not keep a stale warning after another save, rank,
+ * mission or roster change. No side effects or expensive hashing. */
+export function temporalWarningFingerprintV1(save:SaveGame):string {
+  return JSON.stringify({
+    owner:save.createdAt,spaceRoutesV159:save.spaceRoutesV159??null,
+    companionResidence:save.companionResidence??null,expeditionRoster:save.expeditionRoster??null,
+    missionProgress:save.missionProgress,
+    prologue:save.prologue??null,profile:save.profile,
+  });
+}
