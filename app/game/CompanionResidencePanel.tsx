@@ -273,6 +273,8 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const historicalYoungBlood=historicalYoungBloodV1(definition.id);
   const historicalDeadline = historicalYoungBlood
     ? historicalCompanionDeadlinesV13(save).entries.find(entry => entry.id === definition.id) : null;
+  const historicalLoyaltyClosedV13 = historicalDeadline?.state === 'archived' ||
+    historicalDeadline?.state === 'pending-reconciliation';
   const loyaltyContract = companionLoyaltyContractV1(definition.id);
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
@@ -340,13 +342,18 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     {loyaltyContract && <section data-companion-loyalty={definition.id} className={styles.preparation}>
       <strong>Histoire personnelle : {loyaltyContract.title}</strong>
       <p>{loyaltyContract.preface}</p>
+      {historicalLoyaltyClosedV13 && <p data-historical-loyalty-archived={definition.id}>
+        Ce dossier appartient maintenant à l'histoire de la campagne.
+        Ses reçus restent visibles, mais les chapitres restants ne se valident pas sans la présence du vrai chasseur.
+        Un successeur original possède son propre contrat et ne reçoit pas automatiquement cette loyauté.
+      </p>}
       {loyalty && <p data-loyalty-earned-xp={loyaltyExperienceV1(loyalty)}>
         Coopération : niveau {loyaltyCooperationLevelV1(loyalty)} / 50 · {loyaltyExperienceV1(loyalty)} XP issus de chasses vérifiées.
         Ce niveau ne remplace ni son rang, ni son physique, ni les bonus de combat.
       </p>}
       {!loyalty && <>
         <p>Six chasses de loyauté avec ce Yautja physiquement présent dans la triade, suivies de six débriefs aux archives. Aucun score ancien ne valide une étape.</p>
-        <button type="button" disabled={!canDebrief} data-companion-loyalty-start={definition.id}
+        <button type="button" disabled={!canDebrief || historicalLoyaltyClosedV13} data-companion-loyalty-start={definition.id}
           onClick={()=>act({ type:'begin-loyalty',id:loyaltyContract.id })}>Commencer son histoire</button>
         {!canDebrief && <button type="button" disabled={!ready} onClick={()=>navigate(loyaltyRoom)}>Rejoindre les archives du clan</button>}
       </>}
@@ -357,7 +364,9 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
           La présence réelle de {definition.name} dans les deux partenaires est obligatoire.
         </p>
         <p>{loyaltyChapter.fieldChallenge}</p>
-        {loyalty.status === 'active' && <p>Pars avec ce compagnon, termine la chasse indiquée et reviens pour le débrief. La simple réussite antérieure ne suffit pas.</p>}
+        {loyalty.status === 'active' && <p>{historicalLoyaltyClosedV13
+          ? 'Épisode interrompu par la chronologie : aucune nouvelle chasse de ce compagnon historique ne peut être engagée.'
+          : 'Pars avec ce compagnon, termine la chasse indiquée et reviens pour le débrief. La simple réussite antérieure ne suffit pas.'}</p>}
         {loyalty.status === 'awaiting-debrief' && <>
           <p>Preuve enregistrée : {loyalty.receipts.at(-1)?.completedAt.slice(0,10)} · {loyalty.receipts.at(-1)?.score} points.
             {loyaltyChapter.objective}</p>
