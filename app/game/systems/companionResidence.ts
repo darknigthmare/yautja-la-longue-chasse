@@ -926,7 +926,7 @@ export function bindCompanionResidenceMission(save: CompanionCampaign, binding: 
 export function settleCompanionResidenceMission(before: CompanionCampaign, progressed: CompanionCampaign,
   result: { missionId: MissionId; outcome: string; score: number; scans: number; completedAt: string;
     insertionOutcome?: HuntInsertionOutcome },
-  session: { ownerSaveCreatedAt: string; missionId: string; encounterRun: number } | null): CompanionMissionUpdate {
+  session: { ownerSaveCreatedAt: string; missionId: string; encounterRun: number; runId?: string } | null): CompanionMissionUpdate {
   const inspected = inspectCompanionResidence(before.companionResidence, before.createdAt), state = inspected.state;
   if (inspected.status === 'absent') return missionUnchanged(null);
   if (!state || state.revision >= Number.MAX_SAFE_INTEGER - 1 || progressed.createdAt !== before.createdAt ||
@@ -961,7 +961,9 @@ export function settleCompanionResidenceMission(before: CompanionCampaign, progr
     const chapter = loyaltyChapterForV1(arc);
     const deployed = state.members.find(member => member.id === arc.id)?.deployment;
     const outcome = result.insertionOutcome;
-    const returned = !!outcome && outcome.plan.team === 'triad' &&
+    const returned = !!outcome && typeof session.runId === 'string' && session.runId.length > 0 &&
+      outcome.runId === session.runId && outcome.plan.team === 'triad' &&
+      expeditionMemberIds(outcome.plan).includes(arc.id) &&
       outcome.extracted.includes(arc.id) &&
       outcome.members.some(partner => partner.id === arc.id && partner.status === 'extracted' && partner.health > 0);
     if (!chapter || chapter.missionId !== result.missionId ||
