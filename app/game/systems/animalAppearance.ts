@@ -14,6 +14,20 @@ export interface AnimalAppearance {
   harness: string | null;
 }
 
+/**
+ * V1 presets are cosmetic pigments only. Not a DNA mutation, breed change or
+ * training/stat modifier; the unchanged appearance contract keeps old saves.
+ */
+export const ANIMAL_PIGMENT_PALETTES_V1: readonly { id: string; label: string; appearance: AnimalAppearance }[] = [
+  { id: "original", label: "Robe d'origine", appearance: { coat: null, marking: "none", harness: null } },
+  { id: "forest", label: "Forêt", appearance: { coat: "#47624C", marking: "bands", harness: "#98845D" } },
+  { id: "night", label: "Nuit", appearance: { coat: "#384655", marking: "spots", harness: "#647886" } },
+  { id: "ember", label: "Cendres", appearance: { coat: "#905D47", marking: "bands", harness: "#B49A70" } },
+  { id: "snow", label: "Glacier", appearance: { coat: "#A1B5BF", marking: "spots", harness: "#607D91" } },
+  { id: "desert", label: "Dunes", appearance: { coat: "#A17D4A", marking: "none", harness: "#6E5542" } },
+  { id: "bioluminescent", label: "Sombre bioluminescent", appearance: { coat: "#516C70", marking: "spots", harness: "#72B9AD" } },
+] as const;
+
 export const DEFAULT_ANIMAL_APPEARANCE: Readonly<AnimalAppearance> = Object.freeze({
   coat: null,
   marking: "none",
