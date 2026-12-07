@@ -32,6 +32,8 @@ export interface HomeworldRegionHuntV1Props {
   /** A region with an authored hunt (`homeworldRegionHuntRegionIdsV1()`); others show a refusal plate. */
   regionId: string;
   seed: number;
+  /** SYS-01 R5A: an unfinished regional hunt returns to the same generated terrain. */
+  reusedTerrainR5A?: boolean;
   /** Campaign hunt step (Homeworld acts V1) framing this hunt; absent outside the campaign. */
   campaignStepId?: string | null;
   /** Mount for the region's mount trail (`homeworldHuntRiderForRegionV1`); null/absent → on foot only. */
@@ -170,6 +172,12 @@ export function HomeworldRegionHuntV1(props: HomeworldRegionHuntV1Props) {
       {briefing.campaign && <p className={styles.lead} data-homeworld-campaign-hunt={briefing.campaign.stepId}>
         <strong>Acte de campagne · {briefing.campaign.actTitle}</strong> — {briefing.campaign.stepTitle}. Condition : {briefing.campaign.objective}</p>}
       <p className={styles.lead} style={{ whiteSpace: "pre-line" }}>{briefing.text}</p>
+      {props.reusedTerrainR5A && <p className={styles.lead} data-regional-trail-revisited-r5a role="status">
+        Sentier déjà reconnu : tu retrouves la même topographie, les passages,
+        les crevasses et les repères de ta sortie précédente. Le nouveau combat
+        suit encore ses règles propres ; ce relevé de terrain ne prouve ni la
+        position actuelle ni les blessures d'une proie.
+      </p>}
       <div className={styles.trail} role="img"
         aria-label={`Relevé du sentier : ${briefing.terrain.map((segment) => segment.label).join(", ")}`}>
         {briefing.terrain.map((segment, index) => <div key={index} className={styles.section} data-section={segment.kind}
