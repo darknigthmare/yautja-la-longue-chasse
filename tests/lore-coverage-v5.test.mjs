@@ -12,7 +12,8 @@ const buildResult=await build({stdin:{
     'export * as hunters from "./app/game/hunterLore.ts";',
     'export * as mobility from "./app/game/systems/mobility/catalogue.ts";',
     'export * as ships from "./app/game/shipCatalogue.ts";',
-    'export * as enemies from "./app/game/enemyRosterV7.ts";'].join('\n'),
+    'export * as enemies from "./app/game/enemyRosterV7.ts";',
+    'export * as stats from "./app/game/systems/loreCandidateStatsV5.ts";'].join('\n'),
   resolveDir:fileURLToPath(root),loader:'ts'
 },bundle:true,platform:'node',format:'esm',write:false,logLevel:'silent'});
 const api=await import('data:text/javascript;base64,'+Buffer.from(buildResult.outputFiles[0].text).toString('base64'));
@@ -101,4 +102,70 @@ test('developer interface presents gaps, category and priorities without write a
   assert.ok(api.audit.findLoreCoverageV5({category:'fauna-enemy'}).length>=4);
   assert.ok(api.audit.findLoreCoverageV5({unlinkedOnly:true}).every(x=>!x.hasAnyCatalogueAnchor));
   assert.equal(api.audit.LORE_COVERAGE_INSPECTIONS_V5.every(x=>x.visualCertification==='unverified'),true);
+});
+
+
+test('all 48 candidates have individual rarity, intended level and complete typed stat fields',()=>{
+  const counts = { 1:0,2:0,3:0,4:0,5:0 };
+  for (const candidate of data.entries) {
+    const balance=candidate.balancing;
+    assert.ok(balance.tier>=1 && balance.tier<=5);
+    assert.equal(balance.recommendedLevel,(balance.tier-1)*10+1);
+    assert.equal(balance.targetCap,50);
+    assert.equal(balance.status,'design-only-no-runtime-xp');
+    assert.equal(balance.numericHealthDamageArmorSource,'not-established-for-this-new-candidate');
+    assert.equal(candidate.taxonomy.newCanonicalRaceAsserted,false);
+    counts[balance.tier]++;
+    const stats=api.stats.loreCandidateStatsV5(candidate);
+    assert.ok(stats.length>=20,candidate.id+' has sufficient typed stats');
+    assert.equal(new Set(stats.map(stat=>stat.id)).size,stats.length,
+      candidate.id+' stats must not duplicate IDs');
+    assert.ok(stats.some(stat=>stat.evidence==='design-only'&&stat.value===null),
+      'missing gameplay stats cannot be fabricated');
+    for (const s of stats) {
+      assert.ok(s.id&&s.label&&s.unit!==undefined);
+      if (s.evidence==='source-catalogue') {
+        assert.match(s.id,/^source-model-/);
+        assert.ok(candidate.existing.mobilityModelId,'source indices require a native model');
+        assert.equal(typeof s.value,'number');
+      } else {
+        assert.equal(s.value,null,candidate.id+':'+s.id);
+      }
+    }
+  }
+  assert.equal(Object.values(counts).reduce((a,b)=>a+b,0),48);
+});
+
+test('candidate anatomy-specific stats are appropriate for Kalisk, flora, gauntlets and drones',()=>{
+  const get=id=>api.stats.loreCandidateStatsV5(data.entries.find(candidate=>candidate.id===id));
+  const boss=get('V5-FAUNA-KALISK-ADULT');
+  assert.ok(boss.some(s=>s.id==='regeneration'));
+  assert.ok(boss.some(s=>s.id==='phases'));
+  const bud=get('V5-FAUNA-BUD');
+  assert.ok(bud.some(s=>s.id==='shelledRoll'));
+  assert.ok(bud.some(s=>s.id==='bond'));
+  const grass=get('V5-FLORA-RAZOR');
+  assert.ok(grass.some(s=>s.id==='contactDamage'));
+  assert.ok(grass.some(s=>s.id==='hazardZone'));
+  const sword=get('V5-WEAP-SWORD');
+  assert.ok(sword.some(s=>s.id==='hitbox'));
+  assert.ok(sword.some(s=>s.id==='armorPenetration'));
+  const drone=get('V5-WEAP-DRONE');
+  assert.ok(drone.some(s=>s.id==='scanRadius'));
+  assert.ok(drone.some(s=>s.id==='signalRange'));
+  const vehicle=get('V5-VEH-BLADE-VIPER');
+  assert.ok(vehicle.some(s=>s.id==='source-model-speed'));
+  assert.equal(vehicle.find(s=>s.id==='source-model-speed')?.evidence,'source-catalogue');
+  assert.ok(vehicle.some(s=>s.id==='hullHP'&&s.value===null),'vehicle HP has not been invented');
+});
+
+test('developer interface renders levels, stats and source distinctions as read-only plans',()=>{
+  const panel=readFileSync(new URL('../app/dev/lore-inventory.tsx',import.meta.url),'utf8');
+  const css=readFileSync(new URL('../app/dev/lore-inventory.module.css',import.meta.url),'utf8');
+  assert.match(panel,/data-lore-balance/);
+  assert.match(panel,/loreCandidateStatsV5/);
+  assert.match(panel,/data-lore-stat-panel/);
+  assert.match(panel,/Non défini/);
+  assert.match(css,/\.statDetails/);
+  assert.equal(data.entries.some(e=>e.production.runtimeStatus!=='audit-only'),false);
 });
