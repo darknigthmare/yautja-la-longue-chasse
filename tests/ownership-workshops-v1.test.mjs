@@ -82,3 +82,25 @@ test('clan crew rights and house floorplan show the saved objects instead of buy
   assert.match(read('app/game/ResidencePanelV149.tsx'), /data-residence-floorplan/);
   assert.match(read('app/game/ResidencePanelV149.tsx'), /here\.filter\(object=>object\.location\.kind/);
 });
+
+
+test('unified registry never grants items from catalogue or an unearned Clan Ship; preserves source identities', () => {
+  const saves = qa.load('app/game/save.ts');
+  const registry = qa.load('app/game/systems/ownershipRegistryV1.ts');
+  const dogs = qa.load('app/game/systems/huntingHoundsV147.ts');
+  const OWNER = '2026-12-07T08:00:00.000Z';
+  let save = saves.defaultSave(OWNER);
+  assert.deepEqual(registry.ownershipRegistryV1(save), [], 'fresh save owns no extra asset');
+  const registered = dogs.recruitHoundV147(dogs.emptyHuntingHoundsV147(),
+    { id: 'hound-first', name: 'Veille-Aube', catalogueId: 'original-companion-01' });
+  assert.equal(registered.ok, true);
+  save = { ...save, houndsV147: registered.state };
+  const rows = registry.ownershipRegistryV1(save);
+  assert.equal(registry.ownershipCountV1(rows, 'hound'), 1);
+  assert.equal(rows[0].id, 'hound-first');
+  assert.equal(rows[0].source, 'huntingHoundsV147');
+  assert.equal(rows.some(item=>item.kind==='personal-ship' || item.kind==='clan-ship'), false);
+  assert.equal(rows.some(item=>item.kind==='vehicle' || item.kind==='mount' || item.kind==='house'), false);
+  assert.match(read('app/game/OwnershipRegistryPanelV1.tsx'), /data-ownership-registry-v1/);
+  assert.match(read('app/game/ClanShipHub.tsx'), /OwnershipRegistryPanelV1/);
+});
