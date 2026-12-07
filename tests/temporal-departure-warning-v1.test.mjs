@@ -6,6 +6,7 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 const qa=homeworldSceneSsrV78();
 const temporal=qa.load('app/game/systems/temporalDepartureWarningV1.ts');
 const countdown=qa.load('app/game/systems/temporalCompanionCountdownV1.ts');
+const filmFates=qa.load('app/game/systems/historicalDepartureV1.ts');
 const loyalty=qa.load('app/game/systems/companionLoyaltyContractsV1.ts');
 const chrono=qa.load('app/game/systems/galacticChronologyV1.ts');
 const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
@@ -236,4 +237,40 @@ test('dashboard previews are read-only and the timeline panel renders real loyal
   assert.match(panel,/loyaltyChapter/);
   assert.match(panel,/arrivalsRemaining/);
   assert.match(panel,/nextAction/);
+});
+
+
+test('historical recruits missing in battle or recovering from injuries are protected at both ends',()=>{
+  for(const availability of ['missing','recovering']){
+    const start=withHistoricalCompanion(campaign(3),'pred-jungle-pre1987');
+    const save=clone(start);
+    save.expeditionRoster.members[0].availability=availability;
+    assert.equal(triad.inspectExpeditionRoster(save.expeditionRoster,OWNER).status,'valid');
+    const warning=temporal.temporalDepartureWarningV1(save,1987);
+    assert.ok(warning);
+    const blocked=temporal.temporalDeparturePreflightBlockV1(save,warning);
+    assert.ok(blocked,'do not remove a person mid-rescue or during treatment');
+    assert.match(blocked,availability==='missing'?/disparu/:/récupération/);
+    const departure=filmFates.historicalDepartureOnArrivalV1(save,state(4));
+    assert.equal(departure.accepted,false);
+    assert.deepEqual(departure.patch,{});
+    assert.equal(save.expeditionRoster.members.length,1,'no historical companion lost on a rejected arrival');
+  }
+});
+
+test('controller and keyboard isolate the irreversible warning from background buttons',()=>{
+  const dialog=readFileSync(new URL('../app/game/TemporalDepartureDialogV1.tsx',import.meta.url),'utf8');
+  const controller=readFileSync(new URL('../app/game/useMenuGamepad.ts',import.meta.url),'utf8');
+  const game=readFileSync(new URL('../app/game/GameClient.tsx',import.meta.url),'utf8');
+  assert.match(dialog,/event\.key==="Tab"/,'keyboard focus cannot escape the confirmation');
+  assert.match(dialog,/const confirm=useRef/,'confirmation is a separate focusable action');
+  assert.match(dialog,/previous\.focus/,'focus is restored when leaving the warning');
+  assert.match(controller,/\[role="alertdialog"\]\[aria-modal="true"\]/,
+    'gamepad A and B must be restricted to the alertdialog scope');
+  assert.match(game,/const temporalDecisionOpen = Boolean\(/);
+  assert.match(game,/suspended=\{settingsOpen \|\| temporalDecisionOpen \|\| trophyWorkshop/);
+  assert.match(game,/inert=\{settingsOpen \|\| temporalDecisionOpen\}/);
+  assert.match(game,/cancelTemporalDepartureV1\(\)/);
+  assert.match(game,/data-rank-temporal-preview-v1/,
+    'rank ceremonies display their personal quest countdown even when current promotions do not jump time');
 });
