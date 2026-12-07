@@ -11,7 +11,7 @@ import { companionLoyaltyContractV1, LOYALTY_CHAPTERS_COUNT_V1 } from "./compani
  * The only real clock is the existing V159 completed-arrival chronology.
  */
 export type HistoricalCompanionDeadlineStateV13 =
-  "active" | "contact" | "suspended" | "archived";
+  "active" | "contact" | "suspended" | "pending-reconciliation" | "archived";
 export interface HistoricalCompanionDeadlineV13 {
   id: string;
   name: string;
@@ -72,14 +72,19 @@ export function historicalCompanionDeadlinesV13(save: HistoryReadV13):
     if (!member && !partner && contact?.stage !== "accepted" &&
         contact?.stage !== "recruited") continue;
 
+    // Old imported campaigns can have crossed the year without ever
+    // applying the atomic departure patch; do not claim they are archived.
+    const pendingDeparture = !!partner || !!(member &&
+      (member.relation !== "suspended" || member.assignment || member.installation ||
+       member.refit || member.deployment)) || contact?.stage === "accepted";
     const state: HistoricalCompanionDeadlineStateV13 =
-      clock.year >= fate.fateYear ? "archived" :
+      clock.year >= fate.fateYear ? pendingDeparture ? "pending-reconciliation" : "archived" :
       (member?.relation === "active" || !!partner) ? "active" :
       contact?.stage === "accepted" ? "contact" : "suspended";
     const threshold = GALACTIC_CHRONOLOGY_STAGES_V1.find(stage =>
       stage.year >= fate.fateYear);
     // The stage is authored in the same proposed chronology as the warning.
-    const arrivalsRemaining = state === "archived" ? 0 :
+    const arrivalsRemaining = state === "archived" || state === "pending-reconciliation" ? 0 :
       Math.max(0, (threshold?.minArrivalSequence ?? clock.completedVoyageSequence) -
         clock.completedVoyageSequence);
     const story = residents.state?.loyalty?.find(arc => arc.id === fate.id);
