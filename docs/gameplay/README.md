@@ -2,6 +2,16 @@
 
 > **PR #269 — branche de développement, audit V5 (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
+## Correctifs V11 — diagnostic réel des acquisitions et fidélité chronologique
+
+- **[Diagnostic par catégorie et voie V11](../../app/game/systems/acquisitionReadinessV2.ts)** : lit le véritable registre de la famille choisie et donne un état concret (**bloqué**, **dossier en cours**, **préconditions connues mais présence au lieu requise**, **déjà acquis**, **non implémenté**, **sans transfert de propriété** ou **sauvegarde à vérifier**). Il **n'autorise aucun achat ni action à distance**.
+- **[Terminal d'acquisition enrichi](../../app/game/AcquisitionProgressionPanelV1.tsx)** : raisons du verrou affichées pour chaque voie (chenil CITY-28, garage, Acolytes, montures, chantier, Clan Ship, résidence). Les actions de vente et consentement restent aux véritables PNJ, postes et réducteurs.
+- **[Trois récompenses de véhicules réellement existantes réconciliées](../../app/game/systems/acquisitionProgressionV1.ts)** : moto ordinaire de Sevrak après six chasses, Sand Skimmer après chasse et trophée de Serekh-9, porteur après agrandissement de la Salle des trophées. **Ni nouveau modèle 51, ni deuxième exemplaire d'une moto déjà possédée.**
+- **[Chronologie corrigée](../../app/game/systems/ownershipRegistryV1.ts)** : un Young Blood parti pour sa mission filmique conserve son serment en archive mais **n'est plus compté comme combattant actuellement disponible**, y compris si la sauvegarde importée attend encore le nettoyage des quartiers.
+- **[Tests V11 d'éligibilité et d'anti-duplication](../../tests/acquisition-readiness-v2.test.mjs)** : contrôles des droits, de la date, des marqueurs de contrat, du permis et du coût, des méthodes non implémentées, des sauvegardes futures, de l'unicité des chiens et des récompenses natives. **Tests ajoutés, réussite CI non encore certifiée.**
+
+**Important :** ces changements n'implémentent pas toutes les quinze voies d'acquisition sur toutes les familles ; il s'agit d'un diagnostic vérifiable basé sur les fonctionnalités réelles de la V10, avec les futurs contenus encore étiquetés `design-only`. Aucune nouvelle animation 1:1 ni nouvel événement physique n'est prétendu terminé.
+
 ## Livraison V6 — deux champions Elite et 24 contrats de loyauté jouables
 
 **[Rapport V6 et limites exactes](recrues-rares-loyaute-jouable-v6.md)**. Le code désormais enregistré dans la PR propose :
