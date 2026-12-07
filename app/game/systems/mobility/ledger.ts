@@ -16,6 +16,11 @@ interface ForgeDeliveryReceipt { runId: number; marks: typeof FORGE_DELIVERY_MAR
 interface SandSkimmerReceipt { trophyId: string; claimedAt: string }
 /** One authenticated transfer of an ordinary clan hoverbike, never Viper's
  * unique NECA Blade Fighter. A bike bought earlier remains the same bike. */
+/** One original-game workshop salvage grant, not an official film module. */
+export interface ForgeCoolingRewardV1 {
+  runId:number; modelId:typeof FORGE_DELIVERY_MODEL; module:'cooling';
+  priorLevel:number; newLevel:number;
+}
 export interface SerpentHuntRewardReceiptV1 {
   allyId: 'serpent-vanguard'; questId: string; claimedAt: string;
   fulfillment: 'granted-bike' | 'acknowledged-existing-bike';
@@ -36,12 +41,14 @@ export interface MobilityLedger {
   sandSkimmer?: SandSkimmerReceipt;
   trophyHallRefit?: TrophyHallRefitReceipt;
   serpentHuntRewardV1?: SerpentHuntRewardReceiptV1;
+  forgeCoolingRewardV1?: ForgeCoolingRewardV1;
 }
 export const mobilityTrophyHallSlots = (ledger?: MobilityLedger | null): 4|6 => ledger?.trophyHallRefit ? 6 : 4;
 export type MobilityOrder =
   | { type:'claim-training'; rewardRunId:number }
   | { type:'claim-sand-skimmer'; trophyId:string }
   | { type:'claim-serpent-bike'; questId:typeof SERPENT_HUNT_QUEST_V1 }
+  | { type:'claim-forge-cooling'; runId:number }
   | { type:'refit-trophy-hall'; trophyId:string; expectedCost:number }
   | { type:'settle-recovery'; expectedCost:number }
   | { type:'buy'; modelId:string; expectedCost:number }
@@ -73,7 +80,8 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   if(raw.version!==1||raw.ownerCreatedAt!==owner||!Number.isFinite(Date.parse(owner))||!keys(raw,['version','ownerCreatedAt','revision','circulationPermit','owned','active','nextRunId','lastReport','spentMarks','repairCount','recoveryDebt','recoveryCount','trainingReward',
        ...(Object.hasOwn(raw,'forgeDelivery')?['forgeDelivery']:[]),...(Object.hasOwn(raw,'sandSkimmer')?['sandSkimmer']:[]),
        ...(Object.hasOwn(raw,'trophyHallRefit')?['trophyHallRefit']:[]),
-       ...(Object.hasOwn(raw,'serpentHuntRewardV1')?['serpentHuntRewardV1']:[])])||
+       ...(Object.hasOwn(raw,'serpentHuntRewardV1')?['serpentHuntRewardV1']:[]),
+       ...(Object.hasOwn(raw,'forgeCoolingRewardV1')?['forgeCoolingRewardV1']:[])])||
      !integer(raw.revision)||typeof raw.circulationPermit!=='boolean'||!Array.isArray(raw.owned)||raw.owned.length>50||!integer(raw.nextRunId,1)||!integer(raw.spentMarks)||!integer(raw.repairCount)||!integer(raw.recoveryDebt)||!integer(raw.recoveryCount))return bad;
   const reward=raw.trainingReward;
   if(reward!==null&&(!record(reward)||!keys(reward,['version','runId','status','course'])||reward.version!==1||
@@ -123,6 +131,15 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
        (reward.fulfillment==='granted-bike'&&bike.acquiredBy!=='quest')||
        (reward.fulfillment==='acknowledged-existing-bike'&&bike.acquiredBy!=='purchase'))
       return bad;
+  }
+  if(Object.hasOwn(raw,'forgeCoolingRewardV1')) {
+    const gift=raw.forgeCoolingRewardV1, delivery=raw.forgeDelivery;
+    const bike=raw.owned.find(v=>v.id===FORGE_DELIVERY_MODEL);
+    if(!record(gift)||!keys(gift,['runId','modelId','module','priorLevel','newLevel'])||
+       !record(delivery)||!integer(gift.runId,1)||gift.runId!==delivery.runId||
+       gift.modelId!==FORGE_DELIVERY_MODEL||gift.module!=='cooling'||
+       !integer(gift.priorLevel,0,2)||!integer(gift.newLevel,1,3)||
+       gift.newLevel!==gift.priorLevel+1||!bike||bike.upgrades.cooling<gift.newLevel)return bad;
   }
   if(raw.active!==null){
     const a=raw.active;
@@ -206,6 +223,20 @@ export function mobilitySerpentHuntOffer(campaign:MobilityCampaignEvidence & Pic
     : 'Sevrak peut confier une moto ordinaire de son groupe ; le Blade Fighter unique de Viper n’est pas offert.',
     alreadyOwned:bike};
 }
+/** Quote of a single salvaged cooling component earned after the physical
+ * Forge delivery. It installs on the SAME registered bike, no new chassis,
+ * no extra marks, and no automatic delivery on save load. */
+export function mobilityForgeCoolingOfferV1(state:MobilityLedger|null|undefined):{eligible:boolean;reason:string;runId:number|null} {
+  if(!state?.forgeDelivery)return {eligible:false,reason:'Termine la véritable livraison des Forges et reviens au comptoir.',runId:null};
+  const runId=state.forgeDelivery.runId;
+  if(state.forgeCoolingRewardV1)return {eligible:false,reason:'Ce composant récupéré a déjà été installé, sans duplication.',runId};
+  if(state.active||state.recoveryDebt>0)return {eligible:false,reason:'Remise le véhicule et règle le remorquage avant une installation.',runId};
+  if(!state.circulationPermit)return {eligible:false,reason:'Permis de circulation non confirmé.',runId};
+  const bike=state.owned.find(v=>v.id===FORGE_DELIVERY_MODEL);
+  if(!bike)return {eligible:false,reason:'Moto de la livraison absente du garage.',runId};
+  if(bike.upgrades.cooling>=3)return {eligible:false,reason:'Refroidissement déjà au maximum : aucun niveau gratuit au-delà du plafond.',runId};
+  return {eligible:true,reason:'Une pièce de refroidissement réparée après livraison est prête. Installation unique dans la moto existante.',runId};
+}
 export function mobilityTrophyConvoyAvailable(campaign:MobilityCampaignEvidence):boolean {
   return exhibitedTrophyId(campaign)!==null;
 }
@@ -246,6 +277,16 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     state.owned.push({id:'scout_grav_sled',acquiredBy:'quest',condition:reward.course.condition,energy:reward.course.energy,
       bond:0,upgrades:emptyMobilityLevels(),distance:reward.course.distance});
     reward.status='claimed';message='Le clan te confie ce Grav-Sled. Son usure et sa réserve restent celles du retour ; aucune place à bord n’est créée.';
+  }else if(command.type==='claim-forge-cooling'){
+    const offer=mobilityForgeCoolingOfferV1(state);
+    if(!offer.eligible||command.runId!==offer.runId)return refuse(offer.reason);
+    const bike=state.owned.find(v=>v.id===FORGE_DELIVERY_MODEL);
+    if(!bike)return refuse('Moto introuvable : aucune pièce ne peut être remise.');
+    const priorLevel=bike.upgrades.cooling;
+    bike.upgrades.cooling++;
+    state.forgeCoolingRewardV1={runId:command.runId,modelId:FORGE_DELIVERY_MODEL,
+      module:'cooling',priorLevel,newLevel:priorLevel+1};
+    message='Pièce de refroidissement récupérée à la livraison : installation confirmée sur la moto existante, sans nouvel engin ni marques débitées.';
   }else if(command.type==='claim-serpent-bike'){
     if(command.questId!==SERPENT_HUNT_QUEST_V1)
       return refuse('Ce rite n’est pas la conclusion de la chasse personnelle de Sevrak.');
