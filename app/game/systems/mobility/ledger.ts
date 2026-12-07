@@ -85,6 +85,9 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     const d=mobilityDefinition(item.id);if(!d||['faction','narrative','insertion','non-pilotable','clan-service'].includes(d.acquisitionMode))return bad;
     if(d.acquisitionMode==='training-loan'&&(item.id!=='scout_grav_sled'||!record(reward)||reward.status!=='claimed'||item.acquiredBy!=='quest'))return bad;
     if(item.acquiredBy!=='purchase'&&item.acquiredBy!=='quest'||item.acquiredBy==='purchase'&&d.acquisitionMode!=='purchase')return bad;
+    if(item.id===FORGE_DELIVERY_MODEL && item.acquiredBy==='quest' &&
+      (!record(raw.serpentHuntRewardV1)||raw.serpentHuntRewardV1.fulfillment!=='granted-bike'))
+      return bad; // A quest-marked commercial hoverbike requires its original gift receipt.
     if(!finite(item.condition,0,100)||!finite(item.energy,0,100)||!finite(item.bond,0,100)||!finite(item.distance,0,1e9)||!record(item.upgrades)||
        !keys(item.upgrades,['drive','armor','cargo','cooling'])||!Object.values(item.upgrades).every(n=>integer(n,0,3)))return bad;
     if(d.kind==='mount'&&Object.values(item.upgrades).some(n=>n!==0)||d.kind==='machine'&&item.bond!==0)return bad;
