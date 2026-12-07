@@ -19,12 +19,13 @@ type Key = typeof keys[number];
  * Post-escape cinematic is original code art, not footage from any film.
  */
 export default function ShipBoardingEscapeV9({
-  plan,approach,onComplete,reducedMotion=false,
+  plan,approach,onComplete,reducedMotion=false,interactButton=1,
 }:{
   plan:ShipInteriorPlanV5;
   approach:ShipBoardingApproachV9;
   onComplete:(result:{escaped:boolean;secondsLeft:number;alarmCount:number})=>void;
   reducedMotion?:boolean;
+  interactButton?:number;
 }){
   const [game,setGame]=useState<ShipEscapeStateV9>(()=>createShipEscapeV9(plan,approach));
   const gameRef=useRef(game);
@@ -63,7 +64,7 @@ export default function ShipBoardingEscapeV9({
           if(Math.abs(stick)>.3)move=stick;
         }
         const sprint=input.current.sprint||!!pad?.buttons[7]?.pressed;
-        const interact=input.current.interact||!!pad?.buttons[0]?.pressed;
+        const interact=input.current.interact||!!pad?.buttons[interactButton]?.pressed;
         const result=stepShipEscapeV9(gameRef.current,{move,sprint,interact},dt,plan);
         gameRef.current=result.state;
         setGame(result.state);
@@ -81,7 +82,7 @@ export default function ShipBoardingEscapeV9({
     };
     frame=requestAnimationFrame(advance);
     return ()=>cancelAnimationFrame(frame);
-  },[plan]);
+  },[plan,interactButton]);
   const keyOf=(raw:string):Key|null=>{
     const k=raw.toLowerCase();
     if(["arrowleft","q","a"].includes(k))return "left";
@@ -101,7 +102,10 @@ export default function ShipBoardingEscapeV9({
       event.preventDefault();event.stopPropagation();setControl(key,true);}}
     onKeyUp={event=>{const key=keyOf(event.key);if(!key)return;
       event.preventDefault();event.stopPropagation();setControl(key,false);}}
-    onBlur={()=>{input.current={left:false,right:false,sprint:false,interact:false};}}>
+    onBlur={event=>{
+      if(!event.currentTarget.contains(event.relatedTarget as Node|null))
+        input.current={left:false,right:false,sprint:false,interact:false};
+    }}>
     <header className={styles.header}>
       <strong>{phase==="escape"?"SABOTAGE — ÉVACUATION DU NAVIRE":
         phase==="detonation"?"EXTRACTION CONFIRMÉE":"ÉVACUATION ÉCHOUÉE"}</strong>
