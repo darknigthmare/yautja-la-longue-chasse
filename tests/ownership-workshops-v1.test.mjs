@@ -66,11 +66,17 @@ test('two original Yautja cadets are real reserve recruits through fresh bound h
     assert.equal(rec.steps.length, 3, profile.id);
     assert.ok(rec.minimumScans >= 2 && rec.minimumScore >= 50, profile.id);
     assert.equal(def.source, 'pilot');
-    assert.equal(def.fieldReady, false, 'no combat access is claimed without real gameplay');
+    assert.equal(def.fieldReady, true, 'field access remains gated by real recruitment, training and personal berth');
     assert.equal(def.module, 'hunterAlcove');
     assert.equal(rec.steps.every(step=>step.choices.some(c=>c.accepted) && step.choices.some(c=>!c.accepted)), true);
     assert.equal(profiles.acolyteAppearanceV1(profile.id).bodyMorphId, 'young');
     assert.equal(profiles.acolyteLoadoutV1(profile.id).weaponIds.length, 2);
+    const insertion = qa.load('app/game/systems/planetInsertion.ts');
+    assert.ok(insertion.EXPEDITION_MEMBERS.some(member=>member.id===profile.id));
+    assert.deepEqual(insertion.expeditionMemberAppearance(profile.id), profiles.acolyteAppearanceV1(profile.id));
+    assert.deepEqual(insertion.expeditionMemberLoadout(profile.id), profiles.acolyteLoadoutV1(profile.id));
+    assert.ok(insertion.EXPEDITION_MEMBER_HEALTH[profile.id] < 100);
+    assert.ok(insertion.EXPEDITION_MEMBER_ATTACK[profile.id].damage < 9);
   }
   assert.match(read('app/game/CompanionQuartersScene.tsx'), /data-companion-motion/);
   assert.match(read('app/game/CompanionResidencePanel.tsx'), /data-companion-acolyte-rig/);
