@@ -85,7 +85,7 @@ test('known companions remain in their original recruitment owner; group arcs do
   assert.deepEqual(found, extant);
 });
 
-test('production CSV keeps 398 unique deliverables, including arcs and 72 live loyalty contracts', () => {
+test('production CSV keeps 398 unique deliverables, including arcs and 90 live loyalty contracts', () => {
   const csv = readFileSync(new URL('../docs/gameplay/plan-production-ecosysteme-v1.csv', import.meta.url), 'utf8').replace(/^\uFEFF/, '');
   const lines = csv.trim().split(/\r?\n/);
   assert.equal(lines.length, 399);  // header + 398 work items
@@ -107,15 +107,16 @@ test('production CSV keeps 398 unique deliverables, including arcs and 72 live l
 
 // V7 contracts replay the existing eight physical hunts; they are not the
 // 120 bespoke V2 chapters. The identity map and stage sequence must be stable.
-test('twelve loyal companion arcs stage 72 actual campaign contracts without duplicating narrative maps',()=>{
+test('fifteen loyal companion arcs stage 90 actual campaign contracts without duplicating narrative maps',()=>{
   const text=readFileSync(new URL('../app/game/systems/companionLoyaltyContractsV1.ts',import.meta.url),'utf8');
   const match=text.match(/export const COMPANION_LOYALTY_CONTRACTS_V1 = (\[[\s\S]*?\]) as const;/);
   assert.ok(match,'literal V1 contract catalogue must remain auditable');
   const arcs=JSON.parse(match[1]);
-  assert.equal(arcs.length,12);
+  assert.equal(arcs.length,15);
   const allowed=new Set(['cadet-sable','cadet-cendre','serpent-vanguard','cinder-warden',
     'lance-fendue','ash-scar','cold-trace','avp-scar-memory','avp-celtic-memory',
-    'avp-chopper-memory','phg-exalted-guest','avp-dark-guest']);
+    'avp-chopper-memory','phg-exalted-guest','avp-dark-guest',
+    'avp-scar-pre2004','avp-celtic-pre2004','avp-chopper-pre2004']);
   assert.deepEqual(new Set(arcs.map(arc=>arc.id)),allowed);
   const ids=new Set();
   for(const arc of arcs) {
@@ -133,5 +134,5 @@ test('twelve loyal companion arcs stage 72 actual campaign contracts without dup
       else assert.deepEqual(chapter.choiceOptions.map(c=>c.id),['respect','rupture']);
     }
   }
-  assert.equal(ids.size,72);
+  assert.equal(ids.size,90);
 });
