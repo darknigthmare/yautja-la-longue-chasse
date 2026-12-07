@@ -69,7 +69,9 @@ test('a mount has biological acquisition and real bond/fatigue/injury; wild capt
   const kha = entry(rows,'mount','kha_rha');
   assert.equal(kha.owned,false);
   assert.equal(kha.currentStage,null);
-  assert.ok(kha.acquisition.find(route=>route.way==='capture'&&route.status==='runtime'));
+  assert.ok(kha.acquisition.find(route=>route.way==='capture'&&route.status==='design-only'));
+  assert.ok(kha.acquisition.find(route=>route.way==='agreement'&&route.status==='runtime'),
+    'earned trust exercises are implemented, unlike wild capture');
   for (const id of ['bond','fatigue','injury','base-speed','base-traversal','base-stealth']) {
     assert.ok(kha.stats.some(stat=>stat.id===id),'missing stat '+id);
   }
