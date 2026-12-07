@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ShipInteriorPlanV5 } from "./systems/shipInteriorPlanV5";
 import type { HuntTerrainPrimitiveV1 } from "./systems/huntCustomLevelV1";
+import type { ShipBoardingTerrainSnapshotV12 } from "./systems/shipBoardingContinuityV12";
 import { isShipId, shipTopAssetPath, shipForId, type ShipId } from "./shipCatalogue";
 import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import {
@@ -28,19 +29,21 @@ type Key = typeof keys[number];
  */
 export default function ShipBoardingEscapeV9({
   plan,approach,mode="sabotage",pressurePrimitives=EMPTY_ESCAPE_PRIMITIVES_V10,
-  personalShipId=null,onComplete,reducedMotion=false,interactButton=1,
+  initialTerrainV12=null,personalShipId=null,onComplete,reducedMotion=false,interactButton=1,
 }:{
   plan:ShipInteriorPlanV5;
   approach:ShipBoardingApproachV9;
   mode?:ShipReturnModeV10;
   pressurePrimitives?:readonly HuntTerrainPrimitiveV1[];
+  /** Scene-local snapshot of native HuntCanvas terrain, never a second save. */
+  initialTerrainV12?:ShipBoardingTerrainSnapshotV12|null;
   /** Only the actual acquired V159 hull (never enemy ship or historical prop). */
   personalShipId?:ShipId|null;
   onComplete:(result:{escaped:boolean;secondsLeft:number;alarmCount:number})=>void;
   reducedMotion?:boolean;
   interactButton?:number;
 }){
-  const [game,setGame]=useState<ShipEscapeStateV9>(()=>createShipEscapeV9(plan,approach,mode,pressurePrimitives));
+  const [game,setGame]=useState<ShipEscapeStateV9>(()=>createShipEscapeV9(plan,approach,mode,pressurePrimitives,initialTerrainV12));
   const gameRef=useRef(game);
   const [phase,setPhase]=useState<Phase>("escape");
   const phaseRef=useRef<Phase>("escape");
