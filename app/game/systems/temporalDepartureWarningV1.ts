@@ -71,6 +71,25 @@ export function temporalDepartureWarningV1(save:Pick<SaveGame,
     irreversible:true};
 }
 
+/** Never start a trip that is GUARANTEED to erase a paid construction or
+ * a companion currently on a mission at the film threshold. This is checked
+ * before offering "confirm" and again by the arrival reducer. */
+export function temporalDeparturePreflightBlockV1(save:Pick<SaveGame,
+  "createdAt"|"companionResidence"|"expeditionRoster"|"spaceRoutesV159">,
+  warning:TemporalDepartureWarningV1):string|null {
+  const residence=inspectCompanionResidence(save.companionResidence,save.createdAt);
+  if(residence.status==="invalid-save"||residence.status==="future-version")
+    return "Registre des compagnons incompatible : répare la sauvegarde avant un saut d'époque.";
+  for(const person of warning.companions) {
+    const member=residence.state?.members.find(m=>m.id===person.id);
+    if(member?.deployment) return person.name+
+      " est encore engagé dans une chasse. Termine cette mission avant de lancer le voyage historique.";
+    if(member?.refit?.stage==="funded") return person.name+
+      " dispose d'un quartier en travaux déjà payé. Termine ou annule ces travaux avant le départ.";
+  }
+  return null;
+}
+
 export function temporalConsentForTripV1(warning:TemporalDepartureWarningV1,tripId:string):TemporalConsentV1 {
   return {version:1,ownerCreatedAt:warning.owner,tripId,
     beforeYear:warning.beforeYear,afterYear:warning.afterYear,
