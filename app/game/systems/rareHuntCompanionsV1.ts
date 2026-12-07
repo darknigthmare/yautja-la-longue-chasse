@@ -51,10 +51,12 @@ export const isRareHuntCompanionV1 = (id: unknown): id is RareHuntCompanionIdV1 
 type RareCampaign = Pick<SaveGame, "profile" | "missionProgress" | "justice">;
 export function rareHuntCompanionGateV1(save: RareCampaign, id: RareHuntCompanionIdV1): string | null {
   const profile = rareHuntCompanionProfileV1(id)!;
-  // The earned rank is authoritative. Honor never promotes an actor by itself.
+  // Use the rank actually recorded by the current career system. V166 may
+  // promote at an honor threshold; separate mission/justice/personal gates
+  // still apply here. Do not claim a new rite-validation mechanic.
   const earned = save.profile.acquiredRankIdV166 ?? save.profile.rankId;
   if (rankIndexV166(earned) < rankIndexV166(profile.requiredRank))
-    return "Rang Elite réellement acquis après ses rites requis.";
+    return "Rang Elite enregistré dans la progression de carrière requis.";
   if (save.profile.honor < profile.minimumHonor)
     return "L'honneur actuel doit atteindre " + profile.minimumHonor + " avant cette alliance rare.";
   if (!profile.allowedJustice.includes(save.justice.declaration as "recognized" | "conditional"))
