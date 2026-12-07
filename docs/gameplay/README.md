@@ -21,6 +21,14 @@
 - **[Page Dev d'inventaire](../../app/dev/lore-inventory.tsx)** : consultation sur `/dev`, recherche, filtrage, rareté, niveaux conseillés, source et rattachements existants ; ni nouveau marchand, ni personnage/objet conféré.
 - **[Tests du rapprochement des sources V5](../../tests/lore-coverage-v5.test.mjs)** : 48 IDs, 22 rôles, six morphs de référence, stats nulles et absence de contenu fictif.
 
+## Tranche V7 — recrutement rare, loyauté et récompense authentique
+
+- [Rapport technique et limites de la tranche V7](livraison-verticale-recrues-loyaute-v7.md) : **7 arcs × 6 contrats = 42 chasses de loyauté** avec score, scans, vraie extraction et débrief aux archives ; ces étapes réutilisent les cartes existantes.
+- Les deux champions originaux Sevrak et Cendre-de-Fer exigent Elite, honneur, missions et accord ; Wolf/Viper ne deviennent pas des clones recrutables.
+- Une moto de clan ordinaire est attribuable une seule fois après le serment de Sevrak : le garage conserve l'unicité même si une moto avait déjà été achetée. Le contrat de livraison reste utilisable avec la moto reçue.
+- Un partenaire réellement assermenté reçoit +2 dégâts de défense lorsqu'il est présent et déployé ; rien n'est attribué à un acteur absent.
+- Reste à implémenter : les 120 véritables chapitres cinématiques V2 et les quêtes des spécialistes non combattants, les sprites 1:1 et la QA navigateur.
+
 ## État de la livraison réelle
 
 Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economie-acquisitions-niveaux-statistiques-v4.md)** puis **[V3 — Code raccordé, limites et tests](livraison-code-intermediaire-v3.md)** avant de qualifier un élément de jouable. La PR a ajouté des interfaces et actions contrôlées dans les six domaines, mais **les 120 chapitres de loyauté restent non implémentés**. Les couleurs de pigments ne sont pas un éditeur génétique ; les plans de véhicules ne sont pas une carrosserie modulaire.
@@ -57,8 +65,8 @@ Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economi
 
 ## Suivi et validations
 
-- [Backlog CSV pour Excel : 334 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
-- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 334 tâches et ID uniques.
+- [Backlog CSV pour Excel : 358 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
+- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 358 tâches et ID uniques.
 - **Preuves statiques du connecteur** : fichiers JSON et CSV relus et cohérence structurelle contrôlée. Les tests Node et le parcours navigateur **ne sont pas déclarés exécutés** par les documents.
 - **Excel et bibles** : `docs/YAUTJA_V112_SUIVI.xlsx` et classeurs précédents, bible V6 et suivi Clan War V140 restent sources à rapprocher **cellule par cellule** par les futures tâches INT-009/KNOWN-001 ; ne jamais écrire « Excel entièrement intégré » sur la base de cette PR.
 
