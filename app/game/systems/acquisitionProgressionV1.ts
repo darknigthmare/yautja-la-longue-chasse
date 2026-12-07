@@ -1,0 +1,439 @@
+import type { SaveGame } from "../types";
+import { SHIP_CATALOGUE, type ShipRole } from "../shipCatalogue";
+import { CLAN_SHIP_RECRUITS } from "./clanShipOperations";
+import {
+  COMPANION_RESIDENCE_DEFINITIONS, companionHasRecruitment, inspectCompanionResidence,
+} from "./companionResidence";
+import { ACOLYTE_PROFILES_V1, isAcolyteCandidateV1 } from "./acolyteProfilesV1";
+import { EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_ATTACK, expeditionMember } from "./planetInsertion";
+import { HOUND_CATALOGUE_V147, HOUND_KENNEL_ADOPTION_PRICE_V147, houndCatalogueEntryV147 } from "./houndKennelV147";
+import {
+  RESIDENT_HOUND_IDS_V147, HOUND_APTITUDES_V147, houndAptitudeV147,
+  normalizeHuntingHoundsV147,
+} from "./huntingHoundsV147";
+import { MOBILITY_CATALOGUE, mobilityStats, type MobilityDefinition } from "./mobility/catalogue";
+import { inspectMobilityLedger } from "./mobility/ledger";
+import { inspectMountsV153, mountProfileV153 } from "./mobility/mountsV153";
+import { WAR_KHA_RHA_ID_V156 } from "./mobility/mountTournamentV156";
+import { RESIDENCE_HOUSES_V149, RESIDENCE_SLOTS_V149, normalizeResidenceV149, roomsForHouseV149 } from "./residenceV149";
+import { inspectClanShipDocking } from "./clanShipDocking";
+import { inspectClanShipOperations } from "./clanShipOperations";
+import { inspectClanHullProject } from "./clanHullProjectV171";
+import { shipReceiptV161 } from "./shipReceiptV161";
+import { tribunalAccessV147 } from "./honorTribunalV147";
+import type { OwnershipKindV1 } from "./ownershipRegistryV1";
+
+/**
+ * Catalogue de lecture, NON fournisseur d'acquisition.
+ *
+ * Une route "runtime" indique qu'une autorité d'acquisition existe ailleurs
+ * dans le code. Elle ne prouve pas qu'un joueur la satisfait. Les routes
+ * "design-only" sont des pistes à créer (événement, trouvaille, boutique,
+ * héritage...). Aucune fonction ici ne débite de marques, ne crée de bien,
+ * n'accorde de rang ou de recrutement, ni ne transforme un simple unlock
+ * de catalogue en propriété.
+ */
+export type AcquisitionWayV1 =
+  | "shop" | "reward" | "quest" | "discovery" | "event" | "capture"
+  | "craft" | "clan-contract" | "faction" | "tournament" | "heritage"
+  | "training-loan" | "salvage" | "agreement" | "clan-commission";
+
+export type AcquisitionStatusV1 = "runtime" | "design-only" | "non-ownership";
+export type StatEvidenceV1 = "runtime" | "source-catalogue" | "design-only" | "missing";
+
+export interface AcquisitionWayEntryV1 {
+  way: AcquisitionWayV1;
+  status: AcquisitionStatusV1;
+  label: string;
+  requirement: string;
+  /** A price is present only when the game already has an authoritative quote. */
+  fixedMarks?: number;
+}
+export interface ProgressionStatV1 {
+  id: string;
+  label: string;
+  value: number | string | null;
+  unit: string;
+  evidence: StatEvidenceV1;
+}
+export interface AcquisitionProgressionProfileV1 {
+  kind: OwnershipKindV1;
+  id: string;
+  label: string;
+  sourceId: string;
+  /** This is the author's target level for balancing, NOT a saved XP level. */
+  recommendedLevel: number;
+  targetCap: number;
+  tier: number;
+  rarity: string;
+  levelSource: "proposal" | "native-bond-stage" | "native-upgrade-stage";
+  currentStage: number | null;
+  currentStageLabel: string;
+  owned: boolean;
+  acquisition: readonly AcquisitionWayEntryV1[];
+  stats: readonly ProgressionStatV1[];
+  source: string;
+}
+
+export const ACQUISITION_WAYS_V1: Readonly<Record<AcquisitionWayV1, string>> = Object.freeze({
+  shop: "Boutique / éleveur",
+  reward: "Récompense / honneur",
+  quest: "Mission / suite de quêtes",
+  discovery: "Exploration / trouvaille",
+  event: "Événement limité",
+  capture: "Capture / apprivoisement",
+  craft: "Artisanat / construction",
+  "clan-contract": "Contrat de clan",
+  faction: "Affiliation / mandat",
+  tournament: "Tournoi / rite",
+  heritage: "Transmission / héritage",
+  "training-loan": "Prêt / formation",
+  salvage: "Épave / réparation",
+  agreement: "Accord individuel",
+  "clan-commission": "Conseil / commande collective",
+});
+
+export const PROGRESSION_RARITIES_V1 = ["commun", "inhabituel", "rare", "élite", "légendaire"] as const;
+const grade = (tier: number) => PROGRESSION_RARITIES_V1[Math.max(0, Math.min(4, Math.round(tier) - 1))];
+const finite = (n: unknown, fallback = 0): number => typeof n === "number" && Number.isFinite(n) ? n : fallback;
+const stat = (id: string, label: string, value: number | string | null, unit: string, evidence: StatEvidenceV1): ProgressionStatV1 =>
+  ({ id, label, value, unit, evidence });
+const way = (id: AcquisitionWayV1, status: AcquisitionStatusV1, requirement: string, fixedMarks?: number): AcquisitionWayEntryV1 =>
+  ({ way: id, status, label: ACQUISITION_WAYS_V1[id], requirement,
+     ...(fixedMarks !== undefined ? { fixedMarks } : {}) });
+
+const tierLevel = (tier: number) => Math.min(50, Math.max(1, (tier - 1) * 10 + 1));
+const bondStage = (bond: number) => Math.min(5, 1 + Math.floor(Math.max(0, Math.min(100, bond)) / 25));
+const mobileStats = (model: MobilityDefinition, state?: { upgrades: Record<"drive" | "armor" | "cargo" | "cooling", number>; condition: number; energy: number; distance: number }) => {
+  const values = mobilityStats(model.id, state?.upgrades, state?.condition ?? 100);
+  const base = Object.entries(model.stats).map(([id, value]) => stat("base-"+id, "Indice "+id, value, "/10", "source-catalogue"));
+  return [
+    ...base,
+    stat("speed", "Vitesse (modèle actuel)", Number(values.speed.toFixed(2)), "u/s", "runtime"),
+    stat("acceleration", "Accélération", Number(values.acceleration.toFixed(2)), "u/s²", "runtime"),
+    stat("turn", "Rotation", Number(values.turn.toFixed(3)), "rad/s", "runtime"),
+    stat("collisionResistance", "Résistance chocs", Number((values.collisionResistance * 100).toFixed(1)), "%", "runtime"),
+    stat("capacity", "Charge utile", Number(values.capacity.toFixed(1)), "kg", "runtime"),
+    stat("cooling", "Refroidissement", Number(values.cooling.toFixed(2)), "pt/s", "runtime"),
+    stat("energyUse", "Consommation", Number(values.energyUse.toFixed(3)), "pt/s", "runtime"),
+    stat("condition", "État propre à cet engin", state?.condition ?? null, "%", state ? "runtime" : "missing"),
+    stat("energy", "Réserve énergétique", state?.energy ?? null, "%", state ? "runtime" : "missing"),
+    stat("distance", "Distance parcourue", state?.distance ?? null, "u", state ? "runtime" : "missing"),
+    ...(["drive","armor","cargo","cooling"] as const).map(key =>
+      stat("module-"+key, "Module "+key, state?.upgrades[key] ?? 0, "/3", state ? "runtime" : "source-catalogue")),
+  ];
+};
+
+function mobileWays(model: MobilityDefinition): AcquisitionWayEntryV1[] {
+  const method = model.acquisitionMode;
+  if (model.kind === "mount") {
+    const profile = mountProfileV153(model.id);
+    const tournament = model.id === WAR_KHA_RHA_ID_V156;
+    return [
+      way("capture", profile?.recruitment === "trust-exercises" ? "runtime" : "design-only",
+        profile?.recruitment === "trust-exercises" ? "Épreuves de confiance/terrain puis adoption confirmée." : "Rencontre dans le biome, capture non létale et dressage à implémenter."),
+      way("tournament", tournament ? "runtime" : "design-only", tournament ? "Tournoi des Bêtes V156 : victoire et preuve." : "Tournoi de clan adapté à l'espèce (à écrire)."),
+      way("shop", "design-only", "Éleveur et lignée autorisés dans une véritable écurie physique."),
+      way("reward", "design-only", "Récompense unique de chasse ou de rite, reçu authentique exigé."),
+      way("event", "design-only", "Événement saisonnier réellement scénarisé et autorisé."),
+    ];
+  }
+  const implementedShop = model.shopEnabled && method === "purchase";
+  const methodRoute: AcquisitionWayEntryV1 =
+    method === "purchase" ? way("shop", implementedShop ? "runtime" : "design-only",
+      "Permis, rang et marques réellement vérifiés au comptoir.", implementedShop ? model.purchasePrice ?? undefined : undefined)
+    : method === "training-loan" ? way("training-loan", "non-ownership", "Prêt réel : jamais propriété sans reçu séparé de remise.")
+    : method === "craft" ? way("craft", "design-only", "Plans, matériaux et atelier réel à implémenter.")
+    : method === "faction" ? way("faction", "design-only", "Mandat Enforcer ou réseau Bad Blood prouvé selon véhicule.")
+    : method === "clan-service" ? way("clan-contract", "design-only", "Service, affectation et matériel du clan, pas de propriété personnelle automatique.")
+    : method === "non-pilotable" ? way("quest", "non-ownership", "Présence scénaristique : pas de véhicule pilotable achetable.")
+    : method === "insertion" || method === "narrative" ? way("quest", "non-ownership", "Usage de mise en scène ; aucune remise de propriété.")
+    : way("quest", model.id === "sand_skimmer" ? "runtime" : "design-only",
+      model.id === "sand_skimmer" ? "Récompense après chasse et trophée source confirmé." : "Contrat narratif et remise dans le garage à réaliser.");
+  return [methodRoute,
+    way("reward", model.id === "scout_grav_sled" ? "runtime" : "design-only",
+      model.id === "scout_grav_sled" ? "Remise de formation après parcours, rang et reçu (distincte du prêt)." : "Remise honorifique après quête et droit validés."),
+    way("discovery", "design-only", "Trouvaille en exploration : scan, pièces et droit de récupération."),
+    way("salvage", "design-only", "Épave récupérée, transfert de droits, réparation avant pilotage."),
+    way("event", "design-only", "Course de clan, raid ou événement sourcé ; récompense unique."),
+  ];
+}
+
+/** Identifies only current runtime grants; a route being implemented is not an acquisition. */
+function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
+  const mobility = inspectMobilityLedger(save.mobilityV1, save.createdAt);
+  const mounts = inspectMountsV153(save.mountsV153, save.createdAt);
+  return MOBILITY_CATALOGUE.map(model => {
+    const vehicle = mobility.status === "valid" ? mobility.state?.owned.find(item => item.id === model.id) : undefined;
+    const mount = mounts.status === "valid" ? mounts.state?.mounts.find(item => item.id === model.id) : undefined;
+    const biological = model.kind === "mount";
+    const tier = Math.max(1, Math.min(5, model.tier));
+    const upgrades = vehicle ? (["drive","armor","cargo","cooling"] as const).reduce((sum, id) => sum + vehicle.upgrades[id], 0) : 0;
+    const stats = biological ? [
+      ...Object.entries(model.stats).map(([id, value]) => stat("base-"+id, "Indice "+id, value, "/10", "source-catalogue")),
+      stat("bond", "Lien BOND", mount?.bond ?? null, "/100", mount ? "runtime" : "missing"),
+      stat("fatigue", "Fatigue", mount?.fatigue ?? null, "/100", mount ? "runtime" : "missing"),
+      stat("injury", "Blessures", mount?.injury ?? null, "/100", mount ? "runtime" : "missing"),
+      stat("sessions", "Séances confirmées", mount?.sessions ?? null, "séances", mount ? "runtime" : "missing"),
+      stat("temperament", "Tempérament", null, "profil", "design-only"),
+      stat("genetics", "Traits ADN héréditaires", null, "profil", "design-only"),
+      stat("tack", "Armure / sellerie modulaire", null, "modules", "design-only"),
+    ] : mobileStats(model, vehicle);
+    return {
+      kind: biological ? "mount" : "vehicle", id: model.id, label: model.name, sourceId: model.id,
+      tier, rarity: grade(tier), recommendedLevel: tierLevel(tier), targetCap: 50,
+      levelSource: biological ? "native-bond-stage" : "native-upgrade-stage",
+      currentStage: biological ? (mount ? bondStage(mount.bond) : null) : (vehicle ? 1 + upgrades : null),
+      currentStageLabel: biological ? "Palier de lien (non XP)" : "Palier atelier (modules, non XP)",
+      owned: biological ? !!mount : !!vehicle, acquisition: mobileWays(model), stats,
+      source: model.source_class + " · " + model.acquisition + " · " + model.productionStatus,
+    } as AcquisitionProgressionProfileV1;
+  });
+}
+
+/** Proposed 0–10 ship-class balance values: NOT current physics or canon stats. */
+export const SHIP_ROLE_BALANCE_V1: Readonly<Record<ShipRole, readonly [number, number, number, number, number, number, number, number]>> = {
+  scout: [4, 3, 3, 9, 8, 3, 9, 6],
+  mothership: [10, 9, 8, 2, 2, 10, 9, 10],
+  carrier: [9, 8, 7, 3, 3, 10, 8, 9],
+  recon: [4, 4, 3, 8, 8, 4, 10, 7],
+  raider: [6, 5, 8, 7, 7, 5, 6, 6],
+  "drop-ship": [6, 5, 6, 5, 4, 8, 5, 6],
+  "escape-pod": [2, 1, 0, 7, 4, 1, 3, 4],
+  fighter: [4, 3, 9, 9, 10, 1, 7, 5],
+  shuttle: [5, 4, 3, 6, 5, 6, 6, 6],
+  glider: [3, 2, 4, 8, 9, 2, 7, 4],
+  fleet: [10, 10, 9, 3, 2, 10, 10, 10],
+};
+const SHIP_BALANCE_LABELS = [
+  ["hull", "Intégrité de coque"], ["shield", "Protection"], ["weapons", "Armement"],
+  ["speed", "Propulsion"], ["maneuver", "Maniabilité"], ["cargo", "Capacité soute"],
+  ["sensors", "Capteurs"], ["range", "Autonomie"],
+] as const;
+const shipTier = (role: ShipRole): number =>
+  role === "fleet" || role === "mothership" ? 5 :
+    role === "carrier" || role === "raider" ? 4 :
+    role === "fighter" || role === "drop-ship" ? 3 :
+    role === "recon" || role === "scout" ? 2 : 1;
+
+function shipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
+  const ownership = shipReceiptV161(save);
+  return SHIP_CATALOGUE.filter(ship => ship.selectable).map(ship => {
+    const tier = shipTier(ship.role), actual = ownership.receipt?.shipId === ship.id;
+    const stats = SHIP_BALANCE_LABELS.map(([id,label], i) =>
+      stat(id, label, SHIP_ROLE_BALANCE_V1[ship.role][i], "/10 (proposition)", "design-only"));
+    stats.push(
+      stat("requiredHonor", "Honneur de déblocage", ship.unlock.minimumHonor, "honneur", "source-catalogue"),
+      stat("missions", "Missions terminées requises", ship.unlock.minimumCompletedMissions, "missions", "source-catalogue"),
+      stat("trophies", "Trophées requis", ship.unlock.minimumTrophies, "trophées", "source-catalogue"),
+      stat("shipModules", "Réacteurs modulaires", null, "pièces", "design-only"),
+    );
+    return {
+      kind: "personal-ship", id: ship.id, label: ship.name, sourceId: ship.id, tier,
+      rarity: grade(tier), recommendedLevel: tierLevel(tier), targetCap: 50,
+      levelSource: "proposal", currentStage: null, currentStageLabel: "Classe de coque proposée ; pas de niveau XP",
+      owned: actual,
+      acquisition: [
+        way("quest", "runtime", "Déblocage de catalogue par honneur, missions, trophées et prérequis, SANS transfert de propriété."),
+        way("agreement", "runtime", ship.id === ownership.receipt?.shipId ? "Reçu de coque personnel V89/V161 réellement émis." : "Droits de chantier : aucune propriété attribuée sans reçu V89/V161."),
+        way("shop", "design-only", "Achat de coque au chantier agréé : rang, licence, monnaie et coque physique à créer."),
+        way("salvage", "design-only", "Épave trouvée, remise en état et droit de propriété validé."),
+        way("reward", "design-only", "Classe obtenue après mission de prestige/rite de clan."),
+        way("event", "design-only", "Course/événement spatial, récompense et hangar réel."),
+        way("faction", "design-only", "Classe Enforcer ou Bad Blood : mandat/réseau effectif et provenance."),
+      ],
+      stats, source: ship.originLabel + " · " + ship.role + " · " + ship.provenance.status,
+    };
+  });
+}
+
+function clanShipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
+  const docking = inspectClanShipDocking(save.clanShipDocking, save.createdAt);
+  const ops = inspectClanShipOperations(save.clanShipOperations, save.createdAt);
+  const hull = inspectClanHullProject(save.clanHullProjectV171, save.createdAt);
+  const accessible = docking.status === "valid" && tribunalAccessV147(save.tribunalV147).clanShip;
+  const capacity = save.companionResidence?.ownerCreatedAt === save.createdAt
+    ? save.companionResidence.clanCapacity : 7;
+  const recruited = ops.state?.recruitedNpcIds.length ?? 0;
+  const level = ops.state?.circleConfirmed ? 4 : ops.state?.mandateAccepted ? 3 : accessible ? 2 : 1;
+  const stats = SHIP_BALANCE_LABELS.map(([id,label], i) =>
+    stat(id, label, SHIP_ROLE_BALANCE_V1.mothership[i], "/10 (proposition)", "design-only"));
+  stats.push(
+    stat("crew", "Membres du personnel recrutés", recruited, "personnes", "runtime"),
+    stat("clanQuarters", "Capacité totale des quartiers", capacity, "personnes, joueur inclus", "runtime"),
+    stat("crewCapacity", "Places compagnons", capacity - 1, "personnes", "runtime"),
+    stat("contracts", "Dossiers de clan achevés", ops.state?.completedContracts.length ?? 0, "dossiers", "runtime"),
+    stat("mandate", "Mandat du conseil", ops.state?.mandateAccepted ? "accordé" : "absent", "", "runtime"),
+    stat("hullChoice", "Projet de coque", hull.state?.pledge ?? "non signé", "", hull.state ? "runtime" : "missing"),
+    stat("roomsModular", "Modules de salles", null, "salles", "design-only"),
+  );
+  return [{
+    kind:"clan-ship", id:"avp-clan-mothership", label:"Vaisseau-mère du clan",
+    sourceId:"avp-clan-mothership", recommendedLevel:41, targetCap:50, tier:5, rarity:"légendaire",
+    currentStage:accessible?level:null, currentStageLabel:"Étape de mandat/commission collective (non XP)",
+    levelSource:"proposal", owned:false,
+    acquisition:[
+      way("clan-commission","runtime","Accès, mandats et projet de coque : droits collectifs, jamais achat automatique du vaisseau."),
+      way("reward","design-only","Après guerre de clan, bâtir une flotte avec preuves et mandat."),
+      way("craft","design-only","Chantier de coque avec ressources et construction physique."),
+      way("shop","design-only","Contrat de construction négocié au conseil et uniquement si le clan le permet."),
+      way("event","design-only","Soutien d'une flotte lors d'un événement spatial."),
+      way("heritage","design-only","Transmission de commandement par une autorité de clan reconnue."),
+    ],stats,source:"clanShipDocking / clanShipOperations / clanHullProjectV171",
+  }];
+}
+
+function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
+  const hounds = normalizeHuntingHoundsV147(save.houndsV147);
+  const ids = [...HOUND_CATALOGUE_V147.map(entry => entry.id), ...RESIDENT_HOUND_IDS_V147];
+  return [...new Set(ids)].map(id => {
+    const entry = houndCatalogueEntryV147(id);
+    const companion = hounds.hounds.find(hound => hound.catalogueId === id);
+    const aptitude = houndAptitudeV147(id);
+    const real = aptitude ? HOUND_APTITUDES_V147[aptitude] : null;
+    const named = (RESIDENT_HOUND_IDS_V147 as readonly string[]).includes(id);
+    const tier = named ? 3 : real?.mode === "attack" ? 3 : 2;
+    const stats = [
+      stat("health", "Vie du rôle", real?.health ?? null, "PV", real ? "runtime" : "missing"),
+      stat("speed", "Vitesse du rôle", real?.speed ?? null, "u/s", real ? "runtime" : "missing"),
+      stat("mark", "Distance de piste", real?.markDistance ?? null, "u", real ? "runtime" : "missing"),
+      stat("drive", "Force de rabattage", real?.pushSpeed ?? null, "u/s", real ? "runtime" : "missing"),
+      stat("role", "Spécialité", real?.label ?? null, "", real ? "runtime" : "missing"),
+      stat("bond", "Lien personnel", companion?.bond ?? null, "/100", companion ? "runtime" : "missing"),
+      stat("condition", "État", companion?.condition ?? null, "", companion ? "runtime" : "missing"),
+      stat("obedience", "Obéissance avancée", null, "/100", "design-only"),
+      stat("stamina", "Endurance individuelle", null, "/100", "design-only"),
+      stat("genetics", "Patrimoine ADN", null, "traits", "design-only"),
+      stat("armor", "Protection équipée", null, "pièces", "design-only"),
+    ];
+    return {
+      kind:"hound",id,label:entry?.name ?? id,sourceId:id,tier,rarity:grade(tier),
+      recommendedLevel:tierLevel(tier),targetCap:50,
+      currentStage:companion?bondStage(companion.bond):null,
+      currentStageLabel:"Palier de dressage BOND (non XP)",levelSource:"native-bond-stage",
+      owned:!!companion,
+      acquisition:[
+        way("shop",named?"non-ownership":"runtime",named?"Le chien nommé appartient à son histoire : pas de vente libre.":"Adoption au chenil CITY-28, solde et quota vérifiés.",named?undefined:HOUND_KENNEL_ADOPTION_PRICE_V147),
+        way("quest",named?"runtime":"design-only",named?"Nouvelle reconnaissance, consentement et habitat réellement installé.":"Sauvetage d'un animal lors d'une chasse, soins puis adoption."),
+        way("discovery","design-only","Découvrir l'espèce/individu dans un biome sans l'obtenir d'un clic."),
+        way("capture","design-only","Approche/traque non létale, confiance et habitat disponible."),
+        way("event","design-only","Élevage ou fête de clan, identité nouvelle, preuve durable."),
+        way("heritage","design-only","Animal confié par un ancien maître selon une quête d'héritage."),
+      ],stats,source:"HOUND_CATALOGUE_V147 / huntingHoundsV147 / chenil CITY-28",
+    };
+  });
+}
+
+function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
+  const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
+  const occupants = residence.status === "valid" ? residence.state?.members ?? [] : [];
+  return COMPANION_RESIDENCE_DEFINITIONS.filter(def => !RESIDENT_HOUND_IDS_V147.includes(def.id as never))
+    .map(def => {
+      const owned = (residence.status === "valid" || residence.status === "absent") && companionHasRecruitment(save, def.id);
+      const isCadet = isAcolyteCandidateV1(def.id);
+      const field = expeditionMember(def.id);
+      const health = field ? EXPEDITION_MEMBER_HEALTH[field.id] : null;
+      const attack = field ? EXPEDITION_MEMBER_ATTACK[field.id] : null;
+      const crew = CLAN_SHIP_RECRUITS.find(member => member.id === def.id);
+      const member = occupants.find(member => member.id === def.id);
+      const tier = isCadet ? 1 : crew ? 3 : field ? 2 : 2;
+      const stats = [
+        stat("health","Points de vie en chasse",health,"PV",health !== null?"runtime":"missing"),
+        stat("attack","Dégâts d'attaque",attack?.damage??null,"points",attack?"runtime":"missing"),
+        stat("cooldown","Cadence d'attaque",attack?.cooldown??null,"s",attack?"runtime":"missing"),
+        stat("field","Combat en équipe",def.fieldReady?"oui (sous conditions)":"non","", "runtime"),
+        stat("availability","État actuel",member?.relation??null,"",member?"runtime":"missing"),
+        stat("quarter","Quartier",member?.installation?.module??null,"",member?"runtime":"missing"),
+        stat("role","Spécialisation",crew?.role??def.role,"","source-catalogue"),
+        stat("crew-effect","Effet de poste",crew?.effect??null,"",crew?"runtime":"missing"),
+        stat("experience","Expérience et progression individuelle",null,"XP","design-only"),
+        stat("loyalty","Niveau de loyauté",null,"/100","design-only"),
+        stat("weaponMastery","Maîtrise des armes",null,"/100","design-only"),
+        stat("discipline","Discipline du clan",null,"/100","design-only"),
+        stat("stealth","Furtivité personnelle",null,"/100","design-only"),
+        stat("perception","Perception personnelle",null,"/100","design-only"),
+        stat("resilience","Résilience personnelle",null,"/100","design-only"),
+      ];
+      return {
+        kind:isCadet?"acolyte":"companion",id:def.id,label:def.name,sourceId:def.id,
+        tier,rarity:grade(tier),recommendedLevel:tierLevel(tier),targetCap:50,
+        currentStage:null,currentStageLabel:"Niveau/XP personnel encore à implémenter",
+        levelSource:"proposal",owned,
+        acquisition:[
+          way("agreement",def.source==="pilot"?"runtime":"non-ownership",
+            def.source==="pilot"?"Chasse fraîche liée, préparation, accord et réserve authentiques.":"La sélection dans la liste n'est pas une vente ni un recrutement."),
+          way("clan-contract",def.source==="clan"?"runtime":"design-only",
+            def.source==="clan"?"Contrats de clan et recrutement individuel au bon poste.":"Dossier de clan personnel à créer."),
+          way("quest",def.source==="triad"?"runtime":"design-only",
+            def.source==="triad"?"Triade et rites d'expédition déjà existants.":"Mission de loyauté / rencontre personnelle à écrire."),
+          way("reward","design-only","Déblocage d'un service par reconnaissance sans acheter une personne."),
+          way("event","design-only","Rencontre narrative unique, loyauté et disponibilité réelle."),
+          way("shop","non-ownership","Seuls la formation, le logement et les équipements peuvent être payés : une personne n'est pas vendue."),
+          way("faction","design-only","Mandat Enforcer/réseau Bad Blood, réputation et refus individuels à implémenter."),
+        ],stats,source:def.source==="clan"?"clanShipOperations":"companionResidence",
+      } as AcquisitionProgressionProfileV1;
+    });
+}
+
+function houseProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
+  const residence = normalizeResidenceV149(save.residenceV149);
+  return RESIDENCE_HOUSES_V149.map(house => {
+    const owned = !!residence?.rights.includes(house.id);
+    const roomCount = roomsForHouseV149(house.id).length;
+    const slots = Object.values(RESIDENCE_SLOTS_V149);
+    const finiteSlots = slots.filter(slot => Number.isFinite(slot.capacity)).reduce((sum, item) => sum + item.capacity, 0);
+    const occupied = residence?.objects.filter(obj => obj.location.kind === "room" && obj.location.houseId === house.id).length ?? 0;
+    const rankGrade = house.minimumRank==="elite"?4:house.minimumRank==="blooded"?3:house.minimumRank==="young-blood"?2:1;
+    const respect = residence?.respect[house.communityId] ?? 0;
+    return {
+      kind:"house",id:house.id,label:house.title,sourceId:house.id,
+      tier:rankGrade,rarity:grade(rankGrade),recommendedLevel:tierLevel(rankGrade),targetCap:50,
+      currentStage:owned?Math.min(4,1+Math.floor(respect/34)):null,
+      currentStageLabel:"Palier de respect local (non XP)",levelSource:"proposal",owned,
+      acquisition:[
+        way("quest","runtime","Droit de résidence local après mission, relevés, témoins et choix réel."),
+        way("shop","design-only","Propriété à acquérir seulement dans un lieu vendeur autorisé par le clan."),
+        way("heritage","design-only","Habitation transmise par serment ou lignage, autorité vérifiée."),
+        way("reward","design-only","Reconnaissance de clan après service, sans copie des meubles."),
+        way("discovery","design-only","Demeure découverte puis droit à négocier, non possession automatique."),
+        way("event","design-only","Attribution rare à l'issue d'un rite local de communauté."),
+      ],
+      stats:[
+        stat("rooms","Pièces accessibles",roomCount,"pièces","source-catalogue"),
+        stat("slots","Emplacements fixes",finiteSlots,"places","runtime"),
+        stat("unboundedChest","Coffre à emplacement illimité","oui","", "source-catalogue"),
+        stat("occupied","Meubles originaux installés",occupied,"objets", "runtime"),
+        stat("respect","Respect dans la communauté",respect,"/100","runtime"),
+        stat("inhabit","Seuil pour habiter",house.respect.inhabit,"/100","source-catalogue"),
+        stat("furnish","Seuil pour meubler",house.respect.furnish,"/100","source-catalogue"),
+        stat("receive","Seuil pour recevoir",house.respect.receive,"/100","source-catalogue"),
+        stat("comfort","Confort de l'habitation",null,"/100","design-only"),
+        stat("security","Sécurité du domicile",null,"/100","design-only"),
+        stat("workshop","Productivité de l'atelier",null,"/100","design-only"),
+        stat("prestige","Prestige visuel",null,"/100","design-only"),
+      ],source:"residenceV149 · " + house.regionId,
+    };
+  });
+}
+
+export function acquisitionProgressionCatalogueV1(save: SaveGame): readonly AcquisitionProgressionProfileV1[] {
+  return [
+    ...companionProfiles(save),
+    ...houndProfiles(save),
+    ...mobileProfiles(save),
+    ...shipProfiles(save),
+    ...clanShipProfiles(save),
+    ...houseProfiles(save),
+  ];
+}
+
+export function acquisitionProgressionSummaryV1(entries: readonly AcquisitionProgressionProfileV1[]) {
+  return {
+    entries:entries.length,
+    alreadyOwned:entries.filter(item=>item.owned).length,
+    livePaths:entries.reduce((sum,item)=>sum+item.acquisition.filter(path=>path.status==="runtime").length,0),
+    plannedPaths:entries.reduce((sum,item)=>sum+item.acquisition.filter(path=>path.status==="design-only").length,0),
+    byKind:Object.fromEntries([...new Set(entries.map(item=>item.kind))].map(kind=>
+      [kind,entries.filter(item=>item.kind===kind).length])),
+  };
+}
