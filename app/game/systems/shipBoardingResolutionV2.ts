@@ -25,6 +25,19 @@ export interface BoardingEscapeHazardV2 {
   holdSeconds: number;
   damage: number;
 }
+/** Real live enemies from the outbound hunt. The return simulation is a
+ * small confrontation layer, not a second enemy spawn or a new trophy grant. */
+export interface BoardingHostileContactV3 {
+  id: string;
+  kind: "human" | "beast" | "yautja";
+  archetype: string;
+  at: number;
+  healthRatio: number;
+  damage: number;
+  status: "active" | "evaded" | "repelled";
+  encounterSeconds: number;
+  retaliationSeconds: number;
+}
 export interface BoardingEscapeStateV2 {
   status: BoardingEscapeStatusV2;
   approach: BoardingApproachV2;
@@ -33,6 +46,9 @@ export interface BoardingEscapeStateV2 {
   mission: "sabotage" | "return";
   route: readonly BoardingEscapeDeckV2[];
   hazards: readonly BoardingEscapeHazardV2[];
+  /** A subset of the *actual* living hostiles, reverse-registered onto the
+   * same physical deck; no additional enemies are invented on departure. */
+  contacts: readonly BoardingHostileContactV3[];
   cleared: readonly string[];
   distance: number;
   progress: number;
@@ -53,6 +69,9 @@ export interface BoardingEscapeInputV2 {
   /** Hold cloak to slip past alert-activated automated sentries; consumes
    * the real wrist energy available at the hunt exit. */
   cloak?: boolean;
+  /** Push through a living hostile contact without collecting an extra trophy.
+   * Does not replace the real HuntCanvas melee system. */
+  repel?: boolean;
 }
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
 
@@ -61,6 +80,10 @@ export function prepareBoardingEscapeV2(
   decks: readonly ShipBoardingDeckV1[], seed: number,
   method: BoardingSabotageV2, approach: BoardingApproachV2, hostileAlerts = 0,
   vitals?: { health: number; maxHealth: number; energy: number; maxEnergy: number },
+  survivors: readonly {
+    id: string; kind: "human" | "beast" | "yautja"; archetype: string;
+    x: number; health: number; maxHealth: number; damage: number;
+  }[] = [],
 ): BoardingEscapeStateV2 {
   if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
     throw new Error("An escape needs a complete, valid boarding-deck route.");
@@ -120,12 +143,32 @@ export function prepareBoardingEscapeV2(
   };
   const secondsTotal = Math.ceil((48 + distance / 360 * 1.6) * methodFactor[method] +
     (approach === "stealth" ? 8 : 0));
+  // A return contact exists ONLY if this exact enemy was alive, active and
+  // physically at this position when HuntCanvas concluded the mission.
+  // Limit confrontations for legibility and performance; never duplicate IDs.
+  const contacts: BoardingHostileContactV3[] = [];
+  const observed = new Set<string>();
+  for (const enemy of survivors) {
+    if (contacts.length >= 8) break;
+    if (!enemy || !enemy.id || observed.has(enemy.id) || !Number.isFinite(enemy.x) ||
+        !Number.isFinite(enemy.health) || !Number.isFinite(enemy.maxHealth) ||
+        !Number.isFinite(enemy.damage) || enemy.maxHealth <= 0 ||
+        enemy.health <= 0 || !["human", "beast", "yautja"].includes(enemy.kind)) continue;
+    const at = distance - enemy.x;
+    if (at <= route[0].to + 85 || at >= route[route.length - 1].from - 85) continue;
+    observed.add(enemy.id);
+    contacts.push({ id: enemy.id, kind: enemy.kind, archetype: enemy.archetype,
+      at, healthRatio: clamp(enemy.health / enemy.maxHealth, .01, 1),
+      damage: clamp(enemy.damage, 0, 1000), status: "active",
+      encounterSeconds: 0, retaliationSeconds: 0 });
+  }
+  contacts.sort((a, b) => a.at - b.at);
   const integrity = vitals && Number.isFinite(vitals.health) && vitals.maxHealth > 0
     ? clamp(Math.round(vitals.health / vitals.maxHealth * 100), 0, 100) : 100;
   const energyPercent = vitals && Number.isFinite(vitals.energy) && vitals.maxEnergy > 0
     ? clamp(Math.round(vitals.energy / vitals.maxEnergy * 100), 0, 100) : 100;
   return {
-    status: "running", approach, method, mission: "sabotage", route, hazards, cleared: [],
+    status: "running", approach, method, mission: "sabotage", route, hazards, contacts, cleared: [],
     distance, progress: 0, integrity, energyPercent, cloaked: false,
     hostileAlerts: Math.max(0, Math.min(10000, Math.floor(hostileAlerts) || 0)), cuttingSeconds: 0,
     secondsTotal, secondsLeft: secondsTotal,
@@ -139,8 +182,12 @@ export function prepareBoardingEscapeV2(
 export function prepareBoardingReturnV2(
   decks: readonly ShipBoardingDeckV1[], seed: number, approach: BoardingApproachV2, hostileAlerts = 0,
   vitals?: { health: number; maxHealth: number; energy: number; maxEnergy: number },
+  survivors: readonly {
+    id: string; kind: "human" | "beast" | "yautja"; archetype: string;
+    x: number; health: number; maxHealth: number; damage: number;
+  }[] = [],
 ): BoardingEscapeStateV2 {
-  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals);
+  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals, survivors);
   return {
     ...planned, mission: "return", method: "none", secondsTotal: 0, secondsLeft: 0,
     hazards: (approach === "assault" || hostileAlerts > 0)
@@ -173,6 +220,7 @@ export function stepBoardingEscapeV2(
   const cloaked = !!input.cloak && energyPercent > 0;
   let cuttingSeconds = 0;
   let event = state.event;
+  let contacts = state.contacts;
   const cleared = [...state.cleared];
   for (const hazard of state.hazards) {
     if (cleared.includes(hazard.id)) continue;
@@ -203,11 +251,45 @@ export function stepBoardingEscapeV2(
       break;
     }
   }
-  if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked,
+  // Contacts are the surviving agents observed at the end of the outward hunt.
+  // Human sentries can be evaded with cloaking; beasts and Yautja sense more
+  // than the visible spectrum. A held push repels them but awards no second kill.
+  for (const [index, hostile] of state.contacts.entries()) {
+    if (hostile.status !== "active") continue;
+    const threshold = hostile.at - 24;
+    if (progress < threshold || state.progress > hostile.at + 24) continue;
+    const canEvade = cloaked && hostile.kind === "human";
+    if (canEvade && progress >= threshold) {
+      contacts = contacts.map((contact, n) => n === index ? { ...contact, status: "evaded" } : contact);
+      event = "Camouflage : hostile survivant contourné sans nouvel affrontement.";
+      continue;
+    }
+    progress = Math.min(progress, threshold);
+    if (state.progress >= threshold - 45) {
+      const encounterSeconds = input.repel ? hostile.encounterSeconds + dt : 0;
+      const retaliationSeconds = hostile.retaliationSeconds + dt;
+      const required = .65 + hostile.healthRatio * 1.15;
+      if (encounterSeconds >= required) {
+        contacts = contacts.map((contact, n) => n === index ?
+          { ...contact, status: "repelled", encounterSeconds: required, retaliationSeconds: 0 } : contact);
+        event = "Adversaire repoussé dans la coursive. Aucun trophée supplémentaire.";
+      } else {
+        const retaliation = retaliationSeconds >= 1.8 ? 0 : retaliationSeconds;
+        if (retaliation === 0) {
+          integrity = Math.max(0, integrity - Math.max(3, Math.min(20, Math.round(hostile.damage * .25))));
+          event = "L'adversaire encore vivant riposte et bloque la fuite.";
+        }
+        contacts = contacts.map((contact, n) => n === index ?
+          { ...contact, encounterSeconds, retaliationSeconds: retaliation } : contact);
+      }
+    }
+    break;
+  }
+  if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
     status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
   if (progress >= state.distance) return { ...state, secondsLeft, integrity, progress: state.distance,
-    cleared, energyPercent, cloaked, cuttingSeconds: 0, status: "docked", event: "Sas atteint. Le chasseur remonte à bord." };
-  return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked, event };
+    cleared, energyPercent, cloaked, contacts, cuttingSeconds: 0, status: "docked", event: "Sas atteint. Le chasseur remonte à bord." };
+  return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked, contacts, event };
 }
 
 /** A return is confirmed only at the physical final airlock on the authored
@@ -218,7 +300,9 @@ export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {
     Number.isFinite(state.progress) && state.progress >= state.distance &&
     Number.isFinite(state.integrity) && state.integrity > 0 &&
     Number.isFinite(state.secondsLeft) && state.secondsLeft >= 0 &&
-    state.route[0]?.from === 0 && end?.to === state.distance;
+    state.route[0]?.from === 0 && end?.to === state.distance &&
+    state.hazards.every(hazard => state.cleared.includes(hazard.id)) &&
+    state.contacts.every(hostile => hostile.status !== "active");
 }
 
 /**
