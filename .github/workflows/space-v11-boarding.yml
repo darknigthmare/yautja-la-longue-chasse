@@ -63,7 +63,7 @@ jobs:
           cache: npm
       - name: Install locked dependencies without desktop downloads
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Verify native V9–V11 boarding physics, crew, return and route outcomes
+      - name: Verify native V9–V12 boarding physics, handoff, crew and route outcomes
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/ship-elevator-cabin-v8.test.mjs
@@ -73,15 +73,17 @@ jobs:
           tests/ship-boarding-pressure-return-v10.test.mjs
           tests/ship-escape-crew-v10.test.mjs
           tests/ship-escape-decks-v11.test.mjs
+          tests/ship-boarding-continuity-v12.test.mjs
           tests/space-travel-boarding-v1.test.mjs
       - name: Generate current Next.js types
         run: node node_modules/next/dist/bin/next typegen
       - name: Check game TypeScript compilation
         run: npm run typecheck
-      - name: Lint physical boarding, ship pressure, crew and V11 panels
+      - name: Lint physical boarding, ship pressure, crew and V12 handoff
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/shipEscapeDeckV11.ts
+          app/game/systems/shipBoardingContinuityV12.ts
           app/game/systems/shipBoardingEscapeV9.ts
           app/game/systems/shipEscapeCrewV10.ts
           app/game/systems/shipElevatorCabinV8.ts
