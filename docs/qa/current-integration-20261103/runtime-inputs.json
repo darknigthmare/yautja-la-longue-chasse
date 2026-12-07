@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3463,
-  "bytes": 1357519457,
+  "bytes": 1357519811,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -1850,8 +1850,8 @@
     },
     {
       "path": "app/game/HomeworldRegionV68.tsx",
-      "bytes": 65007,
-      "sha256": "fdcf7e6e65872be78d5f9f71e1c68b8a9e505db5f6b3ea2d618ae9f5c4739340"
+      "bytes": 65342,
+      "sha256": "ca3727b97e67818bdafd2434a385d2f70a278bceaff3792a01e6cb8af5d1e62e"
     },
     {
       "path": "app/game/HomeworldRegionalLoopM014.module.css",
@@ -16180,8 +16180,8 @@
     },
     {
       "path": "tests/browser/hunt-mechanics-v112.fixture.jsx",
-      "bytes": 11472,
-      "sha256": "711beec36d1d09ef764453c0bf24bf968d56a53c1c20a614d2d7de7bdd04a45a"
+      "bytes": 11491,
+      "sha256": "a4b472f8f66e5f7ca4de90ea9254bec05ba5d18150aed02dd05673570b8f1a98"
     },
     {
       "path": "tests/browser/menu-native-dialog-20261109.fixture.tsx",
