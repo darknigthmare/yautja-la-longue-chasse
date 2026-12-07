@@ -116,10 +116,11 @@ function newHunt(save, missionId, insertion = { version: 1, method: 'ship', team
   const bound = residence.bindCompanionResidenceMission(save, binding);
   assert.equal(bound.accepted, true, bound.message);
   const before = bound.changed ? { ...save, companionResidence: bound.state } : save;
-  const raw = rawResult(missionId, values), progressed = saves.applyMissionResult(before, raw);
+  const { testSessionRunIdOverride, ...huntValues } = values;
+  const raw = rawResult(missionId, huntValues), progressed = saves.applyMissionResult(before, raw);
   const settled = residence.settleCompanionResidenceMission(before, progressed, raw,
     { ownerSaveCreatedAt: OWNER, missionId, encounterRun: binding.encounterRun,
-      ...(raw.insertionOutcome ? { runId: raw.insertionOutcome.runId } : {}) });
+      ...(raw.insertionOutcome ? { runId: testSessionRunIdOverride ?? raw.insertionOutcome.runId } : {}) });
   assert.equal(settled.accepted, true, settled.message);
   return settled.changed ? { ...progressed, companionResidence: settled.state } : progressed;
 }
@@ -133,7 +134,7 @@ function pilot(save, id) {
 }
 /** Synthetic test-only outcome. Production receives this from HuntCanvas after
  * settleExpeditionOutcome validated the run/roster/health. */
-function loyaltyHunt(save, id, chapter, score = chapter.requiredScore, scans = chapter.requiredScans, extracted = true) {
+function loyaltyHunt(save, id, chapter, score = chapter.requiredScore, scans = chapter.requiredScans, extracted = true, testSessionRunIdOverride) {
   const plan={version:1,method:'ship',team:'triad',memberIds:['karhek',id]};
   const members=plan.memberIds.map(memberId=>({
     id:memberId,status:memberId===id&&!extracted?'left-behind':'extracted',
@@ -144,7 +145,8 @@ function loyaltyHunt(save, id, chapter, score = chapter.requiredScore, scans = c
     extracted:members.filter(member=>member.status==='extracted').map(member=>member.id),
     leftBehind:members.filter(member=>member.status==='left-behind').map(member=>member.id),
     injured:[]};
-  return newHunt(save, chapter.missionId, plan, {score,scans,insertionOutcome:outcome});
+  return newHunt(save, chapter.missionId, plan, {score,scans,insertionOutcome:outcome,
+    ...(testSessionRunIdOverride ? {testSessionRunIdOverride} : {})});
 }
 
 const member = (save, id) => save.companionResidence.members.find(entry => entry.id === id);
@@ -248,6 +250,10 @@ test('six real field chapters of loyalty require a deployed companion, distinct 
       assert.equal(leftBehind.companionResidence.loyalty[0].status,'active',
         'companion left behind cannot earn loyalty from a victorious mission');
       save=leftBehind;
+      const mismatchedRun=loyaltyHunt(save,id,chapter,99,5,true,'different-expedition-run');
+      assert.equal(mismatchedRun.companionResidence.loyalty[0].status,'active',
+        'a forged or stale insertion runId cannot validate the personal hunt');
+      save=mismatchedRun;
     }
     const before=JSON.stringify(save.companionResidence);
     refused(save,{type:'loyalty-respond',id,choiceId:chapter.choiceOptions[0].id});
