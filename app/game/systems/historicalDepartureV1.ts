@@ -48,6 +48,8 @@ export function historicalDepartureOnArrivalV1(save:SaveGame,nextRoutes:SpaceRou
     return none("Termine la mission encore engagée avec un Young Blood avant son départ dans le film.",false);
   if(affected.some(member=>member.refit?.stage==="funded"))
     return none("Clôture ou annule les travaux de quartier financés avant le départ du Young Blood.",false);
+  if(roster.state?.members.some(member=>historical.has(member.id)&&member.availability!=="ready"))
+    return none("Un chasseur historique est porté disparu ou encore en récupération. Résous cette situation avant d'achever le saut temporel.",false);
   const patch:HistoricalDeparturePatchV1["patch"]={};
   if((affected.length || pendingContacts.length) && residence.state){
     if(residence.state.revision>=Number.MAX_SAFE_INTEGER-1)
