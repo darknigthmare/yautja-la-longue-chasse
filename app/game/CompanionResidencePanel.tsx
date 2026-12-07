@@ -168,7 +168,8 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
   const loyaltyRoom = site === 'personal' ? 'clan-archives' : 'archives';
-  const canDebrief = ready && stationId === loyaltyRoom && member?.relation === 'active' && !member.deployment;
+  const canDebrief = ready && stationId === loyaltyRoom && member?.relation === 'active' && !member.deployment &&
+    companionResidenceAvailability(controlled.save, member) === 'ready';
   const availability = member ? companionResidenceAvailability(save, member) : definition.source === 'triad'
     ? save.expeditionRoster?.members.find(entry => entry.id === definition.id)?.availability ?? 'missing' : 'ready';
   const oldTriad = definition.source === 'triad' ? save.expeditionRoster?.members.find(entry => entry.id === definition.id) : null;
