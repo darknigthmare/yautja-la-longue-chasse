@@ -155,3 +155,48 @@ test("three sabotage methods use distinct clocks and hazards on the same origina
     assert.ok(state.hazards.every(x => x.at > state.route[0].to && x.at < state.route.at(-1).from));
   }
 });
+
+test("only real surviving enemies generate physical return contacts on their original decks", () => {
+  const real = { id: "crew-01", kind: "human", archetype: "crew", x: 1300,
+    health: 75, maxHealth: 100, damage: 16 };
+  const invalid = [{ ...real, id: "fallen", health: 0 },
+    { ...real, id: "outside", x: -40 }, { ...real, id: "crew-01" }];
+  const a = m.prepareBoardingReturnV2(DECKS, 7, "stealth", 0, undefined, [real, ...invalid]);
+  assert.deepEqual(a.contacts.map(c => c.id), ["crew-01"]);
+  assert.equal(a.contacts[0].at, 3100 - real.x);
+  assert.equal(a.contacts[0].status, "active");
+  assert.equal(m.prepareBoardingReturnV2(DECKS, 7, "stealth").contacts.length, 0,
+    "no live testimony means no fabricated rear guard");
+});
+
+test("human survivors can be passed under cloak; Yautja survivors are not fooled by optical cloaking alone", () => {
+  const target = { id: "survivor", kind: "human", archetype: "crew", x: 1300,
+    health: 70, maxHealth: 100, damage: 15 };
+  const human = m.prepareBoardingReturnV2(DECKS, 8, "stealth", 0, undefined, [target]);
+  const position = human.contacts[0].at - 36;
+  const escaped = m.stepBoardingEscapeV2({ ...human, progress: position }, { forward: true, sprint: true, cloak: true }, .1);
+  assert.equal(escaped.contacts[0].status, "evaded");
+  assert.equal(escaped.integrity, 100);
+  const hunter = m.prepareBoardingReturnV2(DECKS, 8, "stealth", 0, undefined,
+    [{ ...target, kind: "yautja" }]);
+  const blocked = m.stepBoardingEscapeV2({ ...hunter, progress: position }, { forward: true, sprint: true, cloak: true }, .1);
+  assert.equal(blocked.contacts[0].status, "active");
+  assert.ok(blocked.progress < hunter.contacts[0].at);
+});
+
+test("a surviving enemy can be repelled during the retreat without extra trophies or invented kills", () => {
+  let state = m.prepareBoardingReturnV2(DECKS, 13, "stealth", 0, undefined,
+    [{ id: "human-3", kind: "human", archetype: "crew", x: 1300,
+      health: 50, maxHealth: 100, damage: 2 }]);
+  for (let frame = 0; frame < 1800 && state.status === "running"; frame++) {
+    state = m.stepBoardingEscapeV2(state, { forward: true, sprint: true, repel: true }, 0.1);
+  }
+  assert.equal(state.status, "docked");
+  assert.equal(state.contacts[0].status, "repelled");
+  assert.equal(m.boardingEscapeDockedV2(state), true);
+  assert.deepEqual(m.resolveBoardingDepartureV2(base, "claim", "stealth", state).returnContactsV3,
+    { evaded: 0, repelled: 1 });
+  const tampered = { ...state, contacts: state.contacts.map(x => ({ ...x, status: "active" })) };
+  assert.equal(m.boardingEscapeDockedV2(tampered), false, "an unresolved hostile cannot be skipped");
+  assert.throws(() => m.resolveBoardingDepartureV2(base, "claim", "stealth", tampered));
+});

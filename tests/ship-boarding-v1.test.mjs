@@ -277,3 +277,17 @@ test("stealth does not create artificial patrol damage before an actual raised a
   assert.ok(alerted.hazards.every(x => ["security", "bulkhead", "sentry"].includes(x.kind)));
   assert.equal(alerted.hostileAlerts, 3);
 });
+
+test("real end-of-hunt survivors pass through without resurrecting invalid or defeated enemies", () => {
+  const exposed = [
+    { id: "sentinel-1", kind: "human", archetype: "crew-guard", x: 1300, health: 60, maxHealth: 100, damage: 9 },
+    { id: "sentinel-2", kind: "yautja", archetype: "hunter", x: 1600, health: 0, maxHealth: 100, damage: 18 },
+  ];
+  const report = m.shipBoardingOutcomeV1({ outcome: "success", honorEvents: [],
+    boardingHostilesV3: exposed }, "attack");
+  assert.deepEqual(report.survivingHostilesV3, [exposed[0]]);
+  assert.equal(report.outcome, "captured");
+  const invalid = m.shipBoardingOutcomeV1({ outcome: "success", honorEvents: [],
+    boardingHostilesV3: [{ ...exposed[0], health: NaN }] }, "attack");
+  assert.deepEqual(invalid.survivingHostilesV3, []);
+});

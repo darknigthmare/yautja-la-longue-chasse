@@ -77,3 +77,16 @@ test("real hostile alerts are optional on old journals, bounded and never fabric
   assert.equal(m.inspectShipBoardingJournalV2(old, owner).status, "valid");
   assert.equal(old.entries[0].hostileAlertsV2, undefined);
 });
+
+test("V3 journal admits genuine hostile-contact outcomes while preserving previous save formats", () => {
+  const report = { outcome: "extracted", shipFate: "spared", approach: "stealth",
+    dishonour: 0, hostileAlertsV2: 2, returnContactsV3: { evaded: 1, repelled: 2 } };
+  const history = m.appendShipBoardingJournalV2(null, owner, event(21, report, 10));
+  assert.ok(history);
+  assert.equal(history.entries[0].contactsEvadedV3, 1);
+  assert.equal(history.entries[0].contactsRepelledV3, 2);
+  assert.equal(m.inspectShipBoardingJournalV2(history, owner).status, "valid");
+  const forged = structuredClone(history);
+  forged.entries[0].contactsRepelledV3 = 45;
+  assert.equal(m.inspectShipBoardingJournalV2(forged, owner).status, "invalid-save");
+});

@@ -177,3 +177,26 @@ risques de réacteur.
 
 Ces assertions de simulation ne remplacent pas un parcours navigateur,
 un contrôle de collision dans HuntCanvas ou une revue artistique.
+
+## V3 — continuité des ennemis réellement survivants
+
+Le résultat de `HuntCanvas` fournit désormais uniquement les unités hostiles
+encore **vivantes et actives** à la fin de l'aller : identifiant, espèce,
+archétype, position exacte sur le pont, santé et dégâts. La transition
+génère jusqu'à huit contacts d'évacuation depuis ces unités, en inversant
+les coordonnées de la même coque. Aucun adversaire mort n'est ressuscité.
+
+Le joueur peut repousser un survivant avec F/X maintenu, sans nouvel
+octroi de trophée ou de mise à mort enregistrée. Un humain peut être
+contourné au camouflage ; une créature ou un Yautja ne devient pas
+automatiquement aveugle au camouflage optique. Un hostile non résolu
+bloque le passage jusqu'à son esquive ou son recul. Les tests vérifient
+la provenance des contacts, les interactions et le refus d'une victoire
+avec un adversaire actif sauté.
+
+La sauvegarde enregistre seulement les nombres de contacts réellement
+contournés ou repoussés dans le journal V2, pas les états complets des
+acteurs. **Limite :** les confrontations de retour forment un mini-moteur
+de contrôle simplifié. Ce n'est pas encore la même IA tactique / animation
+de combat que `HuntCanvas` : acteurs, pathfinding et blessures corps
+complets restent à raccorder à un système de persistance d'instance.
