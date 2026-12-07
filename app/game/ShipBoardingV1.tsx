@@ -172,7 +172,6 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       data-direction={direction}>
       <Suspense fallback={<p role="status">Activation de la surcharge, ouverture des issues de secours…</p>}>
         <ShipBoardingEscapeV9 plan={interior} approach={approach}
-          reducedMotion={props.huntAccessibility?.reducedMotion ?? false}
           onComplete={finishEvacuation} />
       </Suspense>
     </section>;
