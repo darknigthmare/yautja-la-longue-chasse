@@ -4,7 +4,7 @@ import type { HunterAppearance, Loadout } from "../types";
  * Two ORIGINAL Yautja cadets. Their recruitments are owned by the existing
  * companionResidence network. This is a safe runtime fallback using the
  * project's six native body morphs; it is NOT a certified new 1:1 sprite pack.
- * Field duty and the six loyalty chapters remain separate production tasks.
+ * Field deployment uses the existing triad/extraction engine after an earned accord and installed berth. Six loyalty chapters and XP remain separate production tasks.
  */
 export const ACOLYTE_PROFILES_V1 = [
   { id: "cadet-sable", name: "Saar-Kesh", discipline: "Pisteur", bodyMorph: "young", skinId: "ochre-mottle",
