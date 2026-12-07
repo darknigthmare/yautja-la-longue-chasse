@@ -8109,6 +8109,9 @@ function damageEnemy(
   spawnGore(state, enemy, "kill");
   state.kills += 1;
   if (enemy.boss) {
+    // A real lethal hit overrides a pending escape. No stale flight warning,
+    // imaginary escaped target or post-mort return is allowed.
+    state.preyFlightV1 = null;
     state.energyWeaponsLocked = false;
     state.bossDefeatedAt = state.elapsed;
     state.phase = "trophy";
