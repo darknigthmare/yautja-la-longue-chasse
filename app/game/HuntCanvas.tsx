@@ -6378,6 +6378,33 @@ function renderGame(
     context.fillText("LIGNÉE", 0, -101);
     context.restore();
   }
+  // SYS-01 R4: a last-known biomask coordinate, not a live enemy locator.
+  // It appears only after the actual reconnaissance stage and vanishes once
+  // the Apex is scanned again. The player must physically cross the route.
+  if (!state.customLevel && state.phase === "target" &&
+      !state.boss.scanned && state.preyPreviousV1?.lastSeenR4) {
+    const known = state.preyPreviousV1.lastSeenR4;
+    const markerX = known.worldX + state.boss.width / 2;
+    if (markerX >= cameraX - 90 && markerX <= cameraX + VIEW_WIDTH + 90) {
+      const markerY = state.world.floorY - 40;
+      const pulse = 0.6 + Math.sin(state.elapsed * 3.2) * 0.18;
+      context.save();
+      context.globalAlpha = pulse;
+      context.strokeStyle = palette.accent;
+      context.lineWidth = 2;
+      context.setLineDash([4, 7]);
+      context.beginPath();
+      context.arc(markerX, markerY, 30, 0, Math.PI * 2);
+      context.stroke();
+      context.setLineDash([]);
+      context.fillStyle = palette.accent;
+      context.font = "700 11px system-ui, sans-serif";
+      context.textAlign = "center";
+      context.fillText("DERNIER CONTACT", markerX, markerY - 41);
+      context.restore();
+    }
+  }
+
   if (state.phase === "tracking" || state.phase === "target") {
     for (const node of state.scanNodes) {
       if (node.scanned) continue;
