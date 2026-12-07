@@ -4,6 +4,8 @@ import { ShipBoardingV1, type ShipBoardingV1Props } from "./ShipBoardingV1";
 import type { ShipBoardingResultV1 } from "./systems/shipBoardingV1";
 import type { ShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
 import type { BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
+import { resumeMatchesAuthoredRouteV4 } from "./systems/shipBoardingResumeV4";
+import { createShipBoardingV1 } from "./systems/shipBoardingV1";
 import { spaceTravelBoardingLaunchV1, type SpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 
 /** The hunter and settings the on-foot boarding needs, taken from the campaign save by the owner. */
@@ -33,10 +35,15 @@ export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComple
   onCheckpoint?(state: BoardingEscapeStateV2,
     decision: ShipBoardingResumeV4["decision"], base: ShipBoardingResultV1): boolean;
 }) {
+  const restored = resume && contact.direction === "attack" &&
+    resumeMatchesAuthoredRouteV4(resume, createShipBoardingV1({
+      direction: contact.direction, shipClassId: contact.shipClassId, seed: contact.seed,
+      enemyName: contact.shipName, approach: resume.approach,
+    }).briefing.decks) ? resume : null;
   return <div data-space-travel-boarding={contact.direction} data-contact-id={contact.contactId}
     style={{ position: "fixed", inset: 0, zIndex: 2147483000, overflow: "auto", background: "#05080a" }}>
     <ShipBoardingV1 {...spaceTravelBoardingLaunchV1(contact)} {...hunter}
-      resume={resume} onEscapeCheckpoint={onCheckpoint}
+      resume={restored} onEscapeCheckpoint={onCheckpoint}
       onComplete={onComplete} onExit={onExit} />
   </div>;
 }
