@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'app/game/systems/historicalCompanionDeadlinesV13.ts'
+      - 'app/game/systems/companionResidence.ts'
+      - 'app/game/systems/historicalYoungBloodsV1.ts'
       - 'app/game/systems/temporalDepartureWarningV1.ts'
       - 'app/game/CompanionResidencePanel.tsx'
       - 'app/game/TemporalDepartureDialogV1.tsx'
@@ -15,6 +17,8 @@ on:
     branches: [docs/ownership-customization-alignment-20261207]
     paths:
       - 'app/game/systems/historicalCompanionDeadlinesV13.ts'
+      - 'app/game/systems/companionResidence.ts'
+      - 'app/game/systems/historicalYoungBloodsV1.ts'
       - 'app/game/systems/temporalDepartureWarningV1.ts'
       - 'app/game/CompanionResidencePanel.tsx'
       - 'app/game/TemporalDepartureDialogV1.tsx'
