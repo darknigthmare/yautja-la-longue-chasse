@@ -1,5 +1,9 @@
 "use client";
 
+import { sampleYautjaFaceV267, type YautjaFaceCueV267, type YautjaFaceSampleV267 } from "./facialPerformanceV267";
+import { composeYautjaFacialRasterV267 } from "./facialCanvasV267";
+import { sampleYautjaCloakV267, yautjaCloakStyleForMaskV267, yautjaMaskFlashV267, yautjaMaskHasLensesV267 } from "./biomaskStealthEffectsV267";
+
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone,
@@ -448,6 +452,10 @@ type Action =
   | "weaponNext"
   | "aim"
   | "mask"
+  | "maskFlash"
+  | "yautjaClick"
+  | "yautjaGrowl"
+  | "yautjaRoar"
   | "scan"
   | "wristcompTrack"
   | "cloak"
@@ -517,6 +525,10 @@ interface PlayerState extends Vec2 {
   weaponAmmo: [number, number];
   cloaked: boolean;
   maskOn: boolean;
+  /** Cosmetic timestamps use the pause-safe hunt clock. */
+  cloakAtV267?: number;
+  maskFlashAtV267?: number;
+  faceCueV267?: { cue: YautjaFaceCueV267; at: number };
   aiming: boolean;
   aimAngle: number;
   aimPoint: Vec2;
@@ -858,6 +870,7 @@ function toggleHunterMask(state: GameState, appearance: HunterAppearance): void 
     return;
   }
   state.player.maskOn = !state.player.maskOn;
+  if (state.player.maskOn) state.player.maskFlashAtV267 = state.elapsed;
   announce(state, state.player.maskOn ? "Biomask verrouillé." : "Biomask retiré.", 1.4, "routine");
   queueSound(state, state.player.maskOn ? "mask-on" : "mask-off");
 }
@@ -3257,6 +3270,7 @@ function queueSound(state: GameState, sound: GameSfxId): void {
 function forceDecloak(state: GameState): boolean {
   if (!state.player.cloaked) return false;
   state.player.cloaked = false;
+  state.player.cloakAtV267 = state.elapsed;
   queueSound(state, "cloak-off");
   return true;
 }
@@ -7780,6 +7794,8 @@ function hurtPlayer(
   }
   announce(state, `Impact subi : -${Math.round(amount)} intégrité`, 1.4);
   queueSound(state, "hit");
+  player.faceCueV267 = { cue: "pain", at: state.elapsed };
+  queueSound(state, "yautja-pain");
   if (player.medicompTreatment) interruptPlayerMedicomp(state);
 
   if (player.health > 0) return;
@@ -9751,6 +9767,18 @@ function updatePlayer(
     );
   }
   if (consume(input, "mask")) toggleHunterMask(state, appearance);
+  if (consume(input, "maskFlash") && player.maskOn && yautjaMaskHasLensesV267(appearance.biomaskId)) {
+    player.maskFlashAtV267 = state.elapsed;
+    queueSound(state, "mask-flash");
+  }
+  for (const [action, cue, sound] of [
+    ["yautjaClick", "click", "yautja-click"],
+    ["yautjaGrowl", "growl", "yautja-growl"],
+    ["yautjaRoar", "roar", "yautja-roar"],
+  ] as const) if (consume(input, action)) {
+    player.faceCueV267 = { cue, at: state.elapsed };
+    queueSound(state, sound);
+  }
   updateAimState(state, input, loadout, delta, inventory, appearance);
 
   syncSecondaryTrophyAnchorsV111(state);
@@ -10092,7 +10120,10 @@ function updatePlayer(
   ) {
     playerWeapon(state, mission, loadout, inventory, appearance);
   }
-  if (consume(input, "scan") && !actionLocked) playerScan(state, mission);
+  if (consume(input, "scan") && !actionLocked) {
+    playerScan(state, mission);
+    if (player.maskOn) player.maskFlashAtV267 = state.elapsed;
+  }
   if (consume(input, "wristcompTrack") && !actionLocked) playerTrackSurvey(state);
   if (consume(input, "heal") && !actionLocked) playerHeal(state, medicompBusy);
   if (consume(input, "gearOne") && !actionLocked) {
@@ -10107,6 +10138,7 @@ function updatePlayer(
       announce(state, "Camouflage désactivé.", 1.2, "routine");
     } else if (player.energy >= 20) {
       player.cloaked = true;
+      player.cloakAtV267 = state.elapsed;
       announce(state, "Camouflage actif.", 1.2, "routine");
       queueSound(state, "cloak-on");
     } else {
