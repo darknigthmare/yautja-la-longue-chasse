@@ -3,6 +3,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ShipInteriorPlanV5 } from "./systems/shipInteriorPlanV5";
+import type { HuntTerrainPrimitiveV1 } from "./systems/huntCustomLevelV1";
 import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import {
   createShipEscapeV9, shipEscapeGatesV9, shipEscapeGuardPositionsV9,
@@ -21,11 +22,12 @@ type Key = typeof keys[number];
  * Post-escape cinematic is original code art, not footage from any film.
  */
 export default function ShipBoardingEscapeV9({
-  plan,approach,mode="sabotage",onComplete,reducedMotion=false,interactButton=1,
+  plan,approach,mode="sabotage",pressurePrimitives=[],onComplete,reducedMotion=false,interactButton=1,
 }:{
   plan:ShipInteriorPlanV5;
   approach:ShipBoardingApproachV9;
   mode?:ShipReturnModeV10;
+  pressurePrimitives?:readonly HuntTerrainPrimitiveV1[];
   onComplete:(result:{escaped:boolean;secondsLeft:number;alarmCount:number})=>void;
   reducedMotion?:boolean;
   interactButton?:number;
@@ -69,7 +71,7 @@ export default function ShipBoardingEscapeV9({
         const sprint=input.current.sprint||!!pad?.buttons[7]?.pressed;
         const interact=input.current.interact||!!pad?.buttons[interactButton]?.pressed;
         const crouch=input.current.crouch||!!pad?.buttons[0]?.pressed;
-        const result=stepShipEscapeV9(gameRef.current,{move,sprint,interact,crouch},dt,plan);
+        const result=stepShipEscapeV9(gameRef.current,{move,sprint,interact,crouch},dt,plan,pressurePrimitives);
         gameRef.current=result.state;
         setGame(result.state);
         setWarning(result.warning);
@@ -86,7 +88,7 @@ export default function ShipBoardingEscapeV9({
     };
     frame=requestAnimationFrame(advance);
     return ()=>cancelAnimationFrame(frame);
-  },[plan,interactButton,mode]);
+  },[plan,interactButton,mode,pressurePrimitives]);
   const keyOf=(raw:string):Key|null=>{
     const k=raw.toLowerCase();
     if(["arrowleft","q","a"].includes(k))return "left";
@@ -101,6 +103,16 @@ export default function ShipBoardingEscapeV9({
   const arming=game.status==="arming";
   const gates=shipEscapeGatesV9(plan);
   const guards=shipEscapeGuardPositionsV9(plan,game.elapsed);
+  const repairPads=pressurePrimitives.flatMap(primitive=>{
+    if(primitive.kind!=="vacuum-leak")return [];
+    const plate=pressurePrimitives.find(item=>
+      item.kind==="pressure-plate"&&item.id===primitive.sealPlateId);
+    return plate?[{
+      id:primitive.id,
+      x:plate.x+plate.width/2,
+      patched:game.sealedLeakTimesV10[primitive.id]!==undefined,
+    }]:[];
+  });
 
   return <section ref={root} tabIndex={0} className={styles.root}
     data-ship-escape-v9={phase} data-approach={approach} data-return-mode-v10={mode}
@@ -124,6 +136,7 @@ export default function ShipBoardingEscapeV9({
       <div className={styles.status} aria-live="off">
         <span>{mode==="intact"?"Coque ennemie laissée intacte":arming?"Surcharge non amorcée":"Réacteur T−"+Math.ceil(game.secondsLeft)+" s"}</span>
         <span>Intégrité {Math.ceil(game.health)}%</span>
+        <span data-ship-pressure-v10>Pression locale {game.pressurePercentV10}%</span>
         <span>Alerte {Math.ceil(game.alarm)}%</span>
         <span>Endurance {Math.ceil(game.stamina)}%</span>
       </div>
@@ -152,6 +165,14 @@ export default function ShipBoardingEscapeV9({
                 width:fixture.width, height:(fixture.height/720*100)+"%",
               }} />;
           })}
+          {repairPads.map(item=><div key={item.id} className={styles.pressureRepair}
+            data-pressure-repair-v10={item.id}
+            data-patched={item.patched}
+            style={{left:item.x-30}}>
+            <span>{item.patched?"PRESSION STABILISÉE":"FUITE · VANNE"}</span>
+            {game.activeRepairIdV10===item.id&&
+              <i style={{width:Math.min(100,game.repairSecondsV10/1.35*100)+"%"}}/>}
+          </div>)}
           <div className={styles.shuttle} style={{left:game.shuttleX-50}}>
             <span>◀ TON VAISSEAU</span>
           </div>
@@ -172,10 +193,10 @@ export default function ShipBoardingEscapeV9({
         </div>
       </div>
       <p className={styles.help}>{mode==="intact"
-        ? "Rejoins réellement ta navette à gauche sans détruire le vaisseau ennemi. Marche discrètement pour contourner les patrouilles. Maintiens C / Ctrl pour te baisser, Maj pour courir, E pour forcer un sas : l'alerte et les blessures restent possibles."
+        ? "Rejoins réellement ta navette à gauche sans détruire le vaisseau ennemi. Marche discrètement et maintiens C / Ctrl pour te baisser, Maj pour courir. E force un sas ou colmate une fuite près de sa vanne : l'alerte et les blessures restent possibles."
         : arming
         ? "Maintiens d'abord E / Interagir au cœur du réacteur pour amorcer la surcharge. Le chrono ne démarre qu'après la pose."
-        : "Rejoins ta navette à gauche, avant la destruction. ←/→ ou Q/D : marcher, C : se baisser, Maj : sprinter. Maintiens E près d'un sas pour le déverrouiller. Les gardes, les fuites et la surcharge infligent des dégâts."}</p>
+        : "Rejoins ta navette à gauche avant la destruction. ←/→ ou Q/D : marcher, C : se baisser, Maj : sprinter. Maintiens E à un sas pour le déverrouiller ou près d'une vanne pour colmater une fuite. L'air peut manquer au-delà des cloisons ouvertes."}</p>
       <div className={styles.controls}>
         {keys.map(name=><button type="button" key={name}
           aria-label={{left:"Marcher vers la gauche",right:"Marcher vers la droite",
