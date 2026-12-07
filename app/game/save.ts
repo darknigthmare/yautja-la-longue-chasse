@@ -1,5 +1,6 @@
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
 import { huntCargoWasExtractedV1, normalizeConfirmedHuntRetreatV1 } from "./systems/huntRetreatV1";
+import { normalizePreyContinuityV1 } from "./systems/huntPreyContinuityV1";
 import {
   HONOR_RANK_THRESHOLDS_V166,
   LEGACY_REPLAY_HONOR_RULES_V35,
@@ -855,11 +856,13 @@ function normalizeMissionProgress(
     : null;
   const attempts = nonNegativeInteger(source.attempts, fallback.attempts);
   const lastPhysicalRetreatV1 = normalizeConfirmedHuntRetreatV1(source.lastPhysicalRetreatV1, attempts);
+  const preyContinuityV1 = normalizePreyContinuityV1(source.preyContinuityV1, mission.trophy.id, attempts);
 
   return {
     status,
     attempts,
     ...(lastPhysicalRetreatV1 ? { lastPhysicalRetreatV1 } : {}),
+    ...(preyContinuityV1 ? { preyContinuityV1 } : {}),
     completions: nonNegativeInteger(
       source.completions,
       fallback.completions,
@@ -2939,10 +2942,18 @@ export function applyMissionResult(
       : undefined,
   );
   const physicalRetreatConfirmedV1 = result.outcome === "abandoned" && result.physicalExtractionV1 === true;
+  // The target's observed wounds/death persist after failure; loot and honor
+  // are still governed separately by the actual physical return.
+  const confirmedPreyV1 = result.outcome !== "success"
+    ? normalizePreyContinuityV1(result.preyContinuityV1, mission.trophy.id, previous.attempts + 1)
+    : null;
+  const nextPreyV1 = confirmedPreyV1?.sourceAttempt === previous.attempts ? confirmedPreyV1 : previous.preyContinuityV1;
   const baseProgress: MissionProgress = {
     ...previous,
     attempts: previous.attempts + 1,
     lastPlayedAt: completedAt,
+    ...(result.outcome === "success" ? { preyContinuityV1: undefined } :
+      nextPreyV1 ? { preyContinuityV1: nextPreyV1 } : {}),
     ...(physicalRetreatConfirmedV1 ? {
       lastPhysicalRetreatV1: {
         at: completedAt,

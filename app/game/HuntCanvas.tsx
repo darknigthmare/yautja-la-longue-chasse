@@ -232,6 +232,10 @@ import {
   type TrophyVictoryState,
 } from "./systems/trophyRitual";
 import { huntRetreatRefusalV1, physicalHuntRetreatCompletedV1, huntRetreatCheckpointValidV1 } from "./systems/huntRetreatV1";
+import {
+  normalizePreyContinuityV1, preyContinuityFromContactV1, preyContinuityEnabledV1, preyEncounterPositionV1,
+  stepPreyFlightV1, validPreyFlightV1, type PreyContinuityV1, type PreyFlightV1,
+} from "./systems/huntPreyContinuityV1";
 import { drawMudFootstep, drawWorldHazard } from "./worldHazardRendering";
 import { drawAcheronRefraction } from "./acheronRefraction";
 import { canReadHeritageFieldMarkerV152, heritageFieldMarkerV152, type HeritageFieldMarkerV152 } from "./systems/heritageFieldV152";
@@ -394,6 +398,8 @@ interface HuntCanvasProps {
   /** Session identity is renewed when ownership of a suspended hunt is claimed. */
   insertionRunId?: string;
   insertionShipId?: ShipId;
+  /** SYS-01: previous encounter's Apex evidence from the same campaign. */
+  preyContinuityV1?: PreyContinuityV1 | null;
   loadout: Loadout;
   inventory: PlayerInventory;
   difficulty: DifficultyId;
@@ -729,6 +735,10 @@ interface MissionCheckpointPayload {
   trophyCarried: boolean;
   /** SYS-01: an active physical retreat without an Apex trophy (checkpointed). */
   retreatRequestedV1?: boolean;
+  /** SYS-01 R3 flight is preserved in the same hunt checkpoint. */
+  preyFlightV1?: PreyFlightV1 | null;
+  preyEscapeCountV1?: number;
+  preyReengagedV1?: boolean;
   trophyRitual: TrophyRitualState | null;
   trophyVictory: TrophyVictoryState | null;
   dropShip: DropShipState | null;
@@ -939,6 +949,8 @@ interface GameState {
   huntRites: RitesOfHuntV77;
   riteMenuCorpseId: string | null;
   riteOperationDamageStart: number | null;
+  /** Read-only entry memory. Recreate only on a fresh campaign attempt. */
+  preyPreviousV1?: PreyContinuityV1 | null;
   phase: HuntPhase;
   paused: boolean;
   elapsed: number;
@@ -996,6 +1008,10 @@ interface GameState {
   trophyCarried: boolean;
   /** SYS-01: an active physical retreat without an Apex trophy (checkpointed). */
   retreatRequestedV1?: boolean;
+  /** SYS-01 R3 flight is preserved in the same hunt checkpoint. */
+  preyFlightV1?: PreyFlightV1 | null;
+  preyEscapeCountV1?: number;
+  preyReengagedV1?: boolean;
   trophyRitual: TrophyRitualState | null;
   trophyVictory: TrophyVictoryState | null;
   dropShip: DropShipState | null;
@@ -1615,8 +1631,13 @@ function makeGameState(
   insertionRunId?: string,
   insertionShipId?: ShipId,
   customLevel: HuntCustomLevelV1 | null = null,
+  preyContinuity?: PreyContinuityV1 | null,
 ): GameState {
   const exploration = normalizeExplorationProgress(explorationProgress);
+  const oldPrey = !customLevel && preyContinuityEnabledV1(mission.id) && typeof ecologyRunSeed === "number" &&
+    Number.isSafeInteger(ecologyRunSeed) && ecologyRunSeed >= 0
+    ? normalizePreyContinuityV1(preyContinuity, mission.trophy.id, ecologyRunSeed)
+    : null;
   const world = customLevel ? resolveHuntWorldV1(mission.id, exploration, customLevel)
     : applyExplorationWorld(worldBlueprintFor(mission.id), exploration);
   const armor = effectiveArmorStats(
@@ -1709,6 +1730,7 @@ function makeGameState(
   const harvest = harvestInventoryForV112(inventory);
   const state: GameState = {
     customLevel,
+    preyPreviousV1: oldPrey,
     insertion: createHuntInsertion(insertionPlan, huntRitesRunIdV77(mission.id, ecologyRunSeed), world),
     insertionRunId: insertionRunId ?? huntRitesRunIdV77(mission.id, ecologyRunSeed),
     insertionShipId,
@@ -1894,6 +1916,9 @@ function makeGameState(
     trophyExtraction: 0,
     trophyCarried: false,
     retreatRequestedV1: false,
+    preyFlightV1: null,
+    preyEscapeCountV1: oldPrey?.escapeCount ?? 0,
+    preyReengagedV1: false,
     trophyRitual: null,
     trophyVictory: null,
     dropShip: null,
@@ -1932,6 +1957,23 @@ function makeGameState(
   }
   spawnEligibleWaves(state, mission, difficulty, "start", null);
   applyHuntInsertion(state, mission, difficulty);
+  if (oldPrey) {
+    // The target stays the SAME individual in the SAME authored world;
+    // a flight relocates its patrol, never invents an off-world spawn.
+    state.boss.x = preyEncounterPositionV1(oldPrey, state.boss.patrolLeft, state.boss.patrolRight);
+    state.boss.y = state.world.floorY - state.boss.height - oldPrey.floorOffset;
+    state.boss.knockbackRestY = state.boss.y;
+    state.boss.lastTrackX = state.boss.x;
+    state.boss.riteIntegrityLossV112 = oldPrey.anatomyLoss;
+    state.boss.health = oldPrey.disposition === "unclaimed" ? 0 :
+      Math.max(1, state.boss.maxHealth * oldPrey.healthFraction);
+    if (oldPrey.disposition === "unclaimed") {
+      // The unclaimed body remains dead until the usual search and secondary
+      // objectives reveal the exact corpse for its final harvest.
+      state.boss.alive = false;
+      state.boss.riteFallVelocity = 0;
+    }
+  }
   return state;
 }
 
@@ -2305,6 +2347,9 @@ function captureCheckpoint(
     trophyExtraction: state.trophyExtraction,
     trophyCarried: state.trophyCarried,
     retreatRequestedV1: state.retreatRequestedV1 === true,
+    preyFlightV1: state.preyFlightV1 ? { ...state.preyFlightV1 } : null,
+    preyEscapeCountV1: state.preyEscapeCountV1 ?? 0,
+    preyReengagedV1: state.preyReengagedV1 === true,
     trophyRitual: cloneTrophyRitual(state.trophyRitual),
     trophyVictory: state.trophyVictory ? { ...state.trophyVictory } : null,
     dropShip: state.dropShip ? { ...state.dropShip } : null,
@@ -2663,6 +2708,15 @@ function deserializeActiveHuntCheckpoint(
     dropShipPhase: isJsonObject(checkpoint.dropShip) && typeof checkpoint.dropShip.phase === "string"
       ? checkpoint.dropShip.phase : null,
   })) return null;
+  if ((checkpoint.preyFlightV1 !== undefined && checkpoint.preyFlightV1 !== null &&
+        !validPreyFlightV1(checkpoint.preyFlightV1)) ||
+      (checkpoint.preyEscapeCountV1 !== undefined &&
+        (!Number.isSafeInteger(checkpoint.preyEscapeCountV1) ||
+          (checkpoint.preyEscapeCountV1 as number) < 0 ||
+          (checkpoint.preyEscapeCountV1 as number) > 2)) ||
+      (checkpoint.preyReengagedV1 !== undefined && typeof checkpoint.preyReengagedV1 !== "boolean") ||
+      (isJsonObject(checkpoint.preyFlightV1) && checkpoint.preyFlightV1.phase === "escaped" &&
+        (checkpoint.retreatRequestedV1 !== true || checkpoint.phase !== "extraction"))) return null;
   if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
   if (checkpoint.huntRites !== undefined) {
     const raw = checkpoint.huntRites;
@@ -2931,6 +2985,9 @@ function restoreCheckpoint(
     trophyExtraction: checkpoint.trophyExtraction,
     trophyCarried: checkpoint.trophyCarried,
     retreatRequestedV1: checkpoint.retreatRequestedV1 === true,
+    preyFlightV1: checkpoint.preyFlightV1 ? { ...checkpoint.preyFlightV1 } : null,
+    preyEscapeCountV1: checkpoint.preyEscapeCountV1 ?? state.preyEscapeCountV1 ?? 0,
+    preyReengagedV1: checkpoint.preyReengagedV1 === true,
     trophyRitual: cloneTrophyRitual(checkpoint.trophyRitual),
     trophyVictory: checkpoint.trophyVictory
       ? { ...checkpoint.trophyVictory }
@@ -3354,6 +3411,14 @@ function currentObjective(
       };
     }
   }
+  if (state.preyFlightV1?.phase === "warning" || state.preyFlightV1?.phase === "running") {
+    return {
+      title: "Cible Apex : fuite imminente",
+      detail: state.preyFlightV1.phase === "warning"
+        ? "La proie blessée cherche une sortie. Prépare une interception avant qu'elle ne parte."
+        : "La proie court vers la limite de l'arène. Rattrape-la ou elle laissera une piste pour la prochaine chasse.",
+    };
+  }
   if (state.phase === "tracking") {
     const done = state.scanNodes.filter((node) => node.scanned).length;
     return {
@@ -3676,6 +3741,25 @@ function resultFor(
     carriesApexTrophy: state.trophyCarried,
   });
   const cargoDelivered = outcome === "success" || physicalRetreat;
+  const completedAt = new Date().toISOString();
+  const extractedAttempt = Number(state.huntRites.runId.slice(mission.id.length + 1));
+  // A witnessed injury, flight or corpse is a world fact, even when the
+  // hunter fails or gives up before returning. Trophies/cargo still require
+  // the *separate* physical extraction receipt.
+  const contact = outcome !== "success" && !state.customLevel &&
+    preyContinuityEnabledV1(mission.id) && Number.isSafeInteger(extractedAttempt)
+    ? preyContinuityFromContactV1({
+        targetId: mission.trophy.id, sourceAttempt: extractedAttempt,
+        active: state.boss.active, alive: state.boss.alive,
+        escaped: state.preyFlightV1?.phase === "escaped",
+        health: state.boss.health, maxHealth: state.boss.maxHealth,
+        x: state.boss.x, patrolLeft: state.boss.patrolLeft, patrolRight: state.boss.patrolRight,
+        floorOffset: Math.max(0, state.world.floorY - state.boss.y - state.boss.height),
+        anatomyLoss: state.boss.riteIntegrityLossV112 ?? 0,
+        escapeCount: state.preyEscapeCountV1 ?? 0,
+        scanned: state.boss.scanned, observedAt: completedAt,
+      })
+    : null;
   if (outcome === "success") {
     resolveMissionHonorRules(state, mission);
   }
@@ -3735,6 +3819,7 @@ function resultFor(
     difficultyId: difficulty,
     outcome,
     ...(physicalRetreat ? { physicalExtractionV1: true } : {}),
+    ...(contact ? { preyContinuityV1: contact } : {}),
     score,
     elapsedSeconds: Math.round(state.elapsed),
     completedObjectiveIds: [...state.completedObjectives],
@@ -3765,7 +3850,7 @@ function resultFor(
     ],
     secondWindUsed: state.secondWindUsed,
     ...(state.heavyWearHitsV146?.length ? { wearV146: { heavyPieces: [...state.heavyWearHitsV146] } } : {}),
-    completedAt: new Date().toISOString(),
+    completedAt,
   };
 }
 
@@ -8019,6 +8104,7 @@ function damageEnemy(
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
   enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source);
   enemy.health -= appliedAmount;
+  if (enemy.boss && appliedAmount > 0) state.preyReengagedV1 = true;
   enemy.hitFlash = 0.12;
   spawnGore(state, enemy, "hit");
 
@@ -8055,6 +8141,9 @@ function damageEnemy(
   spawnGore(state, enemy, "kill");
   state.kills += 1;
   if (enemy.boss) {
+    // A real lethal hit overrides a pending escape. No stale flight warning,
+    // imaginary escaped target or post-mort return is allowed.
+    state.preyFlightV1 = null;
     state.energyWeaponsLocked = false;
     state.bossDefeatedAt = state.elapsed;
     state.phase = "trophy";
@@ -9379,6 +9468,16 @@ function updateObjectiveFlow(
   );
   if (supportReady && !waveSpawnsPending && !state.boss.active) {
     state.boss.active = true;
+    if (!state.boss.alive && state.preyPreviousV1?.disposition === "unclaimed") {
+      // Previously defeated body: complete the usual terrain and supporting
+      // objectives before allowing the rite, without killing it a second time.
+      state.phase = "trophy";
+      state.bossDefeatedAt = 0;
+      completeObjective(state, mission, objectiveByKind(mission, "boss")?.id);
+      announce(state,
+        "La dépouille non récupérée est retrouvée. Rejoins-la pour le rite du trophée.", 5, "narrative");
+      return;
+    }
     announce(
       state,
       state.customLevel ? `Cible détectée : ${mission.boss.name}.` : `Cible Apex détectée : ${mission.boss.name}.`,
@@ -11109,6 +11208,47 @@ function updateBoss(
     );
   if (bossReacting && !persistentHazardNeedsTick) return;
 
+  // SYS-01 R3: two source-compatible prey types can withdraw visibly. The
+  // warning and run consume real frames; the player may kill the prey before
+  // it reaches the arena boundary. Other Apex mechanics are unchanged.
+  const preyFlight = stepPreyFlightV1(state.preyFlightV1 ?? null, {
+    missionId: mission.id,
+    enabled: !state.customLevel && boss.alive && boss.active &&
+      (state.phase === "target" || state.preyFlightV1 !== null),
+    damagedAfterContact: state.preyReengagedV1 === true,
+    escapeCount: state.preyEscapeCountV1 ?? 0,
+    healthFraction: boss.health / boss.maxHealth,
+    x: boss.x, left: boss.patrolLeft, right: boss.patrolRight,
+    speed: boss.moveSpeed, deltaSeconds: delta,
+  });
+  state.preyFlightV1 = preyFlight.state;
+  if (preyFlight.started) announce(state,
+    mission.id === "jungle-vey"
+      ? "La commandante cherche une issue : intercepte sa retraite avant le périmètre."
+      : "La créature blessée prépare sa fuite. Bloque sa route avant le terrier.",
+    3.5, "tactical");
+  if (preyFlight.state?.phase === "warning" || preyFlight.state?.phase === "running") {
+    boss.pendingAttackId = null;
+    boss.telegraph = 0;
+    boss.velocityX = delta > 0 ? preyFlight.moveX / delta : 0;
+    if (preyFlight.moveX !== 0) {
+      boss.x += preyFlight.moveX;
+      boss.facing = preyFlight.state.direction;
+      emitEnemyFootprint(state, boss);
+    }
+    if (preyFlight.escaped) {
+      state.preyEscapeCountV1 = Math.min(2, (state.preyEscapeCountV1 ?? 0) + 1);
+      boss.active = false;
+      state.retreatRequestedV1 = true;
+      state.phase = "extraction";
+      state.dropShip ??= createDropShipArrival();
+      announce(state,
+        "La proie s'est échappée du secteur de combat. Rejoins le vaisseau : sa piste restera dans les archives.",
+        5, "narrative");
+    }
+    return;
+  }
+
   const difficultyDef = DIFFICULTY_BY_ID[difficulty];
   const bossRestrained = boss.restrainedUntil > state.elapsed;
   if (bossRestrained) {
@@ -12608,6 +12748,7 @@ export default function HuntCanvas({
   insertionPlan,
   insertionRunId,
   insertionShipId,
+  preyContinuityV1,
   loadout,
   inventory,
   difficulty,
@@ -12645,6 +12786,7 @@ export default function HuntCanvas({
   const [frozenHeavyWear] = useState(() => ({ ...heavyWearV146 }));
   const [frozenCustomLevel] = useState(() => customLevel ?? null);
   const isShipBoardingHost = frozenCustomLevel?.id.startsWith("ship-boarding-") === true;
+  const [frozenPreyContinuityV1] = useState(() => preyContinuityV1 ?? null);
   const [frozenInsertion] = useState(() => normalizePlanetInsertionPlan(insertionPlan) ?? { ...DEFAULT_PLAN });
   const [frozenHound] = useState(() => {
     if (!houndV147 || houndV147.condition !== "ready") return null;
@@ -12870,6 +13012,7 @@ export default function HuntCanvas({
       insertionRunId,
       frozenInsertionShipId,
       frozenCustomLevel,
+      frozenPreyContinuityV1,
     );
     game.huntAccessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     if (frozenHound) attachHoundV147(game, frozenHound);
@@ -13511,6 +13654,7 @@ export default function HuntCanvas({
             game.insertionRunId,
             game.insertionShipId,
             game.customLevel,
+            frozenPreyContinuityV1,
           );
       if(input.accessibility){
         game.huntAccessibility=input.accessibility;
@@ -13969,6 +14113,7 @@ export default function HuntCanvas({
     frozenHound,
     frozenHeavyWear,
     frozenCustomLevel,
+    frozenPreyContinuityV1,
     hardcoreHunt,
     insertionRunId,
     activeBindings,
