@@ -122,7 +122,8 @@ export default function InterstellarAtlasV2({
                   <p>{site.description}</p>
                   <small>Menace {site.difficulty}/4 · {site.kind === "memory"
                     ? "Épreuve d'archive" : site.kind === "planet"
-                      ? "Planète du registre" : site.kind === "station" ? "Station" : "Épave originale"}</small>
+                      ? "Planète du registre" : site.kind === "station" ? "Station" :
+                      site.kind === "ship" ? "Navire à aborder" : "Épave originale"}</small>
                   <button type="button" disabled={!onLocateHunt}
                     onClick={() => onLocateHunt?.(site.systemId, site.anchorBodyId)}
                     data-locate-space-hunt={site.id}>Voir cette chasse sur la carte stellaire</button>
