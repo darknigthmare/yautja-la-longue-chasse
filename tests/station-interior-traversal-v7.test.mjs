@@ -105,7 +105,7 @@ test("assisted routing still requires a separate physical door action",()=>{
   assert.match(src,/stationWalkRouteV7/);
   assert.match(src,/stationWalkStepV7/);
   assert.match(src,/autoRoute\.current/);
-  assert.match(src,/onEnterRoom\(target\)/);
+  assert.match(src,/onEnterRoom\(target,positionRef\.current\)/);
   assert.match(src,/confirme l'entrée au sas/);
   assert.match(src,/setGuidance/);
 });
