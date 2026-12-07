@@ -1,4 +1,5 @@
 "use client";
+import { huntCargoWasExtractedV1 } from "./systems/huntRetreatV1";
 import {importWarHeroHunterV116} from "./systems/clanWarHeroContractV116";
 import { applyResidenceActionV149, emptyResidenceV149, houseForBuildingV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149, type ResidenceActionV149 } from "./systems/residenceV149";
 import ResidencePanelV149 from "./ResidencePanelV149";
@@ -4628,7 +4629,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         if (activeHuntSessionRef.current) setPendingHuntResult({ result, returnToDeck });
         return;
       }
-      const delivery=deliverHarvestV112(saveRef.current,result.specimensV112,result.toolUseIdsV112,result.outcome==="success",result.missionId,result.harvestEncounterRunV112);
+      const delivery=deliverHarvestV112(saveRef.current,result.specimensV112,result.toolUseIdsV112,huntCargoWasExtractedV1(result),result.missionId,result.harvestEncounterRunV112);
       if(!delivery.ok) {
         setPendingHuntResult({result,returnToDeck});setToast(delivery.reason);return;
       }
@@ -7985,13 +7986,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             <p className="eyebrow">
               {lastResult.outcome === "success"
                 ? "Chasse accomplie"
-                : "Chasse interrompue"}
+                : lastResult.physicalExtractionV1 ? "Repli confirmé — sans victoire Apex" : "Chasse interrompue"}
             </p>
             <h1 id="debrief-title">{selectedMission.targetName}</h1>
             <p>
               {lastResult.outcome === "success"
                 ? selectedMission.debrief.success
-                : selectedMission.debrief.failureHint}
+                : lastResult.physicalExtractionV1
+                  ? "Le chasseur a regagné son vaisseau. Les prélèvements et prises secondaires réellement embarqués sont conservés ; la cible et les récompenses Apex restent à conquérir."
+                  : selectedMission.debrief.failureHint}
             </p>
             {lastResult.outcome === "success" &&
               selectedMission.debrief.nextLead && (

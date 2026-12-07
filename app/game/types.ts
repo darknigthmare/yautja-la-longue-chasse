@@ -601,6 +601,8 @@ export interface MissionResult {
   missionId: MissionId;
   difficultyId: DifficultyId;
   outcome: MissionOutcome;
+  /** SYS-01: only a boarded return without an Apex claim; not the quick abandon button. */
+  physicalExtractionV1?: boolean;
   score: number;
   elapsedSeconds: number;
   completedObjectiveIds: string[];

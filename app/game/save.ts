@@ -1,4 +1,5 @@
 import { phgBodyReferenceV177 } from "./phgCustomizationReferencesV177";
+import { huntCargoWasExtractedV1 } from "./systems/huntRetreatV1";
 import {
   HONOR_RANK_THRESHOLDS_V166,
   LEGACY_REPLAY_HONOR_RULES_V35,
@@ -2901,7 +2902,7 @@ export function applyMissionResult(
     }
   }
 
-  const harvestDeliveryV112=deliverHarvestV112(save,rawResult.specimensV112,rawResult.toolUseIdsV112,result.outcome==="success",mission.id,rawResult.harvestEncounterRunV112);
+  const harvestDeliveryV112=deliverHarvestV112(save,rawResult.specimensV112,rawResult.toolUseIdsV112,huntCargoWasExtractedV1(result),mission.id,rawResult.harvestEncounterRunV112);
   if (!harvestDeliveryV112.ok ||
       (rawResult.harvestEncounterRunV112 !== undefined && harvestDeliveryV112.inventory === save.inventory)) return save;
   save.inventory = harvestDeliveryV112.inventory;
@@ -2931,10 +2932,19 @@ export function applyMissionResult(
     // V155: a death report in a Hardcore chronicle inscribes the final death (closure stays a player choice).
     const hardcoreDeath = result.outcome === "failed" && hardcoreStatusV155(save) === "alive"
       ? recordHardcoreDeathV155(save, mission.id, /^\d{4}-\d{2}-\d{2}T/.test(completedAt) ? completedAt : now) : null;
+    // A real interrupted extraction keeps only claims already recovered from
+    // regular prey. An Apex claim never travels with an uncompleted hunt.
+    const recoveredSecondaryClaims = result.outcome === "abandoned" && result.physicalExtractionV1 === true
+      ? result.trophyClaims.filter(claim => claim.sourceEnemyId && claim.definitionId !== mission.trophy.id)
+      : [];
+    const returnedTrophies = recoveredSecondaryClaims.length
+      ? updatedTrophies(save.trophies, { ...result, trophyQuality: null, trophyClaims: recoveredSecondaryClaims })
+      : save.trophies;
     return withDefenselessInfractionsV147(withHoundAfterMissionV147(withCustomizationAfterMissionV146({
       ...save,
       ...(hardcoreDeath?.ok ? { hardcoreV155: hardcoreDeath.hardcore } : {}),
       updatedAt: now,
+      trophies: returnedTrophies,
       exploration,
       profile: {
         ...save.profile,
