@@ -92,11 +92,13 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   }
   if(record(reward)&&((reward.status==='claimed')!==ids.has('scout_grav_sled')))return bad;
 
-  const boughtForgeBike=raw.owned.some(v=>v.id===FORGE_DELIVERY_MODEL&&v.acquiredBy==='purchase');
+  const eligibleForgeBike=raw.owned.some(v=>v.id===FORGE_DELIVERY_MODEL &&
+    (v.acquiredBy==='purchase' || v.acquiredBy==='quest' &&
+      record(raw.serpentHuntRewardV1) && raw.serpentHuntRewardV1.fulfillment==='granted-bike'));
   const delivery=raw.forgeDelivery;
   if(Object.hasOwn(raw,'forgeDelivery')&&(!record(delivery)||!keys(delivery,['runId','marks'])||
      !integer(delivery.runId,1)||delivery.runId>=raw.nextRunId||delivery.marks!==FORGE_DELIVERY_MARKS||
-     !boughtForgeBike||!raw.circulationPermit))return bad;
+     !eligibleForgeBike||!raw.circulationPermit))return bad;
   const skimmer=raw.sandSkimmer;
   if(Object.hasOwn(raw,'sandSkimmer')&&(!record(skimmer)||!keys(skimmer,['trophyId','claimedAt'])||
      typeof skimmer.trophyId!=='string'||skimmer.trophyId.length===0||skimmer.trophyId.length>300||
@@ -132,7 +134,7 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
       : !ids.has(a.modelId))return bad;
     if(a.modelId===SAND_SKIMMER_MODEL&&route!=='dunes-crossing')return bad;
     if(route&&(!raw.circulationPermit||a.course.cargoDelivered&&a.course.checkpoint!==3))return bad;
-    if(route==='forge-delivery'&&(a.loaned||a.modelId!==FORGE_DELIVERY_MODEL||!boughtForgeBike||delivery!==undefined))return bad;
+    if(route==='forge-delivery'&&(a.loaned||a.modelId!==FORGE_DELIVERY_MODEL||!eligibleForgeBike||delivery!==undefined))return bad;
     if(route==='dunes-crossing'&&(a.loaned||a.modelId!==SAND_SKIMMER_MODEL||!skimmer))return bad;
     if((route==='trophy-convoy'||a.modelId===TROPHY_CARRIER_MODEL)&&
       (route!=='trophy-convoy'||a.modelId!==TROPHY_CARRIER_MODEL||!a.loaned&&!hall))return bad;
@@ -302,8 +304,10 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
         return refuse('L’agrandissement de la Salle des trophées remet le porteur personnel.');
     }else if(!training&&(command.loaned||!owned||model.id===TROPHY_CARRIER_MODEL))
       return refuse('Modèle non possédé ou prêt incompatible.');
-    if(route==='forge-delivery'&&(model.id!==FORGE_DELIVERY_MODEL||owned?.acquiredBy!=='purchase'||state.forgeDelivery))
-      return refuse('Le contrat exige une moto de clan achetée et une livraison encore ouverte.');
+    if(route==='forge-delivery'&&(model.id!==FORGE_DELIVERY_MODEL||
+      !(owned?.acquiredBy==='purchase' || owned?.acquiredBy==='quest' &&
+        state.serpentHuntRewardV1?.fulfillment==='granted-bike')||state.forgeDelivery))
+      return refuse('Le contrat exige une moto de clan réellement acquise par achat ou récompense de Sevrak, et une livraison encore ouverte.');
     if((route==='dunes-crossing'||model.id===SAND_SKIMMER_MODEL)&&
       (model.id!==SAND_SKIMMER_MODEL||route!=='dunes-crossing'||!state.sandSkimmer))
       return refuse('Le Skimmer remis par le clan est requis sur la piste des dunes.');
