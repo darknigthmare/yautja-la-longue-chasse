@@ -1,0 +1,90 @@
+name: SPACE-11 Boarding & Extraction QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/game/**'
+      - 'tests/ship-*.test.mjs'
+      - 'tests/space-travel-boarding-v1.test.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/space-v11-boarding.yml'
+  push:
+    branches: [docs/ownership-customization-alignment-20261207]
+    paths:
+      - 'app/game/**'
+      - 'tests/ship-*.test.mjs'
+      - 'tests/space-travel-boarding-v1.test.mjs'
+      - 'package.json'
+      - '.github/workflows/space-v11-boarding.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: space-v11-boarding-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  boarding:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+    steps:
+      - name: Checkout tested source without unrelated heavy art
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+      - name: Node 22 and npm cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies without desktop downloads
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify native V9–V11 boarding physics, crew, return and route outcomes
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/ship-elevator-cabin-v8.test.mjs
+          tests/ship-pressure-network-v8.test.mjs
+          tests/ship-boarding-escape-v9.test.mjs
+          tests/ship-boarding-return-v10.test.mjs
+          tests/ship-boarding-pressure-return-v10.test.mjs
+          tests/ship-escape-crew-v10.test.mjs
+          tests/ship-escape-decks-v11.test.mjs
+          tests/space-travel-boarding-v1.test.mjs
+      - name: Generate current Next.js types
+        run: node node_modules/next/dist/bin/next typegen
+      - name: Check game TypeScript compilation
+        run: npm run typecheck
+      - name: Lint physical boarding, ship pressure, crew and V11 panels
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/systems/shipEscapeDeckV11.ts
+          app/game/systems/shipBoardingEscapeV9.ts
+          app/game/systems/shipEscapeCrewV10.ts
+          app/game/systems/shipElevatorCabinV8.ts
+          app/game/systems/shipPressureNetworkV8.ts
+          app/game/ShipBoardingEscapeV9.tsx
+          app/game/ShipBoardingV1.tsx
