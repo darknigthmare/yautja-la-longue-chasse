@@ -10,6 +10,7 @@ import { RARE_HUNT_COMPANIONS_V1, rareHuntAppearanceV1, rareHuntLoadoutV1, rareH
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1, knownYoungBloodProfileV1, knownYoungBloodGateV1, knownYoungBloodAppearanceV1, knownYoungBloodLoadoutV1 } from './systems/knownYoungBloodCompanionsV1';
 import { HISTORICAL_YOUNG_BLOODS_V1, historicalYoungBloodV1, historicalYoungBloodGateV1 } from './systems/historicalYoungBloodsV1';
 import GalacticChronologyPanelV1 from './GalacticChronologyPanelV1';
+import { historicalCompanionDeadlinesV13 } from './systems/historicalCompanionDeadlinesV13';
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
@@ -55,6 +56,8 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
   const headingId = useId();
   const inspection = useMemo(() => inspectCompanionResidence(save.companionResidence, save.createdAt), [save.companionResidence, save.createdAt]);
   const state = inspection.state ?? createCompanionResidence(save.createdAt);
+  const historicalDeadlines = useMemo(() => historicalCompanionDeadlinesV13(save),
+    [save.createdAt, save.spaceRoutesV159, save.companionResidence, save.expeditionRoster]);
   const access = evaluateClanShipAccess(save);
   const available = !suspended && access.allowed && !['future-version', 'invalid-save'].includes(inspection.status);
   const target: CompanionHost = site === 'personal' ? { kind: 'personal', shipId: selectedShipId } : { kind: 'clan', shipId: 'avp-predator-mothership' };
@@ -98,6 +101,35 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
       </div>
       <section className={styles.section} aria-label="Appels et recrutements">
         <GalacticChronologyPanelV1 save={save} />
+        <details className={styles.preparation} data-historical-companion-deadlines-v13>
+          <summary>Échéances et loyautés historiques · {historicalDeadlines.status === 'ready'
+            ? historicalDeadlines.entries.filter(entry => entry.state !== 'archived').length
+            : '—'} dossier(s)</summary>
+          {historicalDeadlines.status === 'pre-space' && <p>La date de campagne n'est pas établie avant le premier voyage spatial réellement enregistré. Aucun compte à rebours inventé.</p>}
+          {historicalDeadlines.status === 'invalid-save' && <p role="status">Les registres historiques ne peuvent pas être lus en sécurité. Vérifie la sauvegarde avant de décider d'une transition.</p>}
+          {historicalDeadlines.status === 'ready' && <>
+            {historicalDeadlines.entries.length === 0 && <p>Aucun chasseur historique recruté ou en reconnaissance : les noms du codex ne comptent pas comme compagnons.</p>}
+            {historicalDeadlines.entries.length > 0 && <ul>
+              {historicalDeadlines.entries.map(entry => <li key={entry.id}
+                data-historical-deadline-id={entry.id} data-historical-deadline-state={entry.state}>
+                <strong>{entry.name}</strong> · {entry.film} · échéance {entry.fateYear}.
+                {' '}{entry.state === 'archived' ? 'Départ déjà archivé.'
+                  : entry.state === 'contact' ? 'Reconnaissance acceptée, pas encore recruté.'
+                  : entry.state === 'suspended' ? 'Accord suspendu : pas de combattant actif.'
+                  : 'Compagnon en service temporaire.'}
+                {entry.state !== 'archived' && <span> Seuil dans {entry.arrivalsRemaining} arrivée(s) spatiale(s) achevée(s) sur la ligne principale.</span>}
+                {entry.nextArrivalCrossesThreshold && <strong> Le prochain voyage achevé franchit son échéance.</strong>}
+                {entry.loyaltyTotal > 0 && <span> Loyauté : {entry.loyaltyCompleted} / {entry.loyaltyTotal} chapitres conclus.
+                  {entry.loyaltyPendingDebrief ? ' Débrief à terminer aux archives avant le départ.'
+                    : entry.nextHunt && entry.state === 'active' ? ' Prochaine chasse : ' + entry.nextHunt.title + ' (' + entry.nextHunt.missionId + ').'
+                    : entry.loyaltyEnding ? ' Serment ou indépendance déjà enregistré.' : ''}
+                </span>}
+                {entry.state === 'archived' && <span> Une voie mémorielle originale peut s'ouvrir sous conditions ; aucun retour automatique de l'acteur.</span>}
+              </li>)}
+            </ul>}
+            <p>Compte en arrivées réelles, jamais en minutes : un rang sans avance d'année ne retire personne. Les chapitres inachevés ne deviennent pas jouables rétroactivement après le départ.</p>
+          </>}
+        </details>
         <div className={styles.sectionTitle}><h4>Appels du réseau</h4>
           <button type="button" data-companion-action="discover" disabled={!stationReady || stationId !== archiveRoom} onClick={() => act({ type: 'discover' })}>Consulter les appels</button></div>
         <p className={styles.hint}>Les routes déjà reconnues peuvent révéler un appel. Accepte la reconnaissance avant de repartir : un ancien rapport n’établit pas ce nouvel accord.</p>
@@ -184,6 +216,7 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
 }) {
   const definition = companionRecruitmentDefinition(contact.id)!;
   const ally = companionResidenceDefinition(contact.id)!;
+  const historicalContact = historicalYoungBloodV1(contact.id);
   const step = definition.steps[contact.step];
   const archive = site === 'personal' ? 'clan-archives' : 'archives';
   const stepRoom = step ? site === 'personal' ? step.personalRoom : step.clanRoom : archive;
@@ -197,10 +230,11 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
         ? " Condition manquante : " + rareHuntCompanionGateV1(save, contact.id as "serpent-vanguard" | "cinder-warden")
         : " Tu remplis les conditions préalables au contrat."}
     </p>}
-    {historicalYoungBloodV1(contact.id) && <p className={styles.requirement}
+    {historicalContact && <p className={styles.requirement}
       data-historical-young-blood-gate={contact.id}>
-      {historicalYoungBloodGateV1(save, contact.id as 'avp-scar-pre2004' | 'avp-celtic-pre2004' | 'avp-chopper-pre2004')
-        ?? 'Chasse et trois préparations nécessaires ; le départ pour Bouvetøya reste obligatoire.'}
+      {historicalYoungBloodGateV1(save, historicalContact.id)
+        ?? 'Chasse et trois préparations nécessaires ; départ prévu pour ' +
+          historicalContact.sourceContinuity + ' en ' + historicalContact.fateYear + '.'}
     </p>}
     {knownYoungBloodProfileV1(contact.id) && <p className={styles.requirement}
       data-known-young-blood-gate={contact.id}>
@@ -236,6 +270,8 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const rare = rareHuntCompanionProfileV1(definition.id);
   const knownYoungBlood = knownYoungBloodProfileV1(definition.id);
   const historicalYoungBlood=historicalYoungBloodV1(definition.id);
+  const historicalDeadline = historicalYoungBlood
+    ? historicalCompanionDeadlinesV13(save).entries.find(entry => entry.id === definition.id) : null;
   const loyaltyContract = companionLoyaltyContractV1(definition.id);
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
@@ -258,9 +294,19 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
     {historicalYoungBlood && <p className={styles.hint}
       data-historical-young-blood-member={historicalYoungBlood.id}>
-      {historicalYoungBlood.name} · personnage historique avant 2004.
+      {historicalYoungBlood.name} · personnage historique avant {historicalYoungBlood.fateYear}.
       Utilise le preset film existant et son kit projeté sur deux emplacements.
-      Son départ vers Bouvetøya reste obligatoire ; aucun trophée historique n'est transféré au joueur.
+      Son départ pour {historicalYoungBlood.sourceContinuity} en {historicalYoungBlood.fateYear}
+      reste obligatoire ; aucun trophée historique n'est transféré au joueur.
+    </p>}
+    {historicalDeadline && <p className={styles.requirement}
+      data-historical-loyalty-deadline={historicalDeadline.id}>
+      {historicalDeadline.state === 'archived' ? 'Archive de départ : les preuves restent conservées.' :
+        historicalDeadline.state === 'suspended' ? 'Accord suspendu : ce combattant n’est plus en service.' :
+        'Échéance dans ' + historicalDeadline.arrivalsRemaining + ' arrivée(s) achevée(s).'}
+      {' '}Chapitres personnels conclus : {historicalDeadline.loyaltyCompleted} / {historicalDeadline.loyaltyTotal}.
+      {historicalDeadline.loyaltyPendingDebrief ? ' Le retour aux archives pour le débrief est prioritaire.' : ''}
+      {historicalDeadline.nextArrivalCrossesThreshold ? ' La prochaine arrivée franchit la date de son film.' : ''}
     </p>}
     {knownYoungBlood && <>
       <figure className={styles.preview} data-known-young-blood-rig={knownYoungBlood.id}>
