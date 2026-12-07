@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- native alpha ship previews use catalogue art */
 
-import { useMemo, useState } from "react";
+import { lazy, Suspense, useMemo, useState } from "react";
 import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
 import { WAR_PLANETS_V96 } from "./systems/clanWarPlanetsV96";
 import { SPACE_HUNT_SITES_V4 } from "./systems/spaceHuntSitesV4";
@@ -11,8 +11,9 @@ import { GAME_RESERVE_CATALOGUE_V109 } from "./systems/gameReserveExpeditionV109
 import { GAME_RESERVE_GRAND_CATALOGUE } from "./systems/gameReserveGrandHunt";
 import { INTERSTELLAR_TEMPORAL_RULES_V2 } from "./systems/interstellarTrafficV2";
 import styles from "./InterstellarAtlasV2.module.css";
+const TrophyWallPreyPanelV5 = lazy(() => import("./TrophyWallPreyPanelV5"));
 
-type Tab = "chasses" | "flottes" | "fronts" | "reserves" | "stations" | "chronologie";
+type Tab = "cranes" | "chasses" | "flottes" | "fronts" | "reserves" | "stations" | "chronologie";
 
 export interface InterstellarAtlasV2Props {
   onOpenClanWar?: (planetId?: string) => void;
@@ -50,7 +51,7 @@ export default function InterstellarAtlasV2({
   activeReserveId,
   confirmedYear,
 }: InterstellarAtlasV2Props) {
-  const [tab, setTab] = useState<Tab>("chasses");
+  const [tab, setTab] = useState<Tab>("cranes");
   const [query, setQuery] = useState("");
   const [page, setPage] = useState(0);
   const normalized = query.trim().toLocaleLowerCase("fr");
@@ -81,6 +82,7 @@ export default function InterstellarAtlasV2({
       </header>
       <div role="tablist" className={styles.tabs} aria-label="Catégories de l’atlas interstellaire">
         {([
+          ["cranes", "Origine des crânes"],
           ["chasses", "Sites de chasse"],
           ["flottes", "Flottes Yautja"],
           ["fronts", "Guerre des clans"],
@@ -94,6 +96,14 @@ export default function InterstellarAtlasV2({
           </button>
         ))}
       </div>
+
+      {tab === "cranes" && (
+        <div role="tabpanel" className={styles.content} data-skull-atlas-tab>
+          <Suspense fallback={<p role="status">Ouverture des archives des crânes…</p>}>
+            <TrophyWallPreyPanelV5 onLocateHunt={onLocateHunt} />
+          </Suspense>
+        </div>
+      )}
 
       {tab === "chasses" && (
         <div role="tabpanel" className={styles.content} data-theatre-hunts>
