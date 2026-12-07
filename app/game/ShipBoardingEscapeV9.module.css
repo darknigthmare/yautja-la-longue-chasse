@@ -58,3 +58,10 @@
 @media(max-width:640px){.root{padding:7px}.header{font-size:.7rem}.status{gap:5px;font-size:.62rem}.stage{height:310px;min-height:260px}.roomTitle{font-size:10px}.controls button{min-width:58px;min-height:48px;padding:7px 8px;font-size:.79rem}.cinematicCaption{font-size:.8rem}.ending{left:3%;right:3%}}
 @media(prefers-reduced-motion:reduce){.blast,.enemyShip,.playerShuttle{animation:none;transition:none}.blast{opacity:.7;scale:25}.enemyShip{opacity:.7}}
 .cinematic[data-reduced-motion="true"] .blast,.cinematic[data-reduced-motion="true"] .enemyShip,.cinematic[data-reduced-motion="true"] .playerShuttle{animation:none}
+
+
+.reactorConsole{position:absolute;z-index:10;bottom:80px;width:94px;height:110px;
+display:grid;align-content:center;justify-items:center;gap:7px;
+background:linear-gradient(115deg,#51422d,#172f39);border:4px ridge #bd9460;
+box-shadow:0 0 22px #f7a35380;color:#ffe0a2;font:bold 12px monospace}
+.reactorConsole strong{font-size:20px;color:#92e0c3}
