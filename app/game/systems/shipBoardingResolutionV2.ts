@@ -178,8 +178,8 @@ export function resolveBoardingDepartureV2(
     if (!escape || escape.mission !== "return" || escape.status !== "docked") {
       throw new Error("A normal departure requires a completed return to the original airlock.");
     }
-    if (departure === "claim") return { ...base, approach, shipFate: "prize" };
-    return { ...base, outcome: "extracted", approach, shipFate: "spared" };
+    if (departure === "claim") return { ...base, approach, shipFate: "prize", returnedToAirlock: true };
+    return { ...base, outcome: "extracted", approach, shipFate: "spared", returnedToAirlock: true };
   }
   if (!escape || escape.mission !== "sabotage" || escape.method === "none" || escape.status === "running") {
     throw new Error("Cannot settle an unfinished reactor escape.");
@@ -191,5 +191,6 @@ export function resolveBoardingDepartureV2(
     sabotageMethod: escape.method,
     escapeSeconds: Math.round(escape.secondsTotal - escape.secondsLeft),
     escapeIntegrity: escape.integrity,
+    returnedToAirlock: escape.status === "docked",
   };
 }

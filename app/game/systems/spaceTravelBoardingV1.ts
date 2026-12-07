@@ -332,8 +332,16 @@ export function resolveSpaceTravelContactV1(
     }
     if (result.outcome === "destroyed" || result.outcome === "extracted") {
       // The space layer must not award ownership of an exploded or spared hull.
-      if (result.shipFate !== (result.outcome === "destroyed" ? "destroyed" : "spared")) {
-        return deny("Sort du bâtiment incohérent : rapport non enregistré.");
+      if (result.shipFate !== (result.outcome === "destroyed" ? "destroyed" : "spared") ||
+          result.returnedToAirlock !== true) {
+        return deny("Sas de retour ou sort du bâtiment non confirmé : rapport refusé.");
+      }
+      if (result.outcome === "destroyed" &&
+          (!["overload", "charges", "delayed"].includes(String(result.sabotageMethod)) ||
+            !Number.isSafeInteger(result.escapeSeconds) || Number(result.escapeSeconds) < 0 ||
+            !Number.isSafeInteger(result.escapeIntegrity) || Number(result.escapeIntegrity) <= 0 ||
+            Number(result.escapeIntegrity) > 100)) {
+        return deny("Sabotage ou extraction incohérent : rapport refusé.");
       }
       specialFate = result.outcome;
       outcomeKey = "captured"; // stake category, NOT ship ownership

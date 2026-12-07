@@ -118,3 +118,12 @@ et échec déclenchent les événements du moteur sonore existant. La
 vignette d'explosion déclenche un son procédural en phase avec sa
 dislocation visuelle. Aucun SFX de film n'a été importé ni présenté
 comme une fidélité 1:1. La qualité audio reste à écouter en navigateur.
+
+## Admission des résultats d'extraction V2
+
+Le moteur de résultats transmet maintenant `returnedToAirlock: true`
+**uniquement** quand l'extraction normale, la prise ou la fuite de sabotage
+se termine réellement au sas. Le règlement spatial refuse toute nouvelle
+victoire `destroyed` / `extracted` sans ce témoin, et refuse une destruction
+dont le type de sabotage, le temps et l'intégrité d'arrivée sont illisibles.
+Les anciennes victoires `captured` de V1 restent acceptées pour compatibilité.

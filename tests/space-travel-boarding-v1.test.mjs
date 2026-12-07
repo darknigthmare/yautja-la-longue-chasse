@@ -291,8 +291,8 @@ test("V2 departure outcomes are distinct from capturing the hull and persist thr
   const stake = DATA.classStakes[contact.shipClassId].captured;
   const resolve = (result) => m.resolveSpaceTravelContactV1(state, START_MARKS,
     { kind: "boarding", contactId: contact.contactId, tripId: contact.tripId, result }, context(owner));
-  const destroyed = resolve({ outcome: "destroyed", shipFate: "destroyed", approach: "stealth", dishonour: 0, escapeSeconds: 50, escapeIntegrity: 80 });
-  const spared = resolve({ outcome: "extracted", shipFate: "spared", approach: "assault", dishonour: 0 });
+  const destroyed = resolve({ outcome: "destroyed", shipFate: "destroyed", approach: "stealth", dishonour: 0, escapeSeconds: 50, escapeIntegrity: 80, sabotageMethod: "charges", returnedToAirlock: true });
+  const spared = resolve({ outcome: "extracted", shipFate: "spared", approach: "assault", dishonour: 0, returnedToAirlock: true });
   assert.equal(destroyed.accepted, true, destroyed.message);
   assert.equal(spared.accepted, true, spared.message);
   assert.equal(destroyed.clanMarksDelta, Math.round(stake * 0.8));
@@ -303,4 +303,8 @@ test("V2 departure outcomes are distinct from capturing the hull and persist thr
   assert.equal(resolve({ outcome: "destroyed", shipFate: "spared", dishonour: 0 }).accepted, false);
   assert.equal(resolve({ outcome: "extracted", shipFate: "prize", dishonour: 0 }).accepted, false);
   assert.equal(resolve({ outcome: "captured", shipFate: "spared", dishonour: 0 }).accepted, false);
+  assert.equal(resolve({ outcome: "extracted", shipFate: "spared", dishonour: 0 }).accepted, false,
+    "a claimed quiet departure without airlock arrival is rejected");
+  assert.equal(resolve({ outcome: "destroyed", shipFate: "destroyed", returnedToAirlock: true, dishonour: 0 }).accepted, false,
+    "a claimed explosion without real sabotage data is rejected");
 });

@@ -48,6 +48,8 @@ export interface ShipBoardingResultV1 {
   approach?: BoardingApproachV2;
   escapeSeconds?: number;
   escapeIntegrity?: number;
+  /** V2: actual physical arrival at the original airlock. Absent on V1 results. */
+  returnedToAirlock?: boolean;
 }
 
 export interface ShipBoardingRequestV1 {
