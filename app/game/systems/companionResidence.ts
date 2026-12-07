@@ -5,7 +5,7 @@ import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from './rareHuntCompanionsV1';
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, isKnownYoungBloodV1, knownYoungBloodGateV1 } from './knownYoungBloodCompanionsV1';
 import { HISTORICAL_YOUNG_BLOODS_V1, isHistoricalYoungBloodV1, historicalYoungBloodGateV1 } from './historicalYoungBloodsV1';
-import { historicalAvpPhaseV1 } from './galacticChronologyV1';
+
 import { companionLoyaltyContractV1, isLoyalPilotV1, loyaltyChapterForV1, LOYALTY_CHAPTERS_COUNT_V1, type LoyaltyArcV1 } from './companionLoyaltyContractsV1';
 import type { HuntInsertionOutcome } from './huntInsertion';
 import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
@@ -21,7 +21,8 @@ import { TRIO_MEMBERS, assignExpeditionMember, expeditionMemberIds, inspectExped
 export const COMPANION_RESIDENCE_VERSION = 1 as const;
 export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale', 'silex', 'rhazor', 'cadet-sable', 'cadet-cendre', 'serpent-vanguard', 'cinder-warden',
   'avp-scar-memory', 'avp-celtic-memory', 'avp-chopper-memory', 'phg-exalted-guest', 'avp-dark-guest',
-  'avp-scar-pre2004', 'avp-celtic-pre2004', 'avp-chopper-pre2004'] as const;
+  'avp-scar-pre2004', 'avp-celtic-pre2004', 'avp-chopper-pre2004',
+  'pred-jungle-pre1987', 'pred2-city-pre1997', 'pred-jungle-memory', 'pred2-city-memory'] as const;
 export type CompanionPilotId = typeof COMPANION_PILOT_IDS[number];
 export type CompanionResidentId = ExpeditionMemberId | ClanShipNpcId | CompanionPilotId;
 export type CompanionQuarterKey = 'hunterAlcove' | 'humanCabin' | 'syntheticBay' | 'arborealPerch' |
@@ -409,7 +410,7 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   if (contacts.filter(contact => contact.stage === 'accepted').length > 1) return invalid;
   const loyalty: LoyaltyArcV1[] = [];
   if (hasLoyalty) {
-    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 15) return invalid;
+    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 19) return invalid;
     for (const arc of raw.loyalty) {
       if (!object(arc) || !exact(arc, ['id', 'chapterIndex', 'status', 'receipts', 'lastChoiceId']) ||
           !isLoyalPilotV1(arc.id) || loyalty.some(existing => existing.id === arc.id) ||
@@ -643,7 +644,7 @@ export function companionResidenceAvailability(save: CompanionCampaign, member: 
   if (member.relation === 'suspended') return 'suspended';
   // Historical hunters are physically absent after the film's fate, even in
   // legacy saves whose older quarters have not been reconciled yet.
-  if (isHistoricalYoungBloodV1(member.id) && historicalAvpPhaseV1(save) !== 'before-ritual')
+  if (isHistoricalYoungBloodV1(member.id) && historicalYoungBloodGateV1(save,member.id)?.includes("est parti"))
     return 'suspended';
   if (kennelRecord?.condition === 'wounded') return 'recovering';
   if (companionResidenceDefinition(member.id)?.fieldReady) {
@@ -719,8 +720,8 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   if (action.type === 'begin-loyalty' || action.type === 'loyalty-respond') {
     if (!archive) return refuse('Parle avec ton compagnon aux archives pour commencer ou conclure son chapitre.');
     const member = next.members.find(entry => entry.id === action.id);
-    if (isHistoricalYoungBloodV1(action.id) && historicalYoungBloodGateV1(save, action.id))
-      return refuse('Son départ pour Bouvetøya met fin à la période des chasses personnelles. Les archives restent consultables.');
+    if (isHistoricalYoungBloodV1(action.id) && historicalYoungBloodGateV1(save, action.id)?.includes("est parti"))
+      return refuse('Sa mission cinématographique a commencé : la loyauté historique ne progresse plus. Les archives restent conservées.');
     if (!member || !companionHasRecruitment(save, action.id) || member.relation !== 'active' ||
         member.deployment || member.refit || companionResidenceAvailability(save, member) !== 'ready')
       return refuse('Recrutement, disponibilité médicale, absence de déploiement et accord actif requis.');
@@ -728,7 +729,7 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     const existing = completed.find(entry => entry.id === action.id);
     if (action.type === 'begin-loyalty') {
       if (existing) return same('Cet arc personnel a déjà commencé ou son serment est consigné.');
-      if (completed.length >= 15) return refuse('Le registre des quinze histoires est déjà rempli.');
+      if (completed.length >= 19) return refuse('Le registre des dix-neuf histoires est déjà rempli.');
       next.loyalty = [...completed, { id: action.id, chapterIndex: 0, status: 'active',
         receipts: [], lastChoiceId: null }];
       return finish('Première étape personnelle acceptée. Pars en chasse avec ce compagnon physiquement affecté à la triade.');
