@@ -174,8 +174,13 @@ export function resolveBoardingDepartureV2(
   approach: BoardingApproachV2, escape?: BoardingEscapeStateV2,
 ): ShipBoardingResultV1 {
   if (base.outcome !== "captured") return { ...base, approach };
-  if (departure === "claim") return { ...base, approach, shipFate: "prize" };
-  if (departure === "leave") return { ...base, outcome: "extracted", approach, shipFate: "spared" };
+  if (departure === "claim" || departure === "leave") {
+    if (!escape || escape.mission !== "return" || escape.status !== "docked") {
+      throw new Error("A normal departure requires a completed return to the original airlock.");
+    }
+    if (departure === "claim") return { ...base, approach, shipFate: "prize" };
+    return { ...base, outcome: "extracted", approach, shipFate: "spared" };
+  }
   if (!escape || escape.mission !== "sabotage" || escape.method === "none" || escape.status === "running") {
     throw new Error("Cannot settle an unfinished reactor escape.");
   }

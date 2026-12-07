@@ -113,7 +113,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     if (!baseResult) return;
     const outcome = departureChoice
       ? (state.status === "docked"
-        ? resolveBoardingDepartureV2(baseResult, departureChoice, effectiveApproach)
+        ? resolveBoardingDepartureV2(baseResult, departureChoice, effectiveApproach, state)
         : { ...baseResult, outcome: "lost" as const, approach: effectiveApproach })
       : resolveBoardingDepartureV2(baseResult, "sabotage", effectiveApproach, state);
     setResult(outcome);

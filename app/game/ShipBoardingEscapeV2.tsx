@@ -85,7 +85,8 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
   useEffect(() => { lastPaintedPosition.current = state.progress; }, [state.progress]);
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
-  const blocked = pending && pending.kind !== "steam" && state.progress >= pending.at - 75 && state.progress <= pending.at + 35;
+  const blockingHazard = pending && pending.kind !== "steam" && state.progress >= pending.at - 75 &&
+    state.progress <= pending.at + 35 ? pending : null;
   const room = state.route.find(deck => state.progress >= deck.from && state.progress < deck.to) ?? state.route.at(-1);
   const hold = (key: string) => ({
     onPointerDown: (event: PointerEvent<HTMLButtonElement>) => {
@@ -153,11 +154,11 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       <span className={styles.escapeActor} style={{ left: state.progress / state.distance * 100 + "%" }} aria-hidden="true" />
     </div>
     <div className={styles.escapeEvent} role="status">
-      <strong>{blocked ? pending.label + " · Maintenir Interaction pour dégager le passage." :
+      <strong>{blockingHazard ? blockingHazard.label + " · Maintenir Interaction pour dégager le passage." :
         pending?.kind === "steam" && Math.abs(pending.at - state.progress) < 150 ?
           "Attention : vapeur brûlante dans la coursive." : "Direction : sas d'amarrage du chasseur."}</strong>
       <p>{state.event}</p>
-      {blocked && <progress aria-label="Ouverture du passage" value={state.cuttingSeconds} max={pending.holdSeconds} />}
+      {blockingHazard && <progress aria-label="Ouverture du passage" value={state.cuttingSeconds} max={blockingHazard.holdSeconds} />}
     </div>
     <div className={styles.escapeControls}>
       <button type="button" {...hold("backward")}>Reculer · Q / ←</button>

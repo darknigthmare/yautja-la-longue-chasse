@@ -64,10 +64,14 @@ test("a real countdown failure is not reported as victory", () => {
 });
 
 test("capturing, leaving and failing respect the existing V1 honour contract", () => {
-  assert.deepEqual(m.resolveBoardingDepartureV2(base, "claim", "stealth"),
+  const returnDocked = { ...m.prepareBoardingReturnV2(DECKS, 12, "stealth"), status: "docked" };
+  assert.deepEqual(m.resolveBoardingDepartureV2(base, "claim", "stealth", returnDocked),
     { outcome: "captured", dishonour: 2, approach: "stealth", shipFate: "prize" });
-  assert.deepEqual(m.resolveBoardingDepartureV2(base, "leave", "assault"),
+  assert.deepEqual(m.resolveBoardingDepartureV2(base, "leave", "assault", returnDocked),
     { outcome: "extracted", dishonour: 2, approach: "assault", shipFate: "spared" });
+  assert.throws(() => m.resolveBoardingDepartureV2(base, "claim", "stealth"));
+  assert.throws(() => m.resolveBoardingDepartureV2(base, "leave", "stealth",
+    m.prepareBoardingReturnV2(DECKS, 12, "stealth")));
   assert.deepEqual(m.resolveBoardingDepartureV2({ outcome: "lost", dishonour: 5 }, "claim", "assault"),
     { outcome: "lost", dishonour: 5, approach: "assault" });
   assert.equal(m.stepBoardingEscapeV2(m.prepareBoardingEscapeV2(DECKS, 0, "charges", "assault"), input, NaN).progress, 0);

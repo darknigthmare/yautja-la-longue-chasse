@@ -104,3 +104,8 @@ ponts ; seul le sabotage lance un compte à rebours. L'infiltration peut
 quitter un itinéraire silencieux sans porte verrouillée, tandis qu'un assaut
 peut subir des cloisons et verrous encore fermés. La prime finale n'est
 transmise qu'après avoir rejoint le sas.
+
+La fonction de résultat `resolveBoardingDepartureV2` refuse désormais une
+prise et un départ intacts tant que le retour au sas n'est pas réellement
+terminé. C'est une condition d'admission vérifiée dans le système pur,
+pas seulement dans le rendu des boutons.
