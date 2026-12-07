@@ -306,9 +306,11 @@ function clanShipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
 function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   const hounds = normalizeHuntingHoundsV147(save.houndsV147);
   const ids = [...HOUND_CATALOGUE_V147.map(entry => entry.id), ...RESIDENT_HOUND_IDS_V147];
-  return [...new Set(ids)].map(id => {
+  const models = [...new Set(ids)].map(id => {
     const entry = houndCatalogueEntryV147(id);
-    const companion = hounds.hounds.find(hound => hound.catalogueId === id);
+    // Species/catalogue cards are distinct from an individual animal. Only
+    // a dog carrying the same stable identity can make this card "owned".
+    const companion = hounds.hounds.find(hound => hound.id === id && hound.catalogueId === id);
     const aptitude = houndAptitudeV147(id);
     const real = aptitude ? HOUND_APTITUDES_V147[aptitude] : null;
     const named = (RESIDENT_HOUND_IDS_V147 as readonly string[]).includes(id);
@@ -347,6 +349,42 @@ function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       ],stats,source:"HOUND_CATALOGUE_V147 / huntingHoundsV147 / chenil CITY-28",
     };
   });
+
+  // Dogs can have an instance ID different from their source breed (notably
+  // unique story hounds). Never award "owned" to a species card just because
+  // a different dog of that breed exists.
+  const individuals = hounds.hounds.filter(hound => hound.id !== hound.catalogueId ||
+    !models.some(model => model.id === hound.id)).map(hound => {
+    const source = models.find(model => model.id === hound.catalogueId);
+    const label = source ? hound.name + " · " + source.label : hound.name;
+    const originalStats = source?.stats ?? [
+      stat("health", "Points de vie (source inconnue)", null, "PV", "missing"),
+      stat("speed", "Vitesse (source inconnue)", null, "u/s", "missing"),
+      stat("biteDamage", "Dégâts morsure", null, "points", "design-only"),
+    ];
+    const stats = originalStats.map(field => {
+      if (field.id === "bond") return stat(field.id, field.label, hound.bond, field.unit, "runtime");
+      if (field.id === "condition") return stat(field.id, field.label, hound.condition, field.unit, "runtime");
+      if (field.id === "activeHound") return stat(field.id, field.label,
+        hound.id === hounds.activeHoundId ? "oui" : "non", field.unit, "runtime");
+      return field;
+    });
+    if (!stats.some(field => field.id === "bond")) stats.push(stat("bond", "Lien BOND", hound.bond, "/100", "runtime"));
+    if (!stats.some(field => field.id === "condition")) stats.push(stat("condition", "État de l'animal", hound.condition, "", "runtime"));
+    return {
+      kind:"hound", id:"hound-instance:" + hound.id, sourceId:hound.catalogueId ?? hound.id,
+      label, tier:source?.tier ?? 2, rarity:source?.rarity ?? "inhabituel",
+      recommendedLevel:source?.recommendedLevel ?? 11, targetCap:50,
+      currentStage:bondStage(hound.bond), currentStageLabel:"Palier de lien individuel (non XP)",
+      levelSource:"native-bond-stage", owned:true,
+      acquisition:source?.acquisition ?? [
+        way("agreement","non-ownership","Identité déjà conservée, origine/accord à réconcilier avant nouveau recrutement."),
+        way("discovery","design-only","Localiser la provenance et la source du compagnon."),
+      ],stats, source:"huntingHoundsV147 · individu " + hound.id +
+        " · souche " + (hound.catalogueId ?? "non renseignée"),
+    } as AcquisitionProgressionProfileV1;
+  });
+  return [...models, ...individuals];
 }
 
 function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
