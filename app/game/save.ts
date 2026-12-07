@@ -82,6 +82,7 @@ import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
 import { inspectShipBoardingJournalV2 } from "./systems/shipBoardingJournalV2";
+import { inspectShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
   inspectEarthOkavangoV171 } from "./systems/earthOkavangoV171";
@@ -1445,6 +1446,10 @@ export function normalizeSave(value: unknown): SaveGame {
       spaceBoardingJournalV2: inspectShipBoardingJournalV2(source.spaceBoardingJournalV2,
         validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
+    ...(source.spaceBoardingResumeV4 === undefined ? {} : {
+      spaceBoardingResumeV4: inspectShipBoardingResumeV4(source.spaceBoardingResumeV4,
+        validIsoDate(source.createdAt, fallback.createdAt)).state,
+    }),
     ...(source.firstInterstellarV173 === undefined ? {} : {
       firstInterstellarV173: inspectFirstInterstellarV173(source.firstInterstellarV173, validIsoDate(source.createdAt, fallback.createdAt)).state,
     }),
@@ -1893,6 +1898,11 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
     typeof value.createdAt === "string" ? value.createdAt : "");
   if (boardingJournal.status === "future-version" || boardingJournal.status === "invalid-save") {
     return { save: null, failure: boardingJournal.status };
+  }
+  const boardingResume = inspectShipBoardingResumeV4(value.spaceBoardingResumeV4,
+    typeof value.createdAt === "string" ? value.createdAt : "");
+  if (boardingResume.status === "future-version" || boardingResume.status === "invalid-save") {
+    return { save: null, failure: boardingResume.status };
   }
   const campaignOwner = typeof value.createdAt === "string" ? value.createdAt : "";
   const firstInterstellar = inspectFirstInterstellarV173(value.firstInterstellarV173, campaignOwner);

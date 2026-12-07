@@ -837,6 +837,9 @@ export interface SaveGame {
   spaceRoutesV159?: import("./systems/spaceRoutesV159").SpaceRoutesStateV159 | null;
   /** V2: verified fate of boarded route contacts; independent of ship ownership. */
   spaceBoardingJournalV2?: import("./systems/shipBoardingJournalV2").ShipBoardingJournalV2 | null;
+  /** V4: one validated ongoing evacuation bound to the route encounter.
+   * This is a checkpoint only; never a ship prize or mission reward. */
+  spaceBoardingResumeV4?: import("./systems/shipBoardingResumeV4").ShipBoardingResumeV4 | null;
   /** Owner-bound journal of the independent first interstellar journey. */
   firstInterstellarV173?: import("./systems/firstInterstellarV173").FirstInterstellarStateV173 | null;
   /** Optional survey journal tied to the registered hull and R2-M023 return. */
