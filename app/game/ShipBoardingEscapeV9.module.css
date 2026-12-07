@@ -65,3 +65,7 @@ display:grid;align-content:center;justify-items:center;gap:7px;
 background:linear-gradient(115deg,#51422d,#172f39);border:4px ridge #bd9460;
 box-shadow:0 0 22px #f7a35380;color:#ffe0a2;font:bold 12px monospace}
 .reactorConsole strong{font-size:20px;color:#92e0c3}
+
+
+.asset{position:absolute;z-index:2;display:block;object-fit:contain;object-position:bottom;
+pointer-events:none;filter:drop-shadow(0 5px 5px #000b);opacity:.88}
