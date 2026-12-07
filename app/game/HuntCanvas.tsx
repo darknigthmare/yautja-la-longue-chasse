@@ -71,6 +71,7 @@ import { huntCustomLevelBindingV1, huntCustomLevelResumeIssueV1, resolveHuntWorl
   type HuntCustomLevelBindingV1, type HuntCustomLevelV1 } from "./systems/huntCustomLevelV1";
 import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
 import { drawShipBoardingInteriorV5 } from "./shipBoardingInteriorDrawV5";
+import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
   stepHuntEscortV1, type HuntBossMotionPhaseV1, type HuntBossMotionStateV1, type HuntEscortEventV1,
   type HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
@@ -808,6 +809,8 @@ function selectedHandWeapon(
 interface AssetBank {
   /** Hosted level panorama (`customLevel.backdrop.image`); null when absent or not loaded. */
   customBackdropV1?: HTMLImageElement | null;
+  /** Art for actual boarding fixtures, loaded once by the existing asset bank. */
+  shipBoardingInteriorV5?: Partial<Record<string, HTMLImageElement | null>>;
   houndPortraitV147?: HTMLImageElement | null;
   houndPortraitEntryV147?: HoundCatalogueEntryV147;
   insertionShip?: HTMLImageElement | null;
@@ -5616,7 +5619,8 @@ function renderGame(
   }
   if (state.customLevel?.shipInterior) {
     drawShipBoardingInteriorV5(context, state.customLevel.shipInterior,
-      cameraX, cameraY, state.elapsed, VIEW_WIDTH, reducedMotion);
+      cameraX, cameraY, state.elapsed, VIEW_WIDTH, reducedMotion,
+      assets.shipBoardingInteriorV5);
   }
   if (assets.background && !customBackdropV1) {
     const image = assets.background;
@@ -13371,6 +13375,18 @@ export default function HuntCanvas({
     const hostedRoster = game.customLevel?.roster;
     for (const speciesId of Object.values(hostedRoster?.waveSpecies ?? {})) ecologyAssetIds.add(speciesId);
     if (hostedRoster?.bossSpecies) ecologyAssetIds.add(hostedRoster.bossSpecies);
+    const fixturePathsV5 = new Set(
+      game.customLevel?.shipInterior?.fixtures.map(item => shipBoardingFixtureArtV5(item.kind)?.path)
+        .filter((path): path is string => !!path) ?? [],
+    );
+    if (fixturePathsV5.size) {
+      assets.shipBoardingInteriorV5 = {};
+      for (const path of fixturePathsV5) {
+        queueImage(path, image => {
+          if (assets.shipBoardingInteriorV5) assets.shipBoardingInteriorV5[path] = image;
+        });
+      }
+    }
     const hostedBackdropImage = game.customLevel?.backdrop?.image;
     if (hostedBackdropImage) {
       queueImage(hostedBackdropImage, (image) => {
