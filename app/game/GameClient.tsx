@@ -1,5 +1,6 @@
 "use client";
 import { huntCargoWasExtractedV1 } from "./systems/huntRetreatV1";
+import { preySectorLabelR4 } from "./systems/huntPreyIntersectorR4";
 import {importWarHeroHunterV116} from "./systems/clanWarHeroContractV116";
 import { applyResidenceActionV149, emptyResidenceV149, houseForBuildingV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149, type ResidenceActionV149 } from "./systems/residenceV149";
 import ResidencePanelV149 from "./ResidencePanelV149";
@@ -6611,6 +6612,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                       "Cible blessée lors de la dernière rencontre"} ·
                     {" "}État vital relevé : {Math.round(trace.healthFraction * 100)} % ·
                     {" "}Le même individu reste à retrouver dans le secteur.
+                    {trace.lastSeenR4
+                      ? ` Dernier contact biomask : ${preySectorLabelR4(trace.lastSeenR4.sectorId) ?? "secteur connu"} (position non actualisée).`
+                      : ""}
                   </p>;
                 })()}
                 {save.missionProgress[selectedMission.id].lastPhysicalRetreatV1 && (() => {

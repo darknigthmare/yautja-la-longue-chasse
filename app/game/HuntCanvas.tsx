@@ -236,6 +236,10 @@ import {
   normalizePreyContinuityV1, preyContinuityFromContactV1, preyContinuityEnabledV1, preyEncounterPositionV1,
   stepPreyFlightV1, validPreyFlightV1, type PreyContinuityV1, type PreyFlightV1,
 } from "./systems/huntPreyContinuityV1";
+import {
+  intersectorRouteForPreyR4, lastSeenPreyAfterRouteR4, preySectorLabelR4,
+  oldPreyEvidenceScanR4, OLD_PREY_EVIDENCE_ID_R4,
+} from "./systems/huntPreyIntersectorR4";
 import { drawMudFootstep, drawWorldHazard } from "./worldHazardRendering";
 import { drawAcheronRefraction } from "./acheronRefraction";
 import { canReadHeritageFieldMarkerV152, heritageFieldMarkerV152, type HeritageFieldMarkerV152 } from "./systems/heritageFieldV152";
@@ -1956,7 +1960,15 @@ function makeGameState(
   if (oldPrey) {
     // The target stays the SAME individual in the SAME authored world;
     // a flight relocates its patrol, never invents an off-world spawn.
-    state.boss.x = preyEncounterPositionV1(oldPrey, state.boss.patrolLeft, state.boss.patrolRight);
+    state.boss.x = oldPrey.lastSeenR4?.worldX ??
+      preyEncounterPositionV1(oldPrey, state.boss.patrolLeft, state.boss.patrolRight);
+    if (oldPrey.lastSeenR4) {
+      // This is the exact authored neighbouring sector, not a new instance.
+      // Extend the actor's existing movement corridor to include it, otherwise
+      // a subsequent knockback would snap the body back to the old arena.
+      state.boss.patrolLeft = Math.min(state.boss.patrolLeft, state.boss.x - 70);
+      state.boss.patrolRight = Math.max(state.boss.patrolRight, state.boss.x + 70);
+    }
     state.boss.y = state.world.floorY - state.boss.height - oldPrey.floorOffset;
     state.boss.knockbackRestY = state.boss.y;
     state.boss.lastTrackX = state.boss.x;
@@ -2713,6 +2725,24 @@ function deserializeActiveHuntCheckpoint(
       (checkpoint.preyReengagedV1 !== undefined && typeof checkpoint.preyReengagedV1 !== "boolean") ||
       (isJsonObject(checkpoint.preyFlightV1) && checkpoint.preyFlightV1.phase === "escaped" &&
         (checkpoint.retreatRequestedV1 !== true || checkpoint.phase !== "extraction"))) return null;
+  // The route ID alone is not sufficient: bind it to the original Vey
+  // mission, its real actor and the correct extraction/checkpoint phase.
+  if (isJsonObject(checkpoint.preyFlightV1) && checkpoint.preyFlightV1.routeR4 !== undefined) {
+    const flight = checkpoint.preyFlightV1;
+    const isEscape = flight.phase === "escaped";
+    if (!isJsonObject(checkpoint.huntRites) || checkpoint.huntRites.missionId !== "jungle-vey" ||
+        !isJsonObject(checkpoint.boss) || checkpoint.boss.alive !== true ||
+        (isEscape
+          ? checkpoint.phase !== "extraction" || checkpoint.boss.active !== false ||
+            flight.enteredSectorR4 !== true ||
+            !isJsonObject(flight.routeR4) ||
+            !lastSeenPreyAfterRouteR4(flight.routeR4 as unknown as import("./systems/huntPreyIntersectorR4").PreyIntersectorRouteR4,
+              checkpoint.boss.x as number)
+          : (checkpoint.phase !== "target" &&
+              (checkpoint.phase !== "extraction" || checkpoint.retreatRequestedV1 !== true)) ||
+            checkpoint.boss.active !== true ||
+            (flight.phase === "warning" && flight.enteredSectorR4 === true))) return null;
+  }
   if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
   if (checkpoint.huntRites !== undefined) {
     const raw = checkpoint.huntRites;
@@ -3407,12 +3437,18 @@ function currentObjective(
       };
     }
   }
-  if (state.preyFlightV1?.phase === "warning" || state.preyFlightV1?.phase === "running") {
+  if (state.phase === "target" && (state.preyFlightV1?.phase === "warning" || state.preyFlightV1?.phase === "running")) {
+    const pursuitSector = state.preyFlightV1.routeR4
+      ? preySectorLabelR4(state.preyFlightV1.routeR4.toScreenId) : null;
     return {
-      title: "Cible Apex : fuite imminente",
+      title: pursuitSector ? `Poursuite · ${pursuitSector}` : "Cible Apex : fuite imminente",
       detail: state.preyFlightV1.phase === "warning"
-        ? "La proie blessée cherche une sortie. Prépare une interception avant qu'elle ne parte."
-        : "La proie court vers la limite de l'arène. Rattrape-la ou elle laissera une piste pour la prochaine chasse.",
+        ? pursuitSector
+          ? `La cible s'apprête à passer de secteur en secteur. Intercepte-la avant ${pursuitSector}.`
+          : "La proie blessée cherche une sortie. Prépare une interception avant qu'elle ne parte."
+        : pursuitSector
+          ? `Suis les véritables traces de la cible vers ${pursuitSector}. Elle reste vulnérable jusqu'au dernier passage.`
+          : "La proie court vers la limite de l'arène. Rattrape-la ou elle laissera une piste pour la prochaine chasse.",
     };
   }
   if (state.phase === "tracking") {
@@ -3748,6 +3784,9 @@ function resultFor(
         targetId: mission.trophy.id, sourceAttempt: extractedAttempt,
         active: state.boss.active, alive: state.boss.alive,
         escaped: state.preyFlightV1?.phase === "escaped",
+        ...(state.preyFlightV1?.phase === "escaped" && state.preyFlightV1.routeR4
+          ? { lastSeenR4: lastSeenPreyAfterRouteR4(state.preyFlightV1.routeR4, state.boss.x) }
+          : {}),
         health: state.boss.health, maxHealth: state.boss.maxHealth,
         x: state.boss.x, patrolLeft: state.boss.patrolLeft, patrolRight: state.boss.patrolRight,
         floorOffset: Math.max(0, state.world.floorY - state.boss.y - state.boss.height),
@@ -6358,6 +6397,34 @@ function renderGame(
     context.fillText("LIGNÉE", 0, -101);
     context.restore();
   }
+  // SYS-01 R4: a last-known biomask coordinate, not a live enemy locator.
+  // It appears only after the actual reconnaissance stage and vanishes once
+  // the Apex is scanned again. The player must physically cross the route.
+  if (!state.customLevel && state.phase === "target" &&
+      !state.boss.scanned && state.preyPreviousV1?.lastSeenR4 &&
+      !state.wristcomp?.journal.some(entry => entry.id === OLD_PREY_EVIDENCE_ID_R4)) {
+    const known = state.preyPreviousV1.lastSeenR4;
+    const markerX = known.worldX + state.boss.width / 2;
+    if (markerX >= cameraX - 90 && markerX <= cameraX + VIEW_WIDTH + 90) {
+      const markerY = state.world.floorY - 40;
+      const pulse = 0.6 + Math.sin(state.elapsed * 3.2) * 0.18;
+      context.save();
+      context.globalAlpha = pulse;
+      context.strokeStyle = palette.accent;
+      context.lineWidth = 2;
+      context.setLineDash([4, 7]);
+      context.beginPath();
+      context.arc(markerX, markerY, 30, 0, Math.PI * 2);
+      context.stroke();
+      context.setLineDash([]);
+      context.fillStyle = palette.accent;
+      context.font = "700 11px system-ui, sans-serif";
+      context.textAlign = "center";
+      context.fillText("DERNIER CONTACT", markerX, markerY - 41);
+      context.restore();
+    }
+  }
+
   if (state.phase === "tracking" || state.phase === "target") {
     for (const node of state.scanNodes) {
       if (node.scanned) continue;
@@ -8881,13 +8948,30 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
       }
     }
   }
+  // The previous encounter's source-bound marker is evidence only if the
+  // hunter has physically reached its terrain and paid for a real biomask scan.
+  // One historical reading must not mint honor, kill count or a new trophy.
+  const oldEvidence = state.preyPreviousV1?.lastSeenR4 && !state.customLevel &&
+    !state.wristcomp?.journal.some(entry => entry.id === OLD_PREY_EVIDENCE_ID_R4)
+    ? oldPreyEvidenceScanR4({
+        missionId: mission.id, targetId: mission.trophy.id, phase: state.phase,
+        lastSeen: state.preyPreviousV1.lastSeenR4,
+        targetAlreadyScanned: state.boss.scanned,
+        hunter: center, bossWidth: state.boss.width,
+        floorY: state.world.floorY, scanRange: scan.traceRange,
+        elapsedSeconds: state.elapsed,
+      })
+    : null;
+  if (oldEvidence) observations.push(oldEvidence);
   state.wristcomp = recordWristcompReading(state.wristcomp ?? EMPTY_WRISTCOMP, "signatures", observations);
   const analyzedBoss = observations.some(entry => entry.id === `contact:${state.boss.id}`);
   announce(
     state,
     analyzedBoss
       ? `${mission.targetName} · ${describeBossAudioDecoy(state.bossMechanics)}`
-      : discovered > 0
+      : oldEvidence
+        ? "Ancienne piste de Vey analysée. Dernier passage vérifié dans le wristcomp ; ce n'est pas sa position actuelle."
+        : discovered > 0
         ? `${discovered} signature${discovered > 1 ? "s" : ""} analysée${
             discovered > 1 ? "s" : ""
           }.`
@@ -9394,7 +9478,11 @@ function updateObjectiveFlow(
       "objective",
       scanObjective?.id ?? null,
     );
-    announce(state, `${mission.targetName} peut désormais être pisté.`, 4, "narrative");
+    const rememberedSector = state.preyPreviousV1?.lastSeenR4
+      ? preySectorLabelR4(state.preyPreviousV1.lastSeenR4.sectorId) : null;
+    announce(state, rememberedSector
+      ? `Piste retrouvée : ${mission.targetName} a été suivi vers ${rememberedSector}.`
+      : `${mission.targetName} peut désormais être pisté.`, 4, "narrative");
   }
 
   if (state.phase !== "target") return;
@@ -11169,6 +11257,9 @@ function updateBoss(
     );
   if (bossReacting && !persistentHazardNeedsTick) return;
 
+  const preyRestrainedV1 = boss.restrainedUntil > state.elapsed;
+  // A net/restriction must genuinely interrupt the running escape, not leave
+  // an invisible timer advancing while the physical target is immobilized.
   // SYS-01 R3: two source-compatible prey types can withdraw visibly. The
   // warning and run consume real frames; the player may kill the prey before
   // it reaches the arena boundary. Other Apex mechanics are unchanged.
@@ -11176,13 +11267,28 @@ function updateBoss(
     missionId: mission.id,
     enabled: !state.customLevel && boss.alive && boss.active &&
       (state.phase === "target" || state.preyFlightV1 !== null),
-    damagedAfterContact: state.preyReengagedV1 === true,
+    damagedAfterContact: state.preyReengagedV1 === true && !preyRestrainedV1,
     escapeCount: state.preyEscapeCountV1 ?? 0,
     healthFraction: boss.health / boss.maxHealth,
     x: boss.x, left: boss.patrolLeft, right: boss.patrolRight,
-    speed: boss.moveSpeed, deltaSeconds: delta,
+    speed: boss.moveSpeed, deltaSeconds: preyRestrainedV1 ? 0 : delta,
+    // Only Vey has a reviewed, on-foot link in the existing world-screen graph.
+    // Cryostalker retains its R3 escape until a distinct geological route exists.
+    routeR4: state.preyFlightV1 ? null :
+      intersectorRouteForPreyR4(mission.id, boss.x + boss.width / 2),
   });
   state.preyFlightV1 = preyFlight.state;
+  if (preyFlight.started && preyFlight.state?.routeR4) {
+    const targetX = preyFlight.state.routeR4.destinationX;
+    boss.patrolLeft = Math.min(boss.patrolLeft, targetX - 60);
+    boss.patrolRight = Math.max(boss.patrolRight, targetX + 60);
+  }
+  if (preyFlight.crossedSectorR4 && preyFlight.state?.routeR4) {
+    const destination = preySectorLabelR4(preyFlight.state.routeR4.toScreenId) ??
+      preyFlight.state.routeR4.toScreenId;
+    announce(state, `La cible franchit le passage vers ${destination}. Suis ses empreintes !`,
+      4, "narrative");
+  }
   if (preyFlight.started) announce(state,
     mission.id === "jungle-vey"
       ? "La commandante cherche une issue : intercepte sa retraite avant le périmètre."
@@ -11211,7 +11317,7 @@ function updateBoss(
   }
 
   const difficultyDef = DIFFICULTY_BY_ID[difficulty];
-  const bossRestrained = boss.restrainedUntil > state.elapsed;
+  const bossRestrained = preyRestrainedV1;
   if (bossRestrained) {
     boss.velocityX = 0;
   }

@@ -50,6 +50,10 @@ La progression de fuite passe par des **frames simulées** : avertissement, cour
 
 Les tests natifs et unitaires sont dans `tests/hunt-prey-continuity-r3.test.mjs`, à qualifier sur la branche et le SHA exacts. L'exécution de tests sur source n'atteste pas l'aspect visuel ou les performances réelles.
 
+## Première extension R4
+
+[Le lot R4](SYS01-POURSUITE-INTERSECTEURS-R4.md) étend **uniquement Vey** à une liaison à pied réellement écrite dans `worldScreens`, en partageant le même runtime et les véritables empreintes, sans présumer de l'aptitude des autres espèces à ces passages. Ses recettes de navigateur et intégration sont encore à qualifier.
+
 ## Manquants au-delà de R3
 
 **R4 — mobilité interrégionale** : créer des routes réellement traversées entre les régions avec poursuite continue, empreintes et régime de cachettes.
