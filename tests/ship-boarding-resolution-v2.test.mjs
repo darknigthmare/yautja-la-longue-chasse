@@ -81,3 +81,19 @@ test("injury before detonation is not falsely recorded as a confirmed explosion"
   assert.equal(report.shipFate, "undetermined");
   assert.equal(report.sabotageMethod, "charges");
 });
+
+test("normal extraction and claiming require walking back but never invent an exploding reactor", () => {
+  for (const approach of ["stealth", "assault"]) {
+    let state = m.prepareBoardingReturnV2(DECKS, 51, approach);
+    assert.equal(state.mission, "return");
+    assert.equal(state.method, "none");
+    assert.equal(state.secondsTotal, 0);
+    assert.equal(state.secondsLeft, 0);
+    if (approach === "stealth") assert.deepEqual(state.hazards, []);
+    for (let i = 0; i < 1000 && state.status === "running"; i++) {
+      state = m.stepBoardingEscapeV2(state, input, 0.1);
+    }
+    assert.equal(state.status, "docked");
+    assert.equal(state.secondsLeft, 0);
+  }
+});

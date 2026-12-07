@@ -83,6 +83,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
 
   const moving = Math.abs(state.progress - lastPaintedPosition.current) > 0.05;
   useEffect(() => { lastPaintedPosition.current = state.progress; }, [state.progress]);
+  const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
   const blocked = pending && pending.kind !== "steam" && state.progress >= pending.at - 75 && state.progress <= pending.at + 35;
   const room = state.route.find(deck => state.progress >= deck.from && state.progress < deck.to) ?? state.route.at(-1);
@@ -100,24 +101,25 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
   return <section className={styles.escapeShell} data-ship-boarding-v2="escape" data-escape-status={state.status}>
     <div className={styles.escapeHeader}>
       <div>
-        <p className={styles.eyebrow}>Code d'urgence · Réacteur instable</p>
-        <h2 className={styles.title}>Rejoins ton vaisseau avant la rupture de la coque</h2>
+        <p className={styles.eyebrow}>{sabotage ? "Code d'urgence · Réacteur instable" : "Extraction · SAS de retour"}</p>
+        <h2 className={styles.title}>{sabotage ? "Rejoins ton vaisseau avant la rupture de la coque" :
+          "La chasse est terminée. Regagne ton navire."}</h2>
         <p className={styles.subtitle}>Pont actuel : {room?.label ?? "Coursive"} · Le sas de retour est à l'autre extrémité.</p>
       </div>
-      <div className={styles.escapeClock} role="timer" aria-label="Temps avant destruction">
+      {sabotage && <div className={styles.escapeClock} role="timer" aria-label="Temps avant destruction">
         <span>Destruction dans</span><strong>{asTime(state.secondsLeft)}</strong>
-      </div>
+      </div>}
     </div>
     <div className={styles.escapeStats}>
       <span>Combinaison : {state.integrity}%</span>
       <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
-      <span>Sabotage : {state.method === "overload" ? "Surcharge immédiate" :
-        state.method === "delayed" ? "Surcharge différée" : "Charges de démolition"}</span>
+      <span>{sabotage ? "Sabotage : " + (state.method === "overload" ? "Surcharge immédiate" :
+        state.method === "delayed" ? "Surcharge différée" : "Charges de démolition") : "Retour normal · sans explosion"}</span>
     </div>
-    <div className={styles.escapeStage} data-stage-deck={room?.kind ?? "corridor"}
+    <div className={styles.escapeStage} data-stage-deck={room?.kind ?? "corridor"} data-emergency={sabotage}
       aria-label={"Coursive d'évacuation : " + (room?.label ?? "pont de retour")}>
       <div className={styles.escapeRibs} aria-hidden="true" />
-      <div className={styles.escapeEmergencyLamp} aria-hidden="true" />
+      {sabotage && <div className={styles.escapeEmergencyLamp} aria-hidden="true" />}
       <div className={styles.escapeStageGround} aria-hidden="true" />
       {pending && Math.abs(pending.at - state.progress) < 560 && (
         <div className={styles.escapeStageObstacle} data-obstacle={pending.kind}

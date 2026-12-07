@@ -11,7 +11,7 @@ import {
   type ShipBoardingDirectionV1, type ShipBoardingResultV1,
 } from "./systems/shipBoardingV1";
 import {
-  prepareBoardingEscapeV2, resolveBoardingDepartureV2,
+  prepareBoardingEscapeV2, prepareBoardingReturnV2, resolveBoardingDepartureV2,
   type BoardingApproachV2, type BoardingEscapeStateV2, type BoardingSabotageV2,
 } from "./systems/shipBoardingResolutionV2";
 import ShipBoardingEscapeV2 from "./ShipBoardingEscapeV2";
@@ -55,6 +55,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const [baseResult, setBaseResult] = useState<ShipBoardingResultV1 | null>(null);
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
   const [escape, setEscape] = useState<BoardingEscapeStateV2 | null>(null);
+  const [departureChoice, setDepartureChoice] = useState<"claim" | "leave" | null>(null);
   const effectiveApproach = direction === "attack" ? approach : "assault";
   const boarding = useMemo(
     () => createShipBoardingV1({ direction, shipClassId, seed, enemyName, approach: effectiveApproach }),
@@ -97,20 +98,27 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
 
   const selectDeparture = (decision: "leave" | "claim") => {
     if (!baseResult) return;
-    setResult(resolveBoardingDepartureV2(baseResult, decision, effectiveApproach));
-    setPhase("departure");
+    setDepartureChoice(decision);
+    setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach));
+    setPhase("escape");
   };
   const sabotage = () => {
     if (!baseResult) return;
+    setDepartureChoice(null);
     const state = prepareBoardingEscapeV2(briefing.decks, seed, method, effectiveApproach);
     setEscape(state);
     setPhase("escape");
   };
   const finishEscape = useCallback((state: BoardingEscapeStateV2) => {
     if (!baseResult) return;
-    setResult(resolveBoardingDepartureV2(baseResult, "sabotage", effectiveApproach, state));
+    const outcome = departureChoice
+      ? (state.status === "docked"
+        ? resolveBoardingDepartureV2(baseResult, departureChoice, effectiveApproach)
+        : { ...baseResult, outcome: "lost" as const, approach: effectiveApproach })
+      : resolveBoardingDepartureV2(baseResult, "sabotage", effectiveApproach, state);
+    setResult(outcome);
     setPhase("departure");
-  }, [baseResult, effectiveApproach]);
+  }, [baseResult, effectiveApproach, departureChoice]);
   const report = () => {
     if (reported.current || !result) return;
     reported.current = true;

@@ -95,3 +95,12 @@ poses idle/run et orientation). Cette scène utilise encore des décors de
 coursive procéduraux en CSS ; elle n'est **pas** une reconstruction 1:1
 du film ni le moteur de collisions physique du `HuntCanvas`.
 La carte d'extraction conserve les distances et obstacles déterministes.
+
+## V2.2 — aucune téléportation après une victoire
+
+Le choix de repartir en laissant la coque intacte et le choix de prise
+ouvrent maintenant une **traversée de retour physique** de la même suite de
+ponts ; seul le sabotage lance un compte à rebours. L'infiltration peut
+quitter un itinéraire silencieux sans porte verrouillée, tandis qu'un assaut
+peut subir des cloisons et verrous encore fermés. La prime finale n'est
+transmise qu'après avoir rejoint le sas.

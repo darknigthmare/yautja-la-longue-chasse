@@ -28,7 +28,9 @@ export interface BoardingEscapeHazardV2 {
 export interface BoardingEscapeStateV2 {
   status: BoardingEscapeStatusV2;
   approach: BoardingApproachV2;
-  method: BoardingSabotageV2;
+  method: BoardingSabotageV2 | "none";
+  /** Normal extraction never invents a reactor countdown. */
+  mission: "sabotage" | "return";
   route: readonly BoardingEscapeDeckV2[];
   hazards: readonly BoardingEscapeHazardV2[];
   cleared: readonly string[];
@@ -87,10 +89,24 @@ export function prepareBoardingEscapeV2(
   const secondsTotal = Math.ceil((48 + distance / 360 * 1.6) * methodFactor[method] +
     (approach === "stealth" ? 8 : 0));
   return {
-    status: "running", approach, method, route, hazards, cleared: [],
+    status: "running", approach, method, mission: "sabotage", route, hazards, cleared: [],
     distance, progress: 0, integrity: 100, cuttingSeconds: 0,
     secondsTotal, secondsLeft: secondsTotal,
     event: "La surcharge est armée. Rejoins le sas où attend ton navire.",
+  };
+}
+
+/** A voluntary departure still requires traversing the same decks and docking.
+ * A frontal breach can leave security doors shut, whereas a silent exit leaves
+ * the route unlocked. No phantom explosion timer or reactor hazards are added. */
+export function prepareBoardingReturnV2(
+  decks: readonly ShipBoardingDeckV1[], seed: number, approach: BoardingApproachV2,
+): BoardingEscapeStateV2 {
+  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach);
+  return {
+    ...planned, mission: "return", method: "none", secondsTotal: 0, secondsLeft: 0,
+    hazards: approach === "assault" ? planned.hazards.filter(hazard => hazard.kind === "security" || hazard.kind === "bulkhead") : [],
+    event: "La chasse est accomplie. Retraverse les ponts et rejoins le sas d'amarrage.",
   };
 }
 
@@ -107,8 +123,8 @@ export function stepBoardingEscapeV2(
 ): BoardingEscapeStateV2 {
   if (state.status !== "running" || !Number.isFinite(rawDt) || rawDt <= 0) return state;
   const dt = Math.min(rawDt, 0.15);
-  const secondsLeft = Math.max(0, state.secondsLeft - dt);
-  if (secondsLeft === 0) return { ...state, status: "lost", secondsLeft: 0,
+  const secondsLeft = state.mission === "sabotage" ? Math.max(0, state.secondsLeft - dt) : 0;
+  if (state.mission === "sabotage" && secondsLeft === 0) return { ...state, status: "lost", secondsLeft: 0,
     event: "La coque cède avant l'extraction. Liaison avec le navire perdue." };
   const direction = (input.forward ? 1 : 0) - (input.backward ? 1 : 0);
   const speed = input.sprint ? 365 : 235;
