@@ -5,6 +5,8 @@ import {
   COMPANION_RESIDENCE_DEFINITIONS, companionHasRecruitment, inspectCompanionResidence,
 } from "./companionResidence";
 import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
+import { rareHuntCompanionProfileV1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from "./rareHuntCompanionsV1";
+import { companionLoyaltyContractV1 } from "./companionLoyaltyContractsV1";
 import { EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_ATTACK, expeditionMember } from "./planetInsertion";
 import { HOUND_CATALOGUE_V147, HOUND_KENNEL_ADOPTION_PRICE_V147, houndCatalogueEntryV147 } from "./houndKennelV147";
 import {
@@ -449,7 +451,10 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       const crew = CLAN_SHIP_RECRUITS.find(member => member.id === def.id);
       const member = occupants.find(member => member.id === def.id);
       const contact = residence.state?.contacts.find(item => item.id === def.id);
-      const tier = isCadet ? 1 : crew ? 3 : field ? 2 : 2;
+      const rare = rareHuntCompanionProfileV1(def.id);
+      const loyalty = residence.state?.loyalty?.find(record => record.id === def.id);
+      const story = companionLoyaltyContractV1(def.id);
+      const tier = rare ? 4 : isCadet ? 1 : crew ? 3 : field ? 2 : 2;
       const stats = [
         stat("health","Points de vie en chasse",health,"PV",health !== null?"runtime":"missing"),
         stat("attack","Dégâts d'attaque",attack?.damage??null,"points",attack?"runtime":"missing"),
@@ -466,6 +471,16 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
           ? (crew.requiredContractIds.every(id => clan.state?.completedContracts.some(receipt => receipt.contractId === id)) ? "oui" : "non") : null, "",
           crew && clan.status === "valid" ? "runtime" : "missing"),
         stat("deployment", "Mission en cours", member?.deployment?.missionId ?? null, "", member?.deployment ? "runtime" : "missing"),
+        stat("rarityGate", "Accès à l'alliance rare", rare ? (rareHuntCompanionGateV1(save, rare.id) ?? "Conditions préalables satisfaites") : null,
+          "", rare ? "runtime" : "missing"),
+        stat("historicalReference", "Chasseur historique de référence (individu distinct)", rare?.sourceCharacter ?? null, "",
+          rare ? "source-catalogue" : "missing"),
+        stat("loyaltyArc", "Histoire personnelle", story?.title ?? null, "", story ? "source-catalogue" : "missing"),
+        stat("loyaltyChapter", "Chapitres de loyauté validés", loyalty?.chapterIndex ?? null, "/6",
+          loyalty ? "runtime" : "missing"),
+        stat("loyaltyStatus", "Serment personnel", loyalty?.status ?? null, "", loyalty ? "runtime" : "missing"),
+        stat("loyaltyReceipts", "Résultats de chasse personnels enregistrés", loyalty?.receipts.length ?? null,
+          "reçus", loyalty ? "runtime" : "missing"),
         stat("experience","Expérience et progression individuelle",null,"XP","design-only"),
         stat("loyalty","Niveau de loyauté",null,"/100","design-only"),
         stat("weaponMastery","Maîtrise des armes",null,"/100","design-only"),
@@ -481,11 +496,19 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         levelSource:"proposal",owned,
         acquisition:[
           way("agreement",def.source==="pilot"?"runtime":"non-ownership",
-            def.source==="pilot"?"Chasse fraîche liée, préparation, accord et réserve authentiques.":"La sélection dans la liste n'est pas une vente ni un recrutement."),
+            def.source==="pilot" ? (rare
+              ? "Recrue originale exceptionnelle : rang Elite, honneur ≥ " + rare.minimumHonor +
+                ", chasses précédentes " + rare.requiredMissionIds.join(", ") + ", nouvelle chasse " +
+                rare.missionId + " (≥ " + rare.minimumScans + " scans, score ≥ " + rare.minimumScore +
+                "), trois choix personnels et quartier à 60 marques."
+              : "Chasse fraîche liée, préparation, accord et réserve authentiques.")
+              : "La sélection dans la liste n'est pas une vente ni un recrutement."),
           way("clan-contract",def.source==="clan"?"runtime":"design-only",
             def.source==="clan"?"Contrats de clan et recrutement individuel au bon poste.":"Dossier de clan personnel à créer."),
-          way("quest",def.source==="triad"?"runtime":"design-only",
-            def.source==="triad"?"Triade et rites d'expédition déjà existants.":"Mission de loyauté / rencontre personnelle à écrire."),
+          way("quest",def.source==="triad" || !!story ? "runtime" : "design-only",
+            def.source==="triad" ? "Triade et rites d'expédition déjà existants."
+              : story ? "Six contrats de chasse personnelle dans les arènes de campagne existantes, présence, score, scans et débriefs avec choix ; niveaux scénarisés originaux restent à produire."
+              : "Mission de loyauté / rencontre personnelle à écrire."),
           way("reward","design-only","Déblocage d'un service par reconnaissance sans acheter une personne."),
           way("event","design-only","Rencontre narrative unique, loyauté et disponibilité réelle."),
           way("shop","non-ownership","Seuls la formation, le logement et les équipements peuvent être payés : une personne n'est pas vendue."),
