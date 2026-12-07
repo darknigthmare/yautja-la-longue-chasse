@@ -1,7 +1,9 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- authored alpha sprites from the game's actual V22/V17 ship kit */
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ShipInteriorPlanV5 } from "./systems/shipInteriorPlanV5";
+import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import {
   createShipEscapeV9, shipEscapeGatesV9, shipEscapeGuardPositionsV9,
   stepShipEscapeV9, type ShipBoardingApproachV9, type ShipEscapeStateV9,
@@ -135,6 +137,16 @@ export default function ShipBoardingEscapeV9({
             <span>RÉACTEUR</span><strong>{Math.ceil(game.armingSeconds/(
               approach==="furtif"?2.8:1.9)*100)}%</strong>
           </div>}
+          {plan.fixtures.map(fixture=>{
+            const art=shipBoardingFixtureArtV5(fixture.kind);
+            return art&&<img key={fixture.id} className={styles.asset}
+              src={art.path} alt="" aria-hidden="true"
+              data-escape-ship-fixture={fixture.kind}
+              style={{
+                left:fixture.x, top:(fixture.y/720*100)+"%",
+                width:fixture.width, height:(fixture.height/720*100)+"%",
+              }} />;
+          })}
           <div className={styles.shuttle} style={{left:game.shuttleX-50}}>
             <span>◀ TON VAISSEAU</span>
           </div>
