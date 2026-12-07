@@ -3,6 +3,7 @@ import ClanHullExteriorV172 from "./ClanHullExteriorV172";
 import type { SaveGame } from "./types";
 import type { ClanShipRoomId } from "./systems/clanShipDocking";
 import { CLAN_SHIP_RECRUITS, type ClanShipNpcId } from "./systems/clanShipOperations";
+import { availableClanResidenceCrew } from "./systems/companionResidence";
 import {
   CLAN_HULL_CONTACTS, CLAN_HULL_PLEDGE_LABELS, inspectClanHullProject,
   type ClanHullPledgeV171, type ClanHullProjectCommandV171, type ClanHullProjectResponseV171,
@@ -23,11 +24,10 @@ export default function ClanHullProjectPanel({ save, roomId, crewFocus, onAction
   const state = inspectClanHullProject(save.clanHullProjectV171, save.createdAt).state;
   const current = CLAN_HULL_CONTACTS.find(entry => entry.roomId === roomId && entry.id === crewFocus);
   const operations = save.clanShipOperations?.ownerCreatedAt === save.createdAt ? save.clanShipOperations : null;
-  const residence = save.companionResidence?.ownerCreatedAt === save.createdAt ? save.companionResidence : null;
   const recruited = new Set(operations?.recruitedNpcIds ?? []);
-  const crewAtClanPost = new Set((residence?.members ?? []).filter(member =>
-    member.installation?.host.kind === "clan" && member.relation === "active" && member.deployment === null
-  ).map(member=>member.id));
+  // Includes valid historic clan appointments as well as physically installed
+  // residents; a reserve-only recruit never lends its role.
+  const crewAtClanPost = new Set(availableClanResidenceCrew(save));
   const select = (pledge: ClanHullPledgeV171) => setMessage(onAction({
     type: "pledge", pledge, expectedRevision: state?.revision ?? 0,
   }).message);
