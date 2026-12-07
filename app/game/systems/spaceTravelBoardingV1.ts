@@ -290,7 +290,7 @@ export interface SpaceTravelContactResultV1 {
 }
 
 const OUTCOMES_BY_DIRECTION: Readonly<Record<ShipBoardingDirectionV1, readonly ShipBoardingOutcomeIdV1[]>> = {
-  attack: ["captured", "withdrawn", "lost"],
+  attack: ["captured", "destroyed", "extracted", "withdrawn", "lost"],
   defence: ["repelled", "lost"],
 };
 
@@ -320,6 +320,7 @@ export function resolveSpaceTravelContactV1(
 
   let outcomeKey: (typeof OUTCOME_KEYS)[number];
   let delta = 0;
+  let specialFate: "destroyed" | "extracted" | null = null;
   const stakes = D.classStakes[contact.shipClassId];
   if (resolution.kind === "pass") {
     if (contact.stance === "hostile") return deny(fill(D.text.blocked, { ship: contact.shipName }));
@@ -329,7 +330,19 @@ export function resolveSpaceTravelContactV1(
     if (!result || !OUTCOMES_BY_DIRECTION[contact.direction].includes(result.outcome) || !wholeAmount(result.dishonour) || !stakes) {
       return deny("Rapport d’abordage illisible : le contact reste en attente.");
     }
-    if (result.outcome === "captured" || result.outcome === "repelled") {
+    if (result.outcome === "destroyed" || result.outcome === "extracted") {
+      // The space layer must not award ownership of an exploded or spared hull.
+      if (result.shipFate !== (result.outcome === "destroyed" ? "destroyed" : "spared")) {
+        return deny("Sort du bâtiment incohérent : rapport non enregistré.");
+      }
+      specialFate = result.outcome;
+      outcomeKey = "captured"; // stake category, NOT ship ownership
+      const factor = result.outcome === "destroyed" ? 0.8 : 0.5;
+      delta = Math.max(0, Math.round(stakes.captured * factor) - result.dishonour * D.dishonourPenaltyPerMark);
+    } else if (result.outcome === "captured" || result.outcome === "repelled") {
+      if (result.outcome === "captured" && result.shipFate && result.shipFate !== "prize") {
+        return deny("Une coque épargnée ne peut pas être enregistrée comme prise du clan.");
+      }
       outcomeKey = result.outcome;
       delta = Math.max(0, stakes[outcomeKey] - result.dishonour * D.dishonourPenaltyPerMark);
     } else if (result.outcome === "withdrawn") {
@@ -346,7 +359,11 @@ export function resolveSpaceTravelContactV1(
   const applied = nextMarks - marks;
   return {
     accepted: true, state: sailed.state, clanMarks: nextMarks, clanMarksDelta: applied,
-    message: `${fill(D.text.outcomes[outcomeKey], { ship: contact.shipName, marks: Math.abs(applied) })} ${sailed.message}`,
+    message: (specialFate === "destroyed"
+      ? "Le bâtiment " + contact.shipName + " a été saboté puis détruit. +" + Math.max(0, applied) + " marques de clan."
+      : specialFate === "extracted"
+        ? "Le chasseur a quitté " + contact.shipName + " sans détruire la coque. +" + Math.max(0, applied) + " marques de clan."
+        : fill(D.text.outcomes[outcomeKey], { ship: contact.shipName, marks: Math.abs(applied) })) + " " + sailed.message,
     ...(sailed.arrivedAt ? { arrivedAt: sailed.arrivedAt } : {}),
   };
 }

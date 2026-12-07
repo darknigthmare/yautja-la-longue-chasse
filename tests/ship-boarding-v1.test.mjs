@@ -216,3 +216,22 @@ test("boarding outcomes map onto the encounter outcome", () => {
   assert.equal(m.shipBoardingToEncounterOutcomeV1("lost"), "defeat");
   assert.equal(m.shipBoardingToEncounterOutcomeV1({ outcome: "withdrawn", dishonour: 2 }), "retreat");
 });
+
+
+test("V2 stealth entry changes the live hunt's initial roster without altering legacy assaults", () => {
+  const request = { direction: "attack", shipClassId: "fregate-braise", seed: 551 };
+  const frontal = m.createShipBoardingV1(request);
+  const silent = m.createShipBoardingV1({ ...request, approach: "stealth" });
+  assert.deepEqual(frontal.errors, []);
+  assert.deepEqual(silent.errors, []);
+  assert.notEqual(frontal.level.id, silent.level.id);
+  const fronts = frontal.mission.enemyWaves.filter(w => w.trigger === "start");
+  const sneaks = silent.mission.enemyWaves.filter(w => w.trigger === "start");
+  assert.equal(fronts.length, sneaks.length);
+  sneaks.forEach((wave, index) => assert.equal(wave.count, Math.max(1, Math.ceil(fronts[index].count / 2))));
+  assert.deepEqual(frontal.mission.enemyWaves.filter(w => w.trigger === "objective").map(w => w.count),
+    silent.mission.enemyWaves.filter(w => w.trigger === "objective").map(w => w.count));
+  assert.equal(m.createShipBoardingV1(request).level, frontal.level);
+  assert.equal(m.shipBoardingToEncounterOutcomeV1("destroyed"), "victory");
+  assert.equal(m.shipBoardingToEncounterOutcomeV1("extracted"), "victory");
+});

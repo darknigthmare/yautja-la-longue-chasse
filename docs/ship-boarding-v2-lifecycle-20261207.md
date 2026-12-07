@@ -1,0 +1,75 @@
+# Abordage spatial V2 — sabotage, retour au vaisseau et règles de chasse
+
+Date : 7 décembre 2026. Branche : feature/ship-boarding-sabotage-escape-v2-20261207.
+Portée : exploration spatiale (itinéraires V159 et bataille de Clan Ship), pas le mode ClanWars/RTS.
+
+## Contrat jouable raccordé
+
+- ShipBoardingV1 conserve les niveaux de HuntCanvas, les rencontres déterministes,
+  le code d'honneur et la détection/combat du moteur de chasse.
+- À l'attaque, choisir assaut ou infiltration avant l'entrée. L'infiltration
+  réduit les effectifs des premières vagues (et laisse les vagues d'objectif intactes).
+  La détection réelle relève encore de l'IA de HuntCanvas. Aucun faux compteur
+  « jamais repéré » n'est créé.
+- Après réussite : repartir en laissant la coque intacte, revendiquer la prise
+  ou saboter. Échec/abandon ne donne jamais accès à ces issues.
+- Le sabotage est déclenché depuis la console du sas après le combat. L'évacuation
+  traverse le parcours réellement généré en sens inverse, jusqu'au premier sas.
+  La passerelle signale que le navire personnel se place au sas d'origine.
+  Trois méthodes : surcharge courte, charges, déclenchement différé.
+- ShipBoardingEscapeV2 propose déplacement avec clavier (D/→, Q/←),
+  sprint (Maj), forçage de porte (E), manette (stick, gâchette, A)
+  et boutons tactiles maintenus. Obstacles de cloison/verrous, fuite de vapeur,
+  intégrité de combinaison, compte à rebours proportionnel aux ponts.
+  La simulation est pure/déterministe, cadencée par petits pas. Une fenêtre
+  masquée ne consomme pas le chrono : retour sans saut temporel.
+- Évacuation réussie → lancement et destruction ; échec du chrono ou de l'intégrité
+  → défaite réelle. Aucune victoire inventée par le débrief.
+- ShipBoardingV1 comporte une vignette spatiale de désamarrage / destruction,
+  puis rapporte une seule fois l'issue au propriétaire de la rencontre.
+- shipBoardingToEncounterOutcomeV1 accepte les nouvelles victoires
+  destroyed et extracted ; les anciennes issues gardent leur sens.
+- La résolution d'un contact spatial applique une prime de prise entière pour
+  capture, 80 % pour sabotage réussi, 50 % pour coque intacte, moins les marques
+  de déshonneur. Le voyage reprend une seule étape, sans double règlement.
+  Les primes sont des règles originales de jeu, non des données officielles.
+
+## Règles de lore et limites d'intégration
+
+- L'honneur Yautja n'est pas synonyme de combat frontal. Le camouflage,
+  l'embuscade, l'approche patiente et une chasse digne restent des options.
+- L'explosion d'une coque ne crée pas automatiquement de trophée, d'honneur
+  ou de cible digne. Les violations observées pendant la chasse restent appliquées.
+- Les PNJ, prisonniers, civils et objets non combattants ne sont pas encore
+  tracés physiquement à l'intérieur du sabotage V2. L'interface avertit
+  de ne pas sacrifier une proie désarmée ; les règles de perte d'honneur liées
+  à ces entités devront attendre les véritables données d'équipage.
+- Une « prise du clan » signifie ici un rapport et un gain de marques.
+  Elle ne crée pas encore une coque persistante dans l'inventaire de flotte,
+  ni un équipage assigné ou un navire pilotable récupéré.
+- La vignette extérieure est un rendu CSS transitoire, pas une cinématique
+  1:1 film ni des sprites modulaires validés. Aucune fidélité de film n'est revendiquée.
+- Les effets directs des choix sur les factions, les alliances, la poursuite IA,
+  les membres perdus, l'économie et le calendrier de la galaxie ne disposent pas
+  encore de contrats persistants dans le voyage V159.
+- La fuite a un contrôle latéral et des obstacles jouables, mais pas encore une
+  seconde scène HuntCanvas conservant les portes, entités, blessures et PNJ
+  de l'aller. L'intégration complète des ascenseurs, dépressurisations, incendies
+  dynamiques et équipages physiques reste un travail ouvert.
+- Rien de ce lot n'est un contenu canonique reconstruit : classes, textes et valeurs
+  de gameplay sont originaux et conservent une cohérence de chasse Yautja.
+
+## Vérification
+
+Tests à exécuter dans un checkout complet :
+
+    node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-v1.test.mjs tests/ship-boarding-resolution-v2.test.mjs tests/space-travel-boarding-v1.test.mjs
+    npm run typecheck
+    npm run lint
+
+Parcours navigateur encore requis : les deux approches, le choix de retour,
+la prise, les trois méthodes de sabotage, ouverture de porte et chrono expiré,
+manette/tactile, réductions de mouvement, reprise d'un onglet masqué,
+vieille sauvegarde V159, bataille spatiale défensive, débrief exactement une fois.
+
+Ne pas déclarer ces parcours ni la revue artistique réussis sans preuve.

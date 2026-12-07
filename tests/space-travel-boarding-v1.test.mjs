@@ -283,3 +283,24 @@ test("the system holds no hidden randomness, clock or franchise name", () => {
   const data = readFileSync(new URL("../app/game/data/spaceTravelBoardingV1.json", import.meta.url), "utf8");
   assert.doesNotMatch(data, /weyland|yutani|xénomorphe|xenomorph|nostromo|sulaco|predator|engineer/i);
 });
+
+
+test("V2 departure outcomes are distinct from capturing the hull and persist through route settlement", () => {
+  const { owner, contact } = PASSANT;
+  const state = travelToContact(owner, contact.routeId);
+  const stake = DATA.classStakes[contact.shipClassId].captured;
+  const resolve = (result) => m.resolveSpaceTravelContactV1(state, START_MARKS,
+    { kind: "boarding", contactId: contact.contactId, tripId: contact.tripId, result }, context(owner));
+  const destroyed = resolve({ outcome: "destroyed", shipFate: "destroyed", approach: "stealth", dishonour: 0, escapeSeconds: 50, escapeIntegrity: 80 });
+  const spared = resolve({ outcome: "extracted", shipFate: "spared", approach: "assault", dishonour: 0 });
+  assert.equal(destroyed.accepted, true, destroyed.message);
+  assert.equal(spared.accepted, true, spared.message);
+  assert.equal(destroyed.clanMarksDelta, Math.round(stake * 0.8));
+  assert.equal(spared.clanMarksDelta, Math.round(stake * 0.5));
+  assert.match(destroyed.message, /détruit/);
+  assert.match(spared.message, /sans détruire/);
+  assert.deepEqual(Object.keys(destroyed.state).sort(), Object.keys(spared.state).sort());
+  assert.equal(resolve({ outcome: "destroyed", shipFate: "spared", dishonour: 0 }).accepted, false);
+  assert.equal(resolve({ outcome: "extracted", shipFate: "prize", dishonour: 0 }).accepted, false);
+  assert.equal(resolve({ outcome: "captured", shipFate: "spared", dishonour: 0 }).accepted, false);
+});
