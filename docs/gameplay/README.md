@@ -2,6 +2,17 @@
 
 > **PR #269 — branche de développement, audit V5 (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
+## V13 — Pièce de récupération des Forges réellement attribuable
+
+- **[Réducteur de mobilité](../../app/game/systems/mobility/ledger.ts)** : une livraison `forge-delivery` achevée, déjà munie de son reçu natif, rend éligible **une pièce de refroidissement restaurée**. L'action `claim-forge-cooling` est distincte du retour de mission, à usage unique, owner/revision-bound. Elle monte **un seul niveau** sur la moto possédée (maximum 3/3), sans inventer de second véhicule, réparer ou recharger son moteur, modifier l'honneur ou payer des Marques.
+- **[Forges / garage](../../app/game/MobilityGarage.tsx)** : action de remise visible au comptoir après la vraie livraison, avec motifs précis de refus ; aucun loot automatique au chargement.
+- **[Catalogue de statistiques](../../app/game/systems/acquisitionProgressionV1.ts)** : preuve de module et numéro de reçu visibles sur la moto, sans transformer le modèle de catalogue en bien supplémentaire.
+- **[5 tests d'acquisition et d'anti-duplication](../../tests/mobility-forge-cooling-v1.test.mjs)** : devis physique, achat normal indépendant, propriétés du véhicule inchangées, rejet double clic, état futur/corrompu et plafonds d'amélioration. Les tests sont enregistrés mais **aucune réussite CI ou recette navigateur n'est revendiquée ici**.
+- **[Diagnostic V11 protégé](../../app/game/systems/acquisitionReadinessV2.ts)** : les identités de chiens corrompues ou dupliquées ne créent pas artificiellement de nouvelles places d'adoption, avec [régression associée](../../tests/acquisition-readiness-v2.test.mjs).
+- Le suivi a été étendu à **529 tâches uniques**, dont six demandes `FORGECOOL-xxx` séparant code, reçus, tests, art modulaire encore manquant et futures caches physiques de récupération.
+
+Ce mécanisme original est une **récompense d'atelier après une mission jouée**, pas encore une pièce ramassable librement dans la nature ou un drop de film. La création d'un sprite de module séparé, la cache de terrain, les événements de loot et les validations 1:1 restent ouverts.
+
 ## V12 — Confirmation avant un saut temporel entraînant le départ d'Acolytes
 
 - **[Dossier de production V12](alerte-saut-temporel-compagnons-v12.md)** : les voyages entraînant réellement un changement d'époque avertissent **avant leur lancement**. Un futur rang/mission avançant l'année est protégé **avant sa validation en sauvegarde** ; une véritable alerte au briefing de ces futures missions nécessitera d'ajouter leur année cible dans la bible/code. Les rangs actuels qui n'avancent pas le temps n'affichent aucune alerte trompeuse.
