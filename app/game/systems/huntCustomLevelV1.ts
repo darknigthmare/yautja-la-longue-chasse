@@ -1,4 +1,5 @@
 import { ecologyV8EnemyForId } from "../ecologyV8";
+import { trophyWallCreatureRigV6 } from "../trophyWallCreatureV6";
 import { validateShipInteriorPlanV5, type ShipInteriorPlanV5 } from "./shipInteriorPlanV5";
 import type { BiomeId, ExplorationProgress, MissionId } from "../types";
 import { applyExplorationWorld } from "./explorationRegions";
@@ -312,6 +313,8 @@ export interface HuntCustomLevelV1 {
   backdrop?: HuntCustomBackdropV1;
   /** V5 ship-specific fixtures and rooms; WorldBlueprint owns collisions. */
   shipInterior?: ShipInteriorPlanV5;
+  /** An ORIGINAL full-body articulated analogue (not a canon film species). */
+  skullAnalogueV6?: { skullId: string };
   roster?: HuntCustomRosterV1;
   text?: HuntCustomTextV1;
   materials?: HuntCustomMaterialsV1;
@@ -716,6 +719,11 @@ export function validateHuntCustomLevelV1(
   }
   errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials));
   if (level.shipInterior) errors.push(...validateShipInteriorPlanV5(level.shipInterior));
+  if (level.skullAnalogueV6 && (!isRecord(level.skullAnalogueV6) ||
+      Object.keys(level.skullAnalogueV6).length !== 1 ||
+      typeof level.skullAnalogueV6.skullId !== "string" ||
+      !trophyWallCreatureRigV6(level.skullAnalogueV6.skullId)))
+    errors.push("skullAnalogueV6 must reference a valid original living analogue");
   const raw = level.world;
   if (!isRecord(raw) || !isRecord(raw.spawn) || !isRecord(raw.extraction) ||
     !isRecord(raw.bossArena) || !isRecord(raw.wind) ||
@@ -934,7 +942,9 @@ export function huntCustomLevelFingerprintV1(level: HuntCustomLevelV1): string {
   // campaign/V1.1 fingerprints and suspended-hunt receipts stay stable.
   const interiorExtension = level.shipInterior
     ? `\n${stableJson({ shipInterior: level.shipInterior })}` : "";
-  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}`;
+  const skullExtension = level.skullAnalogueV6
+    ? `\n${stableJson({ skullAnalogueV6: level.skullAnalogueV6 })}` : "";
+  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}${skullExtension}`;
   let a = 0x811c9dc5, b = 0x01000193;
   for (let index = 0; index < text.length; index += 1) {
     const code = text.charCodeAt(index);
