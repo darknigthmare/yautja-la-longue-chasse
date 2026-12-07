@@ -48,6 +48,17 @@ import {
   type GalaxySystemNode,
 } from "./galaxyNavigation";
 import { galaxyOrbitRingGeometry } from "./galaxyRegistry";
+import {
+  GALAXY_SURVEY_RADIUS_V1,
+  galaxySurveyRecordV1,
+} from "./systems/galaxySurveyV1";
+import {
+  SPACE_ROUTES_V159,
+  SPACE_ROUTE_TYPES_V159,
+  planSpaceRouteV159,
+  spaceSystemNameV159,
+} from "./systems/spaceRoutesV159";
+import strategicStyles from "./GalaxyStrategicV1.module.css";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import orbitalStyles from "./OrbitalSignalsV175.module.css";
 import {
@@ -269,6 +280,10 @@ export default function GalaxyMapPanel({
   const flightRef = useRef(flight);
   const [flightMessage, setFlightMessage] = useState("Pilotage manuel");
   const [orbitalMessage, setOrbitalMessage] = useState<string | null>(null);
+  const [surveyMessage, setSurveyMessage] = useState<string | null>(null);
+  const [lastSurveyPulse, setLastSurveyPulse] = useState<{
+    systemId: string; x: number; y: number; aspect: number; sequence: number;
+  } | null>(null);
   const selectedShip = shipForId(selectedShipId);
 
   const clearFlightInputs = useCallback(() => {
@@ -361,6 +376,22 @@ export default function GalaxyMapPanel({
   const shipVisualPose = galaxyShipTopDownPose(flight.heading);
   const displayedSystemId = state.level === "system" ? selection.system?.id : null;
   const systemSignals = displayedSystemId && orbitalLog ? orbitalSignalsInV175(displayedSystemId) : [];
+  const survey = displayedSystemId
+    ? galaxySurveyRecordV1(orbitalLog?.routes.galaxySurveys, displayedSystemId)
+    : null;
+  const surveyTotal = (selection.system?.bodies.length ?? 0) + systemSignals.length;
+  const surveyDiscovered = (survey?.bodyIds.length ?? 0) + (survey?.signalIds.length ?? 0);
+  const surveyCoverage = surveyTotal ? Math.round((100 * surveyDiscovered) / surveyTotal) : 0;
+  const surveyExposureCost = displayedSystemId && SPACE_ROUTES_V159.some(
+    route => route.type === "interdite" && route.systems.includes(displayedSystemId),
+  ) ? 32 : 16;
+  const routeOrigin = orbitalLog?.routes.trip?.toSystemId ?? orbitalLog?.routes.currentSystemId ?? null;
+  const routeDestination = state.level === "sector" || state.level === "system"
+    ? previewSystem?.id ?? null
+    : null;
+  const itinerary = routeOrigin && routeDestination
+    ? planSpaceRouteV159(routeOrigin, routeDestination)
+    : null;
   const orbitalDenial = orbitalLog && (
     orbitalLog.ship.docked || !orbitalLog.ship.owned ? orbitalLog.ship.reason ?? "Vaisseau personnel requis."
       : orbitalLog.ship.shipId !== selectedShipId ? "Sélectionne la coque acquise au chantier naval."
@@ -375,6 +406,37 @@ export default function GalaxyMapPanel({
     return { signal, receipt, step, near: !!target && isGalaxyFlightNear(flight.position, target, ORBITAL_SIGNAL_RANGE_V175) };
   });
   const orbitalControlsDisabled = suspended || !!orbitalLog?.disabled || !!orbitalDenial;
+  const surveyControlsDisabled = orbitalControlsDisabled || !orbitalLog || !displayedSystemId;
+  const runSurveyPulse = () => {
+    if (surveyControlsDisabled || !orbitalLog || !displayedSystemId || suspendedRef.current) return;
+    const aspect = stageAspectRef.current;
+    const x = flightRef.current.position.x / aspect;
+    const y = flightRef.current.position.y;
+    const result = orbitalLog.onAction({
+      kind: "survey-pulse",
+      systemId: displayedSystemId,
+      flightHull: selectedShipId,
+      position: { x, y },
+      aspect,
+    });
+    setSurveyMessage(result.message);
+    if (result.accepted) {
+      setLastSurveyPulse(previous => ({
+        systemId: displayedSystemId, x, y, aspect, sequence: (previous?.sequence ?? 0) + 1,
+      }));
+    }
+  };
+
+  const runSilentSensors = () => {
+    if (surveyControlsDisabled || !orbitalLog || !displayedSystemId || suspendedRef.current) return;
+    const result = orbitalLog.onAction({
+      kind: "survey-silence",
+      systemId: displayedSystemId,
+      flightHull: selectedShipId,
+    });
+    setSurveyMessage(result.message);
+  };
+
   const keyboardFlightHelp = `Carte ${state.level}. Pilotage : ${controlActionShortcut("galaxy.flyLeft", controlBindings)}, ${controlActionShortcut("galaxy.flyRight", controlBindings)}, ${controlActionShortcut("galaxy.flyUp", controlBindings)}, ${controlActionShortcut("galaxy.flyDown", controlBindings)}. Cibles : ${controlActionShortcut("galaxy.previousTarget", controlBindings)} et ${controlActionShortcut("galaxy.nextTarget", controlBindings)}. Voyager : ${controlActionShortcut("galaxy.activate", controlBindings)}.`;
 
   const navigateBack = useCallback(() => {
@@ -867,6 +929,7 @@ export default function GalaxyMapPanel({
               positions={itemPositions}
               selection={selection}
               onSelect={traceRouteToItem}
+              surveyedBodies={new Set(survey?.bodyIds ?? [])}
             />
           ) : previewBody ? (
             <PlanetDossier
@@ -881,6 +944,20 @@ export default function GalaxyMapPanel({
               }}
             />
           ) : null}
+
+          {supportsFlight && state.level === "system" && lastSurveyPulse?.systemId === displayedSystemId && (
+            <span
+              key={lastSurveyPulse.sequence}
+              className={strategicStyles.radarEcho}
+              aria-hidden="true"
+              style={{
+                "--scan-x": lastSurveyPulse.x + "%",
+                "--scan-y": lastSurveyPulse.y + "%",
+                "--scan-width": (2 * GALAXY_SURVEY_RADIUS_V1 / lastSurveyPulse.aspect) + "%",
+                "--scan-height": (2 * GALAXY_SURVEY_RADIUS_V1) + "%",
+              } as CSSProperties}
+            />
+          )}
 
           {!orbitalDenial && orbitalEntries.map(({ signal, step, near }) => step && (
             <button type="button" className={orbitalStyles.marker} data-orbital-marker={signal.id}
@@ -944,6 +1021,79 @@ export default function GalaxyMapPanel({
             </p>
           ) : null}
         </div>
+        <section className={strategicStyles.strategicPanel} aria-label="Poste stratégique de cartographie" data-galaxy-strategic-v1>
+          <div className={strategicStyles.chartSummary}>
+            <p className={strategicStyles.eyebrow}>Ordinateur de chasse // Atlas opérationnel</p>
+            <h2 className={strategicStyles.title}>
+              {state.level === "galaxy" ? "Couloirs de chasse et territoires" :
+                selection.system ? "Lecture tactique · " + selection.system.name :
+                selection.sector ? "Couloirs interstellaires · " + selection.sector.name :
+                "Dossier d'exploration orbitale"}
+            </h2>
+            <p className={strategicStyles.description}>
+              {orbitalLog
+                ? "Position réelle du vaisseau : " + spaceSystemNameV159(orbitalLog.routes.currentSystemId) +
+                  (orbitalLog.routes.trip ? " · trajet en cours vers " + spaceSystemNameV159(orbitalLog.routes.trip.toSystemId) : "")
+                : "Cartographie consultative · la prise de route exige une coque personnelle acquise."}
+            </p>
+            {itinerary && routeOrigin && routeDestination && (
+              <p className={strategicStyles.description} data-galaxy-itinerary>
+                {routeOrigin === routeDestination
+                  ? "Système actuel : aucune liaison interstellaire nécessaire."
+                  : "Itinéraire prévisionnel : " + itinerary.segments.length + " liaisons, " +
+                    itinerary.legs + " étapes de base. " +
+                    itinerary.segments.map(segment =>
+                      spaceSystemNameV159(segment.toSystemId) + " (" + SPACE_ROUTE_TYPES_V159[segment.route.type].label + ")",
+                    ).join(" → ") + ". Passage à engager dans le poste de route ci-dessous."}
+              </p>
+            )}
+            <div className={strategicStyles.routeTypes} aria-label="Types de routes">
+              {(["clan", "humaine", "sauvage", "interdite"] as const).map(type => (
+                <span key={type} className={strategicStyles.routeType}
+                  style={{ "--route-color": ({
+                    clan: "#8cdeb6", humaine: "#79b9de", sauvage: "#e7a46d", interdite: "#d97179",
+                  })[type] } as CSSProperties}>
+                  {SPACE_ROUTE_TYPES_V159[type].label}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className={strategicStyles.surveyControls}>
+            {selection.system && state.level === "system" ? (
+              <>
+                <p className={strategicStyles.eyebrow}>Balayage de proximité · portée {GALAXY_SURVEY_RADIUS_V1} unités</p>
+                <div className={strategicStyles.statRow}>
+                  <span className={strategicStyles.stat}>Repères affinés : {surveyDiscovered}/{surveyTotal} ({surveyCoverage} %)</span>
+                  <span className={strategicStyles.stat}>Impulsions : {survey?.pulses ?? 0}</span>
+                </div>
+                <label htmlFor="galaxy-scan-exposure">Signature d'émission : {survey?.exposure ?? 0}/100</label>
+                <progress id="galaxy-scan-exposure" className={strategicStyles.surveyMeter}
+                  max={100} value={survey?.exposure ?? 0} />
+                <p className={strategicStyles.description}>
+                  {surveyExposureCost > 16
+                    ? "Couloir interdit proche : les impulsions augmentent fortement la signature."
+                    : "Impulsion directionnelle : révèle les corps et signaux proches de la coque."}
+                </p>
+                <div className={strategicStyles.surveyButtons}>
+                  <button type="button" className={strategicStyles.surveyButton}
+                    data-galaxy-survey-pulse disabled={surveyControlsDisabled}
+                    onClick={runSurveyPulse}>Émettre un balayage (+{surveyExposureCost})</button>
+                  <button type="button" className={strategicStyles.surveyButton}
+                    data-galaxy-survey-silence
+                    disabled={surveyControlsDisabled || !survey?.exposure}
+                    onClick={runSilentSensors}>Silence radar (−40)</button>
+                </div>
+                <p className={strategicStyles.surveyNotice} role="status">{surveyMessage ?? orbitalDenial ??
+                  "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."}</p>
+              </>
+            ) : (
+              <>
+                <p className={strategicStyles.eyebrow}>Vue de reconnaissance</p>
+                <p className={strategicStyles.description}>Les traits correspondent aux vraies liaisons du réseau V159. Sélectionne un système, approche-le puis ouvre-le pour effectuer un relevé local.</p>
+              </>
+            )}
+          </div>
+        </section>
         {orbitalLog && orbitalEntries.length > 0 && (
           <section className={orbitalStyles.log} aria-label="Signaux orbitaux">
             <h2>Signaux orbitaux</h2>
