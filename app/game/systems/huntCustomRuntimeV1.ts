@@ -1,4 +1,5 @@
 import type { HuntCustomBossMotionV1, HuntCustomEscortV1, HuntTerrainCycleV1, HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
+import { shipElevatorSupportV8 } from "./shipElevatorCabinV8";
 
 /**
  * Pure state machines of the hosted-level V1.1 gameplay extensions, stepped by
@@ -304,7 +305,7 @@ export interface HuntTerrainStateV1 {
 export type HuntTerrainEventV1 = "plate-pressed" | "door-opened" | "gate-opened" | "pressure-sealed" | "sink-max" | "gust";
 
 /** The hunter body as the step sees it (world px; `grounded` from the host's collision sweep). */
-export interface HuntTerrainBodyV1 { x: number; y: number; width: number; height: number; grounded: boolean; velocityX: number }
+export interface HuntTerrainBodyV1 { x: number; y: number; width: number; height: number; grounded: boolean; velocityX: number; velocityY?: number }
 
 /** A closed barrier: the hunter may not overlap `[x, x + width]` below `topY`. */
 export interface HuntTerrainBarrierV1 { id: string; x: number; width: number; topY: number }
@@ -328,6 +329,10 @@ export interface HuntTerrainFrameV1 {
   barriers: HuntTerrainBarrierV1[];
   /** px the swaying canopy under the hunter moved this step. */
   carryX: number;
+  /** Actual cabin platform's vertical displacement this step, if standing on it. */
+  carryY: number;
+  /** Keeps the hunter standing on the moving cabin even during the stationary stop. */
+  cabinSupported: boolean;
   /** Drawn depth of the hunter's feet in sand or mud, px. */
   footDepth: number;
   events: HuntTerrainEventV1[];
@@ -428,7 +433,7 @@ export function stepHuntTerrainV1(
   const events: HuntTerrainEventV1[] = [];
   let openedAt = previous.openedAt;
   let pressed = previous.pressedPlateIds;
-  let movement = 1; let jump = 1; let pushX = 0; let damage = 0; let carryX = 0; let footDepth = 0;
+  let movement = 1; let jump = 1; let pushX = 0; let damage = 0; let carryX = 0; let carryY = 0; let cabinSupported = false; let footDepth = 0;
   let liftSpeed: number | null = null; let fallCap: number | null = null; let ceilingY: number | null = null;
   let sink = previous.sink; let sinkZoneId: string | null = null;
   const open = (id: string, event: HuntTerrainEventV1) => {
@@ -495,6 +500,15 @@ export function stepHuntTerrainV1(
         }
         break;
       }
+      case "ship-cabin-lift": {
+        const support=shipElevatorSupportV8(p,floorY,elapsed,deltaSeconds,
+          feetY,body.x,body.width,p.x,p.width,body.velocityY??0);
+        if(support.supported){
+          cabinSupported=true;
+          carryY=support.carryY;
+        }
+        break;
+      }
       case "ship-gravlift":
         if (overlapping(p) && feetY > floorY - p.height &&
             huntTerrainCycleActiveV1(p.cycle, elapsed)) {
@@ -547,7 +561,7 @@ export function stepHuntTerrainV1(
   const state = openedAt === previous.openedAt && pressed === previous.pressedPlateIds && sink === previous.sink &&
     sinkZoneId === previous.sinkZoneId ? previous : { openedAt, pressedPlateIds: pressed, sink, sinkZoneId };
   return { state, movementMultiplier: movement, jumpMultiplier: jump, pushX, liftSpeed, fallCap, ceilingY,
-    damagePerSecond: damage, barriers, carryX, footDepth, events };
+    damagePerSecond: damage, barriers, carryX, carryY, cabinSupported, footDepth, events };
 }
 
 /** Closed doors and gates (a sealed door stops blocking once opened, a gate once fully lifted) and glass. */
