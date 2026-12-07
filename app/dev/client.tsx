@@ -162,6 +162,7 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
           <p className={styles.eyebrow}>ACCÈS DIRECT / LIEUX JOUABLES</p>
           <h1 ref={catalogueHeading} tabIndex={-1}>Choisis ton point d’arrivée.</h1>
           <p className={styles.intro}>Teste les ajouts récents ou explore les vaisseaux, Homeworld et les chasses. Les parcours guidés ouvrent une scène jouable et indiquent les gestes à vérifier.</p>
+          <p className={styles.intro}><Link href="/dev/face-fx" prefetch={false} data-dev-face-fx>Atelier Visage / VFX / SFX Yautja · comparer les mandibules, lentilles et camouflages</Link></p>
         </div>
         <aside className={styles.sessionCard}>
           <span className={styles.sessionIcon} aria-hidden="true">↺</span>
