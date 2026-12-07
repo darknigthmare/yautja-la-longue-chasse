@@ -111,3 +111,31 @@ pointer-events:none;filter:drop-shadow(0 5px 5px #000b);opacity:.88}
 @media(prefers-reduced-motion:reduce){
   .pressureRepair i{transition:none}
 }
+
+/* Boarding guards really use separate crew doctrines; these are original
+   fiction hulls, not copied film actors or automatically recruitable NPCs. */
+.guard[data-guard-doctrine-v10="colonial"] span{
+  background:#ad9478;border-color:#837d72;
+}
+.guard[data-guard-doctrine-v10="colonial"] i{
+  background:linear-gradient(110deg,#3d5559,#7b8b80);
+  border-color:#9c9b84;
+}
+.guard[data-guard-doctrine-v10="synthetic"] span{
+  background:radial-gradient(circle,#81bec0,#2d5e69);
+  border-color:#9dd5dc;box-shadow:0 0 10px #6bdad277;
+}
+.guard[data-guard-doctrine-v10="synthetic"] i{
+  background:linear-gradient(100deg,#1d535b,#769b9b);
+  border-color:#91c3bd;
+}
+.guard[data-guard-doctrine-v10="bad-blood"] span{
+  background:#4d6354;border-color:#bc8c70;
+}
+.guard[data-guard-doctrine-v10="bad-blood"] i{
+  background:linear-gradient(110deg,#342c36,#795c60);
+  border-color:#b86e5a;
+}
+.guard[data-reinforcement-v10="true"]{
+  filter:drop-shadow(0 3px 12px #d15c5a9e);
+}
