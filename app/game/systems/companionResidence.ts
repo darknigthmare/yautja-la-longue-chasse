@@ -456,6 +456,7 @@ export function registerInstalledExpeditionCrew(save: CompanionCampaign, id: Com
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt).state;
   const member = residence?.members.find(entry => entry.id === id);
   if (residence?.loyalty?.some(arc => arc.id === id && arc.status === 'independent')) return null;
+  if (isRareHuntCompanionV1(id) && rareHuntCompanionGateV1(save, id)) return null;
   const owner = save.createdAt;
   const old = inspectExpeditionRoster(save.expeditionRoster, owner);
   const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id)
@@ -479,6 +480,10 @@ export function expeditionBoardingIssue(save: CompanionCampaign, id: ExpeditionM
   const member = residence.state?.members.find(entry => entry.id === id);
   if (residence.state?.loyalty?.some(arc => arc.id === id && arc.status === 'independent'))
     return 'Ce chasseur a choisi une alliance indépendante : il ne rejoint pas automatiquement la triade.';
+  if (isRareHuntCompanionV1(id)) {
+    const gate = rareHuntCompanionGateV1(save, id);
+    if (gate) return 'Les obligations de ce champion rare ne sont plus remplies : ' + gate;
+  }
   if (!member && !isExpeditionCrewId(id)) return null;
   const host = { kind: 'personal' as const, shipId };
   if (isExpeditionCrewId(id) && (!member?.installation || !sameCompanionHost(member.assignment, host) || !companionHasRecruitment(save, id)))
