@@ -69,7 +69,7 @@ function fixture(
   item: BoardingFixtureV5,
   elapsed: number,
   reducedMotion: boolean,
-  sourceImages?: Readonly<Record<string, HTMLImageElement | null | undefined>>,
+  sourceImages?: Readonly<Partial<Record<string, HTMLImageElement | null>>>,
 ) {
   const { x, y, width: w, height: h } = item;
   context.save();
@@ -198,7 +198,7 @@ export function drawShipBoardingInteriorV5(
   elapsed: number,
   viewportWidth: number,
   reducedMotion: boolean,
-  sourceImages?: Readonly<Record<string, HTMLImageElement | null | undefined>>,
+  sourceImages?: Readonly<Partial<Record<string, HTMLImageElement | null>>>,
 ): void {
   context.save();
   context.translate(-cameraX, -cameraY);
