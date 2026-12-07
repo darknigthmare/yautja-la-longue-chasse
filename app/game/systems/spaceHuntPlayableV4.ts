@@ -2,6 +2,7 @@ import { MISSION_BY_ID } from "../data";
 import { ecologyV8EnemyForId } from "../ecologyV8";
 import type { MissionDefinition, MissionId, EnemyWaveDefinition } from "../types";
 import { createDeepShipBoardingV5 } from "./shipBoardingInteriorsV5";
+import { resolveShipBoardingClassIdV1 } from "./shipBoardingV1";
 import { validateHuntCustomLevelV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
 import { worldBlueprintFor, type WorldBlueprint } from "./worldBlueprints";
 import { spaceHuntSiteV4, type SpaceHuntSiteV4 } from "./spaceHuntSitesV4";
@@ -43,7 +44,7 @@ function isolateWorldV4(world: WorldBlueprint, id: string): WorldBlueprint {
 }
 
 function backdropForV4(site: SpaceHuntSiteV4): HuntCustomLevelV1["backdrop"] {
-  if (site.kind === "station" || site.kind === "derelict" ||
+  if (site.kind === "station" || site.kind === "derelict" || site.kind === "ship" ||
       (site.kind === "memory" && site.reference === "predator-2")) {
     return {
       variant: "ship-hull",
@@ -169,10 +170,11 @@ export function createPlayableSpaceHuntV4(
   if (existing) return existing;
 
   const shortId = "sh4-" + site.id + "-" + runSequence.toString(16);
-  const interior = site.kind === "station" || site.kind === "derelict" ||
+  const interior = site.kind === "station" || site.kind === "derelict" || site.kind === "ship" ||
     (site.kind === "memory" && site.reference === "predator-2");
-  const boardingClass = site.hostMissionId === "volcano-bad-blood"
-    ? "barge-ecorcheuse" : "rodeur-epine";
+  const boardingClass = site.shipClassId ??
+    (site.hostMissionId === "volcano-bad-blood" ? "barge-ecorcheuse" : "rodeur-epine");
+  if (site.shipClassId && resolveShipBoardingClassIdV1(site.shipClassId).fallback) return null;
   const templateBoarding = interior
     ? createDeepShipBoardingV5({ direction: "attack", shipClassId: boardingClass, seed: runSequence, enemyName: site.title })
     : null;
