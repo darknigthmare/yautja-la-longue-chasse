@@ -66,7 +66,8 @@ export function shipEscapeLiftPassagesV11(
     shipElevatorSpecValidV8(primitive)&&
     Number.isFinite(primitive.x)&&Number.isFinite(primitive.width)&&
     primitive.width>=60&&
-    primitive.x>shuttleX+185&&primitive.x<startX-155
+    primitive.x>shuttleX+185&&primitive.x<startX-155&&
+    !plan.doorways.some(door=>door.locked&&Math.abs(door.x-primitive.x)<88)
   ).sort((a,b)=>b.x-a.x);
   const pathLength=startX-shuttleX;
   const selection:EscapeLiftV11[]=[];
