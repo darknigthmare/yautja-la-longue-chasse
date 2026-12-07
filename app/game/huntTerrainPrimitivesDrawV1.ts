@@ -4,6 +4,7 @@ import {
   type HuntTerrainStateV1,
 } from "./systems/huntCustomRuntimeV1";
 import { drawHuntCustomBasaltFaceV1 } from "./huntCustomMaterialsV1";
+import { shipElevatorFrameV8 } from "./systems/shipElevatorCabinV8";
 
 /**
  * Canvas drawing of the hosted-level terrain primitives (V1.2). Code-drawn, original shapes; world
@@ -192,6 +193,43 @@ export function drawHuntTerrainPrimitivesBackV1(
         context.fillStyle = "#e7ebdf";
         context.font = "bold 13px monospace";
         context.fillText(repaired ? "PRESSION OK" : "FUITE ATM.", p.x + 22, floorY - p.height + 20);
+        break;
+      }
+      case "ship-cabin-lift": {
+        const cabin=shipElevatorFrameV8(p,floorY,elapsed);
+        const topStop=floorY-p.rise;
+        // Real two-stop shaft (static), with a mobile load-bearing floor deck
+        // exactly matching shipElevatorSupportV8 physics coordinates.
+        context.fillStyle="rgba(13,30,39,.63)";
+        context.fillRect(p.x-9,topStop-28,p.width+18,p.rise+46);
+        context.strokeStyle="#728d92";
+        context.lineWidth=5;
+        context.beginPath();
+        context.moveTo(p.x-9,topStop-28);context.lineTo(p.x-9,floorY+17);
+        context.moveTo(p.x+p.width+9,topStop-28);context.lineTo(p.x+p.width+9,floorY+17);
+        context.stroke();
+        context.fillStyle="#adab96";
+        context.fillRect(p.x-15,topStop-32,p.width+30,9);
+        context.fillRect(p.x-15,floorY+12,p.width+30,9);
+        context.strokeStyle="#a1d6c6";context.lineWidth=2;
+        for(let i=0;i<5;i++){
+          const y=topStop+(p.rise*i/4);
+          context.beginPath();context.moveTo(p.x-12,y);context.lineTo(p.x-3,y);context.stroke();
+        }
+        // A platform, not a rising wind effect: it moves with the player's feet.
+        context.fillStyle="#5c7678";
+        context.fillRect(p.x-3,cabin.topY,p.width+6,15);
+        context.fillStyle="#b6a987";
+        context.fillRect(p.x,cabin.topY-2,p.width,4);
+        context.strokeStyle="#8db9aa";
+        context.strokeRect(p.x,cabin.topY-83,p.width,80);
+        context.fillStyle="rgba(38,73,79,.25)";
+        context.fillRect(p.x+5,cabin.topY-76,p.width-10,68);
+        context.fillStyle=cabin.phase==="lower-stop"||cabin.phase==="upper-stop"?"#9ddfc4":"#e7c68c";
+        context.fillRect(p.x+p.width-13,cabin.topY-94,8,7);
+        context.fillStyle="#d8e6d9";
+        context.font="bold 10px monospace";
+        context.fillText(cabin.phase==="upper-stop"?"ÉTAGE 2":cabin.phase==="lower-stop"?"ÉTAGE 1":"CABINE",p.x+3,cabin.topY-92);
         break;
       }
       case "ship-gravlift": {
