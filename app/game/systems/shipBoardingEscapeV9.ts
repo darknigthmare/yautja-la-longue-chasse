@@ -178,7 +178,7 @@ export function stepShipEscapeV9(
   let x=clamp(previous.x+speed*dt*move,previous.shuttleX,plan.width-65);
   const gates=shipEscapeGatesV9(plan);
   let gate:ShipEscapeGateV9|null=null;
-  for(const entry of gates){
+  for(const entry of previous.activeLiftIdV11 ? [] : gates){
     if(previous.openedGateIds.includes(entry.id))continue;
     if((previous.x>=entry.x+19&&x<entry.x+19)||
        (previous.x<=entry.x-19&&x>entry.x-19)){
@@ -187,7 +187,7 @@ export function stepShipEscapeV9(
       break;
     }
   }
-  if(!gate) gate=gates.find(entry=>!previous.openedGateIds.includes(entry.id)&&
+  if(!gate&&!previous.activeLiftIdV11) gate=gates.find(entry=>!previous.openedGateIds.includes(entry.id)&&
     Math.abs(entry.x-x)<=75)??null;
   let overrideSeconds=0,activeGateId:string|null=null;
   const openedGateIds=[...previous.openedGateIds];
