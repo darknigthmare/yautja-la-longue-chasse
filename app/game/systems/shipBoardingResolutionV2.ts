@@ -1,0 +1,170 @@
+import type { ShipBoardingDeckV1, ShipBoardingResultV1 } from "./shipBoardingV1";
+
+/**
+ * V2 ending of a space-exploration boarding. This is deliberately independent
+ * of the clan-war RTS and of the campaign's active-hunt save slot.
+ * Gameplay numbers and ship classes are original, not claims about film canon.
+ */
+export type BoardingApproachV2 = "stealth" | "assault";
+export type BoardingDepartureV2 = "leave" | "claim" | "sabotage";
+export type BoardingSabotageV2 = "overload" | "charges" | "delayed";
+export type BoardingEscapeStatusV2 = "running" | "docked" | "lost";
+export type BoardingHazardKindV2 = "bulkhead" | "security" | "steam";
+
+export interface BoardingEscapeDeckV2 {
+  kind: string;
+  label: string;
+  from: number;
+  to: number;
+}
+export interface BoardingEscapeHazardV2 {
+  id: string;
+  at: number;
+  kind: BoardingHazardKindV2;
+  label: string;
+  holdSeconds: number;
+  damage: number;
+}
+export interface BoardingEscapeStateV2 {
+  status: BoardingEscapeStatusV2;
+  approach: BoardingApproachV2;
+  method: BoardingSabotageV2;
+  route: readonly BoardingEscapeDeckV2[];
+  hazards: readonly BoardingEscapeHazardV2[];
+  cleared: readonly string[];
+  distance: number;
+  progress: number;
+  integrity: number;
+  cuttingSeconds: number;
+  secondsTotal: number;
+  secondsLeft: number;
+  event: string;
+}
+export interface BoardingEscapeInputV2 {
+  forward?: boolean;
+  backward?: boolean;
+  sprint?: boolean;
+  interact?: boolean;
+}
+const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
+
+/** Reverse the ACTUAL authored boarding decks. No random fictional shortcut to the airlock. */
+export function prepareBoardingEscapeV2(
+  decks: readonly ShipBoardingDeckV1[], seed: number,
+  method: BoardingSabotageV2, approach: BoardingApproachV2,
+): BoardingEscapeStateV2 {
+  if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
+    throw new Error("An escape needs a complete, valid boarding-deck route.");
+  }
+  let cursor = 0;
+  const route: BoardingEscapeDeckV2[] = [...decks].reverse().map(deck => {
+    const next = { kind: deck.kind, label: deck.label, from: cursor, to: cursor + deck.width };
+    cursor = next.to;
+    return next;
+  });
+  const distance = cursor;
+  const hazards: BoardingEscapeHazardV2[] = [];
+  // All exits remain traversable. Hazards sit on the existing deck route, not on
+  // an arbitrary menu randomizer. Airlocks themselves remain clear.
+  for (let index = 1; index < route.length - 1; index += 1) {
+    const deck = route[index];
+    const hash = (Math.imul((seed | 0) ^ (index * 7117), 2654435761) >>> 0);
+    const kind: BoardingHazardKindV2 = hash % 3 === 0 ? "steam" : hash % 2 === 0 ? "security" : "bulkhead";
+    hazards.push({
+      id: "deck-" + index,
+      at: Math.round((deck.from + deck.to) / 2),
+      kind,
+      label: kind === "bulkhead" ? "Cloison de confinement" :
+        kind === "security" ? "Verrou de sécurité" : "Conduite de vapeur rompue",
+      holdSeconds: kind === "security" ? (approach === "stealth" ? 1.1 : 2.1) :
+        kind === "bulkhead" ? 1.4 : 0,
+      damage: kind === "steam" ? 17 : 0,
+    });
+  }
+  const methodFactor: Record<BoardingSabotageV2, number> = {
+    overload: 0.86, charges: 1, delayed: 1.36,
+  };
+  const secondsTotal = Math.ceil((48 + distance / 360 * 1.6) * methodFactor[method] +
+    (approach === "stealth" ? 8 : 0));
+  return {
+    status: "running", approach, method, route, hazards, cleared: [],
+    distance, progress: 0, integrity: 100, cuttingSeconds: 0,
+    secondsTotal, secondsLeft: secondsTotal,
+    event: "La surcharge est armée. Rejoins le sas où attend ton navire.",
+  };
+}
+
+export function nextBoardingEscapeHazardV2(state: BoardingEscapeStateV2): BoardingEscapeHazardV2 | null {
+  return state.hazards.find(hazard => !state.cleared.includes(hazard.id)) ?? null;
+}
+
+/**
+ * Advance simulation by a bounded real-time step. Called at ~10 Hz by UI.
+ * No React, date, hidden browser timers, or non-seeded randomness here.
+ */
+export function stepBoardingEscapeV2(
+  state: BoardingEscapeStateV2, input: BoardingEscapeInputV2, rawDt: number,
+): BoardingEscapeStateV2 {
+  if (state.status !== "running" || !Number.isFinite(rawDt) || rawDt <= 0) return state;
+  const dt = Math.min(rawDt, 0.15);
+  const secondsLeft = Math.max(0, state.secondsLeft - dt);
+  if (secondsLeft === 0) return { ...state, status: "lost", secondsLeft: 0,
+    event: "La coque cède avant l'extraction. Liaison avec le navire perdue." };
+  const direction = (input.forward ? 1 : 0) - (input.backward ? 1 : 0);
+  const speed = input.sprint ? 365 : 235;
+  let progress = clamp(state.progress + direction * speed * dt, 0, state.distance);
+  let integrity = state.integrity;
+  let cuttingSeconds = 0;
+  let event = state.event;
+  const cleared = [...state.cleared];
+  for (const hazard of state.hazards) {
+    if (cleared.includes(hazard.id)) continue;
+    if (hazard.kind === "steam") {
+      if (state.progress < hazard.at && progress >= hazard.at) {
+        integrity = Math.max(0, integrity - hazard.damage);
+        cleared.push(hazard.id);
+        event = "Vapeur brûlante : protection endommagée.";
+      }
+      continue;
+    }
+    const threshold = hazard.at - 22;
+    if (progress >= threshold && state.progress <= hazard.at + 22) {
+      progress = Math.min(progress, threshold);
+      if (input.interact && Math.abs(progress - threshold) <= 48) {
+        cuttingSeconds = state.cuttingSeconds + dt;
+        if (cuttingSeconds >= hazard.holdSeconds) {
+          cuttingSeconds = 0;
+          cleared.push(hazard.id);
+          event = hazard.kind === "security" ? "Verrou neutralisé. La coursive s'ouvre." : "Cloison forcée. Passage dégagé.";
+        }
+      }
+      break;
+    }
+  }
+  if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared,
+    status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
+  if (progress >= state.distance) return { ...state, secondsLeft, integrity, progress: state.distance,
+    cleared, cuttingSeconds: 0, status: "docked", event: "Sas atteint. Le chasseur remonte à bord." };
+  return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, event };
+}
+
+/**
+ * The old success result 'captured' is kept for unmodified V1 callers.
+ * V2 intentionally distinguishes a captured prize, an intact ship left behind,
+ * and a hull actually destroyed. Honour comes only from the existing code rules.
+ */
+export function resolveBoardingDepartureV2(
+  base: ShipBoardingResultV1, departure: BoardingDepartureV2,
+  approach: BoardingApproachV2, escape?: BoardingEscapeStateV2,
+): ShipBoardingResultV1 {
+  if (base.outcome !== "captured") return { ...base, approach };
+  if (departure === "claim") return { ...base, approach, shipFate: "prize" };
+  if (departure === "leave") return { ...base, outcome: "extracted", approach, shipFate: "spared" };
+  if (!escape || escape.status === "running") throw new Error("Cannot settle an unfinished reactor escape.");
+  return {
+    ...base, outcome: escape.status === "docked" ? "destroyed" : "lost",
+    approach, shipFate: "destroyed",
+    escapeSeconds: Math.round(escape.secondsTotal - escape.secondsLeft),
+    escapeIntegrity: escape.integrity,
+  };
+}

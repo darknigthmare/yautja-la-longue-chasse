@@ -1,0 +1,73 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const bundle = await build({ stdin: {
+  contents: "export * from './app/game/systems/shipBoardingResolutionV2';",
+  resolveDir: root,
+}, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent" });
+const m = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+const DECKS = [
+  { kind: "airlock", label: "Sas d'origine", startX: 0, width: 700 },
+  { kind: "corridor", label: "Coursive", startX: 700, width: 900 },
+  { kind: "engine-room", label: "Machines", startX: 1600, width: 800 },
+  { kind: "exit-airlock", label: "Sas d'extraction", startX: 2400, width: 700 },
+];
+const base = { outcome: "captured", dishonour: 2 };
+const input = { forward: true, sprint: true, interact: true };
+
+test("reactor escape uses real authored decks in reverse without gaps", () => {
+  const a = m.prepareBoardingEscapeV2(DECKS, 42, "overload", "stealth");
+  const b = m.prepareBoardingEscapeV2(DECKS, 42, "overload", "stealth");
+  assert.deepEqual(a, b);
+  assert.deepEqual(a.route.map(x => x.kind), ["exit-airlock", "engine-room", "corridor", "airlock"]);
+  assert.equal(a.route.at(-1).to, 3100);
+  assert.ok(a.hazards.every(h => h.at > a.route[0].to && h.at < a.route.at(-1).from));
+  assert.ok(m.prepareBoardingEscapeV2(DECKS, 42, "delayed", "stealth").secondsTotal > a.secondsTotal);
+  assert.throws(() => m.prepareBoardingEscapeV2([], 1, "charges", "assault"));
+});
+
+test("unopened blast doors physically block the player; interact cuts them", () => {
+  const initial = m.prepareBoardingEscapeV2(DECKS, 42, "charges", "assault");
+  let s = initial;
+  for (let i = 0; i < 120; i++) s = m.stepBoardingEscapeV2(s, { forward: true, sprint: true }, 0.1);
+  const gate = s.hazards.find(h => h.kind !== "steam");
+  assert.ok(gate);
+  assert.ok(s.progress <= gate.at);
+  for (let i = 0; i < 30; i++) s = m.stepBoardingEscapeV2(s, input, 0.1);
+  assert.ok(s.cleared.includes(gate.id));
+});
+
+test("a fully played escape reaches the dock before the explosion", () => {
+  let state = m.prepareBoardingEscapeV2(DECKS, 27, "overload", "assault");
+  for (let i = 0; i < 1000 && state.status === "running"; i++) state = m.stepBoardingEscapeV2(state, input, 0.1);
+  assert.equal(state.status, "docked");
+  assert.ok(state.secondsLeft > 0);
+  assert.equal(state.progress, state.distance);
+  const final = m.resolveBoardingDepartureV2(base, "sabotage", "assault", state);
+  assert.deepEqual(final, {
+    outcome: "destroyed", dishonour: 2, approach: "assault", shipFate: "destroyed",
+    escapeSeconds: Math.round(state.secondsTotal - state.secondsLeft), escapeIntegrity: state.integrity,
+  });
+});
+
+test("a real countdown failure is not reported as victory", () => {
+  let state = m.prepareBoardingEscapeV2(DECKS, 99, "charges", "stealth");
+  for (let i = 0; i < 2000 && state.status === "running"; i++) state = m.stepBoardingEscapeV2(state, {}, 0.1);
+  assert.equal(state.status, "lost");
+  assert.equal(m.resolveBoardingDepartureV2(base, "sabotage", "stealth", state).outcome, "lost");
+  assert.throws(() => m.resolveBoardingDepartureV2(base, "sabotage", "stealth",
+    m.prepareBoardingEscapeV2(DECKS, 7, "charges", "stealth")));
+});
+
+test("capturing, leaving and failing respect the existing V1 honour contract", () => {
+  assert.deepEqual(m.resolveBoardingDepartureV2(base, "claim", "stealth"),
+    { outcome: "captured", dishonour: 2, approach: "stealth", shipFate: "prize" });
+  assert.deepEqual(m.resolveBoardingDepartureV2(base, "leave", "assault"),
+    { outcome: "extracted", dishonour: 2, approach: "assault", shipFate: "spared" });
+  assert.deepEqual(m.resolveBoardingDepartureV2({ outcome: "lost", dishonour: 5 }, "claim", "assault"),
+    { outcome: "lost", dishonour: 5, approach: "assault" });
+  assert.equal(m.stepBoardingEscapeV2(m.prepareBoardingEscapeV2(DECKS, 0, "charges", "assault"), input, NaN).progress, 0);
+});
