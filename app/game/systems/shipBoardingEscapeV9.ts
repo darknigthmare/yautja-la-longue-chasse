@@ -1,4 +1,5 @@
 import type { ShipInteriorPlanV5 } from "./shipInteriorPlanV5";
+import type { MissionDefinition } from "../types";
 
 /**
  * V9 closure after the *real HuntCanvas boarding*. A successful assault may
@@ -201,4 +202,35 @@ export function validateShipEscapeResultV9(value:unknown):value is ShipBoardingA
   if(r.fate==="intact")return r.secondsLeft===null;
   return finite(r.secondsLeft)&&r.secondsLeft>=0&&r.secondsLeft<=115&&
     (r.fate==="destroyed"?r.secondsLeft>0:r.secondsLeft===0);
+}
+
+
+/**
+ * Main HuntCanvas itself reacts to the chosen infiltration style: it actually
+ * alters its wave roster and deployment delay, never merely a UI label.
+ * No mission id, reward, objective or historical victim is created.
+ */
+export function tuneShipBoardingApproachV9(
+  mission:MissionDefinition,approach:ShipBoardingApproachV9,
+):MissionDefinition {
+  if(approach==="furtif")return {
+    ...mission,
+    briefing:mission.briefing+
+      " APPROCHE FURTIVE : patrouilles initiales réduites, alerte plus tardive.",
+    enemyWaves:mission.enemyWaves.map(wave=>({
+      ...wave,
+      count:wave.trigger==="start"?Math.max(1,wave.count-1):wave.count,
+      spawnDelaySeconds:wave.spawnDelaySeconds+(wave.trigger==="start"?2.2:0),
+    })),
+  };
+  return {
+    ...mission,
+    briefing:mission.briefing+
+      " ASSAUT : renforts immédiats et résistance plus forte dans les coursives.",
+    enemyWaves:mission.enemyWaves.map(wave=>({
+      ...wave,
+      count:wave.trigger==="start"?wave.count+1:wave.count,
+      spawnDelaySeconds:Math.max(0,wave.spawnDelaySeconds-.8),
+    })),
+  };
 }
