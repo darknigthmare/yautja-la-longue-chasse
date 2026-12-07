@@ -12,6 +12,7 @@ import {
 } from "./systems/shipBoardingEscapeV9";
 import { shipEscapeCrewContactsV10 } from "./systems/shipEscapeCrewV10";
 import { shipEscapeLiftPassagesV11 } from "./systems/shipEscapeDeckV11";
+import { shipElevatorFrameV8 } from "./systems/shipElevatorCabinV8";
 import styles from "./ShipBoardingEscapeV9.module.css";
 
 type Phase = "escape" | "detonation" | "departure" | "failed";
@@ -186,15 +187,17 @@ export default function ShipBoardingEscapeV9({
             data-deck-lift-v11={lift.id}
             data-lift-completed={game.completedLiftIdsV11.includes(lift.id)}
             data-lift-active={game.activeLiftIdV11===lift.id}
+            data-lift-stop={shipElevatorFrameV8(lift,624,game.elapsed).phase}
             style={{left:lift.x-18,width:lift.width+36}}>
             <span className={styles.liftRailV11}/>
             <span className={styles.liftCabinV11}
-              style={{bottom:game.activeLiftIdV11===lift.id
-                ? Math.round(game.liftProgressV11*140)+"px":"0px"}}/>
+              style={{bottom:Math.round(
+                shipElevatorFrameV8(lift,624,game.elapsed).progress*140)+"px"}}/>
             <strong>{lift.from.toUpperCase()} → {lift.to.toUpperCase()}</strong>
             <small>{game.completedLiftIdsV11.includes(lift.id)
               ?"PASSAGE EFFECTUÉ":game.activeLiftIdV11===lift.id
-              ?"DESCENTE EN COURS":"APPROCHER · INTERAGIR"}</small>
+              ?"DESCENTE EN COURS":shipElevatorFrameV8(lift,624,game.elapsed).phase==="upper-stop"
+              ?"INTERAGIR POUR EMBARQUER":"ATTENDRE L'ÉTAGE HAUT"}</small>
           </div>)}
           {repairPads.map(item=><div key={item.id} className={styles.pressureRepair}
             data-pressure-repair-v10={item.id}
