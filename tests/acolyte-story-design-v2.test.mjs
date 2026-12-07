@@ -85,10 +85,10 @@ test('known companions remain in their original recruitment owner; group arcs do
   assert.deepEqual(found, extant);
 });
 
-test('production CSV keeps 523 unique deliverables, including arcs and 90 live loyalty contracts', () => {
+test('production CSV keeps 529 unique deliverables, including arcs and 90 live loyalty contracts', () => {
   const csv = readFileSync(new URL('../docs/gameplay/plan-production-ecosysteme-v1.csv', import.meta.url), 'utf8').replace(/^\uFEFF/, '');
   const lines = csv.trim().split(/\r?\n/);
-  assert.equal(lines.length, 524);  // header + 523 work items
+  assert.equal(lines.length, 530);  // header + 529 work items
   const ids = lines.slice(1).map(line => line.split(',')[0]);
   assert.equal(new Set(ids).size, ids.length);
   for (let i = 1; i <= 20; i++) {
