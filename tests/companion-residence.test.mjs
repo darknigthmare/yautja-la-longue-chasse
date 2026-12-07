@@ -320,6 +320,10 @@ test('rare champions may finish loyalty independently; no rank, marks, ship or h
   }
   assert.equal(save.companionResidence.loyalty[0].status,'independent');
   assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
+  assert.match(residence.expeditionBoardingIssue(save,id,SHIP),/indépendant/,
+    'an independent hunter cannot be force-boarded after a valid personal arc');
+  assert.equal(residence.registerInstalledExpeditionCrew(save,id,SHIP),null,
+    'a formerly installed cabin cannot silently override the independent decision');
   assert.match(residence.expeditionBoardingIssue(save,id,SHIP),/indépendante/,
     'an autonomous ally no longer accepts ordinary squad orders');
   assert.equal(residence.registerInstalledExpeditionCrew(save,id,SHIP),null,
