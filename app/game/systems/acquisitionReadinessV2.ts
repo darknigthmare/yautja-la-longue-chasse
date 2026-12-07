@@ -117,6 +117,14 @@ export function acquisitionReadinessV2(
   if (entry.kind === "hound") {
     if (isFutureHuntingHoundsV147(save.houndsV147)) return gate("unverifiable",
       "Registre des chiens créé avec une version future : aucune adoption supposée.");
+    // The legacy normalizer intentionally tolerates damaged inputs for display.
+    // A purchase preflight must not interpret corrupt bytes as an empty kennel.
+    const rawHounds: unknown = save.houndsV147;
+    if (rawHounds != null &&
+        (typeof rawHounds !== "object" || !("version" in rawHounds) ||
+         rawHounds.version !== 1 || !("hounds" in rawHounds) ||
+         !Array.isArray(rawHounds.hounds) || rawHounds.hounds.length > HOUNDS_MAX_V147))
+      return gate("unverifiable", "Chenil illisible : aucune nouvelle adoption présumée et aucune archive remplacée.");
     const hounds = normalizeHuntingHoundsV147(save.houndsV147);
     if (entry.id.startsWith("hound-instance:")) return entry.owned
       ? gate("acquired", "Individu enregistré dans le chenil : son état et son BOND restent personnels.")
