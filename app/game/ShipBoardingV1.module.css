@@ -89,3 +89,15 @@
 .interiorPlan li small{color:#a7c7bf;font-size:.66rem}
 .interiorPlan li span{color:#c2d6d1;font-size:.69rem;line-height:1.35}
 @media(max-width:600px){.interiorPlan{padding:9px}.interiorPlan ol{grid-template-columns:minmax(0,1fr)}}
+
+
+.boardingStyleV9{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;
+margin:20px 0 0;padding:14px;border:1px solid rgba(220,178,116,.45);border-radius:5px;
+background:linear-gradient(125deg,#0d2525,#22222b)}
+.boardingStyleV9 h3{grid-column:1/-1;color:#eed5a9;font-size:.88rem;margin:0}
+.boardingStyleV9 button{min-height:44px;background:#1a3b3e;color:#dbddcb;
+border:2px solid #66877f;border-radius:4px;padding:8px 11px;font:inherit;cursor:pointer}
+.boardingStyleV9 button[aria-pressed="true"]{border-color:#f5d6a0;background:#346253;color:#fff4d2}
+.boardingStyleV9 p{grid-column:1/-1;margin:0;color:#b8c5bb;font-size:.75rem;line-height:1.55}
+.boardingStyleV9 button:focus-visible{outline:2px solid #f7e5b3;outline-offset:3px}
+@media(max-width:680px){.boardingStyleV9{grid-template-columns:1fr}}
