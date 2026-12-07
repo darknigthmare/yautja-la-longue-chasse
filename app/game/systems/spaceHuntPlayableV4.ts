@@ -7,6 +7,7 @@ import { validateHuntCustomLevelV1, type HuntCustomLevelV1 } from "./huntCustomL
 import { worldBlueprintFor, type WorldBlueprint } from "./worldBlueprints";
 import { spaceHuntSiteV4, type SpaceHuntSiteV4 } from "./spaceHuntSitesV4";
 import { trophyWallGameplayProfileV5 } from "./trophyWallPreyProfilesV5";
+import { trophyWallPreyV5 } from "./trophyWallPreyV5";
 
 /**
  * One instance of a hunt or biomask-memory simulation.
@@ -170,6 +171,7 @@ export function createPlayableSpaceHuntV4(
   if (existing) return existing;
 
   const shortId = "sh4-" + site.id + "-" + runSequence.toString(16);
+  const skullSource = site.trophySkullId ? trophyWallPreyV5(site.trophySkullId) : null;
   const interior = site.kind === "station" || site.kind === "derelict" || site.kind === "ship" ||
     (site.kind === "memory" && site.reference === "predator-2");
   const boardingClass = site.shipClassId ??
@@ -188,7 +190,11 @@ export function createPlayableSpaceHuntV4(
     ),
     backdrop: backdropForV4(site),
     ...(templateBoarding?.level.shipInterior ? { shipInterior: templateBoarding.level.shipInterior } : {}),
-    ...(site.trophySkullId ? { skullAnalogueV6: { skullId: site.trophySkullId } } : {}),
+    // A confirmed Xenomorph or other identified species keeps its original
+    // V8 art route; the new skeletal illustration is ONLY for mysterious skulls.
+    ...(site.trophySkullId && skullSource &&
+      (skullSource.certainty === "unidentified" || skullSource.certainty === "likely")
+      ? { skullAnalogueV6: { skullId: site.trophySkullId } } : {}),
     roster: {
       waveSpecies: Object.fromEntries(
         mission.enemyWaves.map((wave: EnemyWaveDefinition) => [wave.id, site.waveSpeciesId]),
