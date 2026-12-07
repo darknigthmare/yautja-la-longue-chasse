@@ -395,6 +395,8 @@ interface HuntCanvasProps {
   /** Session identity is renewed when ownership of a suspended hunt is claimed. */
   insertionRunId?: string;
   insertionShipId?: ShipId;
+  /** Only verified personal pledges, not the general recruitment roster. */
+  loyaltyPledgedIds?: readonly ExpeditionMemberId[];
   loadout: Loadout;
   inventory: PlayerInventory;
   difficulty: DifficultyId;
@@ -2072,10 +2074,12 @@ function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCo
   }).sort((a, b) => distance(self, a) - distance(self, b))[0] ?? null;
 }
 
-function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number): void {
+function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number,
+  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>): void {
   if (!state.insertion || state.paused || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished') return;
   const strikes = stepHuntCompanions(state.insertion, { delta, elapsed: state.elapsed, world: state.world,
     player: state.player, enemies: state.enemies, extracting: state.phase === 'extraction',
+    loyaltyPledgedIds,
     enemyBrains: state.aiBrains,
     covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)),
     boardingProgress: state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x).boardingProgress : 0 });
@@ -9521,6 +9525,7 @@ function updatePlayer(
   input: InputHub,
   delta: number,
   finish: (result: MissionResult) => void,
+  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
 ): void {
   const player = state.player;
   const armor = effectiveArmorStats(
@@ -12429,7 +12434,7 @@ function stepGame(
   );
   if (state.paused) return;
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
-  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta);
+  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
@@ -12522,6 +12527,7 @@ export default function HuntCanvas({
   insertionPlan,
   insertionRunId,
   insertionShipId,
+  loyaltyPledgedIds,
   loadout,
   inventory,
   difficulty,
@@ -12565,6 +12571,7 @@ export default function HuntCanvas({
     return frozenInsertion.team !== "triad" && mission.id !== ACHERON_VACUUM_MISSION ? houndV147 : null;
   });
   const [frozenInsertionShipId] = useState(insertionShipId);
+  const [frozenLoyaltyPledges] = useState(() => new Set<ExpeditionMemberId>(loyaltyPledgedIds ?? []));
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
   const externallyPausedRef=useRef(externallyPaused);
@@ -13763,6 +13770,7 @@ export default function HuntCanvas({
           input,
           fixedStep,
           (result) => finishRef.current(result),
+          frozenLoyaltyPledges,
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         for (const sound of game.soundEvents.splice(0)) {
