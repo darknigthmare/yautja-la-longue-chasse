@@ -264,3 +264,12 @@
 .coursePicker select { border:1px solid #6b9a91; border-radius:3px; background:#0b2428; padding:7px; color:#e5f4e9; font:inherit; }
 .coursePicker small { color:#9cc1b8; font-size:.7rem; }
 .coursePicker select:focus-visible { outline:2px solid #f6dab3; outline-offset:3px; }
+
+
+.huntCount{
+  position:absolute;z-index:6;left:var(--node-anchor-x);bottom:-12px;
+  min-width:56px;white-space:nowrap;transform:translateX(-20%);
+  padding:2px 6px;border:1px solid rgba(217,180,111,.72);border-radius:4px;
+  color:#ffe4a0;background:rgba(38,23,11,.94);font-size:.46rem;
+  font-weight:800;letter-spacing:.04em;
+}
