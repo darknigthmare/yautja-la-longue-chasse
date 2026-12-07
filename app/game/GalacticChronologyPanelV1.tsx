@@ -6,13 +6,14 @@ import { galacticChronologyV1, HISTORICAL_AVP_EVENT_YEAR_V1,
 
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1 } from "./systems/knownYoungBloodCompanionsV1";
 import { historicalDeparturePendingV1 } from "./systems/historicalDepartureV1";
-import { temporalCompanionCountdownV1 } from "./systems/temporalCompanionCountdownV1";
+import { historicalCompanionDeadlinesV13 } from "./systems/historicalCompanionDeadlinesV13";
 
 /** Read-only clock derived from real completed routes, not the browser time.
  * No date buttons or fake "jump to film" purchases. */
 export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) {
   const t=galacticChronologyV1(save);
-  const threatened=temporalCompanionCountdownV1(save);
+  const threatened=historicalCompanionDeadlinesV13(save).entries.filter(entry=>
+    entry.state==="active"||entry.state==="contact"||entry.state==="pending-reconciliation");
   const urgent=threatened.filter(entry=>entry.priority!=="later");
   const before=t.year!==null&&t.year<HISTORICAL_AVP_EVENT_YEAR_V1;
   const after=t.year!==null&&t.year>=HISTORICAL_AVP_EVENT_YEAR_V1;
@@ -52,15 +53,15 @@ export default function GalacticChronologyPanelV1({ save }: { save: SaveGame }) 
             ?"Dernier voyage possible : le prochain départ interstellaire déclenchera sa sortie."
             : entry.arrivalsRemaining+" arrivées spatiales restent avant le seuil."}
         <div style={{fontSize:12,opacity:.9,marginTop:4}}>
-          {entry.relationship==="accepted-contact"?"Contact personnel en cours. ":
-            "Loyauté "+entry.loyaltyChapter+"/"+entry.loyaltyTotal+" chapitre(s) terminé(s). "}
-          {entry.loyaltyStatus==="awaiting-debrief"?"Débrief en attente aux archives. ":""}
+          {entry.state==="contact"?"Contact personnel en cours. ":
+            "Loyauté "+entry.loyaltyCompleted+"/"+entry.loyaltyTotal+" chapitre(s) terminé(s). "}
+          {entry.loyaltyPendingDebrief?"Débrief en attente aux archives. ":""}
           {entry.paidBerth?"Alcôve installée ou chantier réservé. ":""}
           {entry.inFieldRoster?"Présent au roster de chasse. ":""}
         </div>
         <div style={{fontSize:12,marginTop:4,color:"#ead9ae"}}>{entry.nextAction}</div>
         <div style={{fontSize:11,marginTop:4}}>
-          Après son départ, un porteur original de mémoire ({entry.originalMemorySuccessorId})
+          Après son départ, un porteur original de mémoire ({entry.successorId})
           pourra être rencontré sous conditions, sans copie de l'acteur historique.
         </div>
       </li>)}</ul>
