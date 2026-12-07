@@ -6,6 +6,7 @@ const qa = homeworldSceneSsrV78();
 const residence = qa.load('app/game/systems/companionResidence.ts');
 const rare = qa.load('app/game/systems/rareHuntCompanionsV1.ts');
 const loyaltyRules = qa.load('app/game/systems/companionLoyaltyContractsV1.ts');
+const mobility = qa.load('app/game/systems/mobility/ledger.ts');
 const REGULAR_PILOT_IDS = residence.COMPANION_PILOT_IDS.filter(id => !rare.isRareHuntCompanionV1(id));
 const saves = qa.load('app/game/save.ts');
 const triad = qa.load('app/game/systems/planetInsertion.ts');
@@ -322,6 +323,82 @@ test('rare champions may finish loyalty independently; no rank, marks, ship or h
   assert.equal(save.expeditionRoster.members.filter(m=>m.id===id).length,1,'no clone');
   assert.equal(save.mobilityV1?.owned?.some(vehicle=>vehicle.id==='blade_fighter_viper')??false,false);
   assert.equal(save.appearance.presetId,'custom','original historical Viper not automatically equipped');
+});
+
+test('Sevrak pledge grants exactly one ordinary clan bike after six live hunts, never Viper Blade Fighter',()=>{
+  let save={...travelled(),profile:{...travelled().profile,rankId:'elite',acquiredRankIdV166:'elite',honor:6000}};
+  save=recruitTriad(save);
+  save=pilot(save,'serpent-vanguard');
+  save=refit(save,'serpent-vanguard');
+  save=refit(save,'karhek');
+  save=perform(save,{type:'begin-loyalty',id:'serpent-vanguard'});
+  const model='clan_hoverbike',quest=mobility.SERPENT_HUNT_QUEST_V1;
+  let ledger=mobility.createMobilityLedger(OWNER);
+  assert.equal(mobility.mobilitySerpentHuntOffer(save,ledger).eligible,false,'no permit or pledge');
+  ledger={...ledger,circulationPermit:true};
+  assert.equal(mobility.mobilitySerpentHuntOffer(save,ledger).eligible,false,'no earned pledge yet');
+  save={...save,mobilityV1:ledger};
+  for(const chapter of loyaltyRules.companionLoyaltyContractV1('serpent-vanguard').chapters){
+    save=loyaltyHunt(save,'serpent-vanguard',chapter);
+    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',choiceId:'respect'});
+  }
+  assert.equal(save.companionResidence.loyalty[0].status,'pledged');
+  const offer=mobility.mobilitySerpentHuntOffer(save,save.mobilityV1);
+  assert.deepEqual({eligible:offer.eligible,alreadyOwned:offer.alreadyOwned},{eligible:true,alreadyOwned:false});
+  const price=save.profile.clanMarks;
+  const before=JSON.stringify(save);
+  const command={type:'claim-serpent-bike',questId:quest,ownerCreatedAt:OWNER,
+    expectedRevision:save.mobilityV1.revision};
+  const gifted=mobility.actMobility(save,command);
+  assert.equal(gifted.accepted,true,gifted.message);
+  assert.equal(JSON.stringify(save),before,'reward reducer must be pure');
+  assert.equal(gifted.clanMarks,price,'gift is not a purchase or extra currency');
+  assert.equal(gifted.state.owned.length,1);
+  assert.equal(gifted.state.owned[0].id,model);
+  assert.equal(gifted.state.owned[0].acquiredBy,'quest');
+  assert.equal(gifted.state.serpentHuntRewardV1.fulfillment,'granted-bike');
+  assert.equal(gifted.state.serpentHuntRewardV1.questId,quest);
+  assert.equal(gifted.state.serpentHuntRewardV1.claimedAt,save.companionResidence.loyalty[0].receipts[5].completedAt);
+  assert.equal(mobility.inspectMobilityLedger(gifted.state,OWNER).status,'valid');
+  save={...save,mobilityV1:gifted.state};
+  assert.equal(mobility.actMobility(save,{...command,expectedRevision:gifted.state.revision}).accepted,false,'only one reward');
+  assert.equal(mobility.actMobility(save,command).accepted,false,'stale double click');
+  const restored=saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(restored.save,restored.failure);
+  assert.equal(restored.save.mobilityV1.owned.filter(v=>v.id===model).length,1);
+  assert.equal(restored.save.mobilityV1.serpentHuntRewardV1.fulfillment,'granted-bike');
+  assert.equal(restored.save.companionResidence.loyalty[0].status,'pledged');
+  assert.equal(restored.save.mobilityV1.owned.some(v=>v.id==='blade_fighter_viper'),false);
+});
+
+test('already purchased clan bike is acknowledged without a duplicate or repair',()=>{
+  let save={...travelled(),profile:{...travelled().profile,rankId:'elite',acquiredRankIdV166:'elite',honor:6000}};
+  save=recruitTriad(save);
+  save=pilot(save,'serpent-vanguard');
+  save=refit(save,'serpent-vanguard');
+  save=refit(save,'karhek');
+  save=perform(save,{type:'begin-loyalty',id:'serpent-vanguard'});
+  for(const chapter of loyaltyRules.companionLoyaltyContractV1('serpent-vanguard').chapters){
+    save=loyaltyHunt(save,'serpent-vanguard',chapter);
+    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',choiceId:'respect'});
+  }
+  const ledger={...mobility.createMobilityLedger(OWNER),circulationPermit:true};
+  save={...save,mobilityV1:ledger};
+  const purchase=mobility.actMobility(save,{type:'buy',modelId:'clan_hoverbike',expectedCost:420,
+    ownerCreatedAt:OWNER,expectedRevision:ledger.revision});
+  assert.equal(purchase.accepted,true,purchase.message);
+  const owned=purchase.state.owned.map(v=>({...v,condition:57,energy:32}));
+  save={...save,mobilityV1:{...purchase.state,owned},
+    profile:{...save.profile,clanMarks:purchase.clanMarks}};
+  const marks=save.profile.clanMarks;
+  const gift=mobility.actMobility(save,{type:'claim-serpent-bike',questId:mobility.SERPENT_HUNT_QUEST_V1,
+    ownerCreatedAt:OWNER,expectedRevision:save.mobilityV1.revision});
+  assert.equal(gift.accepted,true,gift.message);
+  assert.equal(gift.state.owned.length,1);
+  assert.deepEqual(gift.state.owned,owned,'reward does not alter purchased bike or its damage');
+  assert.equal(gift.clanMarks,marks);
+  assert.equal(gift.state.serpentHuntRewardV1.fulfillment,'acknowledged-existing-bike');
+  assert.equal(mobility.inspectMobilityLedger(gift.state,OWNER).status,'valid');
 });
 
 test('owner, stale revision, physical station, active scene and explicit recruitment are required', () => {
