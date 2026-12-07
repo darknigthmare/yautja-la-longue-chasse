@@ -1,0 +1,265 @@
+{
+  "schemaVersion": 1,
+  "project": "Yautja — La Longue Chasse",
+  "subsystem": "space-boarding",
+  "updatedOn": "2026-12-07",
+  "branch": "feature/ship-boarding-sabotage-escape-v2-20261207",
+  "pr": 270,
+  "statuses": {
+    "wired": "Code relié; build/QA non confirmés",
+    "art-reused": "Art existant du dépôt, fidélité non réévaluée",
+    "visual-only": "Géométrie affichée mais non simulée entièrement",
+    "blockout": "Prototype visuel non validé",
+    "missing": "Non implémenté",
+    "pending": "Qualification attendue"
+  },
+  "rules": [
+    "Ne jamais marquer 1:1 sans preuve source et revue artistique humaine",
+    "Ne jamais qualifier un navire de capturé dans la flotte sans validation de propriété",
+    "La fuite est réussie seulement si le joueur arrive physiquement au sas",
+    "Les victimes non combattantes ne sont pas simulées et ne doivent pas être inventées",
+    "Le camouflage n'est pas déshonorant en soi"
+  ],
+  "work": [
+    {
+      "category": "source",
+      "id": "approach-stealth",
+      "status": "wired",
+      "detail": "Première vague et IA du HuntCanvas; alertes collectées"
+    },
+    {
+      "category": "source",
+      "id": "approach-assault",
+      "status": "wired",
+      "detail": "Vagues originales et alarme réellement enregistrée"
+    },
+    {
+      "category": "source",
+      "id": "ship-escape",
+      "status": "wired",
+      "detail": "Trajet inverse avec portes et chrono"
+    },
+    {
+      "category": "source",
+      "id": "return-no-sabotage",
+      "status": "wired",
+      "detail": "Retour normal requis pour capture et extraction"
+    },
+    {
+      "category": "source",
+      "id": "hunter-vitals",
+      "status": "wired",
+      "detail": "Santé et énergie reprises du résultat de HuntCanvas"
+    },
+    {
+      "category": "source",
+      "id": "sentry-cloak",
+      "status": "wired",
+      "detail": "Tourelles évitables par consommation réelle d'énergie"
+    },
+    {
+      "category": "source",
+      "id": "sabotage-overload",
+      "status": "wired",
+      "detail": "Thermique additionnel et compte à rebours court"
+    },
+    {
+      "category": "source",
+      "id": "sabotage-charges",
+      "status": "wired",
+      "detail": "Compte à rebours intermédiaire"
+    },
+    {
+      "category": "source",
+      "id": "sabotage-delayed",
+      "status": "wired",
+      "detail": "Compte à rebours allongé"
+    },
+    {
+      "category": "source",
+      "id": "escape-clock-pause",
+      "status": "wired",
+      "detail": "Échap/Start/tactile; gestion arrière-plan"
+    },
+    {
+      "category": "source",
+      "id": "actual-hunter-rig",
+      "status": "wired",
+      "detail": "HunterRigPreview et équipement du joueur"
+    },
+    {
+      "category": "source",
+      "id": "authored-gantries",
+      "status": "visual-only",
+      "detail": "Projections des plateformes du HuntCanvas; pas de collisions"
+    },
+    {
+      "category": "source",
+      "id": "owned-ship-cinematic",
+      "status": "art-reused",
+      "detail": "Illustration du catalogue pour le vrai vaisseau du joueur"
+    },
+    {
+      "category": "source",
+      "id": "crew-ai-persistent",
+      "status": "missing",
+      "detail": "Survivants, renforts, corps et états d'alerte partagés entre aller et retour"
+    },
+    {
+      "category": "source",
+      "id": "multi-deck-lifts",
+      "status": "missing",
+      "detail": "Ascenseurs et échelles jouables pendant l'évasion"
+    },
+    {
+      "category": "source",
+      "id": "vacuum-decompression",
+      "status": "missing",
+      "detail": "Compartiments sous vide et pression persistante"
+    },
+    {
+      "category": "source",
+      "id": "companions-evacuation",
+      "status": "missing",
+      "detail": "Raccord ExpeditionRoster et santé des acolytes sans duplication"
+    },
+    {
+      "category": "source",
+      "id": "captives-life-signs",
+      "status": "missing",
+      "detail": "Prisonniers réels et choix de sauvetage enregistrés"
+    },
+    {
+      "category": "source",
+      "id": "shipyard-prize",
+      "status": "missing",
+      "detail": "Transfert de propriété après remorquage/validation"
+    },
+    {
+      "category": "source",
+      "id": "faction-consequences",
+      "status": "missing",
+      "detail": "Détection témoin, représailles, réputation des clans et économie"
+    },
+    {
+      "category": "art",
+      "id": "departure-full-sequence",
+      "status": "blockout",
+      "detail": "Cinématique extérieure CSS; pas de séquence native 1:1"
+    },
+    {
+      "category": "art",
+      "id": "reactor-original-hulls",
+      "status": "missing",
+      "detail": "Décors de réacteur par classe avec plans multi-ponts"
+    },
+    {
+      "category": "art",
+      "id": "gangway-airlocks",
+      "status": "missing",
+      "detail": "Porte, articulation, échelle, câbles et embranchement"
+    },
+    {
+      "category": "art",
+      "id": "alarm-lights",
+      "status": "blockout",
+      "detail": "Lampe rouge CSS; VFX natif absent"
+    },
+    {
+      "category": "art",
+      "id": "bulkhead-modular",
+      "status": "blockout",
+      "detail": "Cloison dessinée CSS; states sprites absents"
+    },
+    {
+      "category": "art",
+      "id": "sentry-turrets",
+      "status": "blockout",
+      "detail": "Tourelle représentée par blockout; sprite, pivot, tirs natifs absents"
+    },
+    {
+      "category": "art",
+      "id": "vacuum-sparks",
+      "status": "missing",
+      "detail": "Jets atmosphériques, gel, débris, feu et fumée à l'échelle"
+    },
+    {
+      "category": "art",
+      "id": "escape-pods",
+      "status": "missing",
+      "detail": "Capsule et séquences de secours"
+    },
+    {
+      "category": "art",
+      "id": "cinematic-explosion",
+      "status": "blockout",
+      "detail": "Explosion CSS non validée artistiquement"
+    },
+    {
+      "category": "art",
+      "id": "damage-ship-silhouettes",
+      "status": "missing",
+      "detail": "Coques déformées par dégâts et projection de débris"
+    },
+    {
+      "category": "audio",
+      "id": "alert-original-procedural",
+      "status": "wired",
+      "detail": "Réutilisation des événements du moteur sonore"
+    },
+    {
+      "category": "audio",
+      "id": "native-reactor-overload",
+      "status": "missing",
+      "detail": "Signature propre au réacteur et aux compartiments"
+    },
+    {
+      "category": "audio",
+      "id": "clan-ship-radio",
+      "status": "missing",
+      "detail": "Communications Yautja contextuelles non synthétiques validées"
+    },
+    {
+      "category": "qa",
+      "id": "simulation-seeds",
+      "status": "pending",
+      "detail": "Tests ajoutés sur classes, graines et méthodes; exécution CI en attente"
+    },
+    {
+      "category": "qa",
+      "id": "browser-keyboard",
+      "status": "pending",
+      "detail": "Parcours intégral non exécuté dans un vrai navigateur"
+    },
+    {
+      "category": "qa",
+      "id": "browser-controller",
+      "status": "pending",
+      "detail": "Manette et neutralisation après reprise non validées"
+    },
+    {
+      "category": "qa",
+      "id": "browser-touch",
+      "status": "pending",
+      "detail": "Touches tactiles, taille écran et accessibilité non validées"
+    },
+    {
+      "category": "qa",
+      "id": "visual-canonical-1to1",
+      "status": "pending",
+      "detail": "Revue source film/comics/jeu/figurines par classe non effectuée"
+    },
+    {
+      "category": "qa",
+      "id": "save-legacy",
+      "status": "pending",
+      "detail": "Migration et charge de campagne à vérifier en CI"
+    },
+    {
+      "category": "qa",
+      "id": "space-travel-atomic",
+      "status": "pending",
+      "detail": "Trajet, récompenses et journal écrits par transaction; QA navigateur manquante"
+    }
+  ]
+}
