@@ -105,8 +105,49 @@ test('unified registry never grants items from catalogue or an unearned Clan Shi
   assert.equal(registry.ownershipCountV1(rows, 'hound'), 1);
   assert.equal(rows[0].id, 'hound-first');
   assert.equal(rows[0].source, 'huntingHoundsV147');
+  assert.match(rows[0].provenance,/méthode|obtention/i,'an old hound ledger cannot pretend to prove a kennel purchase');
+  assert.equal(rows[0].progress,'Lien 0/100');
+  const fallen = dogs.killHoundV147(registered.state,'hound-first','2026-12-07T11:00:00.000Z');
+  assert.equal(fallen.ok,true);
+  const memorial = registry.ownershipRegistryV1({...save,houndsV147:fallen.state}).find(x=>x.id==='hound-first');
+  assert.ok(memorial,'death is retained as an original identity');
+  assert.equal(memorial.right,'memorial','fallen animals are not in the count of active possessions');
+  assert.match(memorial.state,/Tombé|mémoire/);
+  assert.equal(memorial.progress,'Lien 0/100');
   assert.equal(rows.some(item=>item.kind==='personal-ship' || item.kind==='clan-ship'), false);
   assert.equal(rows.some(item=>item.kind==='vehicle' || item.kind==='mount' || item.kind==='house'), false);
   assert.match(read('app/game/OwnershipRegistryPanelV1.tsx'), /data-ownership-registry-v1/);
   assert.match(read('app/game/ClanShipHub.tsx'), /OwnershipRegistryPanelV1/);
+});
+
+
+test('workshop ownership reads actual purchase provenance and modular level without issuing a new purchase',()=>{
+  const saves = qa.load('app/game/save.ts');
+  const ledger = qa.load('app/game/systems/mobility/ledger.ts');
+  const registry = qa.load('app/game/systems/ownershipRegistryV1.ts');
+  const OWNER='2026-12-07T08:00:00.000Z';
+  const state=ledger.createMobilityLedger(OWNER);
+  state.circulationPermit=true;
+  let save=saves.defaultSave(OWNER);
+  save={...save,profile:{...save.profile,rankId:'blooded',clanMarks:1500},
+    mobilityV1:state};
+  const result=ledger.actMobility(save,{
+    type:'buy',modelId:'clan_hoverbike',expectedCost:420,
+    expectedRevision:state.revision,ownerCreatedAt:OWNER
+  });
+  assert.equal(result.accepted,true,result.message);
+  const readOnly={...save,profile:{...save.profile,clanMarks:result.clanMarks},
+    mobilityV1:result.state};
+  const before=JSON.stringify(readOnly);
+  const rows=registry.ownershipRegistryV1(readOnly);
+  const bike=rows.find(x=>x.kind==='vehicle'&&x.id==='clan_hoverbike');
+  assert.ok(bike);
+  assert.match(bike.provenance,/achat/i);
+  assert.match(bike.progress,/Modules 0\/12/);
+  assert.equal(bike.source,'mobilityV1');
+  assert.equal(JSON.stringify(readOnly),before,'regrouping rights is not a second purchase');
+  const panel=read('app/game/OwnershipRegistryPanelV1.tsx');
+  assert.match(panel,/data-ownership-provenance/);
+  assert.match(panel,/data-ownership-progress/);
+  assert.match(panel,/entry.right !== "memorial"/);
 });
