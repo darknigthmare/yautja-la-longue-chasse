@@ -130,7 +130,7 @@ import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, sp
 import { confirmedMainlineYearV1 } from './systems/galacticChronologyV1';
 import { historicalDepartureOnArrivalV1 } from './systems/historicalDepartureV1';
 import { galacticYearAfterArrivalsV1, temporalDepartureWarningV1, temporalDeparturePreflightBlockV1,
-  temporalConsentForTripV1, temporalConsentMatchesV1, temporalWarningFingerprintV1,
+  temporalHistoricalSaveIntegrityV1, temporalConsentForTripV1, temporalConsentMatchesV1, temporalWarningFingerprintV1,
   type TemporalDepartureWarningV1, type TemporalConsentV1 } from './systems/temporalDepartureWarningV1';
 import TemporalDepartureDialogV1 from './TemporalDepartureDialogV1';
 import { urgentTemporalCompanionsV1 } from './systems/temporalCompanionCountdownV1';
@@ -2356,6 +2356,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     // Preview the roster after the intended rank/mission command but BEFORE
     // applying any calendar change. This also notices newly recruited allies.
     const stagedBefore={...next,spaceRoutesV159:current.spaceRoutesV159};
+    const integrityIssue=nextTime!==previousTime
+      ? temporalHistoricalSaveIntegrityV1(stagedBefore,nextTime):null;
+    if(integrityIssue){setToast(integrityIssue);return false;}
     const loss=nextTime!==previousTime
       ? temporalDepartureWarningV1(stagedBefore,nextTime):null;
     if(loss&&!temporalConsentMatchesV1(reviewedTemporal,loss,reviewedTemporal?.tripId??"")) {
@@ -3080,6 +3083,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       // comes from the NEXT completed trip ID; intermediate legs do not
       // themselves advance the mainline.
       const futureYear=galacticYearAfterArrivalsV1(result.state.tripSequence);
+      const integrity=temporalHistoricalSaveIntegrityV1(current,futureYear);
+      if(integrity)return refused(integrity);
       const warning=temporalDepartureWarningV1(current,futureYear);
       if(warning) {
         const blocker=temporalDeparturePreflightBlockV1(current,warning);
@@ -3105,6 +3110,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (fate && !fate.accepted) return refused(fate.reason);
     if(result.arrivedAt){
       const nextYear=confirmedMainlineYearV1({...current,spaceRoutesV159:result.state});
+      const integrity=temporalHistoricalSaveIntegrityV1(current,nextYear);
+      if(integrity)return refused(integrity);
       const warning=temporalDepartureWarningV1(current,nextYear);
       if(warning) {
         const tripId=current.spaceRoutesV159?.trip?.tripId??"";
