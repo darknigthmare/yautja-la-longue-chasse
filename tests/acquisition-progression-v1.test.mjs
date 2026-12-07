@@ -88,8 +88,11 @@ test('hound types expose native role stats and actual paid adoption; no free res
     {id:'hound-first',name:'Veille-Aube',catalogueId:'original-companion-01'});
   assert.equal(recruited.ok,true);
   save = {...save,houndsV147:recruited.state};
-  const owned = entry(profiles(save),'hound','original-companion-01');
+  const breed = entry(profiles(save),'hound','original-companion-01');
+  assert.equal(breed.owned,false,'breed card is not a physical individual');
+  const owned = entry(profiles(save),'hound','hound-instance:hound-first');
   assert.equal(owned.owned,true);
+  assert.equal(owned.sourceId,'original-companion-01');
   assert.equal(owned.currentStage,1);
   assert.equal(owned.stats.find(s=>s.id==='bond').value,0);
   const dead = api.hounds.recruitHoundV147(recruited.state,
@@ -212,4 +215,33 @@ test('acquisition exposes all fifteen methods for read-only filtering',()=>{
   for(const kind of new Set(entries.map(row=>row.kind))){
     assert.ok(entries.some(row=>row.kind===kind && row.acquisition.length>=3));
   }
+});
+
+
+// A kennel may contain multiple distinct members of the same visual breed.
+// Their individual bond, condition and active selection must never collapse.
+test('two hounds of the same breed keep separate identities, BOND and stage',()=>{
+  const roster0=api.hounds.emptyHuntingHoundsV147();
+  const first=api.hounds.recruitHoundV147(roster0,{id:'hunt-alpha',name:'Alpha',catalogueId:'original-companion-01'});
+  assert.equal(first.ok,true);
+  const second=api.hounds.recruitHoundV147(first.state,{id:'hunt-beta',name:'Beta',catalogueId:'original-companion-01'});
+  assert.equal(second.ok,true);
+  const enrolled={...second.state,activeHoundId:'hunt-beta',
+    hounds:second.state.hounds.map(h=>({...h,bond:h.id==='hunt-alpha'?75:25}))};
+  const save={...fresh(),houndsV147:enrolled};
+  const rows=profiles(save);
+  const breed=entry(rows,'hound','original-companion-01');
+  const alpha=entry(rows,'hound','hound-instance:hunt-alpha');
+  const beta=entry(rows,'hound','hound-instance:hunt-beta');
+  assert.equal(breed.owned,false);
+  assert.equal(alpha.owned,true);
+  assert.equal(beta.owned,true);
+  assert.equal(alpha.sourceId,beta.sourceId);
+  assert.equal(alpha.stats.find(s=>s.id==='bond').value,75);
+  assert.equal(beta.stats.find(s=>s.id==='bond').value,25);
+  assert.equal(alpha.currentStage,4);
+  assert.equal(beta.currentStage,2);
+  assert.equal(beta.stats.find(s=>s.id==='activeHound').value,'oui');
+  assert.equal(alpha.stats.find(s=>s.id==='activeHound').value,'non');
+  assert.equal(rows.filter(row=>row.kind==='hound'&&row.owned).length,2);
 });
