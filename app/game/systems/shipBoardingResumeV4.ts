@@ -46,8 +46,10 @@ const hazardKinds = ["steam", "security", "bulkhead", "sentry"] as const;
 const breeds = ["human", "beast", "yautja"] as const;
 const pressureKinds = ["vacuum", "fire", "coolant"] as const;
 const contactStates = ["active", "evaded", "repelled"] as const;
-const include = (arr: readonly string[], value: unknown): value is string =>
-  typeof value === "string" && arr.includes(value);
+const include = <T extends string>(arr: readonly T[], value: unknown): value is T =>
+  typeof value === "string" && arr.some(entry => entry === value);
+const approaches = ["stealth", "assault"] as const;
+const decisions = ["claim", "leave", "sabotage", "withdraw"] as const;
 const hasOnly = (o: Record<string, unknown>, keys: readonly string[]) =>
   Object.keys(o).every(k => keys.includes(k));
 const RESULTS = [
@@ -207,8 +209,8 @@ export function inspectShipBoardingResumeV4(raw: unknown, ownerCreatedAt: string
       typeof raw.tripId !== "string" || !TRIP.test(raw.tripId) ||
       !boundedId(raw.contactId, 100) || !boundedId(raw.routeId, 120) ||
       !boundedId(raw.shipClassId, 100) || !int(raw.atLeg, 1, 100) ||
-      !int(raw.seed, 0, 4_294_967_295) || !include(["stealth", "assault"], raw.approach) ||
-      !include(["claim", "leave", "sabotage", "withdraw"], raw.decision) ||
+      !int(raw.seed, 0, 4_294_967_295) || !include(approaches, raw.approach) ||
+      !include(decisions, raw.decision) ||
       !validBase(raw.baseResult, raw.decision) ||
       !validEscape(raw.escape, raw.decision, raw.approach)) return invalid;
   try {
