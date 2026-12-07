@@ -12,7 +12,8 @@ export { ENEMY_V7_IDS_BY_WAVE, isEnemyV7RosterEncounter } from './app/game/enemy
 export { MISSION_BY_ID } from './app/game/data';
 export * from './app/game/systems/huntCodeV1';
 export { ecologyV8EnemyForId } from './app/game/ecologyV8';
-export { HOMEWORLD_REGIONS } from './app/game/systems/homeworld';`,
+export { HOMEWORLD_REGIONS } from './app/game/systems/homeworld';
+export { chooseHomeworldRegionTrailR5A, recordHomeworldRegionHuntV1 } from './app/game/systems/homeworldRegionHuntLedgerV1';`,
   resolveDir: root,
 }, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent", loader: { ".png": "empty", ".webp": "empty" } });
 const m = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
@@ -339,4 +340,24 @@ test("the text seed helper is stable, unsigned and spreads distinct inputs", () 
   assert.equal(a, m.homeworldRegionHuntSeedV1("2026-12-05T10:00:00.000Z:cold-crown:0"));
   assert.ok(Number.isInteger(a) && a >= 0 && a <= 0xffffffff);
   assert.notEqual(a, m.homeworldRegionHuntSeedV1("2026-12-05T10:00:00.000Z:cold-crown:1"));
+});
+
+
+test("SYS-01 R5A returning to an unfinished homeworld hunt recreates the exact playable level geometry", () => {
+  const regionId="cold-crown";
+  const known=m.HOMEWORLD_REGIONS.map(region=>region.id);
+  const first=m.createHomeworldRegionHuntV1({regionId,seed:42});
+  assert.ok(first&&first.errors.length===0);
+  const event={regionId,outcome:"withdrawn",trophyId:null,dishonour:0};
+  const ledger=m.recordHomeworldRegionHuntV1(undefined,event,
+    {seed:42,at:"2026-12-07T19:00:00.000Z"},known);
+  const choice=m.chooseHomeworldRegionTrailR5A(ledger,regionId,known,1337);
+  assert.equal(choice.reusedTerrain,true);
+  assert.equal(choice.seed,42);
+  const revisit=m.createHomeworldRegionHuntV1({regionId,seed:choice.seed});
+  assert.equal(revisit.level.id,first.level.id);
+  assert.equal(m.huntCustomLevelFingerprintV1(revisit.level),
+    m.huntCustomLevelFingerprintV1(first.level),
+    "same seed must restore the same ravines, ascents, platforms and exits");
+  assert.deepEqual(m.validateHuntCustomLevelV1(revisit.level,revisit.host),[]);
 });
