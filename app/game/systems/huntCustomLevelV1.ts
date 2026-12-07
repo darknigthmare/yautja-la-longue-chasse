@@ -1,4 +1,5 @@
 import { ecologyV8EnemyForId } from "../ecologyV8";
+import { validateShipInteriorPlanV5, type ShipInteriorPlanV5 } from "./shipInteriorPlanV5";
 import type { BiomeId, ExplorationProgress, MissionId } from "../types";
 import { applyExplorationWorld } from "./explorationRegions";
 import {
@@ -304,6 +305,8 @@ export interface HuntCustomLevelV1 {
   id: string;
   world: WorldBlueprint;
   backdrop?: HuntCustomBackdropV1;
+  /** V5 ship-specific fixtures and rooms; WorldBlueprint owns collisions. */
+  shipInterior?: ShipInteriorPlanV5;
   roster?: HuntCustomRosterV1;
   text?: HuntCustomTextV1;
   materials?: HuntCustomMaterialsV1;
@@ -695,6 +698,7 @@ export function validateHuntCustomLevelV1(
     }
   }
   errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials));
+  if (level.shipInterior) errors.push(...validateShipInteriorPlanV5(level.shipInterior));
   const raw = level.world;
   if (!isRecord(raw) || !isRecord(raw.spawn) || !isRecord(raw.extraction) ||
     !isRecord(raw.bossArena) || !isRecord(raw.wind) ||
