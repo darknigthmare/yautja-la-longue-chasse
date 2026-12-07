@@ -123,3 +123,121 @@
   letter-spacing: 0.04em;
   white-space: nowrap;
 }
+
+
+/* SPACE-02: the tiny tactical hull is not drawn at the scale of a planet. */
+.scaledStage:global(.galaxy-v10-stage) {
+  min-height: max(660px, calc(100svh - 200px));
+}
+.scaledStage :global(.galaxy-v10-ship) {
+  width: clamp(35px, 3.2vw, 58px);
+  aspect-ratio: 16 / 10;
+  filter: drop-shadow(0 3px 4px #000) drop-shadow(0 0 5px rgba(110,234,214,.7));
+}
+.zoomControls {
+  position: absolute;
+  z-index: 26;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid rgba(115,210,190,.4);
+  border-radius: 4px;
+  background: rgba(2, 15, 20, .92);
+  color: #b8e4d6;
+  font-size: .73rem;
+}
+.zoomControls button, .atlasButton {
+  min-height: 34px;
+  border: 1px solid rgba(126,222,193,.47);
+  border-radius: 3px;
+  background: #193832;
+  color: #f0edd6;
+  padding: 5px 10px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.zoomControls button:disabled { opacity: .35; cursor: not-allowed; }
+.zoomControls button:focus-visible, .trafficMarker:focus-visible,
+.contactPanel a:focus-visible, .atlasButton:focus-visible { outline: 2px solid #f6dab3; outline-offset: 3px; }
+.trafficMarker {
+  position: absolute;
+  z-index: 12;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  gap: 2px;
+  width: 70px;
+  min-height: 54px;
+  top: var(--traffic-y);
+  left: var(--traffic-x);
+  padding: 2px;
+  transform: translate(-50%, -50%);
+  border: 1px dashed rgba(102,213,181,.55);
+  border-radius: 8px;
+  background: rgba(1,13,18,.64);
+  color: #b7ebd8;
+  font: inherit;
+  font-size: .55rem;
+  text-shadow: 0 1px 5px #000;
+  cursor: pointer;
+  transition: filter .2s ease;
+}
+.trafficMarker:hover, .trafficMarker[data-selected="true"] { border-color: #e7d2a3; color: #ffeed0; filter: drop-shadow(0 0 9px rgba(222,207,167,.52)); }
+.trafficMarker[data-faction="renegade"], .trafficMarker[data-faction="engineer"] { border-color: rgba(234,124,111,.65); }
+.trafficMarker[data-faction="clan-ship"] { width: 95px; }
+.trafficMarker img { display: block; width: 42px; height: 27px; object-fit: contain; filter: drop-shadow(0 2px 3px #000); }
+.trafficMarker[data-faction="clan-ship"] img { width: 60px; height: 35px; }
+.trafficUnknown { font-size: 1.2rem; line-height: 1.2; }
+.trafficLabel { max-width: 90px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.trafficDetail {
+  position: absolute;
+  z-index: 27;
+  left: 12px;
+  bottom: 30px;
+  width: min(320px, calc(100% - 24px));
+  display: grid;
+  gap: 6px;
+  border: 1px solid rgba(118,216,190,.64);
+  border-radius: 4px;
+  background: rgba(3,17,20,.96);
+  color: #d3e6dc;
+  padding: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.7);
+}
+.trafficDetail h3 { margin: 0; font-size: .9rem; color: #f3e3bb; }
+.trafficDetail p { margin: 0; font-size: .73rem; line-height: 1.45; }
+.trafficDetail small { color: #a4d5c2; }
+.trafficActions { display: flex; flex-wrap: wrap; gap: 6px; }
+.trafficActions button { background: #163d34; border: 1px solid #5b9984; color: #f3ebd2; padding: 6px 9px; font: inherit; cursor: pointer; }
+.contactPanel {
+  position: absolute;
+  z-index: 27;
+  right: 12px;
+  bottom: 180px;
+  max-width: min(290px, calc(100% - 24px));
+  border: 1px solid #d5ac77;
+  border-radius: 3px;
+  padding: 10px;
+  background: rgba(40,22,12,.94);
+  color: #f2ddbb;
+  font-size: .77rem;
+}
+.contactPanel p { margin: 0 0 8px; }
+.contactPanel a { color: #fff0b3; font-weight: 700; }
+.atlasToggleRow { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center; padding: 12px 18px; background: #081819; border: 1px solid rgba(99,215,187,.26); border-top: 0; }
+.atlasToggleRow p { margin: 0; color: #a2cec3; font-size: .8rem; }
+@media (max-width: 860px) {
+  .scaledStage:global(.galaxy-v10-stage) { min-height: max(700px, calc(100svh - 175px)); }
+  .trafficMarker { width: 60px; }
+  .trafficMarker[data-faction="clan-ship"] { width: 72px; }
+  .trafficLabel { display: none; }
+  .trafficDetail { bottom: 132px; }
+  .contactPanel { top: 55px; bottom: auto; right: 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trafficMarker { transition: none; }
+}
