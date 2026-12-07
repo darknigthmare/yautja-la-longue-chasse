@@ -15,6 +15,15 @@
 
 Ce mécanisme original est une **récompense d'atelier après une mission jouée**, pas encore une pièce ramassable librement dans la nature ou un drop de film. La création d'un sprite de module séparé, la cache de terrain, les événements de loot et les validations 1:1 restent ouverts.
 
+## V13 — Préparation des départs historiques et chasses de loyauté
+
+- **[Bible V13, huit domaines et prochaines tranches](personnalisation-continuite-loyaute-et-acquisitions-v13.md)** : calendrier, 15 voies d'acquisition, niveaux/statistiques, vaisseaux et Clan Ships, Acolytes, animaux, montures, véhicules, maisons, équipement, héritiers, QA et dépendances. **Les travaux V14–V20 ne sont pas livrés.**
+- **[Échéancier individuel read-only](../../app/game/systems/historicalCompanionDeadlinesV13.ts)** : seuls les chasseur(s) réellement recrutés, contacts acceptés et archives de la sauvegarde figurent dans la prévision. Un import ancien dont le départ n'est pas réconcilié est indiqué distinctement d'une vraie archive.
+- **[Quartiers des compagnons](../../app/game/CompanionResidencePanel.tsx)** : état actif/contact/suspendu/à réconcilier/archivé, échéance 1987–1997–2004 calculée en arrivées réellement enregistrées, chapitre de loyauté, chasse et débrief restants.
+- **[Dialogue de perte temporelle](../../app/game/TemporalDepartureDialogV1.tsx)** : affiche la progression S1–S6 et les tâches non conclues **avant** de confirmer un voyage franchissant réellement la date du film ; aucun nouveau transfert d'arme ni XP fictif.
+- **[Tests dédiés](../../tests/historical-companion-deadlines-v13.test.mjs)** et **[CI ciblée](../../.github/workflows/yautja-historical-v13.yml)** : cas 1987/1997/2004, aucune perte fantôme, consentement inchangé, débrief en attente, anciennes sauvegardes. Tests ajoutés mais **pas attestés verts**, PR encore à réconcilier et non déployée.
+- Douze nouvelles tâches **TMLIFE-001 à TMLIFE-012** inscrites au backlog ; les nouveaux visuels 1:1, 120 missions cinématiques, années-cibles au briefing des futurs rangs, héritiers scénarisés et les voies d'acquisition encore design-only restent à produire.
+
 ## V12 — Confirmation avant un saut temporel entraînant le départ d'Acolytes
 
 - **[Dossier de production V12](alerte-saut-temporel-compagnons-v12.md)** : les voyages entraînant réellement un changement d'époque avertissent **avant leur lancement**. Un futur rang/mission avançant l'année est protégé **avant sa validation en sauvegarde** ; une véritable alerte au briefing de ces futures missions nécessitera d'ajouter leur année cible dans la bible/code. Les rangs actuels qui n'avancent pas le temps n'affichent aucune alerte trompeuse.
