@@ -126,6 +126,10 @@ export function acquisitionReadinessV2(
          !Array.isArray(rawHounds.hounds) || rawHounds.hounds.length > HOUNDS_MAX_V147))
       return gate("unverifiable", "Chenil illisible : aucune nouvelle adoption présumée et aucune archive remplacée.");
     const hounds = normalizeHuntingHoundsV147(save.houndsV147);
+    if (rawHounds != null && typeof rawHounds === "object" && "hounds" in rawHounds &&
+        Array.isArray(rawHounds.hounds) && hounds.hounds.length !== rawHounds.hounds.length)
+      return gate("unverifiable",
+        "Une ou plusieurs identités canines sont illisibles ou répétées : elles ne doivent pas devenir des places libres ou de nouveaux droits d'adoption.");
     if (entry.id.startsWith("hound-instance:")) return entry.owned
       ? gate("acquired", "Individu enregistré dans le chenil : son état et son BOND restent personnels.")
       : gate("unverifiable", "Identité individuelle absente des animaux reconnus.");
