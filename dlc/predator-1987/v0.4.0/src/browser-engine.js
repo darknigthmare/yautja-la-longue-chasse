@@ -7,7 +7,7 @@ const SPRITES=Art.createSpriteBank(artManifest,window.__PREDATOR_ART_SOURCES__||
 SPRITES.ready.then(()=>{window.__PREDATOR_ART_STATUS__=SPRITES.summary();document.body.dataset.artReady='true';});
 const drawnAssets=new Set(),drawnSprites=[],drawnLinks=[];
 let canopyBarkPattern=null;
-function currentArtPlan(){return Art.sceneArtPlan(loc()||{},chapter()||{},{stepIndex:S.stepIndex,stepElapsed:S.stepElapsed,cinematic:S.cinematic?.id,cinematicElapsed:S.cinematic?.elapsed||0,netCaptured:S.netCaptured,hasAsset:id=>!!SPRITES.get(id)});}
+function currentArtPlan(){return Art.sceneArtPlan(loc()||{},chapter()||{},{stepIndex:S.stepIndex,stepElapsed:S.stepElapsed,playerX:S.x,cinematic:S.cinematic?.id,cinematicElapsed:S.cinematic?.elapsed||0,netCaptured:S.netCaptured,hasAsset:id=>!!SPRITES.get(id)});}
 function sprite(id,x,y,height,options={}){
  const entry=SPRITES.get(id);if(!entry)return false;
  const rect=options.sourceRect||Art.spriteRect(entry),pixelScale=options.referenceHeight?height/options.referenceHeight:null;
@@ -161,7 +161,8 @@ function drawSceneDetails(){
  }
 }
 function drawCharacterSprite(kind,x,y,scale,options={}){
- const ids=Art.characterArtId(kind,{civilian:chapter()?.costume==='civilian',chapterId:chapter()?.id,stepIndex:S.stepIndex});
+ const ids=Art.characterArtId(kind,{civilian:chapter()?.costume==='civilian',chapterId:chapter()?.id,stepIndex:S.stepIndex,
+  worldX:x+(S.camera||0),moving:options.motion?.moving===true});
  for(const id of ids){
   const motion=options.motion&&Art.selectMotionFrame(artManifest,SPRITES,id,{
    ...options.motion,chapterId:chapter()?.id,stepIndex:S.stepIndex,
@@ -177,7 +178,8 @@ function drawCharacterSprite(kind,x,y,scale,options={}){
    if(drawn)return true;
   }
   if(kind==='dutch'&&chapter()?.id==='H13'&&S.stepIndex===1&&sprite('dutch-bank-crawl',x,y+20*scale,73*scale,options))return true;
-  if(sprite(id,x,y+20*scale,(kind==='jungle-hunter'?175:145)*scale,options)){
+  const poseHeight={'dutch-root-crawl':52,'dutch-duel-wet':137,'dutch-final-run':132}[id]||(kind==='jungle-hunter'?175:145);
+  if(sprite(id,x,y+20*scale,poseHeight*scale,options)){
    // The wet-cloak fault is a small still patch on the existing mask, torso and
    // forearm, not a second body or an invented articulated animation cycle.
    if(kind==='jungle-hunter'&&chapter()?.id==='P10'&&S.stepIndex===2){
@@ -291,7 +293,29 @@ function onAction(code){if(S.mode!=='play'||S.cinematic||isHelicopterScene()||(S
  if(code==='KeyJ')primaryAttack();if(code==='KeyK')secondaryAttack();advanceStep();updateHud();}
 function nearestTarget(range=700){const all=[...S.enemies,...S.targets].filter(a=>a.alive&&Math.abs(a.x-S.x)<range&&Math.abs(a.lane-S.lane)<=1);all.sort((a,b)=>Math.abs(a.x-S.x)-Math.abs(b.x-S.x));return all[0]||null}
 function faceTarget(target){if(target&&target.x!==S.x)S.facing=target.x<S.x?-1:1}
-function primaryAttack(){if(chapter()?.peaceful){showToast('Le détachement rejoint son briefing.');return}if(S.campaignId==='human'){if(S.ammo<=0){showToast('Chargeur vide');return}S.ammo--;const t=nearestTarget(760);faceTarget(t);S.effects.push({x:S.x+80*S.facing,type:'muzzle',t:.15});if(t){damageActor(t,1,'bullet')}}else{const t=nearestTarget(105);faceTarget(t);S.effects.push({x:S.x+55*S.facing,type:'slash',t:.25});if(t){const st=currentStep();if((st?.type==='meleeTarget'&&st.target===t.id)||t.kind==='guerrilla'){damageActor(t,99,'melee');if(st?.target===t.id&&!S.targetsHit.includes(t.id))S.targetsHit.push(t.id)}else if(t.id==='dutch'&&chapter().id==='P12'){showToast('Dutch esquive : le duel doit suivre le beat canonique');S.targetsHit.push('dutch')}else showToast('Cible non autorisée par la séquence canonique');}}updateHud();advanceStep();}
+function emitBarrageShot(kind,position,lane,scale,facing,age=0){
+ const anchors={dutch:['dutch-hunt',.986536,.439105],mac:['mac-minigun',.989518,.381423]},anchor=anchors[kind];
+ if(!anchor)return;
+ const entry=SPRITES.get(anchor[0]),projected=actorProjection(position,lane,scale),height=145*projected.scale;
+ const rect=entry&&Art.spriteRect(entry),width=rect?height*rect.width/rect.height:height*.55;
+ const x=position+facing*(anchor[1]-.5)*width,y=projected.feet+(anchor[2]-1)*height;
+ if(age<.15)S.effects.push({x,y,type:'muzzle',t:.15-age,radius:6});
+ if(age<.8)S.effects.push({x:x+facing*9,y:y+8,type:'barrageSmoke',t:.8-age,facing});
+}
+function updateBarrage(from,to){
+ const ch=chapter();
+ if(ch.id!=='P05'||S.stepIndex!==0||to<=from)return;
+ const seconds=ch.steps?.[0]?.seconds||9,interval=.45;
+ // Cross each presentation event once on the simulation clock. Rendering and
+ // pausing never advance this clock; old events are not replayed after a gap.
+ const first=Math.floor(Math.max(0,from)/interval)+1,last=Math.floor(Math.min(to,seconds-.001)/interval);
+ for(let index=first;index<=last;index++){
+  const age=to-index*interval;if(age>=.8)continue;
+  const observer=ch.observers?.find(actor=>actor.id===(index%3===0?'dutch':'mac'));
+  if(observer)emitBarrageShot(observer.id,observer.x,observer.lane||0,.96,observer.facing||1,age);
+ }
+}
+function primaryAttack(){if(chapter()?.peaceful){showToast('Le détachement rejoint son briefing.');return}if(S.campaignId==='human'){if(S.ammo<=0){showToast('Chargeur vide');return}S.ammo--;const t=nearestTarget(760);faceTarget(t);if(chapter()?.id==='H08'&&S.stepIndex===1)emitBarrageShot('dutch',S.x,S.lane,1,S.facing);else S.effects.push({x:S.x+80*S.facing,type:'muzzle',t:.15});if(t){damageActor(t,1,'bullet')}}else{const t=nearestTarget(105);faceTarget(t);S.effects.push({x:S.x+55*S.facing,type:'slash',t:.25});if(t){const st=currentStep();if((st?.type==='meleeTarget'&&st.target===t.id)||t.kind==='guerrilla'){damageActor(t,99,'melee');if(st?.target===t.id&&!S.targetsHit.includes(t.id))S.targetsHit.push(t.id)}else if(t.id==='dutch'&&chapter().id==='P12'){showToast('Dutch esquive : le duel doit suivre le beat canonique');S.targetsHit.push('dutch')}else showToast('Cible non autorisée par la séquence canonique');}}updateHud();advanceStep();}
 function secondaryAttack(){if(S.campaignId==='predator'&&chapter()?.id==='P12'&&S.stepIndex>=3){showToast('Le plasmacaster a été retiré pour le duel.');return}if(chapter()?.peaceful){showToast('Le détachement rejoint son briefing.');return}if(S.campaignId==='human'){if(S.ammo<3){showToast('Pas assez de munition secondaire');return}S.ammo-=3;faceTarget(nearestTarget(360));S.effects.push({x:S.x+120*S.facing,type:'blast',t:.45});for(const t of [...S.enemies].filter(a=>a.alive&&Math.abs(a.x-S.x)<360))damageActor(t,2,'grenade');}
  else{if(S.energy<18){showToast('Énergie insuffisante');return}S.energy-=18;const t=nearestTarget(900);faceTarget(t);S.effects.push({x:S.x+100*S.facing,type:'plasma',t:.35});if(t){const st=currentStep();if(st?.type==='plasmaTarget'&&st.target===t.id){if(st.nonLethal){t.wounded=true;S.effects.push({x:t.x,type:'plasmaHit',t:.4});showToast((charById(t.id)?.name||t.id)+' est blessé : le duel continue à courte portée.');}else damageActor(t,99,'plasma');if(!S.targetsHit.includes(t.id))S.targetsHit.push(t.id)}else if(t.id==='dutch'&&chapter().id==='P12'){S.targetsHit.push('dutch');showToast('Impact canonique : Dutch reste en vie pour le duel');}else showToast('Le code de la chasse bloque ce tir à ce stade');}}updateHud();advanceStep();}
 function damageActor(t,amount,kind){if(S.campaignId==='predator'&&chapter()?.id==='P12'&&t.id==='dutch'){t.hp=Math.max(1,t.hp);t.alive=true;if(kind==='plasma')S.effects.push({x:t.x,y:(t.lane===1?550:575)-75,type:'plasmaHit',t:.4});showToast('Dutch survit à cet échange; le duel continue.');return}t.hp-=amount;if(t.boss&&S.campaignId==='human'){S.bossHits++;t.hp=Math.max(t.hp,1);showToast('Le chasseur est touché, mais le duel continue');return}if(t.hp<=0){t.alive=false;if(t.kind==='guerrilla'){S.kills++;showToast(`Hostile neutralisé · ${S.kills}`)}else {showToast(`${charById(t.id)?.name||t.id} · résultat canonique verrouillé`);if(S.campaignId==='predator'&&TROPHY_TARGETS.has(t.id)&&!progress.trophies.includes(t.id)){progress.trophies.push(t.id);S.trophiesThisRun.push(t.id);saveProgress();showToast('Trophée de chasse enregistré · '+(charById(t.id)?.name||t.id));}}}S.effects.push({x:t.x,type:kind==='plasma'?'plasmaHit':'hit',t:.4});}
@@ -308,6 +332,7 @@ function update(dt){
  if(isHelicopterScene()){S.lane=0;S.cloak=false;S.thermal=false;S.effects=[];S.stepElapsed+=dt;advanceStep();updateHud();return;}
  if(S.netCaptured){S.x=1510;S.lane=0;updateHud();return;}
  const ch=chapter(),L=loc();
+ for(const e of S.effects)e.t-=dt;S.effects=S.effects.filter(e=>e.t>0);
  if(!S.demo){
   let dir=0;if(keys.has('KeyQ')||keys.has('ArrowLeft'))dir--;if(keys.has('KeyD')||keys.has('ArrowRight'))dir++;
   if(dir)S.facing=dir<0?-1:1;
@@ -315,7 +340,8 @@ function update(dt){
   S.x=Math.max(80,Math.min(L.width-80,S.x+dir*270*dt));
   const carryingAsset=ch.id==='H10'?'poncho-carried-trio':ch.id==='H11'||(ch.id==='H12'&&S.stepIndex<2)?'dutch-supporting-poncho-duo':null;
   const carrying=carryingAsset&&!!SPRITES.get(carryingAsset);
-  if((ch.id==='H13'&&S.stepIndex===0)||carrying)S.lane=0;
+  const crawling=ch.id==='H15'&&Art.characterArtId('dutch',{chapterId:ch.id,stepIndex:S.stepIndex,worldX:S.x})[0]==='dutch-root-crawl';
+  if((ch.id==='H13'&&S.stepIndex===0)||crawling||carrying)S.lane=0;
   else if(ch.allowCanopy||ch.allowDepth){
    if(keys.has('KeyZ')||keys.has('ArrowUp'))S.lane=Math.min(ch.allowCanopy?2:1,S.lane+1);
    if(keys.has('KeyS')||keys.has('ArrowDown'))S.lane=Math.max(0,S.lane-1);
@@ -324,7 +350,9 @@ function update(dt){
   const travelled=Math.abs(S.x-previousX);
   S.moving=travelled>0.001;
   if(S.moving)S.motionDistance=(S.motionDistance||0)+travelled;
+  const previousStepElapsed=S.stepElapsed;
   S.stepElapsed+=dt;S.energy=Math.min(100,S.energy+dt*(S.cloak?1.2:4));
+  if(ch.id==='P05'&&S.stepIndex===0)updateBarrage(previousStepElapsed,S.stepElapsed);
   if(S.cloak)S.energy=Math.max(0,S.energy-dt*3.2);
   if(S.energy<=0&&S.cloak){S.cloak=false;showToast('Camouflage coupé : énergie vide');}
   S.damageCooldown=Math.max(0,S.damageCooldown-dt);
@@ -332,7 +360,6 @@ function update(dt){
   if(ch.id==='H15'||ch.id==='P12')S.duelPhase=Math.min(3,Math.floor(S.stepIndex/2)+1);
   updateEnemies(dt);advanceStep();
  }
- for(const e of S.effects)e.t-=dt;S.effects=S.effects.filter(e=>e.t>0);
  S.camera+=(Math.max(0,Math.min(L.width-1280,S.x-450))-S.camera)*Math.min(1,dt*5);
  S.companionPhase+=dt;updateHud();
 }
@@ -421,6 +448,12 @@ function drawMarkers(){if(S.review||isHelicopterScene())return;const intel=loc()
 function drawEffects(){
  for(const e of S.effects){
   const x=worldX(e.x);ctx.save();ctx.globalAlpha=Math.min(1,e.t*3);
+  if(e.type==='barrageSmoke'){
+   const phase=1-Math.max(0,Math.min(1,e.t/.8));
+   ctx.globalAlpha=(1-phase)*.55;
+   sprite('barrage-smoke-puff',x+(e.facing||1)*phase*6,e.y-phase*18,56+phase*22,{layer:'combat-effect'});
+   ctx.restore();continue;
+  }
   if(['H15','P12'].includes(chapter()?.id)&&['plasmaHit','blast'].includes(e.type)){
    const phase=1-Math.max(0,Math.min(1,e.t/(e.type==='blast'?.45:.4)));
    let native=false;
@@ -428,7 +461,7 @@ function drawEffects(){
    native=sprite('impact-sparks',x,(e.y??500)+55+phase*16,110,{layer:'combat-effect'})||native;
    if(native){ctx.restore();continue;}
   }
-  if(e.type==='muzzle'){ctx.fillStyle='#ffdb6f';ctx.beginPath();ctx.arc(x,480,18,0,Math.PI*2);ctx.fill()}
+  if(e.type==='muzzle'){ctx.fillStyle='#ffdb6f';ctx.beginPath();ctx.arc(x,e.y??480,e.radius??18,0,Math.PI*2);ctx.fill()}
   else if(e.type==='plasma'||e.type==='plasmaHit'){ctx.fillStyle='#77fff1';ctx.shadowColor='#62ffff';ctx.shadowBlur=28;ctx.beginPath();ctx.arc(x,e.y??440,24,0,Math.PI*2);ctx.fill()}
   else if(e.type==='blast'){ctx.fillStyle='#ff9d47';ctx.beginPath();ctx.arc(x,480,70,0,Math.PI*2);ctx.fill()}
   else if(e.type==='trap'){ctx.strokeStyle='#d3c077';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-35,565);ctx.lineTo(x,510);ctx.lineTo(x+35,565);ctx.stroke()}

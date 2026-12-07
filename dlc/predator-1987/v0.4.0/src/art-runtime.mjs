@@ -93,17 +93,27 @@ export function insertionCabinShot(elapsed = 0) {
   return { index: Math.min(3, Math.floor(seconds / 1.5)), people: shots[Math.min(3, Math.floor(seconds / 1.5))] };
 }
 
-export function characterArtId(kind, { civilian = false, chapterId = '', stepIndex = 0 } = {}) {
+function isFinalCrawl(chapterId, stepIndex, worldX) {
+  return chapterId === 'H15' && stepIndex === 3 && Number.isFinite(worldX) && worldX >= 1360 && worldX <= 1660;
+}
+
+export function characterArtId(kind, { civilian = false, chapterId = '', stepIndex = 0, worldX, moving = false } = {}) {
   if (kind === 'jungle-hunter') return ['H15', 'P12'].includes(chapterId) && stepIndex >= 3 ? ['jungle-hunter-unmasked'] : ['jungle-hunter'];
   if (kind === 'dutch' && chapterId === 'H13') return stepIndex >= 2 ? ['dutch-mud-vest'] : ['dutch-river'];
   if (kind === 'dutch' && chapterId === 'P10') return ['dutch-mud-vest'];
-  if (kind === 'dutch' && ['H15', 'P12'].includes(chapterId)) return stepIndex >= 2 ? ['dutch-extraction'] : ['dutch-mud'];
+  if (kind === 'dutch' && isFinalCrawl(chapterId, stepIndex, worldX)) return ['dutch-root-crawl', 'dutch-duel-wet', 'dutch-extraction'];
+  if (kind === 'dutch' && chapterId === 'H15' && stepIndex === 4 && moving) return ['dutch-final-run', 'dutch-extraction'];
+  if (kind === 'dutch' && ['H15', 'P12'].includes(chapterId)) {
+    if (stepIndex < 2) return ['dutch-mud'];
+    return stepIndex < (chapterId === 'H15' ? 4 : 5) ? ['dutch-duel-wet', 'dutch-extraction'] : ['dutch-extraction'];
+  }
   if (kind === 'dutch' && chapterId === 'H14') return ['dutch-mud'];
   if (kind === 'dutch' && chapterId === 'H16') return ['dutch-extraction'];
   if (kind === 'dutch' && ['H06', 'H07', 'H08', 'H09', 'P03', 'P04', 'P05', 'P06'].includes(chapterId)) return ['dutch-hunt'];
   if (kind === 'dutch' && ['H10', 'H11', 'H12', 'P07', 'P08', 'P09'].includes(chapterId)) return ['dutch-hunt-late'];
   if (kind === 'billy' && (chapterId === 'P08' || (chapterId === 'H11' && stepIndex >= 1))) return ['billy-challenge'];
   if (kind === 'billy' && ['H05', 'H06', 'H07', 'H08', 'H09', 'H10', 'H11', 'P02', 'P03', 'P04', 'P05', 'P06', 'P07'].includes(chapterId)) return ['billy-hunt'];
+  if (kind === 'anna' && chapterId === 'H09' && stepIndex >= 1 && stepIndex <= 2) return ['anna-gathered-vines', 'anna'];
   if (kind === 'anna' && ['H06', 'H07', 'H08', 'P03', 'P04', 'P05'].includes(chapterId)) return ['anna-captured'];
   if (kind === 'blain' && ['H06', 'H07', 'H08', 'P03', 'P04'].includes(chapterId)) return ['blain-hunt'];
   if (kind === 'mac' && ((chapterId === 'H08' && stepIndex >= 1) || chapterId === 'P05')) return ['mac-minigun'];
@@ -261,6 +271,17 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
       plan.background = 'briefing-interior-background';
       add('command-chair', 1040, 570, null, {height: 94});
       add('command-desk', 1160, 570, 230);
+      if (hasAsset('recon-photographs')) {
+        // A small group on the free desktop; the readable close view appears
+        // only when the player approaches the briefing interaction.
+        add('recon-photographs', 0, 0, 22, {
+          attachment: {asset: 'command-desk', u: .175408, v: .402240, selfU: .5, selfV: .5}});
+        add('recon-photographs', 1180, 0, 210, {depth: 'detail',
+          label: 'PHOTOGRAPHIES DE RECONNAISSANCE', proximity: 190});
+      }
+      if (hasAsset('briefing-hanging-cable')) add('briefing-hanging-cable', 0, 0, null,
+        {height: 235, screenSpace: true, attachment: {asset: plan.background, background: true,
+          u: .58, v: .215, selfU: .052083, selfV: 0}});
       add('phillips', 1220, 555, null, { height: 132 });
       return plan;
     }
@@ -279,7 +300,13 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
   else if (!['blast', 'dawn'].includes(theme)) plan.background = 'jungle-background';
   if (id === 'L18' || chapter.id === 'P06') plan.background = chapter.id === 'H09' && (state.stepIndex || 0) === 0 ? 'night-jungle-background' : 'jungle-background';
   if (chapter.id === 'H14') plan.background = 'night-jungle-background';
-  if (['jungle', 'wreck', 'trophy', 'ridge', 'ravine', 'bridge', 'cliff'].includes(theme)) {
+  const afterBarrage = (chapter.id === 'H08' && state.stepIndex >= 2) || (chapter.id === 'P05' && state.stepIndex >= 1);
+  if (afterBarrage) {
+    if (hasAsset('barrage-aftermath-background')) plan.background = 'barrage-aftermath-background';
+    if (hasAsset('barrage-smoke-haze')) add('barrage-smoke-haze', 1810, 560, 1130, {alpha: .22});
+    if (hasAsset('barrage-cut-palm')) add('barrage-cut-palm', 2250, 576, 265);
+  }
+  if (!afterBarrage && ['jungle', 'wreck', 'trophy', 'ridge', 'ravine', 'bridge', 'cliff'].includes(theme)) {
     add('fern-cluster', 350, 582, 190);
     add('fern-cluster', 2110, 582, 190);
     // The stems leave the frame at the top, continuing into the unseen canopy.
@@ -307,6 +334,8 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     if (hasAsset('camp-woven-basket')) add('camp-woven-basket', 1720, 570, 100);
     if (!afterAssault) add('camp-palm-screen', 2025, 570, 230);
     add('camp-metal-drum', 2230, 570, null, {height: 75});
+    if (hasAsset('camp-storage-crates-stack')) add('camp-storage-crates-stack', 2780, 570, 205,
+      {groundContact: {u: .459146, v: .998686}});
     add('guerrilla-pickup', 1030, 570, 375);
     if (!afterAssault) add('camp-satchel', 0, 0, 42, {attachment: {asset: 'guerrilla-pickup', u: .75, v: .42}});
     if (!hasAsset('camp-watchpost')) add('sandbag-barricade', 760, 570, 310);
@@ -360,7 +389,8 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
   }
   if (['H15', 'P12'].includes(chapter.id) && state.stepIndex >= 3) add('hunter-biomask-existing-v62', chapter.id === 'H15' ? 1780 : 1650, 570, 38);
   if (['H14', 'H15', 'P12'].includes(chapter.id) || id === 'L31') {
-    add('final-rock-shelter', chapter.id === 'H14' ? 1240 : 1550, 575, 760);
+    const crawl = isFinalCrawl(chapter.id, state.stepIndex, state.playerX) && hasAsset('dutch-root-crawl');
+    add('final-rock-shelter', chapter.id === 'H14' ? 1240 : 1550, 575, 760, crawl ? {depth: 'foreground'} : {});
     if (chapter.id !== 'H14' || state.stepIndex >= 2) add('spike-trap', 0, 0, 440,
       {attachment: {asset: 'final-rock-shelter', u: .5, v: .33, selfV: 0}});
   }

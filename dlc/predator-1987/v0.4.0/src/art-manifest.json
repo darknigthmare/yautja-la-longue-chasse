@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "predator-1987-film-art-20261206",
-  "version": "0.4.0-candidate.6",
+  "version": "0.4.0-candidate.7",
   "scope": "Reference-guided stills and explicitly measured articulated sheets integrated into the existing dual campaign",
   "fidelityGoal": "Reference-guided film identity; no automatic 1:1 approval",
   "assets": [
@@ -64,6 +64,34 @@
       ]
     },
     {
+      "id": "anna-gathered-vines",
+      "label": "Anna — lianes rassemblées pour le piège",
+      "path": "assets/anna-gathered-vines.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 226,
+        "y": 7,
+        "width": 596,
+        "height": 1526
+      },
+      "sha256": "a599ddd41a757b8ccb4d83398f8830c65c0b57401570693d7fa149352c913b71",
+      "bytes": 1952445,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/anna-gathered-vines.json",
+      "fidelityNotes": [
+        "La capture399 montre le geste et la gerbe de lianes ; les pieds sont hors cadre, reconstitués à partir du sprite Anna existant. La gerbe générée reste plus régulière que les lianes photographiées. Pose statique, aucune attache de piège modélisée."
+      ]
+    },
+    {
       "id": "anna",
       "label": "Anna",
       "path": "assets/anna.png",
@@ -91,6 +119,127 @@
         "Neutral standing pose reconstructed for game use.",
         "Shoes and portions of lower legs not confirmed by the close/medium film references.",
         "Fine garment fit and hidden equipment surfaces are reconstructions."
+      ]
+    },
+    {
+      "id": "barrage-aftermath-background",
+      "label": "Barrage — jungle après les tirs",
+      "path": "assets/barrage-aftermath-background.png",
+      "kind": "background",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1672,
+      "height": 941,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "sha256": "1e29c1a07aa1cd3236a9686c147719854ac131925598ab2d466cd06d8d035a32",
+      "bytes": 3280292,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/barrage-aftermath-background.json",
+      "fidelityNotes": [
+        "La capture 309 atteste les troncs et palmes endommagés après le barrage ; 312 confirme la fumée résiduelle. Les distances, densité et positions sont adaptées à un décor de jeu latéral.",
+        "Le sol horizontal praticable et les marges latérales sont une reconstruction compatible avec jungle-background ; le cadrage du plan du film n’est pas reproduit au pixel près.",
+        "Le décor contient une faible brume lointaine. La fumée de premier plan reste une ressource distincte dont l’opacité doit être vérifiée en jeu.",
+        "Un seul décor fixe d’après-barrage, sans animation de troncs qui se rompent ni validation humaine de fidélité canonique."
+      ]
+    },
+    {
+      "id": "barrage-cut-palm",
+      "label": "Barrage — palme brisée",
+      "path": "assets/barrage-cut-palm.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 87,
+        "y": 106,
+        "width": 1359,
+        "height": 840
+      },
+      "sha256": "1d337889ec86263504410683405fe6590eb281e138642caf012f0ac6d690988b",
+      "bytes": 2079909,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/barrage-cut-palm.json",
+      "fidelityNotes": [
+        "La capture 309 montre des palmes affaissées, tiges rompues et feuillage endommagé derrière Dutch ; 297 apporte un contexte de végétation couchée. Le segment isolé, son extrémité et sa courbure complète sont reconstruits.",
+        "La section de palme conserve une silhouette végétale précise mais ne reproduit pas une mesure ou un objet complet isolable du film à l’échelle 1:1.",
+        "Un seul état fixe de végétation endommagée. Il ne prouve pas une trajectoire de chute, des éclats de bois animés ou une destruction physique."
+      ]
+    },
+    {
+      "id": "barrage-smoke-haze",
+      "label": "Barrage — voile de fumée résiduelle",
+      "path": "assets/barrage-smoke-haze.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 30,
+        "y": 111,
+        "width": 1705,
+        "height": 705
+      },
+      "sha256": "737e60126e105331c5aa3dd38bea397a0744fe925a10bdf7abe339ee6257b4eb",
+      "bytes": 1792203,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/barrage-smoke-haze.json",
+      "fidelityNotes": [
+        "Les captures 309 et 312 attestent un voile gris bleuté dans la forêt après le barrage. La forme autonome du patch et les ouvertures de transparence sont reconstruites.",
+        "La sortie est plus dense lorsqu’elle est affichée seule ; le rendu doit rester à faible opacité et ne pas doubler une brume opaque déjà peinte dans le décor.",
+        "Un seul dessin fixe ; le déplacement et le fondu calculés ne constituent pas un cycle dessiné de fumée."
+      ]
+    },
+    {
+      "id": "barrage-smoke-puff",
+      "label": "Barrage — panache court de fumée",
+      "path": "assets/barrage-smoke-puff.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 228,
+        "y": 99,
+        "width": 614,
+        "height": 1311
+      },
+      "sha256": "e8696153c97ab74a360226a642cf585bfcd02657bed86240ce599f101f5a9a74",
+      "bytes": 1431401,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/barrage-smoke-puff.json",
+      "fidelityNotes": [
+        "Les captures 301 et 304 attestent une fumée courte gris bleuté autour du tir. Son contour complet et ses volutes sont reconstruits ; la capture 304 coupe le haut du panache.",
+        "Un seul dessin fixe. Apparition, dérive et fondu éventuels relèvent du moteur et ne constituent pas une animation dessinée image par image.",
+        "Le panache doit rester bref et relié à un événement réel de tir ; aucun effet passif ne prouve une action d’un personnage."
       ]
     },
     {
@@ -500,6 +649,43 @@
       ]
     },
     {
+      "id": "briefing-hanging-cable",
+      "label": "Câble suspendu — poste de Phillips",
+      "path": "assets/briefing-hanging-cable.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 459,
+        "y": 91,
+        "width": 144,
+        "height": 1351
+      },
+      "sha256": "52360121e6fdfd5062b8ef359cea31e38185c8a061a71160f7b87cb5e82ba61d",
+      "bytes": 717651,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/briefing-hanging-cable.json",
+      "fidelityNotes": [
+        "Le plan 010 montre un cordon/câble sombre fin descendant en courbe au haut droit du poste de commandement ; cette référence concerne le briefing, pas l'épave.",
+        "Le matériau exact, les fixations et les extrémités sont masqués ou hors champ. Le sprite ne rajoute ni prise, ni connecteur, ni attache mécanique.",
+        "La portion basse et la longueur totale du câble sont reconstruites ; ses extrémités doivent être masquées par l'architecture dans le rendu.",
+        "L'objet est volontairement fin. Sa lisibilité dépend de l'échelle et du contraste mural ; l'inspection de la planche QA ne constitue pas un contrôle en jeu.",
+        "L'alpha maximal natif vaut 254. La silhouette et ses faibles franges sont conservées sans retouche.",
+        "Le plan 010 montre un cordon/câble sombre fin descendant en courbe au haut droit du poste de commandement ; cette référence concerne le briefing, pas l'épave.",
+        "Le matériau exact, les fixations et les extrémités sont masqués ou hors champ. Le sprite ne rajoute ni prise, ni connecteur, ni attache mécanique.",
+        "La portion basse et la longueur totale du câble sont reconstruites ; ses extrémités doivent être masquées par l'architecture dans le rendu.",
+        "L'objet est volontairement fin. Sa lisibilité dépend de l'échelle et du contraste mural ; l'inspection de la planche QA ne constitue pas un contrôle en jeu.",
+        "L'alpha maximal natif vaut 254. La silhouette et ses faibles franges sont conservées sans retouche."
+      ]
+    },
+    {
       "id": "briefing-interior-background",
       "label": "Intérieur du poste de Phillips",
       "path": "assets/briefing-interior-background.png",
@@ -785,6 +971,43 @@
       "fidelityNotes": [
         "Projection et parties derrière les mains reconstruites depuis une capture partielle.",
         "Le marquage de l’indicateur et l’intérieur du sac ne sont pas certifiés; une pose fixe seule est produite."
+      ]
+    },
+    {
+      "id": "camp-storage-crates-stack",
+      "label": "Caisses empilées — stockage du camp",
+      "path": "assets/camp-storage-crates-stack.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 66,
+        "y": 61,
+        "width": 1640,
+        "height": 761
+      },
+      "sha256": "80160c8637241cb0cd41e8bde105571b1721dc24717756e0b855d5c1a67e1052",
+      "bytes": 1638683,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/camp-storage-crates-stack.json",
+      "fidelityNotes": [
+        "Le plan 173 montre des contenants rectangulaires olive empilés à droite de l'entrepôt du camp. Leur nombre, leurs assemblages et leur matériau exact restent difficiles à distinguer.",
+        "La génération reconstruit un groupe bas à étages, son nombre de boîtes, ses couvercles, les surfaces occultées et une part de l'ordre d'empilement.",
+        "Le contenu n'est pas attesté : cette ressource ne prouve ni munitions ni carburant et ne ferme pas le manque ammo_boxes.",
+        "Les marquages du film ne sont pas lisibles à cette résolution et ne sont pas transcrits. L'ancienne longue caisse camp-wood-crate reste une ressource distincte.",
+        "De faibles franges alpha atteignent le bord brut du canevas ; la silhouette au seuil alpha > 16 garde une marge. PNG natif conservé sans nettoyage ni rééchantillonnage.",
+        "Le plan 173 montre des contenants rectangulaires olive empilés à droite de l'entrepôt du camp. Leur nombre, leurs assemblages et leur matériau exact restent difficiles à distinguer.",
+        "La génération reconstruit un groupe bas à étages, son nombre de boîtes, ses couvercles, les surfaces occultées et une part de l'ordre d'empilement.",
+        "Le contenu n'est pas attesté : cette ressource ne prouve ni munitions ni carburant et ne ferme pas le manque ammo_boxes.",
+        "Les marquages du film ne sont pas lisibles à cette résolution et ne sont pas transcrits. L'ancienne longue caisse camp-wood-crate reste une ressource distincte.",
+        "De faibles franges alpha atteignent le bord brut du canevas ; la silhouette au seuil alpha > 16 garde une marge. PNG natif conservé sans nettoyage ni rééchantillonnage."
       ]
     },
     {
@@ -1761,6 +1984,34 @@
       ]
     },
     {
+      "id": "dutch-duel-wet",
+      "label": "Dutch — garde du duel, torse lavé",
+      "path": "assets/dutch-duel-wet.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 52,
+        "y": 18,
+        "width": 866,
+        "height": 1499
+      },
+      "sha256": "c05828fe8c9f362cceb4f6d532e09192fb83f7f5d8a30ce4de52b63a1e793909",
+      "bytes": 1918634,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-duel-wet.json",
+      "fidelityNotes": [
+        "Les plans595/610 établissent le visage et le torse lavé, pas cette garde debout complète. La garde et les parties cachées sont une reconstruction de jeu, les détails de pantalon/bottes reprennent le sprite existant. La boue générée reste plus abondante que sur le torse du plan610. Une pose statique, pas une animation de combat."
+      ]
+    },
+    {
       "id": "dutch-explosive-arrow",
       "label": "Dutch — flèche explosive",
       "path": "assets/dutch-explosive-arrow.png",
@@ -1844,6 +2095,34 @@
       "provenance": "art-source/dutch-extraction.json",
       "fidelityNotes": [
         "Pose debout reconstruite depuis un plan assis; blessures et salissures restent des approximations à valider."
+      ]
+    },
+    {
+      "id": "dutch-final-run",
+      "label": "Dutch — fuite après le compte à rebours",
+      "path": "assets/dutch-final-run.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1086,
+      "height": 1448,
+      "bounds": {
+        "x": 89,
+        "y": 20,
+        "width": 898,
+        "height": 1413
+      },
+      "sha256": "25e9576ad3c1a17674d1854d6ae3cac9395f3f47fb3bac25421f5883890e6619",
+      "bytes": 1159561,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-final-run.json",
+      "fidelityNotes": [
+        "Le plan632 établit la silhouette de fuite, mais il est sombre et une partie des jambes est masquée. Visage, costume et foulée complète sont reconstruits avec595/610 et le sprite existant. Une pose statique de course, pas un cycle animé."
       ]
     },
     {
@@ -2073,6 +2352,34 @@
       "canonical1to1Validated": false,
       "provenance": "art-source/dutch-river.json",
       "fidelityNotes": []
+    },
+    {
+      "id": "dutch-root-crawl",
+      "label": "Dutch — ramper sous les racines",
+      "path": "assets/dutch-root-crawl.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 10,
+        "y": 46,
+        "width": 2157,
+        "height": 633
+      },
+      "sha256": "33af3137f5cd9546be2c3d2e1bc44a16815cc32c0dc7c09f9770d9a8916158c5",
+      "bytes": 1394752,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-root-crawl.json",
+      "fidelityNotes": [
+        "Le plan602 montre une posture basse partiellement masquée et610 le torse près des racines. Les membres cachés et leur articulation sont reconstruits ; cette pose de ramper complète ne constitue pas une copie exacte d’un photogramme. Elle est réservée à la zone du refuge et reste statique."
+      ]
     },
     {
       "id": "dutch-supporting-poncho-duo",
@@ -3863,6 +4170,43 @@
       "fidelityNotes": [
         "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
         "Pose fixe; aucun mouvement dessiné image par image."
+      ]
+    },
+    {
+      "id": "recon-photographs",
+      "label": "Photographies de reconnaissance — briefing",
+      "path": "assets/recon-photographs.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 261,
+        "y": 36,
+        "width": 1012,
+        "height": 938
+      },
+      "sha256": "674d93ef62c7332fd7bd139574c26b77f3f652de764417de4e6e4e015764bb92",
+      "bytes": 2163013,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/recon-photographs.json",
+      "fidelityNotes": [
+        "Le plan 023 confirme des tirages aériens superposés à bord noir, une image dominante mauve/brun et de petits repères saumon ; la fonction de ces repères n'est pas identifiée.",
+        "Les bords coupés, le nombre exact de tirages, les faces masquées et la géographie fine des photographies sont reconstruits. Aucun repère n'est présenté comme une punaise ou un texte transcrit.",
+        "La vue du PNG reste assez plongeante : le rendu doit traiter le groupe comme une surface posée sur table ou comme un insert de consultation. Une projection de table demeure une adaptation de jeu à vérifier en contexte.",
+        "Le bureau existant contient déjà des papiers à droite. Le placement proposé à gauche évite de superposer les nouveaux tirages à cette pile.",
+        "L'alpha maximal natif vaut 254. De faibles franges alpha atteignent le bord brut du canevas ; la silhouette au seuil alpha > 16 garde une marge. Aucun nettoyage de pixels.",
+        "Le plan 023 confirme des tirages aériens superposés à bord noir, une image dominante mauve/brun et de petits repères saumon ; la fonction de ces repères n'est pas identifiée.",
+        "Les bords coupés, le nombre exact de tirages, les faces masquées et la géographie fine des photographies sont reconstruits. Aucun repère n'est présenté comme une punaise ou un texte transcrit.",
+        "La vue du PNG reste assez plongeante : le rendu doit traiter le groupe comme une surface posée sur table ou comme un insert de consultation. Une projection de table demeure une adaptation de jeu à vérifier en contexte.",
+        "Le bureau existant contient déjà des papiers à droite. Le placement proposé à gauche évite de superposer les nouveaux tirages à cette pile.",
+        "L'alpha maximal natif vaut 254. De faibles franges alpha atteignent le bord brut du canevas ; la silhouette au seuil alpha > 16 garde une marge. Aucun nettoyage de pixels."
       ]
     },
     {

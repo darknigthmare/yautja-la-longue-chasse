@@ -1,19 +1,19 @@
 {
   "schema": "yautja-local-image-runtime/1",
-  "version": "0.4.0-candidate.6",
+  "version": "0.4.0-candidate.7",
   "delivery": "relative-images",
   "entry": "JOUER_PREDATOR_1987.html",
-  "htmlBytes": 268654,
-  "htmlSha256": "e4bd7c3f54228977a957ce0c2fe7c8817f4325661300ab2fc01b0514ad086908",
-  "runtimeAssetBytes": 133838346,
-  "runtimeFileCount": 139,
-  "totalRuntimeBytes": 134107000,
-  "totalAssetCount": 139,
-  "generatedAssetCount": 135,
+  "htmlBytes": 288118,
+  "htmlSha256": "3b27449df378ac3ba32424af0ae0b00930c790fc5e7b17d356d7c0eaafbbb6d8",
+  "runtimeAssetBytes": 143991440,
+  "runtimeFileCount": 150,
+  "totalRuntimeBytes": 144279558,
+  "totalAssetCount": 150,
+  "generatedAssetCount": 146,
   "reusedAssetCount": 2,
-  "activeAssetCount": 137,
+  "activeAssetCount": 148,
   "archivedStudyCount": 2,
-  "activeGeneratedAssetCount": 135,
+  "activeGeneratedAssetCount": 146,
   "activeReusedAssetCount": 2,
   "articulatedSequenceCount": 2,
   "articulatedFrameCount": 12,
@@ -40,8 +40,8 @@
   "files": [
     {
       "path": "JOUER_PREDATOR_1987.html",
-      "bytes": 268654,
-      "sha256": "e4bd7c3f54228977a957ce0c2fe7c8817f4325661300ab2fc01b0514ad086908"
+      "bytes": 288118,
+      "sha256": "3b27449df378ac3ba32424af0ae0b00930c790fc5e7b17d356d7c0eaafbbb6d8"
     },
     {
       "path": "runtime-assets/anna-captured.webp",
@@ -54,9 +54,34 @@
       "sha256": "fd3a577d7e6a64259023aa667a793264b4d71152c247e717634b47e0bfe37ef2"
     },
     {
+      "path": "runtime-assets/anna-gathered-vines.webp",
+      "bytes": 771744,
+      "sha256": "76255d0dea19b68e74c2c9725e167616baf0de753e66f1eec5cf5f18f5a50936"
+    },
+    {
       "path": "runtime-assets/anna.webp",
       "bytes": 655938,
       "sha256": "11166463f55bb7ca7d93ebb9c7854e72479c82cb9eabe56f2ced96dd5ea96270"
+    },
+    {
+      "path": "runtime-assets/barrage-aftermath-background.webp",
+      "bytes": 2206450,
+      "sha256": "a50eacb068bef48685dd88e2096ef233d9fb6f68ab22f204582a3027f7a654da"
+    },
+    {
+      "path": "runtime-assets/barrage-cut-palm.webp",
+      "bytes": 918162,
+      "sha256": "259633af806aa8924ad5d4b48813b66cc6c08658dbf224bdd9f3c135fbf0e722"
+    },
+    {
+      "path": "runtime-assets/barrage-smoke-haze.webp",
+      "bytes": 1169924,
+      "sha256": "d029e3cb2ea85d1b9cf55d7841969020e506a61de72389511e1223f4e14fa8dc"
+    },
+    {
+      "path": "runtime-assets/barrage-smoke-puff.webp",
+      "bytes": 486516,
+      "sha256": "02c691219d79ee72843546ce711e8bc8e4f4103a682eb33e2228b77eb43fe5e8"
     },
     {
       "path": "runtime-assets/beach-coast.webp",
@@ -129,6 +154,11 @@
       "sha256": "fc99e3f2bc04129d050e974e938bf8dc3d82c0a25639b90b64b9551f16cad8cd"
     },
     {
+      "path": "runtime-assets/briefing-hanging-cable.webp",
+      "bytes": 45826,
+      "sha256": "9133863bb64d7367eb3eb8cd25a88003059f252ef8b3a0ead4aa9ff5353fb14d"
+    },
+    {
       "path": "runtime-assets/briefing-interior-background.webp",
       "bytes": 1547280,
       "sha256": "b51f44efba94fbc32ff05a0faeb0bfdbb80770cfb7552300fd123ad7aad15ff9"
@@ -172,6 +202,11 @@
       "path": "runtime-assets/camp-satchel.webp",
       "bytes": 1218760,
       "sha256": "381101f0e4af2c2fb4a6e08469eef874b83e7c5835c396b5794e23e5f3c3dace"
+    },
+    {
+      "path": "runtime-assets/camp-storage-crates-stack.webp",
+      "bytes": 1018836,
+      "sha256": "18ce68121fe54cab0257ca793fdc0ac9b2d908014e2960c21b7387a468a13738"
     },
     {
       "path": "runtime-assets/camp-supply-sacks.webp",
@@ -334,6 +369,11 @@
       "sha256": "adca1115acfec6b685b9a25b9b01de0e8670c79b67a0941fc96c11c0ecb825ed"
     },
     {
+      "path": "runtime-assets/dutch-duel-wet.webp",
+      "bytes": 771228,
+      "sha256": "e0a4a155f2c17ef6b6ef9c4c827d28080bc6a8c53fa01d2422ad4b888c554599"
+    },
+    {
       "path": "runtime-assets/dutch-explosive-arrow.webp",
       "bytes": 199062,
       "sha256": "07a07ebc9ef351bc54c9d6a30504f1a4525e54214c8f4e3624506ae334a60b2a"
@@ -347,6 +387,11 @@
       "path": "runtime-assets/dutch-extraction.webp",
       "bytes": 625442,
       "sha256": "6b186d169c182b0716a55033b6c0528c153697edf011356bad5160c823dc14e4"
+    },
+    {
+      "path": "runtime-assets/dutch-final-run.webp",
+      "bytes": 780870,
+      "sha256": "dc872362f4a5668b100a1fc26c42779e7e7e95c74216bf87c28276ef512dd679"
     },
     {
       "path": "runtime-assets/dutch-hunt-late.webp",
@@ -387,6 +432,11 @@
       "path": "runtime-assets/dutch-river.webp",
       "bytes": 749554,
       "sha256": "1a3015d74c91e23930281a860f15182f44efa19ba785b7330a3ceec2fe9f2b6f"
+    },
+    {
+      "path": "runtime-assets/dutch-root-crawl.webp",
+      "bytes": 929170,
+      "sha256": "c86d9c0fb9ee9fea6b12f8244281914747d862c6aeec282f1cfe99624618bc4f"
     },
     {
       "path": "runtime-assets/dutch-supporting-poncho-duo.webp",
@@ -694,6 +744,11 @@
       "sha256": "a96b159b2b744d72642b2652d6c05c6383ed2a4f825d54bcba1a709f54fb3b4a"
     },
     {
+      "path": "runtime-assets/recon-photographs.webp",
+      "bytes": 1054368,
+      "sha256": "d5a61db4e1a396457c2e6bd669180b4195597d1bbad5d917a0c6e615aadebe6c"
+    },
+    {
       "path": "runtime-assets/river-background.webp",
       "bytes": 2026070,
       "sha256": "f83e21dd6756b80c8a9bd58eff63f957c120a365470702e011473679d191cabe"
@@ -761,6 +816,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "anna-gathered-vines",
+      "path": "assets/anna-gathered-vines.png",
+      "bytes": 1952445,
+      "sha256": "a599ddd41a757b8ccb4d83398f8830c65c0b57401570693d7fa149352c913b71",
+      "runtimePath": "runtime-assets/anna-gathered-vines.webp",
+      "runtimeBytes": 771744,
+      "runtimeSha256": "76255d0dea19b68e74c2c9725e167616baf0de753e66f1eec5cf5f18f5a50936",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "anna",
       "path": "assets/anna.png",
       "bytes": 1741223,
@@ -768,6 +833,46 @@
       "runtimePath": "runtime-assets/anna.webp",
       "runtimeBytes": 655938,
       "runtimeSha256": "11166463f55bb7ca7d93ebb9c7854e72479c82cb9eabe56f2ced96dd5ea96270",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "barrage-aftermath-background",
+      "path": "assets/barrage-aftermath-background.png",
+      "bytes": 3280292,
+      "sha256": "1e29c1a07aa1cd3236a9686c147719854ac131925598ab2d466cd06d8d035a32",
+      "runtimePath": "runtime-assets/barrage-aftermath-background.webp",
+      "runtimeBytes": 2206450,
+      "runtimeSha256": "a50eacb068bef48685dd88e2096ef233d9fb6f68ab22f204582a3027f7a654da",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "barrage-cut-palm",
+      "path": "assets/barrage-cut-palm.png",
+      "bytes": 2079909,
+      "sha256": "1d337889ec86263504410683405fe6590eb281e138642caf012f0ac6d690988b",
+      "runtimePath": "runtime-assets/barrage-cut-palm.webp",
+      "runtimeBytes": 918162,
+      "runtimeSha256": "259633af806aa8924ad5d4b48813b66cc6c08658dbf224bdd9f3c135fbf0e722",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "barrage-smoke-haze",
+      "path": "assets/barrage-smoke-haze.png",
+      "bytes": 1792203,
+      "sha256": "737e60126e105331c5aa3dd38bea397a0744fe925a10bdf7abe339ee6257b4eb",
+      "runtimePath": "runtime-assets/barrage-smoke-haze.webp",
+      "runtimeBytes": 1169924,
+      "runtimeSha256": "d029e3cb2ea85d1b9cf55d7841969020e506a61de72389511e1223f4e14fa8dc",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "barrage-smoke-puff",
+      "path": "assets/barrage-smoke-puff.png",
+      "bytes": 1431401,
+      "sha256": "e8696153c97ab74a360226a642cf585bfcd02657bed86240ce599f101f5a9a74",
+      "runtimePath": "runtime-assets/barrage-smoke-puff.webp",
+      "runtimeBytes": 486516,
+      "runtimeSha256": "02c691219d79ee72843546ce711e8bc8e4f4103a682eb33e2228b77eb43fe5e8",
       "visiblePixelsPreserved": true
     },
     {
@@ -911,6 +1016,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "briefing-hanging-cable",
+      "path": "assets/briefing-hanging-cable.png",
+      "bytes": 717651,
+      "sha256": "52360121e6fdfd5062b8ef359cea31e38185c8a061a71160f7b87cb5e82ba61d",
+      "runtimePath": "runtime-assets/briefing-hanging-cable.webp",
+      "runtimeBytes": 45826,
+      "runtimeSha256": "9133863bb64d7367eb3eb8cd25a88003059f252ef8b3a0ead4aa9ff5353fb14d",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "briefing-interior-background",
       "path": "assets/briefing-interior-background.png",
       "bytes": 2205417,
@@ -998,6 +1113,16 @@
       "runtimePath": "runtime-assets/camp-satchel.webp",
       "runtimeBytes": 1218760,
       "runtimeSha256": "381101f0e4af2c2fb4a6e08469eef874b83e7c5835c396b5794e23e5f3c3dace",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "camp-storage-crates-stack",
+      "path": "assets/camp-storage-crates-stack.png",
+      "bytes": 1638683,
+      "sha256": "80160c8637241cb0cd41e8bde105571b1721dc24717756e0b855d5c1a67e1052",
+      "runtimePath": "runtime-assets/camp-storage-crates-stack.webp",
+      "runtimeBytes": 1018836,
+      "runtimeSha256": "18ce68121fe54cab0257ca793fdc0ac9b2d908014e2960c21b7387a468a13738",
       "visiblePixelsPreserved": true
     },
     {
@@ -1321,6 +1446,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "dutch-duel-wet",
+      "path": "assets/dutch-duel-wet.png",
+      "bytes": 1918634,
+      "sha256": "c05828fe8c9f362cceb4f6d532e09192fb83f7f5d8a30ce4de52b63a1e793909",
+      "runtimePath": "runtime-assets/dutch-duel-wet.webp",
+      "runtimeBytes": 771228,
+      "runtimeSha256": "e0a4a155f2c17ef6b6ef9c4c827d28080bc6a8c53fa01d2422ad4b888c554599",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "dutch-explosive-arrow",
       "path": "assets/dutch-explosive-arrow.png",
       "bytes": 334435,
@@ -1348,6 +1483,16 @@
       "runtimePath": "runtime-assets/dutch-extraction.webp",
       "runtimeBytes": 625442,
       "runtimeSha256": "6b186d169c182b0716a55033b6c0528c153697edf011356bad5160c823dc14e4",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "dutch-final-run",
+      "path": "assets/dutch-final-run.png",
+      "bytes": 1159561,
+      "sha256": "25e9576ad3c1a17674d1854d6ae3cac9395f3f47fb3bac25421f5883890e6619",
+      "runtimePath": "runtime-assets/dutch-final-run.webp",
+      "runtimeBytes": 780870,
+      "runtimeSha256": "dc872362f4a5668b100a1fc26c42779e7e7e95c74216bf87c28276ef512dd679",
       "visiblePixelsPreserved": true
     },
     {
@@ -1428,6 +1573,16 @@
       "runtimePath": "runtime-assets/dutch-river.webp",
       "runtimeBytes": 749554,
       "runtimeSha256": "1a3015d74c91e23930281a860f15182f44efa19ba785b7330a3ceec2fe9f2b6f",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "dutch-root-crawl",
+      "path": "assets/dutch-root-crawl.png",
+      "bytes": 1394752,
+      "sha256": "33af3137f5cd9546be2c3d2e1bc44a16815cc32c0dc7c09f9770d9a8916158c5",
+      "runtimePath": "runtime-assets/dutch-root-crawl.webp",
+      "runtimeBytes": 929170,
+      "runtimeSha256": "c86d9c0fb9ee9fea6b12f8244281914747d862c6aeec282f1cfe99624618bc4f",
       "visiblePixelsPreserved": true
     },
     {
@@ -2038,6 +2193,16 @@
       "runtimePath": "runtime-assets/poncho-wounded.webp",
       "runtimeBytes": 779422,
       "runtimeSha256": "a96b159b2b744d72642b2652d6c05c6383ed2a4f825d54bcba1a709f54fb3b4a",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "recon-photographs",
+      "path": "assets/recon-photographs.png",
+      "bytes": 2163013,
+      "sha256": "674d93ef62c7332fd7bd139574c26b77f3f652de764417de4e6e4e015764bb92",
+      "runtimePath": "runtime-assets/recon-photographs.webp",
+      "runtimeBytes": 1054368,
+      "runtimeSha256": "d5a61db4e1a396457c2e6bd669180b4195597d1bbad5d917a0c6e615aadebe6c",
       "visiblePixelsPreserved": true
     },
     {

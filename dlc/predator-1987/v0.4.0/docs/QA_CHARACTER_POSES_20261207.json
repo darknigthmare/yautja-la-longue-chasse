@@ -1,0 +1,152 @@
+{
+  "createdAt": "2026-12-07",
+  "scope": "Four native character poses; no pixel edits",
+  "review": {
+    "checkerboardInspected": true,
+    "silhouettesReadable": true,
+    "humanValidated": false,
+    "canonical1to1Validated": false,
+    "notes": [
+      "Le fondu sombre de certains aperçus est absent des pixels composités avec alpha.",
+      "Les quatre dessins sont des poses fixes. Les membres occultés par les plans sont reconstruits."
+    ]
+  },
+  "reports": [
+    {
+      "id": "anna-gathered-vines",
+      "tool": "create-game-assets/scripts/asset_report.py",
+      "expectSize": "1024x1536",
+      "requireAlpha": true,
+      "exitCode": 0,
+      "report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/anna-gathered-vines.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 1024,
+            "height": 1536,
+            "bytes": 1952445,
+            "color_count": ">65535",
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 254,
+            "transparent_pixels": 1038982,
+            "content_bounds": [
+              0,
+              0,
+              1024,
+              1536
+            ],
+            "problems": []
+          }
+        ]
+      },
+      "nativeSha256": "a599ddd41a757b8ccb4d83398f8830c65c0b57401570693d7fa149352c913b71",
+      "identicalToNative": true
+    },
+    {
+      "id": "dutch-duel-wet",
+      "tool": "create-game-assets/scripts/asset_report.py",
+      "expectSize": "1024x1536",
+      "requireAlpha": true,
+      "exitCode": 0,
+      "report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/dutch-duel-wet.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 1024,
+            "height": 1536,
+            "bytes": 1918634,
+            "color_count": ">65535",
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 254,
+            "transparent_pixels": 1036097,
+            "content_bounds": [
+              33,
+              3,
+              1010,
+              1521
+            ],
+            "problems": []
+          }
+        ]
+      },
+      "nativeSha256": "c05828fe8c9f362cceb4f6d532e09192fb83f7f5d8a30ce4de52b63a1e793909",
+      "identicalToNative": true
+    },
+    {
+      "id": "dutch-root-crawl",
+      "tool": "create-game-assets/scripts/asset_report.py",
+      "expectSize": "2172x724",
+      "requireAlpha": true,
+      "exitCode": 0,
+      "report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/dutch-root-crawl.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 2172,
+            "height": 724,
+            "bytes": 1394752,
+            "color_count": ">65535",
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 928924,
+            "content_bounds": [
+              0,
+              9,
+              2172,
+              724
+            ],
+            "problems": []
+          }
+        ]
+      },
+      "nativeSha256": "33af3137f5cd9546be2c3d2e1bc44a16815cc32c0dc7c09f9770d9a8916158c5",
+      "identicalToNative": true
+    },
+    {
+      "id": "dutch-final-run",
+      "tool": "create-game-assets/scripts/asset_report.py",
+      "expectSize": "1086x1448",
+      "requireAlpha": true,
+      "exitCode": 0,
+      "report": {
+        "ok": true,
+        "assets": [
+          {
+            "path": "/workspace/scratch/f267b197b658/yautja-predator/dlc/predator-1987/v0.4.0/assets/dutch-final-run.png",
+            "format": "PNG",
+            "mode": "RGBA",
+            "width": 1086,
+            "height": 1448,
+            "bytes": 1159561,
+            "color_count": ">65535",
+            "has_alpha": true,
+            "alpha_min": 0,
+            "alpha_max": 255,
+            "transparent_pixels": 1045600,
+            "content_bounds": [
+              37,
+              11,
+              1085,
+              1436
+            ],
+            "problems": []
+          }
+        ]
+      },
+      "nativeSha256": "25e9576ad3c1a17674d1854d6ae3cac9395f3f47fb3bac25421f5883890e6619",
+      "identicalToNative": true
+    }
+  ]
+}

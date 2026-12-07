@@ -40,7 +40,7 @@ test('civilian costumes cannot substitute for combat or the mud-covered finale',
   assert.deepEqual(characterArtId('dutch', {chapterId: 'H13', stepIndex: 2}), ['dutch-mud-vest']);
   assert.deepEqual(characterArtId('dutch', {chapterId: 'P10'}), ['dutch-mud-vest']);
   assert.deepEqual(characterArtId('dutch', {chapterId: 'H14'}), ['dutch-mud']);
-  assert.deepEqual(characterArtId('dutch', {chapterId: 'H15', stepIndex: 2}), ['dutch-extraction']);
+  assert.deepEqual(characterArtId('dutch', {chapterId: 'H15', stepIndex: 2}), ['dutch-duel-wet', 'dutch-extraction']);
   assert.deepEqual(characterArtId('dutch', {chapterId: 'H16'}), ['dutch-extraction']);
   assert.deepEqual(characterArtId('dutch', {chapterId: 'H07'}), ['dutch-hunt']);
   assert.deepEqual(characterArtId('dutch', {chapterId: 'H10'}), ['dutch-hunt-late']);

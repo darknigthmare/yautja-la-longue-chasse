@@ -1,0 +1,102 @@
+{
+  "createdAt": "2026-12-07T04:46:01.295657+00:00",
+  "htmlSha256": "3b27449df378ac3ba32424af0ae0b00930c790fc5e7b17d356d7c0eaafbbb6d8",
+  "version": "0.4.0-candidate.7",
+  "inspection": "Assistant visual inspection, including independent review of briefing and camp captures",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "nativeScreenshotCount": 15,
+  "screenshots": [
+    {
+      "path": "browser-duel-visible-01/11-predator-duel-wet-dutch.png",
+      "sha256": "e7e9140204c1f5168bd8ab5b25dbf163afab49c0ba602309e69d3db71fa1cea4"
+    },
+    {
+      "path": "browser-duel-visible-01/11b-predator-unmasked-visible-duel.png",
+      "sha256": "59ea93d8152d5f3d8fb5bcf1277b152a17445848e8ada3f82535927f72e1a881"
+    },
+    {
+      "path": "browser-scenes-01/01-briefing-photographs-cable.png",
+      "sha256": "f71e04426439b608bf2eb050abbb1364c9ccc45909f051f0c933bbeefc47ebb7"
+    },
+    {
+      "path": "browser-scenes-01/02-camp-storage-crates.png",
+      "sha256": "49274eb1107a740a67d3aa84836cad04fd45ad1492b78048d2868e14203b5682"
+    },
+    {
+      "path": "browser-scenes-01/03-human-barrage-shot.png",
+      "sha256": "22241f81d74e9a2eda3367ab54dc0909a363ee5e9769ca6994d83dea714c5a0b"
+    },
+    {
+      "path": "browser-scenes-01/04-human-barrage-aftermath.png",
+      "sha256": "891b7b91c5aa90f5ff530f679fb12bee0fddbdfc1a9bb2edb46413cc8a981353"
+    },
+    {
+      "path": "browser-scenes-01/05-anna-daylight-vines.png",
+      "sha256": "49d1080e8ec478a74267f38b7a6c7effb8006b2ae70c6147a44bd911f248d451"
+    },
+    {
+      "path": "browser-scenes-01/06-dutch-wet-duel.png",
+      "sha256": "dafeab2225cad47c02059a8546aa953d7f9e4f27482904ba3c0cb1459c82cf6d"
+    },
+    {
+      "path": "browser-scenes-01/07-dutch-beneath-roots.png",
+      "sha256": "a0b0fac3437013ca3899871416d3f427863a3dd5f11284cd0162b55b18a12e57"
+    },
+    {
+      "path": "browser-scenes-01/08-dutch-root-exit.png",
+      "sha256": "d7975c95b72d02086fc1eb4311a52b9b66cda0ce24d9abab591863b7296f5636"
+    },
+    {
+      "path": "browser-scenes-01/09-dutch-final-run.png",
+      "sha256": "c30d84915c5018a6edbe9b6b1010b266da608ffab83eac74cded484fb54e26f3"
+    },
+    {
+      "path": "browser-scenes-01/10-dutch-rest-after-running.png",
+      "sha256": "bde43b48f38776aaf7df0d72fb9bde198b288d5898745b1176e3185f444db41c"
+    },
+    {
+      "path": "browser-scenes-01/11-predator-duel-wet-dutch.png",
+      "sha256": "a6a72d1c58aeee45e90002bf406452ae2028d48940bafe5d6f53e6574536b9a8"
+    },
+    {
+      "path": "browser-scenes-01/12-installed-barrage-paused.png",
+      "sha256": "e7863fd7837d3d8f7d5770b9b36cf59a0cb726d77c4ac3197cec6ec706267782"
+    },
+    {
+      "path": "browser-scenes-01/13-installed-barrage-aftermath.png",
+      "sha256": "1491f000202bb4d38cb17fec7a47313542234124d1d683e99310c121987e9fe5"
+    }
+  ],
+  "findings": [
+    {
+      "area": "briefing",
+      "result": "Cable joins the upper beam; photographs lie on the desk, with a readable close detail."
+    },
+    {
+      "area": "camp",
+      "result": "Storage crates rest on the ground without visible floating."
+    },
+    {
+      "area": "barrage",
+      "result": "Small shot puff follows the muzzle; damaged forest and broken palm replace the intact state only after the barrage. Residual haze stays light."
+    },
+    {
+      "area": "Anna",
+      "result": "The carried vine bundle is visible during daylight preparation; night camp and waiting retain the earlier pose."
+    },
+    {
+      "area": "Dutch final",
+      "result": "Wet guard, low crawl through the central root opening, movement-only running pose and resting recovery are visually distinct."
+    },
+    {
+      "area": "Predator duel",
+      "result": "The first full-run screenshot overlapped the actors at the same x position. A focused repeat fired from x700 and captured both masked and unmasked states with Dutch visible, alive and in guard. No production change was needed."
+    }
+  ],
+  "limitations": [
+    "These are desktop screenshots, not a complete playthrough or physical mobile-device test.",
+    "Native poses remain still images; inaccessible film geometry and unseen limbs are reconstructed.",
+    "No human artistic approval or canonical 1:1 certification is claimed."
+  ]
+}

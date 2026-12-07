@@ -1,0 +1,989 @@
+{
+  "id": "predator1987-barrage-reference-20261207",
+  "film": "Predator (1987)",
+  "createdAt": "2026-12-07",
+  "referenceGallery": "https://www.avpgalaxy.net/predator-movies/predator/gallery/blu-ray-captures/",
+  "methodFr": "61 captures téléchargées puis inspectées sur planches de contact ; les 6 captures 293,297,301,304,309,312 ont aussi été examinées en plein format. Quatre nouvelles ressources produites par appels natifs séparés, copies PNG contrôlées par SHA-256. Les JPEG du film restent hors du dépôt. Les indices sont ceux de la galerie, pas des timecodes.",
+  "downloadedAndContactInspected": 61,
+  "fullImageInspected": [
+    293,
+    297,
+    301,
+    304,
+    309,
+    312
+  ],
+  "inspectedFrameIndex": [
+    {
+      "frame": 250,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-250.jpg",
+      "sha256": "f2be349697e75a331fd98c4e9e2e2c33fd6bfca041af36e87030fe542a7884ba",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 251,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-251.jpg",
+      "sha256": "d035b69b6988f93154152e0099543579db5692c51ae4d05562e7f8ebb720998c",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 252,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-252.jpg",
+      "sha256": "dbbca3d8f23b25f8add9ffd8e6e4500e1ff54ceb57900589f20a7c811c9430f2",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 253,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-253.jpg",
+      "sha256": "1f65c9f2892503cbc19f4de2d8a1a48c214ca0febd07c5df934658667ce733de",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 254,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-254.jpg",
+      "sha256": "157e5a513127a01332d9e0a275ac72a061692e8d0b934b35e99c4d0ec2a0c24f",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 255,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-255.jpg",
+      "sha256": "cb00148f289ccdbc9b45d629336c83c96e71cad564faf5acd982269c1b95b5a6",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 256,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-256.jpg",
+      "sha256": "9186b4c2b261a07c967970e92fd6d8efdd7aaabb22e674beb6b486c8a827a508",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 257,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-257.jpg",
+      "sha256": "fd6613d9319a2e4842e3cb0ed69dd6699f4c7fec531c4ee5a7b5e221065cb3fd",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 258,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-258.jpg",
+      "sha256": "fbf04d3656bb5e7b5da277dfd6480db8a61bfbc5621e4906d32e315a66e769b7",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 259,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-259.jpg",
+      "sha256": "a793336220403ca97e9d0cc28d381fc615d73a20ac55591bc1d1876de7dcf572",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 260,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-260.jpg",
+      "sha256": "8ff3c12398c494197ec28aace3f17f8a203df7aa750585603acfbab7dd80f654",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 270,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-270.jpg",
+      "sha256": "b8bd699a69da0db833751e822ef76dcd426c3aecb0374f35e48d8c11144e1218",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 280,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-280.jpg",
+      "sha256": "66a133ccb68fb607154da3414eb3ea073ab99f8f39965e8eb1e856cf8fad3f1e",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 283,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-283.jpg",
+      "sha256": "08b4c9c1d5309553d994c46d36761da5d7308600a6e3039c7e8611577b2e9d2a",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 284,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-284.jpg",
+      "sha256": "82114f0207869bdde0a9d2b787e361f01e59b12f406adb946ea4c2a80187a33a",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 285,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-285.jpg",
+      "sha256": "7e649e5a01131f57533585379b5b931d06e27d2597344d708bb0e265a0cd78b4",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 286,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-286.jpg",
+      "sha256": "4a029d952bcf61dfc7bab47e2ab2075ced22a49e0734d2b79572639089cb3832",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 288,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-288.jpg",
+      "sha256": "2b285cec9e81300f4cc41e3e0904833f18fcc1e9f1352ce7fda757ce6764acdd",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 290,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-290.jpg",
+      "sha256": "893a033cd386147f2f0368af153856cffd6ae23f5f1da3d9e881c1162aa10af6",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 291,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-291.jpg",
+      "sha256": "abe8d7a1b57cfab2ad14d5e9159540d1fbcbbd5fab1bc05b6603e5fd6a21be47",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 292,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-292.jpg",
+      "sha256": "f8ded402f30563eceea4eb77c216219d8d76de984458bba128c8ac7189585ad0",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 293,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-293.jpg",
+      "sha256": "2f0d9aae3d23095f110127c06c0b135bb73e4f2a09aec1e83292c2d8aac22d8d",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-full-image"
+    },
+    {
+      "frame": 294,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-294.jpg",
+      "sha256": "864e607c34c68df48c54ac1e40d7576a49d7bcfb006ea488d29903c4350bc8fa",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 295,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-295.jpg",
+      "sha256": "0c1010dffce0dae59a279f6a81ba0cc897984b74b459d4e3c6c4bef49be14a93",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 296,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-296.jpg",
+      "sha256": "65e799a38c7d84798c5d4f549c6d0b773b688e4df1e380335fd54acb6265268e",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 297,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-297.jpg",
+      "sha256": "e8dd04457ee79326e01109a68cfcaf3f99bfe92f5c820931a4b8618bc33c30f7",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-full-image"
+    },
+    {
+      "frame": 298,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-298.jpg",
+      "sha256": "b86070f9bdb9aa5c56b53acf3707525bce75210da56859d1bcc73af01fb83e25",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 299,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-299.jpg",
+      "sha256": "9191577c8272cf52d06f94c2e248cb58c487252aa665c810301765aea1f6e339",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 300,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-300.jpg",
+      "sha256": "ed235a61faf3cab2b0359316ea7300265e730d476182984525c8639485a86e96",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 301,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-301.jpg",
+      "sha256": "2d15a2329d40a090e80d8652dfe8e99cf79fd3380ddfa098ea615dd37e533bd2",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-full-image"
+    },
+    {
+      "frame": 302,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-302.jpg",
+      "sha256": "b94021bc1b4e919e81e6c1c5040714fb8aa73c8a3c27386d613730f83ab6fefd",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 303,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-303.jpg",
+      "sha256": "4b5b1e27bfe8b423845bd551e3b02b3b14347e88d9cd06959add53360fb85953",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 304,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-304.jpg",
+      "sha256": "3959d749e42287becce8abf98fc55a134cc3473678d9322229baa49e08d27999",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-full-image"
+    },
+    {
+      "frame": 305,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-305.jpg",
+      "sha256": "800e32c498c2430228f93f83e319e779f455e7aecb5c1ba177636611990f465f",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 306,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-306.jpg",
+      "sha256": "49c4ebdfa838496c5d815b8a5ce1f886c7311b9532d90be90d49dd5c1b49ce6f",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 307,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-307.jpg",
+      "sha256": "ed9ce39db015c5baeeaff5ba9776233c1128a93a81dee66d63aee2654d152155",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 308,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-308.jpg",
+      "sha256": "f85f3155bd1440ee5a54b3798c3b95b4c082770219982d4ad2599a823477787a",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 309,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-309.jpg",
+      "sha256": "8fbf6ad7892c2cbff939bff2ccc98a99baa5670f023ad7f8bda54760efa2f06c",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-full-image"
+    },
+    {
+      "frame": 310,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-310.jpg",
+      "sha256": "3a780e9bf26a947fa3942301be30c7562389578c2448081befc7302c119ec3a0",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 311,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-311.jpg",
+      "sha256": "46bc666b159e91f4173400656ce1bd56926a1d078f0ab81381dc06b110239844",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 312,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-312.jpg",
+      "sha256": "07919d7ed9d06120e8941480af762f216ad1223896d760590438bba1bbb632f1",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-full-image"
+    },
+    {
+      "frame": 313,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-313.jpg",
+      "sha256": "a5a282ea18402ace596d548142899f69d7b4878bec7c3fee4d7e071ce6c2d27f",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 314,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-314.jpg",
+      "sha256": "c9d9145bbb5e0660b8b0bdce78ac94d18982a690d55c23d97156948f34539e09",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 315,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-315.jpg",
+      "sha256": "2f657b7f4094d2b577a2f9fb75a015c9285a2392b2031437fe20c3a18e687bef",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 316,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-316.jpg",
+      "sha256": "c21c36f0deec902ee4ade4df9e27a32a739e753e46bd265c1bb56dd998c0a877",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 317,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-317.jpg",
+      "sha256": "d218615048c57dca8d513bfd72da8917219722e86a28206110f88b292a755e51",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 318,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-318.jpg",
+      "sha256": "6592f9f1966c65a8490d044a62c35daa1f36d21f79f3b03981a441a505f1d598",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 319,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-319.jpg",
+      "sha256": "a86bb311db6c0781b4bac0126efbd405340369d3849582b95b21a474671bd444",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 320,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-320.jpg",
+      "sha256": "910e555e02067c352878db395ef247dbb75308b4835cc0f7e08e2028bc40b9d1",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 330,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-330.jpg",
+      "sha256": "f537ad95c5432a21d5d4909fe65b564dd5411a6d2e3a767e21ba4ca1e81542f3",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 430,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-430.jpg",
+      "sha256": "902ebfb319ecb3a7ae963e621503afb5ef2efdc282c06568e4be21688ba7f456",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 431,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-431.jpg",
+      "sha256": "8cfff5fb15fe6720fcfa10a34b2ba8043f3f05c9f4a43d566c98fbfef3d981f4",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 432,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-432.jpg",
+      "sha256": "260cd6fc416f129770bae66c5641388227fdb2bfadbdc16df512133739b3a8a9",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 433,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-433.jpg",
+      "sha256": "5975f7b4429af497e79fd504d944de02f9756d7512cb49300cb126cff755f8de",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 434,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-434.jpg",
+      "sha256": "69c3f30bf7f78942ba5a84a403ad4571483761fe1d74b755f3fa5f847942679b",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 435,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-435.jpg",
+      "sha256": "a1a47222f5b06059ab75686ee39eb4078d1c00277802b38252b8a95712d8e7fb",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 436,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-436.jpg",
+      "sha256": "f1a385e97dd7f38a2a47285dd9596fe789c748b120ed96fb9d38bcc37767d1e9",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 437,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-437.jpg",
+      "sha256": "f99f804e77db7e4c9be9d00705cb5547ae434f6813fc252d2e08bb993b38e92e",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 438,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-438.jpg",
+      "sha256": "f957f7d10d018ed1c8c7445119d27cf0d04000e58aca0e877854704a09196f26",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 439,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-439.jpg",
+      "sha256": "a88a7642564be941ad3fca1d495356534104126173119aba25b3bb64b61b9c0d",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    },
+    {
+      "frame": 440,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-440.jpg",
+      "sha256": "ddce7f682b19811ca8537c5784162d67eeec591bd704a5b47af0db040df81748",
+      "dimensions": [
+        1000,
+        537
+      ],
+      "inspection": "assistant-contact-sheet"
+    }
+  ],
+  "references": [
+    {
+      "number": 250,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-250.jpg",
+      "sha256": "f2be349697e75a331fd98c4e9e2e2c33fd6bfca041af36e87030fe542a7884ba",
+      "bytes": 202011,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Végétation dense et tiges devant le sous-bois. Aucun dessin suffisamment net de trace de chaussure dans la boue.",
+      "inspection": "contact-sheet",
+      "humanValidated": false
+    },
+    {
+      "number": 260,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-260.jpg",
+      "sha256": "8ff3c12398c494197ec28aace3f17f8a203df7aa750585603acfbab7dd80f654",
+      "bytes": 89753,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Gros plan d’Anna ; ne documente pas le sol ou des empreintes.",
+      "inspection": "contact-sheet",
+      "humanValidated": false
+    },
+    {
+      "number": 270,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-270.jpg",
+      "sha256": "b8bd699a69da0db833751e822ef76dcd426c3aecb0374f35e48d8c11144e1218",
+      "bytes": 91482,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Gros plan de Dutch ; ne documente pas les traces au sol.",
+      "inspection": "contact-sheet",
+      "humanValidated": false
+    },
+    {
+      "number": 310,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-310.jpg",
+      "sha256": "3a780e9bf26a947fa3942301be30c7562389578c2448081befc7302c119ec3a0",
+      "bytes": 84439,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Poncho et les palmes sont vus à travers une fumée peu contrastée ; confirme la palette grise légèrement bleutée et la transparence.",
+      "inspection": "contact-sheet",
+      "humanValidated": false
+    },
+    {
+      "number": 432,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-432.jpg",
+      "sha256": "260cd6fc416f129770bae66c5641388227fdb2bfadbdc16df512133739b3a8a9",
+      "bytes": 261026,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Filet soulevé vu par-dessous. La géométrie des branches tombées n’est pas isolable.",
+      "inspection": "contact-sheet",
+      "humanValidated": false
+    },
+    {
+      "number": 433,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-433.jpg",
+      "sha256": "5975f7b4429af497e79fd504d944de02f9756d7512cb49300cb126cff755f8de",
+      "bytes": 136392,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Flash bleu dans la zone du filet ; ne justifie pas une nouvelle planche de branches tombantes.",
+      "inspection": "contact-sheet",
+      "humanValidated": false
+    },
+    {
+      "number": 293,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-293.jpg",
+      "sha256": "2f0d9aae3d23095f110127c06c0b135bb73e4f2a09aec1e83292c2d8aac22d8d",
+      "bytes": 106647,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Large feuille marquée de sang vert déjà couverte par un autre sprite ; le flou autour ne permet pas de définir des éclats de bois.",
+      "inspection": "full-image",
+      "humanValidated": false
+    },
+    {
+      "number": 297,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-297.jpg",
+      "sha256": "e8dd04457ee79326e01109a68cfcaf3f99bfe92f5c820931a4b8618bc33c30f7",
+      "bytes": 150623,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Barrage vu de dos ; fumée dans la profondeur, feuillage couché et tronc horizontal au premier plan. La forme exacte des débris animés reste indéterminée.",
+      "inspection": "full-image",
+      "humanValidated": false
+    },
+    {
+      "number": 301,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-301.jpg",
+      "sha256": "2d15a2329d40a090e80d8652dfe8e99cf79fd3380ddfa098ea615dd37e533bd2",
+      "bytes": 116090,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Poncho tient son arme inclinée ; fumée gris bleuté transparente devant le buste et autour du canon. La ressource proposée isole la fumée, sans reconstruire l’arme.",
+      "inspection": "full-image",
+      "humanValidated": false
+    },
+    {
+      "number": 304,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-304.jpg",
+      "sha256": "3959d749e42287becce8abf98fc55a134cc3473678d9322229baa49e08d27999",
+      "bytes": 97579,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Nuage gris bleuté compact s’élargissant au-dessus du canon. La partie supérieure sort du cadre : les contours complets du sprite devront être reconstruits.",
+      "inspection": "full-image",
+      "humanValidated": false
+    },
+    {
+      "number": 309,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-309.jpg",
+      "sha256": "8fbf6ad7892c2cbff939bff2ccc98a99baa5670f023ad7f8bda54760efa2f06c",
+      "bytes": 137300,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Plan large après barrage : voile gris bleuté entre troncs, tiges rompues et palmes affaissées, notamment à droite derrière Dutch. Les dégâts sont observables ; leur instant de formation n’est pas contenu dans cette image fixe.",
+      "inspection": "full-image",
+      "humanValidated": false
+    },
+    {
+      "number": 312,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-312.jpg",
+      "sha256": "07919d7ed9d06120e8941480af762f216ad1223896d760590438bba1bbb632f1",
+      "bytes": 117823,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "La fumée résiduelle forme un voile diffus entre les deux hommes. Des feuilles sont visibles dans l’air, sans netteté suffisante pour isoler des copeaux de bois ou des douilles.",
+      "inspection": "full-image",
+      "humanValidated": false
+    },
+    {
+      "number": 436,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-436.jpg",
+      "sha256": "f1a385e97dd7f38a2a47285dd9596fe789c748b120ed96fb9d38bcc37767d1e9",
+      "bytes": 162911,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Gros tronc et sous-bois. Une capture fixe ne permet pas d’identifier un mouvement de chute.",
+      "inspection": "contact-sheet",
+      "humanValidated": false
+    },
+    {
+      "number": 438,
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-438.jpg",
+      "sha256": "f957f7d10d018ed1c8c7445119d27cf0d04000e58aca0e877854704a09196f26",
+      "bytes": 167057,
+      "dimensions": [
+        1000,
+        537
+      ],
+      "observationFr": "Vue de jungle avec Mac au premier plan et palmes. Pas de branche tombante isolable ni de trajectoire attestée.",
+      "inspection": "contact-sheet",
+      "humanValidated": false
+    }
+  ],
+  "assets": [
+    {
+      "id": "barrage-smoke-puff",
+      "file": "assets/barrage-smoke-puff.png",
+      "provenance": "art-source/barrage-smoke-puff.json",
+      "sha256": "e8696153c97ab74a360226a642cf585bfcd02657bed86240ce599f101f5a9a74",
+      "bytes": 1431401,
+      "width": 1024,
+      "height": 1536,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 228,
+        "y": 99,
+        "width": 614,
+        "height": 1311
+      },
+      "referenceFrames": [
+        301,
+        304
+      ],
+      "limitations": [
+        "Les captures 301 et 304 attestent une fumée courte gris bleuté autour du tir. Son contour complet et ses volutes sont reconstruits ; la capture 304 coupe le haut du panache.",
+        "Un seul dessin fixe. Apparition, dérive et fondu éventuels relèvent du moteur et ne constituent pas une animation dessinée image par image.",
+        "Le panache doit rester bref et relié à un événement réel de tir ; aucun effet passif ne prouve une action d’un personnage."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "technical_checks_passed": true
+    },
+    {
+      "id": "barrage-smoke-haze",
+      "file": "assets/barrage-smoke-haze.png",
+      "provenance": "art-source/barrage-smoke-haze.json",
+      "sha256": "737e60126e105331c5aa3dd38bea397a0744fe925a10bdf7abe339ee6257b4eb",
+      "bytes": 1792203,
+      "width": 1774,
+      "height": 887,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        253
+      ],
+      "bounds": {
+        "x": 30,
+        "y": 111,
+        "width": 1705,
+        "height": 705
+      },
+      "referenceFrames": [
+        309,
+        312
+      ],
+      "limitations": [
+        "Les captures 309 et 312 attestent un voile gris bleuté dans la forêt après le barrage. La forme autonome du patch et les ouvertures de transparence sont reconstruites.",
+        "La sortie est plus dense lorsqu’elle est affichée seule ; le rendu doit rester à faible opacité et ne pas doubler une brume opaque déjà peinte dans le décor.",
+        "Un seul dessin fixe ; le déplacement et le fondu calculés ne constituent pas un cycle dessiné de fumée."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "technical_checks_passed": true
+    },
+    {
+      "id": "barrage-cut-palm",
+      "file": "assets/barrage-cut-palm.png",
+      "provenance": "art-source/barrage-cut-palm.json",
+      "sha256": "1d337889ec86263504410683405fe6590eb281e138642caf012f0ac6d690988b",
+      "bytes": 2079909,
+      "width": 1536,
+      "height": 1024,
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "bounds": {
+        "x": 87,
+        "y": 106,
+        "width": 1359,
+        "height": 840
+      },
+      "referenceFrames": [
+        309,
+        297
+      ],
+      "limitations": [
+        "La capture 309 montre des palmes affaissées, tiges rompues et feuillage endommagé derrière Dutch ; 297 apporte un contexte de végétation couchée. Le segment isolé, son extrémité et sa courbure complète sont reconstruits.",
+        "La section de palme conserve une silhouette végétale précise mais ne reproduit pas une mesure ou un objet complet isolable du film à l’échelle 1:1.",
+        "Un seul état fixe de végétation endommagée. Il ne prouve pas une trajectoire de chute, des éclats de bois animés ou une destruction physique."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "technical_checks_passed": true
+    },
+    {
+      "id": "barrage-aftermath-background",
+      "file": "assets/barrage-aftermath-background.png",
+      "provenance": "art-source/barrage-aftermath-background.json",
+      "sha256": "1e29c1a07aa1cd3236a9686c147719854ac131925598ab2d466cd06d8d035a32",
+      "bytes": 3280292,
+      "width": 1672,
+      "height": 941,
+      "mode": "RGB",
+      "alphaExtrema": null,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 1672,
+        "height": 941
+      },
+      "referenceFrames": [
+        309,
+        312
+      ],
+      "limitations": [
+        "La capture 309 atteste les troncs et palmes endommagés après le barrage ; 312 confirme la fumée résiduelle. Les distances, densité et positions sont adaptées à un décor de jeu latéral.",
+        "Le sol horizontal praticable et les marges latérales sont une reconstruction compatible avec jungle-background ; le cadrage du plan du film n’est pas reproduit au pixel près.",
+        "Le décor contient une faible brume lointaine. La fumée de premier plan reste une ressource distincte dont l’opacité doit être vérifiée en jeu.",
+        "Un seul décor fixe d’après-barrage, sans animation de troncs qui se rompent ni validation humaine de fidélité canonique."
+      ],
+      "pixelEdits": [],
+      "frames": 1,
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "technical_checks_passed": true
+    }
+  ],
+  "conceptCoverage": {
+    "smoke_plumes": [
+      "barrage-smoke-puff",
+      "barrage-smoke-haze"
+    ],
+    "cut_foliage": [
+      "barrage-cut-palm",
+      "barrage-aftermath-background"
+    ]
+  },
+  "unproducedConcepts": [
+    {
+      "id": "forest_hit_splinters",
+      "reasonFr": "Les images examinées montrent des dégâts et du feuillage, mais pas de forme isolable assez nette pour de petits éclats de bois en vol."
+    },
+    {
+      "id": "spent_cases",
+      "reasonFr": "Les armes et leurs bandes sont visibles ; aucune douille éjectée isolable n’a été confirmée dans les captures examinées."
+    },
+    {
+      "id": "foliage_disturbance",
+      "reasonFr": "Autour de Hawkins, les captures fixes de végétation ne suffisent pas à établir un cycle précis de feuilles déplacées."
+    },
+    {
+      "id": "mud_tracks",
+      "reasonFr": "Les captures 250,260,270 ne prouvent pas de traces de chaussures boueuses ; ce nom d’inventaire ne constitue pas une preuve visuelle."
+    },
+    {
+      "id": "falling_branches",
+      "reasonFr": "Les captures 432,433,436,438 montrent filet, flash ou jungle ; elles ne permettent pas d’isoler une branche et sa trajectoire de chute."
+    }
+  ],
+  "decisionsFr": [
+    "Quatre ressources couvrent deux concepts ; ne pas compter les variantes de fumée comme des concepts supplémentaires.",
+    "Le fond d’après-barrage est une adaptation latérale du plan large 309 avec le style de jungle-background, pour rendre le changement d’état de la forêt visible.",
+    "Les objets et effets proviennent de générations autonomes ; aucun corps du Hunter, arme historique bloquée, masque détaché ou arc n’est généré.",
+    "Les fichiers natifs ne sont pas modifiés ; dimensions et bornes de rendu sont conservées en métadonnées.",
+    "La vérification raster et la revue visuelle assistant ne constituent ni un parcours navigateur, ni une validation artistique humaine, ni une attestation 1:1."
+  ],
+  "humanValidated": false,
+  "canonical1to1Validated": false
+}

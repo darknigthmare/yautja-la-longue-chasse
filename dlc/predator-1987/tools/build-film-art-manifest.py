@@ -50,6 +50,17 @@ LABELS = {
     'anna-captured': 'Anna — chemise au départ du camp',
     'billy-challenge': 'Billy — défi sur le tronc',
     'mud-bank': 'Berge boueuse',
+    'recon-photographs': 'Photographies de reconnaissance — briefing',
+    'briefing-hanging-cable': 'Câble suspendu — poste de Phillips',
+    'camp-storage-crates-stack': 'Caisses empilées — stockage du camp',
+    'barrage-smoke-puff': 'Barrage — panache de fumée bref',
+    'barrage-smoke-haze': 'Barrage — voile de fumée résiduelle',
+    'barrage-cut-palm': 'Barrage — palme et tige brisées',
+    'barrage-aftermath-background': 'Jungle endommagée après le barrage',
+    'anna-gathered-vines': 'Anna — lianes rassemblées pour le piège',
+    'dutch-duel-wet': 'Dutch — garde du duel, torse lavé',
+    'dutch-root-crawl': 'Dutch — ramper sous les racines',
+    'dutch-final-run': 'Dutch — fuite après le compte à rebours',
 }
 NOTES = {
     'canvas-truck': ['Bâche et silhouette arrière visibles; cabine et modèle précis non confirmés, reconstruits pour le jeu.'],
