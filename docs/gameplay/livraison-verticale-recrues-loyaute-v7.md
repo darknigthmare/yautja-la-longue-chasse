@@ -56,6 +56,14 @@ Un serment de Sevrak `pledged`, les six reçus de terrain, un permis de circulat
 
 Tests CI attendus : `npm run typecheck`, `node --test tests/companion-residence.test.mjs tests/hunt-insertion.test.mjs tests/mobility-core.test.mjs tests/acquisition-progression-v1.test.mjs`. **Ne pas déclarer les tests passés** tant qu'ils sont encore en file d'attente ou annulés.
 
+## 5.1. Progression professionnelle réelle du personnel du Clan Ship
+
+**Ajout V7 complémentaire :** `app/game/systems/clanCrewMasteryV1.ts` produit une vue **en lecture seule** des six spécialistes nommés déjà présents dans `clanShipOperations.ts`. Cette progression de métier (0 à 4) provient exclusivement des faits enregistrés : contrat achevé, recrutement individuel, présence reconnue au poste et validation du cercle par le conseil. Elle ne modifie **ni le rang Yautja, ni l'XP de chasse, ni les bonus de poste en dehors de leur autorité**.
+
+`ClanHullProjectPanel.tsx` affiche maintenant l'étape et la prochaine condition de chaque membre. Ash-Scar et Cold-Trace peuvent également montrer leur **niveau de coopération de chasse réellement gagné**, sans remplacer les compétences professionnelles de leurs collègues. Un vétéran ayant choisi l'indépendance n'apporte plus de service de bord automatique, même avec un ancien poste historique reconnu.
+
+`tests/clan-ship-operations.test.mjs` ajoute une vérification d'un armurier : état neuf, contrat réel, recrutement confirmé en réserve et **absence de bonus de poste avant affectation physique**. Les arcs professionnels originaux de Star-Watch, Iron-Claw, Black-Suture et Threshold-Guard restent à produire : missions de navigation, forge, soin ou confinement, et non simple réutilisation d'arènes de combat.
+
 ## 6. Manquants explicites à reprendre
 
 Le contenu V7 n'est pas une livraison de tous les éléments de lore. Restent :
