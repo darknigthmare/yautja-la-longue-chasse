@@ -146,11 +146,11 @@
       ],
       "additional_filenames": [],
       "additional_sources": [],
-      "provenanceNote": "Rendu 3D, identité non vérifiée.",
+      "provenanceNote": "Exiled Predator : comparaison visuelle au rendu officiel IllFonic et attribution confirmée par Head Hoppers Studios. Sources complémentaires dans continuation-20261207/references.",
       "subjects": [
         {
           "id": "series03-bronze-engraved",
-          "label": "Armure bronze gravée",
+          "label": "Exiled Predator — armure gravée",
           "visible_details": [
             "Armure bronze gravée"
           ],
@@ -161,9 +161,13 @@
             "bas des jambes et pieds hors champ ou masqués",
             "pose frontale neutre reconstruite"
           ],
-          "canonical_identity": null,
-          "identity_status": "descriptive-user-reference"
+          "canonical_identity": "Exiled Predator",
+          "identity_status": "identified-primary-source-20261207"
         }
+      ],
+      "primarySourceUrls": [
+        "https://predator.illfonic.com/",
+        "https://headhoppersstudios.artstation.com/projects/QXxAl8"
       ]
     },
     {
@@ -176,11 +180,11 @@
       ],
       "additional_filenames": [],
       "additional_sources": [],
-      "provenanceNote": "Crédit visible Pedro Varella / Predator Hunting Grounds / Illfonic / Fox; identité exacte à confirmer.",
+      "provenanceNote": "Pirate Predator : modèle de Pedro Varella et vue officielle IllFonic en pied retrouvés. Asymétrie du pantalon et sandales visibles ; dos et sous-équipement non exposés.",
       "subjects": [
         {
           "id": "series03-phg-halfmask-jade-sash",
-          "label": "Demi-masque, pantalon noir, ceinture jade",
+          "label": "Pirate Predator — demi-masque et étoffe jade",
           "visible_details": [
             "Demi-masque, pantalon noir, ceinture jade"
           ],
@@ -191,9 +195,13 @@
             "bas des jambes et pieds hors champ ou masqués",
             "pose frontale neutre reconstruite"
           ],
-          "canonical_identity": null,
-          "identity_status": "descriptive-user-reference"
+          "canonical_identity": "Pirate Predator",
+          "identity_status": "identified-primary-source-20261207"
         }
+      ],
+      "primarySourceUrls": [
+        "https://pedro-varella.artstation.com/projects/qQg8zy",
+        "https://predator.illfonic.com/"
       ]
     },
     {

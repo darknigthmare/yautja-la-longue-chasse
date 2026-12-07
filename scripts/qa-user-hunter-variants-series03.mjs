@@ -153,8 +153,8 @@ try {
       assert.deepEqual((await state()).appearance.userVariant.partOverrides, {});
     });
     await scenario(`${variant.id}: a foreign mask replaces only the mask and persists`, async () => {
-      const foreign = catalogue.parts.find(part => part.slot === "mask" && variants.some(other => other.id !== variant.id && other.defaultPartIds.includes(part.id)));
-      if (!foreign) return;
+      const foreign = catalogue.parts.find(part => part.slot === "mask" && catalogue.variants.some(other => other.id !== variant.id && other.defaultPartIds.includes(part.id)));
+      assert.ok(foreign, "The installed catalogue must provide a mask from another character, including a one-preset review");
       await page.locator('[data-user-part-slot="mask"]').selectOption(foreign.id); await ready();
       const selected = (await state()).appearance.userVariant; await reload();
       assert.deepEqual((await state()).appearance.userVariant, selected);
@@ -265,6 +265,33 @@ try {
       await page.getByLabel("Pose", { exact: true }).selectOption("idle");
       if ((await state()).facing !== 1) await page.locator("[data-user-facing]").click(); await ready();
     });
+    for (const id of collection.weaponEntryIds ?? []) await scenario(`${id}: collection weapon selects, saves and replaces only its linked carried image`, async () => {
+      const entry = arsenal.entries.find(row => row.id === id), asset = arsenal.assets.find(row => row.id === entry?.defaultAssetId);
+      assert.ok(entry && asset, `${id}: collection weapon has a native source`);
+      await page.locator(`[data-user-weapon="${id}"]`).click(); await ready();
+      const selected = await state();
+      assert.ok(Object.values(selected.appearance.producedArsenalSelections).includes(id));
+      await reload();
+      assert.deepEqual((await state()).appearance.producedArsenalSelections, selected.appearance.producedArsenalSelections);
+      assert.deepEqual((await state()).loadout, selected.loadout);
+      await page.getByLabel("Montrer les armes équipées", { exact: true }).check(); await ready();
+      const casterId = selected.loadout.weaponIds.includes("plasma-caster")
+        ? selected.appearance.producedArsenalSelections?.["plasma-caster"] : null;
+      for (const scope of ["[data-user-fixture-rig]", "[data-user-homeworld-rig]"]) {
+        const sources = await page.locator(`${scope} img`).evaluateAll(images => images.map(image => image.getAttribute("src")));
+        assert.ok(sources.includes(asset.src), `${id}: actual equipped PNG renders in ${scope}`);
+        for (const part of gear.filter(part => part.carriedWeaponEntryId)) {
+          assert.equal(await page.locator(`${scope} img[data-rig-slot="user-variant-${part.slot}"]`).count(),
+            part.carriedWeaponEntryId === casterId ? 0 : 1, `${id}: exact carried model replacement`);
+        }
+      }
+      await capture(id + "-collection-equipped");
+    });
+    await page.getByLabel("Montrer les armes équipées", { exact: true }).uncheck(); await ready();
+    for (const part of gear.filter(part => part.carriedWeaponEntryId)) for (const scope of ["[data-user-fixture-rig]", "[data-user-homeworld-rig]"]) {
+      assert.equal(await page.locator(`${scope} img[data-rig-slot="user-variant-${part.slot}"]`).count(), 1,
+        `${part.id}: carried model returns after hiding active weapons`);
+    }
   }
   assert.deepEqual(errors, []); assert.deepEqual([...missing], [], "All requested native PNGs exist");
 } catch (error) { failure = String(error); console.error(error); }

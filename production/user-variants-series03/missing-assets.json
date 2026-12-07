@@ -15,12 +15,15 @@
     "newUniqueImages": 39,
     "newReferenceGroups": 37,
     "newCharacterSubjects": 34,
-    "newAccessoryCollections": 3,
-    "newAdmittedCharacters": 29,
-    "newPendingCharacters": 5
+    "newAccessoryCollections": 5,
+    "newAdmittedCharacters": 30,
+    "newPendingCharacters": 4,
+    "sourceAccessoryReferenceGroups": 3,
+    "equipmentCollectionsAddedFromPendingCharacterSubjects": 2,
+    "additionalPrimaryReferenceImages": 3
   },
   "admitted": {
-    "characterCount": 29,
+    "characterCount": 30,
     "characterIds": [
       "series03-black-panther-horned-leader",
       "series03-bone-crown-lineart",
@@ -49,21 +52,24 @@
       "series03-sun-crown-dual-pistols",
       "series03-throne-elder-red-rune",
       "series03-twin-breather",
+      "series03-white-mask-red-streaks",
       "series03-wide-bone-hat",
       "series03-xeno-ribbed-hybrid"
     ],
-    "bodyParts": 435,
-    "gearParts": 416,
-    "weaponModels": 43,
+    "bodyParts": 450,
+    "gearParts": 430,
+    "weaponModels": 49,
     "standaloneEquipment": {
-      "collectionCount": 3,
-      "partCount": 6,
-      "weaponModels": 0
+      "collectionCount": 5,
+      "partCount": 33,
+      "weaponModels": 6
     },
     "evidence": [
       "production/user-variants-series03/verification.json",
       "app/game/data/userHunterVariants.json"
-    ]
+    ],
+    "characterWeaponModels": 43,
+    "countingNote": "Les 49 modèles incluent les six modèles des collections sans corps; les 430 équipements sont ceux des personnages et les 33 pièces de collections sont comptées séparément."
   },
   "pendingCharacters": [
     {
@@ -72,24 +78,60 @@
       ],
       "id": "series03-bronze-engraved",
       "sourceFilename": "4156ba5630cbb37075c28df2b51f7034.webp",
-      "status": "missing-generation-safety-refusal",
+      "status": "equipped-study-and-collection-available-body-pending",
       "catalogueAdmitted": false,
-      "attemptsBeforeStop": 1,
-      "lastToolResult": {
-        "code": "moderation_blocked",
-        "stage": "output",
-        "categories": [
-          "other"
-        ]
-      },
-      "retryAfterRefusal": false,
-      "reason": "Première génération native refusée; aucun kit ni corps admissible.",
+      "reason": "Exiled identifié par les sources primaires; étude équipée et collection d’équipements/armes disponibles. Aucune base anatomique séparée produite; le personnage complet reste non admis.",
       "evidence": [
         "production/user-variants-series03/review/series03-bronze-engraved.json",
         "production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp",
         "production/user-variants-series03/verification.json",
-        "app/game/data/userHunterVariants.json"
-      ]
+        "app/game/data/userHunterVariants.json",
+        "production/user-variants-series03/layouts/series03-bronze-engraved-equipment.json",
+        "production/user-variants-series03/accessory-compiled/series03-bronze-engraved-equipment.json",
+        "production/user-variants-series03/continuation-20261207/generation-events.json"
+      ],
+      "historicalPendingRecord": {
+        "referenceNumbers": [
+          6
+        ],
+        "id": "series03-bronze-engraved",
+        "sourceFilename": "4156ba5630cbb37075c28df2b51f7034.webp",
+        "status": "missing-generation-safety-refusal",
+        "catalogueAdmitted": false,
+        "attemptsBeforeStop": 1,
+        "lastToolResult": {
+          "code": "moderation_blocked",
+          "stage": "output",
+          "categories": [
+            "other"
+          ]
+        },
+        "retryAfterRefusal": false,
+        "reason": "Première génération native refusée; aucun kit ni corps admissible.",
+        "evidence": [
+          "production/user-variants-series03/review/series03-bronze-engraved.json",
+          "production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp",
+          "production/user-variants-series03/verification.json",
+          "app/game/data/userHunterVariants.json"
+        ]
+      },
+      "availableCollectionId": "series03-bronze-engraved-equipment",
+      "availableEquipmentParts": 14,
+      "availableWeapons": 3,
+      "availableEquippedStudy": "production/user-variants-series03/generated/series03-bronze-engraved-equipped-20261207.png",
+      "bodyStillMissing": true,
+      "oldAnatomicalRequestRetried": false,
+      "currentContinuation": {
+        "date": "2026-12-07",
+        "operations": [
+          "fully-equipped-static-study",
+          "empty-equipment-sheet"
+        ],
+        "deliveredImageCount": 2,
+        "newBodyProduced": false,
+        "equipmentCollectionAdmitted": true,
+        "note": "Deux demandes distinctes entièrement équipées/équipements seuls. La réussite de ces images ne clôture pas le corps manquant."
+      }
     },
     {
       "referenceNumbers": [
@@ -97,56 +139,58 @@
       ],
       "id": "series03-phg-halfmask-jade-sash",
       "sourceFilename": "c8fd96240f174c8db0053a95bfc324c1.webp",
-      "status": "missing-generation-safety-refusal",
+      "status": "fully-equipped-study-refused-character-still-pending",
       "catalogueAdmitted": false,
-      "attemptsBeforeStop": 1,
-      "lastToolResult": {
-        "code": "moderation_blocked",
-        "stage": "output",
-        "categories": [
-          "other"
-        ]
-      },
-      "retryAfterRefusal": false,
-      "reason": "Première génération native refusée; aucun kit ni corps admissible.",
+      "reason": "La nouvelle demande distincte de figure entièrement équipée a été refusée. Aucun sprite ajouté et aucune répétition après ce refus; la catégorie other ne fournit pas de cause plus précise.",
       "evidence": [
         "production/user-variants-series03/review/series03-phg-halfmask-jade-sash.json",
         "production/user-variants-series03/source/c8fd96240f174c8db0053a95bfc324c1.webp",
         "production/user-variants-series03/verification.json",
-        "app/game/data/userHunterVariants.json"
-      ]
-    },
-    {
-      "referenceNumbers": [
-        9
+        "app/game/data/userHunterVariants.json",
+        "production/user-variants-series03/continuation-20261207/generation-events.json"
       ],
-      "id": "series03-white-mask-red-streaks",
-      "sourceFilename": "8d41badef7242109d1fcae719b027a6e.webp",
-      "status": "generated-kit-pending-clean-base",
-      "catalogueAdmitted": false,
-      "attemptsBeforeStop": 3,
+      "historicalPendingRecord": {
+        "referenceNumbers": [
+          7
+        ],
+        "id": "series03-phg-halfmask-jade-sash",
+        "sourceFilename": "c8fd96240f174c8db0053a95bfc324c1.webp",
+        "status": "missing-generation-safety-refusal",
+        "catalogueAdmitted": false,
+        "attemptsBeforeStop": 1,
+        "lastToolResult": {
+          "code": "moderation_blocked",
+          "stage": "output",
+          "categories": [
+            "other"
+          ]
+        },
+        "retryAfterRefusal": false,
+        "reason": "Première génération native refusée; aucun kit ni corps admissible.",
+        "evidence": [
+          "production/user-variants-series03/review/series03-phg-halfmask-jade-sash.json",
+          "production/user-variants-series03/source/c8fd96240f174c8db0053a95bfc324c1.webp",
+          "production/user-variants-series03/verification.json",
+          "app/game/data/userHunterVariants.json"
+        ]
+      },
+      "currentContinuationAttempts": 1,
       "lastToolResult": {
         "code": "moderation_blocked",
         "stage": "output",
         "categories": [
           "other"
-        ]
+        ],
+        "requestId": "4bf042a3-19ad-40d2-9c8e-7b403cf8287c"
       },
-      "retryAfterRefusal": false,
-      "reason": "Premier kit avec dreadlocks incorporées au corps; leur retrait ciblé introduit un fond semi-opaque. La demande suivante de corps séparé a été refusée. Les sorties antérieures sont conservées pour revue mais exclues du catalogue.",
-      "evidence": [
-        "production/user-variants-series03/review/series03-white-mask-red-streaks.json",
-        "production/user-variants-series03/source/8d41badef7242109d1fcae719b027a6e.webp",
-        "production/user-variants-series03/verification.json",
-        "app/game/data/userHunterVariants.json"
-      ],
-      "attemptAccounting": "Trois opérations au total: kit, édition puis demande de corps. Ce ne sont pas trois refus.",
-      "retainedUnadmittedOutputs": [
-        "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v1.png",
-        "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit.png",
-        "production/user-variants-series03/review/pending/series03-white-mask-red-streaks/compiled-rejected.json",
-        "production/user-variants-series03/review/pending/series03-white-mask-red-streaks/layout-rejected.json"
-      ]
+      "retryAfterCurrentRefusal": false,
+      "currentContinuation": {
+        "date": "2026-12-07",
+        "operation": "new-fully-equipped-character",
+        "outputProduced": false,
+        "differentFromHistoricalAnatomicalRequest": true,
+        "refusalCauseBeyondCategory": null
+      }
     },
     {
       "referenceNumbers": [
@@ -154,24 +198,60 @@
       ],
       "id": "series03-green-chitin-warrior",
       "sourceFilename": "3dd93bfd7fe59b6c532c3ba083d7aa5c.webp",
-      "status": "missing-generation-safety-refusal",
+      "status": "equipped-study-and-collection-available-body-pending",
       "catalogueAdmitted": false,
-      "attemptsBeforeStop": 1,
-      "lastToolResult": {
-        "code": "moderation_blocked",
-        "stage": "output",
-        "categories": [
-          "other"
-        ]
-      },
-      "retryAfterRefusal": false,
-      "reason": "Première génération native refusée; aucun kit ni corps admissible.",
+      "reason": "Identité canonique non établie; étude équipée et collection d’équipements/armes disponibles. Aucune base anatomique séparée produite; le personnage complet reste non admis.",
       "evidence": [
         "production/user-variants-series03/review/series03-green-chitin-warrior.json",
         "production/user-variants-series03/source/3dd93bfd7fe59b6c532c3ba083d7aa5c.webp",
         "production/user-variants-series03/verification.json",
-        "app/game/data/userHunterVariants.json"
-      ]
+        "app/game/data/userHunterVariants.json",
+        "production/user-variants-series03/layouts/series03-green-chitin-warrior-equipment.json",
+        "production/user-variants-series03/accessory-compiled/series03-green-chitin-warrior-equipment.json",
+        "production/user-variants-series03/continuation-20261207/generation-events.json"
+      ],
+      "historicalPendingRecord": {
+        "referenceNumbers": [
+          12
+        ],
+        "id": "series03-green-chitin-warrior",
+        "sourceFilename": "3dd93bfd7fe59b6c532c3ba083d7aa5c.webp",
+        "status": "missing-generation-safety-refusal",
+        "catalogueAdmitted": false,
+        "attemptsBeforeStop": 1,
+        "lastToolResult": {
+          "code": "moderation_blocked",
+          "stage": "output",
+          "categories": [
+            "other"
+          ]
+        },
+        "retryAfterRefusal": false,
+        "reason": "Première génération native refusée; aucun kit ni corps admissible.",
+        "evidence": [
+          "production/user-variants-series03/review/series03-green-chitin-warrior.json",
+          "production/user-variants-series03/source/3dd93bfd7fe59b6c532c3ba083d7aa5c.webp",
+          "production/user-variants-series03/verification.json",
+          "app/game/data/userHunterVariants.json"
+        ]
+      },
+      "availableCollectionId": "series03-green-chitin-warrior-equipment",
+      "availableEquipmentParts": 13,
+      "availableWeapons": 3,
+      "availableEquippedStudy": "production/user-variants-series03/generated/series03-green-chitin-warrior-equipped-20261207.png",
+      "bodyStillMissing": true,
+      "oldAnatomicalRequestRetried": false,
+      "currentContinuation": {
+        "date": "2026-12-07",
+        "operations": [
+          "fully-equipped-static-study",
+          "empty-equipment-sheet"
+        ],
+        "deliveredImageCount": 2,
+        "newBodyProduced": false,
+        "equipmentCollectionAdmitted": true,
+        "note": "Deux demandes distinctes entièrement équipées/équipements seuls. La réussite de ces images ne clôture pas le corps manquant."
+      }
     },
     {
       "referenceNumbers": [
@@ -179,24 +259,58 @@
       ],
       "id": "series03-green-axe-warrior",
       "sourceFilename": "2ec8242138bf8d37b2d2f1c0318b915b.webp",
-      "status": "pending-image-tool-refusal",
+      "status": "fully-equipped-study-refused-character-still-pending",
       "catalogueAdmitted": false,
-      "attemptsBeforeStop": 1,
+      "reason": "La nouvelle demande distincte de figure entièrement équipée a été refusée. Aucun sprite ajouté et aucune répétition après ce refus; la catégorie other ne fournit pas de cause plus précise.",
+      "evidence": [
+        "production/user-variants-series03/review/series03-green-axe-warrior-status.json",
+        "production/user-variants-series03/source/2ec8242138bf8d37b2d2f1c0318b915b.webp",
+        "production/user-variants-series03/verification.json",
+        "app/game/data/userHunterVariants.json",
+        "production/user-variants-series03/continuation-20261207/generation-events.json"
+      ],
+      "historicalPendingRecord": {
+        "referenceNumbers": [
+          29
+        ],
+        "id": "series03-green-axe-warrior",
+        "sourceFilename": "2ec8242138bf8d37b2d2f1c0318b915b.webp",
+        "status": "pending-image-tool-refusal",
+        "catalogueAdmitted": false,
+        "attemptsBeforeStop": 1,
+        "lastToolResult": {
+          "code": "moderation_blocked",
+          "stage": "output",
+          "categories": [
+            "other"
+          ]
+        },
+        "retryAfterRefusal": false,
+        "reason": "Première génération native refusée; aucun kit ni corps admissible.",
+        "evidence": [
+          "production/user-variants-series03/review/series03-green-axe-warrior-status.json",
+          "production/user-variants-series03/source/2ec8242138bf8d37b2d2f1c0318b915b.webp",
+          "production/user-variants-series03/verification.json",
+          "app/game/data/userHunterVariants.json"
+        ]
+      },
+      "currentContinuationAttempts": 1,
       "lastToolResult": {
         "code": "moderation_blocked",
         "stage": "output",
         "categories": [
           "other"
-        ]
+        ],
+        "requestId": "b26e2763-b692-495d-a1bf-e181953410df"
       },
-      "retryAfterRefusal": false,
-      "reason": "Première génération native refusée; aucun kit ni corps admissible.",
-      "evidence": [
-        "production/user-variants-series03/review/series03-green-axe-warrior-status.json",
-        "production/user-variants-series03/source/2ec8242138bf8d37b2d2f1c0318b915b.webp",
-        "production/user-variants-series03/verification.json",
-        "app/game/data/userHunterVariants.json"
-      ]
+      "retryAfterCurrentRefusal": false,
+      "currentContinuation": {
+        "date": "2026-12-07",
+        "operation": "new-fully-equipped-character",
+        "outputProduced": false,
+        "differentFromHistoricalAnatomicalRequest": true,
+        "refusalCauseBeyondCategory": null
+      }
     }
   ],
   "admittedCharactersWithMissingAssets": [
@@ -379,7 +493,9 @@
     "production/user-variants-series03/reference-inventory.json",
     "production/user-variants-series03/source-receipt.json",
     "production/user-variants-series03/verification.json",
-    "production/user-variants-series02/missing-assets.json"
+    "production/user-variants-series02/missing-assets.json",
+    "production/user-variants-series03/continuation-20261207/reference-provenance.json",
+    "production/user-variants-series03/continuation-20261207/generation-events.json"
   ],
   "additionalReferenceAvailability": {
     "confirmedByUser": "No additional whole-body views or uncropped blue-steel rifle reference available during this continuation.",
@@ -388,5 +504,168 @@
       "series02-blue-horns"
     ],
     "effect": "Existing covering bases retained; invisible anatomy remains reconstructed and the incomplete rifle remains unresolved. This does not block the admitted series03 delivery."
-  }
+  },
+  "historicalSummaryBeforeContinuation": {
+    "baseCommit": "e4cd38e01e1b272a7a79e1d3af659d9664103032",
+    "counts": {
+      "recoveredWebpFiles": 79,
+      "recoveredUrlShortcuts": 1,
+      "olderWebpFiles": 39,
+      "olderPrimaryReferences": 38,
+      "olderSecondaryViews": 1,
+      "newReceivedFiles": 40,
+      "newUniqueImages": 39,
+      "newReferenceGroups": 37,
+      "newCharacterSubjects": 34,
+      "newAccessoryCollections": 3,
+      "newAdmittedCharacters": 29,
+      "newPendingCharacters": 5
+    },
+    "admitted": {
+      "characterCount": 29,
+      "characterIds": [
+        "series03-black-panther-horned-leader",
+        "series03-bone-crown-lineart",
+        "series03-bone-shield-spear",
+        "series03-crescent-crown-turquoise",
+        "series03-custom-red-eye-cape",
+        "series03-cyber-jawmask",
+        "series03-dark-plated-red-eyes",
+        "series03-dino-tomic-green",
+        "series03-doomlabs-halfmask",
+        "series03-feather-crown-warrior",
+        "series03-flame-armored-swordsman",
+        "series03-gold-trophy-red-cape",
+        "series03-grey-red-chain",
+        "series03-horned-cybermask",
+        "series03-horned-respirator-bust",
+        "series03-ivory-mask-red-slits",
+        "series03-jade-skull-hunter",
+        "series03-knapp-heavy-armor",
+        "series03-narin-twin-cannon",
+        "series03-orange-red-white-dualview",
+        "series03-ornate-gold-openhelm",
+        "series03-red-open-face-statue",
+        "series03-spiked-skull-bust",
+        "series03-spotted-ivory-gold-statue",
+        "series03-sun-crown-dual-pistols",
+        "series03-throne-elder-red-rune",
+        "series03-twin-breather",
+        "series03-wide-bone-hat",
+        "series03-xeno-ribbed-hybrid"
+      ],
+      "bodyParts": 435,
+      "gearParts": 416,
+      "weaponModels": 43,
+      "standaloneEquipment": {
+        "collectionCount": 3,
+        "partCount": 6,
+        "weaponModels": 0
+      },
+      "evidence": [
+        "production/user-variants-series03/verification.json",
+        "app/game/data/userHunterVariants.json"
+      ]
+    },
+    "note": "État de la livraison précédente conservé. Les preuves datées et refus antérieurs ne deviennent pas des réussites nouvelles."
+  },
+  "globalCatalogueCounts": {
+    "characters": 76,
+    "parts": 2267,
+    "accessoryCollections": 7,
+    "weaponModels": 163,
+    "weaponPngAssets": 182,
+    "evidence": [
+      "app/game/data/userHunterVariants.json",
+      "app/game/data/producedArsenal.json"
+    ]
+  },
+  "resolvedCharacters": [
+    {
+      "id": "series03-white-mask-red-streaks",
+      "referenceNumbers": [
+        9
+      ],
+      "sourceFilename": "8d41badef7242109d1fcae719b027a6e.webp",
+      "status": "admitted-clothed-base-after-native-background-extraction",
+      "catalogueAdmitted": true,
+      "bodyParts": 15,
+      "gearParts": 14,
+      "weaponModels": 0,
+      "historicalPendingRecord": {
+        "referenceNumbers": [
+          9
+        ],
+        "id": "series03-white-mask-red-streaks",
+        "sourceFilename": "8d41badef7242109d1fcae719b027a6e.webp",
+        "status": "generated-kit-pending-clean-base",
+        "catalogueAdmitted": false,
+        "attemptsBeforeStop": 3,
+        "lastToolResult": {
+          "code": "moderation_blocked",
+          "stage": "output",
+          "categories": [
+            "other"
+          ]
+        },
+        "retryAfterRefusal": false,
+        "reason": "Premier kit avec dreadlocks incorporées au corps; leur retrait ciblé introduit un fond semi-opaque. La demande suivante de corps séparé a été refusée. Les sorties antérieures sont conservées pour revue mais exclues du catalogue.",
+        "evidence": [
+          "production/user-variants-series03/review/series03-white-mask-red-streaks.json",
+          "production/user-variants-series03/source/8d41badef7242109d1fcae719b027a6e.webp",
+          "production/user-variants-series03/verification.json",
+          "app/game/data/userHunterVariants.json"
+        ],
+        "attemptAccounting": "Trois opérations au total: kit, édition puis demande de corps. Ce ne sont pas trois refus.",
+        "retainedUnadmittedOutputs": [
+          "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v1.png",
+          "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit.png",
+          "production/user-variants-series03/review/pending/series03-white-mask-red-streaks/compiled-rejected.json",
+          "production/user-variants-series03/review/pending/series03-white-mask-red-streaks/layout-rejected.json"
+        ]
+      },
+      "historicalActivePathArchive": {
+        "formerPath": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit.png",
+        "archivedBeforeReplacement": {
+          "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v2-rejected.png",
+          "sha256": "ae6a630e1f7137a16ab6b1234e80298dde174ac4678f585bc348b0ef492d8d09",
+          "bytes": 2412048
+        },
+        "note": "Le chemin kit.png de l’ancien registre désigne désormais la copie active de la nouvelle v3. Les octets rejetés de la v2 restent sous le nom explicite kit-v2-rejected.png."
+      },
+      "resolution": {
+        "date": "2026-12-07",
+        "operation": "native-background-extraction-from-existing-clothed-kit",
+        "receipt": "production/user-variants-series03/review/series03-white-mask-red-streaks-continuation-20261207/source-receipt.json",
+        "newNativeOutput": {
+          "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit-v3-background-extracted.png",
+          "sha256": "ffe3c9911d6c3f25807d2b5712bbccd360133af8bba52843283a9bdc1f478a19",
+          "bytes": 2301874
+        },
+        "activeKit": {
+          "path": "production/user-variants-series03/generated/series03-white-mask-red-streaks-kit.png",
+          "sha256": "ffe3c9911d6c3f25807d2b5712bbccd360133af8bba52843283a9bdc1f478a19",
+          "bytes": 2301874
+        },
+        "newBodyGeneration": false,
+        "oldBodyRefusalRetried": false,
+        "clothingRemoved": false,
+        "permanentClothing": "Opaque dark technical undersuit and simple boots",
+        "bodyReconstructionMaxRGBAError": 0,
+        "pixelIdentityWithPreviousMaster": false
+      },
+      "remainingLimits": [
+        "Sous-tenue sombre opaque et bottes conservées en permanence.",
+        "Visage sous casque, proportions cachées et jambes reconstitués; fidélité 1:1 non certifiée.",
+        "Les genouillères sont extraites mécaniquement des coques opaques de la nouvelle étude équipée, sans repeindre."
+      ],
+      "evidence": [
+        "production/user-variants-series03/review/series03-white-mask-red-streaks-continuation-20261207/source-receipt.json",
+        "production/user-variants-series03/review/series03-white-mask-red-streaks-continuation-20261207/technical-review.json",
+        "production/user-variants-series03/layouts/series03-white-mask-red-streaks.json",
+        "production/user-variants-series03/compiled/series03-white-mask-red-streaks.json",
+        "app/game/data/userHunterVariants.json"
+      ]
+    }
+  ]
 }

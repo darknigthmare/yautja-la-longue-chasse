@@ -14,6 +14,8 @@ const require = createRequire(import.meta.url);
 const rawCatalogue = JSON.parse(await readFile(root + "app/game/data/producedArsenal.json", "utf8"));
 const HISTORICAL_FIREARMS = ["ahab-engineer-gun", "broken-tusk-rifle-neca", "emissary-neca-rifle",
   "feral-spear-gun-neca", "fugitive-lab-rifle-neca", "scarface-spear-gun", "handheld-plasma-caster-phg"];
+const COLLECTION_CANNONS = ["user-series03-bronze-engraved-equipment-weapon-3", "user-series03-green-chitin-warrior-equipment-weapon-1"];
+const EQUIPMENT_BODY_ID = "ref01-comic-blue-dreads";
 const bundle = await build({
   stdin: { contents: `
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
@@ -131,6 +133,33 @@ function fixture(weaponId, modelId, aiming = true, facing = 1, angle = 0) {
     : { id: "legacy-bow", naturalWidth: 256, naturalHeight: 384 };
   const assets = { hunterProducedArsenal: visual ? { [visual.id]: image } : {}, hunterWeapons: { "yautja-bow": image, arrow: null } };
   return { state, loadout, inventory, appearance, visual, assets };
+}
+function cannonOwnerAppearance(appearance, entry) {
+  const variants = m.USER_HUNTER_VARIANTS.filter(item => item.weaponEntryIds.includes(entry.id));
+  const collections = m.USER_HUNTER_ACCESSORY_COLLECTIONS.filter(item => item.weaponEntryIds?.includes(entry.id));
+  assert.equal(variants.length + collections.length, 1, `${entry.id}: exactly one native owner`);
+  const collection = collections[0];
+  const variant = variants[0] ?? m.userHunterVariantById(EQUIPMENT_BODY_ID);
+  assert.ok(variant, `${entry.id}: an existing native body must be available`);
+  appearance = m.selectUserHunterVariant(appearance, variant.id);
+  if (collection) {
+    const body = m.userHunterVariantParts(appearance).filter(part => !part.removable);
+    assert.equal(body.length, 15, `${entry.id}: borrow all native body segments`);
+    for (const part of m.userHunterVariantParts(appearance).filter(part => part.removable)) {
+      appearance = m.selectUserHunterPart(appearance, part.slot, null);
+    }
+    const equipment = m.USER_HUNTER_PARTS.filter(part => part.variantId === collection.id);
+    assert.ok(equipment.length > 0, `${entry.id}: collection equipment must be present`);
+    for (const part of equipment) {
+      assert.ok(part.removable && !m.USER_HUNTER_BODY_SLOTS.includes(part.slot), part.id);
+      appearance = m.selectUserHunterPart(appearance, part.slot, part.id);
+    }
+    const selected = m.userHunterVariantParts(appearance);
+    assert.deepEqual(selected.filter(part => !part.removable).map(part => part.id).sort(), body.map(part => part.id).sort());
+    assert.deepEqual(selected.filter(part => part.removable).map(part => part.id).sort(), equipment.map(part => part.id).sort());
+    assert.equal(appearance.userVariant.variantId, EQUIPMENT_BODY_ID, "Equipment does not create its own body preset");
+  }
+  return { appearance, variant, collection };
 }
 function previewMarkup(f, input) {
   return renderToStaticMarkup(createElement(m.HunterRigPreview, {
@@ -250,17 +279,17 @@ test("each native shoulder cannon fires from the muzzle actually drawn on the ar
 });
 
 test("complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming", t => {
-  const entries = nativeEntriesFor(["plasma-caster"], ["user-series03-black-panther-horned-leader-weapon-2"])
+  const entries = nativeEntriesFor(["plasma-caster"], ["user-series03-black-panther-horned-leader-weapon-2", ...COLLECTION_CANNONS])
     .filter(entry => entry.id.startsWith("user-ref") || entry.id.startsWith("user-series03-"));
   assert.ok(entries.length > 0);
-  t.diagnostic(`${entries.length} complete native cannon assemblies, six poses, both facings and three aim angles`);
+  const collectionIds = new Set();
   for (const entry of entries) for (const pose of ["idle", "run", "jump", "fall", "climb", "extract"])
     for (const facing of [-1, 1]) for (const localAim of [-.6, 0, .6]) {
     const angle = facing > 0 ? localAim : Math.PI - localAim;
     const f = fixture("plasma-caster", entry.id, true, facing, angle);
-    const variant = m.USER_HUNTER_VARIANTS.find(item => item.weaponEntryIds.includes(entry.id));
-    assert.ok(variant, entry.id);
-    f.appearance = m.selectUserHunterVariant(f.appearance, variant.id);
+    const owner = cannonOwnerAppearance(f.appearance, entry);
+    f.appearance = owner.appearance;
+    if (owner.collection) collectionIds.add(owner.collection.id);
     const input = { pose, phase: .34, facing, aimAngle: angle, aiming: true, speed: 240,
       verticalVelocity: pose === "fall" ? 280 : pose === "jump" ? -180 : 0,
       extractionProgress: pose === "extract" ? .5 : 0 };
@@ -278,24 +307,38 @@ test("complete user-reference and series03 cannons keep their rendered native ba
     pointClose(runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", angle, f.appearance),
       point(actual, f.visual.muzzle), 1e-8, `${entry.id}:${pose}:rendered muzzle`);
     assert.doesNotMatch(markup, /data-rig-slot="caster-(?:mount|upper-arm|lower-arm|yoke)"/);
+    if (owner.collection) for (const part of m.userHunterVariantParts(f.appearance)) {
+      assert.equal(markup.includes(`data-rig-slot="user-variant-${part.slot}"`), part.carriedWeaponEntryId !== entry.id,
+        `${entry.id}:${pose}:${part.id}: native body and collection equipment, with no duplicate carried cannon`);
+    }
   }
+  t.diagnostic(`${entries.length} complete native cannon assemblies, including ${collectionIds.size} equipment collections, six poses, both facings and three aim angles (${entries.length * 36} cases)`);
 });
 
-test("the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports", () => {
-  const entries = nativeEntriesFor(["plasma-caster"], ["user-series03-black-panther-horned-leader-weapon-2"])
+test("the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports", t => {
+  const entries = nativeEntriesFor(["plasma-caster"], ["user-series03-black-panther-horned-leader-weapon-2", ...COLLECTION_CANNONS])
     .filter(entry => entry.id.startsWith("user-ref") || entry.id.startsWith("user-series03-"));
+  const collectionIds = new Set();
+  let collectionEquipmentDraws = 0;
   for (const entry of entries) {
     const f = fixture("plasma-caster", entry.id);
-    const variant = m.USER_HUNTER_VARIANTS.find(item => item.weaponEntryIds.includes(entry.id));
-    f.appearance = m.selectUserHunterVariant(f.appearance, variant.id);
+    const owner = cannonOwnerAppearance(f.appearance, entry);
+    f.appearance = owner.appearance;
+    if (owner.collection) collectionIds.add(owner.collection.id);
     f.loadout.weaponIds = ["plasma-caster"];
     f.state.player.activeWeaponSlot = 0;
-    f.assets.hunterUserVariants = Object.fromEntries(m.userHunterVariantParts(f.appearance).map(part => [part.id, { id: part.id }]));
+    const allParts = m.userHunterVariantParts(f.appearance);
+    f.assets.hunterUserVariants = Object.fromEntries(allParts.map(part => [part.id, { id: part.id }]));
     f.assets.hunterPlasma = Object.fromEntries(["mount", "upperArm", "lowerArm", "yoke", "cannon", "barrel", "muzzle"]
       .map(id => [id, { id: `historical-${id}`, naturalWidth: 256, naturalHeight: 384 }]));
     const canvas = canvasRecorder(), frame = runtime.solvePlayerRigFrame(f.state);
     assert.equal(runtime.drawUserHunterInHunt(canvas.context, f.state, f.loadout, f.appearance, f.assets, frame, 1, false), true);
     assert.deepEqual(canvas.draws.map(draw => draw.image.id), [entry.id], entry.id);
+    const expectedParts = allParts.filter(part => part.carriedWeaponEntryId !== entry.id);
+    assert.deepEqual(canvas.events.filter(event => event.kind === "body").map(event => event.image.id).sort(),
+      expectedParts.map(part => part.id).sort(), `${entry.id}: every selected native layer, without its duplicate carried cannon`);
+    assert.equal(expectedParts.filter(part => !part.removable).length, 15, `${entry.id}: complete native body retained`);
+    if (owner.collection) collectionEquipmentDraws += expectedParts.filter(part => part.variantId === owner.collection.id).length;
     const cannonIndex = canvas.events.findIndex(event => event.image.id === entry.id);
     for (const slot of ["torso", "head"]) {
       const part = m.userHunterVariantParts(f.appearance).find(item => item.slot === slot);
@@ -304,6 +347,7 @@ test("the actual modular Hunt painter renders complete native cannons behind the
     const renderedMuzzle = point(canvas.draws[0].matrix, f.visual.muzzle);
     pointClose(runtime.hunterWeaponProjectileOrigin(frame, "plasma-caster", f.state.player.aimAngle, f.appearance), renderedMuzzle);
   }
+  t.diagnostic(`${entries.length} complete cannon painter cases, including ${collectionIds.size} equipment collections and ${collectionEquipmentDraws} collection equipment layers; all native body segments retained`);
 });
 
 test("only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks", () => {

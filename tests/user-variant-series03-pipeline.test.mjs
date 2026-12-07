@@ -1,33 +1,41 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import test from "node:test";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 
-test("a rejected native kit stays archived and explicit CLI selection cannot publish it", () => {
+test("the rejected native kit and layout stay archived when a distinct reviewed source is admitted", () => {
   const rejected = "series03-white-mask-red-streaks";
   const production = resolve(root, "production/user-variants-series03");
   const archive = resolve(production, "review/pending", rejected, "layout-rejected.json");
-  assert.equal(JSON.parse(readFileSync(archive, "utf8")).id, rejected);
-  assert.ok(existsSync(resolve(production, "generated", rejected + "-kit.png")), "Keep the generated evidence");
-  assert.ok(!existsSync(resolve(production, "layouts", rejected + ".json")), "Rejected layouts must not enter the default build set");
+  const hash = path => createHash("sha256").update(readFileSync(path)).digest("hex");
+  const readJson = path => JSON.parse(readFileSync(path, "utf8"));
+  const archivedLayout = readJson(archive);
+  assert.equal(archivedLayout.id, rejected);
   const review = JSON.parse(readFileSync(resolve(production, "review", rejected + ".json"), "utf8"));
   assert.equal(review.admitted, false);
-  const cataloguePaths = ["app/game/data/userHunterVariants.json", "app/game/data/producedArsenal.json"].map(path => resolve(root, path));
-  const before = cataloguePaths.map(path => readFileSync(path));
-  const result = spawnSync(process.env.PYTHON || "python3", ["scripts/build-user-variants-series03.py", "--only", rejected, "--no-aggregate"], {
-    cwd: root, encoding: "utf8", timeout: 20000,
-  });
-  assert.notEqual(result.status, 0, "Explicit selection of rejected artwork must fail");
-  assert.match(result.stderr, /No reviewed layout for selected subject: series03-white-mask-red-streaks/);
-  assert.ok(!existsSync(resolve(production, "compiled", rejected + ".json")));
-  assert.ok(!existsSync(resolve(root, "public/assets/user-variants", rejected)));
-  assert.ok(!existsSync(resolve(root, "public/assets/user-variants", rejected + "-ref.webp")));
-  assert.ok(!readdirSync(resolve(root, "public/assets/produced-arsenal")).some(name => name.startsWith("user-" + rejected + "-")));
-  cataloguePaths.forEach((path, index) => assert.deepEqual(readFileSync(path), before[index]));
+  assert.equal(resolve(root, review.rejectedLayout.path), archive);
+  assert.equal(hash(archive), review.rejectedLayout.sha256, "Keep the rejected layout's original bytes");
+  const archivedCompiled = readJson(resolve(production, "review/pending", rejected, "compiled-rejected.json"));
+  const rejectedKit = resolve(production, "generated", rejected + "-kit-v2-rejected.png");
+  assert.equal(hash(rejectedKit), archivedCompiled.verification.sourceKitSha256,
+    "The rejected semi-opaque master remains the source of the historical rejected export");
+  const activeLayoutPath = resolve(production, "layouts", rejected + ".json");
+  const activeLayout = readJson(activeLayoutPath);
+  const activeCompiled = readJson(resolve(production, "compiled", rejected + ".json"));
+  const activeKit = resolve(production, "generated", rejected + "-kit.png");
+  const versionedKit = resolve(production, "generated", rejected + "-kit-v3-background-extracted.png");
+  assert.notEqual(activeLayoutPath, archive);
+  assert.notDeepEqual(activeLayout, archivedLayout, "The rejected layout is not restored as the active layout");
+  assert.equal(activeCompiled.verification.layoutSha256, hash(activeLayoutPath));
+  assert.notEqual(activeCompiled.verification.layoutSha256, hash(archive));
+  assert.equal(hash(activeKit), hash(versionedKit));
+  assert.notEqual(hash(activeKit), hash(rejectedKit), "Admission requires the distinct source revision");
+  assert.equal(activeCompiled.verification.sourceKitSha256, hash(versionedKit));
 });
 
 const setup = String.raw`
@@ -95,6 +103,64 @@ function python(code) {
   });
   assert.equal(result.status, 0, `${result.error ?? ""}\n${result.stdout}\n${result.stderr}`);
 }
+
+test("explicit CLI selection without a reviewed layout fails without writing any fixture file", () => {
+  python(String.raw`
+import sys
+with tempfile.TemporaryDirectory() as directory:
+    fixtures(directory)
+    ident='series03-fixture-1'
+    (m.PROD/'layouts'/(ident+'.json')).unlink()
+    before={path.relative_to(m.ROOT).as_posix():path.read_bytes() for path in m.ROOT.rglob('*') if path.is_file()}
+    argv=sys.argv
+    try:
+        sys.argv=['build-user-variants-series03.py','--only',ident,'--no-aggregate']
+        rejects(m.main,'No reviewed layout for selected subject: '+ident)
+    finally:
+        sys.argv=argv
+    after={path.relative_to(m.ROOT).as_posix():path.read_bytes() for path in m.ROOT.rglob('*') if path.is_file()}
+    assert after==before
+    assert not (m.PROD/'compiled').exists()
+    assert not m.PUBLIC.exists()
+`);
+});
+
+test("the new clothed source exports fifteen body segments and fourteen distinct native equipment pieces", () => {
+  python(String.raw`
+import numpy as np
+ident='series03-white-mask-red-streaks'
+production=repo/'production/user-variants-series03'
+layout=m.load(production/'layouts'/(ident+'.json'))
+compiled=m.load(production/'compiled'/(ident+'.json'))
+native=Image.open(production/'generated'/(ident+'-kit-v3-background-extracted.png')).convert('RGBA')
+previous=Image.open(production/'generated'/(ident+'-kit-v2-rejected.png')).convert('RGBA')
+assert np.any(np.asarray(native)[:,:,3]==0), 'The native source has a real transparent background'
+assert not np.any(np.asarray(previous)[:,:,3]==0), 'Keep the earlier semi-opaque source as historical evidence'
+source=m.legacy.clean(native,layout.get('alphaCutoff',16))
+expected,_=m.legacy.crop(source,layout['body'],polygon=layout.get('bodyPolygon'))
+body=Image.open(repo/'public/assets/user-variants'/ident/'body-source.png').convert('RGBA')
+assert np.array_equal(np.asarray(expected),np.asarray(body)), 'The body is extracted from the reviewed clothed source'
+pixels=np.asarray(body)
+assert np.any(pixels[:,:,3]==0) and np.any(pixels[:,:,3]==255)
+assert not np.any(pixels[pixels[:,:,3]==0,:3]), 'Transparent output pixels retain no background RGB'
+m.validate_character(compiled,ident)
+anatomy=[part for part in compiled['parts'] if not part['removable']]
+gear=[part for part in compiled['parts'] if part['removable']]
+assert len(anatomy)==15 and len(gear)==14
+assert len({part['id'] for part in compiled['parts']})==29
+assert len({part['slot'] for part in compiled['parts']})==29
+assert len(set(compiled['variant']['defaultPartIds']))==29
+assert compiled['verification']['bodyReconstructionMaxRGBAError']==0
+assert compiled['variant']['weaponEntryIds']==[] and compiled['weapons']==[] and compiled['weaponAssets']==[]
+for slot in ('dreads','knee-back','knee-front'):
+    definition=next(item for item in layout['gear'] if item['slot']==slot)
+    assert definition.get('rotationDegrees',0)==0
+    piece,bounds=m.legacy.crop(source,definition['crop'],primary=not definition.get('keepDisconnected',False),polygon=definition.get('polygon'))
+    exported=Image.open(repo/'public/assets/user-variants'/ident/(slot+'.png')).convert('RGBA')
+    assert np.array_equal(np.asarray(piece.crop(bounds)),np.asarray(exported)), slot+': exact native extraction'
+    assert next(part for part in gear if part['slot']==slot)['bone']==('head' if slot=='dreads' else 'legBackLower' if slot=='knee-back' else 'legFrontLower')
+`);
+});
 
 test("exporting a new complete body leaves catalogues untouched and preserves missing drawings as pending", () => {
   python(String.raw`

@@ -8284,6 +8284,114 @@
         "series03-wide-bone-hat-greave-front"
       ],
       "weaponEntryIds": []
+    },
+    {
+      "id": "series03-white-mask-red-streaks",
+      "name": "Masque blanc à deux ouvertures, yeux rouges",
+      "referenceId": "series03-white-mask-red-streaks-ref",
+      "description": "Masque blanc à deux ouvertures, yeux rouges.",
+      "fullBodySrc": "/assets/user-variants/series03-white-mask-red-streaks/full.png",
+      "referenceSrc": "/assets/user-variants/series03-white-mask-red-streaks-ref.webp",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128.0,
+          "y": 177.9
+        },
+        "torso": {
+          "x": 128.0,
+          "y": 177.9
+        },
+        "head": {
+          "x": 128.0,
+          "y": 88.98
+        },
+        "armBackUpper": {
+          "x": 97.74966,
+          "y": 102.66
+        },
+        "armBackLower": {
+          "x": 82.62449,
+          "y": 148.83
+        },
+        "handBack": {
+          "x": 70.24935,
+          "y": 195.0
+        },
+        "armFrontUpper": {
+          "x": 158.25034,
+          "y": 102.66
+        },
+        "armFrontLower": {
+          "x": 173.37551,
+          "y": 148.83
+        },
+        "handFront": {
+          "x": 185.75065,
+          "y": 195.0
+        },
+        "legBackUpper": {
+          "x": 111.49982,
+          "y": 195.0
+        },
+        "legBackLower": {
+          "x": 100.49969,
+          "y": 263.4
+        },
+        "footBack": {
+          "x": 94.99963,
+          "y": 342.06
+        },
+        "legFrontUpper": {
+          "x": 144.50018,
+          "y": 195.0
+        },
+        "legFrontLower": {
+          "x": 155.50031,
+          "y": 263.4
+        },
+        "footFront": {
+          "x": 161.00037,
+          "y": 342.06
+        }
+      },
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Référence utilisateur conservée. 1178 × 1232 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Reprise du 7 décembre : nouvelle édition native demandée uniquement pour détourer le fond du kit habillé antérieur. Les deux masters antérieurs sont conservés sans modification; aucun nouvel essai du prompt de corps refusé.; Sous-combinaison noire opaque et bottes simples permanentes. Ce vêtement reste porté après retrait des quatorze pièces; aucune anatomie sous la tenue ne se trouve dans ce lot.; Quinze segments corporels articulés extraits de la base habillée entière. Masque, dreadlocks, plastron, deux épaulières, deux gantelets, ceinture, deux cuissards, deux genouillères et deux jambières sont indépendants.; Aucune arme indépendante ajoutée : aucune arme tenue complète ne figure dans la référence.; L’origine exacte du portrait reste non vérifiée. Le visage sous le masque, les jambes et les pieds hors cadre, la pose neutre et les surfaces cachées sont des reconstructions.; Normalisation technique native : alpha inférieur à 16 mis à zéro, alpha supérieur à 240 rendu opaque; recadrages des silhouettes sans repeindre le contenu.; Ratios des équipements conservés à l’export avec une échelle uniforme. Fidélité 1:1 non certifiée; statut generated-unvalidated.; Calage revu sur le personnage équipé du même master; les pièces ne sont pas des découpes de la photo utilisateur. La forme du visage reconstruit impose un masque légèrement agrandi pour couvrir les mandibules.; Les deux coques de genou sont découpées par contours natifs sur la silhouette équipée du kit reçu : aucune peinture, aucun fragment de peau ou de sous-combinaison extérieur aux coques ajouté.",
+      "defaultPartIds": [
+        "series03-white-mask-red-streaks-head",
+        "series03-white-mask-red-streaks-torso",
+        "series03-white-mask-red-streaks-pelvis",
+        "series03-white-mask-red-streaks-upper-arm-back",
+        "series03-white-mask-red-streaks-upper-arm-front",
+        "series03-white-mask-red-streaks-forearm-back",
+        "series03-white-mask-red-streaks-forearm-front",
+        "series03-white-mask-red-streaks-hand-back",
+        "series03-white-mask-red-streaks-hand-front",
+        "series03-white-mask-red-streaks-thigh-back",
+        "series03-white-mask-red-streaks-thigh-front",
+        "series03-white-mask-red-streaks-shin-back",
+        "series03-white-mask-red-streaks-shin-front",
+        "series03-white-mask-red-streaks-foot-back",
+        "series03-white-mask-red-streaks-foot-front",
+        "series03-white-mask-red-streaks-mask",
+        "series03-white-mask-red-streaks-dreads",
+        "series03-white-mask-red-streaks-chest",
+        "series03-white-mask-red-streaks-shoulder-back",
+        "series03-white-mask-red-streaks-shoulder-front",
+        "series03-white-mask-red-streaks-gauntlet-back",
+        "series03-white-mask-red-streaks-gauntlet-front",
+        "series03-white-mask-red-streaks-belt",
+        "series03-white-mask-red-streaks-thigh-armor-back",
+        "series03-white-mask-red-streaks-thigh-armor-front",
+        "series03-white-mask-red-streaks-greave-back",
+        "series03-white-mask-red-streaks-greave-front",
+        "series03-white-mask-red-streaks-knee-back",
+        "series03-white-mask-red-streaks-knee-front"
+      ],
+      "weaponEntryIds": []
     }
   ],
   "parts": [
@@ -43667,6 +43775,903 @@
         "height": 120.0
       },
       "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-head",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 97.83385,
+        "y": 24.0,
+        "width": 59.28,
+        "height": 75.41538
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-torso",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 87.66154,
+        "y": 78.72,
+        "width": 81.02769,
+        "height": 113.64923
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-pelvis",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 92.57231,
+        "y": 160.09846,
+        "width": 70.85538,
+        "height": 78.57231
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-upper-arm-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 73.98154,
+        "y": 89.24308,
+        "width": 34.37538,
+        "height": 68.75077
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-upper-arm-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 147.99385,
+        "y": 89.59385,
+        "width": 33.32308,
+        "height": 68.4
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-forearm-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 60.65231,
+        "y": 140.10462,
+        "width": 31.21846,
+        "height": 61.38462
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-forearm-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 162.37538,
+        "y": 140.10462,
+        "width": 32.62154,
+        "height": 61.38462
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-hand-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 59.24923,
+        "y": 188.86154,
+        "width": 19.99385,
+        "height": 41.04
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-hand-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 177.10769,
+        "y": 188.86154,
+        "width": 19.64308,
+        "height": 41.04
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-thigh-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 90.11692,
+        "y": 182.19692,
+        "width": 27.00923,
+        "height": 92.25231
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-thigh-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 138.87385,
+        "y": 182.19692,
+        "width": 27.00923,
+        "height": 92.25231
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-shin-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 80.29538,
+        "y": 252.70154,
+        "width": 31.21846,
+        "height": 97.16308
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-shin-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 143.78462,
+        "y": 252.70154,
+        "width": 31.92,
+        "height": 97.16308
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-foot-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 72.57846,
+        "y": 334.78154,
+        "width": 26.30769,
+        "height": 31.21846
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-foot-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 156.06154,
+        "y": 334.78154,
+        "width": 29.11385,
+        "height": 30.86769
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-white-mask-red-streaks-mask",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "mask",
+      "name": "Masque blanc à deux ouvertures et stries rouges",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 96.78154,
+        "y": 22.94769,
+        "width": 59.46942,
+        "height": 68.40702
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-dreads",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "dreads",
+      "name": "Dreadlocks sombres segmentées",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 90.46769,
+        "y": 22.59692,
+        "width": 73.99126,
+        "height": 97.04382
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-chest",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "chest",
+      "name": "Plastron sombre aux témoins rouges",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 97.83385,
+        "y": 86.43692,
+        "width": 64.39071,
+        "height": 86.66806
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-shoulder-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche à étages pointus",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 70.12308,
+        "y": 81.87692,
+        "width": 44.60732,
+        "height": 49.72154
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-shoulder-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "shoulder-front",
+      "name": "Épaulière droite à étages pointus",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 147.29231,
+        "y": 81.87692,
+        "width": 44.60732,
+        "height": 49.15329
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-gauntlet-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche à barre rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 60.75951,
+        "y": 152.74586,
+        "width": 27.84713,
+        "height": 47.32673
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-gauntlet-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit à barre rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 167.42018,
+        "y": 152.24653,
+        "width": 28.14426,
+        "height": 47.62386
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-belt",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "belt",
+      "name": "Ceinture à boîtiers",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 94.67692,
+        "y": 162.55385,
+        "width": 66.44271,
+        "height": 20.99705
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-thigh-armor-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard gauche à strie rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 82.41615,
+        "y": 181.21934,
+        "width": 39.95539,
+        "height": 61.23517
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-thigh-armor-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard droit à strie rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 134.92821,
+        "y": 181.61307,
+        "width": 38.05742,
+        "height": 59.04464
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-greave-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "greave-back",
+      "name": "Jambière gauche noire et rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 75.55551,
+        "y": 280.4356,
+        "width": 35.43667,
+        "height": 66.95033
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-greave-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "greave-front",
+      "name": "Jambière droite noire et rouge",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 142.94185,
+        "y": 282.22363,
+        "width": 34.65784,
+        "height": 65.4789
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-knee-back",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "knee-back",
+      "name": "Genouillère gauche extraite du personnage équipé",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 92.22154,
+        "y": 249.54462,
+        "width": 20.69538,
+        "height": 26.30769
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-white-mask-red-streaks-knee-front",
+      "variantId": "series03-white-mask-red-streaks",
+      "slot": "knee-front",
+      "name": "Genouillère droite extraite du personnage équipé",
+      "src": "/assets/user-variants/series03-white-mask-red-streaks/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 142.03077,
+        "y": 249.89538,
+        "width": 22.09846,
+        "height": 26.65846
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-mask",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "mask",
+      "name": "Exiled — biomask gravé à double crête",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 95.90134,
+        "y": 16.0,
+        "width": 74.19732,
+        "height": 87.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-dreads",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "dreads",
+      "name": "Exiled — dreadlocks bleu-noir à bagues",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 79.0,
+        "y": 18.0,
+        "width": 108.0,
+        "height": 117.6
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-chest",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "chest",
+      "name": "Exiled — plastron gravé et pendentif",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 82.0,
+        "y": 102.64234,
+        "width": 90.0,
+        "height": 86.71533
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-backpack",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "backpack",
+      "name": "Exiled — canon d’épaule porté",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 141.33055,
+        "y": 67.49451,
+        "width": 54.63736,
+        "height": 66.48352
+      },
+      "removable": true,
+      "carriedWeaponEntryId": "user-series03-bronze-engraved-equipment-weapon-3"
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-shoulder-back",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "shoulder-back",
+      "name": "Exiled — épaulière sculptée arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 67.0,
+        "y": 92.79612,
+        "width": 42.0,
+        "height": 42.40777
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-shoulder-front",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "shoulder-front",
+      "name": "Exiled — épaulière gravée avant",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 139.0,
+        "y": 105.02326,
+        "width": 44.0,
+        "height": 41.95349
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-gauntlet-back",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "gauntlet-back",
+      "name": "Exiled — gantelet ordinateur arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 22.45516,
+        "y": 152.5,
+        "width": 55.08969,
+        "height": 63.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-gauntlet-front",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "gauntlet-front",
+      "name": "Exiled — gantelet avant à témoin rouge",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 177.93038,
+        "y": 157.5,
+        "width": 40.13924,
+        "height": 63.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-belt",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "belt",
+      "name": "Exiled — ceinture tressée à anneaux",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 86.0,
+        "y": 177.68,
+        "width": 82.0,
+        "height": 42.64
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-loincloth",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "loincloth",
+      "name": "Exiled — crâne ventral et plaques gravées",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 103.90921,
+        "y": 202.0,
+        "width": 46.18158,
+        "height": 109.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-thigh-armor-back",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "thigh-armor-back",
+      "name": "Exiled — cuissard gravé arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 82.50199,
+        "y": 218.0,
+        "width": 50.99602,
+        "height": 64.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-thigh-armor-front",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "thigh-armor-front",
+      "name": "Exiled — cuissard gravé avant",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 128.13944,
+        "y": 218.0,
+        "width": 49.72112,
+        "height": 64.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-greave-back",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "greave-back",
+      "name": "Exiled — jambière arrière reconstituée",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 66.70992,
+        "y": 284.0,
+        "width": 28.58015,
+        "height": 64.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-greave-front",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "greave-front",
+      "name": "Exiled — jambière avant reconstituée",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 157.6124,
+        "y": 286.0,
+        "width": 28.77519,
+        "height": 64.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-head-crown",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "head-crown",
+      "name": "Adaptation de coiffe de chitine verte",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/head-crown.png",
+      "bone": "head",
+      "z": 68,
+      "placement": {
+        "x": 98.40541,
+        "y": 11.0,
+        "width": 69.18919,
+        "height": 64.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-dreads",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "dreads",
+      "name": "Dreadlocks à bagues dorées",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 81.0,
+        "y": 16.0,
+        "width": 104.0,
+        "height": 125.66667
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-chest",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "chest",
+      "name": "Cage pectorale verte creuse",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 85.0,
+        "y": 109.95455,
+        "width": 84.0,
+        "height": 82.09091
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-shoulder-back",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "shoulder-back",
+      "name": "Épaulière de chitine arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 66.5,
+        "y": 91.48498,
+        "width": 43.0,
+        "height": 45.03004
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-shoulder-front",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "shoulder-front",
+      "name": "Épaulière de chitine avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 139.5,
+        "y": 102.37768,
+        "width": 43.0,
+        "height": 47.24464
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-gauntlet-back",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "gauntlet-back",
+      "name": "Gantelet de chitine arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 31.4251,
+        "y": 151.24291,
+        "width": 37.1498,
+        "height": 65.51417
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-gauntlet-front",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "gauntlet-front",
+      "name": "Gantelet de chitine avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 170.84298,
+        "y": 154.15702,
+        "width": 54.31405,
+        "height": 69.68595
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-belt",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "belt",
+      "name": "Ceinture verte à boucles",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 88.0,
+        "y": 185.52013,
+        "width": 78.0,
+        "height": 26.95973
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-loincloth",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "loincloth",
+      "name": "Tablier protecteur de chitine articulée",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 100.26337,
+        "y": 202.0,
+        "width": 53.47325,
+        "height": 89.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-thigh-armor-back",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard de chitine arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 73.32,
+        "y": 204.76,
+        "width": 45.36,
+        "height": 74.48
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-thigh-armor-front",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard de chitine avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 138.04,
+        "y": 207.76,
+        "width": 45.92,
+        "height": 74.48
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-greave-back",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "greave-back",
+      "name": "Genouillère et jambière de chitine arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 55.07341,
+        "y": 270.31349,
+        "width": 51.85317,
+        "height": 79.37302
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment-greave-front",
+      "variantId": "series03-green-chitin-warrior-equipment",
+      "slot": "greave-front",
+      "name": "Genouillère et jambière de chitine avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior-equipment/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 151.88189,
+        "y": 273.77559,
+        "width": 40.23622,
+        "height": 76.44882
+      },
+      "removable": true
     }
   ],
   "accessoryCollections": [
@@ -43717,6 +44722,34 @@
       "artStatus": "generated-unvalidated",
       "fidelityNote": "Deux accessoires indépendants provenant du portrait : biomask blanc ajouré à défenses et dreadlocks sombres à manchons ivoire. Aucun corps, plastron ou arme supplémentaire n’est inféré de ce seul portrait. Les évents longitudinaux, les raccords circulaires à accents rouges, le museau pointu et les matériaux des bagues sont repris. Le kit reconstitue une vue frontale symétrique depuis un trois-quarts : l’angle et la courbure des longues défenses, les incisions et la distribution des dreadlocks diffèrent visiblement. Revers et attaches cachées non attestés ; fidélité 1:1 non certifiée. Masque entier et coiffure creuse extraits sans étirement. Masque de 84 pixels de haut, centre X133 et bord inférieur Y101 dans le rig historique ; les deux pièces suivent la tête et restent échangeables séparément.",
       "weaponEntryIds": []
+    },
+    {
+      "id": "series03-bronze-engraved-equipment",
+      "name": "Exiled Predator — équipements gravés",
+      "referenceId": "series03-bronze-engraved-ref",
+      "referenceSrc": "/assets/user-variants/series03-bronze-engraved-ref.webp",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Identification Exiled Predator confirmée par le modèle et le rendu officiel IllFonic ; identifiant technique historique conservé. Collection d’équipements utilisables sur le rig existant et étude équipée fixe ; aucun nouveau corps modulaire Exiled n’est déclaré. Masque, matériaux, ornements et Hook rapprochés de deux vues officielles/utilisateur. Bas des jambes, pieds, pose frontale et parties cachées reconstruits ; fidélité artistique 1:1 non certifiée. Les zones de filet contenant une surface pleine ont été exclues par contour du plastron et du tablier. Aucun filet ajouré autonome n’est livré. Une seule des deux unités de lames répétées sur la planche est retenue. La manchette de cette unité est exclue ; les deux lames ne créent qu’un modèle. Chaque équipement conserve un facteur d’échelle uniforme. Le canon porté et le modèle actif sont reliés pour éviter leur double affichage. Les ancrages restent un calage à contrôler artistiquement. Le canon porté reprend exactement le même recadrage natif que l’arme 3, avec un reflet horizontal des pixels RGBA sans rééchantillonnage. Son pivot après reflet est [0.36, 0.88], correspondant au pivot [0.64, 0.88] de l’arme, et les deux attaches visent armFrontUpper en [161, 126]. La hauteur portée vaut 66 × 275 / 273 : le canevas natif mesure 275 pixels de haut et la silhouette alpha ≥ 128 mesure 273 pixels, utilisés pour l’échelle de l’arme active. Épaule, orientation, pivot et échelle sont ainsi identiques au repos. Les sources et archives natives restent inchangées.",
+      "weaponEntryIds": [
+        "user-series03-bronze-engraved-equipment-weapon-1",
+        "user-series03-bronze-engraved-equipment-weapon-2",
+        "user-series03-bronze-engraved-equipment-weapon-3"
+      ],
+      "equippedStudySrc": "/assets/user-variants/series03-bronze-engraved-equipment/equipped-study.png"
+    },
+    {
+      "id": "series03-green-chitin-warrior-equipment",
+      "name": "Chitine verte — équipements",
+      "referenceId": "series03-green-chitin-warrior-ref",
+      "referenceSrc": "/assets/user-variants/series03-green-chitin-warrior-ref.webp",
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Collection de treize équipements et trois armes issue de la référence du sujet 12. Aucun corps nouveau n’est admis; la figure entièrement équipée est une étude fixe distincte. Les images natives et la planche d’équipements sont de nouvelles créations. Les refus historiques du kit anatomique restent conservés; aucune reprise de ce prompt ni génération de sous-corps n’est incluse. Les armures de la planche sont creuses, sans peau ou membre attaché. Les matériaux rouges du carter de canon sont conservés comme éléments de ce carter; aucun filet avec peau n’est extrait. La plaque crânienne est proposée comme coiffe accessoire; le caractère amovible de la couronne organique visible dans la référence n’est pas établi. Le masque et le visage ne sont pas inventés comme pièces séparées. Chaque genouillère et sa jambière restent regroupées par côté. Le tablier protecteur est autonome. Aucun nouveau cycle animé n’est déclaré. Le canon figure seulement dans les trois modèles d’armes, sans seconde pièce backpack cosmétique. Son ancrage est armBackUpper; miroir horizontal et rotation de -18 degrés orientent l’axe peint vers +X. Pivot et bouche sont des mesures de travail sur le dessin, à revoir dans le jeu. Les échelles sont uniformes, sans déformation des pixels sources. Les attaches sont calées sur le rig natif historique, en prenant la collection Radiant comme exemple d’intégration; les proportions et placements restent à valider artistiquement. Fidélité 1:1 non certifiée; création générée non validée. La source ne confirme pas d’identité canonique. Les équipements séparés proviennent d’une seconde image et ne sont pas des découpes de surfaces cachées du corps.",
+      "weaponEntryIds": [
+        "user-series03-green-chitin-warrior-equipment-weapon-1",
+        "user-series03-green-chitin-warrior-equipment-weapon-2",
+        "user-series03-green-chitin-warrior-equipment-weapon-3"
+      ],
+      "equippedStudySrc": "/assets/user-variants/series03-green-chitin-warrior-equipment/equipped-study.png"
     }
   ]
 }

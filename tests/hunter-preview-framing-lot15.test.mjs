@@ -34,6 +34,8 @@ const bundle = await build({
   } }],
 });
 const api = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
+const COLLECTION_CANNONS = ["user-series03-bronze-engraved-equipment-weapon-3", "user-series03-green-chitin-warrior-equipment-weapon-1"];
+const EQUIPMENT_BODY_ID = "ref01-comic-blue-dreads";
 function nodes(tree) {
   if (Array.isArray(tree)) return tree.flatMap(nodes);
   if (!tree || typeof tree !== "object") return [];
@@ -113,6 +115,58 @@ function assertNativeContained(tree, entry, visual, viewport) {
   }
 }
 
+function cannonOwnerAppearance(entry) {
+  const variants = api.USER_HUNTER_VARIANTS.filter(item => item.weaponEntryIds.includes(entry.id));
+  const collections = api.USER_HUNTER_ACCESSORY_COLLECTIONS.filter(item => item.weaponEntryIds?.includes(entry.id));
+  assert.equal(variants.length + collections.length, 1, `${entry.id}: exactly one native owner`);
+  const collection = collections[0];
+  const variant = variants[0] ?? api.userHunterVariantById(EQUIPMENT_BODY_ID);
+  assert.ok(variant, `${entry.id}: an existing native body must be available`);
+  let appearance = api.selectUserHunterVariant(api.defaultSave().appearance, variant.id);
+  if (collection) {
+    const body = api.userHunterVariantParts(appearance).filter(part => !part.removable);
+    assert.equal(body.length, 15, `${entry.id}: borrow all native body segments`);
+    for (const part of api.userHunterVariantParts(appearance).filter(part => part.removable)) {
+      appearance = api.selectUserHunterPart(appearance, part.slot, null);
+    }
+    const equipment = api.USER_HUNTER_PARTS.filter(part => part.variantId === collection.id);
+    assert.ok(equipment.length > 0, `${entry.id}: collection equipment must be present`);
+    for (const part of equipment) {
+      assert.ok(part.removable && !api.USER_HUNTER_BODY_SLOTS.includes(part.slot), part.id);
+      appearance = api.selectUserHunterPart(appearance, part.slot, part.id);
+    }
+    const selected = api.userHunterVariantParts(appearance);
+    assert.deepEqual(selected.filter(part => !part.removable).map(part => part.id).sort(), body.map(part => part.id).sort());
+    assert.deepEqual(selected.filter(part => part.removable).map(part => part.id).sort(), equipment.map(part => part.id).sort());
+    assert.equal(appearance.userVariant.variantId, EQUIPMENT_BODY_ID, "Equipment does not create its own body preset");
+  }
+  return { appearance, variant, collection };
+}
+
+function assertNativeUserPartsContained(tree, appearance, entry, viewport) {
+  const camera = nodes(tree).find(node => node.props?.["data-hunter-rig-camera"] !== undefined);
+  assert.ok(camera, entry.id);
+  for (const part of api.userHunterVariantParts(appearance)) {
+    const slot = `user-variant-${part.slot}`;
+    const layer = nodes(tree).find(node => node.props?.["data-rig-placement"] === slot);
+    if (part.carriedWeaponEntryId === entry.id) {
+      assert.equal(layer, undefined, `${entry.id}: its active cannon replaces its exact carried image`);
+      continue;
+    }
+    assert.ok(layer, `${entry.id}:${part.id}: native body or equipment is rendered`);
+    const image = nodes(layer).find(node => node.type === "img");
+    assert.equal(image.props.src, part.src, `${entry.id}:${part.id}: original native image`);
+    const style = image.props.style;
+    const rectangle = { x: parseFloat(style.left) * 256 / 100, y: parseFloat(style.top) * 384 / 100,
+      width: parseFloat(style.width) * 256 / 100, height: parseFloat(style.height) * 384 / 100 };
+    const q = api.multiplyAffine(matrix(camera.props.style.transform), matrix(layer.props.style.transform));
+    const contained = api.transformHunterPreviewBounds(rectangle, q);
+    assert.ok(contained.x >= -1e-4 && contained.y >= -1e-4
+      && contained.x + contained.width <= viewport.width + 1e-4
+      && contained.y + contained.height <= viewport.height + 1e-4, `${entry.id}:${part.id}: native layer remains in frame`);
+  }
+}
+
 test("LOT15 long equipped native weapons remain whole in narrow and short preview frames on both sides", () => {
   for (const id of ["bad-blood-deluxe-sword-neca", "bad-blood-ultimate-spear-neca", "viking-battle-axe-phg", "valkyrie-norse-hammer-phg"])
     for (const facing of [-1, 1]) for (const viewport of [{width:240,height:320}, {width:300,height:450}, {width:420,height:260}]) {
@@ -161,17 +215,21 @@ test("user-reference body parts stay inside the inspection camera through all si
   }
 });
 
-test("every complete user-reference and series03 cannon fits its own character preview at the authored size", () => {
+test("every complete user-reference and series03 cannon fits its character or collection on an existing body at the authored size", t => {
   const entries = api.PRODUCED_ARSENAL.filter(entry => (entry.id.startsWith("user-ref") || entry.id.startsWith("user-series03-"))
     && entry.binding.id === "plasma-caster");
   assert.ok(entries.length > 0);
+  for (const id of COLLECTION_CANNONS) assert.ok(entries.some(entry => entry.id === id), `${id}: collection cannon remains covered`);
+  const collectionIds = new Set();
   for (const entry of entries) for (const facing of [-1, 1]) for (const viewport of [{ width: 180, height: 260 }, { width: 384, height: 576 }]) {
-    const variant = api.USER_HUNTER_VARIANTS.find(item => item.weaponEntryIds.includes(entry.id));
-    const appearance = api.selectUserHunterVariant(api.defaultSave().appearance, variant.id);
+    const { appearance, variant, collection } = cannonOwnerAppearance(entry);
+    if (collection) collectionIds.add(collection.id);
     const view = previewFor(entry.id, facing, viewport, { appearance });
     assertNativeContained(view.tree, view.entry, view.visual, viewport);
+    assertNativeUserPartsContained(view.tree, appearance, entry, viewport);
     assert.equal(view.tree.props["data-user-variant"], variant.id);
   }
+  t.diagnostic(`${entries.length} complete cannons, including ${collectionIds.size} equipment collections, ${entries.length * 4} framed body-and-equipment cases`);
 });
 
 test("LOT15 every selected native model and paired piece fits, including belt gear and aimed firearms", () => {

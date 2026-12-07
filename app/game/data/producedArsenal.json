@@ -6708,6 +6708,235 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-1.png",
+      "width": 348,
+      "height": 231,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 346,
+        "height": 229
+      },
+      "pivot": {
+        "x": 271.44,
+        "y": 150.15
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "84a60d3098f5b9d0f01ad48c698224271738c70053b714ebe960951eb302cef9",
+      "bytes": 96536,
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png",
+      "width": 66,
+      "height": 209,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 65,
+        "height": 208
+      },
+      "pivot": {
+        "x": 33.0,
+        "y": 5.2250000000000005
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 212,
+          "y": 216
+        },
+        "longSideRigPx": 75,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "cc24214e5f418cd1f7b3d48bc2752d306c1846186db42f18e57247428743f3d4",
+      "bytes": 22570,
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-3.png",
+      "width": 226,
+      "height": 275,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 225,
+        "height": 273
+      },
+      "pivot": {
+        "x": 144.64000000000001,
+        "y": 242.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 151,
+          "y": 32
+        },
+        "longSideRigPx": 66,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true,
+        "shoulderBone": "armFrontUpper"
+      },
+      "sha256": "e97101e60248f742c64a0fa8d9a3ef93688284b5210348c09d10aac3225fd72a",
+      "bytes": 85142,
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 108.47999999999999,
+        "y": 33.0
+      }
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-1.png",
+      "width": 282,
+      "height": 188,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 281,
+        "height": 186
+      },
+      "pivot": {
+        "x": 155.10000000000002,
+        "y": 159.79999999999998
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 88,
+          "y": 114
+        },
+        "longSideRigPx": 66,
+        "rotationDegrees": -18,
+        "status": "working-placement",
+        "flipX": true,
+        "shoulderBone": "armBackUpper"
+      },
+      "sha256": "a04a566e37ece40fa6f15506b3897157c48e3c4ec50c05644cd256f1692c9577",
+      "bytes": 80461,
+      "referenceIds": [
+        "series03-green-chitin-warrior-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 23.970000000000002,
+        "y": 127.84
+      }
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-2.png",
+      "width": 242,
+      "height": 235,
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "width": 239,
+        "height": 232
+      },
+      "pivot": {
+        "x": 200.85999999999999,
+        "y": 30.55
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 198,
+          "y": 211
+        },
+        "longSideRigPx": 54,
+        "rotationDegrees": -134,
+        "status": "working-placement"
+      },
+      "sha256": "a4cf725617ce1e3818f7b112a0e147bbfc624dc3ca4c2f418d5f888d37089266",
+      "bytes": 39924,
+      "referenceIds": [
+        "series03-green-chitin-warrior-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-green-chitin-warrior-equipment-weapon-3.png",
+      "width": 275,
+      "height": 253,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 273,
+        "height": 251
+      },
+      "pivot": {
+        "x": 236.5,
+        "y": 35.42
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 94,
+        "rotationDegrees": -137,
+        "status": "working-placement"
+      },
+      "sha256": "17f3181c9376e293950dfdcebc6953feb74aa02c2f8d0865ad767248b0325b0c",
+      "bytes": 46967,
+      "referenceIds": [
+        "series03-green-chitin-warrior-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ],
   "entries": [
@@ -11095,6 +11324,168 @@
       ],
       "grouping": "single-component",
       "note": "Adaptation de la référence utilisateur fb3bf39ee07bf8fcf3847b20253884b7.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-1",
+      "label": "Exiled — Hook gravé · Exiled Predator — armure gravée",
+      "family": "hook",
+      "character": "Exiled Predator — armure gravée",
+      "binding": {
+        "kind": "weapon",
+        "id": "hook"
+      },
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bronze-engraved-equipment-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-bronze-engraved-equipment-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4156ba5630cbb37075c28df2b51f7034.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-2",
+      "label": "Exiled — paire de lames de poignet · Exiled Predator — armure gravée",
+      "family": "wristblades",
+      "character": "Exiled Predator — armure gravée",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bronze-engraved-equipment-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-bronze-engraved-equipment-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4156ba5630cbb37075c28df2b51f7034.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-3",
+      "label": "Exiled — canon d’épaule · Exiled Predator — armure gravée",
+      "family": "plasma-caster",
+      "character": "Exiled Predator — armure gravée",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bronze-engraved-equipment-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-series03-bronze-engraved-equipment-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4156ba5630cbb37075c28df2b51f7034.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-1",
+      "label": "Canon d'épaule à carter de chitine · Armure chitine verte et chair rouge",
+      "family": "plasma-caster",
+      "character": "Armure chitine verte et chair rouge",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-green-chitin-warrior-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-green-chitin-warrior-equipment-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-green-chitin-warrior-equipment-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3dd93bfd7fe59b6c532c3ba083d7aa5c.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-2",
+      "label": "Lame de poignet courbe à monture · Armure chitine verte et chair rouge",
+      "family": "wristblades",
+      "character": "Armure chitine verte et chair rouge",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-green-chitin-warrior-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-green-chitin-warrior-equipment-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-green-chitin-warrior-equipment-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3dd93bfd7fe59b6c532c3ba083d7aa5c.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-green-chitin-warrior-equipment-weapon-3",
+      "label": "Épée dentelée à pointe bleue · Armure chitine verte et chair rouge",
+      "family": "sword",
+      "character": "Armure chitine verte et chair rouge",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series03-green-chitin-warrior-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-green-chitin-warrior-equipment-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-series03-green-chitin-warrior-equipment-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3dd93bfd7fe59b6c532c3ba083d7aa5c.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

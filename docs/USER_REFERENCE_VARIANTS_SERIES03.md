@@ -2,15 +2,17 @@
 
 ## Résultat de la reprise du 7 décembre 2026
 
-Ce rapport décrit la branche `feat/user-variants-continuation-20261207`, proposée en PR brouillon vers `codex/bible-consolidation-20261203`. Les décomptes ci-dessous concernent cette branche de reprise.
+Ce rapport suit le lot initial de la branche `feat/user-variants-continuation-20261207` et sa continuation du 7 décembre 2026. Les décomptes ci-dessous décrivent l’agrégat courant ; les preuves du premier lot restent identifiées séparément.
 
-La reprise des références retrouvées ajoute **29 personnages complets assemblés**, **435 segments corporels**, **416 équipements de personnages** et **43 modèles d’armes avec leurs 43 PNG**. Trois collections indépendantes apportent **six accessoires** supplémentaires. Les personnages sont assemblés à partir de leurs pièces ; leurs images équipées fixes servent à la comparaison.
+La série 03 comprend désormais **30 personnages complets assemblés**, **450 segments corporels**, **430 équipements de personnages** et **49 modèles d’armes : 43 associés aux personnages et six aux collections**. Ses **cinq collections indépendantes regroupent 33 pièces** supplémentaires. Les personnages sont assemblés à partir de leurs pièces ; les études équipées fixes des collections ne créent pas de corps jouable.
 
-Le catalogue de variantes contient désormais **75 personnages, 2 211 pièces et cinq collections accessoires**. L’arsenal contient **157 modèles et 176 PNG**, les vues auxiliaires historiques expliquant la différence entre ces deux nombres. Les six morphologies natives du jeu sont distinctes de ce décompte. Les **46 personnages, 1 354 pièces, deux collections, 114 modèles d’armes et 133 PNG d’armes antérieurs** sont conservés, avec leurs valeurs et leur ordre.
+Le catalogue de variantes contient désormais **76 personnages, 2 267 pièces et sept collections accessoires**. L’arsenal contient **163 modèles et 182 PNG**, les vues auxiliaires historiques expliquant la différence entre ces deux nombres. Les six morphologies natives du jeu sont distinctes de ce décompte. Les **46 personnages, 1 354 pièces, deux collections, 114 modèles d’armes et 133 PNG d’armes antérieurs à la série 03** constituent le socle historique conservé.
 
-**La fidélité artistique 1:1 n’est pas certifiée.** Les sorties portent le statut `generated-unvalidated`. Les personnages complets issus de bustes ou de poses partielles comprennent des reconstructions ; cinq nouveaux sujets ne disposent pas d’une base exploitable et restent exclus du catalogue. Les vêtements permanents, ornements groupés et pièces encore manquantes sont précisés ci-dessous et dans chaque `fidelityNote`.
+La continuation ajoute le **sujet 9**, avec quinze segments corporels, quatorze équipements et aucune arme, ainsi que deux collections : **Exiled Predator, quatorze équipements et trois armes**, et **Chitine verte, treize équipements et trois armes**. Chacune de ces collections possède une étude entièrement équipée distincte. Le [rapport de continuation](../production/user-variants-series03/continuation-20261207/README.md) et son [relevé de vérification](../production/user-variants-series03/continuation-20261207/verification.json) consignent les sources, décisions et résultats propres à cette mise à jour.
 
-La [planche des 29 assemblages](../production/user-variants-series03/review/series03-assemblies-overview.png) permet de parcourir le lot. Les cinq comparatifs montrent, pour chaque sujet, **référence originale → assemblage modulaire → corps sans équipements amovibles** :
+**La fidélité artistique 1:1 n’est pas certifiée.** Les sorties portent le statut `generated-unvalidated`. Les personnages complets issus de bustes ou de poses partielles comprennent des reconstructions. Les sujets **6, 7, 12 et 29** restent sans corps modulaire admis ; les équipements des sujets 6 et 12 sont disponibles séparément. Les vêtements permanents, ornements groupés et pièces encore manquantes sont précisés ci-dessous et dans chaque `fidelityNote`.
+
+La [planche historique des 29 assemblages](../production/user-variants-series03/review/series03-assemblies-overview.png) et les cinq comparatifs appartiennent au **premier lot de 29 personnages**. Ils ne couvrent ni le trentième personnage ni les deux nouvelles collections. Les comparatifs historiques montrent **référence originale → assemblage modulaire → corps sans équipements amovibles** :
 
 - [Planche 1 : sources 1/2 à 10](../production/user-variants-series03/review/comparison-01.png).
 - [Planche 2 : sources 11 à 17](../production/user-variants-series03/review/comparison-02.png).
@@ -32,7 +34,7 @@ Chaque corps comporte tête, torse, bassin, hauts et bas des deux bras, mains, h
 
 Le système reste celui des familles d’armes existantes : les deux pistolets ou canons d’un sujet ont des modèles distincts, mais cette livraison ne crée pas de double tir simultané. Le bouclier et les trophées sont des objets visuels, sans nouvelle parade, attaque ou statistique. La queue du sujet 36 accompagne le bassin ; elle n’a pas de chaîne d’animation vertébrale dédiée.
 
-Les canons portés des sujets 11/13/14/18 possèdent un lien explicite vers leur modèle actif. Lorsque ce modèle est réellement affiché comme arme équipée, sa copie portée disparaît ; retirer l’arme rétablit la pièce cosmétique sélectionnée. Les autres sacs et supports restent visibles. Les deux canons de Narin conservent chacun leur épaule et le deuxième canon porté reste présent lorsque le premier est actif. Le DOM, le Canvas et le point de départ du tir partagent cet ancrage.
+Les canons portés des sujets 11/13/14/18 et de la collection Exiled possèdent un lien explicite vers leur modèle actif. Lorsque ce modèle est réellement affiché comme arme équipée, sa copie portée disparaît ; retirer l’arme rétablit la pièce cosmétique sélectionnée. Les autres sacs et supports restent visibles. La collection Chitine verte fournit son canon uniquement comme modèle d’arme, sans seconde pièce dorsale cosmétique. Les deux canons de Narin conservent chacun leur épaule et le deuxième canon porté reste présent lorsque le premier est actif. Le DOM, le Canvas et le point de départ du tir partagent cet ancrage.
 
 ## Personnages disponibles
 
@@ -45,6 +47,7 @@ Chaque ligne comprend **15 segments corporels**, en plus des équipements et arm
 | 4 | Chasseur à épée sortant des flammes | 16 | 2 | `series03-flame-armored-swordsman` |
 | 5 | Chasseur à couronne et deux pistolets | 15 | 2 | `series03-sun-crown-dual-pistols` |
 | 8 | Masque ivoire, fentes rouges | 14 | 1 | `series03-ivory-mask-red-slits` |
+| 9 | Masque blanc à stries rouges | 14 | 0 | `series03-white-mask-red-streaks` |
 | 10 | Masque mécanique à cornes latérales | 15 | 0 | `series03-horned-cybermask` |
 | 11 | Demi-masque mandibulaire et bras cybernétique | 16 | 2 | `series03-cyber-jawmask` |
 | 13 | Chasseur gris et rouge à chaîne | 15 | 2 | `series03-grey-red-chain` |
@@ -74,29 +77,35 @@ La référence 22 est un doublon exact de la 21. Les paires 1/2 et 38/39 sont de
 
 ## Collections indépendantes
 
-| Référence | Collection | Pièces disponibles |
-| --- | --- | --- |
-| 24 | Biomasque noir et bronze nervuré | Un masque |
-| 27 | Masque ivoire à gravures or | Masque, dreadlocks et amulette pectorale |
-| 28 | Masque blanc ajouré à défenses | Masque et dreadlocks |
+| Référence | Collection | Pièces disponibles | Armes | Étude équipée |
+| --- | --- | --- | ---: | --- |
+| 6 | Exiled Predator — équipements gravés | 14 équipements | 3 | Figure entièrement équipée, fixe |
+| 12 | Chitine verte — équipements | 13 équipements | 3 | Figure entièrement équipée, fixe |
+| 24 | Biomasque noir et bronze nervuré | Un masque | 0 | Aucune |
+| 27 | Masque ivoire à gravures or | Masque, dreadlocks et amulette pectorale | 0 | Aucune |
+| 28 | Masque blanc ajouré à défenses | Masque et dreadlocks | 0 | Aucune |
 
-Ces photographies décrivent des accessoires ou des portraits : aucun personnage entier n’est attribué à ces collections. Pour la référence 27, les pointes latérales appartiennent aux dreadlocks afin de ne pas les doubler sur le masque. Les trois crêtes et quatre crocs du masque restent groupés avec lui. Le nombre de pointes latérales et les gravures diffèrent de la source ; la vue frontale de la référence 28 est également une reconstruction depuis un trois-quarts.
+Les collections `series03-bronze-engraved-equipment` et `series03-green-chitin-warrior-equipment` restent liées aux sujets et références déjà inventoriés. Leurs pièces s’équipent sur un corps utilisateur existant ; leurs études fixes ne constituent pas des bases corporelles modulaires. Les trois armes Exiled sont le Hook, les lames de poignet et le canon plasma ; celles de Chitine verte sont le canon plasma, la lame de poignet et l’épée. Les familles et statistiques du jeu restent celles de l’arsenal existant.
+
+Les photographies 24/27/28 décrivent des accessoires ou des portraits : aucun personnage entier n’est attribué à ces collections. Pour la référence 27, les pointes latérales appartiennent aux dreadlocks afin de ne pas les doubler sur le masque. Les trois crêtes et quatre crocs du masque restent groupés avec lui. Le nombre de pointes latérales et les gravures diffèrent de la source ; la vue frontale de la référence 28 est également une reconstruction depuis un trois-quarts.
 
 ## Références, comics et attribution
 
-La récupération couvre **79 fichiers WEBP et un raccourci URL** : 39 anciens fichiers, dont une seconde vue du crâne caréné pâle, et 40 fichiers du nouveau lot. Après retrait d’un doublon exact, ce nouveau lot comprend **39 images uniques décrivant 37 sujets : 34 personnages et trois collections accessoires**. La [continuité des références](../production/user-variants-series03/review/reference-continuity.json) explicite le lien avec les séries précédentes ; les inventaires et les empreintes conservent les sources utilisées.
+La récupération couvre **79 fichiers WEBP et un raccourci URL** : 39 anciens fichiers, dont une seconde vue du crâne caréné pâle, et 40 fichiers du nouveau lot. Après retrait d’un doublon exact, ce nouveau lot comprend **39 images uniques décrivant 37 sujets : 34 personnages et trois collections accessoires**. Les deux collections ajoutées lors de la continuation proviennent des personnages 6 et 12 déjà inventoriés ; elles ne créent pas deux sujets de référence supplémentaires. La [continuité des références](../production/user-variants-series03/review/reference-continuity.json) explicite le lien avec les séries précédentes ; les inventaires et les empreintes conservent les sources utilisées.
 
 - **Références 1/2, chef à cape rouge :** les cases fournies correspondent à *Predator vs. Black Panther* (2024). Le [catalogue officiel Penguin Random House](https://www.penguinrandomhouse.com/books/769516/predator-vs-black-panther-by-benjamin-percy/) confirme la série, Benjamin Percy, Chris Allen/Sean Hill, Wakanda et le vibranium. Le nom propre du chasseur et le numéro exact de la case ne sont pas établis.
 - **Référence 4, chasseur dans les flammes :** forte correspondance visuelle avec le Super Predator de *Predator: The Last Hunt* (2024). Le [catalogue officiel Marvel/PRH](https://prhcomics.com/wp-content/uploads/2024/06/PREVIEWS2021034_July_2024_FINAL.pdf#page=104) établit la série et ses auteurs, Ed Brisson et Francesco Manna. La [reproduction secondaire de la case](https://www.avpcentral.com/last-hunt-super-predator) permet le rapprochement visuel ; le numéro exact et un éventuel nom propre restent non vérifiés.
 - **Référence 5, couronne et deux pistolets :** origine éditoriale et nom non identifiés avec certitude ; aucun nom de personnage canonique ne lui est attribué.
+- **Référence 6, armure bronze gravée :** identification **Exiled Predator** enregistrée dans l’[inventaire des références](../production/user-variants-series03/reference-inventory.json), à partir du [rendu officiel IllFonic](https://predator.illfonic.com/) et du [portfolio de Head Hoppers Studios](https://headhoppersstudios.artstation.com/projects/QXxAl8). Cette identification ne certifie pas la fidélité des équipements générés ni les surfaces absentes des vues.
+- **Référence 7, demi-masque et étoffe jade :** identification **Pirate Predator**, confirmée par le [portfolio de Pedro Varella](https://pedro-varella.artstation.com/projects/qQg8zy) et une vue officielle [IllFonic](https://predator.illfonic.com/). La vue complémentaire en pied est conservée avec les références de continuation ; aucun corps modulaire Pirate n’est admis.
 - Les inscriptions visibles **Dino Tomic, David Knapp, UZBEK85, ChuyCrown 2026, Joselu et Cults.DOOMLABS3D** servent de provenance locale. Elles ne certifient pas automatiquement l’auteur de chaque composant ni une identité canonique.
 - La couverture *Chris Allen Design Variant* a été comparée à l’ancien `series02-red-marked-blades` : cette identification est **rejetée**, car les deux designs diffèrent.
 
-Le [rapport de recherche](../production/user-variants-series03/review/comics-reference-audit.json) distingue les observations directes, les correspondances probables et les identités non résolues. Les noms du catalogue restent descriptifs.
+Le [rapport historique de recherche](../production/user-variants-series03/review/comics-reference-audit.json) distingue les observations directes, les correspondances probables et les identités non résolues. Les identifications Exiled et Pirate sont consignées dans l’inventaire et le rapport de continuation. Les autres noms non établis restent descriptifs, notamment ceux des sujets 12 et 29.
 
 ## Ce que la modularité couvre réellement
 
-Les sources natives, les bases corrigées et les pièces exportées sont conservées. Les découpes de corps reconstruisent leurs sources avec une erreur RGBA maximale de **0** ; les équipements gardent leur rapport largeur/hauteur. Les corrections de cette reprise retirent notamment la grille fixe du visage du sujet 3, les attaches de chevilles du sujet 5, la barbe fixe du sujet 23, le collier du sujet 25, les dreadlocks corporelles du sujet 31 et la grille faciale du sujet 32. Les filets fins des corps 35/36 ont été retirés par des éditions natives, sans effacer les côtes biomécaniques du 36.
+Les sources natives, les bases corrigées et les pièces exportées sont conservées. Les preuves du premier lot de 29 personnages établissent une erreur RGBA maximale de **0** pour la reconstruction des corps ; la preuve du sujet 9 relève du rapport de continuation. Les équipements utilisent une échelle uniforme. Pour les rotations techniques déclarées, cette échelle est calculée avant rotation et les dimensions avant/après sont conservées dans la vérification. Les corrections du premier lot retirent notamment la grille fixe du visage du sujet 3, les attaches de chevilles du sujet 5, la barbe fixe du sujet 23, le collier du sujet 25, les dreadlocks corporelles du sujet 31 et la grille faciale du sujet 32. Les filets fins des corps 35/36 ont été retirés par des éditions natives, sans effacer les côtes biomécaniques du 36.
 
 Le contour de tête du sujet 14 garde la crête et les longues mandibules sur la tête tout en excluant les épaules. Les sujets 14/15 utilisent une origine anatomique adaptée à leurs grandes couronnes. Les jambières et bottes du sujet 10 suivent l’écartement réel de ses jambes. Ces contrôles corrigent la séparation des pièces et les articulations ; ils ne mesurent pas une fidélité artistique à la photographie.
 
@@ -115,15 +124,16 @@ Ces limites sont enregistrées par personnage dans les compilés, les layouts et
 
 ## Sujets non achevés et reprise des anciennes conversations
 
+Le **sujet 9 est résolu comme personnage modulaire** : quinze segments corporels, quatorze équipements et aucune arme. Ses anciens kits et reçus restent historiques et ne décrivent plus son état courant.
+
 | Référence | Sujet | État |
 | --- | --- | --- |
-| 6 | Armure bronze gravée | Génération refusée ; pas de personnage admis |
-| 7 | Demi-masque PHG et étoffe jade | Génération refusée ; pas de personnage admis |
-| 9 | Masque blanc à stries rouges | Kit initial conservé en revue ; base corrigée inutilisable, puis nouvelle demande de base refusée |
-| 12 | Guerrier à chitine verte | Génération refusée ; pas de personnage admis |
-| 29 | Guerrier vert à hache | Génération refusée ; pas de personnage admis |
+| 6 | Exiled Predator — armure gravée | Corps modulaire manquant ; collection de 14 équipements, trois armes et étude équipée fixe disponible |
+| 7 | Pirate Predator — demi-masque et étoffe jade | Identité et vue complémentaire en pied retrouvées ; corps modulaire manquant |
+| 12 | Guerrier à chitine verte | Corps modulaire manquant ; collection de 13 équipements, trois armes et étude équipée fixe disponible |
+| 29 | Guerrier vert à hache | Corps modulaire manquant ; identité canonique non établie |
 
-Les demandes refusées n’ont pas été contournées ni relancées. Les reçus sont conservés dans `review/`. Le sujet 9 n’apparaît pas comme personnage jouable avec un corps incomplet ou des dreadlocks impossibles à retirer.
+Les reçus des générations précédentes et les éléments rejetés restent conservés dans `review/`. Les nouvelles sources admises, les études équipées et les limites encore ouvertes sont détaillées dans le rapport de continuation. Aucune des deux nouvelles collections ne prétend fournir l’anatomie cachée de son sujet.
 
 La reprise ne clôt pas artificiellement les manquants historiques :
 
@@ -138,9 +148,23 @@ Le [registre des éléments manquants](../production/user-variants-series03/miss
 
 Les contrôles automatiques distinguent la conformité des fichiers, le comportement du jeu et la revue artistique. Les contrôles de sources vérifient les empreintes des références, kits, layouts, bases et PNG, les quinze segments corporels, la reconstruction RGBA, les pivots et la conservation ordonnée des entrées antérieures. `--check` ne réécrit aucun catalogue.
 
-Les preuves et leurs versions de runtime sont consignées dans `production/user-variants-series03/qa/` et les rapports navigateur. Les scénarios ciblent la sélection, le retrait des équipements, le corps restant complet, la sauvegarde/recharge, l’emprunt de pièces, les armes, six poses dans deux orientations et les rendus DOM/Canvas/Homeworld. Ils ne constituent pas un test de toute la campagne ni une certification artistique.
+Les scénarios ciblent la sélection, le retrait des équipements, le corps restant complet, la sauvegarde/recharge, l’emprunt de pièces, les armes, six poses dans deux orientations et les rendus DOM/Canvas/Homeworld. Ils ne constituent pas un test de toute la campagne ni une certification artistique. Chaque preuve doit être rattachée aux empreintes du catalogue qu’elle a effectivement testé.
 
-Le [bilan consolidé](../production/user-variants-series03/qa/verification.json) retient **92 cas unitaires uniques réussis**. La passe complète avait réussi 91/92 cas ; le seul échec venait de données de chute/extraction absentes du nouveau test Narin. Après correction de cette seule fixture, les 17 tests de la suite de visée ont tous réussi. Les 75 cas des autres suites gardent leur résultat réussi sur des sources identiques. Le bilan ne compte pas deux fois les tests relancés.
+### Continuation courante
+
+Les résultats de la continuation sont consignés dans [continuation-20261207/README.md](../production/user-variants-series03/continuation-20261207/README.md) et [continuation-20261207/verification.json](../production/user-variants-series03/continuation-20261207/verification.json), avec leurs empreintes et limites. Aucun total de tests définitif n’est repris ici avant consolidation de ce rapport. Les comptes de personnages et de pièces ci-dessus décrivent l’agrégat livré ; ils ne transforment pas les preuves historiques en une validation des trente personnages.
+
+### Preuves historiques du premier lot
+
+Le [bilan historique consolidé](../production/user-variants-series03/qa/verification.json) retient **92 cas unitaires uniques réussis pour le premier lot de 29 personnages**. La passe complète avait réussi 91/92 cas ; le seul échec venait de données de chute/extraction absentes du nouveau test Narin. Après correction de cette seule fixture, les 17 tests de la suite de visée ont tous réussi. Les 75 cas des autres suites gardent leur résultat réussi sur des sources identiques. Le bilan ne compte pas deux fois les tests relancés et ne couvre pas les ajouts de la continuation.
+
+La première passe navigateur historique couvre **29 personnages et trois collections**, avec **168 scénarios et 384 exécutions pose/orientation**. La reprise des canons couvre cinq presets, 31 scénarios et 60 poses. La reprise Narin vérifie six contrôles effectifs et 12 poses ; son septième scénario enregistré, l’emprunt d’un masque entre deux presets, est non applicable dans une passe à un seul personnage. Cet emprunt a été testé lors de la passe complète historique. Les rapports indiquent leurs gels de catalogue respectifs ; les empreintes finales de cette reprise Narin restent celles du premier lot.
+
+Toutes les captures sont conservées sans modification de pixels. Les images représentatives restent directement consultables ; les autres sont regroupées dans des archives ZIP avec un index des noms, tailles et SHA-256. Le [relevé visuel](../production/user-variants-series03/qa/runtime-visual-review.json) distingue les captures effectivement inspectées des contrôles automatiques.
+
+Ces vérifications historiques utilisent Chromium 158 et des dépendances QA disponibles localement, avec React/ReactDOM 19.2.6 et Playwright Core 1.62.1 au lieu des versions 19.2.8 et 1.63.0 demandées par le projet. Elles ne constituent pas une exécution du build complet, de TypeScript sur toute l’application ou d’ESLint avec le lockfile exact. L’essai TypeScript partiel non qualifié n’est pas compté comme un contrôle réussi.
+
+### Suivi CI historique de la PR initiale
 
 La publication est disponible dans la [PR brouillon #265](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/265). Au premier commit publié, `e4cd38e0`, six workflows GitHub ont réussi et deux ont révélé des défauts de vérification, documentés dans le [relevé initial](../production/user-variants-series03/qa/ci-followup/github-initial.json). Le suivi corrige les deux causes :
 
@@ -148,11 +172,5 @@ La publication est disponible dans la [PR brouillon #265](https://github.com/dar
 - Le test PHG V182 cherchait une apostrophe littérale dans du JSX qui contient déjà l’entité `&apos;`. L’assertion accepte ces deux écritures en conservant la même exigence d’absence de modification du gameplay. La Forge et les archives ne changent pas. La suite complète réussit **11 cas sur 11** dans un snapshot isolé de 313 fichiers ; les [preuves PHG](../production/user-variants-series03/qa/ci-followup/phg-v182-receipt.json) restent séparées des 92 cas de la série 03.
 
 Les [vérifications GitHub de la PR](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/265/checks) donnent l’état du dernier commit. Le succès d’un contrôle ciblé ne vaut pas exécution du build complet de l’application.
-
-La première passe navigateur couvre **29 personnages et trois collections**, avec **168 scénarios et 384 exécutions pose/orientation**. La reprise des canons couvre cinq presets, 31 scénarios et 60 poses. La dernière reprise Narin vérifie six contrôles effectifs et 12 poses ; son septième scénario enregistré, l’emprunt d’un masque entre deux presets, est non applicable dans une passe à un seul personnage. Cet emprunt a été testé lors de la passe complète. Les rapports indiquent leurs gels de catalogue respectifs ; la dernière reprise correspond aux empreintes finales.
-
-Toutes les captures sont conservées sans modification de pixels. Les images représentatives restent directement consultables ; les autres sont regroupées dans des archives ZIP avec un index des noms, tailles et SHA-256. Le [relevé visuel](../production/user-variants-series03/qa/runtime-visual-review.json) distingue les captures effectivement inspectées des contrôles automatiques.
-
-Cette vérification utilise Chromium 158 et des dépendances QA disponibles localement, avec React/ReactDOM 19.2.6 et Playwright Core 1.62.1 au lieu des versions 19.2.8 et 1.63.0 demandées par le projet. Le build complet, TypeScript sur toute l’application et ESLint avec le lockfile exact restent à exécuter dans l’environnement du projet. L’essai TypeScript partiel non qualifié n’est pas compté comme un contrôle réussi.
 
 Voir [les commandes de reproduction et la structure des sources](../production/user-variants-series03/README.md), [la vérification des exports](../production/user-variants-series03/verification.json) et [les empreintes des comparatifs](../production/user-variants-series03/review/comparison-manifest.json).

@@ -33,6 +33,18 @@ on:
       - 'public/assets/user-variants/series03-black-bronze-biomask-ref.webp'
       - 'public/assets/user-variants/series03-ivory-gold-engraved-mask-ref.webp'
       - 'public/assets/user-variants/series03-white-slotted-tusk-mask-ref.webp'
+      - 'production/user-variants-series03/layouts/series03-bronze-engraved-equipment.json'
+      - 'production/user-variants-series03/layouts/series03-green-chitin-warrior-equipment.json'
+      - 'production/user-variants-series03/generated/series03-bronze-engraved-gear-only-20261207.png'
+      - 'production/user-variants-series03/generated/series03-green-chitin-warrior-gear-only-20261207.png'
+      - 'production/user-variants-series03/generated/series03-bronze-engraved-equipped-20261207.png'
+      - 'production/user-variants-series03/generated/series03-green-chitin-warrior-equipped-20261207.png'
+      - 'production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp'
+      - 'production/user-variants-series03/source/3dd93bfd7fe59b6c532c3ba083d7aa5c.webp'
+      - 'public/assets/user-variants/series03-bronze-engraved-equipment/**'
+      - 'public/assets/user-variants/series03-green-chitin-warrior-equipment/**'
+      - 'public/assets/user-variants/series03-bronze-engraved-ref.webp'
+      - 'public/assets/user-variants/series03-green-chitin-warrior-ref.webp'
       - 'tests/produced-arsenal-ci-inputs.test.mjs'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
@@ -70,6 +82,18 @@ on:
       - 'public/assets/user-variants/series03-black-bronze-biomask-ref.webp'
       - 'public/assets/user-variants/series03-ivory-gold-engraved-mask-ref.webp'
       - 'public/assets/user-variants/series03-white-slotted-tusk-mask-ref.webp'
+      - 'production/user-variants-series03/layouts/series03-bronze-engraved-equipment.json'
+      - 'production/user-variants-series03/layouts/series03-green-chitin-warrior-equipment.json'
+      - 'production/user-variants-series03/generated/series03-bronze-engraved-gear-only-20261207.png'
+      - 'production/user-variants-series03/generated/series03-green-chitin-warrior-gear-only-20261207.png'
+      - 'production/user-variants-series03/generated/series03-bronze-engraved-equipped-20261207.png'
+      - 'production/user-variants-series03/generated/series03-green-chitin-warrior-equipped-20261207.png'
+      - 'production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp'
+      - 'production/user-variants-series03/source/3dd93bfd7fe59b6c532c3ba083d7aa5c.webp'
+      - 'public/assets/user-variants/series03-bronze-engraved-equipment/**'
+      - 'public/assets/user-variants/series03-green-chitin-warrior-equipment/**'
+      - 'public/assets/user-variants/series03-bronze-engraved-ref.webp'
+      - 'public/assets/user-variants/series03-green-chitin-warrior-ref.webp'
       - 'tests/produced-arsenal-ci-inputs.test.mjs'
       - 'scripts/build-produced-arsenal-manifest.py'
       - '.github/workflows/produced-arsenal-assets.yml'
@@ -124,6 +148,18 @@ jobs:
             /public/assets/user-variants/series03-black-bronze-biomask-ref.webp
             /public/assets/user-variants/series03-ivory-gold-engraved-mask-ref.webp
             /public/assets/user-variants/series03-white-slotted-tusk-mask-ref.webp
+            /production/user-variants-series03/layouts/series03-bronze-engraved-equipment.json
+            /production/user-variants-series03/layouts/series03-green-chitin-warrior-equipment.json
+            /production/user-variants-series03/generated/series03-bronze-engraved-gear-only-20261207.png
+            /production/user-variants-series03/generated/series03-green-chitin-warrior-gear-only-20261207.png
+            /production/user-variants-series03/generated/series03-bronze-engraved-equipped-20261207.png
+            /production/user-variants-series03/generated/series03-green-chitin-warrior-equipped-20261207.png
+            /production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp
+            /production/user-variants-series03/source/3dd93bfd7fe59b6c532c3ba083d7aa5c.webp
+            /public/assets/user-variants/series03-bronze-engraved-equipment/
+            /public/assets/user-variants/series03-green-chitin-warrior-equipment/
+            /public/assets/user-variants/series03-bronze-engraved-ref.webp
+            /public/assets/user-variants/series03-green-chitin-warrior-ref.webp
             /tests/produced-arsenal-ci-inputs.test.mjs
             /.github/workflows/produced-arsenal-assets.yml
             /scripts/build-produced-arsenal-manifest.py

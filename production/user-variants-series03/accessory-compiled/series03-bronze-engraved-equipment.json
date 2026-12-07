@@ -1,0 +1,1471 @@
+{
+  "collection": {
+    "id": "series03-bronze-engraved-equipment",
+    "name": "Exiled Predator — équipements gravés",
+    "referenceId": "series03-bronze-engraved-ref",
+    "referenceSrc": "/assets/user-variants/series03-bronze-engraved-ref.webp",
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Identification Exiled Predator confirmée par le modèle et le rendu officiel IllFonic ; identifiant technique historique conservé. Collection d’équipements utilisables sur le rig existant et étude équipée fixe ; aucun nouveau corps modulaire Exiled n’est déclaré. Masque, matériaux, ornements et Hook rapprochés de deux vues officielles/utilisateur. Bas des jambes, pieds, pose frontale et parties cachées reconstruits ; fidélité artistique 1:1 non certifiée. Les zones de filet contenant une surface pleine ont été exclues par contour du plastron et du tablier. Aucun filet ajouré autonome n’est livré. Une seule des deux unités de lames répétées sur la planche est retenue. La manchette de cette unité est exclue ; les deux lames ne créent qu’un modèle. Chaque équipement conserve un facteur d’échelle uniforme. Le canon porté et le modèle actif sont reliés pour éviter leur double affichage. Les ancrages restent un calage à contrôler artistiquement. Le canon porté reprend exactement le même recadrage natif que l’arme 3, avec un reflet horizontal des pixels RGBA sans rééchantillonnage. Son pivot après reflet est [0.36, 0.88], correspondant au pivot [0.64, 0.88] de l’arme, et les deux attaches visent armFrontUpper en [161, 126]. La hauteur portée vaut 66 × 275 / 273 : le canevas natif mesure 275 pixels de haut et la silhouette alpha ≥ 128 mesure 273 pixels, utilisés pour l’échelle de l’arme active. Épaule, orientation, pivot et échelle sont ainsi identiques au repos. Les sources et archives natives restent inchangées.",
+    "weaponEntryIds": [
+      "user-series03-bronze-engraved-equipment-weapon-1",
+      "user-series03-bronze-engraved-equipment-weapon-2",
+      "user-series03-bronze-engraved-equipment-weapon-3"
+    ],
+    "equippedStudySrc": "/assets/user-variants/series03-bronze-engraved-equipment/equipped-study.png"
+  },
+  "parts": [
+    {
+      "id": "series03-bronze-engraved-equipment-mask",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "mask",
+      "name": "Exiled — biomask gravé à double crête",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 95.90134,
+        "y": 16.0,
+        "width": 74.19732,
+        "height": 87.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-dreads",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "dreads",
+      "name": "Exiled — dreadlocks bleu-noir à bagues",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 79.0,
+        "y": 18.0,
+        "width": 108.0,
+        "height": 117.6
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-chest",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "chest",
+      "name": "Exiled — plastron gravé et pendentif",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 82.0,
+        "y": 102.64234,
+        "width": 90.0,
+        "height": 86.71533
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-backpack",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "backpack",
+      "name": "Exiled — canon d’épaule porté",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 141.33055,
+        "y": 67.49451,
+        "width": 54.63736,
+        "height": 66.48352
+      },
+      "removable": true,
+      "carriedWeaponEntryId": "user-series03-bronze-engraved-equipment-weapon-3"
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-shoulder-back",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "shoulder-back",
+      "name": "Exiled — épaulière sculptée arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 67.0,
+        "y": 92.79612,
+        "width": 42.0,
+        "height": 42.40777
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-shoulder-front",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "shoulder-front",
+      "name": "Exiled — épaulière gravée avant",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 139.0,
+        "y": 105.02326,
+        "width": 44.0,
+        "height": 41.95349
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-gauntlet-back",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "gauntlet-back",
+      "name": "Exiled — gantelet ordinateur arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 22.45516,
+        "y": 152.5,
+        "width": 55.08969,
+        "height": 63.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-gauntlet-front",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "gauntlet-front",
+      "name": "Exiled — gantelet avant à témoin rouge",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 177.93038,
+        "y": 157.5,
+        "width": 40.13924,
+        "height": 63.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-belt",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "belt",
+      "name": "Exiled — ceinture tressée à anneaux",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 86.0,
+        "y": 177.68,
+        "width": 82.0,
+        "height": 42.64
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-loincloth",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "loincloth",
+      "name": "Exiled — crâne ventral et plaques gravées",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 103.90921,
+        "y": 202.0,
+        "width": 46.18158,
+        "height": 109.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-thigh-armor-back",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "thigh-armor-back",
+      "name": "Exiled — cuissard gravé arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 82.50199,
+        "y": 218.0,
+        "width": 50.99602,
+        "height": 64.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-thigh-armor-front",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "thigh-armor-front",
+      "name": "Exiled — cuissard gravé avant",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 128.13944,
+        "y": 218.0,
+        "width": 49.72112,
+        "height": 64.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-greave-back",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "greave-back",
+      "name": "Exiled — jambière arrière reconstituée",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 66.70992,
+        "y": 284.0,
+        "width": 28.58015,
+        "height": 64.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-equipment-greave-front",
+      "variantId": "series03-bronze-engraved-equipment",
+      "slot": "greave-front",
+      "name": "Exiled — jambière avant reconstituée",
+      "src": "/assets/user-variants/series03-bronze-engraved-equipment/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 157.6124,
+        "y": 286.0,
+        "width": 28.77519,
+        "height": 64.0
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-1",
+      "label": "Exiled — Hook gravé · Exiled Predator — armure gravée",
+      "family": "hook",
+      "character": "Exiled Predator — armure gravée",
+      "binding": {
+        "kind": "weapon",
+        "id": "hook"
+      },
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bronze-engraved-equipment-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-bronze-engraved-equipment-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4156ba5630cbb37075c28df2b51f7034.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-2",
+      "label": "Exiled — paire de lames de poignet · Exiled Predator — armure gravée",
+      "family": "wristblades",
+      "character": "Exiled Predator — armure gravée",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bronze-engraved-equipment-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-bronze-engraved-equipment-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4156ba5630cbb37075c28df2b51f7034.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-3",
+      "label": "Exiled — canon d’épaule · Exiled Predator — armure gravée",
+      "family": "plasma-caster",
+      "character": "Exiled Predator — armure gravée",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bronze-engraved-equipment-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-series03-bronze-engraved-equipment-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4156ba5630cbb37075c28df2b51f7034.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-1.png",
+      "width": 348,
+      "height": 231,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 346,
+        "height": 229
+      },
+      "pivot": {
+        "x": 271.44,
+        "y": 150.15
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 125,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "84a60d3098f5b9d0f01ad48c698224271738c70053b714ebe960951eb302cef9",
+      "bytes": 96536,
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png",
+      "width": 66,
+      "height": 209,
+      "bounds": {
+        "x": 1,
+        "y": 0,
+        "width": 65,
+        "height": 208
+      },
+      "pivot": {
+        "x": 33.0,
+        "y": 5.2250000000000005
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 212,
+          "y": 216
+        },
+        "longSideRigPx": 75,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "cc24214e5f418cd1f7b3d48bc2752d306c1846186db42f18e57247428743f3d4",
+      "bytes": 22570,
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-bronze-engraved-equipment-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-3.png",
+      "width": 226,
+      "height": 275,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 225,
+        "height": 273
+      },
+      "pivot": {
+        "x": 144.64000000000001,
+        "y": 242.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 151,
+          "y": 32
+        },
+        "longSideRigPx": 66,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true,
+        "shoulderBone": "armFrontUpper"
+      },
+      "sha256": "e97101e60248f742c64a0fa8d9a3ef93688284b5210348c09d10aac3225fd72a",
+      "bytes": 85142,
+      "referenceIds": [
+        "series03-bronze-engraved-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 108.47999999999999,
+        "y": 33.0
+      }
+    }
+  ],
+  "verification": {
+    "id": "series03-bronze-engraved-equipment",
+    "sourceKitPath": "production/user-variants-series03/generated/series03-bronze-engraved-gear-only-20261207.png",
+    "sourceKitSha256": "6d0406c35363d8fd93fd4c9ac1ab29c834434ab3c94e05fb94494196ef208a44",
+    "layoutPath": "production/user-variants-series03/layouts/series03-bronze-engraved-equipment.json",
+    "layoutSha256": "4b055a966b2a9ed9ee8d1a92914fecdb3994f8f6c30cc0672c238f25c8d04112",
+    "sourceReferencePath": "production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp",
+    "sourceReferenceSha256": "d1cef11d910a6496910fb39646ce2cd80c6c522aef732f0fe3e0e5cf2c059cc2",
+    "equipmentSources": {
+      "generated/series03-bronze-engraved-equipped-20261207.png": "553b1a500e943aaef89408310d369242574696f7d8afd8219e28503d1cf49e32"
+    },
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-ref.webp",
+        "width": 781,
+        "height": 1080,
+        "sha256": "d1cef11d910a6496910fb39646ce2cd80c6c522aef732f0fe3e0e5cf2c059cc2",
+        "bytes": 65250,
+        "visiblePixels": 843480,
+        "transparentPixels": 0,
+        "bounds": [
+          0,
+          0,
+          781,
+          1080
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/mask.png",
+        "width": 255,
+        "height": 299,
+        "sha256": "7abb9a782e7cc4ec1665b8e015a07e3979cebb0e7992db176f6fbcb68f647f8a",
+        "bytes": 129384,
+        "visiblePixels": 45627,
+        "transparentPixels": 30618,
+        "bounds": [
+          0,
+          0,
+          255,
+          299
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/dreads.png",
+        "width": 270,
+        "height": 294,
+        "sha256": "9aa35783861d97c8e6e6fcb3341459ba03f36b9116055d536b5211281bae2eec",
+        "bytes": 132175,
+        "visiblePixels": 51535,
+        "transparentPixels": 27845,
+        "bounds": [
+          0,
+          0,
+          270,
+          294
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/chest.png",
+        "width": 274,
+        "height": 264,
+        "sha256": "19347f17b626241c1761e8c5617dba1c0580ea933418455e95719583de91eddd",
+        "bytes": 130581,
+        "visiblePixels": 47920,
+        "transparentPixels": 24416,
+        "bounds": [
+          0,
+          0,
+          274,
+          264
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/backpack.png",
+        "width": 226,
+        "height": 275,
+        "sha256": "5ac32e0b404f86f7fb0ed5f1d209c2172874d4ad7c5071c3eef0034bbbe35536",
+        "bytes": 85498,
+        "visiblePixels": 30283,
+        "transparentPixels": 31867,
+        "bounds": [
+          0,
+          0,
+          226,
+          275
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/shoulder-back.png",
+        "width": 206,
+        "height": 208,
+        "sha256": "75157f803ee706151d2e0147d1b2512128dab78fbd8c1ea5cff4790d72ee0774",
+        "bytes": 83123,
+        "visiblePixels": 29708,
+        "transparentPixels": 13140,
+        "bounds": [
+          0,
+          0,
+          206,
+          208
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/shoulder-front.png",
+        "width": 215,
+        "height": 205,
+        "sha256": "4656c31a4db7fb2284c11808ed9a430c9b65fbb0335a9efabe1ae021574e3192",
+        "bytes": 88650,
+        "visiblePixels": 31214,
+        "transparentPixels": 12861,
+        "bounds": [
+          0,
+          0,
+          215,
+          205
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/gauntlet-back.png",
+        "width": 195,
+        "height": 223,
+        "sha256": "1407c34360f394690d74a058f12dd7dde7f3600a9b0d30d69b46db55d8731022",
+        "bytes": 79266,
+        "visiblePixels": 28429,
+        "transparentPixels": 15056,
+        "bounds": [
+          0,
+          0,
+          195,
+          223
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/gauntlet-front.png",
+        "width": 151,
+        "height": 237,
+        "sha256": "758a0c9e765927306804b733d0ad1a76a964a7f8f05871897d25f06ab3a67df9",
+        "bytes": 72525,
+        "visiblePixels": 26977,
+        "transparentPixels": 8810,
+        "bounds": [
+          0,
+          0,
+          151,
+          237
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/belt.png",
+        "width": 300,
+        "height": 156,
+        "sha256": "0560b5162c55556aa4f41f0eed59f879eed294335fccc7b73a09c8488295f12a",
+        "bytes": 86203,
+        "visiblePixels": 30798,
+        "transparentPixels": 16002,
+        "bounds": [
+          0,
+          0,
+          300,
+          156
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/loincloth.png",
+        "width": 161,
+        "height": 380,
+        "sha256": "802d79d634a4c6e98a27ea7bca16f030e8f2c91fc9d324bb73b96f6407671dd8",
+        "bytes": 106484,
+        "visiblePixels": 38163,
+        "transparentPixels": 23017,
+        "bounds": [
+          0,
+          0,
+          161,
+          380
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/thigh-armor-back.png",
+        "width": 200,
+        "height": 251,
+        "sha256": "c64ff9dee6bc7b8c9c03a751f38b41d99296036116ab7674b5bcf6e315fdf77f",
+        "bytes": 92603,
+        "visiblePixels": 33839,
+        "transparentPixels": 16361,
+        "bounds": [
+          0,
+          0,
+          200,
+          251
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/thigh-armor-front.png",
+        "width": 195,
+        "height": 251,
+        "sha256": "254ccbaf1735b68cfaf939b77b3ad505b81cd9b75cd4cf02fa25d64b3027687d",
+        "bytes": 94344,
+        "visiblePixels": 34770,
+        "transparentPixels": 14175,
+        "bounds": [
+          0,
+          0,
+          195,
+          251
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/greave-back.png",
+        "width": 117,
+        "height": 262,
+        "sha256": "1c222508beeb9a3f603734d1741e92c6da7c70c09ff075807802c2ba86dfc36e",
+        "bytes": 66545,
+        "visiblePixels": 24107,
+        "transparentPixels": 6547,
+        "bounds": [
+          0,
+          0,
+          117,
+          262
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/greave-front.png",
+        "width": 116,
+        "height": 258,
+        "sha256": "9dfcfb2cf10254f27f8238d5645a8525c65d2518a4c2feb608b04ca5dc7bb8ed",
+        "bytes": 64554,
+        "visiblePixels": 23374,
+        "transparentPixels": 6554,
+        "bounds": [
+          0,
+          0,
+          116,
+          258
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-1.png",
+        "width": 348,
+        "height": 231,
+        "sha256": "84a60d3098f5b9d0f01ad48c698224271738c70053b714ebe960951eb302cef9",
+        "bytes": 96536,
+        "visiblePixels": 31350,
+        "transparentPixels": 49038,
+        "bounds": [
+          0,
+          0,
+          348,
+          231
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-2.png",
+        "width": 66,
+        "height": 209,
+        "sha256": "cc24214e5f418cd1f7b3d48bc2752d306c1846186db42f18e57247428743f3d4",
+        "bytes": 22570,
+        "visiblePixels": 8495,
+        "transparentPixels": 5299,
+        "bounds": [
+          0,
+          0,
+          66,
+          209
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-bronze-engraved-equipment-weapon-3.png",
+        "width": 226,
+        "height": 275,
+        "sha256": "e97101e60248f742c64a0fa8d9a3ef93688284b5210348c09d10aac3225fd72a",
+        "bytes": 85142,
+        "visiblePixels": 30283,
+        "transparentPixels": 31867,
+        "bounds": [
+          0,
+          0,
+          226,
+          275
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bronze-engraved-equipment/equipped-study.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "553b1a500e943aaef89408310d369242574696f7d8afd8219e28503d1cf49e32",
+        "bytes": 2368512,
+        "visiblePixels": 628434,
+        "transparentPixels": 944430,
+        "bounds": [
+          0,
+          0,
+          1010,
+          1536
+        ]
+      }
+    ],
+    "registration": {
+      "mask": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          46,
+          0,
+          274,
+          310
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          7,
+          264,
+          306
+        ],
+        "sourceSizeBeforeRotation": [
+          255,
+          299
+        ],
+        "sourceSizeAfterRotation": [
+          255,
+          299
+        ],
+        "sourcePivotAfterRotation": [
+          127.5,
+          299
+        ],
+        "targetPivotRig": [
+          133,
+          103
+        ],
+        "uniformScale": 0.2909698996655518,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "dreads": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          400,
+          10,
+          290,
+          310
+        ],
+        "trimBoundsWithinCrop": [
+          10,
+          9,
+          280,
+          303
+        ],
+        "sourceSizeBeforeRotation": [
+          270,
+          294
+        ],
+        "sourceSizeAfterRotation": [
+          270,
+          294
+        ],
+        "sourcePivotAfterRotation": [
+          135.0,
+          0
+        ],
+        "targetPivotRig": [
+          133,
+          18
+        ],
+        "uniformScale": 0.4,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "chest": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          766,
+          10,
+          291,
+          286
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          9,
+          283,
+          273
+        ],
+        "sourceSizeBeforeRotation": [
+          274,
+          264
+        ],
+        "sourceSizeAfterRotation": [
+          274,
+          264
+        ],
+        "sourcePivotAfterRotation": [
+          137.0,
+          132.0
+        ],
+        "targetPivotRig": [
+          127,
+          146
+        ],
+        "uniformScale": 0.3284671532846715,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement",
+        "technicalSegmentationPolygon": [
+          [
+            775,
+            19
+          ],
+          [
+            1049,
+            19
+          ],
+          [
+            1049,
+            209
+          ],
+          [
+            975,
+            209
+          ],
+          [
+            940,
+            207
+          ],
+          [
+            935,
+            282
+          ],
+          [
+            884,
+            282
+          ],
+          [
+            882,
+            207
+          ],
+          [
+            835,
+            207
+          ],
+          [
+            775,
+            201
+          ]
+        ]
+      },
+      "backpack": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          1151,
+          10,
+          245,
+          290
+        ],
+        "trimBoundsWithinCrop": [
+          7,
+          9,
+          233,
+          284
+        ],
+        "sourceSizeBeforeRotation": [
+          226,
+          275
+        ],
+        "sourceSizeAfterRotation": [
+          226,
+          275
+        ],
+        "sourcePivotAfterRotation": [
+          81.36,
+          242.0
+        ],
+        "targetPivotRig": [
+          161,
+          126
+        ],
+        "uniformScale": 0.24175824175824176,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement",
+        "sourcePivotAfterReflection": [
+          81.36,
+          242.0
+        ],
+        "sourceReflection": {
+          "flipX": true,
+          "resampled": false,
+          "pixelIndexAffine": {
+            "a": -1,
+            "b": 0,
+            "c": 0,
+            "d": 1,
+            "e": 225,
+            "f": 0
+          },
+          "pivotCoordinateSpace": "continuous-image-edges"
+        }
+      },
+      "shoulder-back": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          65,
+          310,
+          230,
+          226
+        ],
+        "trimBoundsWithinCrop": [
+          11,
+          10,
+          217,
+          218
+        ],
+        "sourceSizeBeforeRotation": [
+          206,
+          208
+        ],
+        "sourceSizeAfterRotation": [
+          206,
+          208
+        ],
+        "sourcePivotAfterRotation": [
+          103.0,
+          104.0
+        ],
+        "targetPivotRig": [
+          88,
+          114
+        ],
+        "uniformScale": 0.20388349514563106,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "shoulder-front": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          418,
+          310,
+          237,
+          226
+        ],
+        "trimBoundsWithinCrop": [
+          10,
+          11,
+          225,
+          216
+        ],
+        "sourceSizeBeforeRotation": [
+          215,
+          205
+        ],
+        "sourceSizeAfterRotation": [
+          215,
+          205
+        ],
+        "sourcePivotAfterRotation": [
+          107.5,
+          102.5
+        ],
+        "targetPivotRig": [
+          161,
+          126
+        ],
+        "uniformScale": 0.20465116279069767,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "gauntlet-back": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          789,
+          300,
+          218,
+          242
+        ],
+        "trimBoundsWithinCrop": [
+          10,
+          10,
+          205,
+          233
+        ],
+        "sourceSizeBeforeRotation": [
+          195,
+          223
+        ],
+        "sourceSizeAfterRotation": [
+          195,
+          223
+        ],
+        "sourcePivotAfterRotation": [
+          97.5,
+          111.5
+        ],
+        "targetPivotRig": [
+          50,
+          184
+        ],
+        "uniformScale": 0.2825112107623318,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "gauntlet-front": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          1190,
+          290,
+          175,
+          252
+        ],
+        "trimBoundsWithinCrop": [
+          11,
+          8,
+          162,
+          245
+        ],
+        "sourceSizeBeforeRotation": [
+          151,
+          237
+        ],
+        "sourceSizeAfterRotation": [
+          151,
+          237
+        ],
+        "sourcePivotAfterRotation": [
+          75.5,
+          118.5
+        ],
+        "targetPivotRig": [
+          198,
+          189
+        ],
+        "uniformScale": 0.26582278481012656,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "belt": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          22,
+          571,
+          320,
+          177
+        ],
+        "trimBoundsWithinCrop": [
+          10,
+          10,
+          310,
+          166
+        ],
+        "sourceSizeBeforeRotation": [
+          300,
+          156
+        ],
+        "sourceSizeAfterRotation": [
+          300,
+          156
+        ],
+        "sourcePivotAfterRotation": [
+          150.0,
+          78.0
+        ],
+        "targetPivotRig": [
+          127,
+          199
+        ],
+        "uniformScale": 0.2733333333333333,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "loincloth": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          385,
+          530,
+          320,
+          396
+        ],
+        "trimBoundsWithinCrop": [
+          80,
+          8,
+          241,
+          388
+        ],
+        "sourceSizeBeforeRotation": [
+          161,
+          380
+        ],
+        "sourceSizeAfterRotation": [
+          161,
+          380
+        ],
+        "sourcePivotAfterRotation": [
+          80.5,
+          0
+        ],
+        "targetPivotRig": [
+          127,
+          202
+        ],
+        "uniformScale": 0.2868421052631579,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement",
+        "technicalSegmentationPolygon": [
+          [
+            465,
+            538
+          ],
+          [
+            625,
+            538
+          ],
+          [
+            625,
+            600
+          ],
+          [
+            603,
+            610
+          ],
+          [
+            598,
+            704
+          ],
+          [
+            607,
+            711
+          ],
+          [
+            608,
+            802
+          ],
+          [
+            580,
+            918
+          ],
+          [
+            520,
+            918
+          ],
+          [
+            486,
+            808
+          ],
+          [
+            486,
+            711
+          ],
+          [
+            501,
+            701
+          ],
+          [
+            496,
+            610
+          ],
+          [
+            465,
+            600
+          ]
+        ]
+      },
+      "thigh-armor-back": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          788,
+          548,
+          222,
+          272
+        ],
+        "trimBoundsWithinCrop": [
+          10,
+          10,
+          210,
+          261
+        ],
+        "sourceSizeBeforeRotation": [
+          200,
+          251
+        ],
+        "sourceSizeAfterRotation": [
+          200,
+          251
+        ],
+        "sourcePivotAfterRotation": [
+          100.0,
+          125.5
+        ],
+        "targetPivotRig": [
+          108,
+          250
+        ],
+        "uniformScale": 0.2549800796812749,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "thigh-armor-front": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          1142,
+          545,
+          218,
+          274
+        ],
+        "trimBoundsWithinCrop": [
+          11,
+          10,
+          206,
+          261
+        ],
+        "sourceSizeBeforeRotation": [
+          195,
+          251
+        ],
+        "sourceSizeAfterRotation": [
+          195,
+          251
+        ],
+        "sourcePivotAfterRotation": [
+          97.5,
+          125.5
+        ],
+        "targetPivotRig": [
+          153,
+          250
+        ],
+        "uniformScale": 0.2549800796812749,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "greave-back": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          111,
+          802,
+          140,
+          278
+        ],
+        "trimBoundsWithinCrop": [
+          10,
+          11,
+          127,
+          273
+        ],
+        "sourceSizeBeforeRotation": [
+          117,
+          262
+        ],
+        "sourceSizeAfterRotation": [
+          117,
+          262
+        ],
+        "sourcePivotAfterRotation": [
+          58.5,
+          131.0
+        ],
+        "targetPivotRig": [
+          81,
+          316
+        ],
+        "uniformScale": 0.24427480916030533,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "greave-front": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          370,
+          807,
+          138,
+          274
+        ],
+        "trimBoundsWithinCrop": [
+          10,
+          10,
+          126,
+          268
+        ],
+        "sourceSizeBeforeRotation": [
+          116,
+          258
+        ],
+        "sourceSizeAfterRotation": [
+          116,
+          258
+        ],
+        "sourcePivotAfterRotation": [
+          58.0,
+          129.0
+        ],
+        "targetPivotRig": [
+          172,
+          318
+        ],
+        "uniformScale": 0.24806201550387597,
+        "sourceRotationDegrees": 0,
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "weapon-1": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          1059,
+          831,
+          370,
+          247
+        ],
+        "trimBoundsWithinCrop": [
+          9,
+          10,
+          357,
+          241
+        ],
+        "sourceSizeBeforeRotation": [
+          348,
+          231
+        ],
+        "sourceSizeAfterRotation": [
+          348,
+          231
+        ],
+        "sourceRotationDegrees": 0,
+        "sourcePivotAfterRotation": [
+          271.44,
+          150.15
+        ],
+        "targetPivotRig": [
+          218,
+          229
+        ],
+        "uniformScale": 0.35919540229885055,
+        "uniformScaleConvention": "longSideRigPx / max(native canvas width, native canvas height)",
+        "runtimeUniformScale": 0.36127167630057805,
+        "runtimeUniformScaleConvention": "longSideRigPx / max(asset.bounds.width, asset.bounds.height); bounds use alpha >= 128",
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "weapon-2": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          786,
+          870,
+          79,
+          210
+        ],
+        "trimBoundsWithinCrop": [
+          1,
+          0,
+          67,
+          209
+        ],
+        "sourceSizeBeforeRotation": [
+          66,
+          209
+        ],
+        "sourceSizeAfterRotation": [
+          66,
+          209
+        ],
+        "sourceRotationDegrees": 0,
+        "sourcePivotAfterRotation": [
+          33.0,
+          5.2250000000000005
+        ],
+        "targetPivotRig": [
+          212,
+          216
+        ],
+        "uniformScale": 0.3588516746411483,
+        "uniformScaleConvention": "longSideRigPx / max(native canvas width, native canvas height)",
+        "runtimeUniformScale": 0.3605769230769231,
+        "runtimeUniformScaleConvention": "longSideRigPx / max(asset.bounds.width, asset.bounds.height); bounds use alpha >= 128",
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      },
+      "weapon-3": {
+        "sourceFile": "generated/series03-bronze-engraved-gear-only-20261207.png",
+        "crop": [
+          1151,
+          10,
+          245,
+          290
+        ],
+        "trimBoundsWithinCrop": [
+          7,
+          9,
+          233,
+          284
+        ],
+        "sourceSizeBeforeRotation": [
+          226,
+          275
+        ],
+        "sourceSizeAfterRotation": [
+          226,
+          275
+        ],
+        "sourceRotationDegrees": 0,
+        "sourcePivotAfterRotation": [
+          144.64000000000001,
+          242.0
+        ],
+        "targetPivotRig": [
+          151,
+          32
+        ],
+        "uniformScale": 0.24,
+        "uniformScaleConvention": "longSideRigPx / max(native canvas width, native canvas height)",
+        "runtimeUniformScale": 0.24175824175824176,
+        "runtimeUniformScaleConvention": "longSideRigPx / max(asset.bounds.width, asset.bounds.height); bounds use alpha >= 128",
+        "space": "historical-hunter-rig-256x384-bind",
+        "status": "working-placement"
+      }
+    },
+    "bodyPartCount": 0,
+    "gearCount": 14,
+    "weaponCount": 3,
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "characterSubjectId": "series03-bronze-engraved"
+  }
+}

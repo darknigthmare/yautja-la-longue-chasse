@@ -1,0 +1,516 @@
+{
+  "id": "series03-bronze-engraved-equipment",
+  "characterSubjectId": "series03-bronze-engraved",
+  "name": "Exiled Predator — équipements gravés",
+  "sourceKit": "generated/series03-bronze-engraved-gear-only-20261207.png",
+  "sourceReference": "source/4156ba5630cbb37075c28df2b51f7034.webp",
+  "referenceId": "series03-bronze-engraved-ref",
+  "equippedStudyFile": "generated/series03-bronze-engraved-equipped-20261207.png",
+  "alphaCutoff": 16,
+  "registrationSpace": "historical-hunter-rig-256x384-bind",
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Exiled — biomask gravé à double crête",
+      "crop": [
+        46,
+        0,
+        274,
+        310
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          1
+        ],
+        "targetPivot": [
+          133,
+          103
+        ],
+        "dimension": "height",
+        "size": 87,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "dreads",
+      "name": "Exiled — dreadlocks bleu-noir à bagues",
+      "crop": [
+        400,
+        10,
+        290,
+        310
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0
+        ],
+        "targetPivot": [
+          133,
+          18
+        ],
+        "dimension": "width",
+        "size": 108,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "chest",
+      "name": "Exiled — plastron gravé et pendentif",
+      "crop": [
+        766,
+        10,
+        291,
+        286
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          127,
+          146
+        ],
+        "dimension": "width",
+        "size": 90,
+        "rotationDegrees": 0
+      },
+      "polygon": [
+        [
+          775,
+          19
+        ],
+        [
+          1049,
+          19
+        ],
+        [
+          1049,
+          209
+        ],
+        [
+          975,
+          209
+        ],
+        [
+          940,
+          207
+        ],
+        [
+          935,
+          282
+        ],
+        [
+          884,
+          282
+        ],
+        [
+          882,
+          207
+        ],
+        [
+          835,
+          207
+        ],
+        [
+          775,
+          201
+        ]
+      ]
+    },
+    {
+      "slot": "backpack",
+      "name": "Exiled — canon d’épaule porté",
+      "flipX": true,
+      "crop": [
+        1151,
+        10,
+        245,
+        290
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.36,
+          0.88
+        ],
+        "targetPivot": [
+          161,
+          126
+        ],
+        "dimension": "height",
+        "size": 66.48351648351648,
+        "rotationDegrees": 0
+      },
+      "carriedWeaponEntryId": "user-series03-bronze-engraved-equipment-weapon-3"
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Exiled — épaulière sculptée arrière",
+      "crop": [
+        65,
+        310,
+        230,
+        226
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          88,
+          114
+        ],
+        "dimension": "width",
+        "size": 42,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Exiled — épaulière gravée avant",
+      "crop": [
+        418,
+        310,
+        237,
+        226
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          161,
+          126
+        ],
+        "dimension": "width",
+        "size": 44,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Exiled — gantelet ordinateur arrière",
+      "crop": [
+        789,
+        300,
+        218,
+        242
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          50,
+          184
+        ],
+        "dimension": "height",
+        "size": 63,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Exiled — gantelet avant à témoin rouge",
+      "crop": [
+        1190,
+        290,
+        175,
+        252
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          198,
+          189
+        ],
+        "dimension": "height",
+        "size": 63,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "belt",
+      "name": "Exiled — ceinture tressée à anneaux",
+      "crop": [
+        22,
+        571,
+        320,
+        177
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          127,
+          199
+        ],
+        "dimension": "width",
+        "size": 82,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "loincloth",
+      "name": "Exiled — crâne ventral et plaques gravées",
+      "crop": [
+        385,
+        530,
+        320,
+        396
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0
+        ],
+        "targetPivot": [
+          127,
+          202
+        ],
+        "dimension": "height",
+        "size": 109,
+        "rotationDegrees": 0
+      },
+      "polygon": [
+        [
+          465,
+          538
+        ],
+        [
+          625,
+          538
+        ],
+        [
+          625,
+          600
+        ],
+        [
+          603,
+          610
+        ],
+        [
+          598,
+          704
+        ],
+        [
+          607,
+          711
+        ],
+        [
+          608,
+          802
+        ],
+        [
+          580,
+          918
+        ],
+        [
+          520,
+          918
+        ],
+        [
+          486,
+          808
+        ],
+        [
+          486,
+          711
+        ],
+        [
+          501,
+          701
+        ],
+        [
+          496,
+          610
+        ],
+        [
+          465,
+          600
+        ]
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Exiled — cuissard gravé arrière",
+      "crop": [
+        788,
+        548,
+        222,
+        272
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          108,
+          250
+        ],
+        "dimension": "height",
+        "size": 64,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Exiled — cuissard gravé avant",
+      "crop": [
+        1142,
+        545,
+        218,
+        274
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          153,
+          250
+        ],
+        "dimension": "height",
+        "size": 64,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "greave-back",
+      "name": "Exiled — jambière arrière reconstituée",
+      "crop": [
+        111,
+        802,
+        140,
+        278
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          81,
+          316
+        ],
+        "dimension": "height",
+        "size": 64,
+        "rotationDegrees": 0
+      }
+    },
+    {
+      "slot": "greave-front",
+      "name": "Exiled — jambière avant reconstituée",
+      "crop": [
+        370,
+        807,
+        138,
+        274
+      ],
+      "registration": {
+        "sourcePivot": [
+          0.5,
+          0.5
+        ],
+        "targetPivot": [
+          172,
+          318
+        ],
+        "dimension": "height",
+        "size": 64,
+        "rotationDegrees": 0
+      }
+    }
+  ],
+  "weapons": [
+    {
+      "type": "hook",
+      "name": "Exiled — Hook gravé",
+      "crop": [
+        1059,
+        831,
+        370,
+        247
+      ],
+      "pivot": [
+        0.78,
+        0.65
+      ],
+      "rigPivot": {
+        "x": 218,
+        "y": 229
+      },
+      "longSideRigPx": 125,
+      "rotationDegrees": 0,
+      "flipX": true
+    },
+    {
+      "type": "wristblades",
+      "name": "Exiled — paire de lames de poignet",
+      "crop": [
+        786,
+        870,
+        79,
+        210
+      ],
+      "pivot": [
+        0.5,
+        0.025
+      ],
+      "rigPivot": {
+        "x": 212,
+        "y": 216
+      },
+      "longSideRigPx": 75,
+      "rotationDegrees": -90,
+      "keepDisconnected": true
+    },
+    {
+      "type": "plasma-caster",
+      "name": "Exiled — canon d’épaule",
+      "crop": [
+        1151,
+        10,
+        245,
+        290
+      ],
+      "pivot": [
+        0.64,
+        0.88
+      ],
+      "muzzle": [
+        0.48,
+        0.12
+      ],
+      "rigPivot": {
+        "x": 151,
+        "y": 32
+      },
+      "longSideRigPx": 66,
+      "rotationDegrees": 0,
+      "flipX": true,
+      "shoulderBone": "armFrontUpper"
+    }
+  ],
+  "notes": [
+    "Identification Exiled Predator confirmée par le modèle et le rendu officiel IllFonic ; identifiant technique historique conservé.",
+    "Collection d’équipements utilisables sur le rig existant et étude équipée fixe ; aucun nouveau corps modulaire Exiled n’est déclaré.",
+    "Masque, matériaux, ornements et Hook rapprochés de deux vues officielles/utilisateur. Bas des jambes, pieds, pose frontale et parties cachées reconstruits ; fidélité artistique 1:1 non certifiée.",
+    "Les zones de filet contenant une surface pleine ont été exclues par contour du plastron et du tablier. Aucun filet ajouré autonome n’est livré.",
+    "Une seule des deux unités de lames répétées sur la planche est retenue. La manchette de cette unité est exclue ; les deux lames ne créent qu’un modèle.",
+    "Chaque équipement conserve un facteur d’échelle uniforme. Le canon porté et le modèle actif sont reliés pour éviter leur double affichage. Les ancrages restent un calage à contrôler artistiquement.",
+    "Le canon porté reprend exactement le même recadrage natif que l’arme 3, avec un reflet horizontal des pixels RGBA sans rééchantillonnage. Son pivot après reflet est [0.36, 0.88], correspondant au pivot [0.64, 0.88] de l’arme, et les deux attaches visent armFrontUpper en [161, 126]. La hauteur portée vaut 66 × 275 / 273 : le canevas natif mesure 275 pixels de haut et la silhouette alpha ≥ 128 mesure 273 pixels, utilisés pour l’échelle de l’arme active. Épaule, orientation, pivot et échelle sont ainsi identiques au repos. Les sources et archives natives restent inchangées."
+  ]
+}
