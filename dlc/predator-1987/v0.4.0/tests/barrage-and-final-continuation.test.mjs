@@ -109,7 +109,7 @@ test('H08 smoke requires an actual funded shot during the barrage and follows th
   const scene = barrageScenario({chapterId: 'H08', stepIndex: 1, ammo: 2});
   scene.attack();
   assert.equal(scene.S.ammo, 1);
-  assert.deepEqual(scene.S.effects.map(effect => effect.type), ['muzzle', 'barrageSmoke']);
+  assert.deepEqual(scene.S.effects.map(effect => effect.type), ['muzzle', 'barrageSmoke', 'barrageSplinters']);
   const right = clone(scene.S.effects);
   scene.S.effects.length = 0; scene.S.facing = -1; scene.attack();
   const left = scene.S.effects;
@@ -184,6 +184,7 @@ test('smoke drawing uses only existing events, fades without mutating them and h
   scene.draw(); scene.draw();
   assert.deepEqual(clone(scene.S.effects), events);
   assert.equal(scene.calls.filter(call => call.id === 'barrage-smoke-puff').length, 2);
+  assert.equal(scene.calls.filter(call => call.id === 'forest-hit-splinters').length, 2);
   scene.tick(.81); scene.calls.length = 0; scene.draw();
   assert.equal(scene.S.effects.length, 0); assert.equal(scene.calls.length, 0);
   const missing = barrageScenario({missing: ['barrage-smoke-puff']});

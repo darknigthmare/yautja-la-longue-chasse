@@ -82,6 +82,40 @@ export function selectMotionFrame(manifest, bank, baseAsset, {
   return null;
 }
 
+/** Time-bounded action cells: elapsed comes from simulation, never the render clock. */
+export function selectActionFrame(manifest, bank, baseAsset, {
+  action = '', elapsed = 0, duration = 0, chapterId = '', stepIndex = 0,
+} = {}) {
+  if (!action || !Number.isFinite(elapsed) || elapsed < 0 || !Number.isFinite(duration)
+    || duration <= 0 || elapsed >= duration) return null;
+  for (const sequence of Array.isArray(manifest?.sequences) ? manifest.sequences : []) {
+    if (!sequence || sequence.enabled === false || sequence.baseAsset !== baseAsset
+      || sequence.motion !== action || sequence.clock !== 'action') continue;
+    if (Array.isArray(sequence.chapterIds) && !sequence.chapterIds.includes(chapterId)) continue;
+    if (Array.isArray(sequence.stepIndices) && !sequence.stepIndices.includes(stepIndex)) continue;
+    const entry = bank.get(sequence.asset), frames = sequence.frames, starts = sequence.frameStarts;
+    if (!entry || !Array.isArray(frames) || frames.length < 2 || !Array.isArray(starts)
+      || starts.length !== frames.length || starts[0] !== 0
+      || !Number.isFinite(sequence.referenceHeight) || sequence.referenceHeight <= 0) continue;
+    if (!starts.every((value, i) => Number.isFinite(value) && value >= 0 && value < 1
+      && (i === 0 || value > starts[i - 1]))) continue;
+    if (!frames.every(frame => {
+      const r = frame?.rect, a = frame?.anchor;
+      return r && a && [r.x, r.y, r.width, r.height, a.x, a.y].every(Number.isFinite)
+        && r.x >= 0 && r.y >= 0 && r.width > 0 && r.height > 0
+        && r.x + r.width <= entry.image.naturalWidth && r.y + r.height <= entry.image.naturalHeight
+        && a.x >= 0 && a.y >= 0 && a.x <= r.width && a.y <= r.height;
+    })) continue;
+    const phase = elapsed / duration;
+    let frameIndex = 0;
+    for (let i = 1; i < starts.length && phase >= starts[i]; i++) frameIndex = i;
+    const frame = frames[frameIndex];
+    return { asset: sequence.asset, sequence: sequence.id, frameIndex, rect: frame.rect,
+      anchor: frame.anchor, referenceHeight: sequence.referenceHeight, motion: action };
+  }
+  return null;
+}
+
 export function insertionCabinShot(elapsed = 0) {
   const shots = [
     ['hawkins', 'dutch'],
@@ -98,6 +132,8 @@ function isFinalCrawl(chapterId, stepIndex, worldX) {
 }
 
 export function characterArtId(kind, { civilian = false, chapterId = '', stepIndex = 0, worldX, moving = false } = {}) {
+  if (kind === 'jungle-hunter' && ((chapterId === 'H15' && stepIndex === 4)
+    || (chapterId === 'P12' && stepIndex === 5))) return ['jungle-hunter-fallen', 'jungle-hunter-unmasked'];
   if (kind === 'jungle-hunter') return ['H15', 'P12'].includes(chapterId) && stepIndex >= 3 ? ['jungle-hunter-unmasked'] : ['jungle-hunter'];
   if (kind === 'dutch' && chapterId === 'H13') return stepIndex >= 2 ? ['dutch-mud-vest'] : ['dutch-river'];
   if (kind === 'dutch' && chapterId === 'P10') return ['dutch-mud-vest'];
@@ -397,7 +433,7 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
   if ((chapter.id === 'H15' && state.stepIndex >= 4) || (chapter.id === 'P12' && state.stepIndex >= 5)) add('hunter-wristbomb-open-r2', 0, 0, 210, {depth: 'detail', label: 'BRACELET D’AUTODESTRUCTION'});
   if (id === 'L34' || ['H15', 'P12'].includes(chapter.id) || (chapter.id === 'H14' && state.stepIndex >= 3)) {
     const released = (chapter.id === 'H15' && state.stepIndex >= 4) || (chapter.id === 'P12' && state.stepIndex >= 5);
-    add('counterweight-log', chapter.id === 'H14' ? 1860 : 2230, released ? 565 : 410, null, { height: 340, rotation: released ? Math.PI / 2 : 0, ...(released ? {groundY: 575} : {}) });
+    add('counterweight-log', chapter.id === 'H14' ? 1860 : 2230, released ? 565 : 410, null, { height: 340, rotation: released ? Math.PI / 2 : 0, ...(released ? {groundY: 575, depth: 'foreground'} : {}) });
     if (!released) plan.links.push({id: 'counterweight-suspension', kind: 'rope', width: 3,
       from: {asset: 'counterweight-log', u: .94, v: .62},
       to: {asset: 'counterweight-log', u: 1.8, v: 0, edge: 'top'}});

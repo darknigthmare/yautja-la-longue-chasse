@@ -99,14 +99,24 @@ def checked_sequences(assets):
             raise RuntimeError('Unknown sequence sheet/base asset: ' + sid)
         if not asset['enabled'] or asset['runtimeUsage'] == 'gallery-only':
             raise RuntimeError('Sequence sheet is not active: ' + sid)
-        if sequence.get('motion') not in ('walk', 'swim'):
+        if sequence.get('motion') not in ('walk', 'swim', 'punch'):
             raise RuntimeError('Unsupported articulated motion: ' + sid)
-        for key in ('referenceHeight', 'stridePixels'):
+        action_sequence = sequence.get('clock') == 'action'
+        if action_sequence != (sequence.get('motion') == 'punch'):
+            raise RuntimeError('Action and locomotion clocks must stay separate: ' + sid)
+        for key in (('referenceHeight', 'durationSeconds') if action_sequence else ('referenceHeight', 'stridePixels')):
             if not finite(sequence.get(key)) or sequence[key] <= 0:
                 raise RuntimeError('Invalid sequence scale/stride: ' + sid)
         frames = sequence.get('frames')
         if not isinstance(frames, list) or not 2 <= len(frames) <= 32:
             raise RuntimeError('An articulated sequence needs 2–32 explicit frames: ' + sid)
+        if action_sequence:
+            starts = sequence.get('frameStarts')
+            if not isinstance(starts, list) or len(starts) != len(frames) or starts[0] != 0:
+                raise RuntimeError('Action sequence needs a start fraction for each frame: ' + sid)
+            if not all(finite(value) and 0 <= value < 1 and (i == 0 or value > starts[i-1])
+                       for i, value in enumerate(starts)):
+                raise RuntimeError('Action frame fractions must increase within the action: ' + sid)
         cells = []
         for frame in frames:
             rect, anchor = frame.get('rect', {}), frame.get('anchor', {})

@@ -3,7 +3,7 @@
   "contentClass": "film-dlc-art-candidate",
   "id": "predator-1987-dual-campaign",
   "title": "PREDATOR 1987 — Chasseur / Proie",
-  "version": "0.4.0-candidate.4",
+  "version": "0.4.0-candidate.8",
   "base": {
     "repository": "darknigthmare/yautja-la-longue-chasse",
     "commit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979"
@@ -21,7 +21,7 @@
     "geometry": "reconstruction 2D; les distances et raccords hors champ sont interprétés",
     "dialogue": "paraphrasé; aucune transcription du scénario",
     "offscreen": "les événements non montrés restent abstraits et signalés comme tels",
-    "visual": "Sprites fixes générés guidés par références, candidats; fidélité artistique 1:1 non certifiée."
+    "visual": "Sprites et décors générés guidés par références; quatre atlas totalisent vingt poses natives de marche, nage et frappe. Candidats; fidélité artistique 1:1 non certifiée."
   },
   "counts": {
     "locations": 38,

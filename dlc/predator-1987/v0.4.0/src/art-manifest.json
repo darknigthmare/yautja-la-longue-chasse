@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "id": "predator-1987-film-art-20261206",
-  "version": "0.4.0-candidate.7",
+  "version": "0.4.0-candidate.8",
   "scope": "Reference-guided stills and explicitly measured articulated sheets integrated into the existing dual campaign",
   "fidelityGoal": "Reference-guided film identity; no automatic 1:1 approval",
   "assets": [
@@ -1984,6 +1984,37 @@
       ]
     },
     {
+      "id": "dutch-duel-strike-sheet",
+      "label": "Dutch — quatre poses de frappe à mains nues",
+      "path": "assets/dutch-duel-strike-sheet.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 111,
+        "y": 13,
+        "width": 1024,
+        "height": 1229
+      },
+      "sha256": "00ac34c6f674fe21249699625250f974b3b1d9c97b4b79ea4da7a283a1abcd72",
+      "bytes": 1137563,
+      "frames": 4,
+      "animationStatus": "articulated-cycle-candidate",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/dutch-duel-strike-sheet.json",
+      "fidelityNotes": [
+        "Quatre poses dessinées natives en grille2×2. Le geste et les membres complets sont une reconstruction de jeu, les captures ne documentent pas cette chorégraphie image par image.",
+        "Identité, proportions et costume guidés par le sprite antérieur et les photogrammes. La boue et les petites variations anatomiques ne sont pas validées1:1.",
+        "Aucun pixel natif modifié. Les cellules et appuis sont mesurés; le rendu découpe la feuille sans créer de fichier dérivé par pose."
+      ],
+      "layout": "native-sheet"
+    },
+    {
       "id": "dutch-duel-wet",
       "label": "Dutch — garde du duel, torse lavé",
       "path": "assets/dutch-duel-wet.png",
@@ -2589,6 +2620,36 @@
       "fidelityNotes": [
         "Projection latérale et extrémités du rocher/racines reconstruites depuis vues rapprochées; le passage reprend le motif naturel observé.",
         "Support visuel du piège; son image ne crée pas implicitement une nouvelle collision ni une mécanique."
+      ]
+    },
+    {
+      "id": "forest-hit-splinters",
+      "label": "Barrage — éclats de bois et de végétation",
+      "path": "assets/forest-hit-splinters.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 182,
+        "y": 217,
+        "width": 896,
+        "height": 797
+      },
+      "sha256": "0bd143d29d22cc6befec3437b083d979a5ce7263b2f5c0b8ace1b34fb6bfd989",
+      "bytes": 441579,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/forest-hit-splinters.json",
+      "fidelityNotes": [
+        "Les captures297/309 documentent le barrage et la végétation endommagée, sans permettre de mesurer un éclat individuel. Formes, nombre et trajectoire des fragments sont reconstruits.",
+        "Un seul dessin fixe de fragments. Expansion et déplacement du moteur ne constituent pas une animation dessinée image par image.",
+        "Effet décoratif lié au tir du barrage; il ne déclare pas de collision physique du terrain ni de destruction supplémentaire."
       ]
     },
     {
@@ -3414,6 +3475,70 @@
         "Perspective reconstructed for lateral 2D gameplay.",
         "Traversable lower ground band extends terrain partly outside the source camera.",
         "Characters and active props intentionally absent from this static environment layer."
+      ]
+    },
+    {
+      "id": "jungle-hunter-duel-strike-sheet",
+      "label": "Jungle Hunter — quatre poses du duel sans armes",
+      "path": "assets/jungle-hunter-duel-strike-sheet.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1254,
+      "height": 1254,
+      "bounds": {
+        "x": 91,
+        "y": 8,
+        "width": 1055,
+        "height": 1222
+      },
+      "sha256": "282981e30b24d76a7d1b55a9aad21adccb485d45ef3c07377ba2052e3b24cfe4",
+      "bytes": 1365073,
+      "frames": 4,
+      "animationStatus": "articulated-cycle-candidate",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/jungle-hunter-duel-strike-sheet.json",
+      "fidelityNotes": [
+        "Quatre poses dessinées natives en grille2×2. Le geste et les membres complets sont une reconstruction de jeu, les captures ne documentent pas cette chorégraphie image par image.",
+        "Identité, proportions et costume guidés par le sprite antérieur et les photogrammes. La boue et les petites variations anatomiques ne sont pas validées1:1.",
+        "Aucun pixel natif modifié. Les cellules et appuis sont mesurés; le rendu découpe la feuille sans créer de fichier dérivé par pose."
+      ],
+      "layout": "native-sheet"
+    },
+    {
+      "id": "jungle-hunter-fallen",
+      "label": "Jungle Hunter vaincu — pose au sol",
+      "path": "assets/jungle-hunter-fallen.png",
+      "kind": "sprite",
+      "status": "generated-candidate",
+      "pixelSource": "image-generation",
+      "runtimeUsage": "scene",
+      "enabled": true,
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 31,
+        "y": 24,
+        "width": 1477,
+        "height": 982
+      },
+      "sha256": "0024bcbdb2936a2ed2fde61187b6a62502b44b74153140e507229de88f8b10f4",
+      "bytes": 2142661,
+      "frames": 1,
+      "animationStatus": "static-pose",
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "provenance": "art-source/jungle-hunter-fallen.json",
+      "fidelityNotes": [
+        "Le plan623 atteste le Hunter vaincu sous le tronc, mais masque presque tout le bas du corps. La pose complète semi-assise, la disposition des jambes et des mains sont une adaptation jouable reconstruite, pas la reproduction exacte d'un photogramme.",
+        "Les plans622/625 établissent le visage démasqué et les dépôts verts. Leur placement et leur quantité sont approximatifs dans le sprite ; les mandibules générées restent plus ouvertes que sur le gros plan625.",
+        "Le nouveau PNG conserve l'équipement et les proportions du sprite existant jungle-hunter-unmasked ; ces détails de jeu ne constituent pas une validation indépendante de fidélité au costume.",
+        "Une pose statique seulement, sans animation de chute, respiration, geste du gantelet ni nouvelle fin narrative.",
+        "Le canal alpha conserve les valeurs natives, avec de très faibles pixels de frange alpha1–16 atteignant certains bords. La silhouette visible alpha>16 reste entièrement dans le canevas ; la marge demandée de6% n'a pas été obtenue partout.",
+        "Le tronc, le sol et le décor sont absents du PNG ; leur placement et l'échelle doivent être revus dans H15:4 et la fin de P12 après intégration."
       ]
     },
     {
@@ -4648,6 +4773,156 @@
           "anchor": {
             "x": 220,
             "y": 413
+          }
+        }
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "status": "articulated-cycle-candidate"
+    },
+    {
+      "id": "dutch-duel-punch",
+      "asset": "dutch-duel-strike-sheet",
+      "baseAsset": "dutch-duel-wet",
+      "motion": "punch",
+      "clock": "action",
+      "durationSeconds": 0.6,
+      "frameStarts": [
+        0,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "referenceHeight": 602,
+      "chapterIds": [
+        "H15"
+      ],
+      "stepIndices": [
+        2,
+        3
+      ],
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 614
+          }
+        },
+        {
+          "rect": {
+            "x": 627,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 615
+          }
+        },
+        {
+          "rect": {
+            "x": 0,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 614
+          }
+        },
+        {
+          "rect": {
+            "x": 627,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 615
+          }
+        }
+      ],
+      "humanValidated": false,
+      "canonical1to1Validated": false,
+      "status": "articulated-cycle-candidate"
+    },
+    {
+      "id": "jungle-hunter-duel-punch",
+      "asset": "jungle-hunter-duel-strike-sheet",
+      "baseAsset": "jungle-hunter-unmasked",
+      "motion": "punch",
+      "clock": "action",
+      "durationSeconds": 0.6,
+      "frameStarts": [
+        0,
+        0.2,
+        0.4,
+        0.7
+      ],
+      "referenceHeight": 594,
+      "chapterIds": [
+        "P12"
+      ],
+      "stepIndices": [
+        3,
+        4
+      ],
+      "frames": [
+        {
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 296,
+            "y": 602
+          }
+        },
+        {
+          "rect": {
+            "x": 627,
+            "y": 0,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 603
+          }
+        },
+        {
+          "rect": {
+            "x": 0,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 297,
+            "y": 603
+          }
+        },
+        {
+          "rect": {
+            "x": 627,
+            "y": 627,
+            "width": 627,
+            "height": 627
+          },
+          "anchor": {
+            "x": 298,
+            "y": 603
           }
         }
       ],

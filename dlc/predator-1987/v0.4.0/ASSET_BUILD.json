@@ -1,22 +1,22 @@
 {
   "schema": "yautja-local-image-runtime/1",
-  "version": "0.4.0-candidate.7",
+  "version": "0.4.0-candidate.8",
   "delivery": "relative-images",
   "entry": "JOUER_PREDATOR_1987.html",
-  "htmlBytes": 288118,
-  "htmlSha256": "3b27449df378ac3ba32424af0ae0b00930c790fc5e7b17d356d7c0eaafbbb6d8",
-  "runtimeAssetBytes": 143991440,
-  "runtimeFileCount": 150,
-  "totalRuntimeBytes": 144279558,
-  "totalAssetCount": 150,
-  "generatedAssetCount": 146,
+  "htmlBytes": 305801,
+  "htmlSha256": "acab1fa9c7005914ad8626ae2e8229163c5754403fc5f651b0bd57b49131d48d",
+  "runtimeAssetBytes": 146913330,
+  "runtimeFileCount": 154,
+  "totalRuntimeBytes": 147219131,
+  "totalAssetCount": 154,
+  "generatedAssetCount": 150,
   "reusedAssetCount": 2,
-  "activeAssetCount": 148,
+  "activeAssetCount": 152,
   "archivedStudyCount": 2,
-  "activeGeneratedAssetCount": 146,
+  "activeGeneratedAssetCount": 150,
   "activeReusedAssetCount": 2,
-  "articulatedSequenceCount": 2,
-  "articulatedFrameCount": 12,
+  "articulatedSequenceCount": 4,
+  "articulatedFrameCount": 20,
   "articulatedSequences": [
     {
       "id": "dutch-river-swim",
@@ -29,6 +29,18 @@
       "asset": "dutch-combat-walk-sheet",
       "motion": "walk",
       "frameCount": 8
+    },
+    {
+      "id": "dutch-duel-punch",
+      "asset": "dutch-duel-strike-sheet",
+      "motion": "punch",
+      "frameCount": 4
+    },
+    {
+      "id": "jungle-hunter-duel-punch",
+      "asset": "jungle-hunter-duel-strike-sheet",
+      "motion": "punch",
+      "frameCount": 4
     }
   ],
   "conversion": {
@@ -40,8 +52,8 @@
   "files": [
     {
       "path": "JOUER_PREDATOR_1987.html",
-      "bytes": 288118,
-      "sha256": "3b27449df378ac3ba32424af0ae0b00930c790fc5e7b17d356d7c0eaafbbb6d8"
+      "bytes": 305801,
+      "sha256": "acab1fa9c7005914ad8626ae2e8229163c5754403fc5f651b0bd57b49131d48d"
     },
     {
       "path": "runtime-assets/anna-captured.webp",
@@ -369,6 +381,11 @@
       "sha256": "adca1115acfec6b685b9a25b9b01de0e8670c79b67a0941fc96c11c0ecb825ed"
     },
     {
+      "path": "runtime-assets/dutch-duel-strike-sheet.webp",
+      "bytes": 742704,
+      "sha256": "9477bdaea586d1be0141fa3be41ad25f1276a9c8975cd6b33e667423cf692bc5"
+    },
+    {
       "path": "runtime-assets/dutch-duel-wet.webp",
       "bytes": 771228,
       "sha256": "e0a4a155f2c17ef6b6ef9c4c827d28080bc6a8c53fa01d2422ad4b888c554599"
@@ -472,6 +489,11 @@
       "path": "runtime-assets/final-rock-shelter.webp",
       "bytes": 1481450,
       "sha256": "a8dce17d5d6ad07dcb58f5ea676ffbd033a15d126afea16881bec958c19a10fb"
+    },
+    {
+      "path": "runtime-assets/forest-hit-splinters.webp",
+      "bytes": 257800,
+      "sha256": "ba9c6306c81fd724870da284734ac0896f9ace07edb88358c502563bd8138057"
     },
     {
       "path": "runtime-assets/green-blood-leaf.webp",
@@ -612,6 +634,16 @@
       "path": "runtime-assets/jungle-background.webp",
       "bytes": 2194256,
       "sha256": "dc21cd57d8750f813f7060a9ee4ac9ed66d471e873571bcdabc861b8d3b1e612"
+    },
+    {
+      "path": "runtime-assets/jungle-hunter-duel-strike-sheet.webp",
+      "bytes": 910288,
+      "sha256": "2e976791de4c5b0563d40ae66722bf88fdcf4f4c15728210241245179b21da7f"
+    },
+    {
+      "path": "runtime-assets/jungle-hunter-fallen.webp",
+      "bytes": 1011098,
+      "sha256": "2136e1e60468740c19460c6c043d2588cd6d2b9278f7dddbe8cf725b54cbe988"
     },
     {
       "path": "runtime-assets/jungle-hunter-unmasked.webp",
@@ -1446,6 +1478,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "dutch-duel-strike-sheet",
+      "path": "assets/dutch-duel-strike-sheet.png",
+      "bytes": 1137563,
+      "sha256": "00ac34c6f674fe21249699625250f974b3b1d9c97b4b79ea4da7a283a1abcd72",
+      "runtimePath": "runtime-assets/dutch-duel-strike-sheet.webp",
+      "runtimeBytes": 742704,
+      "runtimeSha256": "9477bdaea586d1be0141fa3be41ad25f1276a9c8975cd6b33e667423cf692bc5",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "dutch-duel-wet",
       "path": "assets/dutch-duel-wet.png",
       "bytes": 1918634,
@@ -1653,6 +1695,16 @@
       "runtimePath": "runtime-assets/final-rock-shelter.webp",
       "runtimeBytes": 1481450,
       "runtimeSha256": "a8dce17d5d6ad07dcb58f5ea676ffbd033a15d126afea16881bec958c19a10fb",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "forest-hit-splinters",
+      "path": "assets/forest-hit-splinters.png",
+      "bytes": 441579,
+      "sha256": "0bd143d29d22cc6befec3437b083d979a5ce7263b2f5c0b8ace1b34fb6bfd989",
+      "runtimePath": "runtime-assets/forest-hit-splinters.webp",
+      "runtimeBytes": 257800,
+      "runtimeSha256": "ba9c6306c81fd724870da284734ac0896f9ace07edb88358c502563bd8138057",
       "visiblePixelsPreserved": true
     },
     {
@@ -1933,6 +1985,26 @@
       "runtimePath": "runtime-assets/jungle-background.webp",
       "runtimeBytes": 2194256,
       "runtimeSha256": "dc21cd57d8750f813f7060a9ee4ac9ed66d471e873571bcdabc861b8d3b1e612",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "jungle-hunter-duel-strike-sheet",
+      "path": "assets/jungle-hunter-duel-strike-sheet.png",
+      "bytes": 1365073,
+      "sha256": "282981e30b24d76a7d1b55a9aad21adccb485d45ef3c07377ba2052e3b24cfe4",
+      "runtimePath": "runtime-assets/jungle-hunter-duel-strike-sheet.webp",
+      "runtimeBytes": 910288,
+      "runtimeSha256": "2e976791de4c5b0563d40ae66722bf88fdcf4f4c15728210241245179b21da7f",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "jungle-hunter-fallen",
+      "path": "assets/jungle-hunter-fallen.png",
+      "bytes": 2142661,
+      "sha256": "0024bcbdb2936a2ed2fde61187b6a62502b44b74153140e507229de88f8b10f4",
+      "runtimePath": "runtime-assets/jungle-hunter-fallen.webp",
+      "runtimeBytes": 1011098,
+      "runtimeSha256": "2136e1e60468740c19460c6c043d2588cd6d2b9278f7dddbe8cf725b54cbe988",
       "visiblePixelsPreserved": true
     },
     {
