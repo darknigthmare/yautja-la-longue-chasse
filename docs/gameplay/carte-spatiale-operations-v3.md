@@ -75,3 +75,7 @@ Rappels utiles pour le **cadrage** (les sources citées ne prouvent pas la prés
 - Recette navigateur 390×844, 1440×900, manette, clavier, retour d'arrière-plan, interruption d'action, sauvegarde puis rechargement avant et après un relèvement.
 
 **Statut QA :** fichiers ajoutés/édités et relus via GitHub. À ce stade, aucun résultat de typecheck, test Node, navigateur ou conformité 1:1 de ce lot n'est déclaré vert sans son exécution. Le build-rate-limit de Vercel est un blocage de déploiement, et non une preuve d'erreur TypeScript.
+
+## 5. Provenance des coques ambiantes — règle de continuité
+
+Les patrouilles NPC de la carte utilisent uniquement les **adaptations explicitement originales** du projet (`project-original-avpr-scout-ship`, `project-original-wolf-ship`, `project-original-feral-spaceship`, `project-original-fugitive-spaceship`, `project-original-avp-predator-mothership`, `project-original-upgrade-spaceship`). Elles réemploient leurs anciens masters V13 et ne représentent **pas** Wolf, Prince, Dek ou un vaisseau individuel de film réellement revenu dans une autre époque. Le catalogue complet des coques historiques reste consultable dans l'onglet « Flottes Yautja » mais n'alimente pas automatiquement le générateur de trafic. Test de continuité dans `tests/interstellar-atlas-v2.test.mjs`.
