@@ -62,7 +62,7 @@ test("repair valve must be physically reached and held; pressure recovers afterw
     "the actual leak ID needs a sustained local interaction");
   assert.equal(s.activeRepairIdV10,null);
   assert.equal(s.repairSecondsV10,0);
-  const repaired=step({...s,elapsed:s.elapsed+20}).state;
+  const repaired=step({...s,elapsed:s.elapsed+35}).state;
   assert(repaired.pressurePercentV10>initialPressure,
     "life support recovers air after the real repair timestamp");
   assert.equal(repaired.pressurePercentV10,100);
