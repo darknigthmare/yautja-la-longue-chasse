@@ -359,6 +359,101 @@
         0.159358455
       ],
       "rotationDegrees": 0
+    },
+    {
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+      "crop": [
+        68,
+        10,
+        620,
+        1005
+      ],
+      "target": [
+        0.325,
+        0.15,
+        0.35,
+        0.26393471
+      ],
+      "rotationDegrees": 0,
+      "z": 26
+    },
+    {
+      "slot": "upper-arm-net-back",
+      "name": "Manche ajourée du bras arrière",
+      "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+      "crop": [
+        773,
+        38,
+        227,
+        320
+      ],
+      "target": [
+        0.1942716,
+        0.24,
+        0.1214568,
+        0.08025
+      ],
+      "rotationDegrees": -20,
+      "z": 19
+    },
+    {
+      "slot": "upper-arm-net-front",
+      "name": "Manche ajourée du bras avant",
+      "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+      "crop": [
+        1202,
+        41,
+        229,
+        317
+      ],
+      "target": [
+        0.69387207,
+        0.24,
+        0.12225586,
+        0.08025
+      ],
+      "rotationDegrees": 20,
+      "z": 36
+    },
+    {
+      "slot": "thigh-net-back",
+      "name": "Filet ajouré de cuisse arrière",
+      "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+      "crop": [
+        716,
+        410,
+        367,
+        578
+      ],
+      "target": [
+        0.25746321,
+        0.5,
+        0.20507357,
+        0.152
+      ],
+      "rotationDegrees": -8,
+      "z": 13
+    },
+    {
+      "slot": "thigh-net-front",
+      "name": "Filet ajouré de cuisse avant",
+      "sourceFile": "generated/series03-bone-crown-lineart-net-20261207b.png",
+      "crop": [
+        1117,
+        411,
+        368,
+        576
+      ],
+      "target": [
+        0.53688062,
+        0.5,
+        0.20623877,
+        0.152
+      ],
+      "rotationDegrees": 8,
+      "z": 29
     }
   ],
   "weapons": [
@@ -441,9 +536,10 @@
     "Référence monochrome conservée : les tons ivoire, métal vieilli et peau mouchetée constituent une interprétation de couleur, pas une palette attestée.",
     "Corps en quinze segments, masque, dreadlocks, crête dorsale, cape, armures et quatre modèles d’armes indépendants. La crête appartient au dos et suit le torse.",
     "Le corps sous les plaques et la pose frontale sont reconstruits; short opaque permanent. La taille du corps dans le rig est réduite uniformément pour laisser les grandes pointes entièrement visibles.",
-    "Le filet du kit contient de la peau dans ses mailles. Il est exclu des équipements. La génération d’un filet réellement ajouré a été refusée; cette sous-couche reste manquante, sans reprise ni peinture de remplacement.",
+    "Historique du premier lot : le filet du kit contenait de la peau entre ses mailles et a été exclu des équipements ; la demande native suivante avait été refusée. Le complément 2026-12-07b fournit désormais cinq panneaux ajourés distincts, sans utiliser les pièces remplies de peau.",
     "Les armes et gravures sont des adaptations de travail. Les deux canons ont deux entrées distinctes; le jeu ne crée pas ici de système de double tir simultané.",
     "Découpes et rotations géométriques uniquement; proportions de chaque pièce conservées. Calage et ressemblance artistique encore non validés, aucune certification 1:1.",
-    "La pièce droite en maille remplie de peau n’est pas une plaque métallique et est elle aussi exclue, avec le reste du filet non détachable."
+    "La pièce droite en maille remplie de peau n’est pas une plaque métallique et est elle aussi exclue, avec le reste du filet non détachable.",
+    "Complément 2026-12-07b : panneaux de filet natifs ajourés ajoutés comme équipements indépendants du torse et des membres visibles. Corps, armures et armes antérieurs conservés ; couleur et densité de maille interprétées, non certifiées 1:1. Nettoyage alpha16 et placement uniforme uniquement."
   ]
 }

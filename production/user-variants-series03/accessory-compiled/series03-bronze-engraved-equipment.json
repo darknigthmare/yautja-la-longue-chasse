@@ -445,7 +445,7 @@
     "sourceKitPath": "production/user-variants-series03/generated/series03-bronze-engraved-gear-only-20261207.png",
     "sourceKitSha256": "6d0406c35363d8fd93fd4c9ac1ab29c834434ab3c94e05fb94494196ef208a44",
     "layoutPath": "production/user-variants-series03/layouts/series03-bronze-engraved-equipment.json",
-    "layoutSha256": "4b055a966b2a9ed9ee8d1a92914fecdb3994f8f6c30cc0672c238f25c8d04112",
+    "layoutSha256": "0574ce466961078d8baebd59d2d22f9f3e056d32250ebae3337e3baadf94894c",
     "sourceReferencePath": "production/user-variants-series03/source/4156ba5630cbb37075c28df2b51f7034.webp",
     "sourceReferenceSha256": "d1cef11d910a6496910fb39646ce2cd80c6c522aef732f0fe3e0e5cf2c059cc2",
     "equipmentSources": {
@@ -501,10 +501,10 @@
         "path": "public/assets/user-variants/series03-bronze-engraved-equipment/chest.png",
         "width": 274,
         "height": 264,
-        "sha256": "19347f17b626241c1761e8c5617dba1c0580ea933418455e95719583de91eddd",
-        "bytes": 130581,
-        "visiblePixels": 47920,
-        "transparentPixels": 24416,
+        "sha256": "6a8f76891531206e5fd02a230752c8473b039cfed515782312842dc2b3f49d63",
+        "bytes": 126950,
+        "visiblePixels": 46601,
+        "transparentPixels": 25735,
         "bounds": [
           0,
           0,
@@ -865,12 +865,28 @@
             207
           ],
           [
-            935,
+            933,
+            207
+          ],
+          [
+            933,
+            273
+          ],
+          [
+            927,
             282
           ],
           [
-            884,
+            902,
             282
+          ],
+          [
+            896,
+            273
+          ],
+          [
+            896,
+            207
           ],
           [
             882,

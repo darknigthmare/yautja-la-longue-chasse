@@ -6699,7 +6699,7 @@
         }
       },
       "artStatus": "generated-unvalidated",
-      "fidelityNote": "Référence utilisateur conservée. 736 × 936 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, palette non établie par la source monochrome. Référence monochrome conservée : les tons ivoire, métal vieilli et peau mouchetée constituent une interprétation de couleur, pas une palette attestée.; Corps en quinze segments, masque, dreadlocks, crête dorsale, cape, armures et quatre modèles d’armes indépendants. La crête appartient au dos et suit le torse.; Le corps sous les plaques et la pose frontale sont reconstruits; short opaque permanent. La taille du corps dans le rig est réduite uniformément pour laisser les grandes pointes entièrement visibles.; Le filet du kit contient de la peau dans ses mailles. Il est exclu des équipements. La génération d’un filet réellement ajouré a été refusée; cette sous-couche reste manquante, sans reprise ni peinture de remplacement.; Les armes et gravures sont des adaptations de travail. Les deux canons ont deux entrées distinctes; le jeu ne crée pas ici de système de double tir simultané.; Découpes et rotations géométriques uniquement; proportions de chaque pièce conservées. Calage et ressemblance artistique encore non validés, aucune certification 1:1.; La pièce droite en maille remplie de peau n’est pas une plaque métallique et est elle aussi exclue, avec le reste du filet non détachable.",
+      "fidelityNote": "Référence utilisateur conservée. 736 × 936 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, palette non établie par la source monochrome. Référence monochrome conservée : les tons ivoire, métal vieilli et peau mouchetée constituent une interprétation de couleur, pas une palette attestée.; Corps en quinze segments, masque, dreadlocks, crête dorsale, cape, armures et quatre modèles d’armes indépendants. La crête appartient au dos et suit le torse.; Le corps sous les plaques et la pose frontale sont reconstruits; short opaque permanent. La taille du corps dans le rig est réduite uniformément pour laisser les grandes pointes entièrement visibles.; Historique du premier lot : le filet du kit contenait de la peau entre ses mailles et a été exclu des équipements ; la demande native suivante avait été refusée. Le complément 2026-12-07b fournit désormais cinq panneaux ajourés distincts, sans utiliser les pièces remplies de peau.; Les armes et gravures sont des adaptations de travail. Les deux canons ont deux entrées distinctes; le jeu ne crée pas ici de système de double tir simultané.; Découpes et rotations géométriques uniquement; proportions de chaque pièce conservées. Calage et ressemblance artistique encore non validés, aucune certification 1:1.; La pièce droite en maille remplie de peau n’est pas une plaque métallique et est elle aussi exclue, avec le reste du filet non détachable.; Complément 2026-12-07b : panneaux de filet natifs ajourés ajoutés comme équipements indépendants du torse et des membres visibles. Corps, armures et armes antérieurs conservés ; couleur et densité de maille interprétées, non certifiées 1:1. Nettoyage alpha16 et placement uniforme uniquement.",
       "defaultPartIds": [
         "series03-bone-crown-lineart-head",
         "series03-bone-crown-lineart-torso",
@@ -6733,7 +6733,12 @@
         "series03-bone-crown-lineart-greave-back",
         "series03-bone-crown-lineart-greave-front",
         "series03-bone-crown-lineart-foot-armor-back",
-        "series03-bone-crown-lineart-foot-armor-front"
+        "series03-bone-crown-lineart-foot-armor-front",
+        "series03-bone-crown-lineart-torso-net",
+        "series03-bone-crown-lineart-upper-arm-net-back",
+        "series03-bone-crown-lineart-upper-arm-net-front",
+        "series03-bone-crown-lineart-thigh-net-back",
+        "series03-bone-crown-lineart-thigh-net-front"
       ],
       "weaponEntryIds": [
         "user-series03-bone-crown-lineart-weapon-1",
@@ -7813,7 +7818,7 @@
         }
       },
       "artStatus": "generated-unvalidated",
-      "fidelityNote": "Référence utilisateur conservée. 735 × 1197 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Crédit visible ChuyCrown 2026 ; source illustrée, identité canonique non vérifiée.; Visage naturellement démasqué ; aucun masque ajouté.; Cape, collier, ceinture, tablier et trophée tenu sont indépendants.; Trophée sec lié à la main avant : objet visuel, aucune nouvelle attaque créée.; Filet vestimentaire retiré de la base par une édition native unique ; short opaque permanent conservé. Aucun filet autonome produit dans ce complément ; la maille présente dans le plastron reste groupée avec lui.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+      "fidelityNote": "Référence utilisateur conservée. 735 × 1197 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Crédit visible ChuyCrown 2026 ; source illustrée, identité canonique non vérifiée.; Visage naturellement démasqué ; aucun masque ajouté.; Cape, collier, ceinture, tablier et trophée tenu sont indépendants.; Trophée sec lié à la main avant : objet visuel, aucune nouvelle attaque créée.; Filet vestimentaire retiré de la base par une édition native unique ; short opaque permanent conservé. Aucun filet autonome n’avait été produit dans le premier complément ; trois panneaux indépendants sont ajoutés lors de la reprise 2026-12-07b ; la maille présente dans le plastron reste groupée avec lui.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.; Complément 2026-12-07b : panneaux de filet natifs ajourés ajoutés comme équipements indépendants du torse et des membres visibles. Corps, armures et armes antérieurs conservés ; couleur et densité de maille interprétées, non certifiées 1:1. Nettoyage alpha16 et placement uniforme uniquement.",
       "defaultPartIds": [
         "series03-gold-trophy-red-cape-head",
         "series03-gold-trophy-red-cape-torso",
@@ -7844,7 +7849,10 @@
         "series03-gold-trophy-red-cape-thigh-armor-front",
         "series03-gold-trophy-red-cape-greave-back",
         "series03-gold-trophy-red-cape-greave-front",
-        "series03-gold-trophy-red-cape-held-trophy"
+        "series03-gold-trophy-red-cape-held-trophy",
+        "series03-gold-trophy-red-cape-torso-net",
+        "series03-gold-trophy-red-cape-thigh-net-back",
+        "series03-gold-trophy-red-cape-thigh-net-front"
       ],
       "weaponEntryIds": [
         "user-series03-gold-trophy-red-cape-weapon-1"
@@ -7924,7 +7932,7 @@
         }
       },
       "artStatus": "generated-unvalidated",
-      "fidelityNote": "Référence utilisateur conservée. 736 × 1308 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Crâne allongé xénomorphe naturel maintenu dans la tête anatomique ; aucun biomasque ajouté.; Queue segmentée indépendante liée au bassin ; tubes dorsaux indépendants liés au torse.; Queue sans chaîne d’animation vertébrale dédiée : elle accompagne le bassin.; Partie inférieure et face frontale reconstituées depuis la vue de trois-quarts partielle.; Fines diagonales du filet vestimentaire retirées de la base par une édition native unique ; grosses côtes et rainures biomécaniques anatomiques conservées. Aucun filet autonome produit dans ce complément.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+      "fidelityNote": "Référence utilisateur conservée. 736 × 1308 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Crâne allongé xénomorphe naturel maintenu dans la tête anatomique ; aucun biomasque ajouté.; Queue segmentée indépendante liée au bassin ; tubes dorsaux indépendants liés au torse.; Queue sans chaîne d’animation vertébrale dédiée : elle accompagne le bassin.; Partie inférieure et face frontale reconstituées depuis la vue de trois-quarts partielle.; Fines diagonales du filet vestimentaire retirées de la base par une édition native unique ; grosses côtes et rainures biomécaniques anatomiques conservées. Aucun filet autonome n’avait été produit dans le premier complément ; trois panneaux indépendants sont ajoutés lors de la reprise 2026-12-07b.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.; Complément 2026-12-07b : panneaux de filet natifs ajourés ajoutés comme équipements indépendants du torse et des membres visibles. Corps, armures et armes antérieurs conservés ; couleur et densité de maille interprétées, non certifiées 1:1. Nettoyage alpha16 et placement uniforme uniquement.",
       "defaultPartIds": [
         "series03-xeno-ribbed-hybrid-head",
         "series03-xeno-ribbed-hybrid-torso",
@@ -7953,7 +7961,10 @@
         "series03-xeno-ribbed-hybrid-greave-back",
         "series03-xeno-ribbed-hybrid-greave-front",
         "series03-xeno-ribbed-hybrid-backpack",
-        "series03-xeno-ribbed-hybrid-tail"
+        "series03-xeno-ribbed-hybrid-tail",
+        "series03-xeno-ribbed-hybrid-torso-net",
+        "series03-xeno-ribbed-hybrid-upper-arm-net-back",
+        "series03-xeno-ribbed-hybrid-upper-arm-net-front"
       ],
       "weaponEntryIds": [
         "user-series03-xeno-ribbed-hybrid-weapon-1",
@@ -8392,6 +8403,452 @@
         "series03-white-mask-red-streaks-knee-front"
       ],
       "weaponEntryIds": []
+    },
+    {
+      "id": "series03-bronze-engraved",
+      "name": "Exiled Predator — armure gravée",
+      "referenceId": "series03-bronze-engraved-ref",
+      "description": "Armure bronze gravée.",
+      "fullBodySrc": "/assets/user-variants/series03-bronze-engraved/full.png",
+      "referenceSrc": "/assets/user-variants/series03-bronze-engraved-ref.webp",
+      "bindPoints": {
+        "root": {
+          "x": 128.0,
+          "y": 366.0
+        },
+        "pelvis": {
+          "x": 128.0,
+          "y": 177.9
+        },
+        "torso": {
+          "x": 128.0,
+          "y": 177.9
+        },
+        "head": {
+          "x": 128.0,
+          "y": 89.82143
+        },
+        "armBackUpper": {
+          "x": 90.18095,
+          "y": 102.66
+        },
+        "armBackLower": {
+          "x": 71.27143,
+          "y": 148.83
+        },
+        "handBack": {
+          "x": 55.8,
+          "y": 195.0
+        },
+        "armFrontUpper": {
+          "x": 165.81905,
+          "y": 102.66
+        },
+        "armFrontLower": {
+          "x": 184.72857,
+          "y": 148.83
+        },
+        "handFront": {
+          "x": 200.2,
+          "y": 195.0
+        },
+        "legBackUpper": {
+          "x": 107.37143,
+          "y": 195.0
+        },
+        "legBackLower": {
+          "x": 93.61905,
+          "y": 263.4
+        },
+        "footBack": {
+          "x": 86.74286,
+          "y": 342.06
+        },
+        "legFrontUpper": {
+          "x": 148.62857,
+          "y": 195.0
+        },
+        "legFrontLower": {
+          "x": 162.38095,
+          "y": 263.4
+        },
+        "footFront": {
+          "x": 169.25714,
+          "y": 342.06
+        }
+      },
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Référence utilisateur conservée. 781 × 1080 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Nouvelle demande explicite de reprise du 7 décembre : une seule génération builtin image_gen d’une base Exiled Predator adulte non sexuelle, sans changement de moteur. Le refus historique reste conservé ; sa seule catégorie fournie était other, sans cause plus précise.; Base corporelle native distincte de l’étude équipée antérieure : peau brune mouchetée, membres et pieds entièrement visibles, short brun opaque permanent couvrant le bassin et le haut des cuisses. Les dreadlocks, le masque, les armures et les armes restent des équipements indépendants.; Le visage démasqué, les surfaces sous armure et les proportions de travail du corps entier sont reconstruits. Aucune identité de visage officiel Exiled n’est certifiée ; le motif cutané losangé demande revue pour le distinguer clairement d’un filet.; Le master RGBA est conservé octet pour octet. La future extraction utilise la normalisation alpha technique existante : valeurs inférieures à 16 mises à zéro, supérieures à 240 rendues opaques. Au seuil 16, la source possède une silhouette connexe unique sans fragment séparé.; Le rectangle body du kit équipé est uniquement requis par le format historique ; bodyFile fournit réellement la nouvelle base. Le kit est une copie identique de l’étude équipée antérieure, pas une nouvelle génération d’armures.; Quinze segments corporels propres sont prévus. Les quatorze équipements et trois armes déjà produits restent la propriété de la collection series03-bronze-engraved-equipment ; ils ne sont ni recopiés ni recréés dans ce personnage.; Le contour de tête proposé conserve le crâne et les mandibules en excluant les côtés du trapèze. Coudes, genoux, raccords du cou et attaches d’équipements doivent être vérifiés après compilation dans les six poses. Calage de travail, generated-unvalidated, fidélité 1:1 non certifiée.; Les pivots proposés sont maintenant enregistrés dans la bbox alpha réelle de bodyFile (131,12,760,1512) et utilisés ensemble pour les attaches runtime et les raccords opaques. Le raccord de tête est réduit à 2,5 % de la largeur source ; les pivots de membres restent des calages de travail issus de l’analyse corporelle, pas des articulations officielles certifiées.; Le canon cosmétique réutilisé conserve sa rotation de torse mais son ancre est traduite vers la vraie épaule avant par linkedEquipmentAnchors. Le contrat est partagé par le runtime et la preview ; les fichiers et métadonnées de la collection restent identiques.",
+      "defaultPartIds": [
+        "series03-bronze-engraved-head",
+        "series03-bronze-engraved-torso",
+        "series03-bronze-engraved-pelvis",
+        "series03-bronze-engraved-upper-arm-back",
+        "series03-bronze-engraved-upper-arm-front",
+        "series03-bronze-engraved-forearm-back",
+        "series03-bronze-engraved-forearm-front",
+        "series03-bronze-engraved-hand-back",
+        "series03-bronze-engraved-hand-front",
+        "series03-bronze-engraved-thigh-back",
+        "series03-bronze-engraved-thigh-front",
+        "series03-bronze-engraved-shin-back",
+        "series03-bronze-engraved-shin-front",
+        "series03-bronze-engraved-foot-back",
+        "series03-bronze-engraved-foot-front",
+        "series03-bronze-engraved-equipment-mask",
+        "series03-bronze-engraved-equipment-dreads",
+        "series03-bronze-engraved-equipment-chest",
+        "series03-bronze-engraved-equipment-backpack",
+        "series03-bronze-engraved-equipment-shoulder-back",
+        "series03-bronze-engraved-equipment-shoulder-front",
+        "series03-bronze-engraved-equipment-gauntlet-back",
+        "series03-bronze-engraved-equipment-gauntlet-front",
+        "series03-bronze-engraved-equipment-belt",
+        "series03-bronze-engraved-equipment-loincloth",
+        "series03-bronze-engraved-equipment-thigh-armor-back",
+        "series03-bronze-engraved-equipment-thigh-armor-front",
+        "series03-bronze-engraved-equipment-greave-back",
+        "series03-bronze-engraved-equipment-greave-front"
+      ],
+      "weaponEntryIds": [],
+      "equipmentCollectionId": "series03-bronze-engraved-equipment",
+      "defaultEquipmentExcludedSlots": [],
+      "linkedEquipmentAnchors": {
+        "series03-bronze-engraved-equipment-backpack": "armFrontUpper"
+      }
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash",
+      "name": "Pirate Predator — demi-masque et étoffe jade",
+      "referenceId": "series03-phg-halfmask-jade-sash-ref",
+      "description": "Demi-masque, pantalon noir, ceinture jade.",
+      "fullBodySrc": "/assets/user-variants/series03-phg-halfmask-jade-sash/full.png",
+      "referenceSrc": "/assets/user-variants/series03-phg-halfmask-jade-sash-ref.webp",
+      "bindPoints": {
+        "root": {
+          "x": 128.0,
+          "y": 366.0
+        },
+        "pelvis": {
+          "x": 127.4021,
+          "y": 174.27273
+        },
+        "torso": {
+          "x": 127.4021,
+          "y": 174.27273
+        },
+        "head": {
+          "x": 127.4021,
+          "y": 87.77622
+        },
+        "armBackUpper": {
+          "x": 89.93357,
+          "y": 101.32867
+        },
+        "armBackLower": {
+          "x": 69.6049,
+          "y": 147.16783
+        },
+        "handBack": {
+          "x": 53.66084,
+          "y": 193.40559
+        },
+        "armFrontUpper": {
+          "x": 165.26923,
+          "y": 102.12587
+        },
+        "armFrontLower": {
+          "x": 186.3951,
+          "y": 147.16783
+        },
+        "handFront": {
+          "x": 205.12937,
+          "y": 193.40559
+        },
+        "legBackUpper": {
+          "x": 104.68182,
+          "y": 189.81818
+        },
+        "legBackLower": {
+          "x": 90.73077,
+          "y": 267.14685
+        },
+        "footBack": {
+          "x": 79.96853,
+          "y": 338.4965
+        },
+        "legFrontUpper": {
+          "x": 149.72378,
+          "y": 189.81818
+        },
+        "legFrontLower": {
+          "x": 166.86364,
+          "y": 267.14685
+        },
+        "footFront": {
+          "x": 179.61888,
+          "y": 338.4965
+        }
+      },
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Référence utilisateur conservée. 800 × 1024 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Reprise explicitement demandée le 7 décembre 2026 : kit Pirate Predator adulte produit avec image_gen intégré. Master RGBA natif conservé sans retouche ; alias kit exact. Statut generated-unvalidated, fidélité 1:1 non certifiée.; Quinze segments corporels de la base centrale. Le gilet de cuir croisé, le pantalon, sa ceinture intégrée et les sandales restent permanents. Les fines mailles visibles sur avant-bras et cuisses restent intégrées à la base ; aucun filet indépendant n’est créé pour Pirate.; Le visage découvert et les surfaces cachées par le demi-masque/équipements sont reconstruits. Les jambes et pieds complets sont présents dans le nouveau master, sans découpe de cadre visible après la normalisation technique alpha16.; Onze équipements séparés : demi-masque, œillère/lanière, dreadlocks, foulard/collier, harnais, deux épaulières, deux gantelets, ceinture/poche, étoffe jade. L’œillère et l’étoffe ont été partitionnées exclusivement avec les pixels visibles du master ; aucune surface masquée du métal ou de la ceinture n’est comblée.; La fine bande de jade horizontale reste avec la ceinture. La poche reste attachée à cette pièce ; l’intervalle natif entre ceinture et poche est couvert par l’étoffe dans le montage de travail. Le foulard/collier turquoise est déjà distinct du harnais sur la source.; Les ratios natifs de chaque équipement sont conservés par une échelle uniforme. Les dreadlocks, le foulard et l’étoffe détachés diffèrent de l’étude équipée dans leurs proportions relatives ; leur placement est une adaptation de travail sans étirement. Le gantelet avant est réfléchi horizontalement pour suivre l’avant-bras.; Deux armes seulement : une lame de poignet complète et un canon plasma complet avec son support. Aucun second canon cosmétique n’est monté sur le personnage. Le canon source pointant vers la gauche utilise flipX et une rotation de calage déclarés.; Pivots mesurés dans la bbox alpha corporelle 541/14/439/858 : coudes (614,323)/(907,323), genoux (667,624)/(858,624), chevilles (640,803)/(890,803). Les raccords opaques utilisent ces mêmes points ; la continuité en animation et la visée restent à valider dans le jeu.; Correction de placement du visage après revue indépendante : centres des yeux dans body-source (197,92) libre et (244,92) couvert. Le centre opaque de l’œillère native (113,68), à échelle uniforme 0,7, est aligné sur l’œil couvert ; le demi-masque est descendu à y87 de la base pour laisser l’œil libre visible. Aucun pixel ni ratio de ces pièces ne change.",
+      "defaultPartIds": [
+        "series03-phg-halfmask-jade-sash-head",
+        "series03-phg-halfmask-jade-sash-torso",
+        "series03-phg-halfmask-jade-sash-pelvis",
+        "series03-phg-halfmask-jade-sash-upper-arm-back",
+        "series03-phg-halfmask-jade-sash-upper-arm-front",
+        "series03-phg-halfmask-jade-sash-forearm-back",
+        "series03-phg-halfmask-jade-sash-forearm-front",
+        "series03-phg-halfmask-jade-sash-hand-back",
+        "series03-phg-halfmask-jade-sash-hand-front",
+        "series03-phg-halfmask-jade-sash-thigh-back",
+        "series03-phg-halfmask-jade-sash-thigh-front",
+        "series03-phg-halfmask-jade-sash-shin-back",
+        "series03-phg-halfmask-jade-sash-shin-front",
+        "series03-phg-halfmask-jade-sash-foot-back",
+        "series03-phg-halfmask-jade-sash-foot-front",
+        "series03-phg-halfmask-jade-sash-mask",
+        "series03-phg-halfmask-jade-sash-head-crown",
+        "series03-phg-halfmask-jade-sash-dreads",
+        "series03-phg-halfmask-jade-sash-neck-wrap",
+        "series03-phg-halfmask-jade-sash-chest",
+        "series03-phg-halfmask-jade-sash-shoulder-back",
+        "series03-phg-halfmask-jade-sash-shoulder-front",
+        "series03-phg-halfmask-jade-sash-gauntlet-back",
+        "series03-phg-halfmask-jade-sash-gauntlet-front",
+        "series03-phg-halfmask-jade-sash-belt",
+        "series03-phg-halfmask-jade-sash-loincloth"
+      ],
+      "weaponEntryIds": [
+        "user-series03-phg-halfmask-jade-sash-weapon-1",
+        "user-series03-phg-halfmask-jade-sash-weapon-2"
+      ]
+    },
+    {
+      "id": "series03-green-chitin-warrior",
+      "name": "Armure chitine verte et chair rouge",
+      "referenceId": "series03-green-chitin-warrior-ref",
+      "description": "Armure chitine verte et chair rouge.",
+      "fullBodySrc": "/assets/user-variants/series03-green-chitin-warrior/full.png",
+      "referenceSrc": "/assets/user-variants/series03-green-chitin-warrior-ref.webp",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128.0,
+          "y": 169.35
+        },
+        "torso": {
+          "x": 128.0,
+          "y": 169.35
+        },
+        "head": {
+          "x": 128.0,
+          "y": 94.794
+        },
+        "armBackUpper": {
+          "x": 83.52871,
+          "y": 102.66
+        },
+        "armBackLower": {
+          "x": 63.21188,
+          "y": 148.83
+        },
+        "handBack": {
+          "x": 44.02377,
+          "y": 195.0
+        },
+        "armFrontUpper": {
+          "x": 172.47129,
+          "y": 102.66
+        },
+        "armFrontLower": {
+          "x": 192.78812,
+          "y": 148.83
+        },
+        "handFront": {
+          "x": 211.97623,
+          "y": 195.0
+        },
+        "legBackUpper": {
+          "x": 101.77774,
+          "y": 195.0
+        },
+        "legBackLower": {
+          "x": 95.71881,
+          "y": 263.4
+        },
+        "footBack": {
+          "x": 87.36634,
+          "y": 342.06
+        },
+        "legFrontUpper": {
+          "x": 154.22226,
+          "y": 195.0
+        },
+        "legFrontLower": {
+          "x": 160.28119,
+          "y": 263.4
+        },
+        "footFront": {
+          "x": 168.63366,
+          "y": 342.06
+        }
+      },
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Référence utilisateur conservée. 768 × 1344 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Nouvelle demande explicite du 2026-12-07 : une base adulte de créature fictive non sexuelle a été générée en un appel, avec pagne opaque permanent. Les refus historiques restent archivés, sans diagnostic inventé de leur cause.; Le fichier kit est une copie native exacte de l’étude équipée du 2026-12-07 ; full conserve cette étude distincte. bodyFile remplace intégralement le rectangle body hérité par le nouveau master corporel, après nettoyage alpha et recadrage de sa bbox [28,11,996,1526]. Le kit n’est pas présenté comme une planche avec deux corps.; La grande plaque verte, la crête et les épines périphériques sont conservées dans la tête biologique. Les deux yeux jaunes et les mandibules appartiennent au même segment head. Le contour de tête protège les longues mandibules sans emporter les épaules.; La coiffe head-crown de la collection reste une adaptation détachable non canonique ; elle est exclue de l’assemblage par défaut pour ne pas doubler la structure biologique. Les douze autres équipements et les trois modèles d’armes existants sont réutilisés par leurs identifiants, sans nouvelle copie de leurs pièces.; Les pivots source sont normalisés dans la bbox alpha nettoyée du master corporel. Ils restent des mesures de travail pour les quinze segments ; les hanches cachées par le pagne sont estimées. Les caps articulaires réemploient seulement les pixels opaques existants. Le cap tête/torse est limité à 0.025 de la largeur source autour du cou afin de ne pas recopier la bouche sur le torse.; Le pagne de base est large : ses parties latérales entrent dans les segments de cuisse avec le découpage historique. La continuité en animation doit être revue ; la reconstruction exacte au repos ne certifie pas tous les mouvements.; Aucune armure, arme, dreadlock ni coiffe accessoire n’est peinte sur cette base. La surface bordeaux ramifiée est une peau extérieure fictive intacte, sans blessure. Les volumes cachés par les équipements dans la source sont reconstruits.; Identité canonique non établie par la référence utilisateur. Le visage est plus symétrique et certains volumes, dents et textures diffèrent. Statut generated-unvalidated ; fidélité 1:1 non certifiée ; aucun cycle d’animation nouveau n’est revendiqué.",
+      "defaultPartIds": [
+        "series03-green-chitin-warrior-head",
+        "series03-green-chitin-warrior-torso",
+        "series03-green-chitin-warrior-pelvis",
+        "series03-green-chitin-warrior-upper-arm-back",
+        "series03-green-chitin-warrior-upper-arm-front",
+        "series03-green-chitin-warrior-forearm-back",
+        "series03-green-chitin-warrior-forearm-front",
+        "series03-green-chitin-warrior-hand-back",
+        "series03-green-chitin-warrior-hand-front",
+        "series03-green-chitin-warrior-thigh-back",
+        "series03-green-chitin-warrior-thigh-front",
+        "series03-green-chitin-warrior-shin-back",
+        "series03-green-chitin-warrior-shin-front",
+        "series03-green-chitin-warrior-foot-back",
+        "series03-green-chitin-warrior-foot-front",
+        "series03-green-chitin-warrior-equipment-dreads",
+        "series03-green-chitin-warrior-equipment-chest",
+        "series03-green-chitin-warrior-equipment-shoulder-back",
+        "series03-green-chitin-warrior-equipment-shoulder-front",
+        "series03-green-chitin-warrior-equipment-gauntlet-back",
+        "series03-green-chitin-warrior-equipment-gauntlet-front",
+        "series03-green-chitin-warrior-equipment-belt",
+        "series03-green-chitin-warrior-equipment-loincloth",
+        "series03-green-chitin-warrior-equipment-thigh-armor-back",
+        "series03-green-chitin-warrior-equipment-thigh-armor-front",
+        "series03-green-chitin-warrior-equipment-greave-back",
+        "series03-green-chitin-warrior-equipment-greave-front"
+      ],
+      "weaponEntryIds": [],
+      "equipmentCollectionId": "series03-green-chitin-warrior-equipment",
+      "defaultEquipmentExcludedSlots": [
+        "head-crown"
+      ]
+    },
+    {
+      "id": "series03-green-axe-warrior",
+      "name": "Chasseur vert à hache et orbe rouge",
+      "referenceId": "series03-green-axe-warrior-ref",
+      "description": "Chasseur vert à hache et orbe rouge.",
+      "fullBodySrc": "/assets/user-variants/series03-green-axe-warrior/full.png",
+      "referenceSrc": "/assets/user-variants/series03-green-axe-warrior-ref.webp",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128.0,
+          "y": 164.22
+        },
+        "torso": {
+          "x": 128.0,
+          "y": 164.22
+        },
+        "head": {
+          "x": 128.0,
+          "y": 83.85
+        },
+        "armBackUpper": {
+          "x": 88.44,
+          "y": 100.95
+        },
+        "armBackLower": {
+          "x": 72.1,
+          "y": 143.7
+        },
+        "handBack": {
+          "x": 56.62,
+          "y": 188.16
+        },
+        "armFrontUpper": {
+          "x": 167.56,
+          "y": 100.95
+        },
+        "armFrontLower": {
+          "x": 183.9,
+          "y": 143.7
+        },
+        "handFront": {
+          "x": 199.38,
+          "y": 188.16
+        },
+        "legBackUpper": {
+          "x": 100.48,
+          "y": 195.0
+        },
+        "legBackLower": {
+          "x": 93.6,
+          "y": 253.14
+        },
+        "footBack": {
+          "x": 79.84,
+          "y": 335.22
+        },
+        "legFrontUpper": {
+          "x": 155.52,
+          "y": 195.0
+        },
+        "legFrontLower": {
+          "x": 162.4,
+          "y": 253.14
+        },
+        "footFront": {
+          "x": 176.16,
+          "y": 335.22
+        }
+      },
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Référence utilisateur conservée. 735 × 973 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Identité canonique inconnue. Adaptation de la référence utilisateur au masque vert cornu, viseur rouge, peau orange tachetée et hache à disque rouge ; aucun titre canonique n’est attribué.; Le master natif suffixé 20261207b est intact. L’alias kit.png en est une copie exacte. Les anciennes sorties refusées et leurs reçus restent conservés.; La bouche orange et ses dents présentes dans l’image du masque détaché ont été retirées uniquement par alpha dans une copie dérivée sourceFile. Le polygone et les empreintes sont documentés dans continuation-20261207b/green-axe/extraction-review.json ; aucun pixel de peau n’est présenté comme équipement.; La base corporelle garde son vêtement opaque permanent, sa tête non humaine et ses quinze segments. Le contour anatomique et un petit cap de cou préservent les mandibules sans recopier la bouche sur le torse. Les pivots source sont normalisés dans la bbox alpha à l’intérieur du rectangle body.; L’étude équipée comporte de la maille ; cette maille contenant de la peau n’est pas admise comme une pièce autonome. La base demeure sans filet incorporé ; cinq nouveaux panneaux natifs ajourés complètent désormais le montage modulaire.; Deux jambières sont retenues, une par côté. La troisième pièce centrale x1138,y633 est exclue comme doublon non confirmé. La séparation cuissard/jambière avant est à y628, sans pixel source partagé entre leurs rectangles.; Le dispositif d’épaule est conservé comme support mécanique backpack ; sa fonction de tir n’est pas établie. La hache est la seule arme ajoutée, dans la famille heavy-melee existante ; prise et orientation restent des placements de travail.; Les dreadlocks sont placées derrière la tête biologique pour garder le visage et les yeux lisibles sans masque. Les autres équipements suivent les membres avec un facteur d’échelle uniforme, puis les rotations techniques documentées.; Le visage sous le masque, les bas de jambes, les pieds et une partie du manche de hache sont reconstruits. Les pans du vêtement de base partagés avec les cuisses demandent une revue en mouvement.; Statut generated-unvalidated ; fidélité 1:1 non certifiée. La reconstruction exacte au repos ne certifie pas tous les cycles d’animation.; Complément de la même reprise : cinq panneaux natifs de filet ajouré (torse, deux bras supérieurs, deux cuisses), amovibles séparément sous les armures. Couverture limitée aux zones visibles attestées ; pas de maille inventée pour les mollets. Échelle uniforme, transparence native entre cordons et nettoyage alpha16. Fidélité non certifiée.",
+      "defaultPartIds": [
+        "series03-green-axe-warrior-head",
+        "series03-green-axe-warrior-torso",
+        "series03-green-axe-warrior-pelvis",
+        "series03-green-axe-warrior-upper-arm-back",
+        "series03-green-axe-warrior-upper-arm-front",
+        "series03-green-axe-warrior-forearm-back",
+        "series03-green-axe-warrior-forearm-front",
+        "series03-green-axe-warrior-hand-back",
+        "series03-green-axe-warrior-hand-front",
+        "series03-green-axe-warrior-thigh-back",
+        "series03-green-axe-warrior-thigh-front",
+        "series03-green-axe-warrior-shin-back",
+        "series03-green-axe-warrior-shin-front",
+        "series03-green-axe-warrior-foot-back",
+        "series03-green-axe-warrior-foot-front",
+        "series03-green-axe-warrior-mask",
+        "series03-green-axe-warrior-dreads",
+        "series03-green-axe-warrior-chest",
+        "series03-green-axe-warrior-shoulder-back",
+        "series03-green-axe-warrior-shoulder-front",
+        "series03-green-axe-warrior-gauntlet-back",
+        "series03-green-axe-warrior-gauntlet-front",
+        "series03-green-axe-warrior-belt",
+        "series03-green-axe-warrior-loincloth",
+        "series03-green-axe-warrior-thigh-armor-back",
+        "series03-green-axe-warrior-thigh-armor-front",
+        "series03-green-axe-warrior-greave-back",
+        "series03-green-axe-warrior-greave-front",
+        "series03-green-axe-warrior-backpack",
+        "series03-green-axe-warrior-torso-net",
+        "series03-green-axe-warrior-upper-arm-net-back",
+        "series03-green-axe-warrior-upper-arm-net-front",
+        "series03-green-axe-warrior-thigh-net-back",
+        "series03-green-axe-warrior-thigh-net-front"
+      ],
+      "weaponEntryIds": [
+        "user-series03-green-axe-warrior-weapon-1"
+      ]
     }
   ],
   "parts": [
@@ -44670,6 +45127,1622 @@
         "y": 273.77559,
         "width": 40.23622,
         "height": 76.44882
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bronze-engraved-head",
+      "variantId": "series03-bronze-engraved",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-bronze-engraved/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 101.30952,
+        "y": 24.0,
+        "width": 53.83333,
+        "height": 70.34524
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-torso",
+      "variantId": "series03-bronze-engraved",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-bronze-engraved/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 77.33333,
+        "y": 77.15476,
+        "width": 101.55952,
+        "height": 117.84524
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-pelvis",
+      "variantId": "series03-bronze-engraved",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-bronze-engraved/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 90.22619,
+        "y": 155.64286,
+        "width": 75.54762,
+        "height": 92.7381
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-upper-arm-back",
+      "variantId": "series03-bronze-engraved",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 59.46429,
+        "y": 90.04762,
+        "width": 43.65476,
+        "height": 70.11905
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-upper-arm-front",
+      "variantId": "series03-bronze-engraved",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-bronze-engraved/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 153.10714,
+        "y": 90.27381,
+        "width": 42.75,
+        "height": 69.89286
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-forearm-back",
+      "variantId": "series03-bronze-engraved",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 45.89286,
+        "y": 137.77381,
+        "width": 36.41667,
+        "height": 65.14286
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-forearm-front",
+      "variantId": "series03-bronze-engraved",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-bronze-engraved/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 172.55952,
+        "y": 137.77381,
+        "width": 37.54762,
+        "height": 65.14286
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-hand-back",
+      "variantId": "series03-bronze-engraved",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 42.04762,
+        "y": 187.30952,
+        "width": 28.04762,
+        "height": 45.91667
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-hand-front",
+      "variantId": "series03-bronze-engraved",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-bronze-engraved/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 186.80952,
+        "y": 187.30952,
+        "width": 27.14286,
+        "height": 45.2381
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-thigh-back",
+      "variantId": "series03-bronze-engraved",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 82.30952,
+        "y": 178.71429,
+        "width": 31.89286,
+        "height": 98.61905
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-thigh-front",
+      "variantId": "series03-bronze-engraved",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-bronze-engraved/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 141.79762,
+        "y": 178.71429,
+        "width": 31.44048,
+        "height": 98.61905
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-shin-back",
+      "variantId": "series03-bronze-engraved",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 75.75,
+        "y": 249.7381,
+        "width": 33.02381,
+        "height": 101.78571
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-shin-front",
+      "variantId": "series03-bronze-engraved",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-bronze-engraved/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 146.09524,
+        "y": 249.7381,
+        "width": 33.47619,
+        "height": 101.78571
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-foot-back",
+      "variantId": "series03-bronze-engraved",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-bronze-engraved/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 63.7619,
+        "y": 332.75,
+        "width": 35.7381,
+        "height": 33.25
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bronze-engraved-foot-front",
+      "variantId": "series03-bronze-engraved",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-bronze-engraved/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 157.17857,
+        "y": 332.75,
+        "width": 35.28571,
+        "height": 33.25
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-head",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 103.08741,
+        "y": 24.0,
+        "width": 49.82517,
+        "height": 68.16084
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-torso",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 80.36713,
+        "y": 81.7972,
+        "width": 94.86713,
+        "height": 110.81119
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-pelvis",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 88.73776,
+        "y": 151.55245,
+        "width": 79.32168,
+        "height": 120.37762
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-upper-arm-back",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 58.04545,
+        "y": 92.55944,
+        "width": 41.85315,
+        "height": 62.58042
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-upper-arm-front",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 155.7028,
+        "y": 92.55944,
+        "width": 42.25175,
+        "height": 62.58042
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-forearm-back",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 44.89161,
+        "y": 139.59441,
+        "width": 39.46154,
+        "height": 60.18881
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-forearm-front",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 171.64685,
+        "y": 139.59441,
+        "width": 39.46154,
+        "height": 60.18881
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-hand-back",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 40.50699,
+        "y": 187.42657,
+        "width": 26.30769,
+        "height": 50.22378
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-hand-front",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 189.18531,
+        "y": 187.42657,
+        "width": 26.30769,
+        "height": 50.22378
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-thigh-back",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 79.56993,
+        "y": 179.45455,
+        "width": 34.27972,
+        "height": 97.65734
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-thigh-front",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 142.15035,
+        "y": 179.45455,
+        "width": 34.67832,
+        "height": 97.65734
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-shin-back",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 67.61189,
+        "y": 257.58042,
+        "width": 43.04895,
+        "height": 90.88112
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-shin-front",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 142.15035,
+        "y": 257.58042,
+        "width": 49.02797,
+        "height": 90.88112
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-foot-back",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 55.65385,
+        "y": 328.93007,
+        "width": 39.86014,
+        "height": 37.06993
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-foot-front",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 163.67483,
+        "y": 328.93007,
+        "width": 37.06993,
+        "height": 37.06993
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-mask",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "mask",
+      "name": "Pirate — demi-masque métallique",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 106.27622,
+        "y": 58.67832,
+        "width": 44.64336,
+        "height": 41.2951
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-head-crown",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "head-crown",
+      "name": "Pirate — œillère et sa lanière",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/head-crown.png",
+      "bone": "head",
+      "z": 71,
+      "placement": {
+        "x": 106.23636,
+        "y": 41.6979,
+        "width": 40.17902,
+        "height": 24.83287
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-dreads",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "dreads",
+      "name": "Pirate — dreadlocks séparées",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/dreads.png",
+      "bone": "head",
+      "z": 39,
+      "placement": {
+        "x": 84.35315,
+        "y": 31.97203,
+        "width": 86.0979,
+        "height": 94.56052
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-neck-wrap",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "neck-wrap",
+      "name": "Pirate — foulard, collier turquoise et anneau",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/neck-wrap.png",
+      "bone": "torso",
+      "z": 66,
+      "placement": {
+        "x": 107.47203,
+        "y": 83.39161,
+        "width": 39.86014,
+        "height": 44.61618
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-chest",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "chest",
+      "name": "Pirate — harnais de cuir et dents",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 95.11538,
+        "y": 95.74825,
+        "width": 64.73287,
+        "height": 66.96503
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-shoulder-back",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "shoulder-back",
+      "name": "Pirate — petite épaulière",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 70.0035,
+        "y": 90.96503,
+        "width": 31.88811,
+        "height": 35.73668
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-shoulder-front",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "shoulder-front",
+      "name": "Pirate — grande épaulière à boucle",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 156.1014,
+        "y": 87.77622,
+        "width": 38.26573,
+        "height": 33.98758
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-gauntlet-back",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "gauntlet-back",
+      "name": "Pirate — gantelet sombre",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 43.6958,
+        "y": 145.17483,
+        "width": 37.46853,
+        "height": 51.51923
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-gauntlet-front",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "gauntlet-front",
+      "name": "Pirate — gantelet argenté",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 183.6049,
+        "y": 148.36364,
+        "width": 32.68531,
+        "height": 48.49215
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-belt",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "belt",
+      "name": "Pirate — ceinture, poche et bande de jade",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 90.73077,
+        "y": 163.90909,
+        "width": 77.32867,
+        "height": 39.27806
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash-loincloth",
+      "variantId": "series03-phg-halfmask-jade-sash",
+      "slot": "loincloth",
+      "name": "Pirate — étoffe jade pendante",
+      "src": "/assets/user-variants/series03-phg-halfmask-jade-sash/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 128.9965,
+        "y": 165.5035,
+        "width": 23.26405,
+        "height": 123.56643
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-chitin-warrior-head",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 100.23366,
+        "y": 24.0,
+        "width": 55.53267,
+        "height": 76.30099
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-torso",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 68.40396,
+        "y": 78.40396,
+        "width": 119.19208,
+        "height": 113.54851
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-pelvis",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 84.88317,
+        "y": 141.1604,
+        "width": 86.23366,
+        "height": 116.93465
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-upper-arm-back",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 49.21584,
+        "y": 87.43366,
+        "width": 50.79208,
+        "height": 76.52673
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-upper-arm-front",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 156.21782,
+        "y": 87.43366,
+        "width": 50.79208,
+        "height": 76.52673
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-forearm-back",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 27.54455,
+        "y": 134.8396,
+        "width": 46.95446,
+        "height": 70.20594
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-forearm-front",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 181.50099,
+        "y": 134.8396,
+        "width": 47.1802,
+        "height": 70.20594
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-hand-back",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 18.74059,
+        "y": 185.1802,
+        "width": 39.50495,
+        "height": 54.6297
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-hand-front",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 197.9802,
+        "y": 185.1802,
+        "width": 39.27921,
+        "height": 54.6297
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-thigh-back",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 79.69109,
+        "y": 177.95644,
+        "width": 30.92673,
+        "height": 102.93861
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-thigh-front",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 145.38218,
+        "y": 177.95644,
+        "width": 30.70099,
+        "height": 102.93861
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-shin-back",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 75.62772,
+        "y": 246.13069,
+        "width": 34.9901,
+        "height": 108.13069
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-shin-front",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 145.38218,
+        "y": 246.13069,
+        "width": 35.21584,
+        "height": 108.13069
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-foot-back",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 62.7604,
+        "y": 330.10693,
+        "width": 39.73069,
+        "height": 35.89307
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-chitin-warrior-foot-front",
+      "variantId": "series03-green-chitin-warrior",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-green-chitin-warrior/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 153.50891,
+        "y": 330.10693,
+        "width": 39.95644,
+        "height": 35.89307
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-torso-net",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/torso-net.png",
+      "bone": "torso",
+      "z": 26,
+      "placement": {
+        "x": 104.43995,
+        "y": 119.5,
+        "width": 47.12011,
+        "height": 76.54107
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-upper-arm-net-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "upper-arm-net-back",
+      "name": "Manche ajourée du bras arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-back.png",
+      "bone": "armBackUpper",
+      "z": 19,
+      "placement": {
+        "x": 83.35336,
+        "y": 143.50546,
+        "width": 23.32514,
+        "height": 27.46157
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-upper-arm-net-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "upper-arm-net-front",
+      "name": "Manche ajourée du bras avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-front.png",
+      "bone": "armFrontUpper",
+      "z": 36,
+      "placement": {
+        "x": 150.61725,
+        "y": 143.48707,
+        "width": 23.42622,
+        "height": 27.49836
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-thigh-net-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "thigh-net-back",
+      "name": "Filet ajouré de cuisse arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/thigh-net-back.png",
+      "bone": "legBackUpper",
+      "z": 13,
+      "placement": {
+        "x": 92.41451,
+        "y": 219.29329,
+        "width": 33.47489,
+        "height": 47.49342
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-thigh-net-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "thigh-net-front",
+      "name": "Filet ajouré de cuisse avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/thigh-net-front.png",
+      "bone": "legFrontUpper",
+      "z": 29,
+      "placement": {
+        "x": 130.03293,
+        "y": 219.28237,
+        "width": 33.63023,
+        "height": 47.51525
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-head",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-green-axe-warrior/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 107.2,
+        "y": 24.0,
+        "width": 40.4,
+        "height": 64.4
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-torso",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-green-axe-warrior/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 76.0,
+        "y": 77.2,
+        "width": 103.6,
+        "height": 104.8
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-pelvis",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-green-axe-warrior/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 86.8,
+        "y": 142.0,
+        "width": 82.8,
+        "height": 102.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-upper-arm-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 56.0,
+        "y": 86.4,
+        "width": 45.6,
+        "height": 68.8
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-upper-arm-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 154.8,
+        "y": 86.8,
+        "width": 44.8,
+        "height": 68.4
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-forearm-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 45.2,
+        "y": 132.8,
+        "width": 39.2,
+        "height": 63.2
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-forearm-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 171.2,
+        "y": 132.8,
+        "width": 39.6,
+        "height": 63.2
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-hand-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 42.0,
+        "y": 180.8,
+        "width": 27.2,
+        "height": 50.4
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-hand-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 186.4,
+        "y": 180.8,
+        "width": 27.6,
+        "height": 50.8
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-thigh-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 78.4,
+        "y": 178.8,
+        "width": 36.0,
+        "height": 88.4
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-thigh-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 141.6,
+        "y": 178.8,
+        "width": 36.4,
+        "height": 88.4
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-shin-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 64.8,
+        "y": 239.6,
+        "width": 42.8,
+        "height": 105.2
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-shin-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 148.8,
+        "y": 239.6,
+        "width": 42.4,
+        "height": 105.2
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-foot-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 54.8,
+        "y": 326.0,
+        "width": 43.2,
+        "height": 40.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-foot-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 158.0,
+        "y": 326.0,
+        "width": 43.6,
+        "height": 40.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-green-axe-warrior-mask",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "mask",
+      "name": "Biomasque vert à cornes et viseur rouge, ouverture vide",
+      "src": "/assets/user-variants/series03-green-axe-warrior/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 102.2,
+        "y": 14.082,
+        "width": 51.6,
+        "height": 62.67976
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-dreads",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "dreads",
+      "name": "Dreadlocks sombres libres",
+      "src": "/assets/user-variants/series03-green-axe-warrior/dreads.png",
+      "bone": "head",
+      "z": 39,
+      "placement": {
+        "x": 88.44,
+        "y": 32.55,
+        "width": 79.12,
+        "height": 86.21596
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-chest",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "chest",
+      "name": "Plastron vert articulé ouvert",
+      "src": "/assets/user-variants/series03-green-axe-warrior/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 91.02,
+        "y": 94.11,
+        "width": 73.96,
+        "height": 63.19587
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-shoulder-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "shoulder-back",
+      "name": "Épaulière verte arrondie arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 65.22,
+        "y": 87.27,
+        "width": 39.56,
+        "height": 34.38677
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-shoulder-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "shoulder-front",
+      "name": "Épaulière verte stratifiée avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 150.36,
+        "y": 87.27,
+        "width": 41.28,
+        "height": 33.69796
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-gauntlet-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "gauntlet-back",
+      "name": "Gantelet mécanique vert arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 40.03647,
+        "y": 133.72123,
+        "width": 43.48706,
+        "height": 60.99754
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-gauntlet-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "gauntlet-front",
+      "name": "Gantelet mécanique vert avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 172.58766,
+        "y": 134.24436,
+        "width": 43.26467,
+        "height": 59.95127
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-belt",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "belt",
+      "name": "Ceinture verte à boucles",
+      "src": "/assets/user-variants/series03-green-axe-warrior/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 89.3,
+        "y": 153.43004,
+        "width": 77.4,
+        "height": 24.31593
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-loincloth",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "loincloth",
+      "name": "Tablier blindé vert et pagne sombre",
+      "src": "/assets/user-variants/series03-green-axe-warrior/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 103.92,
+        "y": 172.77,
+        "width": 48.16,
+        "height": 103.82545
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-thigh-armor-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard vert arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 72.1,
+        "y": 188.16,
+        "width": 34.4,
+        "height": 49.49388
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-thigh-armor-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard vert avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 149.5,
+        "y": 188.16,
+        "width": 34.4,
+        "height": 56.0
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-greave-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "greave-back",
+      "name": "Genouillère et jambière vertes arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 59.81985,
+        "y": 252.04013,
+        "width": 40.0403,
+        "height": 84.25807
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-greave-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "greave-front",
+      "name": "Genouillère et jambière vertes avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 156.3082,
+        "y": 252.03425,
+        "width": 39.70359,
+        "height": 79.44286
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-backpack",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "backpack",
+      "name": "Support mécanique d’épaule",
+      "src": "/assets/user-variants/series03-green-axe-warrior/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 157.24,
+        "y": 61.62,
+        "width": 34.4,
+        "height": 37.35914
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-torso-net",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "src": "/assets/user-variants/series03-green-axe-warrior/torso-net.png",
+      "bone": "torso",
+      "z": 26,
+      "placement": {
+        "x": 97.9,
+        "y": 71.88,
+        "width": 60.2,
+        "height": 88.57252
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-upper-arm-net-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "upper-arm-net-back",
+      "name": "Filet du bras arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/upper-arm-net-back.png",
+      "bone": "armBackUpper",
+      "z": 19,
+      "placement": {
+        "x": 72.33449,
+        "y": 105.93517,
+        "width": 25.33102,
+        "height": 24.1056
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-upper-arm-net-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "upper-arm-net-front",
+      "name": "Filet du bras avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/upper-arm-net-front.png",
+      "bone": "armFrontUpper",
+      "z": 36,
+      "placement": {
+        "x": 158.22415,
+        "y": 105.96166,
+        "width": 25.55171,
+        "height": 24.53872
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-thigh-net-back",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "thigh-net-back",
+      "name": "Filet de cuisse arrière",
+      "src": "/assets/user-variants/series03-green-axe-warrior/thigh-net-back.png",
+      "bone": "legBackUpper",
+      "z": 13,
+      "placement": {
+        "x": 84.57639,
+        "y": 215.19348,
+        "width": 35.24722,
+        "height": 44.77511
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-green-axe-warrior-thigh-net-front",
+      "variantId": "series03-green-axe-warrior",
+      "slot": "thigh-net-front",
+      "name": "Filet de cuisse avant",
+      "src": "/assets/user-variants/series03-green-axe-warrior/thigh-net-front.png",
+      "bone": "legFrontUpper",
+      "z": 29,
+      "placement": {
+        "x": 136.25101,
+        "y": 215.18761,
+        "width": 35.09798,
+        "height": 43.8329
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-torso-net",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/torso-net.png",
+      "bone": "torso",
+      "z": 26,
+      "placement": {
+        "x": 97.55522,
+        "y": 82.14,
+        "width": 60.88956,
+        "height": 89.62395
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-thigh-net-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "thigh-net-back",
+      "name": "Filet ajouré de cuisse arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-back.png",
+      "bone": "legBackUpper",
+      "z": 13,
+      "placement": {
+        "x": 85.19099,
+        "y": 199.94317,
+        "width": 39.95086,
+        "height": 53.38366
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-thigh-net-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "thigh-net-front",
+      "name": "Filet ajouré de cuisse avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-front.png",
+      "bone": "legFrontUpper",
+      "z": 29,
+      "placement": {
+        "x": 130.88949,
+        "y": 199.94702,
+        "width": 39.88819,
+        "height": 53.37597
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-torso-net",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/torso-net.png",
+      "bone": "torso",
+      "z": 26,
+      "placement": {
+        "x": 110.12273,
+        "y": 100.95,
+        "width": 35.75455,
+        "height": 73.1977
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-upper-arm-net-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "upper-arm-net-back",
+      "name": "Manche ajourée du bras arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-back.png",
+      "bone": "armBackUpper",
+      "z": 19,
+      "placement": {
+        "x": 81.26053,
+        "y": 114.73226,
+        "width": 24.83022,
+        "height": 35.70547
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-upper-arm-net-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "upper-arm-net-front",
+      "name": "Manche ajourée du bras avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-front.png",
+      "bone": "armFrontUpper",
+      "z": 36,
+      "placement": {
+        "x": 149.91074,
+        "y": 114.73275,
+        "width": 24.82724,
+        "height": 35.7045
       },
       "removable": true
     }

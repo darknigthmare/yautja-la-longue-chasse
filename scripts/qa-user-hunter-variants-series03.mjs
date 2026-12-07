@@ -95,6 +95,23 @@ const ready = async () => {
 };
 const reset = async () => { await page.locator("[data-user-variant-reset]").click(); await ready(); };
 const reload = async () => { await page.reload({ waitUntil: "domcontentloaded" }); await ready(); };
+const canvasCoverage = async () => {
+  assert.equal(await page.locator("[data-user-canvas-status]").getAttribute("data-user-canvas-framing"), "contain");
+  const coverage = await page.locator("[data-user-canvas-status]").evaluate(canvas => {
+    const { width, height } = canvas;
+    const pixels = canvas.getContext("2d").getImageData(0, 0, width, height).data;
+    let visiblePixels = 0, borderPixels = 0;
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      if (!pixels[(y * width + x) * 4 + 3]) continue;
+      visiblePixels++;
+      if (x < 4 || y < 4 || x >= width - 4 || y >= height - 4) borderPixels++;
+    }
+    return { visiblePixels, borderPixels };
+  });
+  assert.ok(coverage.visiblePixels > 2000, "The actual Canvas contains the rendered character");
+  assert.equal(coverage.borderPixels, 0, "The inspection camera keeps the complete native silhouette inside its frame");
+  return coverage;
+};
 const capture = async label => {
   await page.locator("[data-user-fixture-rig]").screenshot({ path: resolve(out, label + "-dom.png") });
   await page.locator("[data-user-canvas-status]").screenshot({ path: resolve(out, label + "-canvas.png") });
@@ -113,11 +130,17 @@ try {
   page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 1 });
   page.setDefaultTimeout(20000);
   page.on("pageerror", error => errors.push(error.message));
-  await page.goto(`http://127.0.0.1:${server.address().port}/?reset=1&variant=${encodeURIComponent(ids[0])}${accessoryCollections.length ? "&accessory-fit=1" : ""}`, { waitUntil: "domcontentloaded" });
+  // The same inspection camera is needed for broad full characters, not only
+  // accessory collections. This changes fixture framing, never world rendering.
+  await page.goto(`http://127.0.0.1:${server.address().port}/?reset=1&variant=${encodeURIComponent(ids[0])}&accessory-fit=1`, { waitUntil: "domcontentloaded" });
   await ready();
   for (const variant of accessoriesOnly ? [] : variants) {
     const own = catalogue.parts.filter(part => variant.defaultPartIds.includes(part.id));
     const anatomy = own.filter(part => !part.removable), gear = own.filter(part => part.removable);
+    const linkedCollection = variant.equipmentCollectionId
+      ? catalogue.accessoryCollections.find(collection => collection.id === variant.equipmentCollectionId) : null;
+    assert.ok(!variant.equipmentCollectionId || linkedCollection, `${variant.id}: linked equipment collection exists`);
+    const availableWeaponIds = [...new Set([...variant.weaponEntryIds, ...(linkedCollection?.weaponEntryIds ?? [])])];
     assert.equal(anatomy.length, 15);
     await page.locator("[data-user-variant-select]").selectOption(variant.id); await ready(); await reset();
     await scenario(`${variant.id}: complete preset, original reference and saved selection`, async () => {
@@ -149,7 +172,17 @@ try {
         assert.equal(await page.locator(`${scope} [data-rig-slot^="user-variant-"]`).count(), 15);
         for (const part of anatomy) assert.equal(await page.locator(`${scope} img[data-rig-slot="user-variant-${part.slot}"]`).getAttribute("src"), part.src);
       }
-      await capture(variant.id + "-underbody"); await reset();
+      await canvasCoverage(); await capture(variant.id + "-underbody");
+      await page.getByLabel("Pose", { exact: true }).selectOption("run");
+      for (const facing of [1, -1]) {
+        if ((await state()).facing !== facing) await page.locator("[data-user-facing]").click();
+        await ready(); await canvasCoverage();
+        assert.equal(await page.locator('[data-user-fixture-rig] [data-rig-slot^="user-variant-"]').count(), 15);
+        await capture(variant.id + "-underbody-run-" + (facing === 1 ? "right" : "left"));
+      }
+      await page.getByLabel("Pose", { exact: true }).selectOption("idle");
+      if ((await state()).facing !== 1) await page.locator("[data-user-facing]").click();
+      await ready(); await reset();
       assert.deepEqual((await state()).appearance.userVariant.partOverrides, {});
     });
     await scenario(`${variant.id}: a foreign mask replaces only the mask and persists`, async () => {
@@ -169,17 +202,14 @@ try {
         await ready();
         assert.equal(await page.locator('[data-user-fixture-rig] [data-rig-slot^="user-variant-"]').count(), own.length);
         assert.equal(await page.locator("[data-user-canvas-parts]").textContent(), `${own.length} pièces`);
-        const visible = await page.locator("[data-user-canvas-status]").evaluate(canvas => {
-          const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
-          let count = 0; for (let i = 3; i < pixels.length; i += 4) if (pixels[i]) count++; return count;
-        });
-        assert.ok(visible > 2000); poses.push({ variant: variant.id, pose, facing, parts: own.length, visiblePixels: visible });
+        const coverage = await canvasCoverage();
+        poses.push({ variant: variant.id, pose, facing, parts: own.length, ...coverage });
         await capture(variant.id + "-" + pose + (facing === 1 ? "-right" : "-left"));
       }
       await page.getByLabel("Pose", { exact: true }).selectOption("idle");
       if ((await state()).facing !== 1) await page.locator("[data-user-facing]").click(); await ready();
     });
-    for (const id of variant.weaponEntryIds) await scenario(`${id}: native weapon selection and loadout survive reload`, async () => {
+    for (const id of availableWeaponIds) await scenario(`${id}: native weapon selection and loadout survive reload on ${variant.id}`, async () => {
       const entry = arsenal.entries.find(row => row.id === id), asset = arsenal.assets.find(row => row.id === entry?.defaultAssetId);
       assert.ok(entry && asset); await page.locator(`[data-user-weapon="${id}"]`).click(); await ready();
       const expected = await state(); assert.ok(Object.values(expected.appearance.producedArsenalSelections).includes(id));
@@ -254,12 +284,8 @@ try {
         if ((await state()).facing !== facing) await page.locator("[data-user-facing]").click();
         await ready(); await assertAssembly();
         assert.equal(await page.locator("[data-user-canvas-parts]").textContent(), `${expectedCount} pièces`);
-        const visiblePixels = await page.locator("[data-user-canvas-status]").evaluate(canvas => {
-          const pixels = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
-          let count = 0; for (let i = 3; i < pixels.length; i += 4) if (pixels[i]) count++; return count;
-        });
-        assert.ok(visiblePixels > 2000);
-        poses.push({ variant: base.id, collection: collection.id, pose, facing, parts: expectedCount, visiblePixels });
+        const coverage = await canvasCoverage();
+        poses.push({ variant: base.id, collection: collection.id, pose, facing, parts: expectedCount, ...coverage });
         if (pose === "idle" || pose === "run") await capture(collection.id + "-" + pose + (facing === 1 ? "-right" : "-left"));
       }
       await page.getByLabel("Pose", { exact: true }).selectOption("idle");

@@ -73,7 +73,7 @@
       }
     },
     "artStatus": "generated-unvalidated",
-    "fidelityNote": "Référence utilisateur conservée. 735 × 1197 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Crédit visible ChuyCrown 2026 ; source illustrée, identité canonique non vérifiée.; Visage naturellement démasqué ; aucun masque ajouté.; Cape, collier, ceinture, tablier et trophée tenu sont indépendants.; Trophée sec lié à la main avant : objet visuel, aucune nouvelle attaque créée.; Filet vestimentaire retiré de la base par une édition native unique ; short opaque permanent conservé. Aucun filet autonome produit dans ce complément ; la maille présente dans le plastron reste groupée avec lui.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+    "fidelityNote": "Référence utilisateur conservée. 735 × 1197 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Crédit visible ChuyCrown 2026 ; source illustrée, identité canonique non vérifiée.; Visage naturellement démasqué ; aucun masque ajouté.; Cape, collier, ceinture, tablier et trophée tenu sont indépendants.; Trophée sec lié à la main avant : objet visuel, aucune nouvelle attaque créée.; Filet vestimentaire retiré de la base par une édition native unique ; short opaque permanent conservé. Aucun filet autonome n’avait été produit dans le premier complément ; trois panneaux indépendants sont ajoutés lors de la reprise 2026-12-07b ; la maille présente dans le plastron reste groupée avec lui.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.; Complément 2026-12-07b : panneaux de filet natifs ajourés ajoutés comme équipements indépendants du torse et des membres visibles. Corps, armures et armes antérieurs conservés ; couleur et densité de maille interprétées, non certifiées 1:1. Nettoyage alpha16 et placement uniforme uniquement.",
     "defaultPartIds": [
       "series03-gold-trophy-red-cape-head",
       "series03-gold-trophy-red-cape-torso",
@@ -104,7 +104,10 @@
       "series03-gold-trophy-red-cape-thigh-armor-front",
       "series03-gold-trophy-red-cape-greave-back",
       "series03-gold-trophy-red-cape-greave-front",
-      "series03-gold-trophy-red-cape-held-trophy"
+      "series03-gold-trophy-red-cape-held-trophy",
+      "series03-gold-trophy-red-cape-torso-net",
+      "series03-gold-trophy-red-cape-thigh-net-back",
+      "series03-gold-trophy-red-cape-thigh-net-front"
     ],
     "weaponEntryIds": [
       "user-series03-gold-trophy-red-cape-weapon-1"
@@ -590,6 +593,54 @@
         "height": 72.37086
       },
       "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-torso-net",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/torso-net.png",
+      "bone": "torso",
+      "z": 26,
+      "placement": {
+        "x": 97.55522,
+        "y": 82.14,
+        "width": 60.88956,
+        "height": 89.62395
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-thigh-net-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "thigh-net-back",
+      "name": "Filet ajouré de cuisse arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-back.png",
+      "bone": "legBackUpper",
+      "z": 13,
+      "placement": {
+        "x": 85.19099,
+        "y": 199.94317,
+        "width": 39.95086,
+        "height": 53.38366
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-thigh-net-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "thigh-net-front",
+      "name": "Filet ajouré de cuisse avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-front.png",
+      "bone": "legFrontUpper",
+      "z": 29,
+      "placement": {
+        "x": 130.88949,
+        "y": 199.94702,
+        "width": 39.88819,
+        "height": 53.37597
+      },
+      "removable": true
     }
   ],
   "weapons": [
@@ -662,7 +713,9 @@
   "verification": {
     "id": "series03-gold-trophy-red-cape",
     "sourceKitSha256": "013cd922c372fc387a528c1ad91c48699df92d5c2d1ecd8bdeae2747d74cf430",
-    "equipmentSources": {},
+    "equipmentSources": {
+      "generated/series03-gold-trophy-red-cape-net-20261207b.png": "ea01af2e1e32d616d70c6ad2a456e63cb60489fbae404e46eaa93f516e2a1afc"
+    },
     "fullCrop": [
       12,
       13,
@@ -681,7 +734,7 @@
     ],
     "bodyPartCount": 15,
     "bodyReconstructionMaxRGBAError": 0,
-    "gearCount": 15,
+    "gearCount": 18,
     "weaponCount": 1,
     "assets": [
       {
@@ -1135,11 +1188,56 @@
         ]
       },
       {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/torso-net.png",
+        "width": 623,
+        "height": 917,
+        "sha256": "4720e3465018e37923f34b1ef9feacbf32fa0b2f415090656d12ff7c32faac77",
+        "bytes": 571836,
+        "visiblePixels": 163981,
+        "transparentPixels": 407310,
+        "bounds": [
+          0,
+          0,
+          623,
+          917
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-back.png",
+        "width": 436,
+        "height": 582,
+        "sha256": "1b7d2b42c042ea0c3cf024ac103ad5fe4f30b69954c3d22e393340722f6b36ce",
+        "bytes": 221317,
+        "visiblePixels": 63051,
+        "transparentPixels": 190701,
+        "bounds": [
+          40,
+          5,
+          425,
+          564
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-front.png",
+        "width": 436,
+        "height": 583,
+        "sha256": "dc95e7ea5b31a4afd0a8715170a9fbec21553319d578a77ab5180bb7a0e4f9c9",
+        "bytes": 221742,
+        "visiblePixels": 63341,
+        "transparentPixels": 190847,
+        "bounds": [
+          11,
+          5,
+          397,
+          565
+        ]
+      },
+      {
         "path": "public/assets/user-variants/series03-gold-trophy-red-cape/full.png",
         "width": 1024,
         "height": 1536,
-        "sha256": "0a61684eeb2d7042474fa2b45b9b5b6efb65e3bfb90bd7b7082e9e461540b024",
-        "bytes": 1659045,
+        "sha256": "12816c3b41691c45a07bc1aacd3e1361eab794336da91978f321e638db5f792a",
+        "bytes": 1663256,
         "visiblePixels": 690129,
         "transparentPixels": 882735,
         "bounds": [
@@ -1170,7 +1268,7 @@
     "bodyHandSideBoundary": 0.2,
     "series": "series03",
     "sourceReferenceSha256": "dae7f0cf707abf00b1a45e277276b074f78b9ef306adc5d0049c75e1b9100324",
-    "layoutSha256": "26ff2443e1f108e280cde470299c90899728fa139e25231430fdd2d78bf3a068",
+    "layoutSha256": "e169e54402535ed13e3dee5832676f19ecaa5ed2bbc86b4eabed3f87c385ee75",
     "inventorySubjectSha256": "4b35cfa2827a07aa1cb99ab1d95de3f94de402da3dac48d68aee5c5464c15471",
     "sourceBodyOverride": {
       "path": "production/user-variants-series03/generated/series03-gold-trophy-red-cape-body-mesh-removed.png",

@@ -7,9 +7,9 @@ import type { HunterAppearance } from "./types";
 export const USER_HUNTER_BODY_SLOTS = ["head", "torso", "pelvis", "upper-arm-back", "upper-arm-front",
   "forearm-back", "forearm-front", "hand-back", "hand-front", "thigh-back", "thigh-front",
   "shin-back", "shin-front", "foot-back", "foot-front"] as const;
-export const USER_HUNTER_EQUIPMENT_SLOTS = ["mask", "dreads", "head-crown", "facial-tendrils", "chest", "shoulder-back", "shoulder-front",
-  "upper-arm-armor-back", "upper-arm-armor-front",
-  "gauntlet-back", "gauntlet-front", "glove-back", "glove-front", "belt", "loincloth", "hip-clothing", "thigh-clothing-back", "thigh-clothing-front", "shin-clothing-back", "shin-clothing-front", "thigh-armor-back", "thigh-armor-front", "knee-back", "knee-front", "greave-back",
+export const USER_HUNTER_EQUIPMENT_SLOTS = ["mask", "dreads", "head-crown", "facial-tendrils", "torso-net", "chest", "shoulder-back", "shoulder-front",
+  "upper-arm-net-back", "upper-arm-net-front", "upper-arm-armor-back", "upper-arm-armor-front",
+  "gauntlet-back", "gauntlet-front", "glove-back", "glove-front", "belt", "loincloth", "hip-clothing", "thigh-clothing-back", "thigh-clothing-front", "shin-clothing-back", "shin-clothing-front", "thigh-net-back", "thigh-net-front", "thigh-armor-back", "thigh-armor-front", "knee-back", "knee-front", "greave-back",
   "greave-front", "foot-armor-back", "foot-armor-front", "backpack", "cape", "neck-wrap", "chest-accent", "cables", "trophies", "tail", "shield", "held-trophy"] as const;
 export const USER_HUNTER_SLOTS = [...USER_HUNTER_BODY_SLOTS, ...USER_HUNTER_EQUIPMENT_SLOTS] as const;
 export type UserHunterSlot = typeof USER_HUNTER_SLOTS[number];
@@ -45,6 +45,11 @@ export interface UserHunterVariant {
   readonly fidelityNote: string;
   readonly defaultPartIds: readonly string[];
   readonly weaponEntryIds: readonly string[];
+  /** Existing collection supplying removable defaults; its part/weapon IDs keep their owner. */
+  readonly equipmentCollectionId?: string;
+  readonly defaultEquipmentExcludedSlots?: readonly UserHunterSlot[];
+  /** Keep a linked carried cannon on its active shoulder while retaining its torso rotation. */
+  readonly linkedEquipmentAnchors?: Readonly<Record<string, "armBackUpper" | "armFrontUpper">>;
 }
 /** A mask sheet can supply equipment without inventing a complete character for each mask. */
 export interface UserHunterAccessoryCollection {
@@ -71,6 +76,8 @@ export const USER_HUNTER_SLOT_LABELS: Readonly<Record<UserHunterSlot, string>> =
   "thigh-front": "Cuisse avant", "shin-back": "Jambe arrière", "shin-front": "Jambe avant",
   "foot-back": "Pied arrière", "foot-front": "Pied avant", mask: "Biomask", dreads: "Dreadlocks", "head-crown": "Couronne et coiffe",
   "facial-tendrils": "Appendices faciaux", chest: "Plastron", "shoulder-back": "Épaulière arrière", "shoulder-front": "Épaulière avant",
+  "torso-net": "Filet du torse", "upper-arm-net-back": "Filet du bras arrière", "upper-arm-net-front": "Filet du bras avant",
+  "thigh-net-back": "Filet de cuisse arrière", "thigh-net-front": "Filet de cuisse avant",
   "upper-arm-armor-back": "Armure de bras arrière", "upper-arm-armor-front": "Armure de bras avant",
   "gauntlet-back": "Gantelet arrière", "gauntlet-front": "Gantelet avant", belt: "Ceinture", loincloth: "Pagne",
   "glove-back": "Gant arrière", "glove-front": "Gant avant",
@@ -89,6 +96,8 @@ const SLOT_BONES: Readonly<Record<UserHunterSlot, HunterRigBoneId>> = {
   "forearm-back": "armBackLower", "forearm-front": "armFrontLower", "hand-back": "handBack", "hand-front": "handFront",
   "thigh-back": "legBackUpper", "thigh-front": "legFrontUpper", "shin-back": "legBackLower", "shin-front": "legFrontLower",
   "foot-back": "footBack", "foot-front": "footFront", mask: "head", dreads: "head", "head-crown": "head", "facial-tendrils": "head", chest: "torso",
+  "torso-net": "torso", "upper-arm-net-back": "armBackUpper", "upper-arm-net-front": "armFrontUpper",
+  "thigh-net-back": "legBackUpper", "thigh-net-front": "legFrontUpper",
   "shoulder-back": "armBackUpper", "shoulder-front": "armFrontUpper", "gauntlet-back": "armBackLower",
   "upper-arm-armor-back": "armBackUpper", "upper-arm-armor-front": "armFrontUpper",
   "gauntlet-front": "armFrontLower", belt: "pelvis", loincloth: "pelvis", "thigh-armor-back": "legBackUpper", "thigh-armor-front": "legFrontUpper",
@@ -137,28 +146,6 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
     parts.push(Object.freeze({ ...value, placement: Object.freeze({ ...p }) }) as unknown as UserHunterPart);
   }
   const partById = new Map(parts.map(part => [part.id, part]));
-  const variants: UserHunterVariant[] = [];
-  for (const value of raw.variants) {
-    if (!object(value) || !id(value.id) || !uniqueOwners.has(value.id) || !text(value.name) || !text(value.referenceId)
-      || !text(value.description) || !asset(value.fullBodySrc) || (value.referenceSrc !== undefined && !asset(value.referenceSrc))
-      || value.artStatus !== "generated-unvalidated" || !text(value.fidelityNote) || !Array.isArray(value.defaultPartIds)
-      || !value.defaultPartIds.every(id) || new Set(value.defaultPartIds).size !== value.defaultPartIds.length
-      || !Array.isArray(value.weaponEntryIds) || !value.weaponEntryIds.every(id)
-      || new Set(value.weaponEntryIds).size !== value.weaponEntryIds.length) continue;
-    if (value.mountStudy !== undefined && (!object(value.mountStudy) || !text(value.mountStudy.name)
-      || !asset(value.mountStudy.src) || !text(value.mountStudy.fidelityNote))) continue;
-    if (value.bindPoints !== undefined && (!object(value.bindPoints) || Object.entries(value.bindPoints).some(([bone, point]) =>
-      !Object.hasOwn(HUNTER_RIG_BIND_POINTS, bone) || !object(point) || !finite(point.x) || !finite(point.y)
-      || point.x < -256 || point.x > 512 || point.y < -384 || point.y > 768))) continue;
-    const defaults = value.defaultPartIds.map(partId => partById.get(partId));
-    if (defaults.some(part => !part || part.variantId !== value.id)
-      || new Set(defaults.map(part => part!.slot)).size !== defaults.length
-      || !USER_HUNTER_BODY_SLOTS.every(key => defaults.some(part => part!.slot === key))) continue;
-    variants.push(Object.freeze({ ...value, defaultPartIds: Object.freeze([...value.defaultPartIds]),
-      weaponEntryIds: Object.freeze([...value.weaponEntryIds]),
-      ...(value.mountStudy ? { mountStudy: Object.freeze({ ...value.mountStudy }) } : {}) }) as unknown as UserHunterVariant);
-  }
-  const admitted = new Set(variants.map(variant => variant.id));
   const accessoryCollections: UserHunterAccessoryCollection[] = [];
   for (const value of rawCollections) {
     if (!object(value) || !id(value.id) || !uniqueOwners.has(value.id) || !text(value.name) || !text(value.referenceId)
@@ -172,6 +159,56 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
       ...(Array.isArray(value.weaponEntryIds) ? { weaponEntryIds: Object.freeze([...value.weaponEntryIds]) } : {})
     }) as unknown as UserHunterAccessoryCollection);
   }
+  const collectionById = new Map(accessoryCollections.map(collection => [collection.id, collection]));
+  const variants: UserHunterVariant[] = [];
+  for (const value of raw.variants) {
+    if (!object(value) || !id(value.id) || !uniqueOwners.has(value.id) || !text(value.name) || !text(value.referenceId)
+      || !text(value.description) || !asset(value.fullBodySrc) || (value.referenceSrc !== undefined && !asset(value.referenceSrc))
+      || value.artStatus !== "generated-unvalidated" || !text(value.fidelityNote) || !Array.isArray(value.defaultPartIds)
+      || !value.defaultPartIds.every(id) || new Set(value.defaultPartIds).size !== value.defaultPartIds.length
+      || !Array.isArray(value.weaponEntryIds) || !value.weaponEntryIds.every(id)
+      || new Set(value.weaponEntryIds).size !== value.weaponEntryIds.length) continue;
+    if (value.mountStudy !== undefined && (!object(value.mountStudy) || !text(value.mountStudy.name)
+      || !asset(value.mountStudy.src) || !text(value.mountStudy.fidelityNote))) continue;
+    if (value.bindPoints !== undefined && (!object(value.bindPoints) || Object.entries(value.bindPoints).some(([bone, point]) =>
+      !Object.hasOwn(HUNTER_RIG_BIND_POINTS, bone) || !object(point) || !finite(point.x) || !finite(point.y)
+      || point.x < -256 || point.x > 512 || point.y < -384 || point.y > 768))) continue;
+    let linkedParts: readonly UserHunterPart[] = [];
+    if (value.equipmentCollectionId !== undefined) {
+      if (!id(value.equipmentCollectionId)) continue;
+      const collection = collectionById.get(value.equipmentCollectionId);
+      // The producer additionally pins the compiled collection's exact subject
+      // and hashes. Runtime references only an admitted owner of this reference.
+      if (!collection || collection.referenceId !== value.referenceId) continue;
+      const exclusions = value.defaultEquipmentExcludedSlots ?? [];
+      if (!Array.isArray(exclusions) || !exclusions.every(key => slot(key) && !bodySlot(key))
+        || new Set(exclusions).size !== exclusions.length) continue;
+      const equipment = parts.filter(part => part.variantId === collection.id && !bodySlot(part.slot) && part.removable);
+      if (exclusions.some(key => !equipment.some(part => part.slot === key))) continue;
+      if (value.linkedEquipmentAnchors !== undefined && (!object(value.linkedEquipmentAnchors)
+        || Object.entries(value.linkedEquipmentAnchors).some(([partId, bone]) => {
+          const part = equipment.find(candidate => candidate.id === partId);
+          return !part || !part.carriedWeaponEntryId || !collection.weaponEntryIds?.includes(part.carriedWeaponEntryId)
+            || bone !== "armBackUpper" && bone !== "armFrontUpper";
+        }))) continue;
+      linkedParts = equipment.filter(part => !exclusions.includes(part.slot));
+    } else if (value.defaultEquipmentExcludedSlots !== undefined || value.linkedEquipmentAnchors !== undefined) continue;
+    const linkedIds = new Set(linkedParts.map(part => part.id));
+    const defaultPartIds = value.defaultPartIds;
+    const defaults = defaultPartIds.map(partId => partById.get(partId));
+    if (defaults.some(part => !part || part.variantId !== value.id && !linkedIds.has(part.id))
+      || linkedParts.some(part => !defaultPartIds.includes(part.id))
+      || new Set(defaults.map(part => part!.slot)).size !== defaults.length
+      || !USER_HUNTER_BODY_SLOTS.every(key => defaults.some(part => part!.slot === key))) continue;
+    variants.push(Object.freeze({ ...value, defaultPartIds: Object.freeze([...value.defaultPartIds]),
+      weaponEntryIds: Object.freeze([...value.weaponEntryIds]),
+      ...(Array.isArray(value.defaultEquipmentExcludedSlots)
+        ? { defaultEquipmentExcludedSlots: Object.freeze([...value.defaultEquipmentExcludedSlots]) } : {}),
+      ...(object(value.linkedEquipmentAnchors)
+        ? { linkedEquipmentAnchors: Object.freeze({ ...value.linkedEquipmentAnchors }) } : {}),
+      ...(value.mountStudy ? { mountStudy: Object.freeze({ ...value.mountStudy }) } : {}) }) as unknown as UserHunterVariant);
+  }
+  const admitted = new Set(variants.map(variant => variant.id));
   const accessories = new Set(accessoryCollections.map(collection => collection.id));
   return Object.freeze({ variants: Object.freeze(variants), accessoryCollections: Object.freeze(accessoryCollections),
     parts: Object.freeze(parts.filter(part => admitted.has(part.variantId)
@@ -320,10 +357,21 @@ export interface UserHunterLayer { readonly part: UserHunterPart; readonly matri
 export function userHunterVariantLayers(appearance: Pick<HunterAppearance, "userVariant">, frame: HunterRigFrame,
   maskWorn = true, renderedWeaponEntryIds: readonly string[] = []): readonly UserHunterLayer[] {
   const targetFrame = retargetUserHunterRigFrame(appearance, frame);
+  const variant = userHunterVariantById(appearance.userVariant?.variantId);
   return userHunterVariantParts(appearance, maskWorn)
     .filter(part => !part.carriedWeaponEntryId || !renderedWeaponEntryIds.includes(part.carriedWeaponEntryId))
-    .map(part => ({ part,
-    matrix: relativeBoneMatrix(targetFrame, variantBindFrame(part.variantId), part.bone) }));
+    .map(part => {
+      const sourceFrame = variantBindFrame(part.variantId);
+      let matrix = relativeBoneMatrix(targetFrame, sourceFrame, part.bone);
+      const anchor = part.variantId === variant?.equipmentCollectionId ? variant.linkedEquipmentAnchors?.[part.id] : undefined;
+      if (anchor) {
+        const source = HUNTER_RIG_BIND_POINTS[anchor];
+        const shoulder = transformPoint(relativeBoneMatrix(targetFrame, sourceFrame, anchor), source);
+        const carried = transformPoint(matrix, source);
+        matrix = { ...matrix, e: matrix.e + shoulder.x - carried.x, f: matrix.f + shoulder.y - carried.y };
+      }
+      return { part, matrix };
+    });
 }
 
 /** Draw a native transparent component using the exact same transform as the DOM preview. */

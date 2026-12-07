@@ -6937,6 +6937,120 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-phg-halfmask-jade-sash-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-1.png",
+      "width": 77,
+      "height": 252,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 75,
+        "height": 250
+      },
+      "pivot": {
+        "x": 51.0,
+        "y": 28.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 88,
+        "rotationDegrees": -97.3,
+        "status": "working-placement"
+      },
+      "sha256": "1c1c9afbf1de96ff74b73be42d1371a0c8d802167f8b002dc520d8ec2f0063f5",
+      "bytes": 25999,
+      "referenceIds": [
+        "series03-phg-halfmask-jade-sash-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-phg-halfmask-jade-sash-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-2.png",
+      "width": 179,
+      "height": 231,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 177,
+        "height": 229
+      },
+      "pivot": {
+        "x": 52.00000000000001,
+        "y": 206.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 62,
+        "rotationDegrees": -12,
+        "status": "working-placement",
+        "flipX": true,
+        "shoulderBone": "armFrontUpper"
+      },
+      "sha256": "06fc1adf3d9ec4cbc1da345ded7fbfc8c9b85091019af27c6f496763475b94b5",
+      "bytes": 56668,
+      "referenceIds": [
+        "series03-phg-halfmask-jade-sash-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 29.0,
+        "y": 96.0
+      }
+    },
+    {
+      "id": "user-series03-green-axe-warrior-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-green-axe-warrior-weapon-1.png",
+      "width": 208,
+      "height": 585,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 206,
+        "height": 583
+      },
+      "pivot": {
+        "x": 91.52,
+        "y": 397.8
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 180,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "e2ebd7f7c0446c00f277b1aa0a2f144351f2dbaf31fbf77d5955c6b40b25f041",
+      "bytes": 118748,
+      "referenceIds": [
+        "series03-green-axe-warrior-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ],
   "entries": [
@@ -11486,6 +11600,87 @@
       ],
       "grouping": "single-component",
       "note": "Adaptation de la référence utilisateur 3dd93bfd7fe59b6c532c3ba083d7aa5c.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-phg-halfmask-jade-sash-weapon-1",
+      "label": "Pirate — lame de poignet complète · Pirate Predator — demi-masque et étoffe jade",
+      "family": "wristblades",
+      "character": "Pirate Predator — demi-masque et étoffe jade",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-phg-halfmask-jade-sash-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-phg-halfmask-jade-sash-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-phg-halfmask-jade-sash-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur c8fd96240f174c8db0053a95bfc324c1.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-phg-halfmask-jade-sash-weapon-2",
+      "label": "Pirate — canon plasma complet et support · Pirate Predator — demi-masque et étoffe jade",
+      "family": "plasma-caster",
+      "character": "Pirate Predator — demi-masque et étoffe jade",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-phg-halfmask-jade-sash-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-phg-halfmask-jade-sash-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-phg-halfmask-jade-sash-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur c8fd96240f174c8db0053a95bfc324c1.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-green-axe-warrior-weapon-1",
+      "label": "Hache à disque rouge et lame ajourée · Chasseur vert à hache et orbe rouge",
+      "family": "heavy-melee",
+      "character": "Chasseur vert à hache et orbe rouge",
+      "binding": {
+        "kind": "weapon",
+        "id": "heavy-melee"
+      },
+      "referenceIds": [
+        "series03-green-axe-warrior-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-green-axe-warrior-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-green-axe-warrior-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 2ec8242138bf8d37b2d2f1c0318b915b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

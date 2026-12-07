@@ -73,7 +73,7 @@
       }
     },
     "artStatus": "generated-unvalidated",
-    "fidelityNote": "Référence utilisateur conservée. 736 × 1308 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Crâne allongé xénomorphe naturel maintenu dans la tête anatomique ; aucun biomasque ajouté.; Queue segmentée indépendante liée au bassin ; tubes dorsaux indépendants liés au torse.; Queue sans chaîne d’animation vertébrale dédiée : elle accompagne le bassin.; Partie inférieure et face frontale reconstituées depuis la vue de trois-quarts partielle.; Fines diagonales du filet vestimentaire retirées de la base par une édition native unique ; grosses côtes et rainures biomécaniques anatomiques conservées. Aucun filet autonome produit dans ce complément.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 1308 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Crâne allongé xénomorphe naturel maintenu dans la tête anatomique ; aucun biomasque ajouté.; Queue segmentée indépendante liée au bassin ; tubes dorsaux indépendants liés au torse.; Queue sans chaîne d’animation vertébrale dédiée : elle accompagne le bassin.; Partie inférieure et face frontale reconstituées depuis la vue de trois-quarts partielle.; Fines diagonales du filet vestimentaire retirées de la base par une édition native unique ; grosses côtes et rainures biomécaniques anatomiques conservées. Aucun filet autonome n’avait été produit dans le premier complément ; trois panneaux indépendants sont ajoutés lors de la reprise 2026-12-07b.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.; Complément 2026-12-07b : panneaux de filet natifs ajourés ajoutés comme équipements indépendants du torse et des membres visibles. Corps, armures et armes antérieurs conservés ; couleur et densité de maille interprétées, non certifiées 1:1. Nettoyage alpha16 et placement uniforme uniquement.",
     "defaultPartIds": [
       "series03-xeno-ribbed-hybrid-head",
       "series03-xeno-ribbed-hybrid-torso",
@@ -102,7 +102,10 @@
       "series03-xeno-ribbed-hybrid-greave-back",
       "series03-xeno-ribbed-hybrid-greave-front",
       "series03-xeno-ribbed-hybrid-backpack",
-      "series03-xeno-ribbed-hybrid-tail"
+      "series03-xeno-ribbed-hybrid-tail",
+      "series03-xeno-ribbed-hybrid-torso-net",
+      "series03-xeno-ribbed-hybrid-upper-arm-net-back",
+      "series03-xeno-ribbed-hybrid-upper-arm-net-front"
     ],
     "weaponEntryIds": [
       "user-series03-xeno-ribbed-hybrid-weapon-1",
@@ -557,6 +560,54 @@
         "height": 146.43635
       },
       "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-torso-net",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/torso-net.png",
+      "bone": "torso",
+      "z": 26,
+      "placement": {
+        "x": 110.12273,
+        "y": 100.95,
+        "width": 35.75455,
+        "height": 73.1977
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-upper-arm-net-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "upper-arm-net-back",
+      "name": "Manche ajourée du bras arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-back.png",
+      "bone": "armBackUpper",
+      "z": 19,
+      "placement": {
+        "x": 81.26053,
+        "y": 114.73226,
+        "width": 24.83022,
+        "height": 35.70547
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-upper-arm-net-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "upper-arm-net-front",
+      "name": "Manche ajourée du bras avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-front.png",
+      "bone": "armFrontUpper",
+      "z": 36,
+      "placement": {
+        "x": 149.91074,
+        "y": 114.73275,
+        "width": 24.82724,
+        "height": 35.7045
+      },
+      "removable": true
     }
   ],
   "weapons": [
@@ -692,7 +743,9 @@
   "verification": {
     "id": "series03-xeno-ribbed-hybrid",
     "sourceKitSha256": "9514709a33ccb6cc258227ae33c1d96bb936fb03dcd5cd52f9ddb70b3e717fca",
-    "equipmentSources": {},
+    "equipmentSources": {
+      "generated/series03-xeno-ribbed-hybrid-net-20261207b.png": "622cb31b412c45ab7765a66a0e223f85fd6bedf39061f6eadcff23f14dabbdcf"
+    },
     "fullCrop": [
       44,
       7,
@@ -711,7 +764,7 @@
     ],
     "bodyPartCount": 15,
     "bodyReconstructionMaxRGBAError": 0,
-    "gearCount": 13,
+    "gearCount": 16,
     "weaponCount": 2,
     "assets": [
       {
@@ -1135,11 +1188,56 @@
         ]
       },
       {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/torso-net.png",
+        "width": 487,
+        "height": 997,
+        "sha256": "693e403f06c4f8b38929967fdad92de65b0616ea44cc021a3e7096fff1cf8dac",
+        "bytes": 389714,
+        "visiblePixels": 95352,
+        "transparentPixels": 390187,
+        "bounds": [
+          0,
+          0,
+          487,
+          997
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-back.png",
+        "width": 341,
+        "height": 491,
+        "sha256": "ebb896e581ed7237cc5b9e7d5edfca7da5890126087aa013def51b229a1ebd21",
+        "bytes": 102338,
+        "visiblePixels": 25452,
+        "transparentPixels": 141979,
+        "bounds": [
+          63,
+          44,
+          325,
+          462
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-front.png",
+        "width": 340,
+        "height": 487,
+        "sha256": "550363e46d533d76788e76a71134a911fb9f12243fff62647cf2872c9e762a5d",
+        "bytes": 101145,
+        "visiblePixels": 25178,
+        "transparentPixels": 140402,
+        "bounds": [
+          21,
+          42,
+          269,
+          459
+        ]
+      },
+      {
         "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/full.png",
         "width": 1024,
         "height": 1536,
-        "sha256": "df65422781a3eb77483e190a4202a37b2d89f0ca2ae6cd90ffee175fa57ad5d1",
-        "bytes": 1275291,
+        "sha256": "b17aa074a532ac6d9051bb28f1246dcb67fe6e4038af4fdf38e4ed15b06c1a30",
+        "bytes": 1278244,
         "visiblePixels": 487783,
         "transparentPixels": 1085081,
         "bounds": [
@@ -1185,7 +1283,7 @@
     "bodyHandSideBoundary": 0.2,
     "series": "series03",
     "sourceReferenceSha256": "31c703dde26daf9c9fe6625ab83d80c245282a9aa0deaf70e0ab7c990f60305e",
-    "layoutSha256": "18e4524ada815744238e958e4f1ab5f4bbd388bbd5071398bf9cec6842b9e34f",
+    "layoutSha256": "3522a9d16262070cce434e9824f8320e815625689c1c422ed2592e73cab748c6",
     "inventorySubjectSha256": "499e8778b2c9fe771cf28f27cafe7d87eab465fdeec5f8102eb3a1d7cde7fd8c",
     "sourceBodyOverride": {
       "path": "production/user-variants-series03/generated/series03-xeno-ribbed-hybrid-body-mesh-removed.png",

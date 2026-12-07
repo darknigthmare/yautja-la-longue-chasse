@@ -20,6 +20,7 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+from contextlib import contextmanager
 
 ROOT = Path(__file__).resolve().parents[1]
 PROD = ROOT / 'production/user-variants-series03'
@@ -39,12 +40,44 @@ RIG_BIND_BONES = frozenset({
     'casterShoulderMount', 'casterUpperArm', 'casterLowerArm', 'casterYoke',
     'casterCannon', 'casterBarrel', 'casterMuzzle',
 })
+# The equipment collection coordinates use the historical zero-phase bind.
+# The linked-equipment test compares these values with the runtime's source of
+# truth before checking its actual retargeted layer matrices.
+EQUIPMENT_BIND_POINTS = {
+    'root': (128, 366), 'pelvis': (127, 199), 'torso': (127, 199), 'head': (133, 95),
+    'armBackUpper': (88, 114), 'armBackLower': (55, 149), 'handBack': (45, 219),
+    'armFrontUpper': (161, 126), 'armFrontLower': (185, 161), 'handFront': (212, 216),
+    'legBackUpper': (108, 222), 'legBackLower': (90, 280), 'footBack': (70, 346),
+    'legFrontUpper': (153, 221), 'legFrontLower': (169, 283), 'footFront': (175, 344),
+}
+BODY_JOINT_CAPS = [('head', 'torso', 'head', .075), ('torso', 'pelvis', 'pelvis', .13)]
+for _side, _arm, _leg in [('back', 'Back', 'Back'), ('front', 'Front', 'Front')]:
+    BODY_JOINT_CAPS.extend([
+        ('torso', f'upper-arm-{_side}', f'arm{_arm}Upper', .075),
+        (f'upper-arm-{_side}', f'forearm-{_side}', f'arm{_arm}Lower', .065),
+        (f'forearm-{_side}', f'hand-{_side}', f'hand{_arm}', .045),
+        ('pelvis', f'thigh-{_side}', f'leg{_leg}Upper', .095),
+        (f'thigh-{_side}', f'shin-{_side}', f'leg{_leg}Lower', .08),
+        (f'shin-{_side}', f'foot-{_side}', f'foot{_leg}', .055),
+    ])
 
 spec = importlib.util.spec_from_file_location('series03_existing_exporter', ROOT / 'scripts/build-user-variants-series02.py')
 shared = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(shared)
 legacy, arsenal_sources = shared.legacy, shared.arsenal_sources
 load, digest, record_digest, write, upsert = shared.load, shared.digest, shared.record_digest, shared.write, shared.upsert
+# New garments belong to this importer only; the historical exporter file and
+# existing slots keep their exact previous definitions and ordering.
+NET_EQUIPMENT = {
+    'torso-net': ('torso', 26, (.28, .195, .44, .255)),
+    'upper-arm-net-back': ('armBackUpper', 19, (.10, .22, .20, .16)),
+    'upper-arm-net-front': ('armFrontUpper', 36, (.70, .22, .20, .16)),
+    'thigh-net-back': ('legBackUpper', 13, (.20, .50, .21, .19)),
+    'thigh-net-front': ('legFrontUpper', 29, (.59, .50, .21, .19)),
+}
+legacy.BONES.update({slot: data[0] for slot, data in NET_EQUIPMENT.items()})
+legacy.Z.update({slot: data[1] for slot, data in NET_EQUIPMENT.items()})
+legacy.TARGETS.update({slot: data[2] for slot, data in NET_EQUIPMENT.items()})
 
 
 def configure_exporter():
@@ -95,6 +128,298 @@ def inventory_subjects():
     return inventory, found
 
 
+def finite_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def transfer_body_segments(image, masks, geometry):
+    """Move reviewed source pixels between masks after the existing joint caps."""
+    original = masks
+    result = [mask.copy() for mask in masks]
+    visible = legacy.np.asarray(image)[:, :, 3] > 0
+    alpha = legacy.np.asarray(image)[:, :, 3]
+    selected_union = legacy.np.zeros(visible.shape, dtype=bool)
+    operations = []
+    x0, y0, x1, y1 = geometry['bounds']
+    for transfer in geometry['transfers']:
+        source, target = (legacy.BODY_SLOTS.index(transfer[key]) for key in ('from', 'to'))
+        polygon = [[round(x0 + x * (x1 - x0)), round(y0 + y * (y1 - y0))]
+                   for x, y in transfer['polygon']]
+        region = legacy.Image.new('L', image.size)
+        legacy.ImageDraw.Draw(region).polygon([tuple(point) for point in polygon], fill=255)
+        selected = (legacy.np.asarray(region) > 0) & original[source] & visible
+        count = int(selected.sum())
+        if not count:
+            raise ValueError('Body segment transfer selects no visible source pixels')
+        if legacy.np.any(selected & selected_union):
+            raise ValueError('Body segment transfers overlap on visible source pixels')
+        already_shared = int((selected & original[target]).sum())
+        result[source][selected] = False
+        result[target][selected] = True
+        selected_union |= selected
+        operations.append({
+            'from': transfer['from'], 'to': transfer['to'],
+            'normalizedPolygon': transfer['polygon'], 'sourcePixelPolygon': polygon,
+            'transferredVisiblePixels': count,
+            'transferredPartialAlphaPixels': int((selected & (alpha < 255)).sum()),
+            'alreadySharedWithDestinationPixels': already_shared,
+            'newDestinationPixels': count - already_shared,
+            'sourcePixelsRemainingInRegion': int((result[source] & visible & (legacy.np.asarray(region) > 0)).sum()),
+            'sourceRgbaSha256': hashlib.sha256(legacy.np.asarray(image)[selected].tobytes()).hexdigest(),
+        })
+    coverage_unchanged = legacy.np.array_equal(legacy.np.logical_or.reduce(original) & visible,
+                                               legacy.np.logical_or.reduce(result) & visible)
+    outside_unchanged = all(legacy.np.array_equal(before[~selected_union], after[~selected_union])
+                            for before, after in zip(original, result))
+    if not coverage_unchanged or not outside_unchanged:
+        raise ValueError('Body segment transfer changed unrelated pixels or source coverage')
+    proof = {
+        'coordinateSpace': 'normalized-alpha-bounds-within-extracted-body',
+        'bodyCanvasSize': list(image.size), 'alphaBoundsWithinBody': list(geometry['bounds']),
+        'polygonRasterization': 'round(alphaOrigin + normalizedCoordinate * alphaExtent); Pillow polygon fill',
+        'appliedAfterJointCaps': True, 'selectionAlpha': '>0-after-source-cleanup',
+        'transfers': operations, 'visibleCoverageUnchanged': coverage_unchanged,
+        'nonSelectedPixelsUnchanged': outside_unchanged,
+        'resultMaskSha256': {slot: hashlib.sha256(legacy.np.packbits(mask).tobytes()).hexdigest()
+                            for slot, mask in zip(legacy.BODY_SLOTS, result)},
+    }
+    return result, proof
+
+
+@contextmanager
+def source_segmentation(geometry):
+    """Keep every optional source operation local to one extraction invocation."""
+    previous_bind, previous_masks = legacy.bind_points, legacy.body_masks
+    evidence = {}
+    if geometry and geometry['points']:
+        def measured_bind(x, y, width, height, anatomy_top=0):
+            points = previous_bind(x, y, width, height, anatomy_top)
+            for bone, point in geometry['points'].items():
+                points[bone] = {'x': round(x + point['x'] / geometry['size'][0] * width, 5),
+                                'y': round(y + point['y'] / geometry['size'][1] * height, 5)}
+            return points
+        legacy.bind_points = measured_bind
+    if geometry and geometry['radii']:
+        def reviewed_caps(image, hand_side_boundary=None, anatomy_top=0, head_polygon=None):
+            binding = legacy.bind_points
+            try:
+                legacy.bind_points = lambda *args: {bone: {'x': 1e9, 'y': 1e9} for bone in RIG_BIND_BONES}
+                base_masks = previous_masks(image, hand_side_boundary, anatomy_top, head_polygon)
+            finally:
+                legacy.bind_points = binding
+            width, height = image.size
+            yy, xx = legacy.np.mgrid[0:height, 0:width]
+            nx, ny = xx / max(1, width - 1), yy / max(1, height - 1)
+            ny = (ny - anatomy_top) / (1 - anatomy_top)
+            central_cloth = (nx >= .42) & (nx <= .58) & (ny >= .45) & (ny <= .84)
+            opaque = legacy.np.asarray(image)[:, :, 3] == 255
+            points = binding(0, 0, width, height, anatomy_top)
+            masks = [mask.copy() for mask in base_masks]
+            for parent, child, bone, default_radius in BODY_JOINT_CAPS:
+                radius = geometry['radii'].get(bone, default_radius) * width
+                if radius == 0:
+                    continue
+                a, b = legacy.BODY_SLOTS.index(parent), legacy.BODY_SLOTS.index(child)
+                point = points[bone]
+                cap = (xx - point['x']) ** 2 + (yy - point['y']) ** 2 <= radius ** 2
+                shared_pixels = cap & opaque & ~central_cloth & (base_masks[a] | base_masks[b])
+                masks[a] |= shared_pixels
+                masks[b] |= shared_pixels
+            return masks
+        legacy.body_masks = reviewed_caps
+    if geometry and geometry['transfers']:
+        capped_masks = legacy.body_masks
+        def reviewed_transfers(image, hand_side_boundary=None, anatomy_top=0, head_polygon=None):
+            masks = capped_masks(image, hand_side_boundary, anatomy_top, head_polygon)
+            masks, evidence['bodySegmentTransfers'] = transfer_body_segments(image, masks, geometry)
+            return masks
+        legacy.body_masks = reviewed_transfers
+    try:
+        yield evidence
+    finally:
+        legacy.bind_points, legacy.body_masks = previous_bind, previous_masks
+
+
+def source_geometry(layout, ident):
+    """Measure optional source joints inside the actual extracted body, not its kit."""
+    points = layout.get('sourceBindPoints', {})
+    radii = layout.get('sourceJointCapRadii', {})
+    transfers = layout.get('bodySegmentTransfers', [])
+    if (not isinstance(points, dict) or any(bone not in RIG_BIND_BONES or not isinstance(point, dict)
+            or set(point) != {'x', 'y'} or any(not finite_number(point[axis]) or not 0 <= point[axis] <= 1
+            for axis in ('x', 'y')) for bone, point in points.items())):
+        raise ValueError(f'{ident}: invalid normalized source bind points')
+    if (not isinstance(radii, dict) or any(bone not in {row[2] for row in BODY_JOINT_CAPS}
+            or not finite_number(radius) or not 0 <= radius <= .2 for bone, radius in radii.items())):
+        raise ValueError(f'{ident}: invalid source joint cap radii')
+    if (not isinstance(transfers, list) or len(transfers) > 2
+            or any(not isinstance(transfer, dict) or set(transfer) != {'from', 'to', 'polygon'}
+                   or transfer['from'] != 'torso' or transfer['to'] not in ('upper-arm-back', 'upper-arm-front')
+                   or not isinstance(transfer['polygon'], list) or not 3 <= len(transfer['polygon']) <= 64
+                   or any(not isinstance(point, (list, tuple)) or len(point) != 2
+                          or any(not finite_number(value) or not 0 <= value <= 1 for value in point)
+                          for point in transfer['polygon']) for transfer in transfers)):
+        raise ValueError(f'{ident}: invalid normalized body segment transfers')
+    if len({transfer['to'] for transfer in transfers}) != len(transfers):
+        raise ValueError(f'{ident}: duplicate body segment transfer destination')
+    for transfer in transfers:
+        polygon = transfer['polygon']
+        area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(polygon, polygon[1:] + polygon[:1]))
+        if abs(area) < 1e-12:
+            raise ValueError(f'{ident}: body segment transfer polygon has no area')
+    if not points and not radii and not transfers:
+        return None
+    if layout.get('bodyFile'):
+        # Match the established bodyFile operation exactly, including its cutoff.
+        body = legacy.clean(legacy.Image.open(production_source(layout['bodyFile'])))
+        bounds = body.getchannel('A').getbbox()
+        if not bounds:
+            raise ValueError(f'{ident}: empty source body')
+        body = body.crop(bounds)
+    else:
+        if 'body' not in layout:
+            raise ValueError(f'{ident}: source joints require an explicit body rectangle')
+        image = legacy.clean(legacy.Image.open(production_source(f'generated/{ident}-kit.png')),
+                             layout.get('alphaCutoff', 16))
+        body, _ = legacy.crop(image, layout['body'], polygon=layout.get('bodyPolygon'))
+    bounds = body.getchannel('A').getbbox()
+    if not bounds:
+        raise ValueError(f'{ident}: empty source body')
+    x0, y0, x1, y1 = bounds
+    pixels = {bone: {'x': x0 + point['x'] * (x1 - x0), 'y': y0 + point['y'] * (y1 - y0)}
+              for bone, point in points.items()}
+    geometry = {'size': body.size, 'bounds': bounds, 'points': pixels, 'radii': radii, 'transfers': transfers}
+    if transfers:
+        # Reject empty/ambiguous ownership before writing any public output, and
+        # derive the exact evidence again during every compiled-source check.
+        with source_segmentation(geometry) as evidence:
+            legacy.body_masks(body, layout.get('bodyHandSideBoundary'), layout.get('bodyAnatomyTop', 0),
+                              layout.get('bodyHeadPolygon'))
+        geometry['transferProof'] = evidence['bodySegmentTransfers']
+    return geometry
+
+
+def source_geometry_evidence(result, layout, geometry):
+    if not geometry:
+        return {}
+    ident = result['variant']['id']
+    if list(geometry['size']) != result['verification']['sourceBodySize']:
+        raise ValueError(f'{ident}: source body geometry changed during export')
+    evidence = {}
+    if geometry['points']:
+        width, height = geometry['size']
+        rig_height = float(layout.get('rigHeight', 342))
+        rig_width = width * (rig_height / height)
+        ox, oy = 128 - rig_width / 2, 366 - rig_height
+        rig_points = {bone: {'x': round(ox + point['x'] / width * rig_width, 5),
+                             'y': round(oy + point['y'] / height * rig_height, 5)}
+                      for bone, point in geometry['points'].items()}
+        if any(result['variant']['bindPoints'].get(bone) != point for bone, point in rig_points.items()):
+            raise ValueError(f'{ident}: runtime bind differs from measured body joints')
+        evidence['sourceBindPoints'] = {
+            'coordinateSpace': 'normalized-alpha-bounds-within-extracted-body',
+            'bodyCanvasSize': list(geometry['size']), 'alphaBoundsWithinBody': list(geometry['bounds']),
+            'normalizedPoints': layout['sourceBindPoints'], 'sourcePixelPoints': geometry['points'],
+            'rigPoints': rig_points, 'usedForOpaqueJointCaps': True,
+        }
+    if geometry['radii']:
+        evidence['sourceJointCapRadii'] = {
+            'coordinateSpace': 'fraction-of-extracted-body-canvas-width',
+            'widthFractions': geometry['radii'],
+            'sourcePixelRadii': {bone: radius * geometry['size'][0] for bone, radius in geometry['radii'].items()},
+            'opaqueSourcePixelsOnly': True,
+        }
+    if geometry['transfers']:
+        evidence['bodySegmentTransfers'] = geometry['transferProof']
+    return evidence
+
+
+def linked_equipment(owner, ident, reference_id):
+    """Resolve an already admitted collection; its records keep their own owner."""
+    collection_id = owner.get('equipmentCollectionId')
+    excluded = owner.get('defaultEquipmentExcludedSlots', [])
+    if collection_id is None:
+        if 'defaultEquipmentExcludedSlots' in owner or 'linkedEquipmentAnchors' in owner:
+            raise ValueError(f'{ident}: equipment exclusions or anchors require a linked collection')
+        return None
+    if not isinstance(collection_id, str) or not SAFE_ID.fullmatch(collection_id) or not collection_id.startswith(PREFIX):
+        raise ValueError(f'{ident}: invalid linked equipment collection')
+    if (not isinstance(excluded, list) or not all(isinstance(slot, str) and slot in legacy.BONES
+            and slot not in legacy.BODY_SLOTS for slot in excluded) or len(set(excluded)) != len(excluded)):
+        raise ValueError(f'{ident}: invalid default equipment exclusions')
+    path = production_source(f'accessory-compiled/{collection_id}.json')
+    compiled = arsenal_sources.validate_accessory_compiled(load(path), path, ROOT)
+    collection = compiled['collection']
+    collection_layout = load(production_source(f'layouts/{collection_id}.json'))
+    if (compiled['verification'].get('characterSubjectId') != ident
+            or collection_layout.get('characterSubjectId') != ident
+            or collection['referenceId'] != reference_id):
+        raise ValueError(f'{ident}: linked equipment must belong to the same subject and reference')
+    installed = load(CATALOGUE)
+    current = [row for row in installed.get('accessoryCollections', []) if row.get('id') == collection_id]
+    current_parts = [row for row in installed.get('parts', []) if row.get('variantId') == collection_id]
+    if (current != [collection] or len(current_parts) != len(compiled['parts'])
+            or {row['id']: row for row in current_parts} != {row['id']: row for row in compiled['parts']}):
+        raise ValueError(f'{ident}: linked equipment collection is not already admitted unchanged')
+    available_slots = {part['slot'] for part in compiled['parts']}
+    if not set(excluded).issubset(available_slots):
+        raise ValueError(f'{ident}: equipment exclusion does not exist in the linked collection')
+    anchors = owner.get('linkedEquipmentAnchors', {})
+    if not isinstance(anchors, dict):
+        raise ValueError(f'{ident}: invalid linked equipment anchors')
+    for part_id, bone in anchors.items():
+        part = next((part for part in compiled['parts'] if part['id'] == part_id), None)
+        weapon = next((weapon for weapon in compiled['weapons']
+                       if part and weapon['id'] == part.get('carriedWeaponEntryId')), None)
+        asset = next((asset for asset in compiled['weaponAssets']
+                      if weapon and asset['id'] == weapon['defaultAssetId']), None)
+        if (bone not in ('armBackUpper', 'armFrontUpper') or not part or not part['removable']
+                or not weapon or weapon['binding'] != {'kind': 'weapon', 'id': 'plasma-caster'}
+                or not asset or asset['registration'].get('shoulderBone', 'armFrontUpper') != bone):
+            raise ValueError(f'{ident}: linked equipment anchor must match its carried cannon shoulder')
+    parts = [part for part in compiled['parts'] if part['slot'] not in excluded]
+    proof = {
+        'collectionId': collection_id, 'compiledPath': str(path.relative_to(ROOT)), 'compiledSha256': digest(path),
+        'excludedSlots': excluded, 'defaultPartIds': [part['id'] for part in parts],
+    }
+    if 'linkedEquipmentAnchors' in owner:
+        proof['partAnchors'] = anchors
+    return {'parts': parts, 'anchors': anchors, 'proof': proof}
+
+
+def linked_preview_parts(variant, equipment):
+    """Use the same zero-phase translation as the existing runtime retarget."""
+    translated, evidence = [], []
+    for part in equipment['parts']:
+        anchor = equipment['anchors'].get(part['id'], part['bone'])
+        source = EQUIPMENT_BIND_POINTS[anchor]
+        target = variant['bindPoints'][anchor]
+        dx, dy = target['x'] - source[0], target['y'] - source[1]
+        placement = {**part['placement'], 'x': part['placement']['x'] + dx, 'y': part['placement']['y'] + dy}
+        translated.append({**part, 'placement': placement})
+        evidence.append({'partId': part['id'], 'bone': part['bone'], 'sourceBindPoint': list(source),
+                         'targetBindPoint': [target['x'], target['y']], 'placement': placement})
+        if anchor != part['bone']:
+            evidence[-1]['attachmentBone'] = anchor
+    return translated, evidence
+
+
+def compose_linked_preview(result, equipment):
+    variant = result['variant']
+    translated, evidence = linked_preview_parts(variant, equipment)
+    preview = legacy.Image.new('RGBA', (1024, 1536))
+    for part in sorted(result['parts'] + translated, key=lambda part: (part['z'], list(legacy.BONES).index(part['slot']))):
+        p = part['placement']
+        source = legacy.Image.open(safe_asset(part['src'])).convert('RGBA')
+        resized = source.resize((max(1, round(p['width'] * 4)), max(1, round(p['height'] * 4))), legacy.Image.Resampling.LANCZOS)
+        preview.alpha_composite(resized, (round(p['x'] * 4), round(p['y'] * 4)))
+    path = safe_asset(variant['fullBodySrc'])
+    preview.save(path)
+    result['verification']['assets'] = [legacy.asset_record(path) if row['path'] == str(path.relative_to(ROOT)) else row
+                                        for row in result['verification']['assets']]
+    return evidence
+
+
 def validate_layout(subject, reference, layout):
     ident = subject['id']
     if not isinstance(layout, dict) or layout.get('id', ident) != ident:
@@ -114,6 +439,11 @@ def validate_layout(subject, reference, layout):
     for weapon in layout.get('weapons', []):
         if weapon.get('type') not in available:
             raise ValueError(f'{ident}: weapon family lacks an existing gameplay binding: {weapon.get("type")}')
+    geometry = source_geometry(layout, ident)
+    equipment = linked_equipment(layout, ident, reference['reference_id'])
+    if equipment and {part['slot'] for part in equipment['parts']} & {part['slot'] for part in layout.get('gear', [])}:
+        raise ValueError(f'{ident}: linked equipment duplicates an owned default slot')
+    return geometry, equipment
 
 
 def validate_character(item, ident):
@@ -166,7 +496,18 @@ def validate_character(item, ident):
     if not body_slots.issubset(seen_slots) or len([part for part in parts if part['slot'] in body_slots]) != 15:
         raise ValueError(f'{ident}: a playable character requires fifteen anatomy segments')
     defaults = variant.get('defaultPartIds')
-    if (not isinstance(defaults, list) or len(set(defaults)) != len(defaults) or set(defaults) != seen_ids
+    equipment = linked_equipment(variant, ident, variant.get('referenceId'))
+    linked_ids = {part['id'] for part in equipment['parts']} if equipment else set()
+    if equipment:
+        if seen_slots & {part['slot'] for part in equipment['parts']}:
+            raise ValueError(f'{ident}: linked equipment duplicates an owned default slot')
+        expected = {**equipment['proof'], 'previewPlacements': linked_preview_parts(variant, equipment)[1]}
+        if item.get('verification', {}).get('linkedEquipment') != expected:
+            raise ValueError(f'{ident}: stale or incomplete linked equipment dependency')
+    elif 'linkedEquipment' in item.get('verification', {}):
+        raise ValueError(f'{ident}: unbound linked equipment dependency')
+    if (not isinstance(defaults, list) or not all(isinstance(part_id, str) for part_id in defaults)
+            or len(set(defaults)) != len(defaults) or set(defaults) != seen_ids | linked_ids
             or variant.get('fullBodySrc') != f'/assets/user-variants/{ident}/full.png'):
         raise ValueError(f'Incomplete series03 default assembly: {ident}')
     safe_asset(variant['fullBodySrc'])
@@ -177,14 +518,17 @@ def validate_character(item, ident):
 
 
 def build_one(subject, reference, layout):
-    validate_layout(subject, reference, layout)
+    geometry, equipment = validate_layout(subject, reference, layout)
     configure_exporter()
     previous_write = legacy.write_json
     legacy.write_json = lambda path, value: None
     try:
-        result = legacy.build_one(subject, reference, layout)
+        with source_segmentation(geometry) as evidence:
+            result = legacy.build_one(subject, reference, layout)
     finally:
         legacy.write_json = previous_write
+    if geometry and geometry['transfers'] and evidence.get('bodySegmentTransfers') != geometry['transferProof']:
+        raise ValueError(f'{subject["id"]}: source segment transfer changed during export')
     ident = subject['id']
     result['verification'].update(series=SERIES,
         sourceReferenceSha256=digest(production_source('source/' + reference['filename'])),
@@ -193,6 +537,15 @@ def build_one(subject, reference, layout):
     if layout.get('bodyFile'):
         source = production_source(layout['bodyFile'])
         result['verification']['sourceBodyOverride'] = {'path': str(source.relative_to(ROOT)), 'sha256': digest(source)}
+    result['verification'].update(source_geometry_evidence(result, layout, geometry))
+    if equipment:
+        result['variant']['equipmentCollectionId'] = layout['equipmentCollectionId']
+        result['variant']['defaultEquipmentExcludedSlots'] = list(layout.get('defaultEquipmentExcludedSlots', []))
+        if 'linkedEquipmentAnchors' in layout:
+            result['variant']['linkedEquipmentAnchors'] = dict(layout['linkedEquipmentAnchors'])
+        result['variant']['defaultPartIds'].extend(part['id'] for part in equipment['parts'])
+        result['verification']['linkedEquipment'] = {**equipment['proof'],
+            'previewPlacements': compose_linked_preview(result, equipment)}
     validate_character(result, ident)
     write(PROD / 'compiled' / (ident + '.json'), result)
     return result
@@ -238,6 +591,15 @@ def compiled_characters(subjects):
                 raise ValueError(f'{ident}: stale compiled {field}')
         if proof.get('inventorySubjectSha256') != record_digest([subject, reference]):
             raise ValueError(f'{ident}: reference/subject description changed after compilation')
+        layout = load(PROD / 'layouts' / (ident + '.json'))
+        if (item['variant'].get('equipmentCollectionId') != layout.get('equipmentCollectionId')
+                or item['variant'].get('defaultEquipmentExcludedSlots', []) != layout.get('defaultEquipmentExcludedSlots', [])
+                or item['variant'].get('linkedEquipmentAnchors') != layout.get('linkedEquipmentAnchors')):
+            raise ValueError(f'{ident}: linked equipment declaration changed after compilation')
+        geometry_evidence = source_geometry_evidence(item, layout, source_geometry(layout, ident))
+        if any(proof.get(key) != geometry_evidence.get(key)
+               for key in ('sourceBindPoints', 'sourceJointCapRadii', 'bodySegmentTransfers')):
+            raise ValueError(f'{ident}: measured source segmentation evidence changed after compilation')
         if proof.get('bodyPartCount') != 15 or proof.get('bodyReconstructionMaxRGBAError') != 0:
             raise ValueError(f'{ident}: body extraction is incomplete')
         for source, expected in proof.get('equipmentSources', {}).items():

@@ -15,7 +15,22 @@
       "availableEquipmentParts": 13,
       "availableWeapons": 2,
       "equippedStudySrc": "/assets/user-variants/series02-radiant-equipment/equipped-study.png",
-      "generationEventsFile": "production/user-variants-series02/continuation-20261206/generation-events.json"
+      "generationEventsFile": "production/user-variants-series02/continuation-20261206/generation-events.json",
+      "latestExplicitContinuation": {
+        "date": "2026-12-07",
+        "batch": "continuation-20261207b",
+        "status": "moderation_blocked",
+        "stage": "output",
+        "categories": [
+          "other"
+        ],
+        "requestId": "e793e88b-f72b-4bd6-9e1b-dd93f4488fb4",
+        "attempts": 1,
+        "outputProduced": false,
+        "furtherRetryInThisContinuation": false,
+        "receipt": "production/user-variants-series02/continuation-20261207b/radiant/generation-result.json",
+        "note": "Nouvelle demande explicite de reprise ; le reçu ne fournit pas de cause plus précise. Équipements et armes existants conservés."
+      }
     }
   ],
   "notComplete": [
@@ -51,7 +66,7 @@
     }
   ],
   "artValidation": "generated-unvalidated; all images remain candidates, not certified 1:1",
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "resolvedInContinuation": [
     {
       "id": "series02-red-marked-blades",

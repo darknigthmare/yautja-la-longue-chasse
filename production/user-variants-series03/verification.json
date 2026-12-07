@@ -3,16 +3,11 @@
   "series": "series03",
   "sourceReferenceCount": 37,
   "expectedCharacters": 34,
-  "installedCharacters": 30,
-  "pendingCharacters": [
-    "series03-bronze-engraved",
-    "series03-phg-halfmask-jade-sash",
-    "series03-green-chitin-warrior",
-    "series03-green-axe-warrior"
-  ],
-  "bodyParts": 450,
-  "gearParts": 430,
-  "weaponModels": 49,
+  "installedCharacters": 34,
+  "pendingCharacters": [],
+  "bodyParts": 510,
+  "gearParts": 471,
+  "weaponModels": 52,
   "standaloneEquipment": {
     "collectionCount": 5,
     "partCount": 33,
@@ -2153,6 +2148,3374 @@
       }
     },
     {
+      "id": "series03-bronze-engraved",
+      "sourceKitSha256": "553b1a500e943aaef89408310d369242574696f7d8afd8219e28503d1cf49e32",
+      "equipmentSources": {},
+      "fullCrop": [
+        140,
+        11,
+        732,
+        1516
+      ],
+      "bodyCrop": [
+        140,
+        11,
+        732,
+        1516
+      ],
+      "sourceBodySize": [
+        760,
+        1512
+      ],
+      "bodyPartCount": 15,
+      "bodyReconstructionMaxRGBAError": 0,
+      "gearCount": 0,
+      "weaponCount": 0,
+      "assets": [
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/head.png",
+          "width": 238,
+          "height": 311,
+          "sha256": "75e7f428f392a699bfe6b31f653eae9ab422d9f5f3a7e8ed62542598f1f079f0",
+          "bytes": 134779,
+          "visiblePixels": 52214,
+          "transparentPixels": 21804,
+          "bounds": [
+            0,
+            0,
+            238,
+            311
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/torso.png",
+          "width": 449,
+          "height": 521,
+          "sha256": "03d53dd07522d1ff54b9f472dc38100ce06ded2d2a1429b0473ec434c1ef9604",
+          "bytes": 325385,
+          "visiblePixels": 130278,
+          "transparentPixels": 103651,
+          "bounds": [
+            0,
+            0,
+            449,
+            521
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/pelvis.png",
+          "width": 334,
+          "height": 410,
+          "sha256": "5e3a2e4860bf1454d09cb04a1b182e5017249ac340379545a7f3020f3d6b83e6",
+          "bytes": 121369,
+          "visiblePixels": 68297,
+          "transparentPixels": 68643,
+          "bounds": [
+            0,
+            0,
+            334,
+            410
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/upper-arm-back.png",
+          "width": 193,
+          "height": 310,
+          "sha256": "c8765cea100f90c6e7034ad61c138e653917bada5ccf843ff3f671ad0bd95cfa",
+          "bytes": 77364,
+          "visiblePixels": 28798,
+          "transparentPixels": 31032,
+          "bounds": [
+            0,
+            0,
+            193,
+            310
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/upper-arm-front.png",
+          "width": 189,
+          "height": 309,
+          "sha256": "da4ae57c60dd421cdf87c28fe464da2e1f02b0a92982a2006ecc08d8afab37e3",
+          "bytes": 76977,
+          "visiblePixels": 28706,
+          "transparentPixels": 29695,
+          "bounds": [
+            0,
+            0,
+            189,
+            309
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/forearm-back.png",
+          "width": 161,
+          "height": 288,
+          "sha256": "af969bb58c38312573d1dfcd12ee669e7314c6bac54be8e25d023e947804298f",
+          "bytes": 62395,
+          "visiblePixels": 22206,
+          "transparentPixels": 24162,
+          "bounds": [
+            0,
+            0,
+            161,
+            288
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/forearm-front.png",
+          "width": 166,
+          "height": 288,
+          "sha256": "97470c0be88fe961629e562238e41ad1127fd4e62faafd1e1861694d9b3c0231",
+          "bytes": 62901,
+          "visiblePixels": 22317,
+          "transparentPixels": 25491,
+          "bounds": [
+            0,
+            0,
+            166,
+            288
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/hand-back.png",
+          "width": 124,
+          "height": 203,
+          "sha256": "e7bc7490015d666081c5ace16d22d82611405688c31a7776d0e585cc5ba6a063",
+          "bytes": 38911,
+          "visiblePixels": 13472,
+          "transparentPixels": 11700,
+          "bounds": [
+            0,
+            0,
+            124,
+            203
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/hand-front.png",
+          "width": 120,
+          "height": 200,
+          "sha256": "72310ba3be4b55c9679ef2b44e99a6e723326efa8ea720477e32815f03bf18de",
+          "bytes": 36488,
+          "visiblePixels": 12747,
+          "transparentPixels": 11253,
+          "bounds": [
+            0,
+            0,
+            120,
+            200
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/thigh-back.png",
+          "width": 141,
+          "height": 436,
+          "sha256": "f6aa485331b6786c7ab3204945606e3408ca36ebd6a52071eeaa68406b73f88a",
+          "bytes": 103196,
+          "visiblePixels": 48203,
+          "transparentPixels": 13273,
+          "bounds": [
+            0,
+            0,
+            141,
+            436
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/thigh-front.png",
+          "width": 139,
+          "height": 436,
+          "sha256": "3f92bbb6c8e627d75fc82e97addc506af4f35c59bf47c4fc3473b7794e35fc32",
+          "bytes": 100695,
+          "visiblePixels": 47197,
+          "transparentPixels": 13407,
+          "bounds": [
+            0,
+            0,
+            139,
+            436
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/shin-back.png",
+          "width": 146,
+          "height": 450,
+          "sha256": "99026c3b18662a0dd2c186866b39c9ddd523f92622427db1b65a1ef2cb275e4a",
+          "bytes": 106679,
+          "visiblePixels": 41396,
+          "transparentPixels": 24304,
+          "bounds": [
+            0,
+            0,
+            146,
+            450
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/shin-front.png",
+          "width": 148,
+          "height": 450,
+          "sha256": "e2cb856559c0dc2e6b2942a55de8792431c68968626c2b39184308bc22d23543",
+          "bytes": 106174,
+          "visiblePixels": 41147,
+          "transparentPixels": 25453,
+          "bounds": [
+            0,
+            0,
+            148,
+            450
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/foot-back.png",
+          "width": 158,
+          "height": 147,
+          "sha256": "e0795750e7c8ce8aa291a781fcb70680a7cde769d5fef644370f8e39c7f17fdd",
+          "bytes": 39923,
+          "visiblePixels": 14535,
+          "transparentPixels": 8691,
+          "bounds": [
+            0,
+            0,
+            158,
+            147
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/foot-front.png",
+          "width": 156,
+          "height": 147,
+          "sha256": "87d1c87422ff8f4aac73a83b393175180bc32c26969f9b40d90f8b36cbf77d09",
+          "bytes": 39681,
+          "visiblePixels": 14429,
+          "transparentPixels": 8503,
+          "bounds": [
+            0,
+            0,
+            156,
+            147
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bronze-engraved/full.png",
+          "width": 1024,
+          "height": 1536,
+          "sha256": "50d52f5b6c3bdd7c99df7cfa975dae66db023562e3d0b75f39d5f03298d85f6e",
+          "bytes": 1424100,
+          "visiblePixels": 538665,
+          "transparentPixels": 1034199,
+          "bounds": [
+            155,
+            43,
+            872,
+            1464
+          ]
+        }
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "bodyHandSideBoundary": 0.19,
+      "bodyHeadPolygon": [
+        [
+          0.340789474,
+          0.0
+        ],
+        [
+          0.664473684,
+          0.0
+        ],
+        [
+          0.676315789,
+          0.064814815
+        ],
+        [
+          0.643421053,
+          0.135582011
+        ],
+        [
+          0.596052632,
+          0.176587302
+        ],
+        [
+          0.575,
+          0.196428571
+        ],
+        [
+          0.425,
+          0.196428571
+        ],
+        [
+          0.401315789,
+          0.177248677
+        ],
+        [
+          0.360526316,
+          0.138227513
+        ],
+        [
+          0.339473684,
+          0.079365079
+        ]
+      ],
+      "series": "series03",
+      "sourceReferenceSha256": "d1cef11d910a6496910fb39646ce2cd80c6c522aef732f0fe3e0e5cf2c059cc2",
+      "layoutSha256": "0eb25a98d3c3b3e1a60cc58cc67121750db6a178702840825a2a98765e7ad85e",
+      "inventorySubjectSha256": "cbd1415ff2fd60017af672da7494bb1b7813417afd24fe5a005447f0a577845c",
+      "sourceBodyOverride": {
+        "path": "production/user-variants-series03/generated/series03-bronze-engraved-body-base-20261207b.png",
+        "sha256": "577bb5d5640d4564a9a1adfdc73650bfe921658395cb1ddccb42c2b2665dbf57"
+      },
+      "sourceBindPoints": {
+        "coordinateSpace": "normalized-alpha-bounds-within-extracted-body",
+        "bodyCanvasSize": [
+          760,
+          1512
+        ],
+        "alphaBoundsWithinBody": [
+          0,
+          0,
+          760,
+          1512
+        ],
+        "normalizedPoints": {
+          "root": {
+            "x": 0.5,
+            "y": 1.0
+          },
+          "pelvis": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "torso": {
+            "x": 0.5,
+            "y": 0.45
+          },
+          "head": {
+            "x": 0.5,
+            "y": 0.192460317
+          },
+          "armBackUpper": {
+            "x": 0.28,
+            "y": 0.23
+          },
+          "armBackLower": {
+            "x": 0.17,
+            "y": 0.365
+          },
+          "handBack": {
+            "x": 0.08,
+            "y": 0.5
+          },
+          "armFrontUpper": {
+            "x": 0.72,
+            "y": 0.23
+          },
+          "armFrontLower": {
+            "x": 0.83,
+            "y": 0.365
+          },
+          "handFront": {
+            "x": 0.92,
+            "y": 0.5
+          },
+          "legBackUpper": {
+            "x": 0.38,
+            "y": 0.5
+          },
+          "legBackLower": {
+            "x": 0.3,
+            "y": 0.7
+          },
+          "footBack": {
+            "x": 0.26,
+            "y": 0.93
+          },
+          "legFrontUpper": {
+            "x": 0.62,
+            "y": 0.5
+          },
+          "legFrontLower": {
+            "x": 0.7,
+            "y": 0.7
+          },
+          "footFront": {
+            "x": 0.74,
+            "y": 0.93
+          }
+        },
+        "sourcePixelPoints": {
+          "root": {
+            "x": 380.0,
+            "y": 1512.0
+          },
+          "pelvis": {
+            "x": 380.0,
+            "y": 680.4
+          },
+          "torso": {
+            "x": 380.0,
+            "y": 680.4
+          },
+          "head": {
+            "x": 380.0,
+            "y": 290.99999930399997
+          },
+          "armBackUpper": {
+            "x": 212.8,
+            "y": 347.76
+          },
+          "armBackLower": {
+            "x": 129.20000000000002,
+            "y": 551.88
+          },
+          "handBack": {
+            "x": 60.800000000000004,
+            "y": 756.0
+          },
+          "armFrontUpper": {
+            "x": 547.1999999999999,
+            "y": 347.76
+          },
+          "armFrontLower": {
+            "x": 630.8,
+            "y": 551.88
+          },
+          "handFront": {
+            "x": 699.2,
+            "y": 756.0
+          },
+          "legBackUpper": {
+            "x": 288.8,
+            "y": 756.0
+          },
+          "legBackLower": {
+            "x": 228.0,
+            "y": 1058.3999999999999
+          },
+          "footBack": {
+            "x": 197.6,
+            "y": 1406.16
+          },
+          "legFrontUpper": {
+            "x": 471.2,
+            "y": 756.0
+          },
+          "legFrontLower": {
+            "x": 532.0,
+            "y": 1058.3999999999999
+          },
+          "footFront": {
+            "x": 562.4,
+            "y": 1406.16
+          }
+        },
+        "rigPoints": {
+          "root": {
+            "x": 128.0,
+            "y": 366.0
+          },
+          "pelvis": {
+            "x": 128.0,
+            "y": 177.9
+          },
+          "torso": {
+            "x": 128.0,
+            "y": 177.9
+          },
+          "head": {
+            "x": 128.0,
+            "y": 89.82143
+          },
+          "armBackUpper": {
+            "x": 90.18095,
+            "y": 102.66
+          },
+          "armBackLower": {
+            "x": 71.27143,
+            "y": 148.83
+          },
+          "handBack": {
+            "x": 55.8,
+            "y": 195.0
+          },
+          "armFrontUpper": {
+            "x": 165.81905,
+            "y": 102.66
+          },
+          "armFrontLower": {
+            "x": 184.72857,
+            "y": 148.83
+          },
+          "handFront": {
+            "x": 200.2,
+            "y": 195.0
+          },
+          "legBackUpper": {
+            "x": 107.37143,
+            "y": 195.0
+          },
+          "legBackLower": {
+            "x": 93.61905,
+            "y": 263.4
+          },
+          "footBack": {
+            "x": 86.74286,
+            "y": 342.06
+          },
+          "legFrontUpper": {
+            "x": 148.62857,
+            "y": 195.0
+          },
+          "legFrontLower": {
+            "x": 162.38095,
+            "y": 263.4
+          },
+          "footFront": {
+            "x": 169.25714,
+            "y": 342.06
+          }
+        },
+        "usedForOpaqueJointCaps": true
+      },
+      "sourceJointCapRadii": {
+        "coordinateSpace": "fraction-of-extracted-body-canvas-width",
+        "widthFractions": {
+          "head": 0.025
+        },
+        "sourcePixelRadii": {
+          "head": 19.0
+        },
+        "opaqueSourcePixelsOnly": true
+      },
+      "bodySegmentTransfers": {
+        "coordinateSpace": "normalized-alpha-bounds-within-extracted-body",
+        "bodyCanvasSize": [
+          760,
+          1512
+        ],
+        "alphaBoundsWithinBody": [
+          0,
+          0,
+          760,
+          1512
+        ],
+        "polygonRasterization": "round(alphaOrigin + normalizedCoordinate * alphaExtent); Pillow polygon fill",
+        "appliedAfterJointCaps": true,
+        "selectionAlpha": ">0-after-source-cleanup",
+        "transfers": [
+          {
+            "from": "torso",
+            "to": "upper-arm-back",
+            "normalizedPolygon": [
+              [
+                0.1315789474,
+                0.25
+              ],
+              [
+                0.2133407183,
+                0.25
+              ],
+              [
+                0.2153554621,
+                0.2516064247
+              ],
+              [
+                0.2175233065,
+                0.253161678
+              ],
+              [
+                0.2198391174,
+                0.2546620763
+              ],
+              [
+                0.22229741,
+                0.2561040664
+              ],
+              [
+                0.2248923624,
+                0.2574842329
+              ],
+              [
+                0.2276178288,
+                0.2587993073
+              ],
+              [
+                0.2304673543,
+                0.2600461749
+              ],
+              [
+                0.2334341902,
+                0.2612218828
+              ],
+              [
+                0.2365113102,
+                0.2623236464
+              ],
+              [
+                0.2396914264,
+                0.2633488565
+              ],
+              [
+                0.2429670072,
+                0.2642950849
+              ],
+              [
+                0.2463302951,
+                0.2651600907
+              ],
+              [
+                0.2497733244,
+                0.2659418252
+              ],
+              [
+                0.253287941,
+                0.266638437
+              ],
+              [
+                0.256865821,
+                0.2672482763
+              ],
+              [
+                0.2604984907,
+                0.2677698988
+              ],
+              [
+                0.2641773468,
+                0.2682020691
+              ],
+              [
+                0.2678936764,
+                0.2685437636
+              ],
+              [
+                0.2716386779,
+                0.2687941732
+              ],
+              [
+                0.275403482,
+                0.2689527047
+              ],
+              [
+                0.2791791722,
+                0.2690189828
+              ],
+              [
+                0.2829568064,
+                0.2689928503
+              ],
+              [
+                0.2867274379,
+                0.2688743693
+              ],
+              [
+                0.2904821365,
+                0.2686638203
+              ],
+              [
+                0.2942120097,
+                0.268361702
+              ],
+              [
+                0.297908224,
+                0.2679687299
+              ],
+              [
+                0.3015620254,
+                0.2674858347
+              ],
+              [
+                0.3,
+                0.2698412698
+              ],
+              [
+                0.2947368421,
+                0.2797619048
+              ],
+              [
+                0.2907894737,
+                0.2896825397
+              ],
+              [
+                0.2894736842,
+                0.3002645503
+              ],
+              [
+                0.2894736842,
+                0.3101851852
+              ],
+              [
+                0.2921052632,
+                0.3201058201
+              ],
+              [
+                0.2947368421,
+                0.330026455
+              ],
+              [
+                0.2947368421,
+                0.3399470899
+              ],
+              [
+                0.2921052632,
+                0.3498677249
+              ],
+              [
+                0.2868421053,
+                0.3597883598
+              ],
+              [
+                0.2868421053,
+                0.4001322751
+              ],
+              [
+                0.1315789474,
+                0.4001322751
+              ]
+            ],
+            "sourcePixelPolygon": [
+              [
+                100,
+                378
+              ],
+              [
+                162,
+                378
+              ],
+              [
+                164,
+                380
+              ],
+              [
+                165,
+                383
+              ],
+              [
+                167,
+                385
+              ],
+              [
+                169,
+                387
+              ],
+              [
+                171,
+                389
+              ],
+              [
+                173,
+                391
+              ],
+              [
+                175,
+                393
+              ],
+              [
+                177,
+                395
+              ],
+              [
+                180,
+                397
+              ],
+              [
+                182,
+                398
+              ],
+              [
+                185,
+                400
+              ],
+              [
+                187,
+                401
+              ],
+              [
+                190,
+                402
+              ],
+              [
+                192,
+                403
+              ],
+              [
+                195,
+                404
+              ],
+              [
+                198,
+                405
+              ],
+              [
+                201,
+                406
+              ],
+              [
+                204,
+                406
+              ],
+              [
+                206,
+                406
+              ],
+              [
+                209,
+                407
+              ],
+              [
+                212,
+                407
+              ],
+              [
+                215,
+                407
+              ],
+              [
+                218,
+                407
+              ],
+              [
+                221,
+                406
+              ],
+              [
+                224,
+                406
+              ],
+              [
+                226,
+                405
+              ],
+              [
+                229,
+                404
+              ],
+              [
+                228,
+                408
+              ],
+              [
+                224,
+                423
+              ],
+              [
+                221,
+                438
+              ],
+              [
+                220,
+                454
+              ],
+              [
+                220,
+                469
+              ],
+              [
+                222,
+                484
+              ],
+              [
+                224,
+                499
+              ],
+              [
+                224,
+                514
+              ],
+              [
+                222,
+                529
+              ],
+              [
+                218,
+                544
+              ],
+              [
+                218,
+                605
+              ],
+              [
+                100,
+                605
+              ]
+            ],
+            "transferredVisiblePixels": 2115,
+            "transferredPartialAlphaPixels": 83,
+            "alreadySharedWithDestinationPixels": 0,
+            "newDestinationPixels": 2115,
+            "sourcePixelsRemainingInRegion": 0,
+            "sourceRgbaSha256": "e0fe0da92beb47fd962481a888fa5cd4d6e8e2d95678d1b26ed1f05a621c8c08"
+          },
+          {
+            "from": "torso",
+            "to": "upper-arm-front",
+            "normalizedPolygon": [
+              [
+                0.8684210526,
+                0.25
+              ],
+              [
+                0.7866592817,
+                0.25
+              ],
+              [
+                0.7846671743,
+                0.2515893038
+              ],
+              [
+                0.7825252095,
+                0.2531285774
+              ],
+              [
+                0.7802383512,
+                0.2546142536
+              ],
+              [
+                0.7778118987,
+                0.2560428897
+              ],
+              [
+                0.775251475,
+                0.2574111749
+              ],
+              [
+                0.7725630136,
+                0.2587159385
+              ],
+              [
+                0.7697527446,
+                0.2599541568
+              ],
+              [
+                0.7668271804,
+                0.2611229605
+              ],
+              [
+                0.7637931006,
+                0.262219641
+              ],
+              [
+                0.7606575363,
+                0.2632416568
+              ],
+              [
+                0.7574277537,
+                0.2641866397
+              ],
+              [
+                0.7541112375,
+                0.2650523997
+              ],
+              [
+                0.7507156731,
+                0.2658369305
+              ],
+              [
+                0.7472489293,
+                0.2665384142
+              ],
+              [
+                0.7437190398,
+                0.2671552251
+              ],
+              [
+                0.7401341848,
+                0.2676859338
+              ],
+              [
+                0.7365026715,
+                0.2681293105
+              ],
+              [
+                0.7328329155,
+                0.2684843278
+              ],
+              [
+                0.729133421,
+                0.2687501629
+              ],
+              [
+                0.725412761,
+                0.2689261998
+              ],
+              [
+                0.7216795577,
+                0.2690120306
+              ],
+              [
+                0.7179424623,
+                0.2690074563
+              ],
+              [
+                0.7142101349,
+                0.2689124876
+              ],
+              [
+                0.7104912247,
+                0.2687273445
+              ],
+              [
+                0.7067943499,
+                0.268452456
+              ],
+              [
+                0.7031280773,
+                0.2680884593
+              ],
+              [
+                0.6995009031,
+                0.2676361978
+              ],
+              [
+                0.6959212327,
+                0.2670967195
+              ],
+              [
+                0.6923973616,
+                0.2664712746
+              ],
+              [
+                0.6889374558,
+                0.2657613126
+              ],
+              [
+                0.6855495333,
+                0.2649684786
+              ],
+              [
+                0.6868421053,
+                0.2698412698
+              ],
+              [
+                0.6894736842,
+                0.2797619048
+              ],
+              [
+                0.6921052632,
+                0.2896825397
+              ],
+              [
+                0.6947368421,
+                0.3002645503
+              ],
+              [
+                0.6960526316,
+                0.3101851852
+              ],
+              [
+                0.6973684211,
+                0.3201058201
+              ],
+              [
+                0.6947368421,
+                0.330026455
+              ],
+              [
+                0.6973684211,
+                0.3399470899
+              ],
+              [
+                0.7013157895,
+                0.3498677249
+              ],
+              [
+                0.7052631579,
+                0.3597883598
+              ],
+              [
+                0.7052631579,
+                0.4001322751
+              ],
+              [
+                0.8684210526,
+                0.4001322751
+              ]
+            ],
+            "sourcePixelPolygon": [
+              [
+                660,
+                378
+              ],
+              [
+                598,
+                378
+              ],
+              [
+                596,
+                380
+              ],
+              [
+                595,
+                383
+              ],
+              [
+                593,
+                385
+              ],
+              [
+                591,
+                387
+              ],
+              [
+                589,
+                389
+              ],
+              [
+                587,
+                391
+              ],
+              [
+                585,
+                393
+              ],
+              [
+                583,
+                395
+              ],
+              [
+                580,
+                396
+              ],
+              [
+                578,
+                398
+              ],
+              [
+                576,
+                399
+              ],
+              [
+                573,
+                401
+              ],
+              [
+                571,
+                402
+              ],
+              [
+                568,
+                403
+              ],
+              [
+                565,
+                404
+              ],
+              [
+                563,
+                405
+              ],
+              [
+                560,
+                405
+              ],
+              [
+                557,
+                406
+              ],
+              [
+                554,
+                406
+              ],
+              [
+                551,
+                407
+              ],
+              [
+                548,
+                407
+              ],
+              [
+                546,
+                407
+              ],
+              [
+                543,
+                407
+              ],
+              [
+                540,
+                406
+              ],
+              [
+                537,
+                406
+              ],
+              [
+                534,
+                405
+              ],
+              [
+                532,
+                405
+              ],
+              [
+                529,
+                404
+              ],
+              [
+                526,
+                403
+              ],
+              [
+                524,
+                402
+              ],
+              [
+                521,
+                401
+              ],
+              [
+                522,
+                408
+              ],
+              [
+                524,
+                423
+              ],
+              [
+                526,
+                438
+              ],
+              [
+                528,
+                454
+              ],
+              [
+                529,
+                469
+              ],
+              [
+                530,
+                484
+              ],
+              [
+                528,
+                499
+              ],
+              [
+                530,
+                514
+              ],
+              [
+                533,
+                529
+              ],
+              [
+                536,
+                544
+              ],
+              [
+                536,
+                605
+              ],
+              [
+                660,
+                605
+              ]
+            ],
+            "transferredVisiblePixels": 3337,
+            "transferredPartialAlphaPixels": 104,
+            "alreadySharedWithDestinationPixels": 0,
+            "newDestinationPixels": 3337,
+            "sourcePixelsRemainingInRegion": 0,
+            "sourceRgbaSha256": "7e461c531b9e612cc6aff60a721e07d4562efd7f078edb9b4b746e7645517af6"
+          }
+        ],
+        "visibleCoverageUnchanged": true,
+        "nonSelectedPixelsUnchanged": true,
+        "resultMaskSha256": {
+          "head": "bfb082bf90ec7d0956ccf1685f4ebe3a8c9a45231e49b8eae40c5cf058062ca4",
+          "torso": "18efe5d6645ad61d66406c9f541954eea1b175ded8dece8f8a5e04b63a1333a2",
+          "pelvis": "4e94439f826e01eb81115ae0a4fb86e6d23a76951e74de915aeb75b82eeef007",
+          "upper-arm-back": "0af91580ce2ae48edf22568a62c049399b491cfe64be0d3b6723d30c5ffc62d2",
+          "upper-arm-front": "b24378d2ed5bb6073a43acb4b1f6611ee727f4a865639e5f5f8f766f30863642",
+          "forearm-back": "4691ef0ba8a1896728bb44c527f99b0dc7f10c856a6f465844b111886b9ad6ff",
+          "forearm-front": "ea6c02284a74fadfc304e3e5a6dde807de91b9677814d21843baa6c417e6d681",
+          "hand-back": "cc23032679666bfc7450440c8373cdb1c39bc8ce568b2277040641a062ecc414",
+          "hand-front": "8f13aaacf1ac00da59d84ef11fc493f52f5adcdd68f6cfe4b963e7dfb61db284",
+          "thigh-back": "f848fb93c5812d717d3e25514ff7497b8adaa485f684d1db05a95e1651891091",
+          "thigh-front": "6007536b989564cafc66cd707b0775cfe0c9445bcaebe0d2c7bfa45817d33c2a",
+          "shin-back": "bbc301d9ce1f7c40e899f83f87d9a69c601ad95584b6984dff50d44e78311036",
+          "shin-front": "a2c7ed984670b9cb8364c9528e232d647618c6e92338f2d75daeba3c3ac20868",
+          "foot-back": "a9a7415129ed617acb675b188d5804b48e9198b7171d01a90b09551c59416ad0",
+          "foot-front": "41554e848967aaac7124de0cc74772a67873dbc02011813103a956f16a51b1f8"
+        }
+      },
+      "linkedEquipment": {
+        "collectionId": "series03-bronze-engraved-equipment",
+        "compiledPath": "production/user-variants-series03/accessory-compiled/series03-bronze-engraved-equipment.json",
+        "compiledSha256": "b3784a09e460b9b2a3d6c54a1f0f112ed3a4842d5f31feee6aa2fb4849709272",
+        "excludedSlots": [],
+        "defaultPartIds": [
+          "series03-bronze-engraved-equipment-mask",
+          "series03-bronze-engraved-equipment-dreads",
+          "series03-bronze-engraved-equipment-chest",
+          "series03-bronze-engraved-equipment-backpack",
+          "series03-bronze-engraved-equipment-shoulder-back",
+          "series03-bronze-engraved-equipment-shoulder-front",
+          "series03-bronze-engraved-equipment-gauntlet-back",
+          "series03-bronze-engraved-equipment-gauntlet-front",
+          "series03-bronze-engraved-equipment-belt",
+          "series03-bronze-engraved-equipment-loincloth",
+          "series03-bronze-engraved-equipment-thigh-armor-back",
+          "series03-bronze-engraved-equipment-thigh-armor-front",
+          "series03-bronze-engraved-equipment-greave-back",
+          "series03-bronze-engraved-equipment-greave-front"
+        ],
+        "partAnchors": {
+          "series03-bronze-engraved-equipment-backpack": "armFrontUpper"
+        },
+        "previewPlacements": [
+          {
+            "partId": "series03-bronze-engraved-equipment-mask",
+            "bone": "head",
+            "sourceBindPoint": [
+              133,
+              95
+            ],
+            "targetBindPoint": [
+              128.0,
+              89.82143
+            ],
+            "placement": {
+              "x": 90.90134,
+              "y": 10.821430000000007,
+              "width": 74.19732,
+              "height": 87.0
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-dreads",
+            "bone": "head",
+            "sourceBindPoint": [
+              133,
+              95
+            ],
+            "targetBindPoint": [
+              128.0,
+              89.82143
+            ],
+            "placement": {
+              "x": 74.0,
+              "y": 12.821430000000007,
+              "width": 108.0,
+              "height": 117.6
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-chest",
+            "bone": "torso",
+            "sourceBindPoint": [
+              127,
+              199
+            ],
+            "targetBindPoint": [
+              128.0,
+              177.9
+            ],
+            "placement": {
+              "x": 83.0,
+              "y": 81.54234000000001,
+              "width": 90.0,
+              "height": 86.71533
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-backpack",
+            "bone": "torso",
+            "sourceBindPoint": [
+              161,
+              126
+            ],
+            "targetBindPoint": [
+              165.81905,
+              102.66
+            ],
+            "placement": {
+              "x": 146.1496,
+              "y": 44.15451,
+              "width": 54.63736,
+              "height": 66.48352
+            },
+            "attachmentBone": "armFrontUpper"
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-shoulder-back",
+            "bone": "armBackUpper",
+            "sourceBindPoint": [
+              88,
+              114
+            ],
+            "targetBindPoint": [
+              90.18095,
+              102.66
+            ],
+            "placement": {
+              "x": 69.18095,
+              "y": 81.45612,
+              "width": 42.0,
+              "height": 42.40777
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-shoulder-front",
+            "bone": "armFrontUpper",
+            "sourceBindPoint": [
+              161,
+              126
+            ],
+            "targetBindPoint": [
+              165.81905,
+              102.66
+            ],
+            "placement": {
+              "x": 143.81905,
+              "y": 81.68325999999999,
+              "width": 44.0,
+              "height": 41.95349
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-gauntlet-back",
+            "bone": "armBackLower",
+            "sourceBindPoint": [
+              55,
+              149
+            ],
+            "targetBindPoint": [
+              71.27143,
+              148.83
+            ],
+            "placement": {
+              "x": 38.726589999999995,
+              "y": 152.33,
+              "width": 55.08969,
+              "height": 63.0
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-gauntlet-front",
+            "bone": "armFrontLower",
+            "sourceBindPoint": [
+              185,
+              161
+            ],
+            "targetBindPoint": [
+              184.72857,
+              148.83
+            ],
+            "placement": {
+              "x": 177.65895,
+              "y": 145.33,
+              "width": 40.13924,
+              "height": 63.0
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-belt",
+            "bone": "pelvis",
+            "sourceBindPoint": [
+              127,
+              199
+            ],
+            "targetBindPoint": [
+              128.0,
+              177.9
+            ],
+            "placement": {
+              "x": 87.0,
+              "y": 156.58,
+              "width": 82.0,
+              "height": 42.64
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-loincloth",
+            "bone": "pelvis",
+            "sourceBindPoint": [
+              127,
+              199
+            ],
+            "targetBindPoint": [
+              128.0,
+              177.9
+            ],
+            "placement": {
+              "x": 104.90921,
+              "y": 180.9,
+              "width": 46.18158,
+              "height": 109.0
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-thigh-armor-back",
+            "bone": "legBackUpper",
+            "sourceBindPoint": [
+              108,
+              222
+            ],
+            "targetBindPoint": [
+              107.37143,
+              195.0
+            ],
+            "placement": {
+              "x": 81.87342000000001,
+              "y": 191.0,
+              "width": 50.99602,
+              "height": 64.0
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-thigh-armor-front",
+            "bone": "legFrontUpper",
+            "sourceBindPoint": [
+              153,
+              221
+            ],
+            "targetBindPoint": [
+              148.62857,
+              195.0
+            ],
+            "placement": {
+              "x": 123.76801,
+              "y": 192.0,
+              "width": 49.72112,
+              "height": 64.0
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-greave-back",
+            "bone": "legBackLower",
+            "sourceBindPoint": [
+              90,
+              280
+            ],
+            "targetBindPoint": [
+              93.61905,
+              263.4
+            ],
+            "placement": {
+              "x": 70.32897,
+              "y": 267.4,
+              "width": 28.58015,
+              "height": 64.0
+            }
+          },
+          {
+            "partId": "series03-bronze-engraved-equipment-greave-front",
+            "bone": "legFrontLower",
+            "sourceBindPoint": [
+              169,
+              283
+            ],
+            "targetBindPoint": [
+              162.38095,
+              263.4
+            ],
+            "placement": {
+              "x": 150.99335000000002,
+              "y": 266.4,
+              "width": 28.77519,
+              "height": 64.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "series03-phg-halfmask-jade-sash",
+      "sourceKitSha256": "988e26ed0f7a35ae02acd69323752bd72d5c96de0f9eea0716b9ba274fe0be49",
+      "equipmentSources": {
+        "generated/series03-phg-halfmask-jade-sash-halfmask-20261207b.png": "6323a5e9e197796673f4b7904963e672fbb3016828e63346b81251e9c706b9be",
+        "generated/series03-phg-halfmask-jade-sash-eyepatch-20261207b.png": "70064b4c1a77d5c3acf64403dfcd197c8c5b257a4b16f6436bf216015b2236f0",
+        "generated/series03-phg-halfmask-jade-sash-belt-20261207b.png": "2d22caeb65742fc6b8e749aace775ac32a9b381303bf06127fb0861b441041f3",
+        "generated/series03-phg-halfmask-jade-sash-jade-sash-20261207b.png": "02180c91840d42250858186af517dd001a535f4aab289350df946a751fc6dfb1"
+      },
+      "fullCrop": [
+        18,
+        10,
+        472,
+        862
+      ],
+      "bodyCrop": [
+        541,
+        14,
+        439,
+        858
+      ],
+      "sourceBodySize": [
+        439,
+        858
+      ],
+      "bodyPartCount": 15,
+      "bodyReconstructionMaxRGBAError": 0,
+      "gearCount": 11,
+      "weaponCount": 2,
+      "assets": [
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/head.png",
+          "width": 125,
+          "height": 171,
+          "sha256": "51efc999b62fc568ff873f3bf5058253ba7790ff85eaa7482277f2bd34676411",
+          "bytes": 45107,
+          "visiblePixels": 16026,
+          "transparentPixels": 5349,
+          "bounds": [
+            0,
+            0,
+            125,
+            171
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/torso.png",
+          "width": 238,
+          "height": 278,
+          "sha256": "492da4e685eab3453e11825880fdbcdfb7ccdcfc244428ec207a421c07a1cee0",
+          "bytes": 92442,
+          "visiblePixels": 39284,
+          "transparentPixels": 26880,
+          "bounds": [
+            0,
+            0,
+            238,
+            278
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/pelvis.png",
+          "width": 199,
+          "height": 302,
+          "sha256": "d1b8c0de3c82d26fb15e59042d1d0759e17925e0411a5298627fc142f3be3de1",
+          "bytes": 53578,
+          "visiblePixels": 23101,
+          "transparentPixels": 36997,
+          "bounds": [
+            0,
+            0,
+            199,
+            302
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/upper-arm-back.png",
+          "width": 105,
+          "height": 157,
+          "sha256": "1f83fac28c92573fbd9ce2901ab702d751d91eb9a833f79066f93d8f8b14414a",
+          "bytes": 23764,
+          "visiblePixels": 8664,
+          "transparentPixels": 7821,
+          "bounds": [
+            0,
+            0,
+            105,
+            157
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/upper-arm-front.png",
+          "width": 106,
+          "height": 157,
+          "sha256": "0410a7bc840132976da0274ee6049832d7818e26e36f53c87e8dfc9894be8b42",
+          "bytes": 24519,
+          "visiblePixels": 8729,
+          "transparentPixels": 7913,
+          "bounds": [
+            0,
+            0,
+            106,
+            157
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/forearm-back.png",
+          "width": 99,
+          "height": 151,
+          "sha256": "aa920f433bfc5d03400b8737af7175b8bd28a5c02ca8087263b76bc6df29e2a8",
+          "bytes": 21534,
+          "visiblePixels": 7641,
+          "transparentPixels": 7308,
+          "bounds": [
+            0,
+            0,
+            99,
+            151
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/forearm-front.png",
+          "width": 99,
+          "height": 151,
+          "sha256": "ca9339b2ec38261a9e8307dc3451b064bcf29dcf180634f92902b2cf74a7aaa2",
+          "bytes": 21691,
+          "visiblePixels": 7591,
+          "transparentPixels": 7358,
+          "bounds": [
+            0,
+            0,
+            99,
+            151
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/hand-back.png",
+          "width": 66,
+          "height": 126,
+          "sha256": "09d3161ed82193bd676bd5b293d66d9b4daf39d1e732e1b1c160304885850b8b",
+          "bytes": 15135,
+          "visiblePixels": 5079,
+          "transparentPixels": 3237,
+          "bounds": [
+            0,
+            0,
+            66,
+            126
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/hand-front.png",
+          "width": 66,
+          "height": 126,
+          "sha256": "d2f37abfa1c2eef5c11ec59b53c7f841d0855bbcf0cbc216d12c8b2b1f557f55",
+          "bytes": 14612,
+          "visiblePixels": 4957,
+          "transparentPixels": 3359,
+          "bounds": [
+            0,
+            0,
+            66,
+            126
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/thigh-back.png",
+          "width": 86,
+          "height": 245,
+          "sha256": "a7ae7df6ad94ab9402a8a309f646271a9f6d026cdf72759bac83c3a045bce984",
+          "bytes": 37670,
+          "visiblePixels": 16543,
+          "transparentPixels": 4527,
+          "bounds": [
+            0,
+            0,
+            86,
+            245
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/thigh-front.png",
+          "width": 87,
+          "height": 245,
+          "sha256": "1df450c9e1c4f8deaa7c8c03e97165a7076014b357b6a9330435a5a9bf2fbd73",
+          "bytes": 39401,
+          "visiblePixels": 16217,
+          "transparentPixels": 5098,
+          "bounds": [
+            0,
+            0,
+            87,
+            245
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/shin-back.png",
+          "width": 108,
+          "height": 228,
+          "sha256": "f7762ac69c08f2cfb1c53485772c56c2acce046f3d1e046ac8a53389a7b4b1a5",
+          "bytes": 37484,
+          "visiblePixels": 16211,
+          "transparentPixels": 8413,
+          "bounds": [
+            0,
+            0,
+            108,
+            228
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/shin-front.png",
+          "width": 123,
+          "height": 228,
+          "sha256": "e462c46b1ae708317e189d907ad226cbeed5f2762101d2b5eaa3d67cd501c4ed",
+          "bytes": 40887,
+          "visiblePixels": 17148,
+          "transparentPixels": 10896,
+          "bounds": [
+            0,
+            0,
+            123,
+            228
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/foot-back.png",
+          "width": 100,
+          "height": 93,
+          "sha256": "b470b68505e18395cda816e513bdfe3fcc1870171b43cb1c477558accb8944f7",
+          "bytes": 15697,
+          "visiblePixels": 5477,
+          "transparentPixels": 3823,
+          "bounds": [
+            0,
+            0,
+            100,
+            93
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/foot-front.png",
+          "width": 93,
+          "height": 93,
+          "sha256": "bb22d3db70b1a8b8143eb7f2eba642e495a9f3af7342701a4e4bb66903c15831",
+          "bytes": 15135,
+          "visiblePixels": 5151,
+          "transparentPixels": 3498,
+          "bounds": [
+            0,
+            0,
+            93,
+            93
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/mask.png",
+          "width": 160,
+          "height": 148,
+          "sha256": "326c2706391cc9c67c1387f6cd352ae9bbae0693911154eb40bc1197bddd6d1a",
+          "bytes": 36033,
+          "visiblePixels": 13194,
+          "transparentPixels": 10486,
+          "bounds": [
+            0,
+            0,
+            160,
+            148
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/head-crown.png",
+          "width": 144,
+          "height": 89,
+          "sha256": "8d7445a905cacd4ffd3496dabcd379f0707acfc6d0c82fa2659dce5f2b5a9a55",
+          "bytes": 10360,
+          "visiblePixels": 3150,
+          "transparentPixels": 9666,
+          "bounds": [
+            0,
+            0,
+            144,
+            89
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/dreads.png",
+          "width": 234,
+          "height": 257,
+          "sha256": "0cf8c3ab67ac31ab9b046414825bd8b99511d5e05022e26042ddfd53f82f807f",
+          "bytes": 84968,
+          "visiblePixels": 40502,
+          "transparentPixels": 19636,
+          "bounds": [
+            0,
+            0,
+            234,
+            257
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/neck-wrap.png",
+          "width": 176,
+          "height": 197,
+          "sha256": "4fc877cf949192bc94c39d9ff4bda7e4c5767e0a44cb4af7347170e3375c4dbb",
+          "bytes": 55078,
+          "visiblePixels": 21966,
+          "transparentPixels": 12706,
+          "bounds": [
+            0,
+            0,
+            176,
+            197
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/chest.png",
+          "width": 232,
+          "height": 240,
+          "sha256": "8ef51f6979a1fa35282f4920afb85422c72fffebcacd7bba68fa9bc47c27c3e6",
+          "bytes": 106873,
+          "visiblePixels": 40371,
+          "transparentPixels": 15309,
+          "bounds": [
+            0,
+            0,
+            232,
+            240
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/shoulder-back.png",
+          "width": 116,
+          "height": 130,
+          "sha256": "4af0c67c064626824cb95f3fdbbccac8735fee45567fef8ff51eb19db909cc28",
+          "bytes": 25205,
+          "visiblePixels": 8497,
+          "transparentPixels": 6583,
+          "bounds": [
+            0,
+            0,
+            116,
+            130
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/shoulder-front.png",
+          "width": 161,
+          "height": 143,
+          "sha256": "fa6815c90c80c061473fe844b1f9d947748acdb869bb0df26bdf1c55b5aa7f7b",
+          "bytes": 44227,
+          "visiblePixels": 15546,
+          "transparentPixels": 7477,
+          "bounds": [
+            0,
+            0,
+            161,
+            143
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/gauntlet-back.png",
+          "width": 120,
+          "height": 165,
+          "sha256": "14ee8ac882aa20c9ef4af45e860b65191d8b80a00ebd8bb89ce822e0ba05f1ec",
+          "bytes": 38576,
+          "visiblePixels": 14218,
+          "transparentPixels": 5582,
+          "bounds": [
+            0,
+            0,
+            120,
+            165
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/gauntlet-front.png",
+          "width": 122,
+          "height": 181,
+          "sha256": "e27c6406c255e5ff478174f0cbc78073f105ab03f17a06d360a9ecdccd77eb95",
+          "bytes": 48268,
+          "visiblePixels": 17883,
+          "transparentPixels": 4199,
+          "bounds": [
+            0,
+            0,
+            122,
+            181
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/belt.png",
+          "width": 315,
+          "height": 160,
+          "sha256": "755eb297084d591768423af39526e6d0d3e7221b5a99e2ba5faf7a2c1457c111",
+          "bytes": 67476,
+          "visiblePixels": 26603,
+          "transparentPixels": 23797,
+          "bounds": [
+            0,
+            0,
+            315,
+            160
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/loincloth.png",
+          "width": 61,
+          "height": 324,
+          "sha256": "3e12eeb5486d98b92eb1be527ec86164ab560cc70bd813e310f7021dd7c02217",
+          "bytes": 32556,
+          "visiblePixels": 13771,
+          "transparentPixels": 5993,
+          "bounds": [
+            0,
+            0,
+            61,
+            324
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-phg-halfmask-jade-sash/full.png",
+          "width": 1024,
+          "height": 1536,
+          "sha256": "f606c5e062ad56d6bf31fe2073beff96cbf85a22bef47fe916cf91451e8409c2",
+          "bytes": 1159679,
+          "visiblePixels": 503867,
+          "transparentPixels": 1068997,
+          "bounds": [
+            162,
+            96,
+            865,
+            1464
+          ]
+        },
+        {
+          "path": "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-1.png",
+          "width": 77,
+          "height": 252,
+          "sha256": "1c1c9afbf1de96ff74b73be42d1371a0c8d802167f8b002dc520d8ec2f0063f5",
+          "bytes": 25999,
+          "visiblePixels": 8762,
+          "transparentPixels": 10642,
+          "bounds": [
+            0,
+            0,
+            77,
+            252
+          ]
+        },
+        {
+          "path": "public/assets/produced-arsenal/user-series03-phg-halfmask-jade-sash-weapon-2.png",
+          "width": 179,
+          "height": 231,
+          "sha256": "06fc1adf3d9ec4cbc1da345ded7fbfc8c9b85091019af27c6f496763475b94b5",
+          "bytes": 56668,
+          "visiblePixels": 21800,
+          "transparentPixels": 19549,
+          "bounds": [
+            0,
+            0,
+            179,
+            231
+          ]
+        }
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "bodyHandSideBoundary": 0.19,
+      "bodyHeadPolygon": [
+        [
+          0.355353075,
+          0.0
+        ],
+        [
+          0.644646925,
+          0.0
+        ],
+        [
+          0.665148064,
+          0.072261072
+        ],
+        [
+          0.637813212,
+          0.141025641
+        ],
+        [
+          0.583143508,
+          0.175990676
+        ],
+        [
+          0.564920273,
+          0.196969697
+        ],
+        [
+          0.430523918,
+          0.196969697
+        ],
+        [
+          0.40546697,
+          0.177156177
+        ],
+        [
+          0.366742597,
+          0.143356643
+        ],
+        [
+          0.343963554,
+          0.073426573
+        ]
+      ],
+      "equipmentTransforms": {
+        "gauntlet-front": {
+          "flipX": true,
+          "kind": "technical-registration-reflection"
+        }
+      },
+      "series": "series03",
+      "sourceReferenceSha256": "3e91de93af2ca699cc270df6d94eef32030acdbc7a174f0d1a8e5d048191cfa2",
+      "layoutSha256": "b40de1129830cb51becdcb258bb9ef493fb983b78daf114e32768b983237766f",
+      "inventorySubjectSha256": "891838947e0dbe454005d75858bc09d90622265197b95d8a18e236fbe032e6cf",
+      "sourceBindPoints": {
+        "coordinateSpace": "normalized-alpha-bounds-within-extracted-body",
+        "bodyCanvasSize": [
+          439,
+          858
+        ],
+        "alphaBoundsWithinBody": [
+          0,
+          0,
+          439,
+          858
+        ],
+        "normalizedPoints": {
+          "root": {
+            "x": 0.5,
+            "y": 1.0
+          },
+          "pelvis": {
+            "x": 0.496583144,
+            "y": 0.439393939
+          },
+          "torso": {
+            "x": 0.496583144,
+            "y": 0.439393939
+          },
+          "head": {
+            "x": 0.496583144,
+            "y": 0.186480186
+          },
+          "armBackUpper": {
+            "x": 0.282460137,
+            "y": 0.226107226
+          },
+          "armFrontUpper": {
+            "x": 0.712984055,
+            "y": 0.228438228
+          },
+          "armBackLower": {
+            "x": 0.166287016,
+            "y": 0.36013986
+          },
+          "armFrontLower": {
+            "x": 0.833712984,
+            "y": 0.36013986
+          },
+          "handBack": {
+            "x": 0.075170843,
+            "y": 0.495337995
+          },
+          "handFront": {
+            "x": 0.940774487,
+            "y": 0.495337995
+          },
+          "legBackUpper": {
+            "x": 0.366742597,
+            "y": 0.484848485
+          },
+          "legFrontUpper": {
+            "x": 0.624145786,
+            "y": 0.484848485
+          },
+          "legBackLower": {
+            "x": 0.287015945,
+            "y": 0.710955711
+          },
+          "legFrontLower": {
+            "x": 0.722095672,
+            "y": 0.710955711
+          },
+          "footBack": {
+            "x": 0.225512528,
+            "y": 0.91958042
+          },
+          "footFront": {
+            "x": 0.79498861,
+            "y": 0.91958042
+          }
+        },
+        "sourcePixelPoints": {
+          "root": {
+            "x": 219.5,
+            "y": 858.0
+          },
+          "pelvis": {
+            "x": 218.000000216,
+            "y": 376.999999662
+          },
+          "torso": {
+            "x": 218.000000216,
+            "y": 376.999999662
+          },
+          "head": {
+            "x": 218.000000216,
+            "y": 159.99999958799998
+          },
+          "armBackUpper": {
+            "x": 124.000000143,
+            "y": 193.999999908
+          },
+          "armFrontUpper": {
+            "x": 313.000000145,
+            "y": 195.999999624
+          },
+          "armBackLower": {
+            "x": 73.000000024,
+            "y": 308.99999987999996
+          },
+          "armFrontLower": {
+            "x": 365.999999976,
+            "y": 308.99999987999996
+          },
+          "handBack": {
+            "x": 33.000000077,
+            "y": 424.99999971
+          },
+          "handFront": {
+            "x": 412.999999793,
+            "y": 424.99999971
+          },
+          "legBackUpper": {
+            "x": 161.000000083,
+            "y": 416.00000013
+          },
+          "legFrontUpper": {
+            "x": 274.000000054,
+            "y": 416.00000013
+          },
+          "legBackLower": {
+            "x": 125.999999855,
+            "y": 610.0000000379999
+          },
+          "legFrontLower": {
+            "x": 317.00000000800003,
+            "y": 610.0000000379999
+          },
+          "footBack": {
+            "x": 98.999999792,
+            "y": 789.00000036
+          },
+          "footFront": {
+            "x": 348.99999979,
+            "y": 789.00000036
+          }
+        },
+        "rigPoints": {
+          "root": {
+            "x": 128.0,
+            "y": 366.0
+          },
+          "pelvis": {
+            "x": 127.4021,
+            "y": 174.27273
+          },
+          "torso": {
+            "x": 127.4021,
+            "y": 174.27273
+          },
+          "head": {
+            "x": 127.4021,
+            "y": 87.77622
+          },
+          "armBackUpper": {
+            "x": 89.93357,
+            "y": 101.32867
+          },
+          "armFrontUpper": {
+            "x": 165.26923,
+            "y": 102.12587
+          },
+          "armBackLower": {
+            "x": 69.6049,
+            "y": 147.16783
+          },
+          "armFrontLower": {
+            "x": 186.3951,
+            "y": 147.16783
+          },
+          "handBack": {
+            "x": 53.66084,
+            "y": 193.40559
+          },
+          "handFront": {
+            "x": 205.12937,
+            "y": 193.40559
+          },
+          "legBackUpper": {
+            "x": 104.68182,
+            "y": 189.81818
+          },
+          "legFrontUpper": {
+            "x": 149.72378,
+            "y": 189.81818
+          },
+          "legBackLower": {
+            "x": 90.73077,
+            "y": 267.14685
+          },
+          "legFrontLower": {
+            "x": 166.86364,
+            "y": 267.14685
+          },
+          "footBack": {
+            "x": 79.96853,
+            "y": 338.4965
+          },
+          "footFront": {
+            "x": 179.61888,
+            "y": 338.4965
+          }
+        },
+        "usedForOpaqueJointCaps": true
+      },
+      "sourceJointCapRadii": {
+        "coordinateSpace": "fraction-of-extracted-body-canvas-width",
+        "widthFractions": {
+          "head": 0.025,
+          "armBackUpper": 0.055,
+          "armFrontUpper": 0.055,
+          "armBackLower": 0.045,
+          "armFrontLower": 0.045,
+          "handBack": 0.035,
+          "handFront": 0.035,
+          "legBackUpper": 0.06,
+          "legFrontUpper": 0.06,
+          "legBackLower": 0.055,
+          "legFrontLower": 0.055,
+          "footBack": 0.055,
+          "footFront": 0.055
+        },
+        "sourcePixelRadii": {
+          "head": 10.975000000000001,
+          "armBackUpper": 24.145,
+          "armFrontUpper": 24.145,
+          "armBackLower": 19.755,
+          "armFrontLower": 19.755,
+          "handBack": 15.365000000000002,
+          "handFront": 15.365000000000002,
+          "legBackUpper": 26.34,
+          "legFrontUpper": 26.34,
+          "legBackLower": 24.145,
+          "legFrontLower": 24.145,
+          "footBack": 24.145,
+          "footFront": 24.145
+        },
+        "opaqueSourcePixelsOnly": true
+      },
+      "bodySegmentTransfers": {
+        "coordinateSpace": "normalized-alpha-bounds-within-extracted-body",
+        "bodyCanvasSize": [
+          439,
+          858
+        ],
+        "alphaBoundsWithinBody": [
+          0,
+          0,
+          439,
+          858
+        ],
+        "polygonRasterization": "round(alphaOrigin + normalizedCoordinate * alphaExtent); Pillow polygon fill",
+        "appliedAfterJointCaps": true,
+        "selectionAlpha": ">0-after-source-cleanup",
+        "transfers": [
+          {
+            "from": "torso",
+            "to": "upper-arm-back",
+            "normalizedPolygon": [
+              [
+                0.1480637813,
+                0.2331002331
+              ],
+              [
+                0.2244938036,
+                0.2331002331
+              ],
+              [
+                0.2252255326,
+                0.2345315975
+              ],
+              [
+                0.226092188,
+                0.2359431022
+              ],
+              [
+                0.2270917265,
+                0.2373314194
+              ],
+              [
+                0.228221792,
+                0.2386932765
+              ],
+              [
+                0.2294797202,
+                0.2400254629
+              ],
+              [
+                0.2308625459,
+                0.2413248381
+              ],
+              [
+                0.232367009,
+                0.242588339
+              ],
+              [
+                0.2339895629,
+                0.2438129868
+              ],
+              [
+                0.2357263826,
+                0.2449958946
+              ],
+              [
+                0.2375733735,
+                0.2461342738
+              ],
+              [
+                0.2395261817,
+                0.2472254408
+              ],
+              [
+                0.2415802035,
+                0.2482668231
+              ],
+              [
+                0.2437305966,
+                0.2492559658
+              ],
+              [
+                0.2459722918,
+                0.2501905371
+              ],
+              [
+                0.2483000043,
+                0.2510683339
+              ],
+              [
+                0.2507082468,
+                0.2518872866
+              ],
+              [
+                0.2531913419,
+                0.2526454648
+              ],
+              [
+                0.2557434361,
+                0.2533410811
+              ],
+              [
+                0.2583585129,
+                0.2539724956
+              ],
+              [
+                0.2610304075,
+                0.2545382198
+              ],
+              [
+                0.263752821,
+                0.2550369201
+              ],
+              [
+                0.2665193357,
+                0.2554674208
+              ],
+              [
+                0.2693234295,
+                0.255828707
+              ],
+              [
+                0.2721584922,
+                0.2561199271
+              ],
+              [
+                0.2750178403,
+                0.2563403945
+              ],
+              [
+                0.277894733,
+                0.2564895894
+              ],
+              [
+                0.2807823883,
+                0.2565671602
+              ],
+              [
+                0.2836739988,
+                0.2565729239
+              ],
+              [
+                0.2865627477,
+                0.2565068671
+              ],
+              [
+                0.289441825,
+                0.2563691454
+              ],
+              [
+                0.2923044435,
+                0.2561600834
+              ],
+              [
+                0.2951438548,
+                0.2558801742
+              ],
+              [
+                0.2979533651,
+                0.2555300774
+              ],
+              [
+                0.3007263513,
+                0.2551106184
+              ],
+              [
+                0.3034562763,
+                0.2546227861
+              ],
+              [
+                0.3061367045,
+                0.2540677305
+              ],
+              [
+                0.3087613169,
+                0.2534467601
+              ],
+              [
+                0.3113239263,
+                0.2527613388
+              ],
+              [
+                0.3138184914,
+                0.2520130825
+              ],
+              [
+                0.3162391316,
+                0.251203755
+              ],
+              [
+                0.3185801403,
+                0.2503352643
+              ],
+              [
+                0.3208359988,
+                0.2494096578
+              ],
+              [
+                0.3230013891,
+                0.2484291176
+              ],
+              [
+                0.3250712064,
+                0.2473959552
+              ],
+              [
+                0.3270405713,
+                0.2463126063
+              ],
+              [
+                0.3257403189,
+                0.2494172494
+              ],
+              [
+                0.3234624146,
+                0.2599067599
+              ],
+              [
+                0.3189066059,
+                0.2703962704
+              ],
+              [
+                0.3166287016,
+                0.2797202797
+              ],
+              [
+                0.3120728929,
+                0.2902097902
+              ],
+              [
+                0.3097949886,
+                0.2995337995
+              ],
+              [
+                0.3075170843,
+                0.31002331
+              ],
+              [
+                0.30523918,
+                0.3205128205
+              ],
+              [
+                0.30523918,
+                0.3298368298
+              ],
+              [
+                0.298405467,
+                0.3403263403
+              ],
+              [
+                0.2961275626,
+                0.3496503497
+              ],
+              [
+                0.291571754,
+                0.3601398601
+              ],
+              [
+                0.291571754,
+                0.4079254079
+              ],
+              [
+                0.1480637813,
+                0.4079254079
+              ]
+            ],
+            "sourcePixelPolygon": [
+              [
+                65,
+                200
+              ],
+              [
+                99,
+                200
+              ],
+              [
+                99,
+                201
+              ],
+              [
+                99,
+                202
+              ],
+              [
+                100,
+                204
+              ],
+              [
+                100,
+                205
+              ],
+              [
+                101,
+                206
+              ],
+              [
+                101,
+                207
+              ],
+              [
+                102,
+                208
+              ],
+              [
+                103,
+                209
+              ],
+              [
+                103,
+                210
+              ],
+              [
+                104,
+                211
+              ],
+              [
+                105,
+                212
+              ],
+              [
+                106,
+                213
+              ],
+              [
+                107,
+                214
+              ],
+              [
+                108,
+                215
+              ],
+              [
+                109,
+                215
+              ],
+              [
+                110,
+                216
+              ],
+              [
+                111,
+                217
+              ],
+              [
+                112,
+                217
+              ],
+              [
+                113,
+                218
+              ],
+              [
+                115,
+                218
+              ],
+              [
+                116,
+                219
+              ],
+              [
+                117,
+                219
+              ],
+              [
+                118,
+                220
+              ],
+              [
+                119,
+                220
+              ],
+              [
+                121,
+                220
+              ],
+              [
+                122,
+                220
+              ],
+              [
+                123,
+                220
+              ],
+              [
+                125,
+                220
+              ],
+              [
+                126,
+                220
+              ],
+              [
+                127,
+                220
+              ],
+              [
+                128,
+                220
+              ],
+              [
+                130,
+                220
+              ],
+              [
+                131,
+                219
+              ],
+              [
+                132,
+                219
+              ],
+              [
+                133,
+                218
+              ],
+              [
+                134,
+                218
+              ],
+              [
+                136,
+                217
+              ],
+              [
+                137,
+                217
+              ],
+              [
+                138,
+                216
+              ],
+              [
+                139,
+                216
+              ],
+              [
+                140,
+                215
+              ],
+              [
+                141,
+                214
+              ],
+              [
+                142,
+                213
+              ],
+              [
+                143,
+                212
+              ],
+              [
+                144,
+                211
+              ],
+              [
+                143,
+                214
+              ],
+              [
+                142,
+                223
+              ],
+              [
+                140,
+                232
+              ],
+              [
+                139,
+                240
+              ],
+              [
+                137,
+                249
+              ],
+              [
+                136,
+                257
+              ],
+              [
+                135,
+                266
+              ],
+              [
+                134,
+                275
+              ],
+              [
+                134,
+                283
+              ],
+              [
+                131,
+                292
+              ],
+              [
+                130,
+                300
+              ],
+              [
+                128,
+                309
+              ],
+              [
+                128,
+                350
+              ],
+              [
+                65,
+                350
+              ]
+            ],
+            "transferredVisiblePixels": 1708,
+            "transferredPartialAlphaPixels": 81,
+            "alreadySharedWithDestinationPixels": 0,
+            "newDestinationPixels": 1708,
+            "sourcePixelsRemainingInRegion": 0,
+            "sourceRgbaSha256": "1ca5c4a987d2738bd223bc5fa9a50234be6449e300b508194a2bec49c46885d3"
+          },
+          {
+            "from": "torso",
+            "to": "upper-arm-front",
+            "normalizedPolygon": [
+              [
+                0.8519362187,
+                0.2331002331
+              ],
+              [
+                0.7718387299,
+                0.2331002331
+              ],
+              [
+                0.7713333124,
+                0.2345408484
+              ],
+              [
+                0.7706932772,
+                0.2359673844
+              ],
+              [
+                0.769920101,
+                0.2373765499
+              ],
+              [
+                0.7690155675,
+                0.2387650937
+              ],
+              [
+                0.7679817637,
+                0.2401298124
+              ],
+              [
+                0.7668210746,
+                0.2414675575
+              ],
+              [
+                0.765536178,
+                0.2427752425
+              ],
+              [
+                0.7641300384,
+                0.2440498506
+              ],
+              [
+                0.7626058998,
+                0.2452884411
+              ],
+              [
+                0.7609672785,
+                0.2464881565
+              ],
+              [
+                0.7592179551,
+                0.2476462289
+              ],
+              [
+                0.7573619655,
+                0.2487599864
+              ],
+              [
+                0.7554035915,
+                0.2498268596
+              ],
+              [
+                0.7533473513,
+                0.2508443871
+              ],
+              [
+                0.7511979889,
+                0.2518102212
+              ],
+              [
+                0.748960463,
+                0.2527221339
+              ],
+              [
+                0.746639936,
+                0.253578021
+              ],
+              [
+                0.7442417614,
+                0.2543759082
+              ],
+              [
+                0.7417714722,
+                0.2551139545
+              ],
+              [
+                0.7392347674,
+                0.2557904571
+              ],
+              [
+                0.7366374996,
+                0.2564038554
+              ],
+              [
+                0.7339856609,
+                0.2569527342
+              ],
+              [
+                0.7312853694,
+                0.2574358271
+              ],
+              [
+                0.7285428549,
+                0.2578520197
+              ],
+              [
+                0.7257644447,
+                0.2582003516
+              ],
+              [
+                0.7229565488,
+                0.2584800193
+              ],
+              [
+                0.7201256453,
+                0.2586903775
+              ],
+              [
+                0.7172782655,
+                0.258830941
+              ],
+              [
+                0.7144209785,
+                0.2589013854
+              ],
+              [
+                0.7115603764,
+                0.2589015482
+              ],
+              [
+                0.7087030588,
+                0.258831429
+              ],
+              [
+                0.7058556179,
+                0.2586911896
+              ],
+              [
+                0.7030246231,
+                0.2584811536
+              ],
+              [
+                0.7002166057,
+                0.2582018055
+              ],
+              [
+                0.6974380441,
+                0.2578537899
+              ],
+              [
+                0.6946953487,
+                0.2574379095
+              ],
+              [
+                0.6919948472,
+                0.256955124
+              ],
+              [
+                0.6893427699,
+                0.256406547
+              ],
+              [
+                0.6867452355,
+                0.2557934444
+              ],
+              [
+                0.6842082366,
+                0.2551172304
+              ],
+              [
+                0.6817376266,
+                0.2543794653
+              ],
+              [
+                0.6793391051,
+                0.2535818512
+              ],
+              [
+                0.677018206,
+                0.2527262282
+              ],
+              [
+                0.6747802838,
+                0.2518145702
+              ],
+              [
+                0.6765375854,
+                0.2599067599
+              ],
+              [
+                0.6788154897,
+                0.2703962704
+              ],
+              [
+                0.6810933941,
+                0.2797202797
+              ],
+              [
+                0.6856492027,
+                0.2902097902
+              ],
+              [
+                0.6879271071,
+                0.2995337995
+              ],
+              [
+                0.6902050114,
+                0.31002331
+              ],
+              [
+                0.6924829157,
+                0.3205128205
+              ],
+              [
+                0.6924829157,
+                0.3298368298
+              ],
+              [
+                0.6970387244,
+                0.3403263403
+              ],
+              [
+                0.6993166287,
+                0.3496503497
+              ],
+              [
+                0.7038724374,
+                0.3601398601
+              ],
+              [
+                0.7038724374,
+                0.4079254079
+              ],
+              [
+                0.8519362187,
+                0.4079254079
+              ]
+            ],
+            "sourcePixelPolygon": [
+              [
+                374,
+                200
+              ],
+              [
+                339,
+                200
+              ],
+              [
+                339,
+                201
+              ],
+              [
+                338,
+                202
+              ],
+              [
+                338,
+                204
+              ],
+              [
+                338,
+                205
+              ],
+              [
+                337,
+                206
+              ],
+              [
+                337,
+                207
+              ],
+              [
+                336,
+                208
+              ],
+              [
+                335,
+                209
+              ],
+              [
+                335,
+                210
+              ],
+              [
+                334,
+                211
+              ],
+              [
+                333,
+                212
+              ],
+              [
+                332,
+                213
+              ],
+              [
+                332,
+                214
+              ],
+              [
+                331,
+                215
+              ],
+              [
+                330,
+                216
+              ],
+              [
+                329,
+                217
+              ],
+              [
+                328,
+                218
+              ],
+              [
+                327,
+                218
+              ],
+              [
+                326,
+                219
+              ],
+              [
+                325,
+                219
+              ],
+              [
+                323,
+                220
+              ],
+              [
+                322,
+                220
+              ],
+              [
+                321,
+                221
+              ],
+              [
+                320,
+                221
+              ],
+              [
+                319,
+                222
+              ],
+              [
+                317,
+                222
+              ],
+              [
+                316,
+                222
+              ],
+              [
+                315,
+                222
+              ],
+              [
+                314,
+                222
+              ],
+              [
+                312,
+                222
+              ],
+              [
+                311,
+                222
+              ],
+              [
+                310,
+                222
+              ],
+              [
+                309,
+                222
+              ],
+              [
+                307,
+                222
+              ],
+              [
+                306,
+                221
+              ],
+              [
+                305,
+                221
+              ],
+              [
+                304,
+                220
+              ],
+              [
+                303,
+                220
+              ],
+              [
+                301,
+                219
+              ],
+              [
+                300,
+                219
+              ],
+              [
+                299,
+                218
+              ],
+              [
+                298,
+                218
+              ],
+              [
+                297,
+                217
+              ],
+              [
+                296,
+                216
+              ],
+              [
+                297,
+                223
+              ],
+              [
+                298,
+                232
+              ],
+              [
+                299,
+                240
+              ],
+              [
+                301,
+                249
+              ],
+              [
+                302,
+                257
+              ],
+              [
+                303,
+                266
+              ],
+              [
+                304,
+                275
+              ],
+              [
+                304,
+                283
+              ],
+              [
+                306,
+                292
+              ],
+              [
+                307,
+                300
+              ],
+              [
+                309,
+                309
+              ],
+              [
+                309,
+                350
+              ],
+              [
+                374,
+                350
+              ]
+            ],
+            "transferredVisiblePixels": 1627,
+            "transferredPartialAlphaPixels": 86,
+            "alreadySharedWithDestinationPixels": 0,
+            "newDestinationPixels": 1627,
+            "sourcePixelsRemainingInRegion": 0,
+            "sourceRgbaSha256": "2a896a60e6ff54de9a786b22c5755aebf4eea4ac041d6d6ff6e2bd94483a0012"
+          }
+        ],
+        "visibleCoverageUnchanged": true,
+        "nonSelectedPixelsUnchanged": true,
+        "resultMaskSha256": {
+          "head": "9bcf983eb3c6f6febbd00a7380e700a0fc6fe9c0ec4ce0ae6d18c9c2b1892c71",
+          "torso": "e0128f9e1ca7a011843d00fa931f01ce31873197ba4f0172c6b6324601cfd9fe",
+          "pelvis": "e4656adea35d55f3d9a84c3abec6f249276314fa17e241268031d78512e4b4b4",
+          "upper-arm-back": "be1e5e475e4511dd125b622bebcd053f53d132267702df5063c737af094c7123",
+          "upper-arm-front": "c846817803602b4ff825e7b85d5751e6218e23e66f23b5b476a17c4dfbed0a5b",
+          "forearm-back": "22246f5157215ef400405785aa5e6685052afe46310c7e1e3ef54e63cebb5675",
+          "forearm-front": "7f5ae21de4b83d58a6132dcd0c6f539f3e48d594b7822bd298fad2bed06ea464",
+          "hand-back": "8f5bcddd05c6d59cb21ffdd18db19a654336a4b495a5a991508e5eeaffc560e5",
+          "hand-front": "124f0b15bad9e9919dfee58a6a624924f00b9367f28c57bdb44b3e984ee24a1a",
+          "thigh-back": "618579548ec15b3b85bd4b68b9d0225ab344000041c3879941afcb207710586a",
+          "thigh-front": "7bbc55803e0aa1f158fd5a73be40f78571c048e3261e5333131891ef1427444e",
+          "shin-back": "d4fc669fcdf26ea0fb3df516b6a2cd9852c0c5054bcc9ec92ad7f5cdcf00bd75",
+          "shin-front": "71a1b3eb448197e5fdc2b26adcf9257057c0b044f5ea314a933b305e3142cbe8",
+          "foot-back": "166ab35e29aece08f079017a10079cd35e9bda2e0dc71f67cdf0e100e0c9b379",
+          "foot-front": "a33c52c99ecbc5f8721e550407ffa622e1c105b00555ab5193a8fed93fadfa6e"
+        }
+      }
+    },
+    {
       "id": "series03-ivory-mask-red-slits",
       "sourceKitSha256": "b71195c58534ab6ebd4f0e9d85ea54b032904b94d6270c3be8700197f1323248",
       "equipmentSources": {},
@@ -4183,6 +7546,1322 @@
       "sourceReferenceSha256": "f63e13b0c705a4bacb68c8d2122e983bf2cc430f8e38301e67213e53144a0bdb",
       "layoutSha256": "6636f2a1010338f98723209c574737e2ac7d6dd8ff16cda8077ddd3e1589bc99",
       "inventorySubjectSha256": "a17802054124144a9424da7e69832a9ee0be60b4b3ddef0447ebf9461814c8b5"
+    },
+    {
+      "id": "series03-green-chitin-warrior",
+      "sourceKitSha256": "e5564fbc05f5455c1b58e639d70f55450a10ea848c9e320c74d410b21602ecd7",
+      "equipmentSources": {},
+      "fullCrop": [
+        64,
+        17,
+        843,
+        1505
+      ],
+      "bodyCrop": [
+        64,
+        17,
+        843,
+        1505
+      ],
+      "sourceBodySize": [
+        968,
+        1515
+      ],
+      "bodyPartCount": 15,
+      "bodyReconstructionMaxRGBAError": 0,
+      "gearCount": 0,
+      "weaponCount": 0,
+      "assets": [
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/head.png",
+          "width": 246,
+          "height": 338,
+          "sha256": "2ee0a625757ce8a48df1795308fb4581158e2eac4c21b65148453713fb0bdffd",
+          "bytes": 156535,
+          "visiblePixels": 57002,
+          "transparentPixels": 26146,
+          "bounds": [
+            0,
+            0,
+            246,
+            338
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/torso.png",
+          "width": 528,
+          "height": 503,
+          "sha256": "af05c7035d64c991309d02e981546ff7381ec7ce8435364df8637be802ecdf05",
+          "bytes": 361388,
+          "visiblePixels": 142286,
+          "transparentPixels": 123298,
+          "bounds": [
+            0,
+            0,
+            528,
+            503
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/pelvis.png",
+          "width": 382,
+          "height": 518,
+          "sha256": "b5fe1b5824deb3c3dbd1a2a2d27f712b639f3981b37c3ef9fa4038a7cffc9c7b",
+          "bytes": 258884,
+          "visiblePixels": 116311,
+          "transparentPixels": 81565,
+          "bounds": [
+            0,
+            0,
+            382,
+            518
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/upper-arm-back.png",
+          "width": 225,
+          "height": 339,
+          "sha256": "ce13aabccffb745f01203b16f0809346e392f547a6ab9cb1e0ae6f82a676a33f",
+          "bytes": 100215,
+          "visiblePixels": 37578,
+          "transparentPixels": 38697,
+          "bounds": [
+            0,
+            0,
+            225,
+            339
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/upper-arm-front.png",
+          "width": 225,
+          "height": 339,
+          "sha256": "811dc9003c3499e2e0456062beb9add33fe357eb1a1ab4d4631de851673398ca",
+          "bytes": 101328,
+          "visiblePixels": 37453,
+          "transparentPixels": 38822,
+          "bounds": [
+            0,
+            0,
+            225,
+            339
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/forearm-back.png",
+          "width": 208,
+          "height": 311,
+          "sha256": "e42937ad6cd931f384117650f99a0f190a92fc018b615c9b07a023c432542583",
+          "bytes": 75943,
+          "visiblePixels": 27942,
+          "transparentPixels": 36746,
+          "bounds": [
+            0,
+            0,
+            208,
+            311
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/forearm-front.png",
+          "width": 209,
+          "height": 311,
+          "sha256": "d5ae22180bb5f24a033889ff073b8279c6b87891d8eb64c7ce95cd5bb339de3a",
+          "bytes": 77429,
+          "visiblePixels": 27946,
+          "transparentPixels": 37053,
+          "bounds": [
+            0,
+            0,
+            209,
+            311
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/hand-back.png",
+          "width": 175,
+          "height": 242,
+          "sha256": "7fa0f6317503d320202cf697fe88a7eef0b56d391a62d436e79213c81b01cb19",
+          "bytes": 61980,
+          "visiblePixels": 21808,
+          "transparentPixels": 20542,
+          "bounds": [
+            0,
+            0,
+            175,
+            242
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/hand-front.png",
+          "width": 174,
+          "height": 242,
+          "sha256": "c33b488fee101c45676856f5963cfd830c17ede24d9e266d07af3047898ee6e2",
+          "bytes": 62627,
+          "visiblePixels": 21804,
+          "transparentPixels": 20304,
+          "bounds": [
+            0,
+            0,
+            174,
+            242
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/thigh-back.png",
+          "width": 137,
+          "height": 456,
+          "sha256": "f74c09d933281742c451b295d6a6c041b8d86d39d7f4b9b589f1e4db31616231",
+          "bytes": 112501,
+          "visiblePixels": 49905,
+          "transparentPixels": 12567,
+          "bounds": [
+            0,
+            0,
+            137,
+            456
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/thigh-front.png",
+          "width": 136,
+          "height": 456,
+          "sha256": "647ca6b280c2df015add3d7f22cdd21ece62cf99f339aee4521e7e5fe068f241",
+          "bytes": 112230,
+          "visiblePixels": 49850,
+          "transparentPixels": 12166,
+          "bounds": [
+            0,
+            0,
+            136,
+            456
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/shin-back.png",
+          "width": 155,
+          "height": 479,
+          "sha256": "137977573a3d16ae27c89d2e92e17106dd6fc05bfe984d2dcb868d571de54bf8",
+          "bytes": 121290,
+          "visiblePixels": 49368,
+          "transparentPixels": 24877,
+          "bounds": [
+            0,
+            0,
+            155,
+            479
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/shin-front.png",
+          "width": 156,
+          "height": 479,
+          "sha256": "592d1924519453bd4d9f33dbd1e1e694dfda8643043378bd3bb5c9ec2c70b12e",
+          "bytes": 120617,
+          "visiblePixels": 49274,
+          "transparentPixels": 25450,
+          "bounds": [
+            0,
+            0,
+            156,
+            479
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/foot-back.png",
+          "width": 176,
+          "height": 159,
+          "sha256": "91172d8ed5bf1b9f1257009c22737cbd5d229d3ee43aea5036d7f422aaa143db",
+          "bytes": 47238,
+          "visiblePixels": 17546,
+          "transparentPixels": 10438,
+          "bounds": [
+            0,
+            0,
+            176,
+            159
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/foot-front.png",
+          "width": 177,
+          "height": 159,
+          "sha256": "6b9e18c2ea4608a2c3bde65c3b914a6abefdf651fca5ef1d8c1216bf69f653e6",
+          "bytes": 47106,
+          "visiblePixels": 17487,
+          "transparentPixels": 10656,
+          "bounds": [
+            0,
+            0,
+            177,
+            159
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-chitin-warrior/full.png",
+          "width": 1024,
+          "height": 1536,
+          "sha256": "cd3d3ad006696ba7bbb1182d5f1f3b939f42dd2142e1b59294dd45910fa7595d",
+          "bytes": 1446146,
+          "visiblePixels": 545215,
+          "transparentPixels": 1027649,
+          "bounds": [
+            75,
+            63,
+            949,
+            1464
+          ]
+        }
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "bodyHandSideBoundary": 0.19,
+      "bodyAnatomyTop": 0,
+      "bodyHeadPolygon": [
+        [
+          0.35,
+          0
+        ],
+        [
+          0.65,
+          0
+        ],
+        [
+          0.65,
+          0.12
+        ],
+        [
+          0.6,
+          0.145
+        ],
+        [
+          0.6,
+          0.178
+        ],
+        [
+          0.58,
+          0.195
+        ],
+        [
+          0.56,
+          0.198
+        ],
+        [
+          0.55,
+          0.207
+        ],
+        [
+          0.45,
+          0.207
+        ],
+        [
+          0.44,
+          0.198
+        ],
+        [
+          0.42,
+          0.195
+        ],
+        [
+          0.4,
+          0.178
+        ],
+        [
+          0.4,
+          0.145
+        ],
+        [
+          0.35,
+          0.12
+        ]
+      ],
+      "series": "series03",
+      "sourceReferenceSha256": "4c1f179016b220401f58850fbc25f9eca758bf23dba5cb222c63033c996a6ae4",
+      "layoutSha256": "6e0580c361656535cb32257008131b8f9cb0836ade15463496050c481b771d35",
+      "inventorySubjectSha256": "111e491234bf3a5269265b20ad09d4228b8ed6755e714ee121ca35247743c18e",
+      "sourceBodyOverride": {
+        "path": "production/user-variants-series03/generated/series03-green-chitin-warrior-body-20261207b.png",
+        "sha256": "ec13f462900504c6fcf9bd04e948768ff96370bcd29719cb171026928892b4c7"
+      },
+      "sourceBindPoints": {
+        "coordinateSpace": "normalized-alpha-bounds-within-extracted-body",
+        "bodyCanvasSize": [
+          968,
+          1515
+        ],
+        "alphaBoundsWithinBody": [
+          0,
+          0,
+          968,
+          1515
+        ],
+        "normalizedPoints": {
+          "head": {
+            "x": 0.5,
+            "y": 0.207
+          },
+          "torso": {
+            "x": 0.5,
+            "y": 0.425
+          },
+          "pelvis": {
+            "x": 0.5,
+            "y": 0.425
+          },
+          "armBackUpper": {
+            "x": 0.2964876,
+            "y": 0.23
+          },
+          "armFrontUpper": {
+            "x": 0.7035124,
+            "y": 0.23
+          },
+          "armBackLower": {
+            "x": 0.2035124,
+            "y": 0.365
+          },
+          "armFrontLower": {
+            "x": 0.7964876,
+            "y": 0.365
+          },
+          "handBack": {
+            "x": 0.1157025,
+            "y": 0.5
+          },
+          "handFront": {
+            "x": 0.8842975,
+            "y": 0.5
+          },
+          "legBackUpper": {
+            "x": 0.38,
+            "y": 0.5
+          },
+          "legFrontUpper": {
+            "x": 0.62,
+            "y": 0.5
+          },
+          "legBackLower": {
+            "x": 0.3522727,
+            "y": 0.7
+          },
+          "legFrontLower": {
+            "x": 0.6477273,
+            "y": 0.7
+          },
+          "footBack": {
+            "x": 0.3140496,
+            "y": 0.93
+          },
+          "footFront": {
+            "x": 0.6859504,
+            "y": 0.93
+          }
+        },
+        "sourcePixelPoints": {
+          "head": {
+            "x": 484.0,
+            "y": 313.60499999999996
+          },
+          "torso": {
+            "x": 484.0,
+            "y": 643.875
+          },
+          "pelvis": {
+            "x": 484.0,
+            "y": 643.875
+          },
+          "armBackUpper": {
+            "x": 286.9999968,
+            "y": 348.45
+          },
+          "armFrontUpper": {
+            "x": 681.0000032,
+            "y": 348.45
+          },
+          "armBackLower": {
+            "x": 197.0000032,
+            "y": 552.975
+          },
+          "armFrontLower": {
+            "x": 770.9999968,
+            "y": 552.975
+          },
+          "handBack": {
+            "x": 112.00002,
+            "y": 757.5
+          },
+          "handFront": {
+            "x": 855.9999799999999,
+            "y": 757.5
+          },
+          "legBackUpper": {
+            "x": 367.84000000000003,
+            "y": 757.5
+          },
+          "legFrontUpper": {
+            "x": 600.16,
+            "y": 757.5
+          },
+          "legBackLower": {
+            "x": 340.9999736,
+            "y": 1060.5
+          },
+          "legFrontLower": {
+            "x": 627.0000264,
+            "y": 1060.5
+          },
+          "footBack": {
+            "x": 304.0000128,
+            "y": 1408.95
+          },
+          "footFront": {
+            "x": 663.9999872,
+            "y": 1408.95
+          }
+        },
+        "rigPoints": {
+          "head": {
+            "x": 128.0,
+            "y": 94.794
+          },
+          "torso": {
+            "x": 128.0,
+            "y": 169.35
+          },
+          "pelvis": {
+            "x": 128.0,
+            "y": 169.35
+          },
+          "armBackUpper": {
+            "x": 83.52871,
+            "y": 102.66
+          },
+          "armFrontUpper": {
+            "x": 172.47129,
+            "y": 102.66
+          },
+          "armBackLower": {
+            "x": 63.21188,
+            "y": 148.83
+          },
+          "armFrontLower": {
+            "x": 192.78812,
+            "y": 148.83
+          },
+          "handBack": {
+            "x": 44.02377,
+            "y": 195.0
+          },
+          "handFront": {
+            "x": 211.97623,
+            "y": 195.0
+          },
+          "legBackUpper": {
+            "x": 101.77774,
+            "y": 195.0
+          },
+          "legFrontUpper": {
+            "x": 154.22226,
+            "y": 195.0
+          },
+          "legBackLower": {
+            "x": 95.71881,
+            "y": 263.4
+          },
+          "legFrontLower": {
+            "x": 160.28119,
+            "y": 263.4
+          },
+          "footBack": {
+            "x": 87.36634,
+            "y": 342.06
+          },
+          "footFront": {
+            "x": 168.63366,
+            "y": 342.06
+          }
+        },
+        "usedForOpaqueJointCaps": true
+      },
+      "sourceJointCapRadii": {
+        "coordinateSpace": "fraction-of-extracted-body-canvas-width",
+        "widthFractions": {
+          "head": 0.025
+        },
+        "sourcePixelRadii": {
+          "head": 24.200000000000003
+        },
+        "opaqueSourcePixelsOnly": true
+      },
+      "bodySegmentTransfers": {
+        "coordinateSpace": "normalized-alpha-bounds-within-extracted-body",
+        "bodyCanvasSize": [
+          968,
+          1515
+        ],
+        "alphaBoundsWithinBody": [
+          0,
+          0,
+          968,
+          1515
+        ],
+        "polygonRasterization": "round(alphaOrigin + normalizedCoordinate * alphaExtent); Pillow polygon fill",
+        "appliedAfterJointCaps": true,
+        "selectionAlpha": ">0-after-source-cleanup",
+        "transfers": [
+          {
+            "from": "torso",
+            "to": "upper-arm-back",
+            "normalizedPolygon": [
+              [
+                0.2,
+                0.29
+              ],
+              [
+                0.255,
+                0.285
+              ],
+              [
+                0.2745097183,
+                0.2771961127
+              ],
+              [
+                0.2779892782,
+                0.2778013664
+              ],
+              [
+                0.2815093427,
+                0.2783019525
+              ],
+              [
+                0.2850622042,
+                0.2786967748
+              ],
+              [
+                0.2886400831,
+                0.2789849689
+              ],
+              [
+                0.2922351452,
+                0.2791659037
+              ],
+              [
+                0.2958395187,
+                0.2792391829
+              ],
+              [
+                0.2994453113,
+                0.2792046463
+              ],
+              [
+                0.3030446275,
+                0.2790623693
+              ],
+              [
+                0.3066295862,
+                0.2788126636
+              ],
+              [
+                0.3101923377,
+                0.2784560759
+              ],
+              [
+                0.3137250807,
+                0.2779933869
+              ],
+              [
+                0.31722008,
+                0.2774256099
+              ],
+              [
+                0.3206696826,
+                0.2767539879
+              ],
+              [
+                0.3240663352,
+                0.2759799918
+              ],
+              [
+                0.3274026005,
+                0.2751053161
+              ],
+              [
+                0.3306711731,
+                0.2741318762
+              ],
+              [
+                0.333864896,
+                0.2730618034
+              ],
+              [
+                0.3369767763,
+                0.271897441
+              ],
+              [
+                0.34,
+                0.2706413384
+              ],
+              [
+                0.34,
+                0.285
+              ],
+              [
+                0.335,
+                0.3
+              ],
+              [
+                0.329,
+                0.315
+              ],
+              [
+                0.333,
+                0.33
+              ],
+              [
+                0.34,
+                0.36
+              ],
+              [
+                0.34,
+                0.43
+              ],
+              [
+                0.2,
+                0.43
+              ]
+            ],
+            "sourcePixelPolygon": [
+              [
+                194,
+                439
+              ],
+              [
+                247,
+                432
+              ],
+              [
+                266,
+                420
+              ],
+              [
+                269,
+                421
+              ],
+              [
+                273,
+                422
+              ],
+              [
+                276,
+                422
+              ],
+              [
+                279,
+                423
+              ],
+              [
+                283,
+                423
+              ],
+              [
+                286,
+                423
+              ],
+              [
+                290,
+                423
+              ],
+              [
+                293,
+                423
+              ],
+              [
+                297,
+                422
+              ],
+              [
+                300,
+                422
+              ],
+              [
+                304,
+                421
+              ],
+              [
+                307,
+                420
+              ],
+              [
+                310,
+                419
+              ],
+              [
+                314,
+                418
+              ],
+              [
+                317,
+                417
+              ],
+              [
+                320,
+                415
+              ],
+              [
+                323,
+                414
+              ],
+              [
+                326,
+                412
+              ],
+              [
+                329,
+                410
+              ],
+              [
+                329,
+                432
+              ],
+              [
+                324,
+                454
+              ],
+              [
+                318,
+                477
+              ],
+              [
+                322,
+                500
+              ],
+              [
+                329,
+                545
+              ],
+              [
+                329,
+                651
+              ],
+              [
+                194,
+                651
+              ]
+            ],
+            "transferredVisiblePixels": 7538,
+            "transferredPartialAlphaPixels": 319,
+            "alreadySharedWithDestinationPixels": 0,
+            "newDestinationPixels": 7538,
+            "sourcePixelsRemainingInRegion": 0,
+            "sourceRgbaSha256": "53accc4c70fa3da4bf9cd7e3b06dcf7df7d5d9148d1dfabb74963a0f4ee174f4"
+          },
+          {
+            "from": "torso",
+            "to": "upper-arm-front",
+            "normalizedPolygon": [
+              [
+                0.8,
+                0.29
+              ],
+              [
+                0.745,
+                0.285
+              ],
+              [
+                0.7254902817,
+                0.2771961127
+              ],
+              [
+                0.7220081495,
+                0.2778017728
+              ],
+              [
+                0.7184854587,
+                0.2783026105
+              ],
+              [
+                0.7149299342,
+                0.2786975276
+              ],
+              [
+                0.7113493727,
+                0.278985658
+              ],
+              [
+                0.7077516258,
+                0.27916637
+              ],
+              [
+                0.704144583,
+                0.2792392673
+              ],
+              [
+                0.7005361538,
+                0.27920419
+              ],
+              [
+                0.6969342511,
+                0.2790612151
+              ],
+              [
+                0.6933467734,
+                0.278810656
+              ],
+              [
+                0.6897815874,
+                0.2784530622
+              ],
+              [
+                0.686246511,
+                0.2779892179
+              ],
+              [
+                0.6827492963,
+                0.2774201401
+              ],
+              [
+                0.6792976121,
+                0.2767470769
+              ],
+              [
+                0.6758990273,
+                0.2759715041
+              ],
+              [
+                0.6725609947,
+                0.2750951224
+              ],
+              [
+                0.6692908341,
+                0.2741198537
+              ],
+              [
+                0.6660957164,
+                0.2730478366
+              ],
+              [
+                0.662982648,
+                0.2718814217
+              ],
+              [
+                0.6599584555,
+                0.270623167
+              ],
+              [
+                0.659,
+                0.285
+              ],
+              [
+                0.665,
+                0.3
+              ],
+              [
+                0.671,
+                0.315
+              ],
+              [
+                0.667,
+                0.33
+              ],
+              [
+                0.66,
+                0.36
+              ],
+              [
+                0.66,
+                0.43
+              ],
+              [
+                0.8,
+                0.43
+              ]
+            ],
+            "sourcePixelPolygon": [
+              [
+                774,
+                439
+              ],
+              [
+                721,
+                432
+              ],
+              [
+                702,
+                420
+              ],
+              [
+                699,
+                421
+              ],
+              [
+                695,
+                422
+              ],
+              [
+                692,
+                422
+              ],
+              [
+                689,
+                423
+              ],
+              [
+                685,
+                423
+              ],
+              [
+                682,
+                423
+              ],
+              [
+                678,
+                423
+              ],
+              [
+                675,
+                423
+              ],
+              [
+                671,
+                422
+              ],
+              [
+                668,
+                422
+              ],
+              [
+                664,
+                421
+              ],
+              [
+                661,
+                420
+              ],
+              [
+                658,
+                419
+              ],
+              [
+                654,
+                418
+              ],
+              [
+                651,
+                417
+              ],
+              [
+                648,
+                415
+              ],
+              [
+                645,
+                414
+              ],
+              [
+                642,
+                412
+              ],
+              [
+                639,
+                410
+              ],
+              [
+                638,
+                432
+              ],
+              [
+                644,
+                454
+              ],
+              [
+                650,
+                477
+              ],
+              [
+                646,
+                500
+              ],
+              [
+                639,
+                545
+              ],
+              [
+                639,
+                651
+              ],
+              [
+                774,
+                651
+              ]
+            ],
+            "transferredVisiblePixels": 7480,
+            "transferredPartialAlphaPixels": 330,
+            "alreadySharedWithDestinationPixels": 0,
+            "newDestinationPixels": 7480,
+            "sourcePixelsRemainingInRegion": 0,
+            "sourceRgbaSha256": "9a72dafe918a80d75721aac3b4b24d8dc5a25238125e14e07d6945f000042ea8"
+          }
+        ],
+        "visibleCoverageUnchanged": true,
+        "nonSelectedPixelsUnchanged": true,
+        "resultMaskSha256": {
+          "head": "655f3e723c1f39126ac0257d9d9547c6ef0b4f0ea84635bf46468b732e047089",
+          "torso": "752835137a447b07d72c9352883682ca2c1e8f578168ceaad81a0a1a25efcf92",
+          "pelvis": "ffe153cb4bcc1deda3506276aed1406b6d247a1b75c2f404a27cfa0caaf69b89",
+          "upper-arm-back": "4461fea6420937268cb867b1e8a395a4d5b3fff66d48bc5790ea82b6ffe67dca",
+          "upper-arm-front": "25b07e246a804a29fe83db2a614c55911193e29a9472da4c04e4acd2f325bc99",
+          "forearm-back": "aab1f09828e80d7413085162112d3aa4be44f93d436fd6398cf9b338ad379a55",
+          "forearm-front": "79c1f9a34e97043cef85c3a038cd73b9b543c1f7bd2ed35f70d8e6f3df0809ab",
+          "hand-back": "1334a48eaa8a784d96347337f0369a4236504ab8ff1675aeb19664b7348693a6",
+          "hand-front": "107918837cd8fcbff89beb76e796fdbdd48bdedd3b01c26ac06530b0f4a9e3cf",
+          "thigh-back": "40be1e407bddad236961edb17f3c70fffd2deceae4581bd5ea9edccf8f0bf893",
+          "thigh-front": "57787c194fd3c215690976ea82d1f48998b72fd6530bf9ce364a3acedf6d816c",
+          "shin-back": "8b24b817e28bbe25fdaa0054e4a80cdffe59aee1d04d64cb0bea6a4d17c5a76f",
+          "shin-front": "fd1c9baabae981861c881277552aa3fde4ee4cf567e3609094b570335201972d",
+          "foot-back": "ec9d3969dd5c4a43ca259e4c6856299061ed049f9191da48e158ee0fd09bcd28",
+          "foot-front": "2127ef09cc82e5c5d2594a7543480af594943a4182d390b42de912de9f643679"
+        }
+      },
+      "linkedEquipment": {
+        "collectionId": "series03-green-chitin-warrior-equipment",
+        "compiledPath": "production/user-variants-series03/accessory-compiled/series03-green-chitin-warrior-equipment.json",
+        "compiledSha256": "0b8b6421210ced3b64064a91153ca817254bc6dc2f6400a07e4c8bcd9746929b",
+        "excludedSlots": [
+          "head-crown"
+        ],
+        "defaultPartIds": [
+          "series03-green-chitin-warrior-equipment-dreads",
+          "series03-green-chitin-warrior-equipment-chest",
+          "series03-green-chitin-warrior-equipment-shoulder-back",
+          "series03-green-chitin-warrior-equipment-shoulder-front",
+          "series03-green-chitin-warrior-equipment-gauntlet-back",
+          "series03-green-chitin-warrior-equipment-gauntlet-front",
+          "series03-green-chitin-warrior-equipment-belt",
+          "series03-green-chitin-warrior-equipment-loincloth",
+          "series03-green-chitin-warrior-equipment-thigh-armor-back",
+          "series03-green-chitin-warrior-equipment-thigh-armor-front",
+          "series03-green-chitin-warrior-equipment-greave-back",
+          "series03-green-chitin-warrior-equipment-greave-front"
+        ],
+        "previewPlacements": [
+          {
+            "partId": "series03-green-chitin-warrior-equipment-dreads",
+            "bone": "head",
+            "sourceBindPoint": [
+              133,
+              95
+            ],
+            "targetBindPoint": [
+              128.0,
+              94.794
+            ],
+            "placement": {
+              "x": 76.0,
+              "y": 15.793999999999997,
+              "width": 104.0,
+              "height": 125.66667
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-chest",
+            "bone": "torso",
+            "sourceBindPoint": [
+              127,
+              199
+            ],
+            "targetBindPoint": [
+              128.0,
+              169.35
+            ],
+            "placement": {
+              "x": 86.0,
+              "y": 80.30454999999999,
+              "width": 84.0,
+              "height": 82.09091
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-shoulder-back",
+            "bone": "armBackUpper",
+            "sourceBindPoint": [
+              88,
+              114
+            ],
+            "targetBindPoint": [
+              83.52871,
+              102.66
+            ],
+            "placement": {
+              "x": 62.028710000000004,
+              "y": 80.14497999999999,
+              "width": 43.0,
+              "height": 45.03004
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-shoulder-front",
+            "bone": "armFrontUpper",
+            "sourceBindPoint": [
+              161,
+              126
+            ],
+            "targetBindPoint": [
+              172.47129,
+              102.66
+            ],
+            "placement": {
+              "x": 150.97129,
+              "y": 79.03768,
+              "width": 43.0,
+              "height": 47.24464
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-gauntlet-back",
+            "bone": "armBackLower",
+            "sourceBindPoint": [
+              55,
+              149
+            ],
+            "targetBindPoint": [
+              63.21188,
+              148.83
+            ],
+            "placement": {
+              "x": 39.63698,
+              "y": 151.07291,
+              "width": 37.1498,
+              "height": 65.51417
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-gauntlet-front",
+            "bone": "armFrontLower",
+            "sourceBindPoint": [
+              185,
+              161
+            ],
+            "targetBindPoint": [
+              192.78812,
+              148.83
+            ],
+            "placement": {
+              "x": 178.6311,
+              "y": 141.98702,
+              "width": 54.31405,
+              "height": 69.68595
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-belt",
+            "bone": "pelvis",
+            "sourceBindPoint": [
+              127,
+              199
+            ],
+            "targetBindPoint": [
+              128.0,
+              169.35
+            ],
+            "placement": {
+              "x": 89.0,
+              "y": 155.87013,
+              "width": 78.0,
+              "height": 26.95973
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-loincloth",
+            "bone": "pelvis",
+            "sourceBindPoint": [
+              127,
+              199
+            ],
+            "targetBindPoint": [
+              128.0,
+              169.35
+            ],
+            "placement": {
+              "x": 101.26337,
+              "y": 172.35,
+              "width": 53.47325,
+              "height": 89.0
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-thigh-armor-back",
+            "bone": "legBackUpper",
+            "sourceBindPoint": [
+              108,
+              222
+            ],
+            "targetBindPoint": [
+              101.77774,
+              195.0
+            ],
+            "placement": {
+              "x": 67.09773999999999,
+              "y": 177.76,
+              "width": 45.36,
+              "height": 74.48
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-thigh-armor-front",
+            "bone": "legFrontUpper",
+            "sourceBindPoint": [
+              153,
+              221
+            ],
+            "targetBindPoint": [
+              154.22226,
+              195.0
+            ],
+            "placement": {
+              "x": 139.26226,
+              "y": 181.76,
+              "width": 45.92,
+              "height": 74.48
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-greave-back",
+            "bone": "legBackLower",
+            "sourceBindPoint": [
+              90,
+              280
+            ],
+            "targetBindPoint": [
+              95.71881,
+              263.4
+            ],
+            "placement": {
+              "x": 60.79222000000001,
+              "y": 253.71348999999998,
+              "width": 51.85317,
+              "height": 79.37302
+            }
+          },
+          {
+            "partId": "series03-green-chitin-warrior-equipment-greave-front",
+            "bone": "legFrontLower",
+            "sourceBindPoint": [
+              169,
+              283
+            ],
+            "targetBindPoint": [
+              160.28119,
+              263.4
+            ],
+            "placement": {
+              "x": 143.16308,
+              "y": 254.17559,
+              "width": 40.23622,
+              "height": 76.44882
+            }
+          }
+        ]
+      }
     },
     {
       "id": "series03-grey-red-chain",
@@ -7767,7 +12446,8 @@
       "sourceKitSha256": "a2a22b680f4113c0b5fed975b9e1c39d722652befb544d71842332561336565e",
       "equipmentSources": {
         "generated/series03-bone-crown-lineart-gauntlet-back-registered.png": "557905c3bab96dbf0c30ef264c2330a083e663aff5d647c2539c22a68ff744e0",
-        "generated/series03-bone-crown-lineart-gauntlet-front-registered.png": "bcb1edf04d2a1652ae7108abf9d66a4b2a5fbe677355fcc7fc37e2f8c70ec9cb"
+        "generated/series03-bone-crown-lineart-gauntlet-front-registered.png": "bcb1edf04d2a1652ae7108abf9d66a4b2a5fbe677355fcc7fc37e2f8c70ec9cb",
+        "generated/series03-bone-crown-lineart-net-20261207b.png": "3f1e203bf4f810a00ec221789d8abdc46e30fbb0436fd4347f648f02142837f3"
       },
       "fullCrop": [
         19,
@@ -7787,7 +12467,7 @@
       ],
       "bodyPartCount": 15,
       "bodyReconstructionMaxRGBAError": 0,
-      "gearCount": 18,
+      "gearCount": 23,
       "weaponCount": 4,
       "assets": [
         {
@@ -8286,11 +12966,86 @@
           ]
         },
         {
+          "path": "public/assets/user-variants/series03-bone-crown-lineart/torso-net.png",
+          "width": 607,
+          "height": 986,
+          "sha256": "cfaa517194f966251a80f38d8b3b15abf1283d3e980479a1dd908a7b326478f8",
+          "bytes": 554275,
+          "visiblePixels": 148417,
+          "transparentPixels": 450085,
+          "bounds": [
+            0,
+            0,
+            607,
+            986
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-back.png",
+          "width": 307,
+          "height": 362,
+          "sha256": "683d55d36a9ec9a2aa97828b05c5fcff6cf9922142fe9b5a7cf9cc2fd3a70518",
+          "bytes": 83778,
+          "visiblePixels": 23207,
+          "transparentPixels": 87927,
+          "bounds": [
+            19,
+            17,
+            286,
+            349
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-front.png",
+          "width": 307,
+          "height": 360,
+          "sha256": "618bfd53fac45a885a8319940b811885b187a5df2ae2beb125ae883e020b9b3c",
+          "bytes": 84907,
+          "visiblePixels": 23277,
+          "transparentPixels": 87243,
+          "bounds": [
+            22,
+            16,
+            287,
+            348
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bone-crown-lineart/thigh-net-back.png",
+          "width": 428,
+          "height": 606,
+          "sha256": "a977ab5fa610602dce7ff54017e0df7a17a452d04958f0d854aca581f87cbce6",
+          "bytes": 201505,
+          "visiblePixels": 53930,
+          "transparentPixels": 205438,
+          "bounds": [
+            47,
+            6,
+            409,
+            585
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-bone-crown-lineart/thigh-net-front.png",
+          "width": 430,
+          "height": 606,
+          "sha256": "b37d9d2a8db429c83179a6069bb1c41de4d5e1e696cc7166a8b3fb43c5261fd2",
+          "bytes": 203245,
+          "visiblePixels": 54048,
+          "transparentPixels": 206532,
+          "bounds": [
+            19,
+            6,
+            380,
+            585
+          ]
+        },
+        {
           "path": "public/assets/user-variants/series03-bone-crown-lineart/full.png",
           "width": 1024,
           "height": 1536,
-          "sha256": "1b46aa151c817cdcf88d8ba54928ff72fa266c71d6e5135223bd64a14247558c",
-          "bytes": 1224545,
+          "sha256": "04a21a82c2fe3227ad5840fe5a702d902eaef9f89a0f13c2961c32a83feb375e",
+          "bytes": 1233864,
           "visiblePixels": 509395,
           "transparentPixels": 1063469,
           "bounds": [
@@ -8366,7 +13121,7 @@
       "bodyHandSideBoundary": 0.19,
       "series": "series03",
       "sourceReferenceSha256": "1dccc5815ecad6dcb41ae48541f29cbd77b1427960da0d7189b7eb9872264c19",
-      "layoutSha256": "5d1d80a3191ea635e9051e2e70e929d99ce3d652d06c3deb67c800f22ff9b3a3",
+      "layoutSha256": "7cfb7a55f471e1d6668ea3d111f4acbd837ffb1d2c2f10df58377f211cfe5753",
       "inventorySubjectSha256": "7e0981d9c9020f397abb9ae3bb0b9ad3031e09132b8ac09870ab1d60268bef56"
     },
     {
@@ -10363,6 +15118,1556 @@
       "sourceReferenceSha256": "e337059fe1f857c50cd71f385260b706569f0770f7e8d74b6ac24360516079c1",
       "layoutSha256": "06433243c81a65bd5997c4d1906d5b5afd53f8e685defe4a40bad821bb268726",
       "inventorySubjectSha256": "de0772374fc926d3ec685b28fd5a28ab28a0b9f14326a16ba6b6eecac09b2919"
+    },
+    {
+      "id": "series03-green-axe-warrior",
+      "sourceKitSha256": "726ce922f5e8693e64b878bfc64810ca56f884f5f62cd4b1db7631cc2b5d6449",
+      "equipmentSources": {
+        "generated/series03-green-axe-warrior-mask-empty-20261207b.png": "a4aa5ed0a72da0531e520e252503f845a036a59dbd6b0df8f1dc46bf9076e638",
+        "generated/series03-green-axe-warrior-net-20261207b.png": "28cea2b2b0ee7a539738058eb39403839e6fabafadf443db983b58701e722179"
+      },
+      "fullCrop": [
+        35,
+        8,
+        439,
+        865
+      ],
+      "bodyCrop": [
+        518,
+        18,
+        430,
+        855
+      ],
+      "sourceBodySize": [
+        430,
+        855
+      ],
+      "bodyPartCount": 15,
+      "bodyReconstructionMaxRGBAError": 0,
+      "gearCount": 19,
+      "weaponCount": 1,
+      "assets": [
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/head.png",
+          "width": 101,
+          "height": 161,
+          "sha256": "fbf1f46a2297a29d06a37767001e99ea6a2c021fc98dc6387904fd77bb9dfd45",
+          "bytes": 36709,
+          "visiblePixels": 13067,
+          "transparentPixels": 3194,
+          "bounds": [
+            0,
+            0,
+            101,
+            161
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/torso.png",
+          "width": 259,
+          "height": 262,
+          "sha256": "08ac4715b161d3be7190f27fb43cdf9c1448d65f1a810abf1d3e7a1830a09e2a",
+          "bytes": 107250,
+          "visiblePixels": 42077,
+          "transparentPixels": 25781,
+          "bounds": [
+            0,
+            0,
+            259,
+            262
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/pelvis.png",
+          "width": 207,
+          "height": 255,
+          "sha256": "5533dfdba5bdb965f9494b0267245bf9c1a20ef10aa516f229b6eab83b79d1e3",
+          "bytes": 60174,
+          "visiblePixels": 28669,
+          "transparentPixels": 24116,
+          "bounds": [
+            0,
+            0,
+            207,
+            255
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/upper-arm-back.png",
+          "width": 114,
+          "height": 172,
+          "sha256": "5ae049f505228c22564a24f6c4a83657dd5389ad5ca7154fc4f602321871fea8",
+          "bytes": 27098,
+          "visiblePixels": 9659,
+          "transparentPixels": 9949,
+          "bounds": [
+            0,
+            0,
+            114,
+            172
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/upper-arm-front.png",
+          "width": 112,
+          "height": 171,
+          "sha256": "07954bf3839166b371b3ef191023827f1a7888fb11314963f710096cc6987472",
+          "bytes": 26763,
+          "visiblePixels": 9299,
+          "transparentPixels": 9853,
+          "bounds": [
+            0,
+            0,
+            112,
+            171
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/forearm-back.png",
+          "width": 98,
+          "height": 158,
+          "sha256": "aa7ec534f763e20f006dc1697d5fb110592c6affd615e8849d458cfb8d4a1aa1",
+          "bytes": 23038,
+          "visiblePixels": 8182,
+          "transparentPixels": 7302,
+          "bounds": [
+            0,
+            0,
+            98,
+            158
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/forearm-front.png",
+          "width": 99,
+          "height": 158,
+          "sha256": "60b4f2198d1ba970c41b3db4b8e99d3b1ed1886e6489532f9e3dd4961de6b93c",
+          "bytes": 22977,
+          "visiblePixels": 8135,
+          "transparentPixels": 7507,
+          "bounds": [
+            0,
+            0,
+            99,
+            158
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/hand-back.png",
+          "width": 68,
+          "height": 126,
+          "sha256": "51f5cbbedbbd73ace11c679c77df8c8c0c0afff0de2565c6bd0dcfb625a22895",
+          "bytes": 14643,
+          "visiblePixels": 4861,
+          "transparentPixels": 3707,
+          "bounds": [
+            0,
+            0,
+            68,
+            126
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/hand-front.png",
+          "width": 69,
+          "height": 127,
+          "sha256": "b2095275cc8672a76e40963c01d6f8972714ab9bf3ddfce142e8c3ce2b86e7ea",
+          "bytes": 14852,
+          "visiblePixels": 4950,
+          "transparentPixels": 3813,
+          "bounds": [
+            0,
+            0,
+            69,
+            127
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/thigh-back.png",
+          "width": 90,
+          "height": 221,
+          "sha256": "09ee20b423d8bc23c49498347a4ee392b3e362a12465377c1433eb99fefb0149",
+          "bytes": 34761,
+          "visiblePixels": 14779,
+          "transparentPixels": 5111,
+          "bounds": [
+            0,
+            0,
+            90,
+            221
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/thigh-front.png",
+          "width": 91,
+          "height": 221,
+          "sha256": "f63e526de317bfa63047752418cf0d290858d95ae5196471b956f5c2a0501fdd",
+          "bytes": 35225,
+          "visiblePixels": 14942,
+          "transparentPixels": 5169,
+          "bounds": [
+            0,
+            0,
+            91,
+            221
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/shin-back.png",
+          "width": 107,
+          "height": 263,
+          "sha256": "127fbe56bbef7b799a565a2c329ef228efda0bbd5d7939fe7a3daa28d0cad24f",
+          "bytes": 41565,
+          "visiblePixels": 15949,
+          "transparentPixels": 12192,
+          "bounds": [
+            0,
+            0,
+            107,
+            263
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/shin-front.png",
+          "width": 106,
+          "height": 263,
+          "sha256": "6b3a7f9594421a90552e85fe9b81de4cf5dc35996c6325b338359dd90a806f5b",
+          "bytes": 41780,
+          "visiblePixels": 15945,
+          "transparentPixels": 11933,
+          "bounds": [
+            0,
+            0,
+            106,
+            263
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/foot-back.png",
+          "width": 108,
+          "height": 100,
+          "sha256": "c56e455c7ab5f5128d916f8fc7e628a161f53849a958c359728a521b6c585a62",
+          "bytes": 18055,
+          "visiblePixels": 6205,
+          "transparentPixels": 4595,
+          "bounds": [
+            0,
+            0,
+            108,
+            100
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/foot-front.png",
+          "width": 109,
+          "height": 100,
+          "sha256": "691f1ca0da5f4b6c5b1052faeb7de5d36613217718d5e9013bbf03c36823979c",
+          "bytes": 18220,
+          "visiblePixels": 6259,
+          "transparentPixels": 4641,
+          "bounds": [
+            0,
+            0,
+            109,
+            100
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/mask.png",
+          "width": 163,
+          "height": 198,
+          "sha256": "e260f414856fc227fcd3f57dcbfa1fb5285bf22b7dc50a8a305a7643b2a0ced4",
+          "bytes": 55634,
+          "visiblePixels": 19652,
+          "transparentPixels": 12622,
+          "bounds": [
+            0,
+            0,
+            163,
+            198
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/dreads.png",
+          "width": 223,
+          "height": 243,
+          "sha256": "be49376ffcc1ea7811240dec07c217afcb5fdccecd43bfdc00f7c24381fa76df",
+          "bytes": 71334,
+          "visiblePixels": 33446,
+          "transparentPixels": 20743,
+          "bounds": [
+            0,
+            0,
+            223,
+            243
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/chest.png",
+          "width": 213,
+          "height": 182,
+          "sha256": "df032cce9ef1fdceb15fc4f6b3df471196ec4b5ad60e65d1c5b9de3e0bcbe100",
+          "bytes": 80066,
+          "visiblePixels": 30230,
+          "transparentPixels": 8536,
+          "bounds": [
+            0,
+            0,
+            213,
+            182
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/shoulder-back.png",
+          "width": 130,
+          "height": 113,
+          "sha256": "c3ce597eed82f09b9123e8836547523065e8abdb2db032b7e3c6088444fff9ea",
+          "bytes": 28410,
+          "visiblePixels": 10368,
+          "transparentPixels": 4322,
+          "bounds": [
+            0,
+            0,
+            130,
+            113
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/shoulder-front.png",
+          "width": 147,
+          "height": 120,
+          "sha256": "1e2e61f16e6b0c6ec9cd9ea6ace62f21ad9d94a1fe6597dec1bacc89c7e9998b",
+          "bytes": 33383,
+          "visiblePixels": 12101,
+          "transparentPixels": 5539,
+          "bounds": [
+            0,
+            0,
+            147,
+            120
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/gauntlet-back.png",
+          "width": 124,
+          "height": 172,
+          "sha256": "4bdb46046b6bc04f9c0082a9fb301373f98bae17ac123d0aa59167762a23032e",
+          "bytes": 30228,
+          "visiblePixels": 10145,
+          "transparentPixels": 11183,
+          "bounds": [
+            6,
+            10,
+            114,
+            163
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/gauntlet-front.png",
+          "width": 119,
+          "height": 164,
+          "sha256": "8db9bcd80a9f6c67f17d1786b5f32981e63632928ef0d68568c0592339abdd2d",
+          "bytes": 32398,
+          "visiblePixels": 11200,
+          "transparentPixels": 8316,
+          "bounds": [
+            9,
+            8,
+            112,
+            157
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/belt.png",
+          "width": 226,
+          "height": 71,
+          "sha256": "d881295a8cced50e1fd678d39f84ecdceadff774169ea5145d0b4edc97eeab8c",
+          "bytes": 32230,
+          "visiblePixels": 12399,
+          "transparentPixels": 3647,
+          "bounds": [
+            0,
+            0,
+            226,
+            71
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/loincloth.png",
+          "width": 154,
+          "height": 332,
+          "sha256": "0497c02e05df94b6c73c43748638043173dfc1c27089c7df27c76492c6c1051b",
+          "bytes": 77584,
+          "visiblePixels": 35814,
+          "transparentPixels": 15314,
+          "bounds": [
+            0,
+            0,
+            154,
+            332
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/thigh-armor-back.png",
+          "width": 98,
+          "height": 141,
+          "sha256": "9cb8ee9fd0b911f88942dbe35787ee224865544f4f54d50174f46ba1d5b2a195",
+          "bytes": 26616,
+          "visiblePixels": 9527,
+          "transparentPixels": 4291,
+          "bounds": [
+            0,
+            0,
+            98,
+            141
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/thigh-armor-front.png",
+          "width": 86,
+          "height": 140,
+          "sha256": "3960977029715d40ad8302d324d5eea2588951a9b464cb7a2bed0248a32a969c",
+          "bytes": 24355,
+          "visiblePixels": 8468,
+          "transparentPixels": 3572,
+          "bounds": [
+            0,
+            0,
+            86,
+            140
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/greave-back.png",
+          "width": 112,
+          "height": 237,
+          "sha256": "15f8b45186d91b5a06bb725752dcc6962d8eb8ddf4e50d45333756e0f43669ef",
+          "bytes": 43458,
+          "visiblePixels": 15703,
+          "transparentPixels": 10841,
+          "bounds": [
+            10,
+            4,
+            108,
+            235
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/greave-front.png",
+          "width": 118,
+          "height": 237,
+          "sha256": "a8ae6d97671be95af96b6d4f1e398c7284e8bc86512d5de80e97e51c43ec0c58",
+          "bytes": 45366,
+          "visiblePixels": 16400,
+          "transparentPixels": 11566,
+          "bounds": [
+            4,
+            3,
+            106,
+            235
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/backpack.png",
+          "width": 186,
+          "height": 202,
+          "sha256": "6de9d6f26bad7c10ba3ba1417e3e8c9081bc6c8e96fa9b663af78c4b76cb7981",
+          "bytes": 54029,
+          "visiblePixels": 18973,
+          "transparentPixels": 18599,
+          "bounds": [
+            0,
+            0,
+            186,
+            202
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/torso-net.png",
+          "width": 575,
+          "height": 846,
+          "sha256": "a74d690609848da3c32421646709d7ea7aad79f6064fe5c56a6fc9269e258fb2",
+          "bytes": 437301,
+          "visiblePixels": 112715,
+          "transparentPixels": 373735,
+          "bounds": [
+            0,
+            0,
+            575,
+            846
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/upper-arm-net-back.png",
+          "width": 335,
+          "height": 320,
+          "sha256": "0d0e7bb3bb11130b59a50988899bbe1d3a9b73415b66692be0939d5027bb2d28",
+          "bytes": 65712,
+          "visiblePixels": 17303,
+          "transparentPixels": 89897,
+          "bounds": [
+            41,
+            25,
+            326,
+            295
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/upper-arm-net-front.png",
+          "width": 332,
+          "height": 318,
+          "sha256": "c45e3a138fa211922ea2e287ac856bd47f7a506a37b9af7244c97d91f1f2624b",
+          "bytes": 64908,
+          "visiblePixels": 17263,
+          "transparentPixels": 88313,
+          "bounds": [
+            11,
+            26,
+            298,
+            294
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/thigh-net-back.png",
+          "width": 453,
+          "height": 576,
+          "sha256": "0f141699003be5eb6ee2ceba9fd714b26c22c186352d185a9920718f8a502839",
+          "bytes": 197268,
+          "visiblePixels": 50736,
+          "transparentPixels": 210192,
+          "bounds": [
+            48,
+            8,
+            440,
+            554
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/thigh-net-front.png",
+          "width": 462,
+          "height": 576,
+          "sha256": "e56f618b81f1f128ac07459b7cbc4f4333f13837222028195abaf3d66baf35fa",
+          "bytes": 199426,
+          "visiblePixels": 51354,
+          "transparentPixels": 214758,
+          "bounds": [
+            19,
+            7,
+            411,
+            557
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-green-axe-warrior/full.png",
+          "width": 1024,
+          "height": 1536,
+          "sha256": "80df08d99df95a0828c91f156c9f7ce7d1524a2440be26bfbd388722c69553a3",
+          "bytes": 1286811,
+          "visiblePixels": 534531,
+          "transparentPixels": 1038333,
+          "bounds": [
+            167,
+            56,
+            856,
+            1464
+          ]
+        },
+        {
+          "path": "public/assets/produced-arsenal/user-series03-green-axe-warrior-weapon-1.png",
+          "width": 208,
+          "height": 585,
+          "sha256": "e2ebd7f7c0446c00f277b1aa0a2f144351f2dbaf31fbf77d5955c6b40b25f041",
+          "bytes": 118748,
+          "visiblePixels": 39905,
+          "transparentPixels": 81775,
+          "bounds": [
+            0,
+            0,
+            208,
+            585
+          ]
+        }
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "bodyHandSideBoundary": 0.19,
+      "bodyHeadPolygon": [
+        [
+          0.35,
+          0
+        ],
+        [
+          0.65,
+          0
+        ],
+        [
+          0.65,
+          0.12
+        ],
+        [
+          0.62,
+          0.15
+        ],
+        [
+          0.59,
+          0.17
+        ],
+        [
+          0.57,
+          0.185
+        ],
+        [
+          0.43,
+          0.185
+        ],
+        [
+          0.41,
+          0.17
+        ],
+        [
+          0.38,
+          0.15
+        ],
+        [
+          0.35,
+          0.12
+        ]
+      ],
+      "series": "series03",
+      "sourceReferenceSha256": "718acd9d813182d11fb9620561c637029d46695a1d5150240101ffa170a4ce84",
+      "layoutSha256": "2f85dfc24e17a626dfa562fcf8b6e7f5f565f6977468012daa3f99783dbaa690",
+      "inventorySubjectSha256": "ac257778daf9427dd44d99abb17b4ffec533abeae7264617fc3bcefde99a87bd",
+      "sourceBindPoints": {
+        "coordinateSpace": "normalized-alpha-bounds-within-extracted-body",
+        "bodyCanvasSize": [
+          430,
+          855
+        ],
+        "alphaBoundsWithinBody": [
+          0,
+          0,
+          430,
+          855
+        ],
+        "normalizedPoints": {
+          "head": {
+            "x": 0.5,
+            "y": 0.175
+          },
+          "torso": {
+            "x": 0.5,
+            "y": 0.41
+          },
+          "pelvis": {
+            "x": 0.5,
+            "y": 0.41
+          },
+          "armBackUpper": {
+            "x": 0.27,
+            "y": 0.225
+          },
+          "armFrontUpper": {
+            "x": 0.73,
+            "y": 0.225
+          },
+          "armBackLower": {
+            "x": 0.175,
+            "y": 0.35
+          },
+          "armFrontLower": {
+            "x": 0.825,
+            "y": 0.35
+          },
+          "handBack": {
+            "x": 0.085,
+            "y": 0.48
+          },
+          "handFront": {
+            "x": 0.915,
+            "y": 0.48
+          },
+          "legBackUpper": {
+            "x": 0.34,
+            "y": 0.5
+          },
+          "legFrontUpper": {
+            "x": 0.66,
+            "y": 0.5
+          },
+          "legBackLower": {
+            "x": 0.3,
+            "y": 0.67
+          },
+          "legFrontLower": {
+            "x": 0.7,
+            "y": 0.67
+          },
+          "footBack": {
+            "x": 0.22,
+            "y": 0.91
+          },
+          "footFront": {
+            "x": 0.78,
+            "y": 0.91
+          }
+        },
+        "sourcePixelPoints": {
+          "head": {
+            "x": 215.0,
+            "y": 149.625
+          },
+          "torso": {
+            "x": 215.0,
+            "y": 350.54999999999995
+          },
+          "pelvis": {
+            "x": 215.0,
+            "y": 350.54999999999995
+          },
+          "armBackUpper": {
+            "x": 116.10000000000001,
+            "y": 192.375
+          },
+          "armFrontUpper": {
+            "x": 313.9,
+            "y": 192.375
+          },
+          "armBackLower": {
+            "x": 75.25,
+            "y": 299.25
+          },
+          "armFrontLower": {
+            "x": 354.75,
+            "y": 299.25
+          },
+          "handBack": {
+            "x": 36.550000000000004,
+            "y": 410.4
+          },
+          "handFront": {
+            "x": 393.45,
+            "y": 410.4
+          },
+          "legBackUpper": {
+            "x": 146.20000000000002,
+            "y": 427.5
+          },
+          "legFrontUpper": {
+            "x": 283.8,
+            "y": 427.5
+          },
+          "legBackLower": {
+            "x": 129.0,
+            "y": 572.85
+          },
+          "legFrontLower": {
+            "x": 301.0,
+            "y": 572.85
+          },
+          "footBack": {
+            "x": 94.6,
+            "y": 778.0500000000001
+          },
+          "footFront": {
+            "x": 335.40000000000003,
+            "y": 778.0500000000001
+          }
+        },
+        "rigPoints": {
+          "head": {
+            "x": 128.0,
+            "y": 83.85
+          },
+          "torso": {
+            "x": 128.0,
+            "y": 164.22
+          },
+          "pelvis": {
+            "x": 128.0,
+            "y": 164.22
+          },
+          "armBackUpper": {
+            "x": 88.44,
+            "y": 100.95
+          },
+          "armFrontUpper": {
+            "x": 167.56,
+            "y": 100.95
+          },
+          "armBackLower": {
+            "x": 72.1,
+            "y": 143.7
+          },
+          "armFrontLower": {
+            "x": 183.9,
+            "y": 143.7
+          },
+          "handBack": {
+            "x": 56.62,
+            "y": 188.16
+          },
+          "handFront": {
+            "x": 199.38,
+            "y": 188.16
+          },
+          "legBackUpper": {
+            "x": 100.48,
+            "y": 195.0
+          },
+          "legFrontUpper": {
+            "x": 155.52,
+            "y": 195.0
+          },
+          "legBackLower": {
+            "x": 93.6,
+            "y": 253.14
+          },
+          "legFrontLower": {
+            "x": 162.4,
+            "y": 253.14
+          },
+          "footBack": {
+            "x": 79.84,
+            "y": 335.22
+          },
+          "footFront": {
+            "x": 176.16,
+            "y": 335.22
+          }
+        },
+        "usedForOpaqueJointCaps": true
+      },
+      "sourceJointCapRadii": {
+        "coordinateSpace": "fraction-of-extracted-body-canvas-width",
+        "widthFractions": {
+          "head": 0.025
+        },
+        "sourcePixelRadii": {
+          "head": 10.75
+        },
+        "opaqueSourcePixelsOnly": true
+      },
+      "bodySegmentTransfers": {
+        "coordinateSpace": "normalized-alpha-bounds-within-extracted-body",
+        "bodyCanvasSize": [
+          430,
+          855
+        ],
+        "alphaBoundsWithinBody": [
+          0,
+          0,
+          430,
+          855
+        ],
+        "polygonRasterization": "round(alphaOrigin + normalizedCoordinate * alphaExtent); Pillow polygon fill",
+        "appliedAfterJointCaps": true,
+        "selectionAlpha": ">0-after-source-cleanup",
+        "transfers": [
+          {
+            "from": "torso",
+            "to": "upper-arm-back",
+            "normalizedPolygon": [
+              [
+                0.18,
+                0.245
+              ],
+              [
+                0.2009865354,
+                0.245
+              ],
+              [
+                0.2030141547,
+                0.246673656
+              ],
+              [
+                0.2052021123,
+                0.2482954336
+              ],
+              [
+                0.2075451712,
+                0.249861451
+              ],
+              [
+                0.2100377229,
+                0.2513679595
+              ],
+              [
+                0.2126738012,
+                0.2528113533
+              ],
+              [
+                0.2154470964,
+                0.2541881775
+              ],
+              [
+                0.2183509703,
+                0.2554951364
+              ],
+              [
+                0.221378472,
+                0.2567291016
+              ],
+              [
+                0.224522355,
+                0.2578871196
+              ],
+              [
+                0.227775094,
+                0.2589664185
+              ],
+              [
+                0.2311289031,
+                0.2599644148
+              ],
+              [
+                0.2345757547,
+                0.2608787198
+              ],
+              [
+                0.2381073983,
+                0.2617071449
+              ],
+              [
+                0.2417153806,
+                0.2624477073
+              ],
+              [
+                0.2453910653,
+                0.2630986342
+              ],
+              [
+                0.2491256543,
+                0.2636583677
+              ],
+              [
+                0.2529102085,
+                0.2641255679
+              ],
+              [
+                0.2567356691,
+                0.2644991165
+              ],
+              [
+                0.2605928794,
+                0.2647781195
+              ],
+              [
+                0.2644726068,
+                0.264961909
+              ],
+              [
+                0.2683655645,
+                0.265050045
+              ],
+              [
+                0.2722624345,
+                0.2650423166
+              ],
+              [
+                0.2761538891,
+                0.2649387423
+              ],
+              [
+                0.2800306136,
+                0.2647395701
+              ],
+              [
+                0.2838833288,
+                0.2644452766
+              ],
+              [
+                0.2877028125,
+                0.2640565662
+              ],
+              [
+                0.2914799226,
+                0.2635743695
+              ],
+              [
+                0.2952056179,
+                0.2629998406
+              ],
+              [
+                0.2988709808,
+                0.2623343547
+              ],
+              [
+                0.3024672376,
+                0.2615795047
+              ],
+              [
+                0.3059857803,
+                0.2607370975
+              ],
+              [
+                0.3094181869,
+                0.2598091493
+              ],
+              [
+                0.311,
+                0.278
+              ],
+              [
+                0.303,
+                0.3
+              ],
+              [
+                0.298,
+                0.32
+              ],
+              [
+                0.28,
+                0.34
+              ],
+              [
+                0.25,
+                0.365
+              ],
+              [
+                0.2,
+                0.39
+              ],
+              [
+                0.18,
+                0.39
+              ]
+            ],
+            "sourcePixelPolygon": [
+              [
+                77,
+                209
+              ],
+              [
+                86,
+                209
+              ],
+              [
+                87,
+                211
+              ],
+              [
+                88,
+                212
+              ],
+              [
+                89,
+                214
+              ],
+              [
+                90,
+                215
+              ],
+              [
+                91,
+                216
+              ],
+              [
+                93,
+                217
+              ],
+              [
+                94,
+                218
+              ],
+              [
+                95,
+                220
+              ],
+              [
+                97,
+                220
+              ],
+              [
+                98,
+                221
+              ],
+              [
+                99,
+                222
+              ],
+              [
+                101,
+                223
+              ],
+              [
+                102,
+                224
+              ],
+              [
+                104,
+                224
+              ],
+              [
+                106,
+                225
+              ],
+              [
+                107,
+                225
+              ],
+              [
+                109,
+                226
+              ],
+              [
+                110,
+                226
+              ],
+              [
+                112,
+                226
+              ],
+              [
+                114,
+                227
+              ],
+              [
+                115,
+                227
+              ],
+              [
+                117,
+                227
+              ],
+              [
+                119,
+                227
+              ],
+              [
+                120,
+                226
+              ],
+              [
+                122,
+                226
+              ],
+              [
+                124,
+                226
+              ],
+              [
+                125,
+                225
+              ],
+              [
+                127,
+                225
+              ],
+              [
+                129,
+                224
+              ],
+              [
+                130,
+                224
+              ],
+              [
+                132,
+                223
+              ],
+              [
+                133,
+                222
+              ],
+              [
+                134,
+                238
+              ],
+              [
+                130,
+                256
+              ],
+              [
+                128,
+                274
+              ],
+              [
+                120,
+                291
+              ],
+              [
+                108,
+                312
+              ],
+              [
+                86,
+                333
+              ],
+              [
+                77,
+                333
+              ]
+            ],
+            "transferredVisiblePixels": 1050,
+            "transferredPartialAlphaPixels": 53,
+            "alreadySharedWithDestinationPixels": 0,
+            "newDestinationPixels": 1050,
+            "sourcePixelsRemainingInRegion": 0,
+            "sourceRgbaSha256": "2b0c35f075544d68c333c70c7c41421e11e6e86e656976889ab068f7b69ccb32"
+          },
+          {
+            "from": "torso",
+            "to": "upper-arm-front",
+            "normalizedPolygon": [
+              [
+                0.82,
+                0.245
+              ],
+              [
+                0.7990134646,
+                0.245
+              ],
+              [
+                0.7970421537,
+                0.2466295749
+              ],
+              [
+                0.7949188325,
+                0.2482101073
+              ],
+              [
+                0.7926483155,
+                0.2497380135
+              ],
+              [
+                0.7902357508,
+                0.2512098292
+              ],
+              [
+                0.7876866086,
+                0.2526222171
+              ],
+              [
+                0.7850066689,
+                0.253971975
+              ],
+              [
+                0.782202008,
+                0.2552560423
+              ],
+              [
+                0.7792789852,
+                0.2564715075
+              ],
+              [
+                0.776244228,
+                0.2576156149
+              ],
+              [
+                0.7731046176,
+                0.2586857702
+              ],
+              [
+                0.7698672725,
+                0.2596795469
+              ],
+              [
+                0.766539533,
+                0.2605946919
+              ],
+              [
+                0.7631289445,
+                0.26142913
+              ],
+              [
+                0.7596432399,
+                0.2621809695
+              ],
+              [
+                0.7560903228,
+                0.2628485054
+              ],
+              [
+                0.752478249,
+                0.2634302243
+              ],
+              [
+                0.7488152084,
+                0.2639248072
+              ],
+              [
+                0.7451095065,
+                0.2643311327
+              ],
+              [
+                0.7413695456,
+                0.2646482794
+              ],
+              [
+                0.7376038056,
+                0.2648755284
+              ],
+              [
+                0.7338208248,
+                0.2650123643
+              ],
+              [
+                0.7300291808,
+                0.2650584768
+              ],
+              [
+                0.7262374706,
+                0.2650137615
+              ],
+              [
+                0.7224542915,
+                0.2648783197
+              ],
+              [
+                0.7186882214,
+                0.2646524585
+              ],
+              [
+                0.7149477994,
+                0.26433669
+              ],
+              [
+                0.7112415066,
+                0.2639317302
+              ],
+              [
+                0.7075777464,
+                0.2634384972
+              ],
+              [
+                0.703964826,
+                0.2628581095
+              ],
+              [
+                0.7004109373,
+                0.262191883
+              ],
+              [
+                0.6969241384,
+                0.2614413283
+              ],
+              [
+                0.693512335,
+                0.2606081471
+              ],
+              [
+                0.692,
+                0.278
+              ],
+              [
+                0.7,
+                0.3
+              ],
+              [
+                0.706,
+                0.32
+              ],
+              [
+                0.72,
+                0.34
+              ],
+              [
+                0.75,
+                0.365
+              ],
+              [
+                0.8,
+                0.39
+              ],
+              [
+                0.82,
+                0.39
+              ]
+            ],
+            "sourcePixelPolygon": [
+              [
+                353,
+                209
+              ],
+              [
+                344,
+                209
+              ],
+              [
+                343,
+                211
+              ],
+              [
+                342,
+                212
+              ],
+              [
+                341,
+                214
+              ],
+              [
+                340,
+                215
+              ],
+              [
+                339,
+                216
+              ],
+              [
+                338,
+                217
+              ],
+              [
+                336,
+                218
+              ],
+              [
+                335,
+                219
+              ],
+              [
+                334,
+                220
+              ],
+              [
+                332,
+                221
+              ],
+              [
+                331,
+                222
+              ],
+              [
+                330,
+                223
+              ],
+              [
+                328,
+                224
+              ],
+              [
+                327,
+                224
+              ],
+              [
+                325,
+                225
+              ],
+              [
+                324,
+                225
+              ],
+              [
+                322,
+                226
+              ],
+              [
+                320,
+                226
+              ],
+              [
+                319,
+                226
+              ],
+              [
+                317,
+                226
+              ],
+              [
+                316,
+                227
+              ],
+              [
+                314,
+                227
+              ],
+              [
+                312,
+                227
+              ],
+              [
+                311,
+                226
+              ],
+              [
+                309,
+                226
+              ],
+              [
+                307,
+                226
+              ],
+              [
+                306,
+                226
+              ],
+              [
+                304,
+                225
+              ],
+              [
+                303,
+                225
+              ],
+              [
+                301,
+                224
+              ],
+              [
+                300,
+                224
+              ],
+              [
+                298,
+                223
+              ],
+              [
+                298,
+                238
+              ],
+              [
+                301,
+                256
+              ],
+              [
+                304,
+                274
+              ],
+              [
+                310,
+                291
+              ],
+              [
+                322,
+                312
+              ],
+              [
+                344,
+                333
+              ],
+              [
+                353,
+                333
+              ]
+            ],
+            "transferredVisiblePixels": 953,
+            "transferredPartialAlphaPixels": 41,
+            "alreadySharedWithDestinationPixels": 0,
+            "newDestinationPixels": 953,
+            "sourcePixelsRemainingInRegion": 0,
+            "sourceRgbaSha256": "e9f74af61ceb7d9fead7feb317be5ba44d49e3839b58380037cbb134ecdf8c71"
+          }
+        ],
+        "visibleCoverageUnchanged": true,
+        "nonSelectedPixelsUnchanged": true,
+        "resultMaskSha256": {
+          "head": "557d312f189716d0c3f4b9e224a7da501d2c9e8c2c24d9b8e189f8df8842bfd0",
+          "torso": "699f16fa3117548ca14e6f13567911144ee806192ad2445eaff1821fec99cc60",
+          "pelvis": "dfe211d6f204fcef74b341ef503e252a0b751b96a5d596a5d75ca72f1d6883a1",
+          "upper-arm-back": "f5031d48e52ebfb65f30340600201b1266115b844ea84c6e93d6ddffe9d084c6",
+          "upper-arm-front": "f11548553d29760e834aa6f8505ef9eff618048735bc12d7835223f5a033823b",
+          "forearm-back": "eefff359c53e1cc5dd6d2bb3fb7dfe6b01b6ca7370cb7e1be15713466d0e8910",
+          "forearm-front": "0e0f8c2599783912075ca8924dd195f48cc964aaa22cecaac36352ab0b2f91fc",
+          "hand-back": "b05bf97b980eb330bcb9bd06c6c81dece8f88fb941db8edae1c81b96d30227f2",
+          "hand-front": "50a86ddb70ddbd1c189aae893dabc70e1514cbdf23afd7fa46ee7e233ead5e39",
+          "thigh-back": "d327b48e2e8418a914c9630566ad0cf4369874197f0b88e8d8264b846289eb03",
+          "thigh-front": "5f3e0b76d1dbb58a478d1eef47f9e59a841fc4651a680efb77cb2f4418e1efb7",
+          "shin-back": "6b3783302035d3fc949d244e769340254ef152516ea4954f673ac656375e9ada",
+          "shin-front": "d626e609893e7906ed09d4b451ea44ebb0c9c2ad498dd280b7f7c0ae866ef575",
+          "foot-back": "2a909ba402fe55455eaccd653e4afd1a393e7baea6f426576377f84e7802f621",
+          "foot-front": "e1ccd27d4146459be117805c8e73519ddc74fc25c7e6e2ad46179e6bb03818f0"
+        }
+      }
     },
     {
       "id": "series03-doomlabs-halfmask",
@@ -13024,7 +19329,9 @@
     {
       "id": "series03-gold-trophy-red-cape",
       "sourceKitSha256": "013cd922c372fc387a528c1ad91c48699df92d5c2d1ecd8bdeae2747d74cf430",
-      "equipmentSources": {},
+      "equipmentSources": {
+        "generated/series03-gold-trophy-red-cape-net-20261207b.png": "ea01af2e1e32d616d70c6ad2a456e63cb60489fbae404e46eaa93f516e2a1afc"
+      },
       "fullCrop": [
         12,
         13,
@@ -13043,7 +19350,7 @@
       ],
       "bodyPartCount": 15,
       "bodyReconstructionMaxRGBAError": 0,
-      "gearCount": 15,
+      "gearCount": 18,
       "weaponCount": 1,
       "assets": [
         {
@@ -13497,11 +19804,56 @@
           ]
         },
         {
+          "path": "public/assets/user-variants/series03-gold-trophy-red-cape/torso-net.png",
+          "width": 623,
+          "height": 917,
+          "sha256": "4720e3465018e37923f34b1ef9feacbf32fa0b2f415090656d12ff7c32faac77",
+          "bytes": 571836,
+          "visiblePixels": 163981,
+          "transparentPixels": 407310,
+          "bounds": [
+            0,
+            0,
+            623,
+            917
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-back.png",
+          "width": 436,
+          "height": 582,
+          "sha256": "1b7d2b42c042ea0c3cf024ac103ad5fe4f30b69954c3d22e393340722f6b36ce",
+          "bytes": 221317,
+          "visiblePixels": 63051,
+          "transparentPixels": 190701,
+          "bounds": [
+            40,
+            5,
+            425,
+            564
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-gold-trophy-red-cape/thigh-net-front.png",
+          "width": 436,
+          "height": 583,
+          "sha256": "dc95e7ea5b31a4afd0a8715170a9fbec21553319d578a77ab5180bb7a0e4f9c9",
+          "bytes": 221742,
+          "visiblePixels": 63341,
+          "transparentPixels": 190847,
+          "bounds": [
+            11,
+            5,
+            397,
+            565
+          ]
+        },
+        {
           "path": "public/assets/user-variants/series03-gold-trophy-red-cape/full.png",
           "width": 1024,
           "height": 1536,
-          "sha256": "0a61684eeb2d7042474fa2b45b9b5b6efb65e3bfb90bd7b7082e9e461540b024",
-          "bytes": 1659045,
+          "sha256": "12816c3b41691c45a07bc1aacd3e1361eab794336da91978f321e638db5f792a",
+          "bytes": 1663256,
           "visiblePixels": 690129,
           "transparentPixels": 882735,
           "bounds": [
@@ -13532,7 +19884,7 @@
       "bodyHandSideBoundary": 0.2,
       "series": "series03",
       "sourceReferenceSha256": "dae7f0cf707abf00b1a45e277276b074f78b9ef306adc5d0049c75e1b9100324",
-      "layoutSha256": "26ff2443e1f108e280cde470299c90899728fa139e25231430fdd2d78bf3a068",
+      "layoutSha256": "e169e54402535ed13e3dee5832676f19ecaa5ed2bbc86b4eabed3f87c385ee75",
       "inventorySubjectSha256": "4b35cfa2827a07aa1cb99ab1d95de3f94de402da3dac48d68aee5c5464c15471",
       "sourceBodyOverride": {
         "path": "production/user-variants-series03/generated/series03-gold-trophy-red-cape-body-mesh-removed.png",
@@ -13542,7 +19894,9 @@
     {
       "id": "series03-xeno-ribbed-hybrid",
       "sourceKitSha256": "9514709a33ccb6cc258227ae33c1d96bb936fb03dcd5cd52f9ddb70b3e717fca",
-      "equipmentSources": {},
+      "equipmentSources": {
+        "generated/series03-xeno-ribbed-hybrid-net-20261207b.png": "622cb31b412c45ab7765a66a0e223f85fd6bedf39061f6eadcff23f14dabbdcf"
+      },
       "fullCrop": [
         44,
         7,
@@ -13561,7 +19915,7 @@
       ],
       "bodyPartCount": 15,
       "bodyReconstructionMaxRGBAError": 0,
-      "gearCount": 13,
+      "gearCount": 16,
       "weaponCount": 2,
       "assets": [
         {
@@ -13985,11 +20339,56 @@
           ]
         },
         {
+          "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/torso-net.png",
+          "width": 487,
+          "height": 997,
+          "sha256": "693e403f06c4f8b38929967fdad92de65b0616ea44cc021a3e7096fff1cf8dac",
+          "bytes": 389714,
+          "visiblePixels": 95352,
+          "transparentPixels": 390187,
+          "bounds": [
+            0,
+            0,
+            487,
+            997
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-back.png",
+          "width": 341,
+          "height": 491,
+          "sha256": "ebb896e581ed7237cc5b9e7d5edfca7da5890126087aa013def51b229a1ebd21",
+          "bytes": 102338,
+          "visiblePixels": 25452,
+          "transparentPixels": 141979,
+          "bounds": [
+            63,
+            44,
+            325,
+            462
+          ]
+        },
+        {
+          "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-net-front.png",
+          "width": 340,
+          "height": 487,
+          "sha256": "550363e46d533d76788e76a71134a911fb9f12243fff62647cf2872c9e762a5d",
+          "bytes": 101145,
+          "visiblePixels": 25178,
+          "transparentPixels": 140402,
+          "bounds": [
+            21,
+            42,
+            269,
+            459
+          ]
+        },
+        {
           "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/full.png",
           "width": 1024,
           "height": 1536,
-          "sha256": "df65422781a3eb77483e190a4202a37b2d89f0ca2ae6cd90ffee175fa57ad5d1",
-          "bytes": 1275291,
+          "sha256": "b17aa074a532ac6d9051bb28f1246dcb67fe6e4038af4fdf38e4ed15b06c1a30",
+          "bytes": 1278244,
           "visiblePixels": 487783,
           "transparentPixels": 1085081,
           "bounds": [
@@ -14035,7 +20434,7 @@
       "bodyHandSideBoundary": 0.2,
       "series": "series03",
       "sourceReferenceSha256": "31c703dde26daf9c9fe6625ab83d80c245282a9aa0deaf70e0ab7c990f60305e",
-      "layoutSha256": "18e4524ada815744238e958e4f1ab5f4bbd388bbd5071398bf9cec6842b9e34f",
+      "layoutSha256": "3522a9d16262070cce434e9824f8320e815625689c1c422ed2592e73cab748c6",
       "inventorySubjectSha256": "499e8778b2c9fe771cf28f27cafe7d87eab465fdeec5f8102eb3a1d7cde7fd8c",
       "sourceBodyOverride": {
         "path": "production/user-variants-series03/generated/series03-xeno-ribbed-hybrid-body-mesh-removed.png",

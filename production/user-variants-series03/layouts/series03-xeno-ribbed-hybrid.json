@@ -53,9 +53,10 @@
     "Queue segmentée indépendante liée au bassin ; tubes dorsaux indépendants liés au torse.",
     "Queue sans chaîne d’animation vertébrale dédiée : elle accompagne le bassin.",
     "Partie inférieure et face frontale reconstituées depuis la vue de trois-quarts partielle.",
-    "Fines diagonales du filet vestimentaire retirées de la base par une édition native unique ; grosses côtes et rainures biomécaniques anatomiques conservées. Aucun filet autonome produit dans ce complément.",
+    "Fines diagonales du filet vestimentaire retirées de la base par une édition native unique ; grosses côtes et rainures biomécaniques anatomiques conservées. Aucun filet autonome n’avait été produit dans le premier complément ; trois panneaux indépendants sont ajoutés lors de la reprise 2026-12-07b.",
     "Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.",
-    "Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques."
+    "Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+    "Complément 2026-12-07b : panneaux de filet natifs ajourés ajoutés comme équipements indépendants du torse et des membres visibles. Corps, armures et armes antérieurs conservés ; couleur et densité de maille interprétées, non certifiées 1:1. Nettoyage alpha16 et placement uniforme uniquement."
   ],
   "id": "series03-xeno-ribbed-hybrid",
   "bodyHandSideBoundary": 0.2,
@@ -296,6 +297,63 @@
         0.92,
         0.1970554
       ]
+    },
+    {
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "sourceFile": "generated/series03-xeno-ribbed-hybrid-net-20261207b.png",
+      "crop": [
+        146,
+        8,
+        502,
+        1014
+      ],
+      "target": [
+        0.375,
+        0.225,
+        0.25,
+        0.21402837
+      ],
+      "rotationDegrees": 0,
+      "z": 26
+    },
+    {
+      "slot": "upper-arm-net-back",
+      "name": "Manche ajourée du bras arrière",
+      "sourceFile": "generated/series03-xeno-ribbed-hybrid-net-20261207b.png",
+      "crop": [
+        791,
+        241,
+        229,
+        461
+      ],
+      "target": [
+        0.20563141,
+        0.27,
+        0.10873718,
+        0.095
+      ],
+      "rotationDegrees": -18,
+      "z": 19
+    },
+    {
+      "slot": "upper-arm-net-front",
+      "name": "Manche ajourée du bras avant",
+      "sourceFile": "generated/series03-xeno-ribbed-hybrid-net-20261207b.png",
+      "crop": [
+        1182,
+        244,
+        226,
+        459
+      ],
+      "target": [
+        0.68564236,
+        0.27,
+        0.10871528,
+        0.095
+      ],
+      "rotationDegrees": 18,
+      "z": 36
     }
   ]
 }

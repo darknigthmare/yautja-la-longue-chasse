@@ -73,7 +73,7 @@
       }
     },
     "artStatus": "generated-unvalidated",
-    "fidelityNote": "Référence utilisateur conservée. 736 × 936 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, palette non établie par la source monochrome. Référence monochrome conservée : les tons ivoire, métal vieilli et peau mouchetée constituent une interprétation de couleur, pas une palette attestée.; Corps en quinze segments, masque, dreadlocks, crête dorsale, cape, armures et quatre modèles d’armes indépendants. La crête appartient au dos et suit le torse.; Le corps sous les plaques et la pose frontale sont reconstruits; short opaque permanent. La taille du corps dans le rig est réduite uniformément pour laisser les grandes pointes entièrement visibles.; Le filet du kit contient de la peau dans ses mailles. Il est exclu des équipements. La génération d’un filet réellement ajouré a été refusée; cette sous-couche reste manquante, sans reprise ni peinture de remplacement.; Les armes et gravures sont des adaptations de travail. Les deux canons ont deux entrées distinctes; le jeu ne crée pas ici de système de double tir simultané.; Découpes et rotations géométriques uniquement; proportions de chaque pièce conservées. Calage et ressemblance artistique encore non validés, aucune certification 1:1.; La pièce droite en maille remplie de peau n’est pas une plaque métallique et est elle aussi exclue, avec le reste du filet non détachable.",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 936 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, palette non établie par la source monochrome. Référence monochrome conservée : les tons ivoire, métal vieilli et peau mouchetée constituent une interprétation de couleur, pas une palette attestée.; Corps en quinze segments, masque, dreadlocks, crête dorsale, cape, armures et quatre modèles d’armes indépendants. La crête appartient au dos et suit le torse.; Le corps sous les plaques et la pose frontale sont reconstruits; short opaque permanent. La taille du corps dans le rig est réduite uniformément pour laisser les grandes pointes entièrement visibles.; Historique du premier lot : le filet du kit contenait de la peau entre ses mailles et a été exclu des équipements ; la demande native suivante avait été refusée. Le complément 2026-12-07b fournit désormais cinq panneaux ajourés distincts, sans utiliser les pièces remplies de peau.; Les armes et gravures sont des adaptations de travail. Les deux canons ont deux entrées distinctes; le jeu ne crée pas ici de système de double tir simultané.; Découpes et rotations géométriques uniquement; proportions de chaque pièce conservées. Calage et ressemblance artistique encore non validés, aucune certification 1:1.; La pièce droite en maille remplie de peau n’est pas une plaque métallique et est elle aussi exclue, avec le reste du filet non détachable.; Complément 2026-12-07b : panneaux de filet natifs ajourés ajoutés comme équipements indépendants du torse et des membres visibles. Corps, armures et armes antérieurs conservés ; couleur et densité de maille interprétées, non certifiées 1:1. Nettoyage alpha16 et placement uniforme uniquement.",
     "defaultPartIds": [
       "series03-bone-crown-lineart-head",
       "series03-bone-crown-lineart-torso",
@@ -107,7 +107,12 @@
       "series03-bone-crown-lineart-greave-back",
       "series03-bone-crown-lineart-greave-front",
       "series03-bone-crown-lineart-foot-armor-back",
-      "series03-bone-crown-lineart-foot-armor-front"
+      "series03-bone-crown-lineart-foot-armor-front",
+      "series03-bone-crown-lineart-torso-net",
+      "series03-bone-crown-lineart-upper-arm-net-back",
+      "series03-bone-crown-lineart-upper-arm-net-front",
+      "series03-bone-crown-lineart-thigh-net-back",
+      "series03-bone-crown-lineart-thigh-net-front"
     ],
     "weaponEntryIds": [
       "user-series03-bone-crown-lineart-weapon-1",
@@ -644,6 +649,86 @@
         "height": 46.21395
       },
       "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-torso-net",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/torso-net.png",
+      "bone": "torso",
+      "z": 26,
+      "placement": {
+        "x": 104.43995,
+        "y": 119.5,
+        "width": 47.12011,
+        "height": 76.54107
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-upper-arm-net-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "upper-arm-net-back",
+      "name": "Manche ajourée du bras arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-back.png",
+      "bone": "armBackUpper",
+      "z": 19,
+      "placement": {
+        "x": 83.35336,
+        "y": 143.50546,
+        "width": 23.32514,
+        "height": 27.46157
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-upper-arm-net-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "upper-arm-net-front",
+      "name": "Manche ajourée du bras avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-front.png",
+      "bone": "armFrontUpper",
+      "z": 36,
+      "placement": {
+        "x": 150.61725,
+        "y": 143.48707,
+        "width": 23.42622,
+        "height": 27.49836
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-thigh-net-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "thigh-net-back",
+      "name": "Filet ajouré de cuisse arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/thigh-net-back.png",
+      "bone": "legBackUpper",
+      "z": 13,
+      "placement": {
+        "x": 92.41451,
+        "y": 219.29329,
+        "width": 33.47489,
+        "height": 47.49342
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-thigh-net-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "thigh-net-front",
+      "name": "Filet ajouré de cuisse avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/thigh-net-front.png",
+      "bone": "legFrontUpper",
+      "z": 29,
+      "placement": {
+        "x": 130.03293,
+        "y": 219.28237,
+        "width": 33.63023,
+        "height": 47.51525
+      },
+      "removable": true
     }
   ],
   "weapons": [
@@ -916,7 +1001,8 @@
     "sourceKitSha256": "a2a22b680f4113c0b5fed975b9e1c39d722652befb544d71842332561336565e",
     "equipmentSources": {
       "generated/series03-bone-crown-lineart-gauntlet-back-registered.png": "557905c3bab96dbf0c30ef264c2330a083e663aff5d647c2539c22a68ff744e0",
-      "generated/series03-bone-crown-lineart-gauntlet-front-registered.png": "bcb1edf04d2a1652ae7108abf9d66a4b2a5fbe677355fcc7fc37e2f8c70ec9cb"
+      "generated/series03-bone-crown-lineart-gauntlet-front-registered.png": "bcb1edf04d2a1652ae7108abf9d66a4b2a5fbe677355fcc7fc37e2f8c70ec9cb",
+      "generated/series03-bone-crown-lineart-net-20261207b.png": "3f1e203bf4f810a00ec221789d8abdc46e30fbb0436fd4347f648f02142837f3"
     },
     "fullCrop": [
       19,
@@ -936,7 +1022,7 @@
     ],
     "bodyPartCount": 15,
     "bodyReconstructionMaxRGBAError": 0,
-    "gearCount": 18,
+    "gearCount": 23,
     "weaponCount": 4,
     "assets": [
       {
@@ -1435,11 +1521,86 @@
         ]
       },
       {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/torso-net.png",
+        "width": 607,
+        "height": 986,
+        "sha256": "cfaa517194f966251a80f38d8b3b15abf1283d3e980479a1dd908a7b326478f8",
+        "bytes": 554275,
+        "visiblePixels": 148417,
+        "transparentPixels": 450085,
+        "bounds": [
+          0,
+          0,
+          607,
+          986
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-back.png",
+        "width": 307,
+        "height": 362,
+        "sha256": "683d55d36a9ec9a2aa97828b05c5fcff6cf9922142fe9b5a7cf9cc2fd3a70518",
+        "bytes": 83778,
+        "visiblePixels": 23207,
+        "transparentPixels": 87927,
+        "bounds": [
+          19,
+          17,
+          286,
+          349
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/upper-arm-net-front.png",
+        "width": 307,
+        "height": 360,
+        "sha256": "618bfd53fac45a885a8319940b811885b187a5df2ae2beb125ae883e020b9b3c",
+        "bytes": 84907,
+        "visiblePixels": 23277,
+        "transparentPixels": 87243,
+        "bounds": [
+          22,
+          16,
+          287,
+          348
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/thigh-net-back.png",
+        "width": 428,
+        "height": 606,
+        "sha256": "a977ab5fa610602dce7ff54017e0df7a17a452d04958f0d854aca581f87cbce6",
+        "bytes": 201505,
+        "visiblePixels": 53930,
+        "transparentPixels": 205438,
+        "bounds": [
+          47,
+          6,
+          409,
+          585
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/thigh-net-front.png",
+        "width": 430,
+        "height": 606,
+        "sha256": "b37d9d2a8db429c83179a6069bb1c41de4d5e1e696cc7166a8b3fb43c5261fd2",
+        "bytes": 203245,
+        "visiblePixels": 54048,
+        "transparentPixels": 206532,
+        "bounds": [
+          19,
+          6,
+          380,
+          585
+        ]
+      },
+      {
         "path": "public/assets/user-variants/series03-bone-crown-lineart/full.png",
         "width": 1024,
         "height": 1536,
-        "sha256": "1b46aa151c817cdcf88d8ba54928ff72fa266c71d6e5135223bd64a14247558c",
-        "bytes": 1224545,
+        "sha256": "04a21a82c2fe3227ad5840fe5a702d902eaef9f89a0f13c2961c32a83feb375e",
+        "bytes": 1233864,
         "visiblePixels": 509395,
         "transparentPixels": 1063469,
         "bounds": [
@@ -1515,7 +1676,7 @@
     "bodyHandSideBoundary": 0.19,
     "series": "series03",
     "sourceReferenceSha256": "1dccc5815ecad6dcb41ae48541f29cbd77b1427960da0d7189b7eb9872264c19",
-    "layoutSha256": "5d1d80a3191ea635e9051e2e70e929d99ce3d652d06c3deb67c800f22ff9b3a3",
+    "layoutSha256": "7cfb7a55f471e1d6668ea3d111f4acbd837ffb1d2c2f10df58377f211cfe5753",
     "inventorySubjectSha256": "7e0981d9c9020f397abb9ae3bb0b9ad3031e09132b8ac09870ab1d60268bef56"
   }
 }

@@ -35,9 +35,10 @@
     "Visage naturellement démasqué ; aucun masque ajouté.",
     "Cape, collier, ceinture, tablier et trophée tenu sont indépendants.",
     "Trophée sec lié à la main avant : objet visuel, aucune nouvelle attaque créée.",
-    "Filet vestimentaire retiré de la base par une édition native unique ; short opaque permanent conservé. Aucun filet autonome produit dans ce complément ; la maille présente dans le plastron reste groupée avec lui.",
+    "Filet vestimentaire retiré de la base par une édition native unique ; short opaque permanent conservé. Aucun filet autonome n’avait été produit dans le premier complément ; trois panneaux indépendants sont ajoutés lors de la reprise 2026-12-07b ; la maille présente dans le plastron reste groupée avec lui.",
     "Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.",
-    "Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques."
+    "Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+    "Complément 2026-12-07b : panneaux de filet natifs ajourés ajoutés comme équipements indépendants du torse et des membres visibles. Corps, armures et armes antérieurs conservés ; couleur et densité de maille interprétées, non certifiées 1:1. Nettoyage alpha16 et placement uniforme uniquement."
   ],
   "id": "series03-gold-trophy-red-cape",
   "bodyHandSideBoundary": 0.2,
@@ -315,6 +316,63 @@
         0.34,
         0.2116107
       ]
+    },
+    {
+      "slot": "torso-net",
+      "name": "Filet ajouré du torse",
+      "sourceFile": "generated/series03-gold-trophy-red-cape-net-20261207b.png",
+      "crop": [
+        26,
+        58,
+        637,
+        932
+      ],
+      "target": [
+        0.3,
+        0.17,
+        0.4,
+        0.26205834
+      ],
+      "rotationDegrees": 0,
+      "z": 26
+    },
+    {
+      "slot": "thigh-net-back",
+      "name": "Filet ajouré de cuisse arrière",
+      "sourceFile": "generated/series03-gold-trophy-red-cape-net-20261207b.png",
+      "crop": [
+        699,
+        386,
+        387,
+        556
+      ],
+      "target": [
+        0.23779028,
+        0.52,
+        0.22441944,
+        0.145
+      ],
+      "rotationDegrees": -7,
+      "z": 13
+    },
+    {
+      "slot": "thigh-net-front",
+      "name": "Filet ajouré de cuisse avant",
+      "sourceFile": "generated/series03-gold-trophy-red-cape-net-20261207b.png",
+      "crop": [
+        1124,
+        386,
+        386,
+        555
+      ],
+      "target": [
+        0.53799769,
+        0.52,
+        0.22400462,
+        0.145
+      ],
+      "rotationDegrees": 7,
+      "z": 29
     }
   ]
 }
