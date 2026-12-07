@@ -153,7 +153,7 @@ export function stepPreyFlightV1(
     if (!input.damagedAfterContact || input.escapeCount >= 2 ||
         input.healthFraction <= 0 ||
         input.healthFraction > policy.threshold - input.escapeCount * .075) return quiet;
-    const routeR4 = input.routeR4 && validIntersectorRouteR4(input.routeR4)
+    const routeR4 = input.routeR4 && input.routeR4.missionId === input.missionId && validIntersectorRouteR4(input.routeR4)
       ? input.routeR4 : null;
     return {
       state: {
@@ -175,7 +175,7 @@ export function stepPreyFlightV1(
     };
   }
   const speed = Math.max(policy.speed, Number.isFinite(input.speed) ? input.speed * 1.35 : policy.speed);
-  const routeR4 = previous.routeR4 && validIntersectorRouteR4(previous.routeR4)
+  const routeR4 = previous.routeR4 && previous.routeR4.missionId === input.missionId && validIntersectorRouteR4(previous.routeR4)
     ? previous.routeR4 : null;
   const target = routeR4?.destinationX ??
     (previous.direction < 0 ? input.left : input.right);
