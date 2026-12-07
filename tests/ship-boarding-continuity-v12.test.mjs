@@ -1,0 +1,136 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
+
+const qa=homeworldSceneSsrV78();
+const continuity=qa.load("app/game/systems/shipBoardingContinuityV12.ts");
+const escape=qa.load("app/game/systems/shipBoardingEscapeV9.ts");
+const boarding=qa.load("app/game/systems/shipBoardingInteriorsV5.ts");
+const closures=qa.load("app/game/systems/shipBoardingAftermathV9.ts");
+
+const plan={
+  version:1,classId:"escorte-coloniale",direction:"attack",width:4500,
+  rooms:Array.from({length:14},(_,i)=>({
+    id:"room-"+i,startX:i*320,width:320,
+    kind:i===12?"reactor":i===0?"airlock":"corridor",
+    atmosphere:"stable",
+  })),
+  doorways:Array.from({length:13},(_,i)=>({
+    x:(i+1)*320,leftRoomId:"room-"+i,rightRoomId:"room-"+(i+1),
+    locked:[3,7,11].includes(i),plateId:"sh5-plate-"+i,
+  })),
+  fixtures:[],
+};
+const primitives=[
+  ...[3,7,11].map(i=>({kind:"sealed-door",id:"sh5-sealed-"+i,x:(i+1)*320,
+    width:36,height:224,plateId:"sh5-plate-"+i})),
+  {kind:"vacuum-leak",id:"sh5-breach-5",x:1835,width:110,height:235,
+    force:310,damagePerSecond:12,cycle:{periodSeconds:10,activeSeconds:7},
+    sealPlateId:"sh5-pressure-5"},
+  {kind:"pressure-plate",id:"sh5-pressure-5",x:2020,width:58},
+];
+const captured={
+  "sh5-sealed-3":82.5,"sh5-sealed-7":95,"sh5-sealed-11":97,
+  "sh5-breach-5":103,
+};
+
+test("native openedAt is sanitized to known doors and repaired pressure leaks, not an arbitrary JSON sidecar",()=>{
+  const snapshot=continuity.snapshotBoardingTerrainV12({
+    ...captured,"not-a-door":2,"sh5-sealed--1":8,
+    "sh5-breach-7":Infinity,"sh5-sealed-999":NaN,
+    "sh5-sealed-27":-5,
+  });
+  assert.deepEqual(snapshot.openedAt,captured);
+  assert.deepEqual(continuity.snapshotBoardingTerrainV12({}).openedAt,{});
+  assert.equal(continuity.snapshotBoardingTerrainV12(
+    {"sh5-sealed-3":86401}).openedAt["sh5-sealed-3"],undefined);
+});
+
+test("an intact retreat inherits actual opened doors and repairs without spawning new equipment or reward",()=>{
+  const intact=continuity.boardingTerrainContinuityV12(plan,primitives,"intact",{openedAt:captured});
+  assert.deepEqual(intact.openedGateIds,[
+    "escape-gate-3","escape-gate-7","escape-gate-11",
+  ]);
+  assert.deepEqual(intact.sealedLeakTimesV10,{"sh5-breach-5":0});
+  assert.equal(intact.alreadyOpenDoors,3);
+  assert.equal(intact.alreadySealedLeaks,1);
+  const result=escape.createShipEscapeV9(plan,"furtif","intact",primitives,
+    {openedAt:captured});
+  assert.deepEqual(result.openedGateIds,intact.openedGateIds);
+  assert.deepEqual(result.sealedLeakTimesV10,intact.sealedLeakTimesV10);
+  assert.equal(result.status,"running");
+  assert.equal(result.secondsLeft,0);
+  assert(!("ownedShip" in result));
+  assert(!("clanMarks" in result));
+});
+
+test("sabotage emergency lockdown re-locks every other pressure door while preserving genuine repairs",()=>{
+  const attack=continuity.boardingTerrainContinuityV12(plan,primitives,"sabotage",{openedAt:captured});
+  assert.deepEqual(attack.openedGateIds,["escape-gate-3","escape-gate-11"]);
+  assert.deepEqual(attack.sealedLeakTimesV10,{"sh5-breach-5":0});
+  const bomb=escape.createShipEscapeV9(plan,"assaut","sabotage",primitives,
+    {openedAt:captured});
+  assert.equal(bomb.status,"arming");
+  assert(bomb.openedGateIds.includes("escape-gate-3"));
+  assert(!bomb.openedGateIds.includes("escape-gate-7"));
+  assert(bomb.sealedLeakTimesV10["sh5-breach-5"]===0);
+});
+
+test("forged, foreign or ungenerated door/valve IDs cannot enter the evacuation handoff",()=>{
+  const hostile=continuity.boardingTerrainContinuityV12(plan,primitives,"intact",{
+    openedAt:{
+      ...captured,"sh5-sealed-0":5,"sh5-sealed-13":9,
+      "sh5-breach-8":11,"sh5-breach-55":14,
+    },
+  });
+  assert.deepEqual(hostile.openedGateIds,[
+    "escape-gate-3","escape-gate-7","escape-gate-11",
+  ]);
+  assert.deepEqual(hostile.sealedLeakTimesV10,{"sh5-breach-5":0});
+  for(const raw of [null,{}, {openedAt:[]}, {openedAt:captured,extra:true},
+    {openedAt:Object.fromEntries(Array.from({length:129},(_,i)=>["sh5-sealed-"+i,i]))}]){
+    assert.deepEqual(continuity.boardingTerrainContinuityV12(
+      plan,primitives,"intact",raw).openedGateIds,[]);
+  }
+});
+
+test("scene-local state is delivered once by live HuntCanvas before the report; receipt format stays unchanged",()=>{
+  const hunter=fs.readFileSync("app/game/HuntCanvas.tsx","utf8");
+  const shell=fs.readFileSync("app/game/ShipBoardingV1.tsx","utf8");
+  const visual=fs.readFileSync("app/game/ShipBoardingEscapeV9.tsx","utf8");
+  assert.match(hunter,/onBoardingTerrainV12/);
+  assert.match(hunter,/snapshotBoardingTerrainV12/);
+  assert.match(hunter,/boardingTerrainRefV12\.current/);
+  assert.match(shell,/terrainAtVictoryV12/);
+  assert.match(shell,/onBoardingTerrainV12=\{setTerrainAtVictoryV12\}/);
+  assert.match(shell,/initialTerrainV12=\{terrainAtVictoryV12\}/);
+  assert.match(visual,/createShipEscapeV9\(plan,approach,mode,pressurePrimitives,initialTerrainV12\)/);
+  const legacy={
+    tripId:"voyage-v159-3",contactId:"test-contact",
+    shipClassId:"escorte-coloniale",aftermath:{
+      approach:"furtif",fate:"intact",secondsLeft:null,alarmCount:1,
+    },
+  };
+  assert.deepEqual(closures.readShipBoardingClosuresV9([legacy],3),[legacy]);
+});
+
+test("new hull geometry still contains a real door and pressure continuity source",()=>{
+  const found=boarding.createDeepShipBoardingV5({
+    direction:"attack",shipClassId:"escorte-coloniale",seed:42,enemyName:"Continuité QA",
+  });
+  assert.deepEqual(found.errors,[],found.errors.join("; "));
+  const native=found.level.terrain?.primitives??[];
+  assert(native.some(item=>item.kind==="sealed-door"));
+  assert(native.some(item=>item.kind==="vacuum-leak"));
+  const anyDoor=native.find(item=>item.kind==="sealed-door");
+  const anyLeak=native.find(item=>item.kind==="vacuum-leak");
+  const actuallyOpened={
+    [anyDoor.id]:50,
+    [anyLeak.id]:55,
+  };
+  const inherited=continuity.boardingTerrainContinuityV12(
+    found.interior,native,"intact",{openedAt:actuallyOpened});
+  assert.equal(inherited.alreadyOpenDoors,1);
+  assert.equal(inherited.alreadySealedLeaks,1);
+});
