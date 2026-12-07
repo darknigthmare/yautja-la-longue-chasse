@@ -132,8 +132,9 @@ function mobileWays(model: MobilityDefinition): AcquisitionWayEntryV1[] {
     const profile = mountProfileV153(model.id);
     const tournament = model.id === WAR_KHA_RHA_ID_V156;
     return [
-      way("capture", profile?.recruitment === "trust-exercises" ? "runtime" : "design-only",
-        profile?.recruitment === "trust-exercises" ? "Épreuves de confiance/terrain puis adoption confirmée." : "Rencontre dans le biome, capture non létale et dressage à implémenter."),
+      way("capture", "design-only", "Rencontre sauvage, capture non létale, suivi de l'individu et droit de garde : à implémenter."),
+      way("agreement", profile?.recruitment === "trust-exercises" ? "runtime" : "design-only",
+        profile?.recruitment === "trust-exercises" ? "Épreuves de confiance au terrain et adoption explicite (pas une capture libre)." : "Présentation par un éleveur ou un clan, puis série d'épreuves de confiance."),
       way("tournament", tournament ? "runtime" : "design-only", tournament ? "Tournoi des Bêtes V156 : victoire et preuve." : "Tournoi de clan adapté à l'espèce (à écrire)."),
       way("shop", "design-only", "Éleveur et lignée autorisés dans une véritable écurie physique."),
       way("reward", "design-only", "Récompense unique de chasse ou de rite, reçu authentique exigé."),
