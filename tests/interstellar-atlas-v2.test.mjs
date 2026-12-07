@@ -135,3 +135,14 @@ test("ambient contact views never reuse a unique historical movie ship as a gene
     }
   }
 });
+
+
+test("saved space boarding aftermaths are shown in the atlas from the authoritative V159 route journal", () => {
+  const component = fs.readFileSync("app/game/InterstellarAtlasV2.tsx", "utf8");
+  const map = fs.readFileSync("app/game/GalaxyMapPanel.tsx", "utf8");
+  assert.match(component, /data-space-boardings-v9/);
+  assert.match(component, /data-boarding-closure-v9=/);
+  assert.match(component, /boardingClosuresV9/);
+  assert.match(component, /Un navire détruit ne devient pas une coque capturée/);
+  assert.match(map, /boardingClosuresV9=\{orbitalLog\?\.routes\.boardingClosuresV9\}/);
+});
