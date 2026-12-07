@@ -3,6 +3,10 @@ import type { MissionDefinition } from "../types";
 import type { HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
 import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./shipPressureNetworkV8";
 import { shipEscapeCrewContactsV10 } from "./shipEscapeCrewV10";
+import {
+  shipEscapeLiftPassagesV11, startShipEscapeDeckV11, stepShipEscapeDeckV11,
+  type ShipEscapeDeckStateV11,
+} from "./shipEscapeDeckV11";
 
 /**
  * V9 closure after the *real HuntCanvas boarding*. A successful assault may
@@ -28,7 +32,7 @@ export interface ShipEscapeGateV9 {
   /** A shut emergency bulkhead needs a deliberate override. */
   overrideSeconds: number;
 }
-export interface ShipEscapeStateV9 {
+export interface ShipEscapeStateV9 extends ShipEscapeDeckStateV11 {
   /** Intact withdrawal uses the SAME colliding ship route, without reactor bomb. */
   mode: ShipReturnModeV10;
   status: "arming" | "running" | "escaped" | "expired" | "killed";
@@ -99,10 +103,13 @@ export function shipEscapeTimeLimitV9(plan:ShipInteriorPlanV5,approach:ShipBoard
 export function createShipEscapeV9(
   plan:ShipInteriorPlanV5,approach:ShipBoardingApproachV9,
   mode:ShipReturnModeV10="sabotage",
+  terrain:readonly HuntTerrainPrimitiveV1[]=[],
 ):ShipEscapeStateV9 {
   const start=shipEscapeStartX_V9(plan);
   const total=shipEscapeTimeLimitV9(plan,approach);
   return {
+    ...startShipEscapeDeckV11(shipEscapeLiftPassagesV11(plan,terrain,
+      start,shipEscapeShuttleX_V9(plan))),
     mode,
     status:mode==="intact"?"running":"arming",approach,x:start,startingX:start,
     shuttleX:shipEscapeShuttleX_V9(plan),
@@ -202,9 +209,19 @@ export function stepShipEscapeV9(
   // Repairs are intentional interactions with the same pressure plates
   // authored for the HuntCanvas boarding world; no free heal or new loot.
   // Emergency panels compete with locked door overrides (door takes priority).
+  // Actual vertical deck passage: an authored V8 cabin physically
+  // transports the hunter between staged decks before corridor retreat.
+  // Only newly authored ship classes with real lift primitives require it.
+  const liftPlanV11=shipEscapeLiftPassagesV11(plan,pressurePrimitives,
+    previous.startingX,previous.shuttleX);
+  const liftV11=stepShipEscapeDeckV11(previous,liftPlanV11,
+    previous.x,x,input.interact&&!gate,elapsed);
+  x=liftV11.x;
+  if(liftV11.warning && !warning)warning=liftV11.warning;
+
   let activeRepairIdV10:string|null=null,repairSecondsV10=0;
   let sealedLeakTimesV10=previous.sealedLeakTimesV10;
-  if(!gate&&input.interact&&Math.abs(move)<.35){
+  if(!gate&&!liftV11.riding&&!liftV11.blocked&&input.interact&&Math.abs(move)<.35){
     const candidate=pressurePrimitives.find((item):item is Extract<HuntTerrainPrimitiveV1,{kind:"vacuum-leak"}> => {
       if(item.kind!=="vacuum-leak"||sealedLeakTimesV10[item.id]!==undefined)return false;
       const plate=pressurePrimitives.find(p=>p.kind==="pressure-plate"&&p.id===item.sealPlateId);
@@ -230,7 +247,7 @@ export function stepShipEscapeV9(
     : null;
   const pressureAt=pressureNet?shipPressureAtWorldX_V8(plan,pressureNet,x):null;
   const room=roomAtV9(plan,x);
-  const guards=shipEscapeCrewContactsV10(plan,elapsed,previous.approach,alarm);
+  const guards=liftV11.riding?[]:shipEscapeCrewContactsV10(plan,elapsed,previous.approach,alarm);
   const detected=guards.filter(guard=>
     Math.abs(guard.x-x)<(crouch?guard.crouchDetectionRange:guard.detectionRange));
   const nearbyGuards=detected.length;
@@ -248,13 +265,13 @@ export function stepShipEscapeV9(
       (crouch && alarm < 75 ? 0.65 : 1));
   let damage=guardsHarming.reduce((total,guard)=>
     total+guard.damagePerSecond,0)*(alarm>=75?1.5:1)*dt;
-  if(room?.atmosphere==="low-pressure"){
+  if(!liftV11.riding&&room?.atmosphere==="low-pressure"){
     // The global ship-pressure network remains active during boarding;
     // post-sabotage this original evacuation lane has a separate local risk.
     damage+=3.5*dt;
   }
-  if(room?.atmosphere==="contaminated")damage+=1.2*dt;
-  if(pressureAt?.respiratoryDamagePerSecond)
+  if(!liftV11.riding&&room?.atmosphere==="contaminated")damage+=1.2*dt;
+  if(!liftV11.riding&&pressureAt?.respiratoryDamagePerSecond)
     damage+=pressureAt.respiratoryDamagePerSecond*dt;
   // Pulse from imminent reactor blast; becomes dangerous as timer runs out.
   if(previous.mode==="sabotage"&&secondsLeft<13)
@@ -265,7 +282,7 @@ export function stepShipEscapeV9(
     previous.mode==="sabotage"&&secondsLeft<=0?"expired":
     x<=previous.shuttleX+1?"escaped":"running";
   const state:ShipEscapeStateV9={
-    ...previous,status,x,elapsed,secondsLeft,health,stamina,
+    ...previous,...liftV11.state,status,x,elapsed,secondsLeft,health,stamina,
     alarm,alarmCount,openedGateIds,activeGateId,overrideSeconds,
     activeRepairIdV10,repairSecondsV10,sealedLeakTimesV10,
     pressurePercentV10:Math.min(
