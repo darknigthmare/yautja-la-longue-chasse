@@ -15,7 +15,8 @@ const LABELS: Record<OwnershipKindV1, string> = {
  */
 export default function OwnershipRegistryPanelV1({ save }: { save: SaveGame }) {
   const rows = ownershipRegistryV1(save);
-  const personal = rows.filter(entry => entry.right !== "collective-access");
+  const personal = rows.filter(entry => entry.right !== "collective-access" &&
+    entry.right !== "inactive-agreement");
   return <details className={styles.panel} data-ownership-registry-v1>
     <summary>Mes compagnons, biens et propriétés · {personal.length} droit(s) / accord(s) constaté(s)</summary>
     <div className={styles.content}>
@@ -33,6 +34,7 @@ export default function OwnershipRegistryPanelV1({ save }: { save: SaveGame }) {
       </section>;
     })}
     </div>
+    <p className={styles.note}>Les accords suspendus et les invités historiques partis restent visibles comme archives, mais ne sont pas comptés parmi les actifs actuellement disponibles.</p>
     <p className={styles.note}>Les mondes, unités et vaisseaux de clan n'accordent aucun droit de propriété par simple consultation. Les équipages et Acolytes sans quartier restent en réserve.</p>
     </div>
   </details>;
