@@ -7,6 +7,8 @@ import {
 import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
 import { rareHuntCompanionProfileV1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from "./rareHuntCompanionsV1";
 import { knownYoungBloodProfileV1, knownYoungBloodGateV1 } from "./knownYoungBloodCompanionsV1";
+import { historicalYoungBloodV1, historicalYoungBloodGateV1 } from "./historicalYoungBloodsV1";
+import { galacticChronologyV1 } from "./galacticChronologyV1";
 import { companionLoyaltyContractV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from "./companionLoyaltyContractsV1";
 import { EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_ATTACK, expeditionMember } from "./planetInsertion";
 import { HOUND_CATALOGUE_V147, HOUND_KENNEL_ADOPTION_PRICE_V147, houndCatalogueEntryV147 } from "./houndKennelV147";
@@ -454,10 +456,11 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       const contact = residence.state?.contacts.find(item => item.id === def.id);
       const rare = rareHuntCompanionProfileV1(def.id);
       const young = knownYoungBloodProfileV1(def.id);
+      const historical=historicalYoungBloodV1(def.id);
       const loyalty = residence.state?.loyalty?.find(record => record.id === def.id);
       const story = companionLoyaltyContractV1(def.id);
       const tier = young ? (young.rarity === "légendaire" ? 5 : young.rarity === "élite" ? 4 : 3)
-        : rare ? 4 : isCadet ? 1 : crew ? 3 : field ? 2 : 2;
+        : historical ? 2 : rare ? 4 : isCadet ? 1 : crew ? 3 : field ? 2 : 2;
       const stats = [
         stat("health","Points de vie en chasse",health,"PV",health !== null?"runtime":"missing"),
         stat("attack","Dégâts d'attaque",attack?.damage??null,"points",attack?"runtime":"missing"),
@@ -484,6 +487,15 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
           young ? "source-catalogue" : "missing"),
         stat("knownYoungBloodGate", "Éligibilité de l'accord", young ? (knownYoungBloodGateV1(save,young.id) ?? "Conditions remplies") : null, "",
           young ? "runtime" : "missing"),
+        stat("mainlineYear", "Année principale de la campagne",
+          galacticChronologyV1(save).year,"année","runtime"),
+        stat("historicalActor", "Jeune chasseur vivant avant le film", historical?.sourceCharacter??null,
+          "",historical?"source-catalogue":"missing"),
+        stat("historicalDeparture", "Départ pour Bouvetøya", historical?.fateYear??null,"année",
+          historical?"source-catalogue":"missing"),
+        stat("historicalGate", "Disponibilité du personnage historique",
+          historical?(historicalYoungBloodGateV1(save,historical.id)??"Rencontre possible avant le rite"):null,
+          "",historical?"runtime":"missing"),
         stat("loyaltyArc", "Histoire personnelle", story?.title ?? null, "", story ? "source-catalogue" : "missing"),
         stat("loyaltyChapter", "Chapitres de loyauté validés", loyalty?.chapterIndex ?? null, "/6",
           loyalty ? "runtime" : "missing"),
@@ -514,6 +526,9 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
                 ", chasses précédentes " + rare.requiredMissionIds.join(", ") + ", nouvelle chasse " +
                 rare.missionId + " (≥ " + rare.minimumScans + " scans, score ≥ " + rare.minimumScore +
                 "), trois choix personnels et quartier à 60 marques."
+              : historical ? "Personnage historique AVANT 2004 : rang Blooded, "+historical.minimumHonor+
+                 " honneur, "+historical.requiredMissionIds.join(", ")+", nouvelle chasse "+historical.missionId+
+                 " et trois préparations. Départ canonique à "+historical.fateYear+" ; alcôve 25 marques."
               : young ? (young.sourceStatus.startsWith("original")
                 ? "Nouveau représentant mémoriel original, sans être "+young.sourceCharacter+" décédé. "
                 : "Alliance alternative de fan-game avec "+young.sourceCharacter+" ; non canonique. ")
