@@ -261,9 +261,12 @@ test('six real field chapters of loyalty require a deployed companion, distinct 
     const wrong=chapter.choiceOptions.find(option=>!option.accepted);
     if(wrong)refused(save,{type:'loyalty-respond',id,choiceId:wrong.id});
     refused(save,{type:'loyalty-respond',id,choiceId:chapter.choiceOptions[0].id},'training-arena');
+    const xpBeforeDebrief=loyaltyRules.loyaltyExperienceV1(storyline);
     const chosen=chapter.choiceOptions[0];
     save=perform(save,{type:'loyalty-respond',id,choiceId:chosen.id});
     storyline=save.companionResidence.loyalty[0];
+    assert.equal(loyaltyRules.loyaltyExperienceV1(storyline),xpBeforeDebrief,
+      'the conversation does not grant extra XP');
     assert.equal(storyline.chapterIndex,index+1);
     assert.equal(storyline.status,index===5?'pledged':'active');
     assert.equal(storyline.receipts.length,index+1);
@@ -275,6 +278,14 @@ test('six real field chapters of loyalty require a deployed companion, distinct 
   assert.equal(already.changed,false,'a completed personal arc cannot be restarted');
   assert.equal(save.companionResidence.loyalty[0].status,'pledged');
   assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
+  const completed=save.companionResidence.loyalty[0];
+  assert.ok(loyaltyRules.loyaltyExperienceV1(completed)>0);
+  assert.ok(loyaltyRules.loyaltyCooperationLevelV1(completed)>1);
+  assert.equal(loyaltyRules.loyaltyExperienceV1(completed),
+    loyaltyRules.loyaltyExperienceV1(saves.normalizeSave(save).companionResidence.loyalty[0]),
+    'reload does not duplicate earned experience');
+  assert.equal(loyaltyRules.loyaltyXpForLevelV1(1),0);
+  assert.equal(loyaltyRules.loyaltyXpForLevelV1(51),Infinity);
   assert.equal(save.expeditionRoster.members.filter(member=>member.id===id).length,1);
 });
 
