@@ -72,6 +72,7 @@ import { huntCustomLevelBindingV1, huntCustomLevelResumeIssueV1, resolveHuntWorl
 import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
 import { drawShipBoardingInteriorV5 } from "./shipBoardingInteriorDrawV5";
 import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./systems/shipPressureNetworkV8";
+import { snapshotBoardingTerrainV12, type ShipBoardingTerrainSnapshotV12 } from "./systems/shipBoardingContinuityV12";
 import { drawTrophyWallCreatureV6 } from "./trophyWallCreatureV6";
 import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
@@ -421,6 +422,9 @@ interface HuntCanvasProps {
   onHeritageFieldReading?(reading: HeritageFieldReadingV152): { ok: boolean; message: string };
   onFinish(result: MissionResult): void;
   onAbort(result: MissionResult): void;
+  /** Actual pressure/door state at the end of a successful boarding, for a
+   * scene-local evacuation handoff. NOT written as a second campaign save. */
+  onBoardingTerrainV12?(snapshot:ShipBoardingTerrainSnapshotV12):void;
   resumeSnapshot?: JsonObject | null;
   resumeRetryCheckpoint?: JsonObject | null;
   onPersistHunt?(payload: HuntPersistencePayload): void;
@@ -12585,6 +12589,7 @@ export default function HuntCanvas({
   onHeritageFieldReading,
   onFinish,
   onAbort,
+  onBoardingTerrainV12,
   resumeSnapshot,
   resumeRetryCheckpoint,
   onPersistHunt,
@@ -12618,6 +12623,7 @@ export default function HuntCanvas({
   const huntDialogRef = useRef<HTMLDivElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const finishRef = useRef(onFinish);
+  const boardingTerrainRefV12=useRef(onBoardingTerrainV12);
   const customEscortRefV1 = useRef(onCustomEscortV1);
   const abortRef = useRef(onAbort);
   const explorationProgressRef = useRef(onExplorationProgress);
@@ -12675,6 +12681,9 @@ export default function HuntCanvas({
   useEffect(() => {
     finishRef.current = onFinish;
   }, [onFinish]);
+  useEffect(() => {
+    boardingTerrainRefV12.current=onBoardingTerrainV12;
+  }, [onBoardingTerrainV12]);
 
   const hostAbortSeenRef = useRef(hostAbortRequest);
   useEffect(() => {
@@ -13806,7 +13815,17 @@ export default function HuntCanvas({
           difficulty,
           input,
           fixedStep,
-          (result) => finishRef.current(result),
+          (result) => {
+            // The owning boarding screen gets only verified local terrain
+            // openings BEFORE it opens the return scene. No other hunt
+            // receives this sidecar or an extra save payload.
+            if(result.outcome==="success"&&game.customLevel?.shipInterior){
+              boardingTerrainRefV12.current?.(snapshotBoardingTerrainV12(
+                game.customTerrainV1?.state.openedAt??{},
+              ));
+            }
+            finishRef.current(result);
+          },
           frozenLoyaltyPledges,
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
