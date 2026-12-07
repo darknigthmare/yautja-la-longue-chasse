@@ -3,6 +3,7 @@ import type { MissionId, SaveGame } from '../types';
 import { isResidentHoundIdV147 } from './huntingHoundsV147';
 import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from './rareHuntCompanionsV1';
+import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, isKnownYoungBloodV1, knownYoungBloodGateV1 } from './knownYoungBloodCompanionsV1';
 import { companionLoyaltyContractV1, isLoyalPilotV1, loyaltyChapterForV1, LOYALTY_CHAPTERS_COUNT_V1, type LoyaltyArcV1 } from './companionLoyaltyContractsV1';
 import type { HuntInsertionOutcome } from './huntInsertion';
 import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
@@ -16,7 +17,8 @@ import { TRIO_MEMBERS, assignExpeditionMember, expeditionMemberIds, inspectExped
  * triad and the clan circle. This ledger owns their refits, never a second copy
  * of the person. New contacts require a fresh, bound campaign hunt. */
 export const COMPANION_RESIDENCE_VERSION = 1 as const;
-export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale', 'silex', 'rhazor', 'cadet-sable', 'cadet-cendre', 'serpent-vanguard', 'cinder-warden'] as const;
+export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale', 'silex', 'rhazor', 'cadet-sable', 'cadet-cendre', 'serpent-vanguard', 'cinder-warden',
+  'avp-scar-memory', 'avp-celtic-memory', 'avp-chopper-memory', 'phg-exalted-guest', 'avp-dark-guest'] as const;
 export type CompanionPilotId = typeof COMPANION_PILOT_IDS[number];
 export type CompanionResidentId = ExpeditionMemberId | ClanShipNpcId | CompanionPilotId;
 export type CompanionQuarterKey = 'hunterAlcove' | 'humanCabin' | 'syntheticBay' | 'arborealPerch' |
@@ -55,6 +57,12 @@ export const COMPANION_RESIDENCE_DEFINITIONS: readonly CompanionResidenceDefinit
     id: profile.id, name: profile.name, role: profile.role, source: 'pilot' as const,
     module: 'hunterAlcove' as const, moduleLabel: 'Alcôve de champion rare',
     installationCost: 60, fieldReady: true,
+  })),
+  ...KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile => ({
+    id: profile.id, name: profile.name, role: profile.role, source: 'pilot' as const,
+    module: 'hunterAlcove' as const, moduleLabel: profile.sourceStatus.startsWith('original')
+      ? 'Alcôve du rite mémoriel' : 'Alcôve d’alliance invitée',
+    installationCost: 45, fieldReady: true,
   })),
 ];
 export const companionResidenceDefinition = (id: unknown) => COMPANION_RESIDENCE_DEFINITIONS.find(entry => entry.id === id);
@@ -228,6 +236,19 @@ export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = 
         { id: 'revive-master', label: "Faire revenir Wolf comme membre de l'escouade", accepted: false, response: "Il refuse de falsifier l'histoire pour obtenir une arme." },
       ] },
     ] },
+  ...KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile => ({
+    id:profile.id,rumour:"Une rencontre historique à négocier : "+profile.name,
+    missionId:profile.missionId as MissionId,
+    world:profile.sourceContinuity+" · rencontre alternative propre au fan-game",
+    minimumScans:profile.minimumScans,minimumScore:profile.minimumScore,
+    briefing:profile.description+" Pour proposer l’accord, termine les deux chasses préalables, puis une NOUVELLE chasse liée à "+profile.missionId+".",
+    consent:profile.sourceStatus.startsWith('original')
+      ? profile.name+" accepte comme individu original de son clan, sans faire revenir "+profile.sourceCharacter+" ni usurper ses biens. Installe une alcôve réelle."
+      : profile.name+" accepte une alliance exceptionnelle NON canonique dans cette campagne alternative, en conservant son grade, son histoire et son droit de refus. Installe son quartier.",
+    steps:profile.recruitmentSteps.map(step=>({...step,
+      personalRoom:step.personalRoom as ShipInterior25dRoomId,
+      clanRoom:step.clanRoom as ClanShipRoomId})),
+  })),
 ];
 export const companionRecruitmentDefinition = (id: unknown) => COMPANION_RECRUITMENT.find(entry => entry.id === id);
 
@@ -369,7 +390,7 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   if (contacts.filter(contact => contact.stage === 'accepted').length > 1) return invalid;
   const loyalty: LoyaltyArcV1[] = [];
   if (hasLoyalty) {
-    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 7) return invalid;
+    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 12) return invalid;
     for (const arc of raw.loyalty) {
       if (!object(arc) || !exact(arc, ['id', 'chapterIndex', 'status', 'receipts', 'lastChoiceId']) ||
           !isLoyalPilotV1(arc.id) || loyalty.some(existing => existing.id === arc.id) ||
@@ -422,7 +443,7 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
 }
 
 export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' | 'expeditionRoster' |
-  'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'houndsV147'>;
+  'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'houndsV147' | 'warpEpochsV165'>;
 
 export function companionHasRecruitment(save: CompanionCampaign, id: CompanionResidentId): boolean {
   const definition = companionResidenceDefinition(id);
@@ -442,7 +463,7 @@ export function expeditionCrewMatchesCabins(save: CompanionCampaign): boolean {
   return !!residence && fieldCrew.every(entry => {
     const id = entry.id;
     if (!isExpeditionCrewId(id)) return false;
-    const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id)
+    const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id) || isKnownYoungBloodV1(id)
       ? residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')
       : clan?.recruitedNpcIds.includes(id);
     const member = residence.members.find(member => member.id === id);
@@ -459,9 +480,10 @@ export function registerInstalledExpeditionCrew(save: CompanionCampaign, id: Com
   const member = residence?.members.find(entry => entry.id === id);
   if (residence?.loyalty?.some(arc => arc.id === id && arc.status === 'independent')) return null;
   if (isRareHuntCompanionV1(id) && rareHuntCompanionGateV1(save, id)) return null;
+  if (isKnownYoungBloodV1(id) && knownYoungBloodGateV1(save, id)) return null;
   const owner = save.createdAt;
   const old = inspectExpeditionRoster(save.expeditionRoster, owner);
-  const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id)
+  const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id) || isKnownYoungBloodV1(id)
     ? !!residence && evaluateCompanionResidenceCampaign(residence, save).allowed && companionHasRecruitment(save, id)
     : clan?.recruitedNpcIds.includes(id);
   if (!agreed || !member?.installation || member.assignment?.kind !== 'personal' ||
@@ -486,12 +508,17 @@ export function expeditionBoardingIssue(save: CompanionCampaign, id: ExpeditionM
     const gate = rareHuntCompanionGateV1(save, id);
     if (gate) return 'Les obligations de ce champion rare ne sont plus remplies : ' + gate;
   }
+  if (isKnownYoungBloodV1(id)) {
+    const gate = knownYoungBloodGateV1(save, id);
+    if (gate) return 'L’accord lié à cet Acolyte n’autorise pas ce départ : ' + gate;
+  }
   if (!member && !isExpeditionCrewId(id)) return null;
   const host = { kind: 'personal' as const, shipId };
   if (isExpeditionCrewId(id) && (!member?.installation || !sameCompanionHost(member.assignment, host) || !companionHasRecruitment(save, id)))
     return id === 'lance-fendue' ? 'Accord de terrain du vétéran et alcôve équipée sur cette coque requis.'
       : isAcolyteCandidateV1(id) ? 'Formation du cadet, recrutement et alcôve réellement équipée sur cette coque requis.'
       : isRareHuntCompanionV1(id) ? 'Épreuve d’Elite, accord personnel et alcôve de champion installée requis.'
+      : isKnownYoungBloodV1(id) ? 'Rite mémoriel ou alliance de continuité, accord personnel et alcôve installée requis.'
       : 'Recrutement du clan et alcôve équipée sur cette coque requis.';
   if (!member) return 'Dossier du compagnon indisponible.';
   if (member.relation !== 'active') return 'Accord de chasse suspendu.';
@@ -670,7 +697,7 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     const existing = completed.find(entry => entry.id === action.id);
     if (action.type === 'begin-loyalty') {
       if (existing) return same('Cet arc personnel a déjà commencé ou son serment est consigné.');
-      if (completed.length >= 7) return refuse('Le registre des sept histoires est déjà rempli.');
+      if (completed.length >= 12) return refuse('Le registre des douze histoires est déjà rempli.');
       next.loyalty = [...completed, { id: action.id, chapterIndex: 0, status: 'active',
         receipts: [], lastChoiceId: null }];
       return finish('Première étape personnelle acceptée. Pars en chasse avec ce compagnon physiquement affecté à la triade.');
@@ -697,7 +724,8 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     for (const definition of COMPANION_RECRUITMENT) {
       const progress = save.missionProgress[definition.missionId];
       if (progress?.status !== 'completed' || state.contacts.some(contact => contact.id === definition.id) ||
-        (isRareHuntCompanionV1(definition.id) && rareHuntCompanionGateV1(save, definition.id))) continue;
+        (isRareHuntCompanionV1(definition.id) && rareHuntCompanionGateV1(save, definition.id)) ||
+        (isKnownYoungBloodV1(definition.id) && knownYoungBloodGateV1(save, definition.id))) continue;
       next.contacts.push({ id: definition.id, stage: 'discovered', step: 0, baselineAttempts: progress.attempts,
         baselineCompletions: progress.completions, encounterRun: null, proof: null });
     }
@@ -708,6 +736,10 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     if (!contact) return refuse('Ce contact n’a pas été découvert dans la campagne.');
     if ((action.type === 'accept-contact' || action.type === 'recruit') && isRareHuntCompanionV1(definition.id)) {
       const locked = rareHuntCompanionGateV1(save, definition.id);
+      if (locked) return refuse(locked);
+    }
+    if ((action.type === 'accept-contact' || action.type === 'recruit') && isKnownYoungBloodV1(definition.id)) {
+      const locked = knownYoungBloodGateV1(save, definition.id);
       if (locked) return refuse(locked);
     }
     if (action.type === 'accept-contact') {
