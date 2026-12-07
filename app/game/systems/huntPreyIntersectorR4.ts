@@ -1,4 +1,5 @@
 import { getWorldScreenAtX, worldScreensFor } from "../worldScreens";
+import type { WristcompEntry } from "./huntWristcomp";
 
 /**
  * SYS-01 R4: one physically connected, authored two-sector route for Vey.
@@ -108,4 +109,47 @@ export function preySectorLabelR4(sectorId: string): string | null {
     ? worldScreensFor("jungle-vey").screens.find(item => item.id === sectorId)
     : null;
   return route && other ? other.label : null;
+}
+
+
+/** Physical last-known evidence. Accepted by the existing wristcomp signature codec. */
+export const OLD_PREY_EVIDENCE_ID_R4 = "signature:prey-r4:trophy-vey" as const;
+
+export interface OldPreyEvidenceScanR4 {
+  missionId: string;
+  targetId: string;
+  phase: string;
+  lastSeen: unknown;
+  targetAlreadyScanned: boolean;
+  hunter: { x: number; y: number };
+  bossWidth: number;
+  floorY: number;
+  scanRange: number;
+  elapsedSeconds: number;
+}
+
+/**
+ * A historical clue may enter the wristcomp only after an actual nearby
+ * biomask scan. The location is validated against the real world graph.
+ * It is not a new enemy, not a live position and not an honor/trophy receipt.
+ */
+export function oldPreyEvidenceScanR4(input: OldPreyEvidenceScanR4): WristcompEntry | null {
+  if (input.missionId !== "jungle-vey" || input.targetId !== "trophy-vey" ||
+      input.phase !== "target" || input.targetAlreadyScanned ||
+      !finite(input.hunter.x) || !finite(input.hunter.y) ||
+      !finite(input.bossWidth) || input.bossWidth <= 0 || input.bossWidth > 500 ||
+      !finite(input.floorY) || !finite(input.scanRange) ||
+      input.scanRange <= 0 || input.scanRange > 1000 ||
+      !finite(input.elapsedSeconds) || input.elapsedSeconds < 0) return null;
+  const last = normalizePreyLastSeenR4(input.lastSeen);
+  if (!last) return null;
+  const x = last.worldX + input.bossWidth / 2;
+  const y = input.floorY - 40;
+  if (Math.hypot(input.hunter.x - x, input.hunter.y - y) > input.scanRange) return null;
+  return {
+    id: OLD_PREY_EVIDENCE_ID_R4,
+    kind: "signature",
+    label: "Ancienne piste de Vey — dernier passage vérifié",
+    x, y, observedAt: input.elapsedSeconds,
+  };
 }
