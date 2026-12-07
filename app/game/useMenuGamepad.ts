@@ -84,7 +84,8 @@ export function useMenuGamepad(rootRef: RefObject<HTMLElement | null>, enabled: 
       // the top layer, including a nested dialog opened from an earlier sibling.
       const nativeDialog = nativeDialogs.filter(element => active && element.contains(active)).at(-1)
         ?? nativeDialogs.at(-1);
-      const dialogs = Array.from(root.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]'))
+      const dialogs = Array.from(root.querySelectorAll<HTMLElement>(
+        '[role="dialog"][aria-modal="true"],[role="alertdialog"][aria-modal="true"]'))
         .filter(element => !element.closest('[inert]') && element.getClientRects().length > 0);
       const scope = nativeDialog ?? dialogs.at(-1) ?? root;
       // A disabled modal still owns input; never send Back to the menu behind it.
