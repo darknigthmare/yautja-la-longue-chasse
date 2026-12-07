@@ -96,6 +96,7 @@ jobs:
             /public/game/ships/
             /public/game/hud/
             /public/game/vfx/
+            /public/game/portraits/v200/
       - name: Include the interior artwork and shared ship services
         run: |
           node --input-type=module <<'NODE'

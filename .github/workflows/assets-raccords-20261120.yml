@@ -49,6 +49,8 @@ jobs:
             /*
             !/*/
             /desktop/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/interface/v200/
             /app/
             /tests/
             /scripts/
@@ -110,6 +112,8 @@ jobs:
             /*
             !/*/
             /desktop/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/interface/v200/
             /app/
             /tests/
             /scripts/
