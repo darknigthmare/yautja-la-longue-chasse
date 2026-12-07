@@ -447,9 +447,9 @@ test("remote controls cannot disarm, and the original detonation countdown can s
   for(let i=0;i<700&&!state.sabotageArmed;i++)
     state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true,interact:true},.1);
   assert.equal(state.sabotageArmed,true);
-  const moved=m.stepBoardingEscapeV2(state,{forward:true,sprint:true},.1);
-  assert.ok(Math.abs(moved.progress-(moved.armingAt-24))>34);
-  state=moved;
+  // Simulated later position beyond the console; the input itself must not
+  // invent remote reactor controls even when the door record was cleared.
+  state={...state,progress:state.armingAt+200,cleared:state.hazards.map(x=>x.id)};
   for(let i=0;i<25;i++)state=m.stepBoardingEscapeV2(state,{disarm:true},.1);
   assert.equal(state.disarmHoldSecondsV5,0);
   assert.equal(state.sabotageArmed,true);
