@@ -40,6 +40,15 @@ export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComple
       direction: contact.direction, shipClassId: contact.shipClassId, seed: contact.seed,
       enemyName: contact.shipName, approach: resume.approach,
     }).briefing.decks) ? resume : null;
+  if (resume && !restored) return <div role="alert" data-boarding-resume-incompatible
+    style={{ position: "fixed", inset: 0, zIndex: 2147483000,
+      overflow: "auto", padding: 32, background: "#05080a", color: "#ecf4ed" }}>
+    <h2>Le plan du vaisseau ne correspond pas au point de reprise</h2>
+    <p>La progression enregistrée n'a pas été modifiée et aucune récompense n'a été validée.
+      Retourne à la carte, puis abandonne explicitement ce point de reprise pour
+      recommencer l'abordage si la version des ponts a changé.</p>
+    <button type="button" onClick={onExit}>Retour à la carte spatiale</button>
+  </div>;
   return <div data-space-travel-boarding={contact.direction} data-contact-id={contact.contactId}
     style={{ position: "fixed", inset: 0, zIndex: 2147483000, overflow: "auto", background: "#05080a" }}>
     <ShipBoardingV1 {...spaceTravelBoardingLaunchV1(contact)} {...hunter}

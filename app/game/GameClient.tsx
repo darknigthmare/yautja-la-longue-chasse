@@ -3089,6 +3089,21 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || spaceTravelFightingV1}
     unsettled={!!spaceTravelUnsettledV1} resumeAvailable={!!resumeSpaceBoardingV4}
     onEngage={() => engageSpaceTravelContactV1(spaceTravelContactV1)}
+    onDiscardResume={() => {
+      const current = saveRef.current;
+      const stillPending = pendingSpaceTravelContactV1(current.spaceRoutesV159, spacePersonalShipV159(current));
+      const resume = stillPending
+        ? matchingShipBoardingResumeV4(current.spaceBoardingResumeV4, current.createdAt, stillPending)
+        : null;
+      if (!stillPending || !resume || stillPending.contactId !== spaceTravelContactV1.contactId ||
+        stillPending.tripId !== spaceTravelContactV1.tripId) {
+        setToast("Le point de reprise ne correspond plus à ce voyage.");
+        return;
+      }
+      if (persistSocialProgress({ spaceBoardingResumeV4: null })) {
+        setToast("Point de reprise abandonné. Aucun trophée, navire ou crédit n'a été attribué.");
+      }
+    }}
     onPass={() => { settleSpaceTravelContactV1({ kind: 'pass', contactId: spaceTravelContactV1.contactId, tripId: spaceTravelContactV1.tripId }); }}
     onSettle={() => { if (spaceTravelUnsettledV1) concludeSpaceTravelBoardingV1(spaceTravelContactV1, spaceTravelUnsettledV1); }} /> : null;
 

@@ -26,11 +26,14 @@ export interface SpaceTravelContactV1Props {
   onPass(): void;
   /** Retry saving the fought boarding. */
   onSettle(): void;
+  /** The user explicitly discards an interrupted return without a reward. */
+  onDiscardResume?(): void;
 }
 
 /** See {@link SpaceTravelContactV1Props}. */
 export default function SpaceTravelContactV1({ contact, disabled = false, unsettled = false,
-  resumeAvailable = false, onEngage, onPass, onSettle }: SpaceTravelContactV1Props) {
+  resumeAvailable = false, onEngage, onPass, onSettle,
+  onDiscardResume }: SpaceTravelContactV1Props) {
   const view = spaceTravelContactViewV1(contact);
   return (
     <article className={styles.contact} aria-labelledby="space-travel-contact-v1-title" data-space-travel-contact={contact.contactId}
@@ -65,6 +68,11 @@ export default function SpaceTravelContactV1({ contact, disabled = false, unsett
             {resumeAvailable ? "Reprendre l'évacuation depuis le dernier sas" :
               contact.stance === "hostile" ? view.actions.defend : view.actions.board}
           </button>
+          {resumeAvailable && onDiscardResume && <button type="button"
+            className="ghost-button" disabled={disabled}
+            data-space-travel-discard-resume onClick={onDiscardResume}>
+            Abandonner ce point de reprise (progression perdue)
+          </button>}
           {contact.stance === "passant" && !resumeAvailable && (
             <button type="button" className="ghost-button" disabled={disabled} data-space-travel-pass onClick={onPass}>
               {view.actions.pass}
