@@ -8,7 +8,6 @@ on:
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/systems/historicalYoungBloodsV1.ts'
       - 'app/game/systems/temporalDepartureWarningV1.ts'
-      - 'app/game/systems/temporalCompanionCountdownV1.ts'
       - 'app/game/systems/historicalDepartureV1.ts'
       - 'app/game/GalacticChronologyPanelV1.tsx'
       - 'app/game/useMenuGamepad.ts'
@@ -25,7 +24,6 @@ on:
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/systems/historicalYoungBloodsV1.ts'
       - 'app/game/systems/temporalDepartureWarningV1.ts'
-      - 'app/game/systems/temporalCompanionCountdownV1.ts'
       - 'app/game/systems/historicalDepartureV1.ts'
       - 'app/game/GalacticChronologyPanelV1.tsx'
       - 'app/game/useMenuGamepad.ts'
@@ -94,7 +92,6 @@ jobs:
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/historicalCompanionDeadlinesV13.ts
           app/game/systems/temporalDepartureWarningV1.ts
-          app/game/systems/temporalCompanionCountdownV1.ts
           app/game/systems/historicalDepartureV1.ts
           app/game/GalacticChronologyPanelV1.tsx
           app/game/useMenuGamepad.ts
