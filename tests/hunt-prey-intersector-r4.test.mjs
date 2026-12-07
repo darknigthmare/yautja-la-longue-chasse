@@ -228,3 +228,21 @@ test("R4 native a lethal hit during the chase keeps the original trophy rite",()
   assert.equal(f.state.preyFlightV1,null);
   assert.equal(f.state.retreatRequestedV1,false);
 });
+
+
+test("R4 native manual repli during the ongoing chase remains a valid resumable checkpoint",()=>{
+  const f=makeHunt();
+  f.state.phase="target";f.state.boss.active=true;
+  f.state.boss.health=f.state.boss.maxHealth*.18;
+  f.state.preyReengagedV1=true;
+  f.state.elapsed+=.05;
+  native.updateBoss(f.state,f.mission,"hunter",.05);
+  assert.equal(f.state.preyFlightV1.phase,"warning");
+  f.state.retreatRequestedV1=true;
+  f.state.phase="extraction";
+  f.state.dropShip={phase:"approach",phaseElapsedSeconds:0,totalElapsedSeconds:0};
+  const snap=native.serializeActiveHuntCheckpoint(native.captureCheckpoint(f.state,"resume"),0);
+  assert.ok(snap);
+  assert.ok(native.deserializeActiveHuntCheckpoint(snap),
+    "manual extraction can coexist with a still-running prey escape");
+});
