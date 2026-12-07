@@ -4,6 +4,9 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { StationRoomSpecV6, StationRoomV6 } from "./systems/spaceStationPortV6";
 import { stationServicesInRoomV7, stationServiceInReachV7 } from "./systems/stationRoomServicesV7";
 import {
+  residentsInStationRoomV8, residentPositionV8, residentInConversationRangeV8,
+} from "./systems/stationResidentsV8";
+import {
   stationWalkSpawnV7, stationWalkStepV7, stationRoomDoorsV7,
   stationRoomObstaclesV7, stationWalkCanEnterV7, stationWalkNearV7,
   stationWalkRouteV7, STATION_INTERIOR_BOUNDS_V7,
@@ -30,6 +33,9 @@ export default function StationInteriorTraverseV7({
   const positionRef=useRef<StationWalkPointV7>(stationWalkSpawnV7());
   const [facing,setFacing]=useState<"left"|"right">("right");
   const [guidance,setGuidance]=useState<string|null>(null);
+  const [residentSeconds,setResidentSeconds]=useState(0);
+  const [speakingTo,setSpeakingTo]=useState<string|null>(null);
+  const lastResidentPaint=useRef(0);
   const autoRoute=useRef<StationWalkPointV7[]>([]);
   const keys=useRef(new Set<string>());
   const stage=useRef<HTMLDivElement>(null);
@@ -38,6 +44,8 @@ export default function StationInteriorTraverseV7({
   const obstacles=useMemo(()=>stationRoomObstaclesV7(room.id),[room.id]);
   const doors=useMemo(()=>stationRoomDoorsV7(room,rooms),[room,rooms]);
   const services=useMemo(()=>stationServicesInRoomV7(stationId,room.id),[stationId,room.id]);
+  const residents=useMemo(()=>residentsInStationRoomV8(stationId,room.id),[stationId,room.id]);
+  const activeResident=residents.find(resident=>resident.id===speakingTo)??null;
   useEffect(()=>{
     const start=stationWalkSpawnV7();
     positionRef.current=start;
@@ -49,17 +57,25 @@ export default function StationInteriorTraverseV7({
     keys.current.clear();
     autoRoute.current=[];
     setGuidance(null);
+    setSpeakingTo(null);
+    lastResidentPaint.current=0;
     counterPrevious.current=false;
     onCounterNearChange?.(false);
     servicesPrevious.current="";
     onServicesNearChange?.([]);
   },[room.id,disabled,onCounterNearChange,onPositionChange,onServicesNearChange]);
   useEffect(()=>{
-    if(disabled){keys.current.clear();return;}
+    if(disabled||speakingTo){keys.current.clear();return;}
     let frame=0,last=0;
     const animate=(now:number)=>{
       const dt=last?Math.min(.08,(now-last)/1000):0;
       last=now;
+      // Ambient residents do not simulate while the station view is disabled
+      // or a dialogue is open. A 5 Hz pose refresh is enough for CSS motion.
+      if(now-lastResidentPaint.current>=200){
+        lastResidentPaint.current=now;
+        setResidentSeconds(now/1000);
+      }
       const pressed=keys.current;
       let x=Number(pressed.has("right"))-Number(pressed.has("left"));
       let y=Number(pressed.has("down"))-Number(pressed.has("up"));
@@ -99,7 +115,7 @@ export default function StationInteriorTraverseV7({
     };
     frame=requestAnimationFrame(animate);
     return ()=>cancelAnimationFrame(frame);
-  },[disabled,obstacles]);
+  },[disabled,obstacles,speakingTo]);
 
   const counterNear=room.id==="market"&&stationWalkNearV7(position,{x:360,y:261},43);
   useEffect(()=>{
@@ -124,14 +140,14 @@ export default function StationInteriorTraverseV7({
     return null;
   };
   const pointer=(movement:"up"|"down"|"left"|"right",pressed:boolean)=>{
-    if(disabled)return;
+    if(disabled||speakingTo)return;
     if(pressed){keys.current.add(movement);autoRoute.current=[];setGuidance(null);}
     else keys.current.delete(movement);
   };
   const reachable=(target:StationRoomV6)=>
     !disabled&&stationWalkCanEnterV7(room,target,position,rooms);
   const useDoor=(target:StationRoomV6)=>{
-    if(disabled)return;
+    if(disabled||speakingTo)return;
     if(reachable(target)){
       autoRoute.current=[];
       setGuidance(null);
@@ -146,6 +162,25 @@ export default function StationInteriorTraverseV7({
       ? "Approche assistée vers "+door.label+" ; confirme l'entrée au sas une fois à portée."
       : "Aucun trajet praticable vers ce passage ; déplace-toi manuellement.");
     stage.current?.focus({preventScroll:true});
+  };
+
+  const talkToResident=(id:string)=>{
+    const resident=residents.find(entry=>entry.id===id);
+    if(!resident||disabled)return;
+    if(residentInConversationRangeV8(resident,residentSeconds,positionRef.current)){
+      setSpeakingTo(id);
+      autoRoute.current=[];
+      keys.current.clear();
+      setGuidance(null);
+    } else {
+      const current=residentPositionV8(resident,residentSeconds);
+      const route=stationWalkRouteV7(positionRef.current,current,obstacles);
+      autoRoute.current=route;
+      setGuidance(route.length
+        ? "Approche assistée vers "+resident.name+" ; reparle-lui une fois à portée."
+        : "Aucun chemin praticable vers ce personnage.");
+      stage.current?.focus({preventScroll:true});
+    }
   };
 
   return <section className={styles.root} data-station-walk-v7={room.id}>
@@ -192,6 +227,22 @@ export default function StationInteriorTraverseV7({
             top:(service.position.y/400*100)+"%"}} aria-hidden="true">
           {completedServiceIds.includes(service.id)?"✓":service.kind==="repair"?"⚙":"◇"} {service.title}
         </span>)}
+        {residents.map(resident=>{
+          const pose=residentPositionV8(resident,residentSeconds);
+          const near=residentInConversationRangeV8(resident,residentSeconds,position);
+          return <button type="button" key={resident.id}
+            data-station-resident={resident.id} data-resident-look={resident.look}
+            data-resident-walking={pose.walking} data-facing={pose.facing}
+            className={styles.resident}
+            style={{left:(pose.x/720*100)+"%",top:(pose.y/400*100)+"%"}}
+            aria-label={(near?"Parler à ":"Approcher ")+resident.name}
+            disabled={disabled}
+            onClick={()=>talkToResident(resident.id)}>
+            <span className={styles.residentHead} aria-hidden="true"/>
+            <span className={styles.residentBody} aria-hidden="true"/>
+            <span className={styles.residentName}>{resident.name}</span>
+          </button>;
+        })}
         {room.id==="market"&&<span className={styles.vendor}
           style={{left:"50%",top:"63%"}} aria-hidden="true">
           Comptoir {counterNear?"· À PORTÉE":"· APPROCHER"}
@@ -208,7 +259,15 @@ export default function StationInteriorTraverseV7({
     <p className={styles.help}>Déplace le Yautja avec les flèches, ZQSD/WASD, une manette ou les commandes tactiles.
       Approche une porte avant d'entrer. Tu peux aussi toucher son nom pour marcher jusqu'à elle,
       puis confirmer l'entrée. La position exacte n'est pas un checkpoint de campagne.</p>
-    {guidance&&<p className={styles.guidance} role="status">{guidance}</p>
+    {guidance&&<p className={styles.guidance} role="status">{guidance}</p>}
+    {activeResident&&<section className={styles.dialogue} role="dialog"
+      aria-label={"Conversation avec "+activeResident.name} data-station-dialogue={activeResident.id}>
+      <strong>{activeResident.name} · {activeResident.role}</strong>
+      {activeResident.lines.map((line,i)=><p key={i}>{line}</p>)}
+      <button type="button" onClick={()=>{setSpeakingTo(null);stage.current?.focus({preventScroll:true});}}>
+        Terminer la conversation
+      </button>
+    </section>}
     <div className={styles.controls} aria-label="Déplacement à pied dans la station">
       {(["left","up","down","right"] as const).map(direction=><button key={direction}
         type="button" disabled={disabled}
