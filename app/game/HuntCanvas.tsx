@@ -12267,6 +12267,7 @@ function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, d
   }
   if (frame.events.includes("plate-pressed")) queueSound(state, "enemy-alert");
   if (frame.events.includes("door-opened")) announce(state, "Plaque enfoncée : la porte scellée s’ouvre.", 2.6, "tactical");
+  if (frame.events.includes("pressure-sealed")) announce(state, "Vanne de secours fermée : fuite atmosphérique colmatée.", 3.2, "tactical");
   if (frame.events.includes("gate-opened")) announce(state, "La grille de l’enclos se lève.", 2.4, "tactical");
   if (frame.events.includes("sink-max")) announce(state, "Le sable t’avale : saute pour t’en arracher.", 2.4, "tactical");
   if (frame.events.includes("gust")) announce(state, "Rafale : tiens-toi au sol.", 1.4, "routine");
