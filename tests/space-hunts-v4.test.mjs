@@ -6,6 +6,7 @@ import { playShipAcquisitionV161 } from "./helpers/ship-receipt-v161.mjs";
 
 const qa = homeworldSceneSsrV78();
 const catalog = qa.load("app/game/systems/spaceHuntSitesV4.ts");
+const trophyHunts = qa.load("app/game/systems/trophyWallHuntsV5.ts");
 const playable = qa.load("app/game/systems/spaceHuntPlayableV4.ts");
 const hunts = qa.load("app/game/systems/spaceHuntCampaignV4.ts");
 const routes = qa.load("app/game/systems/spaceRoutesV159.ts");
@@ -86,8 +87,8 @@ function successfulReport(site, sequence) {
   };
 }
 
-test("all 19 space hunt sites use real systems, bodies and already registered ecology V8 sprites", () => {
-  assert.equal(catalog.SPACE_HUNT_SITES_V4.length, 19);
+test("original space sites plus all trophy-skull analogues use real systems and preexisting V8 fauna", () => {
+  assert.equal(catalog.SPACE_HUNT_SITES_V4.length, 19 + trophyHunts.TROPHY_WALL_HUNTS_V5.length);
   assert.deepEqual(catalog.auditSpaceHuntSitesV4(), []);
   const ids = new Set();
   for (const site of catalog.SPACE_HUNT_SITES_V4) {
@@ -102,7 +103,7 @@ test("all 19 space hunt sites use real systems, bodies and already registered ec
   assert(catalog.SPACE_HUNT_SITES_V4.some(x => x.kind === "memory"));
 });
 
-test("19 playable levels reuse genuine HuntCanvas host missions with compatible, validated geometry", () => {
+test("all playable levels reuse genuine HuntCanvas host missions with compatible, validated geometry", () => {
   for (const site of catalog.SPACE_HUNT_SITES_V4) {
     const p = playable.createPlayableSpaceHuntV4(site.id, 1);
     assert(p, site.id);
