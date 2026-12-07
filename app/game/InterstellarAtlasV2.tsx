@@ -5,18 +5,20 @@
 import { useMemo, useState } from "react";
 import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
 import { WAR_PLANETS_V96 } from "./systems/clanWarPlanetsV96";
+import { SPACE_HUNT_SITES_V4 } from "./systems/spaceHuntSitesV4";
 import { SHIP_CATALOGUE, shipTopAssetPath } from "./shipCatalogue";
 import { GAME_RESERVE_CATALOGUE_V109 } from "./systems/gameReserveExpeditionV109";
 import { GAME_RESERVE_GRAND_CATALOGUE } from "./systems/gameReserveGrandHunt";
 import { INTERSTELLAR_TEMPORAL_RULES_V2 } from "./systems/interstellarTrafficV2";
 import styles from "./InterstellarAtlasV2.module.css";
 
-type Tab = "flottes" | "fronts" | "reserves" | "stations" | "chronologie";
+type Tab = "chasses" | "flottes" | "fronts" | "reserves" | "stations" | "chronologie";
 
 export interface InterstellarAtlasV2Props {
   onOpenClanWar?: (planetId?: string) => void;
   onOpenReserveDossier?: () => void;
   onLocateStation: (systemId: string, bodyId: string) => void;
+  onLocateHunt?: (systemId: string, bodyId: string) => void;
   activeReserveId?: string | null;
   confirmedYear?: number | null;
 }
@@ -44,6 +46,7 @@ export default function InterstellarAtlasV2({
   onOpenClanWar,
   onOpenReserveDossier,
   onLocateStation,
+  onLocateHunt,
   activeReserveId,
   confirmedYear,
 }: InterstellarAtlasV2Props) {
@@ -78,6 +81,7 @@ export default function InterstellarAtlasV2({
       </header>
       <div role="tablist" className={styles.tabs} aria-label="Catégories de l’atlas interstellaire">
         {([
+          ["chasses", "Sites de chasse"],
           ["flottes", "Flottes Yautja"],
           ["fronts", "Guerre des clans"],
           ["reserves", "Réserves de chasse"],
@@ -90,6 +94,35 @@ export default function InterstellarAtlasV2({
           </button>
         ))}
       </div>
+
+      {tab === "chasses" && (
+        <div role="tabpanel" className={styles.content} data-theatre-hunts>
+          <p>Les {SPACE_HUNT_SITES_V4.length} chasses spatiales sont des activités du moteur de combat 2D.
+            Les lieux de planète, station et épave sont des instances du jeu ;
+            les souvenirs de films sont des simulations de biomask, pas des réécritures de la chronologie.</p>
+          <div className={styles.grid}>
+            {SPACE_HUNT_SITES_V4.map(site => {
+              const system = GALAXY_SYSTEM_REGISTRY.find(item => item.id === site.systemId);
+              return <article key={site.id} className={styles.item} data-space-hunt-archive={site.id}>
+                <span className={styles.stationMark} aria-hidden="true">{site.kind === "memory" ? "⌁" :
+                  site.kind === "planet" ? "◉" : site.kind === "derelict" ? "◇" : "⌖"}</span>
+                <div>
+                  <h3>{site.title}</h3>
+                  <small>{site.location} · {system?.name ?? site.systemId}</small>
+                  <p>{site.description}</p>
+                  <small>Menace {site.difficulty}/4 · {site.kind === "memory"
+                    ? "Épreuve d'archive" : site.kind === "planet"
+                      ? "Planète du registre" : site.kind === "station" ? "Station" : "Épave originale"}</small>
+                  <button type="button" disabled={!onLocateHunt}
+                    onClick={() => onLocateHunt?.(site.systemId, site.anchorBodyId)}
+                    data-locate-space-hunt={site.id}>Voir cette chasse sur la carte stellaire</button>
+                </div>
+              </article>;
+            })}
+          </div>
+          <p className={styles.caution}>Un site éloigné exige le vrai voyage V159. Un contrat en orbite demande un balayage ou un relevé de station et une approche réelle ; aucun passage instantané.</p>
+        </div>
+      )}
 
       {tab === "flottes" && (
         <div role="tabpanel" className={styles.content} data-theatre-fleets>
