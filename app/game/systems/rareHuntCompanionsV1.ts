@@ -33,7 +33,7 @@ export const RARE_HUNT_COMPANIONS_V1 = [
     discipline: "Confinement, extraction et traque sous pression",
     description: "Un autre Yautja, gardien de mémoires du rite de confinement, cherche les traces d'une infestation. Son lien à Wolf est un serment original du jeu, jamais une filiation historique établie. Wolf reste mort.",
     health: 155, attack: { damage: 12, cooldown: 1.5 },
-    appearance: { bodyMorphId: "elder", skinId: "ashen-mottle", armorTintId: "gunmetal",
+    appearance: { bodyMorphId: "classic", skinId: "ashen-mottle", armorTintId: "gunmetal",
       dreadStyleId: "veteran", armorStyleId: "classic", laserColorId: "cyan" },
     loadout: { armorId: "hunter", weaponIds: ["combistick", "wristblades"],
       gearIds: ["motion-sensor", "snare"] },
@@ -80,7 +80,7 @@ export function rareHuntLoadoutV1(id: RareHuntCompanionIdV1): Loadout {
   const rare = rareHuntCompanionProfileV1(id)!;
   return {
     armorId: rare.loadout.armorId,
-    weaponIds: [...rare.loadout.weaponIds],
-    gearIds: [...rare.loadout.gearIds],
+    weaponIds: [rare.loadout.weaponIds[0], rare.loadout.weaponIds[1]],
+    gearIds: [rare.loadout.gearIds[0], rare.loadout.gearIds[1]],
   };
 }
