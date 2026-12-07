@@ -1398,6 +1398,7 @@ export default function GalaxyMapPanel({
                 onLocateHunt={locateSpaceHuntSite}
                 activeReserveId={activeReserveId}
                 confirmedYear={confirmedYear}
+                boardingClosuresV9={orbitalLog?.routes.boardingClosuresV9}
               />
             </Suspense>
           )}
