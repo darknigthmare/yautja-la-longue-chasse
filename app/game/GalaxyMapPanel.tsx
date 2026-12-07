@@ -57,10 +57,14 @@ import {
 import {
   SPACE_ROUTES_V159,
   SPACE_ROUTE_TYPES_V159,
-  planSpaceRouteV159,
-  spaceSystemNameV159,
+    spaceSystemNameV159,
 } from "./systems/spaceRoutesV159";
 import strategicStyles from "./GalaxyStrategicV1.module.css";
+import {
+  planSpaceCourseV3,
+  SPACE_COURSE_PREFERENCES_V3,
+  type SpaceCoursePreferenceV3,
+} from "./systems/spaceItineraryProfilesV3";
 import type { InterstellarTrafficV2 } from "./systems/interstellarTrafficV2";
 import {
   movingTrafficForV3,
@@ -318,6 +322,7 @@ export default function GalaxyMapPanel({
   const [flightMessage, setFlightMessage] = useState("Pilotage manuel");
   const [orbitalMessage, setOrbitalMessage] = useState<string | null>(null);
   const [mapZoom, setMapZoom] = useState(1.15);
+  const [coursePreference, setCoursePreference] = useState<SpaceCoursePreferenceV3>("rapide");
   const [showTheatre, setShowTheatre] = useState(false);
   const [selectedTrafficId, setSelectedTrafficId] = useState<string | null>(null);
   const [trafficMessage, setTrafficMessage] = useState<string | null>(null);
@@ -467,7 +472,7 @@ export default function GalaxyMapPanel({
     ? previewSystem?.id ?? null
     : null;
   const itinerary = routeOrigin && routeDestination
-    ? planSpaceRouteV159(routeOrigin, routeDestination)
+    ? planSpaceCourseV3(routeOrigin, routeDestination, coursePreference)
     : null;
   const orbitalDenial = orbitalLog && (
     orbitalLog.ship.docked || !orbitalLog.ship.owned ? orbitalLog.ship.reason ?? "Vaisseau personnel requis."
@@ -1093,6 +1098,7 @@ export default function GalaxyMapPanel({
               traffic={traffic}
               selectedTrafficId={selectedTrafficId}
               onTrafficSelect={traceTraffic}
+              preferredRoutes={new Set(itinerary?.segments.map(segment => segment.route.id) ?? [])}
             />
           ) : previewBody ? (
             <PlanetDossier
@@ -1245,12 +1251,25 @@ export default function GalaxyMapPanel({
                   (orbitalLog.routes.trip ? " · trajet en cours vers " + spaceSystemNameV159(orbitalLog.routes.trip.toSystemId) : "")
                 : "Cartographie consultative · la prise de route exige une coque personnelle acquise."}
             </p>
+            {routeOrigin && routeDestination && (
+              <label className={strategicStyles.coursePicker}>
+                Priorité du trajet
+                <select value={coursePreference} aria-label="Type d'itinéraire interstellaire"
+                  onChange={event => setCoursePreference(event.target.value as SpaceCoursePreferenceV3)}>
+                  {(Object.keys(SPACE_COURSE_PREFERENCES_V3) as SpaceCoursePreferenceV3[]).map(mode => (
+                    <option key={mode} value={mode}>{SPACE_COURSE_PREFERENCES_V3[mode].label}</option>
+                  ))}
+                </select>
+                <small>{SPACE_COURSE_PREFERENCES_V3[coursePreference].description}</small>
+              </label>
+            )}
             {itinerary && routeOrigin && routeDestination && (
               <p className={strategicStyles.description} data-galaxy-itinerary>
                 {routeOrigin === routeDestination
                   ? "Système actuel : aucune liaison interstellaire nécessaire."
                   : "Itinéraire prévisionnel : " + itinerary.segments.length + " liaisons, " +
-                    itinerary.legs + " étapes de base. " +
+                    itinerary.legs + " étapes de base, " + itinerary.hazardousSegments +
+                    " liaisons exposées. " +
                     itinerary.segments.map(segment =>
                       spaceSystemNameV159(segment.toSystemId) + " (" + SPACE_ROUTE_TYPES_V159[segment.route.type].label + ")",
                     ).join(" → ") + ". Passage à engager dans le poste de route ci-dessous."}
@@ -1421,6 +1440,7 @@ function SpatialMap({
   traffic,
   selectedTrafficId,
   onTrafficSelect,
+  preferredRoutes,
 }: {
   level: GalaxyNavigationState["level"];
   items: readonly GalaxyNavigationItem[];
@@ -1434,6 +1454,7 @@ function SpatialMap({
   traffic: readonly MovingSpaceContactV3[];
   selectedTrafficId: string | null;
   onTrafficSelect: (contact: InterstellarTrafficV2) => void;
+  preferredRoutes: ReadonlySet<string>;
 }) {
   const lanes: Array<{
     id: string;
@@ -1456,11 +1477,16 @@ function SpatialMap({
       const to = positions.get(secondId);
       if (!from || !to) continue;
       const id = [firstId, secondId].sort().join(":") + ":" + route.type;
-      if (seen.has(id)) continue;
+      if (seen.has(id)) {
+        const previous = lanes.find(lane => lane.id === id);
+        if (previous && preferredRoutes.has(route.id)) previous.selected = true;
+        continue;
+      }
       seen.add(id);
       lanes.push({
         id, from, to, type: route.type,
-        selected: activeItem?.id === firstId || activeItem?.id === secondId,
+        selected: preferredRoutes.has(route.id) ||
+          activeItem?.id === firstId || activeItem?.id === secondId,
       });
     }
   }
