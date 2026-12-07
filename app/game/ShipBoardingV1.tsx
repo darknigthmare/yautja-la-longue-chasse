@@ -18,6 +18,7 @@ import {
 } from "./systems/shipBoardingEscapeV9";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
 import type { ShipId } from "./shipCatalogue";
+import type { ShipBoardingTerrainSnapshotV12 } from "./systems/shipBoardingContinuityV12";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
 const ShipBoardingEscapeV9 = lazy(() => import("./ShipBoardingEscapeV9"));
@@ -77,6 +78,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const [phase, setPhase] = useState<Phase>("briefing");
   const [approach, setApproach] = useState<ShipBoardingApproachV9>("furtif");
   const [returnModeV10,setReturnModeV10] = useState<"intact"|"sabotage">("intact");
+  const [terrainAtVictoryV12,setTerrainAtVictoryV12]=useState<ShipBoardingTerrainSnapshotV12|null>(null);
   const approachMission = useMemo(() => tuneShipBoardingApproachV9(mission,approach),[mission,approach]);
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -155,7 +157,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
             controlBindings={props.controlBindings} huntAccessibility={props.huntAccessibility}
             reducedGore={props.reducedGore ?? false} screenShake={props.screenShake ?? true}
             highContrastVision={props.highContrastVision ?? false}
-            onSound={props.onSound} onMusicContext={props.onMusicContext} onFinish={finish} onAbort={abort} />
+            onSound={props.onSound} onMusicContext={props.onMusicContext} onFinish={finish} onAbort={abort}
+            onBoardingTerrainV12={setTerrainAtVictoryV12} />
         </Suspense>
       </div>
     </section>;
@@ -189,6 +192,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       <Suspense fallback={<p role="status">Activation de la surcharge, ouverture des issues de secours…</p>}>
         <ShipBoardingEscapeV9 key={returnModeV10} plan={interior} approach={approach}
           mode={returnModeV10} pressurePrimitives={level.terrain?.primitives}
+          initialTerrainV12={terrainAtVictoryV12}
           personalShipId={props.personalShipId}
           reducedMotion={props.reducedMotion ?? false}
           interactButton={props.huntAccessibility?.gamepadButtons.interact ?? 1}
