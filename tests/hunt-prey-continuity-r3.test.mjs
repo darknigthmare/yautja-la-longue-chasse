@@ -46,6 +46,10 @@ test("R3 stable target identity survives a new attempt; forged and future record
   }
   assert.equal(domain.normalizePreyContinuityV1(undefined,reference.targetId,3), null,
     "legacy saves do not invent targets");
+  assert.equal(domain.preyContinuityEnabledV1("jungle-vey"), true);
+  assert.equal(domain.preyContinuityEnabledV1("ice-cryostalker"), true);
+  assert.equal(domain.preyContinuityEnabledV1("volcano-bad-blood"), false);
+  assert.equal(domain.preyContinuityEnabledV1("ruins-ancient-guardian"), false);
 });
 
 test("R3 fleeing is announced and takes real simulation time; only authored species flee", () => {
