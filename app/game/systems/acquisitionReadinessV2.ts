@@ -7,8 +7,10 @@ import { historicalYoungBloodV1, historicalYoungBloodGateV1 } from "./historical
 import { galacticChronologyV1 } from "./galacticChronologyV1";
 import { HOUND_KENNEL_ADOPTION_PRICE_V147 } from "./houndKennelV147";
 import { HOUNDS_MAX_V147, isFutureHuntingHoundsV147, normalizeHuntingHoundsV147 } from "./huntingHoundsV147";
-import { inspectMobilityLedger, mobilityCampaignEligible } from "./mobility/ledger";
-import { mobilityDefinition, mobilityRankIndex } from "./mobility/catalogue";
+import { inspectMobilityLedger, mobilityCampaignEligible, mobilitySerpentHuntOffer,
+  mobilitySandSkimmerProof, mobilityTrophyHallOffer, SERPENT_HUNT_BIKE_V1,
+  TROPHY_HALL_REFIT_MARKS } from "./mobility/ledger";
+import { mobilityDefinition, mobilityRankIndex, SAND_SKIMMER_MODEL, TROPHY_CARRIER_MODEL } from "./mobility/catalogue";
 import { inspectMountsV153 } from "./mobility/mountsV153";
 import { normalizeResidenceV149, isFutureResidenceV149, houseV149, rankAtLeastV149 } from "./residenceV149";
 import { inspectClanShipOperations, CLAN_SHIP_RECRUITS } from "./clanShipOperations";
@@ -135,7 +137,31 @@ export function acquisitionReadinessV2(
     const mobility = inspectMobilityLedger(save.mobilityV1, save.createdAt);
     if (badSave(mobility.status)) return gate("unverifiable",
       "Registre de mobilité incompatible : pas de vente ni de récompense supposée.");
+    // A purchased hoverbike may still receive Sevrak's loyalty recognition
+    // without creating a second vehicle. Check its unique reward receipt first.
+    if (entry.id === SERPENT_HUNT_BIKE_V1 && route.way === "reward") {
+      if (mobility.state?.serpentHuntRewardV1) return gate("acquired",
+        "Le serment de Sevrak a déjà été reconnu une seule fois, sans dupliquer le véhicule.");
+      const offer = mobilitySerpentHuntOffer(save, mobility.state);
+      if (!offer.eligible) return gate("blocked", offer.reason);
+      return gate("needs-location", offer.reason +
+        " Présente le serment et le véhicule au comptoir des Forges pour inscrire le reçu unique.");
+    }
     if (entry.owned) return gate("acquired", "Engin personnel déjà inscrit au garage, état et modules conservés.");
+    if (entry.id === SAND_SKIMMER_MODEL && route.way === "quest") {
+      if (!mobility.state?.circulationPermit) return gate("blocked", "Permis de conduite requis pour la remise du Skimmer.");
+      const proof = mobilitySandSkimmerProof(save);
+      if (!proof) return gate("blocked",
+        "Chasse Serekh-9 et mandibules de la Matriarche réellement présentées avant la remise.");
+      return gate("needs-location", "Rapporter les preuves au comptoir pour recevoir le Skimmer une seule fois.");
+    }
+    if (entry.id === TROPHY_CARRIER_MODEL && route.way === "quest") {
+      const offer = mobilityTrophyHallOffer(save, mobility.state);
+      if (offer.trophyId === null) return gate("blocked", offer.reason);
+      return gate("needs-location",
+        "Trophée exposé et devis " + TROPHY_HALL_REFIT_MARKS +
+        " marques reconnus. Se rendre dans la Salle des trophées de son vaisseau personnel.");
+    }
     if (route.way === "shop") {
       const model = mobilityDefinition(entry.id);
       if (!model?.shopEnabled || model.acquisitionMode !== "purchase" || model.purchasePrice === null)
