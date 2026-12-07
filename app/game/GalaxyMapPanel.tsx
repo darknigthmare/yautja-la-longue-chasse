@@ -61,7 +61,14 @@ import {
   spaceSystemNameV159,
 } from "./systems/spaceRoutesV159";
 import strategicStyles from "./GalaxyStrategicV1.module.css";
-import { interstellarTrafficForV2, type InterstellarTrafficV2 } from "./systems/interstellarTrafficV2";
+import type { InterstellarTrafficV2 } from "./systems/interstellarTrafficV2";
+import {
+  movingTrafficForV3,
+  trafficWatchForV3,
+  SPACE_TRAFFIC_INTERACTION_RANGE_V3,
+  SPACE_TRAFFIC_SHADOW_STEPS_V3,
+  type MovingSpaceContactV3,
+} from "./systems/spaceTrafficPatrolV3";
 import type { SpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import orbitalStyles from "./OrbitalSignalsV175.module.css";
@@ -409,22 +416,37 @@ export default function GalaxyMapPanel({
   });
   const displayedSystemId = state.level === "system" ? selection.system?.id : null;
   const systemSignals = displayedSystemId && orbitalLog ? orbitalSignalsInV175(displayedSystemId) : [];
+  const patrolWatch = displayedSystemId
+    ? trafficWatchForV3(orbitalLog?.routes.trafficWatchV3, displayedSystemId, confirmedYear)
+    : null;
   const traffic = useMemo(() =>
     displayedSystemId && orbitalLog
-      ? interstellarTrafficForV2({
+      ? movingTrafficForV3({
           systemId: displayedSystemId,
           campaignOwner: orbitalLog.routes.ownerCreatedAt,
           confirmedYear,
-          voyageSequence: orbitalLog.routes.tripSequence,
-        })
+        }, orbitalLog.routes.trafficWatchV3)
       : [],
-    [displayedSystemId, orbitalLog?.routes.ownerCreatedAt, orbitalLog?.routes.tripSequence, confirmedYear],
+    [displayedSystemId, orbitalLog?.routes.ownerCreatedAt, orbitalLog?.routes.trafficWatchV3, confirmedYear],
   );
   const selectedTraffic = traffic.find(contact => contact.id === selectedTrafficId) ?? null;
+  const selectedTrafficReport = patrolWatch?.reports.find(report => report.id === selectedTrafficId) ?? null;
   const trafficNear = selectedTraffic
     ? isGalaxyFlightNear(flight.position,
-        galaxyFlightPointFromMapPosition({ x: selectedTraffic.x, y: selectedTraffic.y }, stageAspect), 4.5)
+        galaxyFlightPointFromMapPosition({ x: selectedTraffic.x, y: selectedTraffic.y }, stageAspect),
+        SPACE_TRAFFIC_INTERACTION_RANGE_V3)
     : false;
+  // A watching round can move the selected ship while the autopilot is approaching.
+  // Retarget its latest saved position rather than chasing an obsolete marker.
+  useEffect(() => {
+    const target = flightTargetRef.current;
+    const contact = target && traffic.find(candidate => candidate.id === target.id);
+    if (!target || !contact) return;
+    flightTargetRef.current = {
+      ...target,
+      position: galaxyFlightPointFromMapPosition({ x: contact.x, y: contact.y }, stageAspectRef.current),
+    };
+  }, [traffic]);
   const survey = displayedSystemId
     ? galaxySurveyRecordV1(orbitalLog?.routes.galaxySurveys, displayedSystemId)
     : null;
@@ -456,6 +478,7 @@ export default function GalaxyMapPanel({
   });
   const orbitalControlsDisabled = suspended || !!orbitalLog?.disabled || !!orbitalDenial;
   const surveyControlsDisabled = orbitalControlsDisabled || !orbitalLog || !displayedSystemId;
+  const trafficControlsDisabled = surveyControlsDisabled;
   const runSurveyPulse = () => {
     if (surveyControlsDisabled || !orbitalLog || !displayedSystemId || suspendedRef.current) return;
     const aspect = stageAspectRef.current;
@@ -484,6 +507,31 @@ export default function GalaxyMapPanel({
       flightHull: selectedShipId,
     });
     setSurveyMessage(result.message);
+  };
+
+  const advanceTrafficWatch = () => {
+    if (trafficControlsDisabled || !orbitalLog || !displayedSystemId || suspendedRef.current) return;
+    const result = orbitalLog.onAction({
+      kind: "traffic-watch",
+      systemId: displayedSystemId,
+      flightHull: selectedShipId,
+    });
+    setTrafficMessage(result.message);
+  };
+
+  const runTrafficCommand = (kind: "traffic-identify" | "traffic-hail" | "traffic-shadow") => {
+    if (trafficControlsDisabled || !orbitalLog || !displayedSystemId || !selectedTraffic || suspendedRef.current) return;
+    const aspect = stageAspectRef.current;
+    const flightPosition = flightRef.current.position;
+    const result = orbitalLog.onAction({
+      kind,
+      systemId: displayedSystemId,
+      contactId: selectedTraffic.id,
+      flightHull: selectedShipId,
+      position: { x: flightPosition.x / aspect, y: flightPosition.y },
+      aspect,
+    });
+    setTrafficMessage(result.message);
   };
 
   const keyboardFlightHelp = `Carte ${state.level}. Pilotage : ${controlActionShortcut("galaxy.flyLeft", controlBindings)}, ${controlActionShortcut("galaxy.flyRight", controlBindings)}, ${controlActionShortcut("galaxy.flyUp", controlBindings)}, ${controlActionShortcut("galaxy.flyDown", controlBindings)}. Cibles : ${controlActionShortcut("galaxy.previousTarget", controlBindings)} et ${controlActionShortcut("galaxy.nextTarget", controlBindings)}. Voyager : ${controlActionShortcut("galaxy.activate", controlBindings)}.`;
@@ -1088,16 +1136,30 @@ export default function GalaxyMapPanel({
                 <aside className={strategicStyles.trafficDetail} aria-label="Contact spatial sélectionné" data-traffic-dossier={selectedTraffic.id}>
                   <h3>{selectedTraffic.label}</h3>
                   <small>{selectedTraffic.faction} · {selectedTraffic.role} {selectedTraffic.rare ? "· anomalie rare" : ""}</small>
-                  <p>{trafficNear ? "Coque à portée de lecture optique." : "Contact distant : approche nécessaire avant le relevé."}</p>
+                  <p>{trafficNear ? "Coque à portée des capteurs de proximité." : "Contact distant : approche nécessaire avant le relevé."}</p>
+                  <p>{selectedTraffic.description}</p>
+                  <small>Veille {patrolWatch?.tick ?? 0} · {selectedTrafficReport?.identified ? "identifié" : "non identifié"}
+                    {" · "}Filature {selectedTrafficReport?.tracks ?? 0}/{SPACE_TRAFFIC_SHADOW_STEPS_V3}
+                    {selectedTrafficReport?.hailed ? " · appel effectué" : ""}
+                  </small>
                   <div className={strategicStyles.trafficActions}>
                     {!trafficNear && <button type="button" onClick={() => traceTraffic(selectedTraffic)}>Approcher</button>}
-                    <button type="button" disabled={!trafficNear} onClick={() => setTrafficMessage(selectedTraffic.description)}>
-                      Lire la télémétrie
-                    </button>
+                    <button type="button" data-traffic-identify
+                      disabled={trafficControlsDisabled || !trafficNear || !!selectedTrafficReport}
+                      onClick={() => runTrafficCommand("traffic-identify")}>Identifier</button>
+                    <button type="button" data-traffic-hail
+                      disabled={trafficControlsDisabled || !trafficNear || !selectedTrafficReport ||
+                        selectedTrafficReport.hailed || selectedTraffic.faction === "engineer"}
+                      onClick={() => runTrafficCommand("traffic-hail")}>Contacter</button>
+                    <button type="button" data-traffic-shadow
+                      disabled={trafficControlsDisabled || !trafficNear || !selectedTrafficReport ||
+                        selectedTrafficReport.tracks >= SPACE_TRAFFIC_SHADOW_STEPS_V3 ||
+                        selectedTrafficReport.lastTrackTick === (patrolWatch?.tick ?? 0)}
+                      onClick={() => runTrafficCommand("traffic-shadow")}>Suivre la trajectoire</button>
                     <button type="button" onClick={() => setSelectedTrafficId(null)}>Fermer</button>
                   </div>
                   {trafficMessage && <p role="status">{trafficMessage}</p>}
-                  <small>Observation sans abordage ni récompense. Les vraies prises passent par les contacts de route.</small>
+                  <small>Identification et filature consignées ; aucun abordage ambiant, butin ou achat fictif.</small>
                 </aside>
               )}
               {routeContact && orbitalLog?.routes.trip && (
@@ -1190,7 +1252,15 @@ export default function GalaxyMapPanel({
                     ? "Couloir interdit proche : les impulsions augmentent fortement la signature."
                     : "Impulsion directionnelle : révèle les corps et signaux proches de la coque."}
                 </p>
+                <div className={strategicStyles.statRow}>
+                  <span className={strategicStyles.stat}>Patrouilles : {traffic.length}</span>
+                  <span className={strategicStyles.stat}>Veille : {patrolWatch?.tick ?? 0}</span>
+                  <span className={strategicStyles.stat}>Contacts identifiés : {patrolWatch?.reports.length ?? 0}</span>
+                </div>
                 <div className={strategicStyles.surveyButtons}>
+                  <button type="button" className={strategicStyles.surveyButton}
+                    data-galaxy-patrol-watch disabled={trafficControlsDisabled}
+                    onClick={advanceTrafficWatch}>Avancer la veille des patrouilles</button>
                   <button type="button" className={strategicStyles.surveyButton}
                     data-galaxy-survey-pulse disabled={surveyControlsDisabled}
                     onClick={runSurveyPulse}>Émettre un balayage (+{surveyExposureCost})</button>
@@ -1303,7 +1373,7 @@ function SpatialMap({
   surveyedBodies: ReadonlySet<string>;
   zoom: number;
   zoomAnchor: GalaxyFlightPoint;
-  traffic: readonly InterstellarTrafficV2[];
+  traffic: readonly MovingSpaceContactV3[];
   selectedTrafficId: string | null;
   onTrafficSelect: (contact: InterstellarTrafficV2) => void;
 }) {
@@ -1396,7 +1466,8 @@ function SpatialMap({
           style={{ "--traffic-x": contact.x + "%", "--traffic-y": contact.y + "%" } as CSSProperties}
           onClick={() => onTrafficSelect(contact)}>
           {contact.shipId ? (
-            <img src={shipTopAssetPath(contact.shipId)} alt="" aria-hidden="true" />
+            <img src={shipTopAssetPath(contact.shipId)} alt="" aria-hidden="true"
+              style={{ transform: "rotate(" + contact.headingDegrees + "deg)" }} />
           ) : <span className={strategicStyles.trafficUnknown} aria-hidden="true">⌁</span>}
           <span className={strategicStyles.trafficLabel}>{contact.label}</span>
         </button>
