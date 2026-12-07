@@ -143,7 +143,7 @@ test("R4 a replayed/forged route cannot create a foreign campaign prey memory",(
 const huntSource=await readFile(new URL("../app/game/HuntCanvas.tsx",import.meta.url),"utf8");
 const native=await bundle(
   huntSource.replace("export default function HuntCanvas","function HuntCanvas")+"\n"+
-  'export {makeGameState,updateBoss,damageEnemy,resultFor,captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint};\n'+
+  'export {makeGameState,updateBoss,damageEnemy,playerScan,resultFor,captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint};\n'+
   'export {defaultSave,normalizeSave,applyMissionResult} from "./save";\n'+
   'export {MISSION_BY_ID} from "./data";',
   fileURLToPath(new URL("../app/game/HuntCanvas.tsx",import.meta.url))
@@ -266,4 +266,63 @@ test("R4 native net stops flight and warning clock until the target is released"
   f.state.elapsed=f.state.boss.restrainedUntil+.05;
   native.updateBoss(f.state,f.mission,"hunter",.05);
   assert.ok(f.state.preyFlightV1.elapsedSeconds>clock,"the same flight resumes after release");
+});
+
+
+test("R4 a historical marker requires an actual nearby biomask scan, never grants a trophy",()=>{
+  const route=domain.intersectorRouteForPreyR4("jungle-vey",6900);
+  assert.ok(route);
+  const old=domain.lastSeenPreyAfterRouteR4(route,route.destinationX);
+  assert.ok(old);
+  const point={x:old.worldX+53,y:584};
+  const input={
+    missionId:"jungle-vey",targetId:"trophy-vey",phase:"target",
+    lastSeen:old,targetAlreadyScanned:false,hunter:point,
+    bossWidth:106,floorY:624,scanRange:430,elapsedSeconds:25,
+  };
+  const signature=domain.oldPreyEvidenceScanR4(input);
+  assert.ok(signature);
+  assert.equal(signature.id,domain.OLD_PREY_EVIDENCE_ID_R4);
+  assert.equal(signature.kind,"signature");
+  assert.equal(signature.observedAt,25);
+  for(const change of [
+    {missionId:"ice-cryostalker"}, {targetId:"trophy-other"},
+    {phase:"tracking"}, {targetAlreadyScanned:true},
+    {hunter:{x:200,y:584}}, {scanRange:0},
+    {lastSeen:{...old,worldX:100}}, {elapsedSeconds:-1},
+  ]) assert.equal(domain.oldPreyEvidenceScanR4({...input,...change}),null,JSON.stringify(change));
+});
+
+test("R4 native historical evidence enters the existing wristcomp once, with zero free honor",()=>{
+  const route=domain.intersectorRouteForPreyR4("jungle-vey",6900);
+  const last=domain.lastSeenPreyAfterRouteR4(route,route.destinationX);
+  const memory=domain.preyContinuityFromContactV1({
+    targetId:"trophy-vey",sourceAttempt:0,active:false,alive:true,
+    escaped:true,health:19,maxHealth:100,x:route.destinationX,
+    patrolLeft:route.destinationX-800,patrolRight:route.destinationX+70,
+    floorOffset:0,anatomyLoss:20,escapeCount:1,scanned:true,
+    observedAt:"2026-12-07T22:10:00.000Z",lastSeenR4:last,
+  });
+  const f=makeHunt(1,memory);
+  const markerX=last.worldX+f.state.boss.width/2;
+  f.state.phase="target";
+  f.state.boss.active=false;
+  f.state.player.x=markerX-f.state.player.width/2;
+  f.state.player.y=f.state.world.floorY-f.state.player.height;
+  f.state.player.scanCooldown=0;
+  const scans=f.state.scans,honor=f.state.honor,trophies=f.state.regularTrophyDrops.length;
+  native.playerScan(f.state,f.mission);
+  assert.ok(f.state.wristcomp.journal.some(x=>x.id===domain.OLD_PREY_EVIDENCE_ID_R4),
+    "the active hunt really recorded the examined last-known location");
+  assert.equal(f.state.scans,scans,"historical evidence is not a new target scan");
+  assert.equal(f.state.honor,honor,"a repeat of old evidence awards no honor");
+  assert.equal(f.state.regularTrophyDrops.length,trophies,"no artificial trophy");
+  f.state.player.scanCooldown=0;
+  native.playerScan(f.state,f.mission);
+  assert.equal(f.state.wristcomp.journal.filter(x=>x.id===domain.OLD_PREY_EVIDENCE_ID_R4).length,1,
+    "the already examined marker cannot be duplicated in the wristcomp");
+  const archive=native.serializeActiveHuntCheckpoint(native.captureCheckpoint(f.state,"resume"),1);
+  assert.ok(archive);
+  assert.ok(native.deserializeActiveHuntCheckpoint(archive),
+    "the existing active-hunt codec accepts the historical evidence entry");
 });
