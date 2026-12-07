@@ -6,6 +6,7 @@ import { build } from "esbuild";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const bundle = await build({ stdin: {
   contents: `export * from './app/game/systems/shipBoardingV1';
+export * from './app/game/systems/shipBoardingResolutionV2';
 export { validateHuntCustomLevelV1, huntCustomLevelFingerprintV1 } from './app/game/systems/huntCustomLevelV1';
 export { safeCheckpointPositions, safeObjectiveGroundPositions } from './app/game/systems/worldBlueprints';
 export { ENEMY_V7_IDS_BY_WAVE, isEnemyV7RosterEncounter, enemyV7ForWave } from './app/game/enemyRosterV7';
@@ -250,4 +251,29 @@ test("real boarding alerts and airlock vitals are carried without changing legac
     outcome: "success", honorEvents: [], boardingHostileAlertsV2: -1,
     boardingExitVitalsV2: { health: Infinity, maxHealth: 100, energy: 20, maxEnergy: 30 },
   }, "attack"), { outcome: "captured", dishonour: 0 });
+});
+
+test("each authored ship class has a traversable normal return to its actual first airlock", () => {
+  for (const shipClassId of CLASS_IDS) for (const seed of [0, 7, 42, 1337, 20261207]) {
+    const built = m.createShipBoardingV1({ direction: "attack", shipClassId, seed });
+    for (const approach of ["stealth", "assault"]) {
+      let state = m.prepareBoardingReturnV2(built.briefing.decks, seed, approach, 0,
+        { health: 100, maxHealth: 100, energy: 100, maxEnergy: 100 });
+      assert.equal(state.route.at(-1).kind, "airlock");
+      for (let frame = 0; frame < 3000 && state.status === "running"; frame++) {
+        state = m.stepBoardingEscapeV2(state, { forward: true, sprint: true, interact: true }, .1);
+      }
+      assert.equal(state.status, "docked", shipClassId + " / " + seed + " / " + approach);
+      assert.equal(m.boardingEscapeDockedV2(state), true);
+    }
+  }
+});
+
+test("stealth does not create artificial patrol damage before an actual raised alarm", () => {
+  const built = m.createShipBoardingV1({ direction: "attack", shipClassId: CLASS_IDS[0], seed: 33 });
+  const clean = m.prepareBoardingReturnV2(built.briefing.decks, 33, "stealth", 0);
+  assert.deepEqual(clean.hazards, []);
+  const alerted = m.prepareBoardingReturnV2(built.briefing.decks, 33, "stealth", 3);
+  assert.ok(alerted.hazards.every(x => ["security", "bulkhead", "sentry"].includes(x.kind)));
+  assert.equal(alerted.hostileAlerts, 3);
 });

@@ -140,3 +140,18 @@ test("a forged docked flag cannot skip the return route or mint a captured ship"
   assert.throws(() => m.resolveBoardingDepartureV2(base, "sabotage", "assault",
     { ...sabotage, status: "docked" }));
 });
+
+test("three sabotage methods use distinct clocks and hazards on the same original hull", () => {
+  const fast = m.prepareBoardingEscapeV2(DECKS, 42, "overload", "assault");
+  const planted = m.prepareBoardingEscapeV2(DECKS, 42, "charges", "assault");
+  const delayed = m.prepareBoardingEscapeV2(DECKS, 42, "delayed", "assault");
+  assert.ok(fast.secondsTotal < planted.secondsTotal);
+  assert.ok(planted.secondsTotal < delayed.secondsTotal);
+  assert.ok(fast.hazards.some(x => x.id === "reactor-seal"));
+  assert.equal(planted.hazards.some(x => x.id === "reactor-seal"), false);
+  assert.equal(delayed.hazards.some(x => x.id === "reactor-seal"), false);
+  for (const state of [fast, planted, delayed]) {
+    assert.equal(new Set(state.hazards.map(x => x.id)).size, state.hazards.length);
+    assert.ok(state.hazards.every(x => x.at > state.route[0].to && x.at < state.route.at(-1).from));
+  }
+});

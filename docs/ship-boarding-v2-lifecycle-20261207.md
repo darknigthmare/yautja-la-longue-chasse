@@ -165,3 +165,15 @@ Le résultat de mission vérifie maintenant la progression physique jusqu'à
 la dernière unité du parcours, la validité des bornes de route et un chasseur
 vivant. Un simple `status: "docked"` fabriqué ou transmis trop tôt ne suffit
 plus à enregistrer une capture ou destruction. Test négatif dédié.
+
+## V2.8 — matrice de vérification spatiale
+
+Les nouveaux tests parcourent chaque classe d'appareil et plusieurs
+graines pour vérifier le retour réel au sas, sans se limiter à une
+fixture unique. Ils vérifient également que le mode furtif n'invente
+pas de dangers après une chasse sans alerte réellement relevée, et
+que les trois sabotages n'utilisent ni le même temps ni les mêmes
+risques de réacteur.
+
+Ces assertions de simulation ne remplacent pas un parcours navigateur,
+un contrôle de collision dans HuntCanvas ou une revue artistique.
