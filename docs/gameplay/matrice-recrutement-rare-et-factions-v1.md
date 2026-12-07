@@ -49,7 +49,7 @@ Le dépôt possède de nombreux noms dans app/game/catalogueRoster.ts / app/game
 | Enforcer Predator et homologues de comics | acteur d'une enquête, renfort de mandat, spécialiste temporaire ; devenir unité elite uniquement si contexte vérifié | autonomie, droit de juridiction, chronologie et continuité |
 | Bad Blood Predator de comics | ennemi, patron de réseau, contrat de circonstance, adversaire du Tribunal | hostilité et loyauté incompatibles avec une escouade ordinaire honorable |
 | Chefs de clan, Elders et rois | patron, mentor, donneur de rite, allié ponctuel | un chef ne devient pas subordonné permanent après un paiement |
-| Chasseurs des films morts à l'écran | archives du biomask, simulacres, reconstitutions, The PIT | pas de résurrection en campagne canonique |
+| Chasseurs des films morts à l'écran | archives du biomask, reconstitutions, The PIT, **ou recrutement d'un héritier/compagnon de tribu ORIGINAL à identité distincte** | le personnage canonique ne ressuscite pas ; parenté/héritage original doit être signalé, vengeance soumise au code |
 | Chasseurs vivants et libres d'une œuvre sourcée | pacte ou mission unique possible après examen | continuité, distance, caractère, présence et motivation à prouver |
 | Unités NECA / skins PHG originaux | variantes/archétypes inspirés, si source licenciée et identité certifiée | la figurine ou la cosmétique ne prouve pas une existence distincte |
 | Unités originales du jeu (nouveau roster) | recrutement commun/spécialiste/élite selon arborescences | doivent avoir ID unique, source originale, classe et gameplay validé |
@@ -109,3 +109,23 @@ La matrice n'altère pas les mécaniques juridiques existantes. Les cas « condi
 - Tests de non-régression obligatoires sur companionResidence.ts, clanShipOperations.ts, huntingHoundsV147.ts, mobility/ledger.ts, mountsV153.ts, justice.ts, honorTribunalV147.ts et save.ts.
 
 Document de référence principal : [Écosystème de propriété et personnalisation V1](ecosysteme-propriete-recrutement-personnalisation-v1.md). Plan de production détaillé : [CSV de 83 tâches](plan-production-ecosysteme-v1.csv).
+
+## I. V2 — Héritiers et loyauté de tous les compagnons
+
+### Révision essentielle des candidats décédés
+
+La mort confirmée d'un Yautja connu peut ouvrir une **quête d'héritier original** :
+1. Référence historique sourcée (œuvre, scène, continuité et issue).
+2. Nouvel individu inédit (`successorId`), issu de la **même tribu si le lore le permet**, ou associé par vœu de chasse/rite, sans affirmer une parenté biologique inconnue.
+3. Recrutement conditionnel : rumeur, entretien, premier contrat, confiance de clan, puis série de quêtes personnelles.
+4. Motif variable : vengeance fondée sur la preuve, restitution de biomask, réparation d'une faute, récupération d'armes, protection des survivants, reconnaissance de l'adversaire qui a gagné loyalement.
+5. Issue non prédéterminée : serment de chasse, partenaire indépendant, lien brisé, poursuite criminelle, condamnation ou réhabilitation si les conditions réelles l'autorisent.
+6. L'original **ne revient pas à la vie** dans la campagne. Son look n'est pas copié à 100 % : l'héritier garde silhouette, voix, visage, rang et marques propres.
+
+### Quêtes personnelles inspirées du principe des missions de loyauté Mass Effect
+
+Toutes les **recrues Acolytes originales** et tous les **compagnons nommés réellement recrutables**, y compris les figures sourcées encore vivantes, obtiennent des arcs originaux d'au moins six étapes conçues : piste personnelle, devoir de clan, chasse problématique, désaccord, résolution par mission/duel, épilogue. Pour un vétéran, parler de **compagnon** plutôt que « novice » ; pour les chiens, utiliser le lien animal existant et non des dialogues humains.
+
+**Conséquence d'alignement** : un Enforcer sous mandat n'est pas tenu d'aider à la vengeance hors code ; un Bad Blood peut offrir une vengeance clandestine mais n'obtient pas une loyauté éternelle ; un Chasseur peut considérer qu'une proie mortelle vaincue loyalement mérite le respect. L'exil ou l'accusation ne sont pas un statut Bad Blood automatique.
+
+**Catalogues** : [8 héritiers](arcs-heritage-v2.json), [12 compagnons/Acolytes](arcs-loyaute-compagnons-v2.json), [index](acolytes-quetes-loyaute-v2.json) et [bible complète](acolytes-loyaute-heritage-narration-v2.md). Tous les arcs ont le statut **design-only** : les détails de provenance devront être confirmés avant intégration.
