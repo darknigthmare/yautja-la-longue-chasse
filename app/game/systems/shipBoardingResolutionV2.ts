@@ -89,6 +89,10 @@ export interface BoardingEscapeStateV2 {
   hatchSeconds: number;
   hatchRequiredSeconds: number;
   hatchSealed: boolean;
+  /** Physical ship separation after cycling the hatch. The explosion timer
+   * stays live until the hunter ship is safely clear of the target hull. */
+  shipSeparation: number;
+  requiredSeparation: number;
   event: string;
 }
 export interface BoardingEscapeInputV2 {
@@ -239,6 +243,7 @@ export function prepareBoardingEscapeV2(
     hostileAlerts: Math.max(0, Math.min(10000, Math.floor(hostileAlerts) || 0)), cuttingSeconds: 0,
     secondsTotal, secondsLeft: secondsTotal,
     hatchSeconds: 0, hatchRequiredSeconds: 1.65, hatchSealed: false,
+    shipSeparation: 0, requiredSeparation: Math.round(320 + distance * .045),
     event: "Rejoins la console réelle des machines pour armer le sabotage. Le compte à rebours n'a pas commencé.",
   };
 }
@@ -280,6 +285,25 @@ export function stepBoardingEscapeV2(
 ): BoardingEscapeStateV2 {
   if (state.status !== "running" || !Number.isFinite(rawDt) || rawDt <= 0) return state;
   const dt = Math.min(rawDt, 0.15);
+  if (state.hatchSealed) {
+    // Movement no longer occurs inside the hostile hull. The pilot has boarded
+    // their own ship, disconnected the grapple and must initiate escape thrust.
+    // Time is still consumed: a ship that remains alongside the reactor dies.
+    const secondsLeft = state.mission === "sabotage" && state.sabotageArmed ?
+      Math.max(0, state.secondsLeft - dt) : 0;
+    if (state.mission === "sabotage" && secondsLeft <= 0) {
+      return { ...state, secondsLeft: 0, status: "lost",
+        event: "Le bâtiment explose avant que ton navire ne sorte du rayon de débris." };
+    }
+    const shipSeparation = Math.min(state.requiredSeparation,
+      state.shipSeparation + (input.forward ? (input.sprint ? 345 : 240) * dt : 0));
+    const safelyClear = shipSeparation >= state.requiredSeparation;
+    return {
+      ...state, secondsLeft, shipSeparation, status: safelyClear ? "docked" : "running",
+      event: safelyClear ? "Le navire franchit la distance de sécurité. Poussée stabilisée, route ouverte." :
+        "Amarres larguées. Maintiens D / → pour éloigner le navire de la coque hostile.",
+    };
+  }
   const secondsLeft = state.mission === "sabotage" && state.sabotageArmed ?
     Math.max(0, state.secondsLeft - dt) : state.mission === "sabotage" ? state.secondsLeft : 0;
   if (state.mission === "sabotage" && state.sabotageArmed && secondsLeft === 0) return { ...state, status: "lost", secondsLeft: 0,
@@ -434,8 +458,8 @@ export function stepBoardingEscapeV2(
       cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds,
       sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
       cuttingSeconds: 0, hatchSeconds, hatchSealed,
-      status: hatchSealed ? "docked" : "running",
-      event: hatchSealed ? "Sas pressurisé et verrouillé. Le chasseur embarque ; les amarres peuvent être larguées." :
+      status: "running",
+      event: hatchSealed ? "Sas pressurisé et verrouillé. Amarres larguées : propulse-toi hors du périmètre d'explosion." :
         "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
   }
   return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
@@ -475,6 +499,9 @@ export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {
     state.hatchSealed === true &&
     state.hatchSeconds >= state.hatchRequiredSeconds &&
     state.hatchRequiredSeconds >= 1 &&
+    Number.isFinite(state.requiredSeparation) && state.requiredSeparation >= 250 &&
+    Number.isFinite(state.shipSeparation) &&
+    state.shipSeparation >= state.requiredSeparation &&
     (state.mission !== "sabotage" || state.sabotageArmed);
 }
 
