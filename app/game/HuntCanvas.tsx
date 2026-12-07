@@ -12248,7 +12248,7 @@ function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, d
   const player = state.player;
   const runtime = state.customTerrainV1 ??= { state: createHuntTerrainStateV1(), footDepth: 0 };
   const frame = stepHuntTerrainV1(runtime.state, primitives, {
-    body: { x: player.x, y: player.y, width: player.width, height: player.height, grounded: player.grounded, velocityX: player.velocityX },
+    body: { x: player.x, y: player.y, width: player.width, height: player.height, grounded: player.grounded, velocityX: player.velocityX, velocityY: player.velocityY },
     floorY: state.world.floorY, elapsed: state.elapsed, deltaSeconds: delta });
   runtime.state = frame.state;
   runtime.footDepth = frame.footDepth;
@@ -12261,6 +12261,14 @@ function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, d
       player.y < platform.y + platform.height && player.y + player.height > platform.y + 1)) player.x += shove;
     if (frame.liftSpeed !== null) { player.velocityY = Math.min(player.velocityY, -frame.liftSpeed); player.grounded = false; }
     if (frame.fallCap !== null) player.velocityY = Math.min(player.velocityY, frame.fallCap);
+  }
+  if (frame.cabinSupported && !player.climbing) {
+    // The cabin has a real moving deck, not a rising wind column.
+    // Carry the hunter vertically in the fixed physics step and keep footing
+    // through the upper/lower dwell, until a jump or horizontal exit.
+    player.y += frame.carryY;
+    player.velocityY = 0;
+    player.grounded = true;
   }
   if (frame.ceilingY !== null && player.y < frame.ceilingY && player.y + player.height > frame.ceilingY + 8) {
     player.y = frame.ceilingY;
