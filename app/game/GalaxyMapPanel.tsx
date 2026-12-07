@@ -69,6 +69,12 @@ import {
   SPACE_TRAFFIC_SHADOW_STEPS_V3,
   type MovingSpaceContactV3,
 } from "./systems/spaceTrafficPatrolV3";
+import {
+  stationReconForV3,
+  stationReconStepsV3,
+  stationProfileV3,
+  STATION_RECON_RANGE_V3,
+} from "./systems/spaceStationOpsV3";
 import type { SpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import orbitalStyles from "./OrbitalSignalsV175.module.css";
@@ -479,6 +485,19 @@ export default function GalaxyMapPanel({
   const orbitalControlsDisabled = suspended || !!orbitalLog?.disabled || !!orbitalDenial;
   const surveyControlsDisabled = orbitalControlsDisabled || !orbitalLog || !displayedSystemId;
   const trafficControlsDisabled = surveyControlsDisabled;
+  const targetStation = state.level === "system" && previewBody?.bodyKind === "station"
+    ? previewBody : null;
+  const stationReceipt = targetStation
+    ? stationReconForV3(orbitalLog?.routes.stationReconV3, targetStation.id)
+    : null;
+  const stationSteps = targetStation ? stationReconStepsV3(targetStation.id) : [];
+  const stationStep = stationSteps[stationReceipt?.stage ?? 0];
+  const stationProfile = targetStation ? stationProfileV3(targetStation.id) : null;
+  const stationOutsideEra = !!stationProfile?.confirmedEra &&
+    (confirmedYear === null || confirmedYear < 2090 || confirmedYear > 2385);
+  const stationNear = !!stationStep && isGalaxyFlightNear(
+    flight.position, galaxyFlightPointFromMapPosition(stationStep.position, stageAspect), STATION_RECON_RANGE_V3,
+  );
   const runSurveyPulse = () => {
     if (surveyControlsDisabled || !orbitalLog || !displayedSystemId || suspendedRef.current) return;
     const aspect = stageAspectRef.current;
@@ -517,6 +536,18 @@ export default function GalaxyMapPanel({
       flightHull: selectedShipId,
     });
     setTrafficMessage(result.message);
+  };
+
+  const runStationRecon = () => {
+    if (trafficControlsDisabled || stationOutsideEra || !stationStep || !targetStation ||
+        !orbitalLog || !displayedSystemId || suspendedRef.current) return;
+    const aspect = stageAspectRef.current;
+    const { x, y } = flightRef.current.position;
+    const result = orbitalLog.onAction({
+      kind: stationStep.order, systemId: displayedSystemId, stationId: targetStation.id,
+      flightHull: selectedShipId, position: { x: x / aspect, y }, aspect,
+    });
+    setOrbitalMessage(result.message);
   };
 
   const runTrafficCommand = (kind: "traffic-identify" | "traffic-hail" | "traffic-shadow") => {
@@ -1224,6 +1255,33 @@ export default function GalaxyMapPanel({
                       spaceSystemNameV159(segment.toSystemId) + " (" + SPACE_ROUTE_TYPES_V159[segment.route.type].label + ")",
                     ).join(" → ") + ". Passage à engager dans le poste de route ci-dessous."}
               </p>
+            )}
+            {targetStation && (
+              <section className={strategicStyles.stationRecon} aria-label={"Reconnaissance orbitale de " + targetStation.name}
+                data-station-recon={targetStation.id} data-station-stage={stationReceipt?.stage ?? 0}>
+                <h3>Station · {targetStation.name}</h3>
+                <p>{targetStation.summary}</p>
+                <p>{stationProfile?.label ?? "Statut inconnu"} · {targetStation.hazard}</p>
+                <div className={strategicStyles.statRow}>
+                  <span className={strategicStyles.stat}>Protocole : {stationReceipt?.stage ?? 0}/3</span>
+                  <span className={strategicStyles.stat}>{stationOutsideEra ? "Archive historique : hors époque" :
+                    stationStep ? stationNear ? "Capteurs à portée" : "Approche requise" : "Rapport clos"}</span>
+                </div>
+                {stationStep ? (
+                  <div className={strategicStyles.trafficActions}>
+                    <button type="button" className={strategicStyles.surveyButton}
+                      disabled={trafficControlsDisabled || stationOutsideEra || stationNear}
+                      onClick={() => traceFlightTarget("station-" + targetStation.id,
+                        targetStation.name, galaxyFlightPointFromMapPosition(stationStep.position, stageAspectRef.current), true)}>
+                      Rejoindre le repère {stationReceipt?.stage ? stationReceipt.stage + 1 : 1}
+                    </button>
+                    <button type="button" className={strategicStyles.surveyButton}
+                      data-station-confirm={stationStep.order}
+                      disabled={trafficControlsDisabled || stationOutsideEra || !stationNear || flight.mode !== "manual"}
+                      onClick={runStationRecon}>{stationStep.label}</button>
+                  </div>
+                ) : <p>Relevé à trois étapes enregistré. Aucun droit automatique d'accostage, de chasse ou de propriété.</p>}
+              </section>
             )}
             <div className={strategicStyles.routeTypes} aria-label="Types de routes">
               {(["clan", "humaine", "sauvage", "interdite"] as const).map(type => (
