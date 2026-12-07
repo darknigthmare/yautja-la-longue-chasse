@@ -48,7 +48,7 @@ function fixture(kind) {
     stepHomeworldPassageV67: step, stepHomeworldRegionV68: step,
     homeworldRegionInteractionV68: () => null, bibleCulturalNearbyV86: () => false,
     nearestVillageActivityV70: () => null, nearestHomeworldVillageResidentV69: () => null,
-    regionInteractionDialogueV68: () => '', setState() {}, persist: () => true,
+    regionInteractionDialogueV68: () => '', setState() {}, setYouthTravelView() {}, persist: () => true,
     field: () => true, freeze: clear, leave: clear, openBible: clear,
     pause: () => { clear(); paused.current = true; }, resume: () => { clear(); paused.current = false; },
   };

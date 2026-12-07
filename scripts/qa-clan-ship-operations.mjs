@@ -24,6 +24,7 @@ const bundle = await build({
     "export {MISSION_BY_ID} from './app/game/data.ts';",
     "export * from './app/game/systems/clanShipDocking.ts';",
     "export * from './app/game/systems/clanShipOperations.ts';",
+    "export {SPACE_BOARDING_ACTIONS_V216,createSpaceBoardingV216,actSpaceBoardingV216} from './app/game/systems/spaceBoardingV216.ts';",
     "export {isClanShipInteriorWalkable} from './app/game/systems/clanShipInterior.ts';",
     "export {inspectCompanionResidence,companionResidenceDefinition,companionResidencePresence,availableClanResidenceCrew} from './app/game/systems/companionResidence.ts';",
   ].join('\n'), resolveDir: root },
@@ -40,6 +41,25 @@ const spacePaths = {
   'space-interception': ['scan', 'manoeuvre', 'fire', 'brace', 'brace', 'fire', 'brace', 'fire'],
   'space-recovery': ['scan', 'scan', 'manoeuvre', 'brace', 'disrupt', 'brace', 'disrupt', 'brace', 'manoeuvre', 'brace', 'board', 'brace', 'extract'],
 };
+// V216: the board order opens a short mission aboard; only its success transmits the order.
+// Breadth-first search over the deterministic rules yields the shortest winning route.
+const BOARDING_LABELS = { back: '← Reculer', forward: 'Avancer →', up: '↑ Pont', down: '↓ Pont',
+  cloak: 'Camouflage (C)', strike: 'Frapper (E)', take: 'Prendre (F)', wait: 'Attendre (Espace)' };
+function boardingRoute(kind) {
+  const key = v => [v.x, v.deck, v.turn % 4, v.cloaked, v.alarms, v.taken, v.guards.map(g => g.down).join()].join('|');
+  let frontier = [[domain.createSpaceBoardingV216(kind), []]]; const seen = new Set();
+  while (frontier.length) {
+    const next = [];
+    for (const [view, route] of frontier) for (const action of domain.SPACE_BOARDING_ACTIONS_V216) {
+      const after = domain.actSpaceBoardingV216(view, action);
+      if (after.phase === 'success') return [...route, action];
+      if (after.phase !== 'inside' || after === view) continue;
+      const id = key(after); if (seen.has(id)) continue; seen.add(id); next.push([after, [...route, action]]);
+    }
+    frontier = next;
+  }
+  throw new Error(`No winning boarding route for ${kind}`);
+}
 const definition = id => {
   const found = CLAN_SHIP_CONTRACTS.find(contract => contract.id === id);
   assert.ok(found, `Missing expected contract: ${id}`);
@@ -355,10 +375,23 @@ try {
     assert.equal((await operations()).activeContract?.contractId, id);
     await page.locator(`[data-clan-active-contract="${id}"]`).waitFor();
   };
+  const playBoarding = async (before, touch) => {
+    const press = async locator => { if (touch) await locator.tap(); else await locator.click(); };
+    await press(page.locator('[data-clan-space-order="board"]'));
+    const mission = page.locator(`[data-space-boarding="${before.spaceEncounter.kind}"]`);
+    await mission.waitFor();
+    assert.equal((await operations()).revision, before.revision, 'Opening the boarding mission must not transmit the order');
+    for (const action of boardingRoute(before.spaceEncounter.kind))
+      await press(mission.getByRole('button', { name: BOARDING_LABELS[action], exact: true }));
+    assert.equal(await mission.getAttribute('data-space-boarding-phase'), 'success');
+    await press(mission.getByRole('button', { name: 'Retour à la passerelle', exact: true }));
+    await waitRevision(before.revision + 1); await frames();
+    return stored();
+  };
   const spaceOrder = async (order, touch = false) => {
     const before = await operations();
     assert.equal(before.spaceEncounter.status, 'active');
-    const after = await durableClick(`[data-clan-space-order="${order}"]`, touch);
+    const after = order === 'board' ? await playBoarding(before, touch) : await durableClick(`[data-clan-space-order="${order}"]`, touch);
     assert.equal(after.clanShipOperations.spaceEncounter.turn, before.spaceEncounter.turn + 1);
     report.commands.push({ context: currentLabel, contractId: before.activeContract.contractId, type: order, touch,
       beforeTurn: before.spaceEncounter.turn, afterTurn: after.clanShipOperations.spaceEncounter.turn,

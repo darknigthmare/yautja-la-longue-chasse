@@ -5,9 +5,10 @@ import * as session from '../../app/game/systems/clanWarSessionV85';
 import * as war from '../../app/game/systems/clanWarV85';
 import * as canyon from '../../app/game/systems/clanWarCanyonV85';
 import type {SaveGame} from '../../app/game/types';
-// Only the two read-only profile fields consumed by this surface are supplied.
+// Only the read-only fields consumed by this surface are supplied: two profile
+// fields and the settings object whose hunt accessibility the Bible panel reads.
 // This harness has no campaign completion, rank progression or installed DLC.
-const save = {profile:{hunterName:'QA exercise',rankId:'blooded'}} as SaveGame;
+const save = {profile:{hunterName:'QA exercise',rankId:'blooded'},settings:{}} as unknown as SaveGame;
 function Harness() {
   const [mounted,setMounted]=useState(true),[suspended,setSuspended]=useState(false),[inert,setInert]=useState(false),[epoch,setEpoch]=useState(0);
   Object.assign(window, {__warUiV94:{unmount:()=>setMounted(false),suspend:setSuspended,overlay:setInert,remount:()=>{setMounted(true);setEpoch(n=>n+1);}}});

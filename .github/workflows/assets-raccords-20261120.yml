@@ -46,9 +46,9 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /desktop/
             /*
             !/*/
+            /desktop/
             /app/
             /tests/
             /scripts/
@@ -107,9 +107,9 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
-            /desktop/
             /*
             !/*/
+            /desktop/
             /app/
             /tests/
             /scripts/

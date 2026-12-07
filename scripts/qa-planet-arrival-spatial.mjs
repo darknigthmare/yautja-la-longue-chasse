@@ -548,6 +548,8 @@ async function readFrame(target = page, contactObservation) {
       planet: root.querySelector('[data-arrival-scene]')?.getAttribute('data-arrival-planet'),
       ship: root.querySelector('[data-arrival-scene]')?.getAttribute('data-arrival-ship'),
       planetImage: root.querySelector('[data-arrival-planet-image]')?.getAttribute('data-arrival-planet-image') ?? null,
+      planetLayout: root.querySelector('[data-arrival-planet-layout]')?.getAttribute('data-arrival-planet-layout') ?? null,
+      horizonImage: root.querySelector('[data-arrival-planet-layout="horizon"] img')?.getAttribute('src') ?? null,
       groundFrame: root.querySelector('[data-arrival-ground-frame]')?.getAttribute('data-arrival-ground-frame'),
       images: [...root.querySelectorAll('img')].map(image => ({
         path: image.getAttribute('src'), complete: image.complete, width: image.naturalWidth, height: image.naturalHeight,
@@ -2556,7 +2558,12 @@ try {
           const label = `${viewport.id}-${mission.id}-${shotId}`;
           const frame = prepared ? (await captureMoment(label, prepared)).frame : await capture(label);
           assert.equal(frame.planet, expected.destinationId);
-          if (shotId === 'carrier') {
+          if (shotId === 'carrier' && frame.planetLayout === 'horizon') {
+            // Some runs frame the orbit against the destination's horizon instead of a planet disc.
+            assert.equal(frame.horizonImage, assets.orbitalHorizon, 'Horizon layout must render the destination biome horizon.');
+            assert.equal(frame.planetImage, null, 'Horizon layout replaces the planet disc.');
+          }
+          else if (shotId === 'carrier') {
             assert.equal(frame.planetImage, assets.planet, 'Planet calibration must retain the registered source path.');
             assert.ok([...frame.images, ...frame.svgImages].some(image => image.path === assets.planet),
               'Destination must render its registered planet artwork.');
