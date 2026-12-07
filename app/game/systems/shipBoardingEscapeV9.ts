@@ -1,5 +1,7 @@
 import type { ShipInteriorPlanV5 } from "./shipInteriorPlanV5";
 import type { MissionDefinition } from "../types";
+import type { HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
+import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./shipPressureNetworkV8";
 
 /**
  * V9 closure after the *real HuntCanvas boarding*. A successful assault may
@@ -45,6 +47,11 @@ export interface ShipEscapeStateV9 {
   openedGateIds: string[];
   activeGateId: string | null;
   overrideSeconds: number;
+  /** SPACE-10: repairs and pressure are local to THIS evacuation run. */
+  sealedLeakTimesV10: Record<string,number>;
+  activeRepairIdV10: string | null;
+  repairSecondsV10: number;
+  pressurePercentV10: number;
 }
 export interface ShipEscapeInputV9 {
   /** World horizontal direction [-1,+1], reverse route normally means -1. */
@@ -102,6 +109,8 @@ export function createShipEscapeV9(
     elapsed:0,armingSeconds:0,health:100,stamina:100,
     alarm:mode==="intact"?(approach==="assaut"?48:8):(approach==="assaut"?68:18),
     alarmCount:0,openedGateIds:[],activeGateId:null,overrideSeconds:0,
+    sealedLeakTimesV10:{},activeRepairIdV10:null,repairSecondsV10:0,
+    pressurePercentV10:100,
   };
 }
 export function shipEscapeGuardPositionsV9(
@@ -126,6 +135,7 @@ function roomAtV9(plan:ShipInteriorPlanV5,x:number) {
 export function stepShipEscapeV9(
   previous:ShipEscapeStateV9, input:ShipEscapeInputV9, deltaSeconds:number,
   plan:ShipInteriorPlanV5,
+  pressurePrimitives:readonly HuntTerrainPrimitiveV1[]=[],
 ):ShipEscapeFrameV9 {
   const deny=(warning:string|null):ShipEscapeFrameV9=>({
     state:previous,gate:null,warning,nearbyGuards:0,healthLoss:0,
@@ -192,6 +202,36 @@ export function stepShipEscapeV9(
     warning="Cloison scellée : maintiens Interagir pour forcer le panneau.";
   }
 
+  // Repairs are intentional interactions with the same pressure plates
+  // authored for the HuntCanvas boarding world; no free heal or new loot.
+  // Emergency panels compete with locked door overrides (door takes priority).
+  let activeRepairIdV10:string|null=null,repairSecondsV10=0;
+  let sealedLeakTimesV10=previous.sealedLeakTimesV10;
+  if(!gate&&input.interact&&Math.abs(move)<.35){
+    const candidate=pressurePrimitives.find((item):item is Extract<HuntTerrainPrimitiveV1,{kind:"vacuum-leak"}> => {
+      if(item.kind!=="vacuum-leak"||sealedLeakTimesV10[item.id]!==undefined)return false;
+      const plate=pressurePrimitives.find(p=>p.kind==="pressure-plate"&&p.id===item.sealPlateId);
+      return !!plate&&Math.abs(plate.x+plate.width/2-x)<=63;
+    });
+    if(candidate){
+      activeRepairIdV10=candidate.id;
+      repairSecondsV10=(previous.activeRepairIdV10===candidate.id?previous.repairSecondsV10:0)+dt;
+      if(repairSecondsV10>=1.35){
+        sealedLeakTimesV10={...sealedLeakTimesV10,[candidate.id]:elapsed};
+        activeRepairIdV10=null;repairSecondsV10=0;
+        warning="Conduite étanchéifiée : pression en cours de rétablissement.";
+      } else warning="Réparation d'urgence : maintiens Interagir à la vanne.";
+    }
+  }
+  // Opening a bulkhead exposes the attached compartments to decompression.
+  // Closed doors attenuate it. Repair timestamps allow gradual recovery.
+  const pressureOpenings:Record<string,number>={...sealedLeakTimesV10};
+  for(const id of openedGateIds)
+    pressureOpenings[id.replace(/^escape-gate-/,"sh5-sealed-")]=elapsed;
+  const pressureNet=pressurePrimitives.length
+    ? shipPressureNetworkV8(plan,pressurePrimitives,pressureOpenings,elapsed)
+    : null;
+  const pressureAt=pressureNet?shipPressureAtWorldX_V8(plan,pressureNet,x):null;
   const room=roomAtV9(plan,x);
   const guards=shipEscapeGuardPositionsV9(plan,elapsed);
   const nearbyGuards=guards.filter(guardX=>Math.abs(guardX-x)<(crouch?43:125)).length;
@@ -211,6 +251,8 @@ export function stepShipEscapeV9(
     damage+=3.5*dt;
   }
   if(room?.atmosphere==="contaminated")damage+=1.2*dt;
+  if(pressureAt?.respiratoryDamagePerSecond)
+    damage+=pressureAt.respiratoryDamagePerSecond*dt;
   // Pulse from imminent reactor blast; becomes dangerous as timer runs out.
   if(previous.mode==="sabotage"&&secondsLeft<13)
     damage+=(13-secondsLeft)*.55*dt;
@@ -222,6 +264,11 @@ export function stepShipEscapeV9(
   const state:ShipEscapeStateV9={
     ...previous,status,x,elapsed,secondsLeft,health,stamina,
     alarm,alarmCount,openedGateIds,activeGateId,overrideSeconds,
+    activeRepairIdV10,repairSecondsV10,sealedLeakTimesV10,
+    pressurePercentV10:Math.min(
+      pressureAt?.pressurePercent??100,
+      room?.atmosphere==="low-pressure"?68:100,
+    ),
   };
   return {state,gate,warning,nearbyGuards,healthLoss:damage,completed:status!=="running"};
 }
