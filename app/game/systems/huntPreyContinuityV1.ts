@@ -6,6 +6,11 @@
  * Only two existing targets have an authored flight rule in the first lot;
  * arena-bound, unique or cinematic bosses must not inherit generic flight.
  */
+import {
+  crossedIntersectorBoundaryR4, normalizePreyLastSeenR4, validIntersectorRouteR4,
+  type PreyIntersectorRouteR4, type PreyLastSeenR4,
+} from "./huntPreyIntersectorR4";
+
 export type PreyDispositionV1 = "wounded" | "escaped" | "unclaimed";
 
 export interface PreyContinuityV1 {
@@ -23,6 +28,8 @@ export interface PreyContinuityV1 {
   escapeCount: number;
   scanned: boolean;
   observedAt: string;
+  /** Only a real crossing may supply an authored world coordinate. */
+  lastSeenR4?: PreyLastSeenR4;
 }
 
 const finiteIn = (v: unknown, min: number, max: number): v is number =>
@@ -54,6 +61,9 @@ export function normalizePreyContinuityV1(
   if (r.disposition === "unclaimed" ? r.healthFraction !== 0 : r.healthFraction <= 0 ||
       r.healthFraction > 0.99999) return null;
   if (r.disposition === "escaped" && r.escapeCount === 0) return null;
+  const lastSeenR4 = r.lastSeenR4 === undefined ? null : normalizePreyLastSeenR4(r.lastSeenR4);
+  if (r.lastSeenR4 !== undefined &&
+      (!lastSeenR4 || expectedTargetId !== "trophy-vey" || r.disposition !== "escaped")) return null;
   return {
     version: 1, targetId: expectedTargetId,
     sourceAttempt: r.sourceAttempt as number,
@@ -65,6 +75,7 @@ export function normalizePreyContinuityV1(
     escapeCount: r.escapeCount as number,
     scanned: r.scanned as boolean,
     observedAt: r.observedAt,
+    ...(lastSeenR4 ? { lastSeenR4 } : {}),
   };
 }
 
@@ -72,6 +83,9 @@ export interface PreyFlightV1 {
   phase: "warning" | "running" | "escaped";
   elapsedSeconds: number;
   direction: -1 | 1;
+  /** Frozen on first contact, not rebuilt on the other side of the crossing. */
+  routeR4?: PreyIntersectorRouteR4;
+  enteredSectorR4?: boolean;
 }
 
 export function validPreyFlightV1(value: unknown): value is PreyFlightV1 {
@@ -79,7 +93,11 @@ export function validPreyFlightV1(value: unknown): value is PreyFlightV1 {
   const x = value as Record<string, unknown>;
   return ["warning", "running", "escaped"].includes(String(x.phase)) &&
     finiteIn(x.elapsedSeconds, 0, 20) &&
-    (x.direction === -1 || x.direction === 1);
+    (x.direction === -1 || x.direction === 1) &&
+    (x.enteredSectorR4 === undefined || typeof x.enteredSectorR4 === "boolean") &&
+    (x.routeR4 === undefined || validIntersectorRouteR4(x.routeR4) &&
+      (x.routeR4 as PreyIntersectorRouteR4).direction === x.direction) &&
+    (x.routeR4 !== undefined || x.enteredSectorR4 !== true);
 }
 
 interface PreyFlightInputV1 {
@@ -93,12 +111,15 @@ interface PreyFlightInputV1 {
   right: number;
   speed: number;
   deltaSeconds: number;
+  /** Only a validated walk route in the authored sector graph. */
+  routeR4?: PreyIntersectorRouteR4 | null;
 }
 export interface PreyFlightStepV1 {
   state: PreyFlightV1 | null;
   moveX: number;
   started: boolean;
   escaped: boolean;
+  crossedSectorR4: boolean;
 }
 
 const POLICY: Readonly<Record<string, { threshold: number; warningSeconds: number; speed: number }>> = {
@@ -115,7 +136,10 @@ export function preyContinuityEnabledV1(missionId: string): boolean {
 export function stepPreyFlightV1(
   previous: PreyFlightV1 | null, input: PreyFlightInputV1,
 ): PreyFlightStepV1 {
-  const quiet: PreyFlightStepV1 = { state: previous, moveX: 0, started: false, escaped: previous?.phase === "escaped" };
+  const quiet: PreyFlightStepV1 = {
+    state: previous, moveX: 0, started: false,
+    escaped: previous?.phase === "escaped", crossedSectorR4: false,
+  };
   const policy = Object.prototype.hasOwnProperty.call(POLICY, input.missionId) ? POLICY[input.missionId] : undefined;
   if (!policy || !input.enabled || !finiteIn(input.healthFraction, 0, 1) ||
       !finiteIn(input.x, -1_000_000, 1_000_000) ||
@@ -129,12 +153,15 @@ export function stepPreyFlightV1(
     if (!input.damagedAfterContact || input.escapeCount >= 2 ||
         input.healthFraction <= 0 ||
         input.healthFraction > policy.threshold - input.escapeCount * .075) return quiet;
+    const routeR4 = input.routeR4 && validIntersectorRouteR4(input.routeR4)
+      ? input.routeR4 : null;
     return {
       state: {
         phase: "warning", elapsedSeconds: 0,
-        direction: input.x < (input.left + input.right) / 2 ? -1 : 1,
+        direction: routeR4?.direction ?? (input.x < (input.left + input.right) / 2 ? -1 : 1),
+        ...(routeR4 ? { routeR4, enteredSectorR4: false } : {}),
       },
-      moveX: 0, started: true, escaped: false,
+      moveX: 0, started: true, escaped: false, crossedSectorR4: false,
     };
   }
   if (previous.phase === "escaped") return quiet;
@@ -144,19 +171,27 @@ export function stepPreyFlightV1(
       state: elapsed >= policy.warningSeconds
         ? { ...previous, phase: "running", elapsedSeconds: 0 }
         : { ...previous, elapsedSeconds: elapsed },
-      moveX: 0, started: false, escaped: false,
+      moveX: 0, started: false, escaped: false, crossedSectorR4: false,
     };
   }
   const speed = Math.max(policy.speed, Number.isFinite(input.speed) ? input.speed * 1.35 : policy.speed);
-  const target = previous.direction < 0 ? input.left : input.right;
-  const position = clamp(input.x + previous.direction * speed * dt, input.left, input.right);
+  const routeR4 = previous.routeR4 && validIntersectorRouteR4(previous.routeR4)
+    ? previous.routeR4 : null;
+  const target = routeR4?.destinationX ??
+    (previous.direction < 0 ? input.left : input.right);
+  const low = Math.min(input.left, target);
+  const high = Math.max(input.right, target);
+  const position = clamp(input.x + previous.direction * speed * dt, low, high);
+  const crossedSectorR4 = Boolean(routeR4 && !previous.enteredSectorR4 &&
+    crossedIntersectorBoundaryR4(routeR4, input.x, position));
   const escaped = Math.abs(position - target) <= 1;
-  return {
-    state: escaped
-      ? { ...previous, phase: "escaped", elapsedSeconds: previous.elapsedSeconds + dt }
-      : { ...previous, elapsedSeconds: previous.elapsedSeconds + dt },
-    moveX: position - input.x, started: false, escaped,
+  const next: PreyFlightV1 = {
+    ...previous,
+    ...(routeR4 ? { enteredSectorR4: previous.enteredSectorR4 === true || crossedSectorR4 } : {}),
+    phase: escaped ? "escaped" : "running",
+    elapsedSeconds: previous.elapsedSeconds + dt,
   };
+  return { state: next, moveX: position - input.x, started: false, escaped, crossedSectorR4 };
 }
 
 export interface PreyContactV1 {
@@ -175,6 +210,7 @@ export interface PreyContactV1 {
   escapeCount: number;
   scanned: boolean;
   observedAt: string;
+  lastSeenR4?: PreyLastSeenR4 | null;
 }
 
 /** No contact → no invented memory. An unclaimed corpse remains dead. */
@@ -196,6 +232,10 @@ export function preyContinuityFromContactV1(input: PreyContactV1): PreyContinuit
   if (input.alive && (ratio <= 0 || ratio >= .99999)) return null;
   if (!input.alive && input.health !== 0) return null;
   if (input.escaped && (!input.alive || input.escapeCount === 0)) return null;
+  const lastSeenR4 = input.lastSeenR4 == null ? null : normalizePreyLastSeenR4(input.lastSeenR4);
+  if (input.lastSeenR4 != null &&
+      (!input.escaped || input.targetId !== "trophy-vey" || !lastSeenR4 ||
+        Math.abs(input.x - lastSeenR4.worldX) > 1.01)) return null;
   return {
     version: 1,
     targetId: input.targetId,
@@ -208,6 +248,7 @@ export function preyContinuityFromContactV1(input: PreyContactV1): PreyContinuit
     escapeCount: input.escapeCount,
     scanned: input.scanned,
     observedAt: input.observedAt,
+    ...(lastSeenR4 ? { lastSeenR4 } : {}),
   };
 }
 
