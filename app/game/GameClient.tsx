@@ -6527,6 +6527,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             controlBindings={save.settings.controlBindings}
             initialState={galaxyNavigationState}
             onStateChange={setGalaxyNavigationState}
+            activeReserveId={save.gameReserveV66?.reserveId ?? null}
+            confirmedYear={save.warpEpochsV165?.activeWarpTripId &&
+              save.warpEpochsV165.activeTripBranchId === "warp-tantalus-2204" ? 2204 : null}
+            routeContact={spaceTravelContactV1}
+            onOpenClanWar={settingsOpen || archiveTransferBusy || campaignSaveBusy || !!archiveRecoveryIssue
+              ? undefined : () => { setArchiveReturnV85("deck"); go("clan-war"); }}
+            onOpenReserveDossier={settingsOpen || archiveTransferBusy || campaignSaveBusy || !!archiveRecoveryIssue
+              ? undefined : () => { setChronicleReturnScreen("deck"); go("clan-chronicle"); }}
             onBack={() => go(mapReturnScreen)}
             onChooseMission={chooseMission}
             onVisitHomeworld={() => go("homeworld")}
