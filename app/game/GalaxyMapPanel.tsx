@@ -137,7 +137,7 @@ export interface GalaxyMapPanelProps {
   /** V159: poste de route typée, rendu sous la carte (état et écritures tenus par l’hôte). */
   routesPanel?: ReactNode;
   /** Existing campaign modes keep their own progression and save owners. */
-  onOpenClanWar?: () => void;
+  onOpenClanWar?: (planetId?: string) => void;
   onOpenReserveDossier?: () => void;
   activeReserveId?: string | null;
   /** Only a chronologically confirmed in-game epoch can spawn future contacts. */
