@@ -6,9 +6,10 @@ import type { ShipInteriorPlanV5 } from "./systems/shipInteriorPlanV5";
 import type { HuntTerrainPrimitiveV1 } from "./systems/huntCustomLevelV1";
 import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import {
-  createShipEscapeV9, shipEscapeGatesV9, shipEscapeGuardPositionsV9,
+  createShipEscapeV9, shipEscapeGatesV9,
   stepShipEscapeV9, type ShipBoardingApproachV9, type ShipEscapeStateV9, type ShipReturnModeV10,
 } from "./systems/shipBoardingEscapeV9";
+import { shipEscapeCrewContactsV10 } from "./systems/shipEscapeCrewV10";
 import styles from "./ShipBoardingEscapeV9.module.css";
 
 type Phase = "escape" | "detonation" | "departure" | "failed";
@@ -103,7 +104,7 @@ export default function ShipBoardingEscapeV9({
   const cameraX=Math.max(0,Math.min(Math.max(0,plan.width-viewport),game.x-viewport*.37));
   const arming=game.status==="arming";
   const gates=shipEscapeGatesV9(plan);
-  const guards=shipEscapeGuardPositionsV9(plan,game.elapsed);
+  const guards=shipEscapeCrewContactsV10(plan,game.elapsed,approach,game.alarm);
   const repairPads=pressurePrimitives.flatMap(primitive=>{
     if(primitive.kind!=="vacuum-leak")return [];
     const plate=pressurePrimitives.find(item=>
@@ -139,6 +140,7 @@ export default function ShipBoardingEscapeV9({
         <span>Intégrité {Math.ceil(game.health)}%</span>
         <span data-ship-pressure-v10>Pression locale {game.pressurePercentV10}%</span>
         <span>Alerte {Math.ceil(game.alarm)}%</span>
+        <span data-evac-guards-v10>Patrouilles {guards.length}</span>
         <span>Endurance {Math.ceil(game.stamina)}%</span>
       </div>
       <div ref={stage} className={styles.stage} role="img"
@@ -184,8 +186,11 @@ export default function ShipBoardingEscapeV9({
               <i style={{height:(game.activeGateId===gate.id?
                 game.overrideSeconds/gate.overrideSeconds:0)*100+"%"}}/>
             </div>)}
-          {guards.map((x,i)=><div className={styles.guard} key={i}
-            style={{left:x}} aria-hidden="true"><span/><i/></div>)}
+          {guards.map(guard=><div className={styles.guard} key={guard.id}
+            data-guard-doctrine-v10={guard.doctrine}
+            data-reinforcement-v10={guard.reinforcement}
+            style={{left:guard.x}} aria-hidden="true"
+            title={guard.label}><span/><i/></div>)}
           <div className={styles.yautja} style={{left:game.x}}
             data-running={game.stamina<99} data-crouch={input.current.crouch} aria-hidden="true">
             <span className={styles.head}/><span className={styles.torso}/>
