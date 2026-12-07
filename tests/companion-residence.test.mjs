@@ -130,6 +130,22 @@ function pilot(save, id) {
   for (const step of definition.steps) save = perform(save, { type: 'prepare-contact', id, stepId: step.id, choiceId: step.choices.find(choice => choice.accepted).id }, step.personalRoom);
   return perform(save, { type: 'recruit', id });
 }
+/** Synthetic test-only outcome. Production receives this from HuntCanvas after
+ * settleExpeditionOutcome validated the run/roster/health. */
+function loyaltyHunt(save, id, chapter, score = chapter.requiredScore, scans = chapter.requiredScans, extracted = true) {
+  const plan={version:1,method:'ship',team:'triad',memberIds:['karhek',id]};
+  const members=plan.memberIds.map(memberId=>({
+    id:memberId,status:memberId===id&&!extracted?'left-behind':'extracted',
+    health:memberId===id&&!extracted?0:triad.EXPEDITION_MEMBER_HEALTH[memberId],
+    maxHealth:triad.EXPEDITION_MEMBER_HEALTH[memberId],
+  }));
+  const outcome={version:1,runId:'test-loyalty-run',plan,members,
+    extracted:members.filter(member=>member.status==='extracted').map(member=>member.id),
+    leftBehind:members.filter(member=>member.status==='left-behind').map(member=>member.id),
+    injured:[]};
+  return newHunt(save, chapter.missionId, plan, {score,scans,insertionOutcome:outcome});
+}
+
 const member = (save, id) => save.companionResidence.members.find(entry => entry.id === id);
 const presence = (save, host = PERSONAL) => residence.companionResidencePresence(save, host);
 
@@ -223,17 +239,19 @@ test('six real field chapters of loyalty require a deployed companion, distinct 
       assert.equal(solo.companionResidence.loyalty[0].status,'active',
         'high score without the assigned companion is NOT loyalty');
       save=solo;
-      const underScore=newHunt(save,chapter.missionId,{version:1,method:'ship',team:'triad',memberIds:['karhek',id]},
-        {score:chapter.requiredScore-1,scans:chapter.requiredScans});
+      const underScore=loyaltyHunt(save,id,chapter,chapter.requiredScore-1,chapter.requiredScans);
       assert.equal(underScore.companionResidence.loyalty[0].status,'active',
         'real field run with missing score cannot grant loyalty');
       save=underScore;
+      const leftBehind=loyaltyHunt(save,id,chapter,99,5,false);
+      assert.equal(leftBehind.companionResidence.loyalty[0].status,'active',
+        'companion left behind cannot earn loyalty from a victorious mission');
+      save=leftBehind;
     }
     const before=JSON.stringify(save.companionResidence);
     refused(save,{type:'loyalty-respond',id,choiceId:chapter.choiceOptions[0].id});
     assert.equal(JSON.stringify(save.companionResidence),before,'no debrief before the field proof');
-    save=newHunt(save,chapter.missionId,{version:1,method:'ship',team:'triad',memberIds:['karhek',id]},
-      {score:chapter.requiredScore,scans:chapter.requiredScans});
+    save=loyaltyHunt(save,id,chapter);
     let storyline=save.companionResidence.loyalty[0];
     assert.equal(storyline.status,'awaiting-debrief');
     assert.equal(storyline.chapterIndex,index);
@@ -270,8 +288,7 @@ test('rare champions may finish loyalty independently; no rank, marks, ship or h
   const id='serpent-vanguard',arc=loyaltyRules.companionLoyaltyContractV1(id);
   save=perform(save,{type:'begin-loyalty',id});
   for(const [index,chapter] of arc.chapters.entries()){
-    save=newHunt(save,chapter.missionId,{version:1,method:'ship',team:'triad',memberIds:['karhek',id]},
-      {score:chapter.requiredScore,scans:chapter.requiredScans});
+    save=loyaltyHunt(save,id,chapter);
     const choice=index===5?chapter.choiceOptions.find(x=>x.ending==='independent'):chapter.choiceOptions.find(x=>x.accepted);
     const marksBeforeDebrief=save.profile.clanMarks;
     save=perform(save,{type:'loyalty-respond',id,choiceId:choice.id});
