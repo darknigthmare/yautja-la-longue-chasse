@@ -3,6 +3,7 @@ import type { MissionDefinition } from "../types";
 import type { HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
 import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./shipPressureNetworkV8";
 import { shipEscapeCrewContactsV10 } from "./shipEscapeCrewV10";
+import { boardingTerrainContinuityV12 } from "./shipBoardingContinuityV12";
 import {
   shipEscapeLiftPassagesV11, startShipEscapeDeckV11, stepShipEscapeDeckV11,
   type ShipEscapeDeckStateV11,
@@ -109,6 +110,7 @@ export function createShipEscapeV9(
   plan:ShipInteriorPlanV5,approach:ShipBoardingApproachV9,
   mode:ShipReturnModeV10="sabotage",
   terrain:readonly HuntTerrainPrimitiveV1[]=[],
+  initialTerrainV12:unknown=null,
 ):ShipEscapeStateV9 {
   const start=shipEscapeStartX_V9(plan);
   const deckLiftsV11=shipEscapeLiftPassagesV11(plan,terrain,
@@ -118,6 +120,7 @@ export function createShipEscapeV9(
   // established 115-second upper bound; legacy routes are unchanged.
   const total=Math.min(115,shipEscapeTimeLimitV9(plan,approach)+
     (mode==="sabotage"?deckLiftsV11.length*10:0));
+  const handoff=boardingTerrainContinuityV12(plan,terrain,mode,initialTerrainV12);
   return {
     ...startShipEscapeDeckV11(deckLiftsV11),
     mode,
@@ -126,8 +129,8 @@ export function createShipEscapeV9(
     secondsLeft:mode==="intact"?0:total,totalSeconds:mode==="intact"?0:total,
     elapsed:0,armingSeconds:0,health:100,stamina:100,
     alarm:mode==="intact"?(approach==="assaut"?48:8):(approach==="assaut"?68:18),
-    alarmCount:0,openedGateIds:[],activeGateId:null,overrideSeconds:0,
-    sealedLeakTimesV10:{},activeRepairIdV10:null,repairSecondsV10:0,
+    alarmCount:0,openedGateIds:handoff.openedGateIds,activeGateId:null,overrideSeconds:0,
+    sealedLeakTimesV10:handoff.sealedLeakTimesV10,activeRepairIdV10:null,repairSecondsV10:0,
     pressurePercentV10:100,
   };
 }
