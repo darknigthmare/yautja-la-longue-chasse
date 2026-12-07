@@ -172,8 +172,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     setPhase("escape");
   };
   const cancelSabotage = useCallback(() => {
-    // The mini-engine preserves its own live position and hostile state.
-    // The base mission remains a defeated bridge master, not a new victory.
+    // Renunciation before armament, or a real 5.5-second disarm at the machine
+    // afterwards, both leave the hostile hull intact without fabricating loot.
     setDepartureChoice("leave");
   }, []);
   const finishEscape = useCallback((state: BoardingEscapeStateV2) => {
@@ -353,6 +353,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           {result.shipFate && <div><dt>Sort du bâtiment</dt><dd>{fate}</dd></div>}
           {result.escapeSeconds !== undefined &&
             <div><dt>Fuite sous chrono</dt><dd>{result.escapeSeconds} s · protection {result.escapeIntegrity}%</dd></div>}
+          {result.reactorDisarmedV5 && <div data-boarding-disarm-receipt><dt>Désarmement du réacteur</dt>
+            <dd>Effectué physiquement au terminal · aucune destruction attribuée</dd></div>}
           {result.sabotageMethod && <div><dt>Sabotage</dt><dd>{result.sabotageMethod === "overload" ? "Surcharge" :
             result.sabotageMethod === "charges" ? "Charges" : "Différé"}</dd></div>}
           <div data-dishonour={result.dishonour}><dt>Marques de déshonneur</dt>
