@@ -5,6 +5,7 @@ import {
   LORE_COVERAGE_INSPECTIONS_V5, LORE_COVERAGE_SCOPE_V5,
   findLoreCoverageV5, loreCoverageSummaryV5,
 } from "../game/systems/loreCoverageAuditV5";
+import { loreCandidateStatsV5 } from "../game/systems/loreCandidateStatsV5";
 import styles from "./lore-inventory.module.css";
 
 const categories: Record<string,string> = {
@@ -91,6 +92,11 @@ export default function LoreCoverageInventoryV5() {
                 <strong>{e.name}</strong>
                 <small>{e.id}</small>
               </header>
+              <div className={styles.balance} data-lore-balance={e.id}>
+                <span>Tier {e.balancing.tier} · {e.balancing.rarity}</span>
+                <strong>Niveau conseillé {e.balancing.recommendedLevel}/{e.balancing.targetCap}</strong>
+                <small>Barème de conception uniquement · pas d'XP ni bonus de puissance accordés</small>
+              </div>
               <p>{e.notes}</p>
               <div className={styles.pills} aria-label="Rattachement au dépôt">
                 {inMasterRoster && <span>Catalogue Yautja</span>}
@@ -109,6 +115,18 @@ export default function LoreCoverageInventoryV5() {
                 <div><dt>Statistiques à contrôler</dt><dd>{e.statScope.join(", ")}</dd></div>
                 <div><dt>Obtention proposée</dt><dd>{e.methods.join(", ")} (non activée ici)</dd></div>
               </dl>
+              <details className={styles.statDetails} data-lore-stat-panel={e.id}>
+                <summary>Fiche complète des statistiques et paramètres · {loreCandidateStatsV5(e).length} champs</summary>
+                <p>Les valeurs non développées restent indéfinies ; les indices d'un véhicule déjà catalogué sont seulement des références source, jamais des attributs de la nouvelle recrue.</p>
+                <dl className={styles.statGrid}>
+                  {loreCandidateStatsV5(e).map(field=><div key={field.id} data-lore-stat={field.id}>
+                    <dt>{field.label}</dt>
+                    <dd>{field.value===null?"Non défini":field.value}{field.unit?" · "+field.unit:""}
+                      <small>{field.evidence==="source-catalogue"?"Indice modèle existant":field.evidence==="design-only"?"À concevoir / équilibrer":"Source non validée"}</small>
+                    </dd>
+                  </div>)}
+                </dl>
+              </details>
               <details className={styles.production}>
                 <summary>Art, rig et validations encore nécessaires</summary>
                 <p>{e.assetGap}</p>
