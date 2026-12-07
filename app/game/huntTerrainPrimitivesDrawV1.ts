@@ -181,6 +181,32 @@ export function drawHuntTerrainPrimitivesBackV1(
         context.beginPath(); context.moveTo(p.x, y); context.lineTo(p.x + p.width, y); context.stroke();
         break;
       }
+      case "vacuum-leak": {
+        const repaired = terrain?.openedAt[p.id] !== undefined;
+        const active = !repaired && huntTerrainCycleActiveV1(p.cycle, elapsed);
+        context.fillStyle = repaired ? "#2e6b66" : active ? "#cc6051" : "#605b56";
+        context.fillRect(p.x, floorY - p.height, 16, p.height);
+        context.strokeStyle = active ? "#f5b6a3" : "#89bcb7";
+        context.lineWidth = 3;
+        context.strokeRect(p.x + 2, floorY - p.height + 10, Math.min(32, p.width - 2), 40);
+        context.fillStyle = "#e7ebdf";
+        context.font = "bold 13px monospace";
+        context.fillText(repaired ? "PRESSION OK" : "FUITE ATM.", p.x + 22, floorY - p.height + 20);
+        break;
+      }
+      case "ship-gravlift": {
+        const active = huntTerrainCycleActiveV1(p.cycle, elapsed);
+        context.fillStyle = active ? "rgba(81,201,193,.14)" : "rgba(53,85,87,.18)";
+        context.fillRect(p.x, floorY - p.height, p.width, p.height);
+        context.strokeStyle = active ? "#6cddd1" : "#5d8386";
+        context.lineWidth = 5;
+        context.strokeRect(p.x + 4, floorY - p.height, p.width - 8, p.height);
+        context.fillStyle = active ? "#a7f0d9" : "#627e85";
+        context.fillRect(p.x + 9, floorY - 12, p.width - 18, 7);
+        context.font = "bold 11px monospace";
+        context.fillText("LIFT", p.x + 12, floorY - p.height + 22);
+        break;
+      }
       case "pressure-plate": {
         const down = terrain?.pressedPlateIds.includes(p.id) ?? false;
         context.fillStyle = "#4a4a44";
@@ -377,6 +403,21 @@ export function drawHuntTerrainPrimitivesFrontV1(
         context.beginPath(); context.moveTo(p.x + 8, top + p.height * 0.7); context.lineTo(p.x + p.width * 0.45, top + 8); context.stroke();
         context.fillStyle = "#59645f";
         context.fillRect(p.x - 3, top - 4, p.width + 6, 5);
+        break;
+      }
+      case "vacuum-leak": {
+        if (!huntTerrainCycleActiveV1(p.cycle, elapsed)) break;
+        context.strokeStyle = "rgba(241,204,189,.53)";
+        context.lineWidth = 2;
+        const dir = Math.sign(p.force);
+        for (let i = 0; i < 8; i++) {
+          const x = p.x + ((time * Math.abs(p.force) + i * 41) % p.width);
+          const y = floorY - ((i * 37) % p.height);
+          context.beginPath();
+          context.moveTo(x, y);
+          context.lineTo(x + dir * 30, y - 6);
+          context.stroke();
+        }
         break;
       }
       case "wind-gust-zone": {
