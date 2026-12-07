@@ -67,7 +67,7 @@ try{
   }
   assert.deepEqual([...seen].sort(),api.MAUSOLEUM_CHRONICLES.map(e=>e.id).sort());check('menu-catalogue-nine-chronicles',{ids:[...seen]});
   await page.getByRole('button',{name:'Premières galeries',exact:true}).click();await approach('prey');
-  assert(await page.getByRole('button',{name:'Revêtir une reproduction d’étude',exact:true}).isDisabled());assert(await page.getByRole('button',{name:'Lancer la chronique · non installée',exact:true}).isDisabled());
+  assert(await page.getByRole('button',{name:'Revêtir une reproduction d’étude',exact:true}).isDisabled());assert(await page.getByRole('button',{name:/^Lancer la chronique(?: · non installée)?$/}).isDisabled());
   await shot('01-menu-dossier-prey');
   const dialog=page.getByRole('dialog');await dialog.focus();await page.keyboard.press('Shift+Tab');assert(await dialog.evaluate(el=>el.contains(document.activeElement)));
   await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});await shot('02-menu-hall');

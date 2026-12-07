@@ -53,3 +53,6 @@ tests
 
 # Archive-only The Predator 2018 sources.
 /dlc/the-predator-2018
+
+# Generated for the local game and desktop package.
+/public/game/dlc/prey-1719/
