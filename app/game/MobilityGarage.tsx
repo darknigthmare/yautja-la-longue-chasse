@@ -4,7 +4,7 @@ import type {SaveGame} from './types';
 import type {GameSfxId} from './sound';
 import type {SceneAudioPort} from './systems/sceneAudio';
 import {MOBILITY_CATALOGUE,MOBILITY_MODULES,SAND_SKIMMER_MODEL,TROPHY_CARRIER_MODEL,mobilityStats,mobilityRankIndex} from './systems/mobility/catalogue';
-import {createMobilityLedger,FORGE_DELIVERY_MARKS,FORGE_DELIVERY_MODEL,mobilitySandSkimmerProof,mobilityServiceQuote,mobilityTrophyConvoyAvailable,SERPENT_HUNT_BIKE_V1,SERPENT_HUNT_QUEST_V1,mobilitySerpentHuntOffer,type MobilityOrder} from './systems/mobility/ledger';
+import {createMobilityLedger,FORGE_DELIVERY_MARKS,FORGE_DELIVERY_MODEL,mobilitySandSkimmerProof,mobilityServiceQuote,mobilityTrophyConvoyAvailable,mobilityForgeCoolingOfferV1,SERPENT_HUNT_BIKE_V1,SERPENT_HUNT_QUEST_V1,mobilitySerpentHuntOffer,type MobilityOrder} from './systems/mobility/ledger';
 import {mobilityUpgradePreview,MOBILITY_BUILD_PLANS_V1,mobilityBuildNextV1,MOBILITY_STAT_LABELS} from './systems/mobility/workshop';
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
@@ -32,6 +32,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
  const serpentKnown=save.companionResidence?.contacts.some(entry=>entry.id==='serpent-vanguard') ||
     !!ledger.serpentHuntRewardV1;
  const serpentOffer=mobilitySerpentHuntOffer(save,ledger);
+ const forgeGift=mobilityForgeCoolingOfferV1(ledger);
  const claimAllowed=paidAllowed&&reward?.status==='available'&&mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded');
  const purchaseRequirements=[
   !ledger.circulationPermit?'Passer le permis avec le Grav-Sled de formation.':null,
@@ -115,6 +116,18 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
      </section>}
      {owned&&<section data-mobility-maintenance><h4>Garage · état persistant</h4><p>État {owned.condition.toFixed(1)} % · réserve {owned.energy.toFixed(1)} % · trajet {owned.distance.toFixed(0)} unités de piste</p><div className={styles.actions}>{(['repair','recharge','care']as const).map(type=>{const cost=mobilityServiceQuote(ledger,model.id,type);if((type==='care')!==(model.kind==='mount'))return null;return <button key={type} disabled={!paidAllowed||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type,modelId:model.id,expectedCost:cost!})}>{type==='repair'?'Réparer':type==='recharge'?'Recharger':'Soigner / reposer'}{cost!==null?` · ${cost} marques`:' · inutile'}</button>;})}<button disabled={!canDrive} onClick={()=>order({type:'start',modelId:model.id,loaned:false,...(skimmer?{route:'dunes-crossing'}:carrier?{route:'trophy-convoy'}:{})})}>{skimmer?'Rejoindre la piste des dunes':carrier?'Piloter le porteur personnel':'Sortir sur l’aire'}</button></div>
       {model.kind==='machine'&&<div className={styles.modules}>{MOBILITY_MODULES.map(mod=>{const preview=mobilityUpgradePreview(ledger,model.id,mod.id);const cost=mobilityServiceQuote(ledger,model.id,'upgrade',mod.id);return <article key={mod.id}><strong>{mod.name} · {owned.upgrades[mod.id]}/3</strong><p>{mod.description}</p>{preview&&<div data-upgrade-preview={mod.id}><p className={styles.hint}>Avant → après · état {preview.condition.toFixed(1)} %, sans cargaison</p><dl className={styles.comparison}>{MOBILITY_STAT_LABELS.map(stat=>{const scale='scale' in stat?stat.scale:1;const before=preview.current[stat.key]*scale,after=preview.next[stat.key]*scale;return <div key={stat.key}><dt>{stat.label}</dt><dd>{before.toFixed(stat.decimals)} → <strong>{after.toFixed(stat.decimals)}</strong> {stat.unit}</dd></div>;})}</dl></div>}<button disabled={!paidAllowed||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type:'upgrade',modelId:model.id,module:mod.id,expectedCost:cost!})}>{cost===null?'Niveau maximal':`Installer · ${cost} marques`}</button></article>;})}</div>}
+     </section>}
+     {model.id===FORGE_DELIVERY_MODEL&&ledger.forgeDelivery&&<section className={styles.notice}
+       data-mobility-forge-cooling-reward={ledger.forgeCoolingRewardV1?'claimed':forgeGift.eligible?'available':'blocked'}>
+       <h4>Pièce de récupération · échangeur thermique</h4>
+       <p>Après la livraison réellement achevée, l'atelier propose un module de refroidissement
+         restauré à installer sur la même moto. Une pièce par contrat, aucun nouveau véhicule ni rang accordé.</p>
+       <p>{forgeGift.reason}</p>
+       {ledger.forgeCoolingRewardV1?<p>Reçu unique enregistré · refroidissement
+         {ledger.forgeCoolingRewardV1.priorLevel} → {ledger.forgeCoolingRewardV1.newLevel}/3.</p>:
+         <button type="button" disabled={!paidAllowed||!forgeGift.eligible||forgeGift.runId===null}
+           onClick={()=>{if(forgeGift.runId!==null)order({type:'claim-forge-cooling',runId:forgeGift.runId});}}>
+           Installer la pièce récupérée · 0 marque</button>}
      </section>}
      {deliveryBike&&<section className={styles.notice} aria-label="Livraison des Forges" data-forge-delivery={ledger.forgeDelivery?'paid':'available'}>
       <h4>Livraison des Forges</h4>
