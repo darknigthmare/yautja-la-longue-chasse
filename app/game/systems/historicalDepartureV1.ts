@@ -1,6 +1,6 @@
 import type { SaveGame } from "../types";
 import { galacticChronologyV1, galacticChronologyFromRoutesV1,
-  HISTORICAL_AVP_EVENT_YEAR_V1, HISTORICAL_AVP_DEPARTURE_IDS_V1 } from "./galacticChronologyV1";
+  HISTORICAL_FILM_FATES_V1 } from "./galacticChronologyV1";
 import { inspectCompanionResidence } from "./companionResidence";
 import { inspectExpeditionRoster } from "./planetInsertion";
 import type { SpaceRoutesStateV159 } from "./spaceRoutesV159";
@@ -25,15 +25,17 @@ export function historicalDepartureOnArrivalV1(save:SaveGame,nextRoutes:SpaceRou
   const none=(reason:string,accepted=true):HistoricalDeparturePatchV1=>
     ({accepted,reason,patch:{},departedIds:[]});
   const nextYear=galacticChronologyFromRoutesV1(nextRoutes,save.createdAt).year;
-  if(nextYear===null || nextYear<HISTORICAL_AVP_EVENT_YEAR_V1)
-    return none("La ligne galactique précède toujours le rite de Bouvetøya.");
+  const firstYear=Math.min(...HISTORICAL_FILM_FATES_V1.map(item=>item.fateYear));
+  if(nextYear===null || nextYear<firstYear)
+    return none("Le premier départ connu d'un personnage de film n'est pas encore atteint.");
   const residence=inspectCompanionResidence(save.companionResidence,save.createdAt);
   const roster=inspectExpeditionRoster(save.expeditionRoster,save.createdAt);
   if(residence.status==="invalid-save" || residence.status==="future-version" ||
      roster.status==="invalid-save" || roster.status==="future-version")
     return none("Registre des compagnons ou triade incompatible : aucune transition temporelle écrite.",false);
   const members=residence.state?.members??[];
-  const historical=new Set<string>(HISTORICAL_AVP_DEPARTURE_IDS_V1);
+  const toLeave=HISTORICAL_FILM_FATES_V1.filter(person=>person.fateYear<=nextYear);
+  const historical=new Set<string>(toLeave.map(person=>person.id));
   const affected=members.filter(member=>historical.has(member.id) &&
     (member.relation!=="suspended" || member.installation!==null ||
      member.assignment!==null || member.refit!==null));
@@ -65,7 +67,7 @@ export function historicalDepartureOnArrivalV1(save:SaveGame,nextRoutes:SpaceRou
     patch.expeditionRoster={...roster.state,
       members:roster.state.members.filter(member=>!historical.has(member.id))};
   return {
-    accepted:true,reason:"Les Young Blood historiques quittent le navire pour le rite de Bouvetøya. Leurs accords et archives restent conservés ; leurs alcôves sont libérées, leurs armes non transférées.",
+    accepted:true,reason:"Les chasseurs historiques dont l'échéance filmique est atteinte quittent le navire pour leur propre mission. Leurs accords et archives sont conservés, leurs alcôves libérées et leurs équipements non transférés.",
     patch,departedIds:[...new Set([
       ...affected.map(member=>member.id),
       ...(roster.state?.members.filter(member=>historical.has(member.id)).map(member=>member.id)??[]),
@@ -78,8 +80,8 @@ export function historicalDepartureOnArrivalV1(save:SaveGame,nextRoutes:SpaceRou
  * arrival can release a cabin; a transaction is never triggered on load. */
 export function historicalDeparturePendingV1(save:SaveGame):boolean {
   const year=galacticChronologyV1(save).year;
-  return year!==null&&year>=HISTORICAL_AVP_EVENT_YEAR_V1 &&
+  return year!==null &&
     !!save.companionResidence?.members.some(member=>
-      (HISTORICAL_AVP_DEPARTURE_IDS_V1 as readonly string[]).includes(member.id)&&
+      HISTORICAL_FILM_FATES_V1.some(person=>person.id===member.id&&person.fateYear<=year) &&
       (member.relation!=="suspended"||!!member.installation));
 }
