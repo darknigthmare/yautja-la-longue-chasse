@@ -9,6 +9,7 @@ import NativePaths from "./native-paths";
 
 const DevTravelSession = lazy(() => import("./session"));
 const IslesDevSession = lazy(() => import("./isles-session"));
+const LoreCoverageInventoryV5 = lazy(() => import("./lore-inventory"));
 
 const CATEGORIES = [
   { id: "all", label: "Tous les lieux" },
@@ -177,6 +178,9 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
         </div>
         <label className={styles.search}><span>Rechercher un lieu ou un essai</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Canopée, écurie, M017, marché…" data-dev-search /></label>
       </section>
+      <Suspense fallback={<p className={styles.loading} role="status">Inventaire des éléments connus en préparation…</p>}>
+        <LoreCoverageInventoryV5 />
+      </Suspense>
       <div className={styles.listHeading}><h2>Destinations</h2><span role="status">{visible.length} lieu{visible.length > 1 ? "x" : ""}</span></div>
       <div className={styles.grid}>
         {visible.map(item => <article key={item.id} className={styles.card} data-dev-card={item.id}>
