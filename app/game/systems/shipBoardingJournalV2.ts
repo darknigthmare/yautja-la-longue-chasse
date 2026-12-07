@@ -1,4 +1,5 @@
 import type { ShipBoardingOutcomeIdV1, ShipBoardingResultV1 } from "./shipBoardingV1";
+import { spaceRouteV159 } from "./spaceRoutesV159";
 
 /**
  * An additive, bounded, owner-scoped journal for encounters actually concluded
@@ -10,6 +11,11 @@ export interface ShipBoardingJournalEntryV2 {
   contactId: string;
   shipClassId: string;
   shipName: string;
+  /** Optional for archived V2 reports, real journey geometry when present. */
+  routeId?: string;
+  atLeg?: number;
+  fromSystemId?: string;
+  toSystemId?: string;
   approach: "stealth" | "assault";
   outcome: ShipBoardingOutcomeIdV1;
   fate: "prize" | "spared" | "destroyed" | "undetermined" | null;
@@ -52,7 +58,18 @@ const METHODS: readonly unknown[] = ["overload", "charges", "delayed", null];
 function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
   if (!record(raw) || !ENTRY_KEYS.every(key => Object.hasOwn(raw, key)) ||
       Object.keys(raw).some(key => !ENTRY_KEYS.includes(key as typeof ENTRY_KEYS[number]) &&
-        !["hostileAlertsV2", "contactsEvadedV3", "contactsRepelledV3"].includes(key))) return false;
+        !["hostileAlertsV2", "contactsEvadedV3", "contactsRepelledV3",
+          "routeId", "atLeg", "fromSystemId", "toSystemId"].includes(key))) return false;
+  const hasRouteFields = ["routeId", "atLeg", "fromSystemId", "toSystemId"]
+    .filter(key => Object.hasOwn(raw, key)).length;
+  if (hasRouteFields !== 0 && hasRouteFields !== 4) return false;
+  if (hasRouteFields === 4) {
+    const route = typeof raw.routeId === "string" ? spaceRouteV159(raw.routeId) : null;
+    if (!route || !validInteger(raw.atLeg, 1, Math.max(1, route.legs - 1)) ||
+        typeof raw.fromSystemId !== "string" || typeof raw.toSystemId !== "string" ||
+        !route.systems.includes(raw.fromSystemId) || !route.systems.includes(raw.toSystemId) ||
+        raw.fromSystemId === raw.toSystemId) return false;
+  }
   if (Object.hasOwn(raw, "hostileAlertsV2") && !validInteger(raw.hostileAlertsV2, 0, 10000)) return false;
   if (Object.hasOwn(raw, "contactsEvadedV3") && !validInteger(raw.contactsEvadedV3, 0, 30)) return false;
   if (Object.hasOwn(raw, "contactsRepelledV3") && !validInteger(raw.contactsRepelledV3, 0, 30)) return false;
@@ -102,6 +119,10 @@ export interface ShipBoardingJournalRecordV2 {
   contactId: string;
   shipClassId: string;
   shipName: string;
+  routeId?: string;
+  atLeg?: number;
+  fromSystemId?: string;
+  toSystemId?: string;
   result: ShipBoardingResultV1;
   marksDelta: number;
 }
@@ -121,6 +142,12 @@ export function appendShipBoardingJournalV2(
     contactId: recordInput.contactId,
     shipClassId: recordInput.shipClassId,
     shipName: recordInput.shipName,
+    ...(recordInput.routeId === undefined ? {} : {
+      routeId: recordInput.routeId,
+      atLeg: recordInput.atLeg,
+      fromSystemId: recordInput.fromSystemId,
+      toSystemId: recordInput.toSystemId,
+    }),
     approach: recordInput.result.approach ?? "assault",
     outcome: recordInput.result.outcome,
     fate: recordInput.result.shipFate ?? null,

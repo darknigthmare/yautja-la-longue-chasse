@@ -3001,6 +3001,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       ? appendShipBoardingJournalV2(current.spaceBoardingJournalV2, current.createdAt, {
         tripId: contacted.tripId, contactId: contacted.contactId,
         shipClassId: contacted.shipClassId, shipName: contacted.shipName,
+        ...(current.spaceRoutesV159?.trip ? {
+          routeId: contacted.routeId, atLeg: contacted.atLeg,
+          fromSystemId: current.spaceRoutesV159.trip.fromSystemId,
+          toSystemId: current.spaceRoutesV159.trip.toSystemId,
+        } : {}),
         result: resolution.result, marksDelta: result.clanMarksDelta,
       }) : null;
     if (resolution.kind === 'boarding' && !journal) {

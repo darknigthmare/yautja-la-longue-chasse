@@ -263,6 +263,12 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
           {boardingHistory.slice(-6).reverse().map(entry =>
             <li key={entry.tripId + ":" + entry.contactId} data-boarding-fate={entry.fate ?? "unknown"}>
               <strong>{entry.shipName}</strong>
+              {entry.routeId && entry.atLeg !== undefined &&
+                <span data-boarding-route-leg={entry.atLeg}>
+                  {spaceSystemNameV159(entry.fromSystemId ?? "")} →
+                  {" "}{spaceSystemNameV159(entry.toSystemId ?? "")}
+                  {" · étape "}{entry.atLeg}
+                </span>}
               <span>{entry.outcome === "destroyed" ? "Détruit" : entry.outcome === "extracted" ? "Coque épargnée" :
                 entry.outcome === "captured" ? "Prise déclarée" : entry.outcome === "repelled" ? "Attaque repoussée" :
                 entry.outcome === "lost" ? "Échec d'abordage" : "Retrait"}
