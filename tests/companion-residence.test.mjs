@@ -130,7 +130,8 @@ function pilot(save, id) {
   const definition = residence.companionRecruitmentDefinition(id);
   if (!save.companionResidence?.contacts.some(contact => contact.id === id)) save = perform(save, { type: 'discover' });
   save = perform(save, { type: 'accept-contact', id });
-  save = newHunt(save, definition.missionId);
+  save = newHunt(save, definition.missionId,{version:1,method:'ship',team:'solo'},
+    {score:Math.max(80,definition.minimumScore),scans:Math.max(3,definition.minimumScans)});
   for (const step of definition.steps) save = perform(save, { type: 'prepare-contact', id, stepId: step.id, choiceId: step.choices.find(choice => choice.accepted).id }, step.personalRoom);
   return perform(save, { type: 'recruit', id });
 }
@@ -458,6 +459,91 @@ test('already purchased clan bike is acknowledged without a duplicate or repair'
   assert.equal(gift.clanMarks,marks);
   assert.equal(gift.state.serpentHuntRewardV1.fulfillment,'acknowledged-existing-bike');
   assert.equal(mobility.inspectMobilityLedger(gift.state,OWNER).status,'valid');
+});
+
+test('five known Young Blood or memorial candidates preserve historical identities and real availability gates',()=>{
+  const candidates=known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1;
+  assert.equal(candidates.length,5);
+  assert.equal(new Set(candidates.map(x=>x.id)).size,5);
+  const official=new Set(['Scar','Celtic','Chopper','Exalted Predator','Dark']);
+  assert.deepEqual(new Set(candidates.map(p=>p.sourceCharacter)),official);
+  const deceased=new Set(['Scar','Celtic','Chopper']);
+  const already=perform(travelled(),{type:'discover'});
+  assert.ok(candidates.every(p=>!already.companionResidence.contacts.some(x=>x.id===p.id)),
+    'historical characters are not free recruits from an old completed hunt');
+  let eligible=travelled();
+  eligible={...eligible,profile:{...eligible.profile,honor:7000,rankId:'elite',acquiredRankIdV166:'elite'}};
+  for(const profile of candidates){
+    assert.equal(known.knownYoungBloodGateV1(eligible,profile.id),null,
+      'verified source candidates have earned rank, mission evidence and justice');
+    assert.ok(known.knownYoungBloodGateV1({...eligible,justice:{...eligible.justice,declaration:'bad-blood'}},profile.id));
+    assert.ok(known.knownYoungBloodGateV1({...eligible,profile:{...eligible.profile,honor:0}},profile.id));
+    assert.ok(known.knownYoungBloodGateV1({...eligible,warpEpochsV165:{activeWarpTripId:'branch-active'}},profile.id),
+      'no new historical guest can be enrolled during an active Warp visit');
+    assert.ok(known.knownYoungBloodGateV1({...eligible,missionProgress:{
+      ...eligible.missionProgress,[profile.requiredMissionIds[0]]:{
+        ...eligible.missionProgress[profile.requiredMissionIds[0]],status:'available'
+      }}},profile.id),'a prior mission is necessary');
+    assert.equal(known.isKnownYoungBloodV1(profile.sourceCharacter.toLowerCase()),false,
+      'original or guest ID must never alias the historical identity');
+    assert.ok(profile.sourceRosterId.startsWith('Y-'));
+    assert.equal(residence.companionRecruitmentDefinition(profile.id).steps.length,3);
+    if(deceased.has(profile.sourceCharacter))assert.equal(profile.sourceStatus.startsWith('original-memorial'),true);
+    else assert.equal(profile.sourceStatus.startsWith('known-living'),true);
+  }
+});
+
+test('five source-aware acolytes can join native triad only after fresh hunt, choices, real berth and preserves saves',()=>{
+  for(const profile of known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1){
+    let save=travelled();save={...save,profile:{...save.profile,honor:7000,rankId:'elite',acquiredRankIdV166:'elite'}};
+    save=recruitTriad(save);
+    save=pilot(save,profile.id);
+    assert.equal(save.expeditionRoster.members.some(x=>x.id===profile.id),false,
+      'a contract recruits only into the reserve');
+    const balance=save.profile.clanMarks;
+    save=refit(save,profile.id);
+    assert.equal(save.profile.clanMarks,balance-45);
+    const field=save.expeditionRoster.members.find(x=>x.id===profile.id);
+    assert.ok(field,'an installed berth creates one native actor');
+    assert.equal(field.assignedShipId,SHIP);
+    assert.equal(triad.EXPEDITION_MEMBER_HEALTH[profile.id],profile.health);
+    assert.deepEqual(triad.EXPEDITION_MEMBER_ATTACK[profile.id],profile.attack);
+    assert.equal(residence.expeditionBoardingIssue(save,profile.id,SHIP),null);
+    const group=refit(save,'karhek');
+    assert.equal(triad.expeditionTrioReady(group.expeditionRoster,OWNER,SHIP,
+      {version:1,method:'ship',team:'triad',memberIds:['karhek',profile.id]}),true);
+    const copy=saves.parseSaveImport(saves.exportSave(group));
+    assert.ok(copy.save,copy.failure);
+    assert.equal(copy.save.expeditionRoster.members.filter(x=>x.id===profile.id).length,1);
+    const crew=qa.render('app/game/CompanionQuartersScene.tsx',{save:group,site:'personal',shipId:SHIP,roomId:'launch-airlock'});
+    assert.match(crew,new RegExp('data-companion-module="'+profile.id+'"|data-companion-avatar="'+profile.id+'"'),
+      'the model is represented by an existing modular rig or its real quarter');
+  }
+});
+
+test('known guest Exalted finishes six personal field proofs while retaining identity and right to independence',()=>{
+  let save=travelled();save={...save,profile:{...save.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:7000}};
+  save=recruitTriad(save);
+  save=pilot(save,'phg-exalted-guest');
+  save=refit(save,'phg-exalted-guest');
+  save=refit(save,'karhek');
+  save=perform(save,{type:'begin-loyalty',id:'phg-exalted-guest'});
+  const arc=loyaltyRules.companionLoyaltyContractV1('phg-exalted-guest');
+  assert.equal(arc.chapters.length,6);
+  for(const [i,chapter] of arc.chapters.entries()){
+    save=loyaltyHunt(save,'phg-exalted-guest',chapter);
+    assert.equal(save.companionResidence.loyalty[0].status,'awaiting-debrief');
+    const choice=i===5?'independent':'respect';
+    save=perform(save,{type:'loyalty-respond',id:'phg-exalted-guest',choiceId:choice});
+  }
+  assert.equal(save.companionResidence.loyalty[0].status,'independent');
+  assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
+  assert.match(residence.expeditionBoardingIssue(save,'phg-exalted-guest',SHIP),/indépendante|indépendant/);
+  assert.equal(save.expeditionRoster.members.filter(x=>x.id==='phg-exalted-guest').length,1,
+    'an autonomous character retains a unique archive record, not a clone');
+  const copied=saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(copied.save,copied.failure);
+  assert.equal(copied.save.companionResidence.loyalty[0].status,'independent');
 });
 
 test('owner, stale revision, physical station, active scene and explicit recruitment are required', () => {
