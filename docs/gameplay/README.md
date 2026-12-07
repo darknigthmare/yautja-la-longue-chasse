@@ -2,6 +2,16 @@
 
 > **PR #269 — branche de développement, audit V5 (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
+## Livraison V6 — deux champions Elite et 24 contrats de loyauté jouables
+
+**[Rapport V6 et limites exactes](recrues-rares-loyaute-jouable-v6.md)**. Le code désormais enregistré dans la PR propose :
+
+- Sevrak (création originale du Serpent Clan, **pas Viper**) et Cendre-de-Fer (autre Yautja mémoriel, **pas Wolf**) : rang Elite, honneur ≥5 000, missions préalables, nouvelle chasse liée, 3 choix puis 60 marques de quartier et vrai roster de combat ;
+- Saar-Kesh, Vrakh-Sen, Sevrak et Cendre-de-Fer : **six contrats de chasse chacun**, avec membre engagé, extraction vivante, score/scans, reçu unique et débrief réel aux archives. **Ce ne sont pas 24 nouvelles cartes ou les 120 quêtes narratives finales** ;
+- deux issues : serment ou allié indépendant qui refuse un déploiement automatique ;
+- XP et **niveau de coopération** déduits des preuves (pas niveau biologique, rang ou buff d'attaque), état conservé via l'extension facultative `companionResidence.loyalty` ;
+- UI en jeu dans les quartiers ; tests de progression, preuve et anti-doublon en attente de CI.
+
 ## Audit V5 — éléments connus, races, classes et moyens de production
 
 - **[Audit franchise détaillé de 48 candidats](audit-franchise-races-archetypes-vehicules-v5.md)** : 13 familles, doublons/alias, Yautja, faune Genna, véhicules NECA/Badlands, armes PHG, créatures non canines. L'absence de profil jouable n'est pas l'absence de fiche dans l'index.
@@ -47,8 +57,8 @@ Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economi
 
 ## Suivi et validations
 
-- [Backlog CSV pour Excel : 300 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
-- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 300 tâches et ID uniques.
+- [Backlog CSV pour Excel : 334 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
+- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 334 tâches et ID uniques.
 - **Preuves statiques du connecteur** : fichiers JSON et CSV relus et cohérence structurelle contrôlée. Les tests Node et le parcours navigateur **ne sont pas déclarés exécutés** par les documents.
 - **Excel et bibles** : `docs/YAUTJA_V112_SUIVI.xlsx` et classeurs précédents, bible V6 et suivi Clan War V140 restent sources à rapprocher **cellule par cellule** par les futures tâches INT-009/KNOWN-001 ; ne jamais écrire « Excel entièrement intégré » sur la base de cette PR.
 
