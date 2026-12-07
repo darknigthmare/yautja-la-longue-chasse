@@ -7,6 +7,7 @@ import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
+import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1, knownYoungBloodProfileV1, knownYoungBloodGateV1, knownYoungBloodAppearanceV1, knownYoungBloodLoadoutV1 } from './systems/knownYoungBloodCompanionsV1';
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
@@ -114,6 +115,26 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
              </div>;
            })}
          </details>
+        <details data-known-young-blood-recruitment className={styles.preparation}>
+          <summary>Acolytes connus et héritiers mémoriels · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} parcours</summary>
+          <p>Trois Young Blood d'AVP 2004 sont morts ; leurs représentants sont des personnages originaux sans filiation canonique imposée.
+            Exalted et Dark restent des individus historiques connus : leur collaboration est une histoire alternative du fan-game, pas une réécriture officielle.</p>
+          {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile=>{
+            const issue=knownYoungBloodGateV1(save,profile.id),contact=state.contacts.find(row=>row.id===profile.id);
+            return <div key={profile.id} data-known-young-blood-offer={profile.id}>
+              <strong>{profile.name} · niveau conseillé {profile.targetLevel} · {profile.rarity}</strong>
+              <p>{profile.description}</p>
+              <p>Prérequis : {profile.requiredRank}, {profile.minimumHonor} honneur,
+                {profile.requiredMissionIds.join(' + ')}.
+                Nouvelle chasse {profile.missionId} : score {profile.minimumScore}, {profile.minimumScans} scans,
+                trois décisions et quartier à 45 marques.</p>
+              <p>{contact?'Appel enregistré · '+contact.stage:issue?'Verrouillé : '+issue:
+                'Conditions préalables remplies. Consulte les appels pour découvrir le contrat.'}</p>
+            </div>;
+          })}
+          <p>Personnages non attribuables automatiquement : {KNOWN_YOUNG_BLOOD_DEFERRED_V1.map(x=>x.sourceId).join(', ')}.
+            Les apparitions dans le Warp et les métiers de garde restent leurs propres chantiers.</p>
+        </details>
         {state.contacts.filter(contact => contact.stage !== 'recruited').length === 0 && <p className={styles.empty}>Aucun appel en cours. Les archives restent le point de contact du réseau.</p>}
         <div className={styles.grid}>{state.contacts.filter(contact => contact.stage !== 'recruited').map(contact => <ContactCard key={contact.id}
           contact={contact} save={save} site={site} stationId={stationId} ready={stationReady} canNavigate={available} act={act} navigate={navigate} />)}</div>
@@ -155,6 +176,12 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
         ? " Condition manquante : " + rareHuntCompanionGateV1(save, contact.id as "serpent-vanguard" | "cinder-warden")
         : " Tu remplis les conditions préalables au contrat."}
     </p>}
+    {knownYoungBloodProfileV1(contact.id) && <p className={styles.requirement}
+      data-known-young-blood-gate={contact.id}>
+      {knownYoungBloodGateV1(save, contact.id as 'avp-scar-memory' | 'avp-celtic-memory' |
+        'avp-chopper-memory' | 'phg-exalted-guest' | 'avp-dark-guest')
+        ?? 'Conditions préalables remplies ; l’accord exige encore une nouvelle chasse et trois décisions.'}
+    </p>}
     {contact.stage === 'discovered' && <button type="button" disabled={!ready || stationId !== archive} data-companion-action={`accept-contact:${contact.id}`}
       onClick={() => act({ type: 'accept-contact', id: contact.id })}>Accepter la reconnaissance</button>}
     {contact.stage === 'accepted' && <><p className={styles.requirement}>{contact.encounterRun !== null ? 'Reconnaissance liée à la chasse en cours. Reprends-la depuis le suivi de campagne.' : `Nouvelle extraction réussie · ${definition.minimumScans} scan(s) · score ${definition.minimumScore} minimum.`}</p>
@@ -181,6 +208,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const { save, ownedShipIds } = controlled;
   const cadet = acolyteProfileV1(definition.id);
   const rare = rareHuntCompanionProfileV1(definition.id);
+  const knownYoungBlood = knownYoungBloodProfileV1(definition.id);
   const loyaltyContract = companionLoyaltyContractV1(definition.id);
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
@@ -201,6 +229,21 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
     <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
+    {knownYoungBlood && <>
+      <figure className={styles.preview} data-known-young-blood-rig={knownYoungBlood.id}>
+        <HunterRigPreview appearance={knownYoungBloodAppearanceV1(knownYoungBlood.id)}
+          {...knownYoungBloodLoadoutV1(knownYoungBlood.id)}
+          size={148} pose="idle" phase={0} speed={0} facing={1} label={knownYoungBlood.name} />
+        <figcaption>{knownYoungBlood.discipline} · rig de secours existant ; art unique 1:1 encore à réaliser.</figcaption>
+      </figure>
+      <p className={styles.hint} data-known-young-blood-status={knownYoungBlood.id}>
+        {knownYoungBlood.sourceStatus.startsWith('original')
+          ? 'Yautja original distinct de '+knownYoungBlood.sourceCharacter+' (décédé).'
+          : 'Personnage connu invité d’une quête alternative non canonique, sans perte de grade.'}
+        Statistiques actuelles : {knownYoungBlood.health} PV, {knownYoungBlood.attack.damage} dégâts,
+        cadence {knownYoungBlood.attack.cooldown} s. Ses armes historiques uniques demandent encore le rig dédié.
+      </p>
+    </>}
     {rare && <>
       <figure className={styles.preview} data-companion-rare-rig={rare.id}>
         <HunterRigPreview appearance={rareHuntAppearanceV1(rare.id)} {...rareHuntLoadoutV1(rare.id)}
