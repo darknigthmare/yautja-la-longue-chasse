@@ -115,6 +115,15 @@ test("invalid station reports fail safe at the save boundary", () => {
   const duplicate = structuredClone(initial.state);
   duplicate.stationReconV3.push(structuredClone(duplicate.stationReconV3[0]));
   assert.equal(routes.inspectSpaceRoutesV159(duplicate, owner).status, "invalid-save");
+  const fabricated = structuredClone(initial.state);
+  fabricated.stationReconV3[0].observations[0].position = { x: 0, y: 0 };
+  assert.equal(routes.inspectSpaceRoutesV159(fabricated, owner).status, "invalid-save");
+  const skipped = structuredClone(initial.state);
+  skipped.stationReconV3[0].stage = 3;
+  assert.equal(routes.inspectSpaceRoutesV159(skipped, owner).status, "invalid-save");
+  const reordered = structuredClone(initial.state);
+  reordered.stationReconV3[0].observations[0].order = "station-archive";
+  assert.equal(routes.inspectSpaceRoutesV159(reordered, owner).status, "invalid-save");
   const legacy = structuredClone(initial.state);
   delete legacy.stationReconV3;
   assert.equal(routes.inspectSpaceRoutesV159(legacy, owner).status, "valid");
