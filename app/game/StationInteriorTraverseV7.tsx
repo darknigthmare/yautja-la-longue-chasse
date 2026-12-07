@@ -149,7 +149,7 @@ export default function StationInteriorTraverseV7({
     else keys.current.delete(movement);
   };
   const reachable=(target:StationRoomV6)=>
-    !disabled&&stationWalkCanEnterV7(room,target,position,rooms);
+    !disabled&&!speakingTo&&stationWalkCanEnterV7(room,target,positionRef.current,rooms);
   const useDoor=(target:StationRoomV6)=>{
     if(disabled||speakingTo)return;
     if(reachable(target)){
@@ -192,7 +192,7 @@ export default function StationInteriorTraverseV7({
       aria-label={"Explorer à pied le compartiment "+room.label}
       onKeyDown={event=>{
         const direction=parseKey(event.key);
-        if(!direction||disabled)return;
+        if(!direction||disabled||speakingTo)return;
         event.preventDefault();event.stopPropagation();
         keys.current.add(direction);
         autoRoute.current=[];
