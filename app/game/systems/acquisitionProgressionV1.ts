@@ -23,6 +23,7 @@ import { shipReceiptV161 } from "./shipReceiptV161";
 import { SHIP_ACQUISITION_BINDING_V89 } from "./shipAcquisitionV89";
 import { tribunalAccessV147 } from "./honorTribunalV147";
 import type { OwnershipKindV1 } from "./ownershipRegistryV1";
+import { ADDITIONAL_STAT_BLUEPRINTS_V1 } from "./acquisitionStatBlueprintsV1";
 
 /**
  * Catalogue de lecture, NON fournisseur d'acquisition.
@@ -424,6 +425,16 @@ function houseProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   });
 }
 
+/** Merge the complete stat checklist without overwriting any real value.
+ * Unimplemented parameters remain null + "design-only" and cannot affect play. */
+export function acquisitionStatCoverageV1(entry: AcquisitionProgressionProfileV1): AcquisitionProgressionProfileV1 {
+  const present = new Set(entry.stats.map(value => value.id));
+  const missing = ADDITIONAL_STAT_BLUEPRINTS_V1[entry.kind]
+    .filter(field => !present.has(field.id))
+    .map(field => stat(field.id, field.label, null, field.unit, "design-only"));
+  return { ...entry, stats: [...entry.stats, ...missing] };
+}
+
 export function acquisitionProgressionCatalogueV1(save: SaveGame): readonly AcquisitionProgressionProfileV1[] {
   return [
     ...companionProfiles(save),
@@ -432,7 +443,7 @@ export function acquisitionProgressionCatalogueV1(save: SaveGame): readonly Acqu
     ...shipProfiles(save),
     ...clanShipProfiles(save),
     ...houseProfiles(save),
-  ];
+  ].map(acquisitionStatCoverageV1);
 }
 
 export function acquisitionProgressionSummaryV1(entries: readonly AcquisitionProgressionProfileV1[]) {
