@@ -395,6 +395,7 @@ export function expeditionBoardingIssue(save: CompanionCampaign, id: ExpeditionM
   const host = { kind: 'personal' as const, shipId };
   if (isExpeditionCrewId(id) && (!member?.installation || !sameCompanionHost(member.assignment, host) || !companionHasRecruitment(save, id)))
     return id === 'lance-fendue' ? 'Accord de terrain du vétéran et alcôve équipée sur cette coque requis.'
+      : isAcolyteCandidateV1(id) ? 'Formation du cadet, recrutement et alcôve réellement équipée sur cette coque requis.'
       : 'Recrutement du clan et alcôve équipée sur cette coque requis.';
   if (!member) return 'Dossier du compagnon indisponible.';
   if (member.relation !== 'active') return 'Accord de chasse suspendu.';
