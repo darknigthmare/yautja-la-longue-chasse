@@ -708,6 +708,8 @@ export function validateHuntCustomLevelV1(
     return errors;
   }
   const world = raw as unknown as WorldBlueprint;
+  if (level.shipInterior && level.shipInterior.width !== world.width)
+    errors.push("shipInterior width must match physical WorldBlueprint width");
   // HuntCanvas reads the track surface under the hunter every frame; an empty list crashes its first step.
   if (world.surfaces.length === 0) errors.push("world needs at least one track surface covering the deck");
   if (world.climbables.some((climbable) => !Array.isArray(climbable.dismounts)) ||
@@ -911,7 +913,11 @@ export function huntCustomLevelFingerprintV1(level: HuntCustomLevelV1): string {
   // V1.1 gameplay extensions join the identity only when present, so older levels keep their fingerprint.
   const extensions = [level.terrain, level.escort, level.bossMotion].some((value) => value !== undefined)
     ? `\n${stableJson({ terrain: level.terrain, escort: level.escort, bossMotion: level.bossMotion })}` : "";
-  const text = `${level.id}\n${stableJson(geometry)}${extensions}`;
+  // V5 visuals/compartments join the identity ONLY when present: existing
+  // campaign/V1.1 fingerprints and suspended-hunt receipts stay stable.
+  const interiorExtension = level.shipInterior
+    ? `\n${stableJson({ shipInterior: level.shipInterior })}` : "";
+  const text = `${level.id}\n${stableJson(geometry)}${extensions}${interiorExtension}`;
   let a = 0x811c9dc5, b = 0x01000193;
   for (let index = 0; index < text.length; index += 1) {
     const code = text.charCodeAt(index);
