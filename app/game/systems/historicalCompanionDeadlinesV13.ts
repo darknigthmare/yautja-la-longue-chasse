@@ -125,7 +125,7 @@ export function historicalCompanionDeadlinesV13(save: HistoryReadV13):
       fateYear: fate.fateYear, successorId: fate.successorId,
       state, arrivalsRemaining,priority, nextAction,
       inFieldRoster:!!partner,
-      paidBerth:!!member?.installation||member?.refit?.stage==="funded",
+      paidBerth:!!(member?.installation||member?.refit?.stage==="funded"),
       nextArrivalCrossesThreshold:
         (state === "active" || state === "contact") && arrivalsRemaining === 1,
       loyaltyCompleted: complete,
