@@ -5,6 +5,7 @@ import { createShipBoardingV1 } from "./shipBoardingV1";
 import { validateHuntCustomLevelV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
 import { worldBlueprintFor, type WorldBlueprint } from "./worldBlueprints";
 import { spaceHuntSiteV4, type SpaceHuntSiteV4 } from "./spaceHuntSitesV4";
+import { trophyWallGameplayProfileV5 } from "./trophyWallPreyProfilesV5";
 
 /**
  * One instance of a hunt or biomask-memory simulation.
@@ -70,6 +71,7 @@ function reframeMissionV4(site: SpaceHuntSiteV4, template: MissionDefinition): M
   if (!boss) throw new RangeError("No bestiary target for " + site.id);
   const isHunter = boss.category === "bad-blood";
   const isHuman = boss.category === "humanoid";
+  const wallProfile = site.trophySkullId ? trophyWallGameplayProfileV5(site.trophySkullId) : null;
   const { presentation: _presentation, ...base } = template;
   void _presentation;
   return {
@@ -117,13 +119,33 @@ function reframeMissionV4(site: SpaceHuntSiteV4, template: MissionDefinition): M
           ? "Épargner les cibles trop faibles pour recevoir un tir lourd."
           : rule.description,
     })),
+    enemyWaves: wallProfile
+      ? template.enemyWaves.map(wave => ({
+          ...wave,
+          health: Math.max(1, Math.round(wallProfile.health * 0.32)),
+          damage: wallProfile.meleeDamage,
+          moveSpeed: wallProfile.moveSpeed,
+        }))
+      : template.enemyWaves,
     boss: {
       ...template.boss,
       name: boss.name,
-      title: boss.role,
+      title: wallProfile ? boss.role + " · simulation d'une morphologie inconnue" : boss.role,
       silhouette: isHunter ? "yautja" : isHuman ? "human" : "beast",
-      maxHealth: Math.max(100, Math.round(template.boss.maxHealth *
-        (site.difficulty === 4 ? 1.15 : site.difficulty === 2 ? 0.8 : 1))),
+      maxHealth: wallProfile?.health ??
+        Math.max(100, Math.round(template.boss.maxHealth *
+          (site.difficulty === 4 ? 1.15 : site.difficulty === 2 ? 0.8 : 1))),
+      moveSpeed: wallProfile?.moveSpeed ?? template.boss.moveSpeed,
+      attacks: wallProfile
+        ? template.boss.attacks.map(attack => ({
+            ...attack,
+            damage: Math.max(1, Math.round(
+              (attack.behavior === "burst" || attack.behavior === "projectile")
+                ? wallProfile.projectileDamage || wallProfile.meleeDamage
+                : wallProfile.meleeDamage,
+            )),
+          }))
+        : template.boss.attacks,
     },
     trophy: {
       ...template.trophy,
