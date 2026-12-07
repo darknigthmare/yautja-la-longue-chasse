@@ -1,5 +1,8 @@
 import { GEAR } from "../data";
 import { isShipId, type ShipId } from "../shipCatalogue";
+import {
+  stationRoomServiceV7, stationServiceInReachV7, STATION_ROOM_SERVICES_V7,
+} from "./stationRoomServicesV7";
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from "../galaxyFlight";
 import { stationLocationV3, stationProfileV3, type StationReconJournalV3 } from "./spaceStationOpsV3";
 import type { GearId, MissionId, UpgradeLevel } from "../types";
@@ -101,8 +104,13 @@ export interface StationDockSessionV6 {
 export interface StationPurchaseReceiptV6 {
   purchaseId: string; stationId: string; shipId: ShipId; gearId: GearId; level: 1 | 2; cost: number;
 }
+export interface StationServiceReceiptV7 {
+  serviceId: string; stationId: string; roomId: StationRoomV6;
+}
 export interface StationPortJournalV6 {
   version: 1; sequence: number; active: StationDockSessionV6 | null; receipts: StationPurchaseReceiptV6[];
+  /** Additive V7 station terminal interactions; older V6 saves omit it. */
+  servicesV7?: StationServiceReceiptV7[];
 }
 export const STATION_PORT_RECEIPT_LIMIT_V6 = 24;
 export const createStationPortJournalV6 = (): StationPortJournalV6 =>
@@ -138,7 +146,8 @@ export const stationShopListingV6 = (gearId: string) =>
   STATION_SHOP_V6.find(item => item.gearId === gearId) ?? null;
 
 export function readStationPortV6(raw: unknown): StationPortJournalV6 | null {
-  if (!record(raw) || !exact(raw,["version","sequence","active","receipts"]) ||
+  if (!record(raw) || !exact(raw,["version","sequence","active","receipts",
+        ...(Object.hasOwn(raw,"servicesV7")?["servicesV7"]:[])]) ||
       raw.version !== 1 || !count(raw.sequence,1024) || !Array.isArray(raw.receipts) ||
       raw.receipts.length > STATION_PORT_RECEIPT_LIMIT_V6) return null;
   const receipts: StationPurchaseReceiptV6[]=[];
@@ -183,13 +192,29 @@ export function readStationPortV6(raw: unknown): StationPortJournalV6 | null {
       visited:a.visited as StationRoomV6[]};
   }
   if (raw.sequence===0 && receipts.length) return null;
-  return {version:1,sequence:raw.sequence,active,receipts};
+  let servicesV7:StationServiceReceiptV7[]|null=null;
+  if(Object.hasOwn(raw,"servicesV7")) {
+    if(!Array.isArray(raw.servicesV7) || raw.servicesV7.length>STATION_ROOM_SERVICES_V7.length)
+      return null;
+    servicesV7=[];
+    for(const row of raw.servicesV7){
+      if(!record(row)||!exact(row,["serviceId","stationId","roomId"])||
+        typeof row.serviceId!=="string")return null;
+      const service=stationRoomServiceV7(row.serviceId);
+      if(!service||row.stationId!==service.stationId||row.roomId!==service.roomId||
+        servicesV7.some(entry=>entry.serviceId===service.id))return null;
+      servicesV7.push({serviceId:service.id,stationId:service.stationId,roomId:service.roomId});
+    }
+  }
+  return {version:1,sequence:raw.sequence,active,receipts,
+    ...(servicesV7?{servicesV7}:{})};
 }
 export type StationPortActionV6 =
   | {kind:"station-dock";stationId:string;flightHull:ShipId;position:GalaxyFlightPoint;aspect:number}
   | {kind:"station-move";roomId:StationRoomV6;flightHull:ShipId;position:StationWalkPointV7}
   | {kind:"station-undock";flightHull:ShipId}
-  | {kind:"station-purchase";gearId:GearId;flightHull:ShipId;position:StationWalkPointV7};
+  | {kind:"station-purchase";gearId:GearId;flightHull:ShipId;position:StationWalkPointV7}
+  | {kind:"station-service";serviceId:string;flightHull:ShipId;position:StationWalkPointV7};
 export interface StationPortContextV6 {
   systemId:string; shipId:ShipId; confirmedYear:number|null;
   stationRecon:StationReconJournalV3;
@@ -249,6 +274,21 @@ export function actStationPortV6(
     return {accepted:true,journal:{...original,active:{...active,roomId:action.roomId,
       visited:active.visited.includes(action.roomId)?active.visited:[...active.visited,action.roomId]}},
       message:"Compartiment atteint : "+port.rooms.find(r=>r.id===action.roomId)!.label};
+  }
+  if(action.kind==="station-service") {
+    const service=stationRoomServiceV7(action.serviceId);
+    if(!service||service.stationId!==active.stationId||service.roomId!==active.roomId)
+      return deny("Ce terminal n'existe pas dans le compartiment accessible.");
+    if(!validStationFloorV7(action.position)||!stationServiceInReachV7(service,action.position))
+      return deny("Approche le terminal de ce compartiment pour l'utiliser.");
+    if(original.servicesV7?.some(item=>item.serviceId===service.id))
+      return deny("Cet enregistrement est déjà archivé dans le journal de station.");
+    if((original.servicesV7?.length??0)>=STATION_ROOM_SERVICES_V7.length)
+      return deny("Le carnet d'opérations de station est complet.");
+    const receipt:StationServiceReceiptV7={serviceId:service.id,
+      stationId:service.stationId,roomId:service.roomId};
+    return {accepted:true,journal:{...original,servicesV7:[...(original.servicesV7??[]),receipt]},
+      message:service.result};
   }
   if(active.roomId!=="market"||!port.commerce)return deny("Une amélioration doit être acquise au comptoir autorisé.");
   if(!validStationFloorV7(action.position)||
