@@ -18,7 +18,7 @@ import {
 } from "./systems/shipBoardingEscapeV9";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
 import type { ShipId } from "./shipCatalogue";
-import type { ShipBoardingTerrainSnapshotV12 } from "./systems/shipBoardingContinuityV12";
+import { boardingTerrainContinuityV12, type ShipBoardingTerrainSnapshotV12 } from "./systems/shipBoardingContinuityV12";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
 const ShipBoardingEscapeV9 = lazy(() => import("./ShipBoardingEscapeV9"));
@@ -165,6 +165,9 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   }
 
   if (phase === "decision" && result?.outcome==="captured") {
+    const nativeExit=boardingTerrainContinuityV12(
+      interior,level.terrain?.primitives??[],"intact",terrainAtVictoryV12,
+    );
     return <section ref={rootRef} className={styles.shell} data-ship-boarding-v1="decision"
       data-direction={direction} data-approach={approach}>
       <div className={styles.plate}>
@@ -175,6 +178,15 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           Laisser la coque intacte évite le compte à rebours, alors qu'une
           surcharge du réacteur attire des renforts. Aucune coque adverse
           n'est attribuée sans reçu de propriété.</p>
+        <dl className={styles.ledger} data-board-continuity-v12>
+          <div><dt>Intégrité du chasseur</dt><dd>{nativeExit.hunterHealthPercent}%</dd></div>
+          <div><dt>Endurance restante</dt><dd>{nativeExit.hunterStaminaPercent}%</dd></div>
+          <div><dt>Cloisons déjà déverrouillées</dt><dd>{nativeExit.alreadyOpenDoors}</dd></div>
+          <div><dt>Fuites déjà réparées</dt><dd>{nativeExit.alreadySealedLeaks}</dd></div>
+        </dl>
+        <p>Ces états viennent de la chasse précédente. Une surcharge peut
+          réenclencher des cloisons de sécurité, mais les fuites colmatées
+          restent réparées. Aucun choix ne rend gratuitement la santé ou l'endurance.</p>
         <div className={styles.actions}>
           <button type="button" className={styles.secondary} data-boarding-v9-intact
             data-boarding-return-v10 onClick={leaveIntact}>
