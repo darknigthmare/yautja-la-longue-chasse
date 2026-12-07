@@ -53,7 +53,7 @@ const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(
 /** Reverse the ACTUAL authored boarding decks. No random fictional shortcut to the airlock. */
 export function prepareBoardingEscapeV2(
   decks: readonly ShipBoardingDeckV1[], seed: number,
-  method: BoardingSabotageV2, approach: BoardingApproachV2,
+  method: BoardingSabotageV2, approach: BoardingApproachV2, hostileAlerts = 0,
 ): BoardingEscapeStateV2 {
   if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
     throw new Error("An escape needs a complete, valid boarding-deck route.");
@@ -83,6 +83,18 @@ export function prepareBoardingEscapeV2(
       damage: kind === "steam" ? 17 : 0,
     });
   }
+  // Authentic crew reactions are driven by raised HuntCanvas alerts. A silent
+  // approach with detected hostile activity receives locked fallback bulkheads;
+  // no raised alert removes some security obstacles but never invents rescue NPCs.
+  if (approach === "stealth" && hostileAlerts === 0) {
+    for (let index = hazards.length - 1; index >= 0; index--) {
+      if (hazards[index].kind === "security") hazards.splice(index, 1);
+    }
+  } else if (hostileAlerts > 0) {
+    for (const hazard of hazards) {
+      if (hazard.kind === "security") hazard.holdSeconds = Math.min(4, hazard.holdSeconds + Math.min(hostileAlerts, 4) * .35);
+    }
+  }
   const methodFactor: Record<BoardingSabotageV2, number> = {
     overload: 0.86, charges: 1, delayed: 1.36,
   };
@@ -100,12 +112,13 @@ export function prepareBoardingEscapeV2(
  * A frontal breach can leave security doors shut, whereas a silent exit leaves
  * the route unlocked. No phantom explosion timer or reactor hazards are added. */
 export function prepareBoardingReturnV2(
-  decks: readonly ShipBoardingDeckV1[], seed: number, approach: BoardingApproachV2,
+  decks: readonly ShipBoardingDeckV1[], seed: number, approach: BoardingApproachV2, hostileAlerts = 0,
 ): BoardingEscapeStateV2 {
-  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach);
+  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts);
   return {
     ...planned, mission: "return", method: "none", secondsTotal: 0, secondsLeft: 0,
-    hazards: approach === "assault" ? planned.hazards.filter(hazard => hazard.kind === "security" || hazard.kind === "bulkhead") : [],
+    hazards: (approach === "assault" || hostileAlerts > 0)
+      ? planned.hazards.filter(hazard => hazard.kind === "security" || hazard.kind === "bulkhead") : [],
     event: "La chasse est accomplie. Retraverse les ponts et rejoins le sas d'amarrage.",
   };
 }

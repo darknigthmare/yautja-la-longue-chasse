@@ -596,6 +596,9 @@ export interface TrophyClaim {
 }
 
 export interface MissionResult {
+  /** Unique hostiles which really raised an alert on a custom ship boarding. Zero
+   * means no raised alerts recorded, NOT a proof of an unseen or pacifist run. */
+  boardingHostileAlertsV2?: number;
   /** Actual companion extraction, bound to the live mission lease. */
   insertionOutcome?: import("./systems/huntInsertion").HuntInsertionOutcome;
   missionId: MissionId;

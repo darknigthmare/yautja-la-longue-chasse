@@ -736,6 +736,10 @@ interface MissionCheckpointPayload {
   traps: HuntTrap[];
 }
 
+// Per-encounter telemetry, not campaign state. A raised AI alert is a fact
+// from the actual hunt simulation, never inferred from kill count or choice.
+const shipBoardingRaisedAlertsV2 = new WeakMap<GameState, Set<string>>();
+
 type HunterArmorAssetId =
   | "chest"
   | "shoulder"
@@ -3668,6 +3672,8 @@ function resultFor(
 
   return {
     missionId: mission.id,
+    ...(state.customLevel?.id.startsWith("ship-boarding-")
+      ? { boardingHostileAlertsV2: shipBoardingRaisedAlertsV2.get(state)?.size ?? 0 } : {}),
     insertionOutcome: state.insertion ? huntInsertionOutcome(state.insertion, state.insertionRunId) : undefined,
     ...(state.houndFieldV147 ? { houndV147: houndHuntReportFromFieldV147(state.houndFieldV147) } : {}),
     exploration: normalizeExplorationProgress(state.exploration),
@@ -10546,6 +10552,11 @@ function updateRegularEnemy(
   state.aiBrains[enemy.id] = aiStep.brain;
 
   if (aiStep.raisedAlert) {
+    if (state.customLevel?.id.startsWith("ship-boarding-")) {
+      let alerted = shipBoardingRaisedAlertsV2.get(state);
+      if (!alerted) { alerted = new Set<string>(); shipBoardingRaisedAlertsV2.set(state, alerted); }
+      alerted.add(enemy.id);
+    }
     queueSound(state, "enemy-alert");
     emitNoise(
       state,

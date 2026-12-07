@@ -108,13 +108,13 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const selectDeparture = (decision: "leave" | "claim") => {
     if (!baseResult) return;
     setDepartureChoice(decision);
-    setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach));
+    setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach, baseResult.hostileAlertsV2 ?? 0));
     setPhase("escape");
   };
   const sabotage = () => {
     if (!baseResult) return;
     setDepartureChoice(null);
-    const state = prepareBoardingEscapeV2(briefing.decks, seed, method, effectiveApproach);
+    const state = prepareBoardingEscapeV2(briefing.decks, seed, method, effectiveApproach, baseResult.hostileAlertsV2 ?? 0);
     setEscape(state);
     setPhase("escape");
   };
@@ -255,6 +255,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           <div><dt>Navire</dt><dd>{briefing.shipLabel}</dd></div>
           <div><dt>{direction === "attack" ? "Maître du bord" : "Chef d'abordage"}</dt><dd>{briefing.bossName}</dd></div>
           <div><dt>Approche</dt><dd>{result.approach === "stealth" ? "Infiltration" : "Assaut"}</dd></div>
+          {result.hostileAlertsV2 !== undefined && <div><dt>Alertes ennemies réellement levées</dt>
+            <dd>{result.hostileAlertsV2}</dd></div>}
           {result.shipFate && <div><dt>Sort du bâtiment</dt><dd>{fate}</dd></div>}
           {result.escapeSeconds !== undefined &&
             <div><dt>Fuite sous chrono</dt><dd>{result.escapeSeconds} s · protection {result.escapeIntegrity}%</dd></div>}

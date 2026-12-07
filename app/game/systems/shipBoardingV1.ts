@@ -50,6 +50,8 @@ export interface ShipBoardingResultV1 {
   escapeIntegrity?: number;
   /** V2: actual physical arrival at the original airlock. Absent on V1 results. */
   returnedToAirlock?: boolean;
+  /** Count of unique enemy AI alerts actually raised in HuntCanvas. */
+  hostileAlertsV2?: number;
 }
 
 export interface ShipBoardingRequestV1 {
@@ -545,8 +547,11 @@ export function shipBoardingOutcomeV1(
   const violations = new Set(events.filter((event) => event?.kind === "violation").map((event) => event.id));
   const dishonour = Math.round(violations.size * D.dishonourPerViolation);
   const success = result?.outcome === "success";
-  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour };
-  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour };
+  const alerts = Number.isSafeInteger((result as MissionResult)?.boardingHostileAlertsV2) &&
+    Number((result as MissionResult).boardingHostileAlertsV2) >= 0
+    ? { hostileAlertsV2: Number((result as MissionResult).boardingHostileAlertsV2) } : {};
+  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts };
+  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts };
 }
 
 /** The two boarding results of the piloted space battle (structural: that module is owned elsewhere). */
