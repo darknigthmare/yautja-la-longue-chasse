@@ -1,4 +1,10 @@
 import source from '../data/spaceRoutesSourceV159.json';
+import {
+  readGalaxySurveyV1,
+  scanGalaxySurveyV1,
+  silenceGalaxySurveyV1,
+  type GalaxySurveyJournalV1,
+} from './galaxySurveyV1';
 import { GALAXY_SYSTEM_REGISTRY } from '../galaxyRegistry';
 import { isShipId, type ShipId } from '../shipCatalogue';
 import type { SaveGame } from '../types';
@@ -230,6 +236,8 @@ export interface SpaceRoutesStateV159 {
   /** Explicit approval for the next departure from the real W3-S18 post. */
   w3S18Passage?: W3S18PassageAgreementV159;
   orbitalSignals?: OrbitalSignalReceiptV175[];
+  /** Journal optionnel de cartographie active : aucun droit sur l'économie ni les contrats. */
+  galaxySurveys?: GalaxySurveyJournalV1;
 }
 
 export function createSpaceRoutesV159(ownerCreatedAt: string): SpaceRoutesStateV159 {
@@ -294,13 +302,16 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   if (record(raw) && typeof raw.version === 'number' && raw.version > SPACE_ROUTES_V159_VERSION) return { status: 'future-version', state: null };
   const invalid = { status: 'invalid-save' as const, state: null };
   if (!record(raw) || !optionalPassageKeys(raw, ['version', 'ownerCreatedAt', 'tripSequence', 'location', 'currentSystemId', 'trip', 'incidentLog', 'arrivals',
-        ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : [])]) ||
+        ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : []),
+        ...(Object.hasOwn(raw, 'galaxySurveys') ? ['galaxySurveys'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
       !Array.isArray(raw.arrivals) || raw.arrivals.length > LOG_LIMIT) return invalid;
   const orbitalSignals = readOrbitalSignalJournalV175(raw.orbitalSignals);
   if (Object.hasOwn(raw, 'orbitalSignals') && !orbitalSignals) return invalid;
+  const galaxySurveys = Object.hasOwn(raw, 'galaxySurveys') ? readGalaxySurveyV1(raw.galaxySurveys) : null;
+  if (Object.hasOwn(raw, 'galaxySurveys') && !galaxySurveys) return invalid;
   const sequence = Number(raw.tripSequence);
   const tripIdValid = (id: unknown): id is string => typeof id === 'string' &&
     /^voyage-v159-[1-9][0-9]*$/.test(id) && Number(id.slice('voyage-v159-'.length)) <= sequence;
@@ -375,6 +386,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   return { status: 'valid', state: {
     version: 1, ownerCreatedAt, tripSequence: sequence, location, currentSystemId: raw.currentSystemId,
     trip, incidentLog, arrivals, ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
+    ...(galaxySurveys ? { galaxySurveys } : {}),
   } };
 }
 export const normalizeSpaceRoutesV159 = (raw: unknown, ownerCreatedAt: string) =>
@@ -424,7 +436,9 @@ export type SpaceRoutesActionV159 =
   | { kind: 'w3-authorize' | 'w3-engage'; routeId: string; post: W3S18RoutePost }
   | { kind: 'advance' }
   | { kind: 'choose'; option: 0 | 1 }
-  | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
+  | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 }
+  | { kind: 'survey-pulse'; systemId: string; flightHull: ShipId; position: { x: number; y: number }; aspect: number }
+  | { kind: 'survey-silence'; systemId: string; flightHull: ShipId };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
   arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159;
@@ -444,6 +458,23 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (inspected.status === 'future-version') return deny('Carnet de route d’une version future : il est conservé sans modification.');
   if (inspected.status === 'invalid-save') return deny('Carnet de route illisible : il est conservé sans modification.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
+
+  if (action.kind === 'survey-pulse' || action.kind === 'survey-silence') {
+    if (!context.ship.owned || !context.ship.shipId || context.ship.docked) {
+      return deny(context.ship.reason ?? 'La cartographie exige un vaisseau personnel libre.');
+    }
+    if (context.ship.shipId !== action.flightHull)
+      return deny('La cartographie nécessite la coque reconnue au chantier naval.');
+    if (state.location.kind !== 'system' || state.currentSystemId !== action.systemId)
+      return deny('Rejoins réellement ce système avant d’activer les capteurs.');
+    const forbiddenApproach = spaceRoutesFromV159(action.systemId).some(route => route.type === 'interdite');
+    const surveyed = action.kind === 'survey-pulse'
+      ? scanGalaxySurveyV1(state.galaxySurveys ?? [], action, forbiddenApproach ? 32 : 16)
+      : silenceGalaxySurveyV1(state.galaxySurveys ?? [], action.systemId);
+    if (!surveyed.accepted) return deny(surveyed.message);
+    state.galaxySurveys = surveyed.journal;
+    return { accepted: true, changed: true, state, message: surveyed.message };
+  }
 
   if (action.kind === 'orbital-act') {
     if (!context.ship.owned || !context.ship.shipId || context.ship.docked) {
