@@ -1401,6 +1401,7 @@ export default function GalaxyMapPanel({
             disabled={orbitalControlsDisabled}
             flightPosition={{ x: flight.position.x / stageAspect, y: flight.position.y }}
             aspect={stageAspect}
+            confirmedYear={confirmedYear}
             onApproach={(bodyId, label) => {
               const anchor = selection.system?.bodies.find(body => body.id === bodyId);
               if (!anchor || suspendedRef.current || orbitalControlsDisabled) return;
