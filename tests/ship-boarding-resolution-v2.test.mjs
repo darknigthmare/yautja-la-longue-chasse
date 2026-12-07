@@ -297,8 +297,12 @@ test("reaching the original airlock is not boarding: hatch and pressure cycle re
   for(let i=0;i<40 && state.status==="running";i++){
     state=m.stepBoardingEscapeV2(state,{interact:true},.1);
   }
-  assert.equal(state.status,"docked");
+  assert.equal(state.status,"running", "closing the hatch is not yet a safe departure");
   assert.equal(state.hatchSealed,true);
+  assert.equal(m.boardingEscapeDockedV2(state),false);
+  for(let i=0;i<50&&state.status==="running";i++)
+    state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true},.1);
+  assert.equal(state.status,"docked");
   assert.equal(m.boardingEscapeDockedV2(state),true);
 });
 
@@ -402,4 +406,31 @@ test("cancelled sabotage cannot be misreported as a fired reactor; armed reactor
     {...m.cancelBoardingSabotageV3(plan),status:"docked"}));
   assert.throws(()=>m.cancelBoardingSabotageV3({...plan,sabotageArmed:true}));
   assert.throws(()=>m.cancelBoardingSabotageV3({...plan,status:"lost"}));
+});
+
+test("safely undocking requires actual pilot thrust beyond the enemy hull",()=>{
+  let state={...m.prepareBoardingReturnV2(DECKS,12,"stealth"),
+    progress:3100,hatchSeconds:1.65,hatchSealed:true};
+  for(let i=0;i<100;i++)state=m.stepBoardingEscapeV2(state,{},.1);
+  assert.equal(state.status,"running");
+  assert.equal(state.shipSeparation,0);
+  assert.equal(m.boardingEscapeDockedV2(state),false);
+  for(let i=0;i<100&&state.status==="running";i++)
+    state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true},.1);
+  assert.equal(state.status,"docked");
+  assert.ok(state.shipSeparation>=state.requiredSeparation);
+  assert.equal(m.boardingEscapeDockedV2(state),true);
+});
+
+test("sabotage may detonate alongside an already sealed hunter ship before its safe escape burn",()=>{
+  let state=m.prepareBoardingEscapeV2(DECKS,12,"charges","stealth");
+  state={...state,sabotageArmed:true,progress:state.distance,
+    hatchSeconds:1.65,hatchSealed:true,secondsLeft:.14};
+  state=m.stepBoardingEscapeV2(state,{},.1);
+  assert.equal(state.status,"running");
+  assert.equal(state.shipSeparation,0);
+  state=m.stepBoardingEscapeV2(state,{},.1);
+  assert.equal(state.status,"lost");
+  assert.equal(state.secondsLeft,0);
+  assert.equal(m.boardingEscapeDockedV2(state),false);
 });

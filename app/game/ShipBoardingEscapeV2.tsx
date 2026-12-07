@@ -4,6 +4,8 @@ import { Suspense, lazy, useEffect, useRef, useState, type PointerEvent, type Ke
 import type { HunterAppearance, Loadout } from "./types";
 import type { GameSfxId } from "./sound";
 import type { WorldBlueprint } from "./systems/worldBlueprints";
+import ShipHullImage from "./ShipHullImage";
+import { shipForId, shipProfileAssetPath, type ShipId } from "./shipCatalogue";
 const HunterRigPreview = lazy(() => import("./HunterRigPreview"));
 import {
   cancelBoardingSabotageV3, nextBoardingEscapeHazardV2, stepBoardingEscapeV2,
@@ -20,6 +22,7 @@ interface Props {
   initial: BoardingEscapeStateV2;
   appearance: HunterAppearance;
   loadout: Loadout;
+  playerShipId?: ShipId;
   /** A live mission-abort retreat starts from the actual hunter position. */
   withdrawal?: boolean;
   /** Same authored geometry as the outward HuntCanvas mission, projected
@@ -37,6 +40,7 @@ interface Props {
  */
 export default function ShipBoardingEscapeV2({
   initial, onFinish, appearance, loadout, world, onSound, withdrawal = false, onCancelSabotage,
+  playerShipId,
 }: Props) {
   const [state, setState] = useState(initial);
   const [facing, setFacing] = useState<1 | -1>(1);
@@ -50,6 +54,7 @@ export default function ShipBoardingEscapeV2({
   const touch = useRef(new Set<string>());
   const reported = useRef(false);
   const lastSoundEvent = useRef(initial.event);
+  const burnSoundPlayed = useRef(false);
   const soundRef = useRef(onSound);
   useEffect(() => { soundRef.current = onSound; }, [onSound]);
   useEffect(() => {
@@ -121,6 +126,13 @@ export default function ShipBoardingEscapeV2({
   }, []);
 
   useEffect(() => {
+    if (state.hatchSealed && !burnSoundPlayed.current) {
+      burnSoundPlayed.current = true;
+      soundRef.current?.("vacuum-energy");
+    }
+  }, [state.hatchSealed]);
+
+  useEffect(() => {
     if (state.event === lastSoundEvent.current) return;
     lastSoundEvent.current = state.event;
     if (state.status === "lost") soundRef.current?.("defeat");
@@ -149,7 +161,9 @@ export default function ShipBoardingEscapeV2({
   const PIXELS_PER_WORLD_UNIT = .43;
   const screenX = (routeX: number) =>
     "calc(36% + " + ((routeX - state.progress) * PIXELS_PER_WORLD_UNIT).toFixed(2) + "px)";
-  const atDockingHatch = state.progress >= state.distance && state.status === "running";
+  const atDockingHatch = state.progress >= state.distance &&
+    state.status === "running" && !state.hatchSealed;
+  const escapingInShip = state.hatchSealed && state.status === "running";
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
   const breach = state.sabotageArmed
@@ -215,6 +229,14 @@ export default function ShipBoardingEscapeV2({
           onCancelSabotage?.();
         }}>Renoncer au sabotage et rentrer sans détruire la coque</button>
       </div>}
+    {escapingInShip && <div className={styles.escapeDocking} data-boarding-escape-thrust>
+      <strong>Propulsion d'évasion · sécurité des débris</strong>
+      <span>Le sas est scellé. Maintiens D / → pour décoller et mettre ton navire
+        hors de portée. Maj active une poussée plus forte. Le réacteur ennemi
+        continue son compte à rebours pendant cette manœuvre.</span>
+      <progress aria-label="Distance de sécurité du vaisseau"
+        value={state.shipSeparation} max={state.requiredSeparation} />
+    </div>}
     {atDockingHatch && <div className={styles.escapeDocking} data-boarding-airlock-interlock>
       <strong>Sas d'amarrage — fermeture manuelle</strong>
       <span>Maintiens E / A pour fermer la trappe, égaliser la pression et rejoindre ton propre navire.
@@ -248,6 +270,7 @@ export default function ShipBoardingEscapeV2({
         "Retour normal · sans explosion"}</span>
     </div>
     <div className={styles.escapeStage} data-stage-deck={room?.kind ?? "corridor"} data-emergency={sabotage}
+      data-ship-launch={state.hatchSealed}
       aria-label={"Coursive d'évacuation : " + (room?.label ?? "pont de retour")}>
       <div className={styles.escapeRibs} aria-hidden="true"
         style={{ backgroundPositionX: -(state.progress * PIXELS_PER_WORLD_UNIT) % 133 }} />
@@ -304,6 +327,18 @@ export default function ShipBoardingEscapeV2({
         </Suspense>
       </div>
       <div className={styles.escapeStageOverlay} aria-hidden="true" />
+      {state.hatchSealed && <div className={styles.escapeShipBurn}
+        data-escape-ship-distance={Math.round(state.shipSeparation)}
+        role="img" aria-label="Départ réel du vaisseau du chasseur loin de la coque sabotée">
+        <div className={styles.escapeBurnTarget} aria-hidden="true" />
+        <div className={styles.escapeBurnHunter} aria-hidden="true"
+          data-native-hull={!!playerShipId}
+          style={{ transform: "translateX(" +
+            (state.shipSeparation / state.requiredSeparation * 110).toFixed(1) + "px)" }}>
+          {playerShipId && <ShipHullImage src={shipProfileAssetPath(playerShipId)}
+            alt={shipForId(playerShipId).name} paint={null} />}
+        </div>
+      </div>}
     </div>
     <div className={styles.escapeCorridor} role="img"
       aria-label={"Plan d'évacuation : " + state.route.map(deck => deck.label).join(", ")}>
@@ -320,7 +355,8 @@ export default function ShipBoardingEscapeV2({
       <span className={styles.escapeActor} style={{ left: state.progress / state.distance * 100 + "%" }} aria-hidden="true" />
     </div>
     <div className={styles.escapeEvent} role="status">
-      <strong>{atDockingHatch ? "Sas atteint · fermeture et pressurisation encore nécessaires." :
+      <strong>{escapingInShip ? "Sas verrouillé · poussée d'évasion encore nécessaire." :
+        atDockingHatch ? "Sas atteint · fermeture et pressurisation encore nécessaires." :
         breach ? breach.label + " · Vanne E / A ou traversée risquée." :
         blockingHazard ? blockingHazard.label + " · Maintenir Interaction pour dégager le passage." :
         pending?.kind === "steam" && Math.abs(pending.at - state.progress) < 150 ?
@@ -343,8 +379,12 @@ export default function ShipBoardingEscapeV2({
     </div>
     <div className={styles.escapeControls}>
       <button type="button" {...hold("backward")}>Reculer · Q / ←</button>
-      <button type="button" {...hold("forward")}>Courir vers le sas · D / →</button>
-      <button type="button" {...hold("sprint")}>Sprint · Maj</button>
+      <button type="button" {...hold("forward")}>
+        {state.hatchSealed ? "Propulser le navire · D / →" : "Courir vers le sas · D / →"}
+      </button>
+      <button type="button" {...hold("sprint")}>
+        {state.hatchSealed ? "Poussée maximale · Maj" : "Sprint · Maj"}
+      </button>
       <button type="button" {...hold("interact")}>Forcer / pirater · E</button>
       <button type="button" {...hold("cloak")}>Camouflage · C</button>
       <button type="button" {...hold("repel")}>Repousser · F / X</button>
@@ -352,7 +392,8 @@ export default function ShipBoardingEscapeV2({
     <p className={styles.escapeHelp}>Maintiens D ou → pour avancer, Maj pour sprinter, E près d'une porte pour l'ouvrir.
       Échap ou Start permet de suspendre et reprendre la simulation sans perdre le temps restant.
       Dans une zone dépressurisée, coupe une vanne avec E / A pour éviter les dégâts, ou traverse rapidement.
-      Arrivé au sas, maintiens E / A pour sceller la trappe avant le départ.
+      Arrivé au sas, maintiens E / A pour sceller la trappe, puis D / → pour t'éloigner.
+      La mission se termine seulement lorsque la distance de sécurité est atteinte.
       Manette : stick horizontal, gâchette droite, A pour interagir, X pour repousser, LB pour se camoufler.
       Maintiens C pour traverser une tourelle en restant invisible, mais conserve suffisamment d'énergie.
       Les touches tactiles se maintiennent.

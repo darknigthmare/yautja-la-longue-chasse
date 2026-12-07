@@ -265,3 +265,24 @@
 .escapeCancellation button { padding:10px 14px; min-height:44px; cursor:pointer;
   background:#3c352d; color:#fae3c2; border:1px solid #bd9866; font:inherit; }
 .escapeCancellation button:focus-visible { outline:2px solid white; }
+
+/* Sealed-airlock transition: physical thrust to reach safe separation before
+   the already-existing cinematics, using native ship artwork when available. */
+.escapeShipBurn { position:absolute; inset:0; z-index:4; overflow:hidden; background:
+  radial-gradient(ellipse at 82% 55%,#1d3345 0,#060d15 62%,#02070c 100%);
+  border:1px solid #5b7785; pointer-events:none; }
+.escapeShipBurn::before { content:""; position:absolute;inset:0;
+  background:radial-gradient(#9aaab7 1px,transparent 1.5px) 0 0/47px 43px;
+  opacity:.45; }
+.escapeBurnTarget { position:absolute; left:4%; top:17%; width:43%; height:67%;
+  border-radius:35% 18% 18% 35%; transform:rotate(-4deg);
+  background:linear-gradient(180deg,#41515d 0,#151f28 45%,#687882 51%,#17212b 100%);
+  box-shadow:inset 0 0 35px #0f141aff,0 0 25px #9ca9bc44; }
+.escapeBurnHunter { position:absolute; width:24%;height:28%;left:51%;top:38%;
+  clip-path:polygon(0 50%,35% 4%,100% 32%,86% 50%,100% 70%,35% 100%);
+  background:linear-gradient(180deg,#9aa38c,#293a34); filter:drop-shadow(0 0 12px #80c4c6aa);
+  transition:transform 85ms linear; }
+.escapeBurnHunter[data-native-hull="true"] { width:32%;height:auto;max-height:48%;
+  min-height:70px; clip-path:none;background:none; }
+.escapeBurnHunter img {display:block;width:100%;height:auto;max-height:150px;object-fit:contain; }
+@media(prefers-reduced-motion:reduce){.escapeBurnHunter{transition:none}}

@@ -309,3 +309,22 @@ uniquement après fermeture réelle du sas. Le jeu ne crédite aucune
 explosion, aucun trophée ou statut de prise du fait de l'annulation.
 Un sabotage déjà armé nécessitera ultérieurement une véritable
 mécanique de désarmement, et ne peut pas être effacé par ce bouton.
+
+## V3.7 — désamarrage et poussée d'évasion
+
+Le retour ne se valide plus immédiatement après avoir scellé le sas.
+L'action transfère le joueur aux commandes de son navire. Il doit
+maintenir une poussée avant (D / → ou joystick) pour franchir une
+**distance de sécurité proportionnelle à la taille du bâtiment**.
+Maj augmente la puissance de la propulsion. Le timer de sabotage
+reste actif jusqu'à cette sortie du périmètre : un appareil qui
+reste immobile à côté du réacteur perdu échoue, même si la trappe
+est pressurisée. Les départs normaux et les retraites anticipées
+nécessitent également la séparation, sans inventer d'explosion.
+
+Un panneau extérieur propre à cette manœuvre reprend le sprite
+profil du vaisseau effectivement équipé lorsqu'il est disponible,
+sinon un blockout CSS identifié comme provisoire. La cinématique
+de détonation reste ensuite conditionnée à la réussite de la
+séparation. Il manque encore un pilotage libre de combat spatial
+et une cinématique 2D 1:1 de chacune des classes ciblées.
