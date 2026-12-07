@@ -122,3 +122,16 @@ test("selecting a ClanWars planet opens its actual V96 world rather than a detac
   assert.match(game, /initialPlanetId=\{spaceWarPlanetId \?\? undefined\}/);
   assert.match(warPanel, /preferredWarPlanetV96\(initialPlanetId\)/);
 });
+
+
+test("ambient contact views never reuse a unique historical movie ship as a generic NPC", () => {
+  for (const system of registry.GALAXY_SYSTEM_REGISTRY) {
+    for (const contact of scene(system.id)) {
+      if (contact.shipId !== null) {
+        assert.match(contact.shipId, /^project-original-/,
+          "Generic patrol must use an explicitly original adaptation, not a named movie hull");
+        assert(ships.PROJECT_ORIGINAL_SHIP_IDS.includes(contact.shipId));
+      }
+    }
+  }
+});
