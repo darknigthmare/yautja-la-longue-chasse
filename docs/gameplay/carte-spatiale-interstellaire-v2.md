@@ -65,3 +65,7 @@ La date du PC n'est jamais la date du jeu. Sans voyage Warp actif et daté, une 
 7. Ne déclarer vert que ce qui a réellement été exécuté : tests Node, typecheck, lint, capture navigateur, vérification 1:1 et Vercel sont des preuves séparées.
 
 **Statut** : code de navigation + atlas + vrais contacts d'abordage V1 raccordés ; flotte NPC, nouveaux équipages USCM, vaisseaux Engineer 1:1, intérieurs et missions supplémentaires restent en backlog. Ne pas les cocher comme livrés.
+
+## 6. Archive exhaustive des coques
+
+L'onglet « Flottes Yautja » parcourt désormais le SHIP_CATALOGUE complet, paginé et filtrable, et réutilise les vues de dessus via shipTopAssetPath. Les identités historiques uniques ne sont pas introduites comme des PNJ quelconques : seuls les contacts de trafic anonymes V2 et les véritables contacts de route V1 sont susceptibles de se matérialiser dans une partie. Les coques non sélectionnables restent signalées comme fiches patrimoniales, sans faux droit de propriété.
