@@ -15,12 +15,13 @@ import styles from "./StationInteriorTraverseV7.module.css";
  * Room/visited is saved through V159, while local x/y resets on room entry.
  */
 export default function StationInteriorTraverseV7({
-  room, rooms, disabled, onEnterRoom, onCounterNearChange,
+  room, rooms, disabled, onEnterRoom, onCounterNearChange, onPositionChange,
 }:{
   room: StationRoomSpecV6; rooms: readonly StationRoomSpecV6[];
   disabled: boolean;
   onEnterRoom:(roomId:StationRoomV6)=>void;
   onCounterNearChange?: (near:boolean)=>void;
+  onPositionChange?: (point:StationWalkPointV7)=>void;
 }) {
   const [position,setPosition]=useState<StationWalkPointV7>(stationWalkSpawnV7);
   const [facing,setFacing]=useState<"left"|"right">("right");
@@ -30,11 +31,13 @@ export default function StationInteriorTraverseV7({
   const obstacles=useMemo(()=>stationRoomObstaclesV7(room.id),[room.id]);
   const doors=useMemo(()=>stationRoomDoorsV7(room,rooms),[room,rooms]);
   useEffect(()=>{
-    setPosition(stationWalkSpawnV7());
+    const start=stationWalkSpawnV7();
+    setPosition(start);
+    onPositionChange?.(start);
     keys.current.clear();
     counterPrevious.current=false;
     onCounterNearChange?.(false);
-  },[room.id,onCounterNearChange]);
+  },[room.id,onCounterNearChange,onPositionChange]);
   useEffect(()=>{
     if(disabled){keys.current.clear();return;}
     let frame=0,last=0;
@@ -63,11 +66,12 @@ export default function StationInteriorTraverseV7({
 
   const counterNear=room.id==="market"&&stationWalkNearV7(position,{x:360,y:261},85);
   useEffect(()=>{
+    onPositionChange?.(position);
     if(counterNear!==counterPrevious.current){
       counterPrevious.current=counterNear;
       onCounterNearChange?.(counterNear);
     }
-  },[counterNear,onCounterNearChange]);
+  },[counterNear,position,onCounterNearChange,onPositionChange]);
   const parseKey=(name:string):"up"|"down"|"left"|"right"|null=>{
     const k=name.toLowerCase();
     if(["arrowleft","a","q"].includes(k))return "left";
