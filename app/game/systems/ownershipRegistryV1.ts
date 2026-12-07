@@ -107,7 +107,7 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
     if (!house) continue;
     result.push(row("house", house.id, house.title,
       houses.activeResidenceId === id ? "Résidence active" : "Droit local acquis",
-      house.location, "residence", "residenceV149"));
+      house.regionId, "residence", "residenceV149"));
   }
 
   // The result is a view, not a way to mutate any of these systems.
