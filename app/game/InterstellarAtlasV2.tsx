@@ -14,7 +14,7 @@ import styles from "./InterstellarAtlasV2.module.css";
 type Tab = "flottes" | "fronts" | "reserves" | "stations" | "chronologie";
 
 export interface InterstellarAtlasV2Props {
-  onOpenClanWar?: () => void;
+  onOpenClanWar?: (planetId?: string) => void;
   onOpenReserveDossier?: () => void;
   onLocateStation: (systemId: string, bodyId: string) => void;
   activeReserveId?: string | null;
@@ -142,6 +142,8 @@ export default function InterstellarAtlasV2({
                   <h3>{planet.name}</h3>
                   <p>{planet.subtitle}</p>
                   <small>{planet.regions.length} régions · {planet.territories.length} territoires · {planet.landBiome}</small>
+                  <button type="button" disabled={!onOpenClanWar} data-open-war-planet={planet.id}
+                    onClick={() => onOpenClanWar?.(planet.id)}>Ouvrir ce front dans ClanWars</button>
                 </div>
               </article>
             ))}
@@ -153,7 +155,8 @@ export default function InterstellarAtlasV2({
               <span>Page {Math.min(page, pages - 1) + 1}/{pages}</span>
               <button type="button" disabled={page >= pages - 1} onClick={() => setPage(current => Math.min(pages - 1, current + 1))}>Suivant</button>
             </div>
-            <button type="button" className={styles.action} disabled={!onOpenClanWar} onClick={onOpenClanWar}>
+            <button type="button" className={styles.action} disabled={!onOpenClanWar}
+              onClick={() => onOpenClanWar?.()}>
               Ouvrir le véritable théâtre ClanWars
             </button>
           </div>
