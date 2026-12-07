@@ -131,6 +131,9 @@ import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, sp
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import { appendShipBoardingJournalV2 } from './systems/shipBoardingJournalV2';
+import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4,
+  type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
+import type { BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
 import { pendingSpaceRouteIncidentPilotV1, resolveSpaceRouteIncidentBattleV1, spaceRouteIncidentChooseBlockedV1, type SpaceRouteIncidentBattleReportV1, type SpaceRouteIncidentPilotV1 as SpaceRouteIncidentPilotStateV1 } from './systems/spaceRouteIncidentBattleV1';
 import SpaceRouteIncidentPilotV1 from './SpaceRouteIncidentPilotV1';
@@ -2915,6 +2918,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const spaceShipV159 = useMemo(() => screen === 'map' ? spacePersonalShipV159(save) : null, [save, screen]);
   const spaceTravelContactV1 = useMemo(() => screen === 'map' || screen === 'clan-war'
     ? pendingSpaceTravelContactV1(save.spaceRoutesV159, spacePersonalShipV159(save)) : null, [save, screen]);
+  const resumeSpaceBoardingV4 = spaceTravelContactV1
+    ? matchingShipBoardingResumeV4(save.spaceBoardingResumeV4, save.createdAt, spaceTravelContactV1) : null;
   const spaceRouteIncidentPilotV1 = useMemo(() => screen === 'map' || screen === 'clan-war'
     ? pendingSpaceRouteIncidentPilotV1(save.spaceRoutesV159, spacePersonalShipV159(save)) : null, [save, screen]);
   // Either full-screen route fight (boarding of a contact, piloted incident) holds the screen under it.
@@ -3014,12 +3019,57 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       return false;
     }
     if (!persistSocialProgress({ spaceRoutesV159: result.state,
+      ...(resolution.kind === 'boarding' ? { spaceBoardingResumeV4: null } : {}),
       ...(journal ? { spaceBoardingJournalV2: journal } : {}),
       ...(result.clanMarksDelta !== 0 ? { profile: { ...current.profile, clanMarks: result.clanMarks } } : {}) })) {
       setToast('Contact non confirmé dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
       return false;
     }
     setToast(result.message);
+    return true;
+  };
+  const saveSpaceBoardingCheckpointV4 = (
+    contact: SpaceTravelContactStateV1, state: BoardingEscapeStateV2,
+    decision: ShipBoardingResumeV4["decision"], base: ShipBoardingResultV1,
+  ): boolean => {
+    const current = saveRef.current;
+    const live = pendingSpaceTravelContactV1(current.spaceRoutesV159, spacePersonalShipV159(current));
+    if (!live || live.contactId !== contact.contactId || live.tripId !== contact.tripId ||
+        live.seed !== contact.seed || live.routeId !== contact.routeId ||
+        live.atLeg !== contact.atLeg || live.shipClassId !== contact.shipClassId) {
+      setToast("Abordage suspendu : le contact spatial ne correspond plus à la mission.");
+      return false;
+    }
+    const checkpoint = captureShipBoardingResumeV4(current.createdAt, contact,
+      state.approach, decision, base, state);
+    if (!checkpoint) {
+      setToast("Point de reprise d'abordage illisible : aucune progression enregistrée.");
+      return false;
+    }
+    const previous = matchingShipBoardingResumeV4(current.spaceBoardingResumeV4, current.createdAt, contact);
+    if (previous) {
+      // Monotone irreversible acts: an armed reactor cannot be silently reset;
+      // a sealed hatch cannot reopen, an enemy already evaded cannot respawn.
+      if (JSON.stringify(previous.baseResult) !== JSON.stringify(checkpoint.baseResult) ||
+          (previous.escape.sabotageArmed && !checkpoint.escape.sabotageArmed) ||
+          (previous.escape.hatchSealed && !checkpoint.escape.hatchSealed) ||
+          (previous.escape.secondsLeft > 0 && checkpoint.escape.mission === "sabotage" &&
+            previous.escape.mission === "sabotage" &&
+            checkpoint.escape.secondsLeft > previous.escape.secondsLeft + .001) ||
+          (previous.decision !== checkpoint.decision &&
+            !(previous.decision === "sabotage" && checkpoint.decision === "leave" &&
+              !previous.escape.sabotageArmed)) ||
+          previous.escape.cleared.some(id => !checkpoint.escape.cleared.includes(id)) ||
+          previous.escape.contacts.some(contact => contact.status !== "active" &&
+            checkpoint.escape.contacts.some(next => next.id === contact.id && next.status === "active"))) {
+        setToast("Reprise refusée : ce point reviendrait avant un événement irréversible.");
+        return false;
+      }
+    }
+    if (!persistSocialProgress({ spaceBoardingResumeV4: checkpoint })) {
+      setToast("Point de reprise non confirmé dans la sauvegarde. Vérifie l'espace de stockage.");
+      return false;
+    }
     return true;
   };
   const engageSpaceTravelContactV1 = (contact: SpaceTravelContactStateV1) => {
@@ -3037,7 +3087,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     spaceTravelBoardingV1.contact.tripId === spaceTravelContactV1.tripId ? spaceTravelBoardingV1.result : null;
   const spaceTravelContactPromptV1 = spaceTravelContactV1 ? <SpaceTravelContactV1 contact={spaceTravelContactV1}
     disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || spaceTravelFightingV1}
-    unsettled={!!spaceTravelUnsettledV1}
+    unsettled={!!spaceTravelUnsettledV1} resumeAvailable={!!resumeSpaceBoardingV4}
     onEngage={() => engageSpaceTravelContactV1(spaceTravelContactV1)}
     onPass={() => { settleSpaceTravelContactV1({ kind: 'pass', contactId: spaceTravelContactV1.contactId, tripId: spaceTravelContactV1.tripId }); }}
     onSettle={() => { if (spaceTravelUnsettledV1) concludeSpaceTravelBoardingV1(spaceTravelContactV1, spaceTravelUnsettledV1); }} /> : null;
@@ -8382,6 +8432,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {spaceTravelBoardingV1?.fighting && (
         <Suspense fallback={<p role="status">Les grappins se tendent…</p>}>
           <SpaceTravelBoardingHandoffV1 contact={spaceTravelBoardingV1.contact}
+            resume={matchingShipBoardingResumeV4(save.spaceBoardingResumeV4, save.createdAt, spaceTravelBoardingV1.contact)}
+            onCheckpoint={(state, decision, base) =>
+              saveSpaceBoardingCheckpointV4(spaceTravelBoardingV1.contact, state, decision, base)}
             hunter={{ loadout: save.loadout, inventory: save.inventory, appearance: save.appearance, difficulty: save.settings.difficultyId,
               controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
               reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,

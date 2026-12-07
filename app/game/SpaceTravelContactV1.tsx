@@ -18,6 +18,8 @@ export interface SpaceTravelContactV1Props {
   disabled?: boolean;
   /** A boarding of this contact was fought but its result is not saved yet: only the retry is offered. */
   unsettled?: boolean;
+  /** Exact still-pending contact has an owner-bound saved airlock exit. */
+  resumeAvailable?: boolean;
   /** Start the boarding: attack for a passing ship, defence for a hostile one. */
   onEngage(): void;
   /** Let a passing ship go and sail the next leg. Never offered for a hostile ship. */
@@ -27,7 +29,8 @@ export interface SpaceTravelContactV1Props {
 }
 
 /** See {@link SpaceTravelContactV1Props}. */
-export default function SpaceTravelContactV1({ contact, disabled = false, unsettled = false, onEngage, onPass, onSettle }: SpaceTravelContactV1Props) {
+export default function SpaceTravelContactV1({ contact, disabled = false, unsettled = false,
+  resumeAvailable = false, onEngage, onPass, onSettle }: SpaceTravelContactV1Props) {
   const view = spaceTravelContactViewV1(contact);
   return (
     <article className={styles.contact} aria-labelledby="space-travel-contact-v1-title" data-space-travel-contact={contact.contactId}
@@ -38,6 +41,11 @@ export default function SpaceTravelContactV1({ contact, disabled = false, unsett
       <p>{contact.sighting}</p>
       <p className={styles.hail}>{contact.hail}</p>
       <p className={styles.note}>{view.summary}</p>
+      {resumeAvailable && <p role="status" className={styles.note} data-space-boarding-resume-v4>
+        Un retour physique est enregistré pour ce contact. Reprends l'évacuation avec tes
+        blessures, tes adversaires, les portes et le chronomètre conservés. Il est
+        impossible de laisser passer ce navire pendant qu'une telle mission est en cours.
+      </p>}
       <ul className={styles.stakes} aria-label="Enjeux de l’abordage">
         {view.stakes.map((line) => <li key={line}>{line}</li>)}
       </ul>
@@ -54,9 +62,10 @@ export default function SpaceTravelContactV1({ contact, disabled = false, unsett
         <div className={styles.actions}>
           <button type="button" className="alien-button" disabled={disabled}
             data-space-travel-engage={contact.direction} onClick={onEngage}>
-            {contact.stance === "hostile" ? view.actions.defend : view.actions.board}
+            {resumeAvailable ? "Reprendre l'évacuation depuis le dernier sas" :
+              contact.stance === "hostile" ? view.actions.defend : view.actions.board}
           </button>
-          {contact.stance === "passant" && (
+          {contact.stance === "passant" && !resumeAvailable && (
             <button type="button" className="ghost-button" disabled={disabled} data-space-travel-pass onClick={onPass}>
               {view.actions.pass}
             </button>
