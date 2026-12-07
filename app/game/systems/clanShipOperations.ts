@@ -517,7 +517,7 @@ export function evaluateClanShipOperationsCampaign(state: ClanShipOperationsStat
     if (!record(campaign.justice) ||
         !dekClanAllianceCampaignMatchesV1({
           createdAt:campaign.createdAt,
-          spaceRoutesV159:campaign.spaceRoutesV159,
+          spaceRoutesV159:campaign.spaceRoutesV159 as SaveGame["spaceRoutesV159"],
           justice:campaign.justice as SaveGame["justice"],
           missionProgress:campaign.missionProgress as ClanShipCampaignEvidence["missionProgress"],
         },state.dekAllianceV1))
