@@ -1,7 +1,9 @@
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
 import { getChronicleRank, type ClanChronicle } from './clanChronicle';
 import { completeNarrativeSeniorRite } from './elderNarrativeRank';
-import type { MissionId } from '../types';
+import type { MissionId, SaveGame } from '../types';
+import { dekClanAllianceAdvanceV1, dekClanAllianceCampaignMatchesV1, inspectDekClanAllianceV1,
+  type DekClanAllianceRecordV1, type DekClanAllianceActionV1 } from './dekClanAllianceV1';
 import type { ClanShipDockingState, ClanShipRoomId } from './clanShipDocking';
 import {
   createClanShipSpaceEncounter, inspectClanShipSpaceEncounter, actClanShipSpaceEncounter,
@@ -198,6 +200,7 @@ export interface ClanShipOperationsState {
   longMemory?: LongMemoryRecord;
   ancientHearing?: AncientHearingRecord;
   warCommandIntro?: WarCommandIntroRecord;
+  dekAllianceV1?: DekClanAllianceRecordV1;
 }
 export interface ClanShipCampaignEvidence extends OserisReturnCampaign {
   createdAt: string;
@@ -207,6 +210,8 @@ export interface ClanShipCampaignEvidence extends OserisReturnCampaign {
   clanHullProjectV171?: unknown;
   shipAcquisitionV89?: unknown;
   companionResidence?: { clanCapacity: 7 | 13 | 19 } | null;
+  spaceRoutesV159?: SaveGame["spaceRoutesV159"];
+  justice?: SaveGame["justice"];
 }
 export interface ClanShipOperationsContext {
   ownerCreatedAt: string;
@@ -236,6 +241,7 @@ export type ClanShipOperationsAction = { expectedRevision: number } & (
   | { type: 'long-memory'; order: LongMemoryOrder }
   | { type: 'ancient-hearing'; order: AncientHearingOrder }
   | { type: 'war-command-intro'; order: WarCommandIntroOrder }
+  | { type: 'dek-clan-alliance'; order: DekClanAllianceActionV1 }
 );
 export interface ClanShipOperationsResult {
   accepted: boolean; changed: boolean; state: ClanShipOperationsState;
@@ -351,6 +357,7 @@ export function inspectClanShipOperations(raw: unknown, ownerCreatedAt: string):
   if (Object.hasOwn(raw, 'longMemory')) fields.push('longMemory');
   if (Object.hasOwn(raw, 'ancientHearing')) fields.push('ancientHearing');
   if (Object.hasOwn(raw, 'warCommandIntro')) fields.push('warCommandIntro');
+  if (Object.hasOwn(raw, 'dekAllianceV1')) fields.push('dekAllianceV1');
   if (!exact(raw, fields)) return invalid('invalid-fields');
   if (!identity(ownerCreatedAt) || raw.ownerCreatedAt !== ownerCreatedAt) return invalid('owner-mismatch');
   if (!integer(raw.revision) || !integer(raw.onboardingStep) || raw.onboardingStep > CLAN_SHIP_ONBOARDING_STEPS.length ||
@@ -412,6 +419,12 @@ export function inspectClanShipOperations(raw: unknown, ownerCreatedAt: string):
   if (Object.hasOwn(raw, 'warCommandIntro')) {
     if (!raw.mandateAccepted || !inspectWarCommandIntro(raw.warCommandIntro)) return invalid('invalid-war-command-intro');
     minimumRevision += raw.warCommandIntro.orders.length;
+  }
+  if (Object.hasOwn(raw, 'dekAllianceV1')) {
+    const treaty=inspectDekClanAllianceV1(raw.dekAllianceV1,ownerCreatedAt);
+    if (!raw.mandateAccepted || !raw.circleConfirmed || !treaty)
+      return invalid('invalid-dek-clan-alliance');
+    minimumRevision += treaty.stage === 'contacted' ? 1 : treaty.stage === 'first-proof' ? 2 : 3;
   }
   if (ids.has('welcome-aboard') !== (raw.onboardingStep === CLAN_SHIP_ONBOARDING_STEPS.length) ||
       raw.mandateAccepted && !ids.has('welcome-aboard')) return invalid('invalid-onboarding');
@@ -499,6 +512,16 @@ export function evaluateClanShipOperationsCampaign(state: ClanShipOperationsStat
   }
   if (state.longMemory && !longMemoryEvidence(campaign.createdAt, campaign.elderWorkshopV172, state.legacy, state.successorTrial)) {
     return access(false, 'Les dossiers du hangar, de l’armurerie et du successeur doivent appartenir à cette campagne.');
+  }
+  if (state.dekAllianceV1) {
+    if (!record(campaign.justice) ||
+        !dekClanAllianceCampaignMatchesV1({
+          createdAt:campaign.createdAt,
+          spaceRoutesV159:campaign.spaceRoutesV159,
+          justice:campaign.justice as SaveGame["justice"],
+          missionProgress:campaign.missionProgress as ClanShipCampaignEvidence["missionProgress"],
+        },state.dekAllianceV1))
+      return access(false,'Les étapes du pacte de Dek ne correspondent pas aux chasses de cette campagne.');
   }
   const progressFor = (missionId: MissionId) => {
     const progress = missionProgress[missionId];
@@ -589,6 +612,8 @@ function validAction(action: unknown): action is ClanShipOperationsAction {
   if (action.type === 'successor-trial') return exact(action, [...base, 'order', 'position']) && identity(action.order) && isSuccessorTerrain(action.position);
   if (action.type === 'war-return' || action.type === 'oseris-return' || action.type === 'long-memory' ||
       action.type === 'ancient-hearing' || action.type === 'war-command-intro') return exact(action, [...base, 'order']) && identity(action.order);
+  if (action.type === 'dek-clan-alliance') return exact(action,[...base,'order']) &&
+    ['contact','first-proof','pledge','independent'].includes(String(action.order));
   return exact(action, base) && ['accept-mandate', 'cancel-contract', 'confirm-circle', 'collective-launch'].includes(String(action.type));
 }
 
@@ -605,6 +630,25 @@ export function actClanShipOperations(state: ClanShipOperationsState, action: Cl
   const at = (roomId: ClanShipRoomId) => context.docking?.roomId === roomId;
   const wrongRoom = () => refused(state, 'wrong-room', 'Rejoins le poste indiqué avant cette action.');
   switch (action.type) {
+    case 'dek-clan-alliance': {
+      if (!at('conseil')) return wrongRoom();
+      if (!state.circleConfirmed || !state.mandateAccepted)
+        return refused(state,'circle-required','Le pacte interclanique exige le conseil et un cercle reconnu.');
+      if (state.activeContract || state.spaceEncounter?.status === 'active')
+        return refused(state,'operation-active','Termine la mission de clan active avant une audience diplomatique.');
+      if (!context.campaign.justice)
+        return refused(state,'justice-missing','Le registre judiciaire doit être présent pour une alliance de clans.');
+      const campaign={
+        createdAt:context.ownerCreatedAt,
+        spaceRoutesV159:context.campaign.spaceRoutesV159,
+        justice:context.campaign.justice,
+        missionProgress:context.campaign.missionProgress,
+      };
+      const alliance=dekClanAllianceAdvanceV1(campaign,state.dekAllianceV1??null,action.order);
+      if(!alliance)return refused(state,'dek-alliance-unavailable',
+        'Cette étape exige l’époque future, une nouvelle chasse réelle et un accord libre entre les clans.');
+      return changed(state,{dekAllianceV1:alliance.record},alliance.message);
+    }
     case 'war-command-intro': {
       if (!at('conseil')) return wrongRoom();
       if (!state.mandateAccepted) return refused(state, 'mandate-required', 'Reçois le mandat du conseil avant de commander les formations.');
