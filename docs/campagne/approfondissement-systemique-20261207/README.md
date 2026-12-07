@@ -6,6 +6,8 @@ Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index
 
 ## Lecture et méthode
 
+**Livraison de code SYS-01 :** [R1/R2 — repli physique et mémoire](SYS01-REPLI-PHYSIQUE-R1.md) et [R3 — proie Apex persistante et fuite](SYS01-PROIES-PERSISTANTES-R3.md), avec limitations et recettes propres. Tous les autres domaines restent à rapprocher du runtime.
+
 1. Lire les [règles communes](REGLES_TRANSVERSALES.md), notamment les états, l'idempotence, le statut lore et la non-duplication.
 2. Reprendre les cycles **dans l'ordre SYS-01 → SYS-19** ci-dessous ; chaque fiche possède 10 sections : parcours, règles, sorties, persistance, art, scénario et recettes.
 3. Utiliser la [feuille de route](FEUILLE_DE_ROUTE.md) et les [scénarios transversaux](MATRICE_SCENARIOS_QA.md) pour passer de **conçu** à **jouable et vérifié** sans mélanger les preuves.
