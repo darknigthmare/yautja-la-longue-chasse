@@ -6772,7 +6772,7 @@ function renderGame(
   if (state.customLevel?.terrain?.primitives) {
     drawHuntTerrainPrimitivesFrontV1(context, state.customLevel.terrain.primitives, state.world.floorY, state.elapsed,
       reducedMotion, cameraX, cameraX + VIEW_WIDTH, state.player.x + state.player.width / 2, state.customTerrainV1?.footDepth ?? 0,
-      state.world.platforms);
+      state.world.platforms, state.customTerrainV1?.state ?? null);
   }
   for (const projectile of state.projectiles) {
     context.save();
