@@ -124,6 +124,9 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     else if (state.status === "docked") soundRef.current?.("objective");
     else if (state.event.includes("Vapeur")) soundRef.current?.("hit");
     else if (state.event.includes("Verrou")) soundRef.current?.("field-secure");
+    else if (state.event.includes("Vanne de sécurité")) soundRef.current?.("field-secure");
+    else if (state.event.includes("dépressurisé")) soundRef.current?.("vacuum-field-warning");
+    else if (state.event.includes("Incendie") || state.event.includes("cryogénique")) soundRef.current?.("hit");
     else if (state.event.includes("Adversaire repoussé")) soundRef.current?.("slash");
     else if (state.event.includes("hostile survivant contourné")) soundRef.current?.("cloak-on");
     else if (state.event.includes("Cloison")) soundRef.current?.("vacuum-impact");
@@ -146,6 +149,9 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
   const atDockingHatch = state.progress >= state.distance && state.status === "running";
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
+  const breach = state.sabotageArmed
+    ? state.breaches.find(item => !state.sealedBreaches.includes(item.id) &&
+      state.progress >= item.from - 180 && state.progress <= item.to + 45) : null;
   const contact = state.contacts.find(enemy => enemy.status === "active" &&
     Math.abs(enemy.at - state.progress) <= 100) ?? null;
   const blockingHazard = pending && (pending.kind === "bulkhead" || pending.kind === "security") &&
@@ -218,7 +224,8 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     </div>}
     <div className={styles.escapeStats}>
       <span>État du chasseur : {state.integrity}%</span>
-      <span>Camouflage : {state.energyPercent}% {state.cloaked ? "· actif" : ""}</span>
+      <span>Camouflage : {Math.round(state.energyPercent)}% {state.cloaked ? "· actif" : ""}</span>
+      {sabotage && <span>Réserve atmosphérique : {Math.round(state.oxygenPercent)}%</span>}
       <span>Alertes réelles de l'équipage : {state.hostileAlerts}</span>
       <span>Adversaires survivants sur le trajet : {state.contacts.filter(enemy => enemy.status === "active").length}</span>
       <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
@@ -248,6 +255,15 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
           bottom: 42 + (world.floorY - hazard.y - hazard.height) * PIXELS_PER_WORLD_UNIT,
           width: Math.max(12, hazard.width * PIXELS_PER_WORLD_UNIT),
           height: Math.max(14, hazard.height * PIXELS_PER_WORLD_UNIT) }} />)}
+      {state.sabotageArmed && state.breaches.map(item =>
+        <div key={item.id} className={styles.escapePressureZone} aria-hidden="true"
+          data-pressure-type={item.kind} data-sealed={state.sealedBreaches.includes(item.id)}
+          style={{ left: screenX(item.from),
+            width: (item.to - item.from) * PIXELS_PER_WORLD_UNIT }}>
+          <span>{item.kind === "vacuum" ? "VIDE" : item.kind === "fire" ? "INCENDIE" : "CRYO"}</span>
+        </div>)}
+      {breach && <div className={styles.escapePressureValve} aria-hidden="true"
+        style={{ left: screenX(breach.from - 24) }}>◆</div>}
       {state.contacts.filter(enemy => enemy.status === "active" &&
         Math.abs(enemy.at - state.progress) < 630).map(enemy =>
         <div className={styles.escapeStageContact} key={enemy.id}
@@ -293,6 +309,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     </div>
     <div className={styles.escapeEvent} role="status">
       <strong>{atDockingHatch ? "Sas atteint · fermeture et pressurisation encore nécessaires." :
+        breach ? breach.label + " · Vanne E / A ou traversée risquée." :
         blockingHazard ? blockingHazard.label + " · Maintenir Interaction pour dégager le passage." :
         pending?.kind === "steam" && Math.abs(pending.at - state.progress) < 150 ?
           "Attention : vapeur brûlante dans la coursive." :
@@ -308,6 +325,8 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       </p>}
       {contact && <progress aria-label="Riposte contre un hostile survivant"
         value={contact.encounterSeconds} max={.65 + contact.healthRatio * 1.15} />}
+      {breach && <progress aria-label="Isolation du compartiment" value={state.valveSeconds}
+        max={breach.sealRequiredSeconds} />}
       {blockingHazard && <progress aria-label="Ouverture du passage" value={state.cuttingSeconds} max={blockingHazard.holdSeconds} />}
     </div>
     <div className={styles.escapeControls}>
@@ -320,6 +339,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     </div>
     <p className={styles.escapeHelp}>Maintiens D ou → pour avancer, Maj pour sprinter, E près d'une porte pour l'ouvrir.
       Échap ou Start permet de suspendre et reprendre la simulation sans perdre le temps restant.
+      Dans une zone dépressurisée, coupe une vanne avec E / A pour éviter les dégâts, ou traverse rapidement.
       Arrivé au sas, maintiens E / A pour sceller la trappe avant le départ.
       Manette : stick horizontal, gâchette droite, A pour interagir, X pour repousser, LB pour se camoufler.
       Maintiens C pour traverser une tourelle en restant invisible, mais conserve suffisamment d'énergie.

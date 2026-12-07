@@ -276,3 +276,21 @@ défaite ; aucun succès n'est accordé par une simple arrivée à
 l'extrémité du niveau. Le cycle est aussi nécessaire aux prises et
 retraits non sabotés. Les contrôles clavier / manette / tactile
 sont déjà communs au bouton d'interaction existant.
+
+## V3.5 — avaries atmosphériques après sabotage
+
+Après armement aux machines, le sabotage déclenche une zone de pont
+dangereuse liée au véritable segment `engine-room` / `bridge` :
+dépressurisation pour surcharge réacteur, incendie local pour charges
+ou vapeur cryogénique pour la méthode différée. La réserve
+atmosphérique descend lors de l'exposition au vide ou aux vapeurs ;
+la combinaison perd de l'intégrité de façon déterministe. Une
+exposition prolongée à réserve vide amplifie les dégâts.
+
+Une vanne de confinement **physiquement située avant le compartiment**
+peut être manœuvrée en maintenant E/A. Ce choix ralentit la fuite,
+mais évite l'exposition ; courir à travers le compartiment reste
+possible et ne nécessite aucune clé introuvable. Aucun danger de
+sabotage ne se déclenche avant l'armement, ni pendant un retour normal
+sans sabotage. Le décor et les fluides sont encore des VFX de
+blockout ; pas une simulation volumétrique d'atmosphère du HuntCanvas.

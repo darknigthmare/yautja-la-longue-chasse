@@ -319,3 +319,55 @@ test("reactor blast can catch player at the hatch during the last pressure secon
   assert.equal(state.hatchSealed,false);
   assert.equal(m.resolveBoardingDepartureV2(base,"sabotage","stealth",state).outcome,"lost");
 });
+
+test("sabotage creates three differentiated compartment incidents, never fake leaks on an intact withdrawal",()=>{
+  const kinds={overload:"vacuum",charges:"fire",delayed:"coolant"};
+  for(const [method,kind] of Object.entries(kinds)){
+    const state=m.prepareBoardingEscapeV2(DECKS,31,method,"assault");
+    assert.equal(state.breaches.length,1);
+    assert.equal(state.breaches[0].kind,kind);
+    assert.equal(state.oxygenPercent,100);
+    assert.equal(state.pressureDamageRemainder,0);
+    assert.ok(state.breaches[0].from>state.armingAt);
+    assert.ok(state.breaches[0].to<state.distance);
+  }
+  assert.deepEqual(m.prepareBoardingReturnV2(DECKS,31,"assault").breaches,[]);
+});
+
+test("dangerous compartment can be crossed without a hard lock, or isolated at a manual valve",()=>{
+  const starting=m.prepareBoardingEscapeV2(DECKS,8,"charges","stealth");
+  const zone=starting.breaches[0];
+  const clean={...starting,sabotageArmed:true,secondsLeft:500,secondsTotal:500,
+    progress:zone.from-45,cleared:starting.hazards.map(h=>h.id),contacts:[]};
+  let unsealed=clean;
+  for(let i=0;i<30&&unsealed.progress<zone.to+40;i++){
+    unsealed=m.stepBoardingEscapeV2(unsealed,{forward:true,sprint:true},.1);
+  }
+  assert.ok(unsealed.progress>zone.to);
+  assert.equal(unsealed.sealedBreaches.length,0);
+  assert.ok(unsealed.integrity<clean.integrity);
+  let sealed=clean;
+  for(let i=0;i<50&&sealed.sealedBreaches.length===0;i++){
+    sealed=m.stepBoardingEscapeV2(sealed,{forward:true,sprint:true,interact:true},.1);
+  }
+  assert.deepEqual(sealed.sealedBreaches,[zone.id]);
+  assert.equal(sealed.integrity,100);
+  for(let i=0;i<40&&sealed.progress<zone.to+40;i++)
+    sealed=m.stepBoardingEscapeV2(sealed,{forward:true,sprint:true},.1);
+  assert.ok(sealed.progress>zone.to);
+  assert.equal(sealed.integrity,100);
+});
+
+test("pressure damage and oxygen reserve only start after sabotage is truly armed",()=>{
+  const initial=m.prepareBoardingEscapeV2(DECKS,14,"overload","stealth");
+  const zone=initial.breaches[0];
+  let unarmed={...initial,progress:zone.from+40,cleared:initial.hazards.map(x=>x.id)};
+  for(let i=0;i<30;i++)unarmed=m.stepBoardingEscapeV2(unarmed,{},.1);
+  assert.equal(unarmed.oxygenPercent,100);
+  assert.equal(unarmed.integrity,100);
+  let armed={...unarmed,sabotageArmed:true};
+  for(let i=0;i<30;i++)armed=m.stepBoardingEscapeV2(armed,{},.1);
+  assert.ok(armed.oxygenPercent<100);
+  assert.ok(armed.integrity<100);
+  assert.ok(armed.pressureDamageRemainder>=0);
+});
