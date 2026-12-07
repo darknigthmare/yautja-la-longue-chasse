@@ -6,7 +6,7 @@
     "sha256": "8eee8a5f5a043f2a67477bc6bcff97fffb1ee1666864bd7aed60c7a6c21ca138"
   },
   "files": 3463,
-  "bytes": 1357513789,
+  "bytes": 1357514432,
   "entries": [
     {
       "path": ".github/workflows/gameplay-cloud-v94.yml",
@@ -15,13 +15,13 @@
     },
     {
       "path": ".github/workflows/hunt-closure-v112.yml",
-      "bytes": 19367,
-      "sha256": "6cc05a19089ee52786e0e6d3627e8c22cd667a065b40170e91f96fe8a322c00b"
+      "bytes": 19559,
+      "sha256": "f46825ce5b81dd9071cd2217011215576406dab97e1e22365855f3ba0f8921bb"
     },
     {
       "path": ".github/workflows/p0-p1-coherence-20261109.yml",
-      "bytes": 2787,
-      "sha256": "13187238cd12e58ce5619e3e25a04d6008e81a5d114268786d7278da4387233a"
+      "bytes": 2851,
+      "sha256": "bba0d8e624f25d7960acda86f3e0d9fa9417ba6e872b59a999f9404a5b6ee2ec"
     },
     {
       "path": ".openai/hosting.json",
@@ -2785,8 +2785,8 @@
     },
     {
       "path": "app/game/PitCanvas.tsx",
-      "bytes": 336738,
-      "sha256": "c597577bc3c8c9b6b76ec28361d39b7392e8e0934adce790ed06f946c3888326"
+      "bytes": 336747,
+      "sha256": "c7ab049fb3261695f4a59310954a5a3db9f3cf29a5604023f1b0ff6ab863808a"
     },
     {
       "path": "app/game/PitDlcPackPanel.tsx",
@@ -15665,8 +15665,8 @@
     },
     {
       "path": "scripts/qa-acheron-field-20261128.mjs",
-      "bytes": 14685,
-      "sha256": "dfde5e30ef960297eb4b082c3807ba3645251f0f32829566528bec558c2e0e64"
+      "bytes": 14706,
+      "sha256": "9874731887d73e2e23327eadf32cc31650b2a90433b204d02fa99166645c7e84"
     },
     {
       "path": "scripts/qa-blooded-temple-v174.mjs",
@@ -15680,13 +15680,13 @@
     },
     {
       "path": "scripts/qa-cinder-decors-v19-20261128.mjs",
-      "bytes": 10104,
-      "sha256": "18fc16db946f72f2ff0a239ae95191f61db081c95923ff2d7c2440968f548a39"
+      "bytes": 10125,
+      "sha256": "7553d96b6e687a468d478c26b81a79b1eec19206418f7416840da85f2e7287ad"
     },
     {
       "path": "scripts/qa-clan-field-20261103.mjs",
-      "bytes": 12109,
-      "sha256": "cbbb9252b24be1976a9b300a9fcfd9b4428d4bc27a7532df9b10e5f719ab8226"
+      "bytes": 12130,
+      "sha256": "b16775f02fff8be2bd056fa8d8f5eb69b4855a71f0d506e74e56c0b20dbc2da2"
     },
     {
       "path": "scripts/qa-clan-hull-rights-m044.mjs",
@@ -15715,13 +15715,13 @@
     },
     {
       "path": "scripts/qa-clan-supply-route-v109.mjs",
-      "bytes": 42888,
-      "sha256": "6c5736b952022cc0c82bcc24a591886eb4e30e887129160fe2cf9c154b524f28"
+      "bytes": 42909,
+      "sha256": "beda0e7c3a86c97d87b746a6ddc7f327f66151566f30244c054865725a9fd23d"
     },
     {
       "path": "scripts/qa-clan-war-command-20261109.mjs",
-      "bytes": 17356,
-      "sha256": "6ea5c1854aad269b5885e1e02135c83b27711bcb29a00032de0844a9e935428e"
+      "bytes": 17377,
+      "sha256": "03db06d6f6226c436735d1914e988192e5515440dee0d891ff9fd4218eb2a2b9"
     },
     {
       "path": "scripts/qa-clan-war-command-next-20261109.mjs",
@@ -15730,33 +15730,33 @@
     },
     {
       "path": "scripts/qa-clan-war-command-operations-20261109.mjs",
-      "bytes": 34848,
-      "sha256": "9270252c8378726f862d5742ea604e4f667c207cce4b3b30197ae843a2a01363"
+      "bytes": 34869,
+      "sha256": "8c0e49626183be8aa5966dfd5d9078e178b5b79b80c17a7ca43c4a1887ee71d9"
     },
     {
       "path": "scripts/qa-clan-war-four-modes-v147.mjs",
-      "bytes": 11909,
-      "sha256": "1140f164bfeb6dfe0f4778fff10941e298905776a5d87f9d652e51ee4c2c7fb4"
+      "bytes": 11930,
+      "sha256": "c599266534653a5cda09adbe351cdbe79867670543fb519124e9e27479cb4c21"
     },
     {
       "path": "scripts/qa-clan-war-operations-archive-20261109.mjs",
-      "bytes": 35517,
-      "sha256": "4187efb3c3c5a2cf111a061838f3b4d70b2d5cc345598189e1578832385507fe"
+      "bytes": 35559,
+      "sha256": "c444184b4ebb42624a1f41eff2f3632f63cec96c639854e12707e8435df01040"
     },
     {
       "path": "scripts/qa-clan-war-rts-two-tabs-v152.mjs",
-      "bytes": 12980,
-      "sha256": "979e9209dd1abe14bd10684abf8fd3dc19cb6c2eeb7c73f9ef93bad77464210a"
+      "bytes": 13001,
+      "sha256": "ab8692b6e9f20ecb023185c80dbd5dcb52f6054e1dbf427ffe357241c430407e"
     },
     {
       "path": "scripts/qa-clan-war-v115-multitab-v148.mjs",
-      "bytes": 18682,
-      "sha256": "25cc7430c456e5422ec96dc44f872b633ce3d2d0e0a56283f414886a5fa78131"
+      "bytes": 18703,
+      "sha256": "ac560d6bf3091fff940f03d47f4650fc1299cb1eb797cb8c3d0f88ad34c26a86"
     },
     {
       "path": "scripts/qa-clan-war-v115-multitab-v151.mjs",
-      "bytes": 23305,
-      "sha256": "7cc35e02655de5edf5cb0144712fe64424b23280adebea3ba10282a426e823ea"
+      "bytes": 23326,
+      "sha256": "9466934d118a8c746d39c7a2a334e939eaf4d99c048f357ef1f2254272557040"
     },
     {
       "path": "scripts/qa-dev-exercises-browser.mjs",
@@ -15815,8 +15815,8 @@
     },
     {
       "path": "scripts/qa-homeworld-live-guidance-v112.mjs",
-      "bytes": 9546,
-      "sha256": "d11e75a7e7fa64586a828837e4dd99f6b3c8499c7274c96713e1ad6cf0801656"
+      "bytes": 9567,
+      "sha256": "6be4ff518a5c1405160b8d430089d1b2c93cce3346427033a614daf186ff1f08"
     },
     {
       "path": "scripts/qa-homeworld-marsh-ground-joints-v113.mjs",
@@ -15855,13 +15855,13 @@
     },
     {
       "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
-      "bytes": 23888,
-      "sha256": "905b2eb47ec313ad6610a001522e3efde911f528fd3bb474a4f553927453573d"
+      "bytes": 23909,
+      "sha256": "a14f6b03144b60beb3af69c55e0deed420499dcd4d93dfb873f295d943e3dd54"
     },
     {
       "path": "scripts/qa-hunt-mechanics-browser-v112.mjs",
-      "bytes": 17426,
-      "sha256": "d8ef9e4295e914a832c5a8807b9b9d360c9ce848dabf4fb566de3e27d1a5e791"
+      "bytes": 17447,
+      "sha256": "8a53c02f0a6065047ff0e9e97af56dcbd4f6a2e174c2eb34f58dbe8dbf435496"
     },
     {
       "path": "scripts/qa-hunt-native-performance-v112.mjs",
@@ -15880,8 +15880,8 @@
     },
     {
       "path": "scripts/qa-menu-native-dialog-20261109.mjs",
-      "bytes": 9810,
-      "sha256": "b5eb3576acd9cce19a96d08e3bcce8657b6ed9811cb3d9075b6dcd82080a52a4"
+      "bytes": 9831,
+      "sha256": "40f592863553b21e911605e1c51adca07cd3a3bed4ccb6355e68f5b20b061077"
     },
     {
       "path": "scripts/qa-mobility-campaign-20261109.mjs",
@@ -16060,8 +16060,8 @@
     },
     {
       "path": "scripts/qa-trophy-tutorial-fixture-v2-20261109.mjs",
-      "bytes": 15452,
-      "sha256": "7f5a9a6713221fe8aa0e2fcf44eb059cc59db6bea9e5801a6aa775a786e3576f"
+      "bytes": 15473,
+      "sha256": "0d2edaaba3276d3cfad38efd9f45555cf02d27cf3566a71c69355e2790e662fa"
     },
     {
       "path": "scripts/qa-v70-nef-m017.mjs",
@@ -16090,8 +16090,8 @@
     },
     {
       "path": "scripts/qa-world-hazard-vfx-20261128.mjs",
-      "bytes": 11958,
-      "sha256": "82b8e03950b2d0c52056394ea6fa941dd92d1132b08df7934abc0b6c48889f76"
+      "bytes": 11979,
+      "sha256": "91730d5e491831cfd176c403bfe6118b76f5c97855c09bad89f7e04dc9903750"
     },
     {
       "path": "scripts/replay-clan-war-assault-v115.mjs",
