@@ -117,6 +117,12 @@ test("historical film departures remove party rights even when an imported save 
   assert.equal(api.chrono.galacticChronologyV1(later).year,1997);
   assert.equal(find(early,"companion",city,"agreement").state,"acquired",
     "the signed accord remains active before the film year");
+  const beforeModel=api.catalogue.acquisitionProgressionCatalogueV1(early).find(x=>x.id===city);
+  const afterModel=api.catalogue.acquisitionProgressionCatalogueV1(later).find(x=>x.id===city);
+  assert.equal(beforeModel.owned,true);
+  assert.equal(afterModel.owned,false,"a film departure cancels current service without deleting its accord");
+  assert.equal(afterModel.stats.find(x=>x.id==="historicAccordRetained").value,"oui");
+  assert.equal(afterModel.stats.find(x=>x.id==="historicalServiceActive").value,"non");
   const blocked=find(later,"companion",city,"agreement");
   assert.equal(blocked.state,"blocked","film arrival suspends current rights even before cabin cleanup");
   assert.match(blocked.reasons.join(" "),/film|quitté|période/i);
