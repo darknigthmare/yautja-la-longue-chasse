@@ -53,6 +53,12 @@
     },
     {
       "category": "art",
+      "id": "emergency-thrust-vfx",
+      "status": "blockout",
+      "detail": "Vue extérieure CSS avec profil natif si source existante; aucun rendu 1:1 certifié"
+    },
+    {
+      "category": "art",
       "id": "escape-pods",
       "status": "missing",
       "detail": "Capsule et séquences de secours"
@@ -101,6 +107,12 @@
     },
     {
       "category": "qa",
+      "id": "blast-radius-burn",
+      "status": "pending",
+      "detail": "Tests séparant trappe scellée et départ effectif hors portée; CI à confirmer"
+    },
+    {
+      "category": "qa",
       "id": "browser-controller",
       "status": "pending",
       "detail": "Manette et neutralisation après reprise non validées"
@@ -119,6 +131,12 @@
     },
     {
       "category": "qa",
+      "id": "hatch-no-premature-victory",
+      "status": "pending",
+      "detail": "Tests de faux sas, fermeture partielle, dernier compte à rebours; CI et navigateur à confirmer"
+    },
+    {
+      "category": "qa",
       "id": "main-merge-reconciliation",
       "status": "pending",
       "detail": "Intégration git de SYS-01 et du chantier d'abordage sans vérifier encore le navigateur"
@@ -128,6 +146,12 @@
       "id": "native-hunt-retreat-compat",
       "status": "pending",
       "detail": "Le test réel du moteur SYS-01 est étendu au refus sur un vaisseau; CI pas encore confirmé"
+    },
+    {
+      "category": "qa",
+      "id": "sabotage-300-case-matrix",
+      "status": "pending",
+      "detail": "300 cas de simulation pure exécutés en contrôle isolé; test reproductible ajouté mais non validé par CI"
     },
     {
       "category": "qa",
@@ -185,6 +209,12 @@
     },
     {
       "category": "source",
+      "id": "cancel-before-sabotage-arm",
+      "status": "wired",
+      "detail": "Renoncer à la destruction sans réinitialiser position, ennemis, santé ni équipement"
+    },
+    {
+      "category": "source",
       "id": "captives-life-signs",
       "status": "missing",
       "detail": "Prisonniers réels et choix de sauvetage enregistrés"
@@ -209,9 +239,21 @@
     },
     {
       "category": "source",
+      "id": "emergency-valve-isolation",
+      "status": "wired",
+      "detail": "Vanne manuelle avant compartiment, temps de fermeture et alternative de passage risquée"
+    },
+    {
+      "category": "source",
       "id": "escape-clock-pause",
       "status": "wired",
       "detail": "Échap/Start/tactile; gestion arrière-plan"
+    },
+    {
+      "category": "source",
+      "id": "escape-ship-burn",
+      "status": "wired",
+      "detail": "Séparation du vaisseau après scellage du sas, avec chrono encore actif et accélération manuelle"
     },
     {
       "category": "source",
@@ -239,6 +281,12 @@
     },
     {
       "category": "source",
+      "id": "manual-hatch-sealing",
+      "status": "wired",
+      "detail": "Le sas final exige une interaction maintenue; un simple passage au x final ne clôt pas la mission"
+    },
+    {
+      "category": "source",
       "id": "multi-deck-lifts",
       "status": "missing",
       "detail": "Ascenseurs et échelles jouables pendant l'évasion"
@@ -248,6 +296,12 @@
       "id": "owned-ship-cinematic",
       "status": "art-reused",
       "detail": "Illustration du catalogue pour le vrai vaisseau du joueur"
+    },
+    {
+      "category": "source",
+      "id": "reactor-pressure-zones",
+      "status": "wired",
+      "detail": "Avaries créées après armement: vide, incendie, cryogénie; exposition réelle"
     },
     {
       "category": "source",
@@ -302,6 +356,12 @@
       "id": "shipyard-prize",
       "status": "missing",
       "detail": "Transfert de propriété après remorquage/validation"
+    },
+    {
+      "category": "source",
+      "id": "space-battle-hull-transfer",
+      "status": "wired",
+      "detail": "Coque du vaisseau du joueur uniquement transmise depuis combat piloté; impact sur poussée de séparation"
     },
     {
       "category": "source",

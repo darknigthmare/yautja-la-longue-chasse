@@ -342,3 +342,19 @@ magiquement une propulsion intacte.
 Les rencontres d'itinéraire sans combat piloté reçoivent une valeur
 neutre de 100 %. Cela ne crée ni nouvelles avaries à la flotte,
 ni état ennemi extrapolé depuis les dégâts reçus par le joueur.
+
+## V3.9 — campagne de contrôle du moteur pur (non navigateur)
+
+Un contrôle ponctuel a évalué les **fonctions pures réelles** de
+`shipBoardingResolutionV2.ts` dans une isolation JavaScript, en retirant
+uniquement les déclarations de type TS : 25 graines x 3 modes x 2 approches
+x 2 niveaux d'intégrité du navire = **300 parcours complets**. Chacun a
+franchi les vrais ponts du scénario de référence, armé sa charge,
+traversé les incidents, verrouillé le sas et mis l'appareil en sécurité
+avant la fin du chronomètre. Aucun soft-lock détecté dans ces combinaisons.
+
+Le même jeu de scénarios est maintenant inclus dans le test Node
+`tests/ship-boarding-resolution-v2.test.mjs`, pour être contrôlé par
+CI et reproduit sur un checkout complet. Ce contrôle isolé **ne garantit
+pas** que `tsc`, React, le rendu des assets, les manettes, la sauvegarde
+ou le navigateur fonctionnent. Conserver la PR en brouillon.

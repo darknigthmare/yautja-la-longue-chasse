@@ -449,3 +449,33 @@ test("damaged player hull from real space battle slows but never hard-locks safe
   assert.equal(damaged.status,"docked");
   assert.ok(damaged.shipSeparation>=damaged.requiredSeparation);
 });
+
+test("300 complete sabotage escape paths remain solvable across hull damage, approach, method and layout seeds",()=>{
+  const larger=[
+    {kind:"airlock",width:700,label:"Sas",startX:0},
+    {kind:"corridor",width:900,label:"Coursive",startX:700},
+    {kind:"cargo-bay",width:900,label:"Soute",startX:1600},
+    {kind:"engine-room",width:1000,label:"Machines",startX:2500},
+    {kind:"exit-airlock",width:700,label:"Sortie",startX:3500},
+  ];
+  let cases=0;
+  for(let seed=0;seed<25;seed++)
+    for(const method of ["overload","charges","delayed"])
+      for(const approach of ["stealth","assault"])
+        for(const playerHullPercent of [12,100]){
+          let state=m.prepareBoardingEscapeV2(larger,seed,method,approach,
+            seed%5===0?3:0,undefined,[],undefined,playerHullPercent);
+          assert.equal(state.breaches.length,1,"an armed sabotage needs a real damaged compartment");
+          for(let frame=0;frame<2000&&state.status==="running";frame++)
+            state=m.stepBoardingEscapeV2(state,
+              {forward:true,sprint:true,interact:true,repel:true},.1);
+          assert.equal(state.status,"docked",seed+"/"+method+"/"+approach+"/"+playerHullPercent);
+          assert.equal(m.boardingEscapeDockedV2(state),true);
+          assert.equal(state.hatchSealed,true);
+          assert.ok(state.shipSeparation>=state.requiredSeparation);
+          assert.ok(state.secondsLeft>0);
+          assert.ok(state.integrity>0);
+          cases++;
+        }
+  assert.equal(cases,300);
+});
