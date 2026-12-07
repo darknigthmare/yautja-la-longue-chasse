@@ -141,6 +141,9 @@ export function spaceHuntAccessV4(
     return { allowed: false, reason: "Rejoins le système de cette chasse avec ton vaisseau." };
   if (!context.shipId)
     return { allowed: false, reason: "Un vaisseau personnel acquis est requis." };
+  if (site.requiredEra && (!Number.isSafeInteger(context.confirmedYear) ||
+      context.confirmedYear! < site.requiredEra[0] || context.confirmedYear! > site.requiredEra[1]))
+    return { allowed: false, reason: "Cette coque appartient à une autre époque : confirme un voyage temporel compatible avant d'aborder." };
   if (site.kind === "station" || site.kind === "memory") {
     const report = context.stationReceipts.find(entry => entry.stationId === site.anchorBodyId);
     if (report?.stage !== 3)
