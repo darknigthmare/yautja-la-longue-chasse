@@ -12,7 +12,7 @@ export interface ShipBoardingJournalEntryV2 {
   shipName: string;
   approach: "stealth" | "assault";
   outcome: ShipBoardingOutcomeIdV1;
-  fate: "prize" | "spared" | "destroyed" | null;
+  fate: "prize" | "spared" | "destroyed" | "undetermined" | null;
   dishonour: number;
   marksDelta: number;
   escapeSeconds: number | null;
@@ -41,7 +41,7 @@ const ENTRY_KEYS = [
   "fate", "dishonour", "marksDelta", "escapeSeconds", "escapeIntegrity", "sabotageMethod",
 ] as const;
 const OUTCOMES: readonly string[] = ["captured", "destroyed", "extracted", "repelled", "lost", "withdrawn"];
-const FATES: readonly unknown[] = ["prize", "spared", "destroyed", null];
+const FATES: readonly unknown[] = ["prize", "spared", "destroyed", "undetermined", null];
 const METHODS: readonly unknown[] = ["overload", "charges", "delayed", null];
 
 function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {

@@ -51,3 +51,13 @@ test("bounded history keeps latest results and refuses corrupted or duplicate im
   broken.entries[0].marksDelta = NaN;
   assert.equal(m.inspectShipBoardingJournalV2(broken, owner).status, "invalid-save");
 });
+
+test("the journal keeps a failed sabotage with unconfirmed destruction without falsely claiming a wreck", () => {
+  const report = { outcome: "lost", shipFate: "undetermined", approach: "assault",
+    sabotageMethod: "overload", dishonour: 0, escapeSeconds: 8, escapeIntegrity: 0 };
+  const journal = m.appendShipBoardingJournalV2(null, owner, event(2, report, -10));
+  assert.ok(journal);
+  assert.equal(journal.entries[0].fate, "undetermined");
+  assert.equal(journal.entries[0].outcome, "lost");
+  assert.equal(m.inspectShipBoardingJournalV2(journal, owner).status, "valid");
+});
