@@ -1,0 +1,44 @@
+.panel { color: #e6e8df; background: linear-gradient(140deg, #102129, #101c20 70%, #1b2626); border: 1px solid rgba(164,179,156,.37); border-radius: 6px; margin: 8px 0 12px; }
+.panel > summary { cursor: pointer; min-height: 44px; padding: 12px 14px; color: #d6e5c4; font-weight: 650; font-size: 12px; }
+.panel[open] > summary { border-bottom: 1px solid rgba(164,179,156,.22); }
+.content { padding: 15px; }
+.intro { color: #aebfbc; margin: 0 0 12px; font-size: 12px; line-height: 1.65; }
+.summary { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.summary > span { border: 1px solid rgba(140,173,165,.32); background: #192b2d; border-radius: 4px; padding: 7px 10px; font-size: 11px; }
+.summary strong { color: #f0d7a2; font-size: 14px; margin-right: 4px; }
+.filters { display: flex; align-items: flex-end; gap: 11px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters label { display: grid; gap: 5px; font-size: 11px; color: #becfc8; flex: 1 1 180px; }
+.filters :is(select,input[type="search"]) { min-height: 40px; width: 100%; background: #1d3136; color: #e8eee8; border: 1px solid #536e6c; border-radius: 4px; padding: 7px 9px; font: inherit; }
+.filters label.check { flex: 0 1 200px; display: flex; align-items: center; min-height: 40px; }
+.filters label.check input { width: 17px; height: 17px; accent-color: #b7cba9; }
+.layout { display: grid; grid-template-columns: minmax(170px, .34fr) minmax(0, 1fr); gap: 12px; align-items: start; max-height: min(590px, 56vh); }
+.list { display: grid; gap: 5px; align-content: start; overflow-y: auto; max-height: min(570px, 54vh); padding-right: 5px; }
+.list button { display: grid; gap: 4px; padding: 10px 12px; text-align: left; background: #1d3233; color: #e5eee7; border: 1px solid #426363; border-radius: 4px; min-height: 50px; font: inherit; cursor: pointer; }
+.list button:hover { border-color: #c4cfad; background: #2a4240; }
+.list button[aria-pressed="true"] { border-color: #e5d29f; background: #2c403a; }
+.list button strong { font-size: 12px; overflow-wrap: anywhere; }
+.list button span { color: #afc1bb; font-size: 10px; line-height: 1.3; }
+.profile { min-width: 0; overflow-y: auto; max-height: min(570px, 54vh); border: 1px solid #456063; background: #111f24; border-radius: 5px; padding: 14px; }
+.profile header small, .profile header p { color: #b4c6bc; font-size: 11px; line-height: 1.6; overflow-wrap: anywhere; }
+.profile h3 { margin: 4px 0 7px; font-size: 21px; font-weight: 550; color: #e9e3ca; }
+.profile header p { margin: 0; }
+.profile h4 { font-size: 13px; margin: 18px 0 9px; color: #e4d6aa; }
+.level { margin-top: 12px; padding: 10px; display: flex; flex-wrap: wrap; gap: 20px; background: #23332f; border-left: 3px solid #c9b57d; }
+.level > div { flex: 1 1 150px; display: grid; gap: 4px; }
+.level small { font-size: 11px; color: #bac9bd; line-height: 1.4; }
+.level strong { font-size: 19px; color: #f2e3b8; font-weight: 600; }
+.routes { list-style: none; padding: 0; margin: 0; display: grid; gap: 7px; }
+.routes li { border: 1px solid rgba(120,147,143,.35); background: #1a2c2c; padding: 9px; border-radius: 4px; }
+.routes li strong { color: #e6e9d8; font-size: 12px; }
+.routes li span { color: #b7cebd; margin-left: 8px; font-size: 10px; font-style: italic; }
+.routes li[data-acquisition-status="design-only"] span { color: #d7bc9d; }
+.routes p { color: #bac8c5; margin: 5px 0 0; font-size: 11px; line-height: 1.65; }
+.stats { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); gap: 7px; }
+.stats > div { min-width: 0; padding: 9px; border: 1px solid rgba(125,149,150,.29); background: #1a292f; border-radius: 4px; }
+.stats dt { font-size: 10px; line-height: 1.5; color: #adbfba; }
+.stats dd { margin: 4px 0 0; font-size: 13px; color: #eff0e6; line-height: 1.3; overflow-wrap: anywhere; }
+.stats dd small { display: block; color: #91aaa8; font-size: 10px; margin-top: 5px; }
+.stats div[data-stat-evidence="design-only"] dd { color: #dfc7a8; }
+.source { font-size: 10px; color: #97ada9; line-height: 1.6; margin: 12px 0 0; overflow-wrap: anywhere; }
+.panel :is(button,input,select,summary):focus-visible { outline: 3px solid #a9dec5; outline-offset: 3px; }
+@media (max-width: 700px) { .layout { grid-template-columns: 1fr; max-height: none; } .list { display: flex; gap: 5px; flex-wrap: nowrap; overflow-x: auto; max-height: 110px; } .list button { flex: 0 0 170px; } .profile { max-height: min(500px, 50vh); } .content { padding: 10px; } .summary > span { padding: 5px 7px; } }
