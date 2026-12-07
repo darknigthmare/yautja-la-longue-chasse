@@ -8,6 +8,8 @@ import HunterRigPreview from './HunterRigPreview';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1, knownYoungBloodProfileV1, knownYoungBloodGateV1, knownYoungBloodAppearanceV1, knownYoungBloodLoadoutV1 } from './systems/knownYoungBloodCompanionsV1';
+import { HISTORICAL_YOUNG_BLOODS_V1, historicalYoungBloodV1, historicalYoungBloodGateV1 } from './systems/historicalYoungBloodsV1';
+import GalacticChronologyPanelV1 from './GalacticChronologyPanelV1';
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
@@ -95,6 +97,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         <button type="button" disabled={!available} onClick={() => navigate(refitRoom)}>Rejoindre le quai</button>
       </div>
       <section className={styles.section} aria-label="Appels et recrutements">
+        <GalacticChronologyPanelV1 save={save} />
         <div className={styles.sectionTitle}><h4>Appels du réseau</h4>
           <button type="button" data-companion-action="discover" disabled={!stationReady || stationId !== archiveRoom} onClick={() => act({ type: 'discover' })}>Consulter les appels</button></div>
         <p className={styles.hint}>Les routes déjà reconnues peuvent révéler un appel. Accepte la reconnaissance avant de repartir : un ancien rapport n’établit pas ce nouvel accord.</p>
@@ -115,6 +118,22 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
              </div>;
            })}
          </details>
+        <details data-living-young-blood-recruitment className={styles.preparation}>
+          <summary>Young Blood historiques encore vivants · {HISTORICAL_YOUNG_BLOODS_V1.length} individus</summary>
+          <p>Scar, Celtic et Chopper peuvent véritablement rejoindre l'équipe AVANT le rite de 2004.
+            Leur présence n'empêche pas leur départ historique ; après le seuil de 2004, seules les mémoires et les Yautja originaux sont proposés.</p>
+          {HISTORICAL_YOUNG_BLOODS_V1.map(person=>{
+            const issue=historicalYoungBloodGateV1(save,person.id),contact=state.contacts.find(c=>c.id===person.id);
+            return <div key={person.id} data-living-young-blood-offer={person.id}>
+              <strong>{person.name} · {person.sourceContinuity} · avant {person.fateYear}</strong>
+              <p>Rang Blooded, {person.minimumHonor} honneur, {person.requiredMissionIds.join(' + ')} ;
+                nouvelle chasse {person.missionId}, score {person.minimumScore} et {person.minimumScans} scans,
+                trois épreuves puis alcôve à 25 marques.</p>
+              <p>{contact?"Contact : "+contact.stage:issue?"Verrouillé : "+issue:
+                "Rencontre possible aux archives : pacte temporaire jusqu'au rite historique."}</p>
+            </div>;
+          })}
+        </details>
         <details data-known-young-blood-recruitment className={styles.preparation}>
           <summary>Acolytes connus et héritiers mémoriels · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} parcours</summary>
           <p>Trois Young Blood d'AVP 2004 sont morts ; leurs représentants sont des personnages originaux sans filiation canonique imposée.
@@ -176,6 +195,11 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
         ? " Condition manquante : " + rareHuntCompanionGateV1(save, contact.id as "serpent-vanguard" | "cinder-warden")
         : " Tu remplis les conditions préalables au contrat."}
     </p>}
+    {historicalYoungBloodV1(contact.id) && <p className={styles.requirement}
+      data-historical-young-blood-gate={contact.id}>
+      {historicalYoungBloodGateV1(save, contact.id as 'avp-scar-pre2004' | 'avp-celtic-pre2004' | 'avp-chopper-pre2004')
+        ?? 'Chasse et trois préparations nécessaires ; le départ pour Bouvetøya reste obligatoire.'}
+    </p>}
     {knownYoungBloodProfileV1(contact.id) && <p className={styles.requirement}
       data-known-young-blood-gate={contact.id}>
       {knownYoungBloodGateV1(save, contact.id as 'avp-scar-memory' | 'avp-celtic-memory' |
@@ -209,6 +233,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const cadet = acolyteProfileV1(definition.id);
   const rare = rareHuntCompanionProfileV1(definition.id);
   const knownYoungBlood = knownYoungBloodProfileV1(definition.id);
+  const historicalYoungBlood=historicalYoungBloodV1(definition.id);
   const loyaltyContract = companionLoyaltyContractV1(definition.id);
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
@@ -229,6 +254,12 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
     <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
+    {historicalYoungBlood && <p className={styles.hint}
+      data-historical-young-blood-member={historicalYoungBlood.id}>
+      {historicalYoungBlood.name} · personnage historique avant 2004.
+      Utilise le preset film existant et son kit projeté sur deux emplacements.
+      Son départ vers Bouvetøya reste obligatoire ; aucun trophée historique n'est transféré au joueur.
+    </p>}
     {knownYoungBlood && <>
       <figure className={styles.preview} data-known-young-blood-rig={knownYoungBlood.id}>
         <HunterRigPreview appearance={knownYoungBloodAppearanceV1(knownYoungBlood.id)}
