@@ -13,7 +13,8 @@ const buildResult=await build({stdin:{
     'export * as mobility from "./app/game/systems/mobility/catalogue.ts";',
     'export * as ships from "./app/game/shipCatalogue.ts";',
     'export * as enemies from "./app/game/enemyRosterV7.ts";',
-    'export * as stats from "./app/game/systems/loreCandidateStatsV5.ts";'].join('\n'),
+    'export * as stats from "./app/game/systems/loreCandidateStatsV5.ts";',
+    'export * as archetypes from "./app/game/systems/hunterArchetypeDesignV5.ts";'].join('\n'),
   resolveDir:fileURLToPath(root),loader:'ts'
 },bundle:true,platform:'node',format:'esm',write:false,logLevel:'silent'});
 const api=await import('data:text/javascript;base64,'+Buffer.from(buildResult.outputFiles[0].text).toString('base64'));
@@ -168,4 +169,32 @@ test('developer interface renders levels, stats and source distinctions as read-
   assert.match(panel,/Non défini/);
   assert.match(css,/\.statDetails/);
   assert.equal(data.entries.some(e=>e.production.runtimeStatus!=='audit-only'),false);
+});
+
+
+test('22 classes of gameplay are not 22 new races, weapons, purchases or automatic Enforcers',()=>{
+  const roster=api.archetypes.HUNTER_ARCHETYPE_DESIGNS_V5;
+  assert.equal(roster.length,22);
+  assert.equal(new Set(roster.map(item=>item.id)).size,22);
+  assert.equal(api.archetypes.HUNTER_ARCHETYPE_COUNTS_V5.canonicalNewSpecies,0);
+  assert.equal(api.archetypes.HUNTER_ARCHETYPE_COUNTS_V5.currentlyEquippedByThisCatalogue,0);
+  const sixMorphs=['classic','elder','super','feral','huntress','young'];
+  for(const item of roster) {
+    assert.equal(item.independentOfSpecies,true);
+    assert.equal(item.playableStatus,'design-only');
+    assert.equal(item.recommendedLevel,(item.tier-1)*10+1);
+    assert.equal(item.targetCap,50);
+    assert.equal(item.compatibleBodyMorphsToValidate.length,6);
+    assert.deepEqual([...item.compatibleBodyMorphsToValidate],sixMorphs);
+    assert.ok(item.unlockProposal.gate && item.sourceFiles.length);
+    assert.ok(item.statsFocus.length>=2 && item.weaknesses.length>=1);
+    if(item.faction==='enforcer') assert.ok(/mandat|judiciaire/i.test(item.unlockProposal.gate));
+    if(item.faction==='bad-blood') assert.ok(/renégat|rupture|réseau/i.test(item.unlockProposal.gate));
+  }
+  const dev=readFileSync(new URL('../app/dev/lore-inventory.tsx',import.meta.url),'utf8');
+  assert.match(dev,/data-dev-lore-archetypes-v5/);
+  assert.match(dev,/data-dev-archetype/);
+  assert.ok(roster.some(item=>item.id==='hound-master'));
+  assert.ok(roster.some(item=>item.id==='enforcer-tracker'));
+  assert.ok(roster.some(item=>item.id==='clan-scout-pilot'));
 });
