@@ -136,7 +136,15 @@ export function stepShipEscapeDeckV11(
   if(!next)return same(intendedX);
   const crossing=beforeX>=next.x+21 && intendedX<next.x+21;
   const nearby=Math.abs(beforeX-next.x)<=75;
-  if(!crossing&&!nearby)return same(intendedX);
+  if(!crossing&&!nearby) {
+    // A malformed or externally resumed transient X must not appear beyond
+    // an incomplete deck elevator. The chapter checkpoint is the real cabin.
+    if(intendedX<next.x+21)return {
+      ...same(next.x+22,"Franchis la cabine avant de poursuivre vers le sas de la navette."),
+      blocked:true,
+    };
+    return same(intendedX);
+  }
   const stoppedX=Math.max(next.x+22,intendedX);
   if(previous.deckV11!==next.from)return {
     ...same(next.x+22),blocked:true,
