@@ -1150,6 +1150,7 @@ function SpatialMap({
   positions,
   selection,
   onSelect,
+  surveyedBodies,
 }: {
   level: GalaxyNavigationState["level"];
   items: readonly GalaxyNavigationItem[];
@@ -1157,9 +1158,50 @@ function SpatialMap({
   positions: ReadonlyMap<string, GalaxyFlightPoint>;
   selection: ReturnType<typeof getGalaxyNavigationSelection>;
   onSelect: (item: GalaxyNavigationItem, index: number) => void;
+  surveyedBodies: ReadonlySet<string>;
 }) {
+  const lanes: Array<{
+    id: string;
+    type: keyof typeof SPACE_ROUTE_TYPES_V159;
+    from: GalaxyFlightPoint;
+    to: GalaxyFlightPoint;
+    selected: boolean;
+  }> = [];
+  const seen = new Set<string>();
+  const sectorForSystem = (systemId: string): string | null =>
+    GALAXY_NAVIGATION.sectors.find(sector =>
+      sector.systems.some(system => system.id === systemId),
+    )?.id ?? null;
+  if (level === "sector" || level === "galaxy") {
+    for (const route of SPACE_ROUTES_V159) {
+      const firstId = level === "galaxy" ? sectorForSystem(route.systems[0]) : route.systems[0];
+      const secondId = level === "galaxy" ? sectorForSystem(route.systems[1]) : route.systems[1];
+      if (!firstId || !secondId || firstId === secondId) continue;
+      const from = positions.get(firstId);
+      const to = positions.get(secondId);
+      if (!from || !to) continue;
+      const id = [firstId, secondId].sort().join(":") + ":" + route.type;
+      if (seen.has(id)) continue;
+      seen.add(id);
+      lanes.push({
+        id, from, to, type: route.type,
+        selected: activeItem?.id === firstId || activeItem?.id === secondId,
+      });
+    }
+  }
   return (
     <nav className="galaxy-v10-spatial-map" aria-label={`Destinations du niveau ${level}`}>
+      {lanes.length > 0 && (
+        <svg className={strategicStyles.lanes} viewBox="0 0 100 100"
+          preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          {lanes.map(lane => (
+            <line key={lane.id} className={strategicStyles.lane}
+              data-galaxy-lane={lane.id} data-kind={lane.type}
+              data-selected={lane.selected}
+              x1={lane.from.x} y1={lane.from.y} x2={lane.to.x} y2={lane.to.y} />
+          ))}
+        </svg>
+      )}
       {level === "system" && selection.system ? (
         <>
           {selection.system.bodies.map((body, index) => {
@@ -1234,6 +1276,9 @@ function SpatialMap({
               <small>{item.detail}</small>
             </span>
             {body?.status === "active" ? <em>Chasse</em> : null}
+            {body && surveyedBodies.has(body.id)
+              ? <small className={strategicStyles.surveyTag}>Scan affiné</small>
+              : null}
           </button>
         );
       })}
