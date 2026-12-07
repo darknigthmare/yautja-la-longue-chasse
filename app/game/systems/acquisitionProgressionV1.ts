@@ -17,7 +17,7 @@ import {
   normalizeHuntingHoundsV147,
 } from "./huntingHoundsV147";
 import { MOBILITY_CATALOGUE, mobilityStats, type MobilityDefinition } from "./mobility/catalogue";
-import { inspectMobilityLedger } from "./mobility/ledger";
+import { inspectMobilityLedger, FORGE_DELIVERY_MODEL } from "./mobility/ledger";
 import { inspectMountsV153, mountProfileV153 } from "./mobility/mountsV153";
 import { WAR_KHA_RHA_ID_V156 } from "./mobility/mountTournamentV156";
 import { RESIDENCE_HOUSES_V149, RESIDENCE_SLOTS_V149, normalizeResidenceV149, roomsForHouseV149 } from "./residenceV149";
@@ -202,6 +202,16 @@ function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         mobility.status === "valid" ? "runtime" : "missing"),
       stat("shopEnabled", "Modèle vendu actuellement", model.shopEnabled ? "oui" : "non", "", "source-catalogue"),
       stat("operational", "Statut de production", model.productionStatus, "", "source-catalogue"),
+      ...(model.id === FORGE_DELIVERY_MODEL ? [
+        stat("forgeCoolingReward", "Pièce de refroidissement gagnée par livraison",
+          mobility.status === "valid"
+            ? (mobility.state?.forgeCoolingRewardV1 ? "installée"
+              : mobility.state?.forgeDelivery ? "à confirmer aux Forges" : "non gagnée")
+            : null, "", mobility.status === "valid" ? "runtime" : "missing"),
+        stat("forgeCoolingReceipt", "Reçu de la pièce de récupération",
+          mobility.state?.forgeCoolingRewardV1?.runId ?? null, "n° de sortie",
+          mobility.status === "valid" ? "runtime" : "missing"),
+      ] : []),
     ];
     return {
       kind: biological ? "mount" : "vehicle", id: model.id, label: model.name, sourceId: model.id,
