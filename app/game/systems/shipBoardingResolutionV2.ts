@@ -187,7 +187,7 @@ export function prepareBoardingEscapeV2(
   };
   // Original shipboard scenarios. This does not claim that any film
   // spaceship uses these particular thermal or atmospheric thresholds.
-  const breachFrom = armingAt + Math.min(115, Math.max(50, Math.round(commandDeck.width * .17)));
+  const breachFrom = armingAt + Math.min(115, Math.max(50, Math.round((commandDeck.to - commandDeck.from) * .17)));
   const breachTo = Math.min(commandDeck.to - 28, breachFrom + 170);
   const breachKind: BoardingHullPressureV3["kind"] = method === "overload" ? "vacuum" :
     method === "charges" ? "fire" : "coolant";
