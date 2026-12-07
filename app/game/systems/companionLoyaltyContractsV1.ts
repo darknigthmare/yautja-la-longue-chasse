@@ -2360,6 +2360,634 @@ export const COMPANION_LOYALTY_CONTRACTS_V1 = [
         ]
       }
     ]
+  },
+  {
+    "id": "pred-jungle-pre1987",
+    "title": "Le Fantôme avant la Jungle",
+    "preface": "Alliance brève avec le Jungle Hunter encore vivant avant 1987. Aucune connaissance de sa fin n'est accordée au personnage, et sa chasse historique reste inévitable.",
+    "chapters": [
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-PRE1987-1",
+        "chapter": 1,
+        "missionId": "jungle-vey",
+        "title": "La forêt sans prise",
+        "requiredScore": 62,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Surveiller une proie digne et ne pas tuer les innocents",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Analyser la cible avant la frappe",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Prétendre détenir la proie pour toujours",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-PRE1987-2",
+        "chapter": 2,
+        "missionId": "ruins-ancient-guardian",
+        "title": "Voir sans paraître",
+        "requiredScore": 66,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Utiliser les capteurs sans transformer une archive en proie",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Accepter un témoin qui n'est pas une cible",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Capturer un allié comme trophée",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-PRE1987-3",
+        "chapter": 3,
+        "missionId": "desert-sandmaw",
+        "title": "La distance loyale",
+        "requiredScore": 70,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Préparer une extraction de groupe",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Préserver la voie de retour",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Abandonner la route de secours",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-PRE1987-4",
+        "chapter": 4,
+        "missionId": "ice-cryostalker",
+        "title": "Les traces dans le gel",
+        "requiredScore": 74,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Préserver une piste dans la neige",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Abriter le partenaire plutôt que poursuivre",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier un novice",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-PRE1987-5",
+        "chapter": 5,
+        "missionId": "fungal-hivemind",
+        "title": "Garder la ruche à distance",
+        "requiredScore": 78,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Traquer sans sacrifier un autre chasseur",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Retourner au vaisseau avec les preuves",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Brûler le camp en guise de trophée",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-PRE1987-6",
+        "chapter": 6,
+        "missionId": "swamp-hydra",
+        "title": "Le dernier repli avant 1987",
+        "requiredScore": 82,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Respecter le départ du porteur historique",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "pledged",
+            "label": "Signer un pacte temporaire, sans tenter de modifier 1987",
+            "ending": "pledged",
+            "accepted": true
+          },
+          {
+            "id": "independent",
+            "label": "Conserver son chemin hors de l'escouade",
+            "ending": "independent",
+            "accepted": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pred2-city-pre1997",
+    "title": "Avant le Sang des Rues",
+    "preface": "City Hunter chasse encore avant 1997 ; ses visites dans l'escouade ne peuvent donner ses armes au joueur ou empêcher son départ.",
+    "chapters": [
+      {
+        "questId": "LOYPLAY-PRED2-CITY-PRE1997-1",
+        "chapter": 1,
+        "missionId": "jungle-vey",
+        "title": "Le futur de la traque",
+        "requiredScore": 62,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Distinguer la proie armée d'un innocent",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Couvrir les civils hors du terrain de chasse",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Traquer des civils désarmés",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-PRE1997-2",
+        "chapter": 2,
+        "missionId": "swamp-hydra",
+        "title": "Le disque sans maître",
+        "requiredScore": 66,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Récupérer un relevé sans saisir son smart disc",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Laisser son arme au porteur",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Voler son arme unique",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-PRE1997-3",
+        "chapter": 3,
+        "missionId": "ruins-ancient-guardian",
+        "title": "Un civisme de chasseur",
+        "requiredScore": 70,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Appliquer le code Yautja à une cible inconnue",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Vérifier la menace réelle",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Accuser sans preuve",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-PRE1997-4",
+        "chapter": 4,
+        "missionId": "volcano-bad-blood",
+        "title": "L'accusation urbaine",
+        "requiredScore": 74,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Traquer un criminel sans condamner un exilé",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Confirmer la culpabilité par des preuves",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Exécuter un témoin innocent",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-PRE1997-5",
+        "chapter": 5,
+        "missionId": "ice-cryostalker",
+        "title": "Les toits gelés",
+        "requiredScore": 78,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Conserver la route du retour",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Préparer le trajet en équipe",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Ignorer le repli de l'équipe",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-PRE1997-6",
+        "chapter": 6,
+        "missionId": "ocean-leviathan",
+        "title": "Le dernier signal avant 1997",
+        "requiredScore": 82,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Honorer son droit de rejoindre Los Angeles",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "pledged",
+            "label": "Accepter sa mission de 1997",
+            "ending": "pledged",
+            "accepted": true
+          },
+          {
+            "id": "independent",
+            "label": "Conserver son chemin hors de l'escouade",
+            "ending": "independent",
+            "accepted": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pred-jungle-memory",
+    "title": "La Marque du Fantôme",
+    "preface": "Vek'Thar enquête sur la disparition historique de Jungle Hunter, sans être ce personnage ni son fils canonique.",
+    "chapters": [
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-MEMORY-1",
+        "chapter": 1,
+        "missionId": "jungle-vey",
+        "title": "Le masque au mausolée",
+        "requiredScore": 62,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Respecter le sceau mémoriel",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Conserver les archives sans attribuer de victoire fictive",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Cloner Jungle Hunter pour l'escouade",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-MEMORY-2",
+        "chapter": 2,
+        "missionId": "fungal-hivemind",
+        "title": "La piste non comprise",
+        "requiredScore": 66,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Lire le récit d'une ruche sans inventer des morts",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Corriger une erreur de la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Voler un trophée du mort",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-MEMORY-3",
+        "chapter": 3,
+        "missionId": "ruins-ancient-guardian",
+        "title": "Le témoin de la jungle",
+        "requiredScore": 70,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Identifier un signal au lieu d'imposer une histoire",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Écouter le récit sans réécrire les faits",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Modifier le passé au menu du jeu",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-MEMORY-4",
+        "chapter": 4,
+        "missionId": "ice-cryostalker",
+        "title": "Les souvenirs des anciens",
+        "requiredScore": 74,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Reconnaître la perte d'un ancien chasseur",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Rendre le masque au mausolée",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Vendre son masque comme marchandise",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-MEMORY-5",
+        "chapter": 5,
+        "missionId": "swamp-hydra",
+        "title": "La vengeance mesurée",
+        "requiredScore": 78,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Défendre son clan sans massacrer des innocents",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Protéger les vivants au lieu d'accuser des innocents",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Déclarer toutes les proies meurtrières",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED-JUNGLE-MEMORY-6",
+        "chapter": 6,
+        "missionId": "ocean-leviathan",
+        "title": "Le vrai nom du veilleur",
+        "requiredScore": 82,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Choisir son propre nom et son serment",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "pledged",
+            "label": "Garder sa personnalité autonome dans l'alliance",
+            "ending": "pledged",
+            "accepted": true
+          },
+          {
+            "id": "independent",
+            "label": "Conserver son chemin hors de l'escouade",
+            "ending": "independent",
+            "accepted": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pred2-city-memory",
+    "title": "Les Toits de la Mémoire",
+    "preface": "Rha'Vek conserve un récit distinct de City Hunter mort en 1997 et refuse d'usurper son disque ou son nom.",
+    "chapters": [
+      {
+        "questId": "LOYPLAY-PRED2-CITY-MEMORY-1",
+        "chapter": 1,
+        "missionId": "volcano-bad-blood",
+        "title": "Le vieux disque",
+        "requiredScore": 62,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Protéger l'identité d'un équipement unique",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Étudier le mouvement sans garder le disque historique",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Voler le smart disc de City Hunter",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-MEMORY-2",
+        "chapter": 2,
+        "missionId": "jungle-vey",
+        "title": "Les traces de Los Angeles",
+        "requiredScore": 66,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Comparer une ancienne chasse sans inventer de témoins",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Consigner les marques véritables",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Inventer une mission canonique de vengeance",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-MEMORY-3",
+        "chapter": 3,
+        "missionId": "ruins-ancient-guardian",
+        "title": "Cinq voies de repli",
+        "requiredScore": 70,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Conserver plusieurs passages libres",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Partager les routes avec les autres chasseurs",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Fermer tous les passages sur un blessé",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-MEMORY-4",
+        "chapter": 4,
+        "missionId": "ice-cryostalker",
+        "title": "Un suspect et une cible",
+        "requiredScore": 74,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Refuser d'exécuter un suspect sans preuve",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Vérifier le code judiciaire",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Déclarer un exilé Bad Blood sans source",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-MEMORY-5",
+        "chapter": 5,
+        "missionId": "fungal-hivemind",
+        "title": "Le miroir de l'honneur",
+        "requiredScore": 78,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Choisir une traque digne d'un nouveau clan",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Secourir la meute et ses victimes",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Capturer des alliés comme trophées",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-PRED2-CITY-MEMORY-6",
+        "chapter": 6,
+        "missionId": "ocean-leviathan",
+        "title": "Une nouvelle lame",
+        "requiredScore": 82,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Obtenir son propre rite sans effacer 1997",
+        "fieldChallenge": "Nouvelle chasse de campagne avec le vrai compagnon à bord, extraction vivante, compte rendu dans les archives et choix distincts. Aucun nouveau décor ni clip 1:1 n'est implicitement créé.",
+        "choiceOptions": [
+          {
+            "id": "pledged",
+            "label": "Garder son nom Rha'Vek et mériter son propre masque",
+            "ending": "pledged",
+            "accepted": true
+          },
+          {
+            "id": "independent",
+            "label": "Conserver son chemin hors de l'escouade",
+            "ending": "independent",
+            "accepted": true
+          }
+        ]
+      }
+    ]
   }
 ] as const;
 export type LoyalPilotIdV1 = typeof COMPANION_LOYALTY_CONTRACTS_V1[number]["id"];
