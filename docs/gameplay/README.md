@@ -1,6 +1,6 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
-> **PR #269 — branche de développement (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
+> **PR #269 — branche de développement (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
 ## État de la livraison réelle
 
