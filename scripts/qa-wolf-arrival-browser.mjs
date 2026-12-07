@@ -347,6 +347,10 @@ try {
     await page.getByRole('button', { name: 'Préparer la chasse', exact: true }).click();
     if (plan) {
       const panel = page.locator('[data-insertion-plan]');
+      // The briefing keeps the insertion plan in a collapsed station drawer; open it like a player.
+      const drawer = page.locator('details').filter({ has: panel });
+      await drawer.waitFor({ state: 'attached' });
+      if (!(await drawer.evaluate(node => node.open))) await drawer.locator('summary').first().click();
       await panel.waitFor();
       if (plan.team === 'triad') {
         await panel.getByRole('button', { name: 'Recruter Ka’rhek', exact: true }).click();
