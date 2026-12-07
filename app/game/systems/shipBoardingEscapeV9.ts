@@ -10,7 +10,9 @@ import type { MissionDefinition } from "../types";
  * failure; the screen layer owns controls and the visual detonation.
  */
 export type ShipBoardingApproachV9 = "furtif" | "assaut";
-export type ShipBoardingFateV9 = "intact" | "destroyed" | "lost-in-blast";
+export type ShipBoardingFateV9 = "intact" | "destroyed" | "lost-in-blast" | "lost-on-retreat";
+/** SPACE-10: both closures must return physically through the enemy hull. */
+export type ShipReturnModeV10 = "intact" | "sabotage";
 export interface ShipBoardingAftermathV9 {
   approach: ShipBoardingApproachV9;
   fate: ShipBoardingFateV9;
@@ -24,6 +26,8 @@ export interface ShipEscapeGateV9 {
   overrideSeconds: number;
 }
 export interface ShipEscapeStateV9 {
+  /** Intact withdrawal uses the SAME colliding ship route, without reactor bomb. */
+  mode: ShipReturnModeV10;
   status: "arming" | "running" | "escaped" | "expired" | "killed";
   approach: ShipBoardingApproachV9;
   x: number;
@@ -47,6 +51,8 @@ export interface ShipEscapeInputV9 {
   move: number;
   sprint: boolean;
   interact: boolean;
+  /** Crouching is quieter and safer against guards, but slower. */
+  crouch?: boolean;
 }
 export interface ShipEscapeFrameV9 {
   state: ShipEscapeStateV9;
@@ -84,13 +90,17 @@ export function shipEscapeTimeLimitV9(plan:ShipInteriorPlanV5,approach:ShipBoard
 }
 export function createShipEscapeV9(
   plan:ShipInteriorPlanV5,approach:ShipBoardingApproachV9,
+  mode:ShipReturnModeV10="sabotage",
 ):ShipEscapeStateV9 {
   const start=shipEscapeStartX_V9(plan);
   const total=shipEscapeTimeLimitV9(plan,approach);
   return {
-    status:"arming",approach,x:start,startingX:start,
-    shuttleX:shipEscapeShuttleX_V9(plan),secondsLeft:total,totalSeconds:total,
-    elapsed:0,armingSeconds:0,health:100,stamina:100,alarm:approach==="assaut"?68:18,
+    mode,
+    status:mode==="intact"?"running":"arming",approach,x:start,startingX:start,
+    shuttleX:shipEscapeShuttleX_V9(plan),
+    secondsLeft:mode==="intact"?0:total,totalSeconds:mode==="intact"?0:total,
+    elapsed:0,armingSeconds:0,health:100,stamina:100,
+    alarm:mode==="intact"?(approach==="assaut"?48:8):(approach==="assaut"?68:18),
     alarmCount:0,openedGateIds:[],activeGateId:null,overrideSeconds:0,
   };
 }
@@ -124,7 +134,9 @@ export function stepShipEscapeV9(
   if(previous.status!=="running"&&previous.status!=="arming")return deny(null);
   if(!finite(deltaSeconds)||deltaSeconds<0||deltaSeconds>.25||
       !finite(input.move)||typeof input.sprint!=="boolean"||
-      typeof input.interact!=="boolean")return deny("Commandes de navigation invalides.");
+      typeof input.interact!=="boolean"||
+      (input.crouch!==undefined&&typeof input.crouch!=="boolean"))
+    return deny("Commandes de navigation invalides.");
   const dt=Math.min(MAX_DT,deltaSeconds);
   if(dt<=0)return deny(null);
   if(previous.status==="arming"){
@@ -144,10 +156,11 @@ export function stepShipEscapeV9(
       nearbyGuards:0,healthLoss:0,completed:false};
   }
   const elapsed=previous.elapsed+dt;
-  const secondsLeft=Math.max(0,previous.secondsLeft-dt);
+  const secondsLeft=previous.mode==="intact"?0:Math.max(0,previous.secondsLeft-dt);
   const move=clamp(input.move,-1,1);
-  const canSprint=input.sprint&&previous.stamina>2&&Math.abs(move)>.1;
-  const speed=canSprint?315:210;
+  const crouch=input.crouch===true&&!input.sprint;
+  const canSprint=input.sprint&&!crouch&&previous.stamina>2&&Math.abs(move)>.1;
+  const speed=crouch?105:canSprint?315:210;
   let x=clamp(previous.x+speed*dt*move,previous.shuttleX,plan.width-65);
   const gates=shipEscapeGatesV9(plan);
   let gate:ShipEscapeGateV9|null=null;
@@ -181,13 +194,15 @@ export function stepShipEscapeV9(
 
   const room=roomAtV9(plan,x);
   const guards=shipEscapeGuardPositionsV9(plan,elapsed);
-  const nearbyGuards=guards.filter(guardX=>Math.abs(guardX-x)<125).length;
-  // Sprint and initial assault generate genuine different pursuer responses.
-  const alertGain=(canSprint?13:Math.abs(move)>.05?3:0)+
-    nearbyGuards*(previous.approach==="assaut"?17:7);
-  alarm=clamp(alarm+(alertGain-(!canSprint?2:0))*dt,0,100);
+  const nearbyGuards=guards.filter(guardX=>Math.abs(guardX-x)<(crouch?43:125)).length;
+  // A quiet, intact extraction does not automatically trigger reactor
+  // reinforcements. Sprinting or entering direct line of sight still does.
+  const alertGain=(canSprint?13:crouch?0:Math.abs(move)>.05?3:0)+
+    nearbyGuards*(previous.approach==="assaut"?17:7)*
+    (previous.mode==="intact"?.65:1);
+  alarm=clamp(alarm+(alertGain-(crouch?4:!canSprint?2:0))*dt,0,100);
   const alarmCount=previous.alarmCount+(previous.alarm<75&&alarm>=75?1:0);
-  const guardsHarming=guards.filter(guardX=>Math.abs(guardX-x)<55).length;
+  const guardsHarming=guards.filter(guardX=>Math.abs(guardX-x)<(crouch&&alarm<75?27:55)).length;
   let damage=guardsHarming*(previous.approach==="assaut"?13:6)*
     (alarm>=75?1.5:1)*dt;
   if(room?.atmosphere==="low-pressure"){
@@ -197,10 +212,12 @@ export function stepShipEscapeV9(
   }
   if(room?.atmosphere==="contaminated")damage+=1.2*dt;
   // Pulse from imminent reactor blast; becomes dangerous as timer runs out.
-  if(secondsLeft<13)damage+=(13-secondsLeft)*.55*dt;
+  if(previous.mode==="sabotage"&&secondsLeft<13)
+    damage+=(13-secondsLeft)*.55*dt;
   const health=Math.max(0,previous.health-damage);
   const stamina=clamp(previous.stamina+(canSprint?-25:18)*dt,0,100);
-  const status=health<=0?"killed":secondsLeft<=0?"expired":
+  const status=health<=0?"killed":
+    previous.mode==="sabotage"&&secondsLeft<=0?"expired":
     x<=previous.shuttleX+1?"escaped":"running";
   const state:ShipEscapeStateV9={
     ...previous,status,x,elapsed,secondsLeft,health,stamina,
@@ -215,10 +232,11 @@ export function validateShipEscapeResultV9(value:unknown):value is ShipBoardingA
       !Object.hasOwn(r,"fate")||!Object.hasOwn(r,"secondsLeft")||
       !Object.hasOwn(r,"alarmCount")||
       (r.approach!=="furtif"&&r.approach!=="assaut")||
-      (r.fate!=="intact"&&r.fate!=="destroyed"&&r.fate!=="lost-in-blast")||
+      (r.fate!=="intact"&&r.fate!=="destroyed"&&r.fate!=="lost-in-blast"&&
+       r.fate!=="lost-on-retreat")||
       !Number.isSafeInteger(r.alarmCount)||Number(r.alarmCount)<0||Number(r.alarmCount)>100)
     return false;
-  if(r.fate==="intact")return r.secondsLeft===null;
+  if(r.fate==="intact"||r.fate==="lost-on-retreat")return r.secondsLeft===null;
   return finite(r.secondsLeft)&&r.secondsLeft>=0&&r.secondsLeft<=115&&
     (r.fate==="destroyed"?r.secondsLeft>0:r.secondsLeft===0);
 }
