@@ -383,6 +383,18 @@
     },
     {
       "category": "source",
+      "id": "reactor-manual-disarm-v5",
+      "status": "wired",
+      "detail": "Maintien 5,5 s sur la console réelle pour annuler une surcharge armée ; départ physique toujours requis, CI et navigateur non qualifiés"
+    },
+    {
+      "category": "qa",
+      "id": "reactor-disarm-continuity-v5",
+      "status": "pending",
+      "detail": "Tests Node écrits : interruption, distance, échec chrono, sortie, preuve de reprise V4 ; résultats CI/navigateur à confirmer"
+    },
+    {
+      "category": "source",
       "id": "sabotage-real-arming",
       "status": "wired",
       "detail": "Déplacement à la console des machines et interaction avant déclenchement"
