@@ -96,11 +96,12 @@ export function shipPressureNetworkV8(
   }).filter(item=>item.roomIndex>=0);
 
   const rooms=plan.rooms.map((room,i)=>{
-    let depletion=0,connected=1;
+    let depletion=0;
+    const connected=graph.reduce((sum,_,j)=>sum+
+      (Number.isFinite(distanceV8(graph,i,j))?1:0),0);
     for(const source of sources){
       const steps=distanceV8(graph,source.roomIndex,i);
       if(!Number.isFinite(steps))continue;
-      connected=Math.max(connected,steps+1);
       const transmission=Math.pow(.54,steps);
       depletion+=source.retained*transmission;
     }
