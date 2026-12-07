@@ -38,7 +38,7 @@
 ## 3. Tests ajoutés et état honnête des preuves
 
 Deux fichiers de tests existent dans la PR :
-- `tests/acolyte-story-design-v2.test.mjs` — contrôle des catalogues narratifs 20 arcs / 120 étapes / 170 tâches, sans réaliser les chasses.
+- `tests/acolyte-story-design-v2.test.mjs` — contrôle des catalogues narratifs 20 arcs / 120 étapes / 220 tâches, sans réaliser les chasses.
 - `tests/ownership-workshops-v1.test.mjs` — presets de vaisseaux et animaux, devis véhicules, deux dossiers Acolytes et index de propriété non-grant.
 
 Le projet possède déjà des tests réels de compagnons, mobilité, maisons, vaisseaux et clan (`tests/companion-residence.test.mjs`, `tests/ship-appearance.test.mjs`, `tests/mobility-core.test.mjs`, `tests/clan-hull-project-v171.test.mjs`, etc.). **À exécuter et inspecter après les changements** : `npm run typecheck`, `node --experimental-strip-types --test tests/ownership-workshops-v1.test.mjs tests/companion-residence.test.mjs tests/ship-appearance.test.mjs tests/mobility-core.test.mjs tests/clan-hull-project-v171.test.mjs`, puis test navigateur du parcours réellement dessiné. Les tests ajoutés ont été vérifiés **structurellement sur GitHub**, mais cela ne prétend pas une exécution Node ni une CI verte.
@@ -55,4 +55,8 @@ Le projet possède déjà des tests réels de compagnons, mobilité, maisons, va
 - **House** : meubles supplémentaires et éditeur de placement libre avec collisions, droit local/achat compatible lore, plus de propriétés avec déménagement réel.
 - **Transversal** : marchandises sous mandat Enforcer ou accès réseau Bad Blood réellement implémentés, migrations quand de nouvelles données persistantes apparaissent, QA visuelle 1:1, compatibilité DLC et tests multi-onglets.
 
-La feuille de route demeure [plan-production-ecosysteme-v1.csv](plan-production-ecosysteme-v1.csv) ; ne clôturer que les ID dont la totalité du comportement et des preuves sont présents. Les avancées V3 sont des **tranches fonctionnelles** qui prolongent les fichiers existants, pas la réalisation complète des 170 tâches.
+La feuille de route demeure [plan-production-ecosysteme-v1.csv](plan-production-ecosysteme-v1.csv) ; ne clôturer que les ID dont la totalité du comportement et des preuves sont présents. Les avancées V3 sont des **tranches fonctionnelles** qui prolongent les fichiers existants, pas la réalisation complète des 220 tâches.
+
+## V4 — Acquisition multimodale et statistiques
+
+La PR contient désormais un **catalogue technique en lecture seule** de 15 voies (boutique, récompense, quête, nature, événement, capture, artisanat, contrat, faction, tournoi, héritage, prêt, épave, accord, chantier collectif) et des fiches de puissance/rareté pour les compagnons/Acolytes, chiens, montures, véhicules, vaisseaux, Clan Ships et maisons. Les statistiques existantes sont étiquetées « runtime » ou « source-catalogue », celles de proposition 0–10 et niveaux cibles 1–50 **n'apportent encore aucun avantage dans le jeu**. L'interface filtrable du Clan Ship ne crée aucun bien ni nouveau marchand. **[Bible complète V4](economie-acquisitions-niveaux-statistiques-v4.md)** ; suivi CSV porté à **220 tâches**, dont 50 nouvelles actions.
