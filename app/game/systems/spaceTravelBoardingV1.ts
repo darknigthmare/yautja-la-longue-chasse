@@ -1,4 +1,6 @@
 import rawData from "../data/spaceTravelBoardingV1.json";
+import { validateShipEscapeResultV9 } from "./shipBoardingEscapeV9";
+import { appendShipBoardingClosureV9 } from "./shipBoardingAftermathV9";
 import {
   resolveShipBoardingClassIdV1, shipBoardingClassIdsV1,
   type ShipBoardingDirectionV1, type ShipBoardingLaunchV1, type ShipBoardingOutcomeIdV1, type ShipBoardingResultV1,
@@ -329,9 +331,19 @@ export function resolveSpaceTravelContactV1(
     if (!result || !OUTCOMES_BY_DIRECTION[contact.direction].includes(result.outcome) || !wholeAmount(result.dishonour) || !stakes) {
       return deny("Rapport d’abordage illisible : le contact reste en attente.");
     }
+    const closure = result.aftermathV9;
+    if (closure && (
+      contact.direction !== "attack" ||
+      !validateShipEscapeResultV9(closure) ||
+      ((closure.fate === "destroyed" || closure.fate === "intact") && result.outcome !== "captured") ||
+      (closure.fate === "lost-in-blast" && result.outcome !== "lost")
+    )) return deny("Évacuation du navire incohérente : aucun résultat n'est attribué.");
     if (result.outcome === "captured" || result.outcome === "repelled") {
       outcomeKey = result.outcome;
-      delta = Math.max(0, stakes[outcomeKey] - result.dishonour * D.dishonourPenaltyPerMark);
+      // A ship deliberately destroyed after escaping is NOT a captured hull.
+      // No fictitious capture bounty can be minted from its wreckage.
+      delta = result.aftermathV9?.fate === "destroyed" ? 0
+        : Math.max(0, stakes[outcomeKey] - result.dishonour * D.dishonourPenaltyPerMark);
     } else if (result.outcome === "withdrawn") {
       outcomeKey = "withdrawn";
     } else {
@@ -342,11 +354,25 @@ export function resolveSpaceTravelContactV1(
 
   const sailed = actSpaceRoutesV159(inspected, { kind: "advance" }, context);
   if (!sailed.accepted || !sailed.state) return deny(sailed.message);
+  const closure = resolution.kind === "boarding" ? resolution.result.aftermathV9 : undefined;
+  const journal = closure ? appendShipBoardingClosureV9(
+    sailed.state.boardingClosuresV9 ?? [],{
+      tripId:contact.tripId,contactId:contact.contactId,shipClassId:contact.shipClassId,
+      aftermath:closure,
+    },sailed.state.tripSequence,
+  ) : null;
+  if (closure && !journal) return deny("Rapport de destruction déjà archivé ou invalide.");
+  const nextRoutes = journal ? { ...sailed.state, boardingClosuresV9:journal } : sailed.state;
   const nextMarks = Math.min(MARKS_LIMIT, Math.max(0, marks + delta));
   const applied = nextMarks - marks;
   return {
-    accepted: true, state: sailed.state, clanMarks: nextMarks, clanMarksDelta: applied,
-    message: `${fill(D.text.outcomes[outcomeKey], { ship: contact.shipName, marks: Math.abs(applied) })} ${sailed.message}`,
+    accepted: true, state: nextRoutes, clanMarks: nextMarks, clanMarksDelta: applied,
+    message: `${fill(D.text.outcomes[outcomeKey], { ship: contact.shipName, marks: Math.abs(applied) })} ${sailed.message}` +
+      (closure?.fate === "destroyed"
+        ? " Réacteur saboté, navette évacuée, coque ennemie détruite. Aucune prime de capture."
+        : closure?.fate === "lost-in-blast"
+        ? " Surcharge déclenchée avant l'extraction : perte confirmée."
+        : closure?.fate === "intact" ? " Navire laissé intact, propriété non transférée." : ""),
     ...(sailed.arrivedAt ? { arrivedAt: sailed.arrivedAt } : {}),
   };
 }
