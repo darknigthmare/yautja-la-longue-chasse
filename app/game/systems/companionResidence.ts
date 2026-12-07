@@ -451,6 +451,7 @@ export function registerInstalledExpeditionCrew(save: CompanionCampaign, id: Com
   const clan = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt).state;
   const member = residence?.members.find(entry => entry.id === id);
+  if (residence?.loyalty?.some(arc => arc.id === id && arc.status === 'independent')) return null;
   const owner = save.createdAt;
   const old = inspectExpeditionRoster(save.expeditionRoster, owner);
   const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id) || isRareHuntCompanionV1(id)
@@ -472,6 +473,8 @@ export function expeditionBoardingIssue(save: CompanionCampaign, id: ExpeditionM
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
   if (residence.status === 'invalid-save' || residence.status === 'future-version') return 'Registre de bord incompatible.';
   const member = residence.state?.members.find(entry => entry.id === id);
+  if (residence.state?.loyalty?.some(arc => arc.id === id && arc.status === 'independent'))
+    return 'Ce chasseur a choisi une alliance indépendante : il ne rejoint pas automatiquement la triade.';
   if (!member && !isExpeditionCrewId(id)) return null;
   const host = { kind: 'personal' as const, shipId };
   if (isExpeditionCrewId(id) && (!member?.installation || !sameCompanionHost(member.assignment, host) || !companionHasRecruitment(save, id)))
@@ -819,9 +822,11 @@ export function companionResidencePresence(save: CompanionCampaign, target: Comp
     const roomId = companionBerthRoom(target, member.installation.berth);
     const location = member.relation === 'suspended' || availability === 'dead' ? 'closed' :
       deployed ? 'mission' : availability === 'missing' ? 'missing' : availability === 'recovering' ? 'medical' : 'aboard';
+    const independent = state.loyalty?.some(arc => arc.id === member.id && arc.status === 'independent') ?? false;
     const quarterVisible = location !== 'closed';
     return [{ id: member.id, definition, assignment: member.assignment, installation: member.installation,
-      quarterVisible, avatarVisible: quarterVisible && ['aboard', 'medical'].includes(location), serviceAvailable: location === 'aboard' && availability === 'ready',
+      quarterVisible, avatarVisible: quarterVisible && ['aboard', 'medical'].includes(location),
+      serviceAvailable: location === 'aboard' && availability === 'ready' && !independent,
       availability, location, roomId, avatarRoomId: location === 'medical' && !isResidentHoundIdV147(member.id)
         ? target.kind === 'personal' ? 'medical-bay' : 'soins' : roomId } as CompanionPresence];
   });
