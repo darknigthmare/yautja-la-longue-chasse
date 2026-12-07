@@ -7,7 +7,7 @@ import {
 } from "../game/systems/loreCoverageAuditV5";
 import { loreCandidateStatsV5 } from "../game/systems/loreCandidateStatsV5";
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1 } from "../game/systems/knownYoungBloodCompanionsV1";
-import { KNOWN_HUNTER_MODULAR_ART_V1, KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1 } from "../game/systems/knownHunterModularArtV1";
+import { KNOWN_HUNTER_MODULAR_ART_V1, KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1 } from "../game/systems/knownYoungBloodModularArtV1";
 import { HUNTER_ARCHETYPE_DESIGNS_V5, HUNTER_ARCHETYPE_COUNTS_V5 } from "../game/systems/hunterArchetypeDesignV5";
 import styles from "./lore-inventory.module.css";
 
