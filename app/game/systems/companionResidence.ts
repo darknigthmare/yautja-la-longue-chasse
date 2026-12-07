@@ -3,6 +3,7 @@ import type { MissionId, SaveGame } from '../types';
 import { isResidentHoundIdV147 } from './huntingHoundsV147';
 import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from './rareHuntCompanionsV1';
+import { companionLoyaltyContractV1, isLoyalPilotV1, loyaltyChapterForV1, LOYALTY_CHAPTERS_COUNT_V1, type LoyaltyArcV1, type LoyaltyFieldReceiptV1 } from './companionLoyaltyContractsV1';
 import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
 import { CLAN_SHIP_INTERIOR_METRICS, CLAN_SHIP_INTERIOR_ROOMS } from './clanShipInterior';
 import { isClanShipRoomId, type ClanShipRoomId } from './clanShipDocking';
@@ -250,6 +251,9 @@ export interface CompanionResidenceState {
   /** Total persons including the player, matching the bible's 7 / 13 / 19. */
   clanCapacity: 7 | 13 | 19;
   contacts: CompanionContact[]; members: CompanionResident[];
+  /** Additive V1 sidecar. Omitted from old saves; written only on an explicit
+   * personal quest action and never derived from stored scores. */
+  loyalty?: LoyaltyArcV1[];
 }
 export type CompanionResidenceInspection = { status: 'absent' | 'valid' | 'future-version' | 'invalid-save'; state: CompanionResidenceState | null };
 
@@ -298,7 +302,8 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   if (raw === undefined || raw === null) return { status: 'absent', state: null };
   if (object(raw) && count(raw.version) && raw.version > COMPANION_RESIDENCE_VERSION) return { status: 'future-version', state: null };
   const invalid: CompanionResidenceInspection = { status: 'invalid-save', state: null };
-  if (!object(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'clanCapacity', 'contacts', 'members']) ||
+  const hasLoyalty = object(raw) && Object.hasOwn(raw, 'loyalty');
+  if (!object(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'clanCapacity', 'contacts', 'members', ...(hasLoyalty ? ['loyalty'] : [])]) ||
       raw.version !== COMPANION_RESIDENCE_VERSION || raw.ownerCreatedAt !== ownerCreatedAt || !identity(ownerCreatedAt) ||
       !count(raw.revision) || typeof raw.clanCapacity !== 'number' || ![7, 13, 19].includes(raw.clanCapacity) || !Array.isArray(raw.contacts) ||
       raw.contacts.length > COMPANION_PILOT_IDS.length || !Array.isArray(raw.members) || raw.members.length > COMPANION_RESIDENCE_DEFINITIONS.length) return invalid;
@@ -361,6 +366,38 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   }
   if (contacts.some(contact => contact.stage === 'recruited' && !members.some(member => member.id === contact.id))) return invalid;
   if (contacts.filter(contact => contact.stage === 'accepted').length > 1) return invalid;
+  const loyalty: LoyaltyArcV1[] = [];
+  if (hasLoyalty) {
+    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 4) return invalid;
+    for (const arc of raw.loyalty) {
+      if (!object(arc) || !exact(arc, ['id', 'chapterIndex', 'status', 'receipts', 'lastChoiceId']) ||
+          !isLoyalPilotV1(arc.id) || loyalty.some(existing => existing.id === arc.id) ||
+          !contacts.some(contact => contact.id === arc.id && contact.stage === 'recruited') ||
+          !count(arc.chapterIndex) || arc.chapterIndex > LOYALTY_CHAPTERS_COUNT_V1 ||
+          !['active', 'awaiting-debrief', 'pledged', 'independent'].includes(String(arc.status)) ||
+          !Array.isArray(arc.receipts) || arc.receipts.length > LOYALTY_CHAPTERS_COUNT_V1 ||
+          (arc.lastChoiceId !== null && !identity(arc.lastChoiceId))) return invalid;
+      const expectedReceipts = arc.chapterIndex + (arc.status === 'awaiting-debrief' ? 1 : 0);
+      if (arc.receipts.length !== expectedReceipts ||
+          ((arc.status === 'pledged' || arc.status === 'independent') && arc.chapterIndex !== LOYALTY_CHAPTERS_COUNT_V1) ||
+          ((arc.status === 'active' || arc.status === 'awaiting-debrief') && arc.chapterIndex >= LOYALTY_CHAPTERS_COUNT_V1))
+        return invalid;
+      const chapters = companionLoyaltyContractV1(arc.id)!.chapters;
+      const used = new Set<string>();
+      for (let index = 0; index < arc.receipts.length; index++) {
+        const receipt = arc.receipts[index], chapter = chapters[index];
+        if (!object(receipt) || !exact(receipt, ['questId', 'missionId', 'encounterRun', 'score', 'scans', 'completedAt']) ||
+            receipt.questId !== chapter.questId || receipt.missionId !== chapter.missionId ||
+            !count(receipt.encounterRun) || !count(receipt.score) || receipt.score > 100 ||
+            receipt.score < chapter.requiredScore || !count(receipt.scans) || receipt.scans < chapter.requiredScans ||
+            !identity(receipt.completedAt) || !Number.isFinite(Date.parse(receipt.completedAt)) ||
+            used.has(receipt.missionId + ':' + receipt.encounterRun)) return invalid;
+        used.add(receipt.missionId + ':' + receipt.encounterRun);
+      }
+      if (arc.status === 'awaiting-debrief' && arc.lastChoiceId !== null) return invalid;
+      loyalty.push(JSON.parse(JSON.stringify(arc)) as LoyaltyArcV1);
+    }
+  }
   const occupied = new Set<string>();
   for (const member of members) {
     for (const slot of [member.installation && { host: member.installation.host, berth: member.installation.berth },
@@ -373,7 +410,8 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   }
   if (raw.revision === 0 && (contacts.length || members.length || raw.clanCapacity !== 7)) return invalid;
   return { status: 'valid', state: { version: COMPANION_RESIDENCE_VERSION, ownerCreatedAt, revision: raw.revision,
-    clanCapacity: raw.clanCapacity as 7 | 13 | 19, contacts, members } };
+    clanCapacity: raw.clanCapacity as 7 | 13 | 19, contacts, members,
+    ...(hasLoyalty ? { loyalty } : {}) } };
 }
 
 export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' | 'expeditionRoster' |
@@ -492,6 +530,8 @@ export type CompanionResidenceCommand =
   | { type: 'discover' }
   | { type: 'accept-contact' | 'cancel-contact' | 'recruit'; id: CompanionPilotId }
   | { type: 'prepare-contact'; id: CompanionPilotId; stepId: string; choiceId: string }
+  | { type: 'begin-loyalty'; id: import('./companionLoyaltyContractsV1').LoyalPilotIdV1 }
+  | { type: 'loyalty-respond'; id: import('./companionLoyaltyContractsV1').LoyalPilotIdV1; choiceId: string }
   | { type: 'plan-refit'; id: CompanionResidentId; host: CompanionHost }
   | { type: 'fund-refit' | 'complete-refit' | 'cancel-refit' | 'reserve' | 'suspend' | 'resume'; id: CompanionResidentId }
   | { type: 'expand-clan-quarters' };
@@ -559,6 +599,9 @@ function validCommand(action: unknown): action is CompanionResidenceAction {
   if (action.type === 'discover' || action.type === 'expand-clan-quarters') return exact(action, base);
   if (action.type === 'accept-contact' || action.type === 'cancel-contact' || action.type === 'recruit') return exact(action, [...base, 'id']) && !!companionRecruitmentDefinition(action.id);
   if (action.type === 'prepare-contact') return exact(action, [...base, 'id', 'stepId', 'choiceId']) && !!companionRecruitmentDefinition(action.id) && identity(action.stepId) && identity(action.choiceId);
+  if (action.type === 'begin-loyalty') return exact(action, [...base, 'id']) && isLoyalPilotV1(action.id);
+  if (action.type === 'loyalty-respond') return exact(action, [...base, 'id', 'choiceId']) &&
+    isLoyalPilotV1(action.id) && identity(action.choiceId);
   if (action.type === 'plan-refit') return exact(action, [...base, 'id', 'host']) && !!companionResidenceDefinition(action.id) && host(action.host);
   return ['fund-refit', 'complete-refit', 'cancel-refit', 'reserve', 'suspend', 'resume'].includes(String(action.type)) && exact(action, [...base, 'id']) && !!companionResidenceDefinition(action.id);
 }
@@ -580,13 +623,45 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   const room = companionObservationRoom(context);
   if (!room) return refuse('Approche physiquement un poste de bord avant de confirmer cette action.');
   const next: CompanionResidenceState = { ...state, members: state.members.map(member => JSON.parse(JSON.stringify(member)) as CompanionResident),
-    contacts: state.contacts.map(contact => JSON.parse(JSON.stringify(contact)) as CompanionContact) };
+    contacts: state.contacts.map(contact => JSON.parse(JSON.stringify(contact)) as CompanionContact),
+    ...(state.loyalty ? { loyalty: state.loyalty.map(arc => JSON.parse(JSON.stringify(arc)) as LoyaltyArcV1) } : {}) };
   const finish = (message: string, balance = marks, roster?: ExpeditionRoster): CompanionResidenceResult => {
     next.revision += 1;
     return { accepted: true, changed: true, state: next, clanMarks: balance, message, ...(roster ? { expeditionRoster: roster } : {}) };
   };
   const same = (message: string): CompanionResidenceResult => ({ accepted: true, changed: false, state: current, clanMarks: marks, message });
   const archive = room === 'clan-archives' || room === 'archives';
+  if (action.type === 'begin-loyalty' || action.type === 'loyalty-respond') {
+    if (!archive) return refuse('Parle avec ton compagnon aux archives pour commencer ou conclure son chapitre.');
+    const member = next.members.find(entry => entry.id === action.id);
+    if (!member || !companionHasRecruitment(save, action.id) || member.relation !== 'active' ||
+        member.deployment || member.refit) return refuse('Recrutement confirmé, compagnon disponible et accord actif requis.');
+    const completed = next.loyalty ?? [];
+    const existing = completed.find(entry => entry.id === action.id);
+    if (action.type === 'begin-loyalty') {
+      if (existing) return same('Cet arc personnel a déjà commencé ou son serment est consigné.');
+      if (completed.length >= 4) return refuse('Le registre des quatre histoires est déjà rempli.');
+      next.loyalty = [...completed, { id: action.id, chapterIndex: 0, status: 'active',
+        receipts: [], lastChoiceId: null }];
+      return finish('Première étape personnelle acceptée. Pars en chasse avec ce compagnon physiquement affecté à la triade.');
+    }
+    if (!existing || existing.status !== 'awaiting-debrief') return refuse('Une chasse personnelle terminée et enregistrée est requise avant ce dialogue.');
+    const chapter = loyaltyChapterForV1(existing);
+    if (!chapter || existing.receipts.at(-1)?.questId !== chapter.questId)
+      return refuse('Ce chapitre ne possède pas une preuve de terrain valide.');
+    const choice = chapter.choiceOptions.find(entry => entry.id === action.choiceId);
+    if (!choice?.accepted) return refuse('Le compagnon refuse cette conclusion ; écoute sa conviction et étudie les preuves.');
+    existing.chapterIndex += 1;
+    existing.lastChoiceId = choice.id;
+    existing.status = existing.chapterIndex === LOYALTY_CHAPTERS_COUNT_V1
+      ? (choice.ending === 'independent' ? 'independent' : 'pledged') : 'active';
+    return finish(existing.status === 'pledged'
+      ? 'Serment de chasse personnel conclu. L’allié conserve son autonomie et son vrai poste.'
+      : existing.status === 'independent'
+        ? 'L’allié reconnaît ton honneur mais reprend son propre chemin sans service imposé.'
+        : 'Choix personnel consigné. Le prochain chapitre exige une nouvelle chasse avec le compagnon.');
+  }
+
   if (action.type === 'discover') {
     if (!archive) return refuse('Consulte les appels du réseau au poste des archives.');
     for (const definition of COMPANION_RECRUITMENT) {
@@ -869,6 +944,25 @@ export function settleCompanionResidenceMission(before: CompanionCampaign, progr
       contact.stage = 'proven'; contact.proof = { missionId: result.missionId, encounterRun: session.encounterRun,
         completedAt: result.completedAt, score: result.score, scans: result.scans };
     } else { contact.baselineAttempts = progress.attempts; contact.baselineCompletions = progress.completions; }
+  }
+  // Loyalty receipt is granted only for an accepted, physically bound field
+  // encounter WITH this exact individual in the mission team. An old score,
+  // merely completed campaign mission or idle squad slot is not a chapter.
+  for (const arc of next.loyalty ?? []) {
+    if (arc.status !== 'active') continue;
+    const chapter = loyaltyChapterForV1(arc);
+    const deployed = state.members.find(member => member.id === arc.id)?.deployment;
+    if (!chapter || chapter.missionId !== result.missionId ||
+        deployed?.missionId !== result.missionId || deployed.encounterRun !== session.encounterRun ||
+        !succeeded || result.score < chapter.requiredScore || result.scans < chapter.requiredScans)
+      continue;
+    if (arc.receipts.some(entry => entry.missionId === result.missionId && entry.encounterRun === session.encounterRun))
+      return missionRefused(state, 'Le reçu de loyauté de cette rencontre a déjà été enregistré.');
+    arc.receipts.push({ questId: chapter.questId, missionId: result.missionId,
+      encounterRun: session.encounterRun, score: result.score, scans: result.scans,
+      completedAt: result.completedAt });
+    arc.status = 'awaiting-debrief';
+    arc.lastChoiceId = null;
   }
   for (const member of next.members) {
     if (member.deployment?.missionId !== result.missionId) continue;
