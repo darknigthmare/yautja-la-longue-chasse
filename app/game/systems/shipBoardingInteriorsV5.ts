@@ -2,7 +2,7 @@ import {
   createShipBoardingV1,
   type ShipBoardingRequestV1, type ShipBoardingV1,
 } from "./shipBoardingV1";
-import { validateHuntCustomLevelV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
+import { validateHuntCustomLevelV1, type HuntCustomLevelV1, type HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
 import {
   validateShipInteriorPlanV5,
   type ShipInteriorPlanV5, type BoardingRoomKindV5, type BoardingFixtureKindV5,
@@ -126,10 +126,17 @@ function createPlanV5(base: ShipBoardingV1): ShipInteriorPlanV5 {
   return {
     version: 1, classId: base.briefing.shipClassId, direction: base.briefing.direction,
     width: base.level.world.width, rooms, fixtures,
-    doorways: rooms.slice(0, -1).map((room, index) => ({
-      x: room.startX + room.width, leftRoomId: room.id, rightRoomId: rooms[index + 1].id,
-      locked: false as const,
-    })),
+    doorways: rooms.slice(0, -1).map((room, index) => {
+      // Every fourth middle bulkhead is *actually* sealed and controlled by
+      // an upstream pressure plate, with no possible spawn/exit softlock.
+      const sealed = index >= 2 && index < rooms.length - 3 && (index + 1) % 4 === 0;
+      return {
+        x: room.startX + room.width,
+        leftRoomId: room.id, rightRoomId: rooms[index + 1].id,
+        locked: sealed,
+        plateId: sealed ? "sh5-plate-" + index : null,
+      };
+    }),
   };
 }
 
@@ -170,9 +177,31 @@ function addPhysicalCoverAndGalleriesV5(level: HuntCustomLevelV1, plan: ShipInte
       });
     }
   }
+  const sealPrimitives: HuntTerrainPrimitiveV1[] = plan.doorways.flatMap((door, index) =>
+    door.locked && door.plateId ? [
+      {
+        kind: "pressure-plate" as const,
+        id: door.plateId,
+        x: Math.round(door.x - 156),
+        width: 58,
+      },
+      {
+        kind: "sealed-door" as const,
+        id: "sh5-sealed-" + index,
+        x: Math.round(door.x - 26),
+        width: 52,
+        height: 236,
+        plateId: door.plateId,
+      },
+    ] : []);
   return {
     ...level,
     world: { ...level.world, platforms, climbables, covers },
+    ...(sealPrimitives.length ? {
+      terrain: { ...level.terrain,
+        primitives: [...(level.terrain?.primitives ?? []), ...sealPrimitives],
+      },
+    } : {}),
     shipInterior: plan,
   };
 }
