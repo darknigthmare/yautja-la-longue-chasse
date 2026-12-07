@@ -182,3 +182,34 @@ test('all eight families have complete stat blueprints without overwriting runti
   assert.equal(hound.stats.find(s=>s.id==='biteDamage')?.evidence,'design-only');
   assert.equal(JSON.stringify(snapshot),before,'index generation is read-only');
 });
+
+test('runtime prerequisites show existing owner data without inventing level or rights',()=>{
+  const save = fresh(), rows=profiles(save);
+  const hoverbike=entry(rows,'vehicle','clan_hoverbike');
+  const rank=hoverbike.stats.find(s=>s.id==='minimumRank');
+  assert.ok(rank?.value,'vehicle retains minimum rank');
+  assert.equal(hoverbike.stats.find(s=>s.id==='shopEnabled')?.value,'oui');
+  assert.equal(hoverbike.stats.find(s=>s.id==='permits')?.evidence,'missing');
+  const mount=entry(rows,'mount','kha_rha');
+  assert.equal(mount.acquisition.find(s=>s.way==='capture').status,'design-only','wild capture not installed');
+  assert.equal(mount.acquisition.find(s=>s.way==='agreement').status,'runtime','trust exercises exist');
+  assert.ok(mount.stats.find(s=>s.id==='minimumRank')?.value);
+  const acolyte=entry(rows,'acolyte','cadet-sable');
+  assert.equal(acolyte.stats.find(s=>s.id==='preparations')?.value,null,'not recruited');
+  assert.equal(acolyte.stats.find(s=>s.id==='contactStage')?.value,null,'no fabricated contact');
+  const house=rows.find(s=>s.kind==='house');
+  assert.equal(house.stats.find(s=>s.id==='rights')?.value,'non');
+  assert.equal(house.stats.find(s=>s.id==='activeHome')?.value,'non');
+  assert.ok(house.stats.find(s=>s.id==='requiredRank')?.value);
+  const clan=entry(rows,'clan-ship','avp-clan-mothership');
+  assert.equal(clan.stats.find(s=>s.id==='access')?.value,'non');
+  assert.equal(clan.owned,false,'collective hull never personal property');
+});
+
+test('acquisition exposes all fifteen methods for read-only filtering',()=>{
+  assert.equal(Object.keys(api.catalogue.ACQUISITION_WAYS_V1).length,15);
+  const entries = profiles(fresh());
+  for(const kind of new Set(entries.map(row=>row.kind))){
+    assert.ok(entries.some(row=>row.kind===kind && row.acquisition.length>=3));
+  }
+});
