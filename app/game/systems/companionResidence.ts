@@ -639,7 +639,8 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     if (!archive) return refuse('Parle avec ton compagnon aux archives pour commencer ou conclure son chapitre.');
     const member = next.members.find(entry => entry.id === action.id);
     if (!member || !companionHasRecruitment(save, action.id) || member.relation !== 'active' ||
-        member.deployment || member.refit) return refuse('Recrutement confirmé, compagnon disponible et accord actif requis.');
+        member.deployment || member.refit || companionResidenceAvailability(save, member) !== 'ready')
+      return refuse('Recrutement, disponibilité médicale, absence de déploiement et accord actif requis.');
     const completed = next.loyalty ?? [];
     const existing = completed.find(entry => entry.id === action.id);
     if (action.type === 'begin-loyalty') {
