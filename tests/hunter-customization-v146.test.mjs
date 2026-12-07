@@ -197,9 +197,11 @@ test("V146 renderers and campaign use the per-piece contract", () => {
   assert.match(hunt, /hunterLaserHex\(appearance\)/);
   assert.match(preview, /hunterLaserHex\(appearance\)/);
   assert.match(hunt, /drawMarksV146\(/);
-  assert.match(hunt, /drawSkinPatternV146\(context, assets\.hunterBodyParts\[partId\]/);
+  // Mounted grip hands now share this resolved source with the body painter.
+  assert.match(hunt, /drawSkinPatternV146\(context, source, frame, boneId, appearance/);
   assert.match(hunt, /drawSkinPatternV146\(context, assets\.hunterBodyFull/);
-  assert.match(preview, /piece=\{pieceForArmorSlotV146\(slot\.id\)\}/);
+  assert.match(preview, /const basePiece = pieceForArmorSlotV146\(slot\.id\)/);
+  assert.match(preview, /const piece = slot\.shade \? hunterFarGreaveColorPieceV178\(appearance\) : basePiece/);
   assert.match(preview, /SkinPatternSurfaceV146/);
   assert.match(preview, /HunterMarksOverlayV146/);
   assert.match(home, /clanNpcPiecesV146\(/);

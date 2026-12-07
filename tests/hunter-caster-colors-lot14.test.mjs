@@ -109,7 +109,7 @@ test("LOT14 the real DOM preview supplies the three pigments to its seven native
   assert.ok(fallback.parts.every(part => JSON.stringify(part.colors) === JSON.stringify(authored)));
 });
 
-test("LOT14 the DOM renderer keeps produced monobloc PNGs outside caster recolouring", () => {
+test("LOT14 the DOM renderer keeps produced monobloc PNGs outside joint-specific caster recolouring", () => {
   const entries = api.PRODUCED_ARSENAL.filter(entry => entry.binding.id === "plasma-caster");
   assert.ok(entries.some(entry => entry.id === "boar-removable-shoulder-cannon-neca"));
   for (const entry of entries) {
@@ -117,7 +117,7 @@ test("LOT14 the DOM renderer keeps produced monobloc PNGs outside caster recolou
     const visual = api.producedArsenalEntryVisual(entry);
     assert.ok(result.markup.includes(`src="${visual.src}"`), entry.id);
     assert.ok(!result.parts.some(part => part.src === visual.src), entry.id);
-    assert.deepEqual(result.parts.map(part => part.slot), entry.id === "boar-removable-shoulder-cannon-neca" || entry.id.startsWith("user-ref")
+    assert.deepEqual(result.parts.map(part => part.slot), entry.id === "boar-removable-shoulder-cannon-neca" || entry.id.startsWith("user-ref") || entry.id.startsWith("user-series")
       ? [] : layers.slice(0, 4).map(([slot]) => slot));
   }
 });
@@ -161,7 +161,7 @@ test("LOT14 the actual Canvas layer painter consumes caster pigments without cha
   }
 });
 
-test("LOT14 the Canvas painter falls back normally and never recolours produced monoblocs", () => {
+test("LOT14 the Canvas painter keeps authored monobloc pixels when no appearance colour is requested", () => {
   const inherited = canvasRuntime();
   inherited.drawRegisteredLayer(inherited.context, new inherited.NativeImage("mount"), bindFrame, "casterShoulderMount",
     { pieceTint: { appearance: { piecesV146: { caster: authored } }, piece: "caster" } });

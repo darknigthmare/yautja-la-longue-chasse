@@ -6,10 +6,14 @@ import { HunterRigPreview } from "./HunterRigPreview";
 import UserMountedAnimationWorkbench from "./UserMountedAnimationWorkbench";
 import UserFalmerAnimationWorkbench from "./UserFalmerAnimationWorkbench";
 import { USER_HUNTER_MOUNT_ANIMATIONS } from "./userHunterMountAnimations";
-import { USER_HUNTER_BODY_SLOTS, USER_HUNTER_EQUIPMENT_SLOTS, USER_HUNTER_PARTS, USER_HUNTER_SLOT_LABELS,
+import { USER_HUNTER_BODY_SLOTS, USER_HUNTER_EQUIPMENT_SLOTS, USER_HUNTER_PARTS, USER_HUNTER_SLOTS, USER_HUNTER_SLOT_LABELS,
   USER_HUNTER_VARIANTS, normalizeUserHunterVariant, selectUserHunterPart, selectUserHunterVariant,
+  selectUserHunterSlotColors,
   userHunterAccessoryCollectionById, userHunterPartOwnerName, userHunterVariantById, userHunterVariantParts,
-  type UserHunterSlot } from "./userHunterVariants";
+  type UserHunterSlot, type UserHunterPart } from "./userHunterVariants";
+import { userHunterColorDescriptor } from "./userHunterColors";
+import { HunterPigmentPicker } from "./HunterColorLibrary";
+import type { PieceZoneV146 } from "./hunterPiecesV146";
 import { producedArsenalById } from "./producedArsenal";
 import { userHunterMountParts } from "./userHunterMountParts";
 import type { HunterAppearance, Loadout } from "./types";
@@ -113,11 +117,28 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
       <figcaption>{view === "animation" ? "Monture et cavalier modulable" : view === "falmer" ? "Ouverture et fermeture du biomask Falmer"
         : view === "mount" ? mountPart?.name ?? inspected.mountStudy!.name : inspected.name} · création d’après votre référence</figcaption>
     </figure>
+    {view === "complete" && <p className={styles.description}>L’illustration d’origine conserve ses couleurs.
+      Les pigments choisis sont visibles dans « Pièces assemblées », les animations et en jeu.</p>}
     {view === "mount" && <p className={styles.description} data-user-mount-study>
       {mountPart?.fidelityNote ?? inspected.mountStudy!.fidelityNote} Cette vue ne sélectionne pas une monture jouable.
     </p>}
     <p className={styles.description}>{inspected.description}</p>
     {active && <>
+      <div className={styles.colorTools} data-user-color-tools>
+        <p>Chaque pièce peut suivre la palette commune, garder ses couleurs d’origine ou recevoir ses propres pigments.</p>
+        <div className={styles.actions}>
+          <button type="button" disabled={disabled} data-user-colors-inherit onClick={() => {
+            const userVariant = { ...selected! };
+            delete userVariant.slotColors;
+            onChange({ ...appearance, presetId: "custom", userVariant });
+          }}>Toutes les pièces : palette commune</button>
+          <button type="button" disabled={disabled} data-user-colors-original onClick={() => onChange({ ...appearance,
+            presetId: "custom", userVariant: { ...selected!, slotColors: Object.fromEntries(USER_HUNTER_SLOTS.map(key => [key, null])) } })}>
+            Toutes les pièces : couleurs d’origine</button>
+        </div>
+        <p className={styles.colorNote}>Les zones suivent les ombres et reliefs de l’illustration.
+          Une zone regroupe parfois plusieurs matières dessinées ensemble.</p>
+      </div>
       <div className={styles.views} role="group" aria-label="Catégorie de pièces">
         <button type="button" aria-pressed={group === "equipment"} onClick={() => setGroup("equipment")}>Équipement</button>
         <button type="button" aria-pressed={group === "body"} onClick={() => setGroup("body")}>Anatomie</button>
@@ -127,7 +148,7 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
           const current = parts.find(part => part.slot === key);
           const options = choices(key);
           const override = selected!.partOverrides[key];
-          return <label className={styles.part} key={key}>
+          return <div className={styles.part} key={key}>
             <span>{USER_HUNTER_SLOT_LABELS[key]}</span>
             {current ? <img src={current.src} alt="" loading="lazy" /> : <span className={styles.absent}>Retiré</span>}
             <select aria-label={USER_HUNTER_SLOT_LABELS[key]} disabled={disabled} value={override === undefined ? "default" : override ?? "none"}
@@ -137,7 +158,8 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
               {group === "equipment" && <option value="none">Retirer</option>}
               {options.map(part => <option key={part.id} value={part.id}>{part.name} · {userHunterPartOwnerName(part)}</option>)}
             </select>
-          </label>;
+            {current && <PartColors part={current} appearance={appearance} onChange={onChange} disabled={disabled} />}
+          </div>;
         })}
       </div>
     </>}
@@ -162,4 +184,49 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
       <p>Les parties non visibles dans la référence sont des reconstructions. La validation artistique 1:1 reste ouverte.</p>
     </details>
   </section>;
+}
+
+/** Local exceptions stay next to the exact visible part, including far-side equipment. */
+function PartColors({ part, appearance, onChange, disabled }: Pick<Props, "appearance" | "onChange" | "disabled"> & { part: UserHunterPart }) {
+  const [paletteZone, setPaletteZone] = useState<PieceZoneV146>("primary");
+  const descriptor = userHunterColorDescriptor(appearance, part);
+  const colors = descriptor.colors ?? { primary: null, secondary: null, accent: null };
+  const label = USER_HUNTER_SLOT_LABELS[part.slot];
+  const mode = descriptor.mode === "custom" ? "Pigments propres" : descriptor.mode === "original" ? "Couleurs d’origine" : "Palette commune";
+  return <details className={styles.partColors} data-user-part-colors={part.slot}>
+    <summary>Couleurs · {mode}</summary>
+    <div className={styles.colorRows}>
+      {([["primary", "Teinte principale"], ["secondary", "Ombres et creux"], ["accent", "Détails clairs"]] as const).map(([zone, title]) =>
+        <div className={styles.colorRow} key={zone}>
+          <label>{title}
+            <input type="color" disabled={disabled} value={colors[zone] ?? "#808080"}
+              aria-label={`${title} — ${label}`} data-user-color-zone={zone}
+              onChange={event => onChange(selectUserHunterSlotColors(appearance, part.slot,
+                { primary: colors.primary, secondary: colors.secondary, accent: colors.accent, [zone]: event.target.value }))} />
+          </label>
+          <span>{colors[zone] ?? "Origine"}</span>
+          <button type="button" disabled={disabled || !colors[zone]} aria-label={`Rétablir ${title.toLocaleLowerCase("fr")} — ${label}`}
+            onClick={() => onChange(selectUserHunterSlotColors(appearance, part.slot,
+              { primary: colors.primary, secondary: colors.secondary, accent: colors.accent, [zone]: null }))}>Effacer</button>
+        </div>)}
+    </div>
+    <label>Zone du pigment choisi
+      <select value={paletteZone} disabled={disabled} data-user-palette-zone={part.slot}
+        onChange={event => setPaletteZone(event.target.value as PieceZoneV146)}>
+        <option value="primary">Teinte principale</option>
+        <option value="secondary">Ombres et creux</option>
+        <option value="accent">Détails clairs</option>
+      </select>
+    </label>
+    <HunterPigmentPicker label="Reprendre les couleurs d’un autre Yautja" disabled={disabled}
+      initialChannel={descriptor.channel} currentHex={colors[paletteZone]}
+      onPick={hex => onChange(selectUserHunterSlotColors(appearance, part.slot, { ...colors, [paletteZone]: hex }))}
+      onPickColors={pigments => onChange(selectUserHunterSlotColors(appearance, part.slot, { ...pigments }))} />
+    <div className={styles.actions}>
+      <button type="button" disabled={disabled || descriptor.mode === "inherited"} data-user-color-inherit={part.slot}
+        onClick={() => onChange(selectUserHunterSlotColors(appearance, part.slot, undefined))}>Palette commune</button>
+      <button type="button" disabled={disabled || descriptor.mode === "original"} data-user-color-original={part.slot}
+        onClick={() => onChange(selectUserHunterSlotColors(appearance, part.slot, null))}>Couleurs d’origine</button>
+    </div>
+  </details>;
 }

@@ -1,0 +1,160 @@
+name: Yautja universal pigments and native rendering
+
+on:
+  pull_request:
+    # No base-branch filter: this work can be reviewed on the stacked arsenal PR.
+    paths:
+      - 'app/game/**'
+      - 'components/**'
+      - 'lib/**'
+      - 'types/**'
+      - 'tests/**'
+      - 'scripts/build-yautja-*color*.py'
+      - 'scripts/qa-*color*.mjs'
+      - 'production/yautja-colors-20261207/*.json'
+      - 'public/**/*.json'
+      - 'public/assets/user-variants/**'
+      - 'public/assets/produced-arsenal/**'
+      - 'public/game/imports/v85/drive-latest/**'
+      - 'public/game/assets/v113/phg/**'
+      - 'public/game/assets/v12[5-9]/**'
+      - 'public/game/assets/v132/phg-biomask/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - '.github/workflows/yautja-universal-colors.yml'
+  push:
+    branches:
+      - 'feat/universal-yautja-colors-*'
+    paths:
+      - 'app/game/**'
+      - 'components/**'
+      - 'lib/**'
+      - 'types/**'
+      - 'tests/**'
+      - 'scripts/build-yautja-*color*.py'
+      - 'scripts/qa-*color*.mjs'
+      - 'production/yautja-colors-20261207/*.json'
+      - 'public/**/*.json'
+      - 'public/assets/user-variants/**'
+      - 'public/assets/produced-arsenal/**'
+      - 'public/game/imports/v85/drive-latest/**'
+      - 'public/game/assets/v113/phg/**'
+      - 'public/game/assets/v12[5-9]/**'
+      - 'public/game/assets/v132/phg-biomask/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - '.github/workflows/yautja-universal-colors.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yautja-universal-colors-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+  NEXT_TELEMETRY_DISABLED: '1'
+
+jobs:
+  verify:
+    name: Pigment saves, renderer contracts and Chromium pixels
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Checkout the source and assets used by the colour tests
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /app/
+            /components/
+            /lib/
+            /types/
+            /tests/
+            /scripts/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /public/**/*.json
+            /public/assets/user-variants/
+            /public/assets/produced-arsenal/
+            /public/game/imports/v85/drive-latest/
+            /public/game/assets/v113/phg/
+            /public/game/assets/v125/phg-studies/
+            /public/game/assets/v126/phg-recent/
+            /public/game/assets/v127/phg-historical/
+            /public/game/assets/v128/phg-platform/
+            /public/game/assets/v129/phg-patches/
+            /public/game/assets/v132/phg-biomask/
+            /production/yautja-colors-20261207/*.json
+            /.github/workflows/yautja-universal-colors.yml
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install the unchanged dependency lock without lifecycle scripts
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install the versions used by the pixel sampler
+        run: |
+          python3 -m venv "$RUNNER_TEMP/yautja-color-sampler"
+          "$RUNNER_TEMP/yautja-color-sampler/bin/python" -m pip install --disable-pip-version-check Pillow==13.0.0 numpy==2.3.5
+      - name: Verify that all arsenal pigments still match their native PNGs
+        run: '"$RUNNER_TEMP/yautja-color-sampler/bin/python" scripts/build-yautja-arsenal-colors.py --check'
+      - name: Verify colours, saves, local overrides and existing renderers
+        run: |
+          mkdir -p outputs/qa-yautja-universal-colors
+          node --experimental-strip-types --test --test-concurrency=1 \
+            tests/hunter-color-library.test.mjs \
+            tests/yautja-archive-colors.test.mjs \
+            tests/yautja-arsenal-colors.test.mjs \
+            tests/user-hunter-colors.test.mjs \
+            tests/user-hunter-variants.test.mjs \
+            tests/hunter-equipment-colors.test.mjs \
+            tests/hunter-chromatic-canvas-v113.test.mjs \
+            tests/hunter-chromatic-blend-v117.test.mjs \
+            tests/hunter-chromatics-v113.test.mjs \
+            tests/hunter-chromatic-grade-v114.test.mjs \
+            tests/hunter-customization-v146.test.mjs \
+            tests/hunter-caster-colors-lot14.test.mjs \
+            tests/produced-arsenal-render.test.mjs \
+            tests/produced-bow-nocking-lot16.test.mjs \
+            tests/produced-arsenal-save.test.mjs \
+            tests/hunter-armor-chromatic-clipping.test.mjs \
+            tests/pit-personal-fighter-v147.test.mjs \
+            | tee outputs/qa-yautja-universal-colors/node-tests.txt
+      - name: Install Chromium from the locked Playwright version
+        run: |
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          node --input-type=module <<'NODE'
+          import { appendFileSync } from 'node:fs';
+          import { chromium } from 'playwright-core';
+          const executable = chromium.executablePath();
+          appendFileSync(process.env.GITHUB_ENV,
+            `YAUTJA_COLOR_CHROMIUM_PATH=${executable}\nYAUTJA_COLORS_CHROMIUM_PATH=${executable}\n`);
+          NODE
+      - name: Verify native arsenal pixels, texture mixing and alpha
+        env:
+          YAUTJA_COLOR_QA_OUTPUT: outputs/qa-yautja-universal-colors/native-equipment
+        run: node scripts/qa-universal-yautja-colors-pixels.mjs
+      - name: Verify modular source sizes and DOM/Canvas pixel parity
+        run: node scripts/qa-user-hunter-colors.mjs --out outputs/qa-yautja-universal-colors/modular-pixels
+      - name: Exercise the palette browser, per-part editor and saved appearance
+        run: node scripts/qa-hunter-color-library.mjs --out outputs/qa-yautja-universal-colors/palette-ui
+      - name: Preserve test results, screenshots and exact source fingerprints
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: yautja-universal-colors-${{ github.sha }}
+          path: outputs/qa-yautja-universal-colors/
+          if-no-files-found: warn
+          retention-days: 30

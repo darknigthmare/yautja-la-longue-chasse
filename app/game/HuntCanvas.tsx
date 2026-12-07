@@ -5,8 +5,11 @@ import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone,
   producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
+import { userHunterColorCanvasSource } from "./userHunterColors";
 import { drawUserHunterVariantLayer, hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
   userHunterVariantParts } from "./userHunterVariants";
+import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
+import { nativeHunterColorCanvasSource } from "./hunterNativeColorCanvas";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
@@ -4115,7 +4118,10 @@ function drawRegisteredLayer(
   const zoneColors = biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null)
     : colorPiece === "caster" ? casterZoneColorsV188(colorAppearance, boneId)
     : pieceZoneColorsV148(colorAppearance, colorPiece);
-  const zoned = !biomask && zoneColors && image instanceof HTMLImageElement
+  const equipmentChromatics = !options.chromatics &&
+    (colorAppearance?.chromaticsV113?.armorHex || colorAppearance?.chromaticsV113?.armorMaterialId)
+    ? colorAppearance.chromaticsV113 : null;
+  const zoned = !biomask && zoneColors && (!options.chromatics || options.chromatics.channel === "dreads") && !equipmentChromatics && image instanceof HTMLImageElement
     ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter, {
         dreadBase: options.chromatics?.channel === "dreads"
           ? chromaticCanvasSourceV113(image, options.chromatics.appearance.chromaticsV113, "dreads", options.placement, options.filter)
@@ -4123,8 +4129,8 @@ function drawRegisteredLayer(
       }) : null;
   const recolored = zoned ?? (options.chromatics ? chromaticCanvasSourceV113(
     image, layerChromatics, options.chromatics.channel, options.placement, options.filter,
-    biomask ? zoneColors : null,
-  ) : null);
+    zoneColors,
+  ) : equipmentChromatics ? chromaticCanvasSourceV113(image, equipmentChromatics, "armor", options.placement, options.filter, zoneColors) : null);
   // Recolor then paint the decal from a fixed atlas; both passes are source-atop
   // and keep the existing 256x384 authored sprite / bone transform unchanged.
   const decorated = options.decalZone && options.chromatics
@@ -4173,22 +4179,38 @@ function drawRegisteredLayer(
   return true;
 }
 
-/** Use the same native-pixel registration as the DOM preview, with no tint pass. */
+/** Use the same source-sized colour pass and registration as the DOM preview. */
 function drawProducedArsenalLayer(
   context: CanvasRenderingContext2D,
   assets: AssetBank,
   visual: ProducedArsenalVisual,
   frame: HunterRigFrame,
   boneId: HunterRigBoneId,
-  options: Pick<RegisteredLayerOptions, "registration" | "alpha"> = {},
+  options: Pick<RegisteredLayerOptions, "registration" | "alpha"> & { appearance?: HunterAppearance } = {},
 ): boolean {
+  const image = assets.hunterProducedArsenal[visual.id] ?? null;
+  if (!image) return false;
+  const painted = options.appearance && producedArsenalColorPiece(visual)
+    ? nativeHunterColorCanvasSource(image, { channel: "armor", chromatics: options.appearance.chromaticsV113,
+        colors: producedArsenalZoneColors(options.appearance, visual) }) : null;
   const fit = producedArsenalRigPlacement(visual);
   const mounted = boneId === "casterCannon"
     ? multiplyAffine(producedArsenalCasterRegistration(visual,
       relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "casterCannon"),
       relativeBoneMatrix(frame, HUNTER_BIND_FRAME, producedArsenalCasterShoulderBone(visual))), fit.registration)
     : fit.registration;
-  return drawRegisteredLayer(context, assets.hunterProducedArsenal[visual.id] ?? null, frame, boneId, {
+  if (painted) {
+    // Draw the native rectangle after recolouring: an intermediate body-sized
+    // canvas would cut off swords, combisticks and wide shoulder assemblies.
+    context.save();
+    context.globalAlpha *= options.alpha ?? 1;
+    applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId));
+    applyAffine(context, options.registration ? multiplyAffine(options.registration, mounted) : mounted);
+    context.drawImage(painted, fit.placement.x, fit.placement.y, fit.placement.width, fit.placement.height);
+    context.restore();
+    return true;
+  }
+  return drawRegisteredLayer(context, image, frame, boneId, {
     alpha: options.alpha,
     placement: fit.placement,
     registration: options.registration
@@ -4238,7 +4260,10 @@ function drawHunterProjectile(
     const worldScale = state.player.height / HUNTER_RIG_CANVAS.height;
     context.scale(worldScale, worldScale);
     applyAffine(context, fit.sourceToRig);
-    context.drawImage(image, 0, 0, visual.width, visual.height);
+    const painted = !effect && producedArsenalColorPiece(visual)
+      ? nativeHunterColorCanvasSource(image, { channel: "armor", chromatics: appearance.chromaticsV113,
+          colors: producedArsenalZoneColors(appearance, visual) }) : null;
+    context.drawImage(painted ?? image, 0, 0, visual.width, visual.height);
   } else if (weaponId === "rifle" || weaponId === "energy-rifle" || weaponId === "spear-gun") {
     context.translate(projectile.x, projectile.y);
     context.rotate(heading);
@@ -4414,6 +4439,7 @@ function drawHunterBeltLoadout(
       ];
     const produced = producedArsenalVisualFor(appearance, gearId);
     if (produced && drawProducedArsenalLayer(context, assets, produced, frame, "pelvis", {
+      appearance,
       registration: { a: 1, b: 0, c: 0, d: 1, e: slot.x, f: slot.y },
     })) return;
     drawRegisteredLayer(
@@ -4424,6 +4450,7 @@ function drawHunterBeltLoadout(
       {
         translateX: slot.x,
         translateY: slot.y,
+        pieceTint: { appearance, piece: "gear" },
       },
     );
   });
@@ -4462,7 +4489,7 @@ function drawHunterHandWeapon(
             state.player.aimAngle, produced.registration.rigPivot)
         : undefined;
       drawProducedArsenalLayer(context, assets, produced, frame, "handFront", {
-        registration,
+        registration, appearance,
       });
       // The native model replaces the bow body, not its existing nocked arrow.
       if (weaponId === "yautja-bow" && !weaponProjectileInFlight &&
@@ -4529,6 +4556,7 @@ function drawHunterWristCannon(
   if (!visual) return;
   const active = loadout.weaponIds[state.player.activeWeaponSlot] === "wrist-cannon";
   drawProducedArsenalLayer(context, assets, visual, frame, "armFrontLower", {
+    appearance,
     registration: producedArsenalWristCannonRegistration(visual,
       relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower"),
       appearance.userVariant && normalizeUserHunterVariant(appearance.userVariant) ? "classic" : appearance.bodyMorphId,
@@ -4785,7 +4813,10 @@ function drawUserHunterInHunt(
   if (!layers.length || layers.some(layer => !assets.hunterUserVariants[layer.part.id])) return false;
   frame = retargetUserHunterRigFrame(appearance, frame);
   const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
-    draw: () => { drawUserHunterVariantLayer(context, assets.hunterUserVariants[layer.part.id], layer); } }));
+    draw: () => {
+      const image = assets.hunterUserVariants[layer.part.id]!;
+      drawUserHunterVariantLayer(context, userHunterColorCanvasSource(image, appearance, layer.part) ?? image, layer);
+    } }));
   const add = (z: number, draw: () => void) => events.push({ z, draw });
   const player = state.player;
   const fieldWork = currentHuntFieldWorkV112(state, player);
@@ -4798,7 +4829,7 @@ function drawUserHunterInHunt(
     const blades = producedArsenalVisualsFor(appearance, "wristblades");
     add(31, () => {
       if (blades.length) for (const visual of blades) {
-        drawProducedArsenalLayer(context, assets, visual, frame, "armBackLower", { alpha: extension,
+        drawProducedArsenalLayer(context, assets, visual, frame, "armBackLower", { alpha: extension, appearance,
           registration: multiplyAffine(fit, { a: 1, b: 0, c: 0, d: 1, e: -46 * (1 - extension), f: 0 }) });
       } else drawRegisteredLayer(context, assets.hunterWristblades.blades, frame, "armBackLower", {
         alpha: extension, registration: fit, translateX: -46 * (1 - extension), pieceTint: { appearance, piece: "wristblades" },
@@ -4819,7 +4850,7 @@ function drawUserHunterInHunt(
       }
     }
     if (caster) add(producedArsenalCasterDrawsBehindBody(caster) ? 24 : 60,
-      () => { drawProducedArsenalLayer(context, assets, caster, frame, "casterCannon"); });
+      () => { drawProducedArsenalLayer(context, assets, caster, frame, "casterCannon", { appearance }); });
     else for (const [imageKey, bone, z] of [["cannon", "casterCannon", 60], ["barrel", "casterBarrel", 61],
       ["muzzle", "casterMuzzle", 62]] as const) {
       add(z, () => { drawRegisteredLayer(context, assets.hunterPlasma[imageKey], frame, bone, { pieceTint: { appearance, piece: "caster" } }); });
@@ -4903,7 +4934,7 @@ function drawHunterLayered(
     });
   }
   if (hasPlasmaCaster && producedCaster && casterBehindBody) {
-    drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon");
+    drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon", { appearance });
   }
   if (hasPlasmaCaster && !casterIncludesMount) {
     drawRegisteredLayer(
@@ -4964,7 +4995,7 @@ function drawHunterLayered(
           { a: 1, b: 0, c: 0, d: 1, e: -46 * (1 - extension), f: 0 });
         for (const visual of producedBlades) {
           drawProducedArsenalLayer(context, assets, visual, frame, "armBackLower", {
-            alpha: extension, registration: bladeRegistration,
+            alpha: extension, registration: bladeRegistration, appearance,
           });
         }
       } else {
@@ -5135,7 +5166,7 @@ function drawHunterLayered(
       { pieceTint: { appearance, piece: "caster" } },
     );
     if (producedCaster) {
-      if (!casterBehindBody) drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon");
+      if (!casterBehindBody) drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon", { appearance });
     } else {
       drawRegisteredLayer(
         context,

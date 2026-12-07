@@ -1,0 +1,4371 @@
+{
+  "schemaVersion": 1,
+  "method": "opaque-pixel-weighted-clusters-v2",
+  "sourceCatalogueSha256": "48dcc8c11e2cbf0cf3f56d4eb86721b4fdd7bb03607f277563307ed7607a5bc0",
+  "palettes": 316,
+  "byOrigin": {
+    "user-reference": 83,
+    "phg": 233
+  },
+  "sampleCount": 698,
+  "archives": [
+    {
+      "name": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "sha256": "43254885e0526977754c65c2801bdb983c880efed0704fa4d0a526b319a0dcae",
+      "bytes": 68378449
+    },
+    {
+      "name": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "sha256": "fe1179038f6de54af277b89b14af33ecf4b9d45169a14c83f2a606e47338c768",
+      "bytes": 68463408
+    },
+    {
+      "name": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "sha256": "c9610101c551a381df07c6c886b93a3b746b3955ae458cfd61e961c97c71cfa2",
+      "bytes": 71102122
+    },
+    {
+      "name": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "sha256": "c35809786c5609fe1b240906cb39ef4e449e86b6a8a3f352200249f3f2e758f9",
+      "bytes": 98862686
+    },
+    {
+      "name": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "sha256": "7a49004744382f4258569d2eab1936202ad7e36729d937b8cda9d0d90b55ac6d",
+      "bytes": 96318074
+    },
+    {
+      "name": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "sha256": "50b7cff2932b9849ab01c641ae40de4cc0b9732623ef84c068a5133345fd636a",
+      "bytes": 98862083
+    },
+    {
+      "name": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "sha256": "5b0f5a46c8df8bf35c2ca5c514a389acc222aeb9a766b669c1ea5ecaad7298e1",
+      "bytes": 98906520
+    }
+  ],
+  "samples": [
+    {
+      "paletteId": "user-ref01-comic-blue-dreads",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/upper-arm-front.png",
+      "sha256": "392e808a3488dd57fcf6b86ddefbf8ab65419b7982ea2b1b333e8dc834f97cd5"
+    },
+    {
+      "paletteId": "user-ref01-comic-blue-dreads",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/dreads.png",
+      "sha256": "ff04b2c7058e702ea4d06e84b3e782ec7f0d261296fe991d6b513de7366d11e8"
+    },
+    {
+      "paletteId": "user-ref01-comic-blue-dreads",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/mask.png",
+      "sha256": "fda3d04dfdb81e3ef52f2018139932f229fc3f65c59c30ed55556d5bc5a341e1"
+    },
+    {
+      "paletteId": "user-ref01-comic-blue-dreads",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/chest.png",
+      "sha256": "a7cb264700facf86fe1822678c22747e38d3f38a95a5f51c0cbb6a4c1fb52639"
+    },
+    {
+      "paletteId": "user-ref01-comic-blue-dreads",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/belt.png",
+      "sha256": "76e3790a102cdc044839485b1d767248d29ea10f889c867e708efdeef88c9322"
+    },
+    {
+      "paletteId": "user-ref01-comic-blue-dreads",
+      "sampleId": "trophies",
+      "path": "/assets/user-variants/ref01-comic-blue-dreads/trophies.png",
+      "sha256": "9017ec845e050c35039a17dde088918a27ece8f1818432f57ef19024be1317d6"
+    },
+    {
+      "paletteId": "user-ref02-heavy-twin-cannon",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref02-heavy-twin-cannon/upper-arm-front.png",
+      "sha256": "905661fabdf8df9bd934878fc28baf12488791ef5566b3d529e80a6e1a8c325a"
+    },
+    {
+      "paletteId": "user-ref02-heavy-twin-cannon",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref02-heavy-twin-cannon/dreads.png",
+      "sha256": "6949fedde867e6b48c089de34da744f946de6f97274e9c7da0f8bf604f944ee5"
+    },
+    {
+      "paletteId": "user-ref02-heavy-twin-cannon",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref02-heavy-twin-cannon/chest.png",
+      "sha256": "da8c4816d734c3bcb60ba37455e73aeb8d82b867c8caf912a5bf4555cfa90a8a"
+    },
+    {
+      "paletteId": "user-ref02-heavy-twin-cannon",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/ref02-heavy-twin-cannon/backpack.png",
+      "sha256": "a728f8b79bb7106180120ac46d98b5fceb571a91c04a734c47e2a183a9f5fc9e"
+    },
+    {
+      "paletteId": "user-ref02-heavy-twin-cannon",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref02-heavy-twin-cannon/belt.png",
+      "sha256": "8fb19c2f2548839e0b44d2b63393d067140982256171701cf06630dbc3e8b4ce"
+    },
+    {
+      "paletteId": "user-ref03-crimson-horned-mask",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref03-crimson-horned-mask/upper-arm-front.png",
+      "sha256": "68a00dd4533311b95f3b158e41289a0b70fdc6464569405c05c1fcebb4736c07"
+    },
+    {
+      "paletteId": "user-ref03-crimson-horned-mask",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref03-crimson-horned-mask/dreads.png",
+      "sha256": "8456b45f3d090f9004210855905c2af38ab15e6cd1473601db0157c618642724"
+    },
+    {
+      "paletteId": "user-ref03-crimson-horned-mask",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref03-crimson-horned-mask/mask.png",
+      "sha256": "31ee86363bbc7d131aff182f765772b7d71a7e4245b50450498e81b9c6371278"
+    },
+    {
+      "paletteId": "user-ref03-crimson-horned-mask",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref03-crimson-horned-mask/chest.png",
+      "sha256": "ee444d078740c8df8a948528c964476793d5e418bc9210023e91614a61daa90d"
+    },
+    {
+      "paletteId": "user-ref03-crimson-horned-mask",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref03-crimson-horned-mask/belt.png",
+      "sha256": "52f16d763e1af8d4e32b36c14f24b0ee1157e52541e6a35168faf0ab14cf4ccf"
+    },
+    {
+      "paletteId": "user-ref04-grayscale-heavy",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref04-grayscale-heavy/upper-arm-front.png",
+      "sha256": "0358ef0906180946749f625b29b6b386da101e5c381a3db9e44b47f6051e115e"
+    },
+    {
+      "paletteId": "user-ref04-grayscale-heavy",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref04-grayscale-heavy/dreads.png",
+      "sha256": "48dce9644b6c9722d7451142820579b235a288307a282b60bf6e5b9f8e6608e8"
+    },
+    {
+      "paletteId": "user-ref04-grayscale-heavy",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref04-grayscale-heavy/mask.png",
+      "sha256": "ad80db1d25b1430ec5730d77ebc7c9397b6c6ae8dc280e393d602e82db0a3786"
+    },
+    {
+      "paletteId": "user-ref04-grayscale-heavy",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref04-grayscale-heavy/chest.png",
+      "sha256": "b1f2d8d620b22040c053a2dcabfcf5a281654d53d39d10da0f7b5cf33b841958"
+    },
+    {
+      "paletteId": "user-ref04-grayscale-heavy",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/ref04-grayscale-heavy/backpack.png",
+      "sha256": "c429a3b65c3fbdb026db415fb2cb8c1203594834346d4e46c53e4f9d42b310d4"
+    },
+    {
+      "paletteId": "user-ref04-grayscale-heavy",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref04-grayscale-heavy/belt.png",
+      "sha256": "32403a0ea98e42b3ea535f50e5f9e8dde005edcbd8c7f180e779056b6e8779c1"
+    },
+    {
+      "paletteId": "user-ref05-gold-mask-jungle",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref05-gold-mask-jungle/upper-arm-front.png",
+      "sha256": "5d4fe9c6053069a9b493b9a9aa8e1fa73c384786b95d41800a5eb77fe8041300"
+    },
+    {
+      "paletteId": "user-ref05-gold-mask-jungle",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref05-gold-mask-jungle/dreads.png",
+      "sha256": "c42374ddfb3b979f2e95c60c348749c1bc407e04d9e65a4b00aac60158042aea"
+    },
+    {
+      "paletteId": "user-ref05-gold-mask-jungle",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref05-gold-mask-jungle/mask.png",
+      "sha256": "83e57ab49db1530a9e1bd1b0a483391bbff248ea6876eba0571e379144c6a941"
+    },
+    {
+      "paletteId": "user-ref05-gold-mask-jungle",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref05-gold-mask-jungle/chest.png",
+      "sha256": "a94e83493b432c3cb6004a6534d87b5b816b161a464187579f09b6923e536689"
+    },
+    {
+      "paletteId": "user-ref05-gold-mask-jungle",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref05-gold-mask-jungle/belt.png",
+      "sha256": "28f9dcbe32a15255b6ff814fa08ae26338cc3fadec2d0e546cbd4de8ef5d4503"
+    },
+    {
+      "paletteId": "user-ref06-dual-red-discs",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref06-dual-red-discs/upper-arm-front.png",
+      "sha256": "193f9c5b189d980189e567477523d3d50c00e8e2d639f7c6968c99ebe8c9f635"
+    },
+    {
+      "paletteId": "user-ref06-dual-red-discs",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref06-dual-red-discs/dreads.png",
+      "sha256": "4b03b39cb220f6ff69b68775a4860443073c47d3a5085208f93ee4769ed5a1f4"
+    },
+    {
+      "paletteId": "user-ref06-dual-red-discs",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref06-dual-red-discs/mask.png",
+      "sha256": "997d345615ea58b0cb1cf0735666774e0a17b5b677cd1249ab0b5df9e6287b03"
+    },
+    {
+      "paletteId": "user-ref06-dual-red-discs",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref06-dual-red-discs/chest.png",
+      "sha256": "e7599776411e6e7e20a4202ac47a4e7463522cacc6b43f1d3ba037e912411866"
+    },
+    {
+      "paletteId": "user-ref06-dual-red-discs",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref06-dual-red-discs/belt.png",
+      "sha256": "bd8ebf143c34a0783d59b46d25911614f65b41042effdf4c0059ef0b1baba4e8"
+    },
+    {
+      "paletteId": "user-ref06-polearm-partner",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref06-polearm-partner/upper-arm-front.png",
+      "sha256": "b3c65236316f3230f22f61948fd46bf37928583493b74139bae3a0d67d217c4c"
+    },
+    {
+      "paletteId": "user-ref06-polearm-partner",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref06-polearm-partner/dreads.png",
+      "sha256": "8f612eeb85ae230cd24418ae48844517d1247dcec482da3f9083db983c6dbcd1"
+    },
+    {
+      "paletteId": "user-ref06-polearm-partner",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref06-polearm-partner/mask.png",
+      "sha256": "a3f6f363dfc1ee0da746274d58552ab5f525544d1c2cbd86a2c309a3165f8e1b"
+    },
+    {
+      "paletteId": "user-ref06-polearm-partner",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref06-polearm-partner/chest.png",
+      "sha256": "2e886a7e7f839196a9aa5999d1972fcec640f3c45a6af8835664ee603d1f6ab5"
+    },
+    {
+      "paletteId": "user-ref06-polearm-partner",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref06-polearm-partner/belt.png",
+      "sha256": "5f82489f845913ec4b1d2bf64803ec8a6d7aede35eedb33ba66a4c451f7db09c"
+    },
+    {
+      "paletteId": "user-ref07-blue-dreads-polearm",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref07-blue-dreads-polearm/upper-arm-front.png",
+      "sha256": "119e58bfcfb397ff6bb33316c5969327500c757dbf3ae5db0a0498a6596487be"
+    },
+    {
+      "paletteId": "user-ref07-blue-dreads-polearm",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref07-blue-dreads-polearm/dreads.png",
+      "sha256": "f1d44b8a79a580d5ca32ae3aeac145f3ec43051a0768fdf7e43282e14622eab2"
+    },
+    {
+      "paletteId": "user-ref07-blue-dreads-polearm",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref07-blue-dreads-polearm/mask.png",
+      "sha256": "8befc4216a353d38ee83ec53546e99948b56542eef3c91a0099d09dfe087c2e1"
+    },
+    {
+      "paletteId": "user-ref07-blue-dreads-polearm",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref07-blue-dreads-polearm/chest.png",
+      "sha256": "da1c3ae3ffffa0a1b40ce97ac563ed13e9c207da87c1d7e988ea3f47b9ab889f"
+    },
+    {
+      "paletteId": "user-ref07-blue-dreads-polearm",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref07-blue-dreads-polearm/belt.png",
+      "sha256": "692e21399972f9534953b8f71049efeedede44cc8c2fb1ac25820837d9ab8e90"
+    },
+    {
+      "paletteId": "user-ref08-silver-bone-trophies",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref08-silver-bone-trophies/upper-arm-front.png",
+      "sha256": "7df3ee146cf5a0bc4db587c97b5de20cc23384f0cea501e5e96717c8c4ed2ecb"
+    },
+    {
+      "paletteId": "user-ref08-silver-bone-trophies",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref08-silver-bone-trophies/dreads.png",
+      "sha256": "28611969c1769f7be340c7e6e38b6f3486690a563be98b31c632f372846db53f"
+    },
+    {
+      "paletteId": "user-ref08-silver-bone-trophies",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref08-silver-bone-trophies/mask.png",
+      "sha256": "53c98b81e8f04bd171846dc111cbdd7d3b756718cae7ed468ab3cccfd88ad4eb"
+    },
+    {
+      "paletteId": "user-ref08-silver-bone-trophies",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref08-silver-bone-trophies/chest.png",
+      "sha256": "2f18818c361a01c0600a5634af9659c2ac5f4b160f1c24e104cb7de17b1e6781"
+    },
+    {
+      "paletteId": "user-ref08-silver-bone-trophies",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref08-silver-bone-trophies/belt.png",
+      "sha256": "195ecad34472e9c0fc69491e47883cbd3344818fdf88d50d743596903c2ad27f"
+    },
+    {
+      "paletteId": "user-ref09-black-harness-hunter",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref09-black-harness-hunter/upper-arm-front.png",
+      "sha256": "c422867b3e29c2f7b5d7d9671b2e36382c1807cb6c60e3a13fbd7411d344cafa"
+    },
+    {
+      "paletteId": "user-ref09-black-harness-hunter",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref09-black-harness-hunter/dreads.png",
+      "sha256": "a5cec7059ace8098bdd9f1c8e44bc05b60d0be6c753070fcc652adddf268f025"
+    },
+    {
+      "paletteId": "user-ref09-black-harness-hunter",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref09-black-harness-hunter/mask.png",
+      "sha256": "1cb1b49e5cd2401fcb06cb30efaf8feee0a4a83377490f8ba92d30a89f467100"
+    },
+    {
+      "paletteId": "user-ref09-black-harness-hunter",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref09-black-harness-hunter/chest.png",
+      "sha256": "e8d99cfcb6db63093b70eac7a7a0210a6cff70be41bc492c78a3b612dd29f02a"
+    },
+    {
+      "paletteId": "user-ref09-black-harness-hunter",
+      "sampleId": "hip-clothing",
+      "path": "/assets/user-variants/ref09-black-harness-hunter/hip-clothing.png",
+      "sha256": "06cf97f6d8ddd6a06b8d9014c849b3e08cc3d6eb7e18a1acb3e4f3b28cf076fb"
+    },
+    {
+      "paletteId": "user-ref09-black-harness-hunter",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref09-black-harness-hunter/belt.png",
+      "sha256": "9a65f1d65d0d2c47998495a69eace17bf6ae8249a1bed9a9ee05bafd58ec1578"
+    },
+    {
+      "paletteId": "user-ref10-heavy-cannon-statue",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref10-heavy-cannon-statue/upper-arm-front.png",
+      "sha256": "25c8ec27c0cafc4a31d0ba34cc3e66d57815fc2d0ea5d0533bb8643b2bb35858"
+    },
+    {
+      "paletteId": "user-ref10-heavy-cannon-statue",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref10-heavy-cannon-statue/dreads.png",
+      "sha256": "11a27edfc9ca3ceaee0d5616fa4ccb86d11dd7b190f7cb17abebd1c427f05e2c"
+    },
+    {
+      "paletteId": "user-ref10-heavy-cannon-statue",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref10-heavy-cannon-statue/chest.png",
+      "sha256": "97afb7acad7893613b84ebe1edf37817d9a7fc28a30553b61c6ec6862f6185fa"
+    },
+    {
+      "paletteId": "user-ref10-heavy-cannon-statue",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/ref10-heavy-cannon-statue/loincloth.png",
+      "sha256": "1512242912011c35beba5b2b71824896f66e5846f0ca8863782e8e3b83781b07"
+    },
+    {
+      "paletteId": "user-ref10-heavy-cannon-statue",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/ref10-heavy-cannon-statue/backpack.png",
+      "sha256": "41defea0995dcf62aae2b4cf5e131bb61aa8217a9db2a260d459e2e7ae4a8d45"
+    },
+    {
+      "paletteId": "user-ref10-heavy-cannon-statue",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref10-heavy-cannon-statue/belt.png",
+      "sha256": "3936743fe307e9fce8f24ac0ea941a9021709eebb2fc4000e82cdb3187b20601"
+    },
+    {
+      "paletteId": "user-ref11-silver-reference-sheet",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref11-silver-reference-sheet/upper-arm-front.png",
+      "sha256": "1a9d4e92716257764bbb7c8323c20defdc0622842f02a2ef8e6a98a56ec95e2d"
+    },
+    {
+      "paletteId": "user-ref11-silver-reference-sheet",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref11-silver-reference-sheet/dreads.png",
+      "sha256": "2f6231f3aaa0e162dbdc3b5403805fefc3f46f0e77b2824ade15b7d264b0aa75"
+    },
+    {
+      "paletteId": "user-ref11-silver-reference-sheet",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref11-silver-reference-sheet/mask.png",
+      "sha256": "7aa5c4f888c3c7756a0b1cb3e7d803e9d7410c83320798f183f8c5aacb9f8d16"
+    },
+    {
+      "paletteId": "user-ref11-silver-reference-sheet",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref11-silver-reference-sheet/chest.png",
+      "sha256": "433e5587c5265ad0952f753b835ced8dc3d745715a916ada61ebd76d67d135ec"
+    },
+    {
+      "paletteId": "user-ref11-silver-reference-sheet",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref11-silver-reference-sheet/belt.png",
+      "sha256": "e0e35eff68a42b5882ba38a9094dd6379ef1b628fef2f189c534a2401fcb5f23"
+    },
+    {
+      "paletteId": "user-ref12-crowned-cyber-hunter",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref12-crowned-cyber-hunter/upper-arm-front.png",
+      "sha256": "421de10a7854ae1f27506b5659b36ab170ca804525c2a1adedeac3eb9a90609b"
+    },
+    {
+      "paletteId": "user-ref12-crowned-cyber-hunter",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref12-crowned-cyber-hunter/dreads.png",
+      "sha256": "661e870ffca88ba3625ddd9c333c58f100d6a4d7d7685634aca4be98e645829b"
+    },
+    {
+      "paletteId": "user-ref12-crowned-cyber-hunter",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref12-crowned-cyber-hunter/mask.png",
+      "sha256": "c2216d41dffc739844db597124f69eac97625217a850c6220f7b7874deaeab8a"
+    },
+    {
+      "paletteId": "user-ref12-crowned-cyber-hunter",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref12-crowned-cyber-hunter/chest.png",
+      "sha256": "36cbe0f1d920185c917535bbd418d4951b80c16489d13d420cab756fcc47e13a"
+    },
+    {
+      "paletteId": "user-ref12-crowned-cyber-hunter",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/ref12-crowned-cyber-hunter/backpack.png",
+      "sha256": "ef8b24a29e656453aeb144ab2b601d64a88a94d88ed773b01e254dd2dbe1d81e"
+    },
+    {
+      "paletteId": "user-ref12-crowned-cyber-hunter",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref12-crowned-cyber-hunter/belt.png",
+      "sha256": "dc21c78138ae2a5ba0dd51825008fe37f5607cc59c24bad77745b0fee1a1ac26"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-a",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref13-silhouette-a/upper-arm-front.png",
+      "sha256": "90238509374760c62921ce72fe50bf6791553f64d4475f659d0486a822b5a752"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-a",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref13-silhouette-a/dreads.png",
+      "sha256": "0b3a8ecf508a696956c64d4dc68a474f8b9508052b27554b6f7dec08d5bb593b"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-a",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref13-silhouette-a/mask.png",
+      "sha256": "1041d45d9b54cbff89a254a33532996aed06104d49235063a867ff2ceec3aa87"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-a",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref13-silhouette-a/chest.png",
+      "sha256": "b256a0871e93db0948c50e900b6f0ea69b919c8b72bdc868f7f528af7614d6b7"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-a",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref13-silhouette-a/belt.png",
+      "sha256": "a477f2939a9100e820e74e1e5cbef7630d0fdf291b3d35ed94869639d15f87b6"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-b",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref13-silhouette-b/upper-arm-front.png",
+      "sha256": "619e46e07662030d9781edf6e4b8c2c43b4d7b3f4459a73ee165d4c79ae1759d"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-b",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref13-silhouette-b/dreads.png",
+      "sha256": "a9f6a6baa700d0b5c6c076127f9530acc341a9cd17910214b5a2f3a027bb7356"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-b",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref13-silhouette-b/mask.png",
+      "sha256": "3d77327fa91436e93515cc19318e43ab8585b8249d95f5617f8a2b7477a204cf"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-b",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref13-silhouette-b/chest.png",
+      "sha256": "4f1876188ead0941f9e960113fb8d0025b9c9736cab6d4101db07e637731e76c"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-b",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref13-silhouette-b/belt.png",
+      "sha256": "7c550d30fa125861acc1b546551a9821391e128e51f5724d47d6c46d9c101752"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-c",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref13-silhouette-c/upper-arm-front.png",
+      "sha256": "2ca92eb1bf3c0110aa67e2899840f62a86b36b4f37633dacec5d650871dd9443"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-c",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref13-silhouette-c/dreads.png",
+      "sha256": "36f5b330aefc42f9b15c675cc8e0c167840e575065513b2820192350078aaddc"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-c",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref13-silhouette-c/chest.png",
+      "sha256": "b7ab66d04d635c9aabbaff5e7bce2a6bc5fd470aa4145a789c5e6789c83fcd7c"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-c",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref13-silhouette-c/belt.png",
+      "sha256": "6ebe0b598e2b016d487b71ef2af762212df11837de1454a3564723dfbaed15af"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-d",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref13-silhouette-d/upper-arm-front.png",
+      "sha256": "ed24d143acf6a0244bbebe8fef5b8216d714a5c5dd1fd85ddbdff2087b2ae95e"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-d",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref13-silhouette-d/dreads.png",
+      "sha256": "ea8f2170897fb229f027c91214990f7956d26665eb0ad0395e84053b5c49f776"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-d",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref13-silhouette-d/mask.png",
+      "sha256": "8dd8d9684f2806dfd9f20337dae7b16ec181cf0094dcf800a42060fc445cbc53"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-d",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref13-silhouette-d/chest.png",
+      "sha256": "e9c33893e3de3181859a7cb747823ac6cc432a50990d8cfdfc56021bc2dee710"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-d",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/ref13-silhouette-d/loincloth.png",
+      "sha256": "b10975436a81af70416c60dc3ffaddde69f476f3c7eb9ff8bedfc314eba13c36"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-d",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref13-silhouette-d/belt.png",
+      "sha256": "5590902e01278ffa493c214fe3716e40b5e251b093ae6ffd50cc8a6ca12ab807"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-e",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref13-silhouette-e/upper-arm-front.png",
+      "sha256": "c00fd7352a7ec7617258d8a3f83aba11b3431f2bfbef213edcf9d278043dc032"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-e",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref13-silhouette-e/dreads.png",
+      "sha256": "eb7b7fd4630e1e6ae166334c96bb52d896d1ad2b46015d3569ca96e8eeec2aa1"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-e",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref13-silhouette-e/mask.png",
+      "sha256": "c809f14907449bd992dabcaba16ac215ed64f1176e3a7d21e8fc92c17bae6e5d"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-e",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref13-silhouette-e/chest.png",
+      "sha256": "9594f142cc3298a9277b11c7b0c3bc15dce13296f6941800ace7203e3823d29a"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-e",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref13-silhouette-e/belt.png",
+      "sha256": "09b53e976e0fff8add5feb0221c455a8fb3813c34a2f9f980281081cfbdf0a53"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-f",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref13-silhouette-f/upper-arm-front.png",
+      "sha256": "8c4758ba9dbc283be8cd83a95bb70c15ffbb96b9b2125045bebae066dfc3158f"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-f",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref13-silhouette-f/dreads.png",
+      "sha256": "210b4eddd27e7ba6a088d49b2733c23dec215d628a0784fe196721550c3ef715"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-f",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref13-silhouette-f/mask.png",
+      "sha256": "5764ad8590c6b74a92d115ba2300c7ba34441baa4a9f393005b741daf950c382"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-f",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref13-silhouette-f/chest.png",
+      "sha256": "b96709c2b6c6af3201da98a3ce2c45b6240568b2145fbb0c243e391afb054a78"
+    },
+    {
+      "paletteId": "user-ref13-silhouette-f",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref13-silhouette-f/belt.png",
+      "sha256": "253697615ae90b6d9347ff174ea0629b389b3856ca5389a2a06e47e1443aa723"
+    },
+    {
+      "paletteId": "user-ref14-blue-black-ornate",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref14-blue-black-ornate/upper-arm-front.png",
+      "sha256": "1476323016e4752b4c9b34de013efc1499bb7dffcad36fd258ef40972d1bd438"
+    },
+    {
+      "paletteId": "user-ref14-blue-black-ornate",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref14-blue-black-ornate/dreads.png",
+      "sha256": "f7e8c485a1e8c8d566c59e9e935f506803be87435e8e53dbcc6259ad443967ed"
+    },
+    {
+      "paletteId": "user-ref14-blue-black-ornate",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref14-blue-black-ornate/mask.png",
+      "sha256": "86cd8f7abd125c62e271a185ae547125a6cf1792c426435bd5b9f6acf41a8fb3"
+    },
+    {
+      "paletteId": "user-ref14-blue-black-ornate",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref14-blue-black-ornate/chest.png",
+      "sha256": "782a1ff4166ff22e55ca9cb090f28b2520cc6d68c2bcab725a258ae2766f6864"
+    },
+    {
+      "paletteId": "user-ref14-blue-black-ornate",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref14-blue-black-ornate/belt.png",
+      "sha256": "c1081159d34f81937baa6407d52397549324d5393ccd041d3311f7e2d205fcdd"
+    },
+    {
+      "paletteId": "user-ref15-dark-maroon-blade",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref15-dark-maroon-blade/upper-arm-front.png",
+      "sha256": "5f4668d569cf6cdbdaec2b539e26fb964877f22c27544bbe3b35237e47122901"
+    },
+    {
+      "paletteId": "user-ref15-dark-maroon-blade",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref15-dark-maroon-blade/dreads.png",
+      "sha256": "710b5ddcb23bbb1ce99aadb3bc6fa08f19c077495019accc0912cbf21ce5d985"
+    },
+    {
+      "paletteId": "user-ref15-dark-maroon-blade",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref15-dark-maroon-blade/mask.png",
+      "sha256": "c00590b5a3382377fe01bf08ca905cf77f9eac31aac635044fae3884c40cf4e8"
+    },
+    {
+      "paletteId": "user-ref15-dark-maroon-blade",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref15-dark-maroon-blade/chest.png",
+      "sha256": "0be0bf75afdf4e8340414822beb5cb79140e04152426fc79bb9c9a25874e3225"
+    },
+    {
+      "paletteId": "user-ref15-dark-maroon-blade",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref15-dark-maroon-blade/belt.png",
+      "sha256": "22bc829982729cdd13618bad8ad78729dc85ca94fc7626244c4543b52457ce5b"
+    },
+    {
+      "paletteId": "user-ref16-phantom",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref16-phantom/upper-arm-front.png",
+      "sha256": "17a0513719e499ae809364c31c19196e21f0fc51b0ad73fba21d2a45b9b24999"
+    },
+    {
+      "paletteId": "user-ref16-phantom",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref16-phantom/dreads.png",
+      "sha256": "8f1952b2220e8c25b821b039c7dd77faa3d2c99e3651e1ac877835a88459c705"
+    },
+    {
+      "paletteId": "user-ref16-phantom",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref16-phantom/mask.png",
+      "sha256": "83880f36f509dfc2a7549f1f3207d7778a38c7f174cc174e3520e47382b3cbc5"
+    },
+    {
+      "paletteId": "user-ref16-phantom",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref16-phantom/chest.png",
+      "sha256": "a7a56e0f6a1379ecdfcec618f19d9c5787fd7faa346ddeceb077dcb1679a6c9f"
+    },
+    {
+      "paletteId": "user-ref16-phantom",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref16-phantom/belt.png",
+      "sha256": "0b3cd0ff54e66e5fb503764ec7e4176a421744faf81db5fd7a6d5aaad4d07270"
+    },
+    {
+      "paletteId": "user-ref17-axe-cannon-statue",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref17-axe-cannon-statue/upper-arm-front.png",
+      "sha256": "377bc7adeea58f51b3a60be267448b318eff31705fae383b222742ae6c9736d1"
+    },
+    {
+      "paletteId": "user-ref17-axe-cannon-statue",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref17-axe-cannon-statue/dreads.png",
+      "sha256": "ea4b7b9947a368ac4ab3c4a382b697d8f5bcda54e1e6a7d0fb659926c5f54b8a"
+    },
+    {
+      "paletteId": "user-ref17-axe-cannon-statue",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref17-axe-cannon-statue/chest.png",
+      "sha256": "a22f40372c19af51d608697390ba26a938b75642bb4e91a70483be8442370c61"
+    },
+    {
+      "paletteId": "user-ref17-axe-cannon-statue",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref17-axe-cannon-statue/belt.png",
+      "sha256": "0493750860201bd719661ca8451341104d8775cbe3dfefc250f874d201dfc5c0"
+    },
+    {
+      "paletteId": "user-ref18-gold-blue-skull-belt",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref18-gold-blue-skull-belt/upper-arm-front.png",
+      "sha256": "a625300ee2ccc2e4e478b61c78f80421fdaa239bc9635404b288fd9dbf11ce48"
+    },
+    {
+      "paletteId": "user-ref18-gold-blue-skull-belt",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref18-gold-blue-skull-belt/dreads.png",
+      "sha256": "a8790108acb043ad995da9eacb465208a4d71e7964b7b3aa82fbd19dd5642e6d"
+    },
+    {
+      "paletteId": "user-ref18-gold-blue-skull-belt",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref18-gold-blue-skull-belt/mask.png",
+      "sha256": "f1ea71981c3f6bbf03315b0a9faa6034f10c03ead7f71a884820921ff54fbc93"
+    },
+    {
+      "paletteId": "user-ref18-gold-blue-skull-belt",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref18-gold-blue-skull-belt/chest.png",
+      "sha256": "54d154a02b25fc5450c9748381058e4df9f64944ffad846f7aaaf625e5772eea"
+    },
+    {
+      "paletteId": "user-ref18-gold-blue-skull-belt",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref18-gold-blue-skull-belt/belt.png",
+      "sha256": "0f98abf750a3978a64c94cc9dfe068b4d00f68d978ecab22735949c1bee5c7fa"
+    },
+    {
+      "paletteId": "user-ref19-ancient",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref19-ancient/upper-arm-front.png",
+      "sha256": "5cdc39a6ebe7bb20004437ab10a35a8be9573620cb7b1dcb6aaf774ffe6df9c5"
+    },
+    {
+      "paletteId": "user-ref19-ancient",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref19-ancient/dreads.png",
+      "sha256": "b82668cec306981450146a49e35032fbde6b80aeda0e2ed043f541c9be055ff6"
+    },
+    {
+      "paletteId": "user-ref19-ancient",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref19-ancient/chest.png",
+      "sha256": "a84b7737a1b4c5f2691e6bba8006d2bf2048ecb9320730f792f032febaac3397"
+    },
+    {
+      "paletteId": "user-ref19-ancient",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref19-ancient/belt.png",
+      "sha256": "9345b7359cd5b04e40e5f10031ff6a7a49404f74bcba44eb9f3a086e037712e7"
+    },
+    {
+      "paletteId": "user-ref19-blooded",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref19-blooded/upper-arm-front.png",
+      "sha256": "db268fc40d4f7d64e19254a8e9044f714a6745d2f03e2bbd29191f5baaa0e5cf"
+    },
+    {
+      "paletteId": "user-ref19-blooded",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref19-blooded/dreads.png",
+      "sha256": "df4fd83aac081ddc48aafd27cc3f825f22f026a54f8f7d77472918e8bc32e1db"
+    },
+    {
+      "paletteId": "user-ref19-blooded",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref19-blooded/mask.png",
+      "sha256": "b23550176e7a73a1f4ff7aedb6372ef06560f575ecb7fd9034662608064b4fdd"
+    },
+    {
+      "paletteId": "user-ref19-blooded",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref19-blooded/chest.png",
+      "sha256": "07721b3c354d910a8e8569f707b69eb90d9c94d9f8ccc8ed90b730f6b1259f3b"
+    },
+    {
+      "paletteId": "user-ref19-blooded",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref19-blooded/belt.png",
+      "sha256": "f4cc1c8a18ed778e36659a4ba1e7a56885eb20c551f340921baa192012200de3"
+    },
+    {
+      "paletteId": "user-ref19-clan-leader",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref19-clan-leader/upper-arm-front.png",
+      "sha256": "668af8f0c64de70e12e2e7dbdd7f942d7f6624444182da8fca339f05b0b3b82a"
+    },
+    {
+      "paletteId": "user-ref19-clan-leader",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref19-clan-leader/dreads.png",
+      "sha256": "a14bfcc419ed118bc46cd1ec5c6c7a3c1040c12b2fdd29fffa422189fc6a7c01"
+    },
+    {
+      "paletteId": "user-ref19-clan-leader",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/ref19-clan-leader/mask.png",
+      "sha256": "9fe97aa8b5cd54f152e661a79ffd46aa508dae26cefcd8fbb20df62c1676da38"
+    },
+    {
+      "paletteId": "user-ref19-clan-leader",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref19-clan-leader/chest.png",
+      "sha256": "2fdf8ba39f1c0bb9d23cb67e6628e5b0e55cb8dd65d7b225d1acdc8cc72c0230"
+    },
+    {
+      "paletteId": "user-ref19-clan-leader",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/ref19-clan-leader/backpack.png",
+      "sha256": "626735425ff683c38ec5aa8030e8fb37268b069c453172a1965751cfd7b7c0da"
+    },
+    {
+      "paletteId": "user-ref19-clan-leader",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref19-clan-leader/belt.png",
+      "sha256": "5c5efa03ff46c833585ba680e266eb010871e73d8ff45a430a0bc91dc23fb6cc"
+    },
+    {
+      "paletteId": "user-ref19-elite",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref19-elite/upper-arm-front.png",
+      "sha256": "85d0ed6a89b3185d0aede73a46030c57c4e61b370ca49c1aff907669abe939d6"
+    },
+    {
+      "paletteId": "user-ref19-elite",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref19-elite/dreads.png",
+      "sha256": "36a19435aeea86aa60fbc96d3cda498694a32a2dcdf43bd5fd78040f4b7b1b1e"
+    },
+    {
+      "paletteId": "user-ref19-elite",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref19-elite/chest.png",
+      "sha256": "c8b00fb1e296a119ec157bb2340725b339ef8f4ddde078090abd1d52b15938ca"
+    },
+    {
+      "paletteId": "user-ref19-elite",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref19-elite/belt.png",
+      "sha256": "3e1f0d9fec6379225252d6f63c8934ce8de740e4e3783678c447419ad64f4834"
+    },
+    {
+      "paletteId": "user-ref19-unblooded",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/ref19-unblooded/upper-arm-front.png",
+      "sha256": "2ed31400956aa4146f1b9cbc0408e210ffba531830664a0b8bf42a5431bb668c"
+    },
+    {
+      "paletteId": "user-ref19-unblooded",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/ref19-unblooded/dreads.png",
+      "sha256": "3206313e281eef221b730c8bd845f1719e6dc62976c8ff18fe3418745290c8ec"
+    },
+    {
+      "paletteId": "user-ref19-unblooded",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/ref19-unblooded/chest.png",
+      "sha256": "08c5e2fb724f7d041bf685172258037b18b9942047fc875af6f168f36610e8fd"
+    },
+    {
+      "paletteId": "user-ref19-unblooded",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/ref19-unblooded/belt.png",
+      "sha256": "79f84c56fc81cc6709bad4a557ebe871a51df6e0cf469b4dd0899ceb6d533d3f"
+    },
+    {
+      "paletteId": "user-series02-bronze-archer",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-bronze-archer/upper-arm-front.png",
+      "sha256": "cfd63895f786313fe1639ca4a7dc074b816f7e1046cb23214fdbb2942d401081"
+    },
+    {
+      "paletteId": "user-series02-bronze-archer",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-bronze-archer/dreads.png",
+      "sha256": "f511b821011f875465d225e1cc3b1dd52bd9edfc8dbc56529f1a1c90118727a5"
+    },
+    {
+      "paletteId": "user-series02-bronze-archer",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-bronze-archer/mask.png",
+      "sha256": "b1541bce09bd512a5676a782db27831a6bcd7b83bcb494321821fe8bb122b53d"
+    },
+    {
+      "paletteId": "user-series02-bronze-archer",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-bronze-archer/chest.png",
+      "sha256": "53d52948f880d422862256739c14b158718487d5a6cc453a9bc8037cec278240"
+    },
+    {
+      "paletteId": "user-series02-bronze-archer",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series02-bronze-archer/loincloth.png",
+      "sha256": "b4cab8b16cfece70db698a3a6a7fbda9ea8d934a682d66b346c66dbf4ddf2cc2"
+    },
+    {
+      "paletteId": "user-series02-bronze-archer",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-bronze-archer/belt.png",
+      "sha256": "098e472d53dd18a80e61ce115a84b86085c737e1c2051bda67754537e4e03e0b"
+    },
+    {
+      "paletteId": "user-series02-bronze-archer",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series02-bronze-archer/cape.png",
+      "sha256": "510b75d0fbe1f0fa31668d493a218504b93197924f434a6143cf38aac9feeae5"
+    },
+    {
+      "paletteId": "user-series02-engraved-spikes",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-engraved-spikes/upper-arm-front.png",
+      "sha256": "9b7d23fa22a3665bd5e01962cbbc101f07b5a1382c7b08f47a8e6f53b7fd6e48"
+    },
+    {
+      "paletteId": "user-series02-engraved-spikes",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-engraved-spikes/dreads.png",
+      "sha256": "c18960e6137a8d09587399196e34b267ef06562bf4b6d659f9305817115228c5"
+    },
+    {
+      "paletteId": "user-series02-engraved-spikes",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-engraved-spikes/mask.png",
+      "sha256": "befb90385b9748ccd3a7a5192c540e16851de06e3a5c8a514cd75adaa071cad2"
+    },
+    {
+      "paletteId": "user-series02-engraved-spikes",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-engraved-spikes/chest.png",
+      "sha256": "e7b99869529249db48678c3d05b4f9f4a1f2d379ea49c15a1aca07cd2d73b873"
+    },
+    {
+      "paletteId": "user-series02-engraved-spikes",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series02-engraved-spikes/loincloth.png",
+      "sha256": "87ae06feb94beaad6d1df16f0cc95706f7ee3f49e59ed67972c80e86e8dea887"
+    },
+    {
+      "paletteId": "user-series02-engraved-spikes",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series02-engraved-spikes/backpack.png",
+      "sha256": "a54a2695b60a4a1edf03d922e99aa8ca7a55b1cd23f4eaec47799da79a7750b0"
+    },
+    {
+      "paletteId": "user-series02-engraved-spikes",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-engraved-spikes/belt.png",
+      "sha256": "ab71f740f9b45feeb50676ca883d25db3ac801194e5e619b4ce7ef7dddda0fba"
+    },
+    {
+      "paletteId": "user-series02-blue-horns",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-blue-horns/upper-arm-front.png",
+      "sha256": "c8e26bab0916caa5eba55445ac86d99076ff5b1055a3f0b9b5c50ecf9cd69c8f"
+    },
+    {
+      "paletteId": "user-series02-blue-horns",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-blue-horns/dreads.png",
+      "sha256": "d8479cf021a9aef4735e3003cadae0598222233341febb2b49b26188e0eb3fab"
+    },
+    {
+      "paletteId": "user-series02-blue-horns",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-blue-horns/mask.png",
+      "sha256": "313cac408334483759253cc82fd93f07faaab86ec0951b97845a10dc0bbacbe5"
+    },
+    {
+      "paletteId": "user-series02-blue-horns",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-blue-horns/chest.png",
+      "sha256": "1121dc849f21dc7dbf40bf681673a340ad706ef38324db14bbdd5daa37cc1974"
+    },
+    {
+      "paletteId": "user-series02-blue-horns",
+      "sampleId": "thigh-clothing-front",
+      "path": "/assets/user-variants/series02-blue-horns/thigh-clothing-front.png",
+      "sha256": "4b93a1d1d55a27807cbf0a47d1368e7fbc47df86c0e6bd1409865b7b0d77bf63"
+    },
+    {
+      "paletteId": "user-series02-blue-horns",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-blue-horns/belt.png",
+      "sha256": "5c1a645d1c0ab262bdda247e8b6af5b8a55358092b16414104a7d578d3bc9214"
+    },
+    {
+      "paletteId": "user-series02-rhino-rider",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-rhino-rider/upper-arm-front.png",
+      "sha256": "0d31502f494f40a619efe10ce8b6be207548e0c196d7e66580f4426c1d5c4155"
+    },
+    {
+      "paletteId": "user-series02-rhino-rider",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-rhino-rider/dreads.png",
+      "sha256": "f5efee2986c7f1ce6847f74d8a5fcab0339ee7bf4018c5dd4618c26cf7a8c634"
+    },
+    {
+      "paletteId": "user-series02-rhino-rider",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-rhino-rider/mask.png",
+      "sha256": "f4ebe55266112ba8bd1cfc87635822aeb804b1b12b90c70dc5f484b537d963d3"
+    },
+    {
+      "paletteId": "user-series02-rhino-rider",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-rhino-rider/chest.png",
+      "sha256": "4b34aaee7281927a046fd9eb097473969a5c892099e610c8c9293a91179714d1"
+    },
+    {
+      "paletteId": "user-series02-rhino-rider",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series02-rhino-rider/loincloth.png",
+      "sha256": "068c3c71fb67fa4dbe79159c2c0e1847bd816ab09206b83975597323cf0d307f"
+    },
+    {
+      "paletteId": "user-series02-rhino-rider",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-rhino-rider/belt.png",
+      "sha256": "dd0e5e6cc13758a487cef148f9ad36fed03734d2ad516af6a279df170b1dba4e"
+    },
+    {
+      "paletteId": "user-series02-cyber-ivory",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-cyber-ivory/upper-arm-front.png",
+      "sha256": "32aa8ac718e356e5c3229dc35fe7f05cb849b08da95f95652d14330eec0c798c"
+    },
+    {
+      "paletteId": "user-series02-cyber-ivory",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-cyber-ivory/dreads.png",
+      "sha256": "b159679eef13dd4d6758ee158aaf438148b01179888ccdc3320a0a91afb6a48b"
+    },
+    {
+      "paletteId": "user-series02-cyber-ivory",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-cyber-ivory/mask.png",
+      "sha256": "eb8d2033575b1de828e7b3d38d94397e3b59837792a8d813dd4ba2c115d0b754"
+    },
+    {
+      "paletteId": "user-series02-cyber-ivory",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-cyber-ivory/chest.png",
+      "sha256": "8baffaef6fa95d82782b70b3722a9b39f2f3197c0feeab01b7403e014a2e7662"
+    },
+    {
+      "paletteId": "user-series02-cyber-ivory",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-cyber-ivory/belt.png",
+      "sha256": "5bb59fcfd02a4eb4fc995878ff774d8c82b2efed43646991f7281f696e10233b"
+    },
+    {
+      "paletteId": "user-series02-cyber-ivory",
+      "sampleId": "cables",
+      "path": "/assets/user-variants/series02-cyber-ivory/cables.png",
+      "sha256": "816453483fa9b40b6ba13cb45d1758f598e6fdbb536846ad85a709b9d72957e3"
+    },
+    {
+      "paletteId": "user-series02-gold-skull",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-gold-skull/upper-arm-front.png",
+      "sha256": "3540c125a1f7aa1d8c88e4670b3f3e6ad1aa84531be72a42aa69280f1cdbce7f"
+    },
+    {
+      "paletteId": "user-series02-gold-skull",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-gold-skull/dreads.png",
+      "sha256": "7afaf26fe3f4cd69ca3b081dd4ff6691661035285481c773e419c425a30228fa"
+    },
+    {
+      "paletteId": "user-series02-gold-skull",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-gold-skull/mask.png",
+      "sha256": "8abe3dd7fed773095249a243083a1f406d2220b6d8347e404384d01fd01c1ffc"
+    },
+    {
+      "paletteId": "user-series02-gold-skull",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-gold-skull/chest.png",
+      "sha256": "6c9acf637b2fc865bbade61d9f560503e8c1f0004eda296f311da6abd4c34095"
+    },
+    {
+      "paletteId": "user-series02-gold-skull",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series02-gold-skull/cape.png",
+      "sha256": "7d720a3900ac0d8fbe77d36dfbaa380f2223b6dd3717be7f868fa5def71b7fe6"
+    },
+    {
+      "paletteId": "user-series02-gold-skull",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-gold-skull/belt.png",
+      "sha256": "ea59ab3ced3e6b2ca820e684f24bf0dcd80926c91097cd09c8e26706c3127baf"
+    },
+    {
+      "paletteId": "user-series02-savanna-boneblade",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-savanna-boneblade/upper-arm-front.png",
+      "sha256": "280445c6b1a292f169f55b43c324a4ae5f79bec595491d4eb75116d793d54823"
+    },
+    {
+      "paletteId": "user-series02-savanna-boneblade",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-savanna-boneblade/dreads.png",
+      "sha256": "c890420535bca8aca0fd1bc754993aa9a1a9c2186e61649d6ad08c847f539c1b"
+    },
+    {
+      "paletteId": "user-series02-savanna-boneblade",
+      "sampleId": "gauntlet-front",
+      "path": "/assets/user-variants/series02-savanna-boneblade/gauntlet-front.png",
+      "sha256": "96065c3285fff748eda249a0c480521c5b46bfd8ea52fff1e840253e31a75b4d"
+    },
+    {
+      "paletteId": "user-series02-savanna-boneblade",
+      "sampleId": "neck-wrap",
+      "path": "/assets/user-variants/series02-savanna-boneblade/neck-wrap.png",
+      "sha256": "adf038fec6a8cd22e82314859f01e17a88ada2ad20a83af8ddb99cf9b6b3d125"
+    },
+    {
+      "paletteId": "user-series02-savanna-boneblade",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-savanna-boneblade/belt.png",
+      "sha256": "cba3fa98c16acce108cfe75b617a6508f060b40de67de46763d6d7906cfcbe3e"
+    },
+    {
+      "paletteId": "user-series02-savanna-boneblade",
+      "sampleId": "trophies",
+      "path": "/assets/user-variants/series02-savanna-boneblade/trophies.png",
+      "sha256": "61399a6592d9b937ed3218d381ee43733f53948175861c62748236ff2a81d048"
+    },
+    {
+      "paletteId": "user-series02-copper-openhelm",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-copper-openhelm/upper-arm-front.png",
+      "sha256": "1ff2d140d62922d148e76a7ca87e20a5fd2c9b66ed3aede621ecd0d728624517"
+    },
+    {
+      "paletteId": "user-series02-copper-openhelm",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-copper-openhelm/dreads.png",
+      "sha256": "2640346eb12d11c4cec0fe5e117ed73398aed3b342c8235b872350f65947c97d"
+    },
+    {
+      "paletteId": "user-series02-copper-openhelm",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-copper-openhelm/mask.png",
+      "sha256": "2915c786e8b7b604e52af57c4b332700105f4093f41f55ac76196f125dff93e4"
+    },
+    {
+      "paletteId": "user-series02-copper-openhelm",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-copper-openhelm/chest.png",
+      "sha256": "bd00b98a6edf3e442ee4df28bf88691fd7b1d8edb63e67bb8434bff5862739a2"
+    },
+    {
+      "paletteId": "user-series02-copper-openhelm",
+      "sampleId": "neck-wrap",
+      "path": "/assets/user-variants/series02-copper-openhelm/neck-wrap.png",
+      "sha256": "96ab02ba700e05c1528676bfbfcb67ebd2166ef1f0a56f181b3dd29c7c3181f1"
+    },
+    {
+      "paletteId": "user-series02-copper-openhelm",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-copper-openhelm/belt.png",
+      "sha256": "e32b176f1fb1ee19a34d3b7c4be2e67ef16f61cfa4b67d3da5368cfc701262f1"
+    },
+    {
+      "paletteId": "user-series02-copper-openhelm",
+      "sampleId": "chest-accent",
+      "path": "/assets/user-variants/series02-copper-openhelm/chest-accent.png",
+      "sha256": "5b53d774bede85dbdf3bb91cec802586927091332d9e73b950d1556747335929"
+    },
+    {
+      "paletteId": "user-series02-copper-openhelm",
+      "sampleId": "trophies",
+      "path": "/assets/user-variants/series02-copper-openhelm/trophies.png",
+      "sha256": "0168d854779ae27cab8387aeacabbf5622f7208a9615bdd27cece1332a66d03f"
+    },
+    {
+      "paletteId": "user-series02-pale-carapace",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-pale-carapace/upper-arm-front.png",
+      "sha256": "a72dffacc7305f86ca4c488e3585e40365783062cbd5125feacd0fa0818486ff"
+    },
+    {
+      "paletteId": "user-series02-pale-carapace",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-pale-carapace/dreads.png",
+      "sha256": "6d2cdcd57d125d03d1d47d14c5bdb0f2f4b9f44a772d98a34912a7cb41110ab9"
+    },
+    {
+      "paletteId": "user-series02-pale-carapace",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-pale-carapace/chest.png",
+      "sha256": "f6ae86133aab06850292a39696f834e22d51aaed31137baaf56f4c988fd5d750"
+    },
+    {
+      "paletteId": "user-series02-pale-carapace",
+      "sampleId": "neck-wrap",
+      "path": "/assets/user-variants/series02-pale-carapace/neck-wrap.png",
+      "sha256": "8d5d0af0a5d3fdabdf410a72dda3af59ae34d8ebef1a8acc826cfaae0cf52ea8"
+    },
+    {
+      "paletteId": "user-series02-pale-carapace",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-pale-carapace/belt.png",
+      "sha256": "09f828b2e255be8da01cb3074d6ae72cdbf5a142ec88dc66338d86b3724adad8"
+    },
+    {
+      "paletteId": "user-series02-biomech-rider",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-biomech-rider/upper-arm-front.png",
+      "sha256": "bf31ee72802e13cefb5b44f8ece8d75d381714551a7b5ca820d4e682a6beee15"
+    },
+    {
+      "paletteId": "user-series02-biomech-rider",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-biomech-rider/dreads.png",
+      "sha256": "c623e6b5ab62261737c6f8c640ce3096e34ab0bdeb71514d0377b1f4ced88e9d"
+    },
+    {
+      "paletteId": "user-series02-biomech-rider",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-biomech-rider/chest.png",
+      "sha256": "560c0fbe41b078b17fa1647353b5f35a3cdfa7a6c55eab4410a337952af8c716"
+    },
+    {
+      "paletteId": "user-series02-biomech-rider",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-biomech-rider/belt.png",
+      "sha256": "6c71cc0d587b1030840d5d3254d3c9019f51a993bdf560f46240bfe6d7ac7426"
+    },
+    {
+      "paletteId": "user-series02-crescent-axe",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-crescent-axe/upper-arm-front.png",
+      "sha256": "840c3a745ddc345257d3e11ceee219a6cba6c7da4840d73bf2006c56f44ebebf"
+    },
+    {
+      "paletteId": "user-series02-crescent-axe",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-crescent-axe/dreads.png",
+      "sha256": "cf8fa362dab0d6b1249eaeb7032ca5b785e35c7da8c3ac98043d90a6f5516e7d"
+    },
+    {
+      "paletteId": "user-series02-crescent-axe",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-crescent-axe/chest.png",
+      "sha256": "ecfcbfecc7697fc33fca3d256124e34e8e4008cd89abcf87a86a949488f265a1"
+    },
+    {
+      "paletteId": "user-series02-crescent-axe",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series02-crescent-axe/loincloth.png",
+      "sha256": "3ea33028765df77ad12bdf3f3545f2cc68a7e91e4134dae07595ca5bba45a5e6"
+    },
+    {
+      "paletteId": "user-series02-crescent-axe",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series02-crescent-axe/backpack.png",
+      "sha256": "acf173b601c4391b0ba742ae58599ecefc03cd08b4080c56e3824018ae2eff54"
+    },
+    {
+      "paletteId": "user-series02-crescent-axe",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-crescent-axe/belt.png",
+      "sha256": "da6dc39a4f4603880193cd70b56fa2c638f00e828cb56acf75ff83f5f08e4300"
+    },
+    {
+      "paletteId": "user-series02-crescent-axe",
+      "sampleId": "trophies",
+      "path": "/assets/user-variants/series02-crescent-axe/trophies.png",
+      "sha256": "64b30357510a15e06718b23be3de187957a6afb9c81c7df96004206665544f08"
+    },
+    {
+      "paletteId": "user-series02-dark-mantle",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-dark-mantle/upper-arm-front.png",
+      "sha256": "30a15e78b74dd2a924500109efcdae9f0aac9421ae1d4303df6019e053d3edde"
+    },
+    {
+      "paletteId": "user-series02-dark-mantle",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-dark-mantle/dreads.png",
+      "sha256": "81337be55523531c98e0f3374026941d64068e005396bfbd2c48bc9361f8fcc0"
+    },
+    {
+      "paletteId": "user-series02-dark-mantle",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-dark-mantle/mask.png",
+      "sha256": "0992d953e1562193fb24b94a471b8751a2f6b9deb959d476ec937299bc1b675d"
+    },
+    {
+      "paletteId": "user-series02-dark-mantle",
+      "sampleId": "shoulder-front",
+      "path": "/assets/user-variants/series02-dark-mantle/shoulder-front.png",
+      "sha256": "777b99e7e62e790fb1fb990f2e6d8c7e18acf407baa77feda1cb26ca071f4f43"
+    },
+    {
+      "paletteId": "user-series02-dark-mantle",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series02-dark-mantle/cape.png",
+      "sha256": "1161140d5760e20d395d77e1185e90d530337840897aece75022863c6ec50242"
+    },
+    {
+      "paletteId": "user-series02-dark-mantle",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-dark-mantle/belt.png",
+      "sha256": "e57c1841f05a4eabb4826e478317057bf775b9ac18a89714ae555c3314d5906d"
+    },
+    {
+      "paletteId": "user-series02-black-red-blade",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-black-red-blade/upper-arm-front.png",
+      "sha256": "3e04728ff130baccc38abc6783455a70d5f05aadd80bee7d928d06ea0397390b"
+    },
+    {
+      "paletteId": "user-series02-black-red-blade",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-black-red-blade/dreads.png",
+      "sha256": "a9d734f8bb47a810f799bbe5b37584172612e5b350812f4a0c03192111489309"
+    },
+    {
+      "paletteId": "user-series02-black-red-blade",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-black-red-blade/mask.png",
+      "sha256": "fdb655866cb65d502f4b1d9f48c50ddb5571fdc3537f36609ca3776c874fef33"
+    },
+    {
+      "paletteId": "user-series02-black-red-blade",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-black-red-blade/chest.png",
+      "sha256": "822186e6dd641cf44ec57110fba8babe3476199db1e9ce0a042c0c542f902d5a"
+    },
+    {
+      "paletteId": "user-series02-black-red-blade",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series02-black-red-blade/loincloth.png",
+      "sha256": "00a962e8c8bf1cd943152e29cd6b72f413566c4821ac46701754071b6bf7d373"
+    },
+    {
+      "paletteId": "user-series02-black-red-blade",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-black-red-blade/belt.png",
+      "sha256": "83ce64fdc10885a88109aa6e619f3358c6461af3acb9ebd4bd001afba803b445"
+    },
+    {
+      "paletteId": "user-series02-bone-blue",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-bone-blue/upper-arm-front.png",
+      "sha256": "945bf3e094f8ef8f0a50e103e57c8fb01fd9ee2edcc38dd1773226a903d35122"
+    },
+    {
+      "paletteId": "user-series02-bone-blue",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-bone-blue/dreads.png",
+      "sha256": "b3d2e7f62ee0cec01b71a688d159304b1cb5bf25de3bbf20d31a3e5796c40d0c"
+    },
+    {
+      "paletteId": "user-series02-bone-blue",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-bone-blue/mask.png",
+      "sha256": "50703efdf432f96252c4e2ea509dd48230dc1ad12c64c82d37c20e5df2392c65"
+    },
+    {
+      "paletteId": "user-series02-bone-blue",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-bone-blue/chest.png",
+      "sha256": "a3bb1b657b84eba2b0633027de5e5cfcaa336ff1f9ff2cbef5df0d0b1d7ea0de"
+    },
+    {
+      "paletteId": "user-series02-bone-blue",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-bone-blue/belt.png",
+      "sha256": "aa2f61b44778a96b49a3ebea7af6a32aad7fe407a79cd287decbbddc876b8fbc"
+    },
+    {
+      "paletteId": "user-series02-prey-cloaked",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-prey-cloaked/upper-arm-front.png",
+      "sha256": "e752d31b816cc0954632b5d94dea4cb13cb4e870f8b4ab2e3ad3f3712fd33e8d"
+    },
+    {
+      "paletteId": "user-series02-prey-cloaked",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-prey-cloaked/dreads.png",
+      "sha256": "2c7efe1911f794a7c18152a8e05d6c35a3659347ecb9a6508ffe0ec80e3c7904"
+    },
+    {
+      "paletteId": "user-series02-prey-cloaked",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-prey-cloaked/chest.png",
+      "sha256": "edace9d3299837bc4ced44c7b417bdf035a1c281f20a69add68859f89a164425"
+    },
+    {
+      "paletteId": "user-series02-prey-cloaked",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series02-prey-cloaked/cape.png",
+      "sha256": "cd1f9a30f8ddc911998bc7e63c839d77d110ad8802761c4c593563270f6e75a1"
+    },
+    {
+      "paletteId": "user-series02-prey-cloaked",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-prey-cloaked/belt.png",
+      "sha256": "2f328cb65d2fa80e633106c8ece14683eae6a63925786d1faf29cdd35c6bcd00"
+    },
+    {
+      "paletteId": "user-series02-prey-bladed",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-prey-bladed/upper-arm-front.png",
+      "sha256": "b2abb758fb5733d83e6a16786caa689406d126c98576b785b9e76e1a2e1af215"
+    },
+    {
+      "paletteId": "user-series02-prey-bladed",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-prey-bladed/dreads.png",
+      "sha256": "8f54157d2f5adb39ba71373f4570341aea73494cb538600a4a10b9df167a0c9a"
+    },
+    {
+      "paletteId": "user-series02-prey-bladed",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-prey-bladed/mask.png",
+      "sha256": "75402d9f008973e27cab8834dd6d847891a67bd09cd41921770ba0b29ccd00f7"
+    },
+    {
+      "paletteId": "user-series02-prey-bladed",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-prey-bladed/chest.png",
+      "sha256": "29dbf4d62c3349f233667db865bb364d84cf885e7490abfd43e8ea179cee4f19"
+    },
+    {
+      "paletteId": "user-series02-prey-bladed",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series02-prey-bladed/loincloth.png",
+      "sha256": "1e0c4fe4f9686c389b7d8f253b8dfb8f3d89d4895a920be92ea60ff52fa4d4f3"
+    },
+    {
+      "paletteId": "user-series02-red-marked-blades",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series02-red-marked-blades/upper-arm-front.png",
+      "sha256": "c78dc890b37df31220e6a7930595892ad7e7b1be38ef5d942da6db7df81a24a1"
+    },
+    {
+      "paletteId": "user-series02-red-marked-blades",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-red-marked-blades/dreads.png",
+      "sha256": "12a8c2e8a8c7bdc24d155ab302f3afe1ebb41781296845d3fe6c62a5b80f77fe"
+    },
+    {
+      "paletteId": "user-series02-red-marked-blades",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-red-marked-blades/mask.png",
+      "sha256": "71c6fe38a83c738376f41c3d1978005d041a3990cf41950bfb7b0b6d3ae93c6f"
+    },
+    {
+      "paletteId": "user-series02-red-marked-blades",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-red-marked-blades/chest.png",
+      "sha256": "57fb26e9eeed4b9ee14086f5cbdc97acbfd730a106f2d6871a0714f26f360385"
+    },
+    {
+      "paletteId": "user-series02-red-marked-blades",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series02-red-marked-blades/loincloth.png",
+      "sha256": "6eca15ad55761b28c86a56eb71a38522e0c5d84b4bf732b291bd125c8c541e50"
+    },
+    {
+      "paletteId": "user-series02-red-marked-blades",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-red-marked-blades/belt.png",
+      "sha256": "e693be30ea73d129e7e6e22f4d87d51170e185f1a738d1c7ef9120d799c6d661"
+    },
+    {
+      "paletteId": "user-series03-black-panther-horned-leader",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-black-panther-horned-leader/upper-arm-front.png",
+      "sha256": "5d67f3a54f2ccc90b66a59f1e8706758dca766a8341b5a3d6ccf829a46c0a1de"
+    },
+    {
+      "paletteId": "user-series03-black-panther-horned-leader",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-black-panther-horned-leader/dreads.png",
+      "sha256": "ab138769cc92108032843c59bd60b1335ba97706acd2c62083abf5d575e62884"
+    },
+    {
+      "paletteId": "user-series03-black-panther-horned-leader",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-black-panther-horned-leader/mask.png",
+      "sha256": "48e98b8bf1d1b31d0af074e79524bd510fa1d6c822f45d60c55f7d366c00f9e0"
+    },
+    {
+      "paletteId": "user-series03-black-panther-horned-leader",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-black-panther-horned-leader/chest.png",
+      "sha256": "ed77271b544f43ae4a80297b60b16acf650d12c2c66d4a24608c0f44826eb3d5"
+    },
+    {
+      "paletteId": "user-series03-black-panther-horned-leader",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-black-panther-horned-leader/loincloth.png",
+      "sha256": "23277fa0fda38c0156c39bfc1e2b320bb7231e2babdae7a34eff1677b8fc84df"
+    },
+    {
+      "paletteId": "user-series03-black-panther-horned-leader",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-black-panther-horned-leader/belt.png",
+      "sha256": "e70160927e7972484ad285fd70e091aff4ce8602c9f14d122ea23ad46da374bf"
+    },
+    {
+      "paletteId": "user-series03-black-panther-horned-leader",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series03-black-panther-horned-leader/cape.png",
+      "sha256": "854a3b6f5eb5b12a40068ae2c17803d3aa65babed1fab1653c87fb31a2a15e50"
+    },
+    {
+      "paletteId": "user-series03-ivory-mask-red-slits",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-ivory-mask-red-slits/upper-arm-front.png",
+      "sha256": "2404afc80603d7ba6672a7c49c4f3219862cd6bc874ffce034a4073a14c48204"
+    },
+    {
+      "paletteId": "user-series03-ivory-mask-red-slits",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-ivory-mask-red-slits/dreads.png",
+      "sha256": "5932cd1182dd6aa20f80e1141228b46cdf1a7fcbc72943c7b2555832cff4bf0d"
+    },
+    {
+      "paletteId": "user-series03-ivory-mask-red-slits",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-ivory-mask-red-slits/mask.png",
+      "sha256": "aa1ef18d745876ebb6c2e8ea7e38a629eccff3f1db4227ea73901567f84815ff"
+    },
+    {
+      "paletteId": "user-series03-ivory-mask-red-slits",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-ivory-mask-red-slits/chest.png",
+      "sha256": "dd2ab499af27b9ff2a57055a5480fe882cdf106da516bf024e79669f214c5ef6"
+    },
+    {
+      "paletteId": "user-series03-ivory-mask-red-slits",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-ivory-mask-red-slits/belt.png",
+      "sha256": "928a105498af12ad7b2c58aa42f07d04512a153a1e7f4bdb3c5b5c48822e59d3"
+    },
+    {
+      "paletteId": "user-series03-horned-cybermask",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-horned-cybermask/upper-arm-front.png",
+      "sha256": "a62d936cf4f80629df33b6e59333a1539d38e03dce1680d5460c51e33f9e5773"
+    },
+    {
+      "paletteId": "user-series03-horned-cybermask",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-horned-cybermask/dreads.png",
+      "sha256": "9f31f137f8f20fbfbac51c002e1f93f852e17a1d8887f188cd2b07574fcff7a9"
+    },
+    {
+      "paletteId": "user-series03-horned-cybermask",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-horned-cybermask/mask.png",
+      "sha256": "f8fafcf30b36d298ff6df7f14bf2004328f1502c914fc8e2ede5298058c97c4b"
+    },
+    {
+      "paletteId": "user-series03-horned-cybermask",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-horned-cybermask/chest.png",
+      "sha256": "df8127e6ff5630e7c38bd1d4646b23a2cba7f3b0e10b0838f802bffdd808620c"
+    },
+    {
+      "paletteId": "user-series03-horned-cybermask",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-horned-cybermask/belt.png",
+      "sha256": "ca26f38b2662428972d41b1f3c277b325cab76e6190556777bd57c7430a53a71"
+    },
+    {
+      "paletteId": "user-series03-horned-cybermask",
+      "sampleId": "cables",
+      "path": "/assets/user-variants/series03-horned-cybermask/cables.png",
+      "sha256": "353e6f152e6293eda19b0e8ea461ae46c472ba134964c9bc4156abd55374570f"
+    },
+    {
+      "paletteId": "user-series03-cyber-jawmask",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-cyber-jawmask/upper-arm-front.png",
+      "sha256": "92a31e3425a9d3afaadd8564716336332664f4cc2ea313dd45f027d172a6c18f"
+    },
+    {
+      "paletteId": "user-series03-cyber-jawmask",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-cyber-jawmask/dreads.png",
+      "sha256": "414208f9df8ff5ea20df4db3b0dc7aa1e46aeeb725404d182ddba1d544b6f60e"
+    },
+    {
+      "paletteId": "user-series03-cyber-jawmask",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-cyber-jawmask/mask.png",
+      "sha256": "29eb178f0c640b7b33be8bbbe3db570f823fdfd71adcdcfbe0b22c99ee7809d5"
+    },
+    {
+      "paletteId": "user-series03-cyber-jawmask",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-cyber-jawmask/chest.png",
+      "sha256": "c42adf0248cac3f434d9da16a7ed6966ccdec654b657a28f122ee94f0d22568e"
+    },
+    {
+      "paletteId": "user-series03-cyber-jawmask",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-cyber-jawmask/loincloth.png",
+      "sha256": "31e8e4b27c0a6e7566b6d84dfa601fc0a325ee5382d610bed70c433a8d4f8e10"
+    },
+    {
+      "paletteId": "user-series03-cyber-jawmask",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series03-cyber-jawmask/backpack.png",
+      "sha256": "c1c41fc7ee8f8e5b78df99910a82581016260e5bb1fe73419c8606bc15803755"
+    },
+    {
+      "paletteId": "user-series03-cyber-jawmask",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-cyber-jawmask/belt.png",
+      "sha256": "2a44a4df6d83bd81adf326c39428337378954899cba946791577446af22f9055"
+    },
+    {
+      "paletteId": "user-series03-cyber-jawmask",
+      "sampleId": "trophies",
+      "path": "/assets/user-variants/series03-cyber-jawmask/trophies.png",
+      "sha256": "e56a94272f5c2d5a5f905bc47e6614af296b0c76166d9d5e596f6cd319c03419"
+    },
+    {
+      "paletteId": "user-series03-twin-breather",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-twin-breather/upper-arm-front.png",
+      "sha256": "273102ee7d5d1ce311c23e54247395bb22bc661a74df12cd3b6af88cfb46a27b"
+    },
+    {
+      "paletteId": "user-series03-twin-breather",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-twin-breather/dreads.png",
+      "sha256": "43143f18cb0f26ec87425cda57c59aa95667dd7965a645e960970525137ba060"
+    },
+    {
+      "paletteId": "user-series03-twin-breather",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-twin-breather/mask.png",
+      "sha256": "194708a1c6e208c573b8419396a46ecc295416a4c832d7a6b09c459940a8e17c"
+    },
+    {
+      "paletteId": "user-series03-twin-breather",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-twin-breather/chest.png",
+      "sha256": "d86ade89e37cd87c38177b7184ecb1762870fcfbc969d12894ae038e2370931f"
+    },
+    {
+      "paletteId": "user-series03-twin-breather",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-twin-breather/loincloth.png",
+      "sha256": "7fab957ce94837f6506ec04e8f200fb4750df03d8ad4180aff94a725c48e877e"
+    },
+    {
+      "paletteId": "user-series03-twin-breather",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-twin-breather/belt.png",
+      "sha256": "2822b5c6383bce4bef97e9f29fa8d360ddfafdd6d58882c2794bb517db9de665"
+    },
+    {
+      "paletteId": "user-series03-twin-breather",
+      "sampleId": "cables",
+      "path": "/assets/user-variants/series03-twin-breather/cables.png",
+      "sha256": "f632130234515fae9b10f9bf535783748ebee85e8b6e3162f342c1597d48f81d"
+    },
+    {
+      "paletteId": "user-series03-flame-armored-swordsman",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-flame-armored-swordsman/upper-arm-front.png",
+      "sha256": "60d685c8c0e46501ddcfc516a5161fe6422b01e28dff32641362f5af36945050"
+    },
+    {
+      "paletteId": "user-series03-flame-armored-swordsman",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-flame-armored-swordsman/dreads.png",
+      "sha256": "f76ec2af3b0016a69dc07b3711b0e9d3898e8432f882f32610bb62041d648c64"
+    },
+    {
+      "paletteId": "user-series03-flame-armored-swordsman",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-flame-armored-swordsman/mask.png",
+      "sha256": "965a74bc45d1823da5841f01b6e67f9e664fcd12b2889da0a418d95df6e30fc6"
+    },
+    {
+      "paletteId": "user-series03-flame-armored-swordsman",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-flame-armored-swordsman/chest.png",
+      "sha256": "1c7bc7bb460eb6a3ec0297836f6bcb78a8ccb3b3300986a2b71d7dcb990989d2"
+    },
+    {
+      "paletteId": "user-series03-flame-armored-swordsman",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-flame-armored-swordsman/loincloth.png",
+      "sha256": "d9453666fad57f3411c8fee8eeeb4f3770343152ba28e51ce7745334d4753aad"
+    },
+    {
+      "paletteId": "user-series03-flame-armored-swordsman",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series03-flame-armored-swordsman/backpack.png",
+      "sha256": "399c62c9218718d7f656737b1756ce410750b0557686281eef548f4e4707b4d8"
+    },
+    {
+      "paletteId": "user-series03-flame-armored-swordsman",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-flame-armored-swordsman/belt.png",
+      "sha256": "af497542810b4f5cc166f6b04a07000a6d1c29786184d5b2b6c2a7f151405296"
+    },
+    {
+      "paletteId": "user-series03-sun-crown-dual-pistols",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-sun-crown-dual-pistols/upper-arm-front.png",
+      "sha256": "76fd22351e715819ae5ab0ea290e061213ea0a2e27e2bc485f074f71c4f0864f"
+    },
+    {
+      "paletteId": "user-series03-sun-crown-dual-pistols",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-sun-crown-dual-pistols/dreads.png",
+      "sha256": "6bcf25944d028677ddeec2cc8e3d9a2016a1dfe769790c7ca23a319d99754961"
+    },
+    {
+      "paletteId": "user-series03-sun-crown-dual-pistols",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-sun-crown-dual-pistols/mask.png",
+      "sha256": "e5fb81e03fc97bb0ba347e03b3986f8c7815bf06ac89eb9bc3e05b9a92dc576d"
+    },
+    {
+      "paletteId": "user-series03-sun-crown-dual-pistols",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-sun-crown-dual-pistols/chest.png",
+      "sha256": "762ff3fbf398b3e2aa434959418c84262cc13e2ad3dd5b156d7bbc8813b8d7a4"
+    },
+    {
+      "paletteId": "user-series03-sun-crown-dual-pistols",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-sun-crown-dual-pistols/loincloth.png",
+      "sha256": "f7cee6bbe10f66e129905d1c98c394c33a0ce70439d6eb4461a5a2ec811ff7aa"
+    },
+    {
+      "paletteId": "user-series03-sun-crown-dual-pistols",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-sun-crown-dual-pistols/belt.png",
+      "sha256": "2b264759dec531da2c668f023bd26a2bee64367471de6bf70b912535a0e51aeb"
+    },
+    {
+      "paletteId": "user-series03-grey-red-chain",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-grey-red-chain/upper-arm-front.png",
+      "sha256": "88f6b04588917c8579bd63b8d4a4e2eec1c59c05079d302dea5fd3a04405cd5f"
+    },
+    {
+      "paletteId": "user-series03-grey-red-chain",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-grey-red-chain/dreads.png",
+      "sha256": "986ca3e45587053df10d4c03b99564adb76f531853b3b797fe11aa3aa864bdc1"
+    },
+    {
+      "paletteId": "user-series03-grey-red-chain",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-grey-red-chain/mask.png",
+      "sha256": "c89ea681a7c673a77bc94436aab3f82814b2edb8cfddc0fc516ee6be2cf4db2c"
+    },
+    {
+      "paletteId": "user-series03-grey-red-chain",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-grey-red-chain/chest.png",
+      "sha256": "f4020f52a2df02195bcb47ad2666b3b45597ec73e7b604740750e2e8ab11295e"
+    },
+    {
+      "paletteId": "user-series03-grey-red-chain",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-grey-red-chain/loincloth.png",
+      "sha256": "43b49435328a639695652b9c140eb56af2ea0b2694b16301890ee94471cb7307"
+    },
+    {
+      "paletteId": "user-series03-grey-red-chain",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series03-grey-red-chain/backpack.png",
+      "sha256": "2a5ee7516793cf27462e09c7e21194a7610977c01d3679cb3443670c160ea92b"
+    },
+    {
+      "paletteId": "user-series03-grey-red-chain",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-grey-red-chain/belt.png",
+      "sha256": "112716e380e651c4df6f2dd66c6cc1588f8132ed9653e69434f5a8acadaf8a55"
+    },
+    {
+      "paletteId": "user-series03-grey-red-chain",
+      "sampleId": "cables",
+      "path": "/assets/user-variants/series03-grey-red-chain/cables.png",
+      "sha256": "e05b6568c0dac94e2ee10e81d084f3e08e3a3887991283b9e052b8b0442f51fe"
+    },
+    {
+      "paletteId": "user-series03-narin-twin-cannon",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-narin-twin-cannon/upper-arm-front.png",
+      "sha256": "db101656d42603a3359efe639ffcf1bf1e9370e19da96502cc5e1fa3f4ba934c"
+    },
+    {
+      "paletteId": "user-series03-narin-twin-cannon",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-narin-twin-cannon/dreads.png",
+      "sha256": "d4489b254c4c5ddc99b3875fdd0eef78288fd0047a3e89a5847a2bedbb36c669"
+    },
+    {
+      "paletteId": "user-series03-narin-twin-cannon",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-narin-twin-cannon/chest.png",
+      "sha256": "22f9c50768bbe7715d27c3f96c06c5cc6f3052ace933c7a79fb0857ca42b57eb"
+    },
+    {
+      "paletteId": "user-series03-narin-twin-cannon",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-narin-twin-cannon/loincloth.png",
+      "sha256": "ef6e31de4e7cb0534690265aac94a4e8370fc6fc5ba7ed2c6e85de883aa27019"
+    },
+    {
+      "paletteId": "user-series03-narin-twin-cannon",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series03-narin-twin-cannon/backpack.png",
+      "sha256": "4a06d463c2c0f2a3576cd4c069652e96b808a332871d9bac4febb23c0d1fbaf6"
+    },
+    {
+      "paletteId": "user-series03-narin-twin-cannon",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-narin-twin-cannon/belt.png",
+      "sha256": "bff310fa130ee7d12c5e1c484e32a5af956855b9255f5b08426be80e84c59d18"
+    },
+    {
+      "paletteId": "user-series03-narin-twin-cannon",
+      "sampleId": "chest-accent",
+      "path": "/assets/user-variants/series03-narin-twin-cannon/chest-accent.png",
+      "sha256": "fb8359ef6917d4a6242c7ee9f2e226342c0da5bec731e743c0e199ecd4af6d78"
+    },
+    {
+      "paletteId": "user-series03-horned-respirator-bust",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-horned-respirator-bust/upper-arm-front.png",
+      "sha256": "067949478194b7c12dd4f3982eb9c3d8338966f51bfeb0e813b1eb510a7d6d9a"
+    },
+    {
+      "paletteId": "user-series03-horned-respirator-bust",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-horned-respirator-bust/dreads.png",
+      "sha256": "cb24242bff0c40c3119c12948a36bf1f2d757dbf40eeaad0e3fda14d37ec69e8"
+    },
+    {
+      "paletteId": "user-series03-horned-respirator-bust",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-horned-respirator-bust/mask.png",
+      "sha256": "f91067496832ac8aa53943fafd344422740db0f12ebf556c4c1c2f45f560a126"
+    },
+    {
+      "paletteId": "user-series03-horned-respirator-bust",
+      "sampleId": "gauntlet-front",
+      "path": "/assets/user-variants/series03-horned-respirator-bust/gauntlet-front.png",
+      "sha256": "e66be138ac9f2170fa90903a58da7ad0b17b2c66fbe786b457b7029e1aa9286a"
+    },
+    {
+      "paletteId": "user-series03-horned-respirator-bust",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-horned-respirator-bust/loincloth.png",
+      "sha256": "fc411391a16c7ff1a9cbe4711cb626ae941d1bf9d0d9dd2f0cf356dc4abe4da9"
+    },
+    {
+      "paletteId": "user-series03-horned-respirator-bust",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-horned-respirator-bust/belt.png",
+      "sha256": "3f9d9e7855e54816a2a27640d388cfbb57fe502310def3e91d6da5f665c610e1"
+    },
+    {
+      "paletteId": "user-series03-orange-red-white-dualview",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-orange-red-white-dualview/upper-arm-front.png",
+      "sha256": "78d86391e250a9726ce9583e60cd9d9ed21ecd808fff480a260ff555a3b4225d"
+    },
+    {
+      "paletteId": "user-series03-orange-red-white-dualview",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-orange-red-white-dualview/dreads.png",
+      "sha256": "1b9bf342da0126446209886a3701126d26308424f9283759d5c83cd2bf92f7e0"
+    },
+    {
+      "paletteId": "user-series03-orange-red-white-dualview",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-orange-red-white-dualview/mask.png",
+      "sha256": "d3efe38bbb4c978341c35ce3d1ccb521dc521fe69b8bac98159ca6fff6e61e75"
+    },
+    {
+      "paletteId": "user-series03-orange-red-white-dualview",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-orange-red-white-dualview/chest.png",
+      "sha256": "3ad4b1d96c86bea5cc80d64a1c4b731293a4a353bb9d1a6e4dcdf885187e6516"
+    },
+    {
+      "paletteId": "user-series03-orange-red-white-dualview",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-orange-red-white-dualview/loincloth.png",
+      "sha256": "45d9ae5849ef4182eb1ede9e4c7d760bf07a502004a3ee5a74fe64cebc6e8adf"
+    },
+    {
+      "paletteId": "user-series03-orange-red-white-dualview",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-orange-red-white-dualview/belt.png",
+      "sha256": "5e5f59f9f2c2dc67f3aa2b020a6c03860eec61575fbbb0c05c882f79debf16f3"
+    },
+    {
+      "paletteId": "user-series03-jade-skull-hunter",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-jade-skull-hunter/upper-arm-front.png",
+      "sha256": "377f258d1e4a479fd53c3ac37d241510c8d038cefbad04d953b3092afcbcae20"
+    },
+    {
+      "paletteId": "user-series03-jade-skull-hunter",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-jade-skull-hunter/dreads.png",
+      "sha256": "6e1a5e34cff4c63148fbc66ff2741e07beef26f8728a216a0fa3a4a8cac71c8f"
+    },
+    {
+      "paletteId": "user-series03-jade-skull-hunter",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-jade-skull-hunter/mask.png",
+      "sha256": "f36cea4547c235a3e2284204777c50e1309e270ec28cc318bc28d5d3145c8579"
+    },
+    {
+      "paletteId": "user-series03-jade-skull-hunter",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-jade-skull-hunter/chest.png",
+      "sha256": "4764de969b79af8046caccc56daf7445590bf4c6f2c5ac01c89a697428b5bdfe"
+    },
+    {
+      "paletteId": "user-series03-jade-skull-hunter",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-jade-skull-hunter/loincloth.png",
+      "sha256": "648e1e36694e14ae7965d6e2a49c3e6fb923640f77746bc89f74a95577fcbe6c"
+    },
+    {
+      "paletteId": "user-series03-jade-skull-hunter",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-jade-skull-hunter/belt.png",
+      "sha256": "2b5da80e57c569612d22e2587fec085602f6f0bc2492f47d2d04678cf78b9dcb"
+    },
+    {
+      "paletteId": "user-series03-dark-plated-red-eyes",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-dark-plated-red-eyes/upper-arm-front.png",
+      "sha256": "115510e85e4767a157d098d77989d6f238db5264efacb57ff588c1fe3aa75ffa"
+    },
+    {
+      "paletteId": "user-series03-dark-plated-red-eyes",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-dark-plated-red-eyes/dreads.png",
+      "sha256": "4398aef426803e3be6793be8dad7639a382a16809879a57750a1361cf9c5e2fb"
+    },
+    {
+      "paletteId": "user-series03-dark-plated-red-eyes",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-dark-plated-red-eyes/mask.png",
+      "sha256": "76067f1aa39a22b55438ca4e9be1c1c8ff3501c60c0af08350eeaf2825e4c4f7"
+    },
+    {
+      "paletteId": "user-series03-dark-plated-red-eyes",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-dark-plated-red-eyes/chest.png",
+      "sha256": "4354bcdb6ceaaa8a9863dd48a0b1b3035ee153c7a222e5f890deb3bce622659a"
+    },
+    {
+      "paletteId": "user-series03-dark-plated-red-eyes",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-dark-plated-red-eyes/loincloth.png",
+      "sha256": "1b61b7b171f0e48b2792184a262f99367eefbbd67fd3f877d48ccec8e0bd21ce"
+    },
+    {
+      "paletteId": "user-series03-dark-plated-red-eyes",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series03-dark-plated-red-eyes/backpack.png",
+      "sha256": "d4d2d60f673ee394628fc0ca15a59735f79884b4595502705bf33527fb17b95f"
+    },
+    {
+      "paletteId": "user-series03-dark-plated-red-eyes",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-dark-plated-red-eyes/belt.png",
+      "sha256": "887a2966b5bdb7e2d193af25ad1a4c7832c5d83aa6c163eb3c4e75967e86c0bd"
+    },
+    {
+      "paletteId": "user-series03-dark-plated-red-eyes",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series03-dark-plated-red-eyes/cape.png",
+      "sha256": "6952f9ae5b9a66b35e2198cf0529e807db9fbf0a0e660bd5946a3711b3133884"
+    },
+    {
+      "paletteId": "user-series03-throne-elder-red-rune",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-throne-elder-red-rune/upper-arm-front.png",
+      "sha256": "5599778f129797c113fcafd43b7c1365c6ab05037b1d591a6354bfb9a5de7fc3"
+    },
+    {
+      "paletteId": "user-series03-throne-elder-red-rune",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-throne-elder-red-rune/dreads.png",
+      "sha256": "86f5317892e41620c743b49f7c0afd1e0620ce4d75fccead180197db5be81b5c"
+    },
+    {
+      "paletteId": "user-series03-throne-elder-red-rune",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-throne-elder-red-rune/chest.png",
+      "sha256": "3bbdff435b2a7004ac5299e47aeb97e813530f2803c6cd1d624550cde3cbcc37"
+    },
+    {
+      "paletteId": "user-series03-throne-elder-red-rune",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-throne-elder-red-rune/loincloth.png",
+      "sha256": "f6f5e3949a5ba110bfd0ed6d01f035a4709b130ccfa95782b4f60556eea01174"
+    },
+    {
+      "paletteId": "user-series03-throne-elder-red-rune",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-throne-elder-red-rune/belt.png",
+      "sha256": "f7b500d729956e214384265e93ae2ee5913ac9304bbd1da649128850a7e9dae7"
+    },
+    {
+      "paletteId": "user-series03-throne-elder-red-rune",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series03-throne-elder-red-rune/cape.png",
+      "sha256": "313a5448a6ba9ebeb6637943dbff666ec8f8a1789fede0f959b3d794f522410f"
+    },
+    {
+      "paletteId": "user-series03-bone-crown-lineart",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-bone-crown-lineart/upper-arm-front.png",
+      "sha256": "8f3175f1203deb0eeac2ea0ad26c5d3e073644a3ba7f083c83186489158820c5"
+    },
+    {
+      "paletteId": "user-series03-bone-crown-lineart",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-bone-crown-lineart/dreads.png",
+      "sha256": "11babdeaa439cf4b8521ce9d5091236fc22cbe6f67ec829df71eeec21c2166ed"
+    },
+    {
+      "paletteId": "user-series03-bone-crown-lineart",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-bone-crown-lineart/mask.png",
+      "sha256": "53b0b11537b1044d4b2a0a370139b850623c5e84273322fe8e0f8299a92aa90b"
+    },
+    {
+      "paletteId": "user-series03-bone-crown-lineart",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-bone-crown-lineart/chest.png",
+      "sha256": "b8cedf3b467ed588c324f1caa289870a47e9bb5cfc12dfb65f98400321f14933"
+    },
+    {
+      "paletteId": "user-series03-bone-crown-lineart",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-bone-crown-lineart/loincloth.png",
+      "sha256": "2c252834dbac7da6f9cfa4586d2f32387704816bcc4e653f42dcc91cdd4f6c2e"
+    },
+    {
+      "paletteId": "user-series03-bone-crown-lineart",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series03-bone-crown-lineart/backpack.png",
+      "sha256": "a7be1ec1682e86f8672e26452cd96c0936e8208d078785e45ec02c15fa917d7a"
+    },
+    {
+      "paletteId": "user-series03-bone-crown-lineart",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-bone-crown-lineart/belt.png",
+      "sha256": "1f4b7da4b146c2c9723701a2f731161020037b5d9366f5f4cf5a06349b56373c"
+    },
+    {
+      "paletteId": "user-series03-bone-crown-lineart",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series03-bone-crown-lineart/cape.png",
+      "sha256": "18295d1bf2a7402684ca559f576aa8510c05cc2258201437e33ae4b7c804bcd0"
+    },
+    {
+      "paletteId": "user-series03-custom-red-eye-cape",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-custom-red-eye-cape/upper-arm-front.png",
+      "sha256": "8a6badd4a43225fe01f5551611b8bdbb26dae603a1e6cfe65232f818e29d8cdb"
+    },
+    {
+      "paletteId": "user-series03-custom-red-eye-cape",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-custom-red-eye-cape/dreads.png",
+      "sha256": "39a8ed368d5c3c15f4aaa8e7f8b02b798f861e931a7b61c0ec932d1c64e25de4"
+    },
+    {
+      "paletteId": "user-series03-custom-red-eye-cape",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-custom-red-eye-cape/mask.png",
+      "sha256": "5ea76f94f7bfc8ec58934e92bafcc3a048dd0df8d847e2ad5005f6b70dad2fd1"
+    },
+    {
+      "paletteId": "user-series03-custom-red-eye-cape",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-custom-red-eye-cape/chest.png",
+      "sha256": "db1fd5f689f9001c93c7110aa2317a38b58379b7e3935b459999aebb17ff965e"
+    },
+    {
+      "paletteId": "user-series03-custom-red-eye-cape",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-custom-red-eye-cape/loincloth.png",
+      "sha256": "c23fa0732e654ef4f98b57ad961e44125adda99f64ff063399b43b35e5f2f865"
+    },
+    {
+      "paletteId": "user-series03-custom-red-eye-cape",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-custom-red-eye-cape/belt.png",
+      "sha256": "51697b2e343139fc22bcecde2001cd050fe391666f894362c9c923543153e931"
+    },
+    {
+      "paletteId": "user-series03-custom-red-eye-cape",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series03-custom-red-eye-cape/cape.png",
+      "sha256": "44846377f47a62ad49bc85f24032a74b82b8f74aef98fb436b5854c77bc285cd"
+    },
+    {
+      "paletteId": "user-series03-dino-tomic-green",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-dino-tomic-green/upper-arm-front.png",
+      "sha256": "fac545e5759c04510b3d029fa7a6a94d78432074871b7be9e40650124155cffb"
+    },
+    {
+      "paletteId": "user-series03-dino-tomic-green",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-dino-tomic-green/dreads.png",
+      "sha256": "fe9ed14d8a4bd410b957bdcc2322fbf9cc9897798b2db875f88372f0c1673716"
+    },
+    {
+      "paletteId": "user-series03-dino-tomic-green",
+      "sampleId": "shoulder-front",
+      "path": "/assets/user-variants/series03-dino-tomic-green/shoulder-front.png",
+      "sha256": "6f3510d35acb420edf58ed50a475a20396d2f94dbf23a169daa2d72fb403c982"
+    },
+    {
+      "paletteId": "user-series03-dino-tomic-green",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-dino-tomic-green/loincloth.png",
+      "sha256": "e75ab0e7f38b8482b8f5ec4589b7eb6e784cad99090084892c9e823354098aff"
+    },
+    {
+      "paletteId": "user-series03-dino-tomic-green",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series03-dino-tomic-green/backpack.png",
+      "sha256": "992a47349458c1057ea4a40cd2c3bb515e399fe880ac485fc30a6eebf7a7775d"
+    },
+    {
+      "paletteId": "user-series03-dino-tomic-green",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-dino-tomic-green/belt.png",
+      "sha256": "c44f1ac4ae46652315bf40ca2d9108b3db504381380701d61011fa0a7a561e2e"
+    },
+    {
+      "paletteId": "user-series03-dino-tomic-green",
+      "sampleId": "chest-accent",
+      "path": "/assets/user-variants/series03-dino-tomic-green/chest-accent.png",
+      "sha256": "a0654036f46505d5f97c3724e5873441dfb343412dfb51469f97e1c9ec411011"
+    },
+    {
+      "paletteId": "user-series03-dino-tomic-green",
+      "sampleId": "facial-tendrils",
+      "path": "/assets/user-variants/series03-dino-tomic-green/facial-tendrils.png",
+      "sha256": "d7b3631f470ff13191605e63255f27567eb4f8018fd3eafdf017c378be8f96bf"
+    },
+    {
+      "paletteId": "user-series03-red-open-face-statue",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-red-open-face-statue/upper-arm-front.png",
+      "sha256": "117b11b11e854c30640d128c6fba1258915693a5627406448dc45f931e03872b"
+    },
+    {
+      "paletteId": "user-series03-red-open-face-statue",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-red-open-face-statue/dreads.png",
+      "sha256": "f711cb82f51928e07c2cc7231968d66b4786c5a39e1c7678b9ded7fc4cd8e5e7"
+    },
+    {
+      "paletteId": "user-series03-red-open-face-statue",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-red-open-face-statue/chest.png",
+      "sha256": "9d519aad83aa07b6c2e469d554c900cbfee787556064bfbc9d772881d0afea4d"
+    },
+    {
+      "paletteId": "user-series03-red-open-face-statue",
+      "sampleId": "neck-wrap",
+      "path": "/assets/user-variants/series03-red-open-face-statue/neck-wrap.png",
+      "sha256": "07b7b7766a32d139d44124b822172fe18fd9f9da727bc766f887b2d0c1ca151f"
+    },
+    {
+      "paletteId": "user-series03-red-open-face-statue",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-red-open-face-statue/belt.png",
+      "sha256": "f18c17430d48e35fa5899c4eabe97e97656096d3ebc84ff39895a3022954b1e7"
+    },
+    {
+      "paletteId": "user-series03-red-open-face-statue",
+      "sampleId": "chest-accent",
+      "path": "/assets/user-variants/series03-red-open-face-statue/chest-accent.png",
+      "sha256": "62913abb2ea081d8c928fa014939a38d08a0679abcb760668e2c5c58ce5b5156"
+    },
+    {
+      "paletteId": "user-series03-spiked-skull-bust",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-spiked-skull-bust/upper-arm-front.png",
+      "sha256": "a0f765cd83b8d5976bb2000b4a0216eb21b98971aebbfdab9f558d1e732500ba"
+    },
+    {
+      "paletteId": "user-series03-spiked-skull-bust",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-spiked-skull-bust/dreads.png",
+      "sha256": "b007dcc7faf09a7517e520ef856e61802cb6bd26bb72f4855d2214dc912dc12d"
+    },
+    {
+      "paletteId": "user-series03-spiked-skull-bust",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-spiked-skull-bust/mask.png",
+      "sha256": "8c3070b59634d77804e6dfa96eebdb88bac5a437d8161eada3cb3d621e31102a"
+    },
+    {
+      "paletteId": "user-series03-spiked-skull-bust",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-spiked-skull-bust/chest.png",
+      "sha256": "b8817174190454b580a977e5cdae2867be5132dd3e809e3aeccfd282ff5cc850"
+    },
+    {
+      "paletteId": "user-series03-spiked-skull-bust",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-spiked-skull-bust/belt.png",
+      "sha256": "c65034f425abba0c8f11762597ae7a97905aede4a574e516436c1a678bcf2811"
+    },
+    {
+      "paletteId": "user-series03-doomlabs-halfmask",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-doomlabs-halfmask/upper-arm-front.png",
+      "sha256": "3c4eea29b0aaa6b83851a34587ecd7d0356068c592a49232770ab3183f40b7a7"
+    },
+    {
+      "paletteId": "user-series03-doomlabs-halfmask",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-doomlabs-halfmask/dreads.png",
+      "sha256": "7bbda809aa4ba8a8f013730d3817358f8c1975641e9518207c771c8aa5fcdb45"
+    },
+    {
+      "paletteId": "user-series03-doomlabs-halfmask",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-doomlabs-halfmask/mask.png",
+      "sha256": "7d994ea82b9a7a82346d2d6f64c61149cc9ed4cd8115bf25479032802d4ba109"
+    },
+    {
+      "paletteId": "user-series03-doomlabs-halfmask",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-doomlabs-halfmask/chest.png",
+      "sha256": "4188ce5ca4da2207798830ca7459cc608e5784a397682760a721dc48f067562b"
+    },
+    {
+      "paletteId": "user-series03-doomlabs-halfmask",
+      "sampleId": "neck-wrap",
+      "path": "/assets/user-variants/series03-doomlabs-halfmask/neck-wrap.png",
+      "sha256": "4332ae71557f07b427a501bf7c363d29f3b549c3adaac3e8c0c23d30f4247c54"
+    },
+    {
+      "paletteId": "user-series03-doomlabs-halfmask",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-doomlabs-halfmask/belt.png",
+      "sha256": "c6588b50b069a6bcc78cba8a22be94e027c5065ebdccaaee8df6ee52ebdb5f16"
+    },
+    {
+      "paletteId": "user-series03-knapp-heavy-armor",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-knapp-heavy-armor/upper-arm-front.png",
+      "sha256": "c4d6e420d40e2ab473d361267469fd2fc78a28d6971b79bd9068ee4961144a07"
+    },
+    {
+      "paletteId": "user-series03-knapp-heavy-armor",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-knapp-heavy-armor/dreads.png",
+      "sha256": "080592ae5a04e9c2b987228eb37ba159950393302b4a69bc81b75f664fe8a25d"
+    },
+    {
+      "paletteId": "user-series03-knapp-heavy-armor",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-knapp-heavy-armor/mask.png",
+      "sha256": "86290c67058409207f4fa7c24d12af57209c11a040c1bc5f641d4fe46fde524e"
+    },
+    {
+      "paletteId": "user-series03-knapp-heavy-armor",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-knapp-heavy-armor/chest.png",
+      "sha256": "b8d0dddc68fd487b4a6add64eb52e32ef5abc6c91111a3808d8dc4d27d7d678f"
+    },
+    {
+      "paletteId": "user-series03-knapp-heavy-armor",
+      "sampleId": "neck-wrap",
+      "path": "/assets/user-variants/series03-knapp-heavy-armor/neck-wrap.png",
+      "sha256": "79e30069204e813ee033c833e8b27e8a369d2efef37402656de08196f7a5b91d"
+    },
+    {
+      "paletteId": "user-series03-knapp-heavy-armor",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-knapp-heavy-armor/belt.png",
+      "sha256": "d9cd3efe12e69f7cfcc389445804d8706d8d588323e2716b612632d96df9f9af"
+    },
+    {
+      "paletteId": "user-series03-ornate-gold-openhelm",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-ornate-gold-openhelm/upper-arm-front.png",
+      "sha256": "27b226e6a77d0044457e7085b7a97f0cc61c6d903b5499baa4f902d28ac1d89e"
+    },
+    {
+      "paletteId": "user-series03-ornate-gold-openhelm",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-ornate-gold-openhelm/dreads.png",
+      "sha256": "5b95f82eaf43313f2ee651fab6352affe6217009ed07d26ff6932341448579c0"
+    },
+    {
+      "paletteId": "user-series03-ornate-gold-openhelm",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-ornate-gold-openhelm/mask.png",
+      "sha256": "a7dc6e02bc10724025005ce3723459a583d2187170ea295831ed7ebb91332408"
+    },
+    {
+      "paletteId": "user-series03-ornate-gold-openhelm",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-ornate-gold-openhelm/chest.png",
+      "sha256": "f08ea0fc50ccb724d14f5409f380e402f2604be1c5da3e756237ec7a6722c9c9"
+    },
+    {
+      "paletteId": "user-series03-ornate-gold-openhelm",
+      "sampleId": "neck-wrap",
+      "path": "/assets/user-variants/series03-ornate-gold-openhelm/neck-wrap.png",
+      "sha256": "46e532142d3800cbdb9a35c2299b3239f6cc354a7a53cf013e5a10dd3d0a07bc"
+    },
+    {
+      "paletteId": "user-series03-ornate-gold-openhelm",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-ornate-gold-openhelm/belt.png",
+      "sha256": "f73202853c202ad8d7df6195046b2aa25597c216495af3906ba0193914d89aa6"
+    },
+    {
+      "paletteId": "user-series03-ornate-gold-openhelm",
+      "sampleId": "chest-accent",
+      "path": "/assets/user-variants/series03-ornate-gold-openhelm/chest-accent.png",
+      "sha256": "b403fbc3a1b7e93978a8919c513cdbf816fea891d444ba10e4201a1afd96fb76"
+    },
+    {
+      "paletteId": "user-series03-bone-shield-spear",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-bone-shield-spear/upper-arm-front.png",
+      "sha256": "415a5571edb96c227709240328bd5520ebaf97d1471f9a35d608555a82c5ee39"
+    },
+    {
+      "paletteId": "user-series03-bone-shield-spear",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-bone-shield-spear/dreads.png",
+      "sha256": "e735050014d7b247da13a30fa9321fa0c56e1a8326efa78ef8c2d61a5187d720"
+    },
+    {
+      "paletteId": "user-series03-bone-shield-spear",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-bone-shield-spear/mask.png",
+      "sha256": "34a1fa34b79f53056f53b2ffbecf0d78ffe1b0ffd215dfcbe48184c06d9f8100"
+    },
+    {
+      "paletteId": "user-series03-bone-shield-spear",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-bone-shield-spear/chest.png",
+      "sha256": "4b0e7ddcc9a615b998f97f7b62530a47733526f223156fb7b00ba49c9365a9c4"
+    },
+    {
+      "paletteId": "user-series03-bone-shield-spear",
+      "sampleId": "thigh-clothing-front",
+      "path": "/assets/user-variants/series03-bone-shield-spear/thigh-clothing-front.png",
+      "sha256": "55f0d78b46521954ee5d13240045784f10248437e6564f485027b652c023ab46"
+    },
+    {
+      "paletteId": "user-series03-bone-shield-spear",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-bone-shield-spear/belt.png",
+      "sha256": "2971625444972bad8e484dbc23dd0a0221b569f200fae11af0e09d7bae0a77b2"
+    },
+    {
+      "paletteId": "user-series03-bone-shield-spear",
+      "sampleId": "shield",
+      "path": "/assets/user-variants/series03-bone-shield-spear/shield.png",
+      "sha256": "45c7440dc78d22c47d449b6f41cddbced9380d3afce9bc938c86bb46685c1a6f"
+    },
+    {
+      "paletteId": "user-series03-feather-crown-warrior",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-feather-crown-warrior/upper-arm-front.png",
+      "sha256": "f409ede6556563d95e25d5602fbff387a04152f1f22d3e8719b7cc04742988a8"
+    },
+    {
+      "paletteId": "user-series03-feather-crown-warrior",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-feather-crown-warrior/dreads.png",
+      "sha256": "90668e66a529f01bb68b39cc1baed8c327e6140851d09f867d7eab1828113588"
+    },
+    {
+      "paletteId": "user-series03-feather-crown-warrior",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-feather-crown-warrior/mask.png",
+      "sha256": "ec1e11bed95edad856ea072654f89cc86137551790ef6f1b9af192071b65d1d8"
+    },
+    {
+      "paletteId": "user-series03-feather-crown-warrior",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-feather-crown-warrior/chest.png",
+      "sha256": "2c190170429a22ac67ff7627317a8390635b2bb5a033dd662007c17b34b0d744"
+    },
+    {
+      "paletteId": "user-series03-feather-crown-warrior",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-feather-crown-warrior/belt.png",
+      "sha256": "3917c9d5e4fec6ab2b409c0605542afad028831b4c3f26c225b699fd8a92fdbd"
+    },
+    {
+      "paletteId": "user-series03-feather-crown-warrior",
+      "sampleId": "head-crown",
+      "path": "/assets/user-variants/series03-feather-crown-warrior/head-crown.png",
+      "sha256": "3f9d2e19897d053ece16d6d848ff2fc8c0e5824b28b261a89b4dc7445554f9ef"
+    },
+    {
+      "paletteId": "user-series03-gold-trophy-red-cape",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-gold-trophy-red-cape/upper-arm-front.png",
+      "sha256": "ad2515064807bcff306725b29b35fb49b5869715d7f33bb953410d6127789783"
+    },
+    {
+      "paletteId": "user-series03-gold-trophy-red-cape",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-gold-trophy-red-cape/dreads.png",
+      "sha256": "937bde877a121fb3ab36dff87f8adcffafd5b19adb97c8b47a29294048c377a1"
+    },
+    {
+      "paletteId": "user-series03-gold-trophy-red-cape",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-gold-trophy-red-cape/chest.png",
+      "sha256": "ee8261f4bc37c006a76df962b0599608f22dd2f7e9a6d729f6842e4adbcee4c5"
+    },
+    {
+      "paletteId": "user-series03-gold-trophy-red-cape",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-gold-trophy-red-cape/loincloth.png",
+      "sha256": "2df018d4a2f8682b793f61f8a1e13ec8f16aeaece4f4d89343fa562fa516f199"
+    },
+    {
+      "paletteId": "user-series03-gold-trophy-red-cape",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-gold-trophy-red-cape/belt.png",
+      "sha256": "ba6f248e8c977a0c339cce431936b62ebb6ac239319be9bfc44401b15db61ea3"
+    },
+    {
+      "paletteId": "user-series03-gold-trophy-red-cape",
+      "sampleId": "cape",
+      "path": "/assets/user-variants/series03-gold-trophy-red-cape/cape.png",
+      "sha256": "8e83b87403472717310ef5c9717e576721457f22e432ecc33712cb78e4e31395"
+    },
+    {
+      "paletteId": "user-series03-gold-trophy-red-cape",
+      "sampleId": "held-trophy",
+      "path": "/assets/user-variants/series03-gold-trophy-red-cape/held-trophy.png",
+      "sha256": "b25a7ba5c1a257c7cd90dadfa201d7f54cadef035005fd9f53a8ef4c99b49429"
+    },
+    {
+      "paletteId": "user-series03-xeno-ribbed-hybrid",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-front.png",
+      "sha256": "5871b125b588077a4d7efbb62367a5d5c970792b8270e1d1acf7dd5c82db265a"
+    },
+    {
+      "paletteId": "user-series03-xeno-ribbed-hybrid",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-xeno-ribbed-hybrid/dreads.png",
+      "sha256": "d64150c4bd657a5528fd3f3e8f95e6b93d376cc28353d7827be4cc5efabe1ebf"
+    },
+    {
+      "paletteId": "user-series03-xeno-ribbed-hybrid",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-xeno-ribbed-hybrid/chest.png",
+      "sha256": "90e21cb7749d4b1a3f46f344f08c3b0e4435bcd942f186af8e6d0bc7965615ec"
+    },
+    {
+      "paletteId": "user-series03-xeno-ribbed-hybrid",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series03-xeno-ribbed-hybrid/backpack.png",
+      "sha256": "77f443517482758fb395a248a815b8fe1975421086a8af3848c5e9c52d605a2f"
+    },
+    {
+      "paletteId": "user-series03-xeno-ribbed-hybrid",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-xeno-ribbed-hybrid/belt.png",
+      "sha256": "4be549020f27336f5b9c6e3a1b1fce16febf9ab42ff72a6899097a8ebdab44b7"
+    },
+    {
+      "paletteId": "user-series03-xeno-ribbed-hybrid",
+      "sampleId": "tail",
+      "path": "/assets/user-variants/series03-xeno-ribbed-hybrid/tail.png",
+      "sha256": "189f0712a8ec8a524d2a6fffc028aeef847bcd4efa6bc69b99db4de61840545f"
+    },
+    {
+      "paletteId": "user-series03-crescent-crown-turquoise",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-crescent-crown-turquoise/upper-arm-front.png",
+      "sha256": "4649e87022588ef5318a476222259b678aff2149b140d85452352520b9f6ece9"
+    },
+    {
+      "paletteId": "user-series03-crescent-crown-turquoise",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-crescent-crown-turquoise/dreads.png",
+      "sha256": "44754aa8ce81419ad8ae0f11fb44d62ffe06ec621daeb0a58cde9d98f21222f6"
+    },
+    {
+      "paletteId": "user-series03-crescent-crown-turquoise",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-crescent-crown-turquoise/mask.png",
+      "sha256": "19c07c9f2be27e6b946dd824050b5b141ac562d9764041843ebb57048e058e25"
+    },
+    {
+      "paletteId": "user-series03-crescent-crown-turquoise",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-crescent-crown-turquoise/chest.png",
+      "sha256": "1cc7fcb1c674f5feb51dccc8a4c9feef5ef2993402d191cc4bd06d70dac5a24c"
+    },
+    {
+      "paletteId": "user-series03-crescent-crown-turquoise",
+      "sampleId": "neck-wrap",
+      "path": "/assets/user-variants/series03-crescent-crown-turquoise/neck-wrap.png",
+      "sha256": "d95b1496907550731ed03ba22a3eccf7ca2f4385849d6dd4eb584c8a86f9da88"
+    },
+    {
+      "paletteId": "user-series03-crescent-crown-turquoise",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-crescent-crown-turquoise/belt.png",
+      "sha256": "4b5477086f13c228bfe566633a62eed312d2c1cc7d16d4c7ca6916ce505b0c79"
+    },
+    {
+      "paletteId": "user-series03-spotted-ivory-gold-statue",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-spotted-ivory-gold-statue/upper-arm-front.png",
+      "sha256": "2955817ab65a3c881574aca3bd7467f0fe855d27df20c570fe1a67aeda2f5768"
+    },
+    {
+      "paletteId": "user-series03-spotted-ivory-gold-statue",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-spotted-ivory-gold-statue/dreads.png",
+      "sha256": "6c4b16747b2b6ba52a306b09f213cfcc74815f28daea7c3ebfeb5249c39f8a30"
+    },
+    {
+      "paletteId": "user-series03-spotted-ivory-gold-statue",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-spotted-ivory-gold-statue/mask.png",
+      "sha256": "b94ae569e836d71f5683102093f516e08261b16c30d1e61f3e06796364acfcac"
+    },
+    {
+      "paletteId": "user-series03-spotted-ivory-gold-statue",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-spotted-ivory-gold-statue/chest.png",
+      "sha256": "9f531503b61f2746d66b9eead24a365a094c22103ce19f5c8ebe613b357d50f5"
+    },
+    {
+      "paletteId": "user-series03-spotted-ivory-gold-statue",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-spotted-ivory-gold-statue/belt.png",
+      "sha256": "1a54ebe250fd7a3008ad9021de73a2f7fab9e7316795eb2bedd8d9718540c40b"
+    },
+    {
+      "paletteId": "user-series03-wide-bone-hat",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-wide-bone-hat/upper-arm-front.png",
+      "sha256": "7e6a01af2aa0eb9ba1d8ea11194b621156abbadadd4c04abe041098013dfdc39"
+    },
+    {
+      "paletteId": "user-series03-wide-bone-hat",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-wide-bone-hat/dreads.png",
+      "sha256": "59fa045acd95e6cbe8abcd8006aa025b14118aff786a634f9cc4d7bc5ea40cb0"
+    },
+    {
+      "paletteId": "user-series03-wide-bone-hat",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-wide-bone-hat/mask.png",
+      "sha256": "10e86b1710179dff7a6e7474da709df88240f6620577bb75866e508ff76fd2fb"
+    },
+    {
+      "paletteId": "user-series03-wide-bone-hat",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-wide-bone-hat/chest.png",
+      "sha256": "6baaf385a9e586dc2707495220b260455e850f770bbd59de418ad60f43fbde2f"
+    },
+    {
+      "paletteId": "user-series03-wide-bone-hat",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-wide-bone-hat/belt.png",
+      "sha256": "45ec57cc32ec9ac20dbcd7218f44b6c0ac42d4cf16020c212f8aa8377f74b83b"
+    },
+    {
+      "paletteId": "user-series03-wide-bone-hat",
+      "sampleId": "head-crown",
+      "path": "/assets/user-variants/series03-wide-bone-hat/head-crown.png",
+      "sha256": "4c50342fd64e2b70550eb14870d26669a2c83182c3092447410b9deea38ab51e"
+    },
+    {
+      "paletteId": "user-series03-white-mask-red-streaks",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/series03-white-mask-red-streaks/upper-arm-front.png",
+      "sha256": "4a75fa1c93b942b737beabc35f0df59eb8653d5e0ff1d8949bec807d2923d496"
+    },
+    {
+      "paletteId": "user-series03-white-mask-red-streaks",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-white-mask-red-streaks/dreads.png",
+      "sha256": "4f14b8afcb7c13944e642f1ec644ed530c65ec9f4751e8aaf3ac391c7a0bc7ae"
+    },
+    {
+      "paletteId": "user-series03-white-mask-red-streaks",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-white-mask-red-streaks/mask.png",
+      "sha256": "d71fcf74951b7ce7b1e7fef75e20877f6514a1719affefd6e64e284fb6c341fe"
+    },
+    {
+      "paletteId": "user-series03-white-mask-red-streaks",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-white-mask-red-streaks/chest.png",
+      "sha256": "19d338b082a1e1a647b8915620a78c989b63b053b4e055025fd5eebf60898dea"
+    },
+    {
+      "paletteId": "user-series03-white-mask-red-streaks",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-white-mask-red-streaks/belt.png",
+      "sha256": "d3b9cf1f689b81225fc819173d1e7171c7f5f252aff672fc5ea77be75d41493a"
+    },
+    {
+      "paletteId": "user-series02-masks",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-masks/predator-skull.png",
+      "sha256": "ed9f20f89869580ec32e5c8be9439070ec0e2b319b6310b042e90d35be1dd4be"
+    },
+    {
+      "paletteId": "user-series02-radiant-equipment",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series02-radiant-equipment/dreads.png",
+      "sha256": "201d21e25ae3abc764e4467a784cd1f95ce8d3b647126219e01e3202e0e54217"
+    },
+    {
+      "paletteId": "user-series02-radiant-equipment",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series02-radiant-equipment/mask.png",
+      "sha256": "166738c9fed63a42957871d60d9accf0431035096283e5529ead2a475a9cf594"
+    },
+    {
+      "paletteId": "user-series02-radiant-equipment",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series02-radiant-equipment/chest.png",
+      "sha256": "e0b19b09fa6e64adf16da497cb4f65f9177445f6767095c64bc73a8afc46f988"
+    },
+    {
+      "paletteId": "user-series02-radiant-equipment",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series02-radiant-equipment/loincloth.png",
+      "sha256": "423e721df7944537b6f8599830b59c93b01fe9a56b33331e33577f0becda689d"
+    },
+    {
+      "paletteId": "user-series02-radiant-equipment",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series02-radiant-equipment/belt.png",
+      "sha256": "27aeea8ca2550201ef9f62dcb5659112a72d2b0462807032996894a3471788d9"
+    },
+    {
+      "paletteId": "user-series03-black-bronze-biomask",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-black-bronze-biomask/mask.png",
+      "sha256": "37a8d8a98d08848dd179e8e34bcf5da251affa0cfda2077a3e60cc0f9cb23bea"
+    },
+    {
+      "paletteId": "user-series03-ivory-gold-engraved-mask",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-ivory-gold-engraved-mask/dreads.png",
+      "sha256": "7de59818d7dc172c28a132ad59fa02baf1c666716c4f935378e0665d189594f7"
+    },
+    {
+      "paletteId": "user-series03-ivory-gold-engraved-mask",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-ivory-gold-engraved-mask/mask.png",
+      "sha256": "aa2bc13d7aeb3b5d7ba533694892194448fa218a287564b2e9783b2549eb1a3c"
+    },
+    {
+      "paletteId": "user-series03-ivory-gold-engraved-mask",
+      "sampleId": "chest-accent",
+      "path": "/assets/user-variants/series03-ivory-gold-engraved-mask/chest-accent.png",
+      "sha256": "dc4cb8ff63174d024565471ab6d9623c779a0ade30cb9887299363e22f36e8e8"
+    },
+    {
+      "paletteId": "user-series03-white-slotted-tusk-mask",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-white-slotted-tusk-mask/dreads.png",
+      "sha256": "91145256eefd279290ab5ad211b97ee87e784d6c7faf73c99c90e96d479731e1"
+    },
+    {
+      "paletteId": "user-series03-white-slotted-tusk-mask",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-white-slotted-tusk-mask/mask.png",
+      "sha256": "37b3e797b740cf5c7d178c5167a19cccb90dc5eff7882bf41930080a10fe4dbc"
+    },
+    {
+      "paletteId": "user-series03-bronze-engraved-equipment",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-bronze-engraved-equipment/dreads.png",
+      "sha256": "9aa35783861d97c8e6e6fcb3341459ba03f36b9116055d536b5211281bae2eec"
+    },
+    {
+      "paletteId": "user-series03-bronze-engraved-equipment",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/series03-bronze-engraved-equipment/mask.png",
+      "sha256": "7abb9a782e7cc4ec1665b8e015a07e3979cebb0e7992db176f6fbcb68f647f8a"
+    },
+    {
+      "paletteId": "user-series03-bronze-engraved-equipment",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-bronze-engraved-equipment/chest.png",
+      "sha256": "19347f17b626241c1761e8c5617dba1c0580ea933418455e95719583de91eddd"
+    },
+    {
+      "paletteId": "user-series03-bronze-engraved-equipment",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-bronze-engraved-equipment/loincloth.png",
+      "sha256": "802d79d634a4c6e98a27ea7bca16f030e8f2c91fc9d324bb73b96f6407671dd8"
+    },
+    {
+      "paletteId": "user-series03-bronze-engraved-equipment",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/series03-bronze-engraved-equipment/backpack.png",
+      "sha256": "5ac32e0b404f86f7fb0ed5f1d209c2172874d4ad7c5071c3eef0034bbbe35536"
+    },
+    {
+      "paletteId": "user-series03-bronze-engraved-equipment",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-bronze-engraved-equipment/belt.png",
+      "sha256": "0560b5162c55556aa4f41f0eed59f879eed294335fccc7b73a09c8488295f12a"
+    },
+    {
+      "paletteId": "user-series03-green-chitin-warrior-equipment",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/series03-green-chitin-warrior-equipment/dreads.png",
+      "sha256": "51c9392592ca370c283ab0882075d69a808da336564d0ae3f59d54e5acde291b"
+    },
+    {
+      "paletteId": "user-series03-green-chitin-warrior-equipment",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/series03-green-chitin-warrior-equipment/chest.png",
+      "sha256": "046573a26644a2225dcafb50afbe6249af427e61902e921703f5f97f7ef5273a"
+    },
+    {
+      "paletteId": "user-series03-green-chitin-warrior-equipment",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/series03-green-chitin-warrior-equipment/loincloth.png",
+      "sha256": "9b0c27a7b1d19846a7c5871ac4fb88f6d69c4e3eb5dceb1d32bfa0980ba9cc4f"
+    },
+    {
+      "paletteId": "user-series03-green-chitin-warrior-equipment",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/series03-green-chitin-warrior-equipment/belt.png",
+      "sha256": "fe0ef30c0d7477717d2797939f2a2bedf40798076433c4bfc61e33288f4e15f2"
+    },
+    {
+      "paletteId": "user-series03-green-chitin-warrior-equipment",
+      "sampleId": "head-crown",
+      "path": "/assets/user-variants/series03-green-chitin-warrior-equipment/head-crown.png",
+      "sha256": "2eb7c6778cae701be54dd278f20314d69182aec1ed8e0a80ceafff0569d3e16c"
+    },
+    {
+      "paletteId": "material-phg-shatter-demon-study",
+      "path": "/game/assets/v113/phg/skin_shatter_demon_provisoire.png",
+      "sha256": "57e2a82635e48a58fcc248e57791fe35f5dc19fffd6d6b5961df88cf1dd211c0"
+    },
+    {
+      "paletteId": "material-phg-fine-net",
+      "path": "/game/assets/v113/phg/armor_filet_fin_noir_losanges.png",
+      "sha256": "38c40fffbe095e25ffeadf22c23bb85b3d7a721c73f4306b8d5ecf428632a23b"
+    },
+    {
+      "paletteId": "material-phg-samurai-red-lacquer",
+      "path": "/game/assets/v113/phg/armor_classe_samurai_laque_rouge_volutes.png",
+      "sha256": "7c52d1f8a69f4f4c3e4c10d66545ab35801b599a249941b4a3bfdacfe3e5a85d"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_alpha_ceinture_ivoire_cannelee",
+      "path": "/game/imports/v85/drive-latest/armor_classe_alpha_ceinture_ivoire_cannelee.png",
+      "sha256": "8adb8bc7f07862434f0d387d5f98cdb1f412a1f5af5a3e86c4dd7c9802e84d75"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_alpha_fibres_brun_noir",
+      "path": "/game/imports/v85/drive-latest/armor_classe_alpha_fibres_brun_noir.png",
+      "sha256": "9291827dbe1c13c8c8fb91b6ba535178aa22ad3b676bf599704286071491ad33"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_anubis_etoffe_claire",
+      "path": "/game/imports/v85/drive-latest/armor_classe_anubis_etoffe_claire.png",
+      "sha256": "084731210c8217eae6db6ba752a78656970a2e16613dfd82df063d29472b44fc"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_avp_cuir_noir",
+      "path": "/game/imports/v85/drive-latest/armor_classe_avp_cuir_noir.png",
+      "sha256": "56534c23427bac9a1144ece34041654157ed57bdaed2c63b0a222a717497377d"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_bionic_etoffe_gris",
+      "path": "/game/imports/v85/drive-latest/armor_classe_bionic_etoffe_gris.png",
+      "sha256": "249b1dbfc9c15860523d8e8438587744e4e0477f706f9e8d9753783737ea5189"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_cleopatra_etoffe_ivoire_ocre",
+      "path": "/game/imports/v85/drive-latest/armor_classe_cleopatra_etoffe_ivoire_ocre.png",
+      "sha256": "3365f57e08ee1db1b05ab41d410cc95e0c931f31b3711b34489e93e3baa7fdb5"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_emissary_toile_brune",
+      "path": "/game/imports/v85/drive-latest/armor_classe_emissary_toile_brune.png",
+      "sha256": "e9d60206ead77791402d6e331cbeda90496f2a2e61d2b6a000a86942862771e3"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_exiled_fibres_brun_sombre",
+      "path": "/game/imports/v85/drive-latest/armor_classe_exiled_fibres_brun_sombre.png",
+      "sha256": "43c77822bb2e68c53504f1ffc979ecc54efc12d28b6311b0503a208361eeb975"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_father_etoffe_bleu_ardoise",
+      "path": "/game/imports/v85/drive-latest/armor_classe_father_etoffe_bleu_ardoise.png",
+      "sha256": "71eb02da1a54077a0b619190a9edf9ff6b972943480f98d4196d370a91735868"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_father_tissu_gris_prune",
+      "path": "/game/imports/v85/drive-latest/armor_classe_father_tissu_gris_prune.png",
+      "sha256": "6eec28b1ead6294b50faf6949dc597e25b0031a61b7cf86ec975ca78efbfb33d"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_gladiator_cuir_grave",
+      "path": "/game/imports/v85/drive-latest/armor_classe_gladiator_cuir_grave.png",
+      "sha256": "43fd7d454d440f20a6fc95c4f17aba146c486e0b430425db8b56b50395c94840"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_gladiator_etoffe_bordeaux",
+      "path": "/game/imports/v85/drive-latest/armor_classe_gladiator_etoffe_bordeaux.png",
+      "sha256": "cc35d57dbca2e42675c7b0cf61d76ee58839f929a27518c2806ffa7388f5e560"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_jotun_sangle_brun_grave",
+      "path": "/game/imports/v85/drive-latest/armor_classe_jotun_sangle_brun_grave.png",
+      "sha256": "1f11210ae3cd14f14c8888eaea8e7f7473aeada79c58a8cdfdd5bc4b12ea2461"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_oni_tissu_anthracite",
+      "path": "/game/imports/v85/drive-latest/armor_classe_oni_tissu_anthracite.png",
+      "sha256": "22e671e54558b89279800c75e74a4d3f346e6208c34cf2f5fd0f551c20a9f7d2"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_pirate_cuir_brun_sombre",
+      "path": "/game/imports/v85/drive-latest/armor_classe_pirate_cuir_brun_sombre.png",
+      "sha256": "ef8679be00b5759075d573a01d2eee905ffa305d1efbafb3ceb7b6650efcf89e"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_pirate_etoffe_vert_sauge",
+      "path": "/game/imports/v85/drive-latest/armor_classe_pirate_etoffe_vert_sauge.png",
+      "sha256": "f1d2280aedd920fc69f8ab78bab6766b9c3696d0aecb22f556a6f2d5730a8d50"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_samurai_tressage_brun",
+      "path": "/game/imports/v85/drive-latest/armor_classe_samurai_tressage_brun.png",
+      "sha256": "f9aa5d03c4b7379810542704f770ef695590bec14658a651dd44d5762714e5d4"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_valkyrie_entrelacs_cuivres",
+      "path": "/game/imports/v85/drive-latest/armor_classe_valkyrie_entrelacs_cuivres.png",
+      "sha256": "88f301c8a080ade62d670a394f74e7835e3c2436a59e938a6f449d7b7cb1f013"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_viking_fourrure_gris_taupe",
+      "path": "/game/imports/v85/drive-latest/armor_classe_viking_fourrure_gris_taupe.png",
+      "sha256": "dd77e8ae8cadaf744bd785d3ddd826449096ea1a680492e7b312b9d67b541655"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_witch_etoffe_taupe_usee",
+      "path": "/game/imports/v85/drive-latest/armor_classe_witch_etoffe_taupe_usee.png",
+      "sha256": "bcbbcc45634f222f2d5a866f2fa8491ef41ce42b1e24a3f9a1448344551787da"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_wolf_cuir_brun_sangles",
+      "path": "/game/imports/v85/drive-latest/armor_classe_wolf_cuir_brun_sangles.png",
+      "sha256": "9d0a055d55b052ae1c1c36fe77f7fad899233a3f410488dd34c018e9e3775a13"
+    },
+    {
+      "paletteId": "material-phg-armor_classe_wolf_tablier_gris_brun",
+      "path": "/game/imports/v85/drive-latest/armor_classe_wolf_tablier_gris_brun.png",
+      "sha256": "f3a1dca7e4dabad3afd9c4b9cdf8279e86e144a7788ca3ae88ac92a5debeb328"
+    },
+    {
+      "paletteId": "material-phg-armor_epic_promo_2020",
+      "path": "/game/imports/v85/drive-latest/armor_epic_promo_2020.png",
+      "sha256": "7aa4825c222152b62f6f0b3533f630e9e68116bff7c5301f7d62ef5ea69cbe3f"
+    },
+    {
+      "paletteId": "material-phg-armor_filet_epais_brun_losanges",
+      "path": "/game/imports/v85/drive-latest/armor_filet_epais_brun_losanges.png",
+      "sha256": "dce76ab75b83975f5656035b69cc52767cd56ce5a7f7c261b3d05a68db913d15"
+    },
+    {
+      "paletteId": "material-phg-armor_playstation_promo_2019",
+      "path": "/game/imports/v85/drive-latest/armor_playstation_promo_2019.png",
+      "sha256": "5eabc02e7509863145a555bf13be339db3e312a7cd7ce82b56444fa7cb9f2e0e"
+    },
+    {
+      "paletteId": "material-phg-dread_anubis_gris_motif_ecaille",
+      "path": "/game/imports/v85/drive-latest/dread_anubis_gris_motif_ecaille.png",
+      "sha256": "de67426c56e2227e8bffc04d5186b7fdfd3d4683fca7f64fa9bfc17a07739b7f"
+    },
+    {
+      "paletteId": "material-phg-dread_exalted_noir_annele_fin",
+      "path": "/game/imports/v85/drive-latest/dread_exalted_noir_annele_fin.png",
+      "sha256": "76078c6c44c6738c7ef18a1c860d787d303bf46212e265b299479c39d46de730"
+    },
+    {
+      "paletteId": "material-phg-skin_classe_captured_base_observee",
+      "path": "/game/imports/v85/drive-latest/skin_classe_captured_base_observee.png",
+      "sha256": "788f37e34a76624563a41f21d2f73175d84773f7060cd81b3a091b94b193db4b"
+    },
+    {
+      "paletteId": "material-phg-skin_classe_cityhunter97_sector_provisoire",
+      "path": "/game/imports/v85/drive-latest/skin_classe_cityhunter97_sector_provisoire.png",
+      "sha256": "7d4c391fa182eefd2cfb85c7a9225e163b8c84f7ab1e13b6ae55d01244d0a6c6"
+    },
+    {
+      "paletteId": "material-phg-skin_classe_cityhunter97_tract_provisoire",
+      "path": "/game/imports/v85/drive-latest/skin_classe_cityhunter97_tract_provisoire.png",
+      "sha256": "9be1d084acc46e4061f87f81e2e4fa4d9af29278ac5456edc7702fbf5cc9f9db"
+    },
+    {
+      "paletteId": "material-phg-skin_classe_cityhunter97_ward_provisoire",
+      "path": "/game/imports/v85/drive-latest/skin_classe_cityhunter97_ward_provisoire.png",
+      "sha256": "15ba6f69cf9d0a8e9c9d29d5df24764f821d08ffe51344e8a4f7d52923e923b9"
+    },
+    {
+      "paletteId": "material-phg-skin_classe_cleopatra_base_observee",
+      "path": "/game/imports/v85/drive-latest/skin_classe_cleopatra_base_observee.png",
+      "sha256": "1ffdc69f4baf137f31a0c6e0dc9ec4affadeae0c3bd86aa394c87ec45cd405a2"
+    },
+    {
+      "paletteId": "material-phg-skin_classe_exiled_base_observee",
+      "path": "/game/imports/v85/drive-latest/skin_classe_exiled_base_observee.png",
+      "sha256": "c05154dce22df3d2859bac6fe56a6648921c61c82f35336d549a3a4b8765abff"
+    },
+    {
+      "paletteId": "material-phg-skin_classe_samurai_base_observee",
+      "path": "/game/imports/v85/drive-latest/skin_classe_samurai_base_observee.png",
+      "sha256": "182b6418d7348fa64311433b6fca4b24764fbf929edbc462ce1a8adea3a9c287"
+    },
+    {
+      "paletteId": "material-phg-skin_classe_valkyrie_base_observee",
+      "path": "/game/imports/v85/drive-latest/skin_classe_valkyrie_base_observee.png",
+      "sha256": "31fb479f4887fc0d4bf02743336f7048fa85411f876347d77a41fac94995eba4"
+    },
+    {
+      "paletteId": "material-phg-skin_classe_viking_base_observee",
+      "path": "/game/imports/v85/drive-latest/skin_classe_viking_base_observee.png",
+      "sha256": "668a5bdac8a0419da7e9ffdbf091f702567615641bfe545037df86d08f17a1e4"
+    },
+    {
+      "paletteId": "material-phg-skin_default_epic_exclusive",
+      "path": "/game/imports/v85/drive-latest/skin_default_epic_exclusive.png",
+      "sha256": "af6ee1f4002bfde74fed259e01f5f74ef5f72dbf7d1c413392caf7d79ac54bd5"
+    },
+    {
+      "paletteId": "material-phg-skin_default_ps_exclusive",
+      "path": "/game/imports/v85/drive-latest/skin_default_ps_exclusive.png",
+      "sha256": "efe324fa23336fdb6d596099429baa68267e5c17f9ea7a25b61bc3e28f0a4f70"
+    },
+    {
+      "paletteId": "material-phg-skin_shatter_demon_revision_mrblack",
+      "path": "/game/imports/v85/drive-latest/skin_shatter_demon_revision_mrblack.png",
+      "sha256": "7f12608f61698c61e8b90cae03854bf318aacb2173054b41ab5f6ffcb43f9626"
+    },
+    {
+      "paletteId": "material-phg-study-v125-jungle87_wasteland",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 0,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-elder_ancient",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 1,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-jungle87_undergrowth",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 2,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-jungle87_badland",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 0,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-jungle87_quagmire",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 1,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-elder_relic",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 2,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-elder_primeval",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 0,
+        "row": 2
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-elder_stoic",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 1,
+        "row": 2
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-city97_sector",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 2,
+        "row": 2
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-city97_ward",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 0,
+        "row": 3
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-city97_tract",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 1,
+        "row": 3
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v125-feral_post_3_6_default",
+      "path": "/game/assets/v125/phg-studies/atlas.webp",
+      "sha256": "d912467995891fac85304aa6d69853d6a2ed77b7efade77f76ba23fe475664da",
+      "atlas": {
+        "columns": 3,
+        "rows": 4,
+        "column": 2,
+        "row": 3
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v126-father_armor_2026_study",
+      "path": "/game/assets/v126/phg-recent/atlas.webp",
+      "sha256": "7a337cad2bd818b77d1ff5d8a67745f7fdca843607f177fee8a788653a09ec05",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 0,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v126-jotun_skin_2026_study",
+      "path": "/game/assets/v126/phg-recent/atlas.webp",
+      "sha256": "7a337cad2bd818b77d1ff5d8a67745f7fdca843607f177fee8a788653a09ec05",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 1,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v126-oni_armor_2025_study",
+      "path": "/game/assets/v126/phg-recent/atlas.webp",
+      "sha256": "7a337cad2bd818b77d1ff5d8a67745f7fdca843607f177fee8a788653a09ec05",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 0,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v126-witch_outfit_2025_study",
+      "path": "/game/assets/v126/phg-recent/atlas.webp",
+      "sha256": "7a337cad2bd818b77d1ff5d8a67745f7fdca843607f177fee8a788653a09ec05",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 1,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v127-aurora",
+      "path": "/game/assets/v127/phg-historical/atlas.webp",
+      "sha256": "8be3538f63b9ff4b990361f603d57f91040f3039c4c9c45486409224c17b4e2c",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 0,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v127-terror",
+      "path": "/game/assets/v127/phg-historical/atlas.webp",
+      "sha256": "8be3538f63b9ff4b990361f603d57f91040f3039c4c9c45486409224c17b4e2c",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 1,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v127-slice",
+      "path": "/game/assets/v127/phg-historical/atlas.webp",
+      "sha256": "8be3538f63b9ff4b990361f603d57f91040f3039c4c9c45486409224c17b4e2c",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 0,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v127-virus",
+      "path": "/game/assets/v127/phg-historical/atlas.webp",
+      "sha256": "8be3538f63b9ff4b990361f603d57f91040f3039c4c9c45486409224c17b4e2c",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 1,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v128-exiled-marbled-bronze",
+      "path": "/game/assets/v128/phg-platform/atlas.webp",
+      "sha256": "7ea43242987fe99abaae5cbe884ce7f428be586543f48fd9221fcd197654933a",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 0,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v128-steam-light-metal",
+      "path": "/game/assets/v128/phg-platform/atlas.webp",
+      "sha256": "7ea43242987fe99abaae5cbe884ce7f428be586543f48fd9221fcd197654933a",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 1,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v128-epic-copper",
+      "path": "/game/assets/v128/phg-platform/atlas.webp",
+      "sha256": "7ea43242987fe99abaae5cbe884ce7f428be586543f48fd9221fcd197654933a",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 0,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v128-playstation-graphite",
+      "path": "/game/assets/v128/phg-platform/atlas.webp",
+      "sha256": "7ea43242987fe99abaae5cbe884ce7f428be586543f48fd9221fcd197654933a",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 1,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v129-mottle_dread_skin",
+      "path": "/game/assets/v129/phg-patches/atlas.webp",
+      "sha256": "4eac66e3dc679a207791f8d10d1ca75970a61db0c5c20b3547d52b91833d6b8f",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 0,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v129-gator_waves_skin",
+      "path": "/game/assets/v129/phg-patches/atlas.webp",
+      "sha256": "4eac66e3dc679a207791f8d10d1ca75970a61db0c5c20b3547d52b91833d6b8f",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 1,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v129-tank_predlock_surface",
+      "path": "/game/assets/v129/phg-patches/atlas.webp",
+      "sha256": "4eac66e3dc679a207791f8d10d1ca75970a61db0c5c20b3547d52b91833d6b8f",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 0,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v131-alpha-ogre-biomask",
+      "path": "/game/assets/v129/phg-patches/atlas.webp",
+      "sha256": "4eac66e3dc679a207791f8d10d1ca75970a61db0c5c20b3547d52b91833d6b8f",
+      "atlas": {
+        "columns": 2,
+        "rows": 2,
+        "column": 1,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v132-requiem",
+      "path": "/game/assets/v132/phg-biomask/atlas.webp",
+      "sha256": "1606b3f815acf465e71ab0dd99a92e668c8eec1bbd306c31b2f45c6832a1084c",
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "column": 0,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v132-nova",
+      "path": "/game/assets/v132/phg-biomask/atlas.webp",
+      "sha256": "1606b3f815acf465e71ab0dd99a92e668c8eec1bbd306c31b2f45c6832a1084c",
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "column": 1,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v132-instinct",
+      "path": "/game/assets/v132/phg-biomask/atlas.webp",
+      "sha256": "1606b3f815acf465e71ab0dd99a92e668c8eec1bbd306c31b2f45c6832a1084c",
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "column": 2,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v132-glypic",
+      "path": "/game/assets/v132/phg-biomask/atlas.webp",
+      "sha256": "1606b3f815acf465e71ab0dd99a92e668c8eec1bbd306c31b2f45c6832a1084c",
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "column": 3,
+        "row": 0
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v132-tyrant",
+      "path": "/game/assets/v132/phg-biomask/atlas.webp",
+      "sha256": "1606b3f815acf465e71ab0dd99a92e668c8eec1bbd306c31b2f45c6832a1084c",
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "column": 0,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v132-warlord",
+      "path": "/game/assets/v132/phg-biomask/atlas.webp",
+      "sha256": "1606b3f815acf465e71ab0dd99a92e668c8eec1bbd306c31b2f45c6832a1084c",
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "column": 1,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "material-phg-study-v132-paroxysm",
+      "path": "/game/assets/v132/phg-biomask/atlas.webp",
+      "sha256": "1606b3f815acf465e71ab0dd99a92e668c8eec1bbd306c31b2f45c6832a1084c",
+      "atlas": {
+        "columns": 4,
+        "rows": 2,
+        "column": 2,
+        "row": 1
+      }
+    },
+    {
+      "paletteId": "archive-skin_classic_base",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classic_base.png",
+      "sha256": "e072ba7e2528ff747a49df5e4c877797f20f4be040fd9da7f5b452f819a48e57"
+    },
+    {
+      "paletteId": "archive-skin_classic_blood",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classic_blood.png",
+      "sha256": "5d86c9b5ed3e1d733d7df8ec4082ea427a0a65bb6aa89408c1e3ea54ac92275b"
+    },
+    {
+      "paletteId": "archive-skin_classic_swatch02",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classic_swatch02.png",
+      "sha256": "9638a9294b04203aa48b22a40f4ef0d5c86f732ed98b4c1307f93f1787716935"
+    },
+    {
+      "paletteId": "archive-skin_classic_swatch03",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classic_swatch03.png",
+      "sha256": "2a6bed0fcc8a92c49c10ae677fe14db7785a6687d409128f973b65c80a71a4c3"
+    },
+    {
+      "paletteId": "archive-skin_classic_swatch04",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classic_swatch04.png",
+      "sha256": "7312c6664443ee541eba25083556bec2478cd5f17c7389270ef269496b5e6fe8"
+    },
+    {
+      "paletteId": "archive-skin_classic_swatch05",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classic_swatch05.png",
+      "sha256": "549d11ec4f964ce0e6ab366ee14e7b2cdbf0d890cbc10a8e3f827bef05dd1e9d"
+    },
+    {
+      "paletteId": "archive-skin_classic_swatch07",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classic_swatch07.png",
+      "sha256": "b728ae297ef3a3faf725ef6c7415ec94ab4ad9dc84a7f5f8e1f747239eb995a5"
+    },
+    {
+      "paletteId": "archive-skin_classic_swatch08",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classic_swatch08.png",
+      "sha256": "631a76d1f57c2637a3620d7ba0bcc775b28f4a6f8ad221b1acd1f8ace64bfd10"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch01",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch01.png",
+      "sha256": "f1fc225016386a387b68090ff64b9585f0ae6d6db302f915d76ae32a38c27cec"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch02",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch02.png",
+      "sha256": "e34b908eedc324ff486ab33124cb16f4dd05e9800759e7c4d7f09cf87eb73a32"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch03",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch03.png",
+      "sha256": "3bd152c7cd0ab2ab0de859b85cb7ce9cda6ad8c63b24d9d085c7187c30d8dcd3"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch04",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch04.png",
+      "sha256": "743f49ec2b893d53e75934106e821a5cdc86774aa7258b4c082596ac2cd04b82"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch05",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch05.png",
+      "sha256": "6a8f5dc3b000ef3b6fbbb4b9cf11e7b8cb2a56bcec184f44229e6c9ace1e7a0d"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch06",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch06.png",
+      "sha256": "ee4ffa21a65c66273b3a1e43f2fe2e4f2f2a930b8de8b4a9818d80e93726933f"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch07",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch07.png",
+      "sha256": "2d34e8dec1fdf982e8bb4b7a10244dda04dda7780bc94fd958709408eb65f590"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch08",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch08.png",
+      "sha256": "c97adcc7f80d55d6d5204b9b3b7e66baa60103e8efd7c8ac22e362a64e3e7880"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch09",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch09.png",
+      "sha256": "b8f8d6b106c99df921ca500e5410af9070e2d2c5186449f63976f30a95dbc8e2"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch10",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch10.png",
+      "sha256": "fed2f0889463345151895d1cd6cfcc6bd9174cc83151302e4163a6138259764e"
+    },
+    {
+      "paletteId": "archive-skin_default_swatch11",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_swatch11.png",
+      "sha256": "b7d3d644de73bcf591934120f6259ee6395fa77de85711594821755779695b55"
+    },
+    {
+      "paletteId": "archive-skin_gator_swatch01",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_gator_swatch01.png",
+      "sha256": "bb56bcd070d5fce1b8a14a8159b5498f13faa5c68d78111da8c8c917bd3dce0a"
+    },
+    {
+      "paletteId": "archive-skin_gator_swatch02",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_gator_swatch02.png",
+      "sha256": "80d6347db31fc225043806dc2bf243fd8e1ee4c3cf84632902fbf929c0419e8b"
+    },
+    {
+      "paletteId": "archive-skin_gator_swatch03",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_gator_swatch03.png",
+      "sha256": "5a8e99ae39b8cb42ed115896f8a39458b594c8d59e9c36013c2a136b937193c7"
+    },
+    {
+      "paletteId": "archive-skin_gator_swatch04",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_gator_swatch04.png",
+      "sha256": "8d0b07d776431126ab7031e946382eff01ed6403ebecb96e6b6f18c812b1ffda"
+    },
+    {
+      "paletteId": "archive-skin_gator_swatch05",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_gator_swatch05.png",
+      "sha256": "49affc3fbfee20c6950a9ea799c0bedaaee1b4752fd1e7a837bbe07996f4b796"
+    },
+    {
+      "paletteId": "archive-skin_gator_swatch06",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_gator_swatch06.png",
+      "sha256": "f355b83cc0171ea24b6f917e5c6312ca1a77683a444f807ffabf51ef10a1ceb3"
+    },
+    {
+      "paletteId": "archive-skin_gator_swatch07",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_gator_swatch07.png",
+      "sha256": "54b644c141392419cdf3af0c1b182e2fbf6999e40f77dfd7495c48a6d7573cda"
+    },
+    {
+      "paletteId": "archive-skin_gator_swatch08",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_gator_swatch08.png",
+      "sha256": "fd252844ae9d2c921670c48a2512a81b3cb1a64572a1785375a564de856a8992"
+    },
+    {
+      "paletteId": "archive-skin_mottle_swatch01",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_mottle_swatch01.png",
+      "sha256": "304471fa16498d344e25753042bb69f3a051b41f439e7c27a8c586aa35441526"
+    },
+    {
+      "paletteId": "archive-skin_mottle_swatch02",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_mottle_swatch02.png",
+      "sha256": "dc756e331e5bc867b007853a5759a394c5321452ca78721929afe6cf9bc56b80"
+    },
+    {
+      "paletteId": "archive-skin_mottle_swatch03",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_mottle_swatch03.png",
+      "sha256": "3eff65ac2a732eecddba87a2e587adf2c83d347ff9748eb9afa2de520e085ab5"
+    },
+    {
+      "paletteId": "archive-skin_mottle_swatch04",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_mottle_swatch04.png",
+      "sha256": "27884bfcd254f0fb9d1408879c239be13ba853685ba3626f40b93bdd8052faf3"
+    },
+    {
+      "paletteId": "archive-skin_mottle_swatch05",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_mottle_swatch05.png",
+      "sha256": "d82f27562cc6701ed6e55b4e03ceccbaf41706c66fd1da9d02c6c7aa1ea7349b"
+    },
+    {
+      "paletteId": "archive-skin_mottle_swatch06",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_mottle_swatch06.png",
+      "sha256": "ed484546fdcea0782a40d9e04165369c1687280e38620955b65ea3bf22f336cf"
+    },
+    {
+      "paletteId": "archive-skin_mottle_swatch07",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_mottle_swatch07.png",
+      "sha256": "4ef9a292f682f7eaf7c0a19b98143e50c07aac7a53e5b50580b42e31bf130d1b"
+    },
+    {
+      "paletteId": "archive-skin_mottle_swatch08",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_mottle_swatch08.png",
+      "sha256": "d5becfd6da02da90f00f097b33a5058e66acddbe3f456a767d4e8c4945473cb3"
+    },
+    {
+      "paletteId": "archive-skin_raptor_fierce",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_raptor_fierce.png",
+      "sha256": "201e95853e883e9efc00256ae8fb36d220ad737ae6f949fb1f82bfb064acaf69"
+    },
+    {
+      "paletteId": "archive-skin_raptor_nuke",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_raptor_nuke.png",
+      "sha256": "d53b7eec9c16f9659a67479b771e7464498fe086c19e96c48a06784d3434a1dc"
+    },
+    {
+      "paletteId": "archive-skin_raptor_swatch01",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_raptor_swatch01.png",
+      "sha256": "b45b6797d4054f97d86ea1b71e306454f55703f8941d7f3f71035d879e36417a"
+    },
+    {
+      "paletteId": "archive-skin_raptor_swatch02",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_raptor_swatch02.png",
+      "sha256": "936e81ad1ca176c74f678cf132885c66e1a3d6c8f5dbcfc0179d123960c3b07d"
+    },
+    {
+      "paletteId": "archive-skin_raptor_swatch04",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_raptor_swatch04.png",
+      "sha256": "8b69db24f8e4a0b7b701f1280d72e2589ccb16afe3f1c102ba6815a1b62115e4"
+    },
+    {
+      "paletteId": "archive-skin_raptor_swatch05",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_raptor_swatch05.png",
+      "sha256": "5a0684cab9766d99ce566b30ea0867b69c716369c201a0e867a6a528a2499b07"
+    },
+    {
+      "paletteId": "archive-skin_raptor_swatch07",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_raptor_swatch07.png",
+      "sha256": "cb3663fe68ed628b69524432808ee52b43b983d5bf876cdf7b7d263bff67d233"
+    },
+    {
+      "paletteId": "archive-skin_raptor_swatch08",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_raptor_swatch08.png",
+      "sha256": "6c61322fea99aca5d2e3b393c52b1bae125841c6f81e746a45a7de7d22b61508"
+    },
+    {
+      "paletteId": "archive-skin_shatter_swatch01",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_shatter_swatch01.png",
+      "sha256": "e2452619696a2a33f088f0e96b444dfcc632d281f783474609f1b9cf214a3342"
+    },
+    {
+      "paletteId": "archive-skin_shatter_swatch02",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_shatter_swatch02.png",
+      "sha256": "b90dd36cf433011b2f60c33591fc3d1cbc20a4b4569ac76c48a5881c1e210b41"
+    },
+    {
+      "paletteId": "archive-skin_shatter_swatch03",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_shatter_swatch03.png",
+      "sha256": "ce44556012ab721e979490d17e10373e818da390f5efdd2c4878077fdc5bbf59"
+    },
+    {
+      "paletteId": "archive-skin_shatter_swatch04",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_shatter_swatch04.png",
+      "sha256": "9097704c01e2eb5f2e3caca1d8ee532a5364239c864a140e365b948541f1ea5c"
+    },
+    {
+      "paletteId": "archive-skin_shatter_swatch05",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_shatter_swatch05.png",
+      "sha256": "6d3edfbbfcc1552765e164b20fed2241fa7238ac58ec78f91113eb6d022b1ac8"
+    },
+    {
+      "paletteId": "archive-skin_shatter_swatch06",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_shatter_swatch06.png",
+      "sha256": "7ee27769d43f95a85494f40a48e3e5b388d116cfb191cf0d7bdc3d9afe6c1368"
+    },
+    {
+      "paletteId": "archive-skin_shatter_swatch07",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_shatter_swatch07.png",
+      "sha256": "1cb8e3f179d389ef53e393d6986bd613f02914b0948014bb2a284aa055613a6a"
+    },
+    {
+      "paletteId": "archive-skin_shatter_swatch08",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_shatter_swatch08.png",
+      "sha256": "85ca78d1fb3daa90fdfbd98266825fd3a4a2c184d8c399a0d7f32c80d710febc"
+    },
+    {
+      "paletteId": "archive-dread_alpha_ashen",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_alpha_ashen.png",
+      "sha256": "0390cd04dd377ddce619ba2ee8b70bdebc949cf0222290da561464cbb18eebd8"
+    },
+    {
+      "paletteId": "archive-dread_alpha_hematic",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_alpha_hematic.png",
+      "sha256": "59b0b9f6f808b702c00783ef36171ee2f4e9b1ee0014462ed69f9a1d44aad4cc"
+    },
+    {
+      "paletteId": "archive-dread_alpha_ivoire",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_alpha_ivoire.png",
+      "sha256": "0fffec02778c9939417cc4df5d5c5f1dde9d089347ca621a511af64ab7fcc909"
+    },
+    {
+      "paletteId": "archive-dread_alpha_mire",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_alpha_mire.png",
+      "sha256": "34e40c45da6443f2deb85fcf0788842b9bdaf00349d90c055ff94447d6c732bd"
+    },
+    {
+      "paletteId": "archive-dread_alpha_primordial",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_alpha_primordial.png",
+      "sha256": "6ca5e982b667dd1a6288404cd06ab4cbfe7ab185cda73e40a708c8713f7538b7"
+    },
+    {
+      "paletteId": "archive-dread_annele_gris_noir",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_annele_gris_noir.png",
+      "sha256": "573771cd86e32f22717d57305c850270dec1610d41dbafc1906267eb8d827c90"
+    },
+    {
+      "paletteId": "archive-dread_bleu_gris_annele_noir",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_bleu_gris_annele_noir.png",
+      "sha256": "dedc7fecf46fb13cd0fd9b91c99dc2f2646d20caf3c1d19f6d6a98e2abd5f27e"
+    },
+    {
+      "paletteId": "archive-dread_brun",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_brun.png",
+      "sha256": "2f5aaa3d10343b827132760f86e71a7676a066bfb976cfc083336d87130c4557"
+    },
+    {
+      "paletteId": "archive-dread_default_charbon",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_default_charbon.png",
+      "sha256": "dc5c48761cf6533c36750f6567ca44f2f393c3446cba2297a2aed5d8da47b468"
+    },
+    {
+      "paletteId": "archive-dread_marbre_gris_noir",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_01_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_marbre_gris_noir.png",
+      "sha256": "0a0b2b1e1f9f5949be2648241dd957bbc802e9d87d180cc83dea9b731c944df8"
+    },
+    {
+      "paletteId": "archive-dread_marbre_orange_noir",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_marbre_orange_noir.png",
+      "sha256": "54931cd2fa7519a4b25a6ed43bc8546a03e562e5b19e463b41ef878b2829123b"
+    },
+    {
+      "paletteId": "archive-dread_marbre_vert_noir",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_marbre_vert_noir.png",
+      "sha256": "331dbde4f99943c0f4adf695b030599f66887dab897cc61633d43188054aec88"
+    },
+    {
+      "paletteId": "archive-dread_rouge_mouchete_noir",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_rouge_mouchete_noir.png",
+      "sha256": "25cf6b23215c6159ede39342ae49664503458d0088bb61cc77bede06e43992b3"
+    },
+    {
+      "paletteId": "archive-dread_vert",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_vert.png",
+      "sha256": "9bba74d78d3b394df86dc7f590a1cd9a0dbd8574f08fba5961694224f1228f19"
+    },
+    {
+      "paletteId": "archive-anneau_argent_brosse",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_argent_brosse.png",
+      "sha256": "5c1e0d62527fd5ae25746c9ebd99f7c605dc34c5c282dc0eaa0f44b79bbe799c"
+    },
+    {
+      "paletteId": "archive-anneau_bronze_vieilli",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_bronze_vieilli.png",
+      "sha256": "12a16f90127e4c7f7d651cf6c1745f6c83357731c8cac6c7209ab7568d5a1f91"
+    },
+    {
+      "paletteId": "archive-anneau_rouge_emaille",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_rouge_emaille.png",
+      "sha256": "331ea8d33f4e29758136b5428700e12cf8250283c613f959109031cc7fe9bfdb"
+    },
+    {
+      "paletteId": "archive-armure_01_gunmetal",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_01_gunmetal.png",
+      "sha256": "237164a1034541cbf445875565ebda6cc4e742c09678767f315dbed65c3d5f51"
+    },
+    {
+      "paletteId": "archive-armure_02_bronze",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_02_bronze.png",
+      "sha256": "96fe4b5d09012fe5d44929ee1e180cf5e68f40238eb224f84d3f92b9b9e9caec"
+    },
+    {
+      "paletteId": "archive-armure_03_golden",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_03_golden.png",
+      "sha256": "e8bfc9287982227dff79155a9e5908a2accdfe6e136fc53580146a89e48803f1"
+    },
+    {
+      "paletteId": "archive-armure_04_platinum",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_04_platinum.png",
+      "sha256": "37fa7f1fca6f1ad44b1e8e8a612ca9dd4a6747da522658035ee42bed278e6a87"
+    },
+    {
+      "paletteId": "archive-armure_05_obsidian",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_05_obsidian.png",
+      "sha256": "c69fb17f5fb3092054bc3dcd99875247a0532ffbd015ef3a54ac8262004f40dc"
+    },
+    {
+      "paletteId": "archive-armure_06_crimson",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_06_crimson.png",
+      "sha256": "ea3e1d85b3b6fe66260310fdf8ee7ac5537e44fd44c40d00e2f4642f1795ec34"
+    },
+    {
+      "paletteId": "archive-armure_07_sage",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_07_sage.png",
+      "sha256": "dff3710295982a06ff3a32fb5c24954c651453256e0e7f2dc92d13f8daad8b96"
+    },
+    {
+      "paletteId": "archive-armure_08_olive",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_08_olive.png",
+      "sha256": "e172b75863d2de12935976c2f9bad75de86e7a5859429b20915b15d9ffb3b411"
+    },
+    {
+      "paletteId": "archive-armure_09_vanadium",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_09_vanadium.png",
+      "sha256": "d83f0ca4038f61c30bc62677e29baab486642685b3e910333c5e177606c989a6"
+    },
+    {
+      "paletteId": "archive-armure_10_marine",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_10_marine.png",
+      "sha256": "ada015baea1c64ebe7ed64c41489020d64b14c322fb6f4cea5b3543dcac16e78"
+    },
+    {
+      "paletteId": "archive-skin_classe_junglehunter87_base_observee",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_junglehunter87_base_observee.png",
+      "sha256": "280ca9349a62243e6e43e114f76eb623a37765774e6ba815c0cf8a8cbf6967d3"
+    },
+    {
+      "paletteId": "archive-skin_classe_elder_base_observee",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_elder_base_observee.png",
+      "sha256": "71f39b180f0046f63816a264ff41df279d4e4b2dd4980f91c6e82ab9619cb01e"
+    },
+    {
+      "paletteId": "archive-skin_classe_alpha_default",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_alpha_default.png",
+      "sha256": "4a728f7dc942bfbe31c5e79884933ddf5969b164cfd34feecd551a0433ab5388"
+    },
+    {
+      "paletteId": "archive-skin_classe_cityhunter97_base_observee",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_cityhunter97_base_observee.png",
+      "sha256": "495a2513e27eb5d330afc9284c0b2ed24ca4f5a9050d550bb35da46c2a51ec4a"
+    },
+    {
+      "paletteId": "archive-skin_classe_mr_black_base_observee",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_mr_black_base_observee.png",
+      "sha256": "973fce9041ad7adb625a0dbd45e172fc32ebc6598f75f0884c6e1deaa2cece0f"
+    },
+    {
+      "paletteId": "archive-skin_classe_falconer_base_observee",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_falconer_base_observee.png",
+      "sha256": "375051fe057502542288da9f50cd6bd4e313ce95fb783a2bce294ddbcfab5510"
+    },
+    {
+      "paletteId": "archive-skin_classe_alpha_swatch02",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_alpha_swatch02.png",
+      "sha256": "e1f1dec5ac6a7aae8ba90808e4a32bcaa87bdbceff13f8151ad8e1e32d431d3d"
+    },
+    {
+      "paletteId": "archive-skin_classe_alpha_swatch03",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_alpha_swatch03.png",
+      "sha256": "2d50d63fdef333ad55b46e5e3cdfa6dc9bbe3980e4554e573e3271b096446dc6"
+    },
+    {
+      "paletteId": "archive-skin_classe_alpha_swatch04",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_alpha_swatch04.png",
+      "sha256": "75615290740073a10b77815bd4844893a6d246b9f8f7d1001cb3888b7ae11501"
+    },
+    {
+      "paletteId": "archive-skin_classe_alpha_swatch05",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_alpha_swatch05.png",
+      "sha256": "7e2d05f76d722101c7e98384ef695e934b615d72b55bd9f63c643076132ff2e6"
+    },
+    {
+      "paletteId": "archive-skin_classe_wolf_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_wolf_base_rendu_officiel.png",
+      "sha256": "043e521e7647a5d66f5e0b2b81efbdb32e458b885618ca217e4cb3970fc76150"
+    },
+    {
+      "paletteId": "archive-skin_classe_emissary_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_emissary_base_rendu_officiel.png",
+      "sha256": "4989f10b7e8bea0d50b8ba097d5587c6ffa32075866ca19d4ef5da055b1e8c60"
+    },
+    {
+      "paletteId": "archive-skin_classe_bionic_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_bionic_base_rendu_officiel.png",
+      "sha256": "3b20502d3d922aa83e683c32939b69ef189bd820447d26810202f5fb8a3d02a8"
+    },
+    {
+      "paletteId": "archive-skin_classe_amazon_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_amazon_base_rendu_officiel.png",
+      "sha256": "bafd1cacb85769729a9f4c8ce6c1ac1f1016c8932406272d68aa71cd3bc5fd72"
+    },
+    {
+      "paletteId": "archive-skin_classe_pirate_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_pirate_base_rendu_officiel.png",
+      "sha256": "18fb0925bc955206ad5e2178d15973267d91a51bcae1a018e8d9c1183ad94143"
+    },
+    {
+      "paletteId": "archive-skin_classe_scar_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_scar_base_rendu_officiel.png",
+      "sha256": "f29b0dcddb8139d8289e6a244bb0675dee76e6f3555f661c8dab77c9b39fdc8f"
+    },
+    {
+      "paletteId": "archive-skin_classe_chopper_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_chopper_base_rendu_officiel.png",
+      "sha256": "95c820880122a7df90dcc6e7191fa8945fc3cf8a60d028c10d44aa69f499818d"
+    },
+    {
+      "paletteId": "archive-skin_classe_celtic_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_celtic_base_rendu_officiel.png",
+      "sha256": "3ea37b59bb7cd7429bdf3c2360b998dacf36223ba66744b94ac4f9d8ebb29152"
+    },
+    {
+      "paletteId": "archive-skin_classe_feral_reference_2024_avant_3_6_0",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_feral_reference_2024_avant_3_6_0.png",
+      "sha256": "04715f19ba40701b9570c7450f8632799039490f1dada6a44a4add4ea980752d"
+    },
+    {
+      "paletteId": "archive-skin_classe_gladiator_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_gladiator_base_rendu_officiel.png",
+      "sha256": "61c8a89433bf96df3481395021ef3f82b3be5728aa27de4f292562a8c89dcc8e"
+    },
+    {
+      "paletteId": "archive-skin_classe_anubis_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_anubis_base_rendu_officiel.png",
+      "sha256": "2386fbd7f25a65e463c1a1d59ba6292460f81b33c095dd95de77b1edbccf253a"
+    },
+    {
+      "paletteId": "archive-skin_classe_exalted_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_exalted_base_rendu_officiel.png",
+      "sha256": "cffedd4f35d8a20303ac99f8462c397d052fa739b1195cc0125801080e8f246e"
+    },
+    {
+      "paletteId": "archive-skin_classe_witch_base_marquee_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_witch_base_marquee_rendu_officiel.png",
+      "sha256": "fb98c52c42640b53a4522089cf4dd2f09eeb72b87e74d6abf8cdcbac64bcd56e"
+    },
+    {
+      "paletteId": "archive-skin_classe_oni_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_oni_base_rendu_officiel.png",
+      "sha256": "5698174966313bfe198b37ff8596443575831bb4cdb31a0f25772b99710c498d"
+    },
+    {
+      "paletteId": "archive-skin_classe_jotun_base_rendu_officiel",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_jotun_base_rendu_officiel.png",
+      "sha256": "fc418b2e0e27c7bb8318e19fbd631aca0f157663d296469cafcca873a1604529"
+    },
+    {
+      "paletteId": "archive-skin_classe_father_base_rendu_officiel_2026",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_father_base_rendu_officiel_2026.png",
+      "sha256": "d365f2bd20f7c8c2c69fc10481510d0d75906757430668a14a99452df15964c6"
+    },
+    {
+      "paletteId": "archive-dread_elder_gris_uni",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/dreadlocks/dread_elder_gris_uni.png",
+      "sha256": "928a236f7e59cc5d2442e8231255f8a7d6c4eed06fa99e0a9639e416850f7a0b"
+    },
+    {
+      "paletteId": "archive-anneau_or_satine",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_04_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_or_satine.png",
+      "sha256": "90fed32de4275c43926af8769f851bff8611969d1432ec89aff8f69af0427bce"
+    },
+    {
+      "paletteId": "archive-anneau_brun_rouge_mat",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_brun_rouge_mat.png",
+      "sha256": "1e636fcd43c76c6effeac7c33e49efeb481bbf21d61bc77817329db36872c55e"
+    },
+    {
+      "paletteId": "archive-anneau_ivoire_mat",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/anneaux/anneau_ivoire_mat.png",
+      "sha256": "14596bbc944bafe28353246039f11411b83f954c09d0d21d236083504f00af27"
+    },
+    {
+      "paletteId": "archive-armure_v2_warlord_avant_2022",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_warlord_avant_2022.png",
+      "sha256": "b3494dfbeeb182074543dc6d3ccf194010829c9cd5472a8fe69ed951edbcec36"
+    },
+    {
+      "paletteId": "archive-armure_v2_warlord_mai_2022",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_warlord_mai_2022.png",
+      "sha256": "160d27718a7b52954f36d23b30149486632f1ec8564588a8df736fd712224859"
+    },
+    {
+      "paletteId": "archive-armure_v2_paroxysm_alpha_2022",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_paroxysm_alpha_2022.png",
+      "sha256": "a1e6938ac67fda383d2d656ba5fdeeb75772aa41678051c6be1453123b7963a5"
+    },
+    {
+      "paletteId": "archive-armure_v2_paroxysm_samurai_2020",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_paroxysm_samurai_2020.png",
+      "sha256": "df0b4eaff4287e5615e4070e5e1509d76087dedd3286af3ff9b6d452cf86b674"
+    },
+    {
+      "paletteId": "archive-armure_v2_tyrant_alpha_2022",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_tyrant_alpha_2022.png",
+      "sha256": "adc4b51458ff549c581aba3f1e80676b6aba6a771448ecad4387699c01b938b1"
+    },
+    {
+      "paletteId": "archive-armure_v2_systemic_geometrique",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_systemic_geometrique.png",
+      "sha256": "ae1099d2df518c5ed9dd1b5dedde650878652cbcc760e04ca8e093f4f09f82d3"
+    },
+    {
+      "paletteId": "archive-armure_v2_instinct_2021",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_instinct_2021.png",
+      "sha256": "07c97a1814d4857a30290be2a531d6bca2791b6ffeda00c1df5cbfa118f8a741"
+    },
+    {
+      "paletteId": "archive-armure_v2_glyphic_scout_2020",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_glyphic_scout_2020.png",
+      "sha256": "de2659eb0641bc8d3b72ee8508f39ad2704d38993b88afa9acad5e33f4bce5e4"
+    },
+    {
+      "paletteId": "archive-armure_v2_nova_2021",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_nova_2021.png",
+      "sha256": "c3a635f13e20c1149b4f4f7321bbf522b1ee60d6046f8064b05093209ef8d4d0"
+    },
+    {
+      "paletteId": "archive-armure_v2_requiem_hunter_2021",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_requiem_hunter_2021.png",
+      "sha256": "f30af006069fc7ada4eab22a7695ff9a8167590ecb292c989cef946e3445a867"
+    },
+    {
+      "paletteId": "archive-armure_v2_steam_camouflage_2021",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_steam_camouflage_2021.png",
+      "sha256": "e067e92fc985664173ea271dc0983a613981d85f035a62b14dcfd9d82d7e3204"
+    },
+    {
+      "paletteId": "archive-armure_v2_steam_blanc_bug_2021_2022",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_steam_blanc_bug_2021_2022.png",
+      "sha256": "acb1a16476f0c81e36a50ac7246af61e30e86c9330c4df3cb133684dc8d83ec5"
+    },
+    {
+      "paletteId": "archive-armure_v2_obsidian_motif_2020",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armure_v2_obsidian_motif_2020.png",
+      "sha256": "730b749ae85655059f1ede6ff0b347d0521cbc42f2f2e55c4470a3cf969007b9"
+    },
+    {
+      "paletteId": "archive-armor_classe_samurai",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_samurai.png",
+      "sha256": "83b9e6f68b4d86ecfec2647813740480f8eadd07e8bfeecf39fb8b5313c55cc7"
+    },
+    {
+      "paletteId": "archive-armor_classe_city_hunter",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_city_hunter.png",
+      "sha256": "abdd2b6337fc75493881c6f1aac03c108acaa71b5426f1ce18c21d226f5b7885"
+    },
+    {
+      "paletteId": "archive-armor_classe_viking_metal",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_viking_metal.png",
+      "sha256": "9c205dd20290823dc3818104f0b41c0168bf203862db7a59abc5f3440e36f1be"
+    },
+    {
+      "paletteId": "archive-armor_classe_viking_maille",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_viking_maille.png",
+      "sha256": "17cf53c40aef4a3bbffa12f07bdde5e655e47f8ab6bf61b85238dac288694da9"
+    },
+    {
+      "paletteId": "archive-armor_classe_valkyrie",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_valkyrie.png",
+      "sha256": "5c3db1232373833a0ac7c5e35f013957080379ceb8efb8ef90e6303156cb9f9a"
+    },
+    {
+      "paletteId": "archive-armor_classe_cleopatra_metal",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_cleopatra_metal.png",
+      "sha256": "d553a3eaeb83eb84f4d7bf36b5e4dbed0e9618e992fca1497bf920e4ede73f3a"
+    },
+    {
+      "paletteId": "archive-armor_classe_cleopatra_turquoise",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_cleopatra_turquoise.png",
+      "sha256": "0c6fa9eceeb4167043f48002338f725ecb2f8185b93716871223d4a443f45d6a"
+    },
+    {
+      "paletteId": "archive-armor_classe_exiled",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_exiled.png",
+      "sha256": "c9a404bbf5deeaa1a5d29e97a4bbaa04dad3a7ad968b999790f88843e6c8951c"
+    },
+    {
+      "paletteId": "archive-armor_classe_mr_black",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_mr_black.png",
+      "sha256": "864db10ed363ee72919a2527ba1e750e4b97c7199757b1a220c5e9a5eaab26c0"
+    },
+    {
+      "paletteId": "archive-armor_classe_falconer",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_falconer.png",
+      "sha256": "2272b189da805a73ed5416f05f1ae60c3d8a8d5ec9b965d909693524ff059620"
+    },
+    {
+      "paletteId": "archive-armor_classe_captured",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_captured.png",
+      "sha256": "ec8025db9d7ce2f794edd25f7c61c51dff3decdb89a5bb541924c444443dd731"
+    },
+    {
+      "paletteId": "archive-armor_classe_wolf",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_wolf.png",
+      "sha256": "eb7e6646ae71f31270226588f6f8f6be14545416bd89952c388e4ed36f86fb4d"
+    },
+    {
+      "paletteId": "archive-armor_classe_bionic",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_bionic.png",
+      "sha256": "9ed45ad2a51f3bd171903b8bceef5e5fc50ebd89b1f18e09902239002e81113f"
+    },
+    {
+      "paletteId": "archive-armor_classe_emissary",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_emissary.png",
+      "sha256": "ffcb78370484e6a932f8c3a18ee514859858157abcbbb5b1309aa7c5c8a31609"
+    },
+    {
+      "paletteId": "archive-armor_classe_amazon_os",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_amazon_os.png",
+      "sha256": "fe450a6c1160475a37d3ba0653f1e71e61d3ccff54a1e01d8a76b99fd727f314"
+    },
+    {
+      "paletteId": "archive-armor_classe_amazon_fibres",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_amazon_fibres.png",
+      "sha256": "e160ed9225cffd1be8fb4a280335e3be999e79ac67ef44c2d657f2d5e1cbade7"
+    },
+    {
+      "paletteId": "archive-armor_classe_pirate",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_pirate.png",
+      "sha256": "c442eb060ae881d7c8af97ec72fb67ff21e3a052a237cb5897b758de9978297d"
+    },
+    {
+      "paletteId": "archive-armor_classe_avp_metal",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_avp_metal.png",
+      "sha256": "58656d83dc6e77c31d2f6d28f0e8ffb34cafed3182ed4a786c73ff64840a1012"
+    },
+    {
+      "paletteId": "archive-armor_classe_father",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_father.png",
+      "sha256": "bf2f3559e989a9748539e80f39092064d8b58d082a787f3de536d2f0dfcf6ec3"
+    },
+    {
+      "paletteId": "archive-armor_classe_jotun",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_jotun.png",
+      "sha256": "f74305a4853de882bf2539d90bcc26422d8440921dcc2c0a054d32a98d03e9bd"
+    },
+    {
+      "paletteId": "archive-armor_classe_oni",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_oni.png",
+      "sha256": "d05cc3826e590a7674cc5e0b67fc7edcc52627ef3b7db0d2c92fd943d21566a6"
+    },
+    {
+      "paletteId": "archive-armor_classe_witch_os",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_witch_os.png",
+      "sha256": "929ed33241ecc1e1934aebdaa0cff86bd0d658cca0b252af600eec3f278ea822"
+    },
+    {
+      "paletteId": "archive-armor_classe_witch_plumes",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_witch_plumes.png",
+      "sha256": "a401504950657084945b5f66c321c7e90449b5fe879ed77572a8472fccd79e8b"
+    },
+    {
+      "paletteId": "archive-armor_classe_exalted",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_exalted.png",
+      "sha256": "fce4bcd9b6be5b312d99ddffaae097c9d9075696d06710975b19b62d3172e65c"
+    },
+    {
+      "paletteId": "archive-armor_classe_exalted_tissu",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_exalted_tissu.png",
+      "sha256": "36b871bd13fbf7fcfbe2713c9c3ef035fdad1c5b4efeec24926a12ec02402bd1"
+    },
+    {
+      "paletteId": "archive-armor_classe_anubis",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_anubis.png",
+      "sha256": "7d2114a34b9054e018fff516a5e15e40e855a8ec6a8306cef1f4e5e09dbe649c"
+    },
+    {
+      "paletteId": "archive-armor_classe_gladiator",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_gladiator.png",
+      "sha256": "f60d8f60d2688fc224552369e075a72f81d24b9f48e1a99e244bf1a01e8798ba"
+    },
+    {
+      "paletteId": "archive-armor_classe_feral_os_masque_2024",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_feral_os_masque_2024.png",
+      "sha256": "410badc5302a3ddcff0b180d31fce21c117d701ed83fb9c433155703c9b85b12"
+    },
+    {
+      "paletteId": "archive-armor_classe_elder",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_elder.png",
+      "sha256": "ffcddaeeea16c2f376c00edc52f4f416998fd8776dd87f39c9cde4122d0aea26"
+    },
+    {
+      "paletteId": "archive-armor_classe_alpha",
+      "archive": "YAUTJA_PHG_ARMURES_03_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_alpha.png",
+      "sha256": "cecbecc000483234cbba4f868a5a55218ad0982748bcf98fb62f72719febb713"
+    },
+    {
+      "paletteId": "archive-armor_classe_jungle_hunter87",
+      "archive": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_jungle_hunter87.png",
+      "sha256": "0338f15b979b90d7b527ddb5996197f6fd1b935c4def37347a7f7df730c99f25"
+    },
+    {
+      "paletteId": "archive-armor_classe_alpha_chitine_base",
+      "archive": "YAUTJA_PHG_ARMURES_02_SUR_03.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/armure/armor_classe_alpha_chitine_base.png",
+      "sha256": "aac82b026f9a9a69d96bab72d864e5e46768137e1f861450bb336a8521d82cbf"
+    },
+    {
+      "paletteId": "archive-skin_classe_cityhunter97_dominion",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_classe_cityhunter97_dominion.png",
+      "sha256": "fb432bbbfbd529c809d4f7186a424d44800b5994876446d63c4b01d9e132e4d1"
+    },
+    {
+      "paletteId": "archive-skin_default_steam_exclusive",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_03_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_default_steam_exclusive.png",
+      "sha256": "6cafe12679038e6d2b1ad54379ac7dec3ea4bc34536ec862a68ce1e0e92db95b"
+    },
+    {
+      "paletteId": "archive-skin_shatter_tsunami",
+      "archive": "YAUTJA_PHG_PEAUX_DREADS_PARURES_02_SUR_04.zip",
+      "member": "YAUTJA_PHG_RECONSTRUIT_156/textures/peau/skin_shatter_tsunami.png",
+      "sha256": "95548107488842d2ec5d237b56598bd4b354580bddaa34b1c8e846aac10e4974"
+    }
+  ]
+}

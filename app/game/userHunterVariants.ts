@@ -2,6 +2,7 @@ import manifest from "./data/userHunterVariants.json";
 import { HUNTER_RIG_BIND_POINTS, HUNTER_RIG_BONE_ORDER, multiplyAffine, transformPoint, relativeBoneMatrix, solveHunterRig,
   type AffineMatrix, type HunterRigBoneId, type HunterRigFrame } from "./hunterRig";
 import type { HunterAppearance } from "./types";
+import { normalizeHexV146 } from "./hunterPiecesV146.ts";
 
 /** Each anatomy segment stays present. Equipment can be replaced or removed independently. */
 export const USER_HUNTER_BODY_SLOTS = ["head", "torso", "pelvis", "upper-arm-back", "upper-arm-front",
@@ -13,9 +14,18 @@ export const USER_HUNTER_EQUIPMENT_SLOTS = ["mask", "dreads", "head-crown", "fac
   "greave-front", "foot-armor-back", "foot-armor-front", "backpack", "cape", "neck-wrap", "chest-accent", "cables", "trophies", "tail", "shield", "held-trophy"] as const;
 export const USER_HUNTER_SLOTS = [...USER_HUNTER_BODY_SLOTS, ...USER_HUNTER_EQUIPMENT_SLOTS] as const;
 export type UserHunterSlot = typeof USER_HUNTER_SLOTS[number];
+/** Local pigments never grant a locked material finish or a gameplay unlock. */
+export interface UserHunterSlotColors {
+  primary: string | null;
+  secondary: string | null;
+  accent: string | null;
+}
+export type UserHunterSlotColorOverrides = Partial<Record<UserHunterSlot, UserHunterSlotColors | null>>;
 export interface UserHunterVariantSelection {
   variantId: string;
   partOverrides: Partial<Record<UserHunterSlot, string | null>>;
+  /** Absent slot inherits the common palette; null explicitly keeps original art. */
+  slotColors?: UserHunterSlotColorOverrides;
 }
 export interface UserHunterPart {
   readonly id: string;
@@ -193,6 +203,20 @@ export function userHunterPartOwnerName(part: UserHunterPart, catalogue = USER_H
   return userHunterVariantById(part.variantId, catalogue)?.name
     ?? userHunterAccessoryCollectionById(part.variantId, catalogue)?.name ?? part.variantId;
 }
+export function normalizeUserHunterSlotColors(raw: unknown): UserHunterSlotColorOverrides {
+  const result: UserHunterSlotColorOverrides = {};
+  if (!object(raw)) return result;
+  for (const key of USER_HUNTER_SLOTS) {
+    if (!Object.hasOwn(raw, key)) continue;
+    const value = raw[key];
+    if (value === null) { result[key] = null; continue; }
+    if (!object(value)) continue;
+    const colors = { primary: normalizeHexV146(value.primary), secondary: normalizeHexV146(value.secondary),
+      accent: normalizeHexV146(value.accent) };
+    if (colors.primary || colors.secondary || colors.accent) result[key] = colors;
+  }
+  return result;
+}
 export function normalizeUserHunterVariant(raw: unknown, catalogue = USER_HUNTER_CATALOGUE): UserHunterVariantSelection | undefined {
   if (!object(raw) || !userHunterVariantById(raw.variantId, catalogue)) return undefined;
   const partOverrides: UserHunterVariantSelection["partOverrides"] = {};
@@ -206,7 +230,9 @@ export function normalizeUserHunterVariant(raw: unknown, catalogue = USER_HUNTER
       if (part && part.id !== defaultPart?.id) partOverrides[key] = part.id;
     }
   }
-  return { variantId: raw.variantId as string, partOverrides };
+  const slotColors = normalizeUserHunterSlotColors(raw.slotColors);
+  return { variantId: raw.variantId as string, partOverrides,
+    ...(Object.keys(slotColors).length ? { slotColors } : {}) };
 }
 
 /** A cosmetic preset keeps the player's statistics, arsenal, existing customisations and unlocks. */
@@ -217,7 +243,28 @@ export function selectUserHunterVariant(appearance: HunterAppearance, variantId:
     return next;
   }
   if (!userHunterVariantById(variantId)) return appearance;
-  return { ...appearance, presetId: "custom", userVariant: { variantId, partOverrides: {} } };
+  const slotColors = normalizeUserHunterSlotColors(appearance.userVariant?.slotColors);
+  return { ...appearance, presetId: "custom", userVariant: { variantId, partOverrides: {},
+    ...(Object.keys(slotColors).length ? { slotColors } : {}) } };
+}
+/** Colours follow the slot across part changes, without touching its shape or equipment selection. */
+export function selectUserHunterSlotColors(appearance: HunterAppearance, key: UserHunterSlot,
+  colors: UserHunterSlotColors | null | undefined): HunterAppearance {
+  const selected = normalizeUserHunterVariant(appearance.userVariant);
+  if (!selected || !slot(key)) return appearance;
+  const next = { ...selected.slotColors };
+  if (colors === undefined) delete next[key];
+  else if (colors === null) next[key] = null;
+  else {
+    const normalized = normalizeUserHunterSlotColors({ [key]: colors });
+    if (normalized[key] === undefined && colors.primary === null && colors.secondary === null && colors.accent === null) next[key] = null;
+    else if (normalized[key] === undefined) return appearance;
+    else next[key] = normalized[key];
+  }
+  const userVariant = { ...selected };
+  if (Object.keys(next).length) userVariant.slotColors = next;
+  else delete userVariant.slotColors;
+  return { ...appearance, presetId: "custom", userVariant };
 }
 export function selectUserHunterPart(appearance: HunterAppearance, key: UserHunterSlot, partId: string | null | undefined): HunterAppearance {
   const selected = normalizeUserHunterVariant(appearance.userVariant);

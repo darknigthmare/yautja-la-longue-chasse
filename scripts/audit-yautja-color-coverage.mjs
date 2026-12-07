@@ -1,0 +1,64 @@
+/** Rebuild the human-reviewable coverage inventory from the actual runtime catalogue. */
+import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { build } from "esbuild";
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
+const compiled = await build({ stdin: { contents: `
+  export * from "./app/game/hunterColorCatalog.ts";
+  export * from "./app/game/userHunterVariants.ts";
+  export * from "./app/game/userHunterColors.ts";
+  export * from "./app/game/producedArsenal.ts";
+  `, resolveDir: root, loader: "ts" }, bundle: true, packages: "external", format: "cjs", platform: "node", write: false, logLevel: "silent" });
+const module = { exports: {} };
+new Function("require", "module", "exports", compiled.outputFiles[0].text)(createRequire(import.meta.url), module, module.exports);
+const api = module.exports;
+const palettes = api.HUNTER_COLOR_PALETTES;
+assert.equal(new Set(palettes.map(palette => palette.id)).size, palettes.length);
+const hexes = new Set();
+for (const palette of palettes) for (const sample of palette.samples) for (const hex of Object.values(sample.colors)) {
+  if (hex === null) continue;
+  assert.match(hex, /^#[0-9a-f]{6}$/);
+  hexes.add(hex);
+}
+const byOrigin = {};
+for (const palette of palettes) byOrigin[palette.origin] = (byOrigin[palette.origin] ?? 0) + 1;
+const palettesByReference = new Map();
+for (const palette of palettes) for (const ref of api.hunterPaletteReferences(palette)) {
+  if (!palettesByReference.has(ref.id)) palettesByReference.set(ref.id, []);
+  palettesByReference.get(ref.id).push(palette);
+}
+const references = api.HUNTER_COLOR_REFERENCES.map(reference => {
+  const associated = palettesByReference.get(reference.id) ?? [];
+  return { id: reference.id, name: reference.name, family: reference.family, origin: reference.origin, channel: reference.channel,
+    status: associated.length ? "palette-associated" : "documented-reference-without-reviewed-pigment",
+    paletteIds: associated.map(palette => palette.id), sourceUrl: reference.sourceUrl,
+    evidence: reference.evidence, officialColorCertification: false };
+});
+const inputFiles = ["app/game/data/yautjaColorLibrary.json", "app/game/data/yautjaArchiveColorPalettes.json",
+  "app/game/data/yautjaArsenalColorPalettes.json", "app/game/data/yautjaColorSources.json",
+  "app/game/data/yautjaColorReferenceLinks.json", "app/game/data/userHunterVariants.json", "app/game/data/producedArsenal.json",
+  "app/game/hunterColorCatalog.ts", "app/game/hunterLore.ts", "app/game/hunterSkinTones.ts"];
+const report = {
+  schemaVersion: 1, reviewedOn: "2026-12-07",
+  note: "Coverage of the current project resources and documented references; no claim of official RGB or franchise-wide completeness.",
+  totals: { palettes: palettes.length, sourceSamples: palettes.reduce((sum, palette) => sum + palette.samples.length, 0),
+    distinctHexPigments: hexes.size, modularCharacters: api.USER_HUNTER_VARIANTS.length,
+    modularParts: api.USER_HUNTER_PARTS.length, colorSlotBindings: Object.keys(api.USER_HUNTER_COLOR_BINDINGS).length,
+    producedArsenalModels: api.PRODUCED_ARSENAL.length, documentedReferences: references.length,
+    referencesWithPalette: references.filter(ref => ref.paletteIds.length).length,
+    referencesWithoutReviewedPigment: references.filter(ref => !ref.paletteIds.length).length },
+  byOrigin, inputSha256: Object.fromEntries(inputFiles.map(path => [path, createHash("sha256").update(readFileSync(resolve(root, path))).digest("hex")])),
+  palettes: palettes.map(palette => ({ id: palette.id, label: palette.label, origin: palette.origin, family: palette.family,
+    evidence: palette.evidence, channels: Object.keys(palette.channels), sampleCount: palette.samples.length,
+    referenceIds: api.hunterPaletteReferences(palette).map(ref => ref.id) })),
+  references,
+};
+const out = resolve(root, "production/yautja-colors-20261207/coverage.json");
+mkdirSync(dirname(out), { recursive: true });
+writeFileSync(out, JSON.stringify(report, null, 2) + "\n");
+console.log(JSON.stringify(report.totals));

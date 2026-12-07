@@ -4,6 +4,8 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantById, userHunterVariantLayers } from "./userHunterVariants";
+import UserHunterColorLayer from "./UserHunterColorLayer";
+import { userHunterColorDescriptor } from "./userHunterColors";
 import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPreviewBounds,
   unionHunterPreviewBounds, type HunterPreviewBounds, type HunterPreviewViewport } from "./hunterRigPreviewFraming";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
@@ -11,6 +13,8 @@ import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration,
   producedArsenalWristCannonRegistration, selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./systems/huntSystems";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
+import HunterEquipmentColorLayer from "./HunterEquipmentColorLayer";
+import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
 import HunterArmorWearLayerV172 from "./HunterArmorWearLayerV172";
 import type { CustomizationV146 } from "./systems/hunterCustomizationV146";
 import { pieceZoneColorsV148 } from "./hunterPieceZonesV148";
@@ -438,12 +442,14 @@ export function HunterRigPreview({
     const piece: HunterPieceIdV146 | null = slot.startsWith("caster-") && !slot.includes("laser") ? "caster"
       : slot === "blade-housing" || slot === "wristblades" ? "wristblades"
       : slot.startsWith("weapon-") ? "weapons"
+      : slot.startsWith("gear-") ? "gear"
       : slot.startsWith("trophy-") && !trophyCarried ? "trophies" : null;
     const colors = piece === "caster" ? casterZoneColorsV188(appearance, slot)
       : piece ? pieceZoneColorsV148(appearance, piece) : null;
-    if (!colors) return base;
+    if (!piece) return base;
     return <PieceZoneLayerV148 src={path} key={slot} colors={colors} placement={placement}
       piece={piece ?? undefined} base={base} baseFilter={filter} slot={slot}
+      materialPalette={{ channel: "armor", chromatics: appearance.chromaticsV113 }}
       style={{ zIndex, opacity, clipPath: placement ? undefined : clipPath, transformOrigin: "0 0", transform: cssMatrix(matrix) }} />;
   };
   const resolvedAimAngle =
@@ -469,8 +475,12 @@ export function HunterRigPreview({
     const fit = producedArsenalRigPlacement(visual);
     const registered = multiplyAffine(matrix, fit.registration);
     includeFrameLayer(registered, fit.placement, opacity);
-    return registeredLayerBase(visual.src, registered, z,
+    const base = registeredLayerBase(visual.src, registered, z,
       slot, undefined, opacity, fit.placement);
+    const piece = producedArsenalColorPiece(visual);
+    return piece ? <HunterEquipmentColorLayer key={slot} src={visual.src} colors={producedArsenalZoneColors(appearance, visual)}
+      chromatics={appearance.chromaticsV113} piece={piece} slot={slot} base={base} placement={fit.placement}
+      style={{ zIndex: z, opacity, transformOrigin: "0 0", transform: cssMatrix(registered) }} /> : base;
   };
   let frame = rigFrame ?? solveHunterRig({
     pose,
@@ -713,15 +723,18 @@ export function HunterRigPreview({
           includeFrameLayer(layer.matrix, layer.part.placement, layer.opacity);
           return <span key={layer.renderKey} data-mounted-body-layer={layer.renderKey}
             style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>
-            {registeredLayerBase(layer.part.src, layer.matrix, layer.part.z,
-            `user-variant-${layer.part.slot}`, undefined, blending ? 1 : layer.opacity, layer.part.placement, undefined,
-            () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }),
-            () => setFailedUserAssets(current => {
-              if (!current[layer.part.src]) return current;
-              const next = { ...current };
-              delete next[layer.part.src];
-              return next;
-            }))}</span>;
+            <UserHunterColorLayer part={layer.part} descriptor={userHunterColorDescriptor(appearance, layer.part)}
+              opacity={blending ? 1 : layer.opacity}
+              style={{ zIndex: layer.part.z, transform: cssMatrix(layer.matrix) }}
+              base={registeredLayerBase(layer.part.src, layer.matrix, layer.part.z,
+                `user-variant-${layer.part.slot}`, undefined, blending ? 1 : layer.opacity, layer.part.placement, undefined,
+                () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }),
+                () => setFailedUserAssets(current => {
+                  if (!current[layer.part.src]) return current;
+                  const next = { ...current };
+                  delete next[layer.part.src];
+                  return next;
+                }))} /></span>;
         });
         // Add premultiplied samples only within this part. Source-over between
         // two half-opacity views would make opaque overlap 25% transparent.

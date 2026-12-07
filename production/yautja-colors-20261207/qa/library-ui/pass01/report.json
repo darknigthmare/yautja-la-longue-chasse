@@ -1,0 +1,6 @@
+{
+  "status": "blocked",
+  "stage": "esbuild-before-browser",
+  "command": "node scripts/qa-hunter-color-library.mjs --out production/yautja-colors-20261207/qa/library-ui/pass01",
+  "error": "HunterColorLibrary.tsx imported ./hunterColorLibrary without an extension; esbuild resolved the component instead of the data helper and reported 10 missing exports. No browser scenario ran."
+}

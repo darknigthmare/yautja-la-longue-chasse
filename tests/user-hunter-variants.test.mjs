@@ -53,6 +53,8 @@ fixture.variants[0].mountStudy = { name: "Monture de référence", src: "/assets
 const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/userHunterVariants.ts";
+    export { userHunterColorCanvasSource } from "./app/game/userHunterColors.ts";
+    export { emptyCustomizationV146, saveOutfitV146, encodeOutfitShareCodeV146, decodeOutfitShareCodeV146 } from "./app/game/systems/hunterCustomizationV146.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/producedArsenal.ts";
     export { hunterWristbladeRegistrationMatrix } from "./app/game/hunterVisuals.ts";
@@ -337,6 +339,36 @@ test("real campaign normalizer and durable writer preserve complete selection an
   assert.equal(m.normalizeHunterAppearanceV146({ ...save.appearance, userVariant: { variantId: "missing", partOverrides: {} } }).userVariant, undefined);
   const cleared = m.applyHunterLookChoice(save.appearance, "userVariant", undefined);
   assert.equal(m.normalizeHunterAppearanceV146(cleared).userVariant, undefined, "production callback can disable the preset");
+});
+
+test("slot pigments and explicit original colours survive campaign save, wardrobe and outfit share code", () => {
+  const save = legacy();
+  save.appearance = m.selectUserHunterPart(chosen(), "chest", "ref-b-chest");
+  save.appearance = m.selectUserHunterSlotColors(save.appearance, "chest", { primary: "#1144aa", secondary: "#221100", accent: "#dcc796" });
+  save.appearance = m.selectUserHunterSlotColors(save.appearance, "head-crown", null);
+  save.appearance = m.selectUserHunterSlotColors(save.appearance, "tail", { primary: "#557733", secondary: null, accent: null });
+  const marker = clone(save.appearance.userVariant);
+  save.customizationV146 = m.saveOutfitV146(m.emptyCustomizationV146(), 0, "Pigments de collection", save.appearance, "2026-12-07T10:00:00Z");
+  const state = new Map(), storage = { getItem: key => state.get(key) ?? null,
+    setItem: (key, value) => state.set(key, value), removeItem: key => state.delete(key) };
+  assert.equal(m.writeSaveWithStatus(save, storage, "collection-colours").persisted, true);
+  const loaded = m.loadSave(storage, "collection-colours");
+  assert.deepEqual(loaded.appearance.userVariant, marker);
+  assert.deepEqual(loaded.customizationV146.outfits[0].appearance.userVariant, marker);
+  const share = m.decodeOutfitShareCodeV146(m.encodeOutfitShareCodeV146(save.appearance), m.normalizeHunterAppearanceV146, []);
+  assert.equal(share.ok, true);
+  assert.deepEqual(share.appearance.userVariant, marker);
+  assert.equal(share.appearance.userVariant.slotColors["head-crown"], null);
+  assert.equal(save.appearance.userVariant.partOverrides.chest, "ref-b-chest");
+});
+
+test("actual appearance normalizer rejects injected slot colours and material finishes without erasing valid pigments", () => {
+  const normalized = m.normalizeHunterAppearanceV146({ ...chosen(), userVariant: { ...chosen().userVariant, slotColors: {
+    mask: null, "head-crown": { primary: "#ace", secondary: "#112233", finish: "gold" },
+    arbitrary: { primary: "#ffffff" }, torso: { primary: "url(https://invalid)" },
+  } } });
+  assert.deepEqual(normalized.userVariant.slotColors, { mask: null,
+    "head-crown": { primary: "#aaccee", secondary: "#112233", accent: null } });
 });
 
 test("kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints", () => {

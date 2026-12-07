@@ -132,8 +132,10 @@ test("V147 every tinted rig layer maps to its customisable piece", async () => {
   for (const piece of ["skin", "fishnet", "dreads", "biomask", "chest", "belt", "shoulder", "shin"]) assert.ok(pieces.has(piece), piece);
   assert.deepEqual(m.pitPersonalLayerTintV147("armor-shin-back"), { channel: "armor", piece: "shin" });
   assert.deepEqual(m.pitPersonalLayerTintV147("armor-chest-classic"), { channel: "armor", piece: "chest" });
-  // Equipment without a tintable plate keeps its authored colours.
-  for (const id of ["gauntlet-base", "blades", "blade-housing", "caster-cannon"]) assert.equal(m.pitPersonalLayerTintV147(id), null);
+  for (const [id, piece] of [["gauntlet-base", "gauntlet"], ["blades", "wristblades"], ["blade-housing", "wristblades"], ["caster-cannon", "caster"], ["gear-medkit", "gear"]]) {
+    assert.deepEqual(m.pitPersonalLayerTintV147(id), { channel: "armor", piece });
+  }
+  assert.equal(m.pitPersonalLayerTintV147("unknown-layer"), null);
   const appearance = { chromaticsV113: { armorHex: "#222222" }, piecesV146: { shoulder: { primary: "#ff0000" } } };
   assert.equal(m.pitPersonalLayerChromaticsV147(appearance, { channel: "armor", piece: "shoulder" }).armorHex, "#ff0000");
   assert.equal(m.pitPersonalLayerChromaticsV147(appearance, { channel: "armor", piece: "chest" }).armorHex, "#222222");

@@ -16,6 +16,8 @@ const { outputFiles } = await build({
     'export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";',
     'export { defaultSave } from "./app/game/save.ts";',
     'export * from "./app/game/producedArsenal.ts";',
+    'export * from "./app/game/hunterEquipmentColors.ts";',
+    'export * from "./app/game/hunterNativeColorCanvas.ts";',
     'export * from "./app/game/hunterRig.ts";',
     'export * from "./app/game/hunterNativeAccessories.ts";',
     'export { HUNTER_WEAPONS_V3 } from "./app/game/hunterVisuals.ts";',

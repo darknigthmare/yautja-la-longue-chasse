@@ -29,3 +29,14 @@
 .mountParts { display: grid; gap: .55rem; padding: .7rem; border: 1px solid #40594e; border-radius: .3rem; background: #10211b; }
 .partDownload { display: inline-flex; align-items: center; min-block-size: 2.5rem; padding-inline: .5rem; color: #d3efba; font-size: .8rem; text-underline-offset: .15em; }
 .partDownload:focus-visible { outline: 2px solid #b5ee9b; outline-offset: 3px; }
+.colorTools { display: grid; gap: .55rem; padding: .8rem; border: 1px solid #4d6954; border-radius: .35rem; background: #15241b; }
+.colorTools p { margin: 0; color: #d3e4d1; font-size: .82rem; line-height: 1.5; }
+.colorTools .colorNote { color: #a7bba7; font-size: .76rem; }
+.partColors { grid-column: 1 / -1; min-inline-size: 0; border-block-start: 1px solid #324a3e; padding-block-start: .5rem; }
+.partColors summary { cursor: pointer; color: #cae4bd; line-height: 1.5; }
+.colorRows { display: grid; gap: .45rem; margin-block: .6rem; }
+.colorRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .5rem; align-items: center; }
+.colorRow label { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.colorRow input[type="color"] { inline-size: 3.4rem; block-size: 2.4rem; min-block-size: 2.4rem; padding: .2rem; cursor: pointer; }
+.colorRow > span { color: #aebfae; font: .75rem ui-monospace, monospace; }
+.colorRow > button { min-block-size: 2rem; padding: .2rem .45rem; font-size: .7rem; }

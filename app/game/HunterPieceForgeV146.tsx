@@ -40,11 +40,13 @@ import { MASK_OPTIONS, DREAD_OPTIONS, DREAD_TINT_OPTIONS, ARMOR_STYLE_OPTIONS, A
 import { HUNTER_SKIN_TONES } from "./hunterSkinTones";
 import { HUNTER_BODY_OPTIONS_V178, HUNTER_HEAD_OPTIONS_V178, selectHunterBodyV178, selectHunterHeadV178 } from "./hunterAppearanceControlsV178";
 import { PHG_BODY_REFERENCES_V177, PHG_COSMETIC_GAPS_V177, PHG_NAMED_REFERENCES_V177, applyPhgBodyReferenceV177, phgBodyReferenceV177, type PhgNamedCosmeticV177 } from "./phgCustomizationReferencesV177";
+import HunterColorLibrary, { HunterPigmentPicker } from "./HunterColorLibrary";
+import { applyHunterPigmentToPiece, applyHunterPigmentsToPiece } from "./hunterColorCatalog.ts";
 import styles from "./HunterPieceForgeV146.module.css";
 
-type Tab = "anatomy" | "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
+type Tab = "anatomy" | "pieces" | "palettes" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
 const TABS: readonly [Tab, string][] = [
-  ["anatomy", "Corps et tête"], ["pieces", "Pièces"], ["lights", "Lumières"], ["body", "Motifs et marques"], ["phg", "Corpulences PHG"],
+  ["anatomy", "Corps et tête"], ["pieces", "Pièces"], ["palettes", "Pigments et palettes"], ["lights", "Lumières"], ["body", "Motifs et marques"], ["phg", "Corpulences PHG"],
   ["outfits", "Tenues"], ["clan", "Couleurs du clan"], ["forge", "Réparations"],
 ];
 const MODE_LABELS: Record<CustomizationModeV146, string> = { campaign: "Campagne", multiplayer: "Multijoueur", pit: "Pit" };
@@ -86,6 +88,7 @@ export default function HunterPieceForgeV146({
   const [draft, setDraft] = useState(savedAppearance);
   const [previousAppearance, setPreviousAppearance] = useState(savedAppearance);
   const [pieceId, setPieceId] = useState<HunterPieceIdV146>("chest");
+  const [paletteZone, setPaletteZone] = useState<PieceZoneV146>("primary");
   const [message, setMessage] = useState("");
   const [outfitName, setOutfitName] = useState("");
   const [phgRefFilter, setPhgRefFilter] = useState<"all" | PhgNamedCosmeticV177["category"]>("all");
@@ -122,6 +125,7 @@ export default function HunterPieceForgeV146({
   const laserCustom = customHunterLaserHex(draft);
 
   const setPieceColor = (zone: keyof PieceColorsV146, value: string | null) => setDraft(current => {
+    if (zone !== "light" && zone !== "finish" && value) return applyHunterPigmentToPiece(current, pieceId, zone, value);
     const pieces = { ...(current.piecesV146 ?? {}) };
     const next = { ...(pieces[pieceId] ?? EMPTY), [zone]: value };
     if (!next.primary && !next.secondary && !next.accent && !next.light && !next.finish) delete pieces[pieceId];
@@ -284,6 +288,8 @@ export default function HunterPieceForgeV146({
       </fieldset>
     </div>}
 
+    {tab === "palettes" && <HunterColorLibrary appearance={draft} onChange={setDraft} disabled={disabled} />}
+
     {tab === "pieces" && <div className={styles.panel}>
       <ul className={styles.pieceList}>
         {HUNTER_PIECES_V146.map(item => <li key={item.id}>
@@ -334,6 +340,17 @@ export default function HunterPieceForgeV146({
               style={{ background: item.hex }} onClick={() => setPieceColor("primary", item.hex)}>
               <span className={styles.visuallyHidden}>{item.label}</span></button>)}
         </div>}
+        <label className={styles.zone}><span>Zone du pigment choisi</span>
+          <select value={piece.zones[paletteZone] ? paletteZone : "primary"} disabled={disabled}
+            onChange={event => setPaletteZone(event.target.value as PieceZoneV146)}>
+            {ZONES.filter(zone => piece.zones[zone]).map(zone => <option key={zone} value={zone}>{ZONE_LABELS[zone]}</option>)}
+          </select><span />
+        </label>
+        <HunterPigmentPicker label="Choisir dans toutes les palettes Yautja" disabled={disabled}
+          initialChannel={piece.channel ?? "armor"} currentHex={colors[piece.zones[paletteZone] ? paletteZone : "primary"]}
+          onPick={hex => setDraft(current => applyHunterPigmentToPiece(current, pieceId,
+            piece.zones[paletteZone] ? paletteZone : "primary", hex))}
+          onPickColors={pigments => setDraft(current => applyHunterPigmentsToPiece(current, pieceId, pigments))} />
         <p className={styles.note}>{pieceId === "gauntlet"
           ? "L’aperçu et le brassard porté reprennent le boîtier, le couvercle, les rivets et les éléments lumineux de ce modèle. Sans teinte de lumière locale, le brassard reprend la couleur d’écran réglée dans Lumières."
           : piece.light
@@ -362,17 +379,21 @@ export default function HunterPieceForgeV146({
             Reprendre le spectre
           </button>
         </label>
+        <HunterPigmentPicker label="Choisir le laser dans les palettes Yautja" disabled={disabled}
+          currentHex={hunterLaserHex(draft)} onPick={hex => setDraft(current =>
+            setHunterLaserAppearance(current, hunterLaserSpectrum(current).id, hex))} />
         <p className={styles.note} aria-live="polite" data-hunter-laser-selection>
           {laserCustom ? `Teinte personnalisée ${laserCustom}` : laserSpectrum.label}
         </p>
       </fieldset>
-      {HUNTER_LIGHT_IDS_V146.filter(id => id !== "laser").map(id => <label key={id} className={styles.zone}>
+      {HUNTER_LIGHT_IDS_V146.filter(id => id !== "laser").map(id => <div key={id}><label className={styles.zone}>
         <span>{HUNTER_LIGHT_LABELS_V146[id]}</span>
         <input type="color" value={draft.lightsV146?.[id] ?? "#ff302a"} disabled={disabled}
           onChange={event => setLight(id, normalizeHexV146(event.target.value))} />
         <button type="button" className={styles.link} disabled={disabled || !draft.lightsV146?.[id]}
           onClick={() => setLight(id, null)}>Par défaut</button>
-      </label>)}
+      </label><HunterPigmentPicker label={`Nuancier · ${HUNTER_LIGHT_LABELS_V146[id]}`} disabled={disabled}
+        currentHex={draft.lightsV146?.[id]} onPick={hex => setLight(id, hex)} /></div>)}
       <p className={styles.note}>L’écran du brassard reprend aussi sa teinte en jeu et dans l’aperçu. Le sang reste vert.</p>
     </div>}
 

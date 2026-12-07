@@ -8,7 +8,7 @@
  * published combat art. Presentation only: no combat state is written.
  */
 import { chromaticCanvasSourceV113 } from "./hunterChromaticCanvasV113";
-import { pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
 import { maskChromaticsForAppearanceV131, type ChromaticChannelV113 } from "./hunterChromaticsV113";
 import { chromaticsForPieceV146, pieceForArmorSlotV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
 import {
@@ -25,14 +25,17 @@ export interface PitPersonalLayerTintV147 {
 
 /**
  * Rig layer id (see `getPitFighterArtLayers`) to the customisable piece and
- * its V113 channel. Equipment without a tintable plate yet (wrist computer,
- * blades, shoulder cannon) keeps its authored colours.
+ * its V113 channel. The personal fighter also wears its blade/caster pigments.
  */
 export function pitPersonalLayerTintV147(layerId: string): PitPersonalLayerTintV147 | null {
   if (layerId.startsWith("body-")) return { channel: "skin", piece: "skin" };
   if (layerId.startsWith("net-")) return { channel: "outfit", piece: "fishnet" };
   if (layerId.startsWith("dread-") || layerId.startsWith("dside-")) return { channel: "dreads", piece: "dreads" };
   if (layerId === "mask") return { channel: "biomask", piece: "biomask" };
+  if (layerId.startsWith("caster-")) return { channel: "armor", piece: "caster" };
+  if (layerId === "blade-housing" || layerId === "blades") return { channel: "armor", piece: "wristblades" };
+  if (layerId.startsWith("gauntlet-")) return { channel: "armor", piece: "gauntlet" };
+  if (layerId.startsWith("gear-")) return { channel: "armor", piece: "gear" };
   if (layerId.startsWith("armor-")) {
     const slot = layerId.slice("armor-".length).replace(/-back$/, "");
     const piece = pieceForArmorSlotV146(slot);
@@ -83,9 +86,13 @@ export function drawPitPersonalFighterV147(
     layerSource: (layer: PitFighterArtLayer, image: HTMLImageElement) => {
       const tint = pitPersonalLayerTintV147(layer.id);
       if (!tint || typeof document === "undefined") return null;
-      // V148: three zones when the piece has zone colours, else the V113 pigment.
-      const zoned = pieceCanvasSourceV148(image, pieceZoneColorsV148(appearance, tint.piece), layer.placement, layer.filter);
-      return zoned ?? chromaticCanvasSourceV113(image, pitPersonalLayerChromaticsV147(appearance, tint), tint.channel, layer.placement, layer.filter);
+      const chromatics = pitPersonalLayerChromaticsV147(appearance, tint);
+      const zones = tint.channel === "biomask" ? biomaskZoneColorsV148(appearance, chromatics.maskHex)
+        : pieceZoneColorsV148(appearance, tint.piece);
+      const base = chromaticCanvasSourceV113(image, chromatics, tint.channel, layer.placement, layer.filter,
+        tint.channel === "dreads" ? null : zones);
+      return tint.channel === "dreads" && zones
+        ? pieceCanvasSourceV148(image, zones, layer.placement, layer.filter, { dreadBase: base }) ?? base : base;
     },
   });
 }
