@@ -47,23 +47,38 @@ export function shipElevatorFrameV8(
   const progress=1-ease(clamp01((time-upperEnd)/spec.travelSeconds));
   return {topY:floorY-spec.rise*progress,bottomY:floorY,phase:"descending",progress};
 }
+export interface ShipElevatorSupportV8 {
+  supported: boolean;
+  carryY: number;
+  platformY: number;
+}
+/** Moving cabin support also exists during dwells (carryY may be zero). */
+export function shipElevatorSupportV8(
+  spec:ShipElevatorCabinSpecV8,
+  floorY:number, elapsed:number, deltaSeconds:number,
+  personFeetY:number, personX:number, personWidth:number,
+  liftX:number, liftWidth:number, verticalVelocity:number,
+):ShipElevatorSupportV8 {
+  const absent:ShipElevatorSupportV8={supported:false,carryY:0,platformY:floorY};
+  if(!shipElevatorSpecValidV8(spec)||!finite(deltaSeconds)||
+      deltaSeconds<=0||deltaSeconds>0.1||
+      !finite(personFeetY)||!finite(personX)||!finite(personWidth)||
+      !finite(liftX)||!finite(liftWidth)||!finite(verticalVelocity)||
+      personWidth<=0||liftWidth<=0)return absent;
+  const before=shipElevatorFrameV8(spec,floorY,elapsed-deltaSeconds);
+  const after=shipElevatorFrameV8(spec,floorY,elapsed);
+  if(personX+personWidth<liftX+8||personX>liftX+liftWidth-8||
+      personFeetY<before.topY-12||personFeetY>before.topY+14||
+      verticalVelocity< -80)return absent;
+  return {supported:true,carryY:after.topY-before.topY,platformY:after.topY};
+}
+
 export function shipElevatorCarryV8(
   spec:ShipElevatorCabinSpecV8,
   floorY:number, elapsed:number, deltaSeconds:number,
   personFeetY:number, personX:number, personWidth:number,
   liftX:number, liftWidth:number, verticalVelocity:number,
 ):number {
-  if(!shipElevatorSpecValidV8(spec)||!finite(deltaSeconds)||
-      deltaSeconds<=0||deltaSeconds>0.1||
-      !finite(personFeetY)||!finite(personX)||!finite(personWidth)||
-      !finite(liftX)||!finite(liftWidth)||!finite(verticalVelocity)||
-      personWidth<=0||liftWidth<=0) return 0;
-  // The walker must actually stand above the moving platform and overlap
-  // its deck. Falling past the platform does not allow an upward teleport.
-  const before=shipElevatorFrameV8(spec,floorY,elapsed-deltaSeconds);
-  const after=shipElevatorFrameV8(spec,floorY,elapsed);
-  if(personX+personWidth<liftX+8||personX>liftX+liftWidth-8||
-      personFeetY<before.topY-12||personFeetY>before.topY+14||
-      verticalVelocity< -80) return 0;
-  return after.topY-before.topY;
+  return shipElevatorSupportV8(spec,floorY,elapsed,deltaSeconds,
+    personFeetY,personX,personWidth,liftX,liftWidth,verticalVelocity).carryY;
 }
