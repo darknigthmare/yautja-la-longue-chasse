@@ -337,6 +337,7 @@ export function drawHuntTerrainPrimitivesFrontV1(
   context: CanvasRenderingContext2D, primitives: readonly HuntTerrainPrimitiveV1[], floorY: number, elapsed: number,
   reducedMotion: boolean, viewLeft: number, viewRight: number, hunterX: number, footDepth: number,
   occluders: readonly { x: number; y: number; width: number; height: number }[] = [],
+  terrain: HuntTerrainStateV1 | null = null,
 ): void {
   const time = reducedMotion ? 0 : elapsed;
   for (const p of primitives) {
@@ -406,7 +407,7 @@ export function drawHuntTerrainPrimitivesFrontV1(
         break;
       }
       case "vacuum-leak": {
-        if (!huntTerrainCycleActiveV1(p.cycle, elapsed)) break;
+        if (terrain?.openedAt[p.id] !== undefined || !huntTerrainCycleActiveV1(p.cycle, elapsed)) break;
         context.strokeStyle = "rgba(241,204,189,.53)";
         context.lineWidth = 2;
         const dir = Math.sign(p.force);
