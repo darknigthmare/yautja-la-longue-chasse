@@ -1,0 +1,126 @@
+"use client";
+
+import { useState } from "react";
+import { GEAR } from "./data";
+import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from "./galaxyFlight";
+import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
+import { isShipId } from "./shipCatalogue";
+import { STATION_SHOP_V6, SPACE_STATION_PORTS_V6, stationPortSpecV6 } from "./systems/spaceStationPortV6";
+import type { SpaceRoutesActionV159, SpaceRoutesResultV159, SpaceRoutesStateV159 } from "./systems/spaceRoutesV159";
+import type { GearId, MissionId } from "./types";
+import styles from "./SpaceStationPortV6.module.css";
+
+export default function SpaceStationPortV6({
+  displayedSystemId, routes, shipId, disabled, flightPosition, aspect,
+  confirmedYear, marks, honor, unlockedGearIds, completedMissionIds,
+  onAction, onApproach,
+}:{
+  displayedSystemId:string|null; routes:SpaceRoutesStateV159;
+  shipId:string|null; disabled:boolean; flightPosition:GalaxyFlightPoint;
+  aspect:number; confirmedYear:number|null; marks:number; honor:number;
+  unlockedGearIds:readonly GearId[]; completedMissionIds:readonly MissionId[];
+  onAction:(action:SpaceRoutesActionV159)=>SpaceRoutesResultV159;
+  onApproach:(stationId:string,label:string)=>void;
+}) {
+  const [message,setMessage]=useState<string|null>(null);
+  const active=routes.stationPortV6?.active ?? null;
+  const ports=SPACE_STATION_PORTS_V6.filter(port=>GALAXY_SYSTEM_REGISTRY.some(system=>
+    system.id===displayedSystemId&&system.bodies.some(body=>body.id===port.stationId)));
+  if(!ports.length&&!active)return null;
+  const action=(input:SpaceRoutesActionV159)=>{const result=onAction(input);setMessage(result.message);};
+  const hull=isShipId(shipId)?shipId:null;
+  if(active){
+    const port=stationPortSpecV6(active.stationId);
+    const current=port?.rooms.find(room=>room.id===active.roomId);
+    return <section className={styles.root} data-station-port-v6="interior">
+      <div className={styles.heading}>
+        <div><small>Accostage confirmé · {port?.title}</small><h2>À bord de la station</h2>
+          <p>Une suite de compartiments reliés, réellement visités et enregistrés.</p></div>
+        <button type="button" disabled={disabled||!hull} className={styles.undock}
+          onClick={()=>hull&&action({kind:"station-undock",flightHull:hull})}>Désamarrer</button>
+      </div>
+      {current&&<>
+        <div className={styles.stage} role="img" aria-label={"Vue de "+current.label}>
+          <div className={styles.ceiling}><span>{port?.title}</span><span>SECTEUR {active.roomId.toUpperCase()}</span></div>
+          <div className={styles.leftPillar}/><div className={styles.rightPillar}/>
+          <div className={styles.rearDoor}><span>{current.label}</span><small>PRESSION STABLE</small></div>
+          <div className={styles.floor}/>
+          <div className={styles.console}><span>{active.roomId==="market"?"COMMERCE":"STATION"}</span><span>ACCÈS CONTRÔLÉ</span></div>
+        </div>
+        <div className={styles.roomDescription}>
+          <h3>{current.label}</h3><p>{current.description}</p>
+          <small>{active.visited.length}/{port?.rooms.length} salles visitées</small>
+        </div>
+        <div className={styles.rooms} aria-label="Portes vers les salles adjacentes">
+          {current.links.map(id=>{
+            const next=port?.rooms.find(room=>room.id===id);
+            return <button key={id} type="button" disabled={!hull||disabled}
+              data-enter-station-room={id}
+              onClick={()=>hull&&action({kind:"station-move",roomId:id,flightHull:hull})}>
+              <strong>{next?.label??id}</strong>
+              <small>{active.visited.includes(id)?"Déjà visité":"Nouveau compartiment"}</small>
+            </button>;
+          })}
+        </div>
+        {active.roomId==="market"&&port?.commerce&&<section className={styles.shop}>
+          <h3>Comptoir · {marks} marques de clan</h3>
+          <p>Équipements réels du jeu. Achat unique validé par le solde, l'honneur et la progression ; reçu et déblocage écrits ensemble.</p>
+          <div className={styles.shopGrid}>
+            {STATION_SHOP_V6.filter(item=>item.stationId===active.stationId).map(item=>{
+              const gear=GEAR.find(entry=>entry.id===item.gearId)!;
+              const owned=unlockedGearIds.includes(item.gearId);
+              const qualified=honor>=gear.unlock.minimumHonor&&
+                (!gear.unlock.requiredMissionId||completedMissionIds.includes(gear.unlock.requiredMissionId));
+              const ready=!!hull&&!disabled&&!owned&&qualified&&marks>=item.cost;
+              return <div className={styles.offer} key={item.gearId} data-station-offer={item.gearId}>
+                <strong>{gear.name}</strong><p>{gear.description}</p>
+                <small>{item.cost} marques · {gear.unlock.minimumHonor} honneur minimum</small>
+                <button type="button" disabled={!ready}
+                  onClick={()=>hull&&action({kind:"station-purchase",gearId:item.gearId,flightHull:hull})}>
+                  {owned?"Déjà acquis":!qualified?"Chasse/honneur requis":marks<item.cost?"Solde insuffisant":"Acheter"}
+                </button>
+              </div>;
+            })}
+          </div>
+        </section>}
+      </>}
+      {message&&<p role="status" className={styles.status}>{message}</p>}
+    </section>;
+  }
+  return <section className={styles.root} data-station-port-v6="approach">
+    <div className={styles.heading}><div><small>Stations accostables · protocole V6</small>
+      <h2>Sas et compartiments de station</h2>
+      <p>Une coque acquise, les trois observations et une approche réelle sont obligatoires.</p></div></div>
+    <div className={styles.portList}>
+      {ports.map(port=>{
+        const station=GALAXY_SYSTEM_REGISTRY.find(system=>system.id===displayedSystemId)
+          ?.bodies.find(body=>body.id===port.stationId);
+        const recon=routes.stationReconV3?.find(entry=>entry.stationId===port.stationId);
+        const near=!!station&&isGalaxyFlightNear(
+          galaxyFlightPointFromMapPosition(flightPosition,aspect),
+          galaxyFlightPointFromMapPosition(station.position,aspect),7);
+        const era=!port.era||(confirmedYear!==null&&confirmedYear>=port.era[0]&&confirmedYear<=port.era[1]);
+        const ready=!!station&&!!hull&&routes.currentSystemId===displayedSystemId&&
+          routes.location.kind==="system"&&!routes.trip&&!routes.spaceHuntsV4?.active&&
+          recon?.stage===3&&recon.shipId===hull&&near&&era&&!disabled;
+        const reason=!hull?"Coque non attestée":!era?"Époque non confirmée":
+          recon?.stage!==3?"Trois relevés requis":recon.shipId!==hull?"Autre coque détectée":
+          !near?"Hors de portée":routes.trip?"Trajet actif":"";
+        return <article key={port.stationId} className={styles.port} data-port={port.stationId}>
+          <h3>{port.title}</h3><p>{station?.summary??"Accès limité."}</p>
+          <small>{port.rooms.length} salles · {port.commerce?"comptoir neutre":"aucun commerce autorisé"}</small>
+          {port.era&&<small>Époque compatible : {port.era[0]}–{port.era[1]}</small>}
+          <div className={styles.actions}>
+            <button type="button" disabled={!hull||near||disabled}
+              onClick={()=>onApproach(port.stationId,port.title)}>{near?"À portée":"Approcher le sas"}</button>
+            <button type="button" disabled={!ready} data-dock-station={port.stationId}
+              onClick={()=>hull&&action({kind:"station-dock",stationId:port.stationId,
+                flightHull:hull,position:flightPosition,aspect})}>Accoster</button>
+          </div>
+          {!ready&&reason&&<small className={styles.warning}>{reason}</small>}
+        </article>;
+      })}
+    </div>
+    {message&&<p role="status" className={styles.status}>{message}</p>}
+  </section>;
+}
