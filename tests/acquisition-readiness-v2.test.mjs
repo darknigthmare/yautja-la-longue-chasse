@@ -133,3 +133,28 @@ test("historical film departures remove party rights even when an imported save 
   assert.match(blocked.reasons.join(" "),/film|quitté|période/i);
   assert.equal(record.members[0].relation,"active","preflight is not the mutation that releases the berth");
 });
+
+test("real quest and loyalty vehicle grants have distinct read-only eligibility, never a duplicated purchase",()=>{
+  const s=fresh();
+  const bike=api.catalogue.acquisitionProgressionCatalogueV1(s).find(x=>x.kind==="vehicle"&&x.id==="clan_hoverbike");
+  assert.ok(bike);
+  assert.equal(bike.acquisition.find(x=>x.way==="shop").status,"runtime");
+  assert.equal(bike.acquisition.find(x=>x.way==="reward").status,"runtime",
+    "Sevrak's real six-hunt pledge supports a one-time ordinary clan hoverbike");
+  const serpent=api.checks.acquisitionReadinessV2(s,bike,bike.acquisition.find(x=>x.way==="reward"));
+  assert.equal(serpent.state,"blocked");
+  assert.match(serpent.reasons.join(" "),/permis|Sevrak|serment/i);
+
+  const skimmer=api.catalogue.acquisitionProgressionCatalogueV1(s).find(x=>x.kind==="vehicle"&&x.id==="sand_skimmer");
+  assert.equal(skimmer.acquisition.find(x=>x.way==="quest").status,"runtime");
+  assert.equal(find(s,"vehicle","sand_skimmer","quest").state,"blocked");
+
+  const carrier=api.catalogue.acquisitionProgressionCatalogueV1(s).find(x=>x.kind==="vehicle"&&x.id==="trophy_carrier");
+  assert.equal(carrier.acquisition.find(x=>x.way==="quest").status,"runtime");
+  const gift=find(s,"vehicle","trophy_carrier","quest");
+  assert.equal(gift.state,"blocked");
+  assert.match(gift.reasons.join(" "),/Forges|permis|Blooded|trophée/i);
+
+  assert.equal(JSON.stringify(s),JSON.stringify(fresh()),
+    "preflight never grants a bike, Skimmer, porteur, marks or quest receipts");
+});
