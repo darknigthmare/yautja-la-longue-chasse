@@ -37,14 +37,17 @@ export function historicalDepartureOnArrivalV1(save:SaveGame,nextRoutes:SpaceRou
   const affected=members.filter(member=>historical.has(member.id) &&
     (member.relation!=="suspended" || member.installation!==null ||
      member.assignment!==null || member.refit!==null));
-  if(!affected.length && !roster.state?.members.some(member=>historical.has(member.id)))
+  const pendingContacts=residence.state?.contacts.filter(contact=>
+    historical.has(contact.id) && contact.stage==="accepted")??[];
+  if(!affected.length && !pendingContacts.length &&
+     !roster.state?.members.some(member=>historical.has(member.id)))
     return none("Aucun compagnon historique à faire partir.");
   if(affected.some(member=>member.deployment!==null))
     return none("Termine la mission encore engagée avec un Young Blood avant son départ dans le film.",false);
   if(affected.some(member=>member.refit?.stage==="funded"))
     return none("Clôture ou annule les travaux de quartier financés avant le départ du Young Blood.",false);
   const patch:HistoricalDeparturePatchV1["patch"]={};
-  if(affected.length && residence.state){
+  if((affected.length || pendingContacts.length) && residence.state){
     if(residence.state.revision>=Number.MAX_SAFE_INTEGER-1)
       return none("Révision de quartier arrivée à sa limite ; aucune perte de compagnon.",false);
     patch.companionResidence={
@@ -52,6 +55,10 @@ export function historicalDepartureOnArrivalV1(save:SaveGame,nextRoutes:SpaceRou
       members:residence.state.members.map(member=>historical.has(member.id)
         ? {...member,relation:"suspended" as const,assignment:null,installation:null,refit:null,deployment:null}
         : member),
+      contacts:residence.state.contacts.map(contact=>
+        historical.has(contact.id) && contact.stage==="accepted"
+          ? {...contact,stage:"discovered" as const,encounterRun:null}
+          : contact),
     };
   }
   if(roster.state?.members.some(member=>historical.has(member.id)))
