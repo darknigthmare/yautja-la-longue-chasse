@@ -2,6 +2,16 @@
 
 > **PR #269 — branche de développement, audit V5 (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
+## V12 — Confirmation avant un saut temporel entraînant le départ d'Acolytes
+
+- **[Dossier de production V12](alerte-saut-temporel-compagnons-v12.md)** : une action qui fait réellement progresser la chronologie prévient **avant l'engagement de la mission ou du voyage**. Les rangs actuels qui n'avancent pas le temps n'affichent aucune alerte trompeuse.
+- **[Moteur de prévision](../../app/game/systems/temporalDepartureWarningV1.ts)** : noms, dates de films, compagnons recrutés, états des quartiers et reconnaissances encore ouvertes. Un personnage seulement dans le codex n'est pas compté comme perdu.
+- **[Dialogue Annuler / Confirmer](../../app/game/TemporalDepartureDialogV1.tsx)** : permet de terminer les six missions personnelles avant de partir, informe sur les alcôves libérées et la mémoire conservée.
+- **[Consentement rattaché au vrai voyage](../../app/game/systems/spaceRoutesV159.ts)** : unique au propriétaire, au numéro de voyage et aux personnes concernées. Départ annoncé avant `engage` ; contrôle à l'arrivée pour les sauvegardes anciennes ou modifiées.
+- **[Progression rang et mission](../../app/game/GameClient.tsx)** : le réducteur commun refuse aussi une validation de rang qui modifierait réellement l'année sans confirmation, puis applique la perte de compagnons dans la même sauvegarde.
+- **[7 tests ciblés](../../tests/temporal-departure-warning-v1.test.mjs)** : 1987, 1997, 2004, ancien contact, consentement lié, refus de travaux financés et de mission en cours, rang sans saut. L'exécution CI, la recette navigateur et la résolution des conflits GitHub restent **non attestées**.
+- Backlog : **523 tâches uniques**, dont huit nouvelles tâches de sécurité temporelle.
+
 ## Correctifs V11 — diagnostic réel des acquisitions et fidélité chronologique
 
 - **[Diagnostic par catégorie et voie V11](../../app/game/systems/acquisitionReadinessV2.ts)** : lit le véritable registre de la famille choisie et donne un état concret (**bloqué**, **dossier en cours**, **préconditions connues mais présence au lieu requise**, **déjà acquis**, **non implémenté**, **sans transfert de propriété** ou **sauvegarde à vérifier**). Il **n'autorise aucun achat ni action à distance**.
@@ -40,7 +50,7 @@
 - **[Alliance du clan de Dek](../../app/game/systems/dekClanAllianceV1.ts)** : Conseil du Clan Ship, époque lointaine **proposée** (2400 n'est pas la date officielle de Badlands), deux nouveaux résultats de chasse et choix d'alliance/indépendance. **Dek, Thia et Bud ne sont pas ajoutés à l'inventaire ni au roster.**
 - **[Plans détaillés de 59 pièces d'armes et biomasks](../../app/game/systems/knownYoungBloodModularArtV1.ts)**, pour sept personnages/variantes : pivot, perspective et source restent à **valider** ; aucun sprite 1:1 nouveau n'est prétendu livré.
 - **[Tests de chronologie](../../tests/galactic-chronology-v1.test.mjs)**, **[tests de diplomatie](../../tests/dek-clan-alliance-v1.test.mjs)**, **[tests d'assets](../../tests/known-hunter-modular-art-v1.test.mjs)** : ajoutés, mais compilation/CI et test navigateur **encore à confirmer**.
-- Suivi étendu à **515 tâches uniques** avec 42 chasses temporelles V10, 59 pièces modulaires et 16 travaux transversaux.
+- Suivi étendu à **523 tâches uniques** avec 42 chasses temporelles V10, 59 pièces modulaires et 16 travaux transversaux.
 
 ## Acolytes connus V8 — 5 recrutements et 30 chasses de loyauté supplémentaires
 
@@ -94,8 +104,8 @@ Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economi
 
 ## Suivi et validations
 
-- [Backlog CSV pour Excel : 515 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
-- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 515 tâches et ID uniques.
+- [Backlog CSV pour Excel : 523 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
+- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 523 tâches et ID uniques.
 - **Preuves statiques du connecteur** : fichiers JSON et CSV relus et cohérence structurelle contrôlée. Les tests Node et le parcours navigateur **ne sont pas déclarés exécutés** par les documents.
 - **Excel et bibles** : `docs/YAUTJA_V112_SUIVI.xlsx` et classeurs précédents, bible V6 et suivi Clan War V140 restent sources à rapprocher **cellule par cellule** par les futures tâches INT-009/KNOWN-001 ; ne jamais écrire « Excel entièrement intégré » sur la base de cette PR.
 
