@@ -13607,6 +13607,7 @@ export default function HuntCanvas({
             game.insertionRunId,
             game.insertionShipId,
             game.customLevel,
+            frozenPreyContinuityV1,
           );
       if(input.accessibility){
         game.huntAccessibility=input.accessibility;
