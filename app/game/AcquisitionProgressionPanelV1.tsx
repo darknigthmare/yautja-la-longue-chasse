@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import type { SaveGame } from "./types";
 import {
   ACQUISITION_WAYS_V1, acquisitionProgressionCatalogueV1, acquisitionProgressionSummaryV1,
-  type AcquisitionProgressionProfileV1,
+  type AcquisitionProgressionProfileV1, type AcquisitionWayV1,
 } from "./systems/acquisitionProgressionV1";
 import type { OwnershipKindV1 } from "./systems/ownershipRegistryV1";
 import styles from "./AcquisitionProgressionPanelV1.module.css";
@@ -22,13 +22,18 @@ export default function AcquisitionProgressionPanelV1({ save }: { save: SaveGame
   const [open, setOpen] = useState(false);
   const [kind, setKind] = useState<OwnershipKindV1>("acolyte");
   const [query, setQuery] = useState("");
+  const [method, setMethod] = useState<AcquisitionWayV1 | "all">("all");
+  const [technicalStatus, setTechnicalStatus] = useState<"all" | "runtime" | "design-only">("all");
   const [onlyOwned, setOnlyOwned] = useState(false);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const entries = useMemo(() => open ? acquisitionProgressionCatalogueV1(save) : [], [open, save]);
   const summary = acquisitionProgressionSummaryV1(entries);
   const filtered = entries.filter(item => item.kind === kind && (!onlyOwned || item.owned) &&
     (item.label.toLocaleLowerCase("fr-FR").includes(query.toLocaleLowerCase("fr-FR")) ||
-      item.id.toLowerCase().includes(query.toLowerCase())));
+      item.id.toLowerCase().includes(query.toLowerCase())) &&
+    (method === "all" || item.acquisition.some(route => route.way === method)) &&
+    (technicalStatus === "all" || item.acquisition.some(route =>
+      (method === "all" || route.way === method) && route.status === technicalStatus)));
   const active = filtered.find(item => item.id === selectedId) ?? filtered[0] ?? null;
   return <details className={styles.panel} open={open} onToggle={event=>setOpen(event.currentTarget.open)}
     data-acquisition-progression-v1>
@@ -50,6 +55,19 @@ export default function AcquisitionProgressionPanelV1({ save }: { save: SaveGame
         <label>Rechercher un modèle
           <input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Nom, identifiant…" />
         </label>
+        <label>Méthode d'acquisition
+          <select value={method} data-acquisition-method onChange={event=>{setMethod(event.target.value as AcquisitionWayV1 | "all");setSelectedId(null);}}>
+            <option value="all">Toutes les voies (15)</option>
+            {(Object.keys(ACQUISITION_WAYS_V1) as AcquisitionWayV1[]).map(id=><option key={id} value={id}>{ACQUISITION_WAYS_V1[id]}</option>)}
+          </select>
+        </label>
+        <label>État du système
+          <select value={technicalStatus} data-acquisition-status-filter onChange={event=>{setTechnicalStatus(event.target.value as "all" | "runtime" | "design-only");setSelectedId(null);}}>
+            <option value="all">Toutes les possibilités</option>
+            <option value="runtime">Mécanique existante</option>
+            <option value="design-only">À développer</option>
+          </select>
+        </label>
         <label className={styles.check}><input type="checkbox" checked={onlyOwned}
           onChange={event=>setOnlyOwned(event.target.checked)} /> Acquis / recrutés seulement</label>
       </div>
@@ -60,7 +78,8 @@ export default function AcquisitionProgressionPanelV1({ save }: { save: SaveGame
             data-acquisition-item={item.id} aria-pressed={active?.id===item.id}
             onClick={()=>setSelectedId(item.id)}>
             <strong>{item.label}</strong>
-            <span>Palier {item.tier} · {item.rarity} · {item.owned?"Acquis":"Non acquis"}</span>
+            <span>Niveau conseillé {item.recommendedLevel} · {item.rarity} · {item.owned?"Acquis":"Non acquis"}</span>
+            <span>{item.acquisition.filter(route=>route.status==="runtime").length} voie(s) existante(s) · {item.acquisition.filter(route=>route.status==="design-only").length} piste(s) à créer</span>
           </button>)}
         </nav>
         {active && <Profile key={active.kind + ":" + active.id} entry={active} />}
