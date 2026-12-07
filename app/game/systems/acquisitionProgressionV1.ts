@@ -331,10 +331,13 @@ function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
 
 function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
+  const clan = inspectClanShipOperations(save.clanShipOperations, save.createdAt);
   const occupants = residence.status === "valid" ? residence.state?.members ?? [] : [];
   return COMPANION_RESIDENCE_DEFINITIONS.filter(def => !isResidentHoundIdV147(def.id))
     .map(def => {
-      const owned = (residence.status === "valid" || residence.status === "absent") && companionHasRecruitment(save, def.id);
+      const sourceValid = def.source === "clan" ? clan.status === "valid" :
+        residence.status === "valid" || (def.source === "triad" && residence.status === "absent");
+      const owned = sourceValid && companionHasRecruitment(save, def.id);
       const isCadet = isAcolyteCandidateV1(def.id);
       const field = expeditionMember(def.id);
       const health = field ? EXPEDITION_MEMBER_HEALTH[field.id] : null;
