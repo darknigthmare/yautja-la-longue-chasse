@@ -3407,6 +3407,14 @@ function currentObjective(
       };
     }
   }
+  if (state.preyFlightV1?.phase === "warning" || state.preyFlightV1?.phase === "running") {
+    return {
+      title: "Cible Apex : fuite imminente",
+      detail: state.preyFlightV1.phase === "warning"
+        ? "La proie blessée cherche une sortie. Prépare une interception avant qu'elle ne parte."
+        : "La proie court vers la limite de l'arène. Rattrape-la ou elle laissera une piste pour la prochaine chasse.",
+    };
+  }
   if (state.phase === "tracking") {
     const done = state.scanNodes.filter((node) => node.scanned).length;
     return {
