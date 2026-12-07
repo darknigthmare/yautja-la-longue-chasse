@@ -408,6 +408,59 @@ test("cancelled sabotage cannot be misreported as a fired reactor; armed reactor
   assert.throws(()=>m.cancelBoardingSabotageV3({...plan,status:"lost"}));
 });
 
+
+test("armed reactor can be manually disarmed ONLY at its console with uninterrupted R/Y hold", () => {
+  let state = m.prepareBoardingEscapeV2(DECKS, 47, "charges", "assault");
+  for (let i=0; i<700 && !state.sabotageArmed; i++)
+    state = m.stepBoardingEscapeV2(state, {forward:true,sprint:true,interact:true,repel:true},.1);
+  assert.equal(state.sabotageArmed,true);
+  const startedAt=state.secondsLeft;
+  for (let i=0;i<20;i++)state=m.stepBoardingEscapeV2(state,{disarm:true},.1);
+  assert.ok(state.disarmHoldSecondsV5>1.8);
+  state=m.stepBoardingEscapeV2(state,{},.1);
+  assert.equal(state.disarmHoldSecondsV5,0,"releasing R must interrupt the operation");
+  for (let i=0;i<70&&state.mission==="sabotage";i++)
+    state=m.stepBoardingEscapeV2(state,{disarm:true},.1);
+  assert.equal(state.mission,"return");
+  assert.equal(state.reactorDisarmedV5,true);
+  assert.equal(state.disarmHoldSecondsV5,m.BOARDING_REACTOR_DISARM_SECONDS_V5);
+  assert.equal(state.sabotageArmed,false);
+  assert.ok(startedAt>state.secondsLeft || state.secondsLeft===0);
+  assert.equal(state.secondsTotal,0);
+  assert.deepEqual(state.breaches,[]);
+  assert.equal(state.oxygenPercent,100,"stopping a reactor does not fabricate new oxygen");
+  assert.equal(state.hazards.some(x=>x.id==="reactor-seal"),false);
+  for (let i=0;i<1300&&state.status==="running";i++)
+    state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true,interact:true,repel:true},.1);
+  assert.equal(state.status,"docked");
+  const result=m.resolveBoardingDepartureV2(base,"leave","assault",state);
+  assert.equal(result.shipFate,"spared");
+  assert.equal(result.outcome,"extracted");
+  assert.equal(result.reactorDisarmedV5,true);
+  assert.equal(result.sabotageMethod,undefined);
+  assert.throws(()=>m.resolveBoardingDepartureV2(base,"claim","assault",state),
+    /disarmed reactor/);
+});
+
+test("remote controls cannot disarm, and the original detonation countdown can still kill", () => {
+  let state=m.prepareBoardingEscapeV2(DECKS,99,"overload","stealth");
+  for(let i=0;i<700&&!state.sabotageArmed;i++)
+    state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true,interact:true},.1);
+  assert.equal(state.sabotageArmed,true);
+  const moved=m.stepBoardingEscapeV2(state,{forward:true,sprint:true},.1);
+  assert.ok(Math.abs(moved.progress-(moved.armingAt-24))>34);
+  state=moved;
+  for(let i=0;i<25;i++)state=m.stepBoardingEscapeV2(state,{disarm:true},.1);
+  assert.equal(state.disarmHoldSecondsV5,0);
+  assert.equal(state.sabotageArmed,true);
+  const doomed={...state,secondsLeft:.25};
+  let failed=doomed;
+  for(let i=0;i<10&&failed.status==="running";i++)
+    failed=m.stepBoardingEscapeV2(failed,{disarm:true},.1);
+  assert.equal(failed.status,"lost");
+  assert.notEqual(failed.reactorDisarmedV5,true);
+});
+
 test("safely undocking requires actual pilot thrust beyond the enemy hull",()=>{
   let state={...m.prepareBoardingReturnV2(DECKS,12,"stealth"),
     progress:3100,hatchSeconds:1.65,hatchSealed:true};
