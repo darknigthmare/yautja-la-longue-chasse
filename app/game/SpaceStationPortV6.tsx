@@ -58,9 +58,9 @@ export default function SpaceStationPortV6({
           onCounterNearChange={setAtCounter}
           onServicesNearChange={setNearServices}
           onPositionChange={onFloorMove}
-          onEnterRoom={id=>{
+          onEnterRoom={(id,point)=>{
             if(hull&&!disabled)action({kind:"station-move",roomId:id,flightHull:hull,
-              position:floorPosition.current});
+              position:point});
           }}
         />
         <div className={styles.roomDescription}>
