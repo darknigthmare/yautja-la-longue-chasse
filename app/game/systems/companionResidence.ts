@@ -864,9 +864,12 @@ export function availableClanResidenceCrew(save: CompanionCampaign): ClanShipNpc
   const inspected = inspectCompanionResidence(save.companionResidence, save.createdAt), state = inspected.state;
   if (inspected.status === 'invalid-save' || inspected.status === 'future-version') return [];
   const presence = companionResidencePresence(save, { kind: 'clan', shipId: 'avp-predator-mothership' });
-  return (save.clanShipOperations?.recruitedNpcIds ?? []).filter(id => !state?.members.some(member => member.id === id) ||
-    state?.members.some(member => member.id === id && member.legacyClanPost && member.relation === 'active') ||
-    presence.some(member => member.id === id && member.serviceAvailable));
+  return (save.clanShipOperations?.recruitedNpcIds ?? []).filter(id =>
+    !state?.loyalty?.some(arc => arc.id === id && arc.status === 'independent') && (
+      !state?.members.some(member => member.id === id) ||
+      state?.members.some(member => member.id === id && member.legacyClanPost && member.relation === 'active') ||
+      presence.some(member => member.id === id && member.serviceAvailable)
+    ));
 }
 
 /** Existing interview actors remain available. A managed resident is drawn by
