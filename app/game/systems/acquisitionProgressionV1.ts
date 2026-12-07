@@ -228,7 +228,7 @@ function shipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       stat("requiredHonor", "Honneur de déblocage", ship.unlock.minimumHonor, "honneur", "source-catalogue"),
       stat("missions", "Missions terminées requises", ship.unlock.minimumCompletedMissions, "missions", "source-catalogue"),
       stat("trophies", "Trophées requis", ship.unlock.minimumTrophies, "trophées", "source-catalogue"),
-      stat("catalogueUnlocked", "Accès au modèle (sans propriété)", unlock.available ? "débloqué" : "verrouillé", "", "runtime"),
+      stat("catalogueUnlocked", "Prérequis de progression (hors sidecar)", unlock.requirementsMet ? "remplis" : "à compléter", "", "runtime"),
       stat("unmetUnlocks", "Conditions de déblocage manquantes", unlock.unmetLabels.join(" ; ") || "aucune", "", "runtime"),
       stat("selectable", "Modèle utilisable dans le catalogue", ship.selectable ? "oui" : "référence uniquement", "", "runtime"),
       stat("shipModules", "Réacteurs modulaires", null, "pièces", "design-only"),
