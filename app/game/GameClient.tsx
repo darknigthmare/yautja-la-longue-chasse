@@ -2986,7 +2986,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (fought) return refused(fought);
     if ((action.kind === "space-hunt-start" || action.kind === "station-dock" ||
          action.kind === "station-purchase" || action.kind === "station-move" ||
-         action.kind === "station-undock") &&
+         action.kind === "station-undock" || action.kind === "station-service") &&
         (spaceTravelFightingV1 || activeHuntSessionRef.current || resumableHunt || screen !== "map")) {
       return refused("Termine le combat ou la chasse de campagne avant une nouvelle expédition spatiale.");
     }
