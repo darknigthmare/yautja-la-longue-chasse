@@ -134,3 +134,43 @@ test("new hull geometry still contains a real door and pressure continuity sourc
   assert.equal(inherited.alreadyOpenDoors,1);
   assert.equal(inherited.alreadySealedLeaks,1);
 });
+
+
+test("actual hunter HP and stamina survive the HuntCanvas → evacuation scene boundary",()=>{
+  const vitals={healthRatio:.27,staminaRatio:.46};
+  const snap=continuity.snapshotBoardingTerrainV12(captured,vitals);
+  assert.equal(snap.healthRatio,.27);
+  assert.equal(snap.staminaRatio,.46);
+  const state=continuity.boardingTerrainContinuityV12(plan,primitives,"intact",snap);
+  assert.equal(state.hunterHealthPercent,27);
+  assert.equal(state.hunterStaminaPercent,46);
+  const started=escape.createShipEscapeV9(plan,"furtif","intact",primitives,snap);
+  assert.equal(started.health,27);
+  assert.equal(started.stamina,46);
+  assert.equal(started.status,"running");
+  assert.equal(escape.createShipEscapeV9(plan,"furtif","intact").health,100,
+    "older missions without V12 handoff retain their historical starting state");
+  const client=fs.readFileSync("app/game/HuntCanvas.tsx","utf8");
+  assert.match(client,/healthRatio:game\.player\.maxHealth>0/);
+  assert.match(client,/staminaRatio:game\.player\.maxStamina>0/);
+});
+
+test("corrupt vitals are refused without altering source-of-truth ship property",()=>{
+  for(const ratios of [
+    {healthRatio:2,staminaRatio:.5},
+    {healthRatio:-.1,staminaRatio:.5},
+    {healthRatio:NaN,staminaRatio:.5},
+    {healthRatio:.5,staminaRatio:Infinity},
+  ]){
+    const continuityState=continuity.boardingTerrainContinuityV12(
+      plan,primitives,"intact",{openedAt:captured,...ratios});
+    assert.equal(continuityState.hunterHealthPercent,100);
+    assert.equal(continuityState.hunterStaminaPercent,100);
+    assert.deepEqual(continuityState.openedGateIds,[]);
+  }
+  const clean=continuity.snapshotBoardingTerrainV12({},{
+    healthRatio:NaN,staminaRatio:Infinity,
+  });
+  assert.equal(clean.healthRatio,undefined);
+  assert.equal(clean.staminaRatio,undefined);
+});
