@@ -160,7 +160,7 @@ export default function InterstellarAtlasV2({
 
       {tab === "chronologie" && (
         <div role="tabpanel" className={styles.content} data-theatre-epochs>
-          <p>Une fiche historique n'est **pas** un contact présent : seuls les voyages dont l'époque est réellement confirmée par le jeu peuvent faire apparaître des navires de cette période.</p>
+          <p>Une fiche historique n’est pas un contact présent : seuls les voyages dont l'époque est réellement confirmée par le jeu peuvent faire apparaître des navires de cette période.</p>
           <p className={styles.caution}>Époque active du voyage : {confirmedYear == null ? "non établie — silhouettes humaines et Engineer interdites sur la carte active" : confirmedYear}</p>
           <div className={styles.grid}>
             <article className={styles.item}>
