@@ -306,7 +306,7 @@ function clanShipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
 function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   const hounds = normalizeHuntingHoundsV147(save.houndsV147);
   const ids = [...HOUND_CATALOGUE_V147.map(entry => entry.id), ...RESIDENT_HOUND_IDS_V147];
-  const models = [...new Set(ids)].map(id => {
+  const models: AcquisitionProgressionProfileV1[] = [...new Set(ids)].map(id => {
     const entry = houndCatalogueEntryV147(id);
     // Species/catalogue cards are distinct from an individual animal. Only
     // a dog carrying the same stable identity can make this card "owned".
