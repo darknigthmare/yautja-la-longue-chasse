@@ -1,0 +1,204 @@
+import type { ShipInteriorPlanV5 } from "./shipInteriorPlanV5";
+
+/**
+ * V9 closure after the *real HuntCanvas boarding*. A successful assault may
+ * leave the vessel intact or sabotage the reactor and physically escape to the
+ * attacker's shuttle. This is a second playable flight leg, not just text.
+ *
+ * Pure, fixed-step rules so tests can prove blocked bulkheads, clocks and
+ * failure; the screen layer owns controls and the visual detonation.
+ */
+export type ShipBoardingApproachV9 = "furtif" | "assaut";
+export type ShipBoardingFateV9 = "intact" | "destroyed" | "lost-in-blast";
+export interface ShipBoardingAftermathV9 {
+  approach: ShipBoardingApproachV9;
+  fate: ShipBoardingFateV9;
+  secondsLeft: number | null;
+  alarmCount: number;
+}
+export interface ShipEscapeGateV9 {
+  id: string;
+  x: number;
+  /** A shut emergency bulkhead needs a deliberate override. */
+  overrideSeconds: number;
+}
+export interface ShipEscapeStateV9 {
+  status: "running" | "escaped" | "expired" | "killed";
+  approach: ShipBoardingApproachV9;
+  x: number;
+  startingX: number;
+  shuttleX: number;
+  secondsLeft: number;
+  totalSeconds: number;
+  elapsed: number;
+  health: number;
+  stamina: number;
+  alarm: number;
+  alarmCount: number;
+  openedGateIds: string[];
+  activeGateId: string | null;
+  overrideSeconds: number;
+}
+export interface ShipEscapeInputV9 {
+  /** World horizontal direction [-1,+1], reverse route normally means -1. */
+  move: number;
+  sprint: boolean;
+  interact: boolean;
+}
+export interface ShipEscapeFrameV9 {
+  state: ShipEscapeStateV9;
+  gate: ShipEscapeGateV9 | null;
+  warning: string | null;
+  nearbyGuards: number;
+  healthLoss: number;
+  completed: boolean;
+}
+const finite=(n:unknown):n is number=>typeof n==="number"&&Number.isFinite(n);
+const clamp=(v:number,lo:number,hi:number)=>Math.max(lo,Math.min(hi,v));
+const MAX_DT=.08;
+
+/** Only doors known to be physically sealed in the interior are gated. */
+export function shipEscapeGatesV9(plan:ShipInteriorPlanV5):ShipEscapeGateV9[] {
+  return plan.doorways.flatMap((door,i)=>door.locked? [{
+    id:"escape-gate-"+i,
+    x:door.x,
+    overrideSeconds:1.75+(i%3)*.65,
+  }]:[]);
+}
+export function shipEscapeShuttleX_V9(plan:ShipInteriorPlanV5):number {
+  return Math.min(plan.width-50,Math.max(125,plan.rooms[0]?.startX+180??180));
+}
+export function shipEscapeStartX_V9(plan:ShipInteriorPlanV5):number {
+  const boss=plan.rooms.find(room=>room.kind==="reactor"||room.kind==="bridge"||room.kind==="trophy");
+  const x=boss?boss.startX+boss.width*.45:plan.width*.77;
+  return clamp(Math.round(x),shipEscapeShuttleX_V9(plan)+500,plan.width-130);
+}
+export function shipEscapeTimeLimitV9(plan:ShipInteriorPlanV5,approach:ShipBoardingApproachV9):number {
+  const length=Math.max(0,shipEscapeStartX_V9(plan)-shipEscapeShuttleX_V9(plan));
+  // Distance-based but hard-capped: no unbounded escape simulation, even on
+  // a colossal clan ship. Stealth avoids initial reinforcements, not the clock.
+  return Math.min(115,Math.max(38,Math.round(length/195)+(approach==="furtif"?45:39)));
+}
+export function createShipEscapeV9(
+  plan:ShipInteriorPlanV5,approach:ShipBoardingApproachV9,
+):ShipEscapeStateV9 {
+  const start=shipEscapeStartX_V9(plan);
+  const total=shipEscapeTimeLimitV9(plan,approach);
+  return {
+    status:"running",approach,x:start,startingX:start,
+    shuttleX:shipEscapeShuttleX_V9(plan),secondsLeft:total,totalSeconds:total,
+    elapsed:0,health:100,stamina:100,alarm:approach==="assaut"?68:18,
+    alarmCount:0,openedGateIds:[],activeGateId:null,overrideSeconds:0,
+  };
+}
+export function shipEscapeGuardPositionsV9(
+  plan:ShipInteriorPlanV5,elapsed:number,
+):number[] {
+  return plan.rooms.flatMap((room,i)=>{
+    if(["airlock","extraction","medbay","crew"].includes(room.kind)||
+        room.width<240||i%3!==1)return [];
+    const radius=Math.min(75,room.width*.18);
+    return [room.startX+room.width*.54+Math.sin(elapsed*1.75+i)*radius];
+  });
+}
+function roomAtV9(plan:ShipInteriorPlanV5,x:number) {
+  return plan.rooms.find(room=>x>=room.startX&&x<room.startX+room.width)??null;
+}
+
+/**
+ * A frame never advances a terminal state; no rewards or ship receipt are
+ * created here. All navigation, guard pressure, overload clock and damage
+ * use the same dt as visible movement.
+ */
+export function stepShipEscapeV9(
+  previous:ShipEscapeStateV9, input:ShipEscapeInputV9, deltaSeconds:number,
+  plan:ShipInteriorPlanV5,
+):ShipEscapeFrameV9 {
+  const deny=(warning:string|null):ShipEscapeFrameV9=>({
+    state:previous,gate:null,warning,nearbyGuards:0,healthLoss:0,completed:previous.status!=="running",
+  });
+  if(previous.status!=="running")return deny(null);
+  if(!finite(deltaSeconds)||deltaSeconds<0||deltaSeconds>.25||
+      !finite(input.move)||typeof input.sprint!=="boolean"||
+      typeof input.interact!=="boolean")return deny("Commandes de navigation invalides.");
+  const dt=Math.min(MAX_DT,deltaSeconds);
+  if(dt<=0)return deny(null);
+  const elapsed=previous.elapsed+dt;
+  const secondsLeft=Math.max(0,previous.secondsLeft-dt);
+  const move=clamp(input.move,-1,1);
+  const canSprint=input.sprint&&previous.stamina>2&&Math.abs(move)>.1;
+  const speed=canSprint?315:210;
+  let x=clamp(previous.x+speed*dt*move,previous.shuttleX,plan.width-65);
+  const gates=shipEscapeGatesV9(plan);
+  let gate:ShipEscapeGateV9|null=null;
+  for(const entry of gates){
+    if(previous.openedGateIds.includes(entry.id))continue;
+    if((previous.x>=entry.x+19&&x<entry.x+19)||
+       (previous.x<=entry.x-19&&x>entry.x-19)){
+      x=previous.x>=entry.x?entry.x+20:entry.x-20;
+      gate=entry;
+      break;
+    }
+  }
+  if(!gate) gate=gates.find(entry=>!previous.openedGateIds.includes(entry.id)&&
+    Math.abs(entry.x-x)<=75)??null;
+  let overrideSeconds=0,activeGateId:string|null=null;
+  const openedGateIds=[...previous.openedGateIds];
+  let warning:string|null=null;
+  let alarm=previous.alarm;
+  if(gate&&input.interact&&Math.abs(gate.x-x)<=75){
+    activeGateId=gate.id;
+    overrideSeconds=(previous.activeGateId===gate.id?previous.overrideSeconds:0)+dt;
+    if(overrideSeconds>=gate.overrideSeconds){
+      openedGateIds.push(gate.id);
+      warning="Cloison de secours déverrouillée.";
+      overrideSeconds=0;activeGateId=null;
+      alarm=Math.min(100,alarm+(previous.approach==="assaut"?6:2));
+    }else warning="Déverrouillage d'urgence : maintiens la commande.";
+  }else if(gate&&Math.abs(gate.x-x)<45){
+    warning="Cloison scellée : maintiens Interagir pour forcer le panneau.";
+  }
+
+  const room=roomAtV9(plan,x);
+  const guards=shipEscapeGuardPositionsV9(plan,elapsed);
+  const nearbyGuards=guards.filter(guardX=>Math.abs(guardX-x)<125).length;
+  // Sprint and initial assault generate genuine different pursuer responses.
+  const alertGain=(canSprint?13:Math.abs(move)>.05?3:0)+
+    nearbyGuards*(previous.approach==="assaut"?17:7);
+  alarm=clamp(alarm+(alertGain-(!canSprint?2:0))*dt,0,100);
+  const alarmCount=previous.alarmCount+(previous.alarm<75&&alarm>=75?1:0);
+  const guardsHarming=guards.filter(guardX=>Math.abs(guardX-x)<55).length;
+  let damage=guardsHarming*(previous.approach==="assaut"?13:6)*
+    (alarm>=75?1.5:1)*dt;
+  if(room?.atmosphere==="low-pressure"){
+    // The global ship-pressure network remains active during boarding;
+    // post-sabotage this original evacuation lane has a separate local risk.
+    damage+=3.5*dt;
+  }
+  if(room?.atmosphere==="contaminated")damage+=1.2*dt;
+  // Pulse from imminent reactor blast; becomes dangerous as timer runs out.
+  if(secondsLeft<13)damage+=(13-secondsLeft)*.55*dt;
+  const health=Math.max(0,previous.health-damage);
+  const stamina=clamp(previous.stamina+(canSprint?-25:18)*dt,0,100);
+  const status=health<=0?"killed":secondsLeft<=0?"expired":
+    x<=previous.shuttleX+1?"escaped":"running";
+  const state:ShipEscapeStateV9={
+    ...previous,status,x,elapsed,secondsLeft,health,stamina,
+    alarm,alarmCount,openedGateIds,activeGateId,overrideSeconds,
+  };
+  return {state,gate,warning,nearbyGuards,healthLoss:damage,completed:status!=="running"};
+}
+export function validateShipEscapeResultV9(value:unknown):value is ShipBoardingAftermathV9 {
+  if(!value||typeof value!=="object"||Array.isArray(value))return false;
+  const r=value as Record<string,unknown>;
+  if(Object.keys(r).length!==4||!Object.hasOwn(r,"approach")||
+      !Object.hasOwn(r,"fate")||!Object.hasOwn(r,"secondsLeft")||
+      !Object.hasOwn(r,"alarmCount")||
+      (r.approach!=="furtif"&&r.approach!=="assaut")||
+      (r.fate!=="intact"&&r.fate!=="destroyed"&&r.fate!=="lost-in-blast")||
+      !Number.isSafeInteger(r.alarmCount)||Number(r.alarmCount)<0||Number(r.alarmCount)>100)
+    return false;
+  if(r.fate==="intact")return r.secondsLeft===null;
+  return finite(r.secondsLeft)&&r.secondsLeft>=0&&r.secondsLeft<=115&&
+    (r.fate==="destroyed"?r.secondsLeft>0:r.secondsLeft===0);
+}
