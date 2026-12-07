@@ -397,6 +397,15 @@ test('Sevrak pledge grants exactly one ordinary clan bike after six live hunts, 
   assert.equal(gifted.state.serpentHuntRewardV1.questId,quest);
   assert.equal(gifted.state.serpentHuntRewardV1.claimedAt,save.companionResidence.loyalty[0].receipts[5].completedAt);
   assert.equal(mobility.inspectMobilityLedger(gifted.state,OWNER).status,'valid');
+  const prepared={...save,mobilityV1:gifted.state};
+  const delivery=mobility.actMobility(prepared,{type:'start',modelId:'clan_hoverbike',loaned:false,
+    route:'forge-delivery',ownerCreatedAt:OWNER,expectedRevision:gifted.state.revision});
+  assert.equal(delivery.accepted,true,'a quest-earned clan bike can perform its existing licensed delivery');
+  assert.equal(mobility.inspectMobilityLedger(delivery.state,OWNER).status,'valid');
+  const parked=mobility.actMobility({...prepared,mobilityV1:delivery.state},{type:'return',
+    runId:delivery.state.active.id,ownerCreatedAt:OWNER,expectedRevision:delivery.state.revision});
+  assert.equal(parked.accepted,true);
+  assert.equal(parked.state.owned.length,1,'return does not generate another bike');
   save={...save,mobilityV1:gifted.state};
   assert.equal(mobility.actMobility(save,{...command,expectedRevision:gifted.state.revision}).accepted,false,'only one reward');
   assert.equal(mobility.actMobility(save,command).accepted,false,'stale double click');
