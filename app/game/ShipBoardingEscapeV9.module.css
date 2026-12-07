@@ -139,3 +139,16 @@ pointer-events:none;filter:drop-shadow(0 5px 5px #000b);opacity:.88}
 .guard[data-reinforcement-v10="true"]{
   filter:drop-shadow(0 3px 12px #d15c5a9e);
 }
+
+/* The exit cutscene can now show the registered, truly owned player's ship
+   via the existing catalogue top-view asset. The CSS silhouette remains the
+   fallback for missing artwork or shipId, never an invented historical sprite. */
+.personalHullArtV10{
+  display:block;width:100%;height:100%;max-width:100%;max-height:100%;
+  object-fit:contain;filter:drop-shadow(0 0 8px #b0d9d29c);
+}
+.playerShuttle[data-personal-hull-v10]:has(.personalHullArtV10){
+  clip-path:none;border-radius:0;background:transparent;
+  width:180px;height:96px;left:0;top:0;overflow:visible;
+}
+@media(max-width:640px){.playerShuttle:has(.personalHullArtV10){width:130px;height:74px}}
