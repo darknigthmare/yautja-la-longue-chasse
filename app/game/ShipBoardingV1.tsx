@@ -14,6 +14,7 @@ import {
 } from "./systems/shipBoardingV1";
 import {
   prepareBoardingEscapeV2, prepareBoardingReturnV2, resolveBoardingDepartureV2,
+  resolveBoardingWithdrawalV3,
   type BoardingApproachV2, type BoardingEscapeStateV2, type BoardingSabotageV2,
 } from "./systems/shipBoardingResolutionV2";
 import ShipBoardingEscapeV2 from "./ShipBoardingEscapeV2";
@@ -59,7 +60,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const [baseResult, setBaseResult] = useState<ShipBoardingResultV1 | null>(null);
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
   const [escape, setEscape] = useState<BoardingEscapeStateV2 | null>(null);
-  const [departureChoice, setDepartureChoice] = useState<"claim" | "leave" | null>(null);
+  const [departureChoice, setDepartureChoice] = useState<"claim" | "leave" | "withdraw" | null>(null);
   const effectiveApproach = direction === "attack" ? approach : "assault";
   const boarding = useMemo(
     () => createShipBoardingV1({ direction, shipClassId, seed, enemyName, approach: effectiveApproach }),
@@ -101,11 +102,20 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     if (base.outcome === "captured" && direction === "attack") {
       setBaseResult(base);
       setPhase("decision");
+    } else if (base.outcome === "withdrawn" && direction === "attack") {
+      // Aborting a hunt does not teleport the hunter back to their bridge.
+      // Resume at the exact x recorded by the live HuntCanvas engine.
+      setBaseResult(base);
+      setDepartureChoice("withdraw");
+      setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
+        base.hostileAlertsV2 ?? 0, base.exitVitalsV2,
+        base.survivingHostilesV3 ?? [], base.exitPositionV3));
+      setPhase("escape");
     } else {
       setResult({ ...base, approach: effectiveApproach });
       setPhase("debrief");
     }
-  }, [direction, effectiveApproach]);
+  }, [direction, effectiveApproach, briefing.decks, seed]);
   const finish = useCallback((missionResult: MissionResult) => settle(missionResult, false), [settle]);
   const abort = useCallback((missionResult: MissionResult) => settle(missionResult, true), [settle]);
 
@@ -113,7 +123,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     if (!baseResult) return;
     setDepartureChoice(decision);
     setEscape(prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach, baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
-      baseResult.survivingHostilesV3 ?? []));
+      baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3));
     setPhase("escape");
   };
   const sabotage = () => {
@@ -121,17 +131,19 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     setDepartureChoice(null);
     const state = prepareBoardingEscapeV2(briefing.decks, seed, method, effectiveApproach,
       baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
-      baseResult.survivingHostilesV3 ?? []);
+      baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3);
     setEscape(state);
     setPhase("escape");
   };
   const finishEscape = useCallback((state: BoardingEscapeStateV2) => {
     if (!baseResult) return;
-    const outcome = departureChoice
-      ? (state.status === "docked"
-        ? resolveBoardingDepartureV2(baseResult, departureChoice, effectiveApproach, state)
-        : { ...baseResult, outcome: "lost" as const, approach: effectiveApproach })
-      : resolveBoardingDepartureV2(baseResult, "sabotage", effectiveApproach, state);
+    const outcome = departureChoice === "withdraw"
+      ? resolveBoardingWithdrawalV3(baseResult, effectiveApproach, state)
+      : departureChoice
+        ? (state.status === "docked"
+          ? resolveBoardingDepartureV2(baseResult, departureChoice, effectiveApproach, state)
+          : { ...baseResult, outcome: "lost" as const, approach: effectiveApproach })
+        : resolveBoardingDepartureV2(baseResult, "sabotage", effectiveApproach, state);
     setResult(outcome);
     setPhase("departure");
   }, [baseResult, effectiveApproach, departureChoice]);
@@ -171,7 +183,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   if (phase === "escape" && escape) {
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="escape">
       <ShipBoardingEscapeV2 initial={escape} appearance={props.appearance} loadout={props.loadout}
-        world={level.world} onFinish={finishEscape} onSound={props.onSound} />
+        world={level.world} withdrawal={departureChoice === "withdraw"}
+        onFinish={finishEscape} onSound={props.onSound} />
     </section>;
   }
 
@@ -224,6 +237,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       <div className={styles.plate}>
         <p className={styles.eyebrow}>Vue externe · désamarrage</p>
         <h2 className={styles.title}>{!escaped ? "Perte de la liaison du chasseur" :
+          result.outcome === "withdrawn" ? "Retraite effectuée — aucune prise" :
           destroyed ? "Sas verrouillé. Propulsion d'évasion." :
           result.shipFate === "prize" ? "La prise est remise au clan" : "Le chasseur quitte le bâtiment"}</h2>
         <div className={styles.cinematicSpace} data-destroyed={destroyed}>
@@ -239,6 +253,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <p className={styles.lead} role="status">{!escaped ?
           (destroyed ? "La rupture du réacteur survient avant l'évacuation. L'opération est perdue." :
             "Le chasseur tombe avant de rejoindre son navire. Le sort du bâtiment demeure incertain.") :
+          result.outcome === "withdrawn" ?
+            "Le chasseur rejoint son bâtiment. Objectifs abandonnés : aucune prise ni trophée supplémentaire n'est confirmé." :
           destroyed ? "Le navire s'éloigne du rayon de débris. Derrière lui, le bâtiment saboté se disloque." :
           result.shipFate === "prize" ? "La passerelle est sécurisée. Le chasseur transmet une déclaration de prise. Son intégration à la flotte reste à confirmer par le clan." :
           "Tous les sas sont refermés. Le bâtiment reste intact et le chasseur reprend sa route."}</p>

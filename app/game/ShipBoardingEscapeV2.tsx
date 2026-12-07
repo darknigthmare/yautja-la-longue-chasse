@@ -20,6 +20,8 @@ interface Props {
   initial: BoardingEscapeStateV2;
   appearance: HunterAppearance;
   loadout: Loadout;
+  /** A live mission-abort retreat starts from the actual hunter position. */
+  withdrawal?: boolean;
   /** Same authored geometry as the outward HuntCanvas mission, projected
    * into the reverse route. This is a visual spatial registration only. */
   world?: WorldBlueprint;
@@ -32,7 +34,7 @@ interface Props {
  * Keyboard, gamepad and holdable touch controls share the same pure simulation.
  * Browser backgrounding pauses simulation, including the reactor clock.
  */
-export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, loadout, world, onSound }: Props) {
+export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, loadout, world, onSound, withdrawal = false }: Props) {
   const [state, setState] = useState(initial);
   const [facing, setFacing] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
@@ -174,10 +176,12 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     }}>
     <div className={styles.escapeHeader}>
       <div>
-        <p className={styles.eyebrow}>{sabotage ? "Code d'urgence · Réacteur instable" : "Extraction · SAS de retour"}</p>
+        <p className={styles.eyebrow}>{sabotage ? "Code d'urgence · Réacteur instable" :
+          withdrawal ? "Retraite · chasse abandonnée" : "Extraction · SAS de retour"}</p>
         <h2 className={styles.title}>{sabotage ?
           state.sabotageArmed ? "Réacteur condamné : cours jusqu'au navire !" :
             "Infiltre les machines et arme le sabotage" :
+          withdrawal ? "Bats en retraite vers le sas. La chasse n'est pas gagnée." :
           "La chasse est terminée. Regagne ton navire."}</h2>
         <p className={styles.subtitle}>Pont actuel : {room?.label ?? "Coursive"} · Le sas de retour est à l'autre extrémité.</p>
       </div>
@@ -213,6 +217,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       <span>{sabotage ? "Sabotage " + (state.sabotageArmed ? "armé" : "à préparer") + " : " +
         (state.method === "overload" ? "Surcharge immédiate" :
         state.method === "delayed" ? "Surcharge différée" : "Charges de démolition") :
+        withdrawal ? "Retraite · aucun objectif récompensé" :
         "Retour normal · sans explosion"}</span>
     </div>
     <div className={styles.escapeStage} data-stage-deck={room?.kind ?? "corridor"} data-emergency={sabotage}

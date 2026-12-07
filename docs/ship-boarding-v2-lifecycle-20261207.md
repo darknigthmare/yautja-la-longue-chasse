@@ -233,3 +233,18 @@ Cette interaction se trouve encore dans le mini-moteur d'évacuation et
 non dans le `HuntCanvas` d'origine; le placement est vrai sur le plan
 de ponts, mais il manque les sprites 1:1 de la console et les animations
 de la main Yautja sur l'appareil.
+
+## V3.3 — retraite anticipée et position réelle
+
+La fin d'une chasse abandonnée ne téléporte plus le joueur au pont.
+Le résultat de `HuntCanvas` transmet la position horizontale du chasseur
+et la longueur de sa véritable coque. La scène de retour se cale à
+`worldWidth - playerX` sur l'axe inversé; les dangers déjà derrière
+le chasseur n'ont pas à être rejoués, et seuls les survivants encore
+devant lui peuvent barrer le passage.
+
+Une retraite réussie est un `withdrawn` (sans prime de capture,
+destruction ou honneur de victoire) ; si le joueur tombe avant son
+sas, elle devient `lost`. Son lancement est explicite et ne nécessite
+pas de prétendre que le boss a été défait. Les anciens résultats qui
+ne disposent pas de coordonnées conservent le point de départ V2.
