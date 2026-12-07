@@ -185,7 +185,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       data-direction={direction}>
       <Suspense fallback={<p role="status">Activation de la surcharge, ouverture des issues de secours…</p>}>
         <ShipBoardingEscapeV9 key={returnModeV10} plan={interior} approach={approach}
-          mode={returnModeV10} reducedMotion={props.reducedMotion ?? false}
+          mode={returnModeV10} pressurePrimitives={level.terrain?.primitives}
+          reducedMotion={props.reducedMotion ?? false}
           interactButton={props.huntAccessibility?.gamepadButtons.interact ?? 1}
           onComplete={finishEvacuation} />
       </Suspense>
