@@ -9,7 +9,7 @@ import { HOUNDS_MAX_V147, isFutureHuntingHoundsV147, normalizeHuntingHoundsV147 
 import { inspectMobilityLedger, mobilityCampaignEligible } from "./mobility/ledger";
 import { mobilityDefinition, mobilityRankIndex } from "./mobility/catalogue";
 import { inspectMountsV153 } from "./mobility/mountsV153";
-import { normalizeResidenceV149, houseV149, rankAtLeastV149 } from "./residenceV149";
+import { normalizeResidenceV149, isFutureResidenceV149, houseV149, rankAtLeastV149 } from "./residenceV149";
 import { inspectClanShipOperations, CLAN_SHIP_RECRUITS } from "./clanShipOperations";
 import { inspectClanShipDocking } from "./clanShipDocking";
 import { shipReceiptV161 } from "./shipReceiptV161";
@@ -193,7 +193,11 @@ export function acquisitionReadinessV2(
   }
 
   if (entry.kind === "house") {
+    if (isFutureResidenceV149(save.residenceV149)) return gate("unverifiable",
+      "Résidence créée par une version plus récente : ne jamais inférer des droits à partir d’un état illisible.");
     const state = normalizeResidenceV149(save.residenceV149);
+    if (save.residenceV149 != null && !state) return gate("unverifiable",
+      "Registre des maisons incohérent : données conservées sans accorder de nouveau droit.");
     const house = houseV149(entry.id);
     if (!house) return gate("unverifiable", "Maison inconnue dans les droits V149.");
     if (state?.rights.includes(house.id)) return gate("acquired", "Droit local acquis ; seule la résidence active peut recevoir des meubles.");
