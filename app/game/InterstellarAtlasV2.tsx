@@ -1,0 +1,189 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
+import { WAR_PLANETS_V96 } from "./systems/clanWarPlanetsV96";
+import { GAME_RESERVE_CATALOGUE_V109 } from "./systems/gameReserveExpeditionV109";
+import { GAME_RESERVE_GRAND_CATALOGUE } from "./systems/gameReserveGrandHunt";
+import { INTERSTELLAR_TEMPORAL_RULES_V2 } from "./systems/interstellarTrafficV2";
+import styles from "./InterstellarAtlasV2.module.css";
+
+type Tab = "fronts" | "reserves" | "stations" | "chronologie";
+
+export interface InterstellarAtlasV2Props {
+  onOpenClanWar?: () => void;
+  onOpenReserveDossier?: () => void;
+  onLocateStation: (systemId: string, bodyId: string) => void;
+  activeReserveId?: string | null;
+  confirmedYear?: number | null;
+}
+
+const STATIONS = GALAXY_SYSTEM_REGISTRY.flatMap(system =>
+  system.bodies.filter(body => body.type === "station").map(body => ({
+    systemId: system.id,
+    systemName: system.name,
+    id: body.id,
+    name: body.name,
+    summary: body.summary,
+    environment: body.environment,
+    population: body.population,
+  })),
+);
+
+const LEGACY_RESERVES = [
+  { id: "vharuun-first-expedition", name: "Vharuun · première expédition", biome: "jungle" },
+  { id: "vharuun-lookout-expedition", name: "Vharuun · poste de guet", biome: "jungle" },
+  { id: "vharuun-transect-expedition", name: "Vharuun · transect", biome: "jungle" },
+  { id: "kesh-watch-expedition", name: "Kesh · vigie", biome: "jungle" },
+] as const;
+
+export default function InterstellarAtlasV2({
+  onOpenClanWar,
+  onOpenReserveDossier,
+  onLocateStation,
+  activeReserveId,
+  confirmedYear,
+}: InterstellarAtlasV2Props) {
+  const [tab, setTab] = useState<Tab>("fronts");
+  const [query, setQuery] = useState("");
+  const [page, setPage] = useState(0);
+  const normalized = query.trim().toLocaleLowerCase("fr");
+  const warPlanets = useMemo(() =>
+    WAR_PLANETS_V96.filter(planet => [planet.name, planet.subtitle, planet.landBiome]
+      .some(text => text.toLocaleLowerCase("fr").includes(normalized))),
+    [normalized]);
+  const pageSize = 9;
+  const pages = Math.max(1, Math.ceil(warPlanets.length / pageSize));
+  const shown = warPlanets.slice(Math.min(page, pages - 1) * pageSize, (Math.min(page, pages - 1) + 1) * pageSize);
+  const reserves = [...LEGACY_RESERVES, ...GAME_RESERVE_CATALOGUE_V109, ...GAME_RESERVE_GRAND_CATALOGUE];
+  return (
+    <section className={styles.root} aria-labelledby="interstellar-theatre-title" data-interstellar-theatre-v2>
+      <header className={styles.header}>
+        <div>
+          <p className={styles.eyebrow}>Dossiers tactiques // données réelles du jeu</p>
+          <h2 id="interstellar-theatre-title">Théâtres de chasse et relais spatiaux</h2>
+          <p>Les atlas stratégiques ne sont pas des coordonnées astronomiques. Une fiche de planète n'autorise ni téléportation ni propriété.</p>
+        </div>
+      </header>
+      <div role="tablist" className={styles.tabs} aria-label="Catégories de l’atlas interstellaire">
+        {([
+          ["fronts", "Guerre des clans"],
+          ["reserves", "Réserves de chasse"],
+          ["stations", "Stations & relais"],
+          ["chronologie", "Époques & contacts"],
+        ] as const).map(([id, label]) => (
+          <button key={id} type="button" role="tab" aria-selected={tab === id}
+            className={tab === id ? styles.active : ""} onClick={() => { setTab(id); setQuery(""); setPage(0); }}>
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {tab === "fronts" && (
+        <div role="tabpanel" className={styles.content} data-theatre-fronts>
+          <div className={styles.toolbar}>
+            <p><strong>{WAR_PLANETS_V96.length} planètes</strong> dans le registre du mode ClanWars, avec régions, territoires et biomes déjà définis.</p>
+            <label>Rechercher un front
+              <input value={query} onChange={event => { setQuery(event.target.value); setPage(0); }}
+                placeholder="Nom, biome ou région" />
+            </label>
+          </div>
+          <div className={styles.grid}>
+            {shown.map(planet => (
+              <article key={planet.id} className={styles.item} data-war-planet={planet.id}>
+                <span className={styles.planetDisc} aria-hidden="true"
+                  style={{ background: "radial-gradient(circle at 30% 28%, " + planet.surface.accent + ", " + planet.surface.base + " 60%, " + planet.surface.deep + ")" }} />
+                <div>
+                  <h3>{planet.name}</h3>
+                  <p>{planet.subtitle}</p>
+                  <small>{planet.regions.length} régions · {planet.territories.length} territoires · {planet.landBiome}</small>
+                </div>
+              </article>
+            ))}
+          </div>
+          {!warPlanets.length && <p>Aucun front correspondant à cette recherche.</p>}
+          <div className={styles.toolbar}>
+            <div className={styles.pagination}>
+              <button type="button" disabled={page === 0} onClick={() => setPage(current => Math.max(0, current - 1))}>Précédent</button>
+              <span>Page {Math.min(page, pages - 1) + 1}/{pages}</span>
+              <button type="button" disabled={page >= pages - 1} onClick={() => setPage(current => Math.min(pages - 1, current + 1))}>Suivant</button>
+            </div>
+            <button type="button" className={styles.action} disabled={!onOpenClanWar} onClick={onOpenClanWar}>
+              Ouvrir le véritable théâtre ClanWars
+            </button>
+          </div>
+          <p className={styles.caution}>Les 30 mondes restent administrés par ClanWars ; aucune orbite, position stellaire ou trajet ne leur a été attribué artificiellement.</p>
+        </div>
+      )}
+
+      {tab === "reserves" && (
+        <div role="tabpanel" className={styles.content} data-theatre-reserves>
+          <p>Réserves jouables et expéditions du catalogue existant. Reprise et sélection depuis le véritable dossier de campagne pour préserver les checkpoints.</p>
+          <div className={styles.grid}>
+            {reserves.map(reserve => (
+              <article key={reserve.id} className={styles.item} data-reserve={reserve.id}>
+                <span className={styles.reserveMark} aria-hidden="true">⌖</span>
+                <div>
+                  <h3>{reserve.name}</h3>
+                  <small>{reserve.biome} · {activeReserveId === reserve.id ? "Expédition enregistrée" : "Dossier de réserve"}</small>
+                </div>
+              </article>
+            ))}
+          </div>
+          <button type="button" className={styles.action} disabled={!onOpenReserveDossier} onClick={onOpenReserveDossier}>
+            Ouvrir le dossier des expéditions
+          </button>
+          <p className={styles.caution}>L'accès d'une réserve dépend toujours du rang, du vaisseau et de la sauvegarde. Ce catalogue n'insère aucun corps céleste fictif dans un système.</p>
+        </div>
+      )}
+
+      {tab === "stations" && (
+        <div role="tabpanel" className={styles.content} data-theatre-stations>
+          <p>Stations fixes déjà présentes dans le registre de la carte. Leur consultation ne crée pas de mission ni de droit d'accostage.</p>
+          <div className={styles.grid}>
+            {STATIONS.map(station => (
+              <article key={station.id} className={styles.item} data-space-station={station.id}>
+                <span className={styles.stationMark} aria-hidden="true">◇</span>
+                <div>
+                  <h3>{station.name}</h3>
+                  <small>{station.systemName}</small>
+                  <p>{station.summary}</p>
+                  <button type="button" onClick={() => onLocateStation(station.systemId, station.id)}>
+                    Localiser sur la carte stellaire
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {tab === "chronologie" && (
+        <div role="tabpanel" className={styles.content} data-theatre-epochs>
+          <p>Une fiche historique n'est **pas** un contact présent : seuls les voyages dont l'époque est réellement confirmée par le jeu peuvent faire apparaître des navires de cette période.</p>
+          <p className={styles.caution}>Époque active du voyage : {confirmedYear == null ? "non établie — silhouettes humaines et Engineer interdites sur la carte active" : confirmedYear}</p>
+          <div className={styles.grid}>
+            <article className={styles.item}>
+              <h3>Vaisseaux de chasse Yautja</h3>
+              <p>Éclaireurs, chasseurs solitaires, escortes, grandes coques de clan et bâtiments renégats. Utilisent les vrais profils du catalogue de vaisseaux.</p>
+              <small>Disponibles en observation à toute époque ; ni propriété ni abordage accordés.</small>
+            </article>
+            {Object.entries(INTERSTELLAR_TEMPORAL_RULES_V2).map(([id, window]) => (
+              <article key={id} className={styles.item} data-epoch-kind={id}>
+                <h3>{window.title}</h3>
+                <p>Période de référence : {window.min}–{window.max}. Visibilité soumise à une époque **confirmée**, jamais à un filtre décoratif.</p>
+                <small>{confirmedYear != null && confirmedYear >= window.min && confirmedYear <= window.max
+                  ? "Fenêtre temporelle compatible" : "Archive uniquement"}</small>
+              </article>
+            ))}
+            <article className={styles.item}>
+              <h3>Engineer · contact exceptionnel</h3>
+              <p>Le motif en fer à cheval d'une ancienne coque ne prouve pas sa présence dans un système fictif. La signature rare apparaît non identifiée ; ni combat ni récompense ne sont inventés.</p>
+              <small>Référence consultative, pas un vaisseau construit en fidélité 1:1.</small>
+            </article>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
