@@ -12,7 +12,7 @@ import { TRIO_MEMBERS, assignExpeditionMember, expeditionMemberIds, inspectExped
  * triad and the clan circle. This ledger owns their refits, never a second copy
  * of the person. New contacts require a fresh, bound campaign hunt. */
 export const COMPANION_RESIDENCE_VERSION = 1 as const;
-export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale', 'silex', 'rhazor'] as const;
+export const COMPANION_PILOT_IDS = ['breche', 'eclisse', 'lance-fendue', 'opale', 'silex', 'rhazor', 'cadet-sable', 'cadet-cendre'] as const;
 export type CompanionPilotId = typeof COMPANION_PILOT_IDS[number];
 export type CompanionResidentId = ExpeditionMemberId | ClanShipNpcId | CompanionPilotId;
 export type CompanionQuarterKey = 'hunterAlcove' | 'humanCabin' | 'syntheticBay' | 'arborealPerch' |
@@ -43,6 +43,10 @@ export const COMPANION_RESIDENCE_DEFINITIONS: readonly CompanionResidenceDefinit
     moduleLabel: 'Alcôve du vétéran', installationCost: 20, fieldReady: true },
   { id: 'opale', name: 'Opale', role: 'Synthétique d’expédition', source: 'pilot', module: 'syntheticBay',
     moduleLabel: 'Baie de repos et diagnostic', installationCost: 30, fieldReady: false },
+  { id: 'cadet-sable', name: 'Saar-Kesh · Cadet des dunes', role: 'Acolyte Yautja original · pisteur novice', source: 'pilot',
+    module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: false },
+  { id: 'cadet-cendre', name: 'Vrakh-Sen · Cadet des cendres', role: 'Acolyte Yautja original · garde novice', source: 'pilot',
+    module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: false },
 ];
 export const companionResidenceDefinition = (id: unknown) => COMPANION_RESIDENCE_DEFINITIONS.find(entry => entry.id === id);
 
@@ -139,6 +143,44 @@ export const COMPANION_RECRUITMENT: readonly CompanionRecruitmentDefinition[] = 
       { id: 'autonomy', title: 'Préparer un espace choisi', description: 'Opale regarde les connexions proposées. « Je veux pouvoir couper cette liaison moi-même. Me préparer une baie ne te donne pas mes décisions. »', personalRoom: 'medical-bay', clanRoom: 'soins', choices: [
         { id: 'consent', label: 'Garantir son autonomie et un réseau isolable', accepted: true, response: '« Une liaison que je peux isoler. Cela me convient. Il reste à décider si nous partons ensemble. »' },
         { id: 'override', label: 'Exiger une commande d’obéissance permanente', accepted: false, response: '« Alors tu cherches un outil, pas une alliée. Ce ne sera pas moi. »' },
+      ] },
+    ] },
+  /** Two NEW original cadets. Acquisition follows the existing network:
+   * completed hunt -> accepted contact -> fresh bound hunt -> three training
+   * decisions -> explicit agreement -> reserve -> physical quarter.
+   * Their fieldReady=false status deliberately forbids unsupported combat use. */
+  { id: 'cadet-sable', rumour: 'Un cadet relève les anciennes pistes des dunes', missionId: 'desert-sandmaw', world: 'Serekh-9 · lignée de pisteurs originale', minimumScans: 2, minimumScore: 55,
+    briefing: 'Un jeune Yautja cherche un mentor. Accepte le dossier et rapporte une NOUVELLE reconnaissance des dunes, puis présente les preuves au lieu de déclarer sa chasse terminée.',
+    consent: 'Saar-Kesh reconnaît ton mentorat. Il rejoint la réserve, pas une équipe de chasse prête au combat. Installe son alcôve depuis le quai : ses autres rites et six quêtes de loyauté restent à développer.',
+    steps: [
+      { id: 'lecture', title: 'Lire la piste avant d\'attaquer', description: 'Le novice signale une proie au-delà des roches et un retour difficile.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'map-return', label: 'Baliser le retour et attendre les preuves', accepted: true, response: 'Il consigne le retour et l\'incertitude de la piste.' },
+        { id: 'rush', label: 'Charger immédiatement, sans repère', accepted: false, response: 'Le novice refuse de risquer un frère pour la vitesse.' },
+      ] },
+      { id: 'retenue', title: 'La retenue du pisteur', description: 'Dans l\'aire, le partenaire d\'exercice est blessé alors que la proie s\'éloigne.', personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
+        { id: 'protect', label: 'Couvrir puis évacuer le partenaire', accepted: true, response: 'Le cadet cesse sa poursuite et sécurise le repli.' },
+        { id: 'trophy', label: 'Finir la chasse sans lui', accepted: false, response: 'Il refuse un mentor qui abandonne l\'équipe.' },
+      ] },
+      { id: 'serment', title: 'Un apprenti conserve ses rites', description: 'Le novice demande que ses marques et ses armes soient gagnées par ses propres épreuves.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'respect', label: 'Reconnaître son autonomie et ses futurs rites', accepted: true, response: 'Saar-Kesh accepte d\'apprendre auprès de toi.' },
+        { id: 'purchase-honor', label: 'Acheter ses marques de chasse', accepted: false, response: 'Le cadet refuse de vendre son honneur.' },
+      ] },
+    ] },
+  { id: 'cadet-cendre', rumour: 'Le jeune gardien du feu cherche un maître de repli', missionId: 'volcano-bad-blood', world: 'Cinder-12 · communauté des veilleurs originale', minimumScans: 2, minimumScore: 55,
+    briefing: 'Vrakh-Sen a perdu la piste de son mentor pendant une contre-chasse. Accepte l\'appel, effectue une NOUVELLE chasse à Cinder-12, distingue un suspect d\'un Bad Blood condamné et prépare un repli.',
+    consent: 'Vrakh-Sen accepte la formation. L\'accord le place en réserve, sans grade ni aptitude d\'Elite et sans déploiement au combat tant que le système d\'Acolytes n\'est pas raccordé.',
+    steps: [
+      { id: 'preuve', title: 'La preuve avant la lame', description: 'Un masque accuse un chasseur, mais le relevé ne prouve pas sa culpabilité.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'verify', label: 'Comparer les traces et écouter un deuxième témoin', accepted: true, response: 'Il refuse de confondre accusation et condamnation.' },
+        { id: 'condemn', label: 'Le proclamer Bad Blood sans jugement', accepted: false, response: 'Le cadet ne répète pas une accusation non démontrée.' },
+      ] },
+      { id: 'rempart', title: 'L\'arrière-garde du retour', description: 'Une équipe doit franchir le sas pendant qu\'un blessé reste au sol.', personalRoom: 'training-arena', clanRoom: 'entrainement', choices: [
+        { id: 'cover', label: 'Tenir le passage et protéger l\'extraction', accepted: true, response: 'Vrakh-Sen se place au seuil et couvre l\'équipe.' },
+        { id: 'chase', label: 'Quitter la position pour un trophée', accepted: false, response: 'Le cadet refuse d\'abandonner son poste.' },
+      ] },
+      { id: 'serment', title: 'Droit au rang et formation', description: 'Le cadet souhaite conserver son biomask et ses preuves sous le contrôle de son clan.', personalRoom: 'clan-archives', clanRoom: 'archives', choices: [
+        { id: 'mentor', label: 'Former le cadet sans attribuer un grade fictif', accepted: true, response: 'Il signe un accord d\'apprentissage et reste autonome.' },
+        { id: 'instant-elite', label: 'Lui attribuer Elite sans rite', accepted: false, response: 'Il rejette un titre non gagné.' },
       ] },
     ] },
 ];
