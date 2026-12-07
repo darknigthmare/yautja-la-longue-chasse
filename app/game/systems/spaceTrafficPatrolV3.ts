@@ -181,7 +181,7 @@ export function readSpaceTrafficJournalV3(
       const hailObservation = entry.hailed
         ? verifiedObservationV3(entry.hailObservation, contact, value.tick)
         : null;
-      if (entry.hailed && !hailObservation) return null;
+      if (entry.hailed && (!hailObservation || hailObservation.tick < scanObservation.tick)) return null;
       const shadowObservations: SpaceTrafficObservationV3[] = [];
       for (const observation of entry.shadowObservations) {
         const verified = verifiedObservationV3(observation, contact, value.tick);
