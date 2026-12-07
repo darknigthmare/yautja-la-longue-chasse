@@ -17,6 +17,23 @@ export const galacticYearAfterArrivalsV1=(completedSequence:number):number|null=
   return current;
 };
 
+/** Prevent launching a fatal era crossing with an unreadable or future save.
+ * Even without an inspectable list of companions, refusing is safer than
+ * accepting a journey which would only fail irreversibly at arrival. */
+export function temporalHistoricalSaveIntegrityV1(save:Pick<SaveGame,
+  "createdAt"|"spaceRoutesV159"|"companionResidence"|"expeditionRoster">,
+  targetYear:number|null):string|null {
+  const firstFilm=Math.min(...HISTORICAL_FILM_FATES_V1.map(item=>item.fateYear));
+  if(targetYear===null||!Number.isSafeInteger(targetYear)||targetYear<firstFilm)return null;
+  const residence=inspectCompanionResidence(save.companionResidence,save.createdAt);
+  const roster=inspectExpeditionRoster(save.expeditionRoster,save.createdAt);
+  if(residence.status==="future-version"||roster.status==="future-version")
+    return "Les registres de compagnons utilisent une version plus récente. Ce voyage historique est suspendu jusqu'à lecture compatible, sans effacer la sauvegarde.";
+  if(residence.status==="invalid-save"||roster.status==="invalid-save")
+    return "Les registres de compagnons ne sont pas lisibles. Répare ou restaure la sauvegarde avant un changement d'époque susceptible de provoquer un départ.";
+  return null;
+}
+
 export interface TemporalCompanionLossV1 {
   id:string; name:string; film:string; fateYear:number;
   stage:"companion"|"accepted-contact";
