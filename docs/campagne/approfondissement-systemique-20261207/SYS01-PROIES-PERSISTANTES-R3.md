@@ -4,7 +4,7 @@
 
 ## Périmètre effectivement raccordé au runtime
 
-- Une cible Apex de campagne a une identité de continuité stable : **l'ID de son trophée de mission**, indépendant du numéro de tentative. Il ne s'agit pas d'un nouvel ennemi généré à chaque visite.
+- Pour les **deux missions pilotes uniquement**, la cible Apex a une identité de continuité stable : **l'ID de son trophée de mission**, indépendant du numéro de tentative. Il ne s'agit pas d'un nouvel ennemi généré à chaque visite.
 - Après une **extraction physique confirmée sans victoire Apex**, si le chasseur a réellement combattu ou trouvé sa cible, le résultat peut conserver un état `wounded` (blessée), `escaped` (sortie de l'arène) ou `unclaimed` (morte, mais trophée non prélevé).
 - La fiche persiste dans le **MissionProgress existant** : ID, numéro de tentative, état, ratio de santé, blessure anatomique, position relative dans l'arène, hauteur, nombre de fuites (max. 2), scan observé et horodatage. Elle est bornée, validée et liée à la mission. Les sauvegardes anciennes ne sont pas enrichies rétroactivement.
 - Lors d'une **nouvelle tentative**, cette même cible est replacée dans le boss patrol corridor de son terrain, avec la blessure réelle et la position mémorisée (après fuite : nouvelle position plausible dans le même couloir). Les éléments de jeu l'affichent avec sa santé propre au niveau de difficulté actuel. Les scans et objectifs du nouveau parcours restent à effectuer.
@@ -14,7 +14,7 @@
 
 ## Fuite active — pilotes volontaires, pas universels
 
-La première règle de fuite est volontairement limitée à deux cibles dont le comportement est compatible avec la scène existante :
+La règle de fuite **et la continuité d'un corps non prélevé** sont volontairement limitées à deux cibles dont le comportement et la mise en scène ont été évalués. Pour les six autres Apex, l'enregistrement de la proie d'une tentative à l'autre n'est **pas activé** tant que les mécanismes de sanctuaire, de purge, de boss géant ou de duel n'ont pas été réconciliés :
 
 | Cible | Condition de départ | Télégraphie | Fuite |
 | --- | --- | --- | --- |
