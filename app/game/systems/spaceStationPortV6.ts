@@ -3,6 +3,10 @@ import { isShipId, type ShipId } from "../shipCatalogue";
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from "../galaxyFlight";
 import { stationLocationV3, stationProfileV3, type StationReconJournalV3 } from "./spaceStationOpsV3";
 import type { GearId, MissionId, UpgradeLevel } from "../types";
+import {
+  stationWalkCanEnterV7, stationWalkNearV7, STATION_INTERIOR_BOUNDS_V7,
+  type StationWalkPointV7,
+} from "./stationInteriorTraversalV7";
 
 /**
  * REAL dock permission and navigable station interior journal (not a mission
@@ -112,6 +116,16 @@ const count = (v: unknown,max: number): v is number =>
   typeof v === "number" && Number.isSafeInteger(v) && v >= 0 && v <= max;
 
 /** Same gear-upgrade prices and item behavior as the native armory; not a second unlock path. */
+/** Floor coordinates are supplied from the controlled walker, not the ship's orbital viewport. */
+function validStationFloorV7(point:unknown):point is StationWalkPointV7 {
+  if (!record(point) || !exact(point,["x","y"])) return false;
+  const bounds=STATION_INTERIOR_BOUNDS_V7;
+  return typeof point.x==="number"&&Number.isFinite(point.x)&&
+    typeof point.y==="number"&&Number.isFinite(point.y)&&
+    point.x>=bounds.left&&point.x<=bounds.right&&
+    point.y>=bounds.back&&point.y<=bounds.front;
+}
+
 export const STATION_SHOP_V6: readonly {
   gearId: GearId; stationId: "station-pilgrim-relay";
 }[] = Object.freeze([
@@ -173,9 +187,9 @@ export function readStationPortV6(raw: unknown): StationPortJournalV6 | null {
 }
 export type StationPortActionV6 =
   | {kind:"station-dock";stationId:string;flightHull:ShipId;position:GalaxyFlightPoint;aspect:number}
-  | {kind:"station-move";roomId:StationRoomV6;flightHull:ShipId}
+  | {kind:"station-move";roomId:StationRoomV6;flightHull:ShipId;position:StationWalkPointV7}
   | {kind:"station-undock";flightHull:ShipId}
-  | {kind:"station-purchase";gearId:GearId;flightHull:ShipId};
+  | {kind:"station-purchase";gearId:GearId;flightHull:ShipId;position:StationWalkPointV7};
 export interface StationPortContextV6 {
   systemId:string; shipId:ShipId; confirmedYear:number|null;
   stationRecon:StationReconJournalV3;
@@ -220,6 +234,8 @@ export function actStationPortV6(
     return deny("Port d'origine disparu.");
   if(ctx.systemId!==stationLocationV3(active.stationId)?.systemId)
     return deny("Le port ne se trouve plus dans le système actif.");
+  if(action.kind==="station-undock" && active.roomId!=="airlock")
+    return deny("Rejoins le sas d'accès avant de désamarrer ; aucune téléportation depuis une autre salle.");
   if(action.kind==="station-undock")return{
     accepted:true,journal:{...original,active:null},message:"Désamarrage effectué ; voyage spatial de nouveau autorisé."};
   const port=stationPortSpecV6(active.stationId)!;
@@ -227,11 +243,17 @@ export function actStationPortV6(
     const current=port.rooms.find(r=>r.id===active.roomId);
     if(!current?.links.includes(action.roomId) || !port.rooms.some(r=>r.id===action.roomId))
       return deny("Cette salle n'est pas reliée au compartiment actuel.");
+    if(!validStationFloorV7(action.position) ||
+        !stationWalkCanEnterV7(current,action.roomId,action.position,port.rooms))
+      return deny("La porte n'est pas à portée de la position du Yautja dans ce compartiment.");
     return {accepted:true,journal:{...original,active:{...active,roomId:action.roomId,
       visited:active.visited.includes(action.roomId)?active.visited:[...active.visited,action.roomId]}},
       message:"Compartiment atteint : "+port.rooms.find(r=>r.id===action.roomId)!.label};
   }
-  if(active.roomId!=="market"||!port.commerce)return deny("Un achat doit être effectué au comptoir autorisé.");
+  if(active.roomId!=="market"||!port.commerce)return deny("Une amélioration doit être acquise au comptoir autorisé.");
+  if(!validStationFloorV7(action.position)||
+      !stationWalkNearV7(action.position,{x:360,y:261},85))
+    return deny("Approche réellement le comptoir avant de payer cet équipement.");
   const listing=stationShopListingV6(action.gearId);
   const gear=GEAR.find(item=>item.id===action.gearId);
   if(!listing||listing.stationId!==port.stationId||!gear)return deny("Amélioration inconnue dans ce comptoir.");
