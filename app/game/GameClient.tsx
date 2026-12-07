@@ -1218,6 +1218,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const missionSettlementRef = useRef(false);
   const [quickAccessOpen, setQuickAccessOpen] = useState(false);
   const [archiveReturnV85, setArchiveReturnV85] = useState<HubLocation>("homeworld");
+  // A selected interstellar theatre is handed to the existing ClanWars world
+  // picker; never serialized as a fictitious orbit or a second war campaign.
+  const [spaceWarPlanetId, setSpaceWarPlanetId] = useState<string | null>(null);
   const [shipAcquisitionReturnV89, setShipAcquisitionReturnV89] = useState<"deck" | "homeworld">("homeworld");
   const [briefingAtAirlock, setBriefingAtAirlock] = useState(false);
   const [shipDrillActive, setShipDrillActive] = useState(false);
@@ -4005,7 +4008,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         current.clanShipDocking?.status !== "aboard" || !gameFocusedV89 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy) return;
     const roomForService = { armory: "armurerie", trophies: "trophees", medbay: "soins", training: "entrainement", codex: "archives", "clan-war": "conseil" } as const;
     if (current.clanShipDocking.roomId !== roomForService[service]) return;
-    if (service === "clan-war") { setArchiveReturnV85("clan-ship"); go("clan-war"); }
+    if (service === "clan-war") {
+      setSpaceWarPlanetId(null);
+      setArchiveReturnV85("clan-ship");
+      go("clan-war");
+    }
     else openStationScreen(service, "clan-ship");
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89, go, openStationScreen, screen, settingsOpen]);
 
@@ -5660,7 +5667,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {screen === "clan-war" && <section className="screen panel-screen" inert={settingsOpen}>
         <Suspense fallback={<DeferredGameScreen />}>
-          <ClanWarPanelV85 save={save} createSceneAudio={createSceneAudio} onClose={() => go(archiveReturnV85)}
+          <ClanWarPanelV85 save={save} initialPlanetId={spaceWarPlanetId ?? undefined}
+            createSceneAudio={createSceneAudio} onClose={() => go(archiveReturnV85)}
             suspended={settingsOpen}
             heroHunter={importWarHeroHunterV116(save,appearanceForModeV147(save,"multiplayer",normalizeHunterAppearanceV146).appearance,null,save.gauntletV134?.equippedId??null)}
             onHeroSound={playGameplaySound} onHeroMusicContext={setWarHeroMusicContext}
@@ -5994,7 +6002,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 {!save.prologue && <button type="button" className="ghost-button" onClick={() => go("deck")}>Rejoindre le vaisseau</button>}
                 <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Réglages</button>
                 <button type="button" className="ghost-button" onClick={openShipAcquisitionV89}>Chantier naval · inspection</button>
-                <button type="button" className="ghost-button" onClick={() => { setArchiveReturnV85("homeworld"); setScreen("clan-war"); }}>Guerres des clans · exercices</button>
+                <button type="button" className="ghost-button" onClick={() => { setSpaceWarPlanetId(null); setArchiveReturnV85("homeworld"); setScreen("clan-war"); }}>Guerres des clans · exercices</button>
                 <button type="button" className="ghost-button" onClick={() => { setArchiveReturnV85("homeworld"); setScreen("sprite-library"); }}>Archives visuelles</button>
                 </>}
                 welcome={save.prologue?.status === "completed" && <section className="save-transfer" aria-label="Accueil Unblooded" data-unblooded-welcome>
@@ -6372,7 +6380,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 <button type="button" className="ghost-button" onClick={openShipAcquisitionV89}>
                   Chantier naval · inspection
                 </button>
-                <button type="button" className="ghost-button" onClick={() => { setArchiveReturnV85("deck"); setScreen("clan-war"); }}>Guerres des clans · carte et mandats</button>
+                <button type="button" className="ghost-button" onClick={() => { setSpaceWarPlanetId(null); setArchiveReturnV85("deck"); setScreen("clan-war"); }}>Guerres des clans · carte et mandats</button>
                 <button type="button" className="ghost-button" onClick={() => { setArchiveReturnV85("deck"); setScreen("sprite-library"); }}>Archives visuelles</button>
                 <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>
                   Pause / réglages
@@ -6544,7 +6552,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   engageSpaceTravelContactV1(spaceTravelContactV1); }
               : undefined}
             onOpenClanWar={settingsOpen || archiveTransferBusy || campaignSaveBusy || !!archiveRecoveryIssue
-              ? undefined : () => { setArchiveReturnV85("deck"); go("clan-war"); }}
+              ? undefined : (planetId?: string) => {
+                  setSpaceWarPlanetId(planetId ?? null);
+                  setArchiveReturnV85("deck");
+                  go("clan-war");
+                }}
             onOpenReserveDossier={settingsOpen || archiveTransferBusy || campaignSaveBusy || !!archiveRecoveryIssue
               ? undefined : () => { setChronicleReturnScreen("deck"); go("clan-chronicle"); }}
             onBack={() => go(mapReturnScreen)}
