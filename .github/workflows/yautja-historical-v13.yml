@@ -8,6 +8,11 @@ on:
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/systems/historicalYoungBloodsV1.ts'
       - 'app/game/systems/temporalDepartureWarningV1.ts'
+      - 'app/game/systems/temporalCompanionCountdownV1.ts'
+      - 'app/game/systems/historicalDepartureV1.ts'
+      - 'app/game/GalacticChronologyPanelV1.tsx'
+      - 'app/game/useMenuGamepad.ts'
+      - 'app/game/GameClient.tsx'
       - 'app/game/CompanionResidencePanel.tsx'
       - 'app/game/TemporalDepartureDialogV1.tsx'
       - 'tests/historical-companion-deadlines-v13.test.mjs'
@@ -20,6 +25,11 @@ on:
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/systems/historicalYoungBloodsV1.ts'
       - 'app/game/systems/temporalDepartureWarningV1.ts'
+      - 'app/game/systems/temporalCompanionCountdownV1.ts'
+      - 'app/game/systems/historicalDepartureV1.ts'
+      - 'app/game/GalacticChronologyPanelV1.tsx'
+      - 'app/game/useMenuGamepad.ts'
+      - 'app/game/GameClient.tsx'
       - 'app/game/CompanionResidencePanel.tsx'
       - 'app/game/TemporalDepartureDialogV1.tsx'
       - 'tests/historical-companion-deadlines-v13.test.mjs'
@@ -70,7 +80,7 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Run real chronological departure and V13 loyalty deadline tests
+      - name: Validate real departures, preflight consent, controllers and loyalty deadlines
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/temporal-departure-warning-v1.test.mjs
@@ -84,5 +94,9 @@ jobs:
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/historicalCompanionDeadlinesV13.ts
           app/game/systems/temporalDepartureWarningV1.ts
+          app/game/systems/temporalCompanionCountdownV1.ts
+          app/game/systems/historicalDepartureV1.ts
+          app/game/GalacticChronologyPanelV1.tsx
+          app/game/useMenuGamepad.ts
           app/game/CompanionResidencePanel.tsx
           app/game/TemporalDepartureDialogV1.tsx
