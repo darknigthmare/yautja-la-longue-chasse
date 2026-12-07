@@ -59,7 +59,7 @@ export function shipEscapeCrewContactsV10(
     const radius=Math.min(75,room.width*.18);
     const offset=reinforce?Math.PI*.63:0;
     const patrol=Math.sin(t*1.75*profile.patrolSpeed+i+offset)*radius;
-    const x=room.startX+room.width*(reinforce?.32:.54)+patrol;
+    const x=room.startX+room.width*(reinforce ? 0.32 : 0.54)+patrol;
     contacts.push({
       id:"security-"+i+(reinforce?"-reinforcement":""),
       roomId:room.id,
