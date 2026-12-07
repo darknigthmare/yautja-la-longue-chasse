@@ -67,6 +67,8 @@ export function acquisitionReadinessV2(
     const member = residence.state?.members.find(item => item.id === entry.id);
     const historical = historicalYoungBloodV1(entry.id);
     const year = historical ? galacticChronologyV1(save).year : null;
+    if (historical && year === null) return gate("unverifiable",
+      "L'époque galactique n'est pas établie par des voyages achevés : ne pas activer un contrat historique depuis une archive orpheline.");
     if (historical && year !== null && year >= historical.fateYear) return gate("blocked",
       "La période du film est atteinte : cet invité a quitté les chasses du joueur. Son accord antérieur reste une archive, pas un droit de recrutement renouvelable.");
     if (member?.relation === "suspended") return gate("blocked",
