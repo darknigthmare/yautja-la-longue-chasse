@@ -149,3 +149,12 @@ du catalogue (`shipProfileAssetPath`) et son nom. Les anciennes rencontres
 qui n'ont pas cet identifiant conservent le blockout géométrique.
 Ceci utilise des ressources déjà présentes ; aucune nouvelle image
 film 1:1 n'est prétendue générée.
+
+## V2.6 — véritable pause de l'extraction
+
+La fuite peut être suspendue avec Échap, Start de la manette ou le
+bouton visible. Le chrono est gelé et les touches sont relâchées, y
+compris au passage en arrière-plan. Un retour d'onglet n'inflige plus
+de dégâts par saut de temps. La pause ne change pas le résultat
+ni le règlement de mission. La tourelle n'est plus prise à tort
+pour une porte à forcer.

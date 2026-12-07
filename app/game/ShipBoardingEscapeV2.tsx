@@ -35,6 +35,9 @@ interface Props {
 export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, loadout, world, onSound }: Props) {
   const [state, setState] = useState(initial);
   const [facing, setFacing] = useState<1 | -1>(1);
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  useEffect(() => { pausedRef.current = paused; }, [paused]);
   const lastPaintedPosition = useRef(initial.progress);
   const pressed = useRef(new Set<string>());
   const touch = useRef(new Set<string>());
@@ -48,22 +51,37 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
   useEffect(() => { finishRef.current = onFinish; }, [onFinish]);
 
   useEffect(() => {
+    const clearHeld = () => { pressed.current.clear(); touch.current.clear(); };
     const down = (event: KeyboardEvent) => {
+      if (event.code === "Escape") {
+        if (!event.repeat) {
+          event.preventDefault();
+          clearHeld();
+          setPaused(value => !value);
+        }
+        return;
+      }
       if (["ArrowLeft", "ArrowRight", "Space"].includes(event.code)) event.preventDefault();
-      pressed.current.add(event.code);
+      if (!pausedRef.current) pressed.current.add(event.code);
     };
     const up = (event: KeyboardEvent) => pressed.current.delete(event.code);
-    const blur = () => { pressed.current.clear(); touch.current.clear(); };
+    const blur = () => { clearHeld(); setPaused(true); };
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
     window.addEventListener("blur", blur);
     let last = performance.now();
+    let lastPadPause = false;
     const timer = window.setInterval(() => {
       const now = performance.now();
-      if (document.hidden) { last = now; return; }
+      const pad = navigator.getGamepads?.()[0];
+      const padPause = !!pad?.buttons[9]?.pressed;
+      if (padPause && !lastPadPause) {
+        clearHeld(); setPaused(value => !value);
+      }
+      lastPadPause = padPause;
+      if (document.hidden || pausedRef.current || padPause) { last = now; return; }
       const dt = Math.min(0.12, Math.max(0, (now - last) / 1000));
       last = now;
-      const pad = navigator.getGamepads?.()[0];
       const axis = pad?.axes?.[0] ?? 0;
       const held = (code: string) => pressed.current.has(code) || touch.current.has(code);
       const input: BoardingEscapeInputV2 = {
@@ -76,7 +94,10 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       if (input.forward !== input.backward) setFacing(input.forward ? 1 : -1);
       setState(previous => stepBoardingEscapeV2(previous, input, dt));
     }, 80);
-    const visibility = () => { last = performance.now(); };
+    const visibility = () => {
+      last = performance.now();
+      if (document.hidden) blur();
+    };
     document.addEventListener("visibilitychange", visibility);
     return () => {
       window.clearInterval(timer);
@@ -113,21 +134,23 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     "calc(36% + " + ((routeX - state.progress) * PIXELS_PER_WORLD_UNIT).toFixed(2) + "px)";
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
-  const blockingHazard = pending && pending.kind !== "steam" && state.progress >= pending.at - 75 &&
+  const blockingHazard = pending && (pending.kind === "bulkhead" || pending.kind === "security") &&
+    state.progress >= pending.at - 75 &&
     state.progress <= pending.at + 35 ? pending : null;
   const room = state.route.find(deck => state.progress >= deck.from && state.progress < deck.to) ?? state.route.at(-1);
   const hold = (key: string) => ({
     onPointerDown: (event: PointerEvent<HTMLButtonElement>) => {
       event.preventDefault();
       event.currentTarget.setPointerCapture(event.pointerId);
-      touch.current.add(key);
+      if (!pausedRef.current) touch.current.add(key);
     },
     onPointerUp: () => touch.current.delete(key),
     onPointerCancel: () => touch.current.delete(key),
     onLostPointerCapture: () => touch.current.delete(key),
   });
 
-  return <section className={styles.escapeShell} data-ship-boarding-v2="escape" data-escape-status={state.status}>
+  return <section className={styles.escapeShell} data-ship-boarding-v2="escape"
+    data-escape-status={state.status} data-escape-paused={paused}>
     <div className={styles.escapeHeader}>
       <div>
         <p className={styles.eyebrow}>{sabotage ? "Code d'urgence · Réacteur instable" : "Extraction · SAS de retour"}</p>
@@ -135,10 +158,19 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
           "La chasse est terminée. Regagne ton navire."}</h2>
         <p className={styles.subtitle}>Pont actuel : {room?.label ?? "Coursive"} · Le sas de retour est à l'autre extrémité.</p>
       </div>
+      <button type="button" className={styles.escapePauseButton}
+        data-escape-pause aria-pressed={paused}
+        onClick={() => { pressed.current.clear(); touch.current.clear(); setPaused(value => !value); }}>
+        {paused ? "Reprendre" : "Pause"}
+      </button>
       {sabotage && <div className={styles.escapeClock} role="timer" aria-label="Temps avant destruction">
         <span>Destruction dans</span><strong>{asTime(state.secondsLeft)}</strong>
       </div>}
     </div>
+    {paused && <div className={styles.escapePaused} role="status">
+      <strong>Évacuation suspendue</strong>
+      <span>Le chronomètre et les dangers sont gelés. Appuie sur Échap, Start ou Reprendre.</span>
+    </div>}
     <div className={styles.escapeStats}>
       <span>État du chasseur : {state.integrity}%</span>
       <span>Camouflage : {state.energyPercent}% {state.cloaked ? "· actif" : ""}</span>
@@ -217,6 +249,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       <button type="button" {...hold("cloak")}>Camouflage · C</button>
     </div>
     <p className={styles.escapeHelp}>Maintiens D ou → pour avancer, Maj pour sprinter, E près d'une porte pour l'ouvrir.
+      Échap ou Start permet de suspendre et reprendre la simulation sans perdre le temps restant.
       Manette : stick horizontal, gâchette droite, A pour interagir, LB pour se camoufler.
       Maintiens C pour traverser une tourelle en restant invisible, mais conserve suffisamment d'énergie.
       Les touches tactiles se maintiennent.
