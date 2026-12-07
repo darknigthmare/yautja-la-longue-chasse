@@ -1,0 +1,21 @@
+# Avenant du 7 décembre 2026 — Cycles de vie des systèmes
+
+Ce texte est une **annexe officielle de lecture du dossier GitHub** rattachée à [BIBLE_DE_CAMPAGNE.md](BIBLE_DE_CAMPAGNE.md). Elle ne remplace pas le document vivant externe indiqué dans [l'index de campagne](README.md) et ne doit pas écraser silencieusement les avenants antérieurs.
+
+Le besoin est né d'une lacune identifiée sur les abordages : la V1 prévoit déjà objectifs, couloirs, ennemis et extraction, mais ne couvrait pas de bout en bout **sabotage → compte à rebours → fuite par les ponts → retour au sas → désamarrage → cinématique d'explosion → conséquences persistantes**. La même méthode a été appliquée à 18 autres systèmes.
+
+**[Ouvrir la bible systémique : 19 dossiers de conception et production](approfondissement-systemique-20261207/README.md).** Chaque fiche couvre :
+
+- déclenchement/préparation, périmètre et accès ;
+- déroulement jouable avec mécanique, IA, objets et équipiers ;
+- issues normales, partielles, négatives, interruption et variantes ;
+- sortie et retour physique, puis conséquences immédiates et différées ;
+- sauvegarde/version, rang, chronologie, honneur, réputation, acquisition et économie ;
+- animations, modularité 2D/2.5D, VFX/SFX, UI, cinématiques et contrôle des sources ;
+- scénario témoin, recettes QA et ordre P0–P3 de réalisation.
+
+**Documents d'exploitation :** [règles transversales](approfondissement-systemique-20261207/REGLES_TRANSVERSALES.md), [feuille de route](approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md) et [matrice de tests](approfondissement-systemique-20261207/MATRICE_SCENARIOS_QA.md).
+
+**Règle de statut :** tous ces dossiers sont **CONÇUS**. La PR de cet avenant n'implémente pas les parcours, n'ajoute pas les ressources graphiques et ne valide pas les recettes. Un état déjà jouable dans une autre PR conserve sa preuve datée ; on doit l'évaluer contre les exigences nouvelles et publier un statut par étape, jamais généraliser.
+
+La progression révisée L-01 à L-10, les 68 missions, les identités de compagnons et leur capacité d'affectation, le Warp facultatif, les définitions de rangs et le caractère unique de chaque acteur restent prioritaires. Les règles futures sont **des propositions à réconcilier** avec le code et la bible, pas des évolutions rétroactives imposées.
