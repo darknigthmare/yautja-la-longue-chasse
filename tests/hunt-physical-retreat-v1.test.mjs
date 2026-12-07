@@ -75,6 +75,15 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
   const save = r.defaultSave("2026-12-07T18:00:00.000Z");
   const mission = r.MISSION_BY_ID["jungle-vey"];
   const state = r.makeGameState(mission, save.loadout, save.inventory, "hunter", save.appearance, false, false, 777, save.exploration);
+  // SYS-19: this host is physically aboard an enemy hull, not on a planet.
+  // The planet extraction must never materialize a dropship inside its decks.
+  const boardingState = { ...state, customLevel: { id: "ship-boarding-attack-rodeur-epine-2a" } };
+  const boardingRefusal = r.orderHuntRetreatV1(boardingState);
+  assert.match(boardingRefusal, /coursives|sas d'amarrage/i);
+  assert.equal(boardingState.dropShip, null, "enemy boarding has no planetary transport");
+  assert.notEqual(boardingState.phase, "extraction");
+  assert.equal(boardingState.retreatRequestedV1, state.retreatRequestedV1);
+  // SYS-01 keeps the real, original physical extraction for a planetary hunt.
   assert.equal(r.orderHuntRetreatV1(state), null);
   assert.equal(state.phase, "extraction");
   assert.equal(state.trophyCarried, false);

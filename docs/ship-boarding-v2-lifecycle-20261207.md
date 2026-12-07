@@ -248,3 +248,17 @@ destruction ou honneur de victoire) ; si le joueur tombe avant son
 sas, elle devient `lost`. Son lancement est explicite et ne nécessite
 pas de prétendre que le boss a été défait. Les anciens résultats qui
 ne disposent pas de coordonnées conservent le point de départ V2.
+
+## Réconciliation main / SYS-01 — sécurité du transport
+
+Une autre branche a ajouté le **repli physique de campagne** dans
+`HuntCanvas`. Les fichiers de la PR ont été réconciliés avec ces
+changements, sans perdre les reçus de repli ni les captures de l'abordage.
+
+Le test de `tests/hunt-physical-retreat-v1.test.mjs` vérifie maintenant
+le refus du transport planétaire sur les niveaux `ship-boarding-*`.
+Le bouton de repli planétaire est masqué dans ces seuls niveaux : l'action
+« Décrocher et regagner le sas d'amarrage » lance notre trajet inverse
+depuis la position réelle du chasseur. Les autres chasses conservent
+le système SYS-01. Le workflow ciblé inclut la vérification de ces
+deux contrats.
