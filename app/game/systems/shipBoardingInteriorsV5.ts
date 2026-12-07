@@ -23,14 +23,18 @@ export interface DeepShipBoardingV5 extends ShipBoardingV1 {
   interior: ShipInteriorPlanV5;
 }
 
-const roomKindFor = (source: string, secondary: boolean, direction: "attack" | "defence"): BoardingRoomKindV5 => {
+const roomKindFor = (
+  source: string, part: number, direction: "attack" | "defence", classId: string,
+): BoardingRoomKindV5 => {
   switch (source) {
     case "airlock": case "breach": return "airlock";
     case "exit-airlock": return "extraction";
-    case "quarters": return secondary ? "medbay" : "crew";
-    case "corridor": return secondary ? "armory" : "corridor";
-    case "crawlway": return secondary ? "maintenance" : "engineering";
-    case "cargo-bay": return secondary ? "hangar" : "cargo";
+    case "quarters": return part ? "medbay" : "crew";
+    case "corridor": return part === 2 ? "medbay" : part === 1 ? "armory" : "corridor";
+    case "crawlway": return part ? "maintenance" : "engineering";
+    case "cargo-bay": return part === 2
+      ? classId === "fregate-braise" ? "brig" : "trophy"
+      : part === 1 ? "hangar" : "cargo";
     case "engine-room": return "reactor";
     case "trophy-hall": return "trophy";
     case "bridge": return "bridge";
@@ -71,9 +75,16 @@ function createPlanV5(base: ShipBoardingV1): ShipInteriorPlanV5 {
   base.briefing.decks.forEach((deck, deckIndex) => {
     const canSplit = deck.width >= 700 && deckIndex > 0 &&
       deckIndex < base.briefing.decks.length - 2;
-    const portions = canSplit ? [Math.round(deck.width * 0.53), deck.width - Math.round(deck.width * 0.53)] : [deck.width];
+    const thirds = canSplit && (deck.kind === "corridor" || deck.kind === "cargo-bay");
+    const parts = thirds ? [0.34, 0.33, 0.33] : canSplit ? [0.53, 0.47] : [1];
+    let remainingWidth = deck.width;
+    const portions = parts.map((share, part) => {
+      const width = part === parts.length - 1 ? remainingWidth : Math.round(deck.width * share);
+      remainingWidth -= width;
+      return width;
+    });
     portions.forEach((width, part) => {
-      const kind = roomKindFor(deck.kind, part > 0, base.briefing.direction);
+      const kind = roomKindFor(deck.kind, part, base.briefing.direction, base.briefing.shipClassId);
       const heavy = kind === "reactor" || kind === "trophy" || kind === "bridge";
       const room: BoardingRoomV5 = {
         id: "room-" + deckIndex + "-" + part,
@@ -132,11 +143,11 @@ function addPhysicalCoverAndGalleriesV5(level: HuntCustomLevelV1, plan: ShipInte
     if (room.kind === "extraction" || room.kind === "airlock" ||
         room.kind === "reactor" || room.kind === "bridge" || room.kind === "trophy")
       continue;
-    if (room.width >= 340 && index % 2 === 0) {
-      const x = room.startX + Math.max(50, Math.round(room.width * 0.24));
+    if (room.width >= 240 && index % 2 === 0) {
+      const x = room.startX + Math.max(38, Math.round(room.width * 0.15));
       const y = 362;
-      const width = Math.min(205, Math.round(room.width * 0.48));
-      if (x + width < room.startX + room.width - 28) {
+      const width = Math.min(175, Math.round(room.width * 0.56));
+      if (x + width < room.startX + room.width - 15) {
         platforms.push({
           id: level.id + "-gallery-" + index, x, y, width, height: 22,
           material: "metal", routeId: "ground", collision: "one-way",
@@ -144,14 +155,14 @@ function addPhysicalCoverAndGalleriesV5(level: HuntCustomLevelV1, plan: ShipInte
         });
         climbables.push({
           id: level.id + "-ladder-" + index, kind: "ladder",
-          x: x + 24, y, width: 34, height: level.world.floorY - y, routeId: "ground",
+          x: x + 18, y, width: 34, height: level.world.floorY - y, routeId: "ground",
           climbSpeedMultiplier: 1.05, staminaPerSecond: 2,
-          dismounts: [{ x: x + 72, y }],
+          dismounts: [{ x: x + 48, y }],
         });
       }
     }
-    if (room.width >= 300 && room.kind !== "medbay" && room.kind !== "crew") {
-      const x = room.startX + Math.round(room.width * 0.19);
+    if (room.width >= 235 && room.kind !== "medbay" && room.kind !== "crew") {
+      const x = room.startX + Math.round(room.width * 0.15);
       covers.push({
         id: level.id + "-bulkhead-cover-" + index,
         x, y: level.world.floorY - 79, width: 90, height: 79,
