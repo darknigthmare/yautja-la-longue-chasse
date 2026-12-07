@@ -133,7 +133,7 @@ import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import { appendShipBoardingJournalV2 } from './systems/shipBoardingJournalV2';
 import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4,
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
-import type { BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
+import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
 import { pendingSpaceRouteIncidentPilotV1, resolveSpaceRouteIncidentBattleV1, spaceRouteIncidentChooseBlockedV1, type SpaceRouteIncidentBattleReportV1, type SpaceRouteIncidentPilotV1 as SpaceRouteIncidentPilotStateV1 } from './systems/spaceRouteIncidentBattleV1';
 import SpaceRouteIncidentPilotV1 from './SpaceRouteIncidentPilotV1';
@@ -3048,18 +3048,27 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     const previous = matchingShipBoardingResumeV4(current.spaceBoardingResumeV4, current.createdAt, contact);
     if (previous) {
+      const physicalDisarm = previous.escape.mission === 'sabotage' &&
+        previous.escape.sabotageArmed && checkpoint.decision === 'leave' &&
+        checkpoint.escape.mission === 'return' && checkpoint.escape.method === 'none' &&
+        checkpoint.escape.reactorDisarmedV5 === true &&
+        checkpoint.escape.disarmHoldSecondsV5 === BOARDING_REACTOR_DISARM_SECONDS_V5 &&
+        checkpoint.escape.secondsLeft === 0 && checkpoint.escape.secondsTotal === 0 &&
+        !checkpoint.escape.sabotageArmed && checkpoint.escape.breaches.length === 0;
       // Monotone irreversible acts: an armed reactor cannot be silently reset;
       // a sealed hatch cannot reopen, an enemy already evaded cannot respawn.
       if (JSON.stringify(previous.baseResult) !== JSON.stringify(checkpoint.baseResult) ||
-          (previous.escape.sabotageArmed && !checkpoint.escape.sabotageArmed) ||
+          (previous.escape.sabotageArmed && !checkpoint.escape.sabotageArmed && !physicalDisarm) ||
+          (previous.escape.reactorDisarmedV5 && !checkpoint.escape.reactorDisarmedV5) ||
           (previous.escape.hatchSealed && !checkpoint.escape.hatchSealed) ||
           (previous.escape.secondsLeft > 0 && checkpoint.escape.mission === "sabotage" &&
             previous.escape.mission === "sabotage" &&
             checkpoint.escape.secondsLeft > previous.escape.secondsLeft + .001) ||
           (previous.decision !== checkpoint.decision &&
             !(previous.decision === "sabotage" && checkpoint.decision === "leave" &&
-              !previous.escape.sabotageArmed)) ||
-          previous.escape.cleared.some(id => !checkpoint.escape.cleared.includes(id)) ||
+              (!previous.escape.sabotageArmed || physicalDisarm))) ||
+          previous.escape.cleared.some(id => !checkpoint.escape.cleared.includes(id) &&
+            !(physicalDisarm && id === 'reactor-seal')) ||
           previous.escape.integrity < checkpoint.escape.integrity - .001 ||
           previous.escape.playerHullPercent !== checkpoint.escape.playerHullPercent ||
           previous.escape.shipSeparation > checkpoint.escape.shipSeparation ||
