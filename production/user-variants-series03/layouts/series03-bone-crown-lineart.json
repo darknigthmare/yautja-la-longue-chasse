@@ -1,0 +1,449 @@
+{
+  "id": "series03-bone-crown-lineart",
+  "full": [
+    19,
+    3,
+    436,
+    875
+  ],
+  "body": [
+    447,
+    140,
+    344,
+    741
+  ],
+  "alphaCutoff": 16,
+  "bodyHandSideBoundary": 0.19,
+  "rigHeight": 290,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomasque crânien à couronne en losange",
+      "crop": [
+        828,
+        37,
+        134,
+        190
+      ],
+      "target": [
+        0.32,
+        -0.015,
+        0.36,
+        0.242601541
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Longues dreadlocks à bagues",
+      "crop": [
+        978,
+        39,
+        175,
+        230
+      ],
+      "target": [
+        0.175,
+        -0.008,
+        0.65,
+        0.40599681
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "backpack",
+      "name": "Crête dorsale à quatre grandes pointes et cornes latérales",
+      "crop": [
+        1165,
+        1,
+        386,
+        259
+      ],
+      "target": [
+        -0.09,
+        -0.19,
+        1.18,
+        0.362771987
+      ],
+      "rotationDegrees": 0,
+      "z": 7
+    },
+    {
+      "slot": "cape",
+      "name": "Longue cape sombre effilochée",
+      "crop": [
+        1353,
+        306,
+        319,
+        559
+      ],
+      "target": [
+        -0.045508377,
+        0.13,
+        1.091016755,
+        0.89
+      ],
+      "rotationDegrees": 0,
+      "z": 5
+    },
+    {
+      "slot": "chest",
+      "name": "Harnais pectoral orné de petits crânes",
+      "crop": [
+        1060,
+        277,
+        168,
+        168
+      ],
+      "target": [
+        0.25,
+        0.19,
+        0.5,
+        0.233597222
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière arrière en plaques osseuses",
+      "crop": [
+        800,
+        237,
+        131,
+        167
+      ],
+      "target": [
+        0.06,
+        0.18,
+        0.32,
+        0.192754486
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière avant gravée",
+      "crop": [
+        926,
+        265,
+        125,
+        120
+      ],
+      "target": [
+        0.64,
+        0.19,
+        0.28,
+        0.124383638
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard arrière aux grandes pointes",
+      "crop": [
+        0,
+        0,
+        138,
+        159
+      ],
+      "target": [
+        -0.001315789,
+        0.345837417,
+        0.302631579,
+        0.161872292
+      ],
+      "rotationDegrees": 0,
+      "sourceFile": "generated/series03-bone-crown-lineart-gauntlet-back-registered.png",
+      "sourceDerivation": {
+        "operation": "transparent crop and uniform geometric rotation only",
+        "kitCrop": [
+          812,
+          385,
+          124,
+          150
+        ],
+        "trimBounds": [
+          5,
+          5,
+          119,
+          146
+        ],
+        "rotationDegrees": -10,
+        "noRedrawing": true
+      }
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard avant gravé",
+      "crop": [
+        0,
+        0,
+        91,
+        144
+      ],
+      "target": [
+        0.727761194,
+        0.348763974,
+        0.244477612,
+        0.179597559
+      ],
+      "rotationDegrees": 0,
+      "sourceFile": "generated/series03-bone-crown-lineart-gauntlet-front-registered.png",
+      "sourceDerivation": {
+        "operation": "transparent crop and uniform geometric rotation only",
+        "kitCrop": [
+          946,
+          393,
+          77,
+          143
+        ],
+        "trimBounds": [
+          5,
+          4,
+          72,
+          138
+        ],
+        "rotationDegrees": 10,
+        "noRedrawing": true
+      }
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture centrale et trois trophées crâniens",
+      "crop": [
+        1049,
+        435,
+        179,
+        98
+      ],
+      "target": [
+        0.245,
+        0.4,
+        0.51,
+        0.124684857
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "loincloth",
+      "name": "Tablier frontal en plaques osseuses",
+      "crop": [
+        1084,
+        519,
+        112,
+        225
+      ],
+      "target": [
+        0.36068679,
+        0.485,
+        0.27862642,
+        0.27
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard arrière en lames superposées",
+      "crop": [
+        812,
+        537,
+        92,
+        162
+      ],
+      "target": [
+        0.205,
+        0.49,
+        0.21,
+        0.176410256
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère arrière au crâne sculpté",
+      "crop": [
+        1015,
+        631,
+        76,
+        99
+      ],
+      "target": [
+        0.205,
+        0.665,
+        0.19,
+        0.118943279
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère avant en pointe",
+      "crop": [
+        1188,
+        630,
+        73,
+        104
+      ],
+      "target": [
+        0.605,
+        0.665,
+        0.19,
+        0.131607652
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève arrière en plaques gravées",
+      "crop": [
+        822,
+        699,
+        73,
+        166
+      ],
+      "target": [
+        0.174418605,
+        0.745,
+        0.181162791,
+        0.205
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève avant en plaques gravées",
+      "crop": [
+        913,
+        700,
+        76,
+        166
+      ],
+      "target": [
+        0.641587936,
+        0.745,
+        0.186824128,
+        0.205
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "foot-armor-back",
+      "name": "Armure de pied arrière à griffes",
+      "crop": [
+        1012,
+        742,
+        117,
+        129
+      ],
+      "target": [
+        0.07,
+        0.87,
+        0.3,
+        0.156192062
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "foot-armor-front",
+      "name": "Armure de pied avant à griffes",
+      "crop": [
+        1176,
+        742,
+        114,
+        129
+      ],
+      "target": [
+        0.63,
+        0.87,
+        0.3,
+        0.159358455
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "weapons": [
+    {
+      "type": "sword",
+      "name": "Grande lame recourbée et dentelée",
+      "crop": [
+        1608,
+        301,
+        90,
+        487
+      ],
+      "pivot": [
+        0.4,
+        0.38
+      ],
+      "longSideRigPx": 170,
+      "rotationDegrees": -90
+    },
+    {
+      "type": "wristblades",
+      "name": "Paire de lames de poignet recourbées",
+      "crop": [
+        1681,
+        502,
+        74,
+        215
+      ],
+      "keepDisconnected": true,
+      "pivot": [
+        0.5,
+        0.06
+      ],
+      "longSideRigPx": 78,
+      "rotationDegrees": -90
+    },
+    {
+      "type": "plasma-caster",
+      "name": "Canon d’épaule arrière",
+      "crop": [
+        1560,
+        174,
+        90,
+        112
+      ],
+      "pivot": [
+        0.67,
+        0.91
+      ],
+      "muzzle": [
+        0.12,
+        0.31
+      ],
+      "longSideRigPx": 49,
+      "flipX": true,
+      "rotationDegrees": 0
+    },
+    {
+      "type": "plasma-caster",
+      "name": "Canon d’épaule avant",
+      "crop": [
+        1655,
+        174,
+        93,
+        112
+      ],
+      "pivot": [
+        0.32,
+        0.91
+      ],
+      "muzzle": [
+        0.88,
+        0.31
+      ],
+      "longSideRigPx": 49,
+      "rotationDegrees": 0
+    }
+  ],
+  "notes": [
+    "Référence monochrome conservée : les tons ivoire, métal vieilli et peau mouchetée constituent une interprétation de couleur, pas une palette attestée.",
+    "Corps en quinze segments, masque, dreadlocks, crête dorsale, cape, armures et quatre modèles d’armes indépendants. La crête appartient au dos et suit le torse.",
+    "Le corps sous les plaques et la pose frontale sont reconstruits; short opaque permanent. La taille du corps dans le rig est réduite uniformément pour laisser les grandes pointes entièrement visibles.",
+    "Le filet du kit contient de la peau dans ses mailles. Il est exclu des équipements. La génération d’un filet réellement ajouré a été refusée; cette sous-couche reste manquante, sans reprise ni peinture de remplacement.",
+    "Les armes et gravures sont des adaptations de travail. Les deux canons ont deux entrées distinctes; le jeu ne crée pas ici de système de double tir simultané.",
+    "Découpes et rotations géométriques uniquement; proportions de chaque pièce conservées. Calage et ressemblance artistique encore non validés, aucune certification 1:1.",
+    "La pièce droite en maille remplie de peau n’est pas une plaque métallique et est elle aussi exclue, avec le reste du filet non détachable."
+  ]
+}

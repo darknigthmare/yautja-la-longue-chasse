@@ -15,9 +15,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE_DIRECTORY = ROOT / "production/arsenal-lot07"
 ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 EQUIPMENT_BONES = {
-    "mask": "head", "dreads": "head", "chest": "torso", "cape": "torso", "backpack": "torso",
+    "mask": "head", "dreads": "head", "head-crown": "head", "facial-tendrils": "head", "chest": "torso", "cape": "torso", "backpack": "torso",
     "neck-wrap": "torso", "chest-accent": "torso", "cables": "torso", "belt": "pelvis",
-    "loincloth": "pelvis", "hip-clothing": "pelvis", "trophies": "pelvis",
+    "loincloth": "pelvis", "hip-clothing": "pelvis", "trophies": "pelvis", "tail": "pelvis",
+    "shield": "handBack", "held-trophy": "handFront",
     **{f"{slot}-{side}": bone.format(side=title) for side, title in (("back", "Back"), ("front", "Front"))
        for slot, bone in (("shoulder", "arm{side}Upper"), ("upper-arm-armor", "arm{side}Upper"),
                           ("gauntlet", "arm{side}Lower"), ("glove", "hand{side}"),
@@ -316,6 +317,9 @@ def validate_compiled_weapon_records(variant, compiled):
                                "wrist-cannon": "wrist-cannon", "netgun": "gear-mount"}.get(equipment, "hand-grip")
             if not isinstance(registration, dict) or registration.get("anchor") != expected_anchor:
                 raise ValueError(f"Invalid user-variant weapon anchor: {asset_id}")
+            if ('shoulderBone' in registration and (equipment != 'plasma-caster'
+                    or registration['shoulderBone'] not in ('armBackUpper', 'armFrontUpper'))):
+                raise ValueError(f"Invalid user-variant cannon shoulder: {asset_id}")
             if equipment in ("rifle", "energy-rifle", "spear-gun", "wrist-cannon", "plasma-caster") and visual["role"] == "main":
                 muzzle = asset.get("muzzle")
                 if (not isinstance(muzzle, dict) or any(not isinstance(muzzle.get(k), (int, float))

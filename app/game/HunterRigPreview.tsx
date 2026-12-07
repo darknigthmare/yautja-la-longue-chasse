@@ -7,8 +7,8 @@ import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunter
 import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPreviewBounds,
   unionHunterPreviewBounds, type HunterPreviewBounds, type HunterPreviewViewport } from "./hunterRigPreviewFraming";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
-  producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration,
-  producedArsenalWristCannonRegistration, type ProducedArsenalVisual } from "./producedArsenal";
+  producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone,
+  producedArsenalWristCannonRegistration, selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { hunterWeaponIsCarried, hunterWeaponUsesHandAim } from "./systems/huntSystems";
 import PieceZoneLayerV148 from "./PieceZoneLayerV148";
 import HunterArmorWearLayerV172 from "./HunterArmorWearLayerV172";
@@ -493,7 +493,10 @@ export function HunterRigPreview({
   const selectedUserVariant = userHunterVariantById(normalizeUserHunterVariant(appearance.userVariant)?.variantId);
   const gripHands = mountedGripHands ? mountedGripHandSelections(appearance) : [];
   const bodyProfile = mountedBodyProfileAmount > 0 && rigFrame ? mountedBodyProfileFor(appearance) : null;
-  const userLayers = mountedBodyProfileLayers(userHunterVariantLayers(appearance, frame, maskWorn), frame, bodyProfile, mountedBodyProfileAmount)
+  const renderedCasterEntry = weaponIds.includes("plasma-caster") && producedCaster
+    ? selectedProducedArsenal(appearance, "plasma-caster") : null;
+  const userLayers = mountedBodyProfileLayers(userHunterVariantLayers(appearance, frame, maskWorn,
+    renderedCasterEntry ? [renderedCasterEntry.id] : []), frame, bodyProfile, mountedBodyProfileAmount)
     .filter(layer => !gripHands.some(hand => hand.hidesAnatomy && hand.bone === layer.part.bone && layer.part.slot.startsWith("hand-")))
     .map(layer => {
       const grip = gripHands.find(hand => hand.asset.sourcePartId === layer.part.id)?.asset;
@@ -920,7 +923,7 @@ export function HunterRigPreview({
           {registeredLayer(HUNTER_EQUIPMENT_V3.plasma.yoke, boneMatrix("casterYoke"), 59, "caster-yoke")}
         </>}
         {producedLayer(producedCaster, multiplyAffine(boneMatrix("casterCannon"),
-          producedArsenalCasterRegistration(producedCaster, boneMatrix("casterCannon"), boneMatrix("armFrontUpper"))),
+          producedArsenalCasterRegistration(producedCaster, boneMatrix("casterCannon"), boneMatrix(producedArsenalCasterShoulderBone(producedCaster)))),
           producedArsenalCasterDrawsBehindBody(producedCaster) ? 24 : 60, "produced-caster")}
       </> : (
         <>

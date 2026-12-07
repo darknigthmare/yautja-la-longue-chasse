@@ -26,7 +26,9 @@ function initialSave(): SaveGame {
   const save = defaultSave("2026-12-05T00:00:00.000Z");
   save.inventory.unlockedWeaponIds = WEAPONS.map(weapon => weapon.id);
   save.inventory.unlockedGearIds = GEAR.map(gear => gear.id);
-  if (USER_HUNTER_VARIANTS.length) save.appearance = selectUserHunterVariant(save.appearance, USER_HUNTER_VARIANTS[0].id);
+  const requestedVariant = USER_HUNTER_VARIANTS.find(variant => variant.id === url.searchParams.get("variant"));
+  const initialVariant = requestedVariant ?? USER_HUNTER_VARIANTS[0];
+  if (initialVariant) save.appearance = selectUserHunterVariant(save.appearance, initialVariant.id);
   return save;
 }
 

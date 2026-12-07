@@ -1,0 +1,1521 @@
+{
+  "variant": {
+    "id": "series03-bone-crown-lineart",
+    "name": "Chasseur à couronne et armure d’os",
+    "referenceId": "series03-bone-crown-lineart-ref",
+    "description": "Chasseur à couronne et armure d’os.",
+    "fullBodySrc": "/assets/user-variants/series03-bone-crown-lineart/full.png",
+    "referenceSrc": "/assets/user-variants/series03-bone-crown-lineart-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 206.5
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 206.5
+      },
+      "head": {
+        "x": 128.0,
+        "y": 131.1
+      },
+      "armBackUpper": {
+        "x": 98.38165,
+        "y": 142.7
+      },
+      "armBackLower": {
+        "x": 83.57247,
+        "y": 181.85
+      },
+      "handBack": {
+        "x": 71.45587,
+        "y": 221.0
+      },
+      "armFrontUpper": {
+        "x": 157.61835,
+        "y": 142.7
+      },
+      "armFrontLower": {
+        "x": 172.42753,
+        "y": 181.85
+      },
+      "handFront": {
+        "x": 184.54413,
+        "y": 221.0
+      },
+      "legBackUpper": {
+        "x": 111.84453,
+        "y": 221.0
+      },
+      "legBackLower": {
+        "x": 101.07422,
+        "y": 279.0
+      },
+      "footBack": {
+        "x": 95.68907,
+        "y": 345.7
+      },
+      "legFrontUpper": {
+        "x": 144.15547,
+        "y": 221.0
+      },
+      "legFrontLower": {
+        "x": 154.92578,
+        "y": 279.0
+      },
+      "footFront": {
+        "x": 160.31093,
+        "y": 345.7
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 936 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, palette non établie par la source monochrome. Référence monochrome conservée : les tons ivoire, métal vieilli et peau mouchetée constituent une interprétation de couleur, pas une palette attestée.; Corps en quinze segments, masque, dreadlocks, crête dorsale, cape, armures et quatre modèles d’armes indépendants. La crête appartient au dos et suit le torse.; Le corps sous les plaques et la pose frontale sont reconstruits; short opaque permanent. La taille du corps dans le rig est réduite uniformément pour laisser les grandes pointes entièrement visibles.; Le filet du kit contient de la peau dans ses mailles. Il est exclu des équipements. La génération d’un filet réellement ajouré a été refusée; cette sous-couche reste manquante, sans reprise ni peinture de remplacement.; Les armes et gravures sont des adaptations de travail. Les deux canons ont deux entrées distinctes; le jeu ne crée pas ici de système de double tir simultané.; Découpes et rotations géométriques uniquement; proportions de chaque pièce conservées. Calage et ressemblance artistique encore non validés, aucune certification 1:1.; La pièce droite en maille remplie de peau n’est pas une plaque métallique et est elle aussi exclue, avec le reste du filet non détachable.",
+    "defaultPartIds": [
+      "series03-bone-crown-lineart-head",
+      "series03-bone-crown-lineart-torso",
+      "series03-bone-crown-lineart-pelvis",
+      "series03-bone-crown-lineart-upper-arm-back",
+      "series03-bone-crown-lineart-upper-arm-front",
+      "series03-bone-crown-lineart-forearm-back",
+      "series03-bone-crown-lineart-forearm-front",
+      "series03-bone-crown-lineart-hand-back",
+      "series03-bone-crown-lineart-hand-front",
+      "series03-bone-crown-lineart-thigh-back",
+      "series03-bone-crown-lineart-thigh-front",
+      "series03-bone-crown-lineart-shin-back",
+      "series03-bone-crown-lineart-shin-front",
+      "series03-bone-crown-lineart-foot-back",
+      "series03-bone-crown-lineart-foot-front",
+      "series03-bone-crown-lineart-mask",
+      "series03-bone-crown-lineart-dreads",
+      "series03-bone-crown-lineart-backpack",
+      "series03-bone-crown-lineart-cape",
+      "series03-bone-crown-lineart-chest",
+      "series03-bone-crown-lineart-shoulder-back",
+      "series03-bone-crown-lineart-shoulder-front",
+      "series03-bone-crown-lineart-gauntlet-back",
+      "series03-bone-crown-lineart-gauntlet-front",
+      "series03-bone-crown-lineart-belt",
+      "series03-bone-crown-lineart-loincloth",
+      "series03-bone-crown-lineart-thigh-armor-back",
+      "series03-bone-crown-lineart-knee-back",
+      "series03-bone-crown-lineart-knee-front",
+      "series03-bone-crown-lineart-greave-back",
+      "series03-bone-crown-lineart-greave-front",
+      "series03-bone-crown-lineart-foot-armor-back",
+      "series03-bone-crown-lineart-foot-armor-front"
+    ],
+    "weaponEntryIds": [
+      "user-series03-bone-crown-lineart-weapon-1",
+      "user-series03-bone-crown-lineart-weapon-2",
+      "user-series03-bone-crown-lineart-weapon-3",
+      "user-series03-bone-crown-lineart-weapon-4"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-bone-crown-lineart-head",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 92.38596,
+        "y": 77.95682,
+        "width": 71.61943,
+        "height": 63.40081
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-torso",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 90.03779,
+        "y": 121.00675,
+        "width": 76.70715,
+        "height": 99.79757
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-pelvis",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 97.08232,
+        "y": 189.10391,
+        "width": 62.22672,
+        "height": 67.31444
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-upper-arm-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 73.9919,
+        "y": 131.18219,
+        "width": 34.83131,
+        "height": 59.48718
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-upper-arm-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 147.56815,
+        "y": 131.18219,
+        "width": 34.83131,
+        "height": 59.48718
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-forearm-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 62.64238,
+        "y": 173.44939,
+        "width": 30.91768,
+        "height": 53.61673
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-forearm-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 162.83131,
+        "y": 173.44939,
+        "width": 30.91768,
+        "height": 53.61673
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-hand-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 62.64238,
+        "y": 215.32524,
+        "width": 21.91633,
+        "height": 26.22132
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-hand-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 171.4413,
+        "y": 215.32524,
+        "width": 22.30769,
+        "height": 26.22132
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-thigh-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 86.90688,
+        "y": 208.2807,
+        "width": 30.52632,
+        "height": 81.79487
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-thigh-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 138.5668,
+        "y": 208.2807,
+        "width": 29.35223,
+        "height": 81.79487
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-shin-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 76.34008,
+        "y": 268.55061,
+        "width": 35.22267,
+        "height": 84.92578
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-shin-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 143.65452,
+        "y": 268.55061,
+        "width": 34.83131,
+        "height": 84.92578
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-foot-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 68.12146,
+        "y": 338.60459,
+        "width": 34.43995,
+        "height": 25.04723
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-foot-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 152.26451,
+        "y": 338.60459,
+        "width": 34.43995,
+        "height": 25.04723
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-bone-crown-lineart-mask",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "mask",
+      "name": "Biomasque crânien à couronne en losange",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 103.7668,
+        "y": 71.65,
+        "width": 48.4664,
+        "height": 70.35445
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-dreads",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "dreads",
+      "name": "Longues dreadlocks à bagues",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 84.24561,
+        "y": 73.68,
+        "width": 87.50877,
+        "height": 117.73907
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-backpack",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "backpack",
+      "name": "Crête dorsale à quatre grandes pointes et cornes latérales",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/backpack.png",
+      "bone": "torso",
+      "z": 7,
+      "placement": {
+        "x": 48.56896,
+        "y": 20.9,
+        "width": 158.86208,
+        "height": 105.20388
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-cape",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "cape",
+      "name": "Longue cape sombre effilochée",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/cape.png",
+      "bone": "torso",
+      "z": 5,
+      "placement": {
+        "x": 54.55882,
+        "y": 113.7,
+        "width": 146.88236,
+        "height": 258.1
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-chest",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "chest",
+      "name": "Harnais pectoral orné de petits crânes",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 94.34278,
+        "y": 131.1,
+        "width": 67.31444,
+        "height": 67.74319
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-shoulder-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "shoulder-back",
+      "name": "Épaulière arrière en plaques osseuses",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 68.76329,
+        "y": 128.2,
+        "width": 43.08124,
+        "height": 55.8988
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-shoulder-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "shoulder-front",
+      "name": "Épaulière avant gravée",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 146.84804,
+        "y": 131.1,
+        "width": 37.69609,
+        "height": 36.07126
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-gauntlet-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "gauntlet-back",
+      "name": "Brassard arrière aux grandes pointes",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 60.50842,
+        "y": 176.29285,
+        "width": 40.74295,
+        "height": 46.94296
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-gauntlet-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "gauntlet-front",
+      "name": "Brassard avant gravé",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 158.66323,
+        "y": 177.14155,
+        "width": 32.91375,
+        "height": 52.08329
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-belt",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "belt",
+      "name": "Ceinture centrale et trois trophées crâniens",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 93.66964,
+        "y": 192.0,
+        "width": 68.66073,
+        "height": 36.15861
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-loincloth",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "loincloth",
+      "name": "Tablier frontal en plaques osseuses",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 109.24442,
+        "y": 216.65,
+        "width": 37.51116,
+        "height": 78.3
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-thigh-armor-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard arrière en lames superposées",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 88.28448,
+        "y": 218.1,
+        "width": 28.27206,
+        "height": 51.15897
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-knee-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "knee-back",
+      "name": "Genouillère arrière au crâne sculpté",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 88.28448,
+        "y": 268.85,
+        "width": 25.57949,
+        "height": 34.49355
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-knee-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "knee-front",
+      "name": "Genouillère avant en pointe",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 142.13603,
+        "y": 268.85,
+        "width": 25.57949,
+        "height": 38.16622
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-greave-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "greave-back",
+      "name": "Grève arrière en plaques gravées",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 84.16734,
+        "y": 292.05,
+        "width": 24.38974,
+        "height": 59.45
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-greave-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "greave-front",
+      "name": "Grève avant en plaques gravées",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 147.06183,
+        "y": 292.05,
+        "width": 25.15192,
+        "height": 59.45
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-foot-armor-back",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "foot-armor-back",
+      "name": "Armure de pied arrière à griffes",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 70.10958,
+        "y": 328.3,
+        "width": 40.38866,
+        "height": 45.2957
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-bone-crown-lineart-foot-armor-front",
+      "variantId": "series03-bone-crown-lineart",
+      "slot": "foot-armor-front",
+      "name": "Armure de pied avant à griffes",
+      "src": "/assets/user-variants/series03-bone-crown-lineart/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 145.50175,
+        "y": 328.3,
+        "width": 40.38866,
+        "height": 46.21395
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-1",
+      "label": "Grande lame recourbée et dentelée · Chasseur à couronne et armure d’os",
+      "family": "sword",
+      "character": "Chasseur à couronne et armure d’os",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series03-bone-crown-lineart-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bone-crown-lineart-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-bone-crown-lineart-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3d32a217334eef68cb8ebc38e888358c.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-2",
+      "label": "Paire de lames de poignet recourbées · Chasseur à couronne et armure d’os",
+      "family": "wristblades",
+      "character": "Chasseur à couronne et armure d’os",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-bone-crown-lineart-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bone-crown-lineart-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-bone-crown-lineart-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3d32a217334eef68cb8ebc38e888358c.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-3",
+      "label": "Canon d’épaule arrière · Chasseur à couronne et armure d’os",
+      "family": "plasma-caster",
+      "character": "Chasseur à couronne et armure d’os",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-bone-crown-lineart-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bone-crown-lineart-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-series03-bone-crown-lineart-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3d32a217334eef68cb8ebc38e888358c.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-4",
+      "label": "Canon d’épaule avant · Chasseur à couronne et armure d’os",
+      "family": "plasma-caster",
+      "character": "Chasseur à couronne et armure d’os",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-bone-crown-lineart-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-bone-crown-lineart-weapon-4",
+      "visuals": [
+        {
+          "assetId": "user-series03-bone-crown-lineart-weapon-4",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3d32a217334eef68cb8ebc38e888358c.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-1.png",
+      "width": 80,
+      "height": 477,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 78,
+        "height": 475
+      },
+      "pivot": {
+        "x": 32.0,
+        "y": 181.26
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 170,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "a0dcbb87c60ad6dfdccbb0fed97dfaaa44f8d9e6f1c49cfc2ef858a14061294b",
+      "bytes": 46280,
+      "referenceIds": [
+        "series03-bone-crown-lineart-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-2.png",
+      "width": 65,
+      "height": 205,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 62,
+        "height": 203
+      },
+      "pivot": {
+        "x": 32.5,
+        "y": 12.299999999999999
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 78,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "6410d462540db81c9f6ada6999886c710dd5999ea2f3e86cc9526d56f311eb85",
+      "bytes": 22578,
+      "referenceIds": [
+        "series03-bone-crown-lineart-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-3",
+      "src": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-3.png",
+      "width": 79,
+      "height": 102,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 78,
+        "height": 100
+      },
+      "pivot": {
+        "x": 52.93,
+        "y": 92.82000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 49,
+        "rotationDegrees": 0,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "032198844a650c0e86c1bbd1e73f1a174680b97b15159cdd8ac2cff8d4435540",
+      "bytes": 14462,
+      "referenceIds": [
+        "series03-bone-crown-lineart-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 9.48,
+        "y": 31.62
+      }
+    },
+    {
+      "id": "user-series03-bone-crown-lineart-weapon-4",
+      "src": "/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-4.png",
+      "width": 83,
+      "height": 102,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 82,
+        "height": 100
+      },
+      "pivot": {
+        "x": 26.560000000000002,
+        "y": 92.82000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 49,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "13b0df3bc89eca41a62ddc1755e4bb0daf81042d7df8076759a5a6610359074d",
+      "bytes": 14407,
+      "referenceIds": [
+        "series03-bone-crown-lineart-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 73.04,
+        "y": 31.62
+      }
+    }
+  ],
+  "verification": {
+    "id": "series03-bone-crown-lineart",
+    "sourceKitSha256": "a2a22b680f4113c0b5fed975b9e1c39d722652befb544d71842332561336565e",
+    "equipmentSources": {
+      "generated/series03-bone-crown-lineart-gauntlet-back-registered.png": "557905c3bab96dbf0c30ef264c2330a083e663aff5d647c2539c22a68ff744e0",
+      "generated/series03-bone-crown-lineart-gauntlet-front-registered.png": "bcb1edf04d2a1652ae7108abf9d66a4b2a5fbe677355fcc7fc37e2f8c70ec9cb"
+    },
+    "fullCrop": [
+      19,
+      3,
+      436,
+      875
+    ],
+    "bodyCrop": [
+      447,
+      140,
+      344,
+      741
+    ],
+    "sourceBodySize": [
+      344,
+      741
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 18,
+    "weaponCount": 4,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/head.png",
+        "width": 183,
+        "height": 162,
+        "sha256": "6c7b99bf75776a3093dd82f086da84d491d1c546d17a832ffe87601e7cc972b9",
+        "bytes": 38614,
+        "visiblePixels": 13555,
+        "transparentPixels": 16091,
+        "bounds": [
+          0,
+          0,
+          183,
+          162
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/torso.png",
+        "width": 196,
+        "height": 255,
+        "sha256": "9220e54d0788f924da8a5a001f8bbd0f5c8fa1021b987090bc05898144954a4a",
+        "bytes": 70862,
+        "visiblePixels": 28875,
+        "transparentPixels": 21105,
+        "bounds": [
+          0,
+          0,
+          196,
+          255
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/pelvis.png",
+        "width": 159,
+        "height": 172,
+        "sha256": "479199d3ffe9cc1486cf427a6a81babc048d958f1f3edc9737deb4813d6630cf",
+        "bytes": 32807,
+        "visiblePixels": 14053,
+        "transparentPixels": 13295,
+        "bounds": [
+          0,
+          0,
+          159,
+          172
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/upper-arm-back.png",
+        "width": 89,
+        "height": 152,
+        "sha256": "a87836f2dc22918b4f4ec96abb7dee19ac8ef89d8a8e6e0331e9b58606bd1742",
+        "bytes": 16621,
+        "visiblePixels": 5970,
+        "transparentPixels": 7558,
+        "bounds": [
+          0,
+          0,
+          89,
+          152
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/upper-arm-front.png",
+        "width": 89,
+        "height": 152,
+        "sha256": "8f3175f1203deb0eeac2ea0ad26c5d3e073644a3ba7f083c83186489158820c5",
+        "bytes": 17066,
+        "visiblePixels": 6084,
+        "transparentPixels": 7444,
+        "bounds": [
+          0,
+          0,
+          89,
+          152
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/forearm-back.png",
+        "width": 79,
+        "height": 137,
+        "sha256": "8916c227479e4749951b5d188d7440f39e6fe58562c0064b1bdc71789a40bbe4",
+        "bytes": 14571,
+        "visiblePixels": 4919,
+        "transparentPixels": 5904,
+        "bounds": [
+          0,
+          0,
+          79,
+          137
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/forearm-front.png",
+        "width": 79,
+        "height": 137,
+        "sha256": "9fe5e911e4771a96dec9b77282c959950b892e981718149055f1951d4cce53be",
+        "bytes": 14643,
+        "visiblePixels": 4929,
+        "transparentPixels": 5894,
+        "bounds": [
+          0,
+          0,
+          79,
+          137
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/hand-back.png",
+        "width": 56,
+        "height": 67,
+        "sha256": "d53a1694f331ededfa60feada65150c49ef5d62891f5705e4659e4149eedfc14",
+        "bytes": 6799,
+        "visiblePixels": 2003,
+        "transparentPixels": 1749,
+        "bounds": [
+          0,
+          0,
+          56,
+          67
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/hand-front.png",
+        "width": 57,
+        "height": 67,
+        "sha256": "ac786c1d9b9afdf5b1ef66edbad46a7c64195768b4d84b9bc7a113fd28479795",
+        "bytes": 6916,
+        "visiblePixels": 2030,
+        "transparentPixels": 1789,
+        "bounds": [
+          0,
+          0,
+          57,
+          67
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/thigh-back.png",
+        "width": 78,
+        "height": 209,
+        "sha256": "d376b4fe02dd6701745c639856ac44187f40751fa1976747821c2542811a237e",
+        "bytes": 26050,
+        "visiblePixels": 10584,
+        "transparentPixels": 5718,
+        "bounds": [
+          0,
+          0,
+          78,
+          209
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/thigh-front.png",
+        "width": 75,
+        "height": 209,
+        "sha256": "2fbea728e76d4ceec23816c2be945d05602b8814447924005a44b1ec7a255f53",
+        "bytes": 26302,
+        "visiblePixels": 10657,
+        "transparentPixels": 5018,
+        "bounds": [
+          0,
+          0,
+          75,
+          209
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/shin-back.png",
+        "width": 90,
+        "height": 217,
+        "sha256": "d95b586bfd2ea046fc0856b7cccff42f9d77cb9c9fd079442e67064e0e5c7788",
+        "bytes": 27193,
+        "visiblePixels": 10744,
+        "transparentPixels": 8786,
+        "bounds": [
+          0,
+          0,
+          90,
+          217
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/shin-front.png",
+        "width": 89,
+        "height": 217,
+        "sha256": "839c68ab2e42fed21839da0d5ae4b81f7f7c890cb5f8372a999b67ae252d3018",
+        "bytes": 27624,
+        "visiblePixels": 10750,
+        "transparentPixels": 8563,
+        "bounds": [
+          0,
+          0,
+          89,
+          217
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/foot-back.png",
+        "width": 88,
+        "height": 64,
+        "sha256": "f68ba8bf10fa158dbe92be6fc3f6d3a8045e32402d671f7751ac65da9ae914d9",
+        "bytes": 10527,
+        "visiblePixels": 3450,
+        "transparentPixels": 2182,
+        "bounds": [
+          0,
+          0,
+          88,
+          64
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/foot-front.png",
+        "width": 88,
+        "height": 64,
+        "sha256": "0970e1a0678b8df1fd3b1c0635d9bd6302b01d65de958a3c7e3f24535926ba6a",
+        "bytes": 10927,
+        "visiblePixels": 3519,
+        "transparentPixels": 2113,
+        "bounds": [
+          0,
+          0,
+          88,
+          64
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/mask.png",
+        "width": 124,
+        "height": 180,
+        "sha256": "53b0b11537b1044d4b2a0a370139b850623c5e84273322fe8e0f8299a92aa90b",
+        "bytes": 41106,
+        "visiblePixels": 13474,
+        "transparentPixels": 8846,
+        "bounds": [
+          0,
+          0,
+          124,
+          180
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/dreads.png",
+        "width": 165,
+        "height": 222,
+        "sha256": "11babdeaa439cf4b8521ce9d5091236fc22cbe6f67ec829df71eeec21c2166ed",
+        "bytes": 54428,
+        "visiblePixels": 20681,
+        "transparentPixels": 15949,
+        "bounds": [
+          0,
+          0,
+          165,
+          222
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/backpack.png",
+        "width": 376,
+        "height": 249,
+        "sha256": "a7be1ec1682e86f8672e26452cd96c0936e8208d078785e45ec02c15fa917d7a",
+        "bytes": 94414,
+        "visiblePixels": 29506,
+        "transparentPixels": 64118,
+        "bounds": [
+          0,
+          0,
+          376,
+          249
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/cape.png",
+        "width": 313,
+        "height": 550,
+        "sha256": "18295d1bf2a7402684ca559f576aa8510c05cc2258201437e33ae4b7c804bcd0",
+        "bytes": 170070,
+        "visiblePixels": 85553,
+        "transparentPixels": 86597,
+        "bounds": [
+          0,
+          0,
+          313,
+          550
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/chest.png",
+        "width": 157,
+        "height": 158,
+        "sha256": "b8cedf3b467ed588c324f1caa289870a47e9bb5cfc12dfb65f98400321f14933",
+        "bytes": 49720,
+        "visiblePixels": 16220,
+        "transparentPixels": 8586,
+        "bounds": [
+          0,
+          0,
+          157,
+          158
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/shoulder-back.png",
+        "width": 121,
+        "height": 157,
+        "sha256": "fd9f4466323869bfa9ed263099ed6ed535bb8ac306b037b31dd6545f16184273",
+        "bytes": 34717,
+        "visiblePixels": 11069,
+        "transparentPixels": 7928,
+        "bounds": [
+          0,
+          0,
+          121,
+          157
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/shoulder-front.png",
+        "width": 116,
+        "height": 111,
+        "sha256": "349f4e520d168035a40fd5e08ff2465f9c8e1546d9a0137ee8a6a72764b89c21",
+        "bytes": 22941,
+        "visiblePixels": 7122,
+        "transparentPixels": 5754,
+        "bounds": [
+          0,
+          0,
+          116,
+          111
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/gauntlet-back.png",
+        "width": 116,
+        "height": 141,
+        "sha256": "7f783200246747be8014ae1fd8e1bc5268e4bae807b3bbda52079f2103fb0f54",
+        "bytes": 31317,
+        "visiblePixels": 9677,
+        "transparentPixels": 6679,
+        "bounds": [
+          0,
+          0,
+          116,
+          141
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/gauntlet-front.png",
+        "width": 72,
+        "height": 132,
+        "sha256": "fd545bb9d0454fb61ed931df1adb851bf6d39c055938252b7b2896667ccc169e",
+        "bytes": 21497,
+        "visiblePixels": 6825,
+        "transparentPixels": 2679,
+        "bounds": [
+          0,
+          0,
+          72,
+          132
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/belt.png",
+        "width": 169,
+        "height": 89,
+        "sha256": "1f4b7da4b146c2c9723701a2f731161020037b5d9366f5f4cf5a06349b56373c",
+        "bytes": 31361,
+        "visiblePixels": 10240,
+        "transparentPixels": 4801,
+        "bounds": [
+          0,
+          0,
+          169,
+          89
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/loincloth.png",
+        "width": 103,
+        "height": 215,
+        "sha256": "2c252834dbac7da6f9cfa4586d2f32387704816bcc4e653f42dcc91cdd4f6c2e",
+        "bytes": 38862,
+        "visiblePixels": 13910,
+        "transparentPixels": 8235,
+        "bounds": [
+          0,
+          0,
+          103,
+          215
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/thigh-armor-back.png",
+        "width": 84,
+        "height": 152,
+        "sha256": "10b86111187a1f39aae75f318c7416d3b339492c101a81fd061e7ace87ade054",
+        "bytes": 26663,
+        "visiblePixels": 8454,
+        "transparentPixels": 4314,
+        "bounds": [
+          0,
+          0,
+          84,
+          152
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/knee-back.png",
+        "width": 66,
+        "height": 89,
+        "sha256": "0409c3165e2c177581ff9a8319dca76229816c740f041d98387f4b8ec9b1f99b",
+        "bytes": 12878,
+        "visiblePixels": 4000,
+        "transparentPixels": 1874,
+        "bounds": [
+          0,
+          0,
+          66,
+          89
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/knee-front.png",
+        "width": 63,
+        "height": 94,
+        "sha256": "31eacc4f76dcc1bdbf246c70375675668ba6a1dc601d971e29411b6fffa5bea1",
+        "bytes": 13394,
+        "visiblePixels": 4103,
+        "transparentPixels": 1819,
+        "bounds": [
+          0,
+          0,
+          63,
+          94
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/greave-back.png",
+        "width": 64,
+        "height": 156,
+        "sha256": "1e678abbdc4f4f4d28047683bbdbb2efad4df38fd3169fdfd79c4c0196f131ee",
+        "bytes": 22333,
+        "visiblePixels": 7356,
+        "transparentPixels": 2628,
+        "bounds": [
+          0,
+          0,
+          64,
+          156
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/greave-front.png",
+        "width": 66,
+        "height": 156,
+        "sha256": "0fd615efad3b4de85e5ae5032c64f2bb1e23bbbfaece04830316b8b07f33ce20",
+        "bytes": 23662,
+        "visiblePixels": 7748,
+        "transparentPixels": 2548,
+        "bounds": [
+          0,
+          0,
+          66,
+          156
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/foot-armor-back.png",
+        "width": 107,
+        "height": 120,
+        "sha256": "20f9394f85ad602b8e52d8e452651fe3d5a2fd0d797cf931e88ca96e5e828163",
+        "bytes": 23109,
+        "visiblePixels": 7372,
+        "transparentPixels": 5468,
+        "bounds": [
+          0,
+          0,
+          107,
+          120
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/foot-armor-front.png",
+        "width": 104,
+        "height": 119,
+        "sha256": "aa7571511ac49788a4ec90493fe8fcfadd58db91190b2e34cdecd55b447459d9",
+        "bytes": 22995,
+        "visiblePixels": 7261,
+        "transparentPixels": 5115,
+        "bounds": [
+          0,
+          0,
+          104,
+          119
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-bone-crown-lineart/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "1b46aa151c817cdcf88d8ba54928ff72fa266c71d6e5135223bd64a14247558c",
+        "bytes": 1224545,
+        "visiblePixels": 509395,
+        "transparentPixels": 1063469,
+        "bounds": [
+          194,
+          84,
+          829,
+          1498
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-1.png",
+        "width": 80,
+        "height": 477,
+        "sha256": "a0dcbb87c60ad6dfdccbb0fed97dfaaa44f8d9e6f1c49cfc2ef858a14061294b",
+        "bytes": 46280,
+        "visiblePixels": 14223,
+        "transparentPixels": 23937,
+        "bounds": [
+          0,
+          0,
+          80,
+          477
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-2.png",
+        "width": 65,
+        "height": 205,
+        "sha256": "6410d462540db81c9f6ada6999886c710dd5999ea2f3e86cc9526d56f311eb85",
+        "bytes": 22578,
+        "visiblePixels": 6958,
+        "transparentPixels": 6367,
+        "bounds": [
+          0,
+          0,
+          65,
+          205
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-3.png",
+        "width": 79,
+        "height": 102,
+        "sha256": "032198844a650c0e86c1bbd1e73f1a174680b97b15159cdd8ac2cff8d4435540",
+        "bytes": 14462,
+        "visiblePixels": 4715,
+        "transparentPixels": 3343,
+        "bounds": [
+          0,
+          0,
+          79,
+          102
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-bone-crown-lineart-weapon-4.png",
+        "width": 83,
+        "height": 102,
+        "sha256": "13b0df3bc89eca41a62ddc1755e4bb0daf81042d7df8076759a5a6610359074d",
+        "bytes": 14407,
+        "visiblePixels": 4681,
+        "transparentPixels": 3785,
+        "bounds": [
+          0,
+          0,
+          83,
+          102
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "series": "series03",
+    "sourceReferenceSha256": "1dccc5815ecad6dcb41ae48541f29cbd77b1427960da0d7189b7eb9872264c19",
+    "layoutSha256": "5d1d80a3191ea635e9051e2e70e929d99ce3d652d06c3deb67c800f22ff9b3a3",
+    "inventorySubjectSha256": "7e0981d9c9020f397abb9ae3bb0b9ad3031e09132b8ac09870ab1d60268bef56"
+  }
+}

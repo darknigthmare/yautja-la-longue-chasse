@@ -25,7 +25,8 @@ const bindPoints = { root: { x: 128, y: 366 }, pelvis: { x: 128, y: 190 }, torso
   legFrontUpper: { x: 148, y: 195 }, legFrontLower: { x: 163, y: 282 }, footFront: { x: 169, y: 339 } };
 const fixture = { schemaVersion: 1, variants: [], parts: [] };
 for (const variantId of ["ref-a", "ref-b"]) {
-  const parts = [...anatomy, ["mask", "head", 70], ["chest", "torso", 35], ["dreads", "head", 10],
+  const parts = [...anatomy, ["mask", "head", 70], ["chest", "torso", 35], ["dreads", "head", 10], ["head-crown", "head", 68], ["tail", "pelvis", 5],
+    ["shield", "handBack", 55], ["held-trophy", "handFront", 55], ["facial-tendrils", "head", 65],
     ["gauntlet-back", "armBackLower", 30.5], ["knee-back", "legBackLower", 44], ["knee-front", "legFrontLower", 46],
     ["backpack", "torso", 8], ["loincloth", "pelvis", 54], ["cape", "torso", 5], ["neck-wrap", "torso", 66],
     ["chest-accent", "torso", 45], ["cables", "torso", 45], ["glove-back", "handBack", 55],
@@ -74,6 +75,20 @@ const m = loaded.exports;
 const legacy = () => m.defaultSave("2026-12-05T00:00:00.000Z");
 const chosen = () => m.selectUserHunterVariant(legacy().appearance, "ref-a");
 const clone = value => JSON.parse(JSON.stringify(value));
+
+test("a carried weapon link requires removable equipment and an exact weapon owned by its source character", () => {
+  const good = clone(fixture), owner = good.variants[0], weapon = "user-ref-a-weapon-1";
+  owner.weaponEntryIds = [weapon];
+  good.parts.find(part => part.id === "ref-a-backpack").carriedWeaponEntryId = weapon;
+  assert.equal(m.compileUserHunterVariants(good).parts.find(part => part.id === "ref-a-backpack").carriedWeaponEntryId, weapon);
+  for (const mutate of [
+    value => { value.parts.find(part => part.id === "ref-a-backpack").carriedWeaponEntryId = "user-ref-b-weapon-1"; },
+    value => { value.parts.find(part => part.id === "ref-a-head").carriedWeaponEntryId = weapon; },
+  ]) {
+    const bad = clone(good); mutate(bad);
+    assert.ok(!m.compileUserHunterVariants(bad).variants.some(variant => variant.id === "ref-a"));
+  }
+});
 
 test("incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets", () => {
   assert.equal(m.compileUserHunterVariants(fixture).variants.length, 2);
@@ -174,6 +189,101 @@ test("extra torso pieces and upper-arm armour detach and persist without replaci
     assert.equal(m.loadSave(storage, "torso-accessory").appearance.userVariant.partOverrides[slot], null);
     assert.equal(m.userHunterVariantParts(removed).find(part => part.slot === "chest").id, "ref-a-chest");
     assert.equal(m.userHunterVariantParts(removed).find(part => part.slot === "cape").id, "ref-a-cape");
+  }
+});
+
+test("a head crown follows the head and detaches independently from the mask, dreads and anatomy", () => {
+  const selected = m.selectUserHunterPart(chosen(), "head-crown", "ref-b-head-crown");
+  const crown = m.userHunterVariantParts(selected).find(part => part.slot === "head-crown");
+  assert.equal(crown.id, "ref-b-head-crown");
+  assert.equal(crown.bone, "head");
+  for (const pose of ["idle", "run", "jump", "fall", "climb", "extract"]) for (const facing of [-1, 1]) {
+    const frame = m.solveHunterRig({ pose, phase: .34, facing, speed: 240, extractionProgress: .5 });
+    const layers = m.userHunterVariantLayers(selected, frame);
+    const crownLayer = layers.find(layer => layer.part.slot === "head-crown");
+    for (const slot of ["mask", "dreads", "head"]) {
+      assert.deepEqual(crownLayer.matrix, layers.find(layer => layer.part.slot === slot).matrix, `${pose}:${facing}:${slot}`);
+    }
+  }
+  const removed = m.selectUserHunterPart(selected, "head-crown", null);
+  assert.deepEqual(m.userHunterVariantParts(removed), m.userHunterVariantParts(selected).filter(part => part.slot !== "head-crown"));
+  for (const slot of ["mask", "dreads", "head"]) assert.equal(m.userHunterVariantParts(removed).find(part => part.slot === slot).id, `ref-a-${slot}`);
+  const map = new Map(), storage = { getItem: key => map.get(key) ?? null,
+    setItem: (key, value) => map.set(key, value), removeItem: key => map.delete(key) };
+  for (const appearance of [selected, removed]) {
+    assert.equal(m.writeSaveWithStatus({ ...legacy(), appearance }, storage, "head-crown").persisted, true);
+    assert.deepEqual(m.loadSave(storage, "head-crown").appearance.userVariant, appearance.userVariant);
+  }
+  const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: selected, onChange() {} }));
+  assert.match(markup, /data-user-part-slot="head-crown"/);
+  assert.match(markup, /Couronne et coiffe/);
+});
+
+test("a tail follows the pelvis, survives saves and detaches without reducing the fifteen base anatomy segments", () => {
+  const selected = m.selectUserHunterPart(chosen(), "tail", "ref-b-tail");
+  const tail = m.userHunterVariantParts(selected).find(part => part.slot === "tail");
+  assert.equal(tail.bone, "pelvis"); assert.equal(tail.z, 5); assert.equal(tail.removable, true);
+  for (const pose of ["idle", "run", "jump", "fall", "climb", "extract"]) for (const facing of [-1, 1]) {
+    const layers = m.userHunterVariantLayers(selected, m.solveHunterRig({ pose, phase: .34, facing, speed: 240, extractionProgress: .5 }));
+    assert.deepEqual(layers.find(layer => layer.part.slot === "tail").matrix, layers.find(layer => layer.part.slot === "pelvis").matrix);
+  }
+  const removed = m.selectUserHunterPart(selected, "tail", null);
+  assert.deepEqual(m.userHunterVariantParts(removed), m.userHunterVariantParts(selected).filter(part => part.slot !== "tail"));
+  assert.equal(m.userHunterVariantParts(removed).filter(part => !part.removable).length, 15);
+  const map = new Map(), storage = { getItem: key => map.get(key) ?? null,
+    setItem: (key, value) => map.set(key, value), removeItem: key => map.delete(key) };
+  for (const appearance of [selected, removed]) {
+    assert.equal(m.writeSaveWithStatus({ ...legacy(), appearance }, storage, "tail").persisted, true);
+    assert.deepEqual(m.loadSave(storage, "tail").appearance.userVariant, appearance.userVariant);
+  }
+  const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: selected, onChange() {} }));
+  assert.match(markup, /data-user-part-slot="tail"/); assert.match(markup, /Queue/);
+});
+
+test("facial tendrils follow the head and save independently from the mask, crown, dreads and torso", () => {
+  const selected = m.selectUserHunterPart(chosen(), "facial-tendrils", "ref-b-facial-tendrils");
+  const part = m.userHunterVariantParts(selected).find(part => part.slot === "facial-tendrils");
+  assert.equal(part.bone, "head"); assert.equal(part.z, 65); assert.equal(part.removable, true);
+  for (const pose of ["idle", "run", "jump", "fall", "climb", "extract"]) for (const facing of [-1, 1]) {
+    const layers = m.userHunterVariantLayers(selected, m.solveHunterRig({ pose, phase: .34, facing, speed: 240, extractionProgress: .5 }));
+    assert.deepEqual(layers.find(layer => layer.part.slot === "facial-tendrils").matrix, layers.find(layer => layer.part.slot === "head").matrix);
+  }
+  const removed = m.selectUserHunterPart(selected, "facial-tendrils", null);
+  assert.deepEqual(m.userHunterVariantParts(removed), m.userHunterVariantParts(selected).filter(part => part.slot !== "facial-tendrils"));
+  for (const slot of ["mask", "dreads", "head-crown", "torso"]) assert.equal(m.userHunterVariantParts(removed).find(part => part.slot === slot).id, `ref-a-${slot}`);
+  assert.equal(m.userHunterVariantParts(removed).filter(part => !part.removable).length, 15);
+  const map = new Map(), storage = { getItem: key => map.get(key) ?? null,
+    setItem: (key, value) => map.set(key, value), removeItem: key => map.delete(key) };
+  for (const appearance of [selected, removed]) {
+    assert.equal(m.writeSaveWithStatus({ ...legacy(), appearance }, storage, "facial-tendrils").persisted, true);
+    assert.deepEqual(m.loadSave(storage, "facial-tendrils").appearance.userVariant, appearance.userVariant);
+  }
+  const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: selected, onChange() {} }));
+  assert.match(markup, /data-user-part-slot="facial-tendrils"/); assert.match(markup, /Appendices faciaux/);
+});
+
+test("a visible shield and hand-held trophy follow their respective hands without changing the combat loadout", () => {
+  for (const [slot, bone, hand] of [["shield", "handBack", "hand-back"], ["held-trophy", "handFront", "hand-front"]]) {
+    const before = legacy(), selected = m.selectUserHunterPart(chosen(), slot, `ref-b-${slot}`);
+    const part = m.userHunterVariantParts(selected).find(part => part.slot === slot);
+    assert.equal(part.bone, bone); assert.equal(part.z, 55); assert.equal(part.removable, true);
+    for (const pose of ["idle", "run", "jump", "fall", "climb", "extract"]) for (const facing of [-1, 1]) {
+      const layers = m.userHunterVariantLayers(selected, m.solveHunterRig({ pose, phase: .34, facing, speed: 240, extractionProgress: .5 }));
+      assert.deepEqual(layers.find(layer => layer.part.slot === slot).matrix, layers.find(layer => layer.part.slot === hand).matrix);
+    }
+    const removed = m.selectUserHunterPart(selected, slot, null);
+    assert.deepEqual(m.userHunterVariantParts(removed), m.userHunterVariantParts(selected).filter(part => part.slot !== slot));
+    assert.equal(m.userHunterVariantParts(removed).filter(part => !part.removable).length, 15);
+    const map = new Map(), storage = { getItem: key => map.get(key) ?? null,
+      setItem: (key, value) => map.set(key, value), removeItem: key => map.delete(key) };
+    for (const appearance of [selected, removed]) {
+      assert.equal(m.writeSaveWithStatus({ ...before, appearance }, storage, slot).persisted, true);
+      const restored = m.loadSave(storage, slot);
+      assert.deepEqual(restored.appearance.userVariant, appearance.userVariant);
+      assert.deepEqual(restored.loadout, before.loadout);
+    }
+    const markup = renderToStaticMarkup(createElement(m.UserHunterVariants, { appearance: selected, onChange() {} }));
+    assert.ok(markup.includes(`data-user-part-slot="${slot}"`));
   }
 });
 

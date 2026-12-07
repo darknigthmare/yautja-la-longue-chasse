@@ -58,17 +58,22 @@ test("independent variant series require all compiled sources and preserve only 
 baseline = m.build(inventory, assets)
 old = json.loads((root / 'production/user-variants-20261205/compiled/ref06-polearm-partner.json').read_text())
 new = json.loads((root / 'production/user-variants-series02/compiled/series02-bronze-archer.json').read_text())
+third = json.loads((root / 'production/user-variants-series03/compiled/series03-black-panther-horned-leader.json').read_text())
 with tempfile.TemporaryDirectory() as temporary:
     fixture = pathlib.Path(temporary)
     runtime = fixture / 'app/game/data/userHunterVariants.json'
     runtime.parent.mkdir(parents=True)
-    runtime.write_text(json.dumps({'schemaVersion':1,'variants':[old['variant'],new['variant']]}))
+    runtime.write_text(json.dumps({'schemaVersion':1,'variants':[old['variant'],new['variant'],third['variant']]}))
     sources = []
-    for directory, source in [('user-variants-20261205',old),('user-variants-series02',new)]:
+    for directory, source in [('user-variants-20261205',old),('user-variants-series02',new),('user-variants-series03',third)]:
         path = fixture / 'production' / directory / 'compiled' / (source['variant']['id']+'.json')
         path.parent.mkdir(parents=True); path.write_text(json.dumps(source)); sources.append(path)
     rebuilt = m.include_user_variant_arsenal(baseline, fixture)
-    assert all(entry in rebuilt['entries'] for entry in old['weapons']+new['weapons'])
+    assert all(entry in rebuilt['entries'] for entry in old['weapons']+new['weapons']+third['weapons'])
+    assert all(image in rebuilt['assets'] for image in old['weaponAssets']+new['weaponAssets']+third['weaponAssets'])
+    sources[2].unlink()
+    rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'Missing compiled user variants')
+    sources[2].write_text(json.dumps(third))
     sources[1].unlink()
     rejects(lambda: m.include_user_variant_arsenal(baseline, fixture), 'Missing compiled user variants')
     sources[1].write_text(json.dumps(new))

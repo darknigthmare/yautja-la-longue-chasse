@@ -18,6 +18,8 @@ export interface ProducedArsenalRegistration {
   readonly longSideRigPx: number;
   readonly rotationDegrees: number;
   readonly flipX?: boolean;
+  /** Optional source-attested shoulder for a complete user cannon assembly. */
+  readonly shoulderBone?: "armBackUpper" | "armFrontUpper";
   readonly status: "working-placement";
 }
 export interface ProducedArsenalAsset {
@@ -86,6 +88,8 @@ function validAsset(value: unknown): value is ProducedArsenalAsset {
     || !point(value.registration.rigPivot) || !positive(value.registration.longSideRigPx)
     || !finite(value.registration.rotationDegrees)
     || (value.registration.flipX !== undefined && typeof value.registration.flipX !== "boolean")
+    || (value.registration.shoulderBone !== undefined && (value.registration.anchor !== "shoulder-cannon"
+      || !["armBackUpper", "armFrontUpper"].includes(String(value.registration.shoulderBone))))
     || value.registration.status !== "working-placement"
     || typeof value.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(value.sha256) || !positive(value.bytes)
     || !strings(value.referenceIds) || !strings(value.sourceUrls) || typeof value.pivotStatus !== "string"
@@ -290,7 +294,7 @@ export function producedArsenalAimRegistration(
 
 /** Complete user-reference assemblies sit behind the body on its firing-side shoulder. */
 export function producedArsenalCasterDrawsBehindBody(visual: ProducedArsenalAsset | null | undefined): boolean {
-  return !!visual && visual.registration.anchor === "shoulder-cannon" && visual.id.startsWith("user-ref");
+  return !!visual && visual.registration.anchor === "shoulder-cannon" && /^user-(?:ref|series\d+-)/.test(visual.id);
 }
 
 /** These source images already contain their complete shoulder support. */
@@ -299,9 +303,13 @@ export function producedArsenalCasterIncludesMount(visual: ProducedArsenalAsset 
     || producedArsenalCasterDrawsBehindBody(visual);
 }
 
+export function producedArsenalCasterShoulderBone(visual: ProducedArsenalAsset): "armBackUpper" | "armFrontUpper" {
+  return visual.registration.shoulderBone ?? "armFrontUpper";
+}
+
 /**
  * User-reference cannon assemblies turn with the cannon, but their native base
- * stays attached to the firing-side shoulder: the armFrontUpper joint origin,
+ * stays attached to its declared shoulder (armFrontUpper by default),
  * not the historical casterShoulderMount behind the opposite side of the head.
  * The joint origin stays on the torso while the arm rotates. Recenter before
  * native registration so drawing and muzzle projection share this attachment.
@@ -310,12 +318,12 @@ export function producedArsenalCasterIncludesMount(visual: ProducedArsenalAsset 
 export function producedArsenalCasterRegistration(
   visual: ProducedArsenalAsset,
   cannonMatrix: AffineMatrix,
-  frontShoulderMatrix: AffineMatrix,
+  shoulderMatrix: AffineMatrix,
 ): AffineMatrix {
   if (!producedArsenalCasterDrawsBehindBody(visual)) {
     return { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
   }
-  const shoulder = transformPoint(frontShoulderMatrix, HUNTER_RIG_BIND_POINTS.armFrontUpper);
+  const shoulder = transformPoint(shoulderMatrix, HUNTER_RIG_BIND_POINTS[producedArsenalCasterShoulderBone(visual)]);
   const inCannon = transformPoint(invertAffine(cannonMatrix), shoulder);
   return { a: 1, b: 0, c: 0, d: 1,
     e: inCannon.x - visual.registration.rigPivot.x,

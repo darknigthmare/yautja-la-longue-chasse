@@ -1,0 +1,1094 @@
+{
+  "variant": {
+    "id": "series03-orange-red-white-dualview",
+    "name": "Chasseur orange, variantes masquée/démasquée",
+    "referenceId": "series03-orange-red-white-dualview-ref",
+    "description": "Chasseur orange, variantes masquée/démasquée.",
+    "fullBodySrc": "/assets/user-variants/series03-orange-red-white-dualview/full.png",
+    "referenceSrc": "/assets/user-variants/series03-orange-red-white-dualview-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 89.13031,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 69.69546,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 53.79423,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 166.86969,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 186.30454,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 202.20577,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 106.79835,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 92.66392,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 85.5967,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 149.20165,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 163.33608,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 170.4033,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 740 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Adaptation peinte de la double vue utilisateur, palette orange/blanc/noir/rouge et principaux motifs géométriques conservés.; L'édition native retire la bague de cheville de la base; aucune armure ni dreads sur le corps de base. Short noir opaque permanent.; Le kit proposait une seconde bague de cheville identique: seule la droite est montée, la référence et le personnage équipé laissant l'autre cheville largement libre.; Aucune arme indépendante visible, aucune arme nouvelle ajoutée. La stylisation peinte, micro-motifs, symétrie de certaines plaques et corps caché restent à valider; fidélité 1:1 non certifiée.",
+    "defaultPartIds": [
+      "series03-orange-red-white-dualview-head",
+      "series03-orange-red-white-dualview-torso",
+      "series03-orange-red-white-dualview-pelvis",
+      "series03-orange-red-white-dualview-upper-arm-back",
+      "series03-orange-red-white-dualview-upper-arm-front",
+      "series03-orange-red-white-dualview-forearm-back",
+      "series03-orange-red-white-dualview-forearm-front",
+      "series03-orange-red-white-dualview-hand-back",
+      "series03-orange-red-white-dualview-hand-front",
+      "series03-orange-red-white-dualview-thigh-back",
+      "series03-orange-red-white-dualview-thigh-front",
+      "series03-orange-red-white-dualview-shin-back",
+      "series03-orange-red-white-dualview-shin-front",
+      "series03-orange-red-white-dualview-foot-back",
+      "series03-orange-red-white-dualview-foot-front",
+      "series03-orange-red-white-dualview-mask",
+      "series03-orange-red-white-dualview-dreads",
+      "series03-orange-red-white-dualview-chest",
+      "series03-orange-red-white-dualview-shoulder-back",
+      "series03-orange-red-white-dualview-shoulder-front",
+      "series03-orange-red-white-dualview-gauntlet-back",
+      "series03-orange-red-white-dualview-gauntlet-front",
+      "series03-orange-red-white-dualview-glove-front",
+      "series03-orange-red-white-dualview-belt",
+      "series03-orange-red-white-dualview-loincloth",
+      "series03-orange-red-white-dualview-thigh-armor-back",
+      "series03-orange-red-white-dualview-thigh-armor-front",
+      "series03-orange-red-white-dualview-knee-back",
+      "series03-orange-red-white-dualview-knee-front",
+      "series03-orange-red-white-dualview-foot-armor-front"
+    ],
+    "weaponEntryIds": []
+  },
+  "parts": [
+    {
+      "id": "series03-orange-red-white-dualview-head",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 101.94845,
+        "y": 25.17526,
+        "width": 51.71134,
+        "height": 77.17526
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-torso",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 78.4433,
+        "y": 76.10309,
+        "width": 99.1134,
+        "height": 118.70103
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-pelvis",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 90.19588,
+        "y": 155.23711,
+        "width": 75.60825,
+        "height": 95.58763
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-upper-arm-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 59.24742,
+        "y": 95.69072,
+        "width": 43.48454,
+        "height": 64.63918
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-upper-arm-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 153.65979,
+        "y": 95.69072,
+        "width": 42.70103,
+        "height": 64.63918
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-forearm-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 45.92784,
+        "y": 137.60825,
+        "width": 38.0,
+        "height": 65.42268
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-forearm-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 172.07216,
+        "y": 138.0,
+        "width": 38.0,
+        "height": 65.03093
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-hand-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 41.2268,
+        "y": 187.36082,
+        "width": 27.03093,
+        "height": 53.6701
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-hand-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 187.74227,
+        "y": 187.36082,
+        "width": 27.03093,
+        "height": 53.6701
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-thigh-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 53.76289,
+        "y": 178.35052,
+        "width": 59.93814,
+        "height": 99.50515
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-thigh-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 142.29897,
+        "y": 178.35052,
+        "width": 59.15464,
+        "height": 99.50515
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-shin-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 69.43299,
+        "y": 249.64948,
+        "width": 39.17526,
+        "height": 102.24742
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-shin-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 147.39175,
+        "y": 249.64948,
+        "width": 39.95876,
+        "height": 102.24742
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-foot-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 55.72165,
+        "y": 332.70103,
+        "width": 38.78351,
+        "height": 31.73196
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-foot-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 161.49485,
+        "y": 332.70103,
+        "width": 39.17526,
+        "height": 31.73196
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-orange-red-white-dualview-mask",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "mask",
+      "name": "Biomasque blanc géométrique à yeux rouges",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 103.26474,
+        "y": 21.264,
+        "width": 49.47052,
+        "height": 69.78291
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-dreads",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "dreads",
+      "name": "Dreadlocks noires aux bandes blanches",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 86.4801,
+        "y": 32.55,
+        "width": 83.03979,
+        "height": 83.03979
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-chest",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "chest",
+      "name": "Harnais asymétrique blanc et noir",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 89.13031,
+        "y": 92.4,
+        "width": 77.73938,
+        "height": 68.6854
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-shoulder-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche noire et rouge",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 53.79423,
+        "y": 85.56,
+        "width": 40.63649,
+        "height": 38.76508
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-shoulder-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "shoulder-front",
+      "name": "Épaulière droite noire et rouge",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 161.56928,
+        "y": 85.56,
+        "width": 40.63649,
+        "height": 40.08735
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-gauntlet-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "gauntlet-back",
+      "name": "Brassard gauche rouge et blanc",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 45.84361,
+        "y": 147.12,
+        "width": 30.03567,
+        "height": 45.18641
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-gauntlet-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit noir et rouge",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 180.12072,
+        "y": 147.12,
+        "width": 30.03567,
+        "height": 49.06817
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-glove-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "glove-front",
+      "name": "Gant droit rouge articulé",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/glove-front.png",
+      "bone": "handFront",
+      "z": 56,
+      "placement": {
+        "x": 189.83814,
+        "y": 201.84,
+        "width": 25.61866,
+        "height": 38.18166
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-belt",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "belt",
+      "name": "Ceinture rouge à boucle blanche",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 90.01371,
+        "y": 169.35,
+        "width": 75.97258,
+        "height": 16.32744
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-loincloth",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "loincloth",
+      "name": "Panneau géométrique blanc à doublure rouge",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 105.47325,
+        "y": 179.61,
+        "width": 45.05351,
+        "height": 77.93039
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-thigh-armor-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "thigh-armor-back",
+      "name": "Panneau de cuisse gauche blanc et noir",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 74.99588,
+        "y": 181.32,
+        "width": 31.80247,
+        "height": 54.34209
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-thigh-armor-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "thigh-armor-front",
+      "name": "Panneau de cuisse droit blanc et noir",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 149.20165,
+        "y": 181.32,
+        "width": 31.80247,
+        "height": 53.81957
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-knee-back",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "knee-back",
+      "name": "Genouillère gauche sombre",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 75.87928,
+        "y": 253.14,
+        "width": 26.50206,
+        "height": 31.1789
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-knee-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "knee-front",
+      "name": "Genouillère droite sombre",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 153.61866,
+        "y": 253.14,
+        "width": 26.50206,
+        "height": 30.86711
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-orange-red-white-dualview-foot-armor-front",
+      "variantId": "series03-orange-red-white-dualview",
+      "slot": "foot-armor-front",
+      "name": "Bague de cheville droite argent",
+      "src": "/assets/user-variants/series03-orange-red-white-dualview/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 158.91907,
+        "y": 330.09,
+        "width": 24.73526,
+        "height": 12.70189
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [],
+  "weaponAssets": [],
+  "verification": {
+    "id": "series03-orange-red-white-dualview",
+    "sourceKitSha256": "31e6cc18f23a1485ef13281e920ae49145022d24d7092c12d50c51072a3a95bc",
+    "equipmentSources": {},
+    "fullCrop": [
+      18,
+      6,
+      450,
+      877
+    ],
+    "bodyCrop": [
+      505,
+      9,
+      451,
+      873
+    ],
+    "sourceBodySize": [
+      451,
+      873
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 15,
+    "weaponCount": 0,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/head.png",
+        "width": 132,
+        "height": 197,
+        "sha256": "2acc7c67c18d9d4bd7486dbb3f67389a2e26d70d71bf37a401df7f2dc8566032",
+        "bytes": 48339,
+        "visiblePixels": 17412,
+        "transparentPixels": 8592,
+        "bounds": [
+          0,
+          0,
+          132,
+          197
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/torso.png",
+        "width": 253,
+        "height": 303,
+        "sha256": "058d193f3d3f46661e7ee441f93b9ba143ae8ab8562b252fd6ccfad791c25fd6",
+        "bytes": 104985,
+        "visiblePixels": 44681,
+        "transparentPixels": 31978,
+        "bounds": [
+          0,
+          0,
+          253,
+          303
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/pelvis.png",
+        "width": 193,
+        "height": 244,
+        "sha256": "7376c4811589b1818c5952ea937bed2faff1e6a37b45c2c69c4140ee8311ab4e",
+        "bytes": 47829,
+        "visiblePixels": 24327,
+        "transparentPixels": 22765,
+        "bounds": [
+          0,
+          0,
+          193,
+          244
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/upper-arm-back.png",
+        "width": 111,
+        "height": 165,
+        "sha256": "8f9994319547b25d16f54bab00843bde17aa65d642158ce92aaebe6b939009ee",
+        "bytes": 17859,
+        "visiblePixels": 6666,
+        "transparentPixels": 11649,
+        "bounds": [
+          0,
+          0,
+          111,
+          165
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/upper-arm-front.png",
+        "width": 109,
+        "height": 165,
+        "sha256": "78d86391e250a9726ce9583e60cd9d9ed21ecd808fff480a260ff555a3b4225d",
+        "bytes": 18063,
+        "visiblePixels": 6421,
+        "transparentPixels": 11564,
+        "bounds": [
+          0,
+          0,
+          109,
+          165
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/forearm-back.png",
+        "width": 97,
+        "height": 167,
+        "sha256": "5d2193a105507340e7ecd8fd13597c49a7e52fd3c92c38193ddb414501f3cc49",
+        "bytes": 22352,
+        "visiblePixels": 8626,
+        "transparentPixels": 7573,
+        "bounds": [
+          0,
+          0,
+          97,
+          167
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/forearm-front.png",
+        "width": 97,
+        "height": 166,
+        "sha256": "1c84817e76719f0b63be6fe448eaea9004156c567b883a2c015c65a39fbb7323",
+        "bytes": 22329,
+        "visiblePixels": 8323,
+        "transparentPixels": 7779,
+        "bounds": [
+          0,
+          0,
+          97,
+          166
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/hand-back.png",
+        "width": 69,
+        "height": 137,
+        "sha256": "dd3532666d16234c3e10ae27cb18604e152396b150a47f9cea9b96e2db18726f",
+        "bytes": 16228,
+        "visiblePixels": 5710,
+        "transparentPixels": 3743,
+        "bounds": [
+          0,
+          0,
+          69,
+          137
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/hand-front.png",
+        "width": 69,
+        "height": 137,
+        "sha256": "5ef0c09cd8f31b642a822973e20b7955e36b28d3fc77b5a37b74e9b242d90ab9",
+        "bytes": 16473,
+        "visiblePixels": 5728,
+        "transparentPixels": 3725,
+        "bounds": [
+          0,
+          0,
+          69,
+          137
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/thigh-back.png",
+        "width": 153,
+        "height": 254,
+        "sha256": "221bf918525d6f0d7a34baa6d1b0acdea4a378bfbe589e26d8f80e68accc15dd",
+        "bytes": 37676,
+        "visiblePixels": 16712,
+        "transparentPixels": 22150,
+        "bounds": [
+          0,
+          0,
+          153,
+          254
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/thigh-front.png",
+        "width": 151,
+        "height": 254,
+        "sha256": "701ec09ce47d857a823aff9bad4d3813a136ff1348f0987bca2b3dfd249cda1c",
+        "bytes": 38665,
+        "visiblePixels": 16654,
+        "transparentPixels": 21700,
+        "bounds": [
+          0,
+          0,
+          151,
+          254
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/shin-back.png",
+        "width": 100,
+        "height": 261,
+        "sha256": "9d8110b9b790a23160c245feef82304683bc890f8a1ba6f2ed1862304045e5c4",
+        "bytes": 38644,
+        "visiblePixels": 16143,
+        "transparentPixels": 9957,
+        "bounds": [
+          0,
+          0,
+          100,
+          261
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/shin-front.png",
+        "width": 102,
+        "height": 261,
+        "sha256": "9872b25c79bdd54c9e12b390492de6db7427594f184ae21064bb16ea983c3c91",
+        "bytes": 39216,
+        "visiblePixels": 16116,
+        "transparentPixels": 10506,
+        "bounds": [
+          0,
+          0,
+          102,
+          261
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/foot-back.png",
+        "width": 99,
+        "height": 81,
+        "sha256": "977a837a58c99c432ea1ad4e970df6516f78e75813af62197eff4f8e5133c2e9",
+        "bytes": 14036,
+        "visiblePixels": 5214,
+        "transparentPixels": 2805,
+        "bounds": [
+          0,
+          0,
+          99,
+          81
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/foot-front.png",
+        "width": 100,
+        "height": 81,
+        "sha256": "7901a6363af6f6fddaa70b5883fad8957ed512828f23dc8890d6f42fac81057f",
+        "bytes": 14421,
+        "visiblePixels": 5272,
+        "transparentPixels": 2828,
+        "bounds": [
+          0,
+          0,
+          100,
+          81
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/mask.png",
+        "width": 151,
+        "height": 213,
+        "sha256": "d3efe38bbb4c978341c35ce3d1ccb521dc521fe69b8bac98159ca6fff6e61e75",
+        "bytes": 54602,
+        "visiblePixels": 20845,
+        "transparentPixels": 11318,
+        "bounds": [
+          0,
+          0,
+          151,
+          213
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/dreads.png",
+        "width": 231,
+        "height": 231,
+        "sha256": "1b9bf342da0126446209886a3701126d26308424f9283759d5c83cd2bf92f7e0",
+        "bytes": 71660,
+        "visiblePixels": 31694,
+        "transparentPixels": 21667,
+        "bounds": [
+          0,
+          0,
+          231,
+          231
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/chest.png",
+        "width": 249,
+        "height": 220,
+        "sha256": "3ad4b1d96c86bea5cc80d64a1c4b731293a4a353bb9d1a6e4dcdf885187e6516",
+        "bytes": 63851,
+        "visiblePixels": 22528,
+        "transparentPixels": 32252,
+        "bounds": [
+          0,
+          0,
+          249,
+          220
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/shoulder-back.png",
+        "width": 152,
+        "height": 145,
+        "sha256": "5f23d7c4f1cc78b41be65cf265c97bb1d2b8810b8e130938ff0fc5330b2e95db",
+        "bytes": 27741,
+        "visiblePixels": 11481,
+        "transparentPixels": 10559,
+        "bounds": [
+          0,
+          0,
+          152,
+          145
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/shoulder-front.png",
+        "width": 148,
+        "height": 146,
+        "sha256": "dcfe080d0087031b0921ffd09ff69fe181ac13db8c23e778c7c2cebf56d8c36f",
+        "bytes": 29268,
+        "visiblePixels": 11562,
+        "transparentPixels": 10046,
+        "bounds": [
+          0,
+          0,
+          148,
+          146
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/gauntlet-back.png",
+        "width": 113,
+        "height": 170,
+        "sha256": "1f8cee3492e25c0ffb68749ad0d17b384026b379493db578ece4ba7ab6a1b1da",
+        "bytes": 28547,
+        "visiblePixels": 11224,
+        "transparentPixels": 7986,
+        "bounds": [
+          0,
+          0,
+          113,
+          170
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/gauntlet-front.png",
+        "width": 101,
+        "height": 165,
+        "sha256": "f72490ef175decb1e43e5bd1d886e56f6fad50af3376480367a74f3c7c5a651f",
+        "bytes": 29911,
+        "visiblePixels": 12478,
+        "transparentPixels": 4187,
+        "bounds": [
+          0,
+          0,
+          101,
+          165
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/glove-front.png",
+        "width": 104,
+        "height": 155,
+        "sha256": "14cc71cc7b4cbaaedf44a39b9231be4e77e70233400f59bdbe0676169a6b16c3",
+        "bytes": 26759,
+        "visiblePixels": 10274,
+        "transparentPixels": 5846,
+        "bounds": [
+          0,
+          0,
+          104,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/belt.png",
+        "width": 228,
+        "height": 49,
+        "sha256": "5e5f59f9f2c2dc67f3aa2b020a6c03860eec61575fbbb0c05c882f79debf16f3",
+        "bytes": 20511,
+        "visiblePixels": 9028,
+        "transparentPixels": 2144,
+        "bounds": [
+          0,
+          0,
+          228,
+          49
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/loincloth.png",
+        "width": 148,
+        "height": 256,
+        "sha256": "45d9ae5849ef4182eb1ede9e4c7d760bf07a502004a3ee5a74fe64cebc6e8adf",
+        "bytes": 61850,
+        "visiblePixels": 29401,
+        "transparentPixels": 8487,
+        "bounds": [
+          0,
+          0,
+          148,
+          256
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/thigh-armor-back.png",
+        "width": 103,
+        "height": 176,
+        "sha256": "6568961fd842e6ecb80fb8f7a1a5d128ca4eee612cbd084c70fb824d9560847e",
+        "bytes": 24037,
+        "visiblePixels": 8940,
+        "transparentPixels": 9188,
+        "bounds": [
+          0,
+          0,
+          103,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/thigh-armor-front.png",
+        "width": 104,
+        "height": 176,
+        "sha256": "650c8973c748f4adcde8dbcaeee116d10bc9526759ced7728e2065654954d519",
+        "bytes": 24713,
+        "visiblePixels": 9015,
+        "transparentPixels": 9289,
+        "bounds": [
+          0,
+          0,
+          104,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/knee-back.png",
+        "width": 85,
+        "height": 100,
+        "sha256": "6b1c2f3bb7a5ae2a219a15f413fccbe07122c7d9a9975c01dfded0241f0a2623",
+        "bytes": 14000,
+        "visiblePixels": 6741,
+        "transparentPixels": 1759,
+        "bounds": [
+          0,
+          0,
+          85,
+          100
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/knee-front.png",
+        "width": 85,
+        "height": 99,
+        "sha256": "35adf0dc1bf9219f8efef9d804bfd1129c88678fb965174730805554acefa7ee",
+        "bytes": 13654,
+        "visiblePixels": 6662,
+        "transparentPixels": 1753,
+        "bounds": [
+          0,
+          0,
+          85,
+          99
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/foot-armor-front.png",
+        "width": 74,
+        "height": 38,
+        "sha256": "f300592d095f32676a1edf33d4f03d3aefe0d333a028552df65917ca8c8d5828",
+        "bytes": 6643,
+        "visiblePixels": 2431,
+        "transparentPixels": 381,
+        "bounds": [
+          0,
+          0,
+          74,
+          38
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-orange-red-white-dualview/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "7e3ce2fec9daa2c94bbc8fda095f0e6754b50969f44aa1f9268b6dd3bc6720a9",
+        "bytes": 1117683,
+        "visiblePixels": 502432,
+        "transparentPixels": 1070432,
+        "bounds": [
+          165,
+          85,
+          861,
+          1458
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "series": "series03",
+    "sourceReferenceSha256": "6b86bf2c9898e8f4c410b35903a95047f9e193b35fdefff03cd4bc52d06cb41c",
+    "layoutSha256": "434576923e6c2c6cb136aa47277587d91a21bda0898a36d90cb824882aab7dce",
+    "inventorySubjectSha256": "2bb31296016cdaad462ab1d7c3b119aa9118050cce571661146d0a8f197b0a5d"
+  }
+}

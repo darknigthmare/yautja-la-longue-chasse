@@ -1,0 +1,1195 @@
+{
+  "variant": {
+    "id": "series03-xeno-ribbed-hybrid",
+    "name": "Hybride au crâne allongé et côtes",
+    "referenceId": "series03-xeno-ribbed-hybrid-ref",
+    "description": "Hybride au crâne allongé et côtes.",
+    "fullBodySrc": "/assets/user-variants/series03-xeno-ribbed-hybrid/full.png",
+    "referenceSrc": "/assets/user-variants/series03-xeno-ribbed-hybrid-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 96.536,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 80.804,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 67.93236,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 159.464,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 175.196,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 188.06764,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 110.83782,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 99.39636,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 93.67564,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 145.16218,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 156.60364,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 162.32436,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 1308 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Crâne allongé xénomorphe naturel maintenu dans la tête anatomique ; aucun biomasque ajouté.; Queue segmentée indépendante liée au bassin ; tubes dorsaux indépendants liés au torse.; Queue sans chaîne d’animation vertébrale dédiée : elle accompagne le bassin.; Partie inférieure et face frontale reconstituées depuis la vue de trois-quarts partielle.; Fines diagonales du filet vestimentaire retirées de la base par une édition native unique ; grosses côtes et rainures biomécaniques anatomiques conservées. Aucun filet autonome produit dans ce complément.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+    "defaultPartIds": [
+      "series03-xeno-ribbed-hybrid-head",
+      "series03-xeno-ribbed-hybrid-torso",
+      "series03-xeno-ribbed-hybrid-pelvis",
+      "series03-xeno-ribbed-hybrid-upper-arm-back",
+      "series03-xeno-ribbed-hybrid-upper-arm-front",
+      "series03-xeno-ribbed-hybrid-forearm-back",
+      "series03-xeno-ribbed-hybrid-forearm-front",
+      "series03-xeno-ribbed-hybrid-hand-back",
+      "series03-xeno-ribbed-hybrid-hand-front",
+      "series03-xeno-ribbed-hybrid-thigh-back",
+      "series03-xeno-ribbed-hybrid-thigh-front",
+      "series03-xeno-ribbed-hybrid-shin-back",
+      "series03-xeno-ribbed-hybrid-shin-front",
+      "series03-xeno-ribbed-hybrid-foot-back",
+      "series03-xeno-ribbed-hybrid-foot-front",
+      "series03-xeno-ribbed-hybrid-dreads",
+      "series03-xeno-ribbed-hybrid-shoulder-back",
+      "series03-xeno-ribbed-hybrid-shoulder-front",
+      "series03-xeno-ribbed-hybrid-chest",
+      "series03-xeno-ribbed-hybrid-belt",
+      "series03-xeno-ribbed-hybrid-gauntlet-back",
+      "series03-xeno-ribbed-hybrid-gauntlet-front",
+      "series03-xeno-ribbed-hybrid-thigh-armor-back",
+      "series03-xeno-ribbed-hybrid-thigh-armor-front",
+      "series03-xeno-ribbed-hybrid-greave-back",
+      "series03-xeno-ribbed-hybrid-greave-front",
+      "series03-xeno-ribbed-hybrid-backpack",
+      "series03-xeno-ribbed-hybrid-tail"
+    ],
+    "weaponEntryIds": [
+      "user-series03-xeno-ribbed-hybrid-weapon-1",
+      "user-series03-xeno-ribbed-hybrid-weapon-2"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-xeno-ribbed-hybrid-head",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 99.84052,
+        "y": 24.0,
+        "width": 52.76571,
+        "height": 75.86182
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-torso",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 87.75948,
+        "y": 78.36468,
+        "width": 80.30338,
+        "height": 114.23688
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-pelvis",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 98.0639,
+        "y": 159.3787,
+        "width": 63.07013,
+        "height": 84.56727
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-upper-arm-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 71.94753,
+        "y": 95.2426,
+        "width": 35.35481,
+        "height": 62.89247
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-upper-arm-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 148.87532,
+        "y": 95.42026,
+        "width": 35.17714,
+        "height": 62.71481
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-forearm-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 59.51117,
+        "y": 139.65818,
+        "width": 32.86753,
+        "height": 61.82649
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-forearm-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 163.6213,
+        "y": 139.65818,
+        "width": 32.86753,
+        "height": 61.82649
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-hand-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 56.49091,
+        "y": 188.69299,
+        "width": 24.33974,
+        "height": 42.81662
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-hand-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 176.23532,
+        "y": 188.69299,
+        "width": 23.27377,
+        "height": 42.63896
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-thigh-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 88.47013,
+        "y": 181.58649,
+        "width": 28.07065,
+        "height": 93.27273
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-thigh-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 139.45922,
+        "y": 181.58649,
+        "width": 27.71532,
+        "height": 93.27273
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-shin-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 74.43481,
+        "y": 252.11844,
+        "width": 36.59844,
+        "height": 97.89195
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-shin-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 145.32208,
+        "y": 252.11844,
+        "width": 36.7761,
+        "height": 97.89195
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-foot-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 63.06442,
+        "y": 334.19844,
+        "width": 33.57818,
+        "height": 31.80156
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-foot-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 156.51481,
+        "y": 334.19844,
+        "width": 39.79636,
+        "height": 30.91325
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-dreads",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "dreads",
+      "name": "Dreadlocks tubulaires sombres",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/dreads.png",
+      "bone": "head",
+      "z": 17,
+      "placement": {
+        "x": 86.52473,
+        "y": 36.27205,
+        "width": 82.95055,
+        "height": 81.47586
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-shoulder-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "shoulder-back",
+      "name": "Épaulière biomécanique arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 69.36255,
+        "y": 101.21437,
+        "width": 45.76582,
+        "height": 37.09127
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-shoulder-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "shoulder-front",
+      "name": "Épaulière biomécanique avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 140.87164,
+        "y": 101.65644,
+        "width": 45.76582,
+        "height": 36.20713
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-chest",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "chest",
+      "name": "Harnais argenté en côtes ajourées",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 90.81527,
+        "y": 106.28086,
+        "width": 74.36945,
+        "height": 57.73832
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-belt",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "belt",
+      "name": "Tablier brun et plaque pelvienne argentée",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 90.81527,
+        "y": 170.69474,
+        "width": 74.36945,
+        "height": 99.91048
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-gauntlet-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "gauntlet-back",
+      "name": "Brassard à émetteur bleu arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 52.15187,
+        "y": 140.93056,
+        "width": 44.43263,
+        "height": 67.09887
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-gauntlet-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "gauntlet-front",
+      "name": "Brassard à émetteur bleu avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 159.23958,
+        "y": 140.88343,
+        "width": 44.78447,
+        "height": 67.19315
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-thigh-armor-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "thigh-armor-back",
+      "name": "Plaques de cuisse arrière",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 82.23418,
+        "y": 196.04354,
+        "width": 35.75455,
+        "height": 59.47291
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-thigh-armor-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "thigh-armor-front",
+      "name": "Plaques de cuisse avant",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 138.01127,
+        "y": 194.16545,
+        "width": 35.75455,
+        "height": 63.2291
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-greave-back",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "greave-back",
+      "name": "Grève argentée arrière reconstruite",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 82.18532,
+        "y": 272.71913,
+        "width": 34.42209,
+        "height": 73.70175
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-greave-front",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "greave-front",
+      "name": "Grève argentée avant reconstruite",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 139.20405,
+        "y": 272.70594,
+        "width": 34.79916,
+        "height": 73.72812
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-backpack",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "backpack",
+      "name": "Tubes dorsaux biomécaniques",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 45.04945,
+        "y": 69.41589,
+        "width": 92.96182,
+        "height": 63.06822
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-xeno-ribbed-hybrid-tail",
+      "variantId": "series03-xeno-ribbed-hybrid",
+      "slot": "tail",
+      "name": "Queue segmentée à pointe",
+      "src": "/assets/user-variants/series03-xeno-ribbed-hybrid/tail.png",
+      "bone": "pelvis",
+      "z": 5,
+      "placement": {
+        "x": 34.05917,
+        "y": 198.73182,
+        "width": 130.67438,
+        "height": 146.43635
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-xeno-ribbed-hybrid-weapon-1",
+      "label": "Lames courbes arrière · Hybride au crâne allongé et côtes",
+      "family": "wristblades",
+      "character": "Hybride au crâne allongé et côtes",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-xeno-ribbed-hybrid-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-xeno-ribbed-hybrid-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-xeno-ribbed-hybrid-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur d7a29d87e6d6b821bfb3074132ba8323.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-xeno-ribbed-hybrid-weapon-2",
+      "label": "Lames courbes avant · Hybride au crâne allongé et côtes",
+      "family": "wristblades",
+      "character": "Hybride au crâne allongé et côtes",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "series03-xeno-ribbed-hybrid-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-xeno-ribbed-hybrid-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-xeno-ribbed-hybrid-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur d7a29d87e6d6b821bfb3074132ba8323.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-xeno-ribbed-hybrid-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-1.png",
+      "width": 54,
+      "height": 155,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 52,
+        "height": 152
+      },
+      "pivot": {
+        "x": 27.0,
+        "y": 15.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "5e755e47e3dcd84a34a09c6f6f7dec017568df383597ee455256f86ba8e99e8b",
+      "bytes": 12708,
+      "referenceIds": [
+        "series03-xeno-ribbed-hybrid-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-xeno-ribbed-hybrid-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-2.png",
+      "width": 55,
+      "height": 156,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 53,
+        "height": 153
+      },
+      "pivot": {
+        "x": 27.5,
+        "y": 15.600000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 90,
+        "rotationDegrees": -90,
+        "status": "working-placement"
+      },
+      "sha256": "5773fd76f20d2ebd109fe81644e4683bd203317e34bd73a75699b588afb1845d",
+      "bytes": 12709,
+      "referenceIds": [
+        "series03-xeno-ribbed-hybrid-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series03-xeno-ribbed-hybrid",
+    "sourceKitSha256": "9514709a33ccb6cc258227ae33c1d96bb936fb03dcd5cd52f9ddb70b3e717fca",
+    "equipmentSources": {},
+    "fullCrop": [
+      44,
+      7,
+      433,
+      975
+    ],
+    "bodyCrop": [
+      500,
+      7,
+      408,
+      974
+    ],
+    "sourceBodySize": [
+      805,
+      1925
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 13,
+    "weaponCount": 2,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/head.png",
+        "width": 297,
+        "height": 427,
+        "sha256": "a1a321da5f9a2421a854be5733439aa90a67491965625958be9a085fb21f9b45",
+        "bytes": 186723,
+        "visiblePixels": 85331,
+        "transparentPixels": 41488,
+        "bounds": [
+          0,
+          0,
+          297,
+          427
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/torso.png",
+        "width": 452,
+        "height": 643,
+        "sha256": "53650e1080ea21f4ab53e31d135b26593076bbf0233f6f4416683a35e4d6031f",
+        "bytes": 382794,
+        "visiblePixels": 170297,
+        "transparentPixels": 120339,
+        "bounds": [
+          0,
+          0,
+          452,
+          643
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/pelvis.png",
+        "width": 355,
+        "height": 476,
+        "sha256": "fab45db26115888d6bedb12c3c35bf06812fa043117ad88045882b1716a5b6ac",
+        "bytes": 146382,
+        "visiblePixels": 81570,
+        "transparentPixels": 87410,
+        "bounds": [
+          0,
+          0,
+          355,
+          476
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-back.png",
+        "width": 199,
+        "height": 354,
+        "sha256": "34fca85767d53fb81e2a66c195116ef7e4b39aa6383eed4ee8eb6788ba8ae65e",
+        "bytes": 63104,
+        "visiblePixels": 25506,
+        "transparentPixels": 44940,
+        "bounds": [
+          0,
+          0,
+          199,
+          354
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/upper-arm-front.png",
+        "width": 198,
+        "height": 353,
+        "sha256": "5871b125b588077a4d7efbb62367a5d5c970792b8270e1d1acf7dd5c82db265a",
+        "bytes": 63163,
+        "visiblePixels": 24701,
+        "transparentPixels": 45193,
+        "bounds": [
+          0,
+          0,
+          198,
+          353
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/forearm-back.png",
+        "width": 185,
+        "height": 348,
+        "sha256": "fd2337c152f0a7e7389c7d3fc33fcae05b3210f8b1f55f52c9caf34a025cfed4",
+        "bytes": 72921,
+        "visiblePixels": 30667,
+        "transparentPixels": 33713,
+        "bounds": [
+          0,
+          0,
+          185,
+          348
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/forearm-front.png",
+        "width": 185,
+        "height": 348,
+        "sha256": "10b9ceec7ed2b5d600c2e78e2d29062336f45870f455905c6c98ff7617b9af03",
+        "bytes": 71287,
+        "visiblePixels": 29928,
+        "transparentPixels": 34452,
+        "bounds": [
+          0,
+          0,
+          185,
+          348
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/hand-back.png",
+        "width": 137,
+        "height": 241,
+        "sha256": "d06f8b30158e5410c3b3a7c71b472451a1c637403f482f1032df5400006a936c",
+        "bytes": 48020,
+        "visiblePixels": 19203,
+        "transparentPixels": 13814,
+        "bounds": [
+          0,
+          0,
+          137,
+          241
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/hand-front.png",
+        "width": 131,
+        "height": 240,
+        "sha256": "63ca31bb3b334acb4313ff788b639037dea2d62a32c3864761517aa264492b32",
+        "bytes": 46584,
+        "visiblePixels": 18799,
+        "transparentPixels": 12641,
+        "bounds": [
+          0,
+          0,
+          131,
+          240
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/thigh-back.png",
+        "width": 158,
+        "height": 525,
+        "sha256": "85af646e98f2ace1f672e6cd1bc8115855811310ba64398309621bb8c6f549fb",
+        "bytes": 117449,
+        "visiblePixels": 60469,
+        "transparentPixels": 22481,
+        "bounds": [
+          0,
+          0,
+          158,
+          525
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/thigh-front.png",
+        "width": 156,
+        "height": 525,
+        "sha256": "df1aae228aadd424f0b1cc0642101d4f6fdb7edc0464f71dd65edaf770cbaec6",
+        "bytes": 124331,
+        "visiblePixels": 65929,
+        "transparentPixels": 15971,
+        "bounds": [
+          0,
+          0,
+          156,
+          525
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/shin-back.png",
+        "width": 206,
+        "height": 551,
+        "sha256": "139e872e7db0c5bda5ed43f0494434947fda8a6d48d13fc7c4dfa47779098b61",
+        "bytes": 126395,
+        "visiblePixels": 59040,
+        "transparentPixels": 54466,
+        "bounds": [
+          0,
+          0,
+          206,
+          551
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/shin-front.png",
+        "width": 207,
+        "height": 551,
+        "sha256": "cb0cd25db481f2b72079d7cf9d6fef1aa77e1b360a3c90bab2845da38b07dd2d",
+        "bytes": 127180,
+        "visiblePixels": 59268,
+        "transparentPixels": 54789,
+        "bounds": [
+          0,
+          0,
+          207,
+          551
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/foot-back.png",
+        "width": 189,
+        "height": 179,
+        "sha256": "b222b2a059f5264f4dc6f7f0aa13de35302ee7cf08560fc1d3637c2a3a8cfd20",
+        "bytes": 45647,
+        "visiblePixels": 19161,
+        "transparentPixels": 14670,
+        "bounds": [
+          0,
+          0,
+          189,
+          179
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/foot-front.png",
+        "width": 224,
+        "height": 174,
+        "sha256": "1efd6597eea48eefd9037d5c56985afb38985e3e7d0cae3492d49c2348770a45",
+        "bytes": 49888,
+        "visiblePixels": 20468,
+        "transparentPixels": 18508,
+        "bounds": [
+          0,
+          0,
+          224,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/dreads.png",
+        "width": 225,
+        "height": 221,
+        "sha256": "d64150c4bd657a5528fd3f3e8f95e6b93d376cc28353d7827be4cc5efabe1ebf",
+        "bytes": 81909,
+        "visiblePixels": 31004,
+        "transparentPixels": 18721,
+        "bounds": [
+          0,
+          0,
+          225,
+          221
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/shoulder-back.png",
+        "width": 153,
+        "height": 124,
+        "sha256": "d03b914919de0f671c8633a76f65947cf432719275fea56ab89c13f8a69ab5ac",
+        "bytes": 34960,
+        "visiblePixels": 11279,
+        "transparentPixels": 7693,
+        "bounds": [
+          0,
+          0,
+          153,
+          124
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/shoulder-front.png",
+        "width": 158,
+        "height": 125,
+        "sha256": "9adcd913bed64e38100c60b041c83f491ba4b7347c7d015089f521fdc97db4b0",
+        "bytes": 35989,
+        "visiblePixels": 11665,
+        "transparentPixels": 8085,
+        "bounds": [
+          0,
+          0,
+          158,
+          125
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/chest.png",
+        "width": 237,
+        "height": 184,
+        "sha256": "90e21cb7749d4b1a3f46f344f08c3b0e4435bcd942f186af8e6d0bc7965615ec",
+        "bytes": 78668,
+        "visiblePixels": 22942,
+        "transparentPixels": 20666,
+        "bounds": [
+          0,
+          0,
+          237,
+          184
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/belt.png",
+        "width": 198,
+        "height": 266,
+        "sha256": "4be549020f27336f5b9c6e3a1b1fce16febf9ab42ff72a6899097a8ebdab44b7",
+        "bytes": 89865,
+        "visiblePixels": 36587,
+        "transparentPixels": 16081,
+        "bounds": [
+          0,
+          0,
+          198,
+          266
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/gauntlet-back.png",
+        "width": 123,
+        "height": 185,
+        "sha256": "306a5654d6874f93d09386c4f6782c806c646431c906fe1a29847dbc18a518f0",
+        "bytes": 31260,
+        "visiblePixels": 9643,
+        "transparentPixels": 13112,
+        "bounds": [
+          17,
+          8,
+          109,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/gauntlet-front.png",
+        "width": 124,
+        "height": 185,
+        "sha256": "cb351fab56862c2254d1fb2ba1077173b3c508e5aa09acc65671e94ac564a254",
+        "bytes": 31315,
+        "visiblePixels": 9656,
+        "transparentPixels": 13284,
+        "bounds": [
+          14,
+          8,
+          105,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/thigh-armor-back.png",
+        "width": 101,
+        "height": 168,
+        "sha256": "dbe5e33d7c083d43bb176e07738f954fb43ed9e1db5868b5e62a1b37b881d34c",
+        "bytes": 35657,
+        "visiblePixels": 12159,
+        "transparentPixels": 4809,
+        "bounds": [
+          0,
+          0,
+          101,
+          168
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/thigh-armor-front.png",
+        "width": 95,
+        "height": 168,
+        "sha256": "60327a5784457378092a7d8e0bbe162a684aa90c352dcc02e46d64df5a12333e",
+        "bytes": 34675,
+        "visiblePixels": 11666,
+        "transparentPixels": 4294,
+        "bounds": [
+          0,
+          0,
+          95,
+          168
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/greave-back.png",
+        "width": 92,
+        "height": 196,
+        "sha256": "dd2f323d19844b3da9b8ada4ffbcf9b76f5c385a11fc39ad53dc3ea3d16da2be",
+        "bytes": 32811,
+        "visiblePixels": 11025,
+        "transparentPixels": 7007,
+        "bounds": [
+          1,
+          2,
+          87,
+          193
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/greave-front.png",
+        "width": 93,
+        "height": 196,
+        "sha256": "5dfb34acfe9a6c90e870b798dfcc41830377effa89a828d1fbb52a92f1386a00",
+        "bytes": 33001,
+        "visiblePixels": 11128,
+        "transparentPixels": 7100,
+        "bounds": [
+          4,
+          2,
+          92,
+          193
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/backpack.png",
+        "width": 255,
+        "height": 173,
+        "sha256": "77f443517482758fb395a248a815b8fe1975421086a8af3848c5e9c52d605a2f",
+        "bytes": 50051,
+        "visiblePixels": 15750,
+        "transparentPixels": 28365,
+        "bounds": [
+          0,
+          0,
+          255,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/tail.png",
+        "width": 326,
+        "height": 366,
+        "sha256": "189f0712a8ec8a524d2a6fffc028aeef847bcd4efa6bc69b99db4de61840545f",
+        "bytes": 62362,
+        "visiblePixels": 18859,
+        "transparentPixels": 100457,
+        "bounds": [
+          21,
+          63,
+          295,
+          330
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-xeno-ribbed-hybrid/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "df65422781a3eb77483e190a4202a37b2d89f0ca2ae6cd90ffee175fa57ad5d1",
+        "bytes": 1275291,
+        "visiblePixels": 487783,
+        "transparentPixels": 1085081,
+        "bounds": [
+          168,
+          96,
+          798,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-1.png",
+        "width": 54,
+        "height": 155,
+        "sha256": "5e755e47e3dcd84a34a09c6f6f7dec017568df383597ee455256f86ba8e99e8b",
+        "bytes": 12708,
+        "visiblePixels": 3853,
+        "transparentPixels": 4517,
+        "bounds": [
+          0,
+          0,
+          54,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-xeno-ribbed-hybrid-weapon-2.png",
+        "width": 55,
+        "height": 156,
+        "sha256": "5773fd76f20d2ebd109fe81644e4683bd203317e34bd73a75699b588afb1845d",
+        "bytes": 12709,
+        "visiblePixels": 3802,
+        "transparentPixels": 4778,
+        "bounds": [
+          0,
+          0,
+          55,
+          156
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.2,
+    "series": "series03",
+    "sourceReferenceSha256": "31c703dde26daf9c9fe6625ab83d80c245282a9aa0deaf70e0ab7c990f60305e",
+    "layoutSha256": "18e4524ada815744238e958e4f1ab5f4bbd388bbd5071398bf9cec6842b9e34f",
+    "inventorySubjectSha256": "499e8778b2c9fe771cf28f27cafe7d87eab465fdeec5f8102eb3a1d7cde7fd8c",
+    "sourceBodyOverride": {
+      "path": "production/user-variants-series03/generated/series03-xeno-ribbed-hybrid-body-mesh-removed.png",
+      "sha256": "cbfd118f028a71708fbe3ee80a8b1c7bf53f17409073ead98de7f39bc85cc5fa"
+    }
+  }
+}

@@ -27,25 +27,25 @@ BODY_SLOTS = ['head', 'torso', 'pelvis', 'upper-arm-back', 'upper-arm-front',
 BONES = dict(zip(BODY_SLOTS, ['head','torso','pelvis','armBackUpper','armFrontUpper',
     'armBackLower','armFrontLower','handBack','handFront','legBackUpper','legFrontUpper',
     'legBackLower','legFrontLower','footBack','footFront']))
-BONES.update({'mask':'head','dreads':'head','chest':'torso','shoulder-back':'armBackUpper',
+BONES.update({'mask':'head','dreads':'head','head-crown':'head','facial-tendrils':'head','chest':'torso','shoulder-back':'armBackUpper',
     'shoulder-front':'armFrontUpper','gauntlet-back':'armBackLower','gauntlet-front':'armFrontLower',
     'belt':'pelvis','thigh-armor-back':'legBackUpper','thigh-armor-front':'legFrontUpper',
     'greave-back':'legBackLower','greave-front':'legFrontLower','knee-back':'legBackLower',
     'knee-front':'legFrontLower','foot-armor-back':'footBack','foot-armor-front':'footFront',
-    'cape':'torso','backpack':'torso','trophies':'pelvis','loincloth':'pelvis',
-    'glove-back':'handBack','glove-front':'handFront','hip-clothing':'pelvis',
+    'cape':'torso','backpack':'torso','trophies':'pelvis','loincloth':'pelvis','tail':'pelvis',
+    'glove-back':'handBack','glove-front':'handFront','shield':'handBack','held-trophy':'handFront','hip-clothing':'pelvis',
     'thigh-clothing-back':'legBackUpper','thigh-clothing-front':'legFrontUpper',
     'shin-clothing-back':'legBackLower','shin-clothing-front':'legFrontLower'})
 Z = {'head':40,'torso':25,'pelvis':27,'upper-arm-back':18,'forearm-back':20,'hand-back':51,
      'upper-arm-front':35,'forearm-front':37,'hand-front':52,'thigh-back':12,'shin-back':14,
-     'foot-back':16,'thigh-front':28,'shin-front':30,'foot-front':32,'mask':70,'dreads':62,
+     'foot-back':16,'thigh-front':28,'shin-front':30,'foot-front':32,'mask':70,'dreads':62,'head-crown':68,'facial-tendrils':65,
      'chest':44,'shoulder-back':45,'shoulder-front':46,'gauntlet-back':47,'gauntlet-front':48,
      'belt':53,'thigh-armor-back':36,'thigh-armor-front':38,'greave-back':39,'greave-front':41,
      'knee-back':42,'knee-front':42,'foot-armor-back':44,'foot-armor-front':45,
-     'cape':5,'backpack':6,'trophies':55,'loincloth':54,'glove-back':55,'glove-front':56,
+     'cape':5,'tail':5,'backpack':6,'trophies':55,'loincloth':54,'glove-back':55,'glove-front':56,'shield':55,'held-trophy':55,
      'hip-clothing':33,'thigh-clothing-back':33,'thigh-clothing-front':33,
      'shin-clothing-back':33,'shin-clothing-front':33}
-TARGETS = {'mask':(.34,.012,.32,.18),'dreads':(.235,.005,.53,.30),
+TARGETS = {'mask':(.34,.012,.32,.18),'dreads':(.235,.005,.53,.30),'head-crown':(.25,-.05,.50,.24),'facial-tendrils':(.32,.14,.36,.16),
     'chest':(.28,.195,.44,.255),'shoulder-back':(.12,.19,.25,.16),
     'shoulder-front':(.63,.19,.25,.16),'gauntlet-back':(.015,.365,.21,.15),
     'gauntlet-front':(.775,.365,.21,.15),'belt':(.25,.43,.50,.23),
@@ -53,8 +53,8 @@ TARGETS = {'mask':(.34,.012,.32,.18),'dreads':(.235,.005,.53,.30),
     'greave-back':(.18,.755,.24,.18),'greave-front':(.58,.755,.24,.18),
     'knee-back':(.205,.68,.20,.10),'knee-front':(.595,.68,.20,.10),
     'foot-armor-back':(.08,.925,.30,.075),'foot-armor-front':(.62,.925,.30,.075),
-    'cape':(.13,.21,.74,.72),'backpack':(.2,.14,.6,.35),'trophies':(.28,.43,.44,.26),'loincloth':(.30,.49,.40,.34),
-    'glove-back':(.005,.495,.20,.14),'glove-front':(.795,.495,.20,.14),
+    'cape':(.13,.21,.74,.72),'tail':(.35,.42,.65,.48),'backpack':(.2,.14,.6,.35),'trophies':(.28,.43,.44,.26),'loincloth':(.30,.49,.40,.34),
+    'glove-back':(.005,.495,.20,.14),'glove-front':(.795,.495,.20,.14),'shield':(-.08,.37,.45,.35),'held-trophy':(.78,.50,.25,.20),
     'hip-clothing':(.25,.40,.50,.16),'thigh-clothing-back':(.16,.50,.30,.23),
     'thigh-clothing-front':(.54,.50,.30,.23),'shin-clothing-back':(.14,.68,.28,.27),
     'shin-clothing-front':(.58,.68,.28,.27)}
@@ -111,7 +111,7 @@ def crop(image, rect, isolate=True, primary=False, polygon=None):
     if not bbox: raise ValueError(f'Empty crop {rect}')
     return result, bbox
 
-def body_masks(image, hand_side_boundary=None):
+def body_masks(image, hand_side_boundary=None, anatomy_top=0, head_polygon=None):
     """Disjoint regions plus opaque source-pixel caps at the articulation pivots.
 
     A cut exactly across a hinge opens a triangular hole when the segments turn.
@@ -119,8 +119,15 @@ def body_masks(image, hand_side_boundary=None):
     Only alpha-255 pixels are repeated: compositing the parts still reproduces
     every source RGBA value exactly, including the untouched antialiased contour.
     """
+    if (not isinstance(anatomy_top, (int, float)) or isinstance(anatomy_top, bool)
+            or not math.isfinite(anatomy_top) or not 0 <= anatomy_top <= .25):
+        raise ValueError(f'Invalid anatomy top offset {anatomy_top}')
     w,h=image.size
     yy,xx=np.mgrid[0:h,0:w]; x=xx/max(1,w-1); y=yy/max(1,h-1)
+    # Tall natural horns belong to the head, not to the body's vertical scale.
+    # A reviewed origin remaps every anatomical boundary together; default zero
+    # is exactly the historical segmentation. Pixels are never rescaled here.
+    y=(y-anatomy_top)/(1-anatomy_top)
     labels=np.full((h,w),2,np.uint8)
     # Legs start outside the loincloth while the central hanging hide follows the pelvis.
     legs=(y>=.50)&((x<.42)|(x>.58)|(y>.84))
@@ -143,9 +150,27 @@ def body_masks(image, hand_side_boundary=None):
     # Groin and long loincloth remain on pelvis, never a floating shin segment.
     central_cloth=(x>=.42)&(x<=.58)&(y>=.45)&(y<=.84)
     labels[central_cloth] = BODY_SLOTS.index('pelvis')
+    if head_polygon is not None:
+        if (not isinstance(head_polygon, list) or len(head_polygon) < 3
+                or any(not isinstance(point, (list, tuple)) or len(point) != 2
+                       or any(not isinstance(value, (int, float)) or isinstance(value, bool)
+                              or not math.isfinite(value) or not 0 <= value <= 1 for value in point)
+                       for point in head_polygon)):
+            raise ValueError('Invalid normalized head polygon')
+        # Long mandibles can descend beside already visible shoulders. A reviewed
+        # source contour keeps those regions on their actual bones instead of
+        # using the same horizontal neck cut across the entire silhouette.
+        head_shape=Image.new('L',image.size)
+        ImageDraw.Draw(head_shape).polygon([(round(a*(w-1)),round(b*(h-1))) for a,b in head_polygon],fill=255)
+        selected=np.asarray(head_shape)>0
+        reassigned=(labels==BODY_SLOTS.index('head'))&~selected
+        labels[reassigned]=BODY_SLOTS.index('torso')
+        labels[reassigned&(x<boundary)]=BODY_SLOTS.index('upper-arm-back')
+        labels[reassigned&(x>1-boundary)]=BODY_SLOTS.index('upper-arm-front')
+        labels[selected]=BODY_SLOTS.index('head')
     masks=[labels==i for i in range(len(BODY_SLOTS))]
     opaque=np.asarray(image)[:,:,3]==255
-    points=bind_points(0,0,w,h)
+    points=bind_points(0,0,w,h,anatomy_top)
     joints=[('head','torso','head',.075),('torso','pelvis','pelvis',.13)]
     for side,arm,leg in [('back','Back','Back'),('front','Front','Front')]:
         joints.extend([
@@ -165,17 +190,21 @@ def body_masks(image, hand_side_boundary=None):
         masks[b] |= shared
     return masks
 
-def bind_points(x,y,w,h):
+def bind_points(x,y,w,h,anatomy_top=0):
     # A wide A-pose includes the hands in its bounds. On broad bodies those
     # bounds must not push the knee/ankle hinges beyond the actual leg columns.
-    knee_spread=min(.20,.115*h/max(w,1))
-    ankle_spread=min(.24,.14*h/max(w,1))
+    if (not isinstance(anatomy_top, (int, float)) or isinstance(anatomy_top, bool)
+            or not math.isfinite(anatomy_top) or not 0 <= anatomy_top <= .25):
+        raise ValueError(f'Invalid anatomy top offset {anatomy_top}')
+    anatomy_height=(1-anatomy_top)*h
+    knee_spread=min(.20,.115*anatomy_height/max(w,1))
+    ankle_spread=min(.24,.14*anatomy_height/max(w,1))
     normalized={'pelvis':(.5,.45),'torso':(.5,.45),'head':(.5,.19),
       'armBackUpper':(.28,.23),'armBackLower':(.17,.365),'handBack':(.08,.50),
       'armFrontUpper':(.72,.23),'armFrontLower':(.83,.365),'handFront':(.92,.50),
       'legBackUpper':(.38,.50),'legBackLower':(.5-knee_spread,.70),'footBack':(.5-ankle_spread,.93),
       'legFrontUpper':(.62,.50),'legFrontLower':(.5+knee_spread,.70),'footFront':(.5+ankle_spread,.93)}
-    return {'root':{'x':128,'y':366},**{k:{'x':round(x+a*w,5),'y':round(y+b*h,5)} for k,(a,b) in normalized.items()}}
+    return {'root':{'x':128,'y':366},**{k:{'x':round(x+a*w,5),'y':round(y+(anatomy_top+(1-anatomy_top)*b)*h,5)} for k,(a,b) in normalized.items()}}
 
 def asset_record(path):
     image=Image.open(path).convert('RGBA'); a=np.asarray(image)[:,:,3]
@@ -246,7 +275,8 @@ def build_one(subject, reference, layout):
     full.save(folder/'equipped-source.png'); base.save(folder/'body-source.png')
     height=float(layout.get('rigHeight',342)); scale=height/base.height
     width=base.width*scale; ox=128-width/2; oy=366-height
-    parts=[]; records=[]; arrays=np.array(base); masks=body_masks(base,layout.get('bodyHandSideBoundary'))
+    anatomy_top=layout.get('bodyAnatomyTop',0)
+    parts=[]; records=[]; arrays=np.array(base); masks=body_masks(base,layout.get('bodyHandSideBoundary'),anatomy_top,layout.get('bodyHeadPolygon'))
     reconstructed=Image.new('RGBA',base.size)
     for name,mask in zip(BODY_SLOTS,masks):
         arr=arrays.copy(); arr[~mask]=0; part=Image.fromarray(arr)
@@ -264,6 +294,7 @@ def build_one(subject, reference, layout):
     used=set()
     equipment_sources={}
     native_equipment={}
+    equipment_transforms={}
     for gear in layout.get('gear',[]):
         name=gear['slot']
         if name in used: raise ValueError(f'{vid}: duplicate slot {name}')
@@ -272,6 +303,9 @@ def build_one(subject, reference, layout):
         preserve_native_canvas=gear.get('preserveNativeCanvas',False)
         if not isinstance(preserve_native_canvas,bool):
             raise ValueError(f'{vid}: preserveNativeCanvas must be a boolean')
+        flip_x=gear.get('flipX',False)
+        if not isinstance(flip_x,bool) or flip_x and preserve_native_canvas:
+            raise ValueError(f'{vid}: flipX must be boolean and cannot alter a preserved native canvas')
         gear_image=image
         source_path=None
         if gear.get('sourceFile'):
@@ -292,6 +326,9 @@ def build_one(subject, reference, layout):
             native_equipment[name]=evidence
         else:
             piece,bbox=crop(gear_image,gear['crop'],primary=not gear.get('keepDisconnected',False),polygon=gear.get('polygon')); piece=piece.crop(bbox)
+            if flip_x:
+                piece=piece.transpose(Image.Transpose.FLIP_LEFT_RIGHT)
+                equipment_transforms[name]={'flipX':True,'kind':'technical-registration-reflection'}
             a,b,c,d=gear.get('target',TARGETS[name])
             rotation=gear.get('rotationDegrees', -15 if name=='gauntlet-back' else 15 if name=='gauntlet-front'
                 else -7 if name=='greave-back' else 7 if name=='greave-front' else 0)
@@ -306,6 +343,8 @@ def build_one(subject, reference, layout):
         parts.append({'id':f'{vid}-{name}','variantId':vid,'slot':name,'name':gear.get('name',name),
             'src':f'/assets/user-variants/{vid}/{name}.png','bone':BONES[name],'z':gear.get('z',Z[name]),
             'placement':placement,'removable':True})
+        if 'carriedWeaponEntryId' in gear:
+            parts[-1]['carriedWeaponEntryId']=gear['carriedWeaponEntryId']
         records.append(asset_record(path))
     preview=Image.new('RGBA',(1024,1536))
     for part in sorted(parts,key=lambda p:(p['z'],list(BONES).index(p['slot']))):
@@ -338,6 +377,10 @@ def build_one(subject, reference, layout):
         if 'flipX' in weapon:
             if not isinstance(weapon['flipX'],bool): raise ValueError(f'{vid}: flipX must be boolean')
             wa['registration']['flipX']=weapon['flipX']
+        if 'shoulderBone' in weapon:
+            if typ!='plasma-caster' or weapon['shoulderBone'] not in ('armBackUpper','armFrontUpper'):
+                raise ValueError(f'{vid}: invalid native cannon shoulder')
+            wa['registration']['shoulderBone']=weapon['shoulderBone']
         if typ in ['plasma-caster','rifle','energy-rifle','spear-gun','wrist-cannon']:
             muzzle=weapon.get('muzzle',[.95,.5]);wa['muzzle']={'x':muzzle[0]*piece.width,'y':muzzle[1]*piece.height}
         weapon_assets.append(wa)
@@ -350,7 +393,7 @@ def build_one(subject, reference, layout):
     variant={'id':vid,'name':subject['label'],'referenceId':reference['reference_id'],
        'description':'; '.join(subject['visible_details'][:3])+'.',
        'fullBodySrc':f'/assets/user-variants/{vid}/full.png','referenceSrc':f"/assets/user-variants/{reference['reference_id']}.webp",
-       'bindPoints':bind_points(ox,oy,width,height),'artStatus':'generated-unvalidated',
+       'bindPoints':bind_points(ox,oy,width,height,anatomy_top),'artStatus':'generated-unvalidated',
        'fidelityNote':'Référence utilisateur conservée. '+reference['quality']+' Parties cachées/reconstituées : '+', '.join(subject['hidden_or_cropped'])+'. '+ '; '.join(layout.get('notes',[])),
        'defaultPartIds':[p['id'] for p in parts],'weaponEntryIds':[p['id'] for p in weapon_entries]}
     result={'variant':variant,'parts':parts,'weapons':weapon_entries,'weaponAssets':weapon_assets,
@@ -360,8 +403,14 @@ def build_one(subject, reference, layout):
          'artStatus':'generated-unvalidated','canonicalFidelity':'not-certified-1-to-1'}}
     if 'bodyHandSideBoundary' in layout:
         result['verification']['bodyHandSideBoundary']=layout['bodyHandSideBoundary']
+    if 'bodyAnatomyTop' in layout:
+        result['verification']['bodyAnatomyTop']=layout['bodyAnatomyTop']
+    if 'bodyHeadPolygon' in layout:
+        result['verification']['bodyHeadPolygon']=layout['bodyHeadPolygon']
     if native_equipment:
         result['verification']['nativeEquipment']=native_equipment
+    if equipment_transforms:
+        result['verification']['equipmentTransforms']=equipment_transforms
     write_json(PROD/'compiled'/f'{vid}.json',result)
     return result
 

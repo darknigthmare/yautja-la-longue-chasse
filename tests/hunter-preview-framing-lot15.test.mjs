@@ -161,8 +161,9 @@ test("user-reference body parts stay inside the inspection camera through all si
   }
 });
 
-test("every complete user-reference cannon fits its own character preview at the authored size", () => {
-  const entries = api.PRODUCED_ARSENAL.filter(entry => entry.id.startsWith("user-ref") && entry.binding.id === "plasma-caster");
+test("every complete user-reference and series03 cannon fits its own character preview at the authored size", () => {
+  const entries = api.PRODUCED_ARSENAL.filter(entry => (entry.id.startsWith("user-ref") || entry.id.startsWith("user-series03-"))
+    && entry.binding.id === "plasma-caster");
   assert.ok(entries.length > 0);
   for (const entry of entries) for (const facing of [-1, 1]) for (const viewport of [{ width: 180, height: 260 }, { width: 384, height: 576 }]) {
     const variant = api.USER_HUNTER_VARIANTS.find(item => item.weaponEntryIds.includes(entry.id));

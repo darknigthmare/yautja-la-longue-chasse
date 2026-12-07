@@ -7,10 +7,10 @@ import type { HunterAppearance } from "./types";
 export const USER_HUNTER_BODY_SLOTS = ["head", "torso", "pelvis", "upper-arm-back", "upper-arm-front",
   "forearm-back", "forearm-front", "hand-back", "hand-front", "thigh-back", "thigh-front",
   "shin-back", "shin-front", "foot-back", "foot-front"] as const;
-export const USER_HUNTER_EQUIPMENT_SLOTS = ["mask", "dreads", "chest", "shoulder-back", "shoulder-front",
+export const USER_HUNTER_EQUIPMENT_SLOTS = ["mask", "dreads", "head-crown", "facial-tendrils", "chest", "shoulder-back", "shoulder-front",
   "upper-arm-armor-back", "upper-arm-armor-front",
   "gauntlet-back", "gauntlet-front", "glove-back", "glove-front", "belt", "loincloth", "hip-clothing", "thigh-clothing-back", "thigh-clothing-front", "shin-clothing-back", "shin-clothing-front", "thigh-armor-back", "thigh-armor-front", "knee-back", "knee-front", "greave-back",
-  "greave-front", "foot-armor-back", "foot-armor-front", "backpack", "cape", "neck-wrap", "chest-accent", "cables", "trophies"] as const;
+  "greave-front", "foot-armor-back", "foot-armor-front", "backpack", "cape", "neck-wrap", "chest-accent", "cables", "trophies", "tail", "shield", "held-trophy"] as const;
 export const USER_HUNTER_SLOTS = [...USER_HUNTER_BODY_SLOTS, ...USER_HUNTER_EQUIPMENT_SLOTS] as const;
 export type UserHunterSlot = typeof USER_HUNTER_SLOTS[number];
 export interface UserHunterVariantSelection {
@@ -27,6 +27,8 @@ export interface UserHunterPart {
   readonly z: number;
   readonly placement: { readonly x: number; readonly y: number; readonly width: number; readonly height: number };
   readonly removable: boolean;
+  /** Cosmetic carried assembly; its exact active arsenal model replaces it only while rendered. */
+  readonly carriedWeaponEntryId?: string;
 }
 export interface UserHunterVariant {
   readonly id: string;
@@ -67,8 +69,8 @@ export const USER_HUNTER_SLOT_LABELS: Readonly<Record<UserHunterSlot, string>> =
   "upper-arm-front": "Bras avant", "forearm-back": "Avant-bras arrière", "forearm-front": "Avant-bras avant",
   "hand-back": "Main arrière", "hand-front": "Main avant", "thigh-back": "Cuisse arrière",
   "thigh-front": "Cuisse avant", "shin-back": "Jambe arrière", "shin-front": "Jambe avant",
-  "foot-back": "Pied arrière", "foot-front": "Pied avant", mask: "Biomask", dreads: "Dreadlocks",
-  chest: "Plastron", "shoulder-back": "Épaulière arrière", "shoulder-front": "Épaulière avant",
+  "foot-back": "Pied arrière", "foot-front": "Pied avant", mask: "Biomask", dreads: "Dreadlocks", "head-crown": "Couronne et coiffe",
+  "facial-tendrils": "Appendices faciaux", chest: "Plastron", "shoulder-back": "Épaulière arrière", "shoulder-front": "Épaulière avant",
   "upper-arm-armor-back": "Armure de bras arrière", "upper-arm-armor-front": "Armure de bras avant",
   "gauntlet-back": "Gantelet arrière", "gauntlet-front": "Gantelet avant", belt: "Ceinture", loincloth: "Pagne",
   "glove-back": "Gant arrière", "glove-front": "Gant avant",
@@ -79,13 +81,14 @@ export const USER_HUNTER_SLOT_LABELS: Readonly<Record<UserHunterSlot, string>> =
   "knee-back": "Genouillère arrière", "knee-front": "Genouillère avant", backpack: "Support dorsal",
   "greave-back": "Grève arrière", "greave-front": "Grève avant", "foot-armor-back": "Armure de pied arrière",
   "foot-armor-front": "Armure de pied avant", cape: "Cape", "neck-wrap": "Étoffe d’épaule",
-  "chest-accent": "Plaque pectorale", cables: "Faisceau de câbles", trophies: "Trophées",
+  "chest-accent": "Plaque pectorale", cables: "Faisceau de câbles", trophies: "Trophées", tail: "Queue",
+  shield: "Bouclier porté", "held-trophy": "Trophée tenu en main",
 };
 const SLOT_BONES: Readonly<Record<UserHunterSlot, HunterRigBoneId>> = {
   head: "head", torso: "torso", pelvis: "pelvis", "upper-arm-back": "armBackUpper", "upper-arm-front": "armFrontUpper",
   "forearm-back": "armBackLower", "forearm-front": "armFrontLower", "hand-back": "handBack", "hand-front": "handFront",
   "thigh-back": "legBackUpper", "thigh-front": "legFrontUpper", "shin-back": "legBackLower", "shin-front": "legFrontLower",
-  "foot-back": "footBack", "foot-front": "footFront", mask: "head", dreads: "head", chest: "torso",
+  "foot-back": "footBack", "foot-front": "footFront", mask: "head", dreads: "head", "head-crown": "head", "facial-tendrils": "head", chest: "torso",
   "shoulder-back": "armBackUpper", "shoulder-front": "armFrontUpper", "gauntlet-back": "armBackLower",
   "upper-arm-armor-back": "armBackUpper", "upper-arm-armor-front": "armFrontUpper",
   "gauntlet-front": "armFrontLower", belt: "pelvis", loincloth: "pelvis", "thigh-armor-back": "legBackUpper", "thigh-armor-front": "legFrontUpper",
@@ -94,7 +97,8 @@ const SLOT_BONES: Readonly<Record<UserHunterSlot, HunterRigBoneId>> = {
   "shin-clothing-back": "legBackLower", "shin-clothing-front": "legFrontLower",
   "knee-back": "legBackLower", "knee-front": "legFrontLower", backpack: "torso",
   "greave-back": "legBackLower", "greave-front": "legFrontLower", "foot-armor-back": "footBack", "foot-armor-front": "footFront",
-  cape: "torso", "neck-wrap": "torso", "chest-accent": "torso", cables: "torso", trophies: "pelvis",
+  cape: "torso", "neck-wrap": "torso", "chest-accent": "torso", cables: "torso", trophies: "pelvis", tail: "pelvis",
+  shield: "handBack", "held-trophy": "handFront",
 };
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
 const id = (value: unknown): value is string => typeof value === "string" && /^[a-z0-9][a-z0-9-]*$/.test(value);
@@ -115,6 +119,9 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
     return { variants: [], parts: [], accessoryCollections: [] };
   }
   const rawCollections = Array.isArray(raw.accessoryCollections) ? raw.accessoryCollections : [];
+  const ownerWeaponIds = new Map([...raw.variants, ...rawCollections].filter(object)
+    .filter(owner => id(owner.id) && Array.isArray(owner.weaponEntryIds))
+    .map(owner => [owner.id, owner.weaponEntryIds as unknown[]]));
   const uniqueParts = uniqueIds(raw.parts), uniqueOwners = uniqueIds([...raw.variants, ...rawCollections]);
   const parts: UserHunterPart[] = [];
   for (const value of raw.parts) {
@@ -122,6 +129,8 @@ export function compileUserHunterVariants(raw: unknown): UserHunterCatalogue {
       || !text(value.name) || !asset(value.src) || value.bone !== SLOT_BONES[value.slot]
       || typeof value.bone !== "string" || !Object.hasOwn(HUNTER_RIG_BIND_POINTS, value.bone) || !finite(value.z) || value.z < 0 || value.z > 100
       || typeof value.removable !== "boolean" || (bodySlot(value.slot) && value.removable)) continue;
+    if (value.carriedWeaponEntryId !== undefined && (!id(value.carriedWeaponEntryId) || bodySlot(value.slot)
+      || !value.removable || !ownerWeaponIds.get(value.variantId)?.includes(value.carriedWeaponEntryId))) continue;
     const p = value.placement;
     if (!object(p) || !finite(p.x) || !finite(p.y) || !finite(p.width) || !finite(p.height)
       || p.width <= 0 || p.height <= 0 || p.x < -256 || p.y < -384 || p.x + p.width > 512 || p.y + p.height > 768) continue;
@@ -309,9 +318,11 @@ function variantBindFrame(variantId: string): HunterRigFrame {
 }
 export interface UserHunterLayer { readonly part: UserHunterPart; readonly matrix: AffineMatrix }
 export function userHunterVariantLayers(appearance: Pick<HunterAppearance, "userVariant">, frame: HunterRigFrame,
-  maskWorn = true): readonly UserHunterLayer[] {
+  maskWorn = true, renderedWeaponEntryIds: readonly string[] = []): readonly UserHunterLayer[] {
   const targetFrame = retargetUserHunterRigFrame(appearance, frame);
-  return userHunterVariantParts(appearance, maskWorn).map(part => ({ part,
+  return userHunterVariantParts(appearance, maskWorn)
+    .filter(part => !part.carriedWeaponEntryId || !renderedWeaponEntryIds.includes(part.carriedWeaponEntryId))
+    .map(part => ({ part,
     matrix: relativeBoneMatrix(targetFrame, variantBindFrame(part.variantId), part.bone) }));
 }
 

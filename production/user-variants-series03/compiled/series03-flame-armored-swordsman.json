@@ -1,0 +1,1291 @@
+{
+  "variant": {
+    "id": "series03-flame-armored-swordsman",
+    "name": "Chasseur à épée sortant des flammes",
+    "referenceId": "series03-flame-armored-swordsman-ref",
+    "description": "Chasseur à épée sortant des flammes.",
+    "fullBodySrc": "/assets/user-variants/series03-flame-armored-swordsman/full.png",
+    "referenceSrc": "/assets/user-variants/series03-flame-armored-swordsman-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 93.62462,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 76.43692,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 62.37427,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 162.37538,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 179.56308,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 193.62573,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 109.24979,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 96.74965,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 90.49958,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 146.75021,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 159.25035,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 165.50042,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 1131 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Casque pointu à fentes rouges, grandes épaulières asymétriques, plastron, protections des membres, ceinture, pagne et dreadlocks détachables. L’épée courbe et le système plasma d’épaule sont des armes séparées.; Référence de comics montrant le chasseur dans les flammes, rapprochée de The Last Hunt à confirmer; aucune identité canonique n’est attribuée par ce fichier.; Visage sous le casque, pose neutre, short, surfaces sous armure, extrémité de l’épée, jambes inférieures et pieds hors champ sont des reconstructions. Les gravures, angles du casque et proportions des pointes restent à valider.; Chaque pièce conserve son rapport natif. Art generated-unvalidated; fidélité 1:1 non certifiée.",
+    "defaultPartIds": [
+      "series03-flame-armored-swordsman-head",
+      "series03-flame-armored-swordsman-torso",
+      "series03-flame-armored-swordsman-pelvis",
+      "series03-flame-armored-swordsman-upper-arm-back",
+      "series03-flame-armored-swordsman-upper-arm-front",
+      "series03-flame-armored-swordsman-forearm-back",
+      "series03-flame-armored-swordsman-forearm-front",
+      "series03-flame-armored-swordsman-hand-back",
+      "series03-flame-armored-swordsman-hand-front",
+      "series03-flame-armored-swordsman-thigh-back",
+      "series03-flame-armored-swordsman-thigh-front",
+      "series03-flame-armored-swordsman-shin-back",
+      "series03-flame-armored-swordsman-shin-front",
+      "series03-flame-armored-swordsman-foot-back",
+      "series03-flame-armored-swordsman-foot-front",
+      "series03-flame-armored-swordsman-mask",
+      "series03-flame-armored-swordsman-dreads",
+      "series03-flame-armored-swordsman-chest",
+      "series03-flame-armored-swordsman-shoulder-back",
+      "series03-flame-armored-swordsman-shoulder-front",
+      "series03-flame-armored-swordsman-gauntlet-back",
+      "series03-flame-armored-swordsman-gauntlet-front",
+      "series03-flame-armored-swordsman-belt",
+      "series03-flame-armored-swordsman-loincloth",
+      "series03-flame-armored-swordsman-thigh-armor-back",
+      "series03-flame-armored-swordsman-thigh-armor-front",
+      "series03-flame-armored-swordsman-knee-back",
+      "series03-flame-armored-swordsman-knee-front",
+      "series03-flame-armored-swordsman-greave-back",
+      "series03-flame-armored-swordsman-greave-front",
+      "series03-flame-armored-swordsman-backpack"
+    ],
+    "weaponEntryIds": [
+      "user-series03-flame-armored-swordsman-weapon-1",
+      "user-series03-flame-armored-swordsman-weapon-2"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-flame-armored-swordsman-head",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 87.74126,
+        "y": 24.7972,
+        "width": 81.71329,
+        "height": 76.13287
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-torso",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 82.16084,
+        "y": 77.41259,
+        "width": 92.07692,
+        "height": 116.79021
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-pelvis",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 93.32168,
+        "y": 157.93007,
+        "width": 72.14685,
+        "height": 82.51049
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-upper-arm-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 65.02098,
+        "y": 88.97203,
+        "width": 40.65734,
+        "height": 70.15385
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-upper-arm-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 150.72028,
+        "y": 88.97203,
+        "width": 40.65734,
+        "height": 70.15385
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-forearm-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 54.65734,
+        "y": 138.7972,
+        "width": 33.88112,
+        "height": 63.37762
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-forearm-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 167.86014,
+        "y": 138.7972,
+        "width": 33.88112,
+        "height": 63.37762
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-hand-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 51.06993,
+        "y": 188.22378,
+        "width": 24.71329,
+        "height": 43.04895
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-hand-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 181.01399,
+        "y": 188.22378,
+        "width": 23.91608,
+        "height": 42.25175
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-thigh-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 83.75524,
+        "y": 180.25175,
+        "width": 31.88811,
+        "height": 95.66434
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-thigh-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.35664,
+        "y": 180.25175,
+        "width": 34.27972,
+        "height": 95.66434
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-shin-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 71.7972,
+        "y": 251.2028,
+        "width": 36.27273,
+        "height": 99.65035
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-shin-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 149.52448,
+        "y": 251.2028,
+        "width": 35.07692,
+        "height": 99.65035
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-foot-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 59.04196,
+        "y": 333.71329,
+        "width": 36.67133,
+        "height": 31.09091
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-foot-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 160.68531,
+        "y": 333.71329,
+        "width": 37.06993,
+        "height": 31.09091
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-flame-armored-swordsman-mask",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "mask",
+      "name": "Casque argenté haut à menton pointu et yeux rouges",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 101.29371,
+        "y": 16.42657,
+        "width": 52.27259,
+        "height": 76.51951
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-dreads",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "dreads",
+      "name": "Dreadlocks noires à bagues",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 86.54545,
+        "y": 30.77622,
+        "width": 80.93203,
+        "height": 100.41566
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-chest",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "chest",
+      "name": "Plastron segmenté à pointe centrale",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 90.73077,
+        "y": 84.98601,
+        "width": 73.66154,
+        "height": 77.34462
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-shoulder-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "shoulder-back",
+      "name": "Grande épaulière gauche à pointes recourbées",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 63.42657,
+        "y": 77.81119,
+        "width": 53.66769,
+        "height": 48.40615
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-shoulder-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "shoulder-front",
+      "name": "Épaulière droite à pointes recourbées",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 153.90909,
+        "y": 84.58741,
+        "width": 36.01364,
+        "height": 43.00909
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-gauntlet-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "gauntlet-back",
+      "name": "Vambrace gauche longue à pointes",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 59.83916,
+        "y": 132.02098,
+        "width": 25.0242,
+        "height": 64.88832
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-gauntlet-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "gauntlet-front",
+      "name": "Vambrace droite longue à pointes",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 170.65035,
+        "y": 131.62238,
+        "width": 25.0242,
+        "height": 67.79811
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-belt",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "belt",
+      "name": "Ceinture segmentée sombre",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 93.32168,
+        "y": 160.32168,
+        "width": 69.58783,
+        "height": 20.56783
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-loincloth",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "loincloth",
+      "name": "Pagne de tissu sombre",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 106.47552,
+        "y": 172.27972,
+        "width": 43.58308,
+        "height": 91.77
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-thigh-armor-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard gauche argenté en plaques",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 88.93706,
+        "y": 176.66434,
+        "width": 33.16364,
+        "height": 60.58741
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-thigh-armor-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard droit argenté en plaques",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 135.17483,
+        "y": 176.66434,
+        "width": 32.84476,
+        "height": 60.26853
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-knee-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "knee-back",
+      "name": "Genouillère gauche pointue",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 88.93706,
+        "y": 236.45455,
+        "width": 28.12133,
+        "height": 35.57517
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-knee-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "knee-front",
+      "name": "Genouillère droite pointue",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 139.16084,
+        "y": 236.45455,
+        "width": 28.12133,
+        "height": 35.91399
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-greave-back",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "greave-back",
+      "name": "Jambière gauche argentée",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 73.77436,
+        "y": 268.12148,
+        "width": 39.21423,
+        "height": 81.03956
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-greave-front",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "greave-front",
+      "name": "Jambière droite argentée",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 144.2893,
+        "y": 268.12344,
+        "width": 39.28922,
+        "height": 81.75311
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-flame-armored-swordsman-backpack",
+      "variantId": "series03-flame-armored-swordsman",
+      "slot": "backpack",
+      "name": "Attache dorsale sombre du système d’épaule",
+      "src": "/assets/user-variants/series03-flame-armored-swordsman/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 113.65035,
+        "y": 86.18182,
+        "width": 31.25035,
+        "height": 29.91105
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-flame-armored-swordsman-weapon-1",
+      "label": "Longue épée pâle légèrement courbe · Chasseur à épée sortant des flammes",
+      "family": "sword",
+      "character": "Chasseur à épée sortant des flammes",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "series03-flame-armored-swordsman-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-flame-armored-swordsman-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-flame-armored-swordsman-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4e3f72e59618eb83690b6960279483fd.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-series03-flame-armored-swordsman-weapon-2",
+      "label": "Système plasma d’épaule à support complet · Chasseur à épée sortant des flammes",
+      "family": "plasma-caster",
+      "character": "Chasseur à épée sortant des flammes",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "series03-flame-armored-swordsman-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-flame-armored-swordsman-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-series03-flame-armored-swordsman-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 4e3f72e59618eb83690b6960279483fd.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-flame-armored-swordsman-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-1.png",
+      "width": 103,
+      "height": 631,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 102,
+        "height": 629
+      },
+      "pivot": {
+        "x": 39.14,
+        "y": 63.1
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 250,
+        "rotationDegrees": -12,
+        "status": "working-placement"
+      },
+      "sha256": "c1492cd7e95f518b52d909b0b0b5d751be4ff9dd46c5fd16b75c7fd8639487c3",
+      "bytes": 45461,
+      "referenceIds": [
+        "series03-flame-armored-swordsman-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-series03-flame-armored-swordsman-weapon-2",
+      "src": "/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-2.png",
+      "width": 172,
+      "height": 201,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 170,
+        "height": 199
+      },
+      "pivot": {
+        "x": 51.6,
+        "y": 178.89000000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 55,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "4d3a2a683d90f4bb614a29dda27ecb356af55fec9d66d42295c2dee2b121500e",
+      "bytes": 43987,
+      "referenceIds": [
+        "series03-flame-armored-swordsman-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 158.24,
+        "y": 50.25
+      }
+    }
+  ],
+  "verification": {
+    "id": "series03-flame-armored-swordsman",
+    "sourceKitSha256": "5a433883ffee4b257f79bc108404c1da2a7f05f2b806885b2657046fe6d912b5",
+    "equipmentSources": {},
+    "fullCrop": [
+      27,
+      4,
+      394,
+      876
+    ],
+    "bodyCrop": [
+      452,
+      22,
+      392,
+      858
+    ],
+    "sourceBodySize": [
+      392,
+      858
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 16,
+    "weaponCount": 2,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/head.png",
+        "width": 205,
+        "height": 191,
+        "sha256": "4eed8d2d1898e85427be1ca26ef6fe403ac1e91e0a070356e2fd86739020076a",
+        "bytes": 46184,
+        "visiblePixels": 16723,
+        "transparentPixels": 22432,
+        "bounds": [
+          0,
+          0,
+          205,
+          191
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/torso.png",
+        "width": 231,
+        "height": 293,
+        "sha256": "2ad212a2f0a74cf2ed07e21c1fe8e185acfe210ec44314183f56c007d1f32164",
+        "bytes": 94834,
+        "visiblePixels": 39428,
+        "transparentPixels": 28255,
+        "bounds": [
+          0,
+          0,
+          231,
+          293
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/pelvis.png",
+        "width": 181,
+        "height": 207,
+        "sha256": "c256e2f7996959765c887ccf50ce0d587ac80f21c13d7de498237e2225519650",
+        "bytes": 41834,
+        "visiblePixels": 18248,
+        "transparentPixels": 19219,
+        "bounds": [
+          0,
+          0,
+          181,
+          207
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/upper-arm-back.png",
+        "width": 102,
+        "height": 176,
+        "sha256": "9b6ddfcee9e3dda70e8699c5f82af5637a63cb8307f933a65cf1e69771cbdb21",
+        "bytes": 21371,
+        "visiblePixels": 8032,
+        "transparentPixels": 9920,
+        "bounds": [
+          0,
+          0,
+          102,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/upper-arm-front.png",
+        "width": 102,
+        "height": 176,
+        "sha256": "60d685c8c0e46501ddcfc516a5161fe6422b01e28dff32641362f5af36945050",
+        "bytes": 21956,
+        "visiblePixels": 8158,
+        "transparentPixels": 9794,
+        "bounds": [
+          0,
+          0,
+          102,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/forearm-back.png",
+        "width": 85,
+        "height": 159,
+        "sha256": "72c3139fbef43f76c8d386b60a6253843aedaadaea451612779cbf8c444aa2b3",
+        "bytes": 18371,
+        "visiblePixels": 6738,
+        "transparentPixels": 6777,
+        "bounds": [
+          0,
+          0,
+          85,
+          159
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/forearm-front.png",
+        "width": 85,
+        "height": 159,
+        "sha256": "e1983146b80448413dd041e14d5c5601e3f38abdf910e3c9685c93af489b68fb",
+        "bytes": 18333,
+        "visiblePixels": 6742,
+        "transparentPixels": 6773,
+        "bounds": [
+          0,
+          0,
+          85,
+          159
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/hand-back.png",
+        "width": 62,
+        "height": 108,
+        "sha256": "943bf0edd37d66b2f5a76db060e60d4626e68574b7c885bf2706f0a3a6423520",
+        "bytes": 11894,
+        "visiblePixels": 3850,
+        "transparentPixels": 2846,
+        "bounds": [
+          0,
+          0,
+          62,
+          108
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/hand-front.png",
+        "width": 60,
+        "height": 106,
+        "sha256": "aaffe818856272d14fb82b8073977d6457b151d6529cad03cd9171ccc7fdd433",
+        "bytes": 11526,
+        "visiblePixels": 3730,
+        "transparentPixels": 2630,
+        "bounds": [
+          0,
+          0,
+          60,
+          106
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/thigh-back.png",
+        "width": 80,
+        "height": 240,
+        "sha256": "5f7d4049888cdf88255197a58bd1f1e3313dfc024c2c143ba3709c893adf37ef",
+        "bytes": 32094,
+        "visiblePixels": 13583,
+        "transparentPixels": 5617,
+        "bounds": [
+          0,
+          0,
+          80,
+          240
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/thigh-front.png",
+        "width": 86,
+        "height": 240,
+        "sha256": "0178b682b35c102f47b088351bb0630a4df7467bbacd7e8b96306b5c6be3a8f7",
+        "bytes": 34050,
+        "visiblePixels": 14136,
+        "transparentPixels": 6504,
+        "bounds": [
+          0,
+          0,
+          86,
+          240
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/shin-back.png",
+        "width": 91,
+        "height": 250,
+        "sha256": "f139576d80a2f284d22c46129d00feda8e9ad6b465b2d46244a6fd2a1ad612f9",
+        "bytes": 31964,
+        "visiblePixels": 12880,
+        "transparentPixels": 9870,
+        "bounds": [
+          0,
+          0,
+          91,
+          250
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/shin-front.png",
+        "width": 88,
+        "height": 250,
+        "sha256": "885f7a060236fe225d2850b87c02c02adb6662730a4e878653753250e1c1787d",
+        "bytes": 32324,
+        "visiblePixels": 12843,
+        "transparentPixels": 9157,
+        "bounds": [
+          0,
+          0,
+          88,
+          250
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/foot-back.png",
+        "width": 92,
+        "height": 78,
+        "sha256": "6d974b7d234781cdbc3c4e21854198ea8288992180ca50e790ca605ba6d499b6",
+        "bytes": 11485,
+        "visiblePixels": 4023,
+        "transparentPixels": 3153,
+        "bounds": [
+          0,
+          0,
+          92,
+          78
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/foot-front.png",
+        "width": 93,
+        "height": 78,
+        "sha256": "72cb8a7d110b641018284bca861db5a63f87b377a7e1a19b45306a744f3c7944",
+        "bytes": 11852,
+        "visiblePixels": 4073,
+        "transparentPixels": 3181,
+        "bounds": [
+          0,
+          0,
+          93,
+          78
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/mask.png",
+        "width": 166,
+        "height": 243,
+        "sha256": "965a74bc45d1823da5841f01b6e67f9e664fcd12b2889da0a418d95df6e30fc6",
+        "bytes": 65507,
+        "visiblePixels": 24547,
+        "transparentPixels": 15791,
+        "bounds": [
+          0,
+          0,
+          166,
+          243
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/dreads.png",
+        "width": 216,
+        "height": 268,
+        "sha256": "f76ec2af3b0016a69dc07b3711b0e9d3898e8432f882f32610bb62041d648c64",
+        "bytes": 73166,
+        "visiblePixels": 30230,
+        "transparentPixels": 27658,
+        "bounds": [
+          0,
+          0,
+          216,
+          268
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/chest.png",
+        "width": 220,
+        "height": 231,
+        "sha256": "1c7bc7bb460eb6a3ec0297836f6bcb78a8ccb3b3300986a2b71d7dcb990989d2",
+        "bytes": 89526,
+        "visiblePixels": 35869,
+        "transparentPixels": 14951,
+        "bounds": [
+          0,
+          0,
+          220,
+          231
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/shoulder-back.png",
+        "width": 204,
+        "height": 184,
+        "sha256": "e1d2b3aab8f1995069df9922666df6d60ef7bd3099217c07e9ea57938352b1c1",
+        "bytes": 57774,
+        "visiblePixels": 21313,
+        "transparentPixels": 16223,
+        "bounds": [
+          0,
+          0,
+          204,
+          184
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/shoulder-front.png",
+        "width": 139,
+        "height": 166,
+        "sha256": "cae4bb8e0a1e221a39cd4a5d28c1d901dfbc2f9d3e917f116051ffe3e963eb82",
+        "bytes": 34919,
+        "visiblePixels": 12647,
+        "transparentPixels": 10427,
+        "bounds": [
+          0,
+          0,
+          139,
+          166
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/gauntlet-back.png",
+        "width": 86,
+        "height": 223,
+        "sha256": "fd1877b258defde2083b62265529c081bf36f8c430fa9d730f1bcb913a9f784d",
+        "bytes": 32153,
+        "visiblePixels": 11684,
+        "transparentPixels": 7494,
+        "bounds": [
+          0,
+          0,
+          86,
+          223
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/gauntlet-front.png",
+        "width": 86,
+        "height": 233,
+        "sha256": "82e0a6d6f6e43e94157d38b711b917967fe9047478b4c263ba5d3d68d4f592a8",
+        "bytes": 33352,
+        "visiblePixels": 12258,
+        "transparentPixels": 7780,
+        "bounds": [
+          0,
+          0,
+          86,
+          233
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/belt.png",
+        "width": 203,
+        "height": 60,
+        "sha256": "af497542810b4f5cc166f6b04a07000a6d1c29786184d5b2b6c2a7f151405296",
+        "bytes": 26910,
+        "visiblePixels": 10633,
+        "transparentPixels": 1547,
+        "bounds": [
+          0,
+          0,
+          203,
+          60
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/loincloth.png",
+        "width": 142,
+        "height": 299,
+        "sha256": "d9453666fad57f3411c8fee8eeeb4f3770343152ba28e51ce7745334d4753aad",
+        "bytes": 53057,
+        "visiblePixels": 24848,
+        "transparentPixels": 17610,
+        "bounds": [
+          0,
+          0,
+          142,
+          299
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/thigh-armor-back.png",
+        "width": 104,
+        "height": 190,
+        "sha256": "821ca81a7f4e0e62e156c770839dd97723f777e877bad16b260e138b3049c478",
+        "bytes": 34611,
+        "visiblePixels": 12904,
+        "transparentPixels": 6856,
+        "bounds": [
+          0,
+          0,
+          104,
+          190
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/thigh-armor-front.png",
+        "width": 103,
+        "height": 189,
+        "sha256": "b861eea8ce2f213f35111160a77eda5c71eda8333cc74b2f0da408fb0964faad",
+        "bytes": 34818,
+        "visiblePixels": 12821,
+        "transparentPixels": 6646,
+        "bounds": [
+          0,
+          0,
+          103,
+          189
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/knee-back.png",
+        "width": 83,
+        "height": 105,
+        "sha256": "cfd4f0ce23d17c8a713cf724122a11d7e4eceb1070005db7cccbfd22cadd5f22",
+        "bytes": 15113,
+        "visiblePixels": 5509,
+        "transparentPixels": 3206,
+        "bounds": [
+          0,
+          0,
+          83,
+          105
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/knee-front.png",
+        "width": 83,
+        "height": 106,
+        "sha256": "c1866022de5f413a7ce16de5822d3841d52552ec7492fe25df18ee3580505fa6",
+        "bytes": 15265,
+        "visiblePixels": 5513,
+        "transparentPixels": 3285,
+        "bounds": [
+          0,
+          0,
+          83,
+          106
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/greave-back.png",
+        "width": 111,
+        "height": 226,
+        "sha256": "03c4aa98d5f55eec7f506546c9200c52c80e200829c2192246f22b6fd74bc754",
+        "bytes": 34909,
+        "visiblePixels": 13073,
+        "transparentPixels": 12013,
+        "bounds": [
+          6,
+          4,
+          104,
+          223
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/greave-front.png",
+        "width": 111,
+        "height": 228,
+        "sha256": "232521105dec75c3d34667384c44fd19c818c5299f89c363f150c9dbe00c054a",
+        "bytes": 34472,
+        "visiblePixels": 13180,
+        "transparentPixels": 12128,
+        "bounds": [
+          7,
+          4,
+          103,
+          225
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/backpack.png",
+        "width": 140,
+        "height": 134,
+        "sha256": "399c62c9218718d7f656737b1756ce410750b0557686281eef548f4e4707b4d8",
+        "bytes": 35417,
+        "visiblePixels": 14737,
+        "transparentPixels": 4023,
+        "bounds": [
+          0,
+          0,
+          140,
+          134
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-flame-armored-swordsman/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "0093bcae330b2b0d1e9f65458ed68d9f41ab9acdcf13994896184dcaeedc28d0",
+        "bytes": 1044818,
+        "visiblePixels": 444389,
+        "transparentPixels": 1128475,
+        "bounds": [
+          204,
+          66,
+          820,
+          1459
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-1.png",
+        "width": 103,
+        "height": 631,
+        "sha256": "c1492cd7e95f518b52d909b0b0b5d751be4ff9dd46c5fd16b75c7fd8639487c3",
+        "bytes": 45461,
+        "visiblePixels": 16384,
+        "transparentPixels": 48609,
+        "bounds": [
+          0,
+          0,
+          103,
+          631
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-flame-armored-swordsman-weapon-2.png",
+        "width": 172,
+        "height": 201,
+        "sha256": "4d3a2a683d90f4bb614a29dda27ecb356af55fec9d66d42295c2dee2b121500e",
+        "bytes": 43987,
+        "visiblePixels": 17284,
+        "transparentPixels": 17288,
+        "bounds": [
+          0,
+          0,
+          172,
+          201
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "series": "series03",
+    "sourceReferenceSha256": "fe3be6914ec60315b32f156be6d6555f02afbd0a52eea44a3bb3dd06c1d4a649",
+    "layoutSha256": "5e7fb2ae17a8bda0b0810c3b9f294a906403b7b33dcd636ca51745f46a923c56",
+    "inventorySubjectSha256": "552a76114d6fabe4fafee17891e29d6f2a51037f107fbb3b33d60562817079fa"
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "schemaVersion": 1,
+  "reviewDate": "2026-12-07",
+  "technicalChecks": "PASS",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "unitTests": {
+    "status": "PASS",
+    "uniqueCases": 92,
+    "passed": 92,
+    "failed": 0,
+    "consolidation": "Latest result per exact test name. The complete nine-file run passed91/92; its only failed new Narin case had an incomplete fall/extract fixture. The entire affected aim suite then passed17/17, with only that test file changed. The remaining75 cases retain their passing result and all runtime/data/compiler SHA remained identical.",
+    "proofs": [
+      "unit-tests.json",
+      "unit-tests.txt",
+      "narin-aim-recheck.json",
+      "narin-aim-recheck.tap"
+    ],
+    "results": [
+      {
+        "name": "LOT15 long equipped native weapons remain whole in narrow and short preview frames on both sides",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "LOT15 resizing the actual preview recalculates its camera instead of clipping the native weapon",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "user-reference body parts stay inside the inspection camera through all six poses without changing scene registration",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "every complete user-reference and series03 cannon fits its own character preview at the authored size",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "LOT15 every selected native model and paired piece fits, including belt gear and aimed firearms",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "LOT15 a folded or coiled carried model is measured from the actual displayed state",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "LOT15 framing composes the optional body study without stretching the camera or losing equipment",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "LOT15 default scene actors retain raw registration, dimensions and ground origin without an observer",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "LOT15 zero-sized or hidden frames stay unready, recover on resize and never emit invalid transforms",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "LOT15 the pure camera contains negative bounds with one uniform scale and rejects unusable sizes",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "native aim compensates real articulated hand rotation while preserving grip, scale and reflection",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "the actual DOM and Canvas agree on native firing axes and exact grips on both sides",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "each produced rifle fires from its visible native launch point across aim, facing and body scale",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "each native shoulder cannon fires from the muzzle actually drawn on the articulated cannon",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "complete user-reference and series03 cannons keep their rendered native base on the firing-side shoulder through poses and aiming",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "the actual modular Hunt painter renders complete native cannons behind the torso and head without duplicate supports",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "only the exact active cannon replaces its linked carried image in DOM and Hunt Canvas, preserving the other Narin cannon and ordinary backpacks",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "Narin's active cannon keeps its own opposite shoulder in DOM, Hunt Canvas and the firing origin",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "native shoulder cannon aim closes against its muzzle after a direction change, including the custom rig",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "a worn custom biomask acquires the real caster lock even if the historical mask was absent",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "the grappling hook still launches from the rendered hand",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "rifle targeting agrees with the native muzzle rendered after the aim update",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "a newly aimed rifle shot reaches the pointer after a nearby angle or facing change",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "the authored legacy bow aim convention remains unchanged in both renderers",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "the Assassin cannon mounts to the forearm, retains its gauntlet and shares its exact muzzle with the shot",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "wrist aim raises its own forearm and leaves the other arm and legacy hand pose unchanged",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "the mounted cannon follows the resting/climbing/extracting arm instead of residual aim",
+        "status": "PASS",
+        "proof": "narin-aim-recheck.tap"
+      },
+      {
+        "name": "the repository sources regenerate the exact runtime catalogue and verify every native PNG",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a standard rebuild preserves compiled variant weapons and every historical entry exactly",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "independent variant series require all compiled sources and preserve only installed ordering, never stale values",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "missing variant sources, orphan weapons and conflicting identities fail before a rebuild can erase them",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "missing, duplicate and unassigned produced images stop the build instead of silently vanishing",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "an unmapped gameplay family or an image relabelled as an auxiliary cannot hide a weapon",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "all rendered firearm models require a finite native launch point inside their source image",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "PNG alpha is decoded for all five scanline filters and opaque or empty cutouts are rejected",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "an extra PNG, altered bytes or a symlink is rejected before publication",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "retained generation handoffs cannot omit an equipment binding or promote an incomplete component",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the actual arsenal section exposes every logical model once with its native default image",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "Feral's separated blade is available for inspection but never replaces the complete equipped weapon",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the Assassin blade equips the existing wrist housing and follows its deployment state",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "each equipped model is present in the real hunter DOM, including paired blades and gear",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "stored models follow the real climbing/extraction pose state without adding inventory items",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "legacy art stays visible until selected and inactive saved models stay off the rig",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a source containing the complete Boar caster arm does not duplicate the legacy articulation",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "user-reference and numbered-series shoulder assemblies contain their own support while historical caster models stay unchanged",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the actual field HUD resolves all sixteen weapon families to existing artwork sources",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the field HUD uses each explicitly selected weapon model and retains the shot lock state",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "five carried cannon proofs preserve their anatomy and validate exact links, native ratios and declared directional reflections",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "series03 admits only actually produced complete characters, with separate native equipment and existing weapon bindings",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the earlier character, part, accessory and arsenal records retain their values and order",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "each new character's equipment detaches independently and the campaign writer retains its removals and borrowed pieces",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "new native layers reach the shared Canvas painter across six poses and both orientations",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a carried weapon link requires removable equipment and an exact weapon owned by its source character",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "incomplete anatomy, duplicate identities and wrong bone attachments cannot become selectable presets",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "an accessory collection adds equipment without becoming a selectable body or admitting anatomy",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "an equipped accessory study and its arsenal links never become anatomy and reject invalid references",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "an independent mask survives the real campaign writer and removes only its equipment layer",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "mount study metadata is available to inspect without entering the biped layers",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "extra torso pieces and upper-arm armour detach and persist without replacing the other equipment",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a head crown follows the head and detaches independently from the mask, dreads and anatomy",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a tail follows the pelvis, survives saves and detaches without reducing the fifteen base anatomy segments",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "facial tendrils follow the head and save independently from the mask, crown, dreads and torso",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a visible shield and hand-held trophy follow their respective hands without changing the combat loadout",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "whole-character selection preserves existing identity controls and weapon choices",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a replacement changes only its own slot; body removal and cross-slot injection are rejected",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "real campaign normalizer and durable writer preserve complete selection and removed equipment",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "kneepads, gloves, dorsal support and loincloth remain independent removable equipment on their own joints",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "source bind pose reconstructs exactly; retargeted weapon grip moves with the new hand",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "DOM and Canvas use identical parts, order, affine matrices and native placements through six poses",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the real Homeworld actor keeps the selected parts, removable mask and equipped native weapons",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "Homeworld ground placement uses the selected anatomy with one scale instead of the hidden legacy morph",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the actual DOM retains a produced rifle and paired wristblades on a modular character",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "mask inspection removes only the independent mask, and the original source is available for comparison",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the actual GameClient previews, mask controls and restored inspection state use the selected native mask",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the actual GameClient confirmation wears a new native mask and removes it only after a successful appearance write",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a new hunt follows the selected mask even when the underlying historical hunter was unmasked",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "mission loads the equipped components only, rejects empty images and falls back without drawing partial anatomy",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a failed component restores the legacy body and shot anchors together without rewriting the saved selection",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "produced firearm launch point uses the very same retargeted hand as the model",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "an underlying legacy body morph cannot shift the custom character's wrist weapons or muzzle",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "the three portrait collections export exactly six detachable native-ratio parts and no invented bodies or weapons",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "accessory --check leaves every output unchanged and rejects damaged art without repairing it or touching catalogues",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a rejected native kit stays archived and explicit CLI selection cannot publish it",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "exporting a new complete body leaves catalogues untouched and preserves missing drawings as pending",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "sequential generation retains earlier series and new subjects in inventory order; checking writes nothing",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "an incomplete anatomy or missing installed production source cannot mutate either catalogue",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "stale reference, layout, public pixels and rig registrations fail before catalogue writes",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "bind points match runtime admission before a compiled character can be installed",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a reviewed source revision removes only its stale equipment and weapons, never an earlier series",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "wrong namespaces, duplicate subjects and source traversal are rejected before exporting",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "a crown, facial tendrils, organic tail, shield and held trophy export on their own bones without changing the base anatomy",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      },
+      {
+        "name": "tall natural horns keep the face on the head and move the arm and leg joints with the reviewed anatomy origin",
+        "status": "PASS",
+        "proof": "unit-tests.txt"
+      }
+    ]
+  },
+  "browserPasses": [
+    {
+      "report": "browser-final/verification.json",
+      "recordedScenarios": 168,
+      "effectivelyExercisedScenarios": 168,
+      "poseOrientationExecutions": 384,
+      "characters": 29,
+      "accessoryCollections": 3,
+      "catalogueObjectSha256": "31f09e69f0f2bb5a72e656636d08a2963cd6cac07f0ba4f559c975d557da998a",
+      "arsenalObjectSha256": "2a4a0e3e8b9e2cbdd5d7dd79b0c4de4198fd1b736addecefbe9b72e7447d4cec",
+      "note": "Mechanical run on this explicitly hashed source state; later targeted corrections are reported separately."
+    },
+    {
+      "report": "browser-carried-weapons/verification.json",
+      "recordedScenarios": 31,
+      "effectivelyExercisedScenarios": 31,
+      "poseOrientationExecutions": 60,
+      "characters": 5,
+      "accessoryCollections": 0,
+      "catalogueObjectSha256": "449d7390afa257944373804d912b9a59f3af46e655f68da85178335b8c5aec7c",
+      "arsenalObjectSha256": "2a4a0e3e8b9e2cbdd5d7dd79b0c4de4198fd1b736addecefbe9b72e7447d4cec",
+      "note": "Mechanical run on this explicitly hashed source state; later targeted corrections are reported separately."
+    },
+    {
+      "report": "browser-narin-shoulder/verification.json",
+      "recordedScenarios": 7,
+      "effectivelyExercisedScenarios": 6,
+      "poseOrientationExecutions": 12,
+      "characters": 1,
+      "accessoryCollections": 0,
+      "catalogueObjectSha256": "a4684e18048d1dfe0027657e32536334bc2277c713f22a298e5989e64bf70e03",
+      "arsenalObjectSha256": "990eff177701ced948473c57069f932b2cecbc191e15f72b1701e5fd2776b7f8",
+      "note": "Foreign-mask scenario is non-applicable with one preset; mixing was exercised in the all-character run."
+    }
+  ],
+  "finalSources": {
+    "tests/user-variant-series03-pipeline.test.mjs": "027f4042afbb02f7d40f356ef18bc29496e9f3231e54cb3279a3fcef48ebdf8a",
+    "tests/user-variant-series03-accessories.test.mjs": "dea55f0d6f4f1ed015f194d519ae56f527167660b1c11522bad217b411f6ce18",
+    "tests/user-hunter-variants-series03.test.mjs": "8a2b6700a988321d961017773a11ea58860a0eead50e6b88b7c2b80a921b2ebd",
+    "tests/user-hunter-variants.test.mjs": "8030d5768a798c357cf2ccf48916f6d0f8a74da1a0984e7dffb75163313af9d8",
+    "tests/produced-arsenal-pipeline.test.mjs": "0d1f29b678f44522696eda06ea13ac4dc99dc06ee4199a698fe09663f32a9968",
+    "tests/produced-arsenal-render.test.mjs": "73c5ad9ed5d39f0f72f82c5493e434eeb36c57c04525a84d606d6a5b32cb2d95",
+    "tests/produced-arsenal-aim.test.mjs": "2b8cf679364981c4620aa30df52f5ee1a03d074c7ccaffb6e8e8efdeddfd8b8b",
+    "tests/hunter-preview-framing-lot15.test.mjs": "5c3a99a4d1abe6bee12d900202a37a15ab4bab965be39ca95708294d03e5ce26",
+    "tests/user-hunter-carried-weapons-pipeline.test.mjs": "e9b43c9f2ed1cb2b198b960e72eabcffe3d9eddaf00f3896e1cccce37c589aad",
+    "app/game/data/userHunterVariants.json": "1fc8eb4da1b544a162dfaf948ad35b6cc2db23fae561f6de0cc7c6a6508948b5",
+    "app/game/data/producedArsenal.json": "272e6eecb00666ce65f6a04b474bfd59ed01287bd9488d36e220f3b0e0cb0bb5",
+    "app/game/userHunterVariants.ts": "299a6888349076c030765ebb778b2f5903be2ff2477d135a8b2fab09db30f39a",
+    "app/game/producedArsenal.ts": "73fbc46bdc3606004b083fff96972aa8dd3ceb4fc4a88a2951398739c69ff387",
+    "app/game/HunterRigPreview.tsx": "f783e32911281fc53cc8b2a600ef7a9cd164f326759cbd652f6d8872ba8bcbbe",
+    "app/game/HuntCanvas.tsx": "95aaa0675df90fb519eabafd7df5375d351c281b6eb798a579db4c8987ccfc52",
+    "scripts/build-user-variants-series03.py": "6e72c5ef6664963335e6355f24e05e8da529e385b1598d423013b1dc26ac36be",
+    "scripts/build-user-variants-series03-accessories.py": "f89b4f44bdfca5f4c078dec23bd4a9717d6cd1aeffa399437d26b416a7106123",
+    "scripts/build-user-variants-20261205.py": "ac73395ea81b271f808c81519784f9f2ed9611465893f8c8ea107f4013c4762e",
+    "scripts/build-produced-arsenal-manifest.py": "fb81a22bf6f2c6005013741686507149bbf1e50760a98f02bb6aee79b0345589"
+  },
+  "finalCatalogueObjectHashes": {
+    "userHunterVariants": "a4684e18048d1dfe0027657e32536334bc2277c713f22a298e5989e64bf70e03",
+    "producedArsenal": "990eff177701ced948473c57069f932b2cecbc191e15f72b1701e5fd2776b7f8"
+  },
+  "objectHashEncoding": "Browser reports hash UTF-8 JSON.stringify(JSON.parse(file)) in Node; finalSources hashes the raw file bytes.",
+  "installed": {
+    "newCharacters": 29,
+    "newBodyParts": 435,
+    "newCharacterEquipment": 416,
+    "newWeaponModels": 43,
+    "newAccessoryCollections": 3,
+    "newAccessoryParts": 6,
+    "totalCharacters": 75,
+    "totalParts": 2211,
+    "totalAccessoryCollections": 5,
+    "totalArsenalEntries": 157,
+    "totalArsenalAssets": 176
+  },
+  "retention": {
+    "variants": {
+      "preserved": 46,
+      "status": "PASS"
+    },
+    "parts": {
+      "preserved": 1354,
+      "status": "PASS"
+    },
+    "accessoryCollections": {
+      "preserved": 2,
+      "status": "PASS"
+    },
+    "arsenalAssets": {
+      "preserved": 133,
+      "status": "PASS"
+    },
+    "arsenalEntries": {
+      "preserved": 114,
+      "status": "PASS"
+    }
+  },
+  "limits": [
+    "Five new character subjects remain excluded; missing-assets.json documents their actual failures.",
+    "Full application build, project-wide typecheck and ESLint with the exact lockfile were not completed in this isolated QA environment.",
+    "Browser dependencies differ from project pins: React/ReactDOM19.2.6 instead of19.2.8, Playwright Core1.62.1 instead of1.63.0.",
+    "No full campaign playthrough or artistic1:1 certification."
+  ],
+  "visualReview": "runtime-visual-review.json",
+  "unqualifiedTypecheckAttempt": "typecheck-catalogues.json",
+  "finalSourceCheck": "final-source-check.json",
+  "deliveryFiles": "delivery-file-checks.json",
+  "paintedCannonAxisReview": "narin-painted-axis/native-and-rendered-axis.json"
+}

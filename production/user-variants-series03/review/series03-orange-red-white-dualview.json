@@ -1,0 +1,49 @@
+{
+  "id": "series03-orange-red-white-dualview",
+  "number": 16,
+  "status": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "admittedToCompiled": true,
+  "cataloguesModifiedByThisAgent": false,
+  "runtimeGameplayTested": false,
+  "sourceReference": "eddb54ef1f54db345f8052d9916450c4.webp",
+  "sourceReferenceSha256": "6b86bf2c9898e8f4c410b35903a95047f9e193b35fdefff03cd4bc52d06cb41c",
+  "sourceKitSha256": "31e6cc18f23a1485ef13281e920ae49145022d24d7092c12d50c51072a3a95bc",
+  "sourceKitSize": [
+    1774,
+    887
+  ],
+  "sourceAlphaRange": [
+    0,
+    255
+  ],
+  "sourceTransparentPixels": 888888,
+  "exportAlphaCutoff": 16,
+  "bodySegments": 15,
+  "bodyReconstructionMaxRGBAError": 0,
+  "bodyAnatomyTop": 0,
+  "equipmentCount": 15,
+  "weaponCount": 0,
+  "maxEquipmentRelativeAspectError": 1.8866454354338202e-07,
+  "prompts": [
+    {
+      "path": "production/user-variants-series03/prompts/series03-orange-red-white-dualview-edit.txt",
+      "sha256": "85e877032a071ad1651669df62515961a53f36b6b32ab1b719d58566f0b9ea31"
+    },
+    {
+      "path": "production/user-variants-series03/prompts/series03-orange-red-white-dualview.txt",
+      "sha256": "a958bb9138f500eb4c3e4b66a08af8103dfb1349c6b670be3a094ce927896d27"
+    }
+  ],
+  "limitations": [
+    "Adaptation peinte de la double vue utilisateur, palette orange/blanc/noir/rouge et principaux motifs géométriques conservés.",
+    "L'édition native retire la bague de cheville de la base; aucune armure ni dreads sur le corps de base. Short noir opaque permanent.",
+    "Le kit proposait une seconde bague de cheville identique: seule la droite est montée, la référence et le personnage équipé laissant l'autre cheville largement libre.",
+    "Aucune arme indépendante visible, aucune arme nouvelle ajoutée. La stylisation peinte, micro-motifs, symétrie de certaines plaques et corps caché restent à valider; fidélité 1:1 non certifiée."
+  ],
+  "visualReviewStatus": "assembled-contact-inspected-candidate",
+  "visualReviewDate": "2026-12-07",
+  "userArtValidation": false,
+  "layoutSha256": "434576923e6c2c6cb136aa47277587d91a21bda0898a36d90cb824882aab7dce",
+  "compiledSha256": "44e27fd3e2067478f1982b230b7224dcf54870debed2a8bf04d600d12b08a8db"
+}

@@ -1,0 +1,1180 @@
+{
+  "variant": {
+    "id": "series03-gold-trophy-red-cape",
+    "name": "Chasseur doré à trophées et cape rouge",
+    "referenceId": "series03-gold-trophy-red-cape-ref",
+    "description": "Chasseur doré à trophées et cape rouge.",
+    "fullBodySrc": "/assets/user-variants/series03-gold-trophy-red-cape/full.png",
+    "referenceSrc": "/assets/user-variants/series03-gold-trophy-red-cape-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 94.51074,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 77.76612,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 64.06597,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 161.48926,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 178.23388,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 191.93403,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 109.73313,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 97.55522,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 91.46627,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 146.26687,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 158.44478,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 164.53373,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 735 × 1197 — vue entière ou quasi entière. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source. Crédit visible ChuyCrown 2026 ; source illustrée, identité canonique non vérifiée.; Visage naturellement démasqué ; aucun masque ajouté.; Cape, collier, ceinture, tablier et trophée tenu sont indépendants.; Trophée sec lié à la main avant : objet visuel, aucune nouvelle attaque créée.; Filet vestimentaire retiré de la base par une édition native unique ; short opaque permanent conservé. Aucun filet autonome produit dans ce complément ; la maille présente dans le plastron reste groupée avec lui.; Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.; Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques.",
+    "defaultPartIds": [
+      "series03-gold-trophy-red-cape-head",
+      "series03-gold-trophy-red-cape-torso",
+      "series03-gold-trophy-red-cape-pelvis",
+      "series03-gold-trophy-red-cape-upper-arm-back",
+      "series03-gold-trophy-red-cape-upper-arm-front",
+      "series03-gold-trophy-red-cape-forearm-back",
+      "series03-gold-trophy-red-cape-forearm-front",
+      "series03-gold-trophy-red-cape-hand-back",
+      "series03-gold-trophy-red-cape-hand-front",
+      "series03-gold-trophy-red-cape-thigh-back",
+      "series03-gold-trophy-red-cape-thigh-front",
+      "series03-gold-trophy-red-cape-shin-back",
+      "series03-gold-trophy-red-cape-shin-front",
+      "series03-gold-trophy-red-cape-foot-back",
+      "series03-gold-trophy-red-cape-foot-front",
+      "series03-gold-trophy-red-cape-dreads",
+      "series03-gold-trophy-red-cape-cape",
+      "series03-gold-trophy-red-cape-shoulder-back",
+      "series03-gold-trophy-red-cape-shoulder-front",
+      "series03-gold-trophy-red-cape-chest",
+      "series03-gold-trophy-red-cape-neck-wrap",
+      "series03-gold-trophy-red-cape-belt",
+      "series03-gold-trophy-red-cape-loincloth",
+      "series03-gold-trophy-red-cape-gauntlet-back",
+      "series03-gold-trophy-red-cape-gauntlet-front",
+      "series03-gold-trophy-red-cape-thigh-armor-back",
+      "series03-gold-trophy-red-cape-thigh-armor-front",
+      "series03-gold-trophy-red-cape-greave-back",
+      "series03-gold-trophy-red-cape-greave-front",
+      "series03-gold-trophy-red-cape-held-trophy"
+    ],
+    "weaponEntryIds": [
+      "user-series03-gold-trophy-red-cape-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-gold-trophy-red-cape-head",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 102.26299,
+        "y": 24.0,
+        "width": 50.92448,
+        "height": 76.5699
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-torso",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 83.2121,
+        "y": 77.6722,
+        "width": 89.75897,
+        "height": 115.95394
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-pelvis",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 90.90573,
+        "y": 158.27209,
+        "width": 74.5549,
+        "height": 84.26352
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-upper-arm-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 65.26031,
+        "y": 92.14355,
+        "width": 40.84949,
+        "height": 66.67809
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-upper-arm-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 150.07338,
+        "y": 92.32673,
+        "width": 41.03267,
+        "height": 66.49491
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-forearm-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 54.4526,
+        "y": 139.03803,
+        "width": 34.07177,
+        "height": 62.83128
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-forearm-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 167.65881,
+        "y": 139.03803,
+        "width": 33.88859,
+        "height": 62.83128
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-hand-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 51.88806,
+        "y": 188.31387,
+        "width": 24.54633,
+        "height": 40.29995
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-hand-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 179.93198,
+        "y": 188.31387,
+        "width": 24.17997,
+        "height": 40.48313
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-thigh-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 82.47938,
+        "y": 180.62025,
+        "width": 33.33905,
+        "height": 95.07124
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-thigh-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.18157,
+        "y": 180.62025,
+        "width": 32.7895,
+        "height": 95.07124
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-shin-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 70.38939,
+        "y": 251.32833,
+        "width": 40.66631,
+        "height": 99.28441
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-shin-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 144.76111,
+        "y": 251.32833,
+        "width": 41.39904,
+        "height": 99.28441
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-foot-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 58.48259,
+        "y": 333.76004,
+        "width": 41.03267,
+        "height": 32.23996
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-foot-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 156.8511,
+        "y": 333.76004,
+        "width": 40.66631,
+        "height": 31.87359
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-dreads",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "dreads",
+      "name": "Dreadlocks à bagues or et rouge",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/dreads.png",
+      "bone": "head",
+      "z": 17,
+      "placement": {
+        "x": 87.7784,
+        "y": 24.0,
+        "width": 80.44319,
+        "height": 106.02
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-cape",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "cape",
+      "name": "Grande cape cramoisie déchirée",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/cape.png",
+      "bone": "torso",
+      "z": 5,
+      "placement": {
+        "x": 21.88074,
+        "y": 82.14,
+        "width": 212.23852,
+        "height": 273.6
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-shoulder-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "shoulder-back",
+      "name": "Épaulière à petits crânes arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 67.11044,
+        "y": 93.1524,
+        "width": 45.66717,
+        "height": 46.3752
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-shoulder-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "shoulder-front",
+      "name": "Épaulière à crâne de bête et défenses",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 143.22239,
+        "y": 88.89741,
+        "width": 50.23388,
+        "height": 54.88515
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-chest",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "chest",
+      "name": "Plastron argent et or",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 89.94403,
+        "y": 104.80164,
+        "width": 76.11194,
+        "height": 58.98676
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-neck-wrap",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "neck-wrap",
+      "name": "Collier de dents et petits crânes",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/neck-wrap.png",
+      "bone": "torso",
+      "z": 66,
+      "placement": {
+        "x": 94.51074,
+        "y": 87.30246,
+        "width": 66.97851,
+        "height": 40.97509
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-belt",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "belt",
+      "name": "Ceinture au crâne de bête central",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 86.20001,
+        "y": 167.64,
+        "width": 83.6,
+        "height": 34.2
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-loincloth",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "loincloth",
+      "name": "Longue plaque argentée et étoffe rouge",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 96.03298,
+        "y": 204.81472,
+        "width": 63.93403,
+        "height": 82.97057
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-gauntlet-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "gauntlet-back",
+      "name": "Brassard à petit crâne arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 48.18421,
+        "y": 143.96224,
+        "width": 45.46367,
+        "height": 57.61548
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-gauntlet-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "gauntlet-front",
+      "name": "Brassard à petit crâne avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 162.54629,
+        "y": 144.68689,
+        "width": 45.07533,
+        "height": 56.16618
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-thigh-armor-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "thigh-armor-back",
+      "name": "Plaques de cuisse arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 77.76612,
+        "y": 205.90057,
+        "width": 38.05597,
+        "height": 43.1789
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-thigh-armor-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "thigh-armor-front",
+      "name": "Plaques de cuisse avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 140.17791,
+        "y": 205.25928,
+        "width": 38.05597,
+        "height": 44.46144
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-greave-back",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "greave-back",
+      "name": "Grève dorée à crâne arrière",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 74.3202,
+        "y": 262.22257,
+        "width": 41.90331,
+        "height": 81.01486
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-greave-front",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "greave-front",
+      "name": "Grève dorée à crâne avant",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 139.34295,
+        "y": 262.19225,
+        "width": 42.77036,
+        "height": 81.07549
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-gold-trophy-red-cape-held-trophy",
+      "variantId": "series03-gold-trophy-red-cape",
+      "slot": "held-trophy",
+      "name": "Crâne sec de bête tenu en main",
+      "src": "/assets/user-variants/series03-gold-trophy-red-cape/held-trophy.png",
+      "bone": "handFront",
+      "z": 55,
+      "placement": {
+        "x": 172.14493,
+        "y": 198.14459,
+        "width": 51.75612,
+        "height": 72.37086
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-gold-trophy-red-cape-weapon-1",
+      "label": "Lance ornementale à large pointe · Chasseur doré à trophées et cape rouge",
+      "family": "combistick",
+      "character": "Chasseur doré à trophées et cape rouge",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "series03-gold-trophy-red-cape-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-gold-trophy-red-cape-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-gold-trophy-red-cape-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur ad3a22af14baa9ee617f00102e29974a.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-gold-trophy-red-cape-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-gold-trophy-red-cape-weapon-1.png",
+      "width": 74,
+      "height": 1001,
+      "bounds": {
+        "x": 1,
+        "y": 2,
+        "width": 72,
+        "height": 998
+      },
+      "pivot": {
+        "x": 37.0,
+        "y": 550.5500000000001
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 215,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "3a5da441512d210e9212fcd080ed1c1159b2bcf3c7372d36fb729b5c933aad57",
+      "bytes": 94410,
+      "referenceIds": [
+        "series03-gold-trophy-red-cape-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series03-gold-trophy-red-cape",
+    "sourceKitSha256": "013cd922c372fc387a528c1ad91c48699df92d5c2d1ecd8bdeae2747d74cf430",
+    "equipmentSources": {},
+    "fullCrop": [
+      12,
+      13,
+      455,
+      965
+    ],
+    "bodyCrop": [
+      470,
+      13,
+      434,
+      966
+    ],
+    "sourceBodySize": [
+      831,
+      1867
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 15,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/head.png",
+        "width": 278,
+        "height": 418,
+        "sha256": "9915df2d19dd3714625c140284c4574784577f24aa6cc6549bef2a94ee701bd1",
+        "bytes": 195866,
+        "visiblePixels": 77311,
+        "transparentPixels": 38893,
+        "bounds": [
+          0,
+          0,
+          278,
+          418
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/torso.png",
+        "width": 490,
+        "height": 633,
+        "sha256": "58d9342c25f10d925d064367a0fce383da7603a3c08d12dc6fdc2878fb791622",
+        "bytes": 396767,
+        "visiblePixels": 183052,
+        "transparentPixels": 127118,
+        "bounds": [
+          0,
+          0,
+          490,
+          633
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/pelvis.png",
+        "width": 407,
+        "height": 460,
+        "sha256": "8ab43406ce31e40382ffa9711bef893dfd36c451bc060b38ba7c94718af7d197",
+        "bytes": 177981,
+        "visiblePixels": 90367,
+        "transparentPixels": 96853,
+        "bounds": [
+          0,
+          0,
+          407,
+          460
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/upper-arm-back.png",
+        "width": 223,
+        "height": 364,
+        "sha256": "43247e1480b745799fa886d36d9ff5d9f702136c0c19e1033b8d1ab80e3530c1",
+        "bytes": 83155,
+        "visiblePixels": 35132,
+        "transparentPixels": 46040,
+        "bounds": [
+          0,
+          0,
+          223,
+          364
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/upper-arm-front.png",
+        "width": 224,
+        "height": 363,
+        "sha256": "ad2515064807bcff306725b29b35fb49b5869715d7f33bb953410d6127789783",
+        "bytes": 85963,
+        "visiblePixels": 35191,
+        "transparentPixels": 46121,
+        "bounds": [
+          0,
+          0,
+          224,
+          363
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/forearm-back.png",
+        "width": 186,
+        "height": 343,
+        "sha256": "25797920d9da8f7ac842f7f31f7ae8ddec37f2a96ff4a376fa9b66a46bcba5be",
+        "bytes": 75898,
+        "visiblePixels": 32025,
+        "transparentPixels": 31773,
+        "bounds": [
+          0,
+          0,
+          186,
+          343
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/forearm-front.png",
+        "width": 185,
+        "height": 343,
+        "sha256": "4995208da28735cb48a2c4d6db0ec162e71ca80e780f101aa7880b982a52b46f",
+        "bytes": 76521,
+        "visiblePixels": 32434,
+        "transparentPixels": 31021,
+        "bounds": [
+          0,
+          0,
+          185,
+          343
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/hand-back.png",
+        "width": 134,
+        "height": 220,
+        "sha256": "96326bca32ab3e0c677704c6998773acc1dc77efa88221cede69aba6d94dee16",
+        "bytes": 43199,
+        "visiblePixels": 17000,
+        "transparentPixels": 12480,
+        "bounds": [
+          0,
+          0,
+          134,
+          220
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/hand-front.png",
+        "width": 132,
+        "height": 221,
+        "sha256": "4f2c45257667bb09f795b92a1c49318ead900990dffd21699ac12d59f5caa9e5",
+        "bytes": 42275,
+        "visiblePixels": 16927,
+        "transparentPixels": 12245,
+        "bounds": [
+          0,
+          0,
+          132,
+          221
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/thigh-back.png",
+        "width": 182,
+        "height": 519,
+        "sha256": "8d8101a79c0516fefb5ba0b163a3f795ddf97bfa9588167220bf3ee8ab8f635d",
+        "bytes": 149787,
+        "visiblePixels": 71013,
+        "transparentPixels": 23445,
+        "bounds": [
+          0,
+          0,
+          182,
+          519
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/thigh-front.png",
+        "width": 179,
+        "height": 519,
+        "sha256": "c0b488e689c5f7d80496a469cdf1b45755c47608d8016c86e75801faa30c98f7",
+        "bytes": 150036,
+        "visiblePixels": 71346,
+        "transparentPixels": 21555,
+        "bounds": [
+          0,
+          0,
+          179,
+          519
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/shin-back.png",
+        "width": 222,
+        "height": 542,
+        "sha256": "441b5229608c3dade8d10d162d1010ad33798de9b22655d730a91066f13b8dd5",
+        "bytes": 151995,
+        "visiblePixels": 68788,
+        "transparentPixels": 51536,
+        "bounds": [
+          0,
+          0,
+          222,
+          542
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/shin-front.png",
+        "width": 226,
+        "height": 542,
+        "sha256": "bd47a0527371619e3eba5ee724d6de92f2f9ca35a74ac8d00628ab64eeda3ead",
+        "bytes": 152971,
+        "visiblePixels": 68474,
+        "transparentPixels": 54018,
+        "bounds": [
+          0,
+          0,
+          226,
+          542
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/foot-back.png",
+        "width": 224,
+        "height": 176,
+        "sha256": "5ba8a0034b9404ae184ea9365ebaf2acfa5ff2fa926f5fb306aefa5e0be75736",
+        "bytes": 56715,
+        "visiblePixels": 23748,
+        "transparentPixels": 15676,
+        "bounds": [
+          0,
+          0,
+          224,
+          176
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/foot-front.png",
+        "width": 222,
+        "height": 174,
+        "sha256": "9ccf57378ff7c9784c44b84126aedb7fc2d1af6028560350650a98a7ce3d4f89",
+        "bytes": 56486,
+        "visiblePixels": 23581,
+        "transparentPixels": 15047,
+        "bounds": [
+          0,
+          0,
+          222,
+          174
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/dreads.png",
+        "width": 195,
+        "height": 257,
+        "sha256": "937bde877a121fb3ab36dff87f8adcffafd5b19adb97c8b47a29294048c377a1",
+        "bytes": 81083,
+        "visiblePixels": 32887,
+        "transparentPixels": 17228,
+        "bounds": [
+          0,
+          0,
+          195,
+          257
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/cape.png",
+        "width": 294,
+        "height": 379,
+        "sha256": "8e83b87403472717310ef5c9717e576721457f22e432ecc33712cb78e4e31395",
+        "bytes": 146478,
+        "visiblePixels": 63356,
+        "transparentPixels": 48070,
+        "bounds": [
+          0,
+          0,
+          294,
+          379
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/shoulder-back.png",
+        "width": 129,
+        "height": 131,
+        "sha256": "8243cb96e25f1371951cd49420e6bb43b77e92b9b1e4cc74896148a2827ab740",
+        "bytes": 30437,
+        "visiblePixels": 9473,
+        "transparentPixels": 7426,
+        "bounds": [
+          0,
+          0,
+          129,
+          131
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/shoulder-front.png",
+        "width": 162,
+        "height": 177,
+        "sha256": "9fc8f74d744f58d0c60e3bac8aba0ff057b8a4b71c3085c05c7aad542d605f13",
+        "bytes": 50913,
+        "visiblePixels": 15995,
+        "transparentPixels": 12679,
+        "bounds": [
+          0,
+          0,
+          162,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/chest.png",
+        "width": 200,
+        "height": 155,
+        "sha256": "ee8261f4bc37c006a76df962b0599608f22dd2f7e9a6d729f6842e4adbcee4c5",
+        "bytes": 76193,
+        "visiblePixels": 24966,
+        "transparentPixels": 6034,
+        "bounds": [
+          0,
+          0,
+          200,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/neck-wrap.png",
+        "width": 170,
+        "height": 104,
+        "sha256": "e3e459baa74ed184a95def60b6811d842ceb3b30857cac2f4b766bb4a96218a1",
+        "bytes": 24970,
+        "visiblePixels": 6885,
+        "transparentPixels": 10795,
+        "bounds": [
+          0,
+          0,
+          170,
+          104
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/belt.png",
+        "width": 220,
+        "height": 90,
+        "sha256": "ba6f248e8c977a0c339cce431936b62ebb6ac239319be9bfc44401b15db61ea3",
+        "bytes": 36404,
+        "visiblePixels": 11959,
+        "transparentPixels": 7841,
+        "bounds": [
+          0,
+          0,
+          220,
+          90
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/loincloth.png",
+        "width": 178,
+        "height": 231,
+        "sha256": "2df018d4a2f8682b793f61f8a1e13ec8f16aeaece4f4d89343fa562fa516f199",
+        "bytes": 78715,
+        "visiblePixels": 27837,
+        "transparentPixels": 13281,
+        "bounds": [
+          0,
+          0,
+          178,
+          231
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/gauntlet-back.png",
+        "width": 104,
+        "height": 131,
+        "sha256": "f935800e50af58348f60c32a6180b43d4eb639dd2b6b05a0b065346499f4e3b1",
+        "bytes": 20979,
+        "visiblePixels": 6347,
+        "transparentPixels": 7277,
+        "bounds": [
+          17,
+          4,
+          93,
+          125
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/gauntlet-front.png",
+        "width": 107,
+        "height": 134,
+        "sha256": "c71884d061191b9c5187dd2af735aa4fc83f3abf82fea69acc330a703723c7d1",
+        "bytes": 21512,
+        "visiblePixels": 6530,
+        "transparentPixels": 7808,
+        "bounds": [
+          11,
+          4,
+          88,
+          128
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/thigh-armor-back.png",
+        "width": 104,
+        "height": 118,
+        "sha256": "ee53d4456a4e76e042285fbeab64eee760025dd9b56f8387b15e66d9d4875ae3",
+        "bytes": 29917,
+        "visiblePixels": 9774,
+        "transparentPixels": 2498,
+        "bounds": [
+          0,
+          0,
+          104,
+          118
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/thigh-armor-front.png",
+        "width": 101,
+        "height": 118,
+        "sha256": "d2d7b188539211c065da777ccd01d6bb886073a457f68e097c48c8dbbe8d2a9f",
+        "bytes": 29042,
+        "visiblePixels": 9427,
+        "transparentPixels": 2491,
+        "bounds": [
+          0,
+          0,
+          101,
+          118
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/greave-back.png",
+        "width": 98,
+        "height": 187,
+        "sha256": "3cc3684ec02bfdf8599a0632ed871eed8da1b02f8d6d21f78b78e1a0089cec43",
+        "bytes": 36295,
+        "visiblePixels": 11655,
+        "transparentPixels": 6671,
+        "bounds": [
+          1,
+          3,
+          93,
+          186
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/greave-front.png",
+        "width": 100,
+        "height": 187,
+        "sha256": "f31fe2a2a8c77eef70f2dd1b3e69fea3b4d30c1dda27277e274a7c5d1f7a1d28",
+        "bytes": 37297,
+        "visiblePixels": 11975,
+        "transparentPixels": 6725,
+        "bounds": [
+          5,
+          3,
+          99,
+          186
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/held-trophy.png",
+        "width": 118,
+        "height": 165,
+        "sha256": "b25a7ba5c1a257c7cd90dadfa201d7f54cadef035005fd9f53a8ef4c99b49429",
+        "bytes": 40276,
+        "visiblePixels": 13049,
+        "transparentPixels": 6421,
+        "bounds": [
+          0,
+          0,
+          118,
+          165
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-gold-trophy-red-cape/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "0a61684eeb2d7042474fa2b45b9b5b6efb65e3bfb90bd7b7082e9e461540b024",
+        "bytes": 1659045,
+        "visiblePixels": 690129,
+        "transparentPixels": 882735,
+        "bounds": [
+          88,
+          96,
+          937,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-gold-trophy-red-cape-weapon-1.png",
+        "width": 74,
+        "height": 1001,
+        "sha256": "3a5da441512d210e9212fcd080ed1c1159b2bcf3c7372d36fb729b5c933aad57",
+        "bytes": 94410,
+        "visiblePixels": 29955,
+        "transparentPixels": 44119,
+        "bounds": [
+          0,
+          0,
+          74,
+          1001
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.2,
+    "series": "series03",
+    "sourceReferenceSha256": "dae7f0cf707abf00b1a45e277276b074f78b9ef306adc5d0049c75e1b9100324",
+    "layoutSha256": "26ff2443e1f108e280cde470299c90899728fa139e25231430fdd2d78bf3a068",
+    "inventorySubjectSha256": "4b35cfa2827a07aa1cb99ab1d95de3f94de402da3dac48d68aee5c5464c15471",
+    "sourceBodyOverride": {
+      "path": "production/user-variants-series03/generated/series03-gold-trophy-red-cape-body-mesh-removed.png",
+      "sha256": "48c1afec13524545c49889ab3eeb7328a6788bbe8204f93698f6ab9822a666f8"
+    }
+  }
+}

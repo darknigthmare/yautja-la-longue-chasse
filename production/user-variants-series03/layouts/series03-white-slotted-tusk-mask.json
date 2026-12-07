@@ -1,0 +1,18 @@
+{
+  "id": "series03-white-slotted-tusk-mask",
+  "sourceKit": "generated/series03-white-slotted-tusk-mask-kit.png",
+  "sourceReference": "source/73fab9a788735aab373938cffb84ae9c.webp",
+  "referenceId": "series03-white-slotted-tusk-mask-ref",
+  "alphaCutoff": 16,
+  "registrationSpace": "historical-hunter-rig-256x384-bind",
+  "notes": [
+    "Deux accessoires indépendants provenant du portrait : biomask blanc ajouré à défenses et dreadlocks sombres à manchons ivoire. Aucun corps, plastron ou arme supplémentaire n’est inféré de ce seul portrait.",
+    "Les évents longitudinaux, les raccords circulaires à accents rouges, le museau pointu et les matériaux des bagues sont repris. Le kit reconstitue une vue frontale symétrique depuis un trois-quarts : l’angle et la courbure des longues défenses, les incisions et la distribution des dreadlocks diffèrent visiblement. Revers et attaches cachées non attestés ; fidélité 1:1 non certifiée.",
+    "Masque entier et coiffure creuse extraits sans étirement. Masque de 84 pixels de haut, centre X133 et bord inférieur Y101 dans le rig historique ; les deux pièces suivent la tête et restent échangeables séparément."
+  ],
+  "gear": [
+    { "slot": "mask", "name": "Biomask ivoire ajouré à longues défenses", "crop": [119, 7, 688, 860], "registration": { "sourcePivot": [0.5, 1], "targetPivot": [133, 101], "dimension": "height", "size": 84, "rotationDegrees": 0 } },
+    { "slot": "dreads", "name": "Dreadlocks sombres à manchons ivoire et bagues gravées", "crop": [1024, 15, 640, 869], "registration": { "sourcePivot": [0.5, 0], "targetPivot": [133, 21], "dimension": "height", "size": 120, "rotationDegrees": 0 } }
+  ],
+  "weapons": []
+}

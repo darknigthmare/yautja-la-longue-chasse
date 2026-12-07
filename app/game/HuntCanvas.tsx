@@ -2,7 +2,7 @@
 
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
-  producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration,
+  producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone,
   producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
 import { drawUserHunterVariantLayer, hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
@@ -4186,7 +4186,7 @@ function drawProducedArsenalLayer(
   const mounted = boneId === "casterCannon"
     ? multiplyAffine(producedArsenalCasterRegistration(visual,
       relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "casterCannon"),
-      relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontUpper")), fit.registration)
+      relativeBoneMatrix(frame, HUNTER_BIND_FRAME, producedArsenalCasterShoulderBone(visual))), fit.registration)
     : fit.registration;
   return drawRegisteredLayer(context, assets.hunterProducedArsenal[visual.id] ?? null, frame, boneId, {
     alpha: options.alpha,
@@ -4549,7 +4549,7 @@ function hunterWeaponProjectileOrigin(
     const cannon = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "casterCannon");
     return visual?.muzzle
       ? producedArsenalMuzzlePoint(visual, multiplyAffine(cannon, producedArsenalCasterRegistration(visual, cannon,
-        relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontUpper"))))
+        relativeBoneMatrix(frame, HUNTER_BIND_FRAME, producedArsenalCasterShoulderBone(visual)))))
       : frame.anchors.muzzle;
   }
   if (weaponId === "rifle" || weaponId === "energy-rifle" || weaponId === "spear-gun") {
@@ -4779,7 +4779,9 @@ function drawUserHunterInHunt(
   alpha: number,
   reducedMotion: boolean,
 ): boolean {
-  const layers = userHunterVariantLayers(appearance, frame, state.player.maskOn);
+  const producedCaster = loadout.weaponIds.includes("plasma-caster") ? producedArsenalVisualFor(appearance, "plasma-caster") : null;
+  const renderedCasterEntry = producedCaster ? selectedProducedArsenal(appearance, "plasma-caster") : null;
+  const layers = userHunterVariantLayers(appearance, frame, state.player.maskOn, renderedCasterEntry ? [renderedCasterEntry.id] : []);
   if (!layers.length || layers.some(layer => !assets.hunterUserVariants[layer.part.id])) return false;
   frame = retargetUserHunterRigFrame(appearance, frame);
   const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
@@ -4809,7 +4811,7 @@ function drawUserHunterInHunt(
     });
   }
   if (loadout.weaponIds.includes("plasma-caster")) {
-    const caster = producedArsenalVisualFor(appearance, "plasma-caster");
+    const caster = producedCaster;
     if (!producedArsenalCasterIncludesMount(caster)) {
       for (const [imageKey, bone, z] of [["mount", "casterShoulderMount", 56], ["upperArm", "casterUpperArm", 57],
         ["lowerArm", "casterLowerArm", 58], ["yoke", "casterYoke", 59]] as const) {

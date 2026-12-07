@@ -1,0 +1,281 @@
+{
+  "id": "series03-ivory-mask-red-slits",
+  "full": [
+    37,
+    24,
+    417,
+    941
+  ],
+  "body": [
+    471,
+    39,
+    402,
+    923
+  ],
+  "alphaCutoff": 16,
+  "bodyHandSideBoundary": 0.19,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomasque ivoire gravé à fentes rouges",
+      "crop": [
+        992,
+        15,
+        172,
+        212
+      ],
+      "target": [
+        0.335,
+        -0.02,
+        0.33,
+        0.17987916
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks brunes annelées",
+      "crop": [
+        1214,
+        14,
+        222,
+        291
+      ],
+      "target": [
+        0.22,
+        0.048,
+        0.56,
+        0.32217531
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron noir à plaques superposées",
+      "crop": [
+        1067,
+        237,
+        214,
+        306
+      ],
+      "target": [
+        0.28,
+        0.185,
+        0.44,
+        0.27815124
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche en écailles",
+      "crop": [
+        896,
+        264,
+        149,
+        152
+      ],
+      "target": [
+        0.1,
+        0.18,
+        0.25,
+        0.11120076
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière droite en écailles",
+      "crop": [
+        1345,
+        264,
+        147,
+        153
+      ],
+      "target": [
+        0.65,
+        0.18,
+        0.25,
+        0.11280077
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche segmenté",
+      "crop": [
+        921,
+        429,
+        103,
+        178
+      ],
+      "target": [
+        0.035,
+        0.36,
+        0.205,
+        0.168865
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit segmenté",
+      "crop": [
+        1333,
+        429,
+        102,
+        178
+      ],
+      "target": [
+        0.76,
+        0.36,
+        0.205,
+        0.17072066
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "glove-back",
+      "name": "Gant gauche à plaques",
+      "crop": [
+        921,
+        607,
+        103,
+        87
+      ],
+      "target": [
+        0.012,
+        0.5,
+        0.17,
+        0.09454488
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "glove-front",
+      "name": "Gant droit à plaques",
+      "crop": [
+        1333,
+        607,
+        102,
+        87
+      ],
+      "target": [
+        0.815,
+        0.5,
+        0.17,
+        0.09454488
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture sombre à étui",
+      "crop": [
+        1046,
+        525,
+        263,
+        88
+      ],
+      "target": [
+        0.26,
+        0.425,
+        0.48,
+        0.06394698
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Plaque de hanche gauche",
+      "crop": [
+        1020,
+        614,
+        105,
+        177
+      ],
+      "target": [
+        0.23,
+        0.485,
+        0.22,
+        0.16694061
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Plaque de hanche droite",
+      "crop": [
+        1221,
+        613,
+        109,
+        178
+      ],
+      "target": [
+        0.55,
+        0.485,
+        0.22,
+        0.16453593
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière gauche sombre",
+      "crop": [
+        1036,
+        787,
+        93,
+        211
+      ],
+      "target": [
+        0.19,
+        0.72,
+        0.22,
+        0.23041944
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière droite sombre",
+      "crop": [
+        1218,
+        787,
+        94,
+        211
+      ],
+      "target": [
+        0.6,
+        0.72,
+        0.22,
+        0.22506085
+      ],
+      "rotationDegrees": 0
+    }
+  ],
+  "weapons": [
+    {
+      "type": "wristblades",
+      "name": "Longue lame de poignet sombre",
+      "crop": [
+        1397,
+        683,
+        62,
+        275
+      ],
+      "pivot": [
+        0.55,
+        0.9
+      ],
+      "longSideRigPx": 84,
+      "rotationDegrees": 0
+    }
+  ],
+  "notes": [
+    "Kit natif généré depuis la référence du 6 décembre. Masque ivoire gravé, fentes rouges, dreadlocks brunes, plaques noires et lame détachable conservés dans l'adaptation.",
+    "La base porte une sous-combinaison noire opaque permanente. Le visage sous le masque et les jambes absentes de la référence sont reconstruits; les bottes et l'armure inférieure sont des propositions de travail.",
+    "La silhouette et les accessoires sont inspectés, mais les microgravures, proportions et surfaces invisibles exigent une revue artistique. Statut generated-unvalidated; fidélité 1:1 non certifiée.",
+    "Chaque équipement est placé en conservant le rapport largeur/hauteur de sa zone d'extraction; contrôles géométriques et alpha séparés de la validation artistique."
+  ]
+}
