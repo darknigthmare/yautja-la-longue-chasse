@@ -649,6 +649,8 @@ export interface TrophyRecord extends TrophyClaim {
 }
 
 export interface MissionProgress {
+  /** SYS-01: last actually boarded tactical withdrawal; old saves have none. */
+  lastPhysicalRetreatV1?: import("./systems/huntRetreatV1").ConfirmedHuntRetreatV1;
   status: MissionProgressStatus;
   attempts: number;
   completions: number;

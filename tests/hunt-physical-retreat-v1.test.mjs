@@ -144,4 +144,22 @@ test("SYS-01 a physical return delivers a recovered secondary claim without comp
   assert.equal(next.profile.clanMarks, save.profile.clanMarks);
   assert.equal(next.trophies.length, save.trophies.length + 1);
   assert.equal(next.trophies.at(-1).sourceEnemyId, enemy.archetype);
+  assert.equal(next.missionProgress[mission.id].lastPhysicalRetreatV1.secondaryTrophies, 1);
+  assert.equal(next.missionProgress[mission.id].lastPhysicalRetreatV1.encounterRun, 0);
+  assert.equal(next.missionProgress[mission.id].lastPhysicalRetreatV1.anatomicalSpecimens, 0);
+});
+
+test("SYS-01 completed retreat memory validates the exact previous encounter, never invents history", () => {
+  const fact = { at: "2026-12-07T18:35:00.000Z", encounterRun: 0,
+    secondaryTrophies: 2, anatomicalSpecimens: 3, kills: 4, scans: 5 };
+  assert.deepEqual(sys.normalizeConfirmedHuntRetreatV1(fact, 1), fact);
+  for (const [invalid, attempts] of [
+    [null, 1], [fact, 0],
+    [{...fact, encounterRun: 1}, 1],
+    [{...fact, encounterRun: -1}, 2],
+    [{...fact, at: "not-an-iso-date"}, 1],
+    [{...fact, secondaryTrophies: -1}, 1],
+    [{...fact, anatomicalSpecimens: 1.5}, 1],
+    [{...fact, scans: 100001}, 1],
+  ]) assert.equal(sys.normalizeConfirmedHuntRetreatV1(invalid, attempts), null);
 });

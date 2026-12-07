@@ -29,3 +29,12 @@ Le drapeau optionnel `retreatRequestedV1` est enregistré dans le checkpoint exi
 - [ ] Vérifier en navigateur réel la collision, la trame visuelle, le son optionnel et la lecture du HUD sur manette/tactile.
 
 **Reste ouvert sur SYS-01 :** fuite des proies entre régions/planètes, conservation d'une cible vivante hors écran, chasse rivale, observation différée de témoins et cinématiques spécifiques au repli. Aucun sprite inédit ou certification 1:1 dans ce lot.
+
+## Prolongement R2 — mémoire persistante d'une extraction partielle
+
+La progression de chaque mission peut conserver une unique **mémoire du dernier repli effectivement confirmé** : date ISO, index de tentative, nombre de trophées secondaires et de prélèvements physiquement ramenés, scans et victimes constatés. Cette trace apparaît au prochain briefing, dans la langue du chasseur. Elle n'est ni une preuve que l'ennemi connaît son identité, ni une assertion que l'Apex est encore vivant : un boss peut avoir été vaincu mais non prélevé.
+
+- Aucune mémoire n'est créée par l'abandon direct, une mort, une ancienne sauvegarde ou une mission d'une autre nature.
+- La fiche est bornée et validée contre le compteur d'essais de la campagne ; une archive forgée, un index futur ou un montant négatif est rejeté.
+- Le journal conserve la dernière extraction confirmée après d'autres tentatives, sans récompenser à nouveau le joueur.
+- Cette persistance est un premier socle pour de futurs comportements d'IA, **pas** une simulation de proie fuyarde interplanétaire ni une validation de navigateur.
