@@ -33,11 +33,15 @@ export interface OwnershipRowV1 {
   location: string;
   right: "recruited" | "owned" | "residence" | "collective-access" | "inactive-agreement";
   source: string;
+  provenance?: string;
+  progress?: string;
 }
 
 const row = (kind: OwnershipKindV1, id: string, name: string, state: string,
-  location: string, right: OwnershipRowV1["right"], source: string): OwnershipRowV1 =>
-  ({ kind, id, name, state, location, right, source });
+  location: string, right: OwnershipRowV1["right"], source: string,
+  provenance?: string, progress?: string): OwnershipRowV1 =>
+  ({ kind, id, name, state, location, right, source,
+    ...(provenance ? {provenance} : {}), ...(progress ? {progress} : {}) });
 
 export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
   const result: OwnershipRowV1[] = [];
@@ -59,8 +63,15 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       const location = member?.installation
         ? (member.installation.host.kind === "clan" ? "Clan Ship" : shipForId(member.installation.host.shipId).name)
         : "Réseau des compagnons";
+      const contact = residence.state?.contacts.find(entry => entry.id === definition.id);
+      const loyalty = residence.state?.loyalty?.find(entry => entry.id === definition.id);
+      const provenance = definition.source === "clan" ? "Contrats de bord et accord du clan" :
+        definition.source === "triad" ? "Recrutement de la triade" :
+          contact?.proof ? "Accord après chasse " + contact.proof.missionId :
+            "Accord reconnu, dossier à retrouver";
       result.push(row(kind, definition.id, definition.name, state, location,
-        inactive ? "inactive-agreement" : "recruited", "companionResidence"));
+        inactive ? "inactive-agreement" : "recruited", "companionResidence", provenance,
+        loyalty ? "Loyauté " + loyalty.chapterIndex + "/6 · " + loyalty.status : "Loyauté non enregistrée"));
     }
   }
 
@@ -70,7 +81,10 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       hound.condition === "wounded" ? "Blessé · soins au chenil" :
       hound.id === hounds.activeHoundId ? "Sélectionné pour la chasse" : "Disponible";
     result.push(row("hound", hound.id, hound.name, state,
-      "Chenil des Pisteurs · CITY-28", "owned", "huntingHoundsV147"));
+      "Chenil des Pisteurs · CITY-28", "owned", "huntingHoundsV147",
+      "Identité source " + (hound.catalogueId ?? "inconnue") +
+        " · voie d'obtention non conservée par V147",
+      "Lien " + hound.bond + "/100"));
   }
 
   const mounts = inspectMountsV153(save.mountsV153, save.createdAt);
@@ -78,7 +92,10 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
     const name = mobilityDefinition(mount.id)?.name ?? mount.id;
     const state = mount.injury >= 50 ? "Blessé · entraînement suspendu" :
       mount.fatigue >= 80 ? "Épuisé · repos nécessaire" : "Adopté · lien " + mount.bond + "/100";
-    result.push(row("mount", mount.id, name, state, "Écurie / aire des convois", "owned", "mountsV153"));
+    result.push(row("mount", mount.id, name, state, "Écurie / aire des convois", "owned", "mountsV153",
+      mount.proof.kind === "tournament" ? "Tournoi et épreuve enregistrés" :
+        "Épreuves de confiance et adoption enregistrées",
+      "Lien " + mount.bond + "/100 · fatigue " + mount.fatigue + "/100 · séances " + mount.sessions));
   }
 
   const machines = inspectMobilityLedger(save.mobilityV1, save.createdAt);
@@ -87,14 +104,27 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
     const deployed = machines.state?.active?.modelId === machine.id && !machines.state.active.loaned;
     const state = deployed ? "En sortie" : machine.condition < 25 || machine.energy < 10
       ? "Entretien nécessaire" : "Au garage";
-    result.push(row("vehicle", machine.id, name, state, "Garage des Forges", "owned", "mobilityV1"));
+    const origin = machine.acquiredBy === "purchase" ? "Achat enregistré aux Forges" :
+      machine.id === "clan_hoverbike" && machines.state?.serpentHuntRewardV1?.fulfillment === "granted-bike"
+        ? "Récompense unique de Sevrak" :
+      machine.id === "scout_grav_sled" ? "Remise de formation" :
+      machine.id === "sand_skimmer" ? "Mission des dunes et trophée" :
+      machine.id === "trophy_carrier" ? "Salle des trophées agrandie" :
+        "Récompense de quête, source détaillée non conservée";
+    const coolingReceipt = machine.id === "clan_hoverbike" && !!machines.state?.forgeCoolingRewardV1;
+    result.push(row("vehicle", machine.id, name, state, "Garage des Forges", "owned", "mobilityV1",
+      origin + (coolingReceipt ? " · échangeur récupéré à la livraison" : ""),
+      "Modules " + Object.values(machine.upgrades).reduce((sum,n) => sum + n,0) +
+        "/12 · état " + Math.round(machine.condition) + "%"));
   }
 
   const ownedShip = shipReceiptV161(save);
   if (ownedShip.status === "owned" && ownedShip.receipt) {
     result.push(row("personal-ship", ownedShip.receipt.instanceId,
       shipForId(ownedShip.receipt.shipId).name, "Droits confirmés",
-      "Chantier naval / hangar personnel", "owned", "shipAcquisitionV89"));
+      "Chantier naval / hangar personnel", "owned", "shipAcquisitionV89",
+      "Remise des droits et entrée au chantier V89/V161",
+      "Coque personnelle " + ownedShip.receipt.instanceId));
   }
 
   // A Clan Ship remains a collective vessel: docking/mandate grant access or
@@ -106,7 +136,9 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
     result.push(row("clan-ship", "avp-clan-mothership", "Clan Ship · vaisseau collectif",
       ops.state?.mandateAccepted ? "Mandat de service confirmé" :
         hull.state?.pledge ? "Projet de coque en consultation" : "Accès au vaisseau du clan",
-      "Vaisseau-mère de clan", "collective-access", "clanShipDocking"));
+      "Vaisseau-mère de clan", "collective-access", "clanShipDocking",
+      "Accès collectif, non propriété privée",
+      "Contrats de bord : " + (ops.state?.completedContracts.length ?? 0)));
   }
 
   const houses = normalizeResidenceV149(save.residenceV149);
@@ -115,7 +147,9 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
     if (!house) continue;
     result.push(row("house", house.id, house.title,
       houses.activeResidenceId === id ? "Résidence active" : "Droit local acquis",
-      house.regionId, "residence", "residenceV149"));
+      house.regionId, "residence", "residenceV149",
+      "Droit local après mission de seuil : " + house.mission.title,
+      "Respect local : " + (houses.respect[house.communityId] ?? 0) + "/100"));
   }
 
   // The result is a view, not a way to mutate any of these systems.
