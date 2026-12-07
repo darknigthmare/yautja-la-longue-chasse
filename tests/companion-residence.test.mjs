@@ -296,6 +296,10 @@ test('rare champions may finish loyalty independently; no rank, marks, ship or h
   }
   assert.equal(save.companionResidence.loyalty[0].status,'independent');
   assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
+  assert.match(residence.expeditionBoardingIssue(save,id,SHIP),/indépendante/,
+    'an autonomous ally no longer accepts ordinary squad orders');
+  assert.equal(residence.registerInstalledExpeditionCrew(save,id,SHIP),null,
+    'an independent hunter cannot be assigned back by an old saved berth');
   assert.equal(save.profile.rankId,'elite','no promotion by loyalty');
   assert.equal(save.expeditionRoster.members.filter(m=>m.id===id).length,1,'no clone');
   assert.equal(save.mobilityV1?.owned?.some(vehicle=>vehicle.id==='blade_fighter_viper')??false,false);
