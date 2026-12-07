@@ -15,7 +15,6 @@ const buildInput = (source, resolveDir, sourcefile) => build({
 const gameDir = fileURLToPath(new URL("../app/game/", import.meta.url));
 const standalone = await buildInput('export * from "./systems/huntPreyContinuityV1";',
   gameDir, fileURLToPath(new URL("../app/game/hunt-prey-qa-r3.tsx", import.meta.url)));
-const moduleObject = { exports: {} };
 const runtime = compiled => {
   const x = { exports: {} };
   runInNewContext(compiled, { module: x, exports: x.exports, require: createRequire(import.meta.url),
