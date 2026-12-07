@@ -133,6 +133,7 @@ import { galacticYearAfterArrivalsV1, temporalDepartureWarningV1, temporalDepart
   temporalConsentForTripV1, temporalConsentMatchesV1, temporalWarningFingerprintV1,
   type TemporalDepartureWarningV1, type TemporalConsentV1 } from './systems/temporalDepartureWarningV1';
 import TemporalDepartureDialogV1 from './TemporalDepartureDialogV1';
+import { urgentTemporalCompanionsV1 } from './systems/temporalCompanionCountdownV1';
 import { inspectSpaceRoutesV159 } from './systems/spaceRoutesV159';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
@@ -5747,6 +5748,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return () => document.removeEventListener("keydown", onBack);
   }, [screen, settingsOpen, menuBack, warHeroOwnsInput, spaceTravelFightingV1]);
   const temporalDecisionOpen = Boolean(pendingTemporalRouteV1 || pendingTemporalProgressionV1);
+  const rankChronologyAlertV1 = screen==="clan-chronicle"
+    ? urgentTemporalCompanionsV1(save) : [];
   // The controller must be scoped to this ALERT dialog on map and in clan
   // chronicle, never to buttons behind the film-departure confirmation.
   const menuGamepadEnabled = temporalDecisionOpen || Boolean(archiveRecoveryIssue) ||
@@ -6098,6 +6101,25 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "clan-chronicle" && (
         <section className="screen panel-screen" inert={settingsOpen || temporalDecisionOpen}>
           <div className="screen-safe">
+            {!!rankChronologyAlertV1.length && <aside data-rank-temporal-preview-v1
+              style={{padding:14,margin:"8px 0 16px",background:"#242822",
+                border:"1px solid #b79d68",borderRadius:8,color:"#ece0be"}}>
+              <strong>Époque et rang · {rankChronologyAlertV1.length} compagnon(s) historique(s) concerné(s)</strong>
+              <p>Les rites de rang disponibles actuellement n'avancent pas automatiquement l'année.
+                Mais le prochain voyage interstellaire peut faire partir les chasseurs ci-dessous.
+                Termine leurs contrats de loyauté et les dialogues en attente avant de franchir leur échéance.</p>
+              <ul>{rankChronologyAlertV1.map(item=><li key={item.id}
+                data-rank-temporal-companion={item.id}>
+                <strong>{item.name}</strong> — {item.film} ({item.departureYear}) :
+                {" "}{item.arrivalsRemaining===0?"échéance déjà atteinte":
+                  item.arrivalsRemaining===1?"dernier voyage avant départ":
+                  item.arrivalsRemaining+" voyages restants"} ;
+                {" "}loyauté {item.loyaltyChapter}/{item.loyaltyTotal}.
+                <span style={{display:"block",fontSize:12}}>{item.nextAction}</span>
+              </li>)}</ul>
+              <p>La confirmation obligatoire Annuler / Confirmer apparaît avant un voyage dangereux.
+                Un futur rang ou une mission modifiant réellement l'année devra respecter le même contrôle.</p>
+            </aside>}
             <Suspense fallback={<DeferredGameScreen />}>
               <ClanChroniclePanel save={save} onGameReserveV66={openGameReserveV66} onClose={() => go(chronicleReturnScreen)}
                 reserveSurveyPanel={<ReserveSurveyPanel save={save} onOrder={orderReserveSurvey}
