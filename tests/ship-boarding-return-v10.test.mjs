@@ -153,3 +153,22 @@ test("new original ship classes preserve distinct physical return routes",()=>{
     assert.equal(escape.shipEscapeTimeLimitV9(b.interior,"furtif")>=38,true);
   }
 });
+
+
+test("actual acquired player ship asset is used for the departure film, not a stolen enemy or invented hull",()=>{
+  const client=fs.readFileSync("app/game/GameClient.tsx","utf8");
+  const handoff=fs.readFileSync("app/game/SpaceTravelBoardingHandoffV1.tsx","utf8");
+  const board=fs.readFileSync("app/game/ShipBoardingV1.tsx","utf8");
+  const exit=fs.readFileSync("app/game/ShipBoardingEscapeV9.tsx","utf8");
+  const styles=fs.readFileSync("app/game/ShipBoardingEscapeV9.module.css","utf8");
+  assert.match(client,/personalShipId: spacePersonalShipV159\(save\)\.owned/);
+  assert.match(handoff,/"personalShipId"/);
+  assert.match(board,/personalShipId=\{props\.personalShipId\}/);
+  assert.match(exit,/shipTopAssetPath\(confirmedHull\)/);
+  assert.match(exit,/data-personal-hull-v10=/);
+  assert.match(exit,/personalHullImageFailed/);
+  assert.match(styles,/personalHullArtV10/);
+  // The existing V13 artwork is a material source in the real repository,
+  // not a generated URI or a hard-coded stand-in for historical ownership.
+  assert(fs.existsSync("public/game/ships/v13/classic-predator-spaceship-top.webp"));
+});
