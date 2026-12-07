@@ -3679,6 +3679,18 @@ function resultFor(
             health: state.player.health, maxHealth: state.player.maxHealth,
             energy: state.player.energy, maxEnergy: state.player.maxEnergy,
           },
+          // These exact survivors remain where the hunt left them. The V3
+          // return engine may present these opponents as checkpoint contacts;
+          // it must NOT respawn a dead enemy or award a second trophy.
+          boardingHostilesV3: state.enemies
+            .filter(enemy => enemy.active && enemy.alive && !enemy.boss && enemy.health > 0)
+            .map(enemy => ({
+              id: enemy.id, kind: enemy.kind, archetype: enemy.archetype,
+              x: enemy.x + enemy.width / 2,
+              health: enemy.health, maxHealth: enemy.maxHealth, damage: enemy.damage,
+            }))
+            .sort((a, b) => a.x - b.x)
+            .slice(0, 30),
         } : {}),
     insertionOutcome: state.insertion ? huntInsertionOutcome(state.insertion, state.insertionRunId) : undefined,
     ...(state.houndFieldV147 ? { houndV147: houndHuntReportFromFieldV147(state.houndFieldV147) } : {}),

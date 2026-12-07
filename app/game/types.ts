@@ -604,6 +604,17 @@ export interface MissionResult {
   boardingExitVitalsV2?: {
     health: number; maxHealth: number; energy: number; maxEnergy: number;
   };
+  /** V3 only: living, active hostiles positioned on the *actual* boarding
+   * hull when the outbound hunt concluded. Never invents actors or loot. */
+  boardingHostilesV3?: {
+    id: string;
+    kind: "human" | "beast" | "yautja";
+    archetype: string;
+    x: number;
+    health: number;
+    maxHealth: number;
+    damage: number;
+  }[];
   /** Actual companion extraction, bound to the live mission lease. */
   insertionOutcome?: import("./systems/huntInsertion").HuntInsertionOutcome;
   missionId: MissionId;

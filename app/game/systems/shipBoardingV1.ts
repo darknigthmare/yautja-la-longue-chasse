@@ -54,6 +54,8 @@ export interface ShipBoardingResultV1 {
   hostileAlertsV2?: number;
   /** Actual health and energy at completion of the boarded-hull HuntCanvas. */
   exitVitalsV2?: MissionResult["boardingExitVitalsV2"];
+  /** Actual survivors from the outbound side-view simulation; no extra enemies. */
+  survivingHostilesV3?: MissionResult["boardingHostilesV3"];
 }
 
 export interface ShipBoardingRequestV1 {
@@ -558,8 +560,17 @@ export function shipBoardingOutcomeV1(
     Number.isFinite(v.energy) && Number.isFinite(v.maxEnergy) &&
     v.maxHealth > 0 && v.maxEnergy > 0 && v.health >= 0 && v.energy >= 0 &&
     v.health <= v.maxHealth && v.energy <= v.maxEnergy ? { exitVitalsV2: { ...v } } : {};
-  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts, ...vitals };
-  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts, ...vitals };
+  const survivors = Array.isArray(missionResult?.boardingHostilesV3)
+    ? { survivingHostilesV3: missionResult.boardingHostilesV3.filter(enemy =>
+      enemy && typeof enemy.id === "string" && enemy.id.length > 0 && enemy.id.length <= 160 &&
+      typeof enemy.archetype === "string" && enemy.archetype.length <= 100 &&
+      ["human", "beast", "yautja"].includes(enemy.kind) &&
+      Number.isFinite(enemy.x) && enemy.x >= 0 &&
+      Number.isFinite(enemy.health) && Number.isFinite(enemy.maxHealth) &&
+      enemy.maxHealth > 0 && enemy.health > 0 && enemy.health <= enemy.maxHealth &&
+      Number.isFinite(enemy.damage) && enemy.damage >= 0).slice(0, 30) } : {};
+  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts, ...vitals, ...survivors };
+  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts, ...vitals, ...survivors };
 }
 
 /** The two boarding results of the piloted space battle (structural: that module is owned elsewhere). */
