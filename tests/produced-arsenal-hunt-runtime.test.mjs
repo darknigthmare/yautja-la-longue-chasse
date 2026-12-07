@@ -7,14 +7,23 @@ import ts from "typescript";
 import { build } from "esbuild";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
+const batchModels = new Set(JSON.parse(await readFile(root + "production/modular-weapons-20261207/spec.json", "utf8")).weapons.map(entry => entry.id));
 const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/modularWeapons.ts";
+    export { hunterAppearanceHasMask } from "./app/game/userHunterVariants.ts";
+    export { heavyHitPieceV146 } from "./app/game/systems/hunterCustomizationV146.ts";
+    export { armorWearPieceIsWornV172 } from "./app/game/hunterArmorWearV172.ts";
+    export { isTrophyExtractionProtected } from "./app/game/systems/trophyRitual.ts";
     export { WEAPONS, WEAPON_BY_ID, GEAR_BY_ID } from "./app/game/data.ts";
     export { effectiveWeaponStats, effectiveArmorStats, effectiveGearStats, createArsenalRuntime,
       useGearSlot as activateArsenalGearSlot, tickArsenalRuntime, removeGearEffect } from "./app/game/systems/arsenal.ts";
     export * from "./app/game/systems/huntSystems.ts";
+    export * from "./app/game/systems/weaponModelGameplay.ts";
+    export { stepHuntPlasmaLock } from "./app/game/systems/huntPlasmaTargeting.ts";
     export * from "./app/game/systems/huntMeleeCombat.ts";
+    export { resolvePlatformMotion } from "./app/game/systems/platformCollision.ts";
     export { multiplyAffine, relativeBoneMatrix, solveHunterRig, HUNTER_RIG_CANVAS } from "./app/game/hunterRig.ts";
     export { huntStructuralBarrierV94 } from "./app/game/systems/huntStructuralBarrierV94.ts";
     export { OSERIS_VERTICAL_BOUNDS, PILOT_MISSION_ID } from "./app/game/systems/metroidvaniaPilot.ts";
@@ -25,6 +34,7 @@ const m = await import("data:text/javascript;base64," + Buffer.from(bundle.outpu
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = [
+  "GRAVITY",
   "HUNTER_HAND_WEAPON_PIVOT", "HUNTER_GEAR_SLOT_OFFSETS", "equippedWeapon", "selectedHandWeapon",
   "producedArsenalRuntimeVisuals", "queueProducedArsenalRuntime", "drawProducedArsenalLayer",
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterBeltLoadout", "drawHunterProjectile", "hunterInitialMaskState", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim",
@@ -32,6 +42,7 @@ const names = [
   "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",
   "nearestActiveEnemy", "trapPositionForEffect", "revealWithinEffect", "activateGearSlot", "updateHuntTraps",
+  "updateReconDrone", "updatePlayerWeaponMechanics", "interruptPlayerWeapons", "hurtPlayer", "trophyExtractionProtected",
 ];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
@@ -47,7 +58,7 @@ const bindFrame = m.solveHunterRig({ pose: "idle", facing: 1, phase: 0, aimAngle
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
 const overlaps = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
 
-function nativeRuntime() {
+function nativeRuntime(options = {}) {
   const messages = [], sounds = [], hits = [], draws = [], rigAimAngles = [];
   const context = {
     ...m, clamp, overlaps, HUNTER_BIND_FRAME: bindFrame, VIEW_HEIGHT: 720, ACHERON_VACUUM_MISSION: "special-vacuum",
@@ -61,9 +72,9 @@ function nativeRuntime() {
       enemy.health -= damage;
       if (enemy.health <= 0) enemy.alive = false;
     },
-    hurtPlayer: (state, damage) => { state.player.health -= damage; },
     isHeld: (input, action) => input.held?.has(action) ?? false,
-    stepHuntPlasmaLock() { throw new Error("a hand weapon must not acquire the shoulder-caster lock"); },
+    stepHuntPlasmaLock: options.allowPlasmaLock ? m.stepHuntPlasmaLock
+      : () => { throw new Error("a hand weapon must not acquire the shoulder-caster lock"); },
     solvePlayerRigFrame: (_state, _player, handAim, wristAim) => {
       rigAimAngles.push(handAim);
       return m.solveHunterRig({ pose: "idle", phase: 0, facing: _player.facing,
@@ -84,7 +95,7 @@ function fixture(weaponId = "rifle") {
   const inventory = { weaponUpgrades: Object.fromEntries(m.WEAPONS.map(weapon => [weapon.id, 0])), armorUpgrades: { hunter: 0 } };
   const state = {
     elapsed: 10, phase: "target", screenShakeEnabled: false, screenShake: 0,
-    trophyExtracting: false, trophyVictory: null, cameraX: 0, cameraY: 0,
+    trophyExtracting: false, trophyVictory: null, trophyClaim: null, cameraX: 0, cameraY: 0, damageTaken: 0,
     energyWeaponsLocked: false, plasmaLock: null, nextProjectileId: 1, projectiles: [],
     enemies: [], boss: { active: false, alive: false }, brokenPillarIds: new Set(),
     world: { missionId: "ordinary", width: 2000, floorY: 700, covers: [], platforms: [] },
@@ -537,4 +548,281 @@ test("native thrown sprites and selected caster effects render without borrowing
   runtime.drawHunterProjectile(context, f.state, {}, bank, projectile("rifle"));
   assert.equal(commands.filter(command => command[0] === "drawImage").length, 0);
   assert.ok(commands.some(command => command[0] === "lineTo"));
+});
+
+test("the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change", () => {
+  const runtime = nativeRuntime(), f = fixture("rifle");
+  const appearance = { producedArsenalSelections: { rifle: "broken-tusk-rifle-neca" } };
+  for (let shot = 0; shot < 4; shot++) {
+    f.state.player.weaponCooldown = 0;
+    runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+  }
+  assert.equal(f.state.projectiles.length, 4); assert.equal(f.state.player.weaponAmmo[1], 20);
+  f.state.player.weaponCooldown = 0;
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+  assert.equal(f.state.projectiles.length, 4); assert.equal(f.state.player.weaponAmmo[1], 20);
+  assert.ok(runtime.messages.at(-1).includes("Rechargement engagé"));
+  assert.equal(f.state.player.weaponMechanics.models["broken-tusk-rifle-neca"].reloadRemainingSeconds, 1.8);
+  runtime.selectWeaponSlot(f.state, f.loadout, 0, appearance);
+  assert.equal(f.state.player.weaponMechanics.models["broken-tusk-rifle-neca"].reloadRemainingSeconds, 0);
+  runtime.selectWeaponSlot(f.state, f.loadout, 1, appearance);
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 1.8,
+    { "broken-tusk-rifle-neca": 20 });
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+  assert.equal(f.state.projectiles.length, 5); assert.equal(f.state.player.weaponAmmo[1], 19);
+});
+
+test("the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch", () => {
+  const runtime = nativeRuntime(), f = fixture("wrist-cannon");
+  for (let shot = 0; shot < 4; shot++) {
+    f.state.player.weaponCooldown = 0;
+    runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory);
+  }
+  assert.equal(f.state.projectiles.length, 4);
+  const energy = f.state.player.energy;
+  f.state.player.weaponCooldown = 0;
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory);
+  assert.equal(f.state.projectiles.length, 4); assert.equal(f.state.player.energy, energy);
+  assert.match(runtime.messages.at(-1), /surchauffe/);
+  runtime.selectWeaponSlot(f.state, f.loadout, 0);
+  runtime.selectWeaponSlot(f.state, f.loadout, 1);
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory);
+  assert.equal(f.state.projectiles.length, 4);
+  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 3);
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory);
+  assert.equal(f.state.projectiles.length, 5); assert.ok(f.state.player.energy < energy);
+});
+
+test("the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition", () => {
+  const runtime = nativeRuntime({ allowPlasmaLock: true }), shield = fixture("wrist-shield");
+  runtime.playerWeapon(shield.state, shield.mission, shield.loadout, shield.inventory);
+  assert.equal(shield.state.projectiles.length, 0);
+  assert.equal(shield.state.player.weaponMechanics.shieldRemainingSeconds, 1.4);
+  assert.equal(shield.state.player.energy, 96); assert.equal(shield.state.player.stamina, 95);
+  runtime.selectWeaponSlot(shield.state, shield.loadout, 0);
+  assert.equal(shield.state.player.weaponMechanics.shieldRemainingSeconds, 0);
+
+  const arm = fixture("plasma-caster");
+  arm.loadout.weaponIds = ["articulated-arm", "plasma-caster"];
+  arm.state.player.activeWeaponSlot = 0;
+  runtime.playerWeapon(arm.state, arm.mission, arm.loadout, arm.inventory);
+  assert.equal(arm.state.projectiles.length, 0); assert.equal(arm.state.player.energy, 97);
+  assert.equal(arm.state.player.weaponMechanics.stabilizerRemainingSeconds, 8);
+  runtime.selectWeaponSlot(arm.state, arm.loadout, 1);
+  assert.equal(arm.state.player.weaponMechanics.stabilizerRemainingSeconds, 8);
+  arm.state.player.weaponCooldown = 0;
+  const normal = fixture("plasma-caster");
+  const target = { ...prey("lock", 500, 140), width: 70, height: 100 };
+  normal.state.enemies = [{ ...target }]; arm.state.enemies = [{ ...target }];
+  const input = { held: new Set(["aim"]), gamepadHeld: new Set(), pointerScreen: { x: 535, y: 180 } };
+  runtime.updateAimState(normal.state, input, normal.loadout, 0.1, normal.inventory, { biomaskId: "jungle" });
+  runtime.updateAimState(arm.state, input, arm.loadout, 0.1, arm.inventory, { biomaskId: "jungle" });
+  assert.ok(normal.state.plasmaLock?.progress > 0);
+  assert.ok(arm.state.plasmaLock.progress > normal.state.plasmaLock.progress);
+});
+
+test("deferred burst projectiles cannot hit during their delay or paused time", () => {
+  const runtime = nativeRuntime(), f = fixture("rifle");
+  const shot = projectile("rifle", { x: 0, y: 50, launchDelaySeconds: 0.16 });
+  f.state.projectiles = [shot]; f.state.enemies = [prey("delayed-target", 30)];
+  runtime.updateProjectiles(f.state, f.mission, 0);
+  assert.equal(shot.launchDelaySeconds, 0.16); assert.equal(runtime.hits.length, 0);
+  runtime.updateProjectiles(f.state, f.mission, 0.1);
+  assert.equal(runtime.hits.length, 0); assert.equal(shot.x, 0);
+  runtime.updateProjectiles(f.state, f.mission, 0.11);
+  assert.equal(runtime.hits.length, 1); assert.equal(f.state.projectiles.length, 0);
+  const cancelled = projectile("rifle", { launchDelaySeconds: 0.1 });
+  f.state.projectiles = [cancelled]; f.state.phase = "dead";
+  runtime.updateProjectiles(f.state, f.mission, 0.02);
+  assert.equal(f.state.projectiles.length, 0);
+});
+
+test("real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy", () => {
+  for (const [incomingX, reserve, health, energy, guard] of [
+    [500, 100, 95, 78, true], [100, 100, 50, 96, true], [undefined, 100, 50, 96, true], [500, 8, 60, 0, false],
+  ]) {
+    const runtime = nativeRuntime(), f = fixture("wrist-shield");
+    f.state.player.energy = reserve;
+    runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory);
+    runtime.hurtPlayer(f.state, 50, f.mission, incomingX);
+    assert.equal(f.state.player.health, health);
+    assert.equal(f.state.player.energy, energy);
+    assert.equal(f.state.damageTaken, 100 - health);
+    assert.equal(f.state.player.weaponMechanics.shieldRemainingSeconds > 0, guard);
+  }
+});
+
+test("the actual recon drone deploys without a projectile, reveals only visible prey, pauses and returns", () => {
+  const runtime = nativeRuntime(), f = fixture("recon-drone"), appearance = {};
+  const visible = prey("visible", 500, 300), covered = prey("covered", 740, 300),
+    walled = prey("wall", 400, 100), far = prey("far", 1300, 300), dead = { ...prey("dead", 510, 300), alive: false };
+  f.state.enemies = [visible, covered, walled, far, dead];
+  f.state.world.covers = [{ id: "pillar", x: 620, y: 200, width: 40, height: 200, protection: 1 }];
+  f.state.world.platforms = [{ id: "wall", x: 390, y: 210, width: 40, height: 30, collision: "solid" }];
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+  assert.equal(f.state.projectiles.length, 0); assert.equal(f.state.player.energy, 82);
+  assert.equal(f.state.player.weaponMechanics.droneRemainingSeconds, 6);
+  runtime.updateReconDrone(f.state, f.loadout, appearance, 0);
+  assert.equal(visible.scanned, undefined);
+  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 0.4);
+  runtime.updateReconDrone(f.state, f.loadout, appearance, 0.4);
+  assert.equal(visible.scanned, true);
+  for (const enemy of [covered, walled, far, dead]) assert.equal(enemy.scanned, undefined, enemy.id);
+  for (const enemy of f.state.enemies) assert.equal(enemy.health, 1000, enemy.id);
+  assert.equal(f.state.player.energy, 82); assert.equal(runtime.hits.length, 0);
+  const newcomer = prey("newcomer", 520, 340); f.state.enemies.push(newcomer);
+  runtime.selectWeaponSlot(f.state, f.loadout, 0, appearance);
+  assert.equal(f.state.player.weaponMechanics.droneRemainingSeconds, 5.6);
+  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 1.1);
+  runtime.updateReconDrone(f.state, f.loadout, appearance, 1.1);
+  assert.equal(newcomer.scanned, undefined);
+  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 0.1);
+  runtime.updateReconDrone(f.state, f.loadout, appearance, 0.1);
+  assert.equal(newcomer.scanned, true);
+  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 4.4);
+  assert.equal(f.state.player.weaponMechanics.droneRemainingSeconds, 0);
+  assert.equal(f.state.player.weaponMechanics.droneModelId, null);
+  assert.equal(f.state.projectiles.length, 0);
+  const cancelled = fixture("recon-drone");
+  runtime.playerWeapon(cancelled.state, cancelled.mission, cancelled.loadout, cancelled.inventory, appearance);
+  cancelled.state.phase = "dead";
+  runtime.updateReconDrone(cancelled.state, cancelled.loadout, appearance, 0);
+  assert.equal(cancelled.state.player.weaponMechanics.droneRemainingSeconds, 0);
+});
+
+test("pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment", () => {
+  const runtime = nativeRuntime(), f = fixture("rifle");
+  const rifle = m.resolveWeaponModelGameplay("rifle", "broken-tusk-rifle-neca");
+  const cannon = m.resolveWeaponModelGameplay("wrist-cannon", "assassin-wrist-cannon");
+  let mechanics = m.requestWeaponMechanismFire(undefined, cannon, -1).state;
+  mechanics = m.selectWeaponMechanism(mechanics, rifle, 10);
+  mechanics.models[rifle.modelId].magazineRemaining = 0;
+  mechanics = m.requestWeaponMechanismFire(mechanics, rifle, 10).state;
+  f.state.player.weaponMechanics = mechanics; f.state.player.weaponChargeSeconds = 1.2;
+  const ammo = [...f.state.player.weaponAmmo], heat = mechanics.models[cannon.modelId].heat;
+  runtime.interruptPlayerWeapons(f.state);
+  assert.equal(f.state.player.weaponChargeSeconds, 0);
+  assert.equal(f.state.player.weaponMechanics.models[rifle.modelId].reloadRemainingSeconds, 0);
+  assert.equal(f.state.player.weaponMechanics.models[rifle.modelId].magazineRemaining, 0);
+  assert.equal(f.state.player.weaponMechanics.models[cannon.modelId].heat, heat);
+  assert.deepEqual(f.state.player.weaponAmmo, ammo);
+  const drone = fixture("recon-drone");
+  runtime.playerWeapon(drone.state, drone.mission, drone.loadout, drone.inventory);
+  drone.state.projectiles = [projectile("rifle", { id: 1, launchDelaySeconds: 0.1 }), projectile("rifle", { id: 2 })];
+  runtime.interruptPlayerWeapons(drone.state, true);
+  assert.equal(drone.state.player.weaponMechanics.droneRemainingSeconds, 0);
+  assert.equal(drone.state.projectiles.length, 1); assert.equal(drone.state.projectiles[0].id, 2);
+});
+
+test("a ranged hunter extends the selected backup blades during melee startup and damages only after deployment", () => {
+  const runtime = nativeRuntime(), f = fixture("plasma-caster");
+  const appearance = { producedArsenalSelections: { wristblades: "alpha-wrist-blades" } };
+  const blade = m.resolveWeaponModelGameplay("wristblades", "alpha-wrist-blades");
+  let mechanics = m.selectWeaponMechanism(undefined, blade, -1);
+  mechanics = m.selectWeaponMechanism(mechanics, m.resolveWeaponModelGameplay("plasma-caster"), -1);
+  f.state.player.weaponMechanics = m.tickWeaponMechanics(mechanics, 1);
+  assert.equal(f.state.player.weaponMechanics.models[blade.modelId].deployment, 0);
+  f.state.enemies = [prey("close", 415, 380)];
+  runtime.playerMelee(f.state, f.mission, f.loadout, f.inventory, appearance);
+  assert.equal(f.state.player.melee.phase, "startup");
+  assert.equal(f.state.player.melee.profile.modelId, blade.modelId);
+  assert.equal(f.state.player.melee.profile.deploymentSeconds, blade.deploySeconds);
+  for (let frame = 0; frame < 20 && runtime.hits.length === 0; frame++) {
+    runtime.updatePlayerWeaponMechanics(f.state, f.loadout, appearance, 0.02);
+    runtime.updatePlayerMeleeCombat(f.state, f.mission, 0.02);
+    if (frame < 7) assert.equal(runtime.hits.length, 0);
+  }
+  assert.equal(runtime.hits.length, 1);
+  assert.equal(f.state.player.weaponMechanics.models[blade.modelId].deployment, 1);
+  assert.equal(f.state.player.activeWeaponSlot, 1, "backup melee never changes the chosen ranged slot");
+});
+
+test("the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark", () => {
+  const runtime = nativeRuntime(), f = fixture("wrist-gauntlet");
+  const selected = { producedArsenalSelections: { "wrist-gauntlet": "jotun-shock-gauntlet-phg" } };
+  assert.equal(m.selectedProducedArsenal(selected, "wrist-gauntlet").id, "jotun-shock-gauntlet-phg");
+  Object.assign(f.state.player, { x: 0, y: 0, width: 256, height: 384 });
+  const frame = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0, wristAimAngle: 0 });
+  const origin = runtime.hunterWeaponProjectileOrigin(frame, "wrist-gauntlet", 0, selected);
+  assert.ok(m.producedArsenalVisualFor(selected, "wrist-gauntlet").muzzle, "the sonic cone owns an inspected emitter on its master");
+  const target = prey("front", origin.x + 80, origin.y - 10), rear = prey("rear", origin.x - 80, origin.y - 10),
+    outside = prey("outside", origin.x + 80, origin.y - 180), blocked = prey("blocked", origin.x + 240, origin.y - 10),
+    far = prey("far", origin.x + 320, origin.y - 10);
+  f.state.world.covers = [{ id: "barrier", x: origin.x + 140, y: origin.y - 100, width: 30, height: 200, protection: 1 }];
+  f.state.enemies = [target, rear, outside, blocked, far];
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, selected);
+  assert.equal(f.state.projectiles.length, 0); assert.equal(f.state.player.energy, 86);
+  assert.ok(target.health < 1000); assert.ok(target.restrainedUntil > f.state.elapsed);
+  assert.equal(target.pendingAttackId, null); assert.equal(target.telegraph, 0);
+  assert.ok(target.knockbackVelocityX > 0, "the impact pushes away from the hunter");
+  for (const enemy of [rear, outside, blocked, far]) { assert.equal(enemy.health, 1000); assert.equal(enemy.restrainedUntil, 0); }
+  assert.equal(f.state.player.weaponMechanics.models["jotun-shock-gauntlet-phg"].heat, 30);
+  const computer = fixture("wrist-gauntlet"), scanned = prey("marked", 500, 385);
+  computer.state.enemies = [scanned];
+  runtime.playerWeapon(computer.state, computer.mission, computer.loadout, computer.inventory,
+    { producedArsenalSelections: { "wrist-gauntlet": "jungle-wrist-gauntlet" } });
+  assert.equal(scanned.scanned, true); assert.equal(scanned.health, 1000); assert.equal(scanned.restrainedUntil, 0);
+  assert.equal(computer.state.projectiles.length, 0);
+  for (const block of ["climbing", "trophyExtracting"]) {
+    const occupied = fixture("wrist-gauntlet");
+    if (block === "climbing") occupied.state.player.climbing = true; else occupied.state.trophyExtracting = true;
+    runtime.playerWeapon(occupied.state, occupied.mission, occupied.loadout, occupied.inventory, selected);
+    assert.equal(occupied.state.player.energy, 100, "an occupied sonic forearm cannot discharge");
+    assert.equal(occupied.state.player.weaponCooldown, 0);
+  }
+});
+
+test("every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control", t => {
+  const entries = m.PRODUCED_ARSENAL.filter(entry => batchModels.has(entry.id) && entry.binding.kind === "weapon" &&
+    m.WEAPON_BY_ID[entry.binding.id].attackType === "melee");
+  assert.ok(entries.length >= 8); t.diagnostic(`${entries.length} actual installed melee models from this production batch`);
+  for (const entry of entries) {
+    const runtime = nativeRuntime(), family = entry.binding.id, f = fixture(family);
+    const appearance = { producedArsenalSelections: { [family]: entry.id } };
+    const attack = m.resolveWeaponModelAttack(family, m.effectiveWeaponStats(family, 0), 0, entry.id);
+    const profile = m.resolveWeaponModelGameplay(family, entry.id);
+    f.state.enemies = Array.from({ length: 5 }, (_, index) => prey(`contact-${index}`, 392 + index, 380));
+    runtime.playerMelee(f.state, f.mission, f.loadout, f.inventory, appearance);
+    assert.equal(f.state.player.melee.profile.modelId, entry.id);
+    assert.equal(f.state.player.melee.profile.maxTargetHits, attack.maxTargetHits);
+    runtime.updatePlayerMeleeCombat(f.state, f.mission, f.state.player.melee.phaseRemainingSeconds + 0.001);
+    assert.equal(runtime.hits.length, Math.min(5, attack.maxTargetHits), entry.id);
+    const expectedDamage = attack.damage * m.effectiveArmorStats(f.loadout.armorId, 0).meleeDamageMultiplier;
+    assert.ok(Math.abs(runtime.hits[0].damage - expectedDamage) < 1e-8, entry.id);
+    assert.equal(f.state.player.weaponMechanics.models[entry.id].heat, profile.heatPerUse, entry.id);
+    if (profile.pullSpeedPx > 0) {
+      assert.ok(f.state.enemies[0].knockbackVelocityX < 0, entry.id);
+      assert.ok(f.state.enemies[0].restrainedUntil > f.state.elapsed, entry.id);
+    }
+  }
+});
+
+test("the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return", () => {
+  for (const [id, family] of [["lasershot-assault-cannon-neca", "grappling-hook"], ["cleopatra-ancient-disc-phg", "smart-disc"]]) {
+    const runtime = nativeRuntime(), f = fixture(family), appearance = { producedArsenalSelections: { [family]: id } };
+    assert.equal(m.selectedProducedArsenal(appearance, family).id, id);
+    const ammo = f.state.player.weaponAmmo[1];
+    runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+    assert.equal(f.state.projectiles.length, 1, id);
+    const shot = f.state.projectiles[0];
+    assert.equal(shot.weaponModelId, id); assert.equal(shot.recovery, "return");
+    const attack = m.resolveWeaponModelAttack(family, m.effectiveWeaponStats(family, 0), 0, id);
+    assert.equal(f.state.player.energy, 100 - attack.energyCost, "the disc retains its established energy cost and the grapple its family cost");
+    assert.notEqual(m.resolveWeaponModelGameplay(family, id).mechanism, "charge");
+    assert.equal(f.state.player.weaponAmmo[1], ammo - 1);
+    if (family === "grappling-hook") {
+      const frame = m.solveHunterRig({ pose: "idle", phase: 0, facing: 1, aimAngle: 0 });
+      const origin = runtime.hunterWeaponProjectileOrigin(frame, family, 0, appearance);
+      assert.ok(Math.abs(shot.x - origin.x) < 1e-8); assert.ok(Math.abs(shot.y - origin.y) < 1e-8);
+      const target = prey("claw-contact", shot.x + 50, shot.y - 10); f.state.enemies = [target];
+      runtime.updateProjectiles(f.state, f.mission, 0.1);
+      assert.equal(runtime.hits.length, 1); assert.ok(target.restrainedUntil > f.state.elapsed);
+    }
+    runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+    assert.ok(f.state.projectiles[0].returning);
+    for (let frame = 0; frame < 150 && f.state.projectiles.length; frame++) runtime.updateProjectiles(f.state, f.mission, 1 / 60);
+    assert.equal(f.state.projectiles.length, 0, id);
+    assert.equal(f.state.player.weaponAmmo[1], ammo, "recall restores the single paid projectile once");
+  }
 });

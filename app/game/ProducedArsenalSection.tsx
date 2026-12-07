@@ -7,10 +7,14 @@ import { PRODUCED_ARSENAL, equipProducedArsenal, producedArsenalEntryVisual,
   selectedProducedArsenal, type ProducedArsenalEntry, type ProducedArsenalVisual } from "./producedArsenal";
 import type { SaveGame } from "./types";
 import styles from "./ProducedArsenalSection.module.css";
+import ModularWeaponInspector from "./ModularWeaponInspector";
+import { modularWeaponKit } from "./modularWeapons";
+import WeaponModelGameplayDetails from "./WeaponModelGameplayDetails";
 
 const searchText = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 const viewLabel = (visual: ProducedArsenalVisual, index: number) => {
   if (visual.role === "component") return "Pièce détachée";
+  if (visual.role === "projectile") return "Projectile";
   if (visual.role === "support") return "Support";
   if (visual.role === "effect") return "Décharge";
   if (visual.role === "sheath") return "Fourreau";
@@ -26,6 +30,7 @@ function ProducedArsenalCard({ entry, save, disabled, onEquip }: {
   entry: ProducedArsenalEntry; save: SaveGame; disabled: boolean; onEquip: (id: string) => boolean;
 }) {
   const [viewId, setViewId] = useState(entry.defaultAssetId);
+  const [partsOpen, setPartsOpen] = useState(false);
   const visual = entry.visuals.find(view => view.id === viewId) ?? producedArsenalEntryVisual(entry);
   const equipment = entry.binding.kind === "weapon" ? WEAPON_BY_ID[entry.binding.id] : GEAR_BY_ID[entry.binding.id];
   const equipped = (entry.binding.kind === "weapon" ? save.loadout.weaponIds.includes(entry.binding.id)
@@ -33,10 +38,14 @@ function ProducedArsenalCard({ entry, save, disabled, onEquip }: {
     && selectedProducedArsenal(save.appearance, entry.binding.id)?.id === entry.id;
   const choice = equipProducedArsenal(save, entry.id);
   const unavailable = !choice.ok ? choice.failure : null;
+  const upgradeLevel = entry.binding.kind === "weapon" ? save.inventory.weaponUpgrades[entry.binding.id] : 0;
+  const kit = modularWeaponKit(visual.id);
   return <article className={`${styles.card} ${equipped ? styles.equipped : ""}`} data-produced-arsenal={entry.id}>
     <div className={styles.art}>
-      <img src={visual.src} alt={entry.label} width={visual.width} height={visual.height}
-        loading="lazy" decoding="async" data-produced-asset={visual.id} />
+      <a href={visual.src} target="_blank" rel="noreferrer" aria-label={`Ouvrir la vue complète de ${entry.label}`}>
+        <img src={`/assets/produced-arsenal/previews/${visual.id}.webp`} alt={entry.label} width={visual.width} height={visual.height}
+          loading="lazy" decoding="async" data-produced-asset={visual.id} />
+      </a>
     </div>
     <p className={styles.family}>{equipment.name}</p>
     <h3>{entry.label}</h3>
@@ -48,6 +57,14 @@ function ProducedArsenalCard({ entry, save, disabled, onEquip }: {
     </div>}
     {visual.role === "component" && <p className={styles.description}>Pièce séparée de cet équipement ; le modèle complet reste équipé en chasse.</p>}
     <p className={styles.description}>{equipment.description}</p>
+    {entry.binding.id==='plasma-caster'&&kit?.includesMount&&<p className={styles.description}>
+      Ce modèle comprend son propre support d’épaule et remplace le bras séparé de l’équipement.</p>}
+    <WeaponModelGameplayDetails entry={entry} level={upgradeLevel}/>
+    {kit && <details className={styles.details} onToggle={event => setPartsOpen(event.currentTarget.open)}
+      data-produced-parts={entry.id}>
+      <summary>Vue complète et {kit.parts.length} pièces séparées</summary>
+      {partsOpen && <ModularWeaponInspector visualId={visual.id} upgradeLevel={upgradeLevel}/>}
+    </details>}
     <button className={`button ${styles.equip}`} type="button" aria-label={`Équiper ${entry.label}`}
       disabled={disabled || equipped || !!unavailable} onClick={() => onEquip(entry.id)}>
       {equipped ? "Équipé" : unavailable === "locked" ? save.profile.honor < equipment.unlock.minimumHonor

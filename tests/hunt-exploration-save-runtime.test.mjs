@@ -29,6 +29,9 @@ export {huntFieldLoadV112,discoveryActorsV112,riteSourceLabelV77,riteRuntimeOpti
 export {restoredHoundFieldV147,updateHoundV147};
 export {restoreHoundMarkV147} from "./systems/huntingHoundsV147";
 export {cloneHuntInsertion,restoreHuntInsertion,samePlanetInsertion,insertionCheckpointConsistent,updateHuntInsertionCompanions,updateHuntPodRecovery};
+export {isValidSerializedWeaponBleed,updateWeaponBleeding};
+export {isValidSerializedLaserMineNetwork,updateLaserMines,recoverPlayerLaserMine};
+export {cloneLaserMineNetwork} from "./systems/laserMineNetwork";
 export {defaultSave} from "./save";
 export {MISSION_BY_ID} from "./data";
 export {ACHERON_VACUUM_MISSION} from "./systems/acheronVacuum";

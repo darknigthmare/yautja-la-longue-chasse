@@ -185,6 +185,7 @@ export function effectiveWeaponStats(
     ammo:
       definition.ammo === null
         ? null
+        : weaponId === "laser-mine" ? 5
         : definition.ammo + (resolvedLevel === 2 ? 2 : resolvedLevel),
   };
 }

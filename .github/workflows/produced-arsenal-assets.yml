@@ -4,6 +4,11 @@ on:
   pull_request:
     paths:
       - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/modularWeaponKits.json'
+      - 'production/modular-weapons-20261207/**'
+      - 'public/assets/modular-weapons/**'
+      - 'scripts/build-modular-weapons.mjs'
+      - 'tests/modular-weapons.test.mjs'
       - 'app/game/data/userHunterVariants.json'
       - 'production/user-variants-*/compiled/**'
       - 'production/user-variants-*/accessory-compiled/**'
@@ -53,6 +58,11 @@ on:
       - 'feat/customisation-arsenal-lot08'
     paths:
       - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/modularWeaponKits.json'
+      - 'production/modular-weapons-20261207/**'
+      - 'public/assets/modular-weapons/**'
+      - 'scripts/build-modular-weapons.mjs'
+      - 'tests/modular-weapons.test.mjs'
       - 'app/game/data/userHunterVariants.json'
       - 'production/user-variants-*/compiled/**'
       - 'production/user-variants-*/accessory-compiled/**'
@@ -119,6 +129,10 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /app/game/data/producedArsenal.json
+            /app/game/data/modularWeaponKits.json
+            /production/modular-weapons-20261207/
+            /public/assets/modular-weapons/
+            /scripts/build-modular-weapons.mjs
             /app/game/data/userHunterVariants.json
             /production/user-variants-*/compiled/
             /production/user-variants-*/accessory-compiled/
@@ -167,3 +181,12 @@ jobs:
         run: node --test tests/produced-arsenal-ci-inputs.test.mjs
       - name: Verify coverage, PNG integrity and catalogue freshness
         run: python3 scripts/build-produced-arsenal-manifest.py --check
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+      - name: Install only the pinned native pixel decoder
+        run: npm install --prefix /tmp/yautja-modular-check --no-save --ignore-scripts --no-audit --no-fund sharp@0.35.4
+      - name: Verify the native masters and every extracted part
+        env:
+          YAUTJA_WEAPON_SHARP: /tmp/yautja-modular-check/node_modules/sharp/dist/index.mjs
+        run: node scripts/build-modular-weapons.mjs --check

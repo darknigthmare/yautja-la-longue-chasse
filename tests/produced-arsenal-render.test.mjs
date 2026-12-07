@@ -16,6 +16,7 @@ const bundle = await build({
     export { defaultSave } from "./app/game/save.ts";
     export { WEAPONS, GEAR } from "./app/game/data.ts";
     export * from "./app/game/producedArsenal.ts";
+    export { modularWeaponKit } from "./app/game/modularWeapons.ts";
   `, resolveDir: root, loader: "ts" },
   bundle: true, packages: "external", format: "cjs", platform: "node", target: "es2022",
   external: ["/game/*", "/assets/*"],
@@ -43,7 +44,21 @@ function preview(save, overrides = {}) {
   }));
 }
 function producedImages(markup) {
-  return [...markup.matchAll(/<img\b[^>]*\bsrc="(\/assets\/produced-arsenal\/[^" ]+)"[^>]*>/g)].map(match => match[1]);
+  return [...markup.matchAll(/<img\b[^>]*\bsrc="(\/assets\/(?:produced-arsenal|modular-weapons)\/[^" ]+)"[^>]*>/g)].map(match => match[1]);
+}
+function assertNativeVisuals(markup, visuals, label) {
+  const actual = producedImages(markup);
+  const expected = visuals.flatMap(visual => {
+    const kit = m.modularWeaponKit(visual.id);
+    if (!kit) return [visual.src];
+    assert.ok(kit.parts.length > 0, `${label}:${visual.id}: nonempty modular assembly`);
+    assert.ok(markup.includes(`data-modular-model="${kit.modelId}"`), `${label}:${visual.id}: model wrapper`);
+    assert.equal(actual.filter(src => src === visual.src).length, 0, `${label}:${visual.id}: no master duplicated behind the parts`);
+    for (const part of kit.parts) assert.equal(actual.filter(src => src === part.src).length, 1,
+      `${label}:${visual.id}:${part.id}: every authored piece appears exactly once`);
+    return kit.parts.map(part => part.src);
+  });
+  assert.deepEqual(actual.sort(), expected.sort(), `${label}: exact native images, with no missing, duplicated or unrelated layer`);
 }
 function card(markup, id) {
   const result = markup.match(new RegExp(`<article\\b[^>]*data-produced-arsenal="${id}"[^>]*>[\\s\\S]*?<\\/article>`));
@@ -56,11 +71,14 @@ test("the actual arsenal section exposes every logical model once with its nativ
     save: saveFixture(), onEquip: () => true,
   }));
   assert.equal([...markup.matchAll(/data-produced-arsenal="/g)].length, m.PRODUCED_ARSENAL.length);
+  assert.equal([...markup.matchAll(/data-weapon-part="/g)].length, 0,
+    'closed catalogue details do not mount every native part image');
   assert.ok(m.PRODUCED_ARSENAL.some(entry => entry.id === "warrior-flail-neca"));
   for (const entry of m.PRODUCED_ARSENAL) {
     const body = card(markup, entry.id);
     const visual = m.producedArsenalEntryVisual(entry);
-    assert.ok(body.includes(`src="${visual.src}"`), entry.id);
+    assert.ok(body.includes(`src="/assets/produced-arsenal/previews/${visual.id}.webp"`), entry.id+' reduced catalogue card');
+    assert.ok(body.includes(`href="${visual.src}"`), entry.id+' full native view remains accessible');
     assert.ok(body.includes(`width="${visual.width}" height="${visual.height}"`), entry.id);
     assert.equal([...body.matchAll(/aria-label="Équiper /g)].length, 1, entry.id);
   }
@@ -106,16 +124,27 @@ test("the Assassin blade equips the existing wrist housing and follows its deplo
   }
 });
 
-test("each equipped model is present in the real hunter DOM, including paired blades and gear", () => {
+test("each equipped model is present in the real hunter DOM, including every modular piece, paired blades and gear", t => {
+  let modularVisuals = 0, modularParts = 0;
   for (const entry of m.PRODUCED_ARSENAL) {
     const save = select(entry.id);
-    const markup = preview(save);
-    const expected = m.producedArsenalVisualsFor(save.appearance, entry.binding.id).map(visual => visual.src).sort();
-    assert.deepEqual(producedImages(markup).sort(), expected, entry.id);
+    // Shield default artwork is its deployed guard; the idle pose deliberately
+    // uses the separately authored folded visual. Verify both, not a hybrid.
+    const shield = entry.binding.id === "wrist-shield";
+    const markup = preview(save, shield ? { aiming: true } : {});
+    const visuals = m.producedArsenalVisualsFor(save.appearance, entry.binding.id);
+    assertNativeVisuals(markup, visuals, entry.id);
+    if (shield) assertNativeVisuals(preview(save, { aiming: false }),
+      m.producedArsenalVisualsFor(save.appearance, entry.binding.id, "folded"), `${entry.id}: folded at rest`);
+    for (const visual of visuals) {
+      const kit = m.modularWeaponKit(visual.id);
+      if (kit) { modularVisuals++; modularParts += kit.parts.length; }
+    }
     assert.doesNotMatch(markup, /(?:matrix|left|top|width|height)[^"<]*(?:NaN|Infinity)/, entry.id);
     const section = renderToStaticMarkup(createElement(m.ProducedArsenalSection, { save, onEquip: () => true }));
     assert.match(card(section, entry.id), /disabled="">Équipé<\/button>/, entry.id);
   }
+  t.diagnostic(`${m.PRODUCED_ARSENAL.length} equipped models; ${modularVisuals} modular visuals and all ${modularParts} component images checked`);
 });
 
 test("stored models follow the real climbing/extraction pose state without adding inventory items", () => {
@@ -151,26 +180,63 @@ test("a source containing the complete Boar caster arm does not duplicate the le
   }
 });
 
-test("user-reference and numbered-series shoulder assemblies contain their own support while historical caster models stay unchanged", () => {
+test("complete shoulder assemblies keep their own support and modular cannons preserve the historical mount and depth contracts", () => {
   const entries = m.PRODUCED_ARSENAL.filter(entry => entry.binding.id === "plasma-caster");
   assert.ok(entries.some(entry => entry.id.startsWith("user-ref")));
   assert.ok(entries.some(entry => entry.id === "user-series03-black-panther-horned-leader-weapon-2"));
   for (const entry of entries) {
     const markup = preview(select(entry.id));
+    const visual = m.producedArsenalEntryVisual(entry), kit = m.modularWeaponKit(visual.id);
     const userAssembly = entry.id.startsWith("user-ref") || entry.id.startsWith("user-series");
-    const complete = userAssembly || entry.id === "boar-removable-shoulder-cannon-neca";
+    const complete = userAssembly || entry.id === "boar-removable-shoulder-cannon-neca" || kit?.includesMount === true;
     for (const slot of ["caster-mount", "caster-upper-arm", "caster-lower-arm", "caster-yoke"]) {
       assert.equal(markup.includes(`data-rig-slot="${slot}"`), !complete, `${entry.id}:${slot}`);
     }
-    assert.match(markup, /data-rig-slot="produced-caster"/);
-    const wrapper = markup.match(/<span\b[^>]*data-rig-placement="produced-caster"[^>]*>/)?.[0];
-    assert.ok(wrapper);
-    assert.match(wrapper, userAssembly ? /z-index:24(?:;|")/ : /z-index:60(?:;|")/);
+    assertNativeVisuals(markup, [visual], entry.id);
+    const depth = userAssembly || kit?.includesMount === true ? 24 : 60;
+    const layers = kit ? kit.parts.map(part => ({ slot: `produced-caster-${part.id}`, z: depth + part.z * 0.001 }))
+      : [{ slot: "produced-caster", z: depth }];
+    for (const layer of layers) {
+      assert.ok(markup.includes(`data-rig-slot="${layer.slot}"`), `${entry.id}:${layer.slot}: caster image`);
+      const wrapper = markup.match(new RegExp(`<span\\b[^>]*data-rig-placement="${layer.slot}"[^>]*>`))?.[0];
+      assert.ok(wrapper, `${entry.id}:${layer.slot}: placement wrapper`);
+      const actualDepth = Number(wrapper.match(/z-index:([-\d.]+)/)?.[1]);
+      assert.ok(Math.abs(actualDepth - layer.z) < 1e-8, `${entry.id}:${layer.slot}: ${actualDepth} != ${layer.z}`);
+    }
   }
 });
 
-test("the actual field HUD resolves all sixteen weapon families to existing artwork sources", () => {
-  assert.equal(m.WEAPONS.length, 16);
+test("independent articulated arms replace only the support and retain a complete legacy or selected native cannon", () => {
+  const arms = m.PRODUCED_ARSENAL.filter(entry => entry.binding.kind === "weapon" && entry.binding.id === "articulated-arm");
+  assert.ok(arms.some(entry => entry.id === "jungle-articulated-arm"));
+  assert.ok(arms.some(entry => entry.id === "scar-articulated-arm-avp"));
+  for (const entry of arms) {
+    const save = select(entry.id), markup = preview(save);
+    assert.deepEqual(save.loadout.weaponIds, ["articulated-arm", "plasma-caster"]);
+    assertNativeVisuals(markup, m.producedArsenalVisualsFor(save.appearance, "articulated-arm"), entry.id);
+    for (const slot of ["caster-mount", "caster-upper-arm", "caster-lower-arm", "caster-yoke"])
+      assert.ok(!markup.includes(`data-rig-slot="${slot}"`), `${entry.id}: no duplicate legacy ${slot}`);
+    for (const slot of ["caster-cannon", "caster-barrel", "caster-muzzle"])
+      assert.ok(markup.includes(`data-rig-slot="${slot}"`), `${entry.id}: retained legacy ${slot}`);
+
+    const chosen = m.equipProducedArsenal(save, "city-plasma-caster"); assert.equal(chosen.ok, true);
+    assert.deepEqual(chosen.save.loadout.weaponIds, ["articulated-arm", "plasma-caster"]);
+    const native = preview(chosen.save);
+    assertNativeVisuals(native, [
+      ...m.producedArsenalVisualsFor(chosen.save.appearance, "articulated-arm"),
+      ...m.producedArsenalVisualsFor(chosen.save.appearance, "plasma-caster"),
+    ], `${entry.id}: equipped with native City cannon`);
+    for (const slot of ["caster-mount", "caster-upper-arm", "caster-lower-arm", "caster-yoke", "caster-cannon", "caster-barrel", "caster-muzzle"])
+      assert.ok(!native.includes(`data-rig-slot="${slot}"`), `${entry.id}: native pair replaces ${slot}`);
+  }
+});
+
+test("the actual field HUD resolves all twenty playable weapon families, including all four supports, to existing artwork sources", () => {
+  assert.deepEqual(m.WEAPONS.map(weapon => weapon.id).sort(), [
+    "wristblades", "combistick", "plasma-caster", "smart-disc", "yautja-bow", "polearm", "sword", "heavy-melee",
+    "rifle", "energy-rifle", "wrist-cannon", "spear-gun", "shuriken", "hook", "grappling-hook", "whip",
+    "wrist-gauntlet", "wrist-shield", "articulated-arm", "recon-drone",
+  ].sort());
   for (const weapon of m.WEAPONS) {
     const markup = renderToStaticMarkup(createElement(m.HuntWeaponIcon, { id: weapon.id, shotLocked: false }));
     const produced = m.producedArsenalVisualFor({}, weapon.id);

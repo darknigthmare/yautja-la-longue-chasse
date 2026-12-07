@@ -12,6 +12,7 @@
 .card { min-width: 0; display: flex; flex-direction: column; padding: 14px; border: 1px solid #4f594b; border-radius: 10px; background: #172019; }
 .equipped { border-color: #b4c985; box-shadow: inset 0 0 0 1px #b4c985; }
 .art { height: 190px; display: grid; place-items: center; padding: 12px; border-radius: 6px; background: radial-gradient(ellipse at center, #465145, #242d26 70%); overflow: hidden; }
+.art a { display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; }
 .art img { max-width: 100%; max-height: 166px; width: auto; height: auto; object-fit: contain; }
 .family { margin: 14px 0 5px; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: #c2cda9; }
 .card h3 { margin: 0; font-size: 1rem; line-height: 1.4; }
@@ -23,5 +24,13 @@
 .details { margin-top: 12px; color: #b4c1b0; font-size: .8rem; line-height: 1.45; }
 .details summary { cursor: pointer; padding: 4px 0; }
 .details a { display: inline-block; margin: 0 12px 5px 0; color: #d3ddbb; }
+.mechanismStats { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; }
+.mechanismStats dd { margin: 0; font-variant-numeric: tabular-nums; color: #e8dfb6; }
+.kitInspector { min-width: 0; }
+.kitInspector h4 { font-size: .85rem; margin-block: 12px 6px; }
+.kitCanvas { display: block; width: 100%; aspect-ratio: 1.5; border: 1px solid #536449; border-radius: 6px; background: repeating-conic-gradient(#29362b 0% 25%,#223027 0% 50%) 0 0/24px 24px; }
+.kitControl { display: grid; gap: 4px; margin-block: 12px; }
+.kitControl input { width: 100%; accent-color: #b7c88c; }
+.kitControl select { min-width: 0; width: 100%; min-height: 36px; background: #222c23; color: #e8eddd; border: 1px solid #67775b; border-radius: 4px; padding: 6px; }
 .section :is(button,input,select,summary,a):focus-visible { outline: 2px solid #e6d389; outline-offset: 3px; }
 @media (max-width: 540px) { .section { padding: 14px; } .filters { display: grid; } .art { height: 175px; } .art img { max-height: 151px; } }

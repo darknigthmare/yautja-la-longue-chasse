@@ -1,0 +1,141 @@
+{
+  "id": "smart-disc-phg",
+  "label": "Smart Disc — Hunting Grounds",
+  "family": "smart-disc",
+  "character": "Hunter",
+  "binding": "smart-disc",
+  "source": "production/modular-weapons-20261207/generated/smart-disc-phg.png",
+  "sourceUrls": [
+    "https://predator.illfonic.com/the-predator/",
+    "https://a.storyblok.com/f/115795/1600x900/a18bbefc57/pred-smart-disc.png"
+  ],
+  "pivot": {
+    "x": 768,
+    "y": 508
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 85,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "sourceView": "broad-face-orthographic-candidate",
+  "note": "Reprojection générée de la face visible sur le visuel officiel PHG, non certifiée 1:1 canon. Les parties sont des découpes de pixels natifs à échelle commune. Les éléments visibles sont fixes; le mécanisme de guidage intérieur n'est pas inventé.",
+  "parts": [
+    {
+      "id": "ring",
+      "label": "Disque extérieur",
+      "pivot": {
+        "x": 768,
+        "y": 508
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "body",
+      "z": 0
+    },
+    {
+      "id": "grip",
+      "label": "Barres de préhension centrales",
+      "parentId": "ring",
+      "pivot": {
+        "x": 768,
+        "y": 508
+      },
+      "region": {
+        "type": "rect",
+        "x": 688,
+        "y": 400,
+        "width": 163,
+        "height": 214
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "grip",
+      "z": 1
+    },
+    {
+      "id": "left-grip-block",
+      "label": "Bloc gravé gauche",
+      "parentId": "ring",
+      "pivot": {
+        "x": 635,
+        "y": 510
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            530,
+            383
+          ],
+          [
+            687,
+            383
+          ],
+          [
+            689,
+            614
+          ],
+          [
+            539,
+            614
+          ],
+          [
+            531,
+            555
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "housing",
+      "z": 2
+    },
+    {
+      "id": "right-grip-block",
+      "label": "Bloc gravé droit",
+      "parentId": "ring",
+      "pivot": {
+        "x": 931,
+        "y": 510
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            849,
+            383
+          ],
+          [
+            1003,
+            383
+          ],
+          [
+            1007,
+            611
+          ],
+          [
+            845,
+            614
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "housing",
+      "z": 2
+    }
+  ]
+}

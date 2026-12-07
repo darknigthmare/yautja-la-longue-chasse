@@ -16,6 +16,10 @@ export type HuntMeleeTechniqueKind = Exclude<HuntMeleeActionKind, "light" | "rip
 
 export interface HuntMeleeProfile {
   weaponId: string;
+  /** Exact selected visual identity, retained while an attack/queued combo is in flight. */
+  modelId?: string;
+  /** Mechanical extension happens before the swing, and never during its damaging frames. */
+  deploymentSeconds?: number;
   damage: number;
   cooldownSeconds: number;
   reachPx: number;
@@ -273,6 +277,7 @@ function resolvedComboTiming(
   const cadenceMultiplier = comboIndex === 2 ? 1.4 : comboIndex === 1 ? 1.04 : 1;
   return {
     ...timing,
+    startupSeconds: timing.startupSeconds + (profile.deploymentSeconds ?? 0),
     recoverySeconds: Math.max(
       timing.recoverySeconds,
       profile.cooldownSeconds * cadenceMultiplier -
@@ -299,7 +304,8 @@ function resolvedActionTiming(
       isExecution: false,
     };
   }
-  return TECHNIQUE_TIMING[actionKind];
+  const timing = TECHNIQUE_TIMING[actionKind];
+  return { ...timing, startupSeconds: timing.startupSeconds + (profile.deploymentSeconds ?? 0) };
 }
 
 function finite(value: unknown, fallback: number): number {
@@ -376,6 +382,10 @@ function normalizeProfile(value: unknown): HuntMeleeProfile | null {
   }
   return {
     weaponId: profile.weaponId.slice(0, 80),
+    ...(typeof profile.modelId === "string" && /^[a-z0-9][a-z0-9-]{0,159}$/.test(profile.modelId)
+      ? { modelId: profile.modelId } : {}),
+    ...(typeof profile.deploymentSeconds === "number" && Number.isFinite(profile.deploymentSeconds) && profile.deploymentSeconds > 0
+      ? { deploymentSeconds: Math.min(0.5, profile.deploymentSeconds) } : {}),
     damage: clamp(finite(profile.damage, 0), 0, 1_000_000),
     cooldownSeconds: clamp(finite(profile.cooldownSeconds, 0.26), 0.08, 3),
     reachPx: clamp(finite(profile.reachPx, 1), 1, 2_048),

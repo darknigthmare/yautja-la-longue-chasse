@@ -1,0 +1,79 @@
+{
+  "id": "wolf-articulated-arm",
+  "label": "Wolf — bras articulé indépendant",
+  "family": "articulated-arm",
+  "character": "Wolf",
+  "binding": "articulated-arm",
+  "source": "production/modular-weapons-20261207/components/wolf-articulated-arm.png",
+  "sourceUrls": [
+    "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/",
+    "https://toyhaven.blogspot.com/2017/09/hot-toys-aliens-vs-predator-requiem.html"
+  ],
+  "pivot": {
+    "x": 530,
+    "y": 950
+  },
+  "registration": {
+    "anchor": "articulated-arm",
+    "rigPivot": {
+      "x": 100,
+      "y": 110
+    },
+    "longSideRigPx": 64.03326403326403,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Bras extrait des mêmes pixels que le plasmacaster Wolf : aucune nouvelle perspective, aucun changement de taille entre pièces. Le support fonctionne comme stabilisateur dans le jeu ; dimensions physiques et surfaces masquées restent non certifiées.",
+  "includesMount": false,
+  "parts": [
+    {
+      "id": "mount-base",
+      "label": "Fixation d’épaule",
+      "pivot": {
+        "x": 530,
+        "y": 950
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "mount",
+      "z": 0
+    },
+    {
+      "id": "support-arm",
+      "label": "Bras articulé et liaison visible",
+      "parentId": "mount-base",
+      "pivot": {
+        "x": 465,
+        "y": 845
+      },
+      "region": {
+        "type": "rect",
+        "x": 0,
+        "y": 379,
+        "width": 1536,
+        "height": 514
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -14,
+        "openDegrees": 0,
+        "minimum": -14,
+        "maximum": 0
+      },
+      "role": "mount",
+      "z": 1
+    }
+  ],
+  "sourceParts": {
+    "modelId": "wolf-plasma-caster-avpr",
+    "partIds": [
+      "mount-base",
+      "support-arm"
+    ]
+  },
+  "sourceView": "same-native-pixels-as-wolf-caster"
+}

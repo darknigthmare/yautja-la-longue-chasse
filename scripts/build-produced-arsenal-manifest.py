@@ -274,6 +274,35 @@ def retain_installed_arsenal_order(result, root=ROOT):
     return ordered
 
 
+def include_modular_weapon_arsenal(result, root=ROOT):
+    """Append independent mechanical identities; keep every historical record intact."""
+    directory = root / "production/modular-weapons-20261207"
+    compiled = directory / "compiled-arsenal.json"
+    if not compiled.is_file():
+        # A partial checkout must never silently discard the new production lot.
+        kits_path = root / "app/game/data/modularWeaponKits.json"
+        if kits_path.is_file() and json.loads(kits_path.read_text()).get("kits"):
+            raise ValueError("Missing modular-weapon production source")
+        return result
+    payload = json.loads(compiled.read_text())
+    if payload.get("schemaVersion") != 1 or not isinstance(payload.get("assets"), list) or not isinstance(payload.get("entries"), list):
+        raise ValueError("Invalid modular-weapon compiled source")
+    specification = (directory / "spec.json").read_bytes()
+    verification = json.loads((directory / "verification.json").read_text())
+    if verification.get("sourceSha256") != hashlib.sha256(specification).hexdigest():
+        raise ValueError("Stale modular-weapon source verification")
+    for entry in payload["entries"]:
+        if entry.get("artStatus") != "generated-unvalidated" or entry.get("canonicalFidelity") != "not-certified-1-to-1":
+            raise ValueError("Unsubstantiated modular-weapon fidelity")
+        if entry.get("binding", {}).get("id") not in set(FAMILY_BINDINGS.values()) | {"energy-rifle", "wrist-gauntlet", "wrist-shield", "articulated-arm", "recon-drone"}:
+            raise ValueError("Unbound modular weapon")
+    combined = {**result, "assets": [*result["assets"], *payload["assets"]],
+                "entries": [*result["entries"], *payload["entries"]]}
+    unique_by(combined["assets"], "id", "combined modular asset")
+    unique_by(combined["entries"], "id", "combined modular weapon")
+    return retain_installed_arsenal_order(combined, root)
+
+
 def validate_compiled_weapon_records(variant, compiled):
     """Use the same weapon contract for complete bodies and equipment collections."""
     variant_id = variant["id"]
@@ -719,7 +748,7 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true", help="Verify catalogue freshness and every native PNG, without writing")
     args = parser.parse_args()
     try:
-        result = include_user_variant_arsenal(build(json.loads(args.inventory.read_text()), json.loads(args.assets.read_text())))
+        result = include_modular_weapon_arsenal(include_user_variant_arsenal(build(json.loads(args.inventory.read_text()), json.loads(args.assets.read_text()))))
         encoded = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
         if args.check:
             if not args.out.exists() or args.out.read_text() != encoded:

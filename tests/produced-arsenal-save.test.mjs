@@ -129,7 +129,9 @@ test("LOT15 net models share one gear slot and preserve legacy appearance across
     assert.equal(m.selectedProducedArsenal(save.appearance, "netgun").id, id);
   }
   assert.equal(m.producedArsenalById("net-gun-phg").binding.kind, "gear");
-  assert.equal(m.producedArsenalById("war-club-phg"), null, "the blocked generation is not an inventory model");
+  const deliveredClub = m.producedArsenalById("war-club-phg");
+  assert.equal(deliveredClub?.binding.id, "heavy-melee", "the later delivered War Club has its own existing melee-family identity");
+  assert.ok(deliveredClub?.sourceUrls.length > 0, "the recovered production model keeps its reference provenance");
 });
 
 test("LOT16 PHG bow and handheld caster preserve legacy models, unlocks and selections through real campaign reload", () => {

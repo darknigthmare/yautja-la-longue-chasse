@@ -555,6 +555,7 @@ const runtime = runInNewContext(`${nativeCode}\n({ ${names.join(",")} })`, { ...
   clamp: (v, min, max) => Math.max(min, Math.min(max, v)), currentHuntFieldWorkV112: () => null,
   drawHunterHandWeapon: () => calls.push("hand-weapon"), drawHunterBeltLoadout: () => calls.push("gear"),
   drawHunterWristCannon: () => calls.push("wrist-cannon"), drawProducedArsenalLayer: (_c, _a, v) => calls.push(v.id),
+  drawHunterWeaponMechanisms() {}, // This anatomy fixture equips no independent mechanisms.
   drawRegisteredLayer: () => calls.push("legacy-functional-weapon"),
 });
 

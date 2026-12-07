@@ -1,0 +1,167 @@
+{
+  "id": "kwei-shield-badlands",
+  "label": "Kwei — bouclier à deux ailes (Badlands)",
+  "family": "shield",
+  "character": "Kwei",
+  "binding": "wrist-shield",
+  "source": "production/modular-weapons-20261207/generated/kwei-shield-badlands.png",
+  "sourceUrls": [
+    "https://store.necaonline.com/collections/predator/products/predator-badlands-ultimate-kwei-predator-deks-brother-7-inch-scale-action-figure",
+    "https://store.necaonline.com/cdn/shop/files/51760_UNP_1.jpg"
+  ],
+  "pivot": {
+    "x": 627,
+    "y": 900
+  },
+  "registration": {
+    "anchor": "wrist-shield",
+    "rigPivot": {
+      "x": 198,
+      "y": 211
+    },
+    "longSideRigPx": 120,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Bouclier ouvert seul, sans gantelet caché. Source NECA explicitement marquée « Prototype Shown. Not Final. ». Deux panneaux et épine centrale découpés sans changement d’échelle ; axes/angles de fermeture destinés au gameplay, non cinématique canonique certifiée.",
+  "parts": [
+    {
+      "id": "spine",
+      "label": "Épine centrale",
+      "pivot": {
+        "x": 627,
+        "y": 900
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 3,
+      "role": "housing"
+    },
+    {
+      "id": "left-wing",
+      "label": "Aile gauche et cadre",
+      "parentId": "spine",
+      "pivot": {
+        "x": 585,
+        "y": 920
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            610,
+            0
+          ],
+          [
+            610,
+            820
+          ],
+          [
+            599,
+            857
+          ],
+          [
+            599,
+            879
+          ],
+          [
+            619,
+            904
+          ],
+          [
+            622,
+            930
+          ],
+          [
+            610,
+            951
+          ],
+          [
+            610,
+            1254
+          ],
+          [
+            0,
+            1254
+          ]
+        ]
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": -62,
+        "openDegrees": 0
+      },
+      "z": 1,
+      "role": "shield"
+    },
+    {
+      "id": "right-wing",
+      "label": "Aile droite et cadre",
+      "parentId": "spine",
+      "pivot": {
+        "x": 669,
+        "y": 920
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            643,
+            0
+          ],
+          [
+            1254,
+            0
+          ],
+          [
+            1254,
+            1254
+          ],
+          [
+            642,
+            1254
+          ],
+          [
+            642,
+            956
+          ],
+          [
+            632,
+            932
+          ],
+          [
+            635,
+            906
+          ],
+          [
+            655,
+            881
+          ],
+          [
+            655,
+            854
+          ],
+          [
+            644,
+            820
+          ]
+        ]
+      },
+      "joint": {
+        "type": "hinge",
+        "closedDegrees": 62,
+        "openDegrees": 0
+      },
+      "z": 2,
+      "role": "shield"
+    }
+  ]
+}

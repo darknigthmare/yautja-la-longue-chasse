@@ -1,0 +1,164 @@
+{
+  "id": "war-club-phg",
+  "label": "War Club — modèle standard PHG",
+  "family": "heavy-melee",
+  "character": "Hunter",
+  "binding": "heavy-melee",
+  "source": "production/modular-weapons-20261207/generated/war-club-phg.png",
+  "sourceUrls": [
+    "https://forum.predator.illfonic.com/t/patch-notes-1-13/11296",
+    "https://forum.predator.illfonic.com/t/hook-is-still-lock-for-me/25552",
+    "https://forum.predator.illfonic.com/uploads/default/original/3X/1/8/1882961560baf1624afc73d89f26baa388068229.jpeg"
+  ],
+  "pivot": {
+    "x": 671,
+    "y": 399
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 155,
+    "rotationDegrees": -70,
+    "status": "working-placement"
+  },
+  "note": "Modèle standard distinct du Hook. Référence complète issue d’une capture du jeu publiée par un joueur sur le forum officiel. Reprojection et face cachée non certifiées ; pièces fixes faute de preuve d’un mouvement interne.",
+  "parts": [
+    {
+      "id": "handle",
+      "label": "Manche gravé et col",
+      "pivot": {
+        "x": 671,
+        "y": 399
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "grip",
+      "z": 0
+    },
+    {
+      "id": "head",
+      "label": "Tête et lames latérales",
+      "parentId": "handle",
+      "pivot": {
+        "x": 1380,
+        "y": 401
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            1320,
+            40
+          ],
+          [
+            2172,
+            40
+          ],
+          [
+            2172,
+            704
+          ],
+          [
+            1320,
+            704
+          ],
+          [
+            1320,
+            475
+          ],
+          [
+            1450,
+            476
+          ],
+          [
+            1480,
+            415
+          ],
+          [
+            1365,
+            380
+          ],
+          [
+            1352,
+            342
+          ],
+          [
+            1449,
+            290
+          ],
+          [
+            1416,
+            276
+          ],
+          [
+            1310,
+            276
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "blade",
+      "z": 1
+    },
+    {
+      "id": "pommel",
+      "label": "Crochet de pommeau",
+      "parentId": "handle",
+      "pivot": {
+        "x": 171,
+        "y": 441
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            0,
+            449
+          ],
+          [
+            134,
+            447
+          ],
+          [
+            158,
+            427
+          ],
+          [
+            199,
+            435
+          ],
+          [
+            213,
+            468
+          ],
+          [
+            195,
+            502
+          ],
+          [
+            172,
+            538
+          ],
+          [
+            0,
+            570
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "butt",
+      "z": 1
+    }
+  ]
+}

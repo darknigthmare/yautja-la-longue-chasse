@@ -55,6 +55,26 @@ function uncoveredInputs(inputs, patterns) {
   } finally { rmSync(temporary, { recursive: true, force: true }); }
 }
 
+function modularInputs() {
+  const owner = "production/modular-weapons-20261207";
+  const spec = JSON.parse(readFileSync(join(root, owner, "spec.json"), "utf8"));
+  const kits = JSON.parse(readFileSync(join(root, "app/game/data/modularWeaponKits.json"), "utf8"));
+  const inputs = new Set([
+    `${owner}/spec.json`, `${owner}/compiled-arsenal.json`, `${owner}/verification.json`,
+    "app/game/data/modularWeaponKits.json", "scripts/build-modular-weapons.mjs",
+  ]);
+  for (const weapon of spec.weapons) {
+    inputs.add(weapon.source);
+    for (const view of weapon.views ?? []) inputs.add(view.source);
+  }
+  for (const kit of kits.kits) {
+    inputs.add(`public${kit.masterSrc}`);
+    for (const part of kit.parts) inputs.add(`public${part.src}`);
+  }
+  assert.ok(spec.weapons.length > 0 && kits.kits.length > 0, "The modular regression must inspect native masters and pieces");
+  return [...inputs].sort();
+}
+
 test("arsenal CI triggers and sparse checkout cover every installed standalone equipment evidence file", () => {
   const inputs = accessoryInputs();
   const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
@@ -67,5 +87,18 @@ test("arsenal CI triggers and sparse checkout cover every installed standalone e
   for (const [index, trigger] of triggers.entries()) {
     const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
     assert.deepEqual(uncoveredInputs(inputs, patterns), [], `Standalone equipment changes omitted from CI trigger ${index + 1}`);
+  }
+});
+
+test("arsenal CI triggers and sparse checkout cover every modular master, piece and build receipt", () => {
+  const inputs = modularInputs();
+  const sparse = workflow.match(/^          sparse-checkout: \|\n((?:            .+\n)+)/m);
+  assert.ok(sparse, "The workflow must declare its sparse checkout explicitly");
+  assert.deepEqual(uncoveredInputs(inputs, sparse[1].trim().split("\n").map(line => line.trim())), [], "Modular inputs missing from CI sparse checkout");
+  const triggers = [...workflow.matchAll(/^    paths:\n((?:      - '[^']+'\n)+)/gm)];
+  assert.equal(triggers.length, 2);
+  for (const [index, trigger] of triggers.entries()) {
+    const patterns = [...trigger[1].matchAll(/      - '([^']+)'/g)].map(match => match[1]);
+    assert.deepEqual(uncoveredInputs(inputs, patterns), [], `Modular changes omitted from CI trigger ${index + 1}`);
   }
 });

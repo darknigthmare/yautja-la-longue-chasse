@@ -72,7 +72,12 @@ export type WeaponId =
   | "shuriken"
   | "hook"
   | "grappling-hook"
-  | "whip";
+  | "whip"
+  | "wrist-gauntlet"
+  | "recon-drone"
+  | "laser-mine"
+  | "wrist-shield"
+  | "articulated-arm";
 
 /** Permanent field tools are carried independently of the two charged gear slots. */
 export type FieldToolId = "flaying-tool";

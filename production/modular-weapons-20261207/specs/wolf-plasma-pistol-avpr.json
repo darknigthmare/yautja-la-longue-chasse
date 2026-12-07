@@ -1,0 +1,111 @@
+{
+  "id": "wolf-plasma-pistol-avpr",
+  "label": "Wolf — pistolet plasma (AVPR)",
+  "family": "plasma-pistol",
+  "character": "Wolf",
+  "binding": "energy-rifle",
+  "source": "production/modular-weapons-20261207/generated/wolf-plasma-pistol-avpr.png",
+  "sourceUrls": [
+    "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/",
+    "https://toyhaven.blogspot.com/2017/09/hot-toys-aliens-vs-predator-requiem.html",
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEimY7sbpSkPHhWInASian9MoZ1V1OtlGyaMpHIsFB3VaUDMcoXeOGGUZbrs4GBdQs4esqF_8gG5OYbg4SksPVwomj0gReYz_4LOgvueZXjwbzXFmar5ExdsELqpo2nWyI33rb68yYG0BUM0/s1600/9.jpg",
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgMgUG5gahv-FHPDlQ2N5R_90cyd293psknt3xAxvXh86mgTyaSL9f1cGG4aqvgF3i-xTEOC_v7JB8iK7WLAFRlWmkHwic8XdMwUmsL-6s8ypy2XdMccpS4Ck7fod9GTCOy3cR0bCo1k4Z-/s1600/18.jpg",
+    "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiLWL851YKcKhb1kTRRWLK3cJgMumdrGj_PpM3ron4ROpY7DY5ECHijR9ygNnZoYs5uvvrZIL3rwm89yB7-FsuB5kZ_GfoE-2f-Vmej9-z-bTNJMmdmm8fjzOuQBHfHImuPDMHbZShs3rfM/s1600/13a.jpg"
+  ],
+  "pivot": {
+    "x": 303,
+    "y": 625
+  },
+  "muzzle": {
+    "x": 1380,
+    "y": 280
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 125,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Pistolet tenu à la main distinct de l’ensemble canon/support. Produit Hot Toys confirmé par Sideshow, photos officielles hébergées par Toyhaven. Petite portion intérieure de poignée masquée par les doigts dans la source et complétée : validation prop final nécessaire. Bloc canon et poignée séparés aux jointures, articulation fixe ; aucun chargeur inventé.",
+  "parts": [
+    {
+      "id": "grip",
+      "label": "Poignée et embase",
+      "pivot": {
+        "x": 303,
+        "y": 625
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 1,
+      "role": "grip"
+    },
+    {
+      "id": "barrel",
+      "label": "Bloc plasma et capot circulaire",
+      "parentId": "grip",
+      "pivot": {
+        "x": 355,
+        "y": 297
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            0,
+            0
+          ],
+          [
+            1536,
+            0
+          ],
+          [
+            1536,
+            430
+          ],
+          [
+            463,
+            430
+          ],
+          [
+            439,
+            444
+          ],
+          [
+            402,
+            433
+          ],
+          [
+            371,
+            426
+          ],
+          [
+            295,
+            419
+          ],
+          [
+            207,
+            360
+          ],
+          [
+            0,
+            360
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 2,
+      "role": "barrel"
+    }
+  ]
+}

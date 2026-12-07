@@ -1,0 +1,325 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-07",
+  "status": "PASS",
+  "scope": "Verified native assembly, targeted production gameplay, checkpoint and rendering paths; no full campaign or artistic certification.",
+  "baseCommit": "4b14dcd0658d5edd87ebfdcc7c903cf4feeee7c9",
+  "recoveredCommit": "f9fb7f8",
+  "counts": {
+    "catalogueEntries": 210,
+    "catalogueImages": 231,
+    "weaponModels": 208,
+    "kits": 47,
+    "completeViews": 49,
+    "nativeParts": 172,
+    "addedKits": 15,
+    "addedParts": 60,
+    "newGeneratedModels": 6,
+    "successfulGenerationsIncludingRevision": 7
+  },
+  "addedModels": [
+    {
+      "id": "scar-plasma-caster-avp",
+      "parts": 3,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "celtic-plasma-caster-avp",
+      "parts": 3,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "chopper-plasma-caster-avp",
+      "parts": 3,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "scar-wrist-blades-avp",
+      "parts": 3,
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "id": "celtic-wrist-blades-avp",
+      "parts": 3,
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "id": "chopper-right-gauntlet-avp",
+      "parts": 4,
+      "width": 1774,
+      "height": 887
+    },
+    {
+      "id": "scar-articulated-arm-avp",
+      "parts": 2,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "celtic-articulated-arm-avp",
+      "parts": 2,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "chopper-articulated-arm-avp",
+      "parts": 2,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "viper-wrist-gauntlet-right-neca",
+      "parts": 3,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "viper-wrist-gauntlet-left-neca",
+      "parts": 3,
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "id": "ahab-wrist-blades-three-neca",
+      "parts": 4,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "falconer-drone",
+      "parts": 3,
+      "width": 1536,
+      "height": 1024
+    },
+    {
+      "id": "wolf-combistick-avpr",
+      "parts": 9,
+      "width": 2172,
+      "height": 724
+    },
+    {
+      "id": "wolf-shuriken-avpr",
+      "parts": 13,
+      "width": 1254,
+      "height": 1254
+    }
+  ],
+  "tests": {
+    "status": "PASS",
+    "exitCode": 0,
+    "durationSeconds": 68.487,
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "--test-concurrency=1",
+      "tests/weapon-model-gameplay.test.mjs",
+      "tests/weapon-model-checkpoint.test.mjs",
+      "tests/weapon-model-laser-mine.test.mjs",
+      "tests/produced-arsenal-hunt-runtime.test.mjs",
+      "tests/produced-arsenal-aim.test.mjs",
+      "tests/produced-arsenal-save.test.mjs",
+      "tests/produced-arsenal-wrist-side.test.mjs",
+      "tests/produced-arsenal.test.mjs",
+      "tests/produced-arsenal-render.test.mjs",
+      "tests/hunt-melee-combat.test.mjs",
+      "tests/hunt-exploration-save-runtime.test.mjs",
+      "tests/modular-weapons.test.mjs",
+      "tests/produced-arsenal-ci-inputs.test.mjs"
+    ],
+    "counts": {
+      "tests": 154,
+      "suites": 0,
+      "pass": 154,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    }
+  },
+  "typescript": {
+    "hunt": {
+      "status": "PASS",
+      "typescript": "5.9.3",
+      "roots": [
+        "node_modules/next/types/global.d.ts",
+        "app/game/HuntCanvas.tsx"
+      ],
+      "sourceFiles": 841,
+      "diagnostics": 0,
+      "durationMs": 37804,
+      "scope": "Real HuntCanvas dependency graph, not the entire application or a production build.",
+      "supersedes": "A broader UI+combat attempt was terminated by the environment with exit137 before producing diagnostics."
+    },
+    "arsenalUI": {
+      "status": "PASS",
+      "typescript": "5.9.3",
+      "roots": [
+        "node_modules/next/types/global.d.ts",
+        "app/game/HunterRigPreview.tsx",
+        "app/game/ModularWeaponInspector.tsx",
+        "app/game/ProducedArsenalSection.tsx"
+      ],
+      "sourceFiles": 787,
+      "diagnostics": 0,
+      "durationMs": 28895,
+      "scope": "Real production preview, catalogue and inspector dependency graph after the support-damage UI correction."
+    }
+  },
+  "browser": {
+    "status": "PASS",
+    "chromium": "158.0.8127.0",
+    "models": 47,
+    "missing": [],
+    "errors": [],
+    "desktopViewport": [
+      1440,
+      1100
+    ],
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "fixture": "Actual production components and save reducer/serializer with an isolated unlocked fixture.",
+    "fullCampaign": false,
+    "report": "../browser/verification.json"
+  },
+  "nativeCatalogue": {
+    "entries": 210,
+    "assets": 231,
+    "boundVisuals": 222,
+    "auxiliaryAssets": 9,
+    "checked": true,
+    "verifiedPngFiles": 231,
+    "nativeBytes": 143981355,
+    "generationReviewFiles": 8,
+    "retainedGenerationImagesVerified": 15,
+    "output": "/workspace/scratch/f1260f7d1a8f/yautja/app/game/data/producedArsenal.json"
+  },
+  "nativeCompiler": {
+    "checked": true,
+    "weapons": 47,
+    "kits": 47,
+    "parts": 172
+  },
+  "pixelReassembly": {
+    "kits": 47,
+    "maxAlphaError": 0,
+    "maxVisibleChannelError": 0,
+    "unclaimed": "RGB under fully transparent pixels is not a visible colour to reconstruct."
+  },
+  "retention": {
+    "baseCommit": "4b14dcd0658d5edd87ebfdcc7c903cf4feeee7c9",
+    "entries": {
+      "prior": 163,
+      "current": 210,
+      "missing": [],
+      "changed": [],
+      "relativeOrderPreserved": true
+    },
+    "assets": {
+      "prior": 182,
+      "current": 231,
+      "missing": [],
+      "changed": [],
+      "relativeOrderPreserved": true
+    },
+    "status": "PASS"
+  },
+  "coverage": {
+    "kit_modulaire_disponible": 35,
+    "reference_insuffisante": 57,
+    "moderation_bloquee": 2,
+    "modele_existant_a_comparer": 9
+  },
+  "visualReview": "art-review.md",
+  "remaining": {
+    "canonicalFidelityCertified": false,
+    "fullFranchiseCovered": false,
+    "mineArtMissing": true,
+    "mineGameplayPreparedButNotPlayable": true,
+    "shurikenFullFoldValidated": false,
+    "wolfDualCannonMountDelivered": false,
+    "nextProductionBuildExecuted": false,
+    "wholeCampaignCompleted": false
+  },
+  "node": "v24.22.3",
+  "sourceSnapshot": [
+    {
+      "path": "app/game/HuntCanvas.tsx",
+      "sha256": "5bf60e4cd8d15252843f029322b7b14eb18c0daa0af57ea5c00758861324daea"
+    },
+    {
+      "path": "app/game/HunterRigPreview.tsx",
+      "sha256": "17b9827cb999da0258d463afdd8ae4b7865df96a6107209762c62e993bd0da92"
+    },
+    {
+      "path": "app/game/WeaponModelGameplayDetails.tsx",
+      "sha256": "8902318109f4088df02a2bba09fcb7f257c8580073d302c64f47bb86232f7b6a"
+    },
+    {
+      "path": "app/game/laserMineRendering.ts",
+      "sha256": "7a38c8b32f650eead4f23430a35e43c5f2cb59261626d024d13cc27ec6dbf0fa"
+    },
+    {
+      "path": "app/game/systems/weaponModelGameplay.ts",
+      "sha256": "f06ff71f4bddcb08e3c8196b82838c24fc6274f72c491e0c0bdb79809511bdf7"
+    },
+    {
+      "path": "app/game/systems/laserMineNetwork.ts",
+      "sha256": "24c026e181587a94562b31a24f8163e491d8a8eefbf0eae66f9da1a3276e8818"
+    },
+    {
+      "path": "app/game/producedArsenal.ts",
+      "sha256": "2933ae9ce94620f4d17bbe23b1a438fd1de4dafd45070a40fecb5df9d5158bf3"
+    },
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "sha256": "e56b8f464e92382b65d0a1dd8bec0d6b568f92d4f91c3fb04a3e1e6412552c16"
+    },
+    {
+      "path": "app/game/data/modularWeaponKits.json",
+      "sha256": "5b7d6b8913d6f7e09bb314612de77b70051ecd7a55d4088c8616e3980522ac3b"
+    },
+    {
+      "path": "production/modular-weapons-20261207/spec.json",
+      "sha256": "32269d845942196a4338605e75f29aaf1cac6d02e9d1531d7a3c0a628ffb478e"
+    },
+    {
+      "path": "scripts/build-modular-weapons.mjs",
+      "sha256": "34d5d6ce6e0d007c882a421380d548f14b1197ad7068a86c05574d79794be073"
+    },
+    {
+      "path": "scripts/qa-modular-weapons.mjs",
+      "sha256": "618e310008854e6b4947e17d3a042b9e7e8b9ca42ae0aa221127240e7a771aef"
+    },
+    {
+      "path": "tests/produced-arsenal-render.test.mjs",
+      "sha256": "db06a0f3141c1da46d76864fd70553df04c1350869fa41686ac6732c9b978f2b"
+    }
+  ],
+  "portableExport": {
+    "status": "PASS",
+    "nativeFileHashesVerified": 221,
+    "models": 47,
+    "completeViews": 49,
+    "parts": 172,
+    "relativePaths": true,
+    "standaloneBrowser": "Chromium 158.0.8127.0",
+    "standaloneModelsExercised": [
+      "jungle-articulated-arm",
+      "viper-wrist-gauntlet-left-neca",
+      "viper-wrist-gauntlet-right-neca",
+      "ahab-wrist-blades-three-neca",
+      "falconer-drone",
+      "wolf-combistick-avpr",
+      "wolf-shuriken-avpr"
+    ],
+    "errors": []
+  }
+}

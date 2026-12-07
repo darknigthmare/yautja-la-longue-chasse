@@ -15,6 +15,9 @@ export interface PlatformMotionResult {
   hitWall: boolean;
 }
 
+/** Collision consumes geometry only; covers need no terrain sound or track metadata. */
+export type PlatformCollisionSurface = WorldRect & Pick<WorldPlatform, "collision">;
+
 type Contact = { time: number; normalX: -1 | 0 | 1; normalY: -1 | 0 | 1 };
 const EPSILON = 1e-7;
 
@@ -41,7 +44,7 @@ function axisTimes(start: number, size: number, delta: number, wall: number, wal
     : [(wall + wallSize - start) / delta, (wall - start - size) / delta];
 }
 
-function solidContact(body: WorldRect, dx: number, dy: number, wall: WorldPlatform): Contact | null {
+function solidContact(body: WorldRect, dx: number, dy: number, wall: PlatformCollisionSurface): Contact | null {
   const horizontal = axisTimes(body.x, body.width, dx, wall.x, wall.width);
   const vertical = axisTimes(body.y, body.height, dy, wall.y, wall.height);
   if (!horizontal || !vertical) return null;
@@ -61,7 +64,7 @@ function solidContact(body: WorldRect, dx: number, dy: number, wall: WorldPlatfo
   };
 }
 
-function topContact(body: WorldRect, dx: number, dy: number, top: number, platform?: WorldPlatform): Contact | null {
+function topContact(body: WorldRect, dx: number, dy: number, top: number, platform?: PlatformCollisionSurface): Contact | null {
   if (dy <= EPSILON || body.y + body.height > top + EPSILON) return null;
   const time = (top - body.y - body.height) / dy;
   if (time < -EPSILON || time > 1 + EPSILON) return null;
@@ -86,7 +89,7 @@ function topContact(body: WorldRect, dx: number, dy: number, top: number, platfo
 export function resolvePlatformMotion(
   body: PlatformMotionBody,
   desired: { x: number; y: number },
-  platforms: readonly WorldPlatform[],
+  platforms: readonly PlatformCollisionSurface[],
   floorY: number,
 ): PlatformMotionResult {
   if (![body.x, body.y, body.width, body.height, body.velocityX, body.velocityY, desired.x, desired.y, floorY].every(Number.isFinite) ||
@@ -102,7 +105,7 @@ export function resolvePlatformMotion(
   let velocityY = body.velocityY;
   let hitWall = false;
   let hitCeiling = false;
-  const embedded = new Set<WorldPlatform>();
+  const embedded = new Set<PlatformCollisionSurface>();
 
   for (const platform of platforms) {
     if (![platform.x, platform.y, platform.width, platform.height].every(Number.isFinite) ||

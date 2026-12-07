@@ -204,7 +204,9 @@ export type HunterWeaponFamily =
   | "guided"
   | "firearm"
   | "spear-launcher"
-  | "tether";
+  | "tether"
+  | "mine"
+  | "support";
 
 export type HunterProjectileRecovery = "none" | "pickup" | "return";
 
@@ -326,6 +328,16 @@ const HUNTER_WEAPON_IDENTITIES: Readonly<
     maxTargetHits: 1, recovery: "return", noiseLoudness: 0.45, noiseRadius: 420 },
   whip: { family: "melee", chargeSeconds: 0, meleeReachPx: 190, projectileRadius: 0,
     maxTargetHits: 2, recovery: "none", noiseLoudness: 0.62, noiseRadius: 470 },
+  "wrist-gauntlet": { family: "support", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 0,
+    maxTargetHits: 3, recovery: "none", noiseLoudness: 0.5, noiseRadius: 350 },
+  "wrist-shield": { family: "support", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 0,
+    maxTargetHits: 0, recovery: "none", noiseLoudness: 0.2, noiseRadius: 100 },
+  "articulated-arm": { family: "support", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 0,
+    maxTargetHits: 0, recovery: "none", noiseLoudness: 0.1, noiseRadius: 80 },
+  "recon-drone": { family: "support", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 0,
+    maxTargetHits: 8, recovery: "none", noiseLoudness: 0.18, noiseRadius: 180 },
+  "laser-mine": { family: "mine", chargeSeconds: 0, meleeReachPx: 0, projectileRadius: 7,
+    maxTargetHits: 1, recovery: "none", noiseLoudness: 0.3, noiseRadius: 350 },
 };
 
 /** Shared selection for light/heavy melee: ranged weapons fall back to wristblades. */
@@ -335,18 +347,18 @@ export function hunterMeleeWeaponFor(activeId: WeaponId, availableAmmo: number):
 }
 
 export function hunterWeaponIsCarried(weaponId: WeaponId): boolean {
-  return weaponId !== "wristblades" && weaponId !== "plasma-caster" && weaponId !== "wrist-cannon";
+  return !["wristblades", "plasma-caster", "wrist-cannon", "wrist-gauntlet", "wrist-shield", "articulated-arm", "recon-drone"].includes(weaponId);
 }
 
 /** Weapons whose firing origin follows the front hand instead of the shoulder mount. */
 export function hunterWeaponUsesHandAim(weaponId: WeaponId): boolean {
   return weaponId === "yautja-bow" || weaponId === "rifle" || weaponId === "energy-rifle"
-    || weaponId === "spear-gun" || weaponId === "grappling-hook";
+    || weaponId === "spear-gun" || weaponId === "grappling-hook" || weaponId === "laser-mine";
 }
 
-/** A forearm-mounted cannon raises only its own arm; it never uses the hand/shoulder mount. */
+/** Forearm-mounted actions raise only their own arm and retain their distinct model registration. */
 export function hunterWeaponUsesWristAim(weaponId: WeaponId): boolean {
-  return weaponId === "wrist-cannon";
+  return weaponId === "wrist-cannon" || weaponId === "wrist-gauntlet";
 }
 
 /** Game-tuned control effect, consumed by the hit event, never by merely equipping art. */

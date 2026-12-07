@@ -1,25 +1,29 @@
 import manifest from "./data/producedArsenal.json";
 import { ARMOR_BY_ID, GEAR_BY_ID, PRODUCED_WEAPON_FAMILY_IDS, WEAPON_BY_ID } from "./data";
-import type { GearId, HunterAppearance, Loadout, SaveGame, WeaponId } from "./types";
-import { HUNTER_RIG_BIND_POINTS, invertAffine, multiplyAffine, transformPoint, type AffineMatrix } from "./hunterRig";
+import type { GearId, HunterAppearance, HunterBodyMorphId, Loadout, SaveGame, WeaponId } from "./types";
+import { HUNTER_RIG_BIND_POINTS, invertAffine, multiplyAffine, transformPoint, type AffineMatrix, type HunterRigPose } from "./hunterRig";
+import { hunterWristbladeRegistrationMatrix } from "./hunterVisuals";
 import { GAUNTLET_FRONT_ARM_V145 } from "./systems/gauntletRigSpritesV139";
+import { modularWeaponKit, solveModularWeapon, type ModularWeaponPose } from "./modularWeapons";
 
 /** A model is durable identity; its source images, views and revisions are not inventory items. */
 export type ProducedArsenalSelections = Partial<Record<WeaponId | GearId, string>>;
 export type ProducedArsenalBinding = { readonly kind: "weapon"; readonly id: WeaponId }
   | { readonly kind: "gear"; readonly id: GearId };
-export type ProducedArsenalVisualRole = "main" | "paired" | "alternate" | "support" | "effect" | "sheath" | "component";
+export type ProducedArsenalVisualRole = "main" | "paired" | "alternate" | "support" | "effect" | "sheath" | "component" | "projectile";
 export type ProducedArsenalVisualState = "default" | "extended" | "folded" | "deployed" | "coiled" | "alternate";
 export interface ProducedArsenalPoint { readonly x: number; readonly y: number }
 export interface ProducedArsenalBounds extends ProducedArsenalPoint { readonly width: number; readonly height: number }
 export interface ProducedArsenalRegistration {
-  readonly anchor: "hand-grip" | "wrist-blades" | "wrist-cannon" | "shoulder-cannon" | "gear-mount" | "companion";
+  readonly anchor: "hand-grip" | "wrist-blades" | "wrist-cannon" | "shoulder-cannon" | "gear-mount" | "companion" | "wrist-gauntlet" | "wrist-shield" | "articulated-arm";
   readonly rigPivot: ProducedArsenalPoint;
   readonly longSideRigPx: number;
   readonly rotationDegrees: number;
   readonly flipX?: boolean;
   /** Optional source-attested shoulder for a complete user cannon assembly. */
   readonly shoulderBone?: "armBackUpper" | "armFrontUpper";
+  /** Anatomical wrist; old assets retain the V145 right/back attachment. */
+  readonly wristSide?: "left" | "right";
   readonly status: "working-placement";
 }
 export interface ProducedArsenalAsset {
@@ -32,6 +36,8 @@ export interface ProducedArsenalAsset {
   readonly pivot: ProducedArsenalPoint;
   /** Inspected native launch point, projected by the exact rendered model transform. */
   readonly muzzle?: ProducedArsenalPoint;
+  /** Source forward axis in flight can differ from a vertical carried pose. */
+  readonly projectileRotationDegrees?: number;
   readonly pivotStatus: string;
   readonly registration: ProducedArsenalRegistration;
   readonly sha256: string;
@@ -71,9 +77,9 @@ const idString = (value: unknown): value is string => typeof value === "string" 
 const strings = (value: unknown): value is string[] => Array.isArray(value) && value.every(item => typeof item === "string");
 const point = (value: unknown): value is ProducedArsenalPoint => object(value) && finite(value.x) && finite(value.y);
 const owns = (object: object, key: string): boolean => Object.prototype.hasOwnProperty.call(object, key);
-const visualRoles = new Set(["main", "paired", "alternate", "support", "effect", "sheath", "component"]);
+const visualRoles = new Set(["main", "paired", "alternate", "support", "effect", "sheath", "component", "projectile"]);
 const visualStates = new Set(["default", "extended", "folded", "deployed", "coiled", "alternate"]);
-const anchors = new Set(["hand-grip", "wrist-blades", "wrist-cannon", "shoulder-cannon", "gear-mount", "companion"]);
+const anchors = new Set(["hand-grip", "wrist-blades", "wrist-cannon", "shoulder-cannon", "gear-mount", "companion", "wrist-gauntlet", "wrist-shield", "articulated-arm"]);
 
 function validAsset(value: unknown): value is ProducedArsenalAsset {
   if (!object(value) || !idString(value.id) || value.src !== `/assets/produced-arsenal/${value.id}.png`
@@ -84,12 +90,15 @@ function validAsset(value: unknown): value is ProducedArsenalAsset {
     || value.pivot.x < 0 || value.pivot.y < 0 || value.pivot.x > value.width || value.pivot.y > value.height
     || (value.muzzle !== undefined && (!point(value.muzzle) || value.muzzle.x < 0 || value.muzzle.y < 0
       || value.muzzle.x > value.width || value.muzzle.y > value.height))
+    || value.projectileRotationDegrees!==undefined&&!finite(value.projectileRotationDegrees)
     || !object(value.registration) || !anchors.has(String(value.registration.anchor))
     || !point(value.registration.rigPivot) || !positive(value.registration.longSideRigPx)
     || !finite(value.registration.rotationDegrees)
     || (value.registration.flipX !== undefined && typeof value.registration.flipX !== "boolean")
     || (value.registration.shoulderBone !== undefined && (value.registration.anchor !== "shoulder-cannon"
       || !["armBackUpper", "armFrontUpper"].includes(String(value.registration.shoulderBone))))
+    || (value.registration.wristSide !== undefined && (value.registration.anchor !== "wrist-blades"
+      || value.registration.wristSide !== "left" && value.registration.wristSide !== "right"))
     || value.registration.status !== "working-placement"
     || typeof value.sha256 !== "string" || !/^[a-f0-9]{64}$/.test(value.sha256) || !positive(value.bytes)
     || !strings(value.referenceIds) || !strings(value.sourceUrls) || typeof value.pivotStatus !== "string"
@@ -163,6 +172,10 @@ const DEFAULT_MODEL_BY_FAMILY = Object.freeze({
   "grappling-hook": "lasershot-grappling-hook-neca",
   whip: "dek-whip-neca",
   "wrist-cannon": "assassin-wrist-cannon-neca",
+  "wrist-gauntlet": "jungle-wrist-gauntlet",
+  "wrist-shield": "feral-wrist-shield",
+  "articulated-arm": "jungle-articulated-arm",
+  "recon-drone": "witch-scout-drone-phg",
 } satisfies Record<(typeof PRODUCED_WEAPON_FAMILY_IDS)[number], string>);
 
 export function producedArsenalById(id: unknown): ProducedArsenalEntry | null {
@@ -294,17 +307,53 @@ export function producedArsenalAimRegistration(
 
 /** Complete user-reference assemblies sit behind the body on its firing-side shoulder. */
 export function producedArsenalCasterDrawsBehindBody(visual: ProducedArsenalAsset | null | undefined): boolean {
-  return !!visual && visual.registration.anchor === "shoulder-cannon" && /^user-(?:ref|series\d+-)/.test(visual.id);
+  return !!visual && visual.registration.anchor === "shoulder-cannon" &&
+    (/^user-(?:ref|series\d+-)/.test(visual.id) || modularWeaponKit(visual.id)?.includesMount === true);
 }
 
 /** These source images already contain their complete shoulder support. */
 export function producedArsenalCasterIncludesMount(visual: ProducedArsenalAsset | null | undefined): boolean {
   return visual?.id === "boar-removable-shoulder-cannon-neca"
-    || producedArsenalCasterDrawsBehindBody(visual);
+    || producedArsenalCasterDrawsBehindBody(visual) || !!visual && modularWeaponKit(visual.id)?.includesMount === true;
 }
 
 export function producedArsenalCasterShoulderBone(visual: ProducedArsenalAsset): "armBackUpper" | "armFrontUpper" {
   return visual.registration.shoulderBone ?? "armFrontUpper";
+}
+
+/** Use the rendered rig's pose, including extraction poses supplied by a custom rig. */
+export function producedArsenalCarryDeployment(pose: HunterRigPose): number {
+  return pose === "climb" || pose === "extract" ? 0 : 1;
+}
+
+/** Facing mirrors the whole rig; it must never swap the selected anatomical wrist. */
+export function producedArsenalWristbladeBone(visual: ProducedArsenalAsset): "armBackLower" | "armFrontLower" {
+  return visual.registration.wristSide === "left" ? "armFrontLower" : "armBackLower";
+}
+
+/**
+ * A left housing seats on the front forearm with its blade axis toward that
+ * hand and its top facing outward. Its parts keep the same native scale.
+ * Right/unspecified models retain the historical V145 fit exactly.
+ */
+export function producedArsenalWristbladeRegistration(
+  visual: ProducedArsenalAsset,
+  bodyMorphId: HunterBodyMorphId,
+  deployment = 1,
+): AffineMatrix {
+  let fit = hunterWristbladeRegistrationMatrix(bodyMorphId);
+  if (producedArsenalWristbladeBone(visual) === "armFrontLower") {
+    const forearm = HUNTER_RIG_BIND_POINTS.armFrontLower, hand = HUNTER_RIG_BIND_POINTS.handFront;
+    const angle = Math.atan2(hand.y - forearm.y, hand.x - forearm.x);
+    const a = Math.cos(angle), b = Math.sin(angle), c = -b, d = a;
+    const pivot = visual.registration.rigPivot;
+    fit = { a, b, c, d,
+      e: GAUNTLET_FRONT_ARM_V145.target.x + (GAUNTLET_FRONT_ARM_V145.shiftXByMorph[bodyMorphId] ?? 0) - a * pivot.x - c * pivot.y,
+      f: GAUNTLET_FRONT_ARM_V145.target.y - b * pivot.x - d * pivot.y };
+  }
+  if (modularWeaponKit(visual.id)?.includesHousing) return fit;
+  const extension = Number.isFinite(deployment) ? Math.min(1, Math.max(0, deployment)) : 1;
+  return multiplyAffine(fit, { a: 1, b: 0, c: 0, d: 1, e: -46 * (1 - extension), f: 0 });
 }
 
 /**
@@ -356,10 +405,16 @@ export function producedArsenalWristCannonRegistration(
 export function producedArsenalMuzzlePoint(
   visual: ProducedArsenalAsset,
   modelMatrix: AffineMatrix,
+  modularPose?: ModularWeaponPose,
 ): ProducedArsenalPoint | null {
-  return visual.muzzle
-    ? transformPoint(multiplyAffine(modelMatrix, producedArsenalRigPlacement(visual).sourceToRig), visual.muzzle)
-    : null;
+  if (!visual.muzzle) return null;
+  const kit = modularPose ? modularWeaponKit(visual.id) : null;
+  // The authored barrel carries the launch point through its own joint and all
+  // support parents. Whole sprites and ambiguous multi-barrel kits retain their
+  // authored static point; no new muzzle or mechanical pivot is inferred.
+  const barrels = kit ? solveModularWeapon(kit, modularPose).filter(({ part }) => part.role === "barrel") : [];
+  const muzzle = barrels.length === 1 ? transformPoint(barrels[0].masterMatrix, visual.muzzle) : visual.muzzle;
+  return transformPoint(multiplyAffine(modelMatrix, producedArsenalRigPlacement(visual).sourceToRig), muzzle);
 }
 
 export type EquipProducedArsenalFailure = "unknown-item" | "locked" | "capacity-exceeded";
@@ -376,10 +431,22 @@ export function equipProducedArsenal(save: SaveGame, entryId: string): EquipProd
     : save.inventory.unlockedGearIds.includes(binding.id);
   if (!unlocked) return { ok: false, save, failure: "locked" };
   let loadout: Loadout;
+  const selections:ProducedArsenalSelections={...normalizeProducedArsenalSelections(save.appearance.producedArsenalSelections),[binding.id]:entry.id};
   if (binding.kind === "weapon") {
     const secondary = binding.id === "wristblades"
       ? save.loadout.weaponIds.find(id => id !== "wristblades") ?? "combistick" : binding.id;
-    loadout = { ...save.loadout, weaponIds: ["wristblades", secondary] };
+    if (binding.id === "articulated-arm") {
+      const partner = save.inventory.unlockedWeaponIds.includes("plasma-caster") ? "plasma-caster" : "wristblades";
+      loadout = { ...save.loadout, weaponIds: ["articulated-arm", partner] };
+      if(partner==='plasma-caster'&&producedArsenalCasterIncludesMount(producedArsenalVisualFor(save.appearance,'plasma-caster'))){
+        const bare=producedArsenalById('jungle-plasmacaster');
+        if(bare)selections['plasma-caster']=bare.id;
+        else delete selections['plasma-caster'];
+      }
+    } else if (binding.id === "plasma-caster" && save.loadout.weaponIds.includes("articulated-arm")&&
+      !producedArsenalCasterIncludesMount(entry.visuals.find(v=>v.id===entry.defaultAssetId))) {
+      loadout = { ...save.loadout, weaponIds: ["articulated-arm", "plasma-caster"] };
+    } else loadout = { ...save.loadout, weaponIds: ["wristblades", secondary] };
   } else {
     const other = save.loadout.gearIds.find(id => id !== binding.id)
       ?? save.inventory.unlockedGearIds.find(id => id !== binding.id) ?? "motion-sensor";
@@ -390,8 +457,6 @@ export function equipProducedArsenal(save: SaveGame, entryId: string): EquipProd
   const capacity = ARMOR_BY_ID[loadout.armorId].carryingCapacity + (save.inventory.armorUpgrades[loadout.armorId] ?? 0);
   if (weight > capacity) return { ok: false, save, failure: "capacity-exceeded" };
   return { ok: true, failure: null, save: { ...save, loadout,
-    appearance: { ...save.appearance, presetId: "custom", producedArsenalSelections: {
-      ...normalizeProducedArsenalSelections(save.appearance.producedArsenalSelections), [binding.id]: entry.id,
-    } },
+    appearance: { ...save.appearance, presetId: "custom", producedArsenalSelections: selections },
   } };
 }

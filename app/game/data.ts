@@ -419,10 +419,52 @@ export const WEAPONS: readonly WeaponDefinition[] = [
     unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" },
     upgradeCosts: [200, 450],
   },
+  {
+    id: "wrist-gauntlet", name: "Gantelet actif", shortName: "Gantelet",
+    description: "Un module de poignet indépendant. Le modèle sélectionné définit son action : repérage ciblé ou onde sonique.",
+    role: "Action de poignet et contrôle", attackType: "ranged", weight: 1, honorPower: 1,
+    damage: 18, heavyDamage: 18, cooldownMs: 1800, rangePx: 310, projectileSpeedPx: 0,
+    staminaCost: 0, energyCost: 14, ammo: null, color: "#76cbe0",
+    unlock: { minimumHonor: 225, requiredMissionId: "jungle-vey" }, upgradeCosts: [200, 450],
+  },
+  {
+    id: "wrist-shield", name: "Bouclier de poignet", shortName: "Bouclier",
+    description: "Garde frontale déployable. Absorbe les impacts contre de l’énergie et se replie lorsque la réserve est épuisée.",
+    role: "Protection directionnelle", attackType: "ranged", weight: 2, honorPower: 1,
+    damage: 0, heavyDamage: 0, cooldownMs: 650, rangePx: 0, projectileSpeedPx: 0,
+    staminaCost: 5, energyCost: 4, ammo: null, color: "#a4b8af",
+    unlock: { minimumHonor: 225, requiredMissionId: "jungle-vey" }, upgradeCosts: [200, 450],
+  },
+  {
+    id: "articulated-arm", name: "Bras articulé de canon", shortName: "Stabilisateur",
+    description: "Support indépendant équipé avec le canon d’épaule. Son activation stabilise la visée pendant huit secondes ; il ne tire aucun projectile.",
+    role: "Support de visée pour le plasmacaster", attackType: "ranged", weight: 1, honorPower: 1,
+    damage: 0, heavyDamage: 0, cooldownMs: 700, rangePx: 0, projectileSpeedPx: 0,
+    staminaCost: 0, energyCost: 3, ammo: null, color: "#b0c7ca",
+    unlock: { minimumHonor: 225, requiredMissionId: "jungle-vey" }, upgradeCosts: [200, 450],
+  },
+  {
+    id: "recon-drone", name: "Drone de reconnaissance", shortName: "Drone",
+    description: "Déploie un éclaireur qui accompagne le chasseur pendant six secondes. Ses impulsions repèrent les cibles visibles, puis il revient automatiquement.",
+    role: "Reconnaissance volante", attackType: "ranged", weight: 1, honorPower: 1,
+    damage: 0, heavyDamage: 0, cooldownMs: 7600, rangePx: 420, projectileSpeedPx: 0,
+    staminaCost: 0, energyCost: 18, ammo: null, color: "#87dec8",
+    unlock: { minimumHonor: 225, requiredMissionId: "jungle-vey" }, upgradeCosts: [200, 450],
+  },
 ];
 
 /** Added functional families use game-design tuning, not canonical technical specifications. */
-export const PRODUCED_WEAPON_FAMILY_IDS = ["polearm","sword","heavy-melee","rifle","energy-rifle","spear-gun","shuriken","hook","grappling-hook","whip","wrist-cannon"] as const satisfies readonly WeaponId[];
+export const PRODUCED_WEAPON_FAMILY_IDS = ["polearm","sword","heavy-melee","rifle","energy-rifle","spear-gun","shuriken","hook","grappling-hook","whip","wrist-cannon","wrist-gauntlet","wrist-shield","articulated-arm","recon-drone"] as const satisfies readonly WeaponId[];
+
+/** Simulation prepared, but not unlockable/equippable until native artwork is delivered. */
+export const PREPARED_WEAPONS: readonly WeaponDefinition[] = [{
+  id: "laser-mine", name: "Mine laser de Wolf", shortName: "Mine laser",
+  description: "Mine ancrée aux surfaces, reliée aux autres mines par des faisceaux de contact. Visuel en attente : absente de l’armurerie jouable.",
+  role: "Réseau laser de contrôle du terrain", attackType: "ranged", weight: 2, honorPower: 2,
+  damage: 22, heavyDamage: 22, cooldownMs: 900, rangePx: 480, projectileSpeedPx: 500,
+  staminaCost: 0, energyCost: 5, ammo: 5, color: "#f74b43",
+  unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" }, upgradeCosts: [200, 450],
+}];
 
 export const GEAR: readonly GearDefinition[] = [
   {
@@ -1987,7 +2029,7 @@ function indexById<T extends { id: string }>(
   return Object.fromEntries(items.map((item) => [item.id, item]));
 }
 
-export const WEAPON_BY_ID = indexById(WEAPONS) as Record<
+export const WEAPON_BY_ID = indexById([...WEAPONS, ...PREPARED_WEAPONS]) as Record<
   WeaponId,
   WeaponDefinition
 >;

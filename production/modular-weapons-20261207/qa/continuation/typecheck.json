@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "typescript": "5.9.3",
+  "roots": [
+    "node_modules/next/types/global.d.ts",
+    "app/game/HuntCanvas.tsx"
+  ],
+  "sourceFiles": 841,
+  "diagnostics": 0,
+  "durationMs": 37804,
+  "scope": "Real HuntCanvas dependency graph, not the entire application or a production build.",
+  "supersedes": "A broader UI+combat attempt was terminated by the environment with exit137 before producing diagnostics."
+}
