@@ -12,6 +12,7 @@ const built=await build({stdin:{contents:[
   'export * as chrono from "./app/game/systems/galacticChronologyV1.ts";',
   'export * as routes from "./app/game/systems/spaceRoutesV159.ts";',
   'export * as companions from "./app/game/systems/companionResidence.ts";',
+  'export * as registry from "./app/game/systems/ownershipRegistryV1.ts";',
 ].join("\n"),resolveDir:fileURLToPath(new URL("../",import.meta.url)),loader:"ts"},
 bundle:true,platform:"node",format:"esm",write:false,logLevel:"silent"});
 const api=await import("data:text/javascript;base64,"+Buffer.from(built.outputFiles[0].text).toString("base64"));
@@ -123,6 +124,10 @@ test("historical film departures remove party rights even when an imported save 
   assert.equal(afterModel.owned,false,"a film departure cancels current service without deleting its accord");
   assert.equal(afterModel.stats.find(x=>x.id==="historicAccordRetained").value,"oui");
   assert.equal(afterModel.stats.find(x=>x.id==="historicalServiceActive").value,"non");
+  const archive=api.registry.ownershipRegistryV1(later).find(x=>x.id===city);
+  assert.ok(archive,"historical service persists in archives");
+  assert.equal(archive.right,"inactive-agreement");
+  assert.match(archive.state,/départ filmique/);
   const blocked=find(later,"companion",city,"agreement");
   assert.equal(blocked.state,"blocked","film arrival suspends current rights even before cabin cleanup");
   assert.match(blocked.reasons.join(" "),/film|quitté|période/i);
