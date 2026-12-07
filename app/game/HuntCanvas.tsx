@@ -3739,7 +3739,11 @@ function resultFor(
   const cargoDelivered = outcome === "success" || physicalRetreat;
   const completedAt = new Date().toISOString();
   const extractedAttempt = Number(state.huntRites.runId.slice(mission.id.length + 1));
-  const contact = physicalRetreat && !state.customLevel && preyContinuityEnabledV1(mission.id) && Number.isSafeInteger(extractedAttempt)
+  // A witnessed injury, flight or corpse is a world fact, even when the
+  // hunter fails or gives up before returning. Trophies/cargo still require
+  // the *separate* physical extraction receipt.
+  const contact = outcome !== "success" && !state.customLevel &&
+    preyContinuityEnabledV1(mission.id) && Number.isSafeInteger(extractedAttempt)
     ? preyContinuityFromContactV1({
         targetId: mission.trophy.id, sourceAttempt: extractedAttempt,
         active: state.boss.active, alive: state.boss.alive,
