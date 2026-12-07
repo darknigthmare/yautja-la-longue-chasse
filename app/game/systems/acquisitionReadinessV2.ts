@@ -4,6 +4,7 @@ import { COMPANION_RESIDENCE_DEFINITIONS, inspectCompanionResidence, companionHa
 import { rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from "./rareHuntCompanionsV1";
 import { knownYoungBloodProfileV1, knownYoungBloodGateV1 } from "./knownYoungBloodCompanionsV1";
 import { historicalYoungBloodV1, historicalYoungBloodGateV1 } from "./historicalYoungBloodsV1";
+import { galacticChronologyV1 } from "./galacticChronologyV1";
 import { HOUND_KENNEL_ADOPTION_PRICE_V147 } from "./houndKennelV147";
 import { HOUNDS_MAX_V147, isFutureHuntingHoundsV147, normalizeHuntingHoundsV147 } from "./huntingHoundsV147";
 import { inspectMobilityLedger, mobilityCampaignEligible } from "./mobility/ledger";
@@ -63,13 +64,16 @@ export function acquisitionReadinessV2(
       "Registre des compagnons incompatible : protéger la sauvegarde avant toute décision.");
     const definition = COMPANION_RESIDENCE_DEFINITIONS.find(def => def.id === entry.id);
     const member = residence.state?.members.find(item => item.id === entry.id);
+    const historical = historicalYoungBloodV1(entry.id);
+    const year = historical ? galacticChronologyV1(save).year : null;
+    if (historical && year !== null && year >= historical.fateYear) return gate("blocked",
+      "La période du film est atteinte : cet invité a quitté les chasses du joueur. Son accord antérieur reste une archive, pas un droit de recrutement renouvelable.");
     if (member?.relation === "suspended") return gate("blocked",
       "Accord historique ou personnel suspendu : la présence passée n'autorise pas le déploiement.");
     const hasAgreement = definition ? companionHasRecruitment(save, definition.id) : false;
     if (hasAgreement) return gate("acquired",
       member?.installation ? "Accord existant et quartier enregistré ; l'affectation au combat est contrôlée séparément."
         : "Accord personnel existant, mais pas de quartier actif garanti.");
-    const historical = historicalYoungBloodV1(entry.id);
     if (historical) {
       const reason = historicalYoungBloodGateV1(save, historical.id);
       if (reason) return gate("blocked", reason);
