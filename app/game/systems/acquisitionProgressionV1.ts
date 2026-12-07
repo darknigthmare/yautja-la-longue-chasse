@@ -6,7 +6,7 @@ import {
 } from "./companionResidence";
 import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
 import { rareHuntCompanionProfileV1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from "./rareHuntCompanionsV1";
-import { companionLoyaltyContractV1 } from "./companionLoyaltyContractsV1";
+import { companionLoyaltyContractV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from "./companionLoyaltyContractsV1";
 import { EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_ATTACK, expeditionMember } from "./planetInsertion";
 import { HOUND_CATALOGUE_V147, HOUND_KENNEL_ADOPTION_PRICE_V147, houndCatalogueEntryV147 } from "./houndKennelV147";
 import {
@@ -481,6 +481,10 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         stat("loyaltyStatus", "Serment personnel", loyalty?.status ?? null, "", loyalty ? "runtime" : "missing"),
         stat("loyaltyReceipts", "Résultats de chasse personnels enregistrés", loyalty?.receipts.length ?? null,
           "reçus", loyalty ? "runtime" : "missing"),
+        stat("loyaltyEarnedXP", "XP de coopération vérifiés", loyalty ? loyaltyExperienceV1(loyalty) : null,
+          "XP", loyalty ? "runtime" : "missing"),
+        stat("loyaltyCooperationLevel", "Niveau de coopération, distinct du rang", loyalty ? loyaltyCooperationLevelV1(loyalty) : null,
+          "/50", loyalty ? "runtime" : "missing"),
         stat("experience","Expérience et progression individuelle",null,"XP","design-only"),
         stat("loyalty","Niveau de loyauté",null,"/100","design-only"),
         stat("weaponMastery","Maîtrise des armes",null,"/100","design-only"),
