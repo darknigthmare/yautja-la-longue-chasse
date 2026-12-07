@@ -533,7 +533,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
 
   if (action.kind === 'station-dock' || action.kind === 'station-move' ||
-      action.kind === 'station-undock' || action.kind === 'station-purchase') {
+      action.kind === 'station-undock' || action.kind === 'station-purchase' ||
+      action.kind === 'station-service') {
     if (!context.ship.owned || !context.ship.shipId || context.ship.docked ||
         context.ship.shipId !== action.flightHull)
       return deny(context.ship.reason ?? 'Accostage impossible sans coque acquise et disponible.');
