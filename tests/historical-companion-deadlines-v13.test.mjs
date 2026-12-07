@@ -116,6 +116,12 @@ test('recruitment contact, suspended agreement and past archive are separate sta
   assert.equal(retired.arrivalsRemaining, 0);
   assert.equal(retired.nextHunt, null);
   assert.equal(retired.successorId, 'pred2-city-memory');
+  const oldImport = forecast.historicalCompanionDeadlinesV13(
+    withHistorical(campaign(8), 'pred2-city-pre1997', 'active')).entries[0];
+  assert.equal(oldImport.state, 'pending-reconciliation',
+    'a real but not yet processed historical departure must not be called archived');
+  assert.equal(oldImport.nextHunt, null);
+  assert.equal(oldImport.arrivalsRemaining, 0);
 });
 
 test('the pending loyalty debrief stays visible before a one-arrival departure', () => {
