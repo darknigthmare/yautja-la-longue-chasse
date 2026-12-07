@@ -17,6 +17,7 @@ import {
   type ShipBoardingApproachV9,
 } from "./systems/shipBoardingEscapeV9";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
+import type { ShipId } from "./shipCatalogue";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
 const ShipBoardingEscapeV9 = lazy(() => import("./ShipBoardingEscapeV9"));
@@ -54,6 +55,8 @@ export interface ShipBoardingV1Props {
   screenShake?: boolean;
   highContrastVision?: boolean;
   reducedMotion?: boolean;
+  /** The actual personal hull from the authenticated V159 receipt, never the attacked ship. */
+  personalShipId?: ShipId | null;
   onSound?(sound: GameSfxId): void;
   onMusicContext?(context: GameMusicContext | null): void;
   onComplete(result: ShipBoardingResultV1): void;
@@ -186,6 +189,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       <Suspense fallback={<p role="status">Activation de la surcharge, ouverture des issues de secours…</p>}>
         <ShipBoardingEscapeV9 key={returnModeV10} plan={interior} approach={approach}
           mode={returnModeV10} pressurePrimitives={level.terrain?.primitives}
+          personalShipId={props.personalShipId}
           reducedMotion={props.reducedMotion ?? false}
           interactButton={props.huntAccessibility?.gamepadButtons.interact ?? 1}
           onComplete={finishEvacuation} />
