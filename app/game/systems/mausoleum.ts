@@ -1,4 +1,5 @@
 /** Clan archive museum. Its architecture and reconstruction technology are a project interpretation, not franchise canon. */
+import { KILLER_OF_KILLERS_ID, killerOfKillersAdapter } from "./killerOfKillersDlc";
 import { referenceBiomaskPathV62 } from "../biomaskCatalogueV62";
 import type { BiomaskId, SaveGame } from "../types";
 import { getChronicleFunctions, getChronicleRank, type ChronicleRankId } from "./clanChronicle";
@@ -9,8 +10,8 @@ const mask = (id: string) => referenceBiomaskPathV62(id as BiomaskId);
 export interface MausoleumMask { id: string; name: string; src: string | null; note: string }
 export interface MausoleumChronicle {
   id: string; title: string; gallery: "first" | "great" | "forbidden" | "temporal";
-  era: string; summary: string; masks: readonly MausoleumMask[]; archive: readonly string[];
-  /** `prototype`: pack detected at runtime (PREY 1719); `standalone`: player shipped with the game (Badlands). */
+  era: string; summary: string; portrait?: { src: string; alt: string }; masks: readonly MausoleumMask[]; archive: readonly string[];
+  /** `prototype`: pre-release DLC pack (PREY 1719 detected at runtime, Killer of Killers); `standalone`: player shipped with the game (Badlands). */
   production: "not-produced" | "prototype" | "standalone"; unavailableReason: string;
 }
 const m = (id: string, name: string, src: string | null = mask(id)): MausoleumMask => ({ id, name, src, note: src ? "Bitmap du projet ; fidélité intégrale non certifiée." : "Représentation propre à produire ; aucun autre masque ne lui est substitué." });
@@ -33,6 +34,13 @@ export const MAUSOLEUM_CHRONICLES: readonly MausoleumChronicle[] = [
     production: "standalone", unavailableReason: "Le lecteur Badlands est indisponible.",
   },
   entry({ id: "jim-hopper", title: "Jim Hopper", gallery: "first", era: "Expédition antérieure", summary: "Projet de reconstitution de l’expédition de Hopper. Le responsable précis et le masque doivent être établis avant une illustration ou un lancement.", masks: [m("hopper-hunter", "Chasseur de l’expédition · attribution à vérifier", null)], archive: ["Jim Hopper et son expédition", "Reconstitution cérémonielle à documenter", "Aucun masque attribué par supposition"] }),
+  {
+    id: KILLER_OF_KILLERS_ID, title: "Predator · Killer of Killers", gallery: "great", era: "Trois époques, une arène",
+    summary: "Retrouve Ursa, Kenji et Torres à travers trois chasses, puis dans l’arène du Warlord. Une seconde campagne suit les chasseurs yautja.",
+    masks: [], portrait: { src: "/game/dlc/killer-of-killers/assets/sprites/warlord.png", alt: "Le Warlord dans l’arène" },
+    archive: ["Le Bouclier · Ursa", "Le Sabre · Kenji", "La Balle · Torres", "L’arène du Warlord"],
+    production: "prototype", unavailableReason: "Deux campagnes jouables, avec leurs propres carnets de sauvegarde.",
+  },
 ];
 export const MAUSOLEUM_GALLERIES = [
   { id: "first", name: "Premières galeries", requiredRank: "unblooded", description: "Consultation des premiers dossiers ; le rang Young Blood ouvre l’étude rituelle." },
@@ -233,7 +241,7 @@ export const MAUSOLEUM_INSTALLED_CAMPAIGNS: readonly MausoleumDlcAdapter[] = [{
     const owner = encodeURIComponent(ticket.ownerCreatedAt);
     return { started: true, playerUrl: `/game/dlc/predator-badlands/index.html?owner=${owner}` };
   },
-}];
+}, killerOfKillersAdapter];
 export const MAUSOLEUM_DLC_LABELS = {
   unavailable: "Campagne non installée",
   ready: "Campagne accessible",

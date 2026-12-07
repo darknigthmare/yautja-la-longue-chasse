@@ -14,6 +14,7 @@ Les sous-dossiers conservent les prototypes et livraisons historiques retrouvés
 
 | Dossier | Version conservée | État de cette récupération |
 | --- | --- | --- |
+| [`killer-of-killers/`](killer-of-killers/) | Archives V0.1 à V0.5 et édition jouable | Menu principal → Archives & chroniques → Predator · Killer of Killers. Le piédestal des Grandes Chasses ouvre aussi les campagnes depuis la cité et conserve le point de retour. |
 | [`predator-1987/`](predator-1987/) | V0.3 et archives V0.1–V0.3 | Import antérieur conservé. |
 | [PREY — La Chasse de 1719](prey-2022/) | V0.1–V0.6 | Six ZIP originaux. La V0.6 est jouable depuis le Mausolée dans les éditions locales et sur PC. |
 | [Predator Badlands](predator-badlands/runtime/README.md) | V0.1 et V0.2 reconstruite | 79 fichiers source conservés ([récupération](predator-badlands/RECOVERY_20261117.md)). Les campagnes Weyland-Yutani et Dek sont jouables au Mausolée. |

@@ -11,14 +11,20 @@ const interiors = await load("app/game/systems/homeworldInteriorsV64.ts");
 const access = (rank = "blooded", adjutant = false, preview = false) => ({ rank, adjutant, preview });
 const ticket = { ownerCreatedAt: "2026-09-30T09:00:00.000Z", chronicleId: "predator", galleryId: "first", actorX: 450, source: "homeworld" };
 
-test("nine chronicles retain their records; only the Badlands player is installed", () => {
-  assert.equal(museum.MAUSOLEUM_CHRONICLES.length, 9);
-  assert.equal(new Set(museum.MAUSOLEUM_CHRONICLES.map(item => item.id)).size, 9);
-  assert.deepEqual(museum.MAUSOLEUM_INSTALLED_CAMPAIGNS.map(item => item.chronicleId), ["badlands"]);
+test("ten chronicles retain their records; Badlands and Killer of Killers are the installed players", () => {
+  assert.equal(museum.MAUSOLEUM_CHRONICLES.length, 10);
+  const ids = new Set(museum.MAUSOLEUM_CHRONICLES.map(item => item.id));
+  assert.equal(ids.size, 10);
+  for (const id of ["prey", "predator", "predator-2", "avp", "avp-requiem", "the-predator", "predators", "badlands", "jim-hopper", "killer-of-killers"]) assert.ok(ids.has(id), id);
+  assert.deepEqual(museum.MAUSOLEUM_INSTALLED_CAMPAIGNS.map(item => item.chronicleId), ["badlands", "killer-of-killers"]);
   for (const item of museum.MAUSOLEUM_CHRONICLES) {
     if (item.id === "badlands") {
       assert.equal(item.production, "standalone");
       assert.equal(museum.mausoleumDlcState(item.id), "ready");
+    } else if (item.id === "killer-of-killers") {
+      assert.equal(item.production, "prototype");
+      assert.equal(museum.mausoleumDlcState(item.id), "ready");
+      assert.ok(existsSync("public" + item.portrait.src));
     } else {
       // PREY 1719 is a runtime-detected prototype: unavailable until its pack adapter is supplied.
       assert.equal(item.production, item.id === "prey" ? "prototype" : "not-produced");
@@ -166,6 +172,9 @@ test("one adapter list launches Badlands and a detected PREY pack, each with its
   }
   assert.equal(protocol("prey").returnMessage, "prey-1719:return");
   assert.deepEqual(museum.mausoleumPlayerSignal("predator", true), { kind: "message", data: "yautja:predator:suspend" });
+  const killer = adapters.find(item => item.chronicleId === "killer-of-killers").player;
+  assert.equal(killer.returnMessage, "yautja:killer-of-killers:return");
+  assert.deepEqual(museum.mausoleumPlayerSignal("killer-of-killers", true, killer), { kind: "message", data: "yautja:killer-of-killers:suspend" });
 });
 
 test("future executable adapter starts only after durable return coordinates; storage failure refuses launch", async () => {
@@ -244,4 +253,18 @@ test("the physical Ancient visit at the Wall retains the exact alcove without re
     ...wall, wallPages: [null, { galleryId: "unknown", page: 0 }, { galleryId: "first", page: "1" }],
   }).visited, undefined);
   assert.deepEqual(museum.normalizeMausoleumProgress({ ...wall, wallPages: [...wall.wallPages, ...wall.wallPages] }), wall);
+});
+
+test("Killer of Killers opens an owner-scoped campaign after committing a valid museum ticket", async () => {
+  const visit = { ...ticket, chronicleId: "killer-of-killers", galleryId: "great", actorX: 450 };
+  assert.equal((await museum.launchMausoleumChronicle(visit, access(), () => false)).started, false);
+  assert.equal((await museum.launchMausoleumChronicle(visit, access("young-blood"), () => true)).started, false);
+  let stored;
+  const result = await museum.launchMausoleumChronicle(visit, access(), value => { stored = value; return true; });
+  assert.deepEqual(stored, visit);
+  assert.equal(result.started, true);
+  const url = new URL(result.playerUrl, "https://example.test");
+  assert.equal(url.pathname, "/game/dlc/killer-of-killers/index.html");
+  assert.equal(url.searchParams.get("host"), "mausoleum");
+  assert.equal(url.searchParams.get("owner"), visit.ownerCreatedAt);
 });

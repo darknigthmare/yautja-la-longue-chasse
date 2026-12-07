@@ -5,6 +5,7 @@ import TrainingBodyChoiceV214 from './TrainingBodyChoiceV214';
 import type { TrainingArchetypeKeyV214 } from './trainingArchetypesV214';
 import { LEGACY_DEFAULT_ORIGIN_V151, ORIGINS_V151 } from './systems/originsV151';
 import {useCallback,useLayoutEffect,useRef,useState,useSyncExternalStore,type KeyboardEvent} from 'react';
+import { KILLER_OF_KILLERS_URL, KILLER_OF_KILLERS_RETURN_HASH } from './systems/killerOfKillersDlc';
 import {useMenuGamepad} from './useMenuGamepad';
 import {menuFocusIndex,type MenuDirection} from './systems/menuNavigation';
 import styles from './CampaignMainMenu.module.css';
@@ -61,7 +62,8 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  modeAccess?:Readonly<Record<MainMenuGameModeV81,boolean>>;
  onOpenGameMode?:(mode:MainMenuGameModeV81,spoilersConfirmed:boolean)=>void;
 }){
- const [view,setView]=useState<MenuView>(initialEntry?.section??'main'),[selected,setSelected]=useState(1),[name,setName]=useState(''),[heritageFrom,setHeritageFrom]=useState<number|null>(null),[hardcore,setHardcore]=useState(false),[hardcoreAccepted,setHardcoreAccepted]=useState(false),[confirmation,setConfirmation]=useState<{slot:CampaignSlotView;checkpoint:CampaignCheckpointView}|null>(null);
+ const killerReturn=typeof window!=='undefined'&&window.location.hash===KILLER_OF_KILLERS_RETURN_HASH;
+ const [view,setView]=useState<MenuView>(initialEntry?.section??(killerReturn?'archives':'main')),[selected,setSelected]=useState(1),[name,setName]=useState(''),[heritageFrom,setHeritageFrom]=useState<number|null>(null),[hardcore,setHardcore]=useState(false),[hardcoreAccepted,setHardcoreAccepted]=useState(false),[confirmation,setConfirmation]=useState<{slot:CampaignSlotView;checkpoint:CampaignCheckpointView}|null>(null);
  const [importPreview,setImportPreview]=useState<CampaignSlotImportPreview|null>(null),[importConfirmation,setImportConfirmation]=useState<CampaignSlotImportPreview|null>(null);
  const [importFileName,setImportFileName]=useState(''),[importMessage,setImportMessage]=useState<string|null>(null),[importReading,setImportReading]=useState(false);
  const [importText,setImportText]=useState('');
@@ -90,6 +92,11 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
  useMenuGamepad(rootRef,true,`${view}:${selected}:${Boolean(confirmation||replacement||spoilerMode||importConfirmation)}:${busy}`,back);
  useLayoutEffect(()=>{
   if(busy)return;
+  // The initial view already opened Archives for a Killer of Killers return; only clear its hash here.
+  if (typeof window !== 'undefined' && window.location.hash === KILLER_OF_KILLERS_RETURN_HASH) {
+   window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+   if (view === 'archives') navigationFocusRef.current = '[data-menu-action="killer-of-killers"]';
+  }
   // Closing a checkpoint dialog returns to its exact originating save, not the menu header.
   const trigger=confirmationTriggerRef.current;
   if(!confirmation&&!replacement&&!spoilerMode&&!importConfirmation&&trigger?.isConnected){confirmationTriggerRef.current=null;trigger.focus();return;}
@@ -171,7 +178,7 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
       <div className={styles.sectionIntro}><p className={styles.eyebrow}>Menu principal</p><h2 id="menu-section-title">Choisissez votre voie</h2></div>
       <button className={styles.featured} type="button" disabled={busy} data-menu-section="campaign" onClick={()=>openSection('campaign')}><span className={styles.actionTitle}>Campagne</span><small>{current?`Reprendre ${current.hunterName??'votre chronique'} · gérer vos parties`:'Commencer votre histoire sur Yautja Prime'}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
       <button type="button" disabled={busy||(!onOpenGameMode&&!onOpenClanWar&&!onOpenIsles)} data-menu-section="modes" onClick={()=>openSection('modes')}><span className={styles.actionTitle}>Modes de jeu</span><small>The Pit · Game Reserve Planet · Guerres des clans{onOpenIsles?' · The Isles':''}</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
-      <button type="button" disabled={busy} data-menu-section="archives" onClick={()=>openSection('archives')}><span className={styles.actionTitle}>Archives & chroniques</span><small>Collections visuelles et récits des Grandes Chasses</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
+      <button type="button" disabled={busy} data-menu-section="archives" onClick={()=>openSection('archives')}><span className={styles.actionTitle}>Archives & chroniques</span><small>Extensions jouables, collections visuelles et récits des Grandes Chasses</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
       <button type="button" disabled={busy} data-menu-section="system" onClick={()=>openSection('system')}><span className={styles.actionTitle}>Système</span><small>Compte, synchronisation et affichage</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>
      </>:<>
       <div className={styles.sectionIntro}><p className={styles.eyebrow}>Menu principal <span aria-hidden="true">/</span></p><div className={styles.sectionHeading}><h2 id="menu-section-title">{SECTION_TITLES[view]}</h2><button className={styles.backButton} type="button" disabled={busy} data-menu-back aria-label="Retour au menu principal" onClick={back}>Retour <kbd aria-hidden="true">B</kbd></button></div></div>
@@ -192,6 +199,11 @@ export default function CampaignMainMenu({catalog,busy,message,onRefresh,onCreat
       </>:view==='archives'?<>
        <button type="button" disabled={busy} data-menu-action="trois-cendres" onClick={() => window.location.assign('/dlc/serment-des-trois-cendres/index.html?archives=1')}>
         <span className={styles.actionTitle}>Le Serment des Trois Cendres</span><small>Jouer la chronique autonome du convoi de Sa’ren</small><span className={styles.actionArrow} aria-hidden="true">›</span>
+       </button>
+       <button type="button" disabled={busy} data-menu-action="killer-of-killers" onClick={()=>window.location.assign(KILLER_OF_KILLERS_URL)}>
+        <span className={styles.actionTitle}>Predator · Killer of Killers</span>
+        <small>Campagnes des humains et des Yautja · trois carnets de sauvegarde</small>
+        <span className={styles.actionArrow} aria-hidden="true">›</span>
        </button>
        {onOpenSprites&&<button type="button" disabled={busy} data-menu-action="sprites" onClick={()=>{if(!busy)onOpenSprites();}}><span className={styles.actionTitle}>Archives visuelles</span><small>Clans, personnages, faune, vaisseaux et matériaux</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
        {onMausoleum&&<button type="button" disabled={busy} data-menu-action="mausoleum" onClick={()=>{if(!busy)onMausoleum();}}><span className={styles.actionTitle}>DLC / Chroniques de chasse</span><small>Visiter le Mausolée des Grandes Chasses</small><span className={styles.actionArrow} aria-hidden="true">›</span></button>}
