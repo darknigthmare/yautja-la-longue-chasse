@@ -11,7 +11,7 @@
 - **[Registre des biens enrichi](../../app/game/systems/ownershipRegistryV1.ts)** : affiche provenance/contrat réellement enregistré et progression effective (BOND des chiens/montures, module d'un engin, étapes de loyauté, titres de résidence, droit naval/collectif). **Ne pas déduire une adoption en boutique à partir du seul identifiant d'un chien** : la V147 ne conserve pas son mode d'adoption dans tous les cas. Les compagnons blessés ou disparus portent le statut natif, les invités historiques partis et les animaux tombés restent en archives.
 - **[Vue Clan Ship](../../app/game/OwnershipRegistryPanelV1.tsx)** : détails provenance/progression, exclusion des mémoriaux et serments suspendus du compteur des actifs ; [tests de provenance et d'états](../../tests/ownership-workshops-v1.test.mjs) ajoutés, sans prétendre que l'ensemble des tests est déjà vert.
 - **[Diagnostic V11 protégé](../../app/game/systems/acquisitionReadinessV2.ts)** : les identités de chiens corrompues ou dupliquées ne créent pas artificiellement de nouvelles places d'adoption, avec [régression associée](../../tests/acquisition-readiness-v2.test.mjs).
-- Le suivi a été étendu à **529 tâches uniques**, dont six demandes `FORGECOOL-xxx` séparant code, reçus, tests, art modulaire encore manquant et futures caches physiques de récupération.
+- Le suivi compte désormais **541 tâches uniques**, dont six demandes `FORGECOOL-xxx` séparant code, reçus, tests, art modulaire encore manquant et futures caches physiques de récupération.
 
 Ce mécanisme original est une **récompense d'atelier après une mission jouée**, pas encore une pièce ramassable librement dans la nature ou un drop de film. La création d'un sprite de module séparé, la cache de terrain, les événements de loot et les validations 1:1 restent ouverts.
 
@@ -117,8 +117,8 @@ Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economi
 
 ## Suivi et validations
 
-- [Backlog CSV pour Excel : 523 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
-- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 523 tâches et ID uniques.
+- [Backlog CSV pour Excel : 541 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
+- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 541 tâches et ID uniques.
 - **Preuves statiques du connecteur** : fichiers JSON et CSV relus et cohérence structurelle contrôlée. Les tests Node et le parcours navigateur **ne sont pas déclarés exécutés** par les documents.
 - **Excel et bibles** : `docs/YAUTJA_V112_SUIVI.xlsx` et classeurs précédents, bible V6 et suivi Clan War V140 restent sources à rapprocher **cellule par cellule** par les futures tâches INT-009/KNOWN-001 ; ne jamais écrire « Excel entièrement intégré » sur la base de cette PR.
 
