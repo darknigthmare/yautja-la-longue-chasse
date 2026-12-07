@@ -1,6 +1,8 @@
 import type { MissionId } from "../types";
 import { GALAXY_SYSTEM_REGISTRY } from "../galaxyRegistry";
 import { ecologyV8EnemyForId } from "../ecologyV8";
+import { TROPHY_WALL_HUNTS_V5 } from "./trophyWallHuntsV5";
+import { trophyWallPreyV5 } from "./trophyWallPreyV5";
 
 /**
  * Original instanced hunt sites. All coordinates anchor to an existing body.
@@ -11,7 +13,8 @@ import { ecologyV8EnemyForId } from "../ecologyV8";
  * A screen-accurate likeness is a separate art audit, not implied by the id.
  */
 export type SpaceHuntKindV4 = "planet" | "station" | "derelict" | "memory";
-export type SpaceHuntReferenceV4 = "none" | "badlands" | "predator-2" | "avp-2004" | "predators-2010";
+export type SpaceHuntReferenceV4 = "none" | "badlands" | "predator-2" | "avp-2004" | "predators-2010"
+  | "avpr-2007" | "avp2-primal-hunt";
 
 export interface SpaceHuntSiteV4 {
   id: string;
@@ -31,6 +34,8 @@ export interface SpaceHuntSiteV4 {
   referenceYear: number | null;
   difficulty: 1 | 2 | 3 | 4;
   original: boolean;
+  /** A source skull, only for playable ANALOGUE memory training scenarios. */
+  trophySkullId?: string;
 }
 
 export const SPACE_HUNT_SITES_V4: readonly SpaceHuntSiteV4[] = Object.freeze([
@@ -207,6 +212,7 @@ export const SPACE_HUNT_SITES_V4: readonly SpaceHuntSiteV4[] = Object.freeze([
     objective: "Affronter le dominant dans un environnement contrôlé sans tuer de younglings.",
     reference: "predators-2010", referenceYear: 2010, difficulty: 3, original: true,
   },
+  ...TROPHY_WALL_HUNTS_V5,
 ]);
 
 export const SPACE_HUNT_SITE_BY_ID_V4: ReadonlyMap<string, SpaceHuntSiteV4> =
@@ -234,6 +240,8 @@ export function auditSpaceHuntSitesV4(): readonly string[] {
     }
     if (site.kind === "memory" && site.reference === "none")
       issues.push(site.id + ": archive mission needs a reference");
+    if (site.trophySkullId && !trophyWallPreyV5(site.trophySkullId))
+      issues.push(site.id + ": referenced wall skull is not in the source catalogue");
     if (site.kind !== "memory" && site.reference === "badlands" && site.referenceYear !== null)
       issues.push(site.id + ": unproven future canonical year");
   }
