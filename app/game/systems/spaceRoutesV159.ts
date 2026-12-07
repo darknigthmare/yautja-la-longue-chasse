@@ -508,14 +508,14 @@ export type SpaceRoutesActionV159 =
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
   arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159;
-  stationPurchaseV6?: { gearId: import('../types').GearId; cost: number };
+  stationPurchaseV6?: { gearId: import('../types').GearId; nextLevel: 1 | 2; cost: number };
 }
 export interface SpaceRoutesContextV159 {
   ownerCreatedAt: string;
   ship: SpacePersonalShipV159;
   /** A verified in-game epoch only; never inferred from the browser clock. */
   confirmedYear?: number | null;
-  stationEconomyV6?: Pick<StationPortContextV6,'marks'|'honor'|'unlockedGearIds'|'completedMissionIds'>;
+  stationEconomyV6?: Pick<StationPortContextV6,'marks'|'honor'|'unlockedGearIds'|'gearUpgrades'|'completedMissionIds'>;
 }
 
 /** L’incident attend une réponse à cette étape : le trajet ne peut pas continuer. */
@@ -547,6 +547,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       marks: context.stationEconomyV6?.marks ?? -1,
       honor: context.stationEconomyV6?.honor ?? -1,
       unlockedGearIds: context.stationEconomyV6?.unlockedGearIds ?? [],
+      gearUpgrades: context.stationEconomyV6?.gearUpgrades ??
+        { "motion-sensor": 0, "audio-decoy": 0, netgun: 0, snare: 0 },
       completedMissionIds: context.stationEconomyV6?.completedMissionIds ?? [],
     });
     if (!result.accepted) return deny(result.message);
