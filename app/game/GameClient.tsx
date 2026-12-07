@@ -463,6 +463,9 @@ const ShipAcquisitionV89 = React.lazy(() => import("./ShipAcquisitionV89"));
 const SpaceRoutesPanelV159 = React.lazy(() => import("./SpaceRoutesPanelV159"));
 // On-foot boarding of a ship met on a space route (hunt engine), loaded only when a boarding starts.
 const SpaceTravelBoardingHandoffV1 = React.lazy(() => import("./SpaceTravelBoardingHandoffV1"));
+// SPACE-04: instanced hunts reuse the same 2D HuntCanvas instead of a second
+// engine. The on-screen debrief writes only through the V159 save authority.
+const SpaceHuntHandoffV4 = React.lazy(() => import("./SpaceHuntHandoffV4"));
 // Real-time battle of a combat route incident (« Piloter soi-même »), loaded only when the player takes the helm.
 const SpaceRouteIncidentBattleHandoffV1 = React.lazy(() => import("./SpaceRouteIncidentBattleHandoffV1"));
 const TrophyWorkshop = React.lazy(() => import("./TrophyWorkshop"));
@@ -2979,6 +2982,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       spaceRouteIncidentBattleV1 && !spaceRouteIncidentBattleV1.fighting && spaceRouteIncidentBattleV1.report ? spaceRouteIncidentBattleV1.pilot : null,
       spacePersonalShipV159(current));
     if (fought) return refused(fought);
+    if (action.kind === "space-hunt-start" &&
+        (spaceTravelFightingV1 || activeHuntSessionRef.current || resumableHunt || screen !== "map")) {
+      return refused("Termine le combat ou la chasse de campagne avant une nouvelle expédition spatiale.");
+    }
     const result = actSpaceRoutesV159(current.spaceRoutesV159, action,
       {
         ownerCreatedAt: current.createdAt,
@@ -6533,7 +6540,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "map" && (
         <Suspense fallback={<DeferredGameScreen />}>
           <GalaxyMapPanel
-            suspended={settingsOpen || trophyWorkshop !== null || spaceTravelFightingV1}
+            suspended={settingsOpen || trophyWorkshop !== null || spaceTravelFightingV1 ||
+              !!save.spaceRoutesV159?.spaceHuntsV4?.active}
             missionProgress={save.missionProgress}
             selectedShipId={selectedShipId}
             shipHullPaint={shipPaintFor(save.shipAppearance, selectedShipId).hull}
@@ -8374,6 +8382,27 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           <HomeworldRegionHuntFromSaveV1 key={regionHuntV1.owner + ":" + regionHuntV1.regionId + ":" + regionHuntV1.seed} save={save}
             regionId={regionHuntV1.regionId} seed={regionHuntV1.seed} campaignStepId={regionHuntV1.campaignStepId} rider={regionHuntV1.rider} onSound={playGameplaySound}
             onComplete={completeRegionHuntV1} onExit={() => setRegionHuntV1(null)} />
+        </Suspense>
+      )}
+
+      {screen === "map" && save.spaceRoutesV159?.spaceHuntsV4?.active && (
+        <Suspense fallback={<p role="status">Chargement du terrain de chasse spatiale…</p>}>
+          <div data-space-hunt-overlay-v4 style={{
+            position: "fixed", inset: 0, zIndex: 2147483000, overflow: "auto", background: "#05090b",
+          }}>
+            <SpaceHuntHandoffV4
+              key={save.spaceRoutesV159.spaceHuntsV4.active.runId}
+              active={save.spaceRoutesV159.spaceHuntsV4.active}
+              hunter={{
+                loadout: save.loadout, inventory: save.inventory, appearance: save.appearance,
+                difficulty: save.settings.difficultyId,
+                controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
+                reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
+                highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound,
+              }}
+              onAction={onSpaceRouteActionV159}
+            />
+          </div>
         </Suspense>
       )}
 
