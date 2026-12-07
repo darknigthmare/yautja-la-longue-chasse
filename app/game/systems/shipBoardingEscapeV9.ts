@@ -245,7 +245,7 @@ export function stepShipEscapeV9(
   const alarmCount=previous.alarmCount+(previous.alarm<75&&alarm>=75?1:0);
   const guardsHarming=guards.filter(guard=>
     Math.abs(guard.x-x)<guard.attackRange*
-      (crouch&&alarm<75?.65:1));
+      (crouch && alarm < 75 ? 0.65 : 1));
   let damage=guardsHarming.reduce((total,guard)=>
     total+guard.damagePerSecond,0)*(alarm>=75?1.5:1)*dt;
   if(room?.atmosphere==="low-pressure"){
