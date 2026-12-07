@@ -56,6 +56,8 @@ export interface ShipBoardingResultV1 {
   exitVitalsV2?: MissionResult["boardingExitVitalsV2"];
   /** Actual survivors from the outbound side-view simulation; no extra enemies. */
   survivingHostilesV3?: MissionResult["boardingHostilesV3"];
+  /** Contacts really evaded/repelled on the return trip; no extra trophies. */
+  returnContactsV3?: { evaded: number; repelled: number };
 }
 
 export interface ShipBoardingRequestV1 {

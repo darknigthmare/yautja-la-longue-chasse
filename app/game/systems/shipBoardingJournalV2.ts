@@ -20,6 +20,9 @@ export interface ShipBoardingJournalEntryV2 {
   sabotageMethod: "overload" | "charges" | "delayed" | null;
   /** Optional for historical reports before real HuntCanvas alerts were exposed. */
   hostileAlertsV2?: number;
+  /** Side-run completion facts, separate from the hunt's recorded kills. */
+  contactsEvadedV3?: number;
+  contactsRepelledV3?: number;
 }
 export interface ShipBoardingJournalV2 {
   version: 1;
@@ -47,8 +50,12 @@ const FATES: readonly unknown[] = ["prize", "spared", "destroyed", "undetermined
 const METHODS: readonly unknown[] = ["overload", "charges", "delayed", null];
 
 function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
-  if (!record(raw) || !(hasOnly(raw, ENTRY_KEYS) || hasOnly(raw, [...ENTRY_KEYS, "hostileAlertsV2"]))) return false;
+  if (!record(raw) || !ENTRY_KEYS.every(key => Object.hasOwn(raw, key)) ||
+      Object.keys(raw).some(key => !ENTRY_KEYS.includes(key as typeof ENTRY_KEYS[number]) &&
+        !["hostileAlertsV2", "contactsEvadedV3", "contactsRepelledV3"].includes(key))) return false;
   if (Object.hasOwn(raw, "hostileAlertsV2") && !validInteger(raw.hostileAlertsV2, 0, 10000)) return false;
+  if (Object.hasOwn(raw, "contactsEvadedV3") && !validInteger(raw.contactsEvadedV3, 0, 30)) return false;
+  if (Object.hasOwn(raw, "contactsRepelledV3") && !validInteger(raw.contactsRepelledV3, 0, 30)) return false;
   if (typeof raw.tripId !== "string" || !TRIP.test(raw.tripId) ||
       typeof raw.contactId !== "string" || !ID.test(raw.contactId) || raw.contactId.length > 100 ||
       typeof raw.shipClassId !== "string" || !ID.test(raw.shipClassId) || raw.shipClassId.length > 80 ||
@@ -124,6 +131,10 @@ export function appendShipBoardingJournalV2(
     sabotageMethod: recordInput.result.sabotageMethod ?? null,
     ...(recordInput.result.hostileAlertsV2 === undefined ? {} :
       { hostileAlertsV2: recordInput.result.hostileAlertsV2 }),
+    ...(recordInput.result.returnContactsV3 === undefined ? {} : {
+      contactsEvadedV3: recordInput.result.returnContactsV3.evaded,
+      contactsRepelledV3: recordInput.result.returnContactsV3.repelled,
+    }),
   };
   if (!validEntry(entry)) return null;
   const previous = inspected.state?.entries ?? [];

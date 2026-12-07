@@ -269,6 +269,8 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
                 {" · "}{entry.approach === "stealth" ? "Infiltration" : "Assaut"}
                 {" · "}{entry.marksDelta >= 0 ? "+" : ""}{entry.marksDelta} marques
                 {entry.hostileAlertsV2 !== undefined && <> · {entry.hostileAlertsV2} alerte(s) confirmée(s)</>}
+                {entry.contactsEvadedV3 !== undefined && <> · {entry.contactsEvadedV3} adversaire(s) contourné(s)</>}
+                {entry.contactsRepelledV3 !== undefined && <> · {entry.contactsRepelledV3} adversaire(s) repoussé(s)</>}
               </span>
             </li>)}
         </ol>

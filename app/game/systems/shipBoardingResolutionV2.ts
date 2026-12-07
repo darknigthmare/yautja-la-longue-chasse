@@ -319,8 +319,12 @@ export function resolveBoardingDepartureV2(
     if (!escape || escape.mission !== "return" || !boardingEscapeDockedV2(escape)) {
       throw new Error("A normal departure requires a completed return to the original airlock.");
     }
-    if (departure === "claim") return { ...base, approach, shipFate: "prize", returnedToAirlock: true };
-    return { ...base, outcome: "extracted", approach, shipFate: "spared", returnedToAirlock: true };
+    const contacts = escape.contacts.length ? { returnContactsV3: {
+      evaded: escape.contacts.filter(c => c.status === "evaded").length,
+      repelled: escape.contacts.filter(c => c.status === "repelled").length,
+    } } : {};
+    if (departure === "claim") return { ...base, approach, shipFate: "prize", returnedToAirlock: true, ...contacts };
+    return { ...base, outcome: "extracted", approach, shipFate: "spared", returnedToAirlock: true, ...contacts };
   }
   if (!escape || escape.mission !== "sabotage" || escape.method === "none" || escape.status === "running" ||
     (escape.status === "docked" && !boardingEscapeDockedV2(escape))) {
@@ -335,5 +339,9 @@ export function resolveBoardingDepartureV2(
     escapeSeconds: Math.round(escape.secondsTotal - escape.secondsLeft),
     escapeIntegrity: escape.integrity,
     returnedToAirlock,
+    ...(escape.contacts.length ? { returnContactsV3: {
+      evaded: escape.contacts.filter(c => c.status === "evaded").length,
+      repelled: escape.contacts.filter(c => c.status === "repelled").length,
+    } } : {}),
   };
 }
