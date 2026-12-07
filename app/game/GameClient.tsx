@@ -129,6 +129,12 @@ import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparat
 import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { confirmedMainlineYearV1 } from './systems/galacticChronologyV1';
 import { historicalDepartureOnArrivalV1 } from './systems/historicalDepartureV1';
+import { galacticChronologyV1 } from './systems/galacticChronologyV1';
+import { galacticYearAfterArrivalsV1, temporalDepartureWarningV1, temporalDeparturePreflightBlockV1,
+  temporalConsentForTripV1, temporalConsentMatchesV1, temporalWarningFingerprintV1,
+  type TemporalDepartureWarningV1, type TemporalConsentV1 } from './systems/temporalDepartureWarningV1';
+import TemporalDepartureDialogV1 from './TemporalDepartureDialogV1';
+import { inspectSpaceRoutesV159 } from './systems/spaceRoutesV159';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -1155,6 +1161,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [toast, setToast] = useState<string | null>(null);
   // Ship contact of a space route: `fighting` mounts the on-foot boarding; a `result` kept with
   // `fighting: false` is a fought boarding whose save was refused and waits for a retry.
+  const [pendingTemporalRouteV1,setPendingTemporalRouteV1] = useState<{
+    action:SpaceRoutesActionV159;
+    fingerprint:string; warning:TemporalDepartureWarningV1;
+    trigger:"route"|"arrival"; tripId:string;
+  }|null>(null);
+  const pendingTemporalRouteRefV1 = useRef<typeof pendingTemporalRouteV1>(null);
+  const [pendingTemporalProgressionV1,setPendingTemporalProgressionV1] = useState<{
+    update:Partial<SaveGame>;fingerprint:string;warning:TemporalDepartureWarningV1;
+  }|null>(null);
+  const pendingTemporalProgressionRefV1 = useRef<typeof pendingTemporalProgressionV1>(null);
   const [spaceTravelBoardingV1, setSpaceTravelBoardingV1] = useState<{
     contact: SpaceTravelContactStateV1; fighting: boolean; result: ShipBoardingResultV1 | null;
   } | null>(null);
