@@ -140,3 +140,32 @@ test("checkpoint cannot rewrite evidence of dead hostiles, invent a future timer
   altered.baseResult.survivingHostilesV3[0].health=-30;
   assert.equal(m.inspectShipBoardingResumeV4(altered,owner).status,"invalid-save");
 });
+
+test("an ongoing escape survives the actual native SaveGame export/import pipeline",async()=>{
+  const built=await build({stdin:{
+    contents:"export { defaultSave, normalizeSave, exportSave, parseSaveImport } from './app/game/save';",
+    resolveDir:root,
+  },bundle:true,write:false,format:"esm",platform:"node",logLevel:"silent",
+    loader:{".png":"empty",".webp":"empty",".module.css":"empty"}});
+  const saves=await import("data:text/javascript;base64,"+
+    Buffer.from(built.outputFiles[0].text).toString("base64"));
+  const clean=saves.defaultSave(owner);
+  const prior=saves.normalizeSave(clean);
+  assert.equal(prior.spaceBoardingResumeV4,undefined,
+    "old campaigns do not start an invented boarding mission");
+  const checkpoint=prepare();
+  const withResume=saves.normalizeSave({...clean,spaceBoardingResumeV4:checkpoint});
+  assert.ok(withResume.spaceBoardingResumeV4);
+  assert.deepEqual(withResume.spaceBoardingResumeV4,checkpoint);
+  const imported=saves.parseSaveImport(saves.exportSave(withResume));
+  assert.equal(imported.failure,null);
+  assert.deepEqual(imported.save.spaceBoardingResumeV4,checkpoint);
+  const malformed=saves.parseSaveImport(JSON.stringify({...clean,
+    spaceBoardingResumeV4:{...checkpoint,ownerCreatedAt:"foreign"}}));
+  assert.equal(malformed.failure,"invalid-save");
+  const future=saves.parseSaveImport(JSON.stringify({...clean,
+    spaceBoardingResumeV4:{...checkpoint,version:9}}));
+  assert.equal(future.failure,"future-version");
+  const complete=saves.normalizeSave({...clean,spaceBoardingResumeV4:null});
+  assert.equal(complete.spaceBoardingResumeV4,null);
+});
