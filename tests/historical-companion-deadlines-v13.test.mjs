@@ -198,3 +198,32 @@ test('the UI does not offer new archived loyalty chapters while preserving the e
   assert.match(owner, /action\.type === 'begin-loyalty' \|\| action\.type === 'loyalty-respond'/);
   assert.match(owner, /historicalYoungBloodGateV1\(save, action\.id\)\?\.includes\("est parti"\)/);
 });
+
+
+test('V13 is the unique chronology projection for the clan bridge and rank ceremony',()=>{
+  const near=withHistorical(campaign(3),'pred-jungle-pre1987');
+  const warning=forecast.historicalCompanionDeadlinesV13(near);
+  assert.equal(warning.status,'ready');
+  assert.equal(warning.entries[0].priority,'imminent');
+  assert.equal(warning.entries[0].inFieldRoster,false);
+  assert.equal(warning.entries[0].paidBerth,false);
+  assert.match(warning.entries[0].nextAction,/Chasse personnelle suivante/);
+  const contact=forecast.historicalCompanionDeadlinesV13(
+    withHistorical(campaign(7),'pred2-city-pre1997','contact')).entries[0];
+  assert.equal(contact.state,'contact');
+  assert.match(contact.nextAction,/Terminer la reconnaissance/);
+  const imported=forecast.historicalCompanionDeadlinesV13(
+    withHistorical(campaign(4),'pred-jungle-pre1987','active')).entries[0];
+  assert.equal(imported.priority,'past-due');
+  assert.match(imported.nextAction,/réconcilier/);
+  const archived=forecast.historicalCompanionDeadlinesV13(
+    withHistorical(campaign(4),'pred-jungle-pre1987','suspended')).entries[0];
+  assert.equal(archived.priority,'later');
+  assert.match(archived.nextAction,/archives/);
+  for(const file of ['app/game/GalacticChronologyPanelV1.tsx','app/game/GameClient.tsx']){
+    const code=readFileSync(file,'utf8');
+    assert.match(code,/historicalCompanionDeadlinesV13\(save\)/);
+    assert.doesNotMatch(code,/temporalCompanionCountdownV1/,
+      'no second incompatible timeline will determine the same hero fate');
+  }
+});
