@@ -330,6 +330,38 @@ test('rare champions may finish loyalty independently; no rank, marks, ship or h
   assert.equal(save.appearance.presetId,'custom','original historical Viper not automatically equipped');
 });
 
+test('existing veteran Ash-Scar earns a real six-hunt personal storyline without being recruited a second time',()=>{
+  let save=recruitClan(mandate(travelled()),'ash-scar');
+  assert.equal(save.clanShipOperations.recruitedNpcIds.filter(id=>id==='ash-scar').length,1);
+  save=refit(save,'ash-scar');
+  save=recruitTriad(save);
+  save=refit(save,'karhek');
+  const story=loyaltyRules.companionLoyaltyContractV1('ash-scar');
+  assert.equal(loyaltyRules.COMPANION_LOYALTY_CONTRACTS_V1.length,7);
+  assert.equal(story.chapters.length,6);
+  save=perform(save,{type:'begin-loyalty',id:'ash-scar'});
+  const incomplete=loyaltyRules.loyaltyCooperationLevelV1(save.companionResidence.loyalty[0]);
+  assert.equal(incomplete,1,'no XP granted by accepting a story');
+  for(const chapter of story.chapters){
+    save=loyaltyHunt(save,'ash-scar',chapter);
+    save=perform(save,{type:'loyalty-respond',id:'ash-scar',choiceId:'respect'});
+  }
+  assert.equal(save.companionResidence.loyalty[0].status,'pledged');
+  assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
+  assert.ok(loyaltyRules.loyaltyCooperationLevelV1(save.companionResidence.loyalty[0])>1);
+  assert.equal(save.clanShipOperations.recruitedNpcIds.filter(id=>id==='ash-scar').length,1,
+    'an arc never creates another clan NPC');
+  assert.equal(save.expeditionRoster.members.filter(member=>member.id==='ash-scar').length,1,
+    'one person in field roster and clan quarters');
+  const imported=saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(imported.save,imported.failure);
+  assert.equal(imported.save.companionResidence.loyalty[0].status,'pledged');
+  const forged=clone(save);
+  forged.clanShipOperations.recruitedNpcIds=forged.clanShipOperations.recruitedNpcIds.filter(id=>id!=='ash-scar');
+  assert.equal(residence.evaluateCompanionResidenceCampaign(forged.companionResidence,forged).allowed,false,
+    'a copied personal story without the original clan agreement is invalid');
+});
+
 test('Sevrak pledge grants exactly one ordinary clan bike after six live hunts, never Viper Blade Fighter',()=>{
   let save={...travelled(),profile:{...travelled().profile,rankId:'elite',acquiredRankIdV166:'elite',honor:6000}};
   save=recruitTriad(save);
