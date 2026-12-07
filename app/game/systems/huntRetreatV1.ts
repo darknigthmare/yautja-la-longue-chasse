@@ -86,7 +86,7 @@ export interface ConfirmedHuntRetreatV1 {
 export function normalizeConfirmedHuntRetreatV1(raw: unknown, attempts: number): ConfirmedHuntRetreatV1 | null {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
   const r = raw as Record<string, unknown>;
-  if (typeof r.at !== "string" || !/^\\d{4}-\\d{2}-\\d{2}T/.test(r.at) ||
+  if (typeof r.at !== "string" || !/^\d{4}-\d{2}-\d{2}T/.test(r.at) ||
     !Number.isFinite(Date.parse(r.at)) || !Number.isSafeInteger(attempts) || attempts < 1 ||
     !Number.isSafeInteger(r.encounterRun) || (r.encounterRun as number) < 0 ||
     (r.encounterRun as number) >= attempts) return null;
