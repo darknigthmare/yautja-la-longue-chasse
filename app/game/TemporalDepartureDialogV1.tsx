@@ -47,7 +47,20 @@ export default function TemporalDepartureDialogV1({
           <strong>{person.name}</strong> — {person.film} ({person.fateYear}).
           {person.expeditionLost?" Retiré de ta triade.":""}
           {person.cabinLost?" Son alcôve sera libérée.":""}
-          {person.loyaltyArchived?" Sa loyauté accomplie restera aux archives.":""}
+          {person.loyaltyArchived?" Ses preuves et décisions de loyauté resteront aux archives.":""}
+          {person.loyaltyTotal>0 && <p data-temporal-loyalty-progress={person.id}>
+            Loyauté personnelle : {person.loyaltyCompleted} / {person.loyaltyTotal} chapitres conclus.
+            {person.loyaltyCompleted<person.loyaltyTotal
+              ? person.loyaltyPendingDebrief
+                ? " Débrief déjà obtenu sur le terrain : retourne aux archives avant ce départ."
+                : person.loyaltyNextMission
+                  ? " Prochaine chasse personnelle : "+person.loyaltyNextMission+"."
+                  : " Le prochain chapitre reste à préparer."
+              : " Histoire de loyauté conclue."}
+            {person.loyaltyCompleted<person.loyaltyTotal
+              ? " Les chapitres restants ne pourront plus être joués avec cet acteur après son départ."
+              : ""}
+          </p>}
         </li>)}</ul>
       </div>}
       {!!warning.contacts.length && <div data-temporal-expiring-contacts>
