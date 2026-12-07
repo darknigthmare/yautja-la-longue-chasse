@@ -6,6 +6,7 @@ import {
   findLoreCoverageV5, loreCoverageSummaryV5,
 } from "../game/systems/loreCoverageAuditV5";
 import { loreCandidateStatsV5 } from "../game/systems/loreCandidateStatsV5";
+import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1 } from "../game/systems/knownYoungBloodCompanionsV1";
 import { HUNTER_ARCHETYPE_DESIGNS_V5, HUNTER_ARCHETYPE_COUNTS_V5 } from "../game/systems/hunterArchetypeDesignV5";
 import styles from "./lore-inventory.module.css";
 
@@ -59,6 +60,26 @@ export default function LoreCoverageInventoryV5() {
         {!!countSummary.sourceAnchorDrift.length && <p role="alert" className={styles.drift}>
           Références devenues incohérentes : {countSummary.sourceAnchorDrift.join(", ")}.
         </p>}
+        <details className={styles.statDetails} data-dev-known-young-blood-v8>
+          <summary>Acolytes connus et héritiers · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} dossiers recrutables sous conditions, 30 chasses personnelles</summary>
+          <p>Les trois Young Blood morts d'AVP 2004 restent morts : leurs représentants sont des personnages originaux.
+            Les personnages vivants Exalted et Dark n'acceptent qu'une rencontre alternative explicitement non canonique, avec rang et autonomie propres.
+            Aucune nouvelle sprite fidèle 1:1 ni arme célèbre n'est déclarée intégrée par ces fiches.</p>
+          <div className={styles.archetypes}>
+            {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(candidate=><article key={candidate.id} data-dev-acolyte-known={candidate.id}>
+              <strong>{candidate.name}</strong>
+              <small>Source : {candidate.sourceCharacter} · {candidate.sourceContinuity}</small>
+              <small>Niveau de conception {candidate.targetLevel} · {candidate.rarity} · rang minimal {candidate.requiredRank}</small>
+              <p>{candidate.sourceStatus.startsWith("original")
+                ? "Représentant original, sans résurrection ni filiation officielle supposée"
+                : "Invité connu ; alliance propre au fan-game sans effacer son histoire"}</p>
+              <p>{candidate.health} PV, {candidate.attack.damage} dégâts, cadence {candidate.attack.cooldown} s.
+                Nouvelle chasse : {candidate.missionId} ({candidate.minimumScore} score / {candidate.minimumScans} scans).</p>
+              <p>Trois décisions personnelles, puis six chasses, passage aux archives et alcôve payée avant déploiement.</p>
+            </article>)}
+          </div>
+          <p>Autres noms surveillés, mais non attribués comme compagnons : {KNOWN_YOUNG_BLOOD_DEFERRED_V1.map(x=>x.sourceId+" ("+x.status+")").join(", ")}.</p>
+        </details>
         <details className={styles.statDetails} data-dev-lore-archetypes-v5>
           <summary>{HUNTER_ARCHETYPE_COUNTS_V5.proposed} archétypes de métier/compétence proposés (aucune race nouvelle)</summary>
           <p>Les archétypes sont des spécialités possibles des six corps Yautja existants, pas des espèces biologiques.
