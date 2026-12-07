@@ -606,6 +606,7 @@ export interface MissionResult {
   };
   /** V3 only: living, active hostiles positioned on the *actual* boarding
    * hull when the outbound hunt concluded. Never invents actors or loot. */
+  boardingExitPositionV3?: { x: number; worldWidth: number };
   boardingHostilesV3?: {
     id: string;
     kind: "human" | "beast" | "yautja";

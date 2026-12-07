@@ -3679,6 +3679,10 @@ function resultFor(
             health: state.player.health, maxHealth: state.player.maxHealth,
             energy: state.player.energy, maxEnergy: state.player.maxEnergy,
           },
+          boardingExitPositionV3: {
+            x: state.player.x + state.player.width / 2,
+            worldWidth: state.world.width,
+          },
           // These exact survivors remain where the hunt left them. The V3
           // return engine may present these opponents as checkpoint contacts;
           // it must NOT respawn a dead enemy or award a second trophy.

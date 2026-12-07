@@ -56,6 +56,7 @@ export interface ShipBoardingResultV1 {
   exitVitalsV2?: MissionResult["boardingExitVitalsV2"];
   /** Actual survivors from the outbound side-view simulation; no extra enemies. */
   survivingHostilesV3?: MissionResult["boardingHostilesV3"];
+  exitPositionV3?: MissionResult["boardingExitPositionV3"];
   /** Contacts really evaded/repelled on the return trip; no extra trophies. */
   returnContactsV3?: { evaded: number; repelled: number };
 }
@@ -562,6 +563,10 @@ export function shipBoardingOutcomeV1(
     Number.isFinite(v.energy) && Number.isFinite(v.maxEnergy) &&
     v.maxHealth > 0 && v.maxEnergy > 0 && v.health >= 0 && v.energy >= 0 &&
     v.health <= v.maxHealth && v.energy <= v.maxEnergy ? { exitVitalsV2: { ...v } } : {};
+  const x = missionResult?.boardingExitPositionV3;
+  const exitPosition = x && Number.isFinite(x.x) && Number.isFinite(x.worldWidth) &&
+    x.worldWidth > 0 && x.x >= 0 && x.x <= x.worldWidth
+    ? { exitPositionV3: { x: x.x, worldWidth: x.worldWidth } } : {};
   const survivors = Array.isArray(missionResult?.boardingHostilesV3)
     ? { survivingHostilesV3: missionResult.boardingHostilesV3.filter(enemy =>
       enemy && typeof enemy.id === "string" && enemy.id.length > 0 && enemy.id.length <= 160 &&
@@ -571,8 +576,8 @@ export function shipBoardingOutcomeV1(
       Number.isFinite(enemy.health) && Number.isFinite(enemy.maxHealth) &&
       enemy.maxHealth > 0 && enemy.health > 0 && enemy.health <= enemy.maxHealth &&
       Number.isFinite(enemy.damage) && enemy.damage >= 0).slice(0, 30) } : {};
-  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts, ...vitals, ...survivors };
-  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts, ...vitals, ...survivors };
+  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts, ...vitals, ...survivors, ...exitPosition };
+  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts, ...vitals, ...survivors, ...exitPosition };
 }
 
 /** The two boarding results of the piloted space battle (structural: that module is owned elsewhere). */
