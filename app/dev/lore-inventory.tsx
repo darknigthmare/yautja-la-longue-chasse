@@ -6,6 +6,7 @@ import {
   findLoreCoverageV5, loreCoverageSummaryV5,
 } from "../game/systems/loreCoverageAuditV5";
 import { loreCandidateStatsV5 } from "../game/systems/loreCandidateStatsV5";
+import { HUNTER_ARCHETYPE_DESIGNS_V5, HUNTER_ARCHETYPE_COUNTS_V5 } from "../game/systems/hunterArchetypeDesignV5";
 import styles from "./lore-inventory.module.css";
 
 const categories: Record<string,string> = {
@@ -58,6 +59,21 @@ export default function LoreCoverageInventoryV5() {
         {!!countSummary.sourceAnchorDrift.length && <p role="alert" className={styles.drift}>
           Références devenues incohérentes : {countSummary.sourceAnchorDrift.join(", ")}.
         </p>}
+        <details className={styles.statDetails} data-dev-lore-archetypes-v5>
+          <summary>{HUNTER_ARCHETYPE_COUNTS_V5.proposed} archétypes de métier/compétence proposés (aucune race nouvelle)</summary>
+          <p>Les archétypes sont des spécialités possibles des six corps Yautja existants, pas des espèces biologiques.
+            Enforcer exige un mandat et Bad Blood une histoire de rupture. Ils ne sont pas encore des classes achetables ou jouables.</p>
+          <div className={styles.archetypes}>
+            {HUNTER_ARCHETYPE_DESIGNS_V5.map(role=><article key={role.id} data-dev-archetype={role.id}>
+              <strong>{role.label}</strong>
+              <small>Tier {role.tier} · niveau conseillé {role.recommendedLevel} · {role.faction} · rang minimal proposé {role.minimumRank}</small>
+              <p>Spécialités : {role.statsFocus.join(", ")}.</p>
+              <p>Limites : {role.weaknesses.join(", ")}.</p>
+              <p>Accès potentiel : {role.unlockProposal.gate}.</p>
+              <p>Sources à raccorder : {role.sourceFiles.join(", ")}.</p>
+            </article>)}
+          </div>
+        </details>
         <div className={styles.filters}>
           <label>Rechercher
             <input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Viper, Kalisk, Bone Bison, Blade Fighter…" />
