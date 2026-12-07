@@ -43,6 +43,9 @@ export default function StationInteriorTraverseV7({
     positionRef.current=start;
     setPosition(start);
     onPositionChange?.(start);
+    // After a confirmed room transition the keyboard may control walking
+    // immediately, without clicking the floor or moving page scroll.
+    if (!disabled) stage.current?.focus({preventScroll:true});
     keys.current.clear();
     autoRoute.current=[];
     setGuidance(null);
