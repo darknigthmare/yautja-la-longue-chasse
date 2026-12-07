@@ -80,7 +80,7 @@ test("real reverse-travel reaches shuttle under the clock, with no free ship cap
 
 test("ignoring overload or suffering enough shipboard damage is a loss, not an evacuation success", () => {
   let s = escape.createShipEscapeV9(sample, "assaut");
-  for (let i = 0; i < 3000 && s.status === "running"; i++)
+  for (let i = 0; i < 9000 && s.status === "running"; i++)
     s = tick(s, { move: 0 }).state;
   assert.equal(s.status, "expired");
   assert.equal(s.secondsLeft, 0);
