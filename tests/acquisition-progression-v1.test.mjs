@@ -1,0 +1,149 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { build } from 'esbuild';
+import { fileURLToPath } from 'node:url';
+
+const bundled = await build({ stdin: {
+  contents: [
+    'export * as catalogue from "./app/game/systems/acquisitionProgressionV1.ts";',
+    'export * as saves from "./app/game/save.ts";',
+    'export * as hounds from "./app/game/systems/huntingHoundsV147.ts";',
+    'export * as ships from "./app/game/shipCatalogue.ts";',
+    'export * as mobility from "./app/game/systems/mobility/catalogue.ts";',
+    'export * as residence from "./app/game/systems/residenceV149.ts";',
+    'export * as clan from "./app/game/systems/clanShipOperations.ts";',
+    'export * as companions from "./app/game/systems/companionResidence.ts";',
+  ].join('\n'),
+  resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts',
+}, bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent' });
+const api = await import('data:text/javascript;base64,' + Buffer.from(bundled.outputFiles[0].text).toString('base64'));
+const OWNER = '2026-12-07T08:00:00.000Z';
+const fresh = () => api.saves.defaultSave(OWNER);
+const profiles = save => api.catalogue.acquisitionProgressionCatalogueV1(save);
+const entry = (rows, kind, id) => {
+  const found = rows.find(row=>row.kind===kind && row.id===id);
+  assert.ok(found, kind + ':' + id);
+  return found;
+};
+
+test('all seven acquisition domains are indexed without an imagined owned asset', () => {
+  const save = fresh(), original = JSON.stringify(save);
+  const rows = profiles(save);
+  const kinds = new Set(rows.map(row=>row.kind));
+  assert.deepEqual(kinds, new Set(['acolyte','companion','hound','mount','vehicle','personal-ship','clan-ship','house']));
+  assert.ok(rows.length >= 100, 'actual catalogue entries, not only a few example cards');
+  assert.equal(rows.filter(row=>row.owned).length, 0);
+  assert.equal(api.catalogue.acquisitionProgressionSummaryV1(rows).alreadyOwned, 0);
+  assert.equal(JSON.stringify(save), original, 'read-only summary never alters progression');
+  assert.equal(new Set(rows.map(row=>row.kind+':'+row.id)).size, rows.length);
+  for (const row of rows) {
+    assert.ok(row.recommendedLevel >= 1 && row.recommendedLevel <= row.targetCap, row.id);
+    assert.ok(row.tier >= 1 && row.tier <= 5, row.id);
+    assert.ok(row.acquisition.some(route=>route.status==='design-only'||route.status==='runtime'), row.id);
+    assert.ok(row.stats.length >= 8, row.id);
+    assert.ok(row.stats.every(stat=>['runtime','source-catalogue','design-only','missing'].includes(stat.evidence)));
+    assert.ok(row.acquisition.every(route=>!Object.hasOwn(route,'fixedMarks') || Number.isFinite(route.fixedMarks)));
+  }
+});
+
+test('one model at the forge is actually purchasable; other methods are not fake shops', () => {
+  const rows = profiles(fresh());
+  const bike = entry(rows, 'vehicle', 'clan_hoverbike');
+  const shop = bike.acquisition.find(route=>route.way==='shop');
+  assert.equal(shop.status, 'runtime');
+  assert.equal(shop.fixedMarks, 420);
+  const otherVehicles = rows.filter(row=>row.kind==='vehicle'&&row.id!=='clan_hoverbike');
+  assert.equal(otherVehicles.some(row=>row.acquisition.some(route=>route.way==='shop'&&route.status==='runtime')),false);
+  assert.equal(api.mobility.MOBILITY_CATALOGUE.length,50);
+  assert.ok(bike.stats.some(stat=>stat.id==='speed'&&stat.evidence==='runtime'));
+  assert.ok(bike.stats.some(stat=>stat.id==='base-stealth'&&stat.evidence==='source-catalogue'));
+  for (const row of otherVehicles) {
+    assert.ok(row.acquisition.some(route=>route.way==='discovery'&&route.status==='design-only'));
+    assert.ok(row.acquisition.some(route=>route.way==='event'&&route.status==='design-only'));
+  }
+});
+
+test('a mount has biological acquisition and real bond/fatigue/injury; wild capture is not a free grant', () => {
+  const rows = profiles(fresh());
+  const kha = entry(rows,'mount','kha_rha');
+  assert.equal(kha.owned,false);
+  assert.equal(kha.currentStage,null);
+  assert.ok(kha.acquisition.find(route=>route.way==='capture'&&route.status==='runtime'));
+  for (const id of ['bond','fatigue','injury','base-speed','base-traversal','base-stealth']) {
+    assert.ok(kha.stats.some(stat=>stat.id===id),'missing stat '+id);
+  }
+  assert.ok(kha.acquisition.some(route=>route.way==='event'&&route.status==='design-only'));
+});
+
+test('hound types expose native role stats and actual paid adoption; no free resurrection',()=>{
+  let save = fresh();
+  const before = entry(profiles(save),'hound','original-companion-01');
+  assert.equal(before.owned,false);
+  assert.equal(before.acquisition.find(route=>route.way==='shop').fixedMarks,12);
+  assert.equal(before.stats.find(stat=>stat.id==='health').value,78);
+  const recruited = api.hounds.recruitHoundV147(api.hounds.emptyHuntingHoundsV147(),
+    {id:'hound-first',name:'Veille-Aube',catalogueId:'original-companion-01'});
+  assert.equal(recruited.ok,true);
+  save = {...save,houndsV147:recruited.state};
+  const owned = entry(profiles(save),'hound','original-companion-01');
+  assert.equal(owned.owned,true);
+  assert.equal(owned.currentStage,1);
+  assert.equal(owned.stats.find(s=>s.id==='bond').value,0);
+  const dead = api.hounds.recruitHoundV147(recruited.state,
+    {id:'hound-first',name:'Fausse résurrection',catalogueId:'original-companion-01'});
+  assert.equal(dead.ok,false);
+});
+
+test('acolyte recruit profile has genuine field stats but cannot be purchased as a person',()=>{
+  const rows = profiles(fresh());
+  for (const id of ['cadet-sable','cadet-cendre']) {
+    const cadet = entry(rows,'acolyte',id);
+    assert.equal(cadet.owned,false);
+    assert.equal(cadet.currentStage,null);
+    assert.equal(cadet.levelSource,'proposal');
+    assert.equal(cadet.acquisition.find(route=>route.way==='shop').status,'non-ownership');
+    assert.equal(cadet.acquisition.find(route=>route.way==='agreement').status,'runtime');
+    assert.ok(cadet.stats.find(stat=>stat.id==='health').value < 100);
+    assert.equal(cadet.stats.find(stat=>stat.id==='loyalty').value,null);
+    assert.equal(cadet.stats.find(stat=>stat.id==='experience').evidence,'design-only');
+  }
+  const ash = entry(rows,'companion','ash-scar');
+  assert.equal(ash.acquisition.find(route=>route.way==='clan-contract').status,'runtime');
+  assert.equal(api.clan.CLAN_SHIP_RECRUITS.length,6);
+});
+
+test('catalogue unlock is never ship ownership or an active shop purchase',()=>{
+  const rows = profiles(fresh());
+  const allShips = rows.filter(row=>row.kind==='personal-ship');
+  assert.ok(allShips.length > 30);
+  assert.equal(allShips.filter(row=>row.owned).length,0);
+  assert.equal(allShips.some(row=>row.acquisition.some(route=>route.way==='shop'&&route.status==='runtime')),false);
+  assert.ok(allShips.some(row=>row.acquisition.some(route=>route.way==='agreement'&&route.status==='runtime')),
+    'real physical V89 rights issuer has one authoritative candidate');
+  assert.ok(allShips.some(row=>row.acquisition.some(route=>route.way==='agreement'&&route.status==='design-only')),
+    'the other catalogue identities are not already acquirable');
+  for(const s of allShips){
+    assert.ok(s.stats.some(stat=>stat.id==='hull'&&stat.evidence==='design-only'));
+    assert.ok(s.stats.some(stat=>stat.id==='shipModules'&&stat.value===null));
+  }
+});
+
+test('Clan Ship is collective, while houses require local rights and physical proof',()=>{
+  const rows=profiles(fresh());
+  const collective=entry(rows,'clan-ship','avp-clan-mothership');
+  assert.equal(collective.owned,false);
+  assert.equal(collective.acquisition.find(route=>route.way==='clan-commission').status,'runtime');
+  assert.equal(collective.acquisition.find(route=>route.way==='shop').status,'design-only');
+  assert.ok(collective.stats.find(stat=>stat.id==='crewCapacity'));
+  const houses=rows.filter(row=>row.kind==='house');
+  assert.equal(houses.length, api.residence.RESIDENCE_HOUSES_V149.length);
+  assert.ok(houses.length>0);
+  for(const house of houses){
+    assert.equal(house.owned,false);
+    assert.equal(house.acquisition.find(route=>route.way==='quest').status,'runtime');
+    assert.equal(house.acquisition.find(route=>route.way==='shop').status,'design-only');
+    assert.ok(house.stats.some(stat=>stat.id==='rooms'));
+    assert.ok(house.stats.some(stat=>stat.id==='respect'));
+    assert.ok(house.stats.some(stat=>stat.id==='occupied'&&stat.value===0));
+  }
+});
