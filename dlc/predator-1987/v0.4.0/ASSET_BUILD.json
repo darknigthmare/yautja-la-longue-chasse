@@ -1,19 +1,21 @@
 {
   "schema": "yautja-local-image-runtime/1",
-  "version": "0.4.0-candidate.9",
+  "version": "0.4.0-candidate.10",
   "delivery": "relative-images",
   "entry": "JOUER_PREDATOR_1987.html",
-  "htmlBytes": 346174,
-  "htmlSha256": "eb218193024ef6dd096a95d30195dd1c6859b48bc76f609d908f536a23675d6c",
-  "runtimeAssetBytes": 169700252,
-  "runtimeFileCount": 186,
-  "totalRuntimeBytes": 170046426,
-  "totalAssetCount": 186,
-  "generatedAssetCount": 182,
+  "htmlBytes": 359605,
+  "htmlSha256": "4eacbee749fa75d7c456d0b871e2c0d5ceae77415c55bdbe76e68d89c6b504cc",
+  "runtimeAssetBytes": 176303606,
+  "runtimeFileCount": 192,
+  "totalRuntimeBytes": 176663211,
+  "totalAssetCount": 192,
+  "generatedAssetCount": 188,
   "reusedAssetCount": 2,
-  "activeAssetCount": 183,
+  "activeAssetCount": 189,
+  "fallbackAssetCount": 5,
+  "normalSceneAssetCount": 184,
   "archivedStudyCount": 3,
-  "activeGeneratedAssetCount": 181,
+  "activeGeneratedAssetCount": 187,
   "activeReusedAssetCount": 2,
   "articulatedSequenceCount": 4,
   "articulatedFrameCount": 20,
@@ -52,8 +54,8 @@
   "files": [
     {
       "path": "JOUER_PREDATOR_1987.html",
-      "bytes": 346174,
-      "sha256": "eb218193024ef6dd096a95d30195dd1c6859b48bc76f609d908f536a23675d6c"
+      "bytes": 359605,
+      "sha256": "4eacbee749fa75d7c456d0b871e2c0d5ceae77415c55bdbe76e68d89c6b504cc"
     },
     {
       "path": "runtime-assets/anna-captured.webp",
@@ -191,6 +193,11 @@
       "sha256": "b51f44efba94fbc32ff05a0faeb0bfdbb80770cfb7552300fd123ad7aad15ff9"
     },
     {
+      "path": "runtime-assets/briefing-modular-background.webp",
+      "bytes": 1481462,
+      "sha256": "4fb8feab9e6fdbb4e4a27c3dcf84d8a95b4969cafd603393576d8702d8007d18"
+    },
+    {
       "path": "runtime-assets/camp-earth-ground.webp",
       "bytes": 464838,
       "sha256": "bd394df7e9910385aff6b12f682ff49908c533606ab712b789a8f083bc794f47"
@@ -254,6 +261,11 @@
       "path": "runtime-assets/camp-storage-crates-stack.webp",
       "bytes": 1018836,
       "sha256": "18ce68121fe54cab0257ca793fdc0ac9b2d908014e2960c21b7387a468a13738"
+    },
+    {
+      "path": "runtime-assets/camp-straw-hat-resting.webp",
+      "bytes": 1594838,
+      "sha256": "5959c81eacd14687f425227ed6889224eb45ff25e677ad26e66b8289f8a244aa"
     },
     {
       "path": "runtime-assets/camp-supply-sacks.webp",
@@ -329,6 +341,11 @@
       "path": "runtime-assets/command-chair.webp",
       "bytes": 607848,
       "sha256": "22f2a7e6982291f3871052d9b07881561e8c77febfc8570dd9bce71797614374"
+    },
+    {
+      "path": "runtime-assets/command-desk-empty.webp",
+      "bytes": 491416,
+      "sha256": "249865cec2b10e89606fbc6334b4c2dcd1005ac8407652ca7e9a6609b1f51b2e"
     },
     {
       "path": "runtime-assets/command-desk.webp",
@@ -539,6 +556,11 @@
       "path": "runtime-assets/guerrilla-airborne.webp",
       "bytes": 819612,
       "sha256": "044945356f7c3c059e35b4b977916430c051ec4ea5fd954c385fe79ac477e789"
+    },
+    {
+      "path": "runtime-assets/guerrilla-bearded-leader.webp",
+      "bytes": 679080,
+      "sha256": "ad227116b1a83ae3997113201a040a316db33ba1a2d80d24dc3df1425d964d31"
     },
     {
       "path": "runtime-assets/guerrilla-camp-camo.webp",
@@ -791,9 +813,19 @@
       "sha256": "4aae885691c3c02f0cf94249bcdf2932466a981434240041d2965b7e195764d2"
     },
     {
+      "path": "runtime-assets/medical-kit-empty.webp",
+      "bytes": 1151458,
+      "sha256": "99a419e7614325120ac99a3c9e6e09fb233e9b68c75c58a84eb2a68b7f937819"
+    },
+    {
       "path": "runtime-assets/medical-kit-open.webp",
       "bytes": 1296760,
       "sha256": "ea3c394f9ae37dc521159a61e27b10a0d17816b50999989b1407d755b1ade285"
+    },
+    {
+      "path": "runtime-assets/medical-kit-panel-closed.webp",
+      "bytes": 1205100,
+      "sha256": "70fedac8ec6c03bba6ac1ca322648c551bf811d529f35ecf04c5d5598ab6c988"
     },
     {
       "path": "runtime-assets/medical-oval-instrument-large.webp",
@@ -1258,6 +1290,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "briefing-modular-background",
+      "path": "assets/briefing-modular-background.png",
+      "bytes": 2101289,
+      "sha256": "9d52a90cf8a2febf1fcd9751e9dbfe40e2c99cca32b5737e43e1e6896ecd4b55",
+      "runtimePath": "runtime-assets/briefing-modular-background.webp",
+      "runtimeBytes": 1481462,
+      "runtimeSha256": "4fb8feab9e6fdbb4e4a27c3dcf84d8a95b4969cafd603393576d8702d8007d18",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "camp-earth-ground",
       "path": "assets/camp-earth-ground.png",
       "bytes": 774631,
@@ -1385,6 +1427,16 @@
       "runtimePath": "runtime-assets/camp-storage-crates-stack.webp",
       "runtimeBytes": 1018836,
       "runtimeSha256": "18ce68121fe54cab0257ca793fdc0ac9b2d908014e2960c21b7387a468a13738",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "camp-straw-hat-resting",
+      "path": "assets/camp-straw-hat-resting.png",
+      "bytes": 2996010,
+      "sha256": "29a050da688ad0e99732f2b6a2922934678f0e7b6dd1b59984c99187158047a7",
+      "runtimePath": "runtime-assets/camp-straw-hat-resting.webp",
+      "runtimeBytes": 1594838,
+      "runtimeSha256": "5959c81eacd14687f425227ed6889224eb45ff25e677ad26e66b8289f8a244aa",
       "visiblePixelsPreserved": true
     },
     {
@@ -1535,6 +1587,16 @@
       "runtimePath": "runtime-assets/command-chair.webp",
       "runtimeBytes": 607848,
       "runtimeSha256": "22f2a7e6982291f3871052d9b07881561e8c77febfc8570dd9bce71797614374",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "command-desk-empty",
+      "path": "assets/command-desk-empty.png",
+      "bytes": 1421765,
+      "sha256": "2e4df1f76407b79109300c04383a1922625fba145376e4542a326243a107ab81",
+      "runtimePath": "runtime-assets/command-desk-empty.webp",
+      "runtimeBytes": 491416,
+      "runtimeSha256": "249865cec2b10e89606fbc6334b4c2dcd1005ac8407652ca7e9a6609b1f51b2e",
       "visiblePixelsPreserved": true
     },
     {
@@ -1955,6 +2017,16 @@
       "runtimePath": "runtime-assets/guerrilla-airborne.webp",
       "runtimeBytes": 819612,
       "runtimeSha256": "044945356f7c3c059e35b4b977916430c051ec4ea5fd954c385fe79ac477e789",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "guerrilla-bearded-leader",
+      "path": "assets/guerrilla-bearded-leader.png",
+      "bytes": 1811842,
+      "sha256": "a10eab90c56c00b72417fd2867bd79fef80d0b3c4b3e3c378675ece0e3ff0c75",
+      "runtimePath": "runtime-assets/guerrilla-bearded-leader.webp",
+      "runtimeBytes": 679080,
+      "runtimeSha256": "ad227116b1a83ae3997113201a040a316db33ba1a2d80d24dc3df1425d964d31",
       "visiblePixelsPreserved": true
     },
     {
@@ -2458,6 +2530,16 @@
       "visiblePixelsPreserved": true
     },
     {
+      "id": "medical-kit-empty",
+      "path": "assets/medical-kit-empty.png",
+      "bytes": 1826792,
+      "sha256": "5aa36be722b0f352d924900830509273abc51a537ee9b49810a4f29986e34220",
+      "runtimePath": "runtime-assets/medical-kit-empty.webp",
+      "runtimeBytes": 1151458,
+      "runtimeSha256": "99a419e7614325120ac99a3c9e6e09fb233e9b68c75c58a84eb2a68b7f937819",
+      "visiblePixelsPreserved": true
+    },
+    {
       "id": "medical-kit-open",
       "path": "assets/medical-kit-open.png",
       "bytes": 1979779,
@@ -2465,6 +2547,16 @@
       "runtimePath": "runtime-assets/medical-kit-open.webp",
       "runtimeBytes": 1296760,
       "runtimeSha256": "ea3c394f9ae37dc521159a61e27b10a0d17816b50999989b1407d755b1ade285",
+      "visiblePixelsPreserved": true
+    },
+    {
+      "id": "medical-kit-panel-closed",
+      "path": "assets/medical-kit-panel-closed.png",
+      "bytes": 1881631,
+      "sha256": "58c173ac03c31fb92583de2cf2ced4f8946563dd1aea75eecf51aae49039b41b",
+      "runtimePath": "runtime-assets/medical-kit-panel-closed.webp",
+      "runtimeBytes": 1205100,
+      "runtimeSha256": "70fedac8ec6c03bba6ac1ca322648c551bf811d529f35ecf04c5d5598ab6c988",
       "visiblePixelsPreserved": true
     },
     {

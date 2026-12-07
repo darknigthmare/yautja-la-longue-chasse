@@ -89,7 +89,10 @@ test('night impact art requires a real combat event, follows its position and pr
   const hit = combatEffectHarness('P12', [{x: 1700, y: 475, type: 'plasmaHit', t: .25}]); hit.draw();
   assert.deepEqual(hit.calls.map(call => call.id), ['impact-sparks']);
   assert.equal(hit.calls[0].x, 1600);
-  for (const [chapterId, missing] of [['H08', []], ['H15', ['night-impact-fire', 'impact-sparks']]]) {
+  const day = combatEffectHarness('H08', [{x: 900, type: 'blast', t: .3}]); day.draw();
+  assert.ok(day.calls.some(call=>call.id==='barrage-smoke-puff'));
+  assert.equal(day.procedural.length,0,'Native compact particles now serve ordinary impacts as well.');
+  for (const [chapterId, missing] of [['H08', ['night-impact-fire', 'impact-sparks', 'barrage-smoke-puff']], ['H15', ['night-impact-fire', 'impact-sparks']]]) {
     const fallback = combatEffectHarness(chapterId, [{x: 900, type: 'blast', t: .3}], missing); fallback.draw();
     assert.equal(fallback.calls.length, 0);
     assert.equal(fallback.procedural.length, 1);

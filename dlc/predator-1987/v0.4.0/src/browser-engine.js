@@ -5,9 +5,9 @@ const Art=window.__PREDATOR_ART_API__, Progress=window.__PREDATOR_PROGRESS_API__
 const artManifest=window.__PREDATOR_ART_MANIFEST__||{assets:[]};
 const SPRITES=Art.createSpriteBank(artManifest,window.__PREDATOR_ART_SOURCES__||{});
 SPRITES.ready.then(()=>{window.__PREDATOR_ART_STATUS__=SPRITES.summary();document.body.dataset.artReady='true';});
-const drawnAssets=new Set(),drawnSprites=[],drawnLinks=[];
+const drawnAssets=new Set(),drawnSprites=[],drawnLinks=[],drawnProcedurals=[];
 let canopyBarkPattern=null;
-function currentArtPlan(){const location=loc()||{},ch=chapter()||{},state={stepIndex:S.stepIndex,stepElapsed:S.stepElapsed,playerX:S.x,cinematic:S.cinematic?.id,cinematicElapsed:S.cinematic?.elapsed||0,netCaptured:S.netCaptured,vultureFlightElapsed:S.vultureFlightElapsed,hasAsset:id=>!!SPRITES.get(id),assetBounds:id=>{const entry=SPRITES.get(id);return entry?Art.spriteRect(entry):null}};return Film.completeFilmArtPlan(Art.sceneArtPlan(location,ch,state),location,ch,state);}
+function currentArtPlan(){const location=loc()||{},ch=chapter()||{},state={stepIndex:S.stepIndex,stepElapsed:S.stepElapsed,playerX:S.x,cinematic:S.cinematic?.id,cinematicElapsed:S.cinematic?.elapsed||0,netCaptured:S.netCaptured,vultureFlightElapsed:S.vultureFlightElapsed,medicalTreated:S.medicalTreated,hasAsset:id=>!!SPRITES.get(id),assetBounds:id=>{const entry=SPRITES.get(id);return entry?Art.spriteRect(entry):null}};return Film.completeFilmArtPlan(Art.sceneArtPlan(location,ch,state),location,ch,state);}
 function sprite(id,x,y,height,options={}){
  const entry=SPRITES.get(id);if(!entry)return false;
  const rect=options.sourceRect||Art.spriteRect(entry),pixelScale=options.referenceHeight?height/options.referenceHeight:null;
@@ -123,7 +123,11 @@ function drawSceneLinks(plan){
 }
 function drawSceneProps(foreground=false){
  const plan=currentArtPlan();let count=0;
- for(const placement of plan.props){if(placement.depth==='detail'||(placement.depth==='foreground')!==foreground)continue;const entry=SPRITES.get(placement.asset);if(!Art.mayRenderSceneProp(entry?.asset,placement))continue;
+ // Preserve stable order within each plane: distant wrecks belong behind the
+ // near huts, and attached instruments follow their case on the same plane.
+ const depthOrder={distant:-20,ground:-10,'ground-overlay':-5,back:0,canopy:5};
+ const placements=[...plan.props].sort((a,b)=>(depthOrder[a.depth]??0)-(depthOrder[b.depth]??0));
+ for(const placement of placements){if(placement.depth==='detail'||(placement.depth==='foreground')!==foreground)continue;const entry=SPRITES.get(placement.asset);if(!Art.mayRenderSceneProp(entry?.asset,placement))continue;
  const pose=scenePropGeometry(placement,entry,plan);if(!pose)continue;count++;const {x,width}=pose;
  const margin=placement.rotation?Math.max(width,pose.height):width/2;
  if(x+margin<0||x-margin>canvas.width)continue;
@@ -166,7 +170,7 @@ function drawSceneDetails(){
    });
    break;
   }
-  const x=canvas.width-154,top=chapter()?.id==='H03'?366:96;
+  const x=canvas.width-154,top=Number.isFinite(placement.panelTop)?placement.panelTop:chapter()?.id==='H03'?366:96;
   ctx.save();ctx.fillStyle='rgba(3,10,7,.86)';ctx.fillRect(x-126,top,252,236);ctx.strokeStyle='#56634f';ctx.lineWidth=1;ctx.strokeRect(x-126,top,252,236);
   ctx.fillStyle='#ced6c2';ctx.font='11px sans-serif';ctx.textAlign='center';ctx.fillText(placement.label||'',x,top+23);ctx.restore();
   const rect=Art.spriteRect(entry),width=Math.min(placement.width||210,210,174*rect.width/rect.height);
@@ -298,7 +302,7 @@ function updateNetCapture(){
  if(S.campaignId!=='predator'||chapter()?.id!=='P06'||S.stepIndex!==1||S.lane!==0||!near(1510,135)||!SPRITES.get('trap-net-occupied'))return false;
  S.netCaptured=true;S.x=1510;S.lane=0;keys.clear();showToast('Pris au filet · E pour se libérer');return true;
 }
-function canUseMedicalKit(){return S.campaignId==='predator'&&chapter()?.id==='P05'&&S.stepIndex>=1&&S.lane===0&&!S.medicalTreated&&near(2700,110)&&!!SPRITES.get('medical-kit-open')}
+function canUseMedicalKit(){return S.campaignId==='predator'&&chapter()?.id==='P05'&&S.stepIndex>=1&&S.lane===0&&!S.medicalTreated&&near(2700,110)&&['medical-kit-panel-closed','medical-kit-empty','medical-kit-open'].some(id=>!!SPRITES.get(id))}
 function onAction(code){if(S.mode!=='play'||S.cinematic||isHelicopterScene()||(S.netCaptured&&code!=='KeyE'))return;if(S.campaignId==='predator'&&chapter()?.id==='P12'&&S.stepIndex>=5){S.x=2230;S.lane=0;S.playerAction=null;S.cloak=false;S.thermal=false;}if(S.playerAction)return;const st=currentStep();if(code==='KeyC'&&S.campaignId==='predator'&&!(chapter()?.id==='P12'&&S.stepIndex>=3)){S.cloak=!S.cloak;showToast(S.cloak?'Camouflage activé':'Camouflage coupé');}
  if(code==='KeyV'&&!chapter()?.peaceful&&!(S.campaignId==='predator'&&chapter()?.id==='P12'&&S.stepIndex>=3)){if(S.campaignId==='predator')S.thermal=!S.thermal;else S.thermal=false;if(st?.type==='scan'&&(!st.x||near(st.x,150)))S.scanned=true;showToast(S.campaignId==='human'?'Observation aux jumelles':S.thermal?'Vision / scan actif':'Vision normale');}
  if(code==='KeyE'){
@@ -501,12 +505,19 @@ function update(dt){
 function updateEnemies(dt){for(const e of S.enemies){if(!e.alive)continue;const dist=S.x-e.x;if(Math.abs(dist)<540){e.cool-=dt;if(e.cool<=0){e.cool=1.5+Math.random()*1.2;if(!S.cloak&&S.damageCooldown<=0){S.hp-=4;S.hpLost+=4;S.damageCooldown=.35;S.effects.push({x:S.x,type:'hit',t:.25});if(S.hp<=0){S.hp=100;S.x=Math.max(120,S.x-350);showToast('Reprise au dernier segment canonique')}}}if(Math.abs(dist)>170)e.x+=Math.sign(dist)*35*dt;}}
  if(S.campaignId==='human'&&S.chapter.boss){const p=S.targets.find(t=>t.id==='jungle-hunter');if(p){if(S.chapter.id==='H15'&&S.stepIndex>=4){p.x=2230;p.lane=0;p.wounded=true;}else if(S.chapter.id==='H15'&&S.stepIndex>=2){const gap=S.x-p.x;if(Math.abs(gap)>95)p.x+=Math.sign(gap)*Math.min(Math.abs(gap)-95,220*dt);p.lane=0;}else{p.x=S.x+420+Math.sin(S.stepElapsed/.7)*150;p.lane=Math.sin(S.stepElapsed/.9)>0?1:0;}}}
 }
-function draw(){drawnAssets.clear();drawnSprites.length=0;drawnLinks.length=0;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);drawBackground(w,h);if(S.cinematic){drawCinematic(w,h);document.body.dataset.drawnAssets=[...drawnAssets].join(',');return}if(S.mode==='menu'||S.mode==='gallery'){drawMenuBackdrop(w,h);return}drawWorld(w,h);drawMarkers();drawActors();drawEffects();drawSceneProps(true);drawSceneDetails();if(S.thermal)drawThermalOverlay(w,h);document.body.dataset.drawnAssets=[...drawnAssets].join(',');}
+function draw(){drawnAssets.clear();drawnSprites.length=0;drawnLinks.length=0;drawnProcedurals.length=0;const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);drawBackground(w,h);if(S.cinematic){drawCinematic(w,h);document.body.dataset.drawnAssets=[...drawnAssets].join(',');return}if(S.mode==='menu'||S.mode==='gallery'){drawMenuBackdrop(w,h);return}drawWorld(w,h);drawMarkers();drawActors();drawEffects();drawSceneProps(true);drawSceneDetails();if(S.thermal)drawThermalOverlay(w,h);document.body.dataset.drawnAssets=[...drawnAssets].join(',');}
 function drawBackground(w,h){const t=S.location?.theme||'jungle',c=themeColors[t]||themeColors.jungle;const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,c[0]);g.addColorStop(1,c[1]);ctx.fillStyle=g;ctx.fillRect(0,0,w,h);drawSceneBackdrop(w,h);}
 function drawCinematic(w,h){
  drawSceneProps();
  drawSceneProps(true);
  drawSceneDetails();
+ if(S.cinematic.id==='blast-panorama'&&S.cinematic.elapsed<.45){
+  // A single decaying flash precedes the distant plume. It shares the paused
+  // cinematic clock and creates neither a new explosion hit nor a sprite file.
+  const alpha=.98*Math.max(0,1-S.cinematic.elapsed/.45);
+  ctx.save();ctx.globalAlpha=alpha;ctx.fillStyle='#f2f7ff';ctx.fillRect(0,0,w,h);ctx.restore();
+  drawnProcedurals.push({id:'self-destruct-flash',alpha,elapsed:S.cinematic.elapsed});
+ }
  if(S.cinematic.id==='orbital-prologue'&&S.cinematic.elapsed>2.1){
   // The distant entry is a light trace only; no unseen capsule hull is supplied.
   const phase=Math.min(1,(S.cinematic.elapsed-2.1)/2.7),x=770-315*phase,y=455-260*phase;
@@ -577,7 +588,7 @@ function drawActors(){
   // The seated guard has the same body scale; the capped guard's native pose faces left.
   add(id,position,lane,scale*(id==='guerrilla-olive-beret'?.72:1),color,id==='guerrilla-machine-gunner'?-facing:facing);
  };
- for(const [index,observer] of (ch.observers||[]).entries()){if(carried?.active&&carried.participants.includes(observer.id))continue;const supportedPoncho=ch.id==='P09'&&observer.id==='dutch'?S.targets.find(t=>t.id==='poncho'&&t.alive):null;const groupPosition=carried?.positions[observer.id],position=groupPosition??(supportedPoncho?supportedPoncho.x+50*towardPlayer(supportedPoncho.x):observer.x);const facing=groupPosition!==undefined?carried.facing:supportedPoncho?towardPlayer(supportedPoncho.x):observer.facing||(observer.id==='guerrilla'?-1:S.campaignId==='human'?towardPlayer(observer.x):1);if(observer.id==='guerrilla'||observer.id==='rifle')addGuerrilla(Art.guerrillaArtId(index),position,observer.lane||0,.96,'#9a866a',facing);else add(observer.id,position,observer.lane||0,.96,'#9a866a',facing);}
+ for(const [index,observer] of (ch.observers||[]).entries()){if(ch.id==='P02'&&observer.role==='battle-observer'&&S.stepIndex>=1)continue;if(carried?.active&&carried.participants.includes(observer.id))continue;const supportedPoncho=ch.id==='P09'&&observer.id==='dutch'?S.targets.find(t=>t.id==='poncho'&&t.alive):null;const groupPosition=carried?.positions[observer.id],position=groupPosition??(supportedPoncho?supportedPoncho.x+50*towardPlayer(supportedPoncho.x):observer.x);const facing=groupPosition!==undefined?carried.facing:supportedPoncho?towardPlayer(supportedPoncho.x):observer.facing||(observer.id==='guerrilla'?-1:S.campaignId==='human'?towardPlayer(observer.x):1);if(observer.id==='guerrilla'||observer.id==='rifle')addGuerrilla(observer.artId||Art.guerrillaArtId(index),position,observer.lane||0,.96,'#9a866a',facing);else add(observer.id,position,observer.lane||0,.96,'#9a866a',facing);}
  for(const [index,e] of S.enemies.entries())if(e.alive)addGuerrilla(e.artId||Art.guerrillaArtId(index),e.x,e.lane,.78,'#82785f',towardPlayer(e.x));
  for(const t of S.targets)if(t.alive&&!(carried?.active&&t.id==='poncho')&&!(ch.id==='P10'&&t.id==='dutch'&&S.thermal))add(t.id,t.x,t.lane,targetActorScale(t),t.id==='dutch'?'#899a67':'#9a866a',towardPlayer(t.x));
  if(S.campaignId==='human'){
@@ -607,7 +618,21 @@ function drawFinalArrow(action){
    rotation:Math.atan2(action.targetY-fromY,action.targetX-fromX)-Math.PI,layer:'combat-projectile'});
 }
 function drawEffects(){
+ // The film's three points appear on Mac's face during this targeting beat.
+ // They follow the live actor projection, including the rear ground plane.
+ if(S.campaignId==='predator'&&chapter()?.id==='P07'&&S.stepIndex===1){
+  const target=S.targets.find(t=>t.id==='mac'&&t.alive);
+  if(target&&Math.abs(target.x-S.x)<=900){
+   const pose=actorProjection(target.x,target.lane,targetActorScale(target)),x=pose.x,y=pose.feet-128*pose.scale;
+   if(x>=0&&x<=canvas.width){
+    ctx.save();ctx.fillStyle='#ff3034';ctx.shadowColor='#ff2228';ctx.shadowBlur=3;
+    for(const [dx,dy] of [[1.8,-3.8],[-3.9,1.4],[2.5,3.4]]){ctx.beginPath();ctx.arc(x+dx,y+dy,1.35,0,Math.PI*2);ctx.fill()}
+    ctx.restore();drawnProcedurals.push({id:'mac-three-dot-sight',target:'mac',x,y});
+   }
+  }
+ }
  if(S.playerAction?.kind==='arrow')drawFinalArrow(S.playerAction);
+ const finalCombat=['H15','P12'].includes(chapter()?.id);
  // Keep the native airborne silhouette readable above the short impact flashes.
  // Sort a copy: rendering must not reorder the simulation's effects.
  const visibleEffects=[...S.effects].sort((a,b)=>Number(a.type==='guerrillaAirborne')-Number(b.type==='guerrillaAirborne'));
@@ -641,11 +666,32 @@ function drawEffects(){
     {flip:e.facing<0,layer:'combat-effect'});
    ctx.restore();continue;
   }
-  if(['H15','P12'].includes(chapter()?.id)&&['plasmaHit','blast'].includes(e.type)){
+  if(finalCombat&&['plasmaHit','blast'].includes(e.type)){
    const phase=1-Math.max(0,Math.min(1,e.t/(e.type==='blast'?.45:.4)));
    let native=false;
    if(e.type==='blast')native=sprite('night-impact-fire',x,575,150,{layer:'combat-effect'})||native;
    native=sprite('impact-sparks',x,(e.y??500)+55+phase*16,110,{layer:'combat-effect'})||native;
+   if(native){ctx.restore();continue;}
+  }
+  if(!finalCombat&&e.type==='blast'){
+   // Keep the explosion on the ground and below the actors' faces. Existing
+   // native alpha carries the silhouette; the simulation still owns its lifetime.
+   const phase=1-Math.max(0,Math.min(1,e.t/.45));
+   let native=false;
+   native=sprite('barrage-smoke-puff',x,570-phase*14,94+phase*18,
+    {alpha:.32,layer:'combat-effect'})||native;
+   native=sprite('night-impact-fire',x,575,78+phase*8,
+    {alpha:.78,layer:'combat-effect'})||native;
+   native=sprite('impact-sparks',x,570+phase*5,76,
+    {alpha:.58,layer:'combat-effect'})||native;
+   if(native){ctx.restore();continue;}
+  }
+  if(!finalCombat&&['hit','slash'].includes(e.type)){
+   // A small native impact leaves the hit actor readable. Prefer soft dust;
+   // the spark sprite remains a fallback when that texture is unavailable.
+   const native=sprite('barrage-smoke-puff',x,(e.y??500)+20,40,
+    {alpha:.46,layer:'combat-effect'})||sprite('impact-sparks',x,(e.y??500)+20,38,
+    {alpha:.45,layer:'combat-effect'});
    if(native){ctx.restore();continue;}
   }
   if(e.type==='muzzle'){ctx.fillStyle='#ffdb6f';ctx.beginPath();ctx.arc(x,e.y??480,e.radius??18,0,Math.PI*2);ctx.fill()}
@@ -684,7 +730,7 @@ function startSceneReview(locationId){
 window.addEventListener('blur',()=>keys.clear());
 for(const b of document.querySelectorAll('[data-campaign]'))b.onclick=()=>showChapterSelector(b.dataset.campaign);
 window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Space'].includes(e.code))e.preventDefault();if(!e.repeat)onAction(e.code);keys.add(e.code);if(e.code==='Escape'&&S.mode!=='menu')openMenu();});window.addEventListener('keyup',e=>keys.delete(e.code));
-Object.defineProperty(window,'Predator1987ReadOnly',{value:Object.freeze({snapshot(){return {mode:S.mode,prologue:S.prologue,campaignId:S.campaignId,chapterId:S.chapter?.id,locationId:S.location?.id,x:S.x,facing:S.facing,lane:S.lane,camera:S.camera,moving:S.moving,motionDistance:S.motionDistance,playerAction:S.playerAction?{...S.playerAction}:null,bossHits:S.bossHits,insertionShot:isInsertionFlight()?(currentArtPlan().insertionShot??null):null,insertionView:isInsertionFlight()?currentArtPlan().insertionView:null,stepIndex:S.stepIndex,cinematic:S.cinematic?{id:S.cinematic.id,elapsed:S.cinematic.elapsed,seconds:S.cinematic.seconds}:null,netCaptured:S.netCaptured,hp:S.hp,energy:S.energy,medicalTreated:S.medicalTreated,vultureFlightElapsed:S.vultureFlightElapsed??null,ammo:S.ammo,cloak:S.cloak,thermal:S.thermal,kills:S.kills,enemies:S.enemies.map(e=>({id:e.id,artId:e.artId||'guerrilla-rifle',alive:e.alive,x:e.x,lane:e.lane})),targets:S.targets.map(t=>({id:t.id,alive:t.alive,wounded:!!t.wounded})),trophies:[...progress.trophies],intel:[...progress.intel],completedArrival:[...progress.arrival.completed],drawnAssets:[...drawnAssets],drawnSprites:drawnSprites.map(sprite=>({...sprite})),drawnLinks:drawnLinks.map(link=>({...link,from:{...link.from},to:{...link.to}})),art:SPRITES.summary()};}})});
+Object.defineProperty(window,'Predator1987ReadOnly',{value:Object.freeze({snapshot(){return {mode:S.mode,prologue:S.prologue,campaignId:S.campaignId,chapterId:S.chapter?.id,locationId:S.location?.id,x:S.x,facing:S.facing,lane:S.lane,camera:S.camera,moving:S.moving,motionDistance:S.motionDistance,playerAction:S.playerAction?{...S.playerAction}:null,bossHits:S.bossHits,insertionShot:isInsertionFlight()?(currentArtPlan().insertionShot??null):null,insertionView:isInsertionFlight()?currentArtPlan().insertionView:null,stepIndex:S.stepIndex,cinematic:S.cinematic?{id:S.cinematic.id,elapsed:S.cinematic.elapsed,seconds:S.cinematic.seconds}:null,netCaptured:S.netCaptured,hp:S.hp,energy:S.energy,medicalTreated:S.medicalTreated,vultureFlightElapsed:S.vultureFlightElapsed??null,ammo:S.ammo,cloak:S.cloak,thermal:S.thermal,kills:S.kills,enemies:S.enemies.map(e=>({id:e.id,artId:e.artId||'guerrilla-rifle',alive:e.alive,x:e.x,lane:e.lane})),targets:S.targets.map(t=>({id:t.id,alive:t.alive,wounded:!!t.wounded})),trophies:[...progress.trophies],intel:[...progress.intel],completedArrival:[...progress.arrival.completed],drawnAssets:[...drawnAssets],drawnProcedurals:drawnProcedurals.map(effect=>({...effect})),drawnSprites:drawnSprites.map(sprite=>({...sprite})),drawnLinks:drawnLinks.map(link=>({...link,from:{...link.from},to:{...link.to}})),art:SPRITES.summary()};}})});
 function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;update(dt);draw();requestAnimationFrame(frame)}
 updateMenuProgress();updateHud();const demo=setupDemo();if(!demo)openMenu();requestAnimationFrame(frame);setTimeout(()=>document.body.setAttribute('data-ready','1'),150);
 })();

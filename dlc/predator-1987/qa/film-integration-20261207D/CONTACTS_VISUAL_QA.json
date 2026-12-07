@@ -1,0 +1,49 @@
+{
+  "schema": "yautja-browser-contact-review/1",
+  "qaOnly": true,
+  "nativeArtworkModified": false,
+  "runtimeAsset": false,
+  "buildHtmlSha256": "4eacbee749fa75d7c456d0b871e2c0d5ceae77415c55bdbe76e68d89c6b504cc",
+  "report": "browser-final/film-integration-report.json",
+  "reportSha256": "c1fcc195b21206fcd5b59e8f9ee26f935fa3764135ce0bfdb52be2f7a016b9f2",
+  "output": "CONTACTS_VISUAL_QA.png",
+  "outputSha256": "3e57b06e4cf6335195c7ffad805269bb37825ca643f3ff3f2827fe0e566dc545",
+  "crops": [
+    {
+      "source": "browser-final/12-medical-kit-closed-panel-before-treatment.png",
+      "sourceSha256": "11e59cb0b995d57b0f6184b6ed0153490f6fd42b214c36f9b607a69708de488d",
+      "cropXYXY": [
+        775,
+        535,
+        950,
+        645
+      ],
+      "displayScale": 3,
+      "resampling": "nearest-neighbour"
+    },
+    {
+      "source": "browser-final/15b-medical-kit-open-world-after-treatment.png",
+      "sourceSha256": "31a758101fe7fc8cc635f05ca2a3bf623a5f937139a8e9509f7bd74c769f422d",
+      "cropXYXY": [
+        775,
+        535,
+        950,
+        645
+      ],
+      "displayScale": 3,
+      "resampling": "nearest-neighbour"
+    },
+    {
+      "source": "browser-final/06b-camp-aftermath-supported-straw-hat.png",
+      "sourceSha256": "f13e248e0920ce0b8f59074a54718ac7f5f510af4f5020ede8926d634de24584",
+      "cropXYXY": [
+        410,
+        450,
+        535,
+        535
+      ],
+      "displayScale": 4,
+      "resampling": "nearest-neighbour"
+    }
+  ]
+}

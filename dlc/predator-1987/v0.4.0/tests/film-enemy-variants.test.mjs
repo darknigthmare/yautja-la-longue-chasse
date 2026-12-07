@@ -96,11 +96,14 @@ test('the Predator camp observers have distinct art while remaining noncombatant
   const scene = actorHarness('P02');
   const observers = clone(scene.ch.observers);
   scene.spawn(); scene.draw();
-  const guards = scene.calls.filter(call => variants.has(call.id));
+  const guards = scene.calls.filter(call => variants.has(call.id)||call.id==='guerrilla-bearded-leader');
   assert.equal(guards.length, 2);
   assert.equal(new Set(guards.map(call => call.id)).size, 2);
   assert.equal(scene.S.enemies.length, 0);
   assert.deepEqual(scene.ch.observers, observers);
+  assert.equal(guards.filter(call=>call.id==='guerrilla-bearded-leader').length,1,'The distinct leader is not repeated as a generic rifleman.');
+  scene.S.stepIndex=1;scene.calls.length=0;scene.draw();
+  assert.ok(!scene.calls.some(call=>variants.has(call.id)||call.id==='guerrilla-bearded-leader'),'Camp guards leave the aftermath view.');
 });
 
 function effectHarness({chapterId = 'H05', mode = 'play'} = {}) {

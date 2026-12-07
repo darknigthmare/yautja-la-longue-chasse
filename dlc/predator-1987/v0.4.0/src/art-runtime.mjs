@@ -168,7 +168,7 @@ export function characterArtId(kind, { civilian = false, chapterId = '', stepInd
   if (kind === 'poncho' && ['H09', 'H10', 'H11', 'H12', 'P06', 'P07', 'P08', 'P09'].includes(chapterId)) return ['poncho-hunt'];
   if (civilian && ['dutch', 'mac', 'blain', 'billy', 'poncho', 'hawkins', 'dillon'].includes(kind)) return [kind + '-civilian'];
   if (kind === 'rifle' || kind === 'guerrilla') return ['guerrilla-rifle'];
-  if (['guerrilla-rifle', 'guerrilla-straw-hat', 'guerrilla-olive-beret', 'guerrilla-machine-gunner', 'guerrilla-camp-camo'].includes(kind)) {
+  if (['guerrilla-rifle', 'guerrilla-straw-hat', 'guerrilla-olive-beret', 'guerrilla-machine-gunner', 'guerrilla-camp-camo', 'guerrilla-bearded-leader'].includes(kind)) {
     return kind === 'guerrilla-rifle' ? [kind] : [kind, 'guerrilla-rifle'];
   }
   if (['anna', 'phillips'].includes(kind)) return [kind];
@@ -294,7 +294,8 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     }
     else {
       add('heliport-ground', 300, 570, 650);
-      add('bell206-jetranger', 300, 537, 470);
+      add('bell206-jetranger', 300, 537, 470,
+        {attachment: {asset: 'heliport-ground', u: .5, v: .42, selfU: .5, selfV: 1}});
     }
     add('palm-tree', theme === 'beach' ? 1420 : 1120, 575, 310);
     add('palm-tree', 1790, 575, 275);
@@ -335,7 +336,8 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
     plan.background = 'beach-coast';
     add('palm-tree', 210, 570, 250);
     add('heliport-ground', 300, 570, 540);
-    add('bell206-jetranger', 300, 537, 420);
+    add('bell206-jetranger', 300, 537, 420,
+      {attachment: {asset: 'heliport-ground', u: .5, v: .42, selfU: .5, selfV: 1}});
     add('canvas-truck', 670, 570, 410);
     add('palapa-command-post', 1080, 570, 570);
     add('military-jeep', 1570, 570, 240);
@@ -415,7 +417,8 @@ export function sceneArtPlan(location = {}, chapter = {}, state = {}) {
   if (chapter.id === 'H09' && state.stepIndex === 3) add('mac-razor', 1710, 0, 90,
     {depth: 'detail', label: 'RASOIR DE MAC · GUET', proximity: 240});
   if (theme === 'wreck') add('crashed-helicopter', 1550, 570, 540);
-  if (theme === 'bridge') add('log-bridge', 1280, 570, 970);
+  if (theme === 'bridge') add('log-bridge', 1280, 575, 970,
+    {groundContact: {u: .5, v: .33}});
   if (theme === 'mud') add('mud-bank', chapter.id === 'H13' ? 1280 : 1380, 595, 800);
   if ((id === 'L18' || ['H09', 'P06'].includes(chapter.id)) && !(chapter.id === 'H09' && (state.stepIndex || 0) < 2)) {
     const escaped = (chapter.id === 'H09' && state.stepIndex >= 4) || (chapter.id === 'P06' && state.stepIndex >= 2);

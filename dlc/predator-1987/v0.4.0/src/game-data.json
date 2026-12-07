@@ -1,6 +1,6 @@
 {
   "title": "PREDATOR 1987 — Chasseur / Proie",
-  "version": "0.4.0-candidate.9",
+  "version": "0.4.0-candidate.10",
   "baseRepo": "darknigthmare/yautja-la-longue-chasse",
   "baseCommit": "3d8efbcfb42939a33093ee3ad923c0e97ff53ff5",
   "copyrightNote": "Prototype fan non commercial. Aucun pixel, audio ou dialogue officiel embarqué.",
@@ -1900,13 +1900,15 @@
               "id": "guerrilla",
               "x": 2020,
               "lane": 0,
-              "role": "battle-observer"
+              "role": "battle-observer",
+              "artId": "guerrilla-bearded-leader"
             },
             {
               "id": "guerrilla",
               "x": 2280,
               "lane": 1,
-              "role": "battle-observer"
+              "role": "battle-observer",
+              "artId": "guerrilla-olive-beret"
             }
           ]
         },

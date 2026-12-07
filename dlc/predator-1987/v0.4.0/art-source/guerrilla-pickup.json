@@ -42,5 +42,8 @@
   "reviewStatus": "reference-guided-candidate",
   "humanValidated": false,
   "frames": 1,
-  "pixelEdits": []
+  "pixelEdits": [],
+  "runtimeUsage": "fallback-only",
+  "runtimeRoleNote": "Conservé pour le secours de chargement ; la sélection normale utilise guerrilla-pickup-on-blocks.",
+  "supersededBy": "guerrilla-pickup-on-blocks"
 }

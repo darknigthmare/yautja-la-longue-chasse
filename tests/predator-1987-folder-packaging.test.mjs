@@ -53,7 +53,8 @@ test('the folder build retains native PNGs and declares exact local WebP bytes w
   const film = window.__PREDATOR_FILM_COMPLETION_API__;
   assert.equal(film.advanceVultureFlight(undefined, { chapterId: 'H03', playerX: 1040 }), 0);
   const treatment = film.completeFilmArtPlan({}, {}, {}, { cinematic: 'hunter-treatment' });
-  assert.ok(treatment.props.some(prop => prop.asset === 'medical-surgical-clamp' && prop.depth === 'detail'),
+  assert.ok(treatment.props.some(prop => prop.asset === 'medical-surgical-clamp' && prop.depth === 'cinematic'
+    && prop.attachment.asset === 'medical-kit-empty'),
     'The real film completion module is exported and usable in the copied HTML package.');
   assert.equal(build.delivery, 'relative-images');
   assert.equal(build.htmlBytes, Buffer.byteLength(html));

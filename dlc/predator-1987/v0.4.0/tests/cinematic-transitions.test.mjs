@@ -161,7 +161,7 @@ test('cinematic drawing bypasses world props, walking actors, markers and residu
   const calls = [];
   const context = {S: {mode: 'play', cinematic: {id: 'orbital-prologue'}},
     canvas: {width: 1280, height: 720}, ctx: {clearRect() {}}, document: {body: {dataset: {}}},
-    drawnAssets: new Set(), drawnSprites: [], drawnLinks: [],
+    drawnAssets: new Set(), drawnSprites: [], drawnLinks: [], drawnProcedurals: [],
   };
   for (const name of ['drawBackground', 'drawCinematic', 'drawMenuBackdrop', 'drawWorld', 'drawMarkers', 'drawActors', 'drawEffects', 'drawSceneDetails', 'drawThermalOverlay']) context[name] = () => calls.push(name);
   runInNewContext(between('function draw(){', 'function drawBackground(') + '\ndraw();', context);
