@@ -121,6 +121,25 @@ export default function ResidencePanelV149({ house, residence, rankId, disabled,
       </p>}
 
       {access.active && <>
+        <section className={styles.block} data-residence-floorplan>
+          <h4>Plan d'aménagement · {house.title}</h4>
+          <p>Les objets restent uniques et sont déplacés depuis leurs emplacements réels. Le plan ne crée ni meuble ni nouveau droit de propriété.</p>
+          <div className={styles.choices} role="group" aria-label="Inspection des pièces">
+            {rooms.map(entry=>{
+              const id=entry.id.slice(-2) as "P1" | "P2" | "P3";
+              const slots=RESIDENCE_SLOT_IDS_V149.filter(slot=>RESIDENCE_SLOTS_V149[slot].room===id);
+              const occupied=slots.reduce((count,slot)=>count+here.filter(object=>object.location.kind==="room"&&object.location.slotId===slot).length,0);
+              const capacity=slots.reduce((count,slot)=>count+RESIDENCE_SLOTS_V149[slot].capacity,0);
+              return <button key={entry.id} type="button" aria-pressed={room===id} data-residence-floorplan-room={id} onClick={()=>setRoom(id)}>
+                {entry.title} · {occupied}/{capacity} places
+              </button>;
+            })}
+          </div>
+          <p className={styles.note} data-residence-stored={state.objects.filter(object=>object.location.kind==="carried").length}>
+            Inventaire transporté : {state.objects.filter(object=>object.location.kind==="carried").length} objet(s) ;
+            {here.length} objet(s) dans cette maison ; {packed.length} dans le contenant de déménagement.
+          </p>
+        </section>
         <nav className={styles.rooms} aria-label="Pièces">
           {rooms.map(entry => { const id = entry.id.slice(-2) as "P1" | "P2" | "P3";
             return <button key={entry.id} aria-pressed={room === id} onClick={() => setRoom(id)}>{entry.title}</button>; })}
