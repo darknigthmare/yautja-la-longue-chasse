@@ -8,7 +8,7 @@ import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
 import { EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_ATTACK, expeditionMember } from "./planetInsertion";
 import { HOUND_CATALOGUE_V147, HOUND_KENNEL_ADOPTION_PRICE_V147, houndCatalogueEntryV147 } from "./houndKennelV147";
 import {
-  RESIDENT_HOUND_IDS_V147, HOUND_APTITUDES_V147, houndAptitudeV147, isResidentHoundIdV147,
+  RESIDENT_HOUND_IDS_V147, HOUNDS_MAX_V147, HOUND_APTITUDES_V147, houndAptitudeV147, isResidentHoundIdV147,
   normalizeHuntingHoundsV147,
 } from "./huntingHoundsV147";
 import { MOBILITY_CATALOGUE, mobilityStats, type MobilityDefinition } from "./mobility/catalogue";
@@ -96,6 +96,7 @@ export const ACQUISITION_WAYS_V1: Readonly<Record<AcquisitionWayV1, string>> = O
 });
 
 export const PROGRESSION_RARITIES_V1 = ["commun", "inhabituel", "rare", "élite", "légendaire"] as const;
+const houndHasActive = (activeHoundId: string | undefined, candidateId: string) => activeHoundId === candidateId;
 const grade = (tier: number) => PROGRESSION_RARITIES_V1[Math.max(0, Math.min(4, Math.round(tier) - 1))];
 const finite = (n: unknown, fallback = 0): number => typeof n === "number" && Number.isFinite(n) ? n : fallback;
 const stat = (id: string, label: string, value: number | string | null, unit: string, evidence: StatEvidenceV1): ProgressionStatV1 =>
@@ -181,7 +182,18 @@ function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       stat("temperament", "Tempérament", null, "profil", "design-only"),
       stat("genetics", "Traits ADN héréditaires", null, "profil", "design-only"),
       stat("tack", "Armure / sellerie modulaire", null, "modules", "design-only"),
-    ] : mobileStats(model, vehicle);
+      stat("minimumRank", "Rang requis par le profil", model.minimumRank, "", "source-catalogue"),
+      stat("acquisitionMode", "Obtention indiquée dans le catalogue", model.acquisitionMode, "", "source-catalogue"),
+    ] : [
+      ...mobileStats(model, vehicle),
+      stat("minimumRank", "Rang requis", model.minimumRank, "", "source-catalogue"),
+      stat("acquisitionMode", "Obtention indiquée dans le catalogue", model.acquisitionMode, "", "source-catalogue"),
+      stat("permits", "Permis de circulation", mobility.status === "valid"
+        ? (mobility.state?.circulationPermit ? "acquis" : "absent") : null, "",
+        mobility.status === "valid" ? "runtime" : "missing"),
+      stat("shopEnabled", "Modèle vendu actuellement", model.shopEnabled ? "oui" : "non", "", "source-catalogue"),
+      stat("operational", "Statut de production", model.productionStatus, "", "source-catalogue"),
+    ];
     return {
       kind: biological ? "mount" : "vehicle", id: model.id, label: model.name, sourceId: model.id,
       tier, rarity: grade(tier), recommendedLevel: tierLevel(tier), targetCap: 50,
@@ -259,8 +271,8 @@ function clanShipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   const ops = inspectClanShipOperations(save.clanShipOperations, save.createdAt);
   const hull = inspectClanHullProject(save.clanHullProjectV171, save.createdAt);
   const accessible = docking.status === "valid" && tribunalAccessV147(save.tribunalV147).clanShip;
-  const capacity = save.companionResidence?.ownerCreatedAt === save.createdAt
-    ? save.companionResidence.clanCapacity : 7;
+  const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
+  const capacity = residence.status === "valid" ? residence.state!.clanCapacity : 7;
   const recruited = ops.state?.recruitedNpcIds.length ?? 0;
   const level = ops.state?.circleConfirmed ? 4 : ops.state?.mandateAccepted ? 3 : accessible ? 2 : 1;
   const stats = SHIP_BALANCE_LABELS.map(([id,label], i) =>
@@ -273,6 +285,7 @@ function clanShipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
     stat("mandate", "Mandat du conseil", ops.state?.mandateAccepted ? "accordé" : "absent", "", "runtime"),
     stat("hullChoice", "Projet de coque", hull.state?.pledge ?? "non signé", "", hull.state ? "runtime" : "missing"),
     stat("roomsModular", "Modules de salles", null, "salles", "design-only"),
+    stat("access", "Accès légal au Clan Ship", accessible ? "oui" : "non", "", "runtime"),
   );
   return [{
     kind:"clan-ship", id:"avp-clan-mothership", label:"Vaisseau-mère du clan",
@@ -308,6 +321,11 @@ function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       stat("role", "Spécialité", real?.label ?? null, "", real ? "runtime" : "missing"),
       stat("bond", "Lien personnel", companion?.bond ?? null, "/100", companion ? "runtime" : "missing"),
       stat("condition", "État", companion?.condition ?? null, "", companion ? "runtime" : "missing"),
+      stat("kennelUsed", "Places occupées au chenil", hounds.hounds.length, "/12", "runtime"),
+      stat("kennelRemaining", "Places disponibles", Math.max(0, HOUNDS_MAX_V147 - hounds.hounds.length), "places", "runtime"),
+      stat("activeHound", "Sélectionné pour la prochaine sortie",
+        companion ? (houndHasActive(hounds.activeHoundId, companion.id) ? "oui" : "non") : null, "",
+        companion ? "runtime" : "missing"),
       stat("obedience", "Obéissance avancée", null, "/100", "design-only"),
       stat("stamina", "Endurance individuelle", null, "/100", "design-only"),
       stat("genetics", "Patrimoine ADN", null, "traits", "design-only"),
@@ -346,6 +364,7 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       const attack = field ? EXPEDITION_MEMBER_ATTACK[field.id] : null;
       const crew = CLAN_SHIP_RECRUITS.find(member => member.id === def.id);
       const member = occupants.find(member => member.id === def.id);
+      const contact = residence.state?.contacts.find(item => item.id === def.id);
       const tier = isCadet ? 1 : crew ? 3 : field ? 2 : 2;
       const stats = [
         stat("health","Points de vie en chasse",health,"PV",health !== null?"runtime":"missing"),
@@ -356,6 +375,13 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         stat("quarter","Quartier",member?.installation?.module??null,"",member?"runtime":"missing"),
         stat("role","Spécialisation",crew?.role??def.role,"","source-catalogue"),
         stat("crew-effect","Effet de poste",crew?.effect??null,"",crew?"runtime":"missing"),
+        stat("contactStage", "État du contact personnel", contact?.stage ?? null, "", contact ? "runtime" : "missing"),
+        stat("preparations", "Étapes de formation", contact?.step ?? null, "étapes", contact ? "runtime" : "missing"),
+        stat("contracts", "Contrats préalables", crew?.requiredContractIds.join(" ; ") ?? null, "", crew ? "source-catalogue" : "missing"),
+        stat("contractsReady", "Contrats de clan achevés", crew && clan.status === "valid"
+          ? (crew.requiredContractIds.every(id => clan.state?.completedContracts.some(receipt => receipt.contractId === id)) ? "oui" : "non") : null, "",
+          crew && clan.status === "valid" ? "runtime" : "missing"),
+        stat("deployment", "Mission en cours", member?.deployment?.missionId ?? null, "", member?.deployment ? "runtime" : "missing"),
         stat("experience","Expérience et progression individuelle",null,"XP","design-only"),
         stat("loyalty","Niveau de loyauté",null,"/100","design-only"),
         stat("weaponMastery","Maîtrise des armes",null,"/100","design-only"),
@@ -414,6 +440,9 @@ function houseProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         stat("unboundedChest","Coffre à emplacement illimité","oui","", "source-catalogue"),
         stat("occupied","Meubles originaux installés",occupied,"objets", "runtime"),
         stat("respect","Respect dans la communauté",respect,"/100","runtime"),
+        stat("requiredRank", "Rang minimal d'habitation", house.minimumRank, "", "source-catalogue"),
+        stat("rights", "Droit local confirmé", owned ? "oui" : "non", "", "runtime"),
+        stat("activeHome", "Résidence principale", residence?.activeResidenceId === house.id ? "oui" : "non", "", "runtime"),
         stat("inhabit","Seuil pour habiter",house.respect.inhabit,"/100","source-catalogue"),
         stat("furnish","Seuil pour meubler",house.respect.furnish,"/100","source-catalogue"),
         stat("receive","Seuil pour recevoir",house.respect.receive,"/100","source-catalogue"),
