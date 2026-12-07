@@ -2395,6 +2395,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const elderRiteAvailable = useCallback(() => sessionAliveRef.current &&
     saveRef.current.createdAt === entry.ownerCreatedAt && screen === "clan-chronicle" &&
     gameFocusedV89 && !settingsOpen && !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy &&
+    !pendingTemporalRouteRefV1.current && !pendingTemporalProgressionRefV1.current &&
     !resumableHunt && !activeHuntSessionRef.current,
   [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
     resumableHunt, screen, settingsOpen]);
@@ -6095,7 +6096,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       )}
 
       {screen === "clan-chronicle" && (
-        <section className="screen panel-screen" inert={settingsOpen}>
+        <section className="screen panel-screen" inert={settingsOpen || temporalDecisionOpen}>
           <div className="screen-safe">
             <Suspense fallback={<DeferredGameScreen />}>
               <ClanChroniclePanel save={save} onGameReserveV66={openGameReserveV66} onClose={() => go(chronicleReturnScreen)}
@@ -6103,7 +6104,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   blocked={reserveSurveyAccess(save, mainMenuBrowserShipContextV81(save))}
                   disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt} />}
                 onQuatzaCommand={onQuatzaCommand} onBloodedTempleCommand={onBloodedTempleCommandV174} onEliteRecognitionCommand={onEliteRecognitionCommandV174} onMaskCeremony={onQuatzaMaskCeremony}
-                quatzaSuspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || !gameFocusedV89}
+                quatzaSuspended={settingsOpen || temporalDecisionOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt || !gameFocusedV89}
                 onPassageCommand={onElderPassageCommand} onMentoringCommand={onElderMentoringCommand} onAssemblyCommand={onElderAssemblyCommand} onMasteryCommand={onEliteMasteryCommand}
                 onOpenCradle={campaignSaveBusy || archiveTransferBusy || archiveRecoveryIssue || resumableHunt
                   ? undefined : () => go("buried-cradle-briefing")} />
@@ -6743,7 +6744,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       {screen === "map" && (
         <Suspense fallback={<DeferredGameScreen />}>
           <GalaxyMapPanel
-            suspended={settingsOpen || trophyWorkshop !== null || spaceTravelFightingV1 ||
+            suspended={settingsOpen || temporalDecisionOpen || trophyWorkshop !== null || spaceTravelFightingV1 ||
               !!save.spaceRoutesV159?.spaceHuntsV4?.active}
             missionProgress={save.missionProgress}
             selectedShipId={selectedShipId}
@@ -6756,7 +6757,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               save.warpEpochsV165.activeTripBranchId === "warp-tantalus-2204" ? 2204 : confirmedMainlineYearV1(save)}
             routeContact={spaceTravelContactV1}
             routeContactBoardingBlocked={!!spaceTravelUnsettledV1 || spaceTravelFightingV1 ||
-              settingsOpen || !!archiveRecoveryIssue || archiveTransferBusy || campaignSaveBusy}
+              temporalDecisionOpen || settingsOpen || !!archiveRecoveryIssue || archiveTransferBusy || campaignSaveBusy}
             onEngageRouteContact={spaceTravelContactV1
               ? () => { if (!spaceTravelUnsettledV1 && !spaceTravelFightingV1 &&
                     !settingsOpen && !archiveTransferBusy && !campaignSaveBusy && !archiveRecoveryIssue)
