@@ -236,6 +236,9 @@ import {
   normalizePreyContinuityV1, preyContinuityFromContactV1, preyContinuityEnabledV1, preyEncounterPositionV1,
   stepPreyFlightV1, validPreyFlightV1, type PreyContinuityV1, type PreyFlightV1,
 } from "./systems/huntPreyContinuityV1";
+import {
+  intersectorRouteForPreyR4, lastSeenPreyAfterRouteR4, preySectorLabelR4,
+} from "./systems/huntPreyIntersectorR4";
 import { drawMudFootstep, drawWorldHazard } from "./worldHazardRendering";
 import { drawAcheronRefraction } from "./acheronRefraction";
 import { canReadHeritageFieldMarkerV152, heritageFieldMarkerV152, type HeritageFieldMarkerV152 } from "./systems/heritageFieldV152";
@@ -1956,7 +1959,15 @@ function makeGameState(
   if (oldPrey) {
     // The target stays the SAME individual in the SAME authored world;
     // a flight relocates its patrol, never invents an off-world spawn.
-    state.boss.x = preyEncounterPositionV1(oldPrey, state.boss.patrolLeft, state.boss.patrolRight);
+    state.boss.x = oldPrey.lastSeenR4?.worldX ??
+      preyEncounterPositionV1(oldPrey, state.boss.patrolLeft, state.boss.patrolRight);
+    if (oldPrey.lastSeenR4) {
+      // This is the exact authored neighbouring sector, not a new instance.
+      // Extend the actor's existing movement corridor to include it, otherwise
+      // a subsequent knockback would snap the body back to the old arena.
+      state.boss.patrolLeft = Math.min(state.boss.patrolLeft, state.boss.x - 70);
+      state.boss.patrolRight = Math.max(state.boss.patrolRight, state.boss.x + 70);
+    }
     state.boss.y = state.world.floorY - state.boss.height - oldPrey.floorOffset;
     state.boss.knockbackRestY = state.boss.y;
     state.boss.lastTrackX = state.boss.x;
@@ -3408,11 +3419,17 @@ function currentObjective(
     }
   }
   if (state.preyFlightV1?.phase === "warning" || state.preyFlightV1?.phase === "running") {
+    const pursuitSector = state.preyFlightV1.routeR4
+      ? preySectorLabelR4(state.preyFlightV1.routeR4.toScreenId) : null;
     return {
-      title: "Cible Apex : fuite imminente",
+      title: pursuitSector ? `Poursuite · ${pursuitSector}` : "Cible Apex : fuite imminente",
       detail: state.preyFlightV1.phase === "warning"
-        ? "La proie blessée cherche une sortie. Prépare une interception avant qu'elle ne parte."
-        : "La proie court vers la limite de l'arène. Rattrape-la ou elle laissera une piste pour la prochaine chasse.",
+        ? pursuitSector
+          ? `La cible s'apprête à passer de secteur en secteur. Intercepte-la avant ${pursuitSector}.`
+          : "La proie blessée cherche une sortie. Prépare une interception avant qu'elle ne parte."
+        : pursuitSector
+          ? `Suis les véritables traces de la cible vers ${pursuitSector}. Elle reste vulnérable jusqu'au dernier passage.`
+          : "La proie court vers la limite de l'arène. Rattrape-la ou elle laissera une piste pour la prochaine chasse.",
     };
   }
   if (state.phase === "tracking") {
@@ -3748,6 +3765,9 @@ function resultFor(
         targetId: mission.trophy.id, sourceAttempt: extractedAttempt,
         active: state.boss.active, alive: state.boss.alive,
         escaped: state.preyFlightV1?.phase === "escaped",
+        ...(state.preyFlightV1?.phase === "escaped" && state.preyFlightV1.routeR4
+          ? { lastSeenR4: lastSeenPreyAfterRouteR4(state.preyFlightV1.routeR4, state.boss.x) }
+          : {}),
         health: state.boss.health, maxHealth: state.boss.maxHealth,
         x: state.boss.x, patrolLeft: state.boss.patrolLeft, patrolRight: state.boss.patrolRight,
         floorOffset: Math.max(0, state.world.floorY - state.boss.y - state.boss.height),
@@ -9394,7 +9414,11 @@ function updateObjectiveFlow(
       "objective",
       scanObjective?.id ?? null,
     );
-    announce(state, `${mission.targetName} peut désormais être pisté.`, 4, "narrative");
+    const rememberedSector = state.preyPreviousV1?.lastSeenR4
+      ? preySectorLabelR4(state.preyPreviousV1.lastSeenR4.sectorId) : null;
+    announce(state, rememberedSector
+      ? `Piste retrouvée : ${mission.targetName} a été suivi vers ${rememberedSector}.`
+      : `${mission.targetName} peut désormais être pisté.`, 4, "narrative");
   }
 
   if (state.phase !== "target") return;
@@ -11181,8 +11205,23 @@ function updateBoss(
     healthFraction: boss.health / boss.maxHealth,
     x: boss.x, left: boss.patrolLeft, right: boss.patrolRight,
     speed: boss.moveSpeed, deltaSeconds: delta,
+    // Only Vey has a reviewed, on-foot link in the existing world-screen graph.
+    // Cryostalker retains its R3 escape until a distinct geological route exists.
+    routeR4: state.preyFlightV1 ? null :
+      intersectorRouteForPreyR4(mission.id, boss.x + boss.width / 2),
   });
   state.preyFlightV1 = preyFlight.state;
+  if (preyFlight.started && preyFlight.state?.routeR4) {
+    const targetX = preyFlight.state.routeR4.destinationX;
+    boss.patrolLeft = Math.min(boss.patrolLeft, targetX - 60);
+    boss.patrolRight = Math.max(boss.patrolRight, targetX + 60);
+  }
+  if (preyFlight.crossedSectorR4 && preyFlight.state?.routeR4) {
+    const destination = preySectorLabelR4(preyFlight.state.routeR4.toScreenId) ??
+      preyFlight.state.routeR4.toScreenId;
+    announce(state, `La cible franchit le passage vers ${destination}. Suis ses empreintes !`,
+      4, "narrative");
+  }
   if (preyFlight.started) announce(state,
     mission.id === "jungle-vey"
       ? "La commandante cherche une issue : intercepte sa retraite avant le périmètre."
