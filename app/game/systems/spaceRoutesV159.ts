@@ -26,6 +26,10 @@ import {
 } from './galaxySurveyV1';
 import { GALAXY_SYSTEM_REGISTRY } from '../galaxyRegistry';
 import {
+  readShipBoardingClosuresV9,
+  type ShipBoardingClosureJournalV9,
+} from './shipBoardingAftermathV9';
+import {
   actStationPortV6, createStationPortJournalV6, readStationPortV6, stationPortSpecV6,
   type StationPortJournalV6, type StationPortActionV6, type StationPortContextV6,
 } from './spaceStationPortV6';
@@ -269,6 +273,8 @@ export interface SpaceRoutesStateV159 {
   spaceHuntsV4?: SpaceHuntJournalV4;
   /** Live station dock/room and non-repeatable vendor receipts. */
   stationPortV6?: StationPortJournalV6;
+  /** Additive record of authentic route-boardings (not ship ownership). */
+  boardingClosuresV9?: ShipBoardingClosureJournalV9;
 }
 
 export function createSpaceRoutesV159(ownerCreatedAt: string): SpaceRoutesStateV159 {
@@ -338,7 +344,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         ...(Object.hasOwn(raw, 'trafficWatchV3') ? ['trafficWatchV3'] : []),
         ...(Object.hasOwn(raw, 'stationReconV3') ? ['stationReconV3'] : []),
         ...(Object.hasOwn(raw, 'spaceHuntsV4') ? ['spaceHuntsV4'] : []),
-        ...(Object.hasOwn(raw, 'stationPortV6') ? ['stationPortV6'] : [])]) ||
+        ...(Object.hasOwn(raw, 'stationPortV6') ? ['stationPortV6'] : []),
+        ...(Object.hasOwn(raw, 'boardingClosuresV9') ? ['boardingClosuresV9'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
@@ -371,6 +378,10 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       !record(raw.location) || raw.location.kind !== 'system' ||
       spaceHuntsV4.active.systemId !== raw.currentSystemId)) return invalid;
   const sequence = Number(raw.tripSequence);
+  const boardingClosuresV9 = Object.hasOwn(raw,'boardingClosuresV9')
+    ? readShipBoardingClosuresV9(raw.boardingClosuresV9,sequence)
+    : null;
+  if(Object.hasOwn(raw,'boardingClosuresV9')&&!boardingClosuresV9)return invalid;
   const tripIdValid = (id: unknown): id is string => typeof id === 'string' &&
     /^voyage-v159-[1-9][0-9]*$/.test(id) && Number(id.slice('voyage-v159-'.length)) <= sequence;
   const w3S18Passage = readW3S18Passage(raw.w3S18Passage, spaceTripIdV159(sequence + 1), raw.currentSystemId);
@@ -449,6 +460,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     ...(stationReconV3 ? { stationReconV3 } : {}),
     ...(spaceHuntsV4 ? { spaceHuntsV4 } : {}),
     ...(stationPortV6 ? { stationPortV6 } : {}),
+    ...(boardingClosuresV9 ? { boardingClosuresV9 } : {}),
   } };
 }
 export const normalizeSpaceRoutesV159 = (raw: unknown, ownerCreatedAt: string) =>
