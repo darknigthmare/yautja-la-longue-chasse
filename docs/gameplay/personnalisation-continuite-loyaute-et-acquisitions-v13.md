@@ -7,7 +7,7 @@
 ## 1. Ce que V13 livre réellement
 
 - Le service en lecture seule **historicalCompanionDeadlinesV13.ts** exploite exclusivement les arrivées spatiales achevées du journal V159, le registre des résidents, le roster et les reçus de loyauté. Un nom de film connu mais non recruté ne devient jamais un compagnon perdu.
-- Il sépare **actif**, **reconnaissance acceptée**, **accord suspendu**, **archives après départ** ; ne confond pas un recrutement et une propriété matérielle.
+- Il sépare **actif**, **reconnaissance acceptée**, **accord suspendu**, **départ historique restant à réconcilier sur une ancienne sauvegarde**, **archives après départ** ; ne confond pas un recrutement et une propriété matérielle.
 - Il calcule le **nombre d'arrivées principales** avant le seuil, jamais un nombre de jours ou de minutes ; il signale le prochain franchissement sans créer un voyage, une permission ou une récompense.
 - Il lit l'étape de loyauté 0 à 6, le débrief en attente, la prochaine vraie mission de terrain et l'épilogue déjà consigné. Les missions originales cinématiques de la bible ne sont pas inventées par ce calcul.
 - Les **quartiers des compagnons** montrent ce préflight ; la **boîte de confirmation V12** indique dorénavant les chapitres encore à terminer, la chasse suivante et le débrief prioritaire.
