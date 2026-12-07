@@ -14,6 +14,7 @@ import { inspectClanHullProject } from "./clanHullProjectV171";
 import { tribunalAccessV147 } from "./honorTribunalV147";
 import { galacticChronologyV1 } from "./galacticChronologyV1";
 import { historicalYoungBloodV1 } from "./historicalYoungBloodsV1";
+import { inspectExpeditionRoster } from "./planetInsertion";
 
 /**
  * Read-only summary of EXISTING ownership and recruitment authorities.
@@ -47,6 +48,7 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
   const result: OwnershipRowV1[] = [];
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
   const campaignYear = galacticChronologyV1(save).year;
+  const fieldRoster = inspectExpeditionRoster(save.expeditionRoster, save.createdAt).state;
   // A forged or future companion ledger must not mint a human/animal recruit.
   if (residence.status === "valid" || residence.status === "absent") {
     for (const definition of COMPANION_RESIDENCE_DEFINITIONS) {
@@ -57,8 +59,11 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       const historical = historicalYoungBloodV1(definition.id);
       const departed = !!historical && campaignYear !== null && campaignYear >= historical.fateYear;
       const inactive = departed || member?.relation === "suspended";
+      const fieldMember = fieldRoster?.members.find(entry => entry.id === definition.id);
       const state = departed ? "Archive de chasse · départ filmique enregistré"
         : member?.relation === "suspended" ? "Accord suspendu"
+        : fieldMember?.availability === "missing" ? "Disparu en mission · récupération nécessaire"
+        : fieldMember?.availability === "recovering" ? "Blessé · soins avant nouveau départ"
         : member?.deployment ? "En mission" : member?.installation ? "Quartier installé" : "En réserve";
       const location = member?.installation
         ? (member.installation.host.kind === "clan" ? "Clan Ship" : shipForId(member.installation.host.shipId).name)
