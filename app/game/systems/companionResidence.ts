@@ -396,6 +396,10 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
         used.add(receipt.missionId + ':' + receipt.encounterRun);
       }
       if (arc.status === 'awaiting-debrief' && arc.lastChoiceId !== null) return invalid;
+      if (arc.status === 'pledged' && arc.lastChoiceId !== 'pledged' ||
+          arc.status === 'independent' && arc.lastChoiceId !== 'independent' ||
+          arc.status === 'active' && (arc.chapterIndex === 0 ? arc.lastChoiceId !== null : arc.lastChoiceId !== 'respect'))
+        return invalid;
       loyalty.push(JSON.parse(JSON.stringify(arc)) as LoyaltyArcV1);
     }
   }
@@ -505,6 +509,20 @@ export function evaluateCompanionResidenceCampaign(state: CompanionResidenceStat
           member.assignment.shipId !== member.deployment.shipId || partner?.assignedShipId !== member.deployment.shipId ||
           partner.availability !== 'ready')
         return { allowed: false, reason: 'Le déploiement doit appartenir à la tentative et à la coque réellement engagées.' };
+    }
+  }
+  // Serialized dialogue text cannot manufacture a completed loyalty arc.
+  // Every recorded field receipt must refer to an earlier genuinely completed
+  // campaign attempt. The original owner of mission progression stays SaveGame.
+  for (const arc of state.loyalty ?? []) {
+    const recruit = state.contacts.find(contact => contact.id === arc.id);
+    if (!recruit || recruit.stage !== 'recruited')
+      return { allowed:false, reason:'Un allié sans accord ne peut avoir de serment personnel.' };
+    for (const receipt of arc.receipts) {
+      const progress = save.missionProgress?.[receipt.missionId];
+      if (!progress || progress.status !== 'completed' ||
+          progress.attempts <= receipt.encounterRun || progress.completions < 1)
+        return { allowed:false, reason:'La chasse personnelle doit correspondre à une progression de campagne authentique.' };
     }
   }
   for (const contact of state.contacts) {
