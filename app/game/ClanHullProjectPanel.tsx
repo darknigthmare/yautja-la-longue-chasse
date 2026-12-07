@@ -2,7 +2,7 @@ import { useState } from "react";
 import ClanHullExteriorV172 from "./ClanHullExteriorV172";
 import type { SaveGame } from "./types";
 import type { ClanShipRoomId } from "./systems/clanShipDocking";
-import type { ClanShipNpcId } from "./systems/clanShipOperations";
+import { CLAN_SHIP_RECRUITS, type ClanShipNpcId } from "./systems/clanShipOperations";
 import {
   CLAN_HULL_CONTACTS, CLAN_HULL_PLEDGE_LABELS, inspectClanHullProject,
   type ClanHullPledgeV171, type ClanHullProjectCommandV171, type ClanHullProjectResponseV171,
@@ -22,12 +22,30 @@ export default function ClanHullProjectPanel({ save, roomId, crewFocus, onAction
   const [exteriorOpen, setExteriorOpen] = useState(false);
   const state = inspectClanHullProject(save.clanHullProjectV171, save.createdAt).state;
   const current = CLAN_HULL_CONTACTS.find(entry => entry.roomId === roomId && entry.id === crewFocus);
+  const operations = save.clanShipOperations?.ownerCreatedAt === save.createdAt ? save.clanShipOperations : null;
+  const residence = save.companionResidence?.ownerCreatedAt === save.createdAt ? save.companionResidence : null;
+  const recruited = new Set(operations?.recruitedNpcIds ?? []);
+  const crewAtClanPost = new Set((residence?.members ?? []).filter(member =>
+    member.installation?.host.kind === "clan" && member.relation === "active" && member.deployment === null
+  ).map(member=>member.id));
   const select = (pledge: ClanHullPledgeV171) => setMessage(onAction({
     type: "pledge", pledge, expectedRevision: state?.revision ?? 0,
   }).message);
 
   return <section className={styles.lore} aria-labelledby="clan-hull-project-title" data-clan-hull-project>
     <h3 id="clan-hull-project-title">La coque d’un groupe</h3>
+    <details data-clan-crew-rights>
+      <summary>Rôles, recrues et postes du Clan Ship · {recruited.size}/{CLAN_SHIP_RECRUITS.length} accords</summary>
+      <p>Un accord ne crée pas de quartier. Les spécialités et avantages exigent une présence physique et une affectation reconnue.</p>
+      <ul>{CLAN_SHIP_RECRUITS.map(member=><li key={member.id} data-clan-crew-readiness={member.id}>
+        <strong>{member.name}</strong> · {member.role} :
+        {!recruited.has(member.id)?" contrat de recrutement à accomplir":
+          crewAtClanPost.has(member.id)?" présent au quartier clanique, sous réserve de disponibilité opérationnelle":
+            " recruté, mais sans poste clanique disponible confirmé"}
+        <small> · Conditions : {member.requiredContractIds.join(", ")}</small>
+      </li>)}</ul>
+      <button type="button" onClick={onContracts}>Ouvrir les contrats et affectations du clan</button>
+    </details>
     {state && roomId === "hangar" && exteriorOpen && !state.exteriorSurvey ? <ClanHullExteriorV172
       key={state.ownerCreatedAt + ":" + state.hullInstanceId} onClose={() => setExteriorOpen(false)}
       onReturn={survey => {
