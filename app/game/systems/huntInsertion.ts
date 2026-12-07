@@ -230,6 +230,9 @@ export interface CompanionStepInput {
   enemyBrains?: Readonly<Record<string, Pick<AiBrain, 'mode' | 'lostContactSeconds'>>>;
   /** Destroyed covers have already been removed by the owning simulation. */
   covers?: WorldBlueprint['covers'];
+  /** Six-chapter pledge, frozen for the active hunt. A cosmetic preset or
+   * mere recruitment does NOT grant this support bonus. */
+  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>;
   extracting: boolean;
   boardingProgress?: number;
 }
@@ -389,7 +392,8 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
       const attack = EXPEDITION_MEMBER_ATTACK[member.id];
       member.attackCooldown = attack.cooldown;
       member.attackFlash = .18;
-      strikes.push({ memberId: member.id, enemyId: target.id, damage: attack.damage });
+      const loyaltyBonus = input.loyaltyPledgedIds?.has(member.id) ? 2 : 0;
+      strikes.push({ memberId: member.id, enemyId: target.id, damage: attack.damage + loyaltyBonus });
     }
   }
   return strikes;
