@@ -67,6 +67,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
         backward: held("ArrowLeft") || held("KeyQ") || held("KeyA") || held("backward") || axis < -0.45 || !!pad?.buttons[14]?.pressed,
         sprint: held("ShiftLeft") || held("ShiftRight") || held("sprint") || !!pad?.buttons[7]?.pressed,
         interact: held("KeyE") || held("Space") || held("interact") || !!pad?.buttons[0]?.pressed,
+        cloak: held("KeyC") || held("cloak") || !!pad?.buttons[4]?.pressed,
       };
       if (input.forward !== input.backward) setFacing(input.forward ? 1 : -1);
       setState(previous => stepBoardingEscapeV2(previous, input, dt));
@@ -129,7 +130,9 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       </div>}
     </div>
     <div className={styles.escapeStats}>
-      <span>Combinaison : {state.integrity}%</span>
+      <span>État du chasseur : {state.integrity}%</span>
+      <span>Camouflage : {state.energyPercent}% {state.cloaked ? "· actif" : ""}</span>
+      <span>Alertes réelles de l'équipage : {state.hostileAlerts}</span>
       <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
       <span>{sabotage ? "Sabotage : " + (state.method === "overload" ? "Surcharge immédiate" :
         state.method === "delayed" ? "Surcharge différée" : "Charges de démolition") : "Retour normal · sans explosion"}</span>
@@ -146,7 +149,7 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
           {pending.kind === "steam" ? "〰" : "⛨"}
         </div>
       )}
-      <div className={styles.escapeRig} data-moving={moving}>
+      <div className={styles.escapeRig} data-moving={moving} data-cloaked={state.cloaked}>
         <Suspense fallback={<span className={styles.escapeRigFallback}>Chasseur</span>}>
           <HunterRigPreview appearance={appearance} armorId={loadout.armorId} weaponIds={loadout.weaponIds}
             gearIds={loadout.gearIds} size={124} pose={moving ? "run" : "idle"}
@@ -173,7 +176,9 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     <div className={styles.escapeEvent} role="status">
       <strong>{blockingHazard ? blockingHazard.label + " · Maintenir Interaction pour dégager le passage." :
         pending?.kind === "steam" && Math.abs(pending.at - state.progress) < 150 ?
-          "Attention : vapeur brûlante dans la coursive." : "Direction : sas d'amarrage du chasseur."}</strong>
+          "Attention : vapeur brûlante dans la coursive." :
+        pending?.kind === "sentry" && Math.abs(pending.at - state.progress) < 180 ?
+          "Tourelle armée : maintien du camouflage recommandé." : "Direction : sas d'amarrage du chasseur."}</strong>
       <p>{state.event}</p>
       {blockingHazard && <progress aria-label="Ouverture du passage" value={state.cuttingSeconds} max={blockingHazard.holdSeconds} />}
     </div>
@@ -182,9 +187,12 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       <button type="button" {...hold("forward")}>Courir vers le sas · D / →</button>
       <button type="button" {...hold("sprint")}>Sprint · Maj</button>
       <button type="button" {...hold("interact")}>Forcer / pirater · E</button>
+      <button type="button" {...hold("cloak")}>Camouflage · C</button>
     </div>
     <p className={styles.escapeHelp}>Maintiens D ou → pour avancer, Maj pour sprinter, E près d'une porte pour l'ouvrir.
-      Manette : stick horizontal, gâchette droite, A pour interagir. Les touches tactiles se maintiennent.
+      Manette : stick horizontal, gâchette droite, A pour interagir, LB pour se camoufler.
+      Maintiens C pour traverser une tourelle en restant invisible, mais conserve suffisamment d'énergie.
+      Les touches tactiles se maintiennent.
       Le chrono se suspend si la fenêtre n'est plus active.</p>
   </section>;
 }

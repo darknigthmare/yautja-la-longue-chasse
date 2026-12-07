@@ -9,7 +9,7 @@ export type BoardingApproachV2 = "stealth" | "assault";
 export type BoardingDepartureV2 = "leave" | "claim" | "sabotage";
 export type BoardingSabotageV2 = "overload" | "charges" | "delayed";
 export type BoardingEscapeStatusV2 = "running" | "docked" | "lost";
-export type BoardingHazardKindV2 = "bulkhead" | "security" | "steam";
+export type BoardingHazardKindV2 = "bulkhead" | "security" | "steam" | "sentry";
 
 export interface BoardingEscapeDeckV2 {
   kind: string;
@@ -37,6 +37,9 @@ export interface BoardingEscapeStateV2 {
   distance: number;
   progress: number;
   integrity: number;
+  energyPercent: number;
+  cloaked: boolean;
+  hostileAlerts: number;
   cuttingSeconds: number;
   secondsTotal: number;
   secondsLeft: number;
@@ -47,6 +50,9 @@ export interface BoardingEscapeInputV2 {
   backward?: boolean;
   sprint?: boolean;
   interact?: boolean;
+  /** Hold cloak to slip past alert-activated automated sentries; consumes
+   * the real wrist energy available at the hunt exit. */
+  cloak?: boolean;
 }
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
 
@@ -54,6 +60,7 @@ const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(
 export function prepareBoardingEscapeV2(
   decks: readonly ShipBoardingDeckV1[], seed: number,
   method: BoardingSabotageV2, approach: BoardingApproachV2, hostileAlerts = 0,
+  vitals?: { health: number; maxHealth: number; energy: number; maxEnergy: number },
 ): BoardingEscapeStateV2 {
   if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
     throw new Error("An escape needs a complete, valid boarding-deck route.");
@@ -71,16 +78,19 @@ export function prepareBoardingEscapeV2(
   for (let index = 1; index < route.length - 1; index += 1) {
     const deck = route[index];
     const hash = (Math.imul((seed | 0) ^ (index * 7117), 2654435761) >>> 0);
-    const kind: BoardingHazardKindV2 = hash % 3 === 0 ? "steam" : hash % 2 === 0 ? "security" : "bulkhead";
+    const kind: BoardingHazardKindV2 =
+      hostileAlerts > 0 && hash % 5 === 3 ? "sentry" :
+      hash % 3 === 0 ? "steam" : hash % 2 === 0 ? "security" : "bulkhead";
     hazards.push({
       id: "deck-" + index,
       at: Math.round((deck.from + deck.to) / 2),
       kind,
       label: kind === "bulkhead" ? "Cloison de confinement" :
-        kind === "security" ? "Verrou de sécurité" : "Conduite de vapeur rompue",
+        kind === "security" ? "Verrou de sécurité" :
+        kind === "sentry" ? "Tourelle de sécurité en alerte" : "Conduite de vapeur rompue",
       holdSeconds: kind === "security" ? (approach === "stealth" ? 1.1 : 2.1) :
         kind === "bulkhead" ? 1.4 : 0,
-      damage: kind === "steam" ? 17 : 0,
+      damage: kind === "steam" ? 17 : kind === "sentry" ? 22 : 0,
     });
   }
   // Authentic crew reactions are driven by raised HuntCanvas alerts. A silent
@@ -95,14 +105,29 @@ export function prepareBoardingEscapeV2(
       if (hazard.kind === "security") hazard.holdSeconds = Math.min(4, hazard.holdSeconds + Math.min(hostileAlerts, 4) * .35);
     }
   }
+  // Sabotage is not just a duration toggle: a critical reactor overload
+  // ruptures additional pipes on the engine/bridge path.
+  if (method === "overload") {
+    const engine = route.find(deck => deck.kind === "engine-room" || deck.kind === "bridge");
+    if (engine) hazards.push({
+      id: "reactor-seal", at: Math.round((engine.from + engine.to) / 2 + 120),
+      kind: "steam", label: "Condensat du réacteur surchargé", holdSeconds: 0, damage: 12,
+    });
+  }
+  hazards.sort((a, b) => a.at - b.at);
   const methodFactor: Record<BoardingSabotageV2, number> = {
     overload: 0.86, charges: 1, delayed: 1.36,
   };
   const secondsTotal = Math.ceil((48 + distance / 360 * 1.6) * methodFactor[method] +
     (approach === "stealth" ? 8 : 0));
+  const integrity = vitals && Number.isFinite(vitals.health) && vitals.maxHealth > 0
+    ? clamp(Math.round(vitals.health / vitals.maxHealth * 100), 0, 100) : 100;
+  const energyPercent = vitals && Number.isFinite(vitals.energy) && vitals.maxEnergy > 0
+    ? clamp(Math.round(vitals.energy / vitals.maxEnergy * 100), 0, 100) : 100;
   return {
     status: "running", approach, method, mission: "sabotage", route, hazards, cleared: [],
-    distance, progress: 0, integrity: 100, cuttingSeconds: 0,
+    distance, progress: 0, integrity, energyPercent, cloaked: false,
+    hostileAlerts: Math.max(0, Math.min(10000, Math.floor(hostileAlerts) || 0)), cuttingSeconds: 0,
     secondsTotal, secondsLeft: secondsTotal,
     event: "La surcharge est armée. Rejoins le sas où attend ton navire.",
   };
@@ -113,12 +138,13 @@ export function prepareBoardingEscapeV2(
  * the route unlocked. No phantom explosion timer or reactor hazards are added. */
 export function prepareBoardingReturnV2(
   decks: readonly ShipBoardingDeckV1[], seed: number, approach: BoardingApproachV2, hostileAlerts = 0,
+  vitals?: { health: number; maxHealth: number; energy: number; maxEnergy: number },
 ): BoardingEscapeStateV2 {
-  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts);
+  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals);
   return {
     ...planned, mission: "return", method: "none", secondsTotal: 0, secondsLeft: 0,
     hazards: (approach === "assault" || hostileAlerts > 0)
-      ? planned.hazards.filter(hazard => hazard.kind === "security" || hazard.kind === "bulkhead") : [],
+      ? planned.hazards.filter(hazard => hazard.kind === "security" || hazard.kind === "bulkhead" || hazard.kind === "sentry") : [],
     event: "La chasse est accomplie. Retraverse les ponts et rejoins le sas d'amarrage.",
   };
 }
@@ -143,16 +169,23 @@ export function stepBoardingEscapeV2(
   const speed = input.sprint ? 365 : 235;
   let progress = clamp(state.progress + direction * speed * dt, 0, state.distance);
   let integrity = state.integrity;
+  const energyPercent = clamp(state.energyPercent + (input.cloak ? -dt * 22 : dt * 7), 0, 100);
+  const cloaked = !!input.cloak && energyPercent > 0;
   let cuttingSeconds = 0;
   let event = state.event;
   const cleared = [...state.cleared];
   for (const hazard of state.hazards) {
     if (cleared.includes(hazard.id)) continue;
-    if (hazard.kind === "steam") {
+    if (hazard.kind === "steam" || hazard.kind === "sentry") {
       if (state.progress < hazard.at && progress >= hazard.at) {
-        integrity = Math.max(0, integrity - hazard.damage);
+        if (hazard.kind === "steam" || !cloaked) {
+          integrity = Math.max(0, integrity - hazard.damage);
+          event = hazard.kind === "steam" ? "Vapeur brûlante : protection endommagée." :
+            "Une tourelle de bord détecte le chasseur : protection touchée.";
+        } else {
+          event = "Camouflage maintenu : tourelle évitée sans déclencher le tir.";
+        }
         cleared.push(hazard.id);
-        event = "Vapeur brûlante : protection endommagée.";
       }
       continue;
     }
@@ -170,11 +203,11 @@ export function stepBoardingEscapeV2(
       break;
     }
   }
-  if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared,
+  if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked,
     status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
   if (progress >= state.distance) return { ...state, secondsLeft, integrity, progress: state.distance,
-    cleared, cuttingSeconds: 0, status: "docked", event: "Sas atteint. Le chasseur remonte à bord." };
-  return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, event };
+    cleared, energyPercent, cloaked, cuttingSeconds: 0, status: "docked", event: "Sas atteint. Le chasseur remonte à bord." };
+  return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked, event };
 }
 
 /**

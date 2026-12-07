@@ -102,3 +102,27 @@ test("normal extraction and claiming require walking back but never invent an ex
     assert.equal(state.secondsLeft, 0);
   }
 });
+
+test("real end-of-hunt health and energy are never magically restored on boarding return", () => {
+  const vitals = { health: 23, maxHealth: 100, energy: 15, maxEnergy: 100 };
+  const initial = m.prepareBoardingEscapeV2(DECKS, 101, "charges", "assault", 2, vitals);
+  assert.equal(initial.integrity, 23);
+  assert.equal(initial.energyPercent, 15);
+  assert.equal(initial.hostileAlerts, 2);
+  assert.equal(initial.cloaked, false);
+  const running = m.stepBoardingEscapeV2(initial, { cloak: true }, .1);
+  assert.equal(running.cloaked, true);
+  assert.ok(running.energyPercent < initial.energyPercent);
+});
+test("security sentry respects cloak and still damages an uncloaked hunter", () => {
+  const first = m.prepareBoardingEscapeV2(DECKS, 42, "charges", "assault", 5);
+  const gate = { id: "sentry-test", at: 30, kind: "sentry", label: "Tourelle",
+    holdSeconds: 0, damage: 22 };
+  const initial = { ...first, hazards: [gate], secondsLeft: 500, secondsTotal: 500 };
+  const unmasked = m.stepBoardingEscapeV2(initial, { forward: true, sprint: true }, .1);
+  const masked = m.stepBoardingEscapeV2(initial, { forward: true, sprint: true, cloak: true }, .1);
+  assert.ok(unmasked.cleared.includes(gate.id));
+  assert.equal(unmasked.integrity, 78);
+  assert.equal(masked.integrity, 100);
+  assert.equal(masked.cloaked, true);
+});
