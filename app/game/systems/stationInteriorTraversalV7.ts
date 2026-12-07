@@ -76,6 +76,76 @@ function freeAtV7(point:StationWalkPointV7, obstacles:readonly StationObstacleV7
     point.x+r<=obstacle.x || point.x-r>=obstacle.x+obstacle.width ||
     point.y+r<=obstacle.y || point.y-r>=obstacle.y+obstacle.height);
 }
+/**
+ * Collision-aware assisted walking, never instantaneous room travel. The
+ * returned grid waypoints are walked through the same stationWalkStepV7
+ * collision solver as keyboard/touch movement. Every exit still requires a
+ * separate station-move action after reaching its doorway.
+ */
+export function stationWalkRouteV7(
+  origin:StationWalkPointV7,
+  destination:StationWalkPointV7,
+  obstacles:readonly StationObstacleV7[],
+):StationWalkPointV7[] {
+  const b=STATION_INTERIOR_BOUNDS_V7;
+  if(!Number.isFinite(origin.x)||!Number.isFinite(origin.y)||
+      !Number.isFinite(destination.x)||!Number.isFinite(destination.y))
+    return [];
+  const pitch=18;
+  const nx=Math.floor((b.right-b.left)/pitch)+1;
+  const ny=Math.floor((b.front-b.back)/pitch)+1;
+  const at=(i:number,j:number):StationWalkPointV7=>({
+    x:Math.min(b.right,b.left+i*pitch),
+    y:Math.min(b.front,b.back+j*pitch),
+  });
+  const id=(i:number,j:number)=>j*nx+i;
+  const grid:({point:StationWalkPointV7;i:number;j:number})[]=[];
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const point=at(i,j);
+    if(freeAtV7(point,obstacles))grid.push({point,i,j});
+  }
+  grid.sort((a,b)=>
+    Math.hypot(a.point.x-origin.x,a.point.y-origin.y)-
+    Math.hypot(b.point.x-origin.x,b.point.y-origin.y));
+  const initial=grid[0];
+  if(!initial)return [];
+  const cells=new Map(grid.map(cell=>[id(cell.i,cell.j),cell]));
+  const first=id(initial.i,initial.j);
+  const queue=[first];
+  const previous=new Map<number,number|null>([[first,null]]);
+  const directions=[[1,0],[-1,0],[0,1],[0,-1]];
+  let exit:number|null=null;
+  for(let cursor=0;cursor<queue.length&&cursor<nx*ny;cursor++){
+    const key=queue[cursor];
+    const cell=cells.get(key);
+    if(!cell)continue;
+    if(stationWalkNearV7(cell.point,destination,42)){
+      exit=key;break;
+    }
+    for(const [di,dj] of directions){
+      const i=cell.i+di,j=cell.j+dj;
+      if(i<0||i>=nx||j<0||j>=ny)continue;
+      const next=id(i,j);
+      if(previous.has(next)||!cells.has(next))continue;
+      previous.set(next,key);
+      queue.push(next);
+    }
+  }
+  if(exit===null)return [];
+  const path:StationWalkPointV7[]=[];
+  let node:number|null=exit;
+  while(node!==null){
+    const cell=cells.get(node);
+    if(!cell)return [];
+    path.push(cell.point);
+    node=previous.get(node)??null;
+  }
+  path.reverse();
+  // Avoid oscillating towards a nearly identical first grid cell.
+  if(path.length&&Math.hypot(path[0].x-origin.x,path[0].y-origin.y)<8)path.shift();
+  return path;
+}
+
 export function stationWalkStepV7(
   point:StationWalkPointV7, direction:StationWalkPointV7,
   seconds:number, obstacles:readonly StationObstacleV7[],
