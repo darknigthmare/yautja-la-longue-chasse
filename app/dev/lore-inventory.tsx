@@ -1,0 +1,126 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import {
+  LORE_COVERAGE_INSPECTIONS_V5, LORE_COVERAGE_SCOPE_V5,
+  findLoreCoverageV5, loreCoverageSummaryV5,
+} from "../game/systems/loreCoverageAuditV5";
+import styles from "./lore-inventory.module.css";
+
+const categories: Record<string,string> = {
+  "yautja-individual":"Chasseurs et individus",
+  "yautja-variant":"Variantes d'un personnage",
+  "yautja-morphology":"Morphologies (pas espèces confirmées)",
+  "non-yautja-ally":"Alliés non Yautja",
+  "fauna-boss":"Boss de faune",
+  "fauna-companion":"Compagnons animaux non canins",
+  "fauna-enemy":"Faune sauvage",
+  "hazard-flora":"Flore et dangers",
+  "vehicle-completion":"Véhicules déjà catalogués",
+  "vehicle-variant":"Variantes de véhicules",
+  "ship-completion":"Vaisseaux déjà catalogués",
+  "weapon-asset":"Armes à intégrer",
+  "gear-asset":"Équipement à intégrer",
+};
+const statusLabel=(value:string)=>value.replaceAll("-"," ");
+const countSummary=loreCoverageSummaryV5();
+
+export default function LoreCoverageInventoryV5() {
+  const [query,setQuery]=useState("");
+  const [category,setCategory]=useState("all");
+  const [priority,setPriority]=useState("all");
+  const [unlinkedOnly,setUnlinkedOnly]=useState(false);
+  const items=useMemo(()=>findLoreCoverageV5({
+    query,category:category==="all"?undefined:category,
+    priority:priority==="all"?undefined:priority,unlinkedOnly,
+  }),[query,category,priority,unlinkedOnly]);
+
+  return <section className={styles.root} data-dev-lore-inventory-v5>
+    <details>
+      <summary className={styles.summary}>
+        <strong>Inventaire des éléments connus · audits de race, archétype, véhicule, faune et arsenal</strong>
+        <span>{countSummary.candidates} dossiers à examiner · {countSummary.linkedToMaster} déjà reliés au catalogue maître</span>
+      </summary>
+      <div className={styles.content}>
+        <p className={styles.warning}>
+          Vérification en lecture seule de la branche. Une entrée du catalogue ne constitue pas un sprite 1:1, un combattant jouable, une espèce reconnue ou un bien possédé.
+          Les candidats « non reliés » ne sont pas nécessairement absents de tous les DLC ; leur provenance doit être conciliée avant création.
+        </p>
+        <div className={styles.counts}>
+          <span>{LORE_COVERAGE_SCOPE_V5.sourceRows} entrées au catalogue</span>
+          <span>{LORE_COVERAGE_SCOPE_V5.hunterPresets} presets Yautja</span>
+          <span>{LORE_COVERAGE_SCOPE_V5.mobilityModels} modèles de mobilité</span>
+          <span>{LORE_COVERAGE_SCOPE_V5.shipModels} modèles de vaisseaux</span>
+          <span>{LORE_COVERAGE_SCOPE_V5.enemyRoster} ennemis du registre V7</span>
+          <span>{countSummary.unlinked} dossiers non reliés à ces registres</span>
+        </div>
+        {!!countSummary.sourceAnchorDrift.length && <p role="alert" className={styles.drift}>
+          Références devenues incohérentes : {countSummary.sourceAnchorDrift.join(", ")}.
+        </p>}
+        <div className={styles.filters}>
+          <label>Rechercher
+            <input type="search" value={query} onChange={event=>setQuery(event.target.value)} placeholder="Viper, Kalisk, Bone Bison, Blade Fighter…" />
+          </label>
+          <label>Catégorie
+            <select value={category} onChange={event=>setCategory(event.target.value)} data-dev-lore-category>
+              <option value="all">Toutes</option>
+              {Object.entries(countSummary.byCategory).map(([id,total])=><option key={id} value={id}>
+                {categories[id]??id} ({total})
+              </option>)}
+            </select>
+          </label>
+          <label>Priorité
+            <select value={priority} onChange={event=>setPriority(event.target.value)} data-dev-lore-priority>
+              <option value="all">Toutes</option>
+              <option value="P0">P0 · prioritaire</option>
+              <option value="P1">P1 · importante</option>
+              <option value="P2">P2 · exploration</option>
+            </select>
+          </label>
+          <label className={styles.check}><input type="checkbox" checked={unlinkedOnly}
+            onChange={event=>setUnlinkedOnly(event.target.checked)} />
+            Non rattachés au catalogue inspecté seulement
+          </label>
+        </div>
+        <p className={styles.result} role="status">{items.length} résultat(s) sur {LORE_COVERAGE_INSPECTIONS_V5.length}</p>
+        <div className={styles.list}>
+          {items.map(({entry: e,hasAnyCatalogueAnchor,inMasterRoster,inHunterPresets,inMobilityCatalogue,inShipCatalogue,inEnemyRoster,sourceAnchorDrift})=>
+            <article key={e.id} className={styles.card} data-lore-gap-id={e.id} data-lore-gap-priority={e.priority}>
+              <header>
+                <span>{e.priority} · {categories[e.category]??e.category}</span>
+                <strong>{e.name}</strong>
+                <small>{e.id}</small>
+              </header>
+              <p>{e.notes}</p>
+              <div className={styles.pills} aria-label="Rattachement au dépôt">
+                {inMasterRoster && <span>Catalogue Yautja</span>}
+                {inHunterPresets && <span>Preset présent (QA restante)</span>}
+                {inMobilityCatalogue && <span>Modèle mobilité présent</span>}
+                {inShipCatalogue && <span>Modèle vaisseau présent</span>}
+                {inEnemyRoster && <span>Ennemi V7 présent</span>}
+                {!hasAnyCatalogueAnchor && <span>Pas de rattachement dans ces registres</span>}
+                {sourceAnchorDrift && <span>Référence devenue incohérente</span>}
+              </div>
+              <dl className={styles.facts}>
+                <div><dt>Source</dt><dd>{e.source}</dd></div>
+                <div><dt>État</dt><dd>{statusLabel(e.status)}</dd></div>
+                <div><dt>Type de preuve</dt><dd>{e.sourceTrust}</dd></div>
+                <div><dt>Mécaniques ciblées</dt><dd>{e.roles.join(", ")}</dd></div>
+                <div><dt>Statistiques à contrôler</dt><dd>{e.statScope.join(", ")}</dd></div>
+                <div><dt>Obtention proposée</dt><dd>{e.methods.join(", ")} (non activée ici)</dd></div>
+              </dl>
+              <details className={styles.production}>
+                <summary>Art, rig et validations encore nécessaires</summary>
+                <p>{e.assetGap}</p>
+                <p>En attente d'une source visuelle examinée, de pivots, de vrais assets runtime et d'une QA 1:1. L'index n'en crée aucun.</p>
+              </details>
+              {e.link && <a className={styles.reference} href={e.link} rel="noreferrer noopener" target="_blank">
+                Voir la référence indiquée
+              </a>}
+            </article>)}
+          {!items.length && <p className={styles.empty}>Aucun dossier ne correspond. Essaie une autre catégorie ou désactive le filtre « non rattachés ».</p>}
+        </div>
+      </div>
+    </details>
+  </section>;
+}
