@@ -72,16 +72,16 @@ test("the second real lower-deck lift is mandatory before reaching the shuttle",
 });
 
 test("new ship boarding plans place authored cabins on the retreat line; no mid-air phantom crossing",()=>{
-  for(const classId of classes){
+  for(const classId of classes)for(const seed of [1,7,42,57,95]){
     const game=boarding.createDeepShipBoardingV5({
-      direction:"attack",shipClassId:classId,seed:42,enemyName:"V11 QA hull",
+      direction:"attack",shipClassId:classId,seed,enemyName:"V11 QA hull",
     });
     assert.deepEqual(game.errors,[],game.errors.join("; "));
     const start=escape.shipEscapeStartX_V9(game.interior);
     const shuttle=escape.shipEscapeShuttleX_V9(game.interior);
     const plan=decks.shipEscapeLiftPassagesV11(game.interior,
       game.level.terrain?.primitives??[],start,shuttle);
-    assert(plan.length>0,classId+" missing an accessible authored cabin");
+    assert(plan.length>=2,classId+" seed "+seed+" missing two accessible authored cabins");
     assert.deepEqual(decks.auditShipEscapeLiftPassagesV11(
       game.interior,game.level.terrain?.primitives??[]),[]);
     const state=escape.createShipEscapeV9(game.interior,"assaut","intact",
@@ -113,6 +113,24 @@ test("V11 deck transitions actually block and carry the live V10 return simulati
   assert.equal(riding.state.x,stop.x);
   assert.equal(riding.state.activeLiftIdV11,stop.id);
   assert(riding.state.liftProgressV11<1);
+});
+
+test("sabotage timer reserves time for actual cabins without exceeding the signed V9 115s bound",()=>{
+  for(const classId of classes)for(const seed of [1,7,42,57,95]){
+    const b=boarding.createDeepShipBoardingV5({
+      direction:"attack",shipClassId:classId,seed,enemyName:"Countdown QA",
+    });
+    const plain=escape.createShipEscapeV9(b.interior,"furtif","sabotage");
+    const staged=escape.createShipEscapeV9(b.interior,"furtif","sabotage",
+      b.level.terrain?.primitives??[]);
+    assert(staged.totalSeconds>plain.totalSeconds,classId+" seed "+seed);
+    assert(staged.totalSeconds<=115);
+    assert(staged.totalSeconds>=38);
+    const returnIntact=escape.createShipEscapeV9(b.interior,"furtif","intact",
+      b.level.terrain?.primitives??[]);
+    assert.equal(returnIntact.totalSeconds,0);
+    assert.equal(returnIntact.secondsLeft,0);
+  }
 });
 
 test("V11 multi-deck presentation shows real cabin, progress and reduced-motion accessibility",()=>{
