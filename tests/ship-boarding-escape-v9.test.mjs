@@ -30,10 +30,20 @@ const tick = (s, keys = {}, dt = 1 / 60) => escape.stepShipEscapeV9(
   s, { move: keys.move ?? -1, sprint: keys.sprint ?? false, interact: keys.interact ?? false },
   dt, sample,
 );
+const arm = initial => {
+  let s = initial;
+  for (let i = 0; i < 180 && s.status === "arming"; i++)
+    s = tick(s, { move: 0, interact: true }).state;
+  assert.equal(s.status, "running", "reactor arming must be an actual held interaction");
+  assert(s.armingSeconds >= (s.approach === "furtif" ? 2.8 : 1.9));
+  assert.equal(s.secondsLeft, s.totalSeconds, "countdown begins only after arming");
+  return s;
+};
 
 test("real sabotage evacuation begins at secured reactor and requires return to own shuttle", () => {
   const initial = escape.createShipEscapeV9(sample, "furtif");
-  assert.equal(initial.status, "running");
+  assert.equal(initial.status, "arming");
+  assert.equal(tick(initial).state.status, "arming", "walking cannot arm the reactor for free");
   assert.equal(initial.shuttleX, 180);
   assert(initial.startingX > 2200 && initial.startingX < sample.width - 130);
   assert(initial.secondsLeft >= 38 && initial.secondsLeft <= 115);
@@ -43,7 +53,7 @@ test("real sabotage evacuation begins at secured reactor and requires return to 
 });
 
 test("emergency bulkhead really blocks retreat until a sustained local override is completed", () => {
-  let s = escape.createShipEscapeV9(sample, "furtif");
+  let s = arm(escape.createShipEscapeV9(sample, "furtif"));
   const gate = escape.shipEscapeGatesV9(sample)[0];
   for (let i = 0; i < 250 && s.x > gate.x + 25; i++) s = tick(s).state;
   assert(s.x >= gate.x + 19, "door does not permit crossing from the far side");
@@ -61,7 +71,7 @@ test("emergency bulkhead really blocks retreat until a sustained local override 
 });
 
 test("real reverse-travel reaches shuttle under the clock, with no free ship capture", () => {
-  let s = escape.createShipEscapeV9(sample, "furtif");
+  let s = arm(escape.createShipEscapeV9(sample, "furtif"));
   for (let i = 0; i < 3500 && s.status === "running"; i++) {
     const gate = escape.shipEscapeGatesV9(sample)[0];
     const interact = !s.openedGateIds.includes(gate.id) && Math.abs(gate.x - s.x) < 70;
@@ -79,7 +89,7 @@ test("real reverse-travel reaches shuttle under the clock, with no free ship cap
 });
 
 test("ignoring overload or suffering enough shipboard damage is a loss, not an evacuation success", () => {
-  let s = escape.createShipEscapeV9(sample, "assaut");
+  let s = arm(escape.createShipEscapeV9(sample, "assaut"));
   for (let i = 0; i < 9000 && s.status === "running"; i++)
     s = tick(s, { move: 0 }).state;
   assert.equal(s.status, "expired");
@@ -110,8 +120,8 @@ test("stealth vs open assault changes real enemy waves, alerts and escape condit
     assert(spy.enemyWaves[i].spawnDelaySeconds > wave.spawnDelaySeconds);
     assert(frontal.enemyWaves[i].count > wave.count);
   }
-  let stealth = escape.createShipEscapeV9(sample, "furtif");
-  let assault = escape.createShipEscapeV9(sample, "assaut");
+  let stealth = arm(escape.createShipEscapeV9(sample, "furtif"));
+  let assault = arm(escape.createShipEscapeV9(sample, "assaut"));
   for (let i = 0; i < 80; i++) {
     stealth = tick(stealth, { move: -1, sprint: false }).state;
     assault = tick(assault, { move: -1, sprint: true }).state;
@@ -139,6 +149,7 @@ test("UI really mounts a navigable escape and post-evacuation detonation before 
   const shell = fs.readFileSync("app/game/ShipBoardingV1.tsx", "utf8");
   const travel = fs.readFileSync("app/game/systems/spaceTravelBoardingV1.ts", "utf8");
   assert.match(ui, /stepShipEscapeV9/);
+  assert.match(ui, /data-reactor-overload-v9/);
   assert.match(ui, /data-ship-escape-v9=/);
   assert.match(ui, /onPointerDown/);
   assert.match(ui, /navigator\.getGamepads/);
