@@ -1,6 +1,6 @@
 import type { HunterAppearance, Loadout, MissionId, RankId, SaveGame } from "../types";
 import { rankIndexV166 } from "./honorProgressionV166";
-import { galacticChronologyV1, HISTORICAL_AVP_EVENT_YEAR_V1 } from './galacticChronologyV1';
+import { galacticChronologyV1, historicalFilmFateForSourceV1, HISTORICAL_AVP_EVENT_YEAR_V1 } from './galacticChronologyV1';
 
 /**
  * Known Young Blood figures & original memorial candidates.
@@ -11,6 +11,238 @@ import { galacticChronologyV1, HISTORICAL_AVP_EVENT_YEAR_V1 } from './galacticCh
  */
 
 export const KNOWN_YOUNG_BLOOD_COMPANIONS_V1 = [
+  {
+    "id": "pred-jungle-memory",
+    "name": "Vek'Thar · Héritier de la Piste Invisible",
+    "sourceCharacter": "Jungle Hunter",
+    "sourceRosterId": "Y-118",
+    "sourcePresetId": "jungle-hunter",
+    "sourceStatus": "original-memorial-not-historical-individual",
+    "sourceContinuity": "Predator (1987)",
+    "rarity": "rare",
+    "targetLevel": 21,
+    "requiredRank": "blooded",
+    "minimumHonor": 1800,
+    "requiredMissionIds": [
+      "jungle-vey",
+      "fungal-hivemind"
+    ],
+    "missionId": "jungle-vey",
+    "minimumScore": 72,
+    "minimumScans": 3,
+    "allowedJustice": [
+      "recognized",
+      "conditional"
+    ],
+    "health": 122,
+    "attack": {
+      "damage": 11,
+      "cooldown": 1.65
+    },
+    "appearance": {
+      "bodyMorphId": "classic",
+      "skinId": "dark-mottle",
+      "armorTintId": "bronze",
+      "dreadStyleId": "ringed",
+      "armorStyleId": "classic",
+      "laserColorId": "amber"
+    },
+    "loadout": {
+      "armorId": "hunter",
+      "weaponIds": [
+        "wristblades",
+        "combistick"
+      ],
+      "gearIds": [
+        "motion-sensor",
+        "audio-decoy"
+      ]
+    },
+    "reference": "https://www.20thcenturystudios.com/movies/predator",
+    "discipline": "Camouflage de canopée et serment des disparus",
+    "description": "Après le départ de Jungle Hunter vers 1987, un jeune Yautja ORIGINAL de sa tradition veut retrouver les traces de la chasse. Il n'est ni Jungle Hunter ni son fils canonique; sa quête reconnaît la mort sans ressusciter le chasseur.",
+    "recruitmentSteps": [
+      {
+        "id": "veil-scan",
+        "title": "Les dernières traces de canopée",
+        "description": "Le relevé révèle une perte de contact, sans donner un récit complet.",
+        "personalRoom": "clan-archives",
+        "clanRoom": "archives",
+        "choices": [
+          {
+            "id": "verify",
+            "label": "Comparer les échos et consigner les doutes",
+            "accepted": true,
+            "response": "Vek'Thar conserve une chronologie honnête."
+          },
+          {
+            "id": "retcon",
+            "label": "Inscrire que Jungle Hunter est revenu",
+            "accepted": false,
+            "response": "Il refuse une fausse résurrection."
+          }
+        ]
+      },
+      {
+        "id": "veil-training",
+        "title": "L'art de l'approche",
+        "description": "L'exercice reproduit la jungle sans l'assassinat de proies innocentes.",
+        "personalRoom": "training-arena",
+        "clanRoom": "entrainement",
+        "choices": [
+          {
+            "id": "discipline",
+            "label": "Surveiller le repli et la dépense d'énergie",
+            "accepted": true,
+            "response": "Le jeune pisteur démontre sa patience."
+          },
+          {
+            "id": "slaughter",
+            "label": "Utiliser les civils comme cibles d'entraînement",
+            "accepted": false,
+            "response": "Il refuse l'épreuve."
+          }
+        ]
+      },
+      {
+        "id": "veil-oath",
+        "title": "Un masque qui n'est pas le sien",
+        "description": "Vek'Thar veut mériter son propre biomask.",
+        "personalRoom": "clan-archives",
+        "clanRoom": "archives",
+        "choices": [
+          {
+            "id": "new-mask",
+            "label": "Reconnaître son identité autonome",
+            "accepted": true,
+            "response": "Il signe un pacte libre de chasse."
+          },
+          {
+            "id": "theft",
+            "label": "Lui remettre le masque du mort comme propriété du joueur",
+            "accepted": false,
+            "response": "Aucun vieux masque n'appartient au joueur."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pred2-city-memory",
+    "name": "Rha'Vek · Pisteur des Toits",
+    "sourceCharacter": "City Hunter",
+    "sourceRosterId": "Y-049",
+    "sourcePresetId": "city-hunter",
+    "sourceStatus": "original-memorial-not-historical-individual",
+    "sourceContinuity": "Predator 2 (1997)",
+    "rarity": "rare",
+    "targetLevel": 21,
+    "requiredRank": "blooded",
+    "minimumHonor": 2300,
+    "requiredMissionIds": [
+      "swamp-hydra",
+      "ruins-ancient-guardian"
+    ],
+    "missionId": "volcano-bad-blood",
+    "minimumScore": 74,
+    "minimumScans": 3,
+    "allowedJustice": [
+      "recognized",
+      "conditional"
+    ],
+    "health": 118,
+    "attack": {
+      "damage": 12,
+      "cooldown": 1.7
+    },
+    "appearance": {
+      "bodyMorphId": "classic",
+      "skinId": "ochre-mottle",
+      "armorTintId": "gunmetal",
+      "dreadStyleId": "braided",
+      "armorStyleId": "classic",
+      "laserColorId": "cyan"
+    },
+    "loadout": {
+      "armorId": "hunter",
+      "weaponIds": [
+        "combistick",
+        "wristblades"
+      ],
+      "gearIds": [
+        "motion-sensor",
+        "snare"
+      ]
+    },
+    "reference": "https://www.20thcenturystudios.com/movies/predator-2",
+    "discipline": "Traque urbaine, observation des toits et serment",
+    "description": "Après la mort historique de City Hunter en 1997, un chasseur ORIGINAL de sa tradition enquête sur la chasse urbaine. Il ne récupère ni son smart-disc unique ni le statut de son maître présumé : aucun lien familial canonique n'est affirmé.",
+    "recruitmentSteps": [
+      {
+        "id": "roof-observation",
+        "title": "Les ombres des immeubles",
+        "description": "Les fragments d'une vieille poursuite ne suffisent pas à désigner un nouveau coupable.",
+        "personalRoom": "clan-archives",
+        "clanRoom": "archives",
+        "choices": [
+          {
+            "id": "compare",
+            "label": "Comparer l'angle de chaque masque et les témoignages",
+            "accepted": true,
+            "response": "Rha'Vek reconnaît une piste exploitable."
+          },
+          {
+            "id": "random",
+            "label": "Désigner n'importe quel humain comme cible",
+            "accepted": false,
+            "response": "Il refuse de transformer une vengeance en massacre."
+          }
+        ]
+      },
+      {
+        "id": "disc-practice",
+        "title": "Le retour du disque",
+        "description": "Le chasseur doit apprendre la distance sans saisir l'arme d'un mort.",
+        "personalRoom": "training-arena",
+        "clanRoom": "entrainement",
+        "choices": [
+          {
+            "id": "safe",
+            "label": "Apprendre la garde avec une arme propre",
+            "accepted": true,
+            "response": "Le jeune pisteur conserve sa dignité."
+          },
+          {
+            "id": "steal",
+            "label": "S'approprier le smart-disc historique",
+            "accepted": false,
+            "response": "Le contrat ne transfère aucun objet du film."
+          }
+        ]
+      },
+      {
+        "id": "roof-pact",
+        "title": "Un nouveau porteur",
+        "description": "Il souhaite combattre sous son nom et non être le substitut du défunt.",
+        "personalRoom": "clan-archives",
+        "clanRoom": "archives",
+        "choices": [
+          {
+            "id": "separate",
+            "label": "Reconnaître sa liberté et son nouvel insigne",
+            "accepted": true,
+            "response": "Il accepte une alliance libre."
+          },
+          {
+            "id": "rename",
+            "label": "Le renommer City Hunter ressuscité",
+            "accepted": false,
+            "response": "Rha'Vek refuse de porter un nom volé."
+          }
+        ]
+      }
+    ]
+  },
   {
     "id": "avp-scar-memory",
     "name": "Kha'Rek · Veilleur de Scar",
@@ -614,8 +846,10 @@ export function knownYoungBloodGateV1(save:CandidateSaveV1,id:KnownYoungBloodIdV
   const year=galacticChronologyV1(save).year;
   if(profile.sourceStatus.startsWith("original-memorial")){
     if(year===null) return "Aucune ligne galactique datée : le mémorial n'est pas disponible avant l'accès spatial.";
-    if(year<HISTORICAL_AVP_EVENT_YEAR_V1)
-      return profile.sourceCharacter+" est encore vivant à cette époque. Son propre contrat existe jusqu'au départ pour Bouvetøya ; la mémoire et le représentant original apparaîtront ensuite.";
+    const deathYear=historicalFilmFateForSourceV1(profile.sourceCharacter)?.fateYear ??
+      HISTORICAL_AVP_EVENT_YEAR_V1;
+    if(year<deathYear)
+      return profile.sourceCharacter+" est encore vivant à cette époque. Son propre contrat existe jusqu'à son départ en "+deathYear+" ; le représentant mémoriel original apparaîtra ensuite.";
   }
   const earned=save.profile.acquiredRankIdV166??save.profile.rankId;
   if(rankIndexV166(earned)<rankIndexV166(profile.requiredRank as RankId))return "Rang "+profile.requiredRank+" reconnu requis pour la rencontre.";
