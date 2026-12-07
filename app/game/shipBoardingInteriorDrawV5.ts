@@ -1,4 +1,5 @@
 import type { ShipInteriorPlanV5, BoardingFixtureV5, BoardingRoomV5 } from "./systems/shipInteriorPlanV5";
+import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 
 /**
  * Original 2D modular scene illustration in world coordinates. This is not a
@@ -68,6 +69,7 @@ function fixture(
   item: BoardingFixtureV5,
   elapsed: number,
   reducedMotion: boolean,
+  sourceImages?: Readonly<Record<string, HTMLImageElement | null | undefined>>,
 ) {
   const { x, y, width: w, height: h } = item;
   context.save();
@@ -82,6 +84,25 @@ function fixture(
     context.fillStyle = "#e0f6ec";
     for (let i = 0; i < 3; i++) context.fillRect(12 + i * 10, h * 0.22, 5, 5);
   };
+  const authoredArt = shipBoardingFixtureArtV5(item.kind);
+  const loadedArt = authoredArt ? sourceImages?.[authoredArt.path] : null;
+  if (loadedArt && loadedArt.naturalWidth > 0 && loadedArt.naturalHeight > 0) {
+    // Measured V22 alpha, not full source rectangle. Preserve proportions
+    // and keep the original code drawing as the automatic loading fallback.
+    const src = authoredArt?.sourceRect ?? {
+      x: 0, y: 0, width: loadedArt.naturalWidth, height: loadedArt.naturalHeight,
+    };
+    const scale = Math.min(w / src.width, h / src.height);
+    const outputWidth = src.width * scale;
+    const outputHeight = src.height * scale;
+    context.globalAlpha = item.kind === "trophy-case" || item.kind === "bone-display" ? 0.88 : 0.94;
+    context.drawImage(
+      loadedArt, src.x, src.y, src.width, src.height,
+      (w - outputWidth) / 2, h - outputHeight, outputWidth, outputHeight,
+    );
+    context.restore();
+    return;
+  }
   switch (item.kind) {
     case "bulkhead":
       context.strokeStyle = "#c2a48a";
@@ -177,6 +198,7 @@ export function drawShipBoardingInteriorV5(
   elapsed: number,
   viewportWidth: number,
   reducedMotion: boolean,
+  sourceImages?: Readonly<Record<string, HTMLImageElement | null | undefined>>,
 ): void {
   context.save();
   context.translate(-cameraX, -cameraY);
@@ -187,7 +209,7 @@ export function drawShipBoardingInteriorV5(
   }
   for (const item of plan.fixtures) {
     if (item.x + item.width < cameraX - 40 || item.x > cameraX + viewportWidth + 40) continue;
-    fixture(context, item, elapsed, reducedMotion);
+    fixture(context, item, elapsed, reducedMotion, sourceImages);
   }
   // These are OPEN passages with no invisible collision geometry.
   for (const doorway of plan.doorways) {
