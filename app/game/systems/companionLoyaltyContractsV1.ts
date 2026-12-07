@@ -1889,6 +1889,477 @@ export const COMPANION_LOYALTY_CONTRACTS_V1 = [
         ]
       }
     ]
+  },
+  {
+    "id": "avp-scar-pre2004",
+    "title": "Avant la Marque de Sang",
+    "preface": "Scar est encore vivant. Les objectifs de cette trame sont des histoires alternatives AVANT 2004, sans révélation magique du futur et sans possibilité de modifier son destin.",
+    "chapters": [
+      {
+        "questId": "LOYPLAY-AVP-SCAR-PRE2004-1",
+        "chapter": 1,
+        "missionId": "jungle-vey",
+        "title": "Le masque sans marque",
+        "requiredScore": 64,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Apprendre à voir sans trophée volé",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-SCAR-PRE2004-2",
+        "chapter": 2,
+        "missionId": "ruins-ancient-guardian",
+        "title": "La première épreuve",
+        "requiredScore": 67,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Observer avant de frapper",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-SCAR-PRE2004-3",
+        "chapter": 3,
+        "missionId": "desert-sandmaw",
+        "title": "La force du retrait",
+        "requiredScore": 70,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Secourir une escouade sous la tempête",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-SCAR-PRE2004-4",
+        "chapter": 4,
+        "missionId": "fungal-hivemind",
+        "title": "La ruche prudente",
+        "requiredScore": 73,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Protéger un partenaire pendant une chasse de ruche",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-SCAR-PRE2004-5",
+        "chapter": 5,
+        "missionId": "ice-cryostalker",
+        "title": "L'honneur du jeune sang",
+        "requiredScore": 76,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Documenter un danger non connu",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-SCAR-PRE2004-6",
+        "chapter": 6,
+        "missionId": "ocean-leviathan",
+        "title": "Le départ libre",
+        "requiredScore": 79,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Convenir du respect mutuel avant l'appel du rite",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "pledged",
+            "label": "Signer une alliance temporaire libre jusqu'au départ du rite",
+            "ending": "pledged",
+            "accepted": true
+          },
+          {
+            "id": "independent",
+            "label": "Le laisser poursuivre son clan sans prolonger l'alliance",
+            "ending": "independent",
+            "accepted": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "avp-celtic-pre2004",
+    "title": "Le Filet avant Bouvetøya",
+    "preface": "Celtic est un Young Blood vivant. Son séjour d'alliance est temporaire, et le joueur n'obtient aucun droit sur son masque ou son destin.",
+    "chapters": [
+      {
+        "questId": "LOYPLAY-AVP-CELTIC-PRE2004-1",
+        "chapter": 1,
+        "missionId": "ruins-ancient-guardian",
+        "title": "Le filet des anciens",
+        "requiredScore": 64,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Observer une proie sans la déclarer soumise",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CELTIC-PRE2004-2",
+        "chapter": 2,
+        "missionId": "swamp-hydra",
+        "title": "La prise rompue",
+        "requiredScore": 67,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Éviter de perdre la trace d'un adversaire libre",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CELTIC-PRE2004-3",
+        "chapter": 3,
+        "missionId": "jungle-vey",
+        "title": "La garde du géant",
+        "requiredScore": 70,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Reconnaître un angle faible dans la mêlée",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CELTIC-PRE2004-4",
+        "chapter": 4,
+        "missionId": "desert-sandmaw",
+        "title": "La marche du clan",
+        "requiredScore": 73,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Ramener les jeunes chasseurs au vaisseau",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CELTIC-PRE2004-5",
+        "chapter": 5,
+        "missionId": "volcano-bad-blood",
+        "title": "L'accusation fautive",
+        "requiredScore": 76,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Ne pas poursuivre un accusé sans jugement",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CELTIC-PRE2004-6",
+        "chapter": 6,
+        "missionId": "ocean-leviathan",
+        "title": "Le rite qui attend",
+        "requiredScore": 79,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Accepter un départ rituel que le clan décide",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "pledged",
+            "label": "Signer une alliance temporaire libre jusqu'au départ du rite",
+            "ending": "pledged",
+            "accepted": true
+          },
+          {
+            "id": "independent",
+            "label": "Le laisser poursuivre son clan sans prolonger l'alliance",
+            "ending": "independent",
+            "accepted": true
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "avp-chopper-pre2004",
+    "title": "Les Lames avant le Silence",
+    "preface": "Chopper est vivant avant l'événement du film. Ses missions invitent à améliorer l'esprit d'équipe sans lui donner les connaissances du futur.",
+    "chapters": [
+      {
+        "questId": "LOYPLAY-AVP-CHOPPER-PRE2004-1",
+        "chapter": 1,
+        "missionId": "jungle-vey",
+        "title": "Le poste de flanc",
+        "requiredScore": 64,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Surveiller le côté laissé aux partenaires",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CHOPPER-PRE2004-2",
+        "chapter": 2,
+        "missionId": "fungal-hivemind",
+        "title": "La marque de la ruche",
+        "requiredScore": 67,
+        "requiredScans": 2,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Reconnaître la vraie source d'une menace",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CHOPPER-PRE2004-3",
+        "chapter": 3,
+        "missionId": "ruins-ancient-guardian",
+        "title": "Deux ombres",
+        "requiredScore": 70,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Séparer une distraction d'une attaque",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CHOPPER-PRE2004-4",
+        "chapter": 4,
+        "missionId": "ice-cryostalker",
+        "title": "La piste du froid",
+        "requiredScore": 73,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Préparer le retour de chasse",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CHOPPER-PRE2004-5",
+        "chapter": 5,
+        "missionId": "swamp-hydra",
+        "title": "Le passage étroit",
+        "requiredScore": 76,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Secourir un allié bloqué dans un couloir",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "respect",
+            "label": "Respecter sa décision et rapporter la piste",
+            "ending": null,
+            "accepted": true
+          },
+          {
+            "id": "rupture",
+            "label": "Sacrifier le code du clan pour forcer le résultat",
+            "ending": null,
+            "accepted": false
+          }
+        ]
+      },
+      {
+        "questId": "LOYPLAY-AVP-CHOPPER-PRE2004-6",
+        "chapter": 6,
+        "missionId": "ocean-leviathan",
+        "title": "Une chasse à soi",
+        "requiredScore": 79,
+        "requiredScans": 3,
+        "requiredPresence": "selected-triad-member",
+        "objective": "Respecter le futur départ des trois Young Blood",
+        "fieldChallenge": "Chasse physique de campagne avec le Young Blood réellement embarqué et extrait vivant, puis débrief aux archives. Le voyage final de 2004 interrompt cet arc s'il n'est pas terminé.",
+        "choiceOptions": [
+          {
+            "id": "pledged",
+            "label": "Signer une alliance temporaire libre jusqu'au départ du rite",
+            "ending": "pledged",
+            "accepted": true
+          },
+          {
+            "id": "independent",
+            "label": "Le laisser poursuivre son clan sans prolonger l'alliance",
+            "ending": "independent",
+            "accepted": true
+          }
+        ]
+      }
+    ]
   }
 ] as const;
 export type LoyalPilotIdV1 = typeof COMPANION_LOYALTY_CONTRACTS_V1[number]["id"];
