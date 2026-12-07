@@ -77,3 +77,15 @@
   .deck { flex-basis: 30%; }
   .actions > button { width: 100%; }
 }
+
+
+.interiorPlan {margin:14px 0;border:1px solid rgba(135,213,188,.43);border-radius:5px;background:rgba(7,28,30,.74);padding:11px 14px}
+.interiorPlan summary{cursor:pointer;color:#f5dbad;font-weight:800;font-size:.88rem;line-height:1.55}
+.interiorPlan p{color:#c4d6ce;margin:10px 0;font-size:.75rem;line-height:1.5}
+.interiorPlan ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:7px;list-style:none;padding:0;margin:9px 0 0;counter-reset:room}
+.interiorPlan li{counter-increment:room;display:grid;gap:4px;padding:8px 10px;border:1px solid rgba(146,195,174,.34);border-radius:4px;background:rgba(15,35,39,.8);font-size:.76rem}
+.interiorPlan li strong:before{content:counter(room,decimal-leading-zero) ' / ';color:#9ed4b9}
+.interiorPlan li strong{color:#f4dfbb}
+.interiorPlan li small{color:#a7c7bf;font-size:.66rem}
+.interiorPlan li span{color:#c2d6d1;font-size:.69rem;line-height:1.35}
+@media(max-width:600px){.interiorPlan{padding:9px}.interiorPlan ol{grid-template-columns:minmax(0,1fr)}}
