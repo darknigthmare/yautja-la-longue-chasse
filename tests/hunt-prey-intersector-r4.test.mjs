@@ -246,3 +246,24 @@ test("R4 native manual repli during the ongoing chase remains a valid resumable 
   assert.ok(native.deserializeActiveHuntCheckpoint(snap),
     "manual extraction can coexist with a still-running prey escape");
 });
+
+
+test("R4 native net stops flight and warning clock until the target is released",()=>{
+  const f=makeHunt();f.state.phase="target";f.state.boss.active=true;
+  f.state.boss.health=f.state.boss.maxHealth*.18;
+  f.state.preyReengagedV1=true;
+  f.state.elapsed+=.05;
+  native.updateBoss(f.state,f.mission,"hunter",.05);
+  assert.equal(f.state.preyFlightV1.phase,"warning");
+  const x=f.state.boss.x,clock=f.state.preyFlightV1.elapsedSeconds;
+  f.state.boss.restrainedUntil=f.state.elapsed+2;
+  for(let i=0;i<20;i++){
+    f.state.elapsed+=.05;
+    native.updateBoss(f.state,f.mission,"hunter",.05);
+  }
+  assert.equal(f.state.boss.x,x,"a real restriction stops position changes");
+  assert.equal(f.state.preyFlightV1.elapsedSeconds,clock,"the hidden escape clock must also stop");
+  f.state.elapsed=f.state.boss.restrainedUntil+.05;
+  native.updateBoss(f.state,f.mission,"hunter",.05);
+  assert.ok(f.state.preyFlightV1.elapsedSeconds>clock,"the same flight resumes after release");
+});
