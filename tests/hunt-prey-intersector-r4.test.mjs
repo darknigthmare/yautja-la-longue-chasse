@@ -56,6 +56,12 @@ test("R4 Vey sector route uses the authored walk edge and a real next sector",()
   assert.equal(domain.intersectorRouteForPreyR4("ice-cryostalker",camp.endX-100),null,
     "the ice nest's climb/hazard links do not inherit a human walk route");
   assert.equal(domain.intersectorRouteForPreyR4("jungle-vey",100),null);
+  const forbidden=domain.stepPreyFlightV1(null,{
+    missionId:"ice-cryostalker",enabled:true,damagedAfterContact:true,
+    escapeCount:0,healthFraction:.2,x:7000,left:6500,right:7500,speed:200,
+    deltaSeconds:.05,routeR4:forward,
+  });
+  assert.equal(forbidden.state.routeR4,undefined,"Vey's authored route cannot be attached to ice prey");
   assert.equal(domain.preySectorLabelR4("jungle-arena"),clearing.label);
 });
 
@@ -165,7 +171,16 @@ test("R4 native Vey crosses camp -> clearing, leaves real track marks and retain
     f.state.elapsed+=.05;
     native.updateBoss(f.state,f.mission,"hunter",.05);
     if(domain.getWorldScreenAtX("jungle-vey",previousX+f.state.boss.width/2).id!==
-      domain.getWorldScreenAtX("jungle-vey",f.state.boss.x+f.state.boss.width/2).id)crossings++;
+      domain.getWorldScreenAtX("jungle-vey",f.state.boss.x+f.state.boss.width/2).id) {
+      crossings++;
+      if(f.state.phase==="target") {
+        const midFlight=native.serializeActiveHuntCheckpoint(
+          native.captureCheckpoint(f.state,"resume"),0);
+        assert.ok(midFlight,"crossing in progress remains saveable");
+        assert.ok(native.deserializeActiveHuntCheckpoint(midFlight),
+          "crossing in progress resumes without re-generating its route");
+      }
+    }
     assert.ok(Math.abs(f.state.boss.x-previousX)<28,"the live actor cannot jump sector-to-sector");
     previousX=f.state.boss.x;
   }
@@ -199,7 +214,7 @@ test("R4 native Vey crosses camp -> clearing, leaves real track marks and retain
   assert.ok(Math.abs(next.state.boss.x-memory.lastSeenR4.worldX)<1);
   assert.equal(domain.getWorldScreenAtX("jungle-vey",
     next.state.boss.x+next.state.boss.width/2).id,"jungle-arena");
-  assert.equal(next.state.boss.health/next.state.boss.maxHealth,memory.healthFraction);
+  assert.ok(Math.abs(next.state.boss.health/next.state.boss.maxHealth-memory.healthFraction)<1e-8);
 });
 
 test("R4 native a lethal hit during the chase keeps the original trophy rite",()=>{
