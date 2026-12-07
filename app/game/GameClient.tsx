@@ -129,7 +129,6 @@ import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparat
 import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { confirmedMainlineYearV1 } from './systems/galacticChronologyV1';
 import { historicalDepartureOnArrivalV1 } from './systems/historicalDepartureV1';
-import { galacticChronologyV1 } from './systems/galacticChronologyV1';
 import { galacticYearAfterArrivalsV1, temporalDepartureWarningV1, temporalDeparturePreflightBlockV1,
   temporalConsentForTripV1, temporalConsentMatchesV1, temporalWarningFingerprintV1,
   type TemporalDepartureWarningV1, type TemporalConsentV1 } from './systems/temporalDepartureWarningV1';
@@ -2339,7 +2338,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         return false;
       }
     }
-    const next = { ...current, ...update };
+    let next = { ...current, ...update };
     if (update.prologue && tribunalBlocksChroniclePromotionV147(current.tribunalV147,
       getChronicleRank(current.prologue?.chronicle), getChronicleRank(update.prologue.chronicle))) {
       setToast("Le rang est gelé. Termine la réparation avant de valider ce rite."); return false;
@@ -2353,8 +2352,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     // galactic calendar. If a later one DOES, the same warning gate applies
     // before any durable write, including an update coming from an elder rite.
     const nextTime=confirmedMainlineYearV1(next),previousTime=confirmedMainlineYearV1(current);
+    // Preview the roster after the intended rank/mission command but BEFORE
+    // applying any calendar change. This also notices newly recruited allies.
+    const stagedBefore={...next,spaceRoutesV159:current.spaceRoutesV159};
     const loss=nextTime!==previousTime
-      ? temporalDepartureWarningV1(current,nextTime):null;
+      ? temporalDepartureWarningV1(stagedBefore,nextTime):null;
     if(loss&&!temporalConsentMatchesV1(reviewedTemporal,loss,reviewedTemporal?.tripId??"")) {
       const existing=pendingTemporalProgressionRefV1.current;
       if(!existing) {
@@ -2365,6 +2367,19 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       }
       setToast("Ce rite ou cette mission modifie l'époque et ferait partir des compagnons. Confirme ou annule dans l'avertissement.");
       return false;
+    }
+    if(loss) {
+      const blocked=temporalDeparturePreflightBlockV1(stagedBefore,loss);
+      if(blocked) {setToast(blocked);return false;}
+      if(!next.spaceRoutesV159 ||
+        inspectSpaceRoutesV159(next.spaceRoutesV159,current.createdAt).status!=="valid") {
+        setToast("Le nouveau registre temporel n'est pas validé. Rien n'a été écrit.");return false;
+      }
+      // A future RANK-driven year jump uses the SAME atomic film-departure
+      // reducer as a completed route, never just a cosmetic warning.
+      const departure=historicalDepartureOnArrivalV1(stagedBefore,next.spaceRoutesV159);
+      if(!departure.accepted){setToast(departure.reason);return false;}
+      next={...next,...departure.patch};
     }
     const result = writeSaveWithStatus(next);
     setSaveFailure(result.failure);
