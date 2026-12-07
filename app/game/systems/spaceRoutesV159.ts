@@ -1,5 +1,11 @@
 import source from '../data/spaceRoutesSourceV159.json';
 import {
+  actSpaceTrafficPatrolV3,
+  readSpaceTrafficJournalV3,
+  type SpaceTrafficActionV3,
+  type SpaceTrafficJournalV3,
+} from './spaceTrafficPatrolV3';
+import {
   readGalaxySurveyV1,
   scanGalaxySurveyV1,
   silenceGalaxySurveyV1,
@@ -238,6 +244,8 @@ export interface SpaceRoutesStateV159 {
   orbitalSignals?: OrbitalSignalReceiptV175[];
   /** Journal optionnel de cartographie active : aucun droit sur l'économie ni les contrats. */
   galaxySurveys?: GalaxySurveyJournalV1;
+  /** Optional, additive patrol watch. A fleet sighting grants no ship ownership. */
+  trafficWatchV3?: SpaceTrafficJournalV3;
 }
 
 export function createSpaceRoutesV159(ownerCreatedAt: string): SpaceRoutesStateV159 {
@@ -303,7 +311,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   const invalid = { status: 'invalid-save' as const, state: null };
   if (!record(raw) || !optionalPassageKeys(raw, ['version', 'ownerCreatedAt', 'tripSequence', 'location', 'currentSystemId', 'trip', 'incidentLog', 'arrivals',
         ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : []),
-        ...(Object.hasOwn(raw, 'galaxySurveys') ? ['galaxySurveys'] : [])]) ||
+        ...(Object.hasOwn(raw, 'galaxySurveys') ? ['galaxySurveys'] : []),
+        ...(Object.hasOwn(raw, 'trafficWatchV3') ? ['trafficWatchV3'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
@@ -312,6 +321,10 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   if (Object.hasOwn(raw, 'orbitalSignals') && !orbitalSignals) return invalid;
   const galaxySurveys = Object.hasOwn(raw, 'galaxySurveys') ? readGalaxySurveyV1(raw.galaxySurveys) : null;
   if (Object.hasOwn(raw, 'galaxySurveys') && !galaxySurveys) return invalid;
+  const trafficWatchV3 = Object.hasOwn(raw, 'trafficWatchV3')
+    ? readSpaceTrafficJournalV3(raw.trafficWatchV3, ownerCreatedAt)
+    : null;
+  if (Object.hasOwn(raw, 'trafficWatchV3') && !trafficWatchV3) return invalid;
   const sequence = Number(raw.tripSequence);
   const tripIdValid = (id: unknown): id is string => typeof id === 'string' &&
     /^voyage-v159-[1-9][0-9]*$/.test(id) && Number(id.slice('voyage-v159-'.length)) <= sequence;
@@ -387,6 +400,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     version: 1, ownerCreatedAt, tripSequence: sequence, location, currentSystemId: raw.currentSystemId,
     trip, incidentLog, arrivals, ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
     ...(galaxySurveys ? { galaxySurveys } : {}),
+    ...(trafficWatchV3 ? { trafficWatchV3 } : {}),
   } };
 }
 export const normalizeSpaceRoutesV159 = (raw: unknown, ownerCreatedAt: string) =>
@@ -438,12 +452,18 @@ export type SpaceRoutesActionV159 =
   | { kind: 'choose'; option: 0 | 1 }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 }
   | { kind: 'survey-pulse'; systemId: string; flightHull: ShipId; position: { x: number; y: number }; aspect: number }
-  | { kind: 'survey-silence'; systemId: string; flightHull: ShipId };
+  | { kind: 'survey-silence'; systemId: string; flightHull: ShipId }
+  | SpaceTrafficActionV3;
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
   arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159;
 }
-export interface SpaceRoutesContextV159 { ownerCreatedAt: string; ship: SpacePersonalShipV159 }
+export interface SpaceRoutesContextV159 {
+  ownerCreatedAt: string;
+  ship: SpacePersonalShipV159;
+  /** A verified in-game epoch only; never inferred from the browser clock. */
+  confirmedYear?: number | null;
+}
 
 /** L’incident attend une réponse à cette étape : le trajet ne peut pas continuer. */
 export function pendingSpaceIncidentV159(state: SpaceRoutesStateV159 | null): SpaceIncidentV159 | null {
@@ -458,6 +478,22 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (inspected.status === 'future-version') return deny('Carnet de route d’une version future : il est conservé sans modification.');
   if (inspected.status === 'invalid-save') return deny('Carnet de route illisible : il est conservé sans modification.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
+
+  if (action.kind === 'traffic-watch' || action.kind === 'traffic-identify' ||
+      action.kind === 'traffic-hail' || action.kind === 'traffic-shadow') {
+    if (!context.ship.owned || !context.ship.shipId || context.ship.docked)
+      return deny(context.ship.reason ?? 'La veille spatiale exige une coque personnelle libre.');
+    if (context.ship.shipId !== action.flightHull)
+      return deny('La veille spatiale exige la coque réellement acquise.');
+    if (state.location.kind !== 'system' || state.currentSystemId !== action.systemId)
+      return deny('Rejoins ce système avant de surveiller ses patrouilles.');
+    const observed = actSpaceTrafficPatrolV3(
+      state.trafficWatchV3 ?? [], action, context.ownerCreatedAt, context.confirmedYear ?? null,
+    );
+    if (!observed.accepted) return deny(observed.message);
+    state.trafficWatchV3 = observed.journal;
+    return { accepted: true, changed: true, state, message: observed.message };
+  }
 
   if (action.kind === 'survey-pulse' || action.kind === 'survey-silence') {
     if (!context.ship.owned || !context.ship.shipId || context.ship.docked) {
