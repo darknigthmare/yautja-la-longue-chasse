@@ -174,10 +174,10 @@ function ResidentCard({ definition, member, state, controlled, site, ready, atDo
           size={148} pose="idle" phase={0} speed={0} facing={1} label={cadet.name} />
         <figcaption>{cadet.discipline} · rig jeune Yautja natif · équipement d'apprentissage</figcaption>
       </figure>
-      <p className={styles.hint} data-acolyte-loyalty-design={cadet.loyaltyArcId}>Trois épreuves d'accueil avant l'accord ; ses six missions de loyauté personnelles restent à développer. La réserve et l'alcôve sont réelles, pas le déploiement au combat.</p>
+      <p className={styles.hint} data-acolyte-loyalty-design={cadet.loyaltyArcId}>Trois épreuves d'accueil puis accord et alcôve payée avant toute chasse en trio. Le cadet peut rejoindre une mission avec statistiques modestes ; ses six missions de loyauté personnelles et son système d'XP restent à produire.</p>
     </>}
     {art && member?.relation === 'active' && <figure className={styles.preview}><img src={art.src} alt={definition.moduleLabel} loading="lazy" decoding="async" width={art.sourceWidth} height={art.sourceHeight} /><figcaption>{definition.moduleLabel} · installation confirmée</figcaption></figure>}
-    <p className={styles.hint}>{definition.fieldReady ? 'La triade utilise ses partenaires réellement disponibles et affectés à la coque de départ.' : 'Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.'}</p>
+    <p className={styles.hint}>{definition.fieldReady ? 'Les chasseurs de la triade et les cadets reconnus ne sont disponibles qu'après accord, installation et affectation sur la coque de départ.' : 'Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.'}</p>
     {availability === 'recovering' && <button type="button" onClick={() => navigate(site === 'personal' ? 'medical-bay' : 'soins')}>Rejoindre les soins</button>}
     {refit ? <div className={styles.refit}>
       <strong>{refit.stage === 'funded' ? 'Fournitures réservées' : 'Réaménagement programmé'}</strong><p>{companionHostLabel(refit.host)} · {refit.stage === 'funded' ? refit.reservedMarks : definition.installationCost} marques{refit.stage === 'funded' ? ' en réserve' : ' à réserver'}</p>
