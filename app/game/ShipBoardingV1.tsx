@@ -245,9 +245,9 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           ? "Repli en attente · " : "Mission de chasse accomplie · "}{briefing.shipLabel}</p>
         <h2 className={styles.title}>{baseResult.outcome === "withdrawn"
           ? "Regagne ton sas sans revendiquer la coque" : "Décide du sort du bâtiment"}</h2>
-        <p className={styles.lead}>Le maître du bord est défait. Les trophées appartiennent à la chasse,
-          mais la coque, les captifs et les ressources restent des responsabilités distinctes.
-          Ton vaisseau attend à son sas d'amarrage. Choisis la fin de l'opération.</p>
+        <p className={styles.lead}>{baseResult.outcome === "withdrawn"
+          ? "La chasse est interrompue. Retourne au sas depuis ta dernière position dans la coque. Aucun objectif, navire ou trophée de victoire ne sera revendiqué."
+          : "Le maître du bord est défait. Les trophées appartiennent à la chasse, mais la coque, les captifs et les ressources restent des responsabilités distinctes. Ton vaisseau attend à son sas d'amarrage."}</p>
         {baseResult.outcome === "withdrawn" && <button type="button"
           className={styles.primary} onClick={() => {
             const planned = prepareBoardingReturnV2(briefing.decks, seed, effectiveApproach,
@@ -267,7 +267,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
             <strong>Revendiquer la prise</strong>
             <small>Sécuriser la passerelle et remettre le bâtiment sous garde du clan.</small>
           </button>
-        </div>
+        </div>}
         {baseResult.outcome === "captured" && <>
         <h3>Sabotage : armer physiquement les machines</h3>
         <p>Il faut quitter ce sas, traverser jusqu'aux machines ou à la passerelle
