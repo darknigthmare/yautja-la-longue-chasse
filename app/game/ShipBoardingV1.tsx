@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, lazy, useCallback, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import styles from "./ShipBoardingV1.module.css";
 import { controlActionShortcut } from "./controlBindingLabels";
 import { useMenuGamepad } from "./useMenuGamepad";
@@ -65,6 +65,15 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const rootRef = useRef<HTMLElement>(null);
   const settled = useRef(false);
   const reported = useRef(false);
+  // One original procedural explosion cue synchronized with the CSS space vignette.
+  // No extracted sound from films or licensed recordings.
+  useEffect(() => {
+    if (phase !== "departure" || result?.shipFate !== "destroyed") return;
+    const timer = window.setTimeout(() => {
+      if (!document.hidden) props.onSound?.("pod-detonate");
+    }, 2800);
+    return () => window.clearTimeout(timer);
+  }, [phase, result?.shipFate, props.onSound]);
 
   // HuntCanvas and the real-time escape own their gamepads; menu navigation
   // must not steal buttons or synthesize an exit during those phases.
@@ -154,7 +163,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
 
   if (phase === "escape" && escape) {
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="escape">
-      <ShipBoardingEscapeV2 initial={escape} appearance={props.appearance} loadout={props.loadout} onFinish={finishEscape} />
+      <ShipBoardingEscapeV2 initial={escape} appearance={props.appearance} loadout={props.loadout}
+        onFinish={finishEscape} onSound={props.onSound} />
     </section>;
   }
 

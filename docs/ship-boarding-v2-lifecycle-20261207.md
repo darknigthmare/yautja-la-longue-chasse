@@ -109,3 +109,12 @@ La fonction de résultat `resolveBoardingDepartureV2` refuse désormais une
 prise et un départ intacts tant que le retour au sas n'est pas réellement
 terminé. C'est une condition d'admission vérifiée dans le système pur,
 pas seulement dans le rendu des boutons.
+
+## V2.3 — premières transitions SFX natives
+
+L'entrée en sabotage réutilise le signal d'alerte procédural déjà
+présent dans `GameSfxId`; dégâts, ouverture de verrous, retour réussi
+et échec déclenchent les événements du moteur sonore existant. La
+vignette d'explosion déclenche un son procédural en phase avec sa
+dislocation visuelle. Aucun SFX de film n'a été importé ni présenté
+comme une fidélité 1:1. La qualité audio reste à écouter en navigateur.

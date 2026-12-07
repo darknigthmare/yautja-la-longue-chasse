@@ -2,6 +2,7 @@
 
 import { Suspense, lazy, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { HunterAppearance, Loadout } from "./types";
+import type { GameSfxId } from "./sound";
 const HunterRigPreview = lazy(() => import("./HunterRigPreview"));
 import {
   nextBoardingEscapeHazardV2, stepBoardingEscapeV2,
@@ -19,6 +20,7 @@ interface Props {
   appearance: HunterAppearance;
   loadout: Loadout;
   onFinish(state: BoardingEscapeStateV2): void;
+  onSound?(id: GameSfxId): void;
 }
 
 /**
@@ -26,13 +28,18 @@ interface Props {
  * Keyboard, gamepad and holdable touch controls share the same pure simulation.
  * Browser backgrounding pauses simulation, including the reactor clock.
  */
-export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, loadout }: Props) {
+export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, loadout, onSound }: Props) {
   const [state, setState] = useState(initial);
   const [facing, setFacing] = useState<1 | -1>(1);
   const lastPaintedPosition = useRef(initial.progress);
   const pressed = useRef(new Set<string>());
   const touch = useRef(new Set<string>());
   const reported = useRef(false);
+  const lastSoundEvent = useRef(initial.event);
+  const soundRef = useRef(onSound);
+  useEffect(() => { soundRef.current = onSound; }, [onSound]);
+  useEffect(() => { if (initial.mission === "sabotage") soundRef.current?.("vacuum-field-warning"); },
+    [initial.mission]);
   const finishRef = useRef(onFinish);
   useEffect(() => { finishRef.current = onFinish; }, [onFinish]);
 
@@ -74,6 +81,16 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       document.removeEventListener("visibilitychange", visibility);
     };
   }, []);
+
+  useEffect(() => {
+    if (state.event === lastSoundEvent.current) return;
+    lastSoundEvent.current = state.event;
+    if (state.status === "lost") soundRef.current?.("defeat");
+    else if (state.status === "docked") soundRef.current?.("objective");
+    else if (state.event.includes("Vapeur")) soundRef.current?.("hit");
+    else if (state.event.includes("Verrou")) soundRef.current?.("field-secure");
+    else if (state.event.includes("Cloison")) soundRef.current?.("vacuum-impact");
+  }, [state.event, state.status]);
 
   useEffect(() => {
     if (state.status === "running" || reported.current) return;
