@@ -658,3 +658,36 @@ export interface LoyaltyArcV1 {
 
 export const loyaltyChapterForV1 = (entry: LoyaltyArcV1) =>
   companionLoyaltyContractV1(entry.id)?.chapters[entry.chapterIndex] ?? null;
+
+
+/** A deliberately bounded earned-XP track *specific to field cooperation*,
+ * not rank, rite, Elder status or an implicit damage modifier. Data comes
+ * exclusively from one accepted immutable hunt receipt per story chapter.
+ * This provides real persistent experience WITHOUT a second mutable XP
+ * counter; repeated load or debrief can never mint additional points.
+ */
+export const LOYALTY_XP_CAP_V1 = 50;
+export function loyaltyExperienceV1(entry: LoyaltyArcV1): number {
+  return entry.receipts.reduce((total, receipt, index) => {
+    const chapter = companionLoyaltyContractV1(entry.id)?.chapters[index];
+    if (!chapter || chapter.questId !== receipt.questId ||
+        chapter.missionId !== receipt.missionId ||
+        receipt.score < chapter.requiredScore || receipt.scans < chapter.requiredScans) return total;
+    // Game-design numbers (not canon): 80 base + direct hunt effort, capped
+    // scans, and a modest escalation across the six unique chapters.
+    const delta = 80 + Math.floor(receipt.score * 1.5) +
+      Math.min(5, receipt.scans) * 12 + index * 30;
+    return total + Math.max(0, delta);
+  }, 0);
+}
+export function loyaltyXpForLevelV1(level: number): number {
+  if (!Number.isInteger(level) || level < 1 || level > LOYALTY_XP_CAP_V1) return Number.POSITIVE_INFINITY;
+  const n = level - 1;
+  return Math.round(100 * n * n + 2.5 * n * n * n);
+}
+export function loyaltyCooperationLevelV1(entry: LoyaltyArcV1): number {
+  const earned = loyaltyExperienceV1(entry);
+  let level = 1;
+  while (level < LOYALTY_XP_CAP_V1 && earned >= loyaltyXpForLevelV1(level + 1)) level++;
+  return level;
+}
