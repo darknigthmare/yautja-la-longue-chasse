@@ -1,5 +1,13 @@
 # Couverture des biomasks de personnalisation
 
+## Inventaire synchronisé le 7 décembre 2026
+
+Les **60 lignes biomask** de l’inventaire sont désormais réconciliées avec le catalogue utilisé par l’atelier : **60 références raccordées à 59 identités équipables**, dont les deux déclarations de Serpent vers le même masque. Les **46 anciens statuts « à illustrer »** étaient un export obsolète ; leurs images et raccordements existaient déjà. La fidélité visuelle **1:1 reste non certifiée** et les reprises artistiques sont suivies séparément.
+
+[Détail des 46 correspondances et méthode](reconciliation-20261207.md) · [Rapport recalculable](inventory-reconciliation-20261207.json) · [Réserves de fidélité](inventory-fidelity-notes-20261207.json).
+
+## Origine des livraisons
+
 Le registre utilise les 60 lignes dont le champ `part_slot` vaut `biomask` dans [l’inventaire de personnalisation](../../docs/customisation-yautja-v181-source-inventory.csv). L’inventaire conserve aussi des ajouts V182 à V186. Les accessoires, teintes et plaques faciales ont leurs propres emplacements. Les masques de jeux et de BD ajoutés au-delà de ce registre figurent dans le [catalogue des éditions](../../app/game/data/biomaskEditions.json).
 
 | État dans cette livraison | Lignes |

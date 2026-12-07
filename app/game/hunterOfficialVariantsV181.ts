@@ -2911,7 +2911,7 @@ export const HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181: readonly HunterOfficialVari
       ...record,
       integration: "reuse-module",
       native: { field: "biomaskId", value: edition.key },
-      note: "Face illustrée et équipable. Les vues documentées et reconstituées sont détaillées dans le tiroir Masque.",
+      note: "Face illustrée et équipable ; fidélité 1:1 non certifiée. Les sources, les vues reconstituées et les réserves artistiques sont détaillées dans le tiroir Masque.",
     };
   });
 

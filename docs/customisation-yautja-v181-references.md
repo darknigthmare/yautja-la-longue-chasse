@@ -16,6 +16,8 @@ Dans son état historique V181, le [catalogue de production en code](../app/game
 
 Le [**registre CSV V181**](customisation-yautja-v181-source-inventory.csv) fournit une ligne par variante : provenance, média, champ de personnalisation, art réellement présent, besoin de fabrication et statut 1:1 (non validé). Les références sans art ont `needs_new_art=true`, pas « intégré visuellement ».
 
+**Réconciliation du 7 décembre 2026 :** les 46 biomasks encore marqués à illustrer dans cet export disposaient déjà d’éditions raccordées à l’atelier. Les 60 lignes biomask pointent maintenant vers 59 identités équipables (Serpent conserve son alias documentaire), sans certification 1:1 automatique. Les 346 autres lignes sont préservées, dont 311 restent à illustrer selon leur suivi existant. Les chiffres V181 à V186 plus bas sont des jalons historiques. [Correspondances, contrôles et réserves artistiques](../production/biomasks-editions/reconciliation-20261207.md).
+
 **34 URLs sources** distinctes, dont éditeurs, studio cinéma, NECA et deux index secondaires explicitement étiquetés. Ne pas confondre **volume des fiches** et **nombre de personnages**, ni doublonner les mêmes masques déjà intégrés dans la galerie existante. L'inventaire V180 des 540 unités d'assets reste un backlog distinct et ne doit pas être additionné à V181 sans faire les correspondances de pièces.
 
 Répartition dans le registre : 55 biomasks, 11 teintures de masque, 15 dreadlocks, 2 teintures de dreadlocks, 8 motifs et 9 teintes de peau, 11 décals/peintures, 10 teintes d'armure, 38 pièces d'armure, 19 références faciales, 3 éléments cybernétiques, 9 gauntlets, 8 plasmacasters, 13 backs/backpacks, 10 trophées et 14 armes/accessoires.

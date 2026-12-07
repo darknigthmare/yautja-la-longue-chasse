@@ -828,7 +828,7 @@
       {
         "view": "F",
         "file": "/game/biomasks-expansion-20261113/phg/predator_12.png",
-        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "notes": "Études A/B présentes et équipables. Identité Abyss recoupée avec l'image officielle IllFonic du 18 novembre 2020. L'origine des pixels reste une icône communautaire puis une reconstruction. Version B à reprendre : ouvertures des joues et mécanisme central remplacés par des plaques pleines gravées ; ces détails persistent sur le calque porté. Fidélité 1:1 non certifiée.",
         "width": 1254,
         "height": 1254
       }
@@ -884,7 +884,7 @@
       {
         "view": "F",
         "file": "/game/biomasks-expansion-20261113/phg/predator_16.png",
-        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "notes": "Études A/B présentes et équipables. Identité Cyclone recoupée avec l'image officielle IllFonic du 18 novembre 2020. L'origine des pixels reste une icône communautaire puis une reconstruction. Version B à reprendre : sorties cylindriques inférieures remplacées par des cavités triangulaires, composants circulaires stylisés et visière réinterprétée. Fidélité 1:1 non certifiée.",
         "width": 1254,
         "height": 1254
       }
@@ -940,7 +940,7 @@
       {
         "view": "F",
         "file": "/game/biomasks-expansion-20261113/phg/predator_17.png",
-        "notes": "Étude B de l’archive, dans le rendu métallique PHG du jeu.",
+        "notes": "Études A/B présentes et équipables. Identité Vapor recoupée avec l'image officielle IllFonic du 18 novembre 2020. Version B à reprendre : ouvertures du museau et des joues refermées, lentilles claires à la place du maillage sombre. Le master HD garde en plus sa réserve historique d'environ +11 % de largeur. Les calques portés A/B ont depuis été recalés à 155 × 192 avec alpha identique ; cet écart ne décrit pas leur largeur actuelle. Fidélité 1:1 non certifiée.",
         "width": 1254,
         "height": 1254
       }
