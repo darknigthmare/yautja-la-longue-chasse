@@ -1,6 +1,10 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
-> **Branche documentaire de la PR #269 (07/12/2026)** — contenus de planification, pas de nouveau gameplay publié. `main` conserve ses modules et contrats existants tant qu'une PR d'implémentation ne les modifie pas après tests.
+> **PR #269 — branche de développement (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
+
+## État de la livraison réelle
+
+Lire d'abord **[V3 — Code raccordé, limites et tests](livraison-code-intermediaire-v3.md)** avant de qualifier un élément de jouable. La PR a ajouté des interfaces et actions contrôlées dans les six domaines, mais **les 120 chapitres de loyauté restent non implémentés**. Les couleurs de pigments ne sont pas un éditeur génétique ; les plans de véhicules ne sont pas une carrosserie modulaire.
 
 ## Démarrer
 
