@@ -12,6 +12,8 @@ import { inspectClanShipDocking } from "./clanShipDocking";
 import { inspectClanShipOperations } from "./clanShipOperations";
 import { inspectClanHullProject } from "./clanHullProjectV171";
 import { tribunalAccessV147 } from "./honorTribunalV147";
+import { galacticChronologyV1 } from "./galacticChronologyV1";
+import { historicalYoungBloodV1 } from "./historicalYoungBloodsV1";
 
 /**
  * Read-only summary of EXISTING ownership and recruitment authorities.
@@ -29,7 +31,7 @@ export interface OwnershipRowV1 {
   name: string;
   state: string;
   location: string;
-  right: "recruited" | "owned" | "residence" | "collective-access";
+  right: "recruited" | "owned" | "residence" | "collective-access" | "inactive-agreement";
   source: string;
 }
 
@@ -40,6 +42,7 @@ const row = (kind: OwnershipKindV1, id: string, name: string, state: string,
 export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
   const result: OwnershipRowV1[] = [];
   const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
+  const campaignYear = galacticChronologyV1(save).year;
   // A forged or future companion ledger must not mint a human/animal recruit.
   if (residence.status === "valid" || residence.status === "absent") {
     for (const definition of COMPANION_RESIDENCE_DEFINITIONS) {
@@ -47,12 +50,17 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       if (isResidentHoundIdV147(definition.id) || !companionHasRecruitment(save, definition.id)) continue;
       const member = residence.state?.members.find(entry => entry.id === definition.id);
       const kind = isAcolyteCandidateV1(definition.id) ? "acolyte" : "companion";
-      const state = member?.relation === "suspended" ? "Accord suspendu"
+      const historical = historicalYoungBloodV1(definition.id);
+      const departed = !!historical && campaignYear !== null && campaignYear >= historical.fateYear;
+      const inactive = departed || member?.relation === "suspended";
+      const state = departed ? "Archive de chasse · départ filmique enregistré"
+        : member?.relation === "suspended" ? "Accord suspendu"
         : member?.deployment ? "En mission" : member?.installation ? "Quartier installé" : "En réserve";
       const location = member?.installation
         ? (member.installation.host.kind === "clan" ? "Clan Ship" : shipForId(member.installation.host.shipId).name)
         : "Réseau des compagnons";
-      result.push(row(kind, definition.id, definition.name, state, location, "recruited", "companionResidence"));
+      result.push(row(kind, definition.id, definition.name, state, location,
+        inactive ? "inactive-agreement" : "recruited", "companionResidence"));
     }
   }
 
