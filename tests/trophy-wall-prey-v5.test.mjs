@@ -51,7 +51,7 @@ test("human skulls and Harvester crossover do not become automatically huntable 
   }
   assert.equal(skulls.TROPHY_WALL_PLAYABLE_ANALOGUES_V5.length, 19);
   assert.equal(hunted.TROPHY_WALL_HUNTS_V5.length, 19);
-  assert.equal(catalogue.SPACE_HUNT_SITES_V4.length, 38);
+  assert.equal(catalogue.SPACE_HUNT_SITES_V4.length, 41);
 });
 
 test("all 19 prey analogues have a real non-flora V8 species, full bounded stats and game-original mission", () => {
