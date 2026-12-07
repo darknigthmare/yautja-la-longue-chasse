@@ -4,6 +4,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ShipInteriorPlanV5 } from "./systems/shipInteriorPlanV5";
 import type { HuntTerrainPrimitiveV1 } from "./systems/huntCustomLevelV1";
+import { isShipId, shipTopAssetPath, shipForId, type ShipId } from "./shipCatalogue";
 import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import {
   createShipEscapeV9, shipEscapeGatesV9,
@@ -24,12 +25,15 @@ type Key = typeof keys[number];
  * Post-escape cinematic is original code art, not footage from any film.
  */
 export default function ShipBoardingEscapeV9({
-  plan,approach,mode="sabotage",pressurePrimitives=EMPTY_ESCAPE_PRIMITIVES_V10,onComplete,reducedMotion=false,interactButton=1,
+  plan,approach,mode="sabotage",pressurePrimitives=EMPTY_ESCAPE_PRIMITIVES_V10,
+  personalShipId=null,onComplete,reducedMotion=false,interactButton=1,
 }:{
   plan:ShipInteriorPlanV5;
   approach:ShipBoardingApproachV9;
   mode?:ShipReturnModeV10;
   pressurePrimitives?:readonly HuntTerrainPrimitiveV1[];
+  /** Only the actual acquired V159 hull (never enemy ship or historical prop). */
+  personalShipId?:ShipId|null;
   onComplete:(result:{escaped:boolean;secondsLeft:number;alarmCount:number})=>void;
   reducedMotion?:boolean;
   interactButton?:number;
@@ -40,6 +44,7 @@ export default function ShipBoardingEscapeV9({
   const phaseRef=useRef<Phase>("escape");
   const [warning,setWarning]=useState<string|null>(null);
   const [finishedCinema,setFinishedCinema]=useState(false);
+  const [personalHullImageFailed,setPersonalHullImageFailed]=useState(false);
   const filmClock=useRef(0);
   const input=useRef<Record<Key,boolean>>({left:false,right:false,sprint:false,crouch:false,interact:false});
   const root=useRef<HTMLElement>(null);
@@ -105,6 +110,8 @@ export default function ShipBoardingEscapeV9({
   const arming=game.status==="arming";
   const gates=shipEscapeGatesV9(plan);
   const guards=shipEscapeCrewContactsV10(plan,game.elapsed,approach,game.alarm);
+  const confirmedHull=isShipId(personalShipId)?personalShipId:null;
+  const confirmedHullName=confirmedHull?shipForId(confirmedHull).name:"Navette du chasseur";
   const repairPads=pressurePrimitives.flatMap(primitive=>{
     if(primitive.kind!=="vacuum-leak")return [];
     const plate=pressurePrimitives.find(item=>
@@ -230,13 +237,18 @@ export default function ShipBoardingEscapeV9({
       <div className={styles.stars}/>
       <div className={styles.enemyShip}><span className={styles.bridge}/></div>
       {mode==="sabotage"&&<div className={styles.blast}/>}
-      <div className={styles.playerShuttle}/>
+      <div className={styles.playerShuttle} data-personal-hull-v10={confirmedHull??"unidentified"}
+        aria-label={"Départ à bord de "+confirmedHullName}>
+        {confirmedHull&&!personalHullImageFailed&&
+          <img src={shipTopAssetPath(confirmedHull)} alt=""
+            className={styles.personalHullArtV10} onError={()=>setPersonalHullImageFailed(true)}/>}
+      </div>
       <div className={styles.cinematicCaption}>{mode==="intact"
         ?"RETOUR CONFIRMÉ · COQUE ENNEMIE PRÉSERVÉE"
         :"DÉTONATION CONFIRMÉE · LA NAVETTE QUITTE LA ZONE"}</div>
       <div className={styles.ending}>
         <p>{mode==="intact"
-          ? "Le chasseur s'est retiré par les vrais sas et rejoint son navire personnel. La coque ennemie est laissée intacte et aucun transfert de propriété n'est accordé."
+          ? "Le chasseur s'est retiré par les vrais sas et rejoint "+confirmedHullName+". La coque ennemie est laissée intacte et aucun transfert de propriété n'est accordé."
           : "Le navire ennemi se disloque. Tu t'es extrait à bord de ta navette avant l'onde de choc. Aucun vaisseau adverse n'est attribué au joueur."}</p>
         <button type="button" data-ship-escape-v9-success
           disabled={!finishedCinema} onClick={()=>report(true)}>
