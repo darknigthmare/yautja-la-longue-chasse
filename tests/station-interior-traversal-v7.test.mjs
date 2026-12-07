@@ -68,3 +68,44 @@ test("an imported station cannot claim nonadjacent rooms without visiting the co
   real.active.visited=["airlock","concourse","market"];
   assert(port.readStationPortV6(real));
 });
+
+
+test("guided walk finds a collision-aware physical route to every station door",()=>{
+  for(const station of port.SPACE_STATION_PORTS_V6){
+    for(const room of station.rooms){
+      const obstacles=walk.stationRoomObstaclesV7(room.id);
+      const source=start();
+      for(const door of walk.stationRoomDoorsV7(room,station.rooms)){
+        if(walk.stationWalkNearV7(source,door))continue;
+        const path=walk.stationWalkRouteV7(source,door,obstacles);
+        assert(path.length>0,station.stationId+"/"+room.id+"→"+door.target);
+        const last=path.at(-1);
+        assert(walk.stationWalkNearV7(last,door,58),
+          "assisted walking must stop near the real doorway");
+        for(const point of path){
+          assert(point.x>=walk.STATION_INTERIOR_BOUNDS_V7.left);
+          assert(point.x<=walk.STATION_INTERIOR_BOUNDS_V7.right);
+          assert(point.y>=walk.STATION_INTERIOR_BOUNDS_V7.back);
+          assert(point.y<=walk.STATION_INTERIOR_BOUNDS_V7.front);
+          for(const furniture of obstacles){
+            const radius=walk.STATION_INTERIOR_BOUNDS_V7.avatarRadius;
+            assert(point.x+radius<=furniture.x || point.x-radius>=furniture.x+furniture.width ||
+              point.y+radius<=furniture.y || point.y-radius>=furniture.y+furniture.height,
+              "route clipped furniture "+furniture.id);
+          }
+        }
+      }
+    }
+  }
+  assert.deepEqual(walk.stationWalkRouteV7(start(),{x:Number.NaN,y:0},[]),[]);
+});
+
+test("assisted routing still requires a separate physical door action",()=>{
+  const src=fs.readFileSync("app/game/StationInteriorTraverseV7.tsx","utf8");
+  assert.match(src,/stationWalkRouteV7/);
+  assert.match(src,/stationWalkStepV7/);
+  assert.match(src,/autoRoute\.current/);
+  assert.match(src,/onEnterRoom\(target\)/);
+  assert.match(src,/confirme l'entrée au sas/);
+  assert.match(src,/setGuidance/);
+});
