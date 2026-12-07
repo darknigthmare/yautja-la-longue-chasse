@@ -108,7 +108,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-SPIKED",
@@ -157,7 +172,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-HORNHEAD",
@@ -205,7 +235,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-LASERSHOT",
@@ -254,7 +299,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-SCAVAGE",
@@ -303,7 +363,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-HIVEWARS",
@@ -351,7 +426,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-NIGHTSTORM",
@@ -399,7 +489,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-ANUBIS",
@@ -447,7 +552,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 5,
+        "recommendedLevel": 41,
+        "targetCap": 50,
+        "rarity": "légendaire",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-EXALTED",
@@ -496,7 +616,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-GLADIATOR",
@@ -544,7 +679,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-AMAZON",
@@ -592,7 +742,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-PIRATE",
@@ -640,7 +805,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-EXILED",
@@ -689,7 +869,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-VIKING-PHG",
@@ -737,7 +932,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-ONI-PHG",
@@ -787,7 +997,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-JOTUN-PHG",
@@ -837,7 +1062,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-FATHER-PHG",
@@ -887,7 +1127,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 5,
+        "recommendedLevel": 41,
+        "targetCap": 50,
+        "rarity": "légendaire",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-WITCH-GEAR",
@@ -936,7 +1191,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-FOURARMS",
@@ -984,7 +1254,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-3MAND",
@@ -1032,7 +1317,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-SUPER",
@@ -1082,7 +1382,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-FERAL",
@@ -1131,7 +1446,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-BIONIC",
@@ -1180,7 +1510,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-HUN-MACHIKO",
@@ -1228,7 +1573,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "human",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-FAUNA-KALISK-ADULT",
@@ -1279,7 +1639,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 5,
+        "recommendedLevel": 41,
+        "targetCap": 50,
+        "rarity": "légendaire",
+        "statsBlueprintKind": "hound",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Kalisk",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-FAUNA-BUD",
@@ -1330,7 +1705,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "hound",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Kalisk",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-FAUNA-BONEBISON",
@@ -1381,7 +1771,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "hound",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-FAUNA-LUNA",
@@ -1429,7 +1834,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "hound",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-FAUNA-VULTURE",
@@ -1476,7 +1896,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "hound",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-FAUNA-ROCK",
@@ -1524,7 +1959,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "hound",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-FAUNA-GRUB",
@@ -1572,7 +2022,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 1,
+        "recommendedLevel": 1,
+        "targetCap": 50,
+        "rarity": "commun",
+        "statsBlueprintKind": "hound",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-FLORA-RAZOR",
@@ -1620,7 +2085,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "house",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-FLORA-TREE",
@@ -1670,7 +2150,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "house",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-ALLY-THIA",
@@ -1720,7 +2215,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "synthetic",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-ALLY-TESSA",
@@ -1768,7 +2278,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "synthetic",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-VEH-BLADE-VIPER",
@@ -1818,7 +2343,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-VEH-BLADE-KENNER",
@@ -1867,7 +2407,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-VEH-HOVERBAD",
@@ -1916,7 +2471,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-VEH-CLANLORD",
@@ -1965,7 +2535,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-VEH-CARGOSLED",
@@ -2014,7 +2599,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-VEH-ESCAPEORB",
@@ -2063,7 +2663,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-SHIP-KWEI",
@@ -2112,7 +2727,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "personal-ship",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-WEAP-CHAIN",
@@ -2161,7 +2791,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-WEAP-SHOCK",
@@ -2209,7 +2854,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-WEAP-SWORD",
@@ -2257,7 +2917,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-WEAP-DRONE",
@@ -2305,7 +2980,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-WEAP-DUAL",
@@ -2353,7 +3043,22 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     },
     {
       "id": "V5-WEAP-FALCON",
@@ -2401,7 +3106,23 @@
         "acquisition-eligibility",
         "save-authority",
         "qa-1to1"
-      ]
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
     }
-  ]
+  ],
+  "balanceDescription": "Tiers and recommendedLevel are original fan-game balancing targets ONLY. No XP/state/stat improvements are granted; the linked complete blueprint enumerates null values to author."
 }
