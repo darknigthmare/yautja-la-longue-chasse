@@ -301,7 +301,7 @@ export interface HuntTerrainStateV1 {
   sinkZoneId: string | null;
 }
 
-export type HuntTerrainEventV1 = "plate-pressed" | "door-opened" | "gate-opened" | "sink-max" | "gust";
+export type HuntTerrainEventV1 = "plate-pressed" | "door-opened" | "gate-opened" | "pressure-sealed" | "sink-max" | "gust";
 
 /** The hunter body as the step sees it (world px; `grounded` from the host's collision sweep). */
 export interface HuntTerrainBodyV1 { x: number; y: number; width: number; height: number; grounded: boolean; velocityX: number }
@@ -443,6 +443,9 @@ export function stepHuntTerrainV1(
       if ((door.kind === "sealed-door" || door.kind === "enclosure-gate") && door.plateId === p.id) {
         open(door.id, door.kind === "sealed-door" ? "door-opened" : "gate-opened");
       }
+      if (door.kind === "vacuum-leak" && door.sealPlateId === p.id) {
+        open(door.id, "pressure-sealed");
+      }
     }
   }
   for (const p of primitives) {
@@ -477,6 +480,25 @@ export function stepHuntTerrainV1(
         if (inside(p) && huntTerrainCycleActiveV1(p.cycle, elapsed)) {
           pushX += p.force * (body.grounded ? t.windGroundFactor : 1);
           if (!huntTerrainCycleActiveV1(p.cycle, elapsed - deltaSeconds) || elapsed < deltaSeconds) events.push("gust");
+        }
+        break;
+      case "vacuum-leak": {
+        // The breach is dangerous only while open, within its vertical volume,
+        // and inside the timed pressure cycle. The repair plate seals it
+        // permanently (same authoritative terrain state as real doors).
+        if (openedAt[p.id] === undefined &&
+            overlapping(p) && feetY > floorY - p.height &&
+            huntTerrainCycleActiveV1(p.cycle, elapsed)) {
+          pushX += p.force * (body.grounded ? t.windGroundFactor : 1);
+          movement *= 0.86;
+          damage += p.damagePerSecond;
+        }
+        break;
+      }
+      case "ship-gravlift":
+        if (overlapping(p) && feetY > floorY - p.height &&
+            huntTerrainCycleActiveV1(p.cycle, elapsed)) {
+          liftSpeed = Math.max(liftSpeed ?? 0, p.lift);
         }
         break;
       case "rising-tide": {
