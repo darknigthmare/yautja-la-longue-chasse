@@ -1,5 +1,6 @@
 import { ecologyV8EnemyForId } from "../ecologyV8";
 import { trophyWallCreatureRigV6 } from "../trophyWallCreatureV6";
+import { shipElevatorSpecValidV8 } from "./shipElevatorCabinV8";
 import { validateShipInteriorPlanV5, type ShipInteriorPlanV5 } from "./shipInteriorPlanV5";
 import type { BiomeId, ExplorationProgress, MissionId } from "../types";
 import { applyExplorationWorld } from "./explorationRegions";
@@ -171,7 +172,7 @@ export interface HuntCustomTerrainV1 {
 
 /** Every terrain primitive kind (V1.2), in the order the Homeworld regions asked for them. */
 export const HUNT_TERRAIN_PRIMITIVE_KINDS_V1 = [
-  "lava-flow", "sinking-sand", "wind-gust-zone", "vacuum-leak", "ship-gravlift", "rising-tide", "steam-updraft", "sealed-door", "pressure-plate",
+  "lava-flow", "sinking-sand", "wind-gust-zone", "vacuum-leak", "ship-gravlift", "ship-cabin-lift", "rising-tide", "steam-updraft", "sealed-door", "pressure-plate",
   "rope-bridge", "low-ceiling", "dune-slope", "canopy-sway", "mud-depth-floor", "swim-channel", "tide-pool",
   "pillar-column", "enclosure-gate", "observation-glass",
 ] as const;
@@ -206,6 +207,9 @@ export type HuntTerrainPrimitiveV1 =
       cycle: HuntTerrainCycleV1; sealPlateId: string }
   /** Boarding: active vertical grav-lift, physically raising the hunter to a reachable upper gantry. */
   | HuntTerrainSpanV1 & { kind: "ship-gravlift"; height: number; lift: number; cycle: HuntTerrainCycleV1 }
+  /** Physical ship elevator: a carried platform with a lower stop, upper stop, travel and dwells. */
+  | HuntTerrainSpanV1 & { kind: "ship-cabin-lift"; rise: number;
+      periodSeconds: number; travelSeconds: number; dwellSeconds: number; phase?: number }
   /** Water rising from `lowDepth` to `highDepth` px (0–200) and back over `periodSeconds`; may drown at high water. */
   | HuntTerrainSpanV1 & { kind: "rising-tide"; lowDepth: number; highDepth: number; periodSeconds: number; damagePerSecond?: number }
   /** Shallow rock pool, depth 12–60 px: slower walk. */
@@ -488,6 +492,7 @@ const PRIMITIVE_FIELDS: Readonly<Record<HuntTerrainPrimitiveKindV1, Readonly<Rec
   "wind-gust-zone": { force: [-600, 600] },
   "vacuum-leak": { height: [120, 420], force: [-600, 600], damagePerSecond: [1, 40] },
   "ship-gravlift": { height: [180, 600], lift: [200, 1000] },
+  "ship-cabin-lift": { rise: [100, 440], periodSeconds: [8, 36], travelSeconds: [1.5, 10], dwellSeconds: [1, 8] },
   "rising-tide": { lowDepth: [0, 200], highDepth: [20, 200], periodSeconds: [6, 90] },
   "tide-pool": { depth: [12, 60] },
   "swim-channel": { depth: [60, 260] },
@@ -508,6 +513,7 @@ const FLOOR_PRIMITIVES: readonly string[] = ["lava-flow", "sinking-sand", "mud-d
 /** Width bounds per kind (default 40 to the world width). */
 const PRIMITIVE_WIDTHS: Partial<Record<HuntTerrainPrimitiveKindV1, readonly [number, number]>> = {
   "sealed-door": [16, 80], "enclosure-gate": [16, 80], "pressure-plate": [30, 200],
+  "ship-cabin-lift": [60, 220],
   "observation-glass": [16, 160], "pillar-column": [30, 160],
 };
 
@@ -543,6 +549,10 @@ function terrainPrimitiveErrors(value: unknown, world: WorldBlueprint): string[]
       ? !finiteIn(primitive.y, kind === "rope-bridge" ? world.floorY - 260 : ceilingTop, kind === "rope-bridge" ? world.floorY : floorTop)
       : !finiteIn(primitive[key], min, max));
     if (bad) { errors.push(`${at}: ${bad[0]} is out of range`); continue; }
+    if (kind === "ship-cabin-lift" && (!shipElevatorSpecValidV8(primitive as unknown as {
+      rise:number;periodSeconds:number;travelSeconds:number;dwellSeconds:number;phase?:number;
+    }) || (primitive.rise as number) > world.floorY - (world.minY ?? 0) - 165))
+      errors.push(`${at}: invalid two-stop travel cycle or unreachable upper level`);
     if ((kind === "wind-gust-zone" || kind === "vacuum-leak") && (primitive.force === 0 || !cycleOk(primitive.cycle))) errors.push(`${at}: needs a non-zero force and a cycle`);
     if ((kind === "lava-flow" || kind === "steam-updraft" || kind === "ship-gravlift") && primitive.cycle !== undefined && !cycleOk(primitive.cycle)) errors.push(`${at}: cycle is malformed`);
     if (kind === "rising-tide" && !((primitive.highDepth as number) > (primitive.lowDepth as number))) errors.push(`${at}: highDepth must exceed lowDepth`);
