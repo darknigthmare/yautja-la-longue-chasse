@@ -5,6 +5,7 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 const qa = homeworldSceneSsrV78();
 const residence = qa.load('app/game/systems/companionResidence.ts');
 const rare = qa.load('app/game/systems/rareHuntCompanionsV1.ts');
+const loyaltyRules = qa.load('app/game/systems/companionLoyaltyContractsV1.ts');
 const REGULAR_PILOT_IDS = residence.COMPANION_PILOT_IDS.filter(id => !rare.isRareHuntCompanionV1(id));
 const saves = qa.load('app/game/save.ts');
 const triad = qa.load('app/game/systems/planetInsertion.ts');
@@ -197,6 +198,89 @@ test('two rare original hunters require real Elite, justice, honor and several p
     const roundtrip=saves.normalizeSave(save);
     assert.equal(roundtrip.expeditionRoster.members.filter(member=>member.id===candidate.id).length,1);
   }
+});
+
+
+test('six real field chapters of loyalty require a deployed companion, distinct hunt receipts and physical debriefs',()=>{
+  let save=recruitTriad(travelled());
+  save=pilot(save,'cadet-sable');
+  save=refit(save,'cadet-sable');
+  save=refit(save,'karhek');
+  const id='cadet-sable';
+  const arc=loyaltyRules.companionLoyaltyContractV1(id);
+  assert.equal(arc.chapters.length,6);
+  assert.equal(save.companionResidence.loyalty,undefined,'old save has no fabricated loyalty');
+  refused(save,{type:'loyalty-respond',id,choiceId:'respect'});
+  save=perform(save,{type:'begin-loyalty',id});
+  assert.equal(save.companionResidence.loyalty[0].status,'active');
+  assert.equal(save.companionResidence.loyalty[0].chapterIndex,0);
+  assert.equal(save.companionResidence.loyalty[0].receipts.length,0);
+  assert.equal(saves.normalizeSave(save).companionResidence.loyalty[0].status,'active');
+  for(const [index,chapter] of arc.chapters.entries()){
+    if(index===0){
+      const solo=newHunt(save,chapter.missionId,{version:1,method:'ship',team:'solo'},
+        {score:99,scans:5});
+      assert.equal(solo.companionResidence.loyalty[0].status,'active',
+        'high score without the assigned companion is NOT loyalty');
+      save=solo;
+      const underScore=newHunt(save,chapter.missionId,{version:1,method:'ship',team:'triad',memberIds:['karhek',id]},
+        {score:chapter.requiredScore-1,scans:chapter.requiredScans});
+      assert.equal(underScore.companionResidence.loyalty[0].status,'active',
+        'real field run with missing score cannot grant loyalty');
+      save=underScore;
+    }
+    const before=JSON.stringify(save.companionResidence);
+    refused(save,{type:'loyalty-respond',id,choiceId:chapter.choiceOptions[0].id});
+    assert.equal(JSON.stringify(save.companionResidence),before,'no debrief before the field proof');
+    save=newHunt(save,chapter.missionId,{version:1,method:'ship',team:'triad',memberIds:['karhek',id]},
+      {score:chapter.requiredScore,scans:chapter.requiredScans});
+    let storyline=save.companionResidence.loyalty[0];
+    assert.equal(storyline.status,'awaiting-debrief');
+    assert.equal(storyline.chapterIndex,index);
+    assert.equal(storyline.receipts.length,index+1);
+    assert.equal(storyline.receipts[index].questId,chapter.questId);
+    refused(save,{type:'loyalty-respond',id,choiceId:'unknown-choice'});
+    const wrong=chapter.choiceOptions.find(option=>!option.accepted);
+    if(wrong)refused(save,{type:'loyalty-respond',id,choiceId:wrong.id});
+    refused(save,{type:'loyalty-respond',id,choiceId:chapter.choiceOptions[0].id},'training-arena');
+    const chosen=chapter.choiceOptions[0];
+    save=perform(save,{type:'loyalty-respond',id,choiceId:chosen.id});
+    storyline=save.companionResidence.loyalty[0];
+    assert.equal(storyline.chapterIndex,index+1);
+    assert.equal(storyline.status,index===5?'pledged':'active');
+    assert.equal(storyline.receipts.length,index+1);
+    const normalized=saves.normalizeSave(save);
+    assert.equal(normalized.companionResidence.loyalty[0].chapterIndex,index+1,'save round trip');
+  }
+  refused(save,{type:'begin-loyalty',id});
+  assert.equal(save.companionResidence.loyalty[0].status,'pledged');
+  assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
+  assert.equal(save.expeditionRoster.members.filter(member=>member.id===id).length,1);
+});
+
+test('rare champions may finish loyalty independently; no rank, marks, ship or historical character is granted',()=>{
+  let save=travelled();
+  save={...save,profile:{...save.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:6000}};
+  save=recruitTriad(save);
+  save=pilot(save,'serpent-vanguard');
+  save=refit(save,'serpent-vanguard');
+  save=refit(save,'karhek');
+  const beginningMarks=save.profile.clanMarks;
+  const id='serpent-vanguard',arc=loyaltyRules.companionLoyaltyContractV1(id);
+  save=perform(save,{type:'begin-loyalty',id});
+  for(const [index,chapter] of arc.chapters.entries()){
+    save=newHunt(save,chapter.missionId,{version:1,method:'ship',team:'triad',memberIds:['karhek',id]},
+      {score:chapter.requiredScore,scans:chapter.requiredScans});
+    const choice=index===5?chapter.choiceOptions.find(x=>x.ending==='independent'):chapter.choiceOptions.find(x=>x.accepted);
+    save=perform(save,{type:'loyalty-respond',id,choiceId:choice.id});
+  }
+  assert.equal(save.companionResidence.loyalty[0].status,'independent');
+  assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
+  assert.equal(save.profile.clanMarks,beginningMarks,'no bonus currencies from replayed hunts outside original mission rewards');
+  assert.equal(save.profile.rankId,'elite','no promotion by loyalty');
+  assert.equal(save.expeditionRoster.members.filter(m=>m.id===id).length,1,'no clone');
+  assert.equal(save.mobilityV1?.owned?.some(vehicle=>vehicle.id==='blade_fighter_viper')??false,false);
+  assert.equal(save.appearance.presetId,'custom','original historical Viper not automatically equipped');
 });
 
 test('owner, stale revision, physical station, active scene and explicit recruitment are required', () => {
