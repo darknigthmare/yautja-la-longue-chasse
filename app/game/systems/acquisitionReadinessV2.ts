@@ -55,11 +55,10 @@ export function acquisitionReadinessV2(
     "Prêt, service, référence ou accord social : aucun droit de propriété transféré.");
   if (route.status !== "runtime") return gate("unverifiable", "Type de voie inconnu.");
 
-  const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
-  const mobility = inspectMobilityLedger(save.mobilityV1, save.createdAt);
-  const mount = inspectMountsV153(save.mountsV153, save.createdAt);
-
+  // Inspect only the owner register for the selected kind. The catalogue
+  // contains hundreds of models and most routes are informational.
   if (entry.kind === "acolyte" || entry.kind === "companion") {
+    const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
     if (badSave(residence.status)) return gate("unverifiable",
       "Registre des compagnons incompatible : protéger la sauvegarde avant toute décision.");
     const definition = COMPANION_RESIDENCE_DEFINITIONS.find(def => def.id === entry.id);
@@ -133,6 +132,7 @@ export function acquisitionReadinessV2(
   }
 
   if (entry.kind === "vehicle") {
+    const mobility = inspectMobilityLedger(save.mobilityV1, save.createdAt);
     if (badSave(mobility.status)) return gate("unverifiable",
       "Registre de mobilité incompatible : pas de vente ni de récompense supposée.");
     if (entry.owned) return gate("acquired", "Engin personnel déjà inscrit au garage, état et modules conservés.");
@@ -162,6 +162,7 @@ export function acquisitionReadinessV2(
   }
 
   if (entry.kind === "mount") {
+    const mount = inspectMountsV153(save.mountsV153, save.createdAt);
     if (badSave(mount.status)) return gate("unverifiable",
       "Archive des montures incompatible : impossible de déduire l'adoption.");
     if (entry.owned) return gate("acquired", "Monture adoptée, le BOND et la fatigue sont propres à cet individu.");
