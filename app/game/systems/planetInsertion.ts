@@ -6,6 +6,8 @@ import type { CompanionResidenceState } from './companionResidence';
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
 import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, isRareHuntCompanionV1 } from './rareHuntCompanionsV1';
+import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, knownYoungBloodProfileV1,
+  knownYoungBloodAppearanceV1, knownYoungBloodLoadoutV1, isKnownYoungBloodV1 } from './knownYoungBloodCompanionsV1';
 
 /** Frozen at departure and carried into the actual hunt, including a skipped montage. */
 export interface PlanetInsertionPlan {
@@ -38,6 +40,11 @@ const FIELD_CREW = [
     invitation: 'Atteins Elite, accomplis les dossiers de ruines et de canopée, accepte une nouvelle chasse de ruche puis l’accord personnel du Serpent.' },
   { id: 'cinder-warden', name: 'Cendre-de-Fer', role: 'Veilleur original du confinement', color: '#a2a3a0',
     invitation: 'Atteins Elite, remplis les dossiers de ruche et glace, puis mène sa contre-chasse sur Cinder-12 et installe son quartier.' },
+  ...KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile=>({
+    id:profile.id,name:profile.name,role:profile.role,color:'#aaa6a0',
+    invitation:'Termine ses chasses, les trois épreuves et l’alcôve. '+profile.sourceContinuity+
+      ' : recrue mémorielle originale ou allié invité de fan-game ; aucun personnage mort n’est ressuscité.',
+  })),
 ] as const;
 export const EXPEDITION_MEMBERS = [...TRIO_MEMBERS, ...FIELD_CREW] as const;
 export type ExpeditionMemberId = typeof EXPEDITION_MEMBERS[number]['id'];
@@ -55,6 +62,11 @@ export const EXPEDITION_MEMBER_HEALTH: Readonly<Record<ExpeditionMemberId, numbe
   'cadet-sable': 78, 'cadet-cendre': 92,
   'serpent-vanguard': rareHuntCompanionProfileV1('serpent-vanguard')!.health,
   'cinder-warden': rareHuntCompanionProfileV1('cinder-warden')!.health,
+  'avp-scar-memory': knownYoungBloodProfileV1('avp-scar-memory')!.health,
+  'avp-celtic-memory': knownYoungBloodProfileV1('avp-celtic-memory')!.health,
+  'avp-chopper-memory': knownYoungBloodProfileV1('avp-chopper-memory')!.health,
+  'phg-exalted-guest': knownYoungBloodProfileV1('phg-exalted-guest')!.health,
+  'avp-dark-guest': knownYoungBloodProfileV1('avp-dark-guest')!.health,
 });
 export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { cooldown: number; damage: number }>> = Object.freeze({
   karhek: { cooldown: 1.55, damage: 9 }, saketh: { cooldown: 1.8, damage: 12 },
@@ -63,6 +75,11 @@ export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { coo
   'cadet-sable': { cooldown: 2.15, damage: 5 }, 'cadet-cendre': { cooldown: 2.4, damage: 6 },
   'serpent-vanguard': { ...rareHuntCompanionProfileV1('serpent-vanguard')!.attack },
   'cinder-warden': { ...rareHuntCompanionProfileV1('cinder-warden')!.attack },
+  'avp-scar-memory': { ...knownYoungBloodProfileV1('avp-scar-memory')!.attack },
+  'avp-celtic-memory': { ...knownYoungBloodProfileV1('avp-celtic-memory')!.attack },
+  'avp-chopper-memory': { ...knownYoungBloodProfileV1('avp-chopper-memory')!.attack },
+  'phg-exalted-guest': { ...knownYoungBloodProfileV1('phg-exalted-guest')!.attack },
+  'avp-dark-guest': { ...knownYoungBloodProfileV1('avp-dark-guest')!.attack },
 });
 
 export function expeditionMemberIds(plan: Pick<PlanetInsertionPlan, 'team' | 'memberIds'>): readonly ExpeditionMemberId[] {
@@ -74,6 +91,7 @@ export const EXPEDITION_CARE_COST = Object.freeze({ recovering: 20, missing: 60 
 export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppearance {
   if (isAcolyteCandidateV1(id)) return acolyteAppearanceV1(id);
   if (isRareHuntCompanionV1(id)) return rareHuntAppearanceV1(id);
+  if (isKnownYoungBloodV1(id)) return knownYoungBloodAppearanceV1(id);
   const tracker = id === 'karhek' || id === 'cold-trace';
   const instructor = id === 'lance-fendue';
   return { presetId: 'custom', bodyMorphId: instructor ? 'elder' : 'classic', headStyleId: 'legacy-clan',
@@ -87,6 +105,7 @@ export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppear
 export function expeditionMemberLoadout(id: ExpeditionMemberId): Loadout {
   if (isAcolyteCandidateV1(id)) return acolyteLoadoutV1(id);
   if (isRareHuntCompanionV1(id)) return rareHuntLoadoutV1(id);
+  if (isKnownYoungBloodV1(id)) return knownYoungBloodLoadoutV1(id);
   const tracker = id === 'karhek' || id === 'cold-trace';
   return { armorId: tracker ? 'scout' : 'hunter', weaponIds: ['combistick', 'wristblades'],
     gearIds: tracker ? ['motion-sensor', 'audio-decoy'] : ['snare', 'motion-sensor'] };
