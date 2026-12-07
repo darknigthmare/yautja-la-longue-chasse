@@ -61,6 +61,7 @@ import {
 } from "./systems/spaceRoutesV159";
 import strategicStyles from "./GalaxyStrategicV1.module.css";
 import SpaceHuntBoardV4 from "./SpaceHuntBoardV4";
+import SpaceStationPortV6 from "./SpaceStationPortV6";
 import { SPACE_HUNT_SITES_V4 } from "./systems/spaceHuntSitesV4";
 import {
   planSpaceCourseV3,
@@ -158,6 +159,11 @@ export interface GalaxyMapPanelProps {
     ship: SpacePersonalShipV159;
     disabled: boolean;
     onAction: (action: SpaceRoutesActionV159) => SpaceRoutesResultV159;
+    stationEconomyV6?: {
+      marks: number; honor: number;
+      unlockedGearIds: readonly import("./types").GearId[];
+      completedMissionIds: readonly MissionId[];
+    };
   };
 }
 
@@ -1392,6 +1398,31 @@ export default function GalaxyMapPanel({
             </Suspense>
           )}
         </div>
+        {orbitalLog && orbitalLog.stationEconomyV6 &&
+          (displayedSystemId || orbitalLog.routes.stationPortV6?.active) && (
+          <SpaceStationPortV6
+            displayedSystemId={displayedSystemId}
+            routes={orbitalLog.routes}
+            shipId={orbitalLog.ship.owned && orbitalLog.ship.shipId === selectedShipId
+              ? selectedShipId : null}
+            disabled={orbitalControlsDisabled}
+            flightPosition={{ x: flight.position.x / stageAspect, y: flight.position.y }}
+            aspect={stageAspect}
+            confirmedYear={confirmedYear}
+            marks={orbitalLog.stationEconomyV6.marks}
+            honor={orbitalLog.stationEconomyV6.honor}
+            unlockedGearIds={orbitalLog.stationEconomyV6.unlockedGearIds}
+            completedMissionIds={orbitalLog.stationEconomyV6.completedMissionIds}
+            onAction={orbitalLog.onAction}
+            onApproach={(bodyId,label) => {
+              const anchor = selection.system?.bodies.find(body=>body.id===bodyId);
+              if (!anchor || suspendedRef.current || orbitalControlsDisabled) return;
+              stageRef.current?.focus({ preventScroll: true });
+              traceFlightTarget("port-"+bodyId,label,
+                galaxyFlightPointFromMapPosition(anchor.position,stageAspectRef.current));
+            }}
+          />
+        )}
         {displayedSystemId && orbitalLog && (
           <SpaceHuntBoardV4
             displayedSystemId={displayedSystemId}
