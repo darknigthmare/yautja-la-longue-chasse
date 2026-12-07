@@ -434,3 +434,18 @@ test("sabotage may detonate alongside an already sealed hunter ship before its s
   assert.equal(state.secondsLeft,0);
   assert.equal(m.boardingEscapeDockedV2(state),false);
 });
+
+test("damaged player hull from real space battle slows but never hard-locks safe escape",()=>{
+  let strong=m.prepareBoardingReturnV2(DECKS,19,"stealth",0,undefined,[],undefined,100);
+  let damaged=m.prepareBoardingReturnV2(DECKS,19,"stealth",0,undefined,[],undefined,15);
+  strong={...strong,progress:strong.distance,hatchSeconds:1.65,hatchSealed:true};
+  damaged={...damaged,progress:damaged.distance,hatchSeconds:1.65,hatchSealed:true};
+  const a=m.stepBoardingEscapeV2(strong,{forward:true,sprint:true},.1);
+  const b=m.stepBoardingEscapeV2(damaged,{forward:true,sprint:true},.1);
+  assert.ok(a.shipSeparation>b.shipSeparation);
+  assert.equal(damaged.playerHullPercent,15);
+  for(let i=0;i<100&&damaged.status==="running";i++)
+    damaged=m.stepBoardingEscapeV2(damaged,{forward:true,sprint:true},.1);
+  assert.equal(damaged.status,"docked");
+  assert.ok(damaged.shipSeparation>=damaged.requiredSeparation);
+});

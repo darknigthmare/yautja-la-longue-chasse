@@ -203,10 +203,10 @@ test("dishonour counts each distinct violation once and ignores other honour eve
 test("the space-battle adapter builds the ship props for both boarding results", () => {
   assert.deepEqual(m.spaceBattleBoardingToShipBoardingV1(
     { outcome: "boarding-attack", targetShipClassId: "fregate-braise", seed: 99, dishonour: 1, hullLeft: 60 }),
-  { direction: "attack", shipClassId: "fregate-braise", seed: 99, enemyName: "Frégate Braise" });
+  { direction: "attack", shipClassId: "fregate-braise", seed: 99, enemyName: "Frégate Braise", playerHullPercent: 60 });
   assert.deepEqual(m.spaceBattleBoardingToShipBoardingV1(
     { outcome: "boarding-defence", attackerShipClassId: "barge-ecorcheuse", seed: -1, dishonour: 0, hullLeft: 20 }),
-  { direction: "defence", shipClassId: "barge-ecorcheuse", seed: 4294967295, enemyName: "Barge écorcheuse" });
+  { direction: "defence", shipClassId: "barge-ecorcheuse", seed: 4294967295, enemyName: "Barge écorcheuse", playerHullPercent: 20 });
   const unknown = m.spaceBattleBoardingToShipBoardingV1({ outcome: "boarding-attack", targetShipClassId: "classe-future", seed: NaN });
   assert.deepEqual(unknown, { direction: "attack", shipClassId: m.SHIP_BOARDING_DATA_V1.defaultClassId, seed: 0, enemyName: "Rôdeur Épine" });
 });
@@ -302,4 +302,15 @@ test("real early-abort coordinates are preserved; unknown coordinates never spoo
   assert.deepEqual(m.shipBoardingOutcomeV1({ outcome: "abandoned", honorEvents: [],
     boardingExitPositionV3: { x: 99999, worldWidth: 3500 } }, "attack"),
     { outcome: "withdrawn", dishonour: 0 });
+});
+
+test("piloted boarding carries real player hull condition, not a fictional enemy hull",()=>{
+  const entry=m.spaceBattleBoardingToShipBoardingV1({
+    outcome:"boarding-attack",targetShipClassId:"rodeur-epine",seed:9,hullLeft:18
+  });
+  assert.equal(entry.playerHullPercent,18);
+  const clipped=m.spaceBattleBoardingToShipBoardingV1({
+    outcome:"boarding-defence",attackerShipClassId:"rodeur-epine",seed:9,hullLeft:140
+  });
+  assert.equal(clipped.playerHullPercent,100);
 });
