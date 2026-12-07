@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { GEAR } from "./data";
+import StationInteriorTraverseV7 from "./StationInteriorTraverseV7";
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from "./galaxyFlight";
 import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
 import { isShipId } from "./shipCatalogue";
@@ -24,6 +25,7 @@ export default function SpaceStationPortV6({
   onApproach:(stationId:string,label:string)=>void;
 }) {
   const [message,setMessage]=useState<string|null>(null);
+  const [atCounter,setAtCounter]=useState(false);
   const active=routes.stationPortV6?.active ?? null;
   const ports=SPACE_STATION_PORTS_V6.filter(port=>GALAXY_SYSTEM_REGISTRY.some(system=>
     system.id===displayedSystemId&&system.bodies.some(body=>body.id===port.stationId)));
@@ -41,31 +43,27 @@ export default function SpaceStationPortV6({
           onClick={()=>hull&&action({kind:"station-undock",flightHull:hull})}>Désamarrer</button>
       </div>
       {current&&<>
-        <div className={styles.stage} role="img" aria-label={"Vue de "+current.label}>
-          <div className={styles.ceiling}><span>{port?.title}</span><span>SECTEUR {active.roomId.toUpperCase()}</span></div>
-          <div className={styles.leftPillar}/><div className={styles.rightPillar}/>
-          <div className={styles.rearDoor}><span>{current.label}</span><small>PRESSION STABLE</small></div>
-          <div className={styles.floor}/>
-          <div className={styles.console}><span>{active.roomId==="market"?"COMMERCE":"STATION"}</span><span>ACCÈS CONTRÔLÉ</span></div>
-        </div>
+        <StationInteriorTraverseV7
+          key={active.stationId+":"+active.roomId}
+          room={current}
+          rooms={port?.rooms ?? []}
+          disabled={disabled||!hull}
+          onCounterNearChange={setAtCounter}
+          onEnterRoom={id=>{
+            if(hull&&!disabled)action({kind:"station-move",roomId:id,flightHull:hull});
+          }}
+        />
         <div className={styles.roomDescription}>
-          <h3>{current.label}</h3><p>{current.description}</p>
-          <small>{active.visited.length}/{port?.rooms.length} salles visitées</small>
-        </div>
-        <div className={styles.rooms} aria-label="Portes vers les salles adjacentes">
-          {current.links.map(id=>{
-            const next=port?.rooms.find(room=>room.id===id);
-            return <button key={id} type="button" disabled={!hull||disabled}
-              data-enter-station-room={id}
-              onClick={()=>hull&&action({kind:"station-move",roomId:id,flightHull:hull})}>
-              <strong>{next?.label??id}</strong>
-              <small>{active.visited.includes(id)?"Déjà visité":"Nouveau compartiment"}</small>
-            </button>;
-          })}
+          <h3>{current.label}</h3>
+          <p>{current.description}</p>
+          <small>{active.visited.length}/{port?.rooms.length} salles découvertes. Les passages sont
+            maintenant accessibles uniquement après déplacement jusqu'aux portes.</small>
         </div>
         {active.roomId==="market"&&port?.commerce&&<section className={styles.shop}>
           <h3>Comptoir · {marks} marques de clan</h3>
           <p>Améliorations réelles du jeu, au même prix que l'armurerie. Une transaction applique le palier, débite le solde et inscrit son reçu ensemble.</p>
+          <p role="status">{atCounter ? "Vendeur à portée : les transactions sont disponibles." :
+            "Approche physiquement le comptoir de la salle pour consulter et acheter les améliorations."}</p>
           <div className={styles.shopGrid}>
             {STATION_SHOP_V6.filter(item=>item.stationId===active.stationId).map(item=>{
               const gear=GEAR.find(entry=>entry.id===item.gearId)!;
@@ -73,13 +71,13 @@ export default function SpaceStationPortV6({
               const level=gearUpgrades[item.gearId]??0;
               const maxed=level>=2;
               const price=maxed?null:gear.upgradeCosts[level as 0|1];
-              const ready=!!hull&&!disabled&&owned&&!maxed&&price!==null&&marks>=price;
+              const ready=!!hull&&!disabled&&atCounter&&owned&&!maxed&&price!==null&&marks>=price;
               return <div className={styles.offer} key={item.gearId} data-station-offer={item.gearId}>
                 <strong>{gear.name}</strong><p>{gear.description}</p>
                 <small>Niveau {level}/2 · {price===null?"Amélioration maximale":price+" marques pour le niveau "+(level+1)}</small>
                 <button type="button" disabled={!ready}
                   onClick={()=>hull&&action({kind:"station-purchase",gearId:item.gearId,flightHull:hull})}>
-                  {!owned?"Équipement verrouillé":maxed?"Niveau maximal":price!==null&&marks<price?"Solde insuffisant":"Améliorer"}
+                  {!atCounter?"Approcher le comptoir":!owned?"Équipement verrouillé":maxed?"Niveau maximal":price!==null&&marks<price?"Solde insuffisant":"Améliorer"}
                 </button>
               </div>;
             })}
