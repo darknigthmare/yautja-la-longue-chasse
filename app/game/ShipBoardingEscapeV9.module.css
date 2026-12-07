@@ -69,3 +69,24 @@ box-shadow:0 0 22px #f7a35380;color:#ffe0a2;font:bold 12px monospace}
 
 .asset{position:absolute;z-index:2;display:block;object-fit:contain;object-position:bottom;
 pointer-events:none;filter:drop-shadow(0 5px 5px #000b);opacity:.88}
+
+/* SPACE-10: a peaceful departure retains the enemy ship and never triggers
+   a reactor flash or hull-break animation. The shuttle still flies away. */
+.cinematic[data-return-intact="true"] .enemyShip{
+  animation:none;opacity:1;rotate:0;translate:0 0;
+}
+.cinematic[data-return-intact="true"] .playerShuttle{
+  animation:flyAwayV9 4.5s ease-in forwards;
+}
+.yautja[data-crouch="true"]{
+  height:112px;
+  bottom:25px;
+  transform:translateX(-50%) scaleY(.72);
+  transform-origin:center bottom;
+}
+@media(prefers-reduced-motion:reduce){
+  .cinematic[data-return-intact="true"] .playerShuttle{animation:none;transform:translateX(-40px)}
+}
+.cinematic[data-return-intact="true"][data-reduced-motion="true"] .playerShuttle{
+  animation:none;transform:translateX(-40px)
+}
