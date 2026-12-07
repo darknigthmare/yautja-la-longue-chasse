@@ -93,6 +93,7 @@ export default function ShipBoardingEscapeV9({
   };
   const setControl=(name:Key,pressed:boolean)=>{input.current[name]=pressed;};
   const cameraX=Math.max(0,Math.min(Math.max(0,plan.width-viewport),game.x-viewport*.37));
+  const arming=game.status==="arming";
   const gates=shipEscapeGatesV9(plan);
   const guards=shipEscapeGuardPositionsV9(plan,game.elapsed);
 
@@ -107,14 +108,14 @@ export default function ShipBoardingEscapeV9({
         input.current={left:false,right:false,sprint:false,interact:false};
     }}>
     <header className={styles.header}>
-      <strong>{phase==="escape"?"SABOTAGE — ÉVACUATION DU NAVIRE":
+      <strong>{phase==="escape"?(arming?"ARMER LE RÉACTEUR — ACCÈS AUX COMMANDES":"SABOTAGE — ÉVACUATION DU NAVIRE"):
         phase==="detonation"?"EXTRACTION CONFIRMÉE":"ÉVACUATION ÉCHOUÉE"}</strong>
       <span>{approach==="furtif"?"Approche discrète":"Assaut frontal"}
-        {phase==="escape"?" · T−"+Math.ceil(game.secondsLeft)+"s":""}</span>
+        {phase==="escape"?(arming?" · pose de surcharge":" · T−"+Math.ceil(game.secondsLeft)+"s"):""}</span>
     </header>
     {phase==="escape"&&<>
       <div className={styles.status} aria-live="off">
-        <span>Réacteur T−{Math.ceil(game.secondsLeft)} s</span>
+        <span>{arming?"Surcharge non amorcée":"Réacteur T−"+Math.ceil(game.secondsLeft)+" s"}</span>
         <span>Intégrité {Math.ceil(game.health)}%</span>
         <span>Alerte {Math.ceil(game.alarm)}%</span>
         <span>Endurance {Math.ceil(game.stamina)}%</span>
@@ -129,6 +130,11 @@ export default function ShipBoardingEscapeV9({
             <span className={styles.roomTitle}>{room.title}</span>
             <span className={styles.roomDetail}>{room.deckLevel} // {room.atmosphere}</span>
           </div>)}
+          {arming&&<div className={styles.reactorConsole}
+            data-reactor-overload-v9 style={{left:game.startingX+42}}>
+            <span>RÉACTEUR</span><strong>{Math.ceil(game.armingSeconds/(
+              approach==="furtif"?2.8:1.9)*100)}%</strong>
+          </div>}
           <div className={styles.shuttle} style={{left:game.shuttleX-50}}>
             <span>◀ TON VAISSEAU</span>
           </div>
@@ -148,9 +154,9 @@ export default function ShipBoardingEscapeV9({
           </div>
         </div>
       </div>
-      <p className={styles.help}>Rejoins ta navette à gauche, avant la destruction. ←/→ ou Q/D : marcher.
-        Maj / gâchette : sprinter. Maintiens E / A près d’un sas pour le déverrouiller.
-        Les gardes, les fuites et la surcharge infligent des dégâts.</p>
+      <p className={styles.help}>{arming
+        ? "Maintiens d’abord E / Interagir au cœur du réacteur pour amorcer la surcharge. Le chrono ne démarre qu’après la pose."
+        : "Rejoins ta navette à gauche, avant la destruction. ←/→ ou Q/D : marcher. Maj / gâchette : sprinter. Maintiens E près d’un sas pour le déverrouiller. Les gardes, les fuites et la surcharge infligent des dégâts."}</p>
       <div className={styles.controls}>
         {keys.map(name=><button type="button" key={name}
           aria-label={{left:"Marcher vers la gauche",right:"Marcher vers la droite",
@@ -164,8 +170,11 @@ export default function ShipBoardingEscapeV9({
         </button>)}
       </div>
       {warning&&<p className={styles.warning} role="status">{warning}</p>}
-      <progress className={styles.timer} value={game.secondsLeft} max={game.totalSeconds}
-        aria-label="Compte à rebours avant l'explosion"/>
+      {arming?
+        <progress className={styles.timer} value={game.armingSeconds}
+          max={approach==="furtif"?2.8:1.9} aria-label="Armement de la surcharge du réacteur"/>:
+        <progress className={styles.timer} value={game.secondsLeft} max={game.totalSeconds}
+          aria-label="Compte à rebours avant l'explosion"/>}
     </>}
     {phase==="detonation"&&<div className={styles.cinematic}
       data-boarding-explosion-v9 data-reduced-motion={reducedMotion}>
