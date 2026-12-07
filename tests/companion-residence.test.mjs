@@ -182,7 +182,7 @@ test('each pilot requires a fresh bound hunt, station preparations and explicit 
     assert.equal(member(save, id).installation, null);
     assert.deepEqual(presence(save), []);
     refused(save, { type: 'recruit', id });
-    assert.equal(residence.companionResidenceDefinition(id).fieldReady, id === 'lance-fendue', 'the authored hunting agreement enables the veteran only');
+    assert.equal(residence.companionResidenceDefinition(id).fieldReady, ['lance-fendue', 'cadet-sable', 'cadet-cendre'].includes(id), 'the trained original cadets and veteran can join the triad after a real berth');
   }
 });
 
