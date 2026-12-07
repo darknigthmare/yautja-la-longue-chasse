@@ -4,9 +4,10 @@ import { build } from "esbuild";
 import { fileURLToPath } from "node:url";
 const root = fileURLToPath(new URL("../", import.meta.url));
 const bundle = await build({ stdin: {
-  contents: "export * from './app/game/systems/shipBoardingJournalV2';",
+  contents: "export * from './app/game/systems/shipBoardingJournalV2'; export { spaceRouteV159 } from './app/game/systems/spaceRoutesV159';",
   resolveDir: root,
-}, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent" });
+}, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
+  loader: { ".png": "empty", ".webp": "empty" } });
 const m = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"));
 
 const owner = "2026-12-07T12:00:00.000Z";
@@ -89,4 +90,30 @@ test("V3 journal admits genuine hostile-contact outcomes while preserving previo
   const forged = structuredClone(history);
   forged.entries[0].contactsRepelledV3 = 45;
   assert.equal(m.inspectShipBoardingJournalV2(forged, owner).status, "invalid-save");
+});
+
+test("real space route and leg are stored for wreck history without minting salvage coordinates", () => {
+  const route = m.spaceRouteV159("route-oseris-cinder");
+  assert.ok(route && route.legs >= 2);
+  const eventWithPosition = {
+    ...event(23), routeId: route.id, atLeg: 1,
+    fromSystemId: route.systems[0], toSystemId: route.systems[1],
+  };
+  const saved = m.appendShipBoardingJournalV2(null, owner, eventWithPosition);
+  assert.ok(saved);
+  assert.equal(saved.entries[0].routeId, route.id);
+  assert.equal(saved.entries[0].atLeg, 1);
+  assert.equal(m.inspectShipBoardingJournalV2(saved, owner).status, "valid");
+  assert.equal(m.appendShipBoardingJournalV2(null, owner, {
+    ...eventWithPosition, atLeg: route.legs + 1,
+  }), null, "an impossible leg cannot become a persistent wreck");
+  assert.equal(m.appendShipBoardingJournalV2(null, owner, {
+    ...eventWithPosition, routeId: "route-inexistante",
+  }), null);
+  const broken = structuredClone(saved);
+  delete broken.entries[0].toSystemId;
+  assert.equal(m.inspectShipBoardingJournalV2(broken, owner).status, "invalid-save");
+  const old = m.appendShipBoardingJournalV2(null, owner, event(24));
+  assert.equal(m.inspectShipBoardingJournalV2(old, owner).status, "valid",
+    "old records did not have route segments and must remain loadable");
 });

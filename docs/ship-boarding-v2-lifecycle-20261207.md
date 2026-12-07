@@ -200,3 +200,17 @@ acteurs. **Limite :** les confrontations de retour forment un mini-moteur
 de contrôle simplifié. Ce n'est pas encore la même IA tactique / animation
 de combat que `HuntCanvas` : acteurs, pathfinding et blessures corps
 complets restent à raccorder à un système de persistance d'instance.
+
+## Historique positionné dans le voyage — lot V3.1
+
+Chaque **nouveau** rapport de route enregistre désormais l'identifiant de
+la véritable liaison spatiale, l'étape de rencontre et ses systèmes d'origine
+et d'arrivée. La position vient de la campagne et du contact réellement
+généré, jamais de coordonnées aléatoires. Le panneau des routes montre le
+segment et l'étape avec la prise / la destruction.
+
+Ce registre conserve un événement historique, **pas** une épave physique
+dans l'espace : il n'existe pas encore d'objet dérivant, de récupération,
+d'IA de navire de secours ni de scène jouable liée à cette trace. Les
+anciens rapports restent valides sans ces champs ; les rapports nouveaux
+ayant des liaisons incohérentes sont rejetés.

@@ -9,6 +9,8 @@ on:
       - 'app/game/save.ts'
       - 'app/game/types.ts'
       - 'app/game/GameClient.tsx'
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/SpaceTravelBoardingHandoffV1.tsx'
       - 'app/game/SpaceRoutesPanelV159*'
       - 'app/game/systems/spaceTravelBoardingV1.ts'
       - 'tests/ship-boarding*.test.mjs'
