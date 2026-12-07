@@ -70,8 +70,12 @@ jobs:
             /public/game/cinematics/batch-01-20261105/
             /content/the-pit/les-masques-brises/poses.v209.json
             /public/game/the-pit/campaign-rivals/
+            /public/game/dlc/the-pit/
             /public/game/interface/
             /public/game/customisation/biomasks/rig-heads/
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

@@ -93,6 +93,9 @@ jobs:
             /public/game/p0-sprites-20261113/structures/s01-s06.png
             /public/game/interface/
             /public/game/customisation/biomasks/rig-heads/
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
       - name: Include the interior artwork and shared ship services
         run: |
           node --input-type=module <<'NODE'

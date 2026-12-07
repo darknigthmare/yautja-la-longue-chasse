@@ -83,6 +83,11 @@ jobs:
             /public/game/ships/v12/classic-predator-spaceship.webp
             /public/game/ships/v13/classic-predator-spaceship-top.webp
             /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
+            /public/game/interface/
+            /public/game/customisation/biomasks/rig-heads/
       - name: Materialize real service assets and every canonical runtime input
         run: |
           node --input-type=module <<'NODE'

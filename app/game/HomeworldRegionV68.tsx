@@ -97,7 +97,10 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
   const cityAtlas = youthWelcome ? trainingCityAtlasV214(trainingKey) : null;
   const cityAtlasSrc = cityAtlas?.src;
   const [state, setState] = useState(() => props.checkpoint == null ? createHomeworldRegionV68(regionId, `${regionId}-${Date.now()}`, props.startAtVillage) : normalizeHomeworldRegionV68(props.checkpoint));
-  const youthTravel = useRef<{ distance: number; direction: HomeworldYouthDirectionV74 }>({ distance: 0, direction: state?.actor.facing === -1 ? "w" : "e" });
+  const initialYouthTravel: { distance: number; direction: HomeworldYouthDirectionV74 } = { distance: 0, direction: state?.actor.facing === -1 ? "w" : "e" };
+  const youthTravel = useRef({ ...initialYouthTravel });
+  /** Render-safe mirror of the travel ref, republished with each committed simulation step. */
+  const [youthTravelView, setYouthTravelView] = useState<{ distance: number; direction: HomeworldYouthDirectionV74 }>(initialYouthTravel);
   const artZone = state?.zone, artBuildingId = state?.buildingId;
   const current = useRef(state), latest = useRef(props), held = useRef(new Set<string>()), touch = useRef(new Set<Move>()), interact = useRef(false), gamepad = useRef(createHomeworldGamepadState());
   const [paused, setPaused] = useState(true), pauseRef = useRef(true), [ready, setReady] = useState(false), readyRef = useRef(false);
@@ -322,7 +325,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             youthTravel.current.direction = homeworldYouthDirectionV74({x: next.actor.vx, y: next.actor.vy}, youthTravel.current.direction);
           }
           current.current = next;
-          if (next.tick % 2 === 0 || next.zone !== before.zone || next.pendingFieldEvent) setState(next);
+          if (next.tick % 2 === 0 || next.zone !== before.zone || next.pendingFieldEvent) { setState(next); setYouthTravelView({ ...youthTravel.current }); }
           if (next.pendingFieldEvent) { if (!field(next)) break; }
           if (next.status === 'at-city') { setState(next); leave(next); break; }
           if (next.zone !== before.zone) { setState(next); if (!persist(next)) break; }
@@ -508,7 +511,7 @@ export default function HomeworldRegionV68(props: HomeworldRegionV68Props) {
             width={38} height={38} alt="" draggable={false} style={{ display: 'block', margin: '0 auto', objectFit: 'contain' }} />
           <b>Signal de biomasque</b><small>Approcher pour examiner</small>
         </span>}
-        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{cityAtlas ? <HomeworldYouthMotionV74 trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthTravel.current.direction} distanceWorld={youthTravel.current.distance} /> : (youthWelcome || hero.exactPreset) && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
+        <span className={styles.actor} data-region-player data-youth-appearance={youthWelcome} data-x={state.actor.x} data-y={state.actor.y} style={{ left: position.x, top: position.y, zIndex: Math.round(state.actor.y) }}><i className={styles.shadow} />{cityAtlas ? <HomeworldYouthMotionV74 trainingKey={trainingKey} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} seconds={state.tick / 60} moving={Math.hypot(state.actor.vx,state.actor.vy) > 5} velocity={{x: state.actor.vx, y: state.actor.vy}} lastDirection={youthTravelView.direction} distanceWorld={youthTravelView.distance} /> : (youthWelcome || hero.exactPreset) && playerPlacement ? <img src={hero.src} alt="" draggable={false} style={{ ...playerPlacement, position: 'absolute', transform: `scaleX(${state.actor.facing})` }} /> : <HomeworldModularHunter morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={appearance} showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} gauntletVariantId={props.gauntletVariantId} motionPhase={state.tick / 60} speed={Math.hypot(state.actor.vx, state.actor.vy)} style={{ ...(playerPlacement ?? { width: 100, height: 100, top: -100 }), position: 'absolute', transform: `scaleX(${state.actor.facing})` }} />}</span>
       </div>
     </div>
     <aside className={styles.objective} inert={modal}>

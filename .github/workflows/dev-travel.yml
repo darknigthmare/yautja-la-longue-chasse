@@ -109,6 +109,9 @@ jobs:
             /public/game/imports/v85/library/fef76897a4b581bae4bd91b49961638fcd01d97ab7b6de2470aa88df226f6e9d.png
             /public/game/interface/
             /public/game/customisation/biomasks/rig-heads/
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
       - name: Include the verified Clan Ship, Wolf castle and arrival asset paths
         run: |
           node --input-type=module <<'NODE'
