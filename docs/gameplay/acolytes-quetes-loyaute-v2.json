@@ -1,0 +1,99 @@
+{
+  "schemaVersion": "2.0-design",
+  "status": "specification-only-not-runtime",
+  "scope": "Yautja — La Longue Chasse / 8 héritiers originaux + 12 arcs de compagnons/Acolytes",
+  "catalogues": [
+    {
+      "path": "arcs-heritage-v2.json",
+      "kind": "original-successor",
+      "arcCount": 8,
+      "questCount": 48
+    },
+    {
+      "path": "arcs-loyaute-compagnons-v2.json",
+      "kind": "existing-or-original-companion",
+      "arcCount": 12,
+      "questCount": 72
+    }
+  ],
+  "expectedArcCount": 20,
+  "expectedChapterCount": 120,
+  "designContract": {
+    "chaptersPerArc": 6,
+    "mandatoryFields": [
+      "arcId",
+      "title",
+      "companion",
+      "routePreference",
+      "startGate",
+      "quests",
+      "endings",
+      "availability"
+    ],
+    "mandatoryQuestFields": [
+      "questId",
+      "chapter",
+      "phase",
+      "title",
+      "proposedLocation",
+      "gameplay",
+      "moralOrRelationshipConflict",
+      "acceptedProofs",
+      "state"
+    ],
+    "phases": [
+      "trace",
+      "rite",
+      "clan",
+      "trial",
+      "crisis",
+      "resolution"
+    ],
+    "endingsPerArcMin": 3,
+    "proofRequirements": [
+      "recruitment-or-agreement",
+      "unique-mission-completion-receipt",
+      "personal-chapter-order",
+      "return-to-physical-anchor",
+      "post-mission-branch-choice"
+    ],
+    "gameplayRequirements": [
+      "actual-hunt-or-level-runtime",
+      "real-enemies-and-collision",
+      "dialogues-from-current-companion-id",
+      "equipment-and-asset-validation",
+      "save-and-replay-idempotence"
+    ],
+    "legalRequirements": [
+      "justice-status-evaluated",
+      "enforcer-mandate-if-applicable",
+      "bad-blood-network-if-applicable",
+      "honor-violation-not-automatically-forgiven"
+    ],
+    "historicPolicy": {
+      "successorMustHaveDistinctId": true,
+      "noRevival": true,
+      "noInventedCanonKinship": true,
+      "sourceFateToBeChecked": true,
+      "originalFanFictionRelationshipMustBeMarked": true
+    }
+  },
+  "sourceReferences": [
+    "companionResidence.ts",
+    "clanShipOperations.ts",
+    "huntingHoundsV147.ts",
+    "justice.ts",
+    "honorTribunalV147.ts",
+    "clanChronicle.ts",
+    "homeworldRegionHuntV1.ts",
+    "elderMentoringV168.ts",
+    "docs/ship-acquisition-v89.md"
+  ],
+  "deliveryStatus": {
+    "narrativePlans": "authored",
+    "runtimeContent": "not-implemented",
+    "spriteAssets": "not-certified",
+    "voiceAudio": "not-produced",
+    "browserQA": "not-run"
+  }
+}
