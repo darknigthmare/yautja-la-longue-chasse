@@ -21,6 +21,14 @@
 - **[Page Dev d'inventaire](../../app/dev/lore-inventory.tsx)** : consultation sur `/dev`, recherche, filtrage, rareté, niveaux conseillés, source et rattachements existants ; ni nouveau marchand, ni personnage/objet conféré.
 - **[Tests du rapprochement des sources V5](../../tests/lore-coverage-v5.test.mjs)** : 48 IDs, 22 rôles, six morphs de référence, stats nulles et absence de contenu fictif.
 
+## Acolytes connus V8 — 5 recrutements et 30 chasses de loyauté supplémentaires
+
+- [Bilan détaillé V8](acolytes-connus-et-heritage-v8.md) : **Scar, Celtic, Chopper restent décédés**. Trois nouveaux Yautja originaux de leur tradition peuvent honorer leur mémoire sans être leurs clones, leurs fils canoniques ou des copies d'équipement.
+- Exalted One (PHG) et Dark (AVP 2010) sont des **invités connus de missions alternatives**, jamais vendus ni automatiquement rétrogradés.
+- **12 arcs × 6 étapes = 72 contrats de terrain** (30 nouvelles étapes V8). Les 120 chapitres narratifs originaux de la bible restent distincts.
+- Les cinq recrutements utilisent la chasse liée, les épreuves, l'alcôve payée, le rang/honneur/justice, puis l'équipe native et les états de santé. Pas de sprite 1:1 affirmé.
+- Développement artistique des armes, masque, corps et VFX, campagnes de loyauté inédites et contrôle des époques encore à produire.
+
 ## Tranche V7 — recrutement rare, loyauté et récompense authentique
 
 - [Rapport technique et limites de la tranche V7](livraison-verticale-recrues-loyaute-v7.md) : **7 arcs × 6 contrats = 42 chasses de loyauté** avec score, scans, vraie extraction et débrief aux archives ; ces étapes réutilisent les cartes existantes.
@@ -65,8 +73,8 @@ Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economi
 
 ## Suivi et validations
 
-- [Backlog CSV pour Excel : 358 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
-- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 358 tâches et ID uniques.
+- [Backlog CSV pour Excel : 398 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
+- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 398 tâches et ID uniques.
 - **Preuves statiques du connecteur** : fichiers JSON et CSV relus et cohérence structurelle contrôlée. Les tests Node et le parcours navigateur **ne sont pas déclarés exécutés** par les documents.
 - **Excel et bibles** : `docs/YAUTJA_V112_SUIVI.xlsx` et classeurs précédents, bible V6 et suivi Clan War V140 restent sources à rapprocher **cellule par cellule** par les futures tâches INT-009/KNOWN-001 ; ne jamais écrire « Excel entièrement intégré » sur la base de cette PR.
 
