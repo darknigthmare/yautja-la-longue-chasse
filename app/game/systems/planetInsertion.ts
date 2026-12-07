@@ -4,6 +4,7 @@ import type { HuntInsertionOutcome } from './huntInsertion';
 import type { ClanShipOperationsState } from './clanShipOperations';
 import type { CompanionResidenceState } from './companionResidence';
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
+import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './acolyteProfilesV1';
 
 /** Frozen at departure and carried into the actual hunt, including a skipped montage. */
 export interface PlanetInsertionPlan {
@@ -28,6 +29,10 @@ const FIELD_CREW = [
     invitation: 'Termine le circuit d’entraînement, recrute le vétéran à son poste puis installe son alcôve dans ce vaisseau.' },
   { id: 'lance-fendue', name: 'Lance-Fendue', role: 'Vétéran instructeur', color: '#c6ae87',
     invitation: 'Rapporte un relevé récent d’Oseris-IV, conviens du repli avec le vétéran puis installe son alcôve sur cette coque.' },
+  { id: 'cadet-sable', name: 'Saar-Kesh', role: 'Acolyte des pistes', color: '#b59a6a',
+    invitation: 'Accepte son appel de Serekh-9, réalise une nouvelle chasse, réussis ses trois épreuves et installe une alcôve de cadet sur cette coque.' },
+  { id: 'cadet-cendre', name: 'Vrakh-Sen', role: 'Acolyte du rempart', color: '#ae7868',
+    invitation: 'Accepte son appel de Cinder-12, réalise une nouvelle chasse, accomplis ses trois épreuves et installe une alcôve de cadet sur cette coque.' },
 ] as const;
 export const EXPEDITION_MEMBERS = [...TRIO_MEMBERS, ...FIELD_CREW] as const;
 export type ExpeditionMemberId = typeof EXPEDITION_MEMBERS[number]['id'];
@@ -42,11 +47,13 @@ export const EXPEDITION_SLOT_OFFSETS = [TRIO_INSERTION_OFFSETS.karhek, TRIO_INSE
 export const EXPEDITION_MEMBER_SIZE = Object.freeze({ width: 64, height: 112 });
 export const EXPEDITION_MEMBER_HEALTH: Readonly<Record<ExpeditionMemberId, number>> = Object.freeze({
   karhek: 100, saketh: 120, 'cold-trace': 90, 'ash-scar': 135, 'lance-fendue': 125,
+  'cadet-sable': 78, 'cadet-cendre': 92,
 });
 export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { cooldown: number; damage: number }>> = Object.freeze({
   karhek: { cooldown: 1.55, damage: 9 }, saketh: { cooldown: 1.8, damage: 12 },
   'cold-trace': { cooldown: 1.3, damage: 8 }, 'ash-scar': { cooldown: 2.1, damage: 15 },
   'lance-fendue': { cooldown: 1.75, damage: 11 },
+  'cadet-sable': { cooldown: 2.15, damage: 5 }, 'cadet-cendre': { cooldown: 2.4, damage: 6 },
 });
 
 export function expeditionMemberIds(plan: Pick<PlanetInsertionPlan, 'team' | 'memberIds'>): readonly ExpeditionMemberId[] {
@@ -56,6 +63,7 @@ export const EXPEDITION_CARE_COST = Object.freeze({ recovering: 20, missing: 60 
 
 /** Original campaign characters use existing modular parts, never a named film likeness. */
 export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppearance {
+  if (isAcolyteCandidateV1(id)) return acolyteAppearanceV1(id);
   const tracker = id === 'karhek' || id === 'cold-trace';
   const instructor = id === 'lance-fendue';
   return { presetId: 'custom', bodyMorphId: instructor ? 'elder' : 'classic', headStyleId: 'legacy-clan',
@@ -67,6 +75,7 @@ export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppear
 }
 
 export function expeditionMemberLoadout(id: ExpeditionMemberId): Loadout {
+  if (isAcolyteCandidateV1(id)) return acolyteLoadoutV1(id);
   const tracker = id === 'karhek' || id === 'cold-trace';
   return { armorId: tracker ? 'scout' : 'hunter', weaponIds: ['combistick', 'wristblades'],
     gearIds: tracker ? ['motion-sensor', 'audio-decoy'] : ['snare', 'motion-sensor'] };
@@ -166,7 +175,7 @@ export function recruitExpeditionMember(roster: ExpeditionRoster | null | undefi
   clan?: ClanShipOperationsState | null, residence?: CompanionResidenceState | null): ExpeditionRoster {
   if (!owner || !expeditionMember(id)) throw new TypeError('Recrutement de triade invalide.');
   if (isExpeditionCrewId(id)) {
-    const agreed = id === 'lance-fendue'
+    const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id)
       ? residence?.ownerCreatedAt === owner && residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')
       : clan?.ownerCreatedAt === owner && clan.recruitedNpcIds.includes(id);
     if (!agreed) throw new TypeError('Recrutement de triade invalide.');
