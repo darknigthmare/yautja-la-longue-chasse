@@ -8,6 +8,22 @@ export interface ShipAppearance {
   byShip: Partial<Record<ShipId, ShipPaint>>;
 }
 
+/**
+ * Paint recipes using only the three channels already implemented in the
+ * 2D renderer and V1 saves. These are cosmetic previews, not ship unlocks
+ * or rights to join a faction. The reactor / geometry editor is a separate
+ * production task because the current sprites have no detachable nozzle rig.
+ */
+export const SHIP_LIVERIES_V1: readonly { id: string; label: string; paint: ShipPaint }[] = [
+  { id: "original", label: "Livrée d'origine", paint: { hull: null, banner: null, trophyLight: null } },
+  { id: "clan-bronze", label: "Bronze du clan", paint: { hull: "#987456", banner: "#8C3D32", trophyLight: "#F9B851" } },
+  { id: "night-hunt", label: "Traque nocturne", paint: { hull: "#3A4650", banner: "#382B37", trophyLight: "#83D7E5" } },
+  { id: "sand", label: "Chasse du désert", paint: { hull: "#B19058", banner: "#735044", trophyLight: "#F0C78A" } },
+  { id: "frost", label: "Sentinelle des glaces", paint: { hull: "#7A95A7", banner: "#274C60", trophyLight: "#A4E8FF" } },
+  { id: "volcanic", label: "Cendres volcaniques", paint: { hull: "#514946", banner: "#933D32", trophyLight: "#FF8D55" } },
+  { id: "rite", label: "Rite du mausolée", paint: { hull: "#756B5C", banner: "#6E5632", trophyLight: "#D6AC73" } },
+] as const;
+
 export const ORIGINAL_SHIP_PAINT: ShipPaint = Object.freeze({
   hull: null,
   banner: null,
