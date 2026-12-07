@@ -38,6 +38,19 @@ export interface BoardingHostileContactV3 {
   encounterSeconds: number;
   retaliationSeconds: number;
 }
+/** Pressure damage is sabotage-created, never a fictional state of a captured ship.
+ * A seal valve makes a slower safe traversal possible, while crossing an
+ * active compartment is always physically traversable at a health cost. */
+export interface BoardingHullPressureV3 {
+  id: string;
+  from: number;
+  to: number;
+  kind: "vacuum" | "fire" | "coolant";
+  label: string;
+  damagePerSecond: number;
+  oxygenPerSecond: number;
+  sealRequiredSeconds: number;
+}
 export interface BoardingEscapeStateV2 {
   status: BoardingEscapeStatusV2;
   approach: BoardingApproachV2;
@@ -55,6 +68,12 @@ export interface BoardingEscapeStateV2 {
   /** A subset of the *actual* living hostiles, reverse-registered onto the
    * same physical deck; no additional enemies are invented on departure. */
   contacts: readonly BoardingHostileContactV3[];
+  /** Breaches are only active once the physical reactor console is armed. */
+  breaches: readonly BoardingHullPressureV3[];
+  sealedBreaches: readonly string[];
+  valveSeconds: number;
+  oxygenPercent: number;
+  pressureDamageRemainder: number;
   cleared: readonly string[];
   distance: number;
   progress: number;
@@ -166,6 +185,24 @@ export function prepareBoardingEscapeV2(
   const armingRequiredSeconds: Record<BoardingSabotageV2, number> = {
     overload: 2.2, charges: 3.8, delayed: 3.2,
   };
+  // Original shipboard scenarios. This does not claim that any film
+  // spaceship uses these particular thermal or atmospheric thresholds.
+  const breachFrom = armingAt + Math.min(115, Math.max(50, Math.round(commandDeck.width * .17)));
+  const breachTo = Math.min(commandDeck.to - 28, breachFrom + 170);
+  const breachKind: BoardingHullPressureV3["kind"] = method === "overload" ? "vacuum" :
+    method === "charges" ? "fire" : "coolant";
+  const breaches: BoardingHullPressureV3[] = breachTo > breachFrom + 25 ? [{
+    id: "reactor-" + method,
+    from: breachFrom,
+    to: breachTo,
+    kind: breachKind,
+    label: breachKind === "vacuum" ? "Dépressurisation du circuit réacteur" :
+      breachKind === "fire" ? "Incendie des charges de démolition" :
+        "Fuite du fluide cryogénique de refroidissement",
+    damagePerSecond: breachKind === "fire" ? 18 : breachKind === "vacuum" ? 6 : 9,
+    oxygenPerSecond: breachKind === "vacuum" ? 48 : breachKind === "coolant" ? 20 : 6,
+    sealRequiredSeconds: breachKind === "vacuum" ? 2.7 : 2.0,
+  }] : [];
   // A return contact exists ONLY if this exact enemy was alive, active and
   // physically at this position when HuntCanvas concluded the mission.
   // Limit confrontations for legibility and performance; never duplicate IDs.
@@ -193,6 +230,8 @@ export function prepareBoardingEscapeV2(
     ? clamp(Math.round(vitals.energy / vitals.maxEnergy * 100), 0, 100) : 100;
   return {
     status: "running", approach, method, mission: "sabotage", route, hazards, contacts,
+    breaches, sealedBreaches: [], valveSeconds: 0, oxygenPercent: 100,
+    pressureDamageRemainder: 0,
     cleared: hazards.filter(hazard => hazard.at <= startProgress).map(hazard => hazard.id),
     sabotageArmed: false, armingAt, armingSeconds: 0,
     armingRequiredSeconds: armingRequiredSeconds[method],
@@ -220,6 +259,8 @@ export function prepareBoardingReturnV2(
   return {
     ...planned, mission: "return", method: "none", secondsTotal: 0, secondsLeft: 0,
     sabotageArmed: false, armingAt: 0, armingSeconds: 0, armingRequiredSeconds: 0,
+    breaches: [], sealedBreaches: [], valveSeconds: 0,
+    pressureDamageRemainder: 0, oxygenPercent: 100,
     hazards: (approach === "assault" || hostileAlerts > 0)
       ? planned.hazards.filter(hazard => hazard.kind === "security" || hazard.kind === "bulkhead" || hazard.kind === "sentry") : [],
     event: "La chasse est accomplie. Retraverse les ponts et rejoins le sas d'amarrage.",
@@ -331,7 +372,55 @@ export function stepBoardingEscapeV2(
       }
     }
   }
+  let sealedBreaches = state.sealedBreaches;
+  let valveSeconds = 0;
+  let pressureDamageRemainder = state.pressureDamageRemainder;
+  let oxygenPercent = state.oxygenPercent;
+  if (state.mission === "sabotage" && sabotageArmed) {
+    for (const breach of state.breaches) {
+      if (sealedBreaches.includes(breach.id)) continue;
+      const threshold = breach.from - 24;
+      // The control panel may be activated on purpose; avoiding it instead
+      // remains possible, so a burnt corridor can never become an arbitrary
+      // hard-locked gate if there is not enough time on the clock.
+      if (input.interact && progress >= threshold && state.progress <= threshold + 30) {
+        progress = Math.min(progress, threshold);
+        if (state.progress >= threshold - 50) {
+          valveSeconds = Math.min(breach.sealRequiredSeconds, state.valveSeconds + dt);
+          if (valveSeconds >= breach.sealRequiredSeconds) {
+            sealedBreaches = [...sealedBreaches, breach.id];
+            event = "Vanne de sécurité verrouillée : le compartiment est isolé.";
+            valveSeconds = 0;
+          }
+        }
+      }
+      if (!sealedBreaches.includes(breach.id)) {
+        const movement = Math.abs(progress - state.progress);
+        const crossed = Math.max(0,
+          Math.min(progress, breach.to) - Math.max(state.progress, breach.from));
+        const exposure = movement > 0
+          ? dt * crossed / movement
+          : progress >= breach.from && progress <= breach.to ? dt : 0;
+        if (exposure > 0) {
+          oxygenPercent = Math.max(0, oxygenPercent - breach.oxygenPerSecond * exposure);
+          pressureDamageRemainder += exposure * (breach.damagePerSecond +
+            (oxygenPercent <= 0 ? 20 : 0));
+          const inflicted = Math.floor(pressureDamageRemainder);
+          pressureDamageRemainder -= inflicted;
+          integrity = Math.max(0, integrity - inflicted);
+          event = breach.kind === "vacuum" ? "Compartiment dépressurisé : réserve atmosphérique en baisse." :
+            breach.kind === "fire" ? "Incendie de machines : protection thermique sous contrainte." :
+              "Vapeur cryogénique : étanchéité de combinaison sous contrainte.";
+        }
+      }
+    }
+  }
+  if (oxygenPercent < 100 && !state.breaches.some(b => !sealedBreaches.includes(b.id) &&
+      progress >= b.from && progress <= b.to)) {
+    oxygenPercent = Math.min(100, oxygenPercent + dt * 3);
+  }
   if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
+    sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
     sabotageArmed, armingSeconds,
     status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
   if (progress >= state.distance) {
@@ -343,13 +432,15 @@ export function stepBoardingEscapeV2(
     const hatchSealed = hatchSeconds >= state.hatchRequiredSeconds;
     return { ...state, secondsLeft, integrity, progress: state.distance,
       cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds,
+      sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
       cuttingSeconds: 0, hatchSeconds, hatchSealed,
       status: hatchSealed ? "docked" : "running",
       event: hatchSealed ? "Sas pressurisé et verrouillé. Le chasseur embarque ; les amarres peuvent être larguées." :
         "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
   }
   return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
-    contacts, sabotageArmed, armingSeconds, event };
+    contacts, sabotageArmed, armingSeconds, sealedBreaches, valveSeconds,
+    oxygenPercent, pressureDamageRemainder, event };
 }
 
 /** A return is confirmed only at the physical final airlock on the authored
