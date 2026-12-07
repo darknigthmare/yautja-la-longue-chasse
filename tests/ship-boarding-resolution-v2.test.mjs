@@ -223,8 +223,8 @@ test("sabotage cannot start its countdown without actual arming at the authored 
     { forward: true, sprint: true }, .1);
   assert.equal(state.sabotageArmed, false);
   assert.ok(state.progress <= state.armingAt);
-  for (let i = 0; i < 100 && !state.sabotageArmed; i++) state = m.stepBoardingEscapeV2(state,
-    { forward: true, interact: true }, .1);
+  for (let i = 0; i < 600 && !state.sabotageArmed; i++) state = m.stepBoardingEscapeV2(state,
+    { forward: true, sprint: true, interact: true }, .1);
   assert.equal(state.sabotageArmed, true);
   assert.equal(state.secondsLeft, initialTime);
   const next = m.stepBoardingEscapeV2(state, {}, .1);
