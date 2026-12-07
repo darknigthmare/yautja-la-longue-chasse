@@ -135,6 +135,11 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     setEscape(state);
     setPhase("escape");
   };
+  const cancelSabotage = useCallback(() => {
+    // The mini-engine preserves its own live position and hostile state.
+    // The base mission remains a defeated bridge master, not a new victory.
+    setDepartureChoice("leave");
+  }, []);
   const finishEscape = useCallback((state: BoardingEscapeStateV2) => {
     if (!baseResult) return;
     const outcome = departureChoice === "withdraw"
@@ -184,7 +189,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     return <section ref={rootRef} className={styles.shell} data-gamepad-scene-v1="boarding" data-ship-boarding-v1="escape">
       <ShipBoardingEscapeV2 initial={escape} appearance={props.appearance} loadout={props.loadout}
         world={level.world} withdrawal={departureChoice === "withdraw"}
-        onFinish={finishEscape} onSound={props.onSound} />
+        onCancelSabotage={cancelSabotage} onFinish={finishEscape} onSound={props.onSound} />
     </section>;
   }
 

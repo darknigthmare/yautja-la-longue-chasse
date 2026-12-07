@@ -294,3 +294,18 @@ possible et ne nécessite aucune clé introuvable. Aucun danger de
 sabotage ne se déclenche avant l'armement, ni pendant un retour normal
 sans sabotage. Le décor et les fluides sont encore des VFX de
 blockout ; pas une simulation volumétrique d'atmosphère du HuntCanvas.
+
+## V3.6 — renoncer à la destruction avant armement
+
+La console non armée n'enferme plus le joueur dans une fausse impasse.
+La scène d'évacuation propose « Renoncer au sabotage ». Le système pur
+ne permet cette transition qu'avant le déclenchement effectif. Elle
+conserve la position, les blessures, l'énergie, les portes déjà
+déverrouillées et l'identité des ennemis survivants, tout en annulant
+les dangers spécifiques au réacteur, les charges et le compte à rebours.
+
+Le résultat final devient une **extraction avec coque épargnée**,
+uniquement après fermeture réelle du sas. Le jeu ne crédite aucune
+explosion, aucun trophée ou statut de prise du fait de l'annulation.
+Un sabotage déjà armé nécessitera ultérieurement une véritable
+mécanique de désarmement, et ne peut pas être effacé par ce bouton.

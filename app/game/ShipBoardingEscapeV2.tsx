@@ -6,7 +6,7 @@ import type { GameSfxId } from "./sound";
 import type { WorldBlueprint } from "./systems/worldBlueprints";
 const HunterRigPreview = lazy(() => import("./HunterRigPreview"));
 import {
-  nextBoardingEscapeHazardV2, stepBoardingEscapeV2,
+  cancelBoardingSabotageV3, nextBoardingEscapeHazardV2, stepBoardingEscapeV2,
   type BoardingEscapeInputV2, type BoardingEscapeStateV2,
 } from "./systems/shipBoardingResolutionV2";
 import styles from "./ShipBoardingV1.module.css";
@@ -26,6 +26,7 @@ interface Props {
    * into the reverse route. This is a visual spatial registration only. */
   world?: WorldBlueprint;
   onFinish(state: BoardingEscapeStateV2): void;
+  onCancelSabotage?(): void;
   onSound?(id: GameSfxId): void;
 }
 
@@ -34,7 +35,9 @@ interface Props {
  * Keyboard, gamepad and holdable touch controls share the same pure simulation.
  * Browser backgrounding pauses simulation, including the reactor clock.
  */
-export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, loadout, world, onSound, withdrawal = false }: Props) {
+export default function ShipBoardingEscapeV2({
+  initial, onFinish, appearance, loadout, world, onSound, withdrawal = false, onCancelSabotage,
+}: Props) {
   const [state, setState] = useState(initial);
   const [facing, setFacing] = useState<1 | -1>(1);
   const [paused, setPaused] = useState(false);
@@ -203,6 +206,15 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
         <strong>{state.sabotageArmed ? asTime(state.secondsLeft) : "EN ATTENTE"}</strong>
       </div>}
     </div>
+    {sabotage && !state.sabotageArmed && state.status === "running" &&
+      <div className={styles.escapeCancellation}>
+        <span>La destruction n'est pas encore engagée : tu peux laisser ce navire intact.</span>
+        <button type="button" data-boarding-cancel-sabotage onClick={() => {
+          pressed.current.clear(); touch.current.clear();
+          setState(previous => cancelBoardingSabotageV3(previous));
+          onCancelSabotage?.();
+        }}>Renoncer au sabotage et rentrer sans détruire la coque</button>
+      </div>}
     {atDockingHatch && <div className={styles.escapeDocking} data-boarding-airlock-interlock>
       <strong>Sas d'amarrage — fermeture manuelle</strong>
       <span>Maintiens E / A pour fermer la trappe, égaliser la pression et rejoindre ton propre navire.

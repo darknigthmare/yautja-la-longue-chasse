@@ -259,3 +259,9 @@
   transform:translateX(-50%); display:grid;place-items:center; background:#1b3c3b;
   border:2px solid #f8c67d; color:#ffe0a2; box-shadow:0 0 15px #e6b96899;
   pointer-events:none; }
+
+.escapeCancellation { margin:10px 0; padding:12px 15px; border-left:3px solid #e1b06d;
+  background:#242521; display:grid; gap:9px; color:#e7dfca; font-size:.86rem; }
+.escapeCancellation button { padding:10px 14px; min-height:44px; cursor:pointer;
+  background:#3c352d; color:#fae3c2; border:1px solid #bd9866; font:inherit; }
+.escapeCancellation button:focus-visible { outline:2px solid white; }

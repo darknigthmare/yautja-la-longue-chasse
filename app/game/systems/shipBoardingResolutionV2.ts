@@ -443,6 +443,24 @@ export function stepBoardingEscapeV2(
     oxygenPercent, pressureDamageRemainder, event };
 }
 
+/** The decision to sabotage can be cancelled ONLY before the actual console
+ * triggers the reactor. Preserve the player's x, health, energy, recovered
+ * door state and living contacts. Do not silently mint a capture or rewind. */
+export function cancelBoardingSabotageV3(state: BoardingEscapeStateV2): BoardingEscapeStateV2 {
+  if (state.mission !== "sabotage" || state.sabotageArmed || state.status !== "running") {
+    throw new Error("An armed or completed sabotage cannot be undone without an actual disarm sequence.");
+  }
+  return {
+    ...state, mission: "return", method: "none", sabotageArmed: false,
+    armingAt: 0, armingSeconds: 0, armingRequiredSeconds: 0,
+    secondsTotal: 0, secondsLeft: 0, breaches: [], sealedBreaches: [],
+    valveSeconds: 0, pressureDamageRemainder: 0,
+    hazards: state.hazards.filter(h => h.id !== "reactor-seal"),
+    cleared: state.cleared.filter(id => id !== "reactor-seal"),
+    event: "Sabotage annulé avant armement. La coque restera intacte. Retourne au sas.",
+  };
+}
+
 /** A return is confirmed only at the physical final airlock on the authored
  * reversed route. A status flag alone must not mint a ship or an escape. */
 export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {

@@ -371,3 +371,35 @@ test("pressure damage and oxygen reserve only start after sabotage is truly arme
   assert.ok(armed.integrity<100);
   assert.ok(armed.pressureDamageRemainder>=0);
 });
+
+test("an unarmed sabotage can be abandoned without restarting the actual escape or awarding damage", () => {
+  let active = m.prepareBoardingEscapeV2(DECKS, 9, "overload", "assault");
+  for(let i=0;i<18;i++)active=m.stepBoardingEscapeV2(active,{forward:true,sprint:true},.1);
+  const converted=m.cancelBoardingSabotageV3(active);
+  assert.equal(converted.mission,"return");
+  assert.equal(converted.method,"none");
+  assert.equal(converted.progress,active.progress);
+  assert.equal(converted.integrity,active.integrity);
+  assert.equal(converted.energyPercent,active.energyPercent);
+  assert.equal(converted.secondsTotal,0);
+  assert.equal(converted.secondsLeft,0);
+  assert.deepEqual(converted.breaches,[]);
+  assert.equal(converted.hazards.some(x=>x.id==="reactor-seal"),false);
+  assert.deepEqual(converted.contacts,active.contacts);
+  let returnTrip=converted;
+  for(let i=0;i<1000&&returnTrip.status==="running";i++)
+    returnTrip=m.stepBoardingEscapeV2(returnTrip,{forward:true,sprint:true,interact:true,repel:true},.1);
+  assert.equal(returnTrip.status,"docked");
+  const report=m.resolveBoardingDepartureV2(base,"leave","assault",returnTrip);
+  assert.equal(report.outcome,"extracted");
+  assert.equal(report.shipFate,"spared");
+  assert.equal(report.sabotageMethod,undefined);
+});
+
+test("cancelled sabotage cannot be misreported as a fired reactor; armed reactor cannot be cancelled",()=>{
+  const plan=m.prepareBoardingEscapeV2(DECKS,5,"charges","stealth");
+  assert.throws(()=>m.resolveBoardingDepartureV2(base,"sabotage","stealth",
+    {...m.cancelBoardingSabotageV3(plan),status:"docked"}));
+  assert.throws(()=>m.cancelBoardingSabotageV3({...plan,sabotageArmed:true}));
+  assert.throws(()=>m.cancelBoardingSabotageV3({...plan,status:"lost"}));
+});
