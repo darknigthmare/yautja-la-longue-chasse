@@ -34,6 +34,10 @@ test("a staged lift physically blocks corridor crossing until upper landing and 
   assert(blocked.x>=mockRoute[0].x+21);
   assert.equal(blocked.state.deckV11,"command");
   assert.equal(blocked.state.activeLiftIdV11,null);
+  const bogus=decks.stepShipEscapeDeckV11(state,mockRoute,1770,1720,false,3);
+  assert.equal(bogus.blocked,true,
+    "an invalid transient X must not bypass a cabin that is still required");
+  assert(bogus.x>=mockRoute[0].x+21);
   const unavailable=decks.stepShipEscapeDeckV11(state,mockRoute,1942,1915,true,3);
   assert.equal(unavailable.state.activeLiftIdV11,null,
     "lift is still at the lower floor when timer t=3");
