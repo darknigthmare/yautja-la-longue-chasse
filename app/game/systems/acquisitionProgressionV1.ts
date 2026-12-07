@@ -4,7 +4,7 @@ import { CLAN_SHIP_RECRUITS } from "./clanShipOperations";
 import {
   COMPANION_RESIDENCE_DEFINITIONS, companionHasRecruitment, inspectCompanionResidence,
 } from "./companionResidence";
-import { ACOLYTE_PROFILES_V1, isAcolyteCandidateV1 } from "./acolyteProfilesV1";
+import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
 import { EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_ATTACK, expeditionMember } from "./planetInsertion";
 import { HOUND_CATALOGUE_V147, HOUND_KENNEL_ADOPTION_PRICE_V147, houndCatalogueEntryV147 } from "./houndKennelV147";
 import {
