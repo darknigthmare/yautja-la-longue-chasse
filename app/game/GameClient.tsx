@@ -3004,9 +3004,22 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     return null;
   };
-  const onSpaceRouteActionV159 = (action: SpaceRoutesActionV159): SpaceRoutesResultV159 => {
+  const onSpaceRouteActionV159 = (action: SpaceRoutesActionV159,
+    reviewed?:NonNullable<typeof pendingTemporalRouteV1>): SpaceRoutesResultV159 => {
     const current = saveRef.current;
     const refused = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: current.spaceRoutesV159 ?? null, message });
+    const fingerprint=temporalWarningFingerprintV1(current);
+    // A previous confirmation belongs to one precise owner, roster, mission
+    // history and journey. A new save/reload/rank invalidates it.
+    if(reviewed && (reviewed!==pendingTemporalRouteRefV1.current ||
+      reviewed.fingerprint!==fingerprint || reviewed.warning.owner!==current.createdAt ||
+      JSON.stringify(reviewed.action)!==JSON.stringify(action))) {
+      pendingTemporalRouteRefV1.current=null;
+      setPendingTemporalRouteV1(null);
+      return refused("La sauvegarde, le rang ou les passagers ont changé : relis l'avertissement avant ce voyage.");
+    }
+    if(!reviewed && pendingTemporalRouteRefV1.current)
+      return refused("Une décision de départ historique est en attente : choisis Annuler ou Confirmer.");
     const refusal = spaceRouteRefusalV159(current);
     if (refusal) return refused(refusal);
     // A ship that has boarded the hunter's vessel holds the route until the boarding is fought.
@@ -3041,8 +3054,64 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       });
     if (!result.accepted || !result.changed) return result;
     if (!result.state) return refused('Le carnet de route ne contient pas de voyage validé.');
+    const newTrip=result.state.trip;
+    const journeyStart=(action.kind==="engage" || action.kind==="w3-engage")&&
+      newTrip?.legsDone===0;
+    let preparedArrivalReview:TemporalConsentV1|undefined;
+    if(journeyStart&&newTrip) {
+      // Warn at MISSION LAUNCH, not after the last leg. The predicted year
+      // comes from the NEXT completed trip ID; intermediate legs do not
+      // themselves advance the mainline.
+      const futureYear=galacticYearAfterArrivalsV1(result.state.tripSequence);
+      const warning=temporalDepartureWarningV1(current,futureYear);
+      if(warning) {
+        const blocker=temporalDeparturePreflightBlockV1(current,warning);
+        if(blocker)return refused(blocker);
+        if(!reviewed) {
+          const decision={action,fingerprint,warning,trigger:"route" as const,tripId:newTrip.tripId};
+          pendingTemporalRouteRefV1.current=decision;
+          setPendingTemporalRouteV1(decision);
+          return refused("Alerte avant voyage : des compagnons historiques vont quitter l'escouade. Confirme ou annule.");
+        }
+        if(reviewed.trigger!=="route" || reviewed.tripId!==newTrip.tripId ||
+            !temporalConsentMatchesV1(
+              temporalConsentForTripV1(reviewed.warning,newTrip.tripId),warning,newTrip.tripId))
+          return refused("Le destin des compagnons a changé : cette confirmation n'autorise pas le voyage.");
+        // The consent is carried with this exact ship voyage, so returning
+        // after a save/load does not ask again for the identical crew.
+        newTrip.manifest.temporalConsentV1=temporalConsentForTripV1(warning,newTrip.tripId);
+        if(inspectSpaceRoutesV159(result.state,current.createdAt).status!=="valid")
+          return refused("Le manifeste de consentement n'a pas été accepté par le carnet de route.");
+      } else if(reviewed)return refused("L'alerte n'a plus de raison valable. Réexamine le voyage.");
+    }
     const fate = result.arrivedAt ? historicalDepartureOnArrivalV1(current,result.state) : null;
     if (fate && !fate.accepted) return refused(fate.reason);
+    if(result.arrivedAt){
+      const nextYear=confirmedMainlineYearV1({...current,spaceRoutesV159:result.state});
+      const warning=temporalDepartureWarningV1(current,nextYear);
+      if(warning) {
+        const tripId=current.spaceRoutesV159?.trip?.tripId??"";
+        const accepted=current.spaceRoutesV159?.trip?.manifest.temporalConsentV1;
+        const consentIsCurrent=temporalConsentMatchesV1(accepted,warning,tripId);
+        const blocker=temporalDeparturePreflightBlockV1(current,warning);
+        if(blocker)return refused(blocker);
+        if(!consentIsCurrent && !reviewed){
+          // Recovery path: older in-flight saves have no consent record.
+          // Never force an unsuspecting player's crew to depart at arrival.
+          const decision={action,fingerprint,warning,trigger:"arrival" as const,tripId};
+          pendingTemporalRouteRefV1.current=decision;
+          setPendingTemporalRouteV1(decision);
+          return refused("Alerte avant l'arrivée historique : plusieurs compagnons partiront. Confirme ou annule.");
+        }
+        if(!consentIsCurrent && (!reviewed || reviewed.trigger!=="arrival" ||
+          reviewed.tripId!==tripId ||
+          !temporalConsentMatchesV1(
+            temporalConsentForTripV1(reviewed.warning,tripId),warning,tripId)))
+          return refused("Le manifeste du voyage ne correspond plus à ce départ historique.");
+        preparedArrivalReview=consentIsCurrent?accepted:
+          temporalConsentForTripV1(warning,tripId);
+      }else if(reviewed)return refused("L'alerte de cette ancienne sauvegarde n'est plus applicable.");
+    }
     // The existing armory quote/purchase engine is the sole price authority.
     // A station cannot underprice an upgrade, create a free weapon, skip
     // levels or charge twice. Upgrade and V159 receipt share one durable write.
@@ -3063,7 +3132,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     } : {};
     // Space arrival, film departure, roster, purchase and cabin release are
     // ONE durable snapshot, never independent saves.
-    if (!persistSocialProgress({ spaceRoutesV159: result.state,...(fate?.patch??{}), ...stationPatch }))
+    if (!persistSocialProgress({ spaceRoutesV159: result.state,...(fate?.patch??{}), ...stationPatch },
+      preparedArrivalReview))
       return refused('Route et transaction non confirmées dans la sauvegarde. Réessaie sans quitter le poste.');
     return { ...result,state: saveRef.current.spaceRoutesV159 ?? null,
       message:fate?.departedIds.length ? result.message+' '+fate.reason : result.message };
