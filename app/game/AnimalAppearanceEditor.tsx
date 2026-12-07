@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { renderAnimalAppearance, type AnimalSprite } from "./animalAppearanceCanvas";
-import { DEFAULT_ANIMAL_APPEARANCE, ANIMAL_MARKINGS, type AnimalAppearance } from "./systems/animalAppearance";
+import { DEFAULT_ANIMAL_APPEARANCE, ANIMAL_PIGMENT_PALETTES_V1, ANIMAL_MARKINGS, type AnimalAppearance } from "./systems/animalAppearance";
 import styles from "./AnimalAppearanceEditor.module.css";
 
 function AnimalPreview({ name, sprite, appearance }: {
@@ -60,6 +60,16 @@ export default function AnimalAppearanceEditor({ name, sprite, saved = DEFAULT_A
       <AnimalPreview key={sprite.imagePath} name={name} sprite={sprite} appearance={appearance} />
       <fieldset disabled={disabled}>
         <legend>Apparence · {name}</legend>
+        <div className={styles.field} data-animal-pigment-presets>
+          <strong>Palettes de pigments · robe et harnais</strong>
+          <div className={styles.actions}>
+            {ANIMAL_PIGMENT_PALETTES_V1.map(preset => <button key={preset.id} type="button"
+              data-animal-pigment={preset.id} aria-pressed={appearance.coat === preset.appearance.coat &&
+                appearance.marking === preset.appearance.marking && appearance.harness === preset.appearance.harness}
+              onClick={() => setDraft({ ...preset.appearance })}>{preset.label}</button>)}
+          </div>
+          <small>Variations de couleur et de motif uniquement : aucun changement de gènes, d'espèce ou de statistiques.</small>
+        </div>
         <label>
           <input type="checkbox" checked={appearance.coat !== null}
             onChange={event => setDraft({ ...appearance, coat: event.target.checked ? coatSwatch : null })} />
