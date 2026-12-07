@@ -50,3 +50,9 @@
 .statGrid dt { color: #abbdad; font-size: 10px; line-height: 1.4; overflow-wrap: anywhere; }
 .statGrid dd { color: #e5dfcd; font-size: 11px; margin: 4px 0 0; overflow-wrap: anywhere; }
 .statGrid dd small { color: #bbbea3; font-size: 10px; margin-top: 3px; display: block; }
+
+.archetypes { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,235px),1fr)); gap: 8px; max-height: 430px; overflow-y: auto; margin: 12px 0 0; }
+.archetypes article { padding: 10px 12px; border-radius: 5px; background: #102824; border: 1px solid #476258; display: grid; gap: 5px; align-content: start; }
+.archetypes strong { color: #e6decb; font-size: 13px; }
+.archetypes small { color: #cabb94; font-size: 10px; }
+.archetypes p { margin: 2px 0; font-size: 10px; color: #afc7b9; line-height: 1.5; }
