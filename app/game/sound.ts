@@ -58,6 +58,11 @@ export type GameSfxId =
   | "pod-detonate"
   | "mask-on"
   | "mask-off"
+  | "mask-flash"
+  | "yautja-click"
+  | "yautja-growl"
+  | "yautja-roar"
+  | "yautja-pain"
   | "weapon-switch"
   | "medicomp"
   | "armor-repair"
@@ -544,6 +549,13 @@ export class GameAudio {
       case "mask-off":
         this.mask(false);
         break;
+      case "mask-flash":
+      case "yautja-click":
+      case "yautja-growl":
+      case "yautja-roar":
+      case "yautja-pain":
+        this.yautjaCueV267(id);
+        break;
       case "weapon-switch":
         this.weaponSwitch();
         break;
@@ -715,6 +727,34 @@ export class GameAudio {
       type: "triangle",
       filterFrequency: 1_700,
     });
+  }
+
+  /** V267: original synthetic placeholders, never sampled film vocals. */
+  private yautjaCueV267(id: "mask-flash" | "yautja-click" | "yautja-growl" | "yautja-roar" | "yautja-pain"): void {
+    if (this.fileAudio.playSfx(id)) return;
+    const at = this.readyTime();
+    if (at === null) return;
+    if (id === "mask-flash") {
+      this.tone(560, {at, duration:.095, endFrequency:1190, gain:.045, type:"sine", filterFrequency:2200});
+      this.noise({at:at+.015, duration:.095, gain:.019, filterType:"bandpass", filterFrequency:2000});
+      return;
+    }
+    if (id === "yautja-click") {
+      for (const [index,offset] of [0,.085,.173,.255].entries()) {
+        this.noise({at:at+offset, duration:.034, gain:.04, filterType:"bandpass",
+          filterFrequency:1350+index*190, endFilterFrequency:750});
+        this.tone(215+index*22,{at:at+offset,duration:.038,endFrequency:155,gain:.032,type:"triangle",filterFrequency:1000});
+      }
+      return;
+    }
+    const roar = id === "yautja-roar", pain = id === "yautja-pain";
+    const duration = roar ? 1.15 : pain ? .46 : .78;
+    this.noise({at, duration, gain:roar ? .09 : .065, filterType:"lowpass",
+      filterFrequency:roar?900:760, endFilterFrequency:roar?210:165});
+    this.tone(roar?88:pain?122:102,{at,duration,endFrequency:roar?42:pain?66:58,
+      gain:roar ? .12 : .087,type:"sawtooth",filterFrequency:roar?750:650});
+    this.tone(roar?134:172,{at:at+.045,duration:duration*.86,endFrequency:70,
+      gain:.042,type:"triangle",filterFrequency:830});
   }
 
   medicomp(): void {
