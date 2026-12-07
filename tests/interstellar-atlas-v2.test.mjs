@@ -108,3 +108,17 @@ test("fleet archive lists the existing catalogue instead of spawning every histo
   assert.match(component, /data-catalogue-ship/);
   assert.match(component, /Fiche patrimoniale, non sélectionnable/);
 });
+
+
+test("selecting a ClanWars planet opens its actual V96 world rather than a detached visual card", () => {
+  const component = fs.readFileSync("app/game/InterstellarAtlasV2.tsx", "utf8");
+  const map = fs.readFileSync("app/game/GalaxyMapPanel.tsx", "utf8");
+  const game = fs.readFileSync("app/game/GameClient.tsx", "utf8");
+  const warPanel = fs.readFileSync("app/game/ClanWarPanelV85.tsx", "utf8");
+  assert.match(component, /data-open-war-planet=\{planet\.id\}/);
+  assert.match(component, /onOpenClanWar\?\.\(planet\.id\)/);
+  assert.match(map, /onOpenClanWar=\{onOpenClanWar\}/);
+  assert.match(game, /setSpaceWarPlanetId\(planetId \?\? null\)/);
+  assert.match(game, /initialPlanetId=\{spaceWarPlanetId \?\? undefined\}/);
+  assert.match(warPanel, /preferredWarPlanetV96\(initialPlanetId\)/);
+});
