@@ -7,7 +7,7 @@ import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
 import { rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
-import { companionLoyaltyContractV1, loyaltyChapterForV1 } from './systems/companionLoyaltyContractsV1';
+import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
@@ -198,6 +198,10 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     {loyaltyContract && <section data-companion-loyalty={definition.id} className={styles.preparation}>
       <strong>Histoire personnelle : {loyaltyContract.title}</strong>
       <p>{loyaltyContract.preface}</p>
+      {loyalty && <p data-loyalty-earned-xp={loyaltyExperienceV1(loyalty)}>
+        Coopération : niveau {loyaltyCooperationLevelV1(loyalty)} / 50 · {loyaltyExperienceV1(loyalty)} XP issus de chasses vérifiées.
+        Ce niveau ne remplace ni son rang, ni son physique, ni les bonus de combat.
+      </p>}
       {!loyalty && <>
         <p>Six chasses de loyauté avec ce Yautja physiquement présent dans la triade, suivies de six débriefs aux archives. Aucun score ancien ne valide une étape.</p>
         <button type="button" disabled={!canDebrief} data-companion-loyalty-start={definition.id}
