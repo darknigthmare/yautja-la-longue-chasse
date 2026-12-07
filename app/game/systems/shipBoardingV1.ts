@@ -40,6 +40,8 @@ export interface ShipBoardingResultV1 {
   outcome: ShipBoardingOutcomeIdV1;
   /** Marks of dishonour: one per distinct honour-code violation of the hunt. */
   dishonour: number;
+  /** Optional V9, only after an attacked hostile ship was physically exited. */
+  aftermathV9?: import("./shipBoardingEscapeV9").ShipBoardingAftermathV9;
 }
 
 export interface ShipBoardingRequestV1 {
