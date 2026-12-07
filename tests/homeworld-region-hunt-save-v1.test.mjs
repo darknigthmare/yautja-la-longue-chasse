@@ -127,3 +127,36 @@ test('malformed results or hunt metadata are refused, never persisted', () => {
 test('every hunt-authored region is a known save region', () => {
   for (const id of hunt.homeworldRegionHuntRegionIdsV1()) assert.ok(IDS.includes(id), id);
 });
+
+test('SYS-01 R5A an unfinished regional hunt revisits the exact original terrain seed', () => {
+  const first=ledgerApi.chooseHomeworldRegionTrailR5A(undefined, REGION, IDS, 321);
+  assert.deepEqual(first,{seed:321,priorAttempts:0,reusedTerrain:false,reason:'unvisited'});
+  const withdrawn = { regionId:REGION, outcome:'withdrawn', trophyId:null, dishonour:0 };
+  const fallen = { regionId:REGION, outcome:'fallen', trophyId:null, dishonour:0 };
+  let ledger=ledgerApi.recordHomeworldRegionHuntV1(undefined,withdrawn,{seed:first.seed,at:AT},IDS);
+  const again=ledgerApi.chooseHomeworldRegionTrailR5A(ledger,REGION,IDS,999);
+  assert.deepEqual(again,{seed:321,priorAttempts:1,reusedTerrain:true,reason:'unfinished-route'});
+  ledger=ledgerApi.recordHomeworldRegionHuntV1(ledger,fallen,{seed:again.seed,at:'2026-12-07T09:00:00.000Z'},IDS);
+  assert.equal(ledger[REGION].attempts,2);
+  assert.equal(ledgerApi.chooseHomeworldRegionTrailR5A(ledger,REGION,IDS,444).seed,321);
+  assert.equal(ledgerApi.chooseHomeworldRegionTrailR5A(ledger,'glass-desert',IDS,777).seed,777,
+    'one region cannot inherit an entirely different regions terrain');
+  assert.equal(ledgerApi.chooseHomeworldRegionTrailR5A(ledger,'unknown',IDS,222),null);
+  assert.equal(ledgerApi.chooseHomeworldRegionTrailR5A(ledger,REGION,IDS,-1),null);
+  assert.equal(ledgerApi.chooseHomeworldRegionTrailR5A(ledger,REGION,IDS,2**32),null);
+  assert.deepEqual(roundTrip(withLedger(ledger)).homeworld.regionHuntsV1,ledger,
+    'revisiting changes no historical ledger field or save migration');
+});
+
+test('SYS-01 R5A a truly taken region trophy opens a fresh valid trail without resetting the best record', () => {
+  const taken = {regionId:REGION,outcome:'trophy-taken',trophyId:TROPHY,dishonour:0};
+  const withdrawn = {regionId:REGION,outcome:'withdrawn',trophyId:null,dishonour:0};
+  let ledger=ledgerApi.recordHomeworldRegionHuntV1(undefined,taken,{seed:77,at:AT},IDS);
+  assert.deepEqual(ledgerApi.chooseHomeworldRegionTrailR5A(ledger,REGION,IDS,88),
+    {seed:88,priorAttempts:1,reusedTerrain:false,reason:'new-after-trophy'});
+  ledger=ledgerApi.recordHomeworldRegionHuntV1(ledger,withdrawn,{seed:88,at:'2026-12-07T09:00:00.000Z'},IDS);
+  assert.equal(ledger[REGION].outcome,'trophy-taken');
+  assert.equal(ledger[REGION].trophyId,TROPHY);
+  assert.deepEqual(ledgerApi.chooseHomeworldRegionTrailR5A(ledger,REGION,IDS,99),
+    {seed:99,priorAttempts:2,reusedTerrain:false,reason:'new-after-trophy'});
+});
