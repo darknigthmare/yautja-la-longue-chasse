@@ -24,7 +24,7 @@ export interface ShipEscapeGateV9 {
   overrideSeconds: number;
 }
 export interface ShipEscapeStateV9 {
-  status: "running" | "escaped" | "expired" | "killed";
+  status: "arming" | "running" | "escaped" | "expired" | "killed";
   approach: ShipBoardingApproachV9;
   x: number;
   startingX: number;
@@ -32,6 +32,8 @@ export interface ShipEscapeStateV9 {
   secondsLeft: number;
   totalSeconds: number;
   elapsed: number;
+  /** Plant the overload charge at the actual engine console before timer starts. */
+  armingSeconds: number;
   health: number;
   stamina: number;
   alarm: number;
@@ -86,9 +88,9 @@ export function createShipEscapeV9(
   const start=shipEscapeStartX_V9(plan);
   const total=shipEscapeTimeLimitV9(plan,approach);
   return {
-    status:"running",approach,x:start,startingX:start,
+    status:"arming",approach,x:start,startingX:start,
     shuttleX:shipEscapeShuttleX_V9(plan),secondsLeft:total,totalSeconds:total,
-    elapsed:0,health:100,stamina:100,alarm:approach==="assaut"?68:18,
+    elapsed:0,armingSeconds:0,health:100,stamina:100,alarm:approach==="assaut"?68:18,
     alarmCount:0,openedGateIds:[],activeGateId:null,overrideSeconds:0,
   };
 }
@@ -118,12 +120,26 @@ export function stepShipEscapeV9(
   const deny=(warning:string|null):ShipEscapeFrameV9=>({
     state:previous,gate:null,warning,nearbyGuards:0,healthLoss:0,completed:previous.status!=="running",
   });
-  if(previous.status!=="running")return deny(null);
+  if(previous.status!=="running"&&previous.status!=="arming")return deny(null);
   if(!finite(deltaSeconds)||deltaSeconds<0||deltaSeconds>.25||
       !finite(input.move)||typeof input.sprint!=="boolean"||
       typeof input.interact!=="boolean")return deny("Commandes de navigation invalides.");
   const dt=Math.min(MAX_DT,deltaSeconds);
   if(dt<=0)return deny(null);
+  if(previous.status==="arming"){
+    const required=previous.approach==="furtif"?2.8:1.9;
+    const armingSeconds=input.interact?Math.min(required,previous.armingSeconds+dt):0;
+    const armed=armingSeconds>=required;
+    const state:ShipEscapeStateV9={...previous,
+      status:armed?"running":"arming",
+      armingSeconds,elapsed:previous.elapsed+dt,
+      alarm:armed?Math.min(100,previous.alarm+(previous.approach==="assaut"?14:4)):previous.alarm,
+    };
+    return {state,gate:null,warning:armed?
+      "Surcharge armée : le compte à rebours commence. Retourne à ta navette !":
+      "Maintiens Interagir au cœur du réacteur pour amorcer le sabotage.",
+      nearbyGuards:0,healthLoss:0,completed:false};
+  }
   const elapsed=previous.elapsed+dt;
   const secondsLeft=Math.max(0,previous.secondsLeft-dt);
   const move=clamp(input.move,-1,1);
