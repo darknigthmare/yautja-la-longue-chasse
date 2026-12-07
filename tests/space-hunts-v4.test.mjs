@@ -225,3 +225,24 @@ test("screen and campaign wiring uses real route commitments and a full-screen e
   assert.match(shell, /data-space-hunt-overlay-v4/);
   assert.match(shell, /spaceTravelFightingV1 \|\| activeHuntSessionRef/);
 });
+
+
+test("campaign import/export retains a started physical hunt and its completed receipt", () => {
+  const site = catalog.spaceHuntSiteV4("sh-oseris-amber");
+  const started = accepted(scanSite(site), launch(site));
+  const pending = saves.parseSaveImport(JSON.stringify({
+    ...acquired, spaceRoutesV159: started,
+  }));
+  assert(pending.save, pending.failure);
+  assert.equal(pending.save.spaceRoutesV159.spaceHuntsV4.active.siteId, site.id);
+  const completed = accepted(pending.save.spaceRoutesV159, successfulReport(site, 1));
+  const archived = saves.parseSaveImport(JSON.stringify({
+    ...acquired, spaceRoutesV159: completed,
+  }));
+  assert(archived.save, archived.failure);
+  assert.equal(archived.save.spaceRoutesV159.spaceHuntsV4.active, null);
+  assert.deepEqual(archived.save.spaceRoutesV159.spaceHuntsV4.reports,
+    completed.spaceHuntsV4.reports);
+  assert.deepEqual(archived.save.profile, acquired.profile);
+  assert.deepEqual(archived.save.inventory, acquired.inventory);
+});
