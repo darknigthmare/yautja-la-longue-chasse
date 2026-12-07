@@ -446,6 +446,25 @@ test('bounded escort combat supports a detected hostile, damages only reachable 
   step(f, .2); assert.equal(enemy.health, health - 9, 'hold does not pursue a distant opponent');
 });
 
+test('pledged companion alone receives a bounded real +2 defensive strike, not a global outfit buff',()=>{
+  const ordinary=escortEncounter();
+  const loyal=escortEncounter();
+  const outsider=escortEncounter();
+  for(const sample of [ordinary,loyal,outsider]){
+    r.updateRegularEnemy(sample.f.state,sample.enemy,sample.f.mission,1/60);
+    assert.equal(sample.f.state.aiBrains[sample.enemy.id].mode,'engage');
+  }
+  r.updateHuntInsertionCompanions(ordinary.f.state,ordinary.f.mission,1/60);
+  r.updateHuntInsertionCompanions(loyal.f.state,loyal.f.mission,1/60,new Set(['karhek']));
+  r.updateHuntInsertionCompanions(outsider.f.state,outsider.f.mission,1/60,new Set(['serpent-vanguard']));
+  assert.equal(ordinary.enemy.health,91,'baseline escort damage 9');
+  assert.equal(loyal.enemy.health,89,'pledged real actor deals +2 damage only during the hunt');
+  assert.equal(outsider.enemy.health,91,'a pledged actor absent from the team cannot buff another one');
+  assert.equal(loyal.member.attackCooldown,ordinary.member.attackCooldown,
+    'the perk does not grant infinite strikes or bypass cadence');
+  assert.equal(loyal.f.state.insertion.companions.length,2,'no new invisible ally spawned by pledge');
+});
+
 test('walls prevent escort strikes, hostile acquisition and hostile projectiles', () => {
   const f = arena(), a = f.state.insertion.companions[0];
   f.state.player.x = 3_000; a.order = 'hold'; a.attackCooldown = 0;
