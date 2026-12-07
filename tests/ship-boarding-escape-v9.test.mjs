@@ -150,6 +150,8 @@ test("UI really mounts a navigable escape and post-evacuation detonation before 
   const travel = fs.readFileSync("app/game/systems/spaceTravelBoardingV1.ts", "utf8");
   assert.match(ui, /stepShipEscapeV9/);
   assert.match(ui, /data-reactor-overload-v9/);
+  assert.match(ui, /shipBoardingFixtureArtV5/);
+  assert.match(ui, /data-escape-ship-fixture=/);
   assert.match(ui, /data-ship-escape-v9=/);
   assert.match(ui, /onPointerDown/);
   assert.match(ui, /navigator\.getGamepads/);
