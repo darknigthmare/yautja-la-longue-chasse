@@ -238,6 +238,7 @@ import {
 } from "./systems/huntPreyContinuityV1";
 import {
   intersectorRouteForPreyR4, lastSeenPreyAfterRouteR4, preySectorLabelR4,
+  oldPreyEvidenceScanR4, OLD_PREY_EVIDENCE_ID_R4,
 } from "./systems/huntPreyIntersectorR4";
 import { drawMudFootstep, drawWorldHazard } from "./worldHazardRendering";
 import { drawAcheronRefraction } from "./acheronRefraction";
@@ -6400,7 +6401,8 @@ function renderGame(
   // It appears only after the actual reconnaissance stage and vanishes once
   // the Apex is scanned again. The player must physically cross the route.
   if (!state.customLevel && state.phase === "target" &&
-      !state.boss.scanned && state.preyPreviousV1?.lastSeenR4) {
+      !state.boss.scanned && state.preyPreviousV1?.lastSeenR4 &&
+      !state.wristcomp?.journal.some(entry => entry.id === OLD_PREY_EVIDENCE_ID_R4)) {
     const known = state.preyPreviousV1.lastSeenR4;
     const markerX = known.worldX + state.boss.width / 2;
     if (markerX >= cameraX - 90 && markerX <= cameraX + VIEW_WIDTH + 90) {
@@ -8946,13 +8948,30 @@ function playerScan(state: GameState, mission: MissionDefinition): void {
       }
     }
   }
+  // The previous encounter's source-bound marker is evidence only if the
+  // hunter has physically reached its terrain and paid for a real biomask scan.
+  // One historical reading must not mint honor, kill count or a new trophy.
+  const oldEvidence = state.preyPreviousV1?.lastSeenR4 && !state.customLevel &&
+    !state.wristcomp?.journal.some(entry => entry.id === OLD_PREY_EVIDENCE_ID_R4)
+    ? oldPreyEvidenceScanR4({
+        missionId: mission.id, targetId: mission.trophy.id, phase: state.phase,
+        lastSeen: state.preyPreviousV1.lastSeenR4,
+        targetAlreadyScanned: state.boss.scanned,
+        hunter: center, bossWidth: state.boss.width,
+        floorY: state.world.floorY, scanRange: scan.traceRange,
+        elapsedSeconds: state.elapsed,
+      })
+    : null;
+  if (oldEvidence) observations.push(oldEvidence);
   state.wristcomp = recordWristcompReading(state.wristcomp ?? EMPTY_WRISTCOMP, "signatures", observations);
   const analyzedBoss = observations.some(entry => entry.id === `contact:${state.boss.id}`);
   announce(
     state,
     analyzedBoss
       ? `${mission.targetName} · ${describeBossAudioDecoy(state.bossMechanics)}`
-      : discovered > 0
+      : oldEvidence
+        ? "Ancienne piste de Vey analysée. Dernier passage vérifié dans le wristcomp ; ce n'est pas sa position actuelle."
+        : discovered > 0
         ? `${discovered} signature${discovered > 1 ? "s" : ""} analysée${
             discovered > 1 ? "s" : ""
           }.`
