@@ -59,6 +59,8 @@ export interface ShipBoardingResultV1 {
   exitPositionV3?: MissionResult["boardingExitPositionV3"];
   /** Contacts really evaded/repelled on the return trip; no extra trophies. */
   returnContactsV3?: { evaded: number; repelled: number };
+  /** V5: physically completed reactor disarm; never an explosive trophy. */
+  reactorDisarmedV5?: boolean;
 }
 
 export interface ShipBoardingRequestV1 {
