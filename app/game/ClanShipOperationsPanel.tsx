@@ -33,6 +33,8 @@ import { MEMORY_LABELS, longMemoryEvidence, longMemoryView } from './systems/lon
 import { SUCCESSOR_OUTCOMES, successorTrialPlan, successorTrialView } from './systems/successorTrialR2M054';
 import { oserisReturnAvailable, oserisReturnView } from './systems/oserisReturnR2M053';
 import { canReviewClanHullProject, type ClanHullProjectCommandV171, type ClanHullProjectResponseV171 } from './systems/clanHullProjectV171';
+import { DEK_ALLIANCE_V1, dekClanAllianceAccessV1 } from "./systems/dekClanAllianceV1";
+import { galacticChronologyV1 } from "./systems/galacticChronologyV1";
 import styles from './ClanShipOperationsPanel.module.css';
 
 interface Props {
@@ -51,7 +53,7 @@ interface Props {
   /** Boarding hand-off of the piloted space battle. Absent: boarding outcomes are resolved by `resolveBoardingPlaceholderV1`. */
   onSpaceBoarding?: (result: SpaceBattleBoardingResultV1) => void;
 }
-type Tab = 'post' | 'contracts' | 'crew' | 'journal' | 'project' | 'war-return' | 'oseris-return' | 'successor-trial' | 'long-memory' | 'ancient-hearing' | 'war-command-intro';
+type Tab = 'post' | 'contracts' | 'crew' | 'journal' | 'project' | 'war-return' | 'oseris-return' | 'successor-trial' | 'long-memory' | 'ancient-hearing' | 'war-command-intro' | 'dek-alliance';
 const TABS: { id: Tab; label: string }[] = [
   { id: 'post', label: 'Poste & mandat' }, { id: 'contracts', label: 'Opérations' },
   { id: 'crew', label: 'Équipage' }, { id: 'journal', label: 'Chronique' },
@@ -61,6 +63,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: 'long-memory', label: 'La longue mémoire' },
   { id: 'ancient-hearing', label: 'Témoignages Ancient' },
   { id: 'war-command-intro', label: 'Commandement de la corniche' },
+  { id: 'dek-alliance', label: 'Diplomatie de Genna' },
 ];
 const KINDS = { onboarding: 'Accueil du clan', interior: 'Mission à bord', field: 'Chasse de clan', space: 'Opération spatiale' };
 const PHASES = {
@@ -346,7 +349,38 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
           </div>
         </>}
 
-        {tab === 'crew' && <section aria-label="Équipage du Clan Ship">
+        {tab === 'dek-alliance' && <section className={styles.step} data-dek-clan-alliance-v1>
+  <h3>Ambassade des Badlands · accord avec le clan de Dek</h3>
+  <p>Ce pacte concerne un clan indépendant. Dek, Thia et Bud conservent leurs identités,
+    leur équipement et leur liberté. Il ne transfère aucun personnage, vaisseau, animal ou canon
+    dans l'inventaire du joueur.</p>
+  <p>Le film Badlands n'attribue pas d'année exacte : la période après {DEK_ALLIANCE_V1.minimumProposedYear}
+    est un repère de fan-game proposé. La ligne galactique actuelle indique
+    {" "}{galacticChronologyV1(save).year??"date non attestée"}.</p>
+  <p>Dialogue au vrai conseil : accepte l'invitation, accomplis une nouvelle chasse
+    {DEK_ALLIANCE_V1.firstMissionId}, remets sa preuve, puis une nouvelle chasse
+    {DEK_ALLIANCE_V1.secondMissionId}. Deux conclusions diplomatiques sont possibles.</p>
+  <strong>État du pacte : {state.dekAllianceV1?.stage??"aucune invitation acceptée"}</strong>
+  {state.dekAllianceV1?.stage==="pledged" && <p>Alliance libre conclue : les chasseurs de Dek restent auprès
+    de leur propre clan et aucun droit de propriété n'est créé.</p>}
+  {state.dekAllianceV1?.stage==="independent" && <p>Respect mutuel conclu sans engagement d'escouade.</p>}
+  {(["contact","first-proof","pledge","independent"] as const).map(order=>{
+    const access=save.justice?dekClanAllianceAccessV1(save,state.dekAllianceV1??null,order):
+      {allowed:false,reason:"Statut judiciaire indisponible."};
+    return <div key={order}>
+      <button type="button" disabled={suspended||!atCouncil||!state.circleConfirmed||!access.allowed}
+        data-dek-alliance-order={order}
+        onClick={()=>act({type:"dek-clan-alliance",order,expectedRevision:state.revision})}>
+        {order==="contact"?"Ouvrir le dossier du clan indépendant":
+          order==="first-proof"?"Remettre les nouvelles traces de la ruche":
+          order==="pledge"?"Signer un pacte libre entre clans":"Confirmer le respect mutuel sans pacte"}
+      </button>
+      {!access.allowed && <small>{access.reason}</small>}
+    </div>;
+  })}
+  {!atCouncil && <button type="button" onClick={()=>route("conseil")}>Rejoindre le conseil</button>}
+</section>}
+{tab === 'crew' && <section aria-label="Équipage du Clan Ship">
           <div className={styles.sectionLead}><h3>Les accords du cercle</h3><p>Accomplis leur dossier, puis rencontre-les pour proposer un recrutement. Un nouvel accord ouvre la réserve ; choisis ensuite l’affectation dans le registre des compagnons, au quai. Seuls les membres disponibles au Clan Ship contribuent au départ des opérations spatiales.</p></div>
           <div className={styles.crewGrid}>{CLAN_SHIP_RECRUITS.map(npc => {
             const joined = state.recruitedNpcIds.includes(npc.id);
