@@ -141,6 +141,32 @@ test("checkpoint cannot rewrite evidence of dead hostiles, invent a future timer
   assert.equal(m.inspectShipBoardingResumeV4(altered,owner).status,"invalid-save");
 });
 
+test("V5 disarm checkpoint survives legacy V4 schema without forging an explosion",()=>{
+  let state=prepare().escape;
+  for(let i=0;i<700&&!state.sabotageArmed;i++)
+    state=m.stepBoardingEscapeV2(state,{forward:true,sprint:true,interact:true,repel:true},.1);
+  assert.equal(state.sabotageArmed,true);
+  for(let i=0;i<80&&state.mission==="sabotage";i++)
+    state=m.stepBoardingEscapeV2(state,{disarm:true},.1);
+  assert.equal(state.reactorDisarmedV5,true);
+  const stored=m.captureShipBoardingResumeV4(owner,contact,"stealth","leave",base,state);
+  assert.ok(stored,"a physically disarmed running escape remains recoverable");
+  const loaded=m.inspectShipBoardingResumeV4(JSON.parse(JSON.stringify(stored)),owner);
+  assert.equal(loaded.status,"valid");
+  assert.equal(loaded.state.escape.reactorDisarmedV5,true);
+  assert.equal(loaded.state.escape.method,"none");
+  assert.deepEqual(loaded.state.escape.breaches,[]);
+  const forged=structuredClone(stored);
+  forged.escape.disarmHoldSecondsV5=0;
+  assert.equal(m.inspectShipBoardingResumeV4(forged,owner).status,"invalid-save");
+  const reverted=structuredClone(stored);
+  reverted.escape.reactorDisarmedV5=false;
+  assert.equal(m.inspectShipBoardingResumeV4(reverted,owner).status,"invalid-save");
+  const untrue=structuredClone(prepare());
+  untrue.escape.reactorDisarmedV5=true;
+  assert.equal(m.inspectShipBoardingResumeV4(untrue,owner).status,"invalid-save");
+});
+
 test("an ongoing escape survives the actual native SaveGame export/import pipeline",async()=>{
   const built=await build({stdin:{
     contents:"export { defaultSave, normalizeSave, exportSave, parseSaveImport } from './app/game/save';",
