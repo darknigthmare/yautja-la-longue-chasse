@@ -39,6 +39,10 @@
     {
       "path": "docs/v44-user-hunters-intake.md",
       "status": "large static PNG corpus, not animated/1to1"
+    },
+    {
+      "path": "docs/v33-vehicles-production-spec.md",
+      "status": "NECA Viper and Blade Fighter primary URLs reused from the existing documented sources, verified page text pending later QA"
     }
   ],
   "groupCounts": {
@@ -62,7 +66,7 @@
       "name": "Viper Predator",
       "category": "yautja-individual",
       "refName": "Viper Predator",
-      "link": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "link": "https://necaonline.com/2014/09/closer-look-viper-predator-action-figure-series-12/",
       "source": "NECA Series 12 / clan Serpent",
       "sourceTrust": "primary",
       "status": "catalogue-only",
