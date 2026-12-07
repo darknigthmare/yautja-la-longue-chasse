@@ -6,7 +6,8 @@ import type { SaveGame } from './types';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
-import { rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, RARE_HUNT_COMPANIONS_V1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
+import { rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
+import { companionLoyaltyContractV1, loyaltyChapterForV1 } from './systems/companionLoyaltyContractsV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
@@ -105,7 +106,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         {known.length === 0 && <p className={styles.empty}>Aucun allié recruté. Le rang et la découverte d’un dossier ne font apparaître personne à bord.</p>}
         <div className={styles.grid}>{known.map(definition => <ResidentCard key={`${definition.id}:${selectedShipId}:${site}`}
           definition={definition} member={state.members.find(member => member.id === definition.id)} state={state}
-          controlled={controlled} site={site} ready={stationReady} atDock={atDock} act={act} navigate={navigate} />)}</div>
+          controlled={controlled} site={site} stationId={stationId} ready={stationReady} atDock={atDock} act={act} navigate={navigate} />)}</div>
       </section>
       {site === 'clan' && <section className={styles.capacity} aria-label="Capacité des quartiers du clan">
         <div><h4>Ponts du clan · {state.clanCapacity} personnes</h4><p>Joueur compris : {state.clanCapacity - 1} emplacements pour les alliés. Les capacités 7 / 13 / 19 n’attribuent aucun occupant.</p></div>
@@ -153,9 +154,9 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
   </article>;
 }
 
-function ResidentCard({ definition, member, state, controlled, site, ready, atDock, act, navigate }: {
+function ResidentCard({ definition, member, state, controlled, site, stationId, ready, atDock, act, navigate }: {
   definition: CompanionResidenceDefinition; member?: CompanionResident; state: CompanionResidenceState;
-  controlled: CompanionResidenceControlled; site: 'personal' | 'clan'; ready: boolean; atDock: boolean;
+  controlled: CompanionResidenceControlled; site: 'personal' | 'clan'; stationId: string | null; ready: boolean; atDock: boolean;
   act: (action: CompanionResidenceCommand) => void; navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
 }) {
   const [destination, setDestination] = useState(site === 'clan' ? 'clan' : `personal:${controlled.selectedShipId}`);
@@ -163,6 +164,11 @@ function ResidentCard({ definition, member, state, controlled, site, ready, atDo
   const { save, ownedShipIds } = controlled;
   const cadet = acolyteProfileV1(definition.id);
   const rare = rareHuntCompanionProfileV1(definition.id);
+  const loyaltyContract = companionLoyaltyContractV1(definition.id);
+  const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
+  const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
+  const loyaltyRoom = site === 'personal' ? 'clan-archives' : 'archives';
+  const canDebrief = ready && stationId === loyaltyRoom && member?.relation === 'active' && !member.deployment;
   const availability = member ? companionResidenceAvailability(save, member) : definition.source === 'triad'
     ? save.expeditionRoster?.members.find(entry => entry.id === definition.id)?.availability ?? 'missing' : 'ready';
   const oldTriad = definition.source === 'triad' ? save.expeditionRoster?.members.find(entry => entry.id === definition.id) : null;
@@ -189,6 +195,39 @@ function ResidentCard({ definition, member, state, controlled, site, ready, atDo
         Les conditions de rang, de chasses, de justice et de serment restent obligatoires.
       </p>
     </>}
+    {loyaltyContract && <section data-companion-loyalty={definition.id} className={styles.preparation}>
+      <strong>Histoire personnelle : {loyaltyContract.title}</strong>
+      <p>{loyaltyContract.preface}</p>
+      {!loyalty && <>
+        <p>Six chasses de loyauté avec ce Yautja physiquement présent dans la triade, suivies de six débriefs aux archives. Aucun score ancien ne valide une étape.</p>
+        <button type="button" disabled={!canDebrief} data-companion-loyalty-start={definition.id}
+          onClick={()=>act({ type:'begin-loyalty',id:loyaltyContract.id })}>Commencer son histoire</button>
+        {!canDebrief && <button type="button" disabled={!ready} onClick={()=>navigate(loyaltyRoom)}>Rejoindre les archives du clan</button>}
+      </>}
+      {loyalty && loyaltyChapter && <>
+        <p data-loyalty-chapter={loyaltyChapter.questId}>
+          Chapitre {loyaltyChapter.chapter} / 6 · {loyaltyChapter.title}.
+          Chasse de terrain : {loyaltyChapter.missionId} · score minimum {loyaltyChapter.requiredScore} · {loyaltyChapter.requiredScans} scans.
+          La présence réelle de {definition.name} dans les deux partenaires est obligatoire.
+        </p>
+        <p>{loyaltyChapter.fieldChallenge}</p>
+        {loyalty.status === 'active' && <p>Pars avec ce compagnon, termine la chasse indiquée et reviens pour le débrief. La simple réussite antérieure ne suffit pas.</p>}
+        {loyalty.status === 'awaiting-debrief' && <>
+          <p>Preuve enregistrée : {loyalty.receipts.at(-1)?.completedAt.slice(0,10)} · {loyalty.receipts.at(-1)?.score} points.
+            {loyaltyChapter.objective}</p>
+          {loyaltyChapter.choiceOptions.map(choice=><button type="button" key={choice.id} disabled={!canDebrief}
+            data-companion-loyalty-choice={loyaltyChapter.questId+':'+choice.id}
+            onClick={()=>act({type:'loyalty-respond',id:loyaltyContract.id,choiceId:choice.id})}>{choice.label}</button>)}
+          {!canDebrief && <button type="button" disabled={!ready} onClick={()=>navigate(loyaltyRoom)}>Retourner aux archives pour conclure</button>}
+        </>}
+      </>}
+      {loyalty && !loyaltyChapter && <p data-companion-loyalty-ending={loyalty.status}>
+        {loyalty.status === 'pledged'
+          ? 'Serment de chasse personnel conclu, sans transfert du personnage ou de ses biens.'
+          : 'Partenaire reconnu mais indépendant : il conserve ses propres décisions.'}
+        Les {loyalty.receipts.length} preuves de terrain restent enregistrées et ne donnent aucun bonus fantôme en son absence.
+      </p>}
+    </section>}
     {cadet && <>
       <figure className={styles.preview} data-companion-acolyte-rig={cadet.id}>
         <HunterRigPreview appearance={acolyteAppearanceV1(cadet.id)} {...acolyteLoadoutV1(cadet.id)}
