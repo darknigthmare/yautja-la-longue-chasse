@@ -6,6 +6,7 @@ import { playShipAcquisitionV161 } from "./helpers/ship-receipt-v161.mjs";
 
 const qa=homeworldSceneSsrV78();
 const stations=qa.load("app/game/systems/spaceStationPortV6.ts");
+const walking=qa.load("app/game/systems/stationInteriorTraversalV7.ts");
 const probes=qa.load("app/game/systems/spaceStationOpsV3.ts");
 const routes=qa.load("app/game/systems/spaceRoutesV159.ts");
 const saves=qa.load("app/game/save.ts");
@@ -47,6 +48,13 @@ const observed=(stationId,confirmedYear=null)=>{
 const docking=(stationId,position=probes.stationLocationV3(stationId).station.position)=>({
   kind:"station-dock",stationId,flightHull:hull,position,aspect:16/9,
 });
+const walkTo=(state,roomId)=>{
+  const port=stations.stationPortSpecV6(state.stationPortV6.active.stationId);
+  const from=port.rooms.find(room=>room.id===state.stationPortV6.active.roomId);
+  const door=walking.stationRoomDoorsV7(from,port.rooms).find(door=>door.target===roomId);
+  return {kind:"station-move",roomId,flightHull:hull,
+    position:door?{x:door.x,y:door.y}:walking.stationWalkSpawnV7()};
+};
 
 test("the six registry stations expose unique connected accessible room graphs",()=>{
   assert.equal(stations.SPACE_STATION_PORTS_V6.length,6);
@@ -84,9 +92,12 @@ test("dock movement follows real room adjacency and blocks space travel until un
   const id="station-pilgrim-relay";
   const docked=accepted(observed(id),docking(id));
   assert.equal(routes.actSpaceRoutesV159(docked,{kind:"station-move",
-    roomId:"market",flightHull:hull},context()).accepted,false);
-  const hall=accepted(docked,{kind:"station-move",roomId:"concourse",flightHull:hull});
-  const market=accepted(hall,{kind:"station-move",roomId:"market",flightHull:hull});
+    roomId:"market",flightHull:hull,position:walking.stationWalkSpawnV7()},context()).accepted,false);
+  assert.equal(routes.actSpaceRoutesV159(docked,{kind:"station-move",roomId:"concourse",
+    flightHull:hull,position:{x:0,y:0}},context()).accepted,false,
+    "no transition from across the room");
+  const hall=accepted(docked,walkTo(docked,"concourse"));
+  const market=accepted(hall,walkTo(hall,"market"));
   assert.deepEqual(market.stationPortV6.active.visited,["airlock","concourse","market"]);
   const route=routes.spaceRoutesFromV159(systemFor(id))[0];
   assert(route);
@@ -95,7 +106,11 @@ test("dock movement follows real room adjacency and blocks space travel until un
     kind:"survey-pulse",systemId:systemFor(id),flightHull:hull,
     position:probes.stationLocationV3(id).station.position,aspect:16/9,
   },context()).accepted,false,"docked ship must not scan or pilot from the station");
-  const undocked=accepted(market,{kind:"station-undock",flightHull:hull});
+  assert.equal(routes.actSpaceRoutesV159(market,{kind:"station-undock",flightHull:hull},
+    context()).accepted,false,"must return to the airlock first");
+  const corridor=accepted(market,walkTo(market,"concourse"));
+  const returned=accepted(corridor,walkTo(corridor,"airlock"));
+  const undocked=accepted(returned,{kind:"station-undock",flightHull:hull});
   assert.equal(undocked.stationPortV6.active,null);
   assert.equal(routes.inspectSpaceRoutesV159(undocked,owner).status,"valid");
 });
@@ -103,9 +118,12 @@ test("dock movement follows real room adjacency and blocks space travel until un
 test("station shop uses native armory upgrade prices, level progression and signed one-time receipts",()=>{
   const id="station-pilgrim-relay";
   let state=accepted(observed(id),docking(id));
-  state=accepted(state,{kind:"station-move",roomId:"concourse",flightHull:hull});
-  state=accepted(state,{kind:"station-move",roomId:"market",flightHull:hull});
-  const buy={kind:"station-purchase",gearId:"motion-sensor",flightHull:hull};
+  state=accepted(state,walkTo(state,"concourse"));
+  state=accepted(state,walkTo(state,"market"));
+  const buy={kind:"station-purchase",gearId:"motion-sensor",flightHull:hull,
+    position:{x:360,y:261}};
+  assert.equal(routes.actSpaceRoutesV159(state,{...buy,position:{x:55,y:350}},
+    context()).accepted,false,"remote purchase refused");
   assert(acquired.inventory.unlockedGearIds.includes("motion-sensor"));
   assert.equal(acquired.inventory.gearUpgrades["motion-sensor"],0);
   assert.equal(routes.actSpaceRoutesV159(state,buy,
@@ -173,7 +191,8 @@ test("the map exposes 2.5D room exploration without fictional civilians or free 
   const port=fs.readFileSync("app/game/SpaceStationPortV6.tsx","utf8");
   const styles=fs.readFileSync("app/game/SpaceStationPortV6.module.css","utf8");
   assert.match(map,/<SpaceStationPortV6/);
-  assert.match(port,/data-enter-station-room=/);
+  assert.match(port,/<StationInteriorTraverseV7/);
+  assert.doesNotMatch(port,/data-enter-station-room=/);
   assert.match(port,/data-dock-station=/);
   assert.match(port,/data-station-offer=/);
   assert.match(styles,/perspective:/);
