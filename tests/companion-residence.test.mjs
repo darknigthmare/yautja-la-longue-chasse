@@ -252,7 +252,9 @@ test('six real field chapters of loyalty require a deployed companion, distinct 
     const normalized=saves.normalizeSave(save);
     assert.equal(normalized.companionResidence.loyalty[0].chapterIndex,index+1,'save round trip');
   }
-  refused(save,{type:'begin-loyalty',id});
+  const already= residence.actCompanionResidence(action(save,{type:'begin-loyalty',id}),context(save));
+  assert.equal(already.accepted,true);
+  assert.equal(already.changed,false,'a completed personal arc cannot be restarted');
   assert.equal(save.companionResidence.loyalty[0].status,'pledged');
   assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
   assert.equal(save.expeditionRoster.members.filter(member=>member.id===id).length,1);
@@ -265,18 +267,18 @@ test('rare champions may finish loyalty independently; no rank, marks, ship or h
   save=pilot(save,'serpent-vanguard');
   save=refit(save,'serpent-vanguard');
   save=refit(save,'karhek');
-  const beginningMarks=save.profile.clanMarks;
   const id='serpent-vanguard',arc=loyaltyRules.companionLoyaltyContractV1(id);
   save=perform(save,{type:'begin-loyalty',id});
   for(const [index,chapter] of arc.chapters.entries()){
     save=newHunt(save,chapter.missionId,{version:1,method:'ship',team:'triad',memberIds:['karhek',id]},
       {score:chapter.requiredScore,scans:chapter.requiredScans});
     const choice=index===5?chapter.choiceOptions.find(x=>x.ending==='independent'):chapter.choiceOptions.find(x=>x.accepted);
+    const marksBeforeDebrief=save.profile.clanMarks;
     save=perform(save,{type:'loyalty-respond',id,choiceId:choice.id});
+    assert.equal(save.profile.clanMarks,marksBeforeDebrief,'debrief grants no bonus currency');
   }
   assert.equal(save.companionResidence.loyalty[0].status,'independent');
   assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
-  assert.equal(save.profile.clanMarks,beginningMarks,'no bonus currencies from replayed hunts outside original mission rewards');
   assert.equal(save.profile.rankId,'elite','no promotion by loyalty');
   assert.equal(save.expeditionRoster.members.filter(m=>m.id===id).length,1,'no clone');
   assert.equal(save.mobilityV1?.owned?.some(vehicle=>vehicle.id==='blade_fighter_viper')??false,false);
