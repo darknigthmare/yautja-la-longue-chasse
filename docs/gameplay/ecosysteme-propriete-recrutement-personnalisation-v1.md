@@ -235,7 +235,7 @@ Ne pas faire passer une fiche NECA pour une texture de plastique : reconstruire 
 
 ## 15. Ne pas surdéclarer la livraison
 
-Cette PR **rédige le contrat de production et le suivi**. Il n'y a pas ici de preuve de nouvelles animations, de nouveau marchand, de nouvelle sauvegarde d'ADN, de menus achetables, de service Enforcer ou de héros de franchise recrutables. Le backlog associé est une liste de **travaux**, non une liste de fonctionnalités jouables. Une future PR de code doit référencer l'ID du backlog, ajouter la source/sauvegarde, le comportement, les tests, les captures navigateur et la recette artistique, puis mettre à jour le statut.
+**Historique V1 :** cette section décrivait la PR avant l'ajout du code V3. **La PR #269 contient désormais des changements d'application ciblés** : deux Acolytes originaux recrutables en réserve après une nouvelle chasse et trois épreuves, palettes cosmétiques des chiens/montures et des vaisseaux, plans d'upgrade du garage, plan d'occupation de maison, état du personnel du Clan Ship et registre consolidé en lecture seule. La totalité de la liste des fonctions V1/V2 n'est **pas** réalisée ; pas encore de vraie génétique, coque/réacteur modulaire, quêtes de loyauté jouables, marchands de factions complets ni images certifiées 1:1. Les tests Node et le parcours navigateur restent à vérifier. Lire **[Livraison code intermédiaire V3](livraison-code-intermediaire-v3.md)** avant toute affirmation « livré » ; le CSV demeure le backlog des fonctions finales.
 
 ## 16. Extension V2 — Héritiers distincts, quêtes de loyauté et relations
 
@@ -252,3 +252,16 @@ La loyauté est fondée sur les **preuves et actes** (mission acceptée, présen
 - [12 arcs de compagnons, Acolytes et factions / 72 missions](arcs-loyaute-compagnons-v2.json).
 
 **Frontière de preuve :** écriture scénaristique et données `design-only` ne constituent ni PNJ runtime, ni quête jouable, ni dialogue vocalisé, ni sprite 1:1, ni preuve de survie/parenté canonique. Les IDs des acteurs existants restent attachés à leur registre d'origine. Les nouvelles scènes et régions sont des **propositions de production**, et non des lieux déjà jouables.
+
+## 17. État de la livraison V3 (source active : branche de PR)
+
+Les livrables de code V3 ne substituent pas le contrat intégral ci-dessus. Ils réutilisent les save owners existants au lieu de créer un deuxième droit de propriété :
+- Ships : sept livrées sur `shipAppearance` (3 zones réellement prises en charge).
+- Chiens/montures : sept palettes V1 via `animalAppearance` ; mutation ADN V2 non implémentée.
+- Véhicules : quatre plans de préparation qui invoquent les vraies transactions de `mobility/ledger`, un module par achat.
+- Clan Ships : les six spécialistes d'origine et les locaux réellement occupés sont consultables ; le vaisseau de clan demeure collectif.
+- House : plan d'aménagement P1/P2/P3 fondé sur les objets V149 et leurs capacités.
+- Acolytes : deux nouvelles identités Yautja originales `cadet-sable` et `cadet-cendre`, trois préparatifs après chasse source et accord ; `fieldReady=false` interdit le combat non écrit.
+- Index : registre en lecture seule `ownershipRegistryV1` et panneau dans le Clan Ship ; aucune propriété générée à partir d'un catalogue.
+
+**[État de preuve et manquants de la PR V3](livraison-code-intermediaire-v3.md).** Cette section ne décrit ni une fusion sur `main`, ni un déploiement, ni une campagne de loyauté jouable. Toutes les quêtes de loyauté restent des fiches de design jusqu'à mise en production.
