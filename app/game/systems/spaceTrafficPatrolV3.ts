@@ -20,12 +20,21 @@ export const SPACE_TRAFFIC_WATCH_LIMIT_V3 = 24;
 export const SPACE_TRAFFIC_INTERACTION_RANGE_V3 = 8;
 export const SPACE_TRAFFIC_SHADOW_STEPS_V3 = 3;
 
+export interface SpaceTrafficObservationV3 {
+  tick: number;
+  position: GalaxyFlightPoint;
+  aspect: number;
+}
 export interface SpaceTrafficContactReportV3 {
   id: string;
   identified: boolean;
   hailed: boolean;
   tracks: number;
   lastTrackTick: number;
+  /** A declared contact must have a genuine in-range observation on record. */
+  scanObservation: SpaceTrafficObservationV3;
+  hailObservation?: SpaceTrafficObservationV3;
+  shadowObservations: SpaceTrafficObservationV3[];
 }
 
 export interface SpaceTrafficWatchV3 {
@@ -112,6 +121,25 @@ export function movingTrafficForV3(
   });
 }
 
+function verifiedObservationV3(
+  raw: unknown,
+  contact: InterstellarTrafficV2,
+  maxTick: number,
+): SpaceTrafficObservationV3 | null {
+  if (!record(raw) || !exact(raw, ["tick", "position", "aspect"]) ||
+      !integer(raw.tick, 0, maxTick) || !bounded(raw.aspect, 0.25, 10) ||
+      !record(raw.position) || !exact(raw.position, ["x", "y"]) ||
+      !bounded(raw.position.x, 0, 100) || !bounded(raw.position.y, 0, 100)) return null;
+  const position = { x: raw.position.x, y: raw.position.y };
+  const expected = patrolContactPositionV3(contact, raw.tick);
+  if (!isGalaxyFlightNear(
+    galaxyFlightPointFromMapPosition(position, raw.aspect),
+    galaxyFlightPointFromMapPosition(expected, raw.aspect),
+    SPACE_TRAFFIC_INTERACTION_RANGE_V3,
+  )) return null;
+  return { tick: raw.tick, position, aspect: raw.aspect };
+}
+
 /** Read-only, strict optional save field; no empty or fabricated sources. */
 export function readSpaceTrafficJournalV3(
   raw: unknown,
@@ -133,20 +161,42 @@ export function readSpaceTrafficJournalV3(
     if (!validContacts.length ||
         result.some(existing => existing.systemId === value.systemId && existing.year === value.year) ||
         value.reports.length > validContacts.length) return null;
-    const availableIds = new Set(validContacts.map(contact => contact.id));
     const reports: SpaceTrafficContactReportV3[] = [];
     for (const entry of value.reports) {
-      if (!record(entry) || !exact(entry, ["id", "identified", "hailed", "tracks", "lastTrackTick"]) ||
-          typeof entry.id !== "string" || !availableIds.has(entry.id) ||
+      if (!record(entry) || !exact(entry, ["id", "identified", "hailed", "tracks", "lastTrackTick",
+            "scanObservation", "shadowObservations",
+            ...(Object.hasOwn(entry, "hailObservation") ? ["hailObservation"] : [])]) ||
+          typeof entry.id !== "string" ||
           reports.some(report => report.id === entry.id) ||
           entry.identified !== true || typeof entry.hailed !== "boolean" ||
           !integer(entry.tracks, 0, SPACE_TRAFFIC_SHADOW_STEPS_V3) ||
           !integer(entry.lastTrackTick, -1, value.tick) ||
-          (entry.tracks === 0 && entry.lastTrackTick !== -1) ||
-          (entry.tracks > 0 && entry.lastTrackTick < 0)) return null;
+          !Array.isArray(entry.shadowObservations) ||
+          entry.shadowObservations.length !== entry.tracks ||
+          Object.hasOwn(entry, "hailObservation") !== entry.hailed) return null;
+      const contact = validContacts.find(candidate => candidate.id === entry.id);
+      if (!contact || (contact.faction === "engineer" && entry.hailed)) return null;
+      const scanObservation = verifiedObservationV3(entry.scanObservation, contact, value.tick);
+      if (!scanObservation) return null;
+      const hailObservation = entry.hailed
+        ? verifiedObservationV3(entry.hailObservation, contact, value.tick)
+        : null;
+      if (entry.hailed && !hailObservation) return null;
+      const shadowObservations: SpaceTrafficObservationV3[] = [];
+      for (const observation of entry.shadowObservations) {
+        const verified = verifiedObservationV3(observation, contact, value.tick);
+        if (!verified || verified.tick < scanObservation.tick ||
+            (shadowObservations.length &&
+              verified.tick <= shadowObservations[shadowObservations.length - 1].tick)) return null;
+        shadowObservations.push(verified);
+      }
+      if ((shadowObservations.at(-1)?.tick ?? -1) !== entry.lastTrackTick) return null;
       reports.push({
         id: entry.id, identified: true, hailed: entry.hailed,
         tracks: entry.tracks, lastTrackTick: entry.lastTrackTick,
+        scanObservation,
+        ...(hailObservation ? { hailObservation } : {}),
+        shadowObservations,
       });
     }
     result.push({ systemId: value.systemId, year: value.year, tick: value.tick, reports });
@@ -205,8 +255,13 @@ export function actSpaceTrafficPatrolV3(
       SPACE_TRAFFIC_INTERACTION_RANGE_V3,
     )) return deny("Le contact a quitté la portée de ton poste de veille.");
     const prevReport = old.reports.find(report => report.id === contact.id);
+    const observation: SpaceTrafficObservationV3 = {
+      tick: old.tick, position: { x: action.position.x, y: action.position.y },
+      aspect: action.aspect,
+    };
     const report: SpaceTrafficContactReportV3 = prevReport ? { ...prevReport } : {
       id: contact.id, identified: true, hailed: false, tracks: 0, lastTrackTick: -1,
+      scanObservation: observation, shadowObservations: [],
     };
     if (action.kind === "traffic-identify") {
       if (prevReport) return deny("Signature déjà identifiée et consignée.");
@@ -216,6 +271,7 @@ export function actSpaceTrafficPatrolV3(
       if (prevReport.hailed) return deny("Ce canal a déjà été ouvert pour ce contact.");
       if (contact.faction === "engineer") return deny("Aucun canal de communication fiable : trace encore inconnue.");
       report.hailed = true;
+      report.hailObservation = observation;
       message = hailResponse(contact);
     } else {
       if (!prevReport) return deny("Identifie le contact avant la filature.");
@@ -223,6 +279,7 @@ export function actSpaceTrafficPatrolV3(
       if (prevReport.lastTrackTick === old.tick) return deny("Le contact n'a pas encore changé de position ; avance une fenêtre de veille.");
       report.tracks += 1;
       report.lastTrackTick = old.tick;
+      report.shadowObservations = [...report.shadowObservations, observation];
       message = report.tracks === SPACE_TRAFFIC_SHADOW_STEPS_V3
         ? "Trois relèvements distincts : la trajectoire de chasse est reconstituée et archivée."
         : "Relèvement de filature consigné. Observe son déplacement avant le prochain.";
