@@ -133,3 +133,24 @@ test('film departure refuses to erase a fighter mid-mission or consume paid refi
   const pending=fate.historicalDepartureOnArrivalV1({...pre,companionResidence:funded},snapshot(20));
   assert.equal(pending.accepted,false,'prepaid housing cannot be silently erased');
 });
+
+
+test('an unfinished pre-2004 recruitment call is cancelled at the film departure, without blocking later calls',()=>{
+  const early=campaign(19);
+  const def=residence.companionRecruitmentDefinition(names[1]);
+  const record=residence.createCompanionResidence(OWNER);
+  const contact={id:names[1],stage:'accepted',step:0,baselineAttempts:1,baselineCompletions:1,
+    encounterRun:1,proof:null};
+  const state={...record,revision:1,contacts:[contact]};
+  assert.equal(residence.inspectCompanionResidence(state,OWNER).status,'valid');
+  const departure=fate.historicalDepartureOnArrivalV1({...early,companionResidence:state},snapshot(20));
+  assert.equal(departure.accepted,true,departure.reason);
+  const passed={...early,spaceRoutesV159:snapshot(20),...departure.patch};
+  assert.equal(passed.companionResidence.contacts[0].stage,'discovered');
+  assert.equal(passed.companionResidence.contacts[0].encounterRun,null);
+  assert.equal(passed.companionResidence.contacts[0].step,0);
+  assert.equal(passed.companionResidence.contacts.filter(c=>c.stage==='accepted').length,0,
+    'a departed actor cannot freeze the entire recruitment network');
+  assert.equal(residence.inspectCompanionResidence(passed.companionResidence,OWNER).status,'valid');
+  assert.equal(fate.historicalDepartureOnArrivalV1(passed,snapshot(20)).departedIds.length,0);
+});
