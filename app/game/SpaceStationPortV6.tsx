@@ -72,7 +72,7 @@ export default function SpaceStationPortV6({
               const owned=unlockedGearIds.includes(item.gearId);
               const level=gearUpgrades[item.gearId]??0;
               const maxed=level>=2;
-              const price=maxed?null:gear.upgradeCosts[level];
+              const price=maxed?null:gear.upgradeCosts[level as 0|1];
               const ready=!!hull&&!disabled&&owned&&!maxed&&price!==null&&marks>=price;
               return <div className={styles.offer} key={item.gearId} data-station-offer={item.gearId}>
                 <strong>{gear.name}</strong><p>{gear.description}</p>
