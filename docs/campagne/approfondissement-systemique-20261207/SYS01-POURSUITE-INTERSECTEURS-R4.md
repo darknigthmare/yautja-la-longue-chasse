@@ -21,7 +21,7 @@ Le Cryostalker conserve sa fuite R3 dans son secteur de chasse. Ses passages dep
 7. L'état de la chasse et de l'équipe est enregistré par le **checkpoint existant**, sans nouveau compteur de rang ou inventaire.
 8. La destination (`lastSeenR4`) n'est enregistrée durablement dans la campagne que si la fuite a réellement atteint un point reconnu par la carte et si le résultat porte l'identité de Vey. La mémoire est une **dernière position connue**, pas un détecteur d'ennemi temps réel.
 9. À la tentative suivante, la même cible porte ses blessures et est replacée près de cette dernière position de secteur, avec les limites de déplacement ajustées pour éviter un rappel instantané de l'ancienne arène.
-10. Après la phase de scan du nouveau parcours, le biomask peut montrer un repère « DERNIER CONTACT » dans le monde. Ce repère disparaît dès que la proie a été réellement scannée.
+10. Après la phase de reconnaissance du nouveau parcours, le biomask peut montrer « DERNIER CONTACT » sur le terrain. **Le joueur doit physiquement atteindre ce point et effectuer un scan [V]** pour consigner « Ancienne piste de Vey » dans le journal du wristcomp ; un autre scan lointain ne le fait pas. Le repère disparaît après ce scan local ou après un véritable scan de la proie. L'indice n'octroie ni honneur ni trophée.
 
 ## Données et garanties de reprise
 
@@ -32,6 +32,7 @@ Le Cryostalker conserve sa fuite R3 dans son secteur de chasse. Ses passages dep
 | `PreyContinuityV1.lastSeenR4` | Secteur, lien et coordonnée de dernière fuite, seulement si le registre valide la vraie connexion |
 | `MissionProgress.preyContinuityV1` | Faits de proie persistants, indépendants du butin ; aucune récompense donnée par une trace |
 | `HuntCanvas.tracks` | Traces générées physiquement dans la simulation ; ne pas prétendre qu'elles sont perpétuelles |
+| `HuntCanvas.wristcomp.journal` | Signature de passage historique validée par la portée du scanner ; sauvegardée avec la chasse active et jamais convertie en récompense |
 | `trophyClaims` / `specimensV112` | Toujours soumis aux preuves de prélèvement, transport et extraction du lot R1/R2 |
 | `worldScreensFor` | Source unique des frontières et liens ; aucun graph de seconde main |
 
@@ -49,7 +50,7 @@ Les données du point de sortie sont normalisées contre l'**unique connexion r�
 - [ ] R4-08 : charger un ancien R3 sans `lastSeenR4` → repli ancien valide et aucune destination forgée.
 - [ ] R4-09 : fichier importé avec liaison, secteur, direction, coordonnées ou ID de proie falsifiés → rejet.
 - [ ] R4-10 : valider que le Cryostalker, les boss fixes, les DLC et les niveaux hébergés ne reçoivent pas les routes du pilote.
-- [ ] R4-11 : test clavier/manette/tactile, vrai déplacement, lisibilité biomask et marqueur après scan.
+- [ ] R4-11 : test clavier/manette/tactile : atteindre le dernier contact, scanner réellement avec [V], vérifier l'entrée unique du wristcomp et la disparition du repère ; aucun honneur gratuit.
 - [ ] R4-12 : charge, performance, hitboxes au passage, obstacles et relief dans le vrai navigateur.
 
 **Statut :** règles et raccords proposés dans une PR, tests ajoutés au dépôt. Ne cocher les recettes qu'après exécution et journal de preuve ; les éventuels contrôles Vercel/Actions indisponibles ne constituent pas une validation.
