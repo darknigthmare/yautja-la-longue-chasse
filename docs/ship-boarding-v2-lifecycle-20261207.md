@@ -127,3 +127,16 @@ se termine réellement au sas. Le règlement spatial refuse toute nouvelle
 victoire `destroyed` / `extracted` sans ce témoin, et refuse une destruction
 dont le type de sabotage, le temps et l'intégrité d'arrivée sont illisibles.
 Les anciennes victoires `captured` de V1 restent acceptées pour compatibilité.
+
+## V2.4 — coursives recalées sur les ponts existants
+
+La scène de fuite projette, en sens inverse, les **partitions de ponts**,
+**passerelles** et **installations dangereuses** de `level.world`, la source
+réelle utilisée au trajet aller par HuntCanvas. Un seul coefficient d'échelle
+et une caméra suiveuse relient tout le chemin. Les repères graphiques sont
+désormais cohérents en x et en longueur avec les vrais niveaux.
+
+**Limite importante :** les passerelles, mécanismes et hazards historiques
+ainsi dessinés ne sont encore que des représentations : seule la simulation
+d'évacuation gère la collision des portes et les dégâts des obstacles V2.
+Cela ne constitue pas une relecture complète des acteurs du HuntCanvas.

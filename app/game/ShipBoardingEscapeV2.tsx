@@ -3,6 +3,7 @@
 import { Suspense, lazy, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { HunterAppearance, Loadout } from "./types";
 import type { GameSfxId } from "./sound";
+import type { WorldBlueprint } from "./systems/worldBlueprints";
 const HunterRigPreview = lazy(() => import("./HunterRigPreview"));
 import {
   nextBoardingEscapeHazardV2, stepBoardingEscapeV2,
@@ -19,6 +20,9 @@ interface Props {
   initial: BoardingEscapeStateV2;
   appearance: HunterAppearance;
   loadout: Loadout;
+  /** Same authored geometry as the outward HuntCanvas mission, projected
+   * into the reverse route. This is a visual spatial registration only. */
+  world?: WorldBlueprint;
   onFinish(state: BoardingEscapeStateV2): void;
   onSound?(id: GameSfxId): void;
 }
@@ -28,7 +32,7 @@ interface Props {
  * Keyboard, gamepad and holdable touch controls share the same pure simulation.
  * Browser backgrounding pauses simulation, including the reactor clock.
  */
-export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, loadout, onSound }: Props) {
+export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, loadout, world, onSound }: Props) {
   const [state, setState] = useState(initial);
   const [facing, setFacing] = useState<1 | -1>(1);
   const lastPaintedPosition = useRef(initial.progress);
@@ -101,6 +105,12 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
 
   const moving = Math.abs(state.progress - lastPaintedPosition.current) > 0.05;
   useEffect(() => { lastPaintedPosition.current = state.progress; }, [state.progress]);
+  // Pixel-to-world registration shared by deck partitions, gantries,
+  // reactor fixtures and security obstacles. The actor remains under
+  // a fixed follow-camera while the hull moves behind them.
+  const PIXELS_PER_WORLD_UNIT = .43;
+  const screenX = (routeX: number) =>
+    "calc(36% + " + ((routeX - state.progress) * PIXELS_PER_WORLD_UNIT).toFixed(2) + "px)";
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
   const blockingHazard = pending && pending.kind !== "steam" && state.progress >= pending.at - 75 &&
@@ -139,13 +149,30 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     </div>
     <div className={styles.escapeStage} data-stage-deck={room?.kind ?? "corridor"} data-emergency={sabotage}
       aria-label={"Coursive d'évacuation : " + (room?.label ?? "pont de retour")}>
-      <div className={styles.escapeRibs} aria-hidden="true" />
+      <div className={styles.escapeRibs} aria-hidden="true"
+        style={{ backgroundPositionX: -(state.progress * PIXELS_PER_WORLD_UNIT) % 133 }} />
+      {state.route.map(deck => <div key={deck.from} className={styles.escapePhysicalDeck}
+        aria-hidden="true" data-physical-deck={deck.kind}
+        style={{ left: screenX(deck.from), width: (deck.to - deck.from) * PIXELS_PER_WORLD_UNIT }}>
+        <span>{deck.label}</span>
+      </div>)}
+      {world?.platforms.map(platform => <div key={platform.id}
+        className={styles.escapePhysicalGantry} aria-hidden="true"
+        style={{ left: screenX(world.width - platform.x - platform.width),
+          bottom: 42 + (world.floorY - platform.y) * PIXELS_PER_WORLD_UNIT,
+          width: platform.width * PIXELS_PER_WORLD_UNIT, height: 7 }} />)}
+      {world?.hazards.map(hazard => <div key={hazard.id}
+        className={styles.escapePhysicalFixture} aria-hidden="true"
+        style={{ left: screenX(world.width - hazard.x - hazard.width),
+          bottom: 42 + (world.floorY - hazard.y - hazard.height) * PIXELS_PER_WORLD_UNIT,
+          width: Math.max(12, hazard.width * PIXELS_PER_WORLD_UNIT),
+          height: Math.max(14, hazard.height * PIXELS_PER_WORLD_UNIT) }} />)}
       {sabotage && <div className={styles.escapeEmergencyLamp} aria-hidden="true" />}
       <div className={styles.escapeStageGround} aria-hidden="true" />
       {pending && Math.abs(pending.at - state.progress) < 560 && (
         <div className={styles.escapeStageObstacle} data-obstacle={pending.kind}
           aria-hidden="true"
-          style={{ left: Math.max(6, Math.min(91, 48 + (pending.at - state.progress) / 12)) + "%" }}>
+          style={{ left: screenX(pending.at) }}>
           {pending.kind === "steam" ? "〰" : "⛨"}
         </div>
       )}
