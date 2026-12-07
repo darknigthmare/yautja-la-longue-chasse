@@ -16,7 +16,7 @@ const LABELS: Record<OwnershipKindV1, string> = {
 export default function OwnershipRegistryPanelV1({ save }: { save: SaveGame }) {
   const rows = ownershipRegistryV1(save);
   const personal = rows.filter(entry => entry.right !== "collective-access" &&
-    entry.right !== "inactive-agreement");
+    entry.right !== "inactive-agreement" && entry.right !== "memorial");
   return <details className={styles.panel} data-ownership-registry-v1>
     <summary>Mes compagnons, biens et propriétés · {personal.length} droit(s) / accord(s) constaté(s)</summary>
     <div className={styles.content}>
@@ -30,11 +30,13 @@ export default function OwnershipRegistryPanelV1({ save }: { save: SaveGame }) {
           <ul>{entries.map(item => <li key={item.kind + ":" + item.id}>
             <strong>{item.name}</strong> · {item.state}
             <small> · {item.location} · source : {item.source}</small>
+            {item.provenance && <small data-ownership-provenance={item.kind}>Obtention : {item.provenance}</small>}
+            {item.progress && <small data-ownership-progress={item.kind}>Progression : {item.progress}</small>}
           </li>)}</ul>}
       </section>;
     })}
     </div>
-    <p className={styles.note}>Les accords suspendus et les invités historiques partis restent visibles comme archives, mais ne sont pas comptés parmi les actifs actuellement disponibles.</p>
+    <p className={styles.note}>Les serments suspendus, les invités historiques partis et les chiens tombés restent conservés dans leurs archives, mais ne sont pas comptés parmi les effectifs actifs.</p>
     <p className={styles.note}>Les mondes, unités et vaisseaux de clan n'accordent aucun droit de propriété par simple consultation. Les équipages et Acolytes sans quartier restent en réserve.</p>
     </div>
   </details>;
