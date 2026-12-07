@@ -9104,6 +9104,12 @@ function finishTrophyExtraction(
  * a successful Apex hunt.
  */
 function orderHuntRetreatV1(state: GameState): string | null {
+  // A ship already being boarded has an explicitly authored reverse route
+  // back to its original airlock; spawning a planetary drop ship *inside*
+  // an enemy hull would violate both geometry and cultural continuity.
+  if (state.customLevel?.id.startsWith("ship-boarding-")) {
+    return "À bord d'une coque ennemie, choisis le repli par les coursives vers ton sas d'amarrage.";
+  }
   const refusal = huntRetreatRefusalV1({
     phase: state.phase,
     health: state.player.health,
@@ -12638,6 +12644,7 @@ export default function HuntCanvas({
   const [gauntletVisualId]=useState(()=>gauntletVariantId ?? "jungle-hunter");
   const [frozenHeavyWear] = useState(() => ({ ...heavyWearV146 }));
   const [frozenCustomLevel] = useState(() => customLevel ?? null);
+  const isShipBoardingHost = frozenCustomLevel?.id.startsWith("ship-boarding-") === true;
   const [frozenInsertion] = useState(() => normalizePlanetInsertionPlan(insertionPlan) ?? { ...DEFAULT_PLAN });
   const [frozenHound] = useState(() => {
     if (!houndV147 || houndV147.condition !== "ready") return null;
@@ -14472,20 +14479,20 @@ export default function HuntCanvas({
                 >
                   Suspendre et sauvegarder
                 </button>
-                <button
+                {!isShipBoardingHost && <button
                   type="button"
                   onClick={() => requestRetreatRefV1.current()}
                   style={styles.secondaryButton}
                   disabled={ui.phase === "extraction"}
                 >
                   Ordonner le repli vers le vaisseau
-                </button>
+                </button>}
                 <button
                   type="button"
                   onClick={() => requestAbortRef.current()}
                   style={styles.ghostButton}
                 >
-                  Abandonner la chasse
+                  {isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
                 </button>
               </div>
               <HuntWristcomp
