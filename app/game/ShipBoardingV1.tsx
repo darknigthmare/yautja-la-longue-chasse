@@ -152,9 +152,9 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           style={{ flexGrow: deck.width }}><span>{deck.label}</span></div>)}
       </div>
       <details className={styles.interiorPlan} data-boarding-interior-v5>
-        <summary>Plan complet du bord · {interior.rooms.length} compartiments, {interior.doorways.length} passages</summary>
-        <p>Les passerelles, échelles et couvertures sont de vrais éléments du terrain de combat.
-          Les panneaux, trophées et portes ouvertes restent des illustrations tant qu'aucun contrôle physique ne les verrouille.</p>
+        <summary>Plan complet du bord · {interior.rooms.length} compartiments, {interior.doorways.length} passages, {interior.doorways.filter(door => door.locked).length} sas scellés</summary>
+        <p>Les passerelles, échelles, couvertures, portes scellées et dalles de pression sont de vrais éléments du moteur de combat.
+          Marche sur la dalle avant le sas pour le déverrouiller ; les panneaux et trophées restent décoratifs.</p>
         <ol>
           {interior.rooms.map(room => <li key={room.id} data-interior-room={room.kind}>
             <strong>{room.title}</strong>
