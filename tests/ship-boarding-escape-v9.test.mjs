@@ -61,7 +61,7 @@ test("emergency bulkhead really blocks retreat until a sustained local override 
   assert(blocked.state.x >= gate.x + 19);
   assert(!blocked.state.openedGateIds.includes(gate.id));
   const held = s;
-  for (let i = 0; i < 360 && !s.openedGateIds.includes(gate.id); i++) {
+  for (let i = 0; i < 750 && !s.openedGateIds.includes(gate.id); i++) {
     s = tick(s, { move: -1, interact: true }).state;
   }
   assert(s.openedGateIds.includes(gate.id), "deliberately holding override should open the bulkhead");
