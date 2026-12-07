@@ -53,7 +53,7 @@ export default function StationInteriorTraverseV7({
     onCounterNearChange?.(false);
     servicesPrevious.current="";
     onServicesNearChange?.([]);
-  },[room.id,onCounterNearChange,onPositionChange,onServicesNearChange]);
+  },[room.id,disabled,onCounterNearChange,onPositionChange,onServicesNearChange]);
   useEffect(()=>{
     if(disabled){keys.current.clear();return;}
     let frame=0,last=0;
