@@ -36,6 +36,7 @@ import {
 import { isShipId, type ShipId } from '../shipCatalogue';
 import type { SaveGame } from '../types';
 import { shipReceiptV161 } from './shipReceiptV161';
+import type { TemporalConsentV1 } from './temporalDepartureWarningV1';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
 
@@ -243,7 +244,9 @@ export interface W3S18PassageAgreementV159 {
 export interface SpaceTripV159 {
   tripId: string; routeId: string; fromSystemId: string; toSystemId: string;
   /** STATE5-20 appareil embarqué et accord du poste W3-S18 le cas échéant. */
-  manifest: { shipId: ShipId; w3S18Passage?: W3S18PassageAgreementV159 };
+  manifest: { shipId: ShipId; w3S18Passage?: W3S18PassageAgreementV159;
+    /** Explicit confirmation at route engagement, not a gift or film date override. */
+    temporalConsentV1?: TemporalConsentV1 };
   legsTotal: number; legsDone: number; incident: SpaceTripIncidentV159 | null;
 }
 export interface SpaceIncidentRecordV159 { tripId: string; incidentId: SpaceIncidentIdV159; option: 0 | 1; delayLegs: number }
@@ -395,7 +398,21 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     const entry = spaceRouteV159(t.routeId);
     if (!entry || !knownSystem(t.fromSystemId) || !entry.systems.includes(t.fromSystemId) ||
         t.toSystemId !== otherEnd(entry, t.fromSystemId) || t.fromSystemId !== raw.currentSystemId) return invalid;
-    if (!record(t.manifest) || !optionalPassageKeys(t.manifest, ['shipId']) || !isShipId(t.manifest.shipId)) return invalid;
+    if (!record(t.manifest) || !exact(t.manifest, ['shipId',
+      ...(Object.hasOwn(t.manifest,'w3S18Passage')?['w3S18Passage']:[]),
+      ...(Object.hasOwn(t.manifest,'temporalConsentV1')?['temporalConsentV1']:[])]) ||
+      !isShipId(t.manifest.shipId)) return invalid;
+    const consent = t.manifest.temporalConsentV1;
+    if (Object.hasOwn(t.manifest,'temporalConsentV1')) {
+      if (!record(consent) || !exact(consent, ['version','ownerCreatedAt','tripId','beforeYear','afterYear','affectedIds']) ||
+          consent.version!==1 || consent.ownerCreatedAt!==ownerCreatedAt || consent.tripId!==t.tripId ||
+          !count(consent.beforeYear,2500) || !count(consent.afterYear,2500) ||
+          Number(consent.afterYear)<=Number(consent.beforeYear) ||
+          !Array.isArray(consent.affectedIds) || consent.affectedIds.length===0 || consent.affectedIds.length>5 ||
+          consent.affectedIds.some(id=>typeof id!=='string'||!/^[-a-z0-9]+$/.test(id)) ||
+          new Set(consent.affectedIds).size!==consent.affectedIds.length ||
+          JSON.stringify(consent.affectedIds)!==JSON.stringify([...consent.affectedIds].sort())) return invalid;
+    }
     const passage = readW3S18Passage(t.manifest.w3S18Passage, String(t.tripId), t.fromSystemId);
     if (Object.hasOwn(t.manifest, 'w3S18Passage') &&
         (!passage || passage.routeId !== entry.id || passage.shipId !== t.manifest.shipId)) return invalid;
@@ -415,7 +432,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     // The last leg is only held open by the incident met on it (answered or not); otherwise arrival happened.
     if (Number(t.legsDone) === Number(t.legsTotal) && incident?.atLeg !== Number(t.legsDone)) return invalid;
     trip = { tripId: t.tripId, routeId: entry.id, fromSystemId: t.fromSystemId, toSystemId: t.toSystemId,
-      manifest: { shipId: t.manifest.shipId, ...(passage ? { w3S18Passage: passage } : {}) },
+      manifest: { shipId: t.manifest.shipId, ...(passage ? { w3S18Passage: passage } : {}),
+        ...(consent ? { temporalConsentV1: consent as unknown as TemporalConsentV1 } : {}) },
       legsTotal: Number(t.legsTotal), legsDone: Number(t.legsDone), incident };
   }
   // Location (STATE5-18) must agree with the trip.
