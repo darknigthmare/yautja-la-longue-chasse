@@ -176,7 +176,9 @@ export function resolveBoardingDepartureV2(
   if (base.outcome !== "captured") return { ...base, approach };
   if (departure === "claim") return { ...base, approach, shipFate: "prize" };
   if (departure === "leave") return { ...base, outcome: "extracted", approach, shipFate: "spared" };
-  if (!escape || escape.status === "running") throw new Error("Cannot settle an unfinished reactor escape.");
+  if (!escape || escape.mission !== "sabotage" || escape.method === "none" || escape.status === "running") {
+    throw new Error("Cannot settle an unfinished reactor escape.");
+  }
   return {
     ...base, outcome: escape.status === "docked" ? "destroyed" : "lost",
     approach,
