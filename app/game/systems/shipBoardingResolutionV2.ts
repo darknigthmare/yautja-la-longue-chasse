@@ -10,6 +10,8 @@ export type BoardingDepartureV2 = "leave" | "claim" | "sabotage";
 export type BoardingSabotageV2 = "overload" | "charges" | "delayed";
 export type BoardingEscapeStatusV2 = "running" | "docked" | "lost";
 export type BoardingHazardKindV2 = "bulkhead" | "security" | "steam" | "sentry";
+/** Physical uninterrupted hold at the original reactor console; never remote. */
+export const BOARDING_REACTOR_DISARM_SECONDS_V5 = 5.5;
 
 export interface BoardingEscapeDeckV2 {
   kind: string;
@@ -63,6 +65,9 @@ export interface BoardingEscapeStateV2 {
   armingAt: number;
   armingSeconds: number;
   armingRequiredSeconds: number;
+  /** V5: manual emergency disarm, optional for V4 checkpoints and legacy saves. */
+  disarmHoldSecondsV5?: number;
+  reactorDisarmedV5?: boolean;
   route: readonly BoardingEscapeDeckV2[];
   hazards: readonly BoardingEscapeHazardV2[];
   /** A subset of the *actual* living hostiles, reverse-registered onto the
@@ -109,6 +114,8 @@ export interface BoardingEscapeInputV2 {
   /** Push through a living hostile contact without collecting an extra trophy.
    * Does not replace the real HuntCanvas melee system. */
   repel?: boolean;
+  /** Separate emergency control: hold R / gamepad Y at the armed reactor console. */
+  disarm?: boolean;
 }
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
 
@@ -242,6 +249,7 @@ export function prepareBoardingEscapeV2(
     pressureDamageRemainder: 0,
     cleared: hazards.filter(hazard => hazard.at <= startProgress).map(hazard => hazard.id),
     sabotageArmed: false, armingAt, armingSeconds: 0,
+    disarmHoldSecondsV5: 0, reactorDisarmedV5: false,
     armingRequiredSeconds: armingRequiredSeconds[method],
     distance, progress: startProgress, integrity, energyPercent, cloaked: false,
     hostileAlerts: Math.max(0, Math.min(10000, Math.floor(hostileAlerts) || 0)), cuttingSeconds: 0,
@@ -392,6 +400,33 @@ export function stepBoardingEscapeV2(
   }
   let sabotageArmed = state.sabotageArmed;
   let armingSeconds = state.armingSeconds;
+  // An armed charge is not cancellable from a menu. Returning in person to
+  // its original console and holding a DIFFERENT control for 5.5 seconds is
+  // the only way to save this hull; the live countdown still runs.
+  let disarmHoldSecondsV5 = state.disarmHoldSecondsV5 ?? 0;
+  if (state.mission === "sabotage" && sabotageArmed) {
+    const atConsole = Math.abs(state.progress - (state.armingAt - 24)) <= 34 &&
+      Math.abs(progress - state.progress) < 0.01;
+    disarmHoldSecondsV5 = input.disarm && atConsole
+      ? Math.min(BOARDING_REACTOR_DISARM_SECONDS_V5, disarmHoldSecondsV5 + dt) : 0;
+    if (disarmHoldSecondsV5 >= BOARDING_REACTOR_DISARM_SECONDS_V5) {
+      return {
+        ...state, mission: "return", method: "none", sabotageArmed: false,
+        armingAt: 0, armingSeconds: 0, armingRequiredSeconds: 0,
+        disarmHoldSecondsV5: BOARDING_REACTOR_DISARM_SECONDS_V5,
+        reactorDisarmedV5: true,
+        secondsTotal: 0, secondsLeft: 0,
+        breaches: [], sealedBreaches: [], valveSeconds: 0,
+        pressureDamageRemainder: 0,
+        hazards: state.hazards.filter(hazard => hazard.id !== "reactor-seal"),
+        cleared: cleared.filter(id => id !== "reactor-seal"),
+        contacts, progress, integrity, energyPercent, cloaked,
+        cuttingSeconds: 0,
+        // Oxygen and injuries are NOT restored by disarming a reactor.
+        event: "Réacteur désarmé sur place. Les avaries cessent de progresser ; regagne le sas sans détruire cette coque.",
+      };
+    }
+  }
   if (state.mission === "sabotage" && !sabotageArmed) {
     const target = state.armingAt - 24;
     if (progress >= target) {
@@ -400,6 +435,7 @@ export function stepBoardingEscapeV2(
         armingSeconds = Math.min(state.armingRequiredSeconds, armingSeconds + dt);
         if (armingSeconds >= state.armingRequiredSeconds) {
           sabotageArmed = true;
+          disarmHoldSecondsV5 = 0;
           event = "Sabotage armé aux machines : confinement rompu. Rejoins ton vaisseau avant la détonation !";
         }
       }
@@ -454,7 +490,7 @@ export function stepBoardingEscapeV2(
   }
   if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
     sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
-    sabotageArmed, armingSeconds,
+    sabotageArmed, armingSeconds, disarmHoldSecondsV5,
     status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
   if (progress >= state.distance) {
     // At the return lock the player must consciously secure the hatch. During
@@ -464,7 +500,7 @@ export function stepBoardingEscapeV2(
       ? Math.min(state.hatchRequiredSeconds, state.hatchSeconds + dt) : 0;
     const hatchSealed = hatchSeconds >= state.hatchRequiredSeconds;
     return { ...state, secondsLeft, integrity, progress: state.distance,
-      cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds,
+      cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5,
       sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
       cuttingSeconds: 0, hatchSeconds, hatchSealed,
       status: "running",
@@ -472,7 +508,7 @@ export function stepBoardingEscapeV2(
         "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
   }
   return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
-    contacts, sabotageArmed, armingSeconds, sealedBreaches, valveSeconds,
+    contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5, sealedBreaches, valveSeconds,
     oxygenPercent, pressureDamageRemainder, event };
 }
 
@@ -532,8 +568,12 @@ export function resolveBoardingDepartureV2(
       evaded: escape.contacts.filter(c => c.status === "evaded").length,
       repelled: escape.contacts.filter(c => c.status === "repelled").length,
     } } : {};
-    if (departure === "claim") return { ...base, approach, shipFate: "prize", returnedToAirlock: true, ...contacts };
-    return { ...base, outcome: "extracted", approach, shipFate: "spared", returnedToAirlock: true, ...contacts };
+    if (departure === "claim") {
+      if (escape.reactorDisarmedV5) throw new Error("A disarmed reactor cannot retroactively mint a captured prize.");
+      return { ...base, approach, shipFate: "prize", returnedToAirlock: true, ...contacts };
+    }
+    return { ...base, outcome: "extracted", approach, shipFate: "spared", returnedToAirlock: true,
+      ...(escape.reactorDisarmedV5 ? { reactorDisarmedV5: true } : {}), ...contacts };
   }
   if (!escape || escape.mission !== "sabotage" || escape.method === "none" || escape.status === "running" ||
     (escape.status === "docked" && !boardingEscapeDockedV2(escape))) {
