@@ -103,3 +103,33 @@ test('production CSV keeps 358 unique deliverables, including arcs and 42 live l
     assert.ok(!lines.some(line => line.includes(forbidden + ',')), 'no pretend-delivery status');
   }
 });
+
+
+// V7 contracts replay the existing eight physical hunts; they are not the
+// 120 bespoke V2 chapters. The identity map and stage sequence must be stable.
+test('seven loyal companion arcs stage 42 actual campaign contracts without duplicating narrative maps',()=>{
+  const text=readFileSync(new URL('../app/game/systems/companionLoyaltyContractsV1.ts',import.meta.url),'utf8');
+  const match=text.match(/export const COMPANION_LOYALTY_CONTRACTS_V1 = (\[[\s\S]*?\]) as const;/);
+  assert.ok(match,'literal V1 contract catalogue must remain auditable');
+  const arcs=JSON.parse(match[1]);
+  assert.equal(arcs.length,7);
+  const allowed=new Set(['cadet-sable','cadet-cendre','serpent-vanguard','cinder-warden','lance-fendue','ash-scar','cold-trace']);
+  assert.deepEqual(new Set(arcs.map(arc=>arc.id)),allowed);
+  const ids=new Set();
+  for(const arc of arcs) {
+    assert.equal(arc.chapters.length,6,arc.id);
+    for(const [index,chapter] of arc.chapters.entries()) {
+      assert.equal(chapter.chapter,index+1);
+      assert.equal(chapter.questId,'LOYPLAY-'+arc.id.toUpperCase()+'-'+(index+1));
+      assert.ok(!ids.has(chapter.questId));
+      ids.add(chapter.questId);
+      assert.equal(chapter.requiredPresence,'selected-triad-member');
+      assert.ok(chapter.requiredScore>=60&&chapter.requiredScore<=100);
+      assert.ok(chapter.requiredScans>=2);
+      assert.equal(chapter.choiceOptions.length,2);
+      if(index===5)assert.deepEqual(chapter.choiceOptions.map(c=>c.id),['pledged','independent']);
+      else assert.deepEqual(chapter.choiceOptions.map(c=>c.id),['respect','rupture']);
+    }
+  }
+  assert.equal(ids.size,42);
+});
