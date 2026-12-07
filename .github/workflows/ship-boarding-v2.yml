@@ -11,6 +11,7 @@ on:
       - 'app/game/GameClient.tsx'
       - 'app/game/HuntCanvas.tsx'
       - 'app/game/SpaceTravelBoardingHandoffV1.tsx'
+      - 'app/game/SpaceTravelContactV1.tsx'
       - 'app/game/SpaceRoutesPanelV159*'
       - 'app/game/systems/spaceTravelBoardingV1.ts'
       - 'tests/ship-boarding*.test.mjs'
@@ -57,7 +58,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run deterministic boarding and stellar handoff tests
-        run: node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-v1.test.mjs tests/ship-boarding-resolution-v2.test.mjs tests/ship-boarding-journal-v2.test.mjs tests/space-travel-boarding-v1.test.mjs
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-v1.test.mjs tests/ship-boarding-resolution-v2.test.mjs tests/ship-boarding-journal-v2.test.mjs tests/ship-boarding-resume-v4.test.mjs tests/space-travel-boarding-v1.test.mjs
       - name: Verify that planetary retreat and enemy-hull retreat never mix
         run: node --experimental-strip-types --test --test-concurrency=1 tests/hunt-physical-retreat-v1.test.mjs
       - name: Typecheck full game integration

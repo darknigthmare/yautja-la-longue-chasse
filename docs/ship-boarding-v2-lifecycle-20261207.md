@@ -358,3 +358,48 @@ Le même jeu de scénarios est maintenant inclus dans le test Node
 CI et reproduit sur un checkout complet. Ce contrôle isolé **ne garantit
 pas** que `tsc`, React, le rendu des assets, les manettes, la sauvegarde
 ou le navigateur fonctionnent. Conserver la PR en brouillon.
+
+## V4 — point de reprise d'une évacuation spatiale réelle
+
+La fermeture ou le rechargement du jeu **ne doit plus imposer de
+recommencer tout l'abordage** après avoir quitté le moteur de chasse.
+Une seule reprise active peut être enregistrée dans la campagne sous
+`spaceBoardingResumeV4`. Elle contient le contact et le voyage exacts,
+la décision (prise, abandon, coque intacte, sabotage), la preuve de la
+mission d'aller et l'état du mini-moteur physique à l'instant sauvegardé :
+
+- santé/énergie, armement, fumées, oxygène, vannes fermées et portes forcées ;
+- survivants réellement relevés pendant la chasse, rencontres repoussées,
+  franchies ou encore actives, sans recréer de trophées ;
+- temps de réacteur restant, sas pressurisé et distance de sécurité
+  réellement parcourue par le vaisseau du joueur.
+
+Le système crée un checkpoint **avant** de permettre le premier pas
+du retour, puis renouvelle le dernier état confirmé à intervalles
+d'environ quatre secondes, lors d'une pause ou d'une perte de focus.
+Une écriture refusée produit un avertissement et ne prétend pas être
+sauvegardée. La carte propose « Reprendre l'évacuation » uniquement
+pour le même voyage, même contact et même graine de génération.
+
+Sur restauration, la machine exige la géométrie authentique des ponts
+du `ShipBoardingV1`; un plan étranger ne peut pas raccourcir la fuite.
+Si cette géométrie a changé à cause d'une nouvelle version du jeu,
+le joueur revient à la carte et **abandonne explicitement** l'ancien
+checkpoint pour recommencer sans crédit artificiel de prise.
+
+L'import `SaveGame` refuse les versions futures et les checkpoints
+étrangers, malformés, suspects ou de mission achevée ; les anciennes
+sauvegardes sans propriété V4 restent inchangées. Le checkpoint ne
+sert jamais de reçu de victoire. Après débrief effectivement confirmé,
+la même transaction qui avance la route et inscrit le sort du bâtiment
+efface le checkpoint. La reprise ne garantit pas encore une
+sauvegarde de combat en cours de `HuntCanvas` avant la phase d'évasion.
+
+### QA V4
+- `tests/ship-boarding-resume-v4.test.mjs` : reprise déterministe,
+  import/export campagne, identité stricte du contact, compatibilité
+  des anciennes sauvegardes, changement de topologie, sabotage annulé,
+  interverrouillage et résistance aux relectures de progression.
+- À valider dans un vrai navigateur : chargement après coupure pendant
+  l'armement, fermeture du sas, reprise avec manette, deux onglets,
+  échec d'écriture locale et déploiement sans assets de film.

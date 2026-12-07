@@ -149,6 +149,24 @@
     },
     {
       "category": "qa",
+      "id": "resume-inflight-hunt",
+      "status": "missing",
+      "detail": "Pas de restauration en pleine mission HuntCanvas; V4 commence après la transition d'évacuation"
+    },
+    {
+      "category": "qa",
+      "id": "resume-serializer-roundtrip",
+      "status": "pending",
+      "detail": "Test d'export/import SaveGame V4 ajouté, résultat GitHub Actions et navigateur pas encore qualifiés"
+    },
+    {
+      "category": "qa",
+      "id": "resume-two-tabs",
+      "status": "pending",
+      "detail": "Écriture simultanée de points de reprise sur deux onglets à auditer en navigateur"
+    },
+    {
+      "category": "qa",
       "id": "sabotage-300-case-matrix",
       "status": "pending",
       "detail": "300 cas de simulation pure exécutés en contrôle isolé; test reproductible ajouté mais non validé par CI"
@@ -251,6 +269,12 @@
     },
     {
       "category": "source",
+      "id": "escape-restore-v4",
+      "status": "wired",
+      "detail": "Point de reprise par voyage/identité de contact, sauvegardé avant le retour puis tous les 4 s et sur pause"
+    },
+    {
+      "category": "source",
       "id": "escape-ship-burn",
       "status": "wired",
       "detail": "Séparation du vaisseau après scellage du sas, avec chrono encore actif et accélération manuelle"
@@ -302,6 +326,30 @@
       "id": "reactor-pressure-zones",
       "status": "wired",
       "detail": "Avaries créées après armement: vide, incendie, cryogénie; exposition réelle"
+    },
+    {
+      "category": "source",
+      "id": "resume-map-workflow",
+      "status": "wired",
+      "detail": "Reprendre le même contact depuis la carte, possibilité explicite d'abandonner un checkpoint incompatible"
+    },
+    {
+      "category": "source",
+      "id": "resume-monotone",
+      "status": "wired",
+      "detail": "Refus des tentatives de restauration des ennemis, d'annulation de sabotage armé, ou de guérison hors action"
+    },
+    {
+      "category": "source",
+      "id": "resume-rejected-foreign",
+      "status": "wired",
+      "detail": "Refus des archives étrangères, futures ou altérées; ancien format sans propriété compatible"
+    },
+    {
+      "category": "source",
+      "id": "resume-route-fingerprint",
+      "status": "wired",
+      "detail": "Géométrie de reprise contrôlée contre les véritables ponts générés de la coque"
     },
     {
       "category": "source",
