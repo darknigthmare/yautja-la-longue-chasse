@@ -409,7 +409,7 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   if (contacts.filter(contact => contact.stage === 'accepted').length > 1) return invalid;
   const loyalty: LoyaltyArcV1[] = [];
   if (hasLoyalty) {
-    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 12) return invalid;
+    if (!Array.isArray(raw.loyalty) || raw.loyalty.length > 15) return invalid;
     for (const arc of raw.loyalty) {
       if (!object(arc) || !exact(arc, ['id', 'chapterIndex', 'status', 'receipts', 'lastChoiceId']) ||
           !isLoyalPilotV1(arc.id) || loyalty.some(existing => existing.id === arc.id) ||
@@ -719,6 +719,8 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   if (action.type === 'begin-loyalty' || action.type === 'loyalty-respond') {
     if (!archive) return refuse('Parle avec ton compagnon aux archives pour commencer ou conclure son chapitre.');
     const member = next.members.find(entry => entry.id === action.id);
+    if (isHistoricalYoungBloodV1(action.id) && historicalYoungBloodGateV1(save, action.id))
+      return refuse('Son départ pour Bouvetøya met fin à la période des chasses personnelles. Les archives restent consultables.');
     if (!member || !companionHasRecruitment(save, action.id) || member.relation !== 'active' ||
         member.deployment || member.refit || companionResidenceAvailability(save, member) !== 'ready')
       return refuse('Recrutement, disponibilité médicale, absence de déploiement et accord actif requis.');
@@ -726,7 +728,7 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     const existing = completed.find(entry => entry.id === action.id);
     if (action.type === 'begin-loyalty') {
       if (existing) return same('Cet arc personnel a déjà commencé ou son serment est consigné.');
-      if (completed.length >= 12) return refuse('Le registre des douze histoires est déjà rempli.');
+      if (completed.length >= 15) return refuse('Le registre des quinze histoires est déjà rempli.');
       next.loyalty = [...completed, { id: action.id, chapterIndex: 0, status: 'active',
         receipts: [], lastChoiceId: null }];
       return finish('Première étape personnelle acceptée. Pars en chasse avec ce compagnon physiquement affecté à la triade.');
