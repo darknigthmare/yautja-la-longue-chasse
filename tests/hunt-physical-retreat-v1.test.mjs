@@ -102,7 +102,7 @@ test("SYS-01 a physical return delivers a recovered secondary claim without comp
   const code = await build({
     stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") + "\n" + [
       "export { makeGameState, makeEnemy, damageEnemy, orderHuntRetreatV1, resultFor };",
-      'export { defaultSave, applyMissionResult } from "./save";',
+      'export { defaultSave, applyMissionResult, normalizeSave } from "./save";',
       'export { MISSION_BY_ID } from "./data";',
       'export { ENEMY_TROPHY_GAMEPLAY_V18_ASSETS } from "./enemyTrophyGameplayV18";',
     ].join("\n"),
@@ -147,6 +147,12 @@ test("SYS-01 a physical return delivers a recovered secondary claim without comp
   assert.equal(next.missionProgress[mission.id].lastPhysicalRetreatV1.secondaryTrophies, 1);
   assert.equal(next.missionProgress[mission.id].lastPhysicalRetreatV1.encounterRun, 0);
   assert.equal(next.missionProgress[mission.id].lastPhysicalRetreatV1.anatomicalSpecimens, 0);
+  // A real save/export/import cycle must not lose the confirmed-return fact.
+  const reread = r.normalizeSave(JSON.parse(JSON.stringify(next)));
+  assert.equal(reread.missionProgress[mission.id].lastPhysicalRetreatV1.encounterRun, 0);
+  assert.equal(reread.missionProgress[mission.id].lastPhysicalRetreatV1.secondaryTrophies, 1);
+  const old = r.normalizeSave(JSON.parse(JSON.stringify(save)));
+  assert.equal(old.missionProgress[mission.id].lastPhysicalRetreatV1, undefined);
 });
 
 test("SYS-01 completed retreat memory validates the exact previous encounter, never invents history", () => {
