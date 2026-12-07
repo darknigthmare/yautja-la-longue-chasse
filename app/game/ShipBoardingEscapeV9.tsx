@@ -236,7 +236,7 @@ export default function ShipBoardingEscapeV9({
       <div className={styles.controls}>
         {keys.map(name=><button type="button" key={name}
           aria-label={{left:"Marcher vers la gauche",right:"Marcher vers la droite",
-            sprint:"Courir",crouch:"Avancer accroupi",interact:"Déverrouiller le sas"}[name]}
+            sprint:"Courir",crouch:"Avancer accroupi",interact:"Interagir : sas, vanne ou cabine"}[name]}
           onPointerDown={event=>{event.currentTarget.setPointerCapture(event.pointerId);
             setControl(name,true);root.current?.focus({preventScroll:true});}}
           onPointerUp={()=>setControl(name,false)}
