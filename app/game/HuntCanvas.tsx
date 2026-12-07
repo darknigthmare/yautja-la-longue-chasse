@@ -71,6 +71,7 @@ import { huntCustomLevelBindingV1, huntCustomLevelResumeIssueV1, resolveHuntWorl
   type HuntCustomLevelBindingV1, type HuntCustomLevelV1 } from "./systems/huntCustomLevelV1";
 import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
 import { drawShipBoardingInteriorV5 } from "./shipBoardingInteriorDrawV5";
+import { drawTrophyWallCreatureV6 } from "./trophyWallCreatureV6";
 import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
   stepHuntEscortV1, type HuntBossMotionPhaseV1, type HuntBossMotionStateV1, type HuntEscortEventV1,
@@ -6389,7 +6390,13 @@ function renderGame(
     (state.phase === "trophy" || state.phase === "extraction")
   ) {
     const corpseImage = assets.enemyV8[state.boss.archetype] ?? bossSprite(mission, assets);
-    if (corpseImage) {
+    const originalSkull = state.customLevel?.skullAnalogueV6?.skullId;
+    if (originalSkull && drawTrophyWallCreatureV6(context, originalSkull,
+      state.boss.x, state.boss.y, state.boss.width, state.boss.height,
+      state.boss.facing < 0 ? -1 : 1, state.elapsed, "dead",
+      state.phase === "trophy" ? 0.82 : 0.48)) {
+      // Original full-body skeleton keeps the same collision and trophy position.
+    } else if (corpseImage) {
       const corpseAlpha = state.phase === "trophy" ? 0.82 : 0.48;
       if (ecologyV8EnemyForId(state.boss.archetype)) {
         drawEnemySheetFrame(
@@ -6574,7 +6581,16 @@ function renderGame(
     const alpha =
       telegraphAlpha *
       (enemy.boss ? Math.max(0.18, state.bossThermalVisibility) : 1);
-    if (image && sheetImage) {
+    const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
+    if (skullStudy && drawTrophyWallCreatureV6(context, skullStudy,
+      enemy.x, enemy.y, enemy.width, enemy.height,
+      enemy.facing < 0 ? -1 : 1, state.elapsed,
+      !enemy.alive ? "dead" : enemy.telegraph > 0 ? "attack" :
+      enemy.hitFlash > 0 ? "injured" : enemyAnimationFrame(enemy, state.elapsed) % 3 === 0 ? "idle" : "stride",
+      alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / 0.85, 0, 1)))) {
+      // Study creatures use original modular anatomy rather than a false
+      // photographically faithful film-prop body.
+    } else if (image && sheetImage) {
       drawEnemySheetFrame(
         context,
         image,
