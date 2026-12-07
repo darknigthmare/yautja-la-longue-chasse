@@ -61,6 +61,7 @@ import {
 } from "./systems/spaceRoutesV159";
 import strategicStyles from "./GalaxyStrategicV1.module.css";
 import SpaceHuntBoardV4 from "./SpaceHuntBoardV4";
+import { SPACE_HUNT_SITES_V4 } from "./systems/spaceHuntSitesV4";
 import {
   planSpaceCourseV3,
   SPACE_COURSE_PREFERENCES_V3,
@@ -1594,6 +1595,7 @@ function SpatialMap({
         const sector = GALAXY_NAVIGATION.sectors.find(({ id }) => id === item.id);
         const system = selection.sector?.systems.find(({ id }) => id === item.id);
         const body = selection.system?.bodies.find(({ id }) => id === item.id);
+        const huntCount = body ? SPACE_HUNT_SITES_V4.filter(site => site.anchorBodyId === body.id).length : 0;
         const selected = activeItem?.id === item.id;
         const image = body
           ? galaxyBodyVisualPath(body)
@@ -1625,6 +1627,8 @@ function SpatialMap({
               <small>{item.detail}</small>
             </span>
             {body?.status === "active" ? <em>Chasse</em> : null}
+            {huntCount > 0 && <span className={strategicStyles.huntCount}
+              data-hunt-anchor={body?.id}>✦ {huntCount} terrain{huntCount > 1 ? "s" : ""}</span>}
             {body && surveyedBodies.has(body.id)
               ? <small className={strategicStyles.surveyTag}>Scan affiné</small>
               : null}
