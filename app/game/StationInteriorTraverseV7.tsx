@@ -27,6 +27,7 @@ export default function StationInteriorTraverseV7({
   onServicesNearChange?: (ids:readonly string[])=>void;
 }) {
   const [position,setPosition]=useState<StationWalkPointV7>(stationWalkSpawnV7);
+  const positionRef=useRef<StationWalkPointV7>(stationWalkSpawnV7());
   const [facing,setFacing]=useState<"left"|"right">("right");
   const [guidance,setGuidance]=useState<string|null>(null);
   const autoRoute=useRef<StationWalkPointV7[]>([]);
@@ -39,6 +40,7 @@ export default function StationInteriorTraverseV7({
   const services=useMemo(()=>stationServicesInRoomV7(stationId,room.id),[stationId,room.id]);
   useEffect(()=>{
     const start=stationWalkSpawnV7();
+    positionRef.current=start;
     setPosition(start);
     onPositionChange?.(start);
     keys.current.clear();
@@ -66,27 +68,28 @@ export default function StationInteriorTraverseV7({
       }
       if(x!==0||y!==0){
         autoRoute.current=[];
-        setPosition(previous=>stationWalkStepV7(previous,{x,y},dt,obstacles));
+        const moved=stationWalkStepV7(positionRef.current,{x,y},dt,obstacles);
+        positionRef.current=moved;
+        setPosition(moved);
         if(x<-.15)setFacing("left");
         if(x>.15)setFacing("right");
       } else if(autoRoute.current.length){
-        setPosition(previous=>{
-          const next=autoRoute.current[0];
-          if(!next)return previous;
-          const dx=next.x-previous.x,dy=next.y-previous.y;
-          const distance=Math.hypot(dx,dy);
-          if(distance<3){
-            autoRoute.current.shift();
-            return previous;
-          }
+        const next=autoRoute.current[0];
+        const previous=positionRef.current;
+        const dx=next.x-previous.x,dy=next.y-previous.y;
+        const distance=Math.hypot(dx,dy);
+        if(distance<3){
+          autoRoute.current.shift();
+        } else {
           const duration=Math.min(dt,distance/STATION_INTERIOR_BOUNDS_V7.speed);
           const moved=stationWalkStepV7(previous,{x:dx,y:dy},duration,obstacles);
+          positionRef.current=moved;
+          setPosition(moved);
           if(Math.hypot(moved.x-next.x,moved.y-next.y)<3)
             autoRoute.current.shift();
           if(dx<-.15)setFacing("left");
           if(dx>.15)setFacing("right");
-          return moved;
-        });
+        }
       }
       frame=requestAnimationFrame(animate);
     };
@@ -133,7 +136,7 @@ export default function StationInteriorTraverseV7({
     }
     const door=doors.find(item=>item.target===target);
     if(!door)return;
-    const route=stationWalkRouteV7(position,door,obstacles);
+    const route=stationWalkRouteV7(positionRef.current,door,obstacles);
     autoRoute.current=route;
     setGuidance(route.length
       ? "Approche assistée vers "+door.label+" ; confirme l'entrée au sas une fois à portée."
