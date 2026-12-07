@@ -123,6 +123,16 @@ test("tampered traffic saves are not silently discarded and previous saves remai
   const duplicate = structuredClone(original);
   duplicate.trafficWatchV3.push(structuredClone(duplicate.trafficWatchV3[0]));
   assert.equal(routes.inspectSpaceRoutesV159(duplicate, owner).status, "invalid-save");
+  const forgedPosition = structuredClone(original);
+  forgedPosition.trafficWatchV3[0].reports[0].scanObservation.position = { x: 99, y: 1 };
+  assert.equal(routes.inspectSpaceRoutesV159(forgedPosition, owner).status, "invalid-save");
+  const falseProgress = structuredClone(original);
+  falseProgress.trafficWatchV3[0].reports[0].tracks = 3;
+  falseProgress.trafficWatchV3[0].reports[0].lastTrackTick = 3;
+  assert.equal(routes.inspectSpaceRoutesV159(falseProgress, owner).status, "invalid-save");
+  const fakeHail = structuredClone(original);
+  fakeHail.trafficWatchV3[0].reports[0].hailed = true;
+  assert.equal(routes.inspectSpaceRoutesV159(fakeHail, owner).status, "invalid-save");
   const erased = structuredClone(original);
   erased.trafficWatchV3 = [];
   assert.equal(routes.inspectSpaceRoutesV159(erased, owner).status, "invalid-save");
