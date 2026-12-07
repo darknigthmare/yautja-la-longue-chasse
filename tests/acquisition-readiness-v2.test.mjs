@@ -67,7 +67,8 @@ test("mobility, future saves and non-implemented mounts never gain a remote gran
 
 test("historical guests, clan staff and houses keep their independent gates",()=>{
   const s=fresh();
-  assert.equal(find(s,"companion","pred2-city-pre1997","agreement").state,"blocked");
+  assert.equal(find(s,"companion","pred2-city-pre1997","agreement").state,"unverifiable",
+    "an uninitialized space chronology cannot certify this historical invitation");
   assert.equal(find(s,"companion","serpent-vanguard","agreement").state,"blocked");
   assert.equal(find(s,"companion","ash-scar","clan-contract").state,"blocked");
   const home=api.catalogue.acquisitionProgressionCatalogueV1(s).find(x=>x.kind==="house");
