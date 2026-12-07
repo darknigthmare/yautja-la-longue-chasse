@@ -116,6 +116,10 @@ export function temporalWarningFingerprintV1(save:SaveGame):string {
     owner:save.createdAt,spaceRoutesV159:save.spaceRoutesV159??null,
     companionResidence:save.companionResidence??null,expeditionRoster:save.expeditionRoster??null,
     missionProgress:save.missionProgress,
-    prologue:save.prologue??null,profile:save.profile,
+    // Exclude the live play-time counter and UI settings: a reading player
+    // must not invalidate their own consent merely by waiting on the dialog.
+    chronicle:save.prologue?.chronicle??null,
+    rank:save.profile.rankId,earnedRank:save.profile.acquiredRankIdV166,
+    honor:save.profile.honor,marks:save.profile.clanMarks,
   });
 }
