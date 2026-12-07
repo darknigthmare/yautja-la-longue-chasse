@@ -50,7 +50,7 @@ export default function ShipAppearancePanel({
         <div className={styles.actions}>
           {SHIP_LIVERIES_V1.map(preset => <button key={preset.id} type="button" className="ghost-button"
             aria-label={"Prévisualiser " + preset.label} data-ship-livery={preset.id}
-            aria-pressed={shipPaintMatches(draft, preset.paint)}
+            aria-pressed={SHIP_PAINT_ZONES.every(zone => (draft[zone]?.toLowerCase() ?? null) === (preset.paint[zone]?.toLowerCase() ?? null))}
             onClick={() => setChanges({ ...preset.paint })}>{preset.label}</button>)}
         </div>
         <small>Ces peintures n'accordent aucun mandat Enforcer ou Bad Blood, ni changement de moteur.</small>
