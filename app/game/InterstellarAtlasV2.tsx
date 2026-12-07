@@ -111,9 +111,16 @@ export default function InterstellarAtlasV2({
 
       {tab === "abordages" && (
         <div role="tabpanel" className={styles.content} data-space-boardings-v9>
-          <p>Les résultats ci-dessous proviennent des véritables contacts de route réglés en jeu et
-            enregistrés avec leur voyage. Un navire détruit ne devient pas une coque capturée
-            et ne donne aucune prime de prise.</p>
+          <p>Les résultats proviennent de véritables contacts de route réglés et enregistrés
+            avec leur voyage. Les deux issues d'un abordage réussi exigent désormais
+            un retour physique vers la navette personnelle. Une coque détruite
+            ne devient pas capturée et ne donne pas de prime de prise.</p>
+          <p data-boarding-v10-stats>
+            {(boardingClosuresV9 ?? []).filter(entry=>entry.aftermath.fate==="intact").length} retrait(s) confirmés coque intacte
+            {" · "}{(boardingClosuresV9 ?? []).filter(entry=>entry.aftermath.fate==="destroyed").length} destruction(s) après extraction
+            {" · "}{(boardingClosuresV9 ?? []).filter(entry=>
+              entry.aftermath.fate==="lost-in-blast"||entry.aftermath.fate==="lost-on-retreat").length} extraction(s) manquées.
+          </p>
           <div className={styles.grid}>
             {(boardingClosuresV9 ?? []).length === 0 && <p>Aucun retour de mission d’abordage n’a encore été archivé.</p>}
             {(boardingClosuresV9 ?? []).slice().reverse().map(record => (
@@ -123,13 +130,17 @@ export default function InterstellarAtlasV2({
                 </span>
                 <div>
                   <h3>{record.aftermath.fate === "destroyed" ? "Réacteur saboté et explosion" :
-                    record.aftermath.fate === "intact" ? "Vaisseau abandonné intact" : "Retraite perdue dans l'explosion"}</h3>
+                    record.aftermath.fate === "intact" ? "Retour confirmé · coque ennemie intacte" :
+                    record.aftermath.fate === "lost-on-retreat" ? "Retour manqué · coque ennemie intacte" :
+                    "Retraite perdue dans l'explosion"}</h3>
                   <small>{record.tripId} · {record.contactId} · coque {record.shipClassId}</small>
                   <p>{record.aftermath.approach === "furtif" ? "Approche furtive" : "Assaut frontal"}
                     {" · "}Alarmes majeures : {record.aftermath.alarmCount}</p>
                   <p>{record.aftermath.secondsLeft !== null
                     ? "Chronomètre à la conclusion : " + record.aftermath.secondsLeft + " s"
-                    : "Navire laissé sans autodestruction"}</p>
+                    : record.aftermath.fate==="lost-on-retreat"
+                    ? "Retour échoué sans sabotage : la coque ennemie n'a pas explosé."
+                    : "Retrait par la navette réussi sans autodestruction."}</p>
                   <small>Conséquence enregistrée dans le carnet du voyage. Aucun trophée ou vaisseau
                     historique n’est créé par ce rapport.</small>
                 </div>
