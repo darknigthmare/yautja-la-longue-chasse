@@ -1,5 +1,12 @@
 import source from '../data/spaceRoutesSourceV159.json';
 import {
+  actSpaceHuntsV4,
+  createSpaceHuntJournalV4,
+  readSpaceHuntsV4,
+  type SpaceHuntActionV4,
+  type SpaceHuntJournalV4,
+} from './spaceHuntCampaignV4';
+import {
   performStationReconV3,
   readStationReconV3,
   type StationReconActionV3,
@@ -254,6 +261,8 @@ export interface SpaceRoutesStateV159 {
   trafficWatchV3?: SpaceTrafficJournalV3;
   /** Optional, three-stage remote station telemetry; no imaginary docking. */
   stationReconV3?: StationReconJournalV3;
+  /** Instanced planetary/station/derelict hunting reports, not campaign rewards. */
+  spaceHuntsV4?: SpaceHuntJournalV4;
 }
 
 export function createSpaceRoutesV159(ownerCreatedAt: string): SpaceRoutesStateV159 {
@@ -321,7 +330,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : []),
         ...(Object.hasOwn(raw, 'galaxySurveys') ? ['galaxySurveys'] : []),
         ...(Object.hasOwn(raw, 'trafficWatchV3') ? ['trafficWatchV3'] : []),
-        ...(Object.hasOwn(raw, 'stationReconV3') ? ['stationReconV3'] : [])]) ||
+        ...(Object.hasOwn(raw, 'stationReconV3') ? ['stationReconV3'] : []),
+        ...(Object.hasOwn(raw, 'spaceHuntsV4') ? ['spaceHuntsV4'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
@@ -338,6 +348,13 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     ? readStationReconV3(raw.stationReconV3)
     : null;
   if (Object.hasOwn(raw, 'stationReconV3') && !stationReconV3) return invalid;
+  const spaceHuntsV4 = Object.hasOwn(raw, 'spaceHuntsV4')
+    ? readSpaceHuntsV4(raw.spaceHuntsV4)
+    : null;
+  if (Object.hasOwn(raw, 'spaceHuntsV4') && !spaceHuntsV4) return invalid;
+  if (spaceHuntsV4?.active && (raw.trip !== null ||
+      raw.location?.kind !== 'system' ||
+      spaceHuntsV4.active.systemId !== raw.currentSystemId)) return invalid;
   const sequence = Number(raw.tripSequence);
   const tripIdValid = (id: unknown): id is string => typeof id === 'string' &&
     /^voyage-v159-[1-9][0-9]*$/.test(id) && Number(id.slice('voyage-v159-'.length)) <= sequence;
@@ -415,6 +432,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     ...(galaxySurveys ? { galaxySurveys } : {}),
     ...(trafficWatchV3 ? { trafficWatchV3 } : {}),
     ...(stationReconV3 ? { stationReconV3 } : {}),
+    ...(spaceHuntsV4 ? { spaceHuntsV4 } : {}),
   } };
 }
 export const normalizeSpaceRoutesV159 = (raw: unknown, ownerCreatedAt: string) =>
@@ -468,7 +486,8 @@ export type SpaceRoutesActionV159 =
   | { kind: 'survey-pulse'; systemId: string; flightHull: ShipId; position: { x: number; y: number }; aspect: number }
   | { kind: 'survey-silence'; systemId: string; flightHull: ShipId }
   | SpaceTrafficActionV3
-  | StationReconActionV3;
+  | StationReconActionV3
+  | SpaceHuntActionV4;
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
   arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159;
@@ -493,6 +512,28 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (inspected.status === 'future-version') return deny('Carnet de route d’une version future : il est conservé sans modification.');
   if (inspected.status === 'invalid-save') return deny('Carnet de route illisible : il est conservé sans modification.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
+
+  if (action.kind === 'space-hunt-start' || action.kind === 'space-hunt-settle' ||
+      action.kind === 'space-hunt-cancel') {
+    if (!context.ship.owned || !context.ship.shipId || context.ship.docked)
+      return deny(context.ship.reason ?? 'La chasse spatiale exige une coque personnelle libre.');
+    if (context.ship.shipId !== action.flightHull)
+      return deny('La chasse exige la coque réellement acquise.');
+    if (state.location.kind !== 'system' || state.trip)
+      return deny('Termine le trajet interstellaire avant cette chasse.');
+    const result = actSpaceHuntsV4(
+      state.spaceHuntsV4 ?? createSpaceHuntJournalV4(), action, {
+        currentSystemId: state.currentSystemId,
+        shipId: context.ship.shipId,
+        confirmedYear: context.confirmedYear ?? null,
+        surveyRecords: state.galaxySurveys ?? [],
+        stationReceipts: state.stationReconV3 ?? [],
+      },
+    );
+    if (!result.accepted) return deny(result.message);
+    state.spaceHuntsV4 = result.state;
+    return { accepted: true, changed: true, state, message: result.message };
+  }
 
   if (action.kind === 'station-scan' || action.kind === 'station-align' ||
       action.kind === 'station-archive') {
@@ -557,6 +598,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   }
 
   if (action.kind === 'engage' || action.kind === 'w3-authorize' || action.kind === 'w3-engage') {
+    if (state.spaceHuntsV4?.active) return deny(
+      'Une chasse spatiale est engagée : conclus son rapport ou abandonne-la avant de prendre une route.');
     if (!context.ship.owned || !context.ship.shipId) return deny(context.ship.reason ?? 'Aucun vaisseau personnel possédé.');
     if (state.trip) return deny('Un voyage est déjà engagé : il doit arriver avant d’en commencer un autre.');
     if (state.tripSequence >= 10_000) return deny('Carnet de voyage arrivé à sa limite.');
