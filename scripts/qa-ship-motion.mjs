@@ -373,6 +373,9 @@ async function frame(page) {
       stage: rectangle(root.querySelector('[data-arrival-stage]')),
       carrier: hull(root.querySelector('[data-arrival-carrier]')),
       ground: hull(root.querySelector('[data-arrival-ground-ship]')),
+      // During descent the carrier cross-fades into its dedicated dorsal-view hull.
+      dorsal: (element => element ? { ship: element.getAttribute('data-arrival-dorsal-view'), images: images(element) } : null)(
+        root.querySelector('[data-arrival-dorsal-view]')),
       anchors: [...root.querySelectorAll('[data-arrival-anchor]')].map(element => ({
         id: element.getAttribute('data-arrival-anchor'), ...rectangle(element),
       })),
@@ -481,7 +484,9 @@ function assertHull(snapshot, { ground = false, cloak = false, generated = false
   assert.equal(snapshot.scene.ship, shipId, 'The selected hull identity must not change.');
   near(snapshot.stage.width / snapshot.stage.height, 1280 / 720, .00001, 'Isotropic stage');
   assert.ok(hull.bounds.width > 0 && hull.bounds.height > 0, 'The hull must occupy a real rendered box.');
-  assert.ok(hull.images.some(image => image.complete && image.width > 0 && image.opacity > .001),
+  const decoded = image => image.complete && image.width > 0 && image.opacity > .001;
+  const dorsal = !ground && snapshot.dorsal?.ship === shipId ? snapshot.dorsal.images : [];
+  assert.ok(hull.images.some(decoded) || dorsal.some(decoded),
     'At least one real, decoded hull image must remain visible.');
   if (!ground) {
     assert.ok(hull.view && hull.from && hull.to !== null && hull.path, 'The real renderer must identify its current view.');

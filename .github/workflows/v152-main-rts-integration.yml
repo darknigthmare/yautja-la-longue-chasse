@@ -17,6 +17,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /public/game/p0-sprites-20261113/
             /package.json
             /package-lock.json
             /tsconfig*.json

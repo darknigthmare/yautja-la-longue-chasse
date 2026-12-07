@@ -57,6 +57,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /public/game/planets/v10/
             /*
             !/*/
             /app/
