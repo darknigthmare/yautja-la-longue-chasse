@@ -15,7 +15,7 @@ Le Cryostalker conserve sa fuite R3 dans son secteur de chasse. Ses passages dep
 1. Vey combat suivant son IA et ses attaques réelles ; l'apparition de la fuite nécessite d'abord une vraie blessure.
 2. La fuite est télégraphiée avant le déplacement. Le biomask annonce le prochain secteur, sans donner un résultat immédiat.
 3. Vey court réellement jusqu'à la frontière partagée. Sa position est actualisée progressivement ; les empreintes sont émises par `emitEnemyFootprint`, le système déjà utilisé pour les adversaires mobiles.
-4. Lorsque la **position de l'acteur** traverse la frontière, une notification indique le passage de secteur. Le joueur doit parcourir la même route et peut encore attaquer la cible.
+4. Lorsque la **position de l'acteur** traverse la frontière, une notification indique le passage de secteur. Le joueur doit parcourir la même route et peut encore attaquer la cible. Un filet ou une restriction qui immobilise réellement Vey met également en pause le compte à rebours de fuite : pas de course cachée pendant qu'elle est captive.
 5. Une blessure mortelle durant la course annule la fuite et rend au joueur le rite normal de prélèvement. Aucune disparition/résurrection n'est créée à cet instant.
 6. Si Vey atteint l'intérieur du nouveau secteur, elle peut échapper à cette poursuite ; le joueur doit alors regagner le véritable transport.
 7. L'état de la chasse et de l'équipe est enregistré par le **checkpoint existant**, sans nouveau compteur de rang ou inventaire.
