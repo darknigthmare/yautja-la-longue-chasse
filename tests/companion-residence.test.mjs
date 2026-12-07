@@ -208,6 +208,11 @@ test('two rare original hunters require real Elite, justice, honor and several p
     save=refit(save,candidate.id);
     assert.equal(save.profile.clanMarks,paid-60);
     assert.equal(residence.expeditionBoardingIssue(save,candidate.id,SHIP),null);
+    const outlaw={...save,justice:{...save.justice,declaration:'bad-blood'}};
+    assert.match(residence.expeditionBoardingIssue(outlaw,candidate.id,SHIP),/obligations|statut judiciaire/);
+    const disgraced={...save,profile:{...save.profile,honor:candidate.minimumHonor-1}};
+    assert.match(residence.expeditionBoardingIssue(disgraced,candidate.id,SHIP),/obligations|honneur/);
+    assert.equal(residence.registerInstalledExpeditionCrew(outlaw,candidate.id,SHIP),null);
     assert.equal(save.expeditionRoster.members.filter(member=>member.id===candidate.id).length,1);
     save=recruitTriad(save);
     save=refit(save,'karhek');
