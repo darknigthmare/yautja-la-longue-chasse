@@ -13822,6 +13822,12 @@ export default function HuntCanvas({
             if(result.outcome==="success"&&game.customLevel?.shipInterior){
               boardingTerrainRefV12.current?.(snapshotBoardingTerrainV12(
                 game.customTerrainV1?.state.openedAt??{},
+                {
+                  healthRatio:game.player.maxHealth>0?
+                    clamp(game.player.health/game.player.maxHealth,0,1):1,
+                  staminaRatio:game.player.maxStamina>0?
+                    clamp(game.player.stamina/game.player.maxStamina,0,1):1,
+                },
               ));
             }
             finishRef.current(result);
