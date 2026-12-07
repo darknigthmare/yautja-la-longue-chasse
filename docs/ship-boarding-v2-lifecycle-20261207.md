@@ -73,3 +73,16 @@ manette/tactile, réductions de mouvement, reprise d'un onglet masqué,
 vieille sauvegarde V159, bataille spatiale défensive, débrief exactement une fois.
 
 Ne pas déclarer ces parcours ni la revue artistique réussis sans preuve.
+
+## Suite V2 : trace persistante dans la campagne
+
+- `shipBoardingJournalV2.ts` ajoute un registre d'au plus 40 rencontres spatiales
+  réellement réglées, lié à l'identité de la campagne et à son numéro de voyage.
+- `GameClient` écrit ce registre **dans la même transaction** que les marques de
+  clan et l'avancement de la route, avec refus en cas de doublon divergent.
+- Le panneau des routes affiche les six derniers abordages et leur sort.
+- Les anciennes sauvegardes sans ce champ sont inchangées. Les valeurs futures,
+  incohérentes, étrangères à la campagne ou dédoublées sont rejetées à l'import.
+- Une défaite par blessures avant l'explosion ne prétend plus que la destruction
+  de la coque a été observée ; elle reste non confirmée.
+- Ce registre est un historique, pas un système de propriété navale.

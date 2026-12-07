@@ -50,6 +50,7 @@ test("a fully played escape reaches the dock before the explosion", () => {
   assert.deepEqual(final, {
     outcome: "destroyed", dishonour: 2, approach: "assault", shipFate: "destroyed",
     escapeSeconds: Math.round(state.secondsTotal - state.secondsLeft), escapeIntegrity: state.integrity,
+    sabotageMethod: "overload",
   });
 });
 
@@ -70,4 +71,13 @@ test("capturing, leaving and failing respect the existing V1 honour contract", (
   assert.deepEqual(m.resolveBoardingDepartureV2({ outcome: "lost", dishonour: 5 }, "claim", "assault"),
     { outcome: "lost", dishonour: 5, approach: "assault" });
   assert.equal(m.stepBoardingEscapeV2(m.prepareBoardingEscapeV2(DECKS, 0, "charges", "assault"), input, NaN).progress, 0);
+});
+
+test("injury before detonation is not falsely recorded as a confirmed explosion", () => {
+  const state = m.prepareBoardingEscapeV2(DECKS, 11, "charges", "stealth");
+  const injured = { ...state, status: "lost", integrity: 0, secondsLeft: 12 };
+  const report = m.resolveBoardingDepartureV2(base, "sabotage", "stealth", injured);
+  assert.equal(report.outcome, "lost");
+  assert.equal(report.shipFate, "undetermined");
+  assert.equal(report.sabotageMethod, "charges");
 });

@@ -5,6 +5,7 @@ import { W3S18RoutePostContext } from "./W3S18RoutePostContext";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import styles from "./SpaceRoutesPanelV159.module.css";
 import { shipForId } from "./shipCatalogue";
+import type { ShipBoardingJournalEntryV2 } from "./systems/shipBoardingJournalV2";
 import {
   SPACE_ROUTE_DESTINATIONS_V159,
   SPACE_ROUTE_TYPES_V159,
@@ -41,9 +42,11 @@ export interface SpaceRoutesPanelV159Props {
    * the two sourced choices in the same row. Absent: the two buttons alone.
    */
   incidentPilot?: ReactNode;
+  /** Durable owner-bound history of physically resolved route boardings. */
+  boardingHistory?: readonly ShipBoardingJournalEntryV2[];
 }
 
-export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disabled = false, onAction, travelContact, incidentPilot }: SpaceRoutesPanelV159Props) {
+export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disabled = false, onAction, travelContact, incidentPilot, boardingHistory = [] }: SpaceRoutesPanelV159Props) {
   const [message, setMessage] = useState<string | null>(null);
   const mapDestination = useContext(GalaxyRouteDestinationContext);
   const confirmW3S18Post = useContext(W3S18RoutePostContext);
@@ -253,6 +256,21 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
           {lastArrival.w3S18Passage && " Accord W3-S18 joint au relevé d’arrivée."}
         </p>
       )}
+      {boardingHistory.length > 0 && <section className={styles.boardingHistory} data-boarding-journal-v2>
+        <h3>Registre des abordages</h3>
+        <p className={styles.note}>Prises déclarées, coques épargnées et destructions confirmées. Une prise déclarée ne constitue pas encore un navire de flotte.</p>
+        <ol>
+          {boardingHistory.slice(-6).reverse().map(entry =>
+            <li key={entry.tripId + ":" + entry.contactId} data-boarding-fate={entry.fate ?? "unknown"}>
+              <strong>{entry.shipName}</strong>
+              <span>{entry.outcome === "destroyed" ? "Détruit" : entry.outcome === "extracted" ? "Coque épargnée" :
+                entry.outcome === "captured" ? "Prise déclarée" : entry.outcome === "repelled" ? "Attaque repoussée" :
+                entry.outcome === "lost" ? "Échec d'abordage" : "Retrait"}
+                {" · "}{entry.approach === "stealth" ? "Infiltration" : "Assaut"}
+                {" · "}{entry.marksDelta >= 0 ? "+" : ""}{entry.marksDelta} marques</span>
+            </li>)}
+        </ol>
+      </section>}
       {message && <p className={styles.message} aria-live="polite">{message}</p>}
     </section>
   );
