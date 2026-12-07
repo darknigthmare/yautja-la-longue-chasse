@@ -1,7 +1,7 @@
 import { MISSION_BY_ID } from "../data";
 import { ecologyV8EnemyForId } from "../ecologyV8";
 import type { MissionDefinition, MissionId, EnemyWaveDefinition } from "../types";
-import { createShipBoardingV1 } from "./shipBoardingV1";
+import { createDeepShipBoardingV5 } from "./shipBoardingInteriorsV5";
 import { validateHuntCustomLevelV1, type HuntCustomLevelV1 } from "./huntCustomLevelV1";
 import { worldBlueprintFor, type WorldBlueprint } from "./worldBlueprints";
 import { spaceHuntSiteV4, type SpaceHuntSiteV4 } from "./spaceHuntSitesV4";
@@ -174,7 +174,7 @@ export function createPlayableSpaceHuntV4(
   const boardingClass = site.hostMissionId === "volcano-bad-blood"
     ? "barge-ecorcheuse" : "rodeur-epine";
   const templateBoarding = interior
-    ? createShipBoardingV1({ direction: "attack", shipClassId: boardingClass, seed: runSequence, enemyName: site.title })
+    ? createDeepShipBoardingV5({ direction: "attack", shipClassId: boardingClass, seed: runSequence, enemyName: site.title })
     : null;
   const templateMission = templateBoarding?.mission ?? MISSION_BY_ID[site.hostMissionId as MissionId];
   const mission = reframeMissionV4(site, templateMission);
@@ -185,6 +185,7 @@ export function createPlayableSpaceHuntV4(
       shortId,
     ),
     backdrop: backdropForV4(site),
+    ...(templateBoarding?.level.shipInterior ? { shipInterior: templateBoarding.level.shipInterior } : {}),
     roster: {
       waveSpecies: Object.fromEntries(
         mission.enemyWaves.map((wave: EnemyWaveDefinition) => [wave.id, site.waveSpeciesId]),
