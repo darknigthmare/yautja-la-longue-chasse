@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useCallback, useRef, useState } from "react";
 import { GEAR } from "./data";
 import StationInteriorTraverseV7 from "./StationInteriorTraverseV7";
+import { stationWalkSpawnV7, type StationWalkPointV7 } from "./systems/stationInteriorTraversalV7";
 import { galaxyFlightPointFromMapPosition, isGalaxyFlightNear, type GalaxyFlightPoint } from "./galaxyFlight";
 import { GALAXY_SYSTEM_REGISTRY } from "./galaxyRegistry";
 import { isShipId } from "./shipCatalogue";
@@ -26,6 +27,8 @@ export default function SpaceStationPortV6({
 }) {
   const [message,setMessage]=useState<string|null>(null);
   const [atCounter,setAtCounter]=useState(false);
+  const floorPosition=useRef<StationWalkPointV7>(stationWalkSpawnV7());
+  const onFloorMove=useCallback((point:StationWalkPointV7)=>{floorPosition.current=point;},[]);
   const active=routes.stationPortV6?.active ?? null;
   const ports=SPACE_STATION_PORTS_V6.filter(port=>GALAXY_SYSTEM_REGISTRY.some(system=>
     system.id===displayedSystemId&&system.bodies.some(body=>body.id===port.stationId)));
@@ -39,7 +42,7 @@ export default function SpaceStationPortV6({
       <div className={styles.heading}>
         <div><small>Accostage confirmé · {port?.title}</small><h2>À bord de la station</h2>
           <p>Une suite de compartiments reliés, réellement visités et enregistrés.</p></div>
-        <button type="button" disabled={disabled||!hull} className={styles.undock}
+        <button type="button" disabled={disabled||!hull||active.roomId!=="airlock"} className={styles.undock}
           onClick={()=>hull&&action({kind:"station-undock",flightHull:hull})}>Désamarrer</button>
       </div>
       {current&&<>
@@ -49,8 +52,10 @@ export default function SpaceStationPortV6({
           rooms={port?.rooms ?? []}
           disabled={disabled||!hull}
           onCounterNearChange={setAtCounter}
+          onPositionChange={onFloorMove}
           onEnterRoom={id=>{
-            if(hull&&!disabled)action({kind:"station-move",roomId:id,flightHull:hull});
+            if(hull&&!disabled)action({kind:"station-move",roomId:id,flightHull:hull,
+              position:floorPosition.current});
           }}
         />
         <div className={styles.roomDescription}>
@@ -76,7 +81,8 @@ export default function SpaceStationPortV6({
                 <strong>{gear.name}</strong><p>{gear.description}</p>
                 <small>Niveau {level}/2 · {price===null?"Amélioration maximale":price+" marques pour le niveau "+(level+1)}</small>
                 <button type="button" disabled={!ready}
-                  onClick={()=>hull&&action({kind:"station-purchase",gearId:item.gearId,flightHull:hull})}>
+                  onClick={()=>hull&&atCounter&&action({kind:"station-purchase",gearId:item.gearId,
+                    flightHull:hull,position:floorPosition.current})}>
                   {!atCounter?"Approcher le comptoir":!owned?"Équipement verrouillé":maxed?"Niveau maximal":price!==null&&marks<price?"Solde insuffisant":"Améliorer"}
                 </button>
               </div>;
