@@ -1,0 +1,155 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { StationRoomSpecV6, StationRoomV6 } from "./systems/spaceStationPortV6";
+import {
+  stationWalkSpawnV7, stationWalkStepV7, stationRoomDoorsV7,
+  stationRoomObstaclesV7, stationWalkCanEnterV7, stationWalkNearV7,
+  type StationWalkPointV7,
+} from "./systems/stationInteriorTraversalV7";
+import styles from "./StationInteriorTraverseV7.module.css";
+
+/**
+ * Player-controlled intra-room locomotion with keyboard, gamepad and touch.
+ * The station-move action is invoked ONLY within an adjacent door's radius.
+ * Room/visited is saved through V159, while local x/y resets on room entry.
+ */
+export default function StationInteriorTraverseV7({
+  room, rooms, disabled, onEnterRoom, onCounterNearChange,
+}:{
+  room: StationRoomSpecV6; rooms: readonly StationRoomSpecV6[];
+  disabled: boolean;
+  onEnterRoom:(roomId:StationRoomV6)=>void;
+  onCounterNearChange?: (near:boolean)=>void;
+}) {
+  const [position,setPosition]=useState<StationWalkPointV7>(stationWalkSpawnV7);
+  const [facing,setFacing]=useState<"left"|"right">("right");
+  const keys=useRef(new Set<string>());
+  const stage=useRef<HTMLDivElement>(null);
+  const counterPrevious=useRef(false);
+  const obstacles=useMemo(()=>stationRoomObstaclesV7(room.id),[room.id]);
+  const doors=useMemo(()=>stationRoomDoorsV7(room,rooms),[room,rooms]);
+  useEffect(()=>{
+    setPosition(stationWalkSpawnV7());
+    keys.current.clear();
+    counterPrevious.current=false;
+    onCounterNearChange?.(false);
+  },[room.id,onCounterNearChange]);
+  useEffect(()=>{
+    if(disabled){keys.current.clear();return;}
+    let frame=0,last=0;
+    const animate=(now:number)=>{
+      const dt=last?Math.min(.08,(now-last)/1000):0;
+      last=now;
+      const pressed=keys.current;
+      let x=Number(pressed.has("right"))-Number(pressed.has("left"));
+      let y=Number(pressed.has("down"))-Number(pressed.has("up"));
+      const pad=typeof navigator!=="undefined"?navigator.getGamepads?.()[0]:null;
+      if(pad?.connected){
+        const dx=pad.axes[0]??0,dy=pad.axes[1]??0;
+        if(Math.abs(dx)>.25)x=dx;
+        if(Math.abs(dy)>.25)y=dy;
+      }
+      if(x!==0||y!==0){
+        setPosition(previous=>stationWalkStepV7(previous,{x,y},dt,obstacles));
+        if(x<-.15)setFacing("left");
+        if(x>.15)setFacing("right");
+      }
+      frame=requestAnimationFrame(animate);
+    };
+    frame=requestAnimationFrame(animate);
+    return ()=>cancelAnimationFrame(frame);
+  },[disabled,obstacles]);
+
+  const counterNear=room.id==="market"&&stationWalkNearV7(position,{x:360,y:261},85);
+  useEffect(()=>{
+    if(counterNear!==counterPrevious.current){
+      counterPrevious.current=counterNear;
+      onCounterNearChange?.(counterNear);
+    }
+  },[counterNear,onCounterNearChange]);
+  const parseKey=(name:string):"up"|"down"|"left"|"right"|null=>{
+    const k=name.toLowerCase();
+    if(["arrowleft","a","q"].includes(k))return "left";
+    if(["arrowright","d"].includes(k))return "right";
+    if(["arrowup","w","z"].includes(k))return "up";
+    if(["arrowdown","s"].includes(k))return "down";
+    return null;
+  };
+  const pointer=(movement:"up"|"down"|"left"|"right",pressed:boolean)=>{
+    if(disabled)return;
+    if(pressed)keys.current.add(movement);else keys.current.delete(movement);
+  };
+  const reachable=(target:StationRoomV6)=>
+    !disabled&&stationWalkCanEnterV7(room,target,position,rooms);
+
+  return <section className={styles.root} data-station-walk-v7={room.id}>
+    <div ref={stage} className={styles.stage} tabIndex={0} role="group"
+      aria-label={"Explorer à pied le compartiment "+room.label}
+      onKeyDown={event=>{
+        const direction=parseKey(event.key);
+        if(!direction||disabled)return;
+        event.preventDefault();event.stopPropagation();
+        keys.current.add(direction);
+      }}
+      onKeyUp={event=>{
+        const direction=parseKey(event.key);
+        if(!direction)return;
+        event.preventDefault();event.stopPropagation();
+        keys.current.delete(direction);
+      }}
+      onBlur={()=>keys.current.clear()}>
+      <div className={styles.roof}><strong>{room.label}</strong><small>{room.id.toUpperCase()} // station sécurisée</small></div>
+      <div className={styles.backWall}/>
+      <div className={styles.floor}/>
+      <div className={styles.grid}>
+        {obstacles.map(item=><span key={item.id} className={styles.obstacle}
+          data-obstacle={item.type}
+          style={{left:(item.x/720*100)+"%",top:(item.y/400*100)+"%",
+            width:(item.width/720*100)+"%",height:(item.height/400*100)+"%"}}>
+          {item.type==="reactor"?"◉":item.type==="console"?"▤":item.type==="trophy"?"◇":"▣"}
+        </span>)}
+        {doors.map(door=><button key={door.target} type="button"
+          data-stage-door={door.target} className={styles.door}
+          style={{left:(door.x/720*100)+"%",top:(door.y/400*100)+"%"}}
+          aria-label={"Accéder à "+door.label}
+          disabled={!reachable(door.target)}
+          onClick={()=>{if(reachable(door.target))onEnterRoom(door.target);}}>
+          <span className={styles.doorGlyph}>◈</span>
+          <span className={styles.doorLabel}>{door.label}</span>
+        </button>)}
+        {room.id==="market"&&<span className={styles.vendor}
+          style={{left:"50%",top:"63%"}} aria-hidden="true">
+          Comptoir {counterNear?"· À PORTÉE":"· APPROCHER"}
+        </span>}
+        <div className={styles.hunter} data-figure="yautja" data-facing={facing}
+          style={{left:(position.x/720*100)+"%",top:(position.y/400*100)+"%"}}
+          aria-hidden="true">
+          <span className={styles.dreads}/><span className={styles.mask}/>
+          <span className={styles.torso}/><span className={styles.legs}/>
+          <span className={styles.plasmaCaster}/>
+        </div>
+      </div>
+    </div>
+    <p className={styles.help}>Déplace le Yautja avec les flèches, ZQSD/WASD, une manette ou les commandes tactiles.
+      Approche une porte avant d'entrer. La position exacte dans la pièce n'est pas un nouveau checkpoint de campagne.</p>
+    <div className={styles.controls} aria-label="Déplacement à pied dans la station">
+      {(["left","up","down","right"] as const).map(direction=><button key={direction}
+        type="button" disabled={disabled}
+        aria-label={{left:"Marcher vers la gauche",up:"Avancer",down:"Reculer",right:"Marcher vers la droite"}[direction]}
+        onPointerDown={event=>{event.currentTarget.setPointerCapture(event.pointerId);pointer(direction,true);stage.current?.focus({preventScroll:true});}}
+        onPointerUp={()=>pointer(direction,false)}
+        onPointerCancel={()=>pointer(direction,false)}
+        onLostPointerCapture={()=>pointer(direction,false)}>
+        {{left:"←",up:"↑",down:"↓",right:"→"}[direction]}
+      </button>)}
+    </div>
+    <div className={styles.accessibleDoors} aria-label="Portes et distances du compartiment">
+      {doors.map(door=><button key={door.target} type="button" disabled={!reachable(door.target)}
+        data-walk-door={door.target}
+        onClick={()=>{if(reachable(door.target))onEnterRoom(door.target);}}>
+        {door.label} · {reachable(door.target)?"Entrer":"Approche requise"}
+      </button>)}
+    </div>
+  </section>;
+}
