@@ -181,6 +181,23 @@ Les méthodes SHOP/QUEST/REWARD/DISCOVERY/EVENT/CAPTURE/CRAFT/CLAN-CONTRACT/FACT
 6. Connecter gameplay à la campagne, aux montures/chenil/garage, au Clan Ship, aux planètes, au RTS/Outer Ops et The PIT selon droits ; éviter les doubles déploiements.
 7. Ajouter test du moteur réel, scène navigateur, sauvegarde ancienne/future, preuve artistique frame par frame, performance du rig modulaire et mise à jour des statuts DEV.
 
+## 6.1. Contenus à surveiller lors de l'audit intégral des autres médias
+
+**Ces noms sont déjà présents dans le roster, la bible ou les presets inspectés : ne pas les additionner aux 48 dossiers comme « absents » sans preuve.** Leur approfondissement réclame surtout des vérifications d'animations, de rangs, d'armes séparées, de scènes et de continuité.
+
+| Piste complémentaire | Source à rapprocher | Manques à rechercher et précautions |
+| --- | --- | --- |
+| Big Mama, Valkyrie, Cleopatra, Huntress et représentantes de clan | Comics, PHG, productions originales | Matriarches, guerrières, cour, tailles et voix : le genre ou la fonction ne justifie pas une nouvelle espèce. Réutiliser la morphologie huntress et produire les différences réellement sourcées |
+| Greyback / Golden Angel, Shaman, Ancient, Elders | Predator 2, NECA, comics, PHG | Étudier versions jeunes/anciennes, biomasks et héritages d'armures ; un Elder rencontré n'est pas vendable comme Acolyte |
+| Scarface et Stone Heart | Predator: Concrete Jungle | Statuts/épisodes, prothèses, transformation et équipement lourd à conserver par scène, sans traitement de variante en nouveau personnage arbitraire |
+| Ancient (Terre, LV-1201), Enforcer, Castes AVP Extinction | Aliens versus Predator: Extinction, AvP2, Primal Hunt | Séparer classe RTS, espèce, rang et unité ; contrôler maniabilité et échelle avant un archétype de combat |
+| Predator Warrior et Hunter (arcade) | Alien vs. Predator arcade Capcom | Deux designs iconiques mais appartenance à continuité/croisement différente ; rôle dans The PIT distinct de recrutement homeworld |
+| Wasp, Alien Head / Serpent Hunter, Viper, figures Kenner/NECA | Gammes sous licence | Séparer design de figurine, identité, masque interchangeable, pièces et personnage autonome |
+| Captured/Classic, Fugitive, Assassin, Emissary, PHG DLC historiques | Predators, The Predator, Predator: Hunting Grounds | Vérifier dégâts, armes, réacteurs/gauntlets, DLC supprimés ou apparitions hors chronologie ; déjà des dossiers/presets, pas duplicatas |
+| Serviteurs, gardes, chasseuses royales, forgerons, Enforcers et Bad Blood | Homeworld V84, archives de clan, bible V6 | Ces professions disposent déjà de rôles et parfois de dizaines de PNG fixes : contrôler leur identité, animation, poste, puissance et statut légal avant génération |
+
+Les éléments « non vérifiés dans cette vague » ne doivent pas recevoir une étiquette « manquant dans tout le dépôt » sans traversée des DLC, anciens packs statiques, casques, équipages de clan, silhouettes The PIT, 50 véhicules/montures et sources Excel par feuille/cellule.
+
 ## 7. Preuves, classifications et limites
 
 Le registre initial n'inscrit **aucune espèce Yautja canonique supplémentaire**. La liste n'est **pas** exhaustive de toutes les œuvres sorties à la date du jeu. Les DLC et référentiels PHG/NECA peuvent avoir des versions encore non rapprochées. Il existe des images statiques importées dans les anciens ZIP, mais une illustration ne prouve ni un cycle d'animation, ni le rig découpé, ni la fidélité 1:1. L'absence d'une entrée dans ces **registres inspectés** ne signifie pas l'absence dans tous les 3,43 Go du dépôt.
