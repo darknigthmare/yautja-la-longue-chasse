@@ -188,8 +188,10 @@ test('two rare original hunters require real Elite, justice, honor and several p
     assert.equal(save.profile.clanMarks,paid-60);
     assert.equal(residence.expeditionBoardingIssue(save,candidate.id,SHIP),null);
     assert.equal(save.expeditionRoster.members.filter(member=>member.id===candidate.id).length,1);
+    save=recruitTriad(save);
+    save=refit(save,'karhek');
     const insertion={version:1,method:'ship',team:'triad',memberIds:['karhek',candidate.id]};
-    assert.equal(triad.expeditionTrioReady(recruitTriad(save).expeditionRoster,OWNER,SHIP,insertion),true);
+    assert.equal(triad.expeditionTrioReady(save.expeditionRoster,OWNER,SHIP,insertion),true);
     assert.equal(triad.EXPEDITION_MEMBER_HEALTH[candidate.id],candidate.health);
     assert.deepEqual(triad.EXPEDITION_MEMBER_ATTACK[candidate.id],candidate.attack);
     const roundtrip=saves.normalizeSave(save);
