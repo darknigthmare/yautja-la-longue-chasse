@@ -162,6 +162,7 @@ export interface GalaxyMapPanelProps {
     stationEconomyV6?: {
       marks: number; honor: number;
       unlockedGearIds: readonly import("./types").GearId[];
+      gearUpgrades: Readonly<Record<import("./types").GearId,import("./types").UpgradeLevel>>;
       completedMissionIds: readonly MissionId[];
     };
   };
@@ -1413,9 +1414,8 @@ export default function GalaxyMapPanel({
             aspect={stageAspect}
             confirmedYear={confirmedYear}
             marks={orbitalLog.stationEconomyV6.marks}
-            honor={orbitalLog.stationEconomyV6.honor}
             unlockedGearIds={orbitalLog.stationEconomyV6.unlockedGearIds}
-            completedMissionIds={orbitalLog.stationEconomyV6.completedMissionIds}
+            gearUpgrades={orbitalLog.stationEconomyV6.gearUpgrades}
             onAction={orbitalLog.onAction}
             onApproach={(bodyId,label) => {
               const anchor = selection.system?.bodies.find(body=>body.id===bodyId);
