@@ -245,3 +245,28 @@ test('two hounds of the same breed keep separate identities, BOND and stage',()=
   assert.equal(alpha.stats.find(s=>s.id==='activeHound').value,'non');
   assert.equal(rows.filter(row=>row.kind==='hound'&&row.owned).length,2);
 });
+
+
+// Original clan hull classes exist only as design fiches, never purchasable.
+test('six planned clan ship classes have unique prototypes, full target stats and no fake acquisition',()=>{
+  const models=api.catalogue.CLAN_SHIP_CLASS_DESIGNS_V1;
+  assert.equal(models.length,6);
+  assert.equal(new Set(models.map(s=>s.id)).size,6);
+  const rows=profiles(fresh());
+  for(const model of models){
+    const row=entry(rows,'clan-ship',model.id);
+    assert.equal(row.owned,false);
+    assert.equal(row.levelSource,'proposal');
+    assert.equal(row.tier,model.tier);
+    assert.equal(row.recommendedLevel,(model.tier-1)*10+1);
+    assert.ok(row.acquisition.every(route=>route.status==='design-only'));
+    assert.equal(row.stats.find(stat=>stat.id==='crewCapacity').value,model.crewTarget);
+    assert.equal(row.stats.find(stat=>stat.id==='hangarBerths').value,model.hangarTarget);
+    assert.equal(row.stats.find(stat=>stat.id==='rooms').value,model.roomsTarget);
+    assert.equal(row.stats.find(stat=>stat.id==='sourceCanonical').value,'création originale du jeu');
+    assert.equal(row.stats.find(stat=>stat.id==='liveHull').value,null);
+    assert.ok(row.stats.length>=30);
+  }
+  assert.equal(entry(rows,'clan-ship','avp-clan-mothership').owned,false,
+    'existing collective Clan Ship retains distinct identity and rights');
+});
