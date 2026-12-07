@@ -3000,6 +3000,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           marks: current.profile.clanMarks,
           honor: current.profile.honor,
           unlockedGearIds: current.inventory.unlockedGearIds,
+          gearUpgrades: current.inventory.gearUpgrades,
           completedMissionIds: Object.entries(current.missionProgress)
             .filter(([, progress]) => progress.completions > 0)
             .map(([id]) => id as MissionId),
@@ -3009,18 +3010,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!result.state) return refused('Le carnet de route ne contient pas de voyage validé.');
     const fate = result.arrivedAt ? historicalDepartureOnArrivalV1(current,result.state) : null;
     if (fate && !fate.accepted) return refused(fate.reason);
-    // Station purchases debit marks and unlock existing tactical gear in the
-    // SAME durable save snapshot as their one-time V6 receipt. Never debit
-    // without owning the item or credit it without the authorized spending.
+    // The existing armory quote/purchase engine is the sole price authority.
+    // A station cannot underprice an upgrade, create a free weapon, skip
+    // levels or charge twice. Upgrade and V159 receipt share one durable write.
     const stationPurchase = result.stationPurchaseV6;
-    if (stationPurchase && (!Number.isSafeInteger(stationPurchase.cost) ||
-        current.profile.clanMarks < stationPurchase.cost ||
-        current.inventory.unlockedGearIds.includes(stationPurchase.gearId)))
-      return refused('Achat rejeté : solde et équipement doivent correspondre au reçu.');
-    const stationPatch = stationPurchase ? {
-      profile: { ...current.profile, clanMarks: current.profile.clanMarks - stationPurchase.cost },
-      inventory: { ...current.inventory,
-        unlockedGearIds: [...current.inventory.unlockedGearIds, stationPurchase.gearId] },
+    const stationRequest = stationPurchase
+      ? { domain: "gear" as const, id: stationPurchase.gearId } : null;
+    const stationQuote = stationRequest ? quoteUpgrade(current, stationRequest) : null;
+    if (stationPurchase && (!stationQuote?.canPurchase ||
+        stationQuote.cost !== stationPurchase.cost ||
+        stationQuote.nextLevel !== stationPurchase.nextLevel))
+      return refused('Achat rejeté : prix, niveau et inventaire diffèrent de l’armurerie.');
+    const stationUpgrade = stationRequest ? purchaseUpgrade(current, stationRequest) : null;
+    if (stationRequest && !stationUpgrade?.ok)
+      return refused('L’armurerie a refusé ce palier ; aucun achat ne sera enregistré.');
+    const stationPatch = stationUpgrade?.ok ? {
+      profile: stationUpgrade.save.profile,
+      inventory: stationUpgrade.save.inventory,
     } : {};
     // Space arrival, film departure, roster, purchase and cabin release are
     // ONE durable snapshot, never independent saves.
@@ -6618,6 +6624,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 marks: save.profile.clanMarks,
                 honor: save.profile.honor,
                 unlockedGearIds: save.inventory.unlockedGearIds,
+                gearUpgrades: save.inventory.gearUpgrades,
                 completedMissionIds: Object.entries(save.missionProgress)
                   .filter(([, progress]) => progress.completions > 0)
                   .map(([id]) => id as MissionId),
