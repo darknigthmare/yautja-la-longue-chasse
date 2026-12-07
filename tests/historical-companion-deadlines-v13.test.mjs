@@ -169,3 +169,19 @@ test('actual boarding UI mentions source-specific departure, not universal Bouve
   assert.doesNotMatch(panel, /personnage historique avant 2004\./);
   assert.doesNotMatch(panel, /Son départ vers Bouvetøya reste obligatoire/);
 });
+
+test('historical recruitment dialogue uses each film year instead of generic AVP 2004', () => {
+  for (const [id, year, title] of [
+    ['pred-jungle-pre1987', '1987', 'Predator (1987)'],
+    ['pred2-city-pre1997', '1997', 'Predator 2 (1997)'],
+    ['avp-scar-pre2004', '2004', 'AVP 2004'],
+  ]) {
+    const character = residence.companionRecruitmentDefinition(id);
+    assert.ok(character);
+    assert.ok(character.world.includes(year), character.world);
+    assert.ok(character.briefing.includes(title), character.briefing);
+    assert.ok(character.consent.includes(year), character.consent);
+    if (year !== '2004') assert.ok(!character.world.includes('Bouvetøya'),
+      '1987 and 1997 characters must not be labeled as Bouvetøya recruits');
+  }
+});
