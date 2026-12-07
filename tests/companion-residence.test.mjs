@@ -118,7 +118,8 @@ function newHunt(save, missionId, insertion = { version: 1, method: 'ship', team
   const before = bound.changed ? { ...save, companionResidence: bound.state } : save;
   const raw = rawResult(missionId, values), progressed = saves.applyMissionResult(before, raw);
   const settled = residence.settleCompanionResidenceMission(before, progressed, raw,
-    { ownerSaveCreatedAt: OWNER, missionId, encounterRun: binding.encounterRun });
+    { ownerSaveCreatedAt: OWNER, missionId, encounterRun: binding.encounterRun,
+      ...(raw.insertionOutcome ? { runId: raw.insertionOutcome.runId } : {}) });
   assert.equal(settled.accepted, true, settled.message);
   return settled.changed ? { ...progressed, companionResidence: settled.state } : progressed;
 }
