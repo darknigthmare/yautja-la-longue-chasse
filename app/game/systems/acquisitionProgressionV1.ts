@@ -266,6 +266,27 @@ function shipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   });
 }
 
+/** Planned original Clan Ship classes. These are NOT purchasable hulls, not
+ * historical or official Predator designs, and have NO native sprites/rights.
+ * They appear exclusively in the acquisition-planning catalogue. */
+export const CLAN_SHIP_CLASS_DESIGNS_V1: readonly {
+  id: string; label: string; role: ShipRole; tier: number;
+  crewTarget: number; hangarTarget: number; roomsTarget: number; suggestedUse: string;
+}[] = [
+  { id: "design-clan-scout-barge", label: "Barge de reconnaissance clanique", role: "shuttle", tier: 2,
+    crewTarget: 12, hangarTarget: 1, roomsTarget: 5, suggestedUse: "Équipe isolée et avant-poste mobile" },
+  { id: "design-clan-raid-corvette", label: "Corvette des chasses de clan", role: "raider", tier: 3,
+    crewTarget: 24, hangarTarget: 2, roomsTarget: 8, suggestedUse: "Raids coordonnés et récupération d'équipage" },
+  { id: "design-clan-war-frigate", label: "Frégate des Enforcers de clan", role: "carrier", tier: 4,
+    crewTarget: 48, hangarTarget: 4, roomsTarget: 12, suggestedUse: "Interception judiciaire sous mandat, non disponible aux renégats" },
+  { id: "design-clan-hunt-carrier", label: "Porte-chasseurs des longues traques", role: "carrier", tier: 4,
+    crewTarget: 72, hangarTarget: 6, roomsTarget: 16, suggestedUse: "Expéditions multi-biomes et escouades de chasse" },
+  { id: "design-clan-ancestral-mothership", label: "Vaisseau-mère de la Veille ancestrale", role: "mothership", tier: 5,
+    crewTarget: 240, hangarTarget: 12, roomsTarget: 24, suggestedUse: "Quartier général souverain d'un grand clan" },
+  { id: "design-clan-royal-ark", label: "Arche du conseil des clans", role: "fleet", tier: 5,
+    crewTarget: 420, hangarTarget: 18, roomsTarget: 32, suggestedUse: "Assemblée et logistique d'alliances de clans" },
+] as const;
+
 function clanShipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
   const docking = inspectClanShipDocking(save.clanShipDocking, save.createdAt);
   const ops = inspectClanShipOperations(save.clanShipOperations, save.createdAt);
@@ -300,7 +321,32 @@ function clanShipProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       way("event","design-only","Soutien d'une flotte lors d'un événement spatial."),
       way("heritage","design-only","Transmission de commandement par une autorité de clan reconnue."),
     ],stats,source:"clanShipDocking / clanShipOperations / clanHullProjectV171",
-  }];
+  }, ...CLAN_SHIP_CLASS_DESIGNS_V1.map(design => ({
+    kind:"clan-ship" as const, id:design.id, label:design.label, sourceId:design.id,
+    recommendedLevel:tierLevel(design.tier),targetCap:50,tier:design.tier,
+    rarity:grade(design.tier),levelSource:"proposal" as const,currentStage:null,
+    currentStageLabel:"Classe originale proposée, aucun droit d'acquisition",
+    owned:false,
+    acquisition:[
+      way("clan-commission","design-only","Vote, commandement légitime et ressources du clan requis. Aucun droit du joueur émis."),
+      way("shop","design-only","Commande auprès d'un constructeur agréé avec accord du conseil, pas de vente actuelle."),
+      way("craft","design-only","Chantier de coque, plans, moteurs et modules à créer puis vérifier."),
+      way("reward","design-only","Remise après guerre de clans/rite majeur, récompense unique attestée."),
+      way("heritage","design-only","Transmission de commandement à prouver, non héritage d'une coque personnelle."),
+      way("event","design-only","Opération spatiale exceptionnelle avec mission et reçus à produire."),
+    ],
+    stats:[
+      ...SHIP_BALANCE_LABELS.map(([id,label],i)=>
+        stat(id,label,SHIP_ROLE_BALANCE_V1[design.role][i],"/10 (classe proposée)","design-only")),
+      stat("crewCapacity","Équipage cible",design.crewTarget,"personnes (cible)","design-only"),
+      stat("hangarBerths","Baies de chasseurs cibles",design.hangarTarget,"places (cible)","design-only"),
+      stat("rooms","Pièces cibles",design.roomsTarget,"salles (cible)","design-only"),
+      stat("doctrine","Rôle stratégique prévu",design.suggestedUse,"","design-only"),
+      stat("liveHull","Coque réellement construite",null,"identité","missing"),
+      stat("sourceCanonical","Statut de la source","création originale du jeu","","source-catalogue"),
+    ],
+    source:"Conception originale de La Longue Chasse · NON issue de la franchise, art/manifeste manquants",
+  }))];
 }
 
 function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
