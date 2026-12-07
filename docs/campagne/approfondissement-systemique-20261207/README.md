@@ -6,6 +6,8 @@ Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index
 
 ## Lecture et méthode
 
+**Lot R5A de SYS-01 :** [terrain instancié conservé après repli/échec régional](SYS01-REPRISE-REGION-INSTANCIEE-R5A.md). Les véritables passages inter-régions et la persistance des proies instanciées nécessitent encore les lots R5B/R6.
+
 **Troisième lot du système SYS-01 :** [R4 — poursuite inter-secteurs sur le véritable terrain de Vey](SYS01-POURSUITE-INTERSECTEURS-R4.md). Ce lot ne couvre pas les voyages entre planètes ni tous les boss.
 
 **Livraison de code SYS-01 :** [R1/R2 — repli physique et mémoire](SYS01-REPLI-PHYSIQUE-R1.md) et [R3 — proie Apex persistante et fuite](SYS01-PROIES-PERSISTANTES-R3.md), avec limitations et recettes propres. Tous les autres domaines restent à rapprocher du runtime.

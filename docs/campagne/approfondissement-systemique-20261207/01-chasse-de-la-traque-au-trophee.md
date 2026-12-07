@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Quatrième raccord de code (R5A, PR à qualifier) :** [réutilisation du terrain régional après une chasse inachevée](SYS01-REPRISE-REGION-INSTANCIEE-R5A.md). Ne prétend pas conserver les blessures des Alphas instanciés ni les déplacer entre régions.
+
 **Troisième raccord de code (R4, PR à qualifier) :** [poursuite de Vey à travers le passage réel du camp à la clairière](SYS01-POURSUITE-INTERSECTEURS-R4.md), dernière position connue et repère biomask. Les régions instanciées et voyages spatiaux restent non implémentés.
 
 **Second raccord runtime (R3, PR à qualifier) :** [continuité des proies Apex, blessures, fuite annoncée et dépouilles non récupérées](SYS01-PROIES-PERSISTANTES-R3.md). Les captures de cible ne sont pas encore transportées entre planètes ; le chantier global reste **partiel**.
