@@ -6606,7 +6606,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 {save.missionProgress[selectedMission.id].lastPhysicalRetreatV1 && (() => {
                   const retreat = save.missionProgress[selectedMission.id].lastPhysicalRetreatV1!;
                   return <p className="source-badge" data-hunt-retreat-memory>
-                    Mémoire du chasseur · Dernier repli confirmé le {retreat.at.slice(0, 10)} ·
+                    Mémoire du chasseur · Dernier repli confirmé ·
                     {" "}{retreat.secondaryTrophies} prise(s) secondaire(s) et {retreat.anatomicalSpecimens} prélèvement(s) rapatriés ·
                     {" "}{retreat.scans} scan(s) · Aucun trophée Apex obtenu lors de ce repli.
                   </p>;
