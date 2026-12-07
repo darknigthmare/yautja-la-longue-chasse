@@ -25,11 +25,11 @@ export interface LoreGapInspectionV5 {
   runtimeCertification: "unverified";
 }
 
-const master = new Set(CATALOGUE_ROSTER.map(item => item.id));
-const presets = new Set(HUNTER_PRESETS.map(item => item.id));
-const vehicles = new Set(MOBILITY_CATALOGUE.map(item => item.id));
-const ships = new Set(SHIP_IDS);
-const enemies = new Set(ENEMY_V7_DEFINITIONS.map(item => item.id));
+const master = new Set<string>(CATALOGUE_ROSTER.map(item => item.id));
+const presets = new Set<string>(HUNTER_PRESETS.map(item => item.id));
+const vehicles = new Set<string>(MOBILITY_CATALOGUE.map(item => item.id));
+const ships = new Set<string>(SHIP_IDS);
+const enemies = new Set<string>(ENEMY_V7_DEFINITIONS.map(item => item.id));
 
 export const LORE_COVERAGE_SCOPE_V5 = {
   sourceRows: CATALOGUE_ROSTER.length,
@@ -50,7 +50,7 @@ export const inspectLoreCandidateV5 = (entry: LoreGapCandidateV5): LoreGapInspec
     inMasterRoster: !!anchors.masterRosterId && master.has(anchors.masterRosterId),
     inHunterPresets: !!anchors.hunterPresetId && presets.has(anchors.hunterPresetId),
     inMobilityCatalogue: !!anchors.mobilityModelId && vehicles.has(anchors.mobilityModelId),
-    inShipCatalogue: !!anchors.shipId && ships.has(anchors.shipId as (typeof SHIP_IDS)[number]),
+    inShipCatalogue: !!anchors.shipId && ships.has(anchors.shipId),
     inEnemyRoster: !!anchors.enemyId && enemies.has(anchors.enemyId),
   };
   const expected = [
