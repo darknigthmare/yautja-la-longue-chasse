@@ -3918,6 +3918,8 @@ function drawFallbackCharacter(
 }
 
 interface RegisteredLayerOptions {
+  /** Native uncovered head only; cosmetic, never changes collision. */
+  facialPerformanceV267?: YautjaFaceSampleV267;
   placement?: HunterLayerPlacement;
   chromatics?: { appearance: HunterAppearance; channel: ChromaticChannelV113; piece?: HunterPieceIdV146 };
   /** V148: zone colours for a layer that has no V113 channel (gauntlet, blades, caster, weapons). */
@@ -4175,12 +4177,16 @@ function drawRegisteredLayer(
     for (const rect of options.clip) context.rect(...rect);
     context.clip();
   }
+  const sourceRaster = decorated ?? recolored ?? image;
+  const articulated = options.facialPerformanceV267 && options.placement
+    ? composeYautjaFacialRasterV267(sourceRaster, options.placement, options.facialPerformanceV267, !!(decorated || recolored))
+    : null;
   context.drawImage(
-    decorated ?? recolored ?? image,
-    decorated || recolored ? 0 : options.placement?.x ?? 0,
-    decorated || recolored ? 0 : options.placement?.y ?? 0,
-    decorated || recolored ? HUNTER_RIG_CANVAS.width : options.placement?.width ?? HUNTER_RIG_CANVAS.width,
-    decorated || recolored ? HUNTER_RIG_CANVAS.height : options.placement?.height ?? HUNTER_RIG_CANVAS.height,
+    articulated ?? sourceRaster,
+    articulated || decorated || recolored ? 0 : options.placement?.x ?? 0,
+    articulated || decorated || recolored ? 0 : options.placement?.y ?? 0,
+    articulated || decorated || recolored ? HUNTER_RIG_CANVAS.width : options.placement?.width ?? HUNTER_RIG_CANVAS.width,
+    articulated || decorated || recolored ? HUNTER_RIG_CANVAS.height : options.placement?.height ?? HUNTER_RIG_CANVAS.height,
   );
   if (options.wear) {
     const wear = armorWearCanvasV172(image, options.wear, options.placement, options.clip);
@@ -4406,6 +4412,7 @@ function drawAtomicBodyPart(
   appearance: HunterAppearance,
   partId: HunterBodyPartId,
   coveredHead?: HTMLImageElement | null,
+  facialPerformanceV267?: YautjaFaceSampleV267,
 ): void {
   const boneId = HUNTER_BODY_PART_BONES[partId];
   const source = coveredHead ?? assets.hunterBodyParts[partId];
@@ -4415,7 +4422,8 @@ function drawAtomicBodyPart(
     frame,
     boneId,
     { filter: hunterBodyPartColorV62(appearance.bodyMorphId, partId, bodyFilter(appearance)), placement: hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), clip: hunterBodyPartClipV62(appearance.bodyMorphId, partId), chromatics: { appearance, channel: "skin", piece: "skin" },
-      decalZone:partId==="head"?"face":partId==="torso"?"body":undefined },
+      decalZone:partId==="head"?"face":partId==="torso"?"body":undefined,
+      facialPerformanceV267: partId === "head" && !coveredHead ? facialPerformanceV267 : undefined },
   );
   drawSkinPatternV146(context, source, frame, boneId, appearance,
     hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), hunterBodyPartClipV62(appearance.bodyMorphId, partId));
@@ -5085,7 +5093,10 @@ function drawHunterLayered(
 
   if (atomicBodyReady) {
     drawAtomicBodyPart(context, assets, frame, appearance, "head",
-      player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null);
+      player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null,
+      !player.maskOn ? sampleYautjaFaceV267({ morph: appearance.bodyMorphId,
+        cue: player.faceCueV267?.cue, cueAt: player.faceCueV267?.at,
+        now: state.elapsed, reduceMotion: reducedMotion }) : undefined);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
     }
@@ -5230,13 +5241,18 @@ function drawHunterLayered(
   drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId));
   if (player.maskOn && appearance.biomaskId) {
     drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId));
-    if (assets.hunterMask) {
+    if (assets.hunterMask && yautjaMaskHasLensesV267(appearance.biomaskId)) {
+      const flash = yautjaMaskFlashV267({ maskId: appearance.biomaskId, now: state.elapsed,
+        firedAt: player.maskFlashAtV267, aiming: player.aiming,
+        scanning: state.scanPulse > 0, reducedFlashes: reducedMotion });
       context.save();
       context.fillStyle = hunterLaserHex(appearance);
-      context.globalAlpha *= player.aiming ? 0.92 : 0.64;
+      context.shadowColor = hunterLaserHex(appearance);
+      context.shadowBlur = reducedMotion ? 0 : flash * 11;
+      context.globalAlpha *= Math.min(1, (player.aiming ? .65 : .36) + flash * .6);
       for (const port of hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId)) {
         context.beginPath();
-        context.arc(port.x, port.y, 1.2, 0, Math.PI * 2);
+        context.arc(port.x, port.y, 1.2 + flash * .75, 0, Math.PI * 2);
         context.fill();
       }
       context.restore();
@@ -6993,9 +7009,11 @@ function renderGame(
   }
   drawHuntCompanions(context, state, assets);
   drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147);
-  const hunterAlpha = state.player.cloaked
-    ? 0.24 + Math.sin(state.elapsed * 8) * 0.07
-    : 1;
+  const hunterAlpha = sampleYautjaCloakV267({
+    profile: yautjaCloakStyleForMaskV267(appearance.biomaskId),
+    cloaked: state.player.cloaked, changedAt: state.player.cloakAtV267,
+    now: state.elapsed, reduceMotion: reducedMotion,
+  }).alpha;
   const boardingVisual = state.dropShip
     ? dropShipVisual(state.dropShip, state.world.extraction.x)
     : null;
@@ -14613,6 +14631,14 @@ export default function HuntCanvas({
             active={ui.cloaked}
             onPress={() => pressAction("cloak")}
           />
+          <ActionButton label="Flash biomask" shortcut="" active={false}
+            onPress={() => pressAction("maskFlash")} />
+          <ActionButton label="Cliquetis" shortcut="" active={false}
+            onPress={() => pressAction("yautjaClick")} />
+          <ActionButton label="Growl" shortcut="" active={false}
+            onPress={() => pressAction("yautjaGrowl")} />
+          <ActionButton label="Rugissement" shortcut="" active={false}
+            onPress={() => pressAction("yautjaRoar")} />
           {ui.gearSlots.map((slot, index) => {
             const cooling = slot.cooldownRemainingSeconds > 0;
             return (
