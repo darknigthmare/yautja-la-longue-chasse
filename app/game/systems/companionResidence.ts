@@ -1,6 +1,7 @@
 import { isShipId, shipForId, type ShipId } from '../shipCatalogue';
 import type { MissionId, SaveGame } from '../types';
 import { isResidentHoundIdV147 } from './huntingHoundsV147';
+import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
 import { CLAN_SHIP_INTERIOR_METRICS, CLAN_SHIP_INTERIOR_ROOMS } from './clanShipInterior';
 import { isClanShipRoomId, type ClanShipRoomId } from './clanShipDocking';
@@ -44,9 +45,9 @@ export const COMPANION_RESIDENCE_DEFINITIONS: readonly CompanionResidenceDefinit
   { id: 'opale', name: 'Opale', role: 'Synthétique d’expédition', source: 'pilot', module: 'syntheticBay',
     moduleLabel: 'Baie de repos et diagnostic', installationCost: 30, fieldReady: false },
   { id: 'cadet-sable', name: 'Saar-Kesh · Cadet des dunes', role: 'Acolyte Yautja original · pisteur novice', source: 'pilot',
-    module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: false },
+    module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: true },
   { id: 'cadet-cendre', name: 'Vrakh-Sen · Cadet des cendres', role: 'Acolyte Yautja original · garde novice', source: 'pilot',
-    module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: false },
+    module: 'hunterAlcove', moduleLabel: 'Alcôve d’apprentissage', installationCost: 20, fieldReady: true },
 ];
 export const companionResidenceDefinition = (id: unknown) => COMPANION_RESIDENCE_DEFINITIONS.find(entry => entry.id === id);
 
@@ -354,7 +355,7 @@ export function expeditionCrewMatchesCabins(save: CompanionCampaign): boolean {
   return !!residence && fieldCrew.every(entry => {
     const id = entry.id;
     if (!isExpeditionCrewId(id)) return false;
-    const agreed = id === 'lance-fendue'
+    const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id)
       ? residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')
       : clan?.recruitedNpcIds.includes(id);
     const member = residence.members.find(member => member.id === id);
@@ -371,7 +372,7 @@ export function registerInstalledExpeditionCrew(save: CompanionCampaign, id: Com
   const member = residence?.members.find(entry => entry.id === id);
   const owner = save.createdAt;
   const old = inspectExpeditionRoster(save.expeditionRoster, owner);
-  const agreed = id === 'lance-fendue'
+  const agreed = id === 'lance-fendue' || isAcolyteCandidateV1(id)
     ? !!residence && evaluateCompanionResidenceCampaign(residence, save).allowed && companionHasRecruitment(save, id)
     : clan?.recruitedNpcIds.includes(id);
   if (!agreed || !member?.installation || member.assignment?.kind !== 'personal' ||
