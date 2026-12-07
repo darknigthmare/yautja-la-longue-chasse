@@ -336,7 +336,7 @@ export function resolveSpaceTravelContactV1(
       contact.direction !== "attack" ||
       !validateShipEscapeResultV9(closure) ||
       ((closure.fate === "destroyed" || closure.fate === "intact") && result.outcome !== "captured") ||
-      (closure.fate === "lost-in-blast" && result.outcome !== "lost")
+      ((closure.fate === "lost-in-blast" || closure.fate === "lost-on-retreat") && result.outcome !== "lost")
     )) return deny("Évacuation du navire incohérente : aucun résultat n'est attribué.");
     if (result.outcome === "captured" || result.outcome === "repelled") {
       outcomeKey = result.outcome;
@@ -372,7 +372,10 @@ export function resolveSpaceTravelContactV1(
         ? " Réacteur saboté, navette évacuée, coque ennemie détruite. Aucune prime de capture."
         : closure?.fate === "lost-in-blast"
         ? " Surcharge déclenchée avant l'extraction : perte confirmée."
-        : closure?.fate === "intact" ? " Navire laissé intact, propriété non transférée." : ""),
+        : closure?.fate === "lost-on-retreat"
+        ? " Retour à la navette échoué, navire ennemi intact. Aucune prime de capture."
+        : closure?.fate === "intact"
+        ? " Retour au vaisseau personnel accompli ; coque ennemie intacte, propriété non transférée." : ""),
     ...(sailed.arrivedAt ? { arrivedAt: sailed.arrivedAt } : {}),
   };
 }
