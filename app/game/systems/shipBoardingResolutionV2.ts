@@ -90,6 +90,7 @@ export function prepareBoardingEscapeV2(
     id: string; kind: "human" | "beast" | "yautja"; archetype: string;
     x: number; health: number; maxHealth: number; damage: number;
   }[] = [],
+  exitPosition?: { x: number; worldWidth: number },
 ): BoardingEscapeStateV2 {
   if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
     throw new Error("An escape needs a complete, valid boarding-deck route.");
@@ -101,6 +102,11 @@ export function prepareBoardingEscapeV2(
     return next;
   });
   const distance = cursor;
+  const startProgress = exitPosition && Number.isFinite(exitPosition.x) &&
+    Number.isFinite(exitPosition.worldWidth) &&
+    Math.abs(exitPosition.worldWidth - distance) <= 1 &&
+    exitPosition.x >= 0 && exitPosition.x <= distance
+    ? clamp(distance - exitPosition.x, 0, distance) : 0;
   const hazards: BoardingEscapeHazardV2[] = [];
   // All exits remain traversable. Hazards sit on the existing deck route, not on
   // an arbitrary menu randomizer. Airlocks themselves remain clear.
@@ -167,7 +173,8 @@ export function prepareBoardingEscapeV2(
         !Number.isFinite(enemy.damage) || enemy.maxHealth <= 0 ||
         enemy.health <= 0 || !["human", "beast", "yautja"].includes(enemy.kind)) continue;
     const at = distance - enemy.x;
-    if (at <= route[0].to + 85 || at >= route[route.length - 1].from - 85) continue;
+    if (at <= Math.max(route[0].to + 85, startProgress + 24) ||
+        at >= route[route.length - 1].from - 85) continue;
     observed.add(enemy.id);
     contacts.push({ id: enemy.id, kind: enemy.kind, archetype: enemy.archetype,
       at, healthRatio: clamp(enemy.health / enemy.maxHealth, .01, 1),
@@ -180,10 +187,11 @@ export function prepareBoardingEscapeV2(
   const energyPercent = vitals && Number.isFinite(vitals.energy) && vitals.maxEnergy > 0
     ? clamp(Math.round(vitals.energy / vitals.maxEnergy * 100), 0, 100) : 100;
   return {
-    status: "running", approach, method, mission: "sabotage", route, hazards, contacts, cleared: [],
+    status: "running", approach, method, mission: "sabotage", route, hazards, contacts,
+    cleared: hazards.filter(hazard => hazard.at <= startProgress).map(hazard => hazard.id),
     sabotageArmed: false, armingAt, armingSeconds: 0,
     armingRequiredSeconds: armingRequiredSeconds[method],
-    distance, progress: 0, integrity, energyPercent, cloaked: false,
+    distance, progress: startProgress, integrity, energyPercent, cloaked: false,
     hostileAlerts: Math.max(0, Math.min(10000, Math.floor(hostileAlerts) || 0)), cuttingSeconds: 0,
     secondsTotal, secondsLeft: secondsTotal,
     event: "Rejoins la console réelle des machines pour armer le sabotage. Le compte à rebours n'a pas commencé.",
@@ -200,8 +208,9 @@ export function prepareBoardingReturnV2(
     id: string; kind: "human" | "beast" | "yautja"; archetype: string;
     x: number; health: number; maxHealth: number; damage: number;
   }[] = [],
+  exitPosition?: { x: number; worldWidth: number },
 ): BoardingEscapeStateV2 {
-  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals, survivors);
+  const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals, survivors, exitPosition);
   return {
     ...planned, mission: "return", method: "none", secondsTotal: 0, secondsLeft: 0,
     sabotageArmed: false, armingAt: 0, armingSeconds: 0, armingRequiredSeconds: 0,
@@ -374,6 +383,29 @@ export function resolveBoardingDepartureV2(
     escapeSeconds: Math.round(escape.secondsTotal - escape.secondsLeft),
     escapeIntegrity: escape.integrity,
     returnedToAirlock,
+    ...(escape.contacts.length ? { returnContactsV3: {
+      evaded: escape.contacts.filter(c => c.status === "evaded").length,
+      repelled: escape.contacts.filter(c => c.status === "repelled").length,
+    } } : {}),
+  };
+}
+
+
+/**
+ * Withdrawal is not a successful hunt: no capture, trophy, honour or sabotage
+ * is granted. The player still has to get back to the original airlock from
+ * their REAL position when the mission was aborted.
+ */
+export function resolveBoardingWithdrawalV3(
+  base: ShipBoardingResultV1, approach: BoardingApproachV2, escape: BoardingEscapeStateV2,
+): ShipBoardingResultV1 {
+  if (base.outcome !== "withdrawn" || escape.mission !== "return" || escape.status === "running") {
+    throw new Error("Cannot settle a withdrawal without a completed return attempt.");
+  }
+  const returnedToAirlock = boardingEscapeDockedV2(escape);
+  return {
+    ...base, outcome: returnedToAirlock ? "withdrawn" : "lost",
+    shipFate: "undetermined", approach, returnedToAirlock,
     ...(escape.contacts.length ? { returnContactsV3: {
       evaded: escape.contacts.filter(c => c.status === "evaded").length,
       repelled: escape.contacts.filter(c => c.status === "repelled").length,
