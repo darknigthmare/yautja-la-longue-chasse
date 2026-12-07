@@ -13,6 +13,7 @@ const bundled = await build({ stdin: {
     'export * as residence from "./app/game/systems/residenceV149.ts";',
     'export * as clan from "./app/game/systems/clanShipOperations.ts";',
     'export * as companions from "./app/game/systems/companionResidence.ts";',
+    'export * as blueprints from "./app/game/systems/acquisitionStatBlueprintsV1.ts";',
   ].join('\n'),
   resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts',
 }, bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'silent' });
@@ -146,4 +147,36 @@ test('Clan Ship is collective, while houses require local rights and physical pr
     assert.ok(house.stats.some(stat=>stat.id==='respect'));
     assert.ok(house.stats.some(stat=>stat.id==='occupied'&&stat.value===0));
   }
+});
+
+
+// Comprehensive target fields are design-only, never implicit combat bonuses.
+test('all eight families have complete stat blueprints without overwriting runtime values', () => {
+  const snapshot = fresh();
+  const before = JSON.stringify(snapshot);
+  const rows = profiles(snapshot);
+  const kinds = Object.keys(api.blueprints.ADDITIONAL_STAT_BLUEPRINTS_V1);
+  assert.equal(kinds.length, 8);
+  assert.equal(api.catalogue.acquisitionProgressionCatalogueV1(snapshot).length, rows.length);
+  for (const kind of kinds) {
+    const targets = api.blueprints.ADDITIONAL_STAT_BLUEPRINTS_V1[kind];
+    const unique = new Set(targets.map(item=>item.id));
+    assert.equal(unique.size, targets.length, kind);
+    assert.ok(targets.length >= 20, kind + ' has a comprehensive field checklist');
+    for (const row of rows.filter(item=>item.kind===kind)) {
+      for (const field of targets) {
+        const value = row.stats.find(s=>s.id===field.id);
+        assert.ok(value, kind + ':' + row.id + ':' + field.id);
+        if (!value || value.evidence==='design-only') {
+          assert.equal(value?.value, null, 'a target must not silently become a stat');
+        }
+      }
+      assert.equal(new Set(row.stats.map(s=>s.id)).size,row.stats.length,'duplicate stat id '+row.id);
+    }
+  }
+  const hound=rows.find(x=>x.kind==='hound'&&x.id==='original-companion-01');
+  assert.equal(hound.stats.find(s=>s.id==='health')?.value,78,'native values take priority over unimplemented placeholders');
+  assert.equal(hound.stats.find(s=>s.id==='biteDamage')?.value,null);
+  assert.equal(hound.stats.find(s=>s.id==='biteDamage')?.evidence,'design-only');
+  assert.equal(JSON.stringify(snapshot),before,'index generation is read-only');
 });
