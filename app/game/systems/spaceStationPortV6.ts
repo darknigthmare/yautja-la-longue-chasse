@@ -156,6 +156,15 @@ export function readStationPortV6(raw: unknown): StationPortJournalV6 | null {
         new Set(a.visited).size !== a.visited.length ||
         !a.visited.every(id=>port.rooms.some(r=>r.id===id)) ||
         !a.visited.includes(a.roomId)) return null;
+    // Every newly discovered compartment must connect to the already visited
+    // graph. A forged save cannot leap from the airlock to an unlinked store,
+    // reactor or protected sanctuary, even when all room IDs are real.
+    const reachable = new Set<StationRoomV6>(["airlock"]);
+    for (const visitedId of a.visited.slice(1) as StationRoomV6[]) {
+      const links = port.rooms.find(room => room.id === visitedId)?.links ?? [];
+      if (!links.some(link => reachable.has(link))) return null;
+      reachable.add(visitedId);
+    }
     active={stationId:port.stationId,shipId:a.shipId,roomId:a.roomId as StationRoomV6,
       visited:a.visited as StationRoomV6[]};
   }
