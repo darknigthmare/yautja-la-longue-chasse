@@ -603,6 +603,7 @@ export const KNOWN_YOUNG_BLOOD_COMPANIONS_V1 = [
     "sourcePresetId": null,
     "sourceStatus": "known-living-alternate-cross-continuity-guest",
     "sourceContinuity": "Predator: Hunting Grounds 2025",
+    "minimumMainlineYear": 2025,
     "rarity": "élite",
     "targetLevel": 31,
     "requiredRank": "elite",
@@ -720,6 +721,7 @@ export const KNOWN_YOUNG_BLOOD_COMPANIONS_V1 = [
     "sourcePresetId": null,
     "sourceStatus": "known-living-alternate-cross-continuity-guest",
     "sourceContinuity": "Aliens vs. Predator (2010)",
+    "minimumMainlineYear": 2010,
     "rarity": "légendaire",
     "targetLevel": 41,
     "requiredRank": "elite",
@@ -844,6 +846,15 @@ type CandidateSaveV1=Pick<SaveGame,"createdAt"|"spaceRoutesV159"|"profile"|"just
 export function knownYoungBloodGateV1(save:CandidateSaveV1,id:KnownYoungBloodIdV1):string|null {
   const profile=knownYoungBloodProfileV1(id)!;
   const year=galacticChronologyV1(save).year;
+  // A licence release date is not automatically an in-universe event.
+  // These are clearly authored cross-continuity fan-game thresholds:
+  // AVP2010's Dark enters only after his game's campaign, PHG's Exalted
+  // only once the modern-world PHG branch is proposed to be accessible.
+  if(profile.sourceStatus.startsWith("known-living")){
+    const minimum=("minimumMainlineYear" in profile) ? profile.minimumMainlineYear : 2025;
+    if(year===null || year<minimum)
+      return "Ce personnage connu appartient à une autre continuité : la fenêtre alternative du jeu s'ouvre à partir de "+minimum+" (repère proposé, pas année canonique de sa naissance).";
+  }
   if(profile.sourceStatus.startsWith("original-memorial")){
     if(year===null) return "Aucune ligne galactique datée : le mémorial n'est pas disponible avant l'accès spatial.";
     const deathYear=historicalFilmFateForSourceV1(profile.sourceCharacter)?.fateYear ??
