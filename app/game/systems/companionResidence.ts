@@ -3,7 +3,8 @@ import type { MissionId, SaveGame } from '../types';
 import { isResidentHoundIdV147 } from './huntingHoundsV147';
 import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from './rareHuntCompanionsV1';
-import { companionLoyaltyContractV1, isLoyalPilotV1, loyaltyChapterForV1, LOYALTY_CHAPTERS_COUNT_V1, type LoyaltyArcV1, type LoyaltyFieldReceiptV1 } from './companionLoyaltyContractsV1';
+import { companionLoyaltyContractV1, isLoyalPilotV1, loyaltyChapterForV1, LOYALTY_CHAPTERS_COUNT_V1, type LoyaltyArcV1 } from './companionLoyaltyContractsV1';
+import type { HuntInsertionOutcome } from './huntInsertion';
 import { CLAN_SHIP_RECRUITS, evaluateClanShipAccess, inspectClanShipOperations, type ClanShipNpcId } from './clanShipOperations';
 import { CLAN_SHIP_INTERIOR_METRICS, CLAN_SHIP_INTERIOR_ROOMS } from './clanShipInterior';
 import { isClanShipRoomId, type ClanShipRoomId } from './clanShipDocking';
@@ -917,7 +918,8 @@ export function bindCompanionResidenceMission(save: CompanionCampaign, binding: 
 }
 
 export function settleCompanionResidenceMission(before: CompanionCampaign, progressed: CompanionCampaign,
-  result: { missionId: MissionId; outcome: string; score: number; scans: number; completedAt: string },
+  result: { missionId: MissionId; outcome: string; score: number; scans: number; completedAt: string;
+    insertionOutcome?: HuntInsertionOutcome },
   session: { ownerSaveCreatedAt: string; missionId: string; encounterRun: number } | null): CompanionMissionUpdate {
   const inspected = inspectCompanionResidence(before.companionResidence, before.createdAt), state = inspected.state;
   if (inspected.status === 'absent') return missionUnchanged(null);
@@ -952,9 +954,13 @@ export function settleCompanionResidenceMission(before: CompanionCampaign, progr
     if (arc.status !== 'active') continue;
     const chapter = loyaltyChapterForV1(arc);
     const deployed = state.members.find(member => member.id === arc.id)?.deployment;
+    const outcome = result.insertionOutcome;
+    const returned = !!outcome && outcome.plan.team === 'triad' &&
+      outcome.extracted.includes(arc.id) &&
+      outcome.members.some(partner => partner.id === arc.id && partner.status === 'extracted' && partner.health > 0);
     if (!chapter || chapter.missionId !== result.missionId ||
         deployed?.missionId !== result.missionId || deployed.encounterRun !== session.encounterRun ||
-        !succeeded || result.score < chapter.requiredScore || result.scans < chapter.requiredScans)
+        !returned || !succeeded || result.score < chapter.requiredScore || result.scans < chapter.requiredScans)
       continue;
     if (arc.receipts.some(entry => entry.missionId === result.missionId && entry.encounterRun === session.encounterRun))
       return missionRefused(state, 'Le reçu de loyauté de cette rencontre a déjà été enregistré.');
