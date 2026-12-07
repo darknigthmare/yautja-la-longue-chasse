@@ -5,7 +5,7 @@ import type {GameSfxId} from './sound';
 import type {SceneAudioPort} from './systems/sceneAudio';
 import {MOBILITY_CATALOGUE,MOBILITY_MODULES,SAND_SKIMMER_MODEL,TROPHY_CARRIER_MODEL,mobilityStats,mobilityRankIndex} from './systems/mobility/catalogue';
 import {createMobilityLedger,FORGE_DELIVERY_MARKS,FORGE_DELIVERY_MODEL,mobilitySandSkimmerProof,mobilityServiceQuote,mobilityTrophyConvoyAvailable,type MobilityOrder} from './systems/mobility/ledger';
-import {mobilityUpgradePreview,MOBILITY_STAT_LABELS} from './systems/mobility/workshop';
+import {mobilityUpgradePreview,MOBILITY_BUILD_PLANS_V1,mobilityBuildNextV1,MOBILITY_STAT_LABELS} from './systems/mobility/workshop';
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
 import MobilitySourcePreview from './MobilitySourcePreview';
@@ -17,7 +17,7 @@ import styles from './MobilityGarage.module.css';
 export interface MobilityGarageProps {save:SaveGame;suspended?:boolean;onCommand:MobilityWriter;onMountCommand?:MountWriterV153;onRideCommand?:MountRideWriterV156;onClose:()=>void;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
 const modeLabels:Record<string,string>={purchase:'Commande aux Forges',quest:'Quête / recrutement',craft:'Fabrication',faction:'Réservé à une faction','training-loan':'Formation / remise du clan','clan-service':'Service du clan',insertion:'Insertion',narrative:'Narration','non-pilotable':'Non pilotable'};
 export default function MobilityGarage({save,suspended=false,onCommand,onMountCommand,onRideCommand,onClose,onSound,createSceneAudio}:MobilityGarageProps){
- const [selected,setSelected]=useState(FORGE_DELIVERY_MODEL),[filter,setFilter]=useState('all'),[message,setMessage]=useState('');
+ const [selected,setSelected]=useState(FORGE_DELIVERY_MODEL),[filter,setFilter]=useState('all'),[message,setMessage]=useState(''),[buildPlan,setBuildPlan]=useState('scout');
  const ledger=useMemo(()=>save.mobilityV1??createMobilityLedger(save.createdAt),[save.mobilityV1,save.createdAt]);
  const model=MOBILITY_CATALOGUE.find(d=>d.id===selected)!;
  const owned=ledger.owned.find(v=>v.id===model.id);
@@ -79,6 +79,23 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
        :<p>Fais agrandir ta Salle des trophées au poste du vaisseau pour recevoir le modèle personnel.</p>}
       <button disabled={!paidAllowed||!permitAndRank||!displayedTrophy}
        onClick={()=>order({type:'start',modelId:TROPHY_CARRIER_MODEL,loaned:true,route:'trophy-convoy'})}>Emprunter le porteur du clan</button>
+     </section>}
+     {owned&&model.kind==='machine'&&<section className={styles.notice} data-mobility-build-planner>
+       <h4>Plans de préparation de l'engin</h4>
+       <p>Un plan indique les prochains modules à installer. L'atelier conserve le coût, le rang, le permis et les validations du registre d'origine. Une commande installe un seul module.</p>
+       <label>Doctrine du véhicule
+         <select value={buildPlan} disabled={!allowed} onChange={event=>setBuildPlan(event.target.value)} data-mobility-build-select>
+           {MOBILITY_BUILD_PLANS_V1.map(plan=><option key={plan.id} value={plan.id}>{plan.label}</option>)}
+         </select>
+       </label>
+       {(()=>{const proposed=mobilityBuildNextV1(ledger,model.id,buildPlan);if(!proposed)return null;
+         return <div data-mobility-build-next={proposed.next?.module??'none'}>
+           <p>{proposed.next? `Prochaine amélioration : ${MOBILITY_MODULES.find(item=>item.id===proposed.next!.module)?.name} · ${proposed.next.cost} marques.` :
+             proposed.blocked?'Le modèle ne peut pas recevoir le module suivant.':'Configuration cible atteinte avec les modules déjà montés.'}</p>
+           {proposed.next&&<button type="button" disabled={!paidAllowed||save.profile.clanMarks<proposed.next.cost}
+             onClick={()=>order({type:'upgrade',modelId:model.id,module:proposed.next!.module,expectedCost:proposed.next!.cost})}>Installer le prochain module · {proposed.next.cost} marques</button>}
+         </div>;
+       })()}
      </section>}
      {owned&&<section data-mobility-maintenance><h4>Garage · état persistant</h4><p>État {owned.condition.toFixed(1)} % · réserve {owned.energy.toFixed(1)} % · trajet {owned.distance.toFixed(0)} unités de piste</p><div className={styles.actions}>{(['repair','recharge','care']as const).map(type=>{const cost=mobilityServiceQuote(ledger,model.id,type);if((type==='care')!==(model.kind==='mount'))return null;return <button key={type} disabled={!paidAllowed||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type,modelId:model.id,expectedCost:cost!})}>{type==='repair'?'Réparer':type==='recharge'?'Recharger':'Soigner / reposer'}{cost!==null?` · ${cost} marques`:' · inutile'}</button>;})}<button disabled={!canDrive} onClick={()=>order({type:'start',modelId:model.id,loaned:false,...(skimmer?{route:'dunes-crossing'}:carrier?{route:'trophy-convoy'}:{})})}>{skimmer?'Rejoindre la piste des dunes':carrier?'Piloter le porteur personnel':'Sortir sur l’aire'}</button></div>
       {model.kind==='machine'&&<div className={styles.modules}>{MOBILITY_MODULES.map(mod=>{const preview=mobilityUpgradePreview(ledger,model.id,mod.id);const cost=mobilityServiceQuote(ledger,model.id,'upgrade',mod.id);return <article key={mod.id}><strong>{mod.name} · {owned.upgrades[mod.id]}/3</strong><p>{mod.description}</p>{preview&&<div data-upgrade-preview={mod.id}><p className={styles.hint}>Avant → après · état {preview.condition.toFixed(1)} %, sans cargaison</p><dl className={styles.comparison}>{MOBILITY_STAT_LABELS.map(stat=>{const scale='scale' in stat?stat.scale:1;const before=preview.current[stat.key]*scale,after=preview.next[stat.key]*scale;return <div key={stat.key}><dt>{stat.label}</dt><dd>{before.toFixed(stat.decimals)} → <strong>{after.toFixed(stat.decimals)}</strong> {stat.unit}</dd></div>;})}</dl></div>}<button disabled={!paidAllowed||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type:'upgrade',modelId:model.id,module:mod.id,expectedCost:cost!})}>{cost===null?'Niveau maximal':`Installer · ${cost} marques`}</button></article>;})}</div>}
