@@ -10,7 +10,7 @@
 }
 
 .lane {
-  stroke-width: 0.38;
+  stroke-width: 1.65;
   stroke-linecap: round;
   stroke-dasharray: 1.6 1;
   vector-effect: non-scaling-stroke;
@@ -21,7 +21,7 @@
 .lane[data-kind="humaine"] { stroke: #79b9de; }
 .lane[data-kind="sauvage"] { stroke: #e7a46d; stroke-dasharray: 0.6 1.5; }
 .lane[data-kind="interdite"] { stroke: #d97179; stroke-dasharray: 0.3 1.4; }
-.lane[data-selected="true"] { stroke-width: 0.8; opacity: 1; }
+.lane[data-selected="true"] { stroke-width: 2.8; opacity: 1; }
 
 .laneDot {
   fill: #b6e4d7;
@@ -106,4 +106,20 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .radarEcho { animation: none; opacity: 0.35; }
+}
+
+.surveyTag {
+  position: absolute;
+  z-index: 6;
+  bottom: -13px;
+  right: 4px;
+  border: 1px solid rgba(126, 223, 185, 0.7);
+  border-radius: 2px;
+  background: rgba(3, 35, 29, 0.93);
+  padding: 2px 6px;
+  color: #b6f7d8;
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
