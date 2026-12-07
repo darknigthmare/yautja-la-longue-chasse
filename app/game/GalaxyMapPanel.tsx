@@ -347,12 +347,15 @@ export default function GalaxyMapPanel({
     gamepadReadyRef.current = false;
   }, []);
 
+  // A ship docked at a station must not move through the flight simulation.
+  // The station interior's own room/undock controls remain live and saved.
+  const portDockedV6 = !!orbitalLog?.routes.stationPortV6?.active;
   // Keep the same route/position mounted, but never replay controls held before
-  // a dialog, tab switch or window blur. A pad must return to neutral on resume.
+  // a dialog, tab switch, dock or window blur. A pad must return to neutral.
   useLayoutEffect(() => {
-    suspendedRef.current = suspended;
+    suspendedRef.current = suspended || portDockedV6;
     clearFlightInputs();
-  }, [clearFlightInputs, suspended]);
+  }, [clearFlightInputs, suspended, portDockedV6]);
 
   useEffect(() => {
     const onVisibilityChange = () => {
