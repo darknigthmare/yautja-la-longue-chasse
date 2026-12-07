@@ -64,7 +64,11 @@ test("a real countdown failure is not reported as victory", () => {
 });
 
 test("capturing, leaving and failing respect the existing V1 honour contract", () => {
-  const returnDocked = { ...m.prepareBoardingReturnV2(DECKS, 12, "stealth"), status: "docked" };
+  let returnDocked = m.prepareBoardingReturnV2(DECKS, 12, "stealth");
+  for (let i = 0; i < 2000 && returnDocked.status === "running"; i++) {
+    returnDocked = m.stepBoardingEscapeV2(returnDocked, input, 0.1);
+  }
+  assert.equal(returnDocked.status, "docked");
   assert.deepEqual(m.resolveBoardingDepartureV2(base, "claim", "stealth", returnDocked),
     { outcome: "captured", dishonour: 2, approach: "stealth", shipFate: "prize", returnedToAirlock: true });
   assert.deepEqual(m.resolveBoardingDepartureV2(base, "leave", "assault", returnDocked),
@@ -125,4 +129,14 @@ test("security sentry respects cloak and still damages an uncloaked hunter", () 
   assert.equal(unmasked.integrity, 78);
   assert.equal(masked.integrity, 100);
   assert.equal(masked.cloaked, true);
+});
+
+test("a forged docked flag cannot skip the return route or mint a captured ship", () => {
+  const planned = m.prepareBoardingReturnV2(DECKS, 15, "stealth");
+  assert.equal(m.boardingEscapeDockedV2({ ...planned, status: "docked" }), false);
+  assert.throws(() => m.resolveBoardingDepartureV2(base, "claim", "stealth",
+    { ...planned, status: "docked" }));
+  const sabotage = m.prepareBoardingEscapeV2(DECKS, 2, "charges", "assault");
+  assert.throws(() => m.resolveBoardingDepartureV2(base, "sabotage", "assault",
+    { ...sabotage, status: "docked" }));
 });

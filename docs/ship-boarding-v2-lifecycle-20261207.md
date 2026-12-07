@@ -158,3 +158,10 @@ compris au passage en arrière-plan. Un retour d'onglet n'inflige plus
 de dégâts par saut de temps. La pause ne change pas le résultat
 ni le règlement de mission. La tourelle n'est plus prise à tort
 pour une porte à forcer.
+
+## Admission stricte V2.7 — aucun gain pour un SAS non atteint
+
+Le résultat de mission vérifie maintenant la progression physique jusqu'à
+la dernière unité du parcours, la validité des bornes de route et un chasseur
+vivant. Un simple `status: "docked"` fabriqué ou transmis trop tôt ne suffit
+plus à enregistrer une capture ou destruction. Test négatif dédié.

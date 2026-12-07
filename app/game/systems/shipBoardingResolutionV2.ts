@@ -210,6 +210,17 @@ export function stepBoardingEscapeV2(
   return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked, event };
 }
 
+/** A return is confirmed only at the physical final airlock on the authored
+ * reversed route. A status flag alone must not mint a ship or an escape. */
+export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {
+  const end = state.route.at(-1);
+  return state.status === "docked" && Number.isFinite(state.distance) && state.distance > 0 &&
+    Number.isFinite(state.progress) && state.progress >= state.distance &&
+    Number.isFinite(state.integrity) && state.integrity > 0 &&
+    Number.isFinite(state.secondsLeft) && state.secondsLeft >= 0 &&
+    state.route[0]?.from === 0 && end?.to === state.distance;
+}
+
 /**
  * The old success result 'captured' is kept for unmodified V1 callers.
  * V2 intentionally distinguishes a captured prize, an intact ship left behind,
@@ -221,22 +232,24 @@ export function resolveBoardingDepartureV2(
 ): ShipBoardingResultV1 {
   if (base.outcome !== "captured") return { ...base, approach };
   if (departure === "claim" || departure === "leave") {
-    if (!escape || escape.mission !== "return" || escape.status !== "docked") {
+    if (!escape || escape.mission !== "return" || !boardingEscapeDockedV2(escape)) {
       throw new Error("A normal departure requires a completed return to the original airlock.");
     }
     if (departure === "claim") return { ...base, approach, shipFate: "prize", returnedToAirlock: true };
     return { ...base, outcome: "extracted", approach, shipFate: "spared", returnedToAirlock: true };
   }
-  if (!escape || escape.mission !== "sabotage" || escape.method === "none" || escape.status === "running") {
+  if (!escape || escape.mission !== "sabotage" || escape.method === "none" || escape.status === "running" ||
+    (escape.status === "docked" && !boardingEscapeDockedV2(escape))) {
     throw new Error("Cannot settle an unfinished reactor escape.");
   }
+  const returnedToAirlock = boardingEscapeDockedV2(escape);
   return {
-    ...base, outcome: escape.status === "docked" ? "destroyed" : "lost",
+    ...base, outcome: returnedToAirlock ? "destroyed" : "lost",
     approach,
-    shipFate: escape.status === "docked" || escape.secondsLeft <= 0 ? "destroyed" : "undetermined",
+    shipFate: returnedToAirlock || escape.secondsLeft <= 0 ? "destroyed" : "undetermined",
     sabotageMethod: escape.method,
     escapeSeconds: Math.round(escape.secondsTotal - escape.secondsLeft),
     escapeIntegrity: escape.integrity,
-    returnedToAirlock: escape.status === "docked",
+    returnedToAirlock,
   };
 }
