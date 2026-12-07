@@ -106,7 +106,7 @@ test("R3 prey contact cannot create a record without real encounter or live woun
 const canvasSource=await readFile(new URL("../app/game/HuntCanvas.tsx",import.meta.url),"utf8");
 const nativeBuild=await buildInput(
   canvasSource.replace("export default function HuntCanvas","function HuntCanvas")+"\n"+
-  'export {makeGameState,updateBoss,updateObjectiveFlow,orderHuntRetreatV1,resultFor,restoreCheckpoint,captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint};\n'+
+  'export {makeGameState,damageEnemy,updateBoss,updateObjectiveFlow,orderHuntRetreatV1,resultFor,restoreCheckpoint,captureCheckpoint,serializeActiveHuntCheckpoint,deserializeActiveHuntCheckpoint};\n'+
   'export {defaultSave,applyMissionResult,normalizeSave} from "./save";\n'+
   'export {MISSION_BY_ID} from "./data";',
   gameDir,fileURLToPath(new URL("../app/game/HuntCanvas.tsx",import.meta.url)));
@@ -208,4 +208,29 @@ test("R3 native unclaimed Apex remains dead on next attempt and does not die twi
   assert.equal(next.state.boss.active,true);
   assert.equal(next.state.boss.alive,false);
   assert.ok(next.state.completedObjectives.has(next.mission.objectives.find(x=>x.kind==="boss").id));
+});
+
+
+test("R3 lethal interception cancels a real flight and retains the trophy rite", () => {
+  const f=fixture();
+  f.state.phase="target"; f.state.boss.active=true;
+  f.state.boss.health=.18*f.state.boss.maxHealth;
+  f.state.preyReengagedV1=true;
+  game.updateBoss(f.state,f.mission,"hunter",.05);
+  assert.equal(f.state.preyFlightV1.phase,"warning");
+  game.damageEnemy(f.state,f.mission,f.state.boss,f.state.boss.health+20,"melee");
+  assert.equal(f.state.boss.alive,false);
+  assert.equal(f.state.phase,"trophy");
+  assert.equal(f.state.preyFlightV1,null);
+  assert.equal(f.state.retreatRequestedV1,false);
+  assert.equal(f.state.dropShip,null);
+});
+
+test("R3 never overwrites cinematic boss identities with an unreviewed continuity record", () => {
+  const f=fixture("volcano-bad-blood");
+  f.state.phase="target"; f.state.boss.active=true;
+  f.state.boss.health=.17*f.state.boss.maxHealth;
+  assert.equal(game.orderHuntRetreatV1(f.state),null);
+  f.state.dropShip.phase="complete";
+  assert.equal(game.resultFor(f.state,f.mission,"hunter","abandoned").preyContinuityV1,undefined);
 });
