@@ -4,6 +4,8 @@
 import { memo, useId, useMemo, useState } from 'react';
 import type { SaveGame } from './types';
 import { shipForId, type ShipId } from './shipCatalogue';
+import HunterRigPreview from './HunterRigPreview';
+import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1, isAcolyteCandidateV1 } from './systems/acolyteProfilesV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
@@ -151,6 +153,7 @@ function ResidentCard({ definition, member, state, controlled, site, ready, atDo
   const [destination, setDestination] = useState(site === 'clan' ? 'clan' : `personal:${controlled.selectedShipId}`);
   const selectId = useId();
   const { save, ownedShipIds } = controlled;
+  const cadet = acolyteProfileV1(definition.id);
   const availability = member ? companionResidenceAvailability(save, member) : definition.source === 'triad'
     ? save.expeditionRoster?.members.find(entry => entry.id === definition.id)?.availability ?? 'missing' : 'ready';
   const oldTriad = definition.source === 'triad' ? save.expeditionRoster?.members.find(entry => entry.id === definition.id) : null;
@@ -165,6 +168,14 @@ function ResidentCard({ definition, member, state, controlled, site, ready, atDo
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
     <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
+    {cadet && <>
+      <figure className={styles.preview} data-companion-acolyte-rig={cadet.id}>
+        <HunterRigPreview appearance={acolyteAppearanceV1(cadet.id)} {...acolyteLoadoutV1(cadet.id)}
+          size={148} pose="idle" phase={0} speed={0} facing={1} label={cadet.name} />
+        <figcaption>{cadet.discipline} · rig jeune Yautja natif · équipement d'apprentissage</figcaption>
+      </figure>
+      <p className={styles.hint} data-acolyte-loyalty-design={cadet.loyaltyArcId}>Trois épreuves d'accueil avant l'accord ; ses six missions de loyauté personnelles restent à développer. La réserve et l'alcôve sont réelles, pas le déploiement au combat.</p>
+    </>}
     {art && member?.relation === 'active' && <figure className={styles.preview}><img src={art.src} alt={definition.moduleLabel} loading="lazy" decoding="async" width={art.sourceWidth} height={art.sourceHeight} /><figcaption>{definition.moduleLabel} · installation confirmée</figcaption></figure>}
     <p className={styles.hint}>{definition.fieldReady ? 'La triade utilise ses partenaires réellement disponibles et affectés à la coque de départ.' : 'Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.'}</p>
     {availability === 'recovering' && <button type="button" onClick={() => navigate(site === 'personal' ? 'medical-bay' : 'soins')}>Rejoindre les soins</button>}
