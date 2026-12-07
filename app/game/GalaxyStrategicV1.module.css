@@ -243,3 +243,18 @@
 }
 
 @media (prefers-reduced-motion: reduce) { .trafficMarker { transition: none; } }
+
+
+.stationRecon {
+  display: grid;
+  gap: 7px;
+  max-width: 700px;
+  padding: 11px 13px;
+  border: 1px solid rgba(135, 222, 189, 0.4);
+  border-radius: 4px;
+  background: linear-gradient(110deg, rgba(4, 25, 30, .92), rgba(15, 41, 39, .87));
+}
+.stationRecon h3 { font-size: .88rem; color: #eddda8; margin: 0; }
+.stationRecon p { margin: 0; line-height: 1.5; font-size: .77rem; }
+.stationRecon .trafficActions { display: flex; flex-wrap: wrap; gap: 7px; }
+.stationRecon .surveyButton { min-height: 42px; }
