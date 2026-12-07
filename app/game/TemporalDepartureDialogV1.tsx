@@ -16,7 +16,12 @@ export default function TemporalDepartureDialogV1({
   onConfirm:()=>void;
 }) {
   const cancel=useRef<HTMLButtonElement>(null);
-  useEffect(()=>{ cancel.current?.focus(); },[]);
+  const confirm=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{
+    const previous=document.activeElement instanceof HTMLElement?document.activeElement:null;
+    cancel.current?.focus({preventScroll:true});
+    return ()=>{if(previous?.isConnected)previous.focus({preventScroll:true});};
+  },[]);
   const next=warning.afterYear>warning.beforeYear
     ? `de ${warning.beforeYear} à ${warning.afterYear}`
     : `en ${warning.afterYear} (un ancien équipage n'a pas encore été réconcilié)`;
@@ -26,7 +31,19 @@ export default function TemporalDepartureDialogV1({
     <section role="alertdialog" aria-modal="true"
       aria-labelledby="temporal-departure-title"
       aria-describedby="temporal-departure-description"
-      onKeyDown={event=>{if(event.key==="Escape"){event.stopPropagation();if(!disabled)onCancel();}}}
+      onKeyDown={event=>{
+        if(event.key==="Escape"){
+          event.preventDefault();event.stopPropagation();if(!disabled)onCancel();
+        }
+        if(event.key==="Tab"&&!disabled){
+          // The irreversible choice traps keyboard focus inside its dialog.
+          event.preventDefault();event.stopPropagation();
+          const target=event.shiftKey
+            ? (document.activeElement===cancel.current?confirm.current:cancel.current)
+            : (document.activeElement===confirm.current?cancel.current:confirm.current);
+          target?.focus({preventScroll:true});
+        }
+      }}
       style={{width:"min(100%,760px)",maxHeight:"94vh",overflow:"auto",background:"#14242a",color:"#e6e6d5",
         border:"2px solid #b58954",borderRadius:12,padding:24,boxShadow:"0 15px 60px rgba(0,0,0,.65)"}}>
       <p style={{marginTop:0,color:"#d5b16e",fontWeight:700}}>ALERTE DE CONTINUITÉ · AVANT VALIDATION</p>
@@ -79,7 +96,7 @@ export default function TemporalDepartureDialogV1({
       <div style={{display:"flex",flexWrap:"wrap",gap:12,justifyContent:"flex-end"}}>
         <button ref={cancel} type="button" disabled={disabled} data-temporal-cancel
           onClick={onCancel}>Annuler · garder mes compagnons</button>
-        <button type="button" disabled={disabled} data-temporal-confirm
+        <button ref={confirm} type="button" disabled={disabled} data-temporal-confirm
           onClick={onConfirm} style={{background:"#8b5534",color:"#fff",fontWeight:700,borderRadius:6,padding:"8px 14px"}}>
           {trigger==="route"?"Confirmer le départ du vaisseau":
             trigger==="arrival"?"Confirmer cette arrivée historique":"Confirmer le saut et le rang"}
