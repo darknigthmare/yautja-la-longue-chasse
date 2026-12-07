@@ -1,0 +1,192 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import type { ShipInteriorPlanV5 } from "./systems/shipInteriorPlanV5";
+import {
+  createShipEscapeV9, shipEscapeGatesV9, shipEscapeGuardPositionsV9,
+  stepShipEscapeV9, type ShipBoardingApproachV9, type ShipEscapeStateV9,
+} from "./systems/shipBoardingEscapeV9";
+import styles from "./ShipBoardingEscapeV9.module.css";
+
+type Phase = "escape" | "detonation" | "failed";
+const keys = ["left","right","sprint","interact"] as const;
+type Key = typeof keys[number];
+
+/**
+ * Actual sideways return through the generated enemy ship after sabotaging
+ * its reactor. The clock, guards, alarm, hull breaches, pressure, override
+ * panels and health belong to pure V9 rules; this is only their live viewport.
+ * Post-escape cinematic is original code art, not footage from any film.
+ */
+export default function ShipBoardingEscapeV9({
+  plan,approach,onComplete,reducedMotion=false,
+}:{
+  plan:ShipInteriorPlanV5;
+  approach:ShipBoardingApproachV9;
+  onComplete:(result:{escaped:boolean;secondsLeft:number;alarmCount:number})=>void;
+  reducedMotion?:boolean;
+}){
+  const [game,setGame]=useState<ShipEscapeStateV9>(()=>createShipEscapeV9(plan,approach));
+  const gameRef=useRef(game);
+  const [phase,setPhase]=useState<Phase>("escape");
+  const phaseRef=useRef<Phase>("escape");
+  const [warning,setWarning]=useState<string|null>(null);
+  const [finishedCinema,setFinishedCinema]=useState(false);
+  const filmClock=useRef(0);
+  const input=useRef<Record<Key,boolean>>({left:false,right:false,sprint:false,interact:false});
+  const root=useRef<HTMLElement>(null);
+  const stage=useRef<HTMLDivElement>(null);
+  const [viewport,setViewport]=useState(920);
+  const reported=useRef(false);
+  useEffect(()=>{
+    root.current?.focus({preventScroll:true});
+    const measure=()=>setViewport(Math.max(320,stage.current?.clientWidth??920));
+    measure();window.addEventListener("resize",measure);
+    return ()=>window.removeEventListener("resize",measure);
+  },[]);
+  const report=useCallback((escaped:boolean)=>{
+    if(reported.current)return;
+    reported.current=true;
+    onComplete({escaped,secondsLeft:escaped?Math.round(gameRef.current.secondsLeft*10)/10:0,
+      alarmCount:gameRef.current.alarmCount});
+  },[onComplete]);
+  useEffect(()=>{
+    let frame=0,last=0;
+    const advance=(now:number)=>{
+      const dt=last?Math.min(.08,(now-last)/1000):0;
+      last=now;
+      if(phaseRef.current==="escape"&&dt>0){
+        const pad=typeof navigator!=="undefined"?navigator.getGamepads?.()[0]:null;
+        let move=Number(input.current.right)-Number(input.current.left);
+        if(pad?.connected){
+          const stick=pad.axes[0]??0;
+          if(Math.abs(stick)>.3)move=stick;
+        }
+        const sprint=input.current.sprint||!!pad?.buttons[7]?.pressed;
+        const interact=input.current.interact||!!pad?.buttons[0]?.pressed;
+        const result=stepShipEscapeV9(gameRef.current,{move,sprint,interact},dt,plan);
+        gameRef.current=result.state;
+        setGame(result.state);
+        setWarning(result.warning);
+        if(result.completed){
+          phaseRef.current=result.state.status==="escaped"?"detonation":"failed";
+          setPhase(phaseRef.current);
+          input.current={left:false,right:false,sprint:false,interact:false};
+        }
+      }else if(phaseRef.current==="detonation"){
+        filmClock.current=Math.min(4.5,filmClock.current+dt);
+        if(filmClock.current>=4.5)setFinishedCinema(true);
+      }
+      frame=requestAnimationFrame(advance);
+    };
+    frame=requestAnimationFrame(advance);
+    return ()=>cancelAnimationFrame(frame);
+  },[plan]);
+  const keyOf=(raw:string):Key|null=>{
+    const k=raw.toLowerCase();
+    if(["arrowleft","q","a"].includes(k))return "left";
+    if(["arrowright","d"].includes(k))return "right";
+    if(k==="shift")return "sprint";
+    if(["e","enter"," "].includes(k))return "interact";
+    return null;
+  };
+  const setControl=(name:Key,pressed:boolean)=>{input.current[name]=pressed;};
+  const cameraX=Math.max(0,Math.min(Math.max(0,plan.width-viewport),game.x-viewport*.37));
+  const gates=shipEscapeGatesV9(plan);
+  const guards=shipEscapeGuardPositionsV9(plan,game.elapsed);
+
+  return <section ref={root} tabIndex={0} className={styles.root}
+    data-ship-escape-v9={phase} data-approach={approach}
+    onKeyDown={event=>{const key=keyOf(event.key);if(!key)return;
+      event.preventDefault();event.stopPropagation();setControl(key,true);}}
+    onKeyUp={event=>{const key=keyOf(event.key);if(!key)return;
+      event.preventDefault();event.stopPropagation();setControl(key,false);}}
+    onBlur={()=>{input.current={left:false,right:false,sprint:false,interact:false};}}>
+    <header className={styles.header}>
+      <strong>{phase==="escape"?"SABOTAGE — ÉVACUATION DU NAVIRE":
+        phase==="detonation"?"EXTRACTION CONFIRMÉE":"ÉVACUATION ÉCHOUÉE"}</strong>
+      <span>{approach==="furtif"?"Approche discrète":"Assaut frontal"}
+        {phase==="escape"?" · T−"+Math.ceil(game.secondsLeft)+"s":""}</span>
+    </header>
+    {phase==="escape"&&<>
+      <div className={styles.status} aria-live="off">
+        <span>Réacteur T−{Math.ceil(game.secondsLeft)} s</span>
+        <span>Intégrité {Math.ceil(game.health)}%</span>
+        <span>Alerte {Math.ceil(game.alarm)}%</span>
+        <span>Endurance {Math.ceil(game.stamina)}%</span>
+      </div>
+      <div ref={stage} className={styles.stage} role="img"
+        aria-label="Coursives du navire saboté : retour en deux dimensions au sas de la navette vers la gauche.">
+        <div className={styles.world} style={{width:plan.width,
+          transform:"translateX(-"+cameraX+"px)"}}>
+          {plan.rooms.map(room=><div key={room.id} className={styles.room}
+            data-room={room.kind} data-pressure={room.atmosphere}
+            style={{left:room.startX,width:room.width}}>
+            <span className={styles.roomTitle}>{room.title}</span>
+            <span className={styles.roomDetail}>{room.deckLevel} // {room.atmosphere}</span>
+          </div>)}
+          <div className={styles.shuttle} style={{left:game.shuttleX-50}}>
+            <span>◀ TON VAISSEAU</span>
+          </div>
+          {gates.filter(gate=>!game.openedGateIds.includes(gate.id)).map(gate=>
+            <div className={styles.gate} key={gate.id} data-escape-gate={gate.id}
+              style={{left:gate.x-13}}>
+              <span>SAS</span>
+              <i style={{height:(game.activeGateId===gate.id?
+                game.overrideSeconds/gate.overrideSeconds:0)*100+"%"}}/>
+            </div>)}
+          {guards.map((x,i)=><div className={styles.guard} key={i}
+            style={{left:x}} aria-hidden="true"><span/><i/></div>)}
+          <div className={styles.yautja} style={{left:game.x}}
+            data-running={game.stamina<99} aria-hidden="true">
+            <span className={styles.head}/><span className={styles.torso}/>
+            <span className={styles.legs}/>
+          </div>
+        </div>
+      </div>
+      <p className={styles.help}>Rejoins ta navette à gauche, avant la destruction. ←/→ ou Q/D : marcher.
+        Maj / gâchette : sprinter. Maintiens E / A près d’un sas pour le déverrouiller.
+        Les gardes, les fuites et la surcharge infligent des dégâts.</p>
+      <div className={styles.controls}>
+        {keys.map(name=><button type="button" key={name}
+          aria-label={{left:"Marcher vers la gauche",right:"Marcher vers la droite",
+            sprint:"Courir",interact:"Déverrouiller le sas"}[name]}
+          onPointerDown={event=>{event.currentTarget.setPointerCapture(event.pointerId);
+            setControl(name,true);root.current?.focus({preventScroll:true});}}
+          onPointerUp={()=>setControl(name,false)}
+          onPointerCancel={()=>setControl(name,false)}
+          onLostPointerCapture={()=>setControl(name,false)}>
+          {{left:"←",right:"→",sprint:"SPRINT",interact:"SAS"}[name]}
+        </button>)}
+      </div>
+      {warning&&<p className={styles.warning} role="status">{warning}</p>}
+      <progress className={styles.timer} value={game.secondsLeft} max={game.totalSeconds}
+        aria-label="Compte à rebours avant l'explosion"/>
+    </>}
+    {phase==="detonation"&&<div className={styles.cinematic}
+      data-boarding-explosion-v9 data-reduced-motion={reducedMotion}>
+      <div className={styles.stars}/>
+      <div className={styles.enemyShip}><span className={styles.bridge}/></div>
+      <div className={styles.blast}/>
+      <div className={styles.playerShuttle}/>
+      <div className={styles.cinematicCaption}>DÉTONATION CONFIRMÉE · LA NAVETTE QUITTE LA ZONE</div>
+      <div className={styles.ending}>
+        <p>Le navire ennemi se disloque. Tu t'es extrait à bord de ta navette avant l'onde de choc.
+          Aucun vaisseau adverse n'est attribué au joueur.</p>
+        <button type="button" data-ship-escape-v9-success
+          disabled={!finishedCinema} onClick={()=>report(true)}>
+          {finishedCinema?"Regagner le vaisseau personnel":"Explosion en cours…"}
+        </button>
+      </div>
+    </div>}
+    {phase==="failed"&&<div className={styles.failure}>
+      <h2>{game.status==="expired"?"La surcharge s'est déclenchée avant le retour":
+        "Le chasseur a succombé dans les coursives"}</h2>
+      <p>La perte du navire ne peut pas être enregistrée comme une victoire.
+        Le rapport de mission doit refléter l'évacuation manquée.</p>
+      <button type="button" data-ship-escape-v9-failed onClick={()=>report(false)}>
+        Consigner la perte de bord
+      </button>
+    </div>}
+  </section>;
+}
