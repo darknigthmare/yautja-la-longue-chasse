@@ -6,6 +6,7 @@ import { stationServicesInRoomV7, stationServiceInReachV7 } from "./systems/stat
 import {
   stationWalkSpawnV7, stationWalkStepV7, stationRoomDoorsV7,
   stationRoomObstaclesV7, stationWalkCanEnterV7, stationWalkNearV7,
+  stationWalkRouteV7, STATION_INTERIOR_BOUNDS_V7,
   type StationWalkPointV7,
 } from "./systems/stationInteriorTraversalV7";
 import styles from "./StationInteriorTraverseV7.module.css";
@@ -27,6 +28,8 @@ export default function StationInteriorTraverseV7({
 }) {
   const [position,setPosition]=useState<StationWalkPointV7>(stationWalkSpawnV7);
   const [facing,setFacing]=useState<"left"|"right">("right");
+  const [guidance,setGuidance]=useState<string|null>(null);
+  const autoRoute=useRef<StationWalkPointV7[]>([]);
   const keys=useRef(new Set<string>());
   const stage=useRef<HTMLDivElement>(null);
   const counterPrevious=useRef(false);
@@ -39,6 +42,8 @@ export default function StationInteriorTraverseV7({
     setPosition(start);
     onPositionChange?.(start);
     keys.current.clear();
+    autoRoute.current=[];
+    setGuidance(null);
     counterPrevious.current=false;
     onCounterNearChange?.(false);
     servicesPrevious.current="";
@@ -60,9 +65,28 @@ export default function StationInteriorTraverseV7({
         if(Math.abs(dy)>.25)y=dy;
       }
       if(x!==0||y!==0){
+        autoRoute.current=[];
         setPosition(previous=>stationWalkStepV7(previous,{x,y},dt,obstacles));
         if(x<-.15)setFacing("left");
         if(x>.15)setFacing("right");
+      } else if(autoRoute.current.length){
+        setPosition(previous=>{
+          const next=autoRoute.current[0];
+          if(!next)return previous;
+          const dx=next.x-previous.x,dy=next.y-previous.y;
+          const distance=Math.hypot(dx,dy);
+          if(distance<3){
+            autoRoute.current.shift();
+            return previous;
+          }
+          const duration=Math.min(dt,distance/STATION_INTERIOR_BOUNDS_V7.speed);
+          const moved=stationWalkStepV7(previous,{x:dx,y:dy},duration,obstacles);
+          if(Math.hypot(moved.x-next.x,moved.y-next.y)<3)
+            autoRoute.current.shift();
+          if(dx<-.15)setFacing("left");
+          if(dx>.15)setFacing("right");
+          return moved;
+        });
       }
       frame=requestAnimationFrame(animate);
     };
@@ -94,10 +118,28 @@ export default function StationInteriorTraverseV7({
   };
   const pointer=(movement:"up"|"down"|"left"|"right",pressed:boolean)=>{
     if(disabled)return;
-    if(pressed)keys.current.add(movement);else keys.current.delete(movement);
+    if(pressed){keys.current.add(movement);autoRoute.current=[];setGuidance(null);}
+    else keys.current.delete(movement);
   };
   const reachable=(target:StationRoomV6)=>
     !disabled&&stationWalkCanEnterV7(room,target,position,rooms);
+  const useDoor=(target:StationRoomV6)=>{
+    if(disabled)return;
+    if(reachable(target)){
+      autoRoute.current=[];
+      setGuidance(null);
+      onEnterRoom(target);
+      return;
+    }
+    const door=doors.find(item=>item.target===target);
+    if(!door)return;
+    const route=stationWalkRouteV7(position,door,obstacles);
+    autoRoute.current=route;
+    setGuidance(route.length
+      ? "Approche assistée vers "+door.label+" ; confirme l'entrée au sas une fois à portée."
+      : "Aucun trajet praticable vers ce passage ; déplace-toi manuellement.");
+    stage.current?.focus({preventScroll:true});
+  };
 
   return <section className={styles.root} data-station-walk-v7={room.id}>
     <div ref={stage} className={styles.stage} tabIndex={0} role="group"
@@ -107,6 +149,8 @@ export default function StationInteriorTraverseV7({
         if(!direction||disabled)return;
         event.preventDefault();event.stopPropagation();
         keys.current.add(direction);
+        autoRoute.current=[];
+        setGuidance(null);
       }}
       onKeyUp={event=>{
         const direction=parseKey(event.key);
@@ -128,9 +172,9 @@ export default function StationInteriorTraverseV7({
         {doors.map(door=><button key={door.target} type="button"
           data-stage-door={door.target} className={styles.door}
           style={{left:(door.x/720*100)+"%",top:(door.y/400*100)+"%"}}
-          aria-label={"Accéder à "+door.label}
-          disabled={!reachable(door.target)}
-          onClick={()=>{if(reachable(door.target))onEnterRoom(door.target);}}>
+          aria-label={(reachable(door.target)?"Entrer dans ":"Marcher vers ")+door.label}
+          disabled={disabled}
+          onClick={()=>useDoor(door.target)}>
           <span className={styles.doorGlyph}>◈</span>
           <span className={styles.doorLabel}>{door.label}</span>
         </button>)}
@@ -154,7 +198,9 @@ export default function StationInteriorTraverseV7({
       </div>
     </div>
     <p className={styles.help}>Déplace le Yautja avec les flèches, ZQSD/WASD, une manette ou les commandes tactiles.
-      Approche une porte avant d'entrer. La position exacte dans la pièce n'est pas un nouveau checkpoint de campagne.</p>
+      Approche une porte avant d'entrer. Tu peux aussi toucher son nom pour marcher jusqu'à elle,
+      puis confirmer l'entrée. La position exacte n'est pas un checkpoint de campagne.</p>
+    {guidance&&<p className={styles.guidance} role="status">{guidance}</p>
     <div className={styles.controls} aria-label="Déplacement à pied dans la station">
       {(["left","up","down","right"] as const).map(direction=><button key={direction}
         type="button" disabled={disabled}
@@ -167,10 +213,10 @@ export default function StationInteriorTraverseV7({
       </button>)}
     </div>
     <div className={styles.accessibleDoors} aria-label="Portes et distances du compartiment">
-      {doors.map(door=><button key={door.target} type="button" disabled={!reachable(door.target)}
+      {doors.map(door=><button key={door.target} type="button" disabled={disabled}
         data-walk-door={door.target}
-        onClick={()=>{if(reachable(door.target))onEnterRoom(door.target);}}>
-        {door.label} · {reachable(door.target)?"Entrer":"Approche requise"}
+        onClick={()=>useDoor(door.target)}>
+        {door.label} · {reachable(door.target)?"Entrer":"Approcher"}
       </button>)}
     </div>
   </section>;
