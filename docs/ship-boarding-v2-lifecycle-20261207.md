@@ -403,3 +403,52 @@ sauvegarde de combat en cours de `HuntCanvas` avant la phase d'évasion.
 - À valider dans un vrai navigateur : chargement après coupure pendant
   l'armement, fermeture du sas, reprise avec manette, deux onglets,
   échec d'écriture locale et déploiement sans assets de film.
+
+## V5.1 — contre-ordre physique au réacteur (lot codé, CI et navigateur à qualifier)
+
+Une surcharge déjà armée ne peut pas être effacée par le bouton « Renoncer » :
+l'issue ne change que si le chasseur **revient à la console d'origine**,
+s'arrête, puis maintient **R / Y / tactile pendant 5,5 s sans interruption**.
+La manœuvre est traitée par le moteur déterministe avec le **compte à rebours
+toujours actif**. S'éloigner, bouger ou relâcher la commande remet
+le progrès du désarmement à zéro ; une détonation pendant la manœuvre reste
+un échec réel. Le contrôle distinct de l'interaction E/A évite de
+désamorcer accidentellement pendant une fuite en maintenant la touche
+d'ouverture des portes.
+
+Une fois l'opération achevée, le mode passe de `sabotage` à `return`.
+Les zones créées uniquement par l'armement sont supprimées et aucun
+trophée de destruction n'est crédité, mais les blessures, énergie,
+oxygène, position, acteurs survivants et portes forcées sont conservés.
+Le trajet inverse, le sas, le désamarrage et la distance de sécurité
+restent obligatoires. On ne peut pas transformer cette manœuvre en
+« prise confirmée » : c'est un départ coque épargnée.
+
+La preuve `reactorDisarmedV5` et le temps de maintien
+`disarmHoldSecondsV5` sont des champs facultatifs, compatibles avec
+les anciennes sauvegardes V4. La transition du point de reprise
+`sabotage` → `leave` depuis un réacteur armé exige le maintien complet
+et ne permet pas de faire disparaître arbitrairement les autres progrès
+irréversibles. Cette preuve est **un état de gameplay local**, pas une
+autorité cryptographique contre un joueur modifiant ses archives.
+
+Tests Node ajoutés : désarmement manuel complet, interruption,
+impossibilité à distance, expiration du compte à rebours, sortie
+sans explosion, absence de prise inventée, import/refus des checkpoints
+corrompus. **Ces tests sont écrits, pas encore déclarés réussis par CI.**
+Vérifier aussi clavier/manette/tactile, annonce du changement de
+mission, recharge en cours de maintien et absence de double résultat
+en navigateur réel.
+
+## Suites encore ouvertes : pas de faux « terminé »
+
+Le contre-ordre au réacteur ne constitue ni des captifs sauvés,
+ni une capture effective de la coque, ni une IA de pont persistante.
+Le registre `shipBoardingJournalV2` conserve le sort final épargné
+mais ne possède pas encore d'événement détaillé distinct de désarmement.
+La fiche de production V5 doit continuer avec des acteurs **sourcés
+depuis l'instance réelle du vaisseau**, le déploiement d'acolytes
+autorisé par le roster de campagne, les ascenseurs et collisions du
+même `HuntCanvas`, les épaves et remorqueurs persistants, les
+droits de prise avec équipage assigné, puis les sprites et
+cinématiques 1:1 soumis à revue artistique.
