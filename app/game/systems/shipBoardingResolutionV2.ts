@@ -44,6 +44,12 @@ export interface BoardingEscapeStateV2 {
   method: BoardingSabotageV2 | "none";
   /** Normal extraction never invents a reactor countdown. */
   mission: "sabotage" | "return";
+  /** The player must reach the actual engine/bridge console and arm it
+   * before the explosion countdown can begin. */
+  sabotageArmed: boolean;
+  armingAt: number;
+  armingSeconds: number;
+  armingRequiredSeconds: number;
   route: readonly BoardingEscapeDeckV2[];
   hazards: readonly BoardingEscapeHazardV2[];
   /** A subset of the *actual* living hostiles, reverse-registered onto the
@@ -143,6 +149,12 @@ export function prepareBoardingEscapeV2(
   };
   const secondsTotal = Math.ceil((48 + distance / 360 * 1.6) * methodFactor[method] +
     (approach === "stealth" ? 8 : 0));
+  const commandDeck = route.find(deck => deck.kind === "engine-room" || deck.kind === "bridge");
+  if (!commandDeck) throw new Error("Sabotage requires an authored engine or bridge deck.");
+  const armingAt = Math.round((commandDeck.from + commandDeck.to) / 2);
+  const armingRequiredSeconds: Record<BoardingSabotageV2, number> = {
+    overload: 2.2, charges: 3.8, delayed: 3.2,
+  };
   // A return contact exists ONLY if this exact enemy was alive, active and
   // physically at this position when HuntCanvas concluded the mission.
   // Limit confrontations for legibility and performance; never duplicate IDs.
@@ -169,10 +181,12 @@ export function prepareBoardingEscapeV2(
     ? clamp(Math.round(vitals.energy / vitals.maxEnergy * 100), 0, 100) : 100;
   return {
     status: "running", approach, method, mission: "sabotage", route, hazards, contacts, cleared: [],
+    sabotageArmed: false, armingAt, armingSeconds: 0,
+    armingRequiredSeconds: armingRequiredSeconds[method],
     distance, progress: 0, integrity, energyPercent, cloaked: false,
     hostileAlerts: Math.max(0, Math.min(10000, Math.floor(hostileAlerts) || 0)), cuttingSeconds: 0,
     secondsTotal, secondsLeft: secondsTotal,
-    event: "La surcharge est armée. Rejoins le sas où attend ton navire.",
+    event: "Rejoins la console réelle des machines pour armer le sabotage. Le compte à rebours n'a pas commencé.",
   };
 }
 
@@ -190,6 +204,7 @@ export function prepareBoardingReturnV2(
   const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals, survivors);
   return {
     ...planned, mission: "return", method: "none", secondsTotal: 0, secondsLeft: 0,
+    sabotageArmed: false, armingAt: 0, armingSeconds: 0, armingRequiredSeconds: 0,
     hazards: (approach === "assault" || hostileAlerts > 0)
       ? planned.hazards.filter(hazard => hazard.kind === "security" || hazard.kind === "bulkhead" || hazard.kind === "sentry") : [],
     event: "La chasse est accomplie. Retraverse les ponts et rejoins le sas d'amarrage.",
@@ -209,8 +224,9 @@ export function stepBoardingEscapeV2(
 ): BoardingEscapeStateV2 {
   if (state.status !== "running" || !Number.isFinite(rawDt) || rawDt <= 0) return state;
   const dt = Math.min(rawDt, 0.15);
-  const secondsLeft = state.mission === "sabotage" ? Math.max(0, state.secondsLeft - dt) : 0;
-  if (state.mission === "sabotage" && secondsLeft === 0) return { ...state, status: "lost", secondsLeft: 0,
+  const secondsLeft = state.mission === "sabotage" && state.sabotageArmed ?
+    Math.max(0, state.secondsLeft - dt) : state.mission === "sabotage" ? state.secondsLeft : 0;
+  if (state.mission === "sabotage" && state.sabotageArmed && secondsLeft === 0) return { ...state, status: "lost", secondsLeft: 0,
     event: "La coque cède avant l'extraction. Liaison avec le navire perdue." };
   const direction = (input.forward ? 1 : 0) - (input.backward ? 1 : 0);
   const speed = input.sprint ? 365 : 235;
@@ -285,11 +301,29 @@ export function stepBoardingEscapeV2(
     }
     break;
   }
+  let sabotageArmed = state.sabotageArmed;
+  let armingSeconds = state.armingSeconds;
+  if (state.mission === "sabotage" && !sabotageArmed) {
+    const target = state.armingAt - 24;
+    if (progress >= target) {
+      progress = Math.min(progress, target);
+      if (input.interact && state.progress >= target - 48) {
+        armingSeconds = Math.min(state.armingRequiredSeconds, armingSeconds + dt);
+        if (armingSeconds >= state.armingRequiredSeconds) {
+          sabotageArmed = true;
+          event = "Sabotage armé aux machines : confinement rompu. Rejoins ton vaisseau avant la détonation !";
+        }
+      }
+    }
+  }
   if (integrity <= 0) return { ...state, secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
+    sabotageArmed, armingSeconds,
     status: "lost", cuttingSeconds: 0, event: "La protection cède dans les coursives." };
   if (progress >= state.distance) return { ...state, secondsLeft, integrity, progress: state.distance,
-    cleared, energyPercent, cloaked, contacts, cuttingSeconds: 0, status: "docked", event: "Sas atteint. Le chasseur remonte à bord." };
-  return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked, contacts, event };
+    cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds,
+    cuttingSeconds: 0, status: "docked", event: "Sas atteint. Le chasseur remonte à bord." };
+  return { ...state, secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
+    contacts, sabotageArmed, armingSeconds, event };
 }
 
 /** A return is confirmed only at the physical final airlock on the authored
@@ -302,7 +336,8 @@ export function boardingEscapeDockedV2(state: BoardingEscapeStateV2): boolean {
     Number.isFinite(state.secondsLeft) && state.secondsLeft >= 0 &&
     state.route[0]?.from === 0 && end?.to === state.distance &&
     state.hazards.every(hazard => state.cleared.includes(hazard.id)) &&
-    state.contacts.every(hostile => hostile.status !== "active");
+    state.contacts.every(hostile => hostile.status !== "active") &&
+    (state.mission !== "sabotage" || state.sabotageArmed);
 }
 
 /**
