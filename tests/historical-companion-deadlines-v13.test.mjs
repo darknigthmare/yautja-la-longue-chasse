@@ -166,6 +166,8 @@ test('actual boarding UI mentions source-specific departure, not universal Bouve
   assert.match(panel, /historicalContact\.sourceContinuity/);
   assert.match(panel, /historicalYoungBlood\.fateYear/);
   assert.match(dialog, /data-temporal-loyalty-progress/);
+  assert.match(panel, /historicalLoyaltyClosedV13/);
+  assert.match(panel, /data-historical-loyalty-archived/);
   assert.doesNotMatch(panel, /personnage historique avant 2004\./);
   assert.doesNotMatch(panel, /Son départ vers Bouvetøya reste obligatoire/);
 });
@@ -184,4 +186,15 @@ test('historical recruitment dialogue uses each film year instead of generic AVP
     if (year !== '2004') assert.ok(!character.world.includes('Bouvetøya'),
       '1987 and 1997 characters must not be labeled as Bouvetøya recruits');
   }
+});
+
+test('the UI does not offer new archived loyalty chapters while preserving the existing record', () => {
+  const panel = readFileSync('app/game/CompanionResidencePanel.tsx', 'utf8');
+  assert.match(panel, /disabled=\{!canDebrief \|\| historicalLoyaltyClosedV13\}/);
+  assert.match(panel, /data-historical-loyalty-archived/);
+  assert.match(panel, /pending-reconciliation/);
+  assert.match(panel, /Les chapitres restants ne se valident pas sans la présence/i);
+  const owner = readFileSync('app/game/systems/companionResidence.ts', 'utf8');
+  assert.match(owner, /action\.type === 'begin-loyalty' \|\| action\.type === 'loyalty-respond'/);
+  assert.match(owner, /historicalYoungBloodGateV1\(save, action\.id\)\?\.includes\("est parti"\)/);
 });
