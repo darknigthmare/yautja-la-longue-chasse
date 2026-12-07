@@ -1,0 +1,118 @@
+import type { SaveGame } from "../types";
+import { shipForId } from "../shipCatalogue";
+import { shipReceiptV161 } from "./shipReceiptV161";
+import { COMPANION_RESIDENCE_DEFINITIONS, companionHasRecruitment, inspectCompanionResidence } from "./companionResidence";
+import { isResidentHoundIdV147, normalizeHuntingHoundsV147 } from "./huntingHoundsV147";
+import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
+import { inspectMobilityLedger } from "./mobility/ledger";
+import { inspectMountsV153 } from "./mobility/mountsV153";
+import { mobilityDefinition } from "./mobility/catalogue";
+import { houseV149, normalizeResidenceV149 } from "./residenceV149";
+import { inspectClanShipDocking } from "./clanShipDocking";
+import { inspectClanShipOperations } from "./clanShipOperations";
+import { inspectClanHullProject } from "./clanHullProjectV171";
+import { tribunalAccessV147 } from "./honorTribunalV147";
+
+/**
+ * Read-only summary of EXISTING ownership and recruitment authorities.
+ * This module NEVER creates a companion, hull, residence or new save owner.
+ * The Clan Ship is a collective destination, NOT an additional owned hull.
+ */
+export const OWNERSHIP_KINDS_V1 = [
+  "acolyte", "companion", "hound", "mount", "vehicle",
+  "personal-ship", "clan-ship", "house",
+] as const;
+export type OwnershipKindV1 = typeof OWNERSHIP_KINDS_V1[number];
+export interface OwnershipRowV1 {
+  kind: OwnershipKindV1;
+  id: string;
+  name: string;
+  state: string;
+  location: string;
+  right: "recruited" | "owned" | "residence" | "collective-access";
+  source: string;
+}
+
+const row = (kind: OwnershipKindV1, id: string, name: string, state: string,
+  location: string, right: OwnershipRowV1["right"], source: string): OwnershipRowV1 =>
+  ({ kind, id, name, state, location, right, source });
+
+export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
+  const result: OwnershipRowV1[] = [];
+  const residence = inspectCompanionResidence(save.companionResidence, save.createdAt);
+  // A forged or future companion ledger must not mint a human/animal recruit.
+  if (residence.status === "valid" || residence.status === "absent") {
+    for (const definition of COMPANION_RESIDENCE_DEFINITIONS) {
+      // Resident hounds are shown from their dedicated animal ownership register.
+      if (isResidentHoundIdV147(definition.id) || !companionHasRecruitment(save, definition.id)) continue;
+      const member = residence.state?.members.find(entry => entry.id === definition.id);
+      const kind = isAcolyteCandidateV1(definition.id) ? "acolyte" : "companion";
+      const state = member?.relation === "suspended" ? "Accord suspendu"
+        : member?.deployment ? "En mission" : member?.installation ? "Quartier installé" : "En réserve";
+      const location = member?.installation
+        ? (member.installation.host.kind === "clan" ? "Clan Ship" : shipForId(member.installation.host.shipId).name)
+        : "Réseau des compagnons";
+      result.push(row(kind, definition.id, definition.name, state, location, "recruited", "companionResidence"));
+    }
+  }
+
+  const hounds = normalizeHuntingHoundsV147(save.houndsV147);
+  for (const hound of hounds.hounds) {
+    const state = hound.condition === "dead" ? "Tombé · mémoire conservée" :
+      hound.condition === "wounded" ? "Blessé · soins au chenil" :
+      hound.id === hounds.activeHoundId ? "Sélectionné pour la chasse" : "Disponible";
+    result.push(row("hound", hound.id, hound.name, state,
+      "Chenil des Pisteurs · CITY-28", "owned", "huntingHoundsV147"));
+  }
+
+  const mounts = inspectMountsV153(save.mountsV153, save.createdAt);
+  if (mounts.status === "valid") for (const mount of mounts.state!.mounts) {
+    const name = mobilityDefinition(mount.id)?.name ?? mount.id;
+    const state = mount.injury >= 50 ? "Blessé · entraînement suspendu" :
+      mount.fatigue >= 80 ? "Épuisé · repos nécessaire" : "Adopté · lien " + mount.bond + "/100";
+    result.push(row("mount", mount.id, name, state, "Écurie / aire des convois", "owned", "mountsV153"));
+  }
+
+  const machines = inspectMobilityLedger(save.mobilityV1, save.createdAt);
+  if (machines.status === "valid") for (const machine of machines.state!.owned) {
+    const name = mobilityDefinition(machine.id)?.name ?? machine.id;
+    const deployed = machines.state?.active?.modelId === machine.id && !machines.state.active.loaned;
+    const state = deployed ? "En sortie" : machine.condition < 25 || machine.energy < 10
+      ? "Entretien nécessaire" : "Au garage";
+    result.push(row("vehicle", machine.id, name, state, "Garage des Forges", "owned", "mobilityV1"));
+  }
+
+  const ownedShip = shipReceiptV161(save);
+  if (ownedShip.status === "owned" && ownedShip.receipt) {
+    result.push(row("personal-ship", ownedShip.receipt.instanceId,
+      shipForId(ownedShip.receipt.shipId).name, "Droits confirmés",
+      "Chantier naval / hangar personnel", "owned", "shipAcquisitionV89"));
+  }
+
+  // A Clan Ship remains a collective vessel: docking/mandate grant access or
+  // service, never property of the player or an invented fleet purchase.
+  const docking = inspectClanShipDocking(save.clanShipDocking, save.createdAt);
+  const ops = inspectClanShipOperations(save.clanShipOperations, save.createdAt);
+  const hull = inspectClanHullProject(save.clanHullProjectV171, save.createdAt);
+  if (docking.status === "valid" && tribunalAccessV147(save.tribunalV147).clanShip) {
+    result.push(row("clan-ship", "avp-clan-mothership", "Clan Ship · vaisseau collectif",
+      ops.state?.mandateAccepted ? "Mandat de service confirmé" :
+        hull.state?.pledge ? "Projet de coque en consultation" : "Accès au vaisseau du clan",
+      "Vaisseau-mère de clan", "collective-access", "clanShipDocking"));
+  }
+
+  const houses = normalizeResidenceV149(save.residenceV149);
+  if (houses) for (const id of houses.rights) {
+    const house = houseV149(id);
+    if (!house) continue;
+    result.push(row("house", house.id, house.title,
+      houses.activeResidenceId === id ? "Résidence active" : "Droit local acquis",
+      house.location, "residence", "residenceV149"));
+  }
+
+  // The result is a view, not a way to mutate any of these systems.
+  return result;
+}
+
+export const ownershipCountV1 = (rows: readonly OwnershipRowV1[], kind: OwnershipKindV1) =>
+  rows.filter(entry => entry.kind === kind).length;
