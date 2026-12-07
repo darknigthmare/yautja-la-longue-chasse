@@ -6,6 +6,7 @@ import { controlKeyCodeFromInput, matchesControlAction } from "./systems/control
 import { controlActionShortcut } from "./controlBindingLabels";
 import { useMenuGamepad } from "./useMenuGamepad";
 import HomeworldModularHunter from "./HomeworldModularHunter";
+import { KILLER_OF_KILLERS_ID, KILLER_OF_KILLERS_URL } from "./systems/killerOfKillersDlc";
 import MausoleumCinemaM058 from "./MausoleumCinemaM058";
 import { PRESERVED_FERAL_GALLERY_V62 } from "./biomaskCatalogueV62";
 import { trophyWallVisualForDefinitionId } from "./trophyVisualRegistry";
@@ -191,7 +192,8 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
     const returnMessage = playerProtocol?.returnMessage;
     if (!playerUrl || !returnMessage) return;
     const leave = (event: MessageEvent) => {
-      if (event.source === playerFrame.current?.contentWindow && event.data === returnMessage) leavePlayer();
+      if (event.origin === window.location.origin && event.source === playerFrame.current?.contentWindow &&
+          event.data === returnMessage) leavePlayer();
     };
     window.addEventListener("message", leave);
     return () => window.removeEventListener("message", leave);
@@ -370,6 +372,9 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
   const interactLabel = save ? controlActionShortcut("hunt.interact", save.settings.controlBindings) : "Entrée";
   return <section className={styles.root} ref={root} data-mausoleum data-mausoleum-source={source} data-mausoleum-phase={phase ?? "visit"} data-mausoleum-visited={progress.visited === true} aria-labelledby="mausoleum-title" onKeyDown={event => { if (isBack(event) && !event.defaultPrevented && !activeDialog && !paused) { event.preventDefault(); event.stopPropagation(); onExit(); } }}>
     <header className={styles.header}><div><p>Archives du clan · reconstitutions</p><h1 id="mausoleum-title">Mausolée des Grandes Chasses</h1></div><button type="button" disabled={activeDialog || paused} onClick={onExit}>← {source === "menu" ? "Retour au menu" : "Retour à la cité"}</button></header>
+    {source === "menu" && <nav className={styles.galleries} aria-label="Campagnes jouables" inert={activeDialog || paused}>
+      <button type="button" data-launch-dlc="killer-of-killers" onClick={() => window.location.assign(KILLER_OF_KILLERS_URL)}>Jouer à Predator · Killer of Killers</button>
+    </nav>}
     <nav className={styles.galleries} aria-label="Galeries du mausolée" inert={activeDialog || paused}>{MAUSOLEUM_GALLERIES.map(entry => {
       const allowed = canVisitMausoleumGallery(access, entry.id);
       return <button key={entry.id} type="button" aria-pressed={gallery === entry.id} disabled={!allowed} title={allowed ? entry.description : `Accès requis : ${entry.requiredRank}`} onClick={() => { setGallery(entry.id); setPage(0); setCinemaMaskHeld(false); resetPosition(90); }}>{entry.name}{!allowed ? ` · ${entry.requiredRank}` : ""}</button>;
@@ -400,7 +405,7 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
         onClick={() => approach(MAUSOLEUM_WALL_X)}>{wallRegistered ? "Visite inscrite" : "Registre de visite"}</button>}
       {visible.map((entry, index) => <button type="button" key={entry.id} className={styles.pedestal} style={{ left: `${positions[index] / 9}%` }} aria-label={`Approcher le piédestal ${entry.title}`} data-mausoleum-pedestal={entry.id} data-mausoleum-dlc={entry.id} data-dlc-state={mausoleumDlcState(entry.id, adapters)} onClick={() => approach(positions[index])}>
         <img className={styles.stone} src="/game/homeworld/v56/mask-pedestal.png" alt="" draggable={false} />
-        <span className={styles.masks}>{entry.masks.map(item => item.src ? <img key={item.id} src={item.src} alt={item.name} draggable={false} data-mausoleum-mask={item.id} /> : <span className={styles.missingMask} key={item.id} title={item.note}>Archive scellée</span>)}</span>
+        <span className={styles.masks}>{entry.portrait && <img src={entry.portrait.src} alt={entry.portrait.alt} draggable={false} />}{entry.masks.map(item => item.src ? <img key={item.id} src={item.src} alt={item.name} draggable={false} data-mausoleum-mask={item.id} /> : <span className={styles.missingMask} key={item.id} title={item.note}>Archive scellée</span>)}</span>
         <span className={styles.caption}><strong>{entry.title}</strong><small>{MAUSOLEUM_DLC_LABELS[mausoleumDlcState(entry.id, adapters)]}</small>{progress.consultedIds.includes(entry.id) && <em>Dossier étudié</em>}</span>
       </button>)}
       {cinemaGallery && <>
@@ -515,19 +520,22 @@ export default function Mausoleum({ save, suspended = false, source = "homeworld
     </div>}
     {selected && !playerUrl && <div className={styles.backdrop} inert={paused}><div className={styles.dossier} role="dialog" aria-modal="true" aria-labelledby="mausoleum-dossier-title" ref={dialog} tabIndex={-1} onKeyDown={onDialogKey}>
       <p className={styles.eyebrow}>{phase ? MAUSOLEUM_PHASE_LABELS[phase] : "EXAMINER LA CHASSE"}</p><h2 id="mausoleum-dossier-title">{selected.title}</h2>
-      <div className={styles.inspect} data-ritual-pose={phase ?? "inspect"}>{displayedMask?.src ? <img src={displayedMask.src} alt={`${displayedMask.name} · reproduction d’étude`} draggable={false} style={{ animationPlayState: paused ? "paused" : "running" }} /> : <p>{displayedMask?.note}</p>}</div>
-      <p>{displayedMask?.name} · {selected.era}</p>
+      <div className={styles.inspect} data-ritual-pose={phase ?? "inspect"}>{displayedMask?.src ? <img src={displayedMask.src} alt={`${displayedMask.name} · reproduction d’étude`} draggable={false} style={{ animationPlayState: paused ? "paused" : "running" }} /> : selected.portrait ? <img src={selected.portrait.src} alt={selected.portrait.alt} draggable={false} /> : <p>{displayedMask?.note}</p>}</div>
+      <p>{displayedMask && displayedMask.name + " · "}{selected.era}</p>
       {!phase && selected.masks.length > 1 && <div className={styles.maskChoices}>{selected.masks.map((item, index) => <button type="button" key={item.id} aria-pressed={maskIndex === index} onClick={() => setMaskIndex(index)}>{item.name}</button>)}</div>}
       {(!phase || phase === "archive") && <><p>{selected.summary}</p><ul>{selected.archive.map(value => <li key={value}>{value}</li>)}</ul><p className={styles.lore}>Données tactiques, capteurs, témoignages et scans peuvent servir à une reconstitution. Ton chasseur ne devient pas littéralement la proie. Ce dispositif de consultation est une adaptation du projet, pas une technologie déclarée canonique.</p>{mausoleumDlcState(selected.id, adapters) === "unavailable"
         ? <p className={styles.unavailable}>{selected.unavailableReason}</p>
         : selected.production === "standalone" && <p className={styles.unavailable}>{canConsultMausoleum(access, selected.id) ? "La progression des deux campagnes est enregistrée séparément pour ce chasseur."
           : "Avec un chasseur au rang Blooded, rends-toi au Mausolée depuis l’esplanade du monde natal, puis dans Grandes Chasses, deuxième alcôve."}</p>}</>}
       <p role="status" aria-live="polite">{notice}</p>{notice && <button type="button" onClick={close}>Quitter sans enregistrer cette consultation</button>}
-      <div className={styles.actions}>{!phase ? <><button type="button" disabled={!displayedMask?.src || !canConsultMausoleum(access, selected.id)} onClick={() => { readArchive.current = false; ritualClock.current.reset(); setPhase("take"); }}>Revêtir une reproduction d’étude</button>{mausoleumDlcState(selected.id, adapters) === "unavailable"
+      <div className={styles.actions}>{!phase ? <>{displayedMask && <button type="button" disabled={!displayedMask.src || !canConsultMausoleum(access, selected.id)} onClick={() => { readArchive.current = false; ritualClock.current.reset(); setPhase("take"); }}>Revêtir une reproduction d’étude</button>}{mausoleumDlcState(selected.id, adapters) === "unavailable"
           ? <button type="button" disabled title={selected.unavailableReason}>Lancer la chronique · non installée</button>
-          : <button type="button" disabled={!canConsultMausoleum(access, selected.id) || paused} data-launch-chronicle={selected.id} onClick={() => void playChronicle()}>Jouer à {selected.title}</button>}<button type="button" onClick={close}>Reposer / fermer</button></> : <button type="button" onClick={remove} disabled={phase === "remove" || phase === "replace"}>{phase === "archive" ? "Retirer le masque et revenir" : "Interrompre le rituel"}</button>}</div>
-      <p className={styles.lore}>Visualisation animée du masque en 2D. La cinématique corporelle de saisie et de port, ainsi que l’examen 3D, restent à produire.</p>
-      {!phase && !canConsultMausoleum(access, selected.id) && <p>Étude rituelle : rang Young Blood et galerie autorisée requis. La visite ne change jamais le rang.</p>}
+          : selected.id === KILLER_OF_KILLERS_ID && access.preview
+            // Preview visitors cannot save a return ticket; they open the standalone Killer of Killers page instead.
+            ? <button type="button" data-start-killer-of-killers disabled={paused} onClick={() => window.location.assign(KILLER_OF_KILLERS_URL)}>Jouer à {selected.title}</button>
+            : <button type="button" disabled={!canConsultMausoleum(access, selected.id) || paused} data-launch-chronicle={selected.id} onClick={() => void playChronicle()}>Jouer à {selected.title}</button>}<button type="button" onClick={close}>Reposer / fermer</button></> : <button type="button" onClick={remove} disabled={phase === "remove" || phase === "replace"}>{phase === "archive" ? "Retirer le masque et revenir" : "Interrompre le rituel"}</button>}</div>
+      {displayedMask && <p className={styles.lore}>Visualisation animée du masque en 2D. La cinématique corporelle de saisie et de port, ainsi que l’examen 3D, restent à produire.</p>}
+      {!phase && displayedMask && !canConsultMausoleum(access, selected.id) && <p>Étude rituelle : rang Young Blood et galerie autorisée requis. La visite ne change jamais le rang.</p>}
     </div></div>}
     {selected && playerUrl && <dialog ref={playerDialog} className={styles.campaignPlayer} aria-label={playerProtocol?.label ?? selected.title}
       data-chronicle-player={selected.id}
