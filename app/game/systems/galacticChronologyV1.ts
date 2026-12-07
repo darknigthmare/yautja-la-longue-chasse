@@ -1,0 +1,88 @@
+import type { SaveGame } from "../types";
+import { inspectSpaceRoutesV159, type SpaceRoutesStateV159 } from "./spaceRoutesV159";
+
+/**
+ * Proposed calendar for the fan-game's main branch, NOT a claim that the
+ * bible specifies exactly these voyage-to-year thresholds. It only starts
+ * after a real interstellar journal has been established; each transition
+ * requires a COMPLETED space arrival, never a wall-clock or Warp visit.
+ *
+ * Film years 1987/1997/2004/2018 are contextual events. Badlands is
+ * far-future with no precise onscreen year; the 2400 marker is a PROPOSED
+ * gameplay era, not a canonical film date.
+ */
+export const GALACTIC_CHRONOLOGY_STAGES_V1 = [
+  { minArrivalSequence:0, year:1986, label:"Premières routes avant la chasse de 1987", source:"fan-game-proposed" },
+  { minArrivalSequence:4, year:1987, label:"Année de la jungle", source:"film-event" },
+  { minArrivalSequence:8, year:1997, label:"Année de la chasse urbaine", source:"film-event" },
+  { minArrivalSequence:12, year:2000, label:"Préparation de la pyramide", source:"fan-game-proposed" },
+  { minArrivalSequence:16, year:2003, label:"Dernières chasses avant Bouvetøya", source:"fan-game-proposed" },
+  { minArrivalSequence:20, year:2004, label:"Départ du rite de Bouvetøya / événement AVP", source:"film-event" },
+  { minArrivalSequence:28, year:2007, label:"Mémoire des jeunes morts", source:"fan-game-proposed" },
+  { minArrivalSequence:36, year:2010, label:"Chroniques de la décennie suivante", source:"fan-game-proposed" },
+  { minArrivalSequence:44, year:2018, label:"Cycle contemporain", source:"film-event" },
+  { minArrivalSequence:52, year:2025, label:"Archives des chasses modernes", source:"fan-game-proposed" },
+  { minArrivalSequence:78, year:2104, label:"Ère des avant-postes humains", source:"fan-game-proposed" },
+  { minArrivalSequence:120, year:2204, label:"Ère de Tantalus dans la branche principale", source:"fan-game-proposed" },
+  { minArrivalSequence:180, year:2382, label:"Après Resurrection, seuil futur préliminaire", source:"fan-game-proposed" },
+  { minArrivalSequence:220, year:2400, label:"Âge lointain proposé des chasses de Genna", source:"fan-game-proposed" },
+] as const;
+
+export type GalacticChronologyStageV1 = typeof GALACTIC_CHRONOLOGY_STAGES_V1[number];
+export type GalacticChronologySnapshotV1 = {
+  status:"pre-space"|"mainline"|"invalid-route";
+  year:number|null;
+  era:string;
+  source:"travel-arrivals"|"none";
+  completedVoyageSequence:number;
+  nextYear:number|null;
+  nextVoyages:number|null;
+};
+
+/** Reads the last confirmed travel receipt, not the tripSequence of a pending
+ * departure. A duplicate or merely engaged trip cannot advance the calendar.
+ * Routes older than 32 entries are allowed because their final trip ID is kept.
+ */
+export function galacticChronologyFromRoutesV1(raw:unknown, owner:string):GalacticChronologySnapshotV1 {
+  const checked=inspectSpaceRoutesV159(raw,owner);
+  const empty:GalacticChronologySnapshotV1={status:checked.status==="invalid-save"||
+    checked.status==="future-version"?"invalid-route":"pre-space",year:null,era:"Avant le premier voyage",
+    source:"none",completedVoyageSequence:0,nextYear:null,nextVoyages:null};
+  if(checked.status!=="valid"||!checked.state)return empty;
+  const recent=checked.state.arrivals;
+  const completed=recent.reduce((maximum,receipt)=>{
+    const match=/^voyage-v159-(\d+)$/.exec(receipt.tripId);
+    return Math.max(maximum,match?Number(match[1]):0);
+  },0);
+  let active:GalacticChronologyStageV1=GALACTIC_CHRONOLOGY_STAGES_V1[0];
+  let next:GalacticChronologyStageV1|undefined;
+  for(const stage of GALACTIC_CHRONOLOGY_STAGES_V1){
+    if(completed>=stage.minArrivalSequence)active=stage;
+    else {next=stage;break;}
+  }
+  return {status:"mainline",year:active.year,era:active.label,
+    source:"travel-arrivals",completedVoyageSequence:completed,
+    nextYear:next?.year??null,nextVoyages:next?next.minArrivalSequence-completed:null};
+}
+
+export function galacticChronologyV1(save:Pick<SaveGame,"createdAt"|"spaceRoutesV159">):GalacticChronologySnapshotV1 {
+  return galacticChronologyFromRoutesV1(save.spaceRoutesV159,save.createdAt);
+}
+
+export const HISTORICAL_AVP_EVENT_YEAR_V1=2004;
+export const HISTORICAL_AVP_DEPARTURE_IDS_V1=[
+  "avp-scar-pre2004","avp-celtic-pre2004","avp-chopper-pre2004",
+] as const;
+export type HistoricalAvpIdV1=typeof HISTORICAL_AVP_DEPARTURE_IDS_V1[number];
+
+export function historicalAvpPhaseV1(save:Pick<SaveGame,"createdAt"|"spaceRoutesV159">):
+  "not-in-space"|"before-ritual"|"canon-event-passed" {
+  const t=galacticChronologyV1(save);
+  return t.year===null?"not-in-space":t.year<HISTORICAL_AVP_EVENT_YEAR_V1?
+    "before-ritual":"canon-event-passed";
+}
+
+/** This never rewinds the primary line for a Warp trip to 1629 or 2204. */
+export function confirmedMainlineYearV1(save:Pick<SaveGame,"createdAt"|"spaceRoutesV159">):number|null {
+  return galacticChronologyV1(save).year;
+}
