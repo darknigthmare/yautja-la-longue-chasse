@@ -4,6 +4,8 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 
 const qa = homeworldSceneSsrV78();
 const residence = qa.load('app/game/systems/companionResidence.ts');
+const rare = qa.load('app/game/systems/rareHuntCompanionsV1.ts');
+const REGULAR_PILOT_IDS = residence.COMPANION_PILOT_IDS.filter(id => !rare.isRareHuntCompanionV1(id));
 const saves = qa.load('app/game/save.ts');
 const triad = qa.load('app/game/systems/planetInsertion.ts');
 const ops = qa.load('app/game/systems/clanShipOperations.ts');
@@ -138,10 +140,61 @@ test('fresh and historical campaigns stay empty; discovery does not construct a 
   assert.equal(Object.hasOwn(noRoute, 'companionResidence'), false);
   assert.equal(JSON.stringify(initial), before);
   const discovered = perform(travelled(), { type: 'discover' });
-  assert.deepEqual(discovered.companionResidence.contacts.map(contact => contact.id).sort(), [...residence.COMPANION_PILOT_IDS].sort());
+  assert.deepEqual(discovered.companionResidence.contacts.map(contact => contact.id).sort(), [...REGULAR_PILOT_IDS].sort(), 'rare hunters remain locked before Elite');
   assert.equal(discovered.companionResidence.members.length, 0);
   assert.deepEqual(presence(discovered), []);
   assert.equal(personal.SHIP_INTERIOR_25D_ROOM_ORDER.length, 8);
+});
+
+
+test('two rare original hunters require real Elite, justice, honor and several prior hunts before they are discovered',()=>{
+  const base=travelled(), initial=perform(base,{type:'discover'});
+  for(const candidate of rare.RARE_HUNT_COMPANIONS_V1){
+    assert.equal(initial.companionResidence.contacts.some(contact=>contact.id===candidate.id),false);
+    assert.ok(rare.rareHuntCompanionGateV1(base,candidate.id));
+    assert.notEqual(candidate.sourceCharacter,candidate.name,'source hunter is not newly recruited');
+    assert.equal(candidate.sourceStatus.startsWith('original-'),true);
+  }
+  const eligible={...base, profile:{...base.profile,acquiredRankIdV166:'elite',rankId:'elite',honor:6000}};
+  for(const candidate of rare.RARE_HUNT_COMPANIONS_V1){
+    assert.equal(rare.rareHuntCompanionGateV1(eligible,candidate.id),null);
+    const badJustice={...eligible,justice:{...eligible.justice,declaration:'bad-blood'}};
+    assert.ok(rare.rareHuntCompanionGateV1(badJustice,candidate.id),'Bad Blood may not buy honorable veteran service');
+    const badHonor={...eligible,profile:{...eligible.profile,honor:candidate.minimumHonor-1}};
+    assert.ok(rare.rareHuntCompanionGateV1(badHonor,candidate.id));
+    const missing={...eligible,missionProgress:{...eligible.missionProgress,[candidate.requiredMissionIds[0]]:{
+      ...eligible.missionProgress[candidate.requiredMissionIds[0]],status:'available'}}};
+    assert.ok(rare.rareHuntCompanionGateV1(missing,candidate.id));
+    let save=perform(eligible,{type:'discover'});
+    assert.ok(save.companionResidence.contacts.some(contact=>contact.id===candidate.id));
+    refused(save,{type:'recruit',id:candidate.id});
+    save=perform(save,{type:'accept-contact',id:candidate.id});
+    refused(save,{type:'recruit',id:candidate.id});
+    save=newHunt(save,candidate.missionId,{version:1,method:'ship',team:'solo'},
+      {score:candidate.minimumScore,scans:candidate.minimumScans});
+    assert.equal(save.companionResidence.contacts.find(contact=>contact.id===candidate.id).stage,'proven');
+    for(const step of residence.companionRecruitmentDefinition(candidate.id).steps){
+      const denied=step.choices.find(choice=>!choice.accepted);
+      const accepted=step.choices.find(choice=>choice.accepted);
+      refused(save,{type:'prepare-contact',id:candidate.id,stepId:step.id,choiceId:denied.id},step.personalRoom);
+      save=perform(save,{type:'prepare-contact',id:candidate.id,stepId:step.id,choiceId:accepted.id},step.personalRoom);
+    }
+    save=perform(save,{type:'recruit',id:candidate.id});
+    assert.equal(residence.companionHasRecruitment(save,candidate.id),true);
+    assert.equal(save.expeditionRoster.members.some(member=>member.id===candidate.id),false,
+      'a newly recruited rare hunter stays in reserve until a paid berth');
+    const paid=save.profile.clanMarks;
+    save=refit(save,candidate.id);
+    assert.equal(save.profile.clanMarks,paid-60);
+    assert.equal(residence.expeditionBoardingIssue(save,candidate.id,SHIP),null);
+    assert.equal(save.expeditionRoster.members.filter(member=>member.id===candidate.id).length,1);
+    const insertion={version:1,method:'ship',team:'triad',memberIds:['karhek',candidate.id]};
+    assert.equal(triad.expeditionTrioReady(recruitTriad(save).expeditionRoster,OWNER,SHIP,insertion),true);
+    assert.equal(triad.EXPEDITION_MEMBER_HEALTH[candidate.id],candidate.health);
+    assert.deepEqual(triad.EXPEDITION_MEMBER_ATTACK[candidate.id],candidate.attack);
+    const roundtrip=saves.normalizeSave(save);
+    assert.equal(roundtrip.expeditionRoster.members.filter(member=>member.id===candidate.id).length,1);
+  }
 });
 
 test('owner, stale revision, physical station, active scene and explicit recruitment are required', () => {
@@ -158,7 +211,7 @@ test('owner, stale revision, physical station, active scene and explicit recruit
 });
 
 test('each pilot requires a fresh bound hunt, station preparations and explicit consent into reserve', () => {
-  for (const id of residence.COMPANION_PILOT_IDS) {
+  for (const id of REGULAR_PILOT_IDS) {
     let save = perform(travelled(), { type: 'discover' });
     const definition = residence.companionRecruitmentDefinition(id);
     refused(save, { type: 'recruit', id });
@@ -331,7 +384,7 @@ test('funded slots cannot collide and incompatible craft cannot receive quarters
 
 test('compatible quarters use the declared room budget; expansion adds empty capacity only', () => {
   let save = recruitTriad(recruitClan(mandate(travelled())));
-  for (const id of residence.COMPANION_PILOT_IDS) save = pilot(save, id);
+  for (const id of REGULAR_PILOT_IDS) save = pilot(save, id);
   for (const id of ['eclisse', 'opale', 'karhek', 'saketh', 'lance-fendue', 'breche']) save = refit(save, id, CLAN, 'clan');
   assert.equal(presence(save, CLAN).length, 6);
   assert.equal(new Set(presence(save, CLAN).map(entry => entry.installation.berth)).size, 6);
