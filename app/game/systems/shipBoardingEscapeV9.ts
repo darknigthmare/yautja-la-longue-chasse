@@ -118,7 +118,8 @@ export function stepShipEscapeV9(
   plan:ShipInteriorPlanV5,
 ):ShipEscapeFrameV9 {
   const deny=(warning:string|null):ShipEscapeFrameV9=>({
-    state:previous,gate:null,warning,nearbyGuards:0,healthLoss:0,completed:previous.status!=="running",
+    state:previous,gate:null,warning,nearbyGuards:0,healthLoss:0,
+    completed:["escaped","expired","killed"].includes(previous.status),
   });
   if(previous.status!=="running"&&previous.status!=="arming")return deny(null);
   if(!finite(deltaSeconds)||deltaSeconds<0||deltaSeconds>.25||
