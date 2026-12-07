@@ -90,3 +90,24 @@ pointer-events:none;filter:drop-shadow(0 5px 5px #000b);opacity:.88}
 .cinematic[data-return-intact="true"][data-reduced-motion="true"] .playerShuttle{
   animation:none;transform:translateX(-40px)
 }
+
+/* SPACE-10 evacuation pressure repair: real plates from the original boarding
+   terrain, not collectible loot or interactive props that grant free credits. */
+.pressureRepair{
+  position:absolute;z-index:9;bottom:29px;width:65px;min-height:88px;
+  display:grid;align-content:center;gap:8px;padding:6px 5px;
+  border:4px ridge #b67a67;border-radius:4px;
+  background:linear-gradient(145deg,#55332b,#142b35);color:#fff0c4;
+  box-shadow:0 0 15px #b8544780;text-align:center;font:800 10px/1.2 monospace;
+}
+.pressureRepair[data-patched="true"]{
+  border-color:#80c1ac;background:linear-gradient(140deg,#244c44,#112b36);
+  box-shadow:0 0 13px #5fb89863;
+}
+.pressureRepair i{
+  display:block;height:7px;max-width:100%;
+  background:#92e6c9;border-radius:2px;transition:width .08s linear
+}
+@media(prefers-reduced-motion:reduce){
+  .pressureRepair i{transition:none}
+}
