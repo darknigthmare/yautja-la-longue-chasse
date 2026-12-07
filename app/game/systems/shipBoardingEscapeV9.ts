@@ -130,10 +130,12 @@ export function stepShipEscapeV9(
     const required=previous.approach==="furtif"?2.8:1.9;
     const armingSeconds=input.interact?Math.min(required,previous.armingSeconds+dt):0;
     const armed=armingSeconds>=required;
+    const alarm=armed?Math.min(100,previous.alarm+(previous.approach==="assaut"?14:4)):previous.alarm;
     const state:ShipEscapeStateV9={...previous,
       status:armed?"running":"arming",
       armingSeconds,elapsed:previous.elapsed+dt,
-      alarm:armed?Math.min(100,previous.alarm+(previous.approach==="assaut"?14:4)):previous.alarm,
+      alarm,
+      alarmCount:previous.alarmCount+(previous.alarm<75&&alarm>=75?1:0),
     };
     return {state,gate:null,warning:armed?
       "Surcharge armée : le compte à rebours commence. Retourne à ta navette !":
