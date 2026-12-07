@@ -109,7 +109,9 @@ export function stationWalkRouteV7(
     Math.hypot(b.point.x-origin.x,b.point.y-origin.y));
   const initial=grid[0];
   if(!initial)return [];
-  const cells=new Map(grid.map(cell=>[id(cell.i,cell.j),cell]));
+  const cells=new Map<number,{point:StationWalkPointV7;i:number;j:number}>(
+    grid.map(cell=>[id(cell.i,cell.j),cell] as const),
+  );
   const first=id(initial.i,initial.j);
   const queue=[first];
   const previous=new Map<number,number|null>([[first,null]]);
