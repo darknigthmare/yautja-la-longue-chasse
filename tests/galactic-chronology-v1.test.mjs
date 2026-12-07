@@ -154,3 +154,29 @@ test('an unfinished pre-2004 recruitment call is cancelled at the film departure
   assert.equal(residence.inspectCompanionResidence(passed.companionResidence,OWNER).status,'valid');
   assert.equal(fate.historicalDepartureOnArrivalV1(passed,snapshot(20)).departedIds.length,0);
 });
+
+
+test('film epochs 1987 and 1997 retire Jungle and City hunters while opening different memorial Yautja',()=>{
+  assert.equal(chrono.HISTORICAL_FILM_FATES_V1.length,5);
+  for(const [id,preset,year,before,after,successor] of [
+    ['pred-jungle-pre1987','jungle-hunter',1987,3,4,'pred-jungle-memory'],
+    ['pred2-city-pre1997','city-hunter',1997,7,8,'pred2-city-memory']
+  ]){
+    const historical=historic.historicalYoungBloodV1(id);
+    assert.ok(historical);
+    assert.equal(historical.fateYear,year);
+    assert.equal(historical.sourcePresetId,preset);
+    assert.equal(historic.historicalYoungBloodAppearanceV1(id).presetId,preset);
+    assert.equal(chrono.galacticChronologyV1(campaign(after)).year,year);
+    assert.ok(!/est parti/.test(historic.historicalYoungBloodGateV1(campaign(before),id)||''));
+    assert.match(historic.historicalYoungBloodGateV1(campaign(after),id),/est parti/);
+    const memorial=heirs.knownYoungBloodProfileV1(successor);
+    assert.ok(memorial);
+    assert.equal(memorial.sourceCharacter,historical.sourceCharacter);
+    assert.equal(memorial.sourceStatus.startsWith('original-memorial'),true);
+    assert.match(heirs.knownYoungBloodGateV1(campaign(before),successor),/encore vivant/);
+    assert.doesNotMatch(heirs.knownYoungBloodGateV1(campaign(after),successor)||'',/encore vivant/);
+    assert.notEqual(historical.id,memorial.id);
+    assert.equal(chrono.historicalFilmFateV1(id).successorId,successor);
+  }
+});
