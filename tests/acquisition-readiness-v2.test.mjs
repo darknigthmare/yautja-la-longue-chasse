@@ -9,6 +9,9 @@ const built=await build({stdin:{contents:[
   'export * as catalogue from "./app/game/systems/acquisitionProgressionV1.ts";',
   'export * as saves from "./app/game/save.ts";',
   'export * as dogs from "./app/game/systems/huntingHoundsV147.ts";',
+  'export * as chrono from "./app/game/systems/galacticChronologyV1.ts";',
+  'export * as routes from "./app/game/systems/spaceRoutesV159.ts";',
+  'export * as companions from "./app/game/systems/companionResidence.ts";',
 ].join("\n"),resolveDir:fileURLToPath(new URL("../",import.meta.url)),loader:"ts"},
 bundle:true,platform:"node",format:"esm",write:false,logLevel:"silent"});
 const api=await import("data:text/javascript;base64,"+Buffer.from(built.outputFiles[0].text).toString("base64"));
@@ -83,4 +86,39 @@ test("the player interface renders precise prerequisites without claim actions",
   assert.ok(ship);
   const planned=ship.acquisition.find(x=>x.way==="shop");
   assert.equal(api.checks.acquisitionReadinessV2(s,ship,planned).state,"not-implemented");
+});
+
+test("historical film departures remove party rights even when an imported save retains the signed agreement",()=>{
+  const s=fresh(),owner=s.createdAt;
+  const city="pred2-city-pre1997",def=api.companions.companionRecruitmentDefinition(city);
+  assert.ok(def);
+  const oldState=api.companions.createCompanionResidence(owner);
+  const record={...oldState,revision:2,contacts:[{
+    id:city,stage:"recruited",step:def.steps.length,
+    baselineAttempts:0,baselineCompletions:0,encounterRun:null,
+    proof:{missionId:def.missionId,encounterRun:1,completedAt:owner,
+      score:Math.max(def.minimumScore,80),scans:Math.max(def.minimumScans,3)}
+  }],members:[{
+    id:city,assignment:null,installation:null,refit:null,
+    relation:"active",legacyClanPost:false,deployment:null
+  }]};
+  assert.equal(api.companions.inspectCompanionResidence(record,owner).status,"valid");
+  const route=api.routes.SPACE_ROUTES_V159[0];
+  const snapshot=(sequence)=>{
+    const first=api.routes.createSpaceRoutesV159(owner);
+    return {...first,tripSequence:sequence,
+      location:{kind:"system",systemId:route.systems[1]},currentSystemId:route.systems[1],
+      arrivals:[{tripId:"voyage-v159-"+sequence,routeId:route.id,fromSystemId:route.systems[0],
+        toSystemId:route.systems[1],legs:route.legs}]};
+  };
+  const early={...s,companionResidence:record,spaceRoutesV159:snapshot(4)};
+  const later={...s,companionResidence:record,spaceRoutesV159:snapshot(8)};
+  assert.equal(api.chrono.galacticChronologyV1(early).year,1987);
+  assert.equal(api.chrono.galacticChronologyV1(later).year,1997);
+  assert.equal(find(early,"companion",city,"agreement").state,"acquired",
+    "the signed accord remains active before the film year");
+  const blocked=find(later,"companion",city,"agreement");
+  assert.equal(blocked.state,"blocked","film arrival suspends current rights even before cabin cleanup");
+  assert.match(blocked.reasons.join(" "),/film|quitté|période/i);
+  assert.equal(record.members[0].relation,"active","preflight is not the mutation that releases the berth");
 });
