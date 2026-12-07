@@ -6,7 +6,7 @@ import type { SaveGame } from './types';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
-import { rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
+import { RARE_HUNT_COMPANIONS_V1, rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
@@ -97,6 +97,23 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         <div className={styles.sectionTitle}><h4>Appels du réseau</h4>
           <button type="button" data-companion-action="discover" disabled={!stationReady || stationId !== archiveRoom} onClick={() => act({ type: 'discover' })}>Consulter les appels</button></div>
         <p className={styles.hint}>Les routes déjà reconnues peuvent révéler un appel. Accepte la reconnaissance avant de repartir : un ancien rapport n’établit pas ce nouvel accord.</p>
+        <details data-companion-elite-recruitment className={styles.preparation}>
+           <summary>Recrues rares · contrats Elite et conditions de découverte</summary>
+           <p>Les personnages connus ne sont ni vendus ni ressuscités. Sevrak et Cendre-de-Fer sont des Yautja originaux distincts de leurs références historiques.</p>
+           {RARE_HUNT_COMPANIONS_V1.map(profile => {
+             const issue=rareHuntCompanionGateV1(save,profile.id);
+             const contact=state.contacts.find(entry=>entry.id===profile.id);
+             return <div key={profile.id} data-rare-hunter-offer={profile.id}>
+               <strong>{profile.name} · niveau de conception {profile.targetLevel}</strong>
+               <p>{profile.description}</p>
+               <p>Prérequis : rang Elite, {profile.minimumHonor} honneur, {profile.requiredMissionIds.join(' + ')}.
+                 Nouvelle chasse : {profile.missionId}, {profile.minimumScans} scans et score {profile.minimumScore} ; trois épreuves puis
+                 alcôve de {COMPANION_RESIDENCE_DEFINITIONS.find(entry=>entry.id===profile.id)?.installationCost} marques.</p>
+               <p>{contact ? 'Appel enregistré · '+contact.stage :
+                  issue ? 'Verrouillé : '+issue : 'Préconditions remplies. Consulte les appels aux archives pour découvrir ce contrat.'}</p>
+             </div>;
+           })}
+         </details>
         {state.contacts.filter(contact => contact.stage !== 'recruited').length === 0 && <p className={styles.empty}>Aucun appel en cours. Les archives restent le point de contact du réseau.</p>}
         <div className={styles.grid}>{state.contacts.filter(contact => contact.stage !== 'recruited').map(contact => <ContactCard key={contact.id}
           contact={contact} save={save} site={site} stationId={stationId} ready={stationReady} canNavigate={available} act={act} navigate={navigate} />)}</div>
@@ -239,7 +256,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
           size={148} pose="idle" phase={0} speed={0} facing={1} label={cadet.name} />
         <figcaption>{cadet.discipline} · rig jeune Yautja natif · équipement d'apprentissage</figcaption>
       </figure>
-      <p className={styles.hint} data-acolyte-loyalty-design={cadet.loyaltyArcId}>Trois épreuves d'accueil puis accord et alcôve payée avant toute chasse en trio. Le cadet peut rejoindre une mission avec statistiques modestes ; ses six missions de loyauté personnelles et son système d'XP restent à produire.</p>
+      <p className={styles.hint} data-acolyte-loyalty-design={cadet.loyaltyArcId}>Trois épreuves d'accueil puis accord et alcôve payée avant toute chasse en trio. Six contrats personnels utilisant les missions existantes et l'XP de coopération vérifié sont disponibles ; six nouveaux niveaux narratifs et les talents avancés restent à produire.</p>
     </>}
     {art && member?.relation === 'active' && <figure className={styles.preview}><img src={art.src} alt={definition.moduleLabel} loading="lazy" decoding="async" width={art.sourceWidth} height={art.sourceHeight} /><figcaption>{definition.moduleLabel} · installation confirmée</figcaption></figure>}
     <p className={styles.hint}>{definition.fieldReady ? "Les chasseurs de la triade et les cadets reconnus ne sont disponibles qu’après accord, installation et affectation sur la coque de départ." : 'Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.'}</p>
