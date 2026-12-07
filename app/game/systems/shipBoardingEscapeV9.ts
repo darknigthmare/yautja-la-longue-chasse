@@ -106,10 +106,15 @@ export function createShipEscapeV9(
   terrain:readonly HuntTerrainPrimitiveV1[]=[],
 ):ShipEscapeStateV9 {
   const start=shipEscapeStartX_V9(plan);
-  const total=shipEscapeTimeLimitV9(plan,approach);
+  const deckLiftsV11=shipEscapeLiftPassagesV11(plan,terrain,
+    start,shipEscapeShuttleX_V9(plan));
+  // A real lift makes the hunter wait for its upper dock and descend through
+  // a complete cabin cycle. Reserve breathing room under the V9 receipt's
+  // established 115-second upper bound; legacy routes are unchanged.
+  const total=Math.min(115,shipEscapeTimeLimitV9(plan,approach)+
+    (mode==="sabotage"?deckLiftsV11.length*10:0));
   return {
-    ...startShipEscapeDeckV11(shipEscapeLiftPassagesV11(plan,terrain,
-      start,shipEscapeShuttleX_V9(plan))),
+    ...startShipEscapeDeckV11(deckLiftsV11),
     mode,
     status:mode==="intact"?"running":"arming",approach,x:start,startingX:start,
     shuttleX:shipEscapeShuttleX_V9(plan),
