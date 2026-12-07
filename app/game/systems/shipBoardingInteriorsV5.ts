@@ -184,11 +184,26 @@ function addPhysicalCoverAndGalleriesV5(level: HuntCustomLevelV1, plan: ShipInte
   const liftPrimitives: HuntTerrainPrimitiveV1[] = plan.rooms.flatMap((room, index) => {
     const gallery = platforms.find(item => item.id === level.id + "-gallery-" + index);
     if (!gallery) return [];
+    const x = Math.round(gallery.x + 14);
+    const width = Math.min(90, gallery.width - 28);
+    // Keep previously authored V5/classic hull geometry and checkpoints
+    // stable. Full cabins belong to the three newly added original hulls;
+    // earlier ship classes retain their existing gravlift mechanics.
+    const modernCabin = ["escorte-coloniale", "transport-synth", "brouilleur-renegat"].includes(plan.classId);
+    if (modernCabin && index % 2 === 0) return [{
+      kind: "ship-cabin-lift" as const,
+      id: "sh8-cabin-" + index,
+      x, width,
+      rise: level.world.floorY - gallery.y,
+      periodSeconds: 14,
+      travelSeconds: 4,
+      dwellSeconds: 3,
+      phase: 0,
+    }];
     return [{
       kind: "ship-gravlift" as const,
       id: "sh5-lift-" + index,
-      x: Math.round(gallery.x + 14),
-      width: Math.min(90, gallery.width - 28),
+      x, width,
       height: level.world.floorY - gallery.y + 32,
       lift: 370,
       cycle: { periodSeconds: 9, activeSeconds: 7, phase: index % 3 },
