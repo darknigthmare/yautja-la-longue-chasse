@@ -7,10 +7,11 @@ import { useMenuGamepad } from "./useMenuGamepad";
 import { controlBindingsForContext, type ControlBindings } from "./systems/controlBindings";
 import type { HuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import {
-  createShipBoardingV1, shipBoardingOutcomeV1,
+  shipBoardingOutcomeV1,
   type ShipBoardingDirectionV1, type ShipBoardingResultV1,
 } from "./systems/shipBoardingV1";
 import type { GameMusicContext, GameSfxId } from "./sound";
+import { createDeepShipBoardingV5 } from "./systems/shipBoardingInteriorsV5";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
@@ -58,9 +59,9 @@ type Phase = "briefing" | "hunt" | "debrief";
 /** See {@link ShipBoardingV1Props}. */
 export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const { direction, shipClassId, seed, enemyName, onComplete, onExit } = props;
-  const boarding = useMemo(() => createShipBoardingV1({ direction, shipClassId, seed, enemyName }),
+  const boarding = useMemo(() => createDeepShipBoardingV5({ direction, shipClassId, seed, enemyName }),
     [direction, shipClassId, seed, enemyName]);
-  const { briefing, mission, level, errors } = boarding;
+  const { briefing, mission, level, errors, interior } = boarding;
   const [phase, setPhase] = useState<Phase>("briefing");
   const [result, setResult] = useState<ShipBoardingResultV1 | null>(null);
   const rootRef = useRef<HTMLElement>(null);
@@ -150,6 +151,18 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         {briefing.decks.map((deck, index) => <div key={index} className={styles.deck} data-deck={deck.kind}
           style={{ flexGrow: deck.width }}><span>{deck.label}</span></div>)}
       </div>
+      <details className={styles.interiorPlan} data-boarding-interior-v5>
+        <summary>Plan complet du bord · {interior.rooms.length} compartiments, {interior.doorways.length} passages</summary>
+        <p>Les passerelles, échelles et couvertures sont de vrais éléments du terrain de combat.
+          Les panneaux, trophées et portes ouvertes restent des illustrations tant qu'aucun contrôle physique ne les verrouille.</p>
+        <ol>
+          {interior.rooms.map(room => <li key={room.id} data-interior-room={room.kind}>
+            <strong>{room.title}</strong>
+            <small>{room.deckLevel} · {room.atmosphere} · résistance {room.resistance}</small>
+            <span>{room.objectives.join(" · ")}</span>
+          </li>)}
+        </ol>
+      </details>
       <div className={styles.columns}>
         <section>
           <h3>Ce qu’il faut accomplir</h3>
