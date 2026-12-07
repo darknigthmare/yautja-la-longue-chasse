@@ -233,7 +233,7 @@ import {
 } from "./systems/trophyRitual";
 import { huntRetreatRefusalV1, physicalHuntRetreatCompletedV1, huntRetreatCheckpointValidV1 } from "./systems/huntRetreatV1";
 import {
-  normalizePreyContinuityV1, preyContinuityFromContactV1, preyEncounterPositionV1,
+  normalizePreyContinuityV1, preyContinuityFromContactV1, preyContinuityEnabledV1, preyEncounterPositionV1,
   stepPreyFlightV1, validPreyFlightV1, type PreyContinuityV1, type PreyFlightV1,
 } from "./systems/huntPreyContinuityV1";
 import { drawMudFootstep, drawWorldHazard } from "./worldHazardRendering";
@@ -1630,7 +1630,7 @@ function makeGameState(
   preyContinuity?: PreyContinuityV1 | null,
 ): GameState {
   const exploration = normalizeExplorationProgress(explorationProgress);
-  const oldPrey = !customLevel && typeof ecologyRunSeed === "number" &&
+  const oldPrey = !customLevel && preyContinuityEnabledV1(mission.id) && typeof ecologyRunSeed === "number" &&
     Number.isSafeInteger(ecologyRunSeed) && ecologyRunSeed >= 0
     ? normalizePreyContinuityV1(preyContinuity, mission.trophy.id, ecologyRunSeed)
     : null;
@@ -3739,7 +3739,7 @@ function resultFor(
   const cargoDelivered = outcome === "success" || physicalRetreat;
   const completedAt = new Date().toISOString();
   const extractedAttempt = Number(state.huntRites.runId.slice(mission.id.length + 1));
-  const contact = physicalRetreat && !state.customLevel && Number.isSafeInteger(extractedAttempt)
+  const contact = physicalRetreat && !state.customLevel && preyContinuityEnabledV1(mission.id) && Number.isSafeInteger(extractedAttempt)
     ? preyContinuityFromContactV1({
         targetId: mission.trophy.id, sourceAttempt: extractedAttempt,
         active: state.boss.active, alive: state.boss.alive,
