@@ -76,6 +76,10 @@ export const EXPEDITION_MEMBER_HEALTH: Readonly<Record<ExpeditionMemberId, numbe
   'avp-scar-pre2004': historicalYoungBloodV1('avp-scar-pre2004')!.health,
   'avp-celtic-pre2004': historicalYoungBloodV1('avp-celtic-pre2004')!.health,
   'avp-chopper-pre2004': historicalYoungBloodV1('avp-chopper-pre2004')!.health,
+  'pred-jungle-pre1987': historicalYoungBloodV1('pred-jungle-pre1987')!.health,
+  'pred2-city-pre1997': historicalYoungBloodV1('pred2-city-pre1997')!.health,
+  'pred-jungle-memory': knownYoungBloodProfileV1('pred-jungle-memory')!.health,
+  'pred2-city-memory': knownYoungBloodProfileV1('pred2-city-memory')!.health,
 });
 export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { cooldown: number; damage: number }>> = Object.freeze({
   karhek: { cooldown: 1.55, damage: 9 }, saketh: { cooldown: 1.8, damage: 12 },
@@ -92,6 +96,10 @@ export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { coo
   'avp-scar-pre2004': { ...historicalYoungBloodV1('avp-scar-pre2004')!.attack },
   'avp-celtic-pre2004': { ...historicalYoungBloodV1('avp-celtic-pre2004')!.attack },
   'avp-chopper-pre2004': { ...historicalYoungBloodV1('avp-chopper-pre2004')!.attack },
+  'pred-jungle-pre1987': { ...historicalYoungBloodV1('pred-jungle-pre1987')!.attack },
+  'pred2-city-pre1997': { ...historicalYoungBloodV1('pred2-city-pre1997')!.attack },
+  'pred-jungle-memory': { ...knownYoungBloodProfileV1('pred-jungle-memory')!.attack },
+  'pred2-city-memory': { ...knownYoungBloodProfileV1('pred2-city-memory')!.attack },
 });
 
 export function expeditionMemberIds(plan: Pick<PlanetInsertionPlan, 'team' | 'memberIds'>): readonly ExpeditionMemberId[] {
