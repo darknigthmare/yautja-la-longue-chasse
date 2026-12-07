@@ -9,6 +9,7 @@ import {
   type BoardingRoomV5, type BoardingFixtureV5,
 } from "./shipInteriorPlanV5";
 import type { WorldPlatform, WorldClimbable, CoverNode } from "./worldBlueprints";
+import { applyShipBoardingCrewV6 } from "./shipBoardingCrewV6";
 
 /**
  * Extended, ACTUAL geometry and scene plans for ship boarding.
@@ -253,13 +254,19 @@ export function createDeepShipBoardingV5(request: ShipBoardingRequestV1): DeepSh
   const cached = cache.get(key);
   if (cached) return cached;
   const interior = createPlanV5(base);
-  const level = addPhysicalCoverAndGalleriesV5(base.level, interior);
-  const errors = [...base.errors, ...validateShipInteriorPlanV5(interior),
-    ...validateHuntCustomLevelV1(level, {
+  const layout = addPhysicalCoverAndGalleriesV5(base.level, interior);
+  const crew = applyShipBoardingCrewV6(base.briefing.shipClassId, base.mission, layout);
+  const errors = [...base.errors, ...crew.errors, ...validateShipInteriorPlanV5(interior),
+    ...validateHuntCustomLevelV1(crew.level, {
       ...base.host,
-      waveIds: base.mission.enemyWaves.map(wave => wave.id),
+      waveIds: crew.mission.enemyWaves.map(wave => wave.id),
     })];
-  const result: DeepShipBoardingV5 = { ...base, level, errors, interior };
+  const briefing = { ...base.briefing, bossName: crew.mission.boss.name,
+    bossTitle: crew.mission.boss.title,
+    objectives: crew.mission.objectives.map(item => ({
+      id: item.id, label: item.label, description: item.description,
+    })) };
+  const result: DeepShipBoardingV5 = { ...base, mission: crew.mission, level: crew.level, briefing, errors, interior };
   if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value as string);
   cache.set(key, result);
   return result;
