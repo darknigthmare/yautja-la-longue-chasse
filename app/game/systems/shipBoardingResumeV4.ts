@@ -1,0 +1,237 @@
+import type { ShipBoardingResultV1 } from "./shipBoardingV1";
+import type { BoardingApproachV2, BoardingEscapeStateV2 } from "./shipBoardingResolutionV2";
+
+/** A single active escape belonging to an actual encountered space-route ship.
+ * A snapshot is a recovery point, not a completion or a reward receipt. */
+export interface ShipBoardingResumeV4 {
+  version: 1;
+  ownerCreatedAt: string;
+  tripId: string;
+  contactId: string;
+  routeId: string;
+  atLeg: number;
+  shipClassId: string;
+  seed: number;
+  approach: BoardingApproachV2;
+  decision: "claim" | "leave" | "sabotage" | "withdraw";
+  baseResult: ShipBoardingResultV1;
+  escape: BoardingEscapeStateV2;
+}
+export interface ShipBoardingResumeContactV4 {
+  tripId: string; contactId: string; routeId: string; atLeg: number;
+  shipClassId: string; seed: number;
+}
+export type ShipBoardingResumeInspectionV4 = {
+  status: "absent" | "valid" | "invalid-save" | "future-version";
+  state: ShipBoardingResumeV4 | null;
+};
+const ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const TRIP = /^voyage-v159-[1-9][0-9]*$/;
+const exact = (o: Record<string, unknown>, keys: readonly string[]) =>
+  Object.keys(o).length === keys.length && keys.every(k => Object.hasOwn(o, k));
+const isObj = (v: unknown): v is Record<string, unknown> =>
+  v !== null && typeof v === "object" && !Array.isArray(v) &&
+  (Object.getPrototypeOf(v) === Object.prototype || Object.getPrototypeOf(v) === null);
+const finite = (v: unknown, min: number, max: number): v is number =>
+  typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
+const int = (v: unknown, min: number, max: number): v is number =>
+  Number.isSafeInteger(v) && finite(v, min, max);
+const boundedId = (v: unknown, max = 160): v is string =>
+  typeof v === "string" && v.length > 0 && v.length <= max && ID.test(v);
+const boundedText = (v: unknown, max = 500): v is string =>
+  typeof v === "string" && v.length > 0 && v.length <= max && !/[\x00-\x08\x0b\x0e-\x1f]/.test(v);
+const distinct = (list: readonly string[]) => new Set(list).size === list.length;
+const sabotageMethods = ["overload", "charges", "delayed"] as const;
+const hazardKinds = ["steam", "security", "bulkhead", "sentry"] as const;
+const breeds = ["human", "beast", "yautja"] as const;
+const pressureKinds = ["vacuum", "fire", "coolant"] as const;
+const contactStates = ["active", "evaded", "repelled"] as const;
+const include = (arr: readonly string[], value: unknown): value is string =>
+  typeof value === "string" && arr.includes(value);
+const hasOnly = (o: Record<string, unknown>, keys: readonly string[]) =>
+  Object.keys(o).every(k => keys.includes(k));
+const RESULTS = [
+  "outcome", "dishonour", "shipFate", "sabotageMethod", "approach",
+  "escapeSeconds", "escapeIntegrity", "returnedToAirlock", "hostileAlertsV2",
+  "exitVitalsV2", "survivingHostilesV3", "exitPositionV3", "returnContactsV3",
+];
+
+function validBase(raw: unknown, decision: ShipBoardingResumeV4["decision"]): raw is ShipBoardingResultV1 {
+  if (!isObj(raw) || !hasOnly(raw, RESULTS) ||
+      !int(raw.dishonour, 0, 100_000) ||
+      raw.outcome !== (decision === "withdraw" ? "withdrawn" : "captured") ||
+      (raw.approach !== undefined && !include(["stealth", "assault"], raw.approach)) ||
+      (raw.shipFate !== undefined && raw.shipFate !== null) ||
+      raw.returnedToAirlock !== undefined || raw.sabotageMethod !== undefined ||
+      raw.escapeSeconds !== undefined || raw.escapeIntegrity !== undefined ||
+      raw.returnContactsV3 !== undefined) return false;
+  if (raw.hostileAlertsV2 !== undefined && !int(raw.hostileAlertsV2, 0, 10_000)) return false;
+  if (raw.exitVitalsV2 !== undefined) {
+    const v = raw.exitVitalsV2;
+    if (!isObj(v) || !exact(v, ["health", "maxHealth", "energy", "maxEnergy"]) ||
+      !finite(v.maxHealth, 1, 100_000) || !finite(v.health, 0, v.maxHealth) ||
+      !finite(v.maxEnergy, 1, 100_000) || !finite(v.energy, 0, v.maxEnergy)) return false;
+  }
+  if (raw.exitPositionV3 !== undefined) {
+    const p = raw.exitPositionV3;
+    if (!isObj(p) || !exact(p, ["x", "worldWidth"]) ||
+      !finite(p.worldWidth, 100, 100_000) || !finite(p.x, 0, p.worldWidth)) return false;
+  }
+  if (raw.survivingHostilesV3 !== undefined) {
+    const actors = raw.survivingHostilesV3;
+    if (!Array.isArray(actors) || actors.length > 30) return false;
+    const seen = new Set<string>();
+    for (const actor of actors) {
+      if (!isObj(actor) || !exact(actor, ["id", "kind", "archetype", "x", "health", "maxHealth", "damage"]) ||
+        !boundedText(actor.id, 160) || seen.has(actor.id) ||
+        !include(breeds, actor.kind) || !boundedText(actor.archetype, 100) ||
+        !finite(actor.x, 0, 100_000) || !finite(actor.maxHealth, 1, 100_000) ||
+        !finite(actor.health, 0.001, actor.maxHealth) || !finite(actor.damage, 0, 1000)) return false;
+      seen.add(actor.id);
+    }
+  }
+  return true;
+}
+
+function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], approach: BoardingApproachV2): raw is BoardingEscapeStateV2 {
+  if (!isObj(raw)) return false;
+  const keys = [
+    "status", "approach", "method", "mission", "sabotageArmed", "armingAt",
+    "armingSeconds", "armingRequiredSeconds", "route", "hazards", "contacts",
+    "breaches", "sealedBreaches", "valveSeconds", "oxygenPercent",
+    "pressureDamageRemainder", "cleared", "distance", "progress",
+    "integrity", "energyPercent", "cloaked", "hostileAlerts",
+    "cuttingSeconds", "secondsTotal", "secondsLeft", "hatchSeconds",
+    "hatchRequiredSeconds", "hatchSealed", "shipSeparation",
+    "requiredSeparation", "playerHullPercent", "event",
+  ];
+  if (!exact(raw, keys) || raw.status !== "running" || raw.approach !== approach ||
+      !include(["return", "sabotage"], raw.mission) ||
+      raw.mission !== (decision === "sabotage" ? "sabotage" : "return") ||
+      !include(["none", ...sabotageMethods], raw.method) ||
+      (raw.mission === "return" && raw.method !== "none") ||
+      (raw.mission === "sabotage" && raw.method === "none") ||
+      typeof raw.sabotageArmed !== "boolean" ||
+      !finite(raw.distance, 100, 100_000) || !finite(raw.progress, 0, raw.distance) ||
+      !finite(raw.integrity, 0.01, 100) || !finite(raw.energyPercent, 0, 100) ||
+      !finite(raw.oxygenPercent, 0, 100) || !finite(raw.pressureDamageRemainder, 0, 1) ||
+      !finite(raw.valveSeconds, 0, 20) || typeof raw.cloaked !== "boolean" ||
+      !int(raw.hostileAlerts, 0, 10_000) || !finite(raw.cuttingSeconds, 0, 20) ||
+      !finite(raw.secondsTotal, 0, 100_000) || !finite(raw.secondsLeft, 0, raw.secondsTotal) ||
+      !finite(raw.armingAt, 0, raw.distance) || !finite(raw.armingSeconds, 0, 20) ||
+      !finite(raw.armingRequiredSeconds, 0, 20) ||
+      !finite(raw.hatchSeconds, 0, 20) || !finite(raw.hatchRequiredSeconds, 1, 20) ||
+      typeof raw.hatchSealed !== "boolean" ||
+      !finite(raw.requiredSeparation, 250, 100_000) ||
+      !finite(raw.shipSeparation, 0, raw.requiredSeparation) ||
+      !finite(raw.playerHullPercent, 0, 100) || !boundedText(raw.event, 600)) return false;
+  if (raw.mission === "return" && (raw.sabotageArmed || raw.secondsTotal !== 0 ||
+      raw.secondsLeft !== 0 || raw.armingRequiredSeconds !== 0)) return false;
+  if (raw.mission === "sabotage" &&
+      (raw.armingRequiredSeconds <= 0 || raw.secondsTotal <= 0 ||
+        (!raw.sabotageArmed && raw.secondsLeft !== raw.secondsTotal))) return false;
+  if (raw.hatchSealed && (raw.progress !== raw.distance ||
+      raw.hatchSeconds < raw.hatchRequiredSeconds)) return false;
+  if (!raw.hatchSealed && raw.shipSeparation !== 0) return false;
+  const route = raw.route;
+  if (!Array.isArray(route) || route.length < 3 || route.length > 20) return false;
+  let cursor = 0;
+  for (const deck of route) {
+    if (!isObj(deck) || !exact(deck, ["kind", "label", "from", "to"]) ||
+      !boundedText(deck.kind, 60) || !boundedText(deck.label, 100) ||
+      !finite(deck.from, 0, raw.distance) || deck.from !== cursor ||
+      !finite(deck.to, deck.from + 1, raw.distance)) return false;
+    cursor = deck.to;
+  }
+  if (cursor !== raw.distance || route[route.length - 1].kind !== "airlock") return false;
+  const hazards = raw.hazards;
+  if (!Array.isArray(hazards) || hazards.length > 35) return false;
+  const hazardIds = new Set<string>();
+  for (const h of hazards) {
+    if (!isObj(h) || !exact(h, ["id", "at", "kind", "label", "holdSeconds", "damage"]) ||
+      !boundedText(h.id) || hazardIds.has(h.id) || !finite(h.at, 1, raw.distance - 1) ||
+      !include(hazardKinds, h.kind) || !boundedText(h.label, 140) ||
+      !finite(h.holdSeconds, 0, 20) || !finite(h.damage, 0, 100)) return false;
+    hazardIds.add(h.id);
+  }
+  const cleared = raw.cleared;
+  if (!Array.isArray(cleared) || !cleared.every(id => typeof id === "string" && hazardIds.has(id)) ||
+      !distinct(cleared)) return false;
+  const contacts = raw.contacts;
+  if (!Array.isArray(contacts) || contacts.length > 8) return false;
+  const contactIds = new Set<string>();
+  for (const c of contacts) {
+    if (!isObj(c) || !exact(c, ["id", "kind", "archetype", "at", "healthRatio",
+      "damage", "status", "encounterSeconds", "retaliationSeconds"]) ||
+      !boundedText(c.id, 160) || contactIds.has(c.id) ||
+      !include(breeds, c.kind) || !boundedText(c.archetype, 100) ||
+      !finite(c.at, 0, raw.distance) || !finite(c.healthRatio, .01, 1) ||
+      !finite(c.damage, 0, 1000) || !include(contactStates, c.status) ||
+      !finite(c.encounterSeconds, 0, 20) || !finite(c.retaliationSeconds, 0, 20)) return false;
+    contactIds.add(c.id);
+  }
+  const breaches = raw.breaches;
+  if (!Array.isArray(breaches) || breaches.length > 3 || !Array.isArray(raw.sealedBreaches)) return false;
+  const breachIds = new Set<string>();
+  for (const b of breaches) {
+    if (!isObj(b) || !exact(b, ["id", "from", "to", "kind", "label",
+      "damagePerSecond", "oxygenPerSecond", "sealRequiredSeconds"]) ||
+      !boundedId(b.id) || breachIds.has(b.id) ||
+      !finite(b.from, 0, raw.distance) || !finite(b.to, b.from + 1, raw.distance) ||
+      !include(pressureKinds, b.kind) || !boundedText(b.label, 140) ||
+      !finite(b.damagePerSecond, 0, 100) || !finite(b.oxygenPerSecond, 0, 100) ||
+      !finite(b.sealRequiredSeconds, 0.1, 20)) return false;
+    breachIds.add(b.id);
+  }
+  if (raw.mission === "return" && breaches.length > 0) return false;
+  if (!raw.sealedBreaches.every(id => typeof id === "string" && breachIds.has(id)) ||
+      !distinct(raw.sealedBreaches)) return false;
+  return true;
+}
+
+/** Imported future and malformed run snapshots must not silently rewrite a
+ * previously saved ship. Old archives contain no property and stay valid. */
+export function inspectShipBoardingResumeV4(raw: unknown, ownerCreatedAt: string): ShipBoardingResumeInspectionV4 {
+  const absent: ShipBoardingResumeInspectionV4 = { status: "absent", state: null };
+  if (raw === undefined || raw === null) return absent;
+  if (isObj(raw) && typeof raw.version === "number" && raw.version > 1)
+    return { status: "future-version", state: null };
+  const invalid: ShipBoardingResumeInspectionV4 = { status: "invalid-save", state: null };
+  if (!isObj(raw) || !exact(raw, [
+    "version", "ownerCreatedAt", "tripId", "contactId", "routeId", "atLeg",
+    "shipClassId", "seed", "approach", "decision", "baseResult", "escape",
+  ]) || raw.version !== 1 || !ownerCreatedAt || raw.ownerCreatedAt !== ownerCreatedAt ||
+      typeof raw.tripId !== "string" || !TRIP.test(raw.tripId) ||
+      !boundedId(raw.contactId, 100) || !boundedId(raw.routeId, 120) ||
+      !boundedId(raw.shipClassId, 100) || !int(raw.atLeg, 1, 100) ||
+      !int(raw.seed, 0, 4_294_967_295) || !include(["stealth", "assault"], raw.approach) ||
+      !include(["claim", "leave", "sabotage", "withdraw"], raw.decision) ||
+      !validBase(raw.baseResult, raw.decision) ||
+      !validEscape(raw.escape, raw.decision, raw.approach)) return invalid;
+  try {
+    const json = JSON.stringify(raw);
+    if (json.length > 65_536) return invalid;
+    return { status: "valid", state: JSON.parse(json) as ShipBoardingResumeV4 };
+  } catch { return invalid; }
+}
+
+/** Captured only after the player enters the on-foot extraction scene. */
+export function captureShipBoardingResumeV4(
+  ownerCreatedAt: string, contact: ShipBoardingResumeContactV4,
+  approach: BoardingApproachV2, decision: ShipBoardingResumeV4["decision"],
+  baseResult: ShipBoardingResultV1, escape: BoardingEscapeStateV2,
+): ShipBoardingResumeV4 | null {
+  const candidate = { version: 1, ownerCreatedAt, ...contact,
+    approach, decision, baseResult, escape };
+  return inspectShipBoardingResumeV4(candidate, ownerCreatedAt).state;
+}
+
+export function matchingShipBoardingResumeV4(
+  raw: unknown, ownerCreatedAt: string, contact: ShipBoardingResumeContactV4,
+): ShipBoardingResumeV4 | null {
+  const snapshot = inspectShipBoardingResumeV4(raw, ownerCreatedAt).state;
+  return snapshot && snapshot.tripId === contact.tripId &&
+    snapshot.contactId === contact.contactId && snapshot.routeId === contact.routeId &&
+    snapshot.atLeg === contact.atLeg && snapshot.shipClassId === contact.shipClassId &&
+    snapshot.seed === contact.seed ? snapshot : null;
+}
