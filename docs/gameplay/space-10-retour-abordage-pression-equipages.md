@@ -42,6 +42,12 @@ Le terrain d'abordage V5 contient déjà des fuites `vacuum-leak` et des dalles 
 - Le HUD du retour indique la pression de la pièce et l'état des valves (fuite, réparation en cours, stabilisé). Une dalle scellée ne produit aucune monnaie ou propriété nouvelle.
 - Les portes de cette séquence sont des **cloisons de secours réarmées après le combat** ; leur état local n'est pas prétendu être un checkpoint complet de la précédente phase HuntCanvas.
 
+## Vaisseau personnel réellement utilisé dans la cinématique
+
+Le propriétaire de la coque est désormais déterminé par le reçu **V159/V89** du joueur dans `GameClient` (et pas par le nom du navire abordé). Le `personalShipId` optionnel traverse `SpaceTravelBoardingHandoffV1` et `ShipBoardingV1` jusqu’à `ShipBoardingEscapeV9`. La cinématique lit `shipTopAssetPath` du catalogue existant et montre le sprite supérieur du navire réellement acquis si le fichier est disponible. La vue supérieure `classic-predator-spaceship-top.webp` de V13 a été vérifiée dans le dépôt.
+
+En l'absence d'un `shipId` valide ou d'un asset disponible, la séquence garde sa silhouette de secours sans fabriquer un nouveau sprite, ni attribuer la propriété d'une coque adverse. Ce changement ne certifie pas le caractère 1:1 d'une interprétation de film non encore validée.
+
 ## Journal d'abordage et économie
 
 Le nouvel état `lost-on-retreat` représente un échec de retour **sans explosion**. `resolveSpaceTravelContactV1` le valide uniquement pour une vraie mission d'attaque perdue ; un faux bilan de capture ou de défense est refusé. Un rapport avec butin, champ d'acquisition inventé, durée impossible ou contact d'un autre trajet est rejeté. Le règlement de la route continue de posséder l'autorité des marques : la destruction ne donne pas la prime de capture.
