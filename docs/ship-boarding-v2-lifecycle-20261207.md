@@ -214,3 +214,22 @@ dans l'espace : il n'existe pas encore d'objet dérivant, de récupération,
 d'IA de navire de secours ni de scène jouable liée à cette trace. Les
 anciens rapports restent valides sans ces champs ; les rapports nouveaux
 ayant des liaisons incohérentes sont rejetés.
+
+## V3.2 — armement physique avant le chronomètre
+
+Le sabotage ne se déclenche plus à distance depuis le simple écran de
+résultats. Le mode jouable retourne jusqu'à la véritable zone
+`engine-room` ou `bridge` du parcours généré, matérialise la console,
+puis exige une interaction maintenue à portée. Le temps d'armement
+diffère pour surcharge, charges et sabotage différé.
+
+Le compte à rebours, le voyant rouge et les signaux sonores ne démarrent
+**qu'une fois cette étape accomplie**. Passer devant la console sans agir
+ne déclenche aucune destruction et ne crée aucun état de victoire.
+L'échec avant armement ne confirme pas une explosion fictive. L'extraction
+sans sabotage reste exemptée du terminal et du chronomètre.
+
+Cette interaction se trouve encore dans le mini-moteur d'évacuation et
+non dans le `HuntCanvas` d'origine; le placement est vrai sur le plan
+de ponts, mais il manque les sprites 1:1 de la console et les animations
+de la main Yautja sur l'appareil.

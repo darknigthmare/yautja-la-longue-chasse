@@ -225,3 +225,15 @@
   border-color:#a9b29a; background:linear-gradient(90deg,#252f2c,#575c4c,#1c2924); }
 .escapeStageContact[data-contact-kind="beast"] { width:50px; height:65px;
   border-radius:50% 40% 3px 4px; background:linear-gradient(90deg,#2c3932,#5b6856,#1d2729); }
+
+/* Sabotage is armed at an actual accessible machine-console coordinate;
+   the timer remains pending until this action really completes. */
+.escapeArming { display:grid; gap:5px; padding:12px 16px; background:#201d17;
+  border:1px solid #ae8052; margin:9px 0; color:#f1ddbc; }
+.escapeArming span { font-size:.86rem; }
+.escapeArming progress { width:100%; max-width:370px; accent-color:#e0ac6d; }
+.escapeArmingConsole { position:absolute; z-index:2; bottom:40px; width:45px; height:95px;
+  transform:translateX(-50%); background:linear-gradient(90deg,#293539,#667271,#212b32);
+  border:3px solid #b68b53; display:grid; place-items:center; font-size:26px;
+  color:#e7bc7a; box-shadow:0 0 25px #c0854966; pointer-events:none; }
+.escapeClock strong { overflow-wrap:anywhere; }

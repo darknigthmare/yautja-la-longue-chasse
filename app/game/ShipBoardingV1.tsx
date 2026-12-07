@@ -194,9 +194,11 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
             <small>Sécuriser la passerelle et remettre le bâtiment sous garde du clan.</small>
           </button>
         </div>
-        <h3>Sabotage à partir de la console du sas</h3>
-        <p>La liaison de secours permet d'armer une surcharge à distance. Le navire du chasseur
-          doit rejoindre le premier sas : il faudra traverser les coursives en sens inverse.</p>
+        <h3>Sabotage : armer physiquement les machines</h3>
+        <p>Il faut quitter ce sas, traverser jusqu'aux machines ou à la passerelle
+          pour programmer le réacteur ou poser les charges sur place. Aucun compte à rebours
+          n'est déclenché avant l'armement réel. Une fois la surcharge engagée, regagne
+          le premier sas avant la rupture de coque.</p>
         <div className={styles.methodChoices} role="group" aria-label="Méthode de sabotage">
           <button type="button" aria-pressed={method === "overload"} onClick={() => setMethod("overload")}>Surcharge rapide</button>
           <button type="button" aria-pressed={method === "charges"} onClick={() => setMethod("charges")}>Charges de démolition</button>
@@ -207,7 +209,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           chasse reste dans le rapport, quelle que soit l'approche choisie.</p>
         <div className={styles.actions}>
           <button type="button" className={styles.primary} onClick={sabotage} data-boarding-departure="sabotage">
-            Armer le sabotage et lancer l'évacuation
+            Rejoindre les machines et préparer le sabotage
           </button>
         </div>
       </div>

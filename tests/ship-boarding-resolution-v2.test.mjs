@@ -56,6 +56,14 @@ test("a fully played escape reaches the dock before the explosion", () => {
 
 test("a real countdown failure is not reported as victory", () => {
   let state = m.prepareBoardingEscapeV2(DECKS, 99, "charges", "stealth");
+  // A reactor cannot destroy itself just because the player opened the menu.
+  for (let i = 0; i < 200; i++) state = m.stepBoardingEscapeV2(state, {}, 0.1);
+  assert.equal(state.sabotageArmed, false);
+  assert.equal(state.secondsLeft, state.secondsTotal);
+  for (let i = 0; i < 600 && !state.sabotageArmed && state.status === "running"; i++) {
+    state = m.stepBoardingEscapeV2(state, input, 0.1);
+  }
+  assert.equal(state.sabotageArmed, true);
   for (let i = 0; i < 2000 && state.status === "running"; i++) state = m.stepBoardingEscapeV2(state, {}, 0.1);
   assert.equal(state.status, "lost");
   assert.equal(m.resolveBoardingDepartureV2(base, "sabotage", "stealth", state).outcome, "lost");
@@ -199,4 +207,35 @@ test("a surviving enemy can be repelled during the retreat without extra trophie
   const tampered = { ...state, contacts: state.contacts.map(x => ({ ...x, status: "active" })) };
   assert.equal(m.boardingEscapeDockedV2(tampered), false, "an unresolved hostile cannot be skipped");
   assert.throws(() => m.resolveBoardingDepartureV2(base, "claim", "stealth", tampered));
+});
+
+test("sabotage cannot start its countdown without actual arming at the authored machines", () => {
+  let state = m.prepareBoardingEscapeV2(DECKS, 17, "charges", "assault");
+  assert.ok(state.armingAt > state.route[0].to && state.armingAt < state.route.at(-1).from);
+  assert.equal(state.sabotageArmed, false);
+  const initialTime = state.secondsLeft;
+  for (let i = 0; i < 500; i++) state = m.stepBoardingEscapeV2(state, {}, .1);
+  assert.equal(state.sabotageArmed, false);
+  assert.equal(state.secondsLeft, initialTime);
+  // A player can reach the console but cannot trigger a remote detonation
+  // merely by sprinting past without completing the interaction.
+  for (let i = 0; i < 200; i++) state = m.stepBoardingEscapeV2(state,
+    { forward: true, sprint: true }, .1);
+  assert.equal(state.sabotageArmed, false);
+  assert.ok(state.progress <= state.armingAt);
+  for (let i = 0; i < 100 && !state.sabotageArmed; i++) state = m.stepBoardingEscapeV2(state,
+    { forward: true, interact: true }, .1);
+  assert.equal(state.sabotageArmed, true);
+  assert.equal(state.secondsLeft, initialTime);
+  const next = m.stepBoardingEscapeV2(state, {}, .1);
+  assert.ok(next.secondsLeft < initialTime);
+});
+
+test("normal extraction never arms a reactor even while interacting with ship machinery", () => {
+  let state = m.prepareBoardingReturnV2(DECKS, 17, "stealth");
+  for (let i = 0; i < 1000 && state.status === "running"; i++) state =
+    m.stepBoardingEscapeV2(state, { forward: true, sprint: true, interact: true }, .1);
+  assert.equal(state.status, "docked");
+  assert.equal(state.sabotageArmed, false);
+  assert.equal(state.secondsTotal, 0);
 });

@@ -47,8 +47,12 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
   const lastSoundEvent = useRef(initial.event);
   const soundRef = useRef(onSound);
   useEffect(() => { soundRef.current = onSound; }, [onSound]);
-  useEffect(() => { if (initial.mission === "sabotage") soundRef.current?.("vacuum-field-warning"); },
-    [initial.mission]);
+  useEffect(() => {
+    if (state.mission === "sabotage" && state.sabotageArmed) {
+      soundRef.current?.("pod-arm");
+      soundRef.current?.("vacuum-field-warning");
+    }
+  }, [state.mission, state.sabotageArmed]);
   const finishRef = useRef(onFinish);
   useEffect(() => { finishRef.current = onFinish; }, [onFinish]);
 
@@ -171,7 +175,9 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
     <div className={styles.escapeHeader}>
       <div>
         <p className={styles.eyebrow}>{sabotage ? "Code d'urgence · Réacteur instable" : "Extraction · SAS de retour"}</p>
-        <h2 className={styles.title}>{sabotage ? "Rejoins ton vaisseau avant la rupture de la coque" :
+        <h2 className={styles.title}>{sabotage ?
+          state.sabotageArmed ? "Réacteur condamné : cours jusqu'au navire !" :
+            "Infiltre les machines et arme le sabotage" :
           "La chasse est terminée. Regagne ton navire."}</h2>
         <p className={styles.subtitle}>Pont actuel : {room?.label ?? "Coursive"} · Le sas de retour est à l'autre extrémité.</p>
       </div>
@@ -180,13 +186,23 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
         onClick={() => { pressed.current.clear(); touch.current.clear(); setPaused(value => !value); }}>
         {paused ? "Reprendre" : "Pause"}
       </button>
-      {sabotage && <div className={styles.escapeClock} role="timer" aria-label="Temps avant destruction">
-        <span>Destruction dans</span><strong>{asTime(state.secondsLeft)}</strong>
+      {sabotage && <div className={styles.escapeClock} role="timer"
+        aria-label={state.sabotageArmed ? "Temps avant destruction" : "Chronomètre non déclenché"}>
+        <span>{state.sabotageArmed ? "Destruction dans" : "Réacteur non armé"}</span>
+        <strong>{state.sabotageArmed ? asTime(state.secondsLeft) : "EN ATTENTE"}</strong>
       </div>}
     </div>
     {paused && <div className={styles.escapePaused} role="status">
       <strong>Évacuation suspendue</strong>
       <span>Le chronomètre et les dangers sont gelés. Appuie sur Échap, Start ou Reprendre.</span>
+    </div>}
+    {sabotage && !state.sabotageArmed && <div className={styles.escapeArming}
+      data-boarding-arming={state.method}>
+      <strong>Console des machines · {Math.max(0, Math.round(state.armingAt - state.progress))} unités</strong>
+      <span>Rejoins le terminal de sabotage, puis maintiens E / A pendant
+        {state.armingRequiredSeconds.toFixed(1)} s pour programmer la destruction.</span>
+      <progress aria-label="Armement du réacteur" max={state.armingRequiredSeconds}
+        value={state.armingSeconds} />
     </div>}
     <div className={styles.escapeStats}>
       <span>État du chasseur : {state.integrity}%</span>
@@ -194,8 +210,10 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
       <span>Alertes réelles de l'équipage : {state.hostileAlerts}</span>
       <span>Adversaires survivants sur le trajet : {state.contacts.filter(enemy => enemy.status === "active").length}</span>
       <span>Progression : {Math.round(state.progress / state.distance * 100)}%</span>
-      <span>{sabotage ? "Sabotage : " + (state.method === "overload" ? "Surcharge immédiate" :
-        state.method === "delayed" ? "Surcharge différée" : "Charges de démolition") : "Retour normal · sans explosion"}</span>
+      <span>{sabotage ? "Sabotage " + (state.sabotageArmed ? "armé" : "à préparer") + " : " +
+        (state.method === "overload" ? "Surcharge immédiate" :
+        state.method === "delayed" ? "Surcharge différée" : "Charges de démolition") :
+        "Retour normal · sans explosion"}</span>
     </div>
     <div className={styles.escapeStage} data-stage-deck={room?.kind ?? "corridor"} data-emergency={sabotage}
       aria-label={"Coursive d'évacuation : " + (room?.label ?? "pont de retour")}>
@@ -224,7 +242,10 @@ export default function ShipBoardingEscapeV2({ initial, onFinish, appearance, lo
           style={{ left: screenX(enemy.at) }}>
           <span>{enemy.kind === "human" ? "H" : enemy.kind === "yautja" ? "Y" : "?"}</span>
         </div>)}
-      {sabotage && <div className={styles.escapeEmergencyLamp} aria-hidden="true" />}
+      {sabotage && !state.sabotageArmed && Math.abs(state.armingAt - state.progress) < 630 &&
+        <div className={styles.escapeArmingConsole} aria-hidden="true"
+          style={{ left: screenX(state.armingAt) }}>⚙</div>}
+      {sabotage && state.sabotageArmed && <div className={styles.escapeEmergencyLamp} aria-hidden="true" />}
       <div className={styles.escapeStageGround} aria-hidden="true" />
       {pending && Math.abs(pending.at - state.progress) < 560 && (
         <div className={styles.escapeStageObstacle} data-obstacle={pending.kind}
