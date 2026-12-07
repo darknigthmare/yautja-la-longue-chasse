@@ -6,9 +6,12 @@ const qa = homeworldSceneSsrV78();
 const residence = qa.load('app/game/systems/companionResidence.ts');
 const rare = qa.load('app/game/systems/rareHuntCompanionsV1.ts');
 const known=qa.load('app/game/systems/knownYoungBloodCompanionsV1.ts');
+const historic=qa.load('app/game/systems/historicalYoungBloodsV1.ts');
+const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
 const loyaltyRules = qa.load('app/game/systems/companionLoyaltyContractsV1.ts');
 const mobility = qa.load('app/game/systems/mobility/ledger.ts');
-const REGULAR_PILOT_IDS = residence.COMPANION_PILOT_IDS.filter(id => !rare.isRareHuntCompanionV1(id) && !known.isKnownYoungBloodV1(id));
+const REGULAR_PILOT_IDS = residence.COMPANION_PILOT_IDS.filter(id =>
+  !rare.isRareHuntCompanionV1(id) && !known.isKnownYoungBloodV1(id) && !historic.isHistoricalYoungBloodV1(id));
 const saves = qa.load('app/game/save.ts');
 const triad = qa.load('app/game/systems/planetInsertion.ts');
 const ops = qa.load('app/game/systems/clanShipOperations.ts');
@@ -80,6 +83,18 @@ function travelled() {
   for (const mission of MISSIONS) save = saves.applyMissionResult(save, rawResult(mission.id));
   return save;
 }
+function withMainlineVoyages(save, completed=20) {
+  const state=routes.createSpaceRoutesV159(OWNER);
+  const connection=routes.SPACE_ROUTES_V159[0];
+  return {...save,spaceRoutesV159:{...state,
+    tripSequence:completed,
+    currentSystemId:connection.systems[1],
+    location:{kind:'system',systemId:connection.systems[1]},
+    arrivals:[{tripId:'voyage-v159-'+completed,routeId:connection.id,
+      fromSystemId:connection.systems[0],toSystemId:connection.systems[1],legs:connection.legs}]
+  }};
+}
+
 function recruitTriad(save = fresh()) {
   let roster = save.expeditionRoster;
   for (const member of triad.TRIO_MEMBERS) roster = triad.recruitExpeditionMember(roster, OWNER, member.id);
@@ -343,7 +358,7 @@ test('existing veteran Ash-Scar earns a real six-hunt personal storyline without
   save=recruitTriad(save);
   save=refit(save,'karhek');
   const story=loyaltyRules.companionLoyaltyContractV1('ash-scar');
-  assert.equal(loyaltyRules.COMPANION_LOYALTY_CONTRACTS_V1.length,7);
+  assert.equal(loyaltyRules.COMPANION_LOYALTY_CONTRACTS_V1.length,15);
   assert.equal(story.chapters.length,6);
   save=perform(save,{type:'begin-loyalty',id:'ash-scar'});
   const incomplete=loyaltyRules.loyaltyCooperationLevelV1(save.companionResidence.loyalty[0]);
@@ -471,7 +486,7 @@ test('five known Young Blood or memorial candidates preserve historical identiti
   const already=perform(travelled(),{type:'discover'});
   assert.ok(candidates.every(p=>!already.companionResidence.contacts.some(x=>x.id===p.id)),
     'historical characters are not free recruits from an old completed hunt');
-  let eligible=travelled();
+  let eligible=withMainlineVoyages(travelled(),20);
   eligible={...eligible,profile:{...eligible.profile,honor:7000,rankId:'elite',acquiredRankIdV166:'elite'}};
   for(const profile of candidates){
     assert.equal(known.knownYoungBloodGateV1(eligible,profile.id),null,
@@ -495,7 +510,7 @@ test('five known Young Blood or memorial candidates preserve historical identiti
 
 test('five source-aware acolytes can join native triad only after fresh hunt, choices, real berth and preserves saves',()=>{
   for(const profile of known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1){
-    let save=travelled();save={...save,profile:{...save.profile,honor:7000,rankId:'elite',acquiredRankIdV166:'elite'}};
+    let save=withMainlineVoyages(travelled(),20);save={...save,profile:{...save.profile,honor:7000,rankId:'elite',acquiredRankIdV166:'elite'}};
     save=recruitTriad(save);
     save=pilot(save,profile.id);
     assert.equal(save.expeditionRoster.members.some(x=>x.id===profile.id),false,
