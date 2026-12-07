@@ -90,7 +90,12 @@ export function shipEscapeShuttleX_V9(plan:ShipInteriorPlanV5):number {
   return Math.min(plan.width-50,Math.max(125,(plan.rooms[0]?.startX??0)+180));
 }
 export function shipEscapeStartX_V9(plan:ShipInteriorPlanV5):number {
-  const boss=plan.rooms.find(room=>room.kind==="reactor"||room.kind==="bridge"||room.kind==="trophy");
+  // The last authored command/reactor room is the actual boarding boss zone.
+  // A trophy compartment in the middle of a cargo bay is not a shortcut to
+  // the exit: never start the return before the real final confrontation.
+  const boss=plan.rooms.slice().reverse().find(room=>
+    room.kind==="reactor"||room.kind==="bridge") ??
+    plan.rooms.slice().reverse().find(room=>room.kind==="trophy");
   const x=boss?boss.startX+boss.width*.45:plan.width*.77;
   return clamp(Math.round(x),shipEscapeShuttleX_V9(plan)+500,plan.width-130);
 }
