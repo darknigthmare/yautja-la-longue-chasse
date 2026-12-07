@@ -407,7 +407,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       if (!record(consent) || !exact(consent, ['version','ownerCreatedAt','tripId','beforeYear','afterYear','affectedIds']) ||
           consent.version!==1 || consent.ownerCreatedAt!==ownerCreatedAt || consent.tripId!==t.tripId ||
           !count(consent.beforeYear,2500) || !count(consent.afterYear,2500) ||
-          Number(consent.afterYear)<=Number(consent.beforeYear) ||
+          Number(consent.afterYear)<Number(consent.beforeYear) ||
           !Array.isArray(consent.affectedIds) || consent.affectedIds.length===0 || consent.affectedIds.length>5 ||
           consent.affectedIds.some(id=>typeof id!=='string'||!/^[-a-z0-9]+$/.test(id)) ||
           new Set(consent.affectedIds).size!==consent.affectedIds.length ||
