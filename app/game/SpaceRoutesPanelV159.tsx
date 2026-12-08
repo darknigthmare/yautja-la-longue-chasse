@@ -273,7 +273,10 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
               </button>
               <button type="button" className="ghost-button" disabled={disabled}
                 onClick={() => run({ kind: trip.legsDone === 0 ? "cancel-before-movement" : "begin-return" })}>
-                {trip.legsDone === 0 ? "Annuler avant le premier mouvement" : "Faire demi-tour vers l'origine"}
+                {trip.legsDone === 0 ? "Annuler avant le premier mouvement"
+                  : trip.incident?.incidentId === "SPACE-E24" && trip.incident.option === 1
+                    ? "Exécuter le retour choisi à l'incident E24"
+                    : "Faire demi-tour vers l'origine"}
               </button>
             </div>
           )}
