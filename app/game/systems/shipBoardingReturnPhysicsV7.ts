@@ -102,10 +102,23 @@ export function sameBoardingWorldV7(
 ): boolean {
   const reverse = <T extends {x:number;width:number}>(item:T):T =>
     ({...item, x: source.width - item.x - item.width});
+  // Authoring worlds carry material/AI metadata that never belongs to the
+  // minimal return receipt. Compare the same selected physical fields, not
+  // the extra source properties which would reject every honest checkpoint.
   const observed = {width:source.width, floorY:source.floorY,
-    platforms:source.platforms.map(reverse),
-    climbables:source.climbables.map(reverse),
-    hazards:source.hazards.map(reverse)};
+    platforms:source.platforms.map(p => reverse({
+      id:p.id,x:p.x,y:p.y,width:p.width,height:p.height,collision:p.collision,
+    })),
+    climbables:source.climbables.map(z => reverse({
+      id:z.id,kind:z.kind,x:z.x,y:z.y,width:z.width,height:z.height,
+    })),
+    hazards:source.hazards.map(h => reverse({
+      id:h.id,kind:h.kind,x:h.x,y:h.y,width:h.width,height:h.height,
+      damagePerSecond:h.damagePerSecond,cycle:h.cycle ? {
+        periodSeconds:h.cycle.periodSeconds,activeSeconds:h.cycle.activeSeconds,
+        phaseSeconds:h.cycle.phaseSeconds,
+      }:null,
+    }))};
   return projected.width === observed.width && projected.floorY === observed.floorY &&
     projected.minY === (source.minY ?? 0) &&
     JSON.stringify(projected.platforms) === JSON.stringify(observed.platforms) &&
