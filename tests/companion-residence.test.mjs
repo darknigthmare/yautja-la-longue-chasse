@@ -6,6 +6,7 @@ const qa = homeworldSceneSsrV78();
 const residence = qa.load('app/game/systems/companionResidence.ts');
 const rare = qa.load('app/game/systems/rareHuntCompanionsV1.ts');
 const known=qa.load('app/game/systems/knownYoungBloodCompanionsV1.ts');
+const expandedV20=qa.load('app/game/systems/additionalCanonicalHeroesV20.ts');
 const historic=qa.load('app/game/systems/historicalYoungBloodsV1.ts');
 const farewells=qa.load('app/game/systems/historicalFarewellsV1.ts');
 const filmDeparture=qa.load('app/game/systems/historicalDepartureV1.ts');
@@ -634,6 +635,64 @@ test('seven previously known acolytes join native triad only after new hunt and 
       roomId:presence.avatarRoomId});
     assert.match(crew,new RegExp('data-companion-avatar="'+profile.id+'"'),
       'an installed known acolyte has its own native modular actor in its real room');
+  }
+});
+
+
+test('all seven additional film hunters are real temporary allies only in their era and faction, not free copies',()=>{
+  const rosterIds=new Set();
+  for(const hero of expandedV20.ADDITIONAL_HISTORICAL_HEROES_V20){
+    assert.ok(!rosterIds.has(hero.id));rosterIds.add(hero.id);
+    let save=withMainlineVoyages(travelled(),hero.fateYear===2004?19:hero.fateYear===2010?35:43);
+    save={...save,profile:{...save.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:8000},
+      justice:{...save.justice,declaration:hero.factionGate==='bad-blood'?'bad-blood':'recognized'}};
+    save=recruitTriad(save);
+    assert.equal(historic.historicalYoungBloodGateV1(save,hero.id),null,hero.id);
+    const before=JSON.stringify(save);
+    save=pilot(save,hero.id);
+    assert.equal(save.expeditionRoster.members.some(x=>x.id===hero.id),false,
+      'a newly recruited historic hero stays in reserve until a real berth');
+    const marks=save.profile.clanMarks;
+    save=refit(save,hero.id);
+    assert.equal(save.profile.clanMarks,marks-25,'the 25 marks fund a berth, not a human or yautja slave');
+    assert.equal(save.expeditionRoster.members.filter(x=>x.id===hero.id).length,1);
+    assert.equal(residence.expeditionBoardingIssue(save,hero.id,SHIP),null);
+    assert.equal(triad.EXPEDITION_MEMBER_HEALTH[hero.id],hero.health);
+    assert.deepEqual(triad.EXPEDITION_MEMBER_ATTACK[hero.id],hero.attack);
+    const stored=saves.parseSaveImport(saves.exportSave(save));
+    assert.ok(stored.save,stored.failure);
+    assert.equal(stored.save.companionResidence.members.filter(x=>x.id===hero.id).length,1);
+    const after=withMainlineVoyages(save,hero.fateYear===2004?20:hero.fateYear===2010?36:44);
+    assert.match(residence.expeditionBoardingIssue(after,hero.id,SHIP),/historique|parti|missions|départ/i,
+      'a film event always ends the temporary enlistment');
+    assert.ok(before.length>0);
+  }
+});
+
+test('each of the seven new memorial Yautja earns a separate recruitment and real combat berth',()=>{
+  for(const profile of expandedV20.ADDITIONAL_MEMORIAL_HEIRS_V20){
+    const year=profile.sourceCharacter==='Wolf'?20:profile.sourceContinuity.includes('2010')?36:44;
+    let save=withMainlineVoyages(travelled(),year);
+    save={...save,profile:{...save.profile,rankId:'elite',acquiredRankIdV166:'elite',honor:8000},
+      justice:{...save.justice,declaration:profile.allowedJustice.includes('bad-blood')?'bad-blood':'recognized'}};
+    save=recruitTriad(save);
+    assert.equal(known.knownYoungBloodGateV1(save,profile.id),null,profile.id);
+    save=pilot(save,profile.id);
+    const before=save.profile.clanMarks;
+    save=refit(save,profile.id);
+    assert.equal(save.profile.clanMarks,before-45,profile.id);
+    assert.equal(save.expeditionRoster.members.filter(x=>x.id===profile.id).length,1);
+    assert.equal(triad.EXPEDITION_MEMBER_HEALTH[profile.id],profile.health);
+    assert.equal(residence.expeditionBoardingIssue(save,profile.id,SHIP),null);
+    assert.equal(residence.companionRecruitmentDefinition(profile.id).steps.length,3);
+    const story=loyaltyRules.companionLoyaltyContractV1(profile.id);
+    assert.equal(story.chapters.length,6);
+    save=perform(save,{type:'begin-loyalty',id:profile.id});
+    assert.equal(save.companionResidence.loyalty.find(x=>x.id===profile.id).status,'active');
+    assert.equal(save.companionResidence.loyalty.find(x=>x.id===profile.id).receipts.length,0);
+    const loaded=saves.parseSaveImport(saves.exportSave(save));
+    assert.ok(loaded.save,loaded.failure);
+    assert.equal(loaded.save.companionResidence.loyalty.find(x=>x.id===profile.id).chapterIndex,0);
   }
 });
 
