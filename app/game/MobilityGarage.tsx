@@ -186,7 +186,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
          <p>{recoveredWreckOffer.reason}</p>
          <p>Pose unique de +1 niveau de blindage (maximum 3), après récupération
            physique. Coût d’atelier : {WRECK_SALVAGE_V22.installMarks} Marques.</p>
-         <button type="button" disabled={!paidAllowed||!recoveredWreckOffer.eligible||
+         <button type="button" disabled={!paidAllowed||!permitAndRank||!recoveredWreckOffer.eligible||
            save.profile.clanMarks<WRECK_SALVAGE_V22.installMarks||recoveredWreckOffer.runId===null}
            onClick={()=>{if(recoveredWreckOffer.runId!==null)
              order({type:'install-wreck-armor-v22',modelId:model.id,...chassisArg,
