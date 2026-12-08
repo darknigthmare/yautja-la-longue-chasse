@@ -89,20 +89,20 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
     direction:"attack",shipClassId:"rodeur-epine",seed:27,
     enemyName:"Rôdeur Épine",approach:"stealth",
   });
-  assert.deepEqual(realHull.errors,[]);
+  assert.deepEqual(Array.from(realHull.errors),[]);
   const runId="boarding-v6:voyage-v159-4:epine-ronce-grise";
   const triad={version:1,method:"ship",team:"triad",memberIds:["karhek","saketh"]};
   const realBoarded=r.makeGameState(realHull.mission,save.loadout,save.inventory,
     "hunter",save.appearance,false,false,realHull.encounterRun,
     save.exploration,triad,runId,undefined,realHull.level);
-  assert.deepEqual(realBoarded.insertion.companions.map(x=>x.id),["karhek","saketh"]);
-  assert.deepEqual(realBoarded.insertion.patrolIds,[],
+  assert.deepEqual(Array.from(realBoarded.insertion.companions,x=>x.id),["karhek","saketh"]);
+  assert.deepEqual(Array.from(realBoarded.insertion.patrolIds),[],
     "no enemy wave should be imported from planetary insertion");
   assert.equal(realBoarded.dropShip,null);
   assert.equal(realBoarded.insertion.companions[0].status,"active");
   const witnessed=r.resultFor(realBoarded,realHull.mission,"hunter","abandoned");
   assert.equal(witnessed.boardingCrewWitnessV6.runId,runId);
-  assert.deepEqual(witnessed.boardingCrewWitnessV6.plan.memberIds,["karhek","saketh"],
+  assert.deepEqual(Array.from(witnessed.boardingCrewWitnessV6.plan.memberIds),["karhek","saketh"],
     "the default pair must remain explicitly identified even if insertion normalization omits it");
   assert.equal(witnessed.boardingCrewWitnessV6.members.length,2);
   assert.ok(witnessed.boardingCrewWitnessV6.members.every(x=>x.health>0&&x.x>0));
