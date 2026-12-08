@@ -337,8 +337,9 @@ import {
 import { companionWardrobeAppearanceV21, companionWardrobeForV21,
   isOriginalYautjaWardrobeEligibleV21, normalizeCompanionWardrobeStyleV21,
   type CompanionWardrobeRecordV21 } from "./systems/companionWardrobeV21";
-import { companionMasteryCombatV22, isCompanionMasteryEligibleV22,
-  type CompanionMasteryCombatV22, type CompanionMasteryRecordV22 } from "./systems/companionMasteryV22";
+import { companionMasteryCombatV22, companionMasterySnapshotV22, isCompanionMasteryEligibleV22,
+  type CompanionMasteryCombatV22, type CompanionMasteryRecordV22,
+  type CompanionMasterySnapshotV22 } from "./systems/companionMasteryV22";
 import {
   aidHuntCompanion, beginHuntCompanionBoarding, canAidHuntCompanion, cloneHuntInsertion,
   completeHuntCompanionBoarding, createHuntInsertion, huntInsertionLineOfSight, huntInsertionOutcome, huntInsertionPatrols,
@@ -12641,6 +12642,14 @@ export default function HuntCanvas({
     }
     return effects;
   });
+  const [frozenMasteryLevelsV22] = useState<Partial<Record<ExpeditionMemberId, CompanionMasterySnapshotV22>>>(() => {
+    const snapshots: Partial<Record<ExpeditionMemberId, CompanionMasterySnapshotV22>> = {};
+    for (const record of companionMasteryV22 ?? []) {
+      if (isCompanionMasteryEligibleV22(record.id))
+        snapshots[record.id] = companionMasterySnapshotV22(record.id, record);
+    }
+    return snapshots;
+  });
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
   const externallyPausedRef=useRef(externallyPaused);
@@ -14092,6 +14101,8 @@ export default function HuntCanvas({
     <div role="group" aria-label="Ordres de la triade" data-hunt-trio="true" style={{ display: 'grid', gap: 12, margin: '12px 0' }}>
       {ui.insertion.members.map(member => {
         const definition = expeditionMember(member.id)!;
+        const masteryHud = isCompanionMasteryEligibleV22(member.id)
+          ? frozenMasteryLevelsV22[member.id] ?? companionMasterySnapshotV22(member.id, null) : null;
         const unavailable = !assetsReady || missionOpeningOpen || ui.phase === 'dead' || ui.phase === 'finished' ||
           ui.dropShipPhase === 'boarding' || ui.dropShipPhase === 'departure';
         const stateLabel = member.status === 'downed' ? 'À stabiliser' : member.status === 'boarding' ? 'Embarque' :
@@ -14102,6 +14113,10 @@ export default function HuntCanvas({
           data-hunt-companion-order={member.order} style={{ borderLeft: `3px solid ${definition.color}`, paddingLeft: 10 }}>
           <strong style={{ color: definition.color }}>{definition.name}</strong>{' · '}{stateLabel}{' · '}
           {Math.ceil(member.health)}/{member.maxHealth}{' · '}{member.distance <= 125 ? 'à portée' : member.distance < 350 ? 'près de toi' : 'éloigné'}
+          {masteryHud && <p data-hunt-companion-mastery-v22={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
+            Maîtrise niveau {masteryHud.level}/50 · {masteryHud.xp} XP · +{masteryHud.damageBonus} frappe ·
+            cadence ×{masteryHud.attackCooldownMultiplier.toFixed(2)}
+          </p>}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 7 }}>
             <button type="button" style={styles.secondaryButton} disabled={unavailable || member.status !== 'active'}
               aria-label={`${definition.name} : suivre`} aria-pressed={member.order === 'follow'}
