@@ -180,14 +180,25 @@ export function createPlayableSpaceHuntV4(
   const templateBoarding = interior
     ? createDeepShipBoardingV5({ direction: "attack", shipClassId: boardingClass, seed: runSequence, enemyName: site.title })
     : null;
-  const templateMission = templateBoarding?.mission ?? MISSION_BY_ID[site.hostMissionId as MissionId];
-  const mission = reframeMissionV4(site, templateMission);
+  // A station/ship hull supplies the REAL physical interior, but must never
+  // silently replace the site's recorded host mission with the carrier's
+  // unrelated template. Keep specialist ship crew moves on authored V4 ship
+  // contracts, while biomask memories and derelicts retain their own host
+  // combat. In all cases the custom WorldBlueprint belongs to the SAME
+  // MissionId used by HuntCanvas checkpoints and archived reports.
+  const sourceMission = site.kind === "ship" && templateBoarding
+    ? templateBoarding.mission
+    : MISSION_BY_ID[site.hostMissionId as MissionId];
+  const mission = reframeMissionV4(site, {
+    ...sourceMission, id: site.hostMissionId,
+  });
+  const world = isolateWorldV4(
+    templateBoarding?.level.world ?? worldBlueprintFor(site.hostMissionId),
+    shortId,
+  );
   const level: HuntCustomLevelV1 = {
     id: shortId,
-    world: isolateWorldV4(
-      templateBoarding?.level.world ?? worldBlueprintFor(site.hostMissionId),
-      shortId,
-    ),
+    world: { ...world, missionId: site.hostMissionId },
     backdrop: backdropForV4(site),
     ...(templateBoarding?.level.shipInterior ? { shipInterior: templateBoarding.level.shipInterior } : {}),
     // Carry real doors, gravity lifts and vacuum repair pads into space-site
