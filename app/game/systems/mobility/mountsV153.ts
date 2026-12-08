@@ -186,6 +186,22 @@ export interface MountTrialV153 {
   /** Position de marche dans un parcours de terrain, absente des anciennes approches. */
   fieldAt?: number;
 }
+export interface MountSaddleForgeV19 {
+  version: 1;
+  clanId: "CL7" | "CL15";
+  materialUnits: 3;
+  fatigueReduction: 2;
+}
+/** Original game-specific saddle, independent from cosmetic saddle pigments.
+ * One proof is attached to one recruited mount, not the species catalogue. */
+export function normalizeMountSaddleForgeV19(raw: unknown): MountSaddleForgeV19 | null {
+  if (!raw || typeof raw!=="object" || Array.isArray(raw)) return null;
+  const r=raw as Record<string,unknown>;
+  return Object.keys(r).length===4&&r.version===1&&(r.clanId==="CL7"||r.clanId==="CL15")&&
+    r.materialUnits===3&&r.fatigueReduction===2
+    ? {version:1,clanId:r.clanId,materialUnits:3,fatigueReduction:2} : null;
+}
+
 export interface MountV153 {
   id: string; recruitedRevision: number;
   proof:
@@ -193,6 +209,7 @@ export interface MountV153 {
     | { kind: 'tournament'; trialId: string; eventIds: string[]; rideId: number; ticks: number; impacts: number; adoptionMarks?: never };
   bond: number; fatigue: number; injury: number; sessions: number;
   appearance?: AnimalAppearance;
+  saddleForgeV19?: MountSaddleForgeV19;
 }
 export interface MountSessionV153 { id: string; mountId: string; gain: number; explosions: number }
 export interface MountsV153 {
@@ -290,8 +307,11 @@ export function inspectMountsV153(raw: unknown, owner: string): { status: 'absen
   for (const m of raw.mounts) {
     if (!record(m) || typeof m.id !== 'string' || ids.has(m.id)) return bad;
     const painted = Object.hasOwn(m, 'appearance');
-    if (!keys(m, painted ? [...MOUNT_KEYS, 'appearance'] : MOUNT_KEYS) ||
-        (painted && !normalizeAnimalAppearance(m.appearance))) return bad;
+    const saddled = Object.hasOwn(m, 'saddleForgeV19');
+    if (!keys(m, [...MOUNT_KEYS,...(painted ? ['appearance'] : []),
+        ...(saddled ? ['saddleForgeV19'] : [])]) ||
+        (painted && !normalizeAnimalAppearance(m.appearance)) ||
+        (saddled && !normalizeMountSaddleForgeV19(m.saddleForgeV19))) return bad;
     const profile = mountProfileV153(m.id);
     if (!profile || (profile.recruitment !== 'trust-exercises' && m.id !== WAR_KHA_RHA_ID_V156)) return bad;
     if (!integer(m.recruitedRevision, 1) || m.recruitedRevision > (raw.revision as number) || !integer(m.bond, 0, MOUNT_BOND_MAX_V153) ||
@@ -494,7 +514,11 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
       message = `Panique (${MOUNT_CONDITION_LABELS_V153[command.condition].toLowerCase()}) : séance interrompue, blessure +${MOUNT_PANIC_INJURY_V153}, aucun BOND. Le soigneur propose une reprise courte dans une nouvelle séance.`;
     } else {
       // Le BOND n'abaisse jamais la fatigue (STATE5-15).
-      m.fatigue = Math.min(100, m.fatigue + exercise.fatigue);
+      // A truly forged saddle redistributes load during completed exercises
+      // only. Panic still causes its full fatigue and injury; bond itself is
+      // never exchanged for rest (STATE5-15).
+      const fatigueAdded=Math.max(0,exercise.fatigue-(m.saddleForgeV19?.fatigueReduction ?? 0));
+      m.fatigue = Math.min(100, m.fatigue + fatigueAdded);
       const gain = Math.max(0, Math.min(exercise.gain, MOUNT_SESSION_GAIN_CAP_V153 - s.gain, MOUNT_BOND_MAX_V153 - m.bond));
       m.bond += gain; s.gain += gain;
       outcome = 'completed';
