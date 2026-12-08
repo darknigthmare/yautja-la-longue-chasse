@@ -4,6 +4,8 @@
 import type { ReserveHuntFieldV1, ReserveFieldPreyV1, ReserveFieldSupportV1 } from './reserveHuntSimulationV1';
 import type { ReserveHybridMotionV2, ReserveHybridTrackV2 } from './reserveHuntSimulationV2';
 import { reservePreyV1 } from './reserveHuntCatalogueV1';
+import { reserveHuntHabitatCanSeeV1, reserveHabitatSightLineV1, exposeReserveHuntHabitatActorV1, reserveHuntPreyShelterGoalV1, updateReserveHuntHabitatPreyV1, reserveHuntHabitatActorElevatedV1 } from './reserveHuntHabitatV1';
+import { reserveHuntDiveEvasionGoalV1, tryReserveHuntRivalLeapV1 } from './reserveHuntCanopyV1';
 import { reserveHuntWorldV2, reserveHuntSceneV2, reserveScenePointClearV2, type ReservePointV2, type ReserveHuntSceneV2 } from './reserveHuntWorldsV2';
 
 export type ReserveTacticalIntentV1 = 'unaware' | 'alert' | 'investigate' | 'search' | 'engage' | 'retreat' | 'windup' | 'recover';
@@ -105,13 +107,16 @@ export function reserveHuntTacticalContactsV1(field: ReserveHuntFieldV1): Reserv
     if (at.sceneId !== h.sceneId || prey.status === 'escaped') return [];
     const state = h.tactics?.prey[prey.id];
     if (!state) return [{ id: prey.id, visibility: 'visible' as const, intent: 'unaware' as const, alert: 0, windup: null, concealed: false }];
-    const range = distance(field.player, prey), scanning = field.tick < h.scanUntil && range <= 620;
-    const concealed = field.draft.preyArmament === 'original' && profile(prey).role === 'stalker' && prey.status === 'active' && state.intent !== 'windup' && state.intent !== 'recover'
+    const range = distance(field.player, prey), physicalSight = h.habitat ? reserveHabitatSightLineV1(scene, field.player, h.player.z, prey, at.z) : reserveTacticalSightLineV1(scene, field.player, prey);
+    const scanning = field.tick < h.scanUntil && range <= 620 && (!h.habitat || physicalSight);
+    const cloaked = field.draft.preyArmament === 'original' && profile(prey).role === 'stalker' && prey.status === 'active' && state.intent !== 'windup' && state.intent !== 'recover'
       && field.tick >= state.revealedUntil && range > 95;
-    const sight = range <= 680 && reserveTacticalSightLineV1(scene, field.player, prey);
-    if (!(sight && !concealed) && !scanning && !(sight && concealed && range <= 190)) return [];
-    return [{ id: prey.id, visibility: sight && !concealed ? 'visible' as const : 'outline' as const,
-      intent: state.intent, alert: state.alert, windup: state.attack && field.tick < state.attack.resolveTick
+    const covered = !reserveHuntHabitatCanSeeV1(field, field.player, h.player.z, prey.id), concealed = cloaked || covered;
+    const sight = range <= 680 && physicalSight;
+    if (!(sight && !concealed) && !scanning && !(sight && cloaked && !covered && range <= 190)) return [];
+    const visible = sight && !concealed;
+    return [{ id: prey.id, visibility: visible ? 'visible' as const : 'outline' as const,
+      intent: h.habitat && !visible ? 'unaware' as const : state.intent, alert: h.habitat && !visible ? 0 : state.alert, windup: (!h.habitat || visible) && state.attack && field.tick < state.attack.resolveTick
         ? { kind: state.attack.kind, startedTick: state.attack.startedTick, resolveTick: state.attack.resolveTick, target: { ...state.attack.target } } : null, concealed }];
   });
 }
@@ -137,9 +142,11 @@ export function recordReserveHuntTacticalStimuliV1(field: ReserveHuntFieldV1, pr
   t.feedback = t.feedback.filter(event => field.tick - event.tick <= 60).slice(-11);
   if (field.phase === 'hunt' && !reserveHuntArrivalProtectedV1(field) && h.sceneId === prior.sceneId) {
     if (h.lastAttack?.tick === field.tick) addNoise(field, 'player', pointOf(field.player, h.player), field.draft.equipment === 'standard' ? 350 : 170, 'weapon');
+    else if (h.canopy?.dive?.startedTick === field.tick) addNoise(field, 'player', pointOf(field.player, h.player), 220, 'step');
     else if (!prior.player.grounded && h.player.grounded) addNoise(field, 'player', pointOf(field.player, h.player), field.player.mounted ? 320 : 190, 'landing');
-    else if (field.tick % 15 === 0 && distance(field.player, previous.player) > 1 && h.player.grounded) {
-      addNoise(field, 'player', pointOf(field.player, h.player), field.player.mounted ? 300 : field.player.cloak ? 85 : 150, 'step');
+    else if (field.tick % 15 === 0 && (distance(field.player, previous.player) > 1 || h.habitat && Math.abs(h.player.z - prior.player.z) > 1)
+      && (h.player.grounded || h.habitat?.actors.player.traversal)) {
+      addNoise(field, 'player', pointOf(field.player, h.player), h.habitat?.actors.player.traversal ? 170 : field.player.mounted ? 300 : field.player.cloak ? 85 : 150, 'step');
     }
   }
   if (field.tick % 20 === 0) for (const actor of field.supports) {
@@ -151,6 +158,7 @@ export function recordReserveHuntTacticalStimuliV1(field: ReserveHuntFieldV1, pr
   for (const prey of field.prey) {
     const old = previous.prey.find(entry => entry.id === prey.id);
     if (old && (prey.hp < old.hp || prey.stun > old.stun)) {
+      exposeReserveHuntHabitatActorV1(field, prey.id, 90);
       t.prey[prey.id].revealedUntil = field.tick + 150;
       t.prey[prey.id].alert = Math.max(65, t.prey[prey.id].alert);
     }
@@ -207,7 +215,9 @@ function sense(field: ReserveHuntFieldV1, prey: ReserveFieldPreyV1, state: Reser
     const range = distance(candidate.actor, prey), dx = candidate.actor.x - prey.x, dy = candidate.actor.y - prey.y;
     const looking = state.alert >= 45 || range < 95 || dx * state.lookX + dy * state.lookY >= -range * .15;
     const sight = range <= config.sight && Math.abs(own.z - candidate.motion.z) <= 210 && looking
-      && (!candidate.player || !field.player.cloak || range < 68) && reserveTacticalSightLineV1(scene, prey, candidate.actor);
+      && (!candidate.player || !field.player.cloak || range < 68)
+      && reserveHuntHabitatCanSeeV1(field, prey, own.z, candidate.id)
+      && (h.habitat ? reserveHabitatSightLineV1(scene, prey, own.z, candidate.actor, candidate.motion.z) : reserveTacticalSightLineV1(scene, prey, candidate.actor));
     const water = scene.surfaces.some(surface => surface.kind === 'water' && candidate.actor.x >= surface.x && candidate.actor.x <= surface.x + surface.width
       && candidate.actor.y >= surface.y && candidate.actor.y <= surface.y + surface.height);
     const scent = config.scent > 0 && range <= config.scent * (water ? .55 : 1) && Math.abs(own.z - candidate.motion.z) <= 65;
@@ -271,7 +281,7 @@ function targetById(field: ReserveHuntFieldV1, id: string): { actor: ReserveHunt
   const actor = field.supports.find(candidate => candidate.id === id && candidate.status === 'active');
   return actor ? { actor, motion: h.actors[id], player: false } : null;
 }
-const attackHeight = (kind: ReserveTacticalAttackKindV1) => kind === 'slam' ? 42 : kind === 'charge' ? 58 : kind === 'blade' ? 68 : kind === 'net' ? 72 : 90;
+const attackHeight = (kind: ReserveTacticalAttackKindV1, habitat = false) => kind === 'slam' ? 42 : kind === 'charge' ? 58 : kind === 'blade' ? 68 : habitat ? 260 : kind === 'net' ? 72 : 90;
 function resolveAttack(field: ReserveHuntFieldV1, prey: ReserveFieldPreyV1, attack: ReserveTacticalAttackV1, services: ReserveTacticalServicesV1): void {
   const h = field.hybrid!, t = h.tactics!, at = h.actors[prey.id], config = profile(prey), target = targetById(field, attack.targetId);
   const scene = reserveHuntSceneV2(field.worldId, at.sceneId)!;
@@ -282,8 +292,8 @@ function resolveAttack(field: ReserveHuntFieldV1, prey: ReserveFieldPreyV1, atta
     const closeToAim = distance(target.actor, attack.target) <= radius && Math.abs(target.motion.z - attack.target.z) <= (attack.kind === 'slam' ? 42 : 62);
     const reach = attack.kind === 'charge' ? 86 : config.reach;
     const closeToBody = (scene.mode === 'side' ? Math.abs(target.actor.x - prey.x) : distance(target.actor, prey)) <= reach
-      && Math.abs(target.motion.z - at.z) <= attackHeight(attack.kind);
-    if (closeToAim && closeToBody && reserveTacticalSightLineV1(scene, prey, target.actor)) {
+      && Math.abs(target.motion.z - at.z) <= attackHeight(attack.kind, !!h.habitat);
+    if (closeToAim && closeToBody && (h.habitat ? reserveHabitatSightLineV1(scene, prey, at.z, target.actor, target.motion.z) : reserveTacticalSightLineV1(scene, prey, target.actor))) {
       const before = target.actor.hp;
       services.damage(target.actor, Math.max(2, reservePreyV1(prey.definitionId)!.damage - (target.player && field.draft.equipment === 'standard' ? 2 : 0)), target.player);
       hitPlayer = target.player && target.actor.hp < before;
@@ -309,6 +319,10 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
     if (prey.status === 'stunned' && field.tick >= prey.stunnedUntil) { prey.status = 'active'; prey.stun = 40; prey.captureTicks = 0; }
     if (prey.status !== 'active') {
       state.attack = null; state.intent = prey.status === 'stunned' ? 'recover' : 'unaware';
+      if (reserveHuntHabitatActorElevatedV1(field, prey.id)) {
+        updateReserveHuntHabitatPreyV1(field, prey, null, false, services.navigate);
+        continue;
+      }
       if (prey.status === 'stunned' || prey.status === 'dead') {
         services.physics(prey, at, reserveHuntSceneV2(field.worldId, at.sceneId)!);
         if (!prey.hp) prey.status = 'dead';
@@ -319,8 +333,15 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
     const sensed = sense(field, prey, state, config);
     const armed = def.species === 'alien' || field.draft.preyArmament === 'original';
     const retreat = !armed || prey.hp / def.maxHealth <= config.retreatAt;
+    const canopyMotion = h.habitat && !state.attack && (tryReserveHuntRivalLeapV1(field, prey, state.lastKnown,
+      sensed ? { x: sensed.actor.x, y: sensed.actor.y, sceneId: sensed.motion.sceneId } : null)
+      || updateReserveHuntHabitatPreyV1(field, prey, state.lastKnown, !!sensed, services.navigate));
+    const elevated = reserveHuntHabitatActorElevatedV1(field, prey.id);
+    const evasion = !elevated && reserveHuntDiveEvasionGoalV1(field, prey, !!sensed && sensed.id === 'player', state.alert);
     if (state.attack && !armed) state.attack = null;
-    if (state.attack) {
+    if (canopyMotion) {
+      state.intent = 'retreat'; state.attack = null;
+    } else if (state.attack) {
       const attack = state.attack;
       if (field.tick < attack.resolveTick) state.intent = 'windup';
       else if (attack.kind === 'charge' && field.tick < attack.finishTick && distance(prey, attack.target) > 48) {
@@ -333,26 +354,38 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
       }
     } else if (state.intent === 'recover' && field.tick < state.phaseUntil) {
       // The recovery is real: the creature cannot immediately replace a missed strike.
+    } else if (evasion) {
+      state.intent = 'retreat';
+      if (distance(prey, evasion) > 12) services.navigate(prey, at, evasion, def.speed * 2.2);
     } else if (retreat) {
       state.intent = 'retreat';
-      services.navigate(prey, at, world.escape, def.speed * 1.35);
+      if (!elevated) {
+        const shelter = reserveHuntPreyShelterGoalV1(field, prey, state.lastKnown);
+        if (!shelter || distance(prey, shelter) > 18) services.navigate(prey, at, shelter ?? world.escape, def.speed * 1.35);
+      }
     } else if (sensed) {
       state.intent = state.alert < 45 ? 'alert' : 'engage';
       const range = scene.mode === 'side' ? Math.abs(sensed.actor.x - prey.x) : distance(prey, sensed.actor);
-      if (state.alert >= 45 && prey.cooldown === 0 && range <= config.reach && Math.abs(at.z - sensed.motion.z) <= attackHeight(config.kind)
-        && reserveTacticalSightLineV1(scene, prey, sensed.actor)) {
+      if (state.alert >= 45 && prey.cooldown === 0 && range <= config.reach && Math.abs(at.z - sensed.motion.z) <= attackHeight(config.kind, !!h.habitat)
+        && (h.habitat ? reserveHabitatSightLineV1(scene, prey, at.z, sensed.actor, sensed.motion.z) : reserveTacticalSightLineV1(scene, prey, sensed.actor))) {
         state.attack = { kind: config.kind, startedTick: field.tick, resolveTick: field.tick + config.windup,
           finishTick: field.tick + config.windup + (config.kind === 'charge' ? 32 : 1),
           target: pointOf(sensed.actor, sensed.motion), targetId: sensed.id };
         state.intent = 'windup'; state.revealedUntil = field.tick + config.windup + config.recovery + 35;
+        exposeReserveHuntHabitatActorV1(field, prey.id, config.windup + config.recovery + 35);
         prey.facing = sensed.actor.x >= prey.x ? 1 : -1;
-      } else if (state.alert >= 45) {
+      } else if (state.alert >= 45 && !elevated) {
         const goal = combatPosition(field, prey, sensed.actor, config, index);
         if (distance(prey, goal) > 24) services.navigate(prey, at, goal, def.speed * (config.role === 'stalker' ? 1.65 : 1.2));
       }
     } else if (state.lastKnown && field.tick - state.lastKnown.tick <= 360) {
       const memory = state.lastKnown;
-      if (memory.sceneId === at.sceneId && distance(prey, memory) > 55) {
+      const shelter = !elevated && reserveHuntPreyShelterGoalV1(field, prey, memory);
+      if (elevated) state.intent = 'search';
+      else if (shelter) {
+        state.intent = 'retreat';
+        if (distance(prey, shelter) > 18) services.navigate(prey, at, shelter, def.speed);
+      } else if (memory.sceneId === at.sceneId && distance(prey, memory) > 55) {
         state.intent = 'investigate'; services.navigate(prey, at, memory, def.speed * 1.15);
       } else {
         state.intent = 'search';
@@ -366,7 +399,8 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
     } else {
       state.lastKnown = null; state.intent = 'unaware';
       const natural = def.species === 'alien', late = field.tick >= h.preyEscapeTick - 2700;
-      if (natural && !late) {
+      if (elevated) state.intent = 'search';
+      else if (natural && !late) {
         const homeScene = reserveHuntSceneV2(field.worldId, state.home.sceneId)!;
         const phase = Math.floor((field.tick + index * 75) / 180) % 4;
         const goal = safeGoal(homeScene, { x: state.home.x + Math.cos(phase * Math.PI / 2) * 125, y: state.home.y + Math.sin(phase * Math.PI / 2) * 90 });
@@ -379,8 +413,10 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
     if (!state.attack && distance(before, prey) > .1 && !sensed) {
       const moved = distance(before, prey); state.lookX = (prey.x - before.x) / moved; state.lookY = (prey.y - before.y) / moved;
     }
-    services.physics(prey, at, reserveHuntSceneV2(field.worldId, at.sceneId)!);
-    services.hazard(prey, at);
+    if (!reserveHuntHabitatActorElevatedV1(field, prey.id)) {
+      services.physics(prey, at, reserveHuntSceneV2(field.worldId, at.sceneId)!);
+      services.hazard(prey, at);
+    }
     if (!prey.hp) { prey.status = 'dead'; state.attack = null; }
     else if (at.sceneId === world.escape.sceneId && distance(prey, world.escape) <= world.escape.radius && field.tick >= h.preyEscapeTick) {
       prey.status = 'escaped'; state.attack = null;

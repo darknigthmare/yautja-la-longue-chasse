@@ -9,6 +9,7 @@ const entry = [
   'export * from "./app/game/hunterCustomizationV180.ts";',
   'export { defaultSave, normalizeSave, normalizeHunterAppearanceV146 } from "./app/game/save.ts";',
   'export { applyHunterLookChoice } from "./app/game/hunterLookAppearance.ts";',
+  'export { hunterAppearanceHasMask, userHunterVariantParts } from "./app/game/userHunterVariants.ts";',
 ].join("\n");
 const { outputFiles } = await build({
   stdin: { contents: entry, resolveDir: new URL(".", sourceRoot).pathname, loader: "ts" },
@@ -136,7 +137,23 @@ test("V180 preview shows a real opposing profile and labels the rear schematic h
   assert.match(client, /previewViewV180 === "rear" \? <HunterRearInspectionV180/);
   assert.match(client, /setPreviewMaskWorn\(false\)/);
   assert.match(appearance, /Examiner le visage sans masque/);
-  assert.match(rig, /maskWorn = appearance\.biomaskId !== null/);
+  assert.match(rig, /maskWorn = hunterAppearanceHasMask\(appearance\)/);
   assert.match(rear, /pas un sprite de dos 1:1/);
   assert(!rear.includes("scaleX(-1)"));
+});
+
+test("mask availability follows the equipped native or modular mask and preserves the uncovered head", () => {
+  const native = api.defaultSave().appearance;
+  assert.equal(api.hunterAppearanceHasMask({ ...native, userVariant: undefined }), native.biomaskId !== null);
+  assert.equal(api.hunterAppearanceHasMask({ ...native, userVariant: undefined, biomaskId: null }), false);
+
+  const modular = { ...native, biomaskId: null,
+    userVariant: { variantId: "ref01-comic-blue-dreads", partOverrides: {} } };
+  assert.equal(api.hunterAppearanceHasMask(modular), true, "a modular mask is independent of the legacy mask id");
+  const removed = { ...modular, userVariant: { ...modular.userVariant, partOverrides: { mask: null } } };
+  assert.equal(api.hunterAppearanceHasMask(removed), false);
+  assert.ok(api.userHunterVariantParts(removed).some(part => part.slot === "head"));
+  assert.equal(api.hunterAppearanceHasMask({ ...native,
+    userVariant: { variantId: "series02-savanna-boneblade", partOverrides: {} } }), false,
+  "an uncovered modular character does not inherit the unrelated legacy mask");
 });

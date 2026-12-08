@@ -1,0 +1,50 @@
+{
+  "command": [
+    "node",
+    "--experimental-strip-types",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "tests/homeworld-companion-resume-v251.test.mjs",
+    "tests/homeworld-companion-art-v246.test.mjs",
+    "tests/homeworld-checkpoint-v236.test.mjs",
+    "tests/homeworld-open-world-v225.test.mjs",
+    "tests/homeworld-companion-motion-v246.test.mjs",
+    "tests/homeworld-traversal-profiles-v251.test.mjs",
+    "tests/homeworld-traversal-avatar-v246.test.mjs",
+    "tests/hunter-official-arsenal-v251.test.mjs",
+    "tests/hunter-official-native-parts-v251.test.mjs",
+    "tests/hunter-official-modular-parts-v250.test.mjs",
+    "tests/hunter-customization-v249.test.mjs",
+    "tests/user-hunter-part-fit-v251.test.mjs",
+    "tests/user-hunter-part-paint-v251.test.mjs",
+    "tests/user-hunter-part-chromatics-v250.test.mjs",
+    "tests/user-hunter-variants.test.mjs",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/produced-arsenal-pipeline.test.mjs",
+    "tests/homeworld-idle-integration-v251.test.mjs",
+    "tests/homeworld-modular-presence-v246.test.mjs",
+    "tests/hunting-hounds-v147.test.mjs",
+    "tests/companion-residence.test.mjs",
+    "tests/homeworld-youth-motion-v74.test.mjs"
+  ],
+  "environment": {
+    "CHROMIUM_PATH": "/tmp/chromium"
+  },
+  "exitCode": 0,
+  "elapsedSeconds": 142.924,
+  "peakRssKiB": 727604,
+  "testFiles": 22,
+  "counts": {
+    "tests": 209,
+    "suites": 0,
+    "pass": 209,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "sourceSetSha256": "c9d93087e1facfeb7b1a526b05e9eb594cf3309310ca0a1c8f40033a80a25657",
+  "sourceFilesChangedDuringTests": [],
+  "scope": "Combined targeted integration of changed companion, movement, rider, customization, rig, paint, arsenal/save and builder paths. Not the entire game suite."
+}

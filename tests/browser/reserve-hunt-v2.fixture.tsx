@@ -53,6 +53,12 @@ function initialSave() {
   // Established legacy fixture, not a way to award ranks or companions in play.
   state.prologue = null;
   state.profile = { ...state.profile, rankId: 'elite', acquiredRankIdV166: 'elite', hunterName: 'Darknigthmare', clanMarks: 3000 };
+  // A separate established loadout exercises the real downward net projectile.
+  // It is fixed before the campaign's initial write, never injected mid-hunt.
+  if (new URLSearchParams(location.search).has('canopy')) {
+    state.inventory = { ...state.inventory, unlockedGearIds: [...state.inventory.unlockedGearIds, 'netgun'] };
+    state.loadout = { ...state.loadout, gearIds: ['netgun', 'motion-sensor'] };
+  }
   if (new URLSearchParams(location.search).has('crew')) {
     state.expeditionRoster = assignExpeditionMember(recruitExpeditionMember(null, state.createdAt, 'karhek'), state.createdAt, context.shipId, 'karhek');
     const recruited = recruitHoundV147(emptyHuntingHoundsV147(), { id: 'hound-qa-breche', name: 'Brèche', catalogueId: 'breche' });

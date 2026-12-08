@@ -8,8 +8,8 @@ import styles from "./HomeworldTownBellO6.module.css";
 
 const workpieces = { teaching: "bench", circle: "beacon", exploration: "chest" } as const;
 
-export default function HomeworldHorizonsO6({ level, elevation, record }: {
-  level: HomeworldLevelV77; elevation: number; record?: HorizonsRecordO6;
+export default function HomeworldHorizonsO6({ level, elevation, record, seconds=0, reducedMotion=false }: {
+  level: HomeworldLevelV77; elevation: number; record?: HorizonsRecordO6; seconds?:number; reducedMotion?:boolean;
 }) {
   if (horizonSiteO6("saar").levelId !== level) return null;
   return <>
@@ -24,7 +24,7 @@ export default function HomeworldHorizonsO6({ level, elevation, record }: {
         {artId && <HomeworldNativePropV64 id={"o6-horizon-" + site} artId={artId} art={HOMEWORLD_PROP_ART_V64[artId]}
           x={position.x} y={position.y} depth={depth} />}
         <div className={styles.marker} style={{ left: position.x, top: position.y, zIndex: depth + 1 }}>
-          {site === "saar" && <HomeworldCivilianV72 npcId="saar" role="instructor" height={108} />}
+          {site === "saar" && <HomeworldCivilianV72 seconds={seconds} reducedMotion={reducedMotion} npcId="saar" role="instructor" height={108} />}
           <span className={styles.name}>{label}</span>
         </div>
       </div>;

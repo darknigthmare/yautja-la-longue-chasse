@@ -32,5 +32,12 @@
 .kitControl { display: grid; gap: 4px; margin-block: 12px; }
 .kitControl input { width: 100%; accent-color: #b7c88c; }
 .kitControl select { min-width: 0; width: 100%; min-height: 36px; background: #222c23; color: #e8eddd; border: 1px solid #67775b; border-radius: 4px; padding: 6px; }
+.range { scroll-margin-block-start: 1rem; font-variant-numeric: tabular-nums; }
+.range:focus { outline: none; }
+.range:focus-visible { outline: 2px solid #e6d389; outline-offset: 3px; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-block: 1rem; }
+.pagination span { color: #c7d4be; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.pagination button { min-height: 44px; padding: .5rem .75rem; border: 1px solid #87986c; border-radius: 6px; background: #243624; color: #eef0e5; cursor: pointer; font: inherit; }
+.pagination button:disabled { opacity: .5; cursor: default; }
 .section :is(button,input,select,summary,a):focus-visible { outline: 2px solid #e6d389; outline-offset: 3px; }
 @media (max-width: 540px) { .section { padding: 14px; } .filters { display: grid; } .art { height: 175px; } .art img { max-height: 151px; } }

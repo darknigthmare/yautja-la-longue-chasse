@@ -7,11 +7,14 @@
 import type { HunterAppearance, HunterBodyMorphId, HunterMorphologyProfileIdV185 } from "./types";
 import { hunterBuildAllowedV180 } from "./hunterCustomizationV180";
 import { HUNTER_MORPHOLOGY_PROFILES_V186 } from "./hunterMorphologyProfilesV186";
+import { HUNTER_MORPHOLOGY_PROFILES_V249 } from "./hunterMorphologyProfilesV249";
+import { HUNTER_MORPHOLOGY_PROFILES_V250 } from "./hunterMorphologyProfilesV250";
+import { hunterMorphologyVariantV250 } from "./hunterMorphologyAssetsV250";
 
 export type HunterMorphProfileClassV185 =
   | "screen-family" | "screen-individual" | "licensed-founder"
   | "kenner-individual" | "comic-individual" | "licensed-figure-individual"
-  | "game-class" | "game-individual" | "costume-variation";
+  | "game-class" | "game-individual" | "costume-variation" | "user-reference-design";
 /** Human-readable evidence category: no toy costume is silently called a biological race. */
 export const HUNTER_MORPH_PROFILE_KIND_LABELS_V186: Readonly<Record<
   HunterMorphProfileClassV185, string
@@ -25,6 +28,7 @@ export const HUNTER_MORPH_PROFILE_KIND_LABELS_V186: Readonly<Record<
   "game-class": "Classe jouable de jeu vidéo",
   "game-individual": "Individu de jeu vidéo",
   "costume-variation": "Variante d'armure ou d'équipement",
+  "user-reference-design": "Dessin fourni — identité non confirmée",
 });
 
 export interface HunterMorphProfileV185 {
@@ -36,7 +40,7 @@ export interface HunterMorphProfileV185 {
   readonly notes: string;
   readonly missingParts: readonly string[];
   readonly sourceUrls: readonly string[];
-  readonly assetStatus: "reference-only-no-certified-1to1-rig";
+  readonly assetStatus: "reference-only-no-certified-1to1-rig" | "generated-modular-awaiting-art-review";
 }
 export const HUNTER_MORPHOLOGY_PROFILES_V185: readonly HunterMorphProfileV185[] =
   Object.freeze([
@@ -131,18 +135,18 @@ export const HUNTER_MORPHOLOGY_PROFILES_V185: readonly HunterMorphProfileV185[] 
     "classType": "kenner-individual",
     "bodyMorphId": "classic",
     "origin": "kenner-neca",
-    "notes": "Pas de queue biologique établie : longue tresse de dreadlocks avec masse suspendue.",
+    "notes": "La photographie fournie pour « Spiked One » est associée ici à Spiked Tail : corps propre, couronne épineuse, peau rayée, respirateur et armure olive séparés. Pas de queue biologique établie : longue tresse de dreadlocks avec masse suspendue. La face cachée, le dos et les articulations sont reconstruits ; cette adaptation n'est pas certifiée 1:1.",
     "missingParts": [
-      "cranial-spikes",
-      "braided-dreads-mace",
-      "mask",
-      "facial-mechanics"
+      "unmasked-face-source-validation",
+      "braided-dreads-mace-directional-art",
+      "rear-and-oblique-view-validation"
     ],
     "sourceUrls": [
       "https://store.necaonline.com/blogs/news/closer-look-predator-series-16-action-figures-a-kenner-tribute",
-      "https://www.oafe.net/yo/necapredkenst.php"
+      "https://www.oafe.net/yo/necapredkenst.php",
+      "https://i.pinimg.com/736x/71/16/f7/7116f7f8ff7a130ad79848842aee1b29.jpg"
     ],
-    "assetStatus": "reference-only-no-certified-1to1-rig"
+    "assetStatus": "generated-modular-awaiting-art-review"
   },
   {
     "id": "hornhead-life-and-death",
@@ -150,17 +154,16 @@ export const HUNTER_MORPHOLOGY_PROFILES_V185: readonly HunterMorphProfileV185[] 
     "classType": "comic-individual",
     "bodyMorphId": "classic",
     "origin": "comic-neca",
-    "notes": "Individu des comics, masque amovible et épée au dos. Origine héréditaire des cornes non prouvée.",
+    "notes": "Individu des comics, désormais associé à un corps modulaire dédié d'après la figurine NECA : visage découvert, masque amovible, dreads, armure et fourreau séparés. L'épée existante reste liée à son équipement. Origine héréditaire des cornes non prouvée. Les surfaces cachées et les autres vues restent à valider ; fidélité 1:1 non certifiée.",
     "missingParts": [
-      "head-mask",
-      "head-unmasked",
-      "sword",
-      "sheath"
+      "fishnet-independent-layer",
+      "partial-gloves",
+      "rear-and-oblique-view-validation"
     ],
     "sourceUrls": [
       "https://store.necaonline.com/blogs/news/shipping-this-week-predator-series-18-aliens-ultimate-warriors-chucky-body-knocker-and-ultimate-chucky-restock-1"
     ],
-    "assetStatus": "reference-only-no-certified-1to1-rig"
+    "assetStatus": "generated-modular-awaiting-art-review"
   },
   {
     "id": "stalker-kenner-glow",
@@ -353,7 +356,9 @@ export const HUNTER_MORPHOLOGY_PROFILES_V185: readonly HunterMorphProfileV185[] 
     ],
     "assetStatus": "reference-only-no-certified-1to1-rig"
   },
-  ...HUNTER_MORPHOLOGY_PROFILES_V186
+  ...HUNTER_MORPHOLOGY_PROFILES_V186,
+  ...HUNTER_MORPHOLOGY_PROFILES_V249,
+  ...HUNTER_MORPHOLOGY_PROFILES_V250,
 ]);
 
 export function hunterMorphologyProfileV185(id: unknown): HunterMorphProfileV185 | null {
@@ -381,6 +386,11 @@ export function applyHunterMorphologyProfileV185(
   };
   // An explicit film / figure profile replaces a previously selected PHG identity.
   delete next.phgBodyReferenceIdV177;
+  // A requested body must not remain hidden behind an unrelated modular preset.
+  // Only fully exported source-matched variants are eligible for this binding.
+  const modular = hunterMorphologyVariantV250(profile.id);
+  if (modular) next.userVariant = { variantId: modular.id, partOverrides: {} };
+  else delete next.userVariant;
   if(next.bodyBuildIdV180&&!hunterBuildAllowedV180(next.bodyMorphId,next.bodyBuildIdV180))
     delete next.bodyBuildIdV180;
   return next;
@@ -400,6 +410,10 @@ export const HUNTER_LEGACY_PART_PREFIXES_V185: Readonly<Partial<
   Record<HunterMorphologyProfileIdV185, readonly string[]>
 >> = Object.freeze({
   "classic-jungle-screen": ["biomask-necajungle-jungle-hunter-", "film-predator-1987-", "dos-necajungle-jungle-hunter-"],
+  "city-hunter-screen": ["biomask-phgbase-city-hunter-1990"],
+  "super-falconer-screen": ["biomask-phgbase-falconer", "film-predators-2010-dos-falconer-"],
+  "super-tracker-screen": ["film-predators-2010-biomask-tracker-"],
+  "assassin-upgrade-screen": ["v183-assassin-", "film-predator-2018-visage-assassin-", "film-predator-2018-dos-assassin-"],
   "super-berserker-screen": ["biomask-phgbase-mr-black-berserker", "film-predators-2010-armure-piece-berserker-"],
   "feral-prey-screen": ["film-prey-2022-", "v184-feral-", "biomask-phgsteam-feral-", "predlocks-phgsteam-feral-"],
   "nightstorm-kenner": ["v182-kenner10-anatomie-nightstorm-"],

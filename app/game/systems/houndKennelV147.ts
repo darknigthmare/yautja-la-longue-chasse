@@ -6,6 +6,7 @@
  * The campaign caller saves the roster and the clan-mark balance together.
  */
 import catalogue from "../data/companionCatalogueV56.json";
+import additionsV251 from "../data/houndCatalogueAdditionsV251.json";
 import residentArt from "../../../public/game/companions/actors-v1/manifest.json";
 import additionalResidentArt from "../data/residentHoundArtV147.json";
 import { huntHoundCatalogueAdditionsV1 } from "../huntHoundCatalogueV1";
@@ -39,12 +40,14 @@ export interface HoundCatalogueEntryV147 {
   readonly alphaBounds: readonly [number, number, number, number];
 }
 
-export const HOUND_CATALOGUE_V147: readonly HoundCatalogueEntryV147[] = Object.freeze([...catalogue.entries.map(entry => Object.freeze({
+export const HOUND_CATALOGUE_V147: readonly HoundCatalogueEntryV147[] = Object.freeze([...[...catalogue.entries, ...additionsV251.entries].map(entry => Object.freeze({
   id: entry.id, name: entry.name, description: entry.description, imagePath: entry.imagePath,
   facing: entry.facing === "right" ? "right" as const : "left" as const,
   width: entry.width, height: entry.height,
   alphaBounds: [entry.alphaBounds[0], entry.alphaBounds[1], entry.alphaBounds[2], entry.alphaBounds[3]] as const,
-})), ...huntHoundCatalogueAdditionsV1()]);
+})), ...huntHoundCatalogueAdditionsV1().filter(entry =>
+  !catalogue.entries.some(existing => existing.id === entry.id) &&
+  !additionsV251.entries.some(existing => existing.id === entry.id))]);
 
 export const BRECHE_HOUND_ID_V147 = "breche";
 

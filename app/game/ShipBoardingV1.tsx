@@ -437,6 +437,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       <Suspense fallback={<p className={styles.loading} role="status">Ouverture du sas…</p>}>
         <HuntCanvas key={level.id} mission={mission} customLevel={level} encounterRun={boarding.encounterRun}
           boardingCaptivesV10={captivesV10}
+          boardingDecksV16={briefing.decks}
           insertionPlan={crewPlanV6} insertionRunId={crewPlanV6?.team === "triad" ?
             nativeResume?.baseResult.boardingCrewWitnessV6?.runId ?? props.boardingRunIdV6 : undefined}
           {...runtime} nativeBoardingV13={nativeEnabled}

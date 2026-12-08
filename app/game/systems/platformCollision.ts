@@ -102,7 +102,7 @@ export function resolvePlatformMotion(
 export function resolvePlatformMotionWithTraceV13(
   body:PlatformMotionBody,
   desired:{x:number;y:number},
-  platforms:readonly WorldPlatform[],
+  platforms:readonly PlatformCollisionSurface[],
   floorY:number,
 ):{motion:PlatformMotionResult;trace:PlatformMotionTraceV13} {
   const trace:PlatformMotionTraceSegmentV13[]=[];
@@ -113,7 +113,7 @@ export function resolvePlatformMotionWithTraceV13(
 function resolvePlatformMotionCore(
   body:PlatformMotionBody,
   desired:{x:number;y:number},
-  platforms:readonly WorldPlatform[],
+  platforms:readonly PlatformCollisionSurface[],
   floorY:number,
   trace?:PlatformMotionTraceSegmentV13[],
 ):PlatformMotionResult {

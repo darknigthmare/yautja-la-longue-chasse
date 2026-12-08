@@ -1,0 +1,22 @@
+{
+  "status": "RECOVERED",
+  "knownInterruptedRun": {
+    "base": "724eb64e0c5a7c599b137a4f3057201c80e282df",
+    "heapMiB": 2048,
+    "outcome": "UNKNOWN_ENVIRONMENT_DISCONNECTED",
+    "temporaryLogRecovered": false
+  },
+  "sourceHashComparisons": {
+    "checks": 155,
+    "native": 632,
+    "vision": 4,
+    "hunt": 618,
+    "isles": 702
+  },
+  "changedSources": [],
+  "observation": {
+    "time": "2026-12-08T17:43:21Z",
+    "meminfo": "MemTotal:       10206448 kB\nMemFree:         7441484 kB\nMemAvailable:    9053512 kB\nBuffers:          107112 kB\nCached:          1899188 kB\nSwapCached:            0 kB\nActive:           392892 kB\nInactive:        1781316 kB\nActive(anon):      19580 kB\nInactive(anon):   407164 kB\nActive(file):     373312 kB\nInactive(file):  1374152 kB\nUnevictable:       29944 kB\nMlocked:               0 kB\nSwapTotal:             0 kB\nSwapFree:              0 kB\nDirty:            100852 kB\nWriteback:             0 kB\nAnonPages:        198528 kB\nMapped:           149244 kB\nShmem:            228872 kB\nKReclaimable:     186456 kB\nSlab:             260960 kB\nSReclaimable:     186456 kB\nSUnreclaim:        74504 kB\nKernelStack:        5556 kB\nPageTables:        10104 kB\nSecPageTables:         0 kB\nNFS_Unstable:          0 kB\nBounce:                0 kB\nWritebackTmp:          0 kB\nCommitLimit:     5103224 kB\nCommitted_AS:    1716076 kB\nVmallocTotal:   34359738367 kB\nVmallocUsed:        6896 kB\nVmallocChunk:          0 kB\nPercpu:             6336 kB\nAnonHugePages:         0 kB\nShmemHugePages:        0 kB\nShmemPmdMapped:        0 kB\nFileHugePages:     63488 kB\nFilePmdMapped:         0 kB\nBalloon:               0 kB\nHugePages_Total:       0\nHugePages_Free:        0\nHugePages_Rsvd:        0\nHugePages_Surp:        0\nHugepagesize:       2048 kB\nHugetlb:               0 kB\nDirectMap4k:      626688 kB\nDirectMap2M:    11032576 kB\nDirectMap1G:    15728640 kB\n",
+    "oomKillCounter": 203
+  }
+}

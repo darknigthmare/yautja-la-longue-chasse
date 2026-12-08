@@ -1,4 +1,4 @@
-import { normalizeHunterChromaticsV113, type ChromaticChannelV113 } from "./hunterChromaticsV113.ts";
+import { maskChromaticsForAppearanceV131, normalizeHunterChromaticsV113, type ChromaticChannelV113 } from "./hunterChromaticsV113.ts";
 import { normalizePieceColorsV146, type HunterPieceIdV146, type PieceColorsV146 } from "./hunterPiecesV146.ts";
 import { nativeHunterColorCanvasSource, type NativeHunterColorOptions } from "./hunterNativeColorCanvas.ts";
 import { normalizeUserHunterSlotColors, type UserHunterPart, type UserHunterSlot } from "./userHunterVariants";
@@ -48,16 +48,19 @@ export interface UserHunterColorDescriptor extends NativeHunterColorOptions {
   readonly piece: HunterPieceIdV146;
   readonly colors: PieceColorsV146 | null;
 }
+export type UserHunterColorAppearance = Pick<HunterAppearance, "userVariant" | "piecesV146" | "chromaticsV113">
+  & Partial<Pick<HunterAppearance, "presetId" | "biomaskId">>;
 
 /** Local piece > common piece > common channel. Original mode skips both pigment and material. */
-export function userHunterColorDescriptor(appearance: Pick<HunterAppearance, "userVariant" | "piecesV146" | "chromaticsV113">,
+export function userHunterColorDescriptor(appearance: UserHunterColorAppearance,
   part: Pick<UserHunterPart, "slot" | "placement" | "carriedWeaponEntryId">): UserHunterColorDescriptor {
   const binding = userHunterColorBinding(part);
   const { channel } = binding;
   const pieces = normalizePieceColorsV146(appearance.piecesV146);
   const piece = binding.piece === "shin-far" && !pieces["shin-far"] ? "shin" : binding.piece;
   const local = normalizeUserHunterSlotColors(appearance.userVariant?.slotColors)[part.slot];
-  const chromatics = normalizeHunterChromaticsV113(appearance.chromaticsV113);
+  const chromatics = channel === "biomask" ? maskChromaticsForAppearanceV131(appearance)
+    : normalizeHunterChromaticsV113(appearance.chromaticsV113);
   const placement = channel === "skin" || channel === "outfit" ? part.placement : undefined;
   if (local === null) return { piece, channel, mode: "original", colors: null, placement, chromatics: undefined };
   if (local !== undefined) return { piece, channel, mode: "custom", colors: { ...local, light: null }, placement,
@@ -77,7 +80,7 @@ export function userHunterHasColors(descriptor: UserHunterColorDescriptor): bool
 }
 
 export function userHunterColorCanvasSource(original: HTMLImageElement | HTMLCanvasElement,
-  appearance: Pick<HunterAppearance, "userVariant" | "piecesV146" | "chromaticsV113">,
+  appearance: UserHunterColorAppearance,
   part: Pick<UserHunterPart, "slot" | "placement" | "carriedWeaponEntryId">): HTMLCanvasElement | null {
   const descriptor = userHunterColorDescriptor(appearance, part);
   return userHunterHasColors(descriptor) ? nativeHunterColorCanvasSource(original, descriptor) : null;

@@ -1,0 +1,213 @@
+{
+  "recordedAtUtc": "2026-12-08T18:15:19.394093+00:00",
+  "branch": "fix/freeroam-modular-presence-20261208",
+  "baseLocalCommit": "da376870dfa02e9997235da0633aae4ce4c6b360",
+  "status": "TARGETED_CHECKS_PASS_WITH_DECLARED_LIMITS",
+  "reconstruction": "Only fresh reconstructed V252 results are listed; lost pre-interruption proof is not treated as evidence",
+  "reports": [
+    {
+      "scope": "Central catalogue/loaders/customization/paint regressions",
+      "report": "integration/targeted-tests.json",
+      "log": "integration/targeted-tests.log",
+      "passed": 33,
+      "skipped": 1,
+      "skipReason": "V251 browser pixel recipe was not requested; fresh V252 browser reports are separate",
+      "reportSha256": "6d73b263b36704e616eba0ba3f86eea429d97cf141a2b4a4c95a11daace85a7e"
+    },
+    {
+      "scope": "Produced weapon aim, modular variants and gallery SSR",
+      "report": "integration/render-regressions.json",
+      "log": "integration/render-regressions.log",
+      "passed": 48,
+      "skipped": 0,
+      "reportSha256": "aba1a028e733b0e37365c41d2cf6f134f001138a1dd5d3f37a5118512b1ff4e2"
+    },
+    {
+      "scope": "Golden source geometry, selection and persistence",
+      "report": "golden-angel-scabbard/reconstruction-check.json",
+      "passed": 5,
+      "geometryCases": 1400,
+      "reportSha256": "fad5919800741c1091987c4922cf7c0a23c55f52b0bc498740b482a6895de64a"
+    },
+    {
+      "scope": "Golden actual Hunt/DOM/traversal production functions",
+      "report": "golden-angel-scabbard/runtime-render-check.json",
+      "passed": 5,
+      "otherActiveWeaponCases": 24,
+      "reportSha256": "1d1ab584ee6f042928bd13d1a1f0bde1abd816fc5668bdaae8081c84f4ca4fbf"
+    },
+    {
+      "scope": "Golden real mounted preload and two historical mounted carry regressions",
+      "report": "golden-angel-scabbard/mounted-preload-check.json",
+      "passed": 6,
+      "newSpecializedTests": 4,
+      "selectedHistoricalTests": 2,
+      "mountedGeometryCases": 1000,
+      "reportSha256": "352057a456ff9587191ab85509e097ba790ab5010ef4635fa20e9fb65acefbec"
+    },
+    {
+      "scope": "Thirteen transport profiles, source identity and previous pose behavior",
+      "documentation": "../../docs/freeroam-driver-stations-v252.md",
+      "passed": 5,
+      "newTests": 3,
+      "selectedV251Tests": 2,
+      "contactConfigurations": 5226,
+      "imagesChecked": 17,
+      "recordedBy": "rider_anatomy_continuation; full source tests and two named prior behavior tests"
+    },
+    {
+      "scope": "Golden browser, actual source pixels and real save/equip actions",
+      "report": "golden-angel-scabbard/browser-report.json",
+      "status": "PASS",
+      "scenarios": 5,
+      "pixelCases": 24,
+      "javascriptErrors": 0,
+      "missingAssets": 0,
+      "reportSha256": "ff10244fb1699cee9129938841f0bed261248bee75144b65a9f802b4f72e0f21"
+    },
+    {
+      "scope": "Transport production Canvas",
+      "report": "../freeroam-modular-presence-20261208/profiles-v252/canvas-report.json",
+      "status": "PASS",
+      "compositions": 52,
+      "visibilityComparisons": 8,
+      "javascriptErrors": 0,
+      "missingAssets": 0,
+      "reportSha256": "0690c63a058801b200f5dd33857634c770368c31d80d5ff3a4514b27678a8c32"
+    },
+    {
+      "scope": "Bounded gallery comparison on final component hashes",
+      "report": "bounded-galleries/comparison-report.json",
+      "status": "PASS",
+      "limit": "Mounted DOM/source count only; no durable RAM release or FPS claim",
+      "reportSha256": "3e3ebeb0df52936a0876b2859bf1d2a8c029695231d7c3f0c91ac0005b1895d3"
+    },
+    {
+      "scope": "Gallery filters, keyboard, mobile, selection and persistence",
+      "report": "bounded-galleries/interactions-report.json",
+      "status": "PASS",
+      "finalProfileChangeSupplement": "bounded-galleries/profile-report.json",
+      "reportSha256": "5c6446a862e8cffd1deee982d185daf940163d615f8470fae69a443d5f12d883"
+    },
+    {
+      "scope": "All arsenal model identities via family filters",
+      "report": "bounded-galleries/inventory-report.json",
+      "status": "PASS",
+      "uniqueModels": 121,
+      "isolatedBrowserSessions": 18,
+      "reportSha256": "6d4af718c5f614f155274bd298b2fea8d03bf24286984069a4f5be2d1584d6c7"
+    },
+    {
+      "scope": "Forge source audit and real interactions",
+      "report": "official-arsenal/interaction-report.json",
+      "status": "PASS",
+      "referenceCount": 44,
+      "scenarioGroups": 8,
+      "javascriptErrors": 0,
+      "missingAssets": 0,
+      "reportSha256": "2407d37536431952a6a065acabf323c68cb69e3be42fe6de7702423795cd7e64"
+    },
+    {
+      "scope": "Final changed JavaScript/TypeScript ESLint",
+      "report": "integration/final-lint.json",
+      "status": "PASS",
+      "files": 31,
+      "reportSha256": "d0a221310a1c3561e218bb33e0949f67b2fd8ab698d85b1b91f1a03c72674f16"
+    },
+    {
+      "scope": "Exact workflow sparse checkout, prior failure reproduction then fixed coverage",
+      "report": "integration/asset-coverage-sparse.json",
+      "status": "PASS",
+      "models": 121,
+      "pngAssets": 139,
+      "reportSha256": "9eac22e2587195d9f4827b05086a9748d01644fb6abae8fa6dfd03d8eb3c2379"
+    }
+  ],
+  "sourceSha256": {
+    ".github/workflows/produced-arsenal-assets.yml": "75b2f61105d12b772eb63aee8cab9f197bb39138cdf7fefa2badf386b9f9a805",
+    "app/game/GoldenAngelScabbardLayersV252.tsx": "5e1279c9f5c30ed7d3cdd109a37484f021c637a6335da5796e6f34dbb71f97b2",
+    "app/game/HuntCanvas.tsx": "e3186239a4ec8615897bf10247c7c94fa5b4057f4d874704d814a77e7b8c65ec",
+    "app/game/HunterOfficialArsenalChoicesV251.tsx": "e13cfecd9e811d70e34ecadec140e6c921eaec2938902ca5e347756634b30781",
+    "app/game/HunterOfficialVariantArchiveV181.module.css": "ac4e5451d905224c4038a6d994fc6370337539d056f431b46c09e7404fea7f45",
+    "app/game/HunterOfficialVariantArchiveV181.tsx": "2fac5709e1636c8ed53d615b0a708951749b962d9b1e128082d4c0de90788e92",
+    "app/game/HunterRigPreview.tsx": "671b352db414810268859e04011adcb5108926428f2985616293da6a94b85156",
+    "app/game/MountedHunterPreview.tsx": "0cbe87ec39722873effe3d19c54bc28c77b275966bb8fd62bfbaefcfe8b9ef55",
+    "app/game/ProducedArsenalSection.module.css": "e799f6100af8c490528de265c7f3b625b80f1606077e393a55edb37764907400",
+    "app/game/ProducedArsenalSection.tsx": "460eb7d1e3bbcf5b3606e4197f9dabf80b15c42abeff087dac262c15f5265f53",
+    "app/game/data/goldenAngelScabbardV252.json": "820d3d38e55593400a8eec5f4db0f4c43510e5f1ace02ea2e1ddbd08d43bc140",
+    "app/game/data/homeworldTraversalProfilesV252.json": "280dd53df28ba8677abdcae033b4ba414483b006ac226d2fa163744e88891d57",
+    "app/game/homeworldTraversalAvatarV246.ts": "6344d077eaabbdd3986cee2bb0592b8c077efa8b8f42bde5fade9cced5a2154d",
+    "app/game/homeworldTraversalProfilesV252.ts": "e2222a250a2d9b030c8ece138b6023246f3f28e7b1099f57461063efc5374980",
+    "app/game/homeworldTraversalRendererV231.ts": "b79b6d4291cfad4cafacf77f21c2c73eae7fe9bb0aaccd24d731de0fd7aa4cad",
+    "app/game/homeworldTraversalRiderV246.ts": "73de12ff9fefb903113520a4ea0435b95b2a1ee83c6ce06417070cdcba373f7c",
+    "app/game/hunterGoldenAngelScabbardV252.ts": "bcc8db759f78405b955469aa8f5b946e0582efc29ddd16ffe0d4bd18ffe27bb0",
+    "app/game/hunterOfficialArsenalLinksV251.ts": "032ed783e8728596a5e458a51a54d137056cd4213659e034a123e71b1eaf8a3c",
+    "docs/customisation-yautja-v249-coverage.csv": "cb349e15f9c56679e12b4ae107ecf1ae617df642ef9a92ef151c927f3fc11dc2",
+    "scripts/lib/read-public-asset-v252.mjs": "e0bee2837c1a8349ef22244cff759c8134ee874adf66bb518a032c1239286b05",
+    "scripts/qa-bounded-gallery-v252.mjs": "00d571370f2a73376ca60ce6f863253389b70c788c93af164cd49a20de685641",
+    "scripts/qa-golden-angel-scabbard-v252.mjs": "94838f1d76577ebc1fcdbc994a2dda6c3e34dcd389fc242a2515ac4480f82075",
+    "scripts/qa-official-arsenal-v251.mjs": "292af9348d3d527dc3c2188cf6d466ff7b4194b8f0a448f2b5c739d622c1e32e",
+    "scripts/qa-traversal-profiles-v252.mjs": "f8e8e815d5eae8f3f7a0fabfc0cffdbabce9709e9f6db4524b6fb81f32eedfb1",
+    "tests/browser/bounded-gallery-v252.fixture.tsx": "94f83ce47256fa3c2e3a0c774144251a25eb5ed35263624bd650ace23efc6819",
+    "tests/browser/golden-angel-scabbard-v252.fixture.tsx": "0b33dfbe4f625baa24b9a22823da55ab0ca5cefb74772e4d83bf1aa0a4ea2ac2",
+    "tests/golden-angel-mounted-preload-v252.test.mjs": "d799008435b40cc92c7270f0394a687210cbf0d85e317efd9b939293ca198bf0",
+    "tests/golden-angel-scabbard-render-v252.test.mjs": "fc5028e192909c47450003e4fd2770559c6b1a6d9cf1de2f098813fcb8629d95",
+    "tests/golden-angel-scabbard-v252.test.mjs": "3a8866c91e010f755d66d6cd1319217119ba353bb0fe0efe4c763f6ec52e3feb",
+    "tests/homeworld-traversal-profiles-v252.test.mjs": "b2aa859748fa8b2c776d59b46c814a3ff1b3f36afd5272bd75316638864547f1",
+    "tests/hunter-official-arsenal-v251.test.mjs": "1f0456f9f886886946c8170fe741d4baeaa36ce4311c4efa8e63be57c85aceb0",
+    "tests/mounted-hunter-carry.test.mjs": "76fe99408ea152fe748de124fde37a5b3d932d87cb1d0713b28986ea3643e407",
+    "tests/produced-arsenal-aim.test.mjs": "965bdf13c987d3ab0358137c2a6146ff863a1b25aa86b8d0ce13c61ceb68fd08",
+    "tests/produced-arsenal-hunt-runtime.test.mjs": "3525690501a9e004f2f4a93724f94266bbd56fced845e7155bdb925b8ac2aa11",
+    "tests/produced-arsenal-render.test.mjs": "82c2213f4c5615f52396730e625908dbf9de1c500ec37cf489bb5a8bc4667918",
+    "tests/user-hunter-part-paint-v251.test.mjs": "d357865a3cad90be4d33fa7644ab5b732a5a162c75b42494075499aca24cf573",
+    "tests/user-hunter-variants.test.mjs": "628bdb1c790d99b7a6ff44e5a8cbbd5fc48e4dbf2ddee0203b1d7c844e75ee24"
+  },
+  "finalReportHashChecks": [
+    {
+      "report": "bounded-galleries/comparison-report.json",
+      "sourceFiles": 10,
+      "allMatchFinalWorkingTree": true
+    },
+    {
+      "report": "bounded-galleries/profile-report.json",
+      "sourceFiles": 10,
+      "allMatchFinalWorkingTree": true
+    },
+    {
+      "report": "official-arsenal/interaction-report.json",
+      "sourceFiles": 9,
+      "allMatchFinalWorkingTree": true
+    },
+    {
+      "report": "../freeroam-modular-presence-20261208/profiles-v252/canvas-report.json",
+      "sourceFiles": 10,
+      "allMatchFinalWorkingTree": true
+    }
+  ],
+  "coverageCsvCheck": {
+    "command": "node scripts/audit-hunter-workshop-v249.mjs --check",
+    "exitCode": 0,
+    "references": 406,
+    "missingArtOrLinkRowsInThisBranch": 251
+  },
+  "knownIncompleteChecks": [
+    {
+      "check": "Strict TypeScript on four modules and their imports",
+      "report": "integration/typecheck-focused.json",
+      "result": "NODE_HEAP_EXHAUSTED_512_MB_NOT_COMPLETED"
+    },
+    {
+      "check": "Global build and complete campaign run",
+      "result": "NOT_RUN"
+    }
+  ],
+  "limits": [
+    "No general 1:1 art certification, missing views or physical stature certification.",
+    "Seven transports still lack calibrated driver stations; two source images remain excluded.",
+    "Assassin/Upgrade keeps the declared Super proxy.",
+    "Golden source sheath opening is wider than the retained sword guard.",
+    "251 reference rows in this branch still need art or an explicit link; assets may exist in other branches.",
+    "The final profile-switch regression and latest comparison cover the later archive pagination change; earlier scenario reports retain their original source fingerprints.",
+    "Historical failed recipe attempts are kept separately and are not rewritten as passes."
+  ]
+}

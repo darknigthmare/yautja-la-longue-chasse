@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {assertClanWarPublishedInventory20261208} from './helpers/clan-war-published-source-inventory-20261208.mjs';
 import test from 'node:test';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -87,7 +88,7 @@ test('the original unnamed prey has two independent four-frame walking profiles'
   assert.equal(api.resolveClanWarFaunaV239('canonical-species-not-declared', 'right'), null);
 });
 
-test('all 31 registered runtime PNGs are exact RGBA source crops; 10 originals remain outside runtime', async () => {
+test('all 31 registered runtime PNGs are exact RGBA source crops; 10 originals remain separately registered source sheets', async () => {
   const audit = await read(folder + '/art-extraction-audit.json');
   assert.equal(audit.runtimeFrames, 31); assert.equal(audit.attackFrames, 16);
   assert.equal(audit.missionProps, 7); assert.equal(audit.faunaFrames, 8); assert.equal(audit.sources.length, 10);
@@ -123,6 +124,5 @@ test('all 31 registered runtime PNGs are exact RGBA source crops; 10 originals r
     ...api.CLAN_WAR_FAUNA_ART_V239.flatMap(entry => entry.frames.map(frame => frame.src)),
   ].filter(src => src.startsWith('/game/clan-war/v239/')).map(src => path.join('public', src)));
   assert.deepEqual(registered, paths);
-  const actual = await fs.readdir('public/game/clan-war/v239', { recursive: true });
-  assert.equal(actual.filter(file => file.endsWith('.png')).length, 31);
+  await assertClanWarPublishedInventory20261208(239, paths, audit.sources);
 });

@@ -138,7 +138,9 @@ export function projectBoardingNativeEscapeV13(
       member.status === "left-behind" ? "left-behind" : member.health <= 0 ? "downed" : "active";
     return {
       id: member.id, at: world.width - center(member).x,
-      health: member.health, maxHealth: member.maxHealth, order: member.order,
+      health: member.health, maxHealth: member.maxHealth,
+      // V6 records return movement only; keep the live tactical order untouched.
+      order: member.order === "hold" || member.order === "guard" ? "hold" as const : "follow" as const,
       status: status as NonNullable<BoardingEscapeStateV2["crewV6"]>[number]["status"],
       physicalBodyV8: projectBoardingNativeBodyV13(member, world.width), damageRemainderV8: previous?.damageRemainderV8 ?? 0,
     };

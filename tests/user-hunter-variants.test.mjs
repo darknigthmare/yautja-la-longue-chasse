@@ -55,8 +55,10 @@ const bundle = await build({
     export * from "./app/game/userHunterVariants.ts";
     export { userHunterColorCanvasSource } from "./app/game/userHunterColors.ts";
     export { emptyCustomizationV146, saveOutfitV146, encodeOutfitShareCodeV146, decodeOutfitShareCodeV146 } from "./app/game/systems/hunterCustomizationV146.ts";
+    export * from "./app/game/userHunterPartCanvasV251.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export { hunterWristbladeRegistrationMatrix } from "./app/game/hunterVisuals.ts";
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
     export { default as HomeworldModularHunter } from "./app/game/HomeworldModularHunter.tsx";

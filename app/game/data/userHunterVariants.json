@@ -8849,6 +8849,344 @@
       "weaponEntryIds": [
         "user-series03-green-axe-warrior-weapon-1"
       ]
+    },
+    {
+      "id": "observations-spiked-tail",
+      "name": "Spiked Tail · référence utilisateur",
+      "referenceId": "observations-spiked-tail-ref",
+      "description": "couronne crânienne épineuse et rayée; peau rose pâle à rayures brun sombre; respirateur côtelé gris et armure olive.",
+      "fullBodySrc": "/assets/user-variants/observations-spiked-tail/full.png",
+      "referenceSrc": "/assets/user-variants/observations-spiked-tail-ref.webp",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128,
+          "y": 177.9
+        },
+        "torso": {
+          "x": 128,
+          "y": 177.9
+        },
+        "head": {
+          "x": 128,
+          "y": 104.37
+        },
+        "armBackUpper": {
+          "x": 92.38792,
+          "y": 114.63
+        },
+        "armBackLower": {
+          "x": 74.96073,
+          "y": 159.09
+        },
+        "handBack": {
+          "x": 63.59517,
+          "y": 201.84
+        },
+        "armFrontUpper": {
+          "x": 163.61208,
+          "y": 114.63
+        },
+        "armFrontLower": {
+          "x": 181.03927,
+          "y": 159.09
+        },
+        "handFront": {
+          "x": 192.40483,
+          "y": 201.84
+        },
+        "legBackUpper": {
+          "x": 106.02659,
+          "y": 195
+        },
+        "legBackLower": {
+          "x": 98.44955,
+          "y": 268.53
+        },
+        "footBack": {
+          "x": 84.81088,
+          "y": 342.06
+        },
+        "legFrontUpper": {
+          "x": 149.97341,
+          "y": 195
+        },
+        "legFrontLower": {
+          "x": 157.55045,
+          "y": 268.53
+        },
+        "footFront": {
+          "x": 171.18912,
+          "y": 342.06
+        }
+      },
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Référence utilisateur conservée. Photographie utilisateur conservée à sa résolution d’origine. Adaptation visuelle de travail, non homologuée1:1. Parties cachées/reconstituées : anatomie sous les plaques, face sous le respirateur, dos et surfaces non visibles, pose neutre reconstruite. Kit neuf adapté de la photo utilisateur : silhouette, couronne, rayures et équipement propres à Spiked Tail, sans recyclage du corps classique.; Cou et coudes mesurés sur le kit : la couronne plus haute requiert un pivot de tête à23,5% de hauteur, distinct du gabarit historique à19%.; Un seul gant bronze actif, comme sur la photographie. La seconde pièce de gant générée n'est pas activée.; La peau sous l'armure, la face sous le respirateur et les surfaces non photographiées sont inférées; aucune certification canonique1:1.; Chaque plaque est indépendante du sous-corps; les grèves et protections des pieds sont dissociées pour respecter l'articulation de cheville.",
+      "defaultPartIds": [
+        "observations-spiked-tail-head",
+        "observations-spiked-tail-torso",
+        "observations-spiked-tail-pelvis",
+        "observations-spiked-tail-upper-arm-back",
+        "observations-spiked-tail-upper-arm-front",
+        "observations-spiked-tail-forearm-back",
+        "observations-spiked-tail-forearm-front",
+        "observations-spiked-tail-hand-back",
+        "observations-spiked-tail-hand-front",
+        "observations-spiked-tail-thigh-back",
+        "observations-spiked-tail-thigh-front",
+        "observations-spiked-tail-shin-back",
+        "observations-spiked-tail-shin-front",
+        "observations-spiked-tail-foot-back",
+        "observations-spiked-tail-foot-front",
+        "observations-spiked-tail-mask",
+        "observations-spiked-tail-chest",
+        "observations-spiked-tail-shoulder-back",
+        "observations-spiked-tail-shoulder-front",
+        "observations-spiked-tail-gauntlet-back",
+        "observations-spiked-tail-gauntlet-front",
+        "observations-spiked-tail-belt",
+        "observations-spiked-tail-thigh-armor-back",
+        "observations-spiked-tail-thigh-armor-front",
+        "observations-spiked-tail-knee-back",
+        "observations-spiked-tail-knee-front",
+        "observations-spiked-tail-greave-back",
+        "observations-spiked-tail-greave-front",
+        "observations-spiked-tail-foot-armor-back",
+        "observations-spiked-tail-foot-armor-front",
+        "observations-spiked-tail-glove-back",
+        "observations-spiked-tail-backpack"
+      ],
+      "weaponEntryIds": []
+    },
+    {
+      "id": "observations-hornhead",
+      "name": "Hornhead · Life & Death / NECA Series 18",
+      "referenceId": "observations-hornhead-neca-series18",
+      "description": "crâne allongé à couronne de nodules et deux bases frontales de cornes observés sur la figurine NECA; peau ocre brune mouchetée et mandibules ivoire propres à cette adaptation; masque amovible, dreads annelées et armure argent à creux bleutés.",
+      "fullBodySrc": "/assets/user-variants/observations-hornhead/full.png",
+      "referenceSrc": "/assets/user-variants/observations-hornhead/reference.webp",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128,
+          "y": 177.9
+        },
+        "torso": {
+          "x": 128,
+          "y": 177.9
+        },
+        "head": {
+          "x": 128,
+          "y": 88.98
+        },
+        "armBackUpper": {
+          "x": 93.21643,
+          "y": 102.66
+        },
+        "armBackLower": {
+          "x": 75.82464,
+          "y": 148.83
+        },
+        "handBack": {
+          "x": 61.595,
+          "y": 195
+        },
+        "armFrontUpper": {
+          "x": 162.78357,
+          "y": 102.66
+        },
+        "armFrontLower": {
+          "x": 180.17536,
+          "y": 148.83
+        },
+        "handFront": {
+          "x": 194.405,
+          "y": 195
+        },
+        "legBackUpper": {
+          "x": 109.02714,
+          "y": 195
+        },
+        "legBackLower": {
+          "x": 96.37857,
+          "y": 263.4
+        },
+        "footBack": {
+          "x": 90.05429,
+          "y": 342.06
+        },
+        "legFrontUpper": {
+          "x": 146.97286,
+          "y": 195
+        },
+        "legFrontLower": {
+          "x": 159.62143,
+          "y": 263.4
+        },
+        "footFront": {
+          "x": 165.94571,
+          "y": 342.06
+        }
+      },
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Référence utilisateur conservée. Photographies de la figurine NECA et images antérieures du jeu comparées. Adaptation dessinée, pas scan 1:1. Parties cachées/reconstituées : peau sous les pièces d’armure et sous le filet, arrière du crâne, racines des dreads, dos et attaches non visibles, surfaces articulaires et orientation neutre des membres. Corps autonome en quinze segments; caps articulaires de pixels source opaques partagés.; Masque et armure détachables. Cornes et nodules d’après la figurine NECA, pas preuve d’une race héréditaire.; Le filet de la vue équipée de référence n’est pas livré comme calque indépendant dans cette version.; Les gants de la figurine sont remplacés ici par les mains anatomiques; greffes et vues opposées restent à revoir.; Les régions cachées sous l’équipement, le dos et les contacts sont interprétés; aucune certification 1:1.",
+      "defaultPartIds": [
+        "observations-hornhead-head",
+        "observations-hornhead-torso",
+        "observations-hornhead-pelvis",
+        "observations-hornhead-upper-arm-back",
+        "observations-hornhead-upper-arm-front",
+        "observations-hornhead-forearm-back",
+        "observations-hornhead-forearm-front",
+        "observations-hornhead-hand-back",
+        "observations-hornhead-hand-front",
+        "observations-hornhead-thigh-back",
+        "observations-hornhead-thigh-front",
+        "observations-hornhead-shin-back",
+        "observations-hornhead-shin-front",
+        "observations-hornhead-foot-back",
+        "observations-hornhead-foot-front",
+        "observations-hornhead-mask",
+        "observations-hornhead-dreads",
+        "observations-hornhead-shoulder-back",
+        "observations-hornhead-shoulder-front",
+        "observations-hornhead-chest",
+        "observations-hornhead-gauntlet-back",
+        "observations-hornhead-gauntlet-front",
+        "observations-hornhead-belt",
+        "observations-hornhead-thigh-armor-back",
+        "observations-hornhead-thigh-armor-front",
+        "observations-hornhead-greave-back",
+        "observations-hornhead-greave-front",
+        "observations-hornhead-backpack"
+      ],
+      "weaponEntryIds": [
+        "hornhead-champion-sword-neca"
+      ]
+    },
+    {
+      "id": "observations-bone-crown",
+      "name": "Couronne osseuse — référence fournie",
+      "referenceId": "observations-bone-crown-ref",
+      "description": "Couronne et masque osseux, dreadlocks noirs; Armure grise en côtes, peau sable, trois crânes dorés; Pagne gris, grèves noires et voyants rouges.",
+      "fullBodySrc": "/assets/user-variants/observations-bone-crown/full.png",
+      "referenceSrc": "/assets/user-variants/observations-bone-crown-ref.webp",
+      "bindPoints": {
+        "root": {
+          "x": 128,
+          "y": 366
+        },
+        "pelvis": {
+          "x": 128,
+          "y": 177.9
+        },
+        "torso": {
+          "x": 128,
+          "y": 177.9
+        },
+        "head": {
+          "x": 128,
+          "y": 88.98
+        },
+        "armBackUpper": {
+          "x": 98.83531,
+          "y": 102.66
+        },
+        "armBackLower": {
+          "x": 84.25296,
+          "y": 148.83
+        },
+        "handBack": {
+          "x": 72.32195,
+          "y": 195
+        },
+        "armFrontUpper": {
+          "x": 157.16469,
+          "y": 102.66
+        },
+        "armFrontLower": {
+          "x": 171.74704,
+          "y": 148.83
+        },
+        "handFront": {
+          "x": 183.67805,
+          "y": 195
+        },
+        "legBackUpper": {
+          "x": 112.09199,
+          "y": 195
+        },
+        "legBackLower": {
+          "x": 101.48664,
+          "y": 263.4
+        },
+        "footBack": {
+          "x": 96.18397,
+          "y": 342.06
+        },
+        "legFrontUpper": {
+          "x": 143.90801,
+          "y": 195
+        },
+        "legFrontLower": {
+          "x": 154.51336,
+          "y": 263.4
+        },
+        "footFront": {
+          "x": 159.81603,
+          "y": 342.06
+        }
+      },
+      "artStatus": "generated-unvalidated",
+      "fidelityNote": "Référence utilisateur conservée. 474 × 484 : dessin frontal entier ; contours lisibles, microdétails et revers non établis. Parties cachées/reconstituées : visage sous le masque, peau sous l’équipement, surfaces arrière, détails fins sous la résolution du dessin. Sous-corps, visage découvert et revers non visibles dans le dessin : reconstructions déclarées, sans identité canonique ajoutée.; Le kit équipé généré contient cinq crânes de ceinture ; le montage jouable reprend seulement les trois crânes isolés, conformément à la référence.; La résille du corps est visible sur la silhouette équipée mais n’est pas disponible comme calque indépendant dans cette première extraction : le montage modulaire garde la peau découverte.; Les pans gris du bassin proviennent des pixels du personnage équipé, isolés par un polygone mesuré ; les autres équipements proviennent des objets détachés de la planche.; Les mains, pieds, genouillères et grèves restent indépendants. Dreadlocks derrière la tête pour ne pas couper la couronne et le visage.; Les six armes ou dispositifs visibles sont des choix séparés d’arsenal. Leur famille est un raccord au gameplay existant, pas une identification canonique ; aucune distribution automatique d’inventaire.; Les deux petits projectiles près de l’arme de poing sont conservés dans le kit source, mais ne sont pas un module jouable indépendant.; Cette vue frontale n’apporte pas de dos ou de profils dessinés ; placements et raccords animés restent à contrôler artistiquement.",
+      "defaultPartIds": [
+        "observations-bone-crown-head",
+        "observations-bone-crown-torso",
+        "observations-bone-crown-pelvis",
+        "observations-bone-crown-upper-arm-back",
+        "observations-bone-crown-upper-arm-front",
+        "observations-bone-crown-forearm-back",
+        "observations-bone-crown-forearm-front",
+        "observations-bone-crown-hand-back",
+        "observations-bone-crown-hand-front",
+        "observations-bone-crown-thigh-back",
+        "observations-bone-crown-thigh-front",
+        "observations-bone-crown-shin-back",
+        "observations-bone-crown-shin-front",
+        "observations-bone-crown-foot-back",
+        "observations-bone-crown-foot-front",
+        "observations-bone-crown-mask",
+        "observations-bone-crown-dreads",
+        "observations-bone-crown-chest",
+        "observations-bone-crown-shoulder-back",
+        "observations-bone-crown-shoulder-front",
+        "observations-bone-crown-gauntlet-back",
+        "observations-bone-crown-gauntlet-front",
+        "observations-bone-crown-belt",
+        "observations-bone-crown-trophies",
+        "observations-bone-crown-hip-clothing",
+        "observations-bone-crown-loincloth",
+        "observations-bone-crown-knee-back",
+        "observations-bone-crown-knee-front",
+        "observations-bone-crown-greave-back",
+        "observations-bone-crown-greave-front",
+        "observations-bone-crown-foot-armor-back",
+        "observations-bone-crown-foot-armor-front"
+      ],
+      "weaponEntryIds": [
+        "user-observations-bone-crown-weapon-1",
+        "user-observations-bone-crown-weapon-2",
+        "user-observations-bone-crown-weapon-3",
+        "user-observations-bone-crown-weapon-4",
+        "user-observations-bone-crown-weapon-5",
+        "user-observations-bone-crown-weapon-6"
+      ]
     }
   ],
   "parts": [
@@ -46743,6 +47081,1478 @@
         "y": 114.73275,
         "width": 24.82724,
         "height": 35.7045
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-head",
+      "variantId": "observations-spiked-tail",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/observations-spiked-tail/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 85.98187,
+        "y": 24.68882,
+        "width": 81.28097,
+        "height": 91.26888
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-torso",
+      "variantId": "observations-spiked-tail",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/observations-spiked-tail/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 81.16012,
+        "y": 93.22659,
+        "width": 94.02417,
+        "height": 100.56798
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-pelvis",
+      "variantId": "observations-spiked-tail",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/observations-spiked-tail/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 93.55891,
+        "y": 158.32024,
+        "width": 70.25982,
+        "height": 89.54683
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-upper-arm-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/observations-spiked-tail/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 63.25076,
+        "y": 104.59215,
+        "width": 40.64048,
+        "height": 64.40483
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-upper-arm-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 152.45317,
+        "y": 104.59215,
+        "width": 38.57402,
+        "height": 64.40483
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-forearm-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/observations-spiked-tail/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 54.64048,
+        "y": 149.36556,
+        "width": 31.6858,
+        "height": 59.58308
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-forearm-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/observations-spiked-tail/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 167.26284,
+        "y": 149.36556,
+        "width": 33.75227,
+        "height": 59.58308
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-hand-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/observations-spiked-tail/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 52.91843,
+        "y": 195.17221,
+        "width": 24.45317,
+        "height": 37.8852
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-hand-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/observations-spiked-tail/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 178.28399,
+        "y": 195.17221,
+        "width": 24.79758,
+        "height": 37.19637
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-thigh-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/observations-spiked-tail/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 84.60423,
+        "y": 180.70695,
+        "width": 31.34139,
+        "height": 100.22356
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-thigh-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/observations-spiked-tail/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.05438,
+        "y": 180.70695,
+        "width": 31.34139,
+        "height": 100.22356
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-shin-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/observations-spiked-tail/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 74.96073,
+        "y": 256.47734,
+        "width": 35.12991,
+        "height": 94.02417
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-shin-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/observations-spiked-tail/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 146.25378,
+        "y": 256.47734,
+        "width": 33.40785,
+        "height": 94.02417
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-foot-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/observations-spiked-tail/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 64.97281,
+        "y": 333.96979,
+        "width": 36.16314,
+        "height": 30.99698
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-foot-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/observations-spiked-tail/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 152.45317,
+        "y": 333.96979,
+        "width": 37.54079,
+        "height": 30.65257
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-spiked-tail-mask",
+      "variantId": "observations-spiked-tail",
+      "slot": "mask",
+      "name": "Respirateur côtelé Spiked Tail",
+      "src": "/assets/user-variants/observations-spiked-tail/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 104.51118,
+        "y": 78.036,
+        "width": 46.97764,
+        "height": 30.096
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-chest",
+      "variantId": "observations-spiked-tail",
+      "slot": "chest",
+      "name": "Plastron olive à lentille orange",
+      "src": "/assets/user-variants/observations-spiked-tail/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 90.1148,
+        "y": 94.11,
+        "width": 75.77039,
+        "height": 60.192
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-shoulder-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "shoulder-back",
+      "name": "Épaulière olive simple",
+      "src": "/assets/user-variants/observations-spiked-tail/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 74.96073,
+        "y": 94.11,
+        "width": 37.8852,
+        "height": 32.49
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-shoulder-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "shoulder-front",
+      "name": "Épaulière olive segmentée",
+      "src": "/assets/user-variants/observations-spiked-tail/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 147.7003,
+        "y": 92.4,
+        "width": 39.4006,
+        "height": 42.408
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-gauntlet-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "gauntlet-back",
+      "name": "Brassard olive gauche",
+      "src": "/assets/user-variants/observations-spiked-tail/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 50.92478,
+        "y": 153.0645,
+        "width": 35.94863,
+        "height": 47.96101
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-gauntlet-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "gauntlet-front",
+      "name": "Brassard olive droit",
+      "src": "/assets/user-variants/observations-spiked-tail/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 169.12659,
+        "y": 153.0645,
+        "width": 35.94863,
+        "height": 47.96101
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-belt",
+      "variantId": "observations-spiked-tail",
+      "slot": "belt",
+      "name": "Ceinture et protection pelvienne olive",
+      "src": "/assets/user-variants/observations-spiked-tail/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 89.3571,
+        "y": 170.034,
+        "width": 77.2858,
+        "height": 63.954
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-thigh-armor-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "thigh-armor-back",
+      "name": "Plaque externe de cuisse gauche",
+      "src": "/assets/user-variants/observations-spiked-tail/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 77.23384,
+        "y": 191.58,
+        "width": 25.00423,
+        "height": 47.538
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-thigh-armor-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "thigh-armor-front",
+      "name": "Plaque externe de cuisse droite",
+      "src": "/assets/user-variants/observations-spiked-tail/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 152.24653,
+        "y": 191.58,
+        "width": 25.00423,
+        "height": 47.538
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-knee-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "knee-back",
+      "name": "Genouillère olive et argent gauche",
+      "src": "/assets/user-variants/observations-spiked-tail/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 89.3571,
+        "y": 259.98,
+        "width": 21.21571,
+        "height": 24.624
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-knee-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "knee-front",
+      "name": "Genouillère olive et argent droite",
+      "src": "/assets/user-variants/observations-spiked-tail/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 146.9426,
+        "y": 259.98,
+        "width": 21.21571,
+        "height": 24.624
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-greave-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "greave-back",
+      "name": "Grève olive gauche",
+      "src": "/assets/user-variants/observations-spiked-tail/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 69.96996,
+        "y": 280.30667,
+        "width": 41.8051,
+        "height": 62.97267
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-greave-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "greave-front",
+      "name": "Grève olive droite",
+      "src": "/assets/user-variants/observations-spiked-tail/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 144.98264,
+        "y": 280.30667,
+        "width": 41.8051,
+        "height": 62.97267
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-foot-armor-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "foot-armor-back",
+      "name": "Protection de pied gauche",
+      "src": "/assets/user-variants/observations-spiked-tail/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 65.86828,
+        "y": 333.51,
+        "width": 31.06586,
+        "height": 30.438
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-foot-armor-front",
+      "variantId": "observations-spiked-tail",
+      "slot": "foot-armor-front",
+      "name": "Protection de pied droite",
+      "src": "/assets/user-variants/observations-spiked-tail/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 158.30816,
+        "y": 333.51,
+        "width": 31.06586,
+        "height": 30.438
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-glove-back",
+      "variantId": "observations-spiked-tail",
+      "slot": "glove-back",
+      "name": "Gant articulé bronze gauche",
+      "src": "/assets/user-variants/observations-spiked-tail/glove-back.png",
+      "bone": "handBack",
+      "z": 55,
+      "placement": {
+        "x": 50.57384,
+        "y": 192.71561,
+        "width": 26.04265,
+        "height": 40.82079
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-spiked-tail-backpack",
+      "variantId": "observations-spiked-tail",
+      "slot": "backpack",
+      "name": "Appendice dorsal épineux brun",
+      "src": "/assets/user-variants/observations-spiked-tail/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 132.54622,
+        "y": 47.94,
+        "width": 100.01692,
+        "height": 142.956
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-head",
+      "variantId": "observations-hornhead",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/observations-hornhead/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 100.85714,
+        "y": 26.375,
+        "width": 52.25,
+        "height": 74.64286
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-torso",
+      "variantId": "observations-hornhead",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/observations-hornhead/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 81.85714,
+        "y": 77.26786,
+        "width": 90.92857,
+        "height": 117.05357
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-pelvis",
+      "variantId": "observations-hornhead",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/observations-hornhead/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 94.41071,
+        "y": 157.67857,
+        "width": 70.57143,
+        "height": 52.58929
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-upper-arm-back",
+      "variantId": "observations-hornhead",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/observations-hornhead/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 63.19643,
+        "y": 91.51786,
+        "width": 42.07143,
+        "height": 67.85714
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-upper-arm-front",
+      "variantId": "observations-hornhead",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/observations-hornhead/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 151.07143,
+        "y": 92.19643,
+        "width": 39.69643,
+        "height": 67.17857
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-forearm-back",
+      "variantId": "observations-hornhead",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/observations-hornhead/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 53.01786,
+        "y": 138.67857,
+        "width": 31.55357,
+        "height": 63.44643
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-forearm-front",
+      "variantId": "observations-hornhead",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/observations-hornhead/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 169.39286,
+        "y": 138.67857,
+        "width": 33.25,
+        "height": 63.44643
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-hand-back",
+      "variantId": "observations-hornhead",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/observations-hornhead/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 51.32143,
+        "y": 188.21429,
+        "width": 23.75,
+        "height": 37.32143
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-hand-front",
+      "variantId": "observations-hornhead",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/observations-hornhead/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 180.58929,
+        "y": 188.21429,
+        "width": 24.08929,
+        "height": 35.96429
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-thigh-back",
+      "variantId": "observations-hornhead",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/observations-hornhead/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 84.23214,
+        "y": 180.07143,
+        "width": 43.42857,
+        "height": 96.01786
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-thigh-front",
+      "variantId": "observations-hornhead",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/observations-hornhead/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 130.375,
+        "y": 180.07143,
+        "width": 41.05357,
+        "height": 96.01786
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-shin-back",
+      "variantId": "observations-hornhead",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/observations-hornhead/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 74.39286,
+        "y": 250.98214,
+        "width": 33.58929,
+        "height": 100.08929
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-shin-front",
+      "variantId": "observations-hornhead",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/observations-hornhead/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 146.32143,
+        "y": 250.98214,
+        "width": 35.96429,
+        "height": 100.08929
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-foot-back",
+      "variantId": "observations-hornhead",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/observations-hornhead/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 63.875,
+        "y": 333.42857,
+        "width": 36.30357,
+        "height": 29.85714
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-foot-front",
+      "variantId": "observations-hornhead",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/observations-hornhead/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 153.10714,
+        "y": 333.42857,
+        "width": 45.80357,
+        "height": 28.5
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-hornhead-mask",
+      "variantId": "observations-hornhead",
+      "slot": "mask",
+      "name": "Biomask Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 100.33125,
+        "y": 24.684,
+        "width": 55.3375,
+        "height": 61.56
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-dreads",
+      "variantId": "observations-hornhead",
+      "slot": "dreads",
+      "name": "Dreadlocks annelées Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/dreads.png",
+      "bone": "head",
+      "z": 39,
+      "placement": {
+        "x": 84.52054,
+        "y": 32.55,
+        "width": 86.95893,
+        "height": 95.76
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-shoulder-back",
+      "variantId": "observations-hornhead",
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche à lames",
+      "src": "/assets/user-variants/observations-hornhead/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 67.91929,
+        "y": 82.14,
+        "width": 38.73625,
+        "height": 39.33
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-shoulder-front",
+      "variantId": "observations-hornhead",
+      "slot": "shoulder-front",
+      "name": "Épaulière droite à lames",
+      "src": "/assets/user-variants/observations-hornhead/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 149.34446,
+        "y": 82.14,
+        "width": 38.73625,
+        "height": 39.33
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-chest",
+      "variantId": "observations-hornhead",
+      "slot": "chest",
+      "name": "Col et sangle du fourreau Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 96.37857,
+        "y": 84.534,
+        "width": 67.98607,
+        "height": 85.5
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-gauntlet-back",
+      "variantId": "observations-hornhead",
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 47.13397,
+        "y": 136.11204,
+        "width": 36.82742,
+        "height": 52.79591
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-gauntlet-front",
+      "variantId": "observations-hornhead",
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 172.03861,
+        "y": 136.11204,
+        "width": 36.82742,
+        "height": 52.79591
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-belt",
+      "variantId": "observations-hornhead",
+      "slot": "belt",
+      "name": "Ceinture et garde du bassin Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 90.05429,
+        "y": 159.774,
+        "width": 75.89143,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-thigh-armor-back",
+      "variantId": "observations-hornhead",
+      "slot": "thigh-armor-back",
+      "name": "Plaques de cuisse gauche Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 82.14893,
+        "y": 174.48,
+        "width": 22.92554,
+        "height": 75.24
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-thigh-armor-front",
+      "variantId": "observations-hornhead",
+      "slot": "thigh-armor-front",
+      "name": "Plaques de cuisse droite Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 150.92554,
+        "y": 174.48,
+        "width": 22.92554,
+        "height": 75.24
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-greave-back",
+      "variantId": "observations-hornhead",
+      "slot": "greave-back",
+      "name": "Grève gauche Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 72.64731,
+        "y": 245.17171,
+        "width": 41.92876,
+        "height": 94.59659
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-greave-front",
+      "variantId": "observations-hornhead",
+      "slot": "greave-front",
+      "name": "Grève droite Hornhead",
+      "src": "/assets/user-variants/observations-hornhead/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 141.42392,
+        "y": 245.17171,
+        "width": 41.92876,
+        "height": 94.59659
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-hornhead-backpack",
+      "variantId": "observations-hornhead",
+      "slot": "backpack",
+      "name": "Fourreau Hornhead — asset existant",
+      "src": "/assets/user-variants/observations-hornhead/backpack.png",
+      "bone": "torso",
+      "z": 6,
+      "placement": {
+        "x": 140.56098,
+        "y": 101.18901,
+        "width": 66.04148,
+        "height": 132.08297
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-head",
+      "variantId": "observations-bone-crown",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/observations-bone-crown/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 86.59609,
+        "y": 24,
+        "width": 82.43648,
+        "height": 75.00977
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-torso",
+      "variantId": "observations-bone-crown",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/observations-bone-crown/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 89.19544,
+        "y": 79.32899,
+        "width": 77.98046,
+        "height": 112.51466
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-pelvis",
+      "variantId": "observations-bone-crown",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/observations-bone-crown/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 93.65147,
+        "y": 161.0228,
+        "width": 68.69707,
+        "height": 73.52443
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-upper-arm-back",
+      "variantId": "observations-bone-crown",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/observations-bone-crown/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 66.91531,
+        "y": 88.98371,
+        "width": 41.96091,
+        "height": 67.9544
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-upper-arm-front",
+      "variantId": "observations-bone-crown",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/observations-bone-crown/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 147.49511,
+        "y": 88.98371,
+        "width": 41.21824,
+        "height": 67.9544
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-forearm-back",
+      "variantId": "observations-bone-crown",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/observations-bone-crown/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 61.71661,
+        "y": 140.22801,
+        "width": 31.93485,
+        "height": 60.89902
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-forearm-front",
+      "variantId": "observations-bone-crown",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/observations-bone-crown/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 162.34853,
+        "y": 140.22801,
+        "width": 31.93485,
+        "height": 60.89902
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-hand-back",
+      "variantId": "observations-bone-crown",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/observations-bone-crown/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 63.94463,
+        "y": 189.2443,
+        "width": 18.56678,
+        "height": 19.68078
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-hand-front",
+      "variantId": "observations-bone-crown",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/observations-bone-crown/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 173.11726,
+        "y": 189.2443,
+        "width": 18.56678,
+        "height": 19.68078
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-thigh-back",
+      "variantId": "observations-bone-crown",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/observations-bone-crown/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 85.48208,
+        "y": 182.56026,
+        "width": 31.93485,
+        "height": 91.71987
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-thigh-front",
+      "variantId": "observations-bone-crown",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/observations-bone-crown/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 138.58306,
+        "y": 182.56026,
+        "width": 31.19218,
+        "height": 91.71987
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-shin-back",
+      "variantId": "observations-bone-crown",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/observations-bone-crown/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 75.82736,
+        "y": 253.11401,
+        "width": 36.01954,
+        "height": 96.54723
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-shin-front",
+      "variantId": "observations-bone-crown",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/observations-bone-crown/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 143.78176,
+        "y": 253.11401,
+        "width": 35.27687,
+        "height": 96.54723
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-foot-back",
+      "variantId": "observations-bone-crown",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/observations-bone-crown/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 65.8013,
+        "y": 334.80782,
+        "width": 34.5342,
+        "height": 31.19218
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-foot-front",
+      "variantId": "observations-bone-crown",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/observations-bone-crown/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 154.55049,
+        "y": 334.80782,
+        "width": 34.90554,
+        "height": 31.19218
+      },
+      "removable": false
+    },
+    {
+      "id": "observations-bone-crown-mask",
+      "variantId": "observations-bone-crown",
+      "slot": "mask",
+      "name": "Couronne et masque osseux",
+      "src": "/assets/user-variants/observations-bone-crown/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 89.55564,
+        "y": 19.896,
+        "width": 76.88873,
+        "height": 61.902
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-dreads",
+      "variantId": "observations-bone-crown",
+      "slot": "dreads",
+      "name": "Dreadlocks sombres à bagues",
+      "src": "/assets/user-variants/observations-bone-crown/dreads.png",
+      "bone": "head",
+      "z": 8,
+      "placement": {
+        "x": 98.17248,
+        "y": 29.814,
+        "width": 59.65505,
+        "height": 68.4
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-chest",
+      "variantId": "observations-bone-crown",
+      "slot": "chest",
+      "name": "Plastron à côtes métalliques",
+      "src": "/assets/user-variants/observations-bone-crown/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 91.54414,
+        "y": 82.14,
+        "width": 72.91173,
+        "height": 58.482
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-shoulder-back",
+      "variantId": "observations-bone-crown",
+      "slot": "shoulder-back",
+      "name": "Épaulière gauche de l’image",
+      "src": "/assets/user-variants/observations-bone-crown/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 74.31046,
+        "y": 77.01,
+        "width": 29.16469,
+        "height": 42.75
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-shoulder-front",
+      "variantId": "observations-bone-crown",
+      "slot": "shoulder-front",
+      "name": "Épaulière droite de l’image",
+      "src": "/assets/user-variants/observations-bone-crown/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 152.52485,
+        "y": 77.01,
+        "width": 29.16469,
+        "height": 42.75
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-gauntlet-back",
+      "variantId": "observations-bone-crown",
+      "slot": "gauntlet-back",
+      "name": "Brassard argenté nervuré",
+      "src": "/assets/user-variants/observations-bone-crown/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 64.36795,
+        "y": 136.86,
+        "width": 23.86202,
+        "height": 41.04
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-gauntlet-front",
+      "variantId": "observations-bone-crown",
+      "slot": "gauntlet-front",
+      "name": "Brassard noir à voyants rouges",
+      "src": "/assets/user-variants/observations-bone-crown/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 167.77003,
+        "y": 136.86,
+        "width": 23.86202,
+        "height": 41.04
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-belt",
+      "variantId": "observations-bone-crown",
+      "slot": "belt",
+      "name": "Sangle de ceinture",
+      "src": "/assets/user-variants/observations-bone-crown/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 89.55564,
+        "y": 157.38,
+        "width": 76.88873,
+        "height": 14.193
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-trophies",
+      "variantId": "observations-bone-crown",
+      "slot": "trophies",
+      "name": "Trois crânes dorés",
+      "src": "/assets/user-variants/observations-bone-crown/trophies.png",
+      "bone": "pelvis",
+      "z": 55,
+      "placement": {
+        "x": 90.8813,
+        "y": 152.25,
+        "width": 74.23739,
+        "height": 20.2464
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-hip-clothing",
+      "variantId": "observations-bone-crown",
+      "slot": "hip-clothing",
+      "name": "Pans gris du bassin",
+      "src": "/assets/user-variants/observations-bone-crown/hip-clothing.png",
+      "bone": "pelvis",
+      "z": 33,
+      "placement": {
+        "x": 92.20697,
+        "y": 167.64,
+        "width": 71.58606,
+        "height": 32.148
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-loincloth",
+      "variantId": "observations-bone-crown",
+      "slot": "loincloth",
+      "name": "Pagne gris triangulaire",
+      "src": "/assets/user-variants/observations-bone-crown/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 108.77782,
+        "y": 169.35,
+        "width": 38.44436,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-knee-back",
+      "variantId": "observations-bone-crown",
+      "slot": "knee-back",
+      "name": "Genouillère gauche de l’image",
+      "src": "/assets/user-variants/observations-bone-crown/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 90.8813,
+        "y": 241.17,
+        "width": 19.88502,
+        "height": 27.36
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-knee-front",
+      "variantId": "observations-bone-crown",
+      "slot": "knee-front",
+      "name": "Genouillère droite de l’image",
+      "src": "/assets/user-variants/observations-bone-crown/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 145.23368,
+        "y": 241.17,
+        "width": 19.88502,
+        "height": 27.36
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-greave-back",
+      "variantId": "observations-bone-crown",
+      "slot": "greave-back",
+      "name": "Grève gauche de l’image",
+      "src": "/assets/user-variants/observations-bone-crown/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 82.26965,
+        "y": 268.75514,
+        "width": 38.43399,
+        "height": 67.94971
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-greave-front",
+      "variantId": "observations-bone-crown",
+      "slot": "greave-front",
+      "name": "Grève droite de l’image",
+      "src": "/assets/user-variants/observations-bone-crown/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 135.29636,
+        "y": 268.75514,
+        "width": 38.43399,
+        "height": 67.94971
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-foot-armor-back",
+      "variantId": "observations-bone-crown",
+      "slot": "foot-armor-back",
+      "name": "Protection ouverte du pied gauche",
+      "src": "/assets/user-variants/observations-bone-crown/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 69.00779,
+        "y": 331.8,
+        "width": 37.1187,
+        "height": 34.542
+      },
+      "removable": true
+    },
+    {
+      "id": "observations-bone-crown-foot-armor-front",
+      "variantId": "observations-bone-crown",
+      "slot": "foot-armor-front",
+      "name": "Protection ouverte du pied droit",
+      "src": "/assets/user-variants/observations-bone-crown/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 149.87352,
+        "y": 331.8,
+        "width": 37.1187,
+        "height": 34.542
       },
       "removable": true
     }

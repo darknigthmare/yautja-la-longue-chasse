@@ -3,12 +3,15 @@ import { isShipId, type ShipId } from '../shipCatalogue';
 import type { ReserveHuntDraftV1 } from './reserveHuntV1';
 import { reservePreyV1, reservePreyLabelV1, reserveWorldV1, type ReserveTransportV1 } from './reserveHuntCatalogueV1';
 import { stepReserveHuntFieldV2, reserveHuntFieldValidV2, type ReserveHybridStateV2, type ReserveSquadOrderV2 } from './reserveHuntSimulationV2';
+import { reserveHuntRecoveryValidV1, type ReserveHuntRecoveryV1 } from './reserveHuntMedicalV1';
 
 export const RESERVE_HUNT_HZ_V1 = 30;
 export interface ReserveHuntInputV1 {
   move?: -1 | 0 | 1; attack?: 'stun' | 'lethal'; capture?: boolean; extract?: boolean; cloak?: boolean; mount?: boolean;
   /** Hybrid terrain: screen-space intent, transformed to the current ground plane. */
   moveY?: -1 | 0 | 1; jump?: boolean; interact?: boolean; dodge?: boolean; scan?: boolean; order?: ReserveSquadOrderV2;
+  /** Accepted only by an explicitly launched habitat-v2 sortie. */
+  dive?: 'stun' | 'lethal';
 }
 export type ReservePreyStatusV1 = 'descending' | 'active' | 'stunned' | 'captured' | 'dead' | 'escaped';
 export interface ReserveFieldPreyV1 {
@@ -31,17 +34,20 @@ export interface ReserveHuntFieldV1 {
   extractionTicks: number; honorIncidents: number; lastEvent: string;
   /** Absent on legacy sorties, which keep their original physics until return. */
   hybrid?: ReserveHybridStateV2;
+  /** Frozen at departure; injury recovery never changes a live run's physics. */
+  recoveryV1?: ReserveHuntRecoveryV1;
 }
 const clamp = (n: number, min: number, max: number) => Math.max(min, Math.min(max, n));
 const approach = (at: number, target: number, speed: number) => at + clamp(target - at, -speed, speed);
 export function reserveHuntInputValidV1(input: unknown): input is ReserveHuntInputV1 {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return false;
   const i = input as Record<string, unknown>;
-  if (Object.keys(i).some(key => !['move', 'attack', 'capture', 'extract', 'cloak', 'mount', 'moveY', 'jump', 'interact', 'dodge', 'scan', 'order'].includes(key))) return false;
+  if (Object.keys(i).some(key => !['move', 'attack', 'capture', 'extract', 'cloak', 'mount', 'moveY', 'jump', 'interact', 'dodge', 'scan', 'order', 'dive'].includes(key))) return false;
   return (i.move === undefined || i.move === -1 || i.move === 0 || i.move === 1) &&
     (i.moveY === undefined || i.moveY === -1 || i.moveY === 0 || i.moveY === 1) &&
     (i.order === undefined || ['follow', 'hold', 'track'].includes(i.order as string)) &&
     (i.attack === undefined || i.attack === 'stun' || i.attack === 'lethal') &&
+    (i.dive === undefined || i.dive === 'stun' || i.dive === 'lethal') &&
     ['capture', 'extract', 'cloak', 'mount', 'jump', 'interact', 'dodge', 'scan'].every(key => i[key] === undefined || typeof i[key] === 'boolean');
 }
 export function createReserveHuntFieldV1(input: {
@@ -81,6 +87,7 @@ function attackRanges(field: ReserveHuntFieldV1) {
  * only the reducer can commit this exact replay and settle a terminal result. */
 export function stepReserveHuntField(previous: ReserveHuntFieldV1, input: ReserveHuntInputV1 = {}): ReserveHuntFieldV1 {
   if (!reserveHuntInputValidV1(input)) throw new TypeError('Commandes de terrain invalides.');
+  if (input.dive !== undefined && !previous.hybrid?.canopy) throw new TypeError('Cette sortie ne possède pas les règles d’embuscade.');
   if (previous.hybrid) return stepReserveHuntFieldV2(previous, input);
   if (previous.phase === 'returned' || previous.phase === 'incapacitated') return previous;
   const s = structuredClone(previous), world = reserveWorldV1(s.worldId)!;
@@ -105,7 +112,10 @@ export function stepReserveHuntField(previous: ReserveHuntFieldV1, input: Reserv
     if (p.cloak) { p.energy = Math.max(0, p.energy - .08); if (p.energy === 0) p.cloak = false; }
     else p.energy = Math.min(100, p.energy + .025);
     const move = input.move ?? 0;
-    if (move) { p.facing = move; p.x = clamp(p.x + move * (p.mounted ? 235 : 180) / RESERVE_HUNT_HZ_V1, 60, world.width - 60); }
+    if (move) {
+      const speed = p.mounted ? 235 : 180 * (s.recoveryV1?.moveSpeedMultiplier ?? 1);
+      p.facing = move; p.x = clamp(p.x + move * speed / RESERVE_HUNT_HZ_V1, 60, world.width - 60);
+    }
     if (p.mounted && mountedAnimal) { mountedAnimal.x = p.x; mountedAnimal.facing = p.facing; }
     if (input.attack && p.cooldown === 0) {
       const ranges = attackRanges(s), range = input.attack === 'stun' ? ranges.stun : ranges.lethal;
@@ -198,6 +208,8 @@ export function stepReserveHuntField(previous: ReserveHuntFieldV1, input: Reserv
 /** Structural import validation; the authoritative writer also replays each input batch. */
 export function reserveHuntFieldValidV1(value: unknown): value is ReserveHuntFieldV1 {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return false;
+  const medical = (value as ReserveHuntFieldV1).recoveryV1;
+  if (medical !== undefined && !reserveHuntRecoveryValidV1(medical, (value as ReserveHuntFieldV1).runId)) return false;
   if ('hybrid' in value && (value as ReserveHuntFieldV1).hybrid !== undefined) return reserveHuntFieldValidV2(value);
   const f = value as ReserveHuntFieldV1, world = reserveWorldV1(f.worldId);
   const integer = (n: unknown, min: number, max: number) => Number.isSafeInteger(n) && (n as number) >= min && (n as number) <= max;

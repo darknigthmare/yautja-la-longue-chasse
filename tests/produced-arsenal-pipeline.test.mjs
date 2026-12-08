@@ -48,11 +48,13 @@ installed = json.loads((root / 'app/game/data/producedArsenal.json').read_text()
 assert result == installed
 for field in ('entries', 'assets'):
     rebuilt = {row['id']:row for row in result[field]}
-    assert all(rebuilt[row['id']] == row for row in baseline[field])
+    for row in baseline[field]:
+        expected = {**row, 'muzzle':{'x':548,'y':32}} if field == 'assets' and row['id'] == 'emissary2-rifle-packout-view-neca' else row
+        assert rebuilt[row['id']] == expected
     assert [row['id'] for row in result[field]] == [row['id'] for row in installed[field]]
 assert result == m.build_runtime_catalogue(inventory, assets)
 assert all(not entry['id'].startswith('user-ref') for entry in baseline['entries'])
-source_paths = sorted((root / 'production').glob('user-variants-*/compiled/*.json')) + sorted((root / 'production').glob('user-variants-*/accessory-compiled/*.json'))
+source_paths = sorted((root / 'production').glob('user-variants-*/compiled/*.json')) + sorted((root / 'production').glob('user-variants-*/accessory-compiled/*.json')) + sorted((root / 'production').glob('user-body-observations-*/*/compiled/*.json'))
 compiled = [json.loads(path.read_text()) for path in source_paths]
 assert compiled
 assert {entry['id']:entry for entry in result['entries'] if entry['id'].startswith('user-')} == {entry['id']:entry for item in compiled for entry in item['weapons']}
@@ -196,6 +198,63 @@ with tempfile.TemporaryDirectory() as temporary:
         assert (output.read_bytes(), receipt.read_bytes()) == before
         assert (root / 'app/game/data/producedArsenal.json').read_text() == installed
         assert (root / 'production/hunt-support-v1/compiled-arsenal.json').read_text() == retained
+`);
+});
+
+test("an explicit alternate appearance preserves every old model and rejects a wrong source, component or firing axis", () => {
+  python(`
+baseline = m.build(inventory, assets)
+result = m.include_explicit_view_models_v251(baseline)
+old_models = {row['id']:row for row in baseline['entries']}
+new_models = {row['id']:row for row in result['entries']}
+assert all(new_models[ident] == row for ident,row in old_models.items())
+assert set(new_models) - set(old_models) == {'emissary2-neca-rifle-view'}
+assert new_models['emissary2-neca-rifle-view']['binding'] == {'kind':'weapon','id':'rifle'}
+assert new_models['emissary-neca-rifle']['defaultAssetId'] == 'emissary1-rifle-packout-view-neca'
+sources = json.loads((root / 'production/arsenal-v251/explicit-view-models.json').read_text())
+with tempfile.TemporaryDirectory() as temporary:
+    fixture = pathlib.Path(temporary); path = fixture / 'production/arsenal-v251/explicit-view-models.json'
+    path.parent.mkdir(parents=True)
+    def write(value): path.write_text(json.dumps(value))
+    for key,value,fragment in [
+        ('sourceAssetSha256','0'*64,'source identity'),
+        ('sourceReferenceId','unrelated-reference','source identity'),
+        ('sourcePivot',{'x':0,'y':0},'historical grip'),
+        ('sourceMuzzle',None,'source muzzle'),
+        ('sourceMuzzle',{'x':548,'y':2000},'source muzzle'),
+        ('sourceForwardAxis',{'x':0,'y':1},'firing axis'),
+        ('id','emissary-neca-rifle','colliding'),
+    ]:
+        bad = copy.deepcopy(sources); bad['models'][0][key] = value; write(bad)
+        rejects(lambda: m.include_explicit_view_models_v251(baseline,fixture),fragment)
+    write(sources)
+    for role in ['sheath','effect','support','component']:
+        bad = copy.deepcopy(baseline)
+        model = next(row for row in bad['entries'] if row['id'] == 'emissary-neca-rifle')
+        model['visuals'][1]['role'] = role
+        rejects(lambda: m.include_explicit_view_models_v251(bad,fixture),'not a component')
+assert baseline == m.build(inventory, assets), 'Supplement does not mutate historical inputs'
+`);
+});
+
+test("observation bodies can reuse an existing exact weapon without duplicate records or an unknown reference", () => {
+  python(`
+baseline = m.build(inventory,assets)
+source = json.loads((root / 'production/user-body-observations-20261208/hornhead/compiled/observations-hornhead.json').read_text())
+assert source['variant']['weaponEntryIds'] == ['hornhead-champion-sword-neca']
+assert source['weapons'] == []
+with tempfile.TemporaryDirectory() as temporary:
+    fixture = pathlib.Path(temporary)
+    runtime = fixture / 'app/game/data/userHunterVariants.json'; runtime.parent.mkdir(parents=True)
+    runtime.write_text(json.dumps({'schemaVersion':1,'variants':[source['variant']]}))
+    compiled = fixture / 'production/user-body-observations-test/hornhead/compiled/observations-hornhead.json'
+    compiled.parent.mkdir(parents=True); compiled.write_text(json.dumps(source))
+    rebuilt = m.include_user_variant_arsenal(baseline,fixture)
+    assert rebuilt['entries'] == baseline['entries']
+    assert rebuilt['assets'] == baseline['assets']
+    missing = copy.deepcopy(baseline)
+    missing['entries'] = [row for row in missing['entries'] if row['id'] != 'hornhead-champion-sword-neca']
+    rejects(lambda: m.include_user_variant_arsenal(missing,fixture),'weapon links differ')
 `);
 });
 

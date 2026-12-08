@@ -6,6 +6,7 @@ import ts from 'typescript';
 import { build } from 'esbuild';
 
 const bundle = await build({ stdin: { contents: `
+export { confirmedMainlineYearV1 } from './app/game/systems/galacticChronologyV1';
 export * from './app/game/systems/homeworld';
 export * from './app/game/systems/homeworldInput';
 export * from './app/game/systems/homeworldContractsV68';

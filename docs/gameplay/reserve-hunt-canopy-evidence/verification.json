@@ -1,0 +1,167 @@
+{
+  "sourceCommit": "9efa9fc2071c2ce2036e84a9c9d897ce8de80dd8",
+  "sourceTree": "fbe19381bade353012b7c5498dd11802e337a9ff",
+  "verifiedAt": "2026-12-08T19:48:56.778003+00:00",
+  "sourceFilesMatched": 27,
+  "changedImplementationAndTestFilesMatched": 19,
+  "nodeTests": {
+    "total": 214,
+    "passed": 214,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "browser": {
+    "passed": 88,
+    "errors": [],
+    "missing": []
+  },
+  "legacyCompatibility": {
+    "status": "success",
+    "baseline": "fc15b58065195598bda4ba33f1a8494380b34bd2",
+    "capturedHead": "fc15b58065195598bda4ba33f1a8494380b34bd2",
+    "comparesWorkingTree": true,
+    "sourceCommitAfterPublication": "9efa9fc2071c2ce2036e84a9c9d897ce8de80dd8",
+    "scenarios": 20,
+    "comparedSnapshots": 7220,
+    "effectiveTicks": 7192,
+    "harnessSha256": "5fe4c49c1b52d66cfaaf2b2014c961e072566d0dc8c02ad091077b8914cee73d",
+    "reportSha256": "fe97ac6fe9ac6e283a8450cebeba4aedbef8a961817ef156e485537271d67d97",
+    "sourceDigests": {
+      "baseline": "45117682ae3f9b54e067da8b98aadce3d97cfd0eacb45f5dcc5624ec7c281140",
+      "current": "33f0db2b7a2308d4e3ad4d216307cbc98ae17a1f59f5b756dfcc29168ea9de8c"
+    },
+    "loadedModules": {
+      "baseline": 426,
+      "current": 427
+    },
+    "startedAt": "2026-12-08T19:25:35.073Z",
+    "completedAt": "2026-12-08T19:25:50.165Z",
+    "provenance": "The untouched report was recorded from the final working tree before publication. Its current field is the then-current HEAD, not the patched source snapshot. The final source tree was published without runtime or test edits; all 19 changed implementation/test files and all 27 browser-recorded source hashes match."
+  },
+  "typecheck": {
+    "status": "success",
+    "run": 48144238037,
+    "job": 147753751900
+  },
+  "eslint": {
+    "status": "success",
+    "run": 48144238037,
+    "job": 147753751437
+  },
+  "browserJob": {
+    "status": "success",
+    "run": 48144238037,
+    "job": 147753751437
+  },
+  "vinextBuild": {
+    "status": "success",
+    "run": 48144237651,
+    "job": 147753749505,
+    "scope": "Code-only checkout with selected native assets; not the distinct Next production build."
+  },
+  "artifact": {
+    "id": 16208634082,
+    "run": 48144238037,
+    "sha256": "898968cd29719e886ff368a9bf5a166fbed4b9b0011db7404cd9339527a3487d",
+    "bytes": 21490778,
+    "totalScreenshots": 22
+  },
+  "images": {
+    "dive-preview.png": {
+      "from": "15-dive-preview.png",
+      "sha256": "28c96de973c7427e312e6b5706698a6244e676b328e1afa044907fc83fa34680",
+      "bytes": 1783832
+    },
+    "dive-flight-mobile.png": {
+      "from": "16-dive-flight-mobile.png",
+      "sha256": "f12c905f8ce4a9ed47433dfbefb2d218ab728b3cd6b342a7bc4e3f7b10fcc440",
+      "bytes": 358070
+    },
+    "dive-impact-mobile.png": {
+      "from": "17-dive-impact-mobile.png",
+      "sha256": "942b0fde81bd747b03c4331374a6acdc206cccefd57ec8af29acc1b78ba7dd84",
+      "bytes": 364991
+    },
+    "dive-flight-desktop.png": {
+      "from": "18-dive-keyboard-flight.png",
+      "sha256": "67cec7ddd457ee2d2c35e5dac13878890a2855a6a8ff52917a416488fb9e58d9",
+      "bytes": 1762380
+    }
+  },
+  "aerialMeasurements": [
+    {
+      "label": "Mobile flight keeps the full hunter and landing clear of the target HUD",
+      "width": 390,
+      "height": 844,
+      "phase": "dive",
+      "viewport": {
+        "left": 0,
+        "top": 128.6875,
+        "right": 390,
+        "bottom": 661
+      },
+      "hunter": {
+        "left": 143.74853515625,
+        "top": 265.8149719238281,
+        "right": 257.07958984375,
+        "bottom": 435.8115539550781
+      },
+      "hud": {
+        "left": 8,
+        "top": 171.6875,
+        "right": 382,
+        "bottom": 240.875
+      },
+      "landing": {
+        "left": 156.098388671875,
+        "top": 535.0531005859375,
+        "right": 223.0667724609375,
+        "bottom": 562.5272216796875
+      }
+    },
+    {
+      "label": "Desktop flight keeps the full hunter and landing clear of the target HUD",
+      "width": 1440,
+      "height": 900,
+      "phase": "dive",
+      "viewport": {
+        "left": 0,
+        "top": 68,
+        "right": 1440,
+        "bottom": 807.5
+      },
+      "hunter": {
+        "left": 653.9296875,
+        "top": 228.47032165527344,
+        "right": 799.1297607421875,
+        "bottom": 446.27032470703125
+      },
+      "hud": {
+        "left": 582,
+        "top": 80,
+        "right": 858,
+        "bottom": 161.09375
+      },
+      "landing": {
+        "left": 959.96337890625,
+        "top": 612.8297119140625,
+        "right": 1045.763427734375,
+        "bottom": 648.0297241210938
+      }
+    }
+  ],
+  "imageReview": {
+    "status": "reviewed",
+    "retouched": false,
+    "scope": "Landing preview, full hunter rig and landing visibility, compact target HUD and recovery state on desktop/mobile. No human art-validation status changed."
+  },
+  "scope": "Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.",
+  "limitations": [
+    "No full production GameClient walkthrough.",
+    "No physical gamepad or screen-reader hardware exercise.",
+    "No target-hardware frame-time benchmark.",
+    "Historical V1, V2, tactical and habitat-v1 sorties keep their pre-existing rules; habitat-v2 is selected only at launch."
+  ]
+}

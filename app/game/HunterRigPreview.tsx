@@ -7,8 +7,8 @@ import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunter
 import HunterFaceLayer from "./HunterFaceLayer";
 import HunterMaskEyeOverlay from "./HunterMaskEyeOverlay";
 import type { YautjaFaceSampleV267 } from "./facialPerformanceV267";
-import UserHunterColorLayer from "./UserHunterColorLayer";
-import { userHunterColorDescriptor } from "./userHunterColors";
+import GoldenAngelScabbardLayersV252 from "./GoldenAngelScabbardLayersV252";
+import { goldenAngelScabbardV252 } from "./hunterGoldenAngelScabbardV252";
 import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPreviewBounds,
   unionHunterPreviewBounds, type HunterPreviewBounds, type HunterPreviewViewport } from "./hunterRigPreviewFraming";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
@@ -31,6 +31,7 @@ import ChromaticSurfaceV113 from "./ChromaticSurfaceV113";
 import { hunterFarGreaveColorPieceV178, pieceForArmorSlotV146 } from "./hunterPiecesV146";
 import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { HunterMarksOverlayV146, SkinPatternSurfaceV146 } from "./HunterCosmeticOverlaysV146";
+import UserHunterPaintedSurfaceV251 from "./UserHunterPaintedSurfaceV251";
 import DecalSurfaceV133 from "./DecalSurfaceV133";
 import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from "./hunterPaletteFiltersV114";
@@ -64,6 +65,7 @@ import {
 import { hunterBodyPartColorV62, hunterBodyPartClipCssV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
 import { hunterBuildPreviewAxesV186, HUNTER_BUILD_PREVIEW_FIDELITY_V186 } from "./hunterRigBodyBuildV186";
+import { hunterWorldMorphologyV1 } from "./hunterWorldMorphologyV1";
 import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from "./hunterMountedPose";
 import { mountedGripHandSelections, nativeMountedGripHand } from "./mountedGripHands";
@@ -85,6 +87,8 @@ import {
 export interface HunterRigPreviewProps {
   appearance: HunterAppearance;
   armorId: ArmorId;
+  /** Unarmoured residents reuse the same anatomical animation without acquiring a kit. */
+  showNativeArmor?: boolean;
   weaponIds: readonly WeaponId[];
   gearIds?: readonly GearId[];
   size?: number | string;
@@ -117,8 +121,11 @@ export interface HunterRigPreviewProps {
   heavyWearV146?: CustomizationV146["heavyWear"];
   /** Opt-in preview only: resizes current cutouts; NEVER changes game collision, bones or 1:1 art. */
   previewBodyBuildV186?: boolean;
+  /** Same proportions as Homeworld/free traversal, applied to the complete registered group. */
+  worldMorphologyV246?: boolean;
   /** Shared mounted pose: contains the selected anatomy and exact contact transforms. */
   rigFrame?: HunterRigFrame;
+  rigFrameSource?: "mounted" | "locomotion";
   /** Separate far limbs from the near rider around the mount raster. */
   layerVisibility?: HunterMountedLayerVisibility;
   /** Temporary registered frame for the selected modular mask; selection remains unchanged. */
@@ -382,6 +389,7 @@ function registeredLayerBase(
 export function HunterRigPreview({
   appearance,
   armorId,
+  showNativeArmor = true,
   weaponIds,
   gearIds = [],
   size = 240,
@@ -409,7 +417,9 @@ export function HunterRigPreview({
   debugBones = false,
   heavyWearV146,
   previewBodyBuildV186 = false,
+  worldMorphologyV246 = false,
   rigFrame,
+  rigFrameSource = "mounted",
   layerVisibility = "all",
   userMaskFrame,
   mountedGripHands = false,
@@ -583,9 +593,17 @@ export function HunterRigPreview({
     else userLayerGroups.set(layer.part.id, [layer]);
   }
   if (userVariantActive) frame = retargetUserHunterRigFrame(appearance, frame);
-  const stowedWeapons = mountedCarry ? mountedHunterCarryLayers(appearance, weaponIds, frame) : [];
+  const scabbard = goldenAngelScabbardV252(appearance, weaponIds, frame,
+    { activeWeaponId: carriedWeaponId, handsOccupied: mountedCarry });
+  const stowedWeapons = mountedCarry ? mountedHunterCarryLayers(appearance,
+    scabbard ? weaponIds.filter(id => id !== "sword") : weaponIds, frame) : [];
+  if (hunterMountedBoneVisible("torso", layerVisibility)) {
+    for (const layer of scabbard?.layers ?? []) includeFrameLayer(layer.matrix, layer.sourceVisibleBounds);
+  }
 
   const previewBodyBuildAxesV186 = userVariantActive ? null : hunterBuildPreviewAxesV186(appearance, previewBodyBuildV186);
+  const worldMorphology = worldMorphologyV246 ? hunterWorldMorphologyV1(appearance) : null;
+  const bodyAxes = worldMorphology ? { x: worldMorphology.widthScale, y: worldMorphology.heightScale } : previewBodyBuildAxesV186;
   const showsCaster = weaponIds.includes("plasma-caster");
   const showsTrophy =
     trophyCarried || (!userVariantActive && appearance.trophyAdornmentId === "skull-spine");
@@ -757,6 +775,7 @@ export function HunterRigPreview({
 
   const contents = (
     <>
+      {hunterMountedBoneVisible("torso", layerVisibility) && <GoldenAngelScabbardLayersV252 assembly={scabbard} />}
       <style>
         {`
           @keyframes hunter-rig-v3-reticle {
@@ -783,20 +802,21 @@ export function HunterRigPreview({
         const blending = layers.length > 1;
         const images = layers.map(layer => {
           includeFrameLayer(layer.matrix, layer.part.placement, layer.opacity);
+          const base = registeredLayerBase(layer.part.src, layer.matrix, layer.part.z,
+            `user-variant-${layer.part.slot}`, undefined, blending ? 1 : layer.opacity, layer.part.placement, undefined,
+            () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }),
+            () => setFailedUserAssets(current => {
+              if (!current[layer.part.src]) return current;
+              const next = { ...current };
+              delete next[layer.part.src];
+              return next;
+            }));
           return <span key={layer.renderKey} data-mounted-body-layer={layer.renderKey}
             style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>
-            <UserHunterColorLayer part={layer.part} descriptor={userHunterColorDescriptor(appearance, layer.part)}
-              opacity={blending ? 1 : layer.opacity}
-              style={{ zIndex: layer.part.z, transform: cssMatrix(layer.matrix) }}
-              base={registeredLayerBase(layer.part.src, layer.matrix, layer.part.z,
-                `user-variant-${layer.part.slot}`, undefined, blending ? 1 : layer.opacity, layer.part.placement, undefined,
-                () => setFailedUserAssets(current => current[layer.part.src] ? current : { ...current, [layer.part.src]: true }),
-                () => setFailedUserAssets(current => {
-                  if (!current[layer.part.src]) return current;
-                  const next = { ...current };
-                  delete next[layer.part.src];
-                  return next;
-                }))} /></span>;
+            <UserHunterPaintedSurfaceV251 appearance={appearance} part={layer.part} base={base}
+              slot={`user-variant-${layer.part.slot}`}
+              style={{ ...fullCanvasImage, zIndex: layer.part.z, transform: cssMatrix(layer.matrix), opacity: blending ? 1 : layer.opacity }} />
+          </span>;
         });
         // Add premultiplied samples only within this part. Source-over between
         // two half-opacity views would make opaque overlap 25% transparent.
@@ -902,7 +922,7 @@ export function HunterRigPreview({
         ];
       })}
 
-      {showArmor && !userVariantActive && armorSlots.filter(slot => hunterMountedBoneVisible(slot.bone, layerVisibility)).map((slot) => {
+      {showArmor && showNativeArmor && !userVariantActive && armorSlots.filter(slot => hunterMountedBoneVisible(slot.bone, layerVisibility)).map((slot) => {
         // These compact cuts come from this body's equipped master. Clipping
         // and fitting are already baked; only the current bone moves them.
         const { src: path, placement } = hunterNativeArmorAsset(appearance.bodyMorphId, slot.id, slot.shade ? "back" : "front");
@@ -1055,13 +1075,13 @@ export function HunterRigPreview({
 
       {producedArm && hunterMountedBoneVisible("casterShoulderMount", layerVisibility) &&
         producedLayer(producedArm, boneMatrix("casterShoulderMount"), 24, "produced-articulated-arm")}
-      {showGauntlet && !producedGauntlet && !producedShield && !frontBladeHousing && !userVariantActive && hunterMountedBoneVisible("armFrontLower", layerVisibility) && registeredLayer(
+      {showGauntlet && showNativeArmor && !producedGauntlet && !producedShield && !frontBladeHousing && !userVariantActive && hunterMountedBoneVisible("armFrontLower", layerVisibility) && registeredLayer(
         gauntletSprites.base,
         gauntletMatrix,
         47,
         "gauntlet-base",
       )}
-      {showGauntlet && !producedGauntlet && !producedShield && !frontBladeHousing && !userVariantActive && hunterMountedBoneVisible("armFrontLower", layerVisibility) && registeredLayer(
+      {showGauntlet && showNativeArmor && !producedGauntlet && !producedShield && !frontBladeHousing && !userVariantActive && hunterMountedBoneVisible("armFrontLower", layerVisibility) && registeredLayer(
         gauntletSprites.lid,
         lidMatrix,
         47,
@@ -1122,7 +1142,7 @@ export function HunterRigPreview({
         </span>;
       })}
 
-      {hunterMountedBoneVisible("handFront", layerVisibility) && producedHand && producedLayer(producedHand,
+      {hunterMountedBoneVisible("handFront", layerVisibility) && producedHand && !(carriedWeaponId === "sword" && scabbard?.suppressHandWeapon) && producedLayer(producedHand,
         producedHand.registration.anchor==='shoulder-cannon'?multiplyAffine(boneMatrix('casterCannon'),
           producedArsenalCasterRegistration(producedHand,boneMatrix('casterCannon'),boneMatrix(producedArsenalCasterShoulderBone(producedHand)))):
         producedHand.registration.anchor==='wrist-gauntlet'?boneMatrix('armFrontLower'):handWeaponMatrix,
@@ -1222,8 +1242,8 @@ export function HunterRigPreview({
         ))}
     </>
   );
-  const bodyStudy = previewBodyBuildAxesV186
-    ? scaleAroundAxes(128, 384 * .95, previewBodyBuildAxesV186.x, previewBodyBuildAxesV186.y) : translation(0, 0);
+  const bodyStudy = bodyAxes
+    ? scaleAroundAxes(128, 384 * .95, bodyAxes.x, bodyAxes.y) : translation(0, 0);
   const contentBounds = framing === "contain"
     ? transformHunterPreviewBounds(unionHunterPreviewBounds(framingBounds), bodyStudy) : null;
   const camera = contentBounds ? containHunterPreview(contentBounds, viewport) : null;
@@ -1240,7 +1260,7 @@ export function HunterRigPreview({
       data-hunter-rig=""
       data-rig-version="3"
       data-rig-layer-pass={layerVisibility}
-      data-rig-pose-source={rigFrame ? "external-mounted" : "native"}
+      data-rig-pose-source={rigFrame ? `external-${rigFrameSource}` : "native"}
       data-user-variant={userVariantActive ? selectedUserVariant?.id : undefined}
       data-user-variant-status={selectedUserVariant ? userVariantFailed ? "asset-error-legacy-fallback" : "modular" : undefined}
       data-rig-framing={framing}
@@ -1251,6 +1271,8 @@ export function HunterRigPreview({
       data-profile-facing={facing === 1 ? "right" : "left"}
       data-body-build-v186={appearance.bodyBuildIdV180 ?? "balanced"}
       data-body-build-preview={previewBodyBuildAxesV186 ? HUNTER_BUILD_PREVIEW_FIDELITY_V186 : "off"}
+      data-world-morphology-v246={worldMorphology?.artStatus}
+      data-world-stature-v246={worldMorphology?.heightScale}
       data-head-style={appearance.headStyleId ?? "reference"}
       data-armor={armorId}
       data-armor-style={appearance.armorStyleId}
@@ -1268,8 +1290,8 @@ export function HunterRigPreview({
         width: size,
         ...style,
         ...(framing === "contain" ? { height: "100%", maxWidth: "100%", minWidth: 0, minHeight: 0,
-          aspectRatio: "auto", padding: 0, overflow: "hidden" } : previewBodyBuildAxesV186 ? {
-          transform: `scale(${previewBodyBuildAxesV186.x}, ${previewBodyBuildAxesV186.y})`,
+          aspectRatio: "auto", padding: 0, overflow: "hidden" } : bodyAxes ? {
+          transform: `scale(${bodyAxes.x}, ${bodyAxes.y})`,
           transformOrigin: "50% 95%",
         } : {}),
       }}

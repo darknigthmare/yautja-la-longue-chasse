@@ -34,3 +34,24 @@
 @media(prefers-reduced-motion:reduce){.field .stage{transition:none!important}}.field[data-reduced-motion=true] .stage{transition:none!important}
 
 .portal[data-portal-cap=true]>i{border-color:#e7d2a0;box-shadow:0 0 24px #d6bc6c44}.portal[data-portal-cap=true] b{color:#f2dca6}.extraction[data-return-cap=true]>i{border-color:#e7d2a0;box-shadow:0 0 35px #d6bc6c44}
+
+/* Habitat readouts describe the hunter's own position, never unseen targets. */
+.habitatReadout{display:flex;flex-direction:column;gap:6px;max-width:245px;margin:2px 0 5px;padding:8px 10px;background:#0b2117e8;border-left:2px solid #89ac83;color:#c6d9bb;box-shadow:0 3px 14px #0002}
+.habitatReadout>strong,.habitatReadout>span{display:block;font-weight:500;font-size:10px;line-height:1.45;letter-spacing:.015em}
+.habitatReadout i{display:inline-block;font-size:14px;line-height:1;font-style:normal;margin-right:6px;color:#c8d7a4}
+.habitatReadout small{display:block!important;font-size:8px!important;letter-spacing:.035em!important;color:#9eb69a!important;margin:3px 0 0 20px;line-height:1.3!important}
+.habitatReadout[data-habitat-cover=exposed]{border-left-color:#d2a270;background:#2c2317e8;color:#e1c69c}
+.habitatReadout[data-habitat-cover=moving]{border-left-color:#aca977}
+.habitatReadout[data-habitat-mode=leap],.habitatReadout[data-habitat-mode=climb],.habitatReadout[data-habitat-mode=descend]{border-left-color:#a6d0c0}
+.player[data-hunter-cover=true] .playerRing{border-style:dashed;border-color:#bad5a3;background:#abc58b16}
+.player[data-hunter-cover=true] .actorName{border-color:#a0c392;color:#d9e8c1}
+.hint[data-context-action=climb],.hint[data-context-action=descend]{border-color:#9bb18a;color:#dde3b9}
+.habitatGuide{margin-top:19px;border-top:1px solid #3a523b;padding-top:15px}
+.habitatGuide h4{margin:0 0 8px;font-size:14px;color:#d8dfb5;font-weight:500}
+.habitatGuide p{font-size:11px!important;color:#aec2a6!important;margin:7px 0;line-height:1.65!important}
+.habitatGuide b{font-weight:500;color:#e1d8ae}
+@media(max-width:720px){.habitatReadout{padding:6px 8px;gap:5px;margin:0 0 3px;max-width:210px}.habitatReadout>strong,.habitatReadout>span{font-size:9px}.habitatReadout small{font-size:7px!important;max-width:178px}.habitatReadout i{font-size:12px}.habitatGuide h4{font-size:13px}.habitatGuide p{font-size:10px!important}}
+
+.controls .diveButton{border-color:#94af8c;background:linear-gradient(#324b2e,#203b25);color:#e0e9c2}.controls .diveButton[data-reserve-dive=lethal]{border-color:#af8c64;background:linear-gradient(#51432a,#342d1e);color:#efdbb8}.controls .diveButton span{line-height:1.2}.controls .diveButton kbd{font-size:8px;white-space:normal;line-height:1.2}.primaryControls[data-canopy-actions=true] button:last-child{grid-column:auto}.diveCommitment{margin-top:8px;border-top:1px solid #53644755;padding-top:7px;grid-column:1/-1}.diveCommitment>span{display:block;color:#cad3ad;font-size:7px;letter-spacing:.08em;line-height:1.4}.diveCommitment progress{display:block;width:100%;height:4px;margin-top:6px;border:0;background:#1f3525;accent-color:#cddbab}.diveCommitment progress::-webkit-progress-bar{background:#1f3525}.diveCommitment progress::-webkit-progress-value{background:#cddbab}.targetHud[data-target-mode=dive]{border-top-color:#b0c995}.hint[data-context-action=dive]{border-color:#91ad78}.hint[data-context-action=snared],.hint[data-context-action=threat]{border-color:#c7995d;color:#f0d7aa;background:#271c0fee}.field[data-dive-phase=windup] .playerRing{border-color:#e4ddb2;box-shadow:0 0 14px #cbd6a035}.field[data-dive-phase=dive] .playerRing{opacity:.5}.field[data-dive-phase=recover] .playerRing{border-color:#d6d3ac}
+.targetHud[data-dive-active=true] .targetIdentity{grid-column:1/-1}.targetHud[data-dive-active=true] .diveCommitment{margin-top:7px;padding-top:0;border-top:0}.targetHud[data-dive-active=true] .diveCommitment progress{margin-top:0}
+@media(max-width:720px){.primaryControls[data-canopy-actions=true]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.primaryControls[data-canopy-actions=true] button{min-height:44px;font-size:8px;padding:4px 2px}.controls .diveButton kbd{font-size:7px;letter-spacing:-.02em}.diveCommitment{margin-top:5px;padding-top:5px}.diveCommitment>span{font-size:7px;letter-spacing:.02em}.field[data-dive-locked=true] .tacticalReadout{max-width:165px}.field[data-dive-locked=true] .habitatReadout{display:none}.field[data-dive-locked=true] .tacticalReadout[data-hud-contact=true]{top:153px}.field[data-dive-locked=true] .routeMap{display:none}}

@@ -8,6 +8,7 @@ import { huntStructuralBarrierV94 } from './huntStructuralBarrierV94';
 import { calculateLineOfSightOcclusion, type AiBrain } from './huntSystems';
 import { isHazardActive, resolveNearestSafeGroundX, type WorldBlueprint, type WorldRect } from './worldBlueprints';
 import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, type HuntPodRecovery } from './huntPodRecovery';
+import { planBoardingDeckNavigationV16, stepBoardingDeckIntentV16 } from './shipBoardingDeckNavigationV16';
 import { isCompanionMasteryEligibleV22, MASTERY_V22_MAX_DAMAGE_BONUS,
   type CompanionMasteryCombatV22 } from './companionMasteryV22';
 import { isCadetDrillV23, type CadetDrillSpecialtyV23 } from './companionTrainingV23';
@@ -253,6 +254,8 @@ export interface CompanionStepInput {
   cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>;
   extracting: boolean;
   boardingProgress?: number;
+  /** Campaign boarding identity is separate from the native rites run id. */
+  boardingRunIdV16?: string;
 }
 
 /** Follow/hold preserve stealth; only a live threat authorizes defensive support (QA-C21). */
@@ -406,11 +409,21 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
       member.grounded && member.attackCooldown === 0 && target && !melee.strikeTarget
       ? companionMeleeRepositionV27({ body: member, target, kit: closeKitV27,
         friends, obstacles: [...friends, ...hostiles], world: input.world, covers: input.covers }) : null;
-    const targetX = reposition?.kind === 'retreat' ? reposition.goalX
+    const canMove = member.status === 'active' && stance.advance;
+    // Use the native deck route only while following the player. Tactical
+    // targets and committed combat leaps keep their existing physical rules.
+    const plannedRoute = (input.boardingRunIdV16 ?? state.runId).startsWith('boarding-v6:') &&
+      canMove && member.order === 'follow' && !target && !reposition && member.jumpTargetX === null
+      ? planBoardingDeckNavigationV16(member, { centerX: stance.x,
+          supportX: leader.x, feetY: input.player.y + input.player.height }, input.world)
+      : null;
+    const deckRoute = plannedRoute && (plannedRoute.kind === 'ladder' || member.climbing) ? plannedRoute : null;
+    const targetX = deckRoute?.kind === 'ladder' ? deckRoute.ladder.x + deckRoute.ladder.width / 2
+      : plannedRoute?.kind === 'walk' ? plannedRoute.centerX
+      : reposition?.kind === 'retreat' ? reposition.goalX
       : huntTacticalShouldChaseV25(member.order) && target
       ? point(target).x - Math.sign(point(target).x - self.x) * 76
       : stance.x;
-    const canMove = member.status === 'active' && stance.advance;
     const gap = targetX - self.x;
     const moving = canMove && Math.abs(gap) > (reposition?.kind === 'retreat' ? 1 : 16);
     const direction = moving ? Math.sign(gap) : 0;
@@ -437,50 +450,64 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
       }
     }
     if (direction) member.facing = direction as -1 | 1;
-    member.climbing = false;
-    const climb = canMove && member.jumpTargetX === null && !reposition && Math.abs(leader.y - self.y) > 85
-      ? input.world.climbables.filter(zone => zone.x < member.x + WIDTH + 55 && zone.x + zone.width > member.x - 55 &&
-        member.y + HEIGHT > zone.y && member.y < zone.y + zone.height)[0] : undefined;
-    if (climb && Math.abs(leader.x - self.x) < 320) {
-      const climbX = climb.x + climb.width / 2;
-      member.velocityX = clamp((climbX - self.x) * 3, -90, 90);
-      if (Math.abs(climbX - self.x) < Math.max(32, climb.width / 2)) {
-        member.climbing = true; member.velocityY = leader.y < self.y ? -165 : 145;
+    const routedClimb = deckRoute && (deckRoute.kind === 'walk' ||
+      Math.abs(targetX - self.x) <= Math.max(28, WIDTH / 2 + 2, deckRoute.ladder.width / 2 + 8));
+    let hitWall = false;
+    let dangerous = false;
+    if (routedClimb && deckRoute) {
+      const moved = stepBoardingDeckIntentV16(member, input.world, delta, deckRoute, {
+        speed, upSpeed: 165, downSpeed: 145, alignSpeed: 90, gravity: GRAVITY, maxFallSpeed: 1_250,
+      });
+      Object.assign(member, moved.body);
+      member.jumpTargetX = null;
+      hitWall = moved.hitWall;
+    } else {
+      member.climbing = false;
+      const climb = !deckRoute && canMove && member.jumpTargetX === null && !reposition && Math.abs(leader.y - self.y) > 85
+        ? input.world.climbables.filter(zone => zone.x < member.x + WIDTH + 55 && zone.x + zone.width > member.x - 55 &&
+          member.y + HEIGHT > zone.y && member.y < zone.y + zone.height)[0] : undefined;
+      if (climb && Math.abs(leader.x - self.x) < 320) {
+        const climbX = climb.x + climb.width / 2;
+        member.velocityX = clamp((climbX - self.x) * 3, -90, 90);
+        if (Math.abs(climbX - self.x) < Math.max(32, climb.width / 2)) {
+          member.climbing = true; member.velocityY = leader.y < self.y ? -165 : 145;
+        }
       }
+      if (!member.climbing) {
+        const leap = reposition?.kind === 'leap'
+          ? { x: reposition.goalX, velocityX: reposition.velocityX, velocityY: reposition.velocityY }
+          : !reposition && moving && member.grounded ? companionLeap(member, direction, targetX, input.world, input.elapsed) : null;
+        if (leap) { member.jumpTargetX = leap.x; member.velocityX = leap.velocityX; member.velocityY = leap.velocityY; }
+        else if (!deckRoute && !reposition && moving && member.grounded && leader.y < self.y - 55 && Math.abs(gap) < 240) member.velocityY = -630;
+        if (member.jumpTargetX === null) member.velocityY = Math.min(1_250, member.velocityY + GRAVITY * delta);
+      }
+      const desiredX = clamp(member.x + member.velocityX * delta, 0, input.world.width - WIDTH);
+      const nextBody = { ...member, x: desiredX };
+      dangerous = member.grounded && member.jumpTargetX === null && input.world.hazards.some(hazard => {
+        if (hazard.damagePerSecond < 8 || !isHazardActive(hazard, input.elapsed) || !intersects(nextBody, hazard)) return false;
+        // Entry avoidance must never pin an already exposed body inside a hazard.
+        // A route toward a real exit remains physical and continues taking damage.
+        const exiting = intersects(member, hazard) && (direction > 0
+          ? desiredX > member.x && targetX >= hazard.x + hazard.width
+          : direction < 0 && desiredX < member.x && targetX <= hazard.x);
+        return !exiting;
+      });
+      const screenedPursuit = member.order === 'follow' && target &&
+        !companionMeleeCorridorClearV271(self, point(target), friends);
+      const motionPlatforms = reposition || member.jumpTargetX !== null || screenedPursuit
+        ? [...input.world.platforms,
+          ...companionActorPlatformsV27([...friends, ...(member.jumpTargetX !== null || reposition ? hostiles : [])])]
+        : input.world.platforms;
+      const collision = member.jumpTargetX !== null && !member.climbing
+        ? resolveCompanionLeapMotionV27(member, delta, motionPlatforms, input.world)
+        : resolvePlatformMotion(member, { x: dangerous ? member.x : desiredX, y: member.y + member.velocityY * delta },
+          motionPlatforms, input.world.floorY);
+      Object.assign(member, { x: collision.x, y: collision.y, velocityX: collision.velocityX, velocityY: collision.velocityY, grounded: collision.grounded });
+      hitWall = collision.hitWall;
     }
-    if (!member.climbing) {
-      const leap = reposition?.kind === 'leap'
-        ? { x: reposition.goalX, velocityX: reposition.velocityX, velocityY: reposition.velocityY }
-        : !reposition && moving && member.grounded ? companionLeap(member, direction, targetX, input.world, input.elapsed) : null;
-      if (leap) { member.jumpTargetX = leap.x; member.velocityX = leap.velocityX; member.velocityY = leap.velocityY; }
-      else if (!reposition && moving && member.grounded && leader.y < self.y - 55 && Math.abs(gap) < 240) member.velocityY = -630;
-      if (member.jumpTargetX === null) member.velocityY = Math.min(1_250, member.velocityY + GRAVITY * delta);
-    }
-    const desiredX = clamp(member.x + member.velocityX * delta, 0, input.world.width - WIDTH);
-    const nextBody = { ...member, x: desiredX };
-    const dangerous = member.grounded && member.jumpTargetX === null && input.world.hazards.some(hazard => {
-      if (hazard.damagePerSecond < 8 || !isHazardActive(hazard, input.elapsed) || !intersects(nextBody, hazard)) return false;
-      // Entry avoidance must never pin an already exposed body inside a hazard.
-      // A route toward a real exit remains physical and continues taking damage.
-      const exiting = intersects(member, hazard) && (direction > 0
-        ? desiredX > member.x && targetX >= hazard.x + hazard.width
-        : direction < 0 && desiredX < member.x && targetX <= hazard.x);
-      return !exiting;
-    });
-    const screenedPursuit = member.order === 'follow' && target &&
-      !companionMeleeCorridorClearV271(self, point(target), friends);
-    const motionPlatforms = reposition || member.jumpTargetX !== null || screenedPursuit
-      ? [...input.world.platforms,
-        ...companionActorPlatformsV27([...friends, ...(member.jumpTargetX !== null || reposition ? hostiles : [])])]
-      : input.world.platforms;
-    const collision = member.jumpTargetX !== null && !member.climbing
-      ? resolveCompanionLeapMotionV27(member, delta, motionPlatforms, input.world)
-      : resolvePlatformMotion(member, { x: dangerous ? member.x : desiredX, y: member.y + member.velocityY * delta },
-        motionPlatforms, input.world.floorY);
-    Object.assign(member, { x: collision.x, y: collision.y, velocityX: collision.velocityX, velocityY: collision.velocityY, grounded: collision.grounded });
     if (dangerous) member.velocityX = 0;
-    member.blockedSeconds = moving && (collision.hitWall || dangerous) ? Math.min(10, member.blockedSeconds + delta) : 0;
-    if (collision.hitWall && member.grounded && member.status === 'active' && canMove) {
+    member.blockedSeconds = moving && (hitWall || dangerous) ? Math.min(10, member.blockedSeconds + delta) : 0;
+    if (hitWall && member.grounded && member.status === 'active' && canMove) {
       const lowWall = input.world.platforms.some(platform => platform.collision === 'solid' &&
         Math.abs((direction > 0 ? member.x + WIDTH : member.x) - (direction > 0 ? platform.x : platform.x + platform.width)) < 2 &&
         member.y + HEIGHT - platform.y > 0 && member.y + HEIGHT - platform.y <= 105);

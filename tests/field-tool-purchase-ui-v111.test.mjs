@@ -3,6 +3,8 @@ import {readFile} from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
 import ts from "typescript";
+import {homeworldQaModelV64} from "../scripts/homeworld-qa-model-v64.mjs";
+const {confirmedMainlineYearV1} = homeworldQaModelV64(process.cwd(), ["galacticChronologyV1.ts"]);
 import {purchaseFieldToolV111} from "../app/game/systems/fieldToolsV111.ts";
 
 const source = await readFile(new URL("../app/game/GameClient.tsx", import.meta.url), "utf8");
@@ -85,7 +87,7 @@ function persistenceHarness() {
   const activeHuntSessionRef={current:null},writes=[],toasts=[],reactSaves=[],failures=[],sounds=[];
   let confirmWrite=false,reconcileStatus="confirmed";
   const persist=callback("persistSocialProgress",{
-    saveRef,pendingSocialWriteRef,sessionAliveRef,pendingTrophyCommitRef,pendingTerminalRunRef,activeHuntSessionRef,
+    confirmedMainlineYearV1,saveRef,pendingSocialWriteRef,sessionAliveRef,pendingTrophyCommitRef,pendingTerminalRunRef,activeHuntSessionRef,
     setToast:value=>toasts.push(value),setSaveFailure:value=>failures.push(value),setSave:value=>reactSaves.push(value),
     reconcileSaveWrite(attempt,owner) {
       assert.equal(owner,attempt.save.createdAt);

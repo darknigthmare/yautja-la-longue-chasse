@@ -15,6 +15,9 @@ import { createReserveHuntFieldV1, stepReserveHuntField, reserveHuntFieldValidV1
   type ReserveHuntInputV1, type ReserveHuntFieldV1 } from './reserveHuntSimulationV1';
 import { upgradeReserveHuntFieldV2 } from './reserveHuntSimulationV2';
 import { enableReserveHuntTacticsV1 } from './reserveHuntTacticsV1';
+import { createReserveHuntRecoveryV1, reserveHuntMedicalViewV1, settleReserveHuntMedicalV1 } from './reserveHuntMedicalV1';
+import { enableReserveHuntHabitatV1 } from './reserveHuntHabitatV1';
+import { enableReserveHuntCanopyV1 } from './reserveHuntCanopyV1';
 export type { ReserveHuntInputV1, ReserveHuntFieldV1 } from './reserveHuntSimulationV1';
 
 export interface ReserveHuntDraftV1 {
@@ -37,7 +40,7 @@ export interface ReserveHuntReportV1 {
 type CommandPayload =
   | { type: 'buy'; offerId: string }
   | { type: 'configure'; draft: ReserveHuntDraftV1 }
-  | { type: 'launch'; layout?: 'hybrid-v2'; encounterRules?: 'tactics-v1' }
+  | { type: 'launch'; layout?: 'hybrid-v2'; encounterRules?: 'tactics-v1'; terrainRules?: 'habitat-v1' | 'habitat-v2'; medicalRules?: 'recovery-v1' }
   | { type: 'field-advance'; frames: ReserveHuntInputV1[] }
   | { type: 'archive' } | { type: 'restock' };
 export type ReserveHuntCommandV1 = CommandPayload & { ownerCreatedAt: string; expectedRevision: number; commandId: string };
@@ -91,9 +94,14 @@ function commandValid(v: unknown): v is ReserveHuntCommandV1 {
   if (v.type === 'buy') return exact(v, [...base, 'offerId']) && typeof v.offerId === 'string' && /^shipment:[1-9][0-9]{0,5}:[a-z-]+$/.test(v.offerId) && !!reservePreyV1(v.offerId.split(':')[2]);
   if (v.type === 'configure') return exact(v, [...base, 'draft']) && draftValid(v.draft);
   if (v.type === 'field-advance') return exact(v, [...base, 'frames']) && Array.isArray(v.frames) && v.frames.length > 0 && v.frames.length <= 120 && v.frames.every(reserveHuntInputValidV1);
-  if (v.type === 'launch') return exact(v, base)
-    || exact(v, [...base, 'layout']) && v.layout === 'hybrid-v2'
-    || exact(v, [...base, 'layout', 'encounterRules']) && v.layout === 'hybrid-v2' && v.encounterRules === 'tactics-v1';
+  if (v.type === 'launch') {
+    const launchKeys = Object.hasOwn(v, 'medicalRules') ? [...base, 'medicalRules'] : base;
+    if (Object.hasOwn(v, 'medicalRules') && v.medicalRules !== 'recovery-v1') return false;
+    return exact(v, launchKeys)
+      || exact(v, [...launchKeys, 'layout']) && v.layout === 'hybrid-v2'
+      || exact(v, [...launchKeys, 'layout', 'encounterRules']) && v.layout === 'hybrid-v2' && v.encounterRules === 'tactics-v1'
+      || exact(v, [...launchKeys, 'layout', 'encounterRules', 'terrainRules']) && v.layout === 'hybrid-v2' && v.encounterRules === 'tactics-v1' && (v.terrainRules === 'habitat-v1' || v.terrainRules === 'habitat-v2');
+  }
   return (v.type === 'archive' || v.type === 'restock') && exact(v, base);
 }
 function reportValid(v: unknown, state: ReserveHuntStateV1): v is ReserveHuntReportV1 {
@@ -259,6 +267,7 @@ export function getReserveHuntView(save: SaveGame, provided?: ReserveHuntContext
     !resolvedAfterConvoi && state.purchasedOfferIds.length < RESERVE_HUNT_OFFERS_V1.length ? 'Le prochain convoi arrive après ton retour de chasse ou le transfert de ce stock.' :
       state.marketShipment >= 999999 ? 'Ce registre a atteint sa limite de convois.' : null);
   return { state, context, accessReason, phase, worlds: RESERVE_HUNT_WORLDS_V1, offers, captives, allies, hounds, mounts, launchIssues, quote,
+    medical: reserveHuntMedicalViewV1(save),
     nativePrey, restock: { available: restockReason === null, reason: restockReason, shipment: state.marketShipment } };
 }
 function settle(save: SaveGame, state: ReserveHuntStateV1): Partial<SaveGame> {
@@ -315,8 +324,17 @@ export function runReserveHuntCommand(save: SaveGame, command: ReserveHuntComman
   let message = '';
   if (command.type === 'field-advance') {
     if (!state.active || view.phase !== 'field') return refuse('Aucune chasse active à poursuivre.');
+    if (!settleReserveHuntMedicalV1(save, state.active).ok)
+      return refuse('Le dossier médical ne correspond plus au départ de cette chasse. Recharge son dernier état enregistré.');
+    if (!state.active.hybrid?.canopy && command.frames.some(input => input.dive !== undefined))
+      return refuse('Cette sortie conserve ses règles de canopée d’origine. Prépare une nouvelle chasse pour engager une attaque plongeante.');
     for (const input of command.frames) state.active = stepReserveHuntField(state.active, input);
-    if (state.active.phase === 'returned' || state.active.phase === 'incapacitated') Object.assign(update, settle(save, state));
+    if (state.active.phase === 'returned' || state.active.phase === 'incapacitated') {
+      const medical = settleReserveHuntMedicalV1(save, state.active);
+      if (!medical.ok) return refuse('Le dossier médical a changé depuis le départ. Le bilan reste à reprendre depuis la sauvegarde de cette chasse.');
+      Object.assign(update, settle(save, state));
+      if (medical.state) update.prostheticsV1 = medical.state;
+    }
     message = state.active.lastEvent;
   } else if (command.type === 'archive') {
     if (!state.active || view.phase !== 'debrief') return refuse('Le groupe doit revenir avant de clore le manifeste.');
@@ -348,6 +366,8 @@ export function runReserveHuntCommand(save: SaveGame, command: ReserveHuntComman
       message = 'Un nouveau convoi fini est annoncé. Ses occupants ont de nouvelles identités ; aucun caisson n’a encore été acheté.';
     } else {
       if (view.launchIssues.length) return refuse(view.launchIssues[0]);
+      const recovery = command.medicalRules === 'recovery-v1' ? createReserveHuntRecoveryV1(save) : null;
+      if (command.medicalRules === 'recovery-v1' && !recovery) return refuse('Ce dossier médical ne peut pas être engagé dans une nouvelle chasse avec cette version.');
       const runId = `reserve:${save.createdAt}:${state.nextRun}`;
       const supports = state.draft.allyIds.map(id => ({ id, kind: 'acolyte' as const, name: EXPEDITION_MEMBERS.find(member => member.id === id)!.name, maxHealth: EXPEDITION_MEMBER_HEALTH[id] }));
       const allSupports: Parameters<typeof createReserveHuntFieldV1>[0]['supports'] = [...supports];
@@ -356,10 +376,13 @@ export function runReserveHuntCommand(save: SaveGame, command: ReserveHuntComman
       const prey = state.draft.source === 'wild' ? [{ id: `native:${runId}:${view.nativePrey.id}`, definitionId: view.nativePrey.id, source: 'wild' as const }] :
         state.draft.preyIds.map(id => { const captive = state.captives.find(item => item.id === id)!; return { id, definitionId: captive.definitionId, source: 'stasis' as const }; });
       state.active = createReserveHuntFieldV1({ runId, shipId: view.context.shipId!, draft: state.draft, loadout: save.loadout, paidCost: view.quote.cost, launchRevision: state.revision + 1, prey, supports: allSupports });
+      if (recovery) state.active.recoveryV1 = recovery;
       // Old command receipts replay their original terrain. New departures from
       // the command desk explicitly freeze the authored, connected V2 world.
       if (command.layout === 'hybrid-v2') state.active = upgradeReserveHuntFieldV2(state.active);
       if (command.encounterRules === 'tactics-v1') state.active = enableReserveHuntTacticsV1(state.active);
+      if (command.terrainRules === 'habitat-v1' || command.terrainRules === 'habitat-v2') state.active = enableReserveHuntHabitatV1(state.active);
+      if (command.terrainRules === 'habitat-v2') state.active = enableReserveHuntCanopyV1(state.active);
       if (state.draft.source === 'stasis') state.captives = state.captives.map(captive => state.draft.preyIds.includes(captive.id) ? { ...captive, status: 'deployed', lastRunId: runId } : captive);
       state.nextRun += 1; state.spentMarks += view.quote.cost;
       update.profile = { ...save.profile, clanMarks: save.profile.clanMarks - view.quote.cost };
@@ -373,6 +396,7 @@ export function runReserveHuntCommand(save: SaveGame, command: ReserveHuntComman
 function reservedActorsUnchanged(before: SaveGame, after: SaveGame): boolean {
   const field = before.reserveHuntV1?.active;
   if (!field || field.phase === 'returned' || field.phase === 'incapacitated') return true;
+  if (field.recoveryV1 && !equal(before.prostheticsV1, after.prostheticsV1)) return false;
   if (field.draft.allyIds.some(id => !equal(before.expeditionRoster?.members.find(member => member.id === id), after.expeditionRoster?.members.find(member => member.id === id)))) return false;
   if (field.draft.houndId && !equal(before.houndsV147?.hounds.find(hound => hound.id === field.draft.houndId), after.houndsV147?.hounds.find(hound => hound.id === field.draft.houndId))) return false;
   if (field.draft.mountId && !equal(before.mountsV153?.mounts.find(mount => mount.id === field.draft.mountId), after.mountsV153?.mounts.find(mount => mount.id === field.draft.mountId))) return false;
@@ -389,7 +413,7 @@ export function reserveHuntSuccessor(previousSave: SaveGame, nextSave: SaveGame)
   if (!after?.lastCommand || !after.lastContext || after.revision !== (before?.revision ?? 0) + 1) return false;
   const result = runReserveHuntCommand(previousSave, after.lastCommand, after.lastContext);
   if (!result.ok || !equal(result.state, after)) return false;
-  for (const key of ['profile', 'expeditionRoster', 'houndsV147', 'mountsV153'] as const) {
+  for (const key of ['profile', 'expeditionRoster', 'houndsV147', 'mountsV153', 'prostheticsV1'] as const) {
     const expected = result.update[key] ?? previousSave[key];
     if (!equal(expected, nextSave[key])) return false;
   }

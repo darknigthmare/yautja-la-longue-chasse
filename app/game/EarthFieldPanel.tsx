@@ -211,7 +211,7 @@ export default function EarthFieldPanel({ contract, view, indice, appearance, lo
             {hunterContact && <span className={styles.contact} data-field-contact="hunter" title="Thar-Kesh">T</span>}
             {quarryContact && <span className={styles.contact} data-field-contact="quarry" title="Proie"><EarthSign id="cible" size={20} /></span>}
             {here && <div className={styles.hunter} data-crouched={view.crouched}>
-              <HomeworldModularHunter className={styles.hunterParts} appearance={appearance} morphId={appearance.bodyMorphId}
+              <HomeworldModularHunter animated worldMorphology className={styles.hunterParts} appearance={appearance} morphId={appearance.bodyMorphId}
                 dreadStyleId={appearance.dreadStyleId} showArmor armorId={loadout.armorId} hasWristblades={loadout.weaponIds.includes("wristblades")} />
             </div>}
           </div>;

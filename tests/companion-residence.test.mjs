@@ -1182,7 +1182,10 @@ test('Silex and Rhazor earn separate agreements, habitats and unique field ident
   const rosterAction = (save, action, hull) => houndKennel.applyKennelActionV147(save, action, 'CITY-28',
     houndKennel.residentKennelAdmissionsV147(save, hull));
   let save = travelled();
-  assert.equal(houndKennel.kennelCandidatesV147(save.houndsV147).length, 11);
+  assert.deepEqual(houndKennel.kennelCandidatesV147(save.houndsV147).map(entry => entry.id).sort(), [
+    ...Array.from({ length: 10 }, (_, index) => 'original-companion-' + String(index + 1).padStart(2, '0')),
+    'user-preddog-2018', 'tracker-hound-2010',
+  ].sort(), 'The delivered Tracker joins all eleven existing identities without admitting campaign residents early');
   assert.equal(rosterAction(save, actionFor('silex'), SHIP).reason, 'silex-campaign-required');
   assert.equal(rosterAction(save, actionFor('rhazor'), SHIP).reason, 'rhazor-campaign-required');
 
@@ -1260,7 +1263,9 @@ test('quarter sockets and medical actors stand outside walkable floor without re
     assert.ok(socket.x - socket.width / 2 > 190 && socket.x + socket.width / 2 < 1010, 'rear modules avoid existing lift shafts');
   }
   assert.equal(personal.SHIP_INTERIOR_25D_ROOM_ORDER.length, 8);
-  assert.equal(clan.CLAN_SHIP_INTERIOR_ROOM_ORDER.length, 7);
+  assert.deepEqual([...clan.CLAN_SHIP_INTERIOR_ROOM_ORDER], [
+    'hangar', 'reconnaissance', 'armurerie', 'entrainement', 'conseil', 'archives', 'trophees', 'soins', 'voliere',
+  ], 'Reconnaissance and the aviary preserve every original service room');
 });
 
 test('recruited clan hunter and tracker share a real refit, insertion and extraction receipt', () => {

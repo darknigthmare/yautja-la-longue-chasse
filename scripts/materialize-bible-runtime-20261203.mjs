@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Compose current runtime inputs from the untouched historical inventory.
- * Exactly four registered youngling replacements keep both historical and current byte proofs.
+ * Four registered youngling replacements and one separately pinned audio declaration
+ * keep both historical and current byte proofs without rewriting the original receipts.
  */
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
@@ -9,6 +10,7 @@ import { execFileSync, spawnSync } from "node:child_process";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { RUNTIME_AUDIO_ADMISSION_20261208 as audioAdmission, verifyRuntimeAudioAdmission20261208 } from "./lib/runtime-audio-admission-20261208.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const inventoryPath = "docs/qa/current-integration-20261103/runtime-inputs.json";
@@ -42,6 +44,8 @@ if (process.env.ASSET_RACCORDS_SOURCE_COMMIT) assert.equal(sourceCommit, process
 assert.equal(git(["config", "--bool", "--default", "false", "--get", "core.sparseCheckoutCone"]), "false");
 ensureCommit(historicalMain);
 ensureCommit(manifestSource);
+ensureCommit(audioAdmission.sourceCommit);
+ensureCommit(audioAdmission.sourceParent);
 const inventoryBytes = execFileSync("git", ["show", historicalMain + ":" + inventoryPath], { cwd: root, maxBuffer: 16 * 1024 * 1024 });
 const [registerBytes, manifestBytes] = await Promise.all([
   fs.readFile(path.join(root, registerPath)), fs.readFile(path.join(root, manifestPath)),
@@ -73,7 +77,19 @@ assert.ok(Array.isArray(register.replacements));
 assert.deepEqual(register.replacements.map(row => row.path).sort(), [...replacementPaths].sort(), "The exception list is closed to exactly four explicit youngling PNGs.");
 const pins = new Map(inventory.entries.filter(row => row.path.startsWith("public/")).map(row => [row.path, row]));
 assert.equal(pins.size, 837);
+// Coverage on the frozen register describes its original four-PNG admission only.
 assert.deepEqual(register.coverage, { historicalPublicEntriesCompared: 837, replaced: 4, unchanged: 833, removed: 0 });
+assert.equal(audioAdmission.historicalCommit, historicalMain);
+for (const [commit, file, expectedBlob] of [
+  [historicalMain, audioAdmission.path, audioAdmission.previous.gitBlob],
+  [audioAdmission.sourceParent, audioAdmission.path, audioAdmission.previous.gitBlob],
+  [audioAdmission.sourceCommit, audioAdmission.path, audioAdmission.current.gitBlob],
+  [audioAdmission.sourceCommit, audioAdmission.producer.script, audioAdmission.producer.scriptGitBlob],
+  [audioAdmission.sourceCommit, audioAdmission.producer.source, audioAdmission.producer.sourceGitBlob],
+]) assert.equal(git(["rev-parse", commit + ":" + file]), expectedBlob, "Audio admission must bind the exact historical/source object: " + file);
+assert.deepEqual(git(["cat-file", "-p", audioAdmission.sourceCommit]).split("\n").filter(line => line.startsWith("parent ")),
+  ["parent " + audioAdmission.sourceParent], "The audio producer revision must retain its exact parent");
+const historicalAudioBytes = execFileSync("git", ["cat-file", "blob", audioAdmission.previous.gitBlob], { cwd: root, maxBuffer: 1024 * 1024 });
 const replacements = new Map();
 for (const replacement of register.replacements) {
   const file = replacement.path;
@@ -112,11 +128,12 @@ for (const file of files) {
   const entry = tree.get(file);
   assert.ok(entry?.type === "blob" && ["100644", "100755"].includes(entry.mode), "Missing regular HEAD blob: " + file);
   if (replacements.has(file)) assert.equal(entry.id, replacements.get(file).current.gitBlob, "Final source must preserve the declared replacement: " + file);
+  if (file === audioAdmission.path) assert.equal(entry.id, audioAdmission.current.gitBlob, "Final source must preserve the admitted audio declaration");
 }
 execFileSync("git", ["sparse-checkout", "add", "--stdin"], {
   cwd: root, input: files.map(file => "/" + file).join("\n") + "\n", stdio: ["pipe", "inherit", "inherit"],
 });
-const entries = [], replacementReceipts = [];
+const entries = [], replacementReceipts = [], currentAudioReceipts = [];
 let unchangedPublicPinsVerified = 0;
 for (const file of files) {
   const absolute = path.join(root, file);
@@ -135,6 +152,10 @@ for (const file of files) {
       path: file, historical: { ...replacement.previous }, current: { ...replacement.current, sourceCommit: manifestSource },
       scope: "Explicit technical source replacement; historical pin verified on the original blob and preserved unchanged. No visual or canonical approval.",
     });
+  } else if (file === audioAdmission.path) {
+    currentAudioReceipts.push(verifyRuntimeAudioAdmission20261208({
+      historicalPin: pins.get(file), historicalBytes: historicalAudioBytes, currentBytes: bytes, headGitBlob: tree.get(file).id,
+    }));
   } else if (pins.has(file)) {
     assert.equal(row.bytes, pins.get(file).bytes, "Unlisted public input size changed: " + file);
     assert.equal(row.sha256, pins.get(file).sha256, "Unlisted public input bytes changed: " + file);
@@ -143,18 +164,21 @@ for (const file of files) {
   entries.push(row);
 }
 assert.equal(replacementReceipts.length, 4);
-assert.equal(unchangedPublicPinsVerified + replacementReceipts.length, pins.size);
+assert.equal(currentAudioReceipts.length, 1);
+assert.equal(unchangedPublicPinsVerified, 832);
+assert.equal(unchangedPublicPinsVerified + replacementReceipts.length + currentAudioReceipts.length, pins.size);
 const report = {
   schema: "yautja.bible-runtime-materialization.v1", status: "PASS", sourceCommit, sourceAppTree: git(["rev-parse", "HEAD:app"]),
-  scope: "Exact paths from the historical official runtime inventory read directly from its immutable original Git commit. The current inventory file may evolve independently. Every public pin stays unchanged except four explicit youngling replacements from the immutable integration manifest, each verified against both old and new Git blobs. No asset substitutions or human/canonical approval.",
+  scope: "Exact paths from the historical official runtime inventory read directly from its immutable original Git commit. The current inventory file may evolve independently. Public pins retain 832 unchanged resources, four explicit youngling replacements from the immutable integration manifest, and one independently pinned current audio declaration. Every changed input is verified against both historical and source Git blobs; original receipts remain unchanged. No asset substitutions or human/canonical approval.",
   historicalInventory: { path: inventoryPath, sourceCommit: historicalMain, gitBlob: blob(inventoryBytes), sha256: hash("sha256", inventoryBytes) },
   replacementRegister: { path: registerPath, gitBlob: blob(registerBytes), sha256: hash("sha256", registerBytes) },
   replacementManifest: { path: manifestPath, gitBlob: manifestBlob, sourceCommit: manifestSource },
   files: entries.length, bytes: entries.reduce((sum, row) => sum + row.bytes, 0),
   unchangedPublicPinsVerified, historicalReplacementPinsVerified: replacementReceipts.length,
-  replacementReceipts, substituteAssets: false, humanArtReview: false, canonCertified: false, entries,
+  replacementReceipts, currentAudioPinsVerified: currentAudioReceipts.length, currentAudioReceipts,
+  substituteAssets: false, humanArtReview: false, canonCertified: false, entries,
 };
 const output = path.join(root, "outputs/qa-bible-final-20261203/runtime-materialization.json");
 await fs.mkdir(path.dirname(output), { recursive: true });
 await fs.writeFile(output, JSON.stringify(report, null, 2) + "\n");
-console.log(JSON.stringify({ sourceCommit, files: report.files, bytes: report.bytes, unchangedPublicPinsVerified, explicitReplacementsVerified: replacementReceipts.length }));
+console.log(JSON.stringify({ sourceCommit, files: report.files, bytes: report.bytes, unchangedPublicPinsVerified, explicitReplacementsVerified: replacementReceipts.length, currentAudioPinsVerified: currentAudioReceipts.length }));

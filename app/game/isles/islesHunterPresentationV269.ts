@@ -182,7 +182,7 @@ export function parseIslesPresentationPacketV269(value: unknown): IslesPresentat
 
 interface Peer {
   session: string; revision: number; profile: IslesHunterAppearanceV269 | null; frame: IslesHunterPresentationFrameV269 | null;
-  seq: number; t: number; offset: number | null; receivedAt: number; arrivalAt: number; appearanceAt: number; flashSeq: number; faceSeq: number;
+  seq: number; t: number; offset: number | null; receivedAt: number; arrivalAt: number; pacedAt: number; appearanceAt: number; flashSeq: number; faceSeq: number;
   flashAt: number | null; face: IslesHunterPresentationViewV269["faceCue"];
 }
 /** Local-only clock mapping shared by transient companion streams; never sent on V269 wire. */
@@ -193,13 +193,35 @@ export interface IslesPresentationClockV269 {
 export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESENTATION_LIMITS_V269.peers) {
   const peers = new Map<string, Peer>();
   const limit = Math.min(ISLES_PRESENTATION_LIMITS_V269.peers, Math.max(1, maxPeers));
+  const receivePresentation = (id: string, raw: unknown, now: number): {accepted: boolean; publishable: boolean} => {
+    const peer = peers.get(id); if (!peer?.profile || !Number.isFinite(now)) return {accepted: false, publishable: false};
+    const packet = parseIslesPresentationPacketV269(raw);
+    if (!packet || packet.session !== peer.session || packet.revision !== peer.revision ||
+      packet.seq <= peer.seq || packet.t < peer.t || now < peer.arrivalAt) return {accepted: false, publishable: false};
+    // A stalled receiver can get several source-paced poses in one TCP batch.
+    // Keep exactly the latest valid snapshot and its original source clock;
+    // rejecting the newer snapshot would leave voice admission on an old pose.
+    // The 25ms budget still governs new transient cues and paced publication.
+    const paced = now - peer.pacedAt >= 25;
+    const first = peer.seq === 0;
+    const arrival = now - (packet.baseline ? packet.ageMs ?? 0 : 0);
+    peer.offset = peer.offset === null ? arrival - packet.t * 1000 : Math.min(peer.offset, arrival - packet.t * 1000);
+    const mappedAt = Math.min(arrival, packet.t * 1000 + peer.offset), timely = now - mappedAt <= ISLES_PRESENTATION_LIMITS_V269.cueMs;
+    const freshCue = paced && !first && !packet.baseline && timely;
+    const flash = packet.frame.maskFlash, face = packet.frame.faceCue;
+    if (flash && flash.seq > peer.flashSeq) { peer.flashSeq = flash.seq; if (freshCue) peer.flashAt = mappedAt / 1000; }
+    if (face && face.seq > peer.faceSeq) { peer.faceSeq = face.seq; if (freshCue) peer.face = {cue: face.cue, seq: face.seq, at: mappedAt / 1000}; }
+    peer.seq = packet.seq; peer.t = packet.t; peer.arrivalAt = now; if (paced) peer.pacedAt = now;
+    peer.receivedAt = mappedAt; peer.frame = packet.frame;
+    return {accepted: true, publishable: paced};
+  };
   return {
     sync(members: readonly {id: string; presentationSession?: string}[]) {
       const accepted = members.slice(0, limit).filter(v => typeof v.id === "string" && v.id.length > 0 && v.id.length <= 64 && islesPresentationSessionValidV269(v.presentationSession));
       const ids = new Set(accepted.map(v => v.id));
       for (const id of peers.keys()) if (!ids.has(id)) peers.delete(id);
       for (const member of accepted) if (peers.get(member.id)?.session !== member.presentationSession) peers.set(member.id, {
-        session: member.presentationSession!, revision: 0, profile: null, frame: null, seq: 0, t: -1, offset: null, receivedAt: -Infinity, arrivalAt: -Infinity, appearanceAt: -Infinity,
+        session: member.presentationSession!, revision: 0, profile: null, frame: null, seq: 0, t: -1, offset: null, receivedAt: -Infinity, arrivalAt: -Infinity, pacedAt: -Infinity, appearanceAt: -Infinity,
         flashSeq: 0, faceSeq: 0, flashAt: null, face: null});
     },
     appearance(id: string, raw: unknown, now: number): boolean {
@@ -209,22 +231,10 @@ export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESEN
       peer.appearanceAt = now; peer.profile = packet.profile; peer.revision = packet.revision; peer.frame = null; peer.flashAt = null; peer.face = null;
       return true;
     },
-    presentation(id: string, raw: unknown, now: number): boolean {
-      const peer = peers.get(id); if (!peer?.profile || !Number.isFinite(now)) return false;
-      const packet = parseIslesPresentationPacketV269(raw);
-      if (!packet || packet.session !== peer.session || packet.revision !== peer.revision ||
-        packet.seq <= peer.seq || packet.t < peer.t || now - peer.arrivalAt < 25) return false;
-      const first = peer.seq === 0;
-      const arrival = now - (packet.baseline ? packet.ageMs ?? 0 : 0);
-      peer.offset = peer.offset === null ? arrival - packet.t * 1000 : Math.min(peer.offset, arrival - packet.t * 1000);
-      const mappedAt = Math.min(arrival, packet.t * 1000 + peer.offset), timely = now - mappedAt <= ISLES_PRESENTATION_LIMITS_V269.cueMs;
-      const freshCue = !first && !packet.baseline && timely;
-      const flash = packet.frame.maskFlash, face = packet.frame.faceCue;
-      if (flash && flash.seq > peer.flashSeq) { peer.flashSeq = flash.seq; if (freshCue) peer.flashAt = mappedAt / 1000; }
-      if (face && face.seq > peer.faceSeq) { peer.faceSeq = face.seq; if (freshCue) peer.face = {cue: face.cue, seq: face.seq, at: mappedAt / 1000}; }
-      peer.seq = packet.seq; peer.t = packet.t; peer.arrivalAt = now; peer.receivedAt = mappedAt; peer.frame = packet.frame;
-      return true;
-    },
+    receivePresentation,
+    // Legacy publication/cue admission. False may still replace a valid
+    // snapshot; relays needing that distinction use receivePresentation().
+    presentation(id: string, raw: unknown, now: number): boolean { return receivePresentation(id, raw, now).publishable; },
     view(id: string, now: number): IslesHunterPresentationViewV269 | null {
       const peer = peers.get(id); if (!peer?.profile) return null;
       const ageMs = Math.max(0, now - peer.receivedAt);

@@ -3,6 +3,7 @@ import { HUNTER_RIG_BIND_POINTS, HUNTER_RIG_BONE_ORDER, multiplyAffine, transfor
   type AffineMatrix, type HunterRigBoneId, type HunterRigFrame } from "./hunterRig";
 import type { HunterAppearance } from "./types";
 import { normalizeHexV146 } from "./hunterPiecesV146.ts";
+import { fitUserHunterForeignPartV251 } from "./userHunterPartFitV251";
 
 /** Each anatomy segment stays present. Equipment can be replaced or removed independently. */
 export const USER_HUNTER_BODY_SLOTS = ["head", "torso", "pelvis", "upper-arm-back", "upper-arm-front",
@@ -409,7 +410,9 @@ export function userHunterVariantLayers(appearance: Pick<HunterAppearance, "user
     .filter(part => !part.carriedWeaponEntryId || !renderedWeaponEntryIds.includes(part.carriedWeaponEntryId))
     .map(part => {
       const sourceFrame = variantBindFrame(part.variantId);
-      let matrix = relativeBoneMatrix(targetFrame, sourceFrame, part.bone);
+      const foreign = part.variantId !== appearance.userVariant?.variantId && !!userHunterVariantById(part.variantId);
+      let matrix = foreign ? fitUserHunterForeignPartV251(targetFrame, sourceFrame, part.bone)
+        : relativeBoneMatrix(targetFrame, sourceFrame, part.bone);
       const anchor = part.variantId === variant?.equipmentCollectionId ? variant.linkedEquipmentAnchors?.[part.id] : undefined;
       if (anchor) {
         const source = HUNTER_RIG_BIND_POINTS[anchor];

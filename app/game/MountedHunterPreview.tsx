@@ -5,6 +5,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { HunterRigPreview } from "./HunterRigPreview";
 import { solveMountedHunterPose } from "./hunterMountedPose";
 import { mountedHunterCarryLayers } from "./hunterMountedCarry";
+import { goldenAngelScabbardAssetsV252 } from "./hunterGoldenAngelScabbardV252";
 import { mountedGripHandAssets, mountedHunterUsesGrip } from "./mountedGripHands";
 import { mountedBodyProfileAssets } from "./mountedBodyProfiles";
 import { mountedActionClipId, mountedCompositionBounds, sampleUserMountAnimation, type MountedRiderAction, type UserMountAnimation } from "./userHunterMountAnimations";
@@ -41,8 +42,11 @@ export default function MountedHunterPreview({ mount, appearance, armorId = "hun
   [appearance, sample.anchors, mount.riderScale, mount.frameWidth, facing, action, sample.phase, seatAmount, hurtAmount, bodyProfile]);
   // A stable value prevents native comparison appearances, recreated each animation
   // tick, from restarting preloading. Each source retains its own real dimensions.
+  const scabbardAssets = goldenAngelScabbardAssetsV252(appearance, weaponIds);
   const equipmentAssetKey = JSON.stringify([
-    ...mountedHunterCarryLayers(appearance, weaponIds, pose.frame).map(asset => ({ id: asset.assetId, src: asset.src, width: asset.placement.width, height: asset.placement.height })),
+    ...mountedHunterCarryLayers(appearance, scabbardAssets.length ? weaponIds.filter(id => id !== "sword") : weaponIds, pose.frame)
+      .map(asset => ({ id: asset.assetId, src: asset.src, width: asset.placement.width, height: asset.placement.height })),
+    ...scabbardAssets.map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
     ...mountedGripHandAssets(appearance).map(asset => ({ id: asset.id, src: asset.src, width: asset.width, height: asset.height })),
     ...(bodyProfile ? mountedBodyProfileAssets(appearance).map(asset => ({ id: asset.sourcePartId, src: asset.src, width: asset.width, height: asset.height })) : []),
   ]);

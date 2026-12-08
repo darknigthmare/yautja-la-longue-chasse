@@ -1,0 +1,730 @@
+{
+  "scope": "Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.",
+  "viewports": [
+    [
+      1440,
+      900
+    ],
+    [
+      1440,
+      1400
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      360,
+      800
+    ]
+  ],
+  "sourceHashes": {
+    "app/game/GameClient.tsx": "81e56a408114b6646a7ffaeeb51d9c3a02b63085b45c833ec153ceec40598f0f",
+    "app/game/ReserveHuntCanopyOverlayV1.module.css": "608c02f0ee51e167152cbbbf4e9ecd7e555d3b3ea168619bd23b639b14427ad7",
+    "app/game/ReserveHuntCanopyOverlayV1.tsx": "93861970dd1fa711b42b5e97961b22d55b52ca7bf6a502d02fe21054d3e9dc9f",
+    "app/game/ReserveHuntCommandV1.module.css": "d8337a0131b044213c793aa7939cdbce5b6bc62a761b5f4a34d3f1e19d899b2b",
+    "app/game/ReserveHuntCommandV1.tsx": "34d2ed089ac484da4d46b0e1e0f2f45438f10347099c366a66b077fd0d8efa8f",
+    "app/game/ReserveHuntFieldV1.module.css": "1dde1f3a2c281f91fe28874f2989596ced9fe7ba8ea14fe60ecaf589cffa9b0c",
+    "app/game/ReserveHuntFieldV1.tsx": "5bd37d4cda8984f0b6bc0c73a1e265a9a5bc7d1cd54af0b150a6abbe459e8ae0",
+    "app/game/ReserveHuntFieldV2.module.css": "2cfd87ceacd43ed99eaf4c3eb199047e7a57e6cde8e7c83ce6358b0780c5eaa1",
+    "app/game/ReserveHuntFieldV2.tsx": "7c04b3b993753c5d64ea0fd69499ff56e21caf333c42fd39331f4f56c99d3d9c",
+    "app/game/ReserveHuntHabitatLayerV1.module.css": "a351c7d63e47df3ac5a06d8fa41bb1489876f963c9fa605aae76b7a357932e90",
+    "app/game/ReserveHuntHabitatLayerV1.tsx": "637f96047a871ca09dfe9def9f86a5295bdb27d7cdc2f9107054c043d620b09a",
+    "app/game/ReserveHuntTacticalMapV2.module.css": "7a8faa81c1dea51096f939a9bb1a243f51271d016431bc10d8c1288db9b748ed",
+    "app/game/ReserveHuntTacticalMapV2.tsx": "e34c0ce49154dd376fe66c01879c45cd953f57102acf36ca7a3da5b478031b7e",
+    "app/game/ReserveHuntTerrainMapV2.module.css": "4293b4948b6d084430e7685453541d26537951e45ed2d1d91782a9b461b5caf9",
+    "app/game/ReserveHuntTerrainMapV2.tsx": "c173975f7cb6c101aba589232da4495c9f68c0b433935d64158c0f27bb226fcd",
+    "app/game/systems/reserveHuntCanopyV1.ts": "60d50bbc8300272934a9e3487a67e42170ea9eb3aa0a9086ef4991669253aa84",
+    "app/game/systems/reserveHuntCatalogueV1.ts": "dbb4795345dc4de651e5df503318c22b66860ec7cd3c56ee4a7fedcc11a568b2",
+    "app/game/systems/reserveHuntHabitatV1.ts": "758e86872bd5db61f5a482c4dec34d92d9c483314554d7eec3372e9f60b33505",
+    "app/game/systems/reserveHuntHabitatWorldsV1.ts": "052e43d8648d116ad6737cf350e42d9e3816bc8f8648b2a949c04fb5bf1baed6",
+    "app/game/systems/reserveHuntSimulationV1.ts": "a4a4df203b3bbbf87a9cc8544f0b66cc9ac59b38bb14cc0d67563dc1c4bd5447",
+    "app/game/systems/reserveHuntSimulationV2.ts": "982bd6dd8096a1a5857e9e0c2bc7a4d5be65330526bed9f731eb20316e09443e",
+    "app/game/systems/reserveHuntTacticsV1.ts": "4e6d64ce2a97a0782977acd3e28f018b774efaa645b4db05b76c027611c34b4e",
+    "app/game/systems/reserveHuntV1.ts": "a353e016be6a71d4dd1f8fa1c5726f3104d35a34ef7855ac56f3487a9bcfbdc7",
+    "app/game/systems/reserveHuntWorldsV2.ts": "eb94a6cd07e83bc16128d488be33c9958b8183bcf8cba1344bd687ae7ec72a78",
+    "scripts/qa-reserve-hybrid-browser.mjs": "9a558c0cf7ccd1c5dd0c780b4b0a6617bd0da173b183c2bd0c60e62d11e64d75",
+    "tests/browser/reserve-hunt-v2.fixture.tsx": "f34dbcebedb6847b9455ff7ef1e9ff22830727e160f94b728e12b6e2fb6d190a",
+    "tests/helpers/reserve-hunt-driver-v2.mjs": "6ada27e4dca07b5a9477e592e9494021c14adadc869c3c823e65efdb1a1657c8"
+  },
+  "terrainMetrics": [
+    {
+      "width": 1440,
+      "height": 900,
+      "terrainHeight": 739.5,
+      "ratio": 0.8216666666666667
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "terrainHeight": 532.3125,
+      "ratio": 0.6307020142180095
+    },
+    {
+      "width": 360,
+      "height": 800,
+      "terrainHeight": 490.5,
+      "ratio": 0.613125
+    }
+  ],
+  "aerialMetrics": [
+    {
+      "label": "Mobile flight keeps the full hunter and landing clear of the target HUD",
+      "width": 390,
+      "height": 844,
+      "phase": "dive",
+      "viewport": {
+        "left": 0,
+        "top": 128.6875,
+        "right": 390,
+        "bottom": 661
+      },
+      "hunter": {
+        "left": 143.74853515625,
+        "top": 265.8149719238281,
+        "right": 257.07958984375,
+        "bottom": 435.8115539550781
+      },
+      "hud": {
+        "left": 8,
+        "top": 171.6875,
+        "right": 382,
+        "bottom": 240.875
+      },
+      "landing": {
+        "left": 156.098388671875,
+        "top": 535.0531005859375,
+        "right": 223.0667724609375,
+        "bottom": 562.5272216796875
+      }
+    },
+    {
+      "label": "Desktop flight keeps the full hunter and landing clear of the target HUD",
+      "width": 1440,
+      "height": 900,
+      "phase": "dive",
+      "viewport": {
+        "left": 0,
+        "top": 68,
+        "right": 1440,
+        "bottom": 807.5
+      },
+      "hunter": {
+        "left": 653.9296875,
+        "top": 228.47032165527344,
+        "right": 799.1297607421875,
+        "bottom": 446.27032470703125
+      },
+      "hud": {
+        "left": 582,
+        "top": 80,
+        "right": 858,
+        "bottom": 161.09375
+      },
+      "landing": {
+        "left": 959.96337890625,
+        "top": 612.8297119140625,
+        "right": 1045.763427734375,
+        "bottom": 648.0297241210938
+      }
+    }
+  ],
+  "resourceSamples": [
+    {
+      "at": 1796758945085,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 107504
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 395024
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 100652
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 87232
+        }
+      ]
+    },
+    {
+      "at": 1796758954934,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 107508
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 447404
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 109760
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 86964
+        }
+      ]
+    },
+    {
+      "at": 1796758964935,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 108100
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 529424
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 105524
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 87684
+        }
+      ]
+    },
+    {
+      "at": 1796758974934,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 107856
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 543516
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 107732
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 87688
+        }
+      ]
+    },
+    {
+      "at": 1796758984934,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 107840
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 574228
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 122920
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 87568
+        }
+      ]
+    },
+    {
+      "at": 1796758994935,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 107508
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 574532
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 111728
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 86880
+        }
+      ]
+    },
+    {
+      "at": 1796759004934,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 107256
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 507568
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 121240
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 86728
+        }
+      ]
+    },
+    {
+      "at": 1796759014935,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 107212
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 493936
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 113868
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 86760
+        }
+      ]
+    },
+    {
+      "at": 1796759024934,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 107960
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 504636
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 112216
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 86776
+        }
+      ]
+    },
+    {
+      "at": 1796759034938,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 107524
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 541948
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 121764
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 86772
+        }
+      ]
+    },
+    {
+      "at": 1796759044934,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 108764
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 402128
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 98712
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88592
+        }
+      ]
+    },
+    {
+      "at": 1796759054935,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 108544
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 406468
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 114668
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88756
+        }
+      ]
+    },
+    {
+      "at": 1796759064935,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109320
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 438516
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 109848
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88340
+        }
+      ]
+    },
+    {
+      "at": 1796759074936,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109216
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 534052
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 115848
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88788
+        }
+      ]
+    },
+    {
+      "at": 1796759084937,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109248
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 508724
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 103768
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88788
+        }
+      ]
+    },
+    {
+      "at": 1796759094936,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 108772
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 449516
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 115768
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88756
+        }
+      ]
+    },
+    {
+      "at": 1796759104938,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109192
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 454068
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 110204
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88640
+        }
+      ]
+    },
+    {
+      "at": 1796759114938,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109160
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 482024
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 117276
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88640
+        }
+      ]
+    },
+    {
+      "at": 1796759124939,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109128
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 496984
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 106852
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88200
+        }
+      ]
+    },
+    {
+      "at": 1796759134939,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 108540
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 490124
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 98900
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88184
+        }
+      ]
+    },
+    {
+      "at": 1796759144939,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109468
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 606420
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 107628
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88436
+        }
+      ]
+    },
+    {
+      "at": 1796759154939,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 108676
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 458232
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 105252
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88436
+        }
+      ]
+    },
+    {
+      "at": 1796759164938,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 109236
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 449844
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 113660
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88444
+        }
+      ]
+    },
+    {
+      "at": 1796759174942,
+      "processes": [
+        {
+          "type": "browser",
+          "rssKiB": 108672
+        },
+        {
+          "type": "renderer",
+          "rssKiB": 467964
+        },
+        {
+          "type": "GPU",
+          "rssKiB": 109720
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "rssKiB": 88420
+        }
+      ]
+    }
+  ],
+  "checks": [
+    "Planning describes all three physical play modes",
+    "Market and deployment still use the real campaign writer",
+    "Owned acolyte and hound join the manifest",
+    "Connected map has seven authored sectors",
+    "New sortie freezes the V2 layout and charges only once",
+    "New sortie freezes tactical rules with the same manifest",
+    "New sortie freezes habitat and canopy rules in the same launch receipt",
+    "Active terrain replaces the preparation masthead",
+    "Scene starts paused until native resources are ready",
+    "Tactical map names seven real sectors",
+    "Choosing a cap leaves positions ticks and durable bytes unchanged",
+    "The selected cap describes a physical route",
+    "Desktop tactical pause keeps its footer actions in the viewport",
+    "Pause tabs respond to the keyboard",
+    "Pause focus remains inside the modal when wrapping backwards",
+    "Terrain occupies at least 65 percent at 1440x900",
+    "Native acolyte and hound descend into the same hunt",
+    "Isometric screen movement changes both ground coordinates",
+    "Scan consumes energy and creates a timed trail overlay",
+    "Squad order changes to hold",
+    "Squad order changes to track",
+    "Squad order returns to follow",
+    "Two brief order presses between physics frames are both consumed",
+    "Settings suspension freezes physics",
+    "Closing settings requires a deliberate resume",
+    "Window blur freezes the field",
+    "A fresh key press works after release outside the window",
+    "Physical entrance changes from isometric to side view",
+    "Rejected field write freezes the input stream",
+    "Rejected field write preserves previous bytes",
+    "Retry replays exactly the rejected command",
+    "Reload restores exact scene actors and elevation",
+    "Mobile tactical pause keeps its footer actions in the viewport",
+    "Terrain occupies at least 55 percent at 390x844",
+    "No horizontal document overflow at390",
+    "All touch controls fit390x844",
+    "Touch controls retain44px targets",
+    "Terrain occupies at least 55 percent at 360x800",
+    "All controls fit360x800 without horizontal overflow",
+    "The lateral passage requires and executes a real jump",
+    "The next entrance opens combat with depth",
+    "Depth input changes lane without lateral teleport",
+    "Dodge spends energy and starts its cooldown",
+    "A quieter isometric hub follows the combat clearing",
+    "Keyboard stun and context interaction capture the original prey",
+    "Contact HUD shows real target resistance and caisson progress",
+    "Resolving the manifest replaces the stale cap with the ship return",
+    "Physical return settles the same captive once",
+    "Surviving companions physically return before settlement",
+    "Archive releases the sortie for the next preparation",
+    "Next sortie can leave the returned group aboard",
+    "Unarmed hybrid hunt strips armor biomask gauntlet and weapons",
+    "Header return flushes remaining hybrid inputs before exiting",
+    "Independent encounter keeps the human original armament",
+    "An armed human announces a real attack on the terrain",
+    "Enemy intent targeting and impact render through the same encounter",
+    "Encounter memory and attack feedback survive an exact reload",
+    "Belt habitat renders six climbable trees and cover at three depths",
+    "Standing in the far reed island gives real optical shelter",
+    "Tree access has a contextual climb command",
+    "The climb gains height over time while keeping its ground plane",
+    "Reload preserves the exact in-progress tree climb",
+    "Canopy foliage gives shelter at the actual branch height",
+    "The branch displays its physically linked leap target",
+    "A linked leap interpolates position instead of teleporting",
+    "The second branch retains independent depth and elevation",
+    "The near-plane tree is reached through the actual ground depth",
+    "Canopy mobile controls remain44px and inside the viewport",
+    "The touch descent returns to the matching tree foot",
+    "A brief pointer tap climbs the same tree without holding interact",
+    "A brief pointer leap reaches the linked front-plane branch",
+    "Keyboard activation of the focused descent button returns to ground",
+    "Button activation without a pointer sequence climbs and descends once",
+    "The aerial encounter freezes the owned netgun and the actual purchased alien",
+    "A nearly vertical net uses its real projectile instead of a melee arc",
+    "The branch offers two explicit aerial actions and a grounded landing marker",
+    "Aerial touch buttons remain44px without horizontal overflow",
+    "A brief touch commits a moving aerial strike with a locked landing point",
+    "Reload in flight preserves the exact action energy and paid balance",
+    "The restored overlay keeps the committed point instead of retargeting",
+    "Mobile flight keeps the full hunter and landing clear of the target HUD",
+    "A successful aerial neutralization has its own recovery and does not capture automatically",
+    "Desktop flight keeps the full hunter and landing clear of the target HUD",
+    "Down plus attack commits the lethal dive through the real keyboard bindings",
+    "Capture remains a separate physical action on the same alien identity",
+    "Aerial hunt returns the original captive to stasis exactly once",
+    "No browser exceptions",
+    "Every requested native asset is available"
+  ],
+  "errors": [],
+  "missing": []
+}

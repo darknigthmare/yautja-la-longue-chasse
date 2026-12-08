@@ -11,8 +11,8 @@ import HomeworldNativePropV64 from './HomeworldNativePropV64';
 import styles from './HomeworldCity.module.css';
 
 /** Same known point ID and foot socket in either city or room coordinates. */
-export default function HomeworldPointVisualV64({ point, active, youthWelcome = false }: {
-  point: HomeworldPoint; active: boolean; youthWelcome?: boolean;
+export default function HomeworldPointVisualV64({ point, active, youthWelcome = false, seconds = 0, reducedMotion = false }: {
+  point: HomeworldPoint; active: boolean; youthWelcome?: boolean; seconds?: number; reducedMotion?: boolean;
 }) {
   const p = homeworldProjectGroundV64(point);
   const npc = HOMEWORLD_NPCS.find(entry => entry.id === point.npcId);
@@ -26,7 +26,7 @@ export default function HomeworldPointVisualV64({ point, active, youthWelcome = 
   return <div className={styles.pointV64} data-point-id={point.id} data-kind={point.kind}
     data-point-ground-x={point.x} data-point-ground-y={point.y}
     style={{ left: p.x, top: p.y, zIndex: Math.round(point.y) }}>
-    {civilianRole ? <HomeworldCivilianV72 npcId={npc?.id} role={civilianRole} /> : modules && <HomeworldModularHunter {...modules} clanNpcId={npc?.id} className={styles.npcV64}
+    {civilianRole ? <HomeworldCivilianV72 seconds={seconds} reducedMotion={reducedMotion} npcId={npc?.id} role={civilianRole} /> : modules && <HomeworldModularHunter animated worldMorphology motionPhase={seconds} reducedMotion={reducedMotion} {...modules} clanNpcId={npc?.id} className={styles.npcV64}
       style={{ position: 'absolute', ...(placement ?? { left: -36, top: -105, width: 70, height: 105 }) }} />}
     {!npc && (point.evidenceId === 'suspect-trophy'
       ? <img src="/game/assets/v15/trophies/trophy-ruins-ancient-guardian.webp" alt="" draggable={false}

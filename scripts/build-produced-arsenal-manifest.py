@@ -320,7 +320,71 @@ def include_modular_weapon_arsenal(result, root=ROOT):
     return retain_installed_arsenal_order(combined, root)
 
 
-def validate_compiled_weapon_records(variant, compiled):
+def include_explicit_view_models_v251(result, root=ROOT):
+    """Opt-in cosmetic choices on complete historical alternate views.
+
+    A source group still owns each image once. Only an explicit, inspected
+    supplemental record may expose an alternate as a separate appearance;
+    support/effect/sheath/component art is never eligible. The old model stays
+    identical, including its default view, roles and durable save identity.
+    """
+    path = root / "production/arsenal-v251/explicit-view-models.json"
+    if not path.is_file():
+        return result
+    source = json.loads(path.read_text())
+    if not isinstance(source, dict) or source.get("schemaVersion") != 1 or not isinstance(source.get("models"), list):
+        raise ValueError("Invalid explicit cosmetic view manifest")
+    models = unique_by(source["models"], "id", "explicit cosmetic view model")
+    assets = unique_by(result["assets"], "id", "source image")
+    entries = unique_by(result["entries"], "id", "source model")
+    replacements, additions = {}, []
+    for ident, record in models.items():
+        if not ID_PATTERN.fullmatch(ident) or ident in entries:
+            raise ValueError(f"Invalid or colliding cosmetic view identity: {ident}")
+        original = entries.get(record.get("sourceEntryId"))
+        asset = assets.get(record.get("sourceAssetId"))
+        ref = record.get("sourceReferenceId")
+        if (not original or not asset or not isinstance(ref, str)
+                or ref not in original["referenceIds"] or ref not in asset["referenceIds"]
+                or record.get("sourceAssetSha256") != asset["sha256"]):
+            raise ValueError(f"Cosmetic view source identity or bytes differ: {ident}")
+        view = next((view for view in original["visuals"] if view["assetId"] == asset["id"]), None)
+        if (not view or view["role"] != "alternate"
+                or original["binding"] != {"kind": "weapon", "id": "rifle"}):
+            raise ValueError(f"Cosmetic view requires an existing complete rifle alternate, not a component: {ident}")
+        if (any(not isinstance(record.get(key), str) or not record[key].strip() for key in ("label", "character", "note"))
+                or record.get("sourcePivot") != asset["pivot"]):
+            raise ValueError(f"Missing cosmetic view identity or changed historical grip: {ident}")
+        muzzle = record.get("sourceMuzzle")
+        if (not isinstance(muzzle, dict) or any(not finite_number(muzzle.get(k)) or not 0 <= muzzle[k] < asset[dimension]
+                for k, dimension in (("x", "width"), ("y", "height")))
+                or asset.get("muzzle") not in (None, muzzle)):
+            raise ValueError(f"Invalid or conflicting cosmetic view source muzzle: {ident}")
+        axis = record.get("sourceForwardAxis")
+        if not isinstance(axis, dict) or any(not finite_number(axis.get(k)) for k in ("x", "y")):
+            raise ValueError(f"Invalid cosmetic view forward axis: {ident}")
+        radians = math.radians(asset["registration"]["rotationDegrees"])
+        x = axis["x"] * (-1 if asset["registration"].get("flipX") else 1)
+        projected = (math.cos(radians) * x - math.sin(radians) * axis["y"],
+                     math.sin(radians) * x + math.cos(radians) * axis["y"])
+        if abs(projected[0] - 1) > 1e-8 or abs(projected[1]) > 1e-8:
+            raise ValueError(f"Cosmetic view registration does not face the firing axis: {ident}")
+        if asset["id"] in replacements:
+            raise ValueError(f"Duplicate explicit cosmetic image: {asset['id']}")
+        replacements[asset["id"]] = {**asset, "muzzle": muzzle}
+        additions.append({
+            "id": ident, "label": record["label"], "family": original["family"], "character": record["character"],
+            "binding": dict(original["binding"]), "referenceIds": [ref], "sourceUrls": list(asset["sourceUrls"]),
+            "defaultAssetId": asset["id"], "visuals": [{"assetId": asset["id"], "role": "main", "state": "default"}],
+            "grouping": "explicit-cosmetic-view", "note": record["note"],
+            "artStatus": original["artStatus"], "canonicalFidelity": original["canonicalFidelity"],
+            "balanceSource": original["balanceSource"],
+        })
+    return {**result, "assets": [replacements.get(asset["id"], asset) for asset in result["assets"]],
+            "entries": [*result["entries"], *additions]}
+
+
+def validate_compiled_weapon_records(variant, compiled, existing_weapon_ids=frozenset()):
     """Use the same weapon contract for complete bodies and equipment collections."""
     variant_id = variant["id"]
     equipment_ids = set(FAMILY_BINDINGS.values()) | {"energy-rifle"}
@@ -329,7 +393,13 @@ def validate_compiled_weapon_records(variant, compiled):
         raise ValueError(f"Invalid compiled arsenal sources: {variant_id}")
     by_weapon = unique_by(weapons, "id", "compiled user weapon")
     by_image = unique_by(images, "id", "compiled user weapon image")
-    if variant.get("weaponEntryIds") != list(by_weapon):
+    declared = variant.get("weaponEntryIds")
+    # A body can reuse an already sourced arsenal model (Hornhead's sword),
+    # without duplicating its pixels or inventing a second weapon identity.
+    if (not isinstance(declared, list) or any(not isinstance(ident, str) for ident in declared)
+            or len(declared) != len(set(declared))
+            or [ident for ident in declared if ident in by_weapon] != list(by_weapon)
+            or set(declared) - set(by_weapon) - set(existing_weapon_ids)):
         raise ValueError(f"Compiled user-variant weapon links differ: {variant_id}")
     bound_images = set()
     for weapon_id, weapon in by_weapon.items():
@@ -546,7 +616,8 @@ def include_user_variant_arsenal(result, root=ROOT):
     A partial checkout or stale variant aggregate must fail before any write.
     """
     runtime_path = root / "app/game/data/userHunterVariants.json"
-    paths = sorted((root / "production").glob("user-variants-*/compiled/*.json"))
+    paths = sorted([*(root / "production").glob("user-variants-*/compiled/*.json"),
+                    *(root / "production").glob("user-body-observations-*/*/compiled/*.json")])
     accessory_paths = sorted((root / "production").glob("user-variants-*/accessory-compiled/*.json"))
     if not runtime_path.exists() and not paths and not accessory_paths:
         previous_path = root / "app/game/data/producedArsenal.json"
@@ -580,7 +651,8 @@ def include_user_variant_arsenal(result, root=ROOT):
         compiled_ids.add(variant_id)
         if variants.get(variant_id) != variant:
             raise ValueError(f"Compiled user variant differs from installed catalogue: {variant_id}")
-        weapons, images = validate_compiled_weapon_records(variant, compiled)
+        weapons, images = validate_compiled_weapon_records(variant, compiled,
+            existing_weapon_ids={entry["id"] for entry in result["entries"]})
         additions.extend(weapons)
         assets.extend(images)
     if compiled_ids != set(variants):
@@ -705,8 +777,10 @@ def include_hunt_support_arsenal(result, root=ROOT):
 
 
 def build_runtime_catalogue(inventory, assets, root=ROOT):
+    variants = include_user_variant_arsenal(build(inventory, assets), root)
+    models = include_explicit_view_models_v251(variants, root)
     return include_hunt_support_arsenal(
-        include_modular_weapon_arsenal(include_user_variant_arsenal(build(inventory, assets), root), root), root)
+        include_modular_weapon_arsenal(models, root), root)
 
 
 def hunt_support_receipt(result):

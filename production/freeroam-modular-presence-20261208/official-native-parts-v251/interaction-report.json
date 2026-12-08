@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "results": [
+    "unlocked spots applies to real skin-pattern layers on the modular body, saves and reloads; three locked motifs stay disabled",
+    "a different unlocked motif changes the modular preview and cancel restores the saved skin pattern",
+    "mask button explicitly names native-body conversion; draft removes incompatible modular profile and cancel restores the complete modular appearance",
+    "explicit native mask conversion survives real campaign save/reload and preserves colors, arsenal model and skin motif",
+    "all five exact native mask images decode in the equipped rig, native selection stays reversible, and no inventory or loadout changes occur"
+  ],
+  "errors": [],
+  "missingLocalAssets": [],
+  "viewport": {
+    "width": 1440,
+    "height": 1100
+  },
+  "scope": "Production workshop, archive, actual rig, durable save writer and isolated LOT16 campaign with 150 honor and fixture equipment. Native mask registration only; no overlay onto unregistered modular skulls. No full-game or 1:1 art certification."
+}

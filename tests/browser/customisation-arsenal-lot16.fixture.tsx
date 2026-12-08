@@ -56,6 +56,11 @@ function initialSave(): SaveGame {
       }, colors: { shell: "#112233", lid: "#334455", straps: "#556677", interior: "#778899" } },
     } };
   }
+  if (url.searchParams.get("scenario") === "v251-native-masks") {
+    // Fixture progression unlocks spots and marbled through the real honor rule;
+    // the other three motifs remain subject to their existing campaign gates.
+    save.profile.honor = 150;
+  }
   if (url.searchParams.get("scenario") === "super-colossal") {
     save.appearance = { ...applyHunterMorphologyProfileV185(save.appearance, "super-berserker-screen"), bodyBuildIdV180: "colossal" };
   } else if (url.searchParams.get("scenario") === "feral-powerful") {

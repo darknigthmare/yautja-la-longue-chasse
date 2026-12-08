@@ -327,3 +327,25 @@ test("production native painter completing after scene closure is disposed witho
   late.resolve({dispose() { releases++; }, canvas: {}, missingAssets: []}); await flush();
   assert.equal(releases, 1); assert.equal(scene.stats().hunterReady, false); assert.equal(scene.stats().resources.resources, 0);
 });
+
+test("native optical emission owns separate actor textures and releases them across detach, reattach and exit", async () => {
+  const painters=[];
+  const painter=()=>{const p={canvas:{width:384,height:512},maskOpticsCanvas:{width:384,height:512},maskOpticsIntensity:.4,
+    footAnchor:{x:.5,y:.94},missingAssets:[],disposed:0,render(){},dispose(){this.disposed++;}};painters.push(p);return p;};
+  const {scene,renderer}=fixture({loadHunterRenderer:async()=>painter()});
+  const frame={seconds:1,pose:'idle'},me=entity('me','yautja',{hunterFrame:frame,cloaked:true}),peer=entity('remote:optical','yautja',{hunterKit:{},hunterKitKey:'one',hunterFrame:frame,cloaked:true});
+  scene.render(state([me,peer]));await flush();scene.render(state([me,peer]));
+  const planes=[];renderer.scene.traverse(node=>{if(node.name==='native-modular-hunter')planes.push(node);});assert.equal(planes.length,2);
+  const shaders=planes.map(plane=>{const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'void main() {\n#include <tonemapping_fragment>\n}'};plane.material.onBeforeCompile(shader,renderer);return shader;});
+  const local=shaders[0].uniforms.uIslesOptics.value,remote=shaders[1].uniforms.uIslesOptics.value;
+  assert.ok(local.isTexture&&remote.isTexture);assert.notEqual(local,remote);assert.notEqual(local,planes[0].material.map);
+  assert.equal(local.image,painters[0].maskOpticsCanvas);assert.equal(remote.image,painters[1].maskOpticsCanvas);
+  assert.ok(shaders.every(shader=>shader.uniforms.uIslesOpticsEnabled.value===1));
+  const localCount=disposals(local),remoteCount=disposals(remote);
+  scene.render(state());assert.equal(localCount(),0);assert.equal(remoteCount(),1);
+  scene.render(state([me]));const replacement=renderer.scene.children.flatMap(root=>meshes(root)).find(mesh=>mesh.name==='native-modular-hunter');
+  const shader={uniforms:{},vertexShader:'#include <project_vertex>',fragmentShader:'#include <tonemapping_fragment>'};replacement.material.onBeforeCompile(shader,renderer);
+  assert.equal(shader.uniforms.uIslesOptics.value,local);
+  scene.dispose();scene.dispose();assert.equal(localCount(),1);assert.equal(remoteCount(),1);assert.equal(scene.stats().resources.resources,0);
+  assert.ok(painters.every(p=>p.disposed===1));
+});

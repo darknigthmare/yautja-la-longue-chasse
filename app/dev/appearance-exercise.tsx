@@ -65,11 +65,11 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
     onNotify("Teintes et matières appliquées dans cet essai.");
     return true;
   };
-  const applyReference = (id: string, ensemble: boolean) => {
+  const applyReference = (id: string, ensemble: boolean, arsenalModelId?: string) => {
     if (disabled) return;
     if (ensemble ? !officialAssemblyByIdV183(id) : !officialVariantByIdV181(id)) return;
     const current = readSave();
-    const next = ensemble ? applyHunterOfficialAssemblyV183(current.appearance, id) : applyHunterOfficialVariantV181(current.appearance, id);
+    const next = ensemble ? applyHunterOfficialAssemblyV183(current.appearance, id) : applyHunterOfficialVariantV181(current.appearance, id, arsenalModelId);
     replaceSave({ ...current, appearance: normalizeHunterAppearanceV146(next) });
     setDraftPieces(null); setDraftChromatics(null);
     onNotify("Références appliquées dans cet essai. Les sprites absents ne sont pas créés et aucun équipement de combat n’est accordé.");
@@ -105,7 +105,7 @@ export default function DevAppearanceExercise({ save, readSave, replaceSave, dis
       <section className={styles.studySection} data-dev-official-appearance>
         <h3>Pièces et ensembles documentés</h3>
         <HunterOfficialAssemblyPickerV183 appearance={save.appearance} disabled={disabled} onApply={id => applyReference(id, true)} />
-        <HunterOfficialVariantArchiveV181 appearance={save.appearance} disabled={disabled} onApply={id => applyReference(id, false)} />
+        <HunterOfficialVariantArchiveV181 appearance={save.appearance} disabled={disabled} onApply={(id, modelId) => applyReference(id, false, modelId)} />
       </section>
       <section className={styles.studySection} data-dev-training-portraits>
         <h3>Tenues d’apprentissage · portraits natifs</h3>

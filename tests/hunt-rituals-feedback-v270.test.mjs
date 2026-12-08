@@ -17,7 +17,7 @@ export { MISSION_BY_ID } from './data';
 export { getHuntFacePerformance } from './huntFacePerformance';
 export { solveHunterRig } from './hunterRig';
 export { USER_HUNTER_VARIANTS, selectUserHunterVariant, userHunterVariantParts, retargetUserHunterRigFrame } from './userHunterVariants';
-export { solveMedicompRigV270, sampleMedicompV270, medicompWoundAnchorV270 } from './systems/medicompPresentationV270';
+export { solveMedicompRigV270, sampleMedicompV270, medicompWoundAnchorV270, medicompKitAnchorV270 } from './systems/medicompPresentationV270';
 export const decodeStoredCheckpoint = serialized => deserializeActiveHuntCheckpoint(JSON.parse(serialized));`,
     resolveDir: fileURLToPath(new URL('../app/game/', import.meta.url)), loader: 'tsx' },
   bundle: true, write: false, format: 'cjs', platform: 'node', jsx: 'automatic',
@@ -147,6 +147,25 @@ test('every registered user anatomy preserves both feet and reaches its own thig
     assert.ok(Math.hypot(wound.x - frame.anchors.handGrip.x, wound.y - frame.anchors.handGrip.y) <= 23 * scale + 1e-6,
       `${variant.id} / ${facing}: tool must touch selected anatomy`);
     assert.equal(runtime.retargetUserHunterRigFrame(appearance, frame), frame, 'rendering must not retarget twice');
+  }
+});
+
+test('every loaded anatomy puts the visible clamp back in its kit before releasing its medical pose', () => {
+  const f = fixture(), p = f.state.player;
+  p.grounded = true; p.velocityX = 0; p.velocityY = 0; f.state.elapsed = 0; f.state.reducedMotionV270 = true;
+  const variants = runtime.USER_HUNTER_VARIANTS.filter(variant => variant.bindPoints);
+  assert.ok(variants.length >= 76);
+  for (const variant of variants) for (const facing of [-1, 1]) for (const elapsed of [1.63, 1.66]) {
+    p.facing = facing;
+    p.medicompTreatment = { phase: 'application', remainingSeconds: 1.9 - elapsed, interrupted: false };
+    const appearance = runtime.selectUserHunterVariant(f.save.appearance, variant.id);
+    const sample = runtime.sampleMedicompV270(p.medicompTreatment, { reducedMotion: true });
+    const frame = runtime.solvePlayerRigFrame(f.state, p, undefined, undefined, appearance);
+    const kit = runtime.medicompKitAnchorV270(frame), scale = p.height / 384;
+    assert.ok(sample.toolVisibility > 0); near(sample.drawer, 1); near(sample.settle, 1);
+    assert.ok(Math.hypot(frame.anchors.handGrip.x - kit.x - 14 * scale * facing,
+      frame.anchors.handGrip.y - kit.y + 2 * scale) < scale,
+    `${variant.id}/${facing}: tool is returned into the actual kit, within one authored pixel`);
   }
 });
 

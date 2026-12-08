@@ -1863,7 +1863,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
   const heroPlate = youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69 : homeworldHeroPlate(save.appearance.presetId);
   const actorSpeed = Math.hypot(actor.vx, actor.vy);
   const youthSpeedV74 = Math.hypot(youthMotionV74.velocity.x, youthMotionV74.velocity.y);
-  const heroBob = !youthWelcome && actorSpeed > 5 ? Math.sin(phase * 11) * 1.5 : 0;
+  const heroBob = !youthWelcome && heroPlate.status !== "custom-modular-body" && actorSpeed > 5 ? Math.sin(phase * 11) * 1.5 : 0;
   const activeDoorId = nearestDoor?.id ?? null;
   const civicNeighborhoodV80=homeworldCivicNeighborhoodV80(levelIdV77,actor);
   const nearbyConnectorV77 = !interior ? nearestHomeworldConnectorV77(levelIdV77, actor) : null;
@@ -1943,25 +1943,25 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
         background: "radial-gradient(ellipse at 32% 5%, #8b4b4b66, transparent 58%), linear-gradient(#191832,#1c1829 42%,#100f17)"
       } : undefined} />}
       <div className={styles.world} aria-hidden="true" data-homeworld-camera-mode={camera.mode} data-homeworld-camera-zoom={zoom.toFixed(3)} style={{ pointerEvents: 'none', width: sceneWidth, height: sceneDepth * HOMEWORLD_GEOMETRY_V64.depthScale, transform: `translate(${-cameraX * zoom}px,${-cameraY * zoom}px) scale(${zoom})` }}>
-        {interior ? <HomeworldInteriorSurface room={interior} actorPosition={actor} activePointId={nearest?.id ?? null} trophies={save.trophies} returnM039={returnM039} coordinationM028={coordinationM028} />
+        {interior ? <HomeworldInteriorSurface seconds={phase} reducedMotion={reducedMotionV77} room={interior} actorPosition={actor} activePointId={nearest?.id ?? null} trophies={save.trophies} returnM039={returnM039} coordinationM028={coordinationM028} />
           : <HomeworldWorldSceneV77 archivistActiveV111={!!dialog?.archivePlaqueV109&&dialog.archivePlaqueV109.owner===save.createdAt&&nearbyPlaqueHostV109} archivistPausedV111={archivistPausedV111} archivistSequenceV111={archivistSequenceV111} archivePlaqueV109={progress.visitedDistrictIds.includes('port')&&motionAssetsV74.ready?plaqueEffectiveViewV111:undefined} cargoV108={cargoViewV108} comparisonV107={comparisonViewV107} archiveV106={archiveViewV106} archiveActiveV106={nearbyArchivistV106} actor={actor} levelId={levelIdV77} elevation={elevationV77} camera={camera} seconds={phase} activeDoorId={activeDoorId} activePointId={nearest?.id ?? null} activeCartographyV104={nearbyCartographerV104} cartographyHighPointV105={cartographyActiveV105(progress.cartographyV105)} activeStreetContactV100={!nearbyConnectorV77&&!nearestDoor&&!nearest&&!nearbyCntlipHostV77&&!nearbyCartographerV104?nearbyStreetContactV100?.id:null} youthWelcome={youthWelcome} skiffActive={!!skiffV77} reducedMotion={reducedMotionV77} transit={transitV77} liftStateV83={liftSessionOwnerV83 === save.createdAt ? liftStateV83 : null} />}
         {!transitV77 && !skiffV77 && townBellActions.length > 0 && <HomeworldTownBellO6 save={save} actor={actor} level={levelIdV77}
           interiorId={interiorId} elevation={elevationV77} seconds={phase} reducedMotion={reducedMotionV77} />}
         {horizonSites.length > 0 && !interior && !transitV77 && !skiffV77 && <HomeworldHorizonsO6
-          level={levelIdV77} elevation={elevationV77} record={horizonRecord} />}
+          level={levelIdV77} elevation={elevationV77} seconds={phase} reducedMotion={reducedMotionV77} record={horizonRecord} />}
         {!horizonSites.length && (twilightActive || twilightReplays) && !interior && !transitV77 && !skiffV77 && <HomeworldTwilightReturnO6
-          level={levelIdV77} elevation={elevationV77} receipt={save.originV151?.twilightReturnO6} />}
+          level={levelIdV77} elevation={elevationV77} seconds={phase} reducedMotion={reducedMotionV77} receipt={save.originV151?.twilightReturnO6} />}
         {workshopPost && <div className={styles.saarGuideM003} data-o6-rival-host={rivalRaceAvailable || undefined}
           data-o6-little-trail-host={littleTrailAvailable || undefined} style={{ left: workshopPost.x, top: workshopPost.y,
           zIndex: homeworldSceneDepthV78(RIVAL_WORKSHOP_O6.point.y, elevationV77) }}>
-          <HomeworldCivilianV72 npcId={littleTrailAvailable ? "saar" : "harek"} role={littleTrailAvailable ? "instructor" : "apprentice"}
+          <HomeworldCivilianV72 seconds={phase} reducedMotion={reducedMotionV77} npcId={littleTrailAvailable ? "saar" : "harek"} role={littleTrailAvailable ? "instructor" : "apprentice"}
             height={littleTrailAvailable ? 108 : HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />
           <span>{littleTrailAvailable ? "Saar" : "Harek"}</span>
         </div>}
         {streetInView && streetJunction && streetSignal && <>
           <div className={styles.saarGuideM003} data-r2-m003-companion="yena"
             style={{ left: streetJunction.x, top: streetJunction.y, zIndex: homeworldSceneDepthV78(streetInView.junction.y, elevationV77) }}>
-            <HomeworldCivilianV72 npcId="yena" role="apprentice" height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />
+            <HomeworldCivilianV72 seconds={phase} reducedMotion={reducedMotionV77} npcId="yena" role="apprentice" height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />
             <span className={styles.streetSignM003}>Yena · Croisement</span>
           </div>
           <span className={styles.saarGuideM003} data-r2-m003-sign={streetInView.marker.kind}
@@ -1983,12 +1983,12 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
         {triadCityPoint && cityStations.map((station, i) => {
           const partner = { x: triadCityPoint.x + (i === 0 ? 52 : -52), y: triadCityPoint.y + 16 };
           return <HomeworldTriadPartnerM016 key={station.partner} station={station}
-            position={homeworldProjectGroundV64(partner)} depth={Math.round(partner.y)} reducedMotion={reducedMotionV77} />;
+            position={homeworldProjectGroundV64(partner)} depth={Math.round(partner.y)} seconds={phase} reducedMotion={reducedMotionV77} />;
         })}
         <div className={styles.hero} data-homeworld-actor="true" data-homeworld-depth-layer-v81="1" data-homeworld-level-v77={levelIdV77} data-homeworld-elevation-v77={elevationV77.toFixed(3)} data-x={Math.round(actor.x)} data-y={Math.round(actor.y)} data-moving={(youthWelcome ? youthSpeedV74 : actorSpeed) > 5} data-homeworld-running-v81={!blocked && Math.hypot(actor.vx / HOMEWORLD_ACTOR.walkSpeed, actor.vy / HOMEWORLD_ACTOR.depthSpeed) > 1.01} data-facing={actor.facing} data-youth-distance-v74={youthWelcome ? youthMotionV74.distanceWorld.toFixed(3) : undefined} style={{ transform: `translate(${projectedActor.x}px,${projectedActor.y + heroBob}px)`, zIndex: interior ? Math.round(actor.y) : homeworldSceneDepthV78(actor.y,elevationV77) }}>
           <span className={styles.heroVisual} style={youthWelcome ? { transform: "none" } : undefined}>
-          {youthWelcome ? (motionAssetsV74.ready ? <HomeworldYouthMotionV74 trainingKey={trainingKey} seconds={phase} moving={youthSpeedV74 > 5} velocity={youthMotionV74.velocity} lastDirection={youthMotionV74.direction} distanceWorld={youthMotionV74.distanceWorld} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} /> : <HomeworldYouthMotionV72 trainingKey={trainingKey} seconds={0} moving={false} facing={actor.facing} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />) : heroPlate.status === "custom-modular-body" ? <HomeworldModularHunter className={styles.heroPlate}
-            style={heroPlacement ? { inset: "auto", ...heroPlacement } : undefined} morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={save.appearance} dreadAngles={dreadAngles} motionPhase={phase} speed={actorSpeed}
+          {youthWelcome ? (motionAssetsV74.ready ? <HomeworldYouthMotionV74 reducedMotion={reducedMotionV77} trainingKey={trainingKey} seconds={phase} moving={youthSpeedV74 > 5} velocity={youthMotionV74.velocity} lastDirection={youthMotionV74.direction} distanceWorld={youthMotionV74.distanceWorld} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} /> : <HomeworldYouthMotionV72 trainingKey={trainingKey} seconds={0} moving={false} facing={actor.facing} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />) : heroPlate.status === "custom-modular-body" ? <HomeworldModularHunter animated worldMorphology className={styles.heroPlate}
+            style={heroPlacement ? { inset: "auto", ...heroPlacement } : undefined} morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={save.appearance} dreadAngles={dreadAngles} motionPhase={phase} speed={actorSpeed} distanceWorld={youthMotionV74.distanceWorld} reducedMotion={reducedMotionV77}
             showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={gauntletVariantId} /> : <img
             className={styles.heroPlate}
             style={heroPlacement ? { inset: "auto", ...heroPlacement } : undefined}

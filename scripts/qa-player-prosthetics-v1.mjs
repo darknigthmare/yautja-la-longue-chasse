@@ -72,13 +72,27 @@ try {
   // The actual plan walks to a threshold; each native interaction crosses it.
   await page.locator('[data-ship-plan-toggle]').click();
   await page.locator('[data-ship-guide="medical-bay"]').click();
+  await ship.focus();
+  report.navigation = [];
   for (let step = 0; step < 8 && await ship.getAttribute("data-ship-room") !== "medical-bay"; step++) {
-    await page.waitForFunction(() => document.querySelector('[data-ship-interior]')?.getAttribute("data-ship-nearby") === "door");
+    report.navigation.push(await ship.evaluate(element => ({ room: element.dataset.shipRoom,
+      x: Number(element.dataset.playerX), y: Number(element.dataset.playerY), nearby: element.dataset.shipNearby,
+      suspended: element.dataset.suspended, documentFocused: document.hasFocus(),
+      viewportFocused: element.contains(document.activeElement) })));
+    console.log("Native medical itinerary", JSON.stringify(report.navigation.at(-1)));
+    await page.waitForFunction(() => {
+      const scene = document.querySelector('[data-ship-interior]');
+      return scene?.getAttribute("data-ship-nearby") === "door" && scene.getAttribute("data-ship-navigation") === "false";
+    });
     await page.locator('[data-ship-interact]').click();
   }
   check("Native walking and confirmed doors reach the medical room", await ship.getAttribute("data-ship-room") === "medical-bay");
-  await page.locator('[data-ship-approach-service]').click();
-  await page.waitForFunction(() => document.querySelector('[data-ship-interior]')?.getAttribute("data-ship-nearby") === "medical-bay");
+  // The chosen itinerary already walks from the last threshold to this post.
+  // Wait for that real movement to settle before the single interaction.
+  await page.waitForFunction(() => {
+    const scene = document.querySelector('[data-ship-interior]');
+    return scene?.getAttribute("data-ship-nearby") === "medical-bay" && scene.getAttribute("data-ship-navigation") === "false";
+  });
   report.station = await ship.evaluate(element => ({ room: element.dataset.shipRoom, x: Number(element.dataset.playerX), y: Number(element.dataset.playerY) }));
   await page.locator('[data-ship-interact]').click();
   const workshop = page.locator('[data-player-prosthetics-workshop="v1"]');

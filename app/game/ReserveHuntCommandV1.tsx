@@ -29,7 +29,7 @@ type StepId = typeof STEPS[number]["id"];
 type SpeciesFilter = "all" | ReserveSpeciesV1;
 type View = ReturnType<typeof getReserveHuntView>;
 type CrewRow = View["allies"][number] | View["hounds"][number] | View["mounts"][number];
-type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "launch"; layout: "hybrid-v2"; encounterRules: "tactics-v1" } | { type: "archive" } | { type: "restock" };
+type ConsoleIntent = { type: "configure"; draft: ReserveHuntDraftV1 } | { type: "buy"; offerId: string } | { type: "launch"; layout: "hybrid-v2"; encounterRules: "tactics-v1"; terrainRules: "habitat-v2"; medicalRules: "recovery-v1" } | { type: "archive" } | { type: "restock" };
 const SPECIES_LABELS: Record<ReserveSpeciesV1, string> = { human: "Humain", alien: "Extraterrestre", yautja: "Yautja ennemi" };
 const BIOME_LABELS = { jungle: "Jungle", desert: "Canyons arides", ice: "Monde glaciaire" };
 const EQUIPMENT = [
@@ -123,6 +123,10 @@ function HuntDebrief({ view, onArchive }: { view: View; onArchive: () => void })
       </ul> : <p className={styles.note}>Chasse en solitaire : aucun allié engagé.</p>}
       <p className={report.honorIncidents ? styles.warning : styles.note}>{report.honorIncidents ? `${report.honorIncidents} incident(s) au règlement relevé(s) pendant la traque.` : 'Aucun incident au règlement relevé pendant la traque.'}</p></section>
     </div>
+    {field.recoveryV1 && report.outcome === 'incapacitated' && <p className={styles.warning} data-reserve-medical-return="torso">
+      Un traumatisme du tronc a été consigné. Archive ce bilan, puis rejoins l’infirmerie du vaisseau ou la Maison des soins pour une récupération gratuite.
+      {view.medical.movementPenaltyPercent ? ` La gêne de marche reste limitée à ${view.medical.movementPenaltyPercent} %.` : ' La récupération assistée conserve toute ta mobilité.'}
+    </p>}
     <div className={styles.debriefFooter}><p>Les marques ont été engagées au départ. Les pertes, captures et blessures sont déjà inscrites dans cette campagne.</p><button className={styles.primary} type="button" onClick={onArchive}>Archiver et préparer la prochaine chasse</button></div>
   </section>;
 }
@@ -188,7 +192,7 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     if (event.key !== "Escape" || event.defaultPrevented || active || event.target instanceof HTMLElement && event.target.closest("dialog")) return;
     event.preventDefault(); event.stopPropagation(); close();
   };
-  const ready = view.launchIssues.length === 0 && !locked;
+  const ready = view.launchIssues.length === 0 && !locked && view.medical.available;
   const durable = Boolean(save.reserveHuntV1);
   const header = <>
     <div className={styles.topline}>
@@ -345,6 +349,8 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
             <section className={styles.reviewBlock} aria-label="Conseils de traque">
               <h3>Lire la proie avant d’engager</h3>
               <p>Les tirs et les déplacements peuvent révéler ta position. Romps le contact derrière un couvert et change d’approche pendant que la proie recherche ta dernière position connue.</p>
+              <p>Dans les zones de combat en profondeur, les refuges existent sur plusieurs plans. Les proies peuvent s’y cacher aussi. Immobilise-toi dans la végétation ; dans les jungles, rejoins un tronc marqué pour grimper puis bondir entre les branches reliées. Le flair, la proximité et les tirs en hauteur restent une menace.</p>
+              <p>Une branche stable permet aussi une embuscade en chute : choisis une proie visible et une réception dégagée avant d’engager. Le point reste fixé pendant la descente ; une esquive peut faire manquer l’attaque. Neutralisation et frappe létale sont deux gestes distincts.</p>
               {plannedPrey.some(prey => prey.species === 'human') && <p>{draft.preyArmament === 'original' ? 'Humains armés : surveille leurs lignes de tir et profite de leur préparation pour changer de profondeur ou rejoindre un couvert.' : 'Humains désarmés : ils cherchent à s’éloigner du danger. Anticipe leur trajet et conserve une possibilité de capture.'}</p>}
               {plannedPrey.some(prey => prey.species === 'alien') && <p>Créatures : leurs armes naturelles restent actives. Une attaque préparée ouvre une occasion d’esquive ; la récupération permet de les neutraliser.</p>}
               {plannedPrey.some(prey => prey.species === 'yautja') && <p>Rivaux Yautja : leur rôle détermine leur approche. Garde une issue de repli et lis l’attaque annoncée avant de t’exposer.</p>}
@@ -365,6 +371,11 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
           <meter className={styles.meter} value={Math.min(view.quote.cargoUsed, view.quote.cargoCapacity)} min={0} max={Math.max(1, view.quote.cargoCapacity)} high={view.quote.cargoCapacity} low={0} optimum={0} aria-label={`Charge : ${view.quote.cargoUsed} sur ${view.quote.cargoCapacity}`} />
           <p className={styles.cargoCaption}><span>Capacité de transport</span><strong>{view.quote.cargoUsed} / {view.quote.cargoCapacity}</strong></p>
           <div className={styles.cost}><span>Déploiement</span><strong>{format(view.quote.cost)} <small>MARQUES</small></strong></div>
+          {view.medical.available && <p className={styles.note} data-reserve-medical-briefing>
+            {view.medical.modeLabel} · {view.medical.unresolvedInjuries} zone(s) à soigner.
+            {view.medical.movementPenaltyPercent ? ` Marche réduite de ${view.medical.movementPenaltyPercent} % ; les sauts, esquives et montures restent disponibles.` : ' Mobilité conservée.'}
+          </p>}
+          {!view.medical.available && <p className={styles.warning} role="alert">Le dossier médical doit être récupéré dans une version compatible avant un nouveau départ.</p>}
           {view.launchIssues.length > 0 && <ul className={styles.refusalList}>{view.launchIssues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
           <button type="button" className={styles.primary} disabled={!ready} onClick={() => { setStep('briefing'); setConfirm(true); }}>Préparer le départ →</button>
           <button type="button" className={styles.saveButton} onClick={() => submit({ type: 'configure', draft })}>Mémoriser ce manifeste</button>
@@ -380,8 +391,9 @@ export default function ReserveHuntCommandV1({ save, context, onCommand, onClose
     <ClanWarCommandOverlay open={confirm && !active && !locked} onClose={() => setConfirm(false)} title="Autoriser le déploiement" eyebrow="DERNIÈRE TRANSMISSION AVANT LARGAGE" kind="dialog">
       <div className={styles.confirmBox}><h3>{world.name} · {currentDoctrine.name}</h3><p>{view.quote.preyCount} proie(s) et {selectedCrew.length} allié(s). {currentEquipment.name}. {draft.headStartSeconds} secondes d’avance. Le départ engage <strong>{format(view.quote.cost)} marques</strong> {wild ? "et la capacité de rapatriement de la proie." : "et les caissons sélectionnés."}</p>
         <p className={styles.note}>Ton ancien équipement de campagne reste à bord lorsque tu choisis un défi. Les prises, blessures et évasions seront rapprochées au retour.</p>
+        <p className={styles.note}>Récupération : {view.medical.modeLabel}. Une mise hors combat laisse un traumatisme du tronc, sans perte de membre. Les soins essentiels sont gratuits au retour.</p>
         {view.launchIssues.length > 0 && <ul className={styles.refusalList}>{view.launchIssues.map(issue => <li key={issue}>{issue}</li>)}</ul>}
-        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
+        <div className={styles.actions}><button type="button" onClick={() => setConfirm(false)}>Revoir la préparation</button><button type="button" className={styles.primary} disabled={!ready} onClick={() => submit({ type: 'launch', layout: 'hybrid-v2', encounterRules: 'tactics-v1', terrainRules: 'habitat-v2', medicalRules: 'recovery-v1' })}>Engager la chasse · {format(view.quote.cost)}</button></div>
       </div>
     </ClanWarCommandOverlay>
   </section>;

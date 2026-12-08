@@ -160,36 +160,87 @@ export function stepHuntBloodV270(particles: readonly HuntBloodParticleV270[], d
   }
   return result.reverse();
 }
+/** Local, tapered outline. The leading end stays round enough to read as fluid;
+ * the trailing end stretches only with the particle's actual velocity. */
+function traceBloodFleckV273(context: CanvasRenderingContext2D, radius: number, tail: number,
+  width: number, variation: number): void {
+  context.beginPath(); context.moveTo(-tail, width * (variation - .5) * .3);
+  context.quadraticCurveTo(-radius * .15, -width, radius * .4, -width * (.72 + variation * .2));
+  context.quadraticCurveTo(radius * .98, -width * .2, radius * .62, width * .50);
+  context.quadraticCurveTo(radius * .05, width * (1.02 - variation * .16), -tail, width * (variation - .5) * .3);
+  context.closePath();
+}
+/** An irregular flattened deposit, with its entire silhouette attached to the
+ * same impact point. No additional simulated drops or render-time RNG. */
+function traceBloodStainV273(context: CanvasRenderingContext2D, width: number, height: number,
+  variation: number): void {
+  context.beginPath(); context.moveTo(-width, height * .12);
+  context.quadraticCurveTo(-width * .78, -height * .38, -width * .42, -height * .43);
+  context.quadraticCurveTo(-width * .2, -height * (1.1 + variation * .18), width * .05, -height * .67);
+  context.quadraticCurveTo(width * .36, -height * .97, width * .51, -height * .33);
+  context.quadraticCurveTo(width * .82, -height * .45, width, height * .06);
+  context.quadraticCurveTo(width * .68, height * .35, width * .42, height * .14);
+  context.quadraticCurveTo(width * .1, height * (.72 - variation * .15), -width * .12, height * .23);
+  context.quadraticCurveTo(-width * .52, height * .40, -width, height * .12);
+  context.closePath();
+}
 export function drawHuntBloodV270(context: CanvasRenderingContext2D, particles: readonly HuntBloodParticleV270[],
   options: { reducedGore?: boolean; reducedMotion?: boolean;
     /** The scene supplies its active vision; fluorescence is never heat/technology evidence. */
     wrapParticle?: (particle: Readonly<HuntBloodParticleV270>, draw: () => void) => void } = {}): void {
   context.save();
-  for (const particle of particles) {
-    const draw = () => {
-    const alpha = clamp(particle.life / Math.max(.001, particle.maxLife), 0, 1);
-    context.globalAlpha = alpha * (options.reducedGore ? .72 : 1);
-    const glow = (particle.glow ?? 0) * (particle.settled ? .7 : 1);
-    context.shadowColor = particle.color; context.shadowBlur = glow;
-    context.fillStyle = particle.settled && !glow ? particle.dark ?? particle.color : particle.color;
-    if (!particle.settled && !options.reducedMotion && !particle.stationary && !options.reducedGore) {
-      context.strokeStyle = particle.color; context.lineWidth = Math.max(.6, particle.radius * .65);
-      const tailX = particle.x - clamp(particle.velocityX * .012, -9, 9);
-      const tailY = particle.y - clamp(particle.velocityY * .012, -9, 9);
-      context.beginPath(); context.moveTo(tailX, tailY); context.lineTo(particle.x, particle.y); context.stroke();
+  try {
+    for (const particle of particles) {
+      if (![particle.x, particle.y, particle.velocityX, particle.velocityY, particle.life,
+        particle.maxLife, particle.radius].every(Number.isFinite) ||
+        particle.life <= 0 || particle.maxLife <= 0 || particle.radius <= 0) continue;
+      const draw = () => {
+        context.save();
+        try {
+          const reducedGore = !!options.reducedGore || !!particle.reduced;
+          const quiet = !!options.reducedMotion || !!particle.stationary;
+          // Four is the largest authored radius; cosmetic outlines stay bounded
+          // even if an old transient particle contains malformed finite values.
+          const radius = Math.min(4, particle.radius);
+          const spread = Number.isFinite(particle.spread) ? clamp(particle.spread!, 1, 3) : 2.2;
+          // Spread was seeded once at emission and never changes during flight,
+          // support movement or fade. It also supplies a stable shape variation.
+          const variation = clamp((spread - 1.8) / 1.2, 0, 1);
+          const alpha = context.globalAlpha * clamp(particle.life / particle.maxLife, 0, 1) * (reducedGore ? .72 : 1);
+          const glow = (Number.isFinite(particle.glow) ? clamp(particle.glow!, 0, reducedGore ? 3.6 : 12) : 0) *
+            (particle.settled ? .7 : 1);
+          context.globalAlpha = alpha;
+          context.shadowColor = particle.color; context.shadowBlur = glow;
+          context.fillStyle = particle.settled && !glow ? particle.dark ?? particle.color : particle.color;
+          context.translate(particle.x, particle.y);
+          if (reducedGore) {
+            context.beginPath();
+            if (particle.settled) context.ellipse(0, 0, Math.min(1.2, radius), .6, 0, 0, Math.PI * 2);
+            else context.arc(0, 0, Math.min(1.2, radius), 0, Math.PI * 2);
+            context.fill();
+          } else if (particle.settled) {
+            const width = radius * spread, height = Math.max(.6, radius * .35);
+            traceBloodStainV273(context, width, height, variation); context.fill();
+            // A narrow wet core follows the same stain; neither a circular
+            // highlight nor a second glowing disk can turn it into a bead.
+            context.shadowBlur = 0; context.globalAlpha = alpha * (glow ? .65 : .45);
+            context.fillStyle = glow ? particle.highlight ?? particle.color : particle.color;
+            traceBloodStainV273(context, width * .58, height * .35, variation); context.fill();
+          } else {
+            const speed = quiet ? 0 : Math.min(420, Math.hypot(particle.velocityX, particle.velocityY));
+            context.rotate(speed > .1 ? Math.atan2(particle.velocityY, particle.velocityX) : (variation - .5) * Math.PI);
+            const tail = radius * .58 + Math.min(5.5, speed * .022);
+            const width = radius * (.46 + variation * .13);
+            traceBloodFleckV273(context, radius, tail, width, variation); context.fill();
+            if (glow > 0) {
+              context.shadowBlur = 0; context.globalAlpha = alpha * .65;
+              context.fillStyle = particle.highlight ?? '#dcff9d';
+              traceBloodFleckV273(context, radius * .40, tail * .55, width * .28, variation); context.fill();
+            }
+          }
+        } finally { context.restore(); }
+      };
+      if (options.wrapParticle) options.wrapParticle(particle, draw); else draw();
     }
-    context.beginPath();
-    if (particle.settled) context.ellipse(particle.x, particle.y,
-      particle.radius * (options.reducedGore ? 1 : particle.spread ?? 2.2), Math.max(.6, particle.radius * .35), 0, 0, Math.PI * 2);
-    else context.arc(particle.x, particle.y, options.reducedGore ? Math.min(1.2, particle.radius) : particle.radius, 0, Math.PI * 2);
-    context.fill();
-    if (glow > 0 && !options.reducedGore) {
-      context.shadowBlur = 0; context.globalAlpha = alpha * .65; context.fillStyle = particle.highlight ?? '#dcff9d';
-      context.beginPath(); context.arc(particle.x - particle.radius * .15, particle.y - particle.radius * .2,
-        Math.max(.45, particle.radius * .35), 0, Math.PI * 2); context.fill();
-    }
-    };
-    if (options.wrapParticle) options.wrapParticle(particle, draw); else draw();
-  }
-  context.restore();
+  } finally { context.restore(); }
 }

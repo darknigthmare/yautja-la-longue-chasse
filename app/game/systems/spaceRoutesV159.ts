@@ -916,7 +916,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       honor: context.stationEconomyV6?.honor ?? -1,
       unlockedGearIds: context.stationEconomyV6?.unlockedGearIds ?? [],
       gearUpgrades: context.stationEconomyV6?.gearUpgrades ??
-        { "motion-sensor": 0, "audio-decoy": 0, netgun: 0, snare: 0 },
+        { "motion-sensor": 0, "audio-decoy": 0, netgun: 0, snare: 0, "wolf-trace-syringe": 0, "wolf-cleaner": 0 },
       completedMissionIds: context.stationEconomyV6?.completedMissionIds ?? [],
     });
     if (!result.accepted) return deny(result.message);

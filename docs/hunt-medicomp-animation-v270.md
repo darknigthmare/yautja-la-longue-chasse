@@ -65,7 +65,7 @@ Les durées, courbes, intensités et choix de cadrage sont une adaptation au
 soin existant du jeu. Les tests ne constituent pas une certification de
 fidélité cinématographique.
 
-## Vérification ciblée
+## Vérification ciblée de la première livraison
 
 ```sh
 node --experimental-strip-types --test --test-concurrency=1 tests/hunt-medicomp-runtime.test.mjs tests/hunt-rituals-feedback-v270.test.mjs tests/medicomp-presentation-v270.test.mjs
@@ -91,3 +91,42 @@ aucun endpoint de débogage. Le rapport enregistre les empreintes des sources
 et des assets effectivement chargés. La vérification du cri concerne l'événement
 audio et l'expression faciale ; ces captures ne sont pas une écoute comparée
 avec la bande sonore du film.
+
+## Suite V271 — remise de la pince dans le coffret
+
+L'audit du rangement a confirmé un défaut de synchronisation : le tiroir était
+déjà fermé à 1,80 s, alors que la pince restait visible dans la main en cours
+de retour à la posture de repos. À l'échelle 1 du rig, la main se trouvait à
+environ 90 unités du coffret natif ; une variante atteignait 137 unités alors
+que l'outil était encore visible. Le contact avec la cuisse pendant le soin
+restait correct : le défaut concernait le retour de l'outil.
+
+Les sous-phases visuelles sont désormais ordonnées ainsi, dans les mêmes
+1,90 secondes de traitement :
+
+| Temps depuis le début | Geste |
+| --- | --- |
+| 1,49–1,62 s | Retour de la pince vers le tiroir encore ouvert. |
+| 1,62–1,67 s | Pince remise dans le coffret ; son opacité diminue dans le tiroir. Les mains restent en prise. |
+| 1,67–1,80 s | Fermeture du tiroir, outil rangé. |
+| 1,67–1,90 s | Libération des mains et redressement. |
+| 1,75–1,90 s | Fermeture du couvercle et rangement du coffret. |
+
+`toolVisibility` appartient uniquement à l'échantillon de présentation calculé
+depuis l'horloge existante. Il n'ajoute ni champ de sauvegarde ni minuteur de
+gameplay. Les durées payées, la charge, le soin, le marqueur du cri, la pause,
+l'interruption et la reprise conservent leurs propriétaires existants.
+
+Les trois suites citées ci-dessus passent maintenant **26 scénarios sur 26**.
+Les trois ajouts vérifient l'opacité réellement donnée au dessin de la pince,
+sa remise dans le tiroir avant fermeture ou libération des bras, la continuité
+des articulations aux cinq limites de phase et le contact avec le coffret sur
+les **76 anatomies dans les deux orientations** via le solveur natif de chasse.
+La tolérance de prise reste inférieure à une unité du rig à l'échelle 1 ; aucun
+membre ni outil n'est allongé.
+
+Les captures de la livraison V270 restent historiques. Le résultat de ces tests
+ne constitue pas à lui seul une nouvelle revue visuelle. Les références
+`custom-engines.md` et `game-feel/SKILL.md` épinglées par le guide du projet
+étaient toujours inaccessibles lors de cette suite ; la correction repose sur
+les sources et les gestes exécutés du projet.

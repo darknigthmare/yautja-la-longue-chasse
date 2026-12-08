@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import {assertClanWarPublishedInventory20261208} from './helpers/clan-war-published-source-inventory-20261208.mjs';
 import test from 'node:test';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { build } from 'esbuild';
 import sharp from 'sharp';
@@ -106,8 +107,7 @@ test('all twenty runtime PNGs are exact independent RGBA crops with real transpa
     ...api.CLAN_WAR_COMBAT_ART_V235.terrain.map(entry => entry.src),
   ].filter(src => src.startsWith('/game/clan-war/v240/')).map(src => 'public' + src));
   assert.deepEqual(registered, paths);
-  const actual = await readdir('public/game/clan-war/v240', { recursive: true });
-  assert.equal(actual.filter(path => path.endsWith('.png')).length, 20);
+  await assertClanWarPublishedInventory20261208(240, paths, audit.sources);
 });
 
 test('rejected and superseded jobs stay excluded while each sequence has a common scale and pivot', async () => {

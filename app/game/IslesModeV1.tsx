@@ -497,7 +497,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
       if(faceCue?.receipt&&faceCue.receipt!==lastNetworkReceipt&&faceCue.receipt.time()!==null){lastNetworkReceipt=faceCue.receipt;faceSequence++;lastNetworkCue={seq:faceSequence,cue:faceCue.cue};}
       return {pose:frame.pose,phase:frame.phase??seconds*(frame.pose==="run"?1.8:.25),speed:(frame.speed??0)/40,verticalVelocity:(frame.verticalVelocity??0)/40,
         maskWorn,weaponSlot:equipment.selected,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),plasmaHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),aiming:frame.aiming??false,aimAngle:frame.aimAngle??0,bladeExtension:frame.bladeExtension??0,
-        mud:fieldcraft.mud.coating,cloakProfile,cloakAmount:sampleYautjaCloakV267({profile:cloakProfile,cloaked:actor.cloaked,now:seconds,changedAt:cloakChangedAt,fromAmount:cloakFromAmount}).cloakAmount,
+        mud:fieldcraft.mud.coating,cloakProfile,cloakAmount:sampleYautjaCloakV267({profile:cloakProfile,cloaked:actor.cloaked,now:seconds,changedAt:cloakChangedAt,fromAmount:cloakFromAmount,rupture:cloakRupture}).cloakAmount,
         ...(leap.phase!=="idle"?{leap:{phase:leap.phase,charge:leap.charge,elapsedSeconds:leap.elapsedSeconds}}:{}),
         ...(flashSequence&&maskFlashAt>=0&&seconds-maskFlashAt<.56?{maskFlash:{seq:flashSequence}}:{}),
         ...(lastNetworkCue&&faceCue?.receipt?.time()!=null?{faceCue:lastNetworkCue}:{})};
@@ -1412,7 +1412,7 @@ function IslesPlayV1({kind, seed, reverseMap, room, onQuit, readProfileStorage, 
         if(living){living.people.people=living.people.people.filter(n=>!erased.has("person:"+n.id));living.fauna.animals=living.fauna.animals.filter(n=>!erased.has("animal:"+n.id));}}
       if(health()<beforeHealth&&actor.cloaked)actor={...actor,cloaked:false};
       if(actor.cloaked!==beforeActor.cloaked){
-        cloakFromAmount=sampleYautjaCloakV267({profile:cloakProfile,cloaked:beforeActor.cloaked,now:seconds,changedAt:cloakChangedAt,fromAmount:cloakFromAmount}).cloakAmount;
+        cloakFromAmount=sampleYautjaCloakV267({profile:cloakProfile,cloaked:beforeActor.cloaked,now:seconds,changedAt:cloakChangedAt,fromAmount:cloakFromAmount,rupture:cloakRupture}).cloakAmount;
         cloakChangedAt=seconds;cloakRupture=actor.swimming||actor.wading?"water":health()<beforeHealth?"damage":actor.cloakEnergy<=0?"energy":"manual";
         audio.playSfx(actor.cloaked?"cloak-on":"cloak-off");
       }

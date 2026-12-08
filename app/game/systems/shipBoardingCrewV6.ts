@@ -81,7 +81,7 @@ export function prepareBoardingCrewV6(
     return {
       id: member.id, at,
       health: member.health, maxHealth: member.maxHealth,
-      order: member.order, status: member.status === "left-behind" ? "left-behind" as const :
+      order: member.order === "hold" ? "hold" as const : "follow" as const, status: member.status === "left-behind" ? "left-behind" as const :
         member.health <= 0 ? "downed" as const : "active" as const,
       ...(worldV8 ? { physicalBodyV8: {
         x:physicalX,y:physicalY,width:bodyWidth,height:bodyHeight,

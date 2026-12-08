@@ -22,8 +22,21 @@ const bundle = await build({
     export * from "./app/game/hunterVisuals.ts";
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterNativeAccessories.ts";
+    export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
+    export * from "./app/game/hunterVisionV269.ts";
+    export * from "./app/game/visionCanvas.ts";
+    export * from "./app/game/hunterEquipmentColors.ts";
+    export * from "./app/game/hunterNativeColorCanvas.ts";
+    export * from "./app/game/huntFacePerformance.ts";
+    export * from "./app/game/systems/medicompPresentationV270.ts";
+    export * from "./app/game/systems/huntFieldworkPresentationV272.ts";
+    export * from "./app/game/systems/huntSuspensionPresentationV271.ts";
+    export { carcassSupportsForWorldV112 } from "./app/game/systems/carcassSupportsV112.ts";
+    export { flayingToolWorkMultiplierV112, toolConditionAfterUsesV112 } from "./app/game/systems/harvestInventoryV112.ts";
+    export { riteOperationSecondsV77 } from "./app/game/systems/ritesOfHuntV77.ts";
+    export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
     export * from "./app/game/systems/gauntletRigSpritesV139.ts";
-    export { hunterWeaponUsesHandAim, hunterWeaponUsesWristAim } from "./app/game/systems/huntSystems.ts";
+    export { hunterWeaponUsesHandAim, hunterWeaponUsesWristAim, hunterWeaponChargeRatio } from "./app/game/systems/huntSystems.ts";
   `, resolveDir: root, loader: "ts" },
   bundle: true, packages: "external", format: "cjs", platform: "node", target: "es2022",
   jsx: "automatic", outfile: "wrist-side-test.cjs", write: false, logLevel: "silent",
@@ -35,7 +48,9 @@ const rawCatalogue = JSON.parse(await readFile(root + "app/game/data/producedArs
 const source = await readFile(root + "app/game/HuntCanvas.tsx", "utf8");
 const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 const names = ["HUNTER_BIND_FRAME", "HUNTER_BACK_PARTS", "HUNTER_CORE_PARTS", "HUNTER_FRONT_PARTS", "clamp",
-  "applyAffine", "drawRegisteredLayer", "drawProducedArsenalLayer", "drawUserHunterInHunt", "drawHunterLayered", "hunterWeaponProjectileOrigin"];
+  "externalHunterFrames", "hunterDeathVisionAtV269", "hunterFaceIntentForPlayer", "currentHuntFieldWorkV112", "currentHuntSuspensionV271",
+  "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
+  "drawUserHunterInHunt", "drawHunterLayered", "drawHunterLayeredParts", "hunterWeaponProjectileOrigin"];
 const code = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
     ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration => declaration.name.getText(ast) === name));
@@ -46,14 +61,15 @@ const runtime = runInNewContext(`${ts.transpileModule(code, {
   compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
 }).outputText}\n({${names.join(",")}})`, {
   ...m, renderInput,
-  // Keep the actual weapon painter, layer ordering and source transforms.
-  // Record unrelated body layers without loading their bitmaps or color effects.
+  // Keep the actual weapon painters, vision/face wrappers, layer ordering and
+  // source transforms. The existing body-raster observation boundary follows
+  // its production painter name; it still records the selected layer's slot.
   solvePlayerRigFrame: () => renderInput.frame,
   drawAtomicBodyPart(context, assets, frame, appearance, partId) { context.body(partId); },
-  drawUserHunterVariantLayer(context, image, layer) { context.body(layer.part.slot); },
+  drawPaintedUserHunterLayerV251(context, image, layer) { context.body(layer.part.slot); },
   drawHunterHandWeapon() {}, drawHunterBeltLoadout() {}, drawHunterWristCannon() {}, drawHunterWeaponMechanisms() {},
   drawWrappedLayerV145() {}, drawMarksV146() {},
-  selectedHandWeapon: () => null, currentHuntFieldWorkV112: () => null,
+  selectedHandWeapon: () => null,
   missionWearV146: () => 0, armorFilter: () => "none", wearFilterV146: () => "none",
   hunterNativeArmorAsset: () => ({}),
   pieceZoneColorsV148: () => null, casterZoneColorsV188: () => null,
@@ -109,8 +125,10 @@ function fixture(id, input, userVariant = false, weaponId = "wristblades") {
     hunterGauntlet: { base: image("legacy-computer"), lid: image("legacy-computer-lid") },
   };
   const frame = m.solveHunterRig(input);
-  const state = { damageTaken: 0, trophyCarried: false, player: { maskOn: false, aiming: input.aiming ?? false,
-    bladeExtension: input.deployment, gauntletOpen: 0, activeWeaponSlot: 0, maxHealth: 100 } };
+  const state = { elapsed: 0, phase: "target", mud: { thermalVisibility: 1 }, damageTaken: 0, trophyCarried: false,
+    player: { maskOn: false, aiming: input.aiming ?? false, aimAngle: input.aimAngle ?? 0, facing: input.facing,
+      velocityX: input.speed ?? 0, velocityY: 0, grounded: input.pose !== "jump", melee: m.createHuntMeleeState(),
+      bladeExtension: input.deployment, gauntletOpen: 0, activeWeaponSlot: 0, maxHealth: 100 } };
   const loadout = { ...save.loadout, weaponIds: [weaponId], armorId: "scout", gearIds: [] };
   const markup = renderToStaticMarkup(createElement(m.HunterRigPreview, { appearance,
     weaponIds: loadout.weaponIds, armorId: "scout", maskWorn: false, rigFrame: frame,

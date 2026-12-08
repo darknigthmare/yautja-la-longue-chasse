@@ -6,7 +6,7 @@
  * and forge repair of heavy wear. Draft-only until the player confirms.
  */
 import { useEffect, useMemo, useState } from "react";
-import type { HunterAppearance, SaveGame } from "./types";
+import type { HunterAppearance, HunterCyberneticsV180, SaveGame } from "./types";
 import {
   HUNTER_LIGHT_IDS_V146, HUNTER_LIGHT_LABELS_V146, HUNTER_PIECES_V146,
   PIECE_FINISH_IDS_V148, PIECE_FINISHES_V148, normalizeHexV146, type HunterLightIdV146, type HunterPieceIdV146, type PieceFinishIdV148,
@@ -43,11 +43,28 @@ import { PHG_BODY_REFERENCES_V177, PHG_COSMETIC_GAPS_V177, PHG_NAMED_REFERENCES_
 import HunterColorLibrary, { HunterPigmentPicker } from "./HunterColorLibrary";
 import { applyHunterPigmentToPiece, applyHunterPigmentsToPiece } from "./hunterColorCatalog.ts";
 import { normalizeYautjaEffectsPreferences, YAUTJA_CLOAK_PROFILES_V267 } from "./biomaskStealthEffectsV267";
+
+import {
+  HUNTER_BODY_BUILD_OPTIONS_V180, hunterBuildAllowedV180, HUNTER_DREAD_ADORNMENTS_V180,
+  HUNTER_FACE_MANDIBLES_V180, HUNTER_FACE_EYES_V180, HUNTER_BACKPACKS_V180,
+  HUNTER_BACK_ARMORS_V180, HUNTER_CYBER_LIMBS_V180, HUNTER_CYBER_EYES_V180,
+} from "./hunterCustomizationV180";
+import { HUNTER_MORPHOLOGY_PROFILES_V185, HUNTER_MORPH_PROFILE_KIND_LABELS_V186, hunterMorphologyProfileV185 } from "./hunterMorphologyProfilesV185";
+import { hunterMorphologyVariantV250 } from "./hunterMorphologyAssetsV250";
+import { progressFromSaveV196 } from "./hunterAssembliesV188";
+import HunterAssembliesForgeV188 from "./HunterAssembliesForgeV188";
+import UserHunterVariantEditor from "./UserHunterVariantEditor";
+import ProducedBodyStudy from "./ProducedBodyStudy";
+import HunterOfficialVariantArchiveV181, { OFFICIAL_SLOT_LABELS_V181 } from "./HunterOfficialVariantArchiveV181";
+import { applyHunterOfficialVariantV181 } from "./hunterOfficialVariantsV181";
+import { hunterCustomizationCoverageV249 } from "./hunterCustomizationCoverageV249";
 import styles from "./HunterPieceForgeV146.module.css";
 
-type Tab = "anatomy" | "pieces" | "palettes" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
+type Tab = "anatomy" | "extensions" | "collection" | "assemblies" | "catalogue" | "palettes" | "pieces" | "lights" | "body" | "phg" | "outfits" | "clan" | "forge";
 const TABS: readonly [Tab, string][] = [
-  ["anatomy", "Corps et tête"], ["pieces", "Pièces"], ["palettes", "Pigments et palettes"], ["lights", "Lumières"], ["body", "Motifs et marques"], ["phg", "Corpulences PHG"],
+  ["anatomy", "Corps et tête"], ["extensions", "Visage, dos et prothèses"],
+  ["collection", "Variantes modulaires"], ["assemblies", "Équipements composés"], ["catalogue", "Catalogue des pièces"],
+  ["palettes", "Pigments et palettes"], ["pieces", "Pièces"], ["lights", "Lumières"], ["body", "Motifs et marques"], ["phg", "Corpulences PHG"],
   ["outfits", "Tenues"], ["clan", "Couleurs du clan"], ["forge", "Réparations"],
 ];
 const MODE_LABELS: Record<CustomizationModeV146, string> = { campaign: "Campagne", multiplayer: "Multijoueur", pit: "Pit" };
@@ -62,6 +79,8 @@ const PATTERN_LABELS: Record<SkinPatternIdV146, string> = {
   spots: "Taches", stripes: "Rayures", marbled: "Marbrures", scales: "Écailles", bands: "Bandes",
 };
 const EMPTY: PieceColorsV146 = { primary: null, secondary: null, accent: null, light: null };
+/** These native overlays have no independent surface on a supplied modular body. */
+const NATIVE_ONLY_PIECES_V250 = new Set<HunterPieceIdV146>(["eyes", "mandibles", "scars", "warpaint", "jewelry"]);
 
 function earnedForSave(save: SaveGame) {
   return earnedCosmeticsV146({ honor: save.profile.honor, rankId: save.profile.rankId, trophies: save.trophies,
@@ -124,6 +143,11 @@ export default function HunterPieceForgeV146({
   const colors = draft.piecesV146?.[pieceId] ?? EMPTY;
   const laserSpectrum = hunterLaserSpectrum(draft);
   const laserCustom = customHunterLaserHex(draft);
+  const morphologyProfile = hunterMorphologyProfileV185(draft.morphologyProfileIdV185);
+  const morphologyVariantV250 = hunterMorphologyVariantV250(draft.morphologyProfileIdV185);
+  const activeMorphologyVariantV250 = morphologyVariantV250?.id === draft.userVariant?.variantId
+    ? morphologyVariantV250 : null;
+  const coverage = useMemo(() => hunterCustomizationCoverageV249(), []);
 
   const setPieceColor = (zone: keyof PieceColorsV146, value: string | null) => setDraft(current => {
     if (zone !== "light" && zone !== "finish" && value) return applyHunterPigmentToPiece(current, pieceId, zone, value);
@@ -135,6 +159,8 @@ export default function HunterPieceForgeV146({
   });
   const setBaseLook = <Key extends HunterLookField,>(field: Key, value: HunterAppearance[Key]) =>
     setDraft(current => applyHunterLookChoice(current, field, value));
+  const setCybernetic = <Key extends keyof HunterCyberneticsV180,>(slot: Key, value: HunterCyberneticsV180[Key]) =>
+    setDraft(current => applyHunterLookChoice(current, "cyberneticsV180", { ...current.cyberneticsV180, [slot]: value }));
   const setArmorFamily = (styleId: HunterAppearance["armorStyleId"]) => setDraft(current => ({
     ...applyHunterLookChoice(current, "armorStyleId", styleId),
     // Choosing a full family returns chest/shoulder to that family's geometry.
@@ -170,7 +196,7 @@ export default function HunterPieceForgeV146({
       }),
       customizationV146: { ...(current.customizationV146 ?? emptyCustomizationV146()), earned: confirmedEarned },
     };
-  }, plateChanged ? "Plaques et couleurs enregistrées dans la campagne." : "Couleurs enregistrées dans la campagne.");
+  }, plateChanged ? "Plaques et apparence enregistrées dans la campagne." : "Apparence enregistrée dans la campagne.");
   const withCustomization = (change: (state: CustomizationV146) => CustomizationV146): CustomizationApplyV146 =>
     current => ({ ...current, customizationV146: change({ ...(current.customizationV146 ?? emptyCustomizationV146()),
       earned: earnedForSave(current) }) });
@@ -191,7 +217,7 @@ export default function HunterPieceForgeV146({
   return <section className={styles.forge} aria-label="Atelier de personnalisation par pièce" data-hunter-pieces-v146>
     <header className={styles.heading}>
       <h2>Atelier des pièces</h2>
-      <p>Chaque pièce se teint en trois zones, plus sa lumière quand elle brille. La roue de couleurs est libre ; motifs, matières et marques se gagnent en chasse.</p>
+      <p>Corps, pièces et équipements partagent le même brouillon. Essaie les choix puis enregistre la tenue ; motifs, matières et marques se gagnent en chasse.</p>
     </header>
     <div className={styles.tabs} role="tablist">
       {TABS.map(([id, label]) => <button key={id} type="button" role="tab" aria-selected={tab === id}
@@ -200,24 +226,66 @@ export default function HunterPieceForgeV146({
 
     {tab === "anatomy" && <div className={styles.panel} data-hunter-anatomy-v178>
       <fieldset className={styles.group}>
-        <legend>Corpulence et tête — véritables sprites disponibles</legend>
-        <p className={styles.note}>Les six gabarits existants servent au chasseur animé. Choisissez un personnage dans « Corpulences PHG » pour consulter son étude équipée lorsqu&apos;elle est disponible ; cette vue fixe reste distincte de l&apos;aperçu de vos équipements.</p>
-        <label className={styles.zone}><span>Corpulence</span>
-          <select data-anatomy-morph disabled={disabled} value={draft.bodyMorphId}
+        <legend>Corps, tête et références</legend>
+        <p className={styles.note}>Choisissez l’un des six gabarits anatomiques ou un corps dans « Variantes modulaires ». Les profils associés à un corps produit chargent ses pièces. « Corpulences PHG » permet aussi de consulter les études équipées disponibles.</p>
+        {draft.userVariant && <p className={styles.note} data-modular-controls-v250>
+          La tête, le masque, la coiffure et les formes d’armure de ce corps utilisent les pièces de sa collection.
+          {" "}<button type="button" className={styles.link} data-edit-modular-parts-v250 disabled={disabled}
+            onClick={() => setTab("collection")}>Modifier les pièces de ce corps</button>
+        </p>}
+        <label className={styles.zone}><span>Gabarit anatomique</span>
+          <select data-anatomy-morph disabled={disabled} value={draft.userVariant ? "__modular-current" : draft.bodyMorphId}
             onChange={event => setDraft(current => selectHunterBodyV178(current, event.target.value))}>
+            {draft.userVariant && <option value="__modular-current" disabled>Corps modulaire actuel</option>}
             {HUNTER_BODY_OPTIONS_V178.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </label>
-        <p className={styles.note}>{HUNTER_BODY_OPTIONS_V178.find(item => item.id === draft.bodyMorphId)?.detail}</p>
+        <p className={styles.note}>{draft.userVariant
+          ? "Le corps modulaire garde son anatomie et ses pièces. Choisir un gabarit anatomique remplace ce corps."
+          : HUNTER_BODY_OPTIONS_V178.find(item => item.id === draft.bodyMorphId)?.detail}</p>
+        <label className={styles.zone}><span>Corpulence</span>
+          <select data-anatomy-build disabled={disabled} value={draft.bodyBuildIdV180 ?? "balanced"}
+            onChange={event => {
+              const build = HUNTER_BODY_BUILD_OPTIONS_V180.find(item => item.id === event.target.value);
+              if (build && hunterBuildAllowedV180(draft.bodyMorphId, build.id)) setBaseLook("bodyBuildIdV180", build.id);
+            }}>
+            {HUNTER_BODY_BUILD_OPTIONS_V180.filter(item => hunterBuildAllowedV180(draft.bodyMorphId, item.id))
+              .map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Archétype ou personnage de référence</span>
+          <select data-anatomy-profile disabled={disabled} value={draft.morphologyProfileIdV185 ?? ""}
+            onChange={event => {
+              const profile = hunterMorphologyProfileV185(event.target.value);
+              if (!event.target.value || profile) setBaseLook("morphologyProfileIdV185", profile?.id);
+            }}>
+            <option value="">Libre — garder le gabarit actuel</option>
+            {HUNTER_MORPHOLOGY_PROFILES_V185.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        {morphologyProfile && <details className={styles.note} data-anatomy-profile-details>
+          <summary>{HUNTER_MORPH_PROFILE_KIND_LABELS_V186[morphologyProfile.classType]} · détails de la référence</summary>
+          <p>{morphologyProfile.notes}</p>
+          {activeMorphologyVariantV250 ? <p data-active-morphology-body-v250>
+            Corps modulaire chargé : <strong>{activeMorphologyVariantV250.name}</strong>. Les pièces sont séparées ;
+            la fidélité artistique, les surfaces cachées et les autres angles restent à valider.
+          </p> : <p>Gabarit source provisoire : {morphologyProfile.bodyMorphId}. Les pièces spécifiques et leurs vues articulées restent à compléter pour reproduire exactement cette référence.</p>}
+          <ul>{morphologyProfile.sourceUrls.map((url, index) => <li key={url}>
+            <a href={url} target="_blank" rel="noopener noreferrer">Source {index + 1}</a>
+          </li>)}</ul>
+        </details>}
+        <ProducedBodyStudy appearance={draft} />
         <label className={styles.zone}><span>Visage / géométrie de tête</span>
-          <select data-anatomy-head disabled={disabled} value={draft.headStyleId ?? "reference"}
+          <select data-anatomy-head disabled={disabled || Boolean(draft.userVariant)} value={draft.headStyleId ?? "reference"}
             onChange={event => setDraft(current => selectHunterHeadV178(current, event.target.value))}>
             {HUNTER_HEAD_OPTIONS_V178.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </label>
-        <p className={styles.note}>Pour voir les mandibules sans masque, utilise « Visage découvert » ci-dessous puis le bouton « Retirer masque » de l’aperçu.</p>
+        <p className={styles.note}>{draft.userVariant
+          ? "Le visage et le masque de ce corps se choisissent dans Variantes modulaires. Le retrait temporaire du masque reste disponible dans l’aperçu."
+          : "Pour voir les mandibules sans masque, utilise « Visage découvert » ci-dessous puis le bouton « Retirer masque » de l’aperçu."}</p>
         <label className={styles.zone}><span>Biomask / visage découvert</span>
-          <select data-anatomy-mask disabled={disabled} value={draft.biomaskId ?? ""}
+          <select data-anatomy-mask disabled={disabled || Boolean(draft.userVariant)} value={draft.biomaskId ?? ""}
             onChange={event => {
               const mask = MASK_OPTIONS.find(item => (item.id ?? "") === event.target.value);
               if (mask) setBaseLook("biomaskId", mask.id);
@@ -230,7 +298,7 @@ export default function HunterPieceForgeV146({
       <fieldset className={styles.group}>
         <legend>Peau et predlocks</legend>
         <label className={styles.zone}><span>Peau / pigmentation de base</span>
-          <select data-anatomy-skin disabled={disabled} value={draft.skinId}
+          <select data-anatomy-skin disabled={disabled || Boolean(draft.userVariant)} value={draft.skinId}
             onChange={event => {
               const tone = HUNTER_SKIN_TONES.find(item => item.id === event.target.value);
               if (tone) setBaseLook("skinId", tone.id);
@@ -239,7 +307,7 @@ export default function HunterPieceForgeV146({
           </select>
         </label>
         <label className={styles.zone}><span>Géométrie des dreadlocks</span>
-          <select data-anatomy-dreads disabled={disabled} value={draft.dreadStyleId}
+          <select data-anatomy-dreads disabled={disabled || Boolean(draft.userVariant)} value={draft.dreadStyleId}
             onChange={event => {
               const dread = DREAD_OPTIONS.find(item => item.id === event.target.value);
               if (dread) setBaseLook("dreadStyleId", dread.id);
@@ -248,7 +316,7 @@ export default function HunterPieceForgeV146({
           </select>
         </label>
         <label className={styles.zone}><span>Teinte des dreadlocks</span>
-          <select data-anatomy-dread-tint disabled={disabled} value={draft.dreadTintId}
+          <select data-anatomy-dread-tint disabled={disabled || Boolean(draft.userVariant)} value={draft.dreadTintId}
             onChange={event => {
               const color = DREAD_TINT_OPTIONS.find(item => item.id === event.target.value);
               if (color) setBaseLook("dreadTintId", color.id);
@@ -256,12 +324,16 @@ export default function HunterPieceForgeV146({
             {DREAD_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </label>
-        <p className={styles.note}>Les motifs supplémentaires, l&apos;intensité et les couleurs locales se règlent dans les onglets « Motifs et marques » et « Pièces ».</p>
+        <p className={styles.note}>{draft.userVariant
+          ? "Les pigments natifs ne modifient pas ce corps. Ses couleurs et matières se règlent dans « Pièces ». Les motifs et marques natifs ne disposent pas encore de calques pour ces pièces."
+          : "Les motifs supplémentaires, l’intensité et les couleurs locales se règlent dans les onglets « Motifs et marques » et « Pièces »."}</p>
+        {draft.userVariant && <button type="button" className={styles.link} disabled={disabled}
+          onClick={() => { setPieceId("skin"); setTab("pieces"); }}>Régler les couleurs par pièce</button>}
       </fieldset>
       <fieldset className={styles.group}>
         <legend>Famille générale d&apos;armure</legend>
         <label className={styles.zone}><span>Armure</span>
-          <select data-anatomy-armor disabled={disabled} value={draft.armorStyleId}
+          <select data-anatomy-armor disabled={disabled || Boolean(draft.userVariant)} value={draft.armorStyleId}
             onChange={event => {
               const armor = ARMOR_STYLE_OPTIONS.find(item => item.id === event.target.value);
               if (armor) setArmorFamily(armor.id);
@@ -270,7 +342,7 @@ export default function HunterPieceForgeV146({
           </select>
         </label>
         <label className={styles.zone}><span>Métal / finition de base</span>
-          <select data-anatomy-armor-tint disabled={disabled} value={draft.armorTintId}
+          <select data-anatomy-armor-tint disabled={disabled || Boolean(draft.userVariant)} value={draft.armorTintId}
             onChange={event => {
               const color = ARMOR_TINT_OPTIONS.find(item => item.id === event.target.value);
               if (color) setBaseLook("armorTintId", color.id);
@@ -278,7 +350,9 @@ export default function HunterPieceForgeV146({
             {ARMOR_TINT_OPTIONS.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
         </label>
-        <p className={styles.note}>La famille remplace les plaques de poitrine et d&apos;épaule précédemment forcées. Dans « Pièces », les silhouettes de plastron et d&apos;épaulette sont réglables séparément.</p>
+        <p className={styles.note}>{draft.userVariant
+          ? "Les plaques et vêtements de ce corps se remplacent dans « Variantes modulaires ». Leurs couleurs et matières restent réglables dans « Pièces »."
+          : "La famille remplace les plaques de poitrine et d’épaule précédemment forcées. Dans « Pièces », les silhouettes de plastron et d’épaulette sont réglables séparément."}</p>
       </fieldset>
       <fieldset className={styles.group}>
         <legend>Ordinateur de poignet et wristblades</legend>
@@ -290,6 +364,92 @@ export default function HunterPieceForgeV146({
     </div>}
 
     {tab === "palettes" && <HunterColorLibrary appearance={draft} onChange={setDraft} disabled={disabled} />}
+    {tab === "extensions" && <div className={styles.panel} data-anatomy-extensions-v249>
+      <p className={styles.note}>Ces choix préparent les détails de ta tenue. Les variantes de visage, les prothèses et les pièces dorsales ci-dessous attendent encore leurs calques adaptés ; leur sélection conserve la configuration sans attribuer de bonus.</p>
+      <fieldset className={styles.group} disabled={disabled}>
+        <legend>Visage et parures</legend>
+        <label className={styles.zone}><span>Mandibules et crocs</span>
+          <select data-anatomy-mandibles value={draft.faceMandiblesIdV180 ?? "natural"}
+            onChange={event => { const item = HUNTER_FACE_MANDIBLES_V180.find(option => option.id === event.target.value); if (item) setBaseLook("faceMandiblesIdV180", item.id); }}>
+            {HUNTER_FACE_MANDIBLES_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Yeux et cicatrices</span>
+          <select data-anatomy-eyes value={draft.faceEyesIdV180 ?? "natural"}
+            onChange={event => { const item = HUNTER_FACE_EYES_V180.find(option => option.id === event.target.value); if (item) setBaseLook("faceEyesIdV180", item.id); }}>
+            {HUNTER_FACE_EYES_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Parures des dreadlocks</span>
+          <select data-anatomy-adornments value={draft.dreadAdornmentIdV180 ?? "none"}
+            onChange={event => { const item = HUNTER_DREAD_ADORNMENTS_V180.find(option => option.id === event.target.value); if (item) setBaseLook("dreadAdornmentIdV180", item.id); }}>
+            {HUNTER_DREAD_ADORNMENTS_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+      </fieldset>
+      <fieldset className={styles.group} disabled={disabled}>
+        <legend>Dos et paquetage</legend>
+        <label className={styles.zone}><span>Protection dorsale</span>
+          <select data-anatomy-back-armor value={draft.backArmorIdV180 ?? "none"}
+            onChange={event => { const item = HUNTER_BACK_ARMORS_V180.find(option => option.id === event.target.value); if (item) setBaseLook("backArmorIdV180", item.id); }}>
+            {HUNTER_BACK_ARMORS_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <label className={styles.zone}><span>Backpack et râtelier</span>
+          <select data-anatomy-backpack value={draft.backpackIdV180 ?? "none"}
+            onChange={event => { const item = HUNTER_BACKPACKS_V180.find(option => option.id === event.target.value); if (item) setBaseLook("backpackIdV180", item.id); }}>
+            {HUNTER_BACKPACKS_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+          </select>
+        </label>
+        <button type="button" className={styles.link} onClick={() => setTab("assemblies")}>Régler les compartiments et équipements composés</button>
+      </fieldset>
+      <fieldset className={styles.group} disabled={disabled}>
+        <legend>Reconstruction cybernétique — six emplacements</legend>
+        {([["leftArm", "Bras gauche"], ["rightArm", "Bras droit"], ["leftLeg", "Jambe gauche"], ["rightLeg", "Jambe droite"]] as const).map(([slot, label]) =>
+          <label key={slot} className={styles.zone}><span>{label}</span>
+            <select data-anatomy-cyber={slot} value={draft.cyberneticsV180?.[slot] ?? "none"}
+              onChange={event => { const item = HUNTER_CYBER_LIMBS_V180.find(option => option.id === event.target.value); if (item) setCybernetic(slot, item.id); }}>
+              {HUNTER_CYBER_LIMBS_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>)}
+        {([["leftEye", "Œil gauche"], ["rightEye", "Œil droit"]] as const).map(([slot, label]) =>
+          <label key={slot} className={styles.zone}><span>{label}</span>
+            <select data-anatomy-cyber={slot} value={draft.cyberneticsV180?.[slot] ?? "none"}
+              onChange={event => { const item = HUNTER_CYBER_EYES_V180.find(option => option.id === event.target.value); if (item) setCybernetic(slot, item.id); }}>
+              {HUNTER_CYBER_EYES_V180.map(item => <option key={item.id} value={item.id}>{item.label}</option>)}
+            </select>
+          </label>)}
+      </fieldset>
+    </div>}
+
+    {tab === "collection" && <div className={styles.panel} data-workshop-collection-v249>
+      <UserHunterVariantEditor appearance={draft} loadout={save.loadout} disabled={disabled}
+        onChange={next => { if (!disabled) setDraft(next); }} />
+    </div>}
+
+    {tab === "assemblies" && <div className={styles.panel} data-workshop-assemblies-v249>
+      <HunterAssembliesForgeV188 assemblies={draft.assembliesV188} disabled={disabled} progress={progressFromSaveV196(save)}
+        onChange={next => setBaseLook("assembliesV188", next)} />
+    </div>}
+
+    {tab === "catalogue" && <div className={styles.panel} data-workshop-catalogue-v249>
+      <details className={styles.group}>
+        <summary>Couverture de toutes les catégories</summary>
+        <p className={styles.note}>Les pièces modulaires et les modèles d’arsenal sont comptés séparément des modules natifs et des études fixes restantes. Plusieurs pièces ou modèles liés à une même référence comptent une seule fois ; leur adaptation reste à valider.</p>
+        <div className={styles.coverageScroll}><table className={styles.coverageTable}>
+          <caption>Références de la bible et disponibilité actuelle</caption>
+          <thead><tr><th>Catégorie</th><th>Modules natifs</th><th>Références modulaires</th><th>Modèles d’arsenal</th><th>Teintes / matières</th><th>Études fixes restantes</th><th>À illustrer / relier</th></tr></thead>
+          <tbody>{coverage.map(row => <tr key={row.slot} data-workshop-coverage-slot={row.slot}>
+            <th scope="row">{OFFICIAL_SLOT_LABELS_V181[row.slot]}</th><td>{row.runtimeModuleCount}</td>
+            <td data-workshop-modular-coverage-v250={row.slot}>{row.modularReferenceCount}</td>
+            <td data-workshop-arsenal-coverage-v251={row.slot}>{row.arsenalReferenceCount}</td>
+            <td>{row.tintStudyCount + row.materialStudyCount}</td><td>{row.producedStudyCount}</td><td>{row.missingArtCount}</td>
+          </tr>)}</tbody>
+        </table></div>
+      </details>
+      <HunterOfficialVariantArchiveV181 appearance={draft} disabled={disabled}
+        onApply={(id, modelId) => { if (!disabled) setDraft(current => applyHunterOfficialVariantV181(current, id, modelId)); }} />
+    </div>}
 
     {tab === "pieces" && <div className={styles.panel}>
       <ul className={styles.pieceList}>
@@ -301,11 +461,15 @@ export default function HunterPieceForgeV146({
           </button>
         </li>)}
       </ul>
-      <div className={styles.editor}>
+      <fieldset className={styles.editor} disabled={disabled || (Boolean(draft.userVariant) && NATIVE_ONLY_PIECES_V250.has(pieceId))}
+        style={{ border: 0, minWidth: 0, margin: 0 }}>
         <h3>{piece.label}</h3>
+        {draft.userVariant && NATIVE_ONLY_PIECES_V250.has(pieceId) && <p className={styles.note}>
+          Ce réglage utilise les calques des gabarits natifs. Cette pièce du corps modulaire n’a pas encore de calque indépendant ; ses couleurs se modifient avec la peau ou les dreadlocks.
+        </p>}
         {plateSlot && <label className={styles.zone}>
           <span>Silhouette</span>
-          <select data-armor-plate={plateSlot} disabled={disabled} value={draft.armorPlateStyles?.[plateSlot] ?? ""}
+          <select data-armor-plate={plateSlot} disabled={disabled || Boolean(draft.userVariant)} value={draft.armorPlateStyles?.[plateSlot] ?? ""}
             onChange={event => setArmorPlate(plateSlot, event.target.value)}>
             <option value="">
               Famille d’armure ({HUNTER_ARMOR_PLATE_OPTIONS[plateSlot].find(
@@ -315,11 +479,12 @@ export default function HunterPieceForgeV146({
             {HUNTER_ARMOR_PLATE_OPTIONS[plateSlot].map(option => <option key={option.id} value={option.id}>{option.label}</option>)}
           </select><span />
         </label>}
+        {draft.userVariant && plateSlot && <p className={styles.note}>La forme de cette pièce se choisit dans « Variantes modulaires ». Les couleurs et finitions ci-dessous s’appliquent aux pièces présentes.</p>}
         {save.loadout.armorId === "scout" && (pieceId === "thigh" || pieceId === "knee" || pieceId === "shin" || pieceId === "bracer") &&
           <p className={styles.note}>Cette pièce sera visible avec une armure équipée qui la porte.</p>}
         {ZONES.map(zone => piece.zones[zone] ? zoneInput(zone, `${ZONE_LABELS[zone]} : ${piece.zones[zone]}`) : null)}
         {piece.light && zoneInput("light", `Lumière : ${piece.light}`)}
-        <label className={styles.zone}><span>Finition</span>
+        {pieceId !== "skin-pattern" && <label className={styles.zone}><span>Finition</span>
           <select disabled={disabled} value={colors.finish ?? ""} onChange={event => setDraft(current => {
             const pieces = { ...(current.piecesV146 ?? {}) };
             const next: PieceColorsV146 = { ...(pieces[pieceId] ?? EMPTY) };
@@ -334,7 +499,7 @@ export default function HunterPieceForgeV146({
               const locked = !!finish.unlock && !earned.includes(finish.unlock);
               return <option key={id} value={id} disabled={locked}>{finish.label}{locked ? " (à gagner)" : ""}</option>;
             })}
-          </select><span /></label>
+          </select><span /></label>}
         {piece.channel && <div className={styles.presets} aria-label="Teintes du clan">
           {CHROMATIC_PALETTE_PRESETS_V115.filter(item => item.channel === piece.channel).map(item =>
             <button key={item.hex} type="button" title={item.label} disabled={disabled}
@@ -352,18 +517,24 @@ export default function HunterPieceForgeV146({
           onPick={hex => setDraft(current => applyHunterPigmentToPiece(current, pieceId,
             piece.zones[paletteZone] ? paletteZone : "primary", hex))}
           onPickColors={pigments => setDraft(current => applyHunterPigmentsToPiece(current, pieceId, pigments))} />
-        <p className={styles.note}>{pieceId === "gauntlet"
+        <p className={styles.note}>{pieceId === "skin-pattern"
+          ? "Ces deux teintes colorent le motif choisi dans « Peau ». Choisis « Aucun » pour retrouver le dessin de peau d’origine."
+          : draft.userVariant
+          ? "Les couleurs et finitions s’appliquent aux modules présents. Les zones suivent les ombres et reflets du dessin ; leur séparation artistique reste à valider. Les pigments des armes se règlent depuis leur famille d’équipement."
+          : pieceId === "gauntlet"
           ? "L’aperçu et le brassard porté reprennent le boîtier, le couvercle, les rivets et les éléments lumineux de ce modèle. Sans teinte de lumière locale, le brassard reprend la couleur d’écran réglée dans Lumières."
           : piece.light
           ? "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées. La couleur de lumière s'affichera avec ces planches."
           : "Les trois zones s'affichent sur la pièce. Zones provisoires : elles suivent les ombres et les reflets de la planche actuelle, en attendant les cartes de zones dessinées."}</p>
-      </div>
+      </fieldset>
     </div>}
 
     {tab === "lights" && <div className={styles.panel}>
       <fieldset className={styles.group}>
         <legend>Laser du biomasque</legend>
-        <p>Cherche les trois témoins sur le biomasque porté. En visant au Plasmacaster, les trois points et le réticule reprennent cette couleur.</p>
+        <p>{draft.userVariant
+          ? "En visant au Plasmacaster, les trois points et le réticule reprennent cette couleur. Le masque modulaire conserve ses détails lumineux dessinés."
+          : "Cherche les trois témoins sur le biomasque porté. En visant au Plasmacaster, les trois points et le réticule reprennent cette couleur."}</p>
         <div className={styles.presets} role="group" aria-label="Spectres du laser">
           {HUNTER_LASER_SPECTRA.map(spectrum => <button key={spectrum.id} type="button"
             title={spectrum.label} aria-label={spectrum.label} data-hunter-laser-preset={spectrum.id}
@@ -389,9 +560,9 @@ export default function HunterPieceForgeV146({
       </fieldset>
       {HUNTER_LIGHT_IDS_V146.filter(id => id !== "laser").map(id => <div key={id}><label className={styles.zone}>
         <span>{HUNTER_LIGHT_LABELS_V146[id]}</span>
-        <input type="color" value={draft.lightsV146?.[id] ?? "#ff302a"} disabled={disabled}
+        <input type="color" value={draft.lightsV146?.[id] ?? "#ff302a"} disabled={disabled || (Boolean(draft.userVariant) && (id === "eyes" || id === "lenses"))}
           onChange={event => setLight(id, normalizeHexV146(event.target.value))} />
-        <button type="button" className={styles.link} disabled={disabled || !draft.lightsV146?.[id]}
+        <button type="button" className={styles.link} disabled={disabled || !draft.lightsV146?.[id] || (Boolean(draft.userVariant) && (id === "eyes" || id === "lenses"))}
           onClick={() => setLight(id, null)}>Par défaut</button>
       </label><HunterPigmentPicker label={`Nuancier · ${HUNTER_LIGHT_LABELS_V146[id]}`} disabled={disabled}
         currentHex={draft.lightsV146?.[id]} onPick={hex => setLight(id, hex)} /></div>)}
@@ -414,11 +585,17 @@ export default function HunterPieceForgeV146({
         </label>
         <p className={styles.note}>Le flash manuel reste disponible en chasse. Feral conserve son masque osseux ouvert. Ces réglages suivent la tenue enregistrée.</p>
       </fieldset>
-      <p className={styles.note}>L’écran du brassard reprend aussi sa teinte en jeu et dans l’aperçu. Le sang reste vert.</p>
+      <p className={styles.note}>{draft.userVariant
+        ? "Les yeux et verres de ce corps n’ont pas de calque lumineux indépendant. Les couleurs d’écran et d’hologramme concernent les interfaces ; le brassard illustré se colore dans « Pièces ». Le sang reste vert."
+        : "L’écran du brassard reprend aussi sa teinte en jeu et dans l’aperçu. Le sang reste vert."}</p>
     </div>}
 
     {tab === "body" && <div className={styles.panel}>
-      <fieldset className={styles.group}>
+      {draft.userVariant && <p className={styles.note} data-modular-native-overlays-v250>
+        Le motif choisi se superpose à la peau de chaque segment, sous les équipements, et suit ses mouvements.
+        « Aucun » conserve les motifs de l’image d’origine. Les marques gagnées ci-dessous restent réservées aux gabarits natifs.
+      </p>}
+      <fieldset className={styles.group} disabled={disabled} data-user-skin-pattern-v251={draft.userVariant ? "supported" : undefined}>
         <legend>Motif de peau</legend>
         <label><input type="radio" name="pattern-v146" checked={!draft.skinPatternIdV146}
           onChange={() => setDraft(current => ({ ...current, skinPatternIdV146: null }))} /> Aucun</label>
@@ -432,7 +609,7 @@ export default function HunterPieceForgeV146({
           </label>;
         })}
       </fieldset>
-      <fieldset className={styles.group}>
+      <fieldset className={styles.group} disabled={disabled || Boolean(draft.userVariant)}>
         <legend>Marques gagnées</legend>
         {HUNTER_MARKS_V146.map(mark => {
           const unlocked = earned.includes("mark:" + mark.id);

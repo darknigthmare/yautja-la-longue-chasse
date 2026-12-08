@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "1b221962caa98157764ec91f8ea2d58dbb36d756",
+  "auditedOn": "2026-12-08",
+  "categoryCount": 12,
+  "humanArtValidation": false,
+  "categories": [
+    {
+      "manifestArtId": "alarm-lights",
+      "baselineStatus": "blockout",
+      "v16Status": "not-produced-in-v16",
+      "delivered": "No new warning-light raster produced.",
+      "existingEvidence": "The inspected frame/console contain small amber/cyan fixtures; these are not an independent red alarm on/off family.",
+      "remaining": "Independent lamp states, emergency lighting response and scene readability."
+    },
+    {
+      "manifestArtId": "bulkhead-modular",
+      "baselineStatus": "blockout",
+      "v16Status": "partial-pending-human-review",
+      "delivered": "Existing intact frame/leaf reused by the V16 integration catalogue; no new bulkhead-state family.",
+      "existingEvidence": "public/game/ship-interior/v21/{door-frame,door-leaf,foreground-rib,wall-machinery}.webp; v20/corridor-wall.webp exist in Git.",
+      "remaining": "Closing/locked/jammed/damaged bulkhead states, hinges and visual correspondence to actual collisions."
+    },
+    {
+      "manifestArtId": "cinematic-explosion",
+      "baselineStatus": "blockout",
+      "v16Status": "not-produced-in-v16",
+      "delivered": "No new large-hull explosion sequence produced.",
+      "existingEvidence": "planetArrivalPodArt.ts already consumes v3 pod-destruction-{core,pressure-ring,scorch,metal-shard,smoke}.webp; shard/smoke visually inspected.",
+      "remaining": "Class-specific large-hull breakup, coherent spatial scale, chain timing and space-vs-atmosphere review."
+    },
+    {
+      "manifestArtId": "damage-ship-silhouettes",
+      "baselineStatus": "missing",
+      "v16Status": "not-produced-in-v16",
+      "delivered": "No damaged whole-hull sprites produced.",
+      "existingEvidence": "141 ship files in Git include intact profiles/top views. The pod metal shard is a single component, not hull-specific destruction.",
+      "remaining": "Damaged variants and actual fractured silhouettes for each authored boarded hull, with provenance and debris attachment points."
+    },
+    {
+      "manifestArtId": "departure-full-sequence",
+      "baselineStatus": "blockout",
+      "v16Status": "not-produced-in-v16",
+      "delivered": "Existing identity-resolved player hull art can be retained; no new full departure sequence in this art package.",
+      "existingEvidence": "ShipBoardingEscapeV2 calls shipProfileAssetPath(playerShipId). shipCatalogue resolves version/source IDs and flags rejected approximations.",
+      "remaining": "Full native exterior staging and physical departure reviewed across actual ship identities, with camera/lighting continuity."
+    },
+    {
+      "manifestArtId": "emergency-thrust-vfx",
+      "baselineStatus": "blockout",
+      "v16Status": "not-produced-in-v16",
+      "delivered": "No new emergency exhaust sprites produced.",
+      "existingEvidence": "planet-arrival/v3 pod-entry-bow-shock.webp and pod-entry-plasma-wake.webp exist for atmospheric entry; they do not establish an engine exhaust.",
+      "remaining": "Drive-specific emission pivots, thrust phases and direction/scale tied to real ship motion."
+    },
+    {
+      "manifestArtId": "escape-pods",
+      "baselineStatus": "missing",
+      "v16Status": "not-produced-in-v16",
+      "delivered": "Existing capsule image identified; no new boarding capsule or emergency animation produced.",
+      "existingEvidence": "ships/v12/emergency-escape-pod.webp and v13/emergency-escape-pod-top.webp exist. shipCatalogue labels Dek/Badlands; the profile was inspected.",
+      "remaining": "Correct identity-specific capsule admission, hatch/occupant states, ejection and rescue sequences. No generic interchangeability claim."
+    },
+    {
+      "manifestArtId": "gangway-airlocks",
+      "baselineStatus": "missing",
+      "v16Status": "partial-pending-human-review",
+      "delivered": "V16 metadata reuses two existing door sources; their alpha and opening are measured. Existing service ladder inspected.",
+      "existingEvidence": "ship-interior/v21/door-frame.webp; door-leaf.webp; v22/service-ladder.webp. No duplicated source files.",
+      "remaining": "Leaf/frame composition at different aspect ratios requires masking and native review. Gangway articulation, cables and branch/elevator visuals remain unproduced."
+    },
+    {
+      "manifestArtId": "reactor-original-hulls",
+      "baselineStatus": "missing",
+      "v16Status": "partial-pending-human-review",
+      "delivered": "Two original interactive props produced: reactor-console and pressure-valve, pending human review.",
+      "existingEvidence": "Exact observed material references: ship-interior/v23/navigation-console.webp and v21/wall-machinery.webp.",
+      "remaining": "Complete reactor room architecture and multi-deck backdrops for each original hull; controls alone do not complete this category."
+    },
+    {
+      "manifestArtId": "sentry-turrets",
+      "baselineStatus": "blockout",
+      "v16Status": "not-produced-in-v16",
+      "delivered": "No mechanical boarding turret raster produced.",
+      "existingEvidence": "A biome spore-turret sheet exists elsewhere but is not a suitable mechanical ship-sentry identity reference. Current boarding sentry remains a separate requirement.",
+      "remaining": "Authoritative/original mechanical design, neutral/aim/fire/damage poses, muzzle pivot and native projectile correspondence."
+    },
+    {
+      "manifestArtId": "v10-original-captive-animated-1to1",
+      "baselineStatus": "missing",
+      "v16Status": "partial-pending-human-review",
+      "delivered": "Ten coherent individual original civilian sprites produced; pending human review and native animation review.",
+      "existingEvidence": "Authored actor barge-ecorcheuse-captive-01, origin project-original, species offworld-noncombatant, physical body48x94. Every variant references captive-idle.",
+      "remaining": "Dedicated panic/release-transition/death sequences not produced. Four walk/two climb poses need timing, foot-contact, facing-flip and carry-overlap review; no canonical1:1 claim."
+    },
+    {
+      "manifestArtId": "vacuum-sparks",
+      "baselineStatus": "missing",
+      "v16Status": "not-produced-in-v16",
+      "delivered": "No new atmospheric jet, frost, fire/smoke or debris sequence produced. Pressure valve is a mechanism, not the effect.",
+      "existingEvidence": "Existing arrival v2 vent-vapor and v3 pod smoke/shard are candidates with another physical context; inspected smoke/shard do not establish directional depressurization.",
+      "remaining": "Directional atmosphere loss, frost onset, pressure-driven particles, fires/smoke under actual conditions and hull-specific fragments."
+    }
+  ]
+}

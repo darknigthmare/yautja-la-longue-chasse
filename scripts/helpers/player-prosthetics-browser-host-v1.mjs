@@ -10,6 +10,7 @@ import path from "node:path";
 import { build, stop } from "esbuild";
 import postcss from "postcss";
 import tailwind from "@tailwindcss/postcss";
+import { readPublicAssetV252 } from "../lib/read-public-asset-v252.mjs";
 
 export async function playerProstheticsBrowserHostV1(root, output) {
   const directory = path.join(output, "bundle");
@@ -58,7 +59,10 @@ createRoot(document.getElementById('root')).render(createElement(GameClient));`;
         ? directory : path.join(root, "public");
       const file = path.resolve(base, `.${pathname}`);
       assert(file.startsWith(base + path.sep));
-      const bytes = await readFile(file);
+      // Sparse checkouts serve the exact tracked public blob when it is not
+      // materialized locally. No stand-in texture or gameplay module is used.
+      const bytes = base === directory ? await readFile(file) : readPublicAssetV252(root, pathname);
+      if (!bytes) { response.writeHead(404).end(); return; }
       response.writeHead(200, { "Content-Type": mime[path.extname(file)] ?? "application/octet-stream", "Cache-Control": "no-store" })
         .end(bytes);
     } catch { response.writeHead(404).end(); }

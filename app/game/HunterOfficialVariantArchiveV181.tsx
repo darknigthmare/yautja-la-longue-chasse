@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import { hunterMorphologyProfileV185, hunterPartMatchesMorphologyV185 } from "./hunterMorphologyProfilesV185";
 import {
@@ -11,6 +11,10 @@ import {
 import styles from "./HunterOfficialVariantArchiveV181.module.css";
 import HunterOfficialPartArtPreviewV215 from "./HunterOfficialPartArtPreviewV215";
 import { hunterOfficialPartArtStudyV215 } from "./hunterOfficialPartArtV215";
+import { hunterOfficialModularPartV250, hunterOfficialModularPartAppliedV250 } from "./hunterOfficialModularPartsV250";
+import { hunterOfficialArsenalLinksV251 } from "./hunterOfficialArsenalLinksV251";
+import HunterOfficialArsenalChoicesV251 from "./HunterOfficialArsenalChoicesV251";
+import { hunterOfficialNativeBodyTargetV251, hunterOfficialNativePartAppliedV251 } from "./hunterOfficialNativeSelectionV251";
 
 export const OFFICIAL_SLOT_LABELS_V181: Readonly<Record<HunterOfficialSlotV181, string>> = {
   biomask: "Biomasks",
@@ -95,9 +99,11 @@ const CONTINUITY_LABELS_V184: Readonly<Record<HunterOfficialContinuityV184, stri
 
 export interface HunterOfficialVariantArchivePropsV181 {
   appearance: HunterAppearance;
-  onApply: (id: string) => void;
+  onApply: (id: string, arsenalModelId?: string) => void;
   disabled?: boolean;
 }
+
+const PAGE_SIZE_V252 = 12;
 
 /**
  * Named official variants are not silently passed off as finished 1:1 sprites:
@@ -109,7 +115,7 @@ export default function HunterOfficialVariantArchiveV181({
 }: HunterOfficialVariantArchivePropsV181) {
   const [slot, setSlot] = useState<"all" | HunterOfficialSlotV181>("all");
   const [medium, setMedium] = useState<"all" | HunterOfficialMediaV181>("all");
-  const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181>("all");
+  const [readiness, setReadiness] = useState<"all" | HunterOfficialIntegrationV181 | "modular-part-v250" | "arsenal-model-v251">("all");
   const [lot, setLot] = useState<"all" | "v186" | "v185" | "v184" | "v183" | "v182" | "v181">("all");
   const [continuity, setContinuity] = useState<"all" | HunterOfficialContinuityV184>("all");
   const [search, setSearch] = useState("");
@@ -119,7 +125,15 @@ export default function HunterOfficialVariantArchiveV181({
     ? HUNTER_OFFICIAL_VARIANTS_V181.filter(item =>
       hunterPartMatchesMorphologyV185(item, selectedProfileV185.id)).length
     : 0;
-  const [limit, setLimit] = useState(18);
+  const [page, setPage] = useState(0);
+  const effectiveProfileV252 = onlyMorphologyV185 ? selectedProfileV185?.id ?? null : null;
+  const [previousEffectiveProfileV252, setPreviousEffectiveProfileV252] = useState(effectiveProfileV252);
+  if (previousEffectiveProfileV252 !== effectiveProfileV252) {
+    // Reset the stored page too: clamping alone can revive an old page on return.
+    setPreviousEffectiveProfileV252(effectiveProfileV252);
+    setPage(0);
+  }
+  const resultsHeading = useRef<HTMLParagraphElement>(null);
 
   const filtered = useMemo(() => {
     const query = search.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
@@ -128,7 +142,10 @@ export default function HunterOfficialVariantArchiveV181({
     return HUNTER_OFFICIAL_VARIANTS_V181.filter(item =>
       (slot === "all" || item.slot === slot) &&
       (medium === "all" || item.media === medium) &&
-      (readiness === "all" || item.integration === readiness) &&
+      (readiness === "all" || (readiness === "modular-part-v250"
+        ? !!hunterOfficialModularPartV250(item.id)
+        : readiness === "arsenal-model-v251" ? !!hunterOfficialArsenalLinksV251(item.id).length
+        : item.integration === readiness && !hunterOfficialModularPartV250(item.id) && !hunterOfficialArsenalLinksV251(item.id).length)) &&
       (lot === "all" ||
         (lot === "v186" ? item.id.startsWith("v186-") :
         lot === "v185" ? item.id.startsWith("v185-") :
@@ -143,24 +160,46 @@ export default function HunterOfficialVariantArchiveV181({
   }, [slot, medium, readiness, search, lot, continuity, onlyMorphologyV185, selectedProfileV185]);
 
   const count = (kind: HunterOfficialIntegrationV181) =>
-    HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind).length;
-  const resetPage = () => setLimit(18);
+    HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => entry.integration === kind && !hunterOfficialModularPartV250(entry.id)
+      && !hunterOfficialArsenalLinksV251(entry.id).length).length;
+  const modularCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => hunterOfficialModularPartV250(entry.id)).length;
+  const arsenalCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => !hunterOfficialModularPartV250(entry.id)
+    && hunterOfficialArsenalLinksV251(entry.id).length).length;
+  const resetPage = () => setPage(0);
+  const pages = Math.ceil(filtered.length / PAGE_SIZE_V252);
+  const currentPage = Math.min(page, Math.max(0, pages - 1));
+  const start = currentPage * PAGE_SIZE_V252;
+  const shown = filtered.slice(start, start + PAGE_SIZE_V252);
+  const changePage = (next: number) => {
+    setPage(next);
+    resultsHeading.current?.focus({ preventScroll: true });
+    resultsHeading.current?.scrollIntoView({ block: "start" });
+  };
+  const pagination = (position: "top" | "bottom") => pages > 1 && <nav className={styles.pagination}
+    aria-label={`Pages des références officielles${position === "bottom" ? " — bas de liste" : ""}`}>
+    <button type="button" disabled={currentPage === 0} onClick={() => changePage(currentPage - 1)}>Page précédente</button>
+    <span>Page {currentPage + 1} sur {pages}</span>
+    <button type="button" disabled={currentPage + 1 >= pages} onClick={() => changePage(currentPage + 1)}>Page suivante</button>
+  </nav>;
 
   return <section className={styles.archive} aria-label="Archives officielles des pièces Yautja"
-    data-hunter-official-parts-v181>
+    data-hunter-official-parts-v181 data-gallery-page={currentPage + 1} data-gallery-page-size={PAGE_SIZE_V252}>
     <h2>Archives officielles de personnalisation</h2>
     <p className={styles.intro}>
       Films, jeux et figurines : les références documentées sont regroupées par partie du corps.
       Les formes non dessinées sont enregistrables comme choix de référence, mais ne changent
-      pas artificiellement le sprite actuellement visible. Seuls les modules locaux et les
-      études de teintes et de matières déjà présentes sont applicables immédiatement.
+      pas artificiellement le sprite actuellement visible. Les pièces modulaires raccordées,
+      les modèles d’arsenal, les modules locaux et les études de teintes et de matières déjà présentes sont applicables.
+      Chaque pièce modulaire indique son corps source et conserve une adaptation à valider.
     </p>
     <p className={styles.counts} role="status">
       <strong>{HUNTER_OFFICIAL_VARIANTS_V181.length}</strong> variantes recensées ·
       {" "}{count("reuse-module")} modules réutilisables ·
+      {" "}{modularCount} références avec pièces modulaires ·
+      {" "}{arsenalCount} références avec modèles d’arsenal ·
       {" "}{count("teinte-interpretee")} palettes simulées ·
       {" "}{count("etude-materiau-local")} études de matières déjà intégrées ·
-      {" "}{count("reference-a-illustrer")} pièces à illustrer
+      {" "}{count("reference-a-illustrer")} références à illustrer ou à relier
     </p>
     <div className={styles.filters}>
       <label>
@@ -217,6 +256,8 @@ export default function HunterOfficialVariantArchiveV181({
         <select value={readiness} onChange={event => { setReadiness(event.target.value as typeof readiness); resetPage(); }}>
           <option value="all">Tous les états</option>
           <option value="reuse-module">Module local disponible</option>
+          <option value="modular-part-v250">Pièce modulaire disponible, adaptation à valider</option>
+          <option value="arsenal-model-v251">Modèle d’arsenal disponible</option>
           <option value="teinte-interpretee">Étude de teinte applicable</option>
           <option value="etude-materiau-local">Matière locale existante</option>
           <option value="reference-a-illustrer">Sprite spécifique manquant</option>
@@ -231,14 +272,25 @@ export default function HunterOfficialVariantArchiveV181({
         ? "Pièces du profil : " + selectedProfileV185.label + " (" + availableProfilePartsV185 + " fiches source)"
         : "Sélectionner d’abord un profil morphologique dans l’atelier"}</span>
     </label>
-    <p className={styles.counter}>{filtered.length} résultats · {Math.min(limit, filtered.length)} affichés</p>
+    <p ref={resultsHeading} tabIndex={-1} className={styles.counter} aria-live="polite" data-gallery-range-v252>
+      {filtered.length ? `Références ${start + 1} à ${start + shown.length} sur ${filtered.length}` : "Aucune référence à afficher"}
+    </p>
+    {pagination("top")}
     {filtered.length === 0 && <p>Aucune pièce pour ces filtres. Essaie une autre source ou une autre partie.</p>}
     <div className={styles.items}>
-      {filtered.slice(0, limit).map(item => {
+      {shown.map(item => {
         const selected = appearance.officialSelectionsV181?.[item.slot] === item.id;
+        const modular = hunterOfficialModularPartV250(item.id);
+        const arsenal = hunterOfficialArsenalLinksV251(item.id);
+        const sameModularBody = !!modular && appearance.userVariant?.variantId === modular.variantId;
+        const modularApplied = !!modular && hunterOfficialModularPartAppliedV250(appearance, item.id);
+        const nativeTarget = hunterOfficialNativeBodyTargetV251(appearance, item);
+        const nativeApplied = selected && hunterOfficialNativePartAppliedV251(appearance, item);
         const canUseMaterial = item.integration !== "etude-materiau-local" || officialMaterialAvailableV181(appearance, item);
         return <article key={item.id} className={styles.item} data-official-part-slot={item.slot}
-          data-visual-integration={item.integration}>
+          data-official-reference-v251={item.id}
+          data-visual-integration={item.integration} data-modular-part-v250={modular?.referenceId}
+          data-official-arsenal-reference-v251={arsenal.length ? item.id : undefined}>
           <div className={styles.itemHead}>
             <strong>{item.label}</strong>
             <span className={styles.slotLabel}>{OFFICIAL_SLOT_LABELS_V181[item.slot]}</span>
@@ -248,23 +300,41 @@ export default function HunterOfficialVariantArchiveV181({
           </p>
           <p>{item.sourceTitle} · {item.media} · {item.sourceLevel === "catalogue-secondaire" ?
             "catalogue secondaire" : "source éditeur/fabricant"}</p>
-          <p className={styles.integration}>{item.integration === "reference-a-illustrer" && hunterOfficialPartArtStudyV215(item.id)
+          <p className={styles.integration}>{modular
+            ? "Pièce modulaire disponible, adaptation à valider"
+            : arsenal.length ? "Modèle d’arsenal disponible, adaptation à valider"
+            : item.integration === "reference-a-illustrer" && hunterOfficialPartArtStudyV215(item.id)
             ? "Étude visuelle disponible · sprite équipable à terminer" : INTEGRATION_LABELS[item.integration]}{canUseMaterial ? "" : " · Cette matière de biomask est incompatible avec la classe actuelle ; référence seule"}</p>
           <p>{item.note}</p>
-          <HunterOfficialPartArtPreviewV215 referenceId={item.id} />
+          {modular && <p>
+            Corps source : {modular.variant.name}. {modular.parts.length} pièce{modular.parts.length > 1 ? "s" : ""} liée{modular.parts.length > 1 ? "s" : ""}.
+            {sameModularBody ? " L’action restaure uniquement ces pièces sur le corps actuel."
+              : " L’action charge ce corps et son équipement de base avec les pièces indiquées. Les autres réglages d’apparence sont conservés."}
+            {" "}Fidélité 1:1 non certifiée.
+          </p>}
+          {nativeTarget && <p data-official-native-body-switch-v251>
+            Cette pièce utilise le gabarit natif {nativeTarget.label}. L’action remplace le corps modulaire actuel
+            par ce gabarit et y applique {item.native?.field === "biomaskId" ? "le masque" : "la pièce"}.
+            Les couleurs, les modèles d’arsenal et l’emport sont conservés.
+          </p>}
+          {!arsenal.length && <HunterOfficialPartArtPreviewV215 referenceId={item.id} />}
+          <HunterOfficialArsenalChoicesV251 appearance={appearance} referenceId={item.id}
+            disabled={disabled} onApply={onApply} />
           <div className={styles.actions}>
-            <button type="button" disabled={disabled || selected} onClick={() => onApply(item.id)}>
-              {selected ? "Sélection enregistrée" : canUseMaterial ? APPLY_LABELS[item.integration] : "Conserver comme référence"}
-            </button>
+            {!arsenal.length && <button type="button" disabled={disabled || (modular ? modularApplied : item.native ? nativeApplied : selected)} onClick={() => onApply(item.id)}>
+              {modular ? modularApplied ? "Pièce modulaire déjà en place"
+                : sameModularBody ? modular.parts.length > 1 ? "Restaurer les pièces correspondantes" : "Restaurer cette pièce"
+                  : "Charger le corps " + modular.variant.name + " avec " + (modular.parts.length > 1 ? "ces pièces" : "cette pièce")
+                : nativeTarget ? "Appliquer " + (item.native?.field === "biomaskId" ? "ce masque" : "cette pièce") + " au corps natif « " + nativeTarget.label + " »"
+                : item.native ? nativeApplied ? "Pièce native déjà en place" : APPLY_LABELS[item.integration]
+                : selected ? "Sélection enregistrée" : canUseMaterial ? APPLY_LABELS[item.integration] : "Conserver comme référence"}
+            </button>}
             <a href={item.sourceUrl} target="_blank" rel="noopener noreferrer"
               aria-label={"Ouvrir la référence de " + item.label}>Voir la référence</a>
           </div>
         </article>;
       })}
     </div>
-    {filtered.length > limit && <button type="button" className={styles.more}
-      onClick={() => setLimit(current => current + 24)}>
-      Voir les {Math.min(24, filtered.length - limit)} références suivantes
-    </button>}
+    {pagination("bottom")}
   </section>;
 }

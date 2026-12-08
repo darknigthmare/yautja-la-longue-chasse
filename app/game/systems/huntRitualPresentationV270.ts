@@ -38,11 +38,12 @@ export function describeSuspendedCorpseV270(input: SuspendedCorpseInputV270): Su
   if (!support || !pointValid(support)) return null;
   const hoisting = !corpse.supportId && !!input.hoist;
   const progress = hoisting ? smooth(Number.isFinite(input.hoist!.progress) ? input.hoist!.progress : 0) : 1;
-  const dropHeight = hoisting ? clamp(input.hoist?.dropHeight ?? 82, 50, 180) : clamp(corpse.y - support.y, 50, 180);
+  const dropHeight = hoisting ? clamp(Number.isFinite(input.hoist?.dropHeight) ? input.hoist!.dropHeight! : 82, 50, 180)
+    : clamp(corpse.y - support.y, 50, 180);
   const bodyHeight = clamp(Math.min(input.height * .8, dropHeight - 18), 30, 78);
   const bodyWidth = clamp(input.width * .42, 13, bodyHeight * .58);
   const finalLength = Math.max(12, dropHeight - bodyHeight);
-  const age = corpse.suspendedAtV270 === undefined ? 60 : Math.max(0, input.elapsed - corpse.suspendedAtV270);
+  const age = Number.isFinite(corpse.suspendedAtV270) ? Math.max(0, input.elapsed - corpse.suspendedAtV270!) : 60;
   const swing = input.reducedMotion || hoisting ? 0 :
     Math.sin(age * 2.45) * .105 * Math.exp(-age * .42) + Math.sin(age * .71) * .012 * smooth(age / 4);
   const end = { x: support.x + Math.sin(swing) * finalLength, y: support.y + Math.cos(swing) * finalLength };
@@ -55,7 +56,11 @@ export function describeSuspendedCorpseV270(input: SuspendedCorpseInputV270): Su
     neck: { x: ankles.x - Math.sin(rotation) * bodyHeight * .75, y: ankles.y + Math.cos(rotation) * bodyHeight * .75 },
     rotation, cableLength: Math.hypot(ankles.x - support.x, ankles.y - support.y),
     cableSlack: hoisting ? (1 - progress) * 9 : 0,
-    bodyHeight, bodyWidth, limbSway: input.reducedMotion ? 0 : Math.sin(age * 2.45 - .4) * .045 * Math.exp(-age * .3),
+    // Both sides of the hoist/attached boundary start at rest. In particular,
+    // a preview without suspendedAt must not sample a fictitious 60 s arm pose.
+    bodyHeight, bodyWidth, limbSway: input.reducedMotion ? 0 : hoisting
+      ? progress >= 1 ? 0 : -Math.sin(progress * Math.PI) * .035
+      : Math.sin(age * 2.45) * .045 * Math.exp(-age * .3),
     hoisting, opacity: hoisting ? smooth(progress / .18) : 1,
   };
 }
@@ -88,7 +93,7 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
   if (nativeHuman) {
     // The attachment is the metal eyelet (510,30), not the top-left of its
     // transparent 1024×1536 canvas. Preserve the measured aspect ratio.
-    drawFlayedHumanBodyV270(context, nativeHuman, h, options.skullRemoved);
+    drawFlayedHumanBodyV270(context, nativeHuman, h, options.skullRemoved, pose.limbSway);
   }
   else if (options.drawBody) options.drawBody(context, { x: -w / 2, y: 1, width: w, height: h });
   else {
@@ -157,20 +162,77 @@ export function drawSuspendedCorpseV270(context: CanvasRenderingContext2D, pose:
   context.restore();
 }
 
-/** Same registered human body on the ground or cable. A completed anatomical
- * receipt removes only its head region; the two hanging arms stay intact. */
-export function drawFlayedHumanBodyV270(context: CanvasRenderingContext2D, image: CanvasImageSource,
-  height: number, skullRemoved = false): void {
+export interface FlayedHumanForearmV273 {
+  id: 'left' | 'right';
+  pivot: RitualPointV270;
+  angle: number;
+  tip: RitualPointV270;
+  length: number;
+  source: { left: number; top: number; width: number; height: number };
+  /** Local atlas masks exclude the neck/head and overlap the elbow by 22 px. */
+  clip: RitualPointV270[];
+  cutout: RitualPointV270[];
+}
+const HUMAN_FOREARMS_V273 = [
+  { id: 'left', pivot: { x: 358, y: 1200 }, tip: { x: 400, y: 1498 }, weight: 1,
+    source: { left: 323, top: 1180, width: 112, height: 334 },
+    outline: [[323, 1180], [410, 1180], [410, 1340], [435, 1380], [435, 1514], [323, 1514]] },
+  { id: 'right', pivot: { x: 650, y: 1200 }, tip: { x: 605, y: 1514 }, weight: .86,
+    source: { left: 568, top: 1180, width: 119, height: 334 },
+    outline: [[600, 1180], [687, 1180], [687, 1514], [568, 1514], [568, 1380], [600, 1340]] },
+] as const;
+/** Fixed-length forearms from the existing human alpha sprite. Their small
+ * rotation opposes the body's initial swing; no extra idle clock is sampled. */
+export function describeFlayedHumanForearmsV273(height: number, limbSway: number): FlayedHumanForearmV273[] {
+  if (!Number.isFinite(height) || height <= 0) return [];
   const scale = height / (1514 - 30);
+  const local = (x: number, y: number): RitualPointV270 => ({ x: (x - 510) * scale, y: (y - 30) * scale });
+  const sway = Number.isFinite(limbSway) ? clamp(limbSway * 3.2, -.14, .14) : 0;
+  return HUMAN_FOREARMS_V273.map(arm => {
+    const pivot = local(arm.pivot.x, arm.pivot.y), angle = sway * arm.weight;
+    const restTip = local(arm.tip.x, arm.tip.y), dx = restTip.x - pivot.x, dy = restTip.y - pivot.y;
+    return { id: arm.id, pivot, angle, tip: {
+      x: pivot.x + dx * Math.cos(angle) - dy * Math.sin(angle),
+      y: pivot.y + dx * Math.sin(angle) + dy * Math.cos(angle),
+    }, length: Math.hypot(dx, dy), source: { ...arm.source },
+    clip: arm.outline.map(([x, y]) => local(x, y)),
+    cutout: arm.outline.map(([x, y]) => local(x, y === 1180 ? 1202 : y)) };
+  });
+}
+const traceRitualPolygonV273 = (context: CanvasRenderingContext2D, points: readonly RitualPointV270[]) => {
+  context.moveTo(points[0].x, points[0].y);
+  for (let i = 1; i < points.length; i++) context.lineTo(points[i].x, points[i].y);
+  context.closePath();
+};
+
+/** Same registered human body on the ground or cable. A completed anatomical
+ * receipt removes only its head region. Suspended forearms rotate at their
+ * measured elbows; the ground path and reduced motion retain the intact image. */
+export function drawFlayedHumanBodyV270(context: CanvasRenderingContext2D, image: CanvasImageSource,
+  height: number, skullRemoved = false, limbSway = 0): void {
+  if (!Number.isFinite(height) || height <= 0) return;
+  const scale = height / (1514 - 30);
+  const forearms = Number.isFinite(limbSway) && Math.abs(limbSway) > 1e-8
+    ? describeFlayedHumanForearmsV273(height, limbSway) : [];
   context.save();
-  if (skullRemoved) {
+  if (skullRemoved || forearms.length) {
     context.beginPath(); context.rect(-height, -height, height * 3, height * 3);
-    context.rect((410 - 510) * scale, (1144 - 30) * scale, 190 * scale, 195 * scale);
+    if (skullRemoved) context.rect((410 - 510) * scale, (1144 - 30) * scale, 190 * scale, 195 * scale);
+    for (const arm of forearms) traceRitualPolygonV273(context, arm.cutout);
     context.clip('evenodd');
   }
   context.drawImage(image, 323, 7, 364, 1507, (323 - 510) * scale, (7 - 30) * scale,
     364 * scale, 1507 * scale);
   context.restore();
+  for (const arm of forearms) {
+    context.save(); context.translate(arm.pivot.x, arm.pivot.y); context.rotate(arm.angle);
+    context.translate(-arm.pivot.x, -arm.pivot.y);
+    context.beginPath(); traceRitualPolygonV273(context, arm.clip); context.clip();
+    const { left, top, width, height: sourceHeight } = arm.source;
+    context.drawImage(image, left, top, width, sourceHeight, (left - 510) * scale, (top - 30) * scale,
+      width * scale, sourceHeight * scale);
+    context.restore();
+  }
 }
 
 export interface TrophySpineJointV270 extends RitualPointV270 { angle: number; length: number }
@@ -219,16 +281,23 @@ export function drawArticulatedTrophyV270(context: CanvasRenderingContext2D, ima
     : { x: 66, y: 272 });
   if (!pointValid(neck)) return false;
   const angle = Number.isFinite(input.rotation) ? input.rotation! : 0;
-  context.save(); context.translate(input.anchor.x, input.anchor.y); context.rotate(angle); context.scale(input.facing, 1);
+  context.save();
   if (input.partId !== 'skull' && images.spine) {
+    // The skull stays rigid in the grip; its registered neck is transformed
+    // into the caller's world space before solving the hanging chain. Solving
+    // inside the skull transform would rotate gravity with the wrist and apply
+    // the facing twice, leaving both facings with the same lateral sway.
+    const neckX = input.facing * (-headWidth / 2 + (neck.x - source.left) / source.width * headWidth);
+    const neckY = -headHeight * .72 + (neck.y - source.top) / source.height * headHeight;
     const spine = solveTrophySpineV270({ anchor: {
-      x: -headWidth / 2 + (neck.x - source.left) / source.width * headWidth,
-      y: -headHeight * .72 + (neck.y - source.top) / source.height * headHeight },
-      length: size * .66, elapsed: input.elapsed, progress: input.progress, facing: input.facing, reducedMotion: input.reducedMotion });
+      x: input.anchor.x + Math.cos(angle) * neckX - Math.sin(angle) * neckY,
+      y: input.anchor.y + Math.sin(angle) * neckX + Math.cos(angle) * neckY },
+      length: size * .66, elapsed: input.elapsed, progress: input.progress, facing: input.facing,
+      rotation: angle, reducedMotion: input.reducedMotion });
     if (spine) {
       const sliceHeight = 115 / spine.joints.length;
       for (const [index, joint] of spine.joints.entries()) {
-        context.save(); context.translate(joint.x, joint.y); context.rotate(joint.angle);
+        context.save(); context.translate(joint.x, joint.y); context.rotate(joint.angle); context.scale(input.facing, 1);
         const width = 42 / 115 * size * .66;
         context.drawImage(images.spine, 65, 210 + index * sliceHeight, 42, sliceHeight,
           -width / 2, -.3, width, joint.length + .6); context.restore();
@@ -236,6 +305,7 @@ export function drawArticulatedTrophyV270(context: CanvasRenderingContext2D, ima
     }
   }
   // Skull neck covers the first vertebral attachment, so no gap opens under motion.
+  context.translate(input.anchor.x, input.anchor.y); context.rotate(angle); context.scale(input.facing, 1);
   context.drawImage(images.skull, source.left, source.top, source.width, source.height,
     -headWidth / 2, -headHeight * .72, headWidth, headHeight);
   context.restore();

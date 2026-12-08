@@ -90,6 +90,7 @@ jobs:
             /app/
             /scripts/
             /tests/
+            /docs/gameplay/acolytes-quetes-loyaute-v2.json
             /package.json
             /package-lock.json
             /tsconfig.json

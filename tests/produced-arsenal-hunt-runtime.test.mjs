@@ -26,6 +26,7 @@ const bundle = await build({
     export { appendHuntBloodV270, createHuntBloodBurstV270 } from "./app/game/systems/huntBloodV270.ts";
     export { triggerHuntFaceCue, bindHunterMask, pulseHunterMask } from "./app/game/huntFacePerformance.ts";
     export { normalizeYautjaEffectsPreferences } from "./app/game/biomaskStealthEffectsV267.ts";
+    export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export { effectiveWeaponStats, effectiveArmorStats, effectiveGearStats, createArsenalRuntime,
       useGearSlot as activateArsenalGearSlot, tickArsenalRuntime, removeGearEffect,
       stepArsenalFieldGadgetsV1 } from "./app/game/systems/arsenal.ts";
@@ -171,6 +172,18 @@ test("the runtime loads only equipped native models, their states and pairs", ()
   const caster = runtime.producedArsenalRuntimeVisuals(appearance, fixture("plasma-caster").loadout);
   assert.ok(caster.some(visual => visual.role === "effect"));
   assert.ok(!caster.some(visual => visual.role === "support"), "an uncalibrated support is not fetched without a rendering use");
+});
+
+test("the actual hunt loader adds only Golden Angel's measured sheath when its sword is carried", () => {
+  const runtime = nativeRuntime();
+  const appearance = { producedArsenalSelections: { sword: "golden-angel-sword" } };
+  const ids = weaponIds => Array.from(runtime.producedArsenalRuntimeVisuals(appearance,
+    { weaponIds, gearIds: [] }), visual => visual.id).sort();
+  assert.deepEqual(ids(["sword"]), ["golden-angel-back-scabbard", "golden-angel-sword-r2"]);
+  assert.deepEqual(ids(["combistick"]), []);
+  const hornhead = runtime.producedArsenalRuntimeVisuals({ producedArsenalSelections: { sword: "hornhead-champion-sword-neca" } },
+    { weaponIds: ["sword"], gearIds: [] });
+  assert.ok(hornhead.every(visual => visual.role !== "sheath"));
 });
 
 test("both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons", () => {

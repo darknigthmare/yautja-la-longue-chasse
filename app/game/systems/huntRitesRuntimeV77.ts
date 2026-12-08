@@ -82,7 +82,7 @@ export function restoreRitesRuntimeV77(raw:unknown,runId:string,missionId:string
       if(!support?.suitable||support.maximumMass<(corpse.massKg??70)||!corpse.hangingAt||options.world&&!carcassFitsSocketV112(actors.find(a=>a.id===corpse.id)!,support,options.world)||
         corpse.hangingAt.x!==support.x||corpse.hangingAt.y!==support.y||
         corpse.x!==support.x||corpse.y!==support.y+CARCASS_HANG_DROP_V112||
-        state.corpses.some(c=>c.id!==corpse.id&&c.supportId===support.id))return null;
+        state.corpses.some(c=>!c.erased&&c.id!==corpse.id&&c.supportId===support.id))return null;
     }
     if(corpse.witnesses.length&&!corpse.marked&&!corpse.flayed&&!corpse.hung)return null;
     for(const id of corpse.witnesses){const actor=actors.find(a=>a.id===id);if(!actor||!actor.active||actor.boss||actor.kind==='beast'||id===corpse.id)return null;}
@@ -174,7 +174,7 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
     corpse.supportId?'La carcasse est déjà suspendue.':(corpse.massKg??70)>170?'Ce corps dépasse la limite de portage de 170 kg.':
       ritePhysicalActionLockedReasonV77(state,corpse,'carry',options));
   const support=(options.supports??[]).filter(s=>s.suitable&&s.maximumMass>=(corpse.massKg??70)&&
-    Math.hypot(s.x-actor.x,s.y-actor.y)<=180&&corpse.y-s.y>=90&&!state.corpses.some(c=>c.id!==corpse.id&&c.supportId===s.id))
+    Math.hypot(s.x-actor.x,s.y-actor.y)<=180&&corpse.y-s.y>=90&&!state.corpses.some(c=>!c.erased&&c.id!==corpse.id&&c.supportId===s.id))
     .sort((a,b)=>Math.hypot(a.x-actor.x,a.y-actor.y)-Math.hypot(b.x-actor.x,b.y-actor.y))[0];
   const canHang=!claimLockedReason&&carrying&&corpse.flayed&&!corpse.supportId&&!!support&&!worksiteLockedReason;
   const parts=anatomyPartsV112(corpse.sourceEnemyId).filter(part=>anatomyPartEligibleV112(part,corpse)).map(part=>{

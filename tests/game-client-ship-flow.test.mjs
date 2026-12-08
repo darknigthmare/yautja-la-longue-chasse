@@ -56,6 +56,7 @@ const dependencies = await build({
     'export { currentSpaceRescueRecoveryR1EH } from "./app/game/systems/spaceRescueRecoveryPresenceR1EH.ts";',
     'export { spaceRescuePlayerPresenceR1EE } from "./app/game/systems/spaceRescuePresenceR1EE.ts";',
     'export { activeSpaceRescuePresenceR1EF } from "./app/game/systems/spaceRescuePresenceR1EF.ts";',
+    'export { companionDepartureOfferV29 } from "./app/game/systems/companionDepartureV29.ts";',
   ].join('\n'), resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts' },
   bundle: true, write: false, format: 'iife', globalName: 'ShipFlowDependencies', platform: 'node', logLevel: 'silent',
 });
@@ -112,6 +113,8 @@ function fixture() {
     nurseryWriteAttemptRef: { current: null },
     pendingSocialWriteRef: { current: null },
     pendingTemporalProgressionRefV1: { current: null },
+    pendingTemporalRouteRefV1: { current: null }, campaignOperationRef: { current: null },
+    gameFocusedV89: true, trophyWorkshop: null, pendingHuntResult: null,
     setPendingTemporalProgressionV1(value) { environment.pendingTemporalProgressionRefV1.current = value; },
     supportServiceDraftRef: { current: null },
     setSupportServiceWriteBlockedV2() {},
@@ -194,6 +197,7 @@ function fixture() {
   environment.clearHuntSession = callback("clearHuntSession", environment);
   environment.reconcileHuntWrite = callback("reconcileHuntWrite", environment);
   environment.persistSocialProgress = callback("persistSocialProgress", environment);
+  environment.companionBriefingActiveV29 = callback("companionBriefingActiveV29", environment);
   environment.flushHuntSupportServiceV2 = callback("flushHuntSupportServiceV2", environment);
   environment.retireArrivalRecovery = callback("retireArrivalRecovery", environment);
   environment.offerUnreadableHuntRecoveryV2 = callback("offerUnreadableHuntRecoveryV2", environment);
@@ -1767,6 +1771,7 @@ function tribunalTransactionFixture() {
           label: rule.label, value: rule.bonus, kind: rule.condition === 'target-scanned-before-strike' ? 'scan' : 'objective' })) : [],
         trophyQuality: outcome === 'success' ? 'elite' : null, kills: 3, secondWindUsed: false,
         harvestEncounterRunV112: session.encounterRun, completedAt: new Date().toISOString(),
+        ...makeRuntimeReports(outcome),
       };
     };
   `, environment);

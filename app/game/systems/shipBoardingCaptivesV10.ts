@@ -2,8 +2,10 @@ import { resolvePlatformMotion, overlapsSolidPlatform } from "./platformCollisio
 import type { PlatformMotionTraceSegmentV13 } from "./platformMotionTraceV13";
 import { stepBoardingCaptiveNavigationV11, blockBoardingCaptiveByHostilesV11 } from "./shipBoardingCaptiveNavigationV11";
 import { isHazardActive, type WorldBlueprint } from "./worldBlueprints";
-import { boardingReturnHazardDamageV7, stepBoardingReturnMotionV7,
+import { BOARDING_RETURN_CLIMB_SPEED_V7, boardingReturnHazardDamageV7, stepBoardingReturnMotionV7,
   type BoardingReturnBodyV7, type BoardingReturnWorldV7 } from "./shipBoardingReturnPhysicsV7";
+import { boardingDeckClimbingV16, planBoardingDeckNavigationV16,
+  stepBoardingDeckIntentV16 } from "./shipBoardingDeckNavigationV16";
 
 /** Authored ORIGINAL encounters only. This is not a claim that a captive
  * exists aboard any film/NECA ship. A class without a contract has NONE.
@@ -134,18 +136,36 @@ export function stepBoardingCaptivesV10(
     if(captive.status==="dead")continue;
     const lastX=captive.x;
     const me=captive.x+captive.width/2,leader=player.x+player.width/2;
-    const dx=captive.status==="freed"?clamp(leader-me-75,-115*dt,115*dt):0;
-    captive.velocityX=dx/dt;
-    if(captive.status==="freed"&&captive.grounded&&Math.abs(dx)>0){
-      const test=resolvePlatformMotion(captive,{x:captive.x+dx,y:captive.y},world.platforms,world.floorY);
-      if(test.hitWall)captive.velocityY=-640;
+    const body={...captive,climbing:boardingDeckClimbingV16(captive,world,
+      BOARDING_RETURN_CLIMB_SPEED_V7.up,BOARDING_RETURN_CLIMB_SPEED_V7.down)};
+    const route=captive.status==="freed"?planBoardingDeckNavigationV16(body,{
+      centerX:leader-75,supportX:leader,feetY:player.y+player.height,
+    },world):null;
+    if(route&&(route.kind==="ladder"||body.climbing)){
+      const step=stepBoardingDeckIntentV16(body,world,dt,route,{
+        speed:115,upSpeed:BOARDING_RETURN_CLIMB_SPEED_V7.up,
+        downSpeed:BOARDING_RETURN_CLIMB_SPEED_V7.down,alignSpeed:130,
+        gravity:1800,maxFallSpeed:1250,
+      }).body;
+      // Copy only the existing archive fields. A native captive never gains
+      // the return adapter's `climbing` property or a hidden waypoint index.
+      captive.x=step.x;captive.y=step.y;captive.velocityY=step.velocityY;
+      captive.velocityX=step.velocityX;captive.grounded=step.grounded;
+    }else{
+      const target=route?.kind==="walk"?route.centerX:leader-75;
+      const dx=captive.status==="freed"?clamp(target-me,-115*dt,115*dt):0;
+      captive.velocityX=dx/dt;
+      if(captive.status==="freed"&&captive.grounded&&Math.abs(dx)>0){
+        const test=resolvePlatformMotion(captive,{x:captive.x+dx,y:captive.y},world.platforms,world.floorY);
+        if(test.hitWall)captive.velocityY=-640;
+      }
+      const vy=Math.min(1250,captive.velocityY+1800*dt);
+      const step=resolvePlatformMotion({...captive,velocityY:vy},
+        {x:clamp(captive.x+dx,0,world.width-captive.width),y:captive.y+vy*dt},
+        world.platforms,world.floorY);
+      captive.x=step.x;captive.y=step.y;captive.velocityY=step.velocityY;
+      captive.velocityX=step.velocityX;captive.grounded=step.grounded;
     }
-    const vy=Math.min(1250,captive.velocityY+1800*dt);
-    const step=resolvePlatformMotion({...captive,velocityY:vy},
-      {x:clamp(captive.x+dx,0,world.width-captive.width),y:captive.y+vy*dt},
-      world.platforms,world.floorY);
-    captive.x=step.x;captive.y=step.y;captive.velocityY=step.velocityY;
-    captive.velocityX=step.velocityX;captive.grounded=step.grounded;
     let damage=0;
     for(const h of world.hazards){
       if(!isHazardActive(h,elapsed)||h.damagePerSecond<=0)continue;

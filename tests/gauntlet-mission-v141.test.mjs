@@ -50,7 +50,7 @@ test("unknown identity cannot inject an arbitrary asset path into active hunt",a
   assert.equal(result,"/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg");
   assert.deepEqual(calls,["/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg"]);
 });
-test("actual 12k-line HuntCanvas preloads per-hunter assets once and preserves battle rigs",()=>{
+test("the real HuntCanvas preloads per-hunter assets once and preserves battle rigs",()=>{
   const runtime=read("app/game/HuntCanvas.tsx");
   const game=read("app/game/GameClient.tsx");
   const preview=read("app/game/HunterRigPreview.tsx");
@@ -91,25 +91,28 @@ test("actual 12k-line HuntCanvas preloads per-hunter assets once and preserves b
   assert.match(runtime,/assets\.hunterWristblades\.blades/);
   assert.match(runtime,/"armFrontLower"/);
   assert.match(preview,/gauntletRigSpriteV139\(rigGauntletId, "base", livery\)/);
-  // Inspect the complete JSX element; unrelated props must not truncate the
-  // frozen mission identity at an arbitrary source-character boundary.
   const gameTree=ts.createSourceFile("GameClient.tsx",game,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-  const huntElements=[];
-  const collectHunts=node=>{
+  const mounts=[];
+  const visitMount=node=>{
     if((ts.isJsxSelfClosingElement(node)||ts.isJsxOpeningElement(node))&&
-      ts.isIdentifier(node.tagName)&&node.tagName.text==="HuntCanvas")huntElements.push(node);
-    ts.forEachChild(node,collectHunts);
+      ts.isIdentifier(node.tagName)&&node.tagName.text==="HuntCanvas")mounts.push(node);
+    ts.forEachChild(node,visitMount);
   };
-  collectHunts(gameTree);
-  assert.equal(huntElements.length,1);
-  const identities=huntElements[0].attributes.properties.filter(prop=>
-    ts.isJsxAttribute(prop)&&prop.name.getText(gameTree)==="gauntletVariantId");
-  assert.equal(identities.length,1);
-  assert.ok(identities[0].initializer&&ts.isJsxExpression(identities[0].initializer));
-  assert.equal(identities[0].initializer.expression?.getText(gameTree),
-    "huntResumePayload?.gauntletVariantId ?? hunterGauntlet.equippedId");
-  // The standalone modular actor renderer owns a separate asset bank. Only
-  // the live hunt component must preload its player's gauntlet exactly once.
+  visitMount(gameTree);
+  assert.equal(mounts.length,1,"The real campaign must mount exactly one HuntCanvas.");
+  const gauntletProps=mounts[0].attributes.properties.filter(node=>
+    ts.isJsxAttribute(node)&&node.name.text==="gauntletVariantId");
+  assert.equal(gauntletProps.length,1,"The mounted hunt must receive its gauntlet identity.");
+  const value=gauntletProps[0].initializer;
+  assert.ok(value&&ts.isJsxExpression(value)&&value.expression&&ts.isBinaryExpression(value.expression));
+  const binding=value.expression;
+  assert.equal(binding.operatorToken.kind,ts.SyntaxKind.QuestionQuestionToken);
+  assert.ok(ts.isPropertyAccessExpression(binding.left)&&binding.left.questionDotToken);
+  assert.equal(binding.left.expression.getText(gameTree),"huntResumePayload");
+  assert.equal(binding.left.name.text,"gauntletVariantId");
+  assert.ok(ts.isPropertyAccessExpression(binding.right));
+  assert.equal(binding.right.expression.getText(gameTree),"hunterGauntlet");
+  assert.equal(binding.right.name.text,"equippedId");
   assert.equal((component.getText(tree).match(/loadGauntletRigPartV141\(/g)||[]).length,1);
   assert.ok(!read("app/game/systems/gauntletMissionVisualV141.ts").includes("damage"));
   assert.ok(!read("app/game/systems/gauntletMissionVisualV141.ts").includes("advanceWarTurnV85"));

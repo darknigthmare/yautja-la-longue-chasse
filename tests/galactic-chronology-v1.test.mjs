@@ -60,7 +60,7 @@ test('historical Scar, Celtic and Chopper can exist early but original memory su
     assert.equal(historic.historicalYoungBloodLoadoutV1(names[i]).weaponIds.length,2);
     assert.ok(!/2004/.test(historic.historicalYoungBloodGateV1(campaign(19),names[i])||''));
     assert.match(historic.historicalYoungBloodGateV1(campaign(20),names[i]),/Bouvetöya|Bouvetøya|2004/);
-    const counterpart=heirs.KNOWN_YOUNG_BLOOD_COMPANIONS_V1.find(x=>x.sourceCharacter===profile.sourceCharacter&&
+    const counterpart=heirs.KNOWN_YOUNG_BLOOD_COMPANIONS_V1.find(x=>x.sourceRosterId===profile.sourceRosterId&&
       x.sourceStatus.startsWith('original-memorial'));
     assert.ok(counterpart);
     assert.match(heirs.knownYoungBloodGateV1(campaign(19),counterpart.id),/encore vivant/);

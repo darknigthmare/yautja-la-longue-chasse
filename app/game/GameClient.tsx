@@ -92,6 +92,8 @@ import HunterOfficialVariantArchiveV181 from "./HunterOfficialVariantArchiveV181
 import HunterOfficialAssemblyPickerV183 from "./HunterOfficialAssemblyPickerV183";
 import { applyHunterOfficialAssemblyV183, officialAssemblyByIdV183 } from "./hunterOfficialAssembliesV183";
 import { applyHunterOfficialVariantV181, officialMaterialAvailableV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
+import { hunterOfficialModularPartV250 } from "./hunterOfficialModularPartsV250";
+import { hunterOfficialNativeBodyTargetV251 } from "./hunterOfficialNativeSelectionV251";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
@@ -1348,7 +1350,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // One shared facing value for armory and customization; the rear is schematic only.
   const previewFacing: 1 | -1 = previewViewV180 === "left" ? -1 : 1;
   const togglePreviewFacing = () => setPreviewViewV180(current => current === "left" ? "right" : "left");
-  const [previewBodyBuildV186, setPreviewBodyBuildV186] = useState(false);
+  const [previewBodyBuildV186, setPreviewBodyBuildV186] = useState(true);
   const [draftChromaticsV114, setDraftChromaticsV114] = useState<HunterChromaticsV113 | null>(null);
   const [draftAppearanceV146, setDraftAppearanceV146] = useState<HunterAppearance | null>(null);
   const [previewGauntletOpen, setPreviewGauntletOpen] = useState(false);
@@ -1386,6 +1388,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     closeWorkshop: () => setTrophyWorkshop(null),
   });
   const medicalStationObserverRefV1 = useRef<PlayerMedicalStationObserverV1 | null>(null);
+  const [medicalStationDisplayV1, setMedicalStationDisplayV1] = useState<{
+    ownerCreatedAt: string; presence: PlayerWorkshopPresenceV1;
+  } | null>(null);
   const registerMedicalStationObserverV1 = useCallback((observer: PlayerMedicalStationObserverV1 | null) => {
     medicalStationObserverRefV1.current = observer;
   }, []);
@@ -2776,6 +2781,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (hubLocation === "deck") return playerShipWorkshopPresenceV1(medicalStationObserverRefV1.current?.() ?? null);
     return { kind: "remote" };
   }, [screen, hubLocation]);
+
+  // Rendering uses the confirmed entry observation; each treatment separately
+  // rechecks the live actor through playerWorkshopPresenceV1 above.
+  const medicalWorkshopDisplayPresenceV1: PlayerWorkshopPresenceV1 = screen !== "medbay" ? { kind: "remote" }
+    : hubLocation === "homeworld" ? playerHomeworldWorkshopPresenceV1(save)
+      : hubLocation === "deck" && medicalStationDisplayV1?.ownerCreatedAt === save.createdAt
+        ? medicalStationDisplayV1.presence : { kind: "remote" };
 
   const commitPlayerProstheticsV1 = useCallback((command: PlayerProstheticsCommandV1) => {
     const current = saveRef.current;
@@ -5159,6 +5171,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Les services du clan sont fermés pendant l’exil. Le dossier de justice est accessible depuis le pont."); return;
       }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez le rite en attente avant de changer d’installation."); return; }
+      setMedicalStationDisplayV1(next === "medbay" && returnScreen === "deck" ? {
+        ownerCreatedAt: saveRef.current.createdAt,
+        presence: playerShipWorkshopPresenceV1(medicalStationObserverRefV1.current?.() ?? null),
+      } : null);
       setHubLocation(returnScreen === "homeworld" ? "homeworld" : returnScreen === "clan-ship" ? "clan-ship" : "deck");
       setStationReturnScreen(returnScreen);
       setOpenedTrophyHallAtPost(next === "trophies" && returnScreen === "deck" && openedAtTrophyPost);
@@ -8286,7 +8302,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             {screen === "medbay" && (hubLocation === "homeworld" || hubLocation === "deck") &&
               <ProstheticsWorkshopPanelV1 state={save.prostheticsV1} ownerCreatedAt={save.createdAt}
                 clanMarks={save.profile.clanMarks} isBadBlood={save.justice.declaration === "bad-blood"}
-                presence={playerWorkshopPresenceV1()} onCommand={commitPlayerProstheticsV1}
+                presence={medicalWorkshopDisplayPresenceV1} onCommand={commitPlayerProstheticsV1}
                 disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt || !!pendingHuntResult || !!save.spaceBoardingResumeV4 || !!save.reserveHuntV1?.active || !!rescuePhysicalActivityRefusalR1EE(save)}
               />}
             {(screen === "training" || hubLocation === "clan-ship") && <ShipHub
@@ -8807,6 +8823,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   })}
                 </ArmorySection>
                 <ConservationPanelV112 inventory={save.inventory} clanMarks={save.profile.clanMarks} atForge
+                  reducedGore={save.settings.reducedGore} reducedMotion={reducedMotionV90}
               gamepadButtons={conservationPadButtonsV112} onClose={menuBack}
                   disabled={settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy} onAction={performConservationActionV112}/>
                 <p>Emport de l’armure : {capacityForArmorV112(save.loadout.armorId).massKg} kg / {capacityForArmorV112(save.loadout.armorId).volumeUnits} volumes. Au maximum : déplacement −32 %, saut −16 %, effort d’escalade +60 %, bruit +80 %. Une partie trop lourde reste sur la proie.</p>
@@ -8998,10 +9015,18 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             <HunterOfficialVariantArchiveV181
               appearance={save.appearance}
               disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
-              onApply={variantId => {
+              onApply={(variantId, arsenalModelId) => {
                 const variant = officialVariantByIdV181(variantId);
                 if (!variant) return;
-                const confirmation = variant.integration === "reference-a-illustrer"
+                const modularPart = hunterOfficialModularPartV250(variantId);
+                const nativeTarget = hunterOfficialNativeBodyTargetV251(saveRef.current.appearance, variant);
+                const confirmation = arsenalModelId
+                  ? "Modèle d’arsenal choisi. Il sera visible quand sa famille sera portée ; inventaire et emport conservés."
+                  : modularPart
+                  ? "Pièce modulaire appliquée. Adaptation à valider, non certifiée 1:1."
+                  : nativeTarget
+                  ? `Pièce appliquée au corps natif « ${nativeTarget.label} ». Couleurs, modèles d’arsenal et emport conservés.`
+                  : variant.integration === "reference-a-illustrer"
                   ? "Référence enregistrée dans la tenue : sprite officiel non intégré."
                   : variant.integration === "etude-materiau-local"
                     ? officialMaterialAvailableV181(saveRef.current.appearance, variant)
@@ -9012,11 +9037,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     : "Module graphique existant sélectionné ; vérification 1:1 encore requise.";
                 const applied = commitCustomizationV146(current => ({
                   ...current,
-                  appearance: applyHunterOfficialVariantV181(current.appearance, variantId),
+                  appearance: applyHunterOfficialVariantV181(current.appearance, variantId, arsenalModelId),
                 }), confirmation);
                 if (!applied) return;
                 setSelectedCatalogueEntryId(null);
-                if (variant.native?.field === "biomaskId") {
+                if (variant.native?.field === "biomaskId" || modularPart?.parts.some(part => part.slot === "mask")) {
                   setPreviewMaskWorn(hunterAppearanceHasMask(saveRef.current.appearance));
                   setPreviewViewV180("right");
                 }
@@ -9065,12 +9090,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     aria-pressed={previewBodyBuildV186}
                     onClick={() => setPreviewBodyBuildV186(current => !current)}>
                     {previewBodyBuildV186
-                      ? "Désactiver l’étude de corpulence"
-                      : "Comparer les corpulences (simulation)"}
+                      ? "Afficher le gabarit source"
+                      : "Afficher les proportions en jeu"}
                   </button>
                   <p style={{ fontSize: ".82rem", opacity: .8, margin: ".35rem auto", maxWidth: "28rem" }}>
-                    Prévisualisation facultative par échelle du rig V3 existant.
-                    Ce n’est pas un nouveau corps 1:1 et ne modifie ni les collisions ni le gameplay.
+                    Le corps et ses équipements suivent ensemble les proportions choisies pour le monde natal.
+                    Les profils signalés comme références attendent encore leurs pièces dédiées.
                   </p>
                 </div>
                 <div className="customization-rig-stage">
@@ -9083,7 +9108,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   /> : <HunterRigPreview
                     className="customization-rig"
                     framing="contain"
-                    previewBodyBuildV186={previewBodyBuildV186}
+                    worldMorphologyV246={previewBodyBuildV186}
                     heavyWearV146={save.customizationV146?.heavyWear}
                     appearance={draftChromaticsV114
                       ? applyBiomaskPigmentV116(draftAppearanceV146 ?? save.appearance, draftChromaticsV114)
@@ -9551,6 +9576,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <PitHonorsPanel owner={save.createdAt} onOpenPit={openPit} />
             </Suspense>
             <ConservationPanelV112 inventory={save.inventory} clanMarks={save.profile.clanMarks}
+              reducedGore={save.settings.reducedGore} reducedMotion={reducedMotionV90}
               gamepadButtons={conservationPadButtonsV112} onClose={menuBack}
               disabled={settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy} onAction={performConservationActionV112}/>
             <TrophyUsageSummaryV147 save={save} />

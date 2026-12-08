@@ -1,0 +1,104 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "scripts/check-restoration-types-20261208.mjs"
+  ],
+  "exitCode": -6,
+  "seconds": 4.65,
+  "peakSampleRssKiB": 705468,
+  "samples": [
+    {
+      "seconds": 0.0,
+      "rssKiB": 8
+    },
+    {
+      "seconds": 0.2,
+      "rssKiB": 68900
+    },
+    {
+      "seconds": 0.4,
+      "rssKiB": 98284
+    },
+    {
+      "seconds": 0.6,
+      "rssKiB": 129624
+    },
+    {
+      "seconds": 0.8,
+      "rssKiB": 161468
+    },
+    {
+      "seconds": 1.01,
+      "rssKiB": 197720
+    },
+    {
+      "seconds": 1.21,
+      "rssKiB": 228980
+    },
+    {
+      "seconds": 1.41,
+      "rssKiB": 254036
+    },
+    {
+      "seconds": 1.61,
+      "rssKiB": 286452
+    },
+    {
+      "seconds": 1.81,
+      "rssKiB": 349108
+    },
+    {
+      "seconds": 2.02,
+      "rssKiB": 379572
+    },
+    {
+      "seconds": 2.22,
+      "rssKiB": 413284
+    },
+    {
+      "seconds": 2.42,
+      "rssKiB": 455768
+    },
+    {
+      "seconds": 2.62,
+      "rssKiB": 520196
+    },
+    {
+      "seconds": 2.82,
+      "rssKiB": 556792
+    },
+    {
+      "seconds": 3.02,
+      "rssKiB": 607420
+    },
+    {
+      "seconds": 3.22,
+      "rssKiB": 616816
+    },
+    {
+      "seconds": 3.42,
+      "rssKiB": 681680
+    },
+    {
+      "seconds": 3.64,
+      "rssKiB": 696452
+    },
+    {
+      "seconds": 3.85,
+      "rssKiB": 705468
+    },
+    {
+      "seconds": 4.05,
+      "rssKiB": 617508
+    },
+    {
+      "seconds": 4.25,
+      "rssKiB": 632848
+    },
+    {
+      "seconds": 4.45,
+      "rssKiB": 632128
+    }
+  ]
+}

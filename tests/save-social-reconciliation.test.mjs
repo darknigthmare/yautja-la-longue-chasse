@@ -6,7 +6,8 @@ import { build, transform } from "esbuild";
 import ts from "typescript";
 
 const bundled = await build({
-  entryPoints: [fileURLToPath(new URL("../app/game/save.ts", import.meta.url))],
+  stdin: { contents: 'export * from "./app/game/save"; export { confirmedMainlineYearV1 } from "./app/game/systems/galacticChronologyV1";',
+    resolveDir: fileURLToPath(new URL("../", import.meta.url)), loader: "ts" },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
 });
 const api = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString("base64")}`);
@@ -180,6 +181,7 @@ assert.ok(ts.isArrowFunction(socialCallback) || ts.isFunctionExpression(socialCa
 const harnessSource = `
 export function mount(initial, api, storage, key) {
   const saveRef = { current: initial };
+  const { confirmedMainlineYearV1 } = api;
   const sessionAliveRef = { current: true };
   let rendered = initial, failure = null, toast = "";
   const useRef = current => ({ current });

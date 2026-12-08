@@ -22,7 +22,7 @@ function productionFunction(name, environment) {
 }
 const bundled = await build({
   stdin: {
-    contents: 'export * from "./app/game/save"; export { settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147"; export * from "./app/game/systems/activeHuntSave"; export * from "./app/game/systems/explorationProgress"; export * from "./app/game/systems/harvestInventoryV112"; export { normalizePlanetInsertionPlan, settleExpeditionOutcome } from "./app/game/systems/planetInsertion"; export { settleCompanionResidenceMission } from "./app/game/systems/companionResidence"; export { isShipId } from "./app/game/shipCatalogue";',
+    contents: 'export { huntCargoWasExtractedV1 } from "./app/game/systems/huntRetreatV1"; export { settlePlayerProstheticsHuntV1 } from "./app/game/systems/playerProstheticsV1"; export { evaluateClanShipAccess } from "./app/game/systems/clanShipOperations"; export { settleCampaignHuntSupportV2 } from "./app/game/huntSupportCampaignV2"; export { settleCampaignFieldSupplyV3 } from "./app/game/fieldSupplyCampaignV3"; export * from "./app/game/save"; export { settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147"; export * from "./app/game/systems/activeHuntSave"; export * from "./app/game/systems/explorationProgress"; export * from "./app/game/systems/harvestInventoryV112"; export { normalizePlanetInsertionPlan, settleExpeditionOutcome } from "./app/game/systems/planetInsertion"; export { settleCompanionResidenceMission } from "./app/game/systems/companionResidence"; export { isShipId } from "./app/game/shipCatalogue";',
     resolveDir: process.cwd(), loader: "ts",
   },
   bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent",
@@ -66,6 +66,7 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     configuration: {}, lastPersisted: null, lastAttempted: null,
   };
   const environment = {
+    ...real,
     sessionAliveRef: { current: true },
     pendingTrophyCommitRef: { current: null },
     // Adult campaign fixture has no uncertain nursery transaction.
@@ -73,7 +74,7 @@ function fixture({ missionId = "jungle-vey", inheritedProgress } = {}) {
     pendingSocialWriteRef: { current: null },
     setNurseryPersistenceError() {},
     save: first, saveRef: { current: first }, activeHuntSessionRef: { current: session },
-    activeHuntWriteFailureRef: { current: null }, missionSettlementRef: { current: false }, pendingTerminalRunRef: { current: null },
+    activeHuntWriteFailureRef: { current: null }, missionSettlementRef: { current: false }, pendingTerminalRunRef: { current: null }, pendingTerminalWriteAttemptRef: { current: null },
     mergeExplorationProgress: real.mergeExplorationProgress,
     explorationForMission: real.explorationForMission,
     isExplorationMission: real.isExplorationMission,

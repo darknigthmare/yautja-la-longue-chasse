@@ -1026,7 +1026,11 @@
       ],
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 548,
+        "y": 32
+      }
     },
     {
       "id": "exiled-hook-war-club-phg",
@@ -9431,6 +9435,230 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-1",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-1.png",
+      "width": 69,
+      "height": 722,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 68,
+        "height": 721
+      },
+      "pivot": {
+        "x": 34.5,
+        "y": 361.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 180,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "f3c6d5929515b8bdf7033d60381b50e49d21056b1a295dc70338a5c3a63e026a",
+      "bytes": 68277,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-2",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-2.png",
+      "width": 71,
+      "height": 785,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 69,
+        "height": 783
+      },
+      "pivot": {
+        "x": 35.5,
+        "y": 392.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 180,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "7b8c801f8f0cfe8f80b9bb3fc2ed3393e5ad8df31f365a6d01635c3bc5a005e7",
+      "bytes": 58669,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-3",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-3.png",
+      "width": 152,
+      "height": 154,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 150,
+        "height": 153
+      },
+      "pivot": {
+        "x": 76.0,
+        "y": 77.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 57,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "cb1e5e831c834fe487951dfec39468ed50d37dd2043bf265910c96a66cd3fe7a",
+      "bytes": 44930,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-4",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-4.png",
+      "width": 165,
+      "height": 109,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 163,
+        "height": 107
+      },
+      "pivot": {
+        "x": 41.25,
+        "y": 67.58
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 77,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "7929a88dc5d3f2fd1fd7a4777f5a03779900108113ecf27fcc9dc288a89162da",
+      "bytes": 20635,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 156.75,
+        "y": 19.62
+      }
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-5",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png",
+      "width": 60,
+      "height": 199,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 60,
+        "height": 197
+      },
+      "pivot": {
+        "x": 33.0,
+        "y": 17.91
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 110,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "6c4642540a45e13fcee191e59bf35b74599813602fe59e545f844a93591c01ff",
+      "bytes": 20835,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-6",
+      "src": "/assets/produced-arsenal/user-observations-bone-crown-weapon-6.png",
+      "width": 88,
+      "height": 119,
+      "bounds": {
+        "x": 1,
+        "y": 2,
+        "width": 86,
+        "height": 116
+      },
+      "pivot": {
+        "x": 40.480000000000004,
+        "y": 109.48
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 161,
+          "y": 126
+        },
+        "longSideRigPx": 68,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "1042703ce3110b0b61d9715746bc6b3ec953b5f0bd9282b5f2178f9140a262b5",
+      "bytes": 21726,
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 34.32,
+        "y": 40.46
+      }
     }
   ],
   "entries": [
@@ -15802,6 +16030,198 @@
       ],
       "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
       "note": "Trois surfaces visibles fixes : doublure et cuff, renfort de gauche dans l’image, plaque extérieure de droite. Projection trois-quarts conservée. Le côté anatomique et les surfaces masquées restent inconnus ; aucune charnière, course, écran, lame ou capacité canonique ne sont inférés. Aucun alias avec le detonator Feral, dont l’identité commune n’est pas prouvée. Tous les pixels du master sont conservés, y compris les résidus alpha 1 aux bords : bornes alpha > 0 [0,0,1040,1462], alpha > 1 [70,48,1012,1418] en coordonnées left/top/right/bottom exclusives. Le pivot et l’échelle de rig sont des placements de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-1",
+      "label": "Arme d’hast à deux lames courbes · Couronne osseuse — référence fournie",
+      "family": "polearm",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-2",
+      "label": "Lance à deux pointes · Couronne osseuse — référence fournie",
+      "family": "combistick",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-3",
+      "label": "Disque à lames et prise centrale · Couronne osseuse — référence fournie",
+      "family": "smart-disc",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "smart-disc"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-4",
+      "label": "Arme de poing courbe · Couronne osseuse — référence fournie",
+      "family": "spear-gun",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "spear-gun"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-4",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-4",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-5",
+      "label": "Trois longues lames de poignet · Couronne osseuse — référence fournie",
+      "family": "wristblades",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-5",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-5",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-observations-bone-crown-weapon-6",
+      "label": "Dispositif cylindrique d’épaule · Couronne osseuse — référence fournie",
+      "family": "plasma-caster",
+      "character": "Couronne osseuse — référence fournie",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-observations-bone-crown-weapon-6",
+      "visuals": [
+        {
+          "assetId": "user-observations-bone-crown-weapon-6",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "emissary2-neca-rifle-view",
+      "label": "Emissary #2 — fusil, vue NECA",
+      "family": "firearm",
+      "character": "emissary2",
+      "binding": {
+        "kind": "weapon",
+        "id": "rifle"
+      },
+      "referenceIds": [
+        "v183-emissary2-arme-emissary-2-rifle"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-emissary-2/",
+        "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-emissary-predator-3"
+      ],
+      "defaultAssetId": "emissary2-rifle-packout-view-neca",
+      "visuals": [
+        {
+          "assetId": "emissary2-rifle-packout-view-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "explicit-cosmetic-view",
+      "note": "Choix cosmétique explicite de la vue du fusil fournie avec Emissary #2. Le groupe historique #1/#2 conserve son image #1 et sa vue alternative #2 ; ce choix ne déclare pas une arme physique différente, ne crée aucune famille d’inventaire et conserve le déblocage ainsi que les statistiques du rifle existant. Placement de travail, fidélité 1:1 non certifiée.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

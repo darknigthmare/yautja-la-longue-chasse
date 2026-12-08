@@ -174,7 +174,7 @@ export function startHuntRiteV77(state:RitesOfHuntV77,corpseId:string,action:Hun
   const specimen=part?makeAnatomySpecimenV112(state.runId,corpse.id,corpse.sourceEnemyId,action,corpse.integrity??100,corpse.analyzed):null;
   if(specimen&&context.acceptSpecimen?.(specimen)!==true)return result(state,false,'Emport plein ; la partie reste sur le corps. Dépose une prise avant de recommencer.');
   const support=options.supportId?context.supports.find(s=>s.id===options.supportId):null;
-  if(action==='hang'&&(!corpse.flayed||state.carryingCorpseId!==corpse.id||!support?.suitable||support.maximumMass<(corpse.massKg??70)||state.corpses.some(c=>c.id!==corpse.id&&c.supportId===support.id)||distance(support,context.actor)>180||corpse.y-support.y<90||context.grounded===false||context.climbing===true))
+  if(action==='hang'&&(!corpse.flayed||state.carryingCorpseId!==corpse.id||!support?.suitable||support.maximumMass<(corpse.massKg??70)||state.corpses.some(c=>!c.erased&&c.id!==corpse.id&&c.supportId===support.id)||distance(support,context.actor)>180||corpse.y-support.y<90||context.grounded===false||context.climbing===true))
     return result(state,false,'La suspension exige un rite terminé et un véritable appui élevé à portée.');
   return result({...state,operation:{corpseId,action,elapsed:0,startHealth:context.health,supportId:action==='hang'?support!.id:null,
     confirmedDishonor:options.confirmDishonor===true}},true,'Le geste prend du temps ; la chasse continue autour de toi.');
@@ -195,7 +195,7 @@ export function stepHuntRiteV77(state:RitesOfHuntV77,delta:number,context:RiteLi
     ||(['flay','hang'].includes(operation.action)||operation.action.startsWith('harvest-'))&&(context.grounded===false||context.climbing===true)
     ||(operation.action==='flay'||operation.action.startsWith('harvest-'))&&!context.flayingToolOwned
     ||operation.action==='hang'&&(!support?.suitable||support.maximumMass<(corpse.massKg??70)||state.carryingCorpseId!==corpse.id||
-      distance(support,context.actor)>180||state.corpses.some(c=>c.id!==corpse.id&&c.supportId===support.id)))
+      distance(support,context.actor)>180||state.corpses.some(c=>!c.erased&&c.id!==corpse.id&&c.supportId===support.id)))
     return result({...next,operation:null},false,'Rite interrompu : aucune completion, aucune récompense.');
   const livePart=anatomyPartV112(corpse.sourceEnemyId,operation.action);
   if(operation.action==='harvest-skull'&&(!livePart||!proof.active||proof.sourceEnemyId!==corpse.sourceEnemyId||
@@ -211,7 +211,13 @@ export function stepHuntRiteV77(state:RitesOfHuntV77,delta:number,context:RiteLi
   if(operation.action==='analyze')changed.analyzed=true;
   if(operation.action==='mark')changed.marked=true;
   if(operation.action==='flay')changed.flayed=true;
-  if(operation.action==='erase')changed.erased=true;
+  if(operation.action==='erase'){
+    changed.erased=true;
+    // The historical hang keeps its receipt and witnesses. Removing the body
+    // releases the present socket instead of leaving an invisible occupant.
+    if(changed.supportId)changed.hung=true;
+    changed.supportId=null;changed.hangingAt=null;
+  }
   if(operation.action==='hang'){changed.supportId=support!.id;changed.hangingAt={x:support!.x,y:support!.y};changed.x=support!.x;changed.y=support!.y+CARCASS_HANG_DROP_V112;changed.hung=true;changed.suspendedAtV270=next.elapsed;}
   const part=anatomyPartV112(corpse.sourceEnemyId,operation.action);
   const specimen=part?makeAnatomySpecimenV112(state.runId,corpse.id,corpse.sourceEnemyId,operation.action,corpse.integrity??100,corpse.analyzed):null;
@@ -277,5 +283,12 @@ export function normalizeRitesOfHuntV77(raw:unknown,runId:string,missionId:strin
       if(!part||!anatomyPartEligibleV112(part,corpse)||corpse.erased||s.carryingCorpseId||s.completedEventIds.includes(o.action+':'+corpse.id))return null;
     }
   }
-  return JSON.parse(JSON.stringify(s)) as RitesOfHuntV77;
+  const restored=JSON.parse(JSON.stringify(s)) as RitesOfHuntV77;
+  // Only after every identity/receipt/shape check above: older valid saves
+  // retained their physical attachment after erase. Normalize that stale
+  // occupancy without deleting the actual hang history or mutating the input.
+  for(const corpse of restored.corpses)if(corpse.erased&&corpse.supportId){
+    corpse.hung=true;corpse.supportId=null;corpse.hangingAt=null;
+  }
+  return restored;
 }

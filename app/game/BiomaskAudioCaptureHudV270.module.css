@@ -5,19 +5,23 @@
 .channel { text-transform: uppercase; }
 .clock { font: .7rem ui-monospace, monospace; color: #d98780; font-variant-numeric: tabular-nums; min-width: 6rem; text-align: right; }
 .band { display: block; width: 100%; height: auto; overflow: visible; }
-.brackets, .glyph, .baseline, .trace, .cursor, .grid, .footerMarks { fill: none; vector-effect: non-scaling-stroke; }
+.brackets, .glyph, .baseline, .trace, .cursor, .grid, .footerMarks, .progressRail, .lock { fill: none; vector-effect: non-scaling-stroke; }
 .brackets { stroke: var(--signal-dim); stroke-width: 1; }
-.glyph { stroke: var(--signal); stroke-width: 1.7; stroke-linecap: square; }
+.glyph { stroke: var(--signal-dim); stroke-width: 1.7; stroke-linecap: square; }
+.glyph[data-active="true"] { stroke: #ff8473; }
 .grid { stroke: #f1484215; stroke-width: .8; }
 .baseline { stroke: #f0504566; stroke-width: .7; }
 .trace { stroke: var(--signal-dim); stroke-width: 2.2; stroke-linecap: square; }
 .trace[data-lit="true"] { stroke: var(--signal); filter: drop-shadow(0 0 2px #e8241980); }
 .cursor { stroke: #ffd5c8; stroke-width: 1; opacity: .8; }
 .footerMarks { stroke: #ff695c; stroke-width: 1.2; opacity: .6; }
+.progressRail { stroke: #ffb49a; stroke-width: 1.7; }
+.lock { stroke: #ffb49a; stroke-width: 1.25; }
 .hud footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .3rem .6rem; font-size: .72rem; color: #de958a; }
 .hud footer > :last-child { font: .63rem ui-monospace, monospace; letter-spacing: .14em; }
 .hud[data-biomask-audio-phase="stored"] { border-color: #db5e50; }
 .hud[data-biomask-audio-phase="paused"], .hud[data-biomask-audio-phase="interrupted"] { --signal: #c97b70; --signal-dim: #774840; }
+.hud[data-biomask-audio-phase="buffering"], .hud[data-biomask-audio-phase="seeking"] { --signal: #c99470; --signal-dim: #806048; }
 @media (max-width: 480px) { .hud { padding-inline: .5rem; } .clock { font-size: .63rem; min-width: auto; } .readout { font-size: .66rem; } }
 @media (prefers-reduced-motion: reduce) { .trace[data-lit="true"] { filter: none; } }
-@media (forced-colors: active) { .hud { border: 1px solid CanvasText; background: Canvas; color: CanvasText; } .hud::before { display: none; } .readout strong, .clock, .hud footer { color: CanvasText; } .trace, .glyph, .brackets, .baseline, .footerMarks { stroke: CanvasText; filter: none; } .cursor { stroke: Highlight; } }
+@media (forced-colors: active) { .hud { border: 1px solid CanvasText; background: Canvas; color: CanvasText; } .hud::before { display: none; } .readout strong, .clock, .hud footer { color: CanvasText; } .trace, .trace[data-lit="true"], .glyph, .glyph[data-active="true"], .brackets, .baseline, .footerMarks { stroke: CanvasText; filter: none; } .cursor, .progressRail, .lock { stroke: Highlight; } }

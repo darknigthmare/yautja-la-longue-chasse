@@ -38,7 +38,6 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
   const audio = useRef<HTMLAudioElement>(null);
   const [selected, setSelected] = useState<CongoVoice>(CONGO_VOICES[0]);
   const [output, setOutput] = useState<CongoOutput>("voix");
-  const [playing, setPlaying] = useState(false);
   const [error, setError] = useState(false);
   const [session, setSession] = useState<VoiceSession | null>(null);
   const currentSession = useRef<VoiceSession | null>(null);
@@ -49,7 +48,8 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
   const hasSelection = recorded.includes(selected);
   const imitationDone = view.completed.includes("imitation");
   const unavailable = session?.unavailable ?? [];
-  const playbackActive = session?.intent === "playback" && playing;
+  const activeMedia = media === "playing" || media === "loading" || media === "buffering" || media === "seeking";
+  const playbackActive = session?.intent === "playback" && activeMedia;
 
   useEffect(() => {
     const player = audio.current;
@@ -72,7 +72,6 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
   function stop() {
     stopped.current = true;
     audio.current?.pause();
-    setPlaying(false);
     setMedia("stopped");
     setError(false);
   }
@@ -85,7 +84,6 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
     setSession(next);
     if (next.intent === "capture") setSelected(next.queue[next.index]);
     setError(false);
-    setPlaying(false);
     player.volume = Number.isFinite(volume) ? Math.max(0, Math.min(volume, 1)) : 0;
     if (!resume) player.src = sourceFor(next);
     if (blocked || document.hidden) { setMedia("paused"); return; }
@@ -116,9 +114,8 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
   }));
 
   function mediaEnded() {
-    setPlaying(false);
     const current = currentSession.current;
-    if (!current || stopped.current) return;
+    if (!current || stopped.current || !audio.current?.ended || audio.current.getAttribute("src") !== sourceFor(current)) return;
     if (current.intent === "capture" && current.index + 1 < current.queue.length) {
       playSession({ ...current, index: current.index + 1 });
     } else setMedia("ended");
@@ -138,9 +135,30 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
       currentSession.current = failed;
       setSession(failed);
       setError(true);
-      setPlaying(false);
       setMedia("failed");
     }
+  }
+
+  function waitingForMedia(seeking = false) {
+    const player = audio.current;
+    const current = currentSession.current;
+    if (!player || !current || stopped.current || player.error || player.ended || player.getAttribute("src") !== sourceFor(current)) return;
+    if (player.paused || blocked || document.hidden) { setMedia("paused"); return; }
+    if (seeking || player.seeking) { setMedia("seeking"); return; }
+    // The first wait belongs to acquisition. A later shortage preserves the
+    // active session and its position; it is not an unavailable/failed clip.
+    setMedia(previous => previous === "loading" && player.currentTime === 0 ? "loading" : "buffering");
+  }
+
+  function resumeMediaState() {
+    const player = audio.current;
+    const current = currentSession.current;
+    if (!player || !current || stopped.current || player.error || player.ended || player.getAttribute("src") !== sourceFor(current)) return;
+    if (blocked || document.hidden) { player.pause(); setMedia("paused"); return; }
+    if (player.paused) { setMedia("paused"); return; }
+    if (player.seeking) { setMedia("seeking"); return; }
+    if (player.readyState >= 3) setMedia("playing");
+    else waitingForMedia();
   }
 
   return <section className={styles.bank} aria-labelledby={group + "-title"} data-earth-voice>
@@ -154,10 +172,10 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
       {unavailable.length === 1 ? "Extrait indisponible" : "Extraits indisponibles"} : {CONGO_VOICES.filter(voice => unavailable.includes(voice.id)).map(voice => voice.title).join(", ")}.
       {" "}Les transcriptions et la mémoire enregistrée restent disponibles.
     </p>}
-    {session?.intent === "capture" && (media === "playing" || media === "loading" || media === "paused") && <div className={styles.captureControls}>
+    {session?.intent === "capture" && (activeMedia || media === "paused") && <div className={styles.captureControls}>
       {media === "paused" && <button type="button" className="ghost-button" disabled={blocked}
         onClick={() => playSession(session, true)}>Reprendre l’écoute</button>}
-      {media === "playing" && <button type="button" className="ghost-button" disabled={blocked}
+      {activeMedia && <button type="button" className="ghost-button" disabled={blocked}
         onClick={() => audio.current?.pause()}>Mettre l’écoute en pause</button>}
       <button type="button" className="ghost-button" disabled={blocked} onClick={stop}>Interrompre l’écoute</button>
     </div>}
@@ -188,17 +206,12 @@ const EarthCongoVoiceBank = forwardRef<EarthCongoVoiceBankHandle, {
         }}>Imiter au camp A</button>}
       {error && <span role="status">Lecture audio indisponible. La transcription reste accessible.</span>}
     </div>}
-    <audio ref={audio} preload="none" data-earth-voice-audio onPlaying={() => {
-      if (stopped.current || !currentSession.current) return;
-      if (blocked || document.hidden) { audio.current?.pause(); setPlaying(false); setMedia("paused"); return; }
-      if (!audio.current?.paused && !audio.current?.error) { setPlaying(true); setMedia("playing"); }
-    }} onPause={() => {
-      if (audio.current?.paused && !audio.current?.ended && !audio.current?.error && !stopped.current) { setPlaying(false); setMedia("paused"); }
-    }} onSeeked={() => {
-      if (!stopped.current && audio.current?.paused && !audio.current?.ended && !audio.current?.error) {
-        setPlaying(false); setMedia("paused");
-      }
-    }} onEnded={mediaEnded} onError={() => { if (audio.current?.error) mediaFailed(); }} />
+    <audio ref={audio} preload="none" data-earth-voice-audio onPlaying={resumeMediaState}
+      onWaiting={() => waitingForMedia()} onSeeking={() => waitingForMedia(true)}
+      onStalled={() => { if (audio.current && audio.current.readyState < 3) waitingForMedia(); }}
+      onPause={() => {
+        if (audio.current?.paused && !audio.current?.ended && !audio.current?.error && !stopped.current) setMedia("paused");
+      }} onSeeked={resumeMediaState} onEnded={mediaEnded} onError={() => { if (audio.current?.error) mediaFailed(); }} />
   </section>;
 });
 

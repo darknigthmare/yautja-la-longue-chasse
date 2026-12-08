@@ -130,7 +130,7 @@ export function createBoardingResultFixtureV15(
     ...(crew ? { boardingCrewWitnessV6: crew,
       boardingCrewOutcomeV6: boardingCrewOutcomeV6(crew, crew.members.map(member => ({
         id: member.id, at: authored.level.world.width - member.x, health: member.health,
-        maxHealth: member.maxHealth, order: member.order, status: safe ? "embarked" : "left-behind",
+        maxHealth: member.maxHealth, order: member.order === "hold" ? "hold" as const : "follow" as const, status: safe ? "embarked" : "left-behind",
       })), safe) } : {}),
     ...(captives ? { boardingCaptivesWitnessV10: captives,
       boardingCaptivesOutcomeV10: boardingCaptivesOutcomeV10(captives, captives.actors.map(actor => ({

@@ -9,6 +9,7 @@ import { prepareShipBoardingNativeCheckpointV14 } from "../../app/game/systems/s
 import { prepareSpaceTravelContactSettlementV15 } from "../../app/game/systems/shipBoardingCampaignSettlementV15";
 import { captureShipBoardingNativeResumeV14, type BoardingNativeConfigurationV14, type ShipBoardingNativeResumeV14 } from "../../app/game/systems/shipBoardingNativeResumeV14";
 import type { BoardingNativeActorsV13, BoardingNativeSessionV13 } from "../../app/game/systems/shipBoardingNativeSessionV13";
+import { settleBoardingSupportV14, type BoardingNativeTerminalSupportsV14 } from "../../app/game/systems/shipBoardingSupportCampaignV14";
 import type { BoardingApproachV2 } from "../../app/game/systems/shipBoardingResolutionV2";
 import { actSpaceRoutesV159, pendingSpaceIncidentV159, spacePersonalShipV159 } from "../../app/game/systems/spaceRoutesV159";
 import { pendingSpaceTravelContactV1 } from "../../app/game/systems/spaceTravelBoardingV1";
@@ -233,7 +234,7 @@ const qa = {
     qa.routeSamples.push({ action: action.kind, accepted: written?.accepted === true, message: next.message, primaryWrites });
     return written?.accepted === true;
   },
-  retryOutcome(result: ShipBoardingResultV1) { return settle(result, false); },
+  retryOutcome(result: ShipBoardingResultV1) { return settle(result, undefined, false); },
 };
 window.addEventListener("storage", event => {
   if (event.storageArea === localStorage && event.key === saveKey)
@@ -242,12 +243,16 @@ window.addEventListener("storage", event => {
 (window as unknown as { __HUNT_QA_EXPOSE__: boolean; qa: typeof qa }).__HUNT_QA_EXPOSE__ = true;
 (window as unknown as { qa: typeof qa }).qa = qa;
 
-function settle(outcome: ShipBoardingResultV1, includeNative = true) {
+function settle(outcome: ShipBoardingResultV1, reports?: BoardingNativeTerminalSupportsV14, includeNative = true) {
   const native = includeNative && liveCanvas()?.__huntQaState ? qa.observe() : null;
   const prepared = prepareSpaceTravelContactSettlementV15(currentSave,
     { kind: "boarding", contactId: contact.contactId, tripId: contact.tripId, result: outcome }, contact);
-  const result = prepared.accepted ? commit(prepared.patch) : { accepted: false, failure: "owner-refused", reconciled: false };
-  qa.terminalSamples.push({ result: clone(outcome), ...result, primaryWrites, native, message: prepared.message });
+  const support = currentSave.spaceBoardingResumeV4?.version === 3
+    ? settleBoardingSupportV14(currentSave, contact, currentSave.spaceBoardingResumeV4.configuration, outcome, reports)
+    : { ok: true, patch: {}, message: "" };
+  const result = prepared.accepted && support.ok ? commit({ ...prepared.patch, ...support.patch })
+    : { accepted: false, failure: "owner-refused", reconciled: false };
+  qa.terminalSamples.push({ result: clone(outcome), ...result, primaryWrites, native, message: support.ok ? prepared.message : support.message });
   if (result.accepted) qa.latest = null;
   return result.accepted;
 }
@@ -294,7 +299,7 @@ function Fixture() {
         <ul>{summary.roster?.members.map(member => <li key={member.id}>{member.id} : {member.availability}</li>)}</ul>
         {scenario === "peer" && <><button type="button" data-qa-peer-settle onClick={() => {
           if (!peerReceipt) throw new Error("The peer requires the actual native result");
-          settle(peerReceipt, false); refresh(value => value + 1);
+          settle(peerReceipt, undefined, false); refresh(value => value + 1);
         }}>Enregistrer le retour dans la campagne</button>
           <button type="button" data-qa-peer-route disabled={!!summary.pending || !!summary.checkpoint} onClick={() => {
             qa.continueRoute(); refresh(value => value + 1);

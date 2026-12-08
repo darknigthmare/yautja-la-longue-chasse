@@ -110,7 +110,7 @@ function Fixture() {
         onCommand={command => { const result = actMobility(current.current, command); if (result.accepted && result.state) replace({ ...current.current, mobilityV1: result.state, profile: { ...current.current.profile, clanMarks: result.clanMarks } }); return result; }}
         onMountCommand={command => { const result = actMountsV153(current.current, command); if (result.accepted && result.state) replace({ ...current.current, mountsV153: result.state, profile: { ...current.current.profile, clanMarks: result.clanMarks } }); return result; }}
         openWorld={{ companions: traversalCompanionsV236(save), expeditions: save.homeworld.expeditions as Readonly<Record<string, unknown>>, wilds: save.homeworldWildsV229,
-          onEnterRegion: () => false, onTraversalReturnV236: (_exit, checkpoint, regionId) => {
+          onEnterRegion: () => ({ status: 'gate-refused', message: 'Entrée régionale désactivée dans cette recette.' }), onTraversalReturnV236: (_exit, checkpoint, regionId) => {
             if (regionId || !ownsTraversalCheckpointV236(checkpoint)) return { accepted: false, lines: ['Relevé de recette sans propriété.'] };
             const result = planTraversalReturnV236(current.current, checkpoint);
             if (result.accepted && result.update) replace({ ...current.current, ...result.update });

@@ -93,7 +93,6 @@ export default function ClanChroniclePanel({
   onMaskCeremony?: (gestures: readonly QuatzaMaskCeremonyGesture[]) => QuatzaMaskCeremonyResult;
 }) {
   const [section, setSection] = useState<"journey" | "worlds" | "humans" | "companions">("journey");
-  const [query, setQuery] = useState("");
   const [activeRite, setCampaignRite] = useState<"mentoring" | "passage" | "assembly" | "mastery" | "quatza-triad" | "quatza-solo" | "mask-ceremony" | "blooded-temple" | "elite-recognition" | "elite-clan-rites" | null>(null);
   const proofs = elderAssemblyProofs(save);
   const triadAvailable = !!onQuatzaCommand && (!!save.quatzaRij?.expeditions.triad || canEnterQuatza(save, 'triad'));
@@ -107,10 +106,6 @@ export default function ClanChroniclePanel({
   const rankDossier = useMemo(() => rankRiteDossierV168(save), [save]);
   const narrativeRank = getChronicleRank(chronicle) ?? "youngling";
   const legacyRiteOrder = chronicleUsesLegacyRiteOrder(chronicle);
-  const results = useMemo(() => {
-    const search = fold(query.trim());
-    return concepts.entries.filter(entry => fold(`${entry.id} ${entry.profile} ${entry.weapon}`).includes(search));
-  }, [query]);
   return <section className={styles.panel} aria-labelledby="chronicle-title" data-clan-chronicle="design-v37" data-chronicle-write-policy="read-only">
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>LA LONGUE CHASSE · DOSSIER V37</p><h2 id="chronicle-title">De la nurserie aux étoiles</h2></div>

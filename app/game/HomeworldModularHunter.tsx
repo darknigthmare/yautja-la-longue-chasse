@@ -20,6 +20,8 @@ import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV13
 import { hunterBodyPartColorV62, hunterBodyPartClipCssV62 } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_STRANDS_V63, solveHunterDreadsV63, solveHunterSideDreadsV145 } from "./hunterDreadsV63";
 import { solveHunterRig } from "./hunterRig";
+import { homeworldRigMotionV1 } from "./homeworldRigMotionV1";
+import { hunterWorldMorphologyV1, scaleHunterGroundPlacementV1 } from "./hunterWorldMorphologyV1";
 import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
 import { hunterNativeAccessoryForSource, hunterNativeAccessoryTransform } from "./hunterNativeAccessories";
 
@@ -75,10 +77,14 @@ export function homeworldArmorSlotsV114(
 }
 
 /** Modular body bitmaps with constrained strand motion; not a full body sheet. */
-export default function HomeworldModularHunter({ morphId, dreadStyleId, className, appearance: appearanceProp, style, motionPhase = 0, speed = 0, dreadAngles, showArmor = false, armorId = "hunter", hasWristblades = false, weaponIds, gearIds = [], gauntletVariantId = "jungle-hunter", clanNpcId }: {
+export default function HomeworldModularHunter({ morphId, dreadStyleId, className, appearance: appearanceProp, style, motionPhase = 0, speed = 0, dreadAngles, showArmor = false, armorId = "hunter", hasWristblades = false, weaponIds, gearIds = [], gauntletVariantId = "jungle-hunter", clanNpcId, animated = false, reducedMotion = false, distanceWorld, worldMorphology = false, motionActorId }: {
   morphId: HunterBodyMorphId; dreadStyleId: DreadStyleId; className?: string;
   style?: CSSProperties;
   motionPhase?: number; speed?: number;
+  /** Scene-owned motion; static anatomical selectors keep their lightweight composition. */
+  animated?: boolean; reducedMotion?: boolean; distanceWorld?: number; worldMorphology?: boolean;
+  /** Independent idle timing without applying the player's clan palette. */
+  motionActorId?: string;
   dreadAngles?: readonly number[];
   /** Only the playable Homeworld character enables this: anatomical chooser remains unobscured. */
   showArmor?: boolean;
@@ -89,7 +95,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
   /** Wrist computer identity worn on the front forearm; same V139 shells as the rig. */
   gauntletVariantId?: string;
   appearance?: Pick<HunterAppearance, "skinId" | "dreadTintId" | "headStyleId"> &
-    Partial<Pick<HunterAppearance, "armorStyleId" | "armorPlateStyles" | "armorTintId" | "chromaticsV113" | "presetId" | "biomaskId" | "piecesV146" | "lightsV146" | "skinPatternIdV146" | "userVariant" | "producedArsenalSelections">>;
+    Partial<HunterAppearance>;
   /** V146: a member of the player's clan; wears the clan palette with a small personal variation. */
   clanNpcId?: string;
 }) {
@@ -104,7 +110,7 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
   const userVariant = normalizeUserHunterVariant(appearance?.userVariant);
   // Gameplay callers already pass their saved loadout. Keep the lightweight
   // anatomical/NPC inspection path when no explicit worn kit was supplied.
-  const usesEquippedRig = !!userVariant || showArmor && (weaponIds !== undefined || gearIds.length > 0);
+  const usesEquippedRig = animated || !!userVariant || showArmor && (weaponIds !== undefined || gearIds.length > 0);
   const { piecesV146, lightsV146 } = appearanceProp ?? {};
   const gauntletSprites = useMemo(() => {
     if (!showArmor || usesEquippedRig) return null;
@@ -124,16 +130,24 @@ export default function HomeworldModularHunter({ morphId, dreadStyleId, classNam
       armorStyleId: "classic", armorTintId: "bronze", trophyAdornmentId: "none", laserColorId: "crimson",
       ...appearance,
     };
-    const equipped = <HunterRigPreview appearance={rigAppearance} armorId={armorId}
+    const motion = homeworldRigMotionV1({ seconds: motionPhase, speed, distanceWorld,
+      actorId: motionActorId ?? clanNpcId, morphId, reducedMotion });
+    const worldBody = worldMorphology ? hunterWorldMorphologyV1(rigAppearance) : null;
+    const equipped = <HunterRigPreview appearance={rigAppearance} armorId={armorId} showNativeArmor={showArmor}
         weaponIds={showArmor ? weaponIds ?? (hasWristblades ? ["wristblades"] : []) : []}
         gearIds={showArmor ? gearIds : []} gauntletVariantId={gauntletVariantId}
-        pose={speed > 5 ? "run" : "idle"} phase={speed > 5 ? motionPhase : 0} speed={speed}
+        pose={animated ? motion.pose : speed > 5 ? "run" : "idle"}
+        phase={animated ? motion.phase : speed > 5 ? motionPhase : 0} speed={reducedMotion ? 0 : speed}
+        rigFrame={animated ? solveHunterRig(motion) : undefined}
+        rigFrameSource="locomotion"
         dreadAngles={dreadAngles}
         size="100%" style={{ position: "absolute", inset: 0, width: "100%", height: "100%" }} />;
-    return <span className={className} style={style} data-modular-homeworld-character data-body-morph={morphId}
-      data-modular-status={userVariant ? "user-variant-rig" : "native-equipped-rig"} aria-hidden="true">
+    return <span className={className} style={worldMorphology ? scaleHunterGroundPlacementV1(style, rigAppearance) : style} data-modular-homeworld-character data-body-morph={morphId}
+      data-modular-status={userVariant ? "user-variant-rig" : animated && !showArmor ? "native-animated-body" : "native-equipped-rig"}
+      data-homeworld-rig-motion={animated ? motion.pose : undefined} aria-hidden="true">
       {userVariant ? equipped : <span data-native-equipped-frame style={{ position: "absolute", height: "100%", aspectRatio: "2 / 3",
-        left: "50%", bottom: 0, transform: "translateX(-50%)", isolation: "isolate" }}>{equipped}</span>}
+        left: "50%", bottom: 0, transform: `translateX(-50%) scaleX(${worldBody ? worldBody.widthScale / worldBody.heightScale : 1})`,
+        transformOrigin: "50% 95.3125%", isolation: "isolate" }}>{equipped}</span>}
     </span>;
   }
   return <span className={className} style={style} data-modular-homeworld-character data-body-morph={morphId} data-modular-status="static-bitmap-composition" aria-hidden="true">

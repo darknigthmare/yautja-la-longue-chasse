@@ -16,6 +16,7 @@ const HISTORICAL_FIREARMS = ["ahab-engineer-gun", "broken-tusk-rifle-neca", "emi
   "feral-spear-gun-neca", "fugitive-lab-rifle-neca", "scarface-spear-gun", "handheld-plasma-caster-phg"];
 const COLLECTION_CANNONS = ["user-series03-bronze-engraved-equipment-weapon-3", "user-series03-green-chitin-warrior-equipment-weapon-1"];
 const EQUIPMENT_BODY_ID = "ref01-comic-blue-dreads";
+const REQUIRED_FIREARMS_V251 = [...HISTORICAL_FIREARMS, "emissary2-neca-rifle-view"];
 const bundle = await build({
   stdin: { contents: `
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
@@ -28,6 +29,7 @@ const bundle = await build({
     export * from "./app/game/modularWeapons.ts";
     export * from "./app/game/systems/modularWeaponMeleePose.ts";
     export { createHuntMeleeState } from "./app/game/systems/huntMeleeCombat.ts";
+    export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/hunterNativeAccessories.ts";
@@ -42,6 +44,9 @@ const bundle = await build({
     export { predatorLeapState } from "./app/game/systems/predatorLeapHunt.ts";
     export * from "./app/game/systems/medicompPresentationV270.ts";
     export * from "./app/game/systems/huntFieldPresentationV112.ts";
+    export * from "./app/game/systems/huntFieldworkPresentationV272.ts";
+    export * from "./app/game/systems/huntSuspensionPresentationV271.ts";
+    export { carcassSupportsForWorldV112 } from "./app/game/systems/carcassSupportsV112.ts";
     export { buildHuntFieldGadgetContextV1 } from "./app/game/huntFieldGadgetBridgeV1.ts";
     export { flayingToolWorkMultiplierV112, toolConditionAfterUsesV112 } from "./app/game/systems/harvestInventoryV112.ts";
     export { riteOperationSecondsV77 } from "./app/game/systems/ritesOfHuntV77.ts";
@@ -76,7 +81,7 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const names = ["HUNTER_HAND_WEAPON_PIVOT", "HUNTER_BIND_FRAME", "externalHunterFrames", "clamp", "selectedHandWeapon", "equippedWeapon",
   "applyAffine", "drawRegisteredLayer", "drawRegisteredHunterLayer", "drawProducedArsenalLayer", "drawProducedHunterArsenal",
   "drawHunterHandWeapon", "drawHunterWristCannon", "drawHunterWeaponMechanisms",
-  "currentHuntFieldWorkV112", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
+  "currentHuntFieldWorkV112", "currentHuntSuspensionV271", "currentHuntFieldGadgetWorkV1", "huntCloakDisturbance", "disturbCloak",
   "drawUserHunterInHunt", "hunterInitialMaskState", "requestHunterMaskFlash", "hunterWeaponProjectileOrigin", "solveProducedWeaponAim", "wristCannonActionBlocked", "wristCannonAimAngle", "solvePlayerRigFrame", "playerWeapon", "updateAimState"];
 const declarations = names.map(name => {
   const node = ast.statements.find(statement => ts.isFunctionDeclaration(statement) && statement.name?.text === name ||
@@ -100,7 +105,7 @@ const runtime = runInNewContext(`${code}\n({${names.join(",")},drawNativeHuntSco
   ...m,
   // Body raster and belt drawing are observation boundaries in this weapon
   // suite. Vision, colour descriptors, field work and pose helpers stay native.
-  drawUserHunterVariantLayer(context, image) { context.drawUserVariant?.(image); }, drawHunterBeltLoadout() {},
+  drawPaintedUserHunterLayerV251(context, image) { context.drawUserVariant?.(image); }, drawHunterBeltLoadout() {},
   isHeld: (input, action) => input.held.has(action),
   forceDecloak() {}, announce() {}, queueSound() {}, emitNoise() {},
   ACHERON_VACUUM_MISSION: "other-mission",
@@ -291,7 +296,7 @@ test("native aim compensates real articulated hand rotation while preserving gri
 
 test("the actual DOM and Canvas agree on native firing axes and exact grips on both sides", t => {
   const entries = nativeEntriesFor(["rifle", "energy-rifle", "spear-gun", "grappling-hook", "yautja-bow"],
-    [...HISTORICAL_FIREARMS, "lasershot-grappling-hook-neca", "yautja-bow-phg", "handheld-plasma-caster-phg"]);
+    [...REQUIRED_FIREARMS_V251, "lasershot-grappling-hook-neca", "yautja-bow-phg", "handheld-plasma-caster-phg"]);
   t.diagnostic(`${entries.length} installed native models, including every historical firearm and grapple`);
   for (const entry of entries) for (const facing of [-1, 1]) for (const localAim of [-0.5, 0, 0.5]) {
     const aimAngle = facing > 0 ? localAim : Math.PI - localAim;
@@ -306,7 +311,8 @@ test("the actual DOM and Canvas agree on native firing axes and exact grips on b
     // This native pistol visibly points left; verify that its declared flip
     // really brings that source axis forward instead of trusting registration.
     const sourceForward = f.visual.id === "user-ref06-polearm-partner-weapon-2"
-      ? { x: -1, y: 0 } : vector(m.invertAffine(registered.sourceToRig), { x: 1, y: 0 });
+      ? { x: -1, y: 0 } : f.visual.id === "emissary2-rifle-packout-view-neca"
+      ? { x: 0, y: -1 } : vector(m.invertAffine(registered.sourceToRig), { x: 1, y: 0 });
     directionClose(vector(actual, sourceForward), aimAngle);
     directionClose(vector(dom, sourceForward), aimAngle, 2e-6);
     const cannon = m.relativeBoneMatrix(frame, bind, "casterCannon");
@@ -321,7 +327,7 @@ test("the actual DOM and Canvas agree on native firing axes and exact grips on b
 });
 
 test("each produced rifle fires from its visible native launch point across aim, facing and body scale", t => {
-  const entries = nativeEntriesFor(["rifle", "energy-rifle", "spear-gun"], HISTORICAL_FIREARMS);
+  const entries = nativeEntriesFor(["rifle", "energy-rifle", "spear-gun"], REQUIRED_FIREARMS_V251);
   t.diagnostic(`${entries.length} installed firearms tested across aim, facing and body scale`);
   for (const entry of entries) {
     for (const aiming of [false, true]) for (const facing of [-1, 1])

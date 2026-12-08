@@ -1382,7 +1382,7 @@ export default function GalaxyMapPanel({
                       disabled={trafficControlsDisabled || stationOutsideEra || !stationNear || flight.mode !== "manual"}
                       onClick={runStationRecon}>{stationStep.label}</button>
                   </div>
-                ) : <p>Relevé à trois étapes enregistré. Aucun droit automatique d'accostage, de chasse ou de propriété.</p>}
+                ) : <p>Relevé à trois étapes enregistré. Aucun droit automatique d’accostage, de chasse ou de propriété.</p>}
               </section>
             )}
             <div className={strategicStyles.routeTypes} aria-label="Types de routes">
@@ -1404,7 +1404,7 @@ export default function GalaxyMapPanel({
                   <span className={strategicStyles.stat}>Repères affinés : {surveyDiscovered}/{surveyTotal} ({surveyCoverage} %)</span>
                   <span className={strategicStyles.stat}>Impulsions : {survey?.pulses ?? 0}</span>
                 </div>
-                <label htmlFor="galaxy-scan-exposure">Signature d'émission : {survey?.exposure ?? 0}/100</label>
+                <label htmlFor="galaxy-scan-exposure">Signature d’émission : {survey?.exposure ?? 0}/100</label>
                 <progress id="galaxy-scan-exposure" className={strategicStyles.surveyMeter}
                   max={100} value={survey?.exposure ?? 0} />
                 <p className={strategicStyles.description}>

@@ -11,6 +11,8 @@ on:
       - 'tests/modular-weapons.test.mjs'
       - 'app/game/data/userHunterVariants.json'
       - 'production/user-variants-*/compiled/**'
+      - 'production/user-body-observations-*/*/compiled/**'
+      - 'production/arsenal-v251/explicit-view-models.json'
       - 'production/user-variants-*/accessory-compiled/**'
       - 'production/user-variants-series02/reference-inventory.json'
       - 'production/user-variants-series02/layouts/series02-radiant-equipment.json'
@@ -70,6 +72,8 @@ on:
       - 'tests/modular-weapons.test.mjs'
       - 'app/game/data/userHunterVariants.json'
       - 'production/user-variants-*/compiled/**'
+      - 'production/user-body-observations-*/*/compiled/**'
+      - 'production/arsenal-v251/explicit-view-models.json'
       - 'production/user-variants-*/accessory-compiled/**'
       - 'production/user-variants-series02/reference-inventory.json'
       - 'production/user-variants-series02/layouts/series02-radiant-equipment.json'
@@ -145,6 +149,8 @@ jobs:
             /scripts/build-modular-weapons.mjs
             /app/game/data/userHunterVariants.json
             /production/user-variants-*/compiled/
+            /production/user-body-observations-*/*/compiled/
+            /production/arsenal-v251/explicit-view-models.json
             /production/user-variants-*/accessory-compiled/
             /production/user-variants-series02/reference-inventory.json
             /production/user-variants-series02/layouts/series02-radiant-equipment.json

@@ -15,9 +15,23 @@ const {normalizeHuntAccessibilityV112}=qa.load('app/game/systems/huntAccessibili
 const {DEFAULT_CHROMATICS_V113}=qa.load('app/game/hunterChromaticsV113.ts');
 const controls=qa.load('app/game/systems/controlBindings.ts');
 const additionalHuntBindings={
+  'hunt.leap':[...controls.DEFAULT_CONTROL_BINDINGS['hunt.leap']],
+  'hunt.cycleVision':[...controls.DEFAULT_CONTROL_BINDINGS['hunt.cycleVision']],
   'hunt.houndOrder':[...controls.DEFAULT_CONTROL_BINDINGS['hunt.houndOrder']],
   'hunt.wristcompTrack':[...controls.DEFAULT_CONTROL_BINDINGS['hunt.wristcompTrack']],
 };
+// The reviewed equipment migration adds zero upgrade records, two field gear
+// entries and the three weapon families already earned at starting honor.
+// Every historical value remains compared by the full-save assertion below.
+function migratedInventory(previous) {
+  return {...previous, fieldToolIds:[], harvestV112:emptyHarvestInventoryV112(),
+    unlockedWeaponIds:[...previous.unlockedWeaponIds,'polearm','sword','hook'],
+    gearUpgrades:{'wolf-cleaner':0,'wolf-trace-syringe':0,...previous.gearUpgrades},
+    weaponUpgrades:{'articulated-arm':0,'energy-rifle':0,'grappling-hook':0,'heavy-melee':0,
+      'recon-drone':0,'spear-gun':0,'wrist-cannon':0,'wrist-gauntlet':0,'wrist-shield':0,
+      hook:0,polearm:0,rifle:0,shuriken:0,sword:0,whip:0,...previous.weaponUpgrades},
+  };
+}
 // These are real inactive O6 providers for this historical archive owner, rather
 // than false-returning substitutes for the newer priority gates in Hub.interact.
 const newerHubInteractions=Object.assign({},...[
@@ -237,7 +251,7 @@ test('V111 Save11 to13 preserves the genuine V110 campaign and B document while 
   assert.deepEqual(migrated,{...previous,version:13,
     profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
-    inventory:{...previous.inventory,fieldToolIds:[],harvestV112:emptyHarvestInventoryV112()},
+    inventory:migratedInventory(previous.inventory),
     settings:{...previous.settings,huntAccessibility:normalizeHuntAccessibilityV112(undefined),
       controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX'],...additionalHuntBindings}},
   },'every pre-existing campaign field survives; additive hunting, accessibility and material fields use their production defaults');
@@ -260,7 +274,7 @@ test('V111 genuine Save12 carried continuation migrates to13 without changing ei
   assert.deepEqual(migrated.save,{...previous,version:13,
     profile:{...previous.profile,acquiredRankIdV166:'young-blood'},
     appearance:{...previous.appearance,chromaticsV113:{...DEFAULT_CHROMATICS_V113}},
-    inventory:{...previous.inventory,fieldToolIds:[],harvestV112:emptyHarvestInventoryV112()},
+    inventory:migratedInventory(previous.inventory),
     settings:{...previous.settings,huntAccessibility:normalizeHuntAccessibilityV112(undefined),
       controlBindings:{...previous.settings.controlBindings,'hunt.podSelfDestruct':['KeyX'],...additionalHuntBindings}},
   },'every V12 campaign field and carried continuation survives the additive migration');

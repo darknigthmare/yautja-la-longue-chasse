@@ -8,7 +8,7 @@ import {homeworldCityPropCellV1,HOMEWORLD_CITY_CNTLIP_SERVICE_V1} from './system
 
 /** Preserved whole native civilian plates; no assembled CSS body or duplicate
  * named service NPC. Sit/pour/sip atlases remain explicitly unproduced. */
-export default function HomeworldCntlipHostsV77({room}:{room:HomeworldInteriorV64}) {
+export default function HomeworldCntlipHostsV77({room,seconds=0,reducedMotion=false}:{room:HomeworldInteriorV64;seconds?:number;reducedMotion?:boolean}) {
   const host=homeworldCntlipHostV77(room);if(!host)return null;
   const point=homeworldProjectGroundV64(host);
   // City art V1: the C'ntlip service set rests on the host's existing meal table (visual only).
@@ -21,6 +21,6 @@ export default function HomeworldCntlipHostsV77({room}:{room:HomeworldInteriorV6
     heightWorld={tableHeight*HOMEWORLD_CITY_CNTLIP_SERVICE_V1.heightOfTable}/>}
   <div data-homeworld-cntlip-host-v77={host.id} data-cntlip-native-table={host.tableId} title={`${host.name} · réception originale du clan`}
     style={{position:'absolute',left:point.x,top:point.y,zIndex:Math.round(host.y)+2,pointerEvents:'none'}}>
-    <HomeworldCivilianV72 npcId={host.id} role={host.role} facing={-1} height={100}/>
+    <HomeworldCivilianV72 seconds={seconds} reducedMotion={reducedMotion} npcId={host.id} role={host.role} facing={-1} height={100}/>
   </div></>;
 }

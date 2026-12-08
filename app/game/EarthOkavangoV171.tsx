@@ -96,7 +96,7 @@ function EarthHunter({ point, appearance, loadout }: {
 }) {
   const plate = homeworldHeroPlate(appearance.presetId);
   if (plate.status === "custom-modular-body") return <div className={styles.actor} style={point}>
-    <HomeworldModularHunter className={styles.actorParts} appearance={appearance} morphId={appearance.bodyMorphId}
+    <HomeworldModularHunter animated worldMorphology className={styles.actorParts} appearance={appearance} morphId={appearance.bodyMorphId}
       dreadStyleId={appearance.dreadStyleId} showArmor armorId={loadout.armorId} hasWristblades={loadout.weaponIds.includes("wristblades")} />
   </div>;
   // eslint-disable-next-line @next/next/no-img-element -- Existing native game sprite projected at its ground contact.
