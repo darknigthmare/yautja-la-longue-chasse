@@ -39,7 +39,7 @@ Les dépendances ne sont pas des verrous absolus : une petite vertical slice peu
 ## Point de reprise audité — 8 décembre 2026
 
 - **SYS-01 :** plusieurs lots de code R1–R5A sont fusionnés (repli, mémoire, fuite de certaines proies et terrain régional conservé). **R5B/R6** demeurent nécessaires pour transfert de proies entre régions et planètes : pas de faux achèvement.
-- **SYS-02 :** le carnet V159 (routes, incidents, 10 bases), l'exercice V87, l'option de contrôleur V87 et les passerelles vers l'abordage existent, mais le **cycle physique complet** de voyage ne l'est pas. [Audit détaillé R1](SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md), [46 QA](SYS02-MATRICE-QA-R1-20261208.csv) : priorités R1A identité/mapping → R1B départ/arrivée → R1C avarie/détour → R1D incidents → R1E secours/épaves → R1F chronologie → R1G art → R1H recette.
+- **SYS-02 :** le carnet V159 (routes, incidents, 10 bases), l'exercice V87, l'option de contrôleur V87 et les passerelles vers l'abordage existent, mais le **cycle physique complet** de voyage ne l'est pas. [Audit détaillé R1](SYS02-VOYAGE-SPATIAL-CONTINUITE-R1-20261208.md), [46 QA](SYS02-MATRICE-QA-R1-20261208.csv), [36 incidents détaillés](SYS02-INCIDENTS-36-MATRICE-R2-20261208.csv) : priorités R1A identité/mapping → R1B départ/arrivée → R1C avarie/détour → R1D incidents → R1E secours/épaves → R1F chronologie → R1G art → R1H recette.
 - **SYS-19 :** les prolongements de sabotage/évacuation de la PR #270 sont encore en brouillon au moment de ce point de reprise ; leur existence en branche ne suffit pas à valider un voyage sur main.
 
 **Important :** documenter un manque et ouvrir une PR de bible ne qualifient ni les assets 1:1, ni une sauvegarde migrée, ni un parcours navigateur.
