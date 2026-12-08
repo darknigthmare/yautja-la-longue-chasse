@@ -69,7 +69,7 @@ const BLANK: LoyaltyMasteryReadoutV26 = Object.freeze({
 export function loyaltyMasteryReadoutV26(arc:LoyaltyArcV1|null|undefined):LoyaltyMasteryReadoutV26 {
   const chapters=arc?.chapterIndex;
   if (!arc || !companionLoyaltyContractV1(arc.id) ||
-      !Number.isSafeInteger(chapters) || chapters < 0 || chapters > 6 ||
+      typeof chapters !== "number" || !Number.isSafeInteger(chapters) || chapters < 0 || chapters > 6 ||
       !Array.isArray(arc.receipts) ||
       !["active","awaiting-debrief","pledged","independent"].includes(arc.status) ||
       (arc.status==="awaiting-debrief" && chapters===6) ||
