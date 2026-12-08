@@ -59,6 +59,12 @@ test('native course loads full 150kg vehicle only where the articulated trailer 
  assert.equal(loaded.towV24.integrity,100);
  assert.equal(loaded.towV24.heading,-Math.PI/2);
  assert.equal(course.validMobilityCourse(loaded,ROUTE),true);
+ const forgedBeforeHitch={...good,towV24:{heading:good.heading,integrity:100}};
+ assert.equal(course.validMobilityCourse(forgedBeforeHitch,ROUTE),false,
+   'attelage cannot be registered before picking up 150kg at the proper checkpoint');
+ const forgedAfterPick={...loaded,cargoKg:0,cargoDelivered:false};
+ assert.equal(course.validMobilityCourse(forgedAfterPick,ROUTE),false,
+   'cannot silently delete physical cargo while keeping its trailer receipt');
  assert.equal(course.validMobilityCourse(loaded,'trophy-convoy'),false,
    'physical tow proof cannot be imported into a different route');
  const impossible={...good,heading:0};
