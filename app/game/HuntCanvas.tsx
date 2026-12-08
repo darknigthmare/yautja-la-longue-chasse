@@ -9549,7 +9549,6 @@ function updatePlayer(
   input: InputHub,
   delta: number,
   finish: (result: MissionResult) => void,
-  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
 ): void {
   const player = state.player;
   const armor = effectiveArmorStats(
@@ -12397,6 +12396,7 @@ function stepGame(
   input: InputHub,
   delta: number,
   finish: (result: MissionResult) => void,
+  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
 ): void {
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
