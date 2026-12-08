@@ -1,5 +1,14 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V24 — Biomasks : 33 identités sélectionnables, fichiers physiques et usage par les héros
+
+- **[Bible des biomasks V24](reconciliation-biomasks-asset-audit-v24.md)** : 14 références V62, 11 coques de clan conservées et partagées, 7 concepts originaux V133, un Elder original ; rapprochement à faire avec le signalement antérieur de **46 manquants**, non supprimé.
+- **[Catalogue source-aware](../../app/game/systems/biomaskProductionV24.ts)** : identifiants réels de MASK_OPTIONS, liens aux presets de HUNTER_PRESETS, provenance et chemins candidats, 0 file/rig/silhouette certifié par la seule présence d'une fiche.
+- **[Script d'audit réel des fichiers](../../scripts/audit-biomask-customization-v24.mjs)** : existence publique, fichiers PNG/WebP, dimensions, alpha et SHA-256 ; distingue manquant, invalide et accessible sans inventer de fidélité artistique.
+- **[Interface Dev](../../app/dev/biomask-production-v24.tsx)** : recherche, filtres, coques partagées, liens de presets et bouton volontaire pour tester les HEAD HTTP des chemins, sans confondre HTTP avec pixel 1:1.
+- **[Tests](../../tests/biomask-customization-audit-v24.test.mjs)** et [CI + rapport JSON](../../.github/workflows/biomask-source-audit-v24.yml) : validation à confirmer sur SHA définitif, branche empilée non fusionnée et non publiée.
+
+
 ## V23 — Maîtrise de combat réelle des compagnons à partir des chasses de loyauté
 
 - **[Bible V23 et recette de gameplay](compagnons-maitrise-combat-loyaute-v23.md)** : 2, 4 ou 6 vrais débriefs + seuils d'XP issus de reçus validés → bonus d'attaque +1 / +2 / +3 dans la chasse ; ne remplace ni rang, ni identité, ni les +2 d'un serment pledged déjà présent.
