@@ -90,11 +90,16 @@ function validBase(raw: unknown, decision: ShipBoardingResumeV4["decision"]): ra
     if (!Array.isArray(actors) || actors.length > 30) return false;
     const seen = new Set<string>();
     for (const actor of actors) {
-      if (!isObj(actor) || !exact(actor, ["id", "kind", "archetype", "x", "health", "maxHealth", "damage"]) ||
+      if (!isObj(actor)) return false;
+      const optionalYV9=["yV9","heightV9"].filter(key=>key in actor);
+      if (optionalYV9.length===1 ||
+          !exact(actor, ["id", "kind", "archetype", "x", "health", "maxHealth", "damage",...optionalYV9]) ||
         !boundedText(actor.id, 160) || seen.has(actor.id) ||
         !include(breeds, actor.kind) || !boundedText(actor.archetype, 100) ||
         !finite(actor.x, 0, 100_000) || !finite(actor.maxHealth, 1, 100_000) ||
-        !finite(actor.health, 0.001, actor.maxHealth) || !finite(actor.damage, 0, 1000)) return false;
+        !finite(actor.health, 0.001, actor.maxHealth) || !finite(actor.damage, 0, 1000) ||
+        (optionalYV9.length===2 &&
+          (!finite(actor.yV9,-500,4000) || !finite(actor.heightV9,.001,1500)))) return false;
       seen.add(actor.id);
     }
   }
@@ -316,13 +321,18 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
   if (!Array.isArray(contacts) || contacts.length > 8) return false;
   const contactIds = new Set<string>();
   for (const c of contacts) {
-    if (!isObj(c) || !exact(c, ["id", "kind", "archetype", "at", "healthRatio",
-      "damage", "status", "encounterSeconds", "retaliationSeconds"]) ||
+    if (!isObj(c)) return false;
+    const optionalYV9=["yV9","heightV9"].filter(key=>key in c);
+    if (optionalYV9.length===1 ||
+        !exact(c, ["id", "kind", "archetype", "at", "healthRatio",
+      "damage", "status", "encounterSeconds", "retaliationSeconds",...optionalYV9]) ||
       !boundedText(c.id, 160) || contactIds.has(c.id) ||
       !include(breeds, c.kind) || !boundedText(c.archetype, 100) ||
       !finite(c.at, 0, raw.distance) || !finite(c.healthRatio, .01, 1) ||
       !finite(c.damage, 0, 1000) || !include(contactStates, c.status) ||
-      !finite(c.encounterSeconds, 0, 20) || !finite(c.retaliationSeconds, 0, 20)) return false;
+      !finite(c.encounterSeconds, 0, 20) || !finite(c.retaliationSeconds, 0, 20) ||
+      (optionalYV9.length===2 &&
+        (!finite(c.yV9,-500,4000) || !finite(c.heightV9,.001,1500)))) return false;
     contactIds.add(c.id);
   }
   const breaches = raw.breaches;
@@ -373,6 +383,17 @@ export function inspectShipBoardingResumeV4(raw: unknown, ownerCreatedAt: string
       !include(decisions, raw.decision) ||
       !validBase(raw.baseResult, raw.decision) ||
       !validEscape(raw.escape, raw.decision, raw.approach)) return invalid;
+  // V9: no attacker can move an observed enemy to a fictional upper deck
+  // to evade a fight during a restored evacuation.
+  const sourceSurvivors = raw.baseResult.survivingHostilesV3 ?? [];
+  for (const contact of raw.escape.contacts) {
+    const source = sourceSurvivors.find(enemy => enemy.id === contact.id);
+    if ((contact.yV9 !== undefined || contact.heightV9 !== undefined) &&
+        (!source || contact.yV9 !== source.yV9 ||
+          contact.heightV9 !== source.heightV9)) return invalid;
+    if (source && (source.yV9 !== undefined || source.heightV9 !== undefined) &&
+        (contact.yV9 !== source.yV9 || contact.heightV9 !== source.heightV9)) return invalid;
+  }
   const sourceCrew = raw.baseResult.boardingCrewWitnessV6;
   const returnCrew = raw.escape.crewV6;
   if (Boolean(sourceCrew) !== Boolean(returnCrew)) return invalid;
