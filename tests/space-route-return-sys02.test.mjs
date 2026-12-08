@@ -265,3 +265,23 @@ test('SYS-02 : SPACE-E24 « route de retour » reste un choix puis exige la man�
   assert.equal(turned.trip.returnV1.startedFromLeg,pending.trip.legsDone);
   assert.equal(turned.trip.incident.option,1);
 });
+
+test('SYS-02 : un navire passant peut être évité sans combat mais un résultat déjà joué doit être consigné', () => {
+  const state=tick(started());
+  const passerby=contact.pendingSpaceTravelContactV1(state,{docked:false});
+  assert.ok(passerby,'this deterministic fixture must meet a passing vessel');
+  assert.equal(passerby.stance,'passant');
+  assert.equal(contact.spaceTravelAdvanceBlockedV1(state,{kind:'begin-return'},{docked:false}),null);
+  const html=qa.render('app/game/SpaceRoutesPanelV159.tsx',{
+    ownerCreatedAt:owner,state,ship,travelContact:'CONTACT PASSANT',
+    onAction:()=>({accepted:false,changed:false,state,message:''}),
+  });
+  assert.match(html,/CONTACT PASSANT/);
+  assert.match(html,/data-route-neutral-return/);
+  assert.match(html,/Revenir sans attaquer le navire de passage/);
+  const back=action(state,{kind:'begin-return'}).state;
+  assert.equal(contact.pendingSpaceTravelContactV1(back,{docked:false}),null);
+  const client=qa.read('app/game/GameClient.tsx');
+  assert.match(client,/const unsettledContact = spaceTravelBoardingV1/);
+  assert.match(client,/unsettledContact && \(action.kind === 'advance' \|\| action.kind === 'begin-return'\)/);
+});
