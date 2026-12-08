@@ -131,6 +131,7 @@ import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, sp
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import { appendShipBoardingJournalV2 } from './systems/shipBoardingJournalV2';
+import { eligibleShipBoardingCrewV6 } from './systems/shipBoardingCrewEligibilityV6';
 import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4,
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
 import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
@@ -8489,7 +8490,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               controlBindings: save.settings.controlBindings, huntAccessibility: save.settings.huntAccessibility,
               reducedGore: save.settings.reducedGore, screenShake: save.settings.screenShake,
               highContrastVision: save.settings.highContrastVision, onSound: playGameplaySound,
-              playerShipId: spacePersonalShipV159(save).shipId ?? undefined }}
+              playerShipId: spacePersonalShipV159(save).shipId ?? undefined,
+              boardingCrewCandidatesV6: eligibleShipBoardingCrewV6(save, spacePersonalShipV159(save).shipId) }}
             onComplete={result => concludeSpaceTravelBoardingV1(spaceTravelBoardingV1.contact, result)}
             onExit={() => setSpaceTravelBoardingV1(null)} />
         </Suspense>
