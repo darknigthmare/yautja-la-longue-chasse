@@ -212,6 +212,13 @@ function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         mobility.status === "valid" ? "runtime" : "missing"),
       stat("shopEnabled", "Modèle vendu actuellement", model.shopEnabled ? "oui" : "non", "", "source-catalogue"),
       stat("operational", "Statut de production", model.productionStatus, "", "source-catalogue"),
+      stat("wreckArmorV22", "Niveau de blindage issu du ravin",
+        mobility.state?.wreckSalvageV22?.installation?.modelId===model.id &&
+          mobility.state.wreckSalvageV22.installation.chassisIdV21===null
+            ? mobility.state.wreckSalvageV22.installation.newLevel : null,
+        "/3", mobility.state?.wreckSalvageV22?.installation?.modelId===model.id &&
+          mobility.state.wreckSalvageV22.installation.chassisIdV21===null
+          ? "runtime" : "missing"),
       ...(model.id === FORGE_DELIVERY_MODEL ? [
         stat("forgeCoolingReward", "Pièce de refroidissement gagnée par livraison",
           mobility.status === "valid"
