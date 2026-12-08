@@ -32,6 +32,8 @@ import { ADDITIONAL_STAT_BLUEPRINTS_V1 } from "./acquisitionStatBlueprintsV1";
 import { companionWardrobeForV21, isOriginalYautjaWardrobeEligibleV21 } from "./companionWardrobeV21";
 import { companionMasteryRecordForV22, companionMasterySnapshotV22,
   isCompanionMasteryEligibleV22 } from "./companionMasteryV22";
+import { cadetTrainingRecordForV23, cadetTrainingDoctrineV23,
+  cadetTrainingProofAvailableV23 } from "./companionTrainingV23";
 
 /**
  * Catalogue de lecture, NON fournisseur d'acquisition.
@@ -596,6 +598,10 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       const fieldMastery = agreementRecorded && isCompanionMasteryEligibleV22(def.id)
         ? companionMasterySnapshotV22(def.id, companionMasteryRecordForV22(residence.state, def.id))
         : null;
+      const trainingV23 = agreementRecorded && isCadet ? cadetTrainingRecordForV23(residence.state,def.id) : null;
+      const nextTrainingProofV23 = agreementRecorded && isCadet
+        ? cadetTrainingProofAvailableV23(companionMasteryRecordForV22(residence.state,def.id)?.receipts ?? [],
+            trainingV23) : null;
       const tier = young ? (young.rarity === "légendaire" ? 5 : young.rarity === "élite" ? 4 : 3)
         : historical ? historical.requiredRank==="elite"?4:2
         : rare ? 4 : isCadet ? 1 : crew ? 3 : field ? 2 : 2;
@@ -661,6 +667,16 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
           "", outfitV21 ? "runtime" : "missing"),
         stat("wardrobeV21LaserTint", "Couleur de la visée", outfitV21?.laserColorId ?? null,
           "", outfitV21 ? "runtime" : "missing"),
+        stat("trainingV23Sessions", "Séances tactiques réellement conclues", trainingV23?.completed.length ?? null,
+          "séances", trainingV23 ? "runtime" : "missing"),
+        stat("trainingV23Fatigue", "Fatigue du cadet à la salle d'entraînement", trainingV23?.fatigue ?? null,
+          "/60", trainingV23 ? "runtime" : "missing"),
+        stat("trainingV23Specialty", "Doctrine personnelle exercée", trainingV23
+          ? cadetTrainingDoctrineV23(trainingV23) : null,
+          "", trainingV23?.completed.length ? "runtime" : "missing"),
+        stat("trainingV23Available", "Nouvelle preuve disponible pour un entraînement",
+          isCadet && agreementRecorded ? (nextTrainingProofV23 ? "oui" : "non") : null,
+          "", isCadet && agreementRecorded ? "runtime" : "missing"),
         stat("masteryV22Xp", "XP de maîtrise acquis sur le terrain", fieldMastery?.xp ?? null,
           "XP", fieldMastery ? "runtime" : "missing"),
         stat("masteryV22Level", "Niveau de maîtrise personnel", fieldMastery?.level ?? null,
