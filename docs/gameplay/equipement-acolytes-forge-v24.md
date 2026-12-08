@@ -84,3 +84,36 @@ Le joueur peut ensuite **ranger/rééquiper** la pièce au même poste. Le syst�
 | `EQ-V24-10` | Atelier d'équipement pour hounds, montures, véhicules, ships, Clan Ships, house | Domaines concernés | Ne pas mélanger droits personnels et collectifs |
 
 **Aucune de ces dix tâches futures n'est considérée terminée simplement parce qu'elle est documentée.**
+
+## V25 — durabilité authentifiée par les sorties, réparation et trace du clan
+
+Cette extension suit **l'usure d'un équipement déjà fabriqué**, sans attribuer de nouvelle pièce. Le registre `companionResidence.bracersV24[]` conserve le reçu V24 original et accepte désormais **deux champs facultatifs** : `conditionV25` (0–100, entier) et `lastWearV25` (runId unique, missionId de la campagne, numéro de tentative, perte appliquée). Une sauvegarde de V24 avec ses cinq champs historiques reste **valide** et son premier niveau est 100/100 ; aucune perte rétroactive n'est inférée à partir d'anciennes missions.
+
+### Valeurs de conception — gameplay V25
+
+| Événement vérifié | Durabilité | Source |
+| --- | ---: | --- |
+| Objet original V24 fraîchement fabriqué | 100 / 100 | Reçu du vrai contrat de forge |
+| Retour de mission de la triade, Acolyte extrait vivant **à santé maximale** | −8 | `settleCompanionResidenceMission` avec tentative + runId réel |
+| Retour de mission de la triade, Acolyte extrait vivant **blessé** | −14 | Mêmes preuves ; PV partiels dans `HuntInsertionOutcome` |
+| Chasseur laissé derrière ou retiré de la mission | 0 usure ici | Aucune extraction valide liée à cet objet |
+| Réparation au poste avec **1 unité du même clan CL7/CL15** | +25 maximum (plafond 100) | Débit de `harvestV112.archive` et reçu inchangé |
+| Durabilité 0 | brassard automatiquement rangé / inutilisable | Nécessite une réparation puis un rééquipement manuel |
+
+Les chiffres 8, 14 et 25 sont un **équilibrage original proposé**. Ils ne représentent pas des propriétés de matériel issues des films.
+
+**À l'issue d'une sortie :** la campagne vérifie déjà propriétaire de sauvegarde, tentative réellement lancée, présence de cet Acolyte, retour de triade lié à la bonne mission, `runId` et statut d'extraction. Le calcul d'usure s'exécute pendant **la même transaction** que la clôture du déploiement. Un combat consulté dans les archives, un score importé, un autre compagnon, une tentative non liée ou un ancien résultat rejoué ne produisent pas de perte d'état. Le dernier `runId` enregistré empêche de consommer une seconde fois la même usure.
+
+**À l'armurerie :** `repair-bracer` vérifie le brassard lié à son Acolyte, le quartier sur la bonne coque, la disponibilité, les soins, l'absence de déploiement, le bon poste physique et le numéro de révision. La commande exige aussi `expectedConditionV25` (la condition lue au devis) pour refuser une réparation devenue obsolète. Le métal doit provenir **du clan inscrit sur ce brassard**. Les matériaux restants préservent leur nombre et leur qualité cumulée ; le reçu V24 et la dernière bataille restent en archives.
+
+**Rendu et interface :** `CompanionResidencePanel` affiche le compteur 0–100, le dernier retrait de durabilité et le devis de réparation. `ownershipRegistryV1` et `acquisitionProgressionV1` reflètent l'état réel. La marque du clan sur le brassard existant devient mate et ternie au seuil de 25/100, sans prétendre qu'un nouveau sprite 1:1, un rendu de corrosion en plusieurs textures ou un bonus d'armure a été généré.
+
+**Tests V25 :** [`tests/companion-bracer-maintenance-v25.test.mjs`](../../tests/companion-bracer-maintenance-v25.test.mjs) couvre les anciennes sauvegardes, une vraie perte de 8 ou 14, les limites, le reçu invalide, les matériaux et le rendu. Trois régressions supplémentaires dans [`tests/companion-residence.test.mjs`](../../tests/companion-residence.test.mjs) passent par le recrutement, les alcôves, l'échange de trophée, la sortie en triade, le retour de mission et la réparation réelle au poste. [Le workflow](../../.github/workflows/acolyte-wardrobe-v21.yml) est étendu aux tests V25. La réussite de CI est à **confirmer sur le dernier SHA** avant fusion.
+
+### Suite V26 et ses gardes-fous
+
+- Créer les **vrais sprites 1:1** du brassard neuf/usé/endommagé et des matériaux CL7/CL15, avec pivots, 6 morphotypes, orientations et animations de toutes les poses ; ne pas confondre teinte du rig et asset produit.
+- Ajouter d'autres pièces **individuelles** (plastron, masque authentique, sacoche, gantelet) avec preuve de possession, rareté, niveaux et un vrai exemple par ID — sans prêter un simple modèle déverrouillé à tous les alliés.
+- Distinguer dégradation d'un équipement et état médical : un Acolyte blessé garde la relation personnelle, les missions de loyauté et la possibilité de soins ; un brassard cassé ne crée pas une mort canonique.
+- Étendre l'atelier aux chiens/harnais et montures/selles en conservant leurs propriétaires et durabilités natifs, puis aux véhicules/coques, salles des Clan Ships et meubles des maisons sans copier leurs registres.
+- Autoriser les équipements légendaires et les masks des sources **uniquement** après preuve temporelle, clan, faction et inventaire par exemplaire. Un héritier vengeur est un nouvel individu original, pas le porteur automatique des armes du défunt.
