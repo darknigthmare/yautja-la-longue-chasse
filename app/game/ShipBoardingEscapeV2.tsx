@@ -205,7 +205,7 @@ export default function ShipBoardingEscapeV2({
   const escapingInShip = state.hatchSealed && state.status === "running";
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
-  const breach = state.sabotageArmed
+  const breach = state.sabotageArmed || state.reactorDisarmedV5
     ? state.breaches.find(item => !state.sealedBreaches.includes(item.id) &&
       state.progress >= item.from - 180 && state.progress <= item.to + 45) : null;
   const contact = state.contacts.find(enemy => enemy.status === "active" &&
@@ -284,7 +284,7 @@ export default function ShipBoardingEscapeV2({
           value={state.disarmHoldSecondsV5 ?? 0} />
       </div>}
     {state.reactorDisarmedV5 && <p role="status" className={styles.escapeCancellation}>
-      Désarmement effectué à la console. Le bâtiment ne sera pas détruit : rejoins et verrouille le sas, puis désamarre.
+      Réacteur désarmé à la console. Le compte à rebours est arrêté, mais les brèches restent dangereuses. Regagne le sas.
     </p>}
     {escapingInShip && <div className={styles.escapeDocking} data-boarding-escape-thrust>
       <strong>Propulsion d'évasion · sécurité des débris</strong>
@@ -320,7 +320,7 @@ export default function ShipBoardingEscapeV2({
     <div className={styles.escapeStats}>
       <span>État du chasseur : {state.integrity}%</span>
       <span>Camouflage : {Math.round(state.energyPercent)}% {state.cloaked ? "· actif" : ""}</span>
-      {sabotage && <span>Réserve atmosphérique : {Math.round(state.oxygenPercent)}%</span>}
+      {(sabotage || state.reactorDisarmedV5) && <span>Réserve atmosphérique : {Math.round(state.oxygenPercent)}%</span>}
       {state.hatchSealed && <span>Intégrité de ton navire : {state.playerHullPercent}%</span>}
       <span>Alertes réelles de l'équipage : {state.hostileAlerts}</span>
       <span>Adversaires survivants sur le trajet : {state.contacts.filter(enemy => enemy.status === "active").length}</span>
@@ -352,7 +352,7 @@ export default function ShipBoardingEscapeV2({
           bottom: 42 + (world.floorY - hazard.y - hazard.height) * PIXELS_PER_WORLD_UNIT,
           width: Math.max(12, hazard.width * PIXELS_PER_WORLD_UNIT),
           height: Math.max(14, hazard.height * PIXELS_PER_WORLD_UNIT) }} />)}
-      {state.sabotageArmed && state.breaches.map(item =>
+      {(state.sabotageArmed || state.reactorDisarmedV5) && state.breaches.map(item =>
         <div key={item.id} className={styles.escapePressureZone} aria-hidden="true"
           data-pressure-type={item.kind} data-sealed={state.sealedBreaches.includes(item.id)}
           style={{ left: screenX(item.from),
