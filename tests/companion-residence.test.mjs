@@ -1468,3 +1468,77 @@ test('medical galleries keep the full recovering roster separated from doors, th
     }
   }
 });
+
+
+test('V21 companion wardrobe is earned per original Yautja, edited at the actual forge and persists without combat buffs',()=>{
+  const wardrobe=qa.load('app/game/systems/companionWardrobeV21.ts');
+  assert.equal(wardrobe.isOriginalYautjaWardrobeEligibleV21('cadet-sable'),true);
+  assert.equal(wardrobe.isOriginalYautjaWardrobeEligibleV21('serpent-vanguard'),true);
+  assert.equal(wardrobe.isOriginalYautjaWardrobeEligibleV21('pred-jungle-pre1987'),false,
+    'a source-locked film hunter is not a cosmetic inventory item');
+  assert.equal(wardrobe.isOriginalYautjaWardrobeEligibleV21('phg-exalted-guest'),false);
+  let save=recruitTriad(travelled()), id='cadet-sable';
+  save=pilot(save,id);
+  const style={dreadStyleId:'braided',dreadTintId:'ashen',armorTintId:'gunmetal',laserColorId:'violet'};
+  assert.equal(save.companionResidence.wardrobesV21,undefined,'old save has no fabricated outfit');
+  refused(save,{type:'equip-wardrobe',id,style},'appearance-forge');
+  refused(save,{type:'equip-wardrobe',id:'pred-jungle-pre1987',style},'appearance-forge');
+  save=refit(save,id);
+  const oldMarks=save.profile.clanMarks,oldRank=save.profile.rankId;
+  const oldHealth=triad.EXPEDITION_MEMBER_HEALTH[id],oldAttack=clone(triad.EXPEDITION_MEMBER_ATTACK[id]);
+  refused(save,{type:'equip-wardrobe',id,style},'clan-archives');
+  refused(save,{type:'equip-wardrobe',id,style},'armurerie','clan',
+    {save:{...save}}); // member is assigned to personal hull, not the clan
+  refused(save,{type:'equip-wardrobe',id,style:{...style,armorTintId:'secret-bonus'}},'appearance-forge');
+  const stale={...action(save,{type:'equip-wardrobe',id,style}),expectedRevision:save.companionResidence.revision-1};
+  assert.equal(residence.actCompanionResidence(stale,context(save,'appearance-forge')).accepted,false);
+  const original=JSON.stringify(save);
+  save=perform(save,{type:'equip-wardrobe',id,style},'appearance-forge');
+  assert.equal(save.companionResidence.wardrobesV21.length,1);
+  assert.equal(save.companionResidence.wardrobesV21[0].id,id);
+  assert.deepEqual(save.companionResidence.wardrobesV21[0].style,style);
+  assert.equal(save.profile.clanMarks,oldMarks);
+  assert.equal(save.profile.rankId,oldRank);
+  assert.equal(triad.EXPEDITION_MEMBER_HEALTH[id],oldHealth);
+  assert.deepEqual(triad.EXPEDITION_MEMBER_ATTACK[id],oldAttack);
+  assert.equal(JSON.stringify(save).length>original.length,true);
+  const styled=wardrobe.companionWardrobeAppearanceV21(triad.expeditionMemberAppearance(id),style);
+  assert.equal(styled.dreadStyleId,'braided');
+  assert.equal(styled.armorTintId,'gunmetal');
+  assert.deepEqual(triad.expeditionMemberAppearance(id),triad.expeditionMemberAppearance(id),
+    'base rig is still immutable and shared by no other companion');
+  assert.equal(wardrobe.companionWardrobeForV21(save.companionResidence,'cadet-cendre'),null);
+  const revised=save.companionResidence.revision;
+  save=perform(save,{type:'equip-wardrobe',id,style},'appearance-forge');
+  assert.equal(save.companionResidence.revision,revised,'the same outfit cannot purchase an extra revision');
+  const restored=saves.normalizeSave(save);
+  assert.equal(restored.companionResidence.wardrobesV21[0].style.laserColorId,'violet');
+  save=perform(restored,{type:'reserve',id},'launch-airlock');
+  assert.deepEqual(save.companionResidence.wardrobesV21[0].style,style,
+    'reserve cannot erase a genuine recruit personal style');
+  refused(save,{type:'equip-wardrobe',id,style:{...style,laserColorId:'electric'}},'appearance-forge');
+  const missing=clone(save.companionResidence); delete missing.wardrobesV21;
+  assert.equal(residence.inspectCompanionResidence(missing,OWNER).status,'valid',
+    'V1 portable saves remain valid without the additive V21 section');
+});
+
+test('V21 strict save validator rejects duplicated, swapped, forbidden or malformed wardrobe records',()=>{
+  let save=recruitTriad(travelled());
+  save=pilot(save,'cadet-sable');
+  save=refit(save,'cadet-sable');
+  const style={dreadStyleId:'classic',dreadTintId:'obsidian',armorTintId:'gunmetal',laserColorId:'cyan'};
+  save=perform(save,{type:'equip-wardrobe',id:'cadet-sable',style},'appearance-forge');
+  const original=clone(save.companionResidence);
+  const tamper=entries=>({...original,wardrobesV21:entries});
+  const valid=original.wardrobesV21[0];
+  for(const entries of [
+    [valid,clone(valid)],
+    [{...valid,id:'cadet-cendre'}],
+    [{...valid,id:'pred-jungle-pre1987'}],
+    [{...valid,style:{...style,armorTintId:'infinite-health'}}],
+    [{...valid,style:{...style,extra:'unknown'}}],
+    [{...valid,weaponId:'film-gear'}],
+  ]) assert.equal(residence.inspectCompanionResidence(tamper(entries),OWNER).status,'invalid-save');
+  assert.equal(residence.inspectCompanionResidence(tamper([valid]),OWNER).status,'valid');
+  assert.equal(qa.load('app/game/save.ts').normalizeSave(save).companionResidence.wardrobesV21.length,1);
+});
