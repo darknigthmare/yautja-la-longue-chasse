@@ -12,7 +12,10 @@ on:
       - "app/game/systems/spaceRescueHomingR1E.ts"
       - "app/game/systems/spaceRescueCrewProofR1E.ts"
       - "app/game/systems/spaceRescueSortieR1EB.ts"
+      - "app/game/systems/spaceRescuePilotR1EC.ts"
       - "app/game/SpaceRescueSortiePanelR1EB.tsx"
+      - "app/game/SpaceRescuePilotPanelR1EC.tsx"
+      - "app/game/SpaceRescuePilotPanelR1EC.module.css"
       - "app/game/SpaceRescueSortiePanelR1EB.module.css"
       - "app/game/SpaceRescueHomingPanelR1E.tsx"
       - "app/game/SpaceRescueHomingPanelR1E.module.css"
@@ -32,6 +35,7 @@ on:
       - "tests/space-rescue-homing-r1e.test.mjs"
       - "tests/space-rescue-clan-roster-r1e.test.mjs"
       - "tests/space-rescue-sortie-r1eb.test.mjs"
+      - "tests/space-rescue-pilot-r1ec.test.mjs"
       - "tests/clan-ship-space-battle-v1.test.mjs"
       - "tests/space-routes-v159.test.mjs"
       - "tests/space-travel-boarding-v1.test.mjs"
@@ -91,6 +95,7 @@ jobs:
           tests/space-rescue-homing-r1e.test.mjs
           tests/space-rescue-clan-roster-r1e.test.mjs
           tests/space-rescue-sortie-r1eb.test.mjs
+          tests/space-rescue-pilot-r1ec.test.mjs
       - name: TypeScript project contract
         run: node node_modules/typescript/bin/tsc --noEmit
       - name: Lint updated runtime and route interface
@@ -104,12 +109,14 @@ jobs:
           app/game/systems/spaceRescueHomingR1E.ts
           app/game/systems/spaceRescueCrewProofR1E.ts
           app/game/systems/spaceRescueSortieR1EB.ts
+          app/game/systems/spaceRescuePilotR1EC.ts
           app/game/systems/spaceRouteIncidentBattleV1.ts
           app/game/systems/clanShipSpaceBattleV1.ts
           app/game/SpaceRoutesPanelV159.tsx
           app/game/ShipHullMaintenancePanelR1D.tsx
           app/game/SpaceRescueHomingPanelR1E.tsx
           app/game/SpaceRescueSortiePanelR1EB.tsx
+          app/game/SpaceRescuePilotPanelR1EC.tsx
           app/game/save.ts
           app/game/ClanShipHub.tsx
           app/game/SpaceRouteIncidentBattleHandoffV1.tsx
