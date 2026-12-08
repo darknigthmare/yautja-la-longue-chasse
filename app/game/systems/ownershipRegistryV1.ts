@@ -173,7 +173,9 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       state,"Garage des Forges","owned","mobilityV1.derelictV23",
       "Rapatriement autorisé V23 · maître des Forges · trophée témoin "+
       recovery.proofTrophyId+" · sortie "+recovery.commissioned.runId+
-      " · restauration "+recovery.commissioned.restorationMarks+" Marques",
+      " · restauration "+recovery.commissioned.restorationMarks+" Marques"+
+      (recovery.recovered?.towIntegrityV24===undefined?"":
+        " · attelage "+Math.round(recovery.recovered.towIntegrityV24)+"%"),
       "Modules "+Object.values(vehicle.upgrades).reduce((sum,n)=>sum+n,0)+
       "/12 · état "+Math.round(vehicle.condition)+"% · réserve "+Math.round(vehicle.energy)+
       "% · distance "+Math.round(vehicle.distance)+
