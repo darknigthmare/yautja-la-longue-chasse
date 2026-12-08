@@ -278,6 +278,10 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
                 {entry.contactsEvadedV3 !== undefined && <> · {entry.contactsEvadedV3} adversaire(s) contourné(s)</>}
                 {entry.contactsRepelledV3 !== undefined && <> · {entry.contactsRepelledV3} adversaire(s) repoussé(s)</>}
                 {entry.reactorDisarmedV5 && <> · Réacteur désarmé sur place, bâtiment épargné</>}
+                {entry.crewExtractedV6 !== undefined && <>
+                  · {entry.crewExtractedV6} acolyte(s) évacué(s) ·
+                  {entry.crewMissingV6} porté(s) disparu(s)
+                </>}
               </span>
             </li>)}
         </ol>
