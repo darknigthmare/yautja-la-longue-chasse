@@ -97,7 +97,7 @@ La résidence reste **l'unique propriétaire du dossier de ce compagnon**. Le r�
 - `app/game/systems/companionMasteryV22.ts` : niveaux, validation des preuves, récompenses, milestones, combat borné.
 - `app/game/systems/companionResidence.ts` : enregistrement au débrief **uniquement après la vraie extraction**, protection du domaine et importation.
 - `app/game/systems/huntInsertion.ts` : frappes et cooldown du bon acteur, sans franchir les règles de furtivité.
-- `app/game/HuntCanvas.tsx` et `app/game/GameClient.tsx` : snapshot figé au début de la chasse, y compris reprise.
+- `app/game/HuntCanvas.tsx` et `app/game/GameClient.tsx` : snapshot figé au début de la chasse, y compris reprise ; HUD de triade affichant niveau, XP et effets du Yautja réellement présent.
 - `app/game/CompanionResidencePanel.tsx` : niveau, XP, paliers et bonus effectifs par allié.
 - `app/game/systems/acquisitionProgressionV1.ts` : fiches inter-domaines source-aware, `levelSource: earned-field-mastery` seulement après accord réel.
 - `tests/companion-residence.test.mjs`, `tests/hunt-insertion.test.mjs`, `tests/acquisition-progression-v1.test.mjs` : preuve positive et négative.
