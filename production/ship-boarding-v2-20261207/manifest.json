@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "project": "Yautja — La Longue Chasse",
   "subsystem": "space-boarding",
-  "updatedOn": "2026-12-07",
+  "updatedOn": "2026-12-08",
   "branch": "feature/ship-boarding-sabotage-escape-v2-20261207",
   "pr": 270,
   "statuses": {
@@ -113,6 +113,24 @@
     },
     {
       "category": "qa",
+      "id": "boarding-crew-v6-node",
+      "status": "pending",
+      "detail": "Tests V6 écrits, 0HP transporté, refus de faux membres, sas, absence d'escorte, reprise et journal; CI encore à contrôler"
+    },
+    {
+      "category": "qa",
+      "id": "boarding-crew-v6-timeline",
+      "status": "pending",
+      "detail": "Brancher explicitement l'indisponibilité des personnages au saut temporel, héritiers distincts, engagement de mission et loyauté"
+    },
+    {
+      "category": "qa",
+      "id": "boarding-crew-v6-ui",
+      "status": "pending",
+      "detail": "Tests réel clavier/manette/tactile et accessibilité des ordres et de confirmation d'abandon; QA navigateur manquante"
+    },
+    {
+      "category": "qa",
       "id": "browser-controller",
       "status": "pending",
       "detail": "Manette et neutralisation après reprise non validées"
@@ -143,9 +161,21 @@
     },
     {
       "category": "qa",
+      "id": "native-hunt-hazard-v5-2",
+      "status": "pending",
+      "detail": "Tests écrits pour cycles et sauvegarde des dangers factuels, vérification CI et parcours navigateur à confirmer"
+    },
+    {
+      "category": "qa",
       "id": "native-hunt-retreat-compat",
       "status": "pending",
       "detail": "Le test réel du moteur SYS-01 est étendu au refus sur un vaisseau; CI pas encore confirmé"
+    },
+    {
+      "category": "qa",
+      "id": "reactor-disarm-continuity-v5",
+      "status": "pending",
+      "detail": "Tests Node écrits : interruption, distance, échec chrono, sortie, preuve de reprise V4 ; résultats CI/navigateur à confirmer"
     },
     {
       "category": "qa",
@@ -227,6 +257,42 @@
     },
     {
       "category": "source",
+      "id": "boarding-crew-campaign-v6",
+      "status": "wired",
+      "detail": "Résultat de l'escouade sourcé d'une chasse, régénération des blessures et statut missing/recovering/ready dans ExpeditionRoster avec route, prime et journal en une transaction"
+    },
+    {
+      "category": "source",
+      "id": "boarding-crew-captives-v6",
+      "status": "missing",
+      "detail": "Prisonniers/civils : aucun acteur véritable ni décision de sauvetage enregistrés; extension distincte sans PNJ inventés"
+    },
+    {
+      "category": "source",
+      "id": "boarding-crew-eligibility-v6",
+      "status": "wired",
+      "detail": "Filtre campagne : recruté, assigné à la vraie coque, quartier installé, disponible prêt; aucune apparition automatique de réserve"
+    },
+    {
+      "category": "source",
+      "id": "boarding-crew-full-huntcanvas-v6",
+      "status": "missing",
+      "detail": "Retour 2D avec mêmes plateformes, ascenseurs, portes, positions Y et IA que l'aller; la V6 ne fait que la bande du sol"
+    },
+    {
+      "category": "source",
+      "id": "boarding-crew-huntcanvas-v6",
+      "status": "wired",
+      "detail": "Choix explicite 0 ou 2 acolytes, vraie instance HuntCanvas via HuntInsertion; suppression du dropship planétaire de sortie d'un abordage"
+    },
+    {
+      "category": "source",
+      "id": "boarding-crew-physical-escort-v6",
+      "status": "wired",
+      "detail": "Retour 1D sous contrôle, suivre/porter/embarquer ou abandon confirmé; avatar Yautja modulaire réel; pas de téléportation ni fausse extraction"
+    },
+    {
+      "category": "source",
       "id": "cancel-before-sabotage-arm",
       "status": "wired",
       "detail": "Renoncer à la destruction sans réinitialiser position, ennemis, santé ni équipement"
@@ -240,8 +306,8 @@
     {
       "category": "source",
       "id": "companions-evacuation",
-      "status": "missing",
-      "detail": "Raccord ExpeditionRoster et santé des acolytes sans duplication"
+      "status": "wired",
+      "detail": "V6 : deux acolytes réellement recrutés et installés sur le vaisseau, déploiement HuntCanvas, suivi retour 1D blessure/portage/embarquement/abandon, règlement ExpeditionRoster atomique et historique; pas encore retour 2D multi-ponts partagé ni QA navigateur"
     },
     {
       "category": "source",
@@ -317,9 +383,21 @@
     },
     {
       "category": "source",
+      "id": "native-hunt-hazard-v5-2",
+      "status": "wired",
+      "detail": "Danger réel HuntCanvas projeté sur le couloir de retour au niveau du sol; cycle temporel, dégâts et checkpoint conservés, mais pas de pleine collision 2D"
+    },
+    {
+      "category": "source",
       "id": "owned-ship-cinematic",
       "status": "art-reused",
       "detail": "Illustration du catalogue pour le vrai vaisseau du joueur"
+    },
+    {
+      "category": "source",
+      "id": "reactor-manual-disarm-v5",
+      "status": "wired",
+      "detail": "Maintien 5,5 s sur la console réelle pour annuler une surcharge armée ; départ physique toujours requis, CI et navigateur non qualifiés"
     },
     {
       "category": "source",
@@ -380,30 +458,6 @@
       "id": "sabotage-overload",
       "status": "wired",
       "detail": "Thermique additionnel et compte à rebours court"
-    },
-    {
-      "category": "source",
-      "id": "native-hunt-hazard-v5-2",
-      "status": "wired",
-      "detail": "Danger réel HuntCanvas projeté sur le couloir de retour au niveau du sol; cycle temporel, dégâts et checkpoint conservés, mais pas de pleine collision 2D"
-    },
-    {
-      "category": "qa",
-      "id": "native-hunt-hazard-v5-2",
-      "status": "pending",
-      "detail": "Tests écrits pour cycles et sauvegarde des dangers factuels, vérification CI et parcours navigateur à confirmer"
-    },
-    {
-      "category": "source",
-      "id": "reactor-manual-disarm-v5",
-      "status": "wired",
-      "detail": "Maintien 5,5 s sur la console réelle pour annuler une surcharge armée ; départ physique toujours requis, CI et navigateur non qualifiés"
-    },
-    {
-      "category": "qa",
-      "id": "reactor-disarm-continuity-v5",
-      "status": "pending",
-      "detail": "Tests Node écrits : interruption, distance, échec chrono, sortie, preuve de reprise V4 ; résultats CI/navigateur à confirmer"
     },
     {
       "category": "source",
