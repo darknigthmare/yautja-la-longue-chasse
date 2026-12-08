@@ -284,12 +284,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const bracer = customWardrobe ? acolyteBracerForV24(state,definition.id) : null;
   const bracerCondition=bracer ? acolyteBracerConditionV25(bracer) : null;
   const bracerRepair=bracer ? acolyteBracerRepairQuoteV25(save.inventory,bracer) : null;
-  const atBracerArmory=ready && availability==='ready' && member?.relation==='active' &&
-    !!member.installation && !member.deployment && !member.refit &&
-    stationId === (site==='personal'?'wall-armory':'armurerie') &&
-    (site==='personal' ? member.installation.host.kind==='personal' &&
-      member.installation.host.shipId===controlled.selectedShipId
-    : member.installation.host.kind==='clan');
+
   const rare = rareHuntCompanionProfileV1(definition.id);
   const knownYoungBlood = knownYoungBloodProfileV1(definition.id);
   const legacy=knownYoungBlood?historicalLegacyConnectionV1(save,knownYoungBlood.id):null;
@@ -310,6 +305,12 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     companionResidenceAvailability(controlled.save, member) === 'ready';
   const availability = member ? companionResidenceAvailability(save, member) : definition.source === 'triad'
     ? save.expeditionRoster?.members.find(entry => entry.id === definition.id)?.availability ?? 'missing' : 'ready';
+  const atBracerArmory=ready && availability==='ready' && member?.relation==='active' &&
+    !!member.installation && !member.deployment && !member.refit &&
+    stationId === (site==='personal'?'wall-armory':'armurerie') &&
+    (site==='personal' ? member.installation.host.kind==='personal' &&
+      member.installation.host.shipId===controlled.selectedShipId
+    : member.installation.host.kind==='clan');
   const oldTriad = definition.source === 'triad' ? save.expeditionRoster?.members.find(entry => entry.id === definition.id) : null;
   const historicClan = definition.source === 'clan' && (!member || member.legacyClanPost);
   const assignment = member?.assignment ? companionHostLabel(member.assignment) : historicClan ? 'Poste historique du Clan Ship' : oldTriad?.assignedShipId ? `${shipForId(oldTriad.assignedShipId).name} · affectation antérieure` : 'Réserve du réseau';
