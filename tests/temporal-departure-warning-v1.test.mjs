@@ -193,7 +193,7 @@ test('the clan dashboard counts only real historic allies and shows how many saf
   assert.equal(two[0].fateYear,1987);
   assert.equal(two[0].loyaltyCompleted,0);
   assert.equal(two[0].loyaltyTotal,6);
-  assert.match(two[0].nextAction,/Quête personnelle suivante/);
+  assert.match(two[0].nextAction,/Chasse personnelle suivante/);
   assert.equal(two[0].successorId,'pred-jungle-memory');
   const last=withHistoricalCompanion(campaign(3),'pred-jungle-pre1987');
   assert.equal(countdown.urgentTemporalCompanionsV1(last)[0].arrivalsRemaining,1);
@@ -227,7 +227,7 @@ test('a started contact and a completed field receipt produce different pre-depa
   next.companionResidence.loyalty=[{...draft,status:'active',chapterIndex:1,lastChoiceId:'respect'}];
   const progressed=countdown.temporalCompanionCountdownV1(next);
   assert.equal(progressed[0].loyaltyCompleted,1);
-  assert.match(progressed[0].nextAction,/Quête personnelle suivante/);
+  assert.match(progressed[0].nextAction,/Chasse personnelle suivante/);
 });
 
 test('dashboard previews are read-only and the timeline panel renders real loyalty deadlines',()=>{
