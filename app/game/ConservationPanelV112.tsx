@@ -52,15 +52,15 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
       <p>{owned?"État "+ledger.toolCondition+"/100 · durée de travail ×"+flayingToolWorkMultiplierV112(ledger.toolCondition).toFixed(2):"Outil non acquis : disponible à l’armurerie."}</p>
       <p>Chaque utilisation validée use de {fieldToolWearPerUseV112(!!ledger.reinforcedTool)} points
         ({ledger.reinforcedTool?"renforcé · 4":"d'origine · 5"}). Un geste interrompu ne coûte rien.
-        L'affûtage au poste reste gratuit.</p>
+        L’affûtage au poste reste gratuit.</p>
       </div><button type="button" className="button" disabled={disabled||!owned||ledger.toolCondition===100}
         onClick={()=>act("repair","flaying-tool")}>Affûter gratuitement</button></div>
     <section className={styles.tool} data-field-tool-forge-v1 aria-label="Forge du Flaying Tool">
       <div>
         <h3>Renfort du Flaying Tool · matériaux de clan</h3>
-        <p>Échange d'abord une prise préparée contre des matériaux de clan, puis rends-toi à l'armurerie
-          pour forger l'échangeur du tranchant. Ce travail original consomme {FIELD_TOOL_FORGE_V1.materialUnits}
-          unités d'une même provenance, sans créer un autre outil ni ajouter de Marques.</p>
+        <p>Échange d’abord une prise contre des matériaux de clan, puis rends-toi à l’armurerie
+          pour forger l’échangeur du tranchant. Ce travail original consomme {FIELD_TOOL_FORGE_V1.materialUnits}
+          unités d’une même provenance, sans créer un autre outil ni ajouter de Marques.</p>
         <p>Usure : {FIELD_TOOL_FORGE_V1.baseWear} → {FIELD_TOOL_FORGE_V1.reinforcedWear} points par utilisation.
           {ledger.forgedToolReceiptV1
             ? " Renfort déjà enregistré : " + ledger.forgedToolReceiptV1.materialUnits +
@@ -68,7 +68,7 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
             : ledger.reinforcedTool
               ? " Ancien renfort conservé ; le clan d'origine n'était pas inscrit sur cette sauvegarde."
               : ""}</p>
-        {!atForge && <p>Forge physique indisponible ici : rejoins l'armurerie du clan.</p>}
+        {!atForge && <p>Forge physique indisponible ici : rejoins l’armurerie du clan.</p>}
         <div className={styles.work}>
           {TROPHY_EXCHANGE_CLANS_V147.filter(clan=>
             (FIELD_TOOL_FORGE_V1.allowedClanIds as readonly string[]).includes(clan.id)
