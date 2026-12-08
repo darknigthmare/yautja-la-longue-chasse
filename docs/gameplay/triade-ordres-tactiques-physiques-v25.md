@@ -64,3 +64,14 @@ La progression de maîtrise V22 (PR #269) et la progression de loyauté V23 (PR 
 - CI sur le **SHA final**, puis recette navigateur (clavier/manette + reprise) avant fusion.
 - Rebase sur la dernière branche #269 sans écraser ses propres modifications V22 XP ou V21 garde-robes ni les PR #279–#282.
 - Aucune édition de sauvegarde ou de propriété et aucun bonus gratuit de combat apportés par les boutons.
+
+
+## V25.1 — Contrat de fusion pour maîtrises de terrain V22 et loyauté V23
+
+Depuis la rédaction du premier lot, le parent PR #269 a ajouté une maîtrise de terrain V22 dérivée des **vraies chasses** (bonus d'attaque 0–4 et cadence jusqu'à ×0,94). La PR #281 contient un autre gain V23 issu des six **débriefs de loyauté** (bonus d'attaque 0–3), mais s'appuie sur une base antérieure à cette maîtrise. La fusion brute des deux risquerait **+4 +3 +2 pledged**, soit +9 dégâts non équilibrés.
+
+Le nouveau contrat pur app/game/systems/companionCombatBalanceV251.ts décide que les deux formations utilisent **un seul bonus de technique gagnée** égal au meilleur des deux : max(V22, V23), plafonné à +4. Le **serment déjà existant** conserve +2 supplémentaires, seulement si le joueur l'a véritablement enregistré, soit +6 dégâts au maximum par frappe. Les fonctions refusent les niveaux faux, négatifs, décimaux et hors plage, et n'écrivent aucun compteur ou bien.
+
+**Code actif de cette branche** : huntInsertion utilise désormais ce calcul avec la vraie maîtrise V22 et le vrai serment V1. Il existe un emplacement optionnel de calcul portant le **même nom de propriété V23 que la branche #281** (cooperationDamageBonusV23) mais il n'y a **aucun nouveau producteur de bonus** ni changement de puissance actuelle dans cette PR. La PR #281 devra se rebaser sur le propriétaire V22/ce contrat, et **retirer son addition brute +3** au profit de ce calcul unique ; ne pas fusionner sans cette inspection.
+
+Les tests du moteur vérifient le maximum +6 et un vrai coup d'allié lorsque les deux maîtrises seraient simultanément disponibles. Aucun nouveau rang social, XP, buff caché ou arme signature n'est accordé. La loyauté V23 n'est donc pas annoncée entièrement fusionnée : seul le pont **mathématique** et son réducteur de dégâts sont fournis.
