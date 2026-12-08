@@ -3871,6 +3871,7 @@ function resultFor(
             .map(enemy => ({
               id: enemy.id, kind: enemy.kind, archetype: enemy.archetype,
               x: enemy.x + enemy.width / 2,
+              yV9: enemy.y + enemy.height / 2, heightV9: enemy.height,
               health: enemy.health, maxHealth: enemy.maxHealth, damage: enemy.damage,
             }))
             .sort((a, b) => a.x - b.x)
