@@ -671,7 +671,9 @@ export type CompanionResidenceCommand =
   | { type: 'historical-farewell-choice'; id: import('./historicalFarewellsV1').HistoricalFarewellIdV1;
       stepId:string; choiceId:string }
   | { type: 'plan-refit'; id: CompanionResidentId; host: CompanionHost }
-  | { type: 'set-wardrobe'; id: CompanionResidentId; style: CompanionWardrobeStyleV21 }
+  | { type: 'set-wardrobe'; id: CompanionResidentId; style: CompanionWardrobeStyleV21;
+      /** Compare-and-swap with the actual prior palette, null before first styling. */
+      expectedStyle: CompanionWardrobeStyleV21 | null }
   | { type: 'fund-refit' | 'complete-refit' | 'cancel-refit' | 'reserve' | 'suspend' | 'resume'; id: CompanionResidentId }
   | { type: 'expand-clan-quarters' };
 export type CompanionResidenceAction = CompanionResidenceCommand & { expectedRevision: number; ownerCreatedAt: string };
@@ -748,8 +750,10 @@ function validCommand(action: unknown): action is CompanionResidenceAction {
   if (action.type === 'loyalty-respond') return exact(action, [...base, 'id', 'choiceId']) &&
     isLoyalPilotV1(action.id) && identity(action.choiceId);
   if (action.type === 'plan-refit') return exact(action, [...base, 'id', 'host']) && !!companionResidenceDefinition(action.id) && host(action.host);
-  if (action.type === 'set-wardrobe') return exact(action, [...base, 'id', 'style']) &&
-    isOriginalYautjaWardrobeEligibleV21(action.id) && !!normalizeCompanionWardrobeStyleV21(action.style);
+  if (action.type === 'set-wardrobe') return exact(action, [...base, 'id', 'style', 'expectedStyle']) &&
+    isOriginalYautjaWardrobeEligibleV21(action.id) &&
+    !!normalizeCompanionWardrobeStyleV21(action.style) &&
+    (action.expectedStyle === null || !!normalizeCompanionWardrobeStyleV21(action.expectedStyle));
   return ['fund-refit', 'complete-refit', 'cancel-refit', 'reserve', 'suspend', 'resume'].includes(String(action.type)) && exact(action, [...base, 'id']) && !!companionResidenceDefinition(action.id);
 }
 
@@ -929,6 +933,11 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     const style = normalizeCompanionWardrobeStyleV21(action.style);
     if (!style) return refuse('La palette contient une couleur ou des dreadlocks non autorisées.');
     const old = companionWardrobeForV21(next,id);
+    const expected = action.expectedStyle === null ? null :
+      normalizeCompanionWardrobeStyleV21(action.expectedStyle);
+    if ((old === null) !== (expected === null) ||
+        (old && expected && !companionWardrobeEqualV21(old,expected)))
+      return refuse('La tenue a changé depuis l’ouverture de l’éditeur. Relis le dossier avant de confirmer.');
     if (old && companionWardrobeEqualV21(old,style)) return same('Cette tenue est déjà enregistrée.');
     next.wardrobesV21 = [...(next.wardrobesV21??[]).filter(entry=>entry.id!==id),{id,style}];
     return finish('Préférences cosmétiques enregistrées pour cet Acolyte unique. Aucun masque, arme, grade ou stat ne change.');
