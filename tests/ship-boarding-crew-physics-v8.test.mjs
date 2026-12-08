@@ -146,6 +146,26 @@ test("V8 real 2D hazard hits only when companion's collision body enters its bou
   assert.equal(inactive.health,floor.health,"preserve the actual original hazard phase");
 });
 
+test("V8 an ally downed DURING the return remains a medical rescue if carried aboard",()=>{
+  const witness=crewWitness();
+  assert.equal(witness.members[0].health,100);
+  const state=started();
+  const returned=state.crewV6.map((actor,i)=>i===0
+    ? {...actor,status:"embarked",health:0,
+        physicalBodyV8:{...actor.physicalBodyV8,
+          x:state.distance-64,y:512,grounded:true},
+        at:state.distance-32}
+    : {...actor,status:"left-behind"});
+  const receipt=m.boardingCrewOutcomeV6(witness,returned,true);
+  assert.equal(receipt.members[0].health,0);
+  assert.deepEqual(receipt.injured,["karhek"]);
+  assert.deepEqual(receipt.extracted,["karhek"]);
+  assert.equal(m.validBoardingCrewOutcomeV6(witness,receipt,true),true,
+    "a healthy outward witness does not disprove a real return-path casualty");
+  assert.equal(m.validBoardingCrewOutcomeV6(witness,receipt,false),false,
+    "an exploding escape cannot record a safe medical delivery");
+});
+
 test("V8 a following Yautja can physically close the final 90-unit gap and board",()=>{
   const world={width:1000,floorY:624,minY:0,platforms:[],climbables:[],hazards:[]};
   const hunter={x:936,y:504,width:64,height:120,
