@@ -8,6 +8,8 @@ import { createCorpseDiscoveryV112, stepCorpseDiscoveryV112, restoreCorpseDiscov
   corpseDiscoveryReactionV112, corpseZoneFearV112, animalCorpseResponseV112,
   type CorpseDiscoveryStateV112, type DiscoveryActorV112 } from "./systems/corpseDiscoveryV112";
 import { drawDiscoverySignalV112 } from "./discoverySignalsV112";
+import { boardingArtRuntimeUrlsV16, drawBoardingCaptivesV16, drawBoardingMechanismsV16 } from "./shipBoardingArtV16";
+import type { ShipBoardingDeckV1 } from "./systems/shipBoardingV1";
 
 import {
   useCallback,
@@ -409,6 +411,8 @@ interface HuntCanvasProps {
   boardingCaptivesV10?: readonly BoardingCaptiveActorV10[];
   /** V13: retain this same simulation through the decision and physical return. */
   nativeBoardingV13?: boolean;
+  /** Authored mechanism positions, frozen with this hull; presentation only. */
+  boardingDecksV16?: readonly ShipBoardingDeckV1[];
   boardingReturnRequestV13?: BoardingNativeReturnRequestV13;
   boardingInputV13?: BoardingNativeInputV13;
   onBoardingDecisionV13?(event: { report: MissionResult; persistence: HuntPersistencePayload }): void;
@@ -2188,6 +2192,7 @@ function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinit
     extraction: { x: state.insertion.origin.x, y: state.world.floorY } } : state.world;
   const strikes = stepHuntCompanions(insertion, { delta, elapsed: state.elapsed, world: escortWorld,
     player: state.player, enemies: state.enemies, extracting: state.phase === 'extraction',
+    boardingRunIdV16: state.customLevel?.id.startsWith("ship-boarding-") ? state.insertionRunId : undefined,
     enemyBrains: state.aiBrains,
     covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)),
     boardingProgress: state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x).boardingProgress : 0 });
@@ -5914,6 +5919,7 @@ function renderGame(
   deviceScale: number,
   reducedMotion = false,
   heavyWearV146?: CustomizationV146["heavyWear"],
+  boardingDecksV16: readonly ShipBoardingDeckV1[] = [],
 ): void {
   context.setTransform(deviceScale, 0, 0, deviceScale, 0, 0);
   context.clearRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
@@ -6287,6 +6293,9 @@ function renderGame(
       state.player.x < platform.x + platform.width && state.player.x + state.player.width > platform.x);
   }
 
+  if (state.nativeBoardingV13) {
+    drawBoardingMechanismsV16(context, state, boardingDecksV16, assets.environmentProps, reducedMotion);
+  }
   if (!state.customLevel && mission.id === PILOT_MISSION_ID) {
     drawPilotDevices(context, state.exploration, { stone: assets.platformStone, module: assets.pilotModule });
   }
@@ -7144,37 +7153,7 @@ function renderGame(
   if (state.phase !== "dead" && state.phase !== "finished") {
     drawCanopyNavigationMarkersV112(context, currentCanopyNavigationV112(state).markers);
   }
-  // V10 ORIGINAL captive in the real ship, not a fictional post-mission
-  // counter. The silhouette is a temporary technical marker, not 1:1 art.
-  for(const captive of state.boardingCaptivesV10 ?? []){
-    if (boardingNativePassengerStatusV13(state.boardingReturnV13, "captive", captive.id) === "embarked") continue;
-    if(captive.x+captive.width<state.cameraX-120||
-       captive.x>state.cameraX+VIEW_WIDTH+120)continue;
-    context.save();
-    const cx=captive.x+captive.width/2;
-    context.globalAlpha=captive.status==="dead" ? 0.35 : 1;
-    context.fillStyle=captive.status==="restrained"?"#c5b48e":
-      captive.status==="freed"?"#94cbb8":"#b95a50";
-    context.beginPath();
-    context.ellipse(cx,captive.y+18,15,17,0,0,Math.PI*2);
-    context.fill();
-    context.fillRect(cx-15,captive.y+36,30,captive.height-38);
-    if(captive.status==="restrained"){
-      context.strokeStyle="#d4aa6b";context.lineWidth=3;
-      context.strokeRect(captive.x-8,captive.y-8,captive.width+16,captive.height+16);
-      context.beginPath();context.moveTo(captive.x-8,captive.y-8);
-      context.lineTo(captive.x+captive.width+8,captive.y+captive.height+8);
-      context.moveTo(captive.x+captive.width+8,captive.y-8);
-      context.lineTo(captive.x-8,captive.y+captive.height+8);context.stroke();
-    }
-    context.font="bold 12px system-ui, sans-serif";
-    context.textAlign="center";context.fillStyle="#f1e7d0";
-    context.fillText(captive.name,cx,captive.y-22,210);
-    context.fillText(captive.status==="restrained"?"LIBÉRER · E":
-      captive.status==="freed"?"SUIS LE CHASSEUR":
-      captive.status==="downed"?"BLESSÉ": "INERTE",cx,captive.y-9,170);
-    context.restore();
-  }
+  drawBoardingCaptivesV16(context, state, assets.environmentProps, "ground", reducedMotion);
   drawHuntCompanions(context, state, assets);
   drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147);
   const hunterAlpha = state.player.cloaked
@@ -7222,6 +7201,7 @@ function renderGame(
     );
     if (riderPoseV1) context.restore();
     drawAimAssist(context, state, loadout, appearance);
+    drawBoardingCaptivesV16(context, state, assets.environmentProps, "carried", reducedMotion);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
   if (!hunterInsideShip && meleePhaseLabel) {
@@ -13301,6 +13281,7 @@ export default function HuntCanvas({
   customLevel,
   boardingCaptivesV10,
   nativeBoardingV13 = false,
+  boardingDecksV16,
   boardingReturnRequestV13,
   boardingInputV13,
   onBoardingDecisionV13,
@@ -13355,6 +13336,8 @@ export default function HuntCanvas({
     boardingCaptivesV10?.map(actor=>({...actor})) ?? []);
   const isShipBoardingHost = frozenCustomLevel?.id.startsWith("ship-boarding-") === true;
   const [frozenNativeBoardingV13] = useState(() => nativeBoardingV13 && isShipBoardingHost);
+  const [frozenBoardingDecksV16] = useState(() => frozenNativeBoardingV13
+    ? boardingDecksV16?.map(deck => ({ ...deck })) ?? [] : []);
   const [frozenNativeHuntV14] = useState(() => frozenNativeBoardingV13 && !!onBoardingHuntCheckpointV14);
   const [frozenPreyContinuityV1] = useState(() => preyContinuityV1 ?? null);
   const [frozenInsertion] = useState(() => normalizePlanetInsertionPlan(insertionPlan) ?? { ...DEFAULT_PLAN });
@@ -13853,6 +13836,13 @@ export default function HuntCanvas({
       }
     };
     preloadEnvironmentAroundScreen(game.worldScreenId);
+    if (frozenNativeBoardingV13) {
+      const hasAuthoredCaptive = frozenBoardingCaptivesV10.some(actor =>
+        actor.id === "barge-ecorcheuse-captive-01" && actor.origin === "project-original");
+      for (const url of boardingArtRuntimeUrlsV16(hasAuthoredCaptive)) {
+        queueImage(url, image => { assets.environmentProps[url] = image; });
+      }
+    }
     if (mission.id === "volcano-bad-blood" && CINDER_FALLEN_HUNTER_MARKER_V19) {
       const { runtimeUrl } = CINDER_FALLEN_HUNTER_MARKER_V19;
       queueImage(runtimeUrl, (image) => { assets.environmentProps[runtimeUrl] = image; });
@@ -14670,7 +14660,7 @@ export default function HuntCanvas({
         // The host keeps this canvas mounted. No simulation/input polling runs beneath its overlay.
         lastTime=time;accumulator=0;
         input.pressed.clear();input.gamepadDialogActions.length=0;
-        renderGame(context,game,mission,loadout,appearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear);
+        renderGame(context,game,mission,loadout,appearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear,frozenBoardingDecksV16);
         frameId=requestAnimationFrame(frame);return;
       }
       if (openingActive) {
@@ -14688,7 +14678,7 @@ export default function HuntCanvas({
         navigateHuntDialogWithGamepad(huntDialogRef.current, input.gamepadDialogActions.splice(0));
         input.pressed.clear();
         input.gamepadHoundOrderV147 = null;
-        renderGame(context, game, mission, loadout, appearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear);
+        renderGame(context, game, mission, loadout, appearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear, frozenBoardingDecksV16);
         if (time - lastUiPush >= 100) {
           lastUiPush = time;
           setUi(snapshot(game, mission));
@@ -14775,6 +14765,7 @@ export default function HuntCanvas({
         deviceScale,
         fieldMotionPreference.matches,
         frozenHeavyWear,
+        frozenBoardingDecksV16,
       );
       if (time - lastUiPush >= 100) {
         lastUiPush = time;
@@ -14840,6 +14831,7 @@ export default function HuntCanvas({
     frozenHeavyWear,
     frozenCustomLevel,
     frozenNativeBoardingV13,
+    frozenBoardingDecksV16,
     frozenNativeHuntV14,
     frozenBoardingCaptivesV10,
     frozenPreyContinuityV1,

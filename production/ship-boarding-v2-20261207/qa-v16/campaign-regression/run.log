@@ -1,0 +1,17 @@
+V15: eligible crew and native physical return; complete campaign write refusal and reconciliation
+V15: confirmed native return; waiting for physical arrangement within elapsed bound
+V15: hatch pose reached; using native captive release and embarkation
+V15: genuine second page commits native result; stale first owner is refused
+V15: confirmed native return; waiting for physical arrangement within elapsed bound
+V15: hatch pose reached; using native captive release and embarkation
+V15: actual terminal projectile and missing crew/captive campaign outcomes
+{
+  "passed": true,
+  "result": "/tmp/boarding-v16-campaign-regression/result.json",
+  "tests": 4,
+  "screenshots": 10,
+  "errors": 0,
+  "warnings": 0,
+  "failures": 0,
+  "missingAssets": 0
+}

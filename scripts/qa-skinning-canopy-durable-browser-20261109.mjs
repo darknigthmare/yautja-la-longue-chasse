@@ -16,32 +16,133 @@ import {build} from 'esbuild';
 import {chromium} from 'playwright-core';
 import postcss from 'postcss';
 import tailwind from '@tailwindcss/postcss';
+import ts from 'typescript';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const out=path.resolve(root,process.env.SKINNING_CANOPY_QA_OUTPUT??'outputs/qa-skinning-canopy-20261109');
 const only=process.env.SKINNING_CANOPY_QA_CASE??'both';
 const bufferedTransfer=process.env.SKINNING_CANOPY_QA_TRANSFER==='buffered';
 const reinforceTool=process.env.SKINNING_CANOPY_QA_TOOL==='reinforced';
+const softwareRendering=process.env.SKINNING_CANOPY_QA_SOFTWARE_RENDERING==='1';
 const toolWear=reinforceTool?4:5;
 const afterFlay=new RegExp(String(25-toolWear)+'\\s*\\/\\s*100');
 const settledToolCondition=25-2*toolWear;
 assert.ok(['both','field','canopy'].includes(only));
-await mkdir(out,{recursive:true});
 const hash=value=>createHash('sha256').update(typeof value==='string'||ArrayBuffer.isView(value)?value:JSON.stringify(value)).digest('hex');
 const revision=execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim();
 const dirty=execFileSync('git',['status','--porcelain'],{cwd:root,encoding:'utf8'}).trim().split('\n').filter(Boolean);
 const source=await readFile(path.join(root,'app/game/HuntCanvas.tsx'),'utf8');
-const marker='    const fixedStep = 1 / 60;';
-assert.equal(source.split(marker).length,2,'One native lifecycle hook boundary');
 const observer='    window.__onSkinningCanopyMountV112?.({get game(){return game;},input,get alive(){return alive;},resumed:resumeSnapshot!=null,mission,encounterRun,native:{makeEnemy,damageEnemy,createDropShipArrival,canopySupportReachableV112,solvePlayerRigFrame}});\n';
-const boardingMarker='      finish(resultFor(state, mission, difficulty, "success"));';
-assert.equal(source.split(boardingMarker).length,2,'One native successful boarding result');
+function nodesWithin(node,predicate){
+  const found=[];
+  const visit=current=>{if(predicate(current))found.push(current);ts.forEachChild(current,visit);};
+  visit(node);return found;
+}
+function unique(nodes,message){assert.equal(nodes.length,1,message);return nodes[0];}
+const canvasTree=ts.createSourceFile('HuntCanvas.tsx',source,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+assert.deepEqual(canvasTree.parseDiagnostics,[],'The native Canvas source parses before instrumentation');
+const canvasComponent=unique(canvasTree.statements.filter(node=>ts.isFunctionDeclaration(node)&&node.name?.text==='HuntCanvas'),'One native HuntCanvas component');
+const initialization=unique(nodesWithin(canvasComponent.body,node=>{
+  if(!ts.isCallExpression(node)||!ts.isIdentifier(node.expression)||node.expression.text!=='useEffect')return false;
+  const callback=node.arguments[0];
+  return callback&&ts.isArrowFunction(callback)&&nodesWithin(callback.body,child=>
+    ts.isCallExpression(child)&&ts.isIdentifier(child.expression)&&child.expression.text==='makeGameState').length>0;
+}),'One native initialization effect');
+const initializationBody=initialization.arguments[0].body;
+assert.ok(ts.isBlock(initializationBody));
+const fixedStep=unique(initializationBody.statements.filter(node=>ts.isVariableStatement(node)&&
+  node.declarationList.declarations.some(declaration=>ts.isIdentifier(declaration.name)&&declaration.name.text==='fixedStep')),
+'One simulation clock declaration in the native initialization effect');
+const updatePlayer=unique(canvasTree.statements.filter(node=>ts.isFunctionDeclaration(node)&&node.name?.text==='updatePlayer'),'One native updatePlayer');
+const completedShip=unique(nodesWithin(updatePlayer.body,node=>ts.isIfStatement(node)&&
+  ts.isPropertyAccessExpression(node.expression)&&ts.isIdentifier(node.expression.expression)&&
+  node.expression.expression.text==='shipStep'&&node.expression.name.text==='completed'),
+'One completed transport branch in native player simulation');
+assert.ok(ts.isBlock(completedShip.thenStatement));
+const terminalStatement=unique(completedShip.thenStatement.statements.filter(node=>ts.isExpressionStatement(node)&&
+  ts.isCallExpression(node.expression)&&ts.isIdentifier(node.expression.expression)&&node.expression.expression.text==='finish'),
+'The completed native transport emits exactly one terminal result');
+const resultCall=terminalStatement.expression.arguments[0];
+assert.ok(resultCall&&ts.isCallExpression(resultCall)&&ts.isIdentifier(resultCall.expression)&&resultCall.expression.text==='resultFor');
+assert.equal(resultCall.arguments.length,4);
+assert.deepEqual(resultCall.arguments.slice(0,3).map(node=>node.getText(canvasTree)),['state','mission','difficulty']);
+const outcome=resultCall.arguments[3];
+assert.ok(ts.isConditionalExpression(outcome),'The native result retains its physical-retreat decision');
+assert.ok(ts.isPropertyAccessExpression(outcome.condition));
+assert.equal(outcome.condition.expression.getText(canvasTree),'state');
+assert.equal(outcome.condition.name.text,'retreatRequestedV1');
+assert.ok(ts.isStringLiteral(outcome.whenTrue)&&ts.isStringLiteral(outcome.whenFalse));
+assert.equal(outcome.whenTrue.text,'abandoned');assert.equal(outcome.whenFalse.text,'success');
+// Reuse the complete native expression once, including its outcome decision.
+// The observer runs immediately before the unchanged finish callback.
 const boardingObserver=[
-  '      const terminalResult = resultFor(state, mission, difficulty, "success");',
-  '      window.__onSkinningCanopyResultV169?.(terminalResult);',
-  '      finish(terminalResult);',
+  `const skinningCanopyTerminalResultV169 = ${resultCall.getText(canvasTree)};`,
+  '      window.__onSkinningCanopyResultV169?.(skinningCanopyTerminalResultV169);',
+  '      finish(skinningCanopyTerminalResultV169);',
 ].join('\n');
-const instrumentedSource=source.replace(marker,observer+marker).replace(boardingMarker,boardingObserver);
+const edits=[
+  {start:fixedStep.getStart(canvasTree),end:fixedStep.getStart(canvasTree),text:observer.trimStart()+'    '},
+  {start:terminalStatement.getStart(canvasTree),end:terminalStatement.end,text:boardingObserver},
+].sort((a,b)=>b.start-a.start);
+let instrumentedSource=source;
+for(const edit of edits)instrumentedSource=instrumentedSource.slice(0,edit.start)+edit.text+instrumentedSource.slice(edit.end);
+assert.deepEqual(ts.createSourceFile('HuntCanvas.tsx',instrumentedSource,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX).parseDiagnostics,[],
+  'Both declared observer insertions preserve valid native source');
+const instrumentationBinding={
+  mountFunction:'HuntCanvas',mountBoundary:'initialization useEffect / fixedStep',
+  resultFunction:'updatePlayer',resultBranch:'shipStep.completed',nativeResultExpression:resultCall.getText(canvasTree),
+  nativeSourceSha256:hash(source),instrumentedSourceSha256:hash(instrumentedSource),
+};
+if(process.argv.includes('--check-instrumentation')){
+  // This bounded check runs the real transport and result builder in Node. It
+  // establishes observer identity/order, not a browser or campaign playthrough.
+  const built=await build({stdin:{contents:instrumentedSource+'\nexport {makeGameState,updatePlayer,interact,resultFor,createDropShipArrival};\nexport {defaultSave} from "./save";\nexport {MISSION_BY_ID} from "./data";',
+    resolveDir:path.join(root,'app/game'),loader:'tsx'},bundle:true,write:false,format:'cjs',platform:'node',jsx:'automatic',
+    loader:{'.module.css':'empty'},external:['react','react/jsx-runtime','react-dom'],logLevel:'silent'});
+  const compiled={exports:{}},events=[];
+  runInNewContext(built.outputFiles[0].text,{module:compiled,exports:compiled.exports,require:createRequire(import.meta.url),
+    window:{__onSkinningCanopyResultV169:result=>events.push({kind:'observe',result})}});
+  const native=compiled.exports,cases=[];
+  for(const retreat of [false,true]){
+    events.length=0;
+    const save=native.defaultSave('2026-11-09T00:00:00.000Z'),mission=native.MISSION_BY_ID['jungle-vey'];
+    const game=native.makeGameState(mission,save.loadout,save.inventory,'hunter',save.appearance,false,false,'observer-check',save.exploration);
+    // Disclosed terminal prerequisites; movement, transport phases, native
+    // result construction and finish ordering below are not replaced.
+    game.phase='extraction';game.retreatRequestedV1=retreat;game.trophyCarried=!retreat;
+    game.trophyClaim=retreat?null:{id:mission.id+':observer-check-apex',definitionId:mission.trophy.id,
+      targetName:mission.targetName,targetKind:mission.targetKind,partId:mission.trophy.partId,condition:'intact',quality:'worthy'};
+    game.trophyVictory=null;game.dropShip=native.createDropShipArrival();
+    Object.assign(game.player,{x:game.world.extraction.x-game.player.width/2,y:game.world.floorY-game.player.height,
+      previousY:game.world.floorY-game.player.height,velocityX:0,velocityY:0,grounded:true});
+    const input={keyboardHeld:new Set(),touchHeld:new Set(),gamepadHeld:new Set(),pressed:new Set(),pointerScreen:null};
+    const finish=result=>events.push({kind:'finish',result});
+    let frames=0;
+    while(game.dropShip.phase!=='complete'&&frames<900){
+      if(game.dropShip.phase==='hover')native.interact(game,mission,'hunter');
+      game.elapsed+=1/60;
+      native.updatePlayer(game,mission,save.loadout,save.inventory,save.appearance,'hunter',input,1/60,finish);
+      frames++;
+    }
+    assert.equal(game.dropShip.phase,'complete','The native transport must complete its real phases');
+    assert.deepEqual(events.map(event=>event.kind),['observe','finish']);
+    assert.equal(events[0].result,events[1].result,'The observer and finish receive the identical native result');
+    const expected=retreat?'abandoned':'success';
+    assert.equal(events[0].result.outcome,expected);
+    const recomputed=native.resultFor(game,mission,'hunter',expected);
+    // A second native resultFor call stamps a later wall time. Check that clock
+    // explicitly, then compare every gameplay field without replacing Date.
+    assert.ok(Date.parse(events[0].result.completedAt)<=Date.parse(recomputed.completedAt));
+    assert.ok(Date.parse(recomputed.completedAt)<=Date.now());
+    assert.deepEqual({...events[0].result,completedAt:recomputed.completedAt},{...recomputed});
+    if(retreat)assert.equal(events[0].result.physicalExtractionV1,true);
+    cases.push({outcome:expected,frames,observedBeforeFinish:true,identicalNativeResult:true,
+      physicalExtractionV1:events[0].result.physicalExtractionV1??false});
+  }
+  console.log(JSON.stringify({classification:'NATIVE_INSTRUMENTATION_PASS',browserExecuted:false,instrumentationBinding,cases},null,2));
+  process.exit(0);
+}
+await mkdir(out,{recursive:true});
 const bootstrap=await build({stdin:{contents:'export {applyMissionResult,defaultSave,SAVE_STORAGE_KEY} from "./app/game/save";export {GALAXY_NAVIGATION} from "./app/game/galaxyNavigation";export {applyHunterForgeToolReinforcementV146,forgeMaterialKeyV146,planForgeToolReinforcementV146} from "./app/game/systems/hunterCustomizationPersistenceV146";',resolveDir:root,loader:'ts'},bundle:true,write:false,format:'cjs',platform:'node',logLevel:'silent'});
 const mod={exports:{}};
 runInNewContext(bootstrap.outputFiles[0].text,{module:mod,exports:mod.exports,require:createRequire(import.meta.url),structuredClone,TextEncoder});
@@ -77,9 +178,10 @@ for(const file of Object.keys(bundle.metafile.inputs).filter(name=>name.startsWi
 const report={
   schemaVersion:1,startedAt:new Date().toISOString(),sourceCommit:revision,workingTreeDirty:dirty.length>0,workingTreeOverlay:dirty,
   classification:'IN_PROGRESS',browserExecuted:false,passed:false,checks:[],captures:[],errors:[],cases:{},admissionArrivals:[],
-  sourceHashes,hookSha256:hash(observer),boardingObserverSha256:hash(boardingObserver),bundleSha256:hash(js.contents),cssBundleSha256:hash(css.contents),
+  rendering:softwareRendering?'Chromium software rendering (--disable-gpu); no hardware-GPU qualification':'Chromium default rendering',
+  sourceHashes,instrumentationBinding,hookSha256:hash(observer),boardingObserverSha256:hash(boardingObserver),bundleSha256:hash(js.contents),cssBundleSha256:hash(css.contents),
   inputTimestampSemantics:'Input logs use the nearest decision observation, not the exact browser event-dispatch clock. Native simulation continues while screenshots, DOM inspection and protocol messages are processed.',
-  instrumentation:['One declared Canvas mount hook exposes read-only state plus the disclosed initial/terminal fixture setup','A read-only Canvas observer copies the successful native result immediately before the existing finish callback','A passthrough Storage.prototype.setItem observer records the successful native platform call without changing bytes or acknowledgements','No production GameClient callback, ownership check, sidecar encoder, writer or claim is substituted'],
+  instrumentation:['One declared Canvas mount hook exposes read-only state plus the disclosed initial/terminal fixture setup','A read-only Canvas observer copies the actual native transport result immediately before the existing finish callback, preserving the success/physical-retreat decision','A passthrough Storage.prototype.setItem observer records the successful native platform call without changing bytes or acknowledgements','No production GameClient callback, ownership check, sidecar encoder, writer or claim is substituted'],
   admission:{kind:'Declared saved field tool at 25/100'+(reinforceTool?', with the forge reducer applied to two archived bones':''),sha256:hash(admission),save:admission},
   scope:'Complete production GameClient, its actual campaign front end, admission/claim, active-hunt serializer and localStorage writer. Mounted HuntCanvas uses the native rAF, DOM controls and keyboard listeners. One initial physical prey is created through native damage for field work. A separate declared terminal segment prepares Apex prerequisites and initial position; outcome and settlement are native. Canopy starts at the canonical insertion with original geometry, enemies and hazards.',
   limits:['Automated desktop Chromium, not physical phone/controller or novice comprehension','No artistic or audio-listening qualification; audio is muted','No complete campaign or eight-mission ground fallback claim','The terminal extraction segment has a declared position/prerequisite fixture and does not prove intervening main-route traversal'],
@@ -188,6 +290,7 @@ async function reloadHunt(label){
   return{before,after};
 }
 async function newCase(kind){
+  console.log('START native '+kind+' browser case');
   context=await browser.newContext({viewport:{width:1280,height:900},deviceScaleFactor:1});
   await context.addInitScript(({save,key})=>{
     if(localStorage.length===0)localStorage.setItem(key,JSON.stringify(save));
@@ -196,6 +299,7 @@ async function newCase(kind){
     window.__onSkinningCanopyResultV169=result=>results.push(structuredClone(result));
   },{save:admission,key:storageKey});
   page=await context.newPage();
+  console.log('READY native '+kind+' browser page');
   page.setDefaultTimeout(45000);
   page.on('pageerror',error=>report.errors.push({case:kind,error:String(error)}));
   await page.goto('http://127.0.0.1:'+server.address().port+'/?case='+kind);
@@ -675,8 +779,11 @@ async function canopy(){
 }
 try{
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
-  browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE??'/usr/bin/chromium',headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+  browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE??'/usr/bin/chromium',headless:true,
+    ...(softwareRendering?{ignoreDefaultArgs:['--disable-dev-shm-usage']}:{ }),
+    args:['--no-sandbox',...(softwareRendering?['--disable-gpu']:['--disable-dev-shm-usage'])]});
   report.browserExecuted=true;report.browserVersion=browser.version();
+  console.log('READY Chromium '+report.browserVersion+' / '+report.rendering);
   if(only!=='canopy')await field();
   if(only!=='field')await canopy();
   report.passed=report.errors.length===0&&report.checks.every(item=>item.status==='PASS');

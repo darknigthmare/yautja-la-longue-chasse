@@ -12,7 +12,8 @@
     "blockout": "Prototype visuel non validé",
     "missing": "Non implémenté",
     "pending": "Qualification attendue",
-    "tested-local": "Contrôle local exécuté et documenté ; portée limitée aux scénarios cités, CI et revue artistique distinctes"
+    "tested-local": "Contrôle local exécuté et documenté ; portée limitée aux scénarios cités, CI et revue artistique distinctes",
+    "partial": "Partie produite ou reliée ; éléments restants explicités dans le détail, sans qualification globale ni approbation artistique"
   },
   "rules": [
     "Ne jamais marquer 1:1 sans preuve source et revue artistique humaine",
@@ -44,7 +45,7 @@
       "category": "art",
       "id": "damage-ship-silhouettes",
       "status": "missing",
-      "detail": "Coques déformées par dégâts et projection de débris"
+      "detail": "141 fichiers de vaisseaux existent dans Git, notamment des profils intacts. Les silhouettes réellement déformées par classe et leurs débris sourcés ne sont pas produits par V16."
     },
     {
       "category": "art",
@@ -61,20 +62,20 @@
     {
       "category": "art",
       "id": "escape-pods",
-      "status": "missing",
-      "detail": "Capsule et séquences de secours"
+      "status": "partial",
+      "detail": "Art de capsule existant vérifié dans Git, lié à Dek/Badlands par shipCatalogue ; aucun remplacement générique des capsules des coques originales. Accès, occupants, éjection et séquences de secours restent à livrer."
     },
     {
       "category": "art",
       "id": "gangway-airlocks",
-      "status": "missing",
-      "detail": "Porte, articulation, échelle, câbles et embranchement"
+      "status": "partial",
+      "detail": "V16 réutilise le cadre et le panneau V21 dans le Canvas natif ; glissement du panneau lié à la progression réelle du sas, proportions conservées. Passerelle articulée, câbles et embranchements restent ouverts. Revue artistique humaine en attente."
     },
     {
       "category": "art",
       "id": "reactor-original-hulls",
-      "status": "missing",
-      "detail": "Décors de réacteur par classe avec plans multi-ponts"
+      "status": "partial",
+      "detail": "V16 produit et relie une console originale et une vanne de pression aux mécanismes natifs. Réacteurs complets et architectures multi-ponts propres à chaque classe de coque restent à produire."
     },
     {
       "category": "art",
@@ -85,14 +86,14 @@
     {
       "category": "art",
       "id": "v10-original-captive-animated-1to1",
-      "status": "missing",
-      "detail": "Repère géométrique provisoire; sprite original complet et animations de liens, libération, panique, blessure et portage à produire"
+      "status": "partial",
+      "detail": "V16 produit et relie dix poses PNG de la même identité originale : attente, entraves, quatre marches, deux grimpes, blessure et portage. Alpha/pivots inspectés, mêmes états physiques ; transitions de libération, panique et mort dédiée encore ouvertes. Aucune certification canonique 1:1 ni statut validated."
     },
     {
       "category": "art",
       "id": "vacuum-sparks",
       "status": "missing",
-      "detail": "Jets atmosphériques, gel, débris, feu et fumée à l'échelle"
+      "detail": "Des effets de pod existent dans un autre contexte. Jets atmosphériques directionnels, gel, particules sous pression, feu/fumée et débris propres aux coques restent à produire et intégrer."
     },
     {
       "category": "audio",
@@ -428,7 +429,7 @@
       "category": "source",
       "id": "multi-deck-lifts",
       "status": "missing",
-      "detail": "Échelles et chaînes source jouables via V7, suivies jusqu'au pont par V12 ; ascenseurs dynamiques, portes mobiles et navigation globale toujours manquants."
+      "detail": "V16 relie les supports statiques, échelles et chaînes réels dans un graphe multi-ponts. Les ascenseurs dynamiques et les écoutilles mobiles restent à produire."
     },
     {
       "category": "source",
@@ -523,8 +524,8 @@
     {
       "category": "source",
       "id": "return-yautja-2d-pathfinding-v8",
-      "status": "missing",
-      "detail": "Navigation complexe multi-ponts, ascenseurs mobiles, IA combat/cooperative fire et guidage tactique à travers les couloirs restent hors V8 (waypoints échelle conservateurs uniquement)"
+      "status": "partial",
+      "detail": "V16 : graphe des supports à l’empreinte des corps, descentes/remontées entre passerelles, détour réel autour des cloisons et retour physique au sas ; raccord des acolytes natifs limité à boarding-v6. Ascenseurs mobiles, tir de couverture et guidage tactique restent ouverts."
     },
     {
       "category": "source",
@@ -595,8 +596,8 @@
     {
       "category": "source",
       "id": "v10-complex-captive-pathfinding",
-      "status": "missing",
-      "detail": "V12 partage un suivi local vérifié jusqu'au pont et au sas ; graphe global, ascenseurs, portes mobiles, protection tactique et dialogues restent non livrés. Tirs hostiles touchant le captif à l'aller désormais raccordés."
+      "status": "partial",
+      "detail": "V16 : captif natif et retour historique suivent les transitions de pont réelles ; passage selon hauteur/largeur, chemin impossible bloqué, reprise sur échelle sans nouveau champ. Ascenseurs, portes mobiles, protection tactique et dialogues restent ouverts."
     },
     {
       "category": "source",
@@ -626,7 +627,7 @@
       "category": "source",
       "id": "v11-captive-ladder-navigation",
       "status": "wired",
-      "detail": "Suivi local V12 partagé : arrivée et support réels sur le pont, descente intermédiaire, échelle choisie parmi les vrais objets, pas de téléportation ni de saut déclenché à tort en lâchant l'échelle."
+      "detail": "Suivi local V12 complété par le graphe V16 : transitions successives sur les seuls supports réels, descente puis remontée entre passerelles de même hauteur ; solveurs physiques et blessures conservés."
     },
     {
       "category": "source",
@@ -643,8 +644,8 @@
     {
       "category": "source",
       "id": "v11-full-route-graph-elevators",
-      "status": "missing",
-      "detail": "Navigation multi-étages globale, ascenseurs et écoutilles mobiles, évitement tactique; V11 n'est qu'un suivi local sur échelle réelle"
+      "status": "partial",
+      "detail": "V16 livre le graphe déterministe des supports statiques et transitions par échelle/chaîne, avec invalidation géométrique du cache. Ascenseurs, écoutilles mobiles et évitement tactique ne sont pas livrés."
     },
     {
       "category": "source",
@@ -831,6 +832,60 @@
       "id": "v15-static-analysis-ci-gates",
       "status": "wired",
       "detail": "Checkout réduit corrigé pour native-asset-origin ; CI conserve les tests et TypeScript complet, plus lint des neuf fichiers. Lint local huit fichiers réussi ; analyses complètes locales interrompues par les limites mémoire. Lire les résultats CI du commit publié."
+    },
+    {
+      "category": "systems",
+      "id": "v16-static-deck-navigation",
+      "status": "wired",
+      "detail": "Supports accessibles selon le corps, transitions réelles et route déterministe ; cache invalidé sur changement géométrique ; reprise préservée avec des copies identiques des échelles grâce aux identifiants. IA native équipage/captif et retour historique reliés. Voir docs/ship-boarding-v16-navigation-20261208.md."
+    },
+    {
+      "category": "qa",
+      "id": "v16-native-navigation-and-resume",
+      "status": "tested-local",
+      "detail": "12 tests nouveaux et 75 voisins réussis : trois ponts, aller-retour, cloisons, corridor selon gabarit, reprise native V3 sur échelle identique pendant 420 images, blessure et retour jusqu’au sas/poussée avec deux acolytes et un captif. Journaux détaillés dans qa-v16/navigation."
+    },
+    {
+      "category": "qa",
+      "id": "v16-legacy-fixture-bindings",
+      "status": "tested-local",
+      "detail": "30 tests ciblés et deux issues de transport réel au mode --check-instrumentation réussis. AST remplace les fenêtres textuelles fragiles, vraies fonctions de sauvegarde/reprise liées. Le parcours navigateur canopée est non qualifié ; tentatives et limites conservées dans qa-v16/fixture-repairs."
+    },
+    {
+      "category": "art",
+      "id": "v16-original-png-family",
+      "status": "wired",
+      "detail": "12 nouveaux PNG, 20 274 952 octets d’origine conservés, 16 générations dont 4 candidats écartés. Dix poses de captif et deux mécanismes ; deux portes V21 réutilisées sans duplication. Provenance, prompts, alpha et audit des 12 catégories initiales dans art-v16. pending-human-review."
+    },
+    {
+      "category": "systems",
+      "id": "v16-native-art-renderer",
+      "status": "wired",
+      "detail": "Catalogue runtime de 14 ressources, alphaBounds mesurés et pivots. Chargement limité au host natif, poses pilotées par mouvement/transport réels, art porté au premier plan même en secours, mécanismes aux points du reducer ; aucun champ de sauvegarde ni attribution de sauvetage graphique."
+    },
+    {
+      "category": "qa",
+      "id": "v16-raster-alpha-and-native-pose-contract",
+      "status": "tested-local",
+      "detail": "8 tests exécutés : ensemble exact des 14 IDs, dimensions/alpha/marges mesurés, phases de marche/grimpe, blessure/portage/embarquement, pivots/aspect, secours visible sans PNG, positions des mécanismes et chargement sélectif. Capture navigateur et revue artistique distinctes."
+    },
+    {
+      "category": "qa",
+      "id": "v16-native-browser-art-navigation",
+      "status": "tested-local",
+      "detail": "Quatre groupes réussis et huit captures dans le vrai Canvas : descente, traversée, remontée, armement/désarmement, portage et fermeture. Quatorze textures réellement dessinées avant galerie, aucune erreur ni ressource manquante. Positions contrôlées, avaries actives, rendu logiciel ; revue artistique humaine distincte."
+    },
+    {
+      "category": "qa",
+      "id": "v16-campaign-browser-regression",
+      "status": "tested-local",
+      "detail": "Script V15 inchangé réexécuté sur V16 : quatre groupes, trois scénarios, dix captures. Règlement conjoint, écritures refusées, reçu réconcilié, concurrence ordonnée de deux propriétaires et pertes terminales persistantes. Aucune erreur navigateur ni ressource manquante."
+    },
+    {
+      "category": "qa",
+      "id": "v16-final-integrated-checks",
+      "status": "tested-local",
+      "detail": "376/376 tests sur 28 fichiers, lint strict de 14 fichiers et deux issues natives d’instrumentation réussis. 83 empreintes inchangées avant/après ; commands.json et validation.json. La CI conserve aussi le lint complet HuntCanvas/GameClient et TypeScript intégral du commit publié."
     }
   ]
 }

@@ -3,6 +3,7 @@ import { BOARDING_RETURN_CLIMB_SPEED_V7, stepBoardingReturnMotionV7,
 } from "./shipBoardingReturnPhysicsV7";
 import { appendPlatformMotionTraceV13, clampPlatformMotionTraceV13,
   type PlatformMotionTraceSegmentV13 } from "./platformMotionTraceV13";
+import { planBoardingDeckNavigationV16 } from "./shipBoardingDeckNavigationV16";
 
 const clamp=(value:number,min:number,max:number)=>Math.max(min,Math.min(max,value));
 
@@ -18,8 +19,8 @@ export interface BoardingFollowerProfileV12 {
  * special movement state exists. Navigation is derived from the exact world
  * handed off by HuntCanvas, so a V4 checkpoint needs no additional fields.
  *
- * This is cautious local navigation, NOT a global multi-deck pathfinder:
- * inaccessible decks remain inaccessible until the hunter finds a route.
+ * V16 selects successive real deck transitions before this local movement.
+ * If no supported route exists, the historical local movement still applies.
  */
 export function stepBoardingFollowerNavigationV12(
   body:BoardingReturnBodyV7,
@@ -36,7 +37,14 @@ export function stepBoardingFollowerNavigationV12(
   const center=body.x+body.width/2;
   const hunterCenter=hunter.x+hunter.width/2;
   const feet=body.y+body.height,hunterFeet=hunter.y+hunter.height;
-  const vertical=hunterFeet-feet;
+  const originalFollowTarget=atHatch?world.width-profile.hatchInset:
+    clamp(hunterCenter-profile.followDistance,body.width/2,world.width-body.width/2);
+  const route=planBoardingDeckNavigationV16(body,{
+    centerX:originalFollowTarget,feetY:atHatch?world.floorY:hunterFeet,
+    supportX:atHatch?originalFollowTarget:hunterCenter,
+  },world);
+  const targetFeet=route?.feetY??hunterFeet;
+  const vertical=targetFeet-feet;
   // A ballistic jump is not a change of deck. Begin a new transition from
   // support, or finish an existing climb all the way to its target plane.
   const requiresLadder=body.grounded&&Math.abs(vertical)>48 ||
@@ -44,15 +52,15 @@ export function stepBoardingFollowerNavigationV12(
   const ladders=requiresLadder ? world.climbables.filter(zone=>
     zone.y<=Math.min(feet,hunterFeet)+32 &&
     zone.y+zone.height>=Math.max(feet,hunterFeet)-32) : [];
-  const ladder=[...ladders].sort((a,b)=>{
+  const ladder=route?.kind==="ladder"?route.ladder:route?undefined:[...ladders].sort((a,b)=>{
     const score=(zone:typeof a)=>{
       const x=zone.x+zone.width/2;
       return Math.abs(x-center)+.3*Math.abs(x-hunterCenter);
     };
     return score(a)-score(b);
   })[0];
-  const followTarget=atHatch?world.width-profile.hatchInset:
-    clamp(hunterCenter-profile.followDistance,body.width/2,world.width-body.width/2);
+  const followTarget=route?.kind==="ladder"?route.exitX:
+    route?.centerX??originalFollowTarget;
   const target=ladder?ladder.x+ladder.width/2:followTarget;
   const desiredCenter=clamp(center+clamp(target-center,-speed*dt,speed*dt),
     body.width/2,world.width-body.width/2);
@@ -85,7 +93,7 @@ export function stepBoardingFollowerNavigationV12(
       });
       return climbed;
     }
-    const reachedDeck=Math.abs(climbed.y+climbed.height-hunterFeet)<=.00001;
+    const reachedDeck=Math.abs(climbed.y+climbed.height-targetFeet)<=.00001;
     const nextCenter=climbed.x+climbed.width/2;
     // Detach without a jump impulse: the body may already be grounded on a
     // solid deck. Its position and velocity still belong to the same solver.

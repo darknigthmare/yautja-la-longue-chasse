@@ -15,7 +15,9 @@ const ast = ts.createSourceFile("HuntCanvas.tsx", source, ts.ScriptTarget.Latest
 const bundled = await build({
   stdin: {
     contents: `${source.replace("export default function HuntCanvas", "function HuntCanvas")}
-export { makeGameState, applyPlayerJump, updatePlayerJump, updatePlayer, stepGame, pollGamepad, isHeldKeyboardAction, HUNT_CONTROL_ACTIONS, captureCheckpoint, restoreCheckpoint, snapshot, discoverWorldScreen, freshJumpAssistState, matchingControlActions, firstHuntObservation, createFirstHuntLearning, firstHuntHint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint }; export { defaultSave } from "./save"; export { MISSION_BY_ID } from "./data"; export { DEFAULT_CONTROL_BINDINGS } from "./systems/controlBindings"; export {stepHoldTogglesV112,freshRitualAssistV112} from "./systems/huntAccessibilityV112";`,
+export { makeGameState, applyPlayerJump, updatePlayerJump, updatePlayer, stepGame, pollGamepad, isHeldKeyboardAction, HUNT_CONTROL_ACTIONS, captureCheckpoint, restoreCheckpoint, snapshot, discoverWorldScreen, freshJumpAssistState, matchingControlActions, firstHuntObservation, createFirstHuntLearning, firstHuntHint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint };
+export { boardingNativeHuntLifecycleV14, attachBoardingNativeHuntLifecycleV14, boardingNativePersistenceV13, checkpointBoardingNativeHuntV14, persistencePayloadFor, ritePersistenceKeyV77, huntPodRecoveryPersistenceKey, medicompPersistenceKey, heritageFieldMarkerV152, heritageFieldHuntsV152 };
+export { defaultSave } from "./save"; export { MISSION_BY_ID } from "./data"; export { DEFAULT_CONTROL_BINDINGS } from "./systems/controlBindings"; export {stepHoldTogglesV112,freshRitualAssistV112} from "./systems/huntAccessibilityV112";`,
     resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)),
     sourcefile: fileURLToPath(canvasUrl), loader: "tsx",
   },
@@ -36,13 +38,15 @@ const plain = value => JSON.parse(JSON.stringify(value));
 const close = (actual, expected, tolerance = 1e-6) => assert.ok(Math.abs(actual - expected) < tolerance, `${actual} expected ${expected}`);
 
 function lifecycle(name, environment) {
-  let declaration;
+  const declarations=[];
   const visit = (node) => {
-    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declaration = node;
+    if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declarations.push(node);
     else ts.forEachChild(node, visit);
   };
   visit(ast);
-  assert.ok(declaration, `production ${name} handler exists`);
+  assert.equal(declarations.length,1,`One production ${name} handler exists.`);
+  const [declaration]=declarations;
+  assert.ok(declaration.initializer&&ts.isArrowFunction(declaration.initializer));
   const code = ts.transpileModule(`const handler = ${declaration.initializer.getText(ast)};`, {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
   }).outputText;
@@ -65,6 +69,11 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     ...runtime, input, game: state, mission, loadout: save.loadout, inventory: save.inventory,
     appearance: save.appearance, difficulty: "hunter", reducedGore: false, screenShake: false,
     hardcoreHunt: false,
+    // This fixture is a ground hunt after its briefing, without a heritage route.
+    openingActive:false,openingInterruptedV14:false,
+    frozenPreyContinuityV1:null,frozenBoardingCaptivesV10:[],frozenNativeBoardingV13:false,
+    frozenNativeHuntV14:false,invalidResume:false,nativeDecisionNotifiedV13:false,
+    heritageFieldRecorded:false,heritageFieldRef:{current:{route:null}},
     ecologyRunSeed: "jump-retry", activeBindings: runtime.DEFAULT_CONTROL_BINDINGS,
     Element: class Element {}, lastObservedPaused: false, lastTime: 0, accumulator: 0,
     lastObservedPhase: state.phase, lastPersistedElapsed: 0, lastPersistedCheckpointIndex: 0,
@@ -73,10 +82,10 @@ function fixture({ boost = false, missionId = "jungle-vey" } = {}) {
     guideLearning: runtime.createFirstHuntLearning(runtime.firstHuntObservation(state)),
     openingHint: null,
     setOpeningHint(hint) { environment.openingHint = hint; },
-    // VM lifecycle extraction excludes the optional heritage marker closure.
-    // Its full behavior is covered separately; jump/retry tests need this binding only.
-    attachHeritageField() {},
   };
+  environment.heritageFieldActive=lifecycle("heritageFieldActive",environment);
+  environment.attachHeritageField=lifecycle("attachHeritageField",environment);
+  environment.attachNativeBoardingPersistenceV13=lifecycle("attachNativeBoardingPersistenceV13",environment);
   environment.isInteractiveControl = lifecycle("isInteractiveControl", environment);
   const keyDown = lifecycle("onKeyDown", environment);
   const keyUp = lifecycle("onKeyUp", environment);
