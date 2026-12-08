@@ -6,6 +6,7 @@ import type {SceneAudioPort} from './systems/sceneAudio';
 import {MOBILITY_CATALOGUE,MOBILITY_MODULES,SAND_SKIMMER_MODEL,TROPHY_CARRIER_MODEL,mobilityStats,mobilityRankIndex} from './systems/mobility/catalogue';
 import {createMobilityLedger,FORGE_DELIVERY_MARKS,FORGE_DELIVERY_MODEL,mobilitySandSkimmerProof,mobilityServiceQuote,mobilityTrophyConvoyAvailable,mobilityForgeCoolingOfferV1,SERPENT_HUNT_BIKE_V1,SERPENT_HUNT_QUEST_V1,mobilitySerpentHuntOffer,type MobilityOrder} from './systems/mobility/ledger';
 import {mobilityUpgradePreview,MOBILITY_BUILD_PLANS_V1,mobilityBuildNextV1,MOBILITY_STAT_LABELS} from './systems/mobility/workshop';
+import {CHASSIS_LIMIT_PER_MODEL_V21,CHASSIS_TOTAL_LIMIT_V21,chassisCountV21} from './systems/mobility/chassisV21';
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
 import MobilitySourcePreview from './MobilitySourcePreview';
@@ -20,9 +21,15 @@ export interface MobilityGarageProps {save:SaveGame;suspended?:boolean;onCommand
 const modeLabels:Record<string,string>={purchase:'Commande aux Forges',quest:'Quête / recrutement',craft:'Fabrication',faction:'Réservé à une faction','training-loan':'Formation / remise du clan','clan-service':'Service du clan',insertion:'Insertion',narrative:'Narration','non-pilotable':'Non pilotable'};
 export default function MobilityGarage({save,suspended=false,onCommand,onMountCommand,onRideCommand,onSaddleForge,onClose,onSound,createSceneAudio}:MobilityGarageProps){
  const [selected,setSelected]=useState(FORGE_DELIVERY_MODEL),[filter,setFilter]=useState('all'),[message,setMessage]=useState(''),[buildPlan,setBuildPlan]=useState('scout');
+ const [selectedChassisV21,setSelectedChassisV21]=useState<string|null>(null);
  const ledger=useMemo(()=>save.mobilityV1??createMobilityLedger(save.createdAt),[save.mobilityV1,save.createdAt]);
  const model=MOBILITY_CATALOGUE.find(d=>d.id===selected)!;
- const owned=ledger.owned.find(v=>v.id===model.id);
+ const baseChassis=ledger.owned.find(v=>v.id===model.id);
+ const extraChassis=ledger.chassisV21?.entries.filter(v=>v.id===model.id)??[];
+ const chosenExtra=extraChassis.find(v=>v.chassisIdV21===selectedChassisV21);
+ const selectedChassisIdV21=chosenExtra?.chassisIdV21;
+ const chassisArg=selectedChassisIdV21?{chassisIdV21:selectedChassisIdV21}:{};
+ const owned=chosenExtra??baseChassis;
  const stats=owned?mobilityStats(model.id,owned.upgrades,owned.condition):mobilityStats(model.id);
  const ride=save.mountRidesV156?.active?save.mountRidesV156:null;
  const rideMount=save.mountsV153?.mounts.find(mount=>mount.id===ride?.active?.mountId);
@@ -41,7 +48,11 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
   mobilityRankIndex(save.profile.rankId)<mobilityRankIndex(model.minimumRank)?'Faire reconnaître le rang Blooded.':null,
   model.purchasePrice!==null&&save.profile.clanMarks<model.purchasePrice?`Il manque ${model.purchasePrice-save.profile.clanMarks} marques.`:null,
  ].filter(Boolean);
- const canBuy=paidAllowed&&!owned&&model.shopEnabled&&purchaseRequirements.length===0;
+ const canBuy=paidAllowed&&!baseChassis&&model.shopEnabled&&purchaseRequirements.length===0;
+ const modelChassisCountV21=chassisCountV21(ledger,model.id);
+ const canBuyExtra=paidAllowed&&!!baseChassis&&model.kind==='machine'&&model.shopEnabled&&
+   purchaseRequirements.length===0&&modelChassisCountV21<CHASSIS_LIMIT_PER_MODEL_V21&&
+   ledger.owned.length+(ledger.chassisV21?.entries.length??0)<CHASSIS_TOTAL_LIMIT_V21;
  const permitAndRank=ledger.circulationPermit&&mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex(model.minimumRank);
  const skimmer=model.id===SAND_SKIMMER_MODEL;
  const carrier=model.id===TROPHY_CARRIER_MODEL;
@@ -49,9 +60,10 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
  const displayedTrophy=carrier&&mobilityTrophyConvoyAvailable(save);
  const canDrive=paidAllowed&&model.trialEnabled&&permitAndRank&&!!owned&&owned.condition>=25&&owned.energy>=10&&
   (!carrier||!!ledger.trophyHallRefit)&&(!skimmer||!!ledger.sandSkimmer);
- const deliveryBike=model.id===FORGE_DELIVERY_MODEL&&(owned?.acquiredBy==='purchase'||owned?.acquiredBy==='quest'&&ledger.serpentHuntRewardV1?.fulfillment==='granted-bike');
+ const deliveryBike=!selectedChassisIdV21&&model.id===FORGE_DELIVERY_MODEL&&
+   (baseChassis?.acquiredBy==='purchase'||baseChassis?.acquiredBy==='quest'&&ledger.serpentHuntRewardV1?.fulfillment==='granted-bike');
  return <section className={styles.shell} aria-labelledby="mobility-title" data-mobility-garage>
-  <header className={styles.heading}><div><small>FORGES · COMPTOIR DES CONVOIS</small><h2 id="mobility-title">Registre de mobilité</h2><p>Commande, entretien et aire de conduite du clan</p></div><div className={styles.balance}><strong>{save.profile.clanMarks.toLocaleString('fr-FR')}</strong><span>marques de clan</span><span>Permis : {ledger.circulationPermit?'confirmé':'à obtenir'}</span><span data-mobility-owned-count={ledger.owned.length}>{ledger.owned.length} engin(s) au garage</span></div></header>
+  <header className={styles.heading}><div><small>FORGES · COMPTOIR DES CONVOIS</small><h2 id="mobility-title">Registre de mobilité</h2><p>Commande, entretien et aire de conduite du clan</p></div><div className={styles.balance}><strong>{save.profile.clanMarks.toLocaleString('fr-FR')}</strong><span>marques de clan</span><span>Permis : {ledger.circulationPermit?'confirmé':'à obtenir'}</span><span data-mobility-owned-count={ledger.owned.length}>{ledger.owned.length+(ledger.chassisV21?.entries.length??0)} engin(s) au garage</span></div></header>
   {ledger.recoveryDebt>0&&<section className={styles.notice} aria-label="Dette de remorquage"><strong>Récupération à régler · {ledger.recoveryDebt} marques</strong><p>Le retour de sécurité conserve les dommages et la réserve. Les sorties personnelles et l’atelier sont suspendus jusqu’au règlement ; les chasses à pied restent accessibles.</p><button disabled={!allowed||save.profile.clanMarks<ledger.recoveryDebt} onClick={()=>order({type:'settle-recovery',expectedCost:ledger.recoveryDebt})}>Régler le remorquage · {ledger.recoveryDebt} marques</button></section>}
   {ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>
    <section className={styles.notice} aria-label="Prêt de formation"><strong>{ledger.circulationPermit?'Aire des convois':'Obtenir le permis de circulation'}</strong><p>Un Grav-Sled est prêté pour les trois balises, un chargement et le retour au sas. Ce prêt ne donne ni propriété, ni rang, ni honneur.</p><button onClick={()=>order({type:'start',modelId:'scout_grav_sled',loaned:true})} disabled={!allowed}>Prendre le Grav-Sled de formation</button></section>
@@ -74,15 +86,35 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
    </section>}
    <div className={styles.layout}>
     <aside className={styles.catalogue}><label htmlFor="mobility-filter">Registre du clan</label><select id="mobility-filter" value={filter} onChange={e=>setFilter(e.target.value)} disabled={suspended}><option value="all">Tous les modèles · 50</option><option value="sale">Modèles vendus aux Forges</option><option value="owned">Mon garage</option><option value="pilotable">Modèles pilotables</option><option value="machine">Machines</option><option value="mount">Montures</option></select>
-     <div role="list" className={styles.items}>{entries.map(d=><div role="listitem" key={d.id}><button type="button" data-mobility-model={d.id} aria-pressed={selected===d.id} onClick={()=>setSelected(d.id)} disabled={suspended} className={selected===d.id?styles.selected:''}><small>{String(d.index).padStart(2,'0')} · {d.kind==='mount'?'MONTURE':'MACHINE'}</small><strong>{d.name}</strong><span>{ledger.owned.some(v=>v.id===d.id)?'Au garage':save.mountsV153?.mounts.some(v=>v.id===d.id)?'Monture recrutée':modeLabels[d.acquisitionMode]}</span></button></div>)}</div>{entries.length===0&&<p>Aucun modèle dans cette sélection.</p>}
+     <div role="list" className={styles.items}>{entries.map(d=><div role="listitem" key={d.id}><button type="button" data-mobility-model={d.id} aria-pressed={selected===d.id} onClick={()=>{setSelected(d.id);setSelectedChassisV21(null);}} disabled={suspended} className={selected===d.id?styles.selected:''}><small>{String(d.index).padStart(2,'0')} · {d.kind==='mount'?'MONTURE':'MACHINE'}</small><strong>{d.name}</strong><span>{ledger.owned.some(v=>v.id===d.id)?'Au garage':save.mountsV153?.mounts.some(v=>v.id===d.id)?'Monture recrutée':modeLabels[d.acquisitionMode]}</span></button></div>)}</div>{entries.length===0&&<p>Aucun modèle dans cette sélection.</p>}
     </aside>
     <article className={styles.detail} aria-label={model.name}>
      <div className={styles.heading}><div><small>{model.family} · palier {model.tier}</small><h3>{model.name}</h3></div><span className={styles.tag}>{owned||save.mountsV153?.mounts.some(v=>v.id===model.id)?'POSSESSION CONFIRMÉE':modeLabels[model.acquisitionMode]}</span></div>
+     {baseChassis&&model.kind==='machine'&&<section className={styles.notice} data-owned-chassis-v21={selectedChassisIdV21??'legacy'}>
+       <h4>Châssis physiques · {modelChassisCountV21}/{CHASSIS_LIMIT_PER_MODEL_V21}</h4>
+       <label htmlFor="vehicle-chassis-v21">Choisir l'exemplaire réellement possédé</label>
+       <select id="vehicle-chassis-v21" value={selectedChassisIdV21??''} disabled={!allowed}
+         onChange={event=>setSelectedChassisV21(event.target.value||null)}>
+         <option value="">Premier exemplaire · historique {baseChassis.acquiredBy==='quest'?'(récompense)':'(achat)'}</option>
+         {extraChassis.map(item=><option key={item.chassisIdV21} value={item.chassisIdV21}>
+           {item.chassisIdV21} · acheté ({item.purchaseCostV21} Marques)</option>)}
+       </select>
+       <p>Chaque châssis possède ses propres dommages, réserve, modules, kilomètres et peinture.
+         Les récompenses historiques demeurent uniques : aucun second cadeau de quête.</p>
+     </section>}
      <MobilitySourcePreview key={model.id} modelId={model.id} name={model.name} silhouette={model.silhouette}/>
      <p>{model.role}</p>
      <dl className={styles.metrics}><div><dt>Vitesse de piste</dt><dd>{stats.speed.toFixed(1)} u/s</dd></div><div><dt>Accélération</dt><dd>{stats.acceleration.toFixed(1)} u/s²</dd></div><div><dt>Charge utile</dt><dd>{stats.capacity.toFixed(0)} kg</dd></div><div><dt>Résistance aux chocs</dt><dd>{(stats.collisionResistance*100).toFixed(0)} %</dd></div></dl>
      <p className={styles.hint}>Valeurs originales d’équilibrage de la piste, pas des mesures canoniques. Les capacités annoncées dans la bible ne sont pas toutes jouables.</p>
-     <section><h4>Obtention et disponibilité</h4><p>{model.acquisition}</p>{model.shopEnabled?<><p>Commande : <strong>{model.purchasePrice} marques</strong> · permis et rang Blooded requis.</p>{!owned&&purchaseRequirements.length>0&&<ul>{purchaseRequirements.map(requirement=><li key={requirement}>{requirement}</li>)}</ul>}<button disabled={!canBuy} onClick={()=>order({type:'buy',modelId:model.id,expectedCost:model.purchasePrice!})}>{owned?'Déjà au garage':`Confirmer l’achat · ${model.purchasePrice} marques`}</button></>:<p className={styles.tag}>{model.id==='kha_rha'?'Confiance requise avant recrutement ou adoption.':'Ce modèle s’obtient par la voie indiquée ci-dessus.'}</p>}</section>
+     <section><h4>Obtention et disponibilité</h4><p>{model.acquisition}</p>{model.shopEnabled?<><p>Commande : <strong>{model.purchasePrice} marques</strong> · permis et rang Blooded requis.</p>{!owned&&purchaseRequirements.length>0&&<ul>{purchaseRequirements.map(requirement=><li key={requirement}>{requirement}</li>)}</ul>}<button disabled={!canBuy} onClick={()=>order({type:'buy',modelId:model.id,expectedCost:model.purchasePrice!})}>{baseChassis?'Premier exemplaire déjà acquis':`Confirmer l’achat · ${model.purchasePrice} marques`}</button>
+       {baseChassis&&model.kind==='machine'&&<div data-mobility-add-chassis-v21>
+         <p>Un nouveau châssis est un achat complet au tarif du modèle, non une copie de la récompense ni un modèle gratuit.</p>
+         <button type="button" disabled={!canBuyExtra}
+           onClick={()=>{const result=order({type:'buy-chassis-v21',modelId:model.id,expectedCost:model.purchasePrice!});
+             if(result?.accepted)setSelectedChassisV21(result.state?.chassisV21?.entries.at(-1)?.chassisIdV21??null);}}>
+           Acheter un autre exemplaire · {model.purchasePrice} Marques
+         </button>
+       </div>}</>:<p className={styles.tag}>{model.id==='kha_rha'?'Confiance requise avant recrutement ou adoption.':'Ce modèle s’obtient par la voie indiquée ci-dessus.'}</p>}</section>
      {skimmer&&!ledger.sandSkimmer&&<section className={styles.notice} data-sand-skimmer={sandmaw?'eligible':'unearned'}>
       <h4>Remise du Skimmer</h4>
       <p>{sandmaw?'Les mandibules de la Matriarche sont inscrites. Le clan te remet le Skimmer au comptoir et tu gardes la prise.':'Termine « Le chant sous les dunes » sur Serekh-9 et extrais les mandibules de la Matriarche avant de revenir au comptoir.'}</p>
@@ -99,7 +131,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
       <button disabled={!paidAllowed||!permitAndRank||!displayedTrophy}
        onClick={()=>order({type:'start',modelId:TROPHY_CARRIER_MODEL,loaned:true,route:'trophy-convoy'})}>Emprunter le porteur du clan</button>
      </section>}
-     {owned&&model.kind==='machine'&&<MobilityLiveryPanelV20 key={model.id}
+     {owned&&model.kind==='machine'&&<MobilityLiveryPanelV20 key={model.id+':'+(selectedChassisIdV21??'legacy')}
        name={model.name} saved={vehicleLiveryForV20(owned)}
        disabled={!paidAllowed||!permitAndRank} balance={save.profile.clanMarks}
        onApply={(expected,paint)=>{
@@ -107,7 +139,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
            setMessage('Le véhicule ou sa peinture a changé. Relis le dossier avant un nouveau service.');
            return false;
          }
-         return !!order({type:'paint',modelId:model.id,paint,expectedCost:VEHICLE_LIVERY_COST_V20})?.accepted;
+         return !!order({type:'paint',modelId:model.id,paint,expectedCost:VEHICLE_LIVERY_COST_V20,...chassisArg})?.accepted;
        }}/>}
      {owned&&model.kind==='machine'&&<section className={styles.notice} data-mobility-build-planner>
        <h4>Plans de préparation de l'engin</h4>
@@ -117,19 +149,20 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
            {MOBILITY_BUILD_PLANS_V1.map(plan=><option key={plan.id} value={plan.id}>{plan.label}</option>)}
          </select>
        </label>
-       {(()=>{const proposed=mobilityBuildNextV1(ledger,model.id,buildPlan);if(!proposed)return null;
+       {(()=>{const proposed=mobilityBuildNextV1(ledger,model.id,buildPlan,selectedChassisIdV21);if(!proposed)return null;
          return <div data-mobility-build-next={proposed.next?.module??'none'}>
            <p>{proposed.next? `Prochaine amélioration : ${MOBILITY_MODULES.find(item=>item.id===proposed.next!.module)?.name} · ${proposed.next.cost} marques.` :
              proposed.blocked?'Le modèle ne peut pas recevoir le module suivant.':'Configuration cible atteinte avec les modules déjà montés.'}</p>
            {proposed.next&&<button type="button" disabled={!paidAllowed||save.profile.clanMarks<proposed.next.cost}
-             onClick={()=>order({type:'upgrade',modelId:model.id,module:proposed.next!.module,expectedCost:proposed.next!.cost})}>Installer le prochain module · {proposed.next.cost} marques</button>}
+             onClick={()=>order({type:'upgrade',modelId:model.id,module:proposed.next!.module,expectedCost:proposed.next!.cost,...chassisArg})}>Installer le prochain module · {proposed.next.cost} marques</button>}
          </div>;
        })()}
      </section>}
-     {owned&&<section data-mobility-maintenance><h4>Garage · état persistant</h4><p>État {owned.condition.toFixed(1)} % · réserve {owned.energy.toFixed(1)} % · trajet {owned.distance.toFixed(0)} unités de piste</p><div className={styles.actions}>{(['repair','recharge','care']as const).map(type=>{const cost=mobilityServiceQuote(ledger,model.id,type);if((type==='care')!==(model.kind==='mount'))return null;return <button key={type} disabled={!paidAllowed||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type,modelId:model.id,expectedCost:cost!})}>{type==='repair'?'Réparer':type==='recharge'?'Recharger':'Soigner / reposer'}{cost!==null?` · ${cost} marques`:' · inutile'}</button>;})}<button disabled={!canDrive} onClick={()=>order({type:'start',modelId:model.id,loaned:false,...(skimmer?{route:'dunes-crossing'}:carrier?{route:'trophy-convoy'}:{})})}>{skimmer?'Rejoindre la piste des dunes':carrier?'Piloter le porteur personnel':'Sortir sur l’aire'}</button></div>
-      {model.kind==='machine'&&<div className={styles.modules}>{MOBILITY_MODULES.map(mod=>{const preview=mobilityUpgradePreview(ledger,model.id,mod.id);const cost=mobilityServiceQuote(ledger,model.id,'upgrade',mod.id);return <article key={mod.id}><strong>{mod.name} · {owned.upgrades[mod.id]}/3</strong><p>{mod.description}</p>{preview&&<div data-upgrade-preview={mod.id}><p className={styles.hint}>Avant → après · état {preview.condition.toFixed(1)} %, sans cargaison</p><dl className={styles.comparison}>{MOBILITY_STAT_LABELS.map(stat=>{const scale='scale' in stat?stat.scale:1;const before=preview.current[stat.key]*scale,after=preview.next[stat.key]*scale;return <div key={stat.key}><dt>{stat.label}</dt><dd>{before.toFixed(stat.decimals)} → <strong>{after.toFixed(stat.decimals)}</strong> {stat.unit}</dd></div>;})}</dl></div>}<button disabled={!paidAllowed||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type:'upgrade',modelId:model.id,module:mod.id,expectedCost:cost!})}>{cost===null?'Niveau maximal':`Installer · ${cost} marques`}</button></article>;})}</div>}
+     {owned&&<section data-mobility-maintenance><h4>Garage · état persistant</h4><p>État {owned.condition.toFixed(1)} % · réserve {owned.energy.toFixed(1)} % · trajet {owned.distance.toFixed(0)} unités de piste</p><div className={styles.actions}>{(['repair','recharge','care']as const).map(type=>{const cost=mobilityServiceQuote(ledger,model.id,type,undefined,selectedChassisIdV21);if((type==='care')!==(model.kind==='mount'))return null;return <button key={type} disabled={!paidAllowed||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type,modelId:model.id,expectedCost:cost!,...chassisArg})}>{type==='repair'?'Réparer':type==='recharge'?'Recharger':'Soigner / reposer'}{cost!==null?` · ${cost} marques`:' · inutile'}</button>;})}<button disabled={!canDrive} onClick={()=>order({type:'start',modelId:model.id,loaned:false,...chassisArg,...(skimmer?{route:'dunes-crossing'}:carrier?{route:'trophy-convoy'}:{})})}>{skimmer?'Rejoindre la piste des dunes':carrier?'Piloter le porteur personnel':'Sortir sur l’aire'}</button></div>
+      {model.kind==='machine'&&<div className={styles.modules}>{MOBILITY_MODULES.map(mod=>{const preview=mobilityUpgradePreview(ledger,model.id,mod.id,selectedChassisIdV21);
+       const cost=mobilityServiceQuote(ledger,model.id,'upgrade',mod.id,selectedChassisIdV21);return <article key={mod.id}><strong>{mod.name} · {owned.upgrades[mod.id]}/3</strong><p>{mod.description}</p>{preview&&<div data-upgrade-preview={mod.id}><p className={styles.hint}>Avant → après · état {preview.condition.toFixed(1)} %, sans cargaison</p><dl className={styles.comparison}>{MOBILITY_STAT_LABELS.map(stat=>{const scale='scale' in stat?stat.scale:1;const before=preview.current[stat.key]*scale,after=preview.next[stat.key]*scale;return <div key={stat.key}><dt>{stat.label}</dt><dd>{before.toFixed(stat.decimals)} → <strong>{after.toFixed(stat.decimals)}</strong> {stat.unit}</dd></div>;})}</dl></div>}<button disabled={!paidAllowed||cost===null||save.profile.clanMarks<(cost??Infinity)} onClick={()=>order({type:'upgrade',modelId:model.id,module:mod.id,expectedCost:cost!,...chassisArg})}>{cost===null?'Niveau maximal':`Installer · ${cost} marques`}</button></article>;})}</div>}
      </section>}
-     {model.id===FORGE_DELIVERY_MODEL&&ledger.forgeDelivery&&<section className={styles.notice}
+     {!selectedChassisIdV21&&model.id===FORGE_DELIVERY_MODEL&&ledger.forgeDelivery&&<section className={styles.notice}
        data-mobility-forge-cooling-reward={ledger.forgeCoolingRewardV1?'claimed':forgeGift.eligible?'available':'blocked'}>
        <h4>Pièce de récupération · échangeur thermique</h4>
        <p>Après la livraison réellement achevée, l'atelier propose un module de refroidissement
