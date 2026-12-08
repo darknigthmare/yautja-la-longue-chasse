@@ -469,7 +469,14 @@ export default function ShipBoardingEscapeV2({
         Math.abs(enemy.at - state.progress) < 630).map(enemy =>
         <div className={styles.escapeStageContact} key={enemy.id}
           aria-hidden="true" data-contact-kind={enemy.kind}
-          style={{ left: screenX(enemy.at) }}>
+          data-observed-height-v9={enemy.yV9 !== undefined}
+          style={{ left: screenX(enemy.at),
+            ...(state.returnWorldV7 && enemy.yV9 !== undefined &&
+                enemy.heightV9 !== undefined ? {
+              bottom: 40 + (state.returnWorldV7.floorY -
+                enemy.yV9 - enemy.heightV9/2) * PIXELS_PER_WORLD_UNIT,
+            } : {}),
+          }}>
           <span>{enemy.kind === "human" ? "H" : enemy.kind === "yautja" ? "Y" : "?"}</span>
         </div>)}
       {sabotage && !state.sabotageArmed && Math.abs(state.armingAt - state.progress) < 630 &&
