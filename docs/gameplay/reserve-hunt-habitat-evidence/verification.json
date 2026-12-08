@@ -1,0 +1,102 @@
+{
+  "sourceCommit": "64730fd53a54ff7055db72837e8b7819e57b112d",
+  "sourceTree": "37e338908a4b596930406c06795c2c990f191411",
+  "verifiedAt": "2026-12-08T18:15:09.327032+00:00",
+  "sourceFilesMatched": 24,
+  "nodeTests": {
+    "total": 183,
+    "passed": 183,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "browser": {
+    "passed": 75,
+    "errors": [],
+    "missing": []
+  },
+  "typecheck": {
+    "status": "success",
+    "run": 48126007233,
+    "job": 147689114827
+  },
+  "eslint": {
+    "status": "success",
+    "run": 48126007233,
+    "job": 147689114134
+  },
+  "browserJob": {
+    "status": "success",
+    "run": 48126007233,
+    "job": 147689114134
+  },
+  "vinextBuild": {
+    "status": "success",
+    "run": 48126007739,
+    "job": 147689042382,
+    "scope": "Code-only checkout with selected native assets; not the distinct Next production build."
+  },
+  "artifact": {
+    "id": 16198167652,
+    "run": 48126007233,
+    "sha256": "ab488137552f530eef1769242543bea2da74e9bf0bb35975cf0c1c7ab95ac84b",
+    "bytes": 17232088
+  },
+  "images": {
+    "depth.png": {
+      "from": "05-depth-combat.png",
+      "sha256": "e78ffccb41771f79901a2dc0160112936a4faff1dd11c56a3652e21c28ef39b3",
+      "bytes": 1846983
+    },
+    "ground-cover.png": {
+      "from": "09-ground-shelter.png",
+      "sha256": "ed50be39a415620e97b486fda86119eaea2156602ab91a8b3711cae81d07f464",
+      "bytes": 1744041
+    },
+    "canopy-back.png": {
+      "from": "10-canopy-far-plane.png",
+      "sha256": "6e7ac2fd5f103dc6016db100bef781a3c688a2e3fd82332e2e458ce535e9ad41",
+      "bytes": 1740230
+    },
+    "canopy-front.png": {
+      "from": "12-canopy-near-plane.png",
+      "sha256": "81fe69ba7c2856b86024d2e576b1695d6bfe69231abd1fbb60866a409df79479",
+      "bytes": 1687538
+    },
+    "canopy-mobile.png": {
+      "from": "13-canopy-mobile390.png",
+      "sha256": "f2b8ee6d000e57d1dae817c22a9a4e76f4bf659d09a160efcbe222fad5629e23",
+      "bytes": 381633
+    },
+    "mobile-return.png": {
+      "from": "14-canopy-mobile-return.png",
+      "sha256": "4edfc735378089b14eed8d92237056cd74988e747d4fc86b247abcbf4c23d53c",
+      "bytes": 394182
+    }
+  },
+  "imageReview": {
+    "status": "reviewed",
+    "retouched": false,
+    "scope": "Spatial legibility, tree/branch alignment, canopy markers, cover HUD and desktop/mobile controls; no human art-validation status changed."
+  },
+  "resolvedFailures": [
+    {
+      "sourceCommit": "f32055255a33d7aa29df1c23c221986d50e7e9ff",
+      "run": 48120261233,
+      "cause": "Chromium dependency installation timed out before browser execution; runner pinned to Ubuntu 24.04 with a bounded 12-minute setup allowance."
+    },
+    {
+      "sourceCommit": "466f2d0a6d4c77f09d0373b4d02ea409535d9bb1",
+      "run": 48123114911,
+      "browserChecksPassed": 68,
+      "cause": "A brief mobile descent click could end between physics ticks; corrected in 64730fd with buffered edges, holds, cancellation, checkpoint initialization and non-pointer activation."
+    }
+  ],
+  "scope": "Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.",
+  "limitations": [
+    "No full production GameClient walkthrough.",
+    "No physical gamepad or screen-reader hardware exercise.",
+    "No target-hardware frame-time benchmark.",
+    "Historical V1, V2 and tactical sorties keep their pre-existing rules; habitat is selected only at launch."
+  ]
+}

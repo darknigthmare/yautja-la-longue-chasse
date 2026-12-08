@@ -29,6 +29,13 @@ minérales proposent des creux d’éboulis ou des débris adaptés à leur biom
 Ces habitats enrichissent les 28 secteurs existants. Ils ne créent ni proie
 supplémentaire ni remplacement d’individu à une transition de caméra.
 
+| Monde | Arènes concernées | Habitat ajouté |
+| --- | --- | --- |
+| Vharuun | Plaine inondée ; Cercle de rabattage | Figuiers reliés sur deux plans, roseaux, herbes et fourrés. |
+| Avar’Kesh | Sous-bois des colosses ; Parvis du charnier | Ramures hautes sur deux plans, fougères et abris du sous-bois. |
+| Khar-Duun | Couloir des éperons ; Carrière des éclats | Creux d’éboulis et abris rocheux sur trois profondeurs. |
+| Iskhel | Épave gelée ; Champ de forage | Débris de coque et abris de cargaison sur trois profondeurs. |
+
 ## Commandes et parcours
 
 Les raccourcis ci-dessous sont les valeurs par défaut ; l’interface utilise les
@@ -49,6 +56,15 @@ Une liaison absente dans la direction choisie laisse le joueur sur son appui.
 Les accès au sol, les descentes et les liaisons ont été dimensionnés avec le
 rayon réel de 18 unités du chasseur ; les voies de passage ordinaires restent
 disponibles pour rejoindre les autres secteurs.
+
+Les pressions brèves au clavier et sur les boutons sont conservées jusqu’au
+prochain tick de simulation. Deux pressions distinctes gardent leur relâchement
+intermédiaire ; un maintien reste continu pour la capture. L’activation d’un
+bouton par Entrée/Espace et l’activation sans séquence de pointeur suivent le
+même flux de commandes. Les gestes annulés ne repartent pas après une pause,
+une perte de focus, un changement de secteur ou un refus de sauvegarde. La
+reprise tient compte des touches enregistrées dans le checkpoint, y compris
+pour le premier appui immédiatement après rechargement.
 
 Le déplacement sur une ramure conserve son plan. Le sol avant/arrière reste
 accessible par les commandes de profondeur lorsque le joueur est descendu.
@@ -167,20 +183,80 @@ réels, séparation du rendu et de la simulation, et preuves liées aux sources.
 
 ## Vérification de ce lot
 
-Les preuves finales de CI et les captures seront ajoutées après exécution du
-commit publié. Les preuves du jalon tactique précédent restent attachées à
-leurs propres sources et ne sont pas réattribuées à ce lot.
+**Source vérifiée :** `64730fd53a54ff7055db72837e8b7819e57b112d`, arbre
+`37e338908a4b596930406c06795c2c990f191411`. La recette s’est achevée le
+8 décembre 2026 à 18:12:57 UTC. Le commit de documentation et de preuves qui
+suit conserve exactement les sources de jeu et de recette ainsi vérifiées.
+
+| Contrôle | Résultat et preuve |
+| --- | --- |
+| Régressions Réserves, habitat et contrats historiques | **183 tests réussis**, aucun échec, aucune annulation, aucun test ignoré — [journal](reserve-hunt-habitat-evidence/node-tests.log). |
+| TypeScript, graphe complet du dépôt | **Réussi** — [job dédié](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48126007233/job/147689114827). |
+| ESLint des sources modifiées | **Réussi** — [job de vérification](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48126007233/job/147689114134). |
+| Interactions dans Chromium | **75 contrôles réussis**, zéro exception et zéro ressource demandée manquante — [rapport](reserve-hunt-habitat-evidence/browser-qa.json) et [journal](reserve-hunt-habitat-evidence/browser.log). |
+| Build frontend `vinext` | **Réussi** dans le checkout de code avec les ressources sélectionnées — [job V136](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48126007739/job/147689042382). |
+| Concordance des sources du navigateur | Les **24 empreintes SHA-256** des sources recensées par la recette correspondent aux fichiers publiés. |
 
 Les suites dédiées couvrent les accès et les ressources des huit habitats,
-la montée et les liaisons physiques, les états optiques, les rôles des proies,
-le rendu filtré des contacts, les anciennes règles et le writer réel. La
-recette navigateur ajoute une campagne indépendante : approche au sol,
-cachette de roseaux, reprise en pleine montée, bond vers la deuxième ramure,
-arbre de l’autre profondeur et descente avec le bouton tactile à 390 × 844.
+les 24 arbres, les 16 liaisons dans les deux sens, les états optiques des deux
+camps, les rôles des proies, le combat vertical, le rendu filtré des contacts,
+les anciennes règles et le writer réel. Trois régressions supplémentaires
+vérifient les appuis brefs, les maintiens et annulations, les fronts sauvegardés
+et le cycle de grimpe/descente dans le moteur.
+
+Le navigateur conserve la préparation, la capture du captif original, son
+retour unique en stase et le retour physique des auxiliaires. Il vérifie aussi
+le refus d’écriture et son rejeu exact, le rechargement, la chasse sans
+équipement et une rencontre avec un humain armé. La campagne arboricole
+indépendante parcourt réellement le sol jusqu’aux arbres et vérifie :
+
+- le couvert des roseaux, puis celui de la ramure à son altitude réelle ;
+- la pause et la reprise exacte au milieu d’une montée ;
+- un bond interpolé vers la deuxième branche du plan arrière ;
+- le retour au sol et l’accès à un arbre du plan avant ;
+- les commandes tactiles à **390 × 844**, avec des cibles d’au moins **44 pixels** ;
+- les clics courts pour descendre, remonter puis bondir sur le plan avant ;
+- l’activation du bouton focalisé par Entrée et un cycle par activation sans
+  séquence de pointeur. Ce dernier contrôle ne simule pas un lecteur d’écran physique.
+
+### Captures brutes relues
+
+Les six captures suivantes proviennent du même run, sans retouche. Leurs
+empreintes, leurs noms d’origine et la correspondance avec le commit figurent
+dans [verification.json](reserve-hunt-habitat-evidence/verification.json).
+
+| Capture | Observation |
+| --- | --- |
+| [Terrain en profondeur](reserve-hunt-habitat-evidence/depth.png) | Entrée de l’arène, arbres des deux plans et îlots de végétation. |
+| [Couvert au sol](reserve-hunt-habitat-evidence/ground-cover.png) | Roseaux, lecture du couvert et accès contextuel au tronc. |
+| [Canopée arrière](reserve-hunt-habitat-evidence/canopy-back.png) | Appui en hauteur et destination du bond sur la branche reliée. |
+| [Canopée avant](reserve-hunt-habitat-evidence/canopy-front.png) | Appui atteint après le déplacement au sol vers l’autre profondeur. |
+| [Canopée sur mobile](reserve-hunt-habitat-evidence/canopy-mobile.png) | HUD, terrain et boutons Bondir/Descendre à 390 × 844. |
+| [Retour au sol sur mobile](reserve-hunt-habitat-evidence/mobile-return.png) | Retour au pied de la deuxième ramure après les activations brèves. |
+
+L’[artefact complet du run](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48126007233/artifacts/16198167652)
+contient les 18 captures du parcours. Son SHA-256 a été vérifié avant
+extraction : `ab488137552f530eef1769242543bea2da74e9bf0bb35975cf0c1c7ab95ac84b`.
+Les six images et les rapports ci-dessus restent conservés dans le dépôt
+après l’expiration de cet artefact.
+
+### Incidents résolus et portée des preuves
+
+Une première exécution a dépassé le délai d’installation des dépendances de
+Chromium, avant de lancer le navigateur. Le runner a été fixé à Ubuntu 24.04
+avec un délai d’installation borné. L’exécution suivante a passé 68 contrôles
+avant de révéler le clic bref perdu sur Descendre : un appui et son relâchement
+pouvaient survenir entre deux ticks. Le correctif conserve les fronts jusqu’à
+leur consommation, puis la recette complète a passé ses 75 contrôles.
 
 Le banc utilise les vrais composants, simulation, writer, localStorage et
 parseur dans une campagne isolée. Il ne couvre pas tout GameClient en
 production, une manette physique ni une mesure de fréquence d’images sur
-matériel cible. Le navigateur local s’est arrêté avant le lancement de la
-chasse et des processus d’analyse ont reçu un SIGKILL dans l’environnement
-partagé ; ces tentatives ne sont pas comptées comme des vérifications réussies.
+matériel cible. Le build `vinext` est distinct du build Next de production.
+Les captures ont fait l’objet d’une revue de lisibilité ; aucun statut de
+validation artistique humaine des ressources n’a été modifié.
+
+Le navigateur local s’était arrêté avant le lancement de la chasse et des
+processus d’analyse avaient reçu un SIGKILL dans l’environnement partagé ;
+ces tentatives ne sont pas comptées comme des vérifications réussies. Les
+preuves du jalon tactique précédent restent attachées à leurs propres sources.
