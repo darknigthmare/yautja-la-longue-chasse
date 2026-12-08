@@ -338,6 +338,8 @@ import {
 import { companionWardrobeAppearanceV21, companionWardrobeForV21,
   isOriginalYautjaWardrobeEligibleV21, normalizeCompanionWardrobeStyleV21,
   type CompanionWardrobeRecordV21 } from "./systems/companionWardrobeV21";
+import { combineCompanionCombatBonusesV251 } from "./systems/companionCombatBalanceV251";
+import type { VerifiedLoyaltyCombatV26 } from "./systems/companionLoyaltyMasteryBridgeV26";
 import { companionMasteryCombatV22, companionMasterySnapshotV22, isCompanionMasteryEligibleV22,
   type CompanionMasteryCombatV22, type CompanionMasteryRecordV22,
   type CompanionMasterySnapshotV22 } from "./systems/companionMasteryV22";
@@ -407,6 +409,9 @@ interface HuntCanvasProps {
   insertionShipId?: ShipId;
   /** Only verified personal pledges, not the general recruitment roster. */
   loyaltyPledgedIds?: readonly ExpeditionMemberId[];
+  /** Mission-bound, separately validated pledge and XP candidate. Unlike
+   * direct props, this has passed the real residence/roster/film preflight. */
+  loyaltyCombatV26?: VerifiedLoyaltyCombatV26;
   /** Personal outfit snapshot, read only from the current save and frozen for
    * the hunt. No damage, movement, rights or source-locked heroes change. */
   companionWardrobesV21?: readonly CompanionWardrobeRecordV21[];
@@ -2094,11 +2099,12 @@ function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCo
 
 function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number,
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
-  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>): void {
+  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
+  cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>): void {
   if (!state.insertion || state.paused || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished') return;
   const strikes = stepHuntCompanions(state.insertion, { delta, elapsed: state.elapsed, world: state.world,
     player: state.player, enemies: state.enemies, extracting: state.phase === 'extraction',
-    loyaltyPledgedIds, masteryCombatV22,
+    loyaltyPledgedIds, masteryCombatV22, cooperationDamageBonusV23,
     enemyBrains: state.aiBrains,
     covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)),
     boardingProgress: state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x).boardingProgress : 0 });
@@ -12421,6 +12427,7 @@ function stepGame(
   finish: (result: MissionResult) => void,
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
   masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
+  cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>,
 ): void {
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
@@ -12499,7 +12506,7 @@ function stepGame(
   );
   if (state.paused) return;
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
-  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, masteryCombatV22);
+  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, masteryCombatV22, cooperationDamageBonusV23);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
@@ -12593,6 +12600,7 @@ export default function HuntCanvas({
   insertionRunId,
   insertionShipId,
   loyaltyPledgedIds,
+  loyaltyCombatV26,
   companionWardrobesV21,
   companionMasteryV22,
   loadout,
@@ -12639,7 +12647,27 @@ export default function HuntCanvas({
     return frozenInsertion.team !== "triad" && mission.id !== ACHERON_VACUUM_MISSION ? houndV147 : null;
   });
   const [frozenInsertionShipId] = useState(insertionShipId);
-  const [frozenLoyaltyPledges] = useState(() => new Set<ExpeditionMemberId>(loyaltyPledgedIds ?? []));
+  const [frozenLoyaltyPledges] = useState(() => {
+    const selected=new Set<ExpeditionMemberId>(frozenInsertion.team==="triad"?
+      (frozenInsertion.memberIds ?? ["karhek","saketh"]):[]);
+    // The verified campaign projection takes precedence over legacy callers,
+    // including when it explicitly has zero eligible pledges.
+    const all=loyaltyCombatV26 ? loyaltyCombatV26.pledgedIds : loyaltyPledgedIds ?? [];
+    return new Set<ExpeditionMemberId>(all.filter(id=>selected.has(id)));
+  });
+  const [frozenLoyaltyMasteryV26] = useState(() => {
+    const selected=new Set<ExpeditionMemberId>(frozenInsertion.team==="triad"?
+      (frozenInsertion.memberIds ?? ["karhek","saketh"]):[]);
+    const stats=new Map<ExpeditionMemberId,number>();
+    if(loyaltyCombatV26?.proof!=="companion-residence-field-receipts")return stats;
+    for(const entry of loyaltyCombatV26.members){
+      if(!selected.has(entry.id) || stats.has(entry.id) ||
+        !Number.isSafeInteger(entry.damageCandidate) ||
+        entry.damageCandidate<1 || entry.damageCandidate>3)continue;
+      stats.set(entry.id,entry.damageCandidate);
+    }
+    return stats;
+  });
   const [frozenCompanionWardrobesV21] = useState<CompanionWardrobeRecordV21[]>(() =>
     (companionWardrobesV21 ?? []).filter(record =>
       isOriginalYautjaWardrobeEligibleV21(record.id) &&
@@ -13888,6 +13916,7 @@ export default function HuntCanvas({
           },
           frozenLoyaltyPledges,
           frozenMasteryCombatV22,
+          frozenLoyaltyMasteryV26,
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         for (const sound of game.soundEvents.splice(0)) {
@@ -13995,6 +14024,7 @@ export default function HuntCanvas({
     frozenHound,
     frozenCompanionWardrobesV21,
     frozenMasteryCombatV22,
+    frozenLoyaltyMasteryV26,
     frozenHeavyWear,
     frozenCustomLevel,
     hardcoreHunt,
