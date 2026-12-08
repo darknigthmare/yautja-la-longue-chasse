@@ -31,6 +31,9 @@ export interface ShipBoardingJournalEntryV2 {
   contactsRepelledV3?: number;
   /** V5: actual sustained operation at the reactor console, not a menu cancellation. */
   reactorDisarmedV5?: true;
+  /** Reported by the actual V6 crew scene; never inferred from ship crew text. */
+  crewExtractedV6?: number;
+  crewMissingV6?: number;
 }
 export interface ShipBoardingJournalV2 {
   version: 1;
@@ -61,7 +64,8 @@ function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
   if (!record(raw) || !ENTRY_KEYS.every(key => Object.hasOwn(raw, key)) ||
       Object.keys(raw).some(key => !ENTRY_KEYS.includes(key as typeof ENTRY_KEYS[number]) &&
         !["hostileAlertsV2", "contactsEvadedV3", "contactsRepelledV3",
-          "routeId", "atLeg", "fromSystemId", "toSystemId", "reactorDisarmedV5"].includes(key))) return false;
+          "routeId", "atLeg", "fromSystemId", "toSystemId", "reactorDisarmedV5",
+          "crewExtractedV6", "crewMissingV6"].includes(key))) return false;
   const hasRouteFields = ["routeId", "atLeg", "fromSystemId", "toSystemId"]
     .filter(key => Object.hasOwn(raw, key)).length;
   if (hasRouteFields !== 0 && hasRouteFields !== 4) return false;
@@ -73,6 +77,11 @@ function validEntry(raw: unknown): raw is ShipBoardingJournalEntryV2 {
         raw.fromSystemId === raw.toSystemId) return false;
   }
   if (Object.hasOwn(raw, "hostileAlertsV2") && !validInteger(raw.hostileAlertsV2, 0, 10000)) return false;
+  const hasCrewCountV6 = Object.hasOwn(raw, "crewExtractedV6");
+  if (hasCrewCountV6 !== Object.hasOwn(raw, "crewMissingV6") ||
+      (hasCrewCountV6 && (!validInteger(raw.crewExtractedV6, 0, 2) ||
+        !validInteger(raw.crewMissingV6, 0, 2) ||
+        (raw.crewExtractedV6 as number) + (raw.crewMissingV6 as number) !== 2))) return false;
   if (Object.hasOwn(raw, "reactorDisarmedV5") && (raw.reactorDisarmedV5 !== true ||
       raw.outcome !== "extracted" || raw.fate !== "spared" || raw.sabotageMethod !== null)) return false;
   if (Object.hasOwn(raw, "contactsEvadedV3") && !validInteger(raw.contactsEvadedV3, 0, 30)) return false;
@@ -161,6 +170,10 @@ export function appendShipBoardingJournalV2(
     escapeIntegrity: recordInput.result.escapeIntegrity ?? null,
     sabotageMethod: recordInput.result.sabotageMethod ?? null,
     ...(recordInput.result.reactorDisarmedV5 === true ? { reactorDisarmedV5: true as const } : {}),
+    ...(recordInput.result.boardingCrewOutcomeV6 ? {
+      crewExtractedV6: recordInput.result.boardingCrewOutcomeV6.extracted.length,
+      crewMissingV6: recordInput.result.boardingCrewOutcomeV6.leftBehind.length,
+    } : {}),
     ...(recordInput.result.hostileAlertsV2 === undefined ? {} :
       { hostileAlertsV2: recordInput.result.hostileAlertsV2 }),
     ...(recordInput.result.returnContactsV3 === undefined ? {} : {
