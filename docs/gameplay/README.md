@@ -10,6 +10,17 @@
 - **[Tests](../../tests/historical-legacy-connections-v19.test.mjs)** et [workflow historique étendu](../../.github/workflows/yautja-historical-v13.yml) : profils originaux, fenêtre temporelle, anciens fichiers invalides et non-duplication, avec typecheck ; les résultats CI réels sont encore à confirmer.
 - Le suivi contient **au moins 590 tâches uniques** ; sept chantiers `HEIR-001..007` distinguent la partie de gameplay/archives de la production cinématique 1:1 toujours manquante.
 
+## V18 — Harnais individuel des chiens, forge réelle et santé de chasse
+
+- **[Bible des harnais V18](harnais-chiens-chasse-v18.md)** : fabrication à partir de deux matériaux CL7/CL15 échangés contre un vrai trophée, BOND ≥ 25, chien vivant et réellement recruté, présence au Chenil des Pisteurs CITY-28.
+- **[Réducteur pur de forge](../../app/game/systems/houndHarnessForgeV18.ts)** : consomme les 2 unités du même clan, donne **un seul harnais à l'individu** sans deuxième chien, BOND, soin ou Marques gratuits. Les chiens résidents Brèche/Silex/Rhazor exigent toujours leur admission et leur habitat réels.
+- **[HoundV147 + santé de chasse](../../app/game/systems/huntingHoundsV147.ts)** : reçu facultatif `forgeHarnessV18`, +8 PV de base réellement calculés dans la simulation lors d'une nouvelle chasse ; anciens checkpoints sans double bonus, mémoire des chiens tombés conservée.
+- **[Protection à l'import](../../app/game/save.ts)** : refuse un reçu falsifié plutôt que supprimer silencieusement le chien. Les anciennes sauvegardes sans harnais restent valides.
+- **[Chenil et Homeworld](../../app/game/HoundKennelPanelV147.tsx), [proximité physique](../../app/game/HomeworldHub.tsx), [validation/commit natif](../../app/game/GameClient.tsx)** : stock exact par clan, BOND, actions au vrai chenil, reçu et matériaux sauvegardés ensemble.
+- **[Catalogue et propriété](../../app/game/systems/acquisitionProgressionV1.ts)** : bonus de PV, provenance CL7/CL15 et état propre au chien individuel. La couleur cosmétique du harnais reste distincte.
+- **[7 tests V18](../../tests/hound-harness-forge-v18.test.mjs)** : vrai échange, stats combat, deux individus, mort permanente, dégâts, source et sauvegardes falsifiées. Workflow V16/V18 `forge-crafting-v1.yml` : **les jobs crafting et typecheck ont tous deux réussi** sur le SHA de test `7d353a26ba7d9f3bbac9e5aab2548f02bce7ad44`.
+- **Au moins 600 travaux** dans le backlog, dont `HOUNDCRAFT-001..010` ; les sprites modulaires du harnais et ses VFX/SFX **restent à produire**.
+
 ## V18 — Adieux des chasseurs historiques avant leur départ
 
 - [Rapport V18 des rites d'adieux](adieux-historiques-v18.md) : **Jungle Hunter, City Hunter, Scar, Celtic et Chopper** disposent de trois conversations originales chacun, dans les vraies archives du vaisseau, proposées à trois voyages ou moins de leur événement de film.
