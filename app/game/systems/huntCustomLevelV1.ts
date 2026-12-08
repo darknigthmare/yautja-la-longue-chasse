@@ -728,7 +728,17 @@ export function validateHuntCustomLevelV1(
     }
   }
   errors.push(...rosterErrors(level.roster, host), ...textErrors(level.text), ...materialsErrors(level.materials));
-  if (level.shipInterior) errors.push(...validateShipInteriorPlanV5(level.shipInterior));
+  // This validator receives untrusted unknown JSON, so the declared TS
+  // blueprint type cannot be assumed before the basic array shape is checked.
+  const interior = level.shipInterior;
+  if (interior !== undefined) {
+    if (!isRecord(interior) || !Array.isArray(interior.rooms) ||
+        !Array.isArray(interior.fixtures) || !Array.isArray(interior.doorways) ||
+        !interior.rooms.every(isRecord) || !interior.fixtures.every(isRecord) ||
+        !interior.doorways.every(isRecord))
+      errors.push("shipInterior requires real room, fixture and doorway arrays");
+    else errors.push(...validateShipInteriorPlanV5(interior as unknown as ShipInteriorPlanV5));
+  }
   if (level.skullAnalogueV6 && (!isRecord(level.skullAnalogueV6) ||
       Object.keys(level.skullAnalogueV6).length !== 1 ||
       typeof level.skullAnalogueV6.skullId !== "string" ||
@@ -743,7 +753,7 @@ export function validateHuntCustomLevelV1(
     return errors;
   }
   const world = raw as unknown as WorldBlueprint;
-  if (level.shipInterior && level.shipInterior.width !== world.width)
+  if (isRecord(interior) && typeof interior.width === "number" && interior.width !== world.width)
     errors.push("shipInterior width must match physical WorldBlueprint width");
   // HuntCanvas reads the track surface under the hunter every frame; an empty list crashes its first step.
   if (world.surfaces.length === 0) errors.push("world needs at least one track surface covering the deck");
