@@ -23,3 +23,7 @@
 .controls .primary,.panel>.primary {background:#4f5130;border-color:#c3b56c}
 .feedback {padding:.65rem .8rem;border-left:3px solid #b2d8ab;color:#e5f4e3;background:rgba(78,133,95,.15)}
 @media (prefers-reduced-motion: reduce) {.panel * {scroll-behavior:auto;transition:none}}
+
+.restart {min-height:44px;padding:.6rem .9rem;border:1px solid #87978a;border-radius:.4rem;background:#1f3030;color:#e5f1e7;cursor:pointer;font:inherit}
+.restart:focus-visible {outline:2px solid #f1d399;outline-offset:3px}
+.restart:disabled {opacity:.48;cursor:not-allowed}
