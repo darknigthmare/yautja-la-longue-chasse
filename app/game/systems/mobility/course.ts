@@ -1,5 +1,7 @@
 /** Fixed-step, deterministic driving yard. No film/hunt completion or reward lives here. */
 import { mobilityDefinition, mobilityStats, TROPHY_CARRIER_MODEL, type MobilityLevels } from './catalogue.ts';
+import {TOW_RIG_V24,validTowRigV24,followTowHeadingV24,towRigCollisionV24,damageTowRigV24,
+  type TowRigV24} from './towRigV24';
 export const COURSE_STEP = 1 / 60;
 export const COURSE_MAX_TICKS = 72_000;
 export const MOBILITY_YARD = {
@@ -82,6 +84,8 @@ export interface MobilityCourseState {
   x: number; y: number; heading: number; speed: number; tick: number; energy: number;
   heat: number; condition: number; distance: number; impacts: number; hitCooldown: number;
   npcTicks: [number, number]; checkpoint: number; cargoKg: number; cargoDelivered: boolean; overheated: boolean;
+  /** Present only after attaching the V24 trailer in the original derelict haul. */
+  towV24?:TowRigV24;
 }
 export interface MobilityNpcPose { id: string; modelId: string; x: number; y: number; heading: number; state: 'moving'|'yielding' }
 const bounded = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
@@ -99,7 +103,10 @@ export function validMobilityInput(v: unknown): v is MobilityInput {
 export function validMobilityCourse(v: unknown, route?: MobilityRoute): v is MobilityCourseState {
   if (!v || typeof v !== 'object' || Array.isArray(v)) return false;
   const s = v as MobilityCourseState;
-  if (Object.keys(s).length !== 16) return false;
+  const hasTow=Object.hasOwn(s,'towV24');
+  if(Object.keys(s).length!==(hasTow?17:16)||hasTow&&
+    (route!==TOW_RIG_V24.route||!validTowRigV24(s.towV24)||s.checkpoint<2))
+    return false;
   const finite = (n: unknown, lo: number, hi: number) => typeof n === 'number' && Number.isFinite(n) && n >= lo && n <= hi;
   return Array.isArray(s.npcTicks) && s.npcTicks.length === 2 && s.npcTicks.every(t => Number.isSafeInteger(t) && t >= 0 && t <= s.tick) && finite(s.x,18,982) && finite(s.y,18,602) && finite(s.heading,-Math.PI,Math.PI) && finite(s.speed,-160,240) &&
     Number.isSafeInteger(s.tick) && s.tick >= 0 && s.tick <= COURSE_MAX_TICKS && finite(s.energy,0,100) && finite(s.heat,0,100) &&
@@ -134,7 +141,8 @@ export function parkedAtDepot(s: MobilityCourseState): boolean {
   return Math.hypot(s.x-140,s.y-490)<=50 && Math.abs(s.speed)<6;
 }
 export function mobilityCoursePassed(s: MobilityCourseState): boolean {
-  return s.checkpoint===3 && s.cargoDelivered && s.condition>=50 && s.tick>=600 && parkedAtDepot(s);
+  return s.checkpoint===3 && s.cargoDelivered && s.condition>=50 && s.tick>=600 &&
+    (!s.towV24||s.towV24.integrity>=TOW_RIG_V24.minimumIntegrity)&&parkedAtDepot(s);
 }
 export function stepMobilityCourse(
   previous: MobilityCourseState, input: MobilityInput, modelId: string, levels: MobilityLevels, route?: MobilityRoute,
@@ -148,11 +156,11 @@ export function stepMobilityCourse(
   const inSoftGround=s.x>surface.x&&s.x<surface.x+surface.w&&s.y>surface.y&&s.y<surface.y+surface.h;
   // The course represents the skimmer's sand preference and lateral wind.
   const traction=route==='dunes-crossing'?(inSoftGround?1:.66):(inSoftGround?.55:1);
-  // V23 full-body retrieval uses an EXTERNAL tow cradle (longer than
-  // the carrier deck). Its 150 kg inhibits turning and acceleration in the
-  // same fixed-step simulation. Separate trailer collisions remain an art/LD
-  // task; do not pretend this gives a certified multi-body physics rig.
-  const heavyTowV23=route==='derelict-haul'&&s.cargoKg===150;
+  // V24: full-size exterior trailer has its own articulated heading, hull
+  // collision envelope and integrity. Old V23 sessions without the optional
+  // towV24 are upgraded on their next native physics step, not on save import.
+  const heavyTowV23=route===TOW_RIG_V24.route&&s.cargoKg===TOW_RIG_V24.payloadKg;
+  if(heavyTowV23&&!s.towV24)s.towV24={heading:s.heading,integrity:100};
   const powered=s.energy>0&&s.condition>0;
   s.overheated=s.heat>=98||(s.overheated&&s.heat>40);
   const boost=input.boost&&input.throttle>0&&powered&&!s.overheated;
@@ -169,13 +177,23 @@ export function stepMobilityCourse(
   const movingNpc=mobilityYardNpcs(s.npcTicks,s);
   movingNpc.forEach((npc,i)=>{ if(npc.state==='moving') s.npcTicks[i]++; });
   const trafficHit=movingNpc.some(p=>Math.hypot(x-p.x,y-p.y)<36);
+  const projectedTow=heavyTowV23&&s.towV24?
+    followTowHeadingV24(s.towV24,s.heading,dt):null;
+  const towHit=!!projectedTow&&towRigCollisionV24(
+    x,y,s.heading,projectedTow,layout,movingNpc.map(p=>({x:p.x,y:p.y})));
   s.hitCooldown=Math.max(0,s.hitCooldown-dt);
-  if(courseCollision(x,y,route)||trafficHit){
+  if(courseCollision(x,y,route)||trafficHit||towHit){
     if(Math.abs(s.speed)>12&&s.hitCooldown===0){
-      s.condition=bounded(s.condition-Math.abs(s.speed)*.12*(1-stats.collisionResistance),0,100);s.impacts++;s.hitCooldown=.7;
+      s.condition=bounded(s.condition-Math.abs(s.speed)*.12*(1-stats.collisionResistance),0,100);
+      if(towHit&&projectedTow)s.towV24=damageTowRigV24(
+        s.towV24??projectedTow,s.speed);
+      s.impacts++;s.hitCooldown=.7;
     }
     s.speed=0;
-  }else{ s.distance+=Math.hypot(x-s.x,y-s.y);s.x=x;s.y=y; }
+  }else{
+    s.distance+=Math.hypot(x-s.x,y-s.y);s.x=x;s.y=y;
+    if(projectedTow)s.towV24=projectedTow;
+  }
   const effort=Math.abs(s.speed)>1;
   s.energy=bounded(s.energy-(effort?stats.energyUse*(boost?4:1)*dt:0),0,100);
   s.heat=bounded(s.heat+(boost?16:-stats.cooling)*dt,0,100);
@@ -184,7 +202,14 @@ export function stepMobilityCourse(
   if(targetGate&&Math.hypot(s.x-targetGate.x,s.y-targetGate.y)<55)s.checkpoint++;
   if(input.interact&&Math.abs(s.speed)<6){
     const cargo=layout.cargo;
-    if(!s.cargoDelivered&&s.cargoKg===0&&s.checkpoint>=2&&Math.hypot(s.x-cargo.x,s.y-cargo.y)<55&&stats.capacity>=cargo.kg)s.cargoKg=cargo.kg;
+    if(!s.cargoDelivered&&s.cargoKg===0&&s.checkpoint>=2&&Math.hypot(s.x-cargo.x,s.y-cargo.y)<55&&stats.capacity>=cargo.kg){
+      const initialTow:TowRigV24={heading:s.heading,integrity:100};
+      if(route!==TOW_RIG_V24.route||!towRigCollisionV24(
+        s.x,s.y,s.heading,initialTow,layout,movingNpc.map(p=>({x:p.x,y:p.y})))){
+        s.cargoKg=cargo.kg;
+        if(route===TOW_RIG_V24.route)s.towV24=initialTow;
+      }
+    }
     else if(s.cargoKg===cargo.kg&&parkedAtDepot(s)&&(!route||s.checkpoint===3)){s.cargoKg=0;s.cargoDelivered=true;}
   }
   s.tick++;
