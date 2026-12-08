@@ -182,3 +182,40 @@ export function boardingCrewOutcomeV6(
     leftBehind: members.filter(x => x.status === "left-behind").map(x => x.id),
     injured: members.filter(x => x.status === "extracted" && x.health < x.maxHealth).map(x => x.id) };
 }
+
+/** Verify the final receipt before changing the campaign roster. This is a
+ * consistency gate against stale saves or fake results, not cryptographic
+ * protection against a modified local game build. */
+export function validBoardingCrewOutcomeV6(
+  witness: BoardingCrewWitnessV6 | undefined, outcome: HuntInsertionOutcome | undefined,
+  safe: boolean,
+): boolean {
+  if (!witness) return outcome === undefined;
+  if (!validBoardingCrewWitnessV6(witness) || !outcome || outcome.version !== 1 ||
+      outcome.runId !== witness.runId ||
+      JSON.stringify(outcome.plan) !== JSON.stringify(witness.plan) ||
+      !Array.isArray(outcome.members) || outcome.members.length !== 2 ||
+      !Array.isArray(outcome.extracted) || !Array.isArray(outcome.leftBehind) ||
+      !Array.isArray(outcome.injured)) return false;
+  const extracted: ExpeditionMemberId[] = [];
+  const leftBehind: ExpeditionMemberId[] = [];
+  const injured: ExpeditionMemberId[] = [];
+  for (const [index, member] of outcome.members.entries()) {
+    const source = witness.members[index];
+    if (member.id !== source.id || member.maxHealth !== source.maxHealth ||
+        !numeric(member.health, 0, source.health) ||
+        (member.status !== "extracted" && member.status !== "left-behind") ||
+        (!safe && member.status === "extracted") ||
+        (member.status === "extracted" && member.health <= 0)) return false;
+    if (member.status === "extracted") {
+      extracted.push(member.id);
+      if (member.health < member.maxHealth) injured.push(member.id);
+    } else leftBehind.push(member.id);
+  }
+  const exactSet = (actual: readonly ExpeditionMemberId[], target: readonly ExpeditionMemberId[]) =>
+    actual.length === target.length && new Set(actual).size === actual.length &&
+    target.every(id => actual.includes(id));
+  return exactSet(outcome.extracted, extracted) &&
+    exactSet(outcome.leftBehind, leftBehind) &&
+    exactSet(outcome.injured, injured);
+}
