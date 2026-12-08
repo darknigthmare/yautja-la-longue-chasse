@@ -162,6 +162,15 @@ test("V10 the owner-bound V4 checkpoint rejects fabricated rescues and altered c
   assert.equal(m.inspectShipBoardingResumeV4(healed,owner).status,"invalid-save");
   const invented=structuredClone(saved);invented.escape.captivesV10[0].id="new-person";
   assert.equal(m.inspectShipBoardingResumeV4(invented,owner).status,"invalid-save");
+  const remoteRescue=structuredClone(saved);
+  remoteRescue.escape.captivesV10[0].status="embarked";
+  assert.equal(m.inspectShipBoardingResumeV4(remoteRescue,owner).status,"invalid-save",
+    "a prisoner across the cargo deck cannot be marked safe from the menu");
+  const remoteCarry=structuredClone(saved);
+  remoteCarry.escape.captivesV10[0].status="carried";
+  remoteCarry.escape.captivesV10[0].health=0;
+  assert.equal(m.inspectShipBoardingResumeV4(remoteCarry,owner).status,"invalid-save",
+    "cannot forge carrying a prisoner from a different deck");
   const missing=structuredClone(saved);delete missing.escape.captivesV10;
   assert.equal(m.inspectShipBoardingResumeV4(missing,owner).status,"invalid-save");
   const old=m.prepareBoardingReturnV2(DECKS,25,"stealth");
