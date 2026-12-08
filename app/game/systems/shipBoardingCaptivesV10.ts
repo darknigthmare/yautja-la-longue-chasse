@@ -255,3 +255,27 @@ export function matchingAuthoredBoardingCaptivesV10(
       actor.height===source.height&&actor.health>=0&&actor.health<=source.health;
   });
 }
+
+/** A final mission's receipt must partition EXACTLY those original people
+ * observed alive/dead inside the generated hull. It cannot append NPCs from
+ * a trophy table, count a body twice or call someone safe after a ship loss. */
+export function validBoardingCaptivesOutcomeV10(
+  witness:BoardingCaptiveWitnessV10|undefined,
+  outcome:BoardingCaptivesOutcomeV10|undefined,safe:boolean,
+):boolean {
+  if(!witness)return outcome===undefined;
+  if(!outcome || !Array.isArray(outcome.rescued) ||
+     !Array.isArray(outcome.missing)||!Array.isArray(outcome.dead)||
+     Object.keys(outcome).sort().join("|")!=="dead|missing|rescued" ||
+     !Array.isArray(witness.actors)||witness.actors.length>3)return false;
+  const ids=witness.actors.map(x=>x.id);
+  if(new Set(ids).size!==ids.length)return false;
+  const total=[...outcome.rescued,...outcome.missing,...outcome.dead];
+  if(new Set(total).size!==ids.length||total.length!==ids.length||
+     total.some(id=>!ids.includes(id))||
+     !safe&&outcome.rescued.length>0)return false;
+  const witnessedDead=new Set(witness.actors.filter(a=>a.status==="dead").map(a=>a.id));
+  if(outcome.dead.some(id=>!witnessedDead.has(id))||
+     [...witnessedDead].some(id=>!outcome.dead.includes(id)))return false;
+  return true;
+}
