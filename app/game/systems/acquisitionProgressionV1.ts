@@ -501,7 +501,8 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       const loyalty = residence.state?.loyalty?.find(record => record.id === def.id);
       const story = companionLoyaltyContractV1(def.id);
       const tier = young ? (young.rarity === "légendaire" ? 5 : young.rarity === "élite" ? 4 : 3)
-        : historical ? 2 : rare ? 4 : isCadet ? 1 : crew ? 3 : field ? 2 : 2;
+        : historical ? historical.requiredRank==="elite"?4:2
+        : rare ? 4 : isCadet ? 1 : crew ? 3 : field ? 2 : 2;
       const stats = [
         stat("health","Points de vie en chasse",health,"PV",health !== null?"runtime":"missing"),
         stat("attack","Dégâts d'attaque",attack?.damage??null,"points",attack?"runtime":"missing"),
@@ -532,7 +533,7 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
           galacticChronologyV1(save).year,"année","runtime"),
         stat("historicalActor", "Jeune chasseur vivant avant le film", historical?.sourceCharacter??null,
           "",historical?"source-catalogue":"missing"),
-        stat("historicalDeparture", "Départ pour Bouvetøya", historical?.fateYear??null,"année",
+        stat("historicalDeparture", "Départ de l'événement historique", historical?.fateYear??null,"année",
           historical?"source-catalogue":"missing"),
         stat("historicalServiceActive", "Service historique actuellement disponible",
           historical ? (owned ? "oui" : "non") : null,"",historical?"runtime":"missing"),
