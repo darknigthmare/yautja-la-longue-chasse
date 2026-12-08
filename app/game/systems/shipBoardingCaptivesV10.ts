@@ -1,7 +1,7 @@
 import { resolvePlatformMotion, overlapsSolidPlatform } from "./platformCollision";
 import { stepBoardingCaptiveNavigationV11, blockBoardingCaptiveByHostilesV11 } from "./shipBoardingCaptiveNavigationV11";
 import { isHazardActive, type WorldBlueprint } from "./worldBlueprints";
-import { boardingReturnHazardDamageV7,
+import { boardingReturnHazardDamageV7, stepBoardingReturnMotionV7,
   type BoardingReturnBodyV7, type BoardingReturnWorldV7 } from "./shipBoardingReturnPhysicsV7";
 
 /** Authored ORIGINAL encounters only. This is not a claim that a captive
@@ -106,6 +106,22 @@ export function freeBoardingCaptiveV10(
   }
   return null;
 }
+
+/** Native hunt damage preserves the witnessed actor. Zero health means a
+ * wounded person who can later be carried, never an inferred death or reward.
+ * Keep vertical momentum so an airborne casualty settles through physics.
+ */
+export function hurtBoardingCaptiveV12(
+  captive:BoardingCaptiveActorV10, damage:number,
+):boolean {
+  if((captive.status!=="restrained"&&captive.status!=="freed") ||
+     !Number.isFinite(damage)||damage<=0||
+     !Number.isFinite(captive.health)||captive.health<=0)return false;
+  captive.health=Math.max(0,captive.health-damage);
+  if(captive.health===0){captive.status="downed";captive.velocityX=0;}
+  return true;
+}
+
 export function stepBoardingCaptivesV10(
   captives:BoardingCaptiveActorV10[], world:WorldBlueprint,
   player:{x:number;y:number;width:number;height:number},
@@ -136,8 +152,7 @@ export function stepBoardingCaptivesV10(
          captive.y<h.y+h.height&&captive.y+captive.height>h.y+1)
         damage+=h.damagePerSecond*dt;
     }
-    captive.health=Math.max(0,captive.health-damage);
-    if(captive.health===0)captive.status="downed";
+    hurtBoardingCaptiveV12(captive,damage);
     if(Math.abs(captive.x-lastX)>world.width)throw new Error("Captive movement out of physical bounds");
   }
 }
@@ -210,6 +225,13 @@ export function stepBoardingReturnCaptivesV10(
         a.body,i.player,i.world,dt,speed,i.atHatch);
       a.body=blockBoardingCaptiveByHostilesV11(
         a.body,stepped,i.world,i.contacts??[]);
+    }else{
+      // Entraves or injury stop walking, not gravity. In particular a captive
+      // downed on the last hunt frame or on a ladder must settle on a real
+      // support after the handoff instead of remaining suspended in the hull.
+      a.body=stepBoardingReturnMotionV7({...a.body,velocityX:0,climbing:false},i.world,{
+        desiredProgress:center,dt,jump:false,climbUp:false,climbDown:false,
+      }).body;
     }
     if(a.status==="freed"||a.status==="restrained"){
       const harm=boardingReturnHazardDamageV7(i.world,original,a.body,i.elapsed,dt,a.damageRemainder);

@@ -6,17 +6,18 @@
   "branch": "feature/ship-boarding-sabotage-escape-v2-20261207",
   "pr": 270,
   "statuses": {
-    "wired": "Code relié; build/QA non confirmés",
+    "wired": "Code relié ; qualification détaillée par preuve, sans certification artistique ni déploiement implicite",
     "art-reused": "Art existant du dépôt, fidélité non réévaluée",
     "visual-only": "Géométrie affichée mais non simulée entièrement",
     "blockout": "Prototype visuel non validé",
     "missing": "Non implémenté",
-    "pending": "Qualification attendue"
+    "pending": "Qualification attendue",
+    "tested-local": "Contrôle local exécuté et documenté ; portée limitée aux scénarios cités, CI et revue artistique distinctes"
   },
   "rules": [
     "Ne jamais marquer 1:1 sans preuve source et revue artistique humaine",
     "Ne jamais qualifier un navire de capturé dans la flotte sans validation de propriété",
-    "La fuite est réussie seulement si le joueur arrive physiquement au sas",
+    "La fuite est réussie seulement après arrivée physique au sas, fermeture maintenue et séparation réelle du navire à distance de sécurité",
     "Les victimes non combattantes ne peuvent être comptées que si des acteurs ont été réellement instanciés et observés dans la même coque",
     "Le camouflage n'est pas déshonorant en soi"
   ],
@@ -114,14 +115,14 @@
     {
       "category": "qa",
       "id": "blast-radius-burn",
-      "status": "pending",
-      "detail": "Tests séparant trappe scellée et départ effectif hors portée; CI à confirmer"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
       "id": "boarding-crew-v6-node",
-      "status": "pending",
-      "detail": "Tests V6 écrits, 0HP transporté, refus de faux membres, sas, absence d'escorte, reprise et journal; CI encore à contrôler"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
@@ -145,7 +146,7 @@
       "category": "qa",
       "id": "browser-keyboard",
       "status": "pending",
-      "detail": "Parcours intégral non exécuté dans un vrai navigateur"
+      "detail": "4 scénarios Chromium du véritable composant de retour exécutés : libération, déplacement/pause, portage unique, sas/départ et avertissement de checkpoint. Parcours GameClient complet, sabotage et échelles en navigateur encore à couvrir."
     },
     {
       "category": "qa",
@@ -156,8 +157,8 @@
     {
       "category": "qa",
       "id": "hatch-no-premature-victory",
-      "status": "pending",
-      "detail": "Tests de faux sas, fermeture partielle, dernier compte à rebours; CI et navigateur à confirmer"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
@@ -167,21 +168,21 @@
     },
     {
       "category": "qa",
-      "id": "native-hunt-hazard-v5-2",
-      "status": "pending",
-      "detail": "Tests écrits pour cycles et sauvegarde des dangers factuels, vérification CI et parcours navigateur à confirmer"
+      "id": "native-hunt-hazard-v5-2-node",
+      "status": "tested-local",
+      "detail": "Tests des dangers source, altitudes, exposition et cycles exécutés dans les 177 tests locaux V12. Trace multi-segments collision/glissement non couverte ; voir rapport V12."
     },
     {
       "category": "qa",
       "id": "native-hunt-retreat-compat",
-      "status": "pending",
-      "detail": "Le test réel du moteur SYS-01 est étendu au refus sur un vaisseau; CI pas encore confirmé"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
       "id": "reactor-disarm-continuity-v5",
-      "status": "pending",
-      "detail": "Tests Node écrits : interruption, distance, échec chrono, sortie, preuve de reprise V4 ; résultats CI/navigateur à confirmer"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
@@ -192,8 +193,8 @@
     {
       "category": "qa",
       "id": "resume-serializer-roundtrip",
-      "status": "pending",
-      "detail": "Test d'export/import SaveGame V4 ajouté, résultat GitHub Actions et navigateur pas encore qualifiés"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
@@ -222,20 +223,20 @@
     {
       "category": "qa",
       "id": "sabotage-300-case-matrix",
-      "status": "pending",
-      "detail": "300 cas de simulation pure exécutés en contrôle isolé; test reproductible ajouté mais non validé par CI"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
       "id": "save-legacy",
-      "status": "pending",
-      "detail": "Migration et charge de campagne à vérifier en CI"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
       "id": "simulation-seeds",
-      "status": "pending",
-      "detail": "Tests ajoutés sur classes, graines et méthodes; exécution CI en attente"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
@@ -246,8 +247,8 @@
     {
       "category": "qa",
       "id": "v10-original-captive-tests",
-      "status": "pending",
-      "detail": "Tests Node ajoutés pour création autorisée, libération, suivi, faux captifs, évacuation et compatibilité sauvegarde; CI et navigateur à confirmer"
+      "status": "tested-local",
+      "detail": "Exécuté dans la suite locale V12 (177/177), avec matrice de 300 parcours et véritable import/export SaveGame selon le test concerné. Commandes, portée et limites : docs/ship-boarding-v12-validation-20261208.md. CI et campagne navigateur complètes restent distinctes."
     },
     {
       "category": "qa",
@@ -282,8 +283,8 @@
     {
       "category": "source",
       "id": "authored-gantries",
-      "status": "visual-only",
-      "detail": "Projections des plateformes du HuntCanvas; pas de collisions"
+      "status": "wired",
+      "detail": "Plateformes et échelles de l'aller reprises en 2D via le solveur natif V7 ; suivi local partagé V12 pour acolytes et captif. Ascenseurs dynamiques non livrés."
     },
     {
       "category": "source",
@@ -294,8 +295,8 @@
     {
       "category": "source",
       "id": "boarding-crew-captives-v6",
-      "status": "missing",
-      "detail": "Prisonniers/civils : aucun acteur véritable ni décision de sauvetage enregistrés; extension distincte sans PNJ inventés"
+      "status": "pending",
+      "detail": "V10–V12 instancient et suivent un seul captif original sur Barge écorcheuse ; blessures, libération, portage et reçu réel raccordés. Population civile générale et autres captifs restent à définir."
     },
     {
       "category": "source",
@@ -307,7 +308,7 @@
       "category": "source",
       "id": "boarding-crew-full-huntcanvas-v6",
       "status": "missing",
-      "detail": "Retour 2D avec mêmes plateformes, ascenseurs, portes, positions Y et IA que l'aller; la V6 ne fait que la bande du sol"
+      "detail": "Corps 2D, plateformes et échelles réels raccordés V7–V12 ; même instance HuntCanvas, mémoire IA, projectiles en cours et ascenseurs dynamiques pendant le retour toujours non livrés."
     },
     {
       "category": "source",
@@ -319,7 +320,7 @@
       "category": "source",
       "id": "boarding-crew-physical-escort-v6",
       "status": "wired",
-      "detail": "Retour 1D sous contrôle, suivre/porter/embarquer ou abandon confirmé; avatar Yautja modulaire réel; pas de téléportation ni fausse extraction"
+      "detail": "V8/V12 : deux corps Yautja 2D issus de la vraie chasse, suivi, échelles terminées, portage unique et embarquement au plancher du sas ; abandon explicite conservé."
     },
     {
       "category": "source",
@@ -337,7 +338,7 @@
       "category": "source",
       "id": "companions-evacuation",
       "status": "wired",
-      "detail": "V6 : deux acolytes réellement recrutés et installés sur le vaisseau, déploiement HuntCanvas, suivi retour 1D blessure/portage/embarquement/abandon, règlement ExpeditionRoster atomique et historique; pas encore retour 2D multi-ponts partagé ni QA navigateur"
+      "detail": "Deux acolytes recrutés et résidents, déploiement natif, suivi 2D V8/V12, blessures/portage/embarquement/abandon et règlement atomique ExpeditionRoster. Navigation globale et combat natif au retour restent ouverts."
     },
     {
       "category": "source",
@@ -427,13 +428,13 @@
       "category": "source",
       "id": "multi-deck-lifts",
       "status": "missing",
-      "detail": "Ascenseurs et échelles jouables pendant l'évasion"
+      "detail": "Échelles et chaînes source jouables via V7, suivies jusqu'au pont par V12 ; ascenseurs dynamiques, portes mobiles et navigation globale toujours manquants."
     },
     {
       "category": "source",
       "id": "native-hunt-hazard-v5-2",
       "status": "wired",
-      "detail": "Danger réel HuntCanvas projeté sur le couloir de retour au niveau du sol; cycle temporel, dégâts et checkpoint conservés, mais pas de pleine collision 2D"
+      "detail": "Ancien relevé au sol conservé pour V5 ; monde V7 traite les corps 2D et V12 pondère l'exposition sur le segment de déplacement et les cycles. Trace exacte d'un mouvement collision/glissement encore absente."
     },
     {
       "category": "source",
@@ -595,7 +596,7 @@
       "category": "source",
       "id": "v10-complex-captive-pathfinding",
       "status": "missing",
-      "detail": "V11 couvre la poursuite locale et de vraies échelles/chaînes; graphe global multi-ponts/ascenseurs, portes mobiles, IA de protection/tirs et dialogues restent NON livrés"
+      "detail": "V12 partage un suivi local vérifié jusqu'au pont et au sas ; graphe global, ascenseurs, portes mobiles, protection tactique et dialogues restent non livrés. Tirs hostiles touchant le captif à l'aller désormais raccordés."
     },
     {
       "category": "source",
@@ -619,13 +620,13 @@
       "category": "source",
       "id": "vacuum-decompression",
       "status": "missing",
-      "detail": "Compartiments sous vide et pression persistante"
+      "detail": "Avaries réacteur et réserve d'oxygène déjà raccordées V3–V12 ; réseau de pression 2D complet entre tous les compartiments et toutes les coques non livré."
     },
     {
       "category": "source",
       "id": "v11-captive-ladder-navigation",
       "status": "wired",
-      "detail": "Seul captif ORIGINAL réellement présent; poursuite à vitesse bornée, montée/descente sur échelles sources et collision du solveur 2D; aucun acteur ni pont inventé"
+      "detail": "Suivi local V12 partagé : arrivée et support réels sur le pont, descente intermédiaire, échelle choisie parmi les vrais objets, pas de téléportation ni de saut déclenché à tort en lâchant l'échelle."
     },
     {
       "category": "source",
@@ -636,14 +637,56 @@
     {
       "category": "qa",
       "id": "v11-captive-ladder-node",
-      "status": "pending",
-      "detail": "Six cas de non-régression écrits et ajoutés au workflow : échelle réelle, absence d'échelle, garde dans les deux sens, ennemi autre étage, sas supérieur, diagnostic HUD; CI et navigateur à confirmer"
+      "status": "tested-local",
+      "detail": "12 tests V11 exécutés, dont arrivée complète à plusieurs pas de temps, descente intermédiaire, plafond, échelles voisines, reprise du corps sérialisé et sas inférieur. Inclus dans 177/177 tests locaux ; voir preuves V12."
     },
     {
       "category": "source",
       "id": "v11-full-route-graph-elevators",
       "status": "missing",
       "detail": "Navigation multi-étages globale, ascenseurs et écoutilles mobiles, évitement tactique; V11 n'est qu'un suivi local sur échelle réelle"
+    },
+    {
+      "category": "source",
+      "id": "v12-shared-followers",
+      "status": "wired",
+      "detail": "Même suivi local pour corps Yautja et captif ; arrivée réelle sur échelles, vitesse/formation propres à chacun, sauts non confondus avec changement de pont et chutes des blessés."
+    },
+    {
+      "category": "source",
+      "id": "v12-native-captive-projectile-hits",
+      "status": "wired",
+      "detail": "Le vrai updateProjectiles de HuntCanvas inclut les captifs vivants dans le premier impact balayé ; murs/couverts et acteur le plus proche prioritaires. 0 PV = blessé transportable, sans décès ou récompense inventés."
+    },
+    {
+      "category": "source",
+      "id": "v12-shared-carry-and-save",
+      "status": "wired",
+      "detail": "Un portage physique partagé, même ralentissement pour acolyte/captif, attache réelle validée et enveloppe de mouvement liée au temps. Import d'un ancien double portage répare le captif en blessé à la même position ; nouvelles captures doubles refusées."
+    },
+    {
+      "category": "source",
+      "id": "v12-console-and-disarm-continuity",
+      "status": "wired",
+      "detail": "Consoles contraignent le déplacement avant le solveur sans rembobiner un corps déjà au-delà ; armement physique stationnaire, vanne après contraintes réelles, danger dans les deux sens et dernière frame du désarmement simulée."
+    },
+    {
+      "category": "source",
+      "id": "v12-body-hazard-exposure",
+      "status": "wired",
+      "detail": "Chevauchement du corps entier et temps d'exposition cyclique intégrés sur le segment linéaire avant/après ; évite les faux contacts diagonaux du rectangle englobant. Chemin multi-segments collision/glissement non tracé."
+    },
+    {
+      "category": "qa",
+      "id": "v12-local-regression-and-typecheck",
+      "status": "tested-local",
+      "detail": "177/177 tests locaux, typecheck complet et ESLint ciblé réussis. Fixture historique 2d324134 importée via le vrai SaveGame ; aucune compilation de production ni publication certifiée."
+    },
+    {
+      "category": "qa",
+      "id": "v12-browser-component",
+      "status": "tested-local",
+      "detail": "4 scénarios clavier Chromium du véritable composant ; script reproductible scripts/qa-ship-boarding-v12.mjs. Fixture contrôlée près du sas, sans campagne complète, manette/tactile ou art 1:1 validé."
     }
   ]
 }

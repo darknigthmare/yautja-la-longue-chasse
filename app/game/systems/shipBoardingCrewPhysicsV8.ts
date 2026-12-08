@@ -1,6 +1,8 @@
 import { boardingReturnHazardDamageV7, stepBoardingReturnMotionV7,
   type BoardingReturnBodyV7 } from "./shipBoardingReturnPhysicsV7";
 import type { BoardingCrewActorV6, BoardingCrewStepV6 } from "./shipBoardingCrewV6";
+import { blockBoardingFollowerByHostilesV12, stepBoardingFollowerNavigationV12 }
+  from "./shipBoardingFollowerNavigationV12";
 
 const clamp=(x:number,lo:number,hi:number)=>Math.min(hi,Math.max(lo,x));
 
@@ -32,63 +34,28 @@ export function stepBoardingCrewPhysicsV8(
         grounded:hunter.grounded,climbing:hunter.climbing,
         velocityX:hunter.velocityX,velocityY:hunter.velocityY};
     }else{
-      let desiredProgress=center,up=false,down=false,jump=false;
       if(next.status==="active"&&next.order==="follow"){
-        const vertical=hunterFeet-feet;
-        const usable=Math.abs(vertical)>46?world.climbables.filter(z=>
-          z.y<=Math.max(feet,hunterFeet)+35&&
-          z.y+z.height>=Math.min(feet,hunterFeet)-35):[];
-        const ladders=[...usable].sort((a,b)=>
-          (Math.abs(a.x+a.width/2-center)+Math.abs(a.x+a.width/2-hunterX)*.3)-
-          (Math.abs(b.x+b.width/2-center)+Math.abs(b.x+b.width/2-hunterX)*.3));
-        const ladder=ladders[0];
-        // At the original hatch the normal 64-unit trailing formation
-        // would leave the ally 96 units from the edge: outside the 90-unit
-        // embark radius. Approach the *actual* hatch instead of stalling
-        // forever beside it. There is still no instant boarding.
-        const target=ladder?ladder.x+ladder.width/2:
-          input.atHatch ? world.width-58 : clamp(hunterX-64,0,world.width);
-        const speed=next.health<next.maxHealth*.3?100:185;
-        desiredProgress=clamp(center+clamp(target-center,
-          -speed*input.dt,speed*input.dt),body.width/2,world.width-body.width/2);
-        const near=!!ladder&&Math.abs(center-(ladder.x+ladder.width/2))<=
-          Math.max(34,ladder.width/2+8);
-        up=near&&vertical < -46;
-        down=near&&vertical>46;
-        if(!ladder&&body.grounded&&Math.abs(desiredProgress-center)>1){
-          const preview=stepBoardingReturnMotionV7(body,world,{
-            desiredProgress,dt:input.dt,jump:false,climbUp:false,climbDown:false});
-          jump=preview.hitWall&&Math.abs(preview.progress-center)<4;
-        }
-        // Release ladder at the correct height, then let the platform
-        // collider determine an actual landing; no teleport to the catwalk.
-        if(body.climbing&&!up&&!down)jump=true;
+        body=stepBoardingFollowerNavigationV12(body,hunter,world,input.dt,{
+          speed:next.health<next.maxHealth*.3?100:185,
+          followDistance:64,hatchInset:58,
+        },input.atHatch);
+      }else{
+        const resting=next.status==="downed"?{...body,climbing:false}:body;
+        body=stepBoardingReturnMotionV7(resting,world,{
+          desiredProgress:center,dt:input.dt,jump:false,climbUp:false,climbDown:false,
+        }).body;
       }
-      const moved=stepBoardingReturnMotionV7(body,world,{
-        desiredProgress,dt:input.dt,jump,climbUp:up,climbDown:down});
-      body=moved.body;
-      const crossed=(barrier:number)=>center<barrier&&moved.progress>=barrier;
-      let barrierX=moved.progress;
+      const destination=body.x+body.width/2,direction=Math.sign(destination-center);
+      let barrierX=destination;
       for(const h of input.hazards){
         if(input.cleared.includes(h.id)||h.kind!=="bulkhead"&&h.kind!=="security")continue;
-        if(crossed(h.at-22))barrierX=Math.min(barrierX,h.at-22);
+        const limit=h.at-direction*22;
+        if(direction>0&&center<=limit&&barrierX>limit)barrierX=Math.min(barrierX,limit);
+        if(direction<0&&center>=limit&&barrierX<limit)barrierX=Math.max(barrierX,limit);
       }
-      for(const e of input.contacts){
-        if(e.status!=="active")continue;
-        // A genuine hostile on an UPPER deck does not become an invisible
-        // obstacle to a companion walking below it. The original source
-        // provides both enemy centre Y and body height when available.
-        if(e.yV9!==undefined&&e.heightV9!==undefined){
-          const nearAtStart=Math.abs(start.y+start.height/2-e.yV9) <=
-            (start.height+e.heightV9)/2+18;
-          const nearAtEnd=Math.abs(body.y+body.height/2-e.yV9) <=
-            (body.height+e.heightV9)/2+18;
-          if(!nearAtStart&&!nearAtEnd)continue;
-        }
-        if(crossed(e.at-24))barrierX=Math.min(barrierX,e.at-24);
-      }
-      if(barrierX<moved.progress)
+      if(barrierX!==destination)
         body={...body,x:clamp(barrierX-body.width/2,0,world.width-body.width),velocityX:0};
+      body=blockBoardingFollowerByHostilesV12(start,body,world,input.contacts);
     }
     next.physicalBodyV8=body;
     next.at=body.x+body.width/2;

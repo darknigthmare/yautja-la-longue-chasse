@@ -227,6 +227,7 @@ export default function ShipBoardingEscapeV2({
   const unaccountedCaptivesV10=state.captivesV10?.filter(actor=>
     actor.status!=="embarked"&&actor.status!=="left-behind"&&actor.status!=="dead")??[];
   const sabotage = state.mission === "sabotage";
+  const armedSabotage = sabotage && state.sabotageArmed;
   const pending = nextBoardingEscapeHazardV2(state);
   const breach = state.sabotageArmed || state.reactorDisarmedV5
     ? state.breaches.find(item => !state.sealedBreaches.includes(item.id) &&
@@ -307,7 +308,8 @@ export default function ShipBoardingEscapeV2({
           value={state.disarmHoldSecondsV5 ?? 0} />
       </div>}
     {state.reactorDisarmedV5 && <p role="status" className={styles.escapeCancellation}>
-      Réacteur désarmé à la console. Le compte à rebours est arrêté, mais les brèches restent dangereuses. Regagne le sas.
+      Réacteur désarmé à la console. Le compte à rebours est arrêté, mais les brèches restent dangereuses dans la coque.
+      {state.hatchSealed ? " Termine le désamarrage et l'éloignement du navire." : " Regagne le sas."}
     </p>}
     {state.crewV6 && !state.hatchSealed && <div className={styles.escapeDocking}
       data-boarding-crew-v6 role="group" aria-label="Évacuation des acolytes">
@@ -381,8 +383,9 @@ export default function ShipBoardingEscapeV2({
       {atDockingHatch&&unaccountedCaptivesV10.length>0&&confirmLeaveCaptivesV10&&
         <div className={styles.escapeCancellation}>
           <strong>Confirmer l'abandon de {unaccountedCaptivesV10.length} captif(s) ?</strong>
-          <span>Leurs vies ne seront pas créditées comme sauvées. En cas de
-            destruction du bâtiment, leur destin ne sera pas inventé.</span>
+          <span>Leurs vies ne seront pas créditées comme sauvées. {armedSabotage
+            ? "La destruction prévue du bâtiment ne suffira pas à confirmer leur décès."
+            : "Le rapport les indiquera comme manquants."}</span>
           <button type="button" disabled={paused} onClick={()=>{
             pressed.current.clear();touch.current.clear();
             const next=stepBoardingEscapeV2(activeState.current,{leaveCaptives:true},.08);
@@ -393,17 +396,21 @@ export default function ShipBoardingEscapeV2({
         </div>}
     </div>}
     {escapingInShip && <div className={styles.escapeDocking} data-boarding-escape-thrust>
-      <strong>Propulsion d'évasion · sécurité des débris</strong>
-      <span>Le sas est scellé. Maintiens D / → pour décoller et mettre ton navire
-        hors de portée. Maj active une poussée plus forte. Le réacteur ennemi
-        continue son compte à rebours pendant cette manœuvre.</span>
+      <strong>{armedSabotage ? "Propulsion d'évasion · sécurité des débris" :
+        "Départ du navire · distance de sécurité"}</strong>
+      <span>Le sas est scellé. Maintiens D / → pour quitter l'amarrage et éloigner ton navire.
+        Maj active une poussée plus forte. {armedSabotage
+          ? "Le compte à rebours continue jusqu'à la distance de sécurité."
+          : "Garde le cap jusqu'à la distance de sécurité pour terminer le départ."}</span>
       <progress aria-label="Distance de sécurité du vaisseau"
         value={state.shipSeparation} max={state.requiredSeparation} />
     </div>}
     {atDockingHatch && <div className={styles.escapeDocking} data-boarding-airlock-interlock>
       <strong>Sas d'amarrage — fermeture manuelle</strong>
       <span>Maintiens E / A pour fermer la trappe, égaliser la pression et rejoindre ton propre navire.
-        L'explosion reste possible tant que le sas n'est pas verrouillé.</span>
+        {armedSabotage
+          ? " Le compte à rebours continue : ton navire devra encore s'éloigner à distance de sécurité."
+          : " Une fois le sas scellé, maintiens D / → pour désamarrer et t'éloigner de la coque."}</span>
       <progress aria-label="Fermeture du sas d'amarrage"
         value={state.hatchSeconds} max={state.hatchRequiredSeconds} />
     </div>}
@@ -563,7 +570,9 @@ export default function ShipBoardingEscapeV2({
       <div className={styles.escapeStageOverlay} aria-hidden="true" />
       {state.hatchSealed && <div className={styles.escapeShipBurn}
         data-escape-ship-distance={Math.round(state.shipSeparation)}
-        role="img" aria-label="Départ réel du vaisseau du chasseur loin de la coque sabotée">
+        role="img" aria-label={armedSabotage
+          ? "Éloignement du vaisseau du chasseur hors du rayon de débris"
+          : "Désamarrage et départ du vaisseau du chasseur"}>
         <div className={styles.escapeBurnTarget} aria-hidden="true" />
         <div className={styles.escapeBurnHunter} aria-hidden="true"
           data-native-hull={!!playerShipId}

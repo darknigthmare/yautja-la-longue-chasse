@@ -366,9 +366,11 @@ test("pressure damage and oxygen reserve only start after sabotage is truly arme
   const initial=m.prepareBoardingEscapeV2(DECKS,14,"overload","stealth");
   const zone=initial.breaches[0];
   const atZone={...initial,progress:zone.from+40,cleared:initial.hazards.map(x=>x.id)};
-  // Without arming, attempting to skip ahead is blocked by the real console.
+  // An honest handoff can already be beyond the console. It must not be
+  // dragged backwards or harmed by sabotage that has never been armed.
   const unarmed=m.stepBoardingEscapeV2(atZone,{},.1);
-  assert.ok(unarmed.progress<=initial.armingAt);
+  assert.equal(unarmed.progress,atZone.progress);
+  assert.equal(unarmed.sabotageArmed,false);
   assert.equal(unarmed.oxygenPercent,100);
   assert.equal(unarmed.integrity,100);
   // A legitimately armed hunter can then move into the damaged compartment.

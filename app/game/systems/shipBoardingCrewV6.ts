@@ -200,7 +200,8 @@ export function boardingCrewOutcomeV6(
   safe: boolean,
 ): HuntInsertionOutcome | undefined {
   if (!witness) return undefined;
-  if (!validBoardingCrewWitnessV6(witness) || (actors && (actors.length !== 2 ||
+  if (!validBoardingCrewWitnessV6(witness)) return undefined;
+  if (actors && (actors.length !== 2 ||
       actors.some((actor, index) => actor.id !== witness.members[index].id ||
         !numeric(actor.at, 0, 100_000) || actor.maxHealth !== witness.members[index].maxHealth ||
         !numeric(actor.health, 0, actor.maxHealth) ||

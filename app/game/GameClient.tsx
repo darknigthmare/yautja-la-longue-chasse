@@ -135,7 +135,7 @@ import { eligibleShipBoardingCrewV6 } from './systems/shipBoardingCrewEligibilit
 import { validBoardingCrewOutcomeV6 } from './systems/shipBoardingCrewV6';
 import { validBoardingCaptivesOutcomeV10, matchingAuthoredBoardingCaptivesV10 } from './systems/shipBoardingCaptivesV10';
 import { createShipBoardingV1 } from './systems/shipBoardingV1';
-import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4,
+import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4, boardingResumePassengersCanAdvanceV12,
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
 import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -3151,32 +3151,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               next.yV9 !== contact.yV9 || next.heightV9 !== contact.heightV9 ||
               (contact.status !== "active" && next.status === "active");
           }) ||
-          (Boolean(previous.escape.crewV6) !== Boolean(checkpoint.escape.crewV6)) ||
-          (Boolean(previous.escape.captivesV10)!==
-            Boolean(checkpoint.escape.captivesV10)) ||
-          (previous.escape.captivesV10?.some(captive=>{
-            const next=checkpoint.escape.captivesV10?.find(a=>a.id===captive.id);
-            return !next||next.maxHealth!==captive.maxHealth||
-              next.health>captive.health+.001||
-              ["embarked","left-behind","dead"].includes(captive.status)&&
-                next.status!==captive.status||
-              Math.abs(next.body.x-captive.body.x)>1000||
-              Math.abs(next.body.y-captive.body.y)>1000;
-          })??false) ||
-          (previous.escape.crewV6?.some(member => {
-            const next = checkpoint.escape.crewV6?.find(crew => crew.id === member.id);
-            const oldBody=member.physicalBodyV8;
-            const newBody=next?.physicalBodyV8;
-            const seconds=(checkpoint.escape.nativeElapsedV5 ?? 0)-
-              (previous.escape.nativeElapsedV5 ?? 0);
-            return !next || next.maxHealth !== member.maxHealth ||
-              next.health > member.health + .001 ||
-              (['embarked', 'left-behind'].includes(member.status) &&
-                next.status !== member.status) ||
-              (!!oldBody && (!newBody ||
-                Math.abs(newBody.x-oldBody.x)>205*Math.max(0,seconds)+96 ||
-                Math.abs(newBody.y-oldBody.y)>700*Math.max(0,seconds)+130));
-          }) ?? false)) {
+          !boardingResumePassengersCanAdvanceV12(previous.escape,checkpoint.escape)) {
         setToast("Reprise refusée : ce point reviendrait avant un événement irréversible.");
         return false;
       }

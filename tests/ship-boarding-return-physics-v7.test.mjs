@@ -102,6 +102,65 @@ test("V7 height-aware hazards damage floor traversal, not a hunter on an upper c
   assert.equal(m.boardingReturnHazardDamageV7(world,grounded,grounded,10,.1,0).damage,3);
 });
 
+test("V7 an actual foot or shoulder overlap is harmful even when the body centre is outside",()=>{
+  const body={x:100,y:504,width:64,height:120,velocityX:0,velocityY:0,
+    grounded:true,climbing:false};
+  const world={width:1000,floorY:624,minY:0,platforms:[],climbables:[],hazards:[{
+    id:"floor-fire",kind:"fire",x:155,y:610,width:100,height:14,
+    damagePerSecond:30,cycle:null,
+  }]};
+  assert.equal(m.boardingReturnHazardDamageV7(world,body,body,0,.1,0).damage,3);
+  const touching={...body,x:91};
+  assert.equal(m.boardingReturnHazardDamageV7(world,touching,touching,0,.1,0).damage,0,
+    "touching an edge with no overlapping body area is not exposure");
+});
+
+test("V7 a diagonal near miss is not an invented hazard hit",()=>{
+  const before={x:0,y:0,width:10,height:10,velocityX:0,velocityY:0,
+    grounded:false,climbing:false};
+  const after={...before,x:100,y:100};
+  const world={width:1000,floorY:624,minY:0,platforms:[],climbables:[],hazards:[{
+    id:"corner-fire",kind:"fire",x:50,y:0,width:10,height:10,
+    damagePerSecond:100,cycle:null,
+  }]};
+  assert.equal(m.boardingReturnHazardDamageV7(world,before,after,0,.1,0).damage,0,
+    "the path bounding box intersects, but the swept body never does");
+});
+
+test("V7 crossing a narrow hazard accounts for exposure time independently of frame subdivision",()=>{
+  const before={x:0,y:500,width:10,height:100,velocityX:1000,velocityY:0,
+    grounded:false,climbing:false};
+  const after={...before,x:100};
+  const world={width:1000,floorY:624,minY:0,platforms:[],climbables:[],hazards:[{
+    id:"thin-leak",kind:"fire",x:50,y:500,width:10,height:100,
+    damagePerSecond:100,cycle:null,
+  }]};
+  const full=m.boardingReturnHazardDamageV7(world,before,after,0,.1,0);
+  assert.equal(full.damage,2,"only 20ms of the 100ms sweep overlaps the leak");
+  let total=0,residual=0;
+  for(let n=0;n<20;n++){
+    const part=m.boardingReturnHazardDamageV7(world,{...before,x:n*5},
+      {...before,x:(n+1)*5},n*.005,.005,residual);
+    total+=part.damage;residual=part.residual;
+  }
+  assert.equal(total,full.damage);
+  assert.ok(Math.abs(residual-full.residual)<1e-8);
+});
+
+test("V7 cyclic damage integrates switch-off and wraparound within a frame",()=>{
+  const body={x:100,y:504,width:64,height:120,velocityX:0,velocityY:0,
+    grounded:true,climbing:false};
+  const world={width:1000,floorY:624,minY:0,platforms:[],climbables:[],hazards:[{
+    id:"cyclic-surge",kind:"electrical-surge",x:100,y:500,width:100,height:124,
+    damagePerSecond:100,cycle:{periodSeconds:1,activeSeconds:.2,phaseSeconds:0},
+  }]};
+  assert.equal(m.boardingReturnHazardDamageV7(world,body,body,.15,.1,0).damage,5);
+  assert.equal(m.boardingReturnHazardDamageV7(world,body,body,.95,.1,0).damage,5);
+  assert.equal(m.boardingReturnHazardDamageV7(world,body,body,.3,.1,0).damage,0);
+  const resumed=m.boardingReturnHazardDamageV7(world,body,body,.175,.05,.5);
+  assert.equal(resumed.damage,3,"fractional damage survives a saved cycle boundary");
+});
+
 test("V7 real return state and V4 checkpoint preserve body, altitude, collision and geometry",()=>{
   let state=returnState();
   assert.ok(state.returnWorldV7);

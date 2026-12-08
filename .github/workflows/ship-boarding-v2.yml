@@ -17,6 +17,8 @@ on:
       - 'tests/ship-boarding*.test.mjs'
       - 'tests/hunt-physical-retreat-v1.test.mjs'
       - 'tests/space-travel-boarding-v1.test.mjs'
+      - 'scripts/qa-ship-boarding-v12.mjs'
+      - 'scripts/fixtures/ship-boarding-v12.tsx'
       - '.github/workflows/ship-boarding-v2.yml'
   workflow_dispatch:
 
@@ -34,6 +36,7 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
       NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -47,13 +50,22 @@ jobs:
             /app/
             /tests/
             /types/
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /scripts/game-build-identity.ts
+            /scripts/fixtures/ship-boarding-v12.tsx
             /content/the-pit/les-masques-brises/
             /public/game/ship-interior/
             /public/game/ships/v12/
             /public/game/ships/v13/
             /public/game/ships/v14/
             /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
             /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
             /public/game/companions/actors-v1/manifest.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
@@ -61,7 +73,20 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Run deterministic boarding and stellar handoff tests
-        run: node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-v1.test.mjs tests/ship-boarding-resolution-v2.test.mjs tests/ship-boarding-journal-v2.test.mjs tests/ship-boarding-resume-v4.test.mjs tests/ship-boarding-crew-v6.test.mjs tests/ship-boarding-crew-physics-v8.test.mjs tests/ship-boarding-captives-v10.test.mjs tests/ship-boarding-captives-v11.test.mjs tests/ship-boarding-return-physics-v7.test.mjs tests/space-travel-boarding-v1.test.mjs
+        run: >-
+          node --experimental-strip-types --test --test-concurrency=1
+          tests/ship-boarding-v1.test.mjs
+          tests/ship-boarding-resolution-v2.test.mjs
+          tests/ship-boarding-journal-v2.test.mjs
+          tests/ship-boarding-resume-v4.test.mjs
+          tests/ship-boarding-crew-v6.test.mjs
+          tests/ship-boarding-crew-physics-v8.test.mjs
+          tests/ship-boarding-captives-v10.test.mjs
+          tests/ship-boarding-captives-v11.test.mjs
+          tests/ship-boarding-captive-combat-v12.test.mjs
+          tests/ship-boarding-rescue-physics-v12.test.mjs
+          tests/ship-boarding-return-physics-v7.test.mjs
+          tests/space-travel-boarding-v1.test.mjs
       - name: Verify that planetary retreat and enemy-hull retreat never mix
         run: node --experimental-strip-types --test --test-concurrency=1 tests/hunt-physical-retreat-v1.test.mjs
       - name: Typecheck full game integration

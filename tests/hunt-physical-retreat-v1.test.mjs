@@ -64,6 +64,7 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
   const built = await build({
     stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") +
       '\nexport { makeGameState, orderHuntRetreatV1, resultFor, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint };\n' +
+      'export const parseTestJson = text => JSON.parse(text);\n' +
       'export { defaultSave } from "./save";\nexport { MISSION_BY_ID } from "./data";\nexport { createShipBoardingV1 } from "./systems/shipBoardingV1";\nexport { prepareBoardingReturnV2 } from "./systems/shipBoardingResolutionV2";\nexport { freeBoardingCaptiveV10 } from "./systems/shipBoardingCaptivesV10";',
       resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), sourcefile: fileURLToPath(url), loader: "tsx" },
     bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic",
@@ -91,7 +92,9 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
   });
   assert.deepEqual(Array.from(realHull.errors),[]);
   const runId="boarding-v6:voyage-v159-4:epine-ronce-grise";
-  const triad={version:1,method:"ship",team:"triad",memberIds:["karhek","saketh"]};
+  // The actual decoder rejects foreign prototypes. Materialize the JSON plan
+  // in the game's VM just as JSON.parse creates it in the browser's realm.
+  const triad=r.parseTestJson('{"version":1,"method":"ship","team":"triad","memberIds":["karhek","saketh"]}');
   const realBoarded=r.makeGameState(realHull.mission,save.loadout,save.inventory,
     "hunter",save.appearance,false,false,realHull.encounterRun,
     save.exploration,triad,runId,undefined,realHull.level);

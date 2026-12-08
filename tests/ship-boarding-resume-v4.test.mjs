@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
@@ -252,4 +253,238 @@ test("an ongoing escape survives the actual native SaveGame export/import pipeli
   assert.equal(future.failure,"future-version");
   const complete=saves.normalizeSave({...clean,spaceBoardingResumeV4:null});
   assert.equal(complete.spaceBoardingResumeV4,null);
+});
+
+const passengerFixtureV12=()=>{
+  const shipContact={...contact,shipClassId:"barge-ecorcheuse"};
+  const world={width:3100,floorY:624,minY:0,
+    platforms:[],climbables:[],hazards:[],
+    player:{x:2400,y:504,width:64,height:120,velocityY:0,grounded:true}};
+  const captives={version:1,shipClassId:shipContact.shipClassId,actors:[{
+    id:"barge-ecorcheuse-captive-01",name:"Captif de la soute",
+    species:"offworld-noncombatant",origin:"project-original",
+    x:2408,y:530,width:48,height:94,health:60,maxHealth:60,
+    velocityX:0,velocityY:0,grounded:true,status:"freed",
+  }]};
+  const crew={runId:"boarding-v6:"+contact.tripId+":"+contact.contactId,
+    plan:{version:1,method:"ship",team:"triad",memberIds:["karhek","saketh"]},
+    members:[
+      {id:"karhek",x:2432,y:568,health:100,maxHealth:100,status:"active",order:"hold"},
+      {id:"saketh",x:2370,y:568,health:120,maxHealth:120,status:"active",order:"hold"},
+    ]};
+  const original={outcome:"captured",dishonour:0,
+    boardingCaptivesWitnessV10:captives,boardingCrewWitnessV6:crew};
+  const state=m.prepareBoardingReturnV2(decks,shipContact.seed,"stealth",0,
+    undefined,[],{x:2432,worldWidth:3100},100,[],0,crew,world,captives);
+  const capture=(escape=state)=>m.captureShipBoardingResumeV4(
+    owner,shipContact,"stealth","leave",original,escape);
+  return {state,original,capture,shipContact};
+};
+
+test("V12 captive checkpoint bodies obey their actual floor and lower world bound",()=>{
+  const fixture=passengerFixtureV12(),saved=fixture.capture();
+  assert.ok(saved);
+  const below=structuredClone(saved);
+  below.escape.captivesV10[0].body.y=900;
+  assert.equal(m.inspectShipBoardingResumeV4(below,owner).status,"invalid-save",
+    "a captive may not recover below the same floor that bounds the hunter");
+  const above=structuredClone(saved);
+  above.escape.returnWorldV7.minY=100;
+  above.escape.captivesV10[0].body.y=-450;
+  assert.equal(m.inspectShipBoardingResumeV4(above,owner).status,"invalid-save",
+    "the existing 500-unit legacy headroom must be relative to this world's minY");
+});
+
+test("V12 captive status and health remain consistent without inventing a death or resurrection",()=>{
+  const saved=passengerFixtureV12().capture();
+  for(const status of ["downed","dead"]){
+    const impossible=structuredClone(saved);
+    impossible.baseResult.boardingCaptivesWitnessV10.actors[0].status=status;
+    assert.equal(m.inspectShipBoardingResumeV4(impossible,owner).status,"invalid-save",
+      "positive health is inconsistent with witnessed "+status);
+  }
+  const restrained=structuredClone(saved);
+  restrained.escape.captivesV10[0].status="restrained";
+  restrained.escape.captivesV10[0].health=0;
+  assert.equal(m.inspectShipBoardingResumeV4(restrained,owner).status,"invalid-save");
+  const newDeath=structuredClone(saved);
+  newDeath.escape.captivesV10[0].status="dead";
+  newDeath.escape.captivesV10[0].health=0;
+  assert.equal(m.inspectShipBoardingResumeV4(newDeath,owner).status,"invalid-save",
+    "return damage only establishes incapacity; no death event exists to justify this change");
+  const witnessedDeath=structuredClone(newDeath);
+  witnessedDeath.baseResult.boardingCaptivesWitnessV10.actors[0].health=0;
+  witnessedDeath.baseResult.boardingCaptivesWitnessV10.actors[0].status="dead";
+  assert.equal(m.inspectShipBoardingResumeV4(witnessedDeath,owner).status,"valid");
+  witnessedDeath.escape.captivesV10[0].status="downed";
+  assert.equal(m.inspectShipBoardingResumeV4(witnessedDeath,owner).status,"invalid-save",
+    "a witnessed dead person cannot become a carryable casualty on reload");
+});
+
+test("V12 one carrying slot is shared across crew and captives, including legacy crew saves",()=>{
+  const {state,capture}=passengerFixtureV12();
+  state.crewV6[0].health=0;state.crewV6[0].status="downed";
+  state.captivesV10[0].health=0;state.captivesV10[0].status="downed";
+  const withCrew=m.stepBoardingEscapeV2(state,{carryCrew:true},.1);
+  const withCaptive=m.stepBoardingEscapeV2(state,{carryCaptive:true},.1);
+  assert.equal(withCrew.crewV6[0].status,"carried");
+  assert.equal(withCaptive.captivesV10[0].status,"carried");
+  assert.ok(capture(withCrew));assert.ok(capture(withCaptive));
+  const both=structuredClone(withCrew);
+  both.captivesV10=structuredClone(withCaptive.captivesV10);
+  assert.equal(capture(both),null,"valid separate attachments cannot authorize two carried bodies");
+  const doubleCrew=capture(withCrew);
+  doubleCrew.escape.crewV6[1]={...doubleCrew.escape.crewV6[1],
+    health:0,status:"carried",at:doubleCrew.escape.crewV6[0].at,
+    physicalBodyV8:structuredClone(doubleCrew.escape.crewV6[0].physicalBodyV8)};
+  assert.equal(m.inspectShipBoardingResumeV4(doubleCrew,owner).status,"invalid-save");
+  delete doubleCrew.baseResult.boardingCaptivesWitnessV10;
+  delete doubleCrew.escape.captivesV10;
+  delete doubleCrew.escape.returnWorldV7;
+  delete doubleCrew.escape.returnBodyV7;
+  delete doubleCrew.escape.returnDamageRemainderV7;
+  for(const member of doubleCrew.escape.crewV6){
+    delete member.physicalBodyV8;delete member.damageRemainderV8;
+  }
+  assert.equal(m.inspectShipBoardingResumeV4(doubleCrew,owner).status,"invalid-save");
+  doubleCrew.escape.crewV6[1].status="downed";
+  assert.equal(m.inspectShipBoardingResumeV4(doubleCrew,owner).status,"valid",
+    "a genuine V6 save with one carried companion remains supported");
+});
+
+test("V12 carried passengers preserve the actual attachment, not merely a broad proximity radius",()=>{
+  const {state,capture}=passengerFixtureV12();
+  state.captivesV10[0].health=0;state.captivesV10[0].status="downed";
+  const carried=m.stepBoardingEscapeV2(state,{carryCaptive:true},.1);
+  const saved=capture(carried);
+  assert.ok(saved);
+  const falsePosition=structuredClone(saved);
+  falsePosition.escape.captivesV10[0].body.x+=60;
+  assert.equal(m.inspectShipBoardingResumeV4(falsePosition,owner).status,"invalid-save");
+  const falseFloor=structuredClone(saved);
+  falseFloor.escape.captivesV10[0].body.y-=80;
+  assert.equal(m.inspectShipBoardingResumeV4(falseFloor,owner).status,"invalid-save");
+  const falseClimb=structuredClone(saved);
+  falseClimb.escape.captivesV10[0].body.climbing=true;
+  assert.equal(m.inspectShipBoardingResumeV4(falseClimb,owner).status,"invalid-save");
+});
+
+test("V12 autosave movement uses elapsed simulation time, preserving historical sprint and delayed writes",()=>{
+  const {state,capture}=passengerFixtureV12();
+  state.captivesV10[0].health=0;state.captivesV10[0].status="downed";
+  const before=m.stepBoardingEscapeV2(state,{carryCaptive:true},.1);
+  let actual=structuredClone(before);
+  for(let i=0;i<40;i++)actual=m.stepBoardingEscapeV2(actual,{forward:true,sprint:true},.1);
+  assert.ok(capture(actual));
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(before,actual),true);
+  // V10 allowed a carried captive to travel at the hunter's 365 units/s.
+  // Those valid old physical checkpoints must survive a four-second interval.
+  const oldSprint=structuredClone(before);
+  oldSprint.nativeElapsedV5+=4;
+  oldSprint.progress+=1460;
+  oldSprint.returnBodyV7.x+=1460;
+  oldSprint.captivesV10[0].body.x+=1460;
+  assert.ok(capture(oldSprint));
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(before,oldSprint),true);
+  const instant=structuredClone(oldSprint);
+  instant.nativeElapsedV5=before.nativeElapsedV5+.1;
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(before,instant),false,
+    "the same distance is an impossible teleport when almost no simulation time elapsed");
+  const slowWrite=structuredClone(oldSprint);
+  slowWrite.nativeElapsedV5=before.nativeElapsedV5+8;
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(before,slowWrite),true);
+});
+
+test("V12 genuine fast falls and legacy clocks do not lose an otherwise valid checkpoint",()=>{
+  const {state,capture}=passengerFixtureV12();
+  state.captivesV10[0].body.y=0;
+  state.captivesV10[0].body.velocityY=1400;
+  state.captivesV10[0].body.grounded=false;
+  const before=structuredClone(state);
+  let after=state;
+  for(let i=0;i<3;i++)after=m.stepBoardingEscapeV2(after,{},.15);
+  assert.equal(after.captivesV10[0].body.y,530);
+  assert.ok(capture(after));
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(before,after),true,
+    "the physical fall cap is 1400, not the old 700-units/s envelope");
+  const early=structuredClone(before),later=structuredClone(after);
+  delete early.nativeElapsedV5;delete later.nativeElapsedV5;
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(early,later),true);
+  early.nativeElapsedV5=100000;later.nativeElapsedV5=100000;
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(early,later),true,
+    "the saturated legacy clock cannot measure an interval");
+  early.nativeElapsedV5=99999.9;
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(early,later),true,
+    "an interval that reaches saturation may contain more than its final tenth of a second");
+  later.nativeElapsedV5=99999;
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(early,later),false);
+  const healed=structuredClone(after);healed.captivesV10[0].health+=1;
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(before,healed),false);
+  const vanished=structuredClone(after);delete vanished.captivesV10;
+  assert.equal(m.boardingResumePassengersCanAdvanceV12(before,vanished),false);
+});
+
+// Generated by the actual ResolutionV2 producer and ResumeV4 validator from
+// 2d324134e4903ad92d9a553eda9cd7355b76c569, bundled in memory with the physical
+// helper modules. Recording its output keeps shallow CI independent of history.
+const legacyMixedCarryV10=()=>JSON.parse(readFileSync(new URL(
+  "fixtures/ship-boarding-v10-mixed-carry.json",import.meta.url),"utf8"));
+
+test("V12 import repairs the old producer's mixed carry without moving, healing or losing an actor",()=>{
+  const legacy=legacyMixedCarryV10();
+  assert.equal(legacy.escape.crewV6[0].status,"carried");
+  assert.equal(legacy.escape.captivesV10[0].status,"carried");
+  const original=JSON.stringify(legacy);
+  const inspection=m.inspectShipBoardingResumeV4(legacy,legacy.ownerCreatedAt);
+  assert.equal(inspection.status,"valid");
+  const repaired=inspection.state;
+  assert.equal(repaired.escape.crewV6[0].status,"carried");
+  assert.equal(repaired.escape.captivesV10[0].status,"downed");
+  assert.deepEqual(repaired.baseResult,legacy.baseResult);
+  assert.deepEqual(repaired.escape.crewV6,legacy.escape.crewV6);
+  assert.deepEqual(repaired.escape.captivesV10[0],{
+    ...legacy.escape.captivesV10[0],status:"downed",
+    body:{...legacy.escape.captivesV10[0].body,climbing:false},
+  },"repair preserves coordinates, velocities, zero health and fractional damage");
+  assert.equal(repaired.escape.hatchSealed,false);
+  assert.equal(repaired.escape.shipSeparation,0);
+  assert.match(repaired.escape.event,/un seul blessé/);
+  assert.equal(JSON.stringify(legacy),original,"inspection must not mutate the caller's archive");
+  assert.equal(m.inspectShipBoardingResumeV4(repaired,owner).status,"valid");
+  const key={tripId:legacy.tripId,contactId:legacy.contactId,routeId:legacy.routeId,
+    atLeg:legacy.atLeg,shipClassId:legacy.shipClassId,seed:legacy.seed};
+  assert.equal(m.captureShipBoardingResumeV4(owner,key,legacy.approach,legacy.decision,
+    legacy.baseResult,legacy.escape),null,"new captures cannot emit the historical defect");
+  assert.ok(m.captureShipBoardingResumeV4(owner,key,repaired.approach,repaired.decision,
+    repaired.baseResult,repaired.escape));
+  for(const damage of [a=>{a.escape.captivesV10[0].body.x+=60;},
+    a=>{a.escape.captivesV10[0].health=1;},
+    a=>{a.escape.captivesV10[0].id="invented-passenger";}]){
+    const invalid=legacyMixedCarryV10();damage(invalid);
+    assert.equal(m.inspectShipBoardingResumeV4(invalid,owner).status,"invalid-save",
+      "compatibility repair is only permitted after validating the entire original snapshot");
+  }
+});
+
+test("V12 a campaign with the old mixed-carry checkpoint survives native normalize and import",async()=>{
+  const built=await build({stdin:{
+    contents:"export { defaultSave, normalizeSave, exportSave, parseSaveImport } from './app/game/save';",
+    resolveDir:root,
+  },bundle:true,write:false,format:"esm",platform:"node",logLevel:"silent",
+    loader:{".png":"empty",".webp":"empty",".module.css":"empty"}});
+  const saves=await import("data:text/javascript;base64,"+
+    Buffer.from(built.outputFiles[0].text).toString("base64"));
+  const clean=saves.defaultSave(owner);
+  const campaign={...clean,spaceBoardingResumeV4:legacyMixedCarryV10()};
+  const normalized=saves.normalizeSave(campaign);
+  assert.ok(normalized.spaceBoardingResumeV4);
+  assert.equal(normalized.spaceBoardingResumeV4.escape.captivesV10[0].status,"downed");
+  const imported=saves.parseSaveImport(JSON.stringify(campaign));
+  assert.equal(imported.failure,null,"repair must preserve access to the whole campaign");
+  assert.equal(imported.save.createdAt,clean.createdAt);
+  assert.deepEqual(imported.save.profile,saves.normalizeSave(clean).profile);
+  assert.deepEqual(imported.save.spaceBoardingResumeV4,normalized.spaceBoardingResumeV4);
+  const roundtrip=saves.parseSaveImport(saves.exportSave(imported.save));
+  assert.equal(roundtrip.failure,null);
+  assert.deepEqual(roundtrip.save.spaceBoardingResumeV4,normalized.spaceBoardingResumeV4);
 });

@@ -236,7 +236,7 @@ export function prepareBoardingEscapeV2(
   const distance = cursor;
   const real2dV7 = returnGeometryV7 === undefined ? undefined
     : projectBoardingReturnWorldV7(returnGeometryV7, distance);
-  if (returnGeometryV7 && !real2dV7) throw new Error("Physical return geometry does not match the outbound hull.");
+  if (real2dV7 === null) throw new Error("Physical return geometry does not match the outbound hull.");
   const crewV6 = prepareBoardingCrewV6(boardingCrewWitnessV6, distance, real2dV7?.world);
   if (boardingCrewWitnessV6 && !crewV6) throw new Error("Unreliable crew testimony cannot launch an escape.");
   const captivesV10=prepareBoardingReturnCaptivesV10(captiveWitnessV10,real2dV7?.world);
@@ -454,12 +454,14 @@ export function stepBoardingEscapeV2(
         "Amarres larguées. Maintiens D / → pour éloigner le navire de la coque hostile.",
     };
   }
-  const secondsLeft = state.mission === "sabotage" && state.sabotageArmed ?
+  let secondsLeft = state.mission === "sabotage" && state.sabotageArmed ?
     Math.max(0, state.secondsLeft - dt) : state.mission === "sabotage" ? state.secondsLeft : 0;
   if (state.mission === "sabotage" && state.sabotageArmed && secondsLeft === 0) return { ...state, status: "lost", secondsLeft: 0,
     event: "La coque cède avant l'extraction. Liaison avec le navire perdue." };
   const direction = (input.forward ? 1 : 0) - (input.backward ? 1 : 0);
-  const carryingAlly = state.crewV6?.some(member => member.status === "carried") ?? false;
+  const carryingCaptive = state.captivesV10?.some(actor => actor.status === "carried") ?? false;
+  const carryingAlly = carryingCaptive ||
+    (state.crewV6?.some(member => member.status === "carried") ?? false);
   const speed = carryingAlly ? (input.sprint ? 155 : 125) : input.sprint ? 365 : 235;
   let progress = clamp(state.progress + direction * speed * dt, 0, state.distance);
   let integrity = state.integrity;
@@ -563,6 +565,33 @@ export function stepBoardingEscapeV2(
   // V7 uses the exact original swept 2D collision solver after the return's
   // live doors/hostile contact interlocks. Physical walls, platforms and
   // climbable shafts cannot be crossed by advancing a progress counter.
+  // Console stops constrain the intended motion BEFORE the real body moves.
+  // Clamping progress afterwards leaves X beyond the panel and invalidates
+  // otherwise honest physical checkpoints while the player holds interact.
+  // A handoff can already be on the far side of the panel. Stop a crossing,
+  // never drag that body back across the ship to an earlier progress value.
+  const stopAtPanel = (wanted: number, panel: number) =>
+    state.progress <= panel && wanted >= panel ||
+    state.progress > panel && wanted <= panel ||
+    input.interact && Math.abs(state.progress - panel) < .001 ? panel : wanted;
+  if (state.mission === "sabotage" && !state.sabotageArmed)
+    progress = stopAtPanel(progress, state.armingAt - 24);
+  if (input.interact && (state.sabotageArmed || state.reactorDisarmedV5)) {
+    for (const breach of state.breaches) {
+      if (state.sealedBreaches.includes(breach.id)) continue;
+      const threshold = breach.from - 24;
+      const intended = stopAtPanel(progress, threshold);
+      if (intended === progress) continue;
+      const panelBody = state.returnWorldV7 && state.returnBodyV7
+        ? stepBoardingReturnMotionV7(state.returnBodyV7, state.returnWorldV7, {
+          desiredProgress: intended, dt, jump: !!input.jump,
+          climbUp: !!input.climbUp, climbDown: !!input.climbDown,
+        }).body : null;
+      const atFloor = !state.returnWorldV7 || !!panelBody && panelBody.grounded &&
+        Math.abs(panelBody.y + panelBody.height - state.returnWorldV7.floorY) <= 3;
+      if (atFloor) progress = intended;
+    }
+  }
   let returnBodyV7 = state.returnBodyV7;
   if (state.returnWorldV7 && returnBodyV7) {
     const physical = stepBoardingReturnMotionV7(returnBodyV7, state.returnWorldV7, {
@@ -584,6 +613,7 @@ export function stepBoardingEscapeV2(
   // its original console and holding a DIFFERENT control for 5.5 seconds is
   // the only way to save this hull; the live countdown still runs.
   let disarmHoldSecondsV5 = state.disarmHoldSecondsV5 ?? 0;
+  let disarmedThisFrame = false;
   if (state.mission === "sabotage" && sabotageArmed) {
     const atConsole = atFloorConsoleV7 &&
       Math.abs(state.progress - (state.armingAt - 24)) <= 34 &&
@@ -591,44 +621,38 @@ export function stepBoardingEscapeV2(
     disarmHoldSecondsV5 = input.disarm && atConsole
       ? Math.min(BOARDING_REACTOR_DISARM_SECONDS_V5, disarmHoldSecondsV5 + dt) : 0;
     if (disarmHoldSecondsV5 >= BOARDING_REACTOR_DISARM_SECONDS_V5) {
-      return {
-        ...state, mission: "return", method: "none", sabotageArmed: false,
-        armingAt: 0, armingSeconds: 0, armingRequiredSeconds: 0,
-        disarmHoldSecondsV5: BOARDING_REACTOR_DISARM_SECONDS_V5,
-        reactorDisarmedV5: true,
-        secondsTotal: 0, secondsLeft: 0,
-        // Emergency shutdown stops the destruction sequence but cannot mend
-        // burst piping, restore oxygen or reverse already welded seals.
-        breaches: state.breaches, sealedBreaches: state.sealedBreaches,
-        valveSeconds: state.valveSeconds,
-        pressureDamageRemainder: state.pressureDamageRemainder,
-        hazards: state.hazards, cleared,
-        contacts, progress, integrity, energyPercent, cloaked,
-        cuttingSeconds: 0,
-        // Oxygen and injuries are NOT restored by disarming a reactor.
-        event: "Destruction désamorcée sur place. Attention : les brèches restent ouvertes. Rejoins le sas ou isole les fuites.",
-      };
+      disarmedThisFrame = true;
+      sabotageArmed = false;
+      armingSeconds = 0;
+      secondsLeft = 0;
+      // Finish the physical frame as usual: shutdown must not skip the
+      // hazard clock, falling casualties, damage or passenger movement.
+      event = "Destruction désamorcée sur place. Attention : les brèches restent ouvertes. Rejoins le sas ou isole les fuites.";
     }
   }
-  if (state.mission === "sabotage" && !sabotageArmed) {
+  if (state.mission === "sabotage" && !sabotageArmed && !disarmedThisFrame) {
     const target = state.armingAt - 24;
-    if (progress >= target) {
-      progress = Math.min(progress, target);
-      if (input.interact && atFloorConsoleV7 && state.progress >= target - 48) {
-        armingSeconds = Math.min(state.armingRequiredSeconds, armingSeconds + dt);
-        if (armingSeconds >= state.armingRequiredSeconds) {
-          sabotageArmed = true;
-          disarmHoldSecondsV5 = 0;
-          event = "Sabotage armé aux machines : confinement rompu. Rejoins ton vaisseau avant la détonation !";
-        }
-      }
+    const atConsole = atFloorConsoleV7 && Math.abs(progress - target) <= 34 &&
+      Math.abs(progress - state.progress) < .01;
+    armingSeconds = input.interact && atConsole
+      ? Math.min(state.armingRequiredSeconds, armingSeconds + dt) : 0;
+    if (armingSeconds >= state.armingRequiredSeconds) {
+      sabotageArmed = true;
+      disarmHoldSecondsV5 = 0;
+      event = "Sabotage armé aux machines : confinement rompu. Rejoins ton vaisseau avant la détonation !";
     }
   }
   let sealedBreaches = state.sealedBreaches;
   let valveSeconds = 0;
   let pressureDamageRemainder = state.pressureDamageRemainder;
   let oxygenPercent = state.oxygenPercent;
-  if ((state.mission === "sabotage" && sabotageArmed) || state.reactorDisarmedV5 === true) {
+  const reactorDisarmed = state.reactorDisarmedV5 === true || disarmedThisFrame;
+  const disarmSnapshotV5 = disarmedThisFrame ? {
+    mission: "return" as const, method: "none" as const,
+    armingAt: 0, armingRequiredSeconds: 0, secondsTotal: 0,
+    reactorDisarmedV5: true as const,
+  } : {};
+  if ((state.mission === "sabotage" && sabotageArmed) || reactorDisarmed) {
     for (const breach of state.breaches) {
       if (sealedBreaches.includes(breach.id)) continue;
       const threshold = breach.from - 24;
@@ -636,21 +660,19 @@ export function stepBoardingEscapeV2(
       // remains possible, so a burnt corridor can never become an arbitrary
       // hard-locked gate if there is not enough time on the clock.
       if (input.interact && atFloorConsoleV7 &&
-          progress >= threshold && state.progress <= threshold + 30) {
-        progress = Math.min(progress, threshold);
-        if (state.progress >= threshold - 50) {
-          valveSeconds = Math.min(breach.sealRequiredSeconds, state.valveSeconds + dt);
-          if (valveSeconds >= breach.sealRequiredSeconds) {
-            sealedBreaches = [...sealedBreaches, breach.id];
-            event = "Vanne de sécurité verrouillée : le compartiment est isolé.";
-            valveSeconds = 0;
-          }
+          Math.abs(progress - threshold) <= 34 && Math.abs(progress - state.progress) < .01) {
+        valveSeconds = Math.min(breach.sealRequiredSeconds, state.valveSeconds + dt);
+        if (valveSeconds >= breach.sealRequiredSeconds) {
+          sealedBreaches = [...sealedBreaches, breach.id];
+          event = "Vanne de sécurité verrouillée : le compartiment est isolé.";
+          valveSeconds = 0;
         }
       }
       if (!sealedBreaches.includes(breach.id)) {
         const movement = Math.abs(progress - state.progress);
         const crossed = Math.max(0,
-          Math.min(progress, breach.to) - Math.max(state.progress, breach.from));
+          Math.min(Math.max(progress, state.progress), breach.to) -
+          Math.max(Math.min(progress, state.progress), breach.from));
         const exposure = movement > 0
           ? dt * crossed / movement
           : progress >= breach.from && progress <= breach.to ? dt : 0;
@@ -722,8 +744,8 @@ export function stepBoardingEscapeV2(
     progress, distance: state.distance, dt,
     atHatch: progress >= state.distance && atFloorConsoleV7,
     interact: !!input.interact, recall: !!input.recallCrew,
-    carry: !!input.carryCrew, leave: !!input.leaveCrew,
-    sabotageArmed, reactorDisarmed: state.reactorDisarmedV5 === true,
+    carry: !!input.carryCrew && !carryingCaptive, leave: !!input.leaveCrew,
+    sabotageArmed, reactorDisarmed,
     hazards: state.hazards, cleared, contacts, breaches: state.breaches,
     sealedBreaches, nativeHazards: state.nativeHazardsV5,
     nativeElapsed: state.nativeElapsedV5 ?? 0,
@@ -731,19 +753,24 @@ export function stepBoardingEscapeV2(
     physicalHunterV8: returnBodyV7,
   });
   const crewSnapshot = crewV6 === undefined ? {} : { crewV6 };
+  // Both controls share the hunter's physical carrying capacity. Resolve the
+  // squad first so simultaneous requests cannot attach two injured bodies.
+  const carryingCrew = crewV6?.some(member => member.status === "carried") ?? false;
   const captivesV10=state.captivesV10 && state.returnWorldV7 && returnBodyV7
     ? stepBoardingReturnCaptivesV10(state.captivesV10,{
       dt,progress,distance:state.distance,elapsed:state.nativeElapsedV5 ?? 0,
       player:returnBodyV7,world:state.returnWorldV7,
-      release:!!input.releaseCaptive,carry:!!input.carryCaptive,
+      release:!!input.releaseCaptive,carry:!!input.carryCaptive && !carryingCrew,
       interact:!!input.interact,
       atHatch:progress>=state.distance && atFloorConsoleV7,
       leave:!!input.leaveCaptives,armed:sabotageArmed,
-      reactorDisarmed:state.reactorDisarmedV5===true,
+      reactorDisarmed,
       contacts,breaches:state.breaches,sealedBreaches,
     }) : state.captivesV10;
   const captiveSnapshotV10=captivesV10===undefined?{}:{captivesV10};
-  if (integrity <= 0) return { ...state, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
+  if (input.carryCrew && carryingCaptive || input.carryCaptive && carryingCrew)
+    event = "Tu portes déjà un blessé. Ramène-le au sas avant d'en prendre un autre.";
+  if (integrity <= 0) return { ...state, ...disarmSnapshotV5, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
     secondsLeft, integrity: 0, progress, cleared, energyPercent, cloaked, contacts,
     sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
     sabotageArmed, armingSeconds, disarmHoldSecondsV5,
@@ -759,23 +786,27 @@ export function stepBoardingEscapeV2(
     // Interlock only when the hunter's REAL body stands at the floor-level
     // docking hatch. Standing on an upper catwalk is not the airlock.
     const hatchFootingV7 = atFloorConsoleV7;
+    const reactorReady = state.mission !== "sabotage" || sabotageArmed || disarmedThisFrame;
     const hatchSeconds = input.interact && crewAccountedFor &&
-      captivesAccountedFor && hatchFootingV7
+      captivesAccountedFor && hatchFootingV7 && reactorReady
       ? Math.min(state.hatchRequiredSeconds, state.hatchSeconds + dt) : 0;
     const hatchSealed = hatchSeconds >= state.hatchRequiredSeconds;
-    return { ...state, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
+    return { ...state, ...disarmSnapshotV5, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
       secondsLeft, integrity, progress: state.distance,
       cleared, energyPercent, cloaked, contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5,
       sealedBreaches, valveSeconds, oxygenPercent, pressureDamageRemainder,
       cuttingSeconds: 0, hatchSeconds, hatchSealed,
       status: "running",
-      event: !crewAccountedFor ? "Escouade incomplète au sas : rassemble les chasseurs, porte le blessé ou confirme explicitement un abandon." :
+      event: !reactorReady ? "Sabotage non armé : rejoins la console des machines ou renonce à la destruction avant de partir." :
+        !crewAccountedFor ? "Escouade incomplète au sas : rassemble les chasseurs, porte le blessé ou confirme explicitement un abandon." :
         !captivesAccountedFor ? "Captif encore à bord : escorte-le au sas, porte-le ou assume explicitement son abandon." :
         !hatchFootingV7 ? "Le sas est au niveau inférieur : descends de la passerelle sur le vrai plan 2D." :
-        hatchSealed ? "Sas pressurisé et verrouillé. Amarres larguées : propulse-toi hors du périmètre d'explosion." :
+        hatchSealed ? sabotageArmed
+          ? "Sas pressurisé et verrouillé. Amarres larguées : propulse-toi hors du périmètre d'explosion."
+          : "Sas pressurisé et verrouillé. Amarres larguées : éloigne ton navire de la coque jusqu'à la distance de sécurité." :
           "Sas de retour atteint. Maintiens E / A pour fermer la trappe et sécuriser l'embarquement." };
   }
-  return { ...state, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
+  return { ...state, ...disarmSnapshotV5, ...nativeSnapshot, ...crewSnapshot, ...captiveSnapshotV10, ...physicalSnapshotV7,
     secondsLeft, integrity, progress, cuttingSeconds, cleared, energyPercent, cloaked,
     contacts, sabotageArmed, armingSeconds, disarmHoldSecondsV5, sealedBreaches, valveSeconds,
     oxygenPercent, pressureDamageRemainder, event };

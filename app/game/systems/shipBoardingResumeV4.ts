@@ -4,6 +4,7 @@ import { validBoardingCrewWitnessV6 } from "./shipBoardingCrewV6";
 import { BOARDING_CAPTIVE_DEFINITIONS_V10 } from "./shipBoardingCaptivesV10";
 import { expeditionMember, EXPEDITION_MEMBER_HEALTH, type ExpeditionMemberId } from "./planetInsertion";
 import type { BoardingApproachV2, BoardingEscapeStateV2 } from "./shipBoardingResolutionV2";
+import type { BoardingReturnBodyV7 } from "./shipBoardingReturnPhysicsV7";
 
 /** A single active escape belonging to an actual encountered space-route ship.
  * A snapshot is a recovery point, not a completion or a reward receipt. */
@@ -94,7 +95,8 @@ function validBase(raw: unknown, decision: ShipBoardingResumeV4["decision"]): ra
          !finite(actor.velocityX,-400,400)||!finite(actor.velocityY,-1500,1500)||
          typeof actor.grounded!=="boolean"||
          !include(["restrained","freed","downed","dead"],actor.status)||
-         (actor.health===0&&!include(["downed","dead"],actor.status)))return false;
+         (include(["downed","dead"],actor.status)&&actor.health!==0)||
+         (include(["restrained","freed"],actor.status)&&actor.health===0))return false;
       ids.add(actor.id as string);
     }
   }
@@ -130,7 +132,8 @@ function validBase(raw: unknown, decision: ShipBoardingResumeV4["decision"]): ra
   return true;
 }
 
-function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], approach: BoardingApproachV2): raw is BoardingEscapeStateV2 {
+function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], approach: BoardingApproachV2,
+  allowLegacyMixedCarry=false): raw is BoardingEscapeStateV2 {
   if (!isObj(raw)) return false;
   const keys = [
     "status", "approach", "method", "mission", "sabotageArmed", "armingAt",
@@ -251,13 +254,22 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
          typeof captive.body.grounded!=="boolean"||
          typeof captive.body.climbing!=="boolean"||
          ((captive.status==="dead"||captive.status==="downed"||captive.status==="carried")&&captive.health!==0)||
-         (captive.status==="freed"&&captive.health===0))return false;
+         ((captive.status==="freed"||captive.status==="restrained")&&captive.health===0))return false;
       ids.add(captive.id as string);
     }
     if(!raw.returnWorldV7)return false;
     if(raw.hatchSealed && raw.captivesV10.some((a:{status:string})=>
       !["embarked","left-behind","dead"].includes(a.status)))return false;
   }
+  // The old V10 producer had separate carrying slots for these lists. Import
+  // may repair exactly that mixed pair, after all other evidence is validated.
+  // Current captures and any two people within one list remain invalid.
+  const carriedCrew=Array.isArray(raw.crewV6)
+    ? raw.crewV6.filter(member=>isObj(member)&&member.status==="carried").length : 0;
+  const carriedCaptives=Array.isArray(raw.captivesV10)
+    ? raw.captivesV10.filter(captive=>isObj(captive)&&captive.status==="carried").length : 0;
+  if(carriedCrew+carriedCaptives>1&&
+      !(allowLegacyMixedCarry&&carriedCrew===1&&carriedCaptives===1))return false;
   const hasPhysicalV7 = raw.returnWorldV7 !== undefined;
   if (hasPhysicalV7 !== (raw.returnBodyV7 !== undefined) ||
       hasPhysicalV7 !== (raw.returnDamageRemainderV7 !== undefined)) return false;
@@ -278,13 +290,14 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
         !Array.isArray(world.platforms) || world.platforms.length>100 ||
         !Array.isArray(world.climbables) || world.climbables.length>60 ||
         !Array.isArray(world.hazards) || world.hazards.length>100) return false;
+    const worldWidth=raw.distance;
     const featureIds=new Set<string>();
     const validFeature=(feature:unknown,keys:string[])=>{
       if(!isObj(feature)||!exact(feature,keys)||
          !boundedText(feature.id,160)||featureIds.has(feature.id as string)||
-         !finite(feature.x,0,world.width)||!finite(feature.y,-1200,4000)||
-         !finite(feature.width,.001,world.width)||!finite(feature.height,.001,1500)||
-         (feature.x as number)+(feature.width as number)>world.width+.001)return false;
+         !finite(feature.x,0,worldWidth)||!finite(feature.y,-1200,4000)||
+         !finite(feature.width,.001,worldWidth)||!finite(feature.height,.001,1500)||
+         (feature.x as number)+(feature.width as number)>worldWidth+.001)return false;
       featureIds.add(feature.id as string);
       return true;
     };
@@ -314,18 +327,28 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
        (body.x as number)<(world.width as number)-(body.width as number)-1)return false;
     if(raw.hatchSealed && (!body.grounded ||
       Math.abs((body.y as number)+(body.height as number)-(world.floorY as number))>3))return false;
+    const attachedToHunter=(passenger:Record<string,unknown>)=>{
+      const x=Math.max(0,Math.min((world.width as number)-(passenger.width as number),
+        (body.x as number)+(body.width as number)/2-(passenger.width as number)/2-24));
+      const y=Math.max(world.minY as number,Math.min(
+        (world.floorY as number)-(passenger.height as number),
+        (body.y as number)+(body.height as number)-(passenger.height as number)));
+      return Math.abs((passenger.x as number)-x)<=.01&&
+        Math.abs((passenger.y as number)-y)<=.01&&
+        passenger.grounded===body.grounded&&passenger.climbing===body.climbing;
+    };
     if(Array.isArray(raw.captivesV10))for(const captive of raw.captivesV10){
       if(!isObj(captive)||!isObj(captive.body))return false;
       const prisonBody=captive.body;
+      if(!finite(prisonBody.y,world.minY-500,
+          world.floorY-(prisonBody.height as number)+.01))return false;
       const bodyX=prisonBody.x as number+(prisonBody.width as number)/2;
       if(captive.status==="embarked"&&
           (bodyX<(world.width as number)-90 ||
            prisonBody.grounded!==true ||
            Math.abs((prisonBody.y as number)+(prisonBody.height as number)-
              (world.floorY as number))>3))return false;
-      if(captive.status==="carried"&&
-          (Math.abs((prisonBody.x as number)-(body.x as number))>100 ||
-           Math.abs((prisonBody.y as number)-(body.y as number))>140))return false;
+      if(captive.status==="carried"&&!attachedToHunter(prisonBody))return false;
     }
     // Genuine boarding requires the same lower-floor hatch. Carrying must
     // retain physical proximity to the real player's rectangle.
@@ -337,9 +360,7 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
          passenger.grounded!==true ||
          Math.abs((passenger.y as number)+(passenger.height as number)-
            (world.floorY as number))>3))return false;
-      if(companion.status==="carried"&&
-        (Math.abs((passenger.x as number)-(body.x as number))>100 ||
-         Math.abs((passenger.y as number)-(body.y as number))>140))return false;
+      if(companion.status==="carried"&&!attachedToHunter(passenger))return false;
     }
   }
   const hasNative = raw.nativeHazardsV5 !== undefined;
@@ -445,7 +466,7 @@ export function inspectShipBoardingResumeV4(raw: unknown, ownerCreatedAt: string
       !int(raw.seed, 0, 4_294_967_295) || !include(approaches, raw.approach) ||
       !include(decisions, raw.decision) ||
       !validBase(raw.baseResult, raw.decision) ||
-      !validEscape(raw.escape, raw.decision, raw.approach)) return invalid;
+      !validEscape(raw.escape, raw.decision, raw.approach,true)) return invalid;
   // V9: no attacker can move an observed enemy to a fictional upper deck
   // to evade a fight during a restored evacuation.
   const sourceSurvivors = raw.baseResult.survivingHostilesV3 ?? [];
@@ -466,7 +487,10 @@ export function inspectShipBoardingResumeV4(raw: unknown, ownerCreatedAt: string
       returnCaptives.some((actor,index)=>
         actor.id!==sourceCaptives.actors[index]?.id||
         actor.maxHealth!==sourceCaptives.actors[index]?.maxHealth||
-        actor.health>sourceCaptives.actors[index]?.health)))return invalid;
+        actor.health>sourceCaptives.actors[index]?.health||
+        // Return hazards currently incapacitate; they do not establish a new
+        // death. Preserve observed deaths and reject invented death receipts.
+        (actor.status==="dead")!==(sourceCaptives.actors[index]?.status==="dead"))))return invalid;
   const sourceCrew = raw.baseResult.boardingCrewWitnessV6;
   const returnCrew = raw.escape.crewV6;
   if (Boolean(sourceCrew) !== Boolean(returnCrew)) return invalid;
@@ -479,7 +503,20 @@ export function inspectShipBoardingResumeV4(raw: unknown, ownerCreatedAt: string
   try {
     const json = JSON.stringify(raw);
     if (json.length > 65_536) return invalid;
-    return { status: "valid", state: JSON.parse(json) as ShipBoardingResumeV4 };
+    const restored=JSON.parse(json) as ShipBoardingResumeV4;
+    const carriedCrew=restored.escape.crewV6?.filter(member=>member.status==="carried")??[];
+    const carriedCaptives=restored.escape.captivesV10?.filter(actor=>actor.status==="carried")??[];
+    if(carriedCrew.length===1&&carriedCaptives.length===1){
+      // Compatibility repair of the old producer's mixed carry. The snapshot
+      // above has passed identity, zero-health, attachment, world and hatch
+      // checks. Keep every body in place; no heal, rescue, reward or new person.
+      const captive=carriedCaptives[0];
+      captive.status="downed";
+      captive.body.climbing=false;
+      restored.escape.event="Reprise : tu portes l'acolyte. Le captif blessé reste sur place ; un seul blessé peut être porté.";
+    }
+    if(!validEscape(restored.escape,restored.decision,restored.approach))return invalid;
+    return { status: "valid", state: restored };
   } catch { return invalid; }
 }
 
@@ -489,6 +526,9 @@ export function captureShipBoardingResumeV4(
   approach: BoardingApproachV2, decision: ShipBoardingResumeV4["decision"],
   baseResult: ShipBoardingResultV1, escape: BoardingEscapeStateV2,
 ): ShipBoardingResumeV4 | null {
+  // Producers must already satisfy the current one-slot rule. Only import
+  // inspection may repair a historically emitted mixed carry snapshot.
+  if(!validEscape(escape,decision,approach))return null;
   const candidate = { version: 1, ownerCreatedAt, ...contact,
     approach, decision, baseResult, escape };
   return inspectShipBoardingResumeV4(candidate, ownerCreatedAt).state;
@@ -502,6 +542,57 @@ export function matchingShipBoardingResumeV4(
     snapshot.contactId === contact.contactId && snapshot.routeId === contact.routeId &&
     snapshot.atLeg === contact.atLeg && snapshot.shipClassId === contact.shipClassId &&
     snapshot.seed === contact.seed ? snapshot : null;
+}
+
+/** Passenger continuity between already validated, owner-bound checkpoints.
+ * Use simulation time rather than a fixed distance per autosave: a delayed
+ * write or a carried actor moving with the hunter can legitimately travel
+ * farther than 1,000 units. The fastest historical hunter is 365 units/s;
+ * V7 fall speed is capped at 1,400 units/s. The small extra margins cover a
+ * nearby pickup's body offset, not a teleport across the ship.
+ */
+export function boardingResumePassengersCanAdvanceV12(
+  previous:BoardingEscapeStateV2, next:BoardingEscapeStateV2,
+):boolean {
+  if(Boolean(previous.crewV6)!==Boolean(next.crewV6)||
+     Boolean(previous.captivesV10)!==Boolean(next.captivesV10))return false;
+  const beforeClock=previous.nativeElapsedV5,afterClock=next.nativeElapsedV5;
+  if(beforeClock!==undefined&&afterClock!==undefined&&afterClock<beforeClock-.001)return false;
+  const timed=beforeClock!==undefined&&afterClock!==undefined&&
+    beforeClock<100_000&&afterClock<100_000;
+  const seconds=timed?Math.max(0,afterClock-beforeClock):null;
+  const movement=(before:BoardingReturnBodyV7|undefined,
+    after:BoardingReturnBodyV7|undefined):boolean=>{
+    if(!before)return true; // Legacy V6 companions may have no physical body.
+    if(!after||after.width!==before.width||after.height!==before.height)return false;
+    // Legacy archives without this clock and its saturated 100,000-second
+    // value cannot supply an elapsed interval. Schema/world bounds still apply.
+    return seconds===null||
+      Math.abs(after.x-before.x)<=365*seconds+96+.001&&
+      Math.abs(after.y-before.y)<=1400*seconds+130+.001;
+  };
+  if(previous.captivesV10){
+    if(next.captivesV10?.length!==previous.captivesV10.length)return false;
+    if(previous.captivesV10.some(captive=>{
+      const after=next.captivesV10?.find(actor=>actor.id===captive.id);
+      return !after||after.maxHealth!==captive.maxHealth||
+        after.health>captive.health+.001||
+        (["embarked","left-behind","dead"].includes(captive.status)&&
+          after.status!==captive.status)||!movement(captive.body,after.body);
+    }))return false;
+  }
+  if(previous.crewV6){
+    if(next.crewV6?.length!==previous.crewV6.length)return false;
+    if(previous.crewV6.some(member=>{
+      const after=next.crewV6?.find(actor=>actor.id===member.id);
+      return !after||after.maxHealth!==member.maxHealth||
+        after.health>member.health+.001||
+        (["embarked","left-behind"].includes(member.status)&&
+          after.status!==member.status)||
+        !movement(member.physicalBodyV8,after.physicalBodyV8);
+    }))return false;
+  }
+  return true;
 }
 
 /** Reconstruct the exact physical deck ordering before accepting a recovered

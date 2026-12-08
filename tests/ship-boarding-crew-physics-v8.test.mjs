@@ -87,22 +87,142 @@ test("V8 an active Yautja cannot pass a real bulkhead without a ballistic jump",
   assert.ok(members[0].at>1344,"only actual jump navigation can cross the low wall");
 });
 
-test("V8 an ally climbs the actual ladder to follow a hunter on the upper catwalk",()=>{
+test("V8 an ally completes the actual ladder and stands beside the hunter on the upper catwalk",()=>{
   const world=projected().world;
-  let member={...started().crewV6[0],at:1646,order:"follow",
-    physicalBodyV8:{x:1614,y:512,width:64,height:112,
-      velocityX:0,velocityY:0,grounded:true,climbing:false}};
   const hunter={...projected().body,x:1770,y:294,
     velocityX:0,velocityY:0,grounded:true};
-  const initialY=member.physicalBodyV8.y;
-  for(let i=0;i<10;i++){
-    member=m.stepBoardingCrewPhysicsV8([member],fields(world,hunter))[0];
-    assert.ok(member.physicalBodyV8.y>=world.minY,
-      "the native solver never sends the Yautja above the original ceiling");
+  for(const dt of [.016,.1,.15]){
+    let member={...started().crewV6[0],at:1646,order:"follow",
+      physicalBodyV8:{x:1614,y:512,width:64,height:112,
+        velocityX:0,velocityY:0,grounded:true,climbing:false}};
+    let climbed=false;
+    for(let i=0;i<Math.ceil(8/dt);i++){
+      const before=member.physicalBodyV8;
+      member=m.stepBoardingCrewPhysicsV8([member],fields(world,hunter,{dt}))[0];
+      if(member.physicalBodyV8.climbing)climbed=true;
+      assert.ok(member.physicalBodyV8.y>=world.minY);
+      assert.ok(Math.abs(member.physicalBodyV8.x-before.x)<=185*dt+.00001);
+    }
+    assert.ok(climbed);
+    assert.equal(member.physicalBodyV8.y+member.physicalBodyV8.height,414);
+    assert.equal(member.physicalBodyV8.grounded,true);
+    assert.equal(member.physicalBodyV8.climbing,false);
+    assert.equal(member.at,hunter.x+hunter.width/2-64);
   }
-  assert.ok(member.physicalBodyV8.y<initialY-70,
-    "real ladder climbing changes the actor's collision body, not merely the sprite");
-  assert.ok(member.at<1700);
+});
+
+const localWorld=()=>({width:1000,floorY:624,minY:0,
+  platforms:[{id:"middle-deck",x:380,y:414,width:380,height:20,collision:"one-way"}],
+  climbables:[{id:"local-ladder",kind:"ladder",x:420,y:414,width:40,height:210}],
+  hazards:[],
+});
+const localMember=(extra={})=>({id:"karhek",at:440,health:100,maxHealth:100,
+  order:"follow",status:"active",damageRemainderV8:0,
+  physicalBodyV8:{x:408,y:512,width:64,height:112,
+    velocityX:0,velocityY:0,grounded:true,climbing:false},...extra,
+});
+const localHunter=(extra={})=>({x:600,y:294,width:64,height:120,
+  velocityX:0,velocityY:0,grounded:true,climbing:false,...extra});
+
+test("V8 an injured ally descends onto an intermediate deck without falling through it",()=>{
+  for(const dt of [.016,.1,.15]){
+    const world={...localWorld(),platforms:[
+      {id:"highest-deck",x:380,y:204,width:380,height:20,collision:"one-way"},
+      ...localWorld().platforms,
+    ],climbables:[{id:"three-deck-ladder",kind:"ladder",x:420,y:204,width:40,height:420}]};
+    let member=localMember({health:25,
+      physicalBodyV8:{...localMember().physicalBodyV8,y:92}});
+    for(let i=0;i<Math.ceil(8/dt);i++){
+      member=m.stepBoardingCrewPhysicsV8([member],fields(world,localHunter(),{dt}))[0];
+      assert.ok(member.physicalBodyV8.y+member.physicalBodyV8.height<=414+.00001);
+    }
+    assert.equal(member.physicalBodyV8.y+member.physicalBodyV8.height,414);
+    assert.equal(member.physicalBodyV8.grounded,true);
+    assert.equal(member.physicalBodyV8.climbing,false);
+    assert.equal(member.health,25);
+  }
+});
+
+test("V8 an ally returns down the ladder and reaches the physical lower hatch before boarding",()=>{
+  const world=localWorld();
+  let member=localMember();
+  for(let i=0;i<100;i++)
+    member=m.stepBoardingCrewPhysicsV8([member],fields(world,localHunter(),{dt:.08}))[0];
+  assert.equal(member.physicalBodyV8.y+member.physicalBodyV8.height,414);
+  assert.equal(member.physicalBodyV8.grounded,true);
+  const hunter=localHunter({x:936,y:504});
+  let descended=false;
+  for(let i=0;i<200&&member.status!=="embarked";i++){
+    const previous=member.physicalBodyV8;
+    member=m.stepBoardingCrewPhysicsV8([member],fields(world,hunter,{
+      dt:.08,progress:1000,atHatch:true,interact:true,
+    }))[0];
+    if(member.physicalBodyV8.climbing)descended=true;
+    assert.ok(Math.abs(member.physicalBodyV8.x-previous.x)<=185*.08+.00001);
+    if(member.physicalBodyV8.y+member.physicalBodyV8.height<624-.001)
+      assert.notEqual(member.status,"embarked");
+  }
+  assert.ok(descended);
+  assert.equal(member.status,"embarked");
+  assert.equal(member.physicalBodyV8.y+member.physicalBodyV8.height,624);
+  assert.equal(member.physicalBodyV8.grounded,true);
+  assert.ok(member.at>=910);
+});
+
+test("V8 a live guard blocks either approach direction at the correct height",()=>{
+  const world={...localWorld(),platforms:[],climbables:[]};
+  const guard={id:"surviving-guard",at:500,status:"active",yV9:568,heightV9:112};
+  for(const direction of [-1,1]){
+    const start=direction>0?440:560;
+    const hunter=localHunter({x:direction>0?768:168,y:504});
+    let member=localMember({at:start,
+      physicalBodyV8:{...localMember().physicalBodyV8,x:start-32}});
+    for(let i=0;i<30;i++)
+      member=m.stepBoardingCrewPhysicsV8([member],fields(world,hunter,{contacts:[guard]}))[0];
+    assert.equal(member.at,500-direction*24);
+    const released=m.stepBoardingCrewPhysicsV8([member],fields(world,hunter,{
+      contacts:[{...guard,status:"repelled"}],
+    }))[0];
+    assert.ok((released.at-member.at)*direction>0);
+    const upper=m.stepBoardingCrewPhysicsV8([member],fields(world,hunter,{
+      contacts:[{...guard,yV9:200}],
+    }))[0];
+    assert.ok((upper.at-member.at)*direction>0,
+      "a living upper-deck guard does not block the lower corridor");
+  }
+});
+
+test("V8 an uncleared hatch barrier blocks both directions until physically cleared",()=>{
+  const world={...localWorld(),platforms:[],climbables:[]};
+  const gate={id:"sealed-gate",at:500,kind:"bulkhead"};
+  for(const direction of [-1,1]){
+    const start=direction>0?440:560;
+    const hunter=localHunter({x:direction>0?768:168,y:504});
+    let member=localMember({at:start,
+      physicalBodyV8:{...localMember().physicalBodyV8,x:start-32}});
+    for(let i=0;i<30;i++)
+      member=m.stepBoardingCrewPhysicsV8([member],fields(world,hunter,{hazards:[gate]}))[0];
+    assert.equal(member.at,500-direction*22);
+    const opened=m.stepBoardingCrewPhysicsV8([member],fields(world,hunter,{
+      hazards:[gate],cleared:[gate.id],
+    }))[0];
+    assert.ok((opened.at-member.at)*direction>0);
+  }
+});
+
+test("V8 a downed climber releases the ladder and falls onto real support",()=>{
+  const world=localWorld();
+  let member=localMember({health:0,status:"downed",
+    physicalBodyV8:{...localMember().physicalBodyV8,y:400,grounded:false,climbing:true}});
+  const startY=member.physicalBodyV8.y;
+  for(let i=0;i<30;i++)
+    member=m.stepBoardingCrewPhysicsV8([member],fields(world,localHunter()))[0];
+  assert.ok(member.physicalBodyV8.y>startY);
+  assert.equal(member.physicalBodyV8.y+member.physicalBodyV8.height,624);
+  assert.equal(member.physicalBodyV8.climbing,false);
+  assert.equal(member.physicalBodyV8.grounded,true);
+  assert.equal(member.status,"downed");
+  assert.equal(member.health,0);
 });
 
 test("V8 altitude prevents an unconscious ally from being remotely carried or airlock-teleported",()=>{

@@ -134,6 +134,9 @@ export interface BoardingReturnMotionInputV7 {
   climbDown: boolean;
 }
 
+/** Shared by the native return movement and followers completing a deck transition. */
+export const BOARDING_RETURN_CLIMB_SPEED_V7 = { up: 210, down: 175 } as const;
+
 export function stepBoardingReturnMotionV7(
   body: BoardingReturnBodyV7, world: BoardingReturnWorldV7,
   input: BoardingReturnMotionInputV7,
@@ -160,7 +163,7 @@ export function stepBoardingReturnMotionV7(
     // climbing just as they do in the original HuntCanvas.
     const middle = nearby.x + nearby.width / 2 - body.width / 2;
     targetX = body.x + clamp(middle - body.x, -130 * dt, 130 * dt);
-    velocityY = input.climbUp ? -210 : 175;
+    velocityY = input.climbUp ? -BOARDING_RETURN_CLIMB_SPEED_V7.up : BOARDING_RETURN_CLIMB_SPEED_V7.down;
     targetY = clamp(body.y + velocityY * dt,
       world.minY, world.floorY - body.height);
   } else {
@@ -193,32 +196,61 @@ export function stepBoardingReturnMotionV7(
     hitWall:moved.hitWall};
 }
 
-/** Environment damages only a body whose rectangle is actually inside the
- * existing 2D hazard. Elevated platforms never receive floor-only effects. */
+/** Portion of a linear body sweep spent overlapping a hazard. Testing the
+ * bounding box of the path would invent contacts on diagonal movement. */
+function hazardOverlapIntervalV7(
+  before: BoardingReturnBodyV7, after: BoardingReturnBodyV7,
+  hazard: BoardingReturnHazardV7,
+): readonly [number, number] | null {
+  let enter = 0, leave = 1;
+  for (const [position, movement, size, low, high] of [
+    [before.x, after.x - before.x, before.width, hazard.x, hazard.x + hazard.width],
+    [before.y, after.y - before.y, before.height, hazard.y, hazard.y + hazard.height],
+  ]) {
+    if (Math.abs(movement) < 1e-12) {
+      if (position + size <= low || position >= high) return null;
+      continue;
+    }
+    const first = (low - size - position) / movement;
+    const last = (high - position) / movement;
+    enter = Math.max(enter, Math.min(first, last));
+    leave = Math.min(leave, Math.max(first, last));
+    if (enter >= leave) return null;
+  }
+  return [enter, leave];
+}
+
+/** Integrate the actual active part of a cycle, including either boundary of
+ * a frame. A midpoint sample would skip or overcharge a switching machine. */
+function activeHazardSecondsV7(
+  start: number, end: number, cycle: BoardingReturnHazardV7["cycle"],
+): number {
+  if (!cycle) return end - start;
+  const { periodSeconds: period, activeSeconds: active, phaseSeconds: phase } = cycle;
+  const accumulated = (time: number) => {
+    const shifted = time + phase;
+    const cycles = Math.floor(shifted / period);
+    return cycles * active + Math.min(shifted - cycles * period, active);
+  };
+  return clamp(accumulated(end) - accumulated(start), 0, end - start);
+}
+
+/** Damage follows the whole body through the existing hazard, weighted by
+ * its time of exposure. Elevated decks and diagonal near misses stay safe. */
 export function boardingReturnHazardDamageV7(
   world: BoardingReturnWorldV7,
   before: BoardingReturnBodyV7, after: BoardingReturnBodyV7,
   elapsed: number, dt: number, residual: number,
 ): { damage:number; residual:number } {
   let total = residual;
+  if (!Number.isFinite(dt) || dt <= 0) return { damage: 0, residual };
   for (const h of world.hazards) {
     if (h.damagePerSecond <= 0) continue;
-    if (h.cycle) {
-      const t = ((elapsed+dt*.5+h.cycle.phaseSeconds)%h.cycle.periodSeconds+
-        h.cycle.periodSeconds)%h.cycle.periodSeconds;
-      if (t >= h.cycle.activeSeconds) continue;
-    }
-    const bx=after.x+after.width/2, by=after.y+after.height/2;
-    const ax=before.x+before.width/2, ay=before.y+before.height/2;
-    const inside=(x:number,y:number) => x>=h.x && x<=h.x+h.width &&
-      y>=h.y && y<=h.y+h.height;
-    if (inside(ax,ay) || inside(bx,by) ||
-        // Segment intersects the axis-aligned hazard even at high speed.
-        (Math.min(ax,bx)<=h.x+h.width && Math.max(ax,bx)>=h.x &&
-         Math.min(ay,by)<=h.y+h.height && Math.max(ay,by)>=h.y)) {
-      total+=dt*h.damagePerSecond;
-    }
+    const overlap = hazardOverlapIntervalV7(before, after, h);
+    if (!overlap) continue;
+    total += activeHazardSecondsV7(elapsed + overlap[0] * dt,
+      elapsed + overlap[1] * dt, h.cycle) * h.damagePerSecond;
   }
-  const damage=Math.floor(total);
-  return {damage,residual:total-damage};
+  const damage=Math.floor(total + 1e-9);
+  return {damage,residual:Math.max(0, total-damage)};
 }

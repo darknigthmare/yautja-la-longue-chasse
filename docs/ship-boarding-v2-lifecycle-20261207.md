@@ -969,3 +969,10 @@ contourner l'absence de passage.
   sauvegarde/reprise, perte de focus, correction temporelle,
   identité d'acolyte, impossibilité d'extraire à travers un étage,
   explosion avant distance sûre et double crédit après recharge.
+
+
+## V12 — lot implémenté et vérifié du 8 décembre 2026
+
+La première tranche V12 est maintenant reliée : impacts hostiles sur le captif dans le vrai HuntCanvas, suivi physique partagé des captifs/acolytes jusqu'au pont et au sas, portage unique, reprise compatible avec les anciens doubles portages, exposition des corps aux dangers et corrections des consoles/désarmement. **177 tests locaux passent**, ainsi que le contrôle TypeScript complet. Un script reproductible vérifie quatre scénarios clavier du vrai composant de retour.
+
+La description détaillée, les commandes exécutées, la fixture historique et les limites sont dans [le rapport V12](ship-boarding-v12-validation-20261208.md). Le manifeste distingue désormais les contrôles locaux exécutés des validations encore attendues. La même instance d'IA native pendant la fuite, les ascenseurs dynamiques, les prises/épaves, les assets 1:1 et la campagne navigateur complète restent ouverts ; le plan V12–V15 ci-dessus demeure valable pour ces parties non livrées.

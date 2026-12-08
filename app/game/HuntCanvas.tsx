@@ -363,7 +363,7 @@ import {
   surveyWristcompTrack, type WristcompEntry, type WristcompState,
 } from "./systems/huntWristcomp";
 import { BOARDING_CAPTIVE_DEFINITIONS_V10, boardingCaptiveWitnessV10,
-  freeBoardingCaptiveV10, stepBoardingCaptivesV10, validBoardingCaptivesV10,
+  freeBoardingCaptiveV10, hurtBoardingCaptiveV12, stepBoardingCaptivesV10, validBoardingCaptivesV10,
   type BoardingCaptiveActorV10 } from "./systems/shipBoardingCaptivesV10";
 import type {
   DifficultyId,
@@ -12002,16 +12002,24 @@ function updateProjectiles(
     const blockingCover = coverImpact?.cover;
     const firstCoverTime = coverImpact?.time ?? Infinity;
     if (!consumed && projectile.hostile) {
+      // V12: a captive is the same physical body as on the outward hunt.
+      // Stray hostile fire uses the common sweep and nearest-impact rule;
+      // wounded/inactive actors follow the companions' non-target contract.
       const impacts = [
-        { companion: null as HuntCompanion | null, body: state.player },
-        ...(state.insertion?.companions ?? []).filter(member => member.status === 'active').map(member => ({ companion: member, body: member })),
+        { kind: "hunter" as const, body: state.player },
+        ...(state.insertion?.companions ?? []).filter(member => member.status === 'active')
+          .map(member => ({ kind: "companion" as const, body: member })),
+        ...(state.boardingCaptivesV10 ?? [])
+          .filter(captive => captive.health > 0 && (captive.status === "restrained" || captive.status === "freed"))
+          .map(captive => ({ kind: "captive" as const, body: captive })),
       ].map(target => ({ ...target, time: sweptProjectileImpactTime(movementStart, movementEnd, projectile.radius, target.body) }))
         .filter((hit): hit is typeof hit & { time: number } => hit.time !== null && hit.time < firstCoverTime)
         .sort((a, b) => a.time - b.time);
       const impact = impacts[0];
       if (impact) {
         placeAtImpact(impact.time);
-        if (impact.companion) hurtHuntCompanion(impact.companion, projectile.damage);
+        if (impact.kind === "companion") hurtHuntCompanion(impact.body, projectile.damage);
+        else if (impact.kind === "captive") hurtBoardingCaptiveV12(impact.body, projectile.damage);
         else hurtPlayer(state, projectile.damage, mission);
         consumed = true;
       }
