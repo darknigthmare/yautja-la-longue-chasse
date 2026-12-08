@@ -2,6 +2,12 @@
 
 **À exécuter pendant les PR de code futures ; aucune de ces recettes n'est validée par la seule rédaction du document.** Les IDs de recettes détaillées par système sont dans chaque fiche.
 
+## Complément R4 — 8 décembre 2026
+
+Le [lot SYS-14/SYS-15/SYS-16](LOT-PARALLELE-SYS14-SYS15-SYS16-R4-20261208.md) ajoute **42 recettes non exécutées** : [12 carrière/PIT](SYS14-SCENARIOS-R4-20261208.json), [12 rangs/rites](SYS15-SCENARIOS-R4-20261208.json), [12 chronologie/héritiers](SYS16-SCENARIOS-R4-20261208.json) et [6 raccords](SCENARIOS-INTERSYSTEMES-R4-20261208.json). **Cumul R1/R2/R3/R4 : 168 recettes déclaratives**, distinctes des exemples historiques.
+
+Les raccords vérifient origine des résultats et limite du cache récent, titres/droits distincts, préavis contextualisé, événements ordonnés, mémoire/legs sans clone et reprise entre modes. Aucun graphe documentaire ne vaut partie jouée.
+
 ## Complément R3 — 8 décembre 2026
 
 Le [lot SYS-07/SYS-09/SYS-11](LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md) ajoute **42 recettes non exécutées** : [12 blessures/secours](SYS07-SCENARIOS-R3-20261208.json), [12 économie/ateliers](SYS09-SCENARIOS-R3-20261208.json), [12 lieux/services](SYS11-SCENARIOS-R3-20261208.json) et [6 raccords](SCENARIOS-INTERSYSTEMES-R3-20261208.json). **Cumul R1/R2/R3 : 126 recettes déclaratives**, distinctes des exemples historiques ci-dessous.

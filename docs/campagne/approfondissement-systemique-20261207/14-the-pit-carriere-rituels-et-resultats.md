@@ -1,5 +1,7 @@
 # SYS-14 — THE PIT — carrière, rivalités et lendemain des combats
 
+**Approfondissement R4 — 8 décembre 2026 :** [chapitre détaillé](SYS14-CARRIERE-RIVALITES-RETOUR-R4-20261208.md) et [raccords carrière/rangs/époques](LOT-PARALLELE-SYS14-SYS15-SYS16-R4-20261208.md). Quatre parcours originaux en six phases, douze tâches et douze recettes de vérification complètent cette fiche. Les audits distinguent code inspecté, rapports de branches non fusionnées et conception à produire.
+
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
 > **Périmètre et priorité.** THE PIT doit exister comme lieu et carrière : inscription, préparation, spectacle, match, conséquences, récupération, progression et mémoire, sans forcer une mort définitive de campagne après un round perdu.

@@ -1,10 +1,14 @@
 # Avenant systémique — les 19 cycles complets
 
-**Socle documentaire : 2026-12-07 · Approfondissements parallèles R1, R2 et R3 : 2026-12-08.** Les nouveaux dossiers R1/R2/R3 sont de la conception ; les livraisons de code SYS-01 sont identifiées séparément ci-dessous.
+**Socle documentaire : 2026-12-07 · Approfondissements parallèles R1, R2, R3 et R4 : 2026-12-08.** Les nouveaux dossiers R1/R2/R3/R4 sont de la conception ; les livraisons de code SYS-01 sont identifiées séparément ci-dessous.
 
 Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index](../README.md), les [annexes de compagnons](../COMPAGNONS_ET_ALLIES_PREMIUM.md), la [mobilité](../mobilite/README.md), [Warp Universe](../WARP_UNIVERSE.md) et la [bible de THE PIT](../../the-pit/BIBLE_THE_PIT.md). Il **ne remplace ni les 68 missions historiques, ni les décisions L-01 à L-10, ni les systèmes déjà livrés, ni la version vivante extérieure**. Toute contradiction doit être remontée et tranchée avant le code.
 
 ## Lecture et méthode
+
+**Lot parallèle R4 du 8 décembre :** [carrière du PIT, rangs/rites et chronologie/héritiers](LOT-PARALLELE-SYS14-SYS15-SYS16-R4-20261208.md). Chaque système reçoit quatre parcours originaux et douze recettes, plus six raccords communs : **42 nouvelles recettes non exécutées**. Les catalogues décrivent [quatre carrières](SYS14-CARRIERES-R4-20261208.json), [quatre parcours rituels](SYS15-RITES-R4-20261208.json) et [quatre fenêtres temporelles](SYS16-FENETRES-R4-20261208.json), sans import runtime. [Suivi R4](SUIVI-PRODUCTION-PARALLELE-R4-20261208.csv) · [vérification](VERIFICATION-PARALLELE-R4-20261208.md).
+
+**Cumul des quatre passes :** douze chapitres approfondis, 48 parcours/situations originaux, [144 travaux](SUIVI-PRODUCTION-PARALLELE-CUMUL-R4-20261208.csv) et 168 recettes déclaratives non exécutées. Le [triage des 19 systèmes](COUVERTURE-19-SYSTEMES-R4-20261208.csv) conserve les périmètres et limites d'audit.
 
 **Lot parallèle R3 du 8 décembre :** [blessures/secours, économie et vie des lieux](LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md), [36 nouveaux travaux](SUIVI-PRODUCTION-PARALLELE-R3-20261208.csv) et [vérification R3](VERIFICATION-PARALLELE-R3-20261208.md). SYS-07, SYS-09 et SYS-11 reçoivent chacun quatre parcours détaillés et douze recettes, plus six recettes communes : **42 nouvelles recettes non exécutées**. Les catalogues décrivent [quatre politiques de défaite/secours](SYS07-POLITIQUES-R3-20261208.json), [quatre filières](SYS09-FILIERES-R3-20261208.json) et [six fonctions de service](SYS11-SERVICES-R3-20261208.json), sans import runtime.
 
@@ -43,9 +47,9 @@ Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index
 | SYS-11 | [Habitations et Clan Ships](11-habitations-bases-clan-ships-vie.md) · [R3 détaillé](SYS11-BASES-SERVICES-INCIDENTS-R3-20261208.md) | SYS-04 / 05 / 07 / 09 |
 | SYS-12 | [Quêtes et ramifications](12-quetes-arcs-et-consequences-durables.md) · [R2 détaillé](SYS12-ARCS-CONSEQUENCES-R2-20261208.md) | SYS-01 / 04 / 06 / 16 / 18 |
 | SYS-13 | [IA et écosystèmes](13-ia-ecosystemes-et-memoire.md) · [R2 détaillé](SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md) | SYS-01 / 03 / 05 / 17 |
-| SYS-14 | [THE PIT](14-the-pit-carriere-rituels-et-resultats.md) | SYS-07 / 08 / 15 / 18 |
-| SYS-15 | [Rangs, rites et responsabilités](15-progression-rangs-rites-et-pouvoir.md) | SYS-06 / 12 / 16 |
-| SYS-16 | [Chronologie et héritiers](16-timeline-vivante-canon-et-heritage.md) | SYS-04 / 06 / 12 / 15 |
+| SYS-14 | [THE PIT](14-the-pit-carriere-rituels-et-resultats.md) · [R4 détaillé](SYS14-CARRIERE-RIVALITES-RETOUR-R4-20261208.md) | SYS-07 / 08 / 15 / 18 |
+| SYS-15 | [Rangs, rites et responsabilités](15-progression-rangs-rites-et-pouvoir.md) · [R4 détaillé](SYS15-RANGS-RITES-RESPONSABILITES-R4-20261208.md) | SYS-06 / 12 / 16 |
+| SYS-16 | [Chronologie et héritiers](16-timeline-vivante-canon-et-heritage.md) · [R4 détaillé](SYS16-CHRONOLOGIE-DEPARTS-HERITIERS-R4-20261208.md) | SYS-04 / 06 / 12 / 15 |
 | SYS-17 | [Furtivité, alarmes et poursuite](17-furtivite-suspicion-alarme-poursuite.md) · [R2 détaillé](SYS17-ALERTES-RECHERCHE-R2-20261208.md) | SYS-01 / 13 / 19 |
 | SYS-18 | [Transitions et cinématiques](18-transitions-cinematiques-et-continuite.md) | SYS-01–19 |
 | SYS-19 | [Abordage et fins de mission](19-abordage-infiltration-sabotage-extraction.md) | SYS-02 / 07 / 08 / 17 / 18 |
