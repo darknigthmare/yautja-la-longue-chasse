@@ -31,6 +31,7 @@ on:
       - 'app/game/ProducedArsenalSection.module.css'
       - 'scripts/build-produced-arsenal-previews.mjs'
       - 'scripts/export-modular-weapons.mjs'
+      - 'scripts/qa-modular-weapons.mjs'
       - 'public/assets/modular-weapons/**'
       - 'production/modular-weapons-20261207/**'
       - 'tests/weapon-model-*.test.mjs'
@@ -81,6 +82,7 @@ jobs:
             /scripts/build-modular-weapons.mjs
             /scripts/build-produced-arsenal-manifest.py
             /scripts/export-modular-weapons.mjs
+            /scripts/qa-modular-weapons.mjs
             /types/
             /docs/**/*.md
             /docs/**/*.json

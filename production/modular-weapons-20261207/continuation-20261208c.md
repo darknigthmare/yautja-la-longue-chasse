@@ -108,7 +108,26 @@ ne sont pas réétiquetés comme des exécutions nouvelles.
 Le commit distant de récupération est
 [`623a1640`](https://github.com/darknigthmare/yautja-la-longue-chasse/commit/623a1640b10b20f90adc3b0b4826040b7bffba50),
 avec exactement l’arbre récupéré indiqué plus haut. La validation complète du
-typage reste dans le workflow GitHub ; aucun build Next complet n’est annoncé.
+typage est exécutée séparément dans le workflow GitHub ; aucun build Next complet
+n’est annoncé.
+
+### Contrôle distant après publication
+
+Le [run GitHub 48108015960](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48108015960)
+porte sur le commit publié `2052b1fc53f1c22f1623e21d5c65b00719bab2e6`.
+Il a réussi les deux graphes TypeScript complets, chasse puis interface,
+les aperçus du catalogue, les **227 tests de sa sélection CI** et la concordance
+du registre de gameplay. Les 240 tests locaux portent sur une sélection plus
+large ; les deux nombres restent distincts.
+
+Le job a ensuite échoué à l’export du paquet : un rapport historique renvoie
+à `scripts/qa-modular-weapons.mjs`, présent dans le dépôt mais absent du
+checkout partiel du workflow. La correction ajoute cette dépendance au
+checkout et à ses déclencheurs, sans retirer le contrôle des liens.
+L’export embarque désormais le bilan et les reçus de la passe C et les indique
+dans son guide de lecture. Les résultats des nouvelles exécutions restent
+consultables dans la PR #268 ; les reçus locaux et le premier run ci-dessus
+conservent leurs résultats d’origine.
 
 Le contrôle de visibilité du navigateur injecte explicitement `document.hidden`
 et l’événement `visibilitychange` dans la fixture : le gestionnaire de production
