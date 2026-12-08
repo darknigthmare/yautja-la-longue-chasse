@@ -1,6 +1,7 @@
 "use client";
 
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
+import { companionCloseCombatKitV27, companionCloseCombatLabelV27 } from "./systems/companionCloseCombatV27";
 import { HUNT_TACTICAL_LABELS_V25, type HuntTacticalOrderV25 } from "./systems/huntTacticalOrdersV25";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
@@ -2073,10 +2074,12 @@ function updateHuntPodRecovery(state: GameState, delta: number): void {
 }
 
 function companionPlayerState(player: PlayerState, member: HuntCompanion): PlayerState {
+  const closeKitV27=companionCloseCombatKitV27(member.id,member.order);
   return { ...player, ...member, previousY: member.y, cloaked: false, maskOn: true, aiming: false,
     aimAngle: member.facing > 0 ? 0 : Math.PI, aimPoint: { x: member.x + member.facing * 100, y: member.y + 45 },
-    climbZoneId: null, canopySwing: null, activeWeaponSlot: 0, gauntletOpen: 0,
-    bladeExtension: member.attackFlash > 0 ? 1 : .25, weaponCooldown: 0, weaponChargeSeconds: 0,
+    climbZoneId: null, canopySwing: null, activeWeaponSlot: closeKitV27.weaponSlot, gauntletOpen: 0,
+    bladeExtension: closeKitV27.bladeExtensionOnStrike ?
+      (member.attackFlash > 0 ? 1 : .25) : .1, weaponCooldown: 0, weaponChargeSeconds: 0,
     melee: createHuntMeleeState(), dreadAngles: Array.from({ length: 8 }, () => 0),
     dreadVelocities: Array.from({ length: 8 }, () => 0) };
 }
@@ -14152,6 +14155,7 @@ export default function HuntCanvas({
     <div role="group" aria-label="Ordres de la triade" data-hunt-trio="true" style={{ display: 'grid', gap: 12, margin: '12px 0' }}>
       {ui.insertion.members.map(member => {
         const definition = expeditionMember(member.id)!;
+        const closeKitV27=companionCloseCombatKitV27(member.id,member.order);
         const masteryHud = isCompanionMasteryEligibleV22(member.id)
           ? frozenMasteryLevelsV22[member.id] ?? companionMasterySnapshotV22(member.id, null) : null;
         const totalMasteryV26 = combineCompanionCombatBonusesV251({
@@ -14173,6 +14177,13 @@ export default function HuntCanvas({
           data-hunt-companion-order={member.order} style={{ borderLeft: `3px solid ${definition.color}`, paddingLeft: 10 }}>
           <strong style={{ color: definition.color }}>{definition.name}</strong>{' · '}{stateLabel}{' · '}
           {Math.ceil(member.health)}/{member.maxHealth}{' · '}{member.distance <= 125 ? 'à portée' : member.distance < 350 ? 'près de toi' : 'éloigné'}
+          <p data-hunt-companion-close-kit-v27={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
+            Arme de garde : {companionCloseCombatLabelV27(closeKitV27)}
+            {' '}· allonge physique {closeKitV27.reach} unités.
+            {closeKitV27.weaponId === null
+              ? " Arme signature non simulée avant sprites/animation spécifiques."
+              : " Aucune arme nouvelle accordée par cette posture."}
+          </p>
           {masteryHud && <p data-hunt-companion-mastery-v22={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
             Maîtrise niveau {masteryHud.level}/50 · {masteryHud.xp} XP · +{masteryHud.damageBonus} frappe ·
             cadence ×{masteryHud.attackCooldownMultiplier.toFixed(2)}
