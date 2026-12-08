@@ -4,6 +4,7 @@ import { galacticChronologyV1, GALACTIC_CHRONOLOGY_STAGES_V1,
 import { inspectCompanionResidence } from "./companionResidence";
 import { inspectExpeditionRoster } from "./planetInsertion";
 import { companionLoyaltyContractV1, LOYALTY_CHAPTERS_COUNT_V1 } from "./companionLoyaltyContractsV1";
+import { historicalFarewellScriptV1, historicalFarewellWindowV1 } from "./historicalFarewellsV1";
 
 /**
  * V13: a read-only, source-aware preparation board for historical companions.
@@ -31,6 +32,9 @@ export interface HistoricalCompanionDeadlineV13 {
   loyaltyTotal: number;
   loyaltyPendingDebrief: boolean;
   loyaltyEnding: "pledged" | "independent" | null;
+  farewellCompleted: number;
+  farewellTotal: number;
+  farewellAvailable: boolean;
   nextHunt: {
     questId: string;
     missionId: MissionId;
@@ -97,6 +101,12 @@ export function historicalCompanionDeadlinesV13(save: HistoryReadV13):
     const complete = story?.chapterIndex ?? 0;
     const ending = story?.status === "pledged" || story?.status === "independent"
       ? story.status : null;
+    const farewellScript=historicalFarewellScriptV1(fate.id);
+    const farewell=residents.state?.historicalFarewellsV1?.find(item=>item.id===fate.id);
+    const farewellCompleted=farewell?.choiceIds.length??0;
+    const farewellTotal=farewellScript?.steps.length??0;
+    const farewellAvailable=!!farewellScript &&
+      historicalFarewellWindowV1(save,farewellScript.id).available;
     const step = state === "active" && !ending ?
       contract?.chapters[complete] : undefined;
     const priority:HistoricalCompanionDeadlineV13["priority"]=
@@ -114,7 +124,9 @@ export function historicalCompanionDeadlinesV13(save: HistoryReadV13):
       : story?.status==="awaiting-debrief"
         ? "Revenir aux archives pour conclure le chapitre déjà accompli."
       : ending==="pledged"
-        ? "Serment terminé. Préparer ses adieux sans emprunter ses armes historiques."
+        ? farewellAvailable && farewellCompleted<farewellTotal
+          ? "Serment terminé : rejoindre les archives pour les adieux personnels avant le prochain seuil."
+          : "Serment terminé. Préparer son départ sans emprunter ses armes historiques."
       : ending==="independent"
         ? "Respecter son autonomie et conserver le dossier de loyauté."
       : step
@@ -132,6 +144,7 @@ export function historicalCompanionDeadlinesV13(save: HistoryReadV13):
       loyaltyTotal: contract ? LOYALTY_CHAPTERS_COUNT_V1 : 0,
       loyaltyPendingDebrief: state === "active" && story?.status === "awaiting-debrief",
       loyaltyEnding: ending,
+      farewellCompleted, farewellTotal, farewellAvailable,
       nextHunt: step ? {
         questId: step.questId, missionId: step.missionId, title: step.title,
         requiredScore: step.requiredScore, requiredScans: step.requiredScans,
