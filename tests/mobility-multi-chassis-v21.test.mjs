@@ -194,6 +194,8 @@ test('real garage, driving controller, overlay and ownership registry all use th
  assert.match(yard,/ownedChassisV21/);
  assert.match(controller,/state.active.chassisIdV21!==active.chassisIdV21/);
  assert.match(registry,/Achat de châssis V21/);
+ assert.match(registry,/!machines\.state\.active\.chassisIdV21/,
+  'primary vehicle cannot appear deployed alongside another chassis of same model');
  assert.match(progression,/vehicle-instance:/);
  assert.match(progression,/chassis.purchaseCostV21/);
  assert.match(progression,/mobileStats\(model,chassis\)/);
