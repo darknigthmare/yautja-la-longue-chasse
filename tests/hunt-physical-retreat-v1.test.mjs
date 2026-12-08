@@ -116,6 +116,13 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
     Array.from(realHull.level.world.hazards,x=>x.id));
   assert.equal(witnessed.boardingWorldGeometryV7.player.width,realBoarded.player.width);
   assert.equal(witnessed.boardingWorldGeometryV7.player.y,realBoarded.player.y);
+  for(const survivor of witnessed.boardingHostilesV3 ?? []){
+    const original=realBoarded.enemies.find(enemy=>enemy.id===survivor.id);
+    assert.ok(original&&original.active&&original.alive&&original.health>0);
+    assert.equal(survivor.yV9,original.y+original.height/2,
+      "hostile altitude must be observed, never generated on the return");
+    assert.equal(survivor.heightV9,original.height);
+  }
   const physicallyReturned=r.prepareBoardingReturnV2(
     realHull.briefing.decks,27,"stealth",witnessed.boardingHostileAlertsV2,
     witnessed.boardingExitVitalsV2,witnessed.boardingHostilesV3,
