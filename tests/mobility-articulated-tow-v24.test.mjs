@@ -121,7 +121,7 @@ test('screen renders the same independent trailer yaw and integrity as native ph
  const ui=readFileSync('app/game/MobilityDrivingYard.tsx','utf8');
  assert.match(ui,/data-articulated-trailer-v24/);
  assert.match(ui,/towPoseV24\(course.x,course.y,course.heading/);
- assert.match(ui,/course.towV24\.heading/);
+ assert.match(ui,/course\.towV24\?\.heading/);
  assert.match(ui,/course.towV24.integrity/);
  assert.match(ui,/data-derelict-transported-v23/);
 });
