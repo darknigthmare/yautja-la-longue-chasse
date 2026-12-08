@@ -6,6 +6,7 @@ import type { GameSfxId } from "./sound";
 import type { WorldBlueprint } from "./systems/worldBlueprints";
 import { expeditionMember, expeditionMemberAppearance, expeditionMemberLoadout } from "./systems/planetInsertion";
 import { BOARDING_CAPTIVE_DEFINITIONS_V10 } from "./systems/shipBoardingCaptivesV10";
+import { boardingCaptiveRouteHintV11 } from "./systems/shipBoardingCaptiveNavigationV11";
 import ShipHullImage from "./ShipHullImage";
 import { shipForId, shipProfileAssetPath, type ShipId } from "./shipCatalogue";
 const HunterRigPreview = lazy(() => import("./HunterRigPreview"));
@@ -362,6 +363,13 @@ export default function ShipBoardingEscapeV2({
           actor.status==="left-behind"?"laissé à bord":"décédé"}
         · Santé {Math.round(actor.health)}/{actor.maxHealth}
         · {Math.round(Math.max(0,state.distance-actor.body.x-actor.body.width/2))} unités du sas
+        {actor.status==="freed"&&state.returnWorldV7&&state.returnBodyV7&&
+          <em> · {boardingCaptiveRouteHintV11(
+            actor.body,state.returnBodyV7,state.returnWorldV7)==="direct-ladder"
+              ?"Échelle repérée, passage à vérifier"
+              :boardingCaptiveRouteHintV11(
+                actor.body,state.returnBodyV7,state.returnWorldV7)==="no-direct-ladder"
+                ?"Autre étage : aucun passage direct repéré":"Même hauteur, avancez ensemble"}</em>}
       </span>)}
       {unaccountedCaptivesV10.length>0&&<span>Un captif présent dans la coque
         doit être physiquement évacué ou explicitement abandonné pour sceller le sas.</span>}
