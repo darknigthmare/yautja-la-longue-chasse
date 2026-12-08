@@ -5,7 +5,10 @@ type ShipPaintZone = typeof SHIP_PAINT_ZONES[number];
 export type ShipPaint = Readonly<Record<ShipPaintZone, string | null>>;
 export interface ShipAppearance {
   version: 1;
+  /** Legacy model palette: preserved for existing saves and preview models. */
   byShip: Partial<Record<ShipId, ShipPaint>>;
+  /** Optional additive palette for a REAL V161 owner-receipt instance. */
+  byHull?: Record<string, { shipId: ShipId; paint: ShipPaint }>;
 }
 
 /**
@@ -51,6 +54,14 @@ function hasPaint(paint: ShipPaint): boolean {
   return SHIP_PAINT_ZONES.some(zone => paint[zone] !== null);
 }
 
+/** Hull identity is the existing V161 signed chantier instance, NOT a new hull
+ * registry or evidence of ownership. The UI must cross-check the actual
+ * shipReceiptV161(save) before reading/writing this purely cosmetic sidecar. */
+export function validShipHullPaintKeyV15(key: unknown): key is string {
+  return typeof key === "string" &&
+    /^coque-personnelle-v161:[a-zA-Z0-9._:+-]{1,100}$/.test(key);
+}
+
 export function shipPaintMatches(left: ShipPaint, right: ShipPaint): boolean {
   return SHIP_PAINT_ZONES.every(zone => left[zone] === right[zone]);
 }
@@ -67,7 +78,23 @@ export function normalizeShipAppearance(value: unknown): ShipAppearance | undefi
     const paint = normalizePaint(candidate);
     if (hasPaint(paint)) byShip[id] = paint;
   }
-  return { version: 1, byShip };
+  const byHull: NonNullable<ShipAppearance["byHull"]> = {};
+  if (record(value.byHull)) {
+    for (const [instanceId, candidate] of Object.entries(value.byHull)) {
+      if (!validShipHullPaintKeyV15(instanceId) || !record(candidate) ||
+          !isShipId(candidate.shipId) || !shipForId(candidate.shipId).selectable ||
+          !record(candidate.paint)) continue;
+      // Preserve ALL-NULL palette: it intentionally overrides a legacy model
+      // paint with original colors for this one acquired hull.
+      const paint=normalizePaint(candidate.paint);
+      if (SHIP_PAINT_ZONES.some(zone =>
+        candidate.paint && record(candidate.paint) &&
+        candidate.paint[zone] !== null && candidate.paint[zone] !== undefined &&
+        paint[zone] === null)) continue;
+      byHull[instanceId]={shipId:candidate.shipId,paint};
+    }
+  }
+  return { version: 1, byShip, ...(Object.keys(byHull).length ? { byHull } : {}) };
 }
 
 export function shipPaintFor(appearance: ShipAppearance | null | undefined, id: ShipId): ShipPaint {
@@ -86,7 +113,37 @@ export function repaintShip(
   const byShip = { ...appearance?.byShip };
   if (hasPaint(paint)) byShip[id] = paint;
   else delete byShip[id];
-  return { version: 1, byShip };
+  return { version: 1, byShip, ...(appearance?.byHull ? { byHull: appearance.byHull } : {}) };
+}
+
+/** Read the verified *physical* hull palette first; model styling survives as
+ * a fallback for older savegames, preview catalogues and unowned models.
+ * Passing an arbitrary instance id must NEVER itself imply hull ownership.
+ */
+export function shipPaintForHullV15(
+  appearance: ShipAppearance | null | undefined, id: ShipId,
+  ownedInstanceId: string | null | undefined,
+): ShipPaint {
+  const personal = validShipHullPaintKeyV15(ownedInstanceId)
+    ? appearance?.byHull?.[ownedInstanceId] : undefined;
+  return personal?.shipId === id ? personal.paint : shipPaintFor(appearance,id);
+}
+
+/** Pure cosmetics writer. Only GameClient/ShipHub with a real V161 receipt
+ * should call this with a physical id. No money or ship grants happen here.
+ */
+export function repaintOwnedHullV15(
+  appearance: ShipAppearance | null | undefined, id: ShipId,
+  ownedInstanceId: string, draft: ShipPaint,
+): ShipAppearance | null {
+  if (!isShipId(id) || !shipForId(id).selectable ||
+      !validShipHullPaintKeyV15(ownedInstanceId)) return null;
+  const paint=normalizePaint(draft);
+  if (SHIP_PAINT_ZONES.some(zone => draft[zone] !== null && paint[zone] === null) ||
+      shipPaintMatches(paint,shipPaintForHullV15(appearance,id,ownedInstanceId))) return null;
+  return {version:1,byShip:{...appearance?.byShip},byHull:{
+    ...appearance?.byHull,[ownedInstanceId]:{shipId:id,paint},
+  }};
 }
 
 /** Keep the source relief and alpha while changing the surface colour. */
