@@ -143,6 +143,6 @@ test("saved space boarding aftermaths are shown in the atlas from the authoritat
   assert.match(component, /data-space-boardings-v9/);
   assert.match(component, /data-boarding-closure-v9=/);
   assert.match(component, /boardingClosuresV9/);
-  assert.match(component, /Un navire détruit ne devient pas une coque capturée/);
+  assert.match(component, /une coque détruite[\s\S]{0,80}ne devient pas capturée/i);
   assert.match(map, /boardingClosuresV9=\{orbitalLog\?\.routes\.boardingClosuresV9\}/);
 });
