@@ -193,11 +193,13 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
       !finite(b.sealRequiredSeconds, 0.1, 20)) return false;
     breachIds.add(b.id);
   }
-  if (raw.mission === "return" && breaches.length > 0) return false;
+  // A normal return cannot invent a reactor breach. A *physically* disarmed
+  // return still contains the original damage and any valves already closed.
+  if (raw.mission === "return" && breaches.length > 0 && raw.reactorDisarmedV5 !== true) return false;
   if (raw.reactorDisarmedV5 === true &&
       (raw.mission !== "return" || raw.sabotageArmed || raw.method !== "none" ||
        raw.disarmHoldSecondsV5 !== BOARDING_REACTOR_DISARM_SECONDS_V5 ||
-       breaches.length !== 0 || raw.secondsTotal !== 0 || raw.secondsLeft !== 0)) return false;
+       raw.secondsTotal !== 0 || raw.secondsLeft !== 0)) return false;
   if (raw.reactorDisarmedV5 !== true &&
       raw.mission === "return" && (raw.disarmHoldSecondsV5 ?? 0) !== 0) return false;
   if (raw.mission === "sabotage" && !raw.sabotageArmed &&
