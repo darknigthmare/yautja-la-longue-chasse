@@ -1,6 +1,7 @@
 "use client";
 
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
+import { HUNT_TACTICAL_LABELS_V25, type HuntTacticalOrderV25 } from "./systems/huntTacticalOrdersV25";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
@@ -2110,7 +2111,7 @@ function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinit
   }
 }
 
-type HuntCompanionCommand = 'follow' | 'hold' | 'aid' | 'leave';
+type HuntCompanionCommand = HuntTacticalOrderV25 | 'aid' | 'leave';
 function commandHuntCompanion(state: GameState, id: ExpeditionMemberId, command: HuntCompanionCommand): boolean {
   if (!state.insertion || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished' ||
       state.trophyExtracting || state.dropShip?.phase === 'boarding' || state.dropShip?.phase === 'departure') return false;
@@ -2128,9 +2129,19 @@ function commandHuntCompanion(state: GameState, id: ExpeditionMemberId, command:
     announce(state, `${name} reste sur place. Son rapatriement devra être organisé au vaisseau.`, 5);
   } else {
     if (member.status !== 'active') return false;
+    // Extraction is a PHYSICAL return order, only available in the real
+    // extraction phase. It does not mark a distant hunter as boarded.
+    if (command === 'extract' && state.phase !== 'extraction') return false;
     member.order = command;
     if (command === 'hold') member.velocityX = 0;
-    announce(state, `${name} : ${command === 'follow' ? 'je te suis.' : 'je tiens la position.'}`, 2.2);
+    const meaning:Record<HuntTacticalOrderV25,string> = {
+      follow:'je te suis.',
+      hold:'je tiens la position.',
+      guard:'je couvre ton avancée.',
+      regroup:'je me replie vers toi.',
+      extract:'je rejoins la balise ; embarquement à confirmer.',
+    };
+    announce(state, name + ' : ' + meaning[command], 2.2);
   }
   return true;
 }
@@ -14107,7 +14118,11 @@ export default function HuntCanvas({
           ui.dropShipPhase === 'boarding' || ui.dropShipPhase === 'departure';
         const stateLabel = member.status === 'downed' ? 'À stabiliser' : member.status === 'boarding' ? 'Embarque' :
           member.status === 'extracted' ? 'Évacué' : member.status === 'left-behind' ? 'Laissé sur place' :
-          member.blockedSeconds > 1 ? 'Passage bloqué' : member.order === 'hold' ? 'Tient la position' : 'Te suit';
+          member.blockedSeconds > 1 ? 'Passage bloqué' :
+          member.order === 'hold' ? 'Tient la position' :
+          member.order === 'guard' ? 'Couvre le chasseur' :
+          member.order === 'regroup' ? 'Se regroupe' :
+          member.order === 'extract' ? 'Rejoint la balise' : 'Te suit';
         return <div key={member.id} data-hunt-companion-id={member.id} data-hunt-companion-status={member.status}
           data-hunt-companion-health={member.health} data-hunt-companion-x={member.x} data-hunt-companion-y={member.y}
           data-hunt-companion-order={member.order} style={{ borderLeft: `3px solid ${definition.color}`, paddingLeft: 10 }}>
@@ -14124,6 +14139,16 @@ export default function HuntCanvas({
             <button type="button" style={styles.secondaryButton} disabled={unavailable || member.status !== 'active'}
               aria-label={`${definition.name} : tenir la position`} aria-pressed={member.order === 'hold'}
               onClick={() => dispatchCompanionCommand(member.id, 'hold')}>Tenir</button>
+            {(['guard','regroup','extract'] as const).map(order=>
+              <button key={order} type="button" style={styles.secondaryButton}
+                data-hunt-tactical-order-v25={member.id+':'+order}
+                disabled={unavailable || member.status !== 'active' ||
+                  (order === 'extract' && ui.phase !== 'extraction')}
+                aria-label={definition.name+' : '+HUNT_TACTICAL_LABELS_V25[order]}
+                aria-pressed={member.order===order}
+                onClick={()=>dispatchCompanionCommand(member.id,order)}>
+                {HUNT_TACTICAL_LABELS_V25[order]}
+              </button>)}
             {member.health < member.maxHealth && member.status !== 'left-behind' && <button type="button" style={styles.secondaryButton}
               disabled={unavailable || !member.canAid} onClick={() => dispatchCompanionCommand(member.id, 'aid')}
               aria-label={`Stabiliser ${definition.name} : une charge de médicomp`}>Stabiliser · 1 médicomp</button>}
@@ -14131,6 +14156,10 @@ export default function HuntCanvas({
               aria-label={`Extraire sans ${definition.name} : le laisser sur place`}
               onClick={() => dispatchCompanionCommand(member.id, 'leave')}>Extraire sans lui</button>}
           </div>
+          {member.order === 'extract' && member.status === 'active' && <p data-tactical-extraction-v25={member.id}
+            style={{ margin: '6px 0', fontSize: 12 }}>
+            Repli physique vers la balise : le compagnon ne sera évacué qu'après validation du vrai sas et embarquement.
+          </p>}
           {member.status === 'downed' && <p style={{ margin: '6px 0', fontSize: 12 }}>Rejoins-le sur un appui dégagé et utilise une charge pour le remettre en mouvement.</p>}
           {member.blockedSeconds > 1 && member.status === 'active' && <p style={{ margin: '6px 0', fontSize: 12 }}>Il attend devant l’obstacle. Reviens vers un passage praticable pour le guider.</p>}
           {member.canLeave && <p style={{ margin: '6px 0', fontSize: 12 }}>Partir sans lui le laisse indisponible. Un rapatriement devra être organisé au vaisseau.</p>}
