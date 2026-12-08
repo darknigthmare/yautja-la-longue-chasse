@@ -2,6 +2,8 @@
 
 ## V25 — Couverture, regroupement et extraction de la triade, ordres tactiques physiques
 
+- **[Contrat de plafonnement V25.1](../../app/game/systems/companionCombatBalanceV251.ts)** : les gains de maîtrise terrain V22 et de loyauté V23 prennent le **meilleur** niveau de dégâts (≤+4) plutôt que de s'ajouter ; serment réel +2 séparé, total maximum +6. Le moteur actuel conserve sa puissance V22 ; la PR #281 doit encore être réconciliée avant que sa source V23 soit effectivement raccordée.
+
 - **[Bible des cinq postures et recette V25](triade-ordres-tactiques-physiques-v25.md)** : Suivre, Tenir, Couvrir, Regrouper, Extraction. Le garde passe devant le joueur ; le partenaire en regroupement revient derrière sans engager des patrouilles sans attaque ; l'extraction exige de rejoindre la balise **à pied** avant le vrai embarquement.
 - **[Règles de formation sans état fictif](../../app/game/systems/huntTacticalOrdersV25.ts)** et **[simulation réelle](../../app/game/systems/huntInsertion.ts)** : collisions, obstacles, cadence, fatigue/soins, hostiles réels, line-of-sight et reprise des ordres en checkpoint. Aucun droit de propriété, XP, rang ou statistique offert.
 - **[Commandes dans la chasse](../../app/game/HuntCanvas.tsx)** : trois boutons individuels supplémentaires, statuts et refus explicites hors de la phase extraction ; Suivre/Tenir/Stabiliser/Abandon préexistants inchangés.
