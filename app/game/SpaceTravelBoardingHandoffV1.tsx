@@ -10,7 +10,7 @@ import { spaceTravelBoardingLaunchV1, type SpaceTravelContactV1 } from "./system
 
 /** The hunter and settings the on-foot boarding needs, taken from the campaign save by the owner. */
 export type SpaceTravelBoardingHunterV1 = Pick<ShipBoardingV1Props, "loadout" | "inventory" | "appearance" | "difficulty"
-  | "controlBindings" | "huntAccessibility" | "reducedGore" | "screenShake" | "highContrastVision" | "onSound" | "playerShipId">;
+  | "controlBindings" | "huntAccessibility" | "reducedGore" | "screenShake" | "highContrastVision" | "onSound" | "playerShipId" | "boardingCrewCandidatesV6">;
 
 /**
  * Hand-off from a space-route contact to the on-foot boarding: boarding a ship
@@ -52,6 +52,7 @@ export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComple
   return <div data-space-travel-boarding={contact.direction} data-contact-id={contact.contactId}
     style={{ position: "fixed", inset: 0, zIndex: 2147483000, overflow: "auto", background: "#05080a" }}>
     <ShipBoardingV1 {...spaceTravelBoardingLaunchV1(contact)} {...hunter}
+      boardingRunIdV6={"boarding-v6:" + contact.tripId + ":" + contact.contactId}
       resume={restored} onEscapeCheckpoint={onCheckpoint}
       onComplete={onComplete} onExit={onExit} />
   </div>;
