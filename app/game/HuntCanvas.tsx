@@ -3803,6 +3803,13 @@ function resultFor(
           // These exact survivors remain where the hunt left them. The V3
           // return engine may present these opponents as checkpoint contacts;
           // it must NOT respawn a dead enemy or award a second trophy.
+          boardingWorldHazardsV5: state.world.hazards.map(hazard => ({
+            id: hazard.id, kind: hazard.kind,
+            x: hazard.x, y: hazard.y, width: hazard.width, height: hazard.height,
+            damagePerSecond: hazard.damagePerSecond,
+            cycle: hazard.cycle ? { ...hazard.cycle } : null,
+          })),
+          boardingHazardElapsedV5: state.elapsed,
           boardingHostilesV3: state.enemies
             .filter(enemy => enemy.active && enemy.alive && !enemy.boss && enemy.health > 0)
             .map(enemy => ({
