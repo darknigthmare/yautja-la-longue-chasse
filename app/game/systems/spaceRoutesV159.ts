@@ -212,6 +212,25 @@ export interface SpaceTripV159 {
   /** STATE5-20 appareil embarqué et accord du poste W3-S18 le cas échéant. */
   manifest: { shipId: ShipId; w3S18Passage?: W3S18PassageAgreementV159 };
   legsTotal: number; legsDone: number; incident: SpaceTripIncidentV159 | null;
+  /** SYS-02 : retrait en cours sur la route V159 déjà engagée ; aucun second voyage. */
+  returnV1?: SpaceRouteReturnV1;
+}
+/** Les crans sont des unités de pilotage de jeu et NON des vitesses ou distances canoniques. */
+export interface SpaceRouteReturnV1 {
+  version: 1;
+  startedFromLeg: number;
+  legsRecovered: number;
+  phase: 'align' | 'burn' | 'brake';
+  lateral: number;
+  speed: 0 | 1 | 2;
+  setbacks: number;
+}
+/** Un retour n'est PAS une arrivée à la destination initialement réservée. */
+export interface SpaceRouteRetreatRecordV1 {
+  tripId: string; routeId: string;
+  originSystemId: string; avoidedSystemId: string; shipId: ShipId;
+  outcome: 'cancelled-before-movement' | 'returned-under-own-power';
+  legsRecovered: number; setbacks: number;
 }
 export interface SpaceIncidentRecordV159 { tripId: string; incidentId: SpaceIncidentIdV159; option: 0 | 1; delayLegs: number }
 export interface SpaceArrivalRecordV159 {
@@ -227,6 +246,8 @@ export interface SpaceRoutesStateV159 {
   trip: SpaceTripV159 | null;
   incidentLog: SpaceIncidentRecordV159[];
   arrivals: SpaceArrivalRecordV159[];
+  /** SYS-02 : sorties avortées, gardées distinctes des arrivées et sans prime. */
+  retreatLogV1?: SpaceRouteRetreatRecordV1[];
   /** Explicit approval for the next departure from the real W3-S18 post. */
   w3S18Passage?: W3S18PassageAgreementV159;
   orbitalSignals?: OrbitalSignalReceiptV175[];
@@ -267,6 +288,8 @@ const record = (value: unknown): value is Record<string, unknown> =>
 const exact = (value: Record<string, unknown>, keys: readonly string[]) =>
   Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 const count = (value: unknown, max = 10_000): value is number => Number.isSafeInteger(value) && Number(value) >= 0 && Number(value) <= max;
+const lateralOffset = (value: unknown): value is number => Number.isSafeInteger(value) && Number(value) >= -2 && Number(value) <= 2;
+const RETURN_PHASES = ['align', 'burn', 'brake'] as const;
 const knownSystem = (value: unknown): value is string => typeof value === 'string' && SYSTEM_NAMES.has(value);
 const delayOf = (incidentId: string, option: 0 | 1) => PROPOSED_INCIDENT_PROFILE_V159[incidentId]?.delayLegs[option] ?? 0;
 
@@ -294,7 +317,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   if (record(raw) && typeof raw.version === 'number' && raw.version > SPACE_ROUTES_V159_VERSION) return { status: 'future-version', state: null };
   const invalid = { status: 'invalid-save' as const, state: null };
   if (!record(raw) || !optionalPassageKeys(raw, ['version', 'ownerCreatedAt', 'tripSequence', 'location', 'currentSystemId', 'trip', 'incidentLog', 'arrivals',
-        ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : [])]) ||
+        ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : []),
+        ...(Object.hasOwn(raw, 'retreatLogV1') ? ['retreatLogV1'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
@@ -310,7 +334,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   let trip: SpaceTripV159 | null = null;
   if (raw.trip !== null) {
     const t = raw.trip;
-    if (!record(t) || !exact(t, ['tripId', 'routeId', 'fromSystemId', 'toSystemId', 'manifest', 'legsTotal', 'legsDone', 'incident']) ||
+    if (!record(t) || !exact(t, ['tripId', 'routeId', 'fromSystemId', 'toSystemId', 'manifest', 'legsTotal', 'legsDone', 'incident',
+          ...(Object.hasOwn(t, 'returnV1') ? ['returnV1'] : [])]) ||
         t.tripId !== spaceTripIdV159(sequence) || sequence === 0) return invalid;
     const entry = spaceRouteV159(t.routeId);
     if (!entry || !knownSystem(t.fromSystemId) || !entry.systems.includes(t.fromSystemId) ||
@@ -334,9 +359,27 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     if (incident && incident.option === null && Number(t.legsDone) > incident.atLeg) return invalid;
     // The last leg is only held open by the incident met on it (answered or not); otherwise arrival happened.
     if (Number(t.legsDone) === Number(t.legsTotal) && incident?.atLeg !== Number(t.legsDone)) return invalid;
+    let returnV1: SpaceRouteReturnV1 | null = null;
+    if (Object.hasOwn(t, 'returnV1')) {
+      const back = t.returnV1;
+      if (!record(back) || !exact(back, ['version', 'startedFromLeg', 'legsRecovered', 'phase', 'lateral', 'speed', 'setbacks']) ||
+        back.version !== 1 || !count(back.startedFromLeg, Number(t.legsTotal)) || back.startedFromLeg === 0 ||
+        back.startedFromLeg !== t.legsDone || !count(back.legsRecovered, Number(back.startedFromLeg)) ||
+        !RETURN_PHASES.includes(back.phase as SpaceRouteReturnV1['phase']) ||
+        !lateralOffset(back.lateral) || !count(back.speed, 2) || !count(back.setbacks) ||
+        (back.phase === 'align' && (back.speed !== 0 || back.legsRecovered === back.startedFromLeg)) ||
+        (back.phase === 'burn' && (back.lateral !== 0 || back.legsRecovered === back.startedFromLeg)) ||
+        (back.phase === 'brake' && (back.lateral !== 0 || back.legsRecovered !== back.startedFromLeg || back.speed > 1)) ||
+        (incident?.option === null && incident && incident.atLeg === back.startedFromLeg)) return invalid;
+      returnV1 = { version: 1, startedFromLeg: Number(back.startedFromLeg),
+        legsRecovered: Number(back.legsRecovered), phase: back.phase as SpaceRouteReturnV1['phase'],
+        lateral: Number(back.lateral), speed: back.speed as SpaceRouteReturnV1['speed'],
+        setbacks: Number(back.setbacks) };
+    }
     trip = { tripId: t.tripId, routeId: entry.id, fromSystemId: t.fromSystemId, toSystemId: t.toSystemId,
       manifest: { shipId: t.manifest.shipId, ...(passage ? { w3S18Passage: passage } : {}) },
-      legsTotal: Number(t.legsTotal), legsDone: Number(t.legsDone), incident };
+      legsTotal: Number(t.legsTotal), legsDone: Number(t.legsDone), incident,
+      ...(returnV1 ? { returnV1 } : {}) };
   }
   // Location (STATE5-18) must agree with the trip.
   const l = raw.location;
@@ -368,13 +411,37 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     arrivals.push({ tripId: entry.tripId, routeId: known.id, fromSystemId: entry.fromSystemId, toSystemId: entry.toSystemId,
       legs: Number(entry.legs), ...(passage ? { w3S18Passage: passage } : {}) });
   }
+  const retreatLogV1: SpaceRouteRetreatRecordV1[] = [];
+  if (Object.hasOwn(raw, 'retreatLogV1')) {
+    if (!Array.isArray(raw.retreatLogV1) || raw.retreatLogV1.length > LOG_LIMIT) return invalid;
+    for (const value of raw.retreatLogV1) {
+      const route = record(value) ? spaceRouteV159(value.routeId) : null;
+      if (!record(value) || !exact(value, ['tripId', 'routeId', 'originSystemId', 'avoidedSystemId', 'shipId',
+        'outcome', 'legsRecovered', 'setbacks']) || !tripIdValid(value.tripId) || !route ||
+        !route.systems.includes(String(value.originSystemId)) ||
+        value.avoidedSystemId !== otherEnd(route, String(value.originSystemId)) || !isShipId(value.shipId) ||
+        !['cancelled-before-movement', 'returned-under-own-power'].includes(String(value.outcome)) ||
+        !count(value.legsRecovered, 64) || !count(value.setbacks) ||
+        (value.outcome === 'cancelled-before-movement' && (value.legsRecovered !== 0 || value.setbacks !== 0)) ||
+        (value.outcome === 'returned-under-own-power' && value.legsRecovered === 0) ||
+        value.tripId === trip?.tripId || retreatLogV1.some(item => item.tripId === value.tripId) ||
+        arrivals.some(item => item.tripId === value.tripId)) return invalid;
+      retreatLogV1.push({
+        tripId: String(value.tripId), routeId: route.id, originSystemId: String(value.originSystemId),
+        avoidedSystemId: String(value.avoidedSystemId), shipId: value.shipId as ShipId,
+        outcome: value.outcome as SpaceRouteRetreatRecordV1['outcome'],
+        legsRecovered: Number(value.legsRecovered), setbacks: Number(value.setbacks),
+      });
+    }
+  }
   // A resolved incident of the active trip is logged exactly once.
   if (trip?.incident?.option !== null && trip?.incident && !incidentLog.some(item =>
     item.tripId === trip!.tripId && item.incidentId === trip!.incident!.incidentId && item.option === trip!.incident!.option)) return invalid;
   if (trip && (trip.incident?.option ?? null) === null && incidentLog.some(item => item.tripId === trip!.tripId)) return invalid;
   return { status: 'valid', state: {
     version: 1, ownerCreatedAt, tripSequence: sequence, location, currentSystemId: raw.currentSystemId,
-    trip, incidentLog, arrivals, ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
+    trip, incidentLog, arrivals, ...(Object.hasOwn(raw, 'retreatLogV1') ? { retreatLogV1 } : {}),
+    ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
   } };
 }
 export const normalizeSpaceRoutesV159 = (raw: unknown, ownerCreatedAt: string) =>
@@ -424,17 +491,19 @@ export type SpaceRoutesActionV159 =
   | { kind: 'w3-authorize' | 'w3-engage'; routeId: string; post: W3S18RoutePost }
   | { kind: 'advance' }
   | { kind: 'choose'; option: 0 | 1 }
+  | { kind: 'cancel-before-movement' | 'begin-return' | 'return-align' | 'return-burn' | 'return-dock' }
+  | { kind: 'return-steer' | 'return-throttle'; direction: -1 | 1 }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
-  arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159;
+  arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159; withdrawnTo?: string;
 }
 export interface SpaceRoutesContextV159 { ownerCreatedAt: string; ship: SpacePersonalShipV159 }
 
 /** L’incident attend une réponse à cette étape : le trajet ne peut pas continuer. */
 export function pendingSpaceIncidentV159(state: SpaceRoutesStateV159 | null): SpaceIncidentV159 | null {
   const incident = state?.trip?.incident;
-  if (!incident || incident.option !== null || state!.trip!.legsDone < incident.atLeg) return null;
+  if (state?.trip?.returnV1 || !incident || incident.option !== null || state!.trip!.legsDone < incident.atLeg) return null;
   return spaceIncidentV159(incident.incidentId);
 }
 
@@ -443,6 +512,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   const deny = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: inspected.state, message });
   if (inspected.status === 'future-version') return deny('Carnet de route d’une version future : il est conservé sans modification.');
   if (inspected.status === 'invalid-save') return deny('Carnet de route illisible : il est conservé sans modification.');
+  if (!action || typeof action !== 'object' || !('kind' in action) || typeof action.kind !== 'string')
+    return deny('Commande de route illisible.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
 
   if (action.kind === 'orbital-act') {
@@ -498,6 +569,87 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   const trip = state.trip;
   if (!trip) return deny('Aucun voyage engagé.');
 
+  // SYS-02 R1B — une route engagée se retire par ses segments parcourus.
+  // Pas d'arrivée à la destination initiale, pas de prime et pas de nouveau voyage.
+  const returnLog = (outcome: SpaceRouteRetreatRecordV1['outcome'], legsRecovered: number, setbacks: number) => {
+    const record: SpaceRouteRetreatRecordV1 = {
+      tripId: trip.tripId, routeId: trip.routeId, originSystemId: trip.fromSystemId,
+      avoidedSystemId: trip.toSystemId, shipId: trip.manifest.shipId, outcome, legsRecovered, setbacks,
+    };
+    state.retreatLogV1 = [...(state.retreatLogV1 ?? []), record].slice(-LOG_LIMIT);
+    state.currentSystemId = trip.fromSystemId;
+    state.location = { kind: 'system', systemId: trip.fromSystemId };
+    state.trip = null;
+  };
+  if (action.kind === 'cancel-before-movement') {
+    if (context.ship.docked || trip.returnV1 || trip.legsDone !== 0)
+      return deny('Annulation impossible : la coque doit être libre et aucun segment ne doit avoir été parcouru.');
+    returnLog('cancelled-before-movement', 0, 0);
+    return { accepted: true, changed: true, state, withdrawnTo: trip.fromSystemId,
+      message: 'Route annulée avant le premier mouvement. Aucun système n’a été atteint et aucun butin attribué.' };
+  }
+  if (action.kind === 'begin-return') {
+    if (context.ship.docked) return deny('Le vaisseau est immobilisé au Clan Ship.');
+    if (trip.returnV1) return deny('La manœuvre de repli est déjà engagée : terminez le retour.');
+    if (trip.legsDone === 0) return deny('Aucun segment parcouru : annulez la route avant le mouvement.');
+    if (pendingSpaceIncidentV159(state)) return deny('Résolvez d’abord l’incident rencontré avant de pouvoir vous retirer.');
+    trip.returnV1 = { version: 1, startedFromLeg: trip.legsDone, legsRecovered: 0,
+      phase: 'align', lateral: 1, speed: 0, setbacks: 0 };
+    return { accepted: true, changed: true, state,
+      message: `Repli engagé sur ${trip.legsDone} segment(s) déjà parcouru(s). Orientez la coque vers la balise de retour.` };
+  }
+  if (action.kind === 'return-align' || action.kind === 'return-steer' ||
+      action.kind === 'return-throttle' || action.kind === 'return-burn' || action.kind === 'return-dock') {
+    if (context.ship.docked) return deny('Désamarrez le vaisseau du Clan Ship avant toute manœuvre.');
+    const back = trip.returnV1;
+    if (!back) return deny('Aucun repli piloté en cours sur cette route.');
+    if (action.kind === 'return-steer') {
+      if (back.phase !== 'align' || (action.direction !== -1 && action.direction !== 1))
+        return deny('La correction latérale exige la phase d’alignement et une direction valide.');
+      const next = Math.max(-2, Math.min(2, back.lateral + action.direction));
+      if (next === back.lateral) return deny('Butée latérale atteinte.');
+      back.lateral = next;
+      return { accepted: true, changed: true, state, message: `Écart balise : ${next}.` };
+    }
+    if (action.kind === 'return-align') {
+      if (back.phase !== 'align' || back.lateral !== 0) return deny('Réalignez la coque sur la balise avant d’engager la poussée.');
+      back.phase = 'burn';
+      return { accepted: true, changed: true, state, message: 'Axe confirmé : module de poussée de retour disponible.' };
+    }
+    if (action.kind === 'return-throttle') {
+      if (!['burn', 'brake'].includes(back.phase) || (action.direction !== -1 && action.direction !== 1))
+        return deny('Commande de vitesse indisponible à cette phase.');
+      const upper = back.phase === 'brake' ? 1 : 2;
+      const next = Math.max(0, Math.min(upper, back.speed + action.direction)) as SpaceRouteReturnV1['speed'];
+      if (next === back.speed) return deny('Le cran de vitesse est déjà en butée.');
+      back.speed = next;
+      return { accepted: true, changed: true, state, message: `Poussée du repli : ${next}/2.` };
+    }
+    if (action.kind === 'return-burn') {
+      if (back.phase !== 'burn' || back.speed === 0) return deny('Alignez puis engagez un cran de poussée avant d’avancer.');
+      if (back.speed > 1) {
+        back.speed = 0;
+        back.lateral = 1;
+        back.phase = 'align';
+        back.setbacks += 1;
+        return { accepted: true, changed: true, state,
+          message: 'Fermeture trop rapide : écart de sécurité, retour au repère. Aucun segment récupéré.' };
+      }
+      back.legsRecovered += 1;
+      back.speed = back.legsRecovered === back.startedFromLeg ? 1 : 0;
+      back.lateral = back.legsRecovered === back.startedFromLeg ? 0 : (back.legsRecovered % 2 ? -1 : 1);
+      back.phase = back.legsRecovered === back.startedFromLeg ? 'brake' : 'align';
+      return { accepted: true, changed: true, state,
+        message: back.phase === 'brake' ? 'Point d’origine en vue : freinage et confirmation du quai nécessaires.' :
+          `Segment de retour ${back.legsRecovered}/${back.startedFromLeg} traversé : réalignez la balise suivante.` };
+    }
+    if (back.phase !== 'brake' || back.speed !== 0 || back.legsRecovered !== back.startedFromLeg)
+      return deny('Freinez à vitesse nulle au point d’origine avant de valider le retour.');
+    returnLog('returned-under-own-power', back.legsRecovered, back.setbacks);
+    return { accepted: true, changed: true, state, withdrawnTo: trip.fromSystemId,
+      message: `Retour confirmé à ${spaceSystemNameV159(trip.fromSystemId)}. La destination n’a pas été atteinte ; les rencontres et pertes déjà enregistrées subsistent.` };
+  }
+
   if (action.kind === 'choose') {
     const incident = pendingSpaceIncidentV159(state);
     if (!incident || !trip.incident) return deny('Aucun incident n’attend de réponse à cette étape.');
@@ -512,6 +664,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   }
 
   // advance
+  if (action.kind !== 'advance') return deny('Ordre de route inconnu.');
+  if (trip.returnV1) return deny('Repli engagé : utilisez le poste de pilotage du retour, sans sauter les segments.');
   if (context.ship.docked) return deny(context.ship.reason ?? 'Le vaisseau personnel est amarré au Clan Ship.');
   const legacy = spaceLegacyTripV159(state, context.ship);
   if (pendingSpaceIncidentV159(state)) return deny('Un incident attend ton choix avant de poursuivre la route.');
