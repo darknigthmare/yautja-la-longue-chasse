@@ -23,6 +23,7 @@ const bundle = await build({
     export { effectiveWeaponStats } from "./app/game/systems/arsenal.ts";
     export { stepHuntPlasmaLock } from "./app/game/systems/huntPlasmaTargeting.ts";
     export * from "./app/game/producedArsenal.ts";
+    export * from "./app/game/hunterGoldenAngelScabbardV252.ts";
     export * from "./app/game/userHunterVariants.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/hunterNativeAccessories.ts";

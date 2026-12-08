@@ -1,6 +1,6 @@
 /** Presentation coordinates only. These sockets never move the simulation or change its collisions. */
 import mountTuning from './data/homeworldTraversalSaddlesV246.json';
-import profileTuning from './data/homeworldTraversalProfilesV251.json';
+import { traversalTransportProfileV252 } from './homeworldTraversalProfilesV252';
 import { mobilityDefinition } from './systems/mobility/catalogue';
 import { mountedHunterContactOffsets, solveMountedHunterPose, type MountedHunterPose } from './hunterMountedPose';
 import { multiplyAffine, solveHunterRig, transformPoint, type HunterRigBoneId } from './hunterRig';
@@ -35,14 +35,8 @@ export function traversalTransportArtV246(modelId: string, mode: 'vehicle' | 'mo
   if (!definition || (mode === 'mount') !== (definition.kind === 'mount')) return null;
   const native = NATIVE_TRANSPORTS[modelId];
   if (native && (mode === 'mount') === (modelId === 'kha_rha')) return native;
-  const profile = profileTuning.profiles.find(item => item.id === modelId && item.kind === mode);
-  if (profile) {
-    const point = ([x, y]: readonly number[]): Vec => ({ x: x / profile.sourceDimensions[0], y: y / profile.sourceDimensions[1] });
-    return { src: profile.src, mode: 'profile', width: profile.width, height: 110,
-      saddle: point(profile.station), hands: profile.hands.map(point) as [Vec, Vec], feet: profile.feet.map(point) as [Vec, Vec],
-      posture: profile.posture === 'standing' ? 'standing' : 'seated', foreground: profile.foreground.map(polygon => polygon.map(point)),
-      footY: profile.footY, facesRight: profile.facesRight, calibration: 'profile-sockets' };
-  }
+  const profile = traversalTransportProfileV252(modelId, mode);
+  if (profile) return profile;
   const src = mode === 'mount' ? (mountTuning.sprites as Record<string, string>)[modelId] : definition.previewPath;
   if (!src) return null;
   const saddle = (mountTuning.saddles as Record<string, Saddle>)[modelId];

@@ -25,7 +25,9 @@
   padding: .55rem;
   font: inherit;
 }
-.counter { margin: 1rem 0 .5rem; font-size: .88rem; color: #bdd0c8; }
+.counter { margin: 1rem 0 .5rem; font-size: .88rem; color: #bdd0c8; scroll-margin-block-start: 1rem; font-variant-numeric: tabular-nums; }
+.counter:focus { outline: none; }
+.counter:focus-visible { outline: 2px solid #b7f0c8; outline-offset: 2px; }
 .items {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
@@ -53,7 +55,7 @@
   color: #cad5c9;
 }
 .actions { margin-top: auto; padding-top: .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.actions button, .more {
+.actions button, .pagination button {
   border: 1px solid #96ba9f;
   border-radius: .3rem;
   padding: .45rem .65rem;
@@ -64,8 +66,11 @@
 }
 .actions button:disabled { background: #38413b; opacity: .8; cursor: default; }
 .actions a { color: #b3e5c6; font-size: .85rem; text-decoration: underline; text-underline-offset: 2px; }
-.more { margin-top: 1rem; width: 100%; }
-.filters :is(input,select):focus-visible, .actions :is(button,a):focus-visible, .more:focus-visible {
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-block: 1rem; }
+.pagination span { font-size: .85rem; color: #cadacc; font-variant-numeric: tabular-nums; }
+.pagination button { min-height: 44px; }
+.pagination button:disabled { opacity: .5; cursor: default; }
+.filters :is(input,select):focus-visible, .actions :is(button,a):focus-visible, .pagination button:focus-visible {
   outline: 2px solid #b7f0c8;
   outline-offset: 3px;
 }

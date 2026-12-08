@@ -51,13 +51,15 @@ function card(markup, id) {
   return result[0];
 }
 
-test("the actual arsenal section exposes every logical model once with its native default image", () => {
+test("the actual arsenal section initially mounts twelve models with native defaults and bounded navigation", () => {
   const markup = renderToStaticMarkup(createElement(m.ProducedArsenalSection, {
     save: saveFixture(), onEquip: () => true,
   }));
-  assert.equal([...markup.matchAll(/data-produced-arsenal="/g)].length, m.PRODUCED_ARSENAL.length);
+  assert.equal([...markup.matchAll(/data-produced-arsenal="/g)].length, 12);
+  assert.match(markup, /data-gallery-page="1" data-gallery-page-size="12"/);
+  assert.match(markup, /Pages des armes produites/);
   assert.ok(m.PRODUCED_ARSENAL.some(entry => entry.id === "warrior-flail-neca"));
-  for (const entry of m.PRODUCED_ARSENAL) {
+  for (const entry of m.PRODUCED_ARSENAL.slice(0, 12)) {
     const body = card(markup, entry.id);
     const visual = m.producedArsenalEntryVisual(entry);
     assert.ok(body.includes(`src="${visual.src}"`), entry.id);
@@ -65,12 +67,9 @@ test("the actual arsenal section exposes every logical model once with its nativ
     assert.equal([...body.matchAll(/aria-label="Équiper /g)].length, 1, entry.id);
   }
   assert.match(card(markup, "alpha-wrist-blades"), /Seconde lame/);
-  assert.match(card(markup, "emissary-neca-rifle"), /Autre face/);
-  assert.match(card(markup, "kwei-combi-sword-neca"), /Replié/);
-  assert.match(card(markup, "kwei-combi-sword-neca"), /Déployé/);
-  assert.match(card(markup, "dek-whip-neca"), /Enroulé/);
-  assert.match(card(markup, "dek-whip-neca"), /Déployé/);
-  assert.match(card(markup, "feral-combistick"), /Pièce détachée/);
+  // Later models and inspection views are reached by real page/filter actions
+  // in qa-bounded-gallery-v252.mjs; SSR must not retain their image elements.
+  for (const entry of m.PRODUCED_ARSENAL.slice(12)) assert.ok(!markup.includes(`data-produced-arsenal="${entry.id}"`));
 });
 
 test("Feral's separated blade is available for inspection but never replaces the complete equipped weapon", () => {
@@ -114,7 +113,9 @@ test("each equipped model is present in the real hunter DOM, including paired bl
     assert.deepEqual(producedImages(markup).sort(), expected, entry.id);
     assert.doesNotMatch(markup, /(?:matrix|left|top|width|height)[^"<]*(?:NaN|Infinity)/, entry.id);
     const section = renderToStaticMarkup(createElement(m.ProducedArsenalSection, { save, onEquip: () => true }));
-    assert.match(card(section, entry.id), /disabled="">Équipé<\/button>/, entry.id);
+    assert.equal([...section.matchAll(/data-produced-arsenal="/g)].length, 12);
+    if (m.PRODUCED_ARSENAL.indexOf(entry) < 12) assert.match(card(section, entry.id), /disabled="">Équipé<\/button>/, entry.id);
+    else assert.ok(!section.includes(`data-produced-arsenal="${entry.id}"`), "equipped models do not mount a hidden extra card");
   }
 });
 

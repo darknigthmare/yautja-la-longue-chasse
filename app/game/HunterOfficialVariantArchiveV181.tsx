@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import { hunterMorphologyProfileV185, hunterPartMatchesMorphologyV185 } from "./hunterMorphologyProfilesV185";
 import {
@@ -103,6 +103,8 @@ export interface HunterOfficialVariantArchivePropsV181 {
   disabled?: boolean;
 }
 
+const PAGE_SIZE_V252 = 12;
+
 /**
  * Named official variants are not silently passed off as finished 1:1 sprites:
  * every choice displays provenance, actual visual readiness and an action that
@@ -123,7 +125,15 @@ export default function HunterOfficialVariantArchiveV181({
     ? HUNTER_OFFICIAL_VARIANTS_V181.filter(item =>
       hunterPartMatchesMorphologyV185(item, selectedProfileV185.id)).length
     : 0;
-  const [limit, setLimit] = useState(18);
+  const [page, setPage] = useState(0);
+  const effectiveProfileV252 = onlyMorphologyV185 ? selectedProfileV185?.id ?? null : null;
+  const [previousEffectiveProfileV252, setPreviousEffectiveProfileV252] = useState(effectiveProfileV252);
+  if (previousEffectiveProfileV252 !== effectiveProfileV252) {
+    // Reset the stored page too: clamping alone can revive an old page on return.
+    setPreviousEffectiveProfileV252(effectiveProfileV252);
+    setPage(0);
+  }
+  const resultsHeading = useRef<HTMLParagraphElement>(null);
 
   const filtered = useMemo(() => {
     const query = search.toLocaleLowerCase("fr").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
@@ -155,10 +165,25 @@ export default function HunterOfficialVariantArchiveV181({
   const modularCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => hunterOfficialModularPartV250(entry.id)).length;
   const arsenalCount = HUNTER_OFFICIAL_VARIANTS_V181.filter(entry => !hunterOfficialModularPartV250(entry.id)
     && hunterOfficialArsenalLinksV251(entry.id).length).length;
-  const resetPage = () => setLimit(18);
+  const resetPage = () => setPage(0);
+  const pages = Math.ceil(filtered.length / PAGE_SIZE_V252);
+  const currentPage = Math.min(page, Math.max(0, pages - 1));
+  const start = currentPage * PAGE_SIZE_V252;
+  const shown = filtered.slice(start, start + PAGE_SIZE_V252);
+  const changePage = (next: number) => {
+    setPage(next);
+    resultsHeading.current?.focus({ preventScroll: true });
+    resultsHeading.current?.scrollIntoView({ block: "start" });
+  };
+  const pagination = (position: "top" | "bottom") => pages > 1 && <nav className={styles.pagination}
+    aria-label={`Pages des références officielles${position === "bottom" ? " — bas de liste" : ""}`}>
+    <button type="button" disabled={currentPage === 0} onClick={() => changePage(currentPage - 1)}>Page précédente</button>
+    <span>Page {currentPage + 1} sur {pages}</span>
+    <button type="button" disabled={currentPage + 1 >= pages} onClick={() => changePage(currentPage + 1)}>Page suivante</button>
+  </nav>;
 
   return <section className={styles.archive} aria-label="Archives officielles des pièces Yautja"
-    data-hunter-official-parts-v181>
+    data-hunter-official-parts-v181 data-gallery-page={currentPage + 1} data-gallery-page-size={PAGE_SIZE_V252}>
     <h2>Archives officielles de personnalisation</h2>
     <p className={styles.intro}>
       Films, jeux et figurines : les références documentées sont regroupées par partie du corps.
@@ -247,10 +272,13 @@ export default function HunterOfficialVariantArchiveV181({
         ? "Pièces du profil : " + selectedProfileV185.label + " (" + availableProfilePartsV185 + " fiches source)"
         : "Sélectionner d’abord un profil morphologique dans l’atelier"}</span>
     </label>
-    <p className={styles.counter}>{filtered.length} résultats · {Math.min(limit, filtered.length)} affichés</p>
+    <p ref={resultsHeading} tabIndex={-1} className={styles.counter} aria-live="polite" data-gallery-range-v252>
+      {filtered.length ? `Références ${start + 1} à ${start + shown.length} sur ${filtered.length}` : "Aucune référence à afficher"}
+    </p>
+    {pagination("top")}
     {filtered.length === 0 && <p>Aucune pièce pour ces filtres. Essaie une autre source ou une autre partie.</p>}
     <div className={styles.items}>
-      {filtered.slice(0, limit).map(item => {
+      {shown.map(item => {
         const selected = appearance.officialSelectionsV181?.[item.slot] === item.id;
         const modular = hunterOfficialModularPartV250(item.id);
         const arsenal = hunterOfficialArsenalLinksV251(item.id);
@@ -307,9 +335,6 @@ export default function HunterOfficialVariantArchiveV181({
         </article>;
       })}
     </div>
-    {filtered.length > limit && <button type="button" className={styles.more}
-      onClick={() => setLimit(current => current + 24)}>
-      Voir les {Math.min(24, filtered.length - limit)} références suivantes
-    </button>}
+    {pagination("bottom")}
   </section>;
 }

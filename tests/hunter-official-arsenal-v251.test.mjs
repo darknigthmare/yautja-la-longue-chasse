@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readPublicAssetV252 } from "../scripts/lib/read-public-asset-v252.mjs";
 import { build } from "esbuild";
 import sharp from "sharp";
 
@@ -21,20 +21,26 @@ const api = await import("data:text/javascript;base64," + Buffer.from(outputFile
 const linked = api.references.filter(reference => api.hunterOfficialArsenalLinksV251(reference.id).length);
 const warriorId = "arme-necaother-warrior-fleau-et-hache-neca";
 
-test("43 historical references expose exact principal images registered for real equipment", () => {
-  assert.equal(linked.length, 43);
+test("44 historical references expose exact registered equipment or the explicitly mounted Golden Angel sheath", () => {
+  assert.equal(linked.length, 44);
   const hashes = new Set();
   for (const reference of linked) {
     assert.equal(reference.integration, "reference-a-illustrer", "historical source records stay unchanged");
     for (const link of api.hunterOfficialArsenalLinksV251(reference.id)) {
       assert.ok(link.entry.referenceIds.includes(reference.id));
-      assert.ok(link.visuals.some(visual => visual.role === "main"));
+      assert.ok(link.carriedAccessory === "scabbard" || link.visuals.some(visual => visual.role === "main"));
+      if (link.carriedAccessory) {
+        assert.equal(reference.id, "v182-golden-dos-ornement-golden-angel-fourreau-dorsal");
+        assert.equal(link.entry.id, "golden-angel-sword");
+        assert.deepEqual(link.visuals.map(visual => visual.id), ["golden-angel-back-scabbard"]);
+      }
       for (const visual of link.visuals) {
         assert.ok(visual.referenceIds.includes(reference.id));
-        assert.ok(["main", "paired"].includes(visual.role));
+        assert.ok((link.carriedAccessory === "scabbard" ? ["sheath"] : ["main", "paired"]).includes(visual.role));
         if (hashes.has(visual.id)) continue;
         hashes.add(visual.id);
-        const bytes = readFileSync(root + "public" + visual.src);
+        const bytes = readPublicAssetV252(root, visual.src);
+        assert.ok(bytes, visual.src);
         assert.equal(bytes.subarray(1, 4).toString(), "PNG");
         assert.equal(createHash("sha256").update(bytes).digest("hex"), visual.sha256, visual.id);
       }
@@ -92,9 +98,8 @@ test("a source-only action and invalid cross-source models never choose a first 
   assert.strictEqual(api.applyHunterOfficialVariantV181(before, "not-an-official-reference", "warrior-flail-neca"), before);
 });
 
-test("a separate sheath is not promoted to a playable primary model", () => {
+test("an unregistered sheath is not promoted by its role alone", () => {
   for (const referenceId of [
-    "v182-golden-dos-ornement-golden-angel-fourreau-dorsal",
     "v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee",
   ]) assert.deepEqual(api.hunterOfficialArsenalLinksV251(referenceId), []);
   for (const invalid of [undefined, null, "Warrior", "flail", "hornhead-champion-sword-neca"]) {
@@ -131,7 +136,7 @@ test("the explicit Emissary #2 appearance preserves the historical #1 default an
 test("the Emissary #2 grip and launch point lie on the inspected retained source pixels", async () => {
   const [link] = api.hunterOfficialArsenalLinksV251("v183-emissary2-arme-emissary-2-rifle");
   const visual = link.visuals[0];
-  const { data, info } = await sharp(root + "public" + visual.src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(readPublicAssetV252(root, visual.src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   for (const point of [visual.pivot, visual.muzzle]) {
     const offset = (point.y * info.width + point.x) * info.channels;
     assert.ok(data[offset + 3] >= 128, `Registered point must be on the actual weapon: ${JSON.stringify(point)}`);
@@ -168,16 +173,16 @@ test("selecting a locked family's art does not bypass the existing campaign equi
   assert.deepEqual(result.save.loadout, locked.loadout);
 });
 
-test("coverage counts each arsenal reference once, retaining five unattached fixed studies and 252 outstanding records", () => {
+test("coverage counts each arsenal reference once, retaining five unattached fixed studies and 251 outstanding records", () => {
   const rows = api.hunterCustomizationCoverageV249();
   const total = key => rows.reduce((sum, row) => sum + row[key], 0);
   assert.equal(total("referenceCount"), 406);
-  assert.equal(total("arsenalReferenceCount"), 43);
+  assert.equal(total("arsenalReferenceCount"), 44);
   assert.equal(total("modularReferenceCount"), 6);
   assert.equal(total("runtimeModuleCount"), 72);
-  assert.equal(total("referenceOnlyCount"), 257);
+  assert.equal(total("referenceOnlyCount"), 256);
   assert.equal(total("producedStudyCount"), 5);
-  assert.equal(total("missingArtCount"), 252);
+  assert.equal(total("missingArtCount"), 251);
   const warrior = api.references.find(reference => reference.id === warriorId);
   const one = api.hunterCustomizationCoverageV249([warrior, warrior], []);
   assert.equal(one.reduce((sum, row) => sum + row.arsenalReferenceCount, 0), 1);

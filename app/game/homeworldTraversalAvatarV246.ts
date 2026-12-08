@@ -12,6 +12,8 @@ import { retargetUserHunterRigFrame, userHunterVariantLayers, type UserHunterSlo
 import { mountedGripHandSelections, nativeMountedGripHand } from './mountedGripHands';
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from './hunterMountedPose';
 import { mountedHunterCarryLayers } from './hunterMountedCarry';
+import { goldenAngelScabbardV252, drawGoldenAngelScabbardLayerV252,
+  type GoldenAngelScabbardLayerV252 } from './hunterGoldenAngelScabbardV252';
 import { producedArsenalVisualFor, producedArsenalRigPlacement, producedArsenalCasterRegistration,
   producedArsenalCasterIncludesMount, producedArsenalCasterDrawsBehindBody, producedArsenalWristCannonRegistration } from './producedArsenal';
 import { chromaticsForPieceV146, hunterFarGreaveColorPieceV178, pieceForArmorSlotV146, type HunterPieceIdV146 } from './hunterPiecesV146';
@@ -39,6 +41,7 @@ export interface TraversalAvatarLayerV246 {
   piece?: HunterPieceIdV146 | null; decal?: YautjaDecalZoneV133; alpha?: number;
   clip?: readonly (readonly [number, number, number, number])[]; skinPattern?: boolean;
   userPartSlot?: UserHunterSlot;
+  scabbard?: GoldenAngelScabbardLayerV252;
   /** Full rig-frame silhouette, used to wrap the front of a plate onto its limb. */
   maskSrc?: string;
 }
@@ -50,6 +53,9 @@ const BODY_ORDER: readonly HunterBodyPartId[] = ['thigh-back', 'shin-back', 'foo
 export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, input: HunterRigFrame, mounted = false): TraversalAvatarLayerV246[] {
   const { appearance: a, armorId, weaponIds, gearIds = [] } = visual;
   const frame = retargetUserHunterRigFrame(a, input), layers: TraversalAvatarLayerV246[] = [];
+  const scabbard = goldenAngelScabbardV252(a, weaponIds, frame, { handsOccupied: true });
+  for (const layer of scabbard?.layers ?? []) layers.push({ id: layer.id, src: layer.visual.src,
+    bone: layer.ownerBone, matrix: layer.matrix, z: layer.z, placement: layer.placement, scabbard: layer });
   const bone = (id: HunterRigBoneId) => relativeBoneMatrix(frame, BIND, id);
   const user = userHunterVariantLayers(a, frame, true);
   const grips = mounted ? mountedGripHandSelections(a) : [];
@@ -147,7 +153,7 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
           bone('armFrontLower'), a.bodyMorphId)), fit.registration) }); }
   }
   // Traversal keeps hands free (reins, controls, climbing); the selected weapons remain visibly stowed.
-  for (const carried of mountedHunterCarryLayers(a, weaponIds, frame)) layers.push({ id: carried.assetId,
+  for (const carried of mountedHunterCarryLayers(a, scabbard ? weaponIds.filter(id => id !== 'sword') : weaponIds, frame)) layers.push({ id: carried.assetId,
     src: carried.src, placement: carried.placement, bone: carried.ownerBone, matrix: carried.matrix,
     z: carried.position === 'back' ? 12 : 54, piece: carried.produced ? undefined : 'weapons' });
   for (const [index, id] of gearIds.slice(0, 2).entries()) {
@@ -224,6 +230,7 @@ export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: Tra
   for (const layer of selected) {
     const image = avatarImage(layer.src), mask = layer.maskSrc ? avatarImage(layer.maskSrc) : null;
     if (!image || layer.maskSrc && !mask) continue; ready++;
+    if (layer.scabbard) { drawGoldenAngelScabbardLayerV252(g, layer.scabbard, image); continue; }
     const chromatics = layer.channel === 'biomask' ? maskChromaticsForAppearanceV131(a)
       : layer.piece ? chromaticsForPieceV146(a, layer.piece) : a.chromaticsV113;
     const colors = layer.channel === 'biomask' ? biomaskZoneColorsV148(a, chromatics?.maskHex ?? null) : pieceZoneColorsV148(a, layer.piece);

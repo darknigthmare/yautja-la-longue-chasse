@@ -1,7 +1,7 @@
 "use client";
 
 /* eslint-disable @next/next/no-img-element */
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { GEAR_BY_ID, WEAPON_BY_ID } from "./data";
 import { PRODUCED_ARSENAL, equipProducedArsenal, producedArsenalEntryVisual,
   selectedProducedArsenal, type ProducedArsenalEntry, type ProducedArsenalVisual } from "./producedArsenal";
@@ -9,6 +9,7 @@ import type { SaveGame } from "./types";
 import styles from "./ProducedArsenalSection.module.css";
 
 const searchText = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const PAGE_SIZE_V252 = 12;
 const viewLabel = (visual: ProducedArsenalVisual, index: number) => {
   if (visual.role === "component") return "Pièce détachée";
   if (visual.role === "support") return "Support";
@@ -22,10 +23,10 @@ const viewLabel = (visual: ProducedArsenalVisual, index: number) => {
   return index === 0 ? "Vue principale" : `Vue ${index + 1}`;
 };
 
-function ProducedArsenalCard({ entry, save, disabled, onEquip }: {
+function ProducedArsenalCard({ entry, save, disabled, onEquip, viewId, onView }: {
   entry: ProducedArsenalEntry; save: SaveGame; disabled: boolean; onEquip: (id: string) => boolean;
+  viewId?: string; onView: (id: string) => void;
 }) {
-  const [viewId, setViewId] = useState(entry.defaultAssetId);
   const visual = entry.visuals.find(view => view.id === viewId) ?? producedArsenalEntryVisual(entry);
   const equipment = entry.binding.kind === "weapon" ? WEAPON_BY_ID[entry.binding.id] : GEAR_BY_ID[entry.binding.id];
   const equipped = (entry.binding.kind === "weapon" ? save.loadout.weaponIds.includes(entry.binding.id)
@@ -42,7 +43,7 @@ function ProducedArsenalCard({ entry, save, disabled, onEquip }: {
     <h3>{entry.label}</h3>
     {entry.visuals.length > 1 && <div className={styles.views} role="group" aria-label={`Vues de ${entry.label}`}>
       {entry.visuals.map((view, index) => <button key={view.id} type="button"
-        aria-pressed={visual.id === view.id} onClick={() => setViewId(view.id)}>
+        aria-pressed={visual.id === view.id} onClick={() => onView(view.id)}>
         {viewLabel(view, index)}
       </button>)}
     </div>}
@@ -70,28 +71,54 @@ export default function ProducedArsenalSection({ save, disabled = false, onEquip
 }) {
   const [query, setQuery] = useState("");
   const [family, setFamily] = useState("all");
+  const [page, setPage] = useState(0);
+  // Keep the inspected view as an ID; previous pages do not retain image nodes.
+  const [views, setViews] = useState<Readonly<Record<string, string>>>({});
+  const resultsHeading = useRef<HTMLParagraphElement>(null);
   const families = useMemo(() => Array.from(new Map(PRODUCED_ARSENAL.map(entry => [entry.binding.id,
     entry.binding.kind === "weapon" ? WEAPON_BY_ID[entry.binding.id].name : GEAR_BY_ID[entry.binding.id].name])).entries())
     .sort((a, b) => a[1].localeCompare(b[1], "fr")), []);
   const entries = useMemo(() => PRODUCED_ARSENAL.filter(entry =>
     (family === "all" || entry.binding.id === family)
     && searchText(`${entry.label} ${entry.character} ${entry.family}`).includes(searchText(query.trim()))), [family, query]);
-  return <section className={styles.section} aria-labelledby="produced-arsenal-title">
+  const pages = Math.ceil(entries.length / PAGE_SIZE_V252);
+  const currentPage = Math.min(page, Math.max(0, pages - 1));
+  const start = currentPage * PAGE_SIZE_V252;
+  const shown = entries.slice(start, start + PAGE_SIZE_V252);
+  const changePage = (next: number) => {
+    setPage(next);
+    resultsHeading.current?.focus({ preventScroll: true });
+    resultsHeading.current?.scrollIntoView({ block: "start" });
+  };
+  const pagination = (position: "top" | "bottom") => pages > 1 && <nav className={styles.pagination}
+    aria-label={`Pages des armes produites${position === "bottom" ? " — bas de liste" : ""}`}>
+    <button type="button" disabled={currentPage === 0} onClick={() => changePage(currentPage - 1)}>Page précédente</button>
+    <span>Page {currentPage + 1} sur {pages}</span>
+    <button type="button" disabled={currentPage + 1 >= pages} onClick={() => changePage(currentPage + 1)}>Page suivante</button>
+  </nav>;
+  return <section className={styles.section} aria-labelledby="produced-arsenal-title"
+    data-produced-gallery-v252 data-gallery-page={currentPage + 1} data-gallery-page-size={PAGE_SIZE_V252}>
     <header className={styles.header}>
       <div><p className={styles.eyebrow}>Collection du clan</p><h2 id="produced-arsenal-title">Armes produites</h2></div>
       <p aria-live="polite">{entries.length} / {PRODUCED_ARSENAL.length} équipements</p>
     </header>
     <p>Choisissez le modèle à porter en chasse. Son visuel et son équipement sont enregistrés ensemble dans votre campagne.</p>
     <div className={styles.filters}>
-      <label>Rechercher un modèle<input type="search" value={query} onChange={event => setQuery(event.target.value)}
+      <label>Rechercher un modèle<input type="search" value={query} onChange={event => { setQuery(event.target.value); setPage(0); }}
         placeholder="Ahab, Snake, Kwei…" /></label>
-      <label>Famille<select value={family} onChange={event => setFamily(event.target.value)}>
+      <label>Famille<select value={family} onChange={event => { setFamily(event.target.value); setPage(0); }}>
         <option value="all">Toutes les familles</option>
         {families.map(([id, name]) => <option key={id} value={id}>{name}</option>)}
       </select></label>
     </div>
-    {entries.length ? <div className={styles.grid}>{entries.map(entry =>
-      <ProducedArsenalCard key={entry.id} entry={entry} save={save} disabled={disabled} onEquip={onEquip} />)}
+    <p ref={resultsHeading} tabIndex={-1} className={styles.range} aria-live="polite" data-gallery-range-v252>
+      {entries.length ? `Équipements ${start + 1} à ${start + shown.length} sur ${entries.length}` : "Aucun équipement à afficher"}
+    </p>
+    {pagination("top")}
+    {entries.length ? <div className={styles.grid}>{shown.map(entry =>
+      <ProducedArsenalCard key={entry.id} entry={entry} save={save} disabled={disabled} onEquip={onEquip}
+        viewId={views[entry.id]} onView={id => setViews(current => ({ ...current, [entry.id]: id }))} />)}
     </div> : <p>Aucun équipement ne correspond à cette recherche.</p>}
+    {pagination("bottom")}
   </section>;
 }

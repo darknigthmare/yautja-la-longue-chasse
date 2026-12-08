@@ -23,5 +23,12 @@
 .details { margin-top: 12px; color: #b4c1b0; font-size: .8rem; line-height: 1.45; }
 .details summary { cursor: pointer; padding: 4px 0; }
 .details a { display: inline-block; margin: 0 12px 5px 0; color: #d3ddbb; }
+.range { scroll-margin-block-start: 1rem; font-variant-numeric: tabular-nums; }
+.range:focus { outline: none; }
+.range:focus-visible { outline: 2px solid #e6d389; outline-offset: 3px; }
+.pagination { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; margin-block: 1rem; }
+.pagination span { color: #c7d4be; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.pagination button { min-height: 44px; padding: .5rem .75rem; border: 1px solid #87986c; border-radius: 6px; background: #243624; color: #eef0e5; cursor: pointer; font: inherit; }
+.pagination button:disabled { opacity: .5; cursor: default; }
 .section :is(button,input,select,summary,a):focus-visible { outline: 2px solid #e6d389; outline-offset: 3px; }
 @media (max-width: 540px) { .section { padding: 14px; } .filters { display: grid; } .art { height: 175px; } .art img { max-height: 151px; } }

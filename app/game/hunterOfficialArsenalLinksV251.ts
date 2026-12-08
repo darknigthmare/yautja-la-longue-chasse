@@ -1,24 +1,29 @@
 import type { HunterAppearance, HunterOfficialSlotV181 } from "./types";
 import { PRODUCED_ARSENAL, type ProducedArsenalEntry, type ProducedArsenalVisual } from "./producedArsenal";
+import { GOLDEN_ANGEL_SCABBARD_V252, goldenAngelScabbardReferenceV252,
+  goldenAngelScabbardSourcesV252 } from "./hunterGoldenAngelScabbardV252";
 
 export interface HunterOfficialArsenalLinkV251 {
   readonly referenceId: string;
   readonly entry: ProducedArsenalEntry;
-  /** Only source-matched main/paired art, never a support, effect or alternate view. */
+  /** Source-matched equipment art; the measured Golden Angel sheath is explicit. */
   readonly visuals: readonly ProducedArsenalVisual[];
+  readonly carriedAccessory?: "scabbard";
 }
 
-/** Both the durable model and a real main asset must name the exact source ID.
- * A sheath, effect or alternate photograph alone cannot make a reference playable.
+/** Both the durable model and a registered asset must name the exact source ID.
+ * An accessory needs its own measured runtime adapter; a role alone is insufficient.
  * Two models in one source (Warrior's axe and flail) remain two explicit choices. */
 const byReference = new Map<string, readonly HunterOfficialArsenalLinkV251[]>();
 for (const entry of PRODUCED_ARSENAL) {
   for (const referenceId of entry.referenceIds) {
-    if (!entry.visuals.some(visual => visual.role === "main" && visual.referenceIds.includes(referenceId))) continue;
-    const visuals = Object.freeze(entry.visuals.filter(visual =>
+    const sheath = entry.id === GOLDEN_ANGEL_SCABBARD_V252.entryId && goldenAngelScabbardReferenceV252(referenceId)
+      ? goldenAngelScabbardSourcesV252()?.sheath : null;
+    if (!sheath && !entry.visuals.some(visual => visual.role === "main" && visual.referenceIds.includes(referenceId))) continue;
+    const visuals = Object.freeze(sheath ? [sheath] : entry.visuals.filter(visual =>
       (visual.role === "main" || visual.role === "paired") && visual.referenceIds.includes(referenceId)));
     byReference.set(referenceId, Object.freeze([...(byReference.get(referenceId) ?? []),
-      Object.freeze({ referenceId, entry, visuals })]));
+      Object.freeze({ referenceId, entry, visuals, ...(sheath ? { carriedAccessory: "scabbard" as const } : {}) })]));
   }
 }
 const EMPTY: readonly HunterOfficialArsenalLinkV251[] = Object.freeze([]);

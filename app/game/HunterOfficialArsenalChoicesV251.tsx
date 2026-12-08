@@ -25,11 +25,14 @@ export default function HunterOfficialArsenalChoicesV251({ appearance, reference
           {link.visuals.map(visual =>
             // These native source-bound sprites already have measured dimensions.
             // eslint-disable-next-line @next/next/no-img-element
-            <img key={visual.id} src={visual.src} alt={entry.label + (visual.role === "paired" ? " — seconde pièce" : " — vue de référence")}
+            <img key={visual.id} src={visual.src} alt={entry.label + (visual.role === "sheath" ? " — fourreau dorsal"
+              : visual.role === "paired" ? " — seconde pièce" : " — vue de référence")}
               width={visual.width} height={visual.height} loading="lazy" decoding="async"
               data-official-arsenal-asset-v251={visual.id} />)}
         </div>
         <p><strong>{entry.label}</strong> · {family.name}</p>
+        {link.carriedAccessory === "scabbard" && <p>L’épée et son fourreau apparaissent lorsque cette épée est portée.
+          Le fourreau suit le dos ; la poignée rejoint son logement lorsque les mains sont occupées.</p>}
         {link.visuals.some(visual => visual.state !== "default") &&
           <p>Cette vue permet d’examiner l’état de référence. Le choix du modèle ne fixe pas cette pose en jeu.</p>}
         <div className={styles.actions}>

@@ -1,6 +1,7 @@
 /** Canvas presentation only. Geography/collisions remain owned by the versioned simulation. */
 import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
 import { drawTraversalAvatarV246, drawTraversalFootHunterV246, type TraversalPlayerVisualV246 } from './homeworldTraversalAvatarV246';
+import { traversalTransportPilotVisibilityV252 } from './homeworldTraversalProfilesV252';
 import { traversalTransportArtV246, traversalTransportGeometryV246, traversalMountedPoseV246 } from './homeworldTraversalRiderV246';
 import {
   capitalPlacesForV231, enemyDefV227, hazardActiveV225,
@@ -672,9 +673,11 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
   const transport = art ? sprite(art.src) : null;
   if (transport && art) {
     const geometry = traversalTransportGeometryV246(art, transport.naturalWidth, transport.naturalHeight, heading, zoom, p);
-    const morphology = rider ? hunterWorldMorphologyV1(rider.visual.appearance) : null;
-    const pose = rider ? traversalMountedPoseV246(rider.visual.appearance, art, geometry, rider.speed, rider.distance,
-      rider.reducedMotion, morphology!.heightScale, morphology!.widthScale) : null;
+    const pilotVisibility = traversalTransportPilotVisibilityV252(modelId, mode);
+    const visibleRider = pilotVisibility === 'visible' ? rider : undefined;
+    const morphology = visibleRider ? hunterWorldMorphologyV1(visibleRider.visual.appearance) : null;
+    const pose = visibleRider ? traversalMountedPoseV246(visibleRider.visual.appearance, art, geometry, visibleRider.speed, visibleRider.distance,
+      visibleRider.reducedMotion, morphology!.heightScale, morphology!.widthScale) : null;
     drawGroundShadow(g, p, 36 * zoom);
     let selected = 0, ready = 0;
     const drawRider = (pass: 'far' | 'near' | 'grip') => {
@@ -719,6 +722,7 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
     }
     drawRider('grip');
     if (pose) rider?.report?.(selected, ready, Math.max(...Object.values(pose.contactError)), art.calibration);
+    else if (rider) rider.report?.(0, 0, 0, `${art.calibration}:${pilotVisibility}`);
     return art.mode === 'overhead' ? 'native' : 'catalogue';
   }
   // Catalogue identities without native art keep their existing sensor indicator.
@@ -1010,7 +1014,9 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
   const g = canvas?.getContext('2d'); if (!canvas || !g) return;
   const visual = options.playerVisualV246;
   canvas.dataset.modularPlayerV246 = visual ? visual.appearance.userVariant?.variantId ?? visual.appearance.bodyMorphId : 'legacy';
-  canvas.dataset.mountedRiderV246 = String(!!visual && s.mode !== 'foot');
+  const pilotVisibility = s.mode === 'foot' ? 'on-foot' : traversalTransportPilotVisibilityV252(s.modelId, s.mode);
+  canvas.dataset.riderVisibilityV252 = pilotVisibility;
+  canvas.dataset.mountedRiderV246 = String(!!visual && s.mode !== 'foot' && pilotVisibility === 'visible');
   const report = (selected: number, ready: number, error = 0, calibration = 'ground') => {
     canvas.dataset.playerLayersV246 = String(selected); canvas.dataset.playerLayersReadyV246 = String(ready);
     canvas.dataset.riderContactErrorV246 = error.toFixed(4); canvas.dataset.riderCalibrationV246 = calibration;

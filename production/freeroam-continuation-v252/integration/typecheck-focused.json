@@ -1,0 +1,32 @@
+{
+  "command": [
+    "node",
+    "--max-old-space-size=512",
+    "node_modules/typescript/bin/tsc",
+    "--noEmit",
+    "--strict",
+    "--skipLibCheck",
+    "--target",
+    "ES2022",
+    "--module",
+    "ESNext",
+    "--moduleResolution",
+    "Bundler",
+    "--resolveJsonModule",
+    "--esModuleInterop",
+    "--jsx",
+    "react-jsx",
+    "--lib",
+    "ES2022,DOM",
+    "--types",
+    "node",
+    "app/game/hunterGoldenAngelScabbardV252.ts",
+    "app/game/GoldenAngelScabbardLayersV252.tsx",
+    "app/game/homeworldTraversalProfilesV252.ts",
+    "app/game/hunterOfficialArsenalLinksV251.ts"
+  ],
+  "exitCode": -6,
+  "timedOut": false,
+  "seconds": 6.217,
+  "scope": "Four direct modules plus their resolved imports; not the whole game or final production build."
+}

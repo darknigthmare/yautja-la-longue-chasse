@@ -4,6 +4,8 @@
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantById, userHunterVariantLayers } from "./userHunterVariants";
+import GoldenAngelScabbardLayersV252 from "./GoldenAngelScabbardLayersV252";
+import { goldenAngelScabbardV252 } from "./hunterGoldenAngelScabbardV252";
 import { containHunterPreview, HUNTER_PREVIEW_CANVAS_BOUNDS, transformHunterPreviewBounds,
   unionHunterPreviewBounds, type HunterPreviewBounds, type HunterPreviewViewport } from "./hunterRigPreviewFraming";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
@@ -522,7 +524,13 @@ export function HunterRigPreview({
     else userLayerGroups.set(layer.part.id, [layer]);
   }
   if (userVariantActive) frame = retargetUserHunterRigFrame(appearance, frame);
-  const stowedWeapons = mountedCarry ? mountedHunterCarryLayers(appearance, weaponIds, frame) : [];
+  const scabbard = goldenAngelScabbardV252(appearance, weaponIds, frame,
+    { activeWeaponId: carriedWeaponId, handsOccupied: mountedCarry });
+  const stowedWeapons = mountedCarry ? mountedHunterCarryLayers(appearance,
+    scabbard ? weaponIds.filter(id => id !== "sword") : weaponIds, frame) : [];
+  if (hunterMountedBoneVisible("torso", layerVisibility)) {
+    for (const layer of scabbard?.layers ?? []) includeFrameLayer(layer.matrix, layer.sourceVisibleBounds);
+  }
 
   const previewBodyBuildAxesV186 = userVariantActive ? null : hunterBuildPreviewAxesV186(appearance, previewBodyBuildV186);
   const worldMorphology = worldMorphologyV246 ? hunterWorldMorphologyV1(appearance) : null;
@@ -696,6 +704,7 @@ export function HunterRigPreview({
 
   const contents = (
     <>
+      {hunterMountedBoneVisible("torso", layerVisibility) && <GoldenAngelScabbardLayersV252 assembly={scabbard} />}
       <style>
         {`
           @keyframes hunter-rig-v3-reticle {
@@ -1046,7 +1055,9 @@ export function HunterRigPreview({
         </span>;
       })}
 
-      {hunterMountedBoneVisible("handFront", layerVisibility) && producedHand && producedLayer(producedHand, handWeaponMatrix, 49, `produced-weapon-${carriedWeaponId}`)}
+      {hunterMountedBoneVisible("handFront", layerVisibility) && producedHand
+        && !(carriedWeaponId === "sword" && scabbard?.suppressHandWeapon)
+        && producedLayer(producedHand, handWeaponMatrix, 49, `produced-weapon-${carriedWeaponId}`)}
       {hunterMountedBoneVisible("handFront", layerVisibility) && !producedHand && carriedWeaponId === "combistick" &&
         registeredLayer(
           HUNTER_WEAPONS_V3.combistick,

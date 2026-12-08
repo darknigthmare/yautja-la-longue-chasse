@@ -6,6 +6,7 @@ import { build } from 'esbuild';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import sharp from 'sharp';
+import { readPublicAssetV252 } from '../scripts/lib/read-public-asset-v252.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const require = createRequire(import.meta.url);
@@ -63,7 +64,7 @@ test('loadout removal, duplicate IDs and invalid native model overrides do not c
 test('the three native carry source registrations match actual opaque pixels without cutting or resizing them', async () => {
   const frame = pose().frame;
   for (const layer of m.mountedHunterCarryLayers(appearance, ['combistick', 'smart-disc', 'yautja-bow'], frame)) {
-    const { data, info } = await sharp(root + 'public' + layer.src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+    const { data, info } = await sharp(readPublicAssetV252(root, layer.src)).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
     let left = info.width, top = info.height, right = -1, bottom = -1;
     for (let y = 0; y < info.height; y++) for (let x = 0; x < info.width; x++) if (data[(y * info.width + x) * 4 + 3] > 64) {
       left = Math.min(left, x); top = Math.min(top, y); right = Math.max(right, x); bottom = Math.max(bottom, y);
@@ -84,12 +85,21 @@ test('the real shared renderer has exactly one stowed copy per selected model an
       mountedCarry: true, layerVisibility: pass }));
     const far = render('far'), near = render('near'), grip = render('grip');
     assert.equal([...far.matchAll(/data-mounted-carry=/g)].length, 0, entry.id);
-    assert.equal([...near.matchAll(/data-mounted-carry=/g)].length, 1, entry.id);
     assert.equal([...grip.matchAll(/data-mounted-carry=/g)].length, 0, 'grip foreground must not duplicate a stowed weapon');
     const expected = m.producedArsenalEntryVisual(entry, entry.binding.id === 'whip' ? 'coiled' : 'folded');
-    assert.equal([...`${far}${near}${grip}`.matchAll(new RegExp(`src="${expected.src}"`, 'g'))].length, 1, entry.id);
-    assert.ok(near.includes(`data-equipment-id="${entry.binding.id}"`));
-    assert.ok(near.includes(`data-asset-id="${expected.id}"`));
+    if (entry.id === 'golden-angel-sword') {
+      assert.equal([...near.matchAll(/data-mounted-carry=/g)].length, 0, 'Golden uses its measured source sheath rather than a second generic carry');
+      assert.equal([...near.matchAll(/data-scabbard-layer-v252="sheath"/g)].length, 1);
+      assert.equal([...near.matchAll(/data-scabbard-layer-v252="stowed-hilt"/g)].length, 1);
+      assert.equal([...`${far}${grip}`.matchAll(/data-scabbard-layer-v252=/g)].length, 0, 'the torso pass owns both dorsal images');
+      assert.equal([...near.matchAll(new RegExp(`<image\\b[^>]*href="${expected.src}"`, 'g'))].length, 1,
+        'the complete source sword is referenced once through its measured hilt clip');
+    } else {
+      assert.equal([...near.matchAll(/data-mounted-carry=/g)].length, 1, entry.id);
+      assert.equal([...`${far}${near}${grip}`.matchAll(new RegExp(`src="${expected.src}"`, 'g'))].length, 1, entry.id);
+      assert.ok(near.includes(`data-equipment-id="${entry.binding.id}"`));
+      assert.ok(near.includes(`data-asset-id="${expected.id}"`));
+    }
     assert.doesNotMatch(`${far}${near}`, /data-rig-slot="produced-weapon-/);
     assert.doesNotMatch(`${far}${near}`, /(?:matrix|left|top|width|height)[^"<]*(?:NaN|Infinity)/);
   }
