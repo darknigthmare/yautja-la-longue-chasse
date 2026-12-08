@@ -3108,6 +3108,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           JSON.stringify(previous.escape.route) !== JSON.stringify(checkpoint.escape.route) ||
           JSON.stringify(previous.escape.nativeHazardsV5) !==
             JSON.stringify(checkpoint.escape.nativeHazardsV5) ||
+          JSON.stringify(previous.escape.returnWorldV7) !==
+            JSON.stringify(checkpoint.escape.returnWorldV7) ||
+          (Boolean(previous.escape.returnBodyV7) !==
+            Boolean(checkpoint.escape.returnBodyV7)) ||
           (previous.escape.nativeElapsedV5 !== undefined &&
             (checkpoint.escape.nativeElapsedV5 === undefined ||
               checkpoint.escape.nativeElapsedV5 < previous.escape.nativeElapsedV5 - .001)) ||
