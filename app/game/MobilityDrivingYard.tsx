@@ -1,10 +1,12 @@
 "use client";
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useId,useRef,useState} from 'react';
 import type {ControlBindings,ControlActionId} from './systems/controlBindings';
 import {matchingControlActions} from './systems/controlBindings';
 import {MobilityHeldControls,MobilityPadGate,type MobilityControl} from './systems/mobility/controls';
 import {controlActionShortcut} from './controlBindingLabels';
 import {mobilityDefinition} from './systems/mobility/catalogue';
+import {vehicleLiveryForV20} from './systems/mobility/vehicleLiveryV20';
+import {shipHullPaintMatrix} from './systems/shipAppearance';
 import {COURSE_STEP,COURSE_MAX_TICKS,mobilityCourseLayout,mobilityYardNpcs,parkedAtDepot,type MobilityInput} from './systems/mobility/course';
 import {MobilityDriveController,type MobilityWriter} from './systems/mobility/controller';
 import type {MobilityLedger} from './systems/mobility/ledger';
@@ -23,6 +25,9 @@ export default function MobilityDrivingYard(props:Props){
  const latest=useRef(props),pauseRef=useRef(true),held=useRef(new MobilityHeldControls()),padGate=useRef(new MobilityPadGate()),neutralRef=useRef(false),canvasRef=useRef<SVGSVGElement|null>(null);
  const active=props.state.active!;
  const model=mobilityDefinition(active.modelId)!;
+ const vehiclePaint=active.loaned?null:
+   vehicleLiveryForV20(props.state.owned.find(item=>item.id===active.modelId));
+ const vehiclePaintFilterId="vehicle-livery-v20-"+useId().replace(/[^a-zA-Z0-9_-]/g,"");
  const delivery=active.route==='forge-delivery';
  const dunes=active.route==='dunes-crossing';
  const convoy=active.route==='trophy-convoy';
@@ -116,7 +121,11 @@ export default function MobilityDrivingYard(props:Props){
    <span>Chaleur <b>{course.heat.toFixed(0)} %{course.overheated?' · boost coupé':''}</b></span><span>Charge <b>{course.cargoKg} kg</b></span>
    <span>Balises <b>{course.checkpoint}/3</b></span><span>Retour cargo <b>{course.cargoDelivered?'effectué':'à faire'}</b></span>
   </div>
-  <svg ref={canvasRef} viewBox="0 0 1000 620" role="img" tabIndex={0} aria-label={layout.name+', sas au sud-ouest, trois balises numérotées et carré de chargement'} className={styles.track}>
+  <svg ref={canvasRef} viewBox="0 0 1000 620" role="img" tabIndex={0} aria-label={layout.name+', sas au sud-ouest, trois balises numérotées et carré de chargement'} className={styles.track}
+    data-owned-vehicle-livery-v20={vehiclePaint?.body??'original'}>
+   {vehiclePaint?.body&&<defs><filter id={vehiclePaintFilterId} colorInterpolationFilters="sRGB">
+     <feColorMatrix type="matrix" values={shipHullPaintMatrix(vehiclePaint.body)}/>
+   </filter></defs>}
    <rect x="0" y="0" width="1000" height="620" rx="18" fill={dunes?'#2c2019':'#171b1d'}/>
    <path d={layout.track} fill="none" stroke={dunes?'#5e4735':'#394247'} strokeWidth="110"/>
    <path d={layout.track} fill="none" stroke={dunes?'#c8a06d':'#76818a'} strokeWidth="2" strokeDasharray="10 14"/>
@@ -130,7 +139,11 @@ export default function MobilityDrivingYard(props:Props){
    {npcs.map(n=><g key={n.id} data-mobility-npc={n.state} transform={`translate(${n.x} ${n.y})`}><circle r="34" fill="none" stroke={n.state==='yielding'?'#e9bc73':'#537777'}/><image href={mobilityDefinition(n.modelId)?.previewPath??''} x="-48" y="-36" width="96" height="64"/><text y="-39" textAnchor="middle" fill="#c9dbdb" fontSize="12">{n.state==='yielding'?'CÈDE LE PASSAGE':'CONVOI'}</text></g>)}
    <g transform={`translate(${course.x} ${course.y})`}><ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>
     {Math.abs(course.speed)>20&&<path d={`M${-Math.cos(course.heading)*35} ${-Math.sin(course.heading)*35} l${-Math.cos(course.heading)*Math.min(55,Math.abs(course.speed)/2)} ${-Math.sin(course.heading)*Math.min(55,Math.abs(course.speed)/2)}`} stroke="#caa66c" strokeWidth="7" opacity=".35"/>}
-    <image href={model.previewPath??''} x="-48" y="-36" width="96" height="64"/>
+    <image href={model.previewPath??''} x="-48" y="-36" width="96" height="64"
+      filter={vehiclePaint?.body?`url(#${vehiclePaintFilterId})`:undefined}/>
+    {vehiclePaint?.trim&&<path d="M-31 -24 L16 -24 L31 -10" fill="none"
+      stroke={vehiclePaint.trim} strokeWidth="4" strokeLinecap="round" opacity=".8"/>}
+    {vehiclePaint?.signal&&<circle cx="33" cy="-7" r="5" fill={vehiclePaint.signal}/>}
     <path d="M26 0 L42 0 M34 -6 L42 0 L34 6" fill="none" stroke="#b7ecdc" strokeWidth="3" transform={`rotate(${course.heading*180/Math.PI})`}/>
     {course.cargoKg>0&&<rect x="-8" y="18" width="16" height="12" fill="#c19859"/>}
    </g>
