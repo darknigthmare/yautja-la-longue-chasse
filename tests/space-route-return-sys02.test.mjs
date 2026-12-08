@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 import { playShipAcquisitionV161 } from './helpers/ship-receipt-v161.mjs';
@@ -281,7 +282,7 @@ test('SYS-02 : un navire passant peut être évité sans combat mais un résulta
   assert.match(html,/Revenir sans attaquer le navire de passage/);
   const back=action(state,{kind:'begin-return'}).state;
   assert.equal(contact.pendingSpaceTravelContactV1(back,{docked:false}),null);
-  const client=qa.read('app/game/GameClient.tsx');
+  const client=readFileSync('app/game/GameClient.tsx','utf8');
   assert.match(client,/const unsettledContact = spaceTravelBoardingV1/);
   assert.match(client,/unsettledContact && \(action.kind === 'advance' \|\| action.kind === 'begin-return'\)/);
 });
