@@ -33,6 +33,8 @@ import { companionWardrobeAppearanceV21, companionWardrobeBaseV21, companionWard
   WARDROBE_DREAD_STYLES_V21, WARDROBE_DREAD_TINTS_V21, WARDROBE_LASER_TINTS_V21,
   type CompanionWardrobeStyleV21 } from './systems/companionWardrobeV21';
 import type { CompanionPilotId } from './systems/companionResidence';
+import { companionMasteryRecordForV22, companionMasterySnapshotV22,
+  isCompanionMasteryEligibleV22, MASTERY_V22_LEVEL_CAP } from './systems/companionMasteryV22';
 import styles from './CompanionResidencePanel.module.css';
 
 /** Controlled by the normal campaign writer. The scene supplies live world
@@ -305,6 +307,9 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const loyaltyContract = companionLoyaltyContractV1(definition.id);
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
+  const masteryEligible = isCompanionMasteryEligibleV22(definition.id);
+  const mastery = masteryEligible ? companionMasterySnapshotV22(definition.id,
+    companionMasteryRecordForV22(state, definition.id)) : null;
   const loyaltyRoom = site === 'personal' ? 'clan-archives' : 'archives';
   const canDebrief = ready && stationId === loyaltyRoom && member?.relation === 'active' && !member.deployment &&
     companionResidenceAvailability(controlled.save, member) === 'ready';
@@ -322,6 +327,19 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
     <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
+    {mastery && <section className={styles.preparation} data-companion-mastery-v22={definition.id}>
+      <strong>Maîtrise personnelle · niveau {mastery.level} / {MASTERY_V22_LEVEL_CAP}</strong>
+      <p>{mastery.xp} XP de terrain, {mastery.hunts} chasses terminées avec extraction vivante.
+        {mastery.nextLevelXp === null ? ' Maîtrise maximale atteinte.' :
+          ' Prochain niveau à ' + mastery.nextLevelXp + ' XP.'}</p>
+      <p>Technique maîtrisée : +{mastery.damageBonus} dégât(s) sur les coups d’assistance,
+        cadence ×{mastery.attackCooldownMultiplier.toFixed(2)}.
+        Bonus issu uniquement de la campagne, distinct du serment et de la couleur d’armure.</p>
+      <p>{mastery.unlockedMilestones.length
+        ? 'Rites de terrain : ' + mastery.unlockedMilestones.join(' · ')
+        : 'Première étape : revenir vivant d’une chasse en escouade.'}</p>
+      {!member?.installation && <p>Un quartier actif et le déploiement réel restent nécessaires pour acquérir davantage de maîtrise.</p>}
+    </section>}
     {historicalYoungBlood && <p className={styles.hint}
       data-historical-young-blood-member={historicalYoungBlood.id}>
       {historicalYoungBlood.name} · personnage historique avant {historicalYoungBlood.fateYear}.
