@@ -1,6 +1,7 @@
 import type { ShipBoardingResultV1 } from "./shipBoardingV1";
 import { BOARDING_REACTOR_DISARM_SECONDS_V5 } from "./shipBoardingResolutionV2";
 import { validBoardingCrewWitnessV6 } from "./shipBoardingCrewV6";
+import { BOARDING_CAPTIVE_DEFINITIONS_V10 } from "./shipBoardingCaptivesV10";
 import { expeditionMember, EXPEDITION_MEMBER_HEALTH, type ExpeditionMemberId } from "./planetInsertion";
 import type { BoardingApproachV2, BoardingEscapeStateV2 } from "./shipBoardingResolutionV2";
 
@@ -59,7 +60,7 @@ const RESULTS = [
   "outcome", "dishonour", "shipFate", "sabotageMethod", "approach",
   "escapeSeconds", "escapeIntegrity", "returnedToAirlock", "hostileAlertsV2",
   "exitVitalsV2", "survivingHostilesV3", "exitPositionV3", "returnContactsV3",
-  "boardingCrewWitnessV6",
+  "boardingCrewWitnessV6", "boardingCaptivesWitnessV10",
 ];
 
 function validBase(raw: unknown, decision: ShipBoardingResumeV4["decision"]): raw is ShipBoardingResultV1 {
@@ -74,6 +75,29 @@ function validBase(raw: unknown, decision: ShipBoardingResumeV4["decision"]): ra
   if (raw.hostileAlertsV2 !== undefined && !int(raw.hostileAlertsV2, 0, 10_000)) return false;
   if (raw.boardingCrewWitnessV6 !== undefined &&
       !validBoardingCrewWitnessV6(raw.boardingCrewWitnessV6)) return false;
+  if(raw.boardingCaptivesWitnessV10!==undefined){
+    const witness=raw.boardingCaptivesWitnessV10;
+    if(!isObj(witness)||!exact(witness,["version","shipClassId","actors"])||
+       witness.version!==1||!boundedId(witness.shipClassId,100)||
+       !Array.isArray(witness.actors)||witness.actors.length<1||witness.actors.length>3)return false;
+    const ids=new Set<string>();
+    for(const actor of witness.actors){
+      if(!isObj(actor)||!exact(actor,["id","name","species","origin","x","y","width",
+        "height","health","maxHealth","velocityX","velocityY","grounded","status"]))return false;
+      const definition=BOARDING_CAPTIVE_DEFINITIONS_V10.find(d=>d.id===actor.id);
+      if(!definition||definition.shipClassId!==witness.shipClassId||
+         definition.name!==actor.name||definition.species!==actor.species||
+         actor.origin!=="project-original"||ids.has(actor.id as string)||
+         actor.maxHealth!==definition.health||actor.width!==48||actor.height!==94||
+         !finite(actor.x,0,100_000)||!finite(actor.y,-500,3000)||
+         !finite(actor.health,0,actor.maxHealth)||
+         !finite(actor.velocityX,-400,400)||!finite(actor.velocityY,-1500,1500)||
+         typeof actor.grounded!=="boolean"||
+         !include(["restrained","freed","downed","dead"],actor.status)||
+         (actor.health===0&&!include(["downed","dead"],actor.status)))return false;
+      ids.add(actor.id as string);
+    }
+  }
   if (raw.exitVitalsV2 !== undefined) {
     const v = raw.exitVitalsV2;
     if (!isObj(v) || !exact(v, ["health", "maxHealth", "energy", "maxEnergy"]) ||
@@ -121,7 +145,7 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
   const optionalV5 = [
     "disarmHoldSecondsV5", "reactorDisarmedV5",
     "nativeHazardsV5", "nativeElapsedV5", "nativeDamageRemainderV5", "crewV6",
-    "returnWorldV7", "returnBodyV7", "returnDamageRemainderV7",
+    "returnWorldV7", "returnBodyV7", "returnDamageRemainderV7", "captivesV10",
   ].filter(key => key in raw);
   if (!exact(raw, [...keys, ...optionalV5]) || raw.status !== "running" || raw.approach !== approach ||
       !include(["return", "sabotage"], raw.mission) ||
@@ -208,6 +232,32 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
   if (raw.crewV6 !== undefined && raw.hatchSealed &&
       (raw.crewV6 as {status:string}[]).some(member =>
         member.status !== "embarked" && member.status !== "left-behind")) return false;
+  if(raw.captivesV10!==undefined){
+    if(!Array.isArray(raw.captivesV10)||raw.captivesV10.length>3)return false;
+    const ids=new Set<string>();
+    for(const captive of raw.captivesV10){
+      if(!isObj(captive)||!exact(captive,["id","status","health","maxHealth","body","damageRemainder"])||
+         !boundedText(captive.id,160)||ids.has(captive.id as string)||
+         !include(["restrained","freed","downed","carried","embarked","left-behind","dead"],captive.status)||
+         !finite(captive.maxHealth,1,100)||!finite(captive.health,0,captive.maxHealth)||
+         !finite(captive.damageRemainder,0,.999999999)||
+         !isObj(captive.body)||!exact(captive.body,
+           ["x","y","width","height","velocityX","velocityY","grounded","climbing"])||
+         captive.body.width!==48||captive.body.height!==94||
+         !finite(captive.body.x,0,raw.distance-48)||
+         !finite(captive.body.y,-500,3000)||
+         !finite(captive.body.velocityX,-400,400)||
+         !finite(captive.body.velocityY,-1500,1500)||
+         typeof captive.body.grounded!=="boolean"||
+         typeof captive.body.climbing!=="boolean"||
+         ((captive.status==="dead"||captive.status==="downed"||captive.status==="carried")&&captive.health!==0)||
+         (captive.status==="freed"&&captive.health===0))return false;
+      ids.add(captive.id as string);
+    }
+    if(!raw.returnWorldV7)return false;
+    if(raw.hatchSealed && raw.captivesV10.some((a:{status:string})=>
+      !["embarked","left-behind","dead"].includes(a.status)))return false;
+  }
   const hasPhysicalV7 = raw.returnWorldV7 !== undefined;
   if (hasPhysicalV7 !== (raw.returnBodyV7 !== undefined) ||
       hasPhysicalV7 !== (raw.returnDamageRemainderV7 !== undefined)) return false;
@@ -394,6 +444,16 @@ export function inspectShipBoardingResumeV4(raw: unknown, ownerCreatedAt: string
     if (source && (source.yV9 !== undefined || source.heightV9 !== undefined) &&
         (contact.yV9 !== source.yV9 || contact.heightV9 !== source.heightV9)) return invalid;
   }
+  const sourceCaptives=raw.baseResult.boardingCaptivesWitnessV10;
+  const returnCaptives=raw.escape.captivesV10;
+  if(Boolean(sourceCaptives)!==Boolean(returnCaptives))return invalid;
+  if(sourceCaptives && (!returnCaptives||
+      sourceCaptives.shipClassId!==raw.shipClassId||
+      returnCaptives.length!==sourceCaptives.actors.length||
+      returnCaptives.some((actor,index)=>
+        actor.id!==sourceCaptives.actors[index]?.id||
+        actor.maxHealth!==sourceCaptives.actors[index]?.maxHealth||
+        actor.health>sourceCaptives.actors[index]?.health)))return invalid;
   const sourceCrew = raw.baseResult.boardingCrewWitnessV6;
   const returnCrew = raw.escape.crewV6;
   if (Boolean(sourceCrew) !== Boolean(returnCrew)) return invalid;
