@@ -317,7 +317,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         (site === 'personal' ? member.assignment?.kind === 'personal' &&
           member.assignment.shipId === controlled.selectedShipId && stationId === 'appearance-forge'
           : member.assignment?.kind === 'clan' && stationId === 'armurerie')}
-      onApply={style=>act({type:'set-wardrobe',id:definition.id,style})}
+      onApply={(style,expectedStyle)=>act({type:'set-wardrobe',id:definition.id,style,expectedStyle})}
       onNavigate={()=>navigate(site === 'personal' ? 'appearance-forge' : 'armurerie')}
     />}
     {historicalYoungBlood && <p className={styles.hint}
