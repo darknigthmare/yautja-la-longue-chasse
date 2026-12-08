@@ -5,7 +5,7 @@ import type { SaveGame } from "./types";
 import { shipReceiptV161 } from "./systems/shipReceiptV161";
 import { spaceHullForPersonalShipV159 } from "./systems/spaceRoutesV159";
 import {
-  hullKitStockR1D, SPACE_HULL_KIT_HISTORY_R1D, SPACE_HULL_KIT_PRICE_R1D,
+  hullKitStockR1D, SPACE_HULL_KIT_PRICE_R1D,
   SPACE_HULL_KIT_SLOTS_R1D, SPACE_HULL_KIT_GAIN_R1D,
 } from "./systems/spaceHullSupplyR1D";
 import type { SpaceHullDockActionR1D } from "./systems/spaceHullDockServiceR1D";
@@ -58,10 +58,10 @@ export default function ShipHullMaintenancePanelR1D({
     <div className={styles.actions}>
       <button type="button" className={styles.buy}
         disabled={locked || stock>=SPACE_HULL_KIT_SLOTS_R1D ||
-          (supply?.purchases.length ?? 0)>=SPACE_HULL_KIT_HISTORY_R1D ||
+          (supply?.purchaseSerial ?? 0)>=1_000_000_000 ||
           save.profile.clanMarks<SPACE_HULL_KIT_PRICE_R1D}
         onClick={()=>order({kind:'buy-kit',
-          expectedPurchaseCount:supply?.purchases.length ?? 0,expectedPriceMarks:SPACE_HULL_KIT_PRICE_R1D})}>
+          expectedPurchaseSerial:supply?.purchaseSerial ?? 0,expectedPriceMarks:SPACE_HULL_KIT_PRICE_R1D})}>
         Acquérir un kit · {SPACE_HULL_KIT_PRICE_R1D} marques
       </button>
       {condition && condition.integrityPercent>0 && condition.integrityPercent<100 && !condition.diagnosed && (
