@@ -1,6 +1,7 @@
 import { resolvePlatformMotion, overlapsSolidPlatform } from "./platformCollision";
+import { stepBoardingCaptiveNavigationV11, blockBoardingCaptiveByHostilesV11 } from "./shipBoardingCaptiveNavigationV11";
 import { isHazardActive, type WorldBlueprint } from "./worldBlueprints";
-import { boardingReturnHazardDamageV7, stepBoardingReturnMotionV7,
+import { boardingReturnHazardDamageV7,
   type BoardingReturnBodyV7, type BoardingReturnWorldV7 } from "./shipBoardingReturnPhysicsV7";
 
 /** Authored ORIGINAL encounters only. This is not a claim that a captive
@@ -202,28 +203,13 @@ export function stepBoardingReturnCaptivesV10(
         grounded:i.player.grounded,climbing:i.player.climbing,
         velocityX:i.player.velocityX,velocityY:i.player.velocityY};
     }else if(a.status==="freed"){
-      // A low-priority civilian follows at its own limited speed. No climbing
-      // shortcut is fabricated: the victim may become stranded on complex decks.
+      // V11 follows genuine ladders/chains between decks at a limited
+      // civilian speed. No artificial platform or escape-hatch warp is made.
       const speed=a.health<a.maxHealth*.35?65:95;
-      // A trailing civilian who remains 96 units behind at the hatch would
-      // fail the 90-unit embark check forever. They must walk the final gap.
-      const target=i.atHatch?i.distance-52:playerCenter-64;
-      const desired=center+clamp(target-center,-speed*dt,speed*dt);
-      const stepped=stepBoardingReturnMotionV7(a.body,i.world,{
-        desiredProgress:desired,dt,jump:false,climbUp:false,climbDown:false});
-      a.body=stepped.body;
-      for(const hostile of i.contacts??[]){
-        if(hostile.status!=="active")continue;
-        const barrier=hostile.at-24;
-        if(center>=barrier||a.body.x+a.body.width/2<barrier)continue;
-        // A guard at another floor is not an invisible blocker.
-        if(hostile.yV9!==undefined&&hostile.heightV9!==undefined &&
-           Math.abs(a.body.y+a.body.height/2-hostile.yV9)>
-             (a.body.height+hostile.heightV9)/2+18)continue;
-        a.body={...a.body,
-          x:clamp(barrier-a.body.width/2,0,i.world.width-a.body.width),
-          velocityX:0};
-      }
+      const stepped=stepBoardingCaptiveNavigationV11(
+        a.body,i.player,i.world,dt,speed,i.atHatch);
+      a.body=blockBoardingCaptiveByHostilesV11(
+        a.body,stepped,i.world,i.contacts??[]);
     }
     if(a.status==="freed"||a.status==="restrained"){
       const harm=boardingReturnHazardDamageV7(i.world,original,a.body,i.elapsed,dt,a.damageRemainder);
