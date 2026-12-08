@@ -65,6 +65,12 @@ export default function TemporalDepartureDialogV1({
           {person.expeditionLost?" Retiré de ta triade.":""}
           {person.cabinLost?" Son alcôve sera libérée.":""}
           {person.loyaltyArchived?" Ses preuves et décisions de loyauté resteront aux archives.":""}
+          {person.farewellTotal>0 && <p data-temporal-farewell-progress={person.id}>
+            Adieux aux archives : {person.farewellCompleted} / {person.farewellTotal} décisions enregistrées.
+            {person.farewellCompleted<person.farewellTotal
+              ?" Si tu pars maintenant, les conversations restantes ne seront plus accessibles avec ce chasseur."
+              :" Ses derniers mots resteront conservés sans offrir son équipement."}
+          </p>}
           {person.loyaltyTotal>0 && <p data-temporal-loyalty-progress={person.id}>
             Loyauté personnelle : {person.loyaltyCompleted} / {person.loyaltyTotal} chapitres conclus.
             {person.loyaltyCompleted<person.loyaltyTotal
