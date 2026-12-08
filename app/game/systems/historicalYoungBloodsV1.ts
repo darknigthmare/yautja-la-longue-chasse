@@ -1,3 +1,4 @@
+import { ADDITIONAL_HISTORICAL_HEROES_V20 } from './additionalCanonicalHeroesV20';
 import type { HunterAppearance, Loadout, MissionId, SaveGame } from "../types";
 import { appearanceForPreset, loadoutForPreset } from "../hunterLore";
 import { rankIndexV166 } from "./honorProgressionV166";
@@ -464,7 +465,8 @@ export const HISTORICAL_YOUNG_BLOODS_V1 = [
         ]
       }
     ]
-  }
+  },
+  ...ADDITIONAL_HISTORICAL_HEROES_V20,
 ] as const;
 export type HistoricalYoungBloodIdV1=typeof HISTORICAL_YOUNG_BLOODS_V1[number]["id"];
 export const historicalYoungBloodV1=(id:unknown)=>HISTORICAL_YOUNG_BLOODS_V1.find(entry=>entry.id===id);
@@ -487,8 +489,17 @@ export function historicalYoungBloodGateV1(save:HistoricalSaveV1,id:HistoricalYo
  if(save.warpEpochsV165?.activeWarpTripId)return "Un voyage Warp engagé ne peut recruter un chasseur de la ligne principale.";
  const earned=save.profile.acquiredRankIdV166??save.profile.rankId;
  if(rankIndexV166(earned)<rankIndexV166(person.requiredRank))return "Rang Blooded reconnu requis pour cette alliance provisoire.";
- if(save.profile.honor<person.minimumHonor)return "Honneur insuffisant : "+person.minimumHonor+" au minimum.";
- if(!["recognized","conditional"].includes(save.justice.declaration))return "Ce jeune membre du clan exige un statut judiciaire reconnu ; exilé et Bad Blood suivent une autre histoire.";
+ const alignment=("factionGate" in person)?person.factionGate:"honorable";
+ if(alignment==="bad-blood") {
+   if(save.justice.declaration!=="bad-blood")return "Ce clan de Super Predators ou cet antagoniste n'accorde une trêve alternative qu'à un Bad Blood reconnu.";
+ } else if(alignment==="non-bad-blood") {
+   if(save.justice.declaration==="bad-blood")return "Le Fugitive refuse une alliance avec un criminel Bad Blood ; accusation ou exil ne sont pas condamnation.";
+ } else {
+   if(!["recognized","conditional"].includes(save.justice.declaration))
+     return "Le chasseur honorable exige un statut judiciaire reconnu. Exil et Bad Blood ne sont pas la même chose.";
+ }
+ if(alignment!=="bad-blood"&&save.profile.honor<person.minimumHonor)
+   return "Honneur insuffisant : "+person.minimumHonor+" au minimum.";
  for(const missionId of person.requiredMissionIds)if(save.missionProgress[missionId as MissionId]?.status!=="completed")
    return "Chasse préalable requise : "+missionId;
  return null;
