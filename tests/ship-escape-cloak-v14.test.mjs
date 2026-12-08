@@ -115,3 +115,19 @@ test("keyboard F, gamepad configuration and touch have one real physical cloak c
   assert.match(css,/data-cloaked-v14="true"/);
   assert.doesNotMatch(ui,/grantShip|grantMarks|lootCredits/);
 });
+
+
+test("initial battery cannot be minted during the HuntCanvas-to-extraction handoff",()=>{
+  const inherited=cloak.createShipEscapeCloakV14(8,true);
+  assert.equal(inherited.cloakChargeV14,8);
+  assert.equal(inherited.cloakedV14,true);
+  const depleted=cloak.createShipEscapeCloakV14(0,true);
+  assert.equal(depleted.cloakChargeV14,0);
+  assert.equal(depleted.cloakedV14,false);
+  const corrupt=cloak.createShipEscapeCloakV14(Number.NaN,true);
+  assert.equal(corrupt.cloakChargeV14,0);
+  assert.equal(corrupt.cloakedV14,false);
+  const full=cloak.createShipEscapeCloakV14();
+  assert.equal(full.cloakChargeV14,100);
+  assert.equal(full.cloakedV14,false);
+});
