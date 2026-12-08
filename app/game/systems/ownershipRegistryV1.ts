@@ -16,6 +16,7 @@ import { tribunalAccessV147 } from "./honorTribunalV147";
 import { galacticChronologyV1 } from "./galacticChronologyV1";
 import { historicalYoungBloodV1 } from "./historicalYoungBloodsV1";
 import { inspectExpeditionRoster } from "./planetInsertion";
+import { acolyteBracerConditionV25 } from "./companionBracerV24";
 
 /**
  * Read-only summary of EXISTING ownership and recruitment authorities.
@@ -81,7 +82,9 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
         provenance + (bracer ? " · brassard forgé CL"+bracer.clanId.slice(2)+
           " ("+bracer.materialUnits+" matériaux)" : ""),
         (loyalty ? "Loyauté " + loyalty.chapterIndex + "/6 · " + loyalty.status : "Loyauté non enregistrée")+
-          (bracer ? " · brassard "+(bracer.worn?"porté":"rangé") : "")));
+          (bracer ? " · brassard "+(bracer.worn?"porté":"rangé")+
+            " · condition "+acolyteBracerConditionV25(bracer)+"/100"+
+            (bracer.lastWearV25 ? " · usure dernière sortie "+bracer.lastWearV25.loss : "") : "")));
     }
   }
 
