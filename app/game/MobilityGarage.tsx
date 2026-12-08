@@ -56,11 +56,15 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
  const canAuthorizeDerelict=paidAllowed&&!derelict&&!!ledger.trophyHallRefit&&!!hauler&&
    !!ledger.owned.find(item=>item.id===DERELICT_RECOVERY_V23.lostModelId)&&lawful&&
    ledger.circulationPermit&&save.profile.honor>=DERELICT_RECOVERY_V23.requiredHonor&&
-   mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded');
+   mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded')&&
+   chassisCountV21(ledger,DERELICT_RECOVERY_V23.lostModelId)<CHASSIS_LIMIT_PER_MODEL_V21&&
+   ledger.owned.length+(ledger.chassisV21?.entries.length??0)<CHASSIS_TOTAL_LIMIT_V21;
  const canHaulDerelict=paidAllowed&&!!derelict&&!derelict.recovered&&!!hauler&&lawful&&
+   mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded')&&
    hauler.condition>=DERELICT_RECOVERY_V23.requiredCondition&&
    hauler.energy>=DERELICT_RECOVERY_V23.requiredEnergy;
  const canCommissionDerelict=paidAllowed&&lawful&&!!derelict?.recovered&&!derelict.commissioned&&
+   mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded')&&
    save.profile.clanMarks>=DERELICT_RECOVERY_V23.restorationMarks&&!derelict?.returnedToClan&&
    chassisCountV21(ledger,DERELICT_RECOVERY_V23.lostModelId)<CHASSIS_LIMIT_PER_MODEL_V21&&
    ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!ledger.derelictV23?.commissioned)<CHASSIS_TOTAL_LIMIT_V21;
