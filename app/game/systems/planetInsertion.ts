@@ -215,7 +215,8 @@ export function settleExpeditionOutcome(roster: ExpeditionRoster | null | undefi
   if (outcome.members.some(member => !record(member) || !selected.includes(member.id) ||
       !['extracted', 'left-behind'].includes(member.status) || !Number.isFinite(member.health) ||
       member.maxHealth !== EXPEDITION_MEMBER_HEALTH[member.id] ||
-      member.health < 0 || member.health > member.maxHealth || (member.status === 'extracted' && member.health === 0)) ||
+      member.health < 0 || member.health > member.maxHealth || (member.status === 'extracted' && member.health === 0 &&
+        !expectedRunId.startsWith('boarding-v6:'))) ||
       new Set(outcome.members.map(member => member.id)).size !== 2) return null;
   const matches = (actual: ExpeditionMemberId[], expected: ExpeditionMemberId[]) => actual.length === expected.length &&
     new Set(actual).size === actual.length && actual.every(id => expected.includes(id));
