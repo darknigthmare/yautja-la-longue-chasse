@@ -12,7 +12,7 @@ import {
 
 export const RESCUE_SORTIE_R1EB_VERSION = 1 as const;
 export const RESCUE_SORTIE_PRICE_R1EB = 180 as const;
-export const RESCUE_SORTIE_MAX_ORDERS_R1EB = 16;
+export const RESCUE_SORTIE_MAX_ORDERS_R1EB = 24;
 export const RESCUE_CUTTER_R1EB = Object.freeze({
   modelId: 'original-clan-rescue-cutter-r1eb',
   name: 'Cotre de secours du clan (prototype original)',
@@ -67,7 +67,7 @@ export const rescueSortieFuelR1EB = (origin: RescueSortieOriginR1EB) =>
 function validOrigin(origin: RescueSortieOriginR1EB): boolean {
   return identifier(origin.ownerCreatedAt) && tripId(origin.tripId) &&
     identifier(origin.routeId) && identifier(origin.hullInstanceId) &&
-    identifier(origin.sourceSystemId) && leg(origin.atLeg) && origin.atLeg <= 4 &&
+    identifier(origin.sourceSystemId) && leg(origin.atLeg) && origin.atLeg <= 8 &&
     rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId).length <= 160;
 }
 function step(
