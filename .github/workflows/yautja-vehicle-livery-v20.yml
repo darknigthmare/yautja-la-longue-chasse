@@ -1,10 +1,15 @@
-name: Yautja V20 Owned Vehicle Livery QA
+name: Yautja V20–V21 Owned Mobility QA
 
 on:
   pull_request:
     branches: [main]
     paths:
       - 'app/game/systems/mobility/vehicleLiveryV20.ts'
+      - 'app/game/systems/mobility/chassisV21.ts'
+      - 'app/game/systems/mobility/workshop.ts'
+      - 'app/game/systems/mobility/controller.ts'
+      - 'app/game/systems/ownershipRegistryV1.ts'
+      - 'tests/mobility-multi-chassis-v21.test.mjs'
       - 'app/game/systems/mobility/ledger.ts'
       - 'app/game/MobilityGarage.tsx'
       - 'app/game/MobilityLiveryPanelV20.tsx'
@@ -15,6 +20,11 @@ on:
     branches: [docs/ownership-customization-alignment-20261207]
     paths:
       - 'app/game/systems/mobility/vehicleLiveryV20.ts'
+      - 'app/game/systems/mobility/chassisV21.ts'
+      - 'app/game/systems/mobility/workshop.ts'
+      - 'app/game/systems/mobility/controller.ts'
+      - 'app/game/systems/ownershipRegistryV1.ts'
+      - 'tests/mobility-multi-chassis-v21.test.mjs'
       - 'app/game/systems/mobility/ledger.ts'
       - 'app/game/MobilityGarage.tsx'
       - 'app/game/MobilityLiveryPanelV20.tsx'
@@ -77,10 +87,11 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Native owned vehicle paint and source-integrity tests
+      - name: Native V20 paints, V21 paid chassis and historical Forge regressions
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/mobility-vehicle-livery-v20.test.mjs
+          tests/mobility-multi-chassis-v21.test.mjs
           tests/mobility-forge-cooling-v1.test.mjs
       - name: Generate project types
         run: node node_modules/next/dist/bin/next typegen
@@ -90,4 +101,5 @@ jobs:
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/mobility/vehicleLiveryV20.ts
+          app/game/systems/mobility/chassisV21.ts
           app/game/MobilityLiveryPanelV20.tsx
