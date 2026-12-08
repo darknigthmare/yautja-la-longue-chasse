@@ -50,6 +50,12 @@ Le moteur V146 définit **trois zones graphiques pour chacune des huit pièces**
 
 **QA :** [`tests/companion-armor-details-v23.test.mjs`](../../tests/companion-armor-details-v23.test.mjs) couvre les 8×3 canaux, le rejet des valeurs non autorisées, les finitions non gagnées, les contrôles du panneau et la persistance V21/V22/V23. Les tests de [`companion-residence.test.mjs`](../../tests/companion-residence.test.mjs) couvrent aussi deux alliés réellement recrutés ayant des peintures/finitions différentes, la sauvegarde et l'anti-écrasement concurrent.
 
+## 2.2. Complément V24 — équipement de brassard fabriqué avec ressources réelles
+
+La [bible V24](equipement-acolytes-forge-v24.md) présente la première **pièce matérielle individuelle réellement forgée** pour les Acolytes originaux. Une chasse produit un trophée, l'échange V147 verse les matériaux de clan CL7/CL15, puis la forge physique du bord consomme **trois unités** et délivre un brassard à une personne recrutée, présente et libre, avec un reçu `companionResidence.bracersV24[]`. La pièce peut être portée ou rangée depuis l'armurerie ; l'apparence du quartier et du terrain réutilise la **pièce V146 existante**, marquée selon son clan de source. **Ce n'est pas encore un nouveau sprite 1:1, un bonus de défense ou un vrai inventaire d'armes.**
+
+La personnalisation de ce brassard est distincte des couleurs V21–V23 : **un pigment n'est jamais un objet**, une pièce forgée est liée à son identité et exige des matériaux, le bon lieu, un consentement et une écriture combinée des deux registres. Les tenues V21/V22/V23 restent compatibles avec les anciennes sauvegardes sans `bracersV24`.
+
 ## 3. Sauvegardes, sécurité et concurrence
 
 - Ancien format de tenue avec **quatre champs seulement** : toujours accepté, ne fabrique aucune `piecesV146`.
