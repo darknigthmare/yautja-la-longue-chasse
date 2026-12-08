@@ -11,6 +11,7 @@ import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, ty
 import { isCompanionMasteryEligibleV22, MASTERY_V22_MAX_DAMAGE_BONUS,
   type CompanionMasteryCombatV22 } from './companionMasteryV22';
 import { combineCompanionCombatBonusesV251 } from './companionCombatBalanceV251';
+import { companionCloseCombatKitV27, companionStrikeInReachV27 } from './companionCloseCombatV27';
 import { huntTacticalGoalV25, huntTacticalMayTargetV25,
   huntTacticalShouldChaseV25, validHuntTacticalOrderV25, type HuntTacticalOrderV25 } from './huntTacticalOrdersV25';
 
@@ -328,6 +329,7 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
     member.attackFlash = Math.max(0, member.attackFlash - delta);
     member.invulnerability = Math.max(0, member.invulnerability - delta);
     const self = point(member), leader = point(input.player);
+    const closeKitV27=companionCloseCombatKitV27(member.id,member.order);
     const stance = huntTacticalGoalV25({
       order:member.order,memberIndex:index,leaderCenterX:leader.x,
       leaderFacing:input.player.facing,extractionX:input.world.extraction.x,
@@ -409,7 +411,7 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
       }
     }
     if (target && member.status === 'active' && member.attackCooldown === 0 &&
-        Math.hypot(point(target).x - point(member).x, point(target).y - point(member).y) <= 108 &&
+        companionStrikeInReachV27(closeKitV27,point(member),point(target)) &&
         huntInsertionLineOfSight(point(member), point(target), input.world, input.covers)) {
       member.facing = point(target).x < point(member).x ? -1 : 1;
       const attack = EXPEDITION_MEMBER_ATTACK[member.id];
