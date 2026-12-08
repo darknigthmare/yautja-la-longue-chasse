@@ -1,0 +1,27 @@
+{
+  "id": "predator-killer-of-killers",
+  "name": "PREDATOR: KILLER OF KILLERS — DLC Tantalus",
+  "version": "0.5.0",
+  "release": "Instinct de chasse",
+  "entry": "JOUER_PREDATOR_KILLER_OF_KILLERS_V0_5_0_STANDALONE.html",
+  "modularEntry": "index.html",
+  "savePrefix": "tantalus.kok.v050.slot",
+  "content": {
+    "campaigns": 2,
+    "chapters": 26,
+    "zones": 181,
+    "codex": 100,
+    "achievements": 44,
+    "gallery": 66,
+    "challenges": 78,
+    "tacticalObjectives": 52,
+    "trials": 10
+  },
+  "hostTarget": {
+    "repo": "darknigthmare/aliens-tantalus-frontier",
+    "version": "86.0.0",
+    "commit": "496996f5ea557d970ec625aa346876f3eaed1c5f"
+  },
+  "nativeHostIntegration": false,
+  "canonLocked": true
+}

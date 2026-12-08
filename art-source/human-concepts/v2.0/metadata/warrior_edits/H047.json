@@ -1,0 +1,20 @@
+{
+  "id": "H047",
+  "status": "complete",
+  "generation_mode": "builtin_image_gen",
+  "prompt": "Use case: precise-object-edit and identity-preserve. Image 1 is the full-body edit target, Ume des Récifs, 27-year-old coastal scout and diver in Ryukyu circa 1560. Image 2 is her identity portrait reference. Preserve exactly her adult facial identity, age, skin, dark hair and loose high bun, body proportions, natural expression, off-white crossed-collar tunic, indigo sash and trousers, basket carried on shoulder, shell pendant, sheathed utility knife, bare feet, soft olive-grey studio background and original photographic lighting. Add only a short wooden-shafted spear with a plain functional iron spearhead, held upright in the currently empty lowered hand on the viewer's right. Spear total length about her own height minus 25cm, wooden butt resting beside her foot and spearhead completely visible around shoulder height. The hand grips its shaft naturally; the other hand keeps supporting the basket rope. Preserve the entire body and spear within the frame with head and foot margins. No new clothing or chest strap, no armor, no fantasy motifs, no text or collage, no blood. Produce one edited full-body photograph, not a new portrait.",
+  "source_output": "/workspace/scratch/6ac184d37189/generated_images/exec-66659df0-4858-4d8e-beef-9c1ef9093a1c.png",
+  "references": [
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/full_body/H047_full_body.png",
+    "/workspace/scratch/6ac184d37189/recovered_warriors/extracted_v1/portraits/H047_portrait.png"
+  ],
+  "output": "/workspace/scratch/6ac184d37189/output/human_warriors/full_body/H047_full_body.png",
+  "dimensions": [
+    1024,
+    1536
+  ],
+  "sha256": "7bb832cb8a36112f94d53816f3d58856d6cc86ee11a93c29d24e7bec6b68c440",
+  "bytes": 2025345,
+  "visual_check": "Lance simple en bois à pointe de fer entièrement visible, tenue naturelle. Panier, couteau, coquillage, tunique, sash et pantalon conservés; visage cohérent avec le portrait. Tête et pieds entiers.",
+  "portrait_action": "preserved original; face and upper clothing remain consistent"
+}

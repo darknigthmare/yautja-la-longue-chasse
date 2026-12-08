@@ -107,9 +107,9 @@ for(const name of ['persist','persistNursery','persistSocialProgress','go','laun
  // These callbacks check campaign access before they reach the rite guard.
  env.blackGodStatusV162 = a.blackGodStatusV162;
  env.tribunalAccessV147 = a.tribunalAccessV147;
- // go also reads the actual location before its rite guard to protect driving.
- // Supply the workshop location while keeping every mutation dependency absent.
- // returnToMainMenu reads screen first for its clan-war guard.
+ // These callbacks also read the current location before the rite guard to
+ // protect driving and active clan raids. Model the workshop location while
+ // keeping every mutation dependency absent.
  if(name==='go'||name==='returnToMainMenu')env.screen='trophies';
  const code=ts.transpileModule(`(${callback(name)})`,{compilerOptions:{module:ts.ModuleKind.None,target:ts.ScriptTarget.ES2022}}).outputText;
  const fn=runInNewContext(code,env);await fn({createdAt:owner});assert.equal(pending.current!==null,true);

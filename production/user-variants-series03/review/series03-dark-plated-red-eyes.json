@@ -1,0 +1,53 @@
+{
+  "id": "series03-dark-plated-red-eyes",
+  "number": 18,
+  "status": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "admittedToCompiled": true,
+  "cataloguesModifiedByThisAgent": false,
+  "runtimeGameplayTested": false,
+  "sourceReference": "27bf0126d847508a89f87db9d6c35523.webp",
+  "sourceReferenceSha256": "b99a853e80df985a96921da910d7cc600359bba0eab6307f0d0699d0cf3bd85b",
+  "sourceKitSha256": "b9eba0e3cec4ec5ad5411d1a8545e15ab3392d503e97a2d27a0892fa23c3797a",
+  "sourceKitSize": [
+    1536,
+    1024
+  ],
+  "sourceAlphaRange": [
+    0,
+    254
+  ],
+  "sourceTransparentPixels": 837846,
+  "exportAlphaCutoff": 16,
+  "bodySegments": 15,
+  "bodyReconstructionMaxRGBAError": 0,
+  "bodyAnatomyTop": 0,
+  "equipmentCount": 12,
+  "weaponCount": 2,
+  "maxEquipmentRelativeAspectError": 1.4315215945970294e-07,
+  "prompts": [
+    {
+      "path": "production/user-variants-series03/prompts/series03-dark-plated-red-eyes.txt",
+      "sha256": "11a3580635d07a0c494bb0b0f56b04126a611fdc5c2e6a3a2ca346ccc7556f6f"
+    }
+  ],
+  "limitations": [
+    "Asymétrie respectée: une seule grande épaulière, une plaque de cuisse gauche et une jambière gauche; côté opposé laissé en sous-tenue/écailles.",
+    "Base démasquée sans dreads ni armure, vêtement opaque olive texturé et short sombre permanents. Les bandes de cheville font partie de cette sous-tenue reconstruite et ne sont pas déclarées accessoires retirables.",
+    "Les jambes, pieds et la pointe entière de lance absents ou tronqués dans la photo sont reconstruits de façon conservatrice; la longueur et la forme exacte de la lance ne sont pas certifiées.",
+    "Proportions, silhouette du masque et gravures demandent revue artistique. Statut generated-unvalidated; fidélité 1:1 non certifiée.",
+    "Chaque canon porté possède un lien explicite carriedWeaponEntryId vers son modèle actif. Le rendu conserve le canon cosmétique lorsque ce modèle est absent de l’équipement actif; lorsque le même modèle est rendu, il remplace uniquement sa propre représentation portée. Les autres supports et le second canon Narin restent indépendants."
+  ],
+  "visualReviewStatus": "assembled-contact-inspected-candidate",
+  "visualReviewDate": "2026-12-07",
+  "userArtValidation": false,
+  "layoutSha256": "1e2cb1bf15c0934e3099b8a83adaef72c41a3e2b99e6941da4e1733917184243",
+  "compiledSha256": "2e5f814911d5fab1333d45b4b9ef4efd898caff97948cfc9d5791591d55e6d0a",
+  "carriedWeapons": [
+    {
+      "slot": "backpack",
+      "carriedWeaponEntryId": "user-series03-dark-plated-red-eyes-weapon-1",
+      "flipX": false
+    }
+  ]
+}

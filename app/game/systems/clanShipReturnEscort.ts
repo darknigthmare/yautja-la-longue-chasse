@@ -33,8 +33,9 @@ export type ClanShipReturnEscortCommand = { type: 'accept' | 'start' | 'confirm-
   { type: 'advance'; frames: ClanShipReturnEscortFrame[] } |
   { type: 'transfer-room'; roomId: ClanShipRoomId };
 export type ClanShipReturnEscortAction = ClanShipReturnEscortCommand & { ownerCreatedAt: string; expectedRevision: number };
-export type ClanShipReturnEscortCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' |
-  'expeditionRoster' | 'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'clanShipReturnEscort'>;
+export type ClanShipReturnEscortCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' |
+  'expeditionRoster' | 'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' |
+  'houndsV147' | 'warpEpochsV165' | 'spaceRoutesV159' | 'clanShipReturnEscort'>;
 export interface ClanShipReturnEscortContext {
   save: ClanShipReturnEscortCampaign; active: boolean; observation: ClanShipReturnEscortObservation | null;
 }
@@ -75,6 +76,12 @@ export function clanShipReturnEscortInReach(observation: ClanShipReturnEscortObs
 const allAtPost = (state: ClanShipReturnEscortState) => !!state.post && state.actors.every(actor =>
   actor.roomId === 'soins' && distance(actor, CLAN_SHIP_RETURN_ESCORT_POSTS[state.post!]) <= METRICS.interactionReach);
 
+// Version 1 confirmations also used the earlier bed centre. Preserve their
+// whole historical envelope when reading earned phases; never use it to grant new care.
+const confirmedAtKnownPost = (state: ClanShipReturnEscortState) => allAtPost(state) ||
+  state.post === 'medical-bed' && state.actors.every(actor =>
+    actor.roomId === 'soins' && distance(actor, { x: 740, y: 655 }) <= METRICS.interactionReach);
+
 export function inspectClanShipReturnEscort(raw: unknown, ownerCreatedAt: string): {
   status: 'absent' | 'valid' | 'invalid-save' | 'future-version'; state: ClanShipReturnEscortState | null;
 } {
@@ -109,7 +116,7 @@ export function inspectClanShipReturnEscort(raw: unknown, ownerCreatedAt: string
   if (Number(raw.simulatedSeconds) + 1e-6 < minimumSeconds) return invalid;
   const state = { ...raw, actors } as unknown as ClanShipReturnEscortState;
   if (['accepted', 'prepared'].includes(state.phase) && (state.simulatedSeconds !== 0 || actors.some((actor, index) => Object.entries(initialActors()[index]).some(([key, value]) => actor[key as keyof ClanShipReturnEscortActor] !== value)))) return invalid;
-  if (['at-medical', 'reported'].includes(state.phase) && !allAtPost(state)) return invalid;
+  if (['at-medical', 'reported'].includes(state.phase) && !confirmedAtKnownPost(state)) return invalid;
   return { status: 'valid', state };
 }
 function recovery(save: ClanShipReturnEscortCampaign) {
@@ -163,7 +170,9 @@ export function stepClanShipReturnEscort(state: ClanShipReturnEscortState, leade
     // Distinct flanks preserve readable feet around the leader. Both are
     // inside the native 64-unit interaction reach at the authored thresholds.
     const target = { x: leader.x + (index === 0 ? -40 : 40), y: leader.y - 40 };
-    const destination = isClanShipInteriorWalkable(actor.roomId, target) ? target : leader;
+    // A blocked flank means waiting on valid feet, never collapsing onto the leader.
+    if (!isClanShipInteriorWalkable(actor.roomId, target)) continue;
+    const destination = target;
     if (distance(actor, destination) < 1) continue;
     const path = planClanShipInteriorPath(actor.roomId, actor, destination);
     if (!path) continue;
@@ -230,12 +239,17 @@ export function actClanShipReturnEscort(action: ClanShipReturnEscortAction, cont
         if (!moved.accepted) return refuse('Le passage du pont ne peut pas être confirmé.');
         dockingState = moved.state;
         const spawn = clanShipInteriorSpawn('soins', 'hangar');
-        next.actors = current.actors.map((actor, index) => ({ ...actor, roomId: 'soins',
-          x: spawn.x + (index === 0 ? 20 : 45), y: spawn.y + (index === 0 ? -20 : 20), facing: spawn.facing }));
+        const actors = current.actors.map((actor, index) => ({ ...actor, roomId: 'soins' as const,
+          x: spawn.x + (index === 0 ? -40 : 40), y: spawn.y - 40, facing: spawn.facing }));
+        if (!actors.every(actor => isClanShipInteriorWalkable(actor.roomId, actor))) return refuse('La voie d’arrivée du groupe doit rester libre.');
+        next.actors = actors;
         break;
       }
       case 'confirm-medical':
-        if (current.phase !== 'escorting' || !allAtPost(current) || !presence(save)) return refuse('Accompagne toute l’équipe au poste choisi avec les responsables disponibles.');
+        if (current.phase !== 'escorting' || !allAtPost(current) || !presence(save) ||
+            current.actors.some((actor, index) => distance(actor, observation) <= METRICS.actorRadius * 2 ||
+              current.actors.some((other, otherIndex) => otherIndex < index && distance(actor, other) <= METRICS.actorRadius * 2)))
+          return refuse('Accompagne toute l’équipe au poste choisi avec des positions séparées et les responsables disponibles.');
         if (clanShipTrophyWitnessPost(save, 'black-suture') !== 'soins') return refuse('Suture Noire doit être présente dans la baie médicale pour confirmer ce contrôle. Le groupe attend sans perdre sa position.');
         next.phase = 'at-medical'; break;
       case 'report':

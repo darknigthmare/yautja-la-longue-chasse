@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "assets": [
+    {
+      "id": "wolf-cleaner-case-open",
+      "src": "/assets/field-supply-v3/wolf-cleaner-case-open.png",
+      "sourceWidth": 2172,
+      "sourceHeight": 724,
+      "alphaBounds": {
+        "x": 11,
+        "y": 9,
+        "width": 2150,
+        "height": 681
+      },
+      "pivot": {
+        "x": 1086,
+        "y": 689
+      },
+      "sha256": "5b7b16495a77ccc15345348b176711e250ff282e82b040cfd3454a566e0129fd",
+      "bytes": 2529773,
+      "status": "generated-unvalidated",
+      "provenance": "licensed-reference-adaptation",
+      "reference": "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/"
+    },
+    {
+      "id": "wolf-cleaner-case-closed",
+      "src": "/assets/field-supply-v3/wolf-cleaner-case-closed.png",
+      "sourceWidth": 2172,
+      "sourceHeight": 724,
+      "alphaBounds": {
+        "x": 61,
+        "y": 107,
+        "width": 2051,
+        "height": 495
+      },
+      "pivot": {
+        "x": 1086.5,
+        "y": 601
+      },
+      "sha256": "5777f4dc237f34b29048bd76e6d191f3cb7764d10789dedf5cc257c770ca89fa",
+      "bytes": 1778802,
+      "status": "generated-unvalidated",
+      "provenance": "licensed-reference-adaptation",
+      "reference": "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/"
+    }
+  ]
+}

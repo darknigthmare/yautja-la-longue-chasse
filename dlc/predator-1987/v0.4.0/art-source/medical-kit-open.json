@@ -1,0 +1,46 @@
+{
+  "id": "medical-kit-open",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one independent transparent game sprite by reconstructing ONLY the open Jungle Hunter medical equipment case clearly shown in reference image 1 from Predator (1987). Image 1 is the exact prop shape/material reference; image 2 is ONLY the detailed painted 2D asset finish used in our game, do not depict its net. Keep the distinctive dark faceted angular hinged case, angled lid on the right, moulded black instrument tray, large broad curved plier/syringe-like metallic implement in the left half, two reflective oval-ended tools and angular clamp arranged in the right lid as actually visible. Make the whole open case visible at the same slightly elevated three-quarter angle. Restrained aged dark metal, bronze-silver tools, readable subtle highlights. This is a standalone science-fiction prop sprite, not a medical diagram. Reconstruct only tiny hidden outer edges, do not redesign into a modern first-aid kit. No red cross, no labels, no invented glowing screens, no blood, no character, no hand, no branch, no scenery, no floor or cast shadow. Entire object centered with safe transparent margins. Crisp detailed realistic hand-painted 2D, match film proportions. Wide landscape canvas. True transparent alpha.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-345.jpg",
+      "sha256": "811fc6a5097ccb3a79261fbf663bd2bff60528f8f9254fce7973dc6e65df0cb6"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50"
+    }
+  ],
+  "file": "assets/medical-kit-open.png",
+  "generatedSourceBasename": "exec-7f62bec1-d627-420e-a063-98fe906f1cb8.png",
+  "sha256": "225eb739bd347ac7af4dfc4960b950cafd819ca9fa02d769bb55fd218bd1b15b",
+  "width": 1713,
+  "height": 918,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 36,
+    "y": 27,
+    "width": 1641,
+    "height": 867
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection de jeu reconstruite; détails hors champ et disposition complète non certifiés 1:1.",
+    "Pose fixe; aucun mouvement dessiné image par image."
+  ],
+  "label": "Jungle Hunter — trousse de soins ouverte",
+  "runtimeUsage": "fallback-only",
+  "runtimeRoleNote": "Conservé pour le secours de chargement ; la sélection normale utilise medical-kit-empty.",
+  "supersededBy": "medical-kit-empty"
+}

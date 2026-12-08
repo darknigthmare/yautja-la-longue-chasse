@@ -1,4 +1,6 @@
 import rawData from "../data/spaceTravelBoardingV1.json";
+import { validateShipEscapeResultV9 } from "./shipBoardingEscapeV9";
+import { appendShipBoardingClosureV9 } from "./shipBoardingAftermathV9";
 import {
   resolveShipBoardingClassIdV1, shipBoardingClassIdsV1,
   type ShipBoardingDirectionV1, type ShipBoardingLaunchV1, type ShipBoardingOutcomeIdV1, type ShipBoardingResultV1,
@@ -9,6 +11,10 @@ import {
   type SpacePersonalShipV159, type SpaceRouteTypeV159, type SpaceRoutesActionV159, type SpaceRoutesContextV159,
   type SpaceRoutesStateV159,
 } from "./spaceRoutesV159";
+import { inspectRescueHomingR1E } from "./spaceRescueHomingR1E";
+import { actRescueSortieR1EB, inspectRescueSortieR1EB } from "./spaceRescueSortieR1EB";
+import { nextRescueSafeReturnR1E } from "./spaceRescueSafeReturnR1E";
+import { isRescuePlayerExitWalkOrderR1EE, parseRescuePlayerTransferOrderR1EE } from "./spaceRescueTransferR1EE";
 
 /**
  * Ship contacts on a space route (V1) — boarding belongs to space exploration.
@@ -196,7 +202,8 @@ export function pendingSpaceTravelContactV1(
   if (ship.docked) return null;
   const state = readState(rawRoutes);
   const trip = state?.trip;
-  if (!state || !trip || pendingSpaceIncidentV159(state)) return null;
+  // SYS-02 : aucun nouveau contact sorti du tirage d'aller durant un vrai retour.
+  if (!state || !trip || trip.returnV1 || pendingSpaceIncidentV159(state)) return null;
   const contact = drawSpaceTravelContactV1(state.ownerCreatedAt, trip.tripId, trip.routeId);
   return contact && trip.legsDone === contact.atLeg ? contact : null;
 }
@@ -215,9 +222,84 @@ const fill = (text: string, values: Record<string, string | number>) =>
 export function spaceTravelAdvanceBlockedV1(
   rawRoutes: unknown, action: Pick<SpaceRoutesActionV159, "kind">, ship: Pick<SpacePersonalShipV159, "docked">,
 ): string | null {
-  if (action.kind !== "advance") return null;
+  if (action.kind !== "advance" && action.kind !== "begin-return") return null;
   const contact = pendingSpaceTravelContactV1(rawRoutes, ship);
+  // A hostile that has made contact cannot be erased by turning around before defending.
   return contact?.stance === "hostile" ? fill(D.text.blocked, { ship: contact.shipName }) : null;
+}
+
+/**
+ * A rescue reservation must not create a circular lock with an unresolved
+ * boarding: its settlement advances the personal route, which a live sortie
+ * correctly forbids. Replay the real SOS/radio/sortie journal: a cutter at its
+ * hangar may cancel, and an already-launched cutter may take only the next
+ * deterministic safe-return step. A player already in the passage can finish
+ * the observed walk to safety; no exception starts a new boarding, settles a
+ * report or moves the hunter's vessel.
+ */
+export function spaceRescueContactBlockedV1(
+  rawRoutes: unknown,
+  action: SpaceRoutesActionV159,
+  context: Pick<SpaceRoutesContextV159, "ownerCreatedAt" | "ship"> & {
+    unsettledBoarding?: boolean;
+    unsettledIncident?: boolean;
+  },
+): string | null {
+  if (action.kind !== "rescue-sortie" && action.kind !== "rescue-recovery") return null;
+  const state = inspectSpaceRoutesV159(rawRoutes, context.ownerCreatedAt).state;
+  const trip = state?.trip;
+  // An incident can temporarily hide the contact prompt on this same leg.
+  // Respect that already-drawn hostile before reserving or launching a cutter.
+  const contact = trip && !trip.returnV1 && !context.ship.docked
+    ? drawSpaceTravelContactV1(context.ownerCreatedAt, trip.tripId, trip.routeId) : null;
+  const hostile = contact?.stance === "hostile" && trip?.legsDone === contact.atLeg;
+  if (!hostile && !context.unsettledBoarding && !context.unsettledIncident) return null;
+
+  // H starts a new paid expedition from a received player. Its reservation
+  // cannot ignore a contact or an unsaved report. Once reserved, the source
+  // route is frozen by the save owner; finishing that promised passage must
+  // stay possible without deleting an existing contact or moving the hull.
+  if (action.kind === 'rescue-recovery') {
+    if (action.command !== 'reserve') return null;
+    if (context.unsettledBoarding)
+      return 'Le rapport d’abordage doit être confirmé avant une nouvelle expédition vers la coque.';
+    if (context.unsettledIncident)
+      return 'Le rapport du combat spatial doit être confirmé avant une nouvelle expédition vers la coque.';
+    return contact ? fill(D.text.blocked, { ship: contact.shipName }) : null;
+  }
+
+  if (state && trip && (action.command === "recall" || action.command === "safe-return-step" ||
+      action.command === "player-transfer-step" || action.command === "player-reception-step")) {
+    const signal = state.distressLogR1C?.find(entry => entry.tripId === trip.tripId);
+    const radio = state.rescueHomingLogR1E?.find(entry => entry.tripId === trip.tripId);
+    const sortie = state.rescueSortieLogR1EB?.find(entry => entry.tripId === trip.tripId);
+    const acknowledgement = radio
+      ? inspectRescueHomingR1E(radio, context.ownerCreatedAt).readout : null;
+    if (signal && sortie && acknowledgement?.phase === "acknowledged" && acknowledgement.proof) {
+      const origin = {
+        ownerCreatedAt: context.ownerCreatedAt, tripId: signal.tripId,
+        routeId: signal.routeId, hullInstanceId: signal.hullInstanceId,
+        atLeg: signal.atLeg, sourceSystemId: signal.originSystemId,
+      };
+      const readout = inspectRescueSortieR1EB(sortie, origin, acknowledgement.proof).readout;
+      if (action.command === "recall" && readout?.phase === "prepared" && readout.legsFromBase === 0 &&
+          (!readout.pilot || readout.pilot.throttle === 0) && !readout.docking) return null;
+      if (action.command === "safe-return-step" && readout && !readout.transport && nextRescueSafeReturnR1E(readout) &&
+          actRescueSortieR1EB(sortie, origin, acknowledgement.proof, {kind:"safe-return-step"})) return null;
+      if (readout && (action.command === "player-transfer-step" || action.command === "player-reception-step")) {
+        const command = parseRescuePlayerTransferOrderR1EE(action.command === "player-transfer-step"
+          ? {kind: action.command, direction: action.direction, observation: action.observation}
+          : {kind: action.command, observation: action.observation});
+        if (command && isRescuePlayerExitWalkOrderR1EE(readout.player, command) &&
+            actRescueSortieR1EB(sortie, origin, acknowledgement.proof, command)) return null;
+      }
+    }
+  }
+  if (context.unsettledBoarding)
+    return "Un résultat d’abordage reste à enregistrer : consignez-le avant de réserver ou déployer un cotre. Un cotre déjà réservé peut seulement annuler son départ ou suivre le retour guidé, sans déplacer votre vaisseau.";
+  if (context.unsettledIncident)
+    return "Rapport du combat spatial non encore enregistré : consignez-le avant de réserver ou déployer un cotre. Un cotre déjà réservé peut seulement annuler son départ ou suivre le retour guidé, sans déplacer votre vaisseau.";
+  return contact ? fill(D.text.blocked, { ship: contact.shipName }) : null;
 }
 
 /**
@@ -290,7 +372,7 @@ export interface SpaceTravelContactResultV1 {
 }
 
 const OUTCOMES_BY_DIRECTION: Readonly<Record<ShipBoardingDirectionV1, readonly ShipBoardingOutcomeIdV1[]>> = {
-  attack: ["captured", "withdrawn", "lost"],
+  attack: ["captured", "destroyed", "extracted", "withdrawn", "lost"],
   defence: ["repelled", "lost"],
 };
 
@@ -320,6 +402,7 @@ export function resolveSpaceTravelContactV1(
 
   let outcomeKey: (typeof OUTCOME_KEYS)[number];
   let delta = 0;
+  let specialFate: "destroyed" | "extracted" | null = null;
   const stakes = D.classStakes[contact.shipClassId];
   if (resolution.kind === "pass") {
     if (contact.stance === "hostile") return deny(fill(D.text.blocked, { ship: contact.shipName }));
@@ -329,9 +412,39 @@ export function resolveSpaceTravelContactV1(
     if (!result || !OUTCOMES_BY_DIRECTION[contact.direction].includes(result.outcome) || !wholeAmount(result.dishonour) || !stakes) {
       return deny("Rapport d’abordage illisible : le contact reste en attente.");
     }
-    if (result.outcome === "captured" || result.outcome === "repelled") {
+    const closure = result.aftermathV9;
+    if (closure && (
+      contact.direction !== "attack" ||
+      !validateShipEscapeResultV9(closure) ||
+      ((closure.fate === "destroyed" || closure.fate === "intact") && result.outcome !== "captured") ||
+      ((closure.fate === "lost-in-blast" || closure.fate === "lost-on-retreat") && result.outcome !== "lost")
+    )) return deny("Évacuation du navire incohérente : aucun résultat n'est attribué.");
+    if (result.outcome === "destroyed" || result.outcome === "extracted") {
+      // The space layer must not award ownership of an exploded or spared hull.
+      if (result.shipFate !== (result.outcome === "destroyed" ? "destroyed" : "spared") ||
+          result.returnedToAirlock !== true) {
+        return deny("Sas de retour ou sort du bâtiment non confirmé : rapport refusé.");
+      }
+      if (result.outcome === "destroyed" &&
+          (!["overload", "charges", "delayed"].includes(String(result.sabotageMethod)) ||
+            !Number.isSafeInteger(result.escapeSeconds) || Number(result.escapeSeconds) < 0 ||
+            !Number.isSafeInteger(result.escapeIntegrity) || Number(result.escapeIntegrity) <= 0 ||
+            Number(result.escapeIntegrity) > 100)) {
+        return deny("Sabotage ou extraction incohérent : rapport refusé.");
+      }
+      specialFate = result.outcome;
+      outcomeKey = "captured"; // stake category, NOT ship ownership
+      const factor = result.outcome === "destroyed" ? 0.8 : 0.5;
+      delta = Math.max(0, Math.round(stakes.captured * factor) - result.dishonour * D.dishonourPenaltyPerMark);
+    } else if (result.outcome === "captured" || result.outcome === "repelled") {
+      if (result.outcome === "captured" && result.shipFate && result.shipFate !== "prize") {
+        return deny("Une coque épargnée ne peut pas être enregistrée comme prise du clan.");
+      }
       outcomeKey = result.outcome;
-      delta = Math.max(0, stakes[outcomeKey] - result.dishonour * D.dishonourPenaltyPerMark);
+      // A ship deliberately destroyed after escaping is NOT a captured hull.
+      // No fictitious capture bounty can be minted from its wreckage.
+      delta = result.aftermathV9?.fate === "destroyed" ? 0
+        : Math.max(0, stakes[outcomeKey] - result.dishonour * D.dishonourPenaltyPerMark);
     } else if (result.outcome === "withdrawn") {
       outcomeKey = "withdrawn";
     } else {
@@ -342,11 +455,33 @@ export function resolveSpaceTravelContactV1(
 
   const sailed = actSpaceRoutesV159(inspected, { kind: "advance" }, context);
   if (!sailed.accepted || !sailed.state) return deny(sailed.message);
+  const closure = resolution.kind === "boarding" ? resolution.result.aftermathV9 : undefined;
+  const journal = closure ? appendShipBoardingClosureV9(
+    sailed.state.boardingClosuresV9 ?? [],{
+      tripId:contact.tripId,contactId:contact.contactId,shipClassId:contact.shipClassId,
+      aftermath:closure,
+    },sailed.state.tripSequence,
+  ) : null;
+  if (closure && !journal) return deny("Rapport de destruction déjà archivé ou invalide.");
+  const nextRoutes = journal ? { ...sailed.state, boardingClosuresV9:journal } : sailed.state;
   const nextMarks = Math.min(MARKS_LIMIT, Math.max(0, marks + delta));
   const applied = nextMarks - marks;
   return {
-    accepted: true, state: sailed.state, clanMarks: nextMarks, clanMarksDelta: applied,
-    message: `${fill(D.text.outcomes[outcomeKey], { ship: contact.shipName, marks: Math.abs(applied) })} ${sailed.message}`,
+    accepted: true, state: nextRoutes, clanMarks: nextMarks, clanMarksDelta: applied,
+    message: (specialFate === "destroyed"
+      ? "Le bâtiment " + contact.shipName + " a été saboté puis détruit. +" + Math.max(0, applied) + " marques de clan."
+      : specialFate === "extracted"
+        ? "Le chasseur a quitté " + contact.shipName + " sans détruire la coque. +" + Math.max(0, applied) + " marques de clan."
+        : fill(D.text.outcomes[outcomeKey], { ship: contact.shipName, marks: Math.abs(applied) })) + " " + sailed.message +
+      (closure?.fate === "destroyed"
+        ? " Réacteur saboté, navette évacuée, coque ennemie détruite. Aucune prime de capture."
+        : closure?.fate === "lost-in-blast"
+        ? " Surcharge déclenchée avant l'extraction : perte confirmée."
+        : closure?.fate === "lost-on-retreat"
+        ? " Retour à la navette échoué, navire ennemi intact. Aucune prime de capture."
+        : closure?.fate === "intact"
+        ? " Retour au vaisseau personnel accompli ; coque ennemie intacte, propriété non transférée." : ""),
+
     ...(sailed.arrivedAt ? { arrivedAt: sailed.arrivedAt } : {}),
   };
 }

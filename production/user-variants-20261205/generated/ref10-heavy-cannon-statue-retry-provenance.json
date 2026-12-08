@@ -1,0 +1,23 @@
+{
+  "id": "ref10-heavy-cannon-statue",
+  "sourcePaths": [
+    "/workspace/scratch/4e0a7f156b79/references/Yautja The Long Hunt/9cf79404222bc29ca008d670c7fa661a.webp",
+    "/workspace/scratch/4e0a7f156b79/yautja/production/user-variants-20261205/generated/ref07-blue-dreads-polearm-kit.png"
+  ],
+  "prompt": "Use case: identity-preserve / standalone modular game character.\nMake a wide 3:2 transparent PNG for Yautja: The Long Hunt. Input1 is sole character identity source. Input2 is ONLY the rich detailed weathered 2D game sprite style and tidy separated equipment layout, never its character design.\nThis SAFE SIMPLIFIED KIT contains ONLY fully equipped creatures and detached armor/gear. NO nude or undressed anatomical study. LEFT THIRD: one whole adult fictional alien wearing all of its armor, modest opaque knee-length tribal loincloth and visible equipment, head-to-toes, front relaxed A-pose, open empty hands. MIDDLE THIRD: the same exact fully equipped whole alien again, same pose and proportions, with no handheld weapons, provided as a redundant intact reference image, not an undressed body. RIGHT THIRD: each armor component individually detached and isolated, no flesh inside armor pieces, no gore. Mask if source has one, intact dreadlocks, chest harness, individual left and right shoulders, gauntlets, belt, thigh plates, greaves, foot armor, dorsal pack and cannon if shown. Any weapon complete separately at bottom; keep blades, poles, guns uncropped. Clearly separated pieces with broad transparent gutters, no overlaps. NO text, no labels, no scenic backdrop, no ground, no pedestal, no gradients. Actual transparent alpha.\nMaintain the same source identity, palette, facial structure, material and proportions; source's cropped unseen regions may only receive restrained matching continuation. Do not copy example's equipment.\nPreserve this unmasked massive armored alien: red-brown four-mandibled face with yellow tusks, long PALE GRAY WHITE dreadlocks, tan mottled rough skin, black overlapping shoulder pauldron, thick dark gauntlet mechanisms with copper rails, bone-tooth necklace, black leather belt/pouches, opaque dark knee-length loincloth, simple matching dark thigh/shin armor. The enormous heavy black shoulder cannon has a huge circular open bore, weathered black/copper surface and broad mechanical rear housing, not a standard slim cannon. Isolate whole cannon+mount/cables, dorsal pack, pale dreadlocks, chest/shoulder armor, two gauntlets, belt and limb armor. No biomask exists in source so do NOT create one. No invented handheld weapon from the cropped foreground object. Both whole character views fully equipped and modestly covered, not a bare anatomy study. No statue base.",
+  "tool": "image_gen.imagegen",
+  "transparent_background": true,
+  "generatedOriginal": "/workspace/scratch/4e0a7f156b79/generated_images/exec-44ad296c-7d1b-4730-a387-bea0f287c5d8.png",
+  "kitPath": "/workspace/scratch/4e0a7f156b79/yautja/production/user-variants-20261205/generated/ref10-heavy-cannon-statue-kit.png",
+  "status": "generated-equipped-only-candidate",
+  "underbodyStatus": "not-produced; middle figure is a second fully-equipped reference, not a removable-armor underbody",
+  "review": {
+    "artwork": "Safely simplified kit contains full equipped character and isolated equipment; no anatomy base generated.",
+    "issues": [
+      "No genuine armor-free underlying body. Do NOT register duplicate equipped middle figure as a bare base.",
+      "Source hidden areas reconstructed.",
+      "Armor/mesh cutouts may retain skin-colored fills.",
+      "Full source likeness remains subject to art review."
+    ]
+  }
+}

@@ -233,7 +233,7 @@ async function proveDossier(challengerPage, expected) {
   assert.doesNotMatch(signedFile.toString(), new RegExp(tokens.join('|')));
   record('Le téléchargement authentifié contient le reçu Ed25519 inscrit par SQLite, sans jeton.');
 
-  const result = await build({entryPoints: ['tests/browser/clan-w3-s14-receipt-dossier.fixture.tsx'],
+  const result = await build({external:['/game/*'],entryPoints: ['tests/browser/clan-w3-s14-receipt-dossier.fixture.tsx'],
     outdir: directory, write: false, bundle: true, platform: 'browser', format: 'iife', jsx: 'automatic',
     define: {'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_YAUTJA_W3_S14_VERIFY_KEY': JSON.stringify(trustedKey)}});
   const js = result.outputFiles.find(file => file.path.endsWith('.js')).contents;

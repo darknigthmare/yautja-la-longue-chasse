@@ -111,7 +111,7 @@ export function inspectClanShipTrophyHearing(raw: unknown, ownerCreatedAt: strin
 
 /** Shared by the historical incident route and the meeting. An eligible
  * interview is not a recruitment, and a managed resident must really be aboard. */
-export function clanShipTrophyWitnessPost(save: ClanShipTrophyHearingCampaign, npcId: ClanShipNpcId): ClanShipRoomId | null {
+export function clanShipTrophyWitnessPost(save: CompanionCampaign, npcId: ClanShipNpcId): ClanShipRoomId | null {
   const operations = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
   if (!operations) return null;
   const npc = CLAN_SHIP_RECRUITS.find(entry => entry.id === npcId);

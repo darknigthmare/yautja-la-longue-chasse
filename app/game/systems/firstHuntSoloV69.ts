@@ -7,6 +7,8 @@ export interface SoloV69Receipt { id: SoloV69Proof; sourceId: 'solo.thresholds.v
 export interface SoloV69Actor { x: number; y: number; vx: number; vy: number; facing: -1 | 1; crouched: boolean }
 export interface SoloV69State {
   version: 1; phase: SoloV69Phase; tick: number; phaseStartedAt: number; walked: number; player: SoloV69Actor;
+  /** New lessons credit a turn only while the novice actually watches it. Older checkpoints retain their recorded lesson. */
+  observationRules?: 1;
   veteran: { x: number; facing: -1 | 1; turns: number };
   observedTurns: number; observedTicks: number; shadowPosts: number; alarm: number; detections: number; scan: number;
   gateTimers: [number, number, number]; gatesCrossed: number;
@@ -33,10 +35,10 @@ export const soloV69Hazard = (tick: number) => tick % 300 < 75 ? 'warning' : tic
 /** Physical evidence must be committed at its actual position before another
  * simulation step can leave it. The two-second autosave only covers movement. */
 export function soloV69NeedsImmediateCheckpoint(before: SoloV69State, next: SoloV69State): boolean {
-  return before.phase !== next.phase || before.shadowPosts !== next.shadowPosts || before.waitingSignal !== next.waitingSignal || before.scouted !== next.scouted || before.escortSignals !== next.escortSignals || before.trainee.following !== next.trainee.following || next.gateTimers.some((timer, i) => timer > before.gateTimers[i]);
+  return before.phase !== next.phase || before.observedTurns !== next.observedTurns || before.shadowPosts !== next.shadowPosts || before.waitingSignal !== next.waitingSignal || before.scouted !== next.scouted || before.escortSignals !== next.escortSignals || before.trainee.following !== next.trainee.following || next.gateTimers.some((timer, i) => timer > before.gateTimers[i]);
 }
 export function createSoloV69State(): SoloV69State {
-  return { version: 1, phase: 'briefing', tick: 0, phaseStartedAt: 0, walked: 0, player: { x: 125, y: 430, vx: 0, vy: 0, facing: 1, crouched: false },
+  return { version: 1, observationRules: 1, phase: 'briefing', tick: 0, phaseStartedAt: 0, walked: 0, player: { x: 125, y: 430, vx: 0, vy: 0, facing: 1, crouched: false },
     veteran: { x: 1960, facing: -1, turns: 0 }, observedTurns: 0, observedTicks: 0, shadowPosts: 0, alarm: 0, detections: 0, scan: 0,
     gateTimers: [0, 0, 0], gatesCrossed: 0, trainee: { x: 4300, following: false, reached: false }, waitingSignal: false, scouted: false, escortSignals: 0,
     inputArmed: false, previousJump: false, previousInteract: false, previousCommand: false, milestones: {} };
@@ -54,16 +56,18 @@ export function soloV69Detected(s: SoloV69State) {
   return signed >= 0 && signed < (a.crouched ? 185 : 315) && !soloV69Covered(s);
 }
 export function normalizeSoloV69State(v: unknown): SoloV69State | null {
+  if (record(v) && v.observationRules !== undefined && v.observationRules !== 1) return null;
   if (!record(v) || v.version !== 1 || !SOLO_V69_PHASES.some(p => p === v.phase) || !record(v.player) || !record(v.veteran) || !record(v.trainee) || !record(v.milestones) || !integer(v.tick, 0, 5_184_000) || !integer(v.phaseStartedAt, 0, v.tick) || !finite(v.walked, 0, v.tick * 3.5 + .1) || !Array.isArray(v.gateTimers) || v.gateTimers.length !== 3 || !v.gateTimers.every((t, i) => integer(t, 0, SOLO_V69_GATES[i].openTicks)) || !integer(v.gatesCrossed, 0, 3) || !integer(v.shadowPosts, 0, 3) || !integer(v.observedTurns, 0, 2) || !integer(v.observedTicks, 0, 180) || !integer(v.alarm, 0, 120) || !integer(v.detections, 0, 9999) || !integer(v.scan, 0, 89) || !integer(v.escortSignals, 0, 9999) || typeof v.waitingSignal !== 'boolean' || typeof v.scouted !== 'boolean') return null;
   const a = v.player, b = v.veteran, c = v.trainee, phase = v.phase as SoloV69Phase, count = soloV69ProofCount({ phase });
   if (!finite(a.x, 65, 5710) || !finite(a.y, 170, 430) || !finite(a.vx, -3.5, 3.5) || !finite(a.vy, -12, 16) || ![1, -1].includes(a.facing as number) || typeof a.crouched !== 'boolean' || !finite(b.x, 1150, 2160) || ![1, -1].includes(b.facing as number) || !integer(b.turns, 0, 99999) || !finite(c.x, 4200, 5530) || typeof c.following !== 'boolean' || typeof c.reached !== 'boolean') return null;
   if (SOLO_V69_ROCKS.some(r => (a.x as number) > r.x - 17 + .01 && (a.x as number) < r.x + r.width + 17 - .01 && (a.y as number) > r.y + .01)) return null;
   if (count >= 2 && (v.observedTicks !== 180 || v.observedTurns !== 2) || count < 3 && v.shadowPosts !== 0 || count >= 4 && v.shadowPosts !== 3 || v.gatesCrossed !== (count < 4 ? 0 : Math.min(3, count - 4)) || count < 8 && (c.following || c.reached || v.waitingSignal || v.scouted || v.escortSignals !== 0) || count >= 9 && (!c.reached || c.following || !v.waitingSignal || !v.scouted || v.escortSignals < 3 || !finite(c.x, 5300, 5530)) || (count < 2 && (v.observedTicks as number) === 180)) return null;
+  if (v.observationRules === 1 && (v.observedTurns > (b.turns as number) || v.observedTurns > v.observedTicks)) return null;
   if (phase !== 'observation' && count < 2 && (v.observedTicks !== 0 || v.observedTurns !== 0) || !['signals', 'stealth', 'escort', 'recognition'].includes(phase) && v.scan !== 0 || count !== Object.keys(v.milestones).length) return null;
   const milestones: SoloV69State['milestones'] = {}; let previous = 0;
   for (const id of SOLO_V69_PROOFS.slice(0, count)) { const tick = v.milestones[id]; if (!integer(tick, 1, v.tick) || tick <= previous) return null; previous = tick; milestones[id] = tick; }
   if (previous > v.phaseStartedAt) return null;
-  return { version: 1, phase, tick: v.tick, phaseStartedAt: v.phaseStartedAt, walked: v.walked, player: { x: a.x, y: a.y, vx: a.vx, vy: a.vy, facing: a.facing as -1 | 1, crouched: a.crouched }, veteran: { x: b.x, facing: b.facing as -1 | 1, turns: b.turns }, observedTurns: v.observedTurns, observedTicks: v.observedTicks, shadowPosts: v.shadowPosts, alarm: v.alarm, detections: v.detections, scan: v.scan, gateTimers: v.gateTimers as SoloV69State['gateTimers'], gatesCrossed: v.gatesCrossed, trainee: { x: c.x, following: c.following, reached: c.reached }, waitingSignal: v.waitingSignal, scouted: v.scouted, escortSignals: v.escortSignals, inputArmed: false, previousJump: false, previousInteract: false, previousCommand: false, milestones };
+  return { version: 1, ...(v.observationRules === 1 ? { observationRules: 1 } : {}), phase, tick: v.tick, phaseStartedAt: v.phaseStartedAt, walked: v.walked, player: { x: a.x, y: a.y, vx: a.vx, vy: a.vy, facing: a.facing as -1 | 1, crouched: a.crouched }, veteran: { x: b.x, facing: b.facing as -1 | 1, turns: b.turns }, observedTurns: v.observedTurns, observedTicks: v.observedTicks, shadowPosts: v.shadowPosts, alarm: v.alarm, detections: v.detections, scan: v.scan, gateTimers: v.gateTimers as SoloV69State['gateTimers'], gatesCrossed: v.gatesCrossed, trainee: { x: c.x, following: c.following, reached: c.reached }, waitingSignal: v.waitingSignal, scouted: v.scouted, escortSignals: v.escortSignals, inputArmed: false, previousJump: false, previousInteract: false, previousCommand: false, milestones };
 }
 function movePlayer(s: SoloV69State, direction: -1 | 0 | 1, jump: boolean) {
   const a = s.player, oldX = a.x, oldY = a.y;
@@ -94,7 +98,13 @@ export function stepSoloV69(state: SoloV69State, input: SoloV69Input, env: SoloV
   const proof = (id: SoloV69Proof, phase: SoloV69Phase) => { s.milestones[id] = s.tick; receipts.push({ id, sourceId: 'solo.thresholds.v69', tick: s.tick }); transition(phase); };
   if (s.phase === 'briefing' && near(160) && interact) proof('briefed', 'observation');
   else if (s.phase === 'observation') {
-    if (near(820) && !a.vx && input.interact) { s.observedTicks = Math.min(179, s.observedTicks + 1); s.observedTurns = Math.min(2, s.veteran.turns); if (s.observedTicks >= 179 && s.observedTurns === 2) { s.observedTicks = 180; proof('veteran-observed', 'signals'); } }
+    if (near(820) && !a.vx && input.interact && (!s.observationRules || a.facing === 1)) {
+      s.observedTicks = Math.min(179, s.observedTicks + 1);
+      s.observedTurns = s.observationRules === 1
+        ? Math.min(2, s.observedTurns + Number(s.veteran.turns > state.veteran.turns))
+        : Math.min(2, s.veteran.turns);
+      if (s.observedTicks >= 179 && s.observedTurns === 2) { s.observedTicks = 180; proof('veteran-observed', 'signals'); }
+    }
   } else if (s.phase === 'signals') { s.scan = near(1070) && a.crouched && !a.vx && input.interact && !s.alarm && !soloV69Detected(s) ? s.scan + 1 : 0; if (s.scan >= 45) proof('signals-read', 'stealth'); }
   else if (s.phase === 'stealth') { s.scan = near(SOLO_V69_POSTS[s.shadowPosts]) && a.crouched && !a.vx && input.interact && !s.alarm && !soloV69Detected(s) ? s.scan + 1 : 0; if (s.scan >= 45) { s.shadowPosts++; s.scan = 0; if (s.shadowPosts === 3) proof('shadow-route', 'gate-first'); } }
   else if (soloV69GateIndex(s.phase) >= 0) {
@@ -118,7 +128,9 @@ export function soloV69Objective(s: SoloV69State): { title: string; instruction:
   if (gate >= 0) { const g = SOLO_V69_GATES[gate]; return { title: g.label, instruction: s.gateTimers[gate] ? `Le sas reste ouvert ${(s.gateTimers[gate] / 60).toFixed(1)} s. Franchis la borne de sortie${gate ? ' en sautant l’affleurement' : ''}. Une fois franchi, il reste ouvert pour ton retour.` : 'Approche une borne de commande, relâche puis presse Interaction. Cours jusqu’à la borne de sortie. La commande de l’autre côté permet de rouvrir si la fenêtre expire ; les sas précédents restent acquis.', targetX: s.gateTimers[gate] ? g.exitX + 6 : aPastGate(s, g.x) ? g.x + 45 : g.leverX }; }
   const objectives: Record<Exclude<SoloV69Phase, 'gate-first' | 'gate-second' | 'gate-third'>, { title: string; instruction: string; targetX: number | null }> = {
     briefing: { title: 'Les Seuils du Premier Sang', instruction: 'Écoute le vétéran. Cette préparation vérifie l’observation, les ouvertures et le retour des autres ; elle ne donne ni Blooded ni vaisseau.', targetX: 160 },
-    observation: { title: 'Suivre sans être vu', instruction: `Rejoins le poste d’observation. Maintiens Interaction immobile pendant deux demi-tours du vétéran : ${s.observedTurns}/2, observation ${Math.min(180, s.observedTicks)}/180.`, targetX: 820 },
+    observation: { title: 'Suivre sans être vu', instruction: s.observationRules === 1
+      ? `Rejoins le poste d’observation et tourne-toi vers le vétéran. Maintiens Interaction immobile pour voir deux demi-tours : ${s.observedTurns}/2, observation ${Math.min(180, s.observedTicks)}/180. Les demi-tours accomplis pendant ton absence ne sont pas observés.`
+      : `Rejoins le poste d’observation. Maintiens Interaction immobile pendant deux demi-tours du vétéran : ${s.observedTurns}/2, observation ${Math.min(180, s.observedTicks)}/180.`, targetX: 820 },
     signals: { title: 'Lire le regard du vétéran', instruction: 'À la borne, maintiens Marche à couvert et Interaction. Son cône indique le regard ; un affleurement entre lui et toi coupe sa vue. Une alerte interrompt le relevé.', targetX: 1070 },
     stealth: { title: 'Trois postes dans l’ombre', instruction: `Postes ${s.shadowPosts}/3. Avance lentement à couvert, contourne les affleurements en sautant ; à chaque borne, garde Couvert et Interaction 45 instants sans alerte.`, targetX: SOLO_V69_POSTS[s.shadowPosts] ?? null },
     evacuation: { title: 'La place du dernier', instruction: 'Rejoins le novice au relais et écoute la consigne. Il reste au clan ; cet exercice n’est pas une nouvelle chasse qualifiante.', targetX: 4300 },

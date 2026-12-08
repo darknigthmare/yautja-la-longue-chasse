@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-chasseresse-yautja-masquee-au-combistick",
+  "arenaId": "arena-dlc-user-chasseresse-yautja-masquee-au-combistick-duel",
+  "runtimeArenaId": "arena-081-cercle-obsidienne",
+  "association": "original-exhibition",
+  "sourceStatus": "original-selected",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/a6b2781b35b33a9237caa0e02f738c383d511c85d1a1c18196219ebea958a2f2.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/a6b2781b35b33a9237caa0e02f738c383d511c85d1a1c18196219ebea958a2f2.png",
+    "stanceSha256": "a6b2781b35b33a9237caa0e02f738c383d511c85d1a1c18196219ebea958a2f2",
+    "defaultVariantId": "chasseresse-yautja-masquee-au-combistick-pose-a6b2781b35"
+  },
+  "variants": [
+    {
+      "id": "chasseresse-yautja-masquee-au-combistick-pose-a6b2781b35",
+      "name": "Avec masque",
+      "sprite": "/game/sprites/v44/user-hunters/a6b2781b35b33a9237caa0e02f738c383d511c85d1a1c18196219ebea958a2f2.png",
+      "sha256": "a6b2781b35b33a9237caa0e02f738c383d511c85d1a1c18196219ebea958a2f2"
+    },
+    {
+      "id": "yautja-sans-biomasque-en-posture-de-combat-pose-9a5e478b6f",
+      "name": "Sans masque",
+      "sprite": "/game/sprites/v44/user-hunters/9a5e478b6fb5a128c0f646fbd3f616cc681b8ebb37a67f939b331a4568f805c4.png",
+      "sha256": "9a5e478b6fb5a128c0f646fbd3f616cc681b8ebb37a67f939b331a4568f805c4"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": []
+}

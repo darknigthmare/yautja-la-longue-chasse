@@ -1,0 +1,401 @@
+name: SYS-02 space-route return and continuity
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/game/systems/spaceRoutesV159.ts"
+      - "app/game/systems/spaceTravelBoardingV1.ts"
+      - "app/game/systems/spaceRouteHullR1C.ts"
+      - "app/game/systems/spaceHullSupplyR1D.ts"
+      - "app/game/systems/spaceHullDockServiceR1D.ts"
+      - "app/game/systems/spaceRescueHomingR1E.ts"
+      - "app/game/systems/spaceRescueCrewProofR1E.ts"
+      - "app/game/systems/spaceRescueSortieR1EB.ts"
+      - "app/game/systems/spaceRescuePilotR1EC.ts"
+      - "app/game/systems/spaceRescueDockingR1ED.ts"
+      - "app/game/systems/spaceRescueSafeReturnR1E.ts"
+      - "app/game/systems/spaceRescueInterventionR1EF.ts"
+      - "app/game/systems/spaceRescuePresenceR1EF.ts"
+      - "app/game/systems/spaceRescueTransportR1EG.ts"
+      - "app/game/systems/spaceRescueTransportContinuityR1EG.ts"
+      - "app/game/systems/spaceRescueRecoveryR1EH.ts"
+      - "app/game/systems/spaceRescueRecoveryPresenceR1EH.ts"
+      - "app/game/systems/campaignSlots.ts"
+      - "app/game/systems/completeArchive.ts"
+      - "app/game/systems/shipInterior25d.ts"
+      - "app/game/systems/companionResidence.ts"
+      - "app/game/systems/mainMenuModesV81.ts"
+      - "app/game/SpaceRescueInterventionPanelR1EF.tsx"
+      - "app/game/SpaceRescueInterventionPanelR1EF.module.css"
+      - "app/game/SpaceRescueTransportPanelR1EG.tsx"
+      - "app/game/SpaceRescueTransportPanelR1EG.module.css"
+      - "app/game/SpaceRescueRecoverySceneR1EH.tsx"
+      - "app/game/SpaceRescueRecoverySceneR1EH.module.css"
+      - "app/game/ClanShipInterior.tsx"
+      - "app/game/ClanShipInterior.module.css"
+      - "app/game/systems/clanShipInterior.ts"
+      - "app/game/CampaignMainMenu.tsx"
+      - "app/game/systems/spaceRescueContinuityR1E.ts"
+      - "app/game/systems/spaceRescueTransferR1EE.ts"
+      - "app/game/systems/spaceRescuePresenceR1EE.ts"
+      - "app/game/systems/spaceRescueWalkR1EE.ts"
+      - "app/game/systems/clanShipDocking.ts"
+      - "app/game/SpaceRescueTransferSceneR1EE.tsx"
+      - "app/game/SpaceRescueTransferSceneR1EE.module.css"
+      - "app/game/ShipInterior25D.tsx"
+      - "app/game/ClanWarPanelV85.tsx"
+      - "app/game/SpaceRescueSortiePanelR1EB.tsx"
+      - "app/game/SpaceRescuePilotPanelR1EC.tsx"
+      - "app/game/SpaceRescueSafeReturnPanelR1E.tsx"
+      - "app/game/SpaceRescuePilotPanelR1EC.module.css"
+      - "app/game/SpaceRescueDockingPanelR1ED.tsx"
+      - "app/game/SpaceRescueDockingPanelR1ED.module.css"
+      - "app/game/SpaceRescueSortiePanelR1EB.module.css"
+      - "app/game/SpaceRescueHomingPanelR1E.tsx"
+      - "app/game/SpaceRescueHomingPanelR1E.module.css"
+      - "app/game/save.ts"
+      - "app/game/ShipHullMaintenancePanelR1D.tsx"
+      - "app/game/ShipHullMaintenancePanelR1D.module.css"
+      - "app/game/ClanShipHub.tsx"
+      - "app/game/systems/spaceRouteIncidentBattleV1.ts"
+      - "app/game/systems/clanShipSpaceBattleV1.ts"
+      - "app/game/ClanShipSpaceBattleV1.tsx"
+      - "app/game/SpaceRouteIncidentBattleHandoffV1.tsx"
+      - "app/game/GameClient.tsx"
+      - "app/game/SpaceRoutesPanelV159.tsx"
+      - "tests/space-route-return-sys02.test.mjs"
+      - "tests/space-route-hull-sys02.test.mjs"
+      - "tests/space-hull-supply-r1d.test.mjs"
+      - "tests/space-rescue-homing-r1e.test.mjs"
+      - "tests/space-rescue-clan-roster-r1e.test.mjs"
+      - "tests/space-rescue-sortie-r1eb.test.mjs"
+      - "tests/space-rescue-pilot-r1ec.test.mjs"
+      - "tests/space-rescue-docking-r1ed.test.mjs"
+      - "tests/space-rescue-safe-return-r1e.test.mjs"
+      - "tests/space-rescue-contact-lock-r1e.test.mjs"
+      - "tests/space-rescue-intervention-r1ef.test.mjs"
+      - "tests/space-rescue-presence-r1ef.test.mjs"
+      - "tests/space-rescue-transport-r1eg.test.mjs"
+      - "tests/helpers/space-rescue-transport-fixture-r1eg.mjs"
+      - "tests/campaign-slots.test.mjs"
+      - "tests/complete-archive.test.mjs"
+      - "tests/complete-archive-adversarial.test.mjs"
+      - "tests/clan-ship-interior.test.mjs"
+      - "tests/helpers/space-rescue-campaign-r1e.mjs"
+      - "tests/helpers/space-rescue-intervention-fixture-r1ef.mjs"
+      - "tests/companion-residence.test.mjs"
+      - "tests/main-menu-modes-v81.test.mjs"
+      - "tests/space-rescue-return-budget-r1e.test.mjs"
+      - "tests/space-rescue-continuity-r1e.test.mjs"
+      - "tests/space-rescue-transfer-r1ee.test.mjs"
+      - "tests/space-rescue-presence-save-r1ee.test.mjs"
+      - "tests/space-rescue-command-only-r1ee.test.mjs"
+      - "tests/ship-interior-25d.test.mjs"
+      - "tests/browser/space-rescue-r1e/**"
+      - "tests/browser/space-rescue-intervention-r1ef/**"
+      - "tests/browser/space-rescue-transport-r1eg/**"
+      - "tests/browser/space-rescue-r1ee/**"
+      - "tests/browser/space-rescue-recovery-r1eh/**"
+      - "scripts/qa-space-rescue-browser-r1e.mjs"
+      - "scripts/qa-space-rescue-browser-r1ee.mjs"
+      - "tests/helpers/space-rescue-player-campaign-r1ee.mjs"
+      - "scripts/qa-space-rescue-intervention-browser-r1ef.mjs"
+      - "scripts/qa-space-rescue-transport-browser-r1eg.mjs"
+      - "scripts/qa-space-rescue-recovery-browser-r1eh.mjs"
+      - "tests/space-rescue-recovery-r1eh.test.mjs"
+      - "tests/space-rescue-recovery-save-r1eh.test.mjs"
+      - "tests/helpers/space-rescue-recovery-fixture-r1eh.mjs"
+      - "tests/helpers/homeworld-scene-ssr-v78.mjs"
+      - "tests/helpers/ship-receipt-v161.mjs"
+      - "tests/clan-ship-docking.test.mjs"
+      - "tests/clan-ship-save.test.mjs"
+      - "tests/clan-ship-operations-save.test.mjs"
+      - "tests/save-storage-status.test.mjs"
+      - "package.json"
+      - "package-lock.json"
+      - "tsconfig.json"
+      - "tests/clan-ship-space-battle-v1.test.mjs"
+      - "tests/space-routes-v159.test.mjs"
+      - "tests/space-travel-boarding-v1.test.mjs"
+      - "tests/space-route-incident-battle-v1.test.mjs"
+      - ".openai/hosting.json"
+      - "build/sites-vite-plugin.ts"
+      - "content/the-pit/les-masques-brises/art-index.v1.json"
+      - "content/the-pit/les-masques-brises/extension.v1.json"
+      - ".github/workflows/sys02-route-return.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sys02-return-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  route-return:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: "--max-old-space-size=3072"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          # Test the PR's actual commit, not a synthetic merge or a different main.
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /types/
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
+            /public/game/dialogues/
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/base.svg
+            /public/game/assets/v139/rig-gauntlets/jungle-hunter/lid.svg
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/belt.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/bracer.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/chest-classic.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/knee.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/shin.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/shoulder-classic.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/thigh-lower.webp
+            /public/game/assets/v3/actors/yautja/hunter/armor/registered/thigh.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/net/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/foot-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/hand-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/lower-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/pelvis.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/shin-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/thigh-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/torso.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-back.webp
+            /public/game/assets/v3/actors/yautja/hunter/body/classic/parts/upper-arm-front.webp
+            /public/game/assets/v3/actors/yautja/hunter/dreads/registered/classic.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/barrel.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/cannon.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-lower.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/caster-upper.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/mount.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/muzzle.webp
+            /public/game/assets/v3/actors/yautja/hunter/equipment/registered/yoke.webp
+            /public/game/assets/v3/actors/yautja/hunter/gear/registered/audio-decoy.webp
+            /public/game/assets/v3/actors/yautja/hunter/gear/registered/motion-sensor.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-bindings.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-skull.webp
+            /public/game/assets/v3/actors/yautja/hunter/trophies/registered/trophy-spine.webp
+            /public/game/assets/v3/actors/yautja/hunter/weapons/registered/combistick.webp
+            /public/game/clan-ship/interiors/archives-v1.webp
+            /public/game/clan-ship/interiors/hangar-v1.webp
+            /public/game/clan-ship/interiors/soins-v1.webp
+            /public/game/clan-ship/interiors/trophees-v1.webp
+            /public/game/clan-ship/props/archive-terminal-v1.webp
+            /public/game/clan-ship/props/berth-console-v1.webp
+            /public/game/clan-ship/props/medical-bed-v1.webp
+            /public/game/clan-ship/props/trophy-workbench-v1.webp
+            /public/game/homeworld/v84/npcs/guide/17.png
+            /public/game/ship-interior/v21/console-navigation.webp
+            /public/game/ship-interior/v21/door-frame.webp
+            /public/game/ship-interior/v21/door-leaf.webp
+            /public/game/ship-interior/v21/wall-machinery.webp
+            /public/game/ship-interior/v22/archive-terminal.webp
+            /public/game/ship-interior/v22/floor-edge.webp
+            /public/game/sprites/v62/heads/classic-head.png
+            /public/game/sprites/v62/masks/jungle.png
+            /public/game/homeworld/v84/npcs/guard/10.png
+            /public/game/ship-interior/v21/wall-observatory.webp
+            /public/game/ship-interior/v21/wall-sanctum.webp
+            /public/game/ship-interior/v23/armory-rack.webp
+            /public/game/ship-interior/v23/floor-panel.png
+            /public/game/ship-interior/v23/forge-station.webp
+            /public/game/ship-interior/v23/navigation-console.webp
+            /public/game/ship-interior/v23/medbay-bed.webp
+            /public/game/ship-interior/v23/training-emitter.webp
+            /public/game/ship-interior/v23/trophy-plinth.webp
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Existing routes, contacts and piloted incidents — regression
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/space-routes-v159.test.mjs
+          tests/space-travel-boarding-v1.test.mjs
+          tests/space-route-incident-battle-v1.test.mjs
+          tests/clan-ship-space-battle-v1.test.mjs
+          tests/clan-ship-docking.test.mjs
+          tests/clan-ship-save.test.mjs
+          tests/clan-ship-operations-save.test.mjs
+          tests/save-storage-status.test.mjs
+          tests/campaign-slots.test.mjs
+          tests/complete-archive.test.mjs
+          tests/complete-archive-adversarial.test.mjs
+          tests/clan-ship-interior.test.mjs
+      - name: SYS-02 reversed route, safe thrust, durable return and SSR
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/space-route-return-sys02.test.mjs
+          tests/space-route-hull-sys02.test.mjs
+          tests/space-hull-supply-r1d.test.mjs
+          tests/space-rescue-homing-r1e.test.mjs
+          tests/space-rescue-clan-roster-r1e.test.mjs
+          tests/space-rescue-sortie-r1eb.test.mjs
+          tests/space-rescue-pilot-r1ec.test.mjs
+          tests/space-rescue-docking-r1ed.test.mjs
+          tests/space-rescue-safe-return-r1e.test.mjs
+          tests/space-rescue-contact-lock-r1e.test.mjs
+          tests/space-rescue-intervention-r1ef.test.mjs
+          tests/space-rescue-presence-r1ef.test.mjs
+          tests/space-rescue-transport-r1eg.test.mjs
+          tests/space-rescue-recovery-r1eh.test.mjs
+          tests/space-rescue-recovery-save-r1eh.test.mjs
+          tests/companion-residence.test.mjs
+          tests/main-menu-modes-v81.test.mjs
+          tests/space-rescue-return-budget-r1e.test.mjs
+          tests/space-rescue-continuity-r1e.test.mjs
+          tests/space-rescue-transfer-r1ee.test.mjs
+          tests/space-rescue-presence-save-r1ee.test.mjs
+          tests/space-rescue-command-only-r1ee.test.mjs
+          tests/ship-interior-25d.test.mjs
+      - name: Generate Next.js route types
+        run: node node_modules/next/dist/bin/next typegen
+      - name: TypeScript project contract
+        run: node node_modules/typescript/bin/tsc --noEmit
+      - name: Lint updated runtime and route interface
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/systems/spaceRoutesV159.ts
+          app/game/systems/spaceTravelBoardingV1.ts
+          app/game/systems/spaceRouteHullR1C.ts
+          app/game/systems/spaceHullSupplyR1D.ts
+          app/game/systems/spaceHullDockServiceR1D.ts
+          app/game/systems/spaceRescueHomingR1E.ts
+          app/game/systems/spaceRescueCrewProofR1E.ts
+          app/game/systems/spaceRescueSortieR1EB.ts
+          app/game/systems/spaceRescuePilotR1EC.ts
+          app/game/systems/spaceRescueDockingR1ED.ts
+          app/game/systems/spaceRescueSafeReturnR1E.ts
+          app/game/systems/spaceRescueInterventionR1EF.ts
+          app/game/systems/spaceRescuePresenceR1EF.ts
+          app/game/systems/spaceRescueTransportR1EG.ts
+          app/game/systems/spaceRescueTransportContinuityR1EG.ts
+          app/game/systems/spaceRescueRecoveryR1EH.ts
+          app/game/systems/spaceRescueRecoveryPresenceR1EH.ts
+          app/game/systems/campaignSlots.ts
+          app/game/systems/completeArchive.ts
+          app/game/systems/companionResidence.ts
+          app/game/systems/mainMenuModesV81.ts
+          app/game/SpaceRescueInterventionPanelR1EF.tsx
+          app/game/SpaceRescueTransportPanelR1EG.tsx
+          app/game/SpaceRescueRecoverySceneR1EH.tsx
+          app/game/ClanShipInterior.tsx
+          app/game/CampaignMainMenu.tsx
+          app/game/systems/spaceRescueContinuityR1E.ts
+          app/game/systems/spaceRescueTransferR1EE.ts
+          app/game/systems/spaceRescuePresenceR1EE.ts
+          app/game/systems/spaceRescueWalkR1EE.ts
+          app/game/systems/clanShipDocking.ts
+          app/game/SpaceRescueTransferSceneR1EE.tsx
+          app/game/ShipInterior25D.tsx
+          app/game/ClanWarPanelV85.tsx
+          app/game/systems/spaceRouteIncidentBattleV1.ts
+          app/game/systems/clanShipSpaceBattleV1.ts
+          app/game/SpaceRoutesPanelV159.tsx
+          app/game/ShipHullMaintenancePanelR1D.tsx
+          app/game/SpaceRescueHomingPanelR1E.tsx
+          app/game/SpaceRescueSortiePanelR1EB.tsx
+          app/game/SpaceRescuePilotPanelR1EC.tsx
+          app/game/SpaceRescueDockingPanelR1ED.tsx
+          app/game/SpaceRescueSafeReturnPanelR1E.tsx
+          app/game/save.ts
+          app/game/ClanShipHub.tsx
+          app/game/SpaceRouteIncidentBattleHandoffV1.tsx
+          app/game/ClanShipSpaceBattleV1.tsx
+          app/game/GameClient.tsx
+          scripts/qa-space-rescue-browser-r1e.mjs
+          tests/browser/space-rescue-r1e/fixture.tsx
+          scripts/qa-space-rescue-browser-r1ee.mjs
+          tests/browser/space-rescue-r1ee/fixture.tsx
+          scripts/qa-space-rescue-intervention-browser-r1ef.mjs
+          tests/browser/space-rescue-intervention-r1ef/fixture.tsx
+          scripts/qa-space-rescue-transport-browser-r1eg.mjs
+          tests/browser/space-rescue-transport-r1eg/fixture.tsx
+          tests/helpers/space-rescue-intervention-fixture-r1ef.mjs
+          tests/helpers/space-rescue-transport-fixture-r1eg.mjs
+          tests/space-rescue-transport-r1eg.test.mjs
+          scripts/qa-space-rescue-recovery-browser-r1eh.mjs
+          tests/browser/space-rescue-recovery-r1eh/fixture.tsx
+          tests/helpers/space-rescue-recovery-fixture-r1eh.mjs
+          tests/space-rescue-recovery-r1eh.test.mjs
+          tests/space-rescue-recovery-save-r1eh.test.mjs
+      - name: Install pinned Chromium for rescue browser checks
+        run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Rescue cockpit, airlock and save recovery in Chromium
+        env:
+          QA_RESCUE_OUTPUT: ${{ runner.temp }}/sys02-space-rescue-browser
+        run: node scripts/qa-space-rescue-browser-r1e.mjs
+      - name: Player walking, checkpoint recovery and clan reception in Chromium
+        env:
+          QA_RESCUE_PLAYER_OUTPUT: ${{ runner.temp }}/sys02-space-rescue-player-browser
+        run: node scripts/qa-space-rescue-browser-r1ee.mjs
+      - name: Interior rescue, reversible boarding and withdrawal in Chromium
+        env:
+          QA_RESCUE_INTERVENTION_OUTPUT: ${{ runner.temp }}/sys02-space-rescue-intervention
+        run: node scripts/qa-space-rescue-intervention-browser-r1ef.mjs
+      - name: Passenger journey, native clan reception and paid round trip in Chromium
+        env:
+          QA_RESCUE_TRANSPORT_OUTPUT: ${{ runner.temp }}/sys02-space-rescue-transport
+        run: node scripts/qa-space-rescue-transport-browser-r1eg.mjs
+      - name: Received player, observed boarding and personal hull recovery in Chromium
+        env:
+          QA_RESCUE_RECOVERY_OUTPUT: ${{ runner.temp }}/sys02-space-rescue-recovery
+        run: node scripts/qa-space-rescue-recovery-browser-r1eh.mjs
+      - name: Upload rescue browser report and screenshots
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: sys02-rescue-browser-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/sys02-space-rescue-browser/
+            ${{ runner.temp }}/sys02-space-rescue-player-browser/
+            ${{ runner.temp }}/sys02-space-rescue-intervention/
+            ${{ runner.temp }}/sys02-space-rescue-transport/
+            ${{ runner.temp }}/sys02-space-rescue-recovery/
+          if-no-files-found: warn
+          retention-days: 14

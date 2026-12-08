@@ -2,7 +2,10 @@
 
 /* eslint-disable @next/next/no-img-element -- runtime art is generated and stored locally */
 
+import stationStyles from "./StationReadouts.module.css";
 import {
+  lazy,
+  Suspense,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -48,6 +51,43 @@ import {
   type GalaxySystemNode,
 } from "./galaxyNavigation";
 import { galaxyOrbitRingGeometry } from "./galaxyRegistry";
+import {
+  GALAXY_SURVEY_RADIUS_V1,
+  galaxySurveyRecordV1,
+} from "./systems/galaxySurveyV1";
+import {
+  SPACE_ROUTES_V159,
+  SPACE_ROUTE_TYPES_V159,
+  spaceSystemNameV159,
+} from "./systems/spaceRoutesV159";
+import strategicStyles from "./GalaxyStrategicV1.module.css";
+import SpaceHuntBoardV4 from "./SpaceHuntBoardV4";
+import SpaceStationPortV6 from "./SpaceStationPortV6";
+import GalaxyOperationalRadarV4 from "./GalaxyOperationalRadarV4";
+import { galaxyOperationalContactsV4, type GalaxyRadarContactV4 } from "./systems/galaxyOperationalRadarV4";
+import { galaxyShipScreenScaleV4 } from "./systems/galaxyShipScaleV4";
+import { spaceFleetInterceptV14, type SpaceFleetInterceptPredictionV14 } from "./systems/spaceFleetInterceptionV14";
+import { SPACE_HUNT_SITES_V4 } from "./systems/spaceHuntSitesV4";
+import {
+  planSpaceCourseV3,
+  SPACE_COURSE_PREFERENCES_V3,
+  type SpaceCoursePreferenceV3,
+} from "./systems/spaceItineraryProfilesV3";
+import type { InterstellarTrafficV2 } from "./systems/interstellarTrafficV2";
+import {
+  movingTrafficForV3,
+  trafficWatchForV3,
+  SPACE_TRAFFIC_INTERACTION_RANGE_V3,
+  SPACE_TRAFFIC_SHADOW_STEPS_V3,
+  type MovingSpaceContactV3,
+} from "./systems/spaceTrafficPatrolV3";
+import {
+  stationReconForV3,
+  stationReconStepsV3,
+  stationProfileV3,
+  STATION_RECON_RANGE_V3,
+} from "./systems/spaceStationOpsV3";
+import type { SpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import orbitalStyles from "./OrbitalSignalsV175.module.css";
 import {
@@ -86,6 +126,8 @@ import type {
   MissionProgress,
 } from "./types";
 
+const InterstellarAtlasV2 = lazy(() => import("./InterstellarAtlasV2"));
+
 export interface GalaxyMapPanelProps {
   missionProgress: Readonly<Record<MissionId, MissionProgress>>;
   selectedShipId: ShipId;
@@ -106,11 +148,28 @@ export interface GalaxyMapPanelProps {
   onOpenJustice?: () => void;
   /** V159: poste de route typée, rendu sous la carte (état et écritures tenus par l’hôte). */
   routesPanel?: ReactNode;
+  /** Existing campaign modes keep their own progression and save owners. */
+  onOpenClanWar?: (planetId?: string) => void;
+  onOpenReserveDossier?: () => void;
+  activeReserveId?: string | null;
+  /** Only a chronologically confirmed in-game epoch can spawn future contacts. */
+  confirmedYear?: number | null;
+  /** A real, pending V159/V1 route contact; no fictitious boarding from ambient traffic. */
+  routeContact?: SpaceTravelContactV1 | null;
+  /** Direct handoff to the existing V1 boarding scene; never spawns a new fight. */
+  onEngageRouteContact?: () => void;
+  routeContactBoardingBlocked?: boolean;
   orbitalLog?: {
     routes: SpaceRoutesStateV159;
     ship: SpacePersonalShipV159;
     disabled: boolean;
     onAction: (action: SpaceRoutesActionV159) => SpaceRoutesResultV159;
+    stationEconomyV6?: {
+      marks: number; honor: number;
+      unlockedGearIds: readonly import("./types").GearId[];
+      gearUpgrades: Readonly<Record<import("./types").GearId,import("./types").UpgradeLevel>>;
+      completedMissionIds: readonly MissionId[];
+    };
   };
 }
 
@@ -236,6 +295,13 @@ export default function GalaxyMapPanel({
   onOpenJustice,
   routesPanel,
   orbitalLog,
+  onOpenClanWar,
+  onOpenReserveDossier,
+  activeReserveId,
+  confirmedYear = null,
+  routeContact = null,
+  onEngageRouteContact,
+  routeContactBoardingBlocked = false,
 }: GalaxyMapPanelProps) {
   const rootRef = useRef<HTMLElement | null>(null);
   const suspendedRef = useRef(suspended);
@@ -264,12 +330,23 @@ export default function GalaxyMapPanel({
     planetId: state.planetId,
   });
   const [stageAspect, setStageAspect] = useState(16 / 9);
+  const [stagePixelWidth,setStagePixelWidth] = useState(1280);
   const stageAspectRef = useRef(stageAspect);
   const [flight, setFlight] = useState(() => initialFlightForLevel(state.level, stageAspect));
   const flightRef = useRef(flight);
   const [flightMessage, setFlightMessage] = useState("Pilotage manuel");
   const [orbitalMessage, setOrbitalMessage] = useState<string | null>(null);
+  const [mapZoom, setMapZoom] = useState(1.15);
+  const [coursePreference, setCoursePreference] = useState<SpaceCoursePreferenceV3>("rapide");
+  const [showTheatre, setShowTheatre] = useState(false);
+  const [selectedTrafficId, setSelectedTrafficId] = useState<string | null>(null);
+  const [trafficMessage, setTrafficMessage] = useState<string | null>(null);
+  const [surveyMessage, setSurveyMessage] = useState<string | null>(null);
+  const [lastSurveyPulse, setLastSurveyPulse] = useState<{
+    systemId: string; x: number; y: number; aspect: number; sequence: number;
+  } | null>(null);
   const selectedShip = shipForId(selectedShipId);
+  const mapShipScaleV4=galaxyShipScreenScaleV4(selectedShipId,state.level,mapZoom,stagePixelWidth);
 
   const clearFlightInputs = useCallback(() => {
     heldKeysRef.current.clear();
@@ -278,12 +355,15 @@ export default function GalaxyMapPanel({
     gamepadReadyRef.current = false;
   }, []);
 
+  // A ship docked at a station must not move through the flight simulation.
+  // The station interior's own room/undock controls remain live and saved.
+  const portDockedV6 = !!orbitalLog?.routes.stationPortV6?.active;
   // Keep the same route/position mounted, but never replay controls held before
-  // a dialog, tab switch or window blur. A pad must return to neutral on resume.
+  // a dialog, tab switch, dock or window blur. A pad must return to neutral.
   useLayoutEffect(() => {
-    suspendedRef.current = suspended;
+    suspendedRef.current = suspended || portDockedV6;
     clearFlightInputs();
-  }, [clearFlightInputs, suspended]);
+  }, [clearFlightInputs, suspended, portDockedV6]);
 
   useEffect(() => {
     const onVisibilityChange = () => {
@@ -359,8 +439,78 @@ export default function GalaxyMapPanel({
     ? isGalaxyFlightNear(flight.position, activeFlightPosition, 4.5)
     : false;
   const shipVisualPose = galaxyShipTopDownPose(flight.heading);
+  const mapAnchor = { x: flight.position.x / stageAspect, y: flight.position.y };
+  const zoomedPosition = (position: GalaxyFlightPoint): GalaxyFlightPoint => ({
+    x: mapAnchor.x + (position.x - mapAnchor.x) * mapZoom,
+    y: mapAnchor.y + (position.y - mapAnchor.y) * mapZoom,
+  });
   const displayedSystemId = state.level === "system" ? selection.system?.id : null;
+  const radarContactsV4=useMemo(()=>galaxyOperationalContactsV4({
+    systemId:displayedSystemId??null,
+    confirmedYear,
+    surveyedBodyIds:orbitalLog?.routes.galaxySurveys?.find(row=>row.systemId===displayedSystemId)?.bodyIds??[],
+    stationRecon:orbitalLog?.routes.stationReconV3,
+    orbitalReceipts:orbitalLog?.routes.orbitalSignals,
+  }),[displayedSystemId,confirmedYear,orbitalLog?.routes.galaxySurveys,
+    orbitalLog?.routes.stationReconV3,orbitalLog?.routes.orbitalSignals]);
   const systemSignals = displayedSystemId && orbitalLog ? orbitalSignalsInV175(displayedSystemId) : [];
+  const patrolWatch = displayedSystemId
+    ? trafficWatchForV3(orbitalLog?.routes.trafficWatchV3, displayedSystemId, confirmedYear)
+    : null;
+  const traffic = useMemo(() =>
+    displayedSystemId && orbitalLog
+      ? movingTrafficForV3({
+          systemId: displayedSystemId,
+          campaignOwner: orbitalLog.routes.ownerCreatedAt,
+          confirmedYear,
+        }, orbitalLog.routes.trafficWatchV3)
+      : [],
+    [displayedSystemId, orbitalLog?.routes.ownerCreatedAt, orbitalLog?.routes.trafficWatchV3, confirmedYear],
+  );
+  const selectedTraffic = traffic.find(contact => contact.id === selectedTrafficId) ?? null;
+  const selectedTrafficReport = patrolWatch?.reports.find(report => report.id === selectedTrafficId) ?? null;
+  const fleetPredictionV14 = selectedTraffic && displayedSystemId && orbitalLog
+    ? spaceFleetInterceptV14({
+        systemId:displayedSystemId,
+        campaignOwner:orbitalLog.routes.ownerCreatedAt,
+        confirmedYear,
+      },orbitalLog.routes.trafficWatchV3,{
+        x:flight.position.x/stageAspect,y:flight.position.y,
+      },stageAspect,selectedTraffic.id)
+    : null;
+  const trafficNear = selectedTraffic
+    ? isGalaxyFlightNear(flight.position,
+        galaxyFlightPointFromMapPosition({ x: selectedTraffic.x, y: selectedTraffic.y }, stageAspect),
+        SPACE_TRAFFIC_INTERACTION_RANGE_V3)
+    : false;
+  // A watching round can move the selected ship while the autopilot is approaching.
+  // Retarget its latest saved position rather than chasing an obsolete marker.
+  useEffect(() => {
+    const target = flightTargetRef.current;
+    const contact = target && traffic.find(candidate =>
+      candidate.id === target.id || target.id === "intercept-" + candidate.id);
+    if (!target || !contact) return;
+    flightTargetRef.current = {
+      ...target,
+      position: galaxyFlightPointFromMapPosition({ x: contact.x, y: contact.y }, stageAspectRef.current),
+    };
+  }, [traffic]);
+  const survey = displayedSystemId
+    ? galaxySurveyRecordV1(orbitalLog?.routes.galaxySurveys, displayedSystemId)
+    : null;
+  const surveyTotal = (selection.system?.bodies.length ?? 0) + systemSignals.length;
+  const surveyDiscovered = (survey?.bodyIds.length ?? 0) + (survey?.signalIds.length ?? 0);
+  const surveyCoverage = surveyTotal ? Math.round((100 * surveyDiscovered) / surveyTotal) : 0;
+  const surveyExposureCost = displayedSystemId && SPACE_ROUTES_V159.some(
+    route => route.type === "interdite" && route.systems.includes(displayedSystemId),
+  ) ? 32 : 16;
+  const routeOrigin = orbitalLog?.routes.trip?.toSystemId ?? orbitalLog?.routes.currentSystemId ?? null;
+  const routeDestination = state.level === "sector" || state.level === "system"
+    ? previewSystem?.id ?? null
+    : null;
+  const itinerary = routeOrigin && routeDestination
+    ? planSpaceCourseV3(routeOrigin, routeDestination, coursePreference)
+    : null;
   const orbitalDenial = orbitalLog && (
     orbitalLog.ship.docked || !orbitalLog.ship.owned ? orbitalLog.ship.reason ?? "Vaisseau personnel requis."
       : orbitalLog.ship.shipId !== selectedShipId ? "Sélectionne la coque acquise au chantier naval."
@@ -375,6 +525,88 @@ export default function GalaxyMapPanel({
     return { signal, receipt, step, near: !!target && isGalaxyFlightNear(flight.position, target, ORBITAL_SIGNAL_RANGE_V175) };
   });
   const orbitalControlsDisabled = suspended || !!orbitalLog?.disabled || !!orbitalDenial;
+  const surveyControlsDisabled = orbitalControlsDisabled || !orbitalLog || !displayedSystemId;
+  const trafficControlsDisabled = surveyControlsDisabled;
+  const targetStation = state.level === "system" && previewBody?.bodyKind === "station"
+    ? previewBody : null;
+  const stationReceipt = targetStation
+    ? stationReconForV3(orbitalLog?.routes.stationReconV3, targetStation.id)
+    : null;
+  const stationSteps = targetStation ? stationReconStepsV3(targetStation.id) : [];
+  const stationStep = stationSteps[stationReceipt?.stage ?? 0];
+  const stationProfile = targetStation ? stationProfileV3(targetStation.id) : null;
+  const stationOutsideEra = !!stationProfile?.confirmedEra &&
+    (confirmedYear === null || confirmedYear < 2090 || confirmedYear > 2385);
+  const stationNear = !!stationStep && isGalaxyFlightNear(
+    flight.position, galaxyFlightPointFromMapPosition(stationStep.position, stageAspect), STATION_RECON_RANGE_V3,
+  );
+  const runSurveyPulse = () => {
+    if (surveyControlsDisabled || !orbitalLog || !displayedSystemId || suspendedRef.current) return;
+    const aspect = stageAspectRef.current;
+    const x = flightRef.current.position.x / aspect;
+    const y = flightRef.current.position.y;
+    const result = orbitalLog.onAction({
+      kind: "survey-pulse",
+      systemId: displayedSystemId,
+      flightHull: selectedShipId,
+      position: { x, y },
+      aspect,
+    });
+    setSurveyMessage(result.message);
+    if (result.accepted) {
+      setLastSurveyPulse(previous => ({
+        systemId: displayedSystemId, x, y, aspect, sequence: (previous?.sequence ?? 0) + 1,
+      }));
+    }
+  };
+
+  const runSilentSensors = () => {
+    if (surveyControlsDisabled || !orbitalLog || !displayedSystemId || suspendedRef.current) return;
+    const result = orbitalLog.onAction({
+      kind: "survey-silence",
+      systemId: displayedSystemId,
+      flightHull: selectedShipId,
+    });
+    setSurveyMessage(result.message);
+  };
+
+  const advanceTrafficWatch = () => {
+    if (trafficControlsDisabled || !orbitalLog || !displayedSystemId || suspendedRef.current) return;
+    const result = orbitalLog.onAction({
+      kind: "traffic-watch",
+      systemId: displayedSystemId,
+      flightHull: selectedShipId,
+    });
+    setTrafficMessage(result.message);
+  };
+
+  const runStationRecon = () => {
+    if (trafficControlsDisabled || stationOutsideEra || !stationStep || !targetStation ||
+        !orbitalLog || !displayedSystemId || suspendedRef.current) return;
+    const aspect = stageAspectRef.current;
+    const { x, y } = flightRef.current.position;
+    const result = orbitalLog.onAction({
+      kind: stationStep.order, systemId: displayedSystemId, stationId: targetStation.id,
+      flightHull: selectedShipId, position: { x: x / aspect, y }, aspect,
+    });
+    setOrbitalMessage(result.message);
+  };
+
+  const runTrafficCommand = (kind: "traffic-identify" | "traffic-hail" | "traffic-shadow") => {
+    if (trafficControlsDisabled || !orbitalLog || !displayedSystemId || !selectedTraffic || suspendedRef.current) return;
+    const aspect = stageAspectRef.current;
+    const flightPosition = flightRef.current.position;
+    const result = orbitalLog.onAction({
+      kind,
+      systemId: displayedSystemId,
+      contactId: selectedTraffic.id,
+      flightHull: selectedShipId,
+      position: { x: flightPosition.x / aspect, y: flightPosition.y },
+      aspect,
+    });
+    setTrafficMessage(result.message);
+  };
+
   const keyboardFlightHelp = `Carte ${state.level}. Pilotage : ${controlActionShortcut("galaxy.flyLeft", controlBindings)}, ${controlActionShortcut("galaxy.flyRight", controlBindings)}, ${controlActionShortcut("galaxy.flyUp", controlBindings)}, ${controlActionShortcut("galaxy.flyDown", controlBindings)}. Cibles : ${controlActionShortcut("galaxy.previousTarget", controlBindings)} et ${controlActionShortcut("galaxy.nextTarget", controlBindings)}. Voyager : ${controlActionShortcut("galaxy.activate", controlBindings)}.`;
 
   const navigateBack = useCallback(() => {
@@ -438,6 +670,47 @@ export default function GalaxyMapPanel({
     setFlight(next);
     setFlightMessage(`Trajectoire verrouillée : ${label}`);
   }, [controlBindings]);
+
+  const traceFleetInterceptV14 = () => {
+    if(!fleetPredictionV14?.canPlotIntercept||!fleetPredictionV14.intercept||
+        trafficControlsDisabled||suspendedRef.current)return;
+    const intercept=fleetPredictionV14.intercept;
+    stageRef.current?.focus({preventScroll:true});
+    traceFlightTarget("intercept-"+fleetPredictionV14.id,
+      "Rendez-vous radar · "+fleetPredictionV14.label,
+      galaxyFlightPointFromMapPosition(intercept,stageAspectRef.current));
+  };
+
+  const traceTraffic = (contact: InterstellarTrafficV2) => {
+    if (suspendedRef.current) return;
+    stageRef.current?.focus({ preventScroll: true });
+    setSelectedTrafficId(contact.id);
+    setTrafficMessage(null);
+    traceFlightTarget(contact.id, contact.label,
+      galaxyFlightPointFromMapPosition({ x: contact.x, y: contact.y }, stageAspectRef.current));
+  };
+
+  const locateSpaceStation = (systemId: string, bodyId: string) => {
+    if (suspendedRef.current) return;
+    const sector = GALAXY_NAVIGATION.sectors.find(entry => entry.systems.some(system => system.id === systemId));
+    if (!sector || !sector.systems.find(system => system.id === systemId)?.bodies.some(body => body.id === bodyId)) return;
+    // open-planet already resolves the sector/system path atomically in the
+    // authoritative reducer; never step through transient, mismatched levels.
+    dispatch({ type: "open-planet", planetId: bodyId });
+    setShowTheatre(false);
+    setSelectedTrafficId(null);
+  };
+
+  const locateSpaceHuntSite = (systemId: string, bodyId: string) => {
+    if (suspendedRef.current) return;
+    const system = GALAXY_NAVIGATION.systems.find(entry => entry.id === systemId);
+    if (!system?.bodies.some(body => body.id === bodyId)) return;
+    // A site may be situated on a planet, an orbital station or a nearby
+    // derelict. Open the SYSTEM so the flight and hunt board stay available.
+    dispatch({ type: "open-system", systemId });
+    setShowTheatre(false);
+    setSelectedTrafficId(null);
+  };
 
   const traceOrbitalApproach = (id: string, title: string, position: GalaxyFlightPoint) => {
     if (orbitalControlsDisabled) return;
@@ -529,6 +802,8 @@ export default function GalaxyMapPanel({
     if (!stage || typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(([entry]) => {
       if (!entry || entry.contentRect.height <= 0) return;
+      const pixels=Math.round(entry.contentRect.width);
+      setStagePixelWidth(previous=>Math.abs(previous-pixels)>2?pixels:previous);
       const nextAspect = Math.min(4, Math.max(0.75, entry.contentRect.width / entry.contentRect.height));
       const previousAspect = stageAspectRef.current;
       if (Math.abs(nextAspect - previousAspect) < 0.005) return;
@@ -767,7 +1042,7 @@ export default function GalaxyMapPanel({
         : previewBody?.name ?? "Analyse orbitale";
 
   return (
-    <section ref={rootRef} className="screen panel-screen galaxy-v10-screen"
+    <section ref={rootRef} className={`screen panel-screen galaxy-v10-screen ${orbitalStyles.frame}`}
       aria-labelledby="galaxy-map-title" inert={suspended}
       aria-hidden={suspended || undefined} data-suspended={suspended}
       onBlur={(event) => {
@@ -775,8 +1050,8 @@ export default function GalaxyMapPanel({
           clearFlightInputs();
         }
       }}>
-      <div className="galaxy-v10-shell">
-        <header className="galaxy-v10-header">
+      <div className={`galaxy-v10-shell ${orbitalStyles.shell}`}>
+        <header className={`galaxy-v10-header ${stationStyles.mapHeader}`}>
           <div className="galaxy-v10-title-row">
             <button type="button" className="galaxy-v10-text-button" onClick={navigateBack}>
               Retour
@@ -844,7 +1119,7 @@ export default function GalaxyMapPanel({
         <div
           ref={stageRef}
           data-screen-focus
-          className={`galaxy-v10-stage level-${state.level}`}
+          className={`galaxy-v10-stage level-${state.level} ${strategicStyles.scaledStage}`}
           data-galaxy-v10-level={state.level}
           data-selected-ship={selectedShipId}
           role="region"
@@ -858,6 +1133,16 @@ export default function GalaxyMapPanel({
         >
           <img className="galaxy-v10-stage-art" src={mapBackground} alt="" aria-hidden="true" />
           <div className="galaxy-v10-stage-vignette" aria-hidden="true" />
+          {supportsFlight && (
+            <div className={strategicStyles.zoomControls} aria-label="Échelle de la carte">
+              <button type="button" disabled={mapZoom <= 1} aria-label="Dézoomer la carte"
+                onClick={() => setMapZoom(zoom => Math.max(1, Math.round((zoom - 0.15) * 100) / 100))}>−</button>
+              <span>Carte ×{mapZoom.toFixed(2)}</span>
+              <button type="button" disabled={mapZoom >= 1.75} aria-label="Zoomer sur le secteur"
+                onClick={() => setMapZoom(zoom => Math.min(1.75, Math.round((zoom + 0.15) * 100) / 100))}>+</button>
+              <button type="button" onClick={() => setMapZoom(1)} aria-label="Vue d'ensemble">Vue générale</button>
+            </div>
+          )}
 
           {supportsFlight ? (
             <SpatialMap
@@ -867,6 +1152,16 @@ export default function GalaxyMapPanel({
               positions={itemPositions}
               selection={selection}
               onSelect={traceRouteToItem}
+              surveyedBodies={new Set(survey?.bodyIds ?? [])}
+              zoom={mapZoom}
+              zoomAnchor={mapAnchor}
+              traffic={traffic}
+              selectedTrafficId={selectedTrafficId}
+              onTrafficSelect={traceTraffic}
+              preferredRoutes={new Set(itinerary?.segments.map(segment => segment.route.id) ?? [])}
+              radarContacts={radarContactsV4}
+              stagePixelWidth={stagePixelWidth}
+              interceptPrediction={fleetPredictionV14}
             />
           ) : previewBody ? (
             <PlanetDossier
@@ -882,11 +1177,25 @@ export default function GalaxyMapPanel({
             />
           ) : null}
 
+          {supportsFlight && state.level === "system" && lastSurveyPulse !== null && lastSurveyPulse.systemId === displayedSystemId && (
+            <span
+              key={lastSurveyPulse.sequence}
+              className={strategicStyles.radarEcho}
+              aria-hidden="true"
+              style={{
+                "--scan-x": lastSurveyPulse.x + "%",
+                "--scan-y": lastSurveyPulse.y + "%",
+                "--scan-width": (2 * GALAXY_SURVEY_RADIUS_V1 * mapZoom / lastSurveyPulse.aspect) + "%",
+                "--scan-height": (2 * GALAXY_SURVEY_RADIUS_V1 * mapZoom) + "%",
+              } as CSSProperties}
+            />
+          )}
+
           {!orbitalDenial && orbitalEntries.map(({ signal, step, near }) => step && (
             <button type="button" className={orbitalStyles.marker} data-orbital-marker={signal.id}
               data-near={near} key={signal.id} disabled={orbitalControlsDisabled}
               aria-label={`Tracer l’approche · ${signal.title} · ${step.label}`}
-              style={{ left: `${step.position.x}%`, top: `${step.position.y}%` }}
+              style={{ left: zoomedPosition(step.position).x + "%", top: zoomedPosition(step.position).y + "%" }}
               onClick={() => traceOrbitalApproach(signal.id, signal.title, step.position)}>
               <span aria-hidden="true">◇</span>
               <span>{signal.title}</span>
@@ -902,11 +1211,14 @@ export default function GalaxyMapPanel({
                 data-flight-mode={flight.mode}
                 data-ship-flip={shipVisualPose.scaleX}
                 data-ship-rotation={shipVisualPose.rotationDegrees}
+                data-ship-role-v4={mapShipScaleV4.role}
+                data-ship-size-v4={mapShipScaleV4.widthPx}
                 style={{
                   "--ship-x": `${flight.position.x / stageAspect}%`,
                   "--ship-y": `${flight.position.y}%`,
                   "--ship-rotation": `${shipVisualPose.rotationDegrees}deg`,
                   "--ship-flip": shipVisualPose.scaleX,
+                  "--map-ship-width":mapShipScaleV4.widthPx+"px",
                 } as CSSProperties}
                 aria-label={`${selectedShip.name}, ${flightMessage}`}
               >
@@ -914,14 +1226,77 @@ export default function GalaxyMapPanel({
                 <span aria-hidden="true" />
               </div>
 
-              <MapSelectionCard
-                sector={previewSector}
-                system={previewSystem}
-                body={previewBody}
-                item={activeItem}
-                onTravel={launchActive}
-                canEnter={canEnterActive}
-              />
+              {selectedTraffic && (
+                <aside className={strategicStyles.trafficDetail} aria-label="Contact spatial sélectionné" data-traffic-dossier={selectedTraffic.id}>
+                  <h3>{selectedTraffic.label}</h3>
+                  <small>{selectedTraffic.faction} · {selectedTraffic.role} {selectedTraffic.rare ? "· anomalie rare" : ""}</small>
+                  <p>{trafficNear ? "Coque à portée des capteurs de proximité." : "Contact distant : approche nécessaire avant le relevé."}</p>
+                  <p>{selectedTraffic.description}</p>
+                  {fleetPredictionV14&&<div className={strategicStyles.fleetPrediction}
+                    data-fleet-intercept-v14={fleetPredictionV14.id}
+                    data-forecast-status={fleetPredictionV14.status}>
+                    <strong>Analyse de trajectoire · SPACE-14</strong>
+                    <small>Relèvements : {fleetPredictionV14.stepsRecorded}/{fleetPredictionV14.stepsRequired}
+                      {" · "}Cap estimé {fleetPredictionV14.headingDegrees}°
+                      {" · "}Distance {fleetPredictionV14.distanceToContact.toFixed(1)} unités
+                    </small>
+                    <p>{fleetPredictionV14.caution}</p>
+                    <small>{fleetPredictionV14.nearbyEchoes} écho(s) voisins ·
+                      proximité radar, affiliation non confirmée.
+                    </small>
+                    <p>{fleetPredictionV14.intercept
+                      ? "Position prévue pour la fenêtre de veille "+fleetPredictionV14.nextWatchTick+
+                        " · distance "+(fleetPredictionV14.distanceToIntercept??0).toFixed(1)+
+                        " unités. La prochaine observation devra être faite à portée réelle."
+                      : "Identifie puis suis le contact au moins une fois depuis deux fenêtres de veille distinctes pour calculer son rendez-vous."}</p>
+                    <button type="button" className={strategicStyles.fleetAction}
+                      data-plot-intercept-v14={fleetPredictionV14.id}
+                      disabled={!fleetPredictionV14.canPlotIntercept||trafficControlsDisabled}
+                      onClick={traceFleetInterceptV14}>
+                      {fleetPredictionV14.canPlotIntercept
+                        ? "Tracer une interception prédite"
+                        : "Prévision verrouillée · premier relèvement requis"}
+                    </button>
+                  </div>}
+                  <small>Veille {patrolWatch?.tick ?? 0} · {selectedTrafficReport?.identified ? "identifié" : "non identifié"}
+                    {" · "}Filature {selectedTrafficReport?.tracks ?? 0}/{SPACE_TRAFFIC_SHADOW_STEPS_V3}
+                    {selectedTrafficReport?.hailed ? " · appel effectué" : ""}
+                  </small>
+                  <div className={strategicStyles.trafficActions}>
+                    {!trafficNear && <button type="button" onClick={() => traceTraffic(selectedTraffic)}>Approcher</button>}
+                    <button type="button" data-traffic-identify
+                      disabled={trafficControlsDisabled || !trafficNear || !!selectedTrafficReport}
+                      onClick={() => runTrafficCommand("traffic-identify")}>Identifier</button>
+                    <button type="button" data-traffic-hail
+                      disabled={trafficControlsDisabled || !trafficNear || !selectedTrafficReport ||
+                        selectedTrafficReport.hailed || selectedTraffic.faction === "engineer"}
+                      onClick={() => runTrafficCommand("traffic-hail")}>Contacter</button>
+                    <button type="button" data-traffic-shadow
+                      disabled={trafficControlsDisabled || !trafficNear || !selectedTrafficReport ||
+                        selectedTrafficReport.tracks >= SPACE_TRAFFIC_SHADOW_STEPS_V3 ||
+                        selectedTrafficReport.lastTrackTick === (patrolWatch?.tick ?? 0)}
+                      onClick={() => runTrafficCommand("traffic-shadow")}>Suivre la trajectoire</button>
+                    <button type="button" onClick={() => setSelectedTrafficId(null)}>Fermer</button>
+                  </div>
+                  {trafficMessage && <p role="status">{trafficMessage}</p>}
+                  <small>Identification et filature consignées ; aucun abordage ambiant, butin ou achat fictif.</small>
+                </aside>
+              )}
+              {routeContact && orbitalLog?.routes.trip && (
+                <aside className={strategicStyles.contactPanel} aria-label="Contact d'abordage réel" data-real-route-contact={routeContact.contactId}>
+                  <p><strong>Contact de route confirmé</strong> · {routeContact.shipName}</p>
+                  <p>{routeContact.stance === "hostile" ? "Alerte : l'ennemi monte à bord." : "Vaisseau à portée d'abordage."}</p>
+                  <div className={strategicStyles.trafficActions}>
+                    {onEngageRouteContact && (
+                      <button type="button" disabled={suspended || routeContactBoardingBlocked}
+                        onClick={() => { if (!suspendedRef.current && !routeContactBoardingBlocked) onEngageRouteContact(); }}>
+                        {routeContact.stance === "hostile" ? "Défendre le vaisseau" : "Aborder le contact"}
+                      </button>
+                    )}
+                    <a href="#space-routes-v159-title">Voir le dossier de route</a>
+                  </div>
+                </aside>
+              )}
 
               <div className="galaxy-v10-flight-controls" aria-label="Commandes du vaisseau">
                 <p aria-live="polite">{flightMessage}</p>
@@ -944,6 +1319,225 @@ export default function GalaxyMapPanel({
             </p>
           ) : null}
         </div>
+        <section className={strategicStyles.strategicPanel} aria-label="Poste stratégique de cartographie" data-galaxy-strategic-v1>
+          <div className={strategicStyles.chartSummary}>
+            <p className={strategicStyles.eyebrow}>Ordinateur de chasse // Atlas opérationnel</p>
+            <h2 className={strategicStyles.title}>
+              {state.level === "galaxy" ? "Couloirs de chasse et territoires" :
+                selection.system ? "Lecture tactique · " + selection.system.name :
+                selection.sector ? "Couloirs interstellaires · " + selection.sector.name :
+                "Dossier d'exploration orbitale"}
+            </h2>
+            <p className={strategicStyles.description}>
+              {orbitalLog
+                ? "Position réelle du vaisseau : " + spaceSystemNameV159(orbitalLog.routes.currentSystemId) +
+                  (orbitalLog.routes.trip ? " · trajet en cours vers " + spaceSystemNameV159(orbitalLog.routes.trip.toSystemId) : "")
+                : "Cartographie consultative · la prise de route exige une coque personnelle acquise."}
+            </p>
+            {routeOrigin && routeDestination && (
+              <label className={strategicStyles.coursePicker}>
+                Priorité du trajet
+                <select value={coursePreference} aria-label="Type d'itinéraire interstellaire"
+                  onChange={event => setCoursePreference(event.target.value as SpaceCoursePreferenceV3)}>
+                  {(Object.keys(SPACE_COURSE_PREFERENCES_V3) as SpaceCoursePreferenceV3[]).map(mode => (
+                    <option key={mode} value={mode}>{SPACE_COURSE_PREFERENCES_V3[mode].label}</option>
+                  ))}
+                </select>
+                <small>{SPACE_COURSE_PREFERENCES_V3[coursePreference].description}</small>
+              </label>
+            )}
+            {itinerary && routeOrigin && routeDestination && (
+              <p className={strategicStyles.description} data-galaxy-itinerary>
+                {routeOrigin === routeDestination
+                  ? "Système actuel : aucune liaison interstellaire nécessaire."
+                  : "Itinéraire prévisionnel : " + itinerary.segments.length + " liaisons, " +
+                    itinerary.legs + " étapes de base, " + itinerary.hazardousSegments +
+                    " liaisons exposées. " +
+                    itinerary.segments.map(segment =>
+                      spaceSystemNameV159(segment.toSystemId) + " (" + SPACE_ROUTE_TYPES_V159[segment.route.type].label + ")",
+                    ).join(" → ") + ". Passage à engager dans le poste de route ci-dessous."}
+              </p>
+            )}
+            {targetStation && (
+              <section className={strategicStyles.stationRecon} aria-label={"Reconnaissance orbitale de " + targetStation.name}
+                data-station-recon={targetStation.id} data-station-stage={stationReceipt?.stage ?? 0}>
+                <h3>Station · {targetStation.name}</h3>
+                <p>{targetStation.summary}</p>
+                <p>{stationProfile?.label ?? "Statut inconnu"} · {targetStation.hazard}</p>
+                <div className={strategicStyles.statRow}>
+                  <span className={strategicStyles.stat}>Protocole : {stationReceipt?.stage ?? 0}/3</span>
+                  <span className={strategicStyles.stat}>{stationOutsideEra ? "Archive historique : hors époque" :
+                    stationStep ? stationNear ? "Capteurs à portée" : "Approche requise" : "Rapport clos"}</span>
+                </div>
+                {stationStep ? (
+                  <div className={strategicStyles.trafficActions}>
+                    <button type="button" className={strategicStyles.surveyButton}
+                      disabled={trafficControlsDisabled || stationOutsideEra || stationNear}
+                      onClick={() => traceFlightTarget("station-" + targetStation.id,
+                        targetStation.name, galaxyFlightPointFromMapPosition(stationStep.position, stageAspectRef.current), true)}>
+                      Rejoindre le repère {stationReceipt?.stage ? stationReceipt.stage + 1 : 1}
+                    </button>
+                    <button type="button" className={strategicStyles.surveyButton}
+                      data-station-confirm={stationStep.order}
+                      disabled={trafficControlsDisabled || stationOutsideEra || !stationNear || flight.mode !== "manual"}
+                      onClick={runStationRecon}>{stationStep.label}</button>
+                  </div>
+                ) : <p>Relevé à trois étapes enregistré. Aucun droit automatique d'accostage, de chasse ou de propriété.</p>}
+              </section>
+            )}
+            <div className={strategicStyles.routeTypes} aria-label="Types de routes">
+              {(["clan", "humaine", "sauvage", "interdite"] as const).map(type => (
+                <span key={type} className={strategicStyles.routeType}
+                  style={{ "--route-color": ({
+                    clan: "#8cdeb6", humaine: "#79b9de", sauvage: "#e7a46d", interdite: "#d97179",
+                  })[type] } as CSSProperties}>
+                  {SPACE_ROUTE_TYPES_V159[type].label}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className={strategicStyles.surveyControls}>
+            {selection.system && state.level === "system" ? (
+              <>
+                <p className={strategicStyles.eyebrow}>Balayage de proximité · portée {GALAXY_SURVEY_RADIUS_V1} unités</p>
+                <div className={strategicStyles.statRow}>
+                  <span className={strategicStyles.stat}>Repères affinés : {surveyDiscovered}/{surveyTotal} ({surveyCoverage} %)</span>
+                  <span className={strategicStyles.stat}>Impulsions : {survey?.pulses ?? 0}</span>
+                </div>
+                <label htmlFor="galaxy-scan-exposure">Signature d'émission : {survey?.exposure ?? 0}/100</label>
+                <progress id="galaxy-scan-exposure" className={strategicStyles.surveyMeter}
+                  max={100} value={survey?.exposure ?? 0} />
+                <p className={strategicStyles.description}>
+                  {surveyExposureCost > 16
+                    ? "Couloir interdit proche : les impulsions augmentent fortement la signature."
+                    : "Impulsion directionnelle : révèle les corps et signaux proches de la coque."}
+                </p>
+                <div className={strategicStyles.statRow}>
+                  <span className={strategicStyles.stat}>Patrouilles : {traffic.length}</span>
+                  <span className={strategicStyles.stat}>Veille : {patrolWatch?.tick ?? 0}</span>
+                  <span className={strategicStyles.stat}>Contacts identifiés : {patrolWatch?.reports.length ?? 0}</span>
+                </div>
+                <div className={strategicStyles.surveyButtons}>
+                  <button type="button" className={strategicStyles.surveyButton}
+                    data-galaxy-patrol-watch disabled={trafficControlsDisabled}
+                    onClick={advanceTrafficWatch}>Avancer la veille des patrouilles</button>
+                  <button type="button" className={strategicStyles.surveyButton}
+                    data-galaxy-survey-pulse disabled={surveyControlsDisabled}
+                    onClick={runSurveyPulse}>Émettre un balayage (+{surveyExposureCost})</button>
+                  <button type="button" className={strategicStyles.surveyButton}
+                    data-galaxy-survey-silence
+                    disabled={surveyControlsDisabled || !survey?.exposure}
+                    onClick={runSilentSensors}>Silence radar (−40)</button>
+                </div>
+                <p className={strategicStyles.surveyNotice} role="status">{surveyMessage ?? orbitalDenial ??
+                  "Le relevé s'inscrit au carnet de route. Aucun gain matériel automatique."}</p>
+              </>
+            ) : (
+              <>
+                <p className={strategicStyles.eyebrow}>Vue de reconnaissance</p>
+                <p className={strategicStyles.description}>Les traits correspondent aux vraies liaisons du réseau V159. Sélectionne un système, approche-le puis ouvre-le pour effectuer un relevé local.</p>
+              </>
+            )}
+          </div>
+        </section>
+        {displayedSystemId && orbitalLog && (
+          <GalaxyOperationalRadarV4
+            systemName={selection.system?.name??displayedSystemId}
+            contacts={radarContactsV4}
+            position={flight.position}
+            aspect={stageAspect}
+            disabled={orbitalControlsDisabled}
+            onApproach={contact=>{
+              if(orbitalControlsDisabled||suspendedRef.current)return;
+              stageRef.current?.focus({preventScroll:true});
+              traceFlightTarget("radar-"+contact.id,contact.title,
+                galaxyFlightPointFromMapPosition(contact.position,stageAspectRef.current),
+                contact.kind==="signal");
+            }}
+            onInspectBody={bodyId=>{
+              if(suspendedRef.current)return;
+              const index=items.findIndex(item=>item.id===bodyId);
+              if(index>=0)focusItem(index);
+            }}
+          />
+        )}
+        <div className={strategicStyles.atlasToggleRow}>
+          <p>Archives interstellaires : 30 fronts ClanWars, réserves, stations et chronologies.</p>
+          <button type="button" className={strategicStyles.atlasButton}
+            aria-expanded={showTheatre} aria-controls="interstellar-theatre-container"
+            onClick={() => setShowTheatre(value => !value)}>
+            {showTheatre ? "Fermer les théâtres" : "Ouvrir les théâtres de chasse"}
+          </button>
+        </div>
+        <div id="interstellar-theatre-container" hidden={!showTheatre}>
+          {showTheatre && (
+            <Suspense fallback={<p role="status">Lecture des registres interstellaires…</p>}>
+              <InterstellarAtlasV2
+                onOpenClanWar={onOpenClanWar}
+                onOpenReserveDossier={onOpenReserveDossier}
+                onLocateStation={locateSpaceStation}
+                onLocateHunt={locateSpaceHuntSite}
+                activeReserveId={activeReserveId}
+                confirmedYear={confirmedYear}
+                boardingClosuresV9={orbitalLog?.routes.boardingClosuresV9}
+              />
+            </Suspense>
+          )}
+        </div>
+        {orbitalLog && orbitalLog.stationEconomyV6 &&
+          (displayedSystemId || orbitalLog.routes.stationPortV6?.active) && (
+          <SpaceStationPortV6
+            displayedSystemId={displayedSystemId ?? null}
+            routes={orbitalLog.routes}
+            shipId={orbitalLog.ship.owned && orbitalLog.ship.shipId === selectedShipId
+              ? selectedShipId : null}
+            disabled={orbitalControlsDisabled}
+            flightPosition={{ x: flight.position.x / stageAspect, y: flight.position.y }}
+            aspect={stageAspect}
+            confirmedYear={confirmedYear}
+            marks={orbitalLog.stationEconomyV6.marks}
+            unlockedGearIds={orbitalLog.stationEconomyV6.unlockedGearIds}
+            gearUpgrades={orbitalLog.stationEconomyV6.gearUpgrades}
+            onAction={orbitalLog.onAction}
+            onApproach={(bodyId,label) => {
+              const anchor = selection.system?.bodies.find(body=>body.id===bodyId);
+              if (!anchor || suspendedRef.current || orbitalControlsDisabled) return;
+              stageRef.current?.focus({ preventScroll: true });
+              traceFlightTarget("port-"+bodyId,label,
+                galaxyFlightPointFromMapPosition(anchor.position,stageAspectRef.current));
+            }}
+          />
+        )}
+        {displayedSystemId && orbitalLog && (
+          <SpaceHuntBoardV4
+            displayedSystemId={displayedSystemId}
+            routes={orbitalLog.routes}
+            selectedShipId={selectedShipId}
+            actualShipId={orbitalLog.ship.owned ? orbitalLog.ship.shipId : null}
+            disabled={orbitalControlsDisabled}
+            flightPosition={{ x: flight.position.x / stageAspect, y: flight.position.y }}
+            aspect={stageAspect}
+            confirmedYear={confirmedYear}
+            onApproach={(bodyId, label) => {
+              const anchor = selection.system?.bodies.find(body => body.id === bodyId);
+              if (!anchor || suspendedRef.current || orbitalControlsDisabled) return;
+              stageRef.current?.focus({ preventScroll: true });
+              traceFlightTarget("hunt-" + bodyId, label,
+                galaxyFlightPointFromMapPosition(anchor.position, stageAspectRef.current));
+            }}
+            onAction={orbitalLog.onAction}
+          />
+        )}
+        {supportsFlight && (
+          <MapSelectionCard
+            sector={previewSector}
+            system={previewSystem}
+            body={previewBody}
+            item={activeItem}
+            onTravel={launchActive}
+            canEnter={canEnterActive}
+          />
+        )}
         {orbitalLog && orbitalEntries.length > 0 && (
           <section className={orbitalStyles.log} aria-label="Signaux orbitaux">
             <h2>Signaux orbitaux</h2>
@@ -1000,6 +1594,16 @@ function SpatialMap({
   positions,
   selection,
   onSelect,
+  surveyedBodies,
+  zoom,
+  zoomAnchor,
+  traffic,
+  selectedTrafficId,
+  onTrafficSelect,
+  preferredRoutes,
+  radarContacts,
+  stagePixelWidth,
+  interceptPrediction,
 }: {
   level: GalaxyNavigationState["level"];
   items: readonly GalaxyNavigationItem[];
@@ -1007,9 +1611,65 @@ function SpatialMap({
   positions: ReadonlyMap<string, GalaxyFlightPoint>;
   selection: ReturnType<typeof getGalaxyNavigationSelection>;
   onSelect: (item: GalaxyNavigationItem, index: number) => void;
+  surveyedBodies: ReadonlySet<string>;
+  zoom: number;
+  zoomAnchor: GalaxyFlightPoint;
+  traffic: readonly MovingSpaceContactV3[];
+  selectedTrafficId: string | null;
+  onTrafficSelect: (contact: InterstellarTrafficV2) => void;
+  preferredRoutes: ReadonlySet<string>;
+  radarContacts:readonly GalaxyRadarContactV4[];
+  stagePixelWidth:number;
+  interceptPrediction:SpaceFleetInterceptPredictionV14|null;
 }) {
+  const lanes: Array<{
+    id: string;
+    type: keyof typeof SPACE_ROUTE_TYPES_V159;
+    from: GalaxyFlightPoint;
+    to: GalaxyFlightPoint;
+    selected: boolean;
+  }> = [];
+  const seen = new Set<string>();
+  const sectorForSystem = (systemId: string): string | null =>
+    GALAXY_NAVIGATION.sectors.find(sector =>
+      sector.systems.some(system => system.id === systemId),
+    )?.id ?? null;
+  if (level === "sector" || level === "galaxy") {
+    for (const route of SPACE_ROUTES_V159) {
+      const firstId = level === "galaxy" ? sectorForSystem(route.systems[0]) : route.systems[0];
+      const secondId = level === "galaxy" ? sectorForSystem(route.systems[1]) : route.systems[1];
+      if (!firstId || !secondId || firstId === secondId) continue;
+      const from = positions.get(firstId);
+      const to = positions.get(secondId);
+      if (!from || !to) continue;
+      const id = [firstId, secondId].sort().join(":") + ":" + route.type;
+      if (seen.has(id)) {
+        const previous = lanes.find(lane => lane.id === id);
+        if (previous && preferredRoutes.has(route.id)) previous.selected = true;
+        continue;
+      }
+      seen.add(id);
+      lanes.push({
+        id, from, to, type: route.type,
+        selected: preferredRoutes.has(route.id) ||
+          activeItem?.id === firstId || activeItem?.id === secondId,
+      });
+    }
+  }
   return (
-    <nav className="galaxy-v10-spatial-map" aria-label={`Destinations du niveau ${level}`}>
+    <nav className="galaxy-v10-spatial-map" aria-label={`Destinations du niveau ${level}`}
+      style={{ transform: "scale(" + zoom + ")", transformOrigin: zoomAnchor.x + "% " + zoomAnchor.y + "%" }}>
+      {lanes.length > 0 && (
+        <svg className={strategicStyles.lanes} viewBox="0 0 100 100"
+          preserveAspectRatio="none" focusable="false" aria-hidden="true">
+          {lanes.map(lane => (
+            <line key={lane.id} className={strategicStyles.lane}
+              data-galaxy-lane={lane.id} data-kind={lane.type}
+              data-selected={lane.selected}
+              x1={lane.from.x} y1={lane.from.y} x2={lane.to.x} y2={lane.to.y} />
+          ))}
+        </svg>
+      )}
       {level === "system" && selection.system ? (
         <>
           {selection.system.bodies.map((body, index) => {
@@ -1048,12 +1708,47 @@ function SpatialMap({
         </>
       ) : null}
 
+      {level==="system"&&interceptPrediction?.intercept&&(
+        <span className={strategicStyles.interceptGhost}
+          data-predicted-fleet-position-v14={interceptPrediction.id}
+          aria-hidden="true"
+          style={{
+            "--intercept-x":interceptPrediction.intercept.x+"%",
+            "--intercept-y":interceptPrediction.intercept.y+"%",
+          } as CSSProperties}>
+          <span>◇</span><em>Rendez-vous prévu</em>
+        </span>
+      )}
+      {level === "system" && traffic.map(contact => (
+        <button type="button" key={contact.id} className={strategicStyles.trafficMarker}
+          data-space-traffic={contact.id} data-faction={contact.faction}
+          data-selected={selectedTrafficId === contact.id}
+          aria-label={"Identifier le contact " + contact.label}
+          style={{
+             "--traffic-x":contact.x+"%",
+             "--traffic-y":contact.y+"%",
+             "--traffic-icon-width":(contact.shipId
+               ? galaxyShipScreenScaleV4(contact.shipId,"system",zoom,stagePixelWidth).contactWidthPx:27)+"px",
+             "--traffic-frame-width":(contact.shipId
+               ? galaxyShipScreenScaleV4(contact.shipId,"system",zoom,stagePixelWidth).contactWidthPx+24:61)+"px",
+           } as CSSProperties}
+          onClick={() => onTrafficSelect(contact)}>
+          {contact.shipId ? (
+            <img src={shipTopAssetPath(contact.shipId)} alt="" aria-hidden="true"
+              style={{ transform: "rotate(" + contact.headingDegrees + "deg)" }} />
+          ) : <span className={strategicStyles.trafficUnknown} aria-hidden="true">⌁</span>}
+          <span className={strategicStyles.trafficLabel}>{contact.label}</span>
+        </button>
+      ))}
+
       {items.map((item, index) => {
         const position = positions.get(item.id) ?? { x: 50, y: 50 };
         const sector = GALAXY_NAVIGATION.sectors.find(({ id }) => id === item.id);
         const system = selection.sector?.systems.find(({ id }) => id === item.id);
         const body = selection.system?.bodies.find(({ id }) => id === item.id);
+        const huntCount = body ? SPACE_HUNT_SITES_V4.filter(site => site.anchorBodyId === body.id).length : 0;
         const selected = activeItem?.id === item.id;
+        const bodyIntel=body?radarContacts.filter(contact=>contact.bodyId===body.id):[];
         const image = body
           ? galaxyBodyVisualPath(body)
           : item.kind === "sector"
@@ -1068,6 +1763,11 @@ function SpatialMap({
             data-map-x={position.x}
             data-map-y={position.y}
             data-body-orbit-radius={body?.orbit.radius}
+            data-radar-port={bodyIntel.some(contact=>contact.kind==="station")}
+            data-radar-reserve={bodyIntel.some(contact=>contact.kind==="reserve")}
+            data-radar-security={bodyIntel.some(contact=>contact.kind==="security")}
+            data-radar-era-locked={bodyIntel.some(contact=>
+              contact.era==="outside-era"||contact.era==="unconfirmed")}
             style={{
               "--node-x": `${position.x}%`,
               "--node-y": `${position.y}%`,
@@ -1084,6 +1784,11 @@ function SpatialMap({
               <small>{item.detail}</small>
             </span>
             {body?.status === "active" ? <em>Chasse</em> : null}
+            {huntCount > 0 && <span className={strategicStyles.huntCount}
+              data-hunt-anchor={body?.id}>✦ {huntCount} terrain{huntCount > 1 ? "s" : ""}</span>}
+            {body && surveyedBodies.has(body.id)
+              ? <small className={strategicStyles.surveyTag}>Scan affiné</small>
+              : null}
           </button>
         );
       })}
@@ -1110,15 +1815,18 @@ function MapSelectionCard({
   const title = body?.name ?? system?.name ?? sector?.name ?? item.label;
   const description = body?.summary ?? system?.description ?? sector?.description ?? item.detail;
   return (
-    <aside className="galaxy-v10-selection-card" aria-live="polite">
+    <aside className={`galaxy-v10-selection-card ${stationStyles.mapDrawer}`} aria-live="polite">
       <p>{body ? GALAXY_BODY_KIND_LABELS[body.bodyKind] : system ? "Système" : "Secteur"}</p>
       <h2>{title}</h2>
-      <span>{description}</span>
-      <dl>
+      <details className={stationStyles.readout}>
+        <summary>Relevé orbital</summary>
+        <p>{description}</p>
+        <dl>
         {sector && !system ? <><div><dt>Systèmes</dt><dd>{sector.systems.length}</dd></div><div><dt>Mondes</dt><dd>{sector.systems.reduce((total, value) => total + value.planets.length, 0)}</dd></div></> : null}
         {system && !body ? <><div><dt>Corps</dt><dd>{system.bodies.length}</dd></div><div><dt>Étoile</dt><dd>{system.starClass}</dd></div></> : null}
         {body ? <><div><dt>Statut</dt><dd>{GALAXY_BODY_STATUS_LABELS[body.status]}</dd></div><div><dt>Danger</dt><dd>{body.hazard}</dd></div></> : null}
       </dl>
+      </details>
       <button type="button" onClick={onTravel}>{canEnter ? "Entrer" : "Tracer la route"}</button>
     </aside>
   );

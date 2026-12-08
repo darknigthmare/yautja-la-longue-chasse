@@ -1,6 +1,7 @@
 // Explicit extension also works in the Node strip-types test runner.
 import { OptionalAudioFiles } from "./audioFiles.ts";
 import { GameSceneAudio } from "./systems/sceneAudio.ts";
+import { YautjaVocalAudio } from "./systems/yautjaVocalAudio.ts";
 
 export type GameMusicContext = "menu" | "ship" | "galaxy" | "exploration" | "combat" | "boss" | "homeworld" | "cradle-return" | "ceremony-m006";
 
@@ -59,6 +60,12 @@ export type GameSfxId =
   | "pod-detonate"
   | "mask-on"
   | "mask-off"
+  | "mask-flash"
+  | "yautja-click"
+  | "yautja-growl"
+  | "yautja-roar"
+  | "yautja-pain"
+  | "yautja-breath"
   | "weapon-switch"
   | "medicomp"
   | "armor-repair"
@@ -82,6 +89,24 @@ export type GameSfxId =
   | "vacuum-field-warning"
   | "vacuum-field-active"
   | "vacuum-field-clear";
+
+/** Optional authored vocal takes, inventory slots rather than gameplay dispatch IDs. */
+export type YautjaVocalRecordingId =
+  "yautja-click-01"
+  | "yautja-click-02"
+  | "yautja-click-03"
+  | "yautja-growl-01"
+  | "yautja-growl-02"
+  | "yautja-growl-03"
+  | "yautja-roar-01"
+  | "yautja-roar-02"
+  | "yautja-roar-03"
+  | "yautja-pain-01"
+  | "yautja-pain-02"
+  | "yautja-pain-03"
+  | "yautja-breath-01"
+  | "yautja-breath-02"
+  | "yautja-breath-03";
 
 export interface GameAudioOptions { manifestUrl?: string }
 
@@ -154,6 +179,7 @@ export class GameAudio {
   private cloakFileActive = false;
   private fileAudio: OptionalAudioFiles;
   private readonly sceneVoices = new Set<GameSceneAudio>();
+  private fallbackVocalChannel: YautjaVocalAudio | null = null;
 
   constructor(options: GameAudioOptions = {}) {
     this.fileAudio = new OptionalAudioFiles(() => this.context && this.effects && this.music ? { context: this.context, effects: this.effects, music: this.music } : null, options.manifestUrl);
@@ -169,6 +195,18 @@ export class GameAudio {
     });
     if (this.disposed) voice.dispose();
     else this.sceneVoices.add(voice);
+    return voice;
+  }
+
+  /** Dedicated owned voice, with receipts driven by the existing AudioContext clock. */
+  createYautjaVocalChannel(): YautjaVocalAudio {
+    const voice = new YautjaVocalAudio({
+      graph: () => this.readyTime() === null || !this.context || !this.effects ? null : { context: this.context, effects: this.effects },
+      unlock: () => this.unlock(),
+      sample: id => this.fileAudio.getRecordedSfx(id),
+      released: () => this.sceneVoices.delete(voice),
+    });
+    if (this.disposed) voice.dispose(); else this.sceneVoices.add(voice);
     return voice;
   }
 
@@ -545,6 +583,14 @@ export class GameAudio {
       case "mask-off":
         this.mask(false);
         break;
+      case "mask-flash":
+      case "yautja-click":
+      case "yautja-growl":
+      case "yautja-roar":
+      case "yautja-pain":
+      case "yautja-breath":
+        this.yautjaCueV267(id);
+        break;
       case "weapon-switch":
         this.weaponSwitch();
         break;
@@ -716,6 +762,19 @@ export class GameAudio {
       type: "triangle",
       filterFrequency: 1_700,
     });
+  }
+
+  /** Explicit fallback for legacy callers; scene integrations own their dedicated channel. */
+  private yautjaCueV267(id: "mask-flash" | "yautja-click" | "yautja-growl" | "yautja-roar" | "yautja-pain" | "yautja-breath"): void {
+    if (id !== "mask-flash") {
+      this.fallbackVocalChannel ??= this.createYautjaVocalChannel();
+      this.fallbackVocalChannel.cue(id.slice(7) as "click" | "growl" | "roar" | "pain" | "breath");
+      return;
+    }
+    if (this.fileAudio.playSfx(id)) return;
+    const at = this.readyTime(); if (at === null) return;
+    this.tone(560, {at, duration:.095, endFrequency:1190, gain:.045, type:"sine", filterFrequency:2200});
+    this.noise({at:at+.015, duration:.095, gain:.019, filterType:"bandpass", filterFrequency:2000});
   }
 
   medicomp(): void {

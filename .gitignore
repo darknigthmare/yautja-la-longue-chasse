@@ -83,3 +83,15 @@ docs/consistency-failures.md
 # their sha256 ledger art-source/main-menu-backgrounds-v1/sources.sha256.json is committed.
 art-source/main-menu-backgrounds-v1/**/*.png
 art-source/main-menu-backgrounds-v1/**/*.png.tmp
+
+# Reproducible players assembled from the selected extracted DLC releases.
+/public/game/dlc/predator-1987/
+/public/game/dlc/avp-2004-predator/
+/public/game/dlc/avpr-wolf/
+/public/game/dlc/the-predator-2018/
+/public/game/dlc/jim-hopper/
+/public/game/dlc/predator-2-1990/
+/public/game/dlc/killer-of-killers/
+# Installation descriptors; pack panoramas remain versioned.
+/public/game/dlc/the-pit/status.json
+/public/game/dlc/the-pit/pit-*/manifest.json

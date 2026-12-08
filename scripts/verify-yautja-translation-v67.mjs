@@ -8,7 +8,7 @@ import { chromium } from "playwright-core";
 const output = process.env.V67_TRANSLATION_QA_OUTPUT ?? "work-local/v67/qa/translation";
 await fs.mkdir(output, { recursive: true });
 const source = "import React, { useState } from \"react\";\nimport { createRoot } from \"react-dom/client\";\nimport Translation from \"./app/game/YautjaTranslationV67\";\nimport Glossary from \"./app/game/YautjaGlossaryV147\";\n\nfunction App() {\n  const [text, setText] = useState(\"Xénomorphe repéré près de l’aire d’entraînement.\");\n  const [paused, setPaused] = useState(false);\n  return <>\n    <p id=\"reading\"><Translation text={text} paused={paused} /></p>\n    <button id=\"next\" type=\"button\" onClick={() => setText(\"Le moteur est prêt. Rejoins les balises.\")}>Suite</button>\n    <button id=\"line\" type=\"button\" onClick={() => setText(\"« Je ne suis la proie de personne. »\")}>Réplique de Badlands</button>\n    <button id=\"pause\" type=\"button\" onClick={() => setPaused(value => !value)}>Pause</button>\n    <Glossary />\n  </>;\n}\ncreateRoot(document.getElementById(\"app\")).render(<App />);";
-const bundle = await build({
+const bundle = await build({external:['/game/*'],
   stdin: { contents: source, resolveDir: process.cwd(), loader: "tsx" },
   bundle: true,
   write: false,

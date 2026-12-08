@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-08T13:58:20.799Z",
+  "status": "FAIL",
+  "reviews": [
+    {
+      "name": "face",
+      "file": "production/facial-performance-20261208-v269/review/verification.json",
+      "reportSha256": "0d571caf956285202abcae7b8093fd17ef707dbca3288b4484775361800073f1",
+      "status": "pass",
+      "failure": null,
+      "current": true,
+      "bundleSha256": "a78fd4bb100f24f77d81f072831126a0c6aac85f3e5b27127dd046c4870aacbe",
+      "checks": 11,
+      "sourceCount": 516,
+      "captures": [],
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "name": "hunter-vision",
+      "file": "production/continuity-20261208-v269/hunter-vision/verification.json",
+      "reportSha256": "b084c674687fd84c1eac85c1e0e0a2994dd0188483aa225aec080e67b01155d1",
+      "status": "PASS",
+      "failure": null,
+      "current": true,
+      "bundleSha256": "956f93e42968c764d120ff907a18430fe80f47f4f585d40d8b18718cdfd1947c",
+      "checks": 6,
+      "sourceCount": 612,
+      "captures": [
+        {
+          "file": "classic.png",
+          "current": true
+        },
+        {
+          "file": "elder.png",
+          "current": true
+        },
+        {
+          "file": "super.png",
+          "current": true
+        },
+        {
+          "file": "feral.png",
+          "current": true
+        },
+        {
+          "file": "huntress.png",
+          "current": true
+        },
+        {
+          "file": "young.png",
+          "current": true
+        }
+      ],
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "name": "hunt",
+      "file": "production/continuity-20261208-v269/hunt/verification.json",
+      "reportSha256": "04c116842a1b83ffe4b613424330cb4a504533ada130bcd32a1fba2d3cd7d4fe",
+      "status": "PASS",
+      "failure": null,
+      "current": true,
+      "bundleSha256": "eea8b9a5c78c71354a8ec776d0f11470212a6ffdf68e68dc1de3e030c7269638",
+      "checks": 6,
+      "sourceCount": 616,
+      "captures": [
+        {
+          "file": "01-natural-hunt.png",
+          "current": true
+        },
+        {
+          "file": "02-thermal-hunt.png",
+          "current": true
+        },
+        {
+          "file": "03-leap-preview.png",
+          "current": true
+        },
+        {
+          "file": "04-leap-flight.png",
+          "current": true
+        },
+        {
+          "file": "05-cloak-transition.png",
+          "current": true
+        },
+        {
+          "file": "06-roar-open-face.png",
+          "current": true
+        }
+      ],
+      "mismatches": [],
+      "errors": []
+    },
+    {
+      "name": "isles-multiclient",
+      "file": "production/restoration-v269-20261208/isles-multiclient/report.json",
+      "reportSha256": "3992e16359870a260f81d2d7812c51559ccc67983e82557dc89d439382acf86d",
+      "status": "FAIL",
+      "failure": "page.evaluate: Target crashed \n    at state (/workspace/scratch/da24e726fdf1/yautja-restoration-20261208/scripts/qa-isles-multiclient-v269.mjs:74:26)\n    at /workspace/scratch/da24e726fdf1/yautja-restoration-20261208/scripts/qa-isles-multiclient-v269.mjs:138:26",
+      "current": false,
+      "bundleSha256": "8a5df5cbb052919e6390b0cfbface5610dc9c3293145c9a561f9ee248196cc2e",
+      "checks": 7,
+      "sourceCount": 691,
+      "captures": [
+        {
+          "file": "01-realtime-classic-observes-feral.png",
+          "current": true
+        },
+        {
+          "file": "02-realtime-feral-observes-classic.png",
+          "current": true
+        },
+        {
+          "file": "03-native-feral.png",
+          "current": true
+        },
+        {
+          "file": "04-native-classic.png",
+          "current": true
+        },
+        {
+          "file": "05-remote-running.png",
+          "current": true
+        },
+        {
+          "file": "06-remote-aim-and-lens.png",
+          "current": true
+        },
+        {
+          "file": "07-remote-optical-cloak.png",
+          "current": true
+        },
+        {
+          "file": "08-cloaked-hunter-in-observer-thermal.png",
+          "current": true
+        },
+        {
+          "file": "09-native-thermal-pieces.png",
+          "current": true
+        },
+        {
+          "file": "10-native-bare-feral.png",
+          "current": true
+        },
+        {
+          "file": "11-native-remote-growl.png",
+          "current": true
+        },
+        {
+          "file": "12-remote-leap-anticipation.png",
+          "current": true
+        },
+        {
+          "file": "13-remote-leap-flight.png",
+          "current": true
+        }
+      ],
+      "mismatches": [],
+      "errors": []
+    }
+  ],
+  "regression": {
+    "status": "PASS",
+    "current": true,
+    "tests": {
+      "tests": 687,
+      "suites": 0,
+      "pass": 687,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "strict": true,
+    "checkedTypeScriptFiles": 76,
+    "mismatches": []
+  },
+  "buildConfiguration": {
+    "status": "PASS",
+    "current": true,
+    "tests": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0
+    },
+    "node": "v24.22.3",
+    "next": "16.3.5",
+    "mismatches": [],
+    "logCurrent": true,
+    "fullProductionBuild": false
+  },
+  "failures": [
+    "isles-multiclient: failed, incomplete or stale browser proof"
+  ],
+  "baseline": {
+    "localCommit": "f68b3ece5b08391ee5848ba736ff91d36f655179",
+    "publishedCommit": "a93b618717f3039a0cb73bacf88de54aff0236dd",
+    "sharedTree": "f5fe4633997087736ca887bdbc7a944ab6cbccab",
+    "scope": "Historical V267/V268 proofs remain separate; not counted as current V269 browser passes."
+  },
+  "scope": "Verifies executed bundles, consumed source bytes, available capture hashes and strict regression logs. Does not certify film fidelity or target-device performance."
+}

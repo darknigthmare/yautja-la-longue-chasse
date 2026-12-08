@@ -34,7 +34,7 @@ export default function ClanWarCommandOverlay({ open, onClose, title, eyebrow = 
 
   return <dialog ref={dialog} className={styles.overlay} data-command-overlay={kind}
     aria-labelledby={titleId} aria-modal="true"
-    onCancel={event => { event.preventDefault(); onClose(); }}
+    onCancel={event => { if (event.target === event.currentTarget) { event.preventDefault(); onClose(); } }}
     onKeyDown={event => {
       // Neither Escape nor tactical shortcuts reach the field under a modal.
       event.stopPropagation();

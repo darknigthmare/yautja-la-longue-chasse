@@ -211,7 +211,13 @@ try {
     await page.locator('.toast').waitFor({ state: 'hidden', timeout: 5000 });
     // naturalWidth can be available before an asynchronously decoded image is
     // painted. Capture the real, decoded room rather than a transient blank.
-    await clan().locator('img').evaluateAll(images => Promise.all(images.map(image => image.decode())));
+    await clan().locator('img').evaluateAll(images => Promise.all(images.map(async image => {
+      try { await image.decode(); }
+      catch (error) {
+        const path = new URL(image.currentSrc || image.src, location.href).pathname;
+        throw new Error("Native image decode failed: " + path + " (" + image.naturalWidth + "×" + image.naturalHeight + ")", { cause: error });
+      }
+    })));
     await frames();
     if (await interior().count()) {
       const art = await interior().evaluate(element => ({
@@ -661,5 +667,5 @@ try {
   await fs.writeFile(path.join(out, 'report.json'), JSON.stringify(report, null, 2) + '\n');
   if (browser) await browser.close();
   if (server) await server.close();
-  console.log(JSON.stringify({ passed: report.passed, checks: report.checks.length, output: out, missingAssets: missing.size }));
+  console.log(JSON.stringify({ passed: report.passed, checks: report.checks.length, output: out, missingAssets: missing.size, missingAssetPaths: [...missing].sort() }));
 }

@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "lot": "customisation-lot16",
+  "baseline": "45845eb08af6ce519908d1ceaf51d68af15e278c",
+  "method": "Primary project pages read; four complete downloaded source images inspected individually with view_image. No source pixels modified. Only one exact figure from one source plate is passed per independent generation.",
+  "historicalRefusalsExcluded": [
+    "jungle-hunter-87",
+    "scar",
+    "golden-angel",
+    "viking",
+    "exiled"
+  ],
+  "candidates": [
+    {
+      "referenceId": "cleopatra",
+      "studyId": "cleopatra-phg-equipped-lot16",
+      "bodyMorphId": "huntress",
+      "buildId": "balanced",
+      "profileIds": [],
+      "phgReferenceIds": [
+        "cleopatra"
+      ],
+      "matchWithoutProfile": false,
+      "sourcePage": "https://headhoppersstudios.artstation.com/projects/QrAl53",
+      "sourceImage": "https://cdna.artstation.com/p/assets/images/images/041/657/210/large/hex-hoppers-studios-predatorcleopatra-tex-1.jpg?1632320526",
+      "localReference": "/tmp/lot16-body-sources/hex-hoppers-studios-predatorcleopatra-tex-1.jpg",
+      "sourceSha256": "b31204f877d4bed1276df9978df0e9c33a23450f34edc41fc030769f0184d43f",
+      "sourceWidth": 1920,
+      "sourceHeight": 1168,
+      "exactFigure": "Left figure only, equipped three-quarter pose, disc raised at image right, both clawed feet fully visible.",
+      "review": "Entire helmet ornaments, raised disc, visible hand, cloth panels, greaves and feet are in frame. Far limb portions occluded in this actual angle remain occluded. This is the final Game-res PHG Cleopatra published by its contributing studio, not a film/NECA identity.",
+      "supportingReferencesInspected": [
+        "/tmp/lot16-body-sources/hex-hoppers-studios-predatorcleopatra-tex-2.jpg"
+      ],
+      "selectedSourceOnly": true,
+      "otherPlateFiguresExcluded": true
+    },
+    {
+      "referenceId": "samurai",
+      "studyId": "samurai-phg-equipped-lot16",
+      "bodyMorphId": "classic",
+      "buildId": "balanced",
+      "profileIds": [],
+      "phgReferenceIds": [
+        "samurai"
+      ],
+      "matchWithoutProfile": false,
+      "sourcePage": "https://ophionstudios.artstation.com/projects/Gexr1Q",
+      "sourceImage": "https://cdnb.artstation.com/p/assets/images/images/099/477/697/large/ophion-studios-predator-hg-predator-samurai-technical-01.webp?1780056224",
+      "localReference": "/tmp/lot16-body-sources/ophion-studios-predator-hg-predator-samurai-technical-01.webp",
+      "sourceSha256": "15a1434c942555ec816f8398370f9b1a8d10d897bdcddc5e6983049064a2fe37",
+      "sourceWidth": 1920,
+      "sourceHeight": 1080,
+      "exactFigure": "Second figure from the left only, front view, hands lowered and separated from torso, topknot and feet complete.",
+      "review": "Entire second figure has no logo obscuring its feet; full helmet crest, topknot, shoulders, both wrists/hands, waist rope, skirt armor and both feet visible. The same plate's other three views are excluded from generation. Source title identifies PHG Samurai, though the studio's description retains a generic weapons wording.",
+      "supportingReferencesInspected": [
+        "/tmp/lot16-body-sources/ophion-studios-predator-hg-predator-samurai-technical-02.webp"
+      ],
+      "selectedSourceOnly": true,
+      "otherPlateFiguresExcluded": true
+    }
+  ],
+  "samuraiTopEdgeCheck": {
+    "file": "/tmp/lot16-body-sources/ophion-studios-predator-hg-predator-samurai-technical-01.webp",
+    "roi": {
+      "xMin": 680,
+      "xMaxInclusive": 889
+    },
+    "method": "Read-only RGB pixel samples from decoded native WebP, combined with full-image visual inspection. Color thresholds identify high-contrast crest pixels but are not an alpha segmentation.",
+    "topRows": [
+      {
+        "y": 0,
+        "minChannel": 45,
+        "maxChannel": 62
+      },
+      {
+        "y": 1,
+        "minChannel": 45,
+        "maxChannel": 61
+      },
+      {
+        "y": 2,
+        "minChannel": 45,
+        "maxChannel": 70
+      },
+      {
+        "y": 3,
+        "minChannel": 45,
+        "maxChannel": 85
+      },
+      {
+        "y": 4,
+        "minChannel": 39,
+        "maxChannel": 131
+      }
+    ],
+    "firstPixelOver100": {
+      "x": 773,
+      "y": 4
+    },
+    "observation": "No visible high-contrast subject pixel touching top edge for the second figure. The tip has only approximately 2–4 source pixels of breathing room including weak antialiasing. Other figures are not used; no invented completion or extra crest is authorized.",
+    "limitation": "Very short source margin and lossy RGB WebP; this measurement alone is not a categorical semantic segmentation of every hair pixel."
+  },
+  "status": "references-inspected-generation-not-human-art-validated",
+  "canonicalFidelity": "not-certified-1-to-1"
+}

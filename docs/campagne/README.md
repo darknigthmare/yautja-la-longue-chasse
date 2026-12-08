@@ -1,5 +1,9 @@
 # Bible de campagne
 
+**Approfondissement parallèle R5 — 8 décembre 2026 :** [voyages, montures/véhicules et transitions](approfondissement-systemique-20261207/LOT-PARALLELE-SYS02-SYS10-SYS18-R5-20261208.md). Trois chapitres relient manifeste réel, trajet compatible avec la charge, réception partielle, récupération et reprise du même monde ; [suivi cumulé de 180 travaux](approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R5-20261208.csv), [triage des 19 systèmes](approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R5-20261208.csv) et [vérification documentaire R5](approfondissement-systemique-20261207/VERIFICATION-PARALLELE-R5-20261208.md). Les cinq passes réunissent quinze chapitres approfondis et 210 recettes non exécutées.
+
+**Approfondissement parallèle R4 — 8 décembre 2026 :** [carrière du PIT, reconnaissance rituelle et passage des époques](approfondissement-systemique-20261207/LOT-PARALLELE-SYS14-SYS15-SYS16-R4-20261208.md). Trois nouveaux chapitres relient résultats, preuves, responsabilités, préavis et héritiers ; [suivi cumulé de 144 travaux](approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R4-20261208.csv) et [vérification documentaire R4](approfondissement-systemique-20261207/VERIFICATION-PARALLELE-R4-20261208.md).
+
 **8 décembre 2026 — troisième passe parallèle :** [SYS-07 blessures/secours, SYS-09 économie/provenance et SYS-11 bases/services](approfondissement-systemique-20261207/LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md). Douze nouveaux parcours, quatre politiques de défaite/secours, quatre filières de biens et six fonctions de service. Les trois passes réunissent neuf chapitres approfondis, [108 travaux](approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R3-20261208.csv) et 126 recettes non exécutées. [Triage actualisé des 19 systèmes](approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R3-20261208.csv). Statut de cette PR : conception documentaire, avec distinction des avancées des branches voisines.
 
 **8 décembre 2026 — deuxième passe parallèle :** [SYS-12 arcs et conséquences, SYS-13 écologie/mémoire et SYS-17 réseaux d'alerte](approfondissement-systemique-20261207/LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md). Douze nouvelles situations développées, quatre arcs en 24 étapes, six profils fonctionnels et quatre réseaux de conception. Les deux passes réunissent six chapitres détaillés, [72 travaux](approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R2-20261208.csv) et 84 recettes non exécutées. Le [triage des 19 systèmes](approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R2-20261208.csv) situe les suites ; cette PR reste documentaire.
@@ -7,6 +11,53 @@
 **8 décembre 2026 — trois chantiers approfondis en parallèle :** [SYS-03 expéditions, SYS-05 occupation/ravitaillement et SYS-06 preuves/justice](approfondissement-systemique-20261207/LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md). Douze parcours originaux décrits, [36 travaux de production](approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R1-20261208.csv) et 42 recettes non exécutées. Statut : conception détaillée raccordée aux sources ; aucun nouveau gameplay ni sprite produit dans ce lot.
 
 **Nouveau complément transversal (7 décembre 2026) :** [Avenant des cycles systémiques](AVENANT_CYCLES_SYSTEMIQUES_20261207.md) — [19 dossiers de gameplay](approfondissement-systemique-20261207/README.md), [règles communes](approfondissement-systemique-20261207/REGLES_TRANSVERSALES.md) et [feuille de route](approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md). Statut de ce lot : documentation conçue, sans intégration runtime ou nouveaux sprites.
+
+## Monde natal — reprise des aventures V245
+
+La [bible V245 des dix régions](quetes-regionales-v245/README.md) reprend les mêmes
+200 identifiants autour de la chasse et du combat : au moins seize chasses sur
+vingt par région, plusieurs affrontements par chasse, interlocuteurs visibles
+dans les halls, dialogues jouables et réactions personnelles du chasseur.
+Les [principes de conception](quetes-regionales-v245/conception.md) et la
+[livraison V245](../homeworld-quests-v245.md) précisent le changement demandé,
+les références, la sauvegarde et les limites de mise en scène.
+
+La V244 reste le catalogue historique des sorties déjà commencées ; les deux
+versions ne sont pas additionnées comme quatre cents quêtes.
+
+## Historique — les 200 quêtes régionales V244
+
+Le [catalogue des dix régions](quetes-regionales-v244/README.md) réunit vingt
+aventures par région : huit amorces de surface, huit histoires souterraines et
+quatre prolongements Élite. Quarante séries comportent trois chapitres ;
+quatre-vingts quêtes sont autonomes. Les fiches proviennent des mêmes données
+que le moteur : actes physiques, décisions, préalables et retours au clan.
+
+La [note de conception](quetes-regionales-v244/conception.md) expose l’étude
+de Fallout et SWTOR et le contrôle culturel. La [livraison V244](../homeworld-quests-v244.md)
+distingue les mécanismes raccordés, leurs vérifications, les intentions de mise
+en scène et les durées restant à mesurer avec des joueurs.
+
+## Compléments de conception du 3 décembre 2026
+
+Le [complément transversal](complements-20261203/README.md) développe 36 domaines
+et rapproche les 68 missions et 138 sujets transverses de l’inventaire existant.
+Il contient les [spécifications complètes](complements-20261203/BIBLE_COMPLEMENTS.md),
+les [plans des huit chasses](complements-20261203/NIVEAUX.md), les recettes des
+60 contrats Terre, dix scripts de scènes et 336 fiches de décors V19. Les 336 décors de ces fiches figurent désormais au catalogue de la PR.
+Le [dossier interactif autonome](complements-20261203/DOSSIER.html) facilite la
+recherche dans ces contenus et leurs sources.
+
+Les états historiques et les travaux ouverts de la PR #236 restent distingués.
+La rédaction documente les concepts ; elle ne déclare ni ces fonctionnalités
+terminées, ni une nouvelle validation artistique 1:1. Les décisions explicites
+du propriétaire et les raccords prioritaires ci-dessous restent applicables.
+
+## Le Serment des Trois Cendres
+
+[La bible de l’extension crossover](LE_SERMENT_DES_TROIS_CENDRES.md) détaille les neuf quêtes principales, les trois enquêtes et les neuf contrats des maisons. Le module Warp du vaisseau donne accès à l’expédition de campagne. Le menu **Archives & chroniques** propose aussi un départ autonome.
+
+Pour une quête, un personnage, une animation ou un DLC, consulter le [référentiel de culture yautja](culture-yautja/README.md) et sa [fiche de relecture](culture-yautja/RELECTURE_DES_CREATIONS.md). Les sources sont rattachées à une œuvre, un individu ou un clan.
 
 ## Document principal et note de référence
 
@@ -253,3 +304,7 @@ le contrat partagé des gestes de dépeçage/prélèvement, la navigation des ar
 et supports flexibles, les retours procéduraux et la reprise du sidecar réel.
 Les premières passes restent datées ; la qualification finale de cette tranche
 est distincte des huit Restant V112, des anciens classeurs et des essais humains.
+
+## Complément du 30 novembre 2026 : lexique lore
+
+[LEXIQUE_LORE_YAUTJA.md](LEXIQUE_LORE_YAUTJA.md) : vocabulaire de clan à employer à la place des termes administratifs ou marchands humains dans les textes yautja.

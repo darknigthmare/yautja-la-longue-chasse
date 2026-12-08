@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {build} from 'esbuild';
 import {chromium} from 'playwright-core';
 const root=fileURLToPath(new URL('../',import.meta.url));
-const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/training-v94.fixture.tsx'],bundle:true,write:false,jsx:'automatic',platform:'browser'});
+const bundle=await build({external:['/game/*'],absWorkingDir:root,entryPoints:['tests/browser/training-v94.fixture.tsx'],bundle:true,write:false,jsx:'automatic',platform:'browser'});
 const server=createServer((req,res)=>{
   if(req.url==='/'){res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end('<!doctype html><html lang="fr"><meta charset="utf-8"><title>Training QA</title><body><div id="root"></div><script src="/fixture.js"></script></body></html>');}
   else if(req.url==='/fixture.js'){res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'});res.end(bundle.outputFiles[0].contents);}

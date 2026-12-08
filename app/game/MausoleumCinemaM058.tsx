@@ -20,31 +20,55 @@ const actionLabels: Record<CinemaActionM058, string> = {
 type Reading = { run: CinemaRunM058; view: CinemaViewM058 };
 type Result = ({ ok: true } & Reading) | { ok: false; message: string };
 
+type ArchiveGlyph = "watcher" | "scout" | "signal" | "read" | "mark" | "retreat" | "exit" | "danger" | "covered";
+
+function Glyph({ name }: { name: ArchiveGlyph }) {
+  return <svg className={styles.glyph} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    <use href={`/game/interface/korthas/chronique.svg#${name}`} />
+  </svg>;
+}
+
 function CinemaRoute({ view, mode }: { view: CinemaViewM058; mode: CinemaRunM058["mode"] }) {
   const laneName = view.lane === "ridge" ? "la corniche" : "le fond";
-  const spotName = view.x === 0 ? "le débouché ouest" : view.x === 8 ? "le sas est" : "le repère " + (view.x + 1);
+  const spotName = view.x === 0 ? "au débouché ouest" : view.x === 8 ? "au sas est" : "au repère " + (view.x + 1);
   const scout = view.escorting ? "L’éclaireur est à tes côtés." : "L’éclaireur attend au cinquième repère.";
+  const routeHint = mode === "faithful" ? "Le sas est à l’est, après deux passages à découvert." : "Le repère de repli et la sortie ouest se trouvent sur la corniche.";
+  const legend: [ArchiveGlyph, string][] = [
+    ["watcher", "Veilleur"], ["scout", "Éclaireur"], [view.signalRead ? "read" : "signal", view.signalRead ? "Balise lue" : "Balise"],
+    mode === "faithful"
+      ? (view.cover ? ["covered", "Couverture active"] : ["danger", "À découvert"])
+      : (view.pathMarked ? ["retreat", "Repli balisé"] : ["mark", "Repli à baliser"]),
+    ["exit", "Sortie"],
+  ];
+
   return <div className={styles.field}>
     <div className={styles.route} data-m058-position={view.x} data-m058-lane={view.lane}
-      role="img" aria-label={"Tu es à " + spotName + ", sur " + laneName + ". " + scout}>
+      role="img" aria-label={`Tu es ${spotName}, sur ${laneName}. ${scout} ${routeHint}`}>
       {(["ridge", "ground"] as const).map(lane => <div key={lane} className={styles.lane} data-lane={lane} aria-hidden="true">
         <span className={styles.laneLabel}>{lane === "ridge" ? "Corniche" : "Fond"}</span>
         <div className={styles.cells}>
           {Array.from({ length: CINEMA_WIDTH_M058 }, (_, x) => {
             const player = view.x === x && view.lane === lane;
+            const escort = player && view.escorting;
             const awaiting = x === 4 && lane === "ground" && !view.escorting;
+            const closed = mode === "ridge" ? x > 4 : lane === "ridge";
             const site = lane === "ground" && x === 2 ? "signal"
               : lane === "ridge" && x === 2 && mode === "ridge" ? "mark"
-              : lane === "ground" && x === 8 && mode === "faithful" || lane === "ridge" && x === 0 && mode === "ridge" ? "exit"
+              : (lane === "ground" && x === 8 && mode === "faithful") || (lane === "ridge" && x === 0 && mode === "ridge") ? "exit"
               : lane === "ground" && mode === "faithful" && (x === 5 || x === 6) ? "danger" : "trail";
-            return <span key={x} className={styles.cell} data-player={player} data-site={site} data-scout={awaiting}>
-              {player ? view.escorting ? "●◆" : "●" : awaiting ? "◆" : site === "signal" || site === "mark" ? "△" : site === "exit" ? "◫" : ""}
+            const sign = site === "signal" && view.signalRead ? "read" : site === "mark" && view.pathMarked ? "retreat"
+              : site === "danger" && view.cover ? "covered" : site;
+            return <span key={x} className={styles.cell} data-player={player} data-site={site} data-scout={awaiting} data-closed={closed}>
+              {sign !== "trail" && <span className={styles.siteSign} data-occupied={player || awaiting}><Glyph name={sign} /></span>}
+              {(player || awaiting) && <span className={styles.actors} data-pair={escort || (player && awaiting)}>
+                {player && <Glyph name="watcher" />}{(escort || awaiting) && <Glyph name="scout" />}
+              </span>}
             </span>;
           })}
         </div>
       </div>)}
     </div>
-    <div className={styles.legend} aria-hidden="true"><span>● Veilleur</span><span>◆ Éclaireur</span><span>△ Repère</span><span>◫ Sortie</span></div>
+    <div className={styles.legend} aria-hidden="true">{legend.map(([name, label]) => <span key={name}><Glyph name={name} />{label}</span>)}</div>
   </div>;
 }
 
@@ -107,7 +131,9 @@ export default function MausoleumCinemaM058({ save, access, paused, onClose }: {
   const commands = reading ? availableCinemaActionsM058(reading.view, reading.run) : [];
   const canReplay = reading && (reading.view.complete || commands.length === 0);
   return <section ref={panel} className={styles.player} data-m058-reader={reading?.view.complete ? "complete" : reading ? "field" : "select"}>
-    <h2 id="mausoleum-cinema-title">L’éclaireur de Korthas</h2>
+    <header className={styles.chronicleHeader} key={reading?.run.mode ?? "archive"} data-reading={!!reading}>
+      <h2 id="mausoleum-cinema-title">L’éclaireur de Korthas</h2>
+    </header>
     {reading && story ? <>
       <div className={styles.chapter}><h3>{story.title}</h3><span>{story.subtitle}</span></div>
       {reading.view.complete ? <p data-m058-result>{story.ending}</p> : <>

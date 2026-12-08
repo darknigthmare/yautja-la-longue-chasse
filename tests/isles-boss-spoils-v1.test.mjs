@@ -1,9 +1,16 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import test from "node:test";
-import {createIslesTrophyStateV1, deliverIslesTrophiesV1, dropIslesTrophiesV1, islesTrophyTargetV1, stepIslesTrophyV1} from "../app/game/isles/islesTrophyV1.ts";
-import {defaultIslesProfileV1, migrateIslesProfileV1, loadIslesProfileV1, saveIslesProfileV1} from "../app/game/isles/islesSaveV1.ts";
-import {clearDeliveredIslesBossSpoilsV1, openExpiredIslesBossSpoilsV1, registerIslesBossSpoilKillsV1, rememberIslesBossSpoilV1, restoreIslesBossSpoilsV1, visibleIslesBossSpoilsV1} from "../app/game/isles/islesBossSpoilsV1.ts";
+import {build} from "esbuild";
+
+// Match the production bundler's extensionless TypeScript/JSON imports, as the other Isles suites do.
+const bundle=await build({stdin:{contents:`export * from './app/game/isles/islesTrophyV1';
+export * from './app/game/isles/islesSaveV1'; export * from './app/game/isles/islesBossSpoilsV1';`,resolveDir:process.cwd()},
+  bundle:true,write:false,platform:"node",format:"esm",logLevel:"silent"});
+const {createIslesTrophyStateV1,deliverIslesTrophiesV1,dropIslesTrophiesV1,islesTrophyTargetV1,stepIslesTrophyV1,
+  defaultIslesProfileV1,migrateIslesProfileV1,loadIslesProfileV1,saveIslesProfileV1,
+  clearDeliveredIslesBossSpoilsV1,openExpiredIslesBossSpoilsV1,registerIslesBossSpoilKillsV1,rememberIslesBossSpoilV1,restoreIslesBossSpoilsV1,visibleIslesBossSpoilsV1}
+  =await import('data:text/javascript;base64,'+Buffer.from(bundle.outputFiles[0].text).toString('base64'));
 
 const read = name => readFile("app/game/data/" + name + ".json", "utf8").then(JSON.parse);
 const [bossRules, free] = await Promise.all([read("islesBossesV1"), read("islesFreeHuntV1")]);

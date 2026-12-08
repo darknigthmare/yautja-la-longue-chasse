@@ -1,0 +1,273 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2454,
+  "nextIndex": 2499,
+  "completedFiles": [
+    {
+      "index": 2454,
+      "path": "app/game/systems/homeworldVillagePortraitsV85.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2455,
+      "path": "app/game/systems/homeworldVillageRoutesV70.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2456,
+      "path": "app/game/systems/homeworldVillageServiceNpcsV115.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2457,
+      "path": "app/game/data/dialoguesV6-first100.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2458,
+      "path": "app/game/data/dialoguesV6-101-200.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2459,
+      "path": "app/game/data/dialoguesV6-201-300.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2460,
+      "path": "app/game/data/dialoguesV6-301-400.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2461,
+      "path": "app/game/data/dialoguesV6-401-500.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2462,
+      "path": "app/game/data/dialoguesV6-501-600.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2463,
+      "path": "app/game/data/dialoguesV6-601-700.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2464,
+      "path": "app/game/data/dialoguesV6-701-733.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2465,
+      "path": "app/game/data/dialoguesV6-index.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2466,
+      "path": "app/game/systems/houseDialogueV154.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2467,
+      "path": "app/game/systems/hunterChromaticPersistenceV116.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2468,
+      "path": "app/game/systems/hunterCustomizationPersistenceV146.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2469,
+      "path": "app/game/systems/lastLooksOutlawDuels.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2470,
+      "path": "app/game/systems/lastLooksDuels.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2471,
+      "path": "app/game/systems/lastLooksFieldSites.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2472,
+      "path": "app/game/systems/lastLooksPreyHunts.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2473,
+      "path": "app/game/systems/logisticsSpatialPlayback.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2474,
+      "path": "app/game/systems/nurseryControls.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2475,
+      "path": "app/game/data/originEndingsV170.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2476,
+      "path": "app/game/systems/originEndingsV170.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2477,
+      "path": "app/game/systems/originPrologueLayoutsV219.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2478,
+      "path": "app/game/data/originProloguesV219.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2479,
+      "path": "app/game/systems/originProloguesV219.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2480,
+      "path": "app/game/systems/phaseClockV94.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2481,
+      "path": "app/game/systems/pitArenaCatalogue.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2482,
+      "path": "app/game/systems/pitBonusTrialV1.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2483,
+      "path": "app/game/systems/pitBonusRecordsV1.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2484,
+      "path": "app/game/systems/pitPrecisionTrialV1.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2485,
+      "path": "app/game/systems/pitPrecisionRecordsV1.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2486,
+      "path": "app/game/systems/pitBonusSessionV2.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2487,
+      "path": "app/game/systems/pitOriginalStagesV56.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2488,
+      "path": "app/game/systems/pitCharacterStages.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2489,
+      "path": "app/game/systems/pitNarrativeTrialsV57.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2490,
+      "path": "app/game/systems/pitCharacterChroniclesV79.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2491,
+      "path": "app/game/systems/pitCharacterChronicleDataV80.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2492,
+      "path": "app/game/systems/pitHonors.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2493,
+      "path": "app/game/systems/pitContentAccessV1.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2494,
+      "path": "app/game/systems/pitDescentCombat.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2495,
+      "path": "app/game/systems/pitFidelityV91.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2496,
+      "path": "app/game/systems/pitForwardThrowControlsV109.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2497,
+      "path": "app/game/systems/pitGamepadAssignments.ts",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2498,
+      "path": "app/game/systems/pitHonorGalleryV1.ts",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 17.122598644,
+  "finalMemoryKiB": {
+    "rss": 1743480,
+    "heapTotal": 1585120,
+    "heapUsed": 1538059,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 36979871,
+    "systemCPUTime": 2226652,
+    "maxRSS": 1743608,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 546163,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 40,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 16560,
+    "involuntaryContextSwitches": 730
+  }
+}

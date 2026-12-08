@@ -5,10 +5,11 @@ import { youthCampaignObjective, youthEquipmentSummary } from "./systems/youthCa
 import { useMemo, useState, type ReactNode } from "react";
 import Image from "next/image";
 import type { SaveGame } from "./types";
-import concepts from "./preserveHumanConceptsV36.json";
+import HumanConceptCatalogue from "./HumanConceptCatalogue";
 import {
   CHRONICLE_RANK_LABELS, CHRONICLE_RITES,
   evaluateChroniclePromotion, migrateV35ClanChronicle, getChronicleRank,
+  hasMaskCeremonyL03V211,
 } from "./systems/clanChronicle";
 import styles from "./ClanChroniclePanel.module.css";
 import YautjaTranslationV67 from "./YautjaTranslationV67";
@@ -59,9 +60,6 @@ const preserves = [
   ["Talassar", "Archipel sous les tempêtes", "Îles, passerelles et transits maritimes"],
   ["Korthas", "Cimetière de vaisseaux", "Coques traversantes et voies de service"],
 ] as const;
-const fold = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
-
-
 const regionSourceNames: Record<string, string> = { "Désert": "HOMEWORLD_DESERT_V2.png", "Forêt": "HOMEWORLD_FOREST_V2.png", "Slums": "HOMEWORLD_SLUMS_V2.png", "Lava": "HOMEWORLD_LAVA_V2.png", "Darkjungle": "HOMEWORLD_DARKJUNGLE_V2.png" };
 const sourceArtByName = new Map(tribeArt.assets.map(asset => [asset.sourceName, asset]));
 function HomeworldRegionArt({ name }: { name: string }) {
@@ -71,12 +69,17 @@ function HomeworldRegionArt({ name }: { name: string }) {
 
 /** The dossier presents receipts and delegates each playable rite to its campaign owner. */
 export default function ClanChroniclePanel({
-  save, onClose, onGameReserveV66, reserveSurveyPanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand, onMaskCeremony,
+  save, onClose, onGameReserveV66, onReserveCommand, reserveSurveyPanel, clanLeaderPanel, endgamePanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand, onMaskCeremony,
 }: {
   save: SaveGame;
   onClose: () => void;
   onGameReserveV66?: (fresh: boolean, version?: GameReserveChoiceV109) => boolean;
+  onReserveCommand?: () => void;
   reserveSurveyPanel?: ReactNode;
+  /** V212 : ruches écrites et trois voies du clan (Clan Leader). */
+  clanLeaderPanel?: ReactNode;
+  /** V213 : réserve, Warlord, Adjudicator, Philosopher. */
+  endgamePanel?: ReactNode;
   onOpenCradle?: () => void;
   onPassageCommand?: (command: PassageCommand) => PassageResponse;
   onMentoringCommand?: (command: MentoringCommand) => MentoringResponse;
@@ -123,7 +126,7 @@ export default function ClanChroniclePanel({
     {section === "journey" && <div>
       <aside className={styles.legacy} data-chronicle-legacy-rank={chronicle.legacyRecognition?.rankId ?? "none"}>
         <h3>{save.prologue ? "Chronique de jeunesse" : "Campagne existante préservée"}</h3>
-        <p>{save.profile.hunterName} · {save.prologue ? (narrativeRank === "young-blood" && legacyRiteOrder ? "Young Blood · reconnaissance de la cohorte (ordre antérieur)" : CHRONICLE_RANK_LABELS[narrativeRank]) : CHRONICLE_RANK_LABELS[save.profile.rankId]} · {save.profile.honor} honneur · {save.statistics.missionsCompleted} mission(s) terminée(s).</p>
+        <p>{save.profile.hunterName} · {save.prologue ? (narrativeRank === "young-blood" ? (legacyRiteOrder ? "Young Blood · reconnaissance de la cohorte (ordre antérieur)" : hasMaskCeremonyL03V211(save.prologue.chronicle) ? "Young Blood · membre adulte du clan, trois cercles" : "Reconnaissance locale de la cohorte") : CHRONICLE_RANK_LABELS[narrativeRank]) : CHRONICLE_RANK_LABELS[save.profile.rankId]} · {save.profile.honor} honneur · {save.statistics.missionsCompleted} mission(s) terminée(s).</p>
         <p>{save.prologue ? "Le rang narratif vient du prologue et de ses rites réellement enregistrés. Aucun honneur adulte, biomask ou vaisseau n’est accordé par la nurserie." : "Cette reconnaissance historique ne valide pas rétroactivement les nouveaux rites. Le grade affiché appartient à la carrière adulte. Les actes du parcours du clan figurent dans le registre ci-dessous."}</p>
       </aside>
       <div className={styles.opening}><p className={styles.eyebrow}>OUVERTURE · YOUNGLING</p><h3>L’Arène de la nurserie</h3><p>Duel d’enfance sans HUD, vision rouge, orange et jaune. Maintien « Prêt », poings, prises, petites lames détachées et victoire au KO. La caméra révèle ensuite la nurserie bâtie autour du squelette sec et évidé d’un scolopendre géant, puis la lune rouge.</p><p>Le titre reste <strong>Yautja: The Long Hunt</strong>. Le passage Unblooded précède l’arrivée à la cité, le dojo, le premier biomask, les baraquements et le premier réveil.</p></div>
@@ -282,6 +285,14 @@ export default function ClanChroniclePanel({
     </div>}
 
     {section === "worlds" && <div>
+      {clanLeaderPanel}
+      {endgamePanel}
+      {onReserveCommand && <article className={styles.opening} data-reserve-command-entry>
+        <p className={styles.eyebrow}>COMMANDE ORBITALE · GESTION ELITE</p>
+        <h3>Préparer une chasse de réserve</h3>
+        <p>Choisis les occupants de tes caissons de stase, ton escouade et ton équipement. Prépare leur déploiement, puis rapporte les survivants au vaisseau.</p>
+        <button type="button" onClick={onReserveCommand}>{save.reserveHuntV1?.active ? "Reprendre la chasse et son manifeste" : "Ouvrir la console des réserves"}</button>
+      </article>}
       {reserveSurveyPanel}
       <GameReserveEntryV66 save={save} onOpen={onGameReserveV66} />
       <h3 className={styles.subheading}>Homeworld · cinq familles confirmées</h3>
@@ -294,13 +305,6 @@ export default function ClanChroniclePanel({
       <div className={styles.opening}><h3>Xeno Prime · Le Berceau enfoui</h3><p>Interprétation originale, pas une déclaration de planète natale canonique des xénomorphes. Le secteur proposé relie douze tableaux et des raccourcis persistants jusqu’à la tête gigantesque de la reine couchée au sol. Sa défaite ouvre des passages sans effacer toute l’infestation.</p></div>
     </div>}
 
-    {section === "humans" && <div>
-      <h3 className={styles.subheading}>Catalogue de combattants humains</h3>
-      <p>100 profils armés pour sélectionner les groupes des réserves, pas 100 adversaires simultanés. Les biographies complètes, les portraits et les vues en pied attendent l’import du pack final : aucun portrait de remplacement n’est présenté comme livré.</p>
-      <label className={styles.search}>Rechercher par identifiant, profil ou arme<input type="search" maxLength={120} value={query} onChange={event => setQuery(event.target.value)} placeholder="H001, éclaireuse, lance…" /></label>
-      <p role="status" aria-live="polite">{results.length} fiche(s) sur {concepts.entries.length} · conception uniquement</p>
-      <div className={styles.cards} data-human-concept-results>{results.map(entry => <article key={entry.id} tabIndex={0} data-human-concept={entry.id}><span className={styles.badge}>{entry.id} · image non importée</span><h4>{entry.profile}</h4><p>{entry.weapon}</p></article>)}</div>
-      {results.length === 0 && <button type="button" onClick={() => setQuery("")}>Effacer la recherche</button>}
-    </div>}
+    {section === "humans" && <HumanConceptCatalogue />}
   </section>;
 }

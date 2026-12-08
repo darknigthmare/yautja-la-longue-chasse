@@ -1,0 +1,268 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2745,
+  "nextIndex": 2789,
+  "completedFiles": [
+    {
+      "index": 2745,
+      "path": "app/game/CampaignFrontEnd.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2746,
+      "path": "app/game/HomeworldNpcSpriteV84.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2747,
+      "path": "app/game/CompanionResidencePanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2748,
+      "path": "app/game/CompanionQuartersScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2749,
+      "path": "app/game/ClanShipTrophyTelemetry.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2750,
+      "path": "app/game/ClanShipIncidentPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2751,
+      "path": "app/game/ClanShipIncidentScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2752,
+      "path": "app/game/ClanShipReturnEscortScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2753,
+      "path": "public/game/clan-ship/props/manifest.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2754,
+      "path": "app/game/ClanShipInterior.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2755,
+      "path": "app/game/SpaceBoardingV216.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2756,
+      "path": "app/game/ClanShipSpaceEncounter.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2757,
+      "path": "app/game/YautjaTranslationV67.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2758,
+      "path": "app/game/ClanShipHuntConversation.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2759,
+      "path": "app/game/InterlocutorFrameV200.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2760,
+      "path": "app/game/ClanShipCrewDialogue.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2761,
+      "path": "app/game/ClanShipCharterV209.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2762,
+      "path": "app/game/ClanHullExteriorV172.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2763,
+      "path": "app/game/ClanHullProjectPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2764,
+      "path": "app/game/ClanWarReturnR2M047Panel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2765,
+      "path": "app/game/OserisReturnR2M053Panel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2766,
+      "path": "app/game/CampaignSignalV208.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2767,
+      "path": "app/game/SuccessorTrialR2M054Panel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2768,
+      "path": "app/game/LongMemoryR2M055Panel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2769,
+      "path": "app/game/AncientHearingR2M056Panel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2770,
+      "path": "app/game/WarCommandIntroR2M036Panel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2771,
+      "path": "app/game/ClanShipOperationsPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2772,
+      "path": "app/game/ClanShipHub.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2773,
+      "path": "app/game/ElderWorkshopV172.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2774,
+      "path": "app/game/data/buriedCradleArt.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2775,
+      "path": "app/game/InsertionPlanPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2776,
+      "path": "app/game/EarthGiftIndexV211.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2777,
+      "path": "app/game/EarthInstrumentsV210.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2778,
+      "path": "app/game/EarthDuelSceneV208.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2779,
+      "path": "app/game/EarthFieldHuntPanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2780,
+      "path": "app/game/HomeworldExpedition.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2781,
+      "path": "app/game/GlassDesertExpedition.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2782,
+      "path": "app/game/MobilityDrivingYard.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2783,
+      "path": "app/game/MobilitySourcePreview.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2784,
+      "path": "app/game/MountExpeditionV153.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2785,
+      "path": "app/game/AnimalAppearanceEditor.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2786,
+      "path": "app/game/MobilityMountsV153.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2787,
+      "path": "app/game/MountTerrainMapXVIII.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2788,
+      "path": "app/game/MountRidingYardV156.tsx",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 18.138763271,
+  "finalMemoryKiB": {
+    "rss": 1741220,
+    "heapTotal": 1611188,
+    "heapUsed": 1584682,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 36097697,
+    "systemCPUTime": 2211354,
+    "maxRSS": 1741220,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 551168,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 40,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 20554,
+    "involuntaryContextSwitches": 868
+  }
+}

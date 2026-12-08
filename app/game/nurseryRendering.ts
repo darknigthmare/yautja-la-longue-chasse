@@ -1,11 +1,13 @@
 import { NURSERY_OPENING, nurseryOpeningNetX, nurseryOpeningWindow } from "./systems/nurseryOpening";
 import { getNurseryPresentation, NURSERY_ARENA, type NurseryActorId, type NurseryPresentation, type NurseryState } from "./systems/nurseryPrologue";
+import { drawFieldGlyphV208 } from "./fieldGlyphsV208";
 import { FIRST_SHOCK_HAREK_O6, firstShockCourtO6, type FirstShockRecordO6 } from "./systems/originFirstShockO6";
 import { COHORT_COURSE_O6, COHORT_RALLY_X_O6 } from "./systems/cohortRaceCourseO6";
 import { COHORT_CHOICE_POSTS_O6, cohortRaceViewO6, type CohortRaceRecordO6 } from "./systems/originCohortRaceO6";
 import { NURSERY_COHORT_STOPS, NURSERY_COHORT_RADIUS } from "./systems/nurseryCohortV172";
 import { NURSERY_CONTINUITY_V72 } from "./systems/nurseryContinuityV72";
 import { YOUTH_ART_MANIFEST } from "./youthArtManifest";
+import type { YouthArtManifest } from "./youthTrainingRendering";
 import { homeworldCivilianArtV72, type HomeworldCivilianRoleV72 } from "./systems/homeworldIdentityV72";
 import { drawActorContactShadow, getSpriteContact } from "./spriteContact";
 import { NURSERY_VICTORY_COMPOSITION_V71, nurseryBackdropProjection, nurseryVictoryDrawingTicksV71,
@@ -27,6 +29,8 @@ export interface NurseryArtManifest {
   scenes: Record<"arena" | "village" | "redMoon", { src: string }>;
   blade: { src: string };
   actors: Record<"player" | "rival", Record<"right" | "left", NurseryActorAtlas>>;
+  /** Tov historically uses the original player silhouette with his own colour. */
+  cohortPeer?: Record<"right" | "left", NurseryActorAtlas>;
 }
 export interface NurseryDecodedImage { width: number; height: number }
 export interface NurseryContinuityArtBankV72 {
@@ -34,6 +38,7 @@ export interface NurseryContinuityArtBankV72 {
   continuityCorridorV72: HTMLImageElement;
   continuityHallV72: HTMLImageElement;
   continuityImagesV72: ReadonlyMap<string, HTMLImageElement>;
+  ceremonyPlayer?: YouthArtManifest["actors"]["player"];
 }
 export interface NurseryArtBank {
   manifest: NurseryArtManifest;
@@ -42,11 +47,13 @@ export interface NurseryArtBank {
   continuityCorridorV72?: HTMLImageElement;
   continuityHallV72?: HTMLImageElement;
   continuityImagesV72?: ReadonlyMap<string, HTMLImageElement>;
+  ceremonyPlayer?: YouthArtManifest["actors"]["player"];
 }
 const goodNumber = (v: number) => Number.isFinite(v) && v >= 0;
 export function nurseryArtSources(manifest: NurseryArtManifest): string[] {
   return [...new Set([...Object.values(manifest.scenes).map(scene => scene.src), manifest.blade.src,
-    ...Object.values(manifest.actors).flatMap(actor => Object.values(actor).map(atlas => atlas.src))])];
+    ...Object.values(manifest.actors).flatMap(actor => Object.values(actor).map(atlas => atlas.src)),
+    ...Object.values(manifest.cohortPeer ?? {}).map(atlas => atlas.src)])];
 }
 /** Decoding alone is insufficient: every actually-used pose, direction and cell must exist. */
 export function validateNurseryArt(manifest: NurseryArtManifest, images: ReadonlyMap<string, NurseryDecodedImage>): string[] {
@@ -54,7 +61,9 @@ export function validateNurseryArt(manifest: NurseryArtManifest, images: Readonl
   if (manifest.version !== 1 || manifest.actorKind !== "youngling") errors.push("Le manifeste doit décrire des Younglings.");
   for (const src of nurseryArtSources(manifest)) {
     const image = images.get(src);
-    if (!src.startsWith("/game/prologue/") || !/\.png$/i.test(src)) errors.push(`Source du prologue invalide : ${src}`);
+    const playerVariant = Object.values(manifest.actors.player).some(atlas => atlas.src === src) &&
+      /^\/game\/training\/v214\/[a-z0-9-]+\/nursery-(left|right)\.(png|webp)$/.test(src);
+    if (!(src.startsWith("/game/prologue/") && /\.png$/i.test(src)) && !playerVariant) errors.push(`Source du prologue invalide : ${src}`);
     if (!image || !Number.isFinite(image.width) || !Number.isFinite(image.height) || image.width <= 0 || image.height <= 0) errors.push(`Image non décodée : ${src}`);
   }
   for (const actorId of ["player", "rival"] as const) {
@@ -104,15 +113,15 @@ export async function loadNurseryArt(manifest: NurseryArtManifest): Promise<Nurs
   return { manifest, images };
 }
 /** Extra authored shot remains separate from the immutable V47 eight-image manifest. */
-export function nurseryContinuityArtSourcesV72(): string[] {
+export function nurseryContinuityArtSourcesV72(ceremonyPlayer = YOUTH_ART_MANIFEST.actors.player): string[] {
   return [...new Set([NURSERY_CONTINUITY_V72.roadSrc, NURSERY_CONTINUITY_V72.corridorSrc, NURSERY_CONTINUITY_V72.hallSrc,
     NURSERY_CONTINUITY_V72.chiefSrc, NURSERY_CONTINUITY_V72.veilSrc,
-    YOUTH_ART_MANIFEST.actors.player.left.src, YOUTH_ART_MANIFEST.actors.player.right.src,
+    ceremonyPlayer.left.src, ceremonyPlayer.right.src,
     homeworldCivilianArtV72("guard").src, homeworldCivilianArtV72("herald").src])];
 }
-export async function loadNurseryContinuityArtV72(): Promise<NurseryContinuityArtBankV72> {
+export async function loadNurseryContinuityArtV72(ceremonyPlayer = YOUTH_ART_MANIFEST.actors.player): Promise<NurseryContinuityArtBankV72> {
   const images = new Map<string, HTMLImageElement>();
-  await Promise.all(nurseryContinuityArtSourcesV72().map(src => new Promise<void>((resolve, reject) => {
+  await Promise.all(nurseryContinuityArtSourcesV72(ceremonyPlayer).map(src => new Promise<void>((resolve, reject) => {
     const image = new Image();
     const timeout = setTimeout(() => reject(new Error("Une image de l'accueil du clan n'a pas pu être chargée.")), 20000);
     image.onload = async () => {
@@ -130,7 +139,7 @@ export async function loadNurseryContinuityArtV72(): Promise<NurseryContinuityAr
     if (image.width < 960 || image.height < 540 || image.width / image.height < 1.65 || image.width / image.height > 1.9) throw new Error("Le cadrage d'une scène d'accueil est invalide.");
   }
   return { continuitySceneV72: images.get(NURSERY_CONTINUITY_V72.roadSrc)!, continuityCorridorV72: images.get(NURSERY_CONTINUITY_V72.corridorSrc)!,
-    continuityHallV72: images.get(NURSERY_CONTINUITY_V72.hallSrc)!, continuityImagesV72: images };
+    continuityHallV72: images.get(NURSERY_CONTINUITY_V72.hallSrc)!, continuityImagesV72: images, ceremonyPlayer };
 }
 const smooth = (t: number) => t * t * (3 - 2 * t);
 function backdrop(ctx: CanvasRenderingContext2D, image: HTMLImageElement, zoom = 1, centerY = 0.5) {
@@ -164,7 +173,7 @@ function drawVillageVictory(ctx: CanvasRenderingContext2D, presentation: Nursery
 }
 /** The adolescent uses the same measured V48 native orientations as the city. */
 function drawCeremonyUnbloodedV72(ctx: CanvasRenderingContext2D, bank: NurseryArtBank, x: number, supportY: number, ticks: number, moving: boolean, reducedMotion: boolean) {
-  const atlas = YOUTH_ART_MANIFEST.actors.player.right, image = bank.continuityImagesV72?.get(atlas.src);
+  const atlas = (bank.ceremonyPlayer ?? YOUTH_ART_MANIFEST.actors.player).right, image = bank.continuityImagesV72?.get(atlas.src);
   if (!image) return;
   const frame = nurseryClipFrame(atlas.clips[moving && !reducedMotion ? "walk" : "idle"], reducedMotion ? 0 : ticks);
   const contact = getSpriteContact(image, frame.rect, frame.pivot[1]);
@@ -267,8 +276,8 @@ function drawNurseryCohort(ctx: CanvasRenderingContext2D, presentation: NurseryP
 
   const player = presentation.actors[0];
   const poseTick = reducedMotion ? 0 : player.poseTick;
-  function actor(id: "player" | "rival", x: number, facing: -1 | 1, pose: NurseryArtPose, tint = "") {
-    const atlas = bank.manifest.actors[id][facing === 1 ? "right" : "left"];
+  function actor(id: "player" | "rival" | "tov", x: number, facing: -1 | 1, pose: NurseryArtPose, tint = "") {
+    const atlas = (id === "tov" ? bank.manifest.cohortPeer ?? bank.manifest.actors.player : bank.manifest.actors[id])[facing === 1 ? "right" : "left"];
     const frame = nurseryClipFrame(atlas.clips[pose], reducedMotion ? 0 : poseTick);
     const image = bank.images.get(atlas.src)!;
     const contact = getSpriteContact(image, frame.rect, frame.pivot[1]);
@@ -283,7 +292,7 @@ function drawNurseryCohort(ctx: CanvasRenderingContext2D, presentation: NurseryP
   }
   actor("rival", harek.x, -1, cohort.steps <= 2 && !reducedMotion ? "ready" : "idle");
   actor("rival", yena.x, -1, cohort.steps <= 3 && !reducedMotion ? "ready" : "idle", "sepia(.38) hue-rotate(13deg)");
-  actor("player", tov.x, 1, "idle", "saturate(.48) brightness(.84)");
+  actor("tov", tov.x, 1, "idle", "saturate(.48) brightness(.84)");
   drawCeremonyCivilianV72(ctx, bank, "instructor", saar.x, floor, 122, true);
   actor("player", cohort.x, cohort.facing, player.pose === "walk" && !reducedMotion ? "walk" : "idle");
 
@@ -299,6 +308,9 @@ function drawNurseryCohort(ctx: CanvasRenderingContext2D, presentation: NurseryP
   for (const [index, stop] of NURSERY_COHORT_STOPS.entries()) {
     const optional = index === 2 || index === 3;
     const available = index === cohort.steps || cohort.steps === 6 && !cohort.choice && optional;
+    if (available && index >= 2 && index <= 5) {
+      drawFieldGlyphV208(ctx, "speak", stop.x, floor - (index === 5 ? 140 : 113), 29);
+    }
     const nearby = available && Math.abs(stop.x - cohort.x) <= NURSERY_COHORT_RADIUS;
     ctx.fillStyle = nearby ? "#fff3c5" : available ? "#ffd08a" : "#b8a088";
     ctx.beginPath(); ctx.arc(stop.x, floor + 12, nearby ? 6 : 3.5, 0, Math.PI * 2); ctx.fill();
@@ -470,8 +482,8 @@ export function drawFirstShockCourtyardO6(ctx: CanvasRenderingContext2D, checkpo
 
 
 function drawCohortRaceYounglingO6(ctx: CanvasRenderingContext2D, bank: NurseryArtBank,
-  actor: { id: "player" | "rival"; x: number; y: number; facing: -1 | 1; pose: NurseryArtPose; ticks: number; tint?: string }) {
-  const atlas = bank.manifest.actors[actor.id][actor.facing === 1 ? "right" : "left"];
+  actor: { id: "player" | "rival" | "tov"; x: number; y: number; facing: -1 | 1; pose: NurseryArtPose; ticks: number; tint?: string }) {
+  const atlas = (actor.id === "tov" ? bank.manifest.cohortPeer ?? bank.manifest.actors.player : bank.manifest.actors[actor.id])[actor.facing === 1 ? "right" : "left"];
   const frame = nurseryClipFrame(atlas.clips[actor.pose], actor.ticks);
   const image = bank.images.get(atlas.src)!;
   const contact = getSpriteContact(image, frame.rect, frame.pivot[1]);
@@ -551,7 +563,7 @@ export function drawCohortRaceO6(ctx: CanvasRenderingContext2D, checkpoint: Nurs
   };
   const roster = [
     { key: "yena", label: "Yena", id: "rival", tint: "sepia(.38) hue-rotate(13deg)" },
-    { key: "tov", label: "Tov", id: "player", tint: "saturate(.48) brightness(.84)" },
+    { key: "tov", label: "Tov", id: "tov", tint: "saturate(.48) brightness(.84)" },
     { key: "harek", label: "Harek", id: "rival", tint: "" },
   ] as const;
   ctx.font = "600 13px system-ui, sans-serif";

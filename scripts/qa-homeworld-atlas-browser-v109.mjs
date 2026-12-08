@@ -27,7 +27,7 @@ const saves=f.qa.load('app/game/save.ts'),saved=saves.defaultSave(f.owner);saved
 const groundChanged=structuredClone(saved);groundChanged.homeworld.cargoV108=initial.ledger;
 const foreign=structuredClone(saved);foreign.createdAt='2026-10-26T10:00:00.000Z';foreign.homeworld.cargoV108=undefined;
 const fixture={save:saved,groundChanged,foreign,origin:{actor:f.b.passage.start,levelId:'0',interiorId:null},otherOrigin:{actor:{x:5000,y:3600},levelId:'+1',interiorId:null},targetId:f.b.npcId};
-const bundle=await build({entryPoints:[path.join(root,'tests/browser/homeworld-atlas-v109.fixture.tsx')],bundle:true,write:false,outdir:path.join(root,'outputs/qa-v109-atlas-build'),format:'esm',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent',plugins});
+const bundle=await build({external:['/game/*'],entryPoints:[path.join(root,'tests/browser/homeworld-atlas-v109.fixture.tsx')],bundle:true,write:false,outdir:path.join(root,'outputs/qa-v109-atlas-build'),format:'esm',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent',plugins});
 // The current host constructs V112; an explicit historical host may still
 // construct V111. Serve both actual modules without changing either contract.
 const workerFiles=['app/game/homeworldRouteWorkerV111.ts','app/game/homeworldRouteWorkerV112.ts'];

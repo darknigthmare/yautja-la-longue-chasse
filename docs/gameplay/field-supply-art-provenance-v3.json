@@ -1,0 +1,22 @@
+{
+  "version": 3,
+  "date": "2026-12-08",
+  "method": "built-in image generation; PNG bytes copied unchanged",
+  "fidelity": "Wolf cleaner case adapted from licensed Hot Toys reference. Exact canonical fidelity and human artistic validation remain unconfirmed.",
+  "jobs": [
+    {
+      "id": "wolf-cleaner-case-open",
+      "prompt": "Use case: stylized-concept. Production game prop for Yautja — La Longue Chasse. Create ONE detailed isolated 2.5D sprite of Wolf's OPEN CLEANER CASE from Alien vs Predator Requiem. Reference image 1 is the licensed Hot Toys Wolf equipment sheet: copy the LONG OPEN CASE shown in the small rectangular inset beneath the forearm armor inset, near the upper right centre. It is an elongated angular alien storage case with tapered pointed ends, dark weathered engraved gunmetal exterior, bronze-brown trim, and a fitted interior of parallel ridges/recesses. Faithfully retain the case's recognizable slender shape and panel geometry, do not redesign it as a rectangular human suitcase. Reference image 2 gives ONLY the painterly realistic texture/lighting and slight elevated side-view game camera, not the shape or extra equipment. Show the complete case lying horizontally with lid OPEN toward the rear, central fitted recess EMPTY so existing separate tool sprites can be placed there by the game. One complete connected object, no needle, no vials, no other equipment or owner, no built-in text, no glow, no floor or background shadows. Side view with slight visible top surface as in our game bench, rather than a top-down catalog view. Crisp large native detailed sprite, all tips inside image with generous clear margins. TRUE transparent alpha background, no white or checkerboard matte. This is a fictional storage prop for a video game, no diagram or labels.",
+      "generationFile": "exec-8cb58664-cbb8-4eff-bee3-a7e0c542b793.png",
+      "transparentBackground": true,
+      "sha256": "5b7b16495a77ccc15345348b176711e250ff282e82b040cfd3454a566e0129fd"
+    },
+    {
+      "id": "wolf-cleaner-case-closed",
+      "prompt": "Use case: precise-object-edit. Make the CLOSED state of the exact elongated alien storage case in the supplied image. This is the matching second sprite for a game prop animation. Preserve identical lower shell, length, tapered pointed ends, gunmetal and subdued bronze material, rib patterns, hinges, lighting, and the same front-facing slight elevated 2.5D camera. Lower the hinged lid onto the existing lower shell so it is fully shut, with a clean narrow seam and closed catches; the lid should have the same recognizable sculpted ribbed exterior implied by the supplied open lid. Keep the case horizontally aligned, centered, full silhouette with clear transparent margin. Do not change it into a human suitcase, do not add a handle or extra items, writing, lights, floor or scene. Exactly one complete CLOSED case, no open version beside it. High detail painterly realistic game sprite, original reference retained. TRUE transparent alpha background, no white matte or cast shadow outside object.",
+      "generationFile": "exec-41de667c-1b34-4eef-a334-205209189b87.png",
+      "transparentBackground": true,
+      "sha256": "5777f4dc237f34b29048bd76e6d191f3cb7764d10789dedf5cc257c770ca89fa"
+    }
+  ]
+}

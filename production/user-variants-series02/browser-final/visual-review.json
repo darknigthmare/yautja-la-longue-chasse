@@ -1,0 +1,197 @@
+{
+  "scope": "Read-only visual inspection of all 16 idle-right DOM silhouettes and 14 selected moving DOM captures; no pixel-perfect or certified 1:1 artistic validation",
+  "status": "NO_NEW_BLOCKING_ASSEMBLY_DEFECT_OBSERVED",
+  "charactersReviewed": 16,
+  "captureCount": 30,
+  "reviewGroups": [
+    {
+      "reviewer": "mask_assets",
+      "variants": [
+        "series02-bronze-archer",
+        "series02-engraved-spikes",
+        "series02-rhino-rider",
+        "series02-crescent-axe"
+      ],
+      "observations": [
+        "Complete silhouettes with the separate collar or shoulder cloth in place.",
+        "The crescent-axe face remains unobstructed; armour and gloves follow their limbs."
+      ],
+      "limitations": [
+        "The previously recorded archer straps and rider underlayer remain artistic adaptations."
+      ],
+      "inspectedCaptures": [
+        {
+          "path": "production/user-variants-series02/browser-final/series02-bronze-archer-idle-right-dom.png",
+          "sha256": "8233116fc0a8751e001ac6d523a83586e7751a3ac90ae51e2447a887ed6f3926"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-engraved-spikes-idle-right-dom.png",
+          "sha256": "e9577a5d8bbd0b36a0b46d06276a1099bd9a54ab78bd7691706de0a02cc6f727"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-rhino-rider-idle-right-dom.png",
+          "sha256": "655612e58af4386ff4a7931b967eabafc1a6c5e1c095d7c78810a4b4ddf18e80"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-crescent-axe-idle-right-dom.png",
+          "sha256": "18b1bb1bb11555e42320b2d96652bb7763fbf528732590ae7f544368f09a9b6b"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-bronze-archer-climb-right-dom.png",
+          "sha256": "ed9d2e78ebee54f1171d193378082397ea3c9ec499702a2cb52589705cf5b1a0"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-engraved-spikes-climb-right-dom.png",
+          "sha256": "11c6f9d2667d161ba4541af4efb868d793c15d7385b9862cf1c2a744d21c577c"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-crescent-axe-climb-right-dom.png",
+          "sha256": "0582869159bf84d0c20809abb5a4b03b42764da9ba82911bd383c13d78b4f20b"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-rhino-rider-run-right-dom.png",
+          "sha256": "048b7e5c94b17b2e32b1f845428d76daf0ce8345f70afefed577a2c5242cb09e"
+        }
+      ],
+      "newBlockingAssemblyDefectObserved": false
+    },
+    {
+      "reviewer": "reference_audit",
+      "variants": [
+        "series02-cyber-ivory",
+        "series02-gold-skull",
+        "series02-savanna-boneblade",
+        "series02-copper-openhelm",
+        "series02-pale-carapace",
+        "series02-dark-mantle",
+        "series02-black-red-blade",
+        "series02-bone-blue",
+        "series02-blue-horns",
+        "series02-biomech-rider"
+      ],
+      "observations": [
+        "The ten idle silhouettes retain their components without missing pieces, foreign fragments or major extraction seams.",
+        "The inspected moving joints remain connected."
+      ],
+      "limitations": [
+        "Motion is a 2D rig of frontal cutouts; these captures are not independently drawn views or animation frames."
+      ],
+      "inspectedCaptures": [
+        {
+          "path": "production/user-variants-series02/browser-final/series02-cyber-ivory-idle-right-dom.png",
+          "sha256": "a141004ace41daac79478af5914d00daea2a8d82acc313ff504bf3f32d58a66f"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-gold-skull-idle-right-dom.png",
+          "sha256": "308cee201b88cd3ac633de5f37446bbcdc1c83e57810304f32e6ea136c8f706b"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-savanna-boneblade-idle-right-dom.png",
+          "sha256": "c1d1ad556b186b39cb91289c0845ebd72d992369656e885745ffac465b97d6d0"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-copper-openhelm-idle-right-dom.png",
+          "sha256": "ffa70b2cd566498844640edd42b14432d369b31d29c0621d78f66c0512e96301"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-pale-carapace-idle-right-dom.png",
+          "sha256": "8b6ad7e55b928314b74a0de29a6de7dfb4dbf85bd70c3c427b8f8db15ea258a7"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-dark-mantle-idle-right-dom.png",
+          "sha256": "489dbd518e5528f87244972bb8cc57967ea6372044d0a5bf4f78f71fd8a632d5"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-black-red-blade-idle-right-dom.png",
+          "sha256": "51afc9ab6d0c1d993221bfa06852b3838befa4d9bdc6fab80303d9841bb19c2d"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-bone-blue-idle-right-dom.png",
+          "sha256": "756293132b0551e5c2eedc7dd0a8549e727103ec39769e87f8a99d02a9531089"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-blue-horns-idle-right-dom.png",
+          "sha256": "c5512111073956f0dd0ae2d3885bcea98af7f498d84997ae1662330081caa820"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-biomech-rider-idle-right-dom.png",
+          "sha256": "1e2ffc9f6077781338fea3e26ed38d8b7e5b5a24d52160e0320bd1ee15f50d37"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-blue-horns-run-right-dom.png",
+          "sha256": "39638058347fe55c857bc8aef38a9b7649978ff4f240090f02de82c100438759"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-blue-horns-climb-right-dom.png",
+          "sha256": "7fa6ad0452126d3e0948699de7b1eeaf80a7194f9096c35e6b79dd1fd4588148"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-biomech-rider-run-right-dom.png",
+          "sha256": "02378d5884f76aab9bfa0b40559525a09fda637173a22219f5c91f9170fce8b7"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-biomech-rider-climb-right-dom.png",
+          "sha256": "576a5778f2356894dd5c8ea7cece99c0173e5eb9f726e3d681652c505f6d5e5a"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-savanna-boneblade-run-right-dom.png",
+          "sha256": "d51f8ea8e243a098dd2193e6ffe69ff95b327a22f7f0c4f90d0be3a49e3ca129"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-savanna-boneblade-climb-right-dom.png",
+          "sha256": "6ef9ceda355feaac1b0970d98d8ff59e61ece126e6f43d36199263dd1189a674"
+        }
+      ],
+      "newBlockingAssemblyDefectObserved": false
+    },
+    {
+      "reviewer": "runtime_integration",
+      "variants": [
+        "series02-prey-cloaked",
+        "series02-prey-bladed"
+      ],
+      "observations": [
+        "Both idle silhouettes include their head, visible skin, straps, cloth and separate armour components.",
+        "The inspected run and climb poses retain the body contours and attached equipment."
+      ],
+      "limitations": [
+        "Cloth follows its selected torso or pelvis bone without fabric simulation.",
+        "Frontal cutouts preserve source-like proportions but do not reproduce the original posed drawings exactly."
+      ],
+      "inspectedCaptures": [
+        {
+          "path": "production/user-variants-series02/browser-final/series02-prey-cloaked-idle-right-dom.png",
+          "sha256": "e0c8d7178cbdb55160bc1cb307cad23c593f8abecec0205c146971125ed6e001"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-prey-bladed-idle-right-dom.png",
+          "sha256": "ff427929bde5119fc43131b0c799d7086c454a80ad1325c55322144ebff38bb2"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-prey-cloaked-run-right-dom.png",
+          "sha256": "01035ee818b0a2801cd76cb1b073cab8294e7b56611ae114701a71b67d7dfcfa"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-prey-cloaked-climb-right-dom.png",
+          "sha256": "ce70a1ee02c9da240a7ee17b70d51485400bde921e25b42d0e65b907b55c3520"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-prey-bladed-run-right-dom.png",
+          "sha256": "fdc61ad0ae662ac286ba99335d29d749233391ca97c3a24c6bf117827de09ac1"
+        },
+        {
+          "path": "production/user-variants-series02/browser-final/series02-prey-bladed-climb-right-dom.png",
+          "sha256": "711aa35f6875b8c94584b904be864537c4fb7584ac70c5b80371abf826cdb4a5"
+        }
+      ],
+      "newBlockingAssemblyDefectObserved": false
+    }
+  ],
+  "automatedVerification": "verification.json",
+  "notClaimed": [
+    "Full mission completion",
+    "Playable mounts",
+    "Unseen anatomy or surfaces reproduced exactly",
+    "Every one of 428 captures manually inspected"
+  ]
+}

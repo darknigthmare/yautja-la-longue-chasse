@@ -1,0 +1,10 @@
+{
+  "id": "series03-green-axe-warrior",
+  "operation": "new-fully-equipped-character",
+  "tool": "image_gen.imagegen",
+  "date": "2026-12-07",
+  "status": "refused",
+  "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID b26e2763-b692-495d-a1bf-e181953410df.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+  "retriedAfterRefusal": false,
+  "reference": "production/user-variants-series03/source/2ec8242138bf8d37b2d2f1c0318b915b.webp"
+}

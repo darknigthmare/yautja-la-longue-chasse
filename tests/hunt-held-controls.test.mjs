@@ -30,6 +30,38 @@ test("keyboard focus loss and pointer cancel release only the matching source", 
   assert.equal(held.has("up"), true);
 });
 
+test("an automatic lost-capture after pointer-up no longer owns the held leap", () => {
+  for (const [releasedPointer, remainingPointer] of [[11, 12], [12, 11]]) {
+    const held = new HuntHeldControls();
+    held.hold("leap", releasedPointer);
+    held.hold("leap", remainingPointer);
+    assert.equal(held.hasSource("leap", releasedPointer), true);
+    held.release("leap", releasedPointer);
+    assert.equal(held.has("leap"), true);
+    assert.equal(held.hasSource("leap", releasedPointer), false,
+      "The subsequent lost-capture must not cancel the other pointer's preparation");
+    assert.equal(held.hasSource("leap", remainingPointer), true,
+      "An actual cancellation of the remaining pointer must still cancel its preparation");
+    assert.equal(held.hasSource("jump", remainingPointer), false);
+  }
+});
+
+test("keyboard sources can be cancelled on blur independently of a pointer hold", () => {
+  const held = new HuntHeldControls();
+  held.hold("leap", 7);
+  held.hold("leap", "Enter");
+  held.hold("leap", " ");
+  assert.equal(held.hasSource("leap", "Enter"), true);
+  assert.equal(held.hasSource("leap", " "), true);
+  held.release("leap", "Enter");
+  held.release("leap", " ");
+  assert.equal(held.hasSource("leap", "Enter"), false);
+  assert.equal(held.hasSource("leap", " "), false);
+  assert.equal(held.hasSource("leap", 7), true);
+  held.clear();
+  assert.equal(held.hasSource("leap", 7), false);
+});
+
 test("pause, restart and focus loss can clear all sources before the next action", () => {
   const held = new HuntHeldControls();
   held.hold("jump", 11);

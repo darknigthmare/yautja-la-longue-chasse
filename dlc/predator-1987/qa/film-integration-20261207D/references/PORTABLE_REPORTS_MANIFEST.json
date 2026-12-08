@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "scope": "Portable phase-D reports only; no film-reference JPEG or production PNG copied.",
+  "files": [
+    {
+      "filename": "RESEARCH_D_20261207.md",
+      "bytes": 29305,
+      "sha256": "a90cffd636e4485e65e5eaefdc4027aac742289a7c6b398acf7dfc3186d51dd3"
+    },
+    {
+      "filename": "RESEARCH_D_20261207.json",
+      "bytes": 33875,
+      "sha256": "aad9c0424c81f0294f0e6564e908155567e079b5e3a61e1b0bf2e63e471451d8"
+    },
+    {
+      "filename": "NATIVE_REVIEW_20261207D.md",
+      "bytes": 7067,
+      "sha256": "21c1597273bcb895656aaf5ee0b6e22d40f1d636205906e066294de04de19acd"
+    },
+    {
+      "filename": "NATIVE_REVIEW_20261207D.json",
+      "bytes": 30022,
+      "sha256": "59b5c43660b1d7e2478f032e0fb67da6c0d7e735c0608de6f5a273198dee5fc8"
+    },
+    {
+      "filename": "six-native-assets-contact-sheet.jpg",
+      "bytes": 381050,
+      "sha256": "0af26c80014e65d266ab86f855424f4057d1829121f4dd872e35109715b6f628"
+    }
+  ],
+  "totalFiles": 5,
+  "totalBytes": 481319,
+  "originalLocalReportsPreserved": true,
+  "generatedContactSheetNativeCopy": true,
+  "filmReferenceImagesIncluded": 0,
+  "productionPngsIncluded": 0,
+  "allRelativeMarkdownLinksResolve": true
+}

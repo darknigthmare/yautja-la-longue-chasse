@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
 import ts from "typescript";
+import { calculateLineOfSightOcclusion, hunterMeleeWeaponFor } from "../app/game/systems/huntSystems.ts";
 
 async function importTypeScriptModule(relativePath) {
   const source = await readFile(new URL(relativePath, import.meta.url), "utf8");
@@ -401,6 +402,7 @@ test("an accepted locked technique leaves its target untouched until the active 
     module: compiled,
     exports: compiled.exports,
     equippedWeapon: () => ({ id: "wristblades" }),
+    hunterMeleeWeaponFor,
     effectiveWeaponStats: () => ({}),
     resolveHunterWeaponAttack: () => ({
       staminaCost: 8,
@@ -682,12 +684,14 @@ test("the native hunt routes a successful parry through normal melee collision a
     exports: compiled.exports,
     ACHERON_VACUUM_MISSION: "special",
     equippedWeapon: () => ({ id: "wristblades" }),
+    hunterMeleeWeaponFor,
     effectiveWeaponStats: () => ({}),
     effectiveArmorStats: () => ({ meleeDamageMultiplier: 1 }),
     resolveHunterWeaponAttack: () => ({ ...profile, meleeReachPx: profile.reachPx, staminaCost: 8 }),
     forceDecloak: (state) => { state.player.cloaked = false; },
     disturbCloak: (state, source) => { state.cloakDisturbances = [...(state.cloakDisturbances ?? []), source]; },
     huntStructuralBarrierV94: () => barrier,
+    calculateLineOfSightOcclusion,
     damageEnemy: (_state, _mission, enemy, damage, sourceKind) => {
       hits.push({ id: enemy.id, damage, sourceKind });
     },
@@ -707,7 +711,8 @@ test("the native hunt routes a successful parry through normal melee collision a
     phase: "active",
     boss: { active: false, alive: false },
     enemies: [{ ...attacker, id: "bystander" }, attacker],
-    world: { platforms: [] },
+    world: { platforms: [], covers: [] },
+    brokenPillarIds: new Set(),
     player: {
       x: 200, y: 280, width: 72, height: 116, stamina: 100, facing: -1,
       grounded: true, cloaked: true, activeWeaponSlot: 0, weaponAmmo: [-1, -1],
@@ -735,6 +740,10 @@ test("the native hunt routes a successful parry through normal melee collision a
   compiled.exports.updatePlayerMeleeCombat(state, mission, state.player.melee.phaseRemainingSeconds, false);
   assert.deepEqual(hits, [], "an obstruction blocks the attack even after a successful parry");
   barrier = false;
+  state.world.covers = [{ id: "riposte-cover", x: 274, y: 280, width: 2, height: 116, protection: 1 }];
+  compiled.exports.updatePlayerMeleeCombat(state, mission, 0.005, false);
+  assert.deepEqual(hits, [], "a protective cover also blocks a riposte through the actual occlusion helper");
+  state.world.covers = [];
   compiled.exports.updatePlayerMeleeCombat(state, mission, 0.01, false);
   compiled.exports.updatePlayerMeleeCombat(state, mission, 0.01, false);
   assert.deepEqual(hits, [{ id: "attacker", damage: profile.damage * 1.5, sourceKind: "melee" }]);

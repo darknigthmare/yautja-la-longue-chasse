@@ -1,0 +1,2258 @@
+[
+  {
+    "id": "pillar-jungle-q01",
+    "regionId": "pillar-jungle",
+    "number": 1,
+    "title": "Les griffes sur le treuil",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-a",
+      "title": "La hauteur disputée",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Tek’va découvre des entailles fraîches sur le câble d’un poste de chasse."
+    },
+    "premise": "Deux chasseurs se disputent la hauteur offerte par le poste. Tek’va veut identifier ce qui use le câble avant que leur rivalité absorbe toute autre explication.",
+    "giver": {
+      "name": "Tek’va",
+      "role": "Artisane des balises",
+      "motive": "Conserver la fonction du treuil sans défendre aveuglément ses utilisateurs.",
+      "limitedKnowledge": "Elle connaît les outils d’entretien, mais n’a pas vu les entailles apparaître."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le câble mordillé",
+        "objective": "Comparer les entailles récentes aux anciennes traces d’outil.",
+        "revelation": "Les espacements changent autour de la torsion du câble.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le balancement",
+        "objective": "Observer le mouvement transmis jusqu’au passage inférieur.",
+        "revelation": "Un appui bas peut déplacer tout le poste.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le geste supposé",
+        "objective": "Choisir entre lire les marques et retrouver leur point de départ.",
+        "revelation": "Un câble endommagé ne prouve pas une intention hostile.",
+        "choices": [
+          {
+            "label": "Comparer les coupures",
+            "consequence": "Tu suspends l’accusation par une lecture matérielle.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les bords des entailles sous la torsion.",
+            "id": "a",
+            "flag": "pillar-jungle-q01:a"
+          },
+          {
+            "label": "Suivre la tension",
+            "consequence": "Tu privilégies le parcours de la force.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les racines qui touchent le câble plus bas.",
+            "id": "b",
+            "flag": "pillar-jungle-q01:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La griffe sous tension",
+        "objective": "Établir comment une prise animale aurait marqué le câble.",
+        "revelation": "Le traqueur peut l’utiliser comme appui de passage.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une rivalité incomplète",
+        "objective": "Présenter à Tek’va la possibilité animale sans clore l’enquête.",
+        "revelation": "Les chasseurs restent rivaux ; l’auteur des dommages reste à vérifier.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le passage sous le câble vérifiera le trajet de la créature.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Tek’va."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : la rivalité pour un poste n’autorise pas à attribuer chaque dommage au concurrent.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tek’va fait pivoter le câble sans cacher les marques.",
+      "line": "Regarde l’écart quand il tourne.",
+      "environmentalCue": "Une entaille se prolonge sur la face invisible depuis le poste."
+    }
+  },
+  {
+    "id": "pillar-jungle-q02",
+    "regionId": "pillar-jungle",
+    "number": 2,
+    "title": "Le passage sous le câble",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-a",
+      "title": "La hauteur disputée",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q01"
+    ],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Vesh’len reconnaît un mouvement du traqueur dans le balancement étudié sous le poste."
+    },
+    "premise": "Vesh’len veut suivre ce passage sans livrer à son rival toute sa méthode d’approche. La créature lui impose pourtant de regarder depuis l’autre hauteur.",
+    "giver": {
+      "name": "Vesh’len",
+      "role": "Chasseur de retour",
+      "motive": "Prouver sa lecture tout en gardant la responsabilité de sa chasse.",
+      "limitedKnowledge": "Il a vu un départ dans le feuillage, jamais l’arrivée sous le câble."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le départ caché",
+        "objective": "Observer la trouée depuis la place habituelle de Vesh’len.",
+        "revelation": "Le feuillage masque la jonction avec le passage inférieur.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’appui changé",
+        "objective": "Comparer les griffures sur deux racines proches du câble.",
+        "revelation": "L’appui le plus récent appartient à une direction inverse.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Changer de hauteur",
+        "objective": "Choisir comment vérifier le mouvement qui échappe au poste.",
+        "revelation": "Le joueur doit quitter l’angle que le chasseur défendait.",
+        "choices": [
+          {
+            "label": "Rencontrer le traqueur",
+            "consequence": "Tu assumes une confrontation dans son passage.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le traqueur de la galerie sous le câble.",
+            "id": "a",
+            "flag": "pillar-jungle-q02:a"
+          },
+          {
+            "label": "Attendre la jonction",
+            "consequence": "Tu privilégies l’observation de son trajet complet.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la jonction profonde depuis le retrait entre les racines.",
+            "id": "b",
+            "flag": "pillar-jungle-q02:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’arrivée invisible",
+        "objective": "Établir d’où vient la créature avant le contact avec le câble.",
+        "revelation": "Elle remonte vers le poste plutôt que descendre de celui-ci.",
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’écorce déplacée",
+        "objective": "Relever l’écorce détachée lors du changement d’appui.",
+        "revelation": "Le trajet récent passe derrière les deux postes rivaux.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une hauteur insuffisante",
+        "objective": "Rapporter à Vesh’len la limite de son angle privilégié.",
+        "revelation": "Il reconnaît le besoin d’un second regard sans céder son propre poste.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Deux regards pour une traque confrontera les deux positions de veille.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Vesh’len."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : partager une observation n’impose pas d’effacer les rivalités individuelles.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vesh’len tourne seulement la visière vers le poste voisin.",
+      "line": "De là-bas, il aurait vu le départ.",
+      "environmentalCue": "La face arrachée de l’écorce regarde vers la remontée."
+    }
+  },
+  {
+    "id": "pillar-jungle-q03",
+    "regionId": "pillar-jungle",
+    "number": 3,
+    "title": "Deux regards pour une traque",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-a",
+      "title": "La hauteur disputée",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q02"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Sha’ra rassemble les relevés des deux postes après la découverte du trajet arrière."
+    },
+    "premise": "Les chasseurs veulent chacun revendiquer la bonne lecture. Sha’ra demande de montrer ce qu’un regard transmet à l’autre au moment où la proie disparaît.",
+    "giver": {
+      "name": "Sha’ra",
+      "role": "Pisteur du clan",
+      "motive": "Faire reconnaître les contributions distinctes sans fabriquer une victoire commune.",
+      "limitedKnowledge": "Elle connaît les postes, pas les instants précis où chacun a vu la proie."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les relevés superposés",
+        "objective": "Comparer les directions notées depuis chaque hauteur.",
+        "revelation": "Les descriptions se contredisent seulement dans la jonction cachée.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La première perte",
+        "objective": "Observer l’instant où le trajet quitte le premier angle.",
+        "revelation": "Le second regard devient utile avant la disparition complète.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le passage aveugle",
+        "objective": "Examiner les appuis disponibles pendant ce transfert de regard.",
+        "revelation": "La créature peut y changer de côté.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Mettre le relais à l’épreuve",
+        "objective": "Choisir une confrontation ou une lecture prolongée du détour.",
+        "revelation": "Un signal utile ne permet pas de suivre un corps à travers la roche.",
+        "choices": [
+          {
+            "label": "Affronter après le relais",
+            "consequence": "Tu assumes le risque laissé par la perte de vue.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le traqueur après avoir rejoint le passage inférieur.",
+            "id": "a",
+            "flag": "pillar-jungle-q03:a"
+          },
+          {
+            "label": "Observer la réapparition",
+            "consequence": "Tu privilégies le moment où la piste redevient visible.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux sorties depuis le retrait profond.",
+            "id": "b",
+            "flag": "pillar-jungle-q03:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le regard repris",
+        "objective": "Vérifier quel poste voit la réapparition en premier.",
+        "revelation": "Le mérite du second chasseur porte sur cet instant précis.",
+        "id": "s5"
+      },
+      {
+        "location": "surface",
+        "activity": "recover",
+        "title": "Les repères séparés",
+        "objective": "Reprendre les deux repères de lecture sans les confondre.",
+        "revelation": "Les contributions peuvent être associées sans partager une prise inventée.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Nommer chaque regard",
+        "objective": "Rapporter à Sha’ra le relais établi et son angle mort.",
+        "revelation": "Le récit clôt la dispute de lecture, pas la rivalité entre chasseurs.",
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance conserve la confrontation ou l’observation, avec deux rôles distincts.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Méthode reconnue par Sha’ra."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : la coopération peut être temporaire et son mérite partagé par gestes précis.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sha’ra place ses mains à deux hauteurs puis laisse un intervalle.",
+      "line": "Ici, aucun de vous ne voyait.",
+      "environmentalCue": "Une racine épaisse coupe le regard entre les deux postes."
+    }
+  },
+  {
+    "id": "pillar-jungle-q04",
+    "regionId": "pillar-jungle",
+    "number": 4,
+    "title": "L’appel au-dessus du vide",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-c",
+      "title": "L’appel que le vent retourne",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Nesh’kesh entend son propre signal revenir d’une hauteur où personne ne devrait se tenir."
+    },
+    "premise": "Le veilleur croit qu’un chasseur lui répond depuis un poste condamné par l’usure. Il veut vérifier la source avant de reconnaître une présence sur cette hauteur.",
+    "giver": {
+      "name": "Nesh’kesh",
+      "role": "Veilleur",
+      "motive": "Ne pas engager une poursuite sur la seule familiarité d’un appel.",
+      "limitedKnowledge": "Il connaît le signal, pas le point exact qui le renvoie."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "L’appel revenu",
+        "objective": "Écouter le retour du signal depuis deux positions abritées.",
+        "revelation": "Le retard change davantage que le volume.",
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "choose",
+        "title": "La hauteur trompeuse",
+        "objective": "Choisir comment vérifier le trajet du son.",
+        "revelation": "Le point où l’on entend n’est pas nécessairement celui qui répond.",
+        "choices": [
+          {
+            "label": "Lire les parois",
+            "consequence": "Tu privilégies la forme des surfaces.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’orientation des dalles sous le poste ancien.",
+            "id": "a",
+            "flag": "pillar-jungle-q04:a"
+          },
+          {
+            "label": "Écouter les coupures",
+            "consequence": "Tu privilégies les silences entre les reprises.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les moments où le vent interrompt le son.",
+            "id": "b",
+            "flag": "pillar-jungle-q04:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "L’écho inférieur",
+        "objective": "Écouter depuis la galerie sous les dalles.",
+        "revelation": "Le son remonte après avoir traversé une cavité.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le bois résonnant",
+        "objective": "Relever un fragment tombé de la paroi creuse.",
+        "revelation": "Une pièce déplacée modifie le trajet sonore.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une réponse non établie",
+        "objective": "Rapporter à Nesh’kesh le trajet possible du son.",
+        "revelation": "Une voix récente semble encore se mêler à l’écho ancien.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "L’angle qui vole la voix séparera écho et fragment récent.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Nesh’kesh."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : un signal familier doit être situé avant d’être attribué à quelqu’un.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nesh’kesh lève la visière puis regarde sous ses pieds.",
+      "line": "Je l’entends en haut. Il passe dessous.",
+      "environmentalCue": "Le même appel perd une syllabe quand le vent tourne."
+    }
+  },
+  {
+    "id": "pillar-jungle-q05",
+    "regionId": "pillar-jungle",
+    "number": 5,
+    "title": "La marque trop haute de Ruk’ra",
+    "tier": "surface",
+    "arc": {
+      "id": "pillar-jungle-arc-d",
+      "title": "La griffe de l’apprentie",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Ruk’ra montre sa marque d’exercice placée au-dessus de l’appui qu’elle pouvait atteindre."
+    },
+    "premise": "L’apprentie n’a pas menti sur sa montée. Elle a utilisé un support dont elle ignorait l’origine ; son mentor veut qu’elle comprenne ce qui l’a portée.",
+    "giver": {
+      "name": "Ruk’ra",
+      "role": "Apprentie accompagnée",
+      "motive": "Conserver le mérite de son choix sans prendre celui d’un aménagement antérieur.",
+      "limitedKnowledge": "Elle a senti le support fléchir, sans voir sa fixation."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La marque atteinte",
+        "objective": "Comparer la hauteur du signe aux appuis accessibles.",
+        "revelation": "Un support manquant explique la différence.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le passage souple",
+        "objective": "Observer la tension transmise à une racine inférieure.",
+        "revelation": "Le support utilisait un ancien câble presque recouvert.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Ce qui lui appartient",
+        "objective": "Choisir une lecture de la fixation ou du passage.",
+        "revelation": "Son ascension reste réelle même si elle n’a pas créé l’appui.",
+        "choices": [
+          {
+            "label": "Examiner la fixation",
+            "consequence": "Tu fais distinguer préparation et usage.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner l’attache ancienne sous la racine.",
+            "id": "a",
+            "flag": "pillar-jungle-q05:a"
+          },
+          {
+            "label": "Suivre le mouvement",
+            "consequence": "Tu fais distinguer perception et force.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer comment l’appui se déforme sous les mouvements du terrain.",
+            "id": "b",
+            "flag": "pillar-jungle-q05:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "L’attache oubliée",
+        "objective": "Relever le fragment détaché du même montage.",
+        "revelation": "L’appui faisait partie d’une ancienne route de retour.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Son geste et l’ancien câble",
+        "objective": "Rapporter la découverte de Ruk’ra sans lui attribuer le montage.",
+        "revelation": "La marque ouvre une histoire de transmission involontaire.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "L’appui du précédent poursuivra l’histoire de l’ancien câble.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Ruk’ra."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une réussite d’apprentissage peut dépendre d’un travail antérieur qu’il faut reconnaître.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Ruk’ra touche sa marque puis suit la racine du regard.",
+      "line": "Je l’ai senti céder, puis tenir.",
+      "environmentalCue": "L’écorce recouvre une attache métallique plus ancienne."
+    }
+  },
+  {
+    "id": "pillar-jungle-q06",
+    "regionId": "pillar-jungle",
+    "number": 6,
+    "title": "Le camouflage couvert de pollen",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Or’rak revient avec du pollen dessinant nettement le contour de son équipement."
+    },
+    "premise": "Or’rak a été repérée malgré sa préparation. Elle cherche quel geste a rendu sa silhouette lisible avant d’accuser une défaillance du camouflage.",
+    "giver": {
+      "name": "Or’rak",
+      "role": "Chasseuse",
+      "motive": "Corriger sa propre approche sans attribuer une omniscience à la proie.",
+      "limitedKnowledge": "Elle a vu la réaction du traqueur, pas ce qu’il percevait."
+    },
+    "estimatedMinutes": [
+      25,
+      40
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le contour jaune",
+        "objective": "Examiner la répartition du pollen sur les attaches.",
+        "revelation": "Les dépôts suivent les frottements, pas toutes les surfaces.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La traversée des fleurs",
+        "objective": "Observer les passages où le pollen reste suspendu.",
+        "revelation": "Un déplacement lent n’empêche pas le dépôt.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le signal à vérifier",
+        "objective": "Choisir une comparaison du contour ou de la trace au sol.",
+        "revelation": "La réaction de la proie peut avoir plusieurs causes.",
+        "choices": [
+          {
+            "label": "Lire la silhouette",
+            "consequence": "Tu privilégies l’exposition visuelle.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les dépôts depuis le retrait inférieur.",
+            "id": "a",
+            "flag": "pillar-jungle-q06:a"
+          },
+          {
+            "label": "Lire les appuis",
+            "consequence": "Tu privilégies le bruit et les traces du passage.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les tiges rompues sous la route d’approche.",
+            "id": "b",
+            "flag": "pillar-jungle-q06:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "La trace supplémentaire",
+        "objective": "Comparer pollen et tiges depuis l’angle du traqueur.",
+        "revelation": "Le passage avait laissé plusieurs indices, même sans visage visible.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une approche à reprendre",
+        "objective": "Rapporter à Or’rak les signaux réellement observables.",
+        "revelation": "Le récit conserve une préparation améliorée, sans modifier le système de camouflage.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance distingue la silhouette ou les appuis privilégiés.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Or’rak."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une technologie ne supprime pas les effets matériels du corps dans le milieu.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Or’rak passe deux doigts sur l’épaule puis les écarte.",
+      "line": "Il n’avait pas besoin de mon visage.",
+      "environmentalCue": "Le pollen flotte encore entre deux tiges cassées."
+    }
+  },
+  {
+    "id": "pillar-jungle-q07",
+    "regionId": "pillar-jungle",
+    "number": 7,
+    "title": "Le fruit au milieu de la piste",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Un fruit intact occupe chaque fois le même angle d’une piste de traqueur."
+    },
+    "premise": "Sha’ra veut savoir si les fruits marquent une habitude animale ou si un chasseur prépare la piste. La régularité seule ne révèle pas une intention.",
+    "giver": {
+      "name": "Sha’ra",
+      "role": "Pisteur du clan",
+      "motive": "Évaluer une piste séduisante avant d’y engager un novice accompagné.",
+      "limitedKnowledge": "Elle a vu les fruits, mais pas leur chute ni leur déplacement."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "observe",
+        "title": "Le fruit immobile",
+        "objective": "Observer l’arbre et la pente autour du fruit.",
+        "revelation": "La chute directe ne suffit pas à expliquer sa place.",
+        "id": "s1"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le bord creusé",
+        "objective": "Examiner le petit passage qui rejoint la piste.",
+        "revelation": "Une rainure ancienne peut retenir les fruits roulants.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La coque fendue",
+        "objective": "Relever une coque coincée sous la sortie inférieure.",
+        "revelation": "Les fruits suivent aussi un conduit caché.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "L’habitude à éprouver",
+        "objective": "Choisir l’observation du trajet ou de son bénéficiaire.",
+        "revelation": "Un dépôt naturel peut malgré tout être utilisé par la faune.",
+        "choices": [
+          {
+            "label": "Observer l’arrivée",
+            "consequence": "Tu privilégies le mécanisme de dépôt.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la sortie du conduit depuis un abri profond.",
+            "id": "a",
+            "flag": "pillar-jungle-q07:a"
+          },
+          {
+            "label": "Examiner les restes",
+            "consequence": "Tu privilégies les usages successifs du fruit.",
+            "nextActivity": "inspect",
+            "nextObjective": "Comparer les marques de morsure et de transport sur les coques.",
+            "id": "b",
+            "flag": "pillar-jungle-q07:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le traqueur de passage",
+        "objective": "Vérifier si la créature suit le fruit ou le même passage.",
+        "revelation": "Le fruit et la proie partagent un trajet favorable.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une régularité située",
+        "objective": "Rapporter à Sha’ra une route lisible sans inventer un appât posé.",
+        "revelation": "Le journal distingue le phénomène naturel de son usage possible en chasse.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance conserve ta comparaison.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Sha’ra."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une régularité du milieu ne prouve pas la présence d’un stratège caché.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sha’ra laisse le fruit où il repose et montre la pente.",
+      "line": "Qui l’a placé ? Peut-être personne.",
+      "environmentalCue": "Une rainure rejoint exactement le creux du fruit."
+    }
+  },
+  {
+    "id": "pillar-jungle-q08",
+    "regionId": "pillar-jungle",
+    "number": 8,
+    "title": "La corde du rival sous la vôtre",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Va’nor retrouve une corde ancienne à l’intérieur d’une fixation récente de son équipe."
+    },
+    "premise": "Va’nor découvre que son meilleur point de retour repose sur le travail d’un rival qu’il dénigre. Il veut comprendre ce qui tient encore sans céder tout son mérite.",
+    "giver": {
+      "name": "Va’nor",
+      "role": "Porteur",
+      "motive": "Reconnaître la préparation héritée tout en défendant son propre entretien.",
+      "limitedKnowledge": "Il connaît les réparations récentes, pas l’installation d’origine."
+    },
+    "estimatedMinutes": [
+      20,
+      40
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "La fixation double",
+        "objective": "Comparer les deux générations de ligature visibles.",
+        "revelation": "La corde ancienne supporte encore une partie de la tension.",
+        "id": "s1"
+      },
+      {
+        "location": "surface",
+        "activity": "choose",
+        "title": "Le travail qui demeure",
+        "objective": "Choisir ce que la vérification cherchera à distinguer.",
+        "revelation": "Reconnaître un ancien effort n’annule pas l’entretien actuel.",
+        "choices": [
+          {
+            "label": "Lire l’usure ancienne",
+            "consequence": "Tu privilégies la préparation initiale.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les fibres anciennes à l’abri du nœud récent.",
+            "id": "a",
+            "flag": "pillar-jungle-q08:a"
+          },
+          {
+            "label": "Suivre la tension",
+            "consequence": "Tu privilégies le rôle de l’entretien actuel.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la transmission du mouvement vers la ligature neuve.",
+            "id": "b",
+            "flag": "pillar-jungle-q08:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le partage du poids",
+        "objective": "Établir la contribution des deux attaches.",
+        "revelation": "La ligature récente évite un glissement que l’ancienne ne retenait plus.",
+        "id": "s3"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "La fibre comparable",
+        "objective": "Relever une fibre détachée de l’ancienne route.",
+        "revelation": "Le rival avait choisi le point ; Va’nor l’a gardé utilisable.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Deux travaux sur un appui",
+        "objective": "Rapporter à Va’nor les efforts distincts sans le déclarer débiteur de toute sa traversée.",
+        "revelation": "Le récit reconnaît les deux gestes au lieu d’attribuer l’appui à une seule main.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance garde l’accent choisi ; la fixation du monde ne change pas mécaniquement.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Méthode reconnue par Va’nor."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : utiliser un travail rival peut appeler une attribution précise plutôt qu’une soumission.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Va’nor écarte sa corde neuve pour laisser voir l’ancienne.",
+      "line": "Il l’a trouvé. Je l’ai fait tenir.",
+      "environmentalCue": "Deux couleurs de fibre portent des usures différentes."
+    }
+  },
+  {
+    "id": "pillar-jungle-q09",
+    "regionId": "pillar-jungle",
+    "number": 9,
+    "title": "Le pouls des racines creuses",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-b",
+      "title": "Le vivant dans les racines",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Tek’kar sent une pulsation régulière dans une racine qui traverse les deux niveaux."
+    },
+    "premise": "La pulsation pourrait annoncer un animal logé dans la paroi. Tek’kar veut situer le mouvement avant de prendre la racine elle-même pour une menace.",
+    "giver": {
+      "name": "Tek’kar",
+      "role": "Veilleuse",
+      "motive": "Distinguer une perception utile de l’histoire que son attente lui ajoute.",
+      "limitedKnowledge": "Il sent les chocs, mais ne voit pas leur source."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La racine sensible",
+        "objective": "Examiner les zones où les vibrations sont les plus fortes.",
+        "revelation": "Le mouvement se propage à contre-pente.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "La cavité basse",
+        "objective": "Observer les variations de la racine dans son logement.",
+        "revelation": "Le rythme change quand le passage se charge d’air.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le mouvement à isoler",
+        "objective": "Choisir une écoute longue ou une lecture des appuis.",
+        "revelation": "Un bruit régulier ne prouve ni sommeil ni respiration.",
+        "choices": [
+          {
+            "label": "Observer les variations",
+            "consequence": "Tu privilégies la réaction du milieu.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la pulsation pendant les changements du courant d’air.",
+            "id": "a",
+            "flag": "pillar-jungle-q09:a"
+          },
+          {
+            "label": "Lire les contacts",
+            "consequence": "Tu privilégies les frottements visibles.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les points où la racine touche la roche.",
+            "id": "b",
+            "flag": "pillar-jungle-q09:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "L’écorce vibrante",
+        "objective": "Relever un fragment détaché au contact supérieur.",
+        "revelation": "Une ancienne cavité amplifie chaque mouvement.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le pouls sans corps",
+        "objective": "Rapporter à Tek’kar le mécanisme possible et la présence non établie.",
+        "revelation": "Une autre trace, plus irrégulière, demeure sous les racines.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La peau laissée aux racines vérifiera la trace irrégulière.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Tek’kar."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une sensation du terrain doit être située avant de désigner une proie.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tek’kar retire sa main au premier choc, la repose au second.",
+      "line": "Cela traverse la racine. Pas forcément un corps.",
+      "environmentalCue": "Les poussières sautent à chaque contact contre la pierre."
+    }
+  },
+  {
+    "id": "pillar-jungle-q10",
+    "regionId": "pillar-jungle",
+    "number": 10,
+    "title": "La peau laissée aux racines",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-b",
+      "title": "Le vivant dans les racines",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q09"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Kre’len reconnaît une texture animale dans les restes mêlés à l’écorce vibrante."
+    },
+    "premise": "La soigneuse ne promet pas d’identifier la créature à partir d’un fragment. Elle veut comparer une mue, une blessure et un reste transporté.",
+    "giver": {
+      "name": "Kre’len",
+      "role": "Soigneuse",
+      "motive": "Empêcher qu’un reste ambigu serve de diagnostic ou de trophée prématuré.",
+      "limitedKnowledge": "Elle connaît plusieurs tissus, sans savoir comment celui-ci a rejoint la racine."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Les bords du fragment",
+        "objective": "Comparer les bords réguliers et les déchirures.",
+        "revelation": "Une partie s’est détachée avant le dernier frottement.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "recover",
+        "title": "Le reste protégé",
+        "objective": "Relever un fragment conservé hors du courant d’air.",
+        "revelation": "La matière n’a pas subi les mêmes abrasions.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le trajet du reste",
+        "objective": "Observer ce que le courant peut transporter vers la racine.",
+        "revelation": "Un fragment léger peut venir de plus bas.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le corps ou le trajet",
+        "objective": "Choisir ce qui départagera mue locale et reste déplacé.",
+        "revelation": "Aucune conclusion médicale ne peut venir du seul aspect extérieur.",
+        "choices": [
+          {
+            "label": "Comparer les matières",
+            "consequence": "Tu privilégies la continuité des fragments.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les raccords possibles dans la niche profonde.",
+            "id": "a",
+            "flag": "pillar-jungle-q10:a"
+          },
+          {
+            "label": "Observer le passage",
+            "consequence": "Tu privilégies la présence actuelle de la faune.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les frottements du traqueur dans le corridor inférieur.",
+            "id": "b",
+            "flag": "pillar-jungle-q10:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le reste déplacé",
+        "objective": "Établir la relation entre passage et matière abandonnée.",
+        "revelation": "Le fragment a été entraîné ; il ne situe pas une blessure récente.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Un corps non localisé",
+        "objective": "Rapporter à Kre’len ce qui est transporté et ce qui demeure inconnu.",
+        "revelation": "La piste se déplace vers un ancien abri sous les racines.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La tanière sans gardien cherchera l’usage actuel de cet abri.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 50,
+      "recognition": "Méthode reconnue par Kre’len."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : un savoir technique peut poser une limite plutôt que produire une certitude rassurante.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Kre’len rapproche les fragments sans forcer leur jonction.",
+      "line": "Ils se ressemblent. Ils ne se touchent pas.",
+      "environmentalCue": "Le reste protégé conserve une surface absente sur l’autre."
+    }
+  },
+  {
+    "id": "pillar-jungle-q11",
+    "regionId": "pillar-jungle",
+    "number": 11,
+    "title": "La tanière sans gardien",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-b",
+      "title": "Le vivant dans les racines",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q10"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les fragments déplacés conduisent à un abri dont l’entrée semble volontairement dégagée."
+    },
+    "premise": "Vesh’len pense que le traqueur attend au fond. La régularité des passages peut pourtant signaler un simple couloir utilisé par plusieurs traversées.",
+    "giver": {
+      "name": "Vesh’len",
+      "role": "Chasseur de retour",
+      "motive": "Choisir l’instant de sa chasse sans fabriquer un siège contre une tanière imaginaire.",
+      "limitedKnowledge": "Il connaît l’entrée, mais n’a jamais vu la créature s’y reposer."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "L’entrée préparée",
+        "objective": "Observer l’abri depuis le point où les traces convergent.",
+        "revelation": "Les passages entrent et ressortent dans des directions différentes.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le fond sans repos",
+        "objective": "Examiner les surfaces protégées du fond de l’abri.",
+        "revelation": "Aucun appui prolongé ne ressemble à un couchage.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Attendre ou rencontrer",
+        "objective": "Choisir une confrontation actuelle ou une lecture de circulation.",
+        "revelation": "La zone peut être dangereuse sans servir de demeure.",
+        "choices": [
+          {
+            "label": "Rencontrer le traqueur",
+            "consequence": "Tu assumes une chasse dans un lieu de passage.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le traqueur de la galerie au-delà de l’abri.",
+            "id": "a",
+            "flag": "pillar-jungle-q11:a"
+          },
+          {
+            "label": "Observer la traversée",
+            "consequence": "Tu privilégies le rôle du corridor.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les sorties successives depuis le retrait profond.",
+            "id": "b",
+            "flag": "pillar-jungle-q11:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le repère ancien",
+        "objective": "Relever un repère de chasseur tombé près de l’entrée.",
+        "revelation": "D’autres ont déjà confondu cette convergence avec une tanière.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Les passages superposés",
+        "objective": "Comparer le repère aux strates de traces conservées.",
+        "revelation": "L’occupation du lieu a changé sans laisser un gardien unique.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Chasser ce qui est là",
+        "objective": "Rapporter à Vesh’len une circulation réelle et une tanière non prouvée.",
+        "revelation": "L’arc clôt la fausse lecture du pouls sans retirer le danger présent.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve la chasse ou l’observation, sans créer de nid ni d’espèce supplémentaire.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Méthode reconnue par Vesh’len."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : un lieu de chasse ne devient pas un sanctuaire animal par une simple convergence de traces.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vesh’len baisse son regard du fond vers les deux sorties.",
+      "line": "Il passait. Nous le faisions attendre.",
+      "environmentalCue": "Les traces croisent le centre sans s’y accumuler."
+    }
+  },
+  {
+    "id": "pillar-jungle-q12",
+    "regionId": "pillar-jungle",
+    "number": 12,
+    "title": "L’angle qui vole la voix",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-c",
+      "title": "L’appel que le vent retourne",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q04"
+    ],
+    "discovery": {
+      "kind": "signal",
+      "text": "Un fragment de voix semble interrompre l’écho étudié sous le poste ancien."
+    },
+    "premise": "Nesh’kesh veut distinguer une voix présente d’un enregistrement accroché au mouvement du bois. La cavité fait entendre la réponse avant son origine apparente.",
+    "giver": {
+      "name": "Nesh’kesh",
+      "role": "Veilleur",
+      "motive": "Conserver un signal utilisable sans attribuer un savoir impossible à son auteur.",
+      "limitedKnowledge": "Il reconnaît un timbre, mais ignore l’âge du fragment entendu."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "La réponse avancée",
+        "objective": "Écouter depuis le point où l’écho paraît commencer.",
+        "revelation": "La voix et le craquement n’ont pas le même retard.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le bois déplacé",
+        "objective": "Comparer la pièce creuse aux traces de son ancien emplacement.",
+        "revelation": "Le déplacement a ouvert une seconde route acoustique.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le fragment de relais",
+        "objective": "Relever le morceau de relais resté contre une racine.",
+        "revelation": "Un ancien signal peut encore être répété par intermittence.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le présent dans la copie",
+        "objective": "Choisir une lecture du relais ou des intervalles.",
+        "revelation": "Le contenu d’une copie ne révèle pas ce qui se trouve hors de son capteur.",
+        "choices": [
+          {
+            "label": "Examiner le relais",
+            "consequence": "Tu privilégies la datation matérielle de la copie.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les dépôts sur la face protégée du relais inférieur.",
+            "id": "a",
+            "flag": "pillar-jungle-q12:a"
+          },
+          {
+            "label": "Écouter les intervalles",
+            "consequence": "Tu privilégies un éventuel bruit actuel indépendant.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les silences entre les reprises dans la cavité profonde.",
+            "id": "b",
+            "flag": "pillar-jungle-q12:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le bruit distinct",
+        "objective": "Distinguer ce que le relais répète du bruit encore non attribué.",
+        "revelation": "Le frottement irrégulier reste distinct de la copie ; sa source actuelle n’est pas identifiée.",
+        "id": "s5"
+      },
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La limite du signal",
+        "objective": "Comparer les deux trajets sans attribuer le frottement au locuteur.",
+        "revelation": "La voix ne prouve aucune présence actuelle sur la hauteur.",
+        "id": "s6"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une voix située dans le temps",
+        "objective": "Rapporter à Nesh’kesh la copie et le bruit distinct, sans lui attribuer d’auteur.",
+        "revelation": "Un relais analogue subsiste dans le territoire Élite ; l’auteur du bruit reste inconnu.",
+        "id": "s7"
+      }
+    ],
+    "delayedConsequence": "Le silence des hautes branches prolongera l’étude du signal en zone Élite.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Méthode reconnue par Nesh’kesh."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : imiter ou rejouer un signal ne transfère pas le savoir de celui qui l’entend.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nesh’kesh interrompt son appel au milieu de la reprise.",
+      "line": "La voix revient. Ce frottement commence maintenant.",
+      "environmentalCue": "Le relais vibre seulement quand le bois touche la paroi."
+    }
+  },
+  {
+    "id": "pillar-jungle-q13",
+    "regionId": "pillar-jungle",
+    "number": 13,
+    "title": "L’appui du précédent",
+    "tier": "depths",
+    "arc": {
+      "id": "pillar-jungle-arc-d",
+      "title": "La griffe de l’apprentie",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q05"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Khe’va reconnaît une ancienne route de retour dans l’attache découverte par Ruk’ra."
+    },
+    "premise": "Khe’va avait entretenu cette route pour un chasseur plus massif. L’apprentie en a trouvé un usage inattendu ; les deux gestes demandent des lectures différentes.",
+    "giver": {
+      "name": "Khe’va",
+      "role": "Convoyeuse",
+      "motive": "Faire transmettre une méthode sans imposer à tous le même corps ni le même passage.",
+      "limitedKnowledge": "Elle connaît l’ancienne charge, pas le moment où Ruk’ra a pris l’appui."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La charge prévue",
+        "objective": "Comparer l’attache ancienne au diamètre des racines.",
+        "revelation": "Le montage distribuait un poids plus important que celui de l’apprentie.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’autre hauteur",
+        "objective": "Observer la route depuis le point d’un porteur chargé.",
+        "revelation": "L’appui utile à Ruk’ra lui aurait été inaccessible.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Transmettre sans reproduire",
+        "objective": "Choisir le principe à vérifier avant de raconter l’ancien passage.",
+        "revelation": "Un même montage peut servir des gestes différents.",
+        "choices": [
+          {
+            "label": "Lire la tension",
+            "consequence": "Tu privilégies le principe technique partagé.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la répartition de l’usure entre les fixations.",
+            "id": "a",
+            "flag": "pillar-jungle-q13:a"
+          },
+          {
+            "label": "Lire l’adaptation",
+            "consequence": "Tu privilégies la différence des approches.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les angles disponibles depuis les deux niveaux.",
+            "id": "b",
+            "flag": "pillar-jungle-q13:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La ligature de réglage",
+        "objective": "Relever une ligature détachée à l’ancien reposoir.",
+        "revelation": "Le porteur ajustait son appui au lieu de suivre une hauteur fixe.",
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le réglage volontaire",
+        "objective": "Comparer le nœud mobile aux marques de repos.",
+        "revelation": "La méthode consistait à adapter le passage au corps et à la charge.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le savoir derrière l’appui",
+        "objective": "Rapporter à Khe’va le principe que l’apprentie peut comprendre.",
+        "revelation": "Un ancien réglage Élite permettra plus tard de prolonger l’étude par le joueur adulte.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Une marque à son niveau sera une épreuve du joueur.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Méthode reconnue par Khe’va."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une transmission conserve un principe sans exiger la copie du geste d’un autre corps.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Khe’va déplace le nœud le long de la corde.",
+      "line": "L’appui suivait la charge. Pas l’inverse.",
+      "environmentalCue": "Plusieurs positions du nœud ont poli la même fibre."
+    }
+  },
+  {
+    "id": "pillar-jungle-q14",
+    "regionId": "pillar-jungle",
+    "number": 14,
+    "title": "Le bras qui ne montait plus",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Or’rak désigne un ancien passage qu’elle utilise autrement depuis une blessure guérie."
+    },
+    "premise": "La chasseuse refuse d’être évaluée par son ancienne prise d’appui. Elle propose d’étudier comment son approche actuelle conserve des options sans imiter son geste passé.",
+    "giver": {
+      "name": "Or’rak",
+      "role": "Chasseuse",
+      "motive": "Faire reconnaître une adaptation choisie, pas une compensation honteuse.",
+      "limitedKnowledge": "Elle connaît ses mouvements, mais ignore les passages récents du traqueur."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "L’ancien appui",
+        "objective": "Examiner l’usure haute laissée par son ancienne approche.",
+        "revelation": "Le dernier passage évite désormais ce point.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "L’angle déplacé",
+        "objective": "Observer la sortie depuis son nouvel angle inférieur.",
+        "revelation": "Le changement donne plus tôt la vue du retrait.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Éprouver l’adaptation",
+        "objective": "Choisir une confrontation ou la lecture du déplacement.",
+        "revelation": "Le joueur n’imite pas une blessure pour juger la méthode.",
+        "choices": [
+          {
+            "label": "Affronter depuis le retrait",
+            "consequence": "Tu assumes le danger dans le nouvel angle.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le traqueur de galerie après avoir identifié l’issue basse.",
+            "id": "a",
+            "flag": "pillar-jungle-q14:a"
+          },
+          {
+            "label": "Observer les options",
+            "consequence": "Tu privilégies les mouvements encore disponibles.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les sorties visibles depuis le nouvel appui.",
+            "id": "b",
+            "flag": "pillar-jungle-q14:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le lien abandonné",
+        "objective": "Relever le lien qu’Or’rak n’utilise plus.",
+        "revelation": "Il appartient à son ancienne technique, pas à une victoire perdue.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Une autre maîtrise",
+        "objective": "Rapporter la différence entre les approches sans classer les corps.",
+        "revelation": "La reconnaissance porte sur les options conservées et la méthode choisie.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le journal garde l’épreuve ou l’analyse.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Or’rak."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une adaptation personnelle ne définit ni un rang inférieur ni une règle pour toute blessure.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Or’rak montre d’abord l’issue, puis son ancien appui.",
+      "line": "Je n’y monte plus. Je vois cette sortie.",
+      "environmentalCue": "L’usure récente commence au-dessous de la marque ancienne."
+    }
+  },
+  {
+    "id": "pillar-jungle-q15",
+    "regionId": "pillar-jungle",
+    "number": 15,
+    "title": "L’odeur après le soin",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Kre’len remarque que la piste d’un chasseur soigné a été suivie jusqu’à une niche."
+    },
+    "premise": "La soigneuse craint que son mélange de nettoyage ait marqué le passage. Elle veut isoler ce qui vient du soin, du sang ou du terrain.",
+    "giver": {
+      "name": "Kre’len",
+      "role": "Soigneuse",
+      "motive": "Comprendre un effet possible de son travail sans en faire une certitude dangereuse.",
+      "limitedKnowledge": "Elle connaît le mélange utilisé, pas ce que la créature a perçu."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "La trace mêlée",
+        "objective": "Comparer les dépôts du soin aux appuis du chasseur.",
+        "revelation": "Le mélange et la piste ne coïncident pas partout.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le détour de la créature",
+        "objective": "Observer où les marques animales quittent la piste.",
+        "revelation": "Le détour suit une humidité plus ancienne.",
+        "id": "s2"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "Le tissu protégé",
+        "objective": "Relever un tissu déjà abandonné à l’abri.",
+        "revelation": "Le mélange reste présent là où la faune n’est pas passée.",
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "choose",
+        "title": "Le signal utile",
+        "objective": "Choisir entre comparer les dépôts et observer le corridor.",
+        "revelation": "Une corrélation ne suffit pas à rendre le soin responsable.",
+        "choices": [
+          {
+            "label": "Comparer les traces",
+            "consequence": "Tu privilégies la séparation des matières.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les dépôts humides du niveau profond.",
+            "id": "a",
+            "flag": "pillar-jungle-q15:a"
+          },
+          {
+            "label": "Observer le détour",
+            "consequence": "Tu privilégies le comportement actuel.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la bifurcation suivie par le traqueur sous la niche.",
+            "id": "b",
+            "flag": "pillar-jungle-q15:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "deep",
+        "activity": "inspect",
+        "title": "Le passage antérieur",
+        "objective": "Établir l’ordre des traces animales et du retour soigné.",
+        "revelation": "La créature fréquentait déjà le corridor avant ce passage.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La limite du soupçon",
+        "objective": "Rapporter à Kre’len ce qui précède le soin.",
+        "revelation": "Le récit écarte une attribution immédiate sans déclarer le mélange indétectable.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance conserve la méthode.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Méthode reconnue par Kre’len."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : un savoir de soin reste attaché à ses observations et à ses limites.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Kre’len éloigne le tissu de la trace qu’on lui montre.",
+      "line": "Même lieu ne veut pas dire même cause.",
+      "environmentalCue": "La couche animale passe sous le dépôt du tissu."
+    }
+  },
+  {
+    "id": "pillar-jungle-q16",
+    "regionId": "pillar-jungle",
+    "number": 16,
+    "title": "La prise vue par-dessous",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Sha’en reçoit deux descriptions opposées d’un même affrontement entre les racines."
+    },
+    "premise": "Un témoin situé dessous attribue le coup au mauvais côté. Sha’en veut comparer leurs vues avant que l’un des chasseurs transforme cette erreur en insulte.",
+    "giver": {
+      "name": "Sha’en",
+      "role": "Gardienne des récits",
+      "motive": "Rendre aux témoins leur place réelle sans les traiter d’emblée de menteurs.",
+      "limitedKnowledge": "Elle connaît leurs positions déclarées, pas la rencontre elle-même."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "observe",
+        "title": "Le témoin haut",
+        "objective": "Observer les silhouettes possibles depuis le premier poste.",
+        "revelation": "Une racine masque le bras qui revient en arrière.",
+        "id": "s1"
+      },
+      {
+        "location": "deep",
+        "activity": "observe",
+        "title": "Le témoin bas",
+        "objective": "Observer le même espace depuis la seconde position.",
+        "revelation": "Les silhouettes se superposent dans l’autre ordre.",
+        "id": "s2"
+      },
+      {
+        "location": "deep",
+        "activity": "choose",
+        "title": "Le geste hors champ",
+        "objective": "Choisir une lecture des impacts ou des lignes de vue.",
+        "revelation": "Le dernier coup ne devient pas visible parce qu’un récit le nomme.",
+        "choices": [
+          {
+            "label": "Lire les impacts",
+            "consequence": "Tu privilégies les traces laissées après la rencontre.",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les impacts conservés au pied des racines.",
+            "id": "a",
+            "flag": "pillar-jungle-q16:a"
+          },
+          {
+            "label": "Comparer les silhouettes",
+            "consequence": "Tu privilégies les limites des deux témoins.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer l’espace central depuis l’angle qui les sépare.",
+            "id": "b",
+            "flag": "pillar-jungle-q16:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "upper",
+        "activity": "recover",
+        "title": "La fixation tombée",
+        "objective": "Relever la fixation détachée du lieu de contact.",
+        "revelation": "Elle situe une approche sans révéler l’auteur de la dernière frappe.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Deux témoins, une limite",
+        "objective": "Présenter à Sha’en les gestes visibles et le coup non attribuable.",
+        "revelation": "Le récit conserve l’incertitude au lieu de fabriquer un vainqueur.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance garde ton examen.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Méthode reconnue par Sha’en."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une attribution de mérite peut rester limitée lorsque le coup décisif échappe aux témoins.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Sha’en décale une plaque devant l’autre sans les réunir.",
+      "line": "D’en bas, la main disparaît.",
+      "environmentalCue": "Une racine cache exactement le centre de la rencontre."
+    }
+  },
+  {
+    "id": "pillar-jungle-q17",
+    "regionId": "pillar-jungle",
+    "number": 17,
+    "title": "Le silence des hautes branches",
+    "tier": "elite",
+    "arc": {
+      "id": "pillar-jungle-arc-c",
+      "title": "L’appel que le vent retourne",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q12"
+    ],
+    "discovery": {
+      "kind": "signal",
+      "text": "Un relais du territoire Élite cesse de répondre lorsque le vent devrait porter sa voix."
+    },
+    "premise": "Nesh’kesh veut comprendre le silence après les fausses réponses des galeries. Un signal absent peut être masqué, cassé ou simplement adressé ailleurs.",
+    "giver": {
+      "name": "Nesh’kesh",
+      "role": "Veilleur",
+      "motive": "Garder une communication située sans transformer le silence en présage.",
+      "limitedKnowledge": "Il connaît le relais ancien, pas son orientation actuelle."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Le trajet mémorisé",
+        "objective": "Relire la séparation entre copie et bruit présent.",
+        "revelation": "Le relais Élite emploie une autre orientation du conduit.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le vent favorable",
+        "objective": "Observer les moments où le feuillage ouvre le passage.",
+        "revelation": "Le son attendu se perd même lorsque l’air paraît favorable.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "La bouche tournée",
+        "objective": "Examiner la face du relais et ses points d’appui.",
+        "revelation": "Une racine l’a lentement orienté vers le bas.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "La pièce résonnante",
+        "objective": "Relever un fragment détaché de la cavité voisine.",
+        "revelation": "La résonance locale a changé avec la croissance.",
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Vérifier le silence",
+        "objective": "Choisir une observation acoustique ou une confrontation indépendante.",
+        "revelation": "Une menace actuelle peut occuper le passage sans être la cause du silence.",
+        "choices": [
+          {
+            "label": "Écouter l’autre angle",
+            "consequence": "Tu privilégies la destination réelle du signal.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les reprises sonores depuis le retrait latéral Élite.",
+            "id": "a",
+            "flag": "pillar-jungle-q17:a"
+          },
+          {
+            "label": "Éprouver le passage",
+            "consequence": "Tu assumes une chasse sans lui attribuer le silence.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le traqueur Élite près de l’approche du relais.",
+            "id": "b",
+            "flag": "pillar-jungle-q17:b"
+          }
+        ],
+        "id": "s5"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "La voix déplacée",
+        "objective": "Établir où le signal devient finalement perceptible.",
+        "revelation": "Le relais répondait hors de l’ancien angle d’écoute.",
+        "id": "s6"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’absence expliquée",
+        "objective": "Comparer l’orientation actuelle à l’ancien relevé.",
+        "revelation": "Le silence venait d’une relation entre lieu et auditeur.",
+        "id": "s7"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Écouter depuis sa place",
+        "objective": "Rapporter à Nesh’kesh la nouvelle lecture du relais.",
+        "revelation": "L’arc conserve les limites de l’écoute sans restaurer physiquement l’installation.",
+        "id": "s8"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance garde la chasse ou l’écoute.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Nesh’kesh."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une absence de réponse ne révèle pas à elle seule une intention hostile.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Nesh’kesh incline la visière vers le bas au lieu d’appeler plus fort.",
+      "line": "Il parlait ailleurs.",
+      "environmentalCue": "La racine a décalé la bouche du relais de sa marque ancienne."
+    }
+  },
+  {
+    "id": "pillar-jungle-q18",
+    "regionId": "pillar-jungle",
+    "number": 18,
+    "title": "Une marque à son niveau",
+    "tier": "elite",
+    "arc": {
+      "id": "pillar-jungle-arc-d",
+      "title": "La griffe de l’apprentie",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "pillar-jungle-q13"
+    ],
+    "discovery": {
+      "kind": "remains",
+      "text": "Khe’va retrouve le relevé d’un appui réglable dans les hauteurs Élite."
+    },
+    "premise": "Le joueur adulte prolonge l’étude de la marque de Ruk’ra. L’ancien montage révèle plusieurs corps et plusieurs charges, sans hiérarchie simple entre leurs gestes.",
+    "giver": {
+      "name": "Khe’va",
+      "role": "Convoyeuse",
+      "motive": "Transmettre une adaptation vérifiée plutôt qu’un modèle imposé aux apprentis.",
+      "limitedKnowledge": "Khe’va connaît le principe du réglage, pas son état actuel."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "upper",
+        "activity": "inspect",
+        "title": "Le principe repris",
+        "objective": "Comparer la ligature mobile aux relevés conservés.",
+        "revelation": "Le réglage variait avec la charge autant qu’avec la taille.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Les hauteurs disponibles",
+        "objective": "Observer les appuis depuis les deux retraits du territoire.",
+        "revelation": "La position la plus haute n’offre pas toutes les sorties.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "L’appui choisi",
+        "objective": "Choisir une épreuve de confrontation ou une lecture des options.",
+        "revelation": "Ruk’ra reste au village ; cette épreuve appartient au joueur.",
+        "choices": [
+          {
+            "label": "Affronter depuis son angle",
+            "consequence": "Tu assumes une chasse préparée selon ta lecture.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le traqueur Élite après avoir repéré une issue praticable.",
+            "id": "a",
+            "flag": "pillar-jungle-q18:a"
+          },
+          {
+            "label": "Comparer les positions",
+            "consequence": "Tu privilégies la variété des adaptations.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les sorties visibles depuis les appuis de hauteurs différentes.",
+            "id": "b",
+            "flag": "pillar-jungle-q18:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "La tension utile",
+        "objective": "Examiner l’usure des anciennes positions du nœud.",
+        "revelation": "Les passages fréquents ne choisissaient pas tous la même hauteur.",
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le témoin de réglage",
+        "objective": "Relever une pièce détachée portant plusieurs niveaux d’usure.",
+        "revelation": "Le savoir transmis était une méthode, pas une marque à atteindre.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "La hauteur qui convient",
+        "objective": "Rapporter à Khe’va ce que l’exemple peut apprendre à Ruk’ra.",
+        "revelation": "L’arc reconnaît l’ascension de l’apprentie et l’étude distincte du joueur.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La reconnaissance conserve ton épreuve.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Khe’va."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une hauteur d’exercice n’est pas un classement universel des chasseurs.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Khe’va pose plusieurs doigts à des hauteurs différentes.",
+      "line": "Choisis l’appui qui garde ton retour.",
+      "environmentalCue": "Les nœuds ont poli plusieurs niveaux du même support."
+    }
+  },
+  {
+    "id": "pillar-jungle-q19",
+    "regionId": "pillar-jungle",
+    "number": 19,
+    "title": "Le poste qui regarde les deux chasses",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Vesh’len découvre que deux pistes Élite convergent vers son poste préféré."
+    },
+    "premise": "Le chasseur veut garder cette hauteur, mais une autre approche lui coupe son retrait. Il demande au joueur d’évaluer ce qu’il perd en défendant le meilleur regard.",
+    "giver": {
+      "name": "Vesh’len",
+      "role": "Chasseur de retour",
+      "motive": "Choisir sa place pour ses possibilités, pas seulement pour sa réputation.",
+      "limitedKnowledge": "Il connaît la première piste, pas les retours du second corridor."
+    },
+    "estimatedMinutes": [
+      35,
+      60
+    ],
+    "stages": [
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "La vue convoitée",
+        "objective": "Observer les deux approches depuis le poste supérieur.",
+        "revelation": "Une seule direction reste visible à la fois.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "Le retrait croisé",
+        "objective": "Examiner les traces derrière le point de veille.",
+        "revelation": "Le second corridor rejoint précisément le retrait du premier.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Garder ou quitter l’angle",
+        "objective": "Choisir une confrontation ou la lecture d’un poste moins prestigieux.",
+        "revelation": "Un bon regard peut devenir un mauvais refuge.",
+        "choices": [
+          {
+            "label": "Éprouver le poste",
+            "consequence": "Tu assumes la confrontation avec ce retrait contraint.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le traqueur Élite près du corridor de retour.",
+            "id": "a",
+            "flag": "pillar-jungle-q19:a"
+          },
+          {
+            "label": "Lire le poste bas",
+            "consequence": "Tu privilégies les issues conservées à une hauteur moindre.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les deux retraits depuis l’abri inférieur Élite.",
+            "id": "b",
+            "flag": "pillar-jungle-q19:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "Le repère déplacé",
+        "objective": "Relever un ancien repère tombé entre les deux postes.",
+        "revelation": "Un précédent chasseur avait déjà changé de hauteur.",
+        "id": "s4"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Le regard et l’issue",
+        "objective": "Rapporter à Vesh’len le prix concret de chaque position.",
+        "revelation": "La reconnaissance ne couronne aucun poste comme supérieur en toute rencontre.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le journal conserve ton approche.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 80,
+      "recognition": "Méthode reconnue par Vesh’len."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : une position prestigieuse peut être abandonnée pour garder l’initiative.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Vesh’len regarde derrière son poste avant de regarder la piste.",
+      "line": "Je voyais venir. Je ne voyais plus sortir.",
+      "environmentalCue": "Les traces de retour passent sous le meilleur angle de veille."
+    }
+  },
+  {
+    "id": "pillar-jungle-q20",
+    "regionId": "pillar-jungle",
+    "number": 20,
+    "title": "La longue attente d’Or’rak",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Or’rak distingue une piste Élite qui revient au même endroit à des intervalles différents."
+    },
+    "premise": "La chasseuse refuse une attente aveugle fondée sur un rythme ancien. Elle veut comprendre quel changement du milieu annonce réellement le retour du traqueur.",
+    "giver": {
+      "name": "Or’rak",
+      "role": "Chasseuse",
+      "motive": "Choisir le moment d’agir au lieu de confondre patience et immobilité.",
+      "limitedKnowledge": "Elle connaît trois passages, mais pas la cause de leurs intervalles."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "location": "surface",
+        "activity": "inspect",
+        "title": "Les attentes notées",
+        "objective": "Comparer les relevés de passage sans calculer un cycle certain.",
+        "revelation": "Les intervalles seuls ne donnent aucun rythme stable.",
+        "id": "s1"
+      },
+      {
+        "location": "elite",
+        "activity": "observe",
+        "title": "Le feuillage qui cède",
+        "objective": "Observer l’ouverture des lignes de passage.",
+        "revelation": "La créature profite des mêmes ouvertures avec des délais variables.",
+        "id": "s2"
+      },
+      {
+        "location": "elite",
+        "activity": "recover",
+        "title": "L’écorce récente",
+        "objective": "Relever un morceau détaché après le dernier passage.",
+        "revelation": "Son humidité diffère des restes plus anciens.",
+        "id": "s3"
+      },
+      {
+        "location": "elite",
+        "activity": "choose",
+        "title": "Le moment choisi",
+        "objective": "Choisir une confrontation actuelle ou une observation du changement.",
+        "revelation": "La quête ne demande pas de laisser tourner une attente artificielle.",
+        "choices": [
+          {
+            "label": "Répondre au passage",
+            "consequence": "Tu assumes la chasse après les signes présents.",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter le traqueur Élite au croisement devenu lisible.",
+            "id": "a",
+            "flag": "pillar-jungle-q20:a"
+          },
+          {
+            "label": "Suivre le changement",
+            "consequence": "Tu privilégies la relation entre humidité et appuis.",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les racines accessibles lorsque le feuillage se dégage.",
+            "id": "b",
+            "flag": "pillar-jungle-q20:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "location": "elite",
+        "activity": "inspect",
+        "title": "L’appui revenu",
+        "objective": "Comparer l’humidité aux points utilisés par la créature.",
+        "revelation": "L’état du passage explique mieux son retour qu’un horaire fixe.",
+        "id": "s5"
+      },
+      {
+        "location": "hall",
+        "activity": "return",
+        "title": "Attendre quelque chose",
+        "objective": "Rapporter à Or’rak le signe utile et sa variabilité.",
+        "revelation": "La reconnaissance porte sur une attente active, sans fournir de prédiction infaillible.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le récit conserve la chasse ou l’observation.",
+    "failureRecovery": "Après mort ou secours, reprendre à la dernière consignation lors d’un retour sûr ; refaire les actes non consignés de cette sortie.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Méthode reconnue par Or’rak."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Usage original des Gardiens des Hautes Branches : la patience d’un chasseur peut être orientée par des signes plutôt qu’un temps arbitraire.",
+      "sourceIds": [
+        "lore-project",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Or’rak retire sa main d’un ancien repère et touche la racine humide.",
+      "line": "J’attendais l’heure. Il attendait l’appui.",
+      "environmentalCue": "La racine sèche laisse une surface que la rosée rend glissante."
+    }
+  }
+]

@@ -1,0 +1,297 @@
+{
+  "full": [
+    26,
+    12,
+    417,
+    983
+  ],
+  "body": [
+    457,
+    32,
+    414,
+    964
+  ],
+  "weapons": [
+    {
+      "type": "wristblades",
+      "name": "Trois pointes de poignet",
+      "crop": [
+        1374,
+        490,
+        63,
+        157
+      ],
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "rotationDegrees": -90,
+      "longSideRigPx": 95,
+      "keepDisconnected": true
+    },
+    {
+      "type": "wristblades",
+      "name": "Deux lames courbes de poignet",
+      "crop": [
+        1453,
+        491,
+        66,
+        152
+      ],
+      "pivot": [
+        0.5,
+        0.12
+      ],
+      "rotationDegrees": -90,
+      "longSideRigPx": 95,
+      "keepDisconnected": true
+    }
+  ],
+  "notes": [
+    "Base féminine entièrement alien, avec bustier et short opaques permanents.",
+    "Croissants solidaires du biomasque conformément à la silhouette de référence ; masque indépendant des dreadlocks.",
+    "Trois projections de l’épaule restent solidaires de leur épaulière ; aucune famille d’arme inventée pour elles.",
+    "Deux ensembles de lames de poignet indépendants ; visage caché reconstruit.",
+    "Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.",
+    "Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques."
+  ],
+  "id": "series03-crescent-crown-turquoise",
+  "bodyHandSideBoundary": 0.2,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Masque à croissants et yeux turquoise",
+      "crop": [
+        907,
+        11,
+        182,
+        195
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.29,
+        -0.0019248,
+        0.42,
+        0.1938496
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Longues dreadlocks brunes",
+      "crop": [
+        1106,
+        5,
+        194,
+        314
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "z": 17,
+      "target": [
+        0.2398579,
+        0.0,
+        0.5202842,
+        0.37
+      ]
+    },
+    {
+      "slot": "neck-wrap",
+      "name": "Écharpe sombre de cou",
+      "crop": [
+        1320,
+        55,
+        160,
+        186
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.3434018,
+        0.16,
+        0.3131964,
+        0.16
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Cuirasse bronze ajustée",
+      "crop": [
+        936,
+        217,
+        166,
+        236
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.2902305,
+        0.205,
+        0.4195389,
+        0.26
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière à pointes arrière",
+      "crop": [
+        1154,
+        292,
+        139,
+        143
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.1,
+        0.2119207,
+        0.31,
+        0.1361585
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière avant à trois projections",
+      "crop": [
+        1333,
+        200,
+        158,
+        236
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.59,
+        0.1390274,
+        0.34,
+        0.2219452
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture et longue étoffe ocre",
+      "crop": [
+        1130,
+        451,
+        219,
+        433
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.2537704,
+        0.425,
+        0.4924593,
+        0.43
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard métallique arrière",
+      "crop": [
+        908,
+        446,
+        80,
+        149
+      ],
+      "rotationDegrees": -15,
+      "keepDisconnected": false,
+      "target": [
+        0.0239331,
+        0.35,
+        0.2021338,
+        0.17
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard métallique avant",
+      "crop": [
+        1029,
+        451,
+        82,
+        143
+      ],
+      "rotationDegrees": 15,
+      "keepDisconnected": false,
+      "target": [
+        0.766509,
+        0.35,
+        0.2169819,
+        0.17
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Sangles de cuisse arrière",
+      "crop": [
+        882,
+        612,
+        114,
+        127
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.16,
+        0.5273231,
+        0.26,
+        0.1253539
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Sangles de cuisse avant",
+      "crop": [
+        1020,
+        608,
+        114,
+        128
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.58,
+        0.5273871,
+        0.26,
+        0.1252259
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Haute jambière bronze arrière",
+      "crop": [
+        919,
+        744,
+        81,
+        257
+      ],
+      "rotationDegrees": -4,
+      "keepDisconnected": false,
+      "target": [
+        0.1807807,
+        0.7,
+        0.2084385,
+        0.3
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Haute jambière bronze avant",
+      "crop": [
+        1038,
+        743,
+        80,
+        258
+      ],
+      "rotationDegrees": 4,
+      "keepDisconnected": false,
+      "target": [
+        0.6144087,
+        0.7,
+        0.2011826,
+        0.3
+      ]
+    }
+  ]
+}

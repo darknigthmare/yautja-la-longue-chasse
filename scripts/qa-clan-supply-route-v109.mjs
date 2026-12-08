@@ -23,7 +23,7 @@ const snapshot=()=>Promise.all(paths.map(async file=>{const bytes=await fs.readF
 const sourceBefore=await snapshot(),checks=[],captures=[],errors=[],servedBuilds=[],fixtures=fixture?[{kind:'model-prepared-legacy-checkpoint',description:fixture.description,originalArchive:fixture.archive,sha256:sha(fixture.archive),bytes:Buffer.byteLength(fixture.archive),constructionsEarnedInThisBrowser:0}]:[];
 let server,browser,failure,finalState,baseUrl=process.env.YAUTJA_QA_BASE_URL??'http://127.0.0.1:3101';
 if(mode==='isolated-component'){
- const compiled=await build({entryPoints:['tests/browser/clan-supply-route-v109.fixture.tsx'],bundle:true,write:false,outdir:'outputs/qa-v109-supply-component',format:'esm',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent'});
+ const compiled=await build({external:['/game/*'],entryPoints:['tests/browser/clan-supply-route-v109.fixture.tsx'],bundle:true,write:false,outdir:'outputs/qa-v109-supply-component',format:'esm',platform:'browser',jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},logLevel:'silent'});
  const js=compiled.outputFiles.find(file=>file.path.endsWith('.js')).contents,css=compiled.outputFiles.find(file=>file.path.endsWith('.css'))?.contents??'';
  server=http.createServer(async(request,response)=>{try{
   const pathname=new URL(request.url,'http://127.0.0.1').pathname;

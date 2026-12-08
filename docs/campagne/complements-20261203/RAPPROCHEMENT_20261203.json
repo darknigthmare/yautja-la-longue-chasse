@@ -1,0 +1,312 @@
+{
+  "schema": "yautja.bible-complements.reconciliation.v1",
+  "date": "2026-12-03",
+  "status": "DOCUMENTARY_COPY_RECONCILED_NO_NEW_EXECUTION",
+  "source": {
+    "pr": 236,
+    "commit": "39f69f705be422c19f47a964c0ef404cf4e2efc8",
+    "parent": "c17724d080cfa0c594f3b885ef05b9d2ff1cedda",
+    "rootTree": "e7488f7439fb466e45f042cf99857c2a0ea86c6f",
+    "complementsTree": "4c8d063d88066b6398f41e1d6ab533b03819621f"
+  },
+  "candidate": {
+    "commit": "8f255db80498b5278fc1d14c0ce29c1cce6061e4",
+    "appTree": "e77c12906858798fa5bd50e570bae4c30320449f",
+    "currentBibleBlob": "aace5e2966bb20c35b7dc327857aba8698972ed6"
+  },
+  "integrationRules": {
+    "immutableCandidateUntouched": true,
+    "appendOnlyDocumentaryPackaging": true,
+    "noSourceCommitParent": true,
+    "noPitImplementationImported": true,
+    "currentBibleMustRemainUnchanged": true,
+    "historicalToolPathsNotInstalled": true,
+    "sourceVerificationRetainsOriginalAttribution": true,
+    "actualPostImportAuditExecuted": false
+  },
+  "entries": [
+    {
+      "path": "docs/campagne/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5250edd4e84b663f5b01b6274b5b5466a186b86",
+      "bytes": 21663
+    },
+    {
+      "path": "docs/campagne/complements-20261203/ARBITRAGES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8b24f60724d092b46bdde286cab7d82ab739c353",
+      "bytes": 8887
+    },
+    {
+      "path": "docs/campagne/complements-20261203/ASSETS_V19_MANQUANTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "06e9393cafa67e78b8ab5ae38024be2f5d015df3",
+      "bytes": 1344147
+    },
+    {
+      "path": "docs/campagne/complements-20261203/AUDIO_VFX.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "895ca871f1f1dbc794e30557c76ae064a10df828",
+      "bytes": 40364
+    },
+    {
+      "path": "docs/campagne/complements-20261203/BIBLE_COMPLEMENTS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f733d9cde41cbf36f0d8f0dbdd04eb7d316dae56",
+      "bytes": 108491
+    },
+    {
+      "path": "docs/campagne/complements-20261203/BIBLE_COMPLEMENTS.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9c6f8bb8cdc242fa241fe0831d6724fc9baf4e34",
+      "bytes": 115661
+    },
+    {
+      "path": "docs/campagne/complements-20261203/CONTRATS_TERRE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c7c0dfb79ba10c0c49a5fa0e39bfaa45b8e425c8",
+      "bytes": 103399
+    },
+    {
+      "path": "docs/campagne/complements-20261203/CONTRATS_TERRE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e39e8e2ba1778f3f38d67d990bbfac050b0b2153",
+      "bytes": 59208
+    },
+    {
+      "path": "docs/campagne/complements-20261203/DOSSIER.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1fa7d1b80bdfa651ae3b3819002b750843760639",
+      "bytes": 1313651
+    },
+    {
+      "path": "docs/campagne/complements-20261203/NIVEAUX.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a59522c0d427c6da7ce74a3770db56283a79d837",
+      "bytes": 133598
+    },
+    {
+      "path": "docs/campagne/complements-20261203/NIVEAUX.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6e96adc1f3ca5fecf9c374d0b31fe1198c3eb208",
+      "bytes": 35914
+    },
+    {
+      "path": "docs/campagne/complements-20261203/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cb5745abc1fe738cce8f756f6090ac8bb7e30110",
+      "bytes": 6971
+    },
+    {
+      "path": "docs/campagne/complements-20261203/REGISTRE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f040ee8ed08fb00032e5abe4ad8168a8eef5f50",
+      "bytes": 600985
+    },
+    {
+      "path": "docs/campagne/complements-20261203/REGISTRE.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41d82f61e348171663eda64d62a657a508ec9ecc",
+      "bytes": 46859
+    },
+    {
+      "path": "docs/campagne/complements-20261203/SCENES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cba56c660618df31086d6c4accc2d9526a03136a",
+      "bytes": 32171
+    },
+    {
+      "path": "docs/campagne/complements-20261203/SCENES.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f2dbce0bacf5cdc98df88e371e564192f2cc5cff",
+      "bytes": 18940
+    },
+    {
+      "path": "docs/campagne/complements-20261203/SOURCES_LORE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "99f37f3a8040a86bf9c0408674fc37bfecf102fb",
+      "bytes": 7237
+    },
+    {
+      "path": "docs/campagne/complements-20261203/VERIFICATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2725c25c9acc4fa05cc994025005016404a8558e",
+      "bytes": 17855
+    }
+  ],
+  "historicalTools": [
+    {
+      "sourcePath": "scripts/audit-bible-complements-20261203.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fb24add78d78dc72c177d66e2060ce497629b489",
+      "bytes": 17280,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/39f69f705be422c19f47a964c0ef404cf4e2efc8/scripts/audit-bible-complements-20261203.mjs",
+      "activation": "NOT_INSTALLED_CURRENT_TOOLS"
+    },
+    {
+      "sourcePath": "scripts/bible-complements-dossier-20261203.html",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "286729a79aee8368b826a871ef656c27e9331faf",
+      "bytes": 26976,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/39f69f705be422c19f47a964c0ef404cf4e2efc8/scripts/bible-complements-dossier-20261203.html",
+      "activation": "NOT_INSTALLED_CURRENT_TOOLS"
+    },
+    {
+      "sourcePath": "scripts/build-bible-complements-20261203.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d349fe3c7b9422af8a8d8ef64e90bb2967ebe502",
+      "bytes": 12745,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/39f69f705be422c19f47a964c0ef404cf4e2efc8/scripts/build-bible-complements-20261203.mjs",
+      "activation": "NOT_INSTALLED_CURRENT_TOOLS"
+    },
+    {
+      "sourcePath": "scripts/qa-bible-complements-dossier-20261203.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e9b6237efb724da9127137ea15988a09bfb87d51",
+      "bytes": 8063,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/39f69f705be422c19f47a964c0ef404cf4e2efc8/scripts/qa-bible-complements-dossier-20261203.py",
+      "activation": "NOT_INSTALLED_CURRENT_TOOLS"
+    },
+    {
+      "sourcePath": "tests/bible-complements-20261203.test.mjs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8e90a7c67151a4980ab451f5ee39476bf07b371",
+      "bytes": 7527,
+      "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/39f69f705be422c19f47a964c0ef404cf4e2efc8/tests/bible-complements-20261203.test.mjs",
+      "activation": "NOT_INSTALLED_CURRENT_TOOLS"
+    }
+  ],
+  "sourceComparison": [
+    {
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sourceBlob": "2af3360067fa5aff6e19025c3fc1f0e9d4c3009b",
+      "currentBlob": "aace5e2966bb20c35b7dc327857aba8698972ed6",
+      "equal": false
+    },
+    {
+      "path": "production/INVENTAIRE_BIBLE_20261127.json",
+      "sourceBlob": "ec4a2611d7afeaeaea162469cc293ae0198cf7bf",
+      "currentBlob": "ec4a2611d7afeaeaea162469cc293ae0198cf7bf",
+      "equal": true
+    },
+    {
+      "path": "docs/campagne/TERRE_FICHES_MISSIONS_20261122.md",
+      "sourceBlob": "9ea2fe20a90a644410db48ed2bc40d3c7365c36a",
+      "currentBlob": "9ea2fe20a90a644410db48ed2bc40d3c7365c36a",
+      "equal": true
+    },
+    {
+      "path": "app/game/data.ts",
+      "sourceBlob": "6847bb17a920a1b26d74c437b08af6ee77bb35fa",
+      "currentBlob": "6847bb17a920a1b26d74c437b08af6ee77bb35fa",
+      "equal": true
+    },
+    {
+      "path": "app/game/systems/oserisLevelDesign.ts",
+      "sourceBlob": "4a50e0e8aef407ac1e5dc18ddf3509df14f04572",
+      "currentBlob": "4a50e0e8aef407ac1e5dc18ddf3509df14f04572",
+      "equal": true
+    },
+    {
+      "path": "app/game/systems/honorProgressionV166.ts",
+      "sourceBlob": "5298e475378cd8a1121491cf208cadb01ea86fab",
+      "currentBlob": "5298e475378cd8a1121491cf208cadb01ea86fab",
+      "equal": true
+    },
+    {
+      "path": "app/game/environmentPropCatalogue.ts",
+      "sourceBlob": "8eb33a629cb21089d8f6ff785eaff3dea0332059",
+      "currentBlob": "8eb33a629cb21089d8f6ff785eaff3dea0332059",
+      "equal": true
+    },
+    {
+      "path": "app/game/environmentPropAvailabilityData.ts",
+      "sourceBlob": "a54d2a0a5c5fc4d6ded028312cc0eac49abeebf9",
+      "currentBlob": "a54d2a0a5c5fc4d6ded028312cc0eac49abeebf9",
+      "equal": true
+    }
+  ],
+  "counts": {
+    "historicalMissions": {
+      "total": 68,
+      "RACCORDE": 67,
+      "PARTIEL_MISSION": 1
+    },
+    "historicalTransverses": {
+      "total": 138,
+      "RACCORDE": 45,
+      "PARTIEL_MISSION": 93
+    },
+    "historicalAddendaPreserved": 41,
+    "documentedDomains": 36,
+    "sourceRegisterEntries": 206,
+    "earthContractRecipes": 60,
+    "abstractHuntGraphs": 8,
+    "designRooms": 142,
+    "sceneScripts": 10,
+    "sceneShots": 40,
+    "audioVfxBriefs": 40,
+    "loreSources": 14,
+    "continuityArbitrations": 14,
+    "decor": {
+      "target": 800,
+      "availableAtMainBaseline": 464,
+      "sourceBriefs": 336,
+      "availableInSourcePrProjection": 542,
+      "briefsAlreadyPresentInPr": 78,
+      "briefsAbsentInPr": 258,
+      "projectionCommit": "c17724d080cfa0c594f3b885ef05b9d2ff1cedda"
+    },
+    "equipmentDedicatedSpritesStillMissing": 357,
+    "ahabStudies": {
+      "count": 5,
+      "alphaStatus": "HOLD",
+      "rigAdmitted": false
+    }
+  },
+  "verificationScope": {
+    "sourceReport": "docs/campagne/complements-20261203/VERIFICATION.json",
+    "initialReportedDocumentTests": 16,
+    "sourcePrReportedDocumentTests": 18,
+    "sourcePrReportedDocumentBrowserChecks": 98,
+    "sourceReportIsCurrentCandidateQualification": false,
+    "nativeGameplayQualified": false,
+    "artFidelityCertified": false
+  },
+  "scope": "Exact source document blobs only. No campaign state, historical evidence, artwork admission, source qualification, or current application tree is promoted by this documentary import.",
+  "appliedOverrides": [
+    {
+      "path": "docs/campagne/complements-20261203/README.md",
+      "sourceBlob": "cb5745abc1fe738cce8f756f6090ac8bb7e30110",
+      "deliveryBlob": "b57002f7daa42b7def3e83671299662673b06d42",
+      "scope": "Navigation notice linking the reconciliation and explicitly locating historical maintenance tools in their original source revision."
+    }
+  ],
+  "reconciliationNote": {
+    "path": "docs/campagne/complements-20261203/RAPPROCHEMENT_20261203.md",
+    "gitBlob": "065fc4aa364994fc49983231dbed952ead603144"
+  }
+}

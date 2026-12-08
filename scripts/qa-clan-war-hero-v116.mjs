@@ -27,7 +27,7 @@ const report={schema:"yautja.clan-war-native-action-browser.v116",sourceCommit,s
  nativeCompletionQualified:false,remoteMultiplayerTested:false,humanArtReview:"not-recorded",canonicalOneToOne:"not-certified",
  checks,captures,errors,httpErrors,scenarios:scenarioRecords,servedNativeAssets:[]};
 const pass=(name,detail={})=>{checks.push({name,status:"PASS",detail});console.log("[NATIVE WAR HERO PASS] "+name);};
-const bundle=await build({absWorkingDir:root,entryPoints:["tests/browser/clan-war-hero-v116.fixture.tsx"],bundle:true,platform:"browser",format:"iife",jsx:"automatic",write:false,outfile:"hero.js",logLevel:"warning"});
+const bundle=await build({external:['/game/*'],absWorkingDir:root,entryPoints:["tests/browser/clan-war-hero-v116.fixture.tsx"],bundle:true,platform:"browser",format:"iife",jsx:"automatic",write:false,outfile:"hero.js",logLevel:"warning"});
 const js=bundle.outputFiles.find(file=>file.path.endsWith(".js"))?.contents,css=bundle.outputFiles.find(file=>file.path.endsWith(".css"))?.contents;
 assert(js&&css);report.bundle={jsSha256:sha(js),cssSha256:sha(css)};
 const html='<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Raid natif de guerre</title><link rel="stylesheet" href="/hero.css"><style>*{box-sizing:border-box}body{margin:0;background:#081410;color:#e9efdf;font:15px system-ui}main{max-width:1280px;margin:auto}main>p{font-size:12px;padding:8px}button{font:inherit}</style></head><body><div id="root"></div><script src="/hero.js"></script></body></html>';

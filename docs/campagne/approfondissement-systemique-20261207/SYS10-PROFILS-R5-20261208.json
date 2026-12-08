@@ -1,0 +1,1396 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-10",
+  "status": "design-only-not-implemented",
+  "sourceDocument": "SYS10-MONTURES-VEHICULES-RECUPERATION-R5-20261208.md",
+  "profiles": [
+    {
+      "id": "SYS10-PROFILE-01",
+      "title": "Destrier de piste avec retour accompagné",
+      "provenance": "original-game-design",
+      "kind": "living-terrestrial-mount",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/mobility/mountsV153.ts",
+          "symbol": "actMountsV153",
+          "limitation": "Kha’Rha recruté ou adopté après preuves ; id de modèle utilisé par le registre actuel, pas gestion multi-individus de même espèce."
+        },
+        {
+          "path": "app/game/systems/mobility/mountRidingV156.ts",
+          "symbol": "mountRideRefusalV156",
+          "limitation": "BOND, fatigue et blessure régissent la monte locale ; absence de position territoriale persistante."
+        },
+        {
+          "path": "app/game/systems/homeworldHuntMountV1.ts",
+          "symbol": "stepHomeworldHuntMountV1",
+          "limitation": "Retour au poste local et peur en chasse ; état mountV1 non sérialisé par HuntCanvas."
+        }
+      ],
+      "acquisitionRoutes": [
+        "Recrutement kha_rha après les exercices de confiance natifs et confirmation explicite ; aucun individu fourni par lecture de la fiche.",
+        "Adoption kha_rha aux Forges après les mêmes preuves et devis natif de 180 Marques ; reçu de dépense conservé.",
+        "La capture sauvage jouée et le registre d’individus étendu restent à produire ; aucune voie commerciale universelle ajoutée."
+      ],
+      "operatingEnvelope": [
+        {
+          "id": "native-mount-bond-threshold",
+          "unit": "points BOND",
+          "value": 50,
+          "min": 50,
+          "max": 50,
+          "status": "proposed-untested",
+          "basis": "Seuil actuel V156 repris sans modification ; qualification du nouveau parcours non exécutée."
+        },
+        {
+          "id": "native-session-gain-cap",
+          "unit": "points BOND/séance",
+          "value": 5,
+          "min": 5,
+          "max": 5,
+          "status": "proposed-untested",
+          "basis": "Plafond MOUNT_SESSION_GAIN_CAP_V153 ; aucune multiplication par les six phases."
+        },
+        {
+          "id": "native-adoption-quote",
+          "unit": "Marques",
+          "value": 180,
+          "min": 180,
+          "max": 180,
+          "status": "proposed-untested",
+          "basis": "KHA_RHA_ADOPTION_MARKS_V153 uniquement pour adoption avec preuves ; hors soins et transport."
+        },
+        {
+          "id": "rider-count",
+          "unit": "personne",
+          "value": 1,
+          "min": 1,
+          "max": 1,
+          "status": "proposed-untested",
+          "basis": "Fiche kha_rha ; hypothèse de production à vérifier avec le rig."
+        },
+        {
+          "id": "assembled-height",
+          "unit": "m",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Hauteur cavalier équipé et selle montée à mesurer ; 2,8 m au garrot du catalogue est une proposition."
+        },
+        {
+          "id": "usable-load",
+          "unit": "kg",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Masse admissible avec cavalier, selle et paquetage non qualifiée par la note cargo du catalogue."
+        },
+        {
+          "id": "recall-reach",
+          "unit": "m",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Portée acoustique, obstacles et vitesse de retour à mesurer sur le terrain ; BOND ne fournit pas de téléportation."
+        }
+      ],
+      "compatibility": {
+        "rider": [
+          "Cavalier complet avec armure et armes ; assise et prises anatomiquement compatibles.",
+          "Licence de chasse et admission native vérifiées séparément du recrutement."
+        ],
+        "terrain": [
+          "Piste large, issue de repli et refuge accessibles au corps mesuré.",
+          "Feu : peur native au BOND faible ; environnement toxique reste refusé sans équipement effectivement produit."
+        ],
+        "transport": [
+          "Stalle mesurée, accès par rampe, soigneur présent et accueil nominatif accepté avant départ ; réception effective seulement après arrivée et débarquement.",
+          "Aucun embarquement accordé par garage, titre de propriété ou navette F2."
+        ],
+        "care": [
+          "Fatigue et injury natifs, BOND indépendant ; soins ne fabriquent aucun lien.",
+          "Faim, hydratation et tempérament individuel sont extensions à qualifier, sans seconde jauge de santé concurrente."
+        ]
+      },
+      "initialStateId": "unacquired",
+      "states": [
+        {
+          "id": "unacquired",
+          "meaning": "Aucun individu n’est encore attribué.",
+          "transitions": [
+            {
+              "to": "at-stable",
+              "condition": "Preuves natives et recrutement/adoption durablement confirmés.",
+              "effects": [
+                "Lier la provenance au registre natif.",
+                "Conserver le devis réellement payé."
+              ]
+            },
+            {
+              "to": "closed-unacquired",
+              "condition": "Approche abandonnée avant remise.",
+              "effects": [
+                "Ne créer ni animal ni remboursement fictif."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "at-stable",
+          "meaning": "Animal reçu à une écurie connue.",
+          "transitions": [
+            {
+              "to": "ready",
+              "condition": "Soin, BOND, droit et gabarit compatibles.",
+              "effects": [
+                "Réserver animal, sellerie et départ."
+              ]
+            },
+            {
+              "to": "retired",
+              "condition": "Retraite convenue et accueil confirmé.",
+              "effects": [
+                "Fermer le droit de déploiement sans effacer identité."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "meaning": "Départ préparé, position encore à l’écurie.",
+          "transitions": [
+            {
+              "to": "deployed",
+              "condition": "Passage réel confirmé par le lieu de départ.",
+              "effects": [
+                "Déplacer le même individu et ses équipements."
+              ]
+            },
+            {
+              "to": "at-stable",
+              "condition": "Départ annulé avant franchissement.",
+              "effects": [
+                "Lever seulement les réservations non consommées."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deployed",
+          "meaning": "Animal présent sur sa piste.",
+          "transitions": [
+            {
+              "to": "parked-field",
+              "condition": "Arrêt sûr avec position enregistrée.",
+              "effects": [
+                "Conserver le lieu et la charge."
+              ]
+            },
+            {
+              "to": "separated",
+              "condition": "Panique ou chute laisse les deux corps séparés.",
+              "effects": [
+                "Enregistrer dernières positions et blessures distinctes."
+              ]
+            },
+            {
+              "to": "care-required",
+              "condition": "Blessure ou fatigue empêche de poursuivre.",
+              "effects": [
+                "Suspendre la monte."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "parked-field",
+          "meaning": "Animal laissé dans la région, absent du garage.",
+          "transitions": [
+            {
+              "to": "deployed",
+              "condition": "Le cavalier le rejoint et l’admission reste valide.",
+              "effects": [
+                "Réouvrir la monte locale."
+              ]
+            },
+            {
+              "to": "recovery",
+              "condition": "Départ vers écurie réellement accepté.",
+              "effects": [
+                "Réserver le trajet de retour."
+              ]
+            },
+            {
+              "to": "separated",
+              "condition": "Le danger force un déplacement observé ou un suivi hors champ qualifié.",
+              "effects": [
+                "Conserver dernière observation sans coordonnées omniscientes."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "separated",
+          "meaning": "Animal perdu de vue, pas déclaré mort.",
+          "transitions": [
+            {
+              "to": "care-required",
+              "condition": "Piste suivie et animal réellement rejoint.",
+              "effects": [
+                "Confirmer identité, blessure et calme."
+              ]
+            },
+            {
+              "to": "recovery",
+              "condition": "Animal rejoint, apte et chemin de rappel praticable.",
+              "effects": [
+                "Le faire revenir par déplacement physique."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "care-required",
+          "meaning": "Animal vivant nécessitant aide.",
+          "transitions": [
+            {
+              "to": "recovery",
+              "condition": "Stabilisation et accompagnement ou transport compatible disponibles.",
+              "effects": [
+                "Réserver soigneur et place adaptés."
+              ]
+            },
+            {
+              "to": "death-archived",
+              "condition": "Mort établie sous une politique létale autorisée avant départ.",
+              "effects": [
+                "Archiver l’individu et localiser dépouille et équipement."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "recovery",
+          "meaning": "Retour accompagné ou transport en cours.",
+          "transitions": [
+            {
+              "to": "at-stable",
+              "condition": "Réception physique et durable par la bonne écurie.",
+              "effects": [
+                "Fermer le transfert une seule fois ; garder les soins restants."
+              ]
+            },
+            {
+              "to": "care-required",
+              "condition": "Retour interrompu avant réception.",
+              "effects": [
+                "Maintenir la localisation atteinte et le besoin de soin."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "closed-unacquired",
+          "meaning": "Approche close sans animal.",
+          "transitions": []
+        },
+        {
+          "id": "retired",
+          "meaning": "Animal retiré des sorties, vivant et confié.",
+          "transitions": []
+        },
+        {
+          "id": "death-archived",
+          "meaning": "Décès confirmé, identité non réutilisable.",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "closed-unacquired",
+        "retired",
+        "death-archived"
+      ],
+      "invariants": [
+        "Une identité active possède une seule position autoritaire ; le catalogue ne crée aucun individu.",
+        "Propriétaire, droit d’usage, affectation, disponibilité et position sont indépendants.",
+        "Le destinataire confirme la réception avant clôture de la source ; une écriture refusée conserve la réservation.",
+        "Aucune guérison, recharge, récompense ou réattribution produite par une consultation ou un rechargement.",
+        "Rappel sans arrivée physique ne produit aucune présence au garage.",
+        "injury 100 n’est pas assimilé à une mort native inexistante.",
+        "Le chien, le compagnon et la monture ne deviennent pas trois exemplaires du même acteur."
+      ]
+    },
+    {
+      "id": "SYS10-PROFILE-02",
+      "title": "Fouisseur de passage avec escorte séparée",
+      "provenance": "original-game-design",
+      "kind": "living-burrowing-mount",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/mobility/mountExpeditionsXVII.ts",
+          "symbol": "MOUNT_EXPEDITIONS_XVII",
+          "limitation": "burrow_wyrm_mount possède quatre étapes d’approche ; la durée d’élevage est narrative, sans horloge biologique mesurée."
+        },
+        {
+          "path": "app/game/systems/mobility/mountTerrainXVIII.ts",
+          "symbol": "WYRM_ESCORT_XIX",
+          "limitation": "Passage du guide local réellement défini ; durée du circuit non transposable en voyage de campagne."
+        },
+        {
+          "path": "app/game/systems/mobility/mountRidingV156.ts",
+          "symbol": "actMountRideV156",
+          "limitation": "Chevauchée et rapport persistants dans leur registre ; pas de transfert général d’alliés ou cargaisons."
+        }
+      ],
+      "acquisitionRoutes": [
+        "Parcours natif burrow_wyrm_mount : mère vivante, larve, couveuse, entraînement et constat ; rang et prestige natifs revalidés.",
+        "Aucune acquisition par achat générique, simple possession de harnais ou sélection d’une image."
+      ],
+      "operatingEnvelope": [
+        {
+          "id": "native-mount-bond-threshold",
+          "unit": "points BOND",
+          "value": 50,
+          "min": 50,
+          "max": 50,
+          "status": "proposed-untested",
+          "basis": "Seuil V156 repris pour le parcours proposé."
+        },
+        {
+          "id": "local-tunnel-open-time",
+          "unit": "secondes de simulation locale",
+          "value": 12,
+          "min": 12,
+          "max": 12,
+          "status": "proposed-untested",
+          "basis": "OPENING_TICKS de Terrain XVIII ; pause suspendue, pas de minuterie civile."
+        },
+        {
+          "id": "local-guide-crossing-time",
+          "unit": "secondes de simulation locale",
+          "value": 4,
+          "min": 4,
+          "max": 4,
+          "status": "proposed-untested",
+          "basis": "ESCORT_CROSSING_TICKS ; seul le guide du circuit possède cette durée."
+        },
+        {
+          "id": "rider-count",
+          "unit": "personne",
+          "value": 1,
+          "min": 1,
+          "max": 1,
+          "status": "proposed-untested",
+          "basis": "Fiche catalogue : un cavalier dans harnais dorsal ; à qualifier visuellement."
+        },
+        {
+          "id": "equipped-diameter",
+          "unit": "m",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Diamètre avec cavalier, harnais, flexion et charge à mesurer ; 1,6 m catalogue ne suffit pas."
+        },
+        {
+          "id": "minimum-bend-radius",
+          "unit": "m",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Aucun rayon en mètres qualifié par la grille locale."
+        },
+        {
+          "id": "additional-passenger-mass",
+          "unit": "kg",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Le guide marche dans le tunnel ; sa traversée ne donne aucune place dorsale supplémentaire."
+        }
+      ],
+      "compatibility": {
+        "rider": [
+          "Harnais dorsal adapté au corps long, sortie d’urgence et dégagement de la tête.",
+          "Un allié traversant reste un acteur distinct du cavalier."
+        ],
+        "terrain": [
+          "Sol meuble marqué ; roche dure et sortie obstruée refusées.",
+          "Mesurer courbure et cavité d’émergence avec le corps complet ; tunnel temporaire non assimilé à une clé permanente."
+        ],
+        "transport": [
+          "Berceau long et espace de retournement à qualifier avant embarquement.",
+          "Une cale volumineuse ne prouve ni accès par porte ni bien-être biologique."
+        ],
+        "care": [
+          "Fatigue, blessures et réactions natives conservées.",
+          "Arrêt de la progression si soigneur ou substrat requis indisponible ; pas de maturation par date civile."
+        ]
+      },
+      "initialStateId": "unacquired",
+      "states": [
+        {
+          "id": "unacquired",
+          "meaning": "Aucun Wyrm recruté.",
+          "transitions": [
+            {
+              "to": "at-stable",
+              "condition": "Parcours natif validé, remise confirmée.",
+              "effects": [
+                "Conserver mère vivante et preuves du parcours."
+              ]
+            },
+            {
+              "to": "closed-unacquired",
+              "condition": "Approche abandonnée.",
+              "effects": [
+                "Ne matérialiser aucune recrue."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "at-stable",
+          "meaning": "Individu reçu et disponible sous conditions.",
+          "transitions": [
+            {
+              "to": "ready",
+              "condition": "BOND, soin, harnais et autorisation compatibles.",
+              "effects": [
+                "Réserver la sortie."
+              ]
+            },
+            {
+              "to": "retired",
+              "condition": "Accueil de retraite confirmé.",
+              "effects": [
+                "Fermer déploiement, conserver vivant."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "meaning": "Équipe devant le départ.",
+          "transitions": [
+            {
+              "to": "burrowing",
+              "condition": "Sol et voie d’émergence admissibles.",
+              "effects": [
+                "Enregistrer la plongée du même acteur."
+              ]
+            },
+            {
+              "to": "at-stable",
+              "condition": "Annulation avant départ.",
+              "effects": [
+                "Restituer réservations inutilisées."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "burrowing",
+          "meaning": "Fouisseur sous terre, cavalier lié au harnais.",
+          "transitions": [
+            {
+              "to": "emerged",
+              "condition": "Poche admissible physiquement atteinte.",
+              "effects": [
+                "Enregistrer émergence et ouverture locale."
+              ]
+            },
+            {
+              "to": "blocked",
+              "condition": "Roche dure ou issue fermée.",
+              "effects": [
+                "Arrêter avant collision, conserver fatigue et position."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "blocked",
+          "meaning": "Progression refusée sans saut de paroi.",
+          "transitions": [
+            {
+              "to": "burrowing",
+              "condition": "Nouvelle voie réellement praticable.",
+              "effects": [
+                "Recalculer trajet depuis position conservée."
+              ]
+            },
+            {
+              "to": "recovery",
+              "condition": "Retour par une issue accessible ou sauvetage compatible.",
+              "effects": [
+                "Réserver aide sans recréer la monture."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "emerged",
+          "meaning": "Monture émergée, ouverture temporaire disponible.",
+          "transitions": [
+            {
+              "to": "escort-crossing",
+              "condition": "Signal valide et guide physiquement à l’entrée.",
+              "effects": [
+                "Démarrer le passage du guide identifié."
+              ]
+            },
+            {
+              "to": "burrowing",
+              "condition": "Ouverture perdue et nouveau passage nécessaire.",
+              "effects": [
+                "Reprendre le coût physique et la fatigue."
+              ]
+            },
+            {
+              "to": "recovery",
+              "condition": "Renoncement à l’escorte avec repli possible.",
+              "effects": [
+                "Conserver le guide à sa position réelle."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "escort-crossing",
+          "meaning": "Guide en mouvement, distinct de la monture.",
+          "transitions": [
+            {
+              "to": "recovery",
+              "condition": "Guide arrivé et sortie sécurisée.",
+              "effects": [
+                "Enregistrer sa réception sans lui donner un siège."
+              ]
+            },
+            {
+              "to": "emerged",
+              "condition": "Ouverture fermée avant arrivée dans le circuit natif.",
+              "effects": [
+                "Appliquer le retour natif du guide à l’entrée ; aucun succès."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "recovery",
+          "meaning": "Retour ou évacuation nécessaire.",
+          "transitions": [
+            {
+              "to": "at-stable",
+              "condition": "Réception après retour physique.",
+              "effects": [
+                "Conserver fatigue, blessures et bilan incomplet éventuel."
+              ]
+            },
+            {
+              "to": "care-required",
+              "condition": "L’animal ne peut achever le retour.",
+              "effects": [
+                "Maintenir les acteurs séparés et demander soins."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "care-required",
+          "meaning": "Animal vivant immobilisé.",
+          "transitions": [
+            {
+              "to": "recovery",
+              "condition": "Soins et route de récupération compatibles.",
+              "effects": [
+                "Reprendre depuis lieu réel."
+              ]
+            },
+            {
+              "to": "death-archived",
+              "condition": "Mort confirmée et permise par la politique de campagne.",
+              "effects": [
+                "Archiver identité ; traiter dépouille séparément."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "closed-unacquired",
+          "meaning": "Approche close sans recrue.",
+          "transitions": []
+        },
+        {
+          "id": "retired",
+          "meaning": "Individu vivant retiré des sorties.",
+          "transitions": []
+        },
+        {
+          "id": "death-archived",
+          "meaning": "Individu mort, non recréé.",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "closed-unacquired",
+        "retired",
+        "death-archived"
+      ],
+      "invariants": [
+        "Une identité active possède une seule position autoritaire ; le catalogue ne crée aucun individu.",
+        "Propriétaire, droit d’usage, affectation, disponibilité et position sont indépendants.",
+        "Le destinataire confirme la réception avant clôture de la source ; une écriture refusée conserve la réservation.",
+        "Aucune guérison, recharge, récompense ou réattribution produite par une consultation ou un rechargement.",
+        "Le tunnel temporaire garde son expiration et ses coûts à chaque réouverture.",
+        "Un guide arrivé ne confirme ni arrivée de la monture ni transfert d’un passager.",
+        "Les secondes du circuit ne mesurent pas la durée d’un tunnel en campagne."
+      ]
+    },
+    {
+      "id": "SYS10-PROFILE-03",
+      "title": "Skimmer d’expédition avec panne conservée",
+      "provenance": "original-game-design",
+      "kind": "surface-machine",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/mobility/catalogue.ts",
+          "symbol": "SAND_SKIMMER_MODEL",
+          "limitation": "Modèle original ; dimensions et passager du catalogue non qualifiés comme géométrie jouable."
+        },
+        {
+          "path": "app/game/systems/mobility/ledger.ts",
+          "symbol": "mobilitySandSkimmerProof",
+          "limitation": "Remise sur preuve desert-sandmaw et trophée ; le reçu ne transporte pas la coque."
+        },
+        {
+          "path": "app/game/systems/mobility/course.ts",
+          "symbol": "stepMobilityCourse",
+          "limitation": "Énergie, chauffe, charge et impacts locaux ; ni fuel orbital ni avarie de campagne persistante."
+        },
+        {
+          "path": "app/game/systems/mobility/workshop.ts",
+          "symbol": "mobilityUpgradePreview",
+          "limitation": "Aperçu de devis recalculé par actMobility ; aucun paiement ni réparation produit par affichage."
+        }
+      ],
+      "acquisitionRoutes": [
+        "Remise native après preuve de la Matriarche de Serekh-9, permis et rang requis ; conservation du trophée.",
+        "Pas de vente générique du Skimmer : shopEnabled ne l’autorise pas.",
+        "Expédition distante, stationnement durable et remorquage décrits ici restent à raccorder."
+      ],
+      "operatingEnvelope": [
+        {
+          "id": "yard-unloaded-speed",
+          "unit": "u/s",
+          "value": 116,
+          "min": 116,
+          "max": 116,
+          "status": "proposed-untested",
+          "basis": "35 + 9 × note speed 9, modules nuls, état100, charge0 ; unité de scène, pas m/s."
+        },
+        {
+          "id": "yard-nominal-capacity",
+          "unit": "kg de simulation",
+          "value": 100,
+          "min": 100,
+          "max": 100,
+          "status": "proposed-untested",
+          "basis": "25 × cargo4 sans module ; borne de simulation, capacité structurelle réelle encore non qualifiée."
+        },
+        {
+          "id": "proposed-passenger-seats",
+          "unit": "place",
+          "value": 1,
+          "min": 0,
+          "max": 1,
+          "status": "proposed-untested",
+          "basis": "Le catalogue propose un passager compact ; admission bloquée tant que son gabarit et son siège ne sont pas qualifiés."
+        },
+        {
+          "id": "equipped-width",
+          "unit": "m",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Largeur utile avec voiles et charge à mesurer ; dimensions 5,4 × 2,4 × 1,1 m restent une intention du catalogue."
+        },
+        {
+          "id": "loaded-turn-radius",
+          "unit": "m",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Rayon dynamique à mesurer selon charge et état."
+        },
+        {
+          "id": "range-under-load",
+          "unit": "m",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "La jauge energy en points ne démontre ni autonomie métrique ni réservoir en litres."
+        },
+        {
+          "id": "tow-rated-force",
+          "unit": "N",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Capacité de remorquage et résistance des ancrages non produites."
+        }
+      ],
+      "compatibility": {
+        "rider": [
+          "Pilote admis par permis et rang ; passager avec siège/attaches qualifiés séparément.",
+          "Arme ou paquetage ne doit pas traverser la coque en virage."
+        ],
+        "terrain": [
+          "Dunes et vent latéral de la piste native ; roche ralentie.",
+          "Route, refuge et aire de demi-tour testés avec voile et fret, sans réduire la silhouette."
+        ],
+        "transport": [
+          "Coque, occupants et fret possèdent des reçus distincts.",
+          "Remorque ou cale admise seulement après rampe, masse, arrimage et réception."
+        ],
+        "care": [
+          "Énergie, chaleur, condition et modules ; aucun BOND.",
+          "Réparation mécanique et recharge séparées ; garage sans restauration gratuite."
+        ]
+      },
+      "initialStateId": "unacquired",
+      "states": [
+        {
+          "id": "unacquired",
+          "meaning": "Skimmer non remis.",
+          "transitions": [
+            {
+              "to": "at-garage",
+              "condition": "Preuve native et remise confirmées.",
+              "effects": [
+                "Lier reçu de quête et état de coque."
+              ]
+            },
+            {
+              "to": "closed-unacquired",
+              "condition": "Voie non obtenue ou abandonnée.",
+              "effects": [
+                "Aucun achat de substitution."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "at-garage",
+          "meaning": "Coque reçue au garage identifié.",
+          "transitions": [
+            {
+              "to": "ready",
+              "condition": "Permis, état, énergie et charge compatibles.",
+              "effects": [
+                "Réserver coque, pilote et consommables."
+              ]
+            },
+            {
+              "to": "retired",
+              "condition": "Retrait du service confirmé.",
+              "effects": [
+                "Conserver propriété et historique."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "meaning": "Engin préparé, encore au départ.",
+          "transitions": [
+            {
+              "to": "deployed",
+              "condition": "Franchissement réel du départ.",
+              "effects": [
+                "Transférer position et charge autorisées."
+              ]
+            },
+            {
+              "to": "at-garage",
+              "condition": "Départ annulé avant transfert.",
+              "effects": [
+                "Libérer réservations non dépensées."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "deployed",
+          "meaning": "Engin conduit dans la région.",
+          "transitions": [
+            {
+              "to": "parked-field",
+              "condition": "Arrêt sûr choisi.",
+              "effects": [
+                "Conserver emplacement, usure et réserve."
+              ]
+            },
+            {
+              "to": "disabled",
+              "condition": "Panne ou dommages empêchent la conduite.",
+              "effects": [
+                "Immobiliser sans crédit de mission."
+              ]
+            },
+            {
+              "to": "at-garage",
+              "condition": "Retour physique et réception durable.",
+              "effects": [
+                "Conserver énergie et usure."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "parked-field",
+          "meaning": "Coque laissée sur place.",
+          "transitions": [
+            {
+              "to": "deployed",
+              "condition": "Pilote rejoint et départ redevenu valide.",
+              "effects": [
+                "Repartir du même emplacement."
+              ]
+            },
+            {
+              "to": "disabled",
+              "condition": "Avarie établie par événement qualifié.",
+              "effects": [
+                "Conserver fret et état réel."
+              ]
+            },
+            {
+              "to": "tow-reserved",
+              "condition": "Récupération commandée avec remorque compatible.",
+              "effects": [
+                "Réserver service et devis."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "disabled",
+          "meaning": "Coque immobilisée, pas forcément détruite.",
+          "transitions": [
+            {
+              "to": "deployed",
+              "condition": "Réparation de terrain et essai réel réussis ; énergie suffisante, pilote présent, droits, charge, arrimage et route revalidés.",
+              "effects": [
+                "Consommer uniquement pièces utilisées.",
+                "Ne pas traiter la réparation comme une recharge, une arrivée ou un nouveau droit."
+              ]
+            },
+            {
+              "to": "tow-reserved",
+              "condition": "Remorquage compatible accepté.",
+              "effects": [
+                "Conserver paiement et origine du service."
+              ]
+            },
+            {
+              "to": "wreck",
+              "condition": "Irréparabilité constatée selon politique et dommages qualifiés.",
+              "effects": [
+                "Archiver diagnostic, occupants déjà traités séparément."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tow-reserved",
+          "meaning": "Service préparé sans déplacement encore prouvé.",
+          "transitions": [
+            {
+              "to": "in-tow",
+              "condition": "Attelage, charge et départ physiquement confirmés.",
+              "effects": [
+                "Déplacer le même engin."
+              ]
+            },
+            {
+              "to": "disabled",
+              "condition": "Service indisponible avant départ.",
+              "effects": [
+                "Lever réservation selon contrat sans inventer remboursement après livraison."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "in-tow",
+          "meaning": "Coque et fret en récupération.",
+          "transitions": [
+            {
+              "to": "at-garage",
+              "condition": "Réception garage confirmée.",
+              "effects": [
+                "Clore facture sans réparer ni recharger."
+              ]
+            },
+            {
+              "to": "disabled",
+              "condition": "Remorquage interrompu.",
+              "effects": [
+                "Enregistrer lieu atteint et nouvelle reprise."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wreck",
+          "meaning": "Épave localisée, objets récupérables distincts.",
+          "transitions": [
+            {
+              "to": "wreck-closed",
+              "condition": "Récupération, cession ou abandon explicite documenté.",
+              "effects": [
+                "Fermer le droit de conduite et conserver les preuves."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "closed-unacquired",
+          "meaning": "Aucun engin acquis.",
+          "transitions": []
+        },
+        {
+          "id": "retired",
+          "meaning": "Coque sortie du service sans effacement.",
+          "transitions": []
+        },
+        {
+          "id": "wreck-closed",
+          "meaning": "Sort de l’épave clos, identité non réutilisable.",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "closed-unacquired",
+        "retired",
+        "wreck-closed"
+      ],
+      "invariants": [
+        "Une identité active possède une seule position autoritaire ; le catalogue ne crée aucun individu.",
+        "Propriétaire, droit d’usage, affectation, disponibilité et position sont indépendants.",
+        "Le destinataire confirme la réception avant clôture de la source ; une écriture refusée conserve la réservation.",
+        "Aucune guérison, recharge, récompense ou réattribution produite par une consultation ou un rechargement.",
+        "La condition0 et le bouton recover du circuit ne prouvent pas une épave territoriale.",
+        "Un passager admis ne remplace jamais le pilote ni une attache de fret.",
+        "La machine n’hérite ni BOND, ni faim, ni soins biologiques."
+      ]
+    },
+    {
+      "id": "SYS10-PROFILE-04",
+      "title": "Porteur de fret avec restitution et réception",
+      "provenance": "original-game-design",
+      "kind": "utility-cargo-machine",
+      "sourceBindings": [
+        {
+          "path": "app/game/systems/mobility/catalogue.ts",
+          "symbol": "TROPHY_CARRIER_MODEL",
+          "limitation": "Transport utilitaire original ; capacité générique, autonomie et suivi automatique ne prouvent pas leur production en campagne."
+        },
+        {
+          "path": "app/game/systems/mobility/ledger.ts",
+          "symbol": "mobilityTrophyHallOffer",
+          "limitation": "Agrandissement personnel à120 Marques avec trophée exposé et preuve ; prêt de convoi distinct."
+        },
+        {
+          "path": "app/game/systems/mobility/course.ts",
+          "symbol": "mobilityCourseLayout",
+          "limitation": "trophy-convoy utilise un coffre75kg et retour au sas ; aucun transport de malade ou animal certifié."
+        }
+      ],
+      "acquisitionRoutes": [
+        "Prêt natif du clan pour trophy-convoy avec trophée exposé admissible ; droit limité à la sortie.",
+        "Porteur personnel remis par agrandissement de la Salle des trophées, présence au poste et paiement natif120 Marques.",
+        "Transport d’animal blessé, occupant ou épave exclu sans adaptation mesurée et contrat distinct."
+      ],
+      "operatingEnvelope": [
+        {
+          "id": "native-refit-quote",
+          "unit": "Marques",
+          "value": 120,
+          "min": 120,
+          "max": 120,
+          "status": "proposed-untested",
+          "basis": "TROPHY_HALL_REFIT_MARKS ; achat de service et remise conditionnels, pas tarif universel de porteur."
+        },
+        {
+          "id": "native-convoy-load",
+          "unit": "kg de simulation",
+          "value": 75,
+          "min": 75,
+          "max": 75,
+          "status": "proposed-untested",
+          "basis": "Coffre du circuit trophy-convoy ; ne certifie pas les charges nouvelles."
+        },
+        {
+          "id": "yard-nominal-capacity",
+          "unit": "kg de simulation",
+          "value": 225,
+          "min": 225,
+          "max": 225,
+          "status": "proposed-untested",
+          "basis": "25 × cargo9 sans module ; limite de gameplay actuelle, structure et ancrages à mesurer."
+        },
+        {
+          "id": "proposed-passenger-seats",
+          "unit": "place",
+          "value": 0,
+          "min": 0,
+          "max": 0,
+          "status": "proposed-untested",
+          "basis": "Aucun siège passager admis par ce profil de fret ; le pilote est un poste séparé."
+        },
+        {
+          "id": "loaded-height",
+          "unit": "m",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Hauteur du fret avec oscillation et pinces à qualifier."
+        },
+        {
+          "id": "safe-centre-of-mass-envelope",
+          "unit": "m",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Enveloppe du centre de masse par rapport aux points d’appui non mesurée."
+        },
+        {
+          "id": "restraint-rated-force",
+          "unit": "N",
+          "value": null,
+          "min": null,
+          "max": null,
+          "status": "to-measure",
+          "basis": "Résistance et nombre d’attaches compatibles avec la charge à qualifier."
+        }
+      ],
+      "compatibility": {
+        "rider": [
+          "Poste du pilote indépendant du volume de fret.",
+          "Mode autonome du catalogue à produire avant autorisation sans pilote ; ne pas assimiler aux PNJ de circuit."
+        ],
+        "terrain": [
+          "Route utilitaire complète avec porte, pente, virage, freinage et destination.",
+          "MOUNT_TRAIL indiqué dans la fiche n’autorise pas tous les sentiers des animaux."
+        ],
+        "transport": [
+          "Chaque original chargé possède origine, propriétaire, masse et reçu de dépôt.",
+          "Trophée, matériau, patient et animal gardent leurs contrats ; aucune cage universelle."
+        ],
+        "care": [
+          "Énergie, condition, fixations et réparation mécanique.",
+          "Un coffre reçu ne répare pas le porteur ; retour à l’atelier facturé séparément si nécessaire."
+        ]
+      },
+      "initialStateId": "unassigned",
+      "states": [
+        {
+          "id": "unassigned",
+          "meaning": "Aucun porteur remis à cette opération.",
+          "transitions": [
+            {
+              "to": "at-depot",
+              "condition": "Prêt autorisé ou remise personnelle confirmée.",
+              "effects": [
+                "Conserver propriétaire et portée du droit."
+              ]
+            },
+            {
+              "to": "closed-unassigned",
+              "condition": "Demande abandonnée avant remise.",
+              "effects": [
+                "Aucun engin créé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "at-depot",
+          "meaning": "Engin disponible sous son droit réel.",
+          "transitions": [
+            {
+              "to": "loading",
+              "condition": "Originaux présents, capacité et route admissibles.",
+              "effects": [
+                "Réserver engin et objets sans les dupliquer."
+              ]
+            },
+            {
+              "to": "closed-returned",
+              "condition": "Fin de prêt et réception du clan confirmées.",
+              "effects": [
+                "Clore le droit d’usage ; conserver identité du clan."
+              ]
+            },
+            {
+              "to": "retired",
+              "condition": "Porteur personnel retiré du service.",
+              "effects": [
+                "Conserver titre et historique."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "loading",
+          "meaning": "Manutention en cours au départ.",
+          "transitions": [
+            {
+              "to": "ready",
+              "condition": "Charge fixée et preuve de prise en charge confirmées.",
+              "effects": [
+                "Rendre les originaux indisponibles chez la source."
+              ]
+            },
+            {
+              "to": "at-depot",
+              "condition": "Chargement annulé avant prise en charge.",
+              "effects": [
+                "Libérer objets encore présents."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ready",
+          "meaning": "Charge vérifiée, départ réservé.",
+          "transitions": [
+            {
+              "to": "moving",
+              "condition": "Départ réel confirmé.",
+              "effects": [
+                "Déplacer porteur et originaux liés."
+              ]
+            },
+            {
+              "to": "loading",
+              "condition": "Charge ou droits modifiés avant départ.",
+              "effects": [
+                "Suspendre pour nouveau contrôle."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "moving",
+          "meaning": "Convoi en déplacement.",
+          "transitions": [
+            {
+              "to": "awaiting-receipt",
+              "condition": "Destination atteinte et déchargement possible.",
+              "effects": [
+                "Proposer réception des seuls originaux présents."
+              ]
+            },
+            {
+              "to": "disabled",
+              "condition": "Panne ou charge instable.",
+              "effects": [
+                "Immobiliser sans crédit ni livraison."
+              ]
+            },
+            {
+              "to": "parked-field",
+              "condition": "Arrêt choisi sur site.",
+              "effects": [
+                "Conserver position et gardien éventuel."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "parked-field",
+          "meaning": "Engin et fret restent sur site.",
+          "transitions": [
+            {
+              "to": "moving",
+              "condition": "Pilote présent et conditions valides.",
+              "effects": [
+                "Reprendre depuis position réelle."
+              ]
+            },
+            {
+              "to": "disabled",
+              "condition": "Avarie qualifiée.",
+              "effects": [
+                "Maintenir la garde et la disponibilité réelles."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "disabled",
+          "meaning": "Porteur immobilisé à l’aller ou au retour ; seule la charge encore réellement embarquée reste avec lui.",
+          "transitions": [
+            {
+              "to": "moving",
+              "condition": "Fret non encore livré ; réparation, arrimage et essai confirmés ; énergie suffisante, pilote présent, droits, charge et route revalidés.",
+              "effects": [
+                "Reprendre sans nouvelle copie de fret.",
+                "Ne pas traiter la réparation comme une recharge, une arrivée ou un nouveau droit."
+              ]
+            },
+            {
+              "to": "returning",
+              "condition": "Livraison et accusé du fret déjà confirmés ; réparation et essai réussis, énergie suffisante, pilote présent, droits, charge résiduelle et route de retour revalidés.",
+              "effects": [
+                "Reprendre le retour du même porteur depuis sa position réelle.",
+                "Conserver le coffre reçu à destination ; aucune nouvelle livraison."
+              ]
+            },
+            {
+              "to": "at-depot",
+              "condition": "Récupération physique au dépôt confirmée.",
+              "effects": [
+                "Conserver les dommages et seulement la charge encore réellement embarquée.",
+                "Le coffre déjà reçu reste chez son destinataire, avec son reçu de livraison clos."
+              ]
+            },
+            {
+              "to": "wreck",
+              "condition": "Engin irréparable constaté.",
+              "effects": [
+                "Dissocier survie du fret et sort de la machine."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "awaiting-receipt",
+          "meaning": "Destinataire doit reconnaître la charge.",
+          "transitions": [
+            {
+              "to": "receipt-ack-pending",
+              "condition": "Le destinataire a confirmé durablement l’effet et le reçu du fret ; l’accusé source reste à réconcilier.",
+              "effects": [
+                "Conserver le coffre à destination et indisponible chez la source.",
+                "Conserver le porteur au lieu de livraison ; aucun retour déjà annoncé."
+              ]
+            },
+            {
+              "to": "moving",
+              "condition": "Le destinataire refuse avant toute livraison définitive ; retour admis après revalidation de l’énergie, du pilote, des droits, de la charge et de la route.",
+              "effects": [
+                "Renvoyer le même original via nouveau trajet sans annuler une livraison qui aurait déjà eu lieu."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "receipt-ack-pending",
+          "meaning": "Fret reçu à destination ; source et opérateur attendent la reconnaissance du reçu.",
+          "transitions": [
+            {
+              "to": "receipt-ack-pending",
+              "condition": "Écriture, relecture ou accusé refusé ou incohérent.",
+              "effects": [
+                "Conserver la même opération et les mêmes preuves.",
+                "Laisser l’original indisponible chez la source ; aucun second coffre ni paiement."
+              ]
+            },
+            {
+              "to": "returning",
+              "condition": "Accusé durable reconnu ; énergie suffisante, pilote présent, droits, charge résiduelle et route de retour admis, départ réel du porteur confirmé.",
+              "effects": [
+                "Fermer le transfert du fret une seule fois sans déplacer le coffre reçu.",
+                "Commencer le retour physique du même porteur."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "returning",
+          "meaning": "Porteur en retour réel ; fret livré et reçu restent à destination.",
+          "transitions": [
+            {
+              "to": "at-depot",
+              "condition": "Le porteur atteint son dépôt et sa réception propre est confirmée.",
+              "effects": [
+                "Conserver usure et énergie restantes.",
+                "Rendre possible la restitution du prêt sans reprendre le coffre livré."
+              ]
+            },
+            {
+              "to": "disabled",
+              "condition": "Le retour est interrompu par une panne ou un trajet devenu impraticable.",
+              "effects": [
+                "Conserver la position atteinte et les dépenses confirmées.",
+                "Garder la livraison du coffre close et distincte de la récupération du porteur."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wreck",
+          "meaning": "Épave et charge encore embarquée localisées ; le coffre déjà reçu reste chez son destinataire, avec son reçu de livraison clos.",
+          "transitions": [
+            {
+              "to": "wreck-closed",
+              "condition": "Garde, récupération ou abandon explicitement clos.",
+              "effects": [
+                "Conserver droits des originaux et historique du service."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "closed-unassigned",
+          "meaning": "Aucun prêt ni propriété accordé.",
+          "transitions": []
+        },
+        {
+          "id": "closed-returned",
+          "meaning": "Prêt restitué, identité du clan conservée.",
+          "transitions": []
+        },
+        {
+          "id": "retired",
+          "meaning": "Porteur personnel hors service.",
+          "transitions": []
+        },
+        {
+          "id": "wreck-closed",
+          "meaning": "Épave traitée sans effacer les droits de fret.",
+          "transitions": []
+        }
+      ],
+      "terminalStates": [
+        "closed-unassigned",
+        "closed-returned",
+        "retired",
+        "wreck-closed"
+      ],
+      "invariants": [
+        "Une identité active possède une seule position autoritaire ; le catalogue ne crée aucun individu.",
+        "Propriétaire, droit d’usage, affectation, disponibilité et position sont indépendants.",
+        "Le destinataire confirme la réception avant clôture de la source ; une écriture refusée conserve la réservation.",
+        "Aucune guérison, recharge, récompense ou réattribution produite par une consultation ou un rechargement.",
+        "Prêt et agrandissement de salle ne partagent pas un titre de propriété implicite.",
+        "Réception du coffre, réception du porteur et restitution du prêt sont trois preuves distinctes.",
+        "Un objet livré reste indisponible chez la source même si l’accusé de réception échoue."
+      ]
+    }
+  ]
+}

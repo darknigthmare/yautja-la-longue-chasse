@@ -1,0 +1,903 @@
+{
+  "variant": {
+    "id": "series03-horned-respirator-bust",
+    "name": "Buste cornu à respirateur et yeux jaunes",
+    "referenceId": "series03-horned-respirator-bust-ref",
+    "description": "Buste cornu à respirateur et yeux jaunes.",
+    "fullBodySrc": "/assets/user-variants/series03-horned-respirator-bust/full.png",
+    "referenceSrc": "/assets/user-variants/series03-horned-respirator-bust-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 196.71
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 196.71
+      },
+      "head": {
+        "x": 128.0,
+        "y": 116.682
+      },
+      "armBackUpper": {
+        "x": 96.13627,
+        "y": 128.994
+      },
+      "armBackLower": {
+        "x": 80.2044,
+        "y": 170.547
+      },
+      "handBack": {
+        "x": 67.16924,
+        "y": 212.1
+      },
+      "armFrontUpper": {
+        "x": 159.86373,
+        "y": 128.994
+      },
+      "armFrontLower": {
+        "x": 175.7956,
+        "y": 170.547
+      },
+      "handFront": {
+        "x": 188.83076,
+        "y": 212.1
+      },
+      "legBackUpper": {
+        "x": 110.61978,
+        "y": 212.1
+      },
+      "legBackLower": {
+        "x": 99.03297,
+        "y": 273.66
+      },
+      "footBack": {
+        "x": 93.23957,
+        "y": 344.454
+      },
+      "legFrontUpper": {
+        "x": 145.38022,
+        "y": 212.1
+      },
+      "legFrontLower": {
+        "x": 156.96703,
+        "y": 273.66
+      },
+      "footFront": {
+        "x": 162.76043,
+        "y": 344.454
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 1104 × 828 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Buste sculpté comme référence: la couronne osseuse naturelle, les dreadlocks pâles, le respirateur, les éléments jaunes et l'écharpe sont les détails directement appuyés par l'image.; Tout le corps sous les épaules, les vêtements, avant-bras, chevilles et pieds sont reconstruits en style du jeu: ce personnage complet n'est pas certifiable 1:1 sur une seule vue de buste.; La base organique ne garde ni masque, ni dreads, ni chevillères: édition native ciblée des chevilles. Short opaque permanent. La grande couronne utilise une origine anatomique décalée de0.10 pour tête, mains et pivots.; Le seuil alpha128 supprime le voile de faible opacité de l'édition tout en conservant les surfaces et pièces isolées. Statut generated-unvalidated; silhouette et détails invisibles à revoir artistiquement.",
+    "defaultPartIds": [
+      "series03-horned-respirator-bust-head",
+      "series03-horned-respirator-bust-torso",
+      "series03-horned-respirator-bust-pelvis",
+      "series03-horned-respirator-bust-upper-arm-back",
+      "series03-horned-respirator-bust-upper-arm-front",
+      "series03-horned-respirator-bust-forearm-back",
+      "series03-horned-respirator-bust-forearm-front",
+      "series03-horned-respirator-bust-hand-back",
+      "series03-horned-respirator-bust-hand-front",
+      "series03-horned-respirator-bust-thigh-back",
+      "series03-horned-respirator-bust-thigh-front",
+      "series03-horned-respirator-bust-shin-back",
+      "series03-horned-respirator-bust-shin-front",
+      "series03-horned-respirator-bust-foot-back",
+      "series03-horned-respirator-bust-foot-front",
+      "series03-horned-respirator-bust-mask",
+      "series03-horned-respirator-bust-dreads",
+      "series03-horned-respirator-bust-neck-wrap",
+      "series03-horned-respirator-bust-belt",
+      "series03-horned-respirator-bust-loincloth",
+      "series03-horned-respirator-bust-gauntlet-back",
+      "series03-horned-respirator-bust-gauntlet-front",
+      "series03-horned-respirator-bust-foot-armor-back",
+      "series03-horned-respirator-bust-foot-armor-front"
+    ],
+    "weaponEntryIds": []
+  },
+  "parts": [
+    {
+      "id": "series03-horned-respirator-bust-head",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 83.94176,
+        "y": 25.68806,
+        "width": 87.44126,
+        "height": 101.95854
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-torso",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 85.96742,
+        "y": 106.03949,
+        "width": 83.38993,
+        "height": 105.67226
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-pelvis",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 98.79664,
+        "y": 177.95064,
+        "width": 59.08193,
+        "height": 83.05232
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-upper-arm-back",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 72.46298,
+        "y": 120.89437,
+        "width": 34.77394,
+        "height": 59.08193
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-upper-arm-front",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 149.10069,
+        "y": 121.5696,
+        "width": 34.09872,
+        "height": 58.40671
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-forearm-back",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 61.65943,
+        "y": 161.4077,
+        "width": 30.385,
+        "height": 57.39388
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-forearm-front",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 163.95558,
+        "y": 161.4077,
+        "width": 30.04738,
+        "height": 57.39388
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-hand-back",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 57.27048,
+        "y": 205.63475,
+        "width": 23.97038,
+        "height": 47.26555
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-hand-front",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 175.09674,
+        "y": 205.63475,
+        "width": 23.97038,
+        "height": 47.26555
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-thigh-back",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 88.3307,
+        "y": 198.54492,
+        "width": 28.02172,
+        "height": 86.76604
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-thigh-front",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 139.64758,
+        "y": 198.54492,
+        "width": 28.02172,
+        "height": 86.76604
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-shin-back",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 78.20237,
+        "y": 262.35341,
+        "width": 32.74827,
+        "height": 90.14215
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-shin-front",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 144.03653,
+        "y": 262.35341,
+        "width": 33.42349,
+        "height": 90.14215
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-foot-back",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 68.41165,
+        "y": 336.62784,
+        "width": 35.11155,
+        "height": 26.67127
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-foot-front",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 152.13919,
+        "y": 336.62784,
+        "width": 35.44916,
+        "height": 26.67127
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-horned-respirator-bust-mask",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "mask",
+      "name": "Respirateur argent et viseur jaune",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 104.82638,
+        "y": 85.56,
+        "width": 46.34725,
+        "height": 33.07921
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-horned-respirator-bust-dreads",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "dreads",
+      "name": "Dreadlocks pâles épaisses",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 96.13627,
+        "y": 75.3,
+        "width": 63.72746,
+        "height": 101.35701
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-horned-respirator-bust-neck-wrap",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "neck-wrap",
+      "name": "Écharpe grise plissée",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/neck-wrap.png",
+      "bone": "torso",
+      "z": 66,
+      "placement": {
+        "x": 103.37803,
+        "y": 111.21,
+        "width": 49.24395,
+        "height": 44.1277
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-horned-respirator-bust-belt",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "belt",
+      "name": "Ceinture de tissu gris",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 101.92967,
+        "y": 186.45,
+        "width": 52.14065,
+        "height": 12.87684
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-horned-respirator-bust-loincloth",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "loincloth",
+      "name": "Drapé gris extérieur",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 91.79121,
+        "y": 196.71,
+        "width": 72.41757,
+        "height": 102.52375
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-horned-respirator-bust-gauntlet-back",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "gauntlet-back",
+      "name": "Bande textile de bras gauche",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 60.65166,
+        "y": 191.58,
+        "width": 21.0011,
+        "height": 30.80161
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-horned-respirator-bust-gauntlet-front",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "gauntlet-front",
+      "name": "Bande textile de bras droit",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 174.34725,
+        "y": 191.58,
+        "width": 21.0011,
+        "height": 31.14769
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-horned-respirator-bust-foot-armor-back",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "foot-armor-back",
+      "name": "Bande de cheville gauche",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 83.10111,
+        "y": 319.83,
+        "width": 20.27692,
+        "height": 22.16315
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-horned-respirator-bust-foot-armor-front",
+      "variantId": "series03-horned-respirator-bust",
+      "slot": "foot-armor-front",
+      "name": "Bande de cheville droite",
+      "src": "/assets/user-variants/series03-horned-respirator-bust/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 152.62197,
+        "y": 319.83,
+        "width": 20.27692,
+        "height": 22.14146
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [],
+  "weaponAssets": [],
+  "verification": {
+    "id": "series03-horned-respirator-bust",
+    "sourceKitSha256": "8ccbfa04888fc7571500e576167a982b853a30a8ef7d892eaef6341251767639",
+    "equipmentSources": {},
+    "fullCrop": [
+      15,
+      4,
+      433,
+      1013
+    ],
+    "bodyCrop": [
+      447,
+      4,
+      429,
+      1013
+    ],
+    "sourceBodySize": [
+      429,
+      1013
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 9,
+    "weaponCount": 0,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/head.png",
+        "width": 259,
+        "height": 302,
+        "sha256": "65f8d9b7dc91a1d8d189eea8df48828926fc4ff68dea32d7a2f316a037590f4f",
+        "bytes": 95851,
+        "visiblePixels": 34740,
+        "transparentPixels": 43478,
+        "bounds": [
+          0,
+          0,
+          259,
+          302
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/torso.png",
+        "width": 247,
+        "height": 313,
+        "sha256": "ce5b7b23be7efd296ac13fcff210b312f36c5d9b3245a5cb3b91451f89df256e",
+        "bytes": 104979,
+        "visiblePixels": 44233,
+        "transparentPixels": 33078,
+        "bounds": [
+          0,
+          0,
+          247,
+          313
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/pelvis.png",
+        "width": 175,
+        "height": 246,
+        "sha256": "5e6d92663accb17822cd8775ed6f9e67f27d6d15543797502e1320cd3c197ba6",
+        "bytes": 46878,
+        "visiblePixels": 22308,
+        "transparentPixels": 20742,
+        "bounds": [
+          0,
+          0,
+          175,
+          246
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/upper-arm-back.png",
+        "width": 103,
+        "height": 175,
+        "sha256": "fef7e27ee804874ebd7efc5f551bf22ebeb9a336f71fb9391203467869332fe7",
+        "bytes": 19594,
+        "visiblePixels": 7350,
+        "transparentPixels": 10675,
+        "bounds": [
+          0,
+          0,
+          103,
+          175
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/upper-arm-front.png",
+        "width": 101,
+        "height": 173,
+        "sha256": "067949478194b7c12dd4f3982eb9c3d8338966f51bfeb0e813b1eb510a7d6d9a",
+        "bytes": 18179,
+        "visiblePixels": 6546,
+        "transparentPixels": 10927,
+        "bounds": [
+          0,
+          0,
+          101,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/forearm-back.png",
+        "width": 90,
+        "height": 170,
+        "sha256": "f611d48632a4a394b9b5ea7847903e735fab0b46b193ce12f73241ed631a7088",
+        "bytes": 20096,
+        "visiblePixels": 7690,
+        "transparentPixels": 7610,
+        "bounds": [
+          0,
+          0,
+          90,
+          170
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/forearm-front.png",
+        "width": 89,
+        "height": 170,
+        "sha256": "989bda442540476b32c802dab4b416228fe3173d2edf33de2609f46f57b6aa66",
+        "bytes": 19772,
+        "visiblePixels": 7413,
+        "transparentPixels": 7717,
+        "bounds": [
+          0,
+          0,
+          89,
+          170
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/hand-back.png",
+        "width": 71,
+        "height": 140,
+        "sha256": "58bf8b869e567caed85124048108e71271d7cddc330191548dd8a0b3657ce282",
+        "bytes": 16158,
+        "visiblePixels": 5656,
+        "transparentPixels": 4284,
+        "bounds": [
+          0,
+          0,
+          71,
+          140
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/hand-front.png",
+        "width": 71,
+        "height": 140,
+        "sha256": "2d903de0de7fe5f2a6c1ae9d1b1b4c260fabba7f4e2af45185d7238d7f0d8c5d",
+        "bytes": 15929,
+        "visiblePixels": 5537,
+        "transparentPixels": 4403,
+        "bounds": [
+          0,
+          0,
+          71,
+          140
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/thigh-back.png",
+        "width": 83,
+        "height": 257,
+        "sha256": "7af1269f79e3cd6327bdc486053a78feb401c708091b293d904692ce7fef7d8e",
+        "bytes": 32373,
+        "visiblePixels": 14568,
+        "transparentPixels": 6763,
+        "bounds": [
+          0,
+          0,
+          83,
+          257
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/thigh-front.png",
+        "width": 83,
+        "height": 257,
+        "sha256": "d329f0a6bf9963ed147ca2a2f73b848fcbbdd9795b842e7ef0e9b03f5a48924b",
+        "bytes": 33187,
+        "visiblePixels": 14987,
+        "transparentPixels": 6344,
+        "bounds": [
+          0,
+          0,
+          83,
+          257
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/shin-back.png",
+        "width": 97,
+        "height": 267,
+        "sha256": "49316cba67a2d114b8177bd80d4cea0a77641828230396bbd386d49beac090eb",
+        "bytes": 33672,
+        "visiblePixels": 13679,
+        "transparentPixels": 12220,
+        "bounds": [
+          0,
+          0,
+          97,
+          267
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/shin-front.png",
+        "width": 99,
+        "height": 267,
+        "sha256": "b8e04bf8d9da583e9345f445730456bda23108bc34d20f01a867c4e1d6e25d95",
+        "bytes": 33717,
+        "visiblePixels": 13666,
+        "transparentPixels": 12767,
+        "bounds": [
+          0,
+          0,
+          99,
+          267
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/foot-back.png",
+        "width": 104,
+        "height": 79,
+        "sha256": "819d8a1b3fa16175d61d2a0f8b0e82d12d122db7341c6d64602e6a58eb0f1119",
+        "bytes": 12422,
+        "visiblePixels": 4467,
+        "transparentPixels": 3749,
+        "bounds": [
+          0,
+          0,
+          104,
+          79
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/foot-front.png",
+        "width": 105,
+        "height": 79,
+        "sha256": "bea3b2d28a57acdd3df450618a23cb7be8bfca6d1e078b552015d201d461f7f5",
+        "bytes": 12652,
+        "visiblePixels": 4475,
+        "transparentPixels": 3820,
+        "bounds": [
+          0,
+          0,
+          105,
+          79
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/mask.png",
+        "width": 255,
+        "height": 182,
+        "sha256": "f91067496832ac8aa53943fafd344422740db0f12ebf556c4c1c2f45f560a126",
+        "bytes": 81027,
+        "visiblePixels": 29821,
+        "transparentPixels": 16589,
+        "bounds": [
+          0,
+          0,
+          255,
+          182
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/dreads.png",
+        "width": 315,
+        "height": 501,
+        "sha256": "cb24242bff0c40c3119c12948a36bf1f2d757dbf40eeaad0e3fda14d37ec69e8",
+        "bytes": 210877,
+        "visiblePixels": 106530,
+        "transparentPixels": 51285,
+        "bounds": [
+          0,
+          0,
+          315,
+          501
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/neck-wrap.png",
+        "width": 231,
+        "height": 207,
+        "sha256": "b1b17f97db478ce0e52418c7b48ed64e911025aa0a4c526f533a61b49567a02b",
+        "bytes": 69437,
+        "visiblePixels": 29859,
+        "transparentPixels": 17958,
+        "bounds": [
+          0,
+          0,
+          231,
+          207
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/belt.png",
+        "width": 247,
+        "height": 61,
+        "sha256": "3f9d9e7855e54816a2a27640d388cfbb57fe502310def3e91d6da5f665c610e1",
+        "bytes": 26393,
+        "visiblePixels": 12931,
+        "transparentPixels": 2136,
+        "bounds": [
+          0,
+          0,
+          247,
+          61
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/loincloth.png",
+        "width": 267,
+        "height": 378,
+        "sha256": "fc411391a16c7ff1a9cbe4711cb626ae941d1bf9d0d9dd2f0cf356dc4abe4da9",
+        "bytes": 137607,
+        "visiblePixels": 69432,
+        "transparentPixels": 31494,
+        "bounds": [
+          0,
+          0,
+          267,
+          378
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/gauntlet-back.png",
+        "width": 90,
+        "height": 132,
+        "sha256": "3ca2c683b627dc45608b79d47ee73515ffb4ac1d2618e84205d776c61b3f8efa",
+        "bytes": 22059,
+        "visiblePixels": 9423,
+        "transparentPixels": 2457,
+        "bounds": [
+          0,
+          0,
+          90,
+          132
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/gauntlet-front.png",
+        "width": 89,
+        "height": 132,
+        "sha256": "e66be138ac9f2170fa90903a58da7ad0b17b2c66fbe786b457b7029e1aa9286a",
+        "bytes": 21127,
+        "visiblePixels": 9338,
+        "transparentPixels": 2410,
+        "bounds": [
+          0,
+          0,
+          89,
+          132
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/foot-armor-back.png",
+        "width": 86,
+        "height": 94,
+        "sha256": "00c122851aae26faec311f732174b3ed1fec530e31276909fa138d92033023cb",
+        "bytes": 16350,
+        "visiblePixels": 7322,
+        "transparentPixels": 762,
+        "bounds": [
+          0,
+          0,
+          86,
+          94
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/foot-armor-front.png",
+        "width": 87,
+        "height": 95,
+        "sha256": "a0f0488b1dfcbe99ff127ad2a9a6368e79d9f74959fcc71882241543349eaaa7",
+        "bytes": 16397,
+        "visiblePixels": 7401,
+        "transparentPixels": 864,
+        "bounds": [
+          0,
+          0,
+          87,
+          95
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-horned-respirator-bust/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "0fbbee8c17a81f3951688b5acbfb4ba0883012d2ad5689be3157793a7933cb83",
+        "bytes": 878404,
+        "visiblePixels": 366612,
+        "transparentPixels": 1206252,
+        "bounds": [
+          229,
+          103,
+          796,
+          1454
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "bodyAnatomyTop": 0.1,
+    "series": "series03",
+    "sourceReferenceSha256": "c831e5a4a189e91d6670bf3c8491aed7e3e7cfe1bd296bf4da0ca6058f343067",
+    "layoutSha256": "34d7a89f4868320251774a19cfbadf30a20dec93f987568adbef7947c9afa46c",
+    "inventorySubjectSha256": "13c43d90fe8846fa1f434be6571ea6afc9b9a2bfb8c9e281d367df418b71ce64"
+  }
+}

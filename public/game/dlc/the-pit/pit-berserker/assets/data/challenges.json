@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "berserker-challenge-1",
+      "title": "Maître du camp",
+      "objective": "Remporter un match complet avec Berserker.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "berserker-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "camp",
+        "navette"
+      ],
+      "playerFighterId": "berserker",
+      "role": "play-fighter"
+    },
+    {
+      "id": "berserker-challenge-2",
+      "title": "Briser la résistance",
+      "objective": "Remporter le match complet après trois projections réussies.",
+      "kind": "throws",
+      "target": 3,
+      "cosmeticReward": "berserker-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "camp",
+        "navette"
+      ],
+      "playerFighterId": "berserker",
+      "role": "play-fighter"
+    },
+    {
+      "id": "berserker-challenge-3",
+      "title": "Aucune seconde perdue",
+      "objective": "Remporter le match entier en 80 secondes actives de simulation ou moins, toutes manches comprises.",
+      "kind": "time-limit",
+      "target": 80,
+      "cosmeticReward": "berserker-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "camp",
+        "navette"
+      ],
+      "playerFighterId": "berserker",
+      "role": "play-fighter"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "berserker-cosmetic-1",
+      "type": "title",
+      "label": "Maître de la réserve",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "berserker"
+    },
+    {
+      "id": "berserker-cosmetic-2",
+      "type": "banner",
+      "label": "Feux de Mr. Black",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "berserker"
+    },
+    {
+      "id": "berserker-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Mâchoire noire",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "berserker"
+    }
+  ]
+}

@@ -59,6 +59,7 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
+            /public/game/planets/v10/
             /app/
             /content/the-pit/les-masques-brises/
             /scripts/
@@ -69,8 +70,26 @@ jobs:
             /public/**/manifest.json
             /public/audio/
             /public/game/ship-interior/
+            /public/game/hud/field/chronometer.webp
+            /public/game/hud/field/cloak-off.webp
+            /public/game/hud/field/endurance.webp
+            /public/game/hud/field/energy.webp
+            /public/game/hud/field/integrity.webp
+            /public/game/hud/v202/objective-scanner.webp
+            /public/game/interface/v213/biomasks/jungle.webp
+            /public/game/vfx/v209/oseris-iv/ambiance.webp
+            /public/game/vfx/v209/oseris-iv/annonce-attaque.webp
+            /public/game/vfx/v209/oseris-iv/extraction.webp
+            /public/game/vfx/v209/oseris-iv/impact.webp
+            /public/game/vfx/v209/oseris-iv/mort-boss.webp
             /public/game/planet-arrival/
             /public/game/cinematics/batch-01-20261105/
+            /public/game/the-pit/campaign-rivals/
+            /public/game/interface/
+            /public/game/customisation/biomasks/rig-heads/
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

@@ -11,7 +11,7 @@ import {chromium} from "playwright-core";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
 const out=resolve(root,"outputs/gauntlet-v137-war-browser");
-const compiled=await build({absWorkingDir:root,entryPoints:["tests/browser/gauntlet-war-v137.fixture.tsx"],
+const compiled=await build({external:['/game/*'],absWorkingDir:root,entryPoints:["tests/browser/gauntlet-war-v137.fixture.tsx"],
   bundle:true,write:false,jsx:"automatic",platform:"browser",format:"iife",outfile:"war-fixture.js"});
 const script=compiled.outputFiles.find(f=>f.path.endsWith(".js"))?.contents;
 const css=compiled.outputFiles.find(f=>f.path.endsWith(".css"))?.contents;

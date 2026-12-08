@@ -1,0 +1,2 @@
+WORKFLOW LINT FILES 28
+[BABEL] Note: The code generator has deoptimised the styling of /workspace/scratch/aa39d8a4009a/yautja/app/game/GameClient.tsx as it exceeds the max of 500KB.

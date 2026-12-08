@@ -1,0 +1,577 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "sourceDelivery": {
+    "kind": "git-commit",
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "commit": "e814f6f5bd9855f59f5b08282e9a32e3fd6bdd9f",
+    "pullRequest": 257,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/e814f6f5bd9855f59f5b08282e9a32e3fd6bdd9f"
+  },
+  "sourceDocuments": [
+    {
+      "path": "app/game/data/producedArsenal.json",
+      "sha256": "f1dca99a92c331cb20834414e8c0d869c10ed39917859a77df0c484bbbc76e43",
+      "bytes": 94871
+    },
+    {
+      "path": "app/game/data/producedBodyStudies.json",
+      "sha256": "b28573ef5409bbe5bea9838dd3b64fb24fae3bbe980aefaf941f93075c91f625",
+      "bytes": 4347
+    },
+    {
+      "path": "production/produced-arsenal/lot08-generated-review.json",
+      "sha256": "e1b2d71ec771d5b0a3852078cb28d02cde0dc54b7330e8b29a9a052b315d7183",
+      "bytes": 9166
+    },
+    {
+      "path": "production/customisation-lot08/body-art-review.json",
+      "sha256": "abed609bff5ecbfd292788d2bd77498415f62318d3baf134b2c339693addecb0",
+      "bytes": 4809
+    },
+    {
+      "path": "production/customisation-lot08/city-hand-open-r2-review.json",
+      "sha256": "555864c865eef4523e35ce3a364a1ab20809b43fa52b5ed91242da23026f240f",
+      "bytes": 5189
+    }
+  ],
+  "summary": {
+    "selectedPngs": 5,
+    "nativeBytes": 6939935,
+    "equipmentSources": 3,
+    "equippedBodyStudies": 1,
+    "clothedWorkingTemplates": 1,
+    "alreadyPublishedInGitHub": true,
+    "archiveImported": false,
+    "gameplayMergedFromPr257": false,
+    "lot07SelectionsUnchanged": 88
+  },
+  "selected": [
+    {
+      "id": "warrior-flail-neca-r2",
+      "publishedPath": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "sourceGitBlob": "30f48d1853390844b5e7eb5b2560b9a85fce6a59",
+      "sha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+      "bytes": 1310970,
+      "source": {
+        "id": "warrior-flail-neca-r2",
+        "src": "/assets/produced-arsenal/warrior-flail-neca-r2.png",
+        "width": 1024,
+        "height": 1536,
+        "bounds": {
+          "x": 106,
+          "y": 61,
+          "width": 782,
+          "height": 1421
+        },
+        "pivot": {
+          "x": 808,
+          "y": 1210
+        },
+        "pivotStatus": "model-assisted-candidate-grip",
+        "registration": {
+          "anchor": "hand-grip",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 155,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        },
+        "sha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+        "bytes": 1310970,
+        "referenceIds": [
+          "arme-necaother-warrior-fleau-et-hache-neca"
+        ],
+        "sourceUrls": [
+          "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/"
+        ],
+        "revisionOf": null,
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "review": {
+        "id": "warrior-flail-neca-r2",
+        "targetEntryId": "warrior-flail-neca",
+        "labelFr": "Warrior — fléau NECA",
+        "assetPath": "public/assets/produced-arsenal/warrior-flail-neca-r2.png",
+        "sha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+        "bytes": 1310970,
+        "dimensions": [
+          1024,
+          1536
+        ],
+        "mode": "RGBA",
+        "transparentBackgroundRequested": true,
+        "alpha": {
+          "min": 0,
+          "max": 254,
+          "zeroPixels": 1380644,
+          "partialPixels": 192220,
+          "opaquePixels": 0,
+          "visibleBBoxAt128": [
+            106,
+            61,
+            888,
+            1482
+          ],
+          "nonzeroBBox": [
+            25,
+            55,
+            962,
+            1526
+          ]
+        },
+        "referenceId": "arme-necaother-warrior-fleau-et-hache-neca",
+        "referenceSource": "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/",
+        "referenceImageUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2022/01/Warrior-Predator-scaled.jpg",
+        "referenceSha256": "f5df18e6b053426b35fefcd0892684471d115352b1c1de413205303fd3b770e9",
+        "prompt": "Use case: background-extraction. Asset: one high-resolution customisation sprite. The first input is an official NECA photographic reference. Reproduce ONLY the specified isolated toy accessory, closely preserving the exact visible silhouette, orientation, proportions, relief patterns and painted colors. One complete component, no figure or neighboring accessory, no labels. TRUE transparent alpha background and openings, crisp edges, soft neutral light, full tip-to-tip framing with generous transparent margins. Do not redesign, simplify, invent hidden surfaces or add effects. Target ONLY the complete articulated FLAIL isolated at the far LEFT of the central figure, between the detached hands above and the collapsed spear below. Copy the full continuous curved accessory: large spiked dark metal head at upper LEFT, its smaller angular spiked connecting segments following the exact downward curve to the RIGHT, short silver connecting links, then the narrow vertically hanging ribbed bronze-and-gray handle with its pointed lower cap. Retain the photographed arrangement, size progression and link spacing. Do not straighten it, add extra segments or substitute a simple chain.",
+        "retry": {
+          "priorResult": "moderation_blocked, output stage, illicit category",
+          "priorRequestId": "a347c9e9-7ab9-41fa-8330-98adc2cca0f8",
+          "currentAttemptCount": 1,
+          "promptChanged": false,
+          "sameReference": true,
+          "currentResult": "generated"
+        },
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "review": {
+          "method": "model-assisted-reference-comparison",
+          "oneToOneCertified": false,
+          "humanArtValidated": false,
+          "referenceLimitsFr": [
+            "Une seule face visible ; revers, épaisseur réelle et montage au poignet non établis.",
+            "Accessoire du produit NECA ; présence dans le film non établie par cette référence."
+          ],
+          "observationsFr": [
+            "L'image contient une seule arme complète, sans figurine, décor ni accessoire voisin.",
+            "La grosse tête à pointes, les quatre éléments de transition, les courts raccords argentés et la poignée verticale cuivrée sont conservés dans le même ordre.",
+            "La courbe générale et l'allure de la poignée correspondent à la photographie ; les gravures, l'épaisseur des raccords et la largeur des segments présentent des variations génératives.",
+            "Transparence réelle vérifiée. Un halo périphérique très faible (alpha inférieur à 8) reste présent. Les pixels de l'objet atteignent 254/255 ; aucun fond opaque."
+          ],
+          "candidateGripPivotNormalized": [
+            0.789,
+            0.788
+          ],
+          "pivotStatus": "candidate-not-calibrated-in-game"
+        }
+      }
+    },
+    {
+      "id": "feral-combistick-blade-half-neca",
+      "publishedPath": "public/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+      "sourceGitBlob": "32183dd4645d4819fb116f31ceaa3c60e5a0bfb6",
+      "sha256": "b581881cbe5c036462e6276096f67f8a54796a5242157ad562422bc43d26029b",
+      "bytes": 455221,
+      "source": {
+        "id": "feral-combistick-blade-half-neca",
+        "src": "/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+        "width": 724,
+        "height": 2172,
+        "bounds": {
+          "x": 294,
+          "y": 86,
+          "width": 121,
+          "height": 2004
+        },
+        "pivot": {
+          "x": 351,
+          "y": 1900
+        },
+        "pivotStatus": "gallery-candidate-only-not-a-complete-weapon",
+        "registration": {
+          "anchor": "companion",
+          "rigPivot": {
+            "x": 218,
+            "y": 229
+          },
+          "longSideRigPx": 105,
+          "rotationDegrees": 0,
+          "status": "working-placement"
+        },
+        "sha256": "b581881cbe5c036462e6276096f67f8a54796a5242157ad562422bc43d26029b",
+        "bytes": 455221,
+        "referenceIds": [
+          "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee"
+        ],
+        "sourceUrls": [
+          "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+        ],
+        "revisionOf": null,
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "review": {
+        "id": "feral-combistick-blade-half-neca",
+        "targetEntryId": "feral-combistick",
+        "labelFr": "Feral — moitié à lame du combistick séparé",
+        "assetPath": "public/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+        "sha256": "b581881cbe5c036462e6276096f67f8a54796a5242157ad562422bc43d26029b",
+        "bytes": 455221,
+        "dimensions": [
+          724,
+          2172
+        ],
+        "mode": "RGBA",
+        "transparentBackgroundRequested": true,
+        "alpha": {
+          "min": 0,
+          "max": 255,
+          "zeroPixels": 1413485,
+          "partialPixels": 158847,
+          "opaquePixels": 196,
+          "visibleBBoxAt128": [
+            294,
+            86,
+            415,
+            2090
+          ],
+          "nonzeroBBox": [
+            33,
+            70,
+            678,
+            2140
+          ]
+        },
+        "referenceId": "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee",
+        "referenceSource": "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator",
+        "referenceSha256": "dc63f3c5785ca3c1d3ff314bf985464dcabfea4fc2b3bf1352f32b9b93b8877e",
+        "prompt": "Use case: background-extraction. Asset type: one independent high-resolution game customisation equipment sprite. Input image is an official NECA Ultimate Feral Predator accessory photograph used as a photographic reference. Reproduce ONLY the complete long BLADED HALF of the extended separable combistick shown vertically at middle LEFT of the central figure, below the two shorter curved wrist blades and to the LEFT of the separate long blunt club half. The target starts at its narrow pointed irregular silver blade tip; preserve the blade's distinctive asymmetric projections along the right edge, its smooth opposite edge, the slim long dark gunmetal shaft with recessed longitudinal panels, the short engraved reddish copper grip near the bottom, and the silver collars and slightly flared flat bottom cap. Keep the exact visible arrangement, proportions, outline, metal colors and surface relief of this ONE photographed half. Frame the whole component vertically with generous empty margins on a TRUE transparent alpha background, neutral diffuse light and crisp edges. This is a separated toy accessory half: do not join it to the neighboring club, do not invent another blade, do not extend the shaft, do not create a complete assembled spear, do not copy any hands or figure. No scene, text, label, floor shadow, glow, extra ornaments or unrelated accessories.",
+        "result": "generated",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1",
+        "grouping": "component-of-existing-model",
+        "runtimeRecommendation": {
+          "role": "alternate",
+          "state": "alternate",
+          "useAsDefaultCompleteWeapon": false
+        },
+        "review": {
+          "method": "model-assisted-reference-comparison",
+          "oneToOneCertified": false,
+          "humanArtValidated": false,
+          "referenceLimitsFr": [
+            "La source représente séparément les deux moitiés de la lance. Ce PNG ne contient que la moitié à lame, sans moitié contondante ni jonction assemblée.",
+            "Revers, épaisseur et correspondance à l'échelle avec l'état replié non établis."
+          ],
+          "observationsFr": [
+            "La pointe effilée, les trois saillies asymétriques, la longue tige sombre à panneaux et la poignée cuivre cerclée d'argent sont reconnaissables.",
+            "Le générateur accentue le grain du métal, les gravures et quelques courbes du tranchant ; la largeur de la lame et les reliefs ne sont pas certifiés à l'identique.",
+            "PNG intégral sans partie voisine. Transparence réelle ; quelques pixels périphériques de faible alpha sont éloignés de la silhouette utile."
+          ],
+          "candidateGripPivotNormalized": [
+            0.485,
+            0.875
+          ],
+          "pivotStatus": "gallery-candidate-only; not-a-complete-weapon"
+        }
+      }
+    },
+    {
+      "id": "city-hand-open-r2",
+      "publishedPath": "public/assets/produced-customisation/city-hand-open-lot08-r2.png",
+      "sourceGitBlob": "81d252ac56a2cc5a72a0efa475780ee984169a98",
+      "sha256": "dfe6c51bcbd0efed315b6d037735783cb80153e27367e1ed0b6fe7f46e353cd9",
+      "bytes": 1108352,
+      "source": {
+        "schemaVersion": "1.0",
+        "date": "2026-12-04",
+        "tool": "image_gen.imagegen",
+        "id": "city-hand-open-r2",
+        "labelFr": "City Hunter — main alternative ouverte — correction anatomique",
+        "family": "city",
+        "assetKind": "equipment",
+        "componentKind": "anatomical-hand",
+        "scope": "customisation-component",
+        "variantId": "v183-city-main-alternative-city-hunter-cinq-mains-alternatives",
+        "view": "reference-open-pose",
+        "revisionOf": "city-hand-open",
+        "sourceStatus": "generated-unvalidated",
+        "reviewStatus": "eligible-component-unfitted",
+        "fitStatus": "not-fitted",
+        "eligibleForArsenal": false,
+        "eligibleForCustomisation": true,
+        "sha256": "dfe6c51bcbd0efed315b6d037735783cb80153e27367e1ed0b6fe7f46e353cd9",
+        "gitBlobSha": "81d252ac56a2cc5a72a0efa475780ee984169a98",
+        "bytes": 1108352,
+        "width": 1199,
+        "height": 1312,
+        "mode": "RGBA",
+        "alphaMinMax": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 1169490,
+        "alphaPartialPixels": 402992,
+        "alphaOpaquePixels": 606,
+        "bboxAlphaNonzero": [
+          74,
+          21,
+          1144,
+          1272
+        ],
+        "bboxAlpha128": [
+          194,
+          94,
+          939,
+          1194
+        ],
+        "candidateWristPivotNormalized": [
+          0.502,
+          0.89
+        ],
+        "pivotStatus": "candidate-not-rig-validated",
+        "referenceSource": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+        "referenceMode": "targeted-quality-edit-with-original-photo",
+        "inputs": [
+          {
+            "role": "generated-edit-target-rejected-six-digits",
+            "sha256": "123ff8ae6715ad99de818a11b2421331d1aebdaa38d27235a8aadaaba0f84691"
+          },
+          {
+            "role": "photographic-reference"
+          }
+        ],
+        "prompt": "Use case: precise-object-edit. Edit input image 1, the isolated City Hunter toy hand sprite. Input image 2 is the official accessory reference sheet; use ONLY the LOWEST OPEN HAND of the three separate hand examples at right-center, directly above the little blue-grey device and left of the skull-and-spine accessory. Make one targeted anatomy correction to input 1: the generated hand currently has SIX clawed digits. It must have exactly FIVE digits total: ONE thumb and FOUR fingers. Remove ONLY the extra long upright finger on the left between the low left-pointing thumb and the tallest central finger. Preserve that existing low left-pointing thumb and the four remaining upright fingers, their orientation, claw shapes and relative proportions. Close the small local gap at the base naturally and remove the corresponding extra metallic knuckle stud so there is no ghost stump, duplicated claw, sixth digit or unrelated new detail. Preserve the existing open pose, orange-brown mottled reptilian skin, dark scaly markings, silver knuckle studs, short ornate brown wrist cuff, materials, neutral light and isolated component framing. Use the reference to maintain the characteristic five-digit hand silhouette. Do not copy the figure, its attached hands, the neighboring gripping hands or any accessory. Keep a TRUE transparent alpha background and clear transparent spaces between all five digits, with comfortable margins. One complete modular toy hand component only, no arm, weapon, label, scene, shadow or added ornament. This is a local correction of an extra digit, not a redesign.",
+        "startedUtc": "2026-12-04T14:59:38.830Z",
+        "completedUtc": "2026-12-04T15:00:30.532Z",
+        "reviewFr": [
+          "Cinq extrémités griffues indépendantes visibles : un pouce sur la gauche basse et quatre doigts dressés. Quatre plots métalliques sont visibles aux articulations des doigts.",
+          "L’erreur de six doigts est corrigée. La peau orange/noire et la manchette ornée courte sont conservées.",
+          "L’édition a aussi réarrangé légèrement les doigts ; elle ne constitue pas une conservation pixel à pixel de la première génération.",
+          "Composant candidat de personnalisation uniquement. Côté anatomique, verso, raccord au poignet d’un corps, ordre de superposition et échelle du rig ne sont pas validés.",
+          "La pose et les textures restent réinterprétées par rapport à la petite photographie. Ne pas annoncer une correspondance 1:1.",
+          "Le PNG natif est conservé sans traitement logiciel, redimensionnement ou détourage complémentaire. Les bornes à alpha 128 sont fournies pour l’affichage, car les pixels alpha faibles élargissent fortement les bornes non nulles."
+        ]
+      },
+      "review": {
+        "schemaVersion": "1.0",
+        "date": "2026-12-04",
+        "tool": "image_gen.imagegen",
+        "id": "city-hand-open-r2",
+        "labelFr": "City Hunter — main alternative ouverte — correction anatomique",
+        "family": "city",
+        "assetKind": "equipment",
+        "componentKind": "anatomical-hand",
+        "scope": "customisation-component",
+        "variantId": "v183-city-main-alternative-city-hunter-cinq-mains-alternatives",
+        "view": "reference-open-pose",
+        "revisionOf": "city-hand-open",
+        "sourceStatus": "generated-unvalidated",
+        "reviewStatus": "eligible-component-unfitted",
+        "fitStatus": "not-fitted",
+        "eligibleForArsenal": false,
+        "eligibleForCustomisation": true,
+        "sha256": "dfe6c51bcbd0efed315b6d037735783cb80153e27367e1ed0b6fe7f46e353cd9",
+        "gitBlobSha": "81d252ac56a2cc5a72a0efa475780ee984169a98",
+        "bytes": 1108352,
+        "width": 1199,
+        "height": 1312,
+        "mode": "RGBA",
+        "alphaMinMax": [
+          0,
+          255
+        ],
+        "alphaZeroPixels": 1169490,
+        "alphaPartialPixels": 402992,
+        "alphaOpaquePixels": 606,
+        "bboxAlphaNonzero": [
+          74,
+          21,
+          1144,
+          1272
+        ],
+        "bboxAlpha128": [
+          194,
+          94,
+          939,
+          1194
+        ],
+        "candidateWristPivotNormalized": [
+          0.502,
+          0.89
+        ],
+        "pivotStatus": "candidate-not-rig-validated",
+        "referenceSource": "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter",
+        "referenceMode": "targeted-quality-edit-with-original-photo",
+        "inputs": [
+          {
+            "role": "generated-edit-target-rejected-six-digits",
+            "sha256": "123ff8ae6715ad99de818a11b2421331d1aebdaa38d27235a8aadaaba0f84691"
+          },
+          {
+            "role": "photographic-reference"
+          }
+        ],
+        "prompt": "Use case: precise-object-edit. Edit input image 1, the isolated City Hunter toy hand sprite. Input image 2 is the official accessory reference sheet; use ONLY the LOWEST OPEN HAND of the three separate hand examples at right-center, directly above the little blue-grey device and left of the skull-and-spine accessory. Make one targeted anatomy correction to input 1: the generated hand currently has SIX clawed digits. It must have exactly FIVE digits total: ONE thumb and FOUR fingers. Remove ONLY the extra long upright finger on the left between the low left-pointing thumb and the tallest central finger. Preserve that existing low left-pointing thumb and the four remaining upright fingers, their orientation, claw shapes and relative proportions. Close the small local gap at the base naturally and remove the corresponding extra metallic knuckle stud so there is no ghost stump, duplicated claw, sixth digit or unrelated new detail. Preserve the existing open pose, orange-brown mottled reptilian skin, dark scaly markings, silver knuckle studs, short ornate brown wrist cuff, materials, neutral light and isolated component framing. Use the reference to maintain the characteristic five-digit hand silhouette. Do not copy the figure, its attached hands, the neighboring gripping hands or any accessory. Keep a TRUE transparent alpha background and clear transparent spaces between all five digits, with comfortable margins. One complete modular toy hand component only, no arm, weapon, label, scene, shadow or added ornament. This is a local correction of an extra digit, not a redesign.",
+        "startedUtc": "2026-12-04T14:59:38.830Z",
+        "completedUtc": "2026-12-04T15:00:30.532Z",
+        "reviewFr": [
+          "Cinq extrémités griffues indépendantes visibles : un pouce sur la gauche basse et quatre doigts dressés. Quatre plots métalliques sont visibles aux articulations des doigts.",
+          "L’erreur de six doigts est corrigée. La peau orange/noire et la manchette ornée courte sont conservées.",
+          "L’édition a aussi réarrangé légèrement les doigts ; elle ne constitue pas une conservation pixel à pixel de la première génération.",
+          "Composant candidat de personnalisation uniquement. Côté anatomique, verso, raccord au poignet d’un corps, ordre de superposition et échelle du rig ne sont pas validés.",
+          "La pose et les textures restent réinterprétées par rapport à la petite photographie. Ne pas annoncer une correspondance 1:1.",
+          "Le PNG natif est conservé sans traitement logiciel, redimensionnement ou détourage complémentaire. Les bornes à alpha 128 sont fournies pour l’affichage, car les pixels alpha faibles élargissent fortement les bornes non nulles."
+        ]
+      }
+    },
+    {
+      "id": "elder-balanced-greyback-reference-body-lot08",
+      "publishedPath": "public/assets/produced-bodies/elder-balanced-greyback-reference-body-lot08.png",
+      "sourceGitBlob": "604423dd31065a1e7659a5e750f8773ed2a2b8e0",
+      "sha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+      "bytes": 2327667,
+      "source": {
+        "id": "elder-balanced-greyback-reference-body-lot08",
+        "studyId": "elder-greyback-reference",
+        "label": "Ancien · étude équipée Greyback",
+        "bodyMorphId": "elder",
+        "buildId": "balanced",
+        "profileIds": [],
+        "matchWithoutProfile": true,
+        "bodyRole": "equipped-study",
+        "view": "front",
+        "src": "/assets/produced-bodies/elder-balanced-greyback-reference-body-lot08.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+        "sourceUrls": [
+          "https://necaonline.com/2022/07/predator-2-7-scale-action-figure-ultimate-elder-predator/"
+        ],
+        "note": "Étude de la figurine NECA Ultimate Elder Predator. Costume asymétrique et visage âgé repris de la référence. Proportions de la tête et ornements partiellement réinterprétés ; marge inférieure courte et faibles résidus alpha près du bord.",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "review": {
+        "id": "elder-balanced-greyback-reference-body-lot08",
+        "sha256": "f0a5497143581b11d954fe500848b942de2996fe86330bcdb6949a1ff0852870",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "visibleBoundsAlpha128": [
+          104,
+          20,
+          924,
+          1523
+        ],
+        "visibleMarginsPx": {
+          "left": 104,
+          "top": 20,
+          "right": 100,
+          "bottom": 13
+        },
+        "referenceSha256": "e1ddefd3629a3148b3c38768c280aaf9b3e30dfde3715e0c2bd8568c4575b663",
+        "verdict": "retained-study",
+        "blockingIssues": [],
+        "observedFr": [
+          "Un seul personnage complet, deux bras aboutissant à deux mains et deux jambes aboutissant à deux pieds.",
+          "Aucune main, aucun pied ou membre supplémentaire manifeste. Les mains sont partiellement fermées ; le nombre exact de doigts n’est pas validé face par face.",
+          "Le sommet du crâne, les prédlocks visibles, les griffes des mains, les lames du poignet et les pieds restent dans le cadre.",
+          "Identité Greyback/Elder cohérente avec la référence : couronne gris clair, peau claire tachetée, anneaux dorés, trophées et armure asymétrique."
+        ],
+        "limitationsFr": [
+          "Étude équipée et fixe : les armes, pièces d’armure et trophées visibles sont intégrés au même PNG, pas des éléments indépendants.",
+          "Textures, volumes, expression et placement fin des ornements sont réinterprétés ; fidélité 1:1 non certifiée.",
+          "Marges visibles haut/bas étroites (20 px et 13 px à alpha ≥ 128), sans coupe constatée.",
+          "Aucun contrôle de rig, de masque d’occlusion ou de raccord entre vues."
+        ]
+      }
+    },
+    {
+      "id": "super-balanced-neutral-working-template-front-lot08",
+      "publishedPath": "public/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+      "sourceGitBlob": "27f76aec3b08e5016cf68dbc58a75ce38c5a3fc6",
+      "sha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+      "bytes": 1737725,
+      "source": {
+        "id": "super-balanced-neutral-working-template-front-lot08",
+        "studyId": "super-balanced-training",
+        "label": "Super Predator · gabarit athlétique d’entraînement",
+        "bodyMorphId": "super",
+        "buildId": "balanced",
+        "profileIds": [],
+        "matchWithoutProfile": true,
+        "bodyRole": "neutral-working-template",
+        "view": "front",
+        "src": "/assets/produced-bodies/super-balanced-neutral-working-template-front-lot08.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+        "sourceUrls": [
+          "https://necaonline.com/2011/03/predators-7-action-figure-series-2-assortment/"
+        ],
+        "note": "Silhouette de travail guidée par la figurine Berserker NECA Series 2. Tenue anthracite originale et pose frontale créée pour l’entraînement. Référence de groupe de faible résolution ; crâne et quatre mandibules conservés, sans mesure canonique des proportions. Ce gabarit habillé ne constitue pas un costume du film.",
+        "artStatus": "generated-unvalidated",
+        "canonicalFidelity": "not-certified-1-to-1"
+      },
+      "review": {
+        "id": "super-balanced-neutral-working-template-front-lot08",
+        "sha256": "6908ef93116214d2356eb26440b5f694aab88a248cf5acd7b76f278de94638c4",
+        "width": 1024,
+        "height": 1536,
+        "mode": "RGBA",
+        "alphaRange": [
+          0,
+          254
+        ],
+        "visibleBoundsAlpha128": [
+          205,
+          11,
+          819,
+          1525
+        ],
+        "visibleMarginsPx": {
+          "left": 205,
+          "top": 11,
+          "right": 205,
+          "bottom": 11
+        },
+        "referenceSha256": "7bf3f5b5aa73f5333c88fcbf2a45faf95e644fc951ab5dca9fcb5293a79192fd",
+        "verdict": "retained-study",
+        "blockingIssues": [],
+        "observedFr": [
+          "Un seul personnage complet, deux bras aboutissant à deux mains et deux jambes aboutissant à deux pieds.",
+          "Aucun membre ou extrémité manifestement surnuméraire. Les mains griffues sont symétriques et partiellement recourbées, sans duplication évidente.",
+          "Crâne, prédlocks visibles et pieds complets dans le cadre.",
+          "Identité visuelle cohérente avec le Super Predator non masqué rouge/gris situé à gauche de la photographie de groupe : couronne rouge/grise, yeux sombres, quatre mandibules externes et prédlocks noirs."
+        ],
+        "limitationsFr": [
+          "La tenue anthracite est une adaptation originale de production annoncée ; elle ne figure pas sur la référence NECA.",
+          "Le vêtement cache la morphologie du torse et des jambes ; cette étude ne valide pas les proportions anatomiques sous-jacentes.",
+          "La petite photographie de groupe ne permet pas de confirmer tous les doigts, orteils, motifs et détails de visage à l’identique.",
+          "Marges visibles haut/bas étroites (11 px chacune à alpha ≥ 128), sans coupe constatée.",
+          "Étude frontale fixe, non certifiée 1:1 et sans validation de rig ni autres angles."
+        ]
+      }
+    }
+  ],
+  "overlapWithLot07": {
+    "arsenalPngsIdentical": 49,
+    "equippedBodiesIdentical": 2,
+    "duplicatePngsCopied": 0
+  },
+  "excluded": [
+    {
+      "id": "city-hand-open",
+      "sha256": "123ff8ae6715ad99de818a11b2421331d1aebdaa38d27235a8aadaaba0f84691",
+      "reason": "Producer rejected the six-digit first image; only the published five-digit R2 is retained.",
+      "presentInLot07": false,
+      "retainedReplacement": "city-hand-open-r2"
+    }
+  ],
+  "deferred": [
+    "LOT09 is an uncommitted concurrent working delivery and is outside this pinned source snapshot.",
+    "The Hornhead revision request produced no replacement PNG; the LOT07 selected sword remains unchanged."
+  ],
+  "imageEdits": false,
+  "originalPublishedPathsPreserved": true,
+  "originalGitBlobsReused": true
+}

@@ -1,0 +1,14 @@
+✔ Ursa uses the already integrated native candidate and exactly its two existing references (16.351314ms)
+✔ Oni and Warlord keep the exact historical descriptors, pixels and provenance fallback (4.770523ms)
+✔ the prepared KOK reader preserves every native animation and the delivered source script (147.528719ms)
+✔ the Ursa adapter is scoped to the authored KOK profile contract and fails on a changed contract (4.633206ms)
+✔ Harrigan Codex descriptor matches the native candidate and its single film reference without inventing a Git revision (13.485148ms)
+✔ the prepared P2 reader adds Harrigan only as a Codex source while all native and recovered art remains unchanged (41.116811ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.420946

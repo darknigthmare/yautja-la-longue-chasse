@@ -1,0 +1,290 @@
+[
+  {
+    "event": "INSERT-01",
+    "title": "Insertion clandestine",
+    "human": "h01",
+    "predator": "p01",
+    "canon": "mixed",
+    "humanTarget": "r02",
+    "predatorTarget": "r03"
+  },
+  {
+    "event": "WRECK-01",
+    "title": "Approche de l’épave",
+    "human": "h02",
+    "predator": "p02",
+    "canon": "mixed",
+    "humanTarget": "r08",
+    "predatorTarget": "r09"
+  },
+  {
+    "event": "WRECK-02",
+    "title": "Lecture du crash",
+    "human": "h03",
+    "predator": "p03",
+    "canon": "mixed",
+    "humanTarget": "r11",
+    "predatorTarget": "r11"
+  },
+  {
+    "event": "TRACK-01",
+    "title": "Six Américains",
+    "human": "h04",
+    "predator": "p04",
+    "canon": "mixed",
+    "humanTarget": "r14",
+    "predatorTarget": "r14"
+  },
+  {
+    "event": "TRACK-02",
+    "title": "Guérilleros et captifs",
+    "human": "h05",
+    "predator": "p05",
+    "canon": "mixed",
+    "humanTarget": "r18",
+    "predatorTarget": "r18"
+  },
+  {
+    "event": "BORDER-01",
+    "title": "Patrouille périphérique",
+    "human": "h06",
+    "predator": "p06",
+    "canon": "original",
+    "humanTarget": "r21",
+    "predatorTarget": "r21"
+  },
+  {
+    "event": "BORDER-02",
+    "title": "Camp hors de portée",
+    "human": "h07",
+    "predator": "p07",
+    "canon": "mixed",
+    "humanTarget": "r24",
+    "predatorTarget": "r24"
+  },
+  {
+    "event": "HUNT-01",
+    "title": "Silence dans les arbres",
+    "human": "h08",
+    "predator": "p08",
+    "canon": "original",
+    "humanTarget": "r27",
+    "predatorTarget": "r27"
+  },
+  {
+    "event": "HUNT-02",
+    "title": "Réfraction impossible",
+    "human": "h09",
+    "predator": "p09",
+    "canon": "original",
+    "humanTarget": "r30",
+    "predatorTarget": "r30"
+  },
+  {
+    "event": "RIVER-01",
+    "title": "Gué chaud",
+    "human": "h10",
+    "predator": "p10",
+    "canon": "original",
+    "humanTarget": "r33",
+    "predatorTarget": "r33"
+  },
+  {
+    "event": "CONTACT-01",
+    "title": "Première pression",
+    "human": "h11",
+    "predator": "p11",
+    "canon": "mixed",
+    "humanTarget": "r36",
+    "predatorTarget": "r36"
+  },
+  {
+    "event": "CONTACT-02",
+    "title": "Feu dans tous les axes",
+    "human": "h12",
+    "predator": "p12",
+    "canon": "canon-lock",
+    "humanTarget": "r41",
+    "predatorTarget": "r41"
+  },
+  {
+    "event": "TRACE-01",
+    "title": "Aucune piste",
+    "human": "h13",
+    "predator": "p13",
+    "canon": "canon-lock",
+    "humanTarget": "r44",
+    "predatorTarget": "r44"
+  },
+  {
+    "event": "MISSING-01",
+    "title": "Sparrow disparaît",
+    "human": "h14",
+    "predator": "p14",
+    "canon": "mixed",
+    "humanTarget": "r47",
+    "predatorTarget": "r49"
+  },
+  {
+    "event": "CANOPY-01",
+    "title": "Première prise",
+    "human": "h15",
+    "predator": "p15",
+    "canon": "original",
+    "humanTarget": "r48",
+    "predatorTarget": "r52"
+  },
+  {
+    "event": "RADIO-01",
+    "title": "Transmission condamnée",
+    "human": "h16",
+    "predator": "p16",
+    "canon": "original",
+    "humanTarget": "r76",
+    "predatorTarget": "r75"
+  },
+  {
+    "event": "MISSING-02",
+    "title": "Wire disparaît",
+    "human": "h17",
+    "predator": "p17",
+    "canon": "mixed",
+    "humanTarget": "r78",
+    "predatorTarget": "r78"
+  },
+  {
+    "event": "SPIRAL-01",
+    "title": "Contre-pistage",
+    "human": "h18",
+    "predator": "p18",
+    "canon": "original",
+    "humanTarget": "r81",
+    "predatorTarget": "r81"
+  },
+  {
+    "event": "SPIRAL-02",
+    "title": "Spirale de chasse",
+    "human": "h19",
+    "predator": "p19",
+    "canon": "original",
+    "humanTarget": "r84",
+    "predatorTarget": "r84"
+  },
+  {
+    "event": "WOUND-01",
+    "title": "Triage sous pression",
+    "human": "h20",
+    "predator": "p20",
+    "canon": "original",
+    "humanTarget": "r87",
+    "predatorTarget": "r87"
+  },
+  {
+    "event": "MISSING-03",
+    "title": "Doc disparaît",
+    "human": "h21",
+    "predator": "p21",
+    "canon": "mixed",
+    "humanTarget": "r90",
+    "predatorTarget": "r90"
+  },
+  {
+    "event": "MOBILE-01",
+    "title": "Repli par bonds",
+    "human": "h22",
+    "predator": "p22",
+    "canon": "original",
+    "humanTarget": "r93",
+    "predatorTarget": "r93"
+  },
+  {
+    "event": "ECHO-01",
+    "title": "Couloir des échos",
+    "human": "h23",
+    "predator": "p23",
+    "canon": "original",
+    "humanTarget": "r99",
+    "predatorTarget": "r99"
+  },
+  {
+    "event": "ECHO-02",
+    "title": "Axe fantôme",
+    "human": "h24",
+    "predator": "p24",
+    "canon": "original",
+    "humanTarget": "r102",
+    "predatorTarget": "r102"
+  },
+  {
+    "event": "RAIN-01",
+    "title": "Pluie chaude",
+    "human": "h25",
+    "predator": "p25",
+    "canon": "original",
+    "humanTarget": "r105",
+    "predatorTarget": "r105"
+  },
+  {
+    "event": "RAIN-02",
+    "title": "Regroupement sous pluie",
+    "human": "h26",
+    "predator": "p26",
+    "canon": "original",
+    "humanTarget": "r108",
+    "predatorTarget": "r108"
+  },
+  {
+    "event": "RING-01",
+    "title": "Anneau de rabattage",
+    "human": "h27",
+    "predator": "p27",
+    "canon": "original",
+    "humanTarget": "r111",
+    "predatorTarget": "r111"
+  },
+  {
+    "event": "RING-02",
+    "title": "Dernier regroupement",
+    "human": "h28",
+    "predator": "p28",
+    "canon": "original",
+    "humanTarget": "r114",
+    "predatorTarget": "r114"
+  },
+  {
+    "event": "LAST-01",
+    "title": "Mace et Rook",
+    "human": "h29",
+    "predator": "p29",
+    "canon": "mixed",
+    "humanTarget": "r59",
+    "predatorTarget": "r59"
+  },
+  {
+    "event": "LAST-02",
+    "title": "Hopper",
+    "human": "h30",
+    "predator": "p30",
+    "canon": "canon-lock",
+    "humanTarget": "r65",
+    "predatorTarget": "r65"
+  },
+  {
+    "event": "STAGE-01",
+    "title": "Préparer le tableau",
+    "human": "h31",
+    "predator": "p31",
+    "canon": "mixed",
+    "humanTarget": "r67",
+    "predatorTarget": "r67"
+  },
+  {
+    "event": "AFTERMATH",
+    "title": "Trois corps",
+    "human": "h32",
+    "predator": "p32",
+    "canon": "canon-lock",
+    "humanTarget": "r68",
+    "predatorTarget": "r68"
+  }
+]

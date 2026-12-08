@@ -1,5 +1,6 @@
 "use client";
 
+import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { ControlBindings } from "./systems/controlBindings";
 import { sampleYouthControls, YOUTH_CONTROL_ACTIONS, type YouthTouchAction } from "./systems/youthControls";
@@ -16,6 +17,7 @@ import { drawTempleActorBodiesM017, drawTempleActorsM017 } from "./templeActorsM
 import styles from "./FirstHuntSoloV70.module.css";
 
 export interface FirstHuntSoloV70Props {
+  trainingKey?: TrainingArchetypeKeyV214;
   checkpoint: unknown; bindings: ControlBindings; externallyPaused?: boolean; reducedMotion?: boolean; persistenceError?: string | null;
   soundEnabled?: boolean; masterVolume?: number; effectsVolume?: number;
   onCheckpoint(state: SoloV70State): boolean;
@@ -98,9 +100,9 @@ export default function FirstHuntSoloV70(props: FirstHuntSoloV70Props) {
   useEffect(() => {
     let active = true;
     loadTempleArtV70(Boolean(initial?.depthsM017?.extension), Boolean(initial?.depthsM017?.extension?.gallery),
-      Boolean(initial?.depthsM017?.extension?.royal)).then(result => { if (active) { setBank(result); setArtError(""); } }).catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Images indisponibles."); } });
+      Boolean(initial?.depthsM017?.extension?.royal), props.trainingKey).then(result => { if (active) { setBank(result); setArtError(""); } }).catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Images indisponibles."); } });
     return () => { active = false; };
-  }, [loadAttempt, initial]);
+  }, [loadAttempt, initial, props.trainingKey]);
   useEffect(() => {
     if (props.externallyPaused || paused || pendingUi || artError) clear();
     if ((paused || pendingUi || artError || state?.phase === "complete") && !props.externallyPaused) panelRef.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();

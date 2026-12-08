@@ -1,0 +1,185 @@
+{
+  "sourceCommit": "8f255db80498b5278fc1d14c0ce29c1cce6061e4",
+  "scope": "Real WarpEpochsPanelV165, contract reducer, successor gate, browser localStorage and actual save export/import. Explicit prerequisite fixture with replayed domain admission; not native main-mission/queen victories or a complete GameClient campaign.",
+  "fixture": "Historical career/catalogue prerequisites remain explicitly admitted. Temple, V161 ship acquisition, empty Cradle return/report, coordination, pack, M029 appointment and common Warp route are replayed through their actual reducers. Reconnaissance, duel and earlier contracts also use actual reducers before the browser scenario.",
+  "prerequisiteAdmission": {
+    "classification": "EXPLICIT_PREREQUISITE_FIXTURE",
+    "admitted": [
+      "career honor threshold",
+      "historical main-mission prerequisites for the Cradle"
+    ],
+    "replayed": [
+      "existing childhood and formation input routes",
+      "Quatza triad hunt",
+      "Blooded temple commands",
+      "V161 ship acquisition",
+      "Cradle empty extraction and walked report",
+      "coordination",
+      "pack return",
+      "M029 appointment",
+      "R2 common Warp route"
+    ],
+    "nativeMainMissionVictoriesQualified": false,
+    "nativeQueenVictoryQualified": false,
+    "completeCampaignQualified": false
+  },
+  "humanArtApproval": false,
+  "canonicalCertification": false,
+  "physicalDeviceTested": false,
+  "bundleSha256": "9233aa402eb52b315d6f2d8a418cff60fbf65917530e5f9598541f3172aa4dc1",
+  "checks": [
+    {
+      "name": "W-05-1: real admission and situated controls",
+      "status": "PASS",
+      "detail": {
+        "width": 1440,
+        "touchBrowser": false,
+        "tripId": "warp-trip-3"
+      }
+    },
+    {
+      "name": "W-05-1: refused persistence leaves the same active run and position",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "W-05-1: both traces, actual return, same trophy and durable report",
+      "status": "PASS",
+      "detail": {
+        "orders": 28,
+        "checkpointReload": true,
+        "archivedReload": true
+      }
+    },
+    {
+      "name": "W-05-2: real admission and situated controls",
+      "status": "PASS",
+      "detail": {
+        "width": 390,
+        "touchBrowser": true,
+        "tripId": "warp-trip-4"
+      }
+    },
+    {
+      "name": "W-05-2: refused persistence leaves the same active run and position",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "W-05-2: both traces, actual return, same trophy and durable report",
+      "status": "PASS",
+      "detail": {
+        "orders": 29,
+        "checkpointReload": true,
+        "archivedReload": true
+      }
+    },
+    {
+      "name": "W-05-3: real admission and situated controls",
+      "status": "PASS",
+      "detail": {
+        "width": 320,
+        "touchBrowser": true,
+        "tripId": "warp-trip-5"
+      }
+    },
+    {
+      "name": "W-05-3: refused persistence leaves the same active run and position",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "W-05-3: both traces, actual return, same trophy and durable report",
+      "status": "PASS",
+      "detail": {
+        "orders": 29,
+        "checkpointReload": true,
+        "archivedReload": true
+      }
+    },
+    {
+      "name": "W-GB-1: real admission and situated controls",
+      "status": "PASS",
+      "detail": {
+        "width": 1440,
+        "touchBrowser": false,
+        "tripId": "warp-trip-3"
+      }
+    },
+    {
+      "name": "W-GB-1: refused persistence leaves the same active run and position",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "W-GB-1: both traces, actual return, same trophy and durable report",
+      "status": "PASS",
+      "detail": {
+        "orders": 25,
+        "checkpointReload": true,
+        "archivedReload": true
+      }
+    },
+    {
+      "name": "W-GB-2: real admission and situated controls",
+      "status": "PASS",
+      "detail": {
+        "width": 390,
+        "touchBrowser": true,
+        "tripId": "warp-trip-4"
+      }
+    },
+    {
+      "name": "W-GB-2: refused persistence leaves the same active run and position",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "W-GB-2: both traces, actual return, same trophy and durable report",
+      "status": "PASS",
+      "detail": {
+        "orders": 28,
+        "checkpointReload": true,
+        "archivedReload": true
+      }
+    },
+    {
+      "name": "W-GB-3: real admission and situated controls",
+      "status": "PASS",
+      "detail": {
+        "width": 320,
+        "touchBrowser": true,
+        "tripId": "warp-trip-5"
+      }
+    },
+    {
+      "name": "W-GB-3: refused persistence leaves the same active run and position",
+      "status": "PASS",
+      "detail": {}
+    },
+    {
+      "name": "W-GB-3: both traces, actual return, same trophy and durable report",
+      "status": "PASS",
+      "detail": {
+        "orders": 26,
+        "checkpointReload": true,
+        "archivedReload": true
+      }
+    }
+  ],
+  "captures": [
+    "W-05-1-1440-checkpoint.png",
+    "W-05-2-390-checkpoint.png",
+    "W-05-3-320-checkpoint.png",
+    "W-GB-1-1440-checkpoint.png",
+    "W-GB-2-390-checkpoint.png",
+    "W-GB-3-320-checkpoint.png"
+  ],
+  "errors": [],
+  "httpErrors": [],
+  "serverErrors": [],
+  "nativeAssetPolicy": "Only regular, non-symlink public/game files whose bytes match the checked-out Git blob are served; missing resources remain HTTP errors.",
+  "status": "PASS",
+  "browserVersion": "158.0.8127.36",
+  "servedNativeAssets": []
+}

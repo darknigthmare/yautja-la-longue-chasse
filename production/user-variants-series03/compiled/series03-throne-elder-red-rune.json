@@ -1,0 +1,1240 @@
+{
+  "variant": {
+    "id": "series03-throne-elder-red-rune",
+    "name": "Ancien sur trône à rune rouge",
+    "referenceId": "series03-throne-elder-red-rune-ref",
+    "description": "Ancien sur trône à rune rouge.",
+    "fullBodySrc": "/assets/user-variants/series03-throne-elder-red-rune/full.png",
+    "referenceSrc": "/assets/user-variants/series03-throne-elder-red-rune-ref.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 93.35,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 76.025,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 61.85,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 162.65,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 179.975,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 194.15,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 109.1,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 96.5,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 90.2,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 146.9,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 159.5,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 165.8,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 848 × 1264 — vue partielle ou pose dynamique. Parties cachées/reconstituées : visage sous le masque lorsqu’il est caché, surfaces sous équipement, angles absents de la source, bas des jambes et pieds hors champ ou masqués, pose frontale neutre reconstruite. Source assise de Joselu adaptée à une pose de jeu debout. Visage pâle avec marques rouges, petit relief de crâne, dreads en chignon, plastron noir/argent, trophée osseux et étoffes rouges conservés dans l'interprétation.; La base garde une tunique, un pantalon et des bottes noirs opaques, sans armure, dreads ou masque. Les proportions debout, le dos, les faces cachées d'équipement et bas des jambes sont reconstruits.; L'objet noir est un biomasque porté à la main, enregistré comme accessoire de main glove-front; il ne masque pas le visage de l'ancien. Le porter sur la tête demanderait une apparence de casque séparée avec son propre placement.; Les deux panneaux noirs de robe sont des composants indépendants; le rouge reste détachable. La hampe cérémonielle possède une image et une entrée d'arme propres.; Le seuil alpha128 supprime le fond à faible opacité du kit brut; surfaces utiles conservées. La simplification peinte, la lance entière et la pose debout ne sont pas certifiées1:1; statut generated-unvalidated.; Les dreadlocks et le chignon sont placés derrière la tête organique et le plastron afin de conserver visible le visage rouge marqué; le casque tenu reste sur la main.",
+    "defaultPartIds": [
+      "series03-throne-elder-red-rune-head",
+      "series03-throne-elder-red-rune-torso",
+      "series03-throne-elder-red-rune-pelvis",
+      "series03-throne-elder-red-rune-upper-arm-back",
+      "series03-throne-elder-red-rune-upper-arm-front",
+      "series03-throne-elder-red-rune-forearm-back",
+      "series03-throne-elder-red-rune-forearm-front",
+      "series03-throne-elder-red-rune-hand-back",
+      "series03-throne-elder-red-rune-hand-front",
+      "series03-throne-elder-red-rune-thigh-back",
+      "series03-throne-elder-red-rune-thigh-front",
+      "series03-throne-elder-red-rune-shin-back",
+      "series03-throne-elder-red-rune-shin-front",
+      "series03-throne-elder-red-rune-foot-back",
+      "series03-throne-elder-red-rune-foot-front",
+      "series03-throne-elder-red-rune-dreads",
+      "series03-throne-elder-red-rune-chest",
+      "series03-throne-elder-red-rune-shoulder-back",
+      "series03-throne-elder-red-rune-shoulder-front",
+      "series03-throne-elder-red-rune-gauntlet-back",
+      "series03-throne-elder-red-rune-gauntlet-front",
+      "series03-throne-elder-red-rune-belt",
+      "series03-throne-elder-red-rune-loincloth",
+      "series03-throne-elder-red-rune-hip-clothing",
+      "series03-throne-elder-red-rune-cape",
+      "series03-throne-elder-red-rune-thigh-armor-back",
+      "series03-throne-elder-red-rune-thigh-armor-front",
+      "series03-throne-elder-red-rune-knee-back",
+      "series03-throne-elder-red-rune-knee-front",
+      "series03-throne-elder-red-rune-greave-back",
+      "series03-throne-elder-red-rune-greave-front",
+      "series03-throne-elder-red-rune-glove-front"
+    ],
+    "weaponEntryIds": [
+      "user-series03-throne-elder-red-rune-weapon-1"
+    ]
+  },
+  "parts": [
+    {
+      "id": "series03-throne-elder-red-rune-head",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 88.52273,
+        "y": 26.04545,
+        "width": 79.36364,
+        "height": 74.86364
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-torso",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 81.56818,
+        "y": 77.18182,
+        "width": 93.27273,
+        "height": 117.0
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-pelvis",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 88.52273,
+        "y": 157.77273,
+        "width": 78.54545,
+        "height": 132.54545
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-upper-arm-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 64.38636,
+        "y": 89.04545,
+        "width": 40.90909,
+        "height": 70.36364
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-upper-arm-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 151.11364,
+        "y": 89.04545,
+        "width": 40.09091,
+        "height": 70.36364
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-forearm-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 54.15909,
+        "y": 138.95455,
+        "width": 34.77273,
+        "height": 63.40909
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-forearm-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 167.06818,
+        "y": 138.95455,
+        "width": 34.77273,
+        "height": 63.40909
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-hand-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 51.29545,
+        "y": 188.04545,
+        "width": 22.5,
+        "height": 38.45455
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-hand-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 182.20455,
+        "y": 188.04545,
+        "width": 22.90909,
+        "height": 38.45455
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-thigh-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 83.61364,
+        "y": 180.27273,
+        "width": 31.90909,
+        "height": 95.72727
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-thigh-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.47727,
+        "y": 180.27273,
+        "width": 31.90909,
+        "height": 95.72727
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-shin-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 77.88636,
+        "y": 251.04545,
+        "width": 37.63636,
+        "height": 99.81818
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-shin-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 140.47727,
+        "y": 251.04545,
+        "width": 36.81818,
+        "height": 99.81818
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-foot-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 70.52273,
+        "y": 333.68182,
+        "width": 32.72727,
+        "height": 30.27273
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-foot-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 151.52273,
+        "y": 333.68182,
+        "width": 34.36364,
+        "height": 30.27273
+      },
+      "removable": false
+    },
+    {
+      "id": "series03-throne-elder-red-rune-dreads",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "dreads",
+      "name": "Dreadlocks cerclées et chignon spiralé",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/dreads.png",
+      "bone": "head",
+      "z": 39,
+      "placement": {
+        "x": 87.05,
+        "y": 6.9,
+        "width": 81.9,
+        "height": 130.05226
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-chest",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "chest",
+      "name": "Plastron noir à gravures argentées",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 94.925,
+        "y": 82.14,
+        "width": 66.15,
+        "height": 75.558
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-shoulder-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "shoulder-back",
+      "name": "Trophée de mâchoire osseuse d'épaule",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 53.975,
+        "y": 68.46,
+        "width": 51.975,
+        "height": 69.00129
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-shoulder-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "shoulder-front",
+      "name": "Épaulière noire opposée",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 151.625,
+        "y": 82.14,
+        "width": 36.225,
+        "height": 39.26679
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-gauntlet-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "gauntlet-back",
+      "name": "Manchette gauche noire et argent",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 51.6125,
+        "y": 148.83,
+        "width": 25.2,
+        "height": 37.47692
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-gauntlet-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "gauntlet-front",
+      "name": "Manchette droite noire et argent",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 179.1875,
+        "y": 148.83,
+        "width": 25.2,
+        "height": 37.96363
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-belt",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "belt",
+      "name": "Ceinture noire ciselée",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 94.1375,
+        "y": 155.67,
+        "width": 67.725,
+        "height": 19.60461
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-loincloth",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "loincloth",
+      "name": "Étoffe rouge tombante",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/loincloth.png",
+      "bone": "pelvis",
+      "z": 54,
+      "placement": {
+        "x": 88.625,
+        "y": 171.06,
+        "width": 78.75,
+        "height": 174.6397
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-hip-clothing",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "hip-clothing",
+      "name": "Panneau noir gauche de la robe",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/hip-clothing.png",
+      "bone": "pelvis",
+      "z": 33,
+      "placement": {
+        "x": 65.0,
+        "y": 171.06,
+        "width": 48.825,
+        "height": 148.8375
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-cape",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "cape",
+      "name": "Panneau noir droit de la robe",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/cape.png",
+      "bone": "torso",
+      "z": 5,
+      "placement": {
+        "x": 142.175,
+        "y": 171.06,
+        "width": 48.825,
+        "height": 151.3575
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-thigh-armor-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard gauche noir et argent",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 77.6,
+        "y": 177.9,
+        "width": 36.225,
+        "height": 51.51261
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-thigh-armor-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard droit noir et argent",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 142.175,
+        "y": 177.9,
+        "width": 36.225,
+        "height": 51.51261
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-knee-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "knee-back",
+      "name": "Genouillère gauche octogonale",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/knee-back.png",
+      "bone": "legBackLower",
+      "z": 42,
+      "placement": {
+        "x": 81.5375,
+        "y": 249.72,
+        "width": 25.2,
+        "height": 30.29663
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-knee-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "knee-front",
+      "name": "Genouillère droite octogonale",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/knee-front.png",
+      "bone": "legFrontLower",
+      "z": 42,
+      "placement": {
+        "x": 149.2625,
+        "y": 249.72,
+        "width": 25.2,
+        "height": 30.86292
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-greave-back",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "greave-back",
+      "name": "Jambière gauche à chevrons",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 80.75,
+        "y": 280.5,
+        "width": 26.775,
+        "height": 61.2
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-greave-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "greave-front",
+      "name": "Jambière droite à chevrons",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 148.475,
+        "y": 280.5,
+        "width": 26.775,
+        "height": 61.2
+      },
+      "removable": true
+    },
+    {
+      "id": "series03-throne-elder-red-rune-glove-front",
+      "variantId": "series03-throne-elder-red-rune",
+      "slot": "glove-front",
+      "name": "Biomasque noir tenu à la main",
+      "src": "/assets/user-variants/series03-throne-elder-red-rune/glove-front.png",
+      "bone": "handFront",
+      "z": 56,
+      "placement": {
+        "x": 153.2,
+        "y": 172.77,
+        "width": 42.525,
+        "height": 53.00652
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-series03-throne-elder-red-rune-weapon-1",
+      "label": "Hampe cérémonielle à pointe argentée · Ancien sur trône à rune rouge",
+      "family": "polearm",
+      "character": "Ancien sur trône à rune rouge",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "series03-throne-elder-red-rune-ref"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-series03-throne-elder-red-rune-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-series03-throne-elder-red-rune-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 2b8cc60ca3d300a3bc9d5f6748132085.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-series03-throne-elder-red-rune-weapon-1",
+      "src": "/assets/produced-arsenal/user-series03-throne-elder-red-rune-weapon-1.png",
+      "width": 411,
+      "height": 56,
+      "bounds": {
+        "x": 0,
+        "y": 0,
+        "width": 411,
+        "height": 56
+      },
+      "pivot": {
+        "x": 131.52,
+        "y": 29.68
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 145,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "03848adfdb35ae6887dde433972acb40c19981b47400488220da4d3706c8e657",
+      "bytes": 32515,
+      "referenceIds": [
+        "series03-throne-elder-red-rune-ref"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "series03-throne-elder-red-rune",
+    "sourceKitSha256": "e7173209c49b3534cd187c6de414e9e7e2e710404017233ca20528a4175af570",
+    "equipmentSources": {},
+    "fullCrop": [
+      19,
+      4,
+      397,
+      875
+    ],
+    "bodyCrop": [
+      447,
+      43,
+      385,
+      836
+    ],
+    "sourceBodySize": [
+      385,
+      836
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 17,
+    "weaponCount": 1,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/head.png",
+        "width": 194,
+        "height": 183,
+        "sha256": "3f8a0ca483a37d2ddbfc3530a1788463f7006149abc3a16fcc40a50a9d3b46c8",
+        "bytes": 50864,
+        "visiblePixels": 17089,
+        "transparentPixels": 18413,
+        "bounds": [
+          0,
+          0,
+          194,
+          183
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/torso.png",
+        "width": 228,
+        "height": 286,
+        "sha256": "412469f04b1b7508a35790ca237c9e404612fbe486ed68b2b27578008fdfc17f",
+        "bytes": 75175,
+        "visiblePixels": 40149,
+        "transparentPixels": 25059,
+        "bounds": [
+          0,
+          0,
+          228,
+          286
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/pelvis.png",
+        "width": 192,
+        "height": 324,
+        "sha256": "fb1dce1651d0ebd5c96cf392c1e852378d6e714918e9575bf60cc1987cf13e25",
+        "bytes": 44775,
+        "visiblePixels": 23963,
+        "transparentPixels": 38245,
+        "bounds": [
+          0,
+          0,
+          192,
+          324
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/upper-arm-back.png",
+        "width": 100,
+        "height": 172,
+        "sha256": "7099f90868c288c9f8089d7be99a022bc9a2ab209087f288373aed6596d728ec",
+        "bytes": 17848,
+        "visiblePixels": 8205,
+        "transparentPixels": 8995,
+        "bounds": [
+          0,
+          0,
+          100,
+          172
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/upper-arm-front.png",
+        "width": 98,
+        "height": 172,
+        "sha256": "5599778f129797c113fcafd43b7c1365c6ab05037b1d591a6354bfb9a5de7fc3",
+        "bytes": 17353,
+        "visiblePixels": 7942,
+        "transparentPixels": 8914,
+        "bounds": [
+          0,
+          0,
+          98,
+          172
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/forearm-back.png",
+        "width": 85,
+        "height": 155,
+        "sha256": "8b7c255daf03306d1a2166a860a191aa8b2138eb5ea1d24a45b170b570b7abd6",
+        "bytes": 17394,
+        "visiblePixels": 6955,
+        "transparentPixels": 6220,
+        "bounds": [
+          0,
+          0,
+          85,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/forearm-front.png",
+        "width": 85,
+        "height": 155,
+        "sha256": "66adcc812c0fb7889dc2c6bdf20d78c172719ec1ff8f47a0e92b775e1aa112cf",
+        "bytes": 17137,
+        "visiblePixels": 6897,
+        "transparentPixels": 6278,
+        "bounds": [
+          0,
+          0,
+          85,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/hand-back.png",
+        "width": 55,
+        "height": 94,
+        "sha256": "ac18b07b43db2b79327c8c6c88dd7a1bd91585337a8bd674fb21309d1a2e2f3a",
+        "bytes": 9619,
+        "visiblePixels": 2938,
+        "transparentPixels": 2232,
+        "bounds": [
+          0,
+          0,
+          55,
+          94
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/hand-front.png",
+        "width": 56,
+        "height": 94,
+        "sha256": "5874d67172605f24884f15bc8f8acc22c634d7daee7acde03d8996afbfb51d8f",
+        "bytes": 9403,
+        "visiblePixels": 2868,
+        "transparentPixels": 2396,
+        "bounds": [
+          0,
+          0,
+          56,
+          94
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/thigh-back.png",
+        "width": 78,
+        "height": 234,
+        "sha256": "927c91d195770fc08c1c8edfa5c538f14b0f57b087c35b8e7601267793792a7d",
+        "bytes": 27361,
+        "visiblePixels": 15104,
+        "transparentPixels": 3148,
+        "bounds": [
+          0,
+          0,
+          78,
+          234
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/thigh-front.png",
+        "width": 78,
+        "height": 234,
+        "sha256": "1b65b6a2694fd0ef7067e8f0d2ed30c489c65a71e25fb3798bbf5f9f081ec89d",
+        "bytes": 27039,
+        "visiblePixels": 15159,
+        "transparentPixels": 3093,
+        "bounds": [
+          0,
+          0,
+          78,
+          234
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/shin-back.png",
+        "width": 92,
+        "height": 244,
+        "sha256": "b03c8a0661d7281ac9c60010f1bc39ad1337f67325a6e78419394cfd163e1442",
+        "bytes": 31585,
+        "visiblePixels": 14836,
+        "transparentPixels": 7612,
+        "bounds": [
+          0,
+          0,
+          92,
+          244
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/shin-front.png",
+        "width": 90,
+        "height": 244,
+        "sha256": "1666d12cb7a9203ecaccab586c4d34fb0410bd6e8cfefcdeaf63bd17d6566d78",
+        "bytes": 32259,
+        "visiblePixels": 14980,
+        "transparentPixels": 6980,
+        "bounds": [
+          0,
+          0,
+          90,
+          244
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/foot-back.png",
+        "width": 80,
+        "height": 74,
+        "sha256": "39f26538056100a9c63838dc3c668b4c31082762b20c8260e0ba334d2a188572",
+        "bytes": 10896,
+        "visiblePixels": 4225,
+        "transparentPixels": 1695,
+        "bounds": [
+          0,
+          0,
+          80,
+          74
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/foot-front.png",
+        "width": 84,
+        "height": 74,
+        "sha256": "cc2151a6aad24584e72857b5b1370026ef60c22150c7feb9cf6f5c05c1dc5edc",
+        "bytes": 11261,
+        "visiblePixels": 4301,
+        "transparentPixels": 1915,
+        "bounds": [
+          0,
+          0,
+          84,
+          74
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/dreads.png",
+        "width": 199,
+        "height": 316,
+        "sha256": "86f5317892e41620c743b49f7c0afd1e0620ce4d75fccead180197db5be81b5c",
+        "bytes": 100541,
+        "visiblePixels": 37041,
+        "transparentPixels": 25843,
+        "bounds": [
+          0,
+          0,
+          199,
+          316
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/chest.png",
+        "width": 225,
+        "height": 257,
+        "sha256": "3bbdff435b2a7004ac5299e47aeb97e813530f2803c6cd1d624550cde3cbcc37",
+        "bytes": 118055,
+        "visiblePixels": 42023,
+        "transparentPixels": 15802,
+        "bounds": [
+          0,
+          0,
+          225,
+          257
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/shoulder-back.png",
+        "width": 174,
+        "height": 231,
+        "sha256": "1eda427585884663f8877cbd325122355834bfcc0db087b6e621238f27219e69",
+        "bytes": 50443,
+        "visiblePixels": 15522,
+        "transparentPixels": 24672,
+        "bounds": [
+          0,
+          0,
+          174,
+          231
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/shoulder-front.png",
+        "width": 131,
+        "height": 142,
+        "sha256": "95b34ed58fda06e7a691b358fcf352f0536be3915243aa760c9870b759b85fc5",
+        "bytes": 35073,
+        "visiblePixels": 12754,
+        "transparentPixels": 5848,
+        "bounds": [
+          0,
+          0,
+          131,
+          142
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/gauntlet-back.png",
+        "width": 78,
+        "height": 116,
+        "sha256": "1bc6a68fe2ee7f174dbc1a23cb6887bb9d6e717943468dc3b7fcb37b30c421d8",
+        "bytes": 20411,
+        "visiblePixels": 6973,
+        "transparentPixels": 2075,
+        "bounds": [
+          0,
+          0,
+          78,
+          116
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/gauntlet-front.png",
+        "width": 77,
+        "height": 116,
+        "sha256": "45ae4d9ad55e3d3beb13842531f18cfeaa3777a11b202f64cdd8cb7511f7bdef",
+        "bytes": 20398,
+        "visiblePixels": 6943,
+        "transparentPixels": 1989,
+        "bounds": [
+          0,
+          0,
+          77,
+          116
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/belt.png",
+        "width": 228,
+        "height": 66,
+        "sha256": "f7b500d729956e214384265e93ae2ee5913ac9304bbd1da649128850a7e9dae7",
+        "bytes": 36763,
+        "visiblePixels": 13345,
+        "transparentPixels": 1703,
+        "bounds": [
+          0,
+          0,
+          228,
+          66
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/loincloth.png",
+        "width": 170,
+        "height": 377,
+        "sha256": "f6f5e3949a5ba110bfd0ed6d01f035a4709b130ccfa95782b4f60556eea01174",
+        "bytes": 88582,
+        "visiblePixels": 38362,
+        "transparentPixels": 25728,
+        "bounds": [
+          0,
+          0,
+          170,
+          377
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/hip-clothing.png",
+        "width": 124,
+        "height": 378,
+        "sha256": "d7addbae1f24230809d83cdc5c36d3628c09dec3336ea584bcbadf510cc4d538",
+        "bytes": 64657,
+        "visiblePixels": 30015,
+        "transparentPixels": 16857,
+        "bounds": [
+          0,
+          0,
+          124,
+          378
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/cape.png",
+        "width": 120,
+        "height": 372,
+        "sha256": "313a5448a6ba9ebeb6637943dbff666ec8f8a1789fede0f959b3d794f522410f",
+        "bytes": 61697,
+        "visiblePixels": 28732,
+        "transparentPixels": 15908,
+        "bounds": [
+          0,
+          0,
+          120,
+          372
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/thigh-armor-back.png",
+        "width": 109,
+        "height": 155,
+        "sha256": "32b8728f89924ae522f74a19d0a10284411da01b171a2e4ec88ce2754912e5fa",
+        "bytes": 37617,
+        "visiblePixels": 12945,
+        "transparentPixels": 3950,
+        "bounds": [
+          0,
+          0,
+          109,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/thigh-armor-front.png",
+        "width": 109,
+        "height": 155,
+        "sha256": "67c9f396bb843d1e2c72aabadcbc2948466847772eebe16f162b1dba24b9ad78",
+        "bytes": 37704,
+        "visiblePixels": 12947,
+        "transparentPixels": 3948,
+        "bounds": [
+          0,
+          0,
+          109,
+          155
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/knee-back.png",
+        "width": 89,
+        "height": 107,
+        "sha256": "7ecbabec1e2bc1fe094a212fb82b5db98c5e1aa284daf5ac47ba02771dca34a8",
+        "bytes": 21371,
+        "visiblePixels": 7161,
+        "transparentPixels": 2362,
+        "bounds": [
+          0,
+          0,
+          89,
+          107
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/knee-front.png",
+        "width": 89,
+        "height": 109,
+        "sha256": "ffd36361d98083724bcd75ae8e684868ffb7257e8e6d1c96319149326ca4ed3c",
+        "bytes": 21826,
+        "visiblePixels": 7340,
+        "transparentPixels": 2361,
+        "bounds": [
+          0,
+          0,
+          89,
+          109
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/greave-back.png",
+        "width": 84,
+        "height": 192,
+        "sha256": "1cbae9c8d019ec7a9461c023194b956c52d8daa08e5a7bc67f6c15bfc2dfe06d",
+        "bytes": 33301,
+        "visiblePixels": 11435,
+        "transparentPixels": 4693,
+        "bounds": [
+          0,
+          0,
+          84,
+          192
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/greave-front.png",
+        "width": 84,
+        "height": 192,
+        "sha256": "de7fce1dbec5c5a6a962964c0489594981c3227b6fee835f33f9df18c878e47a",
+        "bytes": 33030,
+        "visiblePixels": 11416,
+        "transparentPixels": 4712,
+        "bounds": [
+          0,
+          0,
+          84,
+          192
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/glove-front.png",
+        "width": 142,
+        "height": 177,
+        "sha256": "5c3c19abcbb3332b0816314cb0a781978f6420dcda7e47698988ace3886afd42",
+        "bytes": 48139,
+        "visiblePixels": 18265,
+        "transparentPixels": 6869,
+        "bounds": [
+          0,
+          0,
+          142,
+          177
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/series03-throne-elder-red-rune/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "799af40f05d6389869535f9a7e72a46069940c7895e406ba385ce4e44f1ea58d",
+        "bytes": 1294577,
+        "visiblePixels": 556338,
+        "transparentPixels": 1016526,
+        "bounds": [
+          205,
+          28,
+          821,
+          1456
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-series03-throne-elder-red-rune-weapon-1.png",
+        "width": 411,
+        "height": 56,
+        "sha256": "03848adfdb35ae6887dde433972acb40c19981b47400488220da4d3706c8e657",
+        "bytes": 32515,
+        "visiblePixels": 10833,
+        "transparentPixels": 12183,
+        "bounds": [
+          0,
+          0,
+          411,
+          56
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1",
+    "bodyHandSideBoundary": 0.19,
+    "series": "series03",
+    "sourceReferenceSha256": "3159462bd93f66cee62e1435ab20cde17f94aafbb91f29a9b32c35ae911a33d1",
+    "layoutSha256": "af5fdf4c5984b8f04b0972389d5826604160519855dca6445864ea792ea8e8df",
+    "inventorySubjectSha256": "013931cdbcabc54bf12f5a393d118f3e4eb4b2d3be5ac2ac38667a954aab522e"
+  }
+}

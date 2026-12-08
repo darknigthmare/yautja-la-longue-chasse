@@ -17,7 +17,7 @@ const out=resolve(root,"outputs/clan-war-multitab-v144");
 const WAR_KEY="yautja.clan-war.v85.free.v1";
 const SENTINEL="unrelated-campaign-stays-untouched-v144";
 const THALASSA_KEY="yautja.clan-war.v96.planet.thalassa.free.v1";
-const bundle=await build({
+const bundle=await build({external:['/game/*'],
   absWorkingDir:root,entryPoints:["tests/browser/clan-war-v143.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
   outfile:"clan-war-v143.js",write:false,logLevel:"warning",

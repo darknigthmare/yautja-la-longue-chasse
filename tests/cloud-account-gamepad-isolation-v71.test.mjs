@@ -16,10 +16,14 @@ function run(inert) {
     frameId: 0, tick: () => {}, padIdentity: "0:QA pad", state: { armed: true },
     // The hook's unchanged defaults captured by the extracted tick closure.
     confirmButton: 0, backButton: 1,
+    // The account menu does not register a spatial field with the shared hook.
+    fieldRef: { current: undefined },
     freshMenuPadState: () => { resets++; return { armed: false }; },
     menuPadStep: () => ({ state: { armed: true }, direction: null, confirm: false, back: true }),
     rootRef: { current: { closest: () => inert ? {} : null, querySelectorAll: () => [] } },
     sceneOwnsGamepadV1: () => false,
+    // Hosted RTS/field gamepad surface (hook ref); this menu has none.
+    fieldRef: { current: null },
     HTMLElement: class {}, FOCUSABLE: "button", onBackRef: { current: () => { backed++; } },
   };
   const exports = {}, actual = Function(...Object.keys(env), "exports", code + ";return exports.default;")(...Object.values(env), exports);

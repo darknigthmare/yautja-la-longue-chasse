@@ -1,0 +1,109 @@
+/** Full development GameClient. A declared legacy campaign is the only seed;
+ * station traversal, treatment, durable write and reload use the real UI. */
+import assert from "node:assert/strict";
+import fs from "node:fs/promises";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { createRequire } from "node:module";
+import { build } from "esbuild";
+import { createServer } from "vite";
+import { chromium } from "playwright-core";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const output = path.join(root, process.env.YAUTJA_PROSTHETICS_QA_OUTPUT ?? "outputs/qa-player-prosthetics-v1");
+await fs.mkdir(output, { recursive: true });
+const report = { scope: "Full development GameClient; a declared legacy starting campaign and serious torso injury, not a played hunt or art certification.",
+  checks: [], errors: [], missingAssets: [], passed: false };
+const check = (name, value, detail) => { report.checks.push({ name, passed: !!value, detail }); assert(value, name); console.log("PASS " + name); };
+const bundle = await build({ stdin: { contents: `
+  export { defaultSave, normalizeSave, parseSaveImport, SAVE_STORAGE_KEY } from './app/game/save';
+  export { playerTraumaFromFailedHuntV1, recordPlayerSevereInjuryV1 } from './app/game/systems/playerProstheticsV1';`, resolveDir: root, loader: "ts" },
+  bundle: true, write: false, format: "esm", platform: "node", target: "es2022", logLevel: "silent" });
+const q = await import("data:text/javascript;base64," + Buffer.from(bundle.outputFiles[0].text).toString("base64"))
+  .catch(error => { throw new Error(error.message); });
+const declared = q.defaultSave("2026-12-08T10:00:00.000Z");
+declared.profile.hunterName = "Reconstruction QA"; declared.profile.clanMarks = 80; declared.settings.masterVolume = 0;
+const trauma = q.playerTraumaFromFailedHuntV1({ missionId: "jungle-vey", outcome: "failed", secondWindUsed: true,
+  completedAt: "2026-12-08T11:00:00.000Z" }, "declared-browser-fixture");
+declared.prostheticsV1 = q.recordPlayerSevereInjuryV1(undefined, declared.createdAt, trauma,
+  { confirmedSevere: true, protectedEncounter: false }).state;
+const initial = q.normalizeSave(declared);
+assert(q.parseSaveImport(JSON.stringify(initial)).save, "Declared campaign must be valid");
+report.fixture = { owner: initial.createdAt, marks: initial.profile.clanMarks, honor: initial.profile.honor,
+  rank: initial.profile.rankId, medicalRevision: initial.prostheticsV1.revision };
+let server, browser, page;
+try {
+  server = await createServer({ configFile: path.join(root, "desktop/vite.config.ts"), configLoader: "runner",
+    cacheDir: path.join(output, "vite-cache"),
+    server: { host: "127.0.0.1", port: 4116, strictPort: true }, logLevel: "error" });
+  await server.listen();
+  const runtime = process.env.YAUTJA_QA_CHROMIUM_PACKAGE ? createRequire(import.meta.url)(process.env.YAUTJA_QA_CHROMIUM_PACKAGE) : null;
+  browser = await chromium.launch({ executablePath: process.env.CHROMIUM_EXECUTABLE ?? "/usr/bin/chromium", headless: true,
+    args: runtime?.args ?? ["--no-sandbox", "--disable-dev-shm-usage", "--mute-audio"] });
+  page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, reducedMotion: "reduce" });
+  page.setDefaultTimeout(45000);
+  page.on("pageerror", error => report.errors.push(error.message));
+  page.on("response", response => { if (response.status() === 404 && /\/game\//.test(response.url())) report.missingAssets.push(new URL(response.url()).pathname); });
+  await page.addInitScript(({key, campaign}) => {
+    if (!localStorage.getItem(key)) localStorage.setItem(key, campaign);
+  }, { key: q.SAVE_STORAGE_KEY, campaign: JSON.stringify(initial) });
+  await page.goto("http://127.0.0.1:4116", { waitUntil: "domcontentloaded", timeout: 45000 });
+  await page.locator('[data-campaign-menu="main"]').waitFor();
+  const disk = () => page.evaluate(() => JSON.parse(localStorage.getItem("yautja-long-hunt.save")));
+  await page.locator('[data-menu-section="campaign"]').click();
+  await page.locator('[data-menu-action="continue"]').click();
+  const ship = page.locator('[data-ship-interior="2.5d"]');
+  await ship.waitFor(); await page.bringToFront();
+  check("The real GameClient opens the declared ship campaign", await ship.getAttribute("data-ship-room") === "galaxy-map");
+
+  // The actual plan walks to a threshold; each native interaction crosses it.
+  await page.locator('[data-ship-plan-toggle]').click();
+  await page.locator('[data-ship-guide="medical-bay"]').click();
+  for (let step = 0; step < 8 && await ship.getAttribute("data-ship-room") !== "medical-bay"; step++) {
+    await page.waitForFunction(() => document.querySelector('[data-ship-interior]')?.getAttribute("data-ship-nearby") === "door");
+    await page.locator('[data-ship-interact]').click();
+  }
+  check("Native walking and confirmed doors reach the medical room", await ship.getAttribute("data-ship-room") === "medical-bay");
+  await page.locator('[data-ship-approach-service]').click();
+  await page.waitForFunction(() => document.querySelector('[data-ship-interior]')?.getAttribute("data-ship-nearby") === "medical-bay");
+  report.station = await ship.evaluate(element => ({ room: element.dataset.shipRoom, x: Number(element.dataset.playerX), y: Number(element.dataset.playerY) }));
+  await page.locator('[data-ship-interact]').click();
+  const workshop = page.locator('[data-player-prosthetics-workshop="v1"]');
+  await workshop.waitFor();
+  check("The physical medical station opens the real reconstruction panel", await workshop.getByText("Infirmerie du vaisseau", { exact: true }).isVisible(), report.station);
+  check("The overlay preserves the ship observation while suspending movement", await ship.getAttribute("data-suspended") === "true");
+  await workshop.getByRole("button", { name: /Tronc/ }).click();
+  const restore = workshop.getByRole("button", { name: "Restaurer les fonctions · gratuit", exact: true });
+  check("The existing injury has a free usable medical treatment", await restore.isEnabled());
+  await restore.click();
+  await page.waitForFunction(() => JSON.parse(localStorage.getItem("yautja-long-hunt.save")).prostheticsV1.limbs.torso.condition === "sound");
+  const treated = await disk();
+  check("Treatment and receipt persist without charging marks or honor", treated.profile.clanMarks === report.fixture.marks &&
+    treated.profile.honor === report.fixture.honor && treated.profile.rankId === report.fixture.rank &&
+    treated.prostheticsV1.receipts.length === 1 && treated.prostheticsV1.receipts[0].locationId === "ship-medbay", treated.prostheticsV1);
+  await workshop.getByRole("button", { name: /Bras gauche/ }).click();
+  // Isolate the location restriction from the independent consent requirement.
+  await workshop.getByRole("checkbox", { name: "Je choisis cette transformation et accepte ses conséquences.", exact: true }).check();
+  check("Ship medical care cannot perform a consented elective clan operation",
+    await workshop.getByRole("button", { name: "Poser · 40 marques", exact: true }).isDisabled() &&
+    await workshop.getByText("Rejoignez l’atelier de la Maison des soins pour une transformation volontaire.", { exact: true }).isVisible());
+  await page.screenshot({ path: path.join(output, "physical-treatment.png"), fullPage: true });
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await page.locator('[data-campaign-menu="main"]').waitFor();
+  const reloaded = await disk();
+  check("The medical result survives a complete browser reload", reloaded.prostheticsV1.limbs.torso.condition === "sound" &&
+    reloaded.prostheticsV1.receipts.length === 1 && reloaded.profile.clanMarks === report.fixture.marks);
+  check("No browser runtime exception", report.errors.length === 0, report.errors);
+  report.passed = true;
+} catch (error) {
+  report.failure = error.message;
+  if (page) { report.body = (await page.locator("body").innerText().catch(() => "")).slice(0,12000);
+    await page.screenshot({ path: path.join(output, "failure.png"), fullPage: true }).catch(() => {}); }
+  process.exitCode = 1;
+} finally {
+  report.missingAssets = [...new Set(report.missingAssets)];
+  await fs.writeFile(path.join(output, "report.json"), JSON.stringify(report, null, 2));
+  console.log(JSON.stringify({ passed: report.passed, checks: report.checks.length, failure: report.failure, errors: report.errors,
+    missingAssets: report.missingAssets.length, report: path.join(output, "report.json") }));
+  await browser?.close(); await server?.close();
+}

@@ -151,11 +151,25 @@ test('actual victory, defeat and withdrawal produce different reactions for all 
     }
   }
 });
-test('an archived successful encounter is still remembered after accepting another operation', () => {
+test('an archived victory is remembered without becoming the outcome of an active operation', () => {
   const save = act(won, { type: 'accept-contract', contractId: 'space-interception' });
   assert.equal(save.clanShipOperations.spaceEncounter.status, 'active');
-  assert.equal(ask(save, 'iron-claw', 'return').phase, 'return-victory');
+  const report = ask(save, 'iron-claw', 'return');
+  assert.equal(report.phase, 'return-victory');
+  assert.match(report.detail, /Engagement spatial archivé : Écran de retour/);
+  assert.match(report.detail, /engagement en cours ; son issue reste inconnue/);
+  assert.doesNotMatch(report.detail, /Interception du signal hostile/);
+  assert.doesNotMatch(ask(won, 'iron-claw', 'return').detail, /archivé|issue reste inconnue/);
   assert.match(ask(save, 'iron-claw', 'work').detail, /L’interception mesurée/);
+});
+test('a later field assignment cannot relabel a stored spatial receipt as the latest sortie', () => {
+  const save = act(won, { type: 'accept-contract', contractId: 'field-bad-blood' });
+  assert.equal(save.clanShipOperations.spaceEncounter, null);
+  const report = ask(save, 'iron-claw', 'return');
+  assert.equal(report.phase, 'return-victory');
+  assert.match(report.detail, /Engagement spatial archivé : Écran de retour/);
+  assert.match(report.detail, /pas nécessairement de ta dernière sortie/);
+  assert.doesNotMatch(report.detail, /engagement en cours/);
 });
 test('reloading preserves the same context and does not add a dialogue save format', () => {
   const before = at(won, 'iron-claw'), imported = saves.parseSaveImport(saves.exportSave(before));
@@ -239,6 +253,36 @@ test('the surgeon reads only confirmed expedition recovery until actual care', (
   const future = { ...save, expeditionRoster: { ...injured, version: 99 } };
   assert.equal(ask(future, 'black-suture', 'work').phase, 'work');
   const healed = expeditions.careForExpeditionMember(injured, owner, 'karhek', 80, 'recovering');
+  assert.equal(healed.cost, 20);
+  assert.equal(ask({ ...save, expeditionRoster: healed.roster }, 'black-suture', 'work').phase, 'work');
+});
+
+test('the surgeon also recognizes an injured field veteran until care is actually provided', () => {
+  let save = refit(recruit(clone(base), 'ash-scar'), 'ash-scar', { kind: 'personal', shipId: SHIP });
+  const owner = save.createdAt;
+  let roster = expeditions.recruitExpeditionMember(save.expeditionRoster, owner, 'ash-scar', save.clanShipOperations, save.companionResidence);
+  roster = expeditions.assignExpeditionMember(roster, owner, SHIP, 'ash-scar');
+  roster = expeditions.recruitExpeditionMember(roster, owner, 'karhek');
+  roster = expeditions.assignExpeditionMember(roster, owner, SHIP, 'karhek');
+  const plan = { version: 1, method: 'pod', team: 'triad', memberIds: ['ash-scar', 'karhek'] };
+  const outcome = {
+    version: 1, runId: 'field-veteran-return-dialogue', plan,
+    members: [
+      { id: 'ash-scar', status: 'extracted', health: 50, maxHealth: 135 },
+      { id: 'karhek', status: 'extracted', health: 100, maxHealth: 100 },
+    ],
+    extracted: ['ash-scar', 'karhek'], leftBehind: [], injured: ['ash-scar'],
+  };
+  const injured = expeditions.settleExpeditionOutcome(roster, owner, outcome.runId, plan, SHIP, outcome);
+  assert.ok(injured);
+  save = { ...save, expeditionRoster: injured };
+  const before = JSON.stringify(save);
+  const reply = ask(save, 'black-suture', 'work');
+  assert.equal(reply.phase, 'work-recovery');
+  assert.ok(reply.detail.includes(CLAN_SHIP_CREW_NAMES['ash-scar']));
+  assert.doesNotMatch(reply.detail, /Ka’rhek/);
+  assert.equal(JSON.stringify(save), before, 'a conversation neither heals nor transfers the veteran');
+  const healed = expeditions.careForExpeditionMember(injured, owner, 'ash-scar', 80, 'recovering');
   assert.equal(healed.cost, 20);
   assert.equal(ask({ ...save, expeditionRoster: healed.roster }, 'black-suture', 'work').phase, 'work');
 });

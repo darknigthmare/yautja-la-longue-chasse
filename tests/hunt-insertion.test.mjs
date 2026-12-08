@@ -15,6 +15,8 @@ export { makeGameState, makeEnemy, applyHuntInsertion, updateHuntInsertionCompan
   serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint, restoreCheckpoint, resultFor, interact, updatePlayer, snapshot,
   emitNoise };
 export * from './systems/huntInsertion';
+export * from './systems/huntTacticalOrdersV25';
+export * from './systems/companionCombatBalanceV251';
 export { ACHERON_VACUUM_MISSION } from './systems/acheronVacuum';
 export { DEFAULT_PLAN, EXPEDITION_MEMBER_SIZE } from './systems/planetInsertion';
 export { WORLD_BLUEPRINTS_BY_MISSION, worldBlueprintFor } from './systems/worldBlueprints';
@@ -66,8 +68,9 @@ function regular(f, { id = 'regular', x = 600, archetype = 'bad-blood-initiate',
 function escortEncounter(order = 'hold') {
   const f = arena(), member = f.state.insertion.companions[0];
   Object.assign(member, { x: 500, y: f.state.world.floorY - member.height, order, attackCooldown: 0, health: 50 });
-  // Keep the leader at the existing follow formation, so a diversion is observable.
-  Object.assign(f.state.player, { x: member.x + member.width / 2 + 100 - f.state.player.width / 2, facing: 1, cloaked: true });
+  // Keep the leader at the existing follow formation, behind the swing lane.
+  // Facing left preserves the follower's position while the hostile is on its right.
+  Object.assign(f.state.player, { x: member.x + member.width / 2 - 100 - f.state.player.width / 2, facing: -1, cloaked: true });
   f.state.insertion.companions[1].x = 2_000;
   f.state.insertion.companions[1].order = 'hold';
   const enemy = regular(f, { x: member.x + 70, health: 100 });
@@ -392,6 +395,9 @@ test('QA-C21 a fleeting contact stops escort attacks until the enemy really reac
   r.updateHuntInsertionCompanions(f.state, f.mission, 1 / 60);
   assert.equal(enemy.health, 100);
   assert.equal(f.state.noiseEvents.length, 0);
+  // The occluded enemy may have turned to search; face the visible escort
+  // again so reacquisition comes from actual perception, not a forged brain.
+  enemy.facing = -1;
   r.updateRegularEnemy(f.state, enemy, f.mission, 1 / 60);
   assert.equal(f.state.aiBrains[enemy.id].lostContactSeconds, 0);
   r.updateHuntInsertionCompanions(f.state, f.mission, 1 / 60);
@@ -444,6 +450,80 @@ test('bounded escort combat supports a detected hostile, damages only reachable 
   step(f, .2); assert.equal(enemy.health, health - 9);
   enemy.boss = false; enemy.x += 200; a.attackCooldown = 0;
   step(f, .2); assert.equal(enemy.health, health - 9, 'hold does not pursue a distant opponent');
+});
+
+test('V27.2 native companion damage and noise wait until the player clears the strike lane', () => {
+  const { f, member, enemy } = escortEncounter();
+  Object.assign(f.state.aiBrains[enemy.id], { mode: 'engage', lostContactSeconds: 0 });
+  const safeX = f.state.player.x;
+  f.state.player.x = member.x + member.width;
+  const health = f.state.player.health;
+  r.updateHuntInsertionCompanions(f.state, f.mission, 0);
+  assert.equal(enemy.health, 100);
+  assert.equal(f.state.player.health, health);
+  assert.equal(member.attackCooldown, 0);
+  assert.equal(member.attackFlash, 0);
+  assert.equal(f.state.noiseEvents.length, 0, 'a refused swing emits no attack noise');
+  f.state.player.x = safeX;
+  r.updateHuntInsertionCompanions(f.state, f.mission, 0);
+  assert.equal(enemy.health, 91);
+  assert.ok(member.attackCooldown > 0);
+  assert.ok(member.attackFlash > 0);
+  assert.ok(f.state.noiseEvents.length > 0, 'the accepted native hit emits its actual melee noise');
+});
+
+test('V27.3 native support reaches its screened target physically before spending a strike', () => {
+  const { f, member, enemy } = escortEncounter('follow');
+  Object.assign(f.state.player, { x: 570, y: f.state.world.floorY - f.state.player.height, facing: 1 });
+  Object.assign(enemy, { x: 630, pendingAttackId: 'regular-melee', pendingAttackTargetId: 'hunter' });
+  Object.assign(f.state.aiBrains[enemy.id], { mode: 'engage', lostContactSeconds: 0 });
+  const playerHealth = f.state.player.health;
+  const memberKeys = Object.keys(member).sort();
+  const overlaps = (a, b) => a.x < b.x + b.width - 1e-6 && a.x + a.width > b.x + 1e-6 &&
+    a.y < b.y + b.height - 1e-6 && a.y + a.height > b.y + 1e-6;
+  let steppedBack = false, airborne = false;
+  for (let frame = 0; frame < 300 && enemy.health === 100; frame++) {
+    const previousX = member.x;
+    f.state.elapsed += 1 / 60;
+    r.updateHuntInsertionCompanions(f.state, f.mission, 1 / 60);
+    steppedBack ||= member.x < 499;
+    airborne ||= !member.grounded && member.jumpTargetX !== null;
+    assert.ok(Math.abs(member.x - previousX) <= 400 / 60 + 1e-6, 'native movement never teleports');
+    assert.equal(overlaps(member, f.state.player), false, 'the route never traverses the hunter');
+    assert.equal(overlaps(member, enemy), false, 'the route never traverses its target');
+    if (enemy.health === 100) {
+      assert.equal(member.attackCooldown, 0, 'moving does not spend the melee cooldown');
+      assert.equal(member.attackFlash, 0);
+      assert.equal(f.state.noiseEvents.length, 0, 'a search for a clear lane emits no fake strike');
+    }
+  }
+  assert.equal(steppedBack, true, 'the close obstacle requires a real takeoff adjustment');
+  assert.equal(airborne, true, 'the native simulation commits a real ballistic passage');
+  assert.equal(enemy.health, 91, 'only the accepted native strike deals ordinary support damage');
+  assert.equal(f.state.player.health, playerHealth);
+  assert.ok(member.attackCooldown > 0);
+  assert.ok(member.attackFlash > 0);
+  assert.ok(f.state.noiseEvents.some(event => event.sourceId === member.id), 'the accepted strike emits native companion noise');
+  assert.deepEqual(Object.keys(member).sort(), memberKeys, 'movement does not add checkpoint fields');
+});
+
+test('pledged companion alone receives a bounded real +2 defensive strike, not a global outfit buff',()=>{
+  const ordinary=escortEncounter();
+  const loyal=escortEncounter();
+  const outsider=escortEncounter();
+  for(const sample of [ordinary,loyal,outsider]){
+    r.updateRegularEnemy(sample.f.state,sample.enemy,sample.f.mission,1/60);
+    assert.equal(sample.f.state.aiBrains[sample.enemy.id].mode,'engage');
+  }
+  r.updateHuntInsertionCompanions(ordinary.f.state,ordinary.f.mission,1/60);
+  r.updateHuntInsertionCompanions(loyal.f.state,loyal.f.mission,1/60,new Set(['karhek']));
+  r.updateHuntInsertionCompanions(outsider.f.state,outsider.f.mission,1/60,new Set(['serpent-vanguard']));
+  assert.equal(ordinary.enemy.health,91,'baseline escort damage 9');
+  assert.equal(loyal.enemy.health,89,'pledged real actor deals +2 damage only during the hunt');
+  assert.equal(outsider.enemy.health,91,'a pledged actor absent from the team cannot buff another one');
+  assert.equal(loyal.member.attackCooldown,ordinary.member.attackCooldown,
+    'the perk does not grant infinite strikes or bypass cadence');
+  assert.equal(loyal.f.state.insertion.companions.length,2,'no new invisible ally spawned by pledge');
 });
 
 test('walls prevent escort strikes, hostile acquisition and hostile projectiles', () => {
@@ -537,6 +617,40 @@ test('a downed hunter cannot move or attack; aid requires proximity and spends e
   assert.equal(r.commandHuntCompanion(f.state, a.id, 'aid'), false); close(a.health, 55);
 });
 
+test('aid preserves the agreed position or follow order, including a downed partner and a real archive resume', () => {
+  for (const order of ['hold', 'follow']) for (const injury of [60, 100]) {
+    const f = fixture(), member = f.state.insertion.companions[0];
+    assert.equal(r.commandHuntCompanion(f.state, member.id, order), true);
+    assert.equal(r.hurtHuntCompanion(member, injury), true);
+    f.state.player.x = member.x - 70;
+    f.state.player.medicomps = 1;
+
+    assert.equal(r.commandHuntCompanion(f.state, member.id, 'aid'), true);
+    assert.equal(f.state.player.medicomps, 0);
+    assert.equal(member.status, 'active');
+    assert.equal(member.order, order, 'medical help is not a new movement command');
+    close(member.health, 100 - injury + 55);
+
+    const decoded = r.deserializeActiveHuntCheckpoint(r.serializeActiveHuntCheckpoint(r.captureCheckpoint(f.state, 'resume'), 0));
+    assert.ok(decoded, 'the treated state passes the production archive decoder');
+    const restored = r.restoreCheckpoint(fixture().state, decoded.checkpoint, 'resume');
+    const partner = restored.insertion.companions[0], recovered = { ...f, state: restored };
+    assert.equal(partner.order, order);
+    close(partner.health, member.health);
+    restored.paused = false; // The normal resume screen keeps simulation paused until the player continues.
+    restored.player.x = partner.x + 450;
+    restored.player.facing = 1;
+    const atTreatment = partner.x;
+    step(recovered, .3);
+    if (order === 'hold') {
+      close(partner.x, atTreatment);
+      assert.equal(r.commandHuntCompanion(restored, partner.id, 'follow'), true);
+      step(recovered, .3);
+    }
+    assert.ok(partner.x > atTreatment, 'an explicit follow order still resumes the physical escort');
+  }
+});
+
 test('extraction never marks a remote companion evacuated; explicit leaving has a distinct persistent consequence', () => {
   const f = arena(), [a, b] = f.state.insertion.companions;
   f.state.phase = 'extraction'; f.state.player.x = f.state.world.extraction.x - f.state.player.width / 2;
@@ -587,4 +701,234 @@ test('native extraction interaction refuses remote members, then starts their bo
   assert.deepEqual(plain(completed[0].insertionOutcome.extracted), ['karhek', 'saketh']);
   assert.deepEqual(plain(completed[0].insertionOutcome.leftBehind), []);
   assert.deepEqual([...restoredPhases].sort(), ['boarding', 'departure']);
+});
+
+
+test('V22 earned companion mastery is a bounded real strike and cadence modifier, never a global boost',()=>{
+  const ordinary=escortEncounter(), trained=escortEncounter(), foreign=escortEncounter(), overLimit=escortEncounter();
+  for(const sample of [ordinary,trained,foreign,overLimit]){
+    r.updateRegularEnemy(sample.f.state,sample.enemy,sample.f.mission,1/60);
+    assert.equal(sample.f.state.aiBrains[sample.enemy.id].mode,'engage');
+  }
+  r.updateHuntInsertionCompanions(ordinary.f.state,ordinary.f.mission,1/60);
+  r.updateHuntInsertionCompanions(trained.f.state,trained.f.mission,1/60,new Set(['karhek']),
+    {karhek:{damageBonus:4,attackCooldownMultiplier:.94}});
+  r.updateHuntInsertionCompanions(foreign.f.state,foreign.f.mission,1/60,undefined,
+    {'pred-jungle-pre1987':{damageBonus:4,attackCooldownMultiplier:.94}});
+  r.updateHuntInsertionCompanions(overLimit.f.state,overLimit.f.mission,1/60,undefined,
+    {karhek:{damageBonus:999,attackCooldownMultiplier:0}});
+  assert.equal(ordinary.enemy.health,91,'baseline escort hit');
+  assert.equal(trained.enemy.health,85,'existing pledged +2 stacks with earned bounded +4');
+  assert.equal(foreign.enemy.health,91,'a film hunter absent from this mission grants no bonus');
+  assert.equal(overLimit.enemy.health,87,'a malformed injected modifier cannot exceed +4');
+  close(trained.member.attackCooldown,ordinary.member.attackCooldown*.94);
+  close(overLimit.member.attackCooldown,ordinary.member.attackCooldown*.94);
+  assert.equal(trained.f.state.insertion.companions.length,2,'mastery never spawns another actor');
+  assert.equal(ordinary.f.state.insertion.companions.length,2);
+});
+
+
+test('V23 training makes Saar-Kesh a modestly faster follower without creating extra crew',()=>{
+  const base=arena(),trained=arena(),spoofed=arena();
+  const configure=f=>{
+    const member=f.state.insertion.companions[0];
+    member.id='cadet-sable'; member.x=450; member.y=f.state.world.floorY-member.height;
+    member.order='follow'; member.attackCooldown=0; member.grounded=true;
+    f.state.insertion.companions[1].order='hold';
+    Object.assign(f.state.player,{x:900,y:f.state.world.floorY-f.state.player.height,facing:1});
+    return member;
+  };
+  const b=configure(base),t=configure(trained),s=configure(spoofed);
+  const stepTraining=(f,ability)=>r.stepHuntCompanions(f.state.insertion,{
+    delta:.1,elapsed:1,player:f.state.player,world:f.state.world,enemies:[],
+    covers:[],extracting:false,
+    ...(ability?{trainingDoctrineV23:ability}:{})
+  });
+  const a=stepTraining(base),trainedHits=stepTraining(trained,{'cadet-sable':'tracking'});
+  stepTraining(spoofed,{'cadet-cendre':'rear-guard'});
+  assert.equal(a.length,0); assert.equal(trainedHits.length,0);
+  assert.ok(t.x>b.x,'field-trained pisteur follows faster in the same live collision solver');
+  close(s.x,b.x,.01);
+  assert.equal(trained.state.insertion.companions.length,2,'training never creates a third body');
+  assert.equal(t.maxHealth,b.maxHealth,'training does not alter health');
+});
+
+test('V23 rear-guard doctrine extends Vrakh-Sen defensive selection without granting blind fire',()=>{
+  const basic=escortEncounter(), trained=escortEncounter();
+  const prepare=sample=>{
+    sample.member.id='cadet-cendre';sample.member.order='hold';
+    sample.member.attackCooldown=0;
+    sample.member.health=sample.member.maxHealth;
+    const center=sample.member.x+sample.member.width/2;
+    sample.enemy.x=center+104-sample.enemy.width/2;
+    sample.enemy.y=sample.f.state.world.floorY-sample.enemy.height;
+    sample.f.state.aiBrains[sample.enemy.id].mode='engage';
+    sample.f.state.aiBrains[sample.enemy.id].lostContactSeconds=0;
+    const input={delta:1/60,elapsed:1,world:sample.f.state.world,player:sample.f.state.player,
+      enemies:sample.f.state.enemies,enemyBrains:sample.f.state.aiBrains,covers:[],
+      extracting:false};
+    return input;
+  };
+  const one=prepare(basic),two=prepare(trained);
+  const noSkill=r.stepHuntCompanions(basic.f.state.insertion,one);
+  const trainedSkill=r.stepHuntCompanions(trained.f.state.insertion,{
+    ...two,trainingDoctrineV23:{'cadet-cendre':'rear-guard'}});
+  assert.equal(noSkill.length,0,'hold reach 100 cannot reach this already identified threat');
+  assert.equal(trainedSkill.length,1,'real trained guard can intercept within a still bounded strike radius');
+  assert.equal(trainedSkill[0].memberId,'cadet-cendre');
+  assert.ok(trainedSkill[0].damage>0);
+  assert.equal(trained.f.state.insertion.companions.length,2);
+  assert.equal(trained.member.maxHealth,basic.member.maxHealth);
+  assert.equal(trained.member.status,'active');
+  assert.equal(trained.member.order,'hold');
+});
+
+
+test('V25 five real tactical orders are distinct, bounded and do not invent early extraction',()=>{
+  const orders=r.HUNT_TACTICAL_ORDERS_V25;
+  assert.deepEqual(plain(orders), ['follow','hold','guard','regroup','extract']);
+  assert.ok(orders.every(order=>r.validHuntTacticalOrderV25(order)));
+  assert.equal(r.validHuntTacticalOrderV25('teleport'),false);
+  const base={memberIndex:0,leaderCenterX:1000,leaderFacing:1,extractionX:1800,extracting:false};
+  const guard=r.huntTacticalGoalV25({...base,order:'guard'});
+  const regroup=r.huntTacticalGoalV25({...base,order:'regroup'});
+  const hold=r.huntTacticalGoalV25({...base,order:'hold'});
+  const returnEarly=r.huntTacticalGoalV25({...base,order:'extract'});
+  const returnActual=r.huntTacticalGoalV25({...base,order:'extract',extracting:true});
+  assert.equal(guard.x,1075,'guard physically screens in front of the player');
+  assert.equal(regroup.x,945,'regroup deliberately falls behind the player');
+  assert.equal(hold.advance,false,'hold does not follow a moved goal');
+  assert.equal(returnEarly.extractionGoal,false,'early extraction never routes to a beacon');
+  assert.equal(returnActual.extractionGoal,true);
+  assert.equal(returnActual.x,1750);
+  assert.equal(r.huntTacticalMayTargetV25({order:'regroup',immediateThreat:false,distanceToLeader:40}),false);
+  assert.equal(r.huntTacticalMayTargetV25({order:'extract',immediateThreat:true,distanceToLeader:800}),true);
+  assert.equal(r.huntTacticalMayTargetV25({order:'guard',immediateThreat:false,distanceToLeader:900}),false);
+  assert.equal(r.huntTacticalMayTargetV25({order:'guard',immediateThreat:false,distanceToLeader:100}),true);
+});
+
+test('V25 guard and regroup travel using the native physical sweep, holding teammate stays still',()=>{
+  const f=arena(), [actor,other]=f.state.insertion.companions;
+  const leader=f.state.player;
+  Object.assign(leader,{x:900,facing:1});
+  assert.equal(r.commandHuntCompanion(f.state,other.id,'hold'),true);
+  const fixed=other.x;
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'guard'),true);
+  let largestStep=0,previousX=actor.x;
+  step(f,7,()=>{
+    largestStep=Math.max(largestStep,Math.abs(actor.x-previousX));
+    previousX=actor.x;
+  });
+  assert.equal(actor.order,'guard');
+  assert.ok(actor.x>leader.x,'guard crosses physically to protective front position');
+  assert.ok(largestStep<=400/60+.5,'no instant snap or illegal speed');
+  close(other.x,fixed);
+  const guardX=actor.x;
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'regroup'),true);
+  step(f,4);
+  assert.ok(actor.x<leader.x,'regroup moves physically behind the player');
+  assert.ok(actor.x<guardX-60);
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'follow'),true);
+  assert.equal(actor.order,'follow');
+});
+
+test('V25 extract command requires the actual extraction phase and still needs the true boarding checks',()=>{
+  const f=arena(),[actor,other]=f.state.insertion.companions;
+  f.state.world.extraction={...f.state.world.extraction,x:1600};
+  Object.assign(f.state.player,{x:800,facing:1});
+  other.order='hold';other.x=2700;
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'extract'),false);
+  f.state.phase='extraction';
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'extract'),true);
+  assert.equal(actor.order,'extract');
+  assert.equal(r.beginHuntCompanionBoarding(f.state.insertion,f.state.world),false,
+    'an order is not a magical extraction or ship boarding');
+  step(f,13);
+  assert.ok(actor.x>1350 && actor.x<1800,'member reaches the true beacon by walking/running');
+  assert.equal(actor.status,'active');
+  assert.equal(r.beginHuntCompanionBoarding(f.state.insertion,f.state.world),false,
+    'second distant member and player have not boarded');
+});
+
+test('V25 physical tactical order survives an active checkpoint, forged orders are invalid',()=>{
+  const f=fixture(),id=f.state.insertion.companions[0].id;
+  assert.equal(r.commandHuntCompanion(f.state,id,'guard'),true);
+  const checkpoint=r.captureCheckpoint(f.state,'resume');
+  const restored=r.restoreCheckpoint(fixture().state,checkpoint,'resume');
+  assert.equal(restored.insertion.companions[0].order,'guard');
+  const forged=r.captureCheckpoint(f.state,'resume');
+  forged.insertion.companions[0].order='instant-extract';
+  assert.equal(r.deserializeActiveHuntCheckpoint(r.serializeActiveHuntCheckpoint(forged,0)),null,
+    'a forged tactical order cannot enter a portable archive');
+  const live=fixture().state;
+  const refused=r.restoreCheckpoint(live,forged,'resume');
+  assert.equal(refused.paused,true);
+  assert.match(refused.message,/reprise refusée/);
+  assert.deepEqual(plain(refused.insertion),plain(live.insertion),
+    'refusal keeps the live triad intact instead of applying the forged order');
+  const legacy=r.captureCheckpoint(f.state,'resume');
+  legacy.insertion.companions[0].order='hold';
+  assert.equal(r.restoreCheckpoint(fixture().state,legacy,'resume').insertion.companions[0].order,'hold');
+});
+
+test('V25 regroup suppresses opportunistic strikes; guard responds only to visible local threats',()=>{
+  const f=arena(),[actor,other]=f.state.insertion.companions;
+  Object.assign(actor,{x:1050,y:f.state.world.floorY-actor.height,attackCooldown:0,order:'regroup'});
+  other.x=3500;other.order='hold';
+  Object.assign(f.state.player,{x:980,facing:1});
+  const enemy=regular(f,{x:1110,health:100});
+  f.state.aiBrains[enemy.id].mode='engage';
+  f.state.aiBrains[enemy.id].lostContactSeconds=0;
+  enemy.pendingAttackId=null;
+  enemy.pendingAttackTargetId=undefined;
+  r.updateHuntInsertionCompanions(f.state,f.mission,0);
+  assert.equal(enemy.health,100,'no unsolicited pursuit while regrouping');
+  assert.equal(r.commandHuntCompanion(f.state,actor.id,'guard'),true);
+  actor.attackCooldown=0;
+  r.updateHuntInsertionCompanions(f.state,f.mission,0);
+  assert.ok(enemy.health<100,'guard may protect when a nearby enemy actively engages');
+  assert.equal(other.order,'hold');
+});
+
+
+test('V25.1 learned field and confirmed loyalty damage use one earned cap, pledge stays separate',()=>{
+  const bonus=r.combineCompanionCombatBonusesV251;
+  assert.deepEqual(plain(bonus({fieldMasteryDamage:0,loyaltyMasteryDamage:0,pledged:false})),
+    {field:0,loyalty:0,earned:0,pledged:0,total:0});
+  assert.equal(bonus({fieldMasteryDamage:4,loyaltyMasteryDamage:3,pledged:true}).total,6,
+    '4 + 3 + 2 must NOT become +9 as two copies of the same earned skill');
+  assert.equal(bonus({fieldMasteryDamage:0,loyaltyMasteryDamage:3,pledged:true}).total,5,
+    'a source-locked guest can gain cooperation and an earned pledge without field XP');
+  assert.equal(bonus({fieldMasteryDamage:4,loyaltyMasteryDamage:0,pledged:false}).total,4,
+    'original V22 field-only combat must remain byte-equivalent');
+  assert.equal(bonus({fieldMasteryDamage:999,loyaltyMasteryDamage:3,pledged:false}).total,3,
+    'a forged field bonus is rejected, not clamped into a new entitlement');
+  assert.equal(bonus({fieldMasteryDamage:1.5,loyaltyMasteryDamage:-4,pledged:true}).total,2);
+  assert.equal(bonus({fieldMasteryDamage:NaN,loyaltyMasteryDamage:Infinity,pledged:false}).total,0);
+  assert.equal(r.COMPANION_DAMAGE_CAPS_V251.combinedMax,6);
+});
+
+test('V25.1 an actual living escort strike never adds separate V22+V23 raw damage together',()=>{
+  const f=arena(),[actor,other]=f.state.insertion.companions;
+  const enemy=regular(f,{x:actor.x+65,health:100});
+  Object.assign(actor,{order:'hold',attackCooldown:0,y:f.state.world.floorY-actor.height});
+  other.x=3500;other.order='hold';
+  Object.assign(f.state.player,{x:actor.x+110,facing:1});
+  enemy.pendingAttackId='melee-attack';
+  enemy.pendingAttackTargetId='hunter';
+  const base={delta:0,elapsed:1,world:f.state.world,player:f.state.player,
+    enemies:[enemy],extracting:false};
+  const ordinary=r.stepHuntCompanions(f.state.insertion,base);
+  const a=ordinary.find(s=>s.memberId===actor.id);
+  assert.ok(a,'a genuinely telegraphed hostile target must be in melee reach');
+  actor.attackCooldown=0;
+  const combined=r.stepHuntCompanions(f.state.insertion,{
+    ...base,
+    masteryCombatV22:{[actor.id]:{damageBonus:4,attackCooldownMultiplier:0.94}},
+    cooperationDamageBonusV23:new Map([[actor.id,3]]),
+    loyaltyPledgedIds:new Set([actor.id]),
+  });
+  assert.equal(combined.find(s=>s.memberId===actor.id).damage,a.damage+6,
+    'single cap +4 and already verified pledged +2; never +9');
+  assert.equal(actor.maxHealth,100,'no health inflation or bypass of checkpoint bounds');
 });

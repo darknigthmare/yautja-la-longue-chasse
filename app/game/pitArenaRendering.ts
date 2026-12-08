@@ -1,3 +1,4 @@
+import { getPitDlcStage, getPitDlcStagePack, pitDlcStageArtUrl } from "./systems/pitDlcCatalogue";
 import { getPitStageLifeV66Stage, getPitStageLifeV66Paths, type PitStageLifeManifestV66 } from "./pitStageLifeV66";
 import { getPitStageLifeV63Stage, getPitStageV63Paths, type PitStageLifeManifestV63, type PitStageLifeStageV63 } from "./pitStageLifeV63";
 import { drawPitStageLifeV63 } from "./pitStageLifeRenderingV63";
@@ -202,6 +203,10 @@ function getLegacyPitArenaArtPaths(arenaId: PitArenaId): readonly string[] {
 }
 
 export function getPitArenaArtPaths(arenaId: PitArenaId): readonly string[] {
+  const pack = getPitDlcStagePack(arenaId);
+  if (pack?.runtimeArenaId) return getPitArenaArtPaths(pack.runtimeArenaId);
+  const panorama = pitDlcStageArtUrl(arenaId);
+  if (panorama) return [panorama];
   const productionKit = resolvePitArenaProductionKit(arenaId);
   const catalogueId = productionKit?.catalogueId ?? arenaId;
   return [...new Set([...(productionKit?.paths ?? getLegacyPitArenaArtPaths(arenaId)),
@@ -260,7 +265,14 @@ export async function loadPitArenaArt(arenaId: PitArenaId, options: {
   stageLifeManifestV66?: PitStageLifeManifestV66;
   stageLifeManifestV62?: PitStageLifeManifestV62; stageLifeManifestV63?: PitStageLifeManifestV63;
 } = {}): Promise<PitArenaArtBank> {
-  let productionKit = resolvePitArenaProductionKit(arenaId, options.productionManifest) ?? undefined;
+  const panorama = pitDlcStageArtUrl(arenaId);
+  const pack = getPitDlcStagePack(arenaId);
+  if (pack?.runtimeArenaId) {
+    const native = await loadPitArenaArt(pack.runtimeArenaId, options);
+    return { ...native, arenaId };
+  }
+  const dimensions = pack?.panorama;
+  let productionKit = panorama ? undefined : resolvePitArenaProductionKit(arenaId, options.productionManifest) ?? undefined;
   const stageLifeV66 = getPitStageLifeV66Stage(productionKit?.catalogueId ?? arenaId, options.stageLifeManifestV66) ?? undefined;
   const stageLifeV61 = getPitStageLifeV61Stage(productionKit?.catalogueId ?? arenaId, options.stageLifeManifestV61) ?? undefined;
   const stageLifeV63 = getPitStageLifeV63Stage(productionKit?.catalogueId ?? arenaId, options.stageLifeManifestV63) ?? undefined;
@@ -277,7 +289,7 @@ export async function loadPitArenaArt(arenaId: PitArenaId, options: {
     throw new Error(`V61 gesture replacement has no native actor: ${event.id}`);
   }
   const nativeEvents = new Map([...(stageLifeV66?.events ?? []), ...(stageLifeV60?.events ?? []), ...(stageLifeV61?.events ?? []), ...(stageLifeV62?.events ?? []), ...(stageLifeV63?.events ?? []), ...(stageStoryV61?.events ?? [])].map(event => [event.src, event]));
-  const requestedPaths = new Set([...(productionKit?.paths ?? getLegacyPitArenaArtPaths(arenaId)), ...lifePaths, ...nativeEvents.keys()]);
+  const requestedPaths = new Set(panorama ? [panorama] : [...(productionKit?.paths ?? getLegacyPitArenaArtPaths(arenaId)), ...lifePaths, ...nativeEvents.keys()]);
   const expectedFrames = new Map(productionKit?.planes.flatMap(plane => plane.assets.flatMap(asset => asset.frames.map(frame => [frame.path, frame] as const))) ?? []);
   const images = new Map<string, HTMLImageElement>();
   const failedPaths = new Set<string>();
@@ -306,6 +318,7 @@ export async function loadPitArenaArt(arenaId: PitArenaId, options: {
       const expected = expectedFrames.get(src)?.generation;
       const nativeEvent = nativeEvents.get(src);
       finish(image.naturalWidth > 0 && image.naturalHeight > 0
+        && (!dimensions || (image.naturalWidth === dimensions.width && image.naturalHeight === dimensions.height))
         && (!lifePaths.has(src) || isPitArenaLifeSheetSize(image.naturalWidth, image.naturalHeight))
         && (!nativeEvent || isPitStageLifeV60ImageSize(nativeEvent, image.naturalWidth, image.naturalHeight))
         && (!expected || (image.naturalWidth === expected.width && image.naturalHeight === expected.height)));
@@ -325,14 +338,14 @@ export async function loadPitArenaArt(arenaId: PitArenaId, options: {
   }
   if (signal?.aborted) { images.clear(); requestedPaths.forEach(src => failedPaths.add(src)); }
   return { arenaId, images, requestedPaths, failedPaths, cancelled: Boolean(signal?.aborted), productionKit, stageLifeV66, stageLifeV60, stageLifeV61, stageLifeV62, stageLifeV63, stageStoryV61,
-    unavailable: !productionKit && !PIT_ARENA_ART_DEFINITIONS[arenaId] };
+    unavailable: !panorama && !productionKit && !PIT_ARENA_ART_DEFINITIONS[arenaId] };
 }
 
 function drawProps(context: CanvasRenderingContext2D, plane: "P1" | "P2" | "P3" | "P5", state: PitCombatState,
   camera: PitPresentationCamera, bank: PitArenaArtBank, options: PitArenaRenderOptions): boolean {
   const transform = getPitArenaLayerTransform(state.arenaId, plane, camera, options.reducedMotion);
   let drawn = false;
-  for (const item of PIT_ARENA_ART_DEFINITIONS[state.arenaId]?.planes[plane] ?? []) {
+  for (const item of PIT_ARENA_ART_DEFINITIONS[getPitDlcStagePack(state.arenaId)?.runtimeArenaId ?? state.arenaId]?.planes[plane] ?? []) {
     const image = bank.images.get(item.src);
     if (!image) continue;
     const width = item.height * image.naturalWidth / image.naturalHeight;
@@ -577,6 +590,46 @@ function drawProductionBackdrop(context: CanvasRenderingContext2D, state: PitCom
   ])], life, stageLifeV66, stageLifeV60, stageLifeV61, stageLifeV62, stageLifeV63, stageStoryV61 };
 }
 
+/** Two adjacent windows of one authored panorama. The floor and scenery share
+ * the gameplay transform, so a zoom never detaches feet from their contact line.
+ * This is one bitmap plane, not a claim of six independently generated layers. */
+function drawDlcPanorama(context: CanvasRenderingContext2D, state: PitCombatState,
+  camera: PitPresentationCamera, bank: PitArenaArtBank | null, options: PitArenaRenderOptions): PitArenaDrawReport {
+  const stage = getPitDlcStage(state.arenaId)!;
+  const src = pitDlcStageArtUrl(state.arenaId)!;
+  const image = bank?.images.get(src);
+  const arena = PIT_ARENAS[state.arenaId];
+  context.save();
+  try {
+    context.fillStyle = arena.palette.sky;
+    context.fillRect(0, 0, arena.width, arena.height);
+    if (!image) return { drawnPlanes: [], missingPaths: [src] };
+    const panorama = getPitDlcStagePack(state.arenaId)!.panorama!;
+    const windowWidth = image.naturalWidth * panorama.viewportWidthRatio;
+    const windowX = image.naturalWidth * panorama.sectorOffsets[stage.sector];
+    const fit = arena.width / windowWidth;
+    const height = image.naturalHeight * fit;
+    const top = arena.groundY - height * panorama.groundRatio;
+    const transform = getPitArenaLayerTransform(state.arenaId, 'P4', camera, options.reducedMotion);
+    // Overscan the backdrop for the widest camera; the actual contact surface
+    // is then rendered at its fixed world position over it.
+    context.drawImage(image, windowX, 0, windowWidth, image.naturalHeight, 0, 0, arena.width, arena.height);
+    context.translate(transform.translateX, transform.translateY);
+    context.scale(transform.scale, transform.scale);
+    context.imageSmoothingEnabled = true;
+    context.drawImage(image, -windowX * fit, top, image.naturalWidth * fit, height);
+    context.fillStyle = 'rgba(5,9,11,.35)';
+    context.fillRect(-1000, arena.groundY, 3000, 800);
+    context.fillStyle = options.highContrast ? '#c4ffed' : 'rgba(209,214,203,.22)';
+    context.fillRect(-1000, arena.groundY, 3000, options.highContrast ? 2 : 1);
+    if (options.highContrast) {
+      context.fillStyle = 'rgba(4,12,15,.48)';
+      context.fillRect(-1000, -1000, 3000, 2500);
+    }
+    return { drawnPlanes: ['P0'], missingPaths: [] };
+  } finally { context.restore(); }
+}
+
 /** Called on an untransformed canvas, before the combat world transform. */
 export function drawPitArenaBackdrop(context: CanvasRenderingContext2D, state: PitCombatState, camera: PitPresentationCamera,
   bank: PitArenaArtBank | null, options: PitArenaRenderOptions = {}): PitArenaDrawReport {
@@ -585,8 +638,9 @@ export function drawPitArenaBackdrop(context: CanvasRenderingContext2D, state: P
       { ...camera, arenaId: options.sceneArenaId }, bank, { ...options, sceneArenaId: undefined });
   }
   const arena = PIT_ARENAS[state.arenaId];
-  const art = PIT_ARENA_ART_DEFINITIONS[state.arenaId];
+  const art = PIT_ARENA_ART_DEFINITIONS[getPitDlcStagePack(state.arenaId)?.runtimeArenaId ?? state.arenaId];
   const validBank = bank && bank.arenaId === state.arenaId && !bank.cancelled ? bank : null;
+  if (pitDlcStageArtUrl(state.arenaId)) return drawDlcPanorama(context, state, camera, validBank, options);
   if (validBank?.productionKit) return drawProductionBackdrop(context, state, camera, validBank, options);
   const drawnPlanes: PitArenaPlaneId[] = [];
   context.save();
@@ -673,5 +727,5 @@ export function drawPitArenaForeground(context: CanvasRenderingContext2D, state:
     return { drawnPlanes: drawn ? ["P5"] : [], missingPaths: plane?.assets.flatMap(asset => asset.frames.map(frame => frame.path)).filter(src => !bank.images.has(src)) ?? [] };
   }
   const drawn = drawProps(context, "P5", state, camera, bank, options);
-  return { drawnPlanes: drawn ? ["P5"] : [], missingPaths: (PIT_ARENA_ART_DEFINITIONS[state.arenaId]?.planes.P5 ?? []).filter(item => !bank.images.has(item.src)).map(item => item.src) };
+  return { drawnPlanes: drawn ? ["P5"] : [], missingPaths: (PIT_ARENA_ART_DEFINITIONS[getPitDlcStagePack(state.arenaId)?.runtimeArenaId ?? state.arenaId]?.planes.P5 ?? []).filter(item => !bank.images.has(item.src)).map(item => item.src) };
 }

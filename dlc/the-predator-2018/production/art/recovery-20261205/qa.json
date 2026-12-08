@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "method": "Read-only PNG measurement with Pillow, visual inspection of generated output and references; original files copied without decoding or rewriting. No image pixel modification.",
+  "assets": [
+    {
+      "identity": "fugitive",
+      "sourcePath": "dlc/the-predator-2018/production/art/recovery-20261205/fugitive-armored-three-quarter-right-candidate.png",
+      "publicPath": "public/game/the-predator-2018/recovery-20261205/fugitive-armored-three-quarter-right-candidate.png",
+      "bytes": 2180725,
+      "sha256": "7ab87692785b9df2360ab13fdd2e6993ea0d9a776e9ef2c7b5a03d8eb01b6b1f",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "publicCopyMatchesOriginal": true,
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1051324,
+        "transparentPercent": 66.8414,
+        "opaquePixels": 0,
+        "nearOpaquePixelsAtLeast250": 462297,
+        "nonzeroBorderPixels": 30,
+        "borderAlphaMax": 2,
+        "boundsByThreshold": {
+          "1": [
+            29,
+            0,
+            1010,
+            1536
+          ],
+          "5": [
+            146,
+            6,
+            823,
+            1519
+          ],
+          "16": [
+            148,
+            6,
+            823,
+            1519
+          ],
+          "128": [
+            148,
+            7,
+            822,
+            1518
+          ],
+          "250": [
+            150,
+            10,
+            821,
+            1517
+          ]
+        },
+        "visibleBodyTouchesBorderAtThreshold16": false
+      },
+      "visualReview": {
+        "wholeSingleFigure": true,
+        "identityInspectedAgainstReferences": true,
+        "humanArtValidated": false,
+        "canonCertified": false,
+        "gameplayIntegrated": false,
+        "animationComplete": false,
+        "selectedForSourceConsultation": true,
+        "notes": [
+          "Domed biomask, closed metallic mesh chest armor, black ribbed waist, mottled ochre skin, pale kneecaps and gold detailed dark shin guards are retained.",
+          "Complete figure, but only 6 pixels of head padding at alpha threshold 5; not an animation-ready frame.",
+          "Pose is a static three-quarter view, not a fully lateral combat frame.",
+          "Transparency is real. RGB colors behind alpha=0 can look like a background in previews that ignore alpha; border noise is at most 2/255.",
+          "No exhaustive film-frame overlay comparison or human art approval."
+        ]
+      }
+    },
+    {
+      "identity": "upgrade",
+      "sourcePath": "dlc/the-predator-2018/production/art/recovery-20261205/rejected/upgrade-armored-three-quarter-right-initial.png",
+      "publicPath": null,
+      "bytes": 2174750,
+      "sha256": "102786bd9ef204099bcb8d21f6c2a569a6f441e402952108c16919fee607b88e",
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "originalBytesPreserved": true,
+      "publicCopyMatchesOriginal": null,
+      "alpha": {
+        "extrema": [
+          0,
+          254
+        ],
+        "transparentPixels": 1055378,
+        "transparentPercent": 67.0991,
+        "opaquePixels": 0,
+        "nearOpaquePixelsAtLeast250": 462719,
+        "nonzeroBorderPixels": 54,
+        "borderAlphaMax": 1,
+        "boundsByThreshold": {
+          "1": [
+            0,
+            10,
+            1006,
+            1536
+          ],
+          "5": [
+            161,
+            11,
+            879,
+            1523
+          ],
+          "16": [
+            162,
+            12,
+            879,
+            1523
+          ],
+          "128": [
+            162,
+            12,
+            878,
+            1522
+          ],
+          "250": [
+            164,
+            30,
+            877,
+            1519
+          ]
+        },
+        "visibleBodyTouchesBorderAtThreshold16": false
+      },
+      "visualReview": {
+        "wholeSingleFigure": true,
+        "identityInspectedAgainstReferences": true,
+        "humanArtValidated": false,
+        "canonCertified": false,
+        "gameplayIntegrated": false,
+        "animationComplete": false,
+        "selectedForSourceConsultation": false,
+        "notes": [
+          "Rejected: visible toy articulation joints at shoulders/upper arms, hips, knees and ankles.",
+          "An imagegen-only corrective edit was refused at output moderation; no corrected output exists.",
+          "No public asset or current selection is created for this rejected attempt."
+        ]
+      }
+    }
+  ]
+}

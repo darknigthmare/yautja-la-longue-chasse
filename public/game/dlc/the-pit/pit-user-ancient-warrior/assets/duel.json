@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-ancient-warrior",
+  "arenaId": "arena-dlc-user-ancient-warrior-duel",
+  "runtimeArenaId": "arena-122-avp-2004-sacrificial-chamber",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/0f1a3e26c049ffecf8b4f269df20b466560254f90a8d7ad879c2faebdc42d80c.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/0f1a3e26c049ffecf8b4f269df20b466560254f90a8d7ad879c2faebdc42d80c.png",
+    "stanceSha256": "0f1a3e26c049ffecf8b4f269df20b466560254f90a8d7ad879c2faebdc42d80c",
+    "defaultVariantId": "ancient-warrior-avec-casque-0f1a3e26c0"
+  },
+  "variants": [
+    {
+      "id": "ancient-warrior-avec-casque-0f1a3e26c0",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/0f1a3e26c049ffecf8b4f269df20b466560254f90a8d7ad879c2faebdc42d80c.png",
+      "sha256": "0f1a3e26c049ffecf8b4f269df20b466560254f90a8d7ad879c2faebdc42d80c"
+    },
+    {
+      "id": "ancient-warrior-sans-casque-9ae5dd0c93",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/9ae5dd0c93a6180e564f197df8497d471c2660686bad7c822325fdb7f71c2daa.png",
+      "sha256": "9ae5dd0c93a6180e564f197df8497d471c2660686bad7c822325fdb7f71c2daa"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://necaonline.com/2016/04/closer-look-predator-series-15-action-figures/",
+    "https://necaonline.com/2015/12/predator-7-scale-action-figures-series-15-assortment/"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "H073",
+  "version": "2.0",
+  "generation_tool": "image_gen built-in",
+  "status": "complete",
+  "full_body": {
+    "path": "full_body/H073_full_body.png",
+    "width": 1024,
+    "height": 1536,
+    "bytes": 1934731,
+    "sha256": "a7aae53921340513556b676ea47c373523defaa91bfb281bde2cc94c9e64f703"
+  },
+  "portrait": {
+    "path": "portraits/H073_portrait.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 1970782,
+    "sha256": "0eb27dcaffd69ab664a83788e8da2a468d79b39e79bfc1b881ec05387343e4dc"
+  },
+  "revision_files": []
+}

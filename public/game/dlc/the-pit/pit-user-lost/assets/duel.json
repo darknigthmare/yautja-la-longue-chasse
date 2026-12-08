@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-lost",
+  "arenaId": "arena-dlc-user-lost-duel",
+  "runtimeArenaId": "arena-106-predator-2-1990-trophy-ship",
+  "association": "existing-work-setting",
+  "sourceStatus": "resolved",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/aeab570085b26a9023423a64eaa29df36728baf5b88f53d387a356920793d569.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/aeab570085b26a9023423a64eaa29df36728baf5b88f53d387a356920793d569.png",
+    "stanceSha256": "aeab570085b26a9023423a64eaa29df36728baf5b88f53d387a356920793d569",
+    "defaultVariantId": "armored-lost-avec-casque-aeab570085"
+  },
+  "variants": [
+    {
+      "id": "armored-lost-avec-casque-aeab570085",
+      "name": "Armored Lost · Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/aeab570085b26a9023423a64eaa29df36728baf5b88f53d387a356920793d569.png",
+      "sha256": "aeab570085b26a9023423a64eaa29df36728baf5b88f53d387a356920793d569"
+    },
+    {
+      "id": "armored-lost-sans-casque-96e13fc7b8",
+      "name": "Armored Lost · Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/96e13fc7b86e863d57f986fd5b5e6ab872352472f136d81d6a08a755ee4fcb42.png",
+      "sha256": "96e13fc7b86e863d57f986fd5b5e6ab872352472f136d81d6a08a755ee4fcb42"
+    },
+    {
+      "id": "classic-lost-avec-casque-5c3fa75120",
+      "name": "Lost (classic) · Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/5c3fa751206f9fd77b9ac04159652add87f3890a5e195a567a4c16f54eb0f16d.png",
+      "sha256": "5c3fa751206f9fd77b9ac04159652add87f3890a5e195a567a4c16f54eb0f16d"
+    },
+    {
+      "id": "classic-lost-sans-casque-8d719978d7",
+      "name": "Lost (classic) · Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/8d719978d7341f245745c024659bceb930c792566ea0896d971f4f24863e78fe.png",
+      "sha256": "8d719978d7341f245745c024659bceb930c792566ea0896d971f4f24863e78fe"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://www.20thcenturystudios.com/movies/predator-2",
+    "https://necaonline.com/2020/02/predator-2-7-scale-action-figure-ultimate-armored-lost-predator/",
+    "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/515851.jpg",
+    "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2020/02/5158513.jpg",
+    "https://necaonline.com/2012/08/predators-introducing-the-lost-tribe-from-our-series-6-action-figures/"
+  ]
+}

@@ -1,0 +1,2270 @@
+[
+  {
+    "id": "thermal-caves-q01",
+    "regionId": "thermal-caves",
+    "number": 1,
+    "title": "La chaleur empruntée",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-a",
+      "title": "La chaleur empruntée",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Le poste des foyers enregistre une baisse alors que les fumerolles restent régulières."
+    },
+    "premise": "Kha’ru soupçonne un ancien circuit encore alimenté. Il cherche une explication avant de blâmer les artisans qui travaillent en aval.",
+    "giver": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "motive": "Il a recommandé de maintenir le poste pendant les derniers travaux.",
+      "limitedKnowledge": "Il connaît les mesures du poste, pas le trajet derrière la paroi."
+    },
+    "estimatedMinutes": [
+      25,
+      40
+    ],
+    "stages": [
+      {
+        "title": "Lire le dépôt blanc",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Comparer les dépôts autour du conduit principal aux traces du vieux circuit.",
+        "revelation": "Le dépôt récent se poursuit vers une branche supposée abandonnée.",
+        "id": "s1"
+      },
+      {
+        "title": "Le rythme emprunté",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer les deux évents depuis la station supérieure.",
+        "revelation": "Le second souffle reprend une partie du premier cycle.",
+        "id": "s2"
+      },
+      {
+        "title": "Une cause à éprouver",
+        "location": "upper",
+        "activity": "choose",
+        "objective": "Choisir entre suivre la branche et récupérer le relevé qui la déclarait inactive.",
+        "revelation": "Le bruit confirme une circulation, pas une décision volontaire.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Suivre les dépôts",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la continuité des dépôts au point de galerie.",
+            "consequence": "Le carnet privilégie une dérivation encore active.",
+            "flag": "thermal-caves-q01:a"
+          },
+          {
+            "id": "b",
+            "label": "Relire la déclaration",
+            "nextActivity": "recover",
+            "nextObjective": "Relever la plaquette détachée de l’ancien circuit.",
+            "consequence": "Le carnet conserve une fermeture annoncée à vérifier.",
+            "flag": "thermal-caves-q01:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Le contrôle choisi",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner la continuité des dépôts au point de galerie.",
+        "revelation": "La différence entre le plan et le terrain devient certaine.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Kha’ru le décalage entre plan et circulation.",
+        "revelation": "La sortie n’a fermé aucune conduite ni accusé un artisan.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le chapitre suivant recherchera pourquoi la branche devait rester accessible.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après un retour sûr, reprendre la mesure manquante sans perdre le premier relevé.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Kha’ru reconnaît une cause matérielle avant le jugement."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : un plan ancien est confronté au dépôt présent avant toute attribution de faute.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Le pisteur pose sa paume devant le souffle puis la retire.",
+      "line": "Il passe encore quelque chose. Le plan ne respire pas.",
+      "environmentalCue": "Un dépôt blanc récent traverse une ancienne marque de fermeture."
+    }
+  },
+  {
+    "id": "thermal-caves-q02",
+    "regionId": "thermal-caves",
+    "number": 2,
+    "title": "Le foyer des absents",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-a",
+      "title": "La chaleur empruntée",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q01"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Khor’rhek reconnaît sur le vieux plan une dérivation destinée aux outils de retour."
+    },
+    "premise": "La branche chauffait un poste temporaire utilisé après les chasses. L’artisane veut savoir si sa persistance vient d’un oubli ou d’une nécessité encore réelle.",
+    "giver": {
+      "name": "Khor’rhek",
+      "role": "Artisane des balises",
+      "motive": "Elle avait prévu ce poste pour les équipements rendus inutilisables par le froid.",
+      "limitedKnowledge": "Elle connaît son intention initiale, pas les usages après son départ."
+    },
+    "estimatedMinutes": [
+      30,
+      45
+    ],
+    "stages": [
+      {
+        "title": "L’usage prévu",
+        "location": "hall",
+        "activity": "inspect",
+        "objective": "Comparer le plan de dérivation avec le relevé du poste de retour.",
+        "revelation": "Le poste ne devait pas alimenter les foyers de logement.",
+        "id": "s1"
+      },
+      {
+        "title": "Le relevé laissé",
+        "location": "upper",
+        "activity": "recover",
+        "objective": "Relever la plaquette d’usage déposée près de l’évent secondaire.",
+        "revelation": "Les dernières indications concernent des outils, sans nom de leur porteur.",
+        "id": "s2"
+      },
+      {
+        "title": "Une chaleur régulière",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer le souffle du vieux poste pendant un cycle entier.",
+        "revelation": "Le débit reste compatible avec un petit usage, pas avec toute la baisse.",
+        "id": "s3"
+      },
+      {
+        "title": "Réduire l’accusation",
+        "location": "upper",
+        "activity": "choose",
+        "objective": "Choisir le contrôle qui précisera ce que le vieux poste explique.",
+        "revelation": "Une branche active peut être utile sans être la seule cause de perte.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les dépôts",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la largeur des dépôts sur les deux conduits.",
+            "consequence": "Le dossier retient une cause partielle.",
+            "flag": "thermal-caves-q02:a"
+          },
+          {
+            "id": "b",
+            "label": "Mesurer le second cycle",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le second souffle après le retour du conduit principal.",
+            "consequence": "Le dossier retient un décalage de distribution.",
+            "flag": "thermal-caves-q02:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "title": "Le partage mesurable",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner la largeur des dépôts sur les deux conduits.",
+        "revelation": "Une fuite supplémentaire doit être cherchée ailleurs.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à l’artisane ce que sa branche explique et ce qu’elle n’explique pas.",
+        "revelation": "L’ancien usage reste documenté sans autoriser une réparation fictive.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La série conserve le rôle du poste et l’existence d’une perte non expliquée.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Les relevés du poste restent acquis si le second cycle doit être repris.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Khor’rhek reconnaît un usage compris avant d’être condamné."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : les Artisans séparent utilité d’un ouvrage et défaut constaté.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle montre l’appui prévu pour un outil, pas une demeure.",
+      "line": "J’ai laissé de la chaleur pour ceux qui revenaient.",
+      "environmentalCue": "Un petit logement d’outil reste visible près du conduit."
+    }
+  },
+  {
+    "id": "thermal-caves-q03",
+    "regionId": "thermal-caves",
+    "number": 3,
+    "title": "Le compte des deux souffles",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-a",
+      "title": "La chaleur empruntée",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q02"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Les relevés du vieux foyer laissent une perte qui ne correspond à aucun usage déclaré."
+    },
+    "premise": "Grath’ar veut établir où la pression se dissipe, pour transmettre un travail précis aux ateliers et cesser les accusations croisées.",
+    "giver": {
+      "name": "Grath’ar",
+      "role": "Veilleur",
+      "motive": "Il surveille les fenêtres où les chasseurs peuvent franchir la galerie.",
+      "limitedKnowledge": "Il connaît les avertissements de son poste, pas l’état interne des conduites."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "title": "Deux avertissements",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer les cycles des évents successifs depuis les stations sûres.",
+        "revelation": "Le second reprend avant la fin du premier.",
+        "id": "s1"
+      },
+      {
+        "title": "La fissure de reprise",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner le dépôt en éventail autour du conduit profond.",
+        "revelation": "La perte provient aussi d’une fuite derrière une ancienne fixation.",
+        "id": "s2"
+      },
+      {
+        "title": "La chambre occupée",
+        "location": "deep",
+        "activity": "hunt",
+        "objective": "Vaincre la créature de la chambre profonde qui empêche le relevé rapproché.",
+        "revelation": "Le combat dégage une fenêtre d’observation pendant cette sortie.",
+        "id": "s3"
+      },
+      {
+        "title": "Ce que le rapport doit prioriser",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir la dernière vérification utile aux ateliers.",
+        "revelation": "Le circuit utile et la fuite sont désormais deux questions distinctes.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Décrire la fuite",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les limites du dépôt récent au poste profond.",
+            "consequence": "Le carnet privilégie une intervention à étudier sur la fuite.",
+            "flag": "thermal-caves-q03:a"
+          },
+          {
+            "id": "b",
+            "label": "Décrire le franchissement",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la fenêtre entre les deux souffles de la chambre.",
+            "consequence": "Le carnet privilégie un avertissement de passage documenté.",
+            "flag": "thermal-caves-q03:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "title": "La conclusion de terrain",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les limites du dépôt récent au poste profond.",
+        "revelation": "La sortie décrit un besoin de travail sans le réaliser à distance.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Grath’ar les deux causes et la priorité retenue.",
+        "revelation": "Les ateliers disposent d’un diagnostic ; aucune conduite n’est déclarée réparée.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet clôt la chaîne en distinguant usage conservé, fuite et priorité du rapport.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Un retour sûr conserve les comparaisons ; la chambre combattue doit être validée selon l’état de sortie.",
+    "reward": {
+      "marks": 65,
+      "recognition": "Le veilleur reconnaît un diagnostic exploitable."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : les responsabilités sont attachées aux actes attestés, jamais au seul rang.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il trace deux lignes séparées dans la poussière de sa manche.",
+      "line": "Le poste prend sa part. La pierre laisse perdre le reste.",
+      "environmentalCue": "Le dépôt en éventail ne suit pas le petit conduit d’usage."
+    }
+  },
+  {
+    "id": "thermal-caves-q04",
+    "regionId": "thermal-caves",
+    "number": 4,
+    "title": "La trempe refusée",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-c",
+      "title": "La trempe refusée",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Kha’khar revient avec une lame marquée d’un éclat qu’elle refuse de faire remplacer sans explication."
+    },
+    "premise": "Elle demande d’étudier l’éclat avant que l’atelier accuse sa manière de combattre ou qu’elle accuse l’artisane.",
+    "giver": {
+      "name": "Kha’khar",
+      "role": "Chasseuse",
+      "motive": "Elle veut connaître la limite de l’outil qu’elle engage dans ses chasses.",
+      "limitedKnowledge": "Elle connaît le choc reçu, pas la température de la dernière trempe."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "title": "Lire l’éclat",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner le bord détaché décrit sur la pièce de comparaison.",
+        "revelation": "La rupture suit une zone de chauffe irrégulière.",
+        "id": "s1"
+      },
+      {
+        "title": "Le témoin de trempe",
+        "location": "surface",
+        "activity": "recover",
+        "objective": "Relever le fragment d’essai laissé près du poste thermique.",
+        "revelation": "Il porte le même motif, sans avoir servi à combattre.",
+        "id": "s2"
+      },
+      {
+        "title": "Deux limites possibles",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir la comparaison qui peut départager usage et préparation.",
+        "revelation": "Un outil défaillant ne prouve pas une intention hostile.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les ruptures",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les deux dessins de fracture au relevé de surface.",
+            "consequence": "Le rapport privilégie une limite de préparation.",
+            "flag": "thermal-caves-q04:a"
+          },
+          {
+            "id": "b",
+            "label": "Comparer la chauffe",
+            "nextActivity": "observe",
+            "nextObjective": "Observer les variations du poste de chauffe pendant un cycle.",
+            "consequence": "Le rapport privilégie une exposition thermique variable.",
+            "flag": "thermal-caves-q04:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La vérification de l’outil",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner les deux dessins de fracture au relevé de surface.",
+        "revelation": "La chambre de préparation profonde devra être étudiée.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Kha’khar une hypothèse sans désigner un responsable.",
+        "revelation": "La recherche peut descendre vers la source de chauffe.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "La chaîne conserve le refus d’attribuer trop tôt la rupture à une faute.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Le fragment reste documenté après interruption ; aucune nouvelle arme n’est accordée.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Kha’khar reconnaît l’examen de la limite de son outil."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : l’atelier reçoit l’outil et le récit du choc avant une accusation.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle présente la lame à plat, tranchant tourné loin de l’artisane.",
+      "line": "Elle a cédé ici. Dis-moi ce que je n’ai pas vu.",
+      "environmentalCue": "La couleur de chauffe change de part et d’autre de l’éclat."
+    }
+  },
+  {
+    "id": "thermal-caves-q05",
+    "regionId": "thermal-caves",
+    "number": 5,
+    "title": "Les témoins de basalte",
+    "tier": "surface",
+    "arc": {
+      "id": "thermal-caves-arc-d",
+      "title": "Les témoins de basalte",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Un biomasque laissé au poste conserve une image de paroi et un bruit de chute."
+    },
+    "premise": "Thrak’khar veut comprendre ce que le porteur a enregistré avant de lui attribuer un affrontement perdu.",
+    "giver": {
+      "name": "Thrak’khar",
+      "role": "Gardienne des récits",
+      "motive": "Elle conserve un récit demandé par les compagnons du porteur.",
+      "limitedKnowledge": "Elle ne possède que le champ du masque, tourné vers la pierre."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "title": "L’image limitée",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner le relevé du masque sans ajouter une vue de derrière son porteur.",
+        "revelation": "La chute sonore survient hors champ.",
+        "id": "s1"
+      },
+      {
+        "title": "Retrouver l’angle",
+        "location": "surface",
+        "activity": "observe",
+        "objective": "Observer la paroi depuis le point où le masque a été relevé.",
+        "revelation": "L’angle explique pourquoi le sol n’apparaît pas.",
+        "id": "s2"
+      },
+      {
+        "title": "Ce qui manque au récit",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir comment chercher le contexte absent de l’enregistrement.",
+        "revelation": "Le bruit seul ne distingue pas un corps, un outil ou un bloc.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer la pierre",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les éclats de basalte visibles au relevé.",
+            "consequence": "Le dossier privilégie l’hypothèse d’un choc de terrain.",
+            "flag": "thermal-caves-q05:a"
+          },
+          {
+            "id": "b",
+            "label": "Préserver le support",
+            "nextActivity": "recover",
+            "nextObjective": "Relever la fixation détachée du masque au poste.",
+            "consequence": "Le dossier privilégie la position du capteur après sa chute.",
+            "flag": "thermal-caves-q05:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Le contexte retenu",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner les éclats de basalte visibles au relevé.",
+        "revelation": "Une vibration plus basse invite à poursuivre en galerie.",
+        "id": "s4"
+      },
+      {
+        "title": "Le bruit transmis",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer l’écho depuis l’entrée de galerie.",
+        "revelation": "La roche peut transmettre un choc éloigné.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Thrak’khar le champ réel et les hypothèses encore ouvertes.",
+        "revelation": "Aucun vainqueur ni mort n’est inventé hors de l’image.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La suite souterraine conservera séparément le son entendu et son interprétation.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Une lecture interrompue reprend au dernier acte, sans compléter artificiellement l’archive.",
+    "reward": {
+      "marks": 35,
+      "recognition": "La gardienne reconnaît le respect du point de vue du porteur."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : une mémoire captée ne montre pas ce qui restait hors de son capteur.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle incline le masque vers la paroi puis arrête son geste.",
+      "line": "Il regardait ici. Le reste n’est pas dans ses yeux.",
+      "environmentalCue": "L’enregistrement ne contient qu’une bande de pierre éclairée."
+    }
+  },
+  {
+    "id": "thermal-caves-q06",
+    "regionId": "thermal-caves",
+    "number": 6,
+    "title": "Le gantelet qui serre à chaud",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Dhak’ur retire deux fois le même gantelet avant d’approcher un évent."
+    },
+    "premise": "Le chasseur cherche à distinguer un réglage trop serré d’une dilatation qui gêne son retour. Il veut garder la maîtrise de son équipement.",
+    "giver": {
+      "name": "Dhak’ur",
+      "role": "Chasseur de retour",
+      "motive": "Il refuse de masquer une limite physique pendant une sortie commune.",
+      "limitedKnowledge": "Il connaît la gêne, pas la pièce qui se déforme."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "title": "L’appui intérieur",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner le relevé d’usure de l’attache sans conclure sur la force du porteur.",
+        "revelation": "L’usure se concentre sur une seule face.",
+        "id": "s1"
+      },
+      {
+        "title": "La comparaison utile",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir entre suivre la chauffe et examiner le réglage.",
+        "revelation": "Le geste peut changer avec la température sans révéler une faiblesse.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer la chauffe",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le cycle thermique du poste avec les repères de l’attache.",
+            "consequence": "Le dossier retient une limite liée à la chaleur.",
+            "flag": "thermal-caves-q06:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire le réglage",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les marques successives laissées par les ajustements.",
+            "consequence": "Le dossier retient une limite de serrage à examiner.",
+            "flag": "thermal-caves-q06:b"
+          }
+        ],
+        "id": "s2"
+      },
+      {
+        "title": "L’essai observé",
+        "location": "surface",
+        "activity": "observe",
+        "objective": "Observer le cycle thermique du poste avec les repères de l’attache.",
+        "revelation": "Le rapport peut guider un réglage ultérieur, pas le réaliser.",
+        "id": "s3"
+      },
+      {
+        "title": "Le retour possible",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner la portion abritée du trajet vers les ateliers.",
+        "revelation": "Un passage moins exposé existe déjà ; aucun nouvel ouvrage n’est requis.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Dhak’ur les conditions précises où la gêne apparaît.",
+        "revelation": "La reconnaissance porte sur une limite dite clairement, sans prothèse donnée.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le carnet garde une adaptation à étudier avec l’artisane.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. En cas d’interruption, conserver la première mesure et reprendre la comparaison thermique.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Dhak’ur reconnaît une préparation qui respecte son autonomie."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : l’équipement d’un chasseur est examiné avec son récit d’usage.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "lore-jotun"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il ouvre lui-même l’attache et indique la face qui frotte.",
+      "line": "Pas ma main. Regarde ce qui la retient.",
+      "environmentalCue": "Le métal intérieur porte une bande polie."
+    }
+  },
+  {
+    "id": "thermal-caves-q07",
+    "regionId": "thermal-caves",
+    "number": 7,
+    "title": "Le souffle pris pour une bête",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Tek’ur décrit une proie invisible qui grogne à chaque montée de vapeur."
+    },
+    "premise": "L’apprenti veut vérifier sa première interprétation avant de l’apporter aux chasseurs de retour.",
+    "giver": {
+      "name": "Tek’ur",
+      "role": "Apprenti accompagné",
+      "motive": "Il veut apprendre à distinguer bruit du terrain et présence vivante.",
+      "limitedKnowledge": "Il n’a aperçu aucun corps au-delà du nuage."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "title": "Attendre la dissipation",
+        "location": "surface",
+        "activity": "observe",
+        "objective": "Observer le poste pendant la montée puis la baisse du nuage.",
+        "revelation": "Le grognement suit exactement l’ouverture de l’évent.",
+        "id": "s1"
+      },
+      {
+        "title": "La lèvre du conduit",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner les vibrations transmises au relevé supérieur.",
+        "revelation": "Une lèvre fissurée peut faire résonner le souffle.",
+        "id": "s2"
+      },
+      {
+        "title": "Une erreur qui enseigne",
+        "location": "upper",
+        "activity": "choose",
+        "objective": "Choisir la méthode qui rendra la distinction claire.",
+        "revelation": "Le jeune a réellement entendu un son ; seule son attribution reste fragile.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les cycles",
+            "nextActivity": "observe",
+            "nextObjective": "Observer un second souffle sans changer de position.",
+            "consequence": "Le récit conserve un apprentissage de rythme.",
+            "flag": "thermal-caves-q07:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner les traces",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le sol autour du point de bruit pour chercher un passage.",
+            "consequence": "Le récit conserve l’absence de trace comme limite, sans preuve absolue.",
+            "flag": "thermal-caves-q07:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La leçon vérifiée",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer un second souffle sans changer de position.",
+        "revelation": "Le bruit seul ne nomme aucune créature.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter la distinction en laissant à Tek’ur son premier repérage.",
+        "revelation": "Le novice n’est crédité ni d’une chasse ni d’un mensonge.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve le bruit vrai et l’interprétation corrigée.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Une menace interrompt l’écoute ; la comparaison se reprend à l’accalmie.",
+    "reward": {
+      "marks": 25,
+      "recognition": "Le clan reconnaît un accompagnement précis du novice."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : une méprise est reprise sur le terrain avant d’être jugée.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Tek’ur replie lentement ses lames en écoutant le second souffle.",
+      "line": "Je l’ai entendu. Je n’avais pas encore vu.",
+      "environmentalCue": "La vapeur fait vibrer une lèvre de pierre fissurée."
+    }
+  },
+  {
+    "id": "thermal-caves-q08",
+    "regionId": "thermal-caves",
+    "number": 8,
+    "title": "Les réserves restées froides",
+    "tier": "surface",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "witness",
+      "text": "Rhak’ka signale un lot d’outils de retour dont l’étiquette thermique contredit la place de dépôt."
+    },
+    "premise": "La convoyeuse veut savoir si le lot a été posé trop tôt ou si la chaleur n’atteignait déjà plus l’appui prévu.",
+    "giver": {
+      "name": "Rhak’ka",
+      "role": "Convoyeuse",
+      "motive": "Elle doit expliquer le trajet de la charge dont elle avait la garde.",
+      "limitedKnowledge": "Elle connaît sa place de dépôt, pas la température après son départ."
+    },
+    "estimatedMinutes": [
+      20,
+      35
+    ],
+    "stages": [
+      {
+        "title": "L’étiquette du lot",
+        "location": "surface",
+        "activity": "recover",
+        "objective": "Relever l’étiquette détachée près du poste de dépôt.",
+        "revelation": "Elle indique un appui précis, pas une garantie de chauffe.",
+        "id": "s1"
+      },
+      {
+        "title": "L’appui prévu",
+        "location": "surface",
+        "activity": "inspect",
+        "objective": "Examiner les traces de pose et les dépôts thermiques autour de l’appui.",
+        "revelation": "La charge a bien occupé l’emplacement annoncé.",
+        "id": "s2"
+      },
+      {
+        "title": "Le contrôle du retour",
+        "location": "surface",
+        "activity": "choose",
+        "objective": "Choisir ce qui départagera mauvais emplacement et variation de chaleur.",
+        "revelation": "Le porteur ne pouvait pas surveiller le poste après son départ.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer la variation",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le cycle de chaleur au point de dépôt.",
+            "consequence": "Le dossier retient une réserve sur la chauffe.",
+            "flag": "thermal-caves-q08:a"
+          },
+          {
+            "id": "b",
+            "label": "Relire la succession",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les dépôts superposés à la trace de charge.",
+            "consequence": "Le dossier retient une chronologie de dépôt.",
+            "flag": "thermal-caves-q08:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La vérification choisie",
+        "location": "surface",
+        "activity": "observe",
+        "objective": "Observer le cycle de chaleur au point de dépôt.",
+        "revelation": "Une place correcte peut devenir froide pendant un cycle.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Rhak’ka ce que son geste explique réellement.",
+        "revelation": "Le carnet n’accuse ni ne disculpe au-delà des traces observées.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le compte rendu conserve l’emplacement attesté et la variation constatée.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Un relevé thermique incomplet peut être repris sans déplacer fictivement le lot.",
+    "reward": {
+      "marks": 30,
+      "recognition": "Rhak’ka obtient une description exacte de son portage."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : une charge est jugée à son lieu réel et à la durée connue de sa garde.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle reproduit avec ses bras la largeur du lot avant de désigner l’appui.",
+      "line": "Je l’ai laissé là. La pierre était chaude.",
+      "environmentalCue": "La marque rectangulaire coupe un dépôt plus ancien."
+    }
+  },
+  {
+    "id": "thermal-caves-q09",
+    "regionId": "thermal-caves",
+    "number": 9,
+    "title": "Sous les souffles",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-b",
+      "title": "Sous les souffles",
+      "chapter": 1,
+      "total": 3
+    },
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Krek’shar relève une série de pas interrompue entre deux évents de galerie."
+    },
+    "premise": "Le porteur veut comprendre comment un passage régulier est devenu un piège de rythme pour ceux qui le suivent.",
+    "giver": {
+      "name": "Krek’shar",
+      "role": "Porteur",
+      "motive": "Il prépare le retour d’une charge future sans prétendre rendre la route sûre par un rapport.",
+      "limitedKnowledge": "Il connaît les pauses habituelles, pas les cycles profonds actuels."
+    },
+    "estimatedMinutes": [
+      30,
+      50
+    ],
+    "stages": [
+      {
+        "title": "La pause interrompue",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner les appuis tassés autour de l’ancien point d’attente.",
+        "revelation": "Les pas se sont reportés sur un côté exposé.",
+        "id": "s1"
+      },
+      {
+        "title": "Le souffle décalé",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer les jets successifs depuis le point profond protégé.",
+        "revelation": "Le second commence avant le retrait complet du premier.",
+        "id": "s2"
+      },
+      {
+        "title": "Choisir sa vérification",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Déterminer si la sortie doit préciser le rythme ou l’occupation de la route.",
+        "revelation": "La route peut être menacée à la fois par les évents et la faune.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Mesurer l’intervalle",
+            "nextActivity": "observe",
+            "nextObjective": "Observer deux cycles complets à la station profonde.",
+            "consequence": "Le dossier conserve une fenêtre de passage mesurée.",
+            "flag": "thermal-caves-q09:a"
+          },
+          {
+            "id": "b",
+            "label": "Confronter la présence",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la créature de la chambre profonde sur le trajet d’attente.",
+            "consequence": "Le dossier distingue une menace animale du changement des souffles.",
+            "flag": "thermal-caves-q09:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La fenêtre éprouvée",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer deux cycles complets à la station profonde.",
+        "revelation": "Le vieux repère ne décrit plus les conditions actuelles du trajet.",
+        "id": "s4"
+      },
+      {
+        "title": "Revenir au repère",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner l’écart entre l’ancien appui et l’abri actuel.",
+        "revelation": "Le changement de rythme explique le déplacement des pas.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter au porteur les conditions actuelles de la traversée.",
+        "revelation": "Le premier chapitre prépare une recherche du changement, sans escorter un convoi imaginaire.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La suite cherchera pourquoi les rythmes se décalent au fond.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Un retour sûr conserve les appuis lus ; les cycles interrompus doivent être repris.",
+    "reward": {
+      "marks": 45,
+      "recognition": "Krek’shar reconnaît une route décrite avec ses limites."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : le trajet du porteur dépend du terrain présent, pas du prestige de celui qui l’a ouvert.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il pose son pouce sur l’ancien point d’attente puis le décale.",
+      "line": "C’est ici que j’attendais. Ce n’est plus assez.",
+      "environmentalCue": "La vapeur recouvre maintenant l’ancien abri."
+    }
+  },
+  {
+    "id": "thermal-caves-q10",
+    "regionId": "thermal-caves",
+    "number": 10,
+    "title": "La respiration derrière la paroi",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-b",
+      "title": "Sous les souffles",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q09"
+    ],
+    "discovery": {
+      "kind": "signal",
+      "text": "Le dossier des souffles révèle un battement sourd qui précède le second évent."
+    },
+    "premise": "Grath’han veut distinguer un effet de pression des bruits d’une créature avant que les blessés du retour ne soient dirigés vers cette galerie.",
+    "giver": {
+      "name": "Grath’han",
+      "role": "Soigneuse",
+      "motive": "Elle souhaite connaître le risque du trajet utilisé après les chasses.",
+      "limitedKnowledge": "Elle connaît les blessures rapportées, pas le phénomène qui les a provoquées."
+    },
+    "estimatedMinutes": [
+      35,
+      60
+    ],
+    "stages": [
+      {
+        "title": "Écouter le précurseur",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer l’arrivée du battement avant chaque jet de vapeur.",
+        "revelation": "Le rythme change légèrement lorsque le premier évent faiblit.",
+        "id": "s1"
+      },
+      {
+        "title": "La membrane minérale",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner le dépôt stratifié au poste profond sans le percer.",
+        "revelation": "Une couche mince vibre sous la pression.",
+        "id": "s2"
+      },
+      {
+        "title": "La présence indépendante",
+        "location": "deep",
+        "activity": "hunt",
+        "objective": "Vaincre la créature de la chambre profonde qui occupe l’accès au second relevé.",
+        "revelation": "La présence animale est réelle, mais n’explique pas tous les bruits.",
+        "id": "s3"
+      },
+      {
+        "title": "Séparer les causes",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir la comparaison finale utile au trajet de retour.",
+        "revelation": "Ni une victoire ni un bruit régulier ne rendent la galerie sans danger.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Mesurer après le combat",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le battement depuis le poste une fois l’affrontement terminé.",
+            "consequence": "Le dossier conserve un phénomène de pression indépendant.",
+            "flag": "thermal-caves-q10:a"
+          },
+          {
+            "id": "b",
+            "label": "Comparer les dépôts",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la membrane et le dépôt du second évent.",
+            "consequence": "Le dossier conserve une transmission probable à travers la paroi.",
+            "flag": "thermal-caves-q10:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "title": "Le bruit restant",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer le battement depuis le poste une fois l’affrontement terminé.",
+        "revelation": "Le signal précède encore la vapeur.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Grath’han une description séparant faune et pression.",
+        "revelation": "La soigneuse reçoit une réserve de trajet, pas une sécurité certifiée.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La conclusion de chaîne pourra utiliser le battement comme avertissement local à documenter.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Une défaite oblige à reprendre l’affrontement ; les mesures déjà consignées restent distinctes.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Grath’han reconnaît une information utile au retour des blessés."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : un risque décrit ne disparaît pas parce qu’un chasseur l’a surmonté.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle approche sa main de la paroi sans y poser le medicomp.",
+      "line": "Ce son peut prévenir. Il peut aussi tromper.",
+      "environmentalCue": "Une poussière fine tombe avant le jet."
+    }
+  },
+  {
+    "id": "thermal-caves-q11",
+    "regionId": "thermal-caves",
+    "number": 11,
+    "title": "Le passage que l’on n’ordonne pas",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-b",
+      "title": "Sous les souffles",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q10"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Kha’ru reçoit les deux relevés des souffles et refuse d’appeler le corridor sûr."
+    },
+    "premise": "Le pisteur veut consigner une méthode de franchissement dont les limites restent visibles, pour qu’un futur chasseur puisse choisir son repli.",
+    "giver": {
+      "name": "Kha’ru",
+      "role": "Pisteur du clan",
+      "motive": "Il doit répondre de ses conseils après les incidents de galerie.",
+      "limitedKnowledge": "Il connaît les cycles observés, pas toutes leurs variations futures."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "title": "Le repère à dater",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Comparer le vieux point d’attente aux mesures des deux sorties.",
+        "revelation": "L’ancienne instruction ne décrit plus le terrain présent.",
+        "id": "s1"
+      },
+      {
+        "title": "Le battement utile",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer le battement et son intervalle avant le souffle.",
+        "revelation": "Il fournit un avertissement local, sans garantie permanente.",
+        "id": "s2"
+      },
+      {
+        "title": "La limite du conseil",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir la dernière vérification qui accompagnera la recommandation.",
+        "revelation": "Le rapport doit permettre de renoncer, pas ordonner un passage à tout prix.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Préciser le repli",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les appuis du retour vers le poste supérieur.",
+            "consequence": "Le carnet privilégie le point où interrompre l’approche.",
+            "flag": "thermal-caves-q11:a"
+          },
+          {
+            "id": "b",
+            "label": "Préciser la fenêtre",
+            "nextActivity": "observe",
+            "nextObjective": "Observer un autre cycle au poste profond.",
+            "consequence": "Le carnet privilégie l’intervalle réellement mesuré.",
+            "flag": "thermal-caves-q11:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Vérifier la recommandation",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les appuis du retour vers le poste supérieur.",
+        "revelation": "Le trajet reste une décision située du chasseur.",
+        "id": "s4"
+      },
+      {
+        "title": "L’ancien conseil",
+        "location": "upper",
+        "activity": "recover",
+        "objective": "Relever la plaquette détachée de l’instruction dépassée.",
+        "revelation": "La version ancienne peut être conservée sans servir de règle actuelle.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Kha’ru une recommandation datée et son motif de repli.",
+        "revelation": "La série conclut une préparation de route, sans pont ni conduite nouvellement construits.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet garde le choix de privilégier fenêtre ou repli.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Le dernier contrôle se reprend après interruption ; l’ancien conseil reste signalé comme daté.",
+    "reward": {
+      "marks": 60,
+      "recognition": "Kha’ru reconnaît une méthode qui laisse au chasseur son jugement."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : le conseil du pisteur nomme aussi les conditions où il cesse de valoir.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il écarte l’ancienne plaquette et laisse la route visible derrière elle.",
+      "line": "Si le rythme change, tu reviens. Même avec mon nom ici.",
+      "environmentalCue": "La poussière précède le souffle avec un délai variable."
+    }
+  },
+  {
+    "id": "thermal-caves-q12",
+    "regionId": "thermal-caves",
+    "number": 12,
+    "title": "Le bain trop court",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-c",
+      "title": "La trempe refusée",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q04"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "L’éclat de la lame mène vers une chambre dont les dépôts de trempe changent brusquement."
+    },
+    "premise": "Khor’rhek recherche ce qui a modifié la préparation sans prétendre refaire une arme pendant l’enquête.",
+    "giver": {
+      "name": "Khor’rhek",
+      "role": "Artisane des balises",
+      "motive": "Elle veut vérifier sa propre méthode sur le terrain qui l’alimente.",
+      "limitedKnowledge": "Elle connaît la préparation prévue, pas chaque cycle de la source."
+    },
+    "estimatedMinutes": [
+      30,
+      55
+    ],
+    "stages": [
+      {
+        "title": "La couche interrompue",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner les dépôts au premier relevé de trempe.",
+        "revelation": "Une variation de chaleur coupe une couche normalement continue.",
+        "id": "s1"
+      },
+      {
+        "title": "La source intermittente",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer deux reprises du bassin depuis la station profonde.",
+        "revelation": "L’intervalle entre les souffles dépasse celui du relevé d’atelier.",
+        "id": "s2"
+      },
+      {
+        "title": "La méthode à éprouver",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir ce que la comparaison doit établir avant le retour.",
+        "revelation": "Une mauvaise température peut venir d’une source changeante plutôt que d’un geste bâclé.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer le témoin",
+            "nextActivity": "recover",
+            "nextObjective": "Relever le fragment d’essai détaché au poste profond.",
+            "consequence": "Le dossier conserve un témoin matériel de préparation.",
+            "flag": "thermal-caves-q12:a"
+          },
+          {
+            "id": "b",
+            "label": "Mesurer la source",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la durée du cycle au relevé de bassin.",
+            "consequence": "Le dossier conserve une limite de l’ancienne méthode.",
+            "flag": "thermal-caves-q12:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Le contrôle de trempe",
+        "location": "deep",
+        "activity": "recover",
+        "objective": "Relever le fragment d’essai détaché au poste profond.",
+        "revelation": "Le résultat éclaire l’éclat sans restaurer la lame.",
+        "id": "s4"
+      },
+      {
+        "title": "Relier les deux lieux",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Comparer le dépôt de source au relevé d’atelier conservé.",
+        "revelation": "La préparation prévue et la chaleur reçue peuvent diverger.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à l’artisane le résultat et l’incertitude restante.",
+        "revelation": "La suite élite examinera l’usage sous contrainte, pas une arme nouvellement remise.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve la distinction entre défaut de source et faute personnelle.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après un retour sûr, reprendre la comparaison non achevée ; aucune trempe n’est déclarée réalisée.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Khor’rhek reconnaît une méthode éprouvée à sa source."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : les Artisans éprouvent aussi leurs propres indications.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle rapproche le fragment de sa pièce d’essai sans les confondre.",
+      "line": "La main a répété le geste. La source, non.",
+      "environmentalCue": "Une bande claire coupe le dépôt sombre du bassin."
+    }
+  },
+  {
+    "id": "thermal-caves-q13",
+    "regionId": "thermal-caves",
+    "number": 13,
+    "title": "Le choc hors champ",
+    "tier": "depths",
+    "arc": {
+      "id": "thermal-caves-arc-d",
+      "title": "Les témoins de basalte",
+      "chapter": 2,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q05"
+    ],
+    "discovery": {
+      "kind": "signal",
+      "text": "La paroi du masque transmet un impact dont l’écho arrive depuis la profondeur."
+    },
+    "premise": "Thrak’khar demande de chercher ce qui a pu frapper sans donner au masque une vision qu’il n’avait pas.",
+    "giver": {
+      "name": "Thrak’khar",
+      "role": "Gardienne des récits",
+      "motive": "Elle veut préserver le dernier point de vue connu du porteur.",
+      "limitedKnowledge": "Elle connaît le son enregistré, pas sa distance d’origine."
+    },
+    "estimatedMinutes": [
+      35,
+      55
+    ],
+    "stages": [
+      {
+        "title": "Le délai de l’écho",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer la transmission des impacts naturels depuis le poste supérieur.",
+        "revelation": "Un choc éloigné peut paraître proche derrière la paroi.",
+        "id": "s1"
+      },
+      {
+        "title": "Les blocs déplacés",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les marques d’appui au relevé profond.",
+        "revelation": "Un bloc a bougé ; son déplacement n’établit pas une attaque.",
+        "id": "s2"
+      },
+      {
+        "title": "La fixation tombée",
+        "location": "deep",
+        "activity": "recover",
+        "objective": "Relever le fragment de fixation détaché près du poste.",
+        "revelation": "La forme correspond à un support, pas à une arme identifiée.",
+        "id": "s3"
+      },
+      {
+        "title": "La limite de l’archive",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir la vérification qui peut préciser le choc enregistré.",
+        "revelation": "Un son similaire ne suffit pas à affirmer une cause identique.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les résonances",
+            "nextActivity": "observe",
+            "nextObjective": "Observer un cycle d’impacts transmis depuis la chambre.",
+            "consequence": "Le carnet conserve une origine éloignée plausible.",
+            "flag": "thermal-caves-q13:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner le support",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les points d’usure du support au relevé profond.",
+            "consequence": "Le carnet conserve une chute de matériel plausible.",
+            "flag": "thermal-caves-q13:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "title": "L’hypothèse éprouvée",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer un cycle d’impacts transmis depuis la chambre.",
+        "revelation": "Le dossier réduit les hypothèses sans prétendre reconstituer toute la scène.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter les observations en séparant enregistrement et déduction.",
+        "revelation": "La mémoire du porteur demeure une source partielle.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "La quête élite cherchera un angle supplémentaire, pas une vérité automatiquement révélée.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Le masque et les observations précédentes restent consignés si la sortie est interrompue.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Thrak’khar reconnaît une relecture qui respecte le porteur."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : une hypothèse n’est pas insérée dans la mémoire comme une image captée.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "La gardienne laisse le masque tourné dans son angle d’origine.",
+      "line": "Ce bruit était dans sa mémoire. Cette cause est encore la nôtre.",
+      "environmentalCue": "L’écho traverse plusieurs épaisseurs de roche."
+    }
+  },
+  {
+    "id": "thermal-caves-q14",
+    "regionId": "thermal-caves",
+    "number": 14,
+    "title": "Le chasseur entre deux évents",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Dhak’ur a repéré une créature qui passe lorsque les deux souffles se croisent."
+    },
+    "premise": "Il veut comprendre si elle utilise le terrain pour masquer son approche avant de recommander une chasse dans la chambre.",
+    "giver": {
+      "name": "Dhak’ur",
+      "role": "Chasseur de retour",
+      "motive": "Il recherche un affrontement préparé, pas une charge aveugle dans la vapeur.",
+      "limitedKnowledge": "Il a vu un passage, pas le cycle complet de la proie."
+    },
+    "estimatedMinutes": [
+      30,
+      55
+    ],
+    "stages": [
+      {
+        "title": "La première attente",
+        "location": "upper",
+        "activity": "observe",
+        "objective": "Observer le passage supérieur sans confondre disparition et départ.",
+        "revelation": "La vapeur masque un déplacement encore proche.",
+        "id": "s1"
+      },
+      {
+        "title": "Les appuis contournés",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner les traces à la bordure du jet profond.",
+        "revelation": "La proie évite la zone brûlante par un appui latéral.",
+        "id": "s2"
+      },
+      {
+        "title": "Choisir son épreuve",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Décider si la sortie vise la confrontation ou l’étude du contournement.",
+        "revelation": "Le terrain offre une explication tactique, pas une invulnérabilité.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Affronter dans la chambre",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre la créature de la chambre profonde après l’approche étudiée.",
+            "consequence": "Le carnet consigne une chasse préparée par les appuis.",
+            "flag": "thermal-caves-q14:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer le second passage",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le contournement depuis le point profond sûr.",
+            "consequence": "Le carnet consigne une tactique observée sans victoire revendiquée.",
+            "flag": "thermal-caves-q14:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Tenir la décision",
+        "location": "deep",
+        "activity": "hunt",
+        "objective": "Vaincre la créature de la chambre profonde après l’approche étudiée.",
+        "revelation": "La décision choisie définit la portée de la reconnaissance.",
+        "id": "s4"
+      },
+      {
+        "title": "Le retour sans vapeur",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Revoir les traces après avoir retrouvé l’air dégagé.",
+        "revelation": "L’approche visible explique ce que le nuage cachait.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Dhak’ur l’épreuve réellement accomplie.",
+        "revelation": "Le récit distingue étude tactique et victoire effective.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet garde la méthode choisie pour cette rencontre.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après défaite, reprendre la confrontation ; l’étude ne devient pas une victoire de substitution.",
+    "reward": {
+      "marks": 55,
+      "recognition": "Dhak’ur reconnaît une approche maîtrisée."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : les Artisans jugent aussi la préparation du chasseur à son terrain.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il ferme sa visière vers l’appui latéral, pas vers le nuage.",
+      "line": "Il n’a pas traversé le feu. Il l’a contourné.",
+      "environmentalCue": "Une ligne de traces suit la seule bordure sèche."
+    }
+  },
+  {
+    "id": "thermal-caves-q15",
+    "regionId": "thermal-caves",
+    "number": 15,
+    "title": "La veine claire",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "trail",
+      "text": "Khor’ek ramène la description d’une veine brillante qu’elle croit utile aux ateliers."
+    },
+    "premise": "La jeune veut apprendre à distinguer un dépôt spectaculaire d’une matière que l’on peut réellement travailler.",
+    "giver": {
+      "name": "Khor’ek",
+      "role": "Apprentie accompagnée",
+      "motive": "Elle espère apporter une découverte utile à son apprentissage.",
+      "limitedKnowledge": "Elle a vu l’éclat de surface, pas le comportement de la couche en profondeur."
+    },
+    "estimatedMinutes": [
+      25,
+      40
+    ],
+    "stages": [
+      {
+        "title": "L’éclat de la couche",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner la veine sans lui attribuer une valeur de forge.",
+        "revelation": "La lumière vient surtout d’une pellicule superficielle.",
+        "id": "s1"
+      },
+      {
+        "title": "La couleur au souffle",
+        "location": "deep",
+        "activity": "observe",
+        "objective": "Observer la couche pendant le passage de vapeur.",
+        "revelation": "L’éclat varie avec l’humidité.",
+        "id": "s2"
+      },
+      {
+        "title": "Éprouver la découverte",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir une comparaison avant de recommander une extraction.",
+        "revelation": "La sortie peut documenter une matière, pas ouvrir une exploitation.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Préserver un témoin",
+            "nextActivity": "recover",
+            "nextObjective": "Relever le fragment libre déjà détaché au site profond.",
+            "consequence": "Le carnet conserve un échantillon de provenance précise.",
+            "flag": "thermal-caves-q15:a"
+          },
+          {
+            "id": "b",
+            "label": "Lire la stratification",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner la succession des couches sous la pellicule brillante.",
+            "consequence": "Le carnet conserve une limite de la première impression.",
+            "flag": "thermal-caves-q15:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Le témoin choisi",
+        "location": "deep",
+        "activity": "recover",
+        "objective": "Relever le fragment libre déjà détaché au site profond.",
+        "revelation": "La découverte reste celle de l’apprentie, même si sa valeur change.",
+        "id": "s4"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Khor’ek une description exploitable de sa découverte.",
+        "revelation": "Le récit reconnaît l’observation sans promettre un minerai ou une arme.",
+        "id": "s5"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve la provenance de la veine et sa valeur encore à éprouver.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Le repli laisse l’origine du fragment consignée ; la comparaison inachevée reste à reprendre.",
+    "reward": {
+      "marks": 35,
+      "recognition": "Khor’ek obtient une reconnaissance pour un relevé précis."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : la beauté d’un dépôt ne décide pas seule de son usage.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle incline le fragment jusqu’à voir disparaître son éclat.",
+      "line": "Je l’avais vu briller. Je n’avais pas vu dessous.",
+      "environmentalCue": "L’humidité rend la couche claire presque miroir."
+    }
+  },
+  {
+    "id": "thermal-caves-q16",
+    "regionId": "thermal-caves",
+    "number": 16,
+    "title": "Le medicomp sous la poussière",
+    "tier": "depths",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "remains",
+      "text": "Grath’han reconnaît un boîtier de soins dans le relevé d’un ancien poste profond."
+    },
+    "premise": "Elle veut établir l’état et la provenance du matériel avant que sa présence soit interprétée comme la preuve d’un chasseur mort.",
+    "giver": {
+      "name": "Grath’han",
+      "role": "Soigneuse",
+      "motive": "Elle cherche à comprendre pourquoi un outil de retour est resté sur place.",
+      "limitedKnowledge": "Elle connaît le modèle du boîtier, pas son dernier utilisateur."
+    },
+    "estimatedMinutes": [
+      25,
+      45
+    ],
+    "stages": [
+      {
+        "title": "Le poste déplacé",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Examiner les marques du poste avant sa séparation du trajet courant.",
+        "revelation": "Le matériel peut appartenir à un ancien dépôt collectif.",
+        "id": "s1"
+      },
+      {
+        "title": "Le boîtier libre",
+        "location": "deep",
+        "activity": "recover",
+        "objective": "Relever la pièce détachée identifiée au site profond.",
+        "revelation": "La fermeture porte un dépôt ancien intact.",
+        "id": "s2"
+      },
+      {
+        "title": "Une provenance à préciser",
+        "location": "deep",
+        "activity": "choose",
+        "objective": "Choisir ce qui peut départager dépôt et perte de terrain.",
+        "revelation": "Le boîtier ne nomme aucun disparu à lui seul.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les appuis",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le socle et les traces de plusieurs boîtiers alignés.",
+            "consequence": "Le carnet privilégie un ancien dépôt de soins.",
+            "flag": "thermal-caves-q16:a"
+          },
+          {
+            "id": "b",
+            "label": "Observer la route",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le passage entre le poste et le trajet de retour.",
+            "consequence": "Le carnet privilégie la fonction du poste dans l’ancienne route.",
+            "flag": "thermal-caves-q16:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "Le contexte de l’outil",
+        "location": "deep",
+        "activity": "inspect",
+        "objective": "Examiner le socle et les traces de plusieurs boîtiers alignés.",
+        "revelation": "Une rangée régulière soutient l’hypothèse d’un dépôt organisé.",
+        "id": "s4"
+      },
+      {
+        "title": "La marque d’usage",
+        "location": "upper",
+        "activity": "inspect",
+        "objective": "Comparer le relevé du poste avec les signes de soin connus.",
+        "revelation": "Le lieu peut être documenté sans inventer le sort d’un patient.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Grath’han le contexte et l’état relevés.",
+        "revelation": "Aucun medicomp nouveau n’est ajouté automatiquement à l’arsenal.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve une provenance de matériel médical, distincte d’un récit de mort.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après interruption, reprendre le contexte manquant sans perdre l’identification du boîtier.",
+    "reward": {
+      "marks": 40,
+      "recognition": "Grath’han reconnaît une récupération correctement située."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : un outil de soins n’est pas présenté comme un trophée.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle garde ses lames repliées et indique le socle.",
+      "line": "Ce boîtier attendait peut-être plusieurs retours.",
+      "environmentalCue": "Trois empreintes régulières entourent le boîtier."
+    }
+  },
+  {
+    "id": "thermal-caves-q17",
+    "regionId": "thermal-caves",
+    "number": 17,
+    "title": "La lame et la fournaise",
+    "tier": "elite",
+    "arc": {
+      "id": "thermal-caves-arc-c",
+      "title": "La trempe refusée",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q12"
+    ],
+    "discovery": {
+      "kind": "witness",
+      "text": "Kha’khar demande de poursuivre l’étude de la trempe dans le territoire élite où les cycles sont plus sévères."
+    },
+    "premise": "La chasseuse veut connaître une limite d’usage observable sans transformer l’enquête en promesse d’arme supérieure.",
+    "giver": {
+      "name": "Kha’khar",
+      "role": "Chasseuse",
+      "motive": "Elle veut choisir ses engagements en sachant ce que la chaleur change.",
+      "limitedKnowledge": "Elle connaît la source de l’éclat ancien, pas toutes les contraintes du territoire élite."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "title": "Les dépôts extrêmes",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner les traces de chauffe au premier site élite.",
+        "revelation": "La contrainte est différente de celle des ateliers.",
+        "id": "s1"
+      },
+      {
+        "title": "L’approche au souffle",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer les intervalles disponibles sur le trajet élite.",
+        "revelation": "Une approche plus longue réduit l’exposition directe.",
+        "id": "s2"
+      },
+      {
+        "title": "Prouver l’usage ou la limite",
+        "location": "elite",
+        "activity": "choose",
+        "objective": "Choisir l’épreuve que cette sortie doit soutenir.",
+        "revelation": "La lame ancienne ne reçoit aucun renforcement automatique.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Éprouver la préparation",
+            "nextActivity": "hunt",
+            "nextObjective": "Vaincre la créature élite après l’approche étudiée.",
+            "consequence": "Le carnet reconnaît une confrontation préparée sous contrainte.",
+            "flag": "thermal-caves-q17:a"
+          },
+          {
+            "id": "b",
+            "label": "Documenter la contrainte",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner les dépôts du second site pour comparer les expositions.",
+            "consequence": "Le carnet reconnaît une limite d’usage documentée.",
+            "flag": "thermal-caves-q17:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "L’engagement sous chaleur",
+        "location": "elite",
+        "activity": "hunt",
+        "objective": "Vaincre la créature élite après l’approche étudiée.",
+        "revelation": "Le résultat ne répare pas l’objet de la première quête.",
+        "id": "s4"
+      },
+      {
+        "title": "Un témoin distinct",
+        "location": "elite",
+        "activity": "recover",
+        "objective": "Relever le fragment libre du territoire pour le distinguer des essais de forge.",
+        "revelation": "Le terrain élite fournit un contexte, pas une recette universelle.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Kha’khar la portée exacte de l’épreuve.",
+        "revelation": "La série lie préparation, source et usage sans promettre un nouvel équipement.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet garde le choix entre confrontation éprouvée et limite documentée.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Une défaite reporte l’épreuve élite ; l’enquête sur la trempe reste acquise.",
+    "reward": {
+      "marks": 80,
+      "recognition": "Kha’khar reconnaît une limite assumée avant l’engagement."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : un outil prestigieux ne dispense pas de choisir le terrain de son usage.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle pose sa main sur le fourreau, puis montre l’autre trajet.",
+      "line": "Une lame tient mieux quand le chasseur sait attendre.",
+      "environmentalCue": "Les dépôts changent de couleur près du second évent."
+    }
+  },
+  {
+    "id": "thermal-caves-q18",
+    "regionId": "thermal-caves",
+    "number": 18,
+    "title": "L’angle que le masque n’avait pas",
+    "tier": "elite",
+    "arc": {
+      "id": "thermal-caves-arc-d",
+      "title": "Les témoins de basalte",
+      "chapter": 3,
+      "total": 3
+    },
+    "prerequisites": [
+      "thermal-caves-q13"
+    ],
+    "discovery": {
+      "kind": "trail",
+      "text": "Le dossier du choc conduit à un poste élite d’où l’on peut comprendre la transmission des vibrations."
+    },
+    "premise": "Thrak’khar demande une observation nouvelle, clairement séparée de la mémoire ancienne du porteur.",
+    "giver": {
+      "name": "Thrak’khar",
+      "role": "Gardienne des récits",
+      "motive": "Elle veut compléter le contexte sans falsifier le témoignage enregistré.",
+      "limitedKnowledge": "Elle connaît les hypothèses profondes, pas l’origine certaine du bruit ancien."
+    },
+    "estimatedMinutes": [
+      40,
+      65
+    ],
+    "stages": [
+      {
+        "title": "Un autre point de vue",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer le trajet des vibrations depuis le poste élite.",
+        "revelation": "Une ligne de roche relie plusieurs chambres éloignées.",
+        "id": "s1"
+      },
+      {
+        "title": "Le relais de basalte",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner les points de contact des couches au relevé.",
+        "revelation": "La transmission peut déformer la distance du choc.",
+        "id": "s2"
+      },
+      {
+        "title": "Ce que la nouvelle sortie ajoute",
+        "location": "elite",
+        "activity": "choose",
+        "objective": "Choisir une vérification qui reste attachée au présent.",
+        "revelation": "Même une explication plausible ne remplace pas l’image absente.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer les résonances",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le cycle d’impacts depuis le second angle élite.",
+            "consequence": "Le carnet ajoute un contexte de transmission plausible.",
+            "flag": "thermal-caves-q18:a"
+          },
+          {
+            "id": "b",
+            "label": "Éprouver l’accès",
+            "nextActivity": "hunt",
+            "nextObjective": "Affronter la créature élite qui occupe le relais.",
+            "consequence": "Le carnet ajoute une chasse actuelle, séparée du destin ancien.",
+            "flag": "thermal-caves-q18:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La preuve actuelle",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer le cycle d’impacts depuis le second angle élite.",
+        "revelation": "Le dossier sait mieux expliquer un son sans savoir tout ce qui s’est produit.",
+        "id": "s4"
+      },
+      {
+        "title": "Deux sources séparées",
+        "location": "hall",
+        "activity": "inspect",
+        "objective": "Comparer la nouvelle observation avec le champ limité du masque.",
+        "revelation": "Le relevé du joueur reste identifié comme source ultérieure.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Remettre à Thrak’khar une mémoire préservée et un contexte ajouté.",
+        "revelation": "La série se clôt sans inventer la mort ou le vainqueur du porteur.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet présente séparément archive, hypothèses et observation actuelle.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Le repli ne complète pas la mémoire ; seule la nouvelle observation reste à reprendre.",
+    "reward": {
+      "marks": 80,
+      "recognition": "La gardienne reconnaît une mémoire enrichie sans être réécrite."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : le récit nouveau conserve son auteur et sa date relative.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle place le masque d’un côté et le relevé récent de l’autre.",
+      "line": "Ceci était dans ses yeux. Cela vient des tiens.",
+      "environmentalCue": "Une fissure relie les strates sans ouvrir un passage."
+    }
+  },
+  {
+    "id": "thermal-caves-q19",
+    "regionId": "thermal-caves",
+    "number": 19,
+    "title": "Le feu derrière la garde",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "encounter",
+      "text": "Une créature du territoire élite tient un appui devant une nappe brûlante."
+    },
+    "premise": "Dhak’ur veut comprendre son orientation avant de conseiller une approche qui confondrait contourner la garde et entrer dans le danger.",
+    "giver": {
+      "name": "Dhak’ur",
+      "role": "Chasseur de retour",
+      "motive": "Il recherche une tactique lisible pour une grande chasse.",
+      "limitedKnowledge": "Il connaît une posture de face, pas le terrain derrière la proie."
+    },
+    "estimatedMinutes": [
+      45,
+      65
+    ],
+    "stages": [
+      {
+        "title": "La garde et le fond",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer ensemble la créature et la nappe annoncée derrière elle.",
+        "revelation": "Le flanc apparent peut conduire vers une zone encore dangereuse.",
+        "id": "s1"
+      },
+      {
+        "title": "Lire l’appui latéral",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner le relevé du détour dégagé.",
+        "revelation": "Un angle plus sûr existe sans supprimer la menace.",
+        "id": "s2"
+      },
+      {
+        "title": "La confrontation préparée",
+        "location": "elite",
+        "activity": "hunt",
+        "objective": "Vaincre la créature élite en tenant compte des zones annoncées.",
+        "revelation": "La fin d’un combat ne garantit pas la disparition immédiate du danger au sol.",
+        "id": "s3"
+      },
+      {
+        "title": "Après la prise",
+        "location": "elite",
+        "activity": "choose",
+        "objective": "Choisir le contrôle qui doit accompagner le récit de victoire.",
+        "revelation": "L’adversaire et le terrain ne cessent pas forcément d’être dangereux ensemble.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Observer le danger restant",
+            "nextActivity": "observe",
+            "nextObjective": "Observer le site après la confrontation depuis son bord sûr.",
+            "consequence": "Le carnet conserve une réserve de danger après combat.",
+            "flag": "thermal-caves-q19:a"
+          },
+          {
+            "id": "b",
+            "label": "Examiner le détour",
+            "nextActivity": "inspect",
+            "nextObjective": "Examiner le trajet de retour évitant le site brûlant.",
+            "consequence": "Le carnet conserve un retour distinct de l’approche.",
+            "flag": "thermal-caves-q19:b"
+          }
+        ],
+        "id": "s4"
+      },
+      {
+        "title": "Le retour maîtrisé",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer le site après la confrontation depuis son bord sûr.",
+        "revelation": "Le récit inclut aussi la sortie de la zone.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Présenter à Dhak’ur la confrontation et le retour réellement accomplis.",
+        "revelation": "La reconnaissance porte sur une chasse menée jusqu’au retour.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet conserve le contrôle choisi après le combat.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Une défaite reporte la chasse ; un repli ultérieur conserve seulement les actes réellement validés.",
+    "reward": {
+      "marks": 85,
+      "recognition": "Dhak’ur reconnaît une victoire qui tient compte du terrain restant."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : le retour fait partie de l’engagement du chasseur.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Il désigne le sol au-delà de la créature, pas seulement sa tête.",
+      "line": "Sa garde est devant. Regarde ce qui attend derrière.",
+      "environmentalCue": "La nappe garde sa lumière après le passage de la proie."
+    }
+  },
+  {
+    "id": "thermal-caves-q20",
+    "regionId": "thermal-caves",
+    "number": 20,
+    "title": "La fournaise à contretemps",
+    "tier": "elite",
+    "arc": null,
+    "prerequisites": [],
+    "discovery": {
+      "kind": "signal",
+      "text": "Deux sites élites alternent leurs souffles de manière opposée aux relevés des galeries."
+    },
+    "premise": "Thrak’rahn veut savoir si le conseil valable près des ateliers peut être transposé à cette région plus violente.",
+    "giver": {
+      "name": "Thrak’rahn",
+      "role": "Veilleuse",
+      "motive": "Elle refuse de donner un rythme familier pour un terrain qu’elle n’a pas encore mesuré.",
+      "limitedKnowledge": "Elle connaît les cycles des galeries, pas ceux des deux sites éloignés."
+    },
+    "estimatedMinutes": [
+      40,
+      60
+    ],
+    "stages": [
+      {
+        "title": "Le premier cycle",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer la première station élite pendant une séquence complète.",
+        "revelation": "Le souffle court précède cette fois le long.",
+        "id": "s1"
+      },
+      {
+        "title": "La mémoire du dépôt",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner le dépôt ancien et la couche récemment ouverte.",
+        "revelation": "Le relief a déjà connu une autre distribution de chaleur.",
+        "id": "s2"
+      },
+      {
+        "title": "Une recommandation locale",
+        "location": "elite",
+        "activity": "choose",
+        "objective": "Choisir la comparaison qui empêchera une règle trop générale.",
+        "revelation": "Un rythme sûr ailleurs peut devenir un piège ici.",
+        "choices": [
+          {
+            "id": "a",
+            "label": "Comparer le second site",
+            "nextActivity": "observe",
+            "nextObjective": "Observer la séquence au second point élite.",
+            "consequence": "Le carnet conserve deux rythmes locaux séparés.",
+            "flag": "thermal-caves-q20:a"
+          },
+          {
+            "id": "b",
+            "label": "Préserver le témoin ancien",
+            "nextActivity": "recover",
+            "nextObjective": "Relever la plaquette détachée du poste élite abandonné.",
+            "consequence": "Le carnet conserve une ancienne recommandation désormais datée.",
+            "flag": "thermal-caves-q20:b"
+          }
+        ],
+        "id": "s3"
+      },
+      {
+        "title": "La seconde mesure",
+        "location": "elite",
+        "activity": "observe",
+        "objective": "Observer la séquence au second point élite.",
+        "revelation": "La différence dépend du lieu, pas d’un manque de discipline du chasseur.",
+        "id": "s4"
+      },
+      {
+        "title": "La limite du retour",
+        "location": "elite",
+        "activity": "inspect",
+        "objective": "Examiner le point où le trajet rejoint la zone moins exposée.",
+        "revelation": "La recommandation peut nommer son domaine de validité.",
+        "id": "s5"
+      },
+      {
+        "title": "Rendre compte au clan",
+        "location": "hall",
+        "activity": "return",
+        "objective": "Rapporter à Thrak’rahn un conseil limité au terrain mesuré.",
+        "revelation": "Aucune loi thermique universelle n’est inscrite dans le carnet.",
+        "id": "s6"
+      }
+    ],
+    "delayedConsequence": "Le carnet distingue les rythmes des ateliers, des profondeurs et des deux sites élites.",
+    "failureRecovery": "Après mort ou secours, reprise à la dernière consignation lors d’un retour sûr ; les actes non consignés de la sortie sont perdus. Après interruption, reprendre seulement la station dont le cycle manque.",
+    "reward": {
+      "marks": 75,
+      "recognition": "Thrak’rahn reconnaît une préparation propre au territoire."
+    },
+    "culture": {
+      "status": "original-compatible",
+      "localRule": "Artisans de la Roche Chaude : chaque conseil de route garde le lieu où il a été éprouvé.",
+      "sourceIds": [
+        "lore-project",
+        "lore-phg",
+        "rpg-far-harbor"
+      ]
+    },
+    "presentation": {
+      "gesture": "Elle efface un seul trait de sa carte, laissant les autres intacts.",
+      "line": "Ce qui t’a laissé passer là-bas peut te retenir ici.",
+      "environmentalCue": "Deux panaches se lèvent dans l’ordre inverse des galeries."
+    }
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "id": "dutch-mud",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create ONE isolated full-body game character sprite of Arnold Schwarzenegger as Dutch in Predator (1987), late jungle survival state after covering himself in mud. The attached film frames define his likeness, short wet dark hair, muscular build and irregular thick grey-brown mud coating: include clumped mud on face, bare shoulders, chest and arms with visible uneven edges, not flat grey skin paint. Bare muscular upper body, dirty olive military trousers with original dark belt and worn combat boots. No shirt or vest, no gun, no modern gear, no later-film elements, no ornamental body painting. One calm alert survival stance in three-quarter view facing screen right, bare hands slightly apart, both feet and complete head within frame, 5% transparent margin, no cropped anatomy. Detailed faithful hand-painted semi-realistic 2D game sprite, fine restrained pixel texture, crisp silhouette and neutral readable lighting. The full trousers and boots are reconstructed from the same film military costume where the close reference hides them; keep them understated. Transparent alpha background only. No vegetation, mudbank, floor, cast shadow, black halo, vignette, fog, text, poster, border, multiple poses or animation strip. Single static pose.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-520.jpg",
+      "filename": "predator1-bluray-520.jpg",
+      "sha256": "40e668826221398d63db5b1842418d5e6f940a2dce01532d0d6106a697e1b384"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-595.jpg",
+      "filename": "predator1-bluray-595.jpg",
+      "sha256": "5b5fe0fb2acb9e3b21d5de1b4bcc6b2c7a06ca6c570af4f0b788b29dd0dbfab8"
+    }
+  ],
+  "file": "assets/dutch-mud.png",
+  "generatedSourceBasename": "exec-084e4db1-42c4-47e6-9de1-b8c29dbcf781.png",
+  "sha256": "54390a705038c58cb8582b45982bbe2e05a64070d1c1e76b92d6235f5a345465",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 207,
+    "y": 15,
+    "width": 592,
+    "height": 1508
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "postGenerationReview": {
+    "date": "2026-12-05",
+    "status": "candidate",
+    "observedCorrection": "Les plans499/525 conservent le gilet sous la boue; ce sprite torse nu est réservé à la préparation nocturne après retrait du gilet.",
+    "supportingReference": {
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-540.jpg",
+      "sha256": "63b4c793c9d92fb3d119311fa700c1a4e98ea33657efe1c278b4481a96082d31"
+    },
+    "humanApproved": false
+  }
+}

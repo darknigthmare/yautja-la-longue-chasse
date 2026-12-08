@@ -17,6 +17,7 @@ jobs:
           filter: blob:none
           sparse-checkout-cone-mode: false
           sparse-checkout: |
+            /public/game/p0-sprites-20261113/
             /package.json
             /package-lock.json
             /tsconfig*.json
@@ -35,6 +36,15 @@ jobs:
             /docs/Yautja_ClanWar_V151_Quatre_Modes_Verrou.xlsx
             /docs/Yautja_ClanWar_V152_RTS_Deux_Onglets.xlsx
             /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/audio/
+            /public/game/clan-ship/props/archive-terminal-v1.webp
+            /public/game/clan-ship/props/armory-rack-v1.webp
+            /public/game/clan-ship/props/council-table-v1.webp
+            /public/game/p0-sprites-20261113/props/barrier-intact.png
+            /public/game/p0-sprites-20261113/props/medical-empty.png
+            /public/game/p0-sprites-20261113/props/relay-active.png
+            /public/game/p0-sprites-20261113/props/supply-sealed.png
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

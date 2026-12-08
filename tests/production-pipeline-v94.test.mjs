@@ -5,14 +5,14 @@ import {productionBuildStepsV94,runProductionBuildV94} from '../scripts/build-pr
 const root='/tmp/yautja-fixture', nextCli='/tmp/yautja-fixture/node_modules/next/dist/bin/next';
 test('production retains all existing verification and guarded packaging stages',()=>{
  const steps=productionBuildStepsV94(root,nextCli);
- assert.deepEqual(steps.map(s=>s.id),['native-git','audio','next','pit-css','native-origin','static-output']);
- assert.deepEqual(steps[2].args,[nextCli,'build','--webpack']);assert.ok(steps.every(s=>s.command===process.execPath));
+ assert.deepEqual(steps.map(s=>s.id),['native-git','dlc','audio','next','pit-css','native-origin','static-output']);
+ assert.deepEqual(steps[3].args,[nextCli,'build','--webpack']);assert.ok(steps.every(s=>s.command===process.execPath));
 });
-test('success runs the native Git preflight and all five existing stages without a shell',()=>{
+test('success runs the native Git preflight and all six subsequent stages without a shell',()=>{
  const calls=[];const result=runProductionBuildV94({root,nextCli,log:()=>{},spawn:(command,args,options)=>{calls.push({command,args,options});return {status:0};}});
- assert.equal(result.ok,true);assert.equal(calls.length,6);assert.ok(calls.every(c=>c.options.cwd===root&&c.options.shell===false));
+ assert.equal(result.ok,true);assert.equal(calls.length,7);assert.ok(calls.every(c=>c.options.cwd===root&&c.options.shell===false));
 });
-for(let failed=0;failed<6;failed++)test(`production is fail-fast at stage ${failed+1}`,()=>{
+for(let failed=0;failed<7;failed++)test(`production is fail-fast at stage ${failed+1}`,()=>{
  let calls=0;const result=runProductionBuildV94({root,nextCli,log:()=>{},spawn:()=>({status:calls++===failed?7:0})});
  assert.equal(result.ok,false);assert.equal(result.exitCode,7);assert.equal(calls,failed+1);
 });
@@ -53,7 +53,7 @@ test('Vercel packaging includes the shared orchestrator and every local build st
  withDeploymentIgnore(ignored=>{
   assert.equal(ignored('scripts/native-asset-origin-v1.mjs'),false,'Required native provenance helper is excluded');
   assert.equal(ignored('scripts/native-asset-origin-v1.json'),false,'Optional delivery provenance manifest is excluded');
-  const files=['scripts/build-production-v94.mjs','scripts/game-build-identity.ts',...productionBuildStepsV94(root,nextCli).filter(step=>step.id!=='next').map(step=>relative(root,step.args[0]).split('\\').join('/'))];
+  const files=['desktop/pit-dlc.mjs','desktop/protocol.mjs','scripts/build-production-v94.mjs','scripts/game-build-identity.ts',...productionBuildStepsV94(root,nextCli).filter(step=>step.id!=='next').map(step=>relative(root,step.args[0]).split('\\').join('/'))];
   for(const file of files)assert.equal(ignored(file),false,`Required build entry excluded by .vercelignore: ${file}`);
  });
 });

@@ -1,0 +1,42 @@
+[
+  {
+    "slug": "prises",
+    "name": "Galerie des prises",
+    "setting": "Vaisseau des chasseurs de Predator 2 ; galerie recomposée.",
+    "visualTheme": "Architecture nervurée organométallique, lumière ambrée, niches de crânes et plateforme centrale dégagée.",
+    "landmarks": [
+      "Niches à trophées en profondeur",
+      "Nervures de coque arrondies",
+      "Crâne allongé évoquant le trophée xénomorphe",
+      "Éclairage au ras des parois"
+    ],
+    "canonicalStatus": "Vaisseau et galerie du film évoqués ; placement et échelle adaptés.",
+    "palette": {
+      "sky": "#251e14",
+      "ground": "#4e4537",
+      "accent": "#d7b375"
+    },
+    "id": "arena-dlc-greyback-01",
+    "sector": 0
+  },
+  {
+    "slug": "sas",
+    "name": "Sas de l’ancien",
+    "setting": "Sas attenant à la galerie, extension originale du même vaisseau.",
+    "visualTheme": "Anneau de porte monumental, coques courbes, marches latérales reculées et lumière plus blanche vers la sortie.",
+    "landmarks": [
+      "Anneau de porte commun à la galerie",
+      "Plateforme d’accès large",
+      "Console extraterrestre latérale",
+      "Niches visibles derrière la porte"
+    ],
+    "canonicalStatus": "Jonction et sas précis proposés pour THE PIT ; aucune nouvelle salle canonique nommée.",
+    "palette": {
+      "sky": "#24292b",
+      "ground": "#474d4b",
+      "accent": "#c1cbb2"
+    },
+    "id": "arena-dlc-greyback-02",
+    "sector": 1
+  }
+]

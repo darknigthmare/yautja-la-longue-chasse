@@ -4,6 +4,7 @@
  * of a cell are a pure function of the cell, the seed, the world and the half of the day. Only the cells around
  * the hunter come alive; who was killed is remembered for twenty game minutes, everything else is forgotten.
  * Pure and deterministic: no engine, no clock of the machine, no Math.random. Same state, same input, same result. */
+import {visibleIslesCompanionTargetV268,type IslesCompanionTargetV268} from "./islesCompanionTargetV268";
 import {heightAtV1, isShrubKindV1, isWalkableV1, kindAtV1, type IslesMapV1} from "./islesMapV1";
 
 /** One type of person, as written in the data. `armed` decides the role: an unarmed person is a civilian the code protects. */
@@ -180,9 +181,9 @@ export interface IslesPeopleClockV1 { hour: number; day?: number }
 export interface IslesPeopleWeatherV1 { humanSight: number; noiseCover: number; cloakSight?: number; thermalContrast?: number }
 /** The hunter as people perceive it. `noise` is the reach in metres of a sound made during this step (a plasma shot);
  * `thermalVisible: false` hides the heat of a cloaked hunter from thermal sights (true when absent). */
-export interface IslesPeoplePlayerV1 { x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; thermalVisible?: boolean;
+export interface IslesPeoplePlayerV1 {supportTargetsV268?:readonly IslesCompanionTargetV268[]; x: number; y: number; z: number; cloaked: boolean; moving: boolean; noise?: number; thermalVisible?: boolean;
   /** Id of the vehicle the hunter stands on: from inside a closed vehicle nobody sees its roof. */
-  riding?: string | null }
+  riding?: string | null; decoys?: {x:number;y:number;z:number;range:number}[] }
 
 export type IslesPeopleRoleV1 = "civil" | "armed";
 export type IslesPeoplePeriodV1 = "day" | "night";
@@ -205,6 +206,8 @@ export type IslesPeopleMoodV1 = "idle" | "walk" | "flee" | "alert" | "combat" | 
 
 /** A living (or freshly killed) person near the hunter. Position is the feet, in metres; y is up. */
 export interface IslesPersonV1 {
+  riteInvestigateV268?:{x:number;z:number;remaining:number};
+  restrainedForV268?:number;
   /** `cellX:cellZ:d|n:groupIndex:memberIndex` for the people of a cell, `r<n>` for reinforcements. */
   id: string;
   group: string;
@@ -281,7 +284,7 @@ export type IslesPeopleEventV1 =
   /** A person gave the alarm; `level` is the alert after it. */
   | {type: "report"; by: string; level: number}
   /** A shot at the hunter; `damage` is 0 when it missed. */
-  | {type: "shot"; by: string; hit: boolean; damage: number}
+  | {type: "shot"; by: string; hit: boolean; damage: number; targetId?:string}
   /** Civilians who started to run during this step. */
   | {type: "panic"; count: number}
   | {type: "reinforcements"; service: string; level: number; count: number}
@@ -445,6 +448,7 @@ export function createIslesPeopleV1(seed: number): IslesPeopleStateV1 {
 }
 
 interface StepContext {
+  targetId?:string;
   t: IslesPeopleTuningV1; rules: IslesPeopleRulesV1; map: IslesMapV1; player: IslesPeoplePlayerV1; weather: IslesPeopleWeatherV1; dt: number;
   day: boolean;
   /** Reach in metres of the noise of this step, once the weather has covered its share. */
@@ -641,7 +645,7 @@ function gunman(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, dx: n
           p.fireTimer = kind.fireSeconds ?? t.defaultFireSeconds;
           const chance = (kind.accuracy ?? t.defaultAccuracy) * (player.cloaked ? t.cloakedAimFactor : 1) * (1 - t.farAimFactor * d / range);
           const hit = c.random() < chance;
-          c.events.push({type: "shot", by: p.id, hit, damage: hit ? kind.damage ?? 0 : 0});
+          c.events.push({type: "shot", by: p.id, hit, damage: hit ? kind.damage ?? 0 : 0,...(c.targetId?{targetId:c.targetId}:{})});
         } else if (d > range * t.keepFactor) walk(c, p, dx, dz, kind.speed * t.chaseFactor);
         return;
       }
@@ -680,6 +684,8 @@ function think(c: StepContext, p: IslesPersonV1, kind: IslesPeopleTypeV1, range:
   p.struck = false; p.seeing = sees;
   if (sees) { p.seen = Math.min(c.rules.perception.reportSeconds, p.seen + c.dt); p.unseen = 0; p.lastX = player.x; p.lastZ = player.z; }
   else { p.seen = Math.max(0, p.seen - c.dt * t.forgetFactor); p.unseen += c.dt; }
+  const lure=player.decoys?.find(d=>Math.hypot(d.x-p.x,d.z-p.z)<d.range);
+  if(lure&&!sees&&!struck&&p.state!=="combat"){seek(c,p,lure.x,lure.z);searching(c,p,kind.speed);return;}
   const watchedLong = p.seen >= c.rules.perception.reportSeconds - EPSILON;
   // A blow tells where it came from, and is reason enough to give the alarm.
   if (struck) { p.lastX = player.x; p.lastZ = player.z; p.seen = c.rules.perception.reportSeconds; p.unseen = 0; p.reportTimer = 0; }
@@ -854,7 +860,8 @@ function board(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, vehicles: I
 export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleRulesV1, world: IslesPeopleWorldV1, player: IslesPeoplePlayerV1,
   clock: IslesPeopleClockV1, weather: IslesPeopleWeatherV1, dt: number, vehicles?: IslesPeopleVehicleV1[]): {state: IslesPeopleStateV1; events: IslesPeopleEventV1[]} {
   const t = tuningOf(rules), pop = rules.population, seconds = Math.min(0.25, Math.max(0, Number.isFinite(dt) ? dt : 0));
-  const next: IslesPeopleStateV1 = {...state, alert: {...state.alert}, people: state.people.map(person => ({...person}))};
+  const next: IslesPeopleStateV1 = {...state, alert: {...state.alert}, people: state.people.map(person => ({...person,
+    ...(person.riteInvestigateV268 ? {riteInvestigateV268: {...person.riteInvestigateV268}} : {})}))};
   // Game time: the clock may come without a day, so a step back is read as midnight passing.
   const now = ((clock.day ?? 0) * 24 + clock.hour) * 60;
   let elapsed = next.lastClock === null ? 0 : now - next.lastClock;
@@ -875,9 +882,18 @@ export function stepIslesPeopleV1(state: IslesPeopleStateV1, rules: IslesPeopleR
   let watched = false;
   for (const person of next.people) {
     if (person.dead) continue;
+    if((person.restrainedForV268??0)>0){person.restrainedForV268=Math.max(0,person.restrainedForV268!-seconds);person.seeing=false;continue;}
     const kind = rules.types[person.type];
     if (!kind || Math.hypot(person.x - player.x, person.z - player.z) > t.liveRadius) { person.seeing = false; continue; }
-    think(context, person, kind, islesPeopleSightV1(rules, kind, clock, weather, player));
+    const ally=visibleIslesCompanionTargetV268({...person,facing:person.yaw},player,player.supportTargetsV268,(a,b)=>clearView(world.map,t.shrubCover,a.x,a.y,a.z,b.x,b.y,b.z));
+    const activeContext=ally?{...context,targetId:ally.id,player:{...player,...ally,cloaked:!!ally.cloaked,riding:null}}:context;
+    const sight=islesPeopleSightV1(rules,kind,clock,weather,activeContext.player);
+    if(person.riteInvestigateV268){const intent=person.riteInvestigateV268;intent.remaining-=seconds;if(intent.remaining<=0)delete person.riteInvestigateV268;
+      else {
+        if(!perceives(activeContext,person,sight,activeContext.player.x-person.x,activeContext.player.z-person.z,Math.hypot(activeContext.player.x-person.x,activeContext.player.z-person.z))){person.state="search";person.seeing=false;person.goalX=intent.x;person.goalZ=intent.z;person.mind=intent.remaining;
+          const toX=intent.x-person.x,toZ=intent.z-person.z,length=Math.hypot(toX,toZ);if(length>1)walk(context,person,toX/length,toZ/length,kind.speed*t.searchFactor);continue;}}}
+    think(activeContext, person, kind, sight);
+    if(ally)context.panic=activeContext.panic;
     if (person.seeing) watched = true;
   }
   if (context.panic > 0) events.push({type: "panic", count: context.panic});

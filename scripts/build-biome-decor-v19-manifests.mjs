@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { access, mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 import sharp from "sharp";
@@ -149,7 +150,32 @@ async function pathExists(filePath) {
   }
 }
 
+/**
+ * Returns the set of Git-tracked paths when a repository is available, so that
+ * availability does not depend on which files a sparse checkout materialized.
+ * Returns null outside Git (for example a source archive build).
+ */
+function trackedPathSet() {
+  try {
+    const listing = execFileSync(
+      "git",
+      ["ls-tree", "-r", "-z", "--name-only", "HEAD", "--", "art-source/v19/biome-decor", "public/game/assets/v19/biome-decor"],
+      { cwd: projectRoot, encoding: "utf8", maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] },
+    );
+    const paths = new Set(listing.split("\0").filter(Boolean));
+    return paths.size > 0 ? paths : null;
+  } catch {
+    return null;
+  }
+}
+
 async function availableRuntimeIds() {
+  const tracked = trackedPathSet();
+  if (tracked) {
+    return ENVIRONMENT_PROP_SPECS.filter(
+      (spec) => tracked.has(spec.masterPath) && tracked.has(spec.runtimePath),
+    ).map((spec) => spec.id);
+  }
   const availability = await mapWithConcurrency(
     ENVIRONMENT_PROP_SPECS,
     16,

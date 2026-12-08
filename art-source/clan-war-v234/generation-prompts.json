@@ -1,0 +1,28 @@
+{
+  "batch": "clan-war-v234",
+  "requested_on": "2026-12-04",
+  "generator": "built-in image_gen.imagegen",
+  "status": "blocked-no-output",
+  "attempts": [
+    {
+      "id": "u01-right",
+      "prompt": "Use case: identity-preserve.\nAsset type: transparent game animation spritesheet, side-scrolling Yautja clan warfare assault.\nInput image 1 is the PROJECT CHARACTER IDENTITY: use ONLY U01, the top-left unmasked fighter holding a short blunt baton in his right hand. Ignore the other five characters. Input image 2 is an OFFICIALLY LICENSED ANATOMY REFERENCE for authentic Yautja skull, four mandibles, dreadlocks and alien hands; it is not an outfit replacement.\nCreate exactly 8 genuinely distinct animation frames of that same U01 original project character, all facing SCREEN RIGHT, strict side profile with both feet visible. Preserve the reference character's ochre mottled skin, black long dreadlocks with bronze rings, exposed four-mandibled nonhuman face, simple brown criss-cross leather chest straps, dark loincloth with a long embroidered bronze central flap, brown belt and pouches, bronze forearm guards, asymmetric bronze shin guard, and short dark bronze blunt baton in ANATOMICAL RIGHT hand. No mask, no shoulder cannon, no added weapons. Keep the same body proportions, clothing, accessories and baton design in every frame.\nComposition: a clean regular sprite atlas, 4 equally spaced columns by 2 equally spaced rows. Landscape 2048x1536 intended canvas, eight equal rectangular cells. One full-body character per cell, same scale, upright standing body height about 480 px relative to the intended canvas. Keep at least 10% empty transparent margin inside every cell and all weapons entirely within their own cell. Feet align to a stable baseline in each row. No character overlaps or clipped dreadlocks, hands, feet or weapons.\nTop row left-to-right = 4 clear walking phases: right-foot forward contact, right-foot planted passing, left-foot forward contact, left-foot planted passing. Carry baton down at right side throughout.\nBottom row left-to-right = one baton attack sequence: 1 draw right arm back and lean into anticipation, 2 swing right-hand baton forward in a horizontal strike, 3 follow through with torso twist and baton lower forward, 4 recover upright to guard. Attack and walk poses must clearly differ and depict movement, not repeated stills.\nArt: polished highly detailed hand-painted 2D game sprite matching the project reference, crisp readable silhouette, controlled bronze highlights, neutral lighting consistent across all frames. Yautja alien anatomy, not a human face, no human nose or human lips.\nBackground: genuine RGBA ALPHA transparency, fully transparent empty space. NO dark backdrop, NO checkerboard painted into pixels, NO floor plane, NO opaque ground shadows, NO label, NO grid lines, NO text, NO decorative frame, NO muzzle flashes.",
+      "status": "rejected",
+      "httpStatus": 400,
+      "code": "moderation_blocked",
+      "moderationStage": "output",
+      "category": "other",
+      "requestId": "92322dd8-5d06-45e7-9e88-8f30c5c73a59"
+    },
+    {
+      "id": "u01-right-safe",
+      "prompt": "Create a production animation spritesheet for a 2D side-scrolling science-fiction game.\nThe attached image is the project character reference. Use only its TOP LEFT adult alien character, U01. Preserve his original outfit and identity: tall muscular Yautja anatomy, mottled ochre skin, long black dreadlocks with bronze bands, four alien mandibles, simple brown crossed chest straps, dark loincloth with an embroidered bronze center flap, belt and pouch, bronze forearm guards and shin guard. He carries his short bronze blunt training baton in his right hand. Do not copy any of the other five characters. No additional weapons.\nDraw exactly 8 different full-body poses of this ONE character in a regular 4-column by 2-row atlas, all facing SCREEN RIGHT in a fixed side view. Each cell equal-sized, consistent scale, feet at the same row baseline, at least 10% transparent margin, no overlap between cells. Landscape 2048x1536 intended canvas.\nRow 1: four successive walk-cycle poses: right-foot forward contact, right-foot passing, left-foot forward contact, left-foot passing, baton carried low.\nRow 2: four non-contact practice gestures with the baton: preparing to swing, extending the arm forward, completing the arm motion, returning to a neutral guard. Distinct changing limb positions in every cell. No opponent, no injuries, no blood and no contact.\nDetailed hand-painted 2D game art matching the provided project style, crisp readable silhouette, natural joints and hands, constant costume and anatomy. Face must remain alien with four mandibles, not human.\nReal RGBA transparency in every empty pixel. Absolutely no visible backdrop, no floor, no shadow plane, no checkerboard, no labels, no grid lines and no text. All bodies, dreadlocks and batons completely inside their own cells.",
+      "status": "rejected",
+      "httpStatus": 400,
+      "code": "moderation_blocked",
+      "moderationStage": "output",
+      "category": "other",
+      "requestId": "5d381a41-7495-48dc-b6cf-7726325129c9"
+    }
+  ]
+}

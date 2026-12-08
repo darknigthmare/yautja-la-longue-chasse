@@ -55,7 +55,7 @@ const entry = [
   'export { defaultSave } from "./app/game/save";',
   'export { MISSION_BY_ID } from "./app/game/data";',
 ].join("\n");
-const bundle = await build({
+const bundle = await build({external:['/game/*'],
   stdin: { contents: entry, resolveDir: process.cwd(), loader: "ts" },
   write: false, bundle: true, format: "iife", platform: "browser", jsx: "automatic",
   globalName: "cinderDecorProof",

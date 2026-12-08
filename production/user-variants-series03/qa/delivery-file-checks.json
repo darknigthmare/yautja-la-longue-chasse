@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "publicExportFiles": {
+    "expected": 1019,
+    "actual": 1019,
+    "missing": [],
+    "orphan": [],
+    "sourceImagesExpected": "Each admitted character retains body-source.png and equipped-source.png beside the full assembly and segmented exports."
+  },
+  "textPrivacyScan": {
+    "files": 188,
+    "findings": []
+  },
+  "archives": [
+    {
+      "folder": "browser",
+      "capturedImages": 70,
+      "archivedImages": 70,
+      "retainedLooseImages": 6
+    },
+    {
+      "folder": "browser-carried-weapons",
+      "capturedImages": 182,
+      "archivedImages": 182,
+      "retainedLooseImages": 37
+    },
+    {
+      "folder": "browser-final",
+      "capturedImages": 1062,
+      "archivedImages": 1062,
+      "retainedLooseImages": 97
+    },
+    {
+      "folder": "browser-narin-shoulder",
+      "capturedImages": 36,
+      "archivedImages": 36,
+      "retainedLooseImages": 9
+    }
+  ]
+}

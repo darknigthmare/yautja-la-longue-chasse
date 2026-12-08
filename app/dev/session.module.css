@@ -1,6 +1,8 @@
 .session { min-width: 0; width: 100%; }
 .notice { margin: 0; padding: 10px 20px; background: #101b19; color: #a4bbb3; border-block: 1px solid #253731; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 .viewport { position: relative; width: 100%; height: max(640px, calc(100svh - 205px)); min-width: 0; overflow: hidden; transform: translateZ(0); isolation: isolate; background: #070d0b; }
+/* Expanded traversal owns the viewport, including when native fullscreen is unavailable. */
+.viewport:has([data-traversal-expanded='true']) { transform: none; isolation: auto; overflow: visible; }
 .scene { position: absolute; inset: 0; overflow: auto; }
 .scene[hidden] { display: none; }
 .scene :global(.ship-level-deck) { height: 100%; min-height: 550px; }
@@ -61,3 +63,12 @@
 }
 .appearancePreview { gap: 8px; padding-bottom: 12px; }
 .appearanceEditors { display: grid; min-width: 0; gap: 16px; }
+
+.studySection, .campaignLab { min-width: 0; padding: 16px; border: 1px solid #3b5548; background: #101c16; }
+.studySection > h3, .campaignLab > h3 { margin-top: 0; }
+.studySection p, .campaignLab p { line-height: 1.7; color: #b5c8ba; }
+.campaignLab { display: grid; gap: 14px; }
+.campaignLab label { display: grid; gap: 8px; }
+.campaignLab select, .campaignLab > button { min-height: 44px; max-width: 100%; padding: 10px 12px; color: #e0eee6; background: #192c23; border: 1px solid #638573; }
+.campaignLab dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px; }
+.campaignLab dd { margin: 0; overflow-wrap: anywhere; }

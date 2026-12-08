@@ -16,7 +16,9 @@ function nextExecutable(root) {
 export function productionBuildStepsV94(root, nextCli) {
   return [
     ['native-git', [resolve(root,'scripts/ensure-self-contained-git-v89.mjs')]],
+    ['dlc', [resolve(root,'scripts/prepare-installed-dlc.mjs')]],
     ['audio', [resolve(root,'scripts/build-audio-manifest.mjs')]],
+    ['pit-dlc', [resolve(root,'scripts/prepare-pit-dlc-web.mjs')]],
     ['next', [nextCli,'build','--webpack']],
     ['pit-css', [resolve(root,'scripts/verify-pit-built-css-v61.mjs')]],
     ['native-origin', [resolve(root,'scripts/vercel-native-origin-v89.mjs')]],

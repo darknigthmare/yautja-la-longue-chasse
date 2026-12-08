@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "browser": "158.0.8127.0",
+  "inspectedPng": 15,
+  "checked": [
+    {
+      "id": "series02-rhino-rider-mounted-study",
+      "kind": "complete-study",
+      "width": 555,
+      "height": 882,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-rhino-rider-mount-without-rider",
+      "kind": "body",
+      "width": 502,
+      "height": 621,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-rhino-rider-forehead-barding",
+      "kind": "equipment",
+      "width": 233,
+      "height": 223,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-rhino-rider-flank-barding-back",
+      "kind": "equipment",
+      "width": 178,
+      "height": 215,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-rhino-rider-flank-barding-front",
+      "kind": "equipment",
+      "width": 146,
+      "height": 202,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-rhino-rider-saddle",
+      "kind": "equipment",
+      "width": 312,
+      "height": 249,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-rhino-rider-harness",
+      "kind": "equipment",
+      "width": 340,
+      "height": 256,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-biomech-rider-mounted-study",
+      "kind": "complete-study",
+      "width": 584,
+      "height": 991,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-biomech-rider-mount-without-rider",
+      "kind": "body",
+      "width": 496,
+      "height": 850,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-biomech-rider-muzzle-barding",
+      "kind": "equipment",
+      "width": 195,
+      "height": 81,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-biomech-rider-chest-barding-back",
+      "kind": "equipment",
+      "width": 175,
+      "height": 213,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-biomech-rider-chest-barding-front",
+      "kind": "equipment",
+      "width": 172,
+      "height": 207,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-biomech-rider-flank-barding",
+      "kind": "equipment",
+      "width": 168,
+      "height": 269,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-biomech-rider-saddle",
+      "kind": "equipment",
+      "width": 274,
+      "height": 281,
+      "status": "PASS"
+    },
+    {
+      "id": "series02-biomech-rider-harness",
+      "kind": "equipment",
+      "width": 398,
+      "height": 267,
+      "status": "PASS"
+    }
+  ],
+  "distinctViews": 2,
+  "distinctBodies": 2,
+  "distinctEquipment": 11,
+  "failuresRecovered": 1,
+  "mutableHunterStatePreservedDuringInspection": true,
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "missing": [],
+  "errors": [],
+  "artStatus": "generated-unvalidated",
+  "playableMountedRig": false
+}

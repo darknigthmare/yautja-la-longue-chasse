@@ -12,7 +12,7 @@ import {chromium} from "playwright-core";
 import sharp from "sharp";
 
 const root=fileURLToPath(new URL("../",import.meta.url));
-const compiled=await build({
+const compiled=await build({external:['/game/*'],
   absWorkingDir:root,entryPoints:["tests/browser/gauntlet-v136.fixture.tsx"],
   bundle:true,write:false,platform:"browser",format:"iife",outdir:"gauntlet-qa",
   jsx:"automatic",loader:{".module.css":"local-css"},

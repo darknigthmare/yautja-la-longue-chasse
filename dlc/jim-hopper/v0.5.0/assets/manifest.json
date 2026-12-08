@@ -1,0 +1,778 @@
+{
+  "schemaVersion": 1,
+  "version": "0.5.0",
+  "policy": {
+    "officialPixelsAllowed": false,
+    "visualOneToOneClaim": false
+  },
+  "assets": [
+    {
+      "id": "hopper-idle",
+      "kind": "character-state",
+      "owner": "hopper",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "hopper-walk",
+      "kind": "character-state",
+      "owner": "hopper",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "hopper-fire",
+      "kind": "character-state",
+      "owner": "hopper",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "hopper-hit",
+      "kind": "character-state",
+      "owner": "hopper",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "mace-idle",
+      "kind": "character-state",
+      "owner": "mace",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "mace-walk",
+      "kind": "character-state",
+      "owner": "mace",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "mace-fire",
+      "kind": "character-state",
+      "owner": "mace",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "mace-hit",
+      "kind": "character-state",
+      "owner": "mace",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "rook-idle",
+      "kind": "character-state",
+      "owner": "rook",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "rook-walk",
+      "kind": "character-state",
+      "owner": "rook",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "rook-fire",
+      "kind": "character-state",
+      "owner": "rook",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "rook-hit",
+      "kind": "character-state",
+      "owner": "rook",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "sparrow-idle",
+      "kind": "character-state",
+      "owner": "sparrow",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "sparrow-walk",
+      "kind": "character-state",
+      "owner": "sparrow",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "sparrow-fire",
+      "kind": "character-state",
+      "owner": "sparrow",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "sparrow-hit",
+      "kind": "character-state",
+      "owner": "sparrow",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "wire-idle",
+      "kind": "character-state",
+      "owner": "wire",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "wire-walk",
+      "kind": "character-state",
+      "owner": "wire",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "wire-fire",
+      "kind": "character-state",
+      "owner": "wire",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "wire-hit",
+      "kind": "character-state",
+      "owner": "wire",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "doc-idle",
+      "kind": "character-state",
+      "owner": "doc",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "doc-walk",
+      "kind": "character-state",
+      "owner": "doc",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "doc-fire",
+      "kind": "character-state",
+      "owner": "doc",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "doc-hit",
+      "kind": "character-state",
+      "owner": "doc",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "jungle-hunter-idle",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "jungle-hunter-walk",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "jungle-hunter-cloak",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "jungle-hunter-thermal",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "jungle-hunter-wrist-blades",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "jungle-hunter-plasma-caster",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "jungle-hunter-hit",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "helicopter-wreck-body",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "helicopter-rotor",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "helicopter-tail",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "body-grove-rope",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "body-grove-branch",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "shell-casings",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "plasma-impact",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "track-american-boots",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "track-guerrilla",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "river-water-mask",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "canopy-platform",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-insertion",
+      "kind": "background-layer-set",
+      "owner": "insertion",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-crash",
+      "kind": "background-layer-set",
+      "owner": "crash",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-tracks",
+      "kind": "background-layer-set",
+      "owner": "tracks",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-guerrilla-edge",
+      "kind": "background-layer-set",
+      "owner": "guerrilla-edge",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-deep-jungle",
+      "kind": "background-layer-set",
+      "owner": "deep-jungle",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-river",
+      "kind": "background-layer-set",
+      "owner": "river",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-contact",
+      "kind": "background-layer-set",
+      "owner": "contact",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-kapok",
+      "kind": "background-layer-set",
+      "owner": "kapok",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-canopy",
+      "kind": "background-layer-set",
+      "owner": "canopy",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-broken-perimeter",
+      "kind": "background-layer-set",
+      "owner": "broken-perimeter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-last-basin",
+      "kind": "background-layer-set",
+      "owner": "last-basin",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "background-body-grove",
+      "kind": "background-layer-set",
+      "owner": "body-grove",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "hopper-radio-call",
+      "kind": "character-state",
+      "owner": "hopper",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "wire-radio-burst",
+      "kind": "character-state",
+      "owner": "wire",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "wire-radio-prop",
+      "kind": "prop",
+      "owner": "wire",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "radio-ridge-background",
+      "kind": "environment",
+      "owner": "radio-ridge",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "predator-radio-observe",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "predator-focus-wire",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "predator-focus-doc",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "predator-medicomp-open",
+      "kind": "equipment-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "predator-medicomp-use",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "spiral-track-marker-a",
+      "kind": "environment-prop",
+      "owner": "hunt-spiral",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "spiral-track-marker-b",
+      "kind": "environment-prop",
+      "owner": "hunt-spiral",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "spiral-canopy-shadow",
+      "kind": "environment-prop",
+      "owner": "hunt-spiral",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "doc-field-triage",
+      "kind": "character-state",
+      "owner": "doc",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "squad-wounded-kneel",
+      "kind": "character-state",
+      "owner": "squad",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "triage-root-shelter",
+      "kind": "environment",
+      "owner": "triage",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "blood-trail-ground",
+      "kind": "environment-prop",
+      "owner": "triage",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "hopper-cover-braced",
+      "kind": "character-state",
+      "owner": "hopper",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "mace-cover-braced",
+      "kind": "character-state",
+      "owner": "mace",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "rook-cover-braced",
+      "kind": "character-state",
+      "owner": "rook",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "mobile-perimeter-cover-a",
+      "kind": "environment-prop",
+      "owner": "mobile-perimeter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "mobile-perimeter-cover-b",
+      "kind": "environment-prop",
+      "owner": "mobile-perimeter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "predator-perch-state",
+      "kind": "character-state",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "body-staging-silhouette",
+      "kind": "environment-prop",
+      "owner": "body-grove",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "three-body-final-tree-v04",
+      "kind": "environment",
+      "owner": "body-grove",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "echo-ravine-depth",
+      "kind": "environment-layer",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "echo-hollow-trunk",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "echo-leaf-wall",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "echo-wave-overlay",
+      "kind": "fx",
+      "owner": "ui",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "rain-curtain-back",
+      "kind": "environment-layer",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "rain-curtain-front",
+      "kind": "environment-layer",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "rain-splash-ground",
+      "kind": "fx",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "cloak-water-short",
+      "kind": "fx",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "ring-root-arch",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "ring-constriction",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "ring-fallback-cover",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "ring-track-cluster",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "trophy-march-marker",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "trophy-march-branch",
+      "kind": "prop",
+      "owner": "environment",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "threat-bearing-arrow",
+      "kind": "ui",
+      "owner": "hud",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "noise-meter",
+      "kind": "ui",
+      "owner": "hud",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "predator-heat-meter",
+      "kind": "ui",
+      "owner": "hud",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    },
+    {
+      "id": "bio-scan-reticle",
+      "kind": "ui",
+      "owner": "jungle-hunter",
+      "status": "planned-original-redraw",
+      "officialPixels": false,
+      "runtimePath": null
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "gear": [
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks blanches à ouverture faciale dégagée",
+      "crop": [
+        0,
+        0,
+        1341,
+        1173
+      ],
+      "target": [
+        0.17,
+        0.012,
+        0.66,
+        0.35
+      ],
+      "z": 62,
+      "sourceFile": "generated/ref19-ancient-dreads-v2.png",
+      "keepDisconnected": true
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière et trophée arrière",
+      "crop": [
+        927,
+        62,
+        141,
+        224
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière et trophée avant",
+      "crop": [
+        1341,
+        63,
+        146,
+        224
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron ancien",
+      "crop": [
+        1106,
+        264,
+        194,
+        211
+      ],
+      "target": [
+        0.27,
+        0.2,
+        0.46,
+        0.255
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "crop": [
+        954,
+        313,
+        99,
+        163
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "crop": [
+        1358,
+        313,
+        99,
+        164
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture crânes et pagne",
+      "crop": [
+        1096,
+        479,
+        214,
+        416
+      ],
+      "target": [
+        0.24,
+        0.43,
+        0.52,
+        0.4
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard arrière",
+      "crop": [
+        970,
+        489,
+        87,
+        131
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard avant",
+      "crop": [
+        1354,
+        489,
+        86,
+        132
+      ]
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère arrière",
+      "crop": [
+        999,
+        611,
+        98,
+        97
+      ]
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère avant",
+      "crop": [
+        1317,
+        611,
+        99,
+        97
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève arrière",
+      "crop": [
+        993,
+        710,
+        111,
+        191
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève avant",
+      "crop": [
+        1313,
+        710,
+        110,
+        191
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Longues doubles lames Ancient",
+      "type": "wristblades",
+      "crop": [
+        1148,
+        944,
+        373,
+        65
+      ],
+      "pivot": [
+        0.11,
+        0.5
+      ],
+      "rotationDegrees": 68,
+      "longSideRigPx": 110
+    }
+  ],
+  "notes": [
+    "La tête et la disposition de trophées sont reconstruites depuis une vignette de faible résolution.",
+    "Correction visuelle finale 2026-12-05 : dreadlocks blanches régénérées en module séparé à ouverture faciale large, tête et crête lisibles ; ordre avant élimine le raccord horizontal au cou. Source historique conservée.",
+    "Segmentation finale : les bords externes des cuisses restent liés aux cuisses, frontière latérale des mains bornée à 0,20 ; aucun pixel source supprimé."
+  ],
+  "id": "ref19-ancient",
+  "bodyHandSideBoundary": 0.2
+}

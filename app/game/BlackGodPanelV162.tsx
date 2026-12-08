@@ -10,13 +10,15 @@ import {
 } from "./systems/blackGodV162";
 import { heritageMaskLabelV152, heritageWeaponLabelV152, normalizeHeritageV152 } from "./systems/heritageV152";
 import styles from "./HeritagePanelV152.module.css";
+import BlackGodSceneV207 from "./BlackGodSceneV207";
+import BlackGodEpilogueV222 from "./BlackGodEpilogueV222";
 
 export interface BlackGodSacrificeChoiceV162 { weaponId: WeaponId | null; maskId: BiomaskId | null; gesture: BlackGodGestureV162 }
 type Result = { ok: boolean; message: string };
 const date = (value: string) => new Date(value).toLocaleString("fr-FR", { dateStyle: "short", timeStyle: "short" });
 // Lazy: the in-person trial pulls the whole hunt runtime; the panel must stay light (and server-renderable).
 const BlackGodActionHandoffV1 = lazy(() => import("./BlackGodActionHandoffV1"));
-const OUT_OF_CANON = "Hors canon : le canon ne prévoit pas qu’un Yautja devienne le Black Warrior. Ce rang, cette épreuve et ce sacrifice sont des inventions du projet.";
+const OUT_OF_CANON = "Création de La Longue Chasse : le rang Black God, sa chasse mythique et le sacrifice final appartiennent à cette campagne.";
 
 /**
  * V162 · Black God (hors canon), au Mausolée des Chasseurs (proposé : la bible ouvre le mausolée et les
@@ -75,10 +77,12 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
           </div>
         : <ul data-black-god-locked>{access.reasons.map(reason => <li key={reason}>{reason}</li>)}</ul>}
     </>}
-    {!future && !victory && run && <div data-black-god-phase={run.phase}>
+    {!future && !victory && run && <div data-black-god-phase={run.phase} className={run.phase === "arene" ? styles.livingArenaSignal : undefined}>
       <p>{phase ? <strong>{phase.label}</strong> : null} · blessures {run.wounds} / {BLACK_GOD_MAX_WOUNDS_V162} · tentative {run.attempt}</p>
       {phase && <p className={styles.note}>Bible : {phase.bible}</p>}
       {run.phase === "ancienne" && <p data-black-god-attack={blackGodCurrentAttackV162(run)}>{BLACK_GOD_ATTACK_LABELS_V162[blackGodCurrentAttackV162(run)]}.</p>}
+      {phase && <BlackGodSceneV207 phase={run.phase} attack={run.phase === "ancienne" ? blackGodCurrentAttackV162(run) : null} actions={blackGodActionsV162(run)}
+        wounds={run.wounds} maxWounds={BLACK_GOD_MAX_WOUNDS_V162} disabled={disabled} onAction={id => setRun(actBlackGodTrialV162(run, id as Parameters<typeof actBlackGodTrialV162>[1]))} />}
       <ol aria-live="polite">{run.log.slice(-4).map((line, i) => <li key={`${run.log.length}-${i}`}>{line}</li>)}</ol>
       <div className={styles.actions}>
         {blackGodActionsV162(run).map(action => <button type="button" key={action.id} data-black-god-action={action.id} disabled={disabled} onClick={() => setRun(actBlackGodTrialV162(run, action.id))}>{action.label}</button>)}
@@ -90,7 +94,7 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
     </div>}
     {!future && victory && state && <div data-black-god-sacrifice-step={step}>
       <p data-black-god-status>Statut quasi divin de Black God depuis le {date(state.victoryAt!)} (hors canon, annoncé comme tel). Les capacités de figure légendaire ne sont pas encore implémentées.</p>
-      <p>Le sacrifice ultime reste à ton choix : le Black Warrior réclame le chasseur, la chronique est close (lecture seule, aucune donnée effacée) et le legs passe à la partie suivante. Tu peux aussi ne pas te sacrifier et continuer la chronique.</p>
+      <p>Le sacrifice ultime reste à ton choix. Selon la tradition de ton clan, le Black Warrior réclame alors le chasseur. Ce choix clôt la chronique (lecture seule, aucune donnée effacée) et transmet le legs à la partie suivante. Tu peux aussi poursuivre ta vie de chasseur et remettre ou refuser le sacrifice.</p>
       {step === "idle" && <div className={styles.actions}><button type="button" data-black-god-prepare disabled={disabled} onClick={() => setStep("choose")}>Envisager le sacrifice…</button></div>}
       {step !== "idle" && <>
         {testament ? <p>Legs déjà scellé ({heritageMaskLabelV152(testament.maskId)}, {heritageWeaponLabelV152(testament.weaponId)}) : il reste le seul legs de ce chasseur.</p> : <>
@@ -127,7 +131,7 @@ export default function BlackGodPanelV162({ save, disabled, onTrialEnd, onSacrif
     <details><summary>Source</summary><ul>
       <li>{BLACK_GOD_SOURCE_V162.rank}</li><li>{BLACK_GOD_SOURCE_V162.threshold}</li><li>{BLACK_GOD_SOURCE_V162.canon}</li>
       <li>{BLACK_GOD_SOURCE_V162.heritage}</li><li>{BLACK_GOD_SOURCE_V162.epilogue}</li><li>{BLACK_GOD_SOURCE_V162.badBlood}</li>
-    </ul><p className={styles.note}>Proposé : rang Elder à la place de Philosopher (L7 → L9 absents du jeu) ; épreuve en texte (le combat 2,5D n’est pas produit ; une version en temps réel sur le moteur de chasse est offerte au départ et inscrit la même issue) avec ses actions, ses parades et la limite de trois blessures ; accès depuis le Mausolée ; tentative non sauvegardée ; sauvegardes antérieures non chargeables après le sacrifice. Non implémenté : contrôle Bad Blood (le jeu n’a pas d’état Bad Blood du joueur), capacités de figure légendaire, scène d’épilogue, masque déposé au lieu de la fin de voie, défaite en Hardcore comme mort définitive.</p></details>
+    </ul><p className={styles.note}>Accès après le titre Philosopher (L9) ; épreuve en texte (le combat 2,5D n’est pas produit ; une version en temps réel sur le moteur de chasse est offerte au départ et inscrit la même issue) avec ses actions, ses parades et la limite de trois blessures ; accès depuis le Mausolée ; tentative non sauvegardée ; sauvegardes antérieures non chargeables après le sacrifice. En Hardcore, la défaite est une mort définitive (V220). L’épilogue R2-M060 se joue après le sacrifice (V222). Non implémenté : capacités de figure légendaire.</p></details>
   </section>;
 }
 
@@ -140,6 +144,7 @@ export function BlackGodChronicleClosedV162({ save, busy, onMainMenu }: { save: 
     <div className="screen-safe">
       <p className="eyebrow">Black God · hors canon</p>
       <h1 id="black-god-closed-title">Réclamé par le Black Warrior</h1>
+      <p>Ainsi le clan nomme ton départ dans son récit. Le dernier geste et le legs de ce chasseur restent dans sa mémoire.</p>
       <p><strong>{save.profile.hunterName || "Chasseur sans nom"}</strong>{state?.sacrifice ? ` · sacrifice du ${date(state.sacrifice.sacrificedAt)}` : ""}. Dernier geste : {gesture}.</p>
       <dl>
         <dt>Légende</dt><dd>{save.profile.honor} d’honneur · {save.trophies.length} trophée(s) · {save.statistics.missionsCompleted} chasse(s) réussie(s)</dd>
@@ -149,7 +154,8 @@ export function BlackGodChronicleClosedV162({ save, busy, onMainMenu }: { save: 
       <p className="eyebrow">{OUT_OF_CANON}</p>
       <div className="modal-actions"><button type="button" className="ghost-button" data-black-god-menu disabled={busy} onClick={onMainMenu}>Revenir au menu principal</button></div>
       <details><summary>Source</summary><ul><li>{BLACK_GOD_SOURCE_V162.rank}</li><li>{BLACK_GOD_SOURCE_V162.epilogue}</li></ul>
-        <p>La scène d’épilogue R2-M060 n’est pas produite : seul le geste choisi est inscrit.</p></details>
+        <p>L’épilogue R2-M060 se joue ici (V222, plan proposé) ; il n’écrit rien dans la chronique close.</p></details>
+      {state?.sacrifice && <BlackGodEpilogueV222 gesture={state.sacrifice.gesture} />}
     </div>
   </section>;
 }

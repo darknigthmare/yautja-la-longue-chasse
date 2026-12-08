@@ -1,7 +1,57 @@
 "use client";
+import { normalizePlayerRecoverySpeedV1, playerRecoveryVelocityV1 } from "./systems/playerProstheticsV1";
 
+import { VISION_MODES, cycleVisionMode, effectiveVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, normalizeVisionMode, type VisionMode, type VisionSignature } from "./visionMaterials";
+import { createVisionCanvasContext, withVisionSignature, unwrapVisionCanvasContext, markVisionImageImmutable, markVisionProcessed, currentCanvasVision } from "./visionCanvas";
+import { registeredHunterVisionPartV269, userHunterSlotVisionV269, withHunterVisionSignalsV269, withHunterVisionPartV269, type HunterVisionPartV269, type HunterVisionSignalsV269 } from "./hunterVisionV269";
+import type { YautjaFaceIntentV269 } from "./facialMixerV269";
+import { sampleYautjaFaceV267, type YautjaFaceCueV267, type YautjaFaceSampleV267 } from "./facialPerformanceV267";
+import type { YautjaVocalAudio, YautjaVocalFactory, YautjaVocalCue, YautjaVocalReceipt } from "./systems/yautjaVocalAudio";
+import { drawHunterMaskEyes } from "./hunterMaskEyes";
+import { compositeHunterCloak } from "./hunterCloakCanvas";
+import { decorateHunterFaceRaster } from "./hunterFaceDecorations";
+import { composeYautjaFacialRasterV267 } from "./facialCanvasV267";
+import { sampleYautjaCloakV267, yautjaCloakStyleForMaskV267, yautjaMaskFlashV267, yautjaMaskHasLensesV267, selectedYautjaCloakProfile, normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
+
+import { cloneFieldSupplyFlightV3, fieldSupplyReportFromArsenalV3, isFieldSupplyFlightV3,
+  sameFieldSupplyFlightV3, seedFieldSupplyArsenalV3, type FieldSupplyFlightV3, type FieldSupplyReportV3 } from "./systems/fieldSupplyV3";
+import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
+import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
+  producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration, producedArsenalCasterShoulderBone, producedArsenalCarryDeployment,
+  producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint, producedArsenalWristbladeBone, producedArsenalWristbladeRegistration,
+  selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
+import { userHunterColorCanvasSource } from "./userHunterColors";
+import { modularWeaponKit, solveModularWeapon, type ModularWeaponPose } from "./modularWeapons";
+import { drawUserHunterVariantLayer, hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
+  userHunterVariantParts } from "./userHunterVariants";
+import { producedArsenalColorPiece, producedArsenalZoneColors } from "./hunterEquipmentColors";
+import { nativeHunterColorCanvasSource } from "./hunterNativeColorCanvas";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
+import { companionCloseCombatKitV27, companionCloseCombatLabelV27 } from "./systems/companionCloseCombatV27";
+import { HUNT_TACTICAL_LABELS_V25, type HuntTacticalOrderV25 } from "./systems/huntTacticalOrdersV25";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
+import { resolveWeaponModelGameplay, resolveWeaponModelAttack, normalizeWeaponMechanics,
+  isWeaponMechanicsSnapshot, selectWeaponMechanism, tickWeaponMechanics, requestWeaponMechanismFire, interruptWeaponMechanics,
+  weaponModelImpactControl, weaponSonicConeContains, resolveWeaponShieldBlock, weaponMechanismMessage, weaponMeleeDeploymentSeconds,
+  applyWeaponBleed, isWeaponBleedSnapshot, tickWeaponBleed,
+  type WeaponMechanicsState, type WeaponBleedState } from "./systems/weaponModelGameplay";
+import { cloneLaserMineNetwork, isLaserMineNetworkSnapshot, laserMineGeometryValid, laserMineLinks,
+  recoverLaserMine, requestLaserMineThrow, stepLaserMineNetwork, LASER_MINE_TUNING,
+  type LaserMineNetworkState, type LaserMineRect, type LaserMineWorld } from "./systems/laserMineNetwork";
+import { drawWorldLaserMines, laserMineWorldFor, nativeLaserMineAsset } from "./laserMineRendering";
+import { createHuntScoutV1, cloneHuntScoutV1, commandHuntScoutV1, tickHuntScoutV1, damageHuntScoutV1,
+  isHuntScoutKindV1, huntScoutCommandMessageV1, HUNT_SCOUT_PROFILES_V1,
+  type HuntScoutKindV1, type HuntScoutCommandV1, type HuntScoutWorldV1, type HuntScoutStateV1 } from "./systems/huntScoutV1";
+import { isHuntSupportFlightConfigurationV2, cloneHuntSupportFlightConfigurationV2, sameHuntSupportSortieLeaseV2,
+  type HuntSupportFlightConfigurationV2, type HuntSupportSortieLeaseV2, type HuntSupportSortieReportV2 } from "./systems/huntSupportFacilitiesV2";
+import { HUNT_SUPPORT_ART_V1, type HuntSupportAssetBankV1 } from "./huntSupportArtV1";
+import { drawHuntScoutV1 } from "./huntScoutRenderingV1";
+import { drawHuntHoundV1 } from "./huntHoundArtV1";
+import HuntScoutOrdersV1 from "./HuntScoutOrdersV1";
+import { createFieldGadgetsV1, commandFieldGadgetV1, normalizeFieldGadgetsV1, isFieldGadgetV1,
+  type FieldGadgetsStateV1 } from "./systems/fieldGadgetsV1";
+import { buildHuntFieldGadgetContextV1, nearestHuntFieldGadgetTraceV1,
+  applyHuntFieldGadgetEventsV1, drawHuntFieldGadgetsV1 } from "./huntFieldGadgetBridgeV1";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 import { createCorpseDiscoveryV112, stepCorpseDiscoveryV112, restoreCorpseDiscoveryV112,
@@ -25,9 +75,12 @@ import {
   GEAR_BY_ID,
   HUNT_HONOR_CODE,
   WEAPON_BY_ID,
+  MISSIONS,
 } from "./data";
 import { cloakDisturbanceSecondsV1, cloakDisturbanceVisibilityV1, defenselessKillViolationV1,
   isArmorBreakPillarV1, isDefenselessHumanV1, stepCloakDisturbanceV1 } from "./systems/huntCodeV1";
+import { defaultSave } from "./save";
+import { getHuntFacePerformance, triggerHuntFaceCue, pulseHunterMask, transitionHunterCloak, sampleHuntFace, attachHuntVocalReceipt, clearHuntFacePerformance, setHuntFaceIntent, releaseHuntFaceVoice } from "./huntFacePerformance";
 import { trophyHuntVisualForDefinitionId } from "./trophyVisualRegistry";
 import FieldPackV112 from "./FieldPackV112";
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
@@ -43,6 +96,11 @@ import { ExplorationMap } from "./ExplorationMap";
 import FirstHuntGuide from "./FirstHuntGuide";
 import HuntFieldGuideV112 from "./HuntFieldGuideV112";
 import { HuntHeldControls, type HuntHoldSource } from "./huntHeldControls";
+import { ADULT_HYDRA_ATLAS, adultHydraBileOrigin, adultHydraCue, drawAdultHydra, hydraAttackMotion, type HydraMotionEvent, type HydraSurfaceEvent } from "./systems/adultHydraSprite";
+import { HydraBossSignature, HydraCombatHeads } from "./HydraHeadArchive";
+import { disabledHydraAttacks, hydraAttackAvailable, initialHydraVitals, strikeHydraHead, validHydraVitals, type HydraHead, type HydraVitals } from "./systems/hydraHeads";
+import { HuntFieldEdge, HuntFieldReadout, HuntGlyph, HuntWeaponIcon } from "./HuntFieldHud";
+import { drawSanctumPulse, type SanctumPulse } from "./sanctumPulse";
 import HuntCanopyHudV112 from "./HuntCanopyHudV112";
 import HuntRitualMeterV112 from "./HuntRitualMeterV112";
 import accessStyles from "./HuntAccessibilityV112.module.css";
@@ -70,6 +128,11 @@ import { applyExplorationWorld, discoverExplorationRooms, interactWithExploratio
 import { huntCustomLevelBindingV1, huntCustomLevelResumeIssueV1, resolveHuntWorldV1,
   type HuntCustomLevelBindingV1, type HuntCustomLevelV1 } from "./systems/huntCustomLevelV1";
 import { drawHuntCustomBackdropV1 } from "./huntCustomBackdropV1";
+import { drawShipBoardingInteriorV5 } from "./shipBoardingInteriorDrawV5";
+import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./systems/shipPressureNetworkV8";
+import { snapshotBoardingTerrainV12, type ShipBoardingTerrainSnapshotV12 } from "./systems/shipBoardingContinuityV12";
+import { drawTrophyWallCreatureV6 } from "./trophyWallCreatureV6";
+import { shipBoardingFixtureArtV5 } from "./shipBoardingInteriorArtV5";
 import { createHuntBossMotionStateV1, createHuntEscortStateV1, huntEscortHoldProgressV1, stepHuntBossMotionV1,
   stepHuntEscortV1, type HuntBossMotionPhaseV1, type HuntBossMotionStateV1, type HuntEscortEventV1,
   type HuntEscortStateV1 } from "./systems/huntCustomRuntimeV1";
@@ -94,10 +157,14 @@ import { canopyNavigationV112, type CanopyNavigationV112 } from "./systems/canop
 import { describeHuntFieldWorkV112, solveHuntFieldWorkRigV112, drawHuntFieldWorkV112,
   describePreparedCorpseV112, drawPreparedCorpseV112, huntFieldWorkReachableV112 } from "./systems/huntFieldPresentationV112";
 import { drawFlexibleCanopySupportV112, drawCanopyRestSurfaceV112, drawCanopyNavigationMarkersV112 } from "./systems/canopySupportRendererV112";
+import { advancePredatorLeapMotion, interruptPredatorLeap, predatorLeapPreview, predatorLeapState, updatePredatorLeap, type PredatorLeapWorld } from "./systems/predatorLeapHunt";
+import { samplePredatorLeapPose, solvePredatorLeapRig } from "./hunterLeapPose";
+import { drawPredatorLeapPreview } from "./predatorLeapCanvas";
 import { freshJumpAssistState, stepJumpAssist, predictLandingWithinBuffer, type JumpAssistState, type JumpAssistResult } from "./systems/jumpAssist";
 import { discoverWorldScreen, normalizeVisitedScreenIds } from "./systems/explorationMap";
 import {
   HUNTER_RIG_CANVAS,
+  multiplyAffine,
   relativeBoneMatrix,
   solveHunterRig,
   type AffineMatrix,
@@ -113,7 +180,6 @@ import {
   HUNTER_BODY_PART_IDS,
   HUNTER_EQUIPMENT_V3,
   HUNTER_GAUNTLET_HINGE,
-  hunterArmorPath,
   hunterBodyPartHasNet,
   hunterBodyFullPath,
   hunterBodyPartPath,
@@ -123,11 +189,11 @@ import {
   hunterMaskRigPlacement,
   hunterNetPartPath,
   hunterWristbladeRegistrationMatrix,
-  hunterShoulderPlateMatrixV145,
-  hunterGreaveMatrixV145,
-  HUNTER_ARMOR_KEEP_CLIP_V145,
   type HunterBodyPartId,
 } from "./hunterVisuals";
+import { hunterNativeArmorAsset } from "./hunterNativeOutfits";
+import { hunterNativeAccessoryForCutSource, hunterNativeAccessorySourceTransform,
+  hunterNativeAccessoryTransform, loadHunterNativeAccessory } from "./hunterNativeAccessories";
 import { hunterBodyPartColorV62, hunterBodyPartClipV62, type HunterLayerPlacement } from "./hunterHeadArtV62";
 import { HUNTER_DREAD_SOURCE_ROOT as HUNTER_DREAD_ROOT, solveHunterDreadsV63, solveHunterSideDreadsV145, stepHunterDreadsV63 } from "./hunterDreadsV63";
 import { chromaticCanvasSourceV113 } from "./hunterChromaticCanvasV113";
@@ -136,6 +202,7 @@ import type { YautjaDecalZoneV133 } from "./yautjaDecalsV133.ts";
 import { maskChromaticsForAppearanceV131, type ChromaticChannelV113 } from "./hunterChromaticsV113";
 import {
   ageTracks,
+  DEFAULT_AI_CONFIG,
   GUARDIAN_ADAPTATION,
   advanceScentField,
   calculateLineOfSightOcclusion,
@@ -162,6 +229,11 @@ import {
   stepSmartDiscFlight,
   sweptProjectileImpactTime,
   hunterWeaponChargeRatio,
+  hunterMeleeWeaponFor,
+  hunterWeaponIsCarried,
+  hunterWeaponUsesHandAim,
+  hunterWeaponUsesWristAim,
+  hunterWeaponImpactControl,
   type AiBrain,
   type AiCoordinationGroup,
   type BossEffectKind,
@@ -176,9 +248,11 @@ import {
 import {
   createArsenalRuntime,
   effectiveArmorStats,
+  effectiveGearStats,
   effectiveWeaponStats,
   removeGearEffect,
   tickArsenalRuntime,
+  stepArsenalFieldGadgetsV1,
   useGearSlot as activateArsenalGearSlot,
   type ArsenalRuntimeState,
   type GearEffectEvent,
@@ -246,7 +320,7 @@ import { canReadHeritageFieldMarkerV152, heritageFieldMarkerV152, type HeritageF
 import type { HeritageFieldReadingV152, HeritageFieldRouteV152 } from "./systems/heritageV152";
 import {
   hazardPhaseAt,
-  isHazardActive,
+  isHazardActive, fieldEdgeAtPlayer, type FieldEdgeHazard,
   resolveNearestSafeGroundX,
   safeObjectiveGroundPositions,
   safeCheckpointPositions,
@@ -333,15 +407,26 @@ import {
   HUNT_POD_RECOVERY, commandHuntPodRecovery, huntPodAnchors, huntPodSafety, huntPodSafetyText,
   huntPodRecoveryPersistenceKey, stepHuntPodRecovery, type HuntPodSafetyInput, type HuntPodSafety,
 } from "./systems/huntPodRecovery";
+import { acolyteBracerAppearanceV24, type AcolyteBracerV24 } from "./systems/companionBracerV24";
 import {
-  DEFAULT_PLAN, expeditionMember, expeditionMemberAppearance, expeditionMemberLoadout,
+  DEFAULT_PLAN, expeditionMember, expeditionMemberIds, expeditionMemberAppearance, expeditionMemberLoadout,
   normalizePlanetInsertionPlan, planetInsertionPressure, samePlanetInsertion,
   type ExpeditionMemberId, type PlanetInsertionPlan,
 } from "./systems/planetInsertion";
+import { companionWardrobeAppearanceV21, companionWardrobeForV21,
+  isOriginalYautjaWardrobeEligibleV21, normalizeCompanionWardrobeStyleV21,
+  type CompanionWardrobeRecordV21 } from "./systems/companionWardrobeV21";
+import { combineCompanionCombatBonusesV251 } from "./systems/companionCombatBalanceV251";
+import type { VerifiedLoyaltyCombatV26 } from "./systems/companionLoyaltyMasteryBridgeV26";
+import { companionMasteryCombatV22, companionMasterySnapshotV22, isCompanionMasteryEligibleV22,
+  type CompanionMasteryCombatV22, type CompanionMasteryRecordV22,
+  type CompanionMasterySnapshotV22 } from "./systems/companionMasteryV22";
+import { cadetTrainingDoctrineV23, isCadetDrillV23,
+  type CadetTrainingRecordV23, type CadetDrillSpecialtyV23 } from "./systems/companionTrainingV23";
 import {
   aidHuntCompanion, beginHuntCompanionBoarding, canAidHuntCompanion, cloneHuntInsertion,
   completeHuntCompanionBoarding, createHuntInsertion, huntInsertionLineOfSight, huntInsertionOutcome, huntInsertionPatrols,
-  hurtHuntCompanion, missingHuntCompanions, restoreHuntInsertion, stepHuntCompanions,
+  evaluateCompanionMeleeV27, hurtHuntCompanion, missingHuntCompanions, restoreHuntInsertion, stepHuntCompanions,
   type HuntCompanion, type HuntInsertionState,
 } from "./systems/huntInsertion";
 import { hunterFarGreaveColorPieceV178, chromaticsForPieceV146, lightColorV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
@@ -352,20 +437,36 @@ import { markColorV146, markLayerV146, markStrokesV146 } from "./hunterMarksArtV
 import { HUNTER_SKIN_FILTERS_V114 } from "./hunterPaletteFiltersV114";
 import { SKIN_PATTERN_OPACITY, SKIN_PATTERN_TILE_SIZE, skinPatternPaint, type SkinPatternColors } from "./hunterSkinPatterns";
 import {
-  HOUND_MARK_SECONDS_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
-  houndOrderModeV147, houndOrdersV147, issueHoundOrderV147, houndStickOrderV147, nextHoundOrderV147,
-  pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147, snapshotHoundFieldV147,
+  HOUND_MARK_SECONDS_V147, HOUND_TARGET_RANGE_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
+  houndOrderModeV147, houndOrdersV147, issueHoundOrderV147, issueHoundLeashV1, houndStickOrderV147, nextHoundOrderV147,
+  killHonorV147, pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147,
+  retainHoundInjuryV147, snapshotHoundFieldV147,
   stepHoundFieldV147, type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
-  type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
+  type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147, type KillSourceV147,
 } from "./systems/huntingHoundsV147";
+import { HOUND_LEASH_V1, constrainHoundLeashHandV1, isHoundLeashSegmentClearV1, reanchorHoundLeashV1, resizeHoundLeashV1,
+  type HoundLeashEnvironmentV1 } from "./systems/houndLeashV1";
+import { drawHoundLeashV1, houndCollarOffsetV1 } from "./houndLeashRenderingV1";
 import { BRECHE_HOUND_ID_V147, FIELD_HOUND_SPRITE_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
 import { renderAnimalAppearance } from "./animalAppearanceCanvas";
 import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
+import { casterZoneColorsV188 } from "./hunterCasterColorsV188";
 import { HuntWristcomp } from "./HuntWristcomp";
 import {
   EMPTY_WRISTCOMP, WRISTCOMP_SCAN, changeWristcompPin, isWristcompState, recordWristcompReading,
   surveyWristcompTrack, type WristcompEntry, type WristcompState,
 } from "./systems/huntWristcomp";
+import { BOARDING_CAPTIVE_DEFINITIONS_V10, boardingCaptiveWitnessV10,
+  freeBoardingCaptiveV10, hurtBoardingCaptiveV12, stepBoardingCaptivesV10, validBoardingCaptivesV10,
+  type BoardingCaptiveActorV10 } from "./systems/shipBoardingCaptivesV10";
+import {
+  boardingNativePassengerOnDeckV13, boardingNativePassengerStatusV13, boardingNativePhysicalV13,
+  commandBoardingNativePassengersV13, projectBoardingNativeEscapeV13,
+  type BoardingNativeInputV13, type BoardingNativeReturnRequestV13, type BoardingNativeSessionV13,
+} from "./systems/shipBoardingNativeSessionV13";
+import { boardingNativePressureExposureV13, stepBoardingNativeSystemsV13 } from "./systems/shipBoardingNativeSystemsV13";
+import { validBoardingNativeSessionV13 } from "./systems/shipBoardingNativeResumeV13";
+import type { BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
 import type {
   DifficultyId,
   ExplorationProgress,
@@ -387,6 +488,8 @@ import type {
 // ---------------------------------------------------------------------------
 
 interface HuntCanvasProps {
+  /** Frozen campaign recovery; standard injuries never remove essential actions. */
+  playerRecoverySpeedV1?: number;
   firstHuntGuideEnabled?: boolean;
   /** A host overlay freezes the same live simulation and persists it; release never auto-resumes. */
   externallyPaused?: boolean;
@@ -397,6 +500,21 @@ interface HuntCanvasProps {
    * validate with validateHuntCustomLevelV1 before passing it.
    */
   customLevel?: HuntCustomLevelV1 | null;
+  /** V10: specifically authored ORIGINAL people instantiated in THIS mission,
+   * not a narrative list retrofitted at the extraction screen. */
+  boardingCaptivesV10?: readonly BoardingCaptiveActorV10[];
+  /** V13: retain this same simulation through the decision and physical return. */
+  nativeBoardingV13?: boolean;
+  boardingReturnRequestV13?: BoardingNativeReturnRequestV13;
+  boardingInputV13?: BoardingNativeInputV13;
+  onBoardingDecisionV13?(event: { report: MissionResult; persistence: HuntPersistencePayload }): void;
+  onBoardingStateV13?(session: BoardingNativeSessionV13, paused?: boolean): void;
+  onBoardingCheckpointV13?(persistence: HuntPersistencePayload, session: BoardingNativeSessionV13): boolean;
+  onBoardingFinishV13?(event: { report: MissionResult; escape: BoardingEscapeStateV2 }): void;
+  onBoardingSuspendV13?(): void;
+  /** Presence gives the boarding host durable ownership of the outbound hunt. */
+  onBoardingHuntCheckpointV14?(persistence: HuntPersistencePayload): boolean;
+  onBoardingHuntFinishV14?(report: MissionResult): void;
   encounterRun: number;
   insertionPlan?: PlanetInsertionPlan;
   /** Session identity is renewed when ownership of a suspended hunt is claimed. */
@@ -404,6 +522,19 @@ interface HuntCanvasProps {
   insertionShipId?: ShipId;
   /** SYS-01: previous encounter's Apex evidence from the same campaign. */
   preyContinuityV1?: PreyContinuityV1 | null;
+  /** Owned, consented forged companion bracers for this sortie. */
+  companionBracersV24?: readonly AcolyteBracerV24[];
+  /** Only verified personal pledges, not the general recruitment roster. */
+  loyaltyPledgedIds?: readonly ExpeditionMemberId[];
+  /** Mission-bound, separately validated pledge and XP candidate. Unlike
+   * direct props, this has passed the real residence/roster/film preflight. */
+  loyaltyCombatV26?: VerifiedLoyaltyCombatV26;
+  /** Personal outfit snapshot, read only from the current save and frozen for
+   * the hunt. No damage, movement, rights or source-locked heroes change. */
+  companionWardrobesV21?: readonly CompanionWardrobeRecordV21[];
+  /** Save-verified earned skill snapshots, also frozen for a resumed hunt. */
+  companionMasteryV22?: readonly CompanionMasteryRecordV22[];
+  companionTrainingV23?: readonly CadetTrainingRecordV23[];
   loadout: Loadout;
   inventory: PlayerInventory;
   difficulty: DifficultyId;
@@ -415,9 +546,13 @@ interface HuntCanvasProps {
   gauntletVariantId?: string;
   /** V147: hunting hound chosen at the kennel (ready only); frozen for the hunt. */
   houndV147?: HoundV147 | null;
+  /** Campaign-owned departure stocks; absent only for the historical V1 path. */
+  supportSortieV2?: HuntSupportFlightConfigurationV2;
+  fieldSupplyFlightV3?: FieldSupplyFlightV3;
   reducedGore: boolean;
   screenShake: boolean;
   highContrastVision: boolean;
+  createYautjaVocalAudio?: YautjaVocalFactory;
   onSound?(sound: GameSfxId): void;
   onMusicContext?(context: GameMusicContext | null): void;
   explorationProgress?: ExplorationProgress;
@@ -426,11 +561,14 @@ interface HuntCanvasProps {
   onHeritageFieldReading?(reading: HeritageFieldReadingV152): { ok: boolean; message: string };
   onFinish(result: MissionResult): void;
   onAbort(result: MissionResult): void;
+  /** Actual pressure/door state at the end of a successful boarding, for a
+   * scene-local evacuation handoff. NOT written as a second campaign save. */
+  onBoardingTerrainV12?(snapshot:ShipBoardingTerrainSnapshotV12):void;
   resumeSnapshot?: JsonObject | null;
   resumeRetryCheckpoint?: JsonObject | null;
   onPersistHunt?(payload: HuntPersistencePayload): void;
   onSuspendHunt?(payload: HuntPersistencePayload): void;
-  onInvalidateHunt?(): void;
+  onInvalidateHunt?(report?: HuntSupportSortieReportV2, fieldSupplies?: FieldSupplyReportV3): void;
   onResumeFailure?(): void;
   /** V155: Hardcore chronicle. A death is final: no retry, no relay, no abandon. */
   hardcore?: boolean;
@@ -465,6 +603,7 @@ type Action =
   | "up"
   | "down"
   | "jump"
+  | "leap"
   | "melee"
   | "weapon"
   | "weaponOne"
@@ -472,6 +611,11 @@ type Action =
   | "weaponNext"
   | "aim"
   | "mask"
+  | "vision"
+  | "maskFlash"
+  | "yautjaClick"
+  | "yautjaGrowl"
+  | "yautjaRoar"
   | "scan"
   | "wristcompTrack"
   | "cloak"
@@ -511,7 +655,7 @@ const CLIMB_TRAVERSAL = {
 
 const MEDICOMP_PHASE_SECONDS = { preparation: 0.65, application: 1.25 } as const;
 const MEDICOMP_INTERRUPTING_ACTIONS: readonly Action[] = [
-  "left", "right", "up", "down", "jump", "melee", "weapon", "weaponOne", "weaponTwo",
+  "left", "right", "up", "down", "jump", "leap", "melee", "weapon", "weaponOne", "weaponTwo",
   "weaponNext", "mask", "scan", "wristcompTrack", "cloak", "gearOne", "gearTwo", "interact", "podSelfDestruct",
 ];
 
@@ -541,6 +685,7 @@ interface PlayerState extends Vec2 {
   weaponAmmo: [number, number];
   cloaked: boolean;
   maskOn: boolean;
+  /** Cosmetic timestamps use the pause-safe hunt clock. */
   aiming: boolean;
   aimAngle: number;
   aimPoint: Vec2;
@@ -562,6 +707,10 @@ interface PlayerState extends Vec2 {
   meleeCooldown: number;
   weaponCooldown: number;
   weaponChargeSeconds: number;
+  /** Mechanical state belongs to model identity and survives a save or a slot change. */
+  weaponMechanics?: WeaponMechanicsState;
+  /** Brief arm presentation after a wrist-cannon shot; absent in older checkpoints. */
+  wristCannonFirePoseSeconds?: number;
   scanCooldown: number;
   healCooldown: number;
   medicompTreatment?: MedicompTreatment;
@@ -585,6 +734,10 @@ interface EnemyState extends Vec2 {
   attackCooldown: number;
   telegraph: number;
   pendingAttackId: string | null;
+  hydraHeads?: HydraVitals;
+  hydraMotion?: HydraMotionEvent;
+  hydraSurface?: HydraSurfaceEvent;
+  hydraHitHead?: HydraHead;
   pendingAttackTargetId?: 'hunter' | ExpeditionMemberId;
   restrainedUntil: number;
   hitFlash: number;
@@ -601,11 +754,15 @@ interface EnemyState extends Vec2 {
   waveActivationAt: number | null;
   /** Only actual new deaths receive this proof; legacy corpses are never invented. */
   riteDefeatedAt?: number;
+  /** Physical corpse retained for its companion author; no transfer is inferred. */
+  riteClaimantV18?: ExpeditionMemberId;
   riteIntegrityLossV112?: number;
   riteFallVelocity?: number;
   riteInvestigate?: { x:number; y:number; until:number };
   lastTrackX: number;
   lastTrackAt: number;
+  /** Optional for older checkpoints; inflicted wounds belong to this enemy, not the equipped slot. */
+  weaponBleed?: WeaponBleedState;
 }
 
 type TrackOwnerSpecies = "hunter" | EnemyKind;
@@ -640,6 +797,8 @@ interface ProjectileState extends Vec2 {
   returning?: boolean;
   outboundSeconds?: number;
   flightSpeed?: number;
+  weaponModelId?: string;
+  launchDelaySeconds?: number;
 }
 
 interface GoreParticle extends Vec2 {
@@ -685,11 +844,17 @@ interface GearSlotSnapshot {
 interface MissionCheckpointPayload {
   /** Written only on a hosted custom level; binds the archive to that terrain. */
   customLevelV1?: HuntCustomLevelBindingV1;
+  supportLeaseV2?: HuntSupportSortieLeaseV2;
+  fieldSupplyFlightV3?: FieldSupplyFlightV3;
+  fieldGadgetsV1?: FieldGadgetsStateV1;
   wristcomp?: WristcompState;
   /** V147: written only when a hound joined the hunt. */
   houndFieldV147?: HoundFieldSnapshotV147;
   houndMarkV147?: HoundMarkV147;
   insertion?: HuntInsertionState;
+  boardingCaptivesV10?: BoardingCaptiveActorV10[];
+  boardingReturnV13?: BoardingNativeSessionV13;
+  boardingRaisedAlertIdsV13?: string[];
   ecosystem?: CorpseDiscoveryStateV112;
   huntRites?: RitesOfHuntV77;
   riteOperationDamageStart?: number | null;
@@ -751,7 +916,11 @@ interface MissionCheckpointPayload {
   nextSignalId: number;
   arsenal: ArsenalRuntimeState;
   traps: HuntTrap[];
+  laserMineNetwork?: LaserMineNetworkState;
 }
+
+// Per-encounter telemetry, not campaign state. A raised AI alert is a fact
+// from the actual hunt simulation, never inferred from kill count or choice.
 
 type HunterArmorAssetId =
   | "chest"
@@ -761,7 +930,9 @@ type HunterArmorAssetId =
   | "thigh"
   | "knee"
   | "thighLower"
-  | "shin";
+  | "shin"
+  | "thighLowerBack"
+  | "shinBack";
 
 type HunterPlasmaAssetId = Exclude<keyof typeof HUNTER_EQUIPMENT_V3.plasma, "laser">;
 type HunterGauntletAssetId = keyof typeof HUNTER_EQUIPMENT_V3.gauntlet;
@@ -797,10 +968,7 @@ const ENEMY_V4_SPRITE_IDS = [
   "commandante-vey",
 ] as const;
 type EnemyV4SpriteId = (typeof ENEMY_V4_SPRITE_IDS)[number];
-type HunterHandWeaponId = Extract<
-  WeaponId,
-  "combistick" | "smart-disc" | "yautja-bow"
->;
+type HunterHandWeaponId = Exclude<WeaponId, "wristblades" | "plasma-caster" | "wrist-cannon" | "wrist-gauntlet" | "wrist-shield" | "articulated-arm" | "recon-drone">;
 
 function hunterRegisteredAssetPath(
   category: "weapons" | "gear" | "trophies",
@@ -814,16 +982,97 @@ function selectedHandWeapon(
   slotIndex: 0 | 1,
 ): HunterHandWeaponId | null {
   const weaponId = loadout.weaponIds[slotIndex];
-  return weaponId === "combistick" ||
-    weaponId === "smart-disc" ||
-    weaponId === "yautja-bow"
-    ? weaponId
-    : null;
+  return hunterWeaponIsCarried(weaponId) ? weaponId as HunterHandWeaponId : null;
+}
+
+/** Load the equipped models and their usable states, never the entire catalogue. */
+function producedArsenalRuntimeVisuals(
+  appearance: HunterAppearance,
+  loadout: Loadout,
+): readonly ProducedArsenalVisual[] {
+  const visuals = new Map<string, ProducedArsenalVisual>();
+  for (const equipmentId of [...loadout.weaponIds, ...loadout.gearIds]) {
+    const entry = selectedProducedArsenal(appearance, equipmentId);
+    for (const visual of entry?.visuals ?? []) {
+      // Supports without a calibrated mount, sheaths and alternate photo views
+      // stay in the catalogue. They are not layers drawn by this scene.
+      if (visual.role === "main" || visual.role === "paired" || visual.role === "effect" || visual.role === "projectile") {
+        visuals.set(visual.id, visual);
+      }
+    }
+  }
+  return [...visuals.values()];
+}
+
+function queueProducedArsenalRuntime(
+  appearance: HunterAppearance,
+  loadout: Loadout,
+  bank: AssetBank,
+  queueImage: (path: string, assign: (image: HTMLImageElement | null) => void) => void,
+): void {
+  for (const visual of producedArsenalRuntimeVisuals(appearance, loadout)) {
+    queueImage(visual.src, image => {
+      bank.hunterProducedArsenal[visual.id] = image?.naturalWidth === visual.width &&
+        image.naturalHeight === visual.height ? image : null;
+    });
+    for (const part of modularWeaponKit(visual.id)?.parts ?? []) {
+      queueImage(part.src, image => {
+        bank.hunterProducedArsenal[part.src] = image?.naturalWidth === part.sourceRect.width &&
+          image.naturalHeight === part.sourceRect.height ? image : null;
+      });
+    }
+  }
+}
+
+/** Load the chosen anatomy and equipment only; unselected variants do not consume mission textures. */
+function queueUserHunterVariantRuntime(
+  appearance: HunterAppearance,
+  bank: AssetBank,
+  queueImage: (path: string, assign: (image: HTMLImageElement | null) => void) => void,
+): void {
+  for (const part of userHunterVariantParts(appearance)) {
+    queueImage(part.src, image => {
+      bank.hunterUserVariants[part.id] = image && image.naturalWidth > 0 && image.naturalHeight > 0 ? image : null;
+    });
+  }
+}
+
+/** Use one appearance for rendering and shot anchors when a source fails to load. The saved choice stays untouched. */
+function hunterAppearanceForLoadedVariant(appearance: HunterAppearance, bank: AssetBank): HunterAppearance {
+  const parts = userHunterVariantParts(appearance);
+  if (!parts.length || parts.every(part => bank.hunterUserVariants[part.id])) return appearance;
+  const fallback = { ...appearance };
+  delete fallback.userVariant;
+  return fallback;
+}
+
+/** A new hunt wears the selected preset's actual mask; restored checkpoints keep their diegetic state. */
+function hunterInitialMaskState(appearance: HunterAppearance): boolean {
+  return hunterAppearanceHasMask(appearance);
+}
+
+/** A native mask and a historical mask have the same diegetic controls. */
+function toggleHunterMask(state: GameState, appearance: HunterAppearance): void {
+  if (!hunterAppearanceHasMask(appearance)) {
+    state.player.maskOn = false;
+    announce(state, "Aucun biomask dans cette apparence.", 1.8, "routine");
+    return;
+  }
+  state.player.maskOn = !state.player.maskOn;
+  if (state.player.maskOn && normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash) pulseHunterMask(state, state.elapsed);
+  announce(state, state.player.maskOn ? "Biomask verrouillé." : "Biomask retiré.", 1.4, "routine");
+  queueSound(state, state.player.maskOn ? "mask-on" : "mask-off");
 }
 
 interface AssetBank {
+  huntSupportV1?: HuntSupportAssetBankV1;
+  huntEffectsV209: HuntEffectSheetsV209;
+  adultHydra?: HTMLImageElement | null;
+  purgeGlyphAtlas?: HTMLImageElement | null;
   /** Hosted level panorama (`customLevel.backdrop.image`); null when absent or not loaded. */
   customBackdropV1?: HTMLImageElement | null;
+  /** Art for actual boarding fixtures, loaded once by the existing asset bank. */
+  shipBoardingInteriorV5?: Partial<Record<string, HTMLImageElement | null>>;
   houndPortraitV147?: HTMLImageElement | null;
   houndPortraitEntryV147?: HoundCatalogueEntryV147;
   insertionShip?: HTMLImageElement | null;
@@ -835,6 +1084,7 @@ interface AssetBank {
   farLake: HTMLImageElement | null;
   hunterBodyFull: HTMLImageElement | null;
   hunterBodyParts: Record<HunterBodyPartId, HTMLImageElement | null>;
+  hunterCoveredHead: HTMLImageElement | null;
   hunterNetParts: Record<HunterBodyPartId, HTMLImageElement | null>;
   hunterDreads: HTMLImageElement | null;
   hunterMask: HTMLImageElement | null;
@@ -843,6 +1093,8 @@ interface AssetBank {
   hunterGauntlet: Record<HunterGauntletAssetId, HTMLImageElement | null>;
   hunterWristblades: Record<HunterWristbladeAssetId, HTMLImageElement | null>;
   hunterWeapons: Record<HunterWeaponVisualId, HTMLImageElement | null>;
+  hunterProducedArsenal: Partial<Record<string, HTMLImageElement | null>>;
+  hunterUserVariants: Partial<Record<string, HTMLImageElement | null>>;
   hunterGear: Record<GearId, HTMLImageElement | null>;
   hunterTrophies: Record<HunterTrophyVisualId, HTMLImageElement | null>;
   treeTrunk: HTMLImageElement | null;
@@ -876,6 +1128,9 @@ type HuntDialogGamepadAction = "previous" | "next" | "activate";
 type CorpseRiteGamepadActionV112 = HuntDialogGamepadAction | "close";
 
 interface InputHub {
+  /** Cancelling a touch/pointer hold must never commit a prepared leap. */
+  leapCancelled?: boolean;
+  scoutCommandV1?: { kind: HuntScoutKindV1; command: HuntScoutCommandV1 } | null;
   accessibility?: HuntAccessibilityV112;
   holdTogglesV112?: HoldToggleStateV112;
   gripReleaseV112?: boolean;
@@ -887,6 +1142,10 @@ interface InputHub {
   previousGamepadButtons: boolean[];
   /** V147: explicit order from a HUD button or a right-stick edge. */
   houndDirectOrderV147?: HoundOrderIdV147 | null;
+  /** One edge from the visible leash button; discarded on pause and focus loss. */
+  houndLeashCommandV1?: boolean | null;
+  /** One native length adjustment; validated against the current collision route. */
+  houndLeashLengthCommandV1?: number | null;
   houndStickHeldV147?: HoundOrderIdV147 | null;
   gamepadHoundOrderV147?: HoundOrderIdV147 | null;
   activeGamepadIndex: number | null;
@@ -904,6 +1163,17 @@ interface InputHub {
 }
 
 interface GameState {
+  supportLeaseV2?: HuntSupportSortieLeaseV2;
+  /** Immutable campaign allocation; current charges live only in arsenal. */
+  fieldSupplyFlightV3?: FieldSupplyFlightV3;
+  /** Local consent is deliberately transient and never restored from a save. */
+  supportExitPromptV2?: { intent: "extraction" | "abandon"; label: string } | null;
+  supportExitConfirmedV2?: { kind: HuntScoutKindV1; deploymentSerial: number } | null;
+  fieldGadgetsV1?: FieldGadgetsStateV1;
+  /** Cosmetic transient only; an impact is never replayed on checkpoint restore. */
+  lastBossHitAtV209?: number;
+  /** Constant sortie factor, applied to the fresh movement target, never compounded. */
+  playerRecoverySpeedV1: number;
   /** Hosted custom terrain, or null on the mission's campaign world. Never serialized. */
   customLevel: HuntCustomLevelV1 | null;
   /** Hosted-level mount ride (homeworldHuntMountV1.ts); only with `customLevel.mounts`. Not serialized: resume starts on foot. */
@@ -919,11 +1189,16 @@ interface GameState {
   customTerrainV1?: { state: HuntTerrainStateV1; footDepth: number };
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
-  houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
+  houndV147?: Pick<HoundV147, "name" | "bond" | "appearance" | "catalogueId">;
+  /** Actual modular hand from the last field tick, for tether HUD projection only. */
+  houndLeashHandV1?: Vec2;
   /** Prey the hound marked, shown above it for a few seconds. */
   houndMarkV147?: HoundMarkV147 | null;
   houndFacingV147?: -1 | 1;
+  houndMovingV1?: boolean;
   insertion: HuntInsertionState;
+  /** V10 active physical civilians/prisoners; optional outside authored boarding. */
+  boardingCaptivesV10?: BoardingCaptiveActorV10[];
   /** Live session identity, deliberately outside checkpoint authority. */
   insertionRunId: string;
   insertionShipId?: ShipId;
@@ -965,6 +1240,7 @@ interface GameState {
   world: WorldBlueprint;
   arsenal: ArsenalRuntimeState;
   traps: HuntTrap[];
+  laserMineNetwork?: LaserMineNetworkState;
   enemies: EnemyState[];
   aiBrains: Record<string, AiBrain>;
   projectiles: ProjectileState[];
@@ -1006,6 +1282,14 @@ interface GameState {
   trophyExtracting: boolean;
   trophyExtraction: number;
   trophyCarried: boolean;
+  /** Only the live enemy-hull hunt uses this transition flag. */
+  boardingExitRequestedV6?: boolean;
+  boardingReturnV13?: BoardingNativeSessionV13;
+  boardingRaisedAlertIdsV13?: string[];
+  nativeBoardingV13?: boolean;
+  boardingInputV13?: BoardingNativeInputV13;
+  boardingCheckpointBlockedV13?: boolean;
+  boardingFinishReportedV13?: boolean;
   /** SYS-01: an active physical retreat without an Apex trophy (checkpointed). */
   retreatRequestedV1?: boolean;
   /** SYS-01 R3 flight is preserved in the same hunt checkpoint. */
@@ -1016,6 +1300,7 @@ interface GameState {
   trophyVictory: TrophyVictoryState | null;
   dropShip: DropShipState | null;
   scanPulse: number;
+  sanctumPulse?: SanctumPulse;
   wristcomp?: WristcompState;
   wristcompTrackPulse?: number;
   message: string;
@@ -1051,7 +1336,14 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
     canReadHeritageFieldMarkerV152(marker, state.player);
 }
 
+type CompanionMeleeReadoutV27 = Pick<ReturnType<typeof evaluateCompanionMeleeV27>, 'reason' | 'cooldownSeconds'>;
+
 interface UiSnapshot {
+  leap?: { phase: string; charge: number; valid: boolean; cost: number };
+  visionMode: VisionMode;
+  supportExitPromptV2?: GameState["supportExitPromptV2"];
+  fieldGadgetsV1?: { label: string; progress: number; remaining: number; observations: number } | null;
+  scoutOwnerV1: { x: number; y: number; facing: -1 | 1 };
   heritageField: { x: number; readable: boolean } | null;
   wristcomp: WristcompState;
   wristcompTrackUnavailable?: string;
@@ -1064,7 +1356,7 @@ interface UiSnapshot {
     method: PlanetInsertionPlan['method']; searchRemaining: number;
     team: PlanetInsertionPlan['team']; runId: string; shipId: ShipId | null;
     members: (Pick<HuntCompanion, 'id' | 'health' | 'maxHealth' | 'order' | 'status' | 'x' | 'y' | 'blockedSeconds'> &
-      { distance: number; canAid: boolean; canLeave: boolean })[];
+      { distance: number; canAid: boolean; canLeave: boolean; meleeV27: CompanionMeleeReadoutV27 })[];
   };
   fieldPackV112: {
     carried:import("./systems/harvestInventoryV112").FieldSpecimenV112[];
@@ -1093,6 +1385,8 @@ interface UiSnapshot {
   visitedScreenIds: string[];
   phase: HuntPhase;
   paused: boolean;
+  boardingCheckpointBlockedV13: boolean;
+  boardingReturnActiveV13: boolean;
   health: number;
   maxHealth: number;
   stamina: number;
@@ -1112,7 +1406,10 @@ interface UiSnapshot {
   plasmaLock: HuntPlasmaLock | null;
   plasmaChargeSeconds: number;
   plasmaJammed: boolean;
+  fieldEdge: FieldEdgeHazard | null;
   plasmaCooldownSeconds: number;
+  weaponMechanics: WeaponMechanicsState | null;
+  laserMines: { deployed: number; armed: number; links: number; online: boolean } | null;
   trophyExtraction: number;
   trophyCue: TrophyRitualAction | null;
   trophyCueIndex: number;
@@ -1123,6 +1420,7 @@ interface UiSnapshot {
   dropShipPhase: DropShipState["phase"] | null;
   objective: string;
   objectiveDetail: string;
+  objectiveGlyph: ObjectiveGlyphV202 | null;
   honor: number;
   kills: number;
   scans: number;
@@ -1130,6 +1428,8 @@ interface UiSnapshot {
   bossHealth: number;
   bossMaxHealth: number;
   bossPhase: string;
+  hydraHeads: HydraVitals | null;
+  hydraBileIncoming: boolean;
   message: string;
   trophySeconds: number | null;
   elapsed: number;
@@ -1149,6 +1449,7 @@ const HUNT_CONTROL_ACTIONS: Readonly<
   "hunt.moveUp": "up",
   "hunt.moveDown": "down",
   "hunt.jump": "jump",
+  "hunt.leap": "leap",
   "hunt.melee": "melee",
   "hunt.weaponPrimary": "weapon",
   "hunt.selectWeaponOne": "weaponOne",
@@ -1156,6 +1457,7 @@ const HUNT_CONTROL_ACTIONS: Readonly<
   "hunt.nextWeapon": "weaponNext",
   "hunt.aim": "aim",
   "hunt.toggleMask": "mask",
+  "hunt.cycleVision": "vision",
   "hunt.scan": "scan",
   "hunt.wristcompTrack": "wristcompTrack",
   "hunt.toggleCloak": "cloak",
@@ -1175,6 +1477,7 @@ function isHeldKeyboardAction(action: Action): boolean {
     action === "up" ||
     action === "down" ||
     action === "jump" ||
+    action === "leap" ||
     action === "aim"
   );
 }
@@ -1182,6 +1485,8 @@ function isHeldKeyboardAction(action: Action): boolean {
 const DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112 = normalizeHuntAccessibilityV112(undefined);
 
 const EMPTY_UI: UiSnapshot = {
+  visionMode: "normal",
+  scoutOwnerV1: { x: 0, y: 0, facing: 1 },
   heritageField: null,
   smartDiscFlight: null,
   wristcomp: EMPTY_WRISTCOMP,
@@ -1206,6 +1511,8 @@ const EMPTY_UI: UiSnapshot = {
   visitedScreenIds: [],
   phase: "tracking",
   paused: false,
+  boardingCheckpointBlockedV13: false,
+  boardingReturnActiveV13: false,
   health: 1,
   maxHealth: 1,
   stamina: 1,
@@ -1240,7 +1547,10 @@ const EMPTY_UI: UiSnapshot = {
   plasmaLock: null,
   plasmaChargeSeconds: 0,
   plasmaJammed: false,
+  fieldEdge: null,
   plasmaCooldownSeconds: 0,
+  weaponMechanics: null,
+  laserMines: null,
   trophyExtraction: 0,
   trophyCue: null,
   trophyCueIndex: 0,
@@ -1250,6 +1560,7 @@ const EMPTY_UI: UiSnapshot = {
   dropShipPhase: null,
   objective: "Initialisation de la chasse",
   objectiveDetail: "Synchronisation du biomask…",
+  objectiveGlyph: null,
   honor: 0,
   kills: 0,
   scans: 0,
@@ -1257,6 +1568,8 @@ const EMPTY_UI: UiSnapshot = {
   bossHealth: 0,
   bossMaxHealth: 1,
   bossPhase: "",
+  hydraHeads: null,
+  hydraBileIncoming: false,
   message: "",
   trophySeconds: null,
   elapsed: 0,
@@ -1296,6 +1609,17 @@ function currentHuntFieldWorkV112(state: GameState, player: PlayerState = state.
     duration, player, corpse: { ...corpse, width: body.width, height: body.height } });
 }
 
+/** Reuse the articulated contact pose; its clock remains the gadget operation. */
+function currentHuntFieldGadgetWorkV1(state: GameState, player: PlayerState = state.player) {
+  const operation = state.fieldGadgetsV1?.operation;
+  if (!operation || player !== state.player || state.phase === "dead" || state.phase === "finished") return null;
+  const trace = buildHuntFieldGadgetContextV1(state).traces.find(entry => entry.id === operation.targetId);
+  if (!trace) return null;
+  return describeHuntFieldWorkV112({ action: "flay", elapsed: Math.max(0, state.elapsed - operation.startedAt),
+    duration: operation.completesAt - operation.startedAt, player,
+    corpse: { x: trace.x, y: trace.y, width: 12, height: 10 } });
+}
+
 function activeCanopyTransferOriginV112(transfer: GameState["canopyTransfer"]): string | undefined {
   return transfer && (transfer.holdUntilReleased || transfer.remainingSeconds > 0) ? transfer.departedSupportId : undefined;
 }
@@ -1312,11 +1636,17 @@ function currentCanopyNavigationV112(state: GameState): CanopyNavigationV112 {
       state.phase === "dead" || state.phase === "finished" });
 }
 
+const externalHunterFrames = new WeakMap<object, HunterRigFrame>();
+
 function solvePlayerRigFrame(
   state: GameState,
   player: PlayerState = state.player,
   handAimAngle?: number,
+  wristAimAngle?: number,
+  appearance?: HunterAppearance,
 ): HunterRigFrame {
+  const externalFrame = player === state.player ? externalHunterFrames.get(state) : undefined;
+  if (externalFrame) return appearance?.userVariant ? retargetUserHunterRigFrame(appearance, externalFrame) : externalFrame;
   let pose: HunterRigPose;
   let phase: number;
   let extractionProgress = state.trophyExtraction;
@@ -1356,6 +1686,7 @@ function solvePlayerRigFrame(
     verticalVelocity: player.velocityY,
     aimAngle: player.aiming ? player.aimAngle : undefined,
     handAimAngle,
+    wristAimAngle,
     recoil: clamp(player.weaponCooldown * 8, 0, 1),
     extractionProgress,
     scale,
@@ -1368,16 +1699,37 @@ function solvePlayerRigFrame(
       player.height -
       HUNTER_RIG_CANVAS.groundY,
   };
+  const leapPose = !player.climbing && !state.trophyExtracting &&
+    !(state.trophyVictory && !state.trophyVictory.complete)
+    ? samplePredatorLeapPose(predatorLeapState(state), player.velocityY) : null;
+  if (leapPose) Object.assign(rigInput, leapPose);
   const fieldWork = currentHuntFieldWorkV112(state, player);
-  if (fieldWork) return solveHuntFieldWorkRigV112(rigInput, fieldWork);
+  const finishFrame = (frame: HunterRigFrame) => appearance?.userVariant ? retargetUserHunterRigFrame(appearance, frame) : frame;
+  if (fieldWork) return finishFrame(solveHuntFieldWorkRigV112(rigInput, fieldWork));
+  const gadgetWork = currentHuntFieldGadgetWorkV1(state, player);
+  if (gadgetWork) return finishFrame(solveHuntFieldWorkRigV112(rigInput, gadgetWork));
   const swing = player.canopySwing;
   if (player.climbing && swing) {
     const support = state.world.climbables.find(zone => zone.id === swing.supportId);
     if (support && canopySupportReachableV112(player, support, state.world.platforms, swing)) {
-      return solveCanopyGripRigV112(rigInput, canopySwingPointV112(swing, support));
+      return finishFrame(solveCanopyGripRigV112(rigInput, canopySwingPointV112(swing, support)));
     }
   }
-  return solveHunterRig(rigInput);
+  return finishFrame(leapPose ? solvePredatorLeapRig(rigInput, predatorLeapState(state)) : solveHunterRig(rigInput));
+}
+
+function wristCannonActionBlocked(state: GameState): boolean {
+  const player = state.player;
+  return player.climbing || state.trophyExtracting || Boolean(state.trophyVictory && !state.trophyVictory.complete) ||
+    state.phase === "dead" || state.phase === "finished" ||
+    state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure" ||
+    (player.melee?.phase ?? "idle") !== "idle" || (player.melee?.defensePhase ?? "neutral") !== "neutral" ||
+    Boolean(player.medicompTreatment && !player.medicompTreatment.interrupted) || Boolean(state.huntRites?.operation);
+}
+
+function wristCannonAimAngle(state: GameState): number | undefined {
+  return !wristCannonActionBlocked(state) && (state.player.aiming || (state.player.wristCannonFirePoseSeconds ?? 0) > 0)
+    ? state.player.aimAngle : undefined;
 }
 
 function distance(a: Vec2, b: Vec2): number {
@@ -1632,7 +1984,17 @@ function makeGameState(
   insertionShipId?: ShipId,
   customLevel: HuntCustomLevelV1 | null = null,
   preyContinuity?: PreyContinuityV1 | null,
+  captiveSourceV10: readonly BoardingCaptiveActorV10[] = [],
+  playerRecoverySpeedV1 = 1,
+  supportSortieV2?: HuntSupportFlightConfigurationV2,
+  fieldSupplyFlightV3?: FieldSupplyFlightV3,
 ): GameState {
+  if (supportSortieV2 !== undefined && !isHuntSupportFlightConfigurationV2(supportSortieV2, undefined, mission.id)) {
+    throw new TypeError("Invalid support departure configuration");
+  }
+  if (fieldSupplyFlightV3 !== undefined && !isFieldSupplyFlightV3(fieldSupplyFlightV3, undefined, mission.id)) {
+    throw new TypeError("Invalid field supply departure configuration");
+  }
   const exploration = normalizeExplorationProgress(explorationProgress);
   const oldPrey = !customLevel && preyContinuityEnabledV1(mission.id) && typeof ecologyRunSeed === "number" &&
     Number.isSafeInteger(ecologyRunSeed) && ecologyRunSeed >= 0
@@ -1729,9 +2091,12 @@ function makeGameState(
     appearance, [mission.palette.ground, mission.palette.platform, mission.palette.haze], "solo");
   const harvest = harvestInventoryForV112(inventory);
   const state: GameState = {
+    playerRecoverySpeedV1: normalizePlayerRecoverySpeedV1(playerRecoverySpeedV1),
     customLevel,
     preyPreviousV1: oldPrey,
     insertion: createHuntInsertion(insertionPlan, huntRitesRunIdV77(mission.id, ecologyRunSeed), world),
+    ...(customLevel?.id.startsWith("ship-boarding-") && captiveSourceV10.length
+      ? { boardingCaptivesV10: captiveSourceV10.map(actor=>({...actor})) } : {}),
     insertionRunId: insertionRunId ?? huntRitesRunIdV77(mission.id, ecologyRunSeed),
     insertionShipId,
     camouflageV146,
@@ -1787,7 +2152,7 @@ function makeGameState(
       activeWeaponSlot: 1,
       weaponAmmo,
       cloaked: false,
-      maskOn: appearance.biomaskId !== null,
+      maskOn: hunterInitialMaskState(appearance),
       aiming: false,
       aimAngle: 0,
       aimPoint: { x: 650, y: FLOOR_Y - 90 },
@@ -1982,11 +2347,37 @@ function makeGameState(
       state.boss.riteFallVelocity = 0;
     }
   }
+  if (supportSortieV2) {
+    const frozen = cloneHuntSupportFlightConfigurationV2(supportSortieV2);
+    state.supportLeaseV2 = frozen.lease;
+    state.player.weaponMechanics = normalizeWeaponMechanics(state.player.weaponMechanics);
+    state.player.weaponMechanics.scoutsV1 = frozen.scoutsV1;
+  }
+  if (fieldSupplyFlightV3) {
+    const frozen = cloneFieldSupplyFlightV3(fieldSupplyFlightV3);
+    const seeded = seedFieldSupplyArsenalV3(state.arsenal, frozen);
+    if (!seeded) throw new TypeError("Field supply allocation does not match the equipped native arsenal");
+    state.fieldSupplyFlightV3 = frozen;
+    state.arsenal = seeded;
+  }
   return state;
 }
 
 /** Applied only to a new simulation; restored enemies and awareness are never reinserted. */
 function applyHuntInsertion(state: GameState, mission: MissionDefinition, difficulty: DifficultyId): void {
+  // A real boarding uses its ship's existing crew/enemies, NOT planetary
+  // insertion patrols or an off-world dropship. A recruited triad may spawn
+  // as physical allies at the original entry airlock only when explicitly
+  // supplied by the campaign launch.
+  if (state.customLevel?.id.startsWith("ship-boarding-")) {
+    state.insertion.patrolIds = [];
+    state.insertion.alertedIds = [];
+    if (state.insertion.companions.length) {
+      state.message = "Escouade embarquée au sas : les chasseurs suivent tes ordres.";
+      state.messageTimer = 4;
+    }
+    return;
+  }
   const pressure = planetInsertionPressure(state.insertion.plan);
   const template = mission.enemyWaves.find(wave => wave.trigger === 'start') ?? mission.enemyWaves[0];
   const originalEnemies = state.enemies.filter(enemy => {
@@ -2104,52 +2495,105 @@ function updateHuntPodRecovery(state: GameState, delta: number): void {
 }
 
 function companionPlayerState(player: PlayerState, member: HuntCompanion): PlayerState {
+  const closeKitV27=companionCloseCombatKitV27(member.id,member.order);
   return { ...player, ...member, previousY: member.y, cloaked: false, maskOn: true, aiming: false,
     aimAngle: member.facing > 0 ? 0 : Math.PI, aimPoint: { x: member.x + member.facing * 100, y: member.y + 45 },
-    climbZoneId: null, canopySwing: null, activeWeaponSlot: 0, gauntletOpen: 0,
-    bladeExtension: member.attackFlash > 0 ? 1 : .25, weaponCooldown: 0, weaponChargeSeconds: 0,
+    climbZoneId: null, canopySwing: null, activeWeaponSlot: closeKitV27.weaponSlot, gauntletOpen: 0,
+    bladeExtension: closeKitV27.bladeExtensionOnStrike ?
+      (member.attackFlash > 0 ? 1 : .25) : .1, weaponCooldown: 0, weaponChargeSeconds: 0,
     melee: createHuntMeleeState(), dreadAngles: Array.from({ length: 8 }, () => 0),
     dreadVelocities: Array.from({ length: 8 }, () => 0) };
 }
 
-/** Hostiles choose a physically visible escort, never a remote off-screen roster entry. */
-function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCompanion | null {
-  const self = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
-  const player = { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height / 2 };
-  const covers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
-  const playerVisible = !state.player.cloaked && huntInsertionLineOfSight(self, player, state.world, covers);
-  const playerDistance = playerVisible ? distance(self, player) : Infinity;
-  return (state.insertion?.companions ?? []).filter(member => {
-    const center = { x: member.x + member.width / 2, y: member.y + member.height / 2 };
-    const range = distance(self, center);
-    return member.status === 'active' && range < Math.min(460, playerDistance) &&
-      ((center.x - self.x) * enemy.facing >= 0 || range <= 145) &&
-      huntInsertionLineOfSight(self, center, state.world, covers);
-  }).sort((a, b) => distance(self, a) - distance(self, b))[0] ?? null;
+/** Selection and combat must use the same body's visual, thermal and local signals. */
+function regularEnemyContactV20(
+  state: GameState,
+  enemy: EnemyState,
+  target: Pick<PlayerState, "x" | "y" | "width" | "height" | "velocityX"> & { cloaked?: boolean },
+  companion = false,
+) {
+  const selfPosition = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+  const targetPosition = { x: target.x + target.width / 2, y: target.y + target.height / 2 };
+  const targetDistance = distance(selfPosition, targetPosition);
+  const detectionMultiplier = DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
+  const visionRange = (enemy.kind === "human" ? 590 : enemy.kind === "yautja" ? 680 : 440) * detectionMultiplier;
+  const cloakVisibility = target.cloaked
+    ? clamp(.04 + state.mud.cloakShimmer + cloakDisturbanceVisibilityV1(cloakDisturbanceRemaining(state), HUNT_HONOR_CODE) +
+      Math.abs(target.velocityX) / 1350, .04, .68)
+    : 1;
+  const intactCovers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
+  const coverOcclusion = calculateLineOfSightOcclusion(selfPosition, targetPosition, intactCovers);
+  const structuralOcclusion = huntStructuralBarrierV94(selfPosition, targetPosition, state.world.platforms);
+  const targetOccluded = structuralOcclusion || coverOcclusion >= .9;
+  const targetInFront = (targetPosition.x >= selfPosition.x ? 1 : -1) === enemy.facing;
+  const facingVisibility = targetInFront ? 1 : targetDistance <= 145 ? .52 : .18;
+  const visualContact = clamp(1 - targetDistance / visionRange, 0, 1) * cloakVisibility *
+    (companion || target.cloaked ? 1 : state.camouflageV146 ?? 1) * facingVisibility *
+    (1 - coverOcclusion * .9) * (targetOccluded ? 0 : 1);
+  const thermalContact = enemy.kind === "human" ? 0 :
+    clamp(1 - targetDistance / (visionRange * 1.15), 0, 1) * (companion ? 1 : state.mud.thermalVisibility) *
+    (targetInFront ? 1 : .42) * (1 - coverOcclusion * .66) * (targetOccluded ? 0 : 1);
+  const vacuumSignal = state.world.missionId === ACHERON_VACUUM_MISSION && !companion
+    ? detectAcheronHunter(state, enemy, structuralOcclusion || coverOcclusion >= .72)
+    : null;
+  return { selfPosition, targetPosition, targetDistance, detectionMultiplier, intactCovers,
+    visualContact, thermalContact, vacuumSignal, cloakVisibility, structuralOcclusion,
+    hasDirectContact: Math.max(visualContact, thermalContact * .82, vacuumSignal?.strength ?? 0) >= .34 };
 }
 
-function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number): void {
+/** A nearer but unperceived hunter cannot mask an exposed escort, or vice versa. */
+function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCompanion | null {
+  if (!state.insertion?.companions.some(member => member.status === "active")) return null;
+  const playerContact = regularEnemyContactV20(state, enemy, state.player);
+  const playerDistance = playerContact.hasDirectContact ? playerContact.targetDistance : Infinity;
+  let selected: HuntCompanion | null = null;
+  let selectedDistance = Math.min(460, playerDistance);
+  for (const member of state.insertion?.companions ?? []) {
+    if (member.status !== "active" || !boardingNativePassengerOnDeckV13(state.boardingReturnV13, "crew", member.id)) continue;
+    const contact = regularEnemyContactV20(state, enemy, member, true);
+    if (!contact.hasDirectContact || contact.targetDistance >= selectedDistance) continue;
+    selected = member;
+    selectedDistance = contact.targetDistance;
+  }
+  return selected;
+}
+
+function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number,
+  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
+  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
+  trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>,
+  cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>): void {
   if (!state.insertion || state.paused || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished') return;
-  const strikes = stepHuntCompanions(state.insertion, { delta, elapsed: state.elapsed, world: state.world,
+  const nativeReturn = state.boardingReturnV13?.phase === "return";
+  const insertion = nativeReturn ? { ...state.insertion, companions: state.insertion.companions.filter(member =>
+    boardingNativePassengerOnDeckV13(state.boardingReturnV13, "crew", member.id)) } : state.insertion;
+  const escortWorld = nativeReturn ? { ...state.world,
+    extraction: { x: state.insertion.origin.x, y: state.world.floorY } } : state.world;
+  const strikes = stepHuntCompanions(insertion, { delta, elapsed: state.elapsed, world: escortWorld,
     player: state.player, enemies: state.enemies, extracting: state.phase === 'extraction',
+    loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23,
     enemyBrains: state.aiBrains,
     covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)),
     boardingProgress: state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x).boardingProgress : 0 });
   for (const strike of strikes) {
     const enemy = state.enemies.find(target => target.id === strike.enemyId && target.active && target.alive && !target.boss);
     if (!enemy) continue;
-    damageEnemy(state, mission, enemy, strike.damage, 'melee');
+    damageEnemy(state, mission, enemy, strike.damage, 'melee', strike.memberId);
     const member = state.insertion.companions.find(entry => entry.id === strike.memberId)!;
     emitNoise(state, 'melee', .46, 250, { x: member.x + member.width / 2, y: member.y + member.height / 2 }, member.id);
   }
 }
 
-type HuntCompanionCommand = 'follow' | 'hold' | 'aid' | 'leave';
+type HuntCompanionCommand = HuntTacticalOrderV25 | 'aid' | 'leave';
 function commandHuntCompanion(state: GameState, id: ExpeditionMemberId, command: HuntCompanionCommand): boolean {
   if (!state.insertion || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished' ||
       state.trophyExtracting || state.dropShip?.phase === 'boarding' || state.dropShip?.phase === 'departure') return false;
   const member = state.insertion.companions.find(entry => entry.id === id);
   if (!member) return false;
+  const boardingStatus = boardingNativePassengerStatusV13(state.boardingReturnV13, "crew", id);
+  if (boardingStatus === "embarked" || boardingStatus === "left-behind") return false;
+  // The host's return HUD owns the explicit, checkpointed abandon decision.
+  if (state.boardingReturnV13?.phase === "return" && command === "leave") return false;
   const name = expeditionMember(id)!.name;
   if (command === 'aid') {
     if (!aidHuntCompanion(member, state.player, state.world, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)))) return false;
@@ -2162,10 +2606,22 @@ function commandHuntCompanion(state: GameState, id: ExpeditionMemberId, command:
     announce(state, `${name} reste sur place. Son rapatriement devra être organisé au vaisseau.`, 5);
   } else {
     if (member.status !== 'active') return false;
+    // Extraction is a PHYSICAL return order, only available in the real
+    // extraction phase. It does not mark a distant hunter as boarded.
+    if (command === 'extract' && state.phase !== 'extraction') return false;
     member.order = command;
     if (command === 'hold') member.velocityX = 0;
-    announce(state, `${name} : ${command === 'follow' ? 'je te suis.' : 'je tiens la position.'}`, 2.2);
+    const meaning:Record<HuntTacticalOrderV25,string> = {
+      follow:'je te suis.',
+      hold:'je tiens la position.',
+      guard:'je couvre ton avancée.',
+      regroup:'je me replie vers toi.',
+      extract:'je rejoins la balise ; embarquement à confirmer.',
+    };
+    announce(state, name + ' : ' + meaning[command], 2.2);
   }
+  if (state.boardingReturnV13?.escape) state.boardingReturnV13 = { ...state.boardingReturnV13,
+    escape: projectBoardingNativeEscapeV13(state.boardingReturnV13.escape, state) };
   return true;
 }
 
@@ -2179,6 +2635,7 @@ function clonePlayerState(player: PlayerState): PlayerState {
     canopySwing: player.canopySwing ? { ...player.canopySwing } : null,
     ...(player.medicompTreatment ? { medicompTreatment: { ...player.medicompTreatment } } : {}),
     weaponAmmo: [...player.weaponAmmo] as [number, number],
+    ...(player.weaponMechanics ? { weaponMechanics: normalizeWeaponMechanics(player.weaponMechanics) } : {}),
     dreadAngles: [...player.dreadAngles],
     dreadVelocities: [...player.dreadVelocities],
     melee,
@@ -2188,6 +2645,8 @@ function clonePlayerState(player: PlayerState): PlayerState {
 function cloneEnemyState(enemy: EnemyState): EnemyState {
   return {
     ...enemy,
+    ...(enemy.weaponBleed ? { weaponBleed: { ...enemy.weaponBleed } } : {}),
+    ...(enemy.hydraHeads ? { hydraHeads: { ...enemy.hydraHeads } } : {}),
     hitStunSeconds:
       Number.isFinite(enemy.hitStunSeconds) && enemy.hitStunSeconds > 0
         ? enemy.hitStunSeconds
@@ -2299,9 +2758,20 @@ function captureCheckpoint(
   }
   const houndMark = restoreHoundMarkV147(state.houndMarkV147, state.houndFieldV147, state.elapsed, state.enemies);
   return {
+    ...(state.supportLeaseV2 ? { supportLeaseV2: { ...state.supportLeaseV2 } } : {}),
+    ...(state.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: cloneFieldSupplyFlightV3(state.fieldSupplyFlightV3) } : {}),
     insertion: state.insertion ? cloneHuntInsertion(state.insertion) : undefined,
+    ...(state.boardingCaptivesV10 ? { boardingCaptivesV10:
+      state.boardingCaptivesV10.map(actor=>({...actor})) } : {}),
+    ...(state.boardingReturnV13 ? { boardingReturnV13:
+      JSON.parse(JSON.stringify(state.boardingReturnV13)) as BoardingNativeSessionV13 } : {}),
+    ...(state.customLevel?.id.startsWith("ship-boarding-") ? {
+      boardingRaisedAlertIdsV13: [...(state.boardingRaisedAlertIdsV13 ?? [])],
+    } : {}),
     ecosystem: state.ecosystem ? JSON.parse(JSON.stringify(state.ecosystem)) : undefined,
     huntRites: state.huntRites ? JSON.parse(JSON.stringify(state.huntRites)) : undefined,
+    ...(state.fieldGadgetsV1 ? { fieldGadgetsV1: normalizeFieldGadgetsV1(state.fieldGadgetsV1,
+      state.huntRites.runId, state.world.missionId)! } : {}),
     riteOperationDamageStart: state.riteOperationDamageStart ?? null,
     exploration: normalizeExplorationProgress(state.exploration),
     visitedScreenIds: [...(state.visitedScreenIds ?? [])],
@@ -2366,6 +2836,7 @@ function captureCheckpoint(
     nextSignalId: state.nextSignalId,
     arsenal: cloneArsenalRuntime(state.arsenal),
     traps: state.traps.map((trap) => ({ ...trap })),
+    ...(state.laserMineNetwork ? { laserMineNetwork: cloneLaserMineNetwork(state.laserMineNetwork) } : {}),
   };
 }
 
@@ -2415,7 +2886,47 @@ function isValidSerializedHuntProjectile(value: JsonObject): boolean {
     (value.radius as number) > 0 && (value.radius as number) <= 512 &&
     (value.damage as number) >= 0 && (value.life as number) >= 0 &&
     (value.coverGraceSeconds as number) >= 0 && typeof value.hostile === "boolean" &&
-    (value.hitEnemyIds === undefined || isStringArray(value.hitEnemyIds));
+    (value.hitEnemyIds === undefined || isStringArray(value.hitEnemyIds)) &&
+    (value.weaponModelId === undefined || typeof value.weaponModelId === "string" && /^[a-z0-9][a-z0-9-]{0,159}$/.test(value.weaponModelId)) &&
+    (value.launchDelaySeconds === undefined || isFiniteJsonNumber(value.launchDelaySeconds) && value.launchDelaySeconds >= 0 && value.launchDelaySeconds <= 0.3);
+}
+
+function isValidSerializedWeaponBleed(value: JsonObject, hydra: boolean): boolean {
+  if (value.weaponBleed === undefined) return true;
+  if (value.alive !== true || !isWeaponBleedSnapshot(value.weaponBleed)) return false;
+  const part = value.weaponBleed.targetPart;
+  return hydra ? part !== undefined && isJsonObject(value.hydraHeads) && Number(value.hydraHeads[part]) > 0
+    : part === undefined;
+}
+
+/** Optional additive state: old checkpoints retain their original inventory and contain no mines. */
+function isValidSerializedLaserMineNetwork(checkpoint: JsonObject, customLevel: HuntCustomLevelV1 | null = null): boolean {
+  if (checkpoint.laserMineNetwork === undefined) return true;
+  const network = checkpoint.laserMineNetwork;
+  if (!isLaserMineNetworkSnapshot(network) || !isJsonObject(checkpoint.player) ||
+    !isJsonObject(checkpoint.bossMechanics) || !Array.isArray(checkpoint.player.weaponAmmo) ||
+    !isStringArray(checkpoint.brokenPillarIds)) return false;
+  for (const slot of [0, 1] as const) {
+    const deployed = network.mines.filter(mine => mine.slot === slot).length;
+    const ammo = checkpoint.player.weaponAmmo[slot];
+    if (deployed > 0 && (!Number.isInteger(ammo) || Number(ammo) < 0 || Number(ammo) + deployed > LASER_MINE_TUNING.stock)) return false;
+  }
+  if (!network.mines.length) return !network.online;
+  if (!isWeaponMechanicsSnapshot(checkpoint.player.weaponMechanics) ||
+    checkpoint.player.weaponMechanics.models["wolf-laser-mine-avpr"]?.weaponId !== "laser-mine") return false;
+  const missionId = checkpoint.bossMechanics.missionId;
+  if (typeof missionId !== "string") return false;
+  const baseWorld = customLevel?.world ?? worldBlueprintFor(missionId as MissionDefinition["id"]);
+  if (!baseWorld) return false;
+  const exploration = normalizeExplorationProgress(checkpoint.exploration);
+  const world = customLevel ? resolveHuntWorldV1(missionId as MissionDefinition["id"], exploration, customLevel)
+    : applyExplorationWorld(baseWorld, exploration);
+  const arenaSeconds = missionId === ACHERON_VACUUM_MISSION ? checkpoint.bossMechanics.guardianArenaSeconds : undefined;
+  const restoredWorld = typeof arenaSeconds === "number" ? applyGuardianArenaCollapse(world, arenaSeconds) : world;
+  const knownTargets = new Set((checkpoint.enemies as JsonObject[]).map(enemy => enemy.id));
+  if (isJsonObject(checkpoint.boss)) knownTargets.add(checkpoint.boss.id);
+  return Object.keys(network.targetCooldowns).every(id => knownTargets.has(id)) &&
+    laserMineGeometryValid(network, laserMineWorldFor(restoredWorld, new Set(checkpoint.brokenPillarIds), Number(checkpoint.player.height)));
 }
 
 function activeHuntSnapshotChecksum(serialized: string): string {
@@ -2441,6 +2952,10 @@ function isValidSerializedAiBrains(value: JsonObject): boolean {
 
 function isValidSerializedArsenal(value: JsonObject): boolean {
   if (
+    value.schemaVersion !== 1 || typeof value.difficultyId !== "string" ||
+    !Object.hasOwn(DIFFICULTY_BY_ID, value.difficultyId) ||
+    !isFiniteJsonNumber(value.elapsedSeconds) || value.elapsedSeconds < 0 ||
+    !Number.isSafeInteger(value.sequence) || (value.sequence as number) < 0 ||
     !Array.isArray(value.slots) ||
     value.slots.length !== 2 ||
     !value.slots.every(isJsonObject) ||
@@ -2448,6 +2963,17 @@ function isValidSerializedArsenal(value: JsonObject): boolean {
   ) {
     return false;
   }
+  for (const [index, rawSlot] of value.slots.entries()) {
+    const slot = rawSlot as JsonObject;
+    if (slot.slotIndex !== index || typeof slot.gearId !== "string" || !Object.hasOwn(GEAR_BY_ID, slot.gearId) ||
+      (slot.upgradeLevel !== 0 && slot.upgradeLevel !== 1 && slot.upgradeLevel !== 2)) return false;
+    const stats = effectiveGearStats(slot.gearId as GearId, slot.upgradeLevel, value.difficultyId as DifficultyId);
+    if (!Number.isSafeInteger(slot.charges) || (slot.charges as number) < 0 ||
+      (slot.charges as number) > stats.maxCharges || slot.maxCharges !== stats.maxCharges ||
+      !isFiniteJsonNumber(slot.cooldownRemainingSeconds) || slot.cooldownRemainingSeconds < 0 ||
+      slot.cooldownRemainingSeconds > stats.cooldownSeconds + 1e-6) return false;
+  }
+  if ((value.slots[0] as JsonObject).gearId === (value.slots[1] as JsonObject).gearId) return false;
   return value.activeEffects.every(
     (effect) =>
       isJsonObject(effect) &&
@@ -2547,10 +3073,23 @@ function deserializeActiveHuntCheckpoint(
   }
 
   const checkpoint = snapshot.checkpoint;
+  if (checkpoint.boardingReturnV13 !== undefined &&
+      (!customLevel?.id.startsWith("ship-boarding-") || checkpoint.phase !== "extraction" ||
+       !validBoardingNativeSessionV13(checkpoint.boardingReturnV13) || checkpoint.dropShip !== null ||
+       (checkpoint.retreatRequestedV1 !== undefined && checkpoint.retreatRequestedV1 !== false))) return null;
+  if (checkpoint.houndFieldV147 !== undefined && !restoreHoundFieldV147(checkpoint.houndFieldV147)) return null;
   // An archive only restores on the terrain it was suspended on. Evaluated only
   // when either side names a custom level, so campaign decoding is unchanged.
   if ((checkpoint.customLevelV1 !== undefined || customLevel) &&
     huntCustomLevelResumeIssueV1(checkpoint.customLevelV1, customLevel)) return null;
+  if (checkpoint.fieldSupplyFlightV3 !== undefined && (!isJsonObject(checkpoint.bossMechanics) ||
+      typeof checkpoint.bossMechanics.missionId !== "string" ||
+      !isFieldSupplyFlightV3(checkpoint.fieldSupplyFlightV3, undefined, checkpoint.bossMechanics.missionId) ||
+      !fieldSupplyReportFromArsenalV3(checkpoint.fieldSupplyFlightV3, checkpoint.arsenal, "abandoned"))) return null;
+  if (checkpoint.supportLeaseV2 !== undefined && (!isJsonObject(checkpoint.player) || !isJsonObject(checkpoint.player.weaponMechanics) ||
+      !isJsonObject(checkpoint.bossMechanics) || typeof checkpoint.bossMechanics.missionId !== "string" ||
+      !isHuntSupportFlightConfigurationV2({ version: 2, lease: checkpoint.supportLeaseV2,
+        scoutsV1: checkpoint.player.weaponMechanics.scoutsV1 }, undefined, checkpoint.bossMechanics.missionId))) return null;
   if (
     typeof checkpoint.phase !== "string" ||
     !ACTIVE_HUNT_PHASES.has(checkpoint.phase as HuntPhase) ||
@@ -2593,6 +3132,11 @@ function deserializeActiveHuntCheckpoint(
     !isValidSerializedHuntActor(checkpoint.player) ||
     (checkpoint.player.medicompTreatment !== undefined &&
       !isValidMedicompTreatment(checkpoint.player.medicompTreatment)) ||
+    (checkpoint.player.weaponMechanics !== undefined &&
+      !isWeaponMechanicsSnapshot(checkpoint.player.weaponMechanics)) ||
+    (checkpoint.player.wristCannonFirePoseSeconds !== undefined &&
+      (!isFiniteJsonNumber(checkpoint.player.wristCannonFirePoseSeconds) ||
+        checkpoint.player.wristCannonFirePoseSeconds < 0 || checkpoint.player.wristCannonFirePoseSeconds > 0.18)) ||
     (checkpoint.player.health as number) <= 0 ||
     (checkpoint.player.stamina as number) < 0 ||
     (checkpoint.player.stamina as number) > (checkpoint.player.maxStamina as number) ||
@@ -2639,6 +3183,10 @@ function deserializeActiveHuntCheckpoint(
           "energyUses", "observationSeconds", "warningSeconds", "fieldSeconds",
         ]))) ||
     !isValidSerializedHuntActor(checkpoint.boss) ||
+    !isValidSerializedWeaponBleed(checkpoint.boss, checkpoint.bossMechanics.missionId === "swamp-hydra") ||
+    (checkpoint.boss.hydraHeads !== undefined &&
+      (checkpoint.bossMechanics.missionId !== "swamp-hydra" ||
+        !validHydraVitals(checkpoint.boss.hydraHeads, Number(checkpoint.boss.health), Number(checkpoint.boss.maxHealth)))) ||
     (checkpoint.bossMechanics.guardianArenaSeconds !== undefined &&
       (checkpoint.bossMechanics.missionId !== ACHERON_VACUUM_MISSION ||
         !isFiniteJsonNumber(checkpoint.bossMechanics.guardianArenaSeconds) ||
@@ -2704,11 +3252,18 @@ function deserializeActiveHuntCheckpoint(
     !(checkpoint.enemies as JsonObject[]).every(enemy =>
       typeof enemy.id === "string" && typeof enemy.alive === "boolean" &&
       typeof enemy.active === "boolean" && isValidSerializedHuntActor(enemy) &&
+      (enemy.riteClaimantV18 === undefined || !enemy.alive && enemy.health === 0 && !enemy.boss &&
+        !!expeditionMember(enemy.riteClaimantV18) && isFiniteJsonNumber(enemy.riteDefeatedAt)) &&
+      isValidSerializedWeaponBleed(enemy, false) &&
       (enemy.pendingAttackTargetId === undefined || enemy.pendingAttackTargetId === 'hunter' || !!expeditionMember(enemy.pendingAttackTargetId))) ||
     !(checkpoint.projectiles as JsonObject[]).every(isValidSerializedHuntProjectile)
   ) return null;
+  if (checkpoint.boardingRaisedAlertIdsV13 !== undefined &&
+      (!customLevel?.id.startsWith("ship-boarding-") || !isStringArray(checkpoint.boardingRaisedAlertIdsV13) ||
+       new Set(checkpoint.boardingRaisedAlertIdsV13).size !== checkpoint.boardingRaisedAlertIdsV13.length ||
+       checkpoint.boardingRaisedAlertIdsV13.some(id => !(checkpoint.enemies as JsonObject[]).some(enemy => enemy.id === id)))) return null;
 
-  if (!huntRetreatCheckpointValidV1({
+  if (checkpoint.boardingReturnV13 === undefined && !huntRetreatCheckpointValidV1({
     requested: checkpoint.retreatRequestedV1,
     phase: checkpoint.phase,
     carriesApexTrophy: checkpoint.trophyCarried === true,
@@ -2744,6 +3299,13 @@ function deserializeActiveHuntCheckpoint(
             (flight.phase === "warning" && flight.enteredSectorR4 === true))) return null;
   }
   if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
+  if (checkpoint.fieldGadgetsV1 !== undefined) {
+    if (!isJsonObject(checkpoint.huntRites) || typeof checkpoint.huntRites.runId !== "string" ||
+      typeof checkpoint.huntRites.missionId !== "string") return null;
+    const restored = normalizeFieldGadgetsV1(checkpoint.fieldGadgetsV1, checkpoint.huntRites.runId, checkpoint.huntRites.missionId);
+    if (!restored || restored.elapsed > (checkpoint.elapsed as number)) return null;
+  }
+  if (!isValidSerializedLaserMineNetwork(checkpoint, customLevel)) return null;
   if (checkpoint.huntRites !== undefined) {
     const raw = checkpoint.huntRites;
     if (!isJsonObject(raw) || typeof raw.runId !== 'string' || typeof raw.missionId !== 'string' ||
@@ -2801,7 +3363,7 @@ function persistencePayloadFor(state: GameState): HuntPersistencePayload | null 
   if (!snapshot) return null;
   return {
     snapshot,
-    retryCheckpoint: state.lastCheckpoint
+    retryCheckpoint: !boardingNativeHuntLifecycleV14.has(state) && !state.boardingReturnV13 && state.lastCheckpoint
       ? serializeActiveHuntCheckpoint(
           state.lastCheckpoint,
           state.nextCheckpointIndex,
@@ -2816,6 +3378,18 @@ function restoreCheckpoint(
   checkpoint: MissionCheckpointPayload,
   mode: "retry" | "resume" = "retry",
 ): GameState {
+  if (checkpoint.houndFieldV147 !== undefined) {
+    const savedHound = restoreHoundFieldV147(checkpoint.houndFieldV147);
+    const currentHound = state.houndFieldV147;
+    if (!savedHound || !currentHound || savedHound.houndId !== currentHound.houndId ||
+        (savedHound.aptitude && savedHound.aptitude !== currentHound.aptitude)) {
+      return { ...state, paused: true, message: "Le chien enregistré ne correspond pas à cette sortie ; reprise refusée.", messageTimer: 5 };
+    }
+  }
+  if (!fieldSupplyCheckpointMatchesV3(state, checkpoint)) return { ...state, paused: true,
+    message: "Les consommables de ce checkpoint ne correspondent pas aux doses emportées ; reprise refusée.", messageTimer: 5 };
+  if (!huntSupportCheckpointMatchesV2(state, checkpoint)) return { ...state, paused: true,
+    message: "Le soutien de ce checkpoint ne correspond pas à la sortie préparée ; reprise refusée.", messageTimer: 5 };
   const exploration = mergeExplorationProgress(state.exploration,
     explorationForMission(state.world.missionId, checkpoint.exploration));
   if ((checkpoint.customLevelV1 !== undefined || state.customLevel) &&
@@ -2828,6 +3402,11 @@ function restoreCheckpoint(
   const restoredWorldV112 = arenaSeconds === undefined
     ? worldBeforeCollapse : applyGuardianArenaCollapse(worldBeforeCollapse, arenaSeconds);
   const restoredInsertion = state.insertion ? restoreHuntInsertion(checkpoint.insertion, state.insertion.runId, restoredWorldV112) : undefined;
+  const captiveSourceV10=state.boardingCaptivesV10 ?? [];
+  if (checkpoint.boardingCaptivesV10 !== undefined &&
+      !validBoardingCaptivesV10(checkpoint.boardingCaptivesV10,
+        captiveSourceV10,restoredWorldV112.width,restoredWorldV112.floorY))
+    return {...state,paused:true,message:"Captifs étrangers à la coque : reprise refusée.",messageTimer:5};
   if (state.insertion && (!restoredInsertion || !samePlanetInsertion(restoredInsertion.plan, state.insertion.plan) ||
     !insertionCheckpointConsistent(checkpoint, restoredInsertion, restoredWorldV112))) return { ...state, paused: true,
     message: 'La triade ne correspond pas à cette rencontre ; reprise refusée.', messageTimer: 5 };
@@ -2836,6 +3415,11 @@ function restoreCheckpoint(
     : restoreRitesRuntimeV77(checkpoint.huntRites, state.huntRites.runId,
     state.world.missionId, checkpoint.enemies, checkpoint.elapsed, riteSourceLabelV77, {flayingToolOwned:state.flayingToolOwned,maximumSpecimens:state.harvestDepotFreeV112,harvestArmorId:state.harvestArmorIdV112,...carcassGeometryV112(restoredWorldV112)});
   if (checkpoint.huntRites!==undefined&&(!restoredRites||!fieldStashGeometryValidV112(restoredRites,restoredWorldV112))) return {...state, paused:true, message:'Les traces de chasse ne correspondent pas à cette rencontre ; reprise refusée.', messageTimer:5};
+  const restoredFieldGadgets = checkpoint.fieldGadgetsV1 === undefined ? undefined :
+    normalizeFieldGadgetsV1(checkpoint.fieldGadgetsV1, state.huntRites.runId, state.world.missionId);
+  if (checkpoint.fieldGadgetsV1 !== undefined && (!restoredFieldGadgets || restoredFieldGadgets.elapsed > checkpoint.elapsed)) {
+    return { ...state, paused: true, message: "Les gadgets de terrain ne correspondent pas à cette chasse ; reprise refusée.", messageTimer: 5 };
+  }
   const restoredEcosystem=restoreCorpseDiscoveryV112(checkpoint.ecosystem,state.huntRites?.runId??"legacy",
     restoredRites?.corpses??[],discoveryActorsV112(checkpoint.enemies),checkpoint.elapsed);
   if(!restoredEcosystem)return {...state,paused:true,message:"Les événements de découverte ne correspondent pas aux proies et témoins ; reprise refusée.",messageTimer:5};
@@ -2901,14 +3485,30 @@ function restoreCheckpoint(
     player.meleeCooldown = 0;
   }
 
-  const houndField = restoredHoundFieldV147(state, checkpoint);
+  const houndField = restoredHoundFieldV147(state, checkpoint, mode);
   return {
     ...state,
+    ...(checkpoint.supportLeaseV2 ? { supportLeaseV2: { ...checkpoint.supportLeaseV2 } } : {}),
+    ...(checkpoint.fieldSupplyFlightV3 ? { fieldSupplyFlightV3: cloneFieldSupplyFlightV3(checkpoint.fieldSupplyFlightV3) } : {}),
+    supportExitPromptV2: null,
+    supportExitConfirmedV2: null,
     insertion: restoredInsertion ?? state.insertion,
+    // Legacy hunt snapshots without a new hostage contract remain hostage-free.
+    // They never mint a newly authored captive during resume.
+    boardingCaptivesV10: checkpoint.boardingCaptivesV10
+      ? checkpoint.boardingCaptivesV10.map(actor=>({...actor})) : [],
+    boardingReturnV13: checkpoint.boardingReturnV13
+      ? JSON.parse(JSON.stringify(checkpoint.boardingReturnV13)) as BoardingNativeSessionV13 : undefined,
+    boardingRaisedAlertIdsV13: [...(checkpoint.boardingRaisedAlertIdsV13 ?? [])],
+    boardingExitRequestedV6: false,
+    boardingCheckpointBlockedV13: false,
+    boardingFinishReportedV13: false,
     plasmaLock: null,
     ecosystem: restoredEcosystem,
     huntRites: restoredRites ?? state.huntRites,
+    fieldGadgetsV1: restoredFieldGadgets ?? undefined,
     houndFieldV147: houndField,
+    houndMovingV1: false,
     houndMarkV147: restoreHoundMarkV147(checkpoint.houndMarkV147, houndField, checkpoint.elapsed, checkpoint.enemies),
     riteMenuCorpseId: null,
     riteOperationDamageStart: checkpoint.riteOperationDamageStart ?? null,
@@ -2968,6 +3568,7 @@ function restoreCheckpoint(
     scanNodes: checkpoint.scanNodes.map((node) => ({ ...node })),
     wristcomp: checkpoint.wristcomp,
     wristcompTrackPulse: 0,
+    sanctumPulse: undefined,
     recoveryNodes: checkpoint.recoveryNodes.map((node) => ({ ...node })),
     purgeConsoleNodes: checkpoint.purgeConsoleNodes.map((node) => ({
       ...node,
@@ -2998,6 +3599,7 @@ function restoreCheckpoint(
     mud: { ...checkpoint.mud },
     arsenal: cloneArsenalRuntime(checkpoint.arsenal),
     traps: checkpoint.traps.map((trap) => ({ ...trap })),
+    laserMineNetwork: checkpoint.laserMineNetwork ? cloneLaserMineNetwork(checkpoint.laserMineNetwork) : undefined,
     disabledConsoleId: checkpoint.disabledConsoleId,
     playerUsedRangedWeapon: checkpoint.playerUsedRangedWeapon,
     playerUsedEnergyWeapon: checkpoint.playerUsedEnergyWeapon,
@@ -3042,6 +3644,7 @@ function restoreCheckpoint(
 }
 
 function updateMissionCheckpoint(state: GameState): void {
+  if (state.boardingReturnV13) return;
   const checkpointX =
     state.checkpointPositions[state.nextCheckpointIndex];
   if (
@@ -3296,10 +3899,11 @@ function queueSound(state: GameState, sound: GameSfxId): void {
   }
 }
 
-function forceDecloak(state: GameState): boolean {
+function forceDecloak(state: GameState, rupture: "manual" | "water" | "damage" | "energy" = "manual"): boolean {
   huntCloakDisturbance.delete(state);
   if (!state.player.cloaked) return false;
   state.player.cloaked = false;
+  transitionHunterCloak(state, false, getHuntFacePerformance(state).cloakProfile ?? "classic-1987", state.elapsed, rupture);
   queueSound(state, "cloak-off");
   return true;
 }
@@ -3358,24 +3962,48 @@ function trophyCueLabel(action: TrophyRitualAction): string {
   return "VALIDER";
 }
 
+type ObjectiveGlyphV202 = "traquer" | "scanner" | "eliminer" | "recuperer" | "extraire" | "duel" | "rite";
+
 function currentObjective(
   state: GameState,
   mission: MissionDefinition,
-): { title: string; detail: string } {
+): { title: string; detail: string; glyph: ObjectiveGlyphV202 | null } {
   const scanObjective = objectiveByKind(mission, "scan");
   const huntObjective = objectiveByKind(mission, "hunt");
   const recoverObjective = objectiveByKind(mission, "recover");
   const bossObjective = objectiveByKind(mission, "boss");
   const extractObjective = objectiveByKind(mission, "extract");
 
+  if (state.boardingReturnV13?.phase === "return" && state.boardingReturnV13.escape) {
+    const escape = state.boardingReturnV13.escape;
+    if (escape.hatchSealed) return {
+      glyph: "extraire",
+      title: "Sas fermé · dégager le navire",
+      detail: "Maintiens la poussée vers la droite pour atteindre la distance de sécurité. Le chasseur est à bord de son navire.",
+    };
+    if (escape.mission === "sabotage" && !escape.sabotageArmed) return {
+      glyph: null,
+      title: "Rejoindre la console des machines",
+      detail: "Atteins la console indiquée, reste au sol et maintiens l'interaction pour armer. Les adversaires et les armes restent actifs.",
+    };
+    const direction = state.player.x + state.player.width / 2 > state.insertion.origin.x ? "à gauche" : "à droite";
+    return {
+      glyph: "extraire",
+      title: "Rejoindre le sas d'amarrage d'origine",
+      detail: `Le sas se trouve ${direction}, au niveau inférieur. Rassemble les passagers, puis maintiens l'interaction au sol pour fermer et pressuriser la trappe.`,
+    };
+  }
+
   if (state.phase === "dead") {
     return {
+      glyph: null,
       title: "Chasseur à terre",
       detail: "Réessaie le rite ou transmets un rapport d’échec.",
     };
   }
   if (state.phase === "finished") {
     return {
+      glyph: "extraire",
       title: "Chasse terminée",
       detail: "Le vaisseau récupère le chasseur et son trophée.",
     };
@@ -3389,6 +4017,7 @@ function currentObjective(
     const cue =
       state.trophyRitual.sequence[state.trophyRitual.cueIndex];
     return {
+      glyph: "rite",
       title: `Prélever : ${regularDrop.name}`,
       detail:
         state.trophyRitual.phase === "ready"
@@ -3407,6 +4036,7 @@ function currentObjective(
       (node) => node.recovered,
     ).length;
     return {
+      glyph: "scanner",
       title: state.customLevel
         ? state.customLevel.text?.purgeTitle ?? "Interrompre la purge"
         : "Interrompre la purge du sanctuaire",
@@ -3420,18 +4050,21 @@ function currentObjective(
     const adaptation = state.bossMechanics.guardianAdaptation;
     if (adaptation && adaptation.warningSeconds > 0) {
       return {
+        glyph: "duel",
         title: "Contre-mesure en préparation",
         detail: `${adaptation.warningSeconds.toFixed(1)} s : brise la ligne de vue, camoufle-toi ou quitte le cercle pour éviter le champ.`,
       };
     }
     if (adaptation && adaptation.fieldSeconds > 0) {
       return {
+        glyph: "duel",
         title: state.energyWeaponsLocked ? "Champ du Gardien : plasma brouillé" : "À l'abri du champ du Gardien",
         detail: `${adaptation.fieldSeconds.toFixed(1)} s restantes. Les armes cinétiques et les lames restent disponibles ; couvert et distance protègent du brouillage.`,
       };
     }
     if (adaptation && adaptation.energyUses > 0) {
       return {
+        glyph: "duel",
         title: `Le Gardien étudie le plasma : ${adaptation.energyUses}/${GUARDIAN_ADAPTATION.energyUsesBeforeWarning}`,
         detail: "Varie tes tirs ou laisse sa mémoire énergétique se dissiper. Trois tirs observés déclenchent une contre-mesure.",
       };
@@ -3441,6 +4074,7 @@ function currentObjective(
     const pursuitSector = state.preyFlightV1.routeR4
       ? preySectorLabelR4(state.preyFlightV1.routeR4.toScreenId) : null;
     return {
+      glyph: "traquer",
       title: pursuitSector ? `Poursuite · ${pursuitSector}` : "Cible Apex : fuite imminente",
       detail: state.preyFlightV1.phase === "warning"
         ? pursuitSector
@@ -3454,6 +4088,7 @@ function currentObjective(
   if (state.phase === "tracking") {
     const done = state.scanNodes.filter((node) => node.scanned).length;
     return {
+      glyph: "scanner",
       title: scanObjective?.label ?? "Analyser la zone",
       detail: `${done}/${state.scanNodes.length} signature${
         state.scanNodes.length > 1 ? "s" : ""
@@ -3469,12 +4104,14 @@ function currentObjective(
         (node) => node.recovered,
       ).length;
       return {
+        glyph: "recuperer",
         title: recoverObjective.label,
         detail: `${done}/${state.recoveryNodes.length} — interaction [E] à proximité.`,
       };
     }
     if (huntObjective && !state.completedObjectives.has(huntObjective.id)) {
       return {
+        glyph: "eliminer",
         title: huntObjective.label,
         detail: `${Math.min(state.supportKills, huntObjective.targetCount)}/${
           huntObjective.targetCount
@@ -3482,6 +4119,7 @@ function currentObjective(
       };
     }
     return {
+      glyph: state.boss.active ? "duel" : "traquer",
       title: bossObjective?.label ?? `Traquer ${mission.targetName}`,
       detail: state.boss.active
         ? `${mission.boss.title} — observe les signaux d’attaque.`
@@ -3492,6 +4130,7 @@ function currentObjective(
     const cue = state.trophyRitual?.sequence[state.trophyRitual.cueIndex];
     const ritualReady = state.trophyRitual?.phase === "ready";
     return {
+      glyph: "rite",
       title: `Réclamer : ${mission.trophy.name}`,
       detail:
         state.trophyExtracting && ritualReady && state.trophyRitual
@@ -3504,6 +4143,7 @@ function currentObjective(
   if (state.retreatRequestedV1 && state.phase === "extraction") {
     const vesselPhase = state.dropShip?.phase;
     return {
+      glyph: "extraire",
       title: vesselPhase === "boarding" || vesselPhase === "departure"
         ? "Retour du chasseur en cours" : "Repli tactique demandé",
       detail: vesselPhase === "boarding" || vesselPhase === "departure"
@@ -3513,29 +4153,34 @@ function currentObjective(
   }
   if (state.trophyVictory && !state.trophyVictory.complete) {
     return {
+      glyph: "recuperer",
       title: "Trophée revendiqué",
       detail: "Le chasseur lève sa prise pendant que le vaisseau se place au-dessus de la balise.",
     };
   }
   if (state.dropShip?.phase === "approach") {
     return {
+      glyph: "extraire",
       title: "Vaisseau en approche",
       detail: "Rejoins la balise et attends que le transport se stabilise au-dessus du faisceau.",
     };
   }
   if (state.dropShip?.phase === "boarding") {
     return {
+      glyph: "extraire",
       title: "Hissage en cours",
       detail: "Le faisceau tracteur remonte le chasseur et son trophée vers la soute.",
     };
   }
   if (state.dropShip?.phase === "departure") {
     return {
+      glyph: "extraire",
       title: "Extraction confirmée",
       detail: "La soute est verrouillée. Le vaisseau quitte la zone de chasse.",
     };
   }
   return {
+    glyph: "extraire",
     title: extractObjective?.label ?? "Rejoindre l’extraction",
     detail: "Rejoins le sol au pied de la balise à l’est puis embarque avec [E] lorsque le vaisseau est en stationnaire.",
   };
@@ -3575,10 +4220,17 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     projectile.recovery === "return" && projectile.weaponSlotIndex === state.player.activeWeaponSlot,
   );
   const heritageField = heritageFieldHuntsV152.get(state);
+  const companionCoversV27 = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
+  const companionCombatInputV27 = {
+    player: state.player, world: state.world, enemies: state.enemies,
+    enemyBrains: state.aiBrains, covers: companionCoversV27,
+  };
   return {
+    supportExitPromptV2: state.supportExitPromptV2 ? { ...state.supportExitPromptV2 } : null,
     heritageField: heritageField?.active() ? {
       x: heritageField.marker.x, readable: canReadHuntHeritageFieldV152(state, heritageField.marker),
     } : null,
+    visionMode: effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn),
     smartDiscFlight: disc ? (disc.returning ? "returning" : "outbound") : null,
     wristcomp: state.wristcomp ?? EMPTY_WRISTCOMP,
     wristcompTrackUnavailable: state.trophyExtracting || (state.trophyVictory && !state.trophyVictory.complete) ||
@@ -3589,6 +4241,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     acheronSignal: acheronCues.get(state)?.detected?.kind ?? null,
     guardianArena: arena ? { removed: arena.removed, warning: arena.warning?.label ?? null } : null,
     canopyNavigationV112: currentCanopyNavigationV112(state),
+    leap: { phase: predatorLeapState(state).phase, charge: predatorLeapState(state).charge,
+      valid: predatorLeapPreview(state)?.valid ?? true, cost: predatorLeapPreview(state)?.staminaCost ?? 22 },
     houndV147: houndUiV147(state),
     podRecovery: !state.customLevel && state.insertion?.podRecovery ? {
       ...huntPodSafety(state.insertion.podRecovery, huntPodAnchors(state.insertion.plan, state.world), podSafetyInput(state)),
@@ -3600,15 +4254,20 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
       team: state.insertion?.plan.team ?? 'solo', runId: state.insertionRunId ?? '',
       shipId: state.insertion?.plan.method === 'ship' ? state.insertionShipId ?? null : null,
       searchRemaining: Math.max(0, (state.insertion?.searchUntil ?? 0) - state.elapsed),
-      members: (state.insertion?.companions ?? []).map(member => ({
-        id: member.id, health: member.health, maxHealth: member.maxHealth, order: member.order, status: member.status,
-        x: member.x, y: member.y, blockedSeconds: member.blockedSeconds,
-        distance: Math.round(distance({ x: member.x + member.width / 2, y: member.y + member.height / 2 },
-          { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height / 2 })),
-        canAid: canAidHuntCompanion(member, state.player, state.world, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id))),
-        canLeave: state.phase === 'extraction' && Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 115 &&
-          missingHuntCompanions(state.insertion, state.world).some(missing => missing.id === member.id),
-      })),
+      members: (state.insertion?.companions ?? []).map(member => {
+        const { reason, cooldownSeconds } = evaluateCompanionMeleeV27(state.insertion, member, companionCombatInputV27);
+        return {
+          id: member.id, health: member.health, maxHealth: member.maxHealth, order: member.order, status: member.status,
+          x: member.x, y: member.y, blockedSeconds: member.blockedSeconds,
+          meleeV27: { reason, cooldownSeconds },
+          distance: Math.round(distance({ x: member.x + member.width / 2, y: member.y + member.height / 2 },
+            { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height / 2 })),
+          canAid: !["embarked", "left-behind"].includes(boardingNativePassengerStatusV13(state.boardingReturnV13, "crew", member.id) ?? "") &&
+            canAidHuntCompanion(member, state.player, state.world, companionCoversV27),
+          canLeave: !state.boardingReturnV13 && state.phase === 'extraction' && Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 115 &&
+            missingHuntCompanions(state.insertion, state.world).some(missing => missing.id === member.id),
+        };
+      }),
     },
     fieldPackV112:{
       carried:fieldItems,
@@ -3643,6 +4302,8 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     visitedScreenIds: [...state.visitedScreenIds],
     phase: state.phase,
     paused: state.paused,
+    boardingCheckpointBlockedV13: state.boardingCheckpointBlockedV13 === true,
+    boardingReturnActiveV13: state.boardingReturnV13 !== undefined,
     health: Math.max(0, state.player.health),
     maxHealth: state.player.maxHealth,
     stamina: state.player.stamina,
@@ -3659,7 +4320,24 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     plasmaLock: state.plasmaLock,
     plasmaChargeSeconds: state.energyWeaponsLocked ? 0 : state.player.weaponChargeSeconds,
     plasmaJammed: state.energyWeaponsLocked,
+    fieldEdge: fieldEdgeAtPlayer(mission.id, state.player, state.player.maskOn, state.world.hazards, state.elapsed),
     plasmaCooldownSeconds: state.player.weaponCooldown,
+    weaponMechanics: state.player.weaponMechanics ? normalizeWeaponMechanics(state.player.weaponMechanics) : null,
+    scoutOwnerV1: huntScoutWorldV1(state).owner,
+    fieldGadgetsV1: state.fieldGadgetsV1?.operation ? {
+      label: state.fieldGadgetsV1.operation.gadgetId === "wolf-cleaner" ? "Dissolution" : "Prélèvement",
+      progress: clamp((state.elapsed - state.fieldGadgetsV1.operation.startedAt) /
+        (state.fieldGadgetsV1.operation.completesAt - state.fieldGadgetsV1.operation.startedAt), 0, 1),
+      remaining: Math.max(0, state.fieldGadgetsV1.operation.completesAt - state.elapsed),
+      observations: state.fieldGadgetsV1.observations.length,
+    } : state.fieldGadgetsV1?.sample ? { label: "Signature calibrée", progress: 1,
+      remaining: Math.max(0, state.fieldGadgetsV1.sample.expiresAt - state.elapsed), observations: state.fieldGadgetsV1.observations.length } : null,
+    laserMines: state.laserMineNetwork?.mines.length ? {
+      deployed: state.laserMineNetwork.mines.length,
+      armed: state.laserMineNetwork.mines.filter(mine => mine.stage === "armed").length,
+      links: laserMineLinks(state.laserMineNetwork, laserMineWorldFor(state.world, state.brokenPillarIds, state.player.height)).length,
+      online: state.laserMineNetwork.online && !state.energyWeaponsLocked && state.phase !== "dead" && state.phase !== "finished",
+    } : null,
     climbing: state.player.climbing,
     gearSlots: state.arsenal.slots.map((slot) => ({
       gearId: slot.gearId,
@@ -3688,6 +4366,7 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     dropShipPhase: state.dropShip?.phase ?? null,
     objective: objective.title,
     objectiveDetail: objective.detail,
+    objectiveGlyph: objective.glyph,
     honor: state.honor,
     kills: state.kills,
     scans: state.scans,
@@ -3695,6 +4374,10 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     bossHealth: Math.max(0, state.boss.health),
     bossMaxHealth: state.boss.maxHealth,
     bossPhase: state.customLevel ? "" : bossPhase?.label ?? "",
+    hydraHeads: mission.id === "swamp-hydra" && state.boss.active
+      ? state.boss.hydraHeads ?? initialHydraVitals(state.boss.health) : null,
+    hydraBileIncoming: mission.id === "swamp-hydra" && state.boss.active && state.boss.alive &&
+      state.boss.pendingAttackId === "hydra-spit" && state.boss.telegraph > 0,
     message: visibleHuntAnnouncementV78(state),
     trophySeconds,
     elapsed: state.elapsed,
@@ -3824,6 +4507,88 @@ function resultFor(
 
   return {
     missionId: mission.id,
+    ...(state.customLevel?.id.startsWith("ship-boarding-")
+      ? {
+          boardingHostileAlertsV2: state.boardingRaisedAlertIdsV13?.length ?? 0,
+          boardingExitVitalsV2: {
+            health: state.player.health, maxHealth: state.player.maxHealth,
+            energy: state.player.energy, maxEnergy: state.player.maxEnergy,
+          },
+          boardingExitPositionV3: {
+            x: state.player.x + state.player.width / 2,
+            worldWidth: state.world.width,
+          },
+          // These exact survivors remain where the hunt left them. The V3
+          // return engine may present these opponents as checkpoint contacts;
+          // it must NOT respawn a dead enemy or award a second trophy.
+          ...(state.insertion.companions.length === 2 && state.insertion.plan.team === "triad"
+            ? { boardingCrewWitnessV6: {
+              runId: state.insertionRunId,
+              // normalizePlanetInsertionPlan omits the default pair from its
+              // compact form; eyewitness testimony must always enumerate the
+              // *actual two bodies* on the boarded ship, including that pair.
+              plan: { ...state.insertion.plan,
+                memberIds: [
+                  state.insertion.companions[0].id,
+                  state.insertion.companions[1].id,
+                ] as const },
+              members: state.insertion.companions.map(member => ({
+                id: member.id, x: member.x + member.width / 2, y: member.y + member.height / 2,
+                health: member.health, maxHealth: member.maxHealth,
+                status: member.status, order: member.order,
+              })),
+            } } : {}),
+          ...(state.boardingCaptivesV10?.length ? {
+            boardingCaptivesWitnessV10: boardingCaptiveWitnessV10(
+              BOARDING_CAPTIVE_DEFINITIONS_V10.find(def=>
+                def.id===state.boardingCaptivesV10![0].id)?.shipClassId ?? "",
+              state.boardingCaptivesV10),
+          } : {}),
+          boardingWorldGeometryV7: {
+            width: state.world.width, floorY: state.world.floorY,
+            minY: state.world.minY ?? 0,
+            player: {
+              x: state.player.x, y: state.player.y,
+              width: state.player.width, height: state.player.height,
+              velocityY: state.player.velocityY, grounded: state.player.grounded,
+            },
+            platforms: state.world.platforms.map(platform => ({
+              id: platform.id, x: platform.x, y: platform.y,
+              width: platform.width, height: platform.height,
+              collision: platform.collision,
+            })),
+            climbables: state.world.climbables.map(ladder => ({
+              id: ladder.id, kind: ladder.kind,
+              x: ladder.x, y: ladder.y, width: ladder.width, height: ladder.height,
+            })),
+            hazards: state.world.hazards.map(hazard => ({
+              id: hazard.id, kind: hazard.kind,
+              x: hazard.x, y: hazard.y, width: hazard.width, height: hazard.height,
+              damagePerSecond: hazard.damagePerSecond,
+              cycle: hazard.cycle ? { ...hazard.cycle } : null,
+            })),
+          },
+          boardingWorldHazardsV5: state.world.hazards.map(hazard => ({
+            id: hazard.id, kind: hazard.kind,
+            x: hazard.x, y: hazard.y, width: hazard.width, height: hazard.height,
+            damagePerSecond: hazard.damagePerSecond,
+            cycle: hazard.cycle ? { ...hazard.cycle } : null,
+          })),
+          boardingHazardElapsedV5: state.elapsed,
+          boardingHostilesV3: state.enemies
+            .filter(enemy => enemy.active && enemy.alive && !enemy.boss && enemy.health > 0)
+            .map(enemy => ({
+              id: enemy.id, kind: enemy.kind, archetype: enemy.archetype,
+              x: enemy.x + enemy.width / 2,
+              yV9: enemy.y + enemy.height / 2, heightV9: enemy.height,
+              health: enemy.health, maxHealth: enemy.maxHealth, damage: enemy.damage,
+            }))
+            .sort((a, b) => a.x - b.x)
+            .slice(0, 30),
+        } : {}),
+    ...(state.supportLeaseV2 ? { supportSortieV2: huntSupportReportV2(state, outcome === "success" ? "extracted" : outcome) } : {}),
+    ...(state.fieldSupplyFlightV3 ? { fieldSupplyV3: fieldSupplyReportFromArsenalV3(state.fieldSupplyFlightV3,
+      state.arsenal, outcome === "success" ? "extracted" : outcome) ?? undefined } : {}),
     insertionOutcome: state.insertion ? huntInsertionOutcome(state.insertion, state.insertionRunId) : undefined,
     ...(state.houndFieldV147 ? { houndV147: houndHuntReportFromFieldV147(state.houndFieldV147) } : {}),
     exploration: normalizeExplorationProgress(state.exploration),
@@ -4000,6 +4765,9 @@ function drawFallbackCharacter(
 }
 
 interface RegisteredLayerOptions {
+  visionPart?: HunterVisionPartV269;
+  /** Native uncovered head only; cosmetic, never changes collision. */
+  facialPerformanceV267?: YautjaFaceSampleV267;
   placement?: HunterLayerPlacement;
   chromatics?: { appearance: HunterAppearance; channel: ChromaticChannelV113; piece?: HunterPieceIdV146 };
   /** V148: zone colours for a layer that has no V113 channel (gauntlet, blades, caster, weapons). */
@@ -4189,7 +4957,28 @@ function drawRegisteredLayer(
   boneId: HunterRigBoneId,
   options: RegisteredLayerOptions = {},
 ): boolean {
+  const part = registeredHunterVisionPartV269({ part: options.visionPart, channel: options.chromatics?.channel,
+    piece: options.chromatics?.piece ?? options.pieceTint?.piece, bone: boneId, path: image?.src });
+  return withHunterVisionPartV269(context, part, () => drawRegisteredHunterLayer(context, image, frame, boneId, options));
+}
+
+function drawRegisteredHunterLayer(
+  context: CanvasRenderingContext2D,
+  image: HTMLImageElement | null,
+  frame: HunterRigFrame,
+  boneId: HunterRigBoneId,
+  options: RegisteredLayerOptions = {},
+): boolean {
   if (!image) return false;
+  const nativeAccessory = hunterNativeAccessoryForCutSource(image.src);
+  if (nativeAccessory) {
+    // The PNG already contains its master's fit. Keep the existing source-space
+    // animation (including hinges and blade travel), then remove that baked fit.
+    options = { ...options, placement: nativeAccessory.placement,
+      registration: hunterNativeAccessoryTransform(nativeAccessory, hunterNativeAccessorySourceTransform(options)),
+      translateX: 0, translateY: 0, pivot: undefined, rotation: undefined,
+      scale: undefined, scaleX: undefined, scaleY: undefined };
+  }
   const matrix = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId);
   // V146: a piece colour replaces the channel colour for this layer only.
   const biomask = options.chromatics?.channel === "biomask" ? options.chromatics.appearance : null;
@@ -4200,10 +4989,15 @@ function drawRegisteredLayer(
     : undefined;
   // V148: when the piece has zone colours, the plate is recoloured by zones
   // (primary, secondary, accent) instead of the single V113 pigment.
+  const colorAppearance = options.chromatics?.appearance ?? options.pieceTint?.appearance;
+  const colorPiece = options.chromatics?.piece ?? options.pieceTint?.piece;
   const zoneColors = biomask ? biomaskZoneColorsV148(biomask, layerChromatics?.maskHex ?? null)
-    : pieceZoneColorsV148(options.chromatics?.appearance ?? options.pieceTint?.appearance,
-      options.chromatics?.piece ?? options.pieceTint?.piece);
-  const zoned = !biomask && zoneColors && image instanceof HTMLImageElement
+    : colorPiece === "caster" ? casterZoneColorsV188(colorAppearance, boneId)
+    : pieceZoneColorsV148(colorAppearance, colorPiece);
+  const equipmentChromatics = !options.chromatics &&
+    (colorAppearance?.chromaticsV113?.armorHex || colorAppearance?.chromaticsV113?.armorMaterialId)
+    ? colorAppearance.chromaticsV113 : null;
+  const zoned = !biomask && zoneColors && (!options.chromatics || options.chromatics.channel === "dreads") && !equipmentChromatics && image instanceof HTMLImageElement
     ? pieceCanvasSourceV148(image, zoneColors, options.placement, options.filter, {
         dreadBase: options.chromatics?.channel === "dreads"
           ? chromaticCanvasSourceV113(image, options.chromatics.appearance.chromaticsV113, "dreads", options.placement, options.filter)
@@ -4211,8 +5005,8 @@ function drawRegisteredLayer(
       }) : null;
   const recolored = zoned ?? (options.chromatics ? chromaticCanvasSourceV113(
     image, layerChromatics, options.chromatics.channel, options.placement, options.filter,
-    biomask ? zoneColors : null,
-  ) : null);
+    zoneColors,
+  ) : equipmentChromatics ? chromaticCanvasSourceV113(image, equipmentChromatics, "armor", options.placement, options.filter, zoneColors) : null);
   // Recolor then paint the decal from a fixed atlas; both passes are source-atop
   // and keep the existing 256x384 authored sprite / bone transform unchanged.
   const decorated = options.decalZone && options.chromatics
@@ -4221,9 +5015,12 @@ function drawRegisteredLayer(
         recolored ? undefined : options.placement,
         recolored ? "none" : options.filter ?? "none")
     : null;
+  const facePainted = options.facialPerformanceV267 && options.placement && options.chromatics
+    ? decorateHunterFaceRaster(decorated ?? recolored ?? image, options.placement, options.chromatics.appearance,
+        !!(decorated || recolored), decorated || recolored ? "none" : options.filter ?? "none") : null;
   context.save();
   context.globalAlpha *= options.alpha ?? 1;
-  if (options.filter && !recolored && !decorated) context.filter = options.filter;
+  if (options.filter && !recolored && !decorated && !facePainted) context.filter = options.filter;
   applyAffine(context, matrix);
   if (options.registration) applyAffine(context, options.registration);
   context.translate(options.translateX ?? 0, options.translateY ?? 0);
@@ -4243,12 +5040,19 @@ function drawRegisteredLayer(
     for (const rect of options.clip) context.rect(...rect);
     context.clip();
   }
+  const sourceRaster = facePainted ?? decorated ?? recolored ?? image;
+  // These producers return completed, cached rasters. Only the articulated
+  // mesh and shared wrap/pattern buffers remain live across frames.
+  if (facePainted || decorated || recolored) markVisionImageImmutable(sourceRaster);
+  const articulated = options.facialPerformanceV267 && options.placement
+    ? composeYautjaFacialRasterV267(sourceRaster, options.placement, options.facialPerformanceV267, !!(facePainted || decorated || recolored))
+    : null;
   context.drawImage(
-    decorated ?? recolored ?? image,
-    decorated || recolored ? 0 : options.placement?.x ?? 0,
-    decorated || recolored ? 0 : options.placement?.y ?? 0,
-    decorated || recolored ? HUNTER_RIG_CANVAS.width : options.placement?.width ?? HUNTER_RIG_CANVAS.width,
-    decorated || recolored ? HUNTER_RIG_CANVAS.height : options.placement?.height ?? HUNTER_RIG_CANVAS.height,
+    articulated ?? sourceRaster,
+    articulated || facePainted || decorated || recolored ? 0 : options.placement?.x ?? 0,
+    articulated || facePainted || decorated || recolored ? 0 : options.placement?.y ?? 0,
+    articulated || facePainted || decorated || recolored ? HUNTER_RIG_CANVAS.width : options.placement?.width ?? HUNTER_RIG_CANVAS.width,
+    articulated || facePainted || decorated || recolored ? HUNTER_RIG_CANVAS.height : options.placement?.height ?? HUNTER_RIG_CANVAS.height,
   );
   if (options.wear) {
     const wear = armorWearCanvasV172(image, options.wear, options.placement, options.clip);
@@ -4259,6 +5063,170 @@ function drawRegisteredLayer(
   }
   context.restore();
   return true;
+}
+
+/** Use the same source-sized colour pass and registration as the DOM preview. */
+function drawProducedArsenalLayer(
+  context: CanvasRenderingContext2D,
+  assets: AssetBank,
+  visual: ProducedArsenalVisual,
+  frame: HunterRigFrame,
+  boneId: HunterRigBoneId,
+  options: Pick<RegisteredLayerOptions, "registration" | "alpha"> & { appearance?: HunterAppearance; modularPose?: ModularWeaponPose } = {},
+): boolean {
+  const anchor = visual.registration.anchor;
+  const part: HunterVisionPartV269 = anchor === "shoulder-cannon" ? "caster"
+    : anchor === "wrist-cannon" ? "energy-weapon" : anchor === "wrist-blades" ? "blade"
+    : registeredHunterVisionPartV269({ piece: anchor === "gear-mount" ? "gear" : "weapons", path: visual.src });
+  return withHunterVisionPartV269(context, part, () => drawProducedHunterArsenal(context, assets, visual, frame, boneId, { ...options, visionPart: part }));
+}
+
+function drawProducedHunterArsenal(
+  context: CanvasRenderingContext2D,
+  assets: AssetBank,
+  visual: ProducedArsenalVisual,
+  frame: HunterRigFrame,
+  boneId: HunterRigBoneId,
+  options: Pick<RegisteredLayerOptions, "registration" | "alpha" | "visionPart"> & { appearance?: HunterAppearance; modularPose?: ModularWeaponPose } = {},
+): boolean {
+  const image = assets.hunterProducedArsenal[visual.id] ?? null;
+  if (!image) return false;
+  const painted = options.appearance && producedArsenalColorPiece(visual)
+    ? nativeHunterColorCanvasSource(image, { channel: "armor", chromatics: options.appearance.chromaticsV113,
+        colors: producedArsenalZoneColors(options.appearance, visual) }) : null;
+  const fit = producedArsenalRigPlacement(visual);
+  const kit = modularWeaponKit(visual.id);
+  if (kit && kit.parts.every(part=>assets.hunterProducedArsenal[part.src])) {
+    const base = boneId === "casterCannon" ? producedArsenalCasterRegistration(visual,
+      relativeBoneMatrix(frame,HUNTER_BIND_FRAME,"casterCannon"),
+      relativeBoneMatrix(frame,HUNTER_BIND_FRAME,producedArsenalCasterShoulderBone(visual))) : {a:1,b:0,c:0,d:1,e:0,f:0};
+    const registration = options.registration ? multiplyAffine(options.registration,base) : base;
+    const modularPose = options.modularPose ?? (boneId === "casterCannon"
+      ? { deployment: producedArsenalCarryDeployment(frame.pose) } : undefined);
+    for (const {part,matrix} of solveModularWeapon(kit,modularPose)) {
+      const partImage = assets.hunterProducedArsenal[part.src]!;
+      const paintedPart = options.appearance && producedArsenalColorPiece(visual)
+        ? nativeHunterColorCanvasSource(partImage, { channel: "armor", chromatics: options.appearance.chromaticsV113,
+          colors: producedArsenalZoneColors(options.appearance, visual) }) : null;
+      const partRegistration = multiplyAffine(registration,multiplyAffine(fit.sourceToRig,matrix));
+      if (paintedPart) {
+        context.save();
+        context.globalAlpha *= options.alpha ?? 1;
+        applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId));
+        applyAffine(context, partRegistration);
+        context.drawImage(paintedPart, 0, 0, part.sourceRect.width, part.sourceRect.height);
+        context.restore();
+      } else drawRegisteredLayer(context,partImage,frame,boneId,{
+        alpha:options.alpha,placement:{x:0,y:0,width:part.sourceRect.width,height:part.sourceRect.height},
+        registration:partRegistration,
+      });
+    }
+    return true;
+  }
+  const mounted = boneId === "casterCannon"
+    ? multiplyAffine(producedArsenalCasterRegistration(visual,
+      relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "casterCannon"),
+      relativeBoneMatrix(frame, HUNTER_BIND_FRAME, producedArsenalCasterShoulderBone(visual))), fit.registration)
+    : fit.registration;
+  if (painted) {
+    markVisionImageImmutable(painted);
+    // Draw the native rectangle after recolouring: an intermediate body-sized
+    // canvas would cut off swords, combisticks and wide shoulder assemblies.
+    context.save();
+    context.globalAlpha *= options.alpha ?? 1;
+    applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId));
+    applyAffine(context, options.registration ? multiplyAffine(options.registration, mounted) : mounted);
+    context.drawImage(painted, fit.placement.x, fit.placement.y, fit.placement.width, fit.placement.height);
+    context.restore();
+    return true;
+  }
+  return drawRegisteredLayer(context, image, frame, boneId, {
+    visionPart: options.visionPart,
+    alpha: options.alpha,
+    placement: fit.placement,
+    registration: options.registration
+      ? multiplyAffine(options.registration, mounted)
+      : mounted,
+  });
+}
+
+/** Native thrown models and the selected caster effect follow real projectiles. */
+function drawHunterProjectile(
+  context: CanvasRenderingContext2D,
+  state: GameState,
+  appearance: HunterAppearance,
+  assets: AssetBank,
+  projectile: ProjectileState,
+): void {
+  const weaponId = projectile.hostile ? null : projectile.weaponId;
+  const entry = weaponId ? selectedProducedArsenal(appearance, weaponId) : null;
+  const heading = Math.atan2(projectile.velocityY, projectile.velocityX);
+  const native=weaponId?producedArsenalVisualFor(appearance,weaponId):null;
+  const nativeKit=native?modularWeaponKit(native.id):null;
+  const nativePieces=nativeKit?solveModularWeapon(nativeKit).filter(p=>p.part.role==='projectile'):[];
+  if(native&&nativePieces.length&&nativePieces.every(({part})=>assets.hunterProducedArsenal[part.src])) {
+    const fit=producedArsenalRigPlacement(native,{rigPivot:{x:0,y:0},sourcePivot:native.muzzle??native.pivot,
+      rotationDegrees:native.projectileRotationDegrees??0});
+    const worldScale=state.player.height/HUNTER_RIG_CANVAS.height;
+    context.save();context.translate(projectile.x,projectile.y);context.rotate(heading);context.scale(worldScale,worldScale);
+    for(const {part,matrix} of nativePieces){const m=multiplyAffine(fit.sourceToRig,matrix);
+      context.save();context.transform(m.a,m.b,m.c,m.d,m.e,m.f);context.drawImage(assets.hunterProducedArsenal[part.src]!,0,0);context.restore();}
+    context.restore();return;
+  }
+  context.save();
+  if (weaponId === "grappling-hook" && !projectile.spentPickup) {
+    const frame=solvePlayerRigFrame(state,state.player,state.player.aiming?state.player.aimAngle:undefined,undefined,appearance);
+    const origin=hunterWeaponProjectileOrigin(frame,weaponId,state.player.aiming?state.player.aimAngle:undefined,appearance)??frame.anchors.handGrip;
+    context.strokeStyle = "#b4a790";
+    context.globalAlpha = 0.6;
+    context.lineWidth = 1.5;
+    context.beginPath(); context.moveTo(origin.x, origin.y);
+    context.lineTo(projectile.x, projectile.y); context.stroke();
+    context.globalAlpha = 1;
+  }
+  const effect = entry?.visuals.find(visual => visual.role === "effect");
+  const thrown = weaponId === "combistick" || weaponId === "smart-disc" ||
+    weaponId === "shuriken" || weaponId === "grappling-hook";
+  const visual = effect ?? entry?.visuals.find(v=>v.role==='projectile') ?? (weaponId && thrown ? producedArsenalVisualFor(appearance, weaponId) : null);
+  const image = visual ? assets.hunterProducedArsenal[visual.id] : null;
+  if (visual && image) {
+    const fit = producedArsenalRigPlacement(visual, {
+      rigPivot: { x: 0, y: 0 },
+      sourcePivot: { x: visual.bounds.x + visual.bounds.width / 2,
+        y: visual.bounds.y + visual.bounds.height / 2 },
+      ...(effect ? { rotationDegrees: 90 } : visual.projectileRotationDegrees!==undefined?{rotationDegrees:visual.projectileRotationDegrees}:{}),
+    });
+    const spin = !projectile.spentPickup && (weaponId === "smart-disc" || weaponId === "shuriken")
+      ? state.elapsed * 16 : 0;
+    context.translate(projectile.x, projectile.y);
+    context.rotate((projectile.spentPickup ? 0 : heading) + spin);
+    const worldScale = state.player.height / HUNTER_RIG_CANVAS.height;
+    context.scale(worldScale, worldScale);
+    applyAffine(context, fit.sourceToRig);
+    const painted = !effect && producedArsenalColorPiece(visual)
+      ? nativeHunterColorCanvasSource(image, { channel: "armor", chromatics: appearance.chromaticsV113,
+          colors: producedArsenalZoneColors(appearance, visual) }) : null;
+    context.drawImage(painted ?? image, 0, 0, visual.width, visual.height);
+  } else if (weaponId === "rifle" || weaponId === "energy-rifle" || weaponId === "spear-gun") {
+    context.translate(projectile.x, projectile.y);
+    context.rotate(heading);
+    context.strokeStyle = projectile.color;
+    context.lineWidth = weaponId === "energy-rifle" ? projectile.radius * 1.5 : 2;
+    if (weaponId === "energy-rifle") {
+      context.shadowColor = projectile.color;
+      context.shadowBlur = 14;
+    }
+    context.beginPath(); context.moveTo(weaponId === "spear-gun" ? -22 : -12, 0);
+    context.lineTo(projectile.radius, 0); context.stroke();
+  } else {
+    context.shadowColor = projectile.color;
+    context.shadowBlur = 14;
+    context.fillStyle = projectile.color;
+    context.beginPath();
+    context.arc(projectile.x, projectile.y, projectile.radius, 0, Math.PI * 2);
+    context.fill();
+  }
+  context.restore();
 }
 
 /**
@@ -4278,17 +5246,21 @@ function drawWrappedLayerV145(
 ): void {
   if (!image || !limb || typeof document === "undefined") return;
   const canvas = WRAP_CANVAS_V145.canvas ?? (WRAP_CANVAS_V145.canvas = document.createElement("canvas"));
-  canvas.width = HUNTER_RIG_CANVAS.width;
-  canvas.height = HUNTER_RIG_CANVAS.height;
-  const local = canvas.getContext("2d");
+  if (canvas.width !== HUNTER_RIG_CANVAS.width) canvas.width = HUNTER_RIG_CANVAS.width;
+  if (canvas.height !== HUNTER_RIG_CANVAS.height) canvas.height = HUNTER_RIG_CANVAS.height;
+  const local = canvas.getContext("2d", { willReadFrequently: true });
   if (!local) return;
+  local.clearRect(0, 0, canvas.width, canvas.height);
   drawRegisteredLayer(local, image, HUNTER_BIND_FRAME, boneId, options);
   local.globalCompositeOperation = "destination-in";
   local.drawImage(limb, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height);
   local.globalCompositeOperation = "source-over";
   context.save();
   applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId));
-  context.drawImage(canvas, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height);
+  withHunterVisionPartV269(context, registeredHunterVisionPartV269({ part: options.visionPart,
+    channel: options.chromatics?.channel, piece: options.chromatics?.piece ?? options.pieceTint?.piece,
+    bone: boneId, path: image.src }), () =>
+    context.drawImage(canvas, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height));
   context.restore();
 }
 
@@ -4335,10 +5307,12 @@ function drawSkinPatternV146(
   if (!pattern || !image || typeof document === "undefined") return;
   const tile = skinPatternTileV146(pattern, appearance.piecesV146?.["skin-pattern"]);
   const canvas = PATTERN_CANVAS_V146.canvas ?? (PATTERN_CANVAS_V146.canvas = document.createElement("canvas"));
-  canvas.width = HUNTER_RIG_CANVAS.width;
-  canvas.height = HUNTER_RIG_CANVAS.height;
-  const local = canvas.getContext("2d");
+  if (canvas.width !== HUNTER_RIG_CANVAS.width) canvas.width = HUNTER_RIG_CANVAS.width;
+  if (canvas.height !== HUNTER_RIG_CANVAS.height) canvas.height = HUNTER_RIG_CANVAS.height;
+  const local = canvas.getContext("2d", { willReadFrequently: true });
   if (!local || !tile) return;
+  local.globalCompositeOperation = "source-over";
+  local.clearRect(0, 0, canvas.width, canvas.height);
   local.drawImage(image, placement?.x ?? 0, placement?.y ?? 0,
     placement?.width ?? HUNTER_RIG_CANVAS.width, placement?.height ?? HUNTER_RIG_CANVAS.height);
   local.globalCompositeOperation = "source-in";
@@ -4355,8 +5329,11 @@ function drawSkinPatternV146(
     context.clip();
   }
   context.globalAlpha *= SKIN_PATTERN_OPACITY;
-  context.globalCompositeOperation = "multiply";
-  context.drawImage(canvas, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height);
+  // Spectral pigment retains subtle texture contrast, without multiplying a
+  // thermal palette over itself and manufacturing an unrelated hue.
+  context.globalCompositeOperation = currentCanvasVision(context) === "normal" ? "multiply" : "source-over";
+  withHunterVisionPartV269(context, "skin", () =>
+    context.drawImage(canvas, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height));
   context.restore();
 }
 
@@ -4366,17 +5343,21 @@ function drawAtomicBodyPart(
   frame: HunterRigFrame,
   appearance: HunterAppearance,
   partId: HunterBodyPartId,
+  coveredHead?: HTMLImageElement | null,
+  facialPerformanceV267?: YautjaFaceSampleV267,
 ): void {
   const boneId = HUNTER_BODY_PART_BONES[partId];
+  const source = coveredHead ?? assets.hunterBodyParts[partId];
   drawRegisteredLayer(
     context,
-    assets.hunterBodyParts[partId],
+    source,
     frame,
     boneId,
     { filter: hunterBodyPartColorV62(appearance.bodyMorphId, partId, bodyFilter(appearance)), placement: hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), clip: hunterBodyPartClipV62(appearance.bodyMorphId, partId), chromatics: { appearance, channel: "skin", piece: "skin" },
-      decalZone:partId==="head"?"face":partId==="torso"?"body":undefined },
+      decalZone:partId==="head"?"face":partId==="torso"?"body":undefined,
+      facialPerformanceV267: partId === "head" && !coveredHead ? facialPerformanceV267 : undefined },
   );
-  drawSkinPatternV146(context, assets.hunterBodyParts[partId], frame, boneId, appearance,
+  if (!(partId === "head" && !coveredHead && facialPerformanceV267 && hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId))) drawSkinPatternV146(context, source, frame, boneId, appearance,
     hunterBodyPartPlacement(appearance.bodyMorphId, partId, appearance.headStyleId), hunterBodyPartClipV62(appearance.bodyMorphId, partId));
   if (!hunterBodyPartHasNet(appearance.bodyMorphId, partId)) return;
   drawRegisteredLayer(
@@ -4403,12 +5384,18 @@ function drawHunterBeltLoadout(
   assets: AssetBank,
   frame: HunterRigFrame,
   loadout: Loadout,
+  appearance: HunterAppearance,
 ): void {
   loadout.gearIds.forEach((gearId, slotIndex) => {
     const slot =
       HUNTER_GEAR_SLOT_OFFSETS[
         Math.min(slotIndex, HUNTER_GEAR_SLOT_OFFSETS.length - 1)
       ];
+    const produced = producedArsenalVisualFor(appearance, gearId);
+    if (produced && drawProducedArsenalLayer(context, assets, produced, frame, "pelvis", {
+      appearance,
+      registration: { a: 1, b: 0, c: 0, d: 1, e: slot.x, f: slot.y },
+    })) return;
     drawRegisteredLayer(
       context,
       assets.hunterGear[gearId],
@@ -4417,6 +5404,7 @@ function drawHunterBeltLoadout(
       {
         translateX: slot.x,
         translateY: slot.y,
+        pieceTint: { appearance, piece: "gear" },
       },
     );
   });
@@ -4430,6 +5418,7 @@ function drawHunterHandWeapon(
   frame: HunterRigFrame,
   appearance?: HunterAppearance,
 ): void {
+  if (state.fieldGadgetsV1?.operation) return;
   const weaponTint = appearance ? { pieceTint: { appearance, piece: "weapons" as const } } : {};
   const weaponId = selectedHandWeapon(
     loadout,
@@ -4442,12 +5431,43 @@ function drawHunterHandWeapon(
       projectile.life > 0 &&
       projectile.weaponId === weaponId,
   );
-
-  const visualId: HunterWeaponVisualId =
-    weaponId === "combistick" &&
-    (state.player.climbing || state.trophyExtracting)
-      ? "combistick-folded"
-      : weaponId;
+  const compact = state.player.climbing || state.trophyExtracting;
+  const produced = appearance ? producedArsenalVisualFor(appearance, weaponId,
+    compact ? weaponId === "whip" ? "coiled" : "folded" : "default") : null;
+  if (produced) {
+    const shoulder=produced.registration.anchor==='shoulder-cannon';
+    const wrist=produced.registration.anchor==='wrist-gauntlet';
+    const bone=shoulder?'casterCannon':wrist?'armFrontLower':'handFront';
+    const thrownOut = weaponProjectileInFlight && (weaponId === "smart-disc" ||
+      (state.player.weaponAmmo[state.player.activeWeaponSlot] <= 0 &&
+        (weaponId === "combistick" || weaponId === "shuriken" || weaponId === "grappling-hook")));
+    if (!thrownOut || shoulder) {
+      const registration = !shoulder&&!wrist&&hunterWeaponUsesHandAim(weaponId) && state.player.aiming
+        ? producedArsenalAimRegistration(relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront"),
+            state.player.aimAngle, produced.registration.rigPivot)
+        : undefined;
+      drawProducedArsenalLayer(context, assets, produced, frame, bone, {
+        modularPose: { deployment: compact ? 0 : 1, recoil: clamp(state.player.weaponCooldown * 8, 0, 1),
+          attack: state.player.melee.phase === "idle" ? 0 : 1, phase: state.elapsed,
+          projectileVisible: !weaponProjectileInFlight&&state.player.weaponAmmo[state.player.activeWeaponSlot]!==0 },
+        registration, appearance,
+      });
+      // The native model replaces the bow body, not its existing nocked arrow.
+      if (weaponId === "yautja-bow" && !modularWeaponKit(produced.id)?.parts.some(p=>p.role==='projectile') && !weaponProjectileInFlight &&
+        (state.player.aiming || state.player.weaponCooldown > 0.08)) {
+        const arrowRegistration = producedArsenalNockedArrowRegistration(produced);
+        drawRegisteredLayer(context, assets.hunterWeapons.arrow, frame, "handFront", {
+          registration: registration ? multiplyAffine(registration, arrowRegistration) : arrowRegistration,
+        });
+      }
+    }
+    return;
+  }
+  // Only the three authored legacy hand assets have a fallback. New firearm
+  // families never borrow the bow or request a made-up registered asset path.
+  if (weaponId !== "combistick" && weaponId !== "smart-disc" && weaponId !== "yautja-bow") return;
+  const visualId: HunterWeaponVisualId = weaponId === "combistick" && compact
+    ? "combistick-folded" : weaponId;
   const bowTransform =
     weaponId === "yautja-bow" && state.player.aiming
       ? {
@@ -4481,6 +5501,129 @@ function drawHunterHandWeapon(
       bowTransform,
     );
   }
+}
+
+/** The cannon stays mounted when another slot is active; only its own arm aims. */
+function drawHunterWristCannon(
+  context: CanvasRenderingContext2D,
+  state: GameState,
+  loadout: Loadout,
+  assets: AssetBank,
+  frame: HunterRigFrame,
+  appearance: HunterAppearance,
+): void {
+  if (!loadout.weaponIds.includes("wrist-cannon")) return;
+  const visual = producedArsenalVisualFor(appearance, "wrist-cannon");
+  if (!visual) return;
+  const active = loadout.weaponIds[state.player.activeWeaponSlot] === "wrist-cannon";
+  drawProducedArsenalLayer(context, assets, visual, frame, "armFrontLower", {
+    appearance,
+    registration: producedArsenalWristCannonRegistration(visual,
+      relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower"),
+      appearance.userVariant && normalizeUserHunterVariant(appearance.userVariant) ? "classic" : appearance.bodyMorphId,
+      active ? wristCannonAimAngle(state) : undefined),
+  });
+}
+
+/** New independent wrist and shoulder mechanisms share the production bone transforms. */
+function drawHunterWeaponMechanisms(context: CanvasRenderingContext2D, state: GameState, loadout: Loadout,
+  assets: AssetBank, frame: HunterRigFrame, appearance: HunterAppearance): void {
+  for (const id of ["wrist-gauntlet", "wrist-shield", "articulated-arm"] as const) {
+    if (!loadout.weaponIds.includes(id)) continue;
+    const activeShield=(state.player.weaponMechanics?.shieldRemainingSeconds??0)>0;
+    const visual=producedArsenalVisualFor(appearance,id,id==='wrist-shield'&&!activeShield?'folded':
+      id==='wrist-gauntlet'&&state.player.gauntletOpen>.3?'deployed':'default'); if(!visual)continue;
+    const mechanical=state.player.weaponMechanics?.models[visual.id];
+    const deployment=id==='wrist-shield' ? activeShield?1:0
+      : mechanical?.deployment??1;
+    drawProducedArsenalLayer(context,assets,visual,frame,id==='articulated-arm'?'casterShoulderMount':'armFrontLower',{
+      appearance,
+      registration:id==='wrist-gauntlet'&&visual.muzzle?producedArsenalWristCannonRegistration(visual,
+        relativeBoneMatrix(frame,HUNTER_BIND_FRAME,'armFrontLower'),
+        appearance.userVariant&&normalizeUserHunterVariant(appearance.userVariant)?'classic':appearance.bodyMorphId,
+        loadout.weaponIds[state.player.activeWeaponSlot]===id?wristCannonAimAngle(state):undefined):undefined,
+      modularPose:{deployment,recoil:clamp(state.player.weaponCooldown*8,0,1),phase:state.elapsed},
+    });
+  }
+
+}
+
+/** Use the native launch point under the same bone, aim and registration as the visible model. */
+function hunterWeaponProjectileOrigin(
+  frame: HunterRigFrame,
+  weaponId: WeaponId,
+  aimAngle: number | undefined,
+  appearance?: HunterAppearance,
+): Vec2 | null {
+  if (appearance?.userVariant) frame = retargetUserHunterRigFrame(appearance, frame);
+  const mounted=appearance?producedArsenalVisualFor(appearance,weaponId):null;
+  if(weaponId!=='plasma-caster'&&mounted?.registration.anchor==='shoulder-cannon'&&mounted.muzzle){
+    const cannon=relativeBoneMatrix(frame,HUNTER_BIND_FRAME,'casterCannon');
+    return producedArsenalMuzzlePoint(mounted,multiplyAffine(cannon,producedArsenalCasterRegistration(mounted,cannon,
+      relativeBoneMatrix(frame,HUNTER_BIND_FRAME,producedArsenalCasterShoulderBone(mounted)))),
+      { deployment: producedArsenalCarryDeployment(frame.pose) });
+  }
+  if (weaponId === "plasma-caster") {
+    const visual = producedArsenalVisualFor(appearance ?? {}, weaponId);
+    const cannon = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "casterCannon");
+    return visual?.muzzle
+      ? producedArsenalMuzzlePoint(visual, multiplyAffine(cannon, producedArsenalCasterRegistration(visual, cannon,
+        relativeBoneMatrix(frame, HUNTER_BIND_FRAME, producedArsenalCasterShoulderBone(visual)))),
+        { deployment: producedArsenalCarryDeployment(frame.pose) })
+      : frame.anchors.muzzle;
+  }
+  if (weaponId === "rifle" || weaponId === "energy-rifle" || weaponId === "spear-gun" ||
+    weaponId === "yautja-bow" && !!producedArsenalVisualFor(appearance ?? {}, weaponId)?.muzzle) {
+    const visual = producedArsenalVisualFor(appearance ?? {}, weaponId);
+    if (!visual?.muzzle) return null;
+    const hand = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "handFront");
+    const model = aimAngle === undefined ? hand : multiplyAffine(hand,
+      producedArsenalAimRegistration(hand, aimAngle, visual.registration.rigPivot));
+    return producedArsenalMuzzlePoint(visual, model);
+  }
+  if (weaponId !== "wrist-cannon" && weaponId !== "wrist-gauntlet") return frame.anchors.handGrip;
+  const visual = producedArsenalVisualFor(appearance ?? {}, weaponId);
+  if (weaponId === "wrist-gauntlet" && !visual?.muzzle) return frame.anchors.handGrip;
+  if (!visual) return null;
+  const forearm = relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "armFrontLower");
+  const mount = producedArsenalWristCannonRegistration(visual, forearm,
+    appearance?.userVariant && normalizeUserHunterVariant(appearance.userVariant) ? "classic" : appearance?.bodyMorphId ?? "classic", aimAngle);
+  return producedArsenalMuzzlePoint(visual, multiplyAffine(forearm, mount));
+}
+
+/** Close native weapon pose/launch-point feedback within this input update, before a shot can consume it. */
+function solveProducedWeaponAim(state: GameState, weaponId: WeaponId, appearance: HunterAppearance): number {
+  const player = state.player;
+  const shoulderMounted = weaponId === "plasma-caster" ||
+    producedArsenalVisualFor(appearance, weaponId)?.registration.anchor === "shoulder-cannon";
+  const wristMounted = hunterWeaponUsesWristAim(weaponId);
+  const normalize = (angle: number): number => {
+    const local = player.facing > 0 ? angle : Math.PI - angle;
+    const wrapped = Math.atan2(Math.sin(local), Math.cos(local));
+    return player.facing > 0 ? wrapped : Math.PI - wrapped;
+  };
+  let angle = normalize(player.aimAngle);
+  let bestAngle = angle, bestError = Infinity;
+  // Nearby targets converge more slowly for long native rifles; retain the
+  // early exit while allowing the Scout's actual grip-to-muzzle offset to settle.
+  for (let iteration = 0; iteration < 128; iteration++) {
+    const frame = shoulderMounted
+      ? solvePlayerRigFrame(state, { ...player, aimAngle: angle }, undefined, undefined, appearance)
+      : wristMounted ? solvePlayerRigFrame(state, { ...player, aimAngle: angle }, undefined, angle, appearance)
+      : solvePlayerRigFrame(state, player, angle);
+    const origin = hunterWeaponProjectileOrigin(frame, weaponId, angle, appearance);
+    if (!origin) break;
+    const dx = player.aimPoint.x - origin.x, dy = player.aimPoint.y - origin.y;
+    const forward = dx * Math.cos(angle) + dy * Math.sin(angle);
+    const error = Math.abs(dx * Math.sin(angle) - dy * Math.cos(angle));
+    if (forward > 0 && error < bestError) { bestAngle = angle; bestError = error; }
+    if (forward > 0 && error < 1e-6) return angle;
+    const wanted = normalize(Math.atan2(dy, dx));
+    const step = Math.atan2(Math.sin(wanted - angle), Math.cos(wanted - angle));
+    angle = normalize(angle + step * 0.65);
+  }
+  // Keep the best forward candidate if a point inside the weapon has no converged forward ray.
+  return bestAngle;
 }
 
 function drawHunterTrophyLayers(
@@ -4617,16 +5760,28 @@ function drawExtractingTrophyLayers(
   context.restore();
 }
 
+const companionRenderStatesV269 = new WeakMap<GameState, Map<string, GameState>>();
 function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState, assets: AssetBank): void {
+  let views = companionRenderStatesV269.get(state);
+  if (!views) { views = new Map(); companionRenderStatesV269.set(state, views); }
+  const liveIds = new Set<string>((state.insertion?.companions ?? []).map(member => member.id));
+  for (const [id, owner] of views) if (!liveIds.has(id)) { clearHuntFacePerformance(owner); views.delete(id); }
   for (const member of state.insertion?.companions ?? []) {
     const visual = assets.insertionCompanions?.[member.id];
-    if (!visual || member.status === 'extracted' || member.x + member.width < state.cameraX - 100 ||
+    if (!visual || member.status === 'extracted' ||
+        boardingNativePassengerStatusV13(state.boardingReturnV13, "crew", member.id) === "embarked" ||
+        member.x + member.width < state.cameraX - 100 ||
         member.x > state.cameraX + VIEW_WIDTH + 100) continue;
     const boarding = member.status === 'boarding' && state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x) : null;
     if (boarding && boarding.boardingProgress > .93) continue;
     const player = companionPlayerState(state.player, member);
-    const renderState = { ...state, player, huntRites: { ...state.huntRites, operation: null },
-      trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false };
+    // Keep a visual owner across frames: rebuilding the facade each render
+    // would reset the facial mixer's gaze and exertion interpolation every time.
+    const renderState = views.get(member.id) ?? { ...state };
+    Object.assign(renderState, { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null },
+      fieldGadgetsV1: undefined,
+      trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false });
+    views.set(member.id, renderState);
     const definition = expeditionMember(member.id)!;
     const centerX = member.x + member.width / 2;
     context.save();
@@ -4635,7 +5790,8 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
       context.rotate(-Math.PI / 2);
       context.translate(-centerX, -member.y - member.height);
     }
-    drawHunterLayered(context, renderState, visual.loadout, visual.appearance, visual.assets, member.status === 'left-behind' ? .6 : 1);
+    drawHunterLayered(context, renderState, visual.loadout, visual.appearance, visual.assets, member.status === 'left-behind' ? .6 : 1,
+      false, undefined, { alive: true }); // A downed companion is still alive and can receive aid.
     context.restore();
     context.save();
     context.fillStyle = '#07100fd9'; context.fillRect(centerX - 38, member.y - 25, 76, 5);
@@ -4653,6 +5809,104 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
   }
 }
 
+/** Complete modular replacement, keeping the real equipped weapons and their existing combat transforms. */
+function drawUserHunterInHunt(
+  context: CanvasRenderingContext2D,
+  state: GameState,
+  loadout: Loadout,
+  appearance: HunterAppearance,
+  assets: AssetBank,
+  frame: HunterRigFrame,
+  alpha: number,
+  reducedMotion: boolean,
+): boolean {
+  const producedCaster = loadout.weaponIds.includes("plasma-caster") ? producedArsenalVisualFor(appearance, "plasma-caster") : null;
+  const renderedCasterEntry = producedCaster ? selectedProducedArsenal(appearance, "plasma-caster") : null;
+  const blades = loadout.weaponIds.includes("wristblades") ? producedArsenalVisualsFor(appearance, "wristblades") : [];
+  const layers = userHunterVariantLayers(appearance, frame, state.player.maskOn, renderedCasterEntry ? [renderedCasterEntry.id] : [])
+    .filter(layer => !blades.some(visual => modularWeaponKit(visual.id)?.includesHousing
+      && layer.part.slot === (producedArsenalWristbladeBone(visual) === "armFrontLower" ? "gauntlet-front" : "gauntlet-back")));
+  if (!layers.length || layers.some(layer => !assets.hunterUserVariants[layer.part.id])) return false;
+  frame = retargetUserHunterRigFrame(appearance, frame);
+  const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
+    draw: () => {
+      const image = assets.hunterUserVariants[layer.part.id]!;
+      const painted = userHunterColorCanvasSource(image, appearance, layer.part) ?? image;
+      markVisionImageImmutable(painted);
+      withHunterVisionPartV269(context, userHunterSlotVisionV269(layer.part.slot), () =>
+        drawUserHunterVariantLayer(context, painted, layer));
+    } }));
+  const add = (z: number, draw: () => void) => events.push({ z, draw });
+  const player = state.player;
+  const fieldWork = currentHuntFieldWorkV112(state, player);
+  if (!fieldWork) add(49, () => drawHunterHandWeapon(context, state, loadout, assets, frame, appearance));
+  add(53, () => drawHunterBeltLoadout(context, assets, frame, loadout, appearance));
+  add(48, () => drawHunterWristCannon(context, state, loadout, assets, frame, appearance));
+  add(48, () => drawHunterWeaponMechanisms(context, state, loadout, assets, frame, appearance));
+  if (loadout.weaponIds.includes("wristblades")) {
+    const extension = clamp(player.bladeExtension, 0, 1);
+    const fit = hunterWristbladeRegistrationMatrix("classic");
+    if (blades.length) for (const visual of blades) {
+      const bone = producedArsenalWristbladeBone(visual);
+      add(bone === "armFrontLower" ? 48 : 31, () => {
+        const complete = modularWeaponKit(visual.id)?.includesHousing;
+        drawProducedArsenalLayer(context, assets, visual, frame, bone, { alpha: complete ? 1 : extension, appearance,
+          modularPose: { deployment: extension },
+          registration: producedArsenalWristbladeRegistration(visual, "classic", extension) });
+      });
+    }
+    add(31, () => {
+      if (!blades.length) drawRegisteredLayer(context, assets.hunterWristblades.blades, frame, "armBackLower", {
+        alpha: extension, registration: fit, translateX: -46 * (1 - extension), pieceTint: { appearance, piece: "wristblades" },
+      });
+      const backBlades = blades.filter(visual => producedArsenalWristbladeBone(visual) === "armBackLower");
+      if ((!blades.length || backBlades.length > 0) && !backBlades.some(visual => modularWeaponKit(visual.id)?.includesHousing)
+        && !layers.some(layer => layer.part.slot === "gauntlet-back")) {
+        drawRegisteredLayer(context, assets.hunterWristblades.housing, frame, "armBackLower", {
+          registration: fit, pieceTint: { appearance, piece: "wristblades" },
+        });
+      }
+    });
+    const frontBlades = blades.filter(visual => producedArsenalWristbladeBone(visual) === "armFrontLower");
+    if (frontBlades.length && !frontBlades.some(visual => modularWeaponKit(visual.id)?.includesHousing)
+      && !layers.some(layer => layer.part.slot === "gauntlet-front")) add(48, () => {
+      drawRegisteredLayer(context, assets.hunterWristblades.housing, frame, "armFrontLower", {
+        registration: producedArsenalWristbladeRegistration(frontBlades[0], "classic"), pieceTint: { appearance, piece: "wristblades" },
+      });
+    });
+  }
+  if (loadout.weaponIds.includes("plasma-caster")) {
+    const caster = producedCaster;
+    if (!loadout.weaponIds.includes("articulated-arm") && !producedArsenalCasterIncludesMount(caster)) {
+      for (const [imageKey, bone, z] of [["mount", "casterShoulderMount", 56], ["upperArm", "casterUpperArm", 57],
+        ["lowerArm", "casterLowerArm", 58], ["yoke", "casterYoke", 59]] as const) {
+        add(z, () => { drawRegisteredLayer(context, assets.hunterPlasma[imageKey], frame, bone, { pieceTint: { appearance, piece: "caster" } }); });
+      }
+    }
+    if (caster) add(producedArsenalCasterDrawsBehindBody(caster) ? 24 : 60,
+      () => { drawProducedArsenalLayer(context, assets, caster, frame, "casterCannon", { appearance }); });
+    else for (const [imageKey, bone, z] of [["cannon", "casterCannon", 60], ["barrel", "casterBarrel", 61],
+      ["muzzle", "casterMuzzle", 62]] as const) {
+      add(z, () => { drawRegisteredLayer(context, assets.hunterPlasma[imageKey], frame, bone, { pieceTint: { appearance, piece: "caster" } }); });
+    }
+  }
+  if (state.trophyCarried && state.trophyClaim) add(74, () => drawClaimedTrophyLayers(context, assets, frame, state.trophyClaim!));
+  if (fieldWork) add(90, () => drawHuntFieldWorkV112(context, fieldWork, frame, { reducedMotion }));
+  context.save();
+  context.globalAlpha = alpha;
+  for (const event of events.sort((a, b) => a.z - b.z)) event.draw();
+  context.restore();
+  return true;
+}
+
+function hunterMaskCoversFace(appearance: HunterAppearance): boolean {
+  return Boolean(appearance.biomaskId &&
+    hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId, appearance.biomaskId) !==
+    hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId));
+}
+
+const hunterDeathVisionAtV269 = new WeakMap<object, number>();
+
 function drawHunterLayered(
   context: CanvasRenderingContext2D,
   state: GameState,
@@ -4662,10 +5916,50 @@ function drawHunterLayered(
   alpha: number,
   reducedMotion = false,
   heavyWearV146?: CustomizationV146["heavyWear"],
+  visionSignals?: HunterVisionSignalsV269,
+  performanceOwner: object = state,
+): void {
+  const activeWeaponId = loadout.weaponIds[state.player.activeWeaponSlot];
+  if (!externalHunterFrames.has(state)) setHuntFaceIntent(performanceOwner, hunterFaceIntentForPlayer(state.player));
+  withHunterVisionSignalsV269(context, {
+    alive: state.phase !== "dead",
+    deadFor: state.phase === "dead" ? Math.max(0, state.elapsed - (hunterDeathVisionAtV269.get(performanceOwner) ?? state.elapsed)) : 0,
+    mud: 1 - state.mud.thermalVisibility, activeWeaponId,
+    charge: hunterWeaponChargeRatio(activeWeaponId, state.player.weaponChargeSeconds),
+    energyLocked: state.energyWeaponsLocked, ...visionSignals,
+  }, () => drawHunterLayeredParts(context, state, loadout, appearance, assets, alpha, reducedMotion, heavyWearV146, performanceOwner));
+}
+
+function hunterFaceIntentForPlayer(player: PlayerState): YautjaFaceIntentV269 {
+  return {
+    gaze: player.aiming ? { x: Math.cos(player.aimAngle) * player.facing, y: Math.sin(player.aimAngle), weight: .7 } : null,
+    exertion: Math.min(1, Math.max(Math.abs(player.velocityX) / 300 * .35,
+      !player.grounded ? Math.abs(player.velocityY) / 700 * .5 : 0,
+      player.melee.phase === "active" ? .6 : 0)),
+  };
+}
+
+function drawHunterLayeredParts(
+  context: CanvasRenderingContext2D,
+  state: GameState,
+  loadout: Loadout,
+  appearance: HunterAppearance,
+  assets: AssetBank,
+  alpha: number,
+  reducedMotion = false,
+  heavyWearV146?: CustomizationV146["heavyWear"],
+  performanceOwner: object = state,
 ): void {
   const player = state.player;
   const hasPlasmaCaster = loadout.weaponIds.includes("plasma-caster");
   const hasWristblades = loadout.weaponIds.includes("wristblades");
+  const producedCaster = producedArsenalVisualFor(appearance, "plasma-caster");
+  const producedBlades = hasWristblades ? producedArsenalVisualsFor(appearance, "wristblades") : [];
+  const frontBlades = producedBlades.filter(visual => producedArsenalWristbladeBone(visual) === "armFrontLower");
+  const backBlades = producedBlades.filter(visual => producedArsenalWristbladeBone(visual) === "armBackLower");
+  const frontBladeHousing = frontBlades.some(visual => modularWeaponKit(visual.id)?.includesHousing);
+  const casterIncludesMount = producedArsenalCasterIncludesMount(producedCaster) || loadout.weaponIds.includes("articulated-arm");
+  const casterBehindBody = producedArsenalCasterDrawsBehindBody(producedCaster);
   const handWeaponId = selectedHandWeapon(
     loadout,
     player.activeWeaponSlot,
@@ -4673,16 +5967,20 @@ function drawHunterLayered(
   const frame = solvePlayerRigFrame(
     state,
     player,
-    handWeaponId === "yautja-bow" && player.aiming
+    handWeaponId && hunterWeaponUsesHandAim(handWeaponId) && player.aiming
       ? player.aimAngle
       : undefined,
+    hunterWeaponUsesWristAim(loadout.weaponIds[player.activeWeaponSlot]) ? wristCannonAimAngle(state) : undefined,
   );
+  if (drawUserHunterInHunt(context, state, loadout, appearance, assets, frame, alpha, reducedMotion)) return;
   const atomicBodyReady = HUNTER_BODY_PART_IDS.every(
     (partId) => assets.hunterBodyParts[partId],
   );
   const missionWear = missionWearV146(state.damageTaken, player.maxHealth);
   const armorTint = [armorFilter(appearance), wearFilterV146(missionWear)]
     .filter(part => part && part !== "none").join(" ") || "none";
+  const platePlacement = (id: string, side: "front" | "back" = "front") =>
+    hunterNativeArmorAsset(appearance.bodyMorphId, id, side).placement;
   const wearFor = (piece: HunterPieceIdV146): ArmorWearV172 | undefined => {
     if (!heavyWearV146) return undefined;
     const heavy = (heavyWearV146[piece] ?? 0) + (state.heavyWearHitsV146?.filter(hit => hit === piece).length ?? 0);
@@ -4713,7 +6011,10 @@ function drawHunterLayered(
       );
     });
   }
-  if (hasPlasmaCaster) {
+  if (hasPlasmaCaster && producedCaster && casterBehindBody) {
+    drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon", { appearance });
+  }
+  if (hasPlasmaCaster && !casterIncludesMount) {
     drawRegisteredLayer(
       context,
       assets.hunterPlasma.mount,
@@ -4757,25 +6058,36 @@ function drawHunterLayered(
         const greave: RegisteredLayerOptions = {
           filter: armorTint === "none" ? "brightness(.72)" : `${armorTint} brightness(.72)`, chromatics: { appearance, channel: "armor", piece: hunterFarGreaveColorPieceV178(appearance) },
           wear: wearFor("shin"),
-          registration: hunterGreaveMatrixV145(appearance.bodyMorphId, part, "back"),
-          clip: part === "shin" ? HUNTER_ARMOR_KEEP_CLIP_V145.shin : undefined,
+          placement: platePlacement(part, "back"),
         };
-        drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shin : assets.hunterArmor.thighLower, frame, "legBackLower", greave);
-        drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shin : assets.hunterArmor.thighLower,
+        drawRegisteredLayer(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack, frame, "legBackLower", greave);
+        drawWrappedLayerV145(context, part === "shin" ? assets.hunterArmor.shinBack : assets.hunterArmor.thighLowerBack,
           assets.hunterBodyParts["shin-back"], frame, "legBackLower", greave);
       }
     }
     if (hasWristblades) {
       const extension = clamp(player.bladeExtension, 0, 1);
       const bladeFit = hunterWristbladeRegistrationMatrix(appearance.bodyMorphId);
-      drawRegisteredLayer(context, assets.hunterWristblades.blades, frame, "armBackLower", {
-        alpha: extension,
-        registration: bladeFit,
-        translateX: -46 * (1 - extension),
-        pieceTint: { appearance, piece: "wristblades" },
-      });
-      drawRegisteredLayer(context, assets.hunterWristblades.housing, frame, "armBackLower",
-        { registration: bladeFit, pieceTint: { appearance, piece: "wristblades" } });
+      if (producedBlades.length) {
+        for (const visual of backBlades) {
+          const complete = modularWeaponKit(visual.id)?.includesHousing;
+          drawProducedArsenalLayer(context, assets, visual, frame, "armBackLower", {
+            alpha: complete ? 1 : extension, registration: producedArsenalWristbladeRegistration(visual, appearance.bodyMorphId, extension),
+            modularPose: { deployment: extension }, appearance,
+          });
+        }
+      } else {
+        drawRegisteredLayer(context, assets.hunterWristblades.blades, frame, "armBackLower", {
+          alpha: extension,
+          registration: bladeFit,
+          translateX: -46 * (1 - extension),
+          pieceTint: { appearance, piece: "wristblades" },
+        });
+      }
+      if ((!producedBlades.length || backBlades.length > 0) && !backBlades.some(visual => modularWeaponKit(visual.id)?.includesHousing)) {
+        drawRegisteredLayer(context, assets.hunterWristblades.housing, frame, "armBackLower",
+          { registration: bladeFit, pieceTint: { appearance, piece: "wristblades" } });
+      }
     }
     for (const partId of HUNTER_CORE_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
@@ -4806,37 +6118,42 @@ function drawHunterLayered(
     assets.hunterArmor.belt,
     frame,
     "pelvis",
-    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "belt" }, wear: wearFor("belt") },
+    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "belt" }, wear: wearFor("belt"),
+      placement: platePlacement("belt") },
   );
   drawRegisteredLayer(
     context,
     assets.hunterArmor.chest,
     frame,
     "torso",
-    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "chest" }, decalZone:"armor", wear: wearFor("chest") },
+    { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "chest" }, decalZone:"armor", wear: wearFor("chest"),
+      placement: platePlacement(hunterArmorPlate(appearance, "chest")) },
   );
-  drawHunterBeltLoadout(context, assets, frame, loadout);
+  drawHunterBeltLoadout(context, assets, frame, loadout, appearance);
 
   // V145 wrap, first pass: plates behind their limb (and behind the head for
   // the shoulder). The masked second pass is drawn after the front limbs.
   const shoulderPlate: RegisteredLayerOptions = {
     filter: armorTint, chromatics: { appearance, channel: "armor", piece: "shoulder" }, wear: wearFor("shoulder"),
-    // Mirrored onto the deltoid, per-morph scale included.
-    registration: hunterShoulderPlateMatrixV145(appearance.bodyMorphId),
-    clip: HUNTER_ARMOR_KEEP_CLIP_V145[hunterArmorPlate(appearance, "shoulder")],
+    // The dedicated cut already contains its body's fit and source clipping.
+    placement: platePlacement(hunterArmorPlate(appearance, "shoulder")),
   };
   const frontLegPlates = loadout.armorId === "scout" ? [] : [
-    { image: assets.hunterArmor.thigh, bone: "legFrontUpper" as const, limb: "thigh-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "thigh" as const }, wear: wearFor("thigh") } },
+    { image: assets.hunterArmor.thigh, bone: "legFrontUpper" as const, limb: "thigh-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "thigh" as const }, wear: wearFor("thigh"),
+      placement: platePlacement("thigh") } },
     { image: assets.hunterArmor.thighLower, bone: "legFrontLower" as const, limb: "shin-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "shin" as const }, wear: wearFor("shin"),
-      registration: hunterGreaveMatrixV145(appearance.bodyMorphId, "thigh-lower", "front") } },
+      placement: platePlacement("thigh-lower") } },
     { image: assets.hunterArmor.shin, bone: "legFrontLower" as const, limb: "shin-front" as const, options: { filter: armorTint, chromatics: { appearance, channel: "armor" as const, piece: "shin" as const }, wear: wearFor("shin"),
-      registration: hunterGreaveMatrixV145(appearance.bodyMorphId, "shin", "front"), clip: HUNTER_ARMOR_KEEP_CLIP_V145.shin } },
+      placement: platePlacement("shin") } },
   ];
   drawRegisteredLayer(context, assets.hunterArmor.shoulder, frame, "armFrontUpper", shoulderPlate);
   for (const plate of frontLegPlates) drawRegisteredLayer(context, plate.image, frame, plate.bone, plate.options);
 
   if (atomicBodyReady) {
-    drawAtomicBodyPart(context, assets, frame, appearance, "head");
+    drawAtomicBodyPart(context, assets, frame, appearance, "head",
+      player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null,
+      !player.maskOn || !hunterMaskCoversFace(appearance) ? sampleHuntFace(performanceOwner, { morph: appearance.bodyMorphId,
+        now: state.elapsed, reduceMotion: reducedMotion, paused: state.paused }) : undefined);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
     }
@@ -4875,7 +6192,8 @@ function drawHunterLayered(
       assets.hunterArmor.bracer,
       frame,
       "armFrontLower",
-      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "bracer" }, wear: wearFor("bracer") },
+      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "bracer" }, wear: wearFor("bracer"),
+        placement: platePlacement("bracer") },
     );
     for (const plate of frontLegPlates) {
       drawWrappedLayerV145(context, plate.image, assets.hunterBodyParts[plate.limb], frame, plate.bone, plate.options);
@@ -4885,19 +6203,23 @@ function drawHunterLayered(
       assets.hunterArmor.knee,
       frame,
       "legFrontLower",
-      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee") },
+      { filter: armorTint, chromatics: { appearance, channel: "armor", piece: "knee" }, wear: wearFor("knee"),
+        placement: platePlacement("knee") },
     );
   }
 
   // Gantelet (V145) : l'ordinateur passe sur l'avant-bras AVANT, les lames
   // sur l'avant-bras arrière ; le lid pivote toujours sur sa charnière source.
   const gauntletPlacement = (image: HTMLImageElement | null): RegisteredLayerOptions => {
-    const registered = !!image && isGauntletRigSpriteV139(image.src);
+    const native = image ? hunterNativeAccessoryForCutSource(image.src) : null;
+    const registered = !!image && (isGauntletRigSpriteV139(image.src) || native?.key.startsWith("gauntlet-factory-") === true);
     return {
+      visionPart: "gauntlet",
       registration: gauntletFrontArmMatrixV145(appearance.bodyMorphId, registered),
       pieceTint: registered ? undefined : { appearance, piece: "gauntlet" },
     };
   };
+  if (!loadout.weaponIds.includes("wrist-gauntlet") && !loadout.weaponIds.includes("wrist-shield") && !frontBladeHousing) {
   drawRegisteredLayer(
     context,
     assets.hunterGauntlet.base,
@@ -4916,37 +6238,56 @@ function drawHunterLayered(
       rotation: -1.12 * clamp(player.gauntletOpen, 0, 1),
     },
   );
+  }
+  drawHunterWristCannon(context, state, loadout, assets, frame, appearance);
+  drawHunterWeaponMechanisms(context, state, loadout, assets, frame, appearance);
+  for (const visual of frontBlades) {
+    const extension = clamp(player.bladeExtension, 0, 1);
+    const complete = modularWeaponKit(visual.id)?.includesHousing;
+    drawProducedArsenalLayer(context, assets, visual, frame, "armFrontLower", {
+      alpha: complete ? 1 : extension, appearance,
+      registration: producedArsenalWristbladeRegistration(visual, appearance.bodyMorphId, extension),
+      modularPose: { deployment: extension },
+    });
+  }
+  if (frontBlades.length && !frontBladeHousing) drawRegisteredLayer(context, assets.hunterWristblades.housing, frame, "armFrontLower", {
+    registration: producedArsenalWristbladeRegistration(frontBlades[0], appearance.bodyMorphId), pieceTint: { appearance, piece: "wristblades" },
+  });
 
   // Toute la tête du caster suit la chaîne yoke > cannon > barrel > muzzle.
   if (hasPlasmaCaster) {
-    drawRegisteredLayer(
+    if (!casterIncludesMount) drawRegisteredLayer(
       context,
       assets.hunterPlasma.yoke,
       frame,
       "casterYoke",
       { pieceTint: { appearance, piece: "caster" } },
     );
-    drawRegisteredLayer(
-      context,
-      assets.hunterPlasma.cannon,
-      frame,
-      "casterCannon",
-      { pieceTint: { appearance, piece: "caster" } },
-    );
-    drawRegisteredLayer(
-      context,
-      assets.hunterPlasma.barrel,
-      frame,
-      "casterBarrel",
-      { pieceTint: { appearance, piece: "caster" } },
-    );
-    drawRegisteredLayer(
-      context,
-      assets.hunterPlasma.muzzle,
-      frame,
-      "casterMuzzle",
-      { pieceTint: { appearance, piece: "caster" } },
-    );
+    if (producedCaster) {
+      if (!casterBehindBody) drawProducedArsenalLayer(context, assets, producedCaster, frame, "casterCannon", { appearance });
+    } else {
+      drawRegisteredLayer(
+        context,
+        assets.hunterPlasma.cannon,
+        frame,
+        "casterCannon",
+        { pieceTint: { appearance, piece: "caster" } },
+      );
+      drawRegisteredLayer(
+        context,
+        assets.hunterPlasma.barrel,
+        frame,
+        "casterBarrel",
+        { pieceTint: { appearance, piece: "caster" } },
+      );
+      drawRegisteredLayer(
+        context,
+        assets.hunterPlasma.muzzle,
+        frame,
+        "casterMuzzle",
+        { pieceTint: { appearance, piece: "caster" } },
+      );
+    }
   }
 
   // Le biomask recouvre la tête du caster comme dans l'aperçu DOM
@@ -4958,7 +6299,7 @@ function drawHunterLayered(
       frame,
       "head",
       {
-        placement: hunterMaskRigPlacement(appearance.biomaskId),
+        placement: hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId),
         chromatics: {
           appearance: { ...appearance,
             chromaticsV113: maskChromaticsForAppearanceV131(appearance) },
@@ -4970,19 +6311,11 @@ function drawHunterLayered(
     );
   }
   // V146 earned marks: skin marks always, biomask marks only on the worn mask.
-  drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle"));
+  if (!atomicBodyReady || appearance.headStyleId === "legacy-clan" || player.maskOn && hunterMaskCoversFace(appearance)) drawMarksV146(context, frame, appearance, "skin", hunterMaskRigPlacement(appearance.biomaskId ?? "jungle", appearance.bodyMorphId, appearance.headStyleId));
   if (player.maskOn && appearance.biomaskId) {
-    drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId));
-    if (assets.hunterMask) {
-      context.save();
-      context.fillStyle = hunterLaserHex(appearance);
-      context.globalAlpha *= player.aiming ? 0.92 : 0.64;
-      for (const port of hunterLaserEmitter(frame, appearance.biomaskId)) {
-        context.beginPath();
-        context.arc(port.x, port.y, 1.2, 0, Math.PI * 2);
-        context.fill();
-      }
-      context.restore();
+    drawMarksV146(context, frame, appearance, "biomask", hunterMaskRigPlacement(appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId));
+    if (assets.hunterMask && yautjaMaskHasLensesV267(appearance.biomaskId)) {
+      drawHuntMaskLenses(context, state, appearance, frame, reducedMotion, 1, performanceOwner);
     }
   }
 
@@ -4993,8 +6326,36 @@ function drawHunterLayered(
   context.restore();
 }
 
+function drawHuntMaskLenses(context: CanvasRenderingContext2D, state: GameState, appearance: HunterAppearance,
+  frame: HunterRigFrame, reducedMotion: boolean, multiplier = 1, performanceOwner: object = state): void {
+  if (!state.player.maskOn || !appearance.biomaskId || !yautjaMaskHasLensesV267(appearance.biomaskId)) return;
+  const preferences = normalizeYautjaEffectsPreferences(appearance.effectsV267);
+  const flash = yautjaMaskFlashV267({ maskId: appearance.biomaskId, now: state.elapsed,
+    firedAt: getHuntFacePerformance(performanceOwner).maskFlashAt, aiming: state.player.aiming,
+    scanning: state.scanPulse > 0, reducedFlashes: reducedMotion,
+    automatic: preferences.automaticEyeFlash, intensity: preferences.eyeFlashIntensity });
+  if (flash <= 0) return;
+  context.save(); applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, "head"));
+  withVisionSignature(context, { material: "technology", heat: .8, electrical: 1, predtech: 1 }, () =>
+    drawHunterMaskEyes(context, { maskId: appearance.biomaskId!,
+      placement: hunterMaskRigPlacement(appearance.biomaskId!, appearance.bodyMorphId, appearance.headStyleId),
+      intensity: flash * multiplier, color: appearance.lightsV146?.lenses ?? "#ffe0a2", reduceFlashes: reducedMotion,
+      registeredSource: hunterMaskRigPath(appearance.biomaskId!) }));
+  context.restore();
+}
+
 /** V146: procedural marks in head-bone source space (same paths as the DOM preview). */
 function drawMarksV146(
+  context: CanvasRenderingContext2D,
+  frame: HunterRigFrame,
+  appearance: HunterAppearance,
+  layer: "biomask" | "skin",
+  anchor: { x: number; y: number; width: number; height: number },
+): void {
+  withHunterVisionPartV269(context, layer, () => drawHunterMarksV146(context, frame, appearance, layer, anchor));
+}
+
+function drawHunterMarksV146(
   context: CanvasRenderingContext2D,
   frame: HunterRigFrame,
   appearance: HunterAppearance,
@@ -5034,9 +6395,11 @@ function drawAimAssist(
   const activeLock = plasma && !state.energyWeaponsLocked ? state.plasmaLock : null;
   const color = hunterLaserHex(appearance);
   context.save();
-  if (player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
-    const frame = solvePlayerRigFrame(state, player, activeWeaponId === "yautja-bow" ? player.aimAngle : undefined);
-    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId), target);
+  if (!normalizeUserHunterVariant(appearance.userVariant) && player.maskOn && appearance.biomaskId && (!plasma || !state.energyWeaponsLocked)) {
+    const frame = solvePlayerRigFrame(state, player,
+      hunterWeaponUsesHandAim(activeWeaponId) ? player.aimAngle : undefined,
+      hunterWeaponUsesWristAim(activeWeaponId) ? wristCannonAimAngle(state) : undefined);
+    const rays = hunterLaserRays(hunterLaserEmitter(frame, appearance.biomaskId, appearance.bodyMorphId, appearance.headStyleId), target);
     context.strokeStyle = color;
     context.fillStyle = color;
     context.lineWidth = 1.25;
@@ -5748,6 +7111,7 @@ function renderGame(
   reducedMotion = false,
   heavyWearV146?: CustomizationV146["heavyWear"],
 ): void {
+  context = createVisionCanvasContext(context, effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn));
   context.setTransform(deviceScale, 0, 0, deviceScale, 0, 0);
   context.clearRect(0, 0, VIEW_WIDTH, VIEW_HEIGHT);
 
@@ -5770,6 +7134,14 @@ function renderGame(
   if (customBackdropV1) {
     drawHuntCustomBackdropV1(context, customBackdropV1, cameraX, state.elapsed, reducedMotion,
       VIEW_WIDTH, VIEW_HEIGHT, state.world.floorY - cameraY, assets.customBackdropV1 ?? null, cameraY);
+  }
+  if (state.customLevel?.shipInterior) {
+    drawShipBoardingInteriorV5(context, state.customLevel.shipInterior,
+      cameraX, cameraY, state.elapsed, VIEW_WIDTH, reducedMotion,
+      assets.shipBoardingInteriorV5,
+      shipPressureNetworkV8(state.customLevel.shipInterior,
+        state.customLevel.terrain?.primitives??[],
+        state.customTerrainV1?.state.openedAt??{},state.elapsed));
   }
   if (assets.background && !customBackdropV1) {
     const image = assets.background;
@@ -5845,6 +7217,28 @@ function renderGame(
 
   if (!state.customLevel && mission.id === PILOT_MISSION_ID) drawPilotBackdrop(context, cameraX);
   if (!state.customLevel && mission.id === ICE_MISSION_ID) drawIceRegionBackdrop(context, cameraX, assets.iceRegionTextures);
+
+  if (!reducedMotion) {
+    // Keep scattered motes attached to the landscape as the camera travels.
+    const spacing = 380;
+    const first = Math.floor(cameraX / spacing);
+    for (let i = first; i <= Math.ceil((cameraX + VIEW_WIDTH) / spacing); i++) {
+      const cycle = (state.elapsed * 0.55 + i * 0.27) % 1;
+      drawHuntEffectV209(context, assets.huntEffectsV209.ambiance, cycle,
+        (i + 0.5) * spacing, state.world.floorY - 115 - (i % 3) * 48, 210, 0.42);
+    }
+  }
+
+  if (!reducedMotion) {
+    // Keep scattered motes attached to the landscape as the camera travels.
+    const spacing = 380;
+    const first = Math.floor(cameraX / spacing);
+    for (let i = first; i <= Math.ceil((cameraX + VIEW_WIDTH) / spacing); i++) {
+      const cycle = (state.elapsed * 0.55 + i * 0.27) % 1;
+      drawHuntEffectV209(context, assets.huntEffectsV209.ambiance, cycle,
+        (i + 0.5) * spacing, state.world.floorY - 115 - (i % 3) * 48, 210, 0.42);
+    }
+  }
 
   // World geometry and mission markers.
   context.fillStyle = palette.ground;
@@ -5979,13 +7373,13 @@ function renderGame(
     context.stroke();
     context.restore();
   }
-  if (!state.customLevel) drawAmbientFauna(
+  if (!state.customLevel) withVisionSignature(context, { material: "fauna" }, () => drawAmbientFauna(
     context,
     state,
     mission,
     worldScreenLayout.screens,
     assets,
-  );
+  ));
   for (const zone of state.world.climbables) {
     drawWorldClimbable(
       context,
@@ -6254,7 +7648,12 @@ function renderGame(
         state.world.floorY, state.elapsed, hazardPhase);
     }
     if (hazardPhase === "inactive") continue;
-    drawWorldHazard(
+    const hazardSignature: VisionSignature = /lava|heat-burst|steam-vent|abyssal-vent/.test(hazard.kind)
+      ? { material: "fire", heat: hazard.kind === "lava" ? 1 : .86 }
+      : /electrical|laser|nanite/.test(hazard.kind) ? { material: "technology", electrical: 1 }
+      : /water|flood|wave|tidal|ice|whiteout/.test(hazard.kind) ? { material: "water" }
+      : /flora|spore|mycelial|bloom/.test(hazard.kind) ? { material: "vegetation" } : { material: "terrain" };
+    withVisionSignature(context, hazardSignature, () => drawWorldHazard(
       context,
       hazard,
       hazardPhase,
@@ -6263,7 +7662,7 @@ function renderGame(
       hazard.kind === "whiteout" || hazard.kind === "ash-squall" || hazard.kind === "glass-storm"
         ? sampleWind(state.world.wind, state.elapsed, hazard.x).x
         : 0,
-    );
+    ));
     if (state.customLevel && hazard.kind === "thin-ice") {
       // Hosted thin ice: a pale slab over dark water with bold fractures and a hazard edge.
       const slabTop = state.world.floorY - 12;
@@ -6353,6 +7752,10 @@ function renderGame(
     }
     context.restore();
   }
+
+  if (state.laserMineNetwork?.mines.length) drawWorldLaserMines(context, state.laserMineNetwork,
+    laserMineWorldFor(state.world, state.brokenPillarIds, state.player.height), state.player.height,
+    assets.hunterProducedArsenal, !state.energyWeaponsLocked && state.phase !== "dead" && state.phase !== "finished", state.elapsed);
 
   const showTracks = state.player.maskOn || state.scanPulse > 0;
   if (showTracks || !reducedMotion) {
@@ -6454,11 +7857,10 @@ function renderGame(
     context.restore();
   }
 
-  const purgeActive =
-    state.bossMechanics.missionId === "volcano-bad-blood" &&
-    state.bossMechanics.purgeSeconds !== null &&
-    !state.bossMechanics.purgeResolved;
-  if (purgeActive) {
+  const purgeSeconds = state.bossMechanics.missionId === "volcano-bad-blood" && !state.bossMechanics.purgeResolved
+    ? state.bossMechanics.purgeSeconds
+    : null;
+  if (purgeSeconds !== null) {
     for (const consoleNode of state.purgeConsoleNodes) {
       context.save();
       context.translate(consoleNode.x, consoleNode.y);
@@ -6475,6 +7877,19 @@ function renderGame(
       );
       context.fillStyle = consoleNode.recovered ? "#79c99b" : "#ff594a";
       context.fillRect(-12, -22, 24, 6);
+      if (!consoleNode.recovered) {
+        const seconds = String(Math.max(0, Math.ceil(purgeSeconds))).padStart(2, "0");
+        if (assets.purgeGlyphAtlas) {
+          for (let index = 0; index < seconds.length; index++) {
+            context.drawImage(assets.purgeGlyphAtlas, Number(seconds[index]) * 52, 0, 52, 88,
+              index * 11 - seconds.length * 5.5, -13, 11, 20);
+          }
+        } else {
+          context.font = "700 13px monospace";
+          context.textAlign = "center";
+          context.fillText(seconds, 0, 2);
+        }
+      }
       context.font = "700 11px system-ui, sans-serif";
       context.textAlign = "center";
       context.fillText(
@@ -6554,6 +7969,9 @@ function renderGame(
   }
 
   if (state.phase === "extraction") {
+    drawHuntEffectV209(context, assets.huntEffectsV209.extraction,
+      reducedMotion ? 0.5 : (state.elapsed * 0.8) % 1,
+      state.world.extraction.x, state.world.floorY - 78, 156, reducedMotion ? 0.28 : 0.62);
     drawDropShipExtraction(context, state, mission, palette, assets);
   }
 
@@ -6562,8 +7980,18 @@ function renderGame(
     (state.phase === "trophy" || state.phase === "extraction")
   ) {
     const corpseImage = assets.enemyV8[state.boss.archetype] ?? bossSprite(mission, assets);
-    if (corpseImage) {
-      const corpseAlpha = state.phase === "trophy" ? 0.82 : 0.48;
+    const corpseAlpha = state.phase === "trophy" ? 0.82 : 0.48;
+    withVisionSignature(context, enemyVisionSignature(state.boss, state.elapsed, state.bossDefeatedAt), () => {
+    const originalSkull = state.customLevel?.skullAnalogueV6?.skullId;
+    if (originalSkull && drawTrophyWallCreatureV6(context, originalSkull,
+      state.boss.x, state.boss.y, state.boss.width, state.boss.height,
+      state.boss.facing < 0 ? -1 : 1, state.elapsed, "dead",
+      state.phase === "trophy" ? 0.82 : 0.48)) {
+      // Original full-body skeleton keeps the same collision and trophy position.
+    } else if (mission.id === "swamp-hydra" && assets.adultHydra) {
+      drawAdultHydra(context, assets.adultHydra, state.boss, state.elapsed,
+        adultHydraCue(state.boss, state.elapsed, 0, state.bossDefeatedAt), corpseAlpha, reducedMotion);
+    } else if (corpseImage) {
       if (ecologyV8EnemyForId(state.boss.archetype)) {
         drawEnemySheetFrame(
           context,
@@ -6593,6 +8021,16 @@ function renderGame(
         );
         context.restore();
       }
+    }
+    });
+  }
+
+  if (!reducedMotion && state.bossDefeatedAt !== null) {
+    const age = state.elapsed - state.bossDefeatedAt;
+    if (age >= 0 && age < 0.85) {
+      drawHuntEffectV209(context, assets.huntEffectsV209["mort-boss"], age / 0.85,
+        state.boss.x + state.boss.width / 2, state.boss.y + state.boss.height / 2,
+        Math.max(120, state.boss.height * 1.7), 0.85);
     }
   }
 
@@ -6668,7 +8106,8 @@ function renderGame(
       const startX = state.boss.x + state.boss.width * 0.52;
       const startY = state.boss.y + state.boss.height - 66;
       const trophyCarry =
-        solvePlayerRigFrame(state, state.player).anchors.trophyCarry;
+        appearance.userVariant ? solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.trophyCarry
+          : solvePlayerRigFrame(state, state.player).anchors.trophyCarry;
       const endX = trophyCarry.x + state.player.facing * 18;
       const endY = trophyCarry.y;
       const trophyX = startX + (endX - startX) * eased;
@@ -6747,7 +8186,24 @@ function renderGame(
     const alpha =
       telegraphAlpha *
       (enemy.boss ? Math.max(0.18, state.bossThermalVisibility) : 1);
-    if (image && sheetImage) {
+    const signature = enemyVisionSignature(enemy, state.elapsed);
+    if (enemy.boss) signature.mud = 1 - state.bossThermalVisibility;
+    withVisionSignature(context, signature, () => {
+    const skullStudy = state.customLevel?.skullAnalogueV6?.skullId;
+    if (skullStudy && drawTrophyWallCreatureV6(context, skullStudy,
+      enemy.x, enemy.y, enemy.width, enemy.height,
+      enemy.facing < 0 ? -1 : 1, state.elapsed,
+      !enemy.alive ? "dead" : enemy.telegraph > 0 ? "attack" :
+      enemy.hitFlash > 0 ? "injured" : enemyAnimationFrame(enemy, state.elapsed) % 3 === 0 ? "idle" : "stride",
+      alpha * (enemy.alive ? 1 : clamp(enemy.deathAnimation / 0.85, 0, 1)))) {
+      // Study creatures use original modular anatomy rather than a false
+      // photographically faithful film-prop body.
+    } else if (enemy.boss && mission.id === "swamp-hydra" && assets.adultHydra) {
+      const windup = mission.boss.attacks.find(attack => attack.id === enemy.pendingAttackId)?.telegraphMs ?? 0;
+      const cue = adultHydraCue(enemy, state.elapsed, windup / 1000, state.bossDefeatedAt);
+      drawAdultHydra(context, assets.adultHydra, enemy, state.elapsed, cue,
+        Math.max(0.18, state.bossThermalVisibility), reducedMotion);
+    } else if (image && sheetImage) {
       drawEnemySheetFrame(
         context,
         image,
@@ -6781,6 +8237,26 @@ function renderGame(
         enemy.facing,
       );
     }
+    });
+    if (enemy.boss && enemy.alive) {
+      const centerX = enemy.x + enemy.width / 2;
+      const centerY = enemy.y + enemy.height / 2;
+      const size = Math.max(95, enemy.height * 1.4);
+      if (enemy.telegraph > 0) {
+        const attack = mission.boss.attacks.find(entry => entry.id === enemy.pendingAttackId);
+        const duration = Math.max(0.12, (attack?.telegraphMs ?? 750) / 1000);
+        drawHuntEffectV209(context, assets.huntEffectsV209["annonce-attaque"],
+          reducedMotion ? 0.65 : 1 - enemy.telegraph / duration, centerX, centerY, size, 0.6 * alpha);
+      }
+      if (!reducedMotion && state.lastBossHitAtV209 !== undefined) {
+        const age = state.elapsed - state.lastBossHitAtV209;
+        if (age >= 0 && age < 0.32) {
+          drawHuntEffectV209(context, assets.huntEffectsV209.impact, age / 0.32,
+            centerX, centerY, size * 0.8, 0.78 * alpha);
+        }
+      }
+    }
+
     const decoy = enemy.boss ? state.bossMechanics.audioDecoy : undefined;
     if (enemy.alive && decoy?.target && decoy.untilSeconds > state.elapsed) {
       context.save();
@@ -6834,7 +8310,8 @@ function renderGame(
       )
     : null;
   const regularDropTrophyCarry =
-    solvePlayerRigFrame(state, state.player).anchors.trophyCarry;
+    appearance.userVariant ? solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.trophyCarry
+      : solvePlayerRigFrame(state, state.player).anchors.trophyCarry;
   for (const drop of state.regularTrophyDrops) {
     const source = trophyHarvestSourceForDrop(drop, state.enemies);
     if (!source) continue;
@@ -6945,23 +8422,11 @@ function renderGame(
   if (state.customLevel?.terrain?.primitives) {
     drawHuntTerrainPrimitivesFrontV1(context, state.customLevel.terrain.primitives, state.world.floorY, state.elapsed,
       reducedMotion, cameraX, cameraX + VIEW_WIDTH, state.player.x + state.player.width / 2, state.customTerrainV1?.footDepth ?? 0,
-      state.world.platforms);
+      state.world.platforms, state.customTerrainV1?.state ?? null);
   }
   for (const projectile of state.projectiles) {
-    context.save();
-    context.shadowColor = projectile.color;
-    context.shadowBlur = 14;
-    context.fillStyle = projectile.color;
-    context.beginPath();
-    context.arc(
-      projectile.x,
-      projectile.y,
-      projectile.radius,
-      0,
-      Math.PI * 2,
-    );
-    context.fill();
-    context.restore();
+    if ((projectile.launchDelaySeconds ?? 0) <= 0) withVisionSignature(context, { material: /plasma|energy/.test(projectile.weaponId ?? "") ? "plasma" : "metal" },
+      () => drawHunterProjectile(context, state, appearance, assets, projectile));
   }
   for (const particle of state.goreParticles) {
     const alpha = clamp(particle.life / particle.maxLife, 0, 1);
@@ -7004,14 +8469,59 @@ function renderGame(
   // Chasseur assemblé en couches indépendantes.
   if (state.phase !== "dead" && state.phase !== "finished") {
     drawCanopyNavigationMarkersV112(context, currentCanopyNavigationV112(state).markers);
+    drawPredatorLeapPreview(context, predatorLeapPreview(state), state.player.stamina);
   }
-  drawHuntCompanions(context, state, assets);
-  drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147);
-  const hunterAlpha = state.player.cloaked
-    ? cloakDisturbanceRemaining(state) > 0
-      ? HUNT_HONOR_CODE.cloakDisturbance.flickerAlpha + Math.sin(state.elapsed * 47) * 0.12
-      : 0.24 + Math.sin(state.elapsed * 8) * 0.07
-    : 1;
+  // V10 ORIGINAL captive in the real ship, not a fictional post-mission
+  // counter. The silhouette is a temporary technical marker, not 1:1 art.
+  for(const captive of state.boardingCaptivesV10 ?? []){
+    if (boardingNativePassengerStatusV13(state.boardingReturnV13, "captive", captive.id) === "embarked") continue;
+    if(captive.x+captive.width<state.cameraX-120||
+       captive.x>state.cameraX+VIEW_WIDTH+120)continue;
+    withVisionSignature(context, { material: captive.status === "dead" ? "corpse" :
+      captive.species === "yautja-prisoner" ? "yautja" : "fauna", alive: captive.status !== "dead" }, () => {
+    context.save();
+    const cx=captive.x+captive.width/2;
+    context.globalAlpha=captive.status==="dead" ? 0.35 : 1;
+    context.fillStyle=captive.status==="restrained"?"#c5b48e":
+      captive.status==="freed"?"#94cbb8":"#b95a50";
+    context.beginPath();
+    context.ellipse(cx,captive.y+18,15,17,0,0,Math.PI*2);
+    context.fill();
+    context.fillRect(cx-15,captive.y+36,30,captive.height-38);
+    if(captive.status==="restrained"){
+      context.strokeStyle="#d4aa6b";context.lineWidth=3;
+      context.strokeRect(captive.x-8,captive.y-8,captive.width+16,captive.height+16);
+      context.beginPath();context.moveTo(captive.x-8,captive.y-8);
+      context.lineTo(captive.x+captive.width+8,captive.y+captive.height+8);
+      context.moveTo(captive.x+captive.width+8,captive.y-8);
+      context.lineTo(captive.x-8,captive.y+captive.height+8);context.stroke();
+    }
+    context.font="bold 12px system-ui, sans-serif";
+    context.textAlign="center";context.fillStyle="#f1e7d0";
+    context.fillText(captive.name,cx,captive.y-22,210);
+    context.fillText(captive.status==="restrained"?"LIBÉRER · E":
+      captive.status==="freed"?"SUIS LE CHASSEUR":
+      captive.status==="downed"?"BLESSÉ": "INERTE",cx,captive.y-9,170);
+    context.restore();
+    });
+  }
+  withVisionSignature(context, { material: "yautja" }, () => drawHuntCompanions(context, state, assets));
+  withVisionSignature(context, { material: "fauna" }, () => drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147, assets.huntSupportV1 ?? {}));
+  const facePerformance = getHuntFacePerformance(state);
+  const cloakProfile = selectedYautjaCloakProfile(appearance);
+  facePerformance.cloakProfile = cloakProfile;
+  const cloakFrame = sampleYautjaCloakV267({
+    profile: cloakProfile, cloaked: state.player.cloaked,
+    changedAt: facePerformance.cloakAt, fromAmount: facePerformance.cloakFrom,
+    rupture: facePerformance.cloakRupture, now: state.elapsed, reduceMotion: reducedMotion,
+  });
+  const visibleCloakAmount = cloakDisturbanceRemaining(state) > 0
+    ? Math.min(cloakFrame.cloakAmount, clamp(1 - HUNT_HONOR_CODE.cloakDisturbance.flickerAlpha - Math.sin(state.elapsed * 47) * 0.12, 0, 1))
+    : cloakFrame.cloakAmount;
+  for (const scout of Object.values(state.player.weaponMechanics?.scoutsV1 ?? {})) {
+    if (scout) withVisionSignature(context, { material: HUNT_SCOUT_PROFILES_V1[scout.kind].technology ? "technology" : "fauna" },
+      () => drawHuntScoutV1(context, assets.huntSupportV1 ?? {}, scout));
+  }
   const boardingVisual = state.dropShip
     ? dropShipVisual(state.dropShip, state.world.extraction.x)
     : null;
@@ -7039,19 +8549,29 @@ function renderGame(
       context.rect(riderPoseV1.riderX - 600, riderPoseV1.clipY - 4000, 1200 + state.player.width, 4000);
       context.clip();
     }
-    drawHunterLayered(
-      context,
-      riderPoseV1 && seatedRiderV1 ? { ...state, player: { ...state.player, height: seatedRiderV1.baseHeight,
-        x: riderPoseV1.riderX, y: riderPoseV1.riderY } } : state,
-      loadout,
-      appearance,
-      assets,
-      hunterAlpha,
-      reducedMotion,
-      heavyWearV146,
-    );
+    const renderedHunterState = riderPoseV1 && seatedRiderV1
+      ? { ...state, player: { ...state.player, height: seatedRiderV1.baseHeight,
+        x: riderPoseV1.riderX, y: riderPoseV1.riderY } } : state;
+    const vision = effectiveVisionMode(getSessionVisionMode(state), state.player.maskOn);
+    compositeHunterCloak(unwrapVisionCanvasContext(context), {
+      bounds: { x: renderedHunterState.player.x - renderedHunterState.player.width * 1.15, y: renderedHunterState.player.y - renderedHunterState.player.height * .6,
+        width: renderedHunterState.player.width * 3.3, height: renderedHunterState.player.height * 1.85 },
+      profile: cloakProfile, amount: vision === "normal" ? visibleCloakAmount : 0, now: state.elapsed,
+      reduceMotion: reducedMotion, rupture: facePerformance.cloakRupture,
+      drawHunter(target) {
+        const spectral = createVisionCanvasContext(target, vision);
+        withVisionSignature(spectral, { material: "yautja", mud: 1 - state.mud.thermalVisibility }, () =>
+          drawHunterLayered(spectral, renderedHunterState, loadout, appearance, assets, 1, reducedMotion, heavyWearV146, undefined, state));
+      },
+    });
+    // A lens flash is emissive, including while the physical mask is camouflaged.
+    if (assets.hunterMask && visibleCloakAmount > 0) {
+      drawHuntMaskLenses(context, renderedHunterState, appearance, solvePlayerRigFrame(renderedHunterState), reducedMotion, visibleCloakAmount * .92, state);
+    }
     if (riderPoseV1) context.restore();
     drawAimAssist(context, state, loadout, appearance);
+    drawHuntFieldGadgetsV1(context, assets.huntSupportV1 ?? {}, state,
+      solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.handGrip);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
   if (!hunterInsideShip && meleePhaseLabel) {
@@ -7113,6 +8633,7 @@ function renderGame(
     );
     context.stroke();
   }
+  if (state.sanctumPulse) drawSanctumPulse(context, state.sanctumPulse, state.elapsed, reducedMotion);
   if (state.wristcompTrackPulse) {
     const survey = WRISTCOMP_SCAN.tracks;
     const radius = reducedMotion ? survey.range : (1 - state.wristcompTrackPulse / survey.pulseSeconds) * survey.range;
@@ -7168,6 +8689,8 @@ function renderGame(
   }
   context.restore();
 
+  // HUD labels and reticles retain their authored, accessible colours.
+  context = unwrapVisionCanvasContext(context);
   const fieldPin = state.wristcomp?.pin;
   if (fieldPin) {
     const x = fieldPin.x - cameraX;
@@ -7429,6 +8952,28 @@ function updateRevealEffects(state: GameState): void {
   );
 }
 
+function nativeFieldGadgetContextV1(state: GameState) {
+  const context = buildHuntFieldGadgetContextV1(state);
+  return { ...context, actor: { ...context.actor,
+    interrupted: context.actor.interrupted || !!state.riteMenuCorpseId || state.trophyExtracting ||
+      !!state.huntRites.carryingCorpseId || !!state.trophyVictory && !state.trophyVictory.complete ||
+      state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure" } };
+}
+
+/** Commits contact, charge and scene effects in the same live simulation tick. */
+function updateFieldGadgetsV1(state: GameState): void {
+  if (!state.fieldGadgetsV1 || state.paused || state.phase === "dead" || state.phase === "finished") return;
+  const context = nativeFieldGadgetContextV1(state);
+  const result = stepArsenalFieldGadgetsV1(state.arsenal, state.fieldGadgetsV1, context);
+  state.arsenal = result.arsenal;
+  state.fieldGadgetsV1 = result.fieldGadgets;
+  const applied = applyHuntFieldGadgetEventsV1(state, result.events);
+  if (applied.noiseEvents.length) state.noiseEvents.push(...applied.noiseEvents);
+  if (result.events.some(event => event.kind === "sampled")) queueSound(state, "scan");
+  if (result.events.some(event => event.kind === "cleaned")) queueSound(state, "weapon-switch");
+  if (result.message) announce(state, result.message, 2.4, "routine");
+}
+
 function activateGearSlot(
   state: GameState,
   slotIndex: 0 | 1,
@@ -7445,6 +8990,24 @@ function activateGearSlot(
         y: state.world.floorY - 18,
       };
   const slot = state.arsenal.slots[slotIndex];
+  if (isFieldGadgetV1(slot.gearId)) {
+    const context = nativeFieldGadgetContextV1(state);
+    const field = state.fieldGadgetsV1 ?? createFieldGadgetsV1(context.runId, context.missionId);
+    if (context.suspended) return;
+    const kind = slot.gearId === "wolf-trace-syringe" ? "sample" : "clean";
+    const trace = nearestHuntFieldGadgetTraceV1(context, kind);
+    if (!field.operation && !trace) {
+      announce(state, kind === "sample" ? "Approche une trace fraîche et visible, biomask actif." :
+        "Approche des restes accessibles ; récupère d’abord leur trophée.", 2.4);
+      return;
+    }
+    const result = commandFieldGadgetV1(field, field.operation ? { kind: "cancel" } : { kind, targetId: trace!.id },
+      { ...context, slots: [slot] });
+    state.fieldGadgetsV1 = result.state;
+    if (result.message) announce(state, result.message, 2.4);
+    return;
+  }
+  if (state.fieldGadgetsV1?.operation) state.fieldGadgetsV1 = { ...state.fieldGadgetsV1, operation: null };
   // A decoy uses the chosen point, including a point behind an Apex.
   const targetEnemy = slot.gearId === "audio-decoy"
     ? null
@@ -7693,7 +9256,7 @@ function updateHuntSignals(
     }
     activeHazardDamage += hazard.damagePerSecond;
     if (hazard.revealsCloak && player.cloaked) {
-      forceDecloak(state);
+      forceDecloak(state, /flash-flood|tidal-surge|rogue-wave/.test(hazard.kind) ? "water" : "damage");
       announce(state, "Le danger environnemental révèle le camouflage.", 1.8);
     }
     if (
@@ -7803,22 +9366,37 @@ function hurtPlayer(
   state: GameState,
   amount: number,
   mission: MissionDefinition,
+  incomingXOrPressure: number | boolean = false,
 ): void {
+  // The legacy boolean denotes continuous decompression; directional weapon hits supply a coordinate.
+  const continuousPressureV13 = incomingXOrPressure === true;
+  const incomingX = typeof incomingXOrPressure === "number" ? incomingXOrPressure : undefined;
   const player = state.player;
   if (
-    player.invulnerability > 0 ||
+    !Number.isFinite(amount) || amount <= 0 ||
+    (!continuousPressureV13 && player.invulnerability > 0) ||
     state.phase === "dead" ||
     trophyExtractionProtected(state)
   ) {
     return;
+  }
+  if (incomingX !== undefined && player.weaponMechanics?.shieldRemainingSeconds) {
+    const block = resolveWeaponShieldBlock(player.weaponMechanics, amount, player.energy,
+      player.x + player.width / 2, player.facing, incomingX);
+    player.weaponMechanics = block.state;
+    player.energy = block.energy;
+    amount = block.damage;
+    if (block.overloaded) announce(state, "Bouclier surchargé : garde rompue.", 1.5);
+    else if (block.blocked) queueSound(state, "slash");
+    if (amount <= 0) return;
   }
   const crackedV146 = heavyHitPieceV146(amount, player.maxHealth, state.heavyWearHitsV146?.length ?? 0,
     piece => armorWearPieceIsWornV172(piece, state.harvestArmorIdV112, player.maskOn));
   if (crackedV146) state.heavyWearHitsV146 = [...(state.heavyWearHitsV146 ?? []), crackedV146];
   player.health -= amount;
   if(state.huntRites?.carryingCorpseId)state.huntRites={...state.huntRites,carryingCorpseId:null};
-  player.invulnerability = 0.55;
-  forceDecloak(state);
+  if (!continuousPressureV13) player.invulnerability = 0.55;
+  forceDecloak(state, "damage");
   state.damageTaken += amount;
   if (state.trophyExtracting) {
     state.trophyExtracting = false;
@@ -7831,6 +9409,8 @@ function hurtPlayer(
   }
   announce(state, `Impact subi : -${Math.round(amount)} intégrité`, 1.4);
   queueSound(state, "hit");
+  triggerHuntFaceCue(state, "pain", state.elapsed);
+  queueSound(state, "yautja-pain");
   if (player.medicompTreatment) interruptPlayerMedicomp(state);
 
   if (player.health > 0) return;
@@ -7843,9 +9423,9 @@ function hurtPlayer(
     addHonor(
       state,
       "second-wind",
-      "Second Wind déclenché",
-      -10,
-      "violation",
+      "Soin d’urgence au médicomp",
+      0,
+      "objective",
     );
     announce(state, "SECOND WIND — le Medicomp te maintient dans la chasse.", 4);
     return;
@@ -7854,6 +9434,7 @@ function hurtPlayer(
   player.health = 0;
   delete player.medicompTreatment;
   state.phase = "dead";
+  hunterDeathVisionAtV269.set(state, state.elapsed);
   state.paused = true;
   forceDecloak(state);
   addHonor(state, "hunt-failed", `Défaite sur ${mission.planetName}`, -15, "violation");
@@ -8015,14 +9596,19 @@ function updateHuntRitesV77(state:GameState,delta:number):void {
   if(state.riteMenuCorpseId&&!huntRiteMenuSnapshotV77(state.huntRites,context.actor,state.riteMenuCorpseId,true,riteRuntimeOptionsV112(state))?.open)state.riteMenuCorpseId=null;
   updateCorpseDiscoveryV112(state);
 }
+/** Radio is part of these campaign factions' equipment, not a species sense. */
+function enemyUsesContactRadio(enemy: EnemyState): boolean {
+  const group = enemyCoordinationGroup(enemy.archetype, enemy.kind);
+  return enemy.kind !== "beast" && (group === "human" || group === "bad-blood" || group === "automaton");
+}
+
 function discoveryActorsV112(enemies:readonly EnemyState[]):DiscoveryActorV112[] {
   return enemies.map(enemy=>{
     const definition=ecologyV8EnemyForId(enemy.archetype);
-    const group=enemyCoordinationGroup(enemy.archetype,enemy.kind);
     return {id:enemy.id,kind:enemy.kind,factionId:enemy.factionId,
       x:enemy.x+enemy.width/2,y:enemy.y+enemy.height/2,
       alive:enemy.alive,active:enemy.active,boss:enemy.boss,
-      radio:enemy.kind!=="beast"&&(group==="human"||group==="bad-blood"||group==="automaton"),
+      radio:enemyUsesContactRadio(enemy),
       animalResponse:animalCorpseResponseV112(definition?definition.role+" "+definition.name:enemy.archetype)};
   });
 }
@@ -8086,6 +9672,16 @@ function riteDeathCellV77(image:HTMLImageElement) {
   }catch{/* Unavailable or opaque cell: the nonexplicit fallback remains visible. */}
   riteDeathCellsV77.set(image,result);return result;
 }
+function enemyVisionSignature(enemy: EnemyState, elapsed: number, defeatedAt?: number | null): VisionSignature {
+  const signature = inferVisionSignature(enemy.archetype);
+  if (ecologyV8EnemyForId(enemy.archetype)?.category === "flora") signature.material = "vegetation";
+  else if (signature.material === "terrain") signature.material = enemy.kind === "human" ? "human"
+    : enemy.kind === "yautja" ? "yautja" : "fauna";
+  signature.alive = enemy.alive;
+  if (!enemy.alive) signature.deadFor = Math.max(0, elapsed - (defeatedAt ?? enemy.riteDefeatedAt ?? elapsed - .85 + enemy.deathAnimation));
+  return signature;
+}
+
 function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState,assets:AssetBank):void {
   for(const support of carcassSupportsForWorldV112(state.world)){
     if(Math.abs(support.x-state.player.x)>520)continue;
@@ -8101,11 +9697,13 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
     const v8=ecologyV8EnemyForId(enemy.archetype),v7=enemyV7ForId(enemy.archetype);
     const image=v8?assets.enemyV8[v8.id]:v7?assets.enemyV7[v7.id]:null,cell=image?riteDeathCellV77(image):null;
     context.save();context.globalAlpha=.86;
+    withVisionSignature(context, enemyVisionSignature(enemy, state.elapsed, corpse.defeatedAt), () => {
     if(image&&cell){const sourceWidth=image.naturalWidth/6,scale=Math.min(enemy.width/cell.width,enemy.height/cell.height);
       context.drawImage(image,sourceWidth*5,0,sourceWidth,image.naturalHeight,
         corpse.x-cell.pivotX*scale,corpse.y-cell.pivotY*scale,sourceWidth*scale,image.naturalHeight*scale);
     }else{context.fillStyle='#24312ee6';context.strokeStyle='#879183';context.lineWidth=1;
       context.beginPath();context.ellipse(corpse.x,corpse.y-7,Math.max(15,enemy.width*.4),7,0,0,Math.PI*2);context.fill();context.stroke();}
+    });
     if(corpse.supportId&&corpse.hangingAt){
       context.strokeStyle='#d7c39c';context.lineWidth=2.5;context.beginPath();context.moveTo(corpse.hangingAt.x,corpse.hangingAt.y);
       context.lineTo(corpse.x,corpse.y-22);context.stroke();context.fillStyle='#f1dfbc';context.font='10px monospace';context.textAlign='center';
@@ -8131,18 +9729,45 @@ function drawHuntRiteCorpsesV77(context:CanvasRenderingContext2D,state:GameState
   }
 }
 
+function targetHydraHead(state: GameState, mission: MissionDefinition, head: HydraHead): boolean {
+  if (mission.id !== "swamp-hydra" || state.paused || state.player.health <= 0 || !state.boss.active || !state.boss.alive) return false;
+  const heads = state.boss.hydraHeads ?? initialHydraVitals(state.boss.health);
+  if (!heads[head]) return false;
+  state.boss.hydraHeads = { ...heads, target: head };
+  return true;
+}
+
 function damageEnemy(
   state: GameState,
   mission: MissionDefinition,
   enemy: EnemyState,
   amount: number,
-  source: "melee" | "weapon",
+  source: KillSourceV147,
+  attacker: "player" | "hound" | ExpeditionMemberId = source === "hound" ? "hound" : "player",
+  struckHead?: HydraHead,
 ): void {
   if (!enemy.alive || !enemy.active) return;
+  if (struckHead && enemy.boss && mission.id === "swamp-hydra" && !enemy.hydraHeads?.[struckHead]) return;
   const appliedAmount =
     amount * (enemy.boss ? state.bossVulnerabilityMultiplier : 1);
-  enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source);
-  enemy.health -= appliedAmount;
+  // Keep the existing tissue-damage balance for bites; attribution is a separate fact.
+  enemy.riteIntegrityLossV112=applyAnatomyDamageV112(enemy.riteIntegrityLossV112,appliedAmount,enemy.health,enemy.maxHealth,source === "hound" ? "weapon" : source);
+  if (enemy.boss && mission.id === "swamp-hydra") {
+    const previousHeads = enemy.hydraHeads ?? initialHydraVitals(enemy.health);
+    enemy.hydraHitHead = struckHead ?? previousHeads.target;
+    const heads = strikeHydraHead(struckHead ? { ...previousHeads, target: struckHead } : previousHeads, appliedAmount);
+    if (struckHead && heads[previousHeads.target] > 0) heads.target = previousHeads.target;
+    enemy.hydraHeads = heads;
+    if (enemy.weaponBleed?.targetPart && !heads[enemy.weaponBleed.targetPart]) delete enemy.weaponBleed;
+    enemy.health = heads.morsure + heads.feinte + heads.bile;
+    if (enemy.pendingAttackId && !hydraAttackAvailable(heads, enemy.pendingAttackId)) {
+      enemy.pendingAttackId = null;
+      enemy.telegraph = 0;
+    }
+  } else {
+    enemy.health -= appliedAmount;
+  }
+  if (enemy.boss && appliedAmount > 0) state.lastBossHitAtV209 = state.elapsed;
   if (enemy.boss && appliedAmount > 0) state.preyReengagedV1 = true;
   enemy.hitFlash = 0.12;
   spawnGore(state, enemy, "hit");
@@ -8166,10 +9791,13 @@ function damageEnemy(
 
   enemy.health = 0;
   enemy.alive = false;
+  delete enemy.weaponBleed;
+  const companion = expeditionMember(attacker);
   // Hunt code: an unarmed, disarmed or surrendered human is no prey — no honour,
   // no trophy (neither drop nor field rite), and a violation named for the tribunal.
   const defenselessKill = isDefenselessHumanV1(enemy, HUNT_HONOR_CODE);
   if(!enemy.boss&&!defenselessKill){enemy.riteDefeatedAt=state.elapsed;enemy.riteFallVelocity=0;
+    if(companion)enemy.riteClaimantV18=companion.id;
     const context=riteContextV77(state),proof=context.prey.find(p=>p.id===enemy.id);
     if(proof)state.huntRites=registerRitePreyV77(state.huntRites,proof,context).state;
   }
@@ -8178,7 +9806,18 @@ function damageEnemy(
       ? 0.85
       : 0;
   spawnGore(state, enemy, "kill");
+  if (companion && !enemy.boss) {
+    // The party cleared this threat, but the hunter did not make this kill.
+    // Keep a factual report through the existing checkpoint/result journal;
+    // no personal trophy, rite or kill statistic is inferred from that support.
+    state.supportKills += 1;
+    addHonor(state, `companion-kill-${enemy.id}`,
+      `${companion.name} a abattu ${riteSourceLabelV77(enemy.archetype)}.`, 0, "objective");
+    return;
+  }
   state.kills += 1;
+  const killHonor = killHonorV147({ enemyId: enemy.id, boss: enemy.boss,
+    targetName: mission.targetName, source: attacker === "hound" ? "hound" : source });
   if (enemy.boss) {
     // A real lethal hit overrides a pending escape. No stale flight warning,
     // imaginary escaped target or post-mort return is allowed.
@@ -8191,13 +9830,7 @@ function damageEnemy(
       mission,
       objectiveByKind(mission, "boss")?.id,
     );
-    addHonor(
-      state,
-      "boss-honorable-kill",
-      `Victoire sur ${mission.targetName}`,
-      source === "melee" ? 18 : 10,
-      source === "melee" ? "duel" : "honorable-kill",
-    );
+    addHonor(state, killHonor.id, killHonor.label, killHonor.value, killHonor.kind);
     announce(
       state,
       `${mission.targetName} est vaincu. Intégrité du trophée ${anatomyIntegrityV112(enemy.riteIntegrityLossV112)} %. Réclame le trophée avec [E].`,
@@ -8254,13 +9887,7 @@ function damageEnemy(
       });
     }
     state.supportKills += 1;
-    addHonor(
-      state,
-      `kill-${enemy.id}`,
-      source === "melee" ? "Mise à mort rapprochée" : "Proie neutralisée",
-      source === "melee" ? 3 : 1,
-      "honorable-kill",
-    );
+    addHonor(state, killHonor.id, killHonor.label, killHonor.value, killHonor.kind);
   }
 }
 
@@ -8269,25 +9896,21 @@ function playerMelee(
   mission: MissionDefinition,
   loadout: Loadout,
   inventory: PlayerInventory,
+  appearance?: HunterAppearance,
 ): void {
   const player = state.player;
   const activeWeaponId = equippedWeapon(
     loadout,
     player.activeWeaponSlot,
   ).id;
-  const meleeWeaponId: WeaponId =
-    activeWeaponId === "combistick" &&
-    player.weaponAmmo[player.activeWeaponSlot] > 0
-      ? "combistick"
-      : "wristblades";
+  const meleeWeaponId = hunterMeleeWeaponFor(activeWeaponId, player.weaponAmmo[player.activeWeaponSlot]);
   const meleeStats = effectiveWeaponStats(
     meleeWeaponId,
     inventory.weaponUpgrades[meleeWeaponId],
   );
-  const meleeAttack = resolveHunterWeaponAttack(
-    meleeWeaponId,
-    meleeStats,
-  );
+  const modelId = appearance ? selectedProducedArsenal(appearance, meleeWeaponId)?.id : undefined;
+  const meleeAttack = modelId ? resolveWeaponModelAttack(meleeWeaponId, meleeStats, 0, modelId)
+    : resolveHunterWeaponAttack(meleeWeaponId, meleeStats);
   const riposteTargetId = player.grounded && meleeWeaponId === "wristblades"
     ? player.melee.riposte?.targetId
     : undefined;
@@ -8311,6 +9934,8 @@ function playerMelee(
   );
   const attackProfile = {
     weaponId: meleeWeaponId,
+    ...(modelId ? { modelId, deploymentSeconds: weaponMeleeDeploymentSeconds(player.weaponMechanics,
+      resolveWeaponModelGameplay(meleeWeaponId, modelId)) } : {}),
     damage: meleeAttack.damage * armor.meleeDamageMultiplier,
     cooldownSeconds: meleeAttack.cooldownSeconds,
     reachPx: meleeAttack.meleeReachPx,
@@ -8328,6 +9953,12 @@ function playerMelee(
     ? requestHuntMeleeRiposte(player.melee, attackProfile, facing, riposteTarget.id)
     : requestHuntMeleeAttack(player.melee, attackProfile, facing);
   if (!request.accepted) return;
+  if (modelId) {
+    const mechanism = requestWeaponMechanismFire(player.weaponMechanics,
+      resolveWeaponModelGameplay(meleeWeaponId, modelId), -1, 0, true);
+    player.weaponMechanics = mechanism.state;
+    if (!mechanism.accepted) { announce(state, weaponMechanismMessage(mechanism.reason), 1.4); return; }
+  }
 
   disturbCloak(state, "melee");
   player.stamina = Math.max(0, player.stamina - staminaCost);
@@ -8393,25 +10024,21 @@ function playerMeleeTechnique(
   inventory: PlayerInventory,
   actionKind: HuntMeleeTechniqueKind,
   target: EnemyState | null,
+  appearance?: HunterAppearance,
 ): void {
   const player = state.player;
   const activeWeaponId = equippedWeapon(
     loadout,
     player.activeWeaponSlot,
   ).id;
-  const meleeWeaponId: WeaponId =
-    activeWeaponId === "combistick" &&
-    player.weaponAmmo[player.activeWeaponSlot] > 0
-      ? "combistick"
-      : "wristblades";
+  const meleeWeaponId = hunterMeleeWeaponFor(activeWeaponId, player.weaponAmmo[player.activeWeaponSlot]);
   const meleeStats = effectiveWeaponStats(
     meleeWeaponId,
     inventory.weaponUpgrades[meleeWeaponId],
   );
-  const meleeAttack = resolveHunterWeaponAttack(
-    meleeWeaponId,
-    meleeStats,
-  );
+  const modelId = appearance ? selectedProducedArsenal(appearance, meleeWeaponId)?.id : undefined;
+  const meleeAttack = modelId ? resolveWeaponModelAttack(meleeWeaponId, meleeStats, 0, modelId)
+    : resolveHunterWeaponAttack(meleeWeaponId, meleeStats);
   const armor = effectiveArmorStats(
     loadout.armorId,
     inventory.armorUpgrades[loadout.armorId],
@@ -8433,6 +10060,8 @@ function playerMeleeTechnique(
     player.melee,
     {
       weaponId: meleeWeaponId,
+      ...(modelId ? { modelId, deploymentSeconds: weaponMeleeDeploymentSeconds(player.weaponMechanics,
+        resolveWeaponModelGameplay(meleeWeaponId, modelId)) } : {}),
       damage: meleeAttack.damage * armor.meleeDamageMultiplier,
       cooldownSeconds: meleeAttack.cooldownSeconds,
       reachPx: meleeAttack.meleeReachPx,
@@ -8454,6 +10083,12 @@ function playerMeleeTechnique(
     },
   );
   if (!request.accepted) return;
+  if (modelId) {
+    const mechanism = requestWeaponMechanismFire(player.weaponMechanics,
+      resolveWeaponModelGameplay(meleeWeaponId, modelId), -1, 0, true);
+    player.weaponMechanics = mechanism.state;
+    if (!mechanism.accepted) { announce(state, weaponMechanismMessage(mechanism.reason), 1.4); return; }
+  }
 
   disturbCloak(state, "melee");
   player.stamina = Math.max(0, player.stamina - staminaCost);
@@ -8512,6 +10147,7 @@ function playerMeleeDodge(
   );
   state.player.velocityX = huntMeleeDodgeVelocity(request.state);
   state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
   announce(state, "Esquive de chasse.", 0.8, "routine");
 }
 
@@ -8603,6 +10239,7 @@ function updatePlayerMeleeCombat(
   }
 
   const playerCenterX = player.x + player.width / 2;
+  const activeContactCovers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
   const targets = [
     ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
     ...(state.boss.active && state.boss.alive ? [state.boss] : []),
@@ -8615,7 +10252,12 @@ function updatePlayerMeleeCombat(
           { x: playerCenterX, y: player.y + player.height / 2 },
           { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 },
           state.world.platforms,
-        ),
+        ) &&
+        calculateLineOfSightOcclusion(
+          { x: playerCenterX, y: player.y + player.height / 2 },
+          { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 },
+          activeContactCovers,
+        ) < 0.5,
     )
     .sort((left, right) => {
       const leftDistance = Math.abs(left.x + left.width / 2 - playerCenterX);
@@ -8631,7 +10273,15 @@ function updatePlayerMeleeCombat(
     const resolvedDamage = attack.isExecution
       ? Math.max(attack.damage, enemy.health)
       : attack.damage;
+    const healthBeforeContact = enemy.health;
+    const contactProfile = player.melee.profile;
     damageEnemy(state, mission, enemy, resolvedDamage, "melee");
+    if (enemy.alive && enemy.health < healthBeforeContact && !attack.isThrow && contactProfile) {
+      const targetPart = enemy.boss && mission.id === "swamp-hydra" ? enemy.hydraHitHead : undefined;
+      const bleeding = targetPart && !enemy.hydraHeads?.[targetPart] ? null :
+        applyWeaponBleed(enemy.weaponBleed, contactProfile.weaponId as WeaponId, contactProfile.modelId, targetPart);
+      if (bleeding) enemy.weaponBleed = bleeding;
+    }
     if (mission.id === ACHERON_VACUUM_MISSION && enemy.boss && enemy.alive) {
       const cues = activeAcheronCues(state);
       cues.contactedEnemy = enemy.id;
@@ -8656,13 +10306,17 @@ function updatePlayerMeleeCombat(
     enemy.hitFlash = Math.max(enemy.hitFlash, enemy.hitStunSeconds);
     enemy.telegraph = 0;
     enemy.pendingAttackId = null;
+    if (player.melee.profile?.weaponId === "whip" || player.melee.profile?.modelId) {
+      applyProducedWeaponImpactControl(state, enemy, player.melee.profile.weaponId as WeaponId,
+        player.melee.profile.modelId);
+    }
   }
   if (connected && attack.kind === "aerial") {
     player.velocityY = Math.min(player.velocityY, -285);
     player.aerialBoostUsed = false;
   }
   if (connected && attack.isExecution) {
-    announce(state, "Exécution accomplie : prise honorable confirmée.", 1.8);
+    announce(state, "Exécution accomplie : adversaire abattu.", 1.8);
   } else if (connected && attack.kind === "riposte") {
     announce(state, "Riposte des lames réussie.", 1.2, "routine");
   }
@@ -8684,6 +10338,7 @@ function stepEnemyMeleeHitReaction(
   delta: number,
   minimumX: number,
   maximumX: number,
+  world: WorldBlueprint,
 ): boolean {
   const hitStunSeconds = Number.isFinite(enemy.hitStunSeconds)
     ? Math.max(0, enemy.hitStunSeconds)
@@ -8712,13 +10367,6 @@ function stepEnemyMeleeHitReaction(
   }
 
   const reactionDelta = Math.max(0, delta);
-  enemy.x = clamp(
-    enemy.x + knockbackVelocityX * reactionDelta,
-    minimumX,
-    maximumX,
-  );
-  enemy.knockbackVelocityX =
-    knockbackVelocityX * Math.exp(-8.5 * reactionDelta);
   const verticalReaction = stepHuntMeleeVerticalReaction(
     {
       y: enemy.y,
@@ -8727,9 +10375,18 @@ function stepEnemyMeleeHitReaction(
     },
     reactionDelta,
   );
-  enemy.y = verticalReaction.state.y;
-  enemy.knockbackVelocityY = verticalReaction.state.velocityY;
-  enemy.knockbackRestY = verticalReaction.state.restY;
+  // A hit reaction returns before normal locomotion. Resolve the entire body
+  // here as well, so the force of a real strike cannot bypass solid geometry.
+  const moved = resolvePlatformMotion({ ...enemy, velocityX: knockbackVelocityX,
+    velocityY: verticalReaction.state.velocityY }, {
+    x: clamp(enemy.x + knockbackVelocityX * reactionDelta, minimumX, maximumX),
+    y: verticalReaction.state.y,
+  }, world.platforms, world.floorY);
+  enemy.x = moved.x;
+  enemy.y = moved.y;
+  enemy.knockbackVelocityX = moved.hitWall ? 0 : knockbackVelocityX * Math.exp(-8.5 * reactionDelta);
+  enemy.knockbackVelocityY = moved.velocityY;
+  enemy.knockbackRestY = moved.grounded ? moved.y : verticalReaction.state.restY;
   enemy.velocityX = enemy.knockbackVelocityX;
   enemy.hitStunSeconds = Math.max(0, hitStunSeconds - delta);
   enemy.telegraph = 0;
@@ -8746,6 +10403,7 @@ function playerWeapon(
   mission: MissionDefinition,
   loadout: Loadout,
   inventory: PlayerInventory,
+  appearance?: HunterAppearance,
 ): void {
   const player = state.player;
   const slotIndex = player.activeWeaponSlot;
@@ -8755,30 +10413,35 @@ function playerWeapon(
     inventory.weaponUpgrades[weaponDefinition.id],
   );
   if (state.phase === "dead" || state.phase === "finished") return;
-  if (weaponDefinition.id === "smart-disc") {
+  if (weaponDefinition.id === "smart-disc" || weaponDefinition.id === "grappling-hook") {
     const disc = state.projectiles.find(projectile =>
-      !projectile.hostile && projectile.life > 0 && projectile.weaponId === "smart-disc" &&
+      !projectile.hostile && projectile.life > 0 && projectile.weaponId === weaponDefinition.id &&
       projectile.recovery === "return" && projectile.weaponSlotIndex === slotIndex,
     );
     if (disc) {
       if (!disc.returning) {
         disc.returning = true;
         disc.outboundSeconds = 0;
-        announce(state, "Rappel du Smart Disc.", 1.2, "routine");
+        announce(state, weaponDefinition.id === "grappling-hook" ? "Rappel du grappin." : "Rappel du Smart Disc.", 1.2, "routine");
       }
       return;
     }
   }
   if (player.weaponCooldown > 0) return;
+  if (weapon.id === "wrist-cannon" && wristCannonActionBlocked(state)) return;
+  // Produced firearms require the same authored launch point as their visible model.
+  if ((weapon.id === "rifle" || weapon.id === "energy-rifle" || weapon.id === "spear-gun" || weapon.id === "wrist-cannon") &&
+    !producedArsenalVisualFor(appearance ?? {}, weapon.id)?.muzzle) return;
   if (weaponDefinition.attackType === "melee") {
-    playerMelee(state, mission, loadout, inventory);
+    playerMelee(state, mission, loadout, inventory, appearance);
     return;
   }
-  const attack = resolveHunterWeaponAttack(
-    weapon.id,
-    weapon,
-    player.weaponChargeSeconds,
-  );
+  const modelId = selectedProducedArsenal(appearance ?? {}, weapon.id)?.id;
+  if (weapon.id === "laser-mine" && (state.paused || state.player.health <= 0 || wristCannonActionBlocked(state) ||
+    !modelId || !nativeLaserMineAsset(modelId))) return;
+  const profile = resolveWeaponModelGameplay(weapon.id, modelId);
+  const attack = resolveWeaponModelAttack(weapon.id, weapon, player.weaponChargeSeconds, modelId);
+  if (profile.mechanism === "sonic" && wristCannonActionBlocked(state)) return;
   if (state.energyWeaponsLocked && attack.energyCost > 0) {
     announce(
       state,
@@ -8801,37 +10464,128 @@ function playerWeapon(
     announce(state, "Munitions épuisées.", 1.5);
     return;
   }
+  if (profile.mechanism === "stabilizer" && !loadout.weaponIds.includes("plasma-caster")) {
+    announce(state, "Équipe un canon d’épaule avec ce bras articulé.", 1.5);
+    return;
+  }
+  const mineFrame = weapon.id === "laser-mine" ? solvePlayerRigFrame(state, player,
+    player.aiming ? player.aimAngle : undefined, undefined, appearance) : null;
+  const mineLaunch = mineFrame ? requestLaserMineThrow(state.laserMineNetwork, {
+    origin: hunterWeaponProjectileOrigin(mineFrame, "laser-mine", player.aimAngle, appearance)!,
+    angle: player.aimAngle, speed: attack.projectileSpeedPx, slot: slotIndex,
+    damage: attack.damage, ammo: player.weaponAmmo[slotIndex],
+  }, laserMineWorldFor(state.world, state.brokenPillarIds, player.height)) : null;
+  if (mineLaunch && !mineLaunch.accepted) {
+    announce(state, mineLaunch.reason === "empty" ? "Cinq mines au maximum. Récupère une mine posée à proximité."
+      : "Lancer bloqué par la surface : dégage la main avant de poser la mine.", 2);
+    return;
+  }
+  const scoutWorld = profile.mechanism === "recon" ? huntScoutWorldV1(state) : null;
+  const scoutKind = isHuntScoutKindV1(profile.modelId) ? profile.modelId : null;
+  if (profile.mechanism === "recon" && state.supportLeaseV2 &&
+      (state.supportLeaseV2.kind !== scoutKind || !scoutKind || !player.weaponMechanics?.scoutsV1?.[scoutKind])) {
+    announce(state, "Aucun soutien de ce modèle n’a été préparé pour cette sortie. Rejoins la volière ou la baie de reconnaissance.", 2.8);
+    return;
+  }
+  const scoutDeployment = scoutWorld && scoutKind ? commandHuntScoutV1(
+    player.weaponMechanics?.scoutsV1?.[scoutKind] ?? createHuntScoutV1(scoutKind, scoutWorld.owner),
+    { type: "deploy" }, scoutWorld) : null;
+  if (profile.mechanism === "recon" && !scoutDeployment?.accepted) {
+    announce(state, huntScoutCommandMessageV1(scoutDeployment?.reason ?? "invalid-order"), 1.8);
+    return;
+  }
+  const mechanism = requestWeaponMechanismFire(player.weaponMechanics, profile,
+    player.weaponAmmo[slotIndex], attack.chargeRatio);
+  player.weaponMechanics = mechanism.state;
+  if (!mechanism.accepted) {
+    player.weaponChargeSeconds = 0;
+    announce(state, weaponMechanismMessage(mechanism.reason), 1.5);
+    return;
+  }
 
   disturbCloak(state, weaponDefinition.id);
   player.weaponCooldown = attack.cooldownSeconds;
   player.weaponChargeSeconds = 0;
+  if (weapon.id === "wrist-cannon" || profile.mechanism === "sonic") player.wristCannonFirePoseSeconds = 0.18;
   player.energy = Math.max(0, player.energy - attack.energyCost);
   player.stamina = Math.max(0, player.stamina - attack.staminaCost);
   if (attack.ammoCost > 0) player.weaponAmmo[slotIndex] -= 1;
+  if (mineLaunch?.accepted) {
+    state.laserMineNetwork = mineLaunch.state;
+    state.playerUsedRangedWeapon = true; state.playerUsedEnergyWeapon = true;
+    emitNoise(state, "weapon", attack.noiseLoudness, attack.noiseRadius, mineFrame!.anchors.handGrip);
+    queueSound(state, "weapon-switch");
+    announce(state, "Mine lancée : ancrage puis armement. Deux mines reliées activent le réseau laser.", 2.4);
+    return;
+  }
+  if (["targeting", "sonic", "shield", "stabilizer", "recon"].includes(profile.mechanism)) {
+    if (profile.mechanism === "recon") {
+      if (scoutDeployment?.accepted && scoutKind) {
+        player.weaponMechanics.scoutsV1 = { ...player.weaponMechanics.scoutsV1, [scoutKind]: scoutDeployment.state };
+        player.weaponMechanics.droneModelId = null;
+        player.weaponMechanics.droneRemainingSeconds = 0;
+        player.weaponMechanics.dronePulseRemainingSeconds = 0;
+        announce(state, HUNT_SCOUT_PROFILES_V1[scoutKind].label + " déployé. Ordres de reconnaissance disponibles.", 2);
+      }
+    } else if (profile.mechanism === "shield") {
+      player.weaponMechanics.shieldModelId = profile.modelId;
+      player.weaponMechanics.shieldRemainingSeconds = 1.4;
+      announce(state, "Bouclier déployé : garde frontale, absorption contre énergie.", 1.5);
+    } else if (profile.mechanism === "stabilizer") {
+      player.weaponMechanics.stabilizerModelId = profile.modelId;
+      player.weaponMechanics.stabilizerRemainingSeconds = 8;
+      announce(state, "Bras stabilisé : sélectionne le plasmacaster. Visée assistée pendant huit secondes.", 2);
+    } else {
+      const centerOrigin = { x: player.x + player.width / 2, y: player.y + player.height * 0.4 };
+      const origin = profile.mechanism === "sonic" ? hunterWeaponProjectileOrigin(
+        solvePlayerRigFrame(state, player, undefined, wristCannonAimAngle(state), appearance), weapon.id,
+        wristCannonAimAngle(state), appearance) ?? centerOrigin : centerOrigin;
+      const targets = [...state.enemies, state.boss].filter(enemy => enemy.active && enemy.alive)
+        .map(enemy => ({ enemy, center: { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 } }))
+        .filter(({ center }) => weaponSonicConeContains(origin, center, player.aimAngle, attack.rangePx,
+          profile.mechanism === "targeting" ? Math.PI / 3 : Math.PI / 5) &&
+          !huntStructuralBarrierV94(origin, center, state.world.platforms) &&
+          calculateLineOfSightOcclusion(origin, center, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id))) < 0.5)
+        .sort((a, b) => distance(origin, a.center) - distance(origin, b.center)).slice(0, attack.maxTargetHits);
+      for (const { enemy } of targets) {
+        if (profile.mechanism === "sonic") {
+          damageEnemy(state, mission, enemy, attack.damage, "weapon");
+          applyProducedWeaponImpactControl(state, enemy, weapon.id, modelId);
+        } else enemy.scanned = true;
+      }
+      state.scanPulse = profile.mechanism === "sonic" ? 0.35 : 0.55;
+      announce(state, profile.mechanism === "sonic" ? `Onde sonique : ${targets.length} cible(s) touchée(s).`
+        : `Repérage du gantelet : ${targets.length} signature(s) relevée(s).`, 1.5);
+      emitNoise(state, "weapon", attack.noiseLoudness, attack.noiseRadius, origin);
+    }
+    queueSound(state, profile.mechanism === "sonic" ? "plasma" : profile.mechanism === "targeting" ? "scan" : "weapon-switch");
+    return;
+  }
   const speed = Math.max(420, attack.projectileSpeedPx);
+  const nativeBowMuzzle = weapon.id === "yautja-bow" && !!producedArsenalVisualFor(appearance ?? {}, weapon.id)?.muzzle;
   const rigFrame = solvePlayerRigFrame(
     state,
     player,
-    weapon.id === "yautja-bow" ? player.aimAngle : undefined,
+    weapon.id === "yautja-bow" && !nativeBowMuzzle || (hunterWeaponUsesHandAim(weapon.id) && player.aiming)
+      ? player.aimAngle : undefined,
+    hunterWeaponUsesWristAim(weapon.id) ? wristCannonAimAngle(state) : undefined,
   );
-  const projectileOrigin =
-    weapon.id === "plasma-caster"
-      ? rigFrame.anchors.muzzle
-      : rigFrame.anchors.handGrip;
+  const projectileOrigin = hunterWeaponProjectileOrigin(rigFrame, weapon.id,
+    player.aiming || hunterWeaponUsesWristAim(weapon.id) ? player.aimAngle : undefined, appearance)!;
   const plasmaLock = weapon.id === "plasma-caster" && player.aiming && player.maskOn
     ? state.plasmaLock
     : null;
   const angle = plasmaLock?.progress === 1
     ? Math.atan2(plasmaLock.point.y - projectileOrigin.y, plasmaLock.point.x - projectileOrigin.x)
     : player.aimAngle;
-  state.projectiles.push({
+  for (let burstIndex = 0; burstIndex < profile.burstCount; burstIndex += 1) state.projectiles.push({
     id: state.nextProjectileId++,
     x: projectileOrigin.x,
     y: projectileOrigin.y,
     velocityX: Math.cos(angle) * speed,
-    velocityY: Math.sin(angle) * speed + (weapon.id === "yautja-bow" ? -15 : 0),
+    velocityY: Math.sin(angle) * speed + (weapon.id === "yautja-bow" && !nativeBowMuzzle ? -15 : 0),
     radius: attack.projectileRadius,
-    damage: attack.damage,
+    damage: attack.damage / profile.burstCount,
     hostile: false,
     // V146 lights: the player's plasma colour, else the weapon's authored colour.
     color: weapon.id === "plasma-caster" && state.plasmaColorV146 ? state.plasmaColorV146 : weaponDefinition.color,
@@ -8841,6 +10595,8 @@ function playerWeapon(
         : Math.max(0.8, attack.rangePx / Math.max(1, speed)),
     source: "weapon",
     weaponId: weapon.id,
+    ...(modelId ? { weaponModelId: modelId } : {}),
+    ...(burstIndex > 0 ? { launchDelaySeconds: burstIndex * profile.burstIntervalSeconds } : {}),
     coverGraceSeconds: 0.14,
     weaponSlotIndex: slotIndex,
     maximumAmmo: weapon.ammo ?? undefined,
@@ -8858,7 +10614,7 @@ function playerWeapon(
   });
   queueSound(
     state,
-    weapon.id === "plasma-caster" ? "plasma" : "weapon-switch",
+    attack.energyCost > 0 ? "plasma" : "weapon-switch",
   );
   state.playerUsedRangedWeapon = true;
   state.playerUsedEnergyWeapon = attack.energyCost > 0;
@@ -8877,11 +10633,13 @@ function playerWeapon(
       state,
       weapon.id === "plasma-caster"
         ? "Plasmacaster : charge maximale."
+        : weapon.id === "energy-rifle"
+          ? "Fusil énergétique : charge maximale."
         : "Arc Yautja : tension maximale.",
       1.2,
     );
-    if (state.screenShakeEnabled && weapon.id === "plasma-caster") {
-      state.screenShake = Math.max(state.screenShake, 6);
+    if (state.screenShakeEnabled && attack.energyCost > 0) {
+      state.screenShake = Math.max(state.screenShake, (player.weaponMechanics.stabilizerRemainingSeconds > 0 ? 3 : 6));
     }
   }
 }
@@ -9211,7 +10969,7 @@ function finishTrophyExtraction(
   state.trophyCarried = true;
   state.trophyRitual = null;
   state.trophyVictory = createTrophyVictory();
-  state.dropShip = createDropShipArrival();
+  state.dropShip = state.customLevel?.id.startsWith("ship-boarding-") ? null : createDropShipArrival();
   state.trophyClaim = {
     id: uniqueTrophyClaimId(state, mission),
     definitionId: mission.trophy.id,
@@ -9249,6 +11007,12 @@ function finishTrophyExtraction(
  * a successful Apex hunt.
  */
 function orderHuntRetreatV1(state: GameState): string | null {
+  // A ship already being boarded has an explicitly authored reverse route
+  // back to its original airlock; spawning a planetary drop ship *inside*
+  // an enemy hull would violate both geometry and cultural continuity.
+  if (state.customLevel?.id.startsWith("ship-boarding-")) {
+    return "À bord d'une coque ennemie, choisis le repli par les coursives vers ton sas d'amarrage.";
+  }
   const refusal = huntRetreatRefusalV1({
     phase: state.phase,
     health: state.player.health,
@@ -9276,6 +11040,19 @@ function interact(
   state: GameState,
   mission: MissionDefinition,
 ): void {
+  if (state.boardingCaptivesV10?.length) {
+    const freed=freeBoardingCaptiveV10(state.boardingCaptivesV10,
+      state.player,state.world);
+    if(freed){
+      const actor=state.boardingCaptivesV10.find(c=>c.id===freed);
+      announce(state,(actor?.name ?? "Captif")+" libéré de ses entraves. Accompagne-le jusqu'au sas.",4,"narrative");
+      queueSound(state,"field-secure");
+      return;
+    }
+  }
+  // The return console, valve and hatch own this interaction. Weapon, cloak,
+  // movement and all combat controls still use the same native input hub.
+  if (state.boardingReturnV13?.phase === "return") return;
   syncSecondaryTrophyAnchorsV111(state);
   if (!state.customLevel && isExplorationMission(mission.id) && !state.trophyExtracting) {
     const interaction = interactWithExplorationRegion(mission.id, state.exploration, state.player);
@@ -9420,6 +11197,14 @@ function interact(
       announce(state, "Rejoins le sol au pied de la balise avant d’embarquer.", 2.6);
       return;
     }
+    if (state.customLevel?.id.startsWith("ship-boarding-")) {
+      // Fin de l'aller : l'équipe reste physiquement sur cette coque.
+      // L'extraction du groupe aura lieu dans l'instance de retour, et non
+      // dans un faisceau de dropship sur un pont hostile.
+      state.boardingExitRequestedV6 = true;
+      announce(state, "Objectif rempli. Le sas de retour s'ouvre par les coursives.", 3, "tactical");
+      return;
+    }
     state.dropShip ??= createDropShipArrival();
     const missing = state.insertion ? missingHuntCompanions(state.insertion, state.world) : [];
     if (missing.length) {
@@ -9427,6 +11212,7 @@ function interact(
         'Rassemble-les à la balise, stabilise un blessé à portée, ou choisis « Extraire sans lui » dans les ordres.', 5);
       return;
     }
+    if (!requestHuntSupportExitV2(state, "extraction")) return;
     const shipStep = stepDropShip(state.dropShip, {
       deltaSeconds: 0,
       playerAtBeacon: true,
@@ -9453,6 +11239,7 @@ function interact(
     announce(state, result.message, 5, result.ok ? "narrative" : "routine");
     return;
   }
+  if (recoverPlayerLaserMine(state)) return;
   announce(state, "Rien à activer à portée.", 1.4, "routine");
 }
 
@@ -9532,6 +11319,7 @@ function updateObjectiveFlow(
         "La dépouille non récupérée est retrouvée. Rejoins-la pour le rite du trophée.", 5, "narrative");
       return;
     }
+    if (mission.id === "swamp-hydra") state.boss.hydraSurface = { kind: "emergence", at: state.elapsed };
     announce(
       state,
       state.customLevel ? `Cible détectée : ${mission.boss.name}.` : `Cible Apex détectée : ${mission.boss.name}.`,
@@ -9545,12 +11333,19 @@ function selectWeaponSlot(
   state: GameState,
   loadout: Loadout,
   slotIndex: 0 | 1,
+  appearance?: HunterAppearance,
 ): void {
   if (state.player.activeWeaponSlot === slotIndex) return;
+  if (state.fieldGadgetsV1?.operation) state.fieldGadgetsV1 = { ...state.fieldGadgetsV1, operation: null };
   state.plasmaLock = null;
   state.player.activeWeaponSlot = slotIndex;
   state.player.weaponChargeSeconds = 0;
   const weapon = equippedWeapon(loadout, slotIndex);
+  if (state.player.weaponMechanics) {
+    const modelId = selectedProducedArsenal(appearance ?? {}, weapon.id)?.id;
+    state.player.weaponMechanics = selectWeaponMechanism(state.player.weaponMechanics,
+      resolveWeaponModelGameplay(weapon.id, modelId), state.player.weaponAmmo[slotIndex]);
+  }
   queueSound(state, "weapon-switch");
   announce(state, `${weapon.name} sélectionné.`, 1.2, "routine");
 }
@@ -9570,6 +11365,7 @@ function updateAimState(
     player.activeWeaponSlot,
   ).id;
   const plasmaSelected = activeWeaponId === "plasma-caster";
+  const energySelected = WEAPON_BY_ID[activeWeaponId].energyCost > 0;
   const plasmaBlocked = state.trophyExtracting ||
     Boolean(state.trophyVictory && !state.trophyVictory.complete) ||
     state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure" ||
@@ -9579,9 +11375,9 @@ function updateAimState(
   const plasmaAiming = player.aiming && plasmaSelected && !plasmaBlocked;
   if (
     player.aiming &&
-    (!plasmaSelected || (plasmaAiming && !state.energyWeaponsLocked)) &&
+    (!energySelected || (!plasmaBlocked && !state.energyWeaponsLocked)) &&
     player.weaponCooldown <= 0 &&
-    (activeWeaponId === "plasma-caster" || activeWeaponId === "yautja-bow")
+    hunterWeaponChargeRatio(activeWeaponId, 2) > 0
   ) {
     player.weaponChargeSeconds = Math.min(
       2,
@@ -9597,13 +11393,17 @@ function updateAimState(
   const frame = solvePlayerRigFrame(
     state,
     player,
-    handWeaponId === "yautja-bow" && player.aiming
+    handWeaponId && hunterWeaponUsesHandAim(handWeaponId) && player.aiming
       ? player.aimAngle
       : undefined,
+    hunterWeaponUsesWristAim(activeWeaponId) ? wristCannonAimAngle(state) : undefined,
+    appearance,
   );
-  const origin = handWeaponId
-    ? frame.anchors.handGrip
-    : frame.anchors.muzzle;
+  const origin = hunterWeaponUsesWristAim(activeWeaponId)
+    ? hunterWeaponProjectileOrigin(frame, activeWeaponId, wristCannonAimAngle(state), appearance) ?? frame.anchors.handGrip
+    : handWeaponId
+    ? hunterWeaponProjectileOrigin(frame, handWeaponId, player.aiming ? player.aimAngle : undefined, appearance) ?? frame.anchors.handGrip
+    : hunterWeaponProjectileOrigin(frame, activeWeaponId, player.aiming ? player.aimAngle : undefined, appearance) ?? frame.anchors.muzzle;
   const targets = [
     ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
     ...(state.boss.active && state.boss.alive ? [state.boss] : []),
@@ -9625,13 +11425,13 @@ function updateAimState(
 
   if (plasmaAiming) {
     const weapon = effectiveWeaponStats("plasma-caster", inventory.weaponUpgrades["plasma-caster"]);
-    state.plasmaLock = player.maskOn && appearance.biomaskId && !state.energyWeaponsLocked
+    state.plasmaLock = player.maskOn && hunterInitialMaskState(appearance) && !state.energyWeaponsLocked
       ? stepHuntPlasmaLock(state.plasmaLock, {
           origin,
           aimPoint,
           maximumRange: weapon.rangePx,
           targets: state.bossThermalVisibility >= 0.3 ? targets : targets.filter(enemy => !enemy.boss),
-          deltaSeconds: delta,
+          deltaSeconds: delta * ((player.weaponMechanics?.stabilizerRemainingSeconds ?? 0) > 0 ? 1.4 : 1),
           isBlocked: (from, to) => huntStructuralBarrierV94(from, to, state.world.platforms) ||
             state.world.covers.some(cover => !state.brokenPillarIds.has(cover.id) &&
               sweptProjectileImpactTime(from, to, 0, cover) !== null),
@@ -9669,6 +11469,12 @@ function updateAimState(
     player.facing = dx >= 0 ? 1 : -1;
   }
   player.aimAngle = Math.atan2(dy, dx);
+  const activeVisual = producedArsenalVisualFor(appearance, activeWeaponId);
+  if (player.aiming && (activeWeaponId === "rifle" || activeWeaponId === "energy-rifle" || activeWeaponId === "spear-gun"
+    || (activeWeaponId === "plasma-caster" || activeWeaponId === "yautja-bow" || hunterWeaponUsesWristAim(activeWeaponId) ||
+      activeVisual?.registration.anchor === "shoulder-cannon") && !!activeVisual?.muzzle)) {
+    player.aimAngle = solveProducedWeaponAim(state, activeWeaponId, appearance);
+  }
 }
 
 function updateHunterRig(player: PlayerState, delta: number, extracting: boolean, scanning = false): void {
@@ -9687,6 +11493,16 @@ function updateHunterRig(player: PlayerState, delta: number, extracting: boolean
   const dreads = stepHunterDreadsV63({ angles: player.dreadAngles, velocities: player.dreadVelocities }, delta, player.velocityX * player.facing, player.velocityY);
   player.dreadAngles = dreads.angles;
   player.dreadVelocities = dreads.velocities;
+}
+
+function currentPredatorLeapWorld(state: GameState): PredatorLeapWorld {
+  return {
+    platforms: state.world.platforms, floorY: state.world.floorY, minY: state.world.minY ?? 0,
+    minX: 0, maxX: !state.boss.active && state.phase !== "extraction"
+      ? Math.min(state.world.width - state.player.width, state.world.bossArena.x - 90)
+      : state.world.width - state.player.width,
+    gravity: GRAVITY,
+  };
 }
 
 /** Apply one decision from the shared jump controller to the live actor. */
@@ -9745,6 +11561,148 @@ function updatePlayerJump(state: GameState, input: InputHub, delta: number, acti
   }), moveRight === moveLeft ? player.facing : moveRight ? 1 : -1, holdTransferGrip);
 }
 
+/** Scout sensors and flight use the same visible solid geometry as the hunt. */
+function huntScoutWorldV1(state: GameState): HuntScoutWorldV1 {
+  const player = state.player;
+  return {
+    owner: { x: player.x + player.width / 2, y: player.y + player.height * 0.22, facing: player.facing },
+    ownerAlive: player.health > 0 && state.phase !== "dead" && state.phase !== "finished",
+    signalJammed: state.energyWeaponsLocked,
+    targets: [...state.enemies, state.boss].filter(enemy => enemy.active && enemy.alive)
+      .map(enemy => ({ id: enemy.id, x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2, alive: true })),
+    obstacles: [...state.world.platforms.filter(platform => platform.collision === "solid"),
+      ...state.world.covers.filter(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id))]
+      .map(rect => ({ x: rect.x, y: rect.y, width: rect.width, height: rect.height })),
+    groundY: state.world.floorY,
+    bounds: { minX: 0, maxX: state.world.width, minY: -1200, maxY: state.world.floorY },
+  };
+}
+
+function selectedHuntScoutKindV1(appearance: HunterAppearance): HuntScoutKindV1 | null {
+  const model = selectedProducedArsenal(appearance, "recon-drone")?.id;
+  return isHuntScoutKindV1(model) ? model : null;
+}
+
+/** The stable sortie owner is independent of the renewed browser session ID. */
+function fieldSupplyCheckpointMatchesV3(state: Pick<GameState, "fieldSupplyFlightV3">, checkpoint: MissionCheckpointPayload): boolean {
+  if (!state.fieldSupplyFlightV3) return checkpoint.fieldSupplyFlightV3 === undefined;
+  return !!checkpoint.fieldSupplyFlightV3 && isFieldSupplyFlightV3(checkpoint.fieldSupplyFlightV3) &&
+    sameFieldSupplyFlightV3(state.fieldSupplyFlightV3, checkpoint.fieldSupplyFlightV3) &&
+    !!fieldSupplyReportFromArsenalV3(state.fieldSupplyFlightV3, checkpoint.arsenal, "abandoned");
+}
+function huntSupportCheckpointMatchesV2(state: Pick<GameState, "supportLeaseV2">, checkpoint: MissionCheckpointPayload): boolean {
+  if (!state.supportLeaseV2) return checkpoint.supportLeaseV2 === undefined;
+  return !!checkpoint.supportLeaseV2 && sameHuntSupportSortieLeaseV2(state.supportLeaseV2, checkpoint.supportLeaseV2) &&
+    isHuntSupportFlightConfigurationV2({ version: 2, lease: checkpoint.supportLeaseV2, scoutsV1: checkpoint.player.weaponMechanics?.scoutsV1 },
+      state.supportLeaseV2.ownerCreatedAt, state.supportLeaseV2.missionId);
+}
+function huntSupportReportV2(state: GameState, outcome: HuntSupportSortieReportV2["outcome"]): HuntSupportSortieReportV2 | undefined {
+  if (!state.supportLeaseV2) return undefined;
+  const kind = state.supportLeaseV2.kind, scout = kind ? state.player.weaponMechanics?.scoutsV1?.[kind] : null;
+  return { lease: { ...state.supportLeaseV2 }, outcome, scout: scout ? cloneHuntScoutV1(scout) : null };
+}
+function supportRetryPayloadV2(state: GameState, insertionCheckpoint: MissionCheckpointPayload): HuntPersistencePayload | null {
+  if (!state.supportLeaseV2 && !state.fieldSupplyFlightV3) return null;
+  const retry = state.lastCheckpoint ?? insertionCheckpoint;
+  if (!huntSupportCheckpointMatchesV2(state, retry) || !fieldSupplyCheckpointMatchesV3(state, retry)) return null;
+  const serialized = serializeActiveHuntCheckpoint(retry, state.lastCheckpoint ? state.nextCheckpointIndex : 0);
+  return serialized ? { snapshot: serialized, retryCheckpoint: serialized, elapsed: retry.elapsed } : null;
+}
+function requestHuntSupportExitV2(state: GameState, intent: "extraction" | "abandon"): boolean {
+  const kind = state.supportLeaseV2?.kind;
+  if (!kind || !HUNT_SCOUT_PROFILES_V1[kind].reusable) return true;
+  const scout = state.player.weaponMechanics?.scoutsV1?.[kind];
+  if (scout?.phase === "docked") return true;
+  if (state.supportExitConfirmedV2?.kind === kind && state.supportExitConfirmedV2.deploymentSerial === (scout?.deploymentSerial ?? -1)) return true;
+  state.supportExitPromptV2 = { intent, label: HUNT_SCOUT_PROFILES_V1[kind].label };
+  state.paused = true;
+  return false;
+}
+function confirmHuntSupportExitV2(state: GameState, accept: boolean): "extraction" | "abandon" | null {
+  const prompt = state.supportExitPromptV2;
+  if (!prompt) return null;
+  const kind = state.supportLeaseV2?.kind;
+  state.supportExitConfirmedV2 = accept && kind ? { kind, deploymentSerial: state.player.weaponMechanics?.scoutsV1?.[kind]?.deploymentSerial ?? -1 } : null;
+  state.supportExitPromptV2 = null;
+  state.paused = state.phase === "dead" || state.phase === "finished";
+  return accept ? prompt.intent : null;
+}
+
+/** Commands are consumed by the simulation, never executed from a React render. */
+function issueHuntScoutCommandV1(state: GameState, mission: MissionDefinition, loadout: Loadout,
+  inventory: PlayerInventory, appearance: HunterAppearance,
+  request: { kind: HuntScoutKindV1; command: HuntScoutCommandV1 }): void {
+  if (state.paused || state.player.health <= 0 || state.phase === "dead" || state.phase === "finished" ||
+    !loadout.weaponIds.includes("recon-drone") || selectedHuntScoutKindV1(appearance) !== request.kind ||
+    state.trophyExtracting || state.huntRites?.operation) return;
+  if (state.supportLeaseV2 && (state.supportLeaseV2.kind !== request.kind || !state.player.weaponMechanics?.scoutsV1?.[request.kind])) return;
+  if (request.command.type === "deploy") {
+    const originalSlot = state.player.activeWeaponSlot;
+    state.player.activeWeaponSlot = loadout.weaponIds.indexOf("recon-drone") as 0 | 1;
+    playerWeapon(state, mission, loadout, inventory, appearance);
+    state.player.activeWeaponSlot = originalSlot;
+    return;
+  }
+  const scout = state.player.weaponMechanics?.scoutsV1?.[request.kind];
+  if (!scout) return;
+  const result = commandHuntScoutV1(scout, request.command, huntScoutWorldV1(state));
+  if (result.accepted) {
+    state.player.weaponMechanics!.scoutsV1![request.kind] = result.state;
+    const labels: Record<HuntScoutCommandV1["type"], string> = { deploy: "Déploiement", recall: request.kind === "witch-scout-drone-phg" ? "Désactivation" : "Retour", hold: "Observation sur place", follow: "Accompagnement", recover: "Récupération", scout: "Reconnaissance", patrol: "Patrouille" };
+    announce(state, HUNT_SCOUT_PROFILES_V1[request.kind].label + " : " + labels[request.command.type] + ".", 1.5);
+    queueSound(state, "weapon-switch");
+  } else announce(state, huntScoutCommandMessageV1(result.reason), 1.8);
+}
+
+/** Relevés expire with the scout's simulation clock; they do not grant permanent scans. */
+function updateReconDrone(state: GameState, loadout: Loadout, appearance: HunterAppearance, delta: number): void {
+  const mechanics = state.player.weaponMechanics;
+  if (!mechanics || !Number.isFinite(delta) || delta <= 0 || state.paused) return;
+  const world = huntScoutWorldV1(state);
+  // Old six-second checkpoints retain their remaining battery without a second player-energy debit.
+  const legacyKind = mechanics.droneModelId;
+  if (!state.supportLeaseV2 && isHuntScoutKindV1(legacyKind) && !mechanics.scoutsV1?.[legacyKind] && (mechanics.droneRemainingSeconds ?? 0) > 0) {
+    const legacy = commandHuntScoutV1(createHuntScoutV1(legacyKind, world.owner), { type: "deploy" }, world);
+    if (legacy.accepted) {
+      legacy.state.resource = Math.min(1, (mechanics.droneRemainingSeconds ?? 0) / HUNT_SCOUT_PROFILES_V1[legacyKind].enduranceSeconds);
+      mechanics.scoutsV1 = { ...mechanics.scoutsV1, [legacyKind]: legacy.state };
+    }
+    mechanics.droneModelId = null; mechanics.droneRemainingSeconds = 0; mechanics.dronePulseRemainingSeconds = 0;
+  }
+  const equippedKind = loadout.weaponIds.includes("recon-drone") ? selectedHuntScoutKindV1(appearance) : null;
+  for (const [kind, current] of Object.entries(mechanics.scoutsV1 ?? {})) {
+    if (!current || !isHuntScoutKindV1(kind)) continue;
+    if (state.supportLeaseV2 && state.supportLeaseV2.kind !== kind) continue;
+    let scout = current;
+    if (kind !== equippedKind && ["following", "holding", "scouting", "patrolling"].includes(scout.phase)) {
+      const recalled = commandHuntScoutV1(scout, { type: "recall" }, world);
+      if (recalled.accepted) scout = recalled.state;
+    }
+    const result = tickHuntScoutV1(scout, delta, world);
+    mechanics.scoutsV1![kind] = result.state;
+    for (const event of result.events) {
+      if (event.type === "returned") announce(state, HUNT_SCOUT_PROFILES_V1[kind].label + " revenu au portage.", 1.5, "routine");
+      else if (event.type === "link-lost") announce(state, "Liaison de reconnaissance perdue : retour autonome.", 1.6, "routine");
+      else if (event.type === "landed") announce(state, "Éclaireur posé : approche pour le récupérer.", 1.8, "routine");
+      else if (event.type === "spent") announce(state, "Drone jetable désactivé. Unité consommée.", 1.6, "routine");
+    }
+  }
+}
+
+function updatePlayerWeaponMechanics(state: GameState, loadout: Loadout, appearance: HunterAppearance, delta: number): void {
+  const player = state.player;
+  const inFlightMelee = player.melee.phase !== "idle" && player.melee.profile?.modelId &&
+    Object.hasOwn(WEAPON_BY_ID, player.melee.profile.weaponId) ? player.melee.profile : null;
+  const activeId = (inFlightMelee?.weaponId as WeaponId | undefined) ?? equippedWeapon(loadout, player.activeWeaponSlot).id;
+  const activeModelId = inFlightMelee?.modelId ?? selectedProducedArsenal(appearance, activeId)?.id;
+  const activeProfile = resolveWeaponModelGameplay(activeId, activeModelId);
+  const ammoByModel = Object.fromEntries(loadout.weaponIds.map((id, index) =>
+    [resolveWeaponModelGameplay(id, selectedProducedArsenal(appearance, id)?.id).modelId, player.weaponAmmo[index]]));
+  player.weaponMechanics = tickWeaponMechanics(selectWeaponMechanism(player.weaponMechanics,
+    activeProfile, player.weaponAmmo[player.activeWeaponSlot]), delta, ammoByModel);
+  updateReconDrone(state, loadout, appearance, delta);
+}
+
 function updatePlayer(
   state: GameState,
   mission: MissionDefinition,
@@ -9757,6 +11715,7 @@ function updatePlayer(
   finish: (result: MissionResult) => void,
 ): void {
   const player = state.player;
+  updatePlayerWeaponMechanics(state, loadout, appearance, delta);
   const armor = effectiveArmorStats(
     loadout.armorId,
     inventory.armorUpgrades[loadout.armorId],
@@ -9793,7 +11752,7 @@ function updatePlayer(
   if (state.huntRites?.operation && (state.huntRites.operation.action === "flay" || state.huntRites.operation.action === "hang" || state.huntRites.operation.action.startsWith("harvest-"))) {
     const interruptingActions: readonly Action[] = [
       "melee", "weapon", "weaponOne", "weaponTwo", "weaponNext", "aim",
-      "heal", "gearOne", "gearTwo", "cloak", "mask", "scan", "interact", "jump",
+      "heal", "gearOne", "gearTwo", "cloak", "mask", "scan", "interact", "jump", "leap",
     ];
     if (moveAxis !== 0 || climbAxis !== 0 ||
       interruptingActions.some(action => input.pressed.has(action) || isHeld(input, action))) {
@@ -9809,7 +11768,7 @@ function updatePlayer(
     }
   }
   if(state.huntRites?.carryingCorpseId && (climbAxis!==0 ||
-    (['jump','melee','weapon','aim','gearOne','gearTwo','heal','cloak'] as const).some(action=>input.pressed.has(action)||isHeld(input,action)))){
+    (['jump','leap','melee','weapon','aim','gearOne','gearTwo','heal','cloak'] as const).some(action=>input.pressed.has(action)||isHeld(input,action)))){
     state.huntRites={...state.huntRites,carryingCorpseId:null};
     announce(state,'Carcasse déposée avant l’action ; aucune prise perdue.',2);
   }
@@ -9819,31 +11778,39 @@ function updatePlayer(
     isHeld(input, "down") &&
     input.pressed.has("jump");
   if (consume(input, "weaponOne")) {
-    selectWeaponSlot(state, loadout, 0);
+    selectWeaponSlot(state, loadout, 0, appearance);
   }
   if (consume(input, "weaponTwo")) {
-    selectWeaponSlot(state, loadout, 1);
+    selectWeaponSlot(state, loadout, 1, appearance);
   }
   if (consume(input, "weaponNext")) {
     selectWeaponSlot(
       state,
       loadout,
       player.activeWeaponSlot === 0 ? 1 : 0,
+      appearance,
     );
   }
-  if (consume(input, "mask")) {
-    if (!appearance.biomaskId) {
-      announce(state, "Aucun biomask dans cette apparence.", 1.8, "routine");
-    } else {
-      player.maskOn = !player.maskOn;
-      announce(
-        state,
-        player.maskOn ? "Biomask verrouillé." : "Biomask retiré.",
-        1.4,
-        "routine",
-      );
-      queueSound(state, player.maskOn ? "mask-on" : "mask-off");
+  if (consume(input, "mask")) toggleHunterMask(state, appearance);
+  if (consume(input, "vision")) {
+    if (!player.maskOn) announce(state, "Équipe le biomask pour changer de vision.", 1.8);
+    else {
+      const mode = setSessionVisionMode(state, cycleVisionMode(getSessionVisionMode(state)));
+      if (normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash) pulseHunterMask(state, state.elapsed);
+      announce(state, `Vision ${VISION_MODES.find(item => item.id === mode)!.label.toLowerCase()}.`, 1.4);
+      queueSound(state, "scan");
     }
+  }
+  if (consume(input, "maskFlash") && player.maskOn && yautjaMaskHasLensesV267(appearance.biomaskId)) {
+    if (pulseHunterMask(state, state.elapsed)) queueSound(state, "mask-flash");
+  }
+  for (const [action, cue, sound] of [
+    ["yautjaClick", "click", "yautja-click"],
+    ["yautjaGrowl", "growl", "yautja-growl"],
+    ["yautjaRoar", "roar", "yautja-roar"],
+  ] as const) if (consume(input, action)) {
+    triggerHuntFaceCue(state, cue, state.elapsed);
+    queueSound(state, sound);
   }
   updateAimState(state, input, loadout, delta, inventory, appearance);
 
@@ -9960,6 +11927,7 @@ function updatePlayer(
     player.climbing = false;
     player.climbZoneId = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
     updateHunterRig(player, delta, false);
     input.pressed.clear();
     return;
@@ -10028,6 +11996,43 @@ function updatePlayer(
 
   state.fieldLoadV112 = huntFieldLoadV112(state);
   const fieldLoad = state.fieldLoadV112;
+  const leapPressed = consume(input, "leap");
+  const leapControl = updatePredatorLeap(state, {
+    deltaSeconds: delta, pressed: leapPressed, held: isHeld(input, "leap"),
+    grounded: player.grounded, climbing: player.climbing, stamina: player.stamina,
+    actionLocked: actionLocked || !!state.mountV1 && state.mountV1.state.phase !== "on-foot" ||
+      player.aiming || input.leapCancelled === true ||
+      player.melee.phase !== "idle" || player.melee.defensePhase !== "neutral" ||
+      meleeInputQueued || input.pressed.has("weapon") || input.pressed.has("heal"),
+  }, player, currentPredatorLeapWorld(state), {
+    facing: moveAxis === 0 ? player.facing : moveAxis > 0 ? 1 : -1,
+    aim: input.keyboardHeld.has("leap") && input.pointerScreen
+      ? { x: input.pointerScreen.x + state.cameraX, y: input.pointerScreen.y + (state.cameraY ?? 0) }
+      : undefined,
+    movementMultiplier: fieldLoad.movementMultiplier * armor.moveSpeedMultiplier,
+    jumpMultiplier: fieldLoad.jumpMultiplier,
+  });
+  input.leapCancelled = false;
+  if (leapControl.launch && leapControl.plan) {
+    player.stamina = Math.max(0, player.stamina - leapControl.staminaCost);
+    player.velocityX = leapControl.plan.velocityX; player.velocityY = leapControl.plan.velocityY;
+    player.facing = player.velocityX < 0 ? -1 : 1;
+    player.grounded = false; player.climbing = false; player.climbZoneId = null; player.canopySwing = null;
+    player.climbReattachSeconds = CLIMB_TRAVERSAL.releaseSeconds;
+    state.canopyTransfer = undefined;
+    state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+    queueSound(state, "jump");
+    emitNoise(state, "footstep", 0.46, 320, { x: player.x + player.width / 2, y: player.y + player.height });
+  }
+  if (leapControl.reason) announce(state, leapControl.reason === "stamina"
+    ? "Endurance insuffisante pour ce bond." : leapControl.reason === "landing"
+      ? "Bond refusé : choisis une réception dégagée." : leapControl.reason === "support"
+        ? "Prends appui au sol ou sur un arbre pour bondir." : "Bond interrompu par l’action en cours.", 2);
+  const leapPreparing = leapControl.state.phase === "aim";
+  const leapFlying = leapControl.state.phase === "flight";
+  const leapRecovering = leapControl.state.phase === "land";
+  const leapBusy = leapPreparing || leapFlying || leapRecovering;
+  if (leapPreparing) player.velocityX = 0;
   const dodgeVelocity = huntMeleeDodgeVelocity(player.melee);
   const targetVelocity =
     dodgeVelocity !== 0
@@ -10035,12 +12040,12 @@ function updatePlayer(
         armor.moveSpeedMultiplier *
         surfaceMovementMultiplier *
         hazardMovementMultiplier * fieldLoad.movementMultiplier
-      : (actionLocked ? 0 : mountAxisV1 || moveAxis) *
+      : playerRecoveryVelocityV1((actionLocked || leapPreparing || leapRecovering ? 0 : mountAxisV1 || moveAxis) *
         300 * mountSpeedV1 *
         huntMeleeMovementMultiplier(player.melee) *
         armor.moveSpeedMultiplier *
         surfaceMovementMultiplier *
-        hazardMovementMultiplier * fieldLoad.movementMultiplier;
+        hazardMovementMultiplier * fieldLoad.movementMultiplier, state.playerRecoverySpeedV1);
   const transfer = state.canopyTransfer;
   if (transfer) {
     if (actionLocked || meleeInputQueued || player.grounded || player.climbGripExhausted ||
@@ -10068,7 +12073,7 @@ function updatePlayer(
   const preserveClimbMomentum =
     !actionLocked && !player.grounded && (Boolean(player.canopySwing) || player.climbReattachSeconds > 0) &&
     (moveAxis === 0 || Math.sign(moveAxis) === Math.sign(player.velocityX));
-  if (!preserveClimbMomentum) {
+  if (!preserveClimbMomentum && !leapFlying) {
     player.velocityX +=
       (targetVelocity - player.velocityX) * Math.min(1, delta * 13);
   }
@@ -10081,7 +12086,7 @@ function updatePlayer(
   ) {
     player.facing = moveAxis > 0 ? 1 : -1;
   }
-  if (Math.abs(moveAxis) < 0.1 && !preserveClimbMomentum) {
+  if (Math.abs(moveAxis) < 0.1 && !preserveClimbMomentum && !leapFlying) {
     player.velocityX *= Math.pow(0.0008, delta);
   }
 
@@ -10146,11 +12151,14 @@ function updatePlayer(
     player.climbZoneId = null;
   }
 
-  if (!actionLocked && dodgeRequested) {
+  if (!actionLocked && !leapBusy && dodgeRequested) {
     consume(input, "jump");
     const dodgeDirection: -1 | 1 =
       moveAxis === 0 ? (player.facing === 1 ? -1 : 1) : moveAxis > 0 ? 1 : -1;
     playerMeleeDodge(state, dodgeDirection);
+  } else if (leapBusy) {
+    consume(input, "jump");
+    state.jumpAssist = freshJumpAssistState({ requireRelease: true });
   } else {
     updatePlayerJump(state, input, delta, actionLocked);
   }
@@ -10165,24 +12173,23 @@ function updatePlayer(
         inventory,
         "aerial",
         null,
+        appearance,
       );
     } else {
       const activeWeaponId = equippedWeapon(
         loadout,
         player.activeWeaponSlot,
       ).id;
-      const meleeWeaponId: WeaponId =
-        activeWeaponId === "combistick" &&
-        player.weaponAmmo[player.activeWeaponSlot] > 0
-          ? "combistick"
-          : "wristblades";
+      const meleeWeaponId = hunterMeleeWeaponFor(activeWeaponId, player.weaponAmmo[player.activeWeaponSlot]);
       const contextualMeleeStats = effectiveWeaponStats(
         meleeWeaponId,
         inventory.weaponUpgrades[meleeWeaponId],
       );
-      const contextualReach = resolveHunterWeaponAttack(
+      const contextualReach = resolveWeaponModelAttack(
         meleeWeaponId,
         contextualMeleeStats,
+        0,
+        selectedProducedArsenal(appearance, meleeWeaponId)?.id,
       ).meleeReachPx;
       const closeTarget = nearestHuntMeleeTarget(
         state,
@@ -10199,6 +12206,7 @@ function updatePlayer(
           inventory,
           "throw",
           closeTarget?.boss ? null : closeTarget,
+          appearance,
         );
       } else if (isHeld(input, "down")) {
         if (
@@ -10213,6 +12221,7 @@ function updatePlayer(
             inventory,
             "execution",
             closeTarget,
+            appearance,
           );
         } else if (
           guardTarget &&
@@ -10224,6 +12233,7 @@ function updatePlayer(
             inventory,
             "guard-break",
             guardTarget,
+            appearance,
           );
         } else {
           playerMeleeTechnique(
@@ -10232,10 +12242,11 @@ function updatePlayer(
             inventory,
             "heavy",
             null,
+            appearance,
           );
         }
       } else {
-        playerMelee(state, mission, loadout, inventory);
+        playerMelee(state, mission, loadout, inventory, appearance);
       }
     }
   }
@@ -10245,9 +12256,13 @@ function updatePlayer(
     player.melee.phase === "idle" &&
     player.melee.defensePhase === "neutral"
   ) {
-    playerWeapon(state, mission, loadout, inventory);
+    playerWeapon(state, mission, loadout, inventory, appearance);
   }
-  if (consume(input, "scan") && !actionLocked) playerScan(state, mission);
+  if (consume(input, "scan") && !actionLocked) {
+    const scanBefore = state.scanPulse;
+    playerScan(state, mission);
+    if (state.scanPulse > scanBefore && player.maskOn && normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash) pulseHunterMask(state, state.elapsed);
+  }
   if (consume(input, "wristcompTrack") && !actionLocked) playerTrackSurvey(state);
   if (consume(input, "heal") && !actionLocked) playerHeal(state, medicompBusy);
   if (consume(input, "gearOne") && !actionLocked) {
@@ -10262,6 +12277,7 @@ function updatePlayer(
       announce(state, "Camouflage désactivé.", 1.2, "routine");
     } else if (player.energy >= 20) {
       player.cloaked = true;
+      transitionHunterCloak(state, true, selectedYautjaCloakProfile(appearance), state.elapsed);
       announce(state, "Camouflage actif.", 1.2, "routine");
       queueSound(state, "cloak-on");
     } else {
@@ -10275,7 +12291,15 @@ function updatePlayer(
   const motionStart = { x: player.x, y: player.y };
   player.previousY = player.y;
   let swingMotion: PlatformMotionResult | null = null;
-  if (player.climbing && currentClimbZone && player.canopySwing) {
+  let leapImpactVelocity: number | null = null;
+  if (leapFlying && !player.climbing) {
+    const flight = advancePredatorLeapMotion(player, delta, currentPredatorLeapWorld(state));
+    player.x = flight.x; player.y = flight.y;
+    player.velocityX = flight.velocityX; player.velocityY = flight.velocityY;
+    player.grounded = flight.grounded;
+    leapImpactVelocity = flight.impactVelocity;
+    swingMotion = flight;
+  } else if (player.climbing && currentClimbZone && player.canopySwing) {
     const swing = stepCanopySwingV112(player.canopySwing, player, currentClimbZone,
       {moveAxis, climbAxis}, delta, state.world.platforms, state.world.floorY,
       fieldLoad.climbStaminaMultiplier, fieldLoad.movementMultiplier);
@@ -10332,7 +12356,7 @@ function updatePlayer(
     player.grounded = false;
   }
 
-  const impactVelocity = player.velocityY;
+  const impactVelocity = leapImpactVelocity ?? player.velocityY;
   const motion = swingMotion ?? resolvePlatformMotion(
     { ...player, ...motionStart },
     { x: player.x, y: player.y },
@@ -10429,12 +12453,15 @@ function updatePlayer(
 
   player.invulnerability = Math.max(0, player.invulnerability - delta);
   player.weaponCooldown = Math.max(0, player.weaponCooldown - delta);
+  if (player.wristCannonFirePoseSeconds !== undefined) {
+    player.wristCannonFirePoseSeconds = Math.max(0, player.wristCannonFirePoseSeconds - delta);
+  }
   player.scanCooldown = Math.max(0, player.scanCooldown - delta);
   player.healCooldown = Math.max(0, player.healCooldown - delta);
   player.stamina = Math.min(
     player.maxStamina,
     player.stamina +
-      (player.climbing ? 0 : player.grounded ? 24 : 14) * delta,
+      (player.climbing || leapBusy ? 0 : player.grounded ? 24 : 14) * delta,
   );
   const cloakFlicker = huntCloakDisturbance.get(state);
   if (cloakFlicker !== undefined) {
@@ -10446,7 +12473,7 @@ function updatePlayer(
     player.energy -= 16 * delta;
     if (player.energy <= 0) {
       player.energy = 0;
-      forceDecloak(state);
+      forceDecloak(state, "energy");
       announce(state, "Camouflage rompu : réserve épuisée.", 2);
     }
   } else {
@@ -10466,9 +12493,10 @@ function fireHostileProjectile(
   source: "enemy" | "boss",
   vertical = 0,
   target: Vec2 = { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height * 0.4 },
+  origin?: Vec2,
 ): void {
-  const originX = enemy.x + enemy.width / 2;
-  const originY = enemy.y + enemy.height * 0.35;
+  const originX = origin?.x ?? enemy.x + enemy.width / 2;
+  const originY = origin?.y ?? enemy.y + enemy.height * 0.35;
   const targetX = target.x;
   const targetY = target.y;
   const angle = Math.atan2(targetY - originY, targetX - originX);
@@ -10523,6 +12551,29 @@ function regularEnemyAttackRequest(
   };
 }
 
+/** A nearby object is a ranged threat only while its visible flight approaches this body. */
+function perceivesIncomingProjectileV19(
+  state: GameState,
+  enemy: EnemyState,
+  covers: WorldBlueprint["covers"],
+): boolean {
+  const self = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+  return state.projectiles.some((projectile) => {
+    if (projectile.hostile || projectile.spentPickup || projectile.damage <= 0 || projectile.life <= 0) return false;
+    const range = distance(self, projectile);
+    if (range > 260 || ((projectile.x - self.x) * enemy.facing < 0 && range > 145) ||
+        calculateLineOfSightOcclusion(self, projectile, covers) >= .9 ||
+        huntStructuralBarrierV94(self, projectile, state.world.platforms)) return false;
+    const horizon = Math.min(.5, projectile.life);
+    // The existing swept hitbox also rejects shots passing above or away from
+    // the observer. The small margin allows a reaction to a visible near miss.
+    return sweptProjectileImpactTime(projectile, {
+      x: projectile.x + projectile.velocityX * horizon,
+      y: projectile.y + projectile.velocityY * horizon,
+    }, projectile.radius + 20, enemy) !== null;
+  });
+}
+
 function updateRegularEnemy(
   state: GameState,
   enemy: EnemyState,
@@ -10563,6 +12614,7 @@ function updateRegularEnemy(
       delta,
       Math.max(0, enemy.patrolLeft - 90),
       Math.min(state.world.width - enemy.width, enemy.patrolRight + 90),
+      state.world,
     )
   ) {
     return;
@@ -10594,7 +12646,8 @@ function updateRegularEnemy(
   if (lockedTargetId === 'hunter') targetCompanion = null;
   else if (lockedTargetId) {
     const locked = state.insertion?.companions.find(member => member.id === lockedTargetId);
-    const visible = locked && locked.status === 'active' && huntInsertionLineOfSight(
+    const visible = locked && locked.status === 'active' &&
+      boardingNativePassengerOnDeckV13(state.boardingReturnV13, "crew", locked.id) && huntInsertionLineOfSight(
       { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 },
       { x: locked.x + locked.width / 2, y: locked.y + locked.height / 2 }, state.world,
       state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)));
@@ -10606,63 +12659,18 @@ function updateRegularEnemy(
   const ecologyProfile = ecologyDefinition
     ? ecologyV8RuntimeProfile(ecologyDefinition)
     : null;
-  const selfPosition = {
-    x: enemy.x + enemy.width / 2,
-    y: enemy.y + enemy.height / 2,
+  const { selfPosition, targetPosition, targetDistance, detectionMultiplier,
+    intactCovers, visualContact, thermalContact, vacuumSignal, cloakVisibility, structuralOcclusion } =
+    regularEnemyContactV20(state, enemy, player, !!targetCompanion);
+  const rangedAttack = enemy.kind === "human" || ecologyProfile?.attackStyle === "ranged";
+  const meleeRange = enemy.width * 0.8 + player.width * 0.55 + 52;
+  const defaultAiConfig = DEFAULT_AI_CONFIG[enemy.kind];
+  const aiConfig = rangedAttack ? defaultAiConfig : {
+    ...defaultAiConfig,
+    // The approach stop must be inside the actual strike envelope. A melee
+    // hunter must not hold permanently beyond the reach of its own blades.
+    preferredRange: Math.min(defaultAiConfig.preferredRange, meleeRange / 1.2),
   };
-  const targetPosition = {
-    x: player.x + player.width / 2,
-    y: player.y + player.height / 2,
-  };
-  const targetDistance = distance(selfPosition, targetPosition);
-  const detectionMultiplier =
-    DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
-  const visionRange =
-    (enemy.kind === "human" ? 590 : enemy.kind === "yautja" ? 680 : 440) *
-    detectionMultiplier;
-  const cloakVisibility = player.cloaked
-    ? clamp(
-        0.04 +
-          state.mud.cloakShimmer +
-          cloakDisturbanceVisibilityV1(cloakDisturbanceRemaining(state), HUNT_HONOR_CODE) +
-          Math.abs(player.velocityX) / 1_350,
-        0.04,
-        0.68,
-      )
-    : 1;
-  const coverOcclusion = calculateLineOfSightOcclusion(
-    selfPosition,
-    targetPosition,
-    state.world.covers.filter(
-      (cover) => !state.brokenPillarIds.has(cover.id),
-    ),
-  );
-  const structuralOcclusion = huntStructuralBarrierV94(selfPosition, targetPosition, state.world.platforms);
-  const targetDirection =
-    targetPosition.x >= selfPosition.x ? 1 : -1;
-  const targetInFront = targetDirection === enemy.facing;
-  const facingVisibility = targetInFront
-    ? 1
-    : targetDistance <= 145
-      ? 0.52
-      : 0.18;
-  const visualContact =
-    clamp(1 - targetDistance / visionRange, 0, 1) *
-    cloakVisibility *
-    (player.cloaked ? 1 : state.camouflageV146 ?? 1) *
-    facingVisibility *
-    (1 - coverOcclusion * 0.9) * (structuralOcclusion ? 0 : 1);
-  const vacuumSignal = mission.id === ACHERON_VACUUM_MISSION && !targetCompanion
-    ? detectAcheronHunter(state, enemy, structuralOcclusion || coverOcclusion >= 0.72)
-    : null;
-  const thermalContact =
-    enemy.kind === "human"
-      ? 0
-      : clamp(1 - targetDistance / (visionRange * 1.15), 0, 1) *
-        (targetCompanion ? 1 : state.mud.thermalVisibility) *
-        (targetInFront ? 1 : 0.42) *
-        (1 - coverOcclusion * 0.66) * (structuralOcclusion ? 0 : 1);
-
   const wind = sampleWind(state.world.wind, state.elapsed, selfPosition.x);
   let heardNoise: ReturnType<typeof perceivedNoise> = null;
   for (const noise of state.noiseEvents) {
@@ -10677,8 +12685,9 @@ function updateRegularEnemy(
           : enemy.kind === "yautja"
             ? 1.15
             : 1) * detectionMultiplier,
-      occlusion: podNoise ? calculateLineOfSightOcclusion(selfPosition, noise,
-        state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id))) : coverOcclusion,
+      // The sound stays where it was emitted even after its owner moves.
+      occlusion: Math.max(calculateLineOfSightOcclusion(selfPosition, noise, intactCovers),
+        huntStructuralBarrierV94(selfPosition, noise, state.world.platforms) ? 1 : 0),
       wind,
     });
     if (
@@ -10695,6 +12704,18 @@ function updateRegularEnemy(
     enemy.kind === "beast" ? 280 : 190,
     state.elapsed,
   );
+  const senderUsesRadio = enemyUsesContactRadio(enemy);
+  const contactCall: NoiseEvent = {
+    id: `contact-call:${enemy.id}:${state.elapsed}`,
+    sourceId: enemy.id,
+    kind: "vocalization",
+    ...selfPosition,
+    loudness: 0.62,
+    radius: 520,
+    createdAtSeconds: state.elapsed,
+    durationSeconds: 0.8,
+    highFrequency: 0.5,
+  };
   const alliesInRange = state.enemies
     .filter(
       (ally) =>
@@ -10707,6 +12728,19 @@ function updateRegularEnemy(
           y: ally.y + ally.height / 2,
         }) <= 540,
     )
+    .filter((ally) => {
+      if (senderUsesRadio && enemyUsesContactRadio(ally)) return true;
+      if (state.world.missionId === ACHERON_VACUUM_MISSION) return false;
+      const position = { x: ally.x + ally.width / 2, y: ally.y + ally.height / 2 };
+      return perceivedNoise(contactCall, {
+        position,
+        elapsedSeconds: state.elapsed,
+        hearingMultiplier: (ally.kind === "beast" ? 1.28 : ally.kind === "yautja" ? 1.15 : 1) * detectionMultiplier,
+        occlusion: Math.max(calculateLineOfSightOcclusion(selfPosition, position, intactCovers),
+          huntStructuralBarrierV94(selfPosition, position, state.world.platforms) ? 1 : 0),
+        wind: sampleWind(state.world.wind, state.elapsed, position.x),
+      }) !== null;
+    })
     .map((ally) => ally.id);
   const nearbyCovers = state.world.covers
     .filter(
@@ -10775,20 +12809,22 @@ function updateRegularEnemy(
     trackPosition: track.newest
       ? { x: track.newest.x, y: track.newest.y }
       : null,
-    underRangedThreat: state.projectiles.some(
-      (projectile) =>
-        !projectile.hostile &&
-        Math.abs(projectile.x - selfPosition.x) < 260,
-    ),
+    underRangedThreat: perceivesIncomingProjectileV19(state, enemy, intactCovers),
     alliesInRange,
     alliesEngaged: alliesInRange.filter(
       (allyId) => state.aiBrains[allyId]?.mode === "engage",
     ).length,
     nearbyCovers,
-  });
+  }, aiConfig);
   state.aiBrains[enemy.id] = aiStep.brain;
 
   if (aiStep.raisedAlert) {
+    if (state.customLevel?.id.startsWith("ship-boarding-")) {
+      state.boardingRaisedAlertIdsV13 ??= [];
+      if (!state.boardingRaisedAlertIdsV13.includes(enemy.id)) state.boardingRaisedAlertIdsV13.push(enemy.id);
+    }
+  }
+  if (aiStep.raisedAlert && aiStep.brain.lastKnownTarget) {
     queueSound(state, "enemy-alert");
     emitNoise(
       state,
@@ -10799,11 +12835,16 @@ function updateRegularEnemy(
       enemy.id,
     );
     for (const allyId of aiStep.brain.alertedAllyIds) {
-      const allyBrain = state.aiBrains[allyId];
-      if (!allyBrain) continue;
+      const ally = state.enemies.find((candidate) => candidate.id === allyId);
+      if (!ally) continue;
+      const allyBrain = state.aiBrains[allyId] ?? createAiBrain(allyId, ally.kind);
       state.aiBrains[allyId] = receiveAiAlert(
         allyBrain,
-        targetPosition,
+        // A radio report carries the sender's last observation. A local cry
+        // only draws an unequipped receiver toward the caller, not hidden prey.
+        senderUsesRadio && enemyUsesContactRadio(ally)
+          ? aiStep.brain.lastKnownTarget
+          : selfPosition,
         aiStep.brain.alertedAllyIds,
       );
     }
@@ -10838,10 +12879,7 @@ function updateRegularEnemy(
   enemy.velocityX =
     moveIntent * enemy.moveSpeed * (inspectingRite ? ecosystemReaction?.response==="avoid" ? .7 : .3 : aiStep.intent.speedMultiplier) *
     (1-localCorpseFear*.4);
-  const rangedAttack =
-    enemy.kind === "human" || ecologyProfile?.attackStyle === "ranged";
-  const meleeRange = enemy.width * 0.8 + player.width * 0.55 + 52;
-  const attackTargetVisible = !state.insertion?.companions.length || Math.max(visualContact, thermalContact * .82) >= .34;
+  const attackTargetVisible = aiStep.hasDirectContact;
   const wantsAttack = !inspectingRite && !investigatingInsertion && !lostCompanionTarget && attackTargetVisible && (
     aiStep.intent.action === "attack" ||
     aiStep.intent.action === "suppress");
@@ -10860,7 +12898,7 @@ function updateRegularEnemy(
     },
     {
       deltaSeconds: delta,
-      cancelled: inspectingRite || investigatingInsertion || lostCompanionTarget || Boolean(lockedTargetId && !attackTargetVisible),
+      cancelled: inspectingRite || investigatingInsertion || lostCompanionTarget || !attackTargetVisible || aiStep.intent.action === "retreat",
       request: requestedAttackId
         ? regularEnemyAttackRequest(enemy, requestedAttackId)
         : null,
@@ -10869,7 +12907,7 @@ function updateRegularEnemy(
   enemy.attackCooldown = attackStep.state.cooldownSeconds;
   enemy.telegraph = attackStep.state.telegraphSeconds;
   enemy.pendingAttackId = attackStep.state.pendingAttackId;
-  if (enemy.pendingAttackId && !wasPendingAttack && state.insertion?.companions.length)
+  if (enemy.pendingAttackId && !wasPendingAttack)
     enemy.pendingAttackTargetId = targetCompanion?.id ?? 'hunter';
   else if (!enemy.pendingAttackId) enemy.pendingAttackTargetId = undefined;
   if (attackStep.immobilized) {
@@ -10909,7 +12947,7 @@ function updateRegularEnemy(
       if (targetCompanion) {
         hurtHuntCompanion(targetCompanion, enemy.damage);
       } else if (!resolvePlayerMeleeParry(state, enemy)) {
-        hurtPlayer(state, enemy.damage, mission);
+        hurtPlayer(state, enemy.damage, mission, enemy.x + enemy.width / 2);
       }
       emitNoise(state, "melee", 0.6, 360, selfPosition, enemy.id);
     }
@@ -10932,9 +12970,12 @@ function updateRegularEnemy(
     enemy.velocityX = 0;
     state.aiBrains[enemy.id] = { ...state.aiBrains[enemy.id],
       searchDirection: nextX > enemy.x ? -1 : 1 };
-  } else if (investigatingInsertion) {
+  } else if (investigatingInsertion || !ecologyProfile || ecologyProfile.mobility === "ground") {
     const moved = resolvePlatformMotion({ ...enemy, velocityY: 0 }, { x: nextX, y: enemy.y }, state.world.platforms, state.world.floorY);
     enemy.x = moved.x; enemy.velocityX = moved.velocityX;
+    if (moved.hitWall && aiStep.brain.mode === "patrol") {
+      state.aiBrains[enemy.id] = { ...state.aiBrains[enemy.id], searchDirection: moveIntent > 0 ? -1 : 1 };
+    }
   } else enemy.x = nextX;
   if (ecologyProfile?.mobility === "flying") {
     const flightPhase = state.elapsed * 2.1 + enemy.id.length * 0.47;
@@ -11025,6 +13066,7 @@ function executeBossAttack(
   const player = state.player;
   const attack = mission.boss.attacks.find((entry) => entry.id === attackId);
   if (!attack) return;
+  if (mission.id === "swamp-hydra") boss.hydraMotion = hydraAttackMotion(attackId, state.elapsed);
   const difficultyDef = DIFFICULTY_BY_ID[difficulty];
   const bossCenter = {
     x: boss.x + boss.width / 2,
@@ -11061,7 +13103,7 @@ function executeBossAttack(
   if (attack.behavior === "melee") {
     if (Math.abs(dx) < 165 && Math.abs(dy) < 135 && !structuralBarrier &&
         !resolvePlayerMeleeParry(state, boss)) {
-      hurtPlayer(state, damage, mission);
+      hurtPlayer(state, damage, mission, boss.x + boss.width / 2);
     }
   } else if (attack.behavior === "charge") {
     boss.velocityX = boss.facing * 760;
@@ -11106,7 +13148,7 @@ function executeBossAttack(
       damage,
       attack.behavior === "disc" ? 720 : 650,
       attack.behavior === "plasma" ? "#ff4838" : mission.boss.color,
-      "boss",
+      "boss", 0, undefined, attackId === "hydra-spit" ? adultHydraBileOrigin(boss, state.elapsed) : undefined,
     );
   }
 }
@@ -11203,6 +13245,58 @@ function heardBossAudioDecoys(state: GameState, position: { x: number; y: number
   });
 }
 
+/** The Pariah retains his authored combat phases, but needs an actual sensor or sound cue. */
+function pariahHunterContactV19(state: GameState, delta: number) {
+  const boss = state.boss, player = state.player;
+  const self = { x: boss.x + boss.width / 2, y: boss.y + boss.height / 2 };
+  const target = { x: player.x + player.width / 2, y: player.y + player.height / 2 };
+  const range = distance(self, target);
+  const detection = DIFFICULTY_BY_ID[state.arsenal.difficultyId].detectionMultiplier;
+  const visionRange = 680 * detection;
+  const covers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
+  const occlusion = calculateLineOfSightOcclusion(self, target, covers);
+  const blocked = occlusion >= .9 || huntStructuralBarrierV94(self, target, state.world.platforms);
+  const inFront = (target.x - self.x) * boss.facing >= 0;
+  const cloakVisibility = player.cloaked
+    ? clamp(.04 + state.mud.cloakShimmer + Math.abs(player.velocityX) / 1350, .04, .68)
+    : 1;
+  const visualContact = blocked ? 0 : clamp(1 - range / visionRange, 0, 1) * cloakVisibility *
+    (player.cloaked ? 1 : state.camouflageV146 ?? 1) * (inFront ? 1 : range <= 145 ? .52 : .18) *
+    (1 - occlusion * .9);
+  const thermalContact = blocked ? 0 : clamp(1 - range / (visionRange * 1.15), 0, 1) *
+    state.mud.thermalVisibility * (inFront ? 1 : .42) * (1 - occlusion * .66);
+  let heardNoise: ReturnType<typeof perceivedNoise> = null;
+  const wind = sampleWind(state.world.wind, state.elapsed, self.x);
+  for (const noise of state.noiseEvents) {
+    if (noise.sourceId !== "hunter") continue;
+    const heard = perceivedNoise(noise, { position: self, elapsedSeconds: state.elapsed,
+      hearingMultiplier: 1.15 * detection, wind,
+      occlusion: Math.max(calculateLineOfSightOcclusion(self, noise, covers),
+        huntStructuralBarrierV94(self, noise, state.world.platforms) ? 1 : 0) });
+    if (heard && (!heardNoise || heard.strength > heardNoise.strength)) heardNoise = heard;
+  }
+  const contact = stepAiBrain(state.aiBrains[boss.id] ?? createAiBrain(boss.id, "yautja"), {
+    deltaSeconds: delta, elapsedSeconds: state.elapsed, self, target,
+    healthRatio: boss.health / boss.maxHealth, visualContact, thermalContact, heardNoise,
+    scentStrength: 0, scentDirection: 0, trackStrength: 0, trackPosition: null,
+    underRangedThreat: false, alliesInRange: [], alliesEngaged: 0, nearbyCovers: [],
+  }, { ...DEFAULT_AI_CONFIG.yautja, fleeHealthRatio: 0 });
+  // This existing checkpoint-owned record keeps the last observation on resume.
+  // His low-health duel/purge commitment remains the local encounter's decision.
+  state.aiBrains[boss.id] = contact.brain;
+  return contact;
+}
+
+function movePariahOnGroundV19(state: GameState, desiredX: number): void {
+  const boss = state.boss;
+  const moved = resolvePlatformMotion({ ...boss, velocityY: 0 }, {
+    x: clamp(desiredX, boss.patrolLeft, boss.patrolRight), y: boss.y,
+  }, state.world.platforms, state.world.floorY);
+  boss.x = moved.x;
+  boss.velocityX = moved.velocityX;
+  emitEnemyFootprint(state, boss);
+}
+
 function updateBoss(
   state: GameState,
   mission: MissionDefinition,
@@ -11243,6 +13337,7 @@ function updateBoss(
       delta,
       boss.patrolLeft,
       boss.patrolRight,
+      state.world,
     );
   const guardianAdaptation =
     state.bossMechanics.missionId === "ruins-ancient-guardian"
@@ -11330,7 +13425,11 @@ function updateBoss(
     x: player.x + player.width / 2,
     y: player.y + player.height / 2,
   };
-  const dx = playerCenter.x - bossCenter.x;
+  const pariahContact = state.bossMechanics.missionId === "volcano-bad-blood" && boss.alive
+    ? pariahHunterContactV19(state, delta) : null;
+  const pariahContactLost = pariahContact !== null && !pariahContact.hasDirectContact;
+  const knownTarget = pariahContact ? pariahContact.brain.lastKnownTarget : playerCenter;
+  const dx = knownTarget ? knownTarget.x - bossCenter.x : 0;
   const bossCoverOcclusion = calculateLineOfSightOcclusion(
     bossCenter,
     playerCenter,
@@ -11349,8 +13448,9 @@ function updateBoss(
     deltaSeconds: delta,
     elapsedSeconds: state.elapsed,
     healthRatio: boss.health / boss.maxHealth,
-    distanceToPlayer: distance(bossCenter, playerCenter),
-    lineOfSight:
+    disabledHydraAttacks: boss.hydraHeads ? disabledHydraAttacks(boss.hydraHeads) : undefined,
+    distanceToPlayer: knownTarget ? distance(bossCenter, knownTarget) : Infinity,
+    lineOfSight: pariahContact ? pariahContact.hasDirectContact :
       !guardianContactLost &&
       Math.abs(dx) < 900 &&
       bossCoverOcclusion < 0.72 &&
@@ -11377,7 +13477,12 @@ function updateBoss(
         ),
         sequence: bossMechanicsBeforeStep.sequence,
       } as BossMechanicState)
-    : mechanicStep.state;
+    : pariahContactLost
+      ? ({ ...mechanicStep.state,
+          attackCooldownSeconds: Math.max(0, bossMechanicsBeforeStep.attackCooldownSeconds - delta),
+          sequence: bossMechanicsBeforeStep.sequence,
+        } as BossMechanicState)
+      : mechanicStep.state;
   state.bossVulnerabilityMultiplier =
     mechanicStep.decision.vulnerabilityMultiplier;
   state.bossThermalVisibility = mechanicStep.decision.thermalVisibility;
@@ -11443,6 +13548,9 @@ function updateBoss(
         }
         break;
       case "energy-lock":
+        if (mission.id === "volcano-bad-blood" && effect.id === "sanctum-pulse") {
+          state.sanctumPulse = { x: boss.x + boss.width / 2, y: boss.y + boss.height / 2, startedAt: state.elapsed };
+        }
         announce(
           state,
           "Impulsion du sanctuaire : armes énergétiques verrouillées.",
@@ -11511,6 +13619,7 @@ function updateBoss(
         hurtPlayer(state, player.maxHealth * 2, mission);
         break;
       case "hydra-tidal-surge": {
+        boss.hydraSurface = { kind: "maree", at: state.elapsed };
         if (
           Math.abs(playerCenter.y - bossCenter.y) >= 205 ||
           bossCoverOcclusion >= 0.8
@@ -11657,6 +13766,17 @@ function updateBoss(
     emitEnemyFootprint(state, boss);
     return;
   }
+  if (pariahContactLost) {
+    boss.pendingAttackId = null;
+    boss.telegraph = 0;
+    const targetX = knownTarget ? knownTarget.x - boss.width / 2 : boss.x;
+    const offset = targetX - boss.x;
+    const movement = clamp(offset, -boss.moveSpeed * .58 * delta, boss.moveSpeed * .58 * delta);
+    if (Math.abs(offset) > 1) boss.facing = offset > 0 ? 1 : -1;
+    boss.velocityX = delta > 0 ? movement / delta : 0;
+    movePariahOnGroundV19(state, boss.x + movement);
+    return;
+  }
   if (guardianContactLost && boss.pendingAttackId) {
     boss.pendingAttackId = null;
     boss.telegraph = 0;
@@ -11750,12 +13870,12 @@ function updateBoss(
     }
   }
 
-  boss.x = clamp(
-    boss.x + boss.velocityX * delta,
-    boss.patrolLeft,
-    boss.patrolRight,
-  );
-  emitEnemyFootprint(state, boss);
+  if (pariahContact) {
+    movePariahOnGroundV19(state, boss.x + boss.velocityX * delta);
+  } else {
+    boss.x = clamp(boss.x + boss.velocityX * delta, boss.patrolLeft, boss.patrolRight);
+    emitEnemyFootprint(state, boss);
+  }
   if (
     mission.id === "ice-cryostalker" &&
     Math.abs(boss.velocityX) > 500
@@ -11809,6 +13929,28 @@ function restoreProjectileAmmo(
   }
 }
 
+/** Control is applied at a confirmed hit, using the existing reaction integrator. */
+function applyProducedWeaponImpactControl(state: GameState, enemy: EnemyState, weaponId: WeaponId, modelId?: string): void {
+  if (!enemy.alive) return;
+  const control = modelId ? weaponModelImpactControl(weaponId, modelId)
+    : { ...hunterWeaponImpactControl(weaponId), pushSpeedPx: 0 };
+  if (control.restrainSeconds <= 0 && control.pushSpeedPx <= 0) return;
+  const reactionScale = enemy.boss ? 0.48 : 1;
+  enemy.restrainedUntil = Math.max(enemy.restrainedUntil ?? 0,
+    state.elapsed + control.restrainSeconds * reactionScale);
+  enemy.telegraph = 0;
+  enemy.pendingAttackId = null;
+  enemy.pendingAttackTargetId = undefined;
+  if (control.pullSpeedPx > 0 || control.pushSpeedPx > 0) {
+    const towardHunter = Math.sign(state.player.x + state.player.width / 2 - enemy.x - enemy.width / 2);
+    enemy.knockbackVelocityX = towardHunter * (control.pullSpeedPx - control.pushSpeedPx) * reactionScale;
+    enemy.velocityX = enemy.knockbackVelocityX;
+    enemy.knockbackRestY = enemy.knockbackRestY ?? enemy.y;
+    enemy.knockbackVelocityY = enemy.knockbackVelocityY ?? 0;
+    enemy.hitStunSeconds = Math.max(enemy.hitStunSeconds ?? 0, control.restrainSeconds * reactionScale);
+  }
+}
+
 function settleRecoverableProjectile(
   state: GameState,
   projectile: ProjectileState,
@@ -11818,7 +13960,9 @@ function settleRecoverableProjectile(
     projectile.radius + 12,
     state.world.width - projectile.radius - 12,
   );
-  projectile.y = state.world.floorY - projectile.radius;
+  // Keep the impact point; only an old/out-of-bounds shot is clamped to the
+  // global floor. The spent projectile falls onto its actual support below.
+  projectile.y = Math.min(projectile.y, state.world.floorY - projectile.radius);
   projectile.velocityX = 0;
   projectile.velocityY = 0;
   projectile.damage = 0;
@@ -11832,9 +13976,33 @@ function updateProjectiles(
   mission: MissionDefinition,
   delta: number,
 ): void {
+  if (!Number.isFinite(delta) || delta <= 0) return;
   const next: ProjectileState[] = [];
   for (const projectile of state.projectiles) {
+    let flightDelta = delta;
+    if ((projectile.launchDelaySeconds ?? 0) > 0) {
+      if (state.phase === "dead" || state.phase === "finished") continue;
+      const remaining = projectile.launchDelaySeconds!;
+      projectile.launchDelaySeconds = Math.max(0, remaining - delta);
+      if (projectile.launchDelaySeconds > 0) { next.push(projectile); continue; }
+      flightDelta = Math.max(0, delta - remaining);
+    }
     if (projectile.spentPickup) {
+      const fallVelocity = Math.min(1200, Math.max(0, projectile.velocityY) + GRAVITY * flightDelta);
+      const diameter = projectile.radius * 2;
+      const pickupMotion = resolvePlatformMotion(
+        { x: projectile.x - projectile.radius, y: projectile.y - projectile.radius,
+          width: diameter, height: diameter, velocityX: 0, velocityY: fallVelocity },
+        { x: projectile.x - projectile.radius, y: projectile.y - projectile.radius + fallVelocity * flightDelta },
+        [...state.world.platforms, ...state.world.covers
+          .filter(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id))
+          .map(cover => ({ ...cover, collision: "solid" as const }))],
+        state.world.floorY,
+      );
+      projectile.x = pickupMotion.x + projectile.radius;
+      projectile.y = pickupMotion.y + projectile.radius;
+      projectile.velocityX = 0;
+      projectile.velocityY = pickupMotion.velocityY;
       const pickupBox = {
         x: projectile.x - projectile.radius - 5,
         y: projectile.y - projectile.radius - 5,
@@ -11845,6 +14013,10 @@ function updateProjectiles(
         const recoveryMessage =
           projectile.weaponId === "yautja-bow"
             ? "Flèche Yautja récupérée."
+            : projectile.weaponId === "spear-gun"
+              ? "Projectile de fusil-lance récupéré."
+              : projectile.weaponId === "shuriken"
+                ? "Shuriken récupéré."
             : "Combistick récupéré.";
         restoreProjectileAmmo(
           state,
@@ -11859,7 +14031,7 @@ function updateProjectiles(
 
     const movementStart = { x: projectile.x, y: projectile.y };
     if (
-      projectile.weaponId === "smart-disc" &&
+      (projectile.weaponId === "smart-disc" || projectile.weaponId === "grappling-hook") &&
       projectile.recovery === "return"
     ) {
       const hunterPosition = {
@@ -11876,13 +14048,13 @@ function updateProjectiles(
           returning: projectile.returning ?? false,
         },
         {
-          deltaSeconds: delta,
+          deltaSeconds: flightDelta,
           hunterPosition,
           speedPxPerSecond:
             projectile.flightSpeed ??
             Math.hypot(projectile.velocityX, projectile.velocityY),
           catchRadius: state.player.width * 0.42,
-          steeringAngle: !projectile.hostile && projectile.weaponSlotIndex === state.player.activeWeaponSlot &&
+          steeringAngle: projectile.weaponId === "smart-disc" && !projectile.hostile && projectile.weaponSlotIndex === state.player.activeWeaponSlot &&
             state.player.aiming
             ? state.player.aimAngle
             : undefined,
@@ -11895,17 +14067,18 @@ function updateProjectiles(
       projectile.outboundSeconds = flight.state.outboundSeconds;
       projectile.returning = flight.state.returning;
       if (flight.caught) {
-        restoreProjectileAmmo(state, projectile, "Smart Disc revenu au gant.");
+        restoreProjectileAmmo(state, projectile, projectile.weaponId === "grappling-hook"
+          ? "Grappin revenu en main." : "Smart Disc revenu au gant.");
         continue;
       }
     } else {
-      projectile.x += projectile.velocityX * delta;
-      projectile.y += projectile.velocityY * delta;
+      projectile.x += projectile.velocityX * flightDelta;
+      projectile.y += projectile.velocityY * flightDelta;
     }
-    projectile.life -= delta;
+    projectile.life -= flightDelta;
     projectile.coverGraceSeconds = Math.max(
       0,
-      projectile.coverGraceSeconds - delta,
+      projectile.coverGraceSeconds - flightDelta,
     );
     let consumed = false;
     let turnedAfterHit = false;
@@ -11916,32 +14089,71 @@ function updateProjectiles(
     };
     // Sweep the complete fixed step and choose the first obstacle in space,
     // not the first entry in an authored array. Thin covers remain solid.
-    const coverImpact = projectile.coverGraceSeconds <= 0
-      ? [...state.world.covers,
+    const coverImpact = [...state.world.covers.map(cover => ({ ...cover, structural: false })),
+          ...(projectile.recovery === "pickup" ? [{ id: "recoverable-world-floor", x: 0,
+            y: state.world.floorY, width: state.world.width, height: 1,
+            protection: 1, destructible: false, structural: true }] : []),
           ...(state.world.platforms ?? []).filter(platform => platform.collision === "solid")
-            .map(platform => ({ ...platform, protection: 1, destructible: false }))]
+            .map(platform => ({ ...platform, protection: 1, destructible: false, structural: true }))]
           .filter(cover => !state.brokenPillarIds.has(cover.id))
+          .filter(cover => {
+            if (projectile.coverGraceSeconds <= 0 ||
+              sweptProjectileImpactTime(movementStart, movementStart, projectile.radius, cover) === null) return true;
+            // Launch grace only permits leaving the containing cover. It never
+            // disables a different obstacle farther along the shot's path.
+            if (!cover.structural) return false;
+            // A returning disc/claw may start exactly on the wall it just hit.
+            // Permit outward/tangent motion there, but not a shot inside a wall.
+            const r = projectile.radius, epsilon = 1e-6;
+            const leavesSurface =
+              movementStart.x <= cover.x - r + epsilon && movementEnd.x <= movementStart.x ||
+              movementStart.x >= cover.x + cover.width + r - epsilon && movementEnd.x >= movementStart.x ||
+              movementStart.y <= cover.y - r + epsilon && movementEnd.y <= movementStart.y ||
+              movementStart.y >= cover.y + cover.height + r - epsilon && movementEnd.y >= movementStart.y;
+            return !leavesSurface;
+          })
           .map(cover => ({ cover, time: sweptProjectileImpactTime(movementStart, movementEnd, projectile.radius, cover) }))
           .filter((hit): hit is { cover: typeof hit.cover; time: number } => hit.time !== null)
-          .sort((a, b) => a.time - b.time)[0]
-      : undefined;
+          .sort((a, b) => a.time - b.time)[0];
     const blockingCover = coverImpact?.cover;
     const firstCoverTime = coverImpact?.time ?? Infinity;
     if (!consumed && projectile.hostile) {
+      // V12: a captive is the same physical body as on the outward hunt.
+      // Stray hostile fire uses the common sweep and nearest-impact rule;
+      // wounded/inactive actors follow the companions' non-target contract.
       const impacts = [
-        { companion: null as HuntCompanion | null, body: state.player },
-        ...(state.insertion?.companions ?? []).filter(member => member.status === 'active').map(member => ({ companion: member, body: member })),
+        { kind: "hunter" as const, body: state.player },
+        ...(state.insertion?.companions ?? []).filter(member => member.status === 'active' &&
+          boardingNativePassengerOnDeckV13(state.boardingReturnV13, "crew", member.id))
+          .map(member => ({ kind: "companion" as const, body: member })),
+        ...(state.boardingCaptivesV10 ?? [])
+          .filter(captive => captive.health > 0 && (captive.status === "restrained" || captive.status === "freed") &&
+            boardingNativePassengerOnDeckV13(state.boardingReturnV13, "captive", captive.id))
+          .map(captive => ({ kind: "captive" as const, body: captive })),
+        ...Object.values(state.player.weaponMechanics?.scoutsV1 ?? {}).filter((scout): scout is HuntScoutStateV1 =>
+          !!scout && scout.health > 0 && !["docked", "spent"].includes(scout.phase)).map(scout => {
+            const radius = HUNT_SCOUT_PROFILES_V1[scout.kind].radius;
+            return { kind: "scout" as const, scout, body: { x: scout.x - radius, y: scout.y - radius, width: radius * 2, height: radius * 2 } };
+          }),
       ].map(target => ({ ...target, time: sweptProjectileImpactTime(movementStart, movementEnd, projectile.radius, target.body) }))
         .filter((hit): hit is typeof hit & { time: number } => hit.time !== null && hit.time < firstCoverTime)
         .sort((a, b) => a.time - b.time);
       const impact = impacts[0];
       if (impact) {
         placeAtImpact(impact.time);
-        if (impact.companion) hurtHuntCompanion(impact.companion, projectile.damage);
-        else hurtPlayer(state, projectile.damage, mission);
+        if (impact.kind === "scout") {
+          const damaged = damageHuntScoutV1(impact.scout, projectile.damage);
+          state.player.weaponMechanics!.scoutsV1![impact.scout.kind] = damaged.state;
+          if (damaged.events.some(event => event.type === "damaged")) announce(state,
+            HUNT_SCOUT_PROFILES_V1[impact.scout.kind].label + " hors service : retour au clan nécessaire.", 2);
+        } else if (impact.kind === "companion") hurtHuntCompanion(impact.body, projectile.damage);
+        else if (impact.kind === "captive") hurtBoardingCaptiveV12(impact.body, projectile.damage);
+        else hurtPlayer(state, projectile.damage, mission, movementStart.x);
         consumed = true;
       }
-    } else if (!consumed) {
+    } else if (!consumed &&
+      (projectile.hitEnemyIds?.length ?? 0) < (projectile.maxTargetHits ?? 1) &&
+      !(projectile.weaponId === "grappling-hook" && projectile.returning)) {
       const targets = [
         ...state.enemies.filter((enemy) => enemy.alive && enemy.active),
         ...(state.boss.active && state.boss.alive ? [state.boss] : []),
@@ -11958,12 +14170,15 @@ function updateProjectiles(
             recordPlasmaRestraintViolation(state, mission, enemy);
           }
           damageEnemy(state, mission, enemy, projectile.damage, "weapon");
+          if (projectile.weaponId === "grappling-hook") {
+            applyProducedWeaponImpactControl(state, enemy, "grappling-hook", projectile.weaponModelId);
+          }
           projectile.hitEnemyIds = [
             ...(projectile.hitEnemyIds ?? []),
             enemy.id,
           ];
           if (
-            projectile.weaponId === "plasma-caster" &&
+            (projectile.weaponId === "plasma-caster" || projectile.weaponId === "energy-rifle") &&
             (projectile.splashRadius ?? 0) > 0
           ) {
             const impact = { x: projectile.x, y: projectile.y };
@@ -11991,7 +14206,7 @@ function updateProjectiles(
                   splashOcclusion,
                 );
                 if (splashDamage <= projectile.damage * 0.025) continue;
-                recordPlasmaRestraintViolation(state, mission, nearby);
+                if (projectile.weaponId === "plasma-caster") recordPlasmaRestraintViolation(state, mission, nearby);
                 damageEnemy(
                   state,
                   mission,
@@ -12052,7 +14267,8 @@ function updateProjectiles(
           restoreProjectileAmmo(
             state,
             projectile,
-            "Smart Disc rappelé après trajectoire bloquée.",
+            projectile.weaponId === "grappling-hook" ? "Grappin rappelé après trajectoire bloquée."
+              : "Smart Disc rappelé après trajectoire bloquée.",
           );
           continue;
         }
@@ -12088,7 +14304,8 @@ function updateProjectiles(
           restoreProjectileAmmo(
             state,
             projectile,
-            "Smart Disc rappelé par sécurité.",
+            projectile.weaponId === "grappling-hook" ? "Grappin rappelé par sécurité."
+              : "Smart Disc rappelé par sécurité.",
           );
         } else {
           projectile.returning = true;
@@ -12323,63 +14540,210 @@ interface HoundUiV147 {
   healthShare: number;
   wounded: boolean;
   dead: boolean;
+  leashAttached: boolean;
+  leashTension: number;
+  leashObstructed: boolean;
+  leashDistance: number;
+  leashCanAttach: boolean;
+  leashLength: number;
 }
 
 function attachHoundV147(state: GameState, hound: HoundV147): void {
   // Field coordinates are at ground level (feet), like the hunter's and the prey's.
   const at = { x: state.player.x + state.player.width / 2 - 40, y: state.world.floorY };
   state.houndFieldV147 = createHoundFieldV147(hound, at);
-  state.houndV147 = { name: hound.name, bond: hound.bond, appearance: hound.appearance };
+  state.houndV147 = { name: hound.name, bond: hound.bond, appearance: hound.appearance, catalogueId: hound.catalogueId };
   state.houndMarkV147 = null;
 }
 
 /** Checkpoint field of the same hound; otherwise the live one (old checkpoints). */
-function restoredHoundFieldV147(state: GameState, checkpoint: MissionCheckpointPayload): HoundFieldV147 | undefined {
+function restoredHoundFieldV147(
+  state: GameState, checkpoint: MissionCheckpointPayload, mode: "retry" | "resume",
+): HoundFieldV147 | undefined {
   if (!state.houndFieldV147) return undefined;
   if (!checkpoint.houndFieldV147) return state.houndFieldV147;
   const field = restoreHoundFieldV147(checkpoint.houndFieldV147);
   const original = state.houndFieldV147;
   if (!field || field.houndId !== original.houndId || (field.aptitude && field.aptitude !== original.aptitude)) return original;
   if (!field.aptitude && original.aptitude) field.aptitude = original.aptitude;
-  return field;
+  // A cold resume restores the recorded commands and health. Restarting an
+  // earlier checkpoint in the same hunt cannot undo a real wound or death.
+  return mode === "retry" ? retainHoundInjuryV147(field, original) : field;
 }
 
 /** Height above the floor a hound can still reach with a bite or a push (proposé). */
 const HOUND_REACH_ABOVE_FLOOR_V147 = 60;
+/** Ground body beneath the existing 54 px silhouette; this controller cannot climb. */
+const HOUND_GROUND_BODY_V147 = { width: 60, height: 54 };
+
+function houndSightV147(state: GameState, target: { x: number; y: number },
+  from = state.houndFieldV147 && { x: state.houndFieldV147.x, y: state.houndFieldV147.y - 27 }): boolean {
+  return !!from && distance(from, target) <= HOUND_TARGET_RANGE_V147 &&
+    huntInsertionLineOfSight(from, target, state.world,
+      state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)));
+}
+
+function resolveHoundMotionV147(state: GameState, from: { x: number; y: number },
+  desired: { x: number; y: number }): { x: number; y: number } {
+  const { width, height } = HOUND_GROUND_BODY_V147;
+  const body = { x: from.x - width / 2, y: from.y - height, width, height,
+    velocityX: desired.x - from.x, velocityY: 0 };
+  const motion = resolvePlatformMotion(body,
+    { x: clamp(desired.x, width / 2, state.world.width - width / 2) - width / 2,
+      y: state.world.floorY - height }, state.world.platforms, state.world.floorY);
+  return { x: motion.x + width / 2, y: motion.y + height };
+}
 
 /**
  * Prey the hound may work on. The hound stays on the ground: every position
- * is projected onto the floor, and only prey standing near the floor can be
- * driven or bitten (tracking follows the scent below any prey). The mission's
- * target (boss) can be tracked but never driven or attacked: the duel belongs
- * to the hunter (proposé).
+ * is projected onto the floor, and only observed prey standing near the floor
+ * can be driven or bitten. Tracking may follow a real surviving footprint;
+ * that clue never reveals the hidden animal's present position. The mission's
+ * target remains reserved for the hunter by this campaign's support rules.
  */
 function houndPreyV147(state: GameState, tracking: boolean, attackTargetId: string | null = null): FieldPreyV147[] {
   const floor = state.world.floorY;
-  return state.enemies
-    .filter(enemy => enemy.id === attackTargetId && !enemy.alive ||
-      enemy.active && enemy.alive && (tracking ||
-        !enemy.boss && floor - (enemy.y + enemy.height) <= HOUND_REACH_ABOVE_FLOOR_V147))
-    .map(enemy => ({ id: enemy.id, x: enemy.x + enemy.width / 2, y: floor, alive: enemy.alive,
-      trailAge: Math.max(0, state.elapsed - enemy.lastTrackAt) }));
+  return state.enemies.flatMap((enemy): FieldPreyV147[] => {
+    if (!enemy.active || !enemy.alive && enemy.id !== attackTargetId) return [];
+    const center = { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 };
+    const visible = houndSightV147(state, center);
+    if (visible && (tracking || !enemy.boss &&
+        Math.abs(floor - (enemy.y + enemy.height)) <= HOUND_REACH_ABOVE_FLOOR_V147)) {
+      return [{ id: enemy.id, x: center.x, y: floor, alive: enemy.alive, trailAge: 0 }];
+    }
+    if (!tracking || !enemy.alive) return [];
+    const trace = state.tracks.filter(track => track.sourceId === enemy.id &&
+      state.elapsed >= track.createdAtSeconds && state.elapsed - track.createdAtSeconds < track.lifetimeSeconds &&
+      Math.abs(floor - track.y) <= HOUND_REACH_ABOVE_FLOOR_V147 &&
+      !state.houndFieldV147?.markedIds.includes(`trail:${track.id}`) &&
+      houndSightV147(state, { x: track.x, y: track.y - 12 }))
+      .sort((a, b) => b.createdAtSeconds - a.createdAtSeconds)[0];
+    return trace ? [{ id: enemy.id, x: trace.x, y: floor, alive: true,
+      trailAge: state.elapsed - trace.createdAtSeconds, trailId: `trail:${trace.id}` }] : [];
+  });
 }
 
 const houndOrderDefinitionV147 = (order: HoundOrderIdV147, aptitude?: HoundAptitudeV147) =>
   houndOrdersV147(aptitude).find(entry => entry.id === order);
 
+/** Only closed solids obstruct the chain; one-way platforms remain traversable. */
+function nativeHoundLeashEnvironmentV1(state: GameState, appearance?: HunterAppearance): HoundLeashEnvironmentV1 & { collarOffset: { x: number; y: number } } {
+  const houndX = state.houndFieldV147?.x ?? state.player.x;
+  const facing = state.houndFacingV147 ?? (state.player.x + state.player.width / 2 >= houndX ? 1 : -1);
+  return {
+    hand: solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.handGrip,
+    collarOffset: houndCollarOffsetV1(state.houndV147?.catalogueId, facing),
+    obstacles: [
+      ...state.world.platforms.filter(platform => platform.collision === "solid"),
+      ...state.world.covers.filter(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id)),
+      { x: 0, y: state.world.floorY, width: state.world.width, height: 2000 },
+    ],
+  };
+}
+
+/** Final rig reconciliation only: no hound movement, combat, or physics time is advanced. */
+function finalizeHoundLeashNativeV1(state: GameState, field: HoundFieldV147, appearance?: HunterAppearance): HoundFieldV147 {
+  if (field.leashV1?.attached) {
+    const tether = field.leashV1;
+    const surfaces = [
+      ...state.world.platforms,
+      ...state.world.covers.filter(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id))
+        .map(cover => ({ ...cover, collision: "solid" as const })),
+    ];
+    let corrected = false;
+    // Stopping a pull changes the rig from run/jump to idle/fall. Reproject that
+    // real pose as well: otherwise its new hand can silently add chain length.
+    // Four bounded passes allow the body, velocity and rig pose to agree.
+    for (let pass = 0; pass < 4; pass++) {
+      const actual = nativeHoundLeashEnvironmentV1(state, appearance);
+      // A turned body moves its neck socket even when the hunter hand is still.
+      const collar = { x: field.x + actual.collarOffset.x, y: field.y + actual.collarOffset.y };
+      const allowed = constrainHoundLeashHandV1({ ...tether, collar }, actual.hand, actual.obstacles, state.player.grounded ? "horizontal" : "both");
+      const correction = { x: allowed.position.x - actual.hand.x, y: allowed.position.y - actual.hand.y };
+      if (Math.hypot(correction.x, correction.y) <= 0.00001) break;
+      corrected = true;
+      const motion = resolvePlatformMotion(state.player, {
+        x: clamp(state.player.x + correction.x, 0, state.world.width - state.player.width),
+        y: state.player.y + correction.y,
+      }, surfaces, state.world.floorY);
+      state.player.x = motion.x; state.player.y = motion.y;
+      if (Math.abs(correction.x) > 0.00001) state.player.velocityX = 0;
+      if (Math.abs(correction.y) > 0.00001) state.player.velocityY = 0;
+      state.player.grounded = motion.grounded;
+    }
+    const actual = nativeHoundLeashEnvironmentV1(state, appearance);
+    const collar = { x: field.x + actual.collarOffset.x, y: field.y + actual.collarOffset.y };
+    if (corrected || Math.hypot(actual.hand.x - tether.hand.x, actual.hand.y - tether.hand.y) > 0.00001 ||
+      Math.hypot(collar.x - tether.collar.x, collar.y - tether.collar.y) > 0.00001) {
+      // A render reanchor is accepted only at the real hand and only within the
+      // available chain length. It does not consume another simulation tick.
+      const anchored = reanchorHoundLeashV1(tether, actual.hand, collar, actual.obstacles);
+      if (anchored) field.leashV1 = anchored;
+      else {
+        // If a moving solid or changed rig pose makes the constraint impossible,
+        // release the handle visibly; never teleport an actor through a wall.
+        const released = issueHoundLeashV1(field, false, actual);
+        if (released.ok) field = released.field;
+        announce(state, "Poignée libérée : le point d’accroche est bloqué.", 2);
+      }
+    }
+    state.houndLeashHandV1 = actual.hand;
+  }
+  if (!field.leashV1?.attached) state.houndLeashHandV1 = nativeHoundLeashEnvironmentV1(state, appearance).hand;
+  return field;
+}
+
 function updateHoundV147(
   state: GameState, mission: MissionDefinition, input: InputHub, delta: number,
   /** Order chosen directly in the HUD or with the right stick. */
   directOrder: HoundOrderIdV147 | null = null,
+  directLeash: boolean | null = null,
+  appearance?: HunterAppearance,
+  directLeashLength: number | null = null,
 ): void {
   let field = state.houndFieldV147;
   const hound = state.houndV147;
-  if (!field || !hound) { input.pressed.delete("houndOrder"); return; }
+  if (!field || !hound || state.paused || state.player.health <= 0 || state.phase === "dead" || state.phase === "finished") {
+    input.pressed.delete("houndOrder"); return;
+  }
+  const leash = nativeHoundLeashEnvironmentV1(state, appearance);
+  state.houndLeashHandV1 = leash.hand;
+  if (directLeash !== null) {
+    const issued = issueHoundLeashV1(field, directLeash, leash);
+    if (issued.ok) {
+      field = issued.field;
+      announce(state, directLeash ? `${hound.name} est en laisse.` : `${hound.name} est libre.`, 1.6);
+    } else announce(state, issued.reason === "too-far" ? "Rapproche-toi du collier pour fixer la chaîne."
+      : issued.reason === "dead" ? `${hound.name} est mort.`
+      : issued.reason === "blocked" ? "Le point d’accroche est bloqué. Rapproche-toi sans obstacle."
+      : "Cette longueur de laisse n’est pas disponible.", 2);
+  }
+  if (directLeashLength !== null && !field.dead) {
+    const adjusted = field.leashV1 && resizeHoundLeashV1(field.leashV1, directLeashLength, {
+      hand: leash.hand,
+      collar: { x: field.x + leash.collarOffset.x, y: field.y + leash.collarOffset.y },
+      obstacles: leash.obstacles,
+    });
+    if (adjusted?.ok) {
+      field = { ...field, leashV1: adjusted.state };
+      const label = directLeashLength === HOUND_LEASH_V1.minLength ? "courte"
+        : directLeashLength === HOUND_LEASH_V1.maxLength ? "longue" : "standard";
+      announce(state, `Chaîne ${label} réglée.`, 1.6);
+    } else announce(state, !adjusted || adjusted.reason === "not-attached" ? "Attache la laisse avant de régler sa longueur."
+      : adjusted.reason === "too-short" ? "Rappelle le chien ou rapproche-toi : cette longueur ne suffit pas au trajet de la chaîne."
+      : adjusted.reason === "blocked" ? "Le trajet de la chaîne est bloqué. Le réglage est conservé."
+      : "Cette longueur de laisse n’est pas disponible.", 2.4);
+  }
   const player = { x: state.player.x + state.player.width / 2, y: state.world.floorY };
   const cycled = consume(input, "houndOrder");
   if (cycled || directOrder) {
     const target = pickHoundTargetV147(
-      { x: player.x, y: player.y, facing: state.player.facing }, houndPreyV147(state, false));
+      { x: player.x, y: player.y, facing: state.player.facing }, houndPreyV147(state, false)
+        .filter(prey => {
+          const enemy = state.enemies.find(entry => entry.id === prey.id)!;
+          return houndSightV147(state, { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 },
+            { x: player.x, y: state.player.y + state.player.height / 2 });
+        }));
     const next = directOrder ?? nextHoundOrderV147(field.order, hound.bond, !!target, field.aptitude);
     const definition = houndOrderDefinitionV147(next, field.aptitude);
     const needsPrey = houndOrderModeV147(next, field.aptitude) === "attack";
@@ -12399,14 +14763,19 @@ function updateHoundV147(
   const wasWounded = field.wounded, wasDead = field.dead, fromX = field.x;
   const mode = houndOrderModeV147(field.order, field.aptitude);
   const prey = houndPreyV147(state, mode === "track", mode === "attack" ? field.targetId : null);
-  const step = stepHoundFieldV147(field, { dt: delta, player, prey });
+  const step = stepHoundFieldV147(field, { dt: delta, player, prey, leash,
+    resolveMotion: (from, desired) => resolveHoundMotionV147(state, from, desired) });
   field = step.field;
+  field = finalizeHoundLeashNativeV1(state, field, appearance);
   for (const event of step.events) {
     const enemy = "preyId" in event ? state.enemies.find(entry => entry.id === event.preyId) : undefined;
     if (event.type === "push" && enemy && enemy.alive) {
-      enemy.x = clamp(enemy.x + event.dx, 0, state.world.width - enemy.width);
+      const motion = resolvePlatformMotion({ ...enemy, velocityY: 0 },
+        { x: clamp(enemy.x + event.dx, 0, state.world.width - enemy.width), y: enemy.y },
+        state.world.platforms, state.world.floorY);
+      enemy.x = motion.x;
     } else if (event.type === "bite" && enemy && enemy.alive && enemy.active) {
-      damageEnemy(state, mission, enemy, event.damage, "weapon");
+      damageEnemy(state, mission, enemy, event.damage, "hound");
       // The prey fights back while it stands (provisional value, proposé).
       if (enemy.alive) field = damageHoundFieldV147(field, Math.max(1, enemy.damage * 0.35));
     } else if (event.type === "marked" && enemy) {
@@ -12415,6 +14784,8 @@ function updateHoundV147(
         until: state.elapsed + (event.visibleSeconds ?? HOUND_MARK_SECONDS_V147),
       };
       announce(state, `${hound.name} marque une proie.`, 1.6);
+    } else if (event.type === "trail-found") {
+      announce(state, `${hound.name} a retrouvé une trace. La proie reste hors de vue.`, 2.4);
     } else if (event.type === "driven") {
       announce(state, `${hound.name} a rabattu la proie vers toi.`, 1.6);
     } else if (event.type === "returned") {
@@ -12428,28 +14799,45 @@ function updateHoundV147(
   if (field.dead && !wasDead) announce(state, `${hound.name} est mort. Il ne reviendra pas.`, 4);
   else if (field.wounded && !wasWounded) announce(state, `${hound.name} est blessé et revient au pied.`, 3);
   if (Math.abs(field.x - fromX) > 0.5) state.houndFacingV147 = field.x > fromX ? 1 : -1;
-  if (state.houndMarkV147 && (field.dead || state.houndMarkV147.until <= state.elapsed)) state.houndMarkV147 = null;
+  state.houndMovingV1 = Math.abs(field.x - fromX) > 0.15;
+  if (state.houndMarkV147) {
+    const marked = state.enemies.find(enemy => enemy.id === state.houndMarkV147?.preyId && enemy.active && enemy.alive);
+    if (field.dead || state.houndMarkV147.until <= state.elapsed || !marked ||
+        !houndSightV147(state, { x: marked.x + marked.width / 2, y: marked.y + marked.height / 2 },
+          { x: field.x, y: field.y - 27 })) state.houndMarkV147 = null;
+  }
   state.houndFieldV147 = field;
 }
 
 function houndUiV147(state: GameState): HoundUiV147 | null {
   const field = state.houndFieldV147, hound = state.houndV147;
   if (!field || !hound) return null;
+  const environment = nativeHoundLeashEnvironmentV1(state);
+  const hand = state.houndLeashHandV1 ?? environment.hand;
+  const collar = { x: field.x + environment.collarOffset.x, y: field.y + environment.collarOffset.y };
+  const leashDistance = Math.hypot(hand.x - collar.x, hand.y - collar.y);
   return { name: hound.name, bond: hound.bond, aptitude: field.aptitude, order: field.order, orderDone: field.orderDone,
     ordersCompleted: field.ordersCompleted, healthShare: field.health / field.maxHealth,
-    wounded: field.wounded, dead: field.dead };
+    wounded: field.wounded, dead: field.dead,
+    leashAttached: !!field.leashV1?.attached, leashTension: field.leashV1?.tension ?? 0,
+    leashObstructed: !!field.leashV1?.obstructed, leashDistance,
+    leashLength: field.leashV1?.length ?? HOUND_LEASH_V1.length,
+    leashCanAttach: !field.dead && leashDistance <= HOUND_LEASH_V1.attachDistance &&
+      isHoundLeashSegmentClearV1(hand, collar, environment.obstacles),
+  };
 }
 
 function drawHoundV147(
   context: CanvasRenderingContext2D, state: GameState,
   portrait?: HTMLImageElement | null, entry?: HoundCatalogueEntryV147,
+  supportArt: HuntSupportAssetBankV1 = {},
 ): void {
   const field = state.houndFieldV147;
   if (!field) return;
   const mark = state.houndMarkV147;
   if (mark) {
     const prey = state.enemies.find(entry => entry.id === mark.preyId && entry.alive);
-    if (prey) {
+    if (prey && houndSightV147(state, { x: prey.x + prey.width / 2, y: prey.y + prey.height / 2 })) {
       const x = prey.x + prey.width / 2, y = prey.y - 18;
       context.save();
       context.strokeStyle = "#ffb347"; context.lineWidth = 2;
@@ -12457,9 +14845,14 @@ function drawHoundV147(
       context.restore();
     }
   }
-  if (field.x < state.cameraX - 120 || field.x > state.cameraX + VIEW_WIDTH + 120) return;
+  if ((field.x < state.cameraX - 120 || field.x > state.cameraX + VIEW_WIDTH + 120) && !field.leashV1?.attached) return;
   const facing = state.houndFacingV147 ?? (state.player.x + state.player.width / 2 >= field.x ? 1 : -1);
   const groundY = field.y;
+  const nativeBody = drawHuntHoundV1(context, supportArt, state.houndV147?.catalogueId, {
+    x: field.x, y: groundY, facing, clockSeconds: state.elapsed, appearance: state.houndV147?.appearance,
+    phase: field.dead ? "dead" : field.biteCooldown > 0.64 ? "bite" : state.houndMovingV1 ? "moving" : "idle",
+  });
+  if (!nativeBody) {
   context.save();
   context.translate(field.x, groundY);
   if (field.dead) { context.rotate(facing * Math.PI / 2.4); context.globalAlpha = 0.7; }
@@ -12497,6 +14890,8 @@ function drawHoundV147(
     }
   }
   context.restore();
+  }
+  drawHoundLeashV1(context, supportArt, field, facing, houndCollarOffsetV1(state.houndV147?.catalogueId, facing));
   if (!field.dead) {
     context.save();
     context.fillStyle = "#07100fd9"; context.fillRect(field.x - 26, groundY - 62, 52, 4);
@@ -12520,7 +14915,7 @@ function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, d
   const player = state.player;
   const runtime = state.customTerrainV1 ??= { state: createHuntTerrainStateV1(), footDepth: 0 };
   const frame = stepHuntTerrainV1(runtime.state, primitives, {
-    body: { x: player.x, y: player.y, width: player.width, height: player.height, grounded: player.grounded, velocityX: player.velocityX },
+    body: { x: player.x, y: player.y, width: player.width, height: player.height, grounded: player.grounded, velocityX: player.velocityX, velocityY: player.velocityY },
     floorY: state.world.floorY, elapsed: state.elapsed, deltaSeconds: delta });
   runtime.state = frame.state;
   runtime.footDepth = frame.footDepth;
@@ -12534,6 +14929,14 @@ function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, d
     if (frame.liftSpeed !== null) { player.velocityY = Math.min(player.velocityY, -frame.liftSpeed); player.grounded = false; }
     if (frame.fallCap !== null) player.velocityY = Math.min(player.velocityY, frame.fallCap);
   }
+  if (frame.cabinSupported && !player.climbing) {
+    // The cabin has a real moving deck, not a rising wind column.
+    // Carry the hunter vertically in the fixed physics step and keep footing
+    // through the upper/lower dwell, until a jump or horizontal exit.
+    player.y += frame.carryY;
+    player.velocityY = 0;
+    player.grounded = true;
+  }
   if (frame.ceilingY !== null && player.y < frame.ceilingY && player.y + player.height > frame.ceilingY + 8) {
     player.y = frame.ceilingY;
     player.velocityY = Math.max(0, player.velocityY);
@@ -12545,8 +14948,16 @@ function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, d
     }
   }
   player.x = clamp(player.x, 0, state.world.width - player.width);
-  if (frame.damagePerSecond > 0 && !trophyExtractionProtected(state)) {
-    state.environmentDamage += frame.damagePerSecond * delta;
+  const pressureAtHunter = state.customLevel?.shipInterior
+    ? shipPressureAtWorldX_V8(
+        state.customLevel.shipInterior,
+        shipPressureNetworkV8(state.customLevel.shipInterior,primitives,frame.state.openedAt,state.elapsed),
+        player.x+player.width/2,
+      )
+    : null;
+  const totalEnvironmentalDamage=frame.damagePerSecond+(pressureAtHunter?.respiratoryDamagePerSecond??0);
+  if (totalEnvironmentalDamage > 0 && !trophyExtractionProtected(state)) {
+    state.environmentDamage += totalEnvironmentalDamage * delta;
     if (state.environmentDamage >= 1 && player.invulnerability <= 0) {
       const damage = state.environmentDamage;
       state.environmentDamage = 0;
@@ -12555,6 +14966,7 @@ function stepHuntCustomTerrainV1(state: GameState, mission: MissionDefinition, d
   }
   if (frame.events.includes("plate-pressed")) queueSound(state, "enemy-alert");
   if (frame.events.includes("door-opened")) announce(state, "Plaque enfoncée : la porte scellée s’ouvre.", 2.6, "tactical");
+  if (frame.events.includes("pressure-sealed")) announce(state, "Vanne de secours fermée : fuite atmosphérique colmatée.", 3.2, "tactical");
   if (frame.events.includes("gate-opened")) announce(state, "La grille de l’enclos se lève.", 2.4, "tactical");
   if (frame.events.includes("sink-max")) announce(state, "Le sable t’avale : saute pour t’en arracher.", 2.4, "tactical");
   if (frame.events.includes("gust")) announce(state, "Rafale : tiens-toi au sol.", 1.4, "routine");
@@ -12634,6 +15046,303 @@ function stepHuntCustomExtensionsV1(state: GameState, mission: MissionDefinition
   }
 }
 
+/** Durable ownership belongs to the boarding host, never to the planetary sidecar. */
+const boardingNativePersistenceV13 = new WeakMap<GameState, () => boolean>();
+
+interface BoardingNativeHuntLifecycleV14 {
+  checkpoint: (payload: HuntPersistencePayload) => boolean;
+  finish: (report: MissionResult) => void;
+  elapsed: number;
+  key: string | null;
+  finished: boolean;
+}
+const boardingNativeHuntLifecycleV14 = new WeakMap<GameState, BoardingNativeHuntLifecycleV14>();
+
+/** Only a route-owned native hunt opts into irreversible combat and outbound saves. */
+function attachBoardingNativeHuntLifecycleV14(state: GameState,
+  checkpoint: BoardingNativeHuntLifecycleV14["checkpoint"],
+  finish: BoardingNativeHuntLifecycleV14["finish"]): boolean {
+  if (!state.nativeBoardingV13 || !state.customLevel?.id.startsWith("ship-boarding-")) return false;
+  boardingNativeHuntLifecycleV14.set(state, { checkpoint, finish, elapsed: state.elapsed, key: null, finished: false });
+  return true;
+}
+
+/** Discrete combat changes are saved immediately; motion and cooling clocks use the periodic save. */
+function boardingNativeHuntPersistenceKeyV14(state: GameState): string {
+  return JSON.stringify([
+    state.phase, state.damageTaken, state.kills, state.scans, state.supportKills, state.secondWindUsed,
+    state.player.health, state.player.medicomps, state.player.weaponAmmo,
+    medicompPersistenceKey(state.player), state.nextProjectileId, state.arsenal.sequence,
+    state.arsenal.slots.map(slot => slot.charges), state.nextCheckpointIndex,
+    [...state.completedObjectives], state.boardingRaisedAlertIdsV13,
+    state.enemies.map(enemy => [enemy.id, enemy.health, enemy.alive, enemy.active, enemy.scanned]),
+    [state.boss.health, state.boss.alive, state.boss.active, state.boss.scanned],
+    state.insertion.companions.map(member => [member.id, member.health, member.status, member.order]),
+    state.boardingCaptivesV10?.map(actor => [actor.id, actor.health, actor.status]),
+    state.trophyCarried, state.trophyClaim?.id,
+    state.regularTrophyDrops.map(drop => [drop.id, drop.collected]),
+  ]);
+}
+
+/** Refusal freezes these exact actors. A retry records them without healing or rebuilding the hull. */
+function checkpointBoardingNativeHuntV14(state: GameState, force = false): boolean {
+  const lifecycle = boardingNativeHuntLifecycleV14.get(state);
+  if (!lifecycle || lifecycle.finished || state.phase === "dead" || state.phase === "finished") return false;
+  if (state.boardingReturnV13) return true;
+  if (state.boardingCheckpointBlockedV13 && !force) return false;
+  const key = boardingNativeHuntPersistenceKeyV14(state);
+  if (!force && lifecycle.key === key && state.elapsed - lifecycle.elapsed < 15) return true;
+  const payload = persistencePayloadFor(state);
+  let accepted = false;
+  try { accepted = payload !== null && lifecycle.checkpoint(payload) === true; } catch { /* Treat a failed write as a refusal. */ }
+  if (accepted) {
+    lifecycle.key = key;
+    lifecycle.elapsed = state.elapsed;
+    state.boardingCheckpointBlockedV13 = false;
+  } else {
+    state.boardingCheckpointBlockedV13 = true;
+    state.paused = true;
+    announce(state, "Point de reprise refusé. Réessaie l'enregistrement avant de reprendre l'abordage.", 8, "tactical");
+  }
+  return accepted;
+}
+
+function retryBoardingNativeCheckpointV13(state: GameState): boolean {
+  if ((!state.boardingReturnV13 && !boardingNativeHuntLifecycleV14.has(state)) || !state.boardingCheckpointBlockedV13 ||
+      state.phase === "dead" || state.phase === "finished") return false;
+  const accepted = state.boardingReturnV13 ? boardingNativePersistenceV13.get(state)?.() !== false
+    : checkpointBoardingNativeHuntV14(state, true);
+  if (!accepted) return false;
+  state.boardingCheckpointBlockedV13 = false;
+  state.paused = true;
+  announce(state, state.boardingReturnV13
+    ? "Point de reprise confirmé. Reprends l'évacuation lorsque tu es prêt."
+    : "Point de reprise confirmé. Reprends l'abordage lorsque tu es prêt.", 5, "tactical");
+  return true;
+}
+
+function beginBoardingDecisionV13(state: GameState, outcome: "success" | "abandoned"): boolean {
+  if (!state.nativeBoardingV13 || !state.customLevel?.id.startsWith("ship-boarding-") ||
+      state.player.health <= 0 || state.boardingReturnV13) return false;
+  state.boardingExitRequestedV6 = false;
+  state.boardingReturnV13 = { version: 1, phase: "decision", outcome, decision: null, escape: null };
+  state.phase = "extraction";
+  state.paused = true;
+  state.lastCheckpoint = null;
+  state.dropShip = null;
+  state.trophyExtracting = false;
+  state.trophyRitual = null;
+  state.riteMenuCorpseId = null;
+  if (state.huntRites?.operation) state.huntRites = { ...state.huntRites, operation: null };
+  state.riteOperationDamageStart = null;
+  return true;
+}
+
+function boardingDecisionReportV13(state: GameState, mission: MissionDefinition, difficulty: DifficultyId): MissionResult {
+  // Success rules are previewed without prematurely recording a kept rule.
+  // The actual return can still break it; only its final report settles honor.
+  return resultFor({ ...state, honorEvents: state.honorEvents.map(event => ({ ...event })) },
+    mission, difficulty, state.boardingReturnV13?.outcome ?? "abandoned");
+}
+
+function beginBoardingReturnV13(state: GameState, request: BoardingNativeReturnRequestV13): boolean {
+  const previous = state.boardingReturnV13;
+  if (!state.nativeBoardingV13 || previous?.phase !== "decision" || !Number.isSafeInteger(request.id) ||
+      request.initial.status !== "running" || request.initial.sabotageArmed || request.initial.hatchSealed ||
+      request.initial.shipSeparation !== 0 || request.initial.distance !== state.world.width ||
+      (previous.outcome === "abandoned") !== (request.decision === "withdraw") ||
+      (request.decision === "sabotage") !== (request.initial.mission === "sabotage")) return false;
+  const session: BoardingNativeSessionV13 = {
+    ...previous, phase: "return", decision: request.decision,
+    // Doors/guards are already real world actors. Legacy abstract route
+    // obstacles must neither block native travel nor be marked falsely cleared.
+    escape: projectBoardingNativeEscapeV13({ ...request.initial, hazards: [], cleared: [] }, state),
+  };
+  if (!validBoardingNativeSessionV13(session)) return false;
+  state.boardingReturnV13 = session;
+  if (boardingNativePersistenceV13.get(state)?.() === false) {
+    state.boardingReturnV13 = previous;
+    state.paused = true;
+    return false;
+  }
+  state.boardingCheckpointBlockedV13 = false;
+  state.paused = false;
+  state.boardingFinishReportedV13 = false;
+  return true;
+}
+
+function boardingNativeCommitKeyV13(escape: BoardingEscapeStateV2): string {
+  return `${escape.sabotageArmed}|${escape.reactorDisarmedV5 === true}|${escape.hatchSealed}|` +
+    `${escape.sealedBreaches.join(",")}|` +
+    `${escape.crewV6?.map(actor => `${actor.id}:${actor.status}`).join(",")}|` +
+    `${escape.captivesV10?.map(actor => `${actor.id}:${actor.status}`).join(",")}`;
+}
+
+function stepBoardingNativeReturnV13(
+  state: GameState, mission: MissionDefinition, difficulty: DifficultyId,
+  input: BoardingNativeInputV13, delta: number, finish: (result: MissionResult) => void,
+): void {
+  const session = state.boardingReturnV13;
+  if (session?.phase !== "return" || !session.escape || state.boardingFinishReportedV13) return;
+  const before = session.escape;
+  const sourceBeforeLeave = state.insertion.companions.map(member => ({
+    id: member.id, status: member.status, velocityX: member.velocityX,
+    velocityY: member.velocityY, climbing: member.climbing,
+  }));
+  const captiveBeforeLeave = (state.boardingCaptivesV10 ?? []).map(actor => ({
+    id: actor.id, velocityX: actor.velocityX, velocityY: actor.velocityY,
+  }));
+  const passengers = commandBoardingNativePassengersV13(before, state, input);
+  const stepped = stepBoardingNativeSystemsV13({ ...passengers, progress: before.progress }, input,
+    delta, boardingNativePhysicalV13(passengers, state));
+  let escape = stepped.state;
+  if (stepped.pressureDamagePercent > 0) {
+    hurtPlayer(state, stepped.pressureDamagePercent * state.player.maxHealth / 100, mission, true);
+  }
+  // Pressure is the only new damage source; existing platform hazards and all
+  // combat already ran once on these very bodies in the native update above.
+  if (!before.hatchSealed) {
+    escape = { ...escape,
+      ...(escape.crewV6 ? { crewV6: escape.crewV6.map(actor => {
+        const source = state.insertion.companions.find(member => member.id === actor.id)!;
+        if (actor.status !== "active" || source.health <= 0) return actor;
+        const old = before.crewV6?.find(member => member.id === actor.id);
+        const exposure = boardingNativePressureExposureV13(escape, old?.at ?? actor.at, actor.at, delta);
+        const amount = (old?.damageRemainderV8 ?? 0) + exposure.damage;
+        const damage = Math.floor(amount);
+        if (damage > 0) {
+          source.health = Math.max(0, source.health - damage);
+          if (source.health === 0) { source.status = "downed"; source.velocityX = 0; source.climbing = false; }
+        }
+        return { ...actor, damageRemainderV8: amount - damage };
+      }) } : {}),
+      ...(escape.captivesV10 ? { captivesV10: escape.captivesV10.map(actor => {
+        const source = state.boardingCaptivesV10!.find(captive => captive.id === actor.id)!;
+        if ((actor.status !== "freed" && actor.status !== "restrained") || source.health <= 0) return actor;
+        const old = before.captivesV10?.find(captive => captive.id === actor.id);
+        const at = actor.body.x + actor.body.width / 2;
+        const previousAt = old ? old.body.x + old.body.width / 2 : at;
+        const exposure = boardingNativePressureExposureV13(escape, previousAt, at, delta);
+        const amount = (old?.damageRemainder ?? 0) + exposure.damage;
+        const damage = Math.floor(amount);
+        hurtBoardingCaptiveV12(source, damage);
+        return { ...actor, damageRemainder: amount - damage };
+      }) } : {}),
+    };
+  }
+  if (stepped.pressureDamagePercent > 0 && escape.integrity <= 0 && state.player.health > 0) {
+    // A native Second Wind is real. The scalar projection cannot kill that
+    // surviving body a second time after its medicomp was consumed.
+    escape = { ...escape, status: "running", event: state.message };
+  }
+  escape = projectBoardingNativeEscapeV13(escape, state);
+  if (state.player.health <= 0) escape = { ...escape, status: "lost",
+    event: "Le chasseur tombe dans la coque. Aucun retour sûr n'est confirmé." };
+  state.boardingReturnV13 = { ...session,
+    decision: before.mission === "sabotage" && escape.mission === "return" ? "leave" : session.decision,
+    escape,
+  };
+  if (escape.status === "running" && boardingNativeCommitKeyV13(before) !== boardingNativeCommitKeyV13(escape) &&
+      boardingNativePersistenceV13.get(state)?.() === false) {
+    // The only deliberately abandoned bodies must remain recoverable when
+    // their durable receipt is refused. Combat and already received wounds
+    // from this frame are not rewound.
+    if (input.leaveCrew || input.leaveCaptives) {
+      for (const old of sourceBeforeLeave) {
+        const member = state.insertion.companions.find(actor => actor.id === old.id)!;
+        if (input.leaveCrew && member.status === "left-behind" && old.status !== "left-behind") {
+          Object.assign(member, old, { status: member.health <= 0 ? "downed" : old.status });
+        }
+      }
+      if (input.leaveCaptives) for (const old of captiveBeforeLeave) {
+        const actor = state.boardingCaptivesV10!.find(captive => captive.id === old.id)!;
+        actor.velocityX = old.velocityX; actor.velocityY = old.velocityY;
+      }
+      const rolledBack = { ...escape,
+        ...(input.leaveCrew && escape.crewV6 ? { crewV6: escape.crewV6.map(actor =>
+          actor.status === "left-behind" ? { ...actor, status: before.crewV6?.find(old => old.id === actor.id)?.status ?? actor.status } : actor) } : {}),
+        ...(input.leaveCaptives && escape.captivesV10 ? { captivesV10: escape.captivesV10.map(actor =>
+          actor.status === "left-behind" ? { ...actor, status: before.captivesV10?.find(old => old.id === actor.id)?.status ?? actor.status } : actor) } : {}),
+      };
+      state.boardingReturnV13 = { ...state.boardingReturnV13, escape: projectBoardingNativeEscapeV13(rolledBack, state) };
+    }
+    state.boardingCheckpointBlockedV13 = true;
+    state.paused = true;
+    announce(state, "Point de reprise refusé. Réessaie l'enregistrement avant de reprendre l'évacuation.", 8, "tactical");
+    return;
+  }
+  if (escape.status !== "running") {
+    state.boardingFinishReportedV13 = true;
+    state.failureReported = true;
+    if (escape.status === "docked" && session.outcome === "success")
+      completeObjective(state, mission, objectiveByKind(mission, "extract")?.id);
+    state.phase = state.player.health <= 0 ? "dead" : "finished";
+    state.paused = true;
+    finish(resultFor(state, mission, difficulty, escape.status === "docked" ? session.outcome : "failed"));
+  }
+}
+
+function interruptPlayerWeapons(state: GameState, endHunt = false): void {
+  state.player.weaponChargeSeconds = 0;
+  if (state.player.weaponMechanics) state.player.weaponMechanics = interruptWeaponMechanics(state.player.weaponMechanics, endHunt);
+  if (endHunt) state.projectiles = state.projectiles.filter(projectile => !(projectile.launchDelaySeconds && projectile.launchDelaySeconds > 0));
+  if (endHunt && state.laserMineNetwork) state.laserMineNetwork.online = false;
+}
+
+function recoverPlayerLaserMine(state: GameState): boolean {
+  if (state.paused || state.player.health <= 0 || wristCannonActionBlocked(state) || !state.laserMineNetwork?.mines.length) return false;
+  const result = recoverLaserMine(state.laserMineNetwork, state.player, state.player.weaponAmmo,
+    laserMineWorldFor(state.world, state.brokenPillarIds, state.player.height));
+  if (!result.recovered) return false;
+  state.laserMineNetwork = result.state;
+  state.player.weaponAmmo[result.recovered.slot] += 1;
+  queueSound(state, "weapon-switch");
+  announce(state, "Mine récupérée. Une charge rendue à son emplacement d’origine.", 1.8);
+  return true;
+}
+
+/** Injectable world geometry is used only by technical fixtures while the native artwork is pending. */
+function updateLaserMines(state: GameState, mission: MissionDefinition, delta: number,
+  previousTargets: ReadonlyMap<string, LaserMineRect> = new Map(),
+  world?: LaserMineWorld): void {
+  if (!state.laserMineNetwork?.mines.length || state.paused || state.phase === "dead" || state.phase === "finished" ||
+    state.player.health <= 0 || !Number.isFinite(delta) || delta <= 0) return;
+  const targets = [...state.enemies, state.boss].filter(enemy => enemy.active && enemy.alive);
+  const result = stepLaserMineNetwork(state.laserMineNetwork,
+    world ?? laserMineWorldFor(state.world, state.brokenPillarIds, state.player.height), { deltaSeconds: delta,
+    energy: state.player.energy, jammed: state.energyWeaponsLocked,
+    targets: targets.map(enemy => ({ id: enemy.id, x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height,
+      previous: previousTargets.get(enemy.id) })),
+  });
+  state.laserMineNetwork = result.state; state.player.energy = result.energy;
+  for (const hit of result.hits) {
+    const enemy = targets.find(target => target.id === hit.targetId);
+    if (!enemy?.alive) continue;
+    damageEnemy(state, mission, enemy, hit.damage, "weapon");
+    state.playerUsedRangedWeapon = true; state.playerUsedEnergyWeapon = true;
+  }
+}
+
+/** Wound pulses use the normal damage/death path for trophies, honor and one-time kill credit. */
+function updateWeaponBleeding(state: GameState, mission: MissionDefinition, delta: number): void {
+  if (state.paused || state.phase === "dead" || state.phase === "finished" || state.player.health <= 0 ||
+    !Number.isFinite(delta) || delta <= 0) return;
+  for (const enemy of [...state.enemies, state.boss]) {
+    if (!enemy.weaponBleed) continue;
+    if (!enemy.alive) { delete enemy.weaponBleed; continue; }
+    if (!enemy.active) continue;
+    const targetPart = enemy.weaponBleed.targetPart;
+    if (targetPart && (!enemy.boss || mission.id !== "swamp-hydra" || !enemy.hydraHeads?.[targetPart])) {
+      delete enemy.weaponBleed; continue;
+    }
+    const pulse = tickWeaponBleed(enemy.weaponBleed, delta);
+    if (pulse.state) enemy.weaponBleed = pulse.state;
+    else delete enemy.weaponBleed;
+    if (pulse.damage > 0) damageEnemy(state, mission, enemy, pulse.damage, "melee", undefined, targetPart);
+    if (targetPart && !enemy.hydraHeads?.[targetPart]) delete enemy.weaponBleed;
+  }
+}
+
 function stepGame(
   state: GameState,
   mission: MissionDefinition,
@@ -12644,10 +15353,62 @@ function stepGame(
   input: InputHub,
   delta: number,
   finish: (result: MissionResult) => void,
+  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
+  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
+  trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>,
+  cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>,
 ): void {
+  const lifecycle = boardingNativeHuntLifecycleV14.get(state);
+  if (lifecycle && !state.boardingReturnV13 && lifecycle.key === null &&
+      (state.boardingCheckpointBlockedV13 || !checkpointBoardingNativeHuntV14(state, true))) {
+    input.pressed.clear();
+    return;
+  }
+  stepHuntSimulation(state, mission, loadout, inventory, appearance, difficulty, input, delta, finish,
+    loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23);
+  if (!lifecycle || state.boardingReturnV13 || lifecycle.finished) return;
+  if (state.phase === "dead") {
+    // Second Wind has already run in hurtPlayer. This encounter cannot be rewound to a living archive.
+    lifecycle.finished = true;
+    state.failureReported = true;
+    state.paused = true;
+    lifecycle.finish(resultFor(state, mission, difficulty, "failed"));
+    return;
+  }
+  checkpointBoardingNativeHuntV14(state);
+}
+
+function stepHuntSimulation(
+  state: GameState,
+  mission: MissionDefinition,
+  loadout: Loadout,
+  inventory: PlayerInventory,
+  appearance: HunterAppearance,
+  difficulty: DifficultyId,
+  input: InputHub,
+  delta: number,
+  finish: (result: MissionResult) => void,
+  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
+  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
+  trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>,
+  cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>,
+): void {
+  // An exit decision owns the pause until one of its explicit choices closes
+  // the dialog. Escape/Start must not resume a live hunt behind that modal.
+  if (state.supportExitPromptV2) state.paused = true;
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
-  if (wasPaused || interruption || input.pressed.has("pause")) input.gamepadHoundOrderV147 = null;
+  if (wasPaused || interruption || input.pressed.has("pause")) {
+    input.gamepadHoundOrderV147 = null;
+    input.houndLeashCommandV1 = null;
+    input.houndLeashLengthCommandV1 = null;
+    input.scoutCommandV1 = null;
+  }
+  if (state.phase === "dead" || state.phase === "finished") {
+    input.houndLeashCommandV1 = null;
+    input.houndLeashLengthCommandV1 = null;
+    input.scoutCommandV1 = null;
+  }
   if(input.accessibility) {
     const physical={up:input.keyboardHeld.has("up")||input.touchHeld.has("up")||(!state.riteMenuCorpseId&&input.gamepadHeld.has("up")),
       aim:input.keyboardHeld.has("aim")||input.touchHeld.has("aim")||(!state.riteMenuCorpseId&&input.gamepadHeld.has("aim"))};
@@ -12661,15 +15422,23 @@ function stepGame(
     }
   }
   if (state.phase === "dead" || state.phase === "finished") {
+    interruptPlayerWeapons(state, true);
     updateHuntPodRecovery(state, 0);
     input.pressed.clear();
     return;
   }
+  if (state.boardingReturnV13?.phase === "decision" || state.boardingCheckpointBlockedV13) {
+    state.paused = true;
+    input.pressed.clear();
+    return;
+  }
   if (interruption) {
+    interruptPlayerWeapons(state);
     state.paused = true;
     state.canopyTransfer = undefined;
     state.plasmaLock = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
     input.pressed.clear();
     if (!wasPaused) announce(state, interruption === "gamepad-disconnected"
       ? "Manette déconnectée — chasse en pause."
@@ -12678,20 +15447,23 @@ function stepGame(
   }
   // Pad B (the interact button) backs out of the pause menu, like Échap; Start toggles as before.
   if (wasPaused && input.gamepadPressedV112?.has("interact")) input.pressed.add("pause");
-  if (consume(input, "pause")) {
+  if (consume(input, "pause") && !state.supportExitPromptV2) {
     state.paused = !state.paused;
     announce(state, state.paused ? "Chasse en pause." : "Chasse reprise.", 1.3);
   }
   if (state.paused) {
+    interruptPlayerWeapons(state);
     state.canopyTransfer = undefined;
     state.plasmaLock = null;
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
     input.pressed.clear();
     if(input.gamepadRiteActionsV112)input.gamepadRiteActionsV112.length=0;
     return;
   }
   if (wasPaused) {
     state.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(state);
     input.pressed.clear();
     input.gamepadHeld.clear();
     input.gamepadNeedsNeutral = true;
@@ -12699,16 +15471,37 @@ function stepGame(
   }
 
   const playerInput=routeCorpseRiteGamepadV112(state,input);
+  const boardingInput: BoardingNativeInputV13 = {
+    ...state.boardingInputV13,
+    interact: isHeld(input, "interact") || input.pressed.has("interact") || state.boardingInputV13?.interact,
+    forward: isHeld(input, "right") || state.boardingInputV13?.forward,
+    sprint: (state.boardingReturnV13?.escape?.hatchSealed && isHeld(input, "aim")) || state.boardingInputV13?.sprint,
+  };
   state.elapsed += delta;
+  if (state.boardingReturnV13?.escape?.hatchSealed) {
+    // The pilot is aboard their own vessel. Keep the same session and clock,
+    // but no actor or projectile on the sealed hostile hull runs another tick.
+    stepBoardingNativeReturnV13(state, mission, difficulty, boardingInput, delta, finish);
+    input.pressed.clear();
+    return;
+  }
   state.messageTimer = Math.max(0, state.messageTimer - delta);
   state.scanPulse = Math.max(0, state.scanPulse - delta);
   if (state.wristcompTrackPulse) state.wristcompTrackPulse = Math.max(0, state.wristcompTrackPulse - delta);
   state.screenShake = Math.max(0, state.screenShake - delta * 30);
   state.arsenal = tickArsenalRuntime(state.arsenal, delta);
   updateRevealEffects(state);
+  updateWeaponBleeding(state, mission, delta);
 
   const terrainXBeforeV1 = state.player.x;
   const terrainGroundedBeforeV1 = state.player.grounded;
+  const previousMineTargets = new Map<string, LaserMineRect>(state.laserMineNetwork?.mines.length
+    ? [...state.enemies, state.boss].filter(enemy => enemy.active && enemy.alive).map(enemy => [enemy.id,
+      { x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height }]) : []);
+
+  const scoutRequestV1 = input.scoutCommandV1;
+  input.scoutCommandV1 = null;
+  if (scoutRequestV1 && !state.riteMenuCorpseId) issueHuntScoutCommandV1(state, mission, loadout, inventory, appearance, scoutRequestV1);
   updatePlayer(
     state,
     mission,
@@ -12720,14 +15513,40 @@ function stepGame(
     delta,
     finish,
   );
-  if (state.paused) return;
+  if (state.paused) {
+    if (state.boardingReturnV13?.phase === "return" && state.player.health <= 0)
+      stepBoardingNativeReturnV13(state, mission, difficulty, boardingInput, delta, finish);
+    return;
+  }
+  if (state.boardingExitRequestedV6 && state.customLevel?.id.startsWith("ship-boarding-")) {
+    if (beginBoardingDecisionV13(state, "success")) {
+      input.pressed.clear();
+      return;
+    }
+    // The enemy-hull hunt is done, but no companion is "extracted" here.
+    // Physically escort them through the reverse route before any payout.
+    state.boardingExitRequestedV6 = false;
+    completeObjective(state, mission, objectiveByKind(mission, "extract")?.id);
+    state.phase = "finished";
+    state.paused = true;
+    finish(resultFor(state, mission, difficulty, "success"));
+    return;
+  }
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
-  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta);
+  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23, cooperationDamageBonusV23);
+  if (state.boardingCaptivesV10?.length)
+    stepBoardingCaptivesV10(state.boardingCaptivesV10.filter(actor =>
+      boardingNativePassengerOnDeckV13(state.boardingReturnV13, "captive", actor.id)),
+    state.world,state.player,state.elapsed,delta);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
   updateHuntSignals(state, mission, delta);
-  if (state.player.health <= 0) return;
+  if (state.player.health <= 0) {
+    if (state.boardingReturnV13?.phase === "return")
+      stepBoardingNativeReturnV13(state, mission, difficulty, boardingInput, delta, finish);
+    return;
+  }
   const enemyXsBeforeV1 = state.customLevel?.terrain?.primitives ? state.enemies.map(enemy => enemy.x) : null;
   for (const enemy of state.enemies) {
     updateRegularEnemy(state, enemy, mission, delta);
@@ -12745,9 +15564,13 @@ function stepGame(
   }
   const directHoundOrder = state.riteMenuCorpseId
     ? null : input.houndDirectOrderV147 ?? input.gamepadHoundOrderV147 ?? null;
+  const directLeash = state.riteMenuCorpseId ? null : input.houndLeashCommandV1 ?? null;
+  const directLeashLength = state.riteMenuCorpseId ? null : input.houndLeashLengthCommandV1 ?? null;
   input.houndDirectOrderV147 = null;
+  input.houndLeashCommandV1 = null;
+  input.houndLeashLengthCommandV1 = null;
   input.gamepadHoundOrderV147 = null;
-  updateHoundV147(state, mission, playerInput, delta, directHoundOrder);
+  updateHoundV147(state, mission, playerInput, delta, directHoundOrder, directLeash, appearance, directLeashLength);
   const bossXBeforeUpdate = state.boss.x;
   updateBoss(state, mission, difficulty, delta);
   if (state.customLevel?.escort || state.customLevel?.bossMotion) {
@@ -12757,10 +15580,20 @@ function stepGame(
   state.playerUsedRangedWeapon = false;
   state.playerUsedEnergyWeapon = false;
   updateProjectiles(state, mission, delta);
+  updateLaserMines(state, mission, delta, previousMineTargets);
   updateGoreParticles(state, delta);
   if(state.huntRites)updateHuntRitesV77(state, delta);
+  updateFieldGadgetsV1(state);
   updateObjectiveFlow(state, mission, difficulty);
   if (state.player.medicompTreatment && state.player.health > 0) stepPlayerMedicomp(state, delta);
+  if (state.boardingReturnV13?.phase === "return") {
+    stepBoardingNativeReturnV13(state, mission, difficulty, boardingInput, delta, finish);
+    if (state.paused || state.boardingFinishReportedV13) { input.pressed.clear(); return; }
+  }
+  if (!state.paused && state.player.health > 0 && state.houndFieldV147) {
+    // Field work or an objective may have changed the final modular hand pose.
+    state.houndFieldV147 = finalizeHoundLeashNativeV1(state, state.houndFieldV147, appearance);
+  }
 
   const currentWorldScreen = getWorldScreenAtX(
     mission.id,
@@ -12802,20 +15635,266 @@ function stepGame(
     (desiredCameraY - state.cameraY) * Math.min(1, delta * 5);
 }
 
+export interface ModularHunterCanvasFrame {
+  seconds: number;
+  paused?: boolean;
+  /** Observer's effective vision; the rendered hunter's own mask does not gate it. */
+  visionMode?: VisionMode;
+  mud?: number;
+  alive?: boolean;
+  deadFor?: number;
+  weaponChargeSeconds?: number;
+  weaponHeat?: number;
+  plasmaHeat?: number;
+  pose: HunterRigPose;
+  phase?: number;
+  speed?: number;
+  verticalVelocity?: number;
+  facing?: -1 | 1;
+  maskWorn?: boolean;
+  aiming?: boolean;
+  aimAngle?: number;
+  bladeExtension?: number;
+  weaponSlot?: 0 | 1;
+  faceCue?: { cue: YautjaFaceCueV267; at: number };
+  faceIntent?: YautjaFaceIntentV269;
+  vocalReceipt?: YautjaVocalReceipt | null;
+  maskFlashAt?: number;
+  /** Shared rig solvers can supply their leap frame without a second sprite pipeline. */
+  rigFrame?: HunterRigFrame;
+}
+
+/** Native modular compositor shared by the hunt and The Isles' depth-tested billboard.
+ * Owns only a visual session. It never advances combat, writes saves or awards progression.
+ */
+export async function createModularHunterCanvasRenderer(options: {
+  appearance: HunterAppearance; loadout: Loadout; reducedMotion?: boolean;
+  gauntletVariantId?: string; heavyWearV146?: CustomizationV146["heavyWear"];
+}) {
+  const appearance = structuredClone(options.appearance), loadout = structuredClone(options.loadout);
+  const bank = createEmptyHunterAssetBank();
+  const tasks: Promise<void>[] = [];
+  const missingAssets: string[] = [];
+  let disposed = false;
+  const queue = (path: string, assign: (image: HTMLImageElement | null) => void) => {
+    tasks.push(loadImage(path).then(image => { if (!image) missingAssets.push(path); if (!disposed) assign(image); }));
+  };
+  const accessory = (path: string, assign: (image: HTMLImageElement | null) => void) => {
+    tasks.push(loadHunterNativeAccessory(appearance.bodyMorphId, path, loadImage).then(image => {
+      if (!image) missingAssets.push(path); if (!disposed) assign(image);
+    }));
+  };
+  queueProducedArsenalRuntime(appearance, loadout, bank, queue);
+  queueUserHunterVariantRuntime(appearance, bank, queue);
+  queue(hunterBodyFullPath(appearance.bodyMorphId), image => { bank.hunterBodyFull = image; });
+  for (const id of HUNTER_BODY_PART_IDS) {
+    queue(hunterBodyPartPath(appearance.bodyMorphId, id, appearance.headStyleId), image => { bank.hunterBodyParts[id] = image; });
+    if (hunterBodyPartHasNet(appearance.bodyMorphId, id)) queue(hunterNetPartPath(appearance.bodyMorphId, id), image => { bank.hunterNetParts[id] = image; });
+  }
+  queue(hunterDreadPath(appearance.dreadStyleId), image => { bank.hunterDreads = image; });
+  if (appearance.biomaskId) {
+    queue(hunterMaskRigPath(appearance.biomaskId), image => { bank.hunterMask = image; });
+    const open = hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId);
+    const covered = hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId, appearance.biomaskId);
+    if (open !== covered) queue(covered, image => { bank.hunterCoveredHead = image; });
+  }
+  for (const [id, piece, side] of [
+    ["chest", hunterArmorPlate(appearance, "chest"), "front"], ["shoulder", hunterArmorPlate(appearance, "shoulder"), "front"],
+    ["belt", "belt", "front"], ["bracer", "bracer", "front"], ["thigh", "thigh", "front"], ["knee", "knee", "front"],
+    ["thighLower", "thigh-lower", "front"], ["shin", "shin", "front"],
+    ["thighLowerBack", "thigh-lower", "back"], ["shinBack", "shin", "back"],
+  ] as const) queue(hunterNativeArmorAsset(appearance.bodyMorphId, piece, side).src, image => { bank.hunterArmor[id] = image; });
+  for (const [id, path] of Object.entries(HUNTER_EQUIPMENT_V3.plasma)) {
+    if (id !== "laser") accessory(path, image => { bank.hunterPlasma[id as HunterPlasmaAssetId] = image; });
+  }
+  for (const [id, path] of Object.entries(HUNTER_EQUIPMENT_V3.wristblades)) accessory(path, image => { bank.hunterWristblades[id as HunterWristbladeAssetId] = image; });
+  const gauntletColors = gauntletRigColorsV139(appearance);
+  for (const [id, fallback] of Object.entries(HUNTER_EQUIPMENT_V3.gauntlet) as [HunterGauntletAssetId, string][]) {
+    tasks.push(loadGauntletRigPartV141(options.gauntletVariantId ?? "jungle-hunter", id,
+      source => loadHunterNativeAccessory(appearance.bodyMorphId, source, loadImage), fallback, gauntletColors)
+      .then(image => { if (!disposed) bank.hunterGauntlet[id] = image; }));
+  }
+  for (const id of HUNTER_WEAPON_VISUAL_IDS) {
+    const equipped = id === "combistick-folded" ? "combistick" : id === "arrow" ? "yautja-bow" : id;
+    if (loadout.weaponIds.includes(equipped)) queue(hunterRegisteredAssetPath("weapons", id), image => { bank.hunterWeapons[id] = image; });
+  }
+  for (const id of loadout.gearIds) queue(hunterRegisteredAssetPath("gear", id), image => { bank.hunterGear[id] = image; });
+  await Promise.all(tasks);
+  const canvas = document.createElement("canvas"); canvas.width = 384; canvas.height = 512;
+  const context = canvas.getContext("2d", { willReadFrequently: true });
+  if (!context) throw new Error("Le rendu du chasseur modulaire demande Canvas 2D.");
+  const defaults = defaultSave("2026-12-08T00:00:00.000Z");
+  const game = makeGameState(MISSIONS[0], loadout, defaults.inventory, "hunter", appearance, true, false, "visual-compositor");
+  const visualAppearance = hunterAppearanceForLoadedVariant(appearance, bank);
+  const player = game.player;
+  Object.assign(player, { x: 64, y: 70, width: 256, height: 384, gauntletOpen: 0 });
+  let lastTime = 0;
+  let lastCue: ModularHunterCanvasFrame["faceCue"];
+  let lastReceipt: YautjaVocalReceipt | undefined;
+  return {
+    canvas,
+    /** Ground anchor in top-left texture coordinates, independent of the current pose. */
+    footAnchor: { x: .5, y: 436 / 512 },
+    missingAssets,
+    render(frame: ModularHunterCanvasFrame) {
+      if (disposed) return;
+      const seconds = !frame.paused && Number.isFinite(frame.seconds) ? Math.max(0, frame.seconds) : lastTime;
+      const delta = Math.min(.05, Math.max(0, seconds - lastTime)); lastTime = seconds; game.elapsed = seconds;
+      game.paused = frame.paused ?? false;
+      player.velocityX = frame.speed ?? 0; player.velocityY = frame.verticalVelocity ?? 0;
+      player.facing = frame.facing ?? 1; player.maskOn = (frame.maskWorn ?? true) && hunterAppearanceHasMask(visualAppearance);
+      player.aiming = frame.aiming ?? false; player.aimAngle = frame.aimAngle ?? (player.facing > 0 ? 0 : Math.PI);
+      player.bladeExtension = frame.bladeExtension ?? 0; player.activeWeaponSlot = frame.weaponSlot ?? 0;
+      player.weaponChargeSeconds = Number.isFinite(frame.weaponChargeSeconds) ? Math.max(0, frame.weaponChargeSeconds!) : 0;
+      player.grounded = frame.pose !== "jump" && frame.pose !== "fall"; player.climbing = frame.pose === "climb";
+      const dreads = stepHunterDreadsV63({ angles: player.dreadAngles, velocities: player.dreadVelocities }, delta, player.velocityX * player.facing, player.velocityY);
+      player.dreadAngles = dreads.angles; player.dreadVelocities = dreads.velocities;
+      if (lastReceipt && lastReceipt !== frame.vocalReceipt) releaseHuntFaceVoice(game);
+      if (frame.faceCue && !(frame.faceCue.cue === "idle" && frame.vocalReceipt?.cue === "breath") &&
+          (frame.faceCue.at !== lastCue?.at || frame.faceCue.cue !== lastCue?.cue))
+        triggerHuntFaceCue(game, frame.faceCue.cue, frame.faceCue.at, frame.vocalReceipt ?? null);
+      else if (!frame.faceCue && lastCue && !frame.vocalReceipt) releaseHuntFaceVoice(game);
+      if (frame.vocalReceipt) attachHuntVocalReceipt(game, frame.vocalReceipt);
+      lastCue = frame.faceCue; lastReceipt = frame.vocalReceipt ?? undefined;
+      setHuntFaceIntent(game, frame.faceIntent ?? hunterFaceIntentForPlayer(player));
+      if (frame.maskFlashAt !== undefined) getHuntFacePerformance(game).maskFlashAt = frame.maskFlashAt;
+      externalHunterFrames.set(game, frame.rigFrame ?? solveHunterRig({ pose: frame.pose, phase: frame.phase ?? seconds * (frame.pose === "run" ? 1.8 : .25),
+        facing: player.facing, speed: player.velocityX, verticalVelocity: player.velocityY, scale: 1,
+        aimAngle: player.aiming ? player.aimAngle : undefined, worldX: 64, worldY: 70 }));
+      context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height);
+      const vision = normalizeVisionMode(frame.visionMode);
+      const spectral = createVisionCanvasContext(context, vision);
+      drawHunterLayered(spectral, game, loadout, visualAppearance, bank, 1, options.reducedMotion, options.heavyWearV146,
+        { mud: frame.mud, alive: frame.alive, deadFor: frame.deadFor,
+          weaponHeat: frame.weaponHeat, plasmaHeat: frame.plasmaHeat });
+      markVisionProcessed(canvas, vision);
+    },
+    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); hunterDeathVisionAtV269.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; },
+  };
+}
+
+function createEmptyHunterAssetBank(): AssetBank {
+  return {
+    huntEffectsV209: {},
+    hunterCoveredHead: null,
+    background: null,
+    farLake: null,
+    hunterBodyFull: null,
+    hunterBodyParts: Object.fromEntries(
+      HUNTER_BODY_PART_IDS.map((partId) => [partId, null]),
+    ) as Record<HunterBodyPartId, HTMLImageElement | null>,
+    hunterNetParts: Object.fromEntries(
+      HUNTER_BODY_PART_IDS.map((partId) => [partId, null]),
+    ) as Record<HunterBodyPartId, HTMLImageElement | null>,
+    hunterDreads: null,
+    hunterMask: null,
+    hunterArmor: {
+      chest: null,
+      shoulder: null,
+      belt: null,
+      bracer: null,
+      thigh: null,
+      knee: null,
+      thighLower: null,
+      shin: null,
+      thighLowerBack: null,
+      shinBack: null,
+    },
+    hunterPlasma: {
+      mount: null,
+      upperArm: null,
+      lowerArm: null,
+      yoke: null,
+      cannon: null,
+      barrel: null,
+      muzzle: null,
+    },
+    hunterGauntlet: {
+      base: null,
+      lid: null,
+    },
+    hunterWristblades: {
+      housing: null,
+      blades: null,
+    },
+    hunterWeapons: Object.fromEntries(
+      HUNTER_WEAPON_VISUAL_IDS.map((weaponId) => [weaponId, null]),
+    ) as Record<HunterWeaponVisualId, HTMLImageElement | null>,
+    hunterProducedArsenal: {},
+    hunterUserVariants: {},
+    hunterGear: {
+      netgun: null,
+      "motion-sensor": null,
+      "audio-decoy": null,
+      snare: null,
+      "wolf-trace-syringe": null,
+      "wolf-cleaner": null,
+    },
+    hunterTrophies: Object.fromEntries(
+      HUNTER_TROPHY_VISUAL_IDS.map((trophyId) => [trophyId, null]),
+    ) as Record<HunterTrophyVisualId, HTMLImageElement | null>,
+    treeTrunk: null,
+    vineLadder: null,
+    platformRoot: null,
+    platformStone: null,
+    pilotModule: null,
+    iceRegionTextures: { ice: null, metal: null, relay: null },
+    expansionDeviceTextures: { module: null, bindings: null },
+    platformCrown: null,
+    platformExpedition: null,
+    foregroundFerns: null,
+    foregroundVines: null,
+    foregroundReeds: null,
+    enemyV4: Object.fromEntries(
+      ENEMY_V4_SPRITE_IDS.map((spriteId) => [spriteId, null]),
+    ) as Record<EnemyV4SpriteId, HTMLImageElement | null>,
+    enemyV7: {},
+    enemyV8: {},
+    enemyTrophies: {},
+    campaignTrophies: {},
+    mercenary: null,
+    cryostalker: null,
+    badBlood: null,
+    shipsAtlas: null,
+    preyAtlas: null,
+    masksTrophiesAtlas: null,
+    ranksLasersAtlas: null,
+    environmentProps: {},
+  };
+}
+
 // ---------------------------------------------------------------------------
 // React shell, semantic HUD and lifecycle
 // ---------------------------------------------------------------------------
 
 export default function HuntCanvas({
+  playerRecoverySpeedV1 = 1,
   firstHuntGuideEnabled = false,
   externallyPaused = false,
   mission,
   customLevel,
+  boardingCaptivesV10,
+  nativeBoardingV13 = false,
+  boardingReturnRequestV13,
+  boardingInputV13,
+  onBoardingDecisionV13,
+  onBoardingStateV13,
+  onBoardingCheckpointV13,
+  onBoardingFinishV13,
+  onBoardingSuspendV13,
+  onBoardingHuntCheckpointV14,
+  onBoardingHuntFinishV14,
   encounterRun,
   insertionPlan,
   insertionRunId,
   insertionShipId,
   preyContinuityV1,
+  companionBracersV24,
+  loyaltyPledgedIds,
+  loyaltyCombatV26,
+  companionWardrobesV21,
+  companionMasteryV22,
+  companionTrainingV23,
   loadout,
   inventory,
   difficulty,
@@ -12825,10 +15904,13 @@ export default function HuntCanvas({
   heavyWearV146,
   gauntletVariantId,
   houndV147,
+  supportSortieV2,
+  fieldSupplyFlightV3,
   reducedGore,
   screenShake,
   highContrastVision,
   onSound,
+  createYautjaVocalAudio,
   onMusicContext,
   explorationProgress,
   onExplorationProgress,
@@ -12836,6 +15918,7 @@ export default function HuntCanvas({
   onHeritageFieldReading,
   onFinish,
   onAbort,
+  onBoardingTerrainV12,
   resumeSnapshot,
   resumeRetryCheckpoint,
   onPersistHunt,
@@ -12851,7 +15934,13 @@ export default function HuntCanvas({
   // update must not restart the same simulation or replace assets mid-combat.
   const [gauntletVisualId]=useState(()=>gauntletVariantId ?? "jungle-hunter");
   const [frozenHeavyWear] = useState(() => ({ ...heavyWearV146 }));
+  const [frozenPlayerRecoverySpeedV1] = useState(() => normalizePlayerRecoverySpeedV1(playerRecoverySpeedV1));
   const [frozenCustomLevel] = useState(() => customLevel ?? null);
+  const [frozenBoardingCaptivesV10] = useState(() =>
+    boardingCaptivesV10?.map(actor=>({...actor})) ?? []);
+  const isShipBoardingHost = frozenCustomLevel?.id.startsWith("ship-boarding-") === true;
+  const [frozenNativeBoardingV13] = useState(() => nativeBoardingV13 && isShipBoardingHost);
+  const [frozenNativeHuntV14] = useState(() => frozenNativeBoardingV13 && !!onBoardingHuntCheckpointV14);
   const [frozenPreyContinuityV1] = useState(() => preyContinuityV1 ?? null);
   const [frozenInsertion] = useState(() => normalizePlanetInsertionPlan(insertionPlan) ?? { ...DEFAULT_PLAN });
   const [frozenHound] = useState(() => {
@@ -12860,6 +15949,79 @@ export default function HuntCanvas({
     return frozenInsertion.team !== "triad" && mission.id !== ACHERON_VACUUM_MISSION ? houndV147 : null;
   });
   const [frozenInsertionShipId] = useState(insertionShipId);
+  const [frozenLoyaltyPledges] = useState(() => {
+    const selected=new Set<ExpeditionMemberId>(expeditionMemberIds(frozenInsertion));
+    // The verified campaign projection takes precedence over legacy callers,
+    // including when it explicitly has zero eligible pledges.
+    if(loyaltyCombatV26){
+      if(loyaltyCombatV26.proof!=="companion-residence-field-receipts")
+        return new Set<ExpeditionMemberId>();
+      const sworn=new Set(loyaltyCombatV26.members
+        .filter(item=>item.pledged && item.confirmedChapters===6).map(item=>item.id));
+      return new Set<ExpeditionMemberId>(loyaltyCombatV26.pledgedIds.filter(id=>
+        selected.has(id) && sworn.has(id)));
+    }
+    return new Set<ExpeditionMemberId>((loyaltyPledgedIds??[]).filter(id=>selected.has(id)));
+  });
+  const [frozenLoyaltyMasteryV26] = useState(() => {
+    const selected=new Set<ExpeditionMemberId>(expeditionMemberIds(frozenInsertion));
+    const stats=new Map<ExpeditionMemberId,number>();
+    if(loyaltyCombatV26?.proof!=="companion-residence-field-receipts")return stats;
+    for(const entry of loyaltyCombatV26.members){
+      if(!selected.has(entry.id) || stats.has(entry.id) ||
+        !Number.isSafeInteger(entry.damageCandidate) ||
+        entry.damageCandidate<1 || entry.damageCandidate>3)continue;
+      stats.set(entry.id,entry.damageCandidate);
+    }
+    return stats;
+  });
+  const preflightFieldRecordsV26 = loyaltyCombatV26
+    ? loyaltyCombatV26.proof==="companion-residence-field-receipts"
+      ? loyaltyCombatV26.fieldRecords ?? []
+      : []
+    : companionMasteryV22 ?? [];
+  const [frozenCompanionWardrobesV21] = useState<CompanionWardrobeRecordV21[]>(() =>
+    (companionWardrobesV21 ?? []).filter(record =>
+      isOriginalYautjaWardrobeEligibleV21(record.id) &&
+      normalizeCompanionWardrobeStyleV21(record.style) !== null)
+      .map(record => ({ id: record.id, style: { ...record.style } })));
+  const [frozenMasteryCombatV22] = useState<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>(() => {
+    const effects: Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>> = {};
+    for (const record of preflightFieldRecordsV26) {
+      if (isCompanionMasteryEligibleV22(record.id))
+        effects[record.id] = companionMasteryCombatV22(record);
+    }
+    return effects;
+  });
+  const [frozenMasteryLevelsV22] = useState<Partial<Record<ExpeditionMemberId, CompanionMasterySnapshotV22>>>(() => {
+    const snapshots: Partial<Record<ExpeditionMemberId, CompanionMasterySnapshotV22>> = {};
+    for (const record of preflightFieldRecordsV26) {
+      if (isCompanionMasteryEligibleV22(record.id))
+        snapshots[record.id] = companionMasterySnapshotV22(record.id, record);
+    }
+    return snapshots;
+  });
+  const [frozenCadetDoctrineV23] = useState<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>(() => {
+    const known: Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>> = {};
+    for (const record of companionTrainingV23 ?? []) {
+      if (!isCadetDrillV23(record.id)) continue;
+      const doctrine = cadetTrainingDoctrineV23(record);
+      if (doctrine) known[record.id] = doctrine;
+    }
+    return known;
+  });
+  const [frozenCompanionBracersV24] = useState(() =>
+    (companionBracersV24??[]).map(record=>({...record})));
+  const [frozenSupportSortieV2] = useState(() => {
+    if (supportSortieV2 === undefined) return undefined;
+    if (!isHuntSupportFlightConfigurationV2(supportSortieV2, undefined, mission.id)) throw new TypeError("Invalid support departure configuration");
+    return cloneHuntSupportFlightConfigurationV2(supportSortieV2);
+  });
+  const [frozenFieldSupplyFlightV3] = useState(() => {
+    if (fieldSupplyFlightV3 === undefined) return undefined;
+    if (!isFieldSupplyFlightV3(fieldSupplyFlightV3, undefined, mission.id)) throw new TypeError("Invalid field supply departure configuration");
+    return cloneFieldSupplyFlightV3(fieldSupplyFlightV3);
+  });
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
   const externallyPausedRef=useRef(externallyPaused);
@@ -12869,6 +16031,15 @@ export default function HuntCanvas({
   const huntDialogRef = useRef<HTMLDivElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
   const finishRef = useRef(onFinish);
+  const boardingTerrainRefV12=useRef(onBoardingTerrainV12);
+  const nativeBoardingCallbacksRefV13 = useRef({ onBoardingDecisionV13, onBoardingStateV13,
+    onBoardingCheckpointV13, onBoardingFinishV13, onBoardingSuspendV13,
+    onBoardingHuntCheckpointV14, onBoardingHuntFinishV14 });
+  const nativeBoardingInputRefV13 = useRef(boardingInputV13);
+  const nativeBoardingPendingReturnRefV13 = useRef(boardingReturnRequestV13);
+  const nativeBoardingRequestSeenRefV13 = useRef<number | null>(null);
+  const beginBoardingReturnRefV13 = useRef<((request: BoardingNativeReturnRequestV13) => void) | null>(null);
+  const retryBoardingCheckpointRefV13 = useRef<() => void>(() => undefined);
   const customEscortRefV1 = useRef(onCustomEscortV1);
   const abortRef = useRef(onAbort);
   const explorationProgressRef = useRef(onExplorationProgress);
@@ -12881,14 +16052,18 @@ export default function HuntCanvas({
   const hardcoreDeathRef = useRef(onHardcoreDeath);
   const resumeFailureRef = useRef(onResumeFailure);
   const soundRef = useRef(onSound);
+  const vocalFactoryRef = useRef(createYautjaVocalAudio);
+  vocalFactoryRef.current = createYautjaVocalAudio;
   const restartRef = useRef<() => void>(() => undefined);
   const togglePauseRef = useRef<() => void>(() => undefined);
   const reportFailureRef = useRef<() => void>(() => undefined);
   const requestAbortRef = useRef<() => void>(() => undefined);
   const requestRetreatRefV1 = useRef<() => void>(() => undefined);
   const requestSuspendRef = useRef<() => void>(() => undefined);
+  const supportExitChoiceRefV2 = useRef<(accept: boolean) => void>(() => undefined);
   const ritualAssistRefV112 = useRef<(event:RitualAssistEventV112|"abort")=>void>(()=>undefined);
   const fieldPackActionRefV112=useRef<(action:"drop"|"take",id:string)=>void>(()=>undefined);
+  const hydraTargetRef = useRef<(head: HydraHead) => void>(() => undefined);
   const companionCommandRef = useRef<(id: ExpeditionMemberId, command: HuntCompanionCommand) => void>(() => undefined);
   const podCommandRef = useRef<() => void>(() => undefined);
   const wristcompPinRef = useRef<(id: string | null) => void>(() => undefined);
@@ -12911,6 +16086,7 @@ export default function HuntCanvas({
   const [assetsReady, setAssetsReady] = useState(false);
   const [surfaceShipReady, setSurfaceShipReady] = useState(false);
   const [podAssetsReady, setPodAssetsReady] = useState(false);
+  const [userVariantStatus, setUserVariantStatus] = useState<"legacy" | "loading" | "modular" | "asset-error-legacy-fallback">("legacy");
   const [missionOpeningOpen, setMissionOpeningOpen] = useState(false);
   const [openingHint, setOpeningHint] = useState<FirstHuntHint | null>(null);
   const [openingGuideCollapsed, setOpeningGuideCollapsed] = useState(true);
@@ -12927,6 +16103,24 @@ export default function HuntCanvas({
   useEffect(() => {
     finishRef.current = onFinish;
   }, [onFinish]);
+  useEffect(() => {
+    boardingTerrainRefV12.current=onBoardingTerrainV12;
+  }, [onBoardingTerrainV12]);
+
+  useEffect(() => {
+    nativeBoardingCallbacksRefV13.current = { onBoardingDecisionV13, onBoardingStateV13,
+      onBoardingCheckpointV13, onBoardingFinishV13, onBoardingSuspendV13,
+      onBoardingHuntCheckpointV14, onBoardingHuntFinishV14 };
+    nativeBoardingInputRefV13.current = boardingInputV13;
+  }, [onBoardingDecisionV13, onBoardingStateV13, onBoardingCheckpointV13, onBoardingFinishV13,
+    onBoardingSuspendV13, onBoardingHuntCheckpointV14, onBoardingHuntFinishV14, boardingInputV13]);
+  useEffect(() => {
+    nativeBoardingPendingReturnRefV13.current = boardingReturnRequestV13;
+    if (!boardingReturnRequestV13 || !beginBoardingReturnRefV13.current ||
+        nativeBoardingRequestSeenRefV13.current === boardingReturnRequestV13.id) return;
+    nativeBoardingRequestSeenRefV13.current = boardingReturnRequestV13.id;
+    beginBoardingReturnRefV13.current(boardingReturnRequestV13);
+  }, [boardingReturnRequestV13]);
 
   const hostAbortSeenRef = useRef(hostAbortRequest);
   useEffect(() => {
@@ -12975,9 +16169,10 @@ export default function HuntCanvas({
   }, [onSound]);
 
   const huntDialogOpen = !externallyPaused && (
+    !!ui.supportExitPromptV2 ||
     (missionOpeningOpen && assetsReady) ||
-    (ui.paused && ui.phase !== "dead" && ui.phase !== "finished") ||
-    ui.phase === "dead");
+    (!missionOpeningOpen && ui.paused && ui.phase !== "dead" && ui.phase !== "finished") ||
+    (ui.phase === "dead" && !frozenNativeHuntV14));
 
   useEffect(() => {
     if (!huntDialogOpen) return;
@@ -13047,7 +16242,7 @@ export default function HuntCanvas({
         fallbackFocusTarget?.focus({ preventScroll: true });
       }
     };
-  }, [huntDialogOpen, missionOpeningOpen]);
+  }, [huntDialogOpen, missionOpeningOpen, ui.boardingCheckpointBlockedV13, ui.supportExitPromptV2?.intent, ui.supportExitPromptV2?.label, ui.phase]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -13057,6 +16252,9 @@ export default function HuntCanvas({
 
     let alive = true;
     let assetsLoaded = false;
+    let runtimeAppearance = appearance;
+    let vocalAudio: YautjaVocalAudio | null = null;
+    const stopVocals = () => { vocalAudio?.stop(); releaseHuntFaceVoice(game); };
     let frameId = 0;
     let lastTime = performance.now();
     let accumulator = 0;
@@ -13079,9 +16277,15 @@ export default function HuntCanvas({
       frozenInsertionShipId,
       frozenCustomLevel,
       frozenPreyContinuityV1,
+      frozenBoardingCaptivesV10,
+      frozenPlayerRecoverySpeedV1,
+      frozenSupportSortieV2,
+      frozenFieldSupplyFlightV3,
     );
+    game.nativeBoardingV13 = frozenNativeBoardingV13;
     game.huntAccessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     if (frozenHound) attachHoundV147(game, frozenHound);
+    const insertionRetryCheckpointV2 = captureCheckpoint(game, "retry");
     const restoredHunt = deserializeActiveHuntCheckpoint(resumeSnapshot, frozenCustomLevel);
     const restoredRetry = deserializeActiveHuntCheckpoint(
       resumeRetryCheckpoint,
@@ -13091,6 +16295,8 @@ export default function HuntCanvas({
       (resumeSnapshot != null && !restoredHunt) ||
       (resumeRetryCheckpoint != null && !restoredRetry) ||
       [restoredHunt, restoredRetry].some(saved => saved && (
+        !huntSupportCheckpointMatchesV2(game, saved.checkpoint) ||
+        !fieldSupplyCheckpointMatchesV3(game, saved.checkpoint) ||
         !restoreHuntInsertion(saved.checkpoint.insertion, game.insertion.runId, game.world) ||
         !samePlanetInsertion(saved.checkpoint.insertion?.plan, game.insertion.plan))) ||
       (restoredHunt && !restoreRitesRuntimeV77(restoredHunt.checkpoint.huntRites,game.huntRites.runId,mission.id,
@@ -13108,16 +16314,17 @@ export default function HuntCanvas({
       game.paused = true;
       window.queueMicrotask(() => resumeFailureRef.current?.());
     }
-    // A presentation gate never advances the simulation and never rewrites a save.
+    // The presentation gate never advances the simulation. Native boarding first records its real insertion.
     // Any native/legacy resume (including a passage checkpoint) skips this briefing.
     const openingRunId = `${mission.id}:${encounterRun}`;
     let openingActive = !invalidResume && resumeSnapshot == null &&
       resumeRetryCheckpoint == null && openingSeenRunRef.current !== openingRunId;
+    let openingInterruptedV14 = false;
     if (resumeSnapshot != null || resumeRetryCheckpoint != null) openingSeenRunRef.current = openingRunId;
     missionOpeningActiveRef.current = openingActive;
     setMissionOpeningOpen(openingActive);
     dismissMissionOpeningRef.current = () => {
-      if (!openingActive) return;
+      if (!openingActive || game.boardingCheckpointBlockedV13) return;
       openingActive = false;
       openingSeenRunRef.current = openingRunId;
       missionOpeningActiveRef.current = false;
@@ -13129,8 +16336,12 @@ export default function HuntCanvas({
       input.gamepadNeedsNeutral = true;
       input.gamepadDialogActions = [];
       input.houndDirectOrderV147 = null;
+      input.houndLeashCommandV1 = null;
+      input.houndLeashLengthCommandV1 = null;
+    input.scoutCommandV1 = null;
       input.gamepadHoundOrderV147 = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       lastTime = performance.now();
       accumulator = 0;
       // Preserve a real focus-loss pause instead of silently resuming after a blur.
@@ -13170,85 +16381,7 @@ export default function HuntCanvas({
     let lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
     let lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
     let lastPersistedCheckpointIndex = game.nextCheckpointIndex;
-    const assets: AssetBank = {
-      background: null,
-      farLake: null,
-      hunterBodyFull: null,
-      hunterBodyParts: Object.fromEntries(
-        HUNTER_BODY_PART_IDS.map((partId) => [partId, null]),
-      ) as Record<HunterBodyPartId, HTMLImageElement | null>,
-      hunterNetParts: Object.fromEntries(
-        HUNTER_BODY_PART_IDS.map((partId) => [partId, null]),
-      ) as Record<HunterBodyPartId, HTMLImageElement | null>,
-      hunterDreads: null,
-      hunterMask: null,
-      hunterArmor: {
-        chest: null,
-        shoulder: null,
-        belt: null,
-        bracer: null,
-        thigh: null,
-        knee: null,
-        thighLower: null,
-        shin: null,
-      },
-      hunterPlasma: {
-        mount: null,
-        upperArm: null,
-        lowerArm: null,
-        yoke: null,
-        cannon: null,
-        barrel: null,
-        muzzle: null,
-      },
-      hunterGauntlet: {
-        base: null,
-        lid: null,
-      },
-      hunterWristblades: {
-        housing: null,
-        blades: null,
-      },
-      hunterWeapons: Object.fromEntries(
-        HUNTER_WEAPON_VISUAL_IDS.map((weaponId) => [weaponId, null]),
-      ) as Record<HunterWeaponVisualId, HTMLImageElement | null>,
-      hunterGear: {
-        netgun: null,
-        "motion-sensor": null,
-        "audio-decoy": null,
-        snare: null,
-      },
-      hunterTrophies: Object.fromEntries(
-        HUNTER_TROPHY_VISUAL_IDS.map((trophyId) => [trophyId, null]),
-      ) as Record<HunterTrophyVisualId, HTMLImageElement | null>,
-      treeTrunk: null,
-      vineLadder: null,
-      platformRoot: null,
-      platformStone: null,
-      pilotModule: null,
-      iceRegionTextures: { ice: null, metal: null, relay: null },
-      expansionDeviceTextures: { module: null, bindings: null },
-      platformCrown: null,
-      platformExpedition: null,
-      foregroundFerns: null,
-      foregroundVines: null,
-      foregroundReeds: null,
-      enemyV4: Object.fromEntries(
-        ENEMY_V4_SPRITE_IDS.map((spriteId) => [spriteId, null]),
-      ) as Record<EnemyV4SpriteId, HTMLImageElement | null>,
-      enemyV7: {},
-      enemyV8: {},
-      enemyTrophies: {},
-      campaignTrophies: {},
-      mercenary: null,
-      cryostalker: null,
-      badBlood: null,
-      shipsAtlas: null,
-      preyAtlas: null,
-      masksTrophiesAtlas: null,
-      ranksLasersAtlas: null,
-      environmentProps: {},
-    };
+    const assets = createEmptyHunterAssetBank();
     const input = inputRef.current;
     input.accessibility=normalizeHuntAccessibilityV112(activeAccessibility);
     input.holdTogglesV112=stepHoldTogglesV112(undefined,{up:false,aim:false},true);
@@ -13258,12 +16391,16 @@ export default function HuntCanvas({
     input.gamepadHeld.clear();
     input.pressed.clear();
     input.houndDirectOrderV147 = null;
+    input.houndLeashCommandV1 = null;
+    input.houndLeashLengthCommandV1 = null;
+    input.scoutCommandV1 = null;
     input.previousGamepadButtons = [];
     input.activeGamepadIndex = null;
     input.gamepadNeedsNeutral = true;
     input.gamepadDialogActions = [];
     input.pointerScreen = null;
     setAssetsReady(false);
+    setUserVariantStatus(normalizeUserHunterVariant(appearance.userVariant) ? "loading" : "legacy");
     setSurfaceShipReady(false);
     setUi(snapshot(game, mission));
 
@@ -13289,6 +16426,15 @@ export default function HuntCanvas({
         }),
       );
     };
+    const queueAccessoryImage = (
+      morph: HunterAppearance["bodyMorphId"], path: string,
+      assign: (image: HTMLImageElement | null) => void,
+    ) => {
+      loadTasks.push(loadHunterNativeAccessory(morph, path, loadImage).then(image => {
+        if (alive) assign(image);
+      }));
+    };
+    queueHuntEffectsV209(mission.id, assets.huntEffectsV209, queueImage);
     const environmentPropLoads = new Map<string, Promise<void>>();
     const worldScreenLayout = worldScreensFor(mission.id);
     let lastEnvironmentPreloadScreenId = "";
@@ -13323,6 +16469,9 @@ export default function HuntCanvas({
       }
     };
     preloadEnvironmentAroundScreen(game.worldScreenId);
+    if (mission.id === "volcano-bad-blood") {
+      queueImage("/game/interface/v208/campaign-signals/chiffres-purge.webp", image => { assets.purgeGlyphAtlas = image; });
+    }
     if (mission.id === "volcano-bad-blood" && CINDER_FALLEN_HUNTER_MARKER_V19) {
       const { runtimeUrl } = CINDER_FALLEN_HUNTER_MARKER_V19;
       queueImage(runtimeUrl, (image) => { assets.environmentProps[runtimeUrl] = image; });
@@ -13360,6 +16509,35 @@ export default function HuntCanvas({
       );
     }
 
+    function queueCoveredHead(look: HunterAppearance, bank: AssetBank) {
+      if (!look.biomaskId) return;
+      const open = hunterBodyPartPath(look.bodyMorphId, "head", look.headStyleId);
+      const covered = hunterBodyPartPath(look.bodyMorphId, "head", look.headStyleId, look.biomaskId);
+      if (covered !== open) queueImage(covered, image => { bank.hunterCoveredHead = image; });
+    }
+    queueCoveredHead(appearance, assets);
+    queueProducedArsenalRuntime(appearance, loadout, assets, queueImage);
+    assets.huntSupportV1 = {};
+    const scoutKindsV1 = new Set<HuntScoutKindV1>(Object.values(game.player.weaponMechanics?.scoutsV1 ?? {})
+      .filter((scout): scout is HuntScoutStateV1 => !!scout && scout.phase !== "spent" && scout.phase !== "docked")
+      .map(scout => scout.kind));
+    const equippedScoutV1 = loadout.weaponIds.includes("recon-drone") ? selectedHuntScoutKindV1(appearance) : null;
+    if (equippedScoutV1) scoutKindsV1.add(equippedScoutV1);
+    const houndPrefixV1 = frozenHound?.catalogueId === "tracker-hound-2010" ? "tracker-hound-2010-"
+      : frozenHound?.catalogueId === "user-preddog-2018" ? "assassin-hound-2018-" : null;
+    for (const sprite of HUNT_SUPPORT_ART_V1) {
+      const needed = scoutKindsV1.has("falconer-drone") && sprite.id.startsWith("falconer-")
+        || scoutKindsV1.has("witch-scout-drone-phg") && sprite.id === "witch-scout-drone-phg"
+        || scoutKindsV1.has("clan-wing-scout-original") && sprite.id.startsWith("clan-wing-")
+        || !!houndPrefixV1 && sprite.id.startsWith(houndPrefixV1)
+        || !!frozenHound && /^(chain-|hound-collar)/.test(sprite.id)
+        || loadout.gearIds.includes("wolf-trace-syringe") && sprite.id === "wolf-trace-syringe"
+        || loadout.gearIds.includes("wolf-cleaner") && sprite.id === "wolf-cleaner";
+      if (needed) queueImage(sprite.src, image => {
+        assets.huntSupportV1![sprite.id] = image?.naturalWidth === sprite.width && image.naturalHeight === sprite.height ? image : null;
+      });
+    }
+    queueUserHunterVariantRuntime(appearance, assets, queueImage);
     queueImage(hunterBodyFullPath(appearance.bodyMorphId), (image) => {
       assets.hunterBodyFull = image;
     });
@@ -13405,11 +16583,21 @@ export default function HuntCanvas({
     // player's appearance would turn a save or equipment change into an identity swap.
     assets.insertionCompanions = {};
     for (const member of game.insertion.companions) {
-      const look = expeditionMemberAppearance(member.id), kit = expeditionMemberLoadout(member.id);
-      const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterMask: null, hunterDreads: null,
+      const base = expeditionMemberAppearance(member.id);
+      const look = acolyteBracerAppearanceV24(companionWardrobeAppearanceV21(base,
+        isOriginalYautjaWardrobeEligibleV21(member.id)
+          ? companionWardrobeForV21({ wardrobesV21: frozenCompanionWardrobesV21 }, member.id) : null),
+        frozenCompanionBracersV24.find(record=>record.memberId===member.id));
+      const kit = expeditionMemberLoadout(member.id);
+      const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterCoveredHead: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
-        hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null } };
+        hunterArmor: { ...assets.hunterArmor }, hunterGauntlet: { base: null, lid: null },
+        hunterPlasma: { ...assets.hunterPlasma }, hunterWristblades: { ...assets.hunterWristblades },
+        hunterProducedArsenal: {}, hunterUserVariants: {}, hunterWeapons: { ...assets.hunterWeapons }, hunterGear: { ...assets.hunterGear } };
       assets.insertionCompanions[member.id] = { appearance: look, loadout: kit, assets: bank };
+      queueProducedArsenalRuntime(look, kit, bank, queueImage);
+      queueUserHunterVariantRuntime(look, bank, queueImage);
+      queueCoveredHead(look, bank);
       queueImage(hunterBodyFullPath(look.bodyMorphId), image => { bank.hunterBodyFull = image; });
       for (const partId of HUNTER_BODY_PART_IDS) {
         queueImage(hunterBodyPartPath(look.bodyMorphId, partId, look.headStyleId), image => { bank.hunterBodyParts[partId] = image; });
@@ -13419,13 +16607,21 @@ export default function HuntCanvas({
       queueImage(hunterDreadPath(look.dreadStyleId), image => { bank.hunterDreads = image; });
       if (look.biomaskId) queueImage(hunterMaskRigPath(look.biomaskId), image => { bank.hunterMask = image; });
       const paths: Record<HunterArmorAssetId, string> = {
-        chest: hunterArmorPath(hunterArmorPlate(look, "chest")), shoulder: hunterArmorPath(hunterArmorPlate(look, "shoulder")),
-        belt: hunterArmorPath('belt'), bracer: hunterArmorPath('bracer'), thigh: hunterArmorPath('thigh'), knee: hunterArmorPath('knee'),
-        thighLower: hunterArmorPath('thigh-lower'), shin: hunterArmorPath('shin') };
+        chest: hunterNativeArmorAsset(look.bodyMorphId, hunterArmorPlate(look, "chest")).src,
+        shoulder: hunterNativeArmorAsset(look.bodyMorphId, hunterArmorPlate(look, "shoulder")).src,
+        belt: hunterNativeArmorAsset(look.bodyMorphId, "belt").src, bracer: hunterNativeArmorAsset(look.bodyMorphId, "bracer").src,
+        thigh: hunterNativeArmorAsset(look.bodyMorphId, "thigh").src, knee: hunterNativeArmorAsset(look.bodyMorphId, "knee").src,
+        thighLower: hunterNativeArmorAsset(look.bodyMorphId, "thigh-lower").src, shin: hunterNativeArmorAsset(look.bodyMorphId, "shin").src,
+        thighLowerBack: hunterNativeArmorAsset(look.bodyMorphId, "thigh-lower", "back").src,
+        shinBack: hunterNativeArmorAsset(look.bodyMorphId, "shin", "back").src };
       for (const [part, path] of Object.entries(paths) as [HunterArmorAssetId, string][])
         queueImage(path, image => { bank.hunterArmor[part] = image; });
       for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.gauntlet) as [HunterGauntletAssetId, string][])
-        queueImage(path, image => { bank.hunterGauntlet[part] = image; });
+        queueAccessoryImage(look.bodyMorphId, path, image => { bank.hunterGauntlet[part] = image; });
+      for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.plasma))
+        if (part !== "laser") queueAccessoryImage(look.bodyMorphId, path, image => { bank.hunterPlasma[part as HunterPlasmaAssetId] = image; });
+      for (const [part, path] of Object.entries(HUNTER_EQUIPMENT_V3.wristblades) as [HunterWristbladeAssetId, string][])
+        queueAccessoryImage(look.bodyMorphId, path, image => { bank.hunterWristblades[part] = image; });
       for (const weapon of ['combistick', 'combistick-folded'] as const)
         queueImage(hunterRegisteredAssetPath('weapons', weapon), image => { bank.hunterWeapons[weapon] = image; });
       for (const gear of kit.gearIds)
@@ -13433,14 +16629,16 @@ export default function HuntCanvas({
     }
 
     const armorPaths: Record<HunterArmorAssetId, string> = {
-      chest: hunterArmorPath(hunterArmorPlate(appearance, "chest")),
-      shoulder: hunterArmorPath(hunterArmorPlate(appearance, "shoulder")),
-      belt: hunterArmorPath("belt"),
-      bracer: hunterArmorPath("bracer"),
-      thigh: hunterArmorPath("thigh"),
-      knee: hunterArmorPath("knee"),
-      thighLower: hunterArmorPath("thigh-lower"),
-      shin: hunterArmorPath("shin"),
+      chest: hunterNativeArmorAsset(appearance.bodyMorphId, hunterArmorPlate(appearance, "chest")).src,
+      shoulder: hunterNativeArmorAsset(appearance.bodyMorphId, hunterArmorPlate(appearance, "shoulder")).src,
+      belt: hunterNativeArmorAsset(appearance.bodyMorphId, "belt").src,
+      bracer: hunterNativeArmorAsset(appearance.bodyMorphId, "bracer").src,
+      thigh: hunterNativeArmorAsset(appearance.bodyMorphId, "thigh").src,
+      knee: hunterNativeArmorAsset(appearance.bodyMorphId, "knee").src,
+      thighLower: hunterNativeArmorAsset(appearance.bodyMorphId, "thigh-lower").src,
+      shin: hunterNativeArmorAsset(appearance.bodyMorphId, "shin").src,
+      thighLowerBack: hunterNativeArmorAsset(appearance.bodyMorphId, "thigh-lower", "back").src,
+      shinBack: hunterNativeArmorAsset(appearance.bodyMorphId, "shin", "back").src,
     };
     for (const [moduleId, path] of Object.entries(armorPaths) as Array<
       [HunterArmorAssetId, string]
@@ -13454,7 +16652,7 @@ export default function HuntCanvas({
       [keyof typeof HUNTER_EQUIPMENT_V3.plasma, string]
     >) {
       if (moduleId === "laser") continue;
-      queueImage(path, (image) => {
+      queueAccessoryImage(appearance.bodyMorphId, path, (image) => {
         assets.hunterPlasma[moduleId] = image;
       });
     }
@@ -13465,14 +16663,15 @@ export default function HuntCanvas({
       // Draws the same registered source as HunterRigPreview. Only a missing
       // image falls back to the V3 generic; never mutate PlayerState / stats.
       loadTasks.push(
-        loadGauntletRigPartV141(gauntletVisualId,moduleId,loadImage,legacyPath,gauntletColors)
+        loadGauntletRigPartV141(gauntletVisualId,moduleId,
+          source => loadHunterNativeAccessory(appearance.bodyMorphId, source, loadImage), legacyPath, gauntletColors)
           .then(image=>{if(alive) assets.hunterGauntlet[moduleId]=image;}),
       );
     }
     for (const [moduleId, path] of Object.entries(
       HUNTER_EQUIPMENT_V3.wristblades,
     ) as Array<[HunterWristbladeAssetId, string]>) {
-      queueImage(path, (image) => {
+      queueAccessoryImage(appearance.bodyMorphId, path, (image) => {
         assets.hunterWristblades[moduleId] = image;
       });
     }
@@ -13480,6 +16679,16 @@ export default function HuntCanvas({
     for (const slotIndex of [0, 1] as const) {
       const handWeaponId = selectedHandWeapon(loadout, slotIndex);
       if (!handWeaponId) continue;
+      if (handWeaponId === "yautja-bow") {
+        queueImage(
+          hunterRegisteredAssetPath("weapons", "arrow"),
+          (image) => {
+            assets.hunterWeapons.arrow = image;
+          },
+        );
+      }
+      if (selectedProducedArsenal(appearance, handWeaponId)) continue;
+      if (handWeaponId !== "combistick" && handWeaponId !== "smart-disc" && handWeaponId !== "yautja-bow") continue;
       queueImage(
         hunterRegisteredAssetPath("weapons", handWeaponId),
         (image) => {
@@ -13491,14 +16700,6 @@ export default function HuntCanvas({
           hunterRegisteredAssetPath("weapons", "combistick-folded"),
           (image) => {
             assets.hunterWeapons["combistick-folded"] = image;
-          },
-        );
-      }
-      if (handWeaponId === "yautja-bow") {
-        queueImage(
-          hunterRegisteredAssetPath("weapons", "arrow"),
-          (image) => {
-            assets.hunterWeapons.arrow = image;
           },
         );
       }
@@ -13517,6 +16718,7 @@ export default function HuntCanvas({
       queueImage("/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp", image => { assets.pilotModule = image; });
     }
     for (const gearId of loadout.gearIds) {
+      if (isFieldGadgetV1(gearId)) continue; // Real PNGs are queued by the support/produced art loaders.
       queueImage(
         hunterRegisteredAssetPath("gear", gearId),
         (image) => {
@@ -13666,12 +16868,27 @@ export default function HuntCanvas({
         .slice(0, plannedRegularSpawns)
         .map((enemy) => enemy.id),
     );
+    if (mission.id === "swamp-hydra") {
+      queueImage(ADULT_HYDRA_ATLAS, image => { assets.adultHydra = image; });
+    }
     const v8BossAssetId = ECOLOGY_V8_BOSS_ENEMY_IDS[mission.id];
     if (v8BossAssetId) ecologyAssetIds.add(v8BossAssetId);
     // Hosted level: its declared wave species, boss species and backdrop panorama.
     const hostedRoster = game.customLevel?.roster;
     for (const speciesId of Object.values(hostedRoster?.waveSpecies ?? {})) ecologyAssetIds.add(speciesId);
     if (hostedRoster?.bossSpecies) ecologyAssetIds.add(hostedRoster.bossSpecies);
+    const fixturePathsV5 = new Set(
+      game.customLevel?.shipInterior?.fixtures.map(item => shipBoardingFixtureArtV5(item.kind)?.path)
+        .filter((path): path is string => !!path) ?? [],
+    );
+    if (fixturePathsV5.size) {
+      assets.shipBoardingInteriorV5 = {};
+      for (const path of fixturePathsV5) {
+        queueImage(path, image => {
+          if (assets.shipBoardingInteriorV5) assets.shipBoardingInteriorV5[path] = image;
+        });
+      }
+    }
     const hostedBackdropImage = game.customLevel?.backdrop?.image;
     if (hostedBackdropImage) {
       queueImage(hostedBackdropImage, (image) => {
@@ -13689,10 +16906,19 @@ export default function HuntCanvas({
     preloadFieldTrophyDrops(true);
     Promise.all(loadTasks).then(() => {
       if (alive) {
+        runtimeAppearance = hunterAppearanceForLoadedVariant(appearance, assets);
+        // A restored checkpoint cannot wear a mask absent from the loaded appearance.
+        if (!hunterAppearanceHasMask(runtimeAppearance)) game.player.maskOn = false;
+        input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+        input.gamepadNeedsNeutral = true;
+        interruptPredatorLeap(game);
         assetsLoaded = true;
         lastTime = performance.now();
         accumulator = 0;
         setAssetsReady(true);
+        const selectedUserParts = userHunterVariantParts(appearance);
+        setUserVariantStatus(selectedUserParts.length ? selectedUserParts.every(part => assets.hunterUserVariants[part.id])
+          ? "modular" : "asset-error-legacy-fallback" : "legacy");
         setSurfaceShipReady(Boolean(assets.insertionShip));
         setPodAssetsReady(Boolean(assets.insertionPod && Object.values(assets.insertionPod).every(Boolean)));
       }
@@ -13701,7 +16927,9 @@ export default function HuntCanvas({
     const restart = () => {
       // V155: a Hardcore death is final; the retry and relay are never offered.
       if (hardcoreHunt && game.phase === "dead") return;
+      if (game.boardingReturnV13 || boardingNativeHuntLifecycleV14.has(game)) return;
       const retryFromCheckpoint = Boolean(game.lastCheckpoint);
+      const houndBeforeRetry = game.houndFieldV147;
       const visitedBeforeRetry = game.visitedScreenIds;
       const explorationBeforeRetry = game.exploration;
       game = game.lastCheckpoint
@@ -13721,16 +16949,31 @@ export default function HuntCanvas({
             game.insertionShipId,
             game.customLevel,
             frozenPreyContinuityV1,
+            frozenBoardingCaptivesV10,
+            frozenPlayerRecoverySpeedV1,
+            frozenSupportSortieV2,
+            frozenFieldSupplyFlightV3,
           );
+      game.nativeBoardingV13 = frozenNativeBoardingV13;
+      attachNativeBoardingPersistenceV13();
+      nativeDecisionNotifiedV13 = false;
+      if (!retryFromCheckpoint && frozenHound) {
+        attachHoundV147(game, frozenHound);
+        if (game.houndFieldV147 && houndBeforeRetry) {
+          game.houndFieldV147 = retainHoundInjuryV147(game.houndFieldV147, houndBeforeRetry);
+        }
+      }
       if(input.accessibility){
         game.huntAccessibility=input.accessibility;
         game.ritualAssistV112=freshRitualAssistV112();
         input.holdTogglesV112=stepHoldTogglesV112(input.holdTogglesV112,{up:false,aim:false},true);
       }
+      if (!hunterAppearanceHasMask(runtimeAppearance)) game.player.maskOn = false;
       attachHeritageField();
       guideLearning = createFirstHuntLearning(firstHuntObservation(game), retryFromCheckpoint);
       setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       game.visitedScreenIds = discoverWorldScreen(
         mission.id,
         [...visitedBeforeRetry, ...game.visitedScreenIds],
@@ -13740,6 +16983,9 @@ export default function HuntCanvas({
       accumulator = 0;
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
+      input.houndLeashCommandV1 = null;
+      input.houndLeashLengthCommandV1 = null;
+    input.scoutCommandV1 = null;
       input.keyboardHeld.clear();
       input.touchHeld.clear();
       input.gamepadHeld.clear();
@@ -13755,13 +17001,93 @@ export default function HuntCanvas({
     restartRef.current = restart;
     let lastObservedPaused = game.paused;
     let lastObservedPhase = game.phase;
+    let nativeDecisionNotifiedV13 = false;
+    const attachNativeBoardingPersistenceV13 = () => {
+      if (!game.nativeBoardingV13) return;
+      if (frozenNativeHuntV14 && !invalidResume) attachBoardingNativeHuntLifecycleV14(game, payload => {
+        const accepted = nativeBoardingCallbacksRefV13.current.onBoardingHuntCheckpointV14?.(payload) === true;
+        if (accepted) {
+          lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
+          lastPersistedWristcomp = game.wristcomp;
+          lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
+          lastMedicompPersistenceKey = medicompPersistenceKey(game.player);
+          lastPersistedElapsed = game.elapsed;
+          lastPersistedCheckpointIndex = game.nextCheckpointIndex;
+        }
+        return accepted;
+      }, report => {
+        (nativeBoardingCallbacksRefV13.current.onBoardingHuntFinishV14 ?? finishRef.current)(report);
+      });
+      boardingNativePersistenceV13.set(game, () => {
+        const session = game.boardingReturnV13;
+        if (!session) return checkpointBoardingNativeHuntV14(game, true);
+        const payload = persistencePayloadFor(game);
+        if (!payload) return false;
+        const accepted = nativeBoardingCallbacksRefV13.current.onBoardingCheckpointV13?.(payload, session) !== false;
+        if (accepted) {
+          lastPersistedElapsed = game.elapsed;
+          lastPersistedCheckpointIndex = game.nextCheckpointIndex;
+        }
+        return accepted;
+      });
+    };
+    attachNativeBoardingPersistenceV13();
+    const publishNativeDecisionV13 = () => {
+      const session = game.boardingReturnV13;
+      if (session?.phase !== "decision" || nativeDecisionNotifiedV13) return;
+      const persistence = persistencePayloadFor(game);
+      if (!persistence) return;
+      nativeDecisionNotifiedV13 = true;
+      input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
+      nativeBoardingCallbacksRefV13.current.onBoardingDecisionV13?.({
+        report: boardingDecisionReportV13(game, mission, difficulty), persistence,
+      });
+      nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(session, game.paused);
+      setUi(snapshot(game, mission));
+    };
+    beginBoardingReturnRefV13.current = request => {
+      if (externallyPausedRef.current && game.boardingReturnV13?.phase !== "decision") return;
+      const accepted = beginBoardingReturnV13(game, request);
+      input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
+      game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      game.plasmaLock = null;
+      lastTime = performance.now(); accumulator = 0;
+      if (!accepted) announce(game, "Le départ attend un point de reprise confirmé. Réessaie ton choix.", 6, "tactical");
+      if (game.boardingReturnV13) nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13, game.paused);
+      setUi(snapshot(game, mission));
+    };
+    retryBoardingCheckpointRefV13.current = () => {
+      const accepted = retryBoardingNativeCheckpointV13(game);
+      if (accepted && openingActive && !openingInterruptedV14) {
+        game.paused = false;
+        lastObservedPaused = false;
+      }
+      input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
+      if (game.boardingReturnV13) nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13, game.paused);
+      setUi(snapshot(game, mission));
+    };
     const emitPersistence = (
       handler: ((payload: HuntPersistencePayload) => void) | undefined,
     ) => {
       emitExploration();
-      const payload = persistencePayloadFor(game);
-      if (!payload) return;
-      handler?.(payload);
+      if (game.boardingReturnV13 || boardingNativeHuntLifecycleV14.has(game)) {
+        if (game.phase === "dead" || game.phase === "finished") return;
+        if (game.boardingCheckpointBlockedV13) return;
+        if (boardingNativePersistenceV13.get(game)?.() === false) {
+          game.boardingCheckpointBlockedV13 = true;
+          game.paused = true;
+          announce(game, "Point de reprise refusé. Réessaie l'enregistrement avant de reprendre l'abordage.", 8, "tactical");
+          setUi(snapshot(game, mission));
+          return;
+        }
+      } else {
+        const payload = persistencePayloadFor(game);
+        if (!payload) return;
+        handler?.(payload);
+      }
       lastRitePersistenceKey = ritePersistenceKeyV77(game.huntRites);
       lastPersistedWristcomp = game.wristcomp;
       lastPodPersistenceKey = huntPodRecoveryPersistenceKey(game.insertion.podRecovery);
@@ -13773,10 +17099,15 @@ export default function HuntCanvas({
       emitPersistence(persistHuntRef.current);
     }
     togglePauseRef.current = () => {
-      if (game.phase === "dead" || game.phase === "finished") return;
+      if (game.phase === "dead" || game.phase === "finished" || game.boardingCheckpointBlockedV13 || game.supportExitPromptV2 ||
+          game.boardingReturnV13?.phase === "decision") return;
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
+      input.houndLeashCommandV1 = null;
+      input.houndLeashLengthCommandV1 = null;
+    input.scoutCommandV1 = null;
       game.paused = !game.paused;
+      if (game.paused) stopVocals();
       if (!game.paused) {
         input.gamepadHeld.clear();
         input.gamepadNeedsNeutral = true;
@@ -13784,6 +17115,7 @@ export default function HuntCanvas({
       }
       game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       lastObservedPaused = game.paused;
       setUi(snapshot(game, mission));
       emitPersistence(persistHuntRef.current);
@@ -13796,17 +17128,24 @@ export default function HuntCanvas({
     requestAbortRef.current = () => {
       // V155: abandoning cannot turn a Hardcore death into an interrupted hunt.
       if (hardcoreHunt && game.phase === "dead") return;
+      if (game.boardingCheckpointBlockedV13 || boardingNativeHuntLifecycleV14.has(game) && game.phase === "dead") return;
+      if (game.boardingReturnV13) return;
       input.pressed.clear();
+      if (!requestHuntSupportExitV2(game, "abandon")) { setUi(snapshot(game, mission)); return; }
       if (game.player.cloaked) {
         game.player.cloaked = false;
         soundRef.current?.("cloak-off");
+      }
+      if (beginBoardingDecisionV13(game, "abandoned")) {
+        publishNativeDecisionV13();
+        return;
       }
       abortRef.current(
         resultFor(game, mission, difficulty, "abandoned"),
       );
     };
     requestRetreatRefV1.current = () => {
-      if (!game.paused || openingActive || game.phase === "dead" || game.phase === "finished") return;
+      if (!game.paused || openingActive || game.supportExitPromptV2 || game.phase === "dead" || game.phase === "finished") return;
       const refusal = orderHuntRetreatV1(game);
       if (refusal) {
         announce(game, refusal, 3.2);
@@ -13827,13 +17166,38 @@ export default function HuntCanvas({
       setUi(snapshot(game, mission));
       emitPersistence(persistHuntRef.current);
     };
+    supportExitChoiceRefV2.current = accept => {
+      const intent = confirmHuntSupportExitV2(game, accept);
+      input.pressed.clear(); input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
+      if (intent === "abandon") requestAbortRef.current();
+      else if (intent === "extraction") interact(game, mission);
+      setUi(snapshot(game, mission));
+      if (!intent) canvas.focus({ preventScroll: true });
+    };
     requestSuspendRef.current = () => {
       if (game.phase === "dead" || game.phase === "finished") return;
       input.pressed.clear();
+      input.keyboardHeld.clear(); input.touchHeld.clear(); input.gamepadHeld.clear();
+      input.gamepadNeedsNeutral = true; input.gamepadDialogActions.length = 0;
       game.paused = true;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       lastObservedPaused = true;
+      if (game.nativeBoardingV13) {
+        if (!game.boardingReturnV13 && !boardingNativeHuntLifecycleV14.has(game)) return;
+        const accepted = boardingNativePersistenceV13.get(game)?.() !== false;
+        game.boardingCheckpointBlockedV13 = !accepted;
+        setUi(snapshot(game, mission));
+        if (accepted) nativeBoardingCallbacksRefV13.current.onBoardingSuspendV13?.();
+        return;
+      }
       emitPersistence(suspendHuntRef.current);
+    };
+    hydraTargetRef.current = head => {
+      if (openingActive || !targetHydraHead(game, mission, head)) return;
+      setUi(snapshot(game, mission));
+      canvas.focus({ preventScroll: true });
     };
     companionCommandRef.current = (id, command) => {
       if (openingActive || !commandHuntCompanion(game, id, command)) return;
@@ -13943,7 +17307,7 @@ export default function HuntCanvas({
           input.keyboardHeld.add(action);
           if (
             !event.repeat &&
-            (action === "left" || action === "right" || action === "jump" || action === "up")
+            (action === "left" || action === "right" || action === "jump" || action === "leap" || action === "up")
           ) {
             input.pressed.add(action);
           }
@@ -13967,8 +17331,11 @@ export default function HuntCanvas({
       }
     };
     const onBlur = () => {
+      stopVocals();
+      if (openingActive) openingInterruptedV14 = true;
       game.plasmaLock = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
+      interruptPredatorLeap(game);
       input.gamepadDialogActions = [];
       input.previousGamepadButtons = [];
       input.gamepadNeedsNeutral = true;
@@ -13977,6 +17344,9 @@ export default function HuntCanvas({
       input.touchHeld.clear();
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
+      input.houndLeashCommandV1 = null;
+      input.houndLeashLengthCommandV1 = null;
+    input.scoutCommandV1 = null;
       if(input.accessibility){
         input.holdTogglesV112=stepHoldTogglesV112(input.holdTogglesV112,{up:false,aim:false},true);
         input.ritualAssistEventV112=null;game.ritualAssistV112=freshRitualAssistV112();
@@ -14005,7 +17375,7 @@ export default function HuntCanvas({
     };
     // Native briefing buttons own Enter/Space/Tab; bindings resume after consent.
     const onGameplayKeyDown = (event: KeyboardEvent) => {
-      if (!externallyPausedRef.current && !openingActive) onKeyDown(event);
+      if (assetsLoaded && !externallyPausedRef.current && !openingActive) onKeyDown(event);
     };
     window.addEventListener("keydown", onGameplayKeyDown, { passive: false });
     window.addEventListener("keyup", onKeyUp);
@@ -14018,6 +17388,7 @@ export default function HuntCanvas({
     let lastCustomEscortKeyV1 = "";
     const frame = (time: number) => {
       if (!alive) return;
+      game.boardingInputV13 = nativeBoardingInputRefV13.current;
       // Browser QA only: a harness that sets `window.__HUNT_QA_EXPOSE__ = true` before load can read the
       // live simulation (`canvas.__huntQaState`). Never set by the game; costs one property check per frame.
       if ((window as unknown as { __HUNT_QA_EXPOSE__?: boolean }).__HUNT_QA_EXPOSE__ === true) {
@@ -14028,11 +17399,15 @@ export default function HuntCanvas({
         frameId = requestAnimationFrame(frame);
         return;
       }
+      publishNativeDecisionV13();
+      if (game.boardingCheckpointBlockedV13 && game.boardingInputV13?.retryCheckpoint) {
+        retryBoardingCheckpointRefV13.current();
+      }
       if(externallyPausedRef.current){
         // The host keeps this canvas mounted. No simulation/input polling runs beneath its overlay.
         lastTime=time;accumulator=0;
         input.pressed.clear();input.gamepadDialogActions.length=0;
-        renderGame(context,game,mission,loadout,appearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear);
+        renderGame(context,game,mission,loadout,runtimeAppearance,assets,encounterRun,deviceScale,fieldMotionPreference.matches,frozenHeavyWear);
         frameId=requestAnimationFrame(frame);return;
       }
       if (openingActive) {
@@ -14041,6 +17416,7 @@ export default function HuntCanvas({
         accumulator = 0;
         const interruption = pollGamepad(input);
         if (interruption && !game.paused) {
+          openingInterruptedV14 = true;
           game.paused = true;
           lastObservedPaused = true;
           setUi(snapshot(game, mission));
@@ -14049,7 +17425,7 @@ export default function HuntCanvas({
         navigateHuntDialogWithGamepad(huntDialogRef.current, input.gamepadDialogActions.splice(0));
         input.pressed.clear();
         input.gamepadHoundOrderV147 = null;
-        renderGame(context, game, mission, loadout, appearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear);
+        renderGame(context, game, mission, loadout, runtimeAppearance, assets, encounterRun, deviceScale, fieldMotionPreference.matches, frozenHeavyWear);
         if (time - lastUiPush >= 100) {
           lastUiPush = time;
           setUi(snapshot(game, mission));
@@ -14066,18 +17442,52 @@ export default function HuntCanvas({
           mission,
           loadout,
           inventory,
-          appearance,
+          runtimeAppearance,
           difficulty,
           input,
           fixedStep,
-          (result) => finishRef.current(result),
+          (result) => {
+            // The owning boarding screen gets only verified local terrain
+            // openings BEFORE it opens the return scene. No other hunt
+            // receives this sidecar or an extra save payload.
+            if(result.outcome==="success"&&game.customLevel?.shipInterior){
+              boardingTerrainRefV12.current?.(snapshotBoardingTerrainV12(
+                game.customTerrainV1?.state.openedAt??{},
+                {
+                  healthRatio:game.player.maxHealth>0?
+                    clamp(game.player.health/game.player.maxHealth,0,1):1,
+                  staminaRatio:game.player.maxStamina>0?
+                    clamp(game.player.stamina/game.player.maxStamina,0,1):1,
+                  energyRatio:game.player.maxEnergy>0?
+                    clamp(game.player.energy/game.player.maxEnergy,0,1):1,
+                  cloaked:game.player.cloaked,
+                },
+              ));
+            }
+            const escape = game.boardingReturnV13?.escape;
+            if (escape && nativeBoardingCallbacksRefV13.current.onBoardingFinishV13) {
+              nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13!, game.paused);
+              nativeBoardingCallbacksRefV13.current.onBoardingFinishV13({ report: result, escape });
+            } else finishRef.current(result);
+          },
+          frozenLoyaltyPledges,
+          frozenMasteryCombatV22,
+          frozenCadetDoctrineV23,
+          frozenLoyaltyMasteryV26,
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         for (const sound of game.soundEvents.splice(0)) {
-          soundRef.current?.(sound);
+          if (sound.startsWith("yautja-")) {
+            vocalAudio ??= vocalFactoryRef.current?.() ?? null;
+            const cue = sound.slice(7) as YautjaVocalCue;
+            const receipt = vocalAudio?.cue(cue, {maskClosed: game.player.maskOn && hunterMaskCoversFace(runtimeAppearance)}) ?? null;
+            if (vocalAudio) attachHuntVocalReceipt(game, receipt);
+            else soundRef.current?.(sound);
+          } else soundRef.current?.(sound);
         }
         accumulator -= fixedStep;
       }
+      publishNativeDecisionV13();
       emitExploration();
       const customRuntime = game.customRuntimeV1;
       if (customRuntime?.escort) {
@@ -14092,14 +17502,23 @@ export default function HuntCanvas({
       }
       flushCorpseRiteGamepadV112(game,input,huntRootRef.current,()=>setUi(snapshot(game,mission)),()=>canvas.focus({preventScroll:true}));
       const dialogActions = input.gamepadDialogActions.splice(0);
-      if (game.paused || game.phase === "dead") {
+      if (game.paused || game.phase === "dead" || game.phase === "finished") {
+        stopVocals();
         navigateHuntDialogWithGamepad(huntDialogRef.current, dialogActions);
       }
       if (game.phase !== lastObservedPhase) {
         lastObservedPhase = game.phase;
         if (game.phase === "dead") {
-          invalidateHuntRef.current?.();
+          if (!boardingNativeHuntLifecycleV14.has(game)) {
+          if ((game.supportLeaseV2 || game.fieldSupplyFlightV3) && !hardcoreHunt) {
+            const retryPayload = supportRetryPayloadV2(game, insertionRetryCheckpointV2);
+            if (retryPayload) persistHuntRef.current?.(retryPayload);
+          }
+          invalidateHuntRef.current?.(hardcoreHunt ? huntSupportReportV2(game, "failed") : undefined,
+            hardcoreHunt && game.fieldSupplyFlightV3 ? fieldSupplyReportFromArsenalV3(game.fieldSupplyFlightV3, game.arsenal, "failed") ?? undefined : undefined);
           // The sidecar is retired first; the session still knows the mission.
+          }
+          // Route-owned boarding settles its own archive and support reports.
           if (hardcoreHunt) hardcoreDeathRef.current?.();
         }
       }
@@ -14123,7 +17542,7 @@ export default function HuntCanvas({
         game,
         mission,
         loadout,
-        appearance,
+        runtimeAppearance,
         assets,
         encounterRun,
         deviceScale,
@@ -14134,13 +17553,24 @@ export default function HuntCanvas({
         lastUiPush = time;
         setUi(snapshot(game, mission));
         setOpeningHint(guideEnabled ? firstHuntHint(guideLearning) : null);
+        if (game.boardingReturnV13) nativeBoardingCallbacksRefV13.current.onBoardingStateV13?.(game.boardingReturnV13, game.paused);
       }
       frameId = requestAnimationFrame(frame);
     };
+    // A resumed decision may be clicked while this lazy Canvas is still mounting.
+    // Consume its request only after the actual restored world and callbacks exist.
+    const pendingNativeReturnV13 = nativeBoardingPendingReturnRefV13.current;
+    if (!invalidResume && pendingNativeReturnV13 &&
+        nativeBoardingRequestSeenRefV13.current !== pendingNativeReturnV13.id) {
+      publishNativeDecisionV13();
+      nativeBoardingRequestSeenRefV13.current = pendingNativeReturnV13.id;
+      beginBoardingReturnRefV13.current(pendingNativeReturnV13);
+    }
     frameId = requestAnimationFrame(frame);
 
     return () => {
       alive = false;
+      vocalAudio?.dispose();clearHuntFacePerformance(game);
       dismissMissionOpeningRef.current = () => undefined;
       missionOpeningActiveRef.current = false;
       fieldPackActionRefV112.current=()=>undefined;
@@ -14166,6 +17596,12 @@ export default function HuntCanvas({
       requestAbortRef.current = () => undefined;
       requestRetreatRefV1.current = () => undefined;
       requestSuspendRef.current = () => undefined;
+      beginBoardingReturnRefV13.current = null;
+      retryBoardingCheckpointRefV13.current = () => undefined;
+      boardingNativePersistenceV13.delete(game);
+      supportExitChoiceRefV2.current = () => undefined;
+      hydraTargetRef.current = () => undefined;
+      boardingNativeHuntLifecycleV14.delete(game);
       pauseForHostRef.current = () => undefined;
       companionCommandRef.current = () => undefined;
       podCommandRef.current = () => undefined;
@@ -14176,10 +17612,23 @@ export default function HuntCanvas({
     gauntletVisualId,
     frozenInsertion,
     frozenInsertionShipId,
+    frozenCompanionWardrobesV21,
+    frozenCompanionBracersV24,
+    frozenSupportSortieV2,
+    frozenFieldSupplyFlightV3,
     frozenHound,
+    frozenCompanionWardrobesV21,
+    frozenMasteryCombatV22,
+    frozenCadetDoctrineV23,
+    frozenLoyaltyMasteryV26,
+    frozenLoyaltyPledges,
     frozenHeavyWear,
     frozenCustomLevel,
+    frozenNativeBoardingV13,
+    frozenNativeHuntV14,
+    frozenBoardingCaptivesV10,
     frozenPreyContinuityV1,
+    frozenPlayerRecoverySpeedV1,
     hardcoreHunt,
     insertionRunId,
     activeBindings,
@@ -14198,14 +17647,14 @@ export default function HuntCanvas({
   ]);
 
   const pressAction = useCallback((action: Action) => {
-    if (missionOpeningActiveRef.current) return;
+    if (!assetsReady || missionOpeningActiveRef.current) return;
     inputRef.current.pressed.add(action);
-  }, []);
+  }, [assetsReady]);
 
   const beginTouchHold = useCallback((action: Action, source: HuntHoldSource) => {
-    if (missionOpeningActiveRef.current || !inputRef.current.touchHeld.hold(action, source)) return;
-    if (action === "left" || action === "right" || action === "jump" || action === "up") pressAction(action);
-  }, [pressAction]);
+    if (!assetsReady || missionOpeningActiveRef.current || !inputRef.current.touchHeld.hold(action, source)) return;
+    if (action === "left" || action === "right" || action === "jump" || action === "leap" || action === "up") pressAction(action);
+  }, [assetsReady, pressAction]);
 
   const endTouchHold = useCallback((action: Action, source: HuntHoldSource) => {
     inputRef.current.touchHeld.release(action, source);
@@ -14222,8 +17671,14 @@ export default function HuntCanvas({
         event.preventDefault();
         endTouchHold(action, event.pointerId);
       },
-      onPointerCancel: (event: ReactPointerEvent<HTMLButtonElement>) => endTouchHold(action, event.pointerId),
-      onLostPointerCapture: (event: ReactPointerEvent<HTMLButtonElement>) => endTouchHold(action, event.pointerId),
+      onPointerCancel: (event: ReactPointerEvent<HTMLButtonElement>) => {
+        if (action === "leap" && inputRef.current.touchHeld.hasSource(action, event.pointerId)) inputRef.current.leapCancelled = true;
+        endTouchHold(action, event.pointerId);
+      },
+      onLostPointerCapture: (event: ReactPointerEvent<HTMLButtonElement>) => {
+        if (action === "leap" && inputRef.current.touchHeld.hasSource(action, event.pointerId)) inputRef.current.leapCancelled = true;
+        endTouchHold(action, event.pointerId);
+      },
       onKeyDown: (event: ReactKeyboardEvent<HTMLButtonElement>) => {
         if (event.key !== " " && event.key !== "Enter") return;
         event.preventDefault();
@@ -14235,6 +17690,9 @@ export default function HuntCanvas({
         endTouchHold(action, event.key);
       },
       onBlur: () => {
+        if (action === "leap" && (inputRef.current.touchHeld.hasSource(action, " ") || inputRef.current.touchHeld.hasSource(action, "Enter"))) {
+          inputRef.current.leapCancelled = true;
+        }
         endTouchHold(action, " ");
         endTouchHold(action, "Enter");
       },
@@ -14262,11 +17720,16 @@ export default function HuntCanvas({
   );
 
   const weapon = equippedWeapon(loadout, ui.activeWeaponSlot);
+  const weaponGameplay = resolveWeaponModelGameplay(weapon.id, selectedProducedArsenal(appearance, weapon.id)?.id);
+  const mechanism = ui.weaponMechanics?.models[weaponGameplay.modelId];
   const plasmaShot = weapon.id === "plasma-caster" && ui.aiming && !ui.paused
-    ? resolveHunterWeaponAttack(weapon.id, effectiveWeaponStats(weapon.id, inventory.weaponUpgrades[weapon.id]), ui.plasmaChargeSeconds)
+    ? resolveWeaponModelAttack(weapon.id, effectiveWeaponStats(weapon.id, inventory.weaponUpgrades[weapon.id]), ui.plasmaChargeSeconds,
+        weaponGameplay.modelId)
     : null;
+  const maskAvailable = userVariantStatus === "asset-error-legacy-fallback"
+    ? appearance.biomaskId !== null : hunterAppearanceHasMask(appearance);
   const plasmaTargeting = ui.plasmaJammed ? "jammed"
-    : !ui.maskOn || !appearance.biomaskId ? "manual"
+    : !ui.maskOn || !maskAvailable ? "manual"
       : ui.plasmaLock?.progress === 1 ? "locked"
         : ui.plasmaLock ? "acquiring" : "searching";
   const plasmaTargetingLabel = {
@@ -14283,6 +17746,9 @@ export default function HuntCanvas({
     "--hunt-sky": mission.palette.sky,
     color: styles.shell.color,
     fontFamily: styles.shell.fontFamily,
+    // Boarding handoffs own layer 2147483000. Their body portal must sit just
+    // above that owner, while planetary dialogs retain the stylesheet layer.
+    ...(isShipBoardingHost ? { zIndex: 2_147_483_001 } : {}),
   } as CSSProperties;
   const hasLocalMap = mission.id === PILOT_MISSION_ID || mission.id === ICE_MISSION_ID ||
     isExpansionExplorationMission(mission.id);
@@ -14295,16 +17761,47 @@ export default function HuntCanvas({
     <div role="group" aria-label="Ordres de la triade" data-hunt-trio="true" style={{ display: 'grid', gap: 12, margin: '12px 0' }}>
       {ui.insertion.members.map(member => {
         const definition = expeditionMember(member.id)!;
+        const cadetDoctrine = isCadetDrillV23(member.id) ? frozenCadetDoctrineV23[member.id] : null;
+        const closeKitV27=companionCloseCombatKitV27(member.id,member.order);
+        const masteryHud = isCompanionMasteryEligibleV22(member.id)
+          ? frozenMasteryLevelsV22[member.id] ?? companionMasterySnapshotV22(member.id, null) : null;
+        const totalMasteryV26 = combineCompanionCombatBonusesV251({
+          fieldMasteryDamage: frozenMasteryCombatV22[member.id]?.damageBonus ?? 0,
+          loyaltyMasteryDamage: frozenLoyaltyMasteryV26.get(member.id),
+          pledged: frozenLoyaltyPledges.has(member.id),
+        });
         const unavailable = !assetsReady || missionOpeningOpen || ui.phase === 'dead' || ui.phase === 'finished' ||
           ui.dropShipPhase === 'boarding' || ui.dropShipPhase === 'departure';
         const stateLabel = member.status === 'downed' ? 'À stabiliser' : member.status === 'boarding' ? 'Embarque' :
           member.status === 'extracted' ? 'Évacué' : member.status === 'left-behind' ? 'Laissé sur place' :
-          member.blockedSeconds > 1 ? 'Passage bloqué' : member.order === 'hold' ? 'Tient la position' : 'Te suit';
+          member.blockedSeconds > 1 ? 'Passage bloqué' :
+          member.order === 'hold' ? 'Tient la position' :
+          member.order === 'guard' ? 'Couvre le chasseur' :
+          member.order === 'regroup' ? 'Se regroupe' :
+          member.order === 'extract' ? 'Rejoint la balise' : 'Te suit';
         return <div key={member.id} data-hunt-companion-id={member.id} data-hunt-companion-status={member.status}
           data-hunt-companion-health={member.health} data-hunt-companion-x={member.x} data-hunt-companion-y={member.y}
           data-hunt-companion-order={member.order} style={{ borderLeft: `3px solid ${definition.color}`, paddingLeft: 10 }}>
           <strong style={{ color: definition.color }}>{definition.name}</strong>{' · '}{stateLabel}{' · '}
           {Math.ceil(member.health)}/{member.maxHealth}{' · '}{member.distance <= 125 ? 'à portée' : member.distance < 350 ? 'près de toi' : 'éloigné'}
+          <p data-hunt-companion-close-kit-v27={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
+            Mêlée : {companionCloseCombatLabelV27(closeKitV27)}
+            {' '}· portée {closeKitV27.reach}.
+          </p>
+          <CompanionMeleeStatusV27 id={member.id} readiness={member.meleeV27} />
+          {masteryHud && <p data-hunt-companion-mastery-v22={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
+            Maîtrise niveau {masteryHud.level}/50 · {masteryHud.xp} XP · +{masteryHud.damageBonus} frappe ·
+            cadence ×{masteryHud.attackCooldownMultiplier.toFixed(2)}
+          </p>}
+          {cadetDoctrine && <p data-hunt-cadet-doctrine-v23={member.id} style={{ margin:'4px 0',fontSize:12 }}>
+            Entraînement validé · {cadetDoctrine === 'tracking' ? 'Piste : suivi accéléré' : 'Garde : interception de couloir'}
+          </p>}
+          {totalMasteryV26.total>0 && <p data-hunt-companion-total-bonus-v26={member.id}
+            style={{ margin: '4px 0', fontSize: 12 }}>
+            Dégâts de maîtrise : +{totalMasteryV26.earned} (terrain / loyauté, meilleur des deux)
+            {totalMasteryV26.pledged>0 ? ' · serment +'+totalMasteryV26.pledged : ''}
+            {' '}· total +{totalMasteryV26.total} / 6 maximum.
+          </p>}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 7 }}>
             <button type="button" style={styles.secondaryButton} disabled={unavailable || member.status !== 'active'}
               aria-label={`${definition.name} : suivre`} aria-pressed={member.order === 'follow'}
@@ -14312,6 +17809,16 @@ export default function HuntCanvas({
             <button type="button" style={styles.secondaryButton} disabled={unavailable || member.status !== 'active'}
               aria-label={`${definition.name} : tenir la position`} aria-pressed={member.order === 'hold'}
               onClick={() => dispatchCompanionCommand(member.id, 'hold')}>Tenir</button>
+            {(['guard','regroup','extract'] as const).map(order=>
+              <button key={order} type="button" style={styles.secondaryButton}
+                data-hunt-tactical-order-v25={member.id+':'+order}
+                disabled={unavailable || member.status !== 'active' ||
+                  (order === 'extract' && ui.phase !== 'extraction')}
+                aria-label={definition.name+' : '+HUNT_TACTICAL_LABELS_V25[order]}
+                aria-pressed={member.order===order}
+                onClick={()=>dispatchCompanionCommand(member.id,order)}>
+                {HUNT_TACTICAL_LABELS_V25[order]}
+              </button>)}
             {member.health < member.maxHealth && member.status !== 'left-behind' && <button type="button" style={styles.secondaryButton}
               disabled={unavailable || !member.canAid} onClick={() => dispatchCompanionCommand(member.id, 'aid')}
               aria-label={`Stabiliser ${definition.name} : une charge de médicomp`}>Stabiliser · 1 médicomp</button>}
@@ -14319,6 +17826,10 @@ export default function HuntCanvas({
               aria-label={`Extraire sans ${definition.name} : le laisser sur place`}
               onClick={() => dispatchCompanionCommand(member.id, 'leave')}>Extraire sans lui</button>}
           </div>
+          {member.order === 'extract' && member.status === 'active' && <p data-tactical-extraction-v25={member.id}
+            style={{ margin: '6px 0', fontSize: 12 }}>
+            Il rejoint la balise, puis attend l’embarquement pour être évacué.
+          </p>}
           {member.status === 'downed' && <p style={{ margin: '6px 0', fontSize: 12 }}>Rejoins-le sur un appui dégagé et utilise une charge pour le remettre en mouvement.</p>}
           {member.blockedSeconds > 1 && member.status === 'active' && <p style={{ margin: '6px 0', fontSize: 12 }}>Il attend devant l’obstacle. Reviens vers un passage praticable pour le guider.</p>}
           {member.canLeave && <p style={{ margin: '6px 0', fontSize: 12 }}>Partir sans lui le laisse indisponible. Un rapatriement devra être organisé au vaisseau.</p>}
@@ -14362,9 +17873,13 @@ export default function HuntCanvas({
       data-hunt-escort-casualties={ui.customEscortV1?.casualties}
       data-hunt-boss-motion={ui.customBossPhaseV1 ?? undefined}
       data-hunt-terrain-open={ui.customTerrainOpenV1 ?? undefined}
+      data-hunt-weapon-model={weaponGameplay.modelId}
+      data-hunt-weapon-heat={mechanism?.heat ?? 0}
+      data-hunt-weapon-reload={mechanism?.reloadRemainingSeconds ?? 0}
       data-screen-focus
       tabIndex={-1}
       aria-label={`Mission ${mission.title} sur ${mission.planetName}`}
+      data-hunt-hud={activeAccessibility.hudStyle ?? "biomask"}
       data-hunt-insertion-method={ui.insertion.method}
       data-hunt-insertion-team={ui.insertion.team}
       data-hunt-insertion-run-id={ui.insertion.runId}
@@ -14377,6 +17892,8 @@ export default function HuntCanvas({
       data-hunt-pod-remaining={ui.podRecovery?.remainingSeconds ?? 0}
       data-hunt-pod-count={ui.podRecovery?.count ?? 0}
       data-hunt-pod-assets-ready={podAssetsReady}
+      data-hunt-user-variant={normalizeUserHunterVariant(appearance.userVariant)?.variantId}
+      data-hunt-user-variant-status={userVariantStatus}
       style={{
         ...styles.shell,
         "--hunt-accent": mission.palette.accent,
@@ -14384,8 +17901,13 @@ export default function HuntCanvas({
         "--hunt-sky": mission.palette.sky,
       } as CSSProperties}
     >
+      {userVariantStatus === "asset-error-legacy-fallback" && <p role="status" data-user-variant-error
+        style={{ position: "absolute", top: "5rem", left: "1rem", right: "1rem", zIndex: 30,
+          background: "#16241ee8", color: "#ffe2ac", padding: ".6rem", fontSize: ".85rem" }}>
+        Une pièce de la variante n’a pas pu être chargée. Apparence habituelle affichée ; sélection conservée.
+      </p>}
       {/* Bloc : statut de mission et ressources du biomask. */}
-      <header className="hunt-top-bar" style={styles.topBar}>
+      <header className={`hunt-top-bar ${presentationStyles.fieldHeader}`} style={styles.topBar}>
         <div style={styles.identity}>
           <span style={{ ...styles.phaseTag, color: mission.palette.accent }}>
             {phaseLabel}
@@ -14402,18 +17924,21 @@ export default function HuntCanvas({
         >
           <ResourceMeter
             label="Intégrité"
+            glyph="integrity"
             value={ui.health}
             maximum={ui.maxHealth}
             color={mission.palette.danger}
           />
           <ResourceMeter
             label="Endurance"
+            glyph="endurance"
             value={ui.stamina}
             maximum={ui.maxStamina}
             color="#e4cf84"
           />
           <ResourceMeter
             label="Énergie"
+            glyph="energy"
             value={ui.energy}
             maximum={ui.maxEnergy}
             color={mission.palette.accent}
@@ -14431,11 +17956,15 @@ export default function HuntCanvas({
         </button>
       </header>
 
+      <HuntFieldReadout classic={activeAccessibility.hudStyle === "classic"} maskOn={ui.maskOn}
+        maskId={appearance.biomaskId} cloaked={ui.cloaked} clock={formatTime(ui.elapsed)}
+        missionId={mission.id} playerX={ui.playerX} visits={ui.visitedScreenIds} pin={ui.wristcomp.pin} />
+
       {treatment && <section aria-label="Backpack Medicomp" data-hunt-medicomp-phase={treatment.phase}
         data-hunt-medicomp-interrupted={treatment.interrupted} data-hunt-medicomp-charges={ui.medicomps}
         className={presentationStyles.fieldLoadV112}>
         <div role="status" aria-atomic="true">
-          <strong>{treatment.interrupted ? "Soin interrompu" : treatment.phase === "preparation" ? "Préparation du Medicomp" : "Application du Medicomp"}</strong>
+          <HuntGlyph name="medicomp" /> <strong>{treatment.interrupted ? "Soin interrompu" : treatment.phase === "preparation" ? "Préparation du Medicomp" : "Application du Medicomp"}</strong>
           {" · "}{treatment.phase === "preparation" ? "Charge intacte" : "Dose engagée"}
           {" · "}{ui.medicomps} {ui.medicomps === 1 ? "charge restante" : "charges restantes"}
         </div>
@@ -14497,7 +18026,10 @@ export default function HuntCanvas({
       {/* Bloc : objectif courant annoncé aux lecteurs d’écran. */}
       <div style={styles.objectiveBar}>
         <div aria-live="polite" aria-atomic="true">
-          <span style={styles.objectiveKicker}>OBJECTIF ACTIF</span>
+          <span style={styles.objectiveKicker}>{ui.objectiveGlyph && <span aria-hidden="true" style={{
+            display: "inline-block", width: 22, height: 22, marginRight: 6, verticalAlign: "middle",
+            background: `url(/game/hud/v202/objective-${ui.objectiveGlyph}.webp) center / contain no-repeat`,
+          }} />}OBJECTIF ACTIF</span>
           <strong style={styles.objectiveTitle}>{ui.objective}</strong>
           <span style={styles.objectiveDetail}>{missionActionTextV78(ui.objectiveDetail, {
             scan: `${controlActionShortcut("hunt.scan", activeBindings)} / LB`,
@@ -14505,7 +18037,7 @@ export default function HuntCanvas({
           })}</span>
           {mission.id === ACHERON_VACUUM_MISSION && (
             <span style={styles.objectiveDetail} data-acheron-signal={ui.acheronSignal ?? "clear"}>
-              {ui.acheronSignal ? ACHERON_SIGNAL_LABELS[ui.acheronSignal]
+              <HuntGlyph name={`sentinel-${ui.acheronSignal ?? "clear"}`} /> {ui.acheronSignal ? ACHERON_SIGNAL_LABELS[ui.acheronSignal]
                 : "Vide d’Achéron · le sol transmet les appuis ; le scan et le plasma révèlent ta signature."}
             </span>
           )}
@@ -14535,10 +18067,14 @@ export default function HuntCanvas({
           <span>{ui.checkpointLabel}</span>
           <span>
             Masque{" "}
-            {!appearance.biomaskId ? "AUCUN" : ui.maskOn ? "ACTIF" : "RETIRÉ"}
+            {!maskAvailable ? "AUCUN" : ui.maskOn ? "ACTIF" : "RETIRÉ"}
           </span>
+          <span data-hunt-vision={ui.visionMode}>Vision {VISION_MODES.find(mode => mode.id === ui.visionMode)?.label}</span>
           <span>{ui.aiming ? "VISÉE CADRÉE" : "VISÉE LIBRE"}</span>
           <span>{ui.climbing ? "GRIMPE" : ui.grounded ? "AU SOL" : "EN L’AIR"}</span>
+          <span data-predator-leap-status={ui.leap?.phase ?? "idle"}>Bond {ui.leap?.phase === "aim"
+            ? `${Math.round(ui.leap.charge * 100)} % · ${ui.leap.valid ? Math.ceil(ui.leap.cost) + " endurance" : "réception bloquée"}`
+            : ui.leap?.phase === "flight" ? "EN VOL" : ui.leap?.phase === "land" ? "RÉCEPTION" : "PRÊT"}</span>
           {ui.exploration.abilityIds.includes("aerial-boost") && <span>
             Impulsion {ui.aerialBoostUsed ? "À RECHARGER AU SOL" : "PRÊTE"} · {controlActionShortcut("hunt.jump", activeBindings)}
           </span>}
@@ -14549,10 +18085,14 @@ export default function HuntCanvas({
 
       {ui.bossName ? (
         <div style={styles.bossBar} aria-label={frozenCustomLevel ? `Cible ${ui.bossName}` : `Cible Apex ${ui.bossName}`}>
-          <div style={styles.bossLabels}>
-            <strong>{ui.bossName}</strong>
-            <span>{ui.bossPhase}</span>
-          </div>
+          {mission.id === "swamp-hydra" ? (
+            <HydraBossSignature name={ui.bossName} phase={ui.bossPhase} bileIncoming={ui.hydraBileIncoming} />
+          ) : (
+            <div style={styles.bossLabels}>
+              <strong>{ui.bossName}</strong>
+              <span>{ui.bossPhase}</span>
+            </div>
+          )}
           <meter
             min={0}
             max={ui.bossMaxHealth}
@@ -14560,12 +18100,15 @@ export default function HuntCanvas({
             aria-label={`Santé de ${ui.bossName}`}
             style={{ ...styles.meter, accentColor: mission.palette.danger }}
           />
+          {ui.hydraHeads && <HydraCombatHeads vitals={ui.hydraHeads} maximum={ui.bossMaxHealth}
+            onTarget={head => hydraTargetRef.current(head)} />}
         </div>
       ) : null}
 
       {/* Bloc : scène Canvas. Toute action reste doublée par un bouton DOM. */}
       <div style={styles.canvasFrame}>
         {firstHuntGuideEnabled && assetsReady && !missionOpeningOpen && !ui.paused && openingHint && <FirstHuntGuide hint={openingHint} bindings={activeBindings} collapsed={openingGuideCollapsed} onToggle={() => setOpeningGuideCollapsed(value => !value)} onReturnToPlay={() => canvasRef.current?.focus()} />}
+        <div style={{ position: "relative", width: styles.canvas.width, margin: "0 auto" }}>
         <canvas
           ref={canvasRef}
           className="hunt-canvas"
@@ -14595,6 +18138,7 @@ export default function HuntCanvas({
           onContextMenu={(event) => event.preventDefault()}
           style={{
             ...styles.canvas,
+            width: "100%",
             filter: highContrastVision
               ? "contrast(1.38) saturate(1.26) brightness(1.06)"
               : undefined,
@@ -14606,6 +18150,9 @@ export default function HuntCanvas({
           {" "}{controlActionShortcut("hunt.melee", activeBindings)} pour les lames.
           Les directions et la visée combinées aux lames déclenchent les techniques avancées.
         </canvas>
+        {ui.fieldEdge && assetsReady && !missionOpeningOpen && !huntDialogOpen &&
+          ui.phase !== "dead" && ui.phase !== "finished" && <HuntFieldEdge kind={ui.fieldEdge} highContrast={highContrastVision} />}
+        </div>
 
         {!assetsReady ? (
           <div style={styles.loading} role="status" aria-live="polite">
@@ -14634,7 +18181,7 @@ export default function HuntCanvas({
                   RITE {ui.trophyCueIndex + 1}/{ui.trophyCueCount} · ERREURS {ui.trophyMistakes}/{TROPHY_RITUAL_TIMING.maximumMistakes}
                 </span>
                 <strong className={activeAccessibility.largeGlyphs?accessStyles.glyph:undefined} style={{...styles.trophyCueLabel,fontSize:activeAccessibility.largeGlyphs?"clamp(22px, 4vw, 32px)":18}} aria-live="polite" aria-atomic="true">
-                  {ui.trophyCue==="left"?"← ":ui.trophyCue==="right"?"→ ":ui.trophyCue==="melee"?"✦ ":"◆ "}{trophyCueLabel(ui.trophyCue)}
+                  <HuntGlyph name={`rite-${ui.trophyCue}`} size={activeAccessibility.largeGlyphs ? 32 : 22} /> {trophyCueLabel(ui.trophyCue)}
                 </strong>
                 <span className={accessStyles.ritualHelp}>{activeAccessibility.ritualTiming==="unlimited"?"Sans limite par glyphe":activeAccessibility.ritualTiming==="generous"?"Fenêtre large · 0,36–1,68 s":"Fenêtre · 0,18–0,84 s"}. {activeAccessibility.ritualConfirm==="hold"?"Maintenir 0,35 s pour ce geste.":activeAccessibility.ritualConfirm==="toggle"?"Un appui arme ce geste ; le suivant le désarme.":"Appuyer dans la fenêtre ou utiliser la touche du glyphe."}</span>
                 <button type="button" className={accessStyles.confirm} disabled={ui.paused} aria-pressed={activeAccessibility.ritualConfirm==="toggle"?ui.trophyAssistArmedV112:undefined}
@@ -14656,7 +18203,29 @@ export default function HuntCanvas({
           </div>
         ) : null}
 
-        {!externallyPaused && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
+        {!externallyPaused && ui.supportExitPromptV2 ? (
+          <HuntViewportDialogV79>
+            <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
+              <div ref={huntDialogRef} role="dialog" aria-modal="true" aria-labelledby="hunt-support-exit-title"
+                tabIndex={-1} style={styles.modal} data-hunt-support-exit={ui.supportExitPromptV2.intent}>
+                <span style={styles.modalKicker}>SOUTIEN ENCORE SUR LE TERRAIN</span>
+                <h2 id="hunt-support-exit-title" style={styles.modalTitle}>Partir sans {ui.supportExitPromptV2.label} ?</h2>
+                <p style={styles.modalCopy}>Cet éclaireur n’est pas revenu au portage. Si tu quittes la chasse maintenant,
+                  il sera déclaré manquant et ne pourra recevoir ni soins ni réparation à distance. Son remplacement au vaisseau sera payant.</p>
+                <div style={styles.modalActions}>
+                  <button type="button" style={styles.primaryButton} onClick={() => supportExitChoiceRefV2.current(false)}>
+                    {ui.phase === "dead" ? "Revenir au choix de reprise" : "Rester pour rappeler ou récupérer"}
+                  </button>
+                  <button type="button" style={styles.secondaryButton} onClick={() => supportExitChoiceRefV2.current(true)}>
+                    {ui.supportExitPromptV2.intent === "abandon" ? "Abandonner sans ce soutien" : "Extraire sans ce soutien"}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </HuntViewportDialogV79>
+        ) : null}
+
+        {!externallyPaused && !ui.supportExitPromptV2 && ui.paused && !missionOpeningOpen && ui.phase !== "dead" && ui.phase !== "finished" ? (
           <HuntViewportDialogV79>
           <div className={presentationStyles.pauseBackdrop} style={viewportDialogStyle} data-hunt-dialog-backdrop>
             <div
@@ -14673,6 +18242,9 @@ export default function HuntCanvas({
                 Les systèmes sont figés. Reprends quand tu es prêt à honorer le
                 rite.
               </p>
+              {ui.boardingCheckpointBlockedV13 && <p role="alert" style={styles.modalCopy}>
+                Le point de reprise n’a pas été enregistré. Réessaie la sauvegarde avant de reprendre l’abordage.
+              </p>}
               <FieldPackV112 {...ui.fieldPackV112} onAction={(action,id)=>fieldPackActionRefV112.current(action,id)}/>
               {companionOrders()}
               <div style={styles.modalActions}>
@@ -14680,72 +18252,82 @@ export default function HuntCanvas({
                   type="button"
                   onClick={() => togglePauseRef.current()}
                   style={styles.primaryButton}
+                  disabled={ui.boardingCheckpointBlockedV13}
                 >
                   Reprendre
                 </button>
-                <button
+                {ui.boardingCheckpointBlockedV13 && <button type="button"
+                  data-native-boarding-retry-v13
+                  onClick={() => retryBoardingCheckpointRefV13.current()}
+                  style={styles.primaryButton}>
+                  Réessayer la sauvegarde
+                </button>}
+                {(!frozenNativeBoardingV13 || (ui.boardingReturnActiveV13 || frozenNativeHuntV14) && !!onBoardingSuspendV13) && <button
                   type="button"
                   onClick={() => requestSuspendRef.current()}
                   style={styles.secondaryButton}
                 >
                   Suspendre et sauvegarder
-                </button>
-                <button
+                </button>}
+                {!isShipBoardingHost && <button
                   type="button"
                   onClick={() => requestRetreatRefV1.current()}
                   style={styles.secondaryButton}
                   disabled={ui.phase === "extraction"}
                 >
                   Ordonner le repli vers le vaisseau
-                </button>
-                <button
+                </button>}
+                {!ui.boardingReturnActiveV13 && <button
                   type="button"
                   onClick={() => requestAbortRef.current()}
                   style={styles.ghostButton}
+                  disabled={ui.boardingCheckpointBlockedV13}
                 >
-                  Abandonner la chasse
-                </button>
+                  {isShipBoardingHost ? "Décrocher et regagner le sas d'amarrage" : "Abandonner la chasse"}
+                </button>}
               </div>
               <HuntWristcomp
                 expanded state={ui.wristcomp} elapsed={ui.elapsed} playerX={ui.playerX} playerY={ui.playerY}
                 onPin={id => wristcompPinRef.current(id)}
               />
-              {localMapAvailableV1 && <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="local">
-                <strong>Plan local · salles, étages et passages</strong>
-                <p>Cette vue détaille les connexions et la hauteur des salles autour de toi. Plusieurs salles ou étages peuvent appartenir au même secteur de chasse.</p>
-              </div>}
-              {mission.id === PILOT_MISSION_ID && (
-                <PilotExplorationMap progress={ui.exploration} playerX={ui.playerX} playerY={ui.playerY} />
-              )}
-              {mission.id === ICE_MISSION_ID && (
-                <IceExplorationMap progress={ui.exploration} playerX={ui.playerX} playerY={ui.playerY} />
-              )}
-              {isExpansionExplorationMission(mission.id) && (
-                <ExpansionExplorationMap
+              {!isShipBoardingHost && <>
+                {localMapAvailableV1 && <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="local">
+                  <strong>Plan local · salles, étages et passages</strong>
+                  <p>Cette vue détaille les connexions et la hauteur des salles autour de toi. Plusieurs salles ou étages peuvent appartenir au même secteur de chasse.</p>
+                </div>}
+                {mission.id === PILOT_MISSION_ID && (
+                  <PilotExplorationMap progress={ui.exploration} playerX={ui.playerX} playerY={ui.playerY} />
+                )}
+                {mission.id === ICE_MISSION_ID && (
+                  <IceExplorationMap progress={ui.exploration} playerX={ui.playerX} playerY={ui.playerY} />
+                )}
+                {isExpansionExplorationMission(mission.id) && (
+                  <ExpansionExplorationMap
+                    missionId={mission.id}
+                    progress={ui.exploration}
+                    playerX={ui.playerX}
+                    playerY={ui.playerY}
+                  />
+                )}
+                <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="regional">
+                  <strong>Vue régionale · secteurs du trajet</strong>
+                  <p>Cette vue situe ton avancée d’ouest en est dans la zone de chasse. Elle regroupe les lieux par secteur sans représenter leurs étages.</p>
+                  {localMapAvailableV1 && <p>Les deux repères suivent la même position réelle : le nom précis d’une salle et celui de son secteur peuvent donc différer. Les « ? » désignent des lieux encore inexplorés ; aucune carte ne téléporte le chasseur.</p>}
+                </div>
+                <ExplorationMap
                   missionId={mission.id}
-                  progress={ui.exploration}
                   playerX={ui.playerX}
-                  playerY={ui.playerY}
+                  visitedScreenIds={ui.visitedScreenIds}
+                  objectiveLabel={ui.objective}
+                  fieldPin={ui.wristcomp.pin}
                 />
-              )}
-              <div className={presentationStyles.mapLegend} role="note" data-hunt-map-scale="regional">
-                <strong>Vue régionale · secteurs du trajet</strong>
-                <p>Cette vue situe ton avancée d’ouest en est dans la zone de chasse. Elle regroupe les lieux par secteur sans représenter leurs étages.</p>
-                {localMapAvailableV1 && <p>Les deux repères suivent la même position réelle : le nom précis d’une salle et celui de son secteur peuvent donc différer. Les « ? » désignent des lieux encore inexplorés ; aucune carte ne téléporte le chasseur.</p>}
-              </div>
-              <ExplorationMap
-                missionId={mission.id}
-                playerX={ui.playerX}
-                visitedScreenIds={ui.visitedScreenIds}
-                objectiveLabel={ui.objective}
-                fieldPin={ui.wristcomp.pin}
-              />
+              </>}
             </div>
           </div>
           </HuntViewportDialogV79>
         ) : null}
 
-        {!externallyPaused && ui.phase === "dead" ? (
+        {!externallyPaused && !ui.supportExitPromptV2 && ui.phase === "dead" && !frozenNativeHuntV14 ? (
           <div style={styles.modalBackdrop} data-hunt-dialog-backdrop>
             <div
               ref={huntDialogRef}
@@ -14814,7 +18396,7 @@ export default function HuntCanvas({
         ui.phase !== "dead" && ui.phase !== "finished" && (
           <div style={styles.plasmaReadout} role="group" aria-label="Visée du Plasmacaster"
             data-plasma-targeting={plasmaTargeting} data-plasma-target={ui.plasmaJammed ? undefined : ui.plasmaLock?.targetId}>
-            <strong role="status">{plasmaTargetingLabel}</strong>
+            <strong role="status"><HuntGlyph name={`target-${plasmaTargeting}`} /> {plasmaTargetingLabel}</strong>
             {!ui.plasmaJammed && <>
               <label>
                 Charge {Math.round(plasmaShot.chargeRatio * 100)} %
@@ -14837,9 +18419,31 @@ export default function HuntCanvas({
       {assetsReady && ui.houndV147 && !missionOpeningOpen && !huntDialogOpen && !ui.huntRiteMenu?.open && <HoundOrdersV147
         hound={ui.houndV147} disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}
         shortcut={controlActionShortcut("hunt.houndOrder", activeBindings)}
-        onOrder={order => { inputRef.current.houndDirectOrderV147 = order; }} />}
+        onOrder={order => { inputRef.current.houndDirectOrderV147 = order; }}
+        onLeash={attached => { inputRef.current.houndLeashCommandV1 = attached; }}
+        onLeashLength={length => { inputRef.current.houndLeashLengthCommandV1 = length; }} />}
+
+      {assetsReady && loadout.weaponIds.includes("recon-drone") && selectedHuntScoutKindV1(appearance) &&
+        !missionOpeningOpen && !huntDialogOpen && !ui.huntRiteMenu?.open && <>
+        {frozenSupportSortieV2 && frozenSupportSortieV2.lease.kind !== selectedHuntScoutKindV1(appearance) &&
+          <p role="status" style={{ ...styles.modalCopy, fontSize: 12, margin: "6px 0" }}>Aucun soutien de ce modèle affecté à cette sortie. Prépare-le à la volière ou à la baie de reconnaissance.</p>}
+        <HuntScoutOrdersV1
+          kind={selectedHuntScoutKindV1(appearance)!}
+          scout={ui.weaponMechanics?.scoutsV1?.[selectedHuntScoutKindV1(appearance)!] ?? null}
+          owner={ui.scoutOwnerV1} disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished" ||
+            !!frozenSupportSortieV2 && frozenSupportSortieV2.lease.kind !== selectedHuntScoutKindV1(appearance)}
+          onCommand={command => { inputRef.current.scoutCommandV1 = { kind: selectedHuntScoutKindV1(appearance)!, command }; }} /></>}
 
       {/* Bloc : contrôles tactiles et aide clavier/manette. */}
+      {assetsReady && ui.fieldGadgetsV1 && !huntDialogOpen && !missionOpeningOpen &&
+        ui.phase !== "dead" && ui.phase !== "finished" && <div role="status" aria-live="polite"
+          style={{ margin: "8px 0", padding: "10px 14px", border: "1px solid #547f86", borderRadius: 8, background: "#091c24", color: "#d2f3ed" }}>
+          <strong>{ui.fieldGadgetsV1.label}</strong> · {ui.fieldGadgetsV1.remaining.toFixed(1)} s
+          {ui.fieldGadgetsV1.label === "Signature calibrée"
+            ? <span> · {ui.fieldGadgetsV1.observations} trace(s) relevée(s)</span>
+            : <><progress value={ui.fieldGadgetsV1.progress} max={1} aria-label="Manipulation du gadget" style={{ margin: "0 12px" }} />
+              <span>Reste immobile. Appuie à nouveau sur le gadget pour annuler.</span></>}
+        </div>}
       <div className={presentationStyles.controls}>
         <div className={presentationStyles.moveControls} style={styles.moveControls} role="group" aria-label="Déplacement tactile">
           <button
@@ -14882,9 +18486,37 @@ export default function HuntCanvas({
           >
             ⤒
           </button>
+          <button type="button" {...makeHoldHandlers("leap")} style={styles.controlButton}
+            data-predator-leap-button aria-label="Préparer le bond — maintenir puis relâcher pour lancer"
+            disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}>
+            Bond <small>{controlActionShortcut("hunt.leap", activeBindings)}</small>
+          </button>
         </div>
 
         <div className={presentationStyles.actionControls} role="group" aria-label="Actions tactiles">
+          {mechanism && (weaponGameplay.heatPerUse > 0 || weaponGameplay.magazineCapacity > 0) &&
+            <small data-weapon-mechanism={weaponGameplay.mechanism} aria-live="polite">
+              {weaponGameplay.heatPerUse > 0 && (mechanism.overheated
+                ? `Ventilation · ${Math.round(mechanism.heat)} % de chaleur`
+                : `Chaleur ${Math.round(mechanism.heat)} %`)}
+              {weaponGameplay.magazineCapacity > 0 && (mechanism.reloadRemainingSeconds > 0
+                ? `Rechargement ${mechanism.reloadRemainingSeconds.toFixed(1)} s`
+                : `Chargeur ${mechanism.magazineRemaining}/${weaponGameplay.magazineCapacity} · tirer à vide pour recharger`)}
+            </small>}
+          {(ui.weaponMechanics?.shieldRemainingSeconds ?? 0) > 0 && <small data-weapon-guard="active">
+            Garde frontale · {ui.weaponMechanics!.shieldRemainingSeconds.toFixed(1)} s
+          </small>}
+          {(ui.weaponMechanics?.stabilizerRemainingSeconds ?? 0) > 0 && <small data-weapon-stabilizer="active">
+            Visée stabilisée · {ui.weaponMechanics!.stabilizerRemainingSeconds.toFixed(1)} s
+          </small>}
+          {(ui.weaponMechanics?.droneRemainingSeconds ?? 0) > 0 && <small data-weapon-drone="deployed">
+            Drone en reconnaissance · {ui.weaponMechanics!.droneRemainingSeconds!.toFixed(1)} s
+          </small>}
+          {ui.laserMines && <small data-weapon-laser-network={ui.laserMines.online ? "online" : "offline"}>
+            Mines {ui.laserMines.deployed}/5 · {ui.laserMines.armed} armées · {ui.laserMines.links} liaison(s)
+            {ui.laserMines.online ? " actives" : ui.plasmaJammed ? " · brouillage" : " · réseau en attente"}
+            {" · "}{controlActionShortcut("hunt.interact", activeBindings)} à proximité pour récupérer
+          </small>}
           {weapon.id === "smart-disc" && ui.smartDiscFlight && <small data-smart-disc-flight={ui.smartDiscFlight}>
             {ui.smartDiscFlight === "returning" ? "Disque en retour" : "Disque en vol · maintenir la visée pour le diriger"}
           </small>}
@@ -14895,10 +18527,17 @@ export default function HuntCanvas({
             onPress={() => pressAction("melee")}
           />
           <ActionButton
+            weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weapon.id, appearance)}
             label={weapon.id === "smart-disc" && ui.smartDiscFlight === "outbound"
               ? "Rappeler le disque" : `${weapon.shortName}${ui.ammo >= 0 ? ` · ${ui.ammo}` : ""}`}
             shortcut={controlActionShortcut("hunt.weaponPrimary", activeBindings)}
             onPress={() => pressAction("weapon")}
+          />
+          <ActionButton
+            label={`Vision · ${VISION_MODES.find(mode => mode.id === ui.visionMode)?.label}`}
+            shortcut={controlActionShortcut("hunt.cycleVision", activeBindings)}
+            disabled={!ui.maskOn || ui.paused || ui.phase === "dead" || ui.phase === "finished"}
+            onPress={() => pressAction("vision")}
           />
           <ActionButton
             label="Scan"
@@ -14918,6 +18557,7 @@ export default function HuntCanvas({
           {loadout.weaponIds.map((weaponId, index) => (
             <ActionButton
               key={`${weaponId}-${index}`}
+              weaponIcon={sanctuaryWeapon(mission.id, ui.plasmaJammed, weaponId, appearance)}
               label={`Arme ${index + 1} · ${WEAPON_BY_ID[weaponId].shortName}`}
               shortcut={controlActionShortcut(
                 index === 0
@@ -14958,6 +18598,15 @@ export default function HuntCanvas({
             active={ui.cloaked}
             onPress={() => pressAction("cloak")}
           />
+          <ActionButton label="Flash biomask" shortcut="" active={false}
+            disabled={!ui.maskOn || !yautjaMaskHasLensesV267(appearance.biomaskId) || ui.paused || ui.phase === "dead" || ui.phase === "finished"}
+            onPress={() => pressAction("maskFlash")} />
+          <ActionButton label="Cliquetis" shortcut="" active={false}
+            onPress={() => pressAction("yautjaClick")} />
+          <ActionButton label="Growl" shortcut="" active={false}
+            onPress={() => pressAction("yautjaGrowl")} />
+          <ActionButton label="Rugissement" shortcut="" active={false}
+            onPress={() => pressAction("yautjaRoar")} />
           {ui.gearSlots.map((slot, index) => {
             const cooling = slot.cooldownRemainingSeconds > 0;
             return (
@@ -14994,6 +18643,7 @@ export default function HuntCanvas({
         <span>{controlActionShortcut("hunt.moveLeft", activeBindings)}/{controlActionShortcut("hunt.moveRight", activeBindings)} · déplacement</span>
         <span>{controlActionShortcut("hunt.moveUp", activeBindings)}/{controlActionShortcut("hunt.moveDown", activeBindings)} · grimper ; Haut pour rattraper un support</span>
         <span>{controlActionShortcut("hunt.jump", activeBindings)} · saut (maintenir : plus haut)</span>
+        <span>{controlActionShortcut("hunt.leap", activeBindings)} · maintenir pour préparer le bond, viser une réception avec la souris ou les directions, relâcher pour lancer · annulation par visée</span>
         <span>{controlActionShortcut("hunt.moveLeft", activeBindings)}/{controlActionShortcut("hunt.moveRight", activeBindings)} + {controlActionShortcut("hunt.jump", activeBindings)} · bond entre arbres, lianes et cordes</span>
         <span>{controlActionShortcut("hunt.melee", activeBindings)}/clic · lames légères ou aériennes</span>
         <span>{controlActionShortcut("hunt.moveDown", activeBindings)} + {controlActionShortcut("hunt.melee", activeBindings)} · lourde, brise-garde ou exécution contextuelle</span>
@@ -15005,6 +18655,7 @@ export default function HuntCanvas({
         <span>{controlActionShortcut("hunt.selectWeaponOne", activeBindings)}/{controlActionShortcut("hunt.selectWeaponTwo", activeBindings)} · sélectionner l’arme</span>
         <span>{controlActionShortcut("hunt.weaponPrimary", activeBindings)}/RT · utiliser {weapon.name}</span>
         <span>{controlActionShortcut("hunt.toggleMask", activeBindings)} · biomask</span>
+        <span>{controlActionShortcut("hunt.cycleVision", activeBindings)} · vision naturelle, thermique, électromagnétique et technologie Yautja</span>
         <span>{controlActionShortcut("hunt.scan", activeBindings)}/LB · scan ({WRISTCOMP_SCAN.signatures.cost} énergie)</span>
         <span>{controlActionShortcut("hunt.wristcompTrack", activeBindings)} · relevé de piste ({WRISTCOMP_SCAN.tracks.cost} énergie)</span>
         <span>{controlActionShortcut("hunt.toggleCloak", activeBindings)} · camouflage</span>
@@ -15028,9 +18679,16 @@ export default function HuntCanvas({
             <p>{opening.context}</p>
             <ol>{opening.steps.map(step => <li key={step.id}>{step.label}</li>)}</ol>
             <p className={presentationStyles.openingHint}>Prends le temps de lire. La chasse et son horloge attendent ton départ.</p>
+            {ui.boardingCheckpointBlockedV13 && <p role="alert">
+              Le point de reprise initial n’a pas été enregistré. Réessaie la sauvegarde pour commencer l’abordage.
+            </p>}
             <div className={presentationStyles.openingActions}>
-              <button type="button" style={styles.primaryButton} onClick={() => dismissMissionOpeningRef.current()}>Commencer la chasse</button>
-              <button type="button" style={styles.ghostButton} onClick={() => dismissMissionOpeningRef.current()}>Passer le briefing</button>
+              {ui.boardingCheckpointBlockedV13 && <button type="button" data-native-boarding-retry-v14
+                style={styles.primaryButton} onClick={() => retryBoardingCheckpointRefV13.current()}>Réessayer la sauvegarde</button>}
+              <button type="button" style={styles.primaryButton} disabled={ui.boardingCheckpointBlockedV13}
+                onClick={() => dismissMissionOpeningRef.current()}>Commencer la chasse</button>
+              <button type="button" style={styles.ghostButton} disabled={ui.boardingCheckpointBlockedV13}
+                onClick={() => dismissMissionOpeningRef.current()}>Passer le briefing</button>
             </div>
           </div>
         </div>
@@ -15048,7 +18706,27 @@ function HuntViewportDialogV79({ children }: { children: ReactNode }) {
   return typeof document === "undefined" ? null : createPortal(children, document.body);
 }
 
+/** Derived from the same evaluation as combat; never advances a cooldown. */
+function CompanionMeleeStatusV27({ id, readiness }: {
+  id: ExpeditionMemberId; readiness: CompanionMeleeReadoutV27;
+}) {
+  if (readiness.reason === 'inactive') return null;
+  const labels = {
+    watching: 'Surveille les environs.',
+    'out-of-reach': 'Cible hors de portée.',
+    'player-in-lane': 'Dégage sa trajectoire pour le laisser frapper.',
+    'ally-in-lane': 'Attend que son équipier dégage la trajectoire.',
+    ready: 'Prêt à frapper.',
+  };
+  const label = readiness.reason === 'recovering'
+    ? `Reprend sa garde · ${readiness.cooldownSeconds.toFixed(1).replace('.', ',')} s`
+    : labels[readiness.reason];
+  return <p data-hunt-companion-melee-status-v27={id} data-melee-reason={readiness.reason}
+    style={{ margin: '4px 0', fontSize: 12 }}>{label}</p>;
+}
+
 function ResourceMeter({
+  glyph,
   label,
   value,
   maximum,
@@ -15058,14 +18736,15 @@ function ResourceMeter({
   value: number;
   maximum: number;
   color: string;
+  glyph: "integrity" | "endurance" | "energy";
 }) {
   return (
     <label style={styles.resource}>
       <span style={styles.resourceLabel}>
-        {label}
+        <span className={presentationStyles.resourceIdentity}><HuntGlyph name={glyph} size={16} />{label}</span>
         <span>{Math.ceil(value)}/{Math.ceil(maximum)}</span>
       </span>
-      <meter
+      <meter className={presentationStyles.fieldMeter}
         min={0}
         max={maximum}
         value={value}
@@ -15076,7 +18755,14 @@ function ResourceMeter({
   );
 }
 
+function sanctuaryWeapon(missionId: MissionDefinition["id"], jammed: boolean, weaponId: WeaponId,
+  appearance?: Pick<HunterAppearance, "producedArsenalSelections">) {
+  if (missionId !== "volcano-bad-blood") return undefined;
+  return { id: weaponId, shotLocked: jammed && WEAPON_BY_ID[weaponId].energyCost > 0, appearance };
+}
+
 function ActionButton({
+  weaponIcon,
   label,
   shortcut,
   active = false,
@@ -15087,33 +18773,39 @@ function ActionButton({
   shortcut: string;
   active?: boolean;
   disabled?: boolean;
+  weaponIcon?: { id: WeaponId; shotLocked: boolean; appearance?: Pick<HunterAppearance, "producedArsenalSelections"> };
   onPress(): void;
 }) {
   return (
     <button
       type="button"
       className={presentationStyles.actionButton}
+      data-weapon-control={weaponIcon ? true : undefined}
       onClick={onPress}
       disabled={disabled}
       style={{
         ...styles.actionButton,
+        ...(weaponIcon ? { display: "grid", gridTemplateColumns: "auto minmax(0,1fr)", gap: "3px 6px", textAlign: "left" as const } : null),
         ...(active ? styles.actionButtonActive : null),
         ...(disabled ? styles.actionButtonDisabled : null),
       }}
       aria-pressed={active || undefined}
-      aria-label={`${label}, raccourci ${shortcut}`}
+      aria-label={`${label}${weaponIcon?.shotLocked ? ", lancement brouillé" : ""}${shortcut ? `, raccourci ${shortcut}` : ""}`}
     >
-      <span>{label}</span>
-      <kbd style={styles.kbd}>{shortcut}</kbd>
+      {weaponIcon && <HuntWeaponIcon {...weaponIcon} />}
+      <span>{label}{weaponIcon?.shotLocked && <small className={presentationStyles.shotLocked}>Lancement brouillé</small>}</span>
+      {shortcut && <kbd style={styles.kbd}>{shortcut}</kbd>}
     </button>
   );
 }
 
-function HoundOrdersV147({ hound, disabled, shortcut, onOrder }: {
+function HoundOrdersV147({ hound, disabled, shortcut, onOrder, onLeash, onLeashLength }: {
   hound: HoundUiV147;
   disabled: boolean;
   shortcut: string;
   onOrder(order: HoundOrderIdV147): void;
+  onLeash(attached: boolean): void;
+  onLeashLength(length: number): void;
 }) {
   const condition = hound.dead ? "Mort" : hound.wounded ? "Blessé" :
     houndOrderDefinitionV147(hound.order, hound.aptitude)?.label ?? hound.order;
@@ -15134,6 +18826,27 @@ function HoundOrdersV147({ hound, disabled, shortcut, onOrder }: {
         </button>;
       })}
       <small>{shortcut} · ordre suivant · Stick droit</small>
+    </div>}
+    {!hound.dead && <div className={presentationStyles.houndButtonsV147} role="group" aria-label="Laisse du chien"
+      data-hound-leash-attached={hound.leashAttached} data-hound-leash-tension={hound.leashTension.toFixed(3)}
+      data-hound-leash-distance={hound.leashDistance.toFixed(1)} data-hound-leash-length={hound.leashLength}>
+      <button type="button" data-hound-leash-toggle aria-pressed={hound.leashAttached}
+        disabled={disabled || !hound.leashAttached && !hound.leashCanAttach}
+        onClick={() => onLeash(!hound.leashAttached)}
+        title={hound.leashAttached ? "Libérer la poignée et laisser le chien partir." : "Fixer la chaîne au collier quand le chien est au pied."}>
+        {hound.leashAttached ? "Libérer la laisse" : "Attacher la laisse"}
+      </button>
+      {hound.leashAttached ? <>
+        <div className={presentationStyles.houndLeashLengthsV1} role="group" aria-label="Longueur de la chaîne">
+          {[["Courte", HOUND_LEASH_V1.minLength], ["Standard", HOUND_LEASH_V1.length], ["Longue", HOUND_LEASH_V1.maxLength]]
+            .map(([label, length]) => <button type="button" key={length} data-hound-leash-length-choice={length}
+              disabled={disabled} aria-pressed={hound.leashLength === length}
+              title="Le réglage est refusé si la chaîne ne peut pas suivre le trajet actuel."
+              onClick={() => onLeashLength(Number(length))}>{label}</button>)}
+        </div>
+        <meter min={0} max={1} value={hound.leashTension} aria-label="Tension de la laisse" />
+        <small>{hound.leashObstructed ? "Chaîne retenue par un obstacle" : hound.leashTension > 0.85 ? "Laisse tendue" : "Laisse souple"}</small>
+      </> : !hound.leashCanAttach && <small>Rapproche-toi du collier pour fixer la chaîne.</small>}
     </div>}
   </section>;
 }
@@ -15234,35 +18947,41 @@ const styles: Record<string, CSSProperties> = {
     fontSize: 18,
     cursor: "pointer",
   },
+  // V202 — lecture du masque : bandeau translucide aux coins taillés, glyphes rouges du tri-laser,
+  // la scène reste visible derrière ; le détail reste lisible mais compact.
   objectiveBar: {
     display: "flex",
     justifyContent: "space-between",
     alignItems: "center",
     gap: 20,
-    minHeight: 62,
-    padding: "9px 14px",
-    background: "#08110ff2",
-    borderInline: "1px solid #7ab79e44",
-    borderTop: "1px solid #7ab79e24",
+    minHeight: 54,
+    padding: "7px 16px",
+    background: "linear-gradient(90deg, #050b0ee6, #050b0ea6 60%, #050b0e66)",
+    borderTop: "1px solid #e4472f66",
+    clipPath: "polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px))",
+    boxShadow: "inset 3px 0 0 #e4472f",
   },
   objectiveKicker: {
     display: "block",
     marginBottom: 2,
-    color: "var(--hunt-accent)",
+    color: "#ff8a6a",
     fontSize: 9,
     fontWeight: 900,
-    letterSpacing: "0.18em",
+    letterSpacing: "0.22em",
+    textShadow: "0 0 6px #e4472f88",
   },
   objectiveTitle: {
     display: "block",
-    fontSize: 14,
-    letterSpacing: "0.03em",
+    fontSize: 15,
+    letterSpacing: "0.05em",
+    textTransform: "uppercase",
+    color: "#ffe3cf",
   },
   objectiveDetail: {
     display: "block",
-    maxWidth: 720,
+    maxWidth: 680,
     marginTop: 2,
-    color: "#9eb2aa",
+    color: "#c8b8a6",
     fontSize: 11,
     lineHeight: 1.35,
   },

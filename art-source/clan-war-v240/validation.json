@@ -1,0 +1,288 @@
+{
+  "schema": "clan-war-delivery-validation.v240",
+  "baseCommit": "09db216ce22ab59d896be14fcf562ae19b468a16",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "campaignApplied": false,
+  "commonRegression": {
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/clan-war-assault-hud.test.mjs",
+      "tests/clan-war-assault-arrivals-and-contact.test.mjs",
+      "tests/clan-war-unit-sprites.test.mjs",
+      "tests/clan-war-assault-art-v234.test.mjs",
+      "tests/clan-war-operations-v115.test.mjs",
+      "tests/clan-war-assault-special-v117.test.mjs",
+      "tests/clan-war-four-modes-v144.test.mjs",
+      "tests/clan-war-four-modes-v145.test.mjs",
+      "tests/clan-war-assault-command-v235.test.mjs",
+      "tests/clan-war-assault-terrain-v236.test.mjs",
+      "tests/clan-war-assault-care-v237.test.mjs",
+      "tests/clan-war-assault-replay-v115.test.mjs",
+      "tests/clan-war-four-modes-v136.test.mjs",
+      "tests/clan-war-four-modes-v137.test.mjs",
+      "tests/clan-war-four-modes-v138.test.mjs",
+      "tests/clan-war-four-modes-v139.test.mjs",
+      "tests/clan-war-four-modes-v142.test.mjs",
+      "tests/clan-war-four-modes-v143.test.mjs",
+      "tests/clan-war-four-modes-pr55-v144.test.mjs",
+      "tests/clan-war-rts25d-v234.test.mjs",
+      "tests/clan-war-rts-logistics-v235.test.mjs",
+      "tests/clan-war-rts-tactics-v236.test.mjs",
+      "tests/clan-war-rts-mission-contracts-v237.test.mjs",
+      "tests/clan-war-independent-art-v235.test.mjs",
+      "tests/clan-war-art-expansion-v236.test.mjs",
+      "tests/clan-war-art-actions-v237.test.mjs",
+      "tests/clan-war-combat-presentation-v237.test.mjs",
+      "tests/clan-war-assault-maps-v238.test.mjs",
+      "tests/clan-war-rts-extended-missions-v238.test.mjs",
+      "tests/clan-war-rts-checkpoint-v238.test.mjs",
+      "tests/clan-war-support-presentation-v238.test.mjs",
+      "tests/clan-war-art-support-v238.test.mjs",
+      "tests/clan-war-art-actions-v239.test.mjs",
+      "tests/clan-war-art-gallery-presentation-v239.test.mjs",
+      "tests/clan-war-assault-maps-v239.test.mjs",
+      "tests/clan-war-rts-migration-v239.test.mjs",
+      "tests/clan-war-rts-presentation-v239.test.mjs",
+      "tests/clan-war-rts-traversal-missions-v239.test.mjs",
+      "tests/clan-war-art-actions-v240.test.mjs",
+      "tests/clan-war-assault-maps-v240.test.mjs",
+      "tests/clan-war-rts-cargo-missions-v240.test.mjs",
+      "tests/clan-war-v115-multitab-v151.test.mjs"
+    ],
+    "exitCode": 0,
+    "durationMs": 87188,
+    "log": "validation-tests.txt",
+    "tests": 338,
+    "pass": 338,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 87123.319089,
+    "files": 42,
+    "proof": "validation-tests.json",
+    "chronology": "338/338 across 42 files before final guard-objective presentation correction. The affected 13 RTS14 tests and native command route were rerun after that correction, as recorded below. Later UI changes are export filename, accurate contract count, and fullscreen CSS/help label."
+  },
+  "finalRtsRegression": {
+    "proof": "../../docs/qa/clan-war-rts14-v240-validation.json",
+    "log": "../../docs/qa/clan-war-rts14-v240-tests.txt",
+    "pass": 13,
+    "fail": 0,
+    "skipped": 0,
+    "durationMs": 6693.252003
+  },
+  "nativeRtsRoute": {
+    "proof": "../../docs/qa/clan-war-rts14-v240-native.json",
+    "enemiesActive": true,
+    "fixtureMutations": [],
+    "returnedPeople": 8,
+    "returnedLots": 3,
+    "simulationSeconds": 83.97,
+    "maxLoad": 17,
+    "capacity": 18,
+    "shotsOccurred": false
+  },
+  "assault": {
+    "proof": "../../docs/qa/clan-war-assault-v240/verification.json",
+    "pass": 110,
+    "enemiesActiveInCompleteRoutes": true,
+    "routes": {
+      "OR005": 86,
+      "OR020": 85
+    }
+  },
+  "art": {
+    "proof": "validation-art.json",
+    "runtimePngCount": 566,
+    "addedPngCount": 20,
+    "croppedRgbaDifferences": 0,
+    "maxBorderAlpha": 1
+  },
+  "static": {
+    "typescript": {
+      "command": [
+        "node",
+        "--max-old-space-size=2048",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--strict",
+        "--skipLibCheck",
+        "--target",
+        "es2022",
+        "--lib",
+        "dom,dom.iterable,esnext",
+        "--module",
+        "esnext",
+        "--moduleResolution",
+        "bundler",
+        "--resolveJsonModule",
+        "--allowImportingTsExtensions",
+        "--esModuleInterop",
+        "--jsx",
+        "react-jsx",
+        "next-env.d.ts",
+        "app/game/ClanWarRts25dV234.tsx",
+        "app/game/ClanWarRtsMissionPanelV239.tsx",
+        "app/game/clanWarRts25dRendererV234.ts",
+        "app/game/ClanWarArtGalleryV235.tsx",
+        "app/game/ClanWarOperationsV115.tsx",
+        "app/game/ClanWarAssaultStageV234.tsx",
+        "app/game/ClanWarAssaultCommandDockV235.tsx",
+        "app/game/ClanWarRtsLogisticsPanelV235.tsx",
+        "app/game/ClanWarRtsTacticsPanelV236.tsx",
+        "app/game/ClanWarRtsMissionPanelV240.tsx"
+      ],
+      "exitCode": 0,
+      "durationMs": 30516,
+      "log": "validation-typescript.txt"
+    },
+    "ui-lint": {
+      "command": [
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "app/game/ClanWarArtGalleryV235.tsx",
+        "app/game/ClanWarAssaultCommandDockV235.tsx",
+        "app/game/ClanWarAssaultStageV234.tsx",
+        "app/game/ClanWarOperationsV115.tsx",
+        "app/game/ClanWarRts25dV234.tsx",
+        "app/game/ClanWarRtsMissionPanelV240.tsx",
+        "app/game/clanWarRts25dRendererV234.ts",
+        "app/game/systems/clanWarAssaultMapsV238.ts",
+        "app/game/systems/clanWarAssaultMissionsV238.ts",
+        "app/game/systems/clanWarAssaultRegistryV238.ts",
+        "app/game/systems/clanWarCombatArtV235.ts",
+        "app/game/systems/clanWarOperationsV115.ts",
+        "app/game/systems/clanWarRtsCargoMissionsV240.ts",
+        "scripts/qa-clan-war-rts14-v240.mjs",
+        "scripts/qa-clan-war-v115-multitab-v151.mjs",
+        "scripts/replay-clan-war-assault-v115.mjs"
+      ],
+      "exitCode": 0,
+      "durationMs": 10839,
+      "log": "validation-ui-lint.txt"
+    }
+  },
+  "lintWarnings": {
+    "count": 3,
+    "rule": "@next/next/no-img-element",
+    "file": "app/game/ClanWarArtGalleryV235.tsx"
+  },
+  "browser": {
+    "proof": "browser-review.json",
+    "finalFullscreenMeasured": true
+  },
+  "previewBundle": {
+    "proof": "preview-build.json",
+    "warnings": 0,
+    "nextProductionBuild": false
+  },
+  "finalSourceHashes": [
+    {
+      "path": "app/game/ClanWarArtGalleryV235.tsx",
+      "sha256": "e1b77010db2590e58e7c3a69a978e39998557450b7dc2ad94eb033ab6af2cce7"
+    },
+    {
+      "path": "app/game/ClanWarAssaultCommandDockV235.tsx",
+      "sha256": "513dd671a938786a84d95ac013a6de26c66e73551cd30dde01876d31437355ad"
+    },
+    {
+      "path": "app/game/ClanWarAssaultStageV234.module.css",
+      "sha256": "768c8c3d9d6cce1e2d5e87d97091583468a29673a6060f3fb9d003e7ad3780ff"
+    },
+    {
+      "path": "app/game/ClanWarAssaultStageV234.tsx",
+      "sha256": "b23d9624ad17d027aa473a846aaa40a16c632878a84cdc3a105c1ee09897cfbe"
+    },
+    {
+      "path": "app/game/ClanWarOperationsV115.tsx",
+      "sha256": "a6f87d4664bb641ff66f44f1a37b9b6349243d8ba8fcf714466cfa5902d6b826"
+    },
+    {
+      "path": "app/game/ClanWarRts25dV234.tsx",
+      "sha256": "b8d1f68939da83f55077084c14a7faa8effd6046824cd774da842efd02f8b3e0"
+    },
+    {
+      "path": "app/game/ClanWarRtsMissionPanelV240.module.css",
+      "sha256": "108043daff74c1856783544393fb8115c5c57c89e4965cb6340a9e3ae99a740d"
+    },
+    {
+      "path": "app/game/ClanWarRtsMissionPanelV240.tsx",
+      "sha256": "743aa582f73d3e62a2263c4a30571cc052358f591187039b80f32b1d44b568a0"
+    },
+    {
+      "path": "app/game/clanWarRts25dRendererV234.ts",
+      "sha256": "f610f962a0eabb7524613672201c20ccd34e7d7b2204b16366b25ab4e4c9c93b"
+    },
+    {
+      "path": "app/game/data/clanWarMissionArtV240.json",
+      "sha256": "7c1491c3a4f46a613103e0d79a9026c3063bb1b071d91e1149a125d58deca47c"
+    },
+    {
+      "path": "app/game/data/clanWarUnitArtV240.json",
+      "sha256": "3c38582f1f12fd7a16b8e4c76c81badfa7b58048107f5083dfbefe2bb999868a"
+    },
+    {
+      "path": "app/game/systems/clanWarAssaultMapsV238.ts",
+      "sha256": "8f0eaa10f5cd85c16ddacc7bec11dc6915764d3c953487b45cc1f79010c2c926"
+    },
+    {
+      "path": "app/game/systems/clanWarAssaultMissionsV238.ts",
+      "sha256": "b9d16415f40e07b023fe15373964457b5a8475c12fd76e4aa4e3273612219532"
+    },
+    {
+      "path": "app/game/systems/clanWarAssaultRegistryV238.ts",
+      "sha256": "1c31e6cb95bd841d08621b913655ad86323ff4133360ca2b64aa1e21fd460b11"
+    },
+    {
+      "path": "app/game/systems/clanWarCombatArtV235.ts",
+      "sha256": "474606871a8675263aa3d83392c82eca321ba2ebdabe7a5b2486799a1e470f58"
+    },
+    {
+      "path": "app/game/systems/clanWarOperationsV115.ts",
+      "sha256": "016d274b8da011556bc71a6c15170bc11897833857647618b8bdd12fde6c9433"
+    },
+    {
+      "path": "app/game/systems/clanWarRtsCargoMissionsV240.ts",
+      "sha256": "1baca5095723cccfc83a6d3f59a9a307d969af8f2fa9b174cc1ae7221d45cafd"
+    },
+    {
+      "path": "scripts/qa-clan-war-rts14-v240.mjs",
+      "sha256": "eee9bdd1f00a31637e9126d5fe13fd0d483b4b99c951199748babf497e077378"
+    },
+    {
+      "path": "scripts/qa-clan-war-v115-multitab-v151.mjs",
+      "sha256": "330217dbfb398bb440f1f6430e8fab403c6975722ac5d70407645abd349979e9"
+    },
+    {
+      "path": "scripts/replay-clan-war-assault-v115.mjs",
+      "sha256": "b6b184200af3b0683386077a9e612879350d6ea369e20325dc776f7f4cb4fabb"
+    },
+    {
+      "path": "tests/clan-war-art-actions-v240.test.mjs",
+      "sha256": "d39cff9367e75d4f365c177cdc9b8cc6fd32524c9f15d78483e9646e759e11a5"
+    },
+    {
+      "path": "tests/clan-war-assault-maps-v239.test.mjs",
+      "sha256": "84d6eb0468795bcf860b0e62f04382b3e5f45efae56a45abd8e2fd3709d8e81f"
+    },
+    {
+      "path": "tests/clan-war-assault-maps-v240.test.mjs",
+      "sha256": "fb48e87bd616e27b3e740c909e56715024f301d2f828fe8adab52d5e04415a4c"
+    },
+    {
+      "path": "tests/clan-war-rts-cargo-missions-v240.test.mjs",
+      "sha256": "7a6711e2d5c5e95cc4c0f5060d6f2c80f775a43e7695a6ceb05165648cbcf3ca"
+    }
+  ],
+  "limits": [
+    "No local Next production build claimed.",
+    "No complete mission browser victory claimed.",
+    "No FPS benchmark or mobile recipe performed.",
+    "Eleven RTS contracts remain generic; lateral catalog remains partial.",
+    "Standalone RTS reports are not applied to campaign ownership or XP."
+  ]
+}

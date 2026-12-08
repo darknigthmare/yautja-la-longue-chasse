@@ -29,6 +29,19 @@ test('manual checkpoint calls storage with confirmed revision, and stale session
 });
 test('returning to main menu refuses a failed checkpoint and invalidates callbacks before exit',async()=>{
  const order=[];let confirmed=false;
- const environment={pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},activeHuntSessionRef:{current:{runId:'A'}},archiveSelectionRef:{current:0},checkpointBlockedReason:null,screen:'deck',setCampaignSaveMessage(message){order.push(message);},setSettingsOpen(){},async saveManagedCheckpoint(){return confirmed;},onMainMenu(){assert.equal(environment.sessionAliveRef.current,false);assert.equal(environment.activeHuntSessionRef.current,null);order.push('menu');}};
+ const environment={screen:'homeworld',warHeroExitReadyRef:{current:true},nurseryPersistenceHealthyRef:{current:false},pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},activeHuntSessionRef:{current:{runId:'A'}},archiveSelectionRef:{current:0},checkpointBlockedReason:null,setCampaignSaveMessage(message){order.push(message);},setSettingsOpen(){},async saveManagedCheckpoint(){return confirmed;},onMainMenu(){assert.equal(environment.sessionAliveRef.current,false);assert.equal(environment.activeHuntSessionRef.current,null);order.push('menu');}};
  const back=callback(client,'returnToMainMenu',environment);await back();assert.equal(environment.sessionAliveRef.current,true);assert.deepEqual(order,[]);confirmed=true;const receipt={};environment.pendingTrophyCommitRef.current=receipt;await back();assert.match(order.pop(),/Rite non confirmé/);assert.deepEqual(order,[]);assert.equal(environment.sessionAliveRef.current,true);assert.equal(environment.pendingTrophyCommitRef.current,receipt);environment.pendingTrophyCommitRef.current=null;await back();assert.deepEqual(order,['menu']);assert.equal(environment.archiveSelectionRef.current,1);
+});
+
+test('clan-war menu exit keeps its actual hero owner until the live raid allows leaving',async()=>{
+ const events=[];
+ const environment={screen:'clan-war',warHeroExitReadyRef:{current:false},nurseryPersistenceHealthyRef:{current:false},
+  pendingTrophyCommitRef:{current:null},sessionAliveRef:{current:true},activeHuntSessionRef:{current:{runId:'owned-raid'}},archiveSelectionRef:{current:0},checkpointBlockedReason:null,
+  setToast(message){events.push(['blocked',message]);},setCampaignSaveMessage(){throw Error('No trophy or checkpoint refusal is expected');},setSettingsOpen(){},
+  async saveManagedCheckpoint(){events.push(['checkpoint']);return true;},onMainMenu(){events.push(['menu']);}};
+ const back=callback(client,'returnToMainMenu',environment);
+ await back();assert.equal(events.length,1);assert.equal(events[0][0],'blocked');assert.match(events[0][1],/raid en pause/);
+ assert.equal(environment.sessionAliveRef.current,true);assert.equal(environment.activeHuntSessionRef.current.runId,'owned-raid');assert.equal(environment.archiveSelectionRef.current,0);
+ environment.warHeroExitReadyRef.current=true;await back();
+ assert.deepEqual(events.slice(1),[['checkpoint'],['menu']]);assert.equal(environment.sessionAliveRef.current,false);assert.equal(environment.activeHuntSessionRef.current,null);assert.equal(environment.archiveSelectionRef.current,1);
 });

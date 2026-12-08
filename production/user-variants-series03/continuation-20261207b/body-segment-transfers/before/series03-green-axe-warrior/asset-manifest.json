@@ -1,0 +1,150 @@
+{
+  "upper-arm-net-back.png": {
+    "sha256": "0d0e7bb3bb11130b59a50988899bbe1d3a9b73415b66692be0939d5027bb2d28",
+    "bytes": 65712
+  },
+  "foot-back.png": {
+    "sha256": "c56e455c7ab5f5128d916f8fc7e628a161f53849a958c359728a521b6c585a62",
+    "bytes": 18055
+  },
+  "shoulder-back.png": {
+    "sha256": "c3ce597eed82f09b9123e8836547523065e8abdb2db032b7e3c6088444fff9ea",
+    "bytes": 28410
+  },
+  "gauntlet-front.png": {
+    "sha256": "8db9bcd80a9f6c67f17d1786b5f32981e63632928ef0d68568c0592339abdd2d",
+    "bytes": 32398
+  },
+  "pelvis.png": {
+    "sha256": "5533dfdba5bdb965f9494b0267245bf9c1a20ef10aa516f229b6eab83b79d1e3",
+    "bytes": 60174
+  },
+  "full.png": {
+    "sha256": "57619e063639d6df5226d8855bb035564b9b7aca435da52c48ca875dda57ea60",
+    "bytes": 1286888
+  },
+  "chest.png": {
+    "sha256": "df032cce9ef1fdceb15fc4f6b3df471196ec4b5ad60e65d1c5b9de3e0bcbe100",
+    "bytes": 80066
+  },
+  "shoulder-front.png": {
+    "sha256": "1e2e61f16e6b0c6ec9cd9ea6ace62f21ad9d94a1fe6597dec1bacc89c7e9998b",
+    "bytes": 33383
+  },
+  "thigh-back.png": {
+    "sha256": "09ee20b423d8bc23c49498347a4ee392b3e362a12465377c1433eb99fefb0149",
+    "bytes": 34761
+  },
+  "loincloth.png": {
+    "sha256": "0497c02e05df94b6c73c43748638043173dfc1c27089c7df27c76492c6c1051b",
+    "bytes": 77584
+  },
+  "upper-arm-back.png": {
+    "sha256": "93c50c82121a0fcbab5d995e0facd60cca3d972f9c2e861802ab3a326a9f521f",
+    "bytes": 24415
+  },
+  "mask.png": {
+    "sha256": "e260f414856fc227fcd3f57dcbfa1fb5285bf22b7dc50a8a305a7643b2a0ced4",
+    "bytes": 55634
+  },
+  "torso.png": {
+    "sha256": "cf7391c4b0bda0610c469b52266143e1cefa8c79008db65eb4ff9b5526abf4a2",
+    "bytes": 112424
+  },
+  "gauntlet-back.png": {
+    "sha256": "4bdb46046b6bc04f9c0082a9fb301373f98bae17ac123d0aa59167762a23032e",
+    "bytes": 30228
+  },
+  "torso-net.png": {
+    "sha256": "a74d690609848da3c32421646709d7ea7aad79f6064fe5c56a6fc9269e258fb2",
+    "bytes": 437301
+  },
+  "hand-front.png": {
+    "sha256": "b2095275cc8672a76e40963c01d6f8972714ab9bf3ddfce142e8c3ce2b86e7ea",
+    "bytes": 14852
+  },
+  "forearm-front.png": {
+    "sha256": "60b4f2198d1ba970c41b3db4b8e99d3b1ed1886e6489532f9e3dd4961de6b93c",
+    "bytes": 22977
+  },
+  "backpack.png": {
+    "sha256": "6de9d6f26bad7c10ba3ba1417e3e8c9081bc6c8e96fa9b663af78c4b76cb7981",
+    "bytes": 54029
+  },
+  "upper-arm-net-front.png": {
+    "sha256": "c45e3a138fa211922ea2e287ac856bd47f7a506a37b9af7244c97d91f1f2624b",
+    "bytes": 64908
+  },
+  "upper-arm-front.png": {
+    "sha256": "817940537710b28e746b35c3150588bff701612df10909faeda9ff095e0ef1c8",
+    "bytes": 24246
+  },
+  "hand-back.png": {
+    "sha256": "51f5cbbedbbd73ace11c679c77df8c8c0c0afff0de2565c6bd0dcfb625a22895",
+    "bytes": 14643
+  },
+  "head.png": {
+    "sha256": "fbf1f46a2297a29d06a37767001e99ea6a2c021fc98dc6387904fd77bb9dfd45",
+    "bytes": 36709
+  },
+  "thigh-net-front.png": {
+    "sha256": "e56f618b81f1f128ac07459b7cbc4f4333f13837222028195abaf3d66baf35fa",
+    "bytes": 199426
+  },
+  "shin-back.png": {
+    "sha256": "127fbe56bbef7b799a565a2c329ef228efda0bbd5d7939fe7a3daa28d0cad24f",
+    "bytes": 41565
+  },
+  "forearm-back.png": {
+    "sha256": "aa7ec534f763e20f006dc1697d5fb110592c6affd615e8849d458cfb8d4a1aa1",
+    "bytes": 23038
+  },
+  "foot-front.png": {
+    "sha256": "691f1ca0da5f4b6c5b1052faeb7de5d36613217718d5e9013bbf03c36823979c",
+    "bytes": 18220
+  },
+  "greave-front.png": {
+    "sha256": "a8ae6d97671be95af96b6d4f1e398c7284e8bc86512d5de80e97e51c43ec0c58",
+    "bytes": 45366
+  },
+  "equipped-source.png": {
+    "sha256": "2d788f993835e5776ddd461c10cd5e5cc7220cc556819c276d7519aba3b1d228",
+    "bytes": 540149
+  },
+  "thigh-front.png": {
+    "sha256": "f63e526de317bfa63047752418cf0d290858d95ae5196471b956f5c2a0501fdd",
+    "bytes": 35225
+  },
+  "body-source.png": {
+    "sha256": "7eed9d2bcd268c58b31b2e4b55fb908a2452cad478abfedeec80406f014d252f",
+    "bytes": 420154
+  },
+  "greave-back.png": {
+    "sha256": "15f8b45186d91b5a06bb725752dcc6962d8eb8ddf4e50d45333756e0f43669ef",
+    "bytes": 43458
+  },
+  "thigh-armor-front.png": {
+    "sha256": "3960977029715d40ad8302d324d5eea2588951a9b464cb7a2bed0248a32a969c",
+    "bytes": 24355
+  },
+  "belt.png": {
+    "sha256": "d881295a8cced50e1fd678d39f84ecdceadff774169ea5145d0b4edc97eeab8c",
+    "bytes": 32230
+  },
+  "thigh-net-back.png": {
+    "sha256": "0f141699003be5eb6ee2ceba9fd714b26c22c186352d185a9920718f8a502839",
+    "bytes": 197268
+  },
+  "shin-front.png": {
+    "sha256": "6b3a7f9594421a90552e85fe9b81de4cf5dc35996c6325b338359dd90a806f5b",
+    "bytes": 41780
+  },
+  "thigh-armor-back.png": {
+    "sha256": "9cb8ee9fd0b911f88942dbe35787ee224865544f4f54d50174f46ba1d5b2a195",
+    "bytes": 26616
+  },
+  "dreads.png": {
+    "sha256": "be49376ffcc1ea7811240dec07c217afcb5fdccecd43bfdc00f7c24381fa76df",
+    "bytes": 71334
+  }
+}

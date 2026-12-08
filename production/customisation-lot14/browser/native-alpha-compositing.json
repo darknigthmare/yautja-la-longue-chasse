@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-05",
+  "method": "Chromium CSS compositing of exact native PNGs over a checkerboard; no source pixel transformation",
+  "nativePixelsModified": false,
+  "viewport": {
+    "width": 1600,
+    "height": 1040,
+    "deviceScaleFactor": 1
+  },
+  "assets": [
+    {
+      "label": "Valkyrie PHG",
+      "src": "/assets/produced-bodies/huntress-balanced-valkyrie-equipped-three-quarter-lot14.png",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "label": "Feral · source NECA",
+      "src": "/assets/produced-bodies/feral-balanced-prey-equipped-front-lot14.png",
+      "width": 1121,
+      "height": 1403
+    },
+    {
+      "label": "Bad Blood · épée Deluxe",
+      "src": "/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png",
+      "width": 724,
+      "height": 2172
+    },
+    {
+      "label": "Bad Blood · lance Ultimate",
+      "src": "/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png",
+      "width": 724,
+      "height": 2172
+    }
+  ],
+  "decodedDimensions": [
+    {
+      "src": "/assets/produced-bodies/huntress-balanced-valkyrie-equipped-three-quarter-lot14.png",
+      "width": 1024,
+      "height": 1536
+    },
+    {
+      "src": "/assets/produced-bodies/feral-balanced-prey-equipped-front-lot14.png",
+      "width": 1121,
+      "height": 1403
+    },
+    {
+      "src": "/assets/produced-arsenal/bad-blood-deluxe-sword-neca.png",
+      "width": 724,
+      "height": 2172
+    },
+    {
+      "src": "/assets/produced-arsenal/bad-blood-ultimate-spear-neca.png",
+      "width": 724,
+      "height": 2172
+    }
+  ]
+}

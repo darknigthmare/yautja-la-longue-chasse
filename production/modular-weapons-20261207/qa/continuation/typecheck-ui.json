@@ -1,0 +1,14 @@
+{
+  "status": "PASS",
+  "typescript": "5.9.3",
+  "roots": [
+    "node_modules/next/types/global.d.ts",
+    "app/game/HunterRigPreview.tsx",
+    "app/game/ModularWeaponInspector.tsx",
+    "app/game/ProducedArsenalSection.tsx"
+  ],
+  "sourceFiles": 787,
+  "diagnostics": 0,
+  "durationMs": 28895,
+  "scope": "Real production preview, catalogue and inspector dependency graph after the support-damage UI correction."
+}

@@ -4,6 +4,7 @@ import {
   type HuntTerrainStateV1,
 } from "./systems/huntCustomRuntimeV1";
 import { drawHuntCustomBasaltFaceV1 } from "./huntCustomMaterialsV1";
+import { shipElevatorFrameV8 } from "./systems/shipElevatorCabinV8";
 
 /**
  * Canvas drawing of the hosted-level terrain primitives (V1.2). Code-drawn, original shapes; world
@@ -181,6 +182,69 @@ export function drawHuntTerrainPrimitivesBackV1(
         context.beginPath(); context.moveTo(p.x, y); context.lineTo(p.x + p.width, y); context.stroke();
         break;
       }
+      case "vacuum-leak": {
+        const repaired = terrain?.openedAt[p.id] !== undefined;
+        const active = !repaired && huntTerrainCycleActiveV1(p.cycle, elapsed);
+        context.fillStyle = repaired ? "#2e6b66" : active ? "#cc6051" : "#605b56";
+        context.fillRect(p.x, floorY - p.height, 16, p.height);
+        context.strokeStyle = active ? "#f5b6a3" : "#89bcb7";
+        context.lineWidth = 3;
+        context.strokeRect(p.x + 2, floorY - p.height + 10, Math.min(32, p.width - 2), 40);
+        context.fillStyle = "#e7ebdf";
+        context.font = "bold 13px monospace";
+        context.fillText(repaired ? "PRESSION OK" : "FUITE ATM.", p.x + 22, floorY - p.height + 20);
+        break;
+      }
+      case "ship-cabin-lift": {
+        const cabin=shipElevatorFrameV8(p,floorY,elapsed);
+        const topStop=floorY-p.rise;
+        // Real two-stop shaft (static), with a mobile load-bearing floor deck
+        // exactly matching shipElevatorSupportV8 physics coordinates.
+        context.fillStyle="rgba(13,30,39,.63)";
+        context.fillRect(p.x-9,topStop-28,p.width+18,p.rise+46);
+        context.strokeStyle="#728d92";
+        context.lineWidth=5;
+        context.beginPath();
+        context.moveTo(p.x-9,topStop-28);context.lineTo(p.x-9,floorY+17);
+        context.moveTo(p.x+p.width+9,topStop-28);context.lineTo(p.x+p.width+9,floorY+17);
+        context.stroke();
+        context.fillStyle="#adab96";
+        context.fillRect(p.x-15,topStop-32,p.width+30,9);
+        context.fillRect(p.x-15,floorY+12,p.width+30,9);
+        context.strokeStyle="#a1d6c6";context.lineWidth=2;
+        for(let i=0;i<5;i++){
+          const y=topStop+(p.rise*i/4);
+          context.beginPath();context.moveTo(p.x-12,y);context.lineTo(p.x-3,y);context.stroke();
+        }
+        // A platform, not a rising wind effect: it moves with the player's feet.
+        context.fillStyle="#5c7678";
+        context.fillRect(p.x-3,cabin.topY,p.width+6,15);
+        context.fillStyle="#b6a987";
+        context.fillRect(p.x,cabin.topY-2,p.width,4);
+        context.strokeStyle="#8db9aa";
+        context.strokeRect(p.x,cabin.topY-83,p.width,80);
+        context.fillStyle="rgba(38,73,79,.25)";
+        context.fillRect(p.x+5,cabin.topY-76,p.width-10,68);
+        context.fillStyle=cabin.phase==="lower-stop"||cabin.phase==="upper-stop"?"#9ddfc4":"#e7c68c";
+        context.fillRect(p.x+p.width-13,cabin.topY-94,8,7);
+        context.fillStyle="#d8e6d9";
+        context.font="bold 10px monospace";
+        context.fillText(cabin.phase==="upper-stop"?"ÉTAGE 2":cabin.phase==="lower-stop"?"ÉTAGE 1":"CABINE",p.x+3,cabin.topY-92);
+        break;
+      }
+      case "ship-gravlift": {
+        const active = huntTerrainCycleActiveV1(p.cycle, elapsed);
+        context.fillStyle = active ? "rgba(81,201,193,.14)" : "rgba(53,85,87,.18)";
+        context.fillRect(p.x, floorY - p.height, p.width, p.height);
+        context.strokeStyle = active ? "#6cddd1" : "#5d8386";
+        context.lineWidth = 5;
+        context.strokeRect(p.x + 4, floorY - p.height, p.width - 8, p.height);
+        context.fillStyle = active ? "#a7f0d9" : "#627e85";
+        context.fillRect(p.x + 9, floorY - 12, p.width - 18, 7);
+        context.font = "bold 11px monospace";
+        context.fillText("LIFT", p.x + 12, floorY - p.height + 22);
+        break;
+      }
       case "pressure-plate": {
         const down = terrain?.pressedPlateIds.includes(p.id) ?? false;
         context.fillStyle = "#4a4a44";
@@ -311,6 +375,7 @@ export function drawHuntTerrainPrimitivesFrontV1(
   context: CanvasRenderingContext2D, primitives: readonly HuntTerrainPrimitiveV1[], floorY: number, elapsed: number,
   reducedMotion: boolean, viewLeft: number, viewRight: number, hunterX: number, footDepth: number,
   occluders: readonly { x: number; y: number; width: number; height: number }[] = [],
+  terrain: HuntTerrainStateV1 | null = null,
 ): void {
   const time = reducedMotion ? 0 : elapsed;
   for (const p of primitives) {
@@ -377,6 +442,21 @@ export function drawHuntTerrainPrimitivesFrontV1(
         context.beginPath(); context.moveTo(p.x + 8, top + p.height * 0.7); context.lineTo(p.x + p.width * 0.45, top + 8); context.stroke();
         context.fillStyle = "#59645f";
         context.fillRect(p.x - 3, top - 4, p.width + 6, 5);
+        break;
+      }
+      case "vacuum-leak": {
+        if (terrain?.openedAt[p.id] !== undefined || !huntTerrainCycleActiveV1(p.cycle, elapsed)) break;
+        context.strokeStyle = "rgba(241,204,189,.53)";
+        context.lineWidth = 2;
+        const dir = Math.sign(p.force);
+        for (let i = 0; i < 8; i++) {
+          const x = p.x + ((time * Math.abs(p.force) + i * 41) % p.width);
+          const y = floorY - ((i * 37) % p.height);
+          context.beginPath();
+          context.moveTo(x, y);
+          context.lineTo(x + dir * 30, y - 6);
+          context.stroke();
+        }
         break;
       }
       case "wind-gust-zone": {

@@ -13,7 +13,7 @@ const publicRoot=resolve(root,"public");
 const out=resolve(root,process.env.GAUNTLET_POSE_OUTPUT??"outputs/gauntlet-pose-v140");
 const catalog=JSON.parse(await readFile(resolve(root,"app/game/data/clanWarGauntletCatalogV132.json"),"utf8")).catalog;
 assert.equal(catalog.length,54);
-const buildResult=await build({
+const buildResult=await build({external:['/game/*'],
   absWorkingDir:root,entryPoints:["tests/browser/gauntlet-pose-v140.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
   write:false,outfile:"pose-v140.js",logLevel:"warning",

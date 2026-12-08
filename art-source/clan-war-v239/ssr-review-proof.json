@@ -1,0 +1,296 @@
+{
+  "startedAt": "2026-12-04T20:28:29.535Z",
+  "project": "/workspace/scratch/1ffe98eaa7f7/yautja",
+  "nodeVersion": "v24.22.3",
+  "reactVersion": "19.2.8",
+  "mode": "ReactDOMServer.renderToStaticMarkup; no hydration",
+  "substitutions": [
+    "CSS module imports: property-name class strings only"
+  ],
+  "browserGlobalsProvided": false,
+  "effectsExecuted": false,
+  "browserInteractionsTested": false,
+  "canvasDrawingTested": false,
+  "assetDecodingTested": false,
+  "serverStarted": false,
+  "dependenciesInstalled": false,
+  "cases": [
+    {
+      "name": "w3-rts07-briefing",
+      "status": "passed",
+      "missionId": "W3-RTS07",
+      "missionName": "Le relais attire sa relève",
+      "sourceMode": "physical",
+      "assertions": [
+        "correct mission root",
+        "physical contract",
+        "briefing dialog",
+        "real mission name",
+        "deployment label",
+        "two canvas elements only (not drawn)",
+        "24 source choices"
+      ],
+      "htmlBytes": 12963,
+      "htmlSha256": "32edec88351c6c46ce9108938e655dd23c2187df524de019ed2e2c3779b48660",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts07-briefing.html",
+      "elapsedMs": 24.5,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts07-mission-panel",
+      "status": "passed",
+      "missionId": "W3-RTS07",
+      "selectedPeople": 5,
+      "publicKnownTargets": 6,
+      "assertions": [
+        "real mission panel",
+        "correct mission",
+        "all and only public known target rows",
+        "hidden operator absent",
+        "real relay action"
+      ],
+      "htmlBytes": 5949,
+      "htmlSha256": "23a3fe0b7a89620bc53ae7eb330cb45c522942e501318ff6a92132bb2caf0d2e",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts07-mission-panel.html",
+      "elapsedMs": 6.63,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts08-briefing",
+      "status": "passed",
+      "missionId": "W3-RTS08",
+      "missionName": "La cour avant l’effondrement",
+      "sourceMode": "physical",
+      "assertions": [
+        "correct mission root",
+        "physical contract",
+        "briefing dialog",
+        "real mission name",
+        "deployment label",
+        "two canvas elements only (not drawn)",
+        "24 source choices"
+      ],
+      "htmlBytes": 13167,
+      "htmlSha256": "5f09c5f45b92ee53703e01b87458c8577fb09e77020b78c04884d3af403a2d5e",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts08-briefing.html",
+      "elapsedMs": 180.99,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts08-mission-panel",
+      "status": "passed",
+      "missionId": "W3-RTS08",
+      "selectedPeople": 8,
+      "publicKnownTargets": 10,
+      "assertions": [
+        "real mission panel",
+        "correct mission",
+        "all and only public known target rows",
+        "collapse section",
+        "finite heavy lot"
+      ],
+      "htmlBytes": 8506,
+      "htmlSha256": "00b8b0d1aded23749497791ffdef48c80c590ecee4e05138f8c30bc622254c66",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts08-mission-panel.html",
+      "elapsedMs": 2.94,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts09-briefing",
+      "status": "passed",
+      "missionId": "W3-RTS09",
+      "missionName": "Les trois hauteurs de la chasse",
+      "sourceMode": "physical",
+      "assertions": [
+        "correct mission root",
+        "physical contract",
+        "briefing dialog",
+        "real mission name",
+        "deployment label",
+        "two canvas elements only (not drawn)",
+        "24 source choices"
+      ],
+      "htmlBytes": 13451,
+      "htmlSha256": "7945b266d7f3a584e297431ce2ae53ad7f0f0acceee8d048152dd9d1980f19ae",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts09-briefing.html",
+      "elapsedMs": 11.91,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts09-mission-panel",
+      "status": "passed",
+      "missionId": "W3-RTS09",
+      "selectedPeople": 6,
+      "publicKnownTargets": 5,
+      "assertions": [
+        "real mission panel",
+        "correct mission",
+        "all and only public known target rows",
+        "three physical planes",
+        "both real anchors"
+      ],
+      "htmlBytes": 8921,
+      "htmlSha256": "22786addaf7717a32af28a11543ba7489fe25fbcb06bd4131cc7df47cb3c07a9",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts09-mission-panel.html",
+      "elapsedMs": 3.39,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts12-briefing",
+      "status": "passed",
+      "missionId": "W3-RTS12",
+      "missionName": "Le retour par l’autre rive",
+      "sourceMode": "physical",
+      "assertions": [
+        "correct mission root",
+        "physical contract",
+        "briefing dialog",
+        "real mission name",
+        "deployment label",
+        "two canvas elements only (not drawn)",
+        "24 source choices"
+      ],
+      "htmlBytes": 13039,
+      "htmlSha256": "f3a6f26a2807cbf4505e4fbd7879dce0350ac934bea1e3feb07ce74e39d769ef",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts12-briefing.html",
+      "elapsedMs": 8.19,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts12-mission-panel",
+      "status": "passed",
+      "missionId": "W3-RTS12",
+      "selectedPeople": 7,
+      "publicKnownTargets": 10,
+      "assertions": [
+        "real mission panel",
+        "correct mission",
+        "all and only public known target rows",
+        "crossings",
+        "in-transit group count",
+        "group exits"
+      ],
+      "htmlBytes": 8451,
+      "htmlSha256": "9986f533f2c10dad79d472d753a369611f390747d4a8684f16e93c6ff83eebb2",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts12-mission-panel.html",
+      "elapsedMs": 2.06,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts13-briefing",
+      "status": "passed",
+      "missionId": "W3-RTS13",
+      "missionName": "Le quai avant le flot",
+      "sourceMode": "physical",
+      "assertions": [
+        "correct mission root",
+        "physical contract",
+        "briefing dialog",
+        "real mission name",
+        "deployment label",
+        "two canvas elements only (not drawn)",
+        "24 source choices"
+      ],
+      "htmlBytes": 13108,
+      "htmlSha256": "66b1c6ebe280d5d4362a1095ae8be9169af705af1b7e44131a38fc7759766183",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts13-briefing.html",
+      "elapsedMs": 11.13,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts13-mission-panel",
+      "status": "passed",
+      "missionId": "W3-RTS13",
+      "selectedPeople": 8,
+      "publicKnownTargets": 7,
+      "assertions": [
+        "real mission panel",
+        "correct mission",
+        "all and only public known target rows",
+        "real passenger manifest",
+        "capacity",
+        "tide",
+        "held dock mechanism"
+      ],
+      "htmlBytes": 8562,
+      "htmlSha256": "a7e7443c3411008231b8af84af74882ef18cdf925d76fde9ae5522e1098d92b0",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts13-mission-panel.html",
+      "elapsedMs": 3.75,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts16-briefing",
+      "status": "passed",
+      "missionId": "W3-RTS16",
+      "missionName": "Les deux feux du retour",
+      "sourceMode": "physical",
+      "assertions": [
+        "correct mission root",
+        "physical contract",
+        "briefing dialog",
+        "real mission name",
+        "deployment label",
+        "two canvas elements only (not drawn)",
+        "24 source choices"
+      ],
+      "htmlBytes": 13174,
+      "htmlSha256": "e3ba3bbeb236c49225edd560333fe0faf79f9d0492cf0f6f7471a0cb451e8372",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts16-briefing.html",
+      "elapsedMs": 13.81,
+      "warnings": []
+    },
+    {
+      "name": "w3-rts16-mission-panel",
+      "status": "passed",
+      "missionId": "W3-RTS16",
+      "selectedPeople": 7,
+      "publicKnownTargets": 7,
+      "assertions": [
+        "real mission panel",
+        "correct mission",
+        "all and only public known target rows",
+        "both source transports",
+        "wind section"
+      ],
+      "htmlBytes": 7846,
+      "htmlSha256": "cd9089cb0e926448c98e416197400e2d7e1517f410c9eef934169979462131fc",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/w3-rts16-mission-panel.html",
+      "elapsedMs": 4.95,
+      "warnings": []
+    },
+    {
+      "name": "gallery-default-units",
+      "status": "passed",
+      "tab": "units (component default)",
+      "otherTabsRendered": false,
+      "note": "IntersectionObserver effects do not run in SSR; asset links and frame metadata render, but visibleUnits stays empty and images are not decoded.",
+      "assertions": [
+        "real default gallery",
+        "all 30 source roles",
+        "first and last role",
+        "visual validation caveat retained"
+      ],
+      "htmlBytes": 77887,
+      "htmlSha256": "086f04bb83b1f4268272b9d983ed05800b98b3b0c85df699ce4f21a046e8c662",
+      "file": "/workspace/scratch/1ffe98eaa7f7/war-review-v239-ssr/gallery-default-units.html",
+      "elapsedMs": 18.69,
+      "warnings": []
+    }
+  ],
+  "buildWarnings": [],
+  "cssModules": [
+    "app/game/ClanWarArtGalleryV235.module.css",
+    "app/game/ClanWarRts25dV234.module.css",
+    "app/game/ClanWarRtsLogisticsPanelV235.module.css",
+    "app/game/ClanWarRtsMissionPanelV239.module.css",
+    "app/game/ClanWarRtsTacticsPanelV236.module.css"
+  ],
+  "failed": false,
+  "bundleSha256": "ba41694386cf06372276014dfe732b4a95d26382801c2caa459e3164b49ced71",
+  "rulesSha256": "87ad5d1a6eaf49f2908a4457ef3f97b8f34db481a24bbc121d2e924559b19183",
+  "rulesUnitCount": 30,
+  "finishedAt": "2026-12-04T20:28:30.317Z",
+  "passedCases": 13,
+  "failedCases": 0,
+  "warningCount": 0
+}

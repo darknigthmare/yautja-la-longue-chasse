@@ -1,0 +1,258 @@
+{
+  "schema": "yautja.delegated-global-typecheck.api-batch.v1",
+  "scopeSha256": "fa355995216838a7b11807cb14d664313e68d1b60bdcec5f8a9f8a574cee980d",
+  "completeFullProgramCreated": true,
+  "fullRootCount": 1559,
+  "fullSourceFileCount": 3087,
+  "fullSyntacticDiagnosticsCollected": true,
+  "configurationOptionsGlobalDiagnosticsCollected": true,
+  "noEmitResult": {
+    "emitSkipped": false,
+    "diagnosticCount": 0,
+    "emittedFiles": []
+  },
+  "noFileOrRuleExcluded": true,
+  "startIndex": 2789,
+  "nextIndex": 2831,
+  "completedFiles": [
+    {
+      "index": 2789,
+      "path": "app/game/MobilityGarage.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2790,
+      "path": "app/game/JusticePanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2791,
+      "path": "app/game/HonorTribunalPanelV147.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2792,
+      "path": "app/game/preserveHumanConceptsV36.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2793,
+      "path": "app/game/HumanConceptCatalogue.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2794,
+      "path": "app/game/tribeArtV37.json",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2795,
+      "path": "app/game/TribeArtGallery.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2796,
+      "path": "app/game/CompanionCataloguePanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2797,
+      "path": "app/game/HuntingHoundsPanelV147.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2798,
+      "path": "app/game/GameReserveEntryV66.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2799,
+      "path": "app/game/ElderPassageJudgment.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2800,
+      "path": "app/game/ElderMentoring.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2801,
+      "path": "app/game/ElderAssembly.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2802,
+      "path": "app/game/TempleArenaV205.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2803,
+      "path": "app/game/MaskCeremonyL03V211.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2804,
+      "path": "app/game/BloodedTempleV174.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2805,
+      "path": "app/game/EliteRecognition.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2806,
+      "path": "app/game/TrainingDrill.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2807,
+      "path": "app/game/EliteClanRites.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2808,
+      "path": "app/game/EliteMastery.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2809,
+      "path": "app/game/QuatzaRijScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2810,
+      "path": "app/game/ClanChroniclePanel.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2811,
+      "path": "app/game/TantalusPanelV164.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2812,
+      "path": "app/game/WarpCommonSceneR2.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2813,
+      "path": "app/game/WarpRealtimeV207.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2814,
+      "path": "app/game/WarpFjordScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2815,
+      "path": "app/game/WarpFortressScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2816,
+      "path": "app/game/WarpCliffScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2817,
+      "path": "app/game/WarpHarborScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2818,
+      "path": "app/game/WarpPlainsScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2819,
+      "path": "app/game/WarpAirfieldScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2820,
+      "path": "app/game/WarpGreybackScene.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2821,
+      "path": "app/game/WarpBranchEncounterV165.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2822,
+      "path": "app/game/WarpContractSceneR2.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2823,
+      "path": "app/game/TroisCendresExpedition.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2824,
+      "path": "app/game/WarpEpochsPanelV165.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2825,
+      "path": "app/game/HomeworldArchiveComparisonV107.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2826,
+      "path": "app/game/HomeworldCargoV108.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2827,
+      "path": "app/game/HomeworldArchivePlaqueRecordV110.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2828,
+      "path": "app/game/HomeworldArchivePlaqueV109.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2829,
+      "path": "app/game/HomeworldArchivePlaqueV111.tsx",
+      "diagnosticCount": 0
+    },
+    {
+      "index": 2830,
+      "path": "app/game/HomeworldArchiveContinuationV111.tsx",
+      "diagnosticCount": 0
+    }
+  ],
+  "stopReason": "release-complete-program-checker-cache-at-rss-threshold",
+  "diagnostics": [],
+  "formattedDiagnostics": "",
+  "durationSeconds": 19.726049370000002,
+  "finalMemoryKiB": {
+    "rss": 1740928,
+    "heapTotal": 1612364,
+    "heapUsed": 1587906,
+    "external": 25072,
+    "arrayBuffers": 207
+  },
+  "processResourceUsage": {
+    "userCPUTime": 40250384,
+    "systemCPUTime": 2906072,
+    "maxRSS": 1740928,
+    "sharedMemorySize": 0,
+    "unsharedDataSize": 0,
+    "unsharedStackSize": 0,
+    "minorPageFault": 548032,
+    "majorPageFault": 0,
+    "swappedOut": 0,
+    "fsRead": 0,
+    "fsWrite": 32,
+    "ipcSent": 0,
+    "ipcReceived": 0,
+    "signalsCount": 0,
+    "voluntaryContextSwitches": 20674,
+    "involuntaryContextSwitches": 470
+  }
+}

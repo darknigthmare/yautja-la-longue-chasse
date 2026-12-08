@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-yautja-insulaire-en-garde-armee",
+  "fighterId": "user-yautja-insulaire-en-garde-armee",
+  "title": "Chasseur insulaire — Cercle Obsidienne",
+  "stageIds": [
+    "arena-dlc-user-yautja-insulaire-en-garde-armee-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1688,
+      "sha256": "8f4c4c6ffc82cede1951c129e087615ea34e21340971a9619d90650e3b96d613"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 26970,
+      "sha256": "f20d70577c2dd7663ae3f4283d81d82eda602e9f7d59df1919e383073a46d441"
+    }
+  ],
+  "content": {
+    "id": "pit-user-yautja-insulaire-en-garde-armee",
+    "fighterId": "user-yautja-insulaire-en-garde-armee",
+    "title": "Chasseur insulaire — Cercle Obsidienne",
+    "sourceWork": "Images fournies",
+    "sourceUrls": [],
+    "continuityNote": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+    "intro": "Chasseur insulaire entre en lice sur le terrain « Cercle Obsidienne ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-yautja-insulaire-en-garde-armee-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-yautja-insulaire-en-garde-armee-duel",
+        "slug": "duel",
+        "name": "Cercle Obsidienne · Chasseur insulaire",
+        "setting": "Sol noir mat, deux piliers et aucune interaction compétitive",
+        "sector": 0,
+        "visualTheme": "Cercle Obsidienne",
+        "landmarks": [],
+        "canonicalStatus": "Liste explicite de44 identités descriptives du registre d’import. Le nom de fichier ou le style d’armure ne devient pas une biographie canonique. Un décor partagé n’ajoute pas44 arènes personnelles. Composition latérale adaptée, sans géométrie 1:1 certifiée.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-081-cercle-obsidienne",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-yautja-insulaire-en-garde-armee-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Chasseur insulaire dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-yautja-insulaire-en-garde-armee",
+        "role": "play-fighter",
+        "cosmeticReward": "user-yautja-insulaire-en-garde-armee-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-yautja-insulaire-en-garde-armee-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-yautja-insulaire-en-garde-armee-title-duel",
+        "type": "title",
+        "label": "Chasseur insulaire · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Cercle Obsidienne.",
+        "exclusiveToPack": "user-yautja-insulaire-en-garde-armee"
+      }
+    ]
+  }
+}

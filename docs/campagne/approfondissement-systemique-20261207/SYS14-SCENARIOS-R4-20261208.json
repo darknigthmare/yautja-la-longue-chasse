@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-14",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS14-CARRIERE-RIVALITES-RETOUR-R4-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS14-QA-R4-001",
+      "title": "La portée du mode précède le danger et le résultat",
+      "preconditions": [
+        "Un profil de campagne existe, avec corps, honneur, rang, inventaire et compagnon identifiés.",
+        "Une séance Pit locale, un entraînement, un bonus et une rencontre originale R4 non létale peuvent être distingués dans le futur raccord.",
+        "La santé de campagne et les statistiques Pit sont observables séparément."
+      ],
+      "steps": [
+        "Lancer une séance admise avec la présentation du joueur puis perdre le duel.",
+        "Rejouer les variantes entraînement et bonus ; utiliser le reset de leurs corps de session.",
+        "Afficher puis sauter une conclusion visuelle, avec et sans gore réduit.",
+        "Demander une conséquence létale de campagne depuis cette séance sans règle spécifique autorisée."
+      ],
+      "expected": [
+        "Le corps de session et sa défaite ne tuent ni ne soignent le joueur ou le compagnon de campagne.",
+        "Le writer Pit conserve sa portée : aucune marque, honneur, arme, trophée anatomique, mission ou promotion de campagne.",
+        "L’entraînement et les bonus ne produisent pas de victoire de carrière ; leurs records distincts restent dans leur propriétaire.",
+        "L’option visuelle et le profil Hardcore ne donnent pas une autorisation de mort ; la demande létale est refusée.",
+        "Le résultat sportif natif autorisé reste possible, sans confusion avec un certificat rituel."
+      ],
+      "invariants": [
+        "Politique avant engagement",
+        "Corps de session isolé",
+        "Gore distinct de mortalité",
+        "Progression de campagne chez son propriétaire"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-002",
+      "title": "Six duels originaux sans réécriture des parcours historiques",
+      "preconditions": [
+        "PIT14-A est configuré pour six duels originaux et sa propre autorité produite.",
+        "Les parcours historiques Arcade huit rencontres, Circuit douze combats et Descente huit étages existent séparément.",
+        "La règle de la série accepte une issue partielle et conserve les défaites."
+      ],
+      "steps": [
+        "Jouer trois duels avec victoire, défaite puis victoire et confirmer chaque résultat.",
+        "Arrêter la série et revenir au lieu autorisé ; relire son bilan.",
+        "Dans une autre tentative admissible, jouer les six duels, dont une égalité si admise par le règlement.",
+        "Consulter les distinctions de la série puis les progressions Arcade/Circuit/Descente."
+      ],
+      "expected": [
+        "La première série garde ses trois résultats et son statut incomplet ; aucune distinction de série complète.",
+        "Les six résultats confirmés alimentent exactement la seconde série, sans transformer une défaite en victoire.",
+        "Le circuit historique ne passe pas à six combats et ses conditions restent satisfaites par leurs seules preuves natives.",
+        "Consulter le bilan n’ajoute ni compteur ni récompense ; les nouveaux parcours gardent une provenance originale.",
+        "Une attestation de participation ne remplace pas l’examen de recevabilité d’un rite."
+      ],
+      "invariants": [
+        "Comptes propres à chaque parcours",
+        "Progression partielle conservée",
+        "Consultation sans attribution",
+        "Rang rituel distinct du résultat sportif"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-003",
+      "title": "Un participant ne quitte pas un engagement concurrent par simple inscription",
+      "preconditions": [
+        "Un compagnon présent possède une affectation et une intervention réellement en cours.",
+        "Une deuxième personne peut être disponible, tandis qu’une troisième reste déployée ailleurs.",
+        "Les réservations, dépôts et libérations sont observables dans leurs propriétaires."
+      ],
+      "steps": [
+        "Demander l’inscription simultanée de la personne engagée au service et de la personne absente.",
+        "Faire confirmer une relève apte ou une interruption sûre du premier travail, puis son départ réel.",
+        "L’inscrire avec la personne disponible, déposer un équipement et recharger avant le contrôle d’entrée.",
+        "Annuler ensuite la participation alors que la pièce est encore au dépôt."
+      ],
+      "expected": [
+        "Une inscription ne duplique pas la personne et ne libère pas son travail déjà engagé.",
+        "La relève ou interruption confirmée précède la nouvelle disponibilité ; le personnage absent ne se matérialise pas au cercle.",
+        "La même réservation de personne et le même objet sont conservés à la reprise.",
+        "L’annulation prépare restitution ou garde explicite ; elle ne recrée pas l’équipement dans le sac.",
+        "Un défaut d’aptitude préexistant reste connu et n’est pas guéri par l’entrée dans le Pit."
+      ],
+      "invariants": [
+        "Disponibilité réelle",
+        "Engagement exclusif",
+        "Original unique",
+        "Aptitude conservée"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-004",
+      "title": "Résultat visible, écrit et acquitté restent trois situations différentes",
+      "preconditions": [
+        "Un duel s’est terminé avec un resultId unique et une charge utile immuable.",
+        "Le writer peut refuser l’écriture, laisser une relecture incertaine ou recevoir une révision périmée.",
+        "L’archive de replay et le sidecar de résultat sont distincts."
+      ],
+      "steps": [
+        "Refuser le writer du résultat et laisser réussir seulement l’archive de replay.",
+        "Réessayer avec le même resultId après relecture de la base durable courante.",
+        "Dans une variante, autoriser l’écriture puis faire échouer sa relecture ; reprendre et rapprocher l’état persistant.",
+        "Dans une autre variante, recevoir tardivement l’acquittement d’une ancienne tentative après une nouvelle demande.",
+        "Tenter de forcer une attribution en créant un nouveau resultId pour le même résultat non rapproché."
+      ],
+      "expected": [
+        "Le replay enregistré n’est pas une preuve d’attribution durable ; la progression qui dépend de cette attribution attend.",
+        "La reprise conserve le résultat et refuse le contournement par nouvel identifiant.",
+        "Si le résultat existe déjà dans l’état durable admissible, la confirmation ne modifie pas à nouveau le compteur.",
+        "L’acquittement obsolète ne remplace pas la tentative courante.",
+        "Un résultat destiné à un autre propriétaire exact est refusé ; une date équivalente écrite différemment n’usurpe pas son identité.",
+        "Aucune récompense de campagne n’est ajoutée par ces écritures Pit."
+      ],
+      "invariants": [
+        "Même résultat pendant reprise",
+        "Écriture et preuve rapprochées",
+        "Propriétaire exact",
+        "Acquittement obsolète refusé"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-005",
+      "title": "Un résultat sorti des 1 024 identifiants ne redevient pas neuf",
+      "preconditions": [
+        "Le sidecar conserve au plus PIT_SAVE_MAX_APPLIED_RESULT_IDS, soit 1 024 IDs.",
+        "Le futur propriétaire de carrière possède un contrat de mémoire longue et de clôture de tentative, distinct du cache roulant.",
+        "Deux variantes existent : preuve de clôture durable retrouvée et provenance ancienne invérifiable."
+      ],
+      "steps": [
+        "Faire sortir un ancien ID de la fenêtre conservée avec des résultats distincts.",
+        "Présenter de nouveau cet ancien résultat pour une attribution durable de carrière.",
+        "Rapprocher le cas avec résumé fermé disponible, puis le cas importé dont la provenance ne peut être vérifiée.",
+        "Consulter le replay et la distinction historique dans les deux cas."
+      ],
+      "expected": [
+        "L’absence du cache courant ne suffit jamais à déclarer le résultat nouveau.",
+        "La clôture retrouvée empêche un second gain ; son résultat reste consultable.",
+        "Sans preuve suffisante, le nouveau gain est refusé et les données récupérables sont conservées.",
+        "La recette qualifie le futur raccord de mémoire longue ; elle ne prétend pas que le writer actuel garantit une idempotence éternelle.",
+        "La consultation d’archives ne crée ni règlement ni nouveau match."
+      ],
+      "invariants": [
+        "Fenêtre bornée reconnue",
+        "Clôture durable distincte",
+        "Ancien résultat non réarmé",
+        "Archive conservée"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-006",
+      "title": "Apparence, incarnation, droit et disponibilité sont vérifiés séparément",
+      "preconditions": [
+        "Le slot personnel V147 utilise le profil de duel Jungle Hunter en J1 CPU/local/entraînement.",
+        "Un contenu d’extension est connu mais non installé ; un autre est acquis avec configuration incompatible.",
+        "Une incarnation narrative peut être absente de la campagne vivante."
+      ],
+      "steps": [
+        "Sélectionner le joueur personnel en CPU, puis demander Arcade/Circuit/Descente sans adaptateur de carrière admis.",
+        "Lire son replay et comparer les références mécaniques au personnage affiché pendant le duel.",
+        "Inspecter les deux contenus indisponibles, leurs silhouettes et motifs de refus.",
+        "Tenter une inscription physique du personnage de chronique absent de la période.",
+        "Rétablir l’installation et la compatibilité puis revalider seulement les droits concernés."
+      ],
+      "expected": [
+        "Le slot personnel ne débloque pas les routes historiques exclues et ne renomme pas l’identité mécanique du replay.",
+        "Connaître ou posséder un contenu ne suffit pas lorsque ressources ou configuration manquent.",
+        "Les informations accessibles expliquent la condition sans révéler un contenu secret au-delà du droit de découverte.",
+        "Aucune incarnation morte ou absente n’est recrutée vivante depuis sa carte de sélection.",
+        "Un changement de ressources ne crée pas de match accompli, récompense ou fidélité artistique acquise."
+      ],
+      "invariants": [
+        "Droit distinct de disponibilité",
+        "Apparence distincte de mécanique",
+        "Pas de résurrection par sélection",
+        "Installation distincte d’art accepté"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-007",
+      "title": "Replay et conclusion sautée ne réouvrent aucun droit",
+      "preconditions": [
+        "Un résultat sportif a été réglé dans sa recette historique et un replay compatible le représente.",
+        "Une conclusion narrative possède sa règle non létale et peut être sautée.",
+        "Une autre variante de replay exige une ressource ou recette indisponible."
+      ],
+      "steps": [
+        "Lire plusieurs fois le replay historique, en changeant les préférences visuelles accessibles.",
+        "Lancer une nouvelle rencontre puis sauter son outro après que le fait durable a été confirmé.",
+        "Revoir cette conclusion depuis l’archive.",
+        "Demander la lecture du replay incompatible puis rétablir son environnement autorisé."
+      ],
+      "expected": [
+        "Les relectures ne modifient pas les statistiques, attestations, santé, rang, inventaire ou époque de campagne.",
+        "Le saut de présentation conserve le résultat déjà enregistré et n’attribue rien une deuxième fois.",
+        "La recette historique n’est pas remplacée silencieusement par les mécaniques récentes.",
+        "La conclusion non létale n’acquiert pas un décès en changeant les préférences.",
+        "L’incompatibilité reste expliquée et l’archive conservée ; la reprise n’invente pas un verdict."
+      ],
+      "invariants": [
+        "Recette versionnée",
+        "Présentation séparée du fait",
+        "Aucune prime de relecture",
+        "Époque inchangée"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-008",
+      "title": "Une équipe garde ses participants et deux retours",
+      "preconditions": [
+        "PIT14-C possède deux participants originaux, un ordre de duels alternés et une règle explicite de remplacement.",
+        "Des fragments historiques de Circuit existent sur plusieurs chasseurs mais ne constituent pas une preuve d’équipe.",
+        "Un acteur peut devenir indisponible entre les deux départs."
+      ],
+      "steps": [
+        "Faire entrer le premier participant et conserver le second au point d’attente réel.",
+        "Régler le premier duel puis tenter l’entrée du second avant confirmation de la sortie du premier.",
+        "Rendre le second indisponible et demander un remplacement, sans puis avec avenant recevable avant le duel.",
+        "Tenter de compléter le bilan avec des fragments anciens de Circuit provenant d’autres chasseurs.",
+        "Achever le contrat admissible et confirmer un seul retour avant le second."
+      ],
+      "expected": [
+        "Aucun partenaire instantané ni tag-assist n’est ajouté au duel natif par cette route.",
+        "Les entrées, sorties et personnes réellement engagées sont enregistrées avec leurs identités.",
+        "Le remplacement non autorisé est refusé ; l’avenant ne réattribue pas au remplaçant le premier combat.",
+        "Les fragments historiques externes ne satisfont pas la route d’équipe et aucun invité n’écrit un gain sur le profil hôte.",
+        "Un seul retour reçu laisse l’autre ouvert ; une bannière éventuelle reste un seul objet gardé et remis selon son propre contrat."
+      ],
+      "invariants": [
+        "Participants effectifs",
+        "Changement de rôle physique",
+        "Aucune somme historique abusive",
+        "Deux retours indépendants"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-009",
+      "title": "Contester une distinction ne réécrit pas le combat",
+      "preconditions": [
+        "PIT14-B dispose d’un résultat natif durable et d’une attribution sportive pouvant dépendre d’un examen.",
+        "Un témoin possède des faits observés ; un autre récit n’est qu’une rumeur.",
+        "Une autorité sportive compétente est distinguée de la justice d’honneur."
+      ],
+      "steps": [
+        "Déposer une contestation fondée sur le fait observé puis une autre fondée sur la seule rumeur.",
+        "Examiner les faits disponibles, avec témoin présent puis absent mais témoignage antérieurement reçu.",
+        "Reporter la décision en laissant les droits litigieux suspendus puis quitter réellement le cercle.",
+        "Recevoir une décision ultérieure et rouvrir son dossier lié, sans rejouer le duel."
+      ],
+      "expected": [
+        "Le résultat brut durable n’est pas effacé ; seule l’attribution dépendant du litige attend.",
+        "Le récit non confirmé ne devient pas automatiquement une faute, une sanction ou un mandat Enforcer.",
+        "Une information déjà reçue peut rester consultable après le départ de son auteur ; aucune présence fictive n’est ajoutée.",
+        "La sortie physique ne solde pas le litige ; la décision ultérieure rattache sa preuve à la même affaire.",
+        "La réaction ou invitation du rival ne recrute personne et ne paie pas un second résultat."
+      ],
+      "invariants": [
+        "Fait distinct de jugement",
+        "Portée locale de suspension",
+        "Témoignage reçu conservé",
+        "Rivalité sans attribution automatique"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-010",
+      "title": "Retour bloqué et équipement gardé restent visibles",
+      "preconditions": [
+        "Une carrière physique future a un participant localisé au cercle et un équipement identifié au dépôt.",
+        "Le chemin de retour peut être bloqué, et un détour ou une prise en charge doivent être qualifiés.",
+        "L’ancien retour de menu est observable séparément de la nouvelle réception physique."
+      ],
+      "steps": [
+        "Conclure le match et demander le retour alors que le passage est fermé.",
+        "Afficher le bilan puis changer d’écran sans accomplir la réception physique.",
+        "Jouer le détour ou la prise en charge réelle ; si portage, confirmer dépôt ou remise du patient avant libération du porteur.",
+        "Récupérer l’équipement avec puis sans droit recevable ; reprendre après une écriture incertaine."
+      ],
+      "expected": [
+        "La vignette et le retour d’écran ne prouvent pas le trajet ; acteur et objet gardent leur localisation.",
+        "Une aide ou une place réservée ne téléporte pas le participant et ne restaure pas sa santé.",
+        "Le porteur garde son lien tant qu’aucun dépôt ou transfert confirmé ne l’a clos.",
+        "La remise restitue le même objet dans son état réellement connu, sans copie intacte ni remboursement fictif.",
+        "Le retour se ferme seulement quand personnes et biens sont reçus ou couverts par des gardes explicites."
+      ],
+      "invariants": [
+        "Trajet distinct du menu",
+        "Patient et bien uniques",
+        "Garde explicite",
+        "Réception avant clôture"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-011",
+      "title": "Le préavis du dernier duel suit sa vraie commande chronologique",
+      "preconditions": [
+        "PIT14-D est relié à une rencontre située dans une fenêtre logique et à un rappel connu.",
+        "Une commande chronologique éventuelle possède son préavis adapté et sa propre révision.",
+        "Voyages, ellipses de rang, séances Pit et replays ne partagent pas arbitrairement la même horloge."
+      ],
+      "steps": [
+        "Lire puis accepter le préavis courant, sans encore engager la rencontre.",
+        "Modifier l’époque ou les parties affectées avant confirmation finale ; présenter l’ancienne acceptation.",
+        "Dans une variante, fermer la fenêtre entre deux étapes autorisées, après un résultat déjà réglé.",
+        "Lire un replay et attendre hors application ; vérifier qu’aucun départ supplémentaire n’est produit.",
+        "Ouvrir plus tard une rencontre admissible avec un membre distinct de la même tribu."
+      ],
+      "expected": [
+        "L’acceptation périmée ne couvre pas de nouvelles conséquences ; l’information utile est recalculée sans spoiler injustifié.",
+        "Une fenêtre close interdit le prochain départ et conserve les résultats déjà acquis.",
+        "Le temps civil et les secondes de match n’ajoutent ni année, ni ellipse, ni retrait de compagnon.",
+        "Le départ suit son propriétaire, sa réception et ses droits ; le patrimoine ne se distribue pas automatiquement.",
+        "Le nouveau membre conserve nouvel ID, consentement et possessions ; aucune résurrection ni loyauté héritée par défaut."
+      ],
+      "invariants": [
+        "Préavis révisé",
+        "Horloges distinctes",
+        "Résultats acquis conservés",
+        "Héritier distinct"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS14-QA-R4-012",
+      "title": "Compatibilité, commandes et preuve de production restent explicites",
+      "preconditions": [
+        "Une sauvegarde antérieure ne contient aucune carrière R4 ; une autre porte une version future inconnue.",
+        "Les parcours disposent de ressources candidates et de variantes clavier/manette/tactile.",
+        "Les résultats de validation documentaire, gameplay et art sont consignés séparément."
+      ],
+      "steps": [
+        "Charger l’ancienne sauvegarde et consulter les routes déjà acquises.",
+        "Présenter la version future et un profil d’un autre propriétaire ; demander une mutation.",
+        "Parcourir accueil, refus, sortie et reprise avec chaque dispositif, son coupé et mouvement réduit.",
+        "Interrompre le chargement d’une ressource nécessaire puis la rétablir.",
+        "Comparer les preuves obtenues aux claims de production et aux douze tâches."
+      ],
+      "expected": [
+        "L’ancien format n’invente ni visite, ni inscription, ni victoire, ni prêt historique ; les routes existantes restent conservées.",
+        "Version future ou propriétaire étranger refusent la mutation en préservant les données récupérables.",
+        "Les commandes utiles, état d’attente et motif de refus restent accessibles sans détail technique imposé au joueur.",
+        "Une ressource manquante bloque seulement l’action qui l’exige selon son contrat ; sa présence ultérieure ne valide pas l’art 1:1.",
+        "Une lecture de source ou un graphe cohérent ne transforme aucune recette en exécution de jeu ; les preuves publiées nomment SHA et portée réels."
+      ],
+      "invariants": [
+        "Migration sans histoire inventée",
+        "Format futur protégé",
+        "Accessibilité conservée",
+        "Preuves séparées"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

@@ -19,6 +19,8 @@ test("inventory covers every declared effect, biome and music context without re
     "canopy-grab", "canopy-release", "victory", "defeat",
     "vacuum-step", "vacuum-impact", "vacuum-energy",
     "vacuum-field-warning", "vacuum-field-active", "vacuum-field-clear",
+    "mask-flash", "yautja-click", "yautja-growl", "yautja-roar", "yautja-pain", "yautja-breath",
+    ...["click", "growl", "roar", "pain", "breath"].flatMap(cue => ["01", "02", "03"].map(take => `yautja-${cue}-${take}`)),
   ].sort(), "the declared optional slots retain every native effect, including pod, field, canopy and vacuum events");
   assert.equal(expected.filter(slot => slot.category === "ambience").length, 11);
   assert.equal(expected.filter(slot => slot.category === "music").length, 9);

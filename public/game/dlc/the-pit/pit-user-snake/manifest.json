@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-snake",
+  "fighterId": "user-snake",
+  "title": "Snake — Salle des trophées du vaisseau",
+  "stageIds": [
+    "arena-dlc-user-snake-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1944,
+      "sha256": "bf46dbbe215472b4395dbc306b32fc5dde5fb390d3194cd804d8920b66d69b69"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 26722,
+      "sha256": "a74d6f0b7f4072f00b8d91cb13b072f6647644ce84adf151af82c36e4b2a7631"
+    }
+  ],
+  "content": {
+    "id": "pit-user-snake",
+    "fighterId": "user-snake",
+    "title": "Snake — Salle des trophées du vaisseau",
+    "sourceWork": "Lost Tribe",
+    "sourceUrls": [
+      "https://www.20thcenturystudios.com/movies/predator-2",
+      "https://store.necaonline.com/collections/predator/products/predator-2-ultimate-snake-7-inch-action-figure",
+      "https://cdn.shopify.com/s/files/1/1227/0654/files/51426_UNP_1_RESIZED.jpg?v=1738167589",
+      "https://cdn.shopify.com/s/files/1/1227/0654/files/51426_UNP_7.jpg?v=1738167589"
+    ],
+    "continuityNote": "Vaisseau des trophées de Predator 2 : scène commune du film, pas une salle personnelle inventée pour chaque membre.",
+    "intro": "Snake entre en lice sur le terrain « Salle des trophées du vaisseau ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-snake-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-snake-duel",
+        "slug": "duel",
+        "name": "Salle des trophées du vaisseau · Snake",
+        "setting": "Intérieur du vaisseau découvert par Harrigan",
+        "sector": 0,
+        "visualTheme": "Salle des trophées du vaisseau",
+        "landmarks": [],
+        "canonicalStatus": "Vaisseau des trophées de Predator 2 : scène commune du film, pas une salle personnelle inventée pour chaque membre.",
+        "palette": {
+          "sky": "#0d1716",
+          "ground": "#2b2921",
+          "accent": "#a2ad83"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-106-predator-2-1990-trophy-ship",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-snake-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Snake dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-snake",
+        "role": "play-fighter",
+        "cosmeticReward": "user-snake-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-snake-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-snake-title-duel",
+        "type": "title",
+        "label": "Snake · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Salle des trophées du vaisseau.",
+        "exclusiveToPack": "user-snake"
+      }
+    ]
+  }
+}

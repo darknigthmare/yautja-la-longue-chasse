@@ -21,6 +21,7 @@ import { PHG_BIOMASK_V132_CANDIDATES, maskClassForAppearanceV132, maskMaterialAl
 import { PHG_OGRE_BIOMASK_ID_V131,
   PHG_OGRE_BIOMASK_SOURCE_V131, alphaMaskEligibleV131 } from "./phgBiomaskTintsV131";
 import styles from "./HunterChromaticForgeV113.module.css";
+import { HunterPigmentPicker } from "./HunterColorLibrary";
 
 function searchableMaterialText(value: string): string {
   return value.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("fr");
@@ -155,6 +156,10 @@ export default function HunterChromaticForgeV113({
               </button>
             ))}
           </div>
+          <HunterPigmentPicker label="Pigment commun · toutes les palettes Yautja" disabled={disabled}
+            initialChannel={channel.id} currentHex={activeColor}
+            onPick={hex => change(channel.colorKey, hex)} />
+          <small>Les couleurs propres à une pièce restent prioritaires. L’onglet « Pigments et palettes » de l’Atelier des pièces permet de les remplacer ensemble.</small>
           {channel.id === "skin" && <>
             <label className={styles.materialLabel} htmlFor="skin-material-search">Rechercher une matière de peau</label>
             <input className={styles.skinMaterialSearch} id="skin-material-search" type="search"
@@ -210,6 +215,8 @@ export default function HunterChromaticForgeV113({
             Teinte naturelle
           </button>
         </div>
+        <HunterPigmentPicker label="Pigment commun du masque · toutes les palettes Yautja" disabled={disabled}
+          initialChannel="biomask" currentHex={draft.maskHex} onPick={hex => changeMask("maskHex", hex)} />
         <label className={styles.materialLabel} htmlFor="chromatic-mask-material-v131">
           Finition de coque PHG
         </label>

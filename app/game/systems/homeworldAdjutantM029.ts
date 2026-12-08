@@ -1,3 +1,4 @@
+import { earthReturnedPackProof } from "./earthOkavangoV171";
 import { MISSIONS } from "../data";
 import type { MissionId, SaveGame } from "../types";
 import { CHRONICLE_EVIDENCE, CHRONICLE_RITES, getChronicleFunctions, performChronicleRite, recordChronicleEvidence } from "./clanChronicle";
@@ -19,7 +20,7 @@ const histories: Readonly<Record<AdjutantPhase, readonly HomeworldAdjutantAction
   deferred: ["study", "place-relay", "confirm-signal", "defer"],
   appointed: ["study", "place-relay", "confirm-signal", "accept"],
 };
-type AdjutantSave = Pick<SaveGame, "createdAt" | "profile" | "prologue" | "homeworld" | "missionProgress">;
+type AdjutantSave = Pick<SaveGame, "createdAt" | "profile" | "prologue" | "homeworld" | "missionProgress" | "earthV171" | "shipAcquisitionV89" | "clanShipDocking" | "spaceRoutesV159" | "firstInterstellarV173">;
 
 export type HomeworldAdjutantM029 = {
   version: 1;
@@ -52,7 +53,7 @@ function worldWitnessesMatch(save: AdjutantSave, ids: [MissionId, MissionId]) {
 }
 
 function returnedPack(save: AdjutantSave) {
-  return homeworldPackViewM029(save.homeworld.packTrialM029, save.createdAt)?.phase === "returned";
+  return homeworldPackViewM029(save.homeworld.packTrialM029, save.createdAt)?.phase === "returned" || earthReturnedPackProof(save);
 }
 
 export function normalizeHomeworldAdjutantM029(raw: unknown): HomeworldAdjutantM029 | null {
@@ -80,7 +81,7 @@ export function homeworldAdjutantViewM029(raw: unknown, save: AdjutantSave) {
 export function homeworldAdjutantEligibilityM029(save: AdjutantSave) {
   const packGate = homeworldPackAdmissionM029(save);
   if (packGate) return packGate;
-  if (!returnedPack(save)) return "Ramène et recompte les douze élèves auprès du Maître des terrasses.";
+  if (!returnedPack(save)) return "Ramène les douze élèves au Maître des terrasses ou ramène un pack terrestre avec ses trophées de faune.";
   if (!completedWorlds(save)) return "Le Leader attend deux chasses réussies sur des mondes différents.";
   return null;
 }

@@ -1,0 +1,90 @@
+{
+  "schema": "yautja.targeted-vm-and-focus-result.v1",
+  "status": "PASS",
+  "sourceCommit": "2889f2c9d49dbf78a691f99032de81d63165c773",
+  "sourceAppTree": "391b6ca1c9ae403c25624805e3bdcfba53b44427",
+  "applicationBaseline": "ab8843a277942df7fcc34bc1365ce30d2b8a0f23",
+  "runId": 47126240423,
+  "jobId": 144323303655,
+  "runURL": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47126240423",
+  "tests": {
+    "files": 6,
+    "tests": 75,
+    "passed": 75,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "exitCode": 0
+  },
+  "historicalInputs": {
+    "files": 1219,
+    "bytes": 1170161908,
+    "manifestSha256": "0434811091bbb290b0531aea8b6fa407d69c59a00e1a5e7098881ef5a8266877",
+    "historicalPinsRewritten": false
+  },
+  "sourceFilesAndAppVerified": true,
+  "trackedSourceDiffAfterTests": "PASS",
+  "nativeHeadlessFocus": {
+    "schema": "yautja.native-headless-focus-probe.v1",
+    "status": "PASS",
+    "sourceCommit": "2889f2c9d49dbf78a691f99032de81d63165c773",
+    "deadlineMs": 10000,
+    "observations": [
+      {
+        "phase": "owner-playwright-default",
+        "url": "about:blank",
+        "visible": "visible",
+        "focused": true
+      },
+      {
+        "phase": "owner-native-before-switch",
+        "url": "about:blank",
+        "visible": "visible",
+        "focused": true
+      },
+      {
+        "phase": "owner-immediately-after-switch",
+        "url": "about:blank",
+        "visible": "visible",
+        "focused": false
+      },
+      {
+        "phase": "other-immediately-after-switch",
+        "url": "about:blank",
+        "visible": "visible",
+        "focused": true
+      },
+      {
+        "phase": "owner-native-inactive",
+        "url": "about:blank",
+        "visible": "visible",
+        "focused": false
+      },
+      {
+        "phase": "other-native-active",
+        "url": "about:blank",
+        "visible": "visible",
+        "focused": true
+      },
+      {
+        "phase": "owner-native-resumed",
+        "url": "about:blank",
+        "visible": "visible",
+        "focused": true
+      },
+      {
+        "phase": "other-native-inactive",
+        "url": "about:blank",
+        "visible": "visible",
+        "focused": false
+      }
+    ],
+    "scope": "Browser capability on two about:blank pages only. Remove Playwright focus emulation, activate actual tabs and read native focus/visibility. No game, storage, injected event/state, physical device, gameplay or artistic/canonical qualification.",
+    "browserVersion": "158.0.8127.36"
+  },
+  "closedJobLog": {
+    "bytes": 63232,
+    "sha256": "f29c778fef0a006862038b2a7e967e0d8c324d1b4ba536add1efaeb50a7a9108"
+  },
+  "scope": "Six actual targeted Node files, immutable shared historical inputs and a native browser focus capability probe. This is not qualification of later source commits, the full /dev journeys, native full campaign victory, physical devices or artwork."
+}

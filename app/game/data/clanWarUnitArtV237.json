@@ -1,0 +1,449 @@
+{
+  "schema": "yautja.clan-war-unit-art.v237",
+  "sourceCommit": "f1cc311988636e1b923e1d47f80bdf977df32328",
+  "classification": "original-project-role-action-animations",
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "mirrored": false,
+  "pixelProcessing": "geometric-crops-only",
+  "entries": [
+    {
+      "unitId": "W3-U07",
+      "label": "Lanciers de seuil",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "spear-strike",
+      "identityFamily": "generated-v234-masked",
+      "provenance": "generated-v237",
+      "fps": 8,
+      "referenceBodyHeight": 251,
+      "frames": [
+        {
+          "src": "/game/clan-war/v237/units/u07/right/attack-00.png",
+          "width": 238,
+          "height": 271,
+          "rect": [
+            0,
+            0,
+            238,
+            271
+          ],
+          "pivot": [
+            98,
+            261
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u07/right/attack-01.png",
+          "width": 291,
+          "height": 268,
+          "rect": [
+            0,
+            0,
+            291,
+            268
+          ],
+          "pivot": [
+            113,
+            258
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u07/right/attack-02.png",
+          "width": 358,
+          "height": 260,
+          "rect": [
+            0,
+            0,
+            358,
+            260
+          ],
+          "pivot": [
+            135,
+            250
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u07/right/attack-03.png",
+          "width": 242,
+          "height": 270,
+          "rect": [
+            0,
+            0,
+            242,
+            270
+          ],
+          "pivot": [
+            81,
+            260
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U07",
+      "label": "Lanciers de seuil",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "spear-strike",
+      "identityFamily": "generated-v234-masked",
+      "provenance": "generated-v237",
+      "fps": 8,
+      "referenceBodyHeight": 251,
+      "frames": [
+        {
+          "src": "/game/clan-war/v237/units/u07/left/attack-00.png",
+          "width": 242,
+          "height": 263,
+          "rect": [
+            0,
+            0,
+            242,
+            263
+          ],
+          "pivot": [
+            137,
+            253
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u07/left/attack-01.png",
+          "width": 310,
+          "height": 260,
+          "rect": [
+            0,
+            0,
+            310,
+            260
+          ],
+          "pivot": [
+            178,
+            250
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u07/left/attack-02.png",
+          "width": 356,
+          "height": 255,
+          "rect": [
+            0,
+            0,
+            356,
+            255
+          ],
+          "pivot": [
+            204,
+            245
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u07/left/attack-03.png",
+          "width": 238,
+          "height": 267,
+          "rect": [
+            0,
+            0,
+            238,
+            267
+          ],
+          "pivot": [
+            144,
+            257
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U09",
+      "label": "Gardiens à disque",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "disc-throw",
+      "identityFamily": "generated-v235",
+      "provenance": "generated-v237",
+      "fps": 8,
+      "referenceBodyHeight": 397,
+      "frames": [
+        {
+          "src": "/game/clan-war/v237/units/u09/right/attack-00.png",
+          "width": 297,
+          "height": 410,
+          "rect": [
+            0,
+            0,
+            297,
+            410
+          ],
+          "pivot": [
+            149,
+            401
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u09/right/attack-01.png",
+          "width": 319,
+          "height": 409,
+          "rect": [
+            0,
+            0,
+            319,
+            409
+          ],
+          "pivot": [
+            146,
+            399
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u09/right/attack-02.png",
+          "width": 412,
+          "height": 410,
+          "rect": [
+            0,
+            0,
+            412,
+            410
+          ],
+          "pivot": [
+            138,
+            400
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u09/right/attack-03.png",
+          "width": 297,
+          "height": 412,
+          "rect": [
+            0,
+            0,
+            297,
+            412
+          ],
+          "pivot": [
+            144,
+            402
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U09",
+      "label": "Gardiens à disque",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "disc-throw",
+      "identityFamily": "generated-v235",
+      "provenance": "generated-v237",
+      "fps": 8,
+      "referenceBodyHeight": 397,
+      "frames": [
+        {
+          "src": "/game/clan-war/v237/units/u09/left/attack-00.png",
+          "width": 314,
+          "height": 413,
+          "rect": [
+            0,
+            0,
+            314,
+            413
+          ],
+          "pivot": [
+            151,
+            404
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u09/left/attack-01.png",
+          "width": 326,
+          "height": 414,
+          "rect": [
+            0,
+            0,
+            326,
+            414
+          ],
+          "pivot": [
+            163,
+            405
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u09/left/attack-02.png",
+          "width": 412,
+          "height": 417,
+          "rect": [
+            0,
+            0,
+            412,
+            417
+          ],
+          "pivot": [
+            254,
+            407
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u09/left/attack-03.png",
+          "width": 316,
+          "height": 413,
+          "rect": [
+            0,
+            0,
+            316,
+            413
+          ],
+          "pivot": [
+            159,
+            403
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U14",
+      "label": "Tireur de plasma mesuré",
+      "facing": "right",
+      "motion": "attack",
+      "actionSemantic": "plasma-shot",
+      "identityFamily": "generated-v234-masked",
+      "provenance": "generated-v237",
+      "fps": 8,
+      "referenceBodyHeight": 462,
+      "frames": [
+        {
+          "src": "/game/clan-war/v237/units/u14/right/attack-00.png",
+          "width": 248,
+          "height": 474,
+          "rect": [
+            0,
+            0,
+            248,
+            474
+          ],
+          "pivot": [
+            116,
+            464
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u14/right/attack-01.png",
+          "width": 310,
+          "height": 467,
+          "rect": [
+            0,
+            0,
+            310,
+            467
+          ],
+          "pivot": [
+            155,
+            457
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u14/right/attack-02.png",
+          "width": 272,
+          "height": 475,
+          "rect": [
+            0,
+            0,
+            272,
+            475
+          ],
+          "pivot": [
+            146,
+            465
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u14/right/attack-03.png",
+          "width": 222,
+          "height": 478,
+          "rect": [
+            0,
+            0,
+            222,
+            478
+          ],
+          "pivot": [
+            107,
+            468
+          ]
+        }
+      ]
+    },
+    {
+      "unitId": "W3-U14",
+      "label": "Tireur de plasma mesuré",
+      "facing": "left",
+      "motion": "attack",
+      "actionSemantic": "plasma-shot",
+      "identityFamily": "generated-v234-masked",
+      "provenance": "generated-v237",
+      "fps": 8,
+      "referenceBodyHeight": 462,
+      "frames": [
+        {
+          "src": "/game/clan-war/v237/units/u14/left/attack-00.png",
+          "width": 230,
+          "height": 485,
+          "rect": [
+            0,
+            0,
+            230,
+            485
+          ],
+          "pivot": [
+            116,
+            475
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u14/left/attack-01.png",
+          "width": 312,
+          "height": 477,
+          "rect": [
+            0,
+            0,
+            312,
+            477
+          ],
+          "pivot": [
+            157,
+            467
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u14/left/attack-02.png",
+          "width": 265,
+          "height": 489,
+          "rect": [
+            0,
+            0,
+            265,
+            489
+          ],
+          "pivot": [
+            120,
+            479
+          ]
+        },
+        {
+          "src": "/game/clan-war/v237/units/u14/left/attack-03.png",
+          "width": 213,
+          "height": 492,
+          "rect": [
+            0,
+            0,
+            213,
+            492
+          ],
+          "pivot": [
+            106,
+            482
+          ]
+        }
+      ]
+    }
+  ]
+}

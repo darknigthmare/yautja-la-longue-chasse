@@ -4,6 +4,12 @@ import type { HuntInsertionOutcome } from './huntInsertion';
 import type { ClanShipOperationsState } from './clanShipOperations';
 import type { CompanionResidenceState } from './companionResidence';
 import { CLAN_SHIP_CREW_NAMES } from './clanShipCrewNames';
+import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './acolyteProfilesV1';
+import { rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, isRareHuntCompanionV1 } from './rareHuntCompanionsV1';
+import { HISTORICAL_YOUNG_BLOODS_V1, historicalYoungBloodV1, historicalYoungBloodAppearanceV1,
+  historicalYoungBloodLoadoutV1, isHistoricalYoungBloodV1 } from './historicalYoungBloodsV1';
+import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, knownYoungBloodProfileV1,
+  knownYoungBloodAppearanceV1, knownYoungBloodLoadoutV1, isKnownYoungBloodV1 } from './knownYoungBloodCompanionsV1';
 
 /** Frozen at departure and carried into the actual hunt, including a skipped montage. */
 export interface PlanetInsertionPlan {
@@ -28,6 +34,24 @@ const FIELD_CREW = [
     invitation: 'Termine le circuit d’entraînement, recrute le vétéran à son poste puis installe son alcôve dans ce vaisseau.' },
   { id: 'lance-fendue', name: 'Lance-Fendue', role: 'Vétéran instructeur', color: '#c6ae87',
     invitation: 'Rapporte un relevé récent d’Oseris-IV, conviens du repli avec le vétéran puis installe son alcôve sur cette coque.' },
+  { id: 'cadet-sable', name: 'Saar-Kesh', role: 'Acolyte des pistes', color: '#b59a6a',
+    invitation: 'Accepte son appel de Serekh-9, réalise une nouvelle chasse, réussis ses trois épreuves et installe une alcôve de cadet sur cette coque.' },
+  { id: 'cadet-cendre', name: 'Vrakh-Sen', role: 'Acolyte du rempart', color: '#ae7868',
+    invitation: 'Accepte son appel de Cinder-12, réalise une nouvelle chasse, accomplis ses trois épreuves et installe une alcôve de cadet sur cette coque.' },
+  { id: 'serpent-vanguard', name: 'Sevrak', role: 'Vétéran du Serpent (création originale)', color: '#b3a079',
+    invitation: 'Atteins Elite, accomplis les dossiers de ruines et de canopée, accepte une nouvelle chasse de ruche puis l’accord personnel du Serpent.' },
+  { id: 'cinder-warden', name: 'Cendre-de-Fer', role: 'Veilleur original du confinement', color: '#a2a3a0',
+    invitation: 'Atteins Elite, remplis les dossiers de ruche et glace, puis mène sa contre-chasse sur Cinder-12 et installe son quartier.' },
+  ...KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile=>({
+    id:profile.id,name:profile.name,role:profile.discipline,color:'#aaa6a0',
+    invitation:'Termine ses chasses, les trois épreuves et l’alcôve. '+profile.sourceContinuity+
+      ' : recrue mémorielle originale ou allié invité de fan-game ; aucun personnage mort n’est ressuscité.',
+  })),
+  ...HISTORICAL_YOUNG_BLOODS_V1.map(person=>({
+    id:person.id,name:person.name,role:'Young Blood historique avant '+person.fateYear,color:'#aea38f',
+    invitation:'Contrat temporaire avant '+person.sourceContinuity+' ('+person.fateYear+
+      ') : chasse, trois décisions, alcôve et respect de son propre départ historique.',
+  })),
 ] as const;
 export const EXPEDITION_MEMBERS = [...TRIO_MEMBERS, ...FIELD_CREW] as const;
 export type ExpeditionMemberId = typeof EXPEDITION_MEMBERS[number]['id'];
@@ -42,11 +66,69 @@ export const EXPEDITION_SLOT_OFFSETS = [TRIO_INSERTION_OFFSETS.karhek, TRIO_INSE
 export const EXPEDITION_MEMBER_SIZE = Object.freeze({ width: 64, height: 112 });
 export const EXPEDITION_MEMBER_HEALTH: Readonly<Record<ExpeditionMemberId, number>> = Object.freeze({
   karhek: 100, saketh: 120, 'cold-trace': 90, 'ash-scar': 135, 'lance-fendue': 125,
+  'cadet-sable': 78, 'cadet-cendre': 92,
+  'serpent-vanguard': rareHuntCompanionProfileV1('serpent-vanguard')!.health,
+  'cinder-warden': rareHuntCompanionProfileV1('cinder-warden')!.health,
+  'avp-scar-memory': knownYoungBloodProfileV1('avp-scar-memory')!.health,
+  'avp-celtic-memory': knownYoungBloodProfileV1('avp-celtic-memory')!.health,
+  'avp-chopper-memory': knownYoungBloodProfileV1('avp-chopper-memory')!.health,
+  'phg-exalted-guest': knownYoungBloodProfileV1('phg-exalted-guest')!.health,
+  'avp-dark-guest': knownYoungBloodProfileV1('avp-dark-guest')!.health,
+  'avp-scar-pre2004': historicalYoungBloodV1('avp-scar-pre2004')!.health,
+  'avp-celtic-pre2004': historicalYoungBloodV1('avp-celtic-pre2004')!.health,
+  'avp-chopper-pre2004': historicalYoungBloodV1('avp-chopper-pre2004')!.health,
+  'pred-jungle-pre1987': historicalYoungBloodV1('pred-jungle-pre1987')!.health,
+  'pred2-city-pre1997': historicalYoungBloodV1('pred2-city-pre1997')!.health,
+  'pred-jungle-memory': knownYoungBloodProfileV1('pred-jungle-memory')!.health,
+  'pred2-city-memory': knownYoungBloodProfileV1('pred2-city-memory')!.health,
+  'avpr-wolf-pre2004': historicalYoungBloodV1('avpr-wolf-pre2004')!.health,
+  'pred-crucified-pre2010': historicalYoungBloodV1('pred-crucified-pre2010')!.health,
+  'pred-berserker-pre2010': historicalYoungBloodV1('pred-berserker-pre2010')!.health,
+  'pred-falconer-pre2010': historicalYoungBloodV1('pred-falconer-pre2010')!.health,
+  'pred-tracker-pre2010': historicalYoungBloodV1('pred-tracker-pre2010')!.health,
+  'pred-fugitive-pre2018': historicalYoungBloodV1('pred-fugitive-pre2018')!.health,
+  'pred-upgrade-pre2018': historicalYoungBloodV1('pred-upgrade-pre2018')!.health,
+  'avpr-wolf-memory': knownYoungBloodProfileV1('avpr-wolf-memory')!.health,
+  'pred-crucified-memory': knownYoungBloodProfileV1('pred-crucified-memory')!.health,
+  'pred-berserker-memory': knownYoungBloodProfileV1('pred-berserker-memory')!.health,
+  'pred-falconer-memory': knownYoungBloodProfileV1('pred-falconer-memory')!.health,
+  'pred-tracker-memory': knownYoungBloodProfileV1('pred-tracker-memory')!.health,
+  'pred-fugitive-memory': knownYoungBloodProfileV1('pred-fugitive-memory')!.health,
+  'pred-upgrade-memory': knownYoungBloodProfileV1('pred-upgrade-memory')!.health,
 });
 export const EXPEDITION_MEMBER_ATTACK: Readonly<Record<ExpeditionMemberId, { cooldown: number; damage: number }>> = Object.freeze({
   karhek: { cooldown: 1.55, damage: 9 }, saketh: { cooldown: 1.8, damage: 12 },
   'cold-trace': { cooldown: 1.3, damage: 8 }, 'ash-scar': { cooldown: 2.1, damage: 15 },
   'lance-fendue': { cooldown: 1.75, damage: 11 },
+  'cadet-sable': { cooldown: 2.15, damage: 5 }, 'cadet-cendre': { cooldown: 2.4, damage: 6 },
+  'serpent-vanguard': { ...rareHuntCompanionProfileV1('serpent-vanguard')!.attack },
+  'cinder-warden': { ...rareHuntCompanionProfileV1('cinder-warden')!.attack },
+  'avp-scar-memory': { ...knownYoungBloodProfileV1('avp-scar-memory')!.attack },
+  'avp-celtic-memory': { ...knownYoungBloodProfileV1('avp-celtic-memory')!.attack },
+  'avp-chopper-memory': { ...knownYoungBloodProfileV1('avp-chopper-memory')!.attack },
+  'phg-exalted-guest': { ...knownYoungBloodProfileV1('phg-exalted-guest')!.attack },
+  'avp-dark-guest': { ...knownYoungBloodProfileV1('avp-dark-guest')!.attack },
+  'avp-scar-pre2004': { ...historicalYoungBloodV1('avp-scar-pre2004')!.attack },
+  'avp-celtic-pre2004': { ...historicalYoungBloodV1('avp-celtic-pre2004')!.attack },
+  'avp-chopper-pre2004': { ...historicalYoungBloodV1('avp-chopper-pre2004')!.attack },
+  'pred-jungle-pre1987': { ...historicalYoungBloodV1('pred-jungle-pre1987')!.attack },
+  'pred2-city-pre1997': { ...historicalYoungBloodV1('pred2-city-pre1997')!.attack },
+  'pred-jungle-memory': { ...knownYoungBloodProfileV1('pred-jungle-memory')!.attack },
+  'pred2-city-memory': { ...knownYoungBloodProfileV1('pred2-city-memory')!.attack },
+  'avpr-wolf-pre2004': { ...historicalYoungBloodV1('avpr-wolf-pre2004')!.attack },
+  'pred-crucified-pre2010': { ...historicalYoungBloodV1('pred-crucified-pre2010')!.attack },
+  'pred-berserker-pre2010': { ...historicalYoungBloodV1('pred-berserker-pre2010')!.attack },
+  'pred-falconer-pre2010': { ...historicalYoungBloodV1('pred-falconer-pre2010')!.attack },
+  'pred-tracker-pre2010': { ...historicalYoungBloodV1('pred-tracker-pre2010')!.attack },
+  'pred-fugitive-pre2018': { ...historicalYoungBloodV1('pred-fugitive-pre2018')!.attack },
+  'pred-upgrade-pre2018': { ...historicalYoungBloodV1('pred-upgrade-pre2018')!.attack },
+  'avpr-wolf-memory': { ...knownYoungBloodProfileV1('avpr-wolf-memory')!.attack },
+  'pred-crucified-memory': { ...knownYoungBloodProfileV1('pred-crucified-memory')!.attack },
+  'pred-berserker-memory': { ...knownYoungBloodProfileV1('pred-berserker-memory')!.attack },
+  'pred-falconer-memory': { ...knownYoungBloodProfileV1('pred-falconer-memory')!.attack },
+  'pred-tracker-memory': { ...knownYoungBloodProfileV1('pred-tracker-memory')!.attack },
+  'pred-fugitive-memory': { ...knownYoungBloodProfileV1('pred-fugitive-memory')!.attack },
+  'pred-upgrade-memory': { ...knownYoungBloodProfileV1('pred-upgrade-memory')!.attack },
 });
 
 export function expeditionMemberIds(plan: Pick<PlanetInsertionPlan, 'team' | 'memberIds'>): readonly ExpeditionMemberId[] {
@@ -56,6 +138,10 @@ export const EXPEDITION_CARE_COST = Object.freeze({ recovering: 20, missing: 60 
 
 /** Original campaign characters use existing modular parts, never a named film likeness. */
 export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppearance {
+  if (isAcolyteCandidateV1(id)) return acolyteAppearanceV1(id);
+  if (isRareHuntCompanionV1(id)) return rareHuntAppearanceV1(id);
+  if (isKnownYoungBloodV1(id)) return knownYoungBloodAppearanceV1(id);
+  if (isHistoricalYoungBloodV1(id)) return historicalYoungBloodAppearanceV1(id);
   const tracker = id === 'karhek' || id === 'cold-trace';
   const instructor = id === 'lance-fendue';
   return { presetId: 'custom', bodyMorphId: instructor ? 'elder' : 'classic', headStyleId: 'legacy-clan',
@@ -67,6 +153,10 @@ export function expeditionMemberAppearance(id: ExpeditionMemberId): HunterAppear
 }
 
 export function expeditionMemberLoadout(id: ExpeditionMemberId): Loadout {
+  if (isAcolyteCandidateV1(id)) return acolyteLoadoutV1(id);
+  if (isRareHuntCompanionV1(id)) return rareHuntLoadoutV1(id);
+  if (isKnownYoungBloodV1(id)) return knownYoungBloodLoadoutV1(id);
+  if (isHistoricalYoungBloodV1(id)) return historicalYoungBloodLoadoutV1(id);
   const tracker = id === 'karhek' || id === 'cold-trace';
   return { armorId: tracker ? 'scout' : 'hunter', weaponIds: ['combistick', 'wristblades'],
     gearIds: tracker ? ['motion-sensor', 'audio-decoy'] : ['snare', 'motion-sensor'] };
@@ -166,7 +256,9 @@ export function recruitExpeditionMember(roster: ExpeditionRoster | null | undefi
   clan?: ClanShipOperationsState | null, residence?: CompanionResidenceState | null): ExpeditionRoster {
   if (!owner || !expeditionMember(id)) throw new TypeError('Recrutement de triade invalide.');
   if (isExpeditionCrewId(id)) {
-    const agreed = id === 'lance-fendue'
+    const authoredPilot = id === 'lance-fendue' || isAcolyteCandidateV1(id) ||
+      isRareHuntCompanionV1(id) || isKnownYoungBloodV1(id) || isHistoricalYoungBloodV1(id);
+    const agreed = authoredPilot
       ? residence?.ownerCreatedAt === owner && residence.contacts.some(contact => contact.id === id && contact.stage === 'recruited')
       : clan?.ownerCreatedAt === owner && clan.recruitedNpcIds.includes(id);
     if (!agreed) throw new TypeError('Recrutement de triade invalide.');
@@ -215,7 +307,8 @@ export function settleExpeditionOutcome(roster: ExpeditionRoster | null | undefi
   if (outcome.members.some(member => !record(member) || !selected.includes(member.id) ||
       !['extracted', 'left-behind'].includes(member.status) || !Number.isFinite(member.health) ||
       member.maxHealth !== EXPEDITION_MEMBER_HEALTH[member.id] ||
-      member.health < 0 || member.health > member.maxHealth || (member.status === 'extracted' && member.health === 0)) ||
+      member.health < 0 || member.health > member.maxHealth || (member.status === 'extracted' && member.health === 0 &&
+        !expectedRunId.startsWith('boarding-v6:'))) ||
       new Set(outcome.members.map(member => member.id)).size !== 2) return null;
   const matches = (actual: ExpeditionMemberId[], expected: ExpeditionMemberId[]) => actual.length === expected.length &&
     new Set(actual).size === actual.length && actual.every(id => expected.includes(id));

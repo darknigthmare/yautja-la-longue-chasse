@@ -128,7 +128,344 @@ export const WEAPONS: readonly WeaponDefinition[] = [
     unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" },
     upgradeCosts: [200, 450],
   },
+  // Functional families for produced weapons. Values are La Longue Chasse game balance.
+  {
+    "id": "polearm",
+    "name": "Arme d’hast",
+    "shortName": "Hast",
+    "description": "Lances et bâtons maniés à deux mains. Profil de mêlée sans lancer ni déploiement télescopique imposé.",
+    "role": "Allonge et balayage",
+    "attackType": "melee",
+    "weight": 2,
+    "honorPower": 1,
+    "damage": 30,
+    "heavyDamage": 62,
+    "cooldownMs": 480,
+    "rangePx": 160,
+    "projectileSpeedPx": 0,
+    "staminaCost": 12,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#ccb68d",
+    "unlock": {
+      "minimumHonor": 0,
+      "requiredMissionId": null
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "sword",
+    "name": "Épée de chasse",
+    "shortName": "Épée",
+    "description": "Lames portées en main, dont katana et épées de champion. Enchaînements distincts des lames de poignet.",
+    "role": "Mêlée à la lame",
+    "attackType": "melee",
+    "weight": 2,
+    "honorPower": 1,
+    "damage": 29,
+    "heavyDamage": 64,
+    "cooldownMs": 360,
+    "rangePx": 124,
+    "projectileSpeedPx": 0,
+    "staminaCost": 10,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#d1dce3",
+    "unlock": {
+      "minimumHonor": 0,
+      "requiredMissionId": null
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "heavy-melee",
+    "name": "Arme lourde de mêlée",
+    "shortName": "Arme lourde",
+    "description": "Hache ou maul : frappe lente, forte dépense d’endurance et balayage de plusieurs adversaires.",
+    "role": "Impact lourd et contrôle rapproché",
+    "attackType": "melee",
+    "weight": 3,
+    "honorPower": 2,
+    "damage": 42,
+    "heavyDamage": 92,
+    "cooldownMs": 700,
+    "rangePx": 138,
+    "projectileSpeedPx": 0,
+    "staminaCost": 17,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#bfafa0",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "rifle",
+    "name": "Fusil",
+    "shortName": "Fusil",
+    "description": "Arme à feu tenue en main. Tir direct sans charge, munitions limitées et forte signature sonore.",
+    "role": "Tir rapide balistique",
+    "attackType": "ranged",
+    "weight": 3,
+    "honorPower": 3,
+    "damage": 24,
+    "heavyDamage": 24,
+    "cooldownMs": 190,
+    "rangePx": 1050,
+    "projectileSpeedPx": 1400,
+    "staminaCost": 0,
+    "energyCost": 0,
+    "ammo": 24,
+    "color": "#f3cb7c",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "energy-rifle",
+    "name": "Arme énergétique portée",
+    "shortName": "Énergie",
+    "description": "Arme énergétique tenue en main. Charge coûteuse et impact de zone ; la visée reste liée à la prise de main.",
+    "role": "Tir énergétique chargé",
+    "attackType": "ranged",
+    "weight": 3,
+    "honorPower": 3,
+    "damage": 48,
+    "heavyDamage": 105,
+    "cooldownMs": 820,
+    "rangePx": 900,
+    "projectileSpeedPx": 900,
+    "staminaCost": 0,
+    "energyCost": 28,
+    "ammo": null,
+    "color": "#8ad6ff",
+    "unlock": {
+      "minimumHonor": 500,
+      "requiredMissionId": "ice-cryostalker"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "spear-gun",
+    "name": "Lance-harpons",
+    "shortName": "Harpons",
+    "description": "Lance-projectiles cinétiques, distinct d’un arc et d’un canon plasma. Les projectiles peuvent être récupérés.",
+    "role": "Tir tendu à munitions récupérables",
+    "attackType": "ranged",
+    "weight": 2,
+    "honorPower": 2,
+    "damage": 38,
+    "heavyDamage": 38,
+    "cooldownMs": 680,
+    "rangePx": 1000,
+    "projectileSpeedPx": 1250,
+    "staminaCost": 2,
+    "energyCost": 0,
+    "ammo": 8,
+    "color": "#bdd2ce",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "shuriken",
+    "name": "Shuriken",
+    "shortName": "Shuriken",
+    "description": "Lame de lancer à trajectoire directe. Traverse deux cibles au maximum et se récupère au sol sans guidage à distance.",
+    "role": "Lancer précis et récupération",
+    "attackType": "ranged",
+    "weight": 1,
+    "honorPower": 2,
+    "damage": 38,
+    "heavyDamage": 38,
+    "cooldownMs": 500,
+    "rangePx": 650,
+    "projectileSpeedPx": 880,
+    "staminaCost": 7,
+    "energyCost": 0,
+    "ammo": 4,
+    "color": "#cbd8cb",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "hook",
+    "name": "Crochet de chasse",
+    "shortName": "Crochet",
+    "description": "Outil courbe manié en mêlée. Sa prise courte favorise les frappes rapprochées sur une seule cible.",
+    "role": "Mêlée courte au crochet",
+    "attackType": "melee",
+    "weight": 1,
+    "honorPower": 1,
+    "damage": 26,
+    "heavyDamage": 54,
+    "cooldownMs": 380,
+    "rangePx": 110,
+    "projectileSpeedPx": 0,
+    "staminaCost": 9,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#d4c7a1",
+    "unlock": {
+      "minimumHonor": 0,
+      "requiredMissionId": null
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "grappling-hook",
+    "name": "Grappin",
+    "shortName": "Grappin",
+    "description": "Projectile relié par câble. Le profil de jeu entrave brièvement la cible et rappelle le grappin après le tir.",
+    "role": "Accrochage et contrôle à distance",
+    "attackType": "ranged",
+    "weight": 2,
+    "honorPower": 2,
+    "damage": 14,
+    "heavyDamage": 14,
+    "cooldownMs": 900,
+    "rangePx": 430,
+    "projectileSpeedPx": 880,
+    "staminaCost": 7,
+    "energyCost": 0,
+    "ammo": 1,
+    "color": "#b6d6d3",
+    "unlock": {
+      "minimumHonor": 500,
+      "requiredMissionId": "ice-cryostalker"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    "id": "whip",
+    "name": "Fouet de chasse",
+    "shortName": "Fouet",
+    "description": "Arme souple à longue allonge. Le claquement freine brièvement la cible touchée, sans tir de projectile.",
+    "role": "Mêlée souple et entrave brève",
+    "attackType": "melee",
+    "weight": 2,
+    "honorPower": 2,
+    "damage": 24,
+    "heavyDamage": 46,
+    "cooldownMs": 480,
+    "rangePx": 190,
+    "projectileSpeedPx": 0,
+    "staminaCost": 11,
+    "energyCost": 0,
+    "ammo": null,
+    "color": "#a6bfbc",
+    "unlock": {
+      "minimumHonor": 225,
+      "requiredMissionId": "jungle-vey"
+    },
+    "upgradeCosts": [
+      200,
+      450
+    ]
+  },
+  {
+    id: "wrist-cannon",
+    name: "Canon de poignet",
+    shortName: "Canon au poignet",
+    description: "Module énergétique fixé à l’avant-bras. Un tir par pression, visée libre depuis le canon et consommation de l’énergie du chasseur.",
+    role: "Tir énergétique depuis le poignet",
+    attackType: "ranged",
+    weight: 2,
+    honorPower: 2,
+    damage: 40,
+    heavyDamage: 40,
+    cooldownMs: 850,
+    rangePx: 800,
+    projectileSpeedPx: 1020,
+    staminaCost: 0,
+    energyCost: 12,
+    ammo: null,
+    color: "#d79366",
+    unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" },
+    upgradeCosts: [200, 450],
+  },
+  {
+    id: "wrist-gauntlet", name: "Gantelet actif", shortName: "Gantelet",
+    description: "Un module de poignet indépendant. Le modèle sélectionné définit son action : repérage ciblé ou onde sonique.",
+    role: "Action de poignet et contrôle", attackType: "ranged", weight: 1, honorPower: 1,
+    damage: 18, heavyDamage: 18, cooldownMs: 1800, rangePx: 310, projectileSpeedPx: 0,
+    staminaCost: 0, energyCost: 14, ammo: null, color: "#76cbe0",
+    unlock: { minimumHonor: 225, requiredMissionId: "jungle-vey" }, upgradeCosts: [200, 450],
+  },
+  {
+    id: "wrist-shield", name: "Bouclier de poignet", shortName: "Bouclier",
+    description: "Garde frontale déployable. Absorbe les impacts contre de l’énergie et se replie lorsque la réserve est épuisée.",
+    role: "Protection directionnelle", attackType: "ranged", weight: 2, honorPower: 1,
+    damage: 0, heavyDamage: 0, cooldownMs: 650, rangePx: 0, projectileSpeedPx: 0,
+    staminaCost: 5, energyCost: 4, ammo: null, color: "#a4b8af",
+    unlock: { minimumHonor: 225, requiredMissionId: "jungle-vey" }, upgradeCosts: [200, 450],
+  },
+  {
+    id: "articulated-arm", name: "Bras articulé de canon", shortName: "Stabilisateur",
+    description: "Support indépendant équipé avec le canon d’épaule. Son activation stabilise la visée pendant huit secondes ; il ne tire aucun projectile.",
+    role: "Support de visée pour le plasmacaster", attackType: "ranged", weight: 1, honorPower: 1,
+    damage: 0, heavyDamage: 0, cooldownMs: 700, rangePx: 0, projectileSpeedPx: 0,
+    staminaCost: 0, energyCost: 3, ammo: null, color: "#b0c7ca",
+    unlock: { minimumHonor: 225, requiredMissionId: "jungle-vey" }, upgradeCosts: [200, 450],
+  },
+  {
+    id: "recon-drone", name: "Drone de reconnaissance", shortName: "Drone",
+    description: "Équipe Falconer, un drone jetable de Witch ou un éclaireur animal du clan. Donne des ordres de suivi, d’observation, de patrouille et de rappel ; les repères conservent uniquement la dernière position observée.",
+    role: "Reconnaissance volante", attackType: "ranged", weight: 1, honorPower: 1,
+    damage: 0, heavyDamage: 0, cooldownMs: 7600, rangePx: 420, projectileSpeedPx: 0,
+    staminaCost: 0, energyCost: 18, ammo: null, color: "#87dec8",
+    unlock: { minimumHonor: 225, requiredMissionId: "jungle-vey" }, upgradeCosts: [200, 450],
+  },
 ];
+
+/** Added functional families use game-design tuning, not canonical technical specifications. */
+export const PRODUCED_WEAPON_FAMILY_IDS = ["polearm","sword","heavy-melee","rifle","energy-rifle","spear-gun","shuriken","hook","grappling-hook","whip","wrist-cannon","wrist-gauntlet","wrist-shield","articulated-arm","recon-drone"] as const satisfies readonly WeaponId[];
+
+/** Simulation prepared, but not unlockable/equippable until native artwork is delivered. */
+export const PREPARED_WEAPONS: readonly WeaponDefinition[] = [{
+  id: "laser-mine", name: "Mine laser de Wolf", shortName: "Mine laser",
+  description: "Mine ancrée aux surfaces, reliée aux autres mines par des faisceaux de contact. Visuel en attente : absente de l’armurerie jouable.",
+  role: "Réseau laser de contrôle du terrain", attackType: "ranged", weight: 2, honorPower: 2,
+  damage: 22, heavyDamage: 22, cooldownMs: 900, rangePx: 480, projectileSpeedPx: 500,
+  staminaCost: 0, energyCost: 5, ammo: 5, color: "#f74b43",
+  unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" }, upgradeCosts: [200, 450],
+}];
 
 export const GEAR: readonly GearDefinition[] = [
   {
@@ -184,6 +521,24 @@ export const GEAR: readonly GearDefinition[] = [
     durationSeconds: 5,
     rangePx: 86,
     color: "#f09d4f",
+    unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" },
+    upgradeCosts: [150, 350],
+  },
+  {
+    id: "wolf-trace-syringe",
+    name: "Seringue de traçage de Wolf",
+    description: "Prélève une trace fraîche au contact, puis calibre le biomask sur sa signature pendant 45 secondes. Les traces visibles sont mémorisées six secondes ; aucun suivi automatique à travers les murs.",
+    role: "Prélèvement et lecture de pistes",
+    weight: 1, charges: 3, durationSeconds: 45, rangePx: 86, color: "#70d6d5",
+    unlock: { minimumHonor: 225, requiredMissionId: "jungle-vey" },
+    upgradeCosts: [150, 350],
+  },
+  {
+    id: "wolf-cleaner",
+    name: "Liquide dissolvant de Wolf",
+    description: "Traite les traces ou les restes accessibles en 1,8 seconde. Un obstacle ou une interruption annule le geste ; un corps lié à un objectif ou à un trophée non traité reste protégé.",
+    role: "Nettoyage des traces de chasse",
+    weight: 1, charges: 2, durationSeconds: 1.8, rangePx: 86, color: "#66b8eb",
     unlock: { minimumHonor: 500, requiredMissionId: "ice-cryostalker" },
     upgradeCosts: [150, 350],
   },
@@ -479,7 +834,7 @@ function expansionMission(spec: ExpansionMissionSpec): MissionDefinition {
         id: `${spec.id}-restraint`,
         label: "Force mesurée",
         description:
-          "N'emploie pas de tir plasma contre la petite faune endémique.",
+          "Pour cette sortie, le clan réserve le plasma à la proie dominante. Affronte la petite faune avec tes autres armes.",
         kind: "weapon-restraint",
         condition: "no-plasma-on-regular-prey",
         bonus: 20,
@@ -487,8 +842,8 @@ function expansionMission(spec: ExpansionMissionSpec): MissionDefinition {
       },
       {
         id: `${spec.id}-survive`,
-        label: "Chasseur inébranlable",
-        description: "Termine la chasse sans déclencher le Second Wind.",
+        label: "Maîtrise de l’endurance",
+        description: "Le clan accorde ce bonus si tu termines sans déclencher le Second Wind. Les soins ordinaires restent permis.",
         kind: "no-second-wind",
         condition: "no-second-wind",
         bonus: 20,
@@ -664,7 +1019,7 @@ export const MISSIONS: readonly MissionDefinition[] = [
         id: "restrained-caster",
         label: "Puissance mesurée",
         description:
-          "N'utilise pas de tir plasma contre les soldats ordinaires.",
+          "Consigne de cette chasse : réserve le plasma à Vey et combats les soldats ordinaires avec tes autres armes.",
         kind: "weapon-restraint",
         condition: "no-plasma-on-regular-prey",
         bonus: 15,
@@ -773,8 +1128,8 @@ export const MISSIONS: readonly MissionDefinition[] = [
           label: "Guerrière acculée",
           startsAtHealthRatio: 0.3,
           behavior:
-            "À court de munitions, Vey accepte le combat rapproché et expose ses défenses après chaque charge.",
-          hazard: "Rompre le duel avec un tir lourd réduit l'honneur.",
+            "À court de munitions, Vey se rapproche avec son couteau et expose ses défenses après chaque attaque.",
+          hazard: "Son couteau reste dangereux ; exploite l’ouverture qui suit son attaque.",
           speedMultiplier: 1.18,
           damageMultiplier: 1.2,
         },
@@ -894,8 +1249,8 @@ export const MISSIONS: readonly MissionDefinition[] = [
       },
       {
         id: "no-second-wind-ice",
-        label: "Chasseur inébranlable",
-        description: "Termine sans déclencher le Second Wind.",
+        label: "Maîtrise de l’endurance",
+        description: "Bonus de cette épreuve si tu termines sans déclencher le Second Wind. Les soins ordinaires restent permis.",
         kind: "no-second-wind",
         condition: "no-second-wind",
         bonus: 15,
@@ -1610,13 +1965,13 @@ export const CODEX_ENTRIES: readonly CodexEntryDefinition[] = [
     id: "yautja-honor",
     category: "tradition",
     title: "Valeur de la proie",
-    text: "Une proie observée, dangereuse et affrontée avec une force mesurée rapporte davantage d'honneur.",
+    text: "Notre clan apprécie le danger de la proie, l’observation et les moyens employés. Une chasse, un duel convenu et une récupération confiée n’engagent pas le chasseur de la même façon.",
   },
   {
     id: "biomask",
     category: "technology",
     title: "Biomask",
-    text: "Le masque analyse chaleur, activité bioélectrique et technologie. Ses modes partagent l'énergie du chasseur.",
+    text: "Le masque analyse chaleur, activité bioélectrique et technologie. Ses relevés aident à suivre une cible ; ils ne révèlent ni son intention ni un verdict du clan. Ses modes partagent l’énergie du chasseur.",
   },
   {
     id: "cloaking-device",
@@ -1658,7 +2013,7 @@ export const CODEX_ENTRIES: readonly CodexEntryDefinition[] = [
     id: "bad-blood",
     category: "prey",
     title: "Bad Blood",
-    text: "Un Paria qui vole trophées et technologie. Le combattre est un jugement du clan, pas une chasse ordinaire.",
+    text: "Le Paria de Cinder-12 détourne les trophées et la technologie de chasseurs disparus pour attirer de nouvelles victimes. Le clan t’envoie retrouver leurs marques et interrompre sa purge.",
   },
   {
     id: "naraka-swamp",
@@ -1728,7 +2083,7 @@ function indexById<T extends { id: string }>(
   return Object.fromEntries(items.map((item) => [item.id, item]));
 }
 
-export const WEAPON_BY_ID = indexById(WEAPONS) as Record<
+export const WEAPON_BY_ID = indexById([...WEAPONS, ...PREPARED_WEAPONS]) as Record<
   WeaponId,
   WeaponDefinition
 >;

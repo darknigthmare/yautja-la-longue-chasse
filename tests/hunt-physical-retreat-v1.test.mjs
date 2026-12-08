@@ -64,7 +64,8 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
   const built = await build({
     stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") +
       '\nexport { makeGameState, orderHuntRetreatV1, resultFor, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint };\n' +
-      'export { defaultSave } from "./save";\nexport { MISSION_BY_ID } from "./data";',
+      'export const parseTestJson = text => JSON.parse(text);\n' +
+      'export { defaultSave } from "./save";\nexport { MISSION_BY_ID } from "./data";\nexport { createShipBoardingV1 } from "./systems/shipBoardingV1";\nexport { prepareBoardingReturnV2 } from "./systems/shipBoardingResolutionV2";\nexport { freeBoardingCaptiveV10 } from "./systems/shipBoardingCaptivesV10";',
       resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), sourcefile: fileURLToPath(url), loader: "tsx" },
     bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic",
     loader: { ".module.css": "empty" }, external: ["react", "react/jsx-runtime", "react-dom"], logLevel: "silent",
@@ -75,6 +76,102 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
   const save = r.defaultSave("2026-12-07T18:00:00.000Z");
   const mission = r.MISSION_BY_ID["jungle-vey"];
   const state = r.makeGameState(mission, save.loadout, save.inventory, "hunter", save.appearance, false, false, 777, save.exploration);
+  // SYS-19: this host is physically aboard an enemy hull, not on a planet.
+  // The planet extraction must never materialize a dropship inside its decks.
+  const boardingState = { ...state, customLevel: { id: "ship-boarding-attack-rodeur-epine-2a" } };
+  const boardingRefusal = r.orderHuntRetreatV1(boardingState);
+  assert.match(boardingRefusal, /coursives|sas d'amarrage/i);
+  assert.equal(boardingState.dropShip, null, "enemy boarding has no planetary transport");
+  assert.notEqual(boardingState.phase, "extraction");
+  assert.equal(boardingState.retreatRequestedV1, state.retreatRequestedV1);
+  // V6: the same REAL HuntCanvas can place recruited Yautja bodies at the
+  // entry airlock without adding off-world patrols or an extra dropship.
+  const realHull = r.createShipBoardingV1({
+    direction:"attack",shipClassId:"rodeur-epine",seed:27,
+    enemyName:"Rôdeur Épine",approach:"stealth",
+  });
+  assert.deepEqual(Array.from(realHull.errors),[]);
+  const runId="boarding-v6:voyage-v159-4:epine-ronce-grise";
+  // The actual decoder rejects foreign prototypes. Materialize the JSON plan
+  // in the game's VM just as JSON.parse creates it in the browser's realm.
+  const triad=r.parseTestJson('{"version":1,"method":"ship","team":"triad","memberIds":["karhek","saketh"]}');
+  const realBoarded=r.makeGameState(realHull.mission,save.loadout,save.inventory,
+    "hunter",save.appearance,false,false,realHull.encounterRun,
+    save.exploration,triad,runId,undefined,realHull.level);
+  assert.deepEqual(Array.from(realBoarded.insertion.companions,x=>x.id),["karhek","saketh"]);
+  assert.deepEqual(Array.from(realBoarded.insertion.patrolIds),[],
+    "no enemy wave should be imported from planetary insertion");
+  assert.equal(realBoarded.dropShip,null);
+  assert.equal(realBoarded.insertion.companions[0].status,"active");
+  const witnessed=r.resultFor(realBoarded,realHull.mission,"hunter","abandoned");
+  assert.equal(witnessed.boardingCrewWitnessV6.runId,runId);
+  assert.deepEqual(Array.from(witnessed.boardingCrewWitnessV6.plan.memberIds),["karhek","saketh"],
+    "the default pair must remain explicitly identified even if insertion normalization omits it");
+  assert.equal(witnessed.boardingCrewWitnessV6.members.length,2);
+  assert.ok(witnessed.boardingCrewWitnessV6.members.every(x=>x.health>0&&x.x>0));
+  assert.equal(witnessed.boardingWorldGeometryV7.width,realHull.level.world.width);
+  assert.equal(witnessed.boardingWorldGeometryV7.floorY,realHull.level.world.floorY);
+  assert.deepEqual(Array.from(witnessed.boardingWorldGeometryV7.platforms,x=>x.id),
+    Array.from(realHull.level.world.platforms,x=>x.id));
+  assert.deepEqual(Array.from(witnessed.boardingWorldGeometryV7.climbables,x=>x.id),
+    Array.from(realHull.level.world.climbables,x=>x.id));
+  assert.deepEqual(Array.from(witnessed.boardingWorldGeometryV7.hazards,x=>x.id),
+    Array.from(realHull.level.world.hazards,x=>x.id));
+  assert.equal(witnessed.boardingWorldGeometryV7.player.width,realBoarded.player.width);
+  assert.equal(witnessed.boardingWorldGeometryV7.player.y,realBoarded.player.y);
+  for(const survivor of witnessed.boardingHostilesV3 ?? []){
+    const original=realBoarded.enemies.find(enemy=>enemy.id===survivor.id);
+    assert.ok(original&&original.active&&original.alive&&original.health>0);
+    assert.equal(survivor.yV9,original.y+original.height/2,
+      "hostile altitude must be observed, never generated on the return");
+    assert.equal(survivor.heightV9,original.height);
+  }
+  const physicallyReturned=r.prepareBoardingReturnV2(
+    realHull.briefing.decks,27,"stealth",witnessed.boardingHostileAlertsV2,
+    witnessed.boardingExitVitalsV2,witnessed.boardingHostilesV3,
+    witnessed.boardingExitPositionV3,100,witnessed.boardingWorldHazardsV5,
+    witnessed.boardingHazardElapsedV5,witnessed.boardingCrewWitnessV6,
+    witnessed.boardingWorldGeometryV7);
+  assert.equal(physicallyReturned.crewV6.length,2);
+  assert.ok(physicallyReturned.crewV6.every(actor=>actor.physicalBodyV8),
+    "real companions must each have a native 2D collision body on the way back");
+  assert.deepEqual(Array.from(physicallyReturned.crewV6,actor=>actor.id),
+    ["karhek","saketh"]);
+  for(let i=0;i<2;i++){
+    const source=witnessed.boardingCrewWitnessV6.members[i];
+    const actor=physicallyReturned.crewV6[i];
+    assert.equal(actor.at,realHull.level.world.width-source.x);
+    assert.equal(actor.physicalBodyV8.y,source.y-actor.physicalBodyV8.height/2);
+    assert.equal(actor.physicalBodyV8.x+actor.physicalBodyV8.width/2,actor.at);
+    assert.equal(actor.health,source.health);
+  }
+  // V10: original non-combatants are really spawned in the outgoing
+  // HuntCanvas, not created after winning by interpreting a ship label.
+  const authoredBarge=Array.from({length:64},(_,i)=>r.createShipBoardingV1({
+    direction:"attack",shipClassId:"barge-ecorcheuse",
+    seed:i+1,approach:"stealth",
+  })).find(ship=>ship.errors.length===0&&ship.captivesV10.length===1);
+  assert.ok(authoredBarge,"an actual authored cargo bay contains the captive");
+  const bargeRun=r.makeGameState(authoredBarge.mission,save.loadout,
+    save.inventory,"hunter",save.appearance,false,false,
+    authoredBarge.encounterRun,save.exploration,
+    undefined,undefined,undefined,authoredBarge.level,
+    undefined,authoredBarge.captivesV10);
+  assert.equal(bargeRun.boardingCaptivesV10.length,1);
+  assert.equal(bargeRun.boardingCaptivesV10[0].status,"restrained");
+  const actor=bargeRun.boardingCaptivesV10[0];
+  const savedWitness=r.resultFor(bargeRun,authoredBarge.mission,"hunter","abandoned");
+  assert.equal(savedWitness.boardingCaptivesWitnessV10.actors[0].id,actor.id);
+  assert.equal(savedWitness.boardingCaptivesWitnessV10.actors[0].status,"restrained");
+  bargeRun.player.x=actor.x;bargeRun.player.y=bargeRun.world.floorY-bargeRun.player.height;
+  assert.equal(r.freeBoardingCaptiveV10(bargeRun.boardingCaptivesV10,
+    bargeRun.player,bargeRun.world),actor.id);
+  assert.equal(bargeRun.boardingCaptivesV10[0].status,"freed");
+  const freedWitness=r.resultFor(bargeRun,authoredBarge.mission,"hunter","abandoned");
+  assert.equal(freedWitness.boardingCaptivesWitnessV10.actors[0].status,"freed");
+  const prisonerCheckpoint=r.captureCheckpoint(bargeRun,"resume");
+  assert.equal(prisonerCheckpoint.boardingCaptivesV10[0].status,"freed");
+  // SYS-01 keeps the real, original physical extraction for a planetary hunt.
   assert.equal(r.orderHuntRetreatV1(state), null);
   assert.equal(state.phase, "extraction");
   assert.equal(state.trophyCarried, false);

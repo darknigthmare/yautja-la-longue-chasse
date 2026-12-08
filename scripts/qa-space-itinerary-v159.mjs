@@ -8,7 +8,7 @@ import {chromium} from 'playwright-core';
 import {homeworldSceneSsrV78} from '../tests/helpers/homeworld-scene-ssr-v78.mjs';
 import {playShipAcquisitionV161} from '../tests/helpers/ship-receipt-v161.mjs';
 
-const app = await build({
+const app = await build({external:['/game/*'],
   stdin: {
     loader: 'tsx', sourcefile: 'space-itinerary-v159.fixture.tsx', resolveDir: process.cwd(),
     contents: `

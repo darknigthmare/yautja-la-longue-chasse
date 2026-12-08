@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "baseCommit": "f00bf1bae2ece08ede1d08aafee3474b5228ea6b",
+  "guidesRead": [
+    "AGENTS.md",
+    "docs/GAMEDEV_AGENT_GUIDE.md",
+    "create-game-assets at 19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "custom-engines at 19d93f97c9c1ea0f8b306e77aa81e0d3e352d3e9",
+    "imagegen SKILL.md",
+    "node_modules/next/dist/docs/01-app/01-getting-started/12-images.md"
+  ],
+  "sources": [
+    {
+      "id": "lot14-neca-bad-blood-deluxe-2014-sword",
+      "targetModel": "bad-blood-deluxe-sword-neca",
+      "labelFr": "Bad Blood — épée Deluxe NECA",
+      "publisher": "NECA",
+      "sourceKind": "manufacturer-primary-product-photo",
+      "pageUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-bad-blood-deluxe-7-scale-action-figure",
+      "imageUrl": "https://necaonline.com/wp-content/uploads/2014/04/1300-Bad_Blood_01.jpg",
+      "localInspectionPath": "/tmp/lot14-arsenal/1300-Bad_Blood_01.jpg",
+      "dimensions": [
+        1040,
+        1300
+      ],
+      "bytes": 364277,
+      "sha256": "c81956dce5153d3b0c61273c96670739c26b9d63eae2e970e2bd5b4e268669fd",
+      "inspectedBeforeGeneration": true,
+      "sourcePixelsModified": false,
+      "edition": "NECA Deluxe 2014; not the revised Ultimate 2018 paint variant",
+      "fullSilhouetteVisible": true,
+      "hiddenGeometryInventedAsValidated": false,
+      "sourceImageRole": "Primary visible side and whole silhouette; unobserved reverse is not produced."
+    },
+    {
+      "id": "lot14-neca-bad-blood-ultimate-2018-spear",
+      "targetModel": "bad-blood-ultimate-spear-neca",
+      "labelFr": "Bad Blood — lance Ultimate NECA",
+      "publisher": "NECA",
+      "sourceKind": "manufacturer-primary-product-photo",
+      "pageUrl": "https://necaonline.com/2018/02/predator-7-scale-action-figures-ultimate-bad-blood-vs-enforcer-2-pack/",
+      "imageUrl": "https://eadn-wc04-13179453.nxedge.io/wp-content/uploads/2018/02/Bad-Blood-Enforcer-2-pack.jpg",
+      "localInspectionPath": "/tmp/lot14-arsenal/Bad-Blood-Enforcer-2-pack.jpg",
+      "dimensions": [
+        1300,
+        1041
+      ],
+      "bytes": 524862,
+      "sha256": "de738cfd4333a56718fb443a045c92784f8e5bfa78a01ebef30ecca921575c1f",
+      "inspectedBeforeGeneration": true,
+      "sourcePixelsModified": false,
+      "edition": "NECA Ultimate two-pack 2018; far-left Bad Blood accessory, not Enforcer telescoping spear",
+      "fullSilhouetteVisible": true,
+      "hiddenGeometryInventedAsValidated": false,
+      "sourceImageRole": "Primary visible side and whole silhouette; unobserved reverse is not produced."
+    }
+  ],
+  "supportingSources": [
+    {
+      "pageUrl": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-predator-bad-blood-deluxe-7-scale-action-figure",
+      "imageUrl": "https://necaonline.com/wp-content/uploads/2014/08/Bad_Blood3.jpg",
+      "localInspectionPath": "/tmp/lot14-arsenal/Bad_Blood3.jpg",
+      "role": "Shows the Deluxe sword held on the same visible side; not used to invent hidden grip geometry.",
+      "sha256": "7faa8526610136fb67c3b45e874f05d55950afee6d0636712a617b3862c03f64"
+    }
+  ],
+  "sourceRetrievalNotes": [
+    "Official NECA article was readable through web retrieval.",
+    "The legacy necaonline.com Ultimate product page returned an internal error through web retrieval but was read successfully over public HTTPS; image URLs came from that actual HTML.",
+    "Source photographs were inspected complete, without cropping or software image transformations."
+  ],
+  "alternativesNotGenerated": [
+    {
+      "candidate": "PHG Elder Sword / Yautja Bow",
+      "reason": "No complete primary production view was established during the bounded lookup; no generation attempted."
+    },
+    {
+      "candidate": "Enforcer Ultimate spear",
+      "reason": "Packout shows a separate silver telescoping combistick; it was not treated as a new simple recolour of the Bad Blood spear or generated in this lot."
+    }
+  ],
+  "referenceIdPolicy": "lot14-neca-* IDs are explicit new production source records in this lot, not invented historical V181/V182 registry entries.",
+  "artStatus": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "humanArtValidated": false
+}

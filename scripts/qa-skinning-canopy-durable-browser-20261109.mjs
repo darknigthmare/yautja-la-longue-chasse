@@ -65,6 +65,9 @@ const storageKey=mod.exports.SAVE_STORAGE_KEY;
 const route=mod.exports.GALAXY_NAVIGATION.sectors.flatMap(sector=>sector.systems.flatMap(system=>system.bodies.flatMap(body=>body.missions.map(mission=>({sector,system,body,mission}))))).find(item=>item.mission.id==='jungle-vey');
 assert.ok(route);
 const bundle=await build({absWorkingDir:root,entryPoints:['tests/browser/skinning-canopy-durable-20261109.fixture.jsx'],bundle:true,write:false,format:'iife',platform:'browser',jsx:'automatic',outfile:'fixture.js',metafile:true,logLevel:'silent',external:['/game/*'],define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'native-gameclient-with-declared-observers',setup(builder){
+  // Bind the lowercase catalogue explicitly: esbuild can otherwise choose the
+  // component with the same basename and a different case before its .ts file.
+  builder.onResolve({filter:/^\.\/biomaskEditions$/},args=>path.dirname(args.importer)===path.join(root,'app/game')?{path:path.join(root,'app/game/biomaskEditions.ts')}:undefined);
   builder.onLoad({filter:/\/app\/globals\.css$/},async args=>({loader:'css',resolveDir:path.dirname(args.path),contents:(await postcss([tailwind({base:root})]).process(await readFile(args.path,'utf8'),{from:args.path})).css}));
   builder.onLoad({filter:/\/HuntCanvas\.tsx$/},()=>({loader:'tsx',resolveDir:path.join(root,'app/game'),contents:instrumentedSource}));
 }}]});

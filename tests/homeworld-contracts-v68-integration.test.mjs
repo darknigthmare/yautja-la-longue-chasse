@@ -9,11 +9,13 @@ import { homeworldInteriorPointFixture } from './helpers/homeworld-interior-poin
 const bundle = await build({ stdin: { contents: `
 export * from './app/game/systems/homeworld';
 export * from './app/game/systems/homeworldWorldV77';
+export * from './app/game/systems/homeworldSkiffProofW3S09';
 export * from './app/game/systems/homeworldInteriorsV64';
 export * from './app/game/systems/homeworldContractsV68';
 export * from './app/game/systems/minorArcsV160';
 export { tribunalAccessV147, tribunalBlocksChroniclePromotionV147 } from './app/game/systems/honorTribunalV147';
 export { getChronicleRank } from './app/game/systems/clanChronicle';
+export { confirmedMainlineYearV1 } from './app/game/systems/galacticChronologyV1';
 export { emptyResidenceV149, houseV149, isFutureResidenceV149, normalizeResidenceV149, recordResidenceFieldEventV149 } from './app/game/systems/residenceV149';
 export { emptyResidenceLifeV150, guestsInSceneV150, isFutureResidenceLifeV150, normalizeResidenceLifeV150, settleResidenceLifeV150 } from './app/game/systems/residenceLifeV150';
 export * from './app/game/systems/homeworldRegionsV68';
@@ -23,6 +25,25 @@ export {createNurseryCampaign} from './app/game/systems/nurseryCampaign';
 export * from './app/game/save';
 `, resolveDir: process.cwd() }, bundle: true, write: false, format: 'esm', platform: 'node', logLevel: 'silent' });
 const api = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
+// Declared dock-start unit fixture: run the unchanged twelve-second vessel motor.
+// This produces its one-use identity proof; it does not claim a walked approach.
+function completedSkiffArrival(save) {
+  const dock = api.HOMEWORLD_REGIONAL_DOCKS_V77.find(value => value.kind === 'skiff');
+  assert(dock); let actor = { ...api.createHomeworldWorldActorV77(), ...dock.point };
+  const access = api.canEnterHomeworldRegionV68(save, 'thermal-caves');assert.equal(access.allowed,true);
+  let ride = api.beginHomeworldSkiffV77(dock.levelId, actor, access.allowed), arrival;
+  assert(ride, 'The fixture feet must stand on the real walkable skiff deck');
+  for (let frame = 0; frame < Math.ceil(dock.duration * 60) + 2 && ride; frame++) {
+    const next = api.stepHomeworldSkiffV77(ride, actor, 1 / 60);
+    actor = next.actor; ride = next.ride;
+    if (next.done) arrival = next.arrival;
+    else assert.equal(next.arrival, undefined, 'An unfinished ride cannot issue an arrival proof');
+  }
+  assert.equal(ride, null); assert(arrival);
+  assert.deepEqual(arrival.shore, api.HOMEWORLD_SKIFF_W3_S09.shore);
+  assert.equal(arrival.seconds, dock.duration);
+  return arrival;
+}
 const trees = await Promise.all(['HomeworldHub.tsx', 'GameClient.tsx'].map(async file => {
   const source = await readFile(new URL('../app/game/' + file, import.meta.url), 'utf8');
   return ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
@@ -68,7 +89,7 @@ function fixture(initialOverrides = {}) {
     writeSaveWithStatus(save) { const result = api.writeSaveWithStatus(save, storage, key); writes.push(result.persisted); return result; },
     reconcileSaveWrite(attempt, owner) { return api.reconcileSaveWrite(attempt, owner, storage, key); },
   };
-  for (const name of ['persistSocialProgress', 'persistHomeworldProgress', 'pointInCurrentSpace', 'openHomeworldRegionV68', 'settleResidenceLifeForRegionV150', 'checkpointHomeworldRegionV68', 'fieldHomeworldRegionV68', 'submitContractV68']) environment[name] = callback(name, environment);
+  for (const name of ['persistSocialProgress', 'persistHomeworldProgress', 'pointInCurrentSpace', 'commitHomeworldRegionV68', 'openHomeworldRegionV68', 'settleResidenceLifeForRegionV150', 'checkpointHomeworldRegionV68', 'fieldHomeworldRegionV68', 'submitContractV68']) environment[name] = callback(name, environment);
   environment.onProgress = environment.persistHomeworldProgress;
   const select = pointId => {
     const room = api.homeworldInteriorForPointV64(pointId);
@@ -121,8 +142,7 @@ function fixture(initialOverrides = {}) {
         // claim of a played browser crossing. Missing/copied proofs must fail.
         const before = values.get(key), writeCount = writes.length;
         assert.equal(environment.openHomeworldRegionV68(regionId), false);
-        const skiff = api.HOMEWORLD_SKIFF_W3_S09;
-        arrival = api.recordSkiffLandingW3S09(skiff.shore, skiff.seconds);
+        arrival = completedSkiffArrival(environment.saveRef.current);
         assert(arrival);
         assert.equal(environment.openHomeworldRegionV68(regionId, structuredClone(arrival)), false);
         assert.equal(values.get(key), before);
@@ -338,4 +358,17 @@ test('a V9 save preserves the exact V68 ledger during migration, while a future 
   assert.equal(api.parseSaveImport(JSON.stringify(future)).failure, 'future-version');
   const spoofed = structuredClone(chain.current); spoofed.homeworld.contractsV68.version = 1;
   assert.equal(api.parseSaveImport(JSON.stringify(spoofed)).failure, 'invalid-save');
+});
+
+test('thermal cave admission requires the completed native skiff identity and consumes it once', () => {
+  const f = fixture(), before = [...f.values];
+  assert.equal(f.environment.openHomeworldRegionV68('thermal-caves'), false);
+  assert.deepEqual([...f.values], before);assert.equal(f.writes.length,0);
+  const arrival = completedSkiffArrival(f.current);
+  assert.equal(f.environment.openHomeworldRegionV68('thermal-caves', structuredClone(arrival)), false, 'A shape-compatible copy cannot replace the motor-owned proof');
+  assert.deepEqual([...f.values], before);assert.equal(f.writes.length,0);
+  assert.equal(f.environment.openHomeworldRegionV68('thermal-caves', arrival), true);
+  assert(api.normalizeSkiffReceiptW3S09(f.current.homeworldRegionV68.skiffArrivalW3S09, f.current.homeworldRegionV68.runId));
+  const other = fixture();assert.equal(other.environment.openHomeworldRegionV68('thermal-caves', arrival), false, 'A confirmed crossing cannot admit a second departure');
+  assert.equal(other.writes.length,0);
 });

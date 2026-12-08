@@ -1,0 +1,23 @@
+{
+  "schema": "yautja.bible-tail-ship-inputs-source.v1",
+  "sourceCommit": "4161e810ba6422b520a1e88e81a630c171ed62eb",
+  "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+  "baseline": "225c2262a71601d43cf3387b537179f6bb40ab1a",
+  "qualifiedProductSource": "3b195c107905765c573dc6a901ba4aaa2eda3c8a",
+  "sourceWorkflowGitBlob": "eacdb3963d59eae7032e192c33b8da598f514e9d",
+  "qualificationWorkflowCommit": "17898629748035a7abe2f00c0781a8b437c14b59",
+  "runId": "47204411716",
+  "runAttempt": 1,
+  "sourceWorkflowPublicFiles": 63,
+  "addedObservedPublicFiles": 61,
+  "materializedBytes": 5007459,
+  "nativeReadyTimeoutMs": 15000,
+  "originalRecipePins": {
+    "scripts/qa-ship-training-browser-v94.mjs": "653213e857bd4e1ca2590bbbec7e9ee32bca15ee",
+    "scripts/qa-controlled-training-browser-v94.mjs": "d4197791c79e67fd2eac7185a720137ea9fdb71e",
+    "scripts/qa-ship-services-browser-v94.mjs": "ac1ee49eeaa2e0b05df3a911f11ecd46358d5634",
+    "scripts/qa-native-public-server-v94-20261203.mjs": "56d86b8deabdc9072ef7065d039c97d84c607e6f"
+  },
+  "trackedCleanBefore": true,
+  "scope": "Exact fixture input hydration only; original 29/8/10 native scenarios, no campaign or physical-device qualification"
+}

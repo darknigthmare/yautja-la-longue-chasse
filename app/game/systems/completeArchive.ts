@@ -8,6 +8,9 @@ import { normalizePitSave, pitSaveStorageKey, PIT_SAVE_VERSION, validateCanonica
 import { normalizePitReplayArchive, pitReplayStorageKey, type PitReplayArchiveV1 } from "./pitReplayStorage";
 import { archiveTransferPending } from "./archiveTransferGuard";
 import { applyArchiveTransaction, type ArchiveStorage, type ArchiveReplacement } from "./archiveTransaction";
+import {activeSpaceRescuePresenceR1EF} from './spaceRescuePresenceR1EF';
+import {spaceRescuePlayerPresenceR1EE} from './spaceRescuePresenceR1EE';
+import {currentSpaceRescueRecoveryR1EH, spaceRescueRecoveryActiveR1EH} from './spaceRescueRecoveryPresenceR1EH';
 
 export const COMPLETE_ARCHIVE_FORMAT = "yautja-complete-archive";
 export const COMPLETE_ARCHIVE_MAX_BYTES = 3 * 1024 * 1024;
@@ -75,6 +78,12 @@ export function parseCompleteArchive(serialized: string): { archive: CompleteArc
   const activeHunt = annex.activeHunt === null ? null : normalizeActiveHuntSave(annex.activeHunt, ACTIVE_HUNT_RUNTIME_REVISION);
   if (annex.activeHunt !== null && !activeHunt) return bad("invalid-sidecar");
   if (activeHunt && !activeCompatible(activeHunt, campaign)) return bad("incompatible-hunt");
+  if (activeHunt) {
+    const rescue = spaceRescuePlayerPresenceR1EE(campaign);
+    if (activeSpaceRescuePresenceR1EF(campaign)?.interventionActive || rescue.activeTransfer || rescue.clanArrival ||
+        spaceRescueRecoveryActiveR1EH(currentSpaceRescueRecoveryR1EH(campaign)))
+      return bad('incompatible-hunt');
+  }
   if (activeHunt && ((campaign.wolfCastle && campaign.wolfCastle.status !== 'departed') ||
       (campaign.buriedCradle && ['active', 'suspended'].includes(campaign.buriedCradle.status)) ||
       (campaign.planetArrival && (campaign.planetArrival.status !== 'complete' ||

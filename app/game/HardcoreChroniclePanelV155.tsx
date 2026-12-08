@@ -24,7 +24,7 @@ export default function HardcoreChroniclePanelV155({ save, busy, onClose, onMain
   const heritage = save.heritageV152 ? normalizeHeritageV152(save.heritageV152, save.createdAt) : null;
   const testament = heritage?.testament ?? null;
   const death = state?.death ?? null;
-  const mission = death ? MISSION_BY_ID[death.missionId] : null;
+  const mission = death && death.missionId !== "black-god-trial" ? MISSION_BY_ID[death.missionId] : null;
   const wornMask = save.appearance.biomaskId && Object.hasOwn(V6_MASK_VISUAL_BY_ID, save.appearance.biomaskId) ? save.appearance.biomaskId : null;
   const [weaponId, setWeaponId] = useState<WeaponId | "">("");
   const [maskId, setMaskId] = useState<BiomaskId | "">("");
@@ -36,7 +36,7 @@ export default function HardcoreChroniclePanelV155({ save, busy, onClose, onMain
     <div className="screen-safe">
       <p className="eyebrow">Hardcore · mort définitive</p>
       <h1 id="hardcore-v155-title">{closed ? "Chronique close" : "Le chasseur est tombé"}</h1>
-      <p><strong>{save.profile.hunterName || "Chasseur sans nom"}</strong>{mission ? ` · mort pendant la chasse « ${mission.targetName} » (${mission.planetName})` : ""}{death ? ` · ${date(death.diedAt)}` : ""}.</p>
+      <p><strong>{save.profile.hunterName || "Chasseur sans nom"}</strong>{mission ? ` · mort pendant la chasse « ${mission.targetName} » (${mission.planetName})` : death?.missionId === "black-god-trial" ? " · mort pendant l’épreuve du Black God" : ""}{death ? ` · ${date(death.diedAt)}` : ""}.</p>
       <dl>
         <dt>Légende</dt><dd>{RANK_LABELS[save.profile.rankId] ?? save.profile.rankId} · {save.profile.honor} d’honneur · {save.trophies.length} trophée(s) · {save.statistics.missionsCompleted} chasse(s) réussie(s)</dd>
         {testament && <><dt>Legs scellé</dt><dd data-hardcore-testament={testament.trigger}>{heritageMaskLabelV152(testament.maskId)} au mausolée · {heritageWeaponLabelV152(testament.weaponId)} aux Archives des Lignées</dd></>}

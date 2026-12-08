@@ -37,7 +37,12 @@ function adjustControl(element: HTMLElement | null, direction: MenuDirection): b
 
 /** Active only on menus without their own controller loop. No synthetic gameplay keys. */
 export interface MenuGamepadButtons { confirmButton: number; backButton: number }
-export function useMenuGamepad(rootRef: RefObject<HTMLElement | null>, enabled: boolean, contextKey: string, onBack: () => void, buttons?: MenuGamepadButtons) {
+export interface MenuPadField {
+  element: RefObject<HTMLElement | null>;
+  move(direction: MenuDirection): void;
+  confirm(): void;
+}
+export function useMenuGamepad(rootRef: RefObject<HTMLElement | null>, enabled: boolean, contextKey: string, onBack: () => void, buttons?: MenuGamepadButtons, field?: MenuPadField) {
   const validButtons=Number.isInteger(buttons?.confirmButton)&&Number.isInteger(buttons?.backButton)&&
     buttons!.confirmButton>=0&&buttons!.confirmButton<12&&buttons!.backButton>=0&&buttons!.backButton<12&&
     buttons!.confirmButton!==buttons!.backButton;
@@ -45,6 +50,8 @@ export function useMenuGamepad(rootRef: RefObject<HTMLElement | null>, enabled: 
   const backButton=validButtons?buttons!.backButton:1;
   // A changed callback is not a new menu. Keep repeat/edge state through ordinary
   // parent renders, but use the latest committed action when Back is pressed.
+  const fieldRef = useRef(field);
+  useEffect(() => { fieldRef.current = field; }, [field]);
   const onBackRef = useRef(onBack);
   useEffect(() => { onBackRef.current = onBack; }, [onBack]);
   useEffect(() => {
@@ -74,6 +81,7 @@ export function useMenuGamepad(rootRef: RefObject<HTMLElement | null>, enabled: 
       const direction = pressed(12) ? "up" : pressed(13) ? "down" : pressed(14) ? "left" : pressed(15) ? "right"
         : Math.max(Math.abs(x), Math.abs(y)) < 0.55 ? null
         : Math.abs(x) > Math.abs(y) ? (x < 0 ? "left" : "right") : (y < 0 ? "up" : "down");
+      const newDirection = direction !== state.direction;
       const result = menuPadStep(state, { direction, confirm: pressed(confirmButton), back: pressed(backButton) }, now);
       state = result.state;
       if (!result.direction && !result.confirm && !result.back) return;
@@ -84,7 +92,8 @@ export function useMenuGamepad(rootRef: RefObject<HTMLElement | null>, enabled: 
       // the top layer, including a nested dialog opened from an earlier sibling.
       const nativeDialog = nativeDialogs.filter(element => active && element.contains(active)).at(-1)
         ?? nativeDialogs.at(-1);
-      const dialogs = Array.from(root.querySelectorAll<HTMLElement>('[role="dialog"][aria-modal="true"]'))
+      const dialogs = Array.from(root.querySelectorAll<HTMLElement>(
+        '[role="dialog"][aria-modal="true"],[role="alertdialog"][aria-modal="true"]'))
         .filter(element => !element.closest('[inert]') && element.getClientRects().length > 0);
       const scope = nativeDialog ?? dialogs.at(-1) ?? root;
       // A disabled modal still owns input; never send Back to the menu behind it.
@@ -93,6 +102,13 @@ export function useMenuGamepad(rootRef: RefObject<HTMLElement | null>, enabled: 
       const controls = Array.from(scope.querySelectorAll<HTMLElement>(FOCUSABLE))
         .filter(element => !element.matches(":disabled") &&
           !element.closest('[inert],[aria-hidden="true"],[aria-disabled="true"],[hidden]') && element.getClientRects().length > 0);
+      const surface = fieldRef.current;
+      if (scope === root && surface && active && active === surface.element.current && root.contains(active)) {
+        if (result.back) onBackRef.current();
+        else if (result.direction && newDirection) surface.move(result.direction);
+        else if (result.confirm && !direction) surface.confirm();
+        return;
+      }
       if (result.back) {
         if (nativeDialog) {
           // requestClose preserves cancel vetoes and React's onCancel owner.

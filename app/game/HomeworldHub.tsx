@@ -1,10 +1,12 @@
 "use client";
 
+import ActionGlyphV200 from "./ActionGlyphV200";
 import {homeworldLandmarkLabel,homeworldRegionNames,YAUTJA_HOME_CITY,yautjaLocalLabel} from './systems/yautjaPlaceNames';
 import {HOMEWORLD_ARCHIVIST_SCENE_SOURCES_V111} from './systems/homeworldArchivistMotionV111';
 
 /* eslint-disable @next/next/no-img-element -- local transparent whole-character plates and game props */
 
+import { fieldGlyphsV208 } from "./fieldGlyphsV208";
 import HomeworldArchiveComparisonV107,{HomeworldArchiveComparisonJournalV107} from './HomeworldArchiveComparisonV107';
 import HomeworldCargoV108,{HomeworldCargoJournalV108} from './HomeworldCargoV108';
 import {HomeworldArchivePlaqueJournalV109} from './HomeworldArchivePlaqueV109';
@@ -40,6 +42,7 @@ import {
   youthCityDeliveryClearedV176, youthCityDeliveryPositionV176, walkYouthCityDeliveryV176, YOUTH_CITY_STOPS_V172,
   type YouthCityDeliveryStepV176, type YouthCityRouteV172, type YouthCityStopV172,
 } from "./systems/youthCityErrandV172";
+import HomeworldLocalMapM003, { cityWaymarksM003, cityWaymarkStatusM003 } from "./HomeworldLocalMapM003";
 import YouthCityForgeDetourV176 from "./YouthCityForgeDetourV176";
 import HomeworldTownBellO6 from "./HomeworldTownBellO6";
 import { beginRivalRaceO6, rivalRaceCanStartO6, type RivalRaceRecordO6 } from "./systems/originRivalRaceO6";
@@ -140,6 +143,7 @@ import {createCartographyTransactionV104,cartographyPostReachedV104,sampleCartog
 import {homeworldStreetContactReachedV100,nearestHomeworldStreetContactV100,homeworldStreetPlacesV100} from './systems/homeworldStreetContactsV100';
 import {isHoundKennelContactV147,residentKennelAdmissionsV147} from './systems/houndKennelV147';
 import HoundKennelPanelV147, {type HoundKennelActionV147} from './HoundKennelPanelV147';
+import { userHunterVariantGroundPlacement } from "./userHunterVariants";
 import HomeworldModularHunter from "./HomeworldModularHunter";
 import HomeworldInteriorSurface from "./HomeworldInteriorSurface";
 import HomeworldReturnM039, { HomeworldReturnJournalM039 } from "./HomeworldReturnM039";
@@ -156,6 +160,7 @@ import { actHomeworldRouteM034, homeworldRouteChoicesM034, homeworldRouteStateM0
 import { COORDINATION_OFFICER_M028, actHomeworldCoordinationM028, homeworldCoordinationOpenM028,
   homeworldCoordinationWorkshopReachedM028, type HomeworldCoordinationActionM028 } from "./systems/homeworldCoordinationM028";
 import { actHomeworldReturnM039, homeworldReturnContactM039, homeworldReturnHuntsM039, type HomeworldReturnActionM039 } from "./systems/homeworldReturnM039";
+import { trainingArchetypeV214 } from "./trainingArchetypesV214";
 import { homeworldReturnActionLaunchM039V1, settleHomeworldReturnActionM039V1, type HomeworldReturnActionResultM039V1 } from "./systems/homeworldReturnRealtimeM039";
 /** R2-M039 real-time run: lazy so the hub loads the hunt runtime only when it is chosen. */
 const HomeworldReturnRealtimeM039 = lazy(() => import("./HomeworldReturnRealtimeM039"));
@@ -174,6 +179,8 @@ import { homeworldInteriorForBuildingV64, nearestHomeworldInteriorTargetV64, isH
 import { homeworldPortraitPlacementV64, homeworldModularPlacementV64 } from "./systems/homeworldCharacterPlacementV64";
 import { HUNTER_DREAD_STRANDS_V63, stepHunterDreadsV63, type DreadMotion } from "./hunterDreadsV63";
 import styles from "./HomeworldCity.module.css";
+import InterlocutorFrameV200 from "./InterlocutorFrameV200";
+import ActionWheelV200 from "./ActionWheelV200";
 import sprintStylesV81 from "./HomeworldSprintV81.module.css";
 
 export interface HomeworldHubProps {
@@ -195,6 +202,7 @@ export interface HomeworldHubProps {
   /** Save a kennel action after Homeworld has checked the hunter's physical reach. */
   kennelLockedByHunt?: boolean;
   onKennelActionV147?(action: HoundKennelActionV147): boolean;
+  onKennelHarnessForgeV18?(houndId:string,clanId:string):boolean;
   onReturnShip(): void;
   /** Available only at the physically reached mentor after the chief. */
   onYouthTraining?(): boolean;
@@ -232,7 +240,7 @@ function pointInCurrentSpace(actor: { x: number; y: number }, room: HomeworldInt
   return original ? { ...original, ...target.position } : null;
 }
 
-export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, suspended, navigation, welcome, onProgress: persistProgress, onAdjutantAppointment, recoveryStorage, ephemeralSession = false, onService, kennelLockedByHunt = false, onKennelActionV147, onReturnShip, onExpedition, onNotify, onYouthTraining, onChildhoodSound, onChildhoodCeremonyAudio, onSoloV66, onSoloV67, onRegionalLoopM014, regionalLoopM014Admission, onSoloV68, onSoloV69, onSoloV70, onSoloV90, onRegionV68, onMinorArcsV160, arrivalV67, onRegionHuntV1, regionHuntIdsV1 }: HomeworldHubProps) {
+export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, suspended, navigation, welcome, onProgress: persistProgress, onAdjutantAppointment, recoveryStorage, ephemeralSession = false, onService, kennelLockedByHunt = false, onKennelActionV147, onKennelHarnessForgeV18, onReturnShip, onExpedition, onNotify, onYouthTraining, onChildhoodSound, onChildhoodCeremonyAudio, onSoloV66, onSoloV67, onRegionalLoopM014, regionalLoopM014Admission, onSoloV68, onSoloV69, onSoloV70, onSoloV90, onRegionV68, onMinorArcsV160, arrivalV67, onRegionHuntV1, regionHuntIdsV1 }: HomeworldHubProps) {
   const [initialLocationV77] = useState(() => resolveCargoArrivalV108(save.homeworld.locationV77,save.createdAt,save.homeworld.cargoV108,{cartographyV104:save.homeworld.cartographyV104,cartographyV105:save.homeworld.cartographyV105,archiveV106:save.homeworld.archiveV106,archiveComparisonV107:save.homeworld.archiveComparisonV107}));
   const [upgradeRecoveryPendingV112,setUpgradeRecoveryPendingV112]=useState(()=>!initialLocationV77.migrationBackup&&homeworldGeometryRecoveryRequiredV112(save.homeworld.locationV77,save.createdAt,homeworldGeometryRecoveryLedgersV112(save.homeworld)));
   const upgradeRecoveryPendingRefV112=useRef(upgradeRecoveryPendingV112);
@@ -349,8 +357,9 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
   const { x: cameraX, y: cameraY, zoom } = camera;
   const progress = save.homeworld;
   const youthWelcome = usesHomeworldYouthAppearanceV69(save);
+  const trainingKey = trainingArchetypeV214(save.appearance).key;
   const reducedMotionV77 = useHomeworldReducedMotionV77();
-  const motionAssetsV74 = useHomeworldMotionAssetsV74({ youth: youthWelcome, additionalSources:sceneSourcesV77 });
+  const motionAssetsV74 = useHomeworldMotionAssetsV74({ youth: youthWelcome, trainingKey, additionalSources:sceneSourcesV77 });
   const residentAdmissionRefV110=useRef({owner:save.createdAt,active:false});
   useLayoutEffect(()=>{
     residentAdmissionRefV110.current={owner:save.createdAt,active:!cargoMigrationPendingV108&&!suspended&&!paused&&!inactive&&!spatialCodexOpen&&!wayfindingOpenV75&&motionAssetsV74.ready};
@@ -1688,6 +1697,13 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     }
     return onKennelActionV147?.(action) ?? false;
   };
+  const handleKennelHarnessForgeV18=(houndId:string,clanId:string):boolean=>{
+    if(!atKennelV147()||kennelLockedByHunt||cargoMigrationPendingV108){
+      onNotify("Le chenil ou la sauvegarde sont indisponibles pour cette fabrication.");
+      return false;
+    }
+    return onKennelHarnessForgeV18?.(houndId,clanId)??false;
+  };
   const youthCityErrand = progress.youthCityErrandV172?.ownerCreatedAt === save.createdAt ? progress.youthCityErrandV172 : undefined;
   const youthCityStop = youthCityErrand && nextYouthCityStopV172(youthCityErrand);
   const saarGuidePending = youthCityGuidePendingM003(youthCityErrand);
@@ -1899,7 +1915,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
       : twilightAction ? TWILIGHT_LABELS_O6[twilightAction] : workshopLabel) ??
     youthCityPlaceAction?.label ?? saarMark?.label ?? streetAction?.label ?? (nearbyPlaqueActionV109?nearbyPlaqueActionV109.label:nearbyPlaqueHostV109?'Archiviste · plaque K-17':nearbyCargoActionV108?nearbyCargoActionV108.label:nearbyCargoHostV108?'Intendante · répartir les lots':nearbyComparisonActionV107?nearbyComparisonActionV107.label:nearbyComparisonHostV107?'Archiviste · preuve située':nearbyArchiveActionV106?nearbyArchiveActionV106.label:nearbyArchivistV106?'Archiviste · dossiers séparés':nearbyConnectorV77 ? connectorLabelV83 : indoorTarget?.kind === "exit" ? "Sortir vers la cité" : atCoordinationGateM028 ? coordinationPromptM028 : atAdjutantWorkshopM029 ? "Poser le relais du convoi" : highPointAvailableV105&&progress.cartographyV105?.receipt?.phase==='observing'?'Comparer les repères du viaduc':nearbyCntlipHostV77?`Halte · ${nearbyCntlipHostV77.name}` : nearbyCartographerV104?'Cartographe · liaison du port':nearestDoor ? `Entrer · ${homeworldLandmarkLabel(nearestDoor.id, nearestDoor.label)}` : nearestLabel ?? (nearbyResidentV68 ? `Parler · ${nearbyResidentV68.role}` : nearbyStreetContactV100?`Parler · ${nearbyStreetContactV100.role}`:null));
   const heroPlacement = !youthWelcome && heroPlate.status === "custom-modular-body"
-    ? homeworldModularPlacementV64(save.appearance.bodyMorphId, save.appearance.headStyleId)
+    ? userHunterVariantGroundPlacement(save.appearance) ?? homeworldModularPlacementV64(save.appearance.bodyMorphId, save.appearance.headStyleId)
     : homeworldPortraitPlacementV64(heroPlate.plateId, heroPlate.src, youthWelcome ? HOMEWORLD_YOUTH_PLATE_V69.physicalHeight : 100);
 
   const archivistPausedV111=cargoMigrationPendingV108||suspended||paused||inactive||!motionAssetsV74.ready;
@@ -1909,9 +1925,9 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     aria-label="Homeworld — Cité des Premiers Trophées" data-homeworld-hub="true" data-homeworld-motion-ready={motionAssetsV74.ready} data-homeworld-interior-id={interior?.buildingId} data-homeworld-level-v77={levelIdV77} data-homeworld-elevation-v77={elevationV77.toFixed(3)} data-homeworld-transit-v77={transitV77?.connectorId} data-homeworld-skiff-v77={skiffV77?.regionId} data-homeworld-lift-position-v83={liftStateV83.position.toFixed(4)} data-homeworld-lift-motion-v83={liftStateV83.journey?.kind ?? 'docked'}>
     <header className={styles.header}>
       <div><div className={styles.eyebrow}>Yautja Prime · {interior ? "Intérieur parcourable" : "Monde natal"}</div><h2>{interior ? homeworldLandmarkLabel(interior.buildingId, interior.title) : yautjaLocalLabel(YAUTJA_HOME_CITY)}</h2><p>{interior?.description ?? (youthWelcome ? "Ton parcours Unblooded : accueil du clan, dojo, premier équipement et camp. Aucun vaisseau personnel avant le rite Blooded." : "Une cité de clans et de serments. Ton vaisseau reste ta demeure.")}</p></div>
-      <div className={styles.hudActionsV64}><button type="button" disabled={cargoMigrationPendingV108 || suspended || paused || inactive || !!dialog || spatialCodexOpen || wayfindingOpenV75 || !motionAssetsV74.ready} onClick={() => changeWayfindingOpenV75(true)}>Repères</button>
-      <button type="button" disabled={cargoMigrationPendingV108 || wayfindingOpenV75 || spatialCodexOpen} onClick={() => { clearInputs(); setDialog({ point: null, navigation: true }); }}>Navigation</button>
-      <button type="button" disabled={cargoMigrationPendingV108 || wayfindingOpenV75 || spatialCodexOpen} onClick={() => { clearInputs(); if (!paused && !transitRefV77.current) recordLocationV77(); setPaused(value => !value); if (paused) requestAnimationFrame(() => viewportRef.current?.focus({ preventScroll: true })); }}>{paused ? "Reprendre" : "Pause"}</button><button type="button" disabled={cargoMigrationPendingV108 || suspended || !!transitV77} onClick={recordLocationV77}>Enregistrer la position</button></div>
+      <div className={styles.hudActionsV64}><ActionWheelV200 label="Actions"><button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || suspended || paused || inactive || !!dialog || spatialCodexOpen || wayfindingOpenV75 || !motionAssetsV74.ready} onClick={() => changeWayfindingOpenV75(true)}><ActionGlyphV200 action="examiner" />Repères</button>
+      <button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || wayfindingOpenV75 || spatialCodexOpen} onClick={() => { clearInputs(); setDialog({ point: null, navigation: true }); }}><ActionGlyphV200 action="suivre" />Navigation</button>
+      <button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || wayfindingOpenV75 || spatialCodexOpen} onClick={() => { clearInputs(); if (!paused && !transitRefV77.current) recordLocationV77(); setPaused(value => !value); if (paused) requestAnimationFrame(() => viewportRef.current?.focus({ preventScroll: true })); }}>{paused ? "Reprendre" : "Pause"}</button><button type="button" data-wheel-item disabled={cargoMigrationPendingV108 || suspended || !!transitV77} onClick={recordLocationV77}>Enregistrer la position</button></ActionWheelV200></div>
     </header>
     {upgradeRecoveryPendingV112&&<HomeworldUpgradeRecoveryV112 plan={upgradeRecoveryPlanV112} message={upgradeRecoveryMessageV112} writeRefused={upgradeRecoveryWriteRefusedV112} disabled={suspended||paused||inactive||!motionAssetsV74.ready} onPrepare={prepareUpgradeRecoveryV112} onConfirm={confirmUpgradeRecoveryV112} onCancel={()=>{setUpgradeRecoveryPlanV112(null);setUpgradeRecoveryWriteRefusedV112(false);setUpgradeRecoveryMessageV112('Restauration non confirmée. Le point de sauvegarde et les documents d’origine restent conservés ; la partie reste en pause.');}}/>}
     <div ref={viewportRef} className={styles.viewport} tabIndex={0} role="group" aria-label={interior ? `Intérieur parcourable · ${interior.title}` : "Cité jouable en perspective 2.5D"} aria-describedby="homeworld-controls" data-homeworld-viewport="true" data-homeworld-space={interior ? "interior" : "city"} data-city-seconds={phase.toFixed(2)}
@@ -1950,7 +1966,12 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           </div>
           <span className={styles.saarGuideM003} data-r2-m003-sign={streetInView.marker.kind}
             style={{ left: streetSignal.x, top: streetSignal.y, zIndex: homeworldSceneDepthV78(streetInView.marker.point.y, elevationV77) }}>
-            <span className={styles.streetSignM003}>{streetInView.marker.name}</span>
+            <span className={styles.streetSignM003}>{streetInView.marker.name}
+              {streetInView.marker.kind === "square" && <span style={{ display: "flex", justifyContent: "center" }}>
+                {cityWaymarksM003.map(({ glyph, place }) => <img key={glyph} src={fieldGlyphsV208[glyph]}
+                  alt={place} title={place} width={28} height={28} />)}
+              </span>}
+            </span>
           </span>
         </>}
         {saarPose && saarProjected && <div className={styles.saarGuideM003} data-homeworld-saar-m003 data-x={saarPose.x} data-y={saarPose.y}
@@ -1966,9 +1987,9 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
         })}
         <div className={styles.hero} data-homeworld-actor="true" data-homeworld-depth-layer-v81="1" data-homeworld-level-v77={levelIdV77} data-homeworld-elevation-v77={elevationV77.toFixed(3)} data-x={Math.round(actor.x)} data-y={Math.round(actor.y)} data-moving={(youthWelcome ? youthSpeedV74 : actorSpeed) > 5} data-homeworld-running-v81={!blocked && Math.hypot(actor.vx / HOMEWORLD_ACTOR.walkSpeed, actor.vy / HOMEWORLD_ACTOR.depthSpeed) > 1.01} data-facing={actor.facing} data-youth-distance-v74={youthWelcome ? youthMotionV74.distanceWorld.toFixed(3) : undefined} style={{ transform: `translate(${projectedActor.x}px,${projectedActor.y + heroBob}px)`, zIndex: interior ? Math.round(actor.y) : homeworldSceneDepthV78(actor.y,elevationV77) }}>
           <span className={styles.heroVisual} style={youthWelcome ? { transform: "none" } : undefined}>
-          {youthWelcome ? (motionAssetsV74.ready ? <HomeworldYouthMotionV74 seconds={phase} moving={youthSpeedV74 > 5} velocity={youthMotionV74.velocity} lastDirection={youthMotionV74.direction} distanceWorld={youthMotionV74.distanceWorld} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} /> : <HomeworldYouthMotionV72 seconds={0} moving={false} facing={actor.facing} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />) : heroPlate.status === "custom-modular-body" ? <HomeworldModularHunter className={styles.heroPlate}
-            style={heroPlacement ? { inset: "auto", ...heroPlacement } : undefined} morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={save.appearance} dreadAngles={dreadAngles}
-            showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} gauntletVariantId={gauntletVariantId} /> : <img
+          {youthWelcome ? (motionAssetsV74.ready ? <HomeworldYouthMotionV74 trainingKey={trainingKey} seconds={phase} moving={youthSpeedV74 > 5} velocity={youthMotionV74.velocity} lastDirection={youthMotionV74.direction} distanceWorld={youthMotionV74.distanceWorld} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} /> : <HomeworldYouthMotionV72 trainingKey={trainingKey} seconds={0} moving={false} facing={actor.facing} height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />) : heroPlate.status === "custom-modular-body" ? <HomeworldModularHunter className={styles.heroPlate}
+            style={heroPlacement ? { inset: "auto", ...heroPlacement } : undefined} morphId={save.appearance.bodyMorphId} dreadStyleId={save.appearance.dreadStyleId} appearance={save.appearance} dreadAngles={dreadAngles} motionPhase={phase} speed={actorSpeed}
+            showArmor armorId={save.loadout.armorId} hasWristblades={save.loadout.weaponIds.includes("wristblades")} weaponIds={save.loadout.weaponIds} gearIds={save.loadout.gearIds} gauntletVariantId={gauntletVariantId} /> : <img
             className={styles.heroPlate}
             style={heroPlacement ? { inset: "auto", ...heroPlacement } : undefined}
             src={heroPlate.src}
@@ -1991,10 +2012,8 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           : saarPose?.waiting ? "Reviens sur le parvis, près de Saar, pour rejoindre le degré monumental."
             : "Suis Saar jusqu’au degré monumental de l’acropole."}
       </p>}
-      {!interior && <div className={styles.minimap} role="img" aria-label={`Plan de la cité : ${progress.visitedDistrictIds.length} quartiers visités sur ${HOMEWORLD_DISTRICTS.length}. Position : ${district?.name ?? "liaison"}.`}>
-        {HOMEWORLD_DISTRICTS_V77.filter(entry => entry.levelId === levelIdV77).map(entry => <i key={entry.id} className={styles.mapDistrict} data-visited={progress.visitedDistrictIds.includes(entry.id)} style={{ left: `${entry.x / HOMEWORLD_WORLD_V77.width * 100}%`, top: `${entry.y / HOMEWORLD_WORLD_V77.height * 100}%`, width: `${entry.width / HOMEWORLD_WORLD_V77.width * 100}%`, height: `${entry.height / HOMEWORLD_WORLD_V77.height * 100}%` }} />)}
-        <i className={styles.mapActor} style={{ left: `${actor.x / HOMEWORLD_WORLD_V77.width * 100}%`, top: `${actor.y / HOMEWORLD_WORLD_V77.height * 100}%` }} />
-      </div>}
+      {!interior && <HomeworldLocalMapM003 levelId={levelIdV77} districtName={district?.name}
+        visitedDistrictIds={progress.visitedDistrictIds} actor={actor} errand={youthWelcome ? youthCityErrand : undefined} />}
       {interactionLabel && !blocked && <button className={styles.prompt} type="button" onClick={interact} data-homeworld-door-id={townBellAction || horizonAction || twilightAction || workshopAtPost || saarMark || youthCityPlaceAction || streetAction ? undefined : nearestDoor?.id} data-o6-town-action={townBellAction} data-o6-horizon-action={horizonAction} data-o6-twilight-action={twilightAction} data-o6-rival-admission={workshopAtPost && rivalRaceAvailable || undefined} data-o6-little-trail-admission={workshopAtPost && littleTrailAvailable || undefined} data-homeworld-saar-action={saarMark ? true : undefined} data-r2-m003-street-action={streetAction?.kind} data-r2-m003-place={youthCityPlaceAction?.kind} data-homeworld-interior-target={indoorTarget?.kind}><kbd>{controlActionShortcut("hunt.interact", bindings)} / A</kbd>{!townBellAction && !horizonAction && !twilightAction && !workshopAtPost && youthWelcome && nearest?.kind === "ship" && !nearestDoor ? "Quais du clan" : interactionLabel}</button>}
       {cntlipV77.effects.peripheralOpacity>0&&<div aria-hidden="true" data-cntlip-sensory-v77={cntlipV77.ledger.state.activeDoses}
         style={{position:'absolute',inset:0,pointerEvents:'none',zIndex:4,opacity:cntlipV77.effects.peripheralOpacity,background:'radial-gradient(ellipse at center,transparent 38%,#96714b 100%)'}}/>}
@@ -2022,6 +2041,15 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     </footer>
     {youthWelcome && youthCityErrand && !dialog && <section className={styles.youthHudV64} aria-label="Le chemin vers la cité" data-r2-m003={youthCityErrand.reached}>
       <strong>Le chemin vers la cité</strong>
+      <div aria-label="Panneaux de la cité" style={{display: "flex", flexWrap: "wrap", gap: 8}}>
+        {cityWaymarksM003.map(({stop, glyph, place}) => {
+          const discovered = cityWaymarkStatusM003(youthCityErrand, stop);
+          return <span key={stop} aria-current={youthCityStop === stop ? "step" : undefined}
+            style={{display: "inline-flex", alignItems: "center", gap: 2, fontSize: ".8rem", color: discovered ? "#fae4b9" : undefined}}>
+            <img alt="" src={fieldGlyphsV208[glyph]} width={24} height={24} />{place}{discovered && <span aria-label={discovered} title={discovered}> ✓</span>}
+          </span>;
+        })}
+      </div>
       {streetPath && <p data-r2-m003-street={streetPath.marker.kind} data-r2-m003-separated={streetGuide?.waiting || undefined}>
         {!streetInView ? "Retrouve la rue et les repères au niveau de la Cité haute."
           : streetGuide?.waiting && !streetRecovered
@@ -2122,8 +2150,9 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     </>}
     {dialog && <div className={styles.backdrop}>
       <div ref={dialogRef} className={styles.dialog} role="dialog" aria-modal="true" aria-labelledby="homeworld-dialog-title" tabIndex={-1} onKeyDown={dialogKey}>
-        <div className={styles.eyebrow}>{selectedNpc?.role ?? (selectedPoint?.kind === "region" ? selectedRegion?.status === "playable-introduction" ? selectedRegion.name + " · enquête régionale" : "Route vers le village de clan" : "La Couronne de Cendres")}</div>
-        <h3 id="homeworld-dialog-title">{title}</h3>
+        <InterlocutorFrameV200 id={selectedNpc?.id} name={title} reducedMotion={reducedMotionV77}
+          role={selectedNpc?.role ?? (selectedPoint?.kind === "region" ? selectedRegion?.status === "playable-introduction" ? selectedRegion.name + " · enquête régionale" : "Route vers le village de clan" : "La Couronne de Cendres")} />
+        <h3 id="homeworld-dialog-title" className={styles.srTitleV200}>{title}</h3>
         {dialog.recoveryV111 ? dialog.recoveryV111.owner===save.createdAt ? <HomeworldArrivalRecoveryV111 plan={recoveryPlanV111} message={recoveryMessageV111} writeRefused={recoveryWriteRefusedV111} disabled={cargoMigrationPendingV108||suspended||paused||inactive||!motionAssetsV74.ready} onPrepare={prepareRecoveryV111} onConfirm={confirmRecoveryV111} onClose={closeDialog}/> : <><p>Cette restauration appartient à une autre partie.</p><button onClick={closeDialog}>Revenir à la cité</button></>
         : dialog.archivePlaqueV109 ? dialog.archivePlaqueV109.owner===save.createdAt&&nearbyPlaqueHostV109 ? <><HomeworldArchivistPortraitV111 active={true} paused={archivistPausedV111} reducedMotion={reducedMotionV77} sequenceKey={archivistSequenceV111}/>{deferredPlaqueV111?<HomeworldArchiveContinuationV111 ledger={continuationViewV111} base={plaqueViewV109} disabled={cargoMigrationPendingV108||suspended||paused||inactive||!motionAssetsV74.ready||plaqueWritePausedV109} message={plaqueMessageV109} onAction={submitContinuationV111} onClose={closeDialog}/>: <HomeworldArchivePlaqueV111 ledger={plaqueViewV109} disabled={cargoMigrationPendingV108||suspended||paused||inactive||!motionAssetsV74.ready||plaqueWritePausedV109} message={plaqueMessageV109} onAction={submitPlaqueV109} onClose={closeDialog}/>}</> : <><p>Rejoins le poste K-17 pour cet échange.</p><button onClick={closeDialog}>Revenir au quai</button></>
         : dialog.cargoV108 ? dialog.cargoV108.owner===save.createdAt&&nearbyCargoHostV108 ? <HomeworldCargoV108 ledger={cargoViewV108} disabled={cargoMigrationPendingV108||suspended||paused||inactive||!motionAssetsV74.ready||cargoWritePausedV108} message={cargoMessageV108} onAction={submitCargoV108} onClose={closeDialog} reducedMotion={reducedMotionV77}/> : <><p>Rejoins l’intendante au poste de manutention.</p><button onClick={closeDialog}>Revenir au quai</button></>
@@ -2253,14 +2282,14 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           {youthWelcome && selectedNpc?.id === "terrace-instructor" && <p data-youth-equipment>{youthEquipmentSummary(save.youthTraining)}</p>}
           <p>{youthWelcome && selectedPoint.kind === "ship" ? "Appareils et transports du clan." : youthWelcome && selectedPoint.service ? "Lieu public du clan : les équipements et exercices sont remis aux étapes prévues de la formation." : youthWelcome && selectedPoint.npcId === "hunt-king" ? "Présente-toi au chef avant de rejoindre ton instructeur." : selectedPoint.evidenceId ? <YautjaTranslationV67 text={selectedPoint.description} paused={suspended || paused || inactive} /> : selectedPoint.description}</p>
           {selectedPoint.id === "forge-service" && <section aria-label="Comptoir des convois" data-mobility-forge-entry>
-            <h4>Comptoir des convois · magasin et garage</h4>
-            <p>Prêt de formation, permis de circulation, commande d’une moto de clan et entretien. Les montures de quête et engins de faction ne sont pas vendus ici.</p>
+            <h4>Comptoir des convois · réserve et hangar</h4>
+            <p>Engin d’apprentissage, marque de pilote, échange d’un glisseur du clan et entretien. Les montures de quête et engins de faction ne s’échangent pas ici.</p>
             <button type="button" disabled={youthWelcome || suspended || paused || inactive} onClick={() => {
               if (suspendedRef.current || pausedRef.current || saveRef.current.createdAt !== save.createdAt || pointInCurrentSpace(actorRef.current, interiorRef.current, levelRefV77.current)?.id !== "forge-service") return;
               clearInputs();
-              if (pendingVisitsRef.current.size > 0) { setDialog(current => current ? {...current,message:"Enregistre les visites en attente avant d’ouvrir le garage."} : current); return; }
+              if (pendingVisitsRef.current.size > 0) { setDialog(current => current ? {...current,message:"Enregistre les visites en attente avant d’ouvrir le hangar."} : current); return; }
               if (recordLocationV77()) onService("mobility");
-            }}>{youthWelcome ? "Garage · rite Blooded requis" : "Ouvrir le comptoir et le garage"}</button>
+            }}>{youthWelcome ? "Hangar · rite Blooded requis" : "Ouvrir le comptoir et le hangar"}</button>
           </section>}
           {selectedPoint.service === "customization" && <p data-homeworld-chromatic-station-v113>Ce comptoir donne accès à quatre travaux distincts : étude des chromatophores, ligatures des dreadlocks, teinturerie de l’étoffe et patine de l’armure. Les pigments et les échantillons sont une adaptation originale du clan, sans modifier ton rang ni accorder des équipements.</p>}
           {selectedPoint.kind === "ship" && <p>{youthWelcome ? "La navette de desserte relie les quais aux appareils du clan. Ton propre vaisseau sera acquis après le rite Blooded ; l’accueil et la formation sur le Homeworld viennent d’abord." : <>Le {shipForId(selectedShipId).name} reste en amarrage orbital. Cette console donne accès au transfert par la navette de desserte. L’armurerie, les trophées et les pièces de ton vaisseau personnel restent accessibles.</>}</p>}
@@ -2329,6 +2358,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
             <>
               {kennelLockedByHunt && <p role="status" data-hound-kennel-locked>Les choix et les soins attendent la fin de la chasse suspendue.</p>}
               <HoundKennelPanelV147 hounds={save.houndsV147} clanMarks={save.profile.clanMarks}
+                forgeSave={save} onForgeHarness={handleKennelHarnessForgeV18}
                 residentAdmissions={residentKennelAdmissionsV147(save, selectedShipId)}
                 disabled={kennelLockedByHunt || cargoMigrationPendingV108 || suspended || paused || inactive}
                 onAction={handleKennelActionV147} />
@@ -2376,7 +2406,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
           {pendingVisitCount > 0 && <button type="button" disabled={suspended} onClick={retryPendingVisits}>Réessayer l’enregistrement des visites</button>}
           {selectedRegion?.id === "ash-marches" && onExpedition && <button type="button" className={styles.primary}
             disabled={youthWelcome || !progress.evidenceIds.includes("suspect-trophy")}
-            onClick={() => { closeDialog(); onExpedition("ash-marches"); }}>Partir vers les Marches de Cendre</button>}
+            onClick={() => { closeDialog(); onExpedition("ash-marches"); }}><ActionGlyphV200 action="partir" />Partir vers les Marches de Cendre</button>}
           {selectedRegion?.id === "glass-desert" && onExpedition && <button type="button" className={styles.primary}
             disabled={youthWelcome || !progress.expeditions["ash-marches"]}
             onClick={() => { closeDialog(); onExpedition("glass-desert"); }}>Partir vers le Désert de Verre</button>}
@@ -2399,7 +2429,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
               else setDialog(current => current ? { ...current, message: "Départ non confirmé. La position et les demandes restent conservées." } : current);
             }}>Prendre le sentier de chasse · {selectedRegion.name}</button>}
           {selectedPoint?.kind === "ship" && <button type="button" className={styles.primary} disabled={youthWelcome} onClick={() => { if (recordLocationV77()) onReturnShip(); }}>{youthWelcome ? "Vaisseau personnel : rite Blooded requis" : "Monter à bord"}</button>}
-          {selectedPoint?.service && <button type="button" className={styles.primary} disabled={youthServiceLocked} onClick={() => { const service = selectedPoint.service; if (service) { closeDialog(); onService(service); } }}>{youthServiceLocked ? "Formation préalable requise" : "Accéder au service"}</button>}
+          {selectedPoint?.service && <button type="button" className={styles.primary} disabled={youthServiceLocked} onClick={() => { const service = selectedPoint.service; if (service) { if (service === "medbay" && !recordLocationV77()) return; closeDialog(); onService(service); } }}>{youthServiceLocked ? "Formation préalable requise" : "Accéder au service"}</button>}
           {!youthWelcome && selectedPoint?.kind === "audience" && !progress.audienceOutcome && <button type="button" className={styles.primary} onClick={() => { const result = persistAction({ type: "audience" }); setDialog(current => current ? { ...current, message: result.message } : current); }}>Présenter mon dossier</button>}
           <button type="button" onClick={closeDialog}>{interior ? "Revenir dans la salle" : "Revenir à la cité"}</button>
         </div>

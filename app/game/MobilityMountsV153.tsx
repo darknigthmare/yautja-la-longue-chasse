@@ -17,15 +17,18 @@ import {
 } from './systems/mobility/mountTournamentV156';
 import {mountExpeditionV153,mountExpeditionPrestigeRefusalV153} from './systems/mobility/mountExpeditionsV153';
 import {honorForCampaignRankV169} from './systems/honorSourcesV169';
+import { MOUNT_SADDLE_FORGE_V19, mountSaddleQuoteV19 } from "./systems/mountSaddleForgeV19";
+import { TROPHY_EXCHANGE_CLANS_V147 } from "./systems/trophyUsagesV147";
 import MountExpeditionRouteV153,{MountExpeditionPortraitV153} from './MountExpeditionV153';
 import AnimalAppearanceEditor from './AnimalAppearanceEditor';
 import {mountAppearanceArt} from './mountAppearanceArt';
+import {USER_HUNTER_MOUNT_ANIMATIONS} from './userHunterMountAnimations';
 import styles from './MobilityGarage.module.css';
 
-export interface MobilityMountsV153Props {save:SaveGame;mountId:string;allowed:boolean;onCommand?:MountWriterV153;onRideCommand?:MountRideWriterV156;onMessage:(message:string)=>void}
+export interface MobilityMountsV153Props {save:SaveGame;mountId:string;allowed:boolean;onCommand?:MountWriterV153;onRideCommand?:MountRideWriterV156;onSaddleForge?:(mountId:string,clanId:string)=>boolean;onMessage:(message:string)=>void}
 
 /** MOB-012 : recrutement explicite, séances de lien, peur, fatigue, blessures et soins d'une monture. */
-export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRideCommand,onMessage}:MobilityMountsV153Props){
+export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRideCommand,onSaddleForge,onMessage}:MobilityMountsV153Props){
  const [condition,setCondition]=useState<MountConditionV153>('calm');
  const profile=mountProfileV153(mountId);
  if(!profile)return null;
@@ -104,9 +107,35 @@ export default function MobilityMountsV153({save,mountId,allowed,onCommand,onRid
    </>}
   </div>}
   {mount&&<div data-mount-recruited={mount.id}>
+   {onSaddleForge&&<section data-mount-saddle-forge-v19={mount.id}>
+    <h4>Selle renforcée de clan · sellerie des Forges</h4>
+    <p>Tier {MOUNT_SADDLE_FORGE_V19.tier} · {MOUNT_SADDLE_FORGE_V19.rarity}
+      · niveau conseillé {MOUNT_SADDLE_FORGE_V19.recommendedLevel}/{MOUNT_SADDLE_FORGE_V19.levelCap}
+      (équilibrage original, pas d’XP).
+      BOND {MOUNT_SADDLE_FORGE_V19.requiredBond} et {MOUNT_SADDLE_FORGE_V19.materialUnits} matériaux
+      du même clan : fatigue -{MOUNT_SADDLE_FORGE_V19.fatigueReduction} par exercice réussi.
+      Aucune réduction de panique ou de blessures.</p>
+    {mount.saddleForgeV19&&<p data-mount-saddle-receipt={mount.saddleForgeV19.clanId}>
+      Selle déjà posée : {mount.saddleForgeV19.clanId}, {mount.saddleForgeV19.materialUnits} matériaux.
+      Équipement personnel lié à cette monture, sans changement de son espèce.</p>}
+    {TROPHY_EXCHANGE_CLANS_V147.filter(clan=>
+      (MOUNT_SADDLE_FORGE_V19.allowedClanIds as readonly string[]).includes(clan.id)
+    ).map(clan=>{
+      const quote=mountSaddleQuoteV19(save,mount.id,clan.id,{atStable:true});
+      return <div key={clan.id} data-mount-saddle-clan={clan.id}>
+       <p>{clan.name} · {quote.availableUnits}/{quote.requiredUnits} matériaux disponibles.</p>
+       <p className={styles.hint}>{quote.reason}</p>
+       <button type="button" disabled={!allowed||!quote.ok||!!state.session||!!rides.active}
+         onClick={()=>{if(onSaddleForge(mount.id,clan.id))onMessage("Selle de clan enregistrée.");}}>
+         {mount.saddleForgeV19?"Déjà équipée":"Forger une selle avec "+clan.name}
+       </button>
+      </div>;
+    })}
+   </section>}
    {mount.proof.kind==='tournament'&&<p data-mount-tournament-victory>Tournoi des Bêtes remporté · {(mount.proof.ticks/60).toFixed(1)} s · {mount.proof.impacts} choc(s).</p>}
    {mount.proof.adoptionMarks!==undefined&&<p data-mount-adoption-receipt={mount.proof.adoptionMarks}>Adopté à l’élevage des Forges · {mount.proof.adoptionMarks} marques</p>}
    {appearanceArt&&<AnimalAppearanceEditor key={mount.id} name={profile.name} sprite={appearanceArt} saved={mount.appearance}
+    ridingVisuals={!terrain?USER_HUNTER_MOUNT_ANIMATIONS:undefined}
     disabled={!can||!!state.session||!!rides.active}
     onSave={appearance=>order({type:'customize',mountId:mount.id,appearance})}/>}
    <dl className={styles.metrics}><div><dt>BOND</dt><dd data-mount-bond={mount.bond}>{mount.bond} / 100</dd></div><div><dt>Fatigue</dt><dd data-mount-fatigue={mount.fatigue}>{mount.fatigue} / 100</dd></div><div><dt>Blessures</dt><dd data-mount-injury={mount.injury}>{mount.injury} / 100</dd></div><div><dt>Séances</dt><dd>{mount.sessions}</dd></div></dl>

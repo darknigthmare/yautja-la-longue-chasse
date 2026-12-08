@@ -1,0 +1,354 @@
+{
+  "schema": "yautja.phg-v182-recovery-import.20261205.v1",
+  "date": "2026-12-05",
+  "sourceDelivery": {
+    "kind": "published-git-baseline",
+    "repository": "darknigthmare/yautja-la-longue-chasse",
+    "commit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+    "pullRequest": 256,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/tree/c452d231de2a7b9f6fc230d3723c43e55bad164e"
+  },
+  "historicalProducerPullRequest": 232,
+  "summary": {
+    "originalConcepts": 1,
+    "derivativePngs": 9,
+    "archivePngEntries": 10,
+    "distinctPngContents": 9,
+    "historicalRecords": 10,
+    "preferredRecords": 0,
+    "archiveBytes": 3454724,
+    "pngEntryBytes": 3297450,
+    "distinctPngBytes": 3163105,
+    "sourceAuxiliaryFiles": 3,
+    "newGenerations": 0,
+    "pixelTransformationsDuringRecovery": 0,
+    "humanArtValidated": false,
+    "canonCertified": false,
+    "animationReady": false,
+    "rigReady": false,
+    "gameplayIntegrated": false,
+    "gameplayEquipmentUnlock": false
+  },
+  "archive": {
+    "name": "YAUTJA_PHG_V182_JOTUN_SHOCK_GAUNTLET_DRAFT.zip",
+    "sha256": "f345ca9cabe4a91841c221ad77d3efe2f2d29d7814fe0c4567f7f07da668fff3",
+    "bytes": 3454724,
+    "segments": 6,
+    "zipEntries": 13,
+    "crc": "passed"
+  },
+  "pinnedInputs": [
+    {
+      "path": "art-source/phg-v182/archive/YAUTJA_PHG_V182_JOTUN_SHOCK_GAUNTLET_DRAFT.zip.part01",
+      "gitBlobSha1": "e397cea66fa3258b129d7a93d8fc419a969c97b3",
+      "sha256": "7dbd983ca494d8a6257a6c5ea20c945eb3ff8f3cedf87848697e377c528d7381",
+      "bytes": 589824,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    },
+    {
+      "path": "art-source/phg-v182/archive/YAUTJA_PHG_V182_JOTUN_SHOCK_GAUNTLET_DRAFT.zip.part02",
+      "gitBlobSha1": "bf93cbf57348a078bdfbfbaf69ece14f32d94a98",
+      "sha256": "7cb8cbb5030c9b3e97978e8bf4b55f149d3ee01ecd4c313f4256e51b9dacb34e",
+      "bytes": 589824,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    },
+    {
+      "path": "art-source/phg-v182/archive/YAUTJA_PHG_V182_JOTUN_SHOCK_GAUNTLET_DRAFT.zip.part03",
+      "gitBlobSha1": "7285d7babe958c4f5725f5d74c3a63c2a045d7ff",
+      "sha256": "30b1a547f7ad2bf8cbd988f539efa4a8b3a1e63ca03203cf6d82f7d8b83bcf19",
+      "bytes": 589824,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    },
+    {
+      "path": "art-source/phg-v182/archive/YAUTJA_PHG_V182_JOTUN_SHOCK_GAUNTLET_DRAFT.zip.part04",
+      "gitBlobSha1": "e204b3ac83c2541c731c2b16e780db2895b644df",
+      "sha256": "2d92bdb5e4d1ca818db936bb6f788a70d83fffc51dfe3500677df0b424eaea22",
+      "bytes": 589824,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    },
+    {
+      "path": "art-source/phg-v182/archive/YAUTJA_PHG_V182_JOTUN_SHOCK_GAUNTLET_DRAFT.zip.part05",
+      "gitBlobSha1": "f74e2c5c3975a2840f28c89d205ff25978299551",
+      "sha256": "cb4a112a14bd9ba131dc98cfbed76c955ebd1a5ec8874bf4a714b7b26130b395",
+      "bytes": 589824,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    },
+    {
+      "path": "art-source/phg-v182/archive/YAUTJA_PHG_V182_JOTUN_SHOCK_GAUNTLET_DRAFT.zip.part06",
+      "gitBlobSha1": "3bf24f839434501451d60f5c235fc241d619d62c",
+      "sha256": "ff53414900d7b4d5efe6dae4f72c56e23d623c39b16d1aff1ada18873518a1dd",
+      "bytes": 505604,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    },
+    {
+      "path": "docs/customization/phg-v182/README.md",
+      "gitBlobSha1": "d29d4749a76a238e7fb9d4be5326139675327361",
+      "sha256": "25886254f773fcf1d06c997cf809e3abd4dcf5dc7073e76862da0b7963e2bb8d",
+      "bytes": 5748,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    },
+    {
+      "path": "docs/customization/phg-v182/CONTINUATION_STATE.json",
+      "gitBlobSha1": "f19d198410ebda8e114a8cac6ecc5859e9e94db8",
+      "sha256": "dbbd34713e38683596a01011c049356b93cfdf6d167f5b64c5e8df3ccea7f119",
+      "bytes": 5064,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    },
+    {
+      "path": "scripts/restore-phg-v182-candidates.mjs",
+      "gitBlobSha1": "446f0f7e7830abd8e420784bd9c4c6e61a567f88",
+      "sha256": "9ea6da2ad0aefe85a6fd6c02161cf4094902d0a1ee4711646a918b284443038a",
+      "bytes": 2492,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    },
+    {
+      "path": "public/game/assets/v182/draft/jotun-shock-gauntlet-3q.png",
+      "gitBlobSha1": "056c687914e8f0c3ff3c006e41a5aec4770783f6",
+      "sha256": "f09b24dcdb3b76dbc0122afc6088b37e3f2118778fe793c1f237ecdb967df1b7",
+      "bytes": 157413,
+      "sourceCommit": "c452d231de2a7b9f6fc230d3723c43e55bad164e"
+    }
+  ],
+  "sourceDocuments": [
+    "docs/customization/phg-v182/README.md",
+    "docs/customization/phg-v182/CONTINUATION_STATE.json",
+    "scripts/restore-phg-v182-candidates.mjs",
+    "production/dlc-delta-recovery-20261205/art-reference-audit/JOTUN_REFERENCE_AUDIT.md"
+  ],
+  "archiveMembers": [
+    {
+      "archiveEntry": "sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "bytes": 2149670,
+      "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+      "galleryRecordId": "phg-v182-archive-20261205:original-3q",
+      "producerRecord": {
+        "path": "sprites/jotun-shock-gauntlet-original-3q-alpha-DRAFT.png",
+        "sizeBytes": 2149670,
+        "width": 1510,
+        "height": 1010,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "cc6a9f27b7a0dc0e2741892fee1c7e741e7265630b86b02a8276a0bd1e2c21eb",
+        "status": "draft-original-concept"
+      }
+    },
+    {
+      "archiveEntry": "sprites/shock-gauntlet-3q-draft-preview-384x256.png",
+      "bytes": 157413,
+      "sha256": "f09b24dcdb3b76dbc0122afc6088b37e3f2118778fe793c1f237ecdb967df1b7",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/sprites/shock-gauntlet-3q-draft-preview-384x256.png",
+      "galleryRecordId": "phg-v182-archive-20261205:preview-384x256",
+      "producerRecord": {
+        "path": "sprites/shock-gauntlet-3q-draft-preview-384x256.png",
+        "sizeBytes": 157413,
+        "width": 384,
+        "height": 256,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "f09b24dcdb3b76dbc0122afc6088b37e3f2118778fe793c1f237ecdb967df1b7",
+        "status": "draft-original-concept"
+      }
+    },
+    {
+      "archiveEntry": "vfx/shock-gauntlet-emissive-red-mask-study.png",
+      "bytes": 134345,
+      "sha256": "04f9b2d9af3eaef50ef35f3902a114eba7aed97dcb9d46bb104f89c944115838",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-emissive-red-mask-study.png",
+      "galleryRecordId": "phg-v182-archive-20261205:red-emissive-mask",
+      "producerRecord": {
+        "path": "vfx/shock-gauntlet-emissive-red-mask-study.png",
+        "sizeBytes": 134345,
+        "width": 1510,
+        "height": 1010,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "04f9b2d9af3eaef50ef35f3902a114eba7aed97dcb9d46bb104f89c944115838",
+        "status": "study-not-ready-for-compositing"
+      }
+    },
+    {
+      "archiveEntry": "vfx/shock-gauntlet-light-pulse-phase-01.png",
+      "bytes": 66363,
+      "sha256": "04c72deb86ca6ef2749bc4d472e91e9a299a9670dbc841a0c56cb5c93fc4cc78",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-01.png",
+      "galleryRecordId": "phg-v182-archive-20261205:light-pulse-01",
+      "producerRecord": {
+        "path": "vfx/shock-gauntlet-light-pulse-phase-01.png",
+        "sizeBytes": 66363,
+        "width": 1510,
+        "height": 1010,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "04c72deb86ca6ef2749bc4d472e91e9a299a9670dbc841a0c56cb5c93fc4cc78",
+        "status": "study-not-ready-for-compositing"
+      }
+    },
+    {
+      "archiveEntry": "vfx/shock-gauntlet-light-pulse-phase-02.png",
+      "bytes": 91575,
+      "sha256": "6b0a6d56d83fa5ed9d55d5e570058e425ea43d263f2a1e26a755a0027fb6d2de",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-02.png",
+      "galleryRecordId": "phg-v182-archive-20261205:light-pulse-02",
+      "producerRecord": {
+        "path": "vfx/shock-gauntlet-light-pulse-phase-02.png",
+        "sizeBytes": 91575,
+        "width": 1510,
+        "height": 1010,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "6b0a6d56d83fa5ed9d55d5e570058e425ea43d263f2a1e26a755a0027fb6d2de",
+        "status": "study-not-ready-for-compositing"
+      }
+    },
+    {
+      "archiveEntry": "vfx/shock-gauntlet-light-pulse-phase-03.png",
+      "bytes": 111252,
+      "sha256": "82cf5e439296afdc484bceb09e168834195204759d43169cc0ac1fe33baa98e5",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-03.png",
+      "galleryRecordId": "phg-v182-archive-20261205:light-pulse-03",
+      "producerRecord": {
+        "path": "vfx/shock-gauntlet-light-pulse-phase-03.png",
+        "sizeBytes": 111252,
+        "width": 1510,
+        "height": 1010,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "82cf5e439296afdc484bceb09e168834195204759d43169cc0ac1fe33baa98e5",
+        "status": "study-not-ready-for-compositing"
+      }
+    },
+    {
+      "archiveEntry": "vfx/shock-gauntlet-light-pulse-phase-04.png",
+      "bytes": 134345,
+      "sha256": "04f9b2d9af3eaef50ef35f3902a114eba7aed97dcb9d46bb104f89c944115838",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/vfx/shock-gauntlet-light-pulse-phase-04.png",
+      "galleryRecordId": "phg-v182-archive-20261205:light-pulse-04",
+      "producerRecord": {
+        "path": "vfx/shock-gauntlet-light-pulse-phase-04.png",
+        "sizeBytes": 134345,
+        "width": 1510,
+        "height": 1010,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "04f9b2d9af3eaef50ef35f3902a114eba7aed97dcb9d46bb104f89c944115838",
+        "status": "study-not-ready-for-compositing"
+      }
+    },
+    {
+      "archiveEntry": "studies/emitter-front-CROP-ONLY.png",
+      "bytes": 299151,
+      "sha256": "2d0de84850e5397332828ccc5d429ab0508b404e132271bffc972a74ad44f27b",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/studies/emitter-front-CROP-ONLY.png",
+      "galleryRecordId": "phg-v182-archive-20261205:emitter-crop-only",
+      "producerRecord": {
+        "path": "studies/emitter-front-CROP-ONLY.png",
+        "sizeBytes": 299151,
+        "width": 337,
+        "height": 524,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "2d0de84850e5397332828ccc5d429ab0508b404e132271bffc972a74ad44f27b",
+        "status": "study-not-ready-for-compositing"
+      }
+    },
+    {
+      "archiveEntry": "studies/visible-lower-crank-CROP-ONLY.png",
+      "bytes": 80272,
+      "sha256": "81c2ccb9a3787c8bdda3b01ce8fe5458eca4801156be0a945446c604f8ebad4a",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/studies/visible-lower-crank-CROP-ONLY.png",
+      "galleryRecordId": "phg-v182-archive-20261205:lower-crank-crop-only",
+      "producerRecord": {
+        "path": "studies/visible-lower-crank-CROP-ONLY.png",
+        "sizeBytes": 80272,
+        "width": 326,
+        "height": 295,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "81c2ccb9a3787c8bdda3b01ce8fe5458eca4801156be0a945446c604f8ebad4a",
+        "status": "study-not-ready-for-compositing"
+      }
+    },
+    {
+      "archiveEntry": "studies/visible-upper-crank-CROP-ONLY.png",
+      "bytes": 73064,
+      "sha256": "b56c3f940a77c45bb943b1988f2628efb3a58051f6c53d7ef457218e8c000421",
+      "installedPath": "public/game/dlc-recovery/phg-v182-20261205/studies/visible-upper-crank-CROP-ONLY.png",
+      "galleryRecordId": "phg-v182-archive-20261205:upper-crank-crop-only",
+      "producerRecord": {
+        "path": "studies/visible-upper-crank-CROP-ONLY.png",
+        "sizeBytes": 73064,
+        "width": 330,
+        "height": 244,
+        "colorMode": "RGBA",
+        "hasTransparentPixels": true,
+        "hasVisiblePixels": true,
+        "sha256": "b56c3f940a77c45bb943b1988f2628efb3a58051f6c53d7ef457218e8c000421",
+        "status": "study-not-ready-for-compositing"
+      }
+    },
+    {
+      "archiveEntry": "README.md",
+      "bytes": 1118,
+      "sha256": "fbc4f14752a9749a9d20c9dad39d7d32568099f4a93e7e1d8f803e163782d939",
+      "installedPath": "production/dlc-v182-recovery-20261205/source/README.md",
+      "galleryRecordId": null,
+      "producerRecord": null
+    },
+    {
+      "archiveEntry": "manifest-v182.json",
+      "bytes": 4874,
+      "sha256": "7d0a4007ebbdd675ab032a1dcca548ce33bb3852919734bccf3d0117233fdd2a",
+      "installedPath": "production/dlc-v182-recovery-20261205/source/manifest-v182.json",
+      "galleryRecordId": null,
+      "producerRecord": null
+    },
+    {
+      "archiveEntry": "PREVIEW_V182.jpg",
+      "bytes": 183141,
+      "sha256": "69d9d124b3a8856b4b808a4184e05494bf273ace430d0b2064a8b94e6208b08d",
+      "installedPath": "production/dlc-v182-recovery-20261205/source/PREVIEW_V182.jpg",
+      "galleryRecordId": null,
+      "producerRecord": null
+    }
+  ],
+  "existingForgePreview": {
+    "path": "public/game/assets/v182/draft/jotun-shock-gauntlet-3q.png",
+    "sha256": "f09b24dcdb3b76dbc0122afc6088b37e3f2118778fe793c1f237ecdb967df1b7",
+    "gitBlobSha1": "056c687914e8f0c3ff3c006e41a5aec4770783f6",
+    "matchesArchiveEntry": "sprites/shock-gauntlet-3q-draft-preview-384x256.png",
+    "byteIdentical": true,
+    "changed": false
+  },
+  "duplicateContentGroups": [
+    {
+      "archiveEntries": [
+        "vfx/shock-gauntlet-emissive-red-mask-study.png",
+        "vfx/shock-gauntlet-light-pulse-phase-04.png"
+      ],
+      "sha256": "04f9b2d9af3eaef50ef35f3902a114eba7aed97dcb9d46bb104f89c944115838",
+      "reason": "Historical phase 04 uses the same full-alpha emission mask."
+    }
+  ],
+  "decision": "Expose all ten draft file identities only in historical source review; keep the two equal byte contents explicit and preserve all previous selection decisions.",
+  "nativeNature": "Historical generated RGB concept with a baked checkerboard removed by software matte segmentation before V182 publication; exact archived bytes recovered here, not a native transparent imagegen output.",
+  "limitations": [
+    "Archive provisoire V182 du 30 novembre 2026 ; récupération des octets existants, sans nouvelle génération ni retouche.",
+    "Une illustration source et neuf dérivés techniques : dix chemins PNG, neuf contenus distincts, pas dix armes indépendantes.",
+    "La source générée avait un damier RGB incrusté ; le détourage logiciel historique est conservé et n’est pas présenté comme un alpha natif de génération.",
+    "Les deux manivelles et l’émetteur sont des découpes partielles du même concept ; les surfaces masquées, pivots et vues opposées restent à produire.",
+    "Le masque rouge et ses variantes d’alpha sont des études de lumière, pas une animation ultrasonique Hunting Grounds.",
+    "Proportions, matériaux, implantation et mécanique non certifiés conformes à PHG ; aucune validation artistique humaine, aucun rig ni animation prête.",
+    "Consultation historique uniquement : aucun équipement, statistique, déblocage, corps PNJ, comportement ou changement de sauvegarde.",
+    "L’étude représente un équipement isolé ; elle ne remplace ni Grendel du film, ni le corps Jotun PHG, ni la tentative refusée du 5 décembre."
+  ]
+}

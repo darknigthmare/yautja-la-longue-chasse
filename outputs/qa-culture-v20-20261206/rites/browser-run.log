@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "checks": 18,
+  "screenshots": [
+    {
+      "file": "1100-blocked-rites.png",
+      "width": 1100,
+      "sha256": "25fda208a8818bd70485b7ada23d3556db157f959aed6758b1785af46a77dfe5"
+    },
+    {
+      "file": "390-mark-preserved.png",
+      "width": 390,
+      "sha256": "75b113077838e42d21963f3fa5cd7277a5f90abfa8dab36b44ed2570494e6f29"
+    }
+  ],
+  "errors": [],
+  "missingAssets": []
+}

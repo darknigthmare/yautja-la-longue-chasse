@@ -1,0 +1,300 @@
+{
+  "date": "2026-12-05",
+  "scope": "15 native shoulder-cannon sprites, muzzle position and native direction before rig transform",
+  "artStatus": "generated-unvalidated",
+  "coordinateContract": "Normalized coordinates refer to cropped native pixels; source alpha128 bounds scale placement, source muzzle/pivot remain in native pixels",
+  "results": [
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-1",
+      "nativePng": "public/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-1.png",
+      "before": {
+        "muzzle": [
+          0.05,
+          0.34
+        ],
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.05,
+        0.34
+      ],
+      "flipX": true,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref02-heavy-twin-cannon-weapon-2",
+      "nativePng": "public/assets/produced-arsenal/user-ref02-heavy-twin-cannon-weapon-2.png",
+      "before": {
+        "muzzle": [
+          0.03,
+          0.31
+        ],
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.03,
+        0.31
+      ],
+      "flipX": true,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref03-crimson-horned-mask-weapon-2",
+      "nativePng": "public/assets/produced-arsenal/user-ref03-crimson-horned-mask-weapon-2.png",
+      "before": {
+        "muzzle": [
+          0.03,
+          0.33
+        ],
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.02,
+        0.25
+      ],
+      "flipX": true,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref04-grayscale-heavy-weapon-1",
+      "nativePng": "public/assets/produced-arsenal/user-ref04-grayscale-heavy-weapon-1.png",
+      "before": {
+        "muzzle": [
+          0.96,
+          0.21
+        ],
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.96,
+        0.3
+      ],
+      "flipX": false,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref08-silver-bone-trophies-weapon-2",
+      "nativePng": "public/assets/produced-arsenal/user-ref08-silver-bone-trophies-weapon-2.png",
+      "before": {
+        "muzzle": [
+          0.95,
+          0.21
+        ],
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.95,
+        0.21
+      ],
+      "flipX": false,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref09-black-harness-hunter-weapon-2",
+      "nativePng": "public/assets/produced-arsenal/user-ref09-black-harness-hunter-weapon-2.png",
+      "before": {
+        "muzzle": [
+          0.94,
+          0.27
+        ],
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.94,
+        0.27
+      ],
+      "flipX": false,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref10-heavy-cannon-statue-weapon-1",
+      "nativePng": "public/assets/produced-arsenal/user-ref10-heavy-cannon-statue-weapon-1.png",
+      "before": {
+        "muzzle": [
+          0.23,
+          0.25
+        ],
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.23,
+        0.21
+      ],
+      "flipX": true,
+      "rotationDegrees": 50,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-3",
+      "nativePng": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-3.png",
+      "before": {
+        "muzzle": null,
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.01,
+        0.42
+      ],
+      "flipX": true,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref12-crowned-cyber-hunter-weapon-4",
+      "nativePng": "public/assets/produced-arsenal/user-ref12-crowned-cyber-hunter-weapon-4.png",
+      "before": {
+        "muzzle": null,
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.94,
+        0.32
+      ],
+      "flipX": false,
+      "rotationDegrees": 16,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-1",
+      "nativePng": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-1.png",
+      "before": {
+        "muzzle": null,
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.4,
+        0.2
+      ],
+      "flipX": true,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref13-silhouette-c-weapon-2",
+      "nativePng": "public/assets/produced-arsenal/user-ref13-silhouette-c-weapon-2.png",
+      "before": {
+        "muzzle": null,
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.4,
+        0.2
+      ],
+      "flipX": true,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref13-silhouette-d-weapon-1",
+      "nativePng": "public/assets/produced-arsenal/user-ref13-silhouette-d-weapon-1.png",
+      "before": {
+        "muzzle": null,
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.94,
+        0.22
+      ],
+      "flipX": false,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref16-phantom-weapon-1",
+      "nativePng": "public/assets/produced-arsenal/user-ref16-phantom-weapon-1.png",
+      "before": {
+        "muzzle": null,
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.5,
+        0.19
+      ],
+      "flipX": false,
+      "rotationDegrees": 0,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Frontal view; lateral barrel axis cannot be established from this source"
+    },
+    {
+      "id": "user-ref17-axe-cannon-statue-weapon-1",
+      "nativePng": "public/assets/produced-arsenal/user-ref17-axe-cannon-statue-weapon-1.png",
+      "before": {
+        "muzzle": null,
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.06,
+        0.58
+      ],
+      "flipX": true,
+      "rotationDegrees": -30,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    },
+    {
+      "id": "user-ref19-blooded-weapon-1",
+      "nativePng": "public/assets/produced-arsenal/user-ref19-blooded-weapon-1.png",
+      "before": {
+        "muzzle": [
+          0.08,
+          0.22
+        ],
+        "flipX": null,
+        "rotationDegrees": 0
+      },
+      "muzzleNormalized": [
+        0.03,
+        0.25
+      ],
+      "flipX": true,
+      "rotationDegrees": -10,
+      "method": "Native PNG visual review; projected barrel angle is an estimate, not 3D metrology",
+      "limits": "Perspective silhouette; hidden machinery not established by source"
+    }
+  ],
+  "pistol": {
+    "id": "user-ref06-polearm-partner-weapon-2",
+    "muzzleNormalized": [
+      0.02,
+      0.37
+    ],
+    "flipX": true,
+    "rotationDegrees": 0,
+    "sourceBoreAxis": [
+      -1,
+      0
+    ]
+  }
+}

@@ -23,6 +23,14 @@ try{
  await page.goto('http://127.0.0.1:4189/',{waitUntil:'networkidle'});await page.bringToFront();
  const click=name=>page.getByRole('button',{name,exact:true}).click();
  const state=()=>page.locator('[data-mobility-yard]').evaluate(e=>Object.fromEntries(['x','y','speed','heading','tick','paused'].map(k=>[k,e.getAttribute('data-'+k)])));
+ const nextPaint=async previous=>{
+  const observation=await page.waitForFunction(tick=>{
+   const e=document.querySelector('[data-mobility-yard]');
+   return e&&Number(e.getAttribute('data-tick'))>tick
+    ?Object.fromEntries(['x','y','speed','heading','tick','paused'].map(k=>[k,e.getAttribute('data-'+k)])):false;
+  },Number(previous.tick));
+  return observation.jsonValue();
+ };
  const stored=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('yautja-long-hunt.save')));
  await click('Prendre le Grav-Sled de formation');await click('Reprendre la conduite');
  await page.evaluate(()=>{window.__mobilityTouchTrace=[];for(const type of ['pointerdown','pointerup','pointercancel','lostpointercapture'])document.addEventListener(type,event=>{if(event.pointerType==='touch'&&window.__mobilityTouchTrace.length<100)window.__mobilityTouchTrace.push({type:event.type,id:event.pointerId,label:event.target.closest?.('button')?.getAttribute('aria-label')??'',trusted:event.isTrusted});},true);});
@@ -37,9 +45,18 @@ try{
  // Two independent contacts, both processed by React pointer handlers.
  await touch('touchStart',[forward,left]);await page.waitForTimeout(350);const turning=await state();
  check('two native touch contacts accelerate and turn',Number(turning.speed)>5&&Number(turning.heading)<-.05);
- await release(left,[forward]);await page.waitForTimeout(350);const released=await state();
- report.firstTouchObservation={turning,released,events:await page.evaluate(()=>window.__mobilityTouchTrace)};
- check('lifting steering finger preserves forward contact',Number(released.speed)>Number(turning.speed)&&Math.abs(Number(released.heading)-Number(turning.heading))<.2&&report.firstTouchObservation.events.some(e=>e.type==='pointerup'&&e.label==='Gauche'&&e.trusted)&&!report.firstTouchObservation.events.some(e=>e.type==='pointerup'&&e.label==='Avancer'));
+ await release(left,[forward]);
+ // The DOM publishes course snapshots about every 50 ms. The pre-release
+ // snapshot can therefore precede pointerup by several simulation ticks.
+ // Observe two fresh paints after release, then check sustained straight travel.
+ // This excludes an already queued render without relaxing the input assertion.
+ const releaseObserved=await state();
+ const firstReleasePaint=await nextPaint(releaseObserved);
+ const releaseBaseline=await nextPaint(firstReleasePaint);
+ await page.waitForTimeout(350);const released=await state();
+ const headingDelta=Math.abs(Number(released.heading)-Number(releaseBaseline.heading));
+ report.firstTouchObservation={turning,releaseObserved,firstReleasePaint,releaseBaseline,released,headingDelta,events:await page.evaluate(()=>window.__mobilityTouchTrace)};
+ check('lifting steering finger preserves forward contact',Number(released.tick)>Number(releaseBaseline.tick)&&Number(released.speed)>Number(releaseBaseline.speed)&&headingDelta<.00002&&report.firstTouchObservation.events.some(e=>e.type==='pointerup'&&e.label==='Gauche'&&e.trusted)&&!report.firstTouchObservation.events.some(e=>e.type==='pointerup'&&e.label==='Avancer'));
  await touch('touchEnd',[]);await click('Pause et enregistrer');
  const stable=(await stored()).mobilityV1.active.course.tick;await page.waitForTimeout(150);
  check('pause commits and freezes the real course',(await stored()).mobilityV1.active.course.tick===stable);

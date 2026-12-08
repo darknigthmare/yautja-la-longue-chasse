@@ -1,0 +1,1156 @@
+{
+  "variant": {
+    "id": "ref19-unblooded",
+    "name": "Unblooded — légende de la planche",
+    "referenceId": "ref-19",
+    "description": "Tête découverte ou masque de petite taille non déterminable; Longs brins gris/bleu; Torse peu couvert et armure asymétrique.",
+    "fullBodySrc": "/assets/user-variants/ref19-unblooded/full.png",
+    "referenceSrc": "/assets/user-variants/ref-19.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 94.24827,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 77.37241,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 63.56488,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 161.75173,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 178.62759,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 192.43512,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 109.58997,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 97.31661,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 91.17993,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 146.41003,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 158.68339,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 164.82007,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 414 : cinq personnages de 200–250 px de haut ; silhouettes lisibles, détails d’équipement très réduits. Parties cachées/reconstituées : Petites gravures, prises de mains, dos, Éléments d’armure très petits. Éléments des pieds comprennent la peau visible de la pose équipée. L’arme est réinterprétée depuis une référence de très faible résolution.; Correction visuelle finale 2026-12-05 : dreadlocks générées séparément avec ouverture faciale élargie, source historique conservée ; contour supérieur et cou lisibles dans assemblage.",
+    "defaultPartIds": [
+      "ref19-unblooded-head",
+      "ref19-unblooded-torso",
+      "ref19-unblooded-pelvis",
+      "ref19-unblooded-upper-arm-back",
+      "ref19-unblooded-upper-arm-front",
+      "ref19-unblooded-forearm-back",
+      "ref19-unblooded-forearm-front",
+      "ref19-unblooded-hand-back",
+      "ref19-unblooded-hand-front",
+      "ref19-unblooded-thigh-back",
+      "ref19-unblooded-thigh-front",
+      "ref19-unblooded-shin-back",
+      "ref19-unblooded-shin-front",
+      "ref19-unblooded-foot-back",
+      "ref19-unblooded-foot-front",
+      "ref19-unblooded-dreads",
+      "ref19-unblooded-shoulder-back",
+      "ref19-unblooded-chest",
+      "ref19-unblooded-gauntlet-back",
+      "ref19-unblooded-gauntlet-front",
+      "ref19-unblooded-belt",
+      "ref19-unblooded-thigh-armor-back",
+      "ref19-unblooded-thigh-armor-front",
+      "ref19-unblooded-greave-back",
+      "ref19-unblooded-greave-front",
+      "ref19-unblooded-foot-armor-back",
+      "ref19-unblooded-foot-armor-front"
+    ],
+    "weaponEntryIds": [
+      "user-ref19-unblooded-weapon-1",
+      "user-ref19-unblooded-weapon-2"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref19-unblooded-head",
+      "variantId": "ref19-unblooded",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref19-unblooded/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 89.54915,
+        "y": 24.0,
+        "width": 76.12881,
+        "height": 76.51525
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-torso",
+      "variantId": "ref19-unblooded",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref19-unblooded/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 84.13898,
+        "y": 77.71525,
+        "width": 88.10847,
+        "height": 116.31864
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-pelvis",
+      "variantId": "ref19-unblooded",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref19-unblooded/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 94.57288,
+        "y": 158.09492,
+        "width": 68.01356,
+        "height": 90.42712
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-upper-arm-back",
+      "variantId": "ref19-unblooded",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref19-unblooded/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 67.90847,
+        "y": 88.92203,
+        "width": 37.87119,
+        "height": 69.94576
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-upper-arm-front",
+      "variantId": "ref19-unblooded",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref19-unblooded/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 150.60678,
+        "y": 88.92203,
+        "width": 37.48475,
+        "height": 69.94576
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-forearm-back",
+      "variantId": "ref19-unblooded",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref19-unblooded/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 56.31525,
+        "y": 139.15932,
+        "width": 33.62034,
+        "height": 62.98983
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-forearm-front",
+      "variantId": "ref19-unblooded",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref19-unblooded/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 166.06441,
+        "y": 139.15932,
+        "width": 34.00678,
+        "height": 62.98983
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-hand-back",
+      "variantId": "ref19-unblooded",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref19-unblooded/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 51.29153,
+        "y": 188.23729,
+        "width": 25.89153,
+        "height": 44.44068
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-hand-front",
+      "variantId": "ref19-unblooded",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref19-unblooded/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 178.81695,
+        "y": 188.23729,
+        "width": 25.89153,
+        "height": 44.82712
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-thigh-back",
+      "variantId": "ref19-unblooded",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref19-unblooded/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 86.07119,
+        "y": 180.50847,
+        "width": 29.75593,
+        "height": 95.45085
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-thigh-front",
+      "variantId": "ref19-unblooded",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref19-unblooded/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 140.17288,
+        "y": 180.50847,
+        "width": 29.75593,
+        "height": 95.45085
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-shin-back",
+      "variantId": "ref19-unblooded",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref19-unblooded/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 76.79661,
+        "y": 251.22712,
+        "width": 31.68814,
+        "height": 99.31525
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-shin-front",
+      "variantId": "ref19-unblooded",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref19-unblooded/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 147.12881,
+        "y": 251.22712,
+        "width": 31.68814,
+        "height": 99.31525
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-foot-back",
+      "variantId": "ref19-unblooded",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref19-unblooded/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 60.95254,
+        "y": 333.92542,
+        "width": 36.71186,
+        "height": 32.07458
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-foot-front",
+      "variantId": "ref19-unblooded",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref19-unblooded/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 157.17627,
+        "y": 333.92542,
+        "width": 37.87119,
+        "height": 32.07458
+      },
+      "removable": false
+    },
+    {
+      "id": "ref19-unblooded-dreads",
+      "variantId": "ref19-unblooded",
+      "slot": "dreads",
+      "name": "Dreadlocks à ouverture faciale dégagée",
+      "src": "/assets/user-variants/ref19-unblooded/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 78.90658,
+        "y": 29.13,
+        "width": 98.18685,
+        "height": 116.28
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-shoulder-back",
+      "variantId": "ref19-unblooded",
+      "slot": "shoulder-back",
+      "name": "Épaulière unique",
+      "src": "/assets/user-variants/ref19-unblooded/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 69.70156,
+        "y": 88.98,
+        "width": 38.35424,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-chest",
+      "variantId": "ref19-unblooded",
+      "slot": "chest",
+      "name": "Harnais croisé",
+      "src": "/assets/user-variants/ref19-unblooded/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 94.24827,
+        "y": 90.69,
+        "width": 67.50346,
+        "height": 87.21
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-gauntlet-back",
+      "variantId": "ref19-unblooded",
+      "slot": "gauntlet-back",
+      "name": "Gantelet arrière",
+      "src": "/assets/user-variants/ref19-unblooded/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 47.50296,
+        "y": 145.53474,
+        "width": 44.39719,
+        "height": 57.89051
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-gauntlet-front",
+      "variantId": "ref19-unblooded",
+      "slot": "gauntlet-front",
+      "name": "Gantelet avant",
+      "src": "/assets/user-variants/ref19-unblooded/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 164.09985,
+        "y": 145.53474,
+        "width": 44.39719,
+        "height": 57.89051
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-belt",
+      "variantId": "ref19-unblooded",
+      "slot": "belt",
+      "name": "Ceinture et pagne bleu",
+      "src": "/assets/user-variants/ref19-unblooded/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 89.64576,
+        "y": 171.06,
+        "width": 76.70847,
+        "height": 78.66
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-thigh-armor-back",
+      "variantId": "ref19-unblooded",
+      "slot": "thigh-armor-back",
+      "name": "Cuissard arrière",
+      "src": "/assets/user-variants/ref19-unblooded/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 81.97492,
+        "y": 191.58,
+        "width": 32.21756,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-thigh-armor-front",
+      "variantId": "ref19-unblooded",
+      "slot": "thigh-armor-front",
+      "name": "Cuissard avant",
+      "src": "/assets/user-variants/ref19-unblooded/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 141.80753,
+        "y": 191.58,
+        "width": 32.21756,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-greave-back",
+      "variantId": "ref19-unblooded",
+      "slot": "greave-back",
+      "name": "Grève arrière",
+      "src": "/assets/user-variants/ref19-unblooded/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 75.29266,
+        "y": 280.19581,
+        "width": 44.04789,
+        "height": 65.58838
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-greave-front",
+      "variantId": "ref19-unblooded",
+      "slot": "greave-front",
+      "name": "Grève avant",
+      "src": "/assets/user-variants/ref19-unblooded/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 136.65944,
+        "y": 280.19581,
+        "width": 44.04789,
+        "height": 65.58838
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-foot-armor-back",
+      "variantId": "ref19-unblooded",
+      "slot": "foot-armor-back",
+      "name": "Pied équipé arrière",
+      "src": "/assets/user-variants/ref19-unblooded/foot-armor-back.png",
+      "bone": "footBack",
+      "z": 44,
+      "placement": {
+        "x": 63.56488,
+        "y": 340.35,
+        "width": 46.02508,
+        "height": 25.65
+      },
+      "removable": true
+    },
+    {
+      "id": "ref19-unblooded-foot-armor-front",
+      "variantId": "ref19-unblooded",
+      "slot": "foot-armor-front",
+      "name": "Pied équipé avant",
+      "src": "/assets/user-variants/ref19-unblooded/foot-armor-front.png",
+      "bone": "footFront",
+      "z": 45,
+      "placement": {
+        "x": 146.41003,
+        "y": 340.35,
+        "width": 46.02508,
+        "height": 25.65
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref19-unblooded-weapon-1",
+      "label": "Lame ramifiée double · Unblooded — légende de la planche",
+      "family": "polearm",
+      "character": "Unblooded — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "polearm"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-unblooded-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref19-unblooded-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-2",
+      "label": "Lame de poignet courbe · Unblooded — légende de la planche",
+      "family": "wristblades",
+      "character": "Unblooded — légende de la planche",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref19-unblooded-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref19-unblooded-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur fdd7c370a647552a47526558986b136b.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref19-unblooded-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref19-unblooded-weapon-1.png",
+      "width": 889,
+      "height": 83,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 887,
+        "height": 80
+      },
+      "pivot": {
+        "x": 444.5,
+        "y": 41.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 180,
+        "rotationDegrees": -65,
+        "status": "working-placement"
+      },
+      "sha256": "f77a522a6f85753b157f8eee2ae211f36fae35ccab37961f2d72a8ea4c81e87e",
+      "bytes": 74411,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref19-unblooded-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png",
+      "width": 33,
+      "height": 166,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 31,
+        "height": 164
+      },
+      "pivot": {
+        "x": 16.5,
+        "y": 16.6
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 58,
+        "rotationDegrees": -25,
+        "status": "working-placement"
+      },
+      "sha256": "e8b4d4544ae73d21b373323e71b4c189deb7e63b6f9d23f8ed018fdd57aba6e8",
+      "bytes": 9499,
+      "referenceIds": [
+        "ref-19"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "ref19-unblooded",
+    "sourceKitSha256": "6a97f4c8cc01c0866089519a77e6347953f5ebe24bd8dc04201fdde722758ff5",
+    "equipmentSources": {
+      "generated/ref19-unblooded-dreads-v2.png": "7be0534e306404d5cb3178cc2b69a8143eb321f6b38edf5fedbee7cc06a8b6ef"
+    },
+    "fullCrop": [
+      46,
+      13,
+      392,
+      887
+    ],
+    "bodyCrop": [
+      496,
+      15,
+      397,
+      885
+    ],
+    "sourceBodySize": [
+      397,
+      885
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 12,
+    "weaponCount": 2,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/head.png",
+        "width": 197,
+        "height": 198,
+        "sha256": "9a1badb0c205849c42559bbe291ccd3ba5c29da126345d7e447d18bd9c1a3739",
+        "bytes": 50961,
+        "visiblePixels": 17222,
+        "transparentPixels": 21784,
+        "bounds": [
+          0,
+          0,
+          197,
+          198
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/torso.png",
+        "width": 228,
+        "height": 301,
+        "sha256": "c4147b4add161edd91d53a022385b84bcc17b8b4379fb1e5715fc6040e81d57d",
+        "bytes": 109883,
+        "visiblePixels": 39882,
+        "transparentPixels": 28746,
+        "bounds": [
+          0,
+          0,
+          228,
+          301
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/pelvis.png",
+        "width": 176,
+        "height": 234,
+        "sha256": "1f9b538f1b04bca7770152dca11ec9af7bae40f32f09fb31befc995a6b3cf206",
+        "bytes": 54887,
+        "visiblePixels": 20263,
+        "transparentPixels": 20921,
+        "bounds": [
+          0,
+          0,
+          176,
+          234
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/upper-arm-back.png",
+        "width": 98,
+        "height": 181,
+        "sha256": "42b477d99911c033c790b3c78669730506c8b10dc3a4fd0c7f9ac76bde7be34c",
+        "bytes": 21384,
+        "visiblePixels": 7256,
+        "transparentPixels": 10482,
+        "bounds": [
+          0,
+          0,
+          98,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/upper-arm-front.png",
+        "width": 97,
+        "height": 181,
+        "sha256": "2ed31400956aa4146f1b9cbc0408e210ffba531830664a0b8bf42a5431bb668c",
+        "bytes": 21542,
+        "visiblePixels": 7185,
+        "transparentPixels": 10372,
+        "bounds": [
+          0,
+          0,
+          97,
+          181
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/forearm-back.png",
+        "width": 87,
+        "height": 163,
+        "sha256": "673de4c1305140d4aaab8fd561244a2349cacf4123995a3aa00bc66a5c90f8c4",
+        "bytes": 20012,
+        "visiblePixels": 6617,
+        "transparentPixels": 7564,
+        "bounds": [
+          0,
+          0,
+          87,
+          163
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/forearm-front.png",
+        "width": 88,
+        "height": 163,
+        "sha256": "9ea673f0837a8113d322c2b2e2b7c0cc5310a7f3bcc40a25497eb9b8dcb235d7",
+        "bytes": 20162,
+        "visiblePixels": 6599,
+        "transparentPixels": 7745,
+        "bounds": [
+          0,
+          0,
+          88,
+          163
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/hand-back.png",
+        "width": 67,
+        "height": 115,
+        "sha256": "e363930a213f2dfc243880e136ce86134d5f4794b6ce4925f6a40e8d1a47aefd",
+        "bytes": 13178,
+        "visiblePixels": 3961,
+        "transparentPixels": 3744,
+        "bounds": [
+          0,
+          0,
+          67,
+          115
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/hand-front.png",
+        "width": 67,
+        "height": 116,
+        "sha256": "b25cac42ebc2958bc39e36a2b3e137fdbb3b116d3eda0588c25e9d582d10bf84",
+        "bytes": 12922,
+        "visiblePixels": 3923,
+        "transparentPixels": 3849,
+        "bounds": [
+          0,
+          0,
+          67,
+          116
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/thigh-back.png",
+        "width": 77,
+        "height": 247,
+        "sha256": "93809e4baf86d73059e0c5ddf57492148bad0c3b44e9e0ab9135df3aaf914fac",
+        "bytes": 36641,
+        "visiblePixels": 13502,
+        "transparentPixels": 5517,
+        "bounds": [
+          0,
+          0,
+          77,
+          247
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/thigh-front.png",
+        "width": 77,
+        "height": 247,
+        "sha256": "f3c7e78b50547fb80219177026a644f521b7599bdadaa853c58e26ed85f4c69d",
+        "bytes": 38436,
+        "visiblePixels": 13969,
+        "transparentPixels": 5050,
+        "bounds": [
+          0,
+          0,
+          77,
+          247
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/shin-back.png",
+        "width": 82,
+        "height": 257,
+        "sha256": "9fd7db151d516bcf4ecfc91cdaf7f1f998ac8672abf2f5f86558513b20153522",
+        "bytes": 35293,
+        "visiblePixels": 12511,
+        "transparentPixels": 8563,
+        "bounds": [
+          0,
+          0,
+          82,
+          257
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/shin-front.png",
+        "width": 82,
+        "height": 257,
+        "sha256": "d351907509fd458ab6a15d9b9de0b0553726ac3009a253698ef57c6376f23882",
+        "bytes": 36418,
+        "visiblePixels": 12901,
+        "transparentPixels": 8173,
+        "bounds": [
+          0,
+          0,
+          82,
+          257
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/foot-back.png",
+        "width": 95,
+        "height": 83,
+        "sha256": "679f54d66dc66169edd6575efb9e421e317d27901ea06e0c27ec7d8a08e37298",
+        "bytes": 14550,
+        "visiblePixels": 4776,
+        "transparentPixels": 3109,
+        "bounds": [
+          0,
+          0,
+          95,
+          83
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/foot-front.png",
+        "width": 98,
+        "height": 83,
+        "sha256": "83d79d5b649f6b1958e596be4a9fb7d608a7077a3b7ff554051097858feace52",
+        "bytes": 15656,
+        "visiblePixels": 5074,
+        "transparentPixels": 3060,
+        "bounds": [
+          0,
+          0,
+          98,
+          83
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/dreads.png",
+        "width": 1261,
+        "height": 1150,
+        "sha256": "3206313e281eef221b730c8bd845f1719e6dc62976c8ff18fe3418745290c8ec",
+        "bytes": 1163464,
+        "visiblePixels": 514302,
+        "transparentPixels": 935848,
+        "bounds": [
+          0,
+          0,
+          1261,
+          1150
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/shoulder-back.png",
+        "width": 132,
+        "height": 136,
+        "sha256": "c073a3835390b2dc4a4a9cbfbf64f498ab72294402e701d0f2a4ab05d7f8142f",
+        "bytes": 30663,
+        "visiblePixels": 10100,
+        "transparentPixels": 7852,
+        "bounds": [
+          0,
+          0,
+          132,
+          136
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/chest.png",
+        "width": 173,
+        "height": 188,
+        "sha256": "08c5e2fb724f7d041bf685172258037b18b9942047fc875af6f168f36610e8fd",
+        "bytes": 40253,
+        "visiblePixels": 11588,
+        "transparentPixels": 20936,
+        "bounds": [
+          0,
+          0,
+          173,
+          188
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/gauntlet-back.png",
+        "width": 102,
+        "height": 135,
+        "sha256": "52dbb2fdaa346239c41a6ca579f7a2fcd5ff6420c7898cb901363390d2455cca",
+        "bytes": 21626,
+        "visiblePixels": 6676,
+        "transparentPixels": 7094,
+        "bounds": [
+          6,
+          5,
+          95,
+          125
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/gauntlet-front.png",
+        "width": 98,
+        "height": 133,
+        "sha256": "28ecb4ee46f64b4e66d3e3082894f43c7475d63e094d54c0521377eab810e141",
+        "bytes": 21192,
+        "visiblePixels": 6528,
+        "transparentPixels": 6506,
+        "bounds": [
+          6,
+          4,
+          94,
+          123
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/belt.png",
+        "width": 204,
+        "height": 263,
+        "sha256": "79f84c56fc81cc6709bad4a557ebe871a51df6e0cf469b4dd0899ceb6d533d3f",
+        "bytes": 66269,
+        "visiblePixels": 23802,
+        "transparentPixels": 29850,
+        "bounds": [
+          0,
+          0,
+          204,
+          263
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/thigh-armor-back.png",
+        "width": 78,
+        "height": 150,
+        "sha256": "61db2ff20975cb18e3ebc780002a1defc513b35cbd95a68cc820cf7e98f56a2e",
+        "bytes": 20955,
+        "visiblePixels": 7010,
+        "transparentPixels": 4690,
+        "bounds": [
+          0,
+          0,
+          78,
+          150
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/thigh-armor-front.png",
+        "width": 78,
+        "height": 147,
+        "sha256": "9a6ae39ad69e096cd42253573f5c2779c31db6ffa67ecfb64a4e2136e24865bd",
+        "bytes": 21167,
+        "visiblePixels": 7049,
+        "transparentPixels": 4417,
+        "bounds": [
+          0,
+          0,
+          78,
+          147
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/greave-back.png",
+        "width": 108,
+        "height": 174,
+        "sha256": "27563d6171a2b551555adc3bdaea5dc2a9e494ba0d1a7e06afc8ea502c66545b",
+        "bytes": 31496,
+        "visiblePixels": 10674,
+        "transparentPixels": 8118,
+        "bounds": [
+          9,
+          2,
+          106,
+          171
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/greave-front.png",
+        "width": 105,
+        "height": 176,
+        "sha256": "0b74420bb04dd31f14042c0ac547f700c4627e8da6e86e96de009fcec8d96ba2",
+        "bytes": 30696,
+        "visiblePixels": 10521,
+        "transparentPixels": 7959,
+        "bounds": [
+          2,
+          2,
+          100,
+          173
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/foot-armor-back.png",
+        "width": 95,
+        "height": 75,
+        "sha256": "1297410a7b418d7c5833446987f0d27dcd761586e36d68e80895205b2688ab33",
+        "bytes": 15727,
+        "visiblePixels": 5172,
+        "transparentPixels": 1953,
+        "bounds": [
+          0,
+          0,
+          95,
+          75
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/foot-armor-front.png",
+        "width": 102,
+        "height": 75,
+        "sha256": "66439e4dcfc5ae3d72b23232e2533aa65851fc53d947a5666d0b3e487fbbdd1c",
+        "bytes": 16834,
+        "visiblePixels": 5534,
+        "transparentPixels": 2116,
+        "bounds": [
+          0,
+          0,
+          102,
+          75
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref19-unblooded/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "3d025c62a8c3c870fc55bbca6af223062919ad121953b693b38e46f06afef65a",
+        "bytes": 1183146,
+        "visiblePixels": 456937,
+        "transparentPixels": 1115927,
+        "bounds": [
+          198,
+          96,
+          827,
+          1464
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref19-unblooded-weapon-1.png",
+        "width": 889,
+        "height": 83,
+        "sha256": "f77a522a6f85753b157f8eee2ae211f36fae35ccab37961f2d72a8ea4c81e87e",
+        "bytes": 74411,
+        "visiblePixels": 24573,
+        "transparentPixels": 49214,
+        "bounds": [
+          0,
+          0,
+          889,
+          83
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref19-unblooded-weapon-2.png",
+        "width": 33,
+        "height": 166,
+        "sha256": "e8b4d4544ae73d21b373323e71b4c189deb7e63b6f9d23f8ed018fdd57aba6e8",
+        "bytes": 9499,
+        "visiblePixels": 2885,
+        "transparentPixels": 2593,
+        "bounds": [
+          0,
+          0,
+          33,
+          166
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

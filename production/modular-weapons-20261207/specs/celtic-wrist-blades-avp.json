@@ -1,0 +1,125 @@
+{
+  "id": "celtic-wrist-blades-avp",
+  "label": "Celtic — lames courtes de poignet",
+  "family": "wrist-blades",
+  "character": "Celtic",
+  "binding": "wristblades",
+  "source": "production/modular-weapons-20261207/generated/celtic-wrist-blades-avp.png",
+  "sourceUrls": [
+    "https://store.necaonline.com/blogs/behind-the-scenes/172393927-closer-look-predators-series-14-action-figures-final"
+  ],
+  "pivot": {
+    "x": 1030,
+    "y": 459
+  },
+  "registration": {
+    "anchor": "wrist-blades",
+    "rigPivot": {
+      "x": 198,
+      "y": 211
+    },
+    "longSideRigPx": 125,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Pièces visibles extraites du même master sans redimensionnement. Références finales NECA AVP Series 14 ; projection, dimensions et faces cachées non certifiées 1:1.",
+  "parts": [
+    {
+      "id": "housing",
+      "label": "Gantelet à plaques dorsales",
+      "pivot": {
+        "x": 1030,
+        "y": 459
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 3,
+      "role": "housing"
+    },
+    {
+      "id": "upper-blade",
+      "label": "Lame crochue supérieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 1030,
+        "y": 370
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            1030,
+            290
+          ],
+          [
+            1774,
+            260
+          ],
+          [
+            1774,
+            482
+          ],
+          [
+            1030,
+            459
+          ]
+        ]
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 620
+      },
+      "z": 1,
+      "role": "blade"
+    },
+    {
+      "id": "lower-blade",
+      "label": "Lame crochue inférieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 1030,
+        "y": 560
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            1030,
+            461
+          ],
+          [
+            1774,
+            461
+          ],
+          [
+            1774,
+            690
+          ],
+          [
+            1030,
+            642
+          ]
+        ]
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 620
+      },
+      "z": 2,
+      "role": "blade"
+    }
+  ],
+  "includesHousing": true
+}

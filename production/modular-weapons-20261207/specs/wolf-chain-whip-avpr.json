@@ -1,0 +1,164 @@
+{
+  "id": "wolf-chain-whip-avpr",
+  "label": "Wolf — fouet segmenté",
+  "family": "chain-whip",
+  "character": "Wolf",
+  "binding": "whip",
+  "source": "production/modular-weapons-20261207/generated/wolf-chain-whip-avpr.png",
+  "sourceUrls": [
+    "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/",
+    "https://toyhaven.blogspot.com/2017/09/hot-toys-aliens-vs-predator-requiem.html"
+  ],
+  "pivot": {
+    "x": 176,
+    "y": 434
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 240,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Pièces visibles extraites sans redimensionnement du même master. Reprojection orthographique dérivée des références photographiques ; dimensions absolues et faces cachées non certifiées. Les groupes de maillons servent au rig ; ils ne changent ni longueur ni pixels du master et ne sont pas un comptage canonique des articulations.",
+  "parts": [
+    {
+      "id": "handle",
+      "label": "Poignée et colliers",
+      "pivot": {
+        "x": 176,
+        "y": 434
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 0
+    },
+    {
+      "id": "chain-root",
+      "label": "Maillons proximaux",
+      "parentId": "handle",
+      "pivot": {
+        "x": 333,
+        "y": 444
+      },
+      "region": {
+        "type": "rect",
+        "x": 333,
+        "y": 0,
+        "width": 270,
+        "height": 887
+      },
+      "joint": {
+        "type": "chain",
+        "minimum": -18,
+        "maximum": 18,
+        "restDegrees": 0
+      },
+      "role": "chain",
+      "z": 1
+    },
+    {
+      "id": "chain-mid-a",
+      "label": "Maillons centraux A",
+      "parentId": "chain-root",
+      "pivot": {
+        "x": 603,
+        "y": 512
+      },
+      "region": {
+        "type": "rect",
+        "x": 603,
+        "y": 0,
+        "width": 280,
+        "height": 887
+      },
+      "joint": {
+        "type": "chain",
+        "minimum": -18,
+        "maximum": 18,
+        "restDegrees": 0
+      },
+      "role": "chain",
+      "z": 2
+    },
+    {
+      "id": "chain-mid-b",
+      "label": "Maillons centraux B",
+      "parentId": "chain-mid-a",
+      "pivot": {
+        "x": 883,
+        "y": 514
+      },
+      "region": {
+        "type": "rect",
+        "x": 883,
+        "y": 0,
+        "width": 280,
+        "height": 887
+      },
+      "joint": {
+        "type": "chain",
+        "minimum": -18,
+        "maximum": 18,
+        "restDegrees": 0
+      },
+      "role": "chain",
+      "z": 3
+    },
+    {
+      "id": "chain-distal",
+      "label": "Maillons distaux",
+      "parentId": "chain-mid-b",
+      "pivot": {
+        "x": 1163,
+        "y": 409
+      },
+      "region": {
+        "type": "rect",
+        "x": 1163,
+        "y": 0,
+        "width": 282,
+        "height": 887
+      },
+      "joint": {
+        "type": "chain",
+        "minimum": -18,
+        "maximum": 18,
+        "restDegrees": 0
+      },
+      "role": "chain",
+      "z": 4
+    },
+    {
+      "id": "chain-end",
+      "label": "Maillons effilés et pointe",
+      "parentId": "chain-distal",
+      "pivot": {
+        "x": 1445,
+        "y": 417
+      },
+      "region": {
+        "type": "rect",
+        "x": 1445,
+        "y": 0,
+        "width": 329,
+        "height": 887
+      },
+      "joint": {
+        "type": "chain",
+        "minimum": -18,
+        "maximum": 18,
+        "restDegrees": 0
+      },
+      "role": "tip",
+      "z": 5
+    }
+  ]
+}

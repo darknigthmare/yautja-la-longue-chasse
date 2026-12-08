@@ -1,11 +1,12 @@
 "use client";
 
+import type { TrainingArchetypeKeyV214 } from "./trainingArchetypesV214";
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from "react";
 import type { ControlBindings } from "./systems/controlBindings";
 import { sampleYouthControls, YOUTH_CONTROL_ACTIONS, type YouthTouchAction } from "./systems/youthControls";
 import { controlActionShortcut } from "./controlBindingLabels";
 import { loadYouthArt, type YouthArtBank } from "./youthTrainingRendering";
-import { YOUTH_ART_MANIFEST } from "./youthArtManifest";
+import { trainingYouthArtV214 } from "./trainingActorArtV214";
 import YautjaTranslationV67 from "./YautjaTranslationV67";
 import { drawFirstHuntSoloV68 } from "./firstHuntSoloV68Rendering";
 import { normalizeSoloV68State, stepSoloV68, soloV68Objective, type SoloV68State, type SoloV68Receipt } from "./systems/firstHuntSoloV68";
@@ -14,6 +15,7 @@ import styles from "./FirstHuntSoloV68.module.css";
 export type SoloV68RecognitionAudio = "outside" | "active" | "paused";
 
 export interface FirstHuntSoloV68Props {
+  trainingKey?: TrainingArchetypeKeyV214;
   checkpoint: unknown; bindings: ControlBindings; externallyPaused?: boolean; reducedMotion?: boolean; persistenceError?: string | null;
   onCheckpoint(state: SoloV68State): boolean;
   onProgress(receipts: readonly SoloV68Receipt[], state: SoloV68State): Promise<boolean>;
@@ -60,9 +62,9 @@ export default function FirstHuntSoloV68(props: FirstHuntSoloV68Props) {
   }, []);
   useEffect(() => {
     let active = true;
-    loadYouthArt(YOUTH_ART_MANIFEST).then(result => { if (active) { setBank(result); setArtError(""); } }).catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Images indisponibles."); } });
+    loadYouthArt(trainingYouthArtV214(props.trainingKey)).then(result => { if (active) { setBank(result); setArtError(""); } }).catch(error => { if (active) { setBank(null); setArtError(error instanceof Error ? error.message : "Images indisponibles."); } });
     return () => { active = false; };
-  }, [loadAttempt]);
+  }, [loadAttempt, props.trainingKey]);
   useEffect(() => {
     if (props.externallyPaused || paused || pendingUi || artError) clear();
     if ((paused || pendingUi || artError || state?.phase === "complete") && !props.externallyPaused) panelRef.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();

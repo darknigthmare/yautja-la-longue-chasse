@@ -1,0 +1,35 @@
+{
+  "schema": "clan-war-ssr.v241",
+  "cases": [
+    {
+      "name": "rts15-native-briefing",
+      "bytes": 12105,
+      "sha256": "a5f108295f1a2023f6d3a3f442ee2d1d1bd657d67b9527679981e5eb6d8260f6"
+    },
+    {
+      "name": "rts15-native-panel",
+      "bytes": 8801,
+      "sha256": "0a1a53e681af94da66544a2a0769848024c98fd825a325d38f55d2634138c552"
+    },
+    {
+      "name": "rts14-native-panel",
+      "bytes": 11823,
+      "sha256": "313412a9c6ac35126aae9b9f6afd4b307c1bdfaaf24a6b039d2402e40d20566d"
+    },
+    {
+      "name": "registered-art-gallery",
+      "bytes": 79243,
+      "sha256": "2e2a026a8774466914ae83804f639768df37d617bcf1d3c46358ab7da4060c7e"
+    },
+    {
+      "name": "operations-initial-hydration-gate",
+      "bytes": 79,
+      "sha256": "605f3bdf835e3cec18bbdd07e917493e98aac8bf4ea96febcdd57f5dd0bee9c9"
+    }
+  ],
+  "warnings": [],
+  "cssStubbed": true,
+  "browserEffectsExecuted": false,
+  "canvasRendered": false,
+  "scope": "Server rendering of actual RTS briefing, mission panels and gallery. Operations renders only its initial hydration gate. Not browser, interaction, layout or FPS validation."
+}

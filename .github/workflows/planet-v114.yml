@@ -50,7 +50,9 @@ jobs:
             /*
             !/*/
             /app/
+            /content/the-pit/les-masques-brises/
             /desktop/
+            /content/the-pit/les-masques-brises/*.json
             /scripts/
             /tests/
             /db/
@@ -203,6 +205,7 @@ jobs:
           sparse-checkout-cone-mode: false
           sparse-checkout: |
             /app/
+            /content/the-pit/les-masques-brises/
             /public/game/planets/
             /public/game/assets/v15/trophies/manifest.json
             /public/game/assets/v18/enemy-trophy-gameplay/manifest.json

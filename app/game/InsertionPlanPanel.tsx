@@ -7,6 +7,7 @@ import { EXPEDITION_CARE_COST, EXPEDITION_MEMBERS, expeditionMember, expeditionM
   shipSupportsSurfaceInsertion, triadRecommendedForMission, type ExpeditionMemberId,
   type ExpeditionRoster, type PlanetInsertionPlan } from './systems/planetInsertion';
 import { SHIP_INSERTION_ENERGY, shipInsertionCharge, type ShipInsertionEnergy } from './systems/shipInsertionEnergy';
+import type { CompanionDepartureOfferV29 } from './systems/companionDepartureV29';
 import styles from './InsertionPlanPanel.module.css';
 
 interface Props {
@@ -21,6 +22,8 @@ interface Props {
   campaignAccess: { allowed: boolean; reason: string };
   busy: boolean;
   boardingIssue: (id: ExpeditionMemberId) => string | null;
+  departureFor?: (id: ExpeditionMemberId) => CompanionDepartureOfferV29 | null;
+  onPrepare?: (id: ExpeditionMemberId, expectedShipId: ShipId) => void;
   onChange: (plan: PlanetInsertionPlan) => void;
   onRecruit: (id: ExpeditionMemberId) => void;
   onAssign: (id: ExpeditionMemberId, expectedShipId: ShipId) => void;
@@ -29,11 +32,15 @@ interface Props {
 }
 
 export default function InsertionPlanPanel({ plan, missionId, shipId, ownerCreatedAt, roster, clanMarks, shipEnergy, onRecharge,
-  campaignAccess, busy, boardingIssue, onChange, onRecruit, onAssign, onReserve, onCare }: Props) {
+  campaignAccess, busy, boardingIssue, departureFor, onPrepare, onChange, onRecruit, onAssign, onReserve, onCare }: Props) {
   const pressure = planetInsertionPressure(plan);
   const surfaceCapable = shipSupportsSurfaceInsertion(shipId);
   const selected = expeditionMemberIds(plan);
-  const blockers = new Map(EXPEDITION_MEMBERS.map(member => [member.id, boardingIssue(member.id)]));
+  const departures = new Map(EXPEDITION_MEMBERS.map(member => [member.id, departureFor?.(member.id) ?? null]));
+  const blockers = new Map(EXPEDITION_MEMBERS.map(member => {
+    const departure = departures.get(member.id);
+    return [member.id, departure ? departure.ready ? null : departure.reason : boardingIssue(member.id)];
+  }));
   const ready = selected.length === 2 && selected.every(id => !blockers.get(id));
   const choosePartner = (slot: number, raw: string) => {
     const id = expeditionMember(raw)?.id;
@@ -115,39 +122,54 @@ export default function InsertionPlanPanel({ plan, missionId, shipId, ownerCreat
         const entry = roster?.members.find(candidate => candidate.id === member.id);
         const assigned = entry?.assignedShipId === shipId;
         const blocker = blockers.get(member.id);
+        const departure = departures.get(member.id);
         const unavailable = entry && entry.availability !== 'ready';
         const careCost = unavailable ? EXPEDITION_CARE_COST[entry.availability as 'recovering' | 'missing'] : 0;
+        const canRecruit = departure ? departure.legacy.canRecruit || departure.canRegisterInstalled : !entry;
+        const canAssign = departure ? departure.legacy.canAssign : entry && !unavailable && !assigned && !clanCrew;
+        const canReserve = departure ? departure.legacy.canReserve : entry?.assignedShipId && !clanCrew;
+        const careAvailable = unavailable && (!departure || departure.nextAction?.kind === 'care');
+        const preparation = departure?.nextAction?.kind !== 'care' ? departure?.nextAction : null;
         return <article key={member.id} data-expedition-member={member.id} data-availability={entry?.availability ?? 'unrecruited'}
+          data-companion-departure-status={departure?.status}
           data-assigned-ship={entry ? entry.assignedShipId ?? 'reserve' : 'unrecruited'}>
           <h3>{member.name}<small>{member.role}</small></h3>
-          <p>{!entry ? member.invitation : entry.availability === 'missing' ? 'Resté sur le terrain. Un rapatriement du clan est nécessaire avant les soins.'
+          <p>{departure?.reason ?? (!entry ? member.invitation : entry.availability === 'missing' ? 'Resté sur le terrain. Un rapatriement du clan est nécessaire avant les soins.'
             : entry.availability === 'recovering' ? 'Rapatrié, en attente de soins avant le prochain départ.'
-              : assigned ? blocker ?? 'Prêt à embarquer dans le vaisseau sélectionné.' : 'Disponible pour une prochaine affectation.'}</p>
+              : assigned ? blocker ?? 'Prêt à embarquer dans le vaisseau sélectionné.' : 'Disponible pour une prochaine affectation.')}</p>
           {entry && <p>{entry.assignedShipId === null
             ? 'En réserve : recruté, sans affectation à un vaisseau.'
             : `Affecté à : ${shipForId(entry.assignedShipId).name}.`}</p>}
           {assigned && <span className={styles.ready}>Affectation confirmée</span>}
           <div className={styles.rosterActions}>
-            {!entry && <button type="button" className="ghost-button" disabled={busy} onClick={() => onRecruit(member.id)}>
+            {canRecruit && <button type="button" className="ghost-button" disabled={busy}
+              data-companion-recruit-v29={member.id} onClick={() => onRecruit(member.id)}>
               {clanCrew ? 'Inscrire depuis l’alcôve équipée' : `Recruter ${member.name}`}
             </button>}
-            {unavailable && <button type="button" className="ghost-button" disabled={busy || clanMarks < careCost}
+            {careAvailable && <button type="button" className="ghost-button" disabled={busy}
               onClick={() => onCare(member.id, entry.availability as 'recovering' | 'missing')}>
-              {entry.availability === 'missing' ? 'Rapatriement du clan' : 'Soins du clan'} · {careCost} marques
+              {entry.availability === 'missing' ? 'Organiser le rapatriement' : 'Rejoindre les soins'} · {careCost} marques au poste
             </button>}
-            {entry && !unavailable && !assigned && !clanCrew && <button type="button" className="ghost-button" disabled={busy}
+            {canAssign && <button type="button" className="ghost-button" disabled={busy}
+              data-companion-assign-v29={member.id}
               onClick={() => onAssign(member.id, shipId)}>
               Affecter au vaisseau
             </button>}
-            {entry?.assignedShipId && !clanCrew && <button type="button" className="ghost-button" disabled={busy}
+            {canReserve && entry?.assignedShipId && <button type="button" className="ghost-button" disabled={busy}
+              data-companion-reserve-v29={member.id}
               onClick={() => onReserve(member.id, entry.assignedShipId!)}>
               Mettre en réserve
+            </button>}
+            {preparation && <button type="button" className="ghost-button" disabled={busy || !onPrepare}
+              data-companion-prepare-v29={member.id}
+              onClick={() => { if (!busy) onPrepare?.(member.id, shipId); }}>
+              {preparation.label}
             </button>}
           </div>
         </article>;
       })}
       {plan.team === 'triad' && !ready && <p className={styles.notice}>Choisis deux partenaires disponibles pour cette coque.</p>}
-      <p className={styles.care}>Les équipiers qui disposent d’une alcôve s’affectent au quai. Les compagnons du premier trio s’affectent depuis ce briefing.
+      <p className={styles.care}>Suis l’étape indiquée pour chaque compagnon. Les installations et les transferts de quartier se confirment au quai.
         {' '}En chasse, donne les ordres de suivi ou d’attente et stabilise un allié avec une charge de médicomp. Rassemble les trois chasseurs au point d’extraction. Solde : {clanMarks} marques.</p>
     </div>}
   </section>;

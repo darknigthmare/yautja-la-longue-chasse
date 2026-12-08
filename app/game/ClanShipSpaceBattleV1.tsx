@@ -26,6 +26,8 @@ export type { SpaceBattleResultV1, SpaceBattleBoardingResultV1 } from "./systems
  */
 export interface ClanShipSpaceBattleV1Props {
   seed: number;
+  /** SYS-02 R1C: V161-owned hull integrity for a route encounter; absent in other modes. */
+  initialHullPercent?: number;
   encounterId: string;
   enemyName: string;
   onComplete(result: SpaceBattleResultV1): void;
@@ -87,14 +89,16 @@ function usePrefersReducedMotion() {
 }
 
 /** Piloted space battle: scan, break the shields, then destroy, spare or board — and repel boarders. */
-export function ClanShipSpaceBattleV1({ seed, encounterId, enemyName, onComplete, onExit, onBoarding, suspended = false, pilotAssist }: ClanShipSpaceBattleV1Props): JSX.Element {
+export function ClanShipSpaceBattleV1({ seed, encounterId, enemyName, onComplete, onExit, onBoarding, suspended = false, pilotAssist,
+  initialHullPercent }: ClanShipSpaceBattleV1Props): JSX.Element {
   const titleId = useId();
   const reducedMotion = usePrefersReducedMotion();
   const [stage, setStage] = useState<"briefing" | "play">("briefing");
-  const [hud, setHud] = useState<SpaceBattleStateV1>(() => createSpaceBattleStateV1(seed));
+  const [hud, setHud] = useState<SpaceBattleStateV1>(() => createSpaceBattleStateV1(seed, { initialHullPercent }));
   const [paused, setPaused] = useState(false);
   const [completed, setCompleted] = useState(false);
-  const [seedShown, setSeedShown] = useState(seed);
+  const battleKey = `${seed}:${initialHullPercent ?? 100}`;
+  const [seedShown, setSeedShown] = useState(battleKey);
   const [size, setSize] = useState({ w: 960, h: 540 });
   const simRef = useRef(hud);
   const inputRef = useRef<InputStore | null>(null);
@@ -104,9 +108,9 @@ export function ClanShipSpaceBattleV1({ seed, encounterId, enemyName, onComplete
   const fieldRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLElement>(null);
   // Reset (derived-state pattern) when the owner opens another battle.
-  if (seed !== seedShown) {
-    setSeedShown(seed);
-    setHud(createSpaceBattleStateV1(seed));
+  if (battleKey !== seedShown) {
+    setSeedShown(battleKey);
+    setHud(createSpaceBattleStateV1(seed, { initialHullPercent }));
     setStage("briefing");
     setPaused(false);
     setCompleted(false);

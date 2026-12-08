@@ -1,0 +1,173 @@
+{
+  "id": "series02-prey-bladed",
+  "full": [
+    23,
+    0,
+    490,
+    1012
+  ],
+  "body": [
+    540,
+    28,
+    429,
+    985
+  ],
+  "bodyHandSideBoundary": 0.2,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Biomask étroit à pointe rouge",
+      "crop": [
+        1061,
+        22,
+        126,
+        226
+      ],
+      "target": [
+        0.355,
+        -0.009,
+        0.29,
+        0.215
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks resserrés et crête courte",
+      "crop": [
+        1228,
+        4,
+        208,
+        302
+      ],
+      "target": [
+        0.24,
+        -0.012,
+        0.53,
+        0.275
+      ],
+      "z": 62
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Grande épaulière stratifiée",
+      "crop": [
+        1034,
+        252,
+        163,
+        183
+      ],
+      "target": [
+        0.095,
+        0.15,
+        0.31,
+        0.15
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Baudrier croisé en cuir",
+      "crop": [
+        1211,
+        277,
+        192,
+        168
+      ],
+      "target": [
+        0.26,
+        0.18,
+        0.49,
+        0.165
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard long sans prolongement de lame",
+      "crop": [
+        1021,
+        439,
+        155,
+        221
+      ],
+      "target": [
+        0.005,
+        0.34,
+        0.2,
+        0.18
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard court sans prolongement de lame",
+      "crop": [
+        1348,
+        447,
+        149,
+        220
+      ],
+      "target": [
+        0.795,
+        0.34,
+        0.2,
+        0.18
+      ],
+      "rotationDegrees": 0
+    },
+    {
+      "slot": "loincloth",
+      "name": "Pagne étroit à longues lanières",
+      "crop": [
+        1165,
+        548,
+        176,
+        383
+      ],
+      "target": [
+        0.29,
+        0.375,
+        0.42,
+        0.34
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "type": "wristblades",
+      "name": "Lame courbe longue — concept PREY masqué",
+      "crop": [
+        1020,
+        439,
+        157,
+        483
+      ],
+      "pivot": [
+        0.56,
+        0.22
+      ],
+      "longSideRigPx": 144,
+      "rotationDegrees": 0
+    },
+    {
+      "type": "wristblades",
+      "name": "Lame courbe courte — concept PREY masqué",
+      "crop": [
+        1346,
+        445,
+        152,
+        304
+      ],
+      "pivot": [
+        0.43,
+        0.32
+      ],
+      "longSideRigPx": 97,
+      "rotationDegrees": 0
+    }
+  ],
+  "notes": [
+    "Concept PREY / Kyle Brown fourni, volontairement distinct du concept à cape.",
+    "Anatomie découverte sous le masque reconstruite ; détails limités par la source453×700.",
+    "Deux assemblages de lames asymétriques disponibles comme modèles indépendants dans l’arsenal ; la sélection ne force pas l’équipement automatique.",
+    "La partie longue des lames est réservée aux armes séparées ; les brassards restent des pièces cosmétiques."
+  ]
+}

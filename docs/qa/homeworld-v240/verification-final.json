@@ -1,0 +1,100 @@
+{
+  "version": 240,
+  "date": "2026-12-04",
+  "baseCommit": "a12fa440dbeac14e3651873a1c0970ef12bb6803",
+  "node": "v24.22.3",
+  "regression": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-traversal-v231.test.mjs tests/homeworld-exploration-v232.test.mjs tests/homeworld-ramp-projection-v232.test.mjs tests/homeworld-checkpoint-v236.test.mjs tests/homeworld-navigation-v236.test.mjs tests/homeworld-wilds-v229.test.mjs tests/homeworld-open-world-v225.test.mjs tests/open-world-life-v227.test.mjs tests/homeworld-road-network-v237.test.mjs tests/homeworld-navigation-v237.test.mjs tests/homeworld-road-network-compat-v237.test.mjs tests/homeworld-road-render-v237.test.mjs tests/homeworld-mixed-travel-v238.test.mjs tests/homeworld-transport-guidance-v238.test.mjs tests/homeworld-transport-render-v238.test.mjs tests/mobility-core.test.mjs tests/mounts-v153.test.mjs tests/homeworld-multimodal-v239.test.mjs tests/homeworld-multimodal-render-v239.test.mjs tests/homeworld-navigation-intent-v239.test.mjs tests/homeworld-exploration-knowledge-v240.test.mjs tests/homeworld-exploration-render-v240.test.mjs",
+    "exitCode": 0,
+    "tests": 229,
+    "suites": 0,
+    "pass": 229,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 101224.134264,
+    "newTests": {
+      "knowledge": 8,
+      "render": 6
+    }
+  },
+  "typecheck": {
+    "strict": true,
+    "targets": 8,
+    "dependencySourceFiles": 2307,
+    "diagnostics": 0,
+    "exitCode": 0,
+    "sourceHashesMatch": true,
+    "command": "env NODE_OPTIONS=--max-old-space-size=2048 node /mnt/data/typecheck-v240-targets.cjs",
+    "scope": "Real listed targets plus Garage and GameClient consumers. Full application semantic check/build excluded."
+  },
+  "eslint": {
+    "targets": 9,
+    "errors": 4,
+    "warnings": 0,
+    "newDiagnostics": 0,
+    "equivalentBaselineMultisets": true,
+    "baseline": "a12fa440dbeac14e3651873a1c0970ef12bb6803",
+    "exitCode": 1,
+    "sourceHashesMatch": true,
+    "command": "node --max-old-space-size=1536 /mnt/data/compare-eslint-v240.cjs",
+    "scope": "Four existing scene diagnostics remain. No configuration or suppression change; unchanged Garage not included in changed-file comparison."
+  },
+  "fixture": {
+    "command": "node scripts/qa-homeworld-traversal-v236.mjs /mnt/data/qa-v236",
+    "exitCode": 0,
+    "bundleSha256": "78ef0f77e9d84699182f3e7e9c852265f193741562a0a3735fce8c41717c75d0",
+    "browserUrl": "http://127.0.0.1:4173/qa-v236/",
+    "viewport": {
+      "width": 1363,
+      "height": 936
+    },
+    "observations": 32,
+    "recordedInterruptions": 2,
+    "screenshots": 6,
+    "scope": "Scène native avec états de départ explicitement sélectionnés dans la fixture. La mémoire rapportée est un prop de recette, pas une preuve de règlement dans le navigateur."
+  },
+  "sourceSha256": {
+    "app/dev/campaign-exercise.tsx": "f3ddb2b698cb8f7853e13ccdd070167e96f4864abf757690d5da1f151d0d8acc",
+    "app/dev/updates.ts": "f3239ba3ac3564dae95a20c06e40db4869f355be0f5e00fdd4f5019b9725d61f",
+    "app/game/HomeworldOpenWorldV225.tsx": "56e49159add80ca861c1be69450497539d29600e576948a7d8411dd10e87f769",
+    "app/game/HomeworldOpenWorldV231.module.css": "d6250f32ca7286538fa2472dfeb0a4eacc2c40da147441cc024ee5bce6630489",
+    "app/game/homeworldTraversalRendererV231.ts": "75b480eea7db42233b2c60f9da92c6d33b8a7e68c2491b2a71d26b90f1fc78ea",
+    "app/game/systems/homeworldExplorationKnowledgeV240.ts": "f20440c6a287d29ed62fbf4896fd6aed7eefd800636829e9b958edaf4a37cc57",
+    "scripts/qa-homeworld-traversal-v236.mjs": "68c22253c76ccbcd1fbe82e1cd9270287803c22810a38912cb13bfcbcaa4179b",
+    "tests/browser/homeworld-traversal-v236.fixture.tsx": "cc3036918dca94a5f403bae1e9adbb94dda13d9f0e854f6ae26ba123718522ea",
+    "tests/homeworld-exploration-knowledge-v240.test.mjs": "3465662ac0f312311621c438f567eb6de8089b3b9639e9f9fb8dc225b12f464f",
+    "tests/homeworld-exploration-render-v240.test.mjs": "c2e9d2801f8bb06816e71ff6905a19bf44ae71cf9d7f438cea684510790d627f"
+  },
+  "artifactSha256": {
+    "exploration-v240-atlas.jpg": "bf709308f5b233c1bc1ed5294491264b6771a56527174f650734ccd70faa841a",
+    "exploration-v240-browser-observations.json": "70cd37d659d8fb6eddea82b62fdf9ae3e1ad00d7b62782bfc681fb61c76bc2e6",
+    "exploration-v240-cache.jpg": "9800987d48ba2fc9aeb0d369898f393182afb344df005436a109ea6758c521a8",
+    "exploration-v240-halte.jpg": "1f007cea326f2eb6883bd2e36deb24d849ed26c56bb74818a8a49221d41c38cb",
+    "exploration-v240-memoire.jpg": "435fb5e87c07033a57ad7abbafafe3a860c60a4868aa3284aff118d93bb7a549",
+    "exploration-v240-rapporte.jpg": "e092658279f9aaae01d7c2f3c0d6bb0779d9ae3049bfdfb984b7dbb851d233b9",
+    "exploration-v240-vigie.jpg": "333298e97215d93535d18e47c3d5380f2ec0d7c66d8ce7145d57e3c998c1fa42",
+    "lint-baseline.json": "5143834e8e2af3a2cb67ead216d46ae08f5f82463e5ba9f490933eb9019d3db5",
+    "lint-targets.json": "204a2252713411cc0c73e6347d099b85753a0b1502b3d097f9fc00617ac32c55",
+    "lint-targets.log": "99e5ea4e14ba2f5b76ad4e68ae264dbdc97f4c5a63e930b4f136526ec3614cc5",
+    "regression-final.log": "41657d36d76d0db9f6634a4c52112160d3d3c9c616efec8a620d892fca0e1f09",
+    "typecheck-final.json": "f3b763fb54f1c072399f04cfa39c9c34726d1fc843a160bce3165db2c1633d9c",
+    "typecheck-final.log": "9eed62fa0bfaac24afbf6fa822495e41d2854fe0d5ce6a0e26cfcb8b66b034f1"
+  },
+  "gitDiffCheck": "passed",
+  "publicationScope": {
+    "branch": "feat/homeworld-traversee-v236",
+    "pr": 255,
+    "base": "codex/bible-consolidation-20261203",
+    "merge": false,
+    "productionDeploy": false
+  },
+  "limitations": [
+    "Two browser renderer stops occurred and were recovered by reload; cause not established, recorded in browser observations.",
+    "No full Next build or global semantic check established.",
+    "No physical mobile-device test, FPS measurement or canonical art review.",
+    "Native reported-memory scenarios use explicit fixture props; actual settlement/replay covered in production tests, not a full browser expedition.",
+    "Feedback adds graphical signals, not character action animation or a new interaction restriction."
+  ]
+}

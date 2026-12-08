@@ -4,7 +4,7 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 
 const qa = homeworldSceneSsrV78();
 const { MISSIONS } = qa.load('app/game/data.ts');
-const { planetArrivalLanding, PLANET_ARRIVAL_SHOTS } = qa.load('app/game/systems/planetArrival.ts');
+const { planetArrivalLanding, planetArrivalShotAt, PLANET_ARRIVAL_SHOTS, PLANET_ARRIVAL_DURATION_MS, PLANET_ARRIVAL_PRESENTATION_END_MS } = qa.load('app/game/systems/planetArrival.ts');
 const { ARRIVAL_SPRITES } = qa.load('app/game/systems/planetArrivalArt.ts');
 const { arrivalGroundCamera, attachmentToStage } = qa.load('app/game/systems/planetArrivalSpatial.ts');
 const {
@@ -53,8 +53,11 @@ test('all eight destinations use the raised physical threshold before reaching t
 
 test('the hunter clears the opening after the hatch and drops continuously before walking', () => {
   const egress = PLANET_ARRIVAL_SHOTS.find(shot => shot.id === 'egress');
-  const hatchClearedMs = egress.startMs + (egress.endMs - egress.startMs) * .28;
+  // The final hold extends handoff, while the actual hatch keeps its authored visual clock.
+  const hatchClearedMs = egress.startMs + (PLANET_ARRIVAL_PRESENTATION_END_MS - egress.startMs) * .28;
+  near(planetArrivalShotAt(hatchClearedMs).progress, .28);
   assert.ok(ARRIVAL_HUNTER_MOVE_START_MS > hatchClearedMs);
+  near(ARRIVAL_HUNTER_MOVE_START_MS - hatchClearedMs, 100);
   for (const mission of MISSIONS) {
     const geometry = geometryFor(mission.id);
     let previous = arrivalHunterEgress(ARRIVAL_HUNTER_MOVE_START_MS, geometry);
@@ -424,5 +427,29 @@ test('the actual cloaked ship keeps its source, transforms and sockets while the
     const reduced = render(ship, 41_000, true, true);
     assert.match(reduced, /<feOffset[^>]+dx="0" dy="0"/);
     assert.match(reduced, /<feDisplacementMap[^>]+scale="0"/);
+  }
+});
+
+test('the full final trio stays grounded and readable for one second without changing the authored poses or palette', () => {
+  const { arrivalFormationSlots } = qa.load('app/game/systems/planetArrivalPresentation.ts');
+  const slots = arrivalFormationSlots('triad');
+  const fullStandingAt = ARRIVAL_HUNTER_MOVE_END_MS + Math.max(...slots.map(slot => slot.delayMs));
+  assert.equal(fullStandingAt, 61_750);
+  assert.equal(PLANET_ARRIVAL_DURATION_MS - fullStandingAt, 1_000);
+  for (const mission of MISSIONS) for (const slot of slots) {
+    const base = geometryFor(mission.id);
+    const geometry = { ...base, threshold: { x: base.threshold.x + slot.offsetX, y: base.threshold.y },
+      clearanceX: base.clearanceX + slot.offsetX, destinationX: base.destinationX + slot.offsetX };
+    for (const reduced of [false, true]) {
+      const expected = arrivalHunterEgress(PLANET_ARRIVAL_PRESENTATION_END_MS - slot.delayMs, geometry, reduced);
+      for (const time of [fullStandingAt, PLANET_ARRIVAL_PRESENTATION_END_MS, PLANET_ARRIVAL_DURATION_MS - 1]) {
+        assert.deepEqual(arrivalHunterEgress(time - slot.delayMs, geometry, reduced), expected);
+      }
+    }
+  }
+  for (const time of [62_000, 62_100, PLANET_ARRIVAL_DURATION_MS]) {
+    assert.deepEqual(arrivalEffectsFrame(time), arrivalEffectsFrame(62_000));
+    assert.deepEqual(arrivalShipCloakFrame(time), arrivalShipCloakFrame(62_000));
+    for (const mission of MISSIONS) assert.deepEqual(arrivalLighting(mission.biome, 'egress', time), arrivalLighting(mission.biome, 'egress', 62_000));
   }
 });

@@ -1,0 +1,102 @@
+name: SPACE-14 Galactic Operations & Fleet Interception QA
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'app/game/GalaxyMapPanel.tsx'
+      - 'app/game/GalaxyStrategicV1.module.css'
+      - 'app/game/GalaxyOperationalRadarV4*'
+      - 'app/game/systems/galaxyOperationalRadarV4.ts'
+      - 'app/game/systems/galaxyShipScaleV4.ts'
+      - 'app/game/systems/spaceFleetInterceptionV14.ts'
+      - 'tests/galaxy-operational-radar-v4.test.mjs'
+      - 'tests/galaxy-ship-scale-v4.test.mjs'
+      - 'tests/space-fleet-interception-v14.test.mjs'
+      - 'tests/space-traffic-patrol-v3.test.mjs'
+      - 'tests/space-checkpoint-rebalance-v4.test.mjs'
+      - 'tests/space-hunts-v4.test.mjs'
+      - 'app/game/systems/worldBlueprints.ts'
+      - 'app/game/systems/spaceHuntPlayableV4.ts'
+      - 'package.json'
+      - '.github/workflows/space-map-v4.yml'
+  push:
+    branches: [docs/ownership-customization-alignment-20261207]
+    paths:
+      - 'app/game/GalaxyMapPanel.tsx'
+      - 'app/game/GalaxyStrategicV1.module.css'
+      - 'app/game/GalaxyOperationalRadarV4*'
+      - 'app/game/systems/galaxyOperationalRadarV4.ts'
+      - 'app/game/systems/galaxyShipScaleV4.ts'
+      - 'app/game/systems/spaceFleetInterceptionV14.ts'
+      - 'tests/galaxy-operational-radar-v4.test.mjs'
+      - 'tests/galaxy-ship-scale-v4.test.mjs'
+      - 'tests/space-fleet-interception-v14.test.mjs'
+      - 'tests/space-traffic-patrol-v3.test.mjs'
+      - 'tests/space-checkpoint-rebalance-v4.test.mjs'
+      - 'tests/space-hunts-v4.test.mjs'
+      - 'app/game/systems/worldBlueprints.ts'
+      - 'app/game/systems/spaceHuntPlayableV4.ts'
+      - 'package.json'
+      - '.github/workflows/space-map-v4.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: space-map-v4-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  space-map:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      CI: '1'
+    steps:
+      - name: Checkout the active PR source without unused art blobs
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /next.config.*
+            /eslint.config.*
+            /public/game/ships/v13/
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+      - name: Setup Node 22 + npm cache
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked game dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify real orbital operations and ship scale contracts
+        run: npm run test:space-map:v14
+      - name: Generate Next.js types
+        run: node node_modules/next/dist/bin/next typegen
+      - name: Typecheck all game imports
+        run: npm run typecheck
+      - name: Lint operational map UI and pure contracts
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/GalaxyMapPanel.tsx
+          app/game/GalaxyOperationalRadarV4.tsx
+          app/game/systems/galaxyOperationalRadarV4.ts
+          app/game/systems/galaxyShipScaleV4.ts
+          app/game/systems/spaceFleetInterceptionV14.ts

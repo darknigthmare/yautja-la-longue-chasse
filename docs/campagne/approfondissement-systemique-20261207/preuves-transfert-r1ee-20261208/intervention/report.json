@@ -1,0 +1,46 @@
+{
+  "scope": "Isolated production SpaceRescueSortiePanelR1EB and intervention controls, production reducers and real SaveGame import/export. Write refusal is injected at the harness boundary. No full GameClient, final art or physical-device claim.",
+  "node": "v24.22.3",
+  "browser": "158.0.8127.0",
+  "commit": "b70f897582d0c551dc55c600cbbdfcef58f877e4",
+  "worktree": "UU .github/workflows/sys02-route-return.yml\nUU app/game/GameClient.tsx\n M app/game/ShipInterior25D.tsx\nUU app/game/SpaceRescueDockingPanelR1ED.tsx\nA  app/game/SpaceRescueInterventionPanelR1EF.module.css\nA  app/game/SpaceRescueInterventionPanelR1EF.tsx\nUU app/game/SpaceRescueSafeReturnPanelR1E.tsx\nUU app/game/SpaceRescueSortiePanelR1EB.tsx\n M app/game/SpaceRescueTransferSceneR1EE.tsx\n M app/game/SpaceRoutesPanelV159.tsx\nUU app/game/save.ts\nUU app/game/systems/companionResidence.ts\nMM app/game/systems/mainMenuModesV81.ts\nA  app/game/systems/spaceRescueInterventionR1EF.ts\n M app/game/systems/spaceRescuePresenceR1EE.ts\nAM app/game/systems/spaceRescuePresenceR1EF.ts\nUU app/game/systems/spaceRescueSafeReturnR1E.ts\nUU app/game/systems/spaceRescueSortieR1EB.ts\n M app/game/systems/spaceRescueTransferR1EE.ts\n M app/game/systems/spaceRescueWalkR1EE.ts\nUU app/game/systems/spaceRoutesV159.ts\nMM docs/campagne/approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md\nMM docs/campagne/approfondissement-systemique-20261207/README.md\nAM docs/campagne/approfondissement-systemique-20261207/SYS02-INTERVENTION-EMBARQUEMENT-REVERSIBLE-R1E-F1-20261208.md\nMM docs/campagne/approfondissement-systemique-20261207/SYS02-MATRICE-QA-R1-20261208.csv\nMM docs/campagne/approfondissement-systemique-20261207/SYS02-SECOURS-REMORQUAGE-EPAVES-R1E-20261208.md\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/01-source-airlock.png\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/02-consented-escort.png\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/03-player-boarded.png\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/04-return-complete.png\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/05-mobile-320px.png\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/browser-report.json\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/cockpit/01-sas-avant-scan.png\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/cockpit/02-sas-ouvert.png\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/cockpit/03-retour-sans-extraction.png\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/cockpit/04-mobile-320px.png\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/cockpit/report.json\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/final-ui-tests.txt\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/lint.txt\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/tests.txt\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/typecheck.txt\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/typegen.txt\nA  docs/campagne/approfondissement-systemique-20261207/preuves-intervention-r1ef-20261208/validation.json\nUU scripts/qa-space-rescue-browser-r1e.mjs\n M scripts/qa-space-rescue-browser-r1ee.mjs\nA  scripts/qa-space-rescue-intervention-browser-r1ef.mjs\nA  tests/browser/space-rescue-intervention-r1ef/fixture.tsx\nUU tests/browser/space-rescue-r1e/fixture.tsx\n M tests/browser/space-rescue-r1ee/fixture.tsx\nA  tests/helpers/space-rescue-intervention-fixture-r1ef.mjs\n M tests/helpers/space-rescue-player-campaign-r1ee.mjs\nMM tests/space-hull-supply-r1d.test.mjs\nA  tests/space-rescue-intervention-r1ef.test.mjs\nA  tests/space-rescue-presence-r1ef.test.mjs\n M tests/space-rescue-presence-save-r1ee.test.mjs\n M tests/space-rescue-transfer-r1ee.test.mjs\n?? docs/campagne/approfondissement-systemique-20261207/SYS02-TRANSFERT-JOUEUR-RECEPTION-CLAN-R1E-E-20261208.md\n?? docs/campagne/approfondissement-systemique-20261207/preuves-transfert-r1ee-20261208/",
+  "sourceSha256": {
+    "scripts/qa-space-rescue-intervention-browser-r1ef.mjs": "ecaea4ccdfe4a152949af3edf9c3520ef7bfe886f9fd38cccdf80b11fe7d5dba",
+    "tests/browser/space-rescue-intervention-r1ef/fixture.tsx": "4a857e4d5ff9727da51c81651f95def67d1019677a724434274fc1edc9d2d864",
+    "tests/helpers/space-rescue-intervention-fixture-r1ef.mjs": "0f4f566cb9f861f0a86d6476b818cdeadfb635cc443cd7af5373c5d4e107320c",
+    "app/game/SpaceRescueSortiePanelR1EB.tsx": "58878bb11dbec42e934bfe46e45fc89fb1a031b4345647bb03d7abcdfabd79e6",
+    "app/game/SpaceRescueSortiePanelR1EB.module.css": "45f99b9a92ce5285aba2792f05eab8d48e2227a08580d0a36afda6c6a25f46f2",
+    "app/game/SpaceRescueInterventionPanelR1EF.tsx": "b00cddc25fce9c8e199f76d0084535d021cd75870966dc8d2576a08b1df7c6f4",
+    "app/game/SpaceRescueInterventionPanelR1EF.module.css": "afc80473723c62ab1ef3a9dd63e92ecd354c60e747b17b23a8461e5fe9ac1eec",
+    "app/game/SpaceRescueDockingPanelR1ED.tsx": "ce5b3ba98f5f937c00786e83542be4ddc6a17b72c22ed73f786cfcaf5948420c",
+    "app/game/SpaceRescueSafeReturnPanelR1E.tsx": "fc2ee09e2085585dfc00ede9d5315e3e9dc226434c00c97388508fd233b9c93b",
+    "app/game/systems/spaceRescueInterventionR1EF.ts": "d59655e23a94e903a4a00f090cd7920c1137c7cfb1a9a1bea062d334583ed76f",
+    "app/game/systems/spaceRescuePresenceR1EF.ts": "45beaa5466a18c9db114a6e1d595d1b7572f3e8399e712f22658bed58f8e2db6",
+    "app/game/systems/spaceRescueSortieR1EB.ts": "c7d849bb00e9674772d8c3b0ddbff4fe4f4603adbf684dc3636f74a20de458f0",
+    "app/game/systems/spaceRescueSafeReturnR1E.ts": "ffb043ce5ce4842f32b783657b77adf5e07884b7aa4de6901d9223fa8d0ba2af",
+    "app/game/systems/spaceRescueCrewProofR1E.ts": "cab013e7a2327f3de358f1e9b07dc936fb7e6b3966524d2dfd77bdc9da606f3e",
+    "app/game/systems/spaceTravelBoardingV1.ts": "d244852a99ac88b182d2d01f66e5db1a6630c4f99c4cedf555f98f01910f0490",
+    "app/game/systems/companionResidence.ts": "0620f704533a1f2425dc96141697bbf622d4f011c657e95587c0d60bbf18d161",
+    "app/game/systems/shipInterior25d.ts": "3b01f103a599ebd2152c47700be7f2f838c0403adfb2c7534d0b3cafc9f9a9c1",
+    "app/game/systems/spaceRoutesV159.ts": "7213c28c4e9e7469ec0c1dc108ae1b91e80de1e22f6f0d0e3aace9d6e3b31b00",
+    "app/game/save.ts": "a0d6878aa2f2a4ee0c72dc1c7410c96215a17b4f45dccc10af41dc9831577d5d"
+  },
+  "checks": [
+    "Open paid sortie replays through historical radio proof while its three officers are unavailable. Interior start, real floor pointer and focused keyboard repeat suppression work. Injected storage refusal changes neither actor nor persisted campaign.",
+    "Solo approach and consenting escort used 58 bounded, collision-checked movement orders and 8 physically gated door crossings. Only the actual campaign player boarded; manifest 0→1 and exact campaign state survived browser reload.",
+    "15 explicit safe-return clicks returned the hunter to their own hull, walked the medic aboard, closed the airlock and returned the same cutter. Reload mid-return stayed exact; no hull repair, player arrival, route change or extra charge occurred; crew became available only after closure.",
+    "320px emulated touch viewport: real touch pointer on the floor and tactile direction button each persist one bounded move; page width 320px; all interior controls ≥44.0px high. This is not a physical-device test."
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-source-airlock.png",
+    "02-consented-escort.png",
+    "03-player-boarded.png",
+    "04-return-complete.png",
+    "05-mobile-320px.png"
+  ],
+  "movementOrders": 60,
+  "doorCrossings": 8,
+  "visualReview": "Screenshots are retained for a separate visual inspection; this script does not certify art.",
+  "passed": true
+}

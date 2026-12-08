@@ -1,0 +1,35 @@
+{
+  "version": 242,
+  "baseCommit": "b82968a2bee16dd816a36ef13bf99f0d8d8fe4ab",
+  "scope": [
+    "CW120-A-OR-015",
+    "CW120-A-OR-009",
+    "CW120-A-OR-019 recovery"
+  ],
+  "sourceFilesSha256": {
+    "app/game/systems/clanWarAssaultLiaisonV242.ts": "7993728d7e250ce9c9ddf2c10acd13b1085f207b2e79d309d2c0c6b7d554e289",
+    "app/game/systems/clanWarAssaultMapsV238.ts": "9e3e634769b224b064d66292a970313970e7a5b1ea62c789118c77a260786c33",
+    "app/game/systems/clanWarAssaultMissionsV238.ts": "aafa83b7939aac58b4ceace9b83b7b61ffff7020e80953191da1ff0f5e9bca8f",
+    "app/game/systems/clanWarAssaultNavigationV238.ts": "cd76a7b036c52de0d28604a34a6fada0073f8cf84fdc5976ba797eb341a8ffc0",
+    "app/game/systems/clanWarAssaultRegistryV238.ts": "6c9ff7cb784d45ae9af69e65dbeaf249e44751dac789a4b0dc8e64ad16a2f3fa",
+    "app/game/systems/clanWarOperationsV115.ts": "25c17d25b9739bd9a48c7525b384265c98809d11febf980bd64d1744cd5c82f9",
+    "app/game/ClanWarAssaultStageV234.tsx": "b78f41027afc54f2478cb30846114005da944469478bfc20454a7083148cfb97",
+    "app/game/ClanWarAssaultCommandDockV235.tsx": "95581508a4d0c53e9efb5c897fffda6e0e5a13fcdfc400e6154193c97a054c24",
+    "scripts/qa-clan-war-assault-v242.mjs": "543ef2d69218768fd772fb503f66749e1125152093eb9f01898adf865571dc3e",
+    "scripts/replay-clan-war-assault-v115.mjs": "28909ef9341b13a31d9f6f1b3b0913ff2ddb376dffcbd2a2ee08f889e41cb2f9",
+    "tests/clan-war-assault-liaison-v242.test.mjs": "32cbf3bdc48b12a9ff6ff51842060b6ab15279017794a8b88dcd501cd2927cca"
+  },
+  "nativeCommands": "native-routes.json",
+  "behavioralTests": "tests.txt",
+  "regression": "regression.txt",
+  "lint": "eslint.txt",
+  "browserInteractiveVerified": false,
+  "humanArtValidated": false,
+  "canonCertified": false,
+  "measuredPerformance": false,
+  "behavioralTestsPassed": 14,
+  "assaultRegressionPassed": 142,
+  "regressionNotes": "142-test assault suite after closed-grid egress and current-visibility corrections. New scenario suite rerun with 14 passing tests after final nullable-source guard; includes unchanged native success and recovery replays. Final shared strict check owned by root.",
+  "components": "components.txt",
+  "nullableSourceLint": "null-source-lint.txt"
+}

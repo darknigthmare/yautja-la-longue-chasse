@@ -46,6 +46,7 @@ jobs:
             /production/quetes-vivantes-suite-20261109/
             /.openai/hosting.json
             /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Restore original declared assets without modifying their contents
         run: |
           python3 - <<'PY'
@@ -66,7 +67,9 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Check official current inventory without rewriting evidence
-        run: node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
+        run: |
+          node scripts/materialize-current-prop-catalogue-20261203.mjs
+          node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
       - name: Full TypeScript
         run: npm run typecheck
       - name: Strict lint

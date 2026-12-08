@@ -1,0 +1,75 @@
+{
+  "challenges": [
+    {
+      "id": "scarface-challenge-1",
+      "title": "Retour sur les hauteurs",
+      "objective": "Remporter un match complet avec Scarface.",
+      "kind": "victory",
+      "target": 1,
+      "cosmeticReward": "scarface-cosmetic-1",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "neonopolis",
+        "borgia"
+      ],
+      "playerFighterId": "scarface",
+      "role": "play-fighter"
+    },
+    {
+      "id": "scarface-challenge-2",
+      "title": "Récupération décisive",
+      "objective": "Remporter le match complet après trois contres de technique confirmés.",
+      "kind": "parries",
+      "target": 3,
+      "cosmeticReward": "scarface-cosmetic-2",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "neonopolis",
+        "borgia"
+      ],
+      "playerFighterId": "scarface",
+      "role": "play-fighter"
+    },
+    {
+      "id": "scarface-challenge-3",
+      "title": "Personne sur le chemin",
+      "objective": "Remporter le match entier en 90 secondes actives de simulation ou moins, toutes manches comprises.",
+      "kind": "time-limit",
+      "target": 90,
+      "cosmeticReward": "scarface-cosmetic-3",
+      "subject": "player",
+      "requireVictory": true,
+      "stageSlugs": [
+        "neonopolis",
+        "borgia"
+      ],
+      "playerFighterId": "scarface",
+      "role": "play-fighter"
+    }
+  ],
+  "rewards": [
+    {
+      "id": "scarface-cosmetic-1",
+      "type": "title",
+      "label": "Dette de Neonopolis",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "scarface"
+    },
+    {
+      "id": "scarface-cosmetic-2",
+      "type": "banner",
+      "label": "Néons de l’exil",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "scarface"
+    },
+    {
+      "id": "scarface-cosmetic-3",
+      "type": "profile-frame",
+      "label": "Cicatrice du vétéran",
+      "description": "Récompense de présentation dans THE PIT. Aucun bonus de statistiques, équipement, monnaie ou progression de campagne.",
+      "exclusiveToPack": "scarface"
+    }
+  ]
+}

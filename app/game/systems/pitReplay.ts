@@ -6,7 +6,7 @@ import {PIT_WORKBOOK_COMBAT_RECIPE_V105, PIT_WORKBOOK_COMBAT_STATE_VERSION_V105}
 import { PIT_WORKBOOK_NORMALS_RECIPE_V104, PIT_WORKBOOK_NORMALS_STATE_VERSION_V104, ownsPitWorkbookNormalsV104 } from './pitWorkbookNormalsV104';
 import { getPitUserVariant, normalizePitUserVariant } from './pitUserRoster';
 import { PIT_JUNGLE_FINAL_DUEL_VARIANT } from './pitEquipmentV57';
-import { isPitHoundVariantId, type PitHoundVariantId } from './pitCompanion';
+import { isPitHoundVariantId, isPitTrackerTechniqueRecipe, type PitHoundVariantId } from './pitCompanion';
 import { isPitStageJourneyForArena } from "./pitStageJourney";
 import {
   createPitCombatState,
@@ -420,7 +420,8 @@ function normalizeRecordingOptions(options: PitReplayRecordingOptions): Normaliz
   if (variants === false) throw replayError();
   if (options.houndVariantId !== undefined && (!isPitHoundVariantId(options.houndVariantId) || !fighters.includes('tracker'))) throw replayError();
   const rules = options.rules ?? { mode: "match" };
-  if (!isRecord(rules) || !hasOnlyKeys(rules, ["mode", "stageJourney", "normalMoves"]) || !isCombatMode(rules.mode)) throw replayError();
+  if (!isRecord(rules) || !hasOnlyKeys(rules, ["mode", "stageJourney", "normalMoves", "trackerTechnique"]) || !isCombatMode(rules.mode)) throw replayError();
+  if (rules.trackerTechnique !== undefined && (!isPitTrackerTechniqueRecipe(rules.trackerTechnique) || !fighters.includes('tracker'))) throw replayError();
   if (rules.normalMoves !== undefined && (!isPitWorkbookRecipe(rules.normalMoves) ||
     !fighters.some((id, slot) => ownsPitWorkbookNormalsV104(id, variants?.[slot])))) throw replayError();
   const arenaId = options.arenaId ?? "the-pit";
@@ -432,7 +433,7 @@ function normalizeRecordingOptions(options: PitReplayRecordingOptions): Normaliz
     fighters: [fighters[0], fighters[1]],
     ...(variants ? { variants } : {}),
     ...(options.houndVariantId ? { houndVariantId: options.houndVariantId } : {}),
-    rules: { mode: rules.mode, ...(isPitStageJourneyForArena(rules.stageJourney, arenaId) ? { stageJourney: rules.stageJourney } : {}), ...(rules.normalMoves ? {normalMoves: rules.normalMoves} : {}) },
+    rules: { mode: rules.mode, ...(isPitStageJourneyForArena(rules.stageJourney, arenaId) ? { stageJourney: rules.stageJourney } : {}), ...(rules.normalMoves ? {normalMoves: rules.normalMoves} : {}), ...(rules.trackerTechnique ? {trackerTechnique: rules.trackerTechnique} : {}) },
     arenaId,
     seed,
   };
@@ -449,7 +450,7 @@ function structuralReplay(value: unknown): PitReplay | null {
     return null;
   }
 
-  if (!isRecord(value.rules) || !hasOnlyKeys(value.rules, value.engineVersion >= PIT_WORKBOOK_NORMALS_STATE_VERSION_V104 ? ["mode", "stageJourney", "normalMoves"] : value.engineVersion >= 6 ? ["mode", "stageJourney"] : ["mode"]) || !isCombatMode(value.rules.mode)) return null;
+  if (!isRecord(value.rules) || !hasOnlyKeys(value.rules, value.engineVersion >= PIT_WORKBOOK_NORMALS_STATE_VERSION_V104 ? ["mode", "stageJourney", "normalMoves", "trackerTechnique"] : value.engineVersion >= PIT_STATE_VERSION ? ["mode", "stageJourney", "trackerTechnique"] : value.engineVersion >= 6 ? ["mode", "stageJourney"] : ["mode"]) || !isCombatMode(value.rules.mode)) return null;
   if ((value.engineVersion === PIT_WORKBOOK_NORMALS_STATE_VERSION_V104) !== (value.rules.normalMoves === PIT_WORKBOOK_NORMALS_RECIPE_V104) ||
     (value.engineVersion === PIT_WORKBOOK_COMBAT_STATE_VERSION_V105) !== (value.rules.normalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V105) ||
     (value.engineVersion === PIT_WORKBOOK_COMBAT_STATE_VERSION_V106) !== (value.rules.normalMoves === PIT_WORKBOOK_COMBAT_RECIPE_V106) ||
@@ -463,6 +464,7 @@ function structuralReplay(value: unknown): PitReplay | null {
     return null;
   }
   const variants = replayVariants(value.fighters, value.variants);
+  if (value.rules.trackerTechnique !== undefined && (!isPitTrackerTechniqueRecipe(value.rules.trackerTechnique) || !value.fighters.includes('tracker'))) return null;
   if (variants === false || (variants && value.engineVersion < 6)) return null;
   if (value.rules.normalMoves !== undefined && (!isPitWorkbookRecipe(value.rules.normalMoves) ||
     !value.fighters.some((id, slot) => ownsPitWorkbookNormalsV104(id, variants?.[slot])))) return null;
@@ -511,7 +513,7 @@ function structuralReplay(value: unknown): PitReplay | null {
     arenaId: value.arenaId,
     encoding: PIT_REPLAY_ENCODING,
     seed: value.seed,
-    rules: { mode: value.rules.mode, ...(isPitStageJourneyForArena(value.rules.stageJourney, value.arenaId) ? { stageJourney: value.rules.stageJourney } : {}), ...(value.rules.normalMoves ? {normalMoves: value.rules.normalMoves} : {}) },
+    rules: { mode: value.rules.mode, ...(isPitStageJourneyForArena(value.rules.stageJourney, value.arenaId) ? { stageJourney: value.rules.stageJourney } : {}), ...(value.rules.normalMoves ? {normalMoves: value.rules.normalMoves} : {}), ...(value.rules.trackerTechnique ? {trackerTechnique: value.rules.trackerTechnique} : {}) },
     fighters: [value.fighters[0], value.fighters[1]],
     ...(variants ? { variants } : {}),
     ...(isPitHoundVariantId(value.houndVariantId) ? { houndVariantId: value.houndVariantId } : {}),

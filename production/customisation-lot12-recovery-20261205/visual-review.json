@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "reviewer": "audit_github_dlc",
+  "method": "Native recovered PNGs opened with view_image; image dimensions and alpha independently decoded from copied bytes. No new comparison to external reference photographs in this recovery review.",
+  "scope": "Source gallery inspection, separate from producer reference reviews and from the parent's browser integration checks.",
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "nativePixelsModified": false,
+  "images": [
+    {
+      "sourceAssetId": "assassin-wrist-cannon-neca",
+      "path": "public/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "inspected": true,
+      "findings": [
+        "Single connected silver cannon and articulated support, muzzle to image left and attachment below/right.",
+        "Whole module visible with margins; no character, hand, forearm or full gauntlet included.",
+        "Fine edge residues remain native. No cleaning, mirror, recoloring or scaling performed."
+      ],
+      "verdict": "retain-current-producer-source-for-static-review"
+    },
+    {
+      "sourceAssetId": "elder-balanced-greyback-equipped-front-lot12",
+      "path": "public/assets/produced-bodies/elder-balanced-greyback-equipped-front-lot12.png",
+      "sha256": "efd70a0717091b8b4d4f2fcb853a46f068d9a195ea5f5b39695713fcf34e0ae4",
+      "inspected": true,
+      "findings": [
+        "One complete equipped Yautja, with netting, asymmetric armor, shoulder cannon, belt accessories, dreadlocks and both feet visible.",
+        "No anthracite sweater or human trousers. Large shoulder armor and cannon remain on image right.",
+        "The preview shows a soft gray halo; the PNG has real transparency and low-alpha edge residues. Its native alpha is preserved.",
+        "The producer's head/torso proportion, small-detail and short-margin limits remain attached; no new canonical or animation approval is inferred."
+      ],
+      "verdict": "retain-current-producer-individual-greyback-study-for-static-review"
+    }
+  ]
+}

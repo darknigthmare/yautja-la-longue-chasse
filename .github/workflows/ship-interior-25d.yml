@@ -75,12 +75,19 @@ jobs:
             /public/**/manifest.json
             /public/audio/
             /public/game/ship-interior/
+            /public/game/the-pit/campaign-rivals/
             /public/game/backgrounds/ship-hub-v4.webp
             /public/game/sprites/hunter.webp
             /public/game/assets/v3/actors/yautja/hunter/equipment/registered/blade-housing.webp
             /public/game/assets/v3/actors/yautja/hunter/equipment/registered/blades.webp
             /public/game/ships/v12/classic-predator-spaceship.webp
             /public/game/ships/v13/classic-predator-spaceship-top.webp
+            /content/the-pit/les-masques-brises/poses.v209.json
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
+            /public/game/interface/
+            /public/game/customisation/biomasks/rig-heads/
       - name: Materialize real service assets and every canonical runtime input
         run: |
           node --input-type=module <<'NODE'
@@ -116,6 +123,7 @@ jobs:
       - name: Generate and verify the canonical runtime inventory with the official script
         run: |
           mkdir -p outputs/qa-ship-interior-25d
+          node scripts/materialize-current-prop-catalogue-20261203.mjs
           node scripts/snapshot-runtime-v113.mjs --write outputs/qa-ship-interior-25d/runtime-inputs.json
           node scripts/snapshot-runtime-v113.mjs --check docs/qa/current-integration-20261103/runtime-inputs.json
       - name: Strictly lint the new scene, geometry, browser recipe and loading contract

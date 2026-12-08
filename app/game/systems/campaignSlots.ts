@@ -1,3 +1,4 @@
+import { TRAINING_ARCHETYPES_V214, type TrainingArchetypeKeyV214 } from "../trainingArchetypesV214";
 import { youthCampaignNeedsScene } from "./youthCampaign";
 import { createOriginV151, isOriginIdV151 } from "./originsV151";
 import { soloV66NeedsScene } from "./campaignSoloV66";
@@ -21,13 +22,15 @@ import { ACTIVE_HUNT_STORAGE_KEY, ACTIVE_HUNT_SAVE_VERSION } from "./activeHuntS
 import { PIT_SAVE_STORAGE_KEY, pitSaveStorageKey, loadPitSave, PIT_SAVE_VERSION } from "./pitSave";
 import { PIT_REPLAY_STORAGE_KEY, pitReplayStorageKey, PIT_REPLAY_STORAGE_VERSION, normalizePitReplayArchive } from "./pitReplayStorage";
 import { isMenuSceneKeyV1 } from "./menuSceneKeyV1";
+import {currentSpaceRescueMissionR1EF} from './spaceRescuePresenceR1EF';
+import {currentSpaceRescueRecoveryR1EH, spaceRescueRecoveryActiveR1EH} from './spaceRescueRecoveryPresenceR1EH';
 
 export const CAMPAIGN_SLOT_IDS = [1, 2, 3, 4, 5] as const;
 export const CAMPAIGN_MANUAL_COUNT = 10;
 export const CAMPAIGN_AUTO_COUNT = 2;
 export const CAMPAIGN_SLOT_VERSION = 1;
 export type CampaignSlotId = typeof CAMPAIGN_SLOT_IDS[number];
-export type CampaignResumeLocation = "new-game" | "prologue" | "youth-training" | "deck" | "clan-ship" | "wolf-castle" | "buried-cradle" | "planet-arrival" | "homeworld" | "mission" | "game-reserve";
+export type CampaignResumeLocation = "new-game" | "prologue" | "youth-training" | "deck" | "clan-ship" | "rescue-transport" | "wolf-castle" | "buried-cradle" | "planet-arrival" | "homeworld" | "mission" | "game-reserve";
 export type CampaignCheckpointId = `manual-${number}` | `auto-${number}`;
 export type CampaignSlotFailure = "storage-unavailable" | "read-failed" | "write-failed" | "quota-exceeded" | "unconfirmed-write" | "lock-unavailable" | "protected-save" | "future-version" | "invalid-slot" | "slot-occupied" | "slots-full" | "empty-slot" | "missing-checkpoint" | "save-conflict" | "owner-conflict" | "migration-required" | "recovery-required" | "invalid-archive" | "invalid-location" | "too-large";
 export interface CampaignCheckpointSummary {
@@ -53,7 +56,7 @@ export interface CampaignSlotSummary {
   blackGodV162?: Exclude<BlackGodStatusV162, "none">;
 }
 /** V155: options fixées à la création d'une partie (proposé : le mode Hardcore ne change plus ensuite). */
-export interface CampaignCreationOptionsV155 { hardcore?: boolean }
+export interface CampaignCreationOptionsV155 { hardcore?: boolean; trainingBody?: TrainingArchetypeKeyV214 }
 export interface CampaignSlotCatalog {
   status: "ready" | "blocked" | "unavailable"; failure: CampaignSlotFailure | null;
   slots: CampaignSlotSummary[]; activeSlotId: CampaignSlotId | null;
@@ -100,7 +103,12 @@ const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const bytes = (v: string) => new TextEncoder().encode(v).byteLength;
 const iso = (v: unknown): v is string => typeof v === "string" && v.length <= 128 && Number.isFinite(Date.parse(v));
 const slotIdValid = (v: unknown): v is CampaignSlotId => CAMPAIGN_SLOT_IDS.includes(v as CampaignSlotId);
-const locationValid = (v: unknown): v is CampaignResumeLocation => ["new-game", "prologue", "youth-training", "deck", "clan-ship", "wolf-castle", "buried-cradle", "planet-arrival", "homeworld", "mission", "game-reserve"].includes(v as string);
+const locationValid = (v: unknown): v is CampaignResumeLocation => ["new-game", "prologue", "youth-training", "deck", "clan-ship", "rescue-transport", "wolf-castle", "buried-cradle", "planet-arrival", "homeworld", "mission", "game-reserve"].includes(v as string);
+const rescueTransportActive = (save:SaveGame):boolean => {
+  if (spaceRescueRecoveryActiveR1EH(currentSpaceRescueRecoveryR1EH(save))) return true;
+  const transport = currentSpaceRescueMissionR1EF(save)?.readout.transport;
+  return !!transport && transport.phase !== 'closed';
+};
 export const campaignSlotStorageKey = (id: CampaignSlotId): string => {
   if (!slotIdValid(id)) throw new Error("Invalid campaign slot");
   return SLOT_PREFIX + id;
@@ -139,6 +147,7 @@ function parseSlot(raw: string, id: CampaignSlotId): SlotDocument {
       (c.resumeLocation === "prologue" && archive.campaign.prologue?.status !== "active") ||
       (c.resumeLocation === "youth-training" && !archive.campaign.youthTraining) ||
       (c.resumeLocation === "clan-ship" && !archive.campaign.clanShipDocking) ||
+      (c.resumeLocation === "rescue-transport" && !rescueTransportActive(archive.campaign)) ||
       (c.resumeLocation === "wolf-castle" && (!archive.campaign.wolfCastle || archive.campaign.wolfCastle.status === 'departed')) ||
       (c.resumeLocation === 'buried-cradle' && (!archive.campaign.buriedCradle || !['active', 'suspended'].includes(archive.campaign.buriedCradle.status))) ||
       (c.resumeLocation === "planet-arrival" && !archive.campaign.planetArrival) ||
@@ -292,6 +301,8 @@ function checkpoint(archive: CompleteArchive, kind: "manual" | "auto", index: nu
     : archive.campaign.prologue?.status === "completed" && location === "youth-training" ? "homeworld"
     : archive.campaign.prologue?.status === "completed" && (location === "prologue" || location === "new-game") ? "homeworld"
     : hasActiveHunt ? "mission"
+    : rescueTransportActive(archive.campaign) ? 'rescue-transport'
+    : location === 'rescue-transport' ? 'deck'
     : archive.campaign.planetArrival ? 'planet-arrival'
     : archive.campaign.wolfCastle && archive.campaign.wolfCastle.status !== 'departed' ? 'wolf-castle'
     : archive.campaign.buriedCradle && ['active', 'suspended'].includes(archive.campaign.buriedCradle.status) ? 'buried-cradle'
@@ -602,7 +613,7 @@ export async function createCampaignSlot(id: CampaignSlotId, name = "", storage:
     if (catalog.status !== "ready") fail(catalog.failure ?? "protected-save", "Le stockage courant est protégé.");
     if (catalog.legacy === "available") fail("migration-required", "Conservez d’abord la partie existante dans un emplacement.");
     if (catalog.slots[id - 1].status !== "empty" || data.getItem(campaignSlotStorageKey(id)) !== null) fail("slot-occupied", "Cette partie est déjà occupée ; aucune donnée n’est remplacée.");
-    const doc = newCampaignDocument(id, name, catalog, originId, options.hardcore === true ? save => withCreationOptionsV155(save, options) : undefined);
+    const doc = newCampaignDocument(id, name, catalog, originId, options.hardcore === true || options.trainingBody !== undefined ? save => withCreationOptionsV155(save, options) : undefined);
     persistSlot(data, doc, null);
     return { slotId: id, checkpoint: doc.checkpoints[0] };
   });
@@ -610,6 +621,11 @@ export async function createCampaignSlot(id: CampaignSlotId, name = "", storage:
 /** V155: Hardcore is written only when chosen; a normal campaign keeps the exact pre-V155 shape. */
 function withCreationOptionsV155(save: SaveGame, options: CampaignCreationOptionsV155): SaveGame {
   if (options.hardcore !== undefined && typeof options.hardcore !== "boolean") fail("invalid-slot", "Option de création invalide.");
+  if (options.trainingBody !== undefined) {
+    const body = TRAINING_ARCHETYPES_V214.find(entry => entry.key === options.trainingBody);
+    if (!body) fail("invalid-slot", "Silhouette d’apprentissage inconnue.");
+    save = { ...save, appearance: { ...save.appearance, presetId: "custom", bodyMorphId: body.bodyMorphId, bodyBuildIdV180: body.buildId } };
+  }
   return options.hardcore ? { ...save, hardcoreV155: createHardcoreStateV155(save.createdAt) } : save;
 }
 /** STATE5-01: the origin is fixed here, at character creation, and never rewritten afterwards. */
@@ -642,7 +658,7 @@ function rejectFutureTargets(replacements: ArchiveReplacement[], owner: string):
 /** Explicitly confirmed replacement: old campaign, all checkpoints and live
  * progress survive in an immutable rescue archive. Slot and workspace commit together. */
 export async function replaceCampaignSlot(id: CampaignSlotId, name: string,
-  options: {expectedRevision: number; expectedOwnerCreatedAt: string; originId?: unknown}, storage: ArchiveStorage | null = browserStorage()): Promise<CampaignSlotResult> {
+  options: {expectedRevision: number; expectedOwnerCreatedAt: string; originId?: unknown; trainingBody?: TrainingArchetypeKeyV214}, storage: ArchiveStorage | null = browserStorage()): Promise<CampaignSlotResult> {
   return mutation(storage, data => {
     if (!options || !Number.isInteger(options.expectedRevision) || !iso(options.expectedOwnerCreatedAt)) fail("save-conflict", "Confirmez de nouveau la partie à remplacer.");
     const {raw, document: old} = requireSlot(data, id, options.expectedRevision);
@@ -666,7 +682,7 @@ export async function replaceCampaignSlot(id: CampaignSlotId, name: string,
       const active=catalog.slots[catalog.activeSlotId-1];
       replaceCheckpoint(data,active.id,{kind:"auto",expectedRevision:active.revision},sourcePreimage);
     }
-    const next = {...newCampaignDocument(id,name,catalog,options.originId ?? null),revision:old.revision+1};
+    const next = {...newCampaignDocument(id,name,catalog,options.originId ?? null,save => withCreationOptionsV155(save,{trainingBody:options.trainingBody})),revision:old.revision+1};
     const desired = next.checkpoints[0].archive;
     const plan = prepareCompleteArchiveImport(desired,data);
     rejectFutureTargets(plan.replacements,desired.campaign.createdAt);
@@ -709,7 +725,7 @@ export async function recoverCampaignWorkspace(id: CampaignSlotId, checkpointId:
 }
 /** Last-resort, explicitly confirmed new start. No readable campaign or future
  * document may be sacrificed. Raw damaged bytes survive in the same transaction. */
-export async function recoverAsNewCampaignSlot(id: CampaignSlotId,name:string,storage:ArchiveStorage|null=browserStorage(),originId:unknown=null):Promise<CampaignSlotResult>{
+export async function recoverAsNewCampaignSlot(id: CampaignSlotId,name:string,storage:ArchiveStorage|null=browserStorage(),originId:unknown=null, options:CampaignCreationOptionsV155={}):Promise<CampaignSlotResult>{
  return mutation(storage,data=>{
   if(!slotIdValid(id))fail("invalid-slot","Numéro de partie invalide.");
   const catalog=loadCampaignSlots(data);
@@ -718,7 +734,7 @@ export async function recoverAsNewCampaignSlot(id: CampaignSlotId,name:string,st
   const key=campaignSlotStorageKey(id),before=data.getItem(key),backup=data.getItem(key+'.backup');
   if(before!==null||backup!==null||catalog.slots[id-1].status!=="empty")fail("protected-save","Cette récupération exige un emplacement vide ; aucun slot endommagé ou futur n’est remplacé.");
   for(const raw of [data.getItem(SAVE_STORAGE_KEY),data.getItem(SAVE_STORAGE_KEY+'.backup')])if(raw!==null&&parseSaveImport(raw).save)fail("recovery-required","Une copie de campagne lisible existe. Conservez-la avant une nouvelle chronique.");
-  const next=newCampaignDocument(id,name,catalog,originId),serialized=JSON.stringify(next),desired=next.checkpoints[0].archive;
+  const next=newCampaignDocument(id,name,catalog,originId,save => withCreationOptionsV155(save,options)),serialized=JSON.stringify(next),desired=next.checkpoints[0].archive;
   const plan=prepareCompleteArchiveImport(desired,data);rejectFutureTargets(plan.replacements,desired.campaign.createdAt);
   const replacements:ArchiveReplacement[]=[{key:key+'.backup',before:backup,after:serialized},{key,before,after:serialized},...plan.replacements];
   const rescueKey=SLOT_PREFIX+'workspace-recovery.'+globalThis.crypto.randomUUID();

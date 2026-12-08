@@ -1,0 +1,246 @@
+{
+  "full": [
+    6,
+    0,
+    444,
+    1013
+  ],
+  "body": [
+    456,
+    0,
+    452,
+    1013
+  ],
+  "bodyFile": "generated/series03-ornate-gold-openhelm-body-corrected.png",
+  "weapons": [],
+  "notes": [
+    "Source de buste : toutes les pièces des hanches et des jambes sont des reconstructions.",
+    "Crâne haut crème/rouge organique ; grille métallique du bas du visage indépendante.",
+    "Base corrigée par image_gen pour supprimer la grille faciale et les petites pièces métalliques résiduelles.",
+    "Aucune arme ajoutée depuis les objets d’arrière-plan de la photo.",
+    "Pièces placées avec une échelle uniforme calculée depuis leurs limites alpha ; proportions natives conservées avant rotation.",
+    "Manteau de dreadlocks placé derrière l’anatomie pour laisser le visage visible sans couture au cou ; mèches avant/arrière non séparées en deux calques."
+  ],
+  "id": "series03-ornate-gold-openhelm",
+  "bodyHandSideBoundary": 0.2,
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Grille faciale or et argent ajourée",
+      "crop": [
+        1266,
+        58,
+        214,
+        152
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.3254625,
+        0.105,
+        0.3490751,
+        0.115
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks argent et ornements rouges",
+      "crop": [
+        919,
+        3,
+        310,
+        326
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "z": 17,
+      "target": [
+        0.19,
+        0.0119081,
+        0.62,
+        0.3061838
+      ]
+    },
+    {
+      "slot": "neck-wrap",
+      "name": "Gorgerin or et argent stratifié",
+      "crop": [
+        1267,
+        205,
+        209,
+        127
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.2670697,
+        0.18,
+        0.4658606,
+        0.13
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière or ornée arrière",
+      "crop": [
+        971,
+        302,
+        182,
+        179
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.1,
+        0.2158633,
+        0.3,
+        0.1382734
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière or ornée avant",
+      "crop": [
+        1227,
+        316,
+        177,
+        161
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.6,
+        0.2213107,
+        0.3,
+        0.1273786
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Plastron or à texture rouge et argent",
+      "crop": [
+        1015,
+        429,
+        218,
+        177
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.25,
+        0.2312005,
+        0.5,
+        0.1875989
+      ]
+    },
+    {
+      "slot": "chest-accent",
+      "name": "Collier de grandes défenses et perles",
+      "crop": [
+        1282,
+        428,
+        181,
+        188
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": true,
+      "z": 57,
+      "target": [
+        0.2981207,
+        0.19,
+        0.4037586,
+        0.2
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture et longues plaques or",
+      "crop": [
+        1096,
+        616,
+        253,
+        273
+      ],
+      "rotationDegrees": 0,
+      "keepDisconnected": false,
+      "target": [
+        0.23,
+        0.4324723,
+        0.54,
+        0.2750554
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Brassard or et rouge arrière",
+      "crop": [
+        946,
+        601,
+        89,
+        143
+      ],
+      "rotationDegrees": -15,
+      "keepDisconnected": false,
+      "target": [
+        0.0175999,
+        0.35,
+        0.2148002,
+        0.17
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Brassard or et rouge avant",
+      "crop": [
+        1412,
+        602,
+        87,
+        141
+      ],
+      "rotationDegrees": 15,
+      "keepDisconnected": false,
+      "target": [
+        0.7681509,
+        0.35,
+        0.2136982,
+        0.17
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève ornée arrière reconstruite",
+      "crop": [
+        982,
+        729,
+        107,
+        262
+      ],
+      "rotationDegrees": -5,
+      "keepDisconnected": false,
+      "target": [
+        0.1965252,
+        0.7,
+        0.2069496,
+        0.25
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève ornée avant reconstruite",
+      "crop": [
+        1354,
+        728,
+        107,
+        264
+      ],
+      "rotationDegrees": 5,
+      "keepDisconnected": false,
+      "target": [
+        0.5969294,
+        0.7,
+        0.2061412,
+        0.25
+      ]
+    }
+  ]
+}

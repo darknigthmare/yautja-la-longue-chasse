@@ -1,0 +1,272 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-05",
+  "lot": "customisation-lot16",
+  "reviewer": "body_sources_lot14; independent of the browser runner, arsenal generator and runtime code author. Cleopatra source/native generation was separately reviewed by root.",
+  "scope": "Read-only visual review of 13 final screenshots and recorded browser assertions. Eleven screenshots inspected after final capture freeze; two byte-identical bow-aim screenshots reuse the earlier visual review. Only this JSON report is written.",
+  "result": "no-new-blocking-visual-defect-observed",
+  "blockingDefects": [],
+  "nativePixelsModified": false,
+  "screenshotPixelsModified": false,
+  "sourceCodeModified": false,
+  "cataloguesModified": false,
+  "additionalTestsRun": 0,
+  "humanArtValidated": false,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "captureStability": {
+    "allReviewedFilesStableBeforeAfter": true,
+    "bowAimHashesUnchangedFromEarlierReview": true,
+    "earlierBowReviewReused": true,
+    "reviewedScreenshotCount": 13,
+    "finalScreenshotCountReportedByRunner": 26
+  },
+  "files": [
+    {
+      "path": "production/customisation-lot16/browser/native-alpha-compositing.png",
+      "sha256": "f1271de72751cb54f68242d4b1b7063ff034c091cd57685b71e96bbd420e4546",
+      "bytes": 858371,
+      "width": 1600,
+      "height": 1040,
+      "sha256Before": "f1271de72751cb54f68242d4b1b7063ff034c091cd57685b71e96bbd420e4546",
+      "sha256After": "f1271de72751cb54f68242d4b1b7063ff034c091cd57685b71e96bbd420e4546",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "Overview contains exactly the three new native assets: PHG bow, handheld PHG caster and Cleopatra study. All silhouettes are fully inside their checkerboard panels; no native background rectangle is visible. This overview is three compositions of three assets, not three additional assets."
+    },
+    {
+      "path": "production/customisation-lot16/browser/native-alpha-cleopatra-phg.png",
+      "sha256": "32168fb99e7e74e16d933ff2cd596211a5ddea7699a5e89b79695533a3735206",
+      "bytes": 909212,
+      "width": 1600,
+      "height": 1040,
+      "sha256Before": "32168fb99e7e74e16d933ff2cd596211a5ddea7699a5e89b79695533a3735206",
+      "sha256After": "32168fb99e7e74e16d933ff2cd596211a5ddea7699a5e89b79695533a3735206",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "Complete Cleopatra figure on checkerboard, light and dark backgrounds. Helmet/disc teeth, hands and both feet are visible. The open disc centre and gaps between limbs reveal each background. No broad gold/gray halo or opaque plate survives browser alpha compositing. Source-guided brighter gold and recomposed detail remain as documented separately."
+    },
+    {
+      "path": "production/customisation-lot16/browser/native-alpha-handheld-plasma-caster-phg.png",
+      "sha256": "1dc7e4f33903a4b80ddc515b516752dcd50164761d1b3bd9f49df787bdcdd2ad",
+      "bytes": 961200,
+      "width": 1600,
+      "height": 1040,
+      "sha256Before": "1dc7e4f33903a4b80ddc515b516752dcd50164761d1b3bd9f49df787bdcdd2ad",
+      "sha256After": "1dc7e4f33903a4b80ddc515b516752dcd50164761d1b3bd9f49df787bdcdd2ad",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "Complete asymmetrical caster on all three backgrounds. The lower forward shell, upper crest, side circles and rear housing are intact; the small opening in the lower shell reveals the background. No broad gray surround, solid rectangle or clipped edge is visible."
+    },
+    {
+      "path": "production/customisation-lot16/browser/native-alpha-yautja-bow-phg.png",
+      "sha256": "e722dbdf891f39250f4d86b9f36259204d67329bc56841b22188afc4faa4ef84",
+      "bytes": 365060,
+      "width": 1600,
+      "height": 1040,
+      "sha256Before": "e722dbdf891f39250f4d86b9f36259204d67329bc56841b22188afc4faa4ef84",
+      "sha256After": "e722dbdf891f39250f4d86b9f36259204d67329bc56841b22188afc4faa4ef84",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "Complete bow, both extremities, central grip and continuous thin string visible against all three backgrounds. The visible string is naturally less prominent on dark green; it is not lost or cropped. No broad gray surround or solid background rectangle appears."
+    },
+    {
+      "path": "production/customisation-lot16/browser/cleopatra-equipped-study.png",
+      "sha256": "5e16d0f60374752d9768517666eeb1d315cf256357f41693465e424e74da9524",
+      "bytes": 559402,
+      "width": 1440,
+      "height": 1778,
+      "sha256Before": "5e16d0f60374752d9768517666eeb1d315cf256357f41693465e424e74da9524",
+      "sha256After": "5e16d0f60374752d9768517666eeb1d315cf256357f41693465e424e74da9524",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "The separate reference panel shows the whole Cleopatra image with a single Trois quarts view and explicitly labels it as a fixed visual study. The equipped-hunter preview above remains an assembled runtime hunter with its own gear. The UI does not present Cleopatra as a new animated body or imply another angle."
+    },
+    {
+      "path": "production/customisation-lot16/browser/yautja-bow-phg-left.png",
+      "sha256": "e8cd4639439698a2e566340b910b60005c6d2443af68914c8b76233b0016d635",
+      "bytes": 479587,
+      "width": 1440,
+      "height": 1812,
+      "sha256Before": "e8cd4639439698a2e566340b910b60005c6d2443af68914c8b76233b0016d635",
+      "sha256After": "e8cd4639439698a2e566340b910b60005c6d2443af68914c8b76233b0016d635",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "PHG Yautja Bow card is selected/equipped and its native model is visible with the runtime hunter in the left-facing preview. Both limb tips and whole hunter fit inside the panel. Separate fixed Greyback reference remains clearly labeled below."
+    },
+    {
+      "path": "production/customisation-lot16/browser/yautja-bow-phg-right.png",
+      "sha256": "fe446079a548d383d5acad7d63515ced17b9becd335c3af420cb668c5f4eaf13",
+      "bytes": 480229,
+      "width": 1440,
+      "height": 1812,
+      "sha256Before": "fe446079a548d383d5acad7d63515ced17b9becd335c3af420cb668c5f4eaf13",
+      "sha256After": "fe446079a548d383d5acad7d63515ced17b9becd335c3af420cb668c5f4eaf13",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "PHG Yautja Bow card is selected/equipped and its native model is visible with the runtime hunter in the right-facing preview. Both limb tips and whole hunter fit inside the panel. Separate fixed Greyback reference remains clearly labeled below."
+    },
+    {
+      "path": "production/customisation-lot16/browser/handheld-plasma-caster-phg-left.png",
+      "sha256": "aa7d50150e130364a1c554bf052b66d5af36d946f1abf2ec55396dfefb3d7dde",
+      "bytes": 495632,
+      "width": 1440,
+      "height": 1812,
+      "sha256Before": "aa7d50150e130364a1c554bf052b66d5af36d946f1abf2ec55396dfefb3d7dde",
+      "sha256After": "aa7d50150e130364a1c554bf052b66d5af36d946f1abf2ec55396dfefb3d7dde",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "Hand Held Plasma Caster card is equipped and its complete native model is visible horizontally with the left-facing runtime hunter. The muzzle-side circle, rear body and lower shell remain inside the preview; fixed Greyback study below remains distinct."
+    },
+    {
+      "path": "production/customisation-lot16/browser/handheld-plasma-caster-phg-right.png",
+      "sha256": "ce3bd3481dd68f7d543fd8fb2d9c0dd19c1b9bb011d2e8738df984173a609e06",
+      "bytes": 496866,
+      "width": 1440,
+      "height": 1812,
+      "sha256Before": "ce3bd3481dd68f7d543fd8fb2d9c0dd19c1b9bb011d2e8738df984173a609e06",
+      "sha256After": "ce3bd3481dd68f7d543fd8fb2d9c0dd19c1b9bb011d2e8738df984173a609e06",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "Hand Held Plasma Caster card is equipped and its complete native model is visible horizontally with the right-facing runtime hunter. The muzzle-side circle, rear body and lower shell remain inside the preview; fixed Greyback study below remains distinct."
+    },
+    {
+      "path": "production/customisation-lot16/browser/bow-nocked-right.png",
+      "sha256": "7651fb13cb3fcee7c7481e8d1c073ea85385689e3ccf9ba669243ff02aa5fb85",
+      "bytes": 89837,
+      "width": 489,
+      "height": 697,
+      "sha256Before": "7651fb13cb3fcee7c7481e8d1c073ea85385689e3ccf9ba669243ff02aa5fb85",
+      "sha256After": "7651fb13cb3fcee7c7481e8d1c073ea85385689e3ccf9ba669243ff02aa5fb85",
+      "stableDuringReview": true,
+      "inspection": "earlier-visual-inspection-carried-forward-identical-final-bytes",
+      "observation": "Carried forward from the independently inspected identical SHA. Whole hunter, bow tips and arrow tip fit inside the preview. Upward-aiming arrow is visible and its tail visually meets the static string near the grip. No new opaque surround is visible at this display size."
+    },
+    {
+      "path": "production/customisation-lot16/browser/bow-nocked-left.png",
+      "sha256": "4d9a29a9d51d9a64f8699618a83b7caa461f65acd980ee44048f71aff508c8d0",
+      "bytes": 90352,
+      "width": 489,
+      "height": 697,
+      "sha256Before": "4d9a29a9d51d9a64f8699618a83b7caa461f65acd980ee44048f71aff508c8d0",
+      "sha256After": "4d9a29a9d51d9a64f8699618a83b7caa461f65acd980ee44048f71aff508c8d0",
+      "stableDuringReview": true,
+      "inspection": "earlier-visual-inspection-carried-forward-identical-final-bytes",
+      "observation": "Carried forward from the independently inspected identical SHA. Mirrored runtime assembly retains whole hunter, bow tips and arrow tip. Upward-aiming arrow remains aligned and its tail visually meets the static string near the grip. This mirror is not a newly generated opposite-side source image."
+    },
+    {
+      "path": "production/customisation-lot16/browser/samurai-study-unavailable.png",
+      "sha256": "a27d2be473fc5790d9e6c9dcbc0786c8c805412854e23a15be9a8ebd5e573c68",
+      "bytes": 295069,
+      "width": 1440,
+      "height": 1219,
+      "sha256Before": "a27d2be473fc5790d9e6c9dcbc0786c8c805412854e23a15be9a8ebd5e573c68",
+      "sha256After": "a27d2be473fc5790d9e6c9dcbc0786c8c805412854e23a15be9a8ebd5e573c68",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "The dedicated study area explicitly reports no full-body study for the selected PHG reference. No Cleopatra or other equipped study is substituted. The generic equipped-hunter preview remains separate; the capture does not claim Samurai pixels were produced."
+    },
+    {
+      "path": "production/customisation-lot16/browser/phg-colossus-to-valkyrie-draft.png",
+      "sha256": "8706033faeb81954d4e782f120998c9f040d668cf9505a9337872ff04bb9136a",
+      "bytes": 1317833,
+      "width": 1440,
+      "height": 3407,
+      "sha256Before": "8706033faeb81954d4e782f120998c9f040d668cf9505a9337872ff04bb9136a",
+      "sha256After": "8706033faeb81954d4e782f120998c9f040d668cf9505a9337872ff04bb9136a",
+      "stableDuringReview": true,
+      "inspection": "visually-inspected-after-final-freeze",
+      "observation": "Valkyrie is selected in the PHG drawer and the dedicated Valkyrie study appears separately from the runtime hunter. The surrounding UI explicitly distinguishes available fixed studies, provisional runtime morphology and non-selectable older concepts. The screenshot supports the visible separation; the incompatible-build state transition is established by the separately recorded browser assertion, not by this image alone."
+    }
+  ],
+  "browserEvidence": {
+    "verification": {
+      "path": "production/customisation-lot16/browser/verification.json",
+      "sha256": "0f91b8ab49233c30b484c2c5a18844681eee6613afe257c99bd5c54e3a0da7cb",
+      "status": "PASS",
+      "scope": "Production React components, native image compositing, real campaign writer and reload; not a full campaign, production build or FPS measurement",
+      "scenarios": 25,
+      "passed": 25,
+      "errors": [],
+      "missingAssets": [],
+      "failure": null,
+      "framingProofRecords": 61,
+      "nockingCases": 4,
+      "nockingDistanceCssPixels": [
+        0.02661307792860265,
+        0.027270901232334485,
+        0.02661307792860265,
+        0.027568709195248873
+      ],
+      "nockingDistanceMinimum": 0.02661307792860265,
+      "nockingDistanceMaximum": 0.027568709195248873
+    },
+    "compositing": {
+      "path": "production/customisation-lot16/browser/native-alpha-compositing.json",
+      "sha256": "4b5c95c8b6117071b90e0b4544786e562bcc80694a76d6363f9fe2c927bc8e38",
+      "uniqueNativeAssets": 3,
+      "backgroundProofCompositions": 9,
+      "overviewCompositions": 3,
+      "viewport": {
+        "width": 1600,
+        "height": 1040,
+        "deviceScaleFactor": 1
+      },
+      "method": "Chromium CSS compositing of exact native PNGs over checkerboard, light and dark backgrounds; no source pixel transformation"
+    }
+  },
+  "nativeAssetCount": 3,
+  "nativeInputs": [
+    {
+      "id": "cleopatra-phg",
+      "path": "public/assets/produced-bodies/huntress-balanced-cleopatra-equipped-three-quarter-lot16.png",
+      "sha256": "64c7bbad220351996ce518ea8ba09d60ee673fb9bfe298ef1af7334e9134ae09",
+      "width": 1024,
+      "height": 1536,
+      "priorSourceAndNativeReview": "production/customisation-lot16/body-art-review.json"
+    },
+    {
+      "id": "yautja-bow-phg",
+      "path": "public/assets/produced-arsenal/yautja-bow-phg.png",
+      "sha256": "0a32fda2e5bc702afa4410ea7c4706ce525fc9bb3bc37879cfd369f92983db52",
+      "width": 1024,
+      "height": 1536,
+      "priorSourceAndNativeReview": "production/customisation-lot16/body-cross-review-arsenal.json"
+    },
+    {
+      "id": "handheld-plasma-caster-phg",
+      "path": "public/assets/produced-arsenal/handheld-plasma-caster-phg.png",
+      "sha256": "be28be68edff0e5699d7e2a3ecd7df916b895c3bd8d46b127530df8433ad5948",
+      "width": 1024,
+      "height": 1536,
+      "priorSourceAndNativeReview": "production/customisation-lot16/body-cross-review-arsenal.json"
+    }
+  ],
+  "findings": [
+    "All three new native silhouettes are complete in the overview and in each asset's three-background plate.",
+    "The gold/gray RGB seen outside silhouettes in raw native viewers does not produce a broad visible halo or opaque rectangle in the final Chromium compositions.",
+    "Native details and source-guide deviations remain visible; alpha compositing does not establish exact artistic fidelity.",
+    "New bow and handheld caster are visibly equipped in both runtime orientations without clipping in the inspected frames.",
+    "Cleopatra is displayed only as a fixed three-quarter equipped reference study; unavailable Samurai has an explicit absence state.",
+    "The corrected arrow tail reaches the inspected static string in both visual aim captures. Four separately recorded CSS cases across two orientations and two pitches report 0.026613–0.027569 pixel separation, below their 0.25 pixel tolerance."
+  ],
+  "staticCodeReview": {
+    "performedReadOnly": true,
+    "files": [
+      "app/game/phgCustomizationReferencesV177.ts",
+      "app/game/producedArsenal.ts",
+      "app/game/HunterRigPreview.tsx",
+      "app/game/HuntCanvas.tsx"
+    ],
+    "finding": "PHG draft removes only a newly incompatible build on a copied appearance. Arrow correction maps legacy (124,229) to sourceToRig(368,775), using the actual 1473-pixel bow bounds. DOM and Canvas apply hand × aim × correction; native bow applies hand × aim × fit. Legacy bow keeps its authored path; uncalibrated models receive identity correction. Arrow preload occurs before skipping the replaced native bow body, preserving the alive guard and existing projectile/cooldown conditions.",
+    "testsAddedOrRunByReviewer": false
+  },
+  "limits": [
+    "This proof uses production components in an isolated control campaign; it is not a full campaign playthrough, production build/deployment or performance measurement.",
+    "Bowstring and native weapon images are static. The contact correction does not establish a tension animation, string deformation or complete firing/flight sequence.",
+    "Source landmarks are working visual calibration, not canonical physical measurements. Existing hands do not gain a newly authored grip-closing animation.",
+    "Runtime facing changes mirror the existing assembly; they do not create or certify new native source angles.",
+    "Contained framing keeps silhouettes visible but leaves substantial empty space and small fine details in some previews; optimal fill is not established.",
+    "Cleopatra retains short native margins, brighter gold, regularized engravings/weave/hanging panel and a slightly more frontal disc; it remains generated-unvalidated.",
+    "Samurai generation remains blocked with no native asset, no catalogue row and no substituted study."
+  ]
+}

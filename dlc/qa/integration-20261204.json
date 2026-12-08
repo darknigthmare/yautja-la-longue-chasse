@@ -1,0 +1,220 @@
+{
+  "schema": "yautja.archive-recovery.integration.v1",
+  "date": "2026-12-04",
+  "status": "passed-with-declared-scope",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "baseBranch": "codex/bible-consolidation-20261203",
+  "baseCommit": "15c78e760604a2af57b90310f29e41d69f6d9ea1",
+  "deliveryBranch": "feat/latest-dlc-archive-integration-20261204",
+  "selectionPolicy": "Latest complete available delivery per family, checked against archive contents and existing repository versions. No older application branch merged wholesale. Historical receipts do not make obsolete images current.",
+  "inventory": "production/archive-recovery-20261204/archive-family-coverage.json",
+  "selectedFilmExtractions": [
+    {
+      "archive": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "destination": "dlc/jim-hopper/v0.5.0",
+      "files": 59,
+      "archiveSha256": "f9525eae240c6573bf6ea3ba4010b637555ddbf22f675b4c855d3f9279d13883"
+    },
+    {
+      "archive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "destination": "dlc/killer-of-killers/v0.5.0",
+      "files": 414,
+      "archiveSha256": "ac93d8a3e78ee6e445e68a1ad85dd34e9a8cf41889f0b9ad948809f057b8fcc5"
+    },
+    {
+      "archive": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "destination": "dlc/predator-2-1990/v0.3.0",
+      "files": 32,
+      "archiveSha256": "2cc4ea74b0ef36503a78b7c326d4c47ef35ffb831ab6951c42be712a47ee1645"
+    }
+  ],
+  "extractedFilmFiles": 505,
+  "content": {
+    "campaignArchivePlayers": 7,
+    "existingCampaignPlayersRetested": 2,
+    "pitPacks": 18,
+    "pitSectors": 36,
+    "pitCompatibleChallenges": 53,
+    "pitHistoricalUnavailableChallenges": 1,
+    "recoveredLibraryRecords": 378,
+    "customisationLot07Selected": 88,
+    "homeworldSelected": 150,
+    "trophyGallery": 128,
+    "pitStaticReferences": 12,
+    "humanConceptProfiles": 100,
+    "humanConceptNativePngs": 200,
+    "badlandsRarMembersAlreadyIdentical": 197,
+    "serment": {
+      "runtimeFiles": 263,
+      "baselineComparison": {
+        "unchanged": 116,
+        "updated": 32,
+        "added": 115
+      },
+      "sourcePngs": 318,
+      "sourcePngBytes": 51146576,
+      "sourceMetadataAndPreviewFiles": 3,
+      "duplicateJeuFilesReused": 242
+    }
+  },
+  "tests": {
+    "status": "passed",
+    "command": [
+      "node",
+      "--experimental-strip-types",
+      "--test",
+      "--test-concurrency=1",
+      "tests/archive-dlc-mausoleum.test.mjs",
+      "tests/archive-dlc-runtime.test.mjs",
+      "tests/archive-recovery-20261204.test.mjs",
+      "tests/dlc-preparation.test.mjs",
+      "tests/human-concepts-v2.test.mjs",
+      "tests/mausoleum-dlc-packaging-20261203.test.mjs",
+      "tests/mausoleum.test.mjs",
+      "tests/pit-arena-extensions.test.mjs",
+      "tests/pit-combat.test.mjs",
+      "tests/pit-dlc-gameplay.test.mjs",
+      "tests/pit-dlc-recovery.test.mjs",
+      "tests/pit-replay-storage.test.mjs",
+      "tests/pit-replay.test.mjs",
+      "tests/pit-selection-presentation-v1.test.mjs",
+      "tests/pit-stage-journeys-v53.test.mjs",
+      "tests/prey-mausoleum.test.mjs",
+      "tests/production-pipeline-v94.test.mjs",
+      "tests/trois-cendres-archive-recovery-20261204.test.mjs",
+      "tests/trois-cendres-campaign.test.mjs",
+      "tests/trois-cendres-contracts.test.mjs"
+    ],
+    "files": [
+      "tests/archive-dlc-mausoleum.test.mjs",
+      "tests/archive-dlc-runtime.test.mjs",
+      "tests/archive-recovery-20261204.test.mjs",
+      "tests/dlc-preparation.test.mjs",
+      "tests/human-concepts-v2.test.mjs",
+      "tests/mausoleum-dlc-packaging-20261203.test.mjs",
+      "tests/mausoleum.test.mjs",
+      "tests/pit-arena-extensions.test.mjs",
+      "tests/pit-combat.test.mjs",
+      "tests/pit-dlc-gameplay.test.mjs",
+      "tests/pit-dlc-recovery.test.mjs",
+      "tests/pit-replay-storage.test.mjs",
+      "tests/pit-replay.test.mjs",
+      "tests/pit-selection-presentation-v1.test.mjs",
+      "tests/pit-stage-journeys-v53.test.mjs",
+      "tests/prey-mausoleum.test.mjs",
+      "tests/production-pipeline-v94.test.mjs",
+      "tests/trois-cendres-archive-recovery-20261204.test.mjs",
+      "tests/trois-cendres-campaign.test.mjs",
+      "tests/trois-cendres-contracts.test.mjs"
+    ],
+    "tests": 195,
+    "pass": 195,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationSeconds": 18.539,
+    "log": "dlc/qa/evidence-20261204/integration-tests.log",
+    "inputReceipt": "dlc/qa/evidence-20261204/integration-tests.json"
+  },
+  "browser": {
+    "status": "passed",
+    "targetedChecks": 42,
+    "groups": [
+      {
+        "id": "archive-campaigns",
+        "status": "passed",
+        "checks": 9,
+        "inputHashesVerified": 334,
+        "report": "dlc/qa/evidence-20261204/archive-host-browser.json",
+        "reportSha256": "bd385b43eeaa770c408ade31298eb65e6f46fc11c1471c79fcfc88d65b6686fc",
+        "httpCspApplied": true,
+        "scope": "Real Mausoleum component and seven original prepared campaign players under the desktop document CSP. Synthetic Ancient rank prerequisites only. Launch, real start controls, keyboard input including a held Hopper direction during pause, owner-scoped adapter storage, host pause/resume, return and persisted return ticket. Does not certify full campaign completion, canonical/artistic fidelity, full Next build or Windows executable."
+      },
+      {
+        "id": "prey-badlands",
+        "status": "passed",
+        "checks": 8,
+        "inputHashesVerified": 98,
+        "report": "dlc/qa/evidence-20261204/prey-badlands-browser.json",
+        "reportSha256": "b42f99906ecc32360085d823677fca3ba22bcc5231b2bd9967a21475df1f97d4",
+        "httpCspApplied": false,
+        "scope": "Real Mausoleum and real original iframe players; existing synthetic Ancient/preview prerequisites. Actual keyboard, native modal, host suspension, original campaign writers and reload. Next mode uses the real compiled route with server-only local flags. No full campaign victory, GameClient entry journey, physical device, Windows executable or artistic/canonical certification."
+      },
+      {
+        "id": "pit",
+        "status": "passed",
+        "checks": 7,
+        "inputHashesVerified": 164,
+        "report": "dlc/the-pit/qa/browser-report-20261204.json",
+        "reportSha256": "0b9623cdf12e4b191eb629629dfa6fc5ed0ce2343017b74e2a838d1cdcb88210",
+        "httpCspApplied": null,
+        "scope": "Production React selection, panorama renderer, pack panel and owner-scoped progression hook. Scripted public inputs drive the real combat engine to a final result. Desktop1366x900 andmobile390x844. Does not verify every fighter bitmap, full-game navigation or artistic/canonical1:1 fidelity. The unused workbook animation viewer is excluded from this fixture."
+      },
+      {
+        "id": "human-concepts",
+        "status": "passed",
+        "checks": 6,
+        "inputHashesVerified": 0,
+        "report": "production/archive-recovery-20261204/human-concepts-browser/report.json",
+        "reportSha256": "25206e108a01e3d839e9c043420705b54cbb7e68bf5a0267289042fb3f159501",
+        "httpCspApplied": true,
+        "scope": "Real ClanChroniclePanel and recovered native PNGs in a component harness with the desktop document CSP; no mock images, campaign writes, animation or artistic certification."
+      },
+      {
+        "id": "source-library-lot07",
+        "status": "passed",
+        "checks": 12,
+        "inputHashesVerifiedInDedicatedTests": true,
+        "report": "production/archive-recovery-20261204/customisation-lot07-qa.json",
+        "reportSha256": "24b090b7c42c910fc12ebc30a73d367a421d4a4c80678cc8a44b359bf91a9cd9",
+        "scope": "Actual existing library component and selected public PNGs in an isolated browser harness; full game navigation not exercised."
+      }
+    ],
+    "scopeNote": "Actual production components and original players in isolated component harnesses. Not a complete menu-to-victory playthrough. Prey/Badlands runner sends no HTTP CSP; do not infer a new desktop-CSP result from that group.",
+    "noErrorsReportedByRunners": true,
+    "errorInstrumentationNote": "PIT records page errors; it does not provide a separate HTTP-error log. HTTP checks are reported only where recorded by the individual runner."
+  },
+  "staticChecks": {
+    "status": "passed",
+    "typescriptScopes": [
+      "Mausoleum and archive adapters",
+      "PitCanvas, selection and DLC panel",
+      "HumanConceptCatalogue and ClanChroniclePanel",
+      "RecentSpriteLibraryV85 and its imports"
+    ],
+    "galleryScopeRecheckedAfterLot07": true,
+    "eslintPreviousBatches": 14,
+    "previousLintFailure": "The sole historical failure was a test variable named module; corrected to compiledModule and rechecked with exit0.",
+    "updatedTestAndGalleryLintRechecked": true,
+    "supersededSourceHashesRechecked": [
+      "tests/human-concepts-v2.test.mjs",
+      "tests/archive-recovery-20261204.test.mjs",
+      "scripts/qa-archive-recovery-gallery-20261204.mjs"
+    ],
+    "fullTypecheck": "Not certified: the previous global run exceeded available memory; scoped checks are reported separately."
+  },
+  "preparation": {
+    "command": "npm run dlc:prepare",
+    "status": "passed",
+    "failFastOrchestratorTested": true,
+    "localAndDesktop": [
+      "Prey",
+      "seven archive campaign players",
+      "PIT descriptors"
+    ],
+    "vercel": [
+      "PIT descriptors only; existing local/PC exclusions preserved"
+    ],
+    "originalArchiveInstallersExecuted": false
+  },
+  "limits": [
+    "No complete Next/Vinext build certified by this recovery task.",
+    "No distributed Windows executable certified.",
+    "No victory in every film campaign or every PIT challenge certified.",
+    "No new human artistic approval, canonical1:1 certification, rig fitting or complete animation implied by importing static source artwork.",
+    "No performance benchmark or production deployment claimed.",
+    "Predators2010 playable campaign was not found in the inspected delivered archives; portraits remain reference art.",
+    "Tracker historical counter challenge remains unavailable because its required counter technique is absent from the current moveset."
+  ],
+  "publication": "This report describes checked source content; GitHub branch/PR publication and any production merge are separate actions."
+}

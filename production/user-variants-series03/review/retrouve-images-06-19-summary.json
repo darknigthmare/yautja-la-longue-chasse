@@ -1,0 +1,129 @@
+{
+  "assigned": 14,
+  "compiled": 10,
+  "pending": 4,
+  "bodySegments": 150,
+  "equipmentCount": 142,
+  "weaponCount": 12,
+  "rows": [
+    {
+      "number": 6,
+      "id": "series03-bronze-engraved",
+      "status": "missing-generation-safety-refusal"
+    },
+    {
+      "number": 7,
+      "id": "series03-phg-halfmask-jade-sash",
+      "status": "missing-generation-safety-refusal"
+    },
+    {
+      "number": 8,
+      "id": "series03-ivory-mask-red-slits",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 14,
+      "weaponCount": 1
+    },
+    {
+      "number": 9,
+      "id": "series03-white-mask-red-streaks",
+      "status": "generated-kit-pending-clean-base"
+    },
+    {
+      "number": 10,
+      "id": "series03-horned-cybermask",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 15,
+      "weaponCount": 0
+    },
+    {
+      "number": 11,
+      "id": "series03-cyber-jawmask",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 16,
+      "weaponCount": 2
+    },
+    {
+      "number": 12,
+      "id": "series03-green-chitin-warrior",
+      "status": "missing-generation-safety-refusal"
+    },
+    {
+      "number": 13,
+      "id": "series03-grey-red-chain",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 15,
+      "weaponCount": 2
+    },
+    {
+      "number": 14,
+      "id": "series03-narin-twin-cannon",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 14,
+      "weaponCount": 3
+    },
+    {
+      "number": 15,
+      "id": "series03-horned-respirator-bust",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 9,
+      "weaponCount": 0
+    },
+    {
+      "number": 16,
+      "id": "series03-orange-red-white-dualview",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 15,
+      "weaponCount": 0
+    },
+    {
+      "number": 17,
+      "id": "series03-jade-skull-hunter",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 15,
+      "weaponCount": 1
+    },
+    {
+      "number": 18,
+      "id": "series03-dark-plated-red-eyes",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 12,
+      "weaponCount": 2
+    },
+    {
+      "number": 19,
+      "id": "series03-throne-elder-red-rune",
+      "status": "generated-unvalidated",
+      "bodySegments": 15,
+      "equipmentCount": 17,
+      "weaponCount": 1
+    }
+  ],
+  "noCommitOrPush": true,
+  "noCatalogueWrites": true,
+  "visualReviewStatus": "ten-assemblies-inspected-and-frozen-candidates",
+  "reviewedOn": "2026-12-07",
+  "userArtValidation": false,
+  "bodyHeadPolygonAppliedTo": [
+    "series03-narin-twin-cannon"
+  ],
+  "bodyAnatomyTopAppliedTo": [
+    "series03-narin-twin-cannon",
+    "series03-horned-respirator-bust"
+  ],
+  "rejectedLayoutsArchived": [
+    {
+      "id": "series03-white-mask-red-streaks",
+      "path": "production/user-variants-series03/review/pending/series03-white-mask-red-streaks/layout-rejected.json",
+      "sha256": "59487a1d65c9035e139141a023cd1a7cbf1168652316ed6767381341eaf61818"
+    }
+  ]
+}

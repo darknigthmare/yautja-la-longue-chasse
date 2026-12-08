@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "observedAtUTC": "2026-12-05 07:20:20 UTC",
+  "reviewer": "/root/audit_ci",
+  "status": "PASS",
+  "verdict": "No blocking finding in the targeted Ursa/Fugitive consultation connection at the recorded hashes.",
+  "scope": {
+    "baselineCommit": "94ad9f3acb31019c7f137a23d1da52a05fb186c3",
+    "reviewedState": "Local working tree before publication; final adapter, tests, workflow and browser evidence below.",
+    "changes": "Reuse two already published candidate PNGs in KOK's native gallery and The Predator 2018's native Codex; preserve native gameplay and sources.",
+    "authorizations": "Reviewer wrote only this independent-review.json; no source mutation, remote comment, publication or merge.",
+    "limits": "This is a technical wiring review. It does not certify artistic fidelity, animation, rigs, full campaigns, general keyboard accessibility or the complete mobile layout."
+  },
+  "blockingFindings": [],
+  "resolvedFinding": {
+    "issue": "KOK's inherited window keydown handler consumes Tab and opens the world map even when a new portrait link has focus.",
+    "fix": "Only the new Ursa candidate figure stops bubbling keydown Tab. It does not prevent the browser default, intercept keyup, handle Escape, or affect the three historical figures.",
+    "evidence": "Final browser run verifies Tab and Shift+Tab between focused candidate links, Enter on details/summary, and the original Tab map shortcut plus Escape outside the new card.",
+    "scope": "Existing KOK global shortcuts outside the new candidate remain native."
+  },
+  "independentChecks": {
+    "method": "Read the diff and native handlers; compare against git show of the actual baseline commit; execute focused equality/hash/parse checks. Read peer QA code and results without rerunning browser QA.",
+    "baseline": {
+      "commit": "94ad9f3acb31019c7f137a23d1da52a05fb186c3",
+      "baselineAdapterSha256": "92f9d79e59f64209bd47a60eecc549b1e5ffe1d266f2b6eb5dc05a940e65fa70",
+      "nativeSourcesAndManifestsUnchanged": true,
+      "comparedPaths": [
+        "scripts/prepare-archive-dlc-runtime.mjs",
+        "app/game/data/archiveDlcCatalogue.json",
+        "app/game/data/kokUrsaPortraitRecovery20261205.json",
+        "app/game/data/predator2018SourceRecovery20261205.json",
+        "dlc/the-predator-2018/web",
+        "dlc/killer-of-killers/v0.5.0/runtime",
+        "dlc/predator-2-1990/v0.3.0"
+      ],
+      "gitDiffExitCode": 0,
+      "galleryCountsFromCommittedBaseline": {
+        "records": 3168,
+        "preferred": 2784,
+        "packs": 79
+      },
+      "galleryCountScope": "No catalogue records or preferred flags are changed by this connection."
+    },
+    "historicalPortraits": {
+      "count": 3,
+      "orderedDeepEquality": true,
+      "sha256": "642961919b7ba71a92eb42021640e0efd48db9e37ad7459d2941fe792d2bad19",
+      "ids": [
+        "city-hunter",
+        "oni",
+        "warlord"
+      ],
+      "provenanceAndRelativeOrderUnchanged": true
+    },
+    "existingDrawingFunctionsByteIdentical": [
+      "createPredator2Visuals",
+      "createKokVisuals"
+    ],
+    "kokRecoveredSourcesUnchanged": 56,
+    "predator2018": {
+      "originalCharacterCount": 73237,
+      "preparedCharacterCount": 80645,
+      "originalPreservedCharacterCount": 73237,
+      "insertionCharacters": 7408,
+      "insertionIsInsideCodex": true,
+      "parsedSuccessfully": true,
+      "onlyFugitiveCandidate": true,
+      "anchor": "Inside native function showCodex(), after app.append(box), before the existing Retour callback; targets box.querySelector('.panel').",
+      "nativeIifeAndMenuBindingPreserved": true,
+      "guards": "Changed or duplicated native anchors and a repeated adaptation are rejected by the focused tests."
+    },
+    "candidateBoundary": {
+      "count": 2,
+      "status": "generated-reconstruction-candidate",
+      "runtimeUse": "source-library-review",
+      "humanArtValidated": false,
+      "canonCertified": false,
+      "animationReady": false,
+      "rigReady": false,
+      "gameplayIntegrated": false,
+      "sourceManifestAndPngBytesMatch": true,
+      "noUpgradeCandidate": true,
+      "noImageBankInsertion": true,
+      "noStorageOrSimulationMutationInAddedDomCode": true,
+      "display": "Explicit generated/unvalidated candidate status, existing source note, complete limits and source/review/manifest links.",
+      "sourcePins": [
+        {
+          "id": "ursa-candidate-20261205",
+          "commit": "c452d231de2a7b9f6fc230d3723c43e55bad164e",
+          "manifest": "app/game/data/kokUrsaPortraitRecovery20261205.json",
+          "manifestSha256": "0d6460fe5688fa3e07cd74a20835b053449381f8dbc8524ad1720472be962188",
+          "provenance": "art-source/kok-ursa-recovery-20261205/generation.json",
+          "review": "art-source/kok-ursa-recovery-20261205/qa.json",
+          "manifestProvenanceReviewAndPngExistAtPinAndMatchCurrentBytes": true
+        },
+        {
+          "id": "fugitive-candidate-20261205",
+          "commit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37",
+          "manifest": "app/game/data/predator2018SourceRecovery20261205.json",
+          "manifestSha256": "9e14e7925055b5aafcff3621c496be79ccd0f5a72a912d1f41b63af9ae44ced5",
+          "provenance": "dlc/the-predator-2018/production/art/recovery-20261205/attempts.json",
+          "review": "dlc/the-predator-2018/production/art/recovery-20261205/qa.json",
+          "manifestProvenanceReviewAndPngExistAtPinAndMatchCurrentBytes": true
+        }
+      ],
+      "candidates": [
+        {
+          "id": "ursa-candidate-20261205",
+          "packId": "killer-of-killers",
+          "sha256": "dcab6b6d8cd3062fc78b3e94612265cdc545f70db0aa620df22d5c0dc55258bb",
+          "width": 1402,
+          "height": 1122,
+          "provenanceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/c452d231de2a7b9f6fc230d3723c43e55bad164e/art-source/kok-ursa-recovery-20261205/generation.json",
+          "sourceManifestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/c452d231de2a7b9f6fc230d3723c43e55bad164e/app/game/data/kokUrsaPortraitRecovery20261205.json"
+        },
+        {
+          "id": "fugitive-candidate-20261205",
+          "packId": "the-predator-2018",
+          "sha256": "7ab87692785b9df2360ab13fdd2e6993ea0d9a776e9ef2c7b5a03d8eb01b6b1f",
+          "width": 1024,
+          "height": 1536,
+          "provenanceUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37/dlc/the-predator-2018/production/art/recovery-20261205/attempts.json",
+          "sourceManifestUrl": "https://github.com/darknigthmare/yautja-la-longue-chasse/blob/d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37/app/game/data/predator2018SourceRecovery20261205.json"
+        }
+      ]
+    },
+    "keyboardChange": {
+      "onlyUrsaCandidate": true,
+      "event": "keydown",
+      "key": "Tab",
+      "method": "stopPropagation",
+      "preventDefault": false,
+      "keyupChanged": false,
+      "escapeChanged": false
+    }
+  },
+  "reviewedFiles": [
+    {
+      "path": "scripts/lib/archive-film-visuals-20261204.mjs",
+      "bytes": 33197,
+      "sha256": "e4e8392a9dc71dba8ac914fd04e049adb7a5be75b3adb9c4bd373322b731783a"
+    },
+    {
+      "path": "scripts/prepare-archive-dlc-runtime.mjs",
+      "bytes": 18357,
+      "sha256": "95f0acc966250ec89d66d67ac92d27fcf157ebf3ce3e244b7b04f5ae1698f855"
+    },
+    {
+      "path": "tests/archive-film-source-access-20261205.test.mjs",
+      "bytes": 7790,
+      "sha256": "3d060fd40cce52314c6ab5d04067b26a77ba7b15fe604977b3f1e47e6e4c4b23"
+    },
+    {
+      "path": "tests/archive-film-visuals-20261204.test.mjs",
+      "bytes": 14125,
+      "sha256": "0ea3f4fbdb8f6644e6b10e740c803f0a229b2a3cff752e68b28c12a98f84ecf7"
+    },
+    {
+      "path": "scripts/qa-film-source-access-20261205.mjs",
+      "bytes": 22136,
+      "sha256": "d6286663ed40ec27f2c347f87def5d00b40b8c11494cf71d55d03e4cb9b5ee85"
+    },
+    {
+      "path": ".github/workflows/film-source-access-20261205.yml",
+      "bytes": 3878,
+      "sha256": "38f31fe759df1c2326d4b02d3c873c37cbd0ce18829bcc21c82c07cde49a6d75"
+    },
+    {
+      "path": "production/dlc-film-source-access-20261205/ci-fixture-check.json",
+      "bytes": 61440,
+      "sha256": "a73eaa504a5e978cd41bd2eeebdb0afa2209f3de8b8c6dfb5ec8da60bc28a092"
+    },
+    {
+      "path": "production/dlc-film-source-access-20261205/ci-fixture-tests.log",
+      "bytes": 1885,
+      "sha256": "3639d59678b39a9fd13fe3b8c73544dcaa31fbac14bd9f7f05e280bdf04c098d"
+    },
+    {
+      "path": "production/dlc-film-source-access-20261205/browser/report.json",
+      "bytes": 259721,
+      "sha256": "ef4b5fe9c50315be228dda962095990056fec2665e8cdada329f9354b43ac506"
+    }
+  ],
+  "localCiEvidence": {
+    "executedBy": "/root",
+    "receipt": "production/dlc-film-source-access-20261205/ci-fixture-check.json",
+    "checkedAt": "2026-12-05T07:19:24.309199+00:00",
+    "workflow": ".github/workflows/film-source-access-20261205.yml",
+    "workflowSha256": "38f31fe759df1c2326d4b02d3c873c37cbd0ce18829bcc21c82c07cde49a6d75",
+    "command": [
+      "node",
+      "--test",
+      "--test-concurrency=1",
+      "tests/archive-film-visuals-20261204.test.mjs",
+      "tests/archive-film-source-access-20261205.test.mjs"
+    ],
+    "nodeVersion": "v24.22.3",
+    "result": {
+      "tests": 16,
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "exitCode": 0
+    },
+    "environment": "Isolated copy containing the exact 331 workflow sparse-checkout files, with no node_modules.",
+    "inputHashesIndependentlyMatchedToCurrentFiles": 331,
+    "allInputBytesUnchanged": true,
+    "reviewedWorkflow": "Both newly imported manifest JSON files and all three reader test inputs are present. Tests use Node built-ins; no npm installation is required. PR base branch and changed helper/test paths are covered.",
+    "remoteWorkflowExecutionForThisUnpublishedChangeObserved": false
+  },
+  "browserEvidence": {
+    "executedBy": "/root/grendel_references",
+    "independentlyRerun": false,
+    "report": "production/dlc-film-source-access-20261205/browser/report.json",
+    "checkedAt": "2026-12-05T07:19:19.153Z",
+    "browserVersion": "153.0.8010.0",
+    "status": "PASS",
+    "passedChecks": 20,
+    "inputKinds": {
+      "repository": 267,
+      "prepared-runtime": 253
+    },
+    "repositoryInputHashesIndependentlyMatchedToCurrentFiles": 267,
+    "servedPaths": 244,
+    "unexpectedConsoleOrPageErrors": 0,
+    "unexpectedHttpErrors": 0,
+    "deliberateFault": [
+      {
+        "path": "/game/the-predator-2018/recovery-20261205/fugitive-armored-three-quarter-right-candidate.png",
+        "status": 404
+      }
+    ],
+    "reviewedBehavior": [
+      "Both native controls open only their own candidate; two exact published PNGs decode with recorded dimensions and hashes.",
+      "Three open/close cycles per reader create no duplicate panel and leave actor, progression, inventory/gallery and storage snapshots unchanged.",
+      "Host pause/resume preserves clock, canvas, actors and storage; body inert state follows the existing bridge.",
+      "Alt+Escape reaches the parent with the correct owner. Owner-specific storage survives reload and stays isolated from the second owner.",
+      "Candidate PNGs do not appear in native Canvas drawImage observations.",
+      "The candidate card fits at 390 and 320 px and native return remains functional.",
+      "One deliberately missing Fugitive PNG returns 404; the native Retour control still works without substitute imagery."
+    ],
+    "keyboardScope": "Tabulation entre les liens de la fiche après mise au focus : Tab, Shift+Tab et ouverture/fermeture du volet par Entrée sur summary. La gestion globale historique de Tab dans KOK demeure active hors fiche ; aucune qualification générale de son accessibilité clavier.",
+    "mobileScope": "Fiches candidates à 390 et 320 pixels : image décodée, absence de débordement horizontal propre à la fiche et retour natif fonctionnel. La disposition et les barres de commandes historiques des lecteurs ne sont pas modifiées ni qualifiées globalement.",
+    "screenshotsIndependentlyViewed": [
+      {
+        "file": "killer-of-killers-candidate-desktop.png",
+        "bytes": 338885,
+        "sha256": "ee340a19ea554cb41258ce699e78b32fccbd14137a791b6652e28e811d265935",
+        "viewport": {
+          "width": 1440,
+          "height": 1100
+        },
+        "path": "production/dlc-film-source-access-20261205/browser/killer-of-killers-candidate-desktop.png"
+      },
+      {
+        "file": "killer-of-killers-candidate-mobile-390.png",
+        "bytes": 110593,
+        "sha256": "5f09f728b7a243ae66a71be704acfcf2ec925e6bf4c6238319b06eecc1663551",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "path": "production/dlc-film-source-access-20261205/browser/killer-of-killers-candidate-mobile-390.png"
+      },
+      {
+        "file": "the-predator-2018-candidate-desktop.png",
+        "bytes": 441327,
+        "sha256": "4372692d011487ef577cd506ae4b334f30427c683a3f9d25de22a498b83e60d0",
+        "viewport": {
+          "width": 1440,
+          "height": 1100
+        },
+        "path": "production/dlc-film-source-access-20261205/browser/the-predator-2018-candidate-desktop.png"
+      },
+      {
+        "file": "the-predator-2018-candidate-mobile-320.png",
+        "bytes": 119872,
+        "sha256": "3704c1ea86d9921cd50abd36b100d835fc99f9460100f475733a72ed789046eb",
+        "viewport": {
+          "width": 320,
+          "height": 844
+        },
+        "path": "production/dlc-film-source-access-20261205/browser/the-predator-2018-candidate-mobile-320.png"
+      }
+    ],
+    "visualObservation": "Desktop cards show source labels and candidate status. The Ursa mobile capture shows the portrait, status and links inside its panel; The Predator 2018 mobile card retains native vertical scrolling. General reader layout and artistic fidelity are not qualified."
+  }
+}

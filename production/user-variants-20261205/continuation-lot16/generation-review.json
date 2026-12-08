@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-12-05",
+  "mode": "built-in-image_gen",
+  "referenceId": "ref-11",
+  "purpose": "Restore the two omitted instep armor plates as independently removable modular equipment.",
+  "status": "generated-unvalidated",
+  "images": [
+    {
+      "side": "back",
+      "source": "/workspace/scratch/30ed70ec237a/generated_images/exec-7d2b73ae-d49c-4f5b-966b-603ce7d65b62.png",
+      "prompt": "Use case: precise-object-edit. Asset type: one independent modular 2D game equipment sprite for Yautja — La Longue Chasse. Image 1 is the user's character design reference. Image 2 is the existing game production kit and specifies the painted material, light, projection and proportions. We need the SMALL SILVER INSTEP PLATE covering the upper foot, directly BELOW the long shin armor on the fully equipped character at the FAR LEFT of image 2. That little foot plate was omitted from the separated pieces at the right of that kit. Re-create only this existing piece as a clean isolated cutout, matching the original design and kit as closely as possible. It is a small tapered, faceted dark-silver metal shell, raised central ridge, narrow edge bevel, subtly weathered and scratched, no new ornament, no straps reaching far away. NO leg, NO shin guard, NO skin, NO toes, NO character, NO background, NO shadow, NO floor, NO text. One object only, entirely within frame, transparent RGBA canvas. Preserve the existing slight three-quarter front viewing angle and light from upper left; this is a modular overlay onto the existing foot, not a redesign. Occupy most of the square canvas with a generous clear transparent margin.\nSpecific piece: SCREEN-LEFT foot of the fully equipped figure at the FAR LEFT of image 2. Its toe points slightly to the viewer's LEFT. Lower pointed plate end leans subtly left.",
+      "references": [
+        "/workspace/scratch/64c95c4496d8/yautja/production/user-variants-20261205/source/a289a1a822b6cc2bcdac3bff5c801a08.webp",
+        "/workspace/scratch/64c95c4496d8/yautja/production/user-variants-20261205/generated/ref11-silver-reference-sheet-kit.png"
+      ],
+      "assetPath": "public/assets/user-variants/ref11-silver-reference-sheet/foot-armor-back.png",
+      "sourcePath": "production/user-variants-20261205/generated/ref11-instep-back-native.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        36,
+        1170,
+        1238
+      ],
+      "bytes": 738067,
+      "sha256": "bafb1ab4a8b6b58954aa2d0432b30913424c21d1cc5c7617ff489a881549443c",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pixelsUnmodified": true
+    },
+    {
+      "side": "front",
+      "source": "/workspace/scratch/30ed70ec237a/generated_images/exec-0687d1a8-e447-4adc-933a-6825a1e5783c.png",
+      "prompt": "Use case: precise-object-edit. Asset type: one independent modular 2D game equipment sprite for Yautja — La Longue Chasse. Image 1 is the user's character design reference. Image 2 is the existing game production kit and specifies the painted material, light, projection and proportions. We need the SMALL SILVER INSTEP PLATE covering the upper foot, directly BELOW the long shin armor on the fully equipped character at the FAR LEFT of image 2. That little foot plate was omitted from the separated pieces at the right of that kit. Re-create only this existing piece as a clean isolated cutout, matching the original design and kit as closely as possible. It is a small tapered, faceted dark-silver metal shell, raised central ridge, narrow edge bevel, subtly weathered and scratched, no new ornament, no straps reaching far away. NO leg, NO shin guard, NO skin, NO toes, NO character, NO background, NO shadow, NO floor, NO text. One object only, entirely within frame, transparent RGBA canvas. Preserve the existing slight three-quarter front viewing angle and light from upper left; this is a modular overlay onto the existing foot, not a redesign. Occupy most of the square canvas with a generous clear transparent margin.\nSpecific piece: SCREEN-RIGHT foot of the fully equipped figure at the FAR LEFT of image 2. Its toe points slightly to the viewer's RIGHT. Lower pointed plate end leans subtly right.",
+      "references": [
+        "/workspace/scratch/64c95c4496d8/yautja/production/user-variants-20261205/source/a289a1a822b6cc2bcdac3bff5c801a08.webp",
+        "/workspace/scratch/64c95c4496d8/yautja/production/user-variants-20261205/generated/ref11-silver-reference-sheet-kit.png"
+      ],
+      "assetPath": "public/assets/user-variants/ref11-silver-reference-sheet/foot-armor-front.png",
+      "sourcePath": "production/user-variants-20261205/generated/ref11-instep-front-native.png",
+      "width": 1254,
+      "height": 1254,
+      "mode": "RGBA",
+      "alphaBounds": [
+        0,
+        19,
+        1234,
+        1254
+      ],
+      "bytes": 797030,
+      "sha256": "889dbeb84b26a947c37922d53602916c1e7d87fbd41bef7a7589fc9a6509dc20",
+      "alphaExtrema": [
+        0,
+        255
+      ],
+      "pixelsUnmodified": true
+    }
+  ]
+}

@@ -35,7 +35,7 @@ const native = source.replace(effectImport,
   "export { makeGameState, renderGame, updateHuntSignals, VIEW_WIDTH, VIEW_HEIGHT };\n" +
   "export function hazardQaAssets(): AssetBank { return {" + assetDefaults + "\n}; }\n";
 
-const bundled = await build({
+const bundled = await build({external:['/game/*'],
   stdin: { contents: entry, resolveDir: process.cwd(), loader: "ts" },
   write: false, bundle: true, platform: "browser", format: "iife",
   globalName: "hazardProof", jsx: "automatic", logLevel: "silent",

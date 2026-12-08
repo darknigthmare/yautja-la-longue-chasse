@@ -8,6 +8,7 @@ import {
 } from "./shipBoardingV1";
 import {
   PROPOSED_INCIDENT_PROFILE_V159, actSpaceRoutesV159, inspectSpaceRoutesV159, pendingSpaceIncidentV159,
+  recordRouteBattleHullV159,
   spaceIncidentV159, spaceRouteHashV159,
   type SpaceIncidentIdV159, type SpacePersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesContextV159,
   type SpaceRoutesStateV159,
@@ -269,6 +270,8 @@ export interface SpaceRouteIncidentBattleReportV1 {
   /** Marks of dishonour of the battle plus those of the boarding. */
   dishonour: number;
   via: SpaceRouteIncidentViaV1;
+  /** Present only when the actual pilot handoff requested a hull observation. */
+  hullLeft?: number;
 }
 
 /**
@@ -285,8 +288,11 @@ export interface SpaceRouteIncidentBattleReportV1 {
  */
 export function spaceRouteIncidentBattleReportV1(
   battle: SpaceBattleResultV1, boarding: ShipBoardingResultV1 | null = null,
+  options: { observeHull?: boolean } = {},
 ): SpaceRouteIncidentBattleReportV1 | null {
-  if (!battle || typeof battle !== "object" || !wholeAmount(battle.dishonour)) return null;
+  if (!battle || typeof battle !== "object" || !wholeAmount(battle.dishonour) ||
+      (options.observeHull && (!Number.isSafeInteger(battle.hullLeft) || battle.hullLeft < 0 ||
+        battle.hullLeft > 100))) return null;
   let outcome: SpaceRouteIncidentOutcomeV1;
   let dishonour = battle.dishonour;
   let via: SpaceRouteIncidentViaV1 = "battle";
@@ -304,7 +310,7 @@ export function spaceRouteIncidentBattleReportV1(
     outcome = battle.outcome;
   } else return null;
   if (outcome === "victory" && dishonour >= SPACE_BATTLE_CONFIG_V1.honour.victoryRefusedAtMarks) outcome = "retreat";
-  return { outcome, dishonour, via };
+  return { outcome, dishonour, via, ...(options.observeHull ? { hullLeft: battle.hullLeft } : {}) };
 }
 
 /** The battle's answer to an incident. `incidentId` and `tripId` bind it to the incident that was fought. */
@@ -348,17 +354,30 @@ export function resolveSpaceRouteIncidentBattleV1(
     return deny("Ce rapport ne correspond pas à l’incident de cette étape.");
   }
   const report = resolution.report;
-  if (!report || typeof report !== "object" || !isOutcome(report.outcome) || !wholeAmount(report.dishonour) || !VIAS.includes(report.via)) {
-    return deny("Rapport de combat illisible : l’incident reste en attente.");
+  if (!report || typeof report !== "object" || !isOutcome(report.outcome) || !wholeAmount(report.dishonour) ||
+      !VIAS.includes(report.via) ||
+      (report.hullLeft !== undefined && (!Number.isSafeInteger(report.hullLeft) ||
+        report.hullLeft < 0 || report.hullLeft > 100))) {
+    return deny("Rapport de combat ou d'intégrité de coque illisible : l’incident reste en attente.");
   }
   const option = pilot.options[report.outcome];
   const chosen = actSpaceRoutesV159(inspected, { kind: "choose", option }, context);
   if (!chosen.accepted || !chosen.state) return deny(chosen.message);
+  let state = chosen.state;
+  let hullNote = '';
+  if (report.hullLeft !== undefined && context.ship.owned && context.ship.instanceId) {
+    const recorded = recordRouteBattleHullV159(chosen.state, context, {
+      tripId: pilot.tripId, incidentId: pilot.incidentId, hullLeft: report.hullLeft,
+    });
+    if (!recorded) return deny("Le bilan de coque n’a pas pu être lié à cette instance acquise. L’incident reste en attente.");
+    state = recorded;
+    hullNote = ` Coque constatée à ${report.hullLeft} %, sans réparation automatique.`;
+  }
   const told = fill(D.text.report, { via: D.text.via[report.via], enemy: pilot.enemyName, result: D.text.results[report.outcome].toLowerCase() });
   return {
-    accepted: true, state: chosen.state, option,
+    accepted: true, state, option,
     delayLegs: PROPOSED_INCIDENT_PROFILE_V159[pilot.incidentId]?.delayLegs[option] ?? 0,
-    message: `${told} ${chosen.message}`,
+    message: `${told} ${chosen.message}${hullNote}`,
   };
 }
 

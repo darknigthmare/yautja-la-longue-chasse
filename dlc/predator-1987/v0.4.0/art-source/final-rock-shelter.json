@@ -1,0 +1,49 @@
+{
+  "id": "final-rock-shelter",
+  "label": "Racines et rocher de l’abri final",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create ONE independent transparent environmental sprite for the final natural rock shelter in our 2D Predator (1987) game. Reference images 1 and 2 show the actual small rocky hollow among roots used by Dutch. Reference image 3 is ONLY the detailed painted natural materials finish of our existing game. Reconstruct a broadside natural low rock-and-root opening: irregular rough gray-brown boulder ledge above a low wide crawl-height hollow, dark earth and intertwined gnarled tree roots gripping each side, a few restrained small ferns and dry leaves along the lower flanks. Keep it natural and asymmetrical, damp dark moss on fractured rock, not a masonry arch, door, dungeon or sculpted temple. The opening must be an actual transparent negative space large enough for a crouching human; outer background and the hollow remain alpha transparent, including the spaces between side roots. The upper stone ledge and roots form a plausible continuous support above the passage for a separate existing wooden sprite to be layered in front. Show the complete support shape and base contacts, seen horizontally at game camera eye level with only slight depth, ample margins. No person, trap spikes, ropes, weapons, carcass, text, scenery backdrop, ground plane extending across the image or drop shadow. High-detail restrained realistic hand-painted 2D sprite, neutral subdued jungle lighting, full true alpha transparency.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-531.jpg",
+      "sha256": "1f0feda41a138df488c492f80ba0d2a80a52b3f1345c020cd52e77d986d137b6"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-528.jpg",
+      "sha256": "f93d299f21f67b8695db220efb4e391194621103f2d43eaab011fe73e281774c"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50"
+    }
+  ],
+  "file": "assets/final-rock-shelter.png",
+  "generatedSourceBasename": "exec-29604e7f-2174-4096-a10b-b08bf183c537.png",
+  "sha256": "22f3d728c6bbd1e23a820879bb487dd9e9338918505124cb9156b6100ac8ae9a",
+  "width": 2172,
+  "height": 724,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 10,
+    "y": 10,
+    "width": 2146,
+    "height": 687
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection latérale et extrémités du rocher/racines reconstruites depuis vues rapprochées; le passage reprend le motif naturel observé.",
+    "Support visuel du piège; son image ne crée pas implicitement une nouvelle collision ni une mécanique."
+  ]
+}

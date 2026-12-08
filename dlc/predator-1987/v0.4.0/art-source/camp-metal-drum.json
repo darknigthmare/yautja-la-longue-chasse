@@ -1,0 +1,66 @@
+{
+  "schema": "predator-1987-sprite-source/1",
+  "asset_id": "camp-metal-drum",
+  "created_on": "2026-12-05",
+  "generator": "image_gen.imagegen",
+  "transparent_background_requested": true,
+  "prompt": "Use case: stylized-concept. Asset type: ONE independent transparent 2D game environment prop for Predator (1987). Image 1 is the direct film source: reconstruct the tall cylindrical weathered metal storage drum visible by the hut, especially the reddish brown drum at the left of the small window and the partly visible drum near the right entrance. Do not copy the actors or buildings. Plain 1980s utility steel drum, upright cylinder, muted rust-brown/dirty olive-gray paint, subtle rolled top and bottom rims, two shallow horizontal reinforcing hoops, a dull closed circular top seen as a narrow ellipse. Moderate natural dents and scuffs, no exaggerated holes or orange rust patches. No hazard symbol or label because none is legible; do not imply what it contains. Image 2 controls only existing realistic hand-painted 2D game material style. One complete drum in near-lateral elevation with a very shallow top view, neutral daylight, full silhouette with at least 8 percent clear transparent margin. Genuine alpha transparency, no ground, trees, people, hut, flame, smoke, cast shadow, text, frame or sheet. Small construction details are a restrained reconstruction because the source drum is distant and partly obscured.",
+  "reference_images": [
+    "predator1-bluray-123.jpg",
+    "guerrilla-hut.png"
+  ],
+  "reference_role": "First image is an inspected film frame identifying the prop; the existing game PNG controls rendering style only. Occluded construction is identified in inferences.",
+  "generated_source": "/workspace/scratch/f267b197b658/generated_images/exec-ae8bc03d-7103-49c7-a34c-25586cb7abe3.png",
+  "output": "assets/camp-metal-drum.png",
+  "copy_policy": "Byte-identical original PNG; no crop, recolor, alpha editing or resampling.",
+  "status": "generated-candidate",
+  "human_artistic_validation": false,
+  "canonical_1_to_1_validated": false,
+  "inferences": [
+    "The source shows partly obscured cylindrical storage drums near a camp hut; the unobstructed silhouette, top surface and seam details are reconstructed.",
+    "The material is interpreted from its appearance; the precise barrel type, capacity and contents are not verifiable.",
+    "Replaces the proposed camp-fuel-can because an identifiable jerrycan was not established in the inspected stills. Do not label its contents as fuel."
+  ],
+  "file_verification": {
+    "id": "camp-metal-drum",
+    "pixelSize": [
+      1024,
+      1536
+    ],
+    "mode": "RGBA",
+    "alphaExtrema": [
+      0,
+      254
+    ],
+    "visibleBBoxAlphaGt16": [
+      180,
+      129,
+      841,
+      1409
+    ],
+    "sha256": "b647dcc4b2b689aa619da993f8f98a9d81e7bef9ae185c76903929f165f47734",
+    "byteIdenticalToGeneratedSource": true,
+    "allContentWithinCanvas": true
+  },
+  "reference_urls": [
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-123.jpg"
+  ],
+  "reference_files": [
+    {
+      "path": "/workspace/scratch/0d37993f2377/reference_research/predator1-bluray-123.jpg",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-123.jpg",
+      "sha256": "33abb021f05d15cb2b0d9a9fcc562394c9ba955c172da42fbc0e44e56f915cab",
+      "role": "inspected film reference"
+    },
+    {
+      "path": "/workspace/scratch/10018636996b/yautja/dlc/predator-1987/v0.4.0/assets/guerrilla-hut.png",
+      "url": null,
+      "sha256": "63a32174e5505843d9dac1750fe1af132b7d4f50202333656df5f187900b7449",
+      "role": "existing game art rendering style only"
+    }
+  ],
+  "assistant_visual_inspection": {
+    "completed": true,
+    "notes": "Full single prop inspected after generation; no characters, sheet labels or scene background. Complete visible silhouette lies within the PNG. The candidate does not establish exact measurements or concealed film details."
+  }
+}

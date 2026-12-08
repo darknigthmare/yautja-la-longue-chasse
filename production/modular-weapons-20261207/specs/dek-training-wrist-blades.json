@@ -1,0 +1,172 @@
+{
+  "id": "dek-training-wrist-blades",
+  "label": "Dek — gantelet d’entraînement à lames dentelées",
+  "family": "wrist-blades",
+  "character": "Dek",
+  "binding": "wristblades",
+  "source": "production/modular-weapons-20261207/generated/dek-training-wrist-blades.png",
+  "sourceUrls": [
+    "https://store.necaonline.com/products/predator-badlands-ultimate-dek-training-armor-7-inch-scale-action-figure",
+    "https://store.necaonline.com/cdn/shop/files/legal_and_logo_51752_UNP_6_jpg.png",
+    "https://store.necaonline.com/cdn/shop/files/legal_and_logo_51752_UNP_1_jpg.png",
+    "https://store.necaonline.com/cdn/shop/files/legal_and_logo_51752_UNP_8_jpg.png"
+  ],
+  "pivot": {
+    "x": 965,
+    "y": 385
+  },
+  "registration": {
+    "anchor": "wrist-blades",
+    "rigPivot": {
+      "x": 198,
+      "y": 211
+    },
+    "longSideRigPx": 125,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "includesHousing": true,
+  "note": "Montage LEFT du personnage confirmé par la photo officielle NECA UNP6 : gantelet à médaillon et liseré or. Le médaillon n’est pas supposé être un lanceur distinct. Deux lames du même master sans changement d’échelle ; projection/tailles non certifiées 1:1, glissières internes non inventées.",
+  "parts": [
+    {
+      "id": "housing",
+      "label": "Gantelet à médaillon",
+      "pivot": {
+        "x": 965,
+        "y": 385
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "z": 3,
+      "role": "housing"
+    },
+    {
+      "id": "upper-blade",
+      "label": "Lame dentelée supérieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 965,
+        "y": 321
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            1022,
+            279
+          ],
+          [
+            2172,
+            235
+          ],
+          [
+            2172,
+            388
+          ],
+          [
+            1010,
+            388
+          ],
+          [
+            961,
+            352
+          ],
+          [
+            954,
+            336
+          ],
+          [
+            956,
+            317
+          ],
+          [
+            967,
+            304
+          ],
+          [
+            981,
+            294
+          ],
+          [
+            998,
+            285
+          ]
+        ]
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 820
+      },
+      "z": 1,
+      "role": "blade"
+    },
+    {
+      "id": "lower-blade",
+      "label": "Lame dentelée inférieure",
+      "parentId": "housing",
+      "pivot": {
+        "x": 955,
+        "y": 470
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            988,
+            424
+          ],
+          [
+            2172,
+            395
+          ],
+          [
+            2172,
+            540
+          ],
+          [
+            974,
+            540
+          ],
+          [
+            947,
+            495
+          ],
+          [
+            945,
+            475
+          ],
+          [
+            946,
+            457
+          ],
+          [
+            955,
+            442
+          ],
+          [
+            973,
+            433
+          ]
+        ]
+      },
+      "joint": {
+        "type": "slide",
+        "axis": {
+          "x": -1,
+          "y": 0
+        },
+        "travel": 820
+      },
+      "z": 2,
+      "role": "blade"
+    }
+  ]
+}

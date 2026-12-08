@@ -1,0 +1,44 @@
+{
+  "id": "camp-satchel",
+  "label": "Sacoche de l’assaut du camp",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-05",
+  "prompt": "Create one isolated transparent 2D game prop of the olive green canvas satchel shown in reference image 1, for our Predator (1987) film DLC. Reference 1 is the exact film prop and Reference 2 is ONLY our realistic hand-painted game finish. Preserve its low squat rectangular padded soft shape, folded olive cloth with grime and uneven seams, closed top flap and the tiny pale cream rectangular front indicator visible in the movie. Match the size relationship of the indicator and bag. Reconstruct the small portions behind the hands conservatively. Show the complete satchel at the same slight three-quarter front angle, resting naturally, with 8 percent empty margins. Do not include hands, person, pickup bed, floor, background scenery, extra bags, diagram or labels. One static exterior movie prop, no technical cross-section. High detail painted 2D, clean alpha silhouette, neutral soft lighting, restrained olive and brown palette, no cast shadow or opaque halo. True transparent background.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.imfdb.org/images/thumb/a/a0/PredatorSatchel-2.jpg/600px-PredatorSatchel-2.jpg",
+      "sha256": "156dc317c6b3fbdcecf842fa81262a4e5cf26015c9c9eec728731891b2ee5951"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/trap-net.png",
+      "sha256": "b968c317307a39a78d2971296fa11044b500408add8dc80d993ab5215b7b4a50"
+    }
+  ],
+  "file": "assets/camp-satchel.png",
+  "generatedSourceBasename": "exec-694aaa71-b44b-416c-a431-e8fcc1c4b879.png",
+  "sha256": "8e1eaf62d50535deeaf16210e76b0e33b6d74357c253c469dafc4ec86bd4071b",
+  "width": 1706,
+  "height": 922,
+  "alphaExtrema": [
+    0,
+    255
+  ],
+  "bounds": {
+    "x": 135,
+    "y": 135,
+    "width": 1461,
+    "height": 694
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Projection et parties derrière les mains reconstruites depuis une capture partielle.",
+    "Le marquage de l’indicateur et l’intérieur du sac ne sont pas certifiés; une pose fixe seule est produite."
+  ]
+}

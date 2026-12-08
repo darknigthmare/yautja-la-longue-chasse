@@ -4,15 +4,19 @@ import type {PlayerInventory} from "./types";
 import {enemyV7ForId} from "./enemyRosterV7";
 import {ecologyV8EnemyForId} from "./ecologyV8";
 import {CONSERVATION_STEPS_V112,HARVEST_DEPOT_LIMIT_V112,SPECIMEN_STAGE_LABELS_V112,
-  harvestInventoryForV112,flayingToolWorkMultiplierV112,type FieldSpecimenV112} from "./systems/harvestInventoryV112";
+  harvestInventoryForV112,flayingToolWorkMultiplierV112,fieldToolWearPerUseV112,type FieldSpecimenV112} from "./systems/harvestInventoryV112";
+import { FIELD_TOOL_FORGE_V1, fieldToolForgeQuoteV1 } from "./systems/fieldToolForgeV1";
+import { TROPHY_EXCHANGE_CLANS_V147 } from "./systems/trophyUsagesV147";
 import styles from "./ConservationPanelV112.module.css";
 import {DEFAULT_HUNT_GAMEPAD_V112,HUNT_GAMEPAD_LABELS_V112,type HuntGamepadButtonsV112} from "./systems/huntAccessibilityV112";
 
-export type ConservationPanelActionV112 = "start" | "work" | "pause" | "resume" | "repair" | "archive";
+export type ConservationPanelActionV112 = "start" | "work" | "pause" | "resume" | "repair" | "archive" | "forge-tool";
 export interface ConservationPanelV112Props {
   inventory: PlayerInventory;
   clanMarks: number;
   disabled?: boolean;
+  /** True only when this panel is physically opened at the armory. */
+  atForge?: boolean;
   gamepadButtons?: HuntGamepadButtonsV112;
   onClose?():void;
   onAction(action:ConservationPanelActionV112,id:string):{ok:boolean;message:string};
@@ -32,7 +36,7 @@ function SpecimenGlyphV112({item}:{item:FieldSpecimenV112}) {
     {item.stage==="mounted"&&<path d="M8 3h40v50H8Z" fill="none" stroke="currentColor"/>}
   </svg>;
 }
-export default function ConservationPanelV112({inventory,clanMarks,disabled=false,onAction,gamepadButtons=DEFAULT_HUNT_GAMEPAD_V112,onClose}:ConservationPanelV112Props) {
+export default function ConservationPanelV112({inventory,clanMarks,disabled=false,atForge=false,onAction,gamepadButtons=DEFAULT_HUNT_GAMEPAD_V112,onClose}:ConservationPanelV112Props) {
   const [feedback,setFeedback]=useState("");
   const ledger=harvestInventoryForV112(inventory),owned=inventory.fieldToolIds.includes("flaying-tool");
   const act=(action:ConservationPanelActionV112,id:string)=> {
@@ -46,9 +50,45 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
     </div><strong>{ledger.specimens.length}/{HARVEST_DEPOT_LIMIT_V112} prises · {clanMarks} marques</strong></div>
     <div className={styles.tool}><div><h3>Entretien du Flaying Tool</h3>
       <p>{owned?"État "+ledger.toolCondition+"/100 · durée de travail ×"+flayingToolWorkMultiplierV112(ledger.toolCondition).toFixed(2):"Outil non acquis : disponible à l’armurerie."}</p>
-      <p>Une opération achevée use de 5 points. Un geste interrompu ne coûte rien. Un outil émoussé reste utilisable ; l’affûtage au poste est gratuit.</p>
+      <p>Chaque utilisation validée use de {fieldToolWearPerUseV112(!!ledger.reinforcedTool)} points
+        ({ledger.reinforcedTool?"renforcé · 4":"d'origine · 5"}). Un geste interrompu ne coûte rien.
+        L’affûtage au poste reste gratuit.</p>
       </div><button type="button" className="button" disabled={disabled||!owned||ledger.toolCondition===100}
         onClick={()=>act("repair","flaying-tool")}>Affûter gratuitement</button></div>
+    <section className={styles.tool} data-field-tool-forge-v1 aria-label="Forge du Flaying Tool">
+      <div>
+        <h3>Renfort du Flaying Tool · matériaux de clan</h3>
+        <p>Échange d’abord une prise contre des matériaux de clan, puis rends-toi à l’armurerie
+          pour forger l’échangeur du tranchant. Ce travail original consomme {FIELD_TOOL_FORGE_V1.materialUnits}
+          unités d’une même provenance, sans créer un autre outil ni ajouter de Marques.</p>
+        <p>Tier {FIELD_TOOL_FORGE_V1.tier} · {FIELD_TOOL_FORGE_V1.rarity}
+          · niveau conseillé {FIELD_TOOL_FORGE_V1.recommendedLevel}/{FIELD_TOOL_FORGE_V1.targetLevelCap}
+          (équilibrage original proposé, aucun XP ni rang offert).</p>
+        <p>Usure : {FIELD_TOOL_FORGE_V1.baseWear} → {FIELD_TOOL_FORGE_V1.reinforcedWear} points par utilisation.
+          {ledger.forgedToolReceiptV1
+            ? " Renfort déjà enregistré : " + ledger.forgedToolReceiptV1.materialUnits +
+              " unités du clan " + ledger.forgedToolReceiptV1.clanId + "."
+            : ledger.reinforcedTool
+              ? " Ancien renfort conservé ; le clan d'origine n'était pas inscrit sur cette sauvegarde."
+              : ""}</p>
+        {!atForge && <p>Forge physique indisponible ici : rejoins l’armurerie du clan.</p>}
+        <div className={styles.work}>
+          {TROPHY_EXCHANGE_CLANS_V147.filter(clan=>
+            (FIELD_TOOL_FORGE_V1.allowedClanIds as readonly string[]).includes(clan.id)
+          ).map(clan=>{
+            const offer=fieldToolForgeQuoteV1(inventory,clan.id,atForge);
+            return <div key={clan.id} data-field-forge-clan={clan.id}>
+              <p>{clan.name} · réserve {offer.availableUnits}/{offer.requiredUnits} matériaux</p>
+              <p>{offer.reason}</p>
+              <button type="button" className="button" disabled={disabled||!offer.ok}
+                onClick={()=>act("forge-tool",clan.id)}>
+                {ledger.reinforcedTool?"Renfort déjà fabriqué":`Renforcer avec ${clan.name}`}
+              </button>
+            </div>;
+          })}
+        </div>
+      </div>
+    </section>
     <p className={styles.legend}>Étapes : Nettoyer · 2 marques / 3 gestes → Traiter · 4 / 4 → Sécher · 3 / 5 → Monter · 5 / 3. Le coût est payé une seule fois à l’engagement de chaque étape. Jusqu’à 16 opérations en parallèle. Suspendre libère un poste en conservant la prise, les marques déjà payées et les gestes enregistrés ; reprendre ne coûte rien.</p>
     <p className={styles.legend}>Commandes : Tab puis Entrée au clavier. À la manette, directions pour choisir, {HUNT_GAMEPAD_LABELS_V112[gamepadButtons.jump]} pour confirmer et {HUNT_GAMEPAD_LABELS_V112[gamepadButtons.interact]} pour revenir. Les boutons suivent vos réglages Saut et Interagir.</p>
     {onClose&&<button type="button" className="ghost-button" disabled={disabled} onClick={onClose}>Quitter l’atelier</button>}

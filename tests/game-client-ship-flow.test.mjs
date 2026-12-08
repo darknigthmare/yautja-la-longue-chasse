@@ -17,7 +17,14 @@ const MISSION_ID = "jungle-vey";
 const dependencies = await build({
   stdin: { contents: [
     'export { defaultSave, normalizeSave, reconcileSaveWrite, RANK_THRESHOLDS, SAVE_STORAGE_KEY, writeSaveWithStatus as durableSaveWrite, loadSaveWithStatus } from "./app/game/save.ts";',
-    'export { MISSIONS } from "./app/game/data.ts";',
+    'export { MISSIONS, DIFFICULTIES } from "./app/game/data.ts";',
+    'export { campaignHuntSupportStateV2, prepareCampaignHuntSupportV2, readCampaignHuntSupportFlightV2, settleCampaignHuntSupportV2, abandonCampaignHuntSupportV2, renounceUnreadableHuntSupportV2 } from "./app/game/huntSupportCampaignV2.ts";',
+    'export { cloneHuntSupportSortieReportV2 } from "./app/game/systems/huntSupportFacilitiesV2.ts";',
+    'export { campaignFieldSupplyStateV3, prepareCampaignFieldSupplyV3, readCampaignFieldSupplyFlightV3, settleCampaignFieldSupplyV3, abandonCampaignFieldSupplyV3, forfeitCampaignFieldSupplyV3 } from "./app/game/fieldSupplyCampaignV3.ts";',
+    'export { seedFieldSupplyArsenalV3, fieldSupplyReportFromArsenalV3 } from "./app/game/systems/fieldSupplyV3.ts";',
+    'export { createArsenalRuntime, stepArsenalFieldGadgetsV1, deserializeArsenalRuntime } from "./app/game/systems/arsenal.ts";',
+    'export { createFieldGadgetsV1, commandFieldGadgetV1, FIELD_GADGET_RULES_V1 } from "./app/game/systems/fieldGadgetsV1.ts";',
+    'export { activeHuntSnapshotChecksum, checkActiveHuntCompatibility, ACTIVE_HUNT_STORAGE_KEY, loadActiveHuntSave as durableLoadActiveHuntSave, writeActiveHuntSave as durableWriteActiveHuntSave, claimActiveHuntSave as durableClaimActiveHuntSave, clearActiveHuntSave as durableClearActiveHuntSave } from "./app/game/systems/activeHuntSave.ts";',
     'export { loadShipProgression } from "./app/game/systems/progression.ts";',
     'export { isShipId } from "./app/game/shipCatalogue.ts";',
     'export { TRIO_MEMBERS, assignExpeditionMember, recruitExpeditionMember, reserveExpeditionMember, expeditionTrioReady, expeditionMember, expeditionMemberIds, isExpeditionCrewId, normalizePlanetInsertionPlan, samePlanetInsertion, settleExpeditionOutcome, shipSupportsSurfaceInsertion } from "./app/game/systems/planetInsertion.ts";',
@@ -33,9 +40,11 @@ const dependencies = await build({
     'export { normalizeHuntAccessibilityV112 } from "./app/game/systems/huntAccessibilityV112.ts";',
     'export { actClanShipOperations, bindClanShipMission, clanShipContract, createClanShipOperations, evaluateClanShipAccess, inspectClanShipOperations, releaseClanShipMissionBinding, settleClanShipMission, CLAN_SHIP_ONBOARDING_STEPS } from "./app/game/systems/clanShipOperations.ts";',
     'export { actCompanionResidence, bindCompanionResidenceMission, settleCompanionResidenceMission, releaseCompanionResidenceMission, registerCompanionResidenceRecruitment, registerInstalledExpeditionCrew, expeditionCrewMatchesCabins, expeditionBoardingIssue, availableClanResidenceCrew, inspectCompanionResidence } from "./app/game/systems/companionResidence.ts";',
-    'export { applyMissionResult as applyRealMissionResult } from "./app/game/save.ts";',
+    'export { applyMissionResult as applyRealMissionResult, applyTribunalActionToSaveV147, recordInfractionOnSaveV147 } from "./app/game/save.ts";',
     'export { blackGodStatusV162 } from "./app/game/systems/blackGodV162.ts";',
     'export { tribunalBlocksChroniclePromotionV147 } from "./app/game/systems/honorTribunalV147.ts";',
+    'export { bindTribunalReparationDepartureV147 } from "./app/game/systems/tribunalReparationSaveV147.ts";',
+    'export { settleTribunalReparationHuntV147 } from "./app/game/systems/tribunalReparationHuntV147.ts";',
     'export { getChronicleRank } from "./app/game/systems/clanChronicle.ts";',
     'export { settleQueenHuntMissionV163 } from "./app/game/systems/queenHuntV163.ts";',
   ].join('\n'), resolveDir: fileURLToPath(new URL('../', import.meta.url)), loader: 'ts' },
@@ -67,7 +76,20 @@ function namedFunction(name, environment) {
 function makeHuntResult(environment, outcome = "success") {
   const session = environment.activeHuntSessionRef.current;
   assert.ok(session, "the result is emitted by a mounted hunt");
-  return { missionId: session.missionId, harvestEncounterRunV112: session.encounterRun, outcome };
+  return { missionId: session.missionId, harvestEncounterRunV112: session.encounterRun, outcome,
+    ...environment.makeRuntimeReports(outcome) };
+}
+
+// Terminal death supplies the native failed report, as the hardcore Canvas
+// path does. A corrupt managed snapshot instead requires the actual explicit
+// renunciation callback before its campaign and sidecar can be retired.
+function retireManagedHunt(handler, environment) {
+  if (handler === 'invalidateActiveHuntPersistence') {
+    const report = environment.makeRuntimeReports('failed');
+    return callback(handler, environment)(report.supportSortieV2, report.fieldSupplyV3);
+  }
+  callback(handler, environment)();
+  return callback('confirmUnreadableHuntRecoveryV2', environment)();
 }
 
 function fixture() {
@@ -80,6 +102,10 @@ function fixture() {
     // Adult campaign fixture has no uncertain nursery transaction.
     nurseryWriteAttemptRef: { current: null },
     pendingSocialWriteRef: { current: null },
+    supportServiceDraftRef: { current: null },
+    setSupportServiceWriteBlockedV2() {},
+    unreadableHuntRecoveryV2: null,
+    setUnreadableHuntRecoveryV2(value) { environment.unreadableHuntRecoveryV2 = value; },
     setNurseryPersistenceError() {},
     missionSettlementRef: { current: false },
     arrivalStartupRef: { current: false }, arrivalMountedRunRef: { current: null },
@@ -87,13 +113,16 @@ function fixture() {
     hunterGauntlet: { equippedId: "jungle-hunter" },
     resumableHunt: null,
     activeHuntSessionRef: { current: null }, activeHuntWriteFailureRef: { current: null }, pendingTerminalRunRef: { current: null },
+    pendingTerminalWriteAttemptRef: { current: null },
     mergeExplorationProgress, isExplorationMission, deliverHarvestV112,
     writeSaveWithStatus(save) { observations.writes++; observations.events.push("write"); return { save, persisted: true, failure: null }; },
     clearActiveHuntSave(options) { observations.clears++; observations.events.push(["clear", options?.expectedRunId]); observations.currentHunt = null; return { cleared: true, failure: null }; },
     loadActiveHuntSave() { return { save: observations.currentHunt ?? null, failure: null }; },
     createHuntRunId: () => `run-${++observations.sequence}`,
     playSound() {}, setSave(save) { environment.save = save; }, setSaveFailure(value) { observations.saveFailure = value; },
-    setResumableHunt() {}, setHuntResumePayload(value) { observations.huntResumePayload = value; }, setHuntRuntimeSave() {}, setSelectedMission() {},
+    setResumableHunt(value) { environment.resumableHunt = value; },
+    setHuntResumePayload(value) { observations.huntResumePayload = value; },
+    setHuntRuntimeSave(value) { observations.huntRuntimeSave = value; }, setSelectedMission() {},
     setPendingHuntResult(value) { observations.pendingResult = value; },
     setLastResult(value) { observations.lastResult = value; }, setLastRewardSummary(value) { observations.lastRewardSummary = value; }, setToast(value) { observations.toast = value; },
     setNewGamePhase() {}, setSelectedShipId(value) { observations.selectedShipId = value; },
@@ -115,6 +144,35 @@ function fixture() {
   // Node VM contexts omit the browser's structuredClone global. Use the native
   // clone for these JSON DTOs, then reconstruct their prototypes in this realm.
   runInNewContext('globalThis.structuredClone = value => JSON.parse(cloneJsonDto(value));', environment);
+  runInNewContext(`
+    makeNativeArsenal = () => {
+      const session = activeHuntSessionRef.current;
+      if (!session) throw Error('A mounted hunt owns its arsenal');
+      const fresh = createArsenalRuntime({ inventory: session.configuration.inventory,
+        loadout: session.configuration.loadout, difficultyId: session.difficultyId });
+      const flight = session.configuration.fieldSupplyFlightV3;
+      const native = flight ? seedFieldSupplyArsenalV3(fresh, flight) : fresh;
+      if (!native) throw Error('The frozen flight must seed the native arsenal');
+      return native;
+    };
+    makeRuntimeReports = (outcome = 'success', nativeArsenal = undefined) => {
+      const session = activeHuntSessionRef.current;
+      if (!session) throw Error('A mounted hunt owns its terminal reports');
+      const expected = outcome === 'success' ? 'extracted' : outcome;
+      const support = session.configuration.supportSortieV2;
+      const supplies = session.configuration.fieldSupplyFlightV3;
+      const reports = {};
+      if (support) reports.supportSortieV2 = cloneHuntSupportSortieReportV2({
+        lease: support.lease, outcome: expected,
+        scout: support.lease.kind ? support.scoutsV1[support.lease.kind] : null,
+      });
+      if (supplies) {
+        reports.fieldSupplyV3 = fieldSupplyReportFromArsenalV3(supplies, nativeArsenal ?? makeNativeArsenal(), expected);
+        if (!reports.fieldSupplyV3) throw Error('The terminal report must match actual native charges');
+      }
+      return reports;
+    };
+  `, environment);
   environment.save = environment.defaultSave("2026-08-31T10:00:00.000Z");
   environment.insertionPlan = environment.normalizePlanetInsertionPlan(undefined);
   environment.save.settings.difficultyId = 'hunter';
@@ -125,7 +183,9 @@ function fixture() {
   environment.clearHuntSession = callback("clearHuntSession", environment);
   environment.reconcileHuntWrite = callback("reconcileHuntWrite", environment);
   environment.persistSocialProgress = callback("persistSocialProgress", environment);
+  environment.flushHuntSupportServiceV2 = callback("flushHuntSupportServiceV2", environment);
   environment.retireArrivalRecovery = callback("retireArrivalRecovery", environment);
+  environment.offerUnreadableHuntRecoveryV2 = callback("offerUnreadableHuntRecoveryV2", environment);
   environment.mountArrivalHunt = callback("mountArrivalHunt", environment);
   environment.checkHuntSessionForSettlement = callback("checkHuntSessionForSettlement", environment);
   const depart = callback('launchMission', environment), finishArrival = callback('finishPlanetArrival', environment);
@@ -172,11 +232,231 @@ function insertionFixture(method = 'ship', team = 'triad', shipCloak = false) {
         completedObjectiveIds: selectedMission.objectives.filter(item => item.required || item.kind === 'extract').map(item => item.id),
         honorEvents: [], trophyQuality: 'elite', kills: 3, secondWindUsed: false,
         completedAt: '2026-11-05T14:00:00.000Z', insertionOutcome: huntInsertionOutcome(insertion, session.runId),
+        ...makeRuntimeReports(outcome),
       };
     };
   `, environment);
   return result;
 }
+
+function fieldSupplyFixture() {
+  const result = fixture(), { environment, observations } = result;
+  runInNewContext(`
+    save.inventory.unlockedGearIds.push('wolf-trace-syringe', 'wolf-cleaner');
+    save.loadout.gearIds = ['wolf-trace-syringe', 'wolf-cleaner'];
+    const initialized = campaignFieldSupplyStateV3(save);
+    if (!initialized.ok || !initialized.state) throw Error(initialized.message);
+    save.fieldSupplyV3 = initialized.state;
+    save.fieldSupplyV3.supplies['wolf-trace-syringe'] = 2;
+    save.fieldSupplyV3.supplies['wolf-cleaner'] = 1;
+    saveRef.current = save;
+    spendNativeDose = (native, gearId) => {
+      const session = activeHuntSessionRef.current;
+      const trace = { id: 'real-residue:' + native.sequence, sourceId: 'prey', signature: 'prey-signature',
+        kind: 'residue', x: 20, y: 0, createdAt: 0, expiresAt: 100, sampleable: true, cleanable: true };
+      const context = { runId: session.runId, missionId: session.missionId, now: 0,
+        actor: { x: 0, y: 0, health: 100, alive: true, grounded: true }, traces: [trace], canSee: () => true };
+      const action = commandFieldGadgetV1(createFieldGadgetsV1(session.runId, session.missionId),
+        { kind: gearId === 'wolf-trace-syringe' ? 'sample' : 'clean', targetId: trace.id },
+        { ...context, slots: native.slots });
+      if (!action.accepted) throw Error(action.message);
+      const completed = stepArsenalFieldGadgetsV1(native, action.state,
+        { ...context, now: FIELD_GADGET_RULES_V1[gearId].seconds });
+      if (!completed.events.some(event => event.kind === (gearId === 'wolf-trace-syringe' ? 'sampled' : 'cleaned')))
+        throw Error('The actual contact action must debit the native slot');
+      return completed.arsenal;
+    };
+    nativeSnapshot = native => {
+      const session = activeHuntSessionRef.current;
+      const support = session.configuration.supportSortieV2;
+      const checkpoint = { bossMechanics: { missionId: session.missionId },
+        fieldSupplyFlightV3: structuredClone(session.configuration.fieldSupplyFlightV3),
+        supportLeaseV2: structuredClone(support.lease),
+        player: { weaponMechanics: { scoutsV1: structuredClone(support.scoutsV1) } },
+        arsenal: structuredClone(native) };
+      return { version: 1, nextCheckpointIndex: 0, checkpoint,
+        checksum: activeHuntSnapshotChecksum(JSON.stringify(checkpoint)) };
+    };
+  `, environment);
+  const values = new Map(), primaryWrites = [];
+  let failure = null, rejectReadback = false;
+  const storage = {
+    getItem(key) {
+      if (key === environment.SAVE_STORAGE_KEY && rejectReadback) {
+        rejectReadback = false; throw Error('The primary write cannot be confirmed yet');
+      }
+      return values.get(key) ?? null;
+    },
+    setItem(key, value) {
+      if (key === environment.SAVE_STORAGE_KEY && failure && failure.matches(JSON.parse(value))) {
+        const mode = failure.mode; failure = null;
+        if (mode === 'before-setItem') throw new DOMException('Full', 'QuotaExceededError');
+        values.set(key, value); primaryWrites.push(JSON.parse(value)); rejectReadback = true; return;
+      }
+      values.set(key, value);
+      if (key === environment.SAVE_STORAGE_KEY) primaryWrites.push(JSON.parse(value));
+    },
+    removeItem(key) { values.delete(key); },
+  };
+  environment.window = { localStorage: storage };
+  const initialized = environment.durableSaveWrite(environment.save); assert.equal(initialized.persisted, true);
+  environment.save = initialized.save; environment.saveRef.current = initialized.save;
+  environment.writeSaveWithStatus = save => {
+    observations.writes++; observations.events.push('write'); return environment.durableSaveWrite(save);
+  };
+  environment.loadActiveHuntSave = () => environment.durableLoadActiveHuntSave({ storage });
+  environment.writeActiveHuntSave = value => {
+    const written = environment.durableWriteActiveHuntSave(value, { storage });
+    if (written.persisted) { observations.currentHunt = written.save; observations.sidecars.push(written.save); }
+    return written;
+  };
+  environment.claimActiveHuntSave = (candidate, runId) => {
+    const claimed = environment.durableClaimActiveHuntSave(candidate, runId, { storage });
+    if (claimed.persisted) observations.currentHunt = claimed.save;
+    return claimed;
+  };
+  environment.clearActiveHuntSave = (options = {}) => {
+    const cleared = environment.durableClearActiveHuntSave({ ...options, storage });
+    observations.clears++; observations.events.push(['clear', options.expectedRunId]);
+    if (cleared.cleared) observations.currentHunt = null;
+    return cleared;
+  };
+  return { ...result, primaryWrites,
+    // Inspect bytes without updating the production writer's optimistic
+    // observation. A real campaign reload is a separate, deliberate action.
+    durable: () => JSON.parse(values.get(environment.SAVE_STORAGE_KEY)),
+    reload: () => environment.loadSaveWithStatus(storage).save,
+    failPrimaryWhen: (matches, mode) => { failure = { matches, mode }; },
+  };
+}
+
+test('real mission callbacks debit the Wolf depot with departure and return only native remaining doses with rewards', () => {
+  const { environment, observations, launch, finish, primaryWrites, durable } = fieldSupplyFixture();
+  launch();
+  const session = environment.activeHuntSessionRef.current; assert(session);
+  const flight = session.configuration.fieldSupplyFlightV3;
+  assert.deepEqual([...flight.slots.map(slot => slot.charges)], [2, 1]);
+  assert.deepEqual([...flight.slots.map(slot => slot.maxCharges)], [3, 2]);
+  assert.equal(durable().fieldSupplyV3.supplies['wolf-trace-syringe'], 0);
+  assert.equal(durable().fieldSupplyV3.supplies['wolf-cleaner'], 0);
+  const departure = primaryWrites.find(save => save.planetArrival?.status === 'prepared');
+  assert.equal(departure.fieldSupplyV3.activeSortie.lease.runId, departure.planetArrival.runId);
+  assert.equal(departure.supportFacilitiesV2.activeSortie.lease.runId, departure.planetArrival.runId);
+  let native = environment.makeNativeArsenal();
+  native = environment.spendNativeDose(native, 'wolf-trace-syringe');
+  native = environment.spendNativeDose(native, 'wolf-cleaner');
+  assert.deepEqual([...native.slots.map(slot => slot.charges)], [1, 0]);
+  const result = { ...makeHuntResult(environment), ...environment.makeRuntimeReports('success', native) };
+  const before = environment.save, writes = primaryWrites.length;
+  const incomplete = { ...result }; delete incomplete.fieldSupplyV3;
+  finish(incomplete);
+  assert.equal(environment.save, before, 'a missing consumable report cannot settle scouts or campaign rewards alone');
+  assert.equal(primaryWrites.length, writes); assert.equal(environment.activeHuntSessionRef.current, session);
+  finish(result);
+  assert.equal(primaryWrites.length, writes + 1, 'one primary transaction settles the mission and both ledgers');
+  assert.equal(durable().fieldSupplyV3.activeSortie, null);
+  assert.equal(durable().supportFacilitiesV2.activeSortie, null);
+  assert.equal(durable().fieldSupplyV3.supplies['wolf-trace-syringe'], 1);
+  assert.equal(durable().fieldSupplyV3.supplies['wolf-cleaner'], 0);
+  assert.equal(durable().missionProgress[MISSION_ID].attempts, 1);
+  assert.equal(durable().profile.clanMarks, before.profile.clanMarks + 1);
+  assert.equal(durable().planetArrival, null); assert.equal(observations.currentHunt, null);
+  finish(result); assert.equal(primaryWrites.length, writes + 1, 'a repeated callback returns no additional doses');
+  launch();
+  assert.deepEqual([...environment.activeHuntSessionRef.current.configuration.fieldSupplyFlightV3.slots.map(slot => slot.charges)], [1, 0],
+    'a new sortie uses remaining stock rather than native maximum capacity');
+});
+
+for (const mode of ['before-setItem', 'after-setItem-before-confirmation']) {
+  test(`Wolf departure and return remain atomic across ${mode}`, () => {
+    const { environment, observations, depart, arrive, autosave, finish, primaryWrites, durable, failPrimaryWhen } = fieldSupplyFixture();
+    failPrimaryWhen(save => save.planetArrival?.status === 'prepared', mode);
+    depart();
+    assert.equal(observations.saveFailure, 'write-failed');
+    assert.equal(environment.save.fieldSupplyV3.activeSortie, null);
+    assert.equal(environment.save.fieldSupplyV3.supplies['wolf-trace-syringe'], 2);
+    const pending = environment.pendingSocialWriteRef.current; assert(pending);
+    assert.equal(pending.attempt.save.fieldSupplyV3.activeSortie.lease.runId, pending.attempt.save.planetArrival.runId);
+    if (mode === 'before-setItem') {
+      assert.equal(durable().planetArrival ?? null, null); assert.equal(durable().fieldSupplyV3.activeSortie, null);
+      assert.equal(durable().fieldSupplyV3.supplies['wolf-trace-syringe'], 2);
+    } else {
+      assert.equal(durable().fieldSupplyV3.supplies['wolf-trace-syringe'], 0);
+      assert.equal(durable().fieldSupplyV3.activeSortie.lease.runId, durable().planetArrival.runId);
+    }
+    depart(); depart();
+    assert.equal(observations.screen, 'planet-arrival'); assert.equal(environment.pendingSocialWriteRef.current, null);
+    assert.equal(primaryWrites.filter(save => save.planetArrival?.status === 'prepared').length, 1);
+    assert.equal(durable().fieldSupplyV3.activeSortie.lease.serial, 1);
+    assert.equal(arrive(), true);
+    let native = environment.makeNativeArsenal(); native = environment.spendNativeDose(native, 'wolf-trace-syringe');
+    const snapshot = environment.nativeSnapshot(native);
+    assert(autosave({ elapsed: 2, snapshot, retryCheckpoint: snapshot.checkpoint }));
+    const runId = environment.activeHuntSessionRef.current.runId;
+    const marksBeforeReturn = environment.save.profile.clanMarks;
+    const result = { ...makeHuntResult(environment), ...environment.makeRuntimeReports('success', native) };
+    failPrimaryWhen(save => save.missionProgress[MISSION_ID].attempts === 1, mode);
+    finish(result);
+    assert.equal(observations.saveFailure, 'write-failed');
+    assert.equal(environment.pendingTerminalRunRef.current, runId);
+    assert.equal(observations.currentHunt.runId, runId, 'a return without confirmation retains the durable hunt');
+    if (mode === 'before-setItem') {
+      assert.equal(durable().missionProgress[MISSION_ID].attempts, 0);
+      assert.equal(durable().fieldSupplyV3.supplies['wolf-trace-syringe'], 0);
+      assert(durable().fieldSupplyV3.activeSortie);
+    } else {
+      assert.equal(durable().missionProgress[MISSION_ID].attempts, 1);
+      assert.equal(durable().fieldSupplyV3.supplies['wolf-trace-syringe'], 1);
+      assert.equal(durable().fieldSupplyV3.activeSortie, null);
+    }
+    callback('persist', environment)(environment.save);
+    assert.equal(environment.pendingTerminalRunRef.current, null, `terminal retry must recover its exact receipt: ${observations.saveFailure}`);
+    assert.equal(durable().missionProgress[MISSION_ID].attempts, 1);
+    assert.equal(durable().profile.clanMarks, marksBeforeReturn + 1);
+    assert.equal(durable().fieldSupplyV3.supplies['wolf-trace-syringe'], 1);
+    assert.equal(durable().fieldSupplyV3.supplies['wolf-cleaner'], 1);
+    assert.equal(durable().fieldSupplyV3.activeSortie, null);
+    assert.equal(primaryWrites.filter(save => save.missionProgress[MISSION_ID].attempts === 1).length, 1,
+      'confirmation recovers the first successful result write without committing it a second time');
+    assert.equal(observations.currentHunt, null);
+    finish(result); assert.equal(observations.rewards, 1);
+  });
+}
+
+test('the real resume callback preserves the frozen Wolf flight and spent native charges after save reload and equipment changes', () => {
+  const { environment, observations, launch, autosave, finish, primaryWrites, durable, reload } = fieldSupplyFixture();
+  launch();
+  let native = environment.makeNativeArsenal();
+  native = environment.spendNativeDose(native, 'wolf-trace-syringe');
+  native = environment.spendNativeDose(native, 'wolf-cleaner');
+  const snapshot = environment.nativeSnapshot(native);
+  assert(autosave({ elapsed: 4, snapshot, retryCheckpoint: snapshot.checkpoint }));
+  const saved = environment.loadActiveHuntSave().save, originalFlight = JSON.stringify(saved.configuration.fieldSupplyFlightV3);
+  environment.save = reload(); environment.saveRef.current = environment.save;
+  runInNewContext(`save.loadout.gearIds = ['audio-decoy', 'motion-sensor'];
+    save.inventory.gearUpgrades['wolf-trace-syringe'] = 2;`, environment);
+  environment.activeHuntSessionRef.current = null; environment.resumableHunt = saved; environment.screen = 'title';
+  const ledger = JSON.stringify(environment.save.fieldSupplyV3), writes = primaryWrites.length;
+  callback('resumeActiveHunt', environment)();
+  assert.equal(observations.screen, 'mission');
+  const session = environment.activeHuntSessionRef.current; assert(session);
+  assert.notEqual(session.runId, saved.runId, 'the real sidecar claim retires the previous runtime writer');
+  assert.equal(JSON.stringify(session.configuration.fieldSupplyFlightV3), originalFlight);
+  assert.equal(JSON.stringify(observations.huntResumePayload.fieldSupplyFlightV3), originalFlight);
+  assert.equal(JSON.stringify(environment.save.fieldSupplyV3), ledger, 'resuming performs no depot debit or credit');
+  assert.equal(primaryWrites.length, writes);
+  const runtime = observations.huntRuntimeSave;
+  assert.deepEqual([...runtime.loadout.gearIds], ['wolf-trace-syringe', 'wolf-cleaner']);
+  assert.equal(runtime.inventory.gearUpgrades['wolf-trace-syringe'], 0);
+  const resumedNative = environment.deserializeArsenalRuntime(JSON.stringify(observations.huntResumePayload.snapshot.checkpoint.arsenal),
+    { inventory: runtime.inventory, loadout: runtime.loadout, difficultyId: runtime.settings.difficultyId });
+  assert.deepEqual([...resumedNative.slots.map(slot => slot.charges)], [1, 0]);
+  finish({ ...makeHuntResult(environment), ...environment.makeRuntimeReports('success', resumedNative) });
+  assert.equal(durable().fieldSupplyV3.supplies['wolf-trace-syringe'], 1);
+  assert.equal(durable().fieldSupplyV3.supplies['wolf-cleaner'], 0);
+  assert.equal(durable().fieldSupplyV3.activeSortie, null);
+  assert.equal(durable().missionProgress[MISSION_ID].attempts, 1);
+});
 
 test('real briefing callbacks keep recruitment, assignment and reserve as separate campaign actions', () => {
   const { environment, observations } = fixture();
@@ -951,6 +1231,15 @@ test("terminal reward storage precedes hunt retirement and quota failure preserv
   assert.equal(environment.activeHuntSessionRef.current, null, "unmounted runtime cannot keep autosaving over recovery");
   finish(result);
   assert.equal(observations.rewards, 1, "failed storage does not cause duplicate rewards");
+  const attempt = environment.pendingTerminalWriteAttemptRef.current;
+  assert(attempt);
+  // This older test deliberately simulates its writer. Its matching simulated
+  // receipt is a known no-write failure; the Wolf transactions above exercise
+  // the actual writer and reconciliation for both possible storage outcomes.
+  environment.reconcileSaveWrite = (candidate, ownerCreatedAt) => {
+    assert.equal(candidate, attempt); assert.equal(ownerCreatedAt, environment.save.createdAt);
+    return { status: 'retry', save: null, failure: null };
+  };
   environment.writeSaveWithStatus = save => ({ save, persisted: true, failure: null });
   callback("persist", environment)(environment.save);
   assert.equal(environment.pendingTerminalRunRef.current, null);
@@ -1088,14 +1377,14 @@ test("unreadable hunt ownership defers results and retries after storage returns
   }
 });
 
-test("death reconciles an uncertain write before retiring the living snapshot", () => {
+test("terminal death reconciles an uncertain write before retiring the living snapshot", () => {
   const { environment, observations, launch, autosave } = fixture();
   launch();
   environment.writeActiveHuntSave = value => { observations.currentHunt = value; return { persisted: false, save: value, failure: "write-failed" }; };
   autosave({ elapsed: 12, snapshot: { health: 80 }, retryCheckpoint: null });
   let expectedSequence;
   environment.clearActiveHuntSave = options => { expectedSequence = options.expectedSequence; observations.currentHunt = null; return { cleared: true, failure: null }; };
-  callback("invalidateActiveHuntPersistence", environment)();
+  retireManagedHunt('invalidateActiveHuntPersistence', environment);
   assert.equal(expectedSequence, 1);
   assert.equal(observations.currentHunt, null);
   assert.equal(environment.activeHuntSessionRef.current.lastPersisted, null);
@@ -1180,14 +1469,14 @@ test("a pending rite blocks hunt launch and terminal rewards until its receipt i
   assert.equal(observations.rewards, 1);
 });
 
-test('death and a rejected canvas snapshot retire the arrival recovery point before clearing the living snapshot', () => {
+test('terminal death and explicit corrupt-snapshot renunciation retire campaign recovery before clearing the living snapshot', () => {
   for (const handler of ['invalidateActiveHuntPersistence', 'rejectActiveHuntResume']) {
     const { environment, observations, launch, autosave } = fixture();
     launch(); autosave({ elapsed: 12, snapshot: { health: 1 }, retryCheckpoint: null });
     const runId = environment.activeHuntSessionRef.current.runId;
     assert.equal(environment.save.planetArrival.status, 'complete');
     observations.events.length = 0;
-    callback(handler, environment)();
+    retireManagedHunt(handler, environment);
     assert.equal(environment.save.planetArrival, null, 'reload cannot mistake death or rejection for the first-frame crash window');
     assert.equal(environment.save.planetArrivalRun, null);
     assert.equal(observations.currentHunt, null);
@@ -1197,7 +1486,7 @@ test('death and a rejected canvas snapshot retire the arrival recovery point bef
       assert.equal(environment.activeHuntSessionRef.current, null);
       assert.equal(observations.screen, 'title');
     } else {
-      assert.equal(environment.activeHuntSessionRef.current.lastPersisted, null, 'explicit retry can keep the existing runtime');
+      assert.equal(environment.activeHuntSessionRef.current.lastPersisted, null, 'the terminal runtime no longer owns a living checkpoint');
     }
     const writes = observations.writes;
     assert.equal(environment.retireArrivalRecovery(), true, 'retirement is idempotent');
@@ -1211,7 +1500,7 @@ test('a failed arrival-retirement write preserves both recovery records and the 
     launch(); autosave({ elapsed: 12, snapshot: { health: 1 }, retryCheckpoint: null });
     const beforeSave = environment.save, beforeHunt = observations.currentHunt, clears = observations.clears;
     environment.writeSaveWithStatus = save => ({ save, persisted: false, failure: 'write-failed' });
-    callback(handler, environment)();
+    retireManagedHunt(handler, environment);
     assert.equal(environment.save, beforeSave);
     assert.equal(environment.saveRef.current, beforeSave);
     assert.equal(observations.currentHunt, beforeHunt);
@@ -1236,7 +1525,7 @@ test('arrival retirement rejects a changed owner, destination, encounter, claime
     if (change === 'unreadable') environment.loadActiveHuntSave = () => ({ save: null, failure: 'read-failed' });
     const save = environment.saveRef.current, sidecar = observations.currentHunt, writes = observations.writes, clears = observations.clears;
     assert.equal(environment.retireArrivalRecovery(), false, change);
-    callback('invalidateActiveHuntPersistence', environment)();
+    retireManagedHunt('invalidateActiveHuntPersistence', environment);
     assert.equal(environment.saveRef.current, save, change);
     assert.equal(observations.currentHunt, sidecar, change);
     assert.equal(observations.writes, writes, change);
@@ -1252,7 +1541,7 @@ test('a pending trophy rite blocks death and corrupt-resume retirement without c
     const receipt = {}, save = environment.save, sidecar = observations.currentHunt;
     const writes = observations.writes, clears = observations.clears;
     environment.pendingTrophyCommitRef.current = receipt;
-    callback(handler, environment)();
+    retireManagedHunt(handler, environment);
     assert.equal(observations.writes, writes);
     assert.equal(observations.clears, clears);
     assert.equal(environment.save, save);
@@ -1286,7 +1575,7 @@ test('arrival recovery before the first canvas snapshot can be retired by its ow
   launch();
   assert.equal(environment.activeHuntSessionRef.current.sequence, 0);
   assert.equal(observations.currentHunt, null);
-  assert.equal(environment.retireArrivalRecovery(), true);
+  assert.equal(environment.retireArrivalRecovery(environment.activeHuntSessionRef.current, true), true);
   assert.equal(environment.save.planetArrival, null);
   assert.equal(environment.save.planetArrivalRun, null);
   assert.equal(observations.rewards, 0);
@@ -1315,6 +1604,7 @@ function clanContractFixture() {
       completedObjectiveIds: selectedMission.objectives.filter(item => item.required || item.kind === 'extract').map(item => item.id),
       honorEvents: [], trophyQuality: 'elite', kills: 3, secondWindUsed: false,
       completedAt: '2026-11-05T14:00:00.000Z',
+      ...makeRuntimeReports(outcome),
     });
   `, environment);
   return result;
@@ -1405,8 +1695,15 @@ test('rejected clan hunt recovery releases its contract atomically, while death 
     launch(); autosave({ elapsed: 12, snapshot: { health: 1 }, retryCheckpoint: null });
     const beforeMarks = environment.save.profile.clanMarks;
     const run = environment.activeHuntSessionRef.current.encounterRun;
-    callback(handler, environment)();
-    assert.equal(environment.save.planetArrival, null);
+    const sidecar = observations.currentHunt;
+    if (handler === 'rejectActiveHuntResume') {
+      retireManagedHunt(handler, environment);
+      assert.equal(environment.save.planetArrival, null);
+    } else {
+      callback(handler, environment)();
+      assert.equal(environment.save.planetArrival.status, 'complete');
+      assert.equal(observations.currentHunt, sidecar, 'ordinary death preserves the durable retry point and active leases');
+    }
     assert.equal(environment.save.profile.clanMarks, beforeMarks);
     assert.equal(environment.save.clanShipOperations.activeContract.missionEncounterRun,
       handler === 'rejectActiveHuntResume' ? null : run);
@@ -1421,14 +1718,132 @@ test('clan contract release waits for a confirmed campaign write before deleting
   const before = environment.save, sidecar = observations.currentHunt, clears = observations.clears;
   const writer = environment.writeSaveWithStatus;
   environment.writeSaveWithStatus = save => ({ save, persisted: false, failure: 'write-failed' });
-  callback('rejectActiveHuntResume', environment)();
+  retireManagedHunt('rejectActiveHuntResume', environment);
   assert.equal(environment.save, before);
   assert.equal(environment.save.clanShipOperations.activeContract.missionEncounterRun, 0);
   assert.equal(observations.currentHunt, sidecar);
   assert.equal(observations.clears, clears);
   environment.pendingSocialWriteRef.current = null; // Refusal fixture wrote no bytes; model the confirmed failed-write recovery.
   environment.writeSaveWithStatus = writer;
-  callback('rejectActiveHuntResume', environment)();
+  retireManagedHunt('rejectActiveHuntResume', environment);
   assert.equal(environment.save.clanShipOperations.activeContract.missionEncounterRun, null);
   assert.equal(environment.activeHuntSessionRef.current, null);
+});
+
+function tribunalTransactionFixture() {
+  const result = fixture(), { environment, observations } = result;
+  runInNewContext(`
+    const at = new Date(Date.now() - 60000).toISOString();
+    const caseRecord = recordInfractionOnSaveV147(save, {
+      kind: 'kill-defenseless-or-unworthy', jurisdiction: 'internal', recordedAt: at,
+      witnesses: [], traces: [{ id: 'scene-act', kind: 'mask-recording', label: 'Acte de la scène de test', shows: 'act' }],
+    });
+    save = { ...save, tribunalV147: caseRecord.tribunalV147 };
+    for (const action of [{ type: 'open-trial', infractionId: caseRecord.infractionId }, { type: 'hear-accusation' },
+      { type: 'close-evidence' }, { type: 'close-witnesses' }, { type: 'hear-verdict' }]) {
+      const step = applyTribunalActionToSaveV147(save, action, at);
+      if (!step.result.ok) throw Error(step.result.message);
+      save = normalizeSave({ ...save, ...step.update });
+    }
+    saveRef.current = save;
+    applyMissionResult = applyRealMissionResult;
+    makeTribunalResult = (outcome = 'success', keepConduct = true) => {
+      const session = activeHuntSessionRef.current;
+      return {
+        missionId: selectedMission.id, difficultyId: 'hunter', outcome, score: 80, scans: 3, elapsedSeconds: 180,
+        completedObjectiveIds: selectedMission.objectives.filter(item => item.required || item.kind === 'extract').map(item => item.id),
+        honorEvents: keepConduct ? selectedMission.honorRules.map(rule => ({ id: 'honor-rule:' + rule.id,
+          label: rule.label, value: rule.bonus, kind: rule.condition === 'target-scanned-before-strike' ? 'scan' : 'objective' })) : [],
+        trophyQuality: outcome === 'success' ? 'elite' : null, kills: 3, secondWindUsed: false,
+        harvestEncounterRunV112: session.encounterRun, completedAt: new Date().toISOString(),
+      };
+    };
+  `, environment);
+  const values = new Map();
+  const storage = {
+    rejectBound: false, rejectReturned: false,
+    getItem: key => values.get(key) ?? null,
+    setItem(key, value) {
+      if (key === environment.SAVE_STORAGE_KEY) {
+        const outcome = JSON.parse(value).tribunalV147?.reparation?.hunt?.outcome;
+        if ((this.rejectBound && outcome === 'active') || (this.rejectReturned && outcome === 'success')) throw Error('quota');
+      }
+      values.set(key, value);
+    },
+    removeItem: key => values.delete(key),
+  };
+  environment.window = { localStorage: storage };
+  const initial = environment.durableSaveWrite(environment.save);
+  assert.ok(initial.persisted, initial.failure);
+  environment.save = initial.save; environment.saveRef.current = initial.save;
+  environment.writeSaveWithStatus = save => {
+    observations.writes++; observations.events.push('write');
+    return environment.durableSaveWrite(save);
+  };
+  const durable = () => environment.loadSaveWithStatus().save;
+  return { ...result, storage, durable };
+}
+
+test('tribunal reparation follows real departure, arrival, accepted result and durable presentation', () => {
+  const { environment, depart, arrive, finish, durable } = tribunalTransactionFixture();
+  depart();
+  const departure = durable().tribunalV147.reparation.hunt;
+  assert.equal(departure.startedAt, environment.save.planetArrivalRun.startedAt);
+  assert.equal(departure.encounterRun, environment.save.planetArrival.encounterRun);
+  assert.equal(arrive(), true);
+  finish(environment.makeTribunalResult());
+  const returned = durable();
+  assert.equal(returned.tribunalV147.reparation.hunt.missionId, MISSION_ID);
+  assert.ok(returned.tribunalV147.freeze, 'the hunter still needs to present the return');
+  const honorBeforePresentation = returned.profile.honor;
+  const presentation = environment.applyTribunalActionToSaveV147(returned, { type: 'complete-reparation' });
+  assert.ok(presentation.result.ok, presentation.result.message);
+  assert.ok(environment.persistSocialProgress(presentation.update));
+  assert.equal(durable().tribunalV147.freeze, null);
+  assert.equal(durable().profile.honor, honorBeforePresentation);
+  assert.equal(durable().missionProgress[MISSION_ID].completions, 1);
+});
+
+test('tribunal reparation departure and return remain atomic across refused writes and retry', () => {
+  const { environment, observations, storage, depart, arrive, finish, durable } = tribunalTransactionFixture();
+  storage.rejectBound = true;
+  depart();
+  assert.equal(durable().tribunalV147.reparation.hunt, null);
+  assert.equal(durable().planetArrival ?? null, null);
+  assert.equal(observations.screen, 'deck');
+  storage.rejectBound = false;
+  depart();
+  assert.equal(arrive(), true);
+  const report = environment.makeTribunalResult();
+  const runId = environment.activeHuntSessionRef.current.runId;
+  storage.rejectReturned = true;
+  finish(report);
+  assert.ok(durable().tribunalV147.reparation.hunt);
+  assert.notEqual(durable().tribunalV147.reparation.hunt?.outcome, 'success');
+  assert.equal(durable().missionProgress[MISSION_ID].attempts, 0);
+  assert.equal(environment.pendingTerminalRunRef.current, runId);
+  assert.equal(environment.save.tribunalV147.reparation.hunt.outcome, 'success', 'the pending result remains exportable');
+  storage.rejectReturned = false;
+  callback('persist', environment)(environment.save);
+  assert.equal(environment.pendingTerminalRunRef.current, null);
+  assert.equal(durable().tribunalV147.reparation.hunt.outcome, 'success');
+  assert.equal(durable().missionProgress[MISSION_ID].completions, 1);
+  finish(report);
+  assert.equal(durable().missionProgress[MISSION_ID].completions, 1);
+});
+
+test('tribunal reparation consumer preserves retreat and conduct failures without releasing the sentence', () => {
+  for (const [outcome, conduct, expected] of [['abandoned', true, 'abandoned'], ['failed', true, 'failed'], ['success', false, 'conduct-breached']]) {
+    const { environment, launch, finish, durable } = tribunalTransactionFixture();
+    launch();
+    finish(environment.makeTribunalResult(outcome, conduct), outcome === 'abandoned');
+    assert.equal(durable().tribunalV147.reparation.hunt.outcome, expected);
+    assert.ok(durable().tribunalV147.freeze);
+    assert.equal(durable().tribunalV147.verdicts.length, 1, 'no invented infraction for failure or retreat');
+    assert.equal(environment.applyTribunalActionToSaveV147(durable(), { type: 'complete-reparation' }).result.ok, false);
+    launch();
+    assert.equal(durable().tribunalV147.reparation.hunt.encounterRun, 1, 'a new departure can still repair the sentence');
+    finish(environment.makeTribunalResult());
+    assert.equal(durable().tribunalV147.reparation.hunt.outcome, 'success', 'the following successful hunt can supply the proof');
+  }
 });

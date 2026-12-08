@@ -1,0 +1,1233 @@
+{
+  "variant": {
+    "id": "ref05-gold-mask-jungle",
+    "name": "Masque doré, armure olive et grande lame",
+    "referenceId": "ref-05",
+    "description": "Masque or avec large partie buccale sombre; Dreadlocks sombres longues; Épaulières et plastron olive/or.",
+    "fullBodySrc": "/assets/user-variants/ref05-gold-mask-jungle/full.png",
+    "referenceSrc": "/assets/user-variants/ref-05.webp",
+    "bindPoints": {
+      "root": {
+        "x": 128,
+        "y": 366
+      },
+      "pelvis": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "torso": {
+        "x": 128.0,
+        "y": 177.9
+      },
+      "head": {
+        "x": 128.0,
+        "y": 88.98
+      },
+      "armBackUpper": {
+        "x": 89.05925,
+        "y": 102.66
+      },
+      "armBackLower": {
+        "x": 69.58888,
+        "y": 148.83
+      },
+      "handBack": {
+        "x": 53.65857,
+        "y": 195.0
+      },
+      "armFrontUpper": {
+        "x": 166.94075,
+        "y": 102.66
+      },
+      "armFrontLower": {
+        "x": 186.41112,
+        "y": 148.83
+      },
+      "handFront": {
+        "x": 202.34143,
+        "y": 195.0
+      },
+      "legBackUpper": {
+        "x": 106.75959,
+        "y": 195.0
+      },
+      "legBackLower": {
+        "x": 92.59932,
+        "y": 263.4
+      },
+      "footBack": {
+        "x": 85.51918,
+        "y": 342.06
+      },
+      "legFrontUpper": {
+        "x": 149.24041,
+        "y": 195.0
+      },
+      "legFrontLower": {
+        "x": 163.40068,
+        "y": 263.4
+      },
+      "footFront": {
+        "x": 170.48082,
+        "y": 342.06
+      }
+    },
+    "artStatus": "generated-unvalidated",
+    "fidelityNote": "Référence utilisateur conservée. 736 × 1309 : silhouette complète, ombres et végétation sur les membres inférieurs. Parties cachées/reconstituées : Pieds et bas des jambes partiellement masqués par végétation/rocher, Dos, mécanismes sous les gantelets. Résille/plastron et modules de cuisses contiennent une teinte de peau.; Armures de pieds non isolées ; membres inférieurs partiellement reconstruits depuis la végétation de la référence.; La lame de chasse est entière ; ses petites encoches sont réinterprétées.; QA assemblage : masque réduit, torse et ceinture remontés ; protections de jambe allongées jusqu’aux genoux.",
+    "defaultPartIds": [
+      "ref05-gold-mask-jungle-head",
+      "ref05-gold-mask-jungle-torso",
+      "ref05-gold-mask-jungle-pelvis",
+      "ref05-gold-mask-jungle-upper-arm-back",
+      "ref05-gold-mask-jungle-upper-arm-front",
+      "ref05-gold-mask-jungle-forearm-back",
+      "ref05-gold-mask-jungle-forearm-front",
+      "ref05-gold-mask-jungle-hand-back",
+      "ref05-gold-mask-jungle-hand-front",
+      "ref05-gold-mask-jungle-thigh-back",
+      "ref05-gold-mask-jungle-thigh-front",
+      "ref05-gold-mask-jungle-shin-back",
+      "ref05-gold-mask-jungle-shin-front",
+      "ref05-gold-mask-jungle-foot-back",
+      "ref05-gold-mask-jungle-foot-front",
+      "ref05-gold-mask-jungle-mask",
+      "ref05-gold-mask-jungle-dreads",
+      "ref05-gold-mask-jungle-shoulder-back",
+      "ref05-gold-mask-jungle-chest",
+      "ref05-gold-mask-jungle-shoulder-front",
+      "ref05-gold-mask-jungle-gauntlet-back",
+      "ref05-gold-mask-jungle-gauntlet-front",
+      "ref05-gold-mask-jungle-belt",
+      "ref05-gold-mask-jungle-thigh-armor-back",
+      "ref05-gold-mask-jungle-thigh-armor-front",
+      "ref05-gold-mask-jungle-greave-back",
+      "ref05-gold-mask-jungle-greave-front"
+    ],
+    "weaponEntryIds": [
+      "user-ref05-gold-mask-jungle-weapon-1",
+      "user-ref05-gold-mask-jungle-weapon-2",
+      "user-ref05-gold-mask-jungle-weapon-3"
+    ]
+  },
+  "parts": [
+    {
+      "id": "ref05-gold-mask-jungle-head",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "head",
+      "name": "Tête",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/head.png",
+      "bone": "head",
+      "z": 40,
+      "placement": {
+        "x": 84.42695,
+        "y": 24.77463,
+        "width": 88.30804,
+        "height": 77.85051
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-torso",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "torso",
+      "name": "Torse",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/torso.png",
+      "bone": "torso",
+      "z": 25,
+      "placement": {
+        "x": 75.906,
+        "y": 75.90034,
+        "width": 104.57531,
+        "height": 118.906
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-pelvis",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "pelvis",
+      "name": "Bassin",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/pelvis.png",
+      "bone": "pelvis",
+      "z": 27,
+      "placement": {
+        "x": 90.62401,
+        "y": 154.9128,
+        "width": 76.68856,
+        "height": 119.29332
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-upper-arm-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "upper-arm-back",
+      "name": "Bras arrière",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/upper-arm-back.png",
+      "bone": "armBackUpper",
+      "z": 18,
+      "placement": {
+        "x": 55.37826,
+        "y": 89.06908,
+        "width": 47.25255,
+        "height": 71.26614
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-upper-arm-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "upper-arm-front",
+      "name": "Bras avant",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/upper-arm-front.png",
+      "bone": "armFrontUpper",
+      "z": 35,
+      "placement": {
+        "x": 153.75651,
+        "y": 89.06908,
+        "width": 46.0906,
+        "height": 71.26614
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-forearm-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "forearm-back",
+      "name": "Avant-bras arrière",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/forearm-back.png",
+      "bone": "armBackLower",
+      "z": 20,
+      "placement": {
+        "x": 42.98414,
+        "y": 137.48358,
+        "width": 38.7316,
+        "height": 65.84371
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-forearm-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "forearm-front",
+      "name": "Avant-bras avant",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/forearm-front.png",
+      "bone": "armFrontLower",
+      "z": 37,
+      "placement": {
+        "x": 173.12231,
+        "y": 137.48358,
+        "width": 39.50623,
+        "height": 65.84371
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-hand-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "hand-back",
+      "name": "Main arrière",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/hand-back.png",
+      "bone": "handBack",
+      "z": 51,
+      "placement": {
+        "x": 40.27293,
+        "y": 187.06002,
+        "width": 27.88675,
+        "height": 43.37939
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-hand-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "hand-front",
+      "name": "Main avant",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/hand-front.png",
+      "bone": "handFront",
+      "z": 52,
+      "placement": {
+        "x": 186.67837,
+        "y": 187.06002,
+        "width": 28.66138,
+        "height": 42.99207
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-thigh-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "thigh-back",
+      "name": "Cuisse arrière",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/thigh-back.png",
+      "bone": "legBackUpper",
+      "z": 12,
+      "placement": {
+        "x": 81.32843,
+        "y": 178.53907,
+        "width": 32.53454,
+        "height": 99.15289
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-thigh-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "thigh-front",
+      "name": "Cuisse avant",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/thigh-front.png",
+      "bone": "legFrontUpper",
+      "z": 28,
+      "placement": {
+        "x": 142.13703,
+        "y": 178.53907,
+        "width": 32.92186,
+        "height": 99.15289
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-shin-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "shin-back",
+      "name": "Jambe arrière",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/shin-back.png",
+      "bone": "legBackLower",
+      "z": 14,
+      "placement": {
+        "x": 70.87089,
+        "y": 249.41789,
+        "width": 37.56965,
+        "height": 102.63873
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-shin-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "shin-front",
+      "name": "Jambe avant",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/shin-front.png",
+      "bone": "legFrontLower",
+      "z": 30,
+      "placement": {
+        "x": 147.94677,
+        "y": 249.41789,
+        "width": 37.18233,
+        "height": 102.63873
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-foot-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "foot-back",
+      "name": "Pied arrière",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/foot-back.png",
+      "bone": "footBack",
+      "z": 16,
+      "placement": {
+        "x": 54.60362,
+        "y": 332.69083,
+        "width": 41.44281,
+        "height": 32.53454
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-foot-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "foot-front",
+      "name": "Pied avant",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/foot-front.png",
+      "bone": "footFront",
+      "z": 32,
+      "placement": {
+        "x": 159.95357,
+        "y": 332.69083,
+        "width": 42.60476,
+        "height": 32.53454
+      },
+      "removable": false
+    },
+    {
+      "id": "ref05-gold-mask-jungle-mask",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "mask",
+      "name": "Biomask doré",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/mask.png",
+      "bone": "head",
+      "z": 70,
+      "placement": {
+        "x": 103.21952,
+        "y": 27.42,
+        "width": 49.56095,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-dreads",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "dreads",
+      "name": "Dreadlocks noires et bagues",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/dreads.png",
+      "bone": "head",
+      "z": 62,
+      "placement": {
+        "x": 81.0941,
+        "y": 25.71,
+        "width": 93.8118,
+        "height": 102.6
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-shoulder-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "shoulder-back",
+      "name": "Épaulière olive gauche image",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/shoulder-back.png",
+      "bone": "armBackUpper",
+      "z": 45,
+      "placement": {
+        "x": 60.73871,
+        "y": 88.98,
+        "width": 44.25085,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-chest",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "chest",
+      "name": "Plastron olive et résille",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/chest.png",
+      "bone": "torso",
+      "z": 44,
+      "placement": {
+        "x": 85.51918,
+        "y": 83.85,
+        "width": 84.96163,
+        "height": 87.21
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-shoulder-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "shoulder-front",
+      "name": "Épaulière olive droite image",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/shoulder-front.png",
+      "bone": "armFrontUpper",
+      "z": 46,
+      "placement": {
+        "x": 151.01044,
+        "y": 88.98,
+        "width": 44.25085,
+        "height": 54.72
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-gauntlet-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche image",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/gauntlet-back.png",
+      "bone": "armBackLower",
+      "z": 47,
+      "placement": {
+        "x": 36.14792,
+        "y": 144.89376,
+        "width": 49.18157,
+        "height": 59.17248
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-gauntlet-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "gauntlet-front",
+      "name": "Gantelet droite image",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/gauntlet-front.png",
+      "bone": "armFrontLower",
+      "z": 48,
+      "placement": {
+        "x": 170.67051,
+        "y": 144.89376,
+        "width": 49.18157,
+        "height": 59.17248
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-belt",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "belt",
+      "name": "Ceinture et pagne bordeaux",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/belt.png",
+      "bone": "pelvis",
+      "z": 53,
+      "placement": {
+        "x": 83.74915,
+        "y": 165.93,
+        "width": 88.5017,
+        "height": 92.34
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-thigh-armor-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "thigh-armor-back",
+      "name": "Bandages et résille gauche image",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/thigh-armor-back.png",
+      "bone": "legBackUpper",
+      "z": 36,
+      "placement": {
+        "x": 74.89898,
+        "y": 191.58,
+        "width": 37.17071,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-thigh-armor-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "thigh-armor-front",
+      "name": "Bandages et résille droite image",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/thigh-armor-front.png",
+      "bone": "legFrontUpper",
+      "z": 38,
+      "placement": {
+        "x": 143.93031,
+        "y": 191.58,
+        "width": 37.17071,
+        "height": 64.98
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-greave-back",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "greave-back",
+      "name": "Jambière à franges gauche image",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/greave-back.png",
+      "bone": "legBackLower",
+      "z": 39,
+      "placement": {
+        "x": 66.76895,
+        "y": 249.29345,
+        "width": 51.66074,
+        "height": 96.61311
+      },
+      "removable": true
+    },
+    {
+      "id": "ref05-gold-mask-jungle-greave-front",
+      "variantId": "ref05-gold-mask-jungle",
+      "slot": "greave-front",
+      "name": "Jambière à franges droite image",
+      "src": "/assets/user-variants/ref05-gold-mask-jungle/greave-front.png",
+      "bone": "legFrontLower",
+      "z": 41,
+      "placement": {
+        "x": 137.57031,
+        "y": 249.29345,
+        "width": 51.66074,
+        "height": 96.61311
+      },
+      "removable": true
+    }
+  ],
+  "weapons": [
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-1",
+      "label": "Grande lame de chasse · Masque doré, armure olive et grande lame",
+      "family": "sword",
+      "character": "Masque doré, armure olive et grande lame",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref05-gold-mask-jungle-weapon-1",
+      "visuals": [
+        {
+          "assetId": "user-ref05-gold-mask-jungle-weapon-1",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3bee4aeca8726146aabc30c61e11ddcd.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-2",
+      "label": "Lame de poignet haute · Masque doré, armure olive et grande lame",
+      "family": "wristblades",
+      "character": "Masque doré, armure olive et grande lame",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref05-gold-mask-jungle-weapon-2",
+      "visuals": [
+        {
+          "assetId": "user-ref05-gold-mask-jungle-weapon-2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3bee4aeca8726146aabc30c61e11ddcd.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-3",
+      "label": "Lame de poignet basse · Masque doré, armure olive et grande lame",
+      "family": "wristblades",
+      "character": "Masque doré, armure olive et grande lame",
+      "binding": {
+        "kind": "weapon",
+        "id": "wristblades"
+      },
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "defaultAssetId": "user-ref05-gold-mask-jungle-weapon-3",
+      "visuals": [
+        {
+          "assetId": "user-ref05-gold-mask-jungle-weapon-3",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Adaptation de la référence utilisateur 3bee4aeca8726146aabc30c61e11ddcd.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    }
+  ],
+  "weaponAssets": [
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-1",
+      "src": "/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-1.png",
+      "width": 820,
+      "height": 96,
+      "bounds": {
+        "x": 0,
+        "y": 1,
+        "width": 819,
+        "height": 94
+      },
+      "pivot": {
+        "x": 746.2,
+        "y": 49.92
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "e6b5b2df2b96d3803286aaf4bca9325ea3c3f43e952689649f31c79599e26a98",
+      "bytes": 125173,
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-2",
+      "src": "/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png",
+      "width": 299,
+      "height": 37,
+      "bounds": {
+        "x": 1,
+        "y": 1,
+        "width": 297,
+        "height": 35
+      },
+      "pivot": {
+        "x": 275.08,
+        "y": 18.5
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 83,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "71e68c25880e797eb36f16cfe48e80232b384813c6966acf8a0b6357791d8860",
+      "bytes": 14914,
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "user-ref05-gold-mask-jungle-weapon-3",
+      "src": "/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png",
+      "width": 299,
+      "height": 36,
+      "bounds": {
+        "x": 2,
+        "y": 1,
+        "width": 296,
+        "height": 34
+      },
+      "pivot": {
+        "x": 275.08,
+        "y": 18.0
+      },
+      "pivotStatus": "source-kit-grip-working-registration",
+      "registration": {
+        "anchor": "wrist-blades",
+        "rigPivot": {
+          "x": 193,
+          "y": 185
+        },
+        "longSideRigPx": 83,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "40e88c2fe41d28b41d14a7067c92b2dd4e27bbfe9ac4e5fcd68cd0733d649a0e",
+      "bytes": 15178,
+      "referenceIds": [
+        "ref-05"
+      ],
+      "sourceUrls": [],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    }
+  ],
+  "verification": {
+    "id": "ref05-gold-mask-jungle",
+    "sourceKitSha256": "3e22e02d21d4c11827ac2eed351e9d34d9ae9adc11a495df72f75b5f7900930e",
+    "equipmentSources": {},
+    "fullCrop": [
+      43,
+      11,
+      452,
+      886
+    ],
+    "bodyCrop": [
+      525,
+      14,
+      457,
+      883
+    ],
+    "sourceBodySize": [
+      457,
+      883
+    ],
+    "bodyPartCount": 15,
+    "bodyReconstructionMaxRGBAError": 0,
+    "gearCount": 12,
+    "weaponCount": 3,
+    "assets": [
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/head.png",
+        "width": 228,
+        "height": 201,
+        "sha256": "34916333ee9484b4ff75cba101e58767feab28a0f522fb58c30c6684aa20626c",
+        "bytes": 57608,
+        "visiblePixels": 19164,
+        "transparentPixels": 26664,
+        "bounds": [
+          0,
+          0,
+          228,
+          201
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/torso.png",
+        "width": 270,
+        "height": 307,
+        "sha256": "5594e7f3d86473f1f85c63359809e0ff92140add1a10963bbbcb737f098267f8",
+        "bytes": 134770,
+        "visiblePixels": 48703,
+        "transparentPixels": 34187,
+        "bounds": [
+          0,
+          0,
+          270,
+          307
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/pelvis.png",
+        "width": 198,
+        "height": 308,
+        "sha256": "84f02e517d6f76f9d5b843764d2287b78357e1acc87b5029711854f0676e754d",
+        "bytes": 79195,
+        "visiblePixels": 29281,
+        "transparentPixels": 31703,
+        "bounds": [
+          0,
+          0,
+          198,
+          308
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/upper-arm-back.png",
+        "width": 122,
+        "height": 184,
+        "sha256": "601674cadda41fdc49d3640356004b32c95e7521a5210c0960bd7a6521b711d8",
+        "bytes": 30226,
+        "visiblePixels": 10100,
+        "transparentPixels": 12348,
+        "bounds": [
+          0,
+          0,
+          122,
+          184
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/upper-arm-front.png",
+        "width": 119,
+        "height": 184,
+        "sha256": "5d4fe9c6053069a9b493b9a9aa8e1fa73c384786b95d41800a5eb77fe8041300",
+        "bytes": 30389,
+        "visiblePixels": 9965,
+        "transparentPixels": 11931,
+        "bounds": [
+          0,
+          0,
+          119,
+          184
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/forearm-back.png",
+        "width": 100,
+        "height": 170,
+        "sha256": "67d39efacf2257b89eb7d5df4246a58f862a9a8579641c87e7eff24c9abe9ef4",
+        "bytes": 26964,
+        "visiblePixels": 8840,
+        "transparentPixels": 8160,
+        "bounds": [
+          0,
+          0,
+          100,
+          170
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/forearm-front.png",
+        "width": 102,
+        "height": 170,
+        "sha256": "a912ff82eac9c0ae4eacd218fe0448e8187690fa1177bb13b0991b4bbe10bb83",
+        "bytes": 27232,
+        "visiblePixels": 8814,
+        "transparentPixels": 8526,
+        "bounds": [
+          0,
+          0,
+          102,
+          170
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/hand-back.png",
+        "width": 72,
+        "height": 112,
+        "sha256": "35bef34bb7bfc8ed4263bcb81cad5e373f2f69793e9c42adc5ea226f4b0f9a8e",
+        "bytes": 14841,
+        "visiblePixels": 4482,
+        "transparentPixels": 3582,
+        "bounds": [
+          0,
+          0,
+          72,
+          112
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/hand-front.png",
+        "width": 74,
+        "height": 111,
+        "sha256": "52d1b40a031244fe453e32c4b292282bb0542b484736dacc4db71bd85ebac584",
+        "bytes": 14573,
+        "visiblePixels": 4429,
+        "transparentPixels": 3785,
+        "bounds": [
+          0,
+          0,
+          74,
+          111
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/thigh-back.png",
+        "width": 84,
+        "height": 256,
+        "sha256": "11167c515f59f882218aabf771136cbf45a5f43b06e6bab520402b76bf926b7e",
+        "bytes": 45790,
+        "visiblePixels": 16196,
+        "transparentPixels": 5308,
+        "bounds": [
+          0,
+          0,
+          84,
+          256
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/thigh-front.png",
+        "width": 85,
+        "height": 256,
+        "sha256": "7547f17cb0dc154084640f4149696503d165ce96730b9e2db752d80aa889561b",
+        "bytes": 47702,
+        "visiblePixels": 16810,
+        "transparentPixels": 4950,
+        "bounds": [
+          0,
+          0,
+          85,
+          256
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/shin-back.png",
+        "width": 97,
+        "height": 265,
+        "sha256": "ea8f647532cca4791e5e7f4aa53a179c628b40f323337b4df9120b844542baf2",
+        "bytes": 44638,
+        "visiblePixels": 15262,
+        "transparentPixels": 10443,
+        "bounds": [
+          0,
+          0,
+          97,
+          265
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/shin-front.png",
+        "width": 96,
+        "height": 265,
+        "sha256": "5120f3a1fb2c061d54faf9c631479caca3c264322b1779bbafdc8f2b0f3e7e91",
+        "bytes": 45589,
+        "visiblePixels": 15427,
+        "transparentPixels": 10013,
+        "bounds": [
+          0,
+          0,
+          96,
+          265
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/foot-back.png",
+        "width": 107,
+        "height": 84,
+        "sha256": "4802338e7956deab1229f3ee5f7c0d796cca2075d69408cfd7f900d2fdb1b18b",
+        "bytes": 17749,
+        "visiblePixels": 5758,
+        "transparentPixels": 3230,
+        "bounds": [
+          0,
+          0,
+          107,
+          84
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/foot-front.png",
+        "width": 110,
+        "height": 84,
+        "sha256": "a7179ac9a49be32167b1ddcda3e2a7718b479fdded54d8157c55f56f0fb5e858",
+        "bytes": 18362,
+        "visiblePixels": 5902,
+        "transparentPixels": 3338,
+        "bounds": [
+          0,
+          0,
+          110,
+          84
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/mask.png",
+        "width": 135,
+        "height": 167,
+        "sha256": "83e57ab49db1530a9e1bd1b0a483391bbff248ea6876eba0571e379144c6a941",
+        "bytes": 50762,
+        "visiblePixels": 17691,
+        "transparentPixels": 4854,
+        "bounds": [
+          0,
+          0,
+          135,
+          167
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/dreads.png",
+        "width": 212,
+        "height": 195,
+        "sha256": "c42374ddfb3b979f2e95c60c348749c1bc407e04d9e65a4b00aac60158042aea",
+        "bytes": 64924,
+        "visiblePixels": 23677,
+        "transparentPixels": 17663,
+        "bounds": [
+          0,
+          0,
+          212,
+          195
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/shoulder-back.png",
+        "width": 125,
+        "height": 128,
+        "sha256": "a1edae1e0bba85def1b7b6e92f09f692ad3014a103bead23100dd16e0bc4a354",
+        "bytes": 29848,
+        "visiblePixels": 9959,
+        "transparentPixels": 6041,
+        "bounds": [
+          0,
+          0,
+          125,
+          128
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/chest.png",
+        "width": 198,
+        "height": 215,
+        "sha256": "a94e83493b432c3cb6004a6534d87b5b816b161a464187579f09b6923e536689",
+        "bytes": 97883,
+        "visiblePixels": 34134,
+        "transparentPixels": 8436,
+        "bounds": [
+          0,
+          0,
+          198,
+          215
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/shoulder-front.png",
+        "width": 142,
+        "height": 122,
+        "sha256": "efd4d01c3c7ac93ab5b0e6f8196ae319d9133db9f2b04d524df58fb73982c88e",
+        "bytes": 32388,
+        "visiblePixels": 11028,
+        "transparentPixels": 6296,
+        "bounds": [
+          0,
+          0,
+          142,
+          122
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/gauntlet-back.png",
+        "width": 124,
+        "height": 159,
+        "sha256": "93820d5f205734611d104ef6071eea1a74ecfd2554024fffac1333876517a842",
+        "bytes": 29344,
+        "visiblePixels": 9457,
+        "transparentPixels": 10259,
+        "bounds": [
+          8,
+          9,
+          113,
+          146
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/gauntlet-front.png",
+        "width": 127,
+        "height": 159,
+        "sha256": "2507142637e84b53b729e3c22217b99e707a48711f48aba9b9de2c11516cd893",
+        "bytes": 30387,
+        "visiblePixels": 9674,
+        "transparentPixels": 10519,
+        "bounds": [
+          12,
+          8,
+          120,
+          146
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/belt.png",
+        "width": 212,
+        "height": 279,
+        "sha256": "28f9dcbe32a15255b6ff814fa08ae26338cc3fadec2d0e546cbd4de8ef5d4503",
+        "bytes": 79228,
+        "visiblePixels": 30815,
+        "transparentPixels": 28333,
+        "bounds": [
+          0,
+          0,
+          212,
+          279
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/thigh-armor-back.png",
+        "width": 96,
+        "height": 157,
+        "sha256": "26365a011f6877aa6067e92ebc3083354bd12bfcddfdc41aa02aeaefdd588f56",
+        "bytes": 36037,
+        "visiblePixels": 12236,
+        "transparentPixels": 2836,
+        "bounds": [
+          0,
+          0,
+          96,
+          157
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/thigh-armor-front.png",
+        "width": 97,
+        "height": 156,
+        "sha256": "2f332668a9281757d0d630e9221207b907572b5c3cc877a6bc56f4118e6335d1",
+        "bytes": 35577,
+        "visiblePixels": 12153,
+        "transparentPixels": 2979,
+        "bounds": [
+          0,
+          0,
+          97,
+          156
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/greave-back.png",
+        "width": 155,
+        "height": 227,
+        "sha256": "3f62ef42305943c149286f2627662e0f3891281aeee539161aa9802c1cacaf73",
+        "bytes": 50935,
+        "visiblePixels": 19453,
+        "transparentPixels": 15732,
+        "bounds": [
+          15,
+          4,
+          146,
+          220
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/greave-front.png",
+        "width": 151,
+        "height": 225,
+        "sha256": "6cdccb7c2b01a1bc2d6eb30da07abe222e28c8aa7355614b8c6b76a1e12162f6",
+        "bytes": 51584,
+        "visiblePixels": 19462,
+        "transparentPixels": 14513,
+        "bounds": [
+          9,
+          3,
+          136,
+          220
+        ]
+      },
+      {
+        "path": "public/assets/user-variants/ref05-gold-mask-jungle/full.png",
+        "width": 1024,
+        "height": 1536,
+        "sha256": "e9680ebf618ccca0ce0bd9ef4dc2623222470327a0e526a6bfe625f92e037492",
+        "bytes": 1292926,
+        "visiblePixels": 531769,
+        "transparentPixels": 1041095,
+        "bounds": [
+          154,
+          99,
+          871,
+          1461
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-1.png",
+        "width": 820,
+        "height": 96,
+        "sha256": "e6b5b2df2b96d3803286aaf4bca9325ea3c3f43e952689649f31c79599e26a98",
+        "bytes": 125173,
+        "visiblePixels": 45209,
+        "transparentPixels": 33511,
+        "bounds": [
+          0,
+          0,
+          820,
+          96
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-2.png",
+        "width": 299,
+        "height": 37,
+        "sha256": "71e68c25880e797eb36f16cfe48e80232b384813c6966acf8a0b6357791d8860",
+        "bytes": 14914,
+        "visiblePixels": 5317,
+        "transparentPixels": 5746,
+        "bounds": [
+          0,
+          0,
+          299,
+          37
+        ]
+      },
+      {
+        "path": "public/assets/produced-arsenal/user-ref05-gold-mask-jungle-weapon-3.png",
+        "width": 299,
+        "height": 36,
+        "sha256": "40e88c2fe41d28b41d14a7067c92b2dd4e27bbfe9ac4e5fcd68cd0733d649a0e",
+        "bytes": 15178,
+        "visiblePixels": 5467,
+        "transparentPixels": 5297,
+        "bounds": [
+          0,
+          0,
+          299,
+          36
+        ]
+      }
+    ],
+    "artStatus": "generated-unvalidated",
+    "canonicalFidelity": "not-certified-1-to-1"
+  }
+}

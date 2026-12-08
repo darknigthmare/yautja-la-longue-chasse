@@ -2,16 +2,27 @@
  * Terrain columns are merged per 32 × 32 tile zone; trees, bushes and crates are instanced.
  * Every world material shares the cut-away of islesCameraV1.cutawayHidesV1, in GLSL. */
 import {
-  AnimationMixer, Box3, LoopRepeat, type AnimationAction, type AnimationClip,
+  AnimationMixer, Box3, LoopRepeat, type AnimationAction, type AnimationClip, type Texture,
   AmbientLight, BoxGeometry, BufferGeometry, Color, ConeGeometry, CylinderGeometry, DirectionalLight, DodecahedronGeometry,
   Float32BufferAttribute, Group, HemisphereLight, InstancedMesh, Material, Matrix4, Mesh, MeshBasicMaterial, MeshLambertMaterial,
-  Object3D, OrthographicCamera, PCFSoftShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
-  BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry,
+  Object3D, OrthographicCamera, PCFShadowMap, PlaneGeometry, Quaternion, Scene, Vector3, WebGLRenderer,
+  BackSide, DoubleSide, DataTexture, RGBAFormat, Fog, PointLight, AdditiveBlending, OctahedronGeometry, CanvasTexture, SRGBColorSpace, LinearFilter, WebGLRenderTarget, Vector2,
 } from "three";
 import {GLTFLoader, type GLTF} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {clone as cloneSkinned} from "three/examples/jsm/utils/SkeletonUtils.js";
 import {BODY_ABOVE_CHEST_V1, BODY_BELOW_CHEST_V1, type IslesCameraTuningV1} from "./islesCameraV1";
 import {heightAtV1, isShrubKindV1, isTreeKindV1, kindAtV1, type IslesMapV1, type IslesTileKindV1} from "./islesMapV1";
+import { type VisionMode, type VisionSignature } from "../visionMaterials";
+import { ISLES_VISION_INDEX_V268, islesEntityVisionSignatureV268, islesTileVisionSignatureV268, islesTerrainVisionColorsV268, islesVisionPaletteV268 } from "./islesVisionV268";
+import type { ModularHunterCanvasFrame, createModularHunterCanvasRenderer } from "../HuntCanvas";
+import type { IslesHunterLoadoutV268 } from "./islesHunterLoadoutV268";
+import {createIslesNativePoolV269} from "./islesNativePoolV269";
+
+export type IslesNativeHunterKitV269 = Pick<IslesHunterLoadoutV268,"appearance"|"loadout"> & Partial<Pick<IslesHunterLoadoutV268,"gauntletVariantId"|"heavyWearV146">>;
+import { sampleYautjaCloakV267, normalizeYautjaEffectsPreferences, yautjaCloakStyleForMaskV267, type YautjaCloakStyleV267, type YautjaCloakRupture } from "../biomaskStealthEffectsV267";
+import {houndCatalogueEntryV147,FIELD_HOUND_SPRITE_V147} from "../systems/houndKennelV147";
+import {renderAnimalAppearance} from "../animalAppearanceCanvas";
+import type {AnimalAppearance} from "../systems/animalAppearance";
 import undergroundLook from "../data/islesUndergroundLookV1.json";
 import ambientJson from "../data/islesAmbientV1.json";
 import {islesZoneLodV1, type IslesLodRulesV1} from "./islesAmbientV1";
@@ -25,7 +36,7 @@ export const ISLES_ZONE_TILES_V1 = 32;
 /** Something drawn on the map this frame. */
 export interface IslesViewEntityV1 {
   id: string;
-  kind: "yautja" | "human" | "prey" | "plane" | "piece" | "beacon" | "npc" | "animal" | "decor" | "marker" | "vehicle";
+  kind: "yautja" | "human" | "prey" | "plane" | "piece" | "beacon" | "npc" | "animal" | "decor" | "marker" | "vehicle" | "projectile";
   /** Length, width and height in metres of a vehicle (its simple volume until a model loads). */
   size?: [number, number, number];
   /** Runtime model id (app/game/data/islesModelsV1.json); the simple volume stands in until it loads. */
@@ -40,6 +51,19 @@ export interface IslesViewEntityV1 {
   /** Body colour for a human role. */
   color?: string;
   downed?: boolean;
+  alive?: boolean;
+  deadFor?: number;
+  heat?: number;
+  signature?: VisionSignature;
+  hunterFrame?: ModularHunterCanvasFrame;
+  hunterKit?:IslesNativeHunterKitV269;
+  /** Stable transport session/revision, never a URL or an asset chosen by the observer. */
+  hunterKitKey?:string;
+  houndKit?:{catalogueId:string|null;appearance?:AnimalAppearance};
+  cloakProfile?: YautjaCloakStyleV267;
+  cloakChangedAt?: number;
+  cloakFromAmount?: number;
+  cloakRupture?: YautjaCloakRupture;
   surrendered?: boolean;
   /** 0..1, used to fade out the dead and the far. */
   opacity?: number;
@@ -54,6 +78,8 @@ export interface IslesViewStateV1 {
   zoomHalfHeight: number;
   entities: IslesViewEntityV1[];
   thermal: boolean;
+  /** Preferred shared spectral mode; thermal remains a compatibility input for old fixtures. */
+  vision?: VisionMode;
   /** Night lowers the light (the reverse hunt draws day or night at the start). */
   night?: boolean;
   /** 0 day … 1 night, with the twilights (islesAmbientV1.islesNightFactorV1); `night` alone stands for 0 or 1. */
@@ -135,9 +161,10 @@ export interface IslesSceneV1 {
   resize(width: number, height: number, pixelRatio: number): void;
   /** Screen position (CSS pixels) of a world point after the last render. */
   project(x: number, y: number, z: number): {x: number; y: number; visible: boolean};
-  stats(): {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number;
-    /** Zones built far (merged terrain, crowns only), triangles of everything loaded and of the last frame drawn. */
-    lodZones: number; loadedTriangles: number; renderTriangles: number; nightLights: number};
+  modelDimensions(modelId:string):{width:number;height:number;length:number}|null;
+  stats(): {zones: number; terrainTriangles: number; instances: number; drawCalls: number; modelsReady: number; lodZones: number; loadedTriangles: number; renderTriangles: number; nightLights: number; hunterReady: boolean; hunterMissing: number; nativeSupportReady:number; nativeSupportMissing:number; houndReady:boolean; nativeRemoteReady:number; nativeRemoteMissing:number; nativePool:ReturnType<ReturnType<typeof createIslesNativePoolV269>["stats"]>};
+  hunterVisuals(): {id:string;key:string|null;native:boolean;pose:string|null;maskWorn:boolean|null;maskFlashAt:number|null;cloaked:number;missing:number;aiming:boolean;facing:number;leapRig:boolean}[];
+  nativeHunterCapture(id:string):string|null;
   /** Turns the cut-away off (browser QA compares both renders). */
   setCutaway(enabled: boolean): void;
   /** Turns the distant level of detail off (browser QA measures both). */
@@ -195,7 +222,7 @@ function createCutawayUniforms(): Uniforms {
     uIslesUp: {value: new Vector3(0, 0, -1)},
     uIslesCut: {value: [2.6, 0.35, 0.25, 1]},
     uIslesPitch: {value: [Math.sin(0.61), Math.cos(0.61)]},
-    uIslesThermal: {value: 0},
+    uIslesVision: {value: 0},
     uIslesCanopy: {value: [0, 0]},
     // Below or inside: on (x), cut plane (y), self-light of the lava (z), surface hidden north of this z in metres (w, 0: none);
     // colour of the cut tops.
@@ -230,7 +257,7 @@ float islesAccent(vec3 w, float wall) {
 
 const CUT_DECLARATIONS = `
 uniform vec3 uIslesFeet; uniform vec3 uIslesToCam; uniform vec3 uIslesRight; uniform vec3 uIslesUp;
-uniform vec4 uIslesCut; uniform vec2 uIslesPitch; uniform float uIslesThermal; uniform vec2 uIslesCanopy;
+uniform vec4 uIslesCut; uniform vec2 uIslesPitch; uniform float uIslesVision; uniform vec3 uIslesVisionPalette[6]; uniform vec2 uIslesCanopy;
 uniform vec4 uIslesUnder; uniform vec3 uIslesUnderCap;
 varying vec3 vIslesWorld; varying float vIslesCapTop;
 bool islesHidden() {
@@ -249,11 +276,23 @@ bool islesHidden() {
 /** Adds the cut-away (dithered) to decor, and the thermal tint: cold decor, hot bodies. Bodies (hot) are never cut.
  * Below or inside (uIslesUnder.x), cut decor is also flattened at the plane uIslesUnder.y, its tops there in the cap colour;
  * the `terrain` material also reads the islesGlow attribute of the zone geometry (lava lights itself). */
-function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = false, cut = !hot, canopy = false, terrain = false): T {
+function setIslesMaterialSignature(material: Material, signature: VisionSignature) {
+  const key = JSON.stringify(signature);
+  if (material.userData.islesSignatureKey === key) return;
+  material.userData.islesSignatureKey = key;
+  const palette = islesVisionPaletteV268(signature).map(rgb => new Vector3(rgb[0], rgb[1], rgb[2]));
+  const uniform = material.userData.islesPalette as {value: Vector3[]} | undefined;
+  if (uniform) uniform.value = palette;
+  else material.userData.islesPalette = {value: palette};
+}
+
+function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = false, cut = !hot, canopy = false, terrain = false,
+  signature: VisionSignature = {material: hot ? "human" : "mineral"}, nativePalette = false): T {
+  setIslesMaterialSignature(material, signature);
   material.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, uniforms);
+    Object.assign(shader.uniforms, uniforms, {uIslesVisionPalette: material.userData.islesPalette});
     shader.vertexShader = "varying vec3 vIslesWorld; varying float vIslesCapTop; uniform vec4 uIslesUnder;\n"
-      + (terrain ? "attribute float islesGlow; varying float vIslesGlow;\n" : "")
+      + (terrain ? "attribute float islesGlow; varying float vIslesGlow; attribute vec3 islesThermal; attribute vec3 islesElectro; attribute vec3 islesPredtech; varying vec3 vIslesThermal; varying vec3 vIslesElectro; varying vec3 vIslesPredtech;\n" : "")
       + shader.vertexShader.replace("#include <project_vertex>", `#include <project_vertex>
 #ifdef USE_INSTANCING
   vIslesWorld = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;
@@ -270,8 +309,8 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
     vIslesWorld.y = uIslesUnder.y;
     mvPosition = viewMatrix * vec4(vIslesWorld, 1.0);
     gl_Position = projectionMatrix * mvPosition;
-  }` : "") + (terrain ? "\n  vIslesGlow = islesGlow;" : ""));
-    shader.fragmentShader = CUT_DECLARATIONS + (terrain ? "varying float vIslesGlow;\n" + ACCENT_DECLARATIONS : "") + shader.fragmentShader
+  }` : "") + (terrain ? "\n  vIslesGlow = islesGlow; vIslesThermal = islesThermal; vIslesElectro = islesElectro; vIslesPredtech = islesPredtech;" : ""));
+    shader.fragmentShader = CUT_DECLARATIONS + (terrain ? "varying float vIslesGlow; varying vec3 vIslesThermal; varying vec3 vIslesElectro; varying vec3 vIslesPredtech;\n" + ACCENT_DECLARATIONS : "") + shader.fragmentShader
       .replace("void main() {", cut ? `void main() {
   if (uIslesUnder.x > 0.5 && vIslesWorld.z < uIslesUnder.w) discard;
   if (islesHidden()) { vec2 cell = mod(floor(gl_FragCoord.xy), 2.0); if (cell.x + cell.y > 0.5) discard; }` + (canopy ? `
@@ -280,12 +319,20 @@ function withCutaway<T extends Material>(material: T, uniforms: Uniforms, hot = 
   }` : "") : "void main() {")
       .replace("#include <tonemapping_fragment>", (terrain ? "gl_FragColor.rgb = mix(gl_FragColor.rgb, diffuseColor.rgb, clamp(vIslesGlow * uIslesUnder.z, 0.0, 1.0));\n" : "")
         + (cut ? "if (uIslesUnder.x > 0.5 && vIslesCapTop > 0.5) gl_FragColor.rgb = uIslesUnderCap;\n" : "")
-        // The accent lights itself after the cap: seams and spots stay visible on the dark cut tops.
-        + (terrain ? "if (uIslesUnder.x > 0.5 && uIslesAccent.w > 0.5) gl_FragColor.rgb += uIslesAccent.xyz * islesAccent(vIslesWorld, max(vIslesCapTop, step(uIslesFeet.y + 0.8, vIslesWorld.y)));\n" : "") + (hot
-        ? "gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.0, 0.55 + 0.4 * gl_FragColor.g, 0.12), uIslesThermal);\n#include <tonemapping_fragment>"
-        : "gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(0.04, 0.09, 0.32) + gl_FragColor.rgb * vec3(0.05, 0.15, 0.35), uIslesThermal);\n#include <tonemapping_fragment>"));
+        // Preserve the authored underground accent before applying the shared vision response.
+        + (terrain ? "if (uIslesUnder.x > 0.5 && uIslesAccent.w > 0.5) gl_FragColor.rgb += uIslesAccent.xyz * islesAccent(vIslesWorld, max(vIslesCapTop, step(uIslesFeet.y + 0.8, vIslesWorld.y)));\n" : "") + (terrain ? `
+if (uIslesVision > 0.5) {
+  float textureLight = clamp(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
+  vec3 response = uIslesVision < 1.5 ? vIslesThermal : uIslesVision < 2.5 ? vIslesElectro : vIslesPredtech;
+  gl_FragColor.rgb = response * (0.82 + textureLight * 0.28);
+}` : nativePalette ? "" : `
+if (uIslesVision > 0.5) {
+  float textureLight = clamp(dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.0);
+  int band = uIslesVision < 1.5 ? 0 : uIslesVision < 2.5 ? 2 : 4;
+  gl_FragColor.rgb = mix(uIslesVisionPalette[band], uIslesVisionPalette[band + 1], textureLight);
+}`) + "\n#include <tonemapping_fragment>");
   };
-  material.customProgramCacheKey = () => (hot ? "isles-hot" : "isles-cold") + (cut ? "-cut" : "") + (canopy ? "-canopy" : "") + (terrain ? "-terrain" : "");
+  material.customProgramCacheKey = () => (hot ? "isles-hot" : "isles-cold") + (cut ? "-cut" : "") + (canopy ? "-canopy" : "") + (terrain ? "-terrain" : "") + (nativePalette ? "-native-palette" : "");
   return material;
 }
 
@@ -310,9 +357,11 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
   // step > 1 (a far zone): step × step tiles merge into one column, the top of the highest and its kind.
   const t = map.tileMeters * step;
   const positions: number[] = [], normals: number[] = [], colors: number[] = [], glows: number[] = [];
+  const thermal: number[] = [], electro: number[] = [], predtech: number[] = [];
+  let spectral = islesTerrainVisionColorsV268("grass");
   const color = new Color();
   const quad = (a: number[], b: number[], c: number[], d: number[], n: number[], shade: number, glow = 0) => {
-    for (const p of [a, b, c, a, c, d]) { positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]); colors.push(color.r * shade, color.g * shade, color.b * shade); glows.push(glow); }
+    for (const p of [a, b, c, a, c, d]) { positions.push(p[0], p[1], p[2]); normals.push(n[0], n[1], n[2]); colors.push(color.r * shade, color.g * shade, color.b * shade); glows.push(glow); thermal.push(...spectral[0]); electro.push(...spectral[1]); predtech.push(...spectral[2]); }
   };
   const groundOf = (tx: number, tz: number) => {
     if (step === 1) return groundOfV1(map, tx, tz);
@@ -329,15 +378,18 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
     for (let tx = x0; tx < Math.min(map.width, x0 + ISLES_ZONE_TILES_V1); tx += step) {
       const {kind: groundKind, top} = groundOf(tx, tz);
       color.set(KIND_COLORS[groundKind]);
+      spectral = islesTerrainVisionColorsV268(groundKind);
       const jitter = 0.92 + hash(tx, tz) * 0.12;
       const x = tx * map.tileMeters, z = tz * map.tileMeters;
       quad([x, top, z], [x, top, z + t], [x + t, top, z + t], [x + t, top, z], [0, 1, 0], jitter, groundKind === "lava" ? 1 : 0);
       if (top > 0.6 && step === 1) {
         // Ground inside a tall column, seen only through the cut-away.
         const inner = color.clone();
-        color.set(KIND_COLORS[map.sample ? "road" : map.id.includes("verdant") ? "jungle" : "grass"]);
+        const innerSpectral=spectral;
+        const innerKind=map.sample ? "road" : map.id.includes("verdant") ? "jungle" : "grass";
+        color.set(KIND_COLORS[innerKind]);spectral=islesTerrainVisionColorsV268(innerKind);
         quad([x, 0.01, z], [x, 0.01, z + t], [x + t, 0.01, z + t], [x + t, 0.01, z], [0, 1, 0], jitter * 0.7);
-        color.copy(inner);
+        color.copy(inner);spectral=innerSpectral;
       }
       const sides: [number, number, number[], (bottom: number) => number[][]][] = [
         [1, 0, [1, 0, 0], b => [[x + t, top, z + t], [x + t, b, z + t], [x + t, b, z], [x + t, top, z]]],
@@ -361,18 +413,21 @@ function buildZoneGeometry(map: IslesMapV1, x0: number, z0: number, step = 1): B
   geometry.setAttribute("color", new Float32BufferAttribute(colors, 3));
   // Lava tops light themselves below and inside (uIslesUnder.z); unused on the surface.
   geometry.setAttribute("islesGlow", new Float32BufferAttribute(glows, 1));
+  geometry.setAttribute("islesThermal", new Float32BufferAttribute(thermal, 3));
+  geometry.setAttribute("islesElectro", new Float32BufferAttribute(electro, 3));
+  geometry.setAttribute("islesPredtech", new Float32BufferAttribute(predtech, 3));
   geometry.computeBoundingSphere();
   return geometry;
 }
 
-function lambert(color: string, uniforms: Uniforms, hot = false): MeshLambertMaterial {
-  return withCutaway(new MeshLambertMaterial({color}), uniforms, hot);
+function lambert(color: string, uniforms: Uniforms, hot = false, signature?: VisionSignature): MeshLambertMaterial {
+  return withCutaway(new MeshLambertMaterial({color}), uniforms, hot, !hot, false, false, signature);
 }
 
 /** Simple-volume hunter: legs, torso, head, biomask, dreadlocks, shoulder cannon. */
 function buildHunter(uniforms: Uniforms, tint: string): {group: Group; body: Mesh[]; outline: Group} {
   const group = new Group();
-  const skin = lambert("#68714a", uniforms, true), armour = lambert(tint, uniforms, true), mask = lambert("#c9c6b6", uniforms, true);
+  const skin = lambert("#68714a", uniforms, true, {material: "yautja"}), armour = lambert(tint, uniforms, true, {material: "yautja", heat: 0.5}), mask = lambert("#c9c6b6", uniforms, true, {material: "yautja", heat: 0.35});
   const dark = lambert("#2b2a24", uniforms, true);
   const parts: [BufferGeometry, MeshLambertMaterial, number, number, number][] = [
     [new BoxGeometry(0.26, 0.95, 0.3), skin, -0.17, 0.48, 0], [new BoxGeometry(0.26, 0.95, 0.3), skin, 0.17, 0.48, 0],
@@ -445,13 +500,21 @@ export interface IslesModelSpecV1 { url: string; height?: number; length?: numbe
 /** Options of the scene: zone streaming radius (in zones of 32 tiles) and runtime models. `undergroundStartTz`: first tile row
  * of the band of places below and inside (islesArchipelagoGenV1 `surfaceDepth`); with it, the surface north of the band is
  * not drawn while `underground` is set (a place near the top of its slot would show the sea through the dark). */
-export interface IslesSceneOptionsV1 { streamRadius?: number; models?: Record<string, IslesModelSpecV1>; undergroundStartTz?: number }
+export interface IslesSceneOptionsV1 {
+  streamRadius?: number;
+  models?: Record<string, IslesModelSpecV1>;
+  undergroundStartTz?: number;
+  hunter?: IslesHunterLoadoutV268;
+  reducedMotion?:boolean;
+  /** The UI supplies the asynchronous native painter; this Three module never loads a React game. */
+  loadHunterRenderer?: (kit?:IslesNativeHunterKitV269) => ReturnType<typeof createModularHunterCanvasRenderer>;
+}
 
 /** Creates the scene for a map on a canvas. */
 export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, camera: IslesCameraTuningV1, options: IslesSceneOptionsV1 = {}): IslesSceneV1 {
   const renderer = new WebGLRenderer({canvas, antialias: true, preserveDrawingBuffer: true});
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = PCFSoftShadowMap;
+  renderer.shadowMap.type = PCFShadowMap;
   renderer.setClearColor("#1d3a40");
   const scene = new Scene();
   const uniforms = createCutawayUniforms();
@@ -472,7 +535,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   let glowAt: ReturnType<typeof islesLavaGlowV1> = null;
 
   const t = map.tileMeters, width = map.width * t, depth = map.depth * t;
-  const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}));
+  const sea = new Mesh(new PlaneGeometry(Math.min(width, 1200) + 400, Math.min(depth, 1200) + 400), withCutaway(new MeshLambertMaterial({color: "#2a6f86", transparent: true, opacity: 0.72}), uniforms, false, false, false, false, {material: "water"}));
   sea.rotation.x = -Math.PI / 2; sea.position.set(width / 2, -0.06, depth / 2); sea.receiveShadow = true;
   scene.add(sea);
 
@@ -480,15 +543,19 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
   const terrain = withCutaway(new MeshLambertMaterial({vertexColors: true}), uniforms, false, true, false, true);
   const trunkGeometry = new CylinderGeometry(0.22, 0.32, 1, 6), crownGeometry = new DodecahedronGeometry(1, 0);
   const bushGeometry = new DodecahedronGeometry(0.55, 0), crateGeometry = new BoxGeometry(1.6, 1, 1.6);
-  const trunkMaterial = lambert("#5b4630", uniforms), leafMaterial = lambert("#ffffff", uniforms), crateMaterial = lambert("#8a6a3a", uniforms);
+  const trunkMaterial = lambert("#5b4630", uniforms, false, {material: "vegetation"}), leafMaterial = lambert("#ffffff", uniforms, false, {material: "vegetation"}), crateMaterial = lambert("#8a6a3a", uniforms);
   // Crowns open around a hunter on the ground (§4.1: the camera follows the three levels of Verdant).
-  const crownMaterial = withCutaway(new MeshLambertMaterial({color: "#ffffff"}), uniforms, false, true, true);
+  const crownMaterial = withCutaway(new MeshLambertMaterial({color: "#ffffff"}), uniforms, false, true, true, false, {material: "vegetation"});
   const matrix = new Matrix4(), q = new Quaternion(), s = new Vector3(), p = new Vector3(), up = new Vector3(0, 1, 0);
   const pineColors = [new Color("#1f4a3a"), new Color("#28584a")], palmColor = new Color("#5f9a52");
   const cactusColor = new Color("#4f7f4a"), burntColor = new Color("#2a2420"), reedColor = new Color("#9aa35a"), cropColor = new Color("#c2b04e");
   const crownColors = [new Color("#2f5d2a"), new Color("#3b6e30"), new Color("#28502a")], bushColors = [new Color("#4c7a37"), new Color("#3e6a30")];
   const unitBox = new BoxGeometry(1, 1, 1), unitCylinder = new CylinderGeometry(0.5, 0.5, 1, 8), unitCone = new ConeGeometry(0.5, 1, 6), unitRock = new DodecahedronGeometry(0.5, 0);
-  const propMaterial = lambert("#ffffff", uniforms);
+  const propMaterials = new Map<string, MeshLambertMaterial>();
+  const propMaterialFor = (kind: string) => {
+    if (!propMaterials.has(kind)) propMaterials.set(kind, lambert("#ffffff", uniforms, false, islesTileVisionSignatureV268(kind)));
+    return propMaterials.get(kind)!;
+  };
   interface ZoneV1 { objects: Mesh[]; triangles: number; instances: number; lod: 0 | 1; loadedTriangles: number; lights: Mesh[]; beams: Mesh[] }
   // Night: lit windows, lamp heads and lighthouse beams, shown when the night factor passes `lightsOn`.
   const windowMaterial = new MeshBasicMaterial({color: NIGHT.windowColor}), lampMaterial = new MeshBasicMaterial({color: NIGHT.lampColor});
@@ -598,7 +665,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       for (const [prop, list] of props) {
         const shape = PROP_SHAPES[prop], geometry = shape.shape === "box" ? unitBox : shape.shape === "cylinder" ? unitCylinder : shape.shape === "cone" ? unitCone : unitRock;
         const [sx, sy, sz] = shape.size, colors = shape.colors.map(c => new Color(c));
-        instance(geometry, propMaterial, list, (tx, tz) => {
+        instance(geometry, propMaterialFor(prop), list, (tx, tz) => {
           // Cars, benches, containers line up with the streets; barrels, rocks and tents turn freely.
           const angle = shape.align ? Math.round(hash(tx, tz) * 2) * Math.PI / 2 : hash(tx, tz) * Math.PI * 2;
           return [(tx + .5) * t, base(tx, tz) + sy / 2 + (shape.lift ?? 0), (tz + .5) * t, sx, sy, sz, angle];
@@ -648,13 +715,14 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     if (!gltfCache.has(url)) gltfCache.set(url, loader.loadAsync(url).catch(() => null));
     return gltfCache.get(url)!;
   };
-  const hotMaterials = new WeakMap<Material, Material>();
   const tintedMaterials = new Map<string, Material>();
   /** A recoloured copy of a model material: its colour read as light and dark (luminance), times the tint. */
   function tinted(material: Material, tint: string): Material {
     const key = material.uuid + tint;
     if (!tintedMaterials.has(key)) {
       const copy = material.clone(), color = new Color(tint), before = material.onBeforeCompile, cacheKey = material.customProgramCacheKey();
+      // The tint wrapper and the spectral shader share this instance's live palette.
+      copy.userData.islesPalette = material.userData.islesPalette;
       copy.onBeforeCompile = (shader, renderer) => {
         before.call(copy, shader, renderer);
         shader.uniforms.uIslesTint = {value: color};
@@ -681,6 +749,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     return group;
   }
   let modelsReady = 0;
+  const modelDimensions=new Map<string,{width:number;height:number;length:number}>();
   /** Puts the model into `fallback` once loaded; the fallback volume is hidden then. */
   function withModel(entity: IslesViewEntityV1, fallback: Group): Slot {
     const slot: Slot = {object: new Group(), kind: entity.kind};
@@ -694,6 +763,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       const height = Math.max(0.01, box.max.y - box.min.y), length = Math.max(0.01, box.max.x - box.min.x, box.max.z - box.min.z);
       const k = spec.length ? spec.length / length : (spec.height ?? 1.8) / height;
       model.scale.setScalar(k);
+      if(entity.model)modelDimensions.set(entity.model,{width:(box.max.x-box.min.x)*k,height:(box.max.y-box.min.y)*k,length:(box.max.z-box.min.z)*k});
       model.position.set(-(box.min.x + box.max.x) / 2 * k, -box.min.y * k, -(box.min.z + box.max.z) / 2 * k);
       const holder = new Group(); holder.rotation.y = spec.yaw ?? 0; holder.add(model);
       model.traverse(object => {
@@ -701,9 +771,10 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         if (!mesh.isMesh) return;
         mesh.castShadow = true;
         const swap = (material: Material) => {
-          if (!hotMaterials.has(material)) hotMaterials.set(material, withCutaway(material.clone(), uniforms, true));
-          const hot = hotMaterials.get(material)!;
-          return spec.tint ? tinted(hot, spec.tint) : hot;
+          const signature = islesEntityVisionSignatureV268(entity);
+          const living = ["npc", "animal", "human", "prey", "yautja"].includes(entity.kind);
+          const spectral = withCutaway(material.clone(), uniforms, living, !living, false, false, signature);
+          return spec.tint ? tinted(spectral, spec.tint) : spectral;
         };
         mesh.material = Array.isArray(mesh.material) ? mesh.material.map(swap) : swap(mesh.material);
       });
@@ -722,8 +793,51 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     return slot;
   }
 
+  // Native modular canvases share the depth/material pipeline. Each hunter owns its
+  // painter and effect uniforms; the background refraction target is captured once.
+  type ModularPainter = Awaited<ReturnType<typeof createModularHunterCanvasRenderer>>;
+  let modularPainter: ModularPainter | null = null;
+  let hunterTexture: CanvasTexture | null = null;
+  let hunterMissing = 0;
+  const captureSize = new Vector2(1,1);
+  const cloakScene = new WebGLRenderTarget(1,1,{depthBuffer:true});
+  const createCloakUniforms = () => ({uIslesBackground:{value:cloakScene.texture as Texture|null},uIslesScreen:{value:captureSize},
+    uIslesCloak:{value:0},uIslesCloakTime:{value:0},uIslesCloakDistortion:{value:0},uIslesCloakStyle:{value:0},uIslesCloakEdge:{value:new Color("#b0d7ef")}});
+  if(options.loadHunterRenderer) void options.loadHunterRenderer().then(painter=>{
+    if(disposed){painter.dispose();return;}modularPainter=painter;hunterMissing=painter.missingAssets.length;
+    hunterTexture=new CanvasTexture(painter.canvas);hunterTexture.colorSpace=SRGBColorSpace;hunterTexture.minFilter=LinearFilter;hunterTexture.generateMipmaps=false;
+  }).catch(()=>{hunterMissing=-1;});
+  const attachNative = (slot:Slot,painter:ModularPainter,texture:CanvasTexture) => {
+    const cloakUniforms=slot.cloak=createCloakUniforms();
+    const material=withCutaway(new MeshBasicMaterial({map:texture,transparent:true,alphaTest:.02,side:DoubleSide}),uniforms,true,false,false,false,{material:"yautja"},true);
+    const compile=material.onBeforeCompile;
+    material.onBeforeCompile=(shader,renderer)=>{
+      compile.call(material,shader,renderer);Object.assign(shader.uniforms,cloakUniforms);
+      shader.fragmentShader="uniform sampler2D uIslesBackground; uniform vec2 uIslesScreen; uniform float uIslesCloak; uniform float uIslesCloakTime; uniform float uIslesCloakDistortion; uniform float uIslesCloakStyle; uniform vec3 uIslesCloakEdge;\n"+shader.fragmentShader.replace("#include <tonemapping_fragment>",`
+if(uIslesCloak>0.001 && uIslesVision<0.5){
+  vec2 local=vMapUv;
+  float threshold=clamp(1.0-local.y+0.07*sin(local.x*10.0+local.y*8.0),0.0,1.0);
+  if(uIslesCloakStyle<0.5)threshold=clamp(length(vec2((local.x-0.5)*1.3,(local.y-0.54)*1.65)),0.0,1.0);
+  if(uIslesCloakStyle>1.5&&uIslesCloakStyle<2.5){vec2 cell=floor(local*vec2(11.0,19.0));threshold=0.7*(1.0-local.y)+0.3*fract(sin(dot(cell,vec2(12.9898,78.233)))*43758.5453);}
+  if(uIslesCloakStyle>2.5)threshold=clamp(1.0-local.y+0.075*sin(local.x*17.0),0.0,1.0);
+  float field=uIslesCloak>0.999?1.0:smoothstep(threshold-0.12,threshold+0.12,uIslesCloak);
+  vec2 distortion=vec2(sin(local.y*35.0+uIslesCloakTime*8.0),cos(local.x*27.0-uIslesCloakTime*6.0))*uIslesCloakDistortion/uIslesScreen;
+  vec2 screenUV=clamp(gl_FragCoord.xy/uIslesScreen+distortion,vec2(0.001),vec2(0.999));
+  vec3 background=texture2D(uIslesBackground,screenUV).rgb;
+  float edge=(1.0-abs(field*2.0-1.0))*0.16;
+  gl_FragColor.rgb=mix(gl_FragColor.rgb,background,field*0.97)+uIslesCloakEdge*edge;
+}
+#include <tonemapping_fragment>`);
+    };
+    material.customProgramCacheKey=()=>"isles-native-hunter-spectral-cloak-v269";
+    const height=3.2,mesh=new Mesh(new PlaneGeometry(height*384/512,height),material);
+    mesh.position.y=(painter.footAnchor.y-.5)*height;mesh.castShadow=false;mesh.name="native-modular-hunter";
+    for(const child of slot.object.children)child.visible=false;
+    slot.object.add(mesh);slot.modular=mesh;
+  };
+
   // Entity pool.
-  interface Slot { object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
+  interface Slot { id?:string; kitKey?:string; frame?:ModularHunterCanvasFrame; cloak?:ReturnType<typeof createCloakUniforms>; painter?:ModularPainter; texture?:CanvasTexture; houndSprite?:Mesh; houndNativeFacing?:number; removed?:boolean; modular?:Mesh; object: Object3D; kind: IslesViewEntityV1["kind"]; hunter?: ReturnType<typeof buildHunter>; mixer?: AnimationMixer; walk?: AnimationAction; run?: AnimationAction; lights?: Group }
   let disposed = false, lastSeconds = 0;
   const pool = new Map<string, Slot>();
   const cloakMaterial = new MeshBasicMaterial({color: "#7fe3ff", transparent: true, opacity: 0.12, depthWrite: false, side: DoubleSide});
@@ -749,20 +863,58 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     const throwOf = new Mesh(new PlaneGeometry(width * 1.4, 12), throwMaterial); throwOf.rotation.x = -Math.PI / 2; throwOf.position.set(0, 0.08, length / 2 + 6); group.add(throwOf);
     return group;
   }
+
+  // At most two admitted partners plus the seven other local-room members (five in Realtime). Retired
+  // decoders count against this same bound until their promises settle.
+  const nativePool=createIslesNativePoolV269<ModularPainter>(9);
+  const detachNative=(slot:Slot)=>{
+    if(slot.modular){slot.object.remove(slot.modular);slot.modular.geometry.dispose();
+      for(const material of Array.isArray(slot.modular.material)?slot.modular.material:[slot.modular.material])material.dispose();}
+    slot.texture?.dispose();slot.texture=undefined;slot.modular=undefined;slot.painter=undefined;slot.cloak=undefined;
+    for(const child of slot.object.children)child.visible=child!==slot.hunter?.outline;
+  };
+  const attachPartner=(slot:Slot,entity:IslesViewEntityV1)=>{
+    if(!options.loadHunterRenderer||!entity.hunterKit)return;
+    const key=entity.hunterKitKey??entity.id;
+    const painter=nativePool.ensure(entity.id,key,()=>options.loadHunterRenderer!(entity.hunterKit));
+    if(slot.painter!==painter&&slot.modular)detachNative(slot);
+    slot.kitKey=key;
+    if(!painter||slot.painter===painter)return;
+    slot.painter=painter;slot.texture=new CanvasTexture(painter.canvas);slot.texture.colorSpace=SRGBColorSpace;slot.texture.minFilter=LinearFilter;slot.texture.generateMipmaps=false;
+    attachNative(slot,painter,slot.texture);
+  };
+  const attachHound=(slot:Slot,entity:IslesViewEntityV1)=>{
+    if(!entity.houndKit)return;
+    const entry=houndCatalogueEntryV147(entity.houndKit.catalogueId),img=new Image();img.src=entry?.imagePath??FIELD_HOUND_SPRITE_V147;
+    void img.decode().then(()=>{
+      if(disposed||slot.removed)return;
+      let canvas=entity.houndKit?.appearance?renderAnimalAppearance(img,entity.houndKit.appearance,entry??undefined):null;
+      if(!canvas){canvas=document.createElement("canvas");const [left,top,right,bottom]=entry?.alphaBounds??[0,0,img.naturalWidth,img.naturalHeight];
+        canvas.width=Math.max(1,right-left);canvas.height=Math.max(1,bottom-top);canvas.getContext("2d")?.drawImage(img,left,top,right-left,bottom-top,0,0,canvas.width,canvas.height);}
+      slot.texture=new CanvasTexture(canvas);slot.texture.colorSpace=SRGBColorSpace;slot.texture.minFilter=LinearFilter;slot.texture.generateMipmaps=false;
+      const material=withCutaway(new MeshBasicMaterial({map:slot.texture,transparent:true,alphaTest:.02,side:DoubleSide}),uniforms,true,false,false,false,{material:"fauna"});
+      const height=1.35,mesh=new Mesh(new PlaneGeometry(height*canvas.width/canvas.height,height),material);mesh.position.y=height/2;
+      for(const child of slot.object.children)child.visible=false;slot.object.add(mesh);slot.houndSprite=mesh;slot.houndNativeFacing=entry?.facing==="left"?-1:1;
+    }).catch(()=>{/* Keep the animal fallback while the native image is unavailable. */});
+  };
   const make = (entity: IslesViewEntityV1): Slot => {
     if (entity.kind === "yautja") {
       const hunter = buildHunter(uniforms, entity.color ?? (entity.kind === "yautja" ? "#8c7f5a" : "#5a6f8c"));
-      return {object: hunter.group, kind: entity.kind, hunter};
+      const slot:Slot={id:entity.id,object:hunter.group,kind:entity.kind,hunter};return slot;
+    }
+    if(entity.kind === "projectile") {
+      const group=new Group(),material=withCutaway(new MeshBasicMaterial({color:entity.color??"#7ddcff"}),uniforms,false,false,false,false,entity.signature??{material:"plasma"});
+      const shape=new Mesh(new DodecahedronGeometry(entity.size?.[0]??.12,0),material);group.add(shape);return {object:group,kind:entity.kind};
     }
     if (entity.kind === "human") return {object: buildHuman(uniforms, entity.color ?? "#a8742f"), kind: entity.kind};
     if (entity.kind === "prey") return {object: buildPrey(uniforms), kind: entity.kind};
     if (entity.kind === "plane") return {object: buildPlane(uniforms), kind: entity.kind};
     if (entity.kind === "beacon") {
-      const beam = new Mesh(new CylinderGeometry(0.5, 0.5, 30, 8, 1, true), beaconMaterial); beam.position.y = 15;
+      const beam = new Mesh(new CylinderGeometry(0.5, 0.5, 30, 8, 1, true), withCutaway(beaconMaterial.clone(),uniforms,false,false,false,false,islesEntityVisionSignatureV268(entity))); beam.position.y = 15;
       const group = new Group(); group.add(beam); return {object: group, kind: entity.kind};
     }
     if (entity.kind === "npc") return withModel(entity, buildHuman(uniforms, entity.color ?? "#6b6b52"));
-    if (entity.kind === "animal") return withModel(entity, buildPrey(uniforms));
+    if (entity.kind === "animal"){const slot=withModel(entity,buildPrey(uniforms));if(entity.houndKit)attachHound(slot,entity);return slot;}
     if (entity.kind === "decor") {
       // A simple volume: `size` (length along the facing, width, height) and `color` when given (the props of the cordon).
       const [length, width, height] = entity.size ?? [1.2, 2, 1];
@@ -783,15 +935,34 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     }
     if (entity.kind === "marker") {
       const group = new Group();
-      const glow = new MeshBasicMaterial({color: entity.color ?? "#7fe3ff", transparent: true, opacity: 0.85});
+      const glow = withCutaway(new MeshBasicMaterial({color: entity.color ?? "#7fe3ff", transparent: true, opacity: 0.85}),uniforms,false,false,false,false,{material:"technology",predtech:1});
       const glyph = new Mesh(new ConeGeometry(0.35, 0.8, 3), glow); glyph.position.y = 1.4; glyph.rotation.x = Math.PI; group.add(glyph);
       const ring = new Mesh(new CylinderGeometry(0.9, 0.9, 0.05, 16, 1, true), glow); ring.position.y = 0.1; group.add(ring);
       return {object: group, kind: entity.kind};
     }
     const group = new Group();
-    const box = new Mesh(new BoxGeometry(0.5, 0.35, 0.4), pieceMaterial); box.position.y = 0.4; group.add(box);
-    const marker = new Mesh(new ConeGeometry(0.3, 0.6, 4), pieceMaterial); marker.position.y = 1.6; marker.rotation.x = Math.PI; group.add(marker);
+    const material=withCutaway(pieceMaterial.clone(),uniforms,false,false,false,false,islesEntityVisionSignatureV268(entity));
+    const box = new Mesh(new BoxGeometry(0.5, 0.35, 0.4), material); box.position.y = 0.4; group.add(box);
+    const marker = new Mesh(new ConeGeometry(0.3, 0.6, 4), material); marker.position.y = 1.6; marker.rotation.x = Math.PI; group.add(marker);
     return {object: group, kind: entity.kind};
+  };
+
+  // Short-lived projectiles and aim markers own their geometry and materials. Reclaim them
+  // as soon as they leave the pool; GLTF clones share geometry and use the cache lifetime.
+  const removeSlot=(slot:Slot)=>{
+    slot.removed=true;scene.remove(slot.object);
+    if(slot.id)nativePool.remove(slot.id);
+    slot.texture?.dispose();
+    if(slot.houndSprite){slot.houndSprite.geometry.dispose();
+      for(const material of Array.isArray(slot.houndSprite.material)?slot.houndSprite.material:[slot.houndSprite.material])material.dispose();}
+    if(["projectile","marker","piece","beacon","yautja"].includes(slot.kind)){
+      const materials=new Set<Material>(),geometries=new Set<BufferGeometry>();
+      slot.object.traverse(node=>{const mesh=node as Mesh;if(!mesh.isMesh)return;geometries.add(mesh.geometry);
+        const originalMaterial=original.get(mesh)??mesh.material;
+        for(const material of Array.isArray(originalMaterial)?originalMaterial:[originalMaterial])if(material!==cloakMaterial)materials.add(material);});
+      for(const geometry of geometries)geometry.dispose();
+      for(const material of materials)material.dispose();
+    }
   };
 
   /** Light, fog and cut plane below or inside (state.underground), or back to the surface. Runs after the surface lighting. */
@@ -869,10 +1040,11 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     (uniforms.uIslesUp.value as Vector3).copy(screenUp);
     uniforms.uIslesCut.value = [camera.cutawayRadius, camera.cutawayMinDepth, camera.cutawayFeetMargin, cutEnabled ? 1 : 0];
     uniforms.uIslesPitch.value = [sp, cp];
-    uniforms.uIslesThermal.value = state.thermal ? 1 : 0;
+    const vision = state.vision ?? (state.thermal ? "thermal" : "normal");
+    uniforms.uIslesVision.value = ISLES_VISION_INDEX_V268[vision];
     // On the ground the canopy opens in a 14 m circle; on the canopy itself it stays whole.
     uniforms.uIslesCanopy.value = state.feet.y < 4 ? [14, 3] : [0, 0];
-    sea.material.color.set(state.thermal ? "#0a1a4a" : "#2a6f86");
+    sea.material.color.set("#2a6f86");
     // Day to night through the twilights: the sun gives way to a pale blue moon, the lights come on past `lightsOn`.
     const nightFactor = state.nightFactor ?? (state.night ? 1 : 0);
     hemi.intensity = 1.1 + (NIGHT.hemiNightIntensity - 1.1) * nightFactor;
@@ -893,12 +1065,19 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     sea.position.x = state.target.x; sea.position.z = state.target.z;
 
     const seen = new Set<string>();
+    let remoteNatives=0;
     for (const entity of state.entities) {
       seen.add(entity.id);
       let slot = pool.get(entity.id);
-      if (slot && slot.kind !== entity.kind) { scene.remove(slot.object); pool.delete(entity.id); slot = undefined; }
+      if (slot && slot.kind !== entity.kind) { removeSlot(slot); pool.delete(entity.id); slot = undefined; }
       if (!slot) { slot = make(entity); pool.set(entity.id, slot); scene.add(slot.object); }
       const object = slot.object;
+      object.traverse(node => {
+        const mesh = node as Mesh;
+        if (!mesh.isMesh) return;
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const material of materials) if (material.userData.islesPalette) setIslesMaterialSignature(material, islesEntityVisionSignatureV268(entity));
+      });
       object.position.set(entity.x, entity.y, entity.z);
       object.rotation.set(0, entity.facing, 0);
       object.scale.setScalar(entity.scale ?? 1);
@@ -921,7 +1100,24 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
         const gun = object.getObjectByName("gun");
         if (gun) gun.visible = !entity.surrendered;
       }
-      if (slot.hunter) {
+      if(entity.id==="me"&&slot.hunter&&modularPainter&&hunterTexture&&!slot.modular)attachNative(slot,modularPainter,hunterTexture);
+      if(entity.id!=="me"&&entity.hunterKit&&(!entity.id.startsWith("remote:")||remoteNatives++<7))attachPartner(slot,entity);
+      else if(entity.id!=="me"){nativePool.remove(entity.id);if(slot.painter)detachNative(slot);}
+      const painter=entity.id==="me"?modularPainter:slot.painter;
+      if(painter&&slot.modular&&entity.hunterFrame){
+        painter.render({...entity.hunterFrame,visionMode:vision,mud:entity.signature?.mud,alive:entity.signature?.alive??entity.alive,deadFor:entity.signature?.deadFor??entity.deadFor});(entity.id==="me"?hunterTexture:slot.texture)!.needsUpdate=true;
+        slot.frame=entity.hunterFrame;slot.object.rotation.set(0,state.yaw,entity.downed?Math.PI/2:0);
+        setIslesMaterialSignature(slot.modular.material as Material,islesEntityVisionSignatureV268(entity));
+        const appearance=entity.hunterKit?.appearance??options.hunter?.appearance;
+        const preference=normalizeYautjaEffectsPreferences(appearance?.effectsV267);
+        const profile=entity.cloakProfile??(preference.cloakProfile==="auto"?yautjaCloakStyleForMaskV267(appearance?.biomaskId):preference.cloakProfile);
+        const effect=sampleYautjaCloakV267({profile,cloaked:!!entity.cloaked,now:state.seconds,changedAt:entity.cloakChangedAt,fromAmount:entity.cloakFromAmount,rupture:entity.cloakRupture,reduceMotion:options.reducedMotion});
+        const cloakUniforms=slot.cloak!;
+        cloakUniforms.uIslesCloak.value=effect.cloakAmount;cloakUniforms.uIslesCloakDistortion.value=effect.refractionPx;cloakUniforms.uIslesCloakTime.value=state.seconds;
+        cloakUniforms.uIslesCloakStyle.value=["classic-1987","surface-2010","upgrade-2018","feral-2022"].indexOf(profile);cloakUniforms.uIslesCloakEdge.value.set(effect.edgeColor);
+      }
+      if(slot.houndSprite){slot.object.rotation.set(0,state.yaw,entity.downed?Math.PI/2:0);slot.houndSprite.scale.x=(Math.sin(entity.facing-state.yaw)>=0?1:-1)*(slot.houndNativeFacing??1);}
+      if (slot.hunter && !slot.modular) {
         const cloaked = Boolean(entity.cloaked);
         for (const mesh of slot.hunter.body) {
           if (!original.has(mesh)) original.set(mesh, mesh.material);
@@ -932,8 +1128,18 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       }
       object.visible = (entity.opacity ?? 1) > 0.02;
     }
-    for (const [id, slot] of pool) if (!seen.has(id)) { scene.remove(slot.object); pool.delete(id); }
+    for (const [id, slot] of pool) if (!seen.has(id)) { removeSlot(slot); pool.delete(id); }
     lastSeconds = state.seconds;
+    const refracting=vision==="normal"?[...pool.values()].filter(slot=>slot.object.visible&&slot.modular&&(slot.cloak?.uIslesCloak.value??0)>.001):[];
+    if(refracting.length){
+      for(const slot of refracting)slot.object.visible=false;
+      // Even a disabled sampler cannot remain bound to the active framebuffer.
+      // The visible, non-cloaked native hunters still share this shader program.
+      for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=null;
+      renderer.setRenderTarget(cloakScene);renderer.render(scene,view);renderer.setRenderTarget(null);
+      for(const slot of pool.values())if(slot.cloak)slot.cloak.uIslesBackground.value=cloakScene.texture;
+      for(const slot of refracting)slot.object.visible=true;
+    }
     renderer.render(scene, view);
   }
 
@@ -943,6 +1149,7 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
       cssWidth = Math.max(1, width); cssHeight = Math.max(1, height);
       renderer.setPixelRatio(Math.min(2, pixelRatio));
       renderer.setSize(cssWidth, cssHeight, false);
+      renderer.getDrawingBufferSize(captureSize);cloakScene.setSize(captureSize.x,captureSize.y);
     },
     project(x, y, z) {
       const v = new Vector3(x, y, z).project(view);
@@ -950,23 +1157,31 @@ export function createIslesSceneV1(canvas: HTMLCanvasElement, map: IslesMapV1, c
     },
     setCutaway(enabled) { cutEnabled = enabled; },
     setLod(enabled) { lodEnabled = enabled; },
+    modelDimensions(id){return modelDimensions.get(id)??null;},
     stats() {
       let triangles = 0, instances = 0, lodZones = 0, loadedTriangles = 0, nightLights = 0;
       for (const zone of loaded.values()) {
         triangles += zone.triangles; instances += zone.instances; loadedTriangles += zone.loadedTriangles; lodZones += zone.lod;
         for (const light of zone.lights) nightLights += light instanceof InstancedMesh ? light.count : 1;
       }
-      return {zones: loaded.size, terrainTriangles: triangles, instances, drawCalls: renderer.info.render.calls, modelsReady,
-        lodZones, loadedTriangles, renderTriangles: renderer.info.render.triangles, nightLights};
+      return {zones: loaded.size, terrainTriangles: triangles, instances, drawCalls: renderer.info.render.calls, modelsReady,lodZones,loadedTriangles,renderTriangles:renderer.info.render.triangles,nightLights,hunterReady:!!modularPainter,hunterMissing,nativeSupportReady:[...pool.entries()].filter(([id,s])=>id.startsWith("support:")&&!!s.painter).length,
+        nativeSupportMissing:[...pool.entries()].reduce((sum,[id,slot])=>sum+(id.startsWith("support:")?(slot.painter?.missingAssets.length??0):0),0),houndReady:[...pool.values()].some(s=>!!s.houndSprite),
+        nativeRemoteReady:[...pool.entries()].filter(([id,s])=>id.startsWith("remote:")&&!!s.painter).length,
+        nativeRemoteMissing:[...pool.entries()].reduce((sum,[id,slot])=>sum+(id.startsWith("remote:")?(slot.painter?.missingAssets.length??0):0),0),nativePool:nativePool.stats()};
     },
+    hunterVisuals(){return [...pool.entries()].filter(([,slot])=>slot.kind==="yautja").map(([id,slot])=>({id,key:slot.kitKey??null,native:!!slot.modular,pose:slot.frame?.pose??null,maskWorn:slot.frame?.maskWorn??null,maskFlashAt:slot.frame?.maskFlashAt??null,aiming:!!slot.frame?.aiming,facing:slot.frame?.facing??1,leapRig:!!slot.frame?.rigFrame,cloaked:slot.cloak?.uIslesCloak.value??0,missing:slot.painter?.missingAssets.length??(id==="me"?hunterMissing:0)}));},
+    nativeHunterCapture(id){const painter=id==="me"?modularPainter:pool.get(id)?.painter;return painter?.canvas.toDataURL("image/png")??null;},
     dispose() {
-      disposed = true;
+      disposed = true;nativePool.dispose();
       scene.traverse(object => {
         const mesh = object as Mesh;
         mesh.geometry?.dispose?.();
         const material = mesh.material as Material | Material[] | undefined;
         if (Array.isArray(material)) material.forEach(item => item.dispose()); else material?.dispose?.();
       });
+      pieceMaterial.dispose();beaconMaterial.dispose();
+      for(const slot of pool.values())slot.texture?.dispose();pool.clear();
+      modularPainter?.dispose();hunterTexture?.dispose();cloakScene.dispose();
       renderer.dispose();
     },
   };

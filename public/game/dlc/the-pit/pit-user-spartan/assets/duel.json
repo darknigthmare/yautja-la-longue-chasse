@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "fighterId": "user-spartan",
+  "arenaId": "arena-dlc-user-spartan-duel",
+  "runtimeArenaId": "arena-131-avp-2010-freyas-prospect",
+  "association": "existing-work-setting",
+  "sourceStatus": "primary-limited",
+  "portrait": {
+    "path": "assets/roster-icon.webp",
+    "original": "/game/sprites/v45/roster-icons/63e2a6bdcbfd88bf89d41b1cf75a2b9bbd12510c0816f77f1c328acbd4df5b8d.webp",
+    "width": 128,
+    "height": 192,
+    "originalStance": "/game/sprites/v44/user-hunters/63e2a6bdcbfd88bf89d41b1cf75a2b9bbd12510c0816f77f1c328acbd4df5b8d.png",
+    "stanceSha256": "63e2a6bdcbfd88bf89d41b1cf75a2b9bbd12510c0816f77f1c328acbd4df5b8d",
+    "defaultVariantId": "spartan-avec-casque-63e2a6bdcb"
+  },
+  "variants": [
+    {
+      "id": "spartan-avec-casque-63e2a6bdcb",
+      "name": "Casque porté",
+      "sprite": "/game/sprites/v44/user-hunters/63e2a6bdcbfd88bf89d41b1cf75a2b9bbd12510c0816f77f1c328acbd4df5b8d.png",
+      "sha256": "63e2a6bdcbfd88bf89d41b1cf75a2b9bbd12510c0816f77f1c328acbd4df5b8d"
+    },
+    {
+      "id": "spartan-sans-casque-f29f29f792",
+      "name": "Visage découvert",
+      "sprite": "/game/sprites/v44/user-hunters/f29f29f7927733c6416d39fb2c5556e3aacc404eb3fa955a5ade19f4c2670b78.png",
+      "sha256": "f29f29f7927733c6416d39fb2c5556e3aacc404eb3fa955a5ade19f4c2670b78"
+    }
+  ],
+  "moves": {
+    "light": "Frappe courte · adaptation",
+    "medium": "Frappe moyenne · adaptation",
+    "heavy": "Frappe lourde · adaptation",
+    "technique": "Riposte de duel · adaptation"
+  },
+  "techniqueId": "user-balanced-contact-counter",
+  "sourceUrls": [
+    "https://store.steampowered.com/app/10680/?cc=uk&l=english",
+    "https://www.avpgalaxy.net/games/aliens-vs-predator-2010/multiplayer-skins/",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-028.jpg",
+    "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/avp2010-skin-029.jpg"
+  ]
+}

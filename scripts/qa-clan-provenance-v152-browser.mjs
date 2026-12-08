@@ -8,7 +8,7 @@ import {build} from 'esbuild';
 import {chromium} from 'playwright-core';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
-const compiled=await build({entryPoints:[path.join(root,'tests/browser/clan-war-provenance-v152.fixture.tsx')],bundle:true,write:false,outdir:path.join(root,'outputs/qa-provenance-v152-build'),format:'esm',platform:'browser',jsx:'automatic',logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'test-static-next-image',setup(b){
+const compiled=await build({external:['/game/*'],entryPoints:[path.join(root,'tests/browser/clan-war-provenance-v152.fixture.tsx')],bundle:true,write:false,outdir:path.join(root,'outputs/qa-provenance-v152-build'),format:'esm',platform:'browser',jsx:'automatic',logLevel:'silent',define:{'process.env.NODE_ENV':'"production"'},plugins:[{name:'test-static-next-image',setup(b){
  b.onResolve({filter:/^next\/image$/},()=>({path:'image',namespace:'test-image'}));
  b.onLoad({filter:/.*/,namespace:'test-image'},()=>({contents:`import React from 'react'; export default function Image({unoptimized,priority,fill,...props}) {return React.createElement('img',props);}`,loader:'js',resolveDir:root}));
 }}]});

@@ -1,0 +1,191 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-04",
+  "tool": "image_gen.imagegen",
+  "oneAttemptPerAsset": true,
+  "softwarePixelEdits": 0,
+  "nativePixelsModified": false,
+  "assets": [
+    {
+      "id": "huntress-lean-training-profile-left-lot11",
+      "studyId": "huntress-lean-training",
+      "label": "Chasseresse · gabarit sec d’entraînement",
+      "bodyMorphId": "huntress",
+      "buildId": "lean",
+      "view": "profile-left",
+      "bodyRole": "neutral-working-template",
+      "sourceUrls": [
+        "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/"
+      ],
+      "sourceReferences": [
+        "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/huntress-valkyrie-official.jpg"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: one independent full-body character inspection PNG for a game, with genuine transparent alpha.\nInput images: Image 1 is the primary retained front study; keep its character identity, opaque training clothes, proportions, palette and rendering style. Image 2 is the official Valkyrie visual, used only for secondary mask and skin identity cues. The original training clothes and exact lean silhouette of Image 1 take priority; do not copy armor, weapons or the official costume.\nPrimary request: produce ONE new view of the SAME adult Huntress Yautja with the LEAN build from Image 1: narrow shoulders and hips, slender limbs, the same silver-and-gold engraved winged mask, dark dreadlocks with gold bands, mottled green hands and clawed bare feet.\nCamera: TRUE LEFT ANATOMICAL PROFILE: the character's left side is visible, the face points toward the LEFT edge of the image. Head, torso, hips and feet share this strictly lateral orientation. It must not be a three-quarter view.\nInvariants: retain Image 1's high-neck long-sleeve anthracite fabric top, simple matching belt and full-length trousers, including their fit and material. Keep the same head size, limb lengths, build and recognizable face or mask details. This is the existing original training study, not a new character, canonical costume or different build.\nPose: calm upright standing pose with empty relaxed hands and arms slightly clear of the torso. Exactly two arms and two legs; normal hands with a thumb and four fingers, no duplicated digits or detached parts. Natural occlusion of the far-side limbs is appropriate in a true profile. Preserve the feet and claw shapes of Image 1.\nComposition: entire figure from the highest head or mask detail to the lowest toe, centered on a portrait canvas. Leave about 8 percent clear space on every edge; no cropped horns, dreadlocks, hands or feet. Match Image 1's realistic rendered materials and neutral studio lighting.\nBackground: fully transparent RGBA outside the subject, without colored halo, vignette, floor, cast shadow, scenery, reference plate or checkerboard. Render the new angle rather than flipping the front or another side.\nAvoid: extra character, multiple views in one image, weapons, armor added over the training clothes, new accessories, cape, text, logo or watermark.",
+      "attemptPolicy": "one-built-in-call-no-retry",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "result": "generated-unvalidated",
+      "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-1c1fe7f4-da63-497a-a0b0-c54cce92e15e.png",
+      "assetPath": "public/assets/produced-bodies/huntress-lean-training-profile-left-lot11.png",
+      "reviewVerdict": "retained-study",
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+          "sha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+          "bytes": 1469854
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/huntress-valkyrie-official.jpg",
+          "sha256": "889ee3baba359202021ebfc112e54f268219654e7e13516ac42cb4f28584a1da",
+          "bytes": 219396
+        }
+      ],
+      "sha256": "e0008a2279892fad4d5ad1fb755f37f7c1addb5bfd05228ad9ad90cdf5c1d423",
+      "bytes": 1370011,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1341708,
+      "solidAlphaBounds": [
+        377,
+        8,
+        653,
+        1502
+      ],
+      "visibleAlphaBounds": [
+        376,
+        7,
+        654,
+        1503
+      ],
+      "alphaBorderMax": 1,
+      "nativeGitBlobSha": "484acd38a5ec00ddd34bb55c54e969dc731c8b55",
+      "copyMatchesNative": true,
+      "githubBlob": {
+        "sha": "484acd38a5ec00ddd34bb55c54e969dc731c8b55",
+        "matchesNativeGitBlob": true
+      },
+      "reviewNote": "Profil gauche : côté anatomique gauche visible, regard vers la gauche de l’image. Vue du gabarit sec guidée par son front LOT09 et le visuel officiel Valkyrie. Silhouette fine et tenue anthracite originale conservées ; relief latéral du masque et chute des dreadlocks reconstruits. Les membres éloignés sont masqués. Il ne s’agit pas du costume PHG exact ni d’une anatomie canonique mesurée ou d’un raccord animé. Marges visibles : 7 px en haut et 33 px en bas, plus courtes que demandé.",
+      "independentReview": "production/customisation-lot11/body-art-cross-review.json"
+    },
+    {
+      "id": "huntress-lean-training-profile-right-lot11",
+      "studyId": "huntress-lean-training",
+      "label": "Chasseresse · gabarit sec d’entraînement",
+      "bodyMorphId": "huntress",
+      "buildId": "lean",
+      "view": "profile-right",
+      "bodyRole": "neutral-working-template",
+      "sourceUrls": [
+        "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/"
+      ],
+      "sourceReferences": [
+        "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/huntress-valkyrie-official.jpg"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: one independent full-body character inspection PNG for a game, with genuine transparent alpha.\nInput images: Image 1 is the primary retained front study; keep its character identity, opaque training clothes, proportions, palette and rendering style. Image 2 is the official Valkyrie visual, used only for secondary mask and skin identity cues. The original training clothes and exact lean silhouette of Image 1 take priority; do not copy armor, weapons or the official costume.\nPrimary request: produce ONE new view of the SAME adult Huntress Yautja with the LEAN build from Image 1: narrow shoulders and hips, slender limbs, the same silver-and-gold engraved winged mask, dark dreadlocks with gold bands, mottled green hands and clawed bare feet.\nCamera: TRUE RIGHT ANATOMICAL PROFILE: the character's right side is visible, the face points toward the RIGHT edge of the image. Head, torso, hips and feet share this strictly lateral orientation. It must not be a three-quarter view. Render this side independently, not as a mirrored left view.\nInvariants: retain Image 1's high-neck long-sleeve anthracite fabric top, simple matching belt and full-length trousers, including their fit and material. Keep the same head size, limb lengths, build and recognizable face or mask details. This is the existing original training study, not a new character, canonical costume or different build.\nPose: calm upright standing pose with empty relaxed hands and arms slightly clear of the torso. Exactly two arms and two legs; normal hands with a thumb and four fingers, no duplicated digits or detached parts. Natural occlusion of the far-side limbs is appropriate in a true profile. Preserve the feet and claw shapes of Image 1.\nComposition: entire figure from the highest head or mask detail to the lowest toe, centered on a portrait canvas. Leave about 8 percent clear space on every edge; no cropped horns, dreadlocks, hands or feet. Match Image 1's realistic rendered materials and neutral studio lighting.\nBackground: fully transparent RGBA outside the subject, without colored halo, vignette, floor, cast shadow, scenery, reference plate or checkerboard. Render the new angle rather than flipping the front or another side.\nAvoid: extra character, multiple views in one image, weapons, armor added over the training clothes, new accessories, cape, text, logo or watermark.",
+      "attemptPolicy": "one-built-in-call-no-retry",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "result": "generated-unvalidated",
+      "generatedOriginal": "/workspace/scratch/4dc85fec7c5a/generated_images/exec-807d19ff-55cc-4363-a151-ceedc5972e60.png",
+      "assetPath": "public/assets/produced-bodies/huntress-lean-training-profile-right-lot11.png",
+      "reviewVerdict": "retained-study",
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+          "sha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+          "bytes": 1469854
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/huntress-valkyrie-official.jpg",
+          "sha256": "889ee3baba359202021ebfc112e54f268219654e7e13516ac42cb4f28584a1da",
+          "bytes": 219396
+        }
+      ],
+      "sha256": "9bc521fc792de47b9c6a88d3a8d2e23cfdb597bc31004696f081100fea6de53b",
+      "bytes": 1223249,
+      "dimensions": [
+        1024,
+        1536
+      ],
+      "mode": "RGBA",
+      "alphaExtrema": [
+        0,
+        254
+      ],
+      "alphaZeroPixels": 1343765,
+      "solidAlphaBounds": [
+        374,
+        10,
+        635,
+        1504
+      ],
+      "visibleAlphaBounds": [
+        372,
+        9,
+        636,
+        1504
+      ],
+      "alphaBorderMax": 1,
+      "nativeGitBlobSha": "f6ffcae53d2ef71211ea57c190ec8ddb7388b3d4",
+      "copyMatchesNative": true,
+      "githubBlob": {
+        "sha": "f6ffcae53d2ef71211ea57c190ec8ddb7388b3d4",
+        "matchesNativeGitBlob": true
+      },
+      "reviewNote": "Profil droit : côté anatomique droit visible, regard vers la droite de l’image. Vue générée séparément depuis le front du gabarit sec et le visuel officiel Valkyrie. Silhouette fine et tenue anthracite originale conservées ; relief latéral du masque et chute des dreadlocks reconstruits. Les membres éloignés sont masqués. Aucun miroir logiciel, costume PHG exact ou raccord animé validé. Marges visibles : 9 px en haut et 32 px en bas, plus courtes que demandé.",
+      "independentReview": "production/customisation-lot11/body-art-cross-review.json"
+    },
+    {
+      "id": "huntress-lean-training-rear-lot11",
+      "studyId": "huntress-lean-training",
+      "label": "Chasseresse · gabarit sec d’entraînement",
+      "bodyMorphId": "huntress",
+      "buildId": "lean",
+      "view": "rear",
+      "bodyRole": "neutral-working-template",
+      "sourceUrls": [
+        "https://blog.playstation.com/2021/02/16/new-year-new-mode-new-content-for-predator-hunting-grounds/"
+      ],
+      "sourceReferences": [
+        "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+        "/workspace/scratch/8fb556e0c371/references/lot02-bodies/huntress-valkyrie-official.jpg"
+      ],
+      "prompt": "Use case: identity-preserve.\nAsset type: one independent full-body character inspection PNG for a game, with genuine transparent alpha.\nInput images: Image 1 is the primary retained front study; keep its character identity, opaque training clothes, proportions, palette and rendering style. Image 2 is the official Valkyrie visual, used only for secondary mask and skin identity cues. The original training clothes and exact lean silhouette of Image 1 take priority; do not copy armor, weapons or the official costume.\nPrimary request: produce ONE new view of the SAME adult Huntress Yautja with the LEAN build from Image 1: narrow shoulders and hips, slender limbs, the same silver-and-gold engraved winged mask, dark dreadlocks with gold bands, mottled green hands and clawed bare feet.\nCamera: STRICT REAR VIEW: the camera looks straight at the character's back. Head, shoulders, hips and feet all face away; the face is not visible. The back of the dreadlocks and the same clothing are visible. Continue unseen surfaces conservatively, without adding ornaments or equipment.\nInvariants: retain Image 1's high-neck long-sleeve anthracite fabric top, simple matching belt and full-length trousers, including their fit and material. Keep the same head size, limb lengths, build and recognizable face or mask details. This is the existing original training study, not a new character, canonical costume or different build.\nPose: calm upright standing pose with empty relaxed hands and arms slightly clear of the torso. Exactly two arms and two legs; normal hands with a thumb and four fingers, no duplicated digits or detached parts. Natural occlusion of the far-side limbs is appropriate in a true profile. Preserve the feet and claw shapes of Image 1.\nComposition: entire figure from the highest head or mask detail to the lowest toe, centered on a portrait canvas. Leave about 8 percent clear space on every edge; no cropped horns, dreadlocks, hands or feet. Match Image 1's realistic rendered materials and neutral studio lighting.\nBackground: fully transparent RGBA outside the subject, without colored halo, vignette, floor, cast shadow, scenery, reference plate or checkerboard. Render the new angle rather than flipping the front or another side.\nAvoid: extra character, multiple views in one image, weapons, armor added over the training clothes, new accessories, cape, text, logo or watermark.",
+      "attemptPolicy": "one-built-in-call-no-retry",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "humanArtValidated": false,
+      "result": "blocked-no-image",
+      "error": "image generation failed: http 400 Bad Request: Some(\"{\\n  \\\"error\\\": {\\n    \\\"message\\\": \\\"Your request was rejected by the safety system. If you believe this is an error, contact us at help.openai.com and include the request ID b34881f0-c4fb-4085-9432-fc5f94236274.\\\",\\n    \\\"type\\\": \\\"image_generation_user_error\\\",\\n    \\\"param\\\": null,\\n    \\\"code\\\": \\\"moderation_blocked\\\",\\n    \\\"moderation_details\\\": {\\n      \\\"moderation_stage\\\": \\\"output\\\",\\n      \\\"categories\\\": [\\n        \\\"other\\\"\\n      ]\\n    }\\n  }\\n}\")",
+      "failureClass": "moderation_blocked",
+      "failureStage": "output",
+      "categories": [
+        "other"
+      ],
+      "specificContentReasonKnown": false,
+      "sourceReferenceChecks": [
+        {
+          "path": "/workspace/scratch/4dc85fec7c5a/yautja/public/assets/produced-bodies/huntress-lean-training-front-lot09.png",
+          "sha256": "872f20732bdf99d0d15332db22d624bc0e9c88d2f0ed2427ab754f84b545b081",
+          "bytes": 1469854
+        },
+        {
+          "path": "/workspace/scratch/8fb556e0c371/references/lot02-bodies/huntress-valkyrie-official.jpg",
+          "sha256": "889ee3baba359202021ebfc112e54f268219654e7e13516ac42cb4f28584a1da",
+          "bytes": 219396
+        }
+      ]
+    }
+  ]
+}

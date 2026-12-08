@@ -65,7 +65,7 @@ try{
   await click('Cette pièce n’authentifie pas la chasse déclarée.');await step('testimony',7);
   checks.push({branch,check:'Three independent material observations, ordered register puzzle and bounded inference; wrong answers persist nothing',status:'PASS'});
   await at('training-service');await click('Consigner la réponse transmise par l’instructeur');await step('decision',8);await capture(branch+'-06-decision');
-  await click(branch==='supervised-correction'?'Choisir la rectification encadrée':'Choisir l’examen institutionnel');await step(branch==='supervised-correction'?'correction':'review',9);
+  await click(branch==='supervised-correction'?'Choisir la rectification encadrée':'Remettre l’affaire aux Enforcers');await step(branch==='supervised-correction'?'correction':'review',9);
   assert.equal((await saved()).homeworld.sideStoryV66.resolution,branch);
   if(branch==='supervised-correction'){
    await at('temple-point');await click('Prise de chasse');await click('Trophée reconnu');
@@ -79,7 +79,7 @@ try{
    await capture(branch+'-07-deposition-error');await click('Conserver les faits ; limiter la conclusion à cette déclaration.');
   }
   await step('closure',10);assert.equal((await saved()).homeworld.sideStoryV66.completed,false);
-  await at('training-service');await click('Confirmer la suite donnée au dossier');await step('complete',11);await capture(branch+'-08-complete');
+  await at('training-service');await click('Confirmer la suite donnée à l’affaire');await step('complete',11);await capture(branch+'-08-complete');
   const finished=await saved();for(const key of fixedFields)assert.deepEqual(finished[key],baseline[key],key+' unchanged');
   assert.equal(finished.homeworld.sideStoryV66.completed,true);assert.equal(finished.homeworld.sideStoryV66.resolution,branch);
   await fs.writeFile(path.join(output,branch+'-played-save.json'),JSON.stringify(finished,null,2));

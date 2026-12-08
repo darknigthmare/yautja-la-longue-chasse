@@ -1,0 +1,3258 @@
+{
+  "schemaVersion": 1,
+  "id": "yautja-canonical-gap-audit-v5",
+  "createdAt": "2026-12-07",
+  "status": "audit-not-runtime-no-free-grants",
+  "auditScope": "master 260 raw workbook rows, 53 hunter presets, 50 mobility definitions, source enemy roster; human/other-species entries are not Yautja races",
+  "taxonomyRules": [
+    "Only canonically attested species are species. Body size, cranium, arms, prosthetics, armor, clan, specialization, publisher skins and game classes never automatically define a new race.",
+    "One physical individual can have many aliases and skins; do not generate new ID for aliases (Jotun/Grendel, Father/Njohrr).",
+    "Existing catalog entry ≠ playable profile ≠ art certified ≠ deployed companion; missing stages are independent.",
+    "NECA/PHG are licensed expanded media, not automatic film canon.",
+    "Production proposals, tiers, candidate acquisitions and stats never grant inventory, ownership, rank or loyalty."
+  ],
+  "sourcesReviewed": [
+    {
+      "path": "app/game/catalogueRoster.ts",
+      "rows": 260
+    },
+    {
+      "path": "app/game/hunterLore.ts",
+      "presets": 53
+    },
+    {
+      "path": "app/game/systems/mobility/catalogue.ts",
+      "models": 50
+    },
+    {
+      "path": "app/game/enemyRosterV7.ts",
+      "enemies": 30
+    },
+    {
+      "path": "docs/v33-vehicles-production-spec.md",
+      "externalReferences": "NECA Blade Fighter, Mat Hunkin hover bikes, Bone Bison"
+    },
+    {
+      "path": "docs/known-yautja-sprite-roster-v26.md",
+      "status": "animation matrix mostly missing"
+    },
+    {
+      "path": "docs/v44-user-hunters-intake.md",
+      "status": "large static PNG corpus, not animated/1to1"
+    },
+    {
+      "path": "docs/v33-vehicles-production-spec.md",
+      "status": "NECA Viper and Blade Fighter primary URLs reused from the existing documented sources, verified page text pending later QA"
+    }
+  ],
+  "groupCounts": {
+    "yautja-individual": 15,
+    "yautja-variant": 3,
+    "yautja-morphology": 5,
+    "non-yautja-ally": 3,
+    "fauna-boss": 1,
+    "fauna-companion": 1,
+    "fauna-enemy": 5,
+    "hazard-flora": 2,
+    "vehicle-completion": 1,
+    "vehicle-variant": 5,
+    "ship-completion": 1,
+    "weapon-asset": 4,
+    "gear-asset": 2
+  },
+  "entries": [
+    {
+      "id": "V5-HUN-VIPER",
+      "name": "Viper Predator",
+      "category": "yautja-individual",
+      "refName": "Viper Predator",
+      "link": "https://necaonline.com/2014/09/closer-look-viper-predator-action-figure-series-12/",
+      "source": "NECA Series 12 / clan Serpent",
+      "sourceTrust": "primary",
+      "status": "catalogue-only",
+      "priority": "P0",
+      "notes": "Chef du Serpent Clan et pilote Blade Fighter officiel NECA; deux gauntlets wristblades. Pas une race nouvelle.",
+      "roles": [
+        "xenomorph-hunter",
+        "mercenary-clan-leader",
+        "pilot"
+      ],
+      "methods": [
+        "clan-contract",
+        "quest"
+      ],
+      "statScope": [
+        "health",
+        "melee",
+        "xeno-tracking",
+        "technology",
+        "leadership"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "mobilityModelId": "blade_fighter_viper",
+        "masterRosterId": "Y-241",
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-SPIKED",
+      "name": "Spiked Tail Predator",
+      "category": "yautja-individual",
+      "refName": "Spiked Tail Predator",
+      "link": null,
+      "source": "NECA / Kenner licensed collectible",
+      "sourceTrust": "needs-primary",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Vérifier identité et éventuel Rogue Space Tribe; distinguer queue/dreads/équipement des traits d'une espèce.",
+      "roles": [
+        "clan-raider",
+        "spike-armor"
+      ],
+      "methods": [
+        "quest",
+        "reward"
+      ],
+      "statScope": [
+        "melee",
+        "armor",
+        "agility"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-202",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "needs-primary",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-HORNHEAD",
+      "name": "Hornhead Predator",
+      "category": "yautja-individual",
+      "refName": "Hornhead",
+      "link": null,
+      "source": "NECA / secondary reference",
+      "sourceTrust": "needs-primary",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Crête/cornes: d'abord morphologie individuelle; ne pas créer la race Hornhead sans source.",
+      "roles": [
+        "heavy-melee"
+      ],
+      "methods": [
+        "quest",
+        "clan-contract"
+      ],
+      "statScope": [
+        "armor",
+        "melee",
+        "jump"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-110",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "needs-primary",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-LASERSHOT",
+      "name": "Lasershot Predator",
+      "category": "yautja-individual",
+      "refName": "Lasershot Predator",
+      "link": null,
+      "source": "NECA / Kenner",
+      "sourceTrust": "needs-primary",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Armes de tir et architecture du plasma à sourcer; créer pivots/projectiles séparés.",
+      "roles": [
+        "heavy-ranged"
+      ],
+      "methods": [
+        "reward",
+        "shop"
+      ],
+      "statScope": [
+        "plasma",
+        "heat",
+        "aim",
+        "weaponModules"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-128",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "needs-primary",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-SCAVAGE",
+      "name": "Scavage Predator",
+      "category": "yautja-individual",
+      "refName": "Scavage Predator",
+      "link": null,
+      "source": "Kenner / NECA",
+      "sourceTrust": "needs-primary",
+      "status": "catalogue-only",
+      "priority": "P2",
+      "notes": "Ne pas confondre individu marchandisé et classe générique scavenger.",
+      "roles": [
+        "scavenger",
+        "trap-master"
+      ],
+      "methods": [
+        "quest",
+        "salvage"
+      ],
+      "statScope": [
+        "tracking",
+        "trap",
+        "endurance"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-178",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "needs-primary",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-HIVEWARS",
+      "name": "Hive Wars Predator",
+      "category": "yautja-individual",
+      "refName": "Hive Wars Predator",
+      "link": null,
+      "source": "Kenner / NECA",
+      "sourceTrust": "needs-primary",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Vérifier équipements contre les Xenomorphs et la provenance NECA, scènes AVP distinctes.",
+      "roles": [
+        "xeno-hive-specialist"
+      ],
+      "methods": [
+        "clan-contract",
+        "quest"
+      ],
+      "statScope": [
+        "acidResistance",
+        "trap",
+        "melee"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-108",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "needs-primary",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-NIGHTSTORM",
+      "name": "Nightstorm Predator",
+      "category": "yautja-individual",
+      "refName": "Nightstorm Predator",
+      "link": null,
+      "source": "Kenner / NECA",
+      "sourceTrust": "needs-primary",
+      "status": "catalogue-only",
+      "priority": "P2",
+      "notes": "Une version du Night Hunter Clan est une origine narrative, pas une espèce propre.",
+      "roles": [
+        "night-stalker"
+      ],
+      "methods": [
+        "clan-contract",
+        "quest"
+      ],
+      "statScope": [
+        "stealth",
+        "recon",
+        "nightVision"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-150",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "needs-primary",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-ANUBIS",
+      "name": "Anubis Predator",
+      "category": "yautja-individual",
+      "refName": "Anubis Predator",
+      "link": "https://forum.predator.illfonic.com/c/news/21",
+      "source": "Predator: Hunting Grounds DLC",
+      "sourceTrust": "primary-index",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Dossier PHG, silhouette et anims spécifiques; vérifier armes/masks sur DLC avant intégration.",
+      "roles": [
+        "ancient-rite"
+      ],
+      "methods": [
+        "reward",
+        "quest"
+      ],
+      "statScope": [
+        "ritual",
+        "melee",
+        "stealth"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-014",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary-index",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 5,
+        "recommendedLevel": 41,
+        "targetCap": 50,
+        "rarity": "légendaire",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-EXALTED",
+      "name": "Exalted One Predator",
+      "category": "yautja-individual",
+      "refName": "Exalted Predator",
+      "link": "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
+      "source": "Predator: Hunting Grounds DLC 2025",
+      "sourceTrust": "primary",
+      "status": "catalogue-only",
+      "priority": "P0",
+      "notes": "IllFonic confirme des Dual Swords et une jeune chasseuse Blooding Ritual. Pas un grade Elder automatique.",
+      "roles": [
+        "dual-blade-duelist",
+        "young-blood-ritual"
+      ],
+      "methods": [
+        "quest",
+        "tournament"
+      ],
+      "statScope": [
+        "dualSwords",
+        "stamina",
+        "dash"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-080",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-GLADIATOR",
+      "name": "Gladiator Predator",
+      "category": "yautja-individual",
+      "refName": "Gladiator Predator",
+      "link": "https://forum.predator.illfonic.com/c/news/21",
+      "source": "Predator: Hunting Grounds DLC",
+      "sourceTrust": "primary-index",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Archétype gladiateur de combat clos; combattant The PIT ≠ recrue vivante automatique.",
+      "roles": [
+        "pit-gladiator"
+      ],
+      "methods": [
+        "tournament",
+        "quest"
+      ],
+      "statScope": [
+        "melee",
+        "grapple",
+        "endurance"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-096",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary-index",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-AMAZON",
+      "name": "Amazon Predator",
+      "category": "yautja-individual",
+      "refName": "Amazon Predator",
+      "link": "https://predator.illfonic.com/news/coming-soon-predator-hunting-grounds-nextgen-with-bonus-content/",
+      "source": "PHG Hunting Party 2",
+      "sourceTrust": "primary",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Class de jungle source PHG, morph et tenue à distinguer d'une nouvelle espèce biologique.",
+      "roles": [
+        "jungle-scout"
+      ],
+      "methods": [
+        "quest",
+        "clan-contract"
+      ],
+      "statScope": [
+        "stealth",
+        "climb",
+        "tracking"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-009",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-PIRATE",
+      "name": "Pirate Predator",
+      "category": "yautja-individual",
+      "refName": "Pirate Predator",
+      "link": "https://predator.illfonic.com/news/coming-soon-predator-hunting-grounds-nextgen-with-bonus-content/",
+      "source": "PHG Hunting Party 2",
+      "sourceTrust": "primary",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Pirate PHG: adapter histoire de raid maritime sans déclarer un clan canonique supplémentaire.",
+      "roles": [
+        "maritime-raider"
+      ],
+      "methods": [
+        "quest",
+        "event"
+      ],
+      "statScope": [
+        "swim",
+        "melee",
+        "navigation"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-157",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-EXILED",
+      "name": "Exiled Predator",
+      "category": "yautja-individual",
+      "refName": "Exiled Predator",
+      "link": "https://predator.illfonic.com/",
+      "source": "Predator: Hunting Grounds DLC",
+      "sourceTrust": "primary-index",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Exiled ≠ Bad Blood par défaut; statut judiciaire ou scénario autonome.",
+      "roles": [
+        "exile",
+        "survival"
+      ],
+      "methods": [
+        "quest",
+        "agreement"
+      ],
+      "statScope": [
+        "stealth",
+        "survival",
+        "respect"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-081",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary-index",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-VIKING-PHG",
+      "name": "Viking Predator (PHG)",
+      "category": "yautja-individual",
+      "refName": "Viking Predator",
+      "link": "https://predator.illfonic.com/news/coming-soon-predator-hunting-grounds-nextgen-with-bonus-content/",
+      "source": "Predator: Hunting Grounds DLC",
+      "sourceTrust": "primary",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Ne pas fusionner automatiquement avec Grendel/Jotun (Killer of Killers). Battle Axe spécifique.",
+      "roles": [
+        "axe-melee"
+      ],
+      "methods": [
+        "tournament",
+        "quest"
+      ],
+      "statScope": [
+        "battleAxe",
+        "stamina",
+        "melee"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "masterRosterId": "Y-240",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-ONI-PHG",
+      "name": "Oni Predator (PHG)",
+      "category": "yautja-individual",
+      "refName": "Oni Predator",
+      "link": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+      "source": "Predator: Hunting Grounds DLC 2025",
+      "sourceTrust": "primary",
+      "status": "catalogue-only",
+      "priority": "P0",
+      "notes": "PHG Oni utilise un Chain Whip et furtivité; éviter confusion avec chasseur Japon féodal KOK.",
+      "roles": [
+        "stealth-chain-whip",
+        "ranged-reposition"
+      ],
+      "methods": [
+        "quest",
+        "reward"
+      ],
+      "statScope": [
+        "chainWhip",
+        "stealth",
+        "agility"
+      ],
+      "assetGap": "étude sourcée complète de la silhouette, tête/mandibules/dreads, armure/masque, armes en parties séparées, rig 6 morphologies et VFX/SFX",
+      "existing": {
+        "existingKokPreset": "kok-oni",
+        "masterRosterId": "Y-154",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-JOTUN-PHG",
+      "name": "Jotun / Grendel PHG adaptation",
+      "category": "yautja-variant",
+      "refName": "Jotun Predator",
+      "link": "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+      "source": "Predator: Hunting Grounds DLC 2026 / Killer of Killers",
+      "sourceTrust": "primary",
+      "status": "existing-preset-needs-equipment",
+      "priority": "P0",
+      "notes": "Même personnage présenté par IllFonic comme Grendel; ajouter armure/prothèse et Shock Gauntlet, PAS un double héros.",
+      "roles": [
+        "shock-gauntlet",
+        "prototype-cybernetics"
+      ],
+      "methods": [
+        "quest",
+        "reward"
+      ],
+      "statScope": [
+        "gauntletShock",
+        "melee",
+        "energy"
+      ],
+      "assetGap": "Arme de poing et augmentation modulaire; tester pose, pivot et déplacements 2D; ne pas créer de personnage Jotun supplémentaire.",
+      "existing": {
+        "hunterPresetId": "kok-jotun",
+        "masterRosterId": "Y-116",
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-FATHER-PHG",
+      "name": "Father / Njohrr PHG adaptation",
+      "category": "yautja-variant",
+      "refName": "Father Predator",
+      "link": "https://forum.predator.illfonic.com/t/the-father-predator-joins-the-hunt/37649",
+      "source": "Badlands / Predator: Hunting Grounds DLC 2026",
+      "sourceTrust": "primary",
+      "status": "existing-preset-needs-equipment",
+      "priority": "P0",
+      "notes": "Alias/tenue PHG du Njohrr déjà connu; Yautja Sword nouveau, pas race/clan/individu supplémentaire.",
+      "roles": [
+        "clan-chief",
+        "sword"
+      ],
+      "methods": [
+        "clan-commission",
+        "quest"
+      ],
+      "statScope": [
+        "yautjaSword",
+        "mandate",
+        "authority"
+      ],
+      "assetGap": "Sép. Yautja Sword, biomask, cape, rig Elder, états plasma et visuels PHG vs film, sans double portrait.",
+      "existing": {
+        "hunterPresetId": "dek-father",
+        "masterRosterId": "Y-084",
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 5,
+        "recommendedLevel": 41,
+        "targetCap": 50,
+        "rarity": "légendaire",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-WITCH-GEAR",
+      "name": "Witch Predator — drones",
+      "category": "yautja-variant",
+      "refName": "Witch Predator",
+      "link": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+      "source": "Predator: Hunting Grounds DLC 2025",
+      "sourceTrust": "primary",
+      "status": "existing-preset-needs-equipment",
+      "priority": "P1",
+      "notes": "Witch existe comme preset; rechercher le Drone consommable et son marquage furtif dans l'arsenal plutôt que nouveau PNJ.",
+      "roles": [
+        "drone-recon"
+      ],
+      "methods": [
+        "quest",
+        "craft"
+      ],
+      "statScope": [
+        "scanning",
+        "sightRange",
+        "droneCooldown"
+      ],
+      "assetGap": "Drone modulaire, camouflage, scan VFX et repli SFX; source PHG, pas de réutilisation gratuite de Falconer Drone.",
+      "existing": {
+        "hunterPresetId": "witch",
+        "masterRosterId": "Y-249",
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-FOURARMS",
+      "name": "Yautja à quatre bras",
+      "category": "yautja-morphology",
+      "refName": "Four-armed Predator",
+      "link": null,
+      "source": "Expanded universe / figurine, vérification à compléter",
+      "sourceTrust": "needs-primary",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Gabarit anatomique spécifique à vérifier; ne pas le classer espèce canonique avant étude. Nécessite 4 mains, deux paires gauntlet/pivots et animation.",
+      "roles": [
+        "four-arm-silhouette"
+      ],
+      "methods": [
+        "quest",
+        "clan-contract"
+      ],
+      "statScope": [
+        "limbRig",
+        "equipmentSlots",
+        "grappling"
+      ],
+      "assetGap": "Rig original quad-bras complet avant équipement: collision, prises, toutes poses et version dos.",
+      "existing": {
+        "masterRosterId": "Y-090",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "needs-primary",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-3MAND",
+      "name": "Yautja à trois mandibules",
+      "category": "yautja-morphology",
+      "refName": "Three-mandibled Predator",
+      "link": null,
+      "source": "Expanded universe / source primaire à identifier",
+      "sourceTrust": "needs-primary",
+      "status": "catalogue-only",
+      "priority": "P1",
+      "notes": "Anatomie facial distincte à vérifier; morph visual, pas race nouvelle auto-validée.",
+      "roles": [
+        "facial-rig"
+      ],
+      "methods": [
+        "quest",
+        "reward"
+      ],
+      "statScope": [
+        "mandibleRig",
+        "mouthSounds",
+        "vision"
+      ],
+      "assetGap": "Mandibules/yeux/masque compatible, SFX clicks/growls, deux perspectives de visage.",
+      "existing": {
+        "masterRosterId": "Y-216",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "needs-primary",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-SUPER",
+      "name": "Super Predators",
+      "category": "yautja-morphology",
+      "refName": "Super Predators",
+      "link": "https://www.20thcenturystudios.com/movies/predators",
+      "source": "Predators (2010)",
+      "sourceTrust": "primary",
+      "status": "existing-group-not-species",
+      "priority": "P1",
+      "notes": "Film mentionne 'new predator breed'; ne pas en déduire une nouvelle espèce biologiquement certifiée. Ensemble de morphologies et clan/techniques.",
+      "roles": [
+        "bulky",
+        "heavy-armor",
+        "rapid-strike"
+      ],
+      "methods": [
+        "clan-contract",
+        "quest"
+      ],
+      "statScope": [
+        "bodyMorph",
+        "perception",
+        "melee"
+      ],
+      "assetGap": "Corps massifs et équipements par membre existant, non une nouvelle entité 'Super Predator' recrutée.",
+      "existing": {
+        "masterRosterId": "Y-210",
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-FERAL",
+      "name": "Feral morphological style",
+      "category": "yautja-morphology",
+      "refName": "Feral Predator",
+      "link": "https://www.20thcenturystudios.com/movies/prey",
+      "source": "Prey (2022)",
+      "sourceTrust": "primary",
+      "status": "existing-preset-needs-variants",
+      "priority": "P1",
+      "notes": "Morphotype visuel existant; source ne prouve pas une sous-espèce propre. Vérifier proportions, crâne, masque et darts spécifiques.",
+      "roles": [
+        "feral-body"
+      ],
+      "methods": [
+        "quest",
+        "reward"
+      ],
+      "statScope": [
+        "anatomy",
+        "stamina",
+        "attack"
+      ],
+      "assetGap": "Six gabarits modularité et crâne Feral, armure os, masque séparé, système camouflage spécifique.",
+      "existing": {
+        "hunterPresetId": "feral-hunter",
+        "masterRosterId": "Y-085",
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-BIONIC",
+      "name": "Bionic / prosthetic body variant",
+      "category": "yautja-morphology",
+      "refName": "Bionic Predator",
+      "link": "https://predator.illfonic.com/news/coming-soon-predator-hunting-grounds-nextgen-with-bonus-content/",
+      "source": "Predator: Hunting Grounds DLC",
+      "sourceTrust": "primary",
+      "status": "existing-preset-needs-variants",
+      "priority": "P1",
+      "notes": "Prothèse cybernétique, pas race. Conservation de stats de corps blessé/augmenté, équipements modifiables.",
+      "roles": [
+        "prosthetic"
+      ],
+      "methods": [
+        "quest",
+        "craft"
+      ],
+      "statScope": [
+        "prosthesis",
+        "limbPivot",
+        "armor"
+      ],
+      "assetGap": "Pièces prothèses indépendantes et animations selon articulations.",
+      "existing": {
+        "hunterPresetId": "bionic",
+        "masterRosterId": "Y-029",
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "acolyte",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Yautja",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-HUN-MACHIKO",
+      "name": "Machiko Noguchi / humaine liée aux Yautja",
+      "category": "non-yautja-ally",
+      "refName": null,
+      "link": null,
+      "source": "Aliens vs Predator: Prey (comic/novel)",
+      "sourceTrust": "needs-primary",
+      "status": "not-in-master-as-yautja",
+      "priority": "P2",
+      "notes": "Personnage humain, pas Yautja ni nouveau morph: dossier allié ponctuel/quête héritage si continuité valide.",
+      "roles": [
+        "human-ally"
+      ],
+      "methods": [
+        "agreement",
+        "quest"
+      ],
+      "statScope": [
+        "humanHealth",
+        "weapons",
+        "trust"
+      ],
+      "assetGap": "Sprite humain 2D et rig propre, non tête Yautja.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "needs-primary",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "human",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-FAUNA-KALISK-ADULT",
+      "name": "Kalisk adulte",
+      "category": "fauna-boss",
+      "refName": null,
+      "link": "https://www.avpgalaxy.net/predator-movies/predator-badlands/kalisk/",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "secondary-verified",
+      "status": "juvenile-enemy-only",
+      "priority": "P0",
+      "notes": "Le registre contient kalisk-juvenile; adulte est une autre phase de la même espèce, non animal de compagnie vendable.",
+      "roles": [
+        "world-boss",
+        "regeneration"
+      ],
+      "methods": [
+        "quest",
+        "event"
+      ],
+      "statScope": [
+        "health",
+        "shell",
+        "regeneration",
+        "attackPatterns"
+      ],
+      "assetGap": "Boss multi-segments/poses, animation grande taille, VFX régénération, maps Genna et salles compatibles.",
+      "existing": {
+        "enemyId": "kalisk-juvenile",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "secondary-verified",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 5,
+        "recommendedLevel": 41,
+        "targetCap": 50,
+        "rarity": "légendaire",
+        "statsBlueprintKind": "fauna-boss",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Kalisk",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-FAUNA-BUD",
+      "name": "Bud — jeune Kalisk",
+      "category": "fauna-companion",
+      "refName": null,
+      "link": "https://www.avpgalaxy.net/predator-movies/predator-badlands/bud/",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "secondary-verified",
+      "status": "candidate-not-in-hound-roster",
+      "priority": "P0",
+      "notes": "Bud est un individu juvénile Kalisk, PAS un chien; compagnon de scénario spécial, ni capture libre ni clonage.",
+      "roles": [
+        "non-hound-companion",
+        "protective"
+      ],
+      "methods": [
+        "quest",
+        "agreement"
+      ],
+      "statScope": [
+        "health",
+        "shellDefense",
+        "loyalty",
+        "growth"
+      ],
+      "assetGap": "Vues roll-ball, défense coquille, vitesse, anims montées possibles seulement source; lieu spécial, pas chenil CITY-28.",
+      "existing": {
+        "enemyId": "kalisk-juvenile",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "secondary-verified",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "fauna-companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "Kalisk",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-FAUNA-BONEBISON",
+      "name": "Bone Bison sauvage (Genna)",
+      "category": "fauna-enemy",
+      "refName": null,
+      "link": "https://www.avpcentral.com/badlands-creatures-genna-monsters-guide",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "secondary-verified",
+      "status": "mount-original-adaptation-only",
+      "priority": "P0",
+      "notes": "La monture Bone-Bison de guerre existe dans le jeu comme adaptation originale, pas preuve de domestication canonique; ajouter faune sauvage.",
+      "roles": [
+        "heavy-grazer",
+        "charge"
+      ],
+      "methods": [
+        "discovery",
+        "quest"
+      ],
+      "statScope": [
+        "health",
+        "charge",
+        "armor",
+        "fear"
+      ],
+      "assetGap": "Sprite quadrupède sauvage source Badlands sans selle; ne pas copier identité de monture adaptée.",
+      "existing": {
+        "mobilityModelId": "bone_bison_war_mount",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "secondary-verified",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "fauna-enemy",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-FAUNA-LUNA",
+      "name": "Luna Bug",
+      "category": "fauna-enemy",
+      "refName": null,
+      "link": "https://www.avpcentral.com/badlands-creatures-genna-monsters-guide",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "secondary-verified",
+      "status": "candidate-no-enemy-id",
+      "priority": "P1",
+      "notes": "Distinguer insecte/lumière/attaque réelle de floraison à spores originale.",
+      "roles": [
+        "ambush-insect"
+      ],
+      "methods": [
+        "discovery",
+        "quest"
+      ],
+      "statScope": [
+        "speed",
+        "ambush",
+        "visibility"
+      ],
+      "assetGap": "Micro-poses, effets nocturnes, collision canopée.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "secondary-verified",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "fauna-enemy",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-FAUNA-VULTURE",
+      "name": "Genna Vulture",
+      "category": "fauna-enemy",
+      "refName": null,
+      "link": "https://www.avpcentral.com/badlands-creatures-genna-monsters-guide",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "secondary-verified",
+      "status": "candidate-no-enemy-id",
+      "priority": "P2",
+      "notes": "Faune ailée spécifique à sourcer dans images finales; ne pas la confondre avec Razorwing original.",
+      "roles": [
+        "flying-scavenger"
+      ],
+      "methods": [
+        "discovery",
+        "quest"
+      ],
+      "statScope": [
+        "flightSpeed",
+        "senses"
+      ],
+      "assetGap": "Vol aile par aile, nid, animations atterrissage.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "secondary-verified",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "fauna-enemy",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-FAUNA-ROCK",
+      "name": "Rock Biter",
+      "category": "fauna-enemy",
+      "refName": null,
+      "link": "https://www.avpcentral.com/badlands-creatures-genna-monsters-guide",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "secondary-needs-image",
+      "status": "candidate-no-enemy-id",
+      "priority": "P2",
+      "notes": "Faune rocheuse/embuscade à vérifier plans finaux, pas carte de mobilité.",
+      "roles": [
+        "rock-ambusher"
+      ],
+      "methods": [
+        "discovery",
+        "quest"
+      ],
+      "statScope": [
+        "armor",
+        "jaw",
+        "camouflage"
+      ],
+      "assetGap": "Découper mâchoire, body-rock et particules.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "secondary-needs-image",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "fauna-enemy",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-FAUNA-GRUB",
+      "name": "Explosive Grub",
+      "category": "fauna-enemy",
+      "refName": null,
+      "link": "https://www.avpcentral.com/badlands-creatures-genna-monsters-guide",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "secondary-needs-image",
+      "status": "candidate-no-enemy-id",
+      "priority": "P2",
+      "notes": "Créature explosive : comportement/final scene à vérifier; ne pas confondre avec VFX générique.",
+      "roles": [
+        "hazard-creature"
+      ],
+      "methods": [
+        "discovery",
+        "quest"
+      ],
+      "statScope": [
+        "areaDamage",
+        "fuse",
+        "radius"
+      ],
+      "assetGap": "VFX/SFX propre, explosion avec effets persistants et limite gore.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "secondary-needs-image",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 1,
+        "recommendedLevel": 1,
+        "targetCap": 50,
+        "rarity": "commun",
+        "statsBlueprintKind": "fauna-enemy",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "unresolved-alien-life",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-FLORA-RAZOR",
+      "name": "Razor Grass (Genna)",
+      "category": "hazard-flora",
+      "refName": null,
+      "link": "https://www.20thcenturystudios.com/movies/predator-badlands",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "primary-film-page-secondary-name",
+      "status": "candidate-specific-environment",
+      "priority": "P1",
+      "notes": "Le jeu a razor-reed original, mais ne pas déclarer équivalence canonique sans source/plan film.",
+      "roles": [
+        "traversal-hazard"
+      ],
+      "methods": [
+        "discovery"
+      ],
+      "statScope": [
+        "contactDamage",
+        "cutZone",
+        "collision"
+      ],
+      "assetGap": "Terrain interactif végétal tranchant et variantes art film.",
+      "existing": {
+        "enemyId": "razor-reed",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary-film-page-secondary-name",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "hazard-flora",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-FLORA-TREE",
+      "name": "Tree Vine / arbre carnivore (Genna)",
+      "category": "hazard-flora",
+      "refName": null,
+      "link": "https://www.20thcenturystudios.com/movies/predator-badlands",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "primary-film-page-secondary-name",
+      "status": "candidate-specific-environment",
+      "priority": "P1",
+      "notes": "Végétal mobile film; carnivore-vine original ne certifie pas fidélité 1:1.",
+      "roles": [
+        "grapple-trap",
+        "vertical-world"
+      ],
+      "methods": [
+        "discovery",
+        "quest"
+      ],
+      "statScope": [
+        "grapple",
+        "staminaDrain",
+        "breakStrength"
+      ],
+      "assetGap": "Rig liane/arbre en plusieurs pivots et collisions; VFX tractions.",
+      "existing": {
+        "enemyId": "carnivore-vine",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary-film-page-secondary-name",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "hazard-flora",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-ALLY-THIA",
+      "name": "Thia — synthétique de Badlands",
+      "category": "non-yautja-ally",
+      "refName": null,
+      "link": "https://www.20thcenturystudios.com/movies/predator-badlands",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "primary",
+      "status": "candidate-no-character-preset",
+      "priority": "P0",
+      "notes": "Alliée synthétique du film, pas une Yautja ni un chien; intégration via DLC/quest fidèle à continuité, tête/jambes séparées.",
+      "roles": [
+        "synthetic-navigator",
+        "lore-guide"
+      ],
+      "methods": [
+        "quest",
+        "agreement"
+      ],
+      "statScope": [
+        "health",
+        "repair",
+        "navigation",
+        "trust"
+      ],
+      "assetGap": "Rig synth distinct, bipède et version endommagée, dos, communication, animations portage.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "synthetic",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-ALLY-TESSA",
+      "name": "Tessa — synthétique de Badlands",
+      "category": "non-yautja-ally",
+      "refName": null,
+      "link": "https://www.20thcenturystudios.com/movies/predator-badlands",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "primary-film-secondary-name",
+      "status": "candidate-no-character-preset",
+      "priority": "P1",
+      "notes": "Distinguer de Thia et des synthétiques génériques; rôle antagoniste/quête, pas accord automatique.",
+      "roles": [
+        "corporate-hunter",
+        "synthetic"
+      ],
+      "methods": [
+        "quest"
+      ],
+      "statScope": [
+        "health",
+        "sensors",
+        "ranged"
+      ],
+      "assetGap": "Rig humain-synth, armement et états de destruction, non humain dreads.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary-film-secondary-name",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "companion",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "synthetic",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-VEH-BLADE-VIPER",
+      "name": "Blade Fighter Viper — fonctionnalité manquante",
+      "category": "vehicle-completion",
+      "refName": null,
+      "link": "https://store.necaonline.com/blogs/behind-the-scenes/closer-look-viper-predator-action-figure-from-series-12",
+      "source": "NECA Viper + Blade Fighter",
+      "sourceTrust": "primary",
+      "status": "catalogue-vehicle-no-full-runtime",
+      "priority": "P0",
+      "notes": "Déjà modèle blade_fighter_viper parmi les 50; compléter conduite, canons, cockpit et pièces séparées, pas 51e véhicule.",
+      "roles": [
+        "fighter-interceptor"
+      ],
+      "methods": [
+        "clan-contract",
+        "shop"
+      ],
+      "statScope": [
+        "engine",
+        "plasma",
+        "armor",
+        "capture"
+      ],
+      "assetGap": "Vue vide et pilote, ailes, lames, cockpit, pivot, canons, VFX propulsion.",
+      "existing": {
+        "mobilityModelId": "blade_fighter_viper",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-VEH-BLADE-KENNER",
+      "name": "Blade Fighter K-93 — version Kenner",
+      "category": "vehicle-variant",
+      "refName": null,
+      "link": "https://necaonline.com/2014/12/closer-look-predator-blade-fighter-vehicle-and-packaging/",
+      "source": "NECA / Kenner 1993 hommage",
+      "sourceTrust": "primary",
+      "status": "catalogue-vehicle-no-full-runtime",
+      "priority": "P0",
+      "notes": "Déjà blade_fighter_k93, silhouette Kenner Legacy = variante d'art, pas nouvelle mécanique 51e machine.",
+      "roles": [
+        "classic-fighter"
+      ],
+      "methods": [
+        "craft",
+        "reward"
+      ],
+      "statScope": [
+        "speed",
+        "plasma",
+        "seat"
+      ],
+      "assetGap": "Art source NECA, parties cockpit/canons/lames, échelle figurine ≠ mètres diégétiques.",
+      "existing": {
+        "mobilityModelId": "blade_fighter_k93",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-VEH-HOVERBAD",
+      "name": "Badlands Hoverbike — adaptation film",
+      "category": "vehicle-variant",
+      "refName": null,
+      "link": "https://www.20thcenturystudios.com/movies/predator-badlands",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "primary-film-page",
+      "status": "catalogue-model-needs-screen",
+      "priority": "P0",
+      "notes": "Motos clan_hoverbike / hunter_hoverbike existent; vérif film vs concepts WIP avant 1:1.",
+      "roles": [
+        "hover-bike"
+      ],
+      "methods": [
+        "shop",
+        "quest"
+      ],
+      "statScope": [
+        "speed",
+        "boost",
+        "armor"
+      ],
+      "assetGap": "Vues G/D, pièces antigrav, réacteurs, roue/selle, suspensions, VFX.",
+      "existing": {
+        "mobilityModelId": "hunter_hoverbike",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary-film-page",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-VEH-CLANLORD",
+      "name": "Hover Bike Clan Lord",
+      "category": "vehicle-variant",
+      "refName": null,
+      "link": null,
+      "source": "Demande historique de jeu / création originale",
+      "sourceTrust": "project-original",
+      "status": "proposed-variant-not-new-vehicle",
+      "priority": "P1",
+      "notes": "Référence du suivi V33 : variante lourde de clan_hoverbike, pas nouveau véhicule officiel.",
+      "roles": [
+        "heavy-hoverbike"
+      ],
+      "methods": [
+        "shop",
+        "clan-contract"
+      ],
+      "statScope": [
+        "armor",
+        "cargo",
+        "speed"
+      ],
+      "assetGap": "Selle/armure/cargo en overlay proportionnel; art original.",
+      "existing": {
+        "mobilityModelId": "clan_hoverbike",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "project-original",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-VEH-CARGOSLED",
+      "name": "Cargo Sled — variante/remorque",
+      "category": "vehicle-variant",
+      "refName": null,
+      "link": null,
+      "source": "Demande historique V33 / production originale",
+      "sourceTrust": "project-original",
+      "status": "needs-catalogue-reconciliation",
+      "priority": "P1",
+      "notes": "Dans ancien design, pas entrée 51 confirmée; peut être accessoire cargo du Trophy Carrier.",
+      "roles": [
+        "logistics-sled"
+      ],
+      "methods": [
+        "craft",
+        "shop"
+      ],
+      "statScope": [
+        "cargo",
+        "tow",
+        "handling"
+      ],
+      "assetGap": "Rig attache/remorque/racks et train d'atterrissage.",
+      "existing": {
+        "mobilityModelId": "trophy_carrier",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "project-original",
+        "verificationState": "primary-image-required",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-VEH-ESCAPEORB",
+      "name": "Escape Orb / sièges d'éjection Badlands",
+      "category": "vehicle-variant",
+      "refName": null,
+      "link": "https://www.20thcenturystudios.com/movies/predator-badlands",
+      "source": "Predator: Badlands 2025 / concept WIP",
+      "sourceTrust": "primary-film-page",
+      "status": "catalogue-model-needs-screen",
+      "priority": "P1",
+      "notes": "Déjà escape_orb : séquence d'éjection, pas duplication du vaisseau Kwei; concept WIP != film final.",
+      "roles": [
+        "escape-system"
+      ],
+      "methods": [
+        "quest",
+        "craft"
+      ],
+      "statScope": [
+        "safety",
+        "impact",
+        "flight"
+      ],
+      "assetGap": "Sphère séparée, système d'éjection, portes, amortisseur, animation d'entrée atmosphérique.",
+      "existing": {
+        "mobilityModelId": "escape_orb",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary-film-page",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 2,
+        "recommendedLevel": 11,
+        "targetCap": 50,
+        "rarity": "inhabituel",
+        "statsBlueprintKind": "vehicle",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-SHIP-KWEI",
+      "name": "Navire de Kwei — modules / continuité",
+      "category": "ship-completion",
+      "refName": null,
+      "link": "https://www.20thcenturystudios.com/movies/predator-badlands",
+      "source": "Predator: Badlands (2025)",
+      "sourceTrust": "primary",
+      "status": "ship-already-catalogued-needs-pieces",
+      "priority": "P0",
+      "notes": "Existe comme vaisseau Kwei dans la liste des coques; ajouter pièces, sas, modules, intérieur et variantes d'incident, sans achat universel.",
+      "roles": [
+        "personal-ship"
+      ],
+      "methods": [
+        "quest",
+        "heritage"
+      ],
+      "statScope": [
+        "hull",
+        "engine",
+        "doors"
+      ],
+      "assetGap": "Séparer coque, propulseurs, porte, fauteuil, système d'éjection et VFX.",
+      "existing": {
+        "shipId": "kwei-ship",
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "personal-ship",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-WEAP-CHAIN",
+      "name": "Chain Whip / Fouet à chaîne Oni",
+      "category": "weapon-asset",
+      "refName": null,
+      "link": "https://forum.predator.illfonic.com/t/oni-predator-is-here/36985",
+      "source": "PHG DLC Oni 2025",
+      "sourceTrust": "primary",
+      "status": "weapon-module-not-current-two-slot",
+      "priority": "P0",
+      "notes": "IllFonic confirme arme séparée, tirage et contrôle; chaque segment du fouet doit être découplé et animé.",
+      "roles": [
+        "whip-control"
+      ],
+      "methods": [
+        "quest",
+        "craft"
+      ],
+      "statScope": [
+        "grapple",
+        "stun",
+        "range",
+        "segments"
+      ],
+      "assetGap": "8+ segments, manche, tête/lames, filet colliders, recharge, SFX fouet/traction.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "weapon-asset",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-WEAP-SHOCK",
+      "name": "Shock Gauntlet Jotun",
+      "category": "weapon-asset",
+      "refName": null,
+      "link": "https://forum.predator.illfonic.com/t/the-jotun-predator-has-arrived/37412",
+      "source": "PHG DLC Jotun 2026",
+      "sourceTrust": "primary",
+      "status": "weapon-module-not-current-two-slot",
+      "priority": "P0",
+      "notes": "Onde ultrasonique de choc, prothèse et gauntlet; différent du wristblade classique.",
+      "roles": [
+        "sonic-gauntlet"
+      ],
+      "methods": [
+        "quest",
+        "craft"
+      ],
+      "statScope": [
+        "shock",
+        "area",
+        "cooldown"
+      ],
+      "assetGap": "Brassard, pivots, onde, cranks, VFX sonic et riposte.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "weapon-asset",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-WEAP-SWORD",
+      "name": "Yautja Sword Father",
+      "category": "weapon-asset",
+      "refName": null,
+      "link": "https://forum.predator.illfonic.com/t/the-father-predator-joins-the-hunt/37649",
+      "source": "PHG DLC Father 2026",
+      "sourceTrust": "primary",
+      "status": "weapon-module-not-current-two-slot",
+      "priority": "P0",
+      "notes": "Epée au tranchant plasma confirmée PHG, pas simple skin de combistick.",
+      "roles": [
+        "plasma-sword"
+      ],
+      "methods": [
+        "quest",
+        "craft"
+      ],
+      "statScope": [
+        "heat",
+        "melee",
+        "battery"
+      ],
+      "assetGap": "Lame/poignée/émission, VFX sur coup, orientation G/D, états chaud/froid.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 4,
+        "recommendedLevel": 31,
+        "targetCap": 50,
+        "rarity": "élite",
+        "statsBlueprintKind": "weapon-asset",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-WEAP-DRONE",
+      "name": "Witch Scout Drone",
+      "category": "gear-asset",
+      "refName": null,
+      "link": "https://forum.predator.illfonic.com/t/the-witch-predator-has-arrived/36352",
+      "source": "PHG DLC Witch 2025",
+      "sourceTrust": "primary",
+      "status": "gear-module-not-current-two-slot",
+      "priority": "P1",
+      "notes": "Drone consommable furtif et marquage scan, différent du Falconer drone si source le confirme.",
+      "roles": [
+        "cloaked-scout"
+      ],
+      "methods": [
+        "quest",
+        "craft"
+      ],
+      "statScope": [
+        "scanRadius",
+        "detection",
+        "time"
+      ],
+      "assetGap": "Drone déployé, icônes HUD, VFX scan et SFX signal/expiration.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "gear-asset",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-WEAP-DUAL",
+      "name": "Dual Swords Exalted",
+      "category": "weapon-asset",
+      "refName": null,
+      "link": "https://forum.predator.illfonic.com/t/exalted-predator-is-here/36265",
+      "source": "PHG DLC Exalted 2025",
+      "sourceTrust": "primary",
+      "status": "weapon-module-not-current-two-slot",
+      "priority": "P1",
+      "notes": "Deux lames distinctes; animation fente, croisement, recovery long.",
+      "roles": [
+        "dual-blades"
+      ],
+      "methods": [
+        "quest",
+        "reward"
+      ],
+      "statScope": [
+        "slash",
+        "lunge",
+        "stamina"
+      ],
+      "assetGap": "2 armes G/D, rig différent 6 gabarits, effet de fente, VFX et hitboxes.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "weapon-asset",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    },
+    {
+      "id": "V5-WEAP-FALCON",
+      "name": "Falconer drone de Predators",
+      "category": "gear-asset",
+      "refName": null,
+      "link": "https://www.20thcenturystudios.com/movies/predators",
+      "source": "Predators 2010",
+      "sourceTrust": "primary",
+      "status": "gear-module-not-current-two-slot",
+      "priority": "P1",
+      "notes": "Drone de poursuite de Falconer, ne pas confondre avec PHG Witch Drone.",
+      "roles": [
+        "falconer-drone"
+      ],
+      "methods": [
+        "quest",
+        "craft"
+      ],
+      "statScope": [
+        "recon",
+        "mark",
+        "sensor"
+      ],
+      "assetGap": "Drone articulé, animation vol/retour, synchronisation Falconer.",
+      "existing": {
+        "masterRosterId": null,
+        "hunterPresetId": null,
+        "mobilityModelId": null,
+        "shipId": null,
+        "enemyId": null
+      },
+      "production": {
+        "assetStatus": "unverified-1to1",
+        "animationStatus": "unverified",
+        "runtimeStatus": "audit-only",
+        "artReviewRequired": true
+      },
+      "sourceAudit": {
+        "referenceTier": "primary",
+        "verificationState": "reference-link-recorded",
+        "relationshipCanonical": false
+      },
+      "requirements": [
+        "source-identity",
+        "rig-per-view",
+        "gameplay-contract",
+        "acquisition-eligibility",
+        "save-authority",
+        "qa-1to1"
+      ],
+      "balancing": {
+        "tier": 3,
+        "recommendedLevel": 21,
+        "targetCap": 50,
+        "rarity": "rare",
+        "statsBlueprintKind": "gear-asset",
+        "status": "design-only-no-runtime-xp",
+        "nativeStatsPreserved": true,
+        "numericHealthDamageArmorSource": "not-established-for-this-new-candidate"
+      },
+      "taxonomy": {
+        "biologicalClass": "not-a-species",
+        "newCanonicalRaceAsserted": false,
+        "roleOrMorphNotSpecies": true
+      }
+    }
+  ],
+  "balanceDescription": "Tiers and recommendedLevel are original fan-game balancing targets ONLY. No XP/state/stat improvements are granted; the linked complete blueprint enumerates null values to author."
+}

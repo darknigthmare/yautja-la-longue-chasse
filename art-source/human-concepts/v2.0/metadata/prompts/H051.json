@@ -1,0 +1,13 @@
+{
+  "id": "H051",
+  "name": "Mizuno Sayo",
+  "full_body": "Image photographique individuelle de casting pour un jeu de chasse de science-fiction. Photoréalisme cinématographique sobre, personnage humain original, anatomie naturelle, peau et matières détaillées, vêtements pratiques historiquement crédibles usés, palette naturelle. Fond studio uni sombre gris olive, lumière latérale douce illuminant clairement le visage, léger contour lumineux, pas de décor narratif. Personnage adulte unique, aucun sosie de célébrité. Aucun texte, logo, cadre, collage, planche, gore, trophée humain ou accessoire futuriste. Une seule image par appel. EN PIED vertical2:3 tête et pieds entièrement visibles avec marge. Mizuno Sayo,femme japonaise de Nagasaki1608,32ans,duelliste au service d'un seigneur. Silhouette haute mince athlétique,visage ovale très anguleux,yeux noirs étroits,nez droit fin,peau claire soleil léger,cheveux noirs épais lissés en chignon bas pratique. Tenue sobre de début Edo: kosode gris anthracite manches retenues par corde tasuki,large hakama bleu nuit,obi brun sobre,deux sabres gainés longs et courts à ceinture,tabi usés et sandales paille. Pas d'armure lourde,pas de maquillage geisha,aucun décolleté. Main proche garde de sabre sans dégainer,posture de profil trois-quarts disciplinée,menton légèrement haut,regard ambitieux déterminé. Vêtements soignés mais usés aux poignets,petite corde tressée à ceinture.",
+  "portrait": "Use case identity-preserve. Nouvelle photo PORTRAIT CARRÉ1:1 tête et épaules de Mizuno Sayo32ans,strictement même duelliste japonaise que référence en pied. Conserver visage ovale anguleux,yeux noirs étroits,nez droit fin,peau claire,cheveux noirs chignon bas,tenue kosode anthracite et corde tasuki. Visage grand net,tête entière petite marge,regard caméra fier déterminé sans sourire,épaules de trois-quarts. Même fond studio gris olive sombre et lumière douce latérale,photoréalisme cinéma naturel. Aucun texte/logo/cadre,une seule personne.",
+  "revision_v2": {
+    "armed_at_selection": true,
+    "primary_weapon": "Sabre",
+    "edits": [],
+    "full_body_current": "full_body/H051_full_body.png",
+    "portrait_current": "portraits/H051_portrait.png"
+  }
+}

@@ -1,0 +1,1149 @@
+{
+  "schema": "produced-arsenal-build-input-v1",
+  "sourceAudit": {
+    "filename": "lot07_arsenal_inventory.json",
+    "sha256": "c298443b745cf4f9c24f75d3e616fbdae30210fb4062f0ee7e6ed9d3d1caca5c"
+  },
+  "items": [
+    {
+      "id": "city-wrist-computer-open",
+      "family_label_fr": "City Hunter",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "feral-backpack",
+      "family_label_fr": "Feral",
+      "preferred_png": {
+        "revision_of": "feral-backpack"
+      }
+    },
+    {
+      "id": "feral-camo-medical-device",
+      "family_label_fr": "Feral",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "feral-shield-cuff-folded",
+      "family_label_fr": "Feral",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "feral-shield-deployed",
+      "family_label_fr": "Feral",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "jungle-wrist-computer-closed",
+      "family_label_fr": "Jungle Hunter",
+      "preferred_png": {
+        "revision_of": "jungle-wrist-computer-closed"
+      }
+    },
+    {
+      "id": "jungle-wrist-computer-open",
+      "family_label_fr": "Jungle Hunter",
+      "preferred_png": {
+        "revision_of": "jungle-wrist-computer-open"
+      }
+    },
+    {
+      "id": "jungle-plasmacaster-support",
+      "family_label_fr": "Jungle Hunter",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "lasershot-detachable-claw-neca",
+      "family_label_fr": "lasershot",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "golden-angel-back-scabbard",
+      "family_label_fr": "Golden Angel",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "hornhead-back-sheath-neca",
+      "family_label_fr": "Hornhead",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "city-plasmacaster-blast-effect",
+      "family_label_fr": "City Hunter",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "jungle-plasmacaster-blast",
+      "family_label_fr": "Jungle Hunter",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "ahab-engineer-gun",
+      "family_label_fr": "Ahab",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "ahab-spear",
+      "family_label_fr": "Ahab",
+      "preferred_png": {
+        "revision_of": "ahab-spear"
+      }
+    },
+    {
+      "id": "alpha-bone-shuriken",
+      "family_label_fr": "Alpha",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "alpha-hook",
+      "family_label_fr": "Alpha",
+      "preferred_png": {
+        "revision_of": "alpha-hook"
+      }
+    },
+    {
+      "id": "alpha-hunting-staff",
+      "family_label_fr": "Alpha",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "alpha-wrist-blade-long",
+      "family_label_fr": "Alpha",
+      "preferred_png": {
+        "revision_of": "alpha-wrist-blade-long-r2"
+      }
+    },
+    {
+      "id": "alpha-wrist-blade-short",
+      "family_label_fr": "Alpha",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "boar-removable-shoulder-cannon-neca",
+      "family_label_fr": "boar",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "broken-tusk-double-bladed-spear-neca",
+      "family_label_fr": "Broken Tusk",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "broken-tusk-rifle-neca",
+      "family_label_fr": "Broken Tusk",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "city-combistick-collapsed",
+      "family_label_fr": "City Hunter",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "city-combistick-extended",
+      "family_label_fr": "City Hunter",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "city-net-launcher",
+      "family_label_fr": "City Hunter",
+      "preferred_png": {
+        "revision_of": "city-net-launcher"
+      }
+    },
+    {
+      "id": "city-smart-disc-front",
+      "family_label_fr": "City Hunter",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "clan-leader-staff-neca",
+      "family_label_fr": "Clan Leader",
+      "preferred_png": {
+        "revision_of": "clan-leader-staff-neca"
+      }
+    },
+    {
+      "id": "emissary1-rifle-packout-view-neca",
+      "family_label_fr": "emissary1",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "emissary2-rifle-packout-view-neca",
+      "family_label_fr": "emissary2",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "feral-combistick-collapsed",
+      "family_label_fr": "Feral",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "feral-spear-gun-neca",
+      "family_label_fr": "Feral",
+      "preferred_png": {
+        "revision_of": "feral-spear-gun-neca"
+      }
+    },
+    {
+      "id": "fugitive-lab-rifle-neca",
+      "family_label_fr": "fugitive",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "fugitive-lab-shuriken-neca",
+      "family_label_fr": "fugitive",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "golden-angel-sword",
+      "family_label_fr": "Golden Angel",
+      "preferred_png": {
+        "revision_of": "golden-angel-sword"
+      }
+    },
+    {
+      "id": "hornhead-champion-sword-neca",
+      "family_label_fr": "Hornhead",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "jungle-plasmacaster-barrel",
+      "family_label_fr": "Jungle Hunter",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "lasershot-grappling-hook-neca",
+      "family_label_fr": "lasershot",
+      "preferred_png": {
+        "revision_of": "lasershot-grappling-hook-neca"
+      }
+    },
+    {
+      "id": "samurai-katana-neca",
+      "family_label_fr": "samurai",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "scarface-maul",
+      "family_label_fr": "Scarface",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "scarface-spear-gun",
+      "family_label_fr": "Scarface",
+      "preferred_png": {
+        "revision_of": "scarface-spear-gun"
+      }
+    },
+    {
+      "id": "shaman-ritual-staff-neca",
+      "family_label_fr": "shaman",
+      "preferred_png": {
+        "revision_of": "shaman-ritual-staff-neca"
+      }
+    },
+    {
+      "id": "stone-heart-extended-blade-a-neca",
+      "family_label_fr": "stone-heart",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "warrior-battle-axe-neca",
+      "family_label_fr": "warrior",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "dek-razor-grass-whip-coiled-neca",
+      "family_label_fr": "dek",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "dek-razor-grass-whip-extended-neca",
+      "family_label_fr": "dek",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "kwei-yautja-sword-collapsed-neca",
+      "family_label_fr": "kwei",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "kwei-yautja-sword-extended-neca",
+      "family_label_fr": "kwei",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "snake-double-bladed-scythe-neca",
+      "family_label_fr": "snake",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "warrior-flail-neca",
+      "family_label_fr": "Warrior",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "feral-combistick-blade-half-neca",
+      "family_label_fr": "Feral",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "sinestro-corps-sword-neca",
+      "family_label_fr": "Sinestro Corps",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "sinestro-corps-spear-neca",
+      "family_label_fr": "Sinestro Corps",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "assassin-wristblade-neca",
+      "family_label_fr": "Assassin",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "ahab-wrist-blades-neca",
+      "family_label_fr": "Ahab",
+      "preferred_png": {
+        "revision_of": null
+      }
+    },
+    {
+      "id": "exiled-hook-war-club-phg",
+      "family_label_fr": "Exiled",
+      "preferred_png": {
+        "revision_of": null
+      }
+    }
+  ],
+  "catalogue_groups": [
+    {
+      "id": "ahab-engineer-gun",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "ahab-engineer-gun"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-ahab-arme-ahab-engineer-gun-tenue-en-main"
+      ],
+      "preferred_asset_ids": [
+        "ahab-engineer-gun"
+      ]
+    },
+    {
+      "id": "ahab-spear",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "ahab-spear"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-ahab-gadget-ahab-spear"
+      ],
+      "preferred_asset_ids": [
+        "ahab-spear-r2"
+      ]
+    },
+    {
+      "id": "alpha-bone-shuriken",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "alpha-bone-shuriken"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v185-alpha-neca-founder-arme-secondaire-alpha-shuriken-osseux"
+      ],
+      "preferred_asset_ids": [
+        "alpha-bone-shuriken"
+      ]
+    },
+    {
+      "id": "alpha-hook",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "alpha-hook"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v185-alpha-neca-founder-gadget-alpha-hook-osseux"
+      ],
+      "preferred_asset_ids": [
+        "alpha-hook-r3"
+      ]
+    },
+    {
+      "id": "alpha-hunting-staff",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "alpha-hunting-staff"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v185-alpha-neca-founder-arme-alpha-staff-de-chasse"
+      ],
+      "preferred_asset_ids": [
+        "alpha-hunting-staff"
+      ]
+    },
+    {
+      "id": "alpha-wrist-blades",
+      "classification": "weapon",
+      "relation": "separate-pair-components",
+      "basis_fr": "Deux composants de longueur différente rattachés au même variant_id de paire. PNG séparés conservés ; montage et échelle commune non validés.",
+      "main_component_or_view_ids": [
+        "alpha-wrist-blade-long",
+        "alpha-wrist-blade-short"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v185-alpha-neca-founder-lames-poignet-alpha-lames-de-poignet-en-os"
+      ],
+      "preferred_asset_ids": [
+        "alpha-wrist-blade-long-r3",
+        "alpha-wrist-blade-short"
+      ]
+    },
+    {
+      "id": "boar-removable-shoulder-cannon-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "boar-removable-shoulder-cannon-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "plasmacaster-necaother-boar-canon-depaule-amovible"
+      ],
+      "preferred_asset_ids": [
+        "boar-removable-shoulder-cannon-neca"
+      ]
+    },
+    {
+      "id": "broken-tusk-double-bladed-spear-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "broken-tusk-double-bladed-spear-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v185-broken-tusk-dachande-arme-broken-tusk-grande-lame-neca"
+      ],
+      "preferred_asset_ids": [
+        "broken-tusk-double-bladed-spear-neca"
+      ]
+    },
+    {
+      "id": "broken-tusk-rifle-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "broken-tusk-rifle-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v185-broken-tusk-dachande-arme-secondaire-broken-tusk-arme-a-feu-neca"
+      ],
+      "preferred_asset_ids": [
+        "broken-tusk-rifle-neca"
+      ]
+    },
+    {
+      "id": "city-combistick",
+      "classification": "weapon",
+      "relation": "distinct-states",
+      "basis_fr": "Les noms déclarés ou le même variant_id rattachent des états distincts ; compatibilité mécanique, échelle et transition non validées.",
+      "main_component_or_view_ids": [
+        "city-combistick-collapsed",
+        "city-combistick-extended"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-city-arme-city-hunter-lance-deployee",
+        "v183-city-arme-secondaire-city-hunter-lance-repliee"
+      ],
+      "preferred_asset_ids": [
+        "city-combistick-collapsed",
+        "city-combistick-extended"
+      ]
+    },
+    {
+      "id": "city-net-launcher",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "city-net-launcher"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-city-gadget-city-hunter-lance-filet-amovible"
+      ],
+      "preferred_asset_ids": [
+        "city-net-launcher-r2"
+      ]
+    },
+    {
+      "id": "city-plasmacaster-effect",
+      "classification": "companion-only",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [],
+      "companion_ids": [
+        "city-plasmacaster-blast-effect"
+      ],
+      "declared_variant_ids": [
+        "v183-city-plasmacaster-city-hunter-effet-d-explosion-du-canon"
+      ],
+      "preferred_asset_ids": [
+        "city-plasmacaster-blast-effect"
+      ]
+    },
+    {
+      "id": "city-smart-disc",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "city-smart-disc-front"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-city-dos-city-hunter-smart-disc-a-accrocher"
+      ],
+      "preferred_asset_ids": [
+        "city-smart-disc-front"
+      ]
+    },
+    {
+      "id": "city-wrist-computer",
+      "classification": "functional-equipment",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "city-wrist-computer-open"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-city-gauntlet-city-hunter-gauntlet-ouvrant"
+      ],
+      "preferred_asset_ids": [
+        "city-wrist-computer-open"
+      ]
+    },
+    {
+      "id": "clan-leader-staff-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "clan-leader-staff-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v182-clan-arme-clan-leader-baton-unique"
+      ],
+      "preferred_asset_ids": [
+        "clan-leader-staff-neca-r2"
+      ]
+    },
+    {
+      "id": "dek-whip-neca",
+      "classification": "weapon",
+      "relation": "distinct-states",
+      "main_component_or_view_ids": [
+        "dek-razor-grass-whip-coiled-neca",
+        "dek-razor-grass-whip-extended-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v182-dek-arme-dek-fouet-razor-grass-deploye",
+        "v182-dek-arme-secondaire-dek-fouet-razor-grass-enroule"
+      ],
+      "preferred_asset_ids": [
+        "dek-razor-grass-whip-coiled-neca",
+        "dek-razor-grass-whip-extended-neca"
+      ],
+      "basis_fr": "États de production rattachés au même groupe logique ; fidélité artistique non certifiée."
+    },
+    {
+      "id": "emissary-neca-rifle",
+      "classification": "weapon",
+      "relation": "complementary-published-views",
+      "basis_fr": "Groupe provisoire déjà présent dans le manifeste LOT06 : deux faces publiées et deux déclarations, identité physique non certifiée.",
+      "main_component_or_view_ids": [
+        "emissary1-rifle-packout-view-neca",
+        "emissary2-rifle-packout-view-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-emissary1-arme-emissary-1-rifle",
+        "v183-emissary2-arme-emissary-2-rifle"
+      ],
+      "preferred_asset_ids": [
+        "emissary1-rifle-packout-view-neca",
+        "emissary2-rifle-packout-view-neca"
+      ]
+    },
+    {
+      "id": "feral-camo-backpack",
+      "classification": "functional-equipment",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "feral-backpack"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v185-feral-prey-screen-dos-feral-camo-reveal-backpack-magnetique"
+      ],
+      "preferred_asset_ids": [
+        "feral-backpack-camo-r2"
+      ]
+    },
+    {
+      "id": "feral-camo-medical-device",
+      "classification": "functional-equipment",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "feral-camo-medical-device"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v185-feral-prey-screen-gadget-feral-camo-reveal-dispositif-medical"
+      ],
+      "preferred_asset_ids": [
+        "feral-camo-medical-device"
+      ]
+    },
+    {
+      "id": "feral-combistick",
+      "classification": "weapon",
+      "relation": "weapon-with-companions",
+      "basis_fr": "Combistick Feral NECA : état replié complet et moitié à lame séparée. La moitié séparée est consultable comme pièce détachée ; elle ne remplace jamais le visuel principal en chasse. Vue assemblée déployée complète encore manquante.",
+      "main_component_or_view_ids": [
+        "feral-combistick-collapsed"
+      ],
+      "companion_ids": [
+        "feral-combistick-blade-half-neca"
+      ],
+      "declared_variant_ids": [
+        "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee"
+      ],
+      "preferred_asset_ids": [
+        "feral-combistick-collapsed",
+        "feral-combistick-blade-half-neca"
+      ]
+    },
+    {
+      "id": "feral-shield",
+      "classification": "functional-equipment",
+      "relation": "distinct-states",
+      "basis_fr": "Les noms déclarés ou le même variant_id rattachent des états distincts ; compatibilité mécanique, échelle et transition non validées.",
+      "main_component_or_view_ids": [
+        "feral-shield-cuff-folded",
+        "feral-shield-deployed"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v184-feral-bouclier-feral-bouclier-deploye",
+        "v184-feral-bouclier-feral-bouclier-replie"
+      ],
+      "preferred_asset_ids": [
+        "feral-shield-cuff-folded",
+        "feral-shield-deployed"
+      ]
+    },
+    {
+      "id": "feral-spear-gun-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "feral-spear-gun-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v185-feral-prey-screen-arme-feral-neca-spear-gun-distinct-du-plasmacaster"
+      ],
+      "preferred_asset_ids": [
+        "feral-spear-gun-neca-r2"
+      ]
+    },
+    {
+      "id": "fugitive-lab-rifle-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "fugitive-lab-rifle-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-fugitive-arme-fugitive-lab-escape-rifle"
+      ],
+      "preferred_asset_ids": [
+        "fugitive-lab-rifle-neca"
+      ]
+    },
+    {
+      "id": "fugitive-lab-shuriken-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "fugitive-lab-shuriken-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-fugitive-arme-secondaire-fugitive-lab-escape-shuriken"
+      ],
+      "preferred_asset_ids": [
+        "fugitive-lab-shuriken-neca"
+      ]
+    },
+    {
+      "id": "golden-angel-sword",
+      "classification": "weapon",
+      "relation": "weapon-with-companions",
+      "basis_fr": "Une entrée d’arme accompagnée de son support, effet ou fourreau ; aucune arme supplémentaire créée par les compagnons.",
+      "main_component_or_view_ids": [
+        "golden-angel-sword"
+      ],
+      "companion_ids": [
+        "golden-angel-back-scabbard"
+      ],
+      "declared_variant_ids": [
+        "v182-golden-arme-golden-angel-epee",
+        "v182-golden-dos-ornement-golden-angel-fourreau-dorsal"
+      ],
+      "preferred_asset_ids": [
+        "golden-angel-back-scabbard",
+        "golden-angel-sword-r2"
+      ]
+    },
+    {
+      "id": "hornhead-champion-sword-neca",
+      "classification": "weapon",
+      "relation": "weapon-with-companions",
+      "basis_fr": "Une entrée d’arme accompagnée de son support, effet ou fourreau ; aucune arme supplémentaire créée par les compagnons.",
+      "main_component_or_view_ids": [
+        "hornhead-champion-sword-neca"
+      ],
+      "companion_ids": [
+        "hornhead-back-sheath-neca"
+      ],
+      "declared_variant_ids": [
+        "v185-hornhead-life-and-death-arme-hornhead-epee-de-champion",
+        "v185-hornhead-life-and-death-dos-ornement-hornhead-fourreau-dorsal-de-l-epee"
+      ],
+      "preferred_asset_ids": [
+        "hornhead-back-sheath-neca",
+        "hornhead-champion-sword-neca"
+      ]
+    },
+    {
+      "id": "jungle-plasmacaster",
+      "classification": "weapon",
+      "relation": "weapon-with-companions",
+      "basis_fr": "Une entrée d’arme accompagnée de son support, effet ou fourreau ; aucune arme supplémentaire créée par les compagnons.",
+      "main_component_or_view_ids": [
+        "jungle-plasmacaster-barrel"
+      ],
+      "companion_ids": [
+        "jungle-plasmacaster-support",
+        "jungle-plasmacaster-blast"
+      ],
+      "declared_variant_ids": [
+        "plasmacaster-necajungle-jungle-hunter-canon-articule-blast"
+      ],
+      "preferred_asset_ids": [
+        "jungle-plasmacaster-support",
+        "jungle-plasmacaster-blast",
+        "jungle-plasmacaster-barrel"
+      ]
+    },
+    {
+      "id": "jungle-wrist-computer",
+      "classification": "functional-equipment",
+      "relation": "distinct-states",
+      "basis_fr": "Les noms déclarés ou le même variant_id rattachent des états distincts ; compatibilité mécanique, échelle et transition non validées.",
+      "main_component_or_view_ids": [
+        "jungle-wrist-computer-closed",
+        "jungle-wrist-computer-open"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "gauntlet-necajungle-jungle-hunter-gauntlet-ouvrant"
+      ],
+      "preferred_asset_ids": [
+        "jungle-wrist-computer-closed-r2",
+        "jungle-wrist-computer-open-r2"
+      ]
+    },
+    {
+      "id": "kwei-combi-sword-neca",
+      "classification": "weapon",
+      "relation": "distinct-states",
+      "main_component_or_view_ids": [
+        "kwei-yautja-sword-collapsed-neca",
+        "kwei-yautja-sword-extended-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v182-kwei-arme-kwei-epee-yautja-deployee",
+        "v182-kwei-arme-secondaire-kwei-epee-yautja-repliee"
+      ],
+      "preferred_asset_ids": [
+        "kwei-yautja-sword-collapsed-neca",
+        "kwei-yautja-sword-extended-neca"
+      ],
+      "basis_fr": "États de production rattachés au même groupe logique ; fidélité artistique non certifiée."
+    },
+    {
+      "id": "lasershot-detachable-claw-neca",
+      "classification": "mechanical-attachment",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "lasershot-detachable-claw-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "trophee-necalaser-lasershot-griffes-amovibles"
+      ],
+      "preferred_asset_ids": [
+        "lasershot-detachable-claw-neca"
+      ]
+    },
+    {
+      "id": "lasershot-grappling-hook-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "lasershot-grappling-hook-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "arme-necalaser-lasershot-grappin-du-cannon"
+      ],
+      "preferred_asset_ids": [
+        "lasershot-grappling-hook-neca-r2"
+      ]
+    },
+    {
+      "id": "samurai-katana-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "samurai-katana-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "arme-necasamurai-samurai-katana"
+      ],
+      "preferred_asset_ids": [
+        "samurai-katana-neca"
+      ]
+    },
+    {
+      "id": "scarface-maul",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "scarface-maul"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v182-scarface-arme-secondaire-scarface-maul"
+      ],
+      "preferred_asset_ids": [
+        "scarface-maul"
+      ]
+    },
+    {
+      "id": "scarface-spear-gun",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "scarface-spear-gun"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v182-scarface-arme-scarface-spear-gun"
+      ],
+      "preferred_asset_ids": [
+        "scarface-spear-gun-r2"
+      ]
+    },
+    {
+      "id": "shaman-ritual-staff-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "shaman-ritual-staff-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "arme-necaother-shaman-baton-rituel"
+      ],
+      "preferred_asset_ids": [
+        "shaman-ritual-staff-neca-r2"
+      ]
+    },
+    {
+      "id": "snake-double-bladed-scythe-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "main_component_or_view_ids": [
+        "snake-double-bladed-scythe-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "arme-necasnake-snake-faux-double-lame"
+      ],
+      "preferred_asset_ids": [
+        "snake-double-bladed-scythe-neca"
+      ],
+      "basis_fr": "États de production rattachés au même groupe logique ; fidélité artistique non certifiée."
+    },
+    {
+      "id": "stone-heart-wrist-blades",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "stone-heart-extended-blade-a-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v182-stone-lames-poignet-stone-heart-blades-deployees-a-enficher"
+      ],
+      "preferred_asset_ids": [
+        "stone-heart-extended-blade-a-neca"
+      ]
+    },
+    {
+      "id": "warrior-battle-axe-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "main_component_or_view_ids": [
+        "warrior-battle-axe-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "arme-necaother-warrior-fleau-et-hache-neca"
+      ],
+      "preferred_asset_ids": [
+        "warrior-battle-axe-neca"
+      ]
+    },
+    {
+      "id": "warrior-flail-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "basis_fr": "Fléau NECA Ultimate Warrior ; référence de figurine, pas une arme attestée à l’écran dans Predator 2. Vue et calibration de travail à valider artistiquement.",
+      "main_component_or_view_ids": [
+        "warrior-flail-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "arme-necaother-warrior-fleau-et-hache-neca"
+      ],
+      "preferred_asset_ids": [
+        "warrior-flail-neca-r2"
+      ]
+    },
+    {
+      "id": "sinestro-corps-sword-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Sinestro Corps Predator — épée jaune NECA",
+      "basis_fr": "Épée jaune complète du Sinestro Corps Predator NECA. Modèle du crossover ; les dimensions et les détails reconstruits ne sont pas certifiés 1:1.",
+      "main_component_or_view_ids": [
+        "sinestro-corps-sword-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-sinestro-arme-sinestro-corps-predator-sword"
+      ],
+      "preferred_asset_ids": [
+        "sinestro-corps-sword-neca"
+      ]
+    },
+    {
+      "id": "sinestro-corps-spear-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Sinestro Corps Predator — lance jaune NECA",
+      "basis_fr": "Lance jaune complète du Sinestro Corps Predator NECA. Elle utilise le profil de jeu des armes d’hast ; la référence ne fournit pas de caractéristiques chiffrées canoniques.",
+      "main_component_or_view_ids": [
+        "sinestro-corps-spear-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-sinestro-arme-secondaire-sinestro-corps-predator-spear"
+      ],
+      "preferred_asset_ids": [
+        "sinestro-corps-spear-neca"
+      ]
+    },
+    {
+      "id": "assassin-wristblade-neca",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Assassin — lame de poignet amovible NECA",
+      "basis_fr": "Lame de poignet amovible Assassin NECA, équipée dans le boîtier de lames existant du chasseur. Le PNG représente la lame fonctionnelle, pas un nouveau gauntlet ; attache cachée et revers non validés.",
+      "main_component_or_view_ids": [
+        "assassin-wristblade-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-assassin-lames-poignet-assassin-wristblade-amovible"
+      ],
+      "preferred_asset_ids": [
+        "assassin-wristblade-neca"
+      ]
+    },
+    {
+      "id": "ahab-wrist-blades-neca",
+      "classification": "weapon",
+      "relation": "paired-blades-single-native-view",
+      "label_fr": "Ahab — lames de poignet NECA, configuration à deux lames",
+      "basis_fr": "Configuration NECA Ahab à deux lames, montée dans le boîtier de poignet existant. Les deux lames d’un seul PNG forment un unique modèle fonctionnel ; une autre configuration ne crée pas une arme supplémentaire. Racines et placement à valider en jeu.",
+      "main_component_or_view_ids": [
+        "ahab-wrist-blades-neca"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v183-ahab-lames-poignet-ahab-gauntlet-a-2-lames"
+      ],
+      "preferred_asset_ids": [
+        "ahab-wrist-blades-neca"
+      ]
+    },
+    {
+      "id": "exiled-hook-war-club-phg",
+      "classification": "weapon",
+      "relation": "single-component",
+      "label_fr": "Exiled — Hook, skin du War Club PHG",
+      "basis_fr": "Hook, variante visuelle du War Club dans Predator: Hunting Grounds. Modèle tenu distinct du crochet osseux Alpha, utilisant le profil de mêlée lourde de La Longue Chasse ; aucune reproduction des statistiques PHG n’est revendiquée. Prise partiellement masquée et revers à valider.",
+      "main_component_or_view_ids": [
+        "exiled-hook-war-club-phg"
+      ],
+      "companion_ids": [],
+      "declared_variant_ids": [
+        "v182-illfonic-arme-exiled-hook"
+      ],
+      "preferred_asset_ids": [
+        "exiled-hook-war-club-phg"
+      ]
+    }
+  ],
+  "productionDate": "2026-12-04",
+  "continuation": "LOT08–LOT10 : groupes et rôles explicites pour chaque PNG, sans changement des identités du LOT07. Les images des revues retenues sont rapprochées du catalogue."
+}

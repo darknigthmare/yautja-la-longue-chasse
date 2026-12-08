@@ -11,12 +11,13 @@ export interface HuntAccessibilityV112 {
   aimInput:"hold"|"toggle";
   fieldGuide:boolean;
   largeGlyphs:boolean;
+  hudStyle:"biomask"|"classic";
   gamepadButtons:HuntGamepadButtonsV112;
 }
 export const DEFAULT_HUNT_GAMEPAD_V112:HuntGamepadButtonsV112=Object.freeze({jump:0,melee:2,weapon:7,scan:4,cloak:3,heal:5,interact:1,weaponNext:8,gearOne:10,gearTwo:11,pause:9,aim:6});
 export const DEFAULT_HUNT_ACCESSIBILITY_V112:HuntAccessibilityV112=Object.freeze({
   version:1,ritualTiming:"normal",ritualConfirm:"press",gripInput:"hold",aimInput:"hold",
-  fieldGuide:true,largeGlyphs:true,gamepadButtons:DEFAULT_HUNT_GAMEPAD_V112,
+  fieldGuide:true,largeGlyphs:true,hudStyle:"biomask",gamepadButtons:DEFAULT_HUNT_GAMEPAD_V112,
 });
 const object=(raw:unknown):raw is Record<string,unknown>=>!!raw&&typeof raw==="object"&&!Array.isArray(raw);
 export function normalizeHuntAccessibilityV112(raw:unknown):HuntAccessibilityV112 {
@@ -31,6 +32,7 @@ export function normalizeHuntAccessibilityV112(raw:unknown):HuntAccessibilityV11
     gripInput:raw.gripInput==="toggle"?"toggle":"hold",
     aimInput:raw.aimInput==="toggle"?"toggle":"hold",
     fieldGuide:typeof raw.fieldGuide==="boolean"?raw.fieldGuide:true,
+    hudStyle:raw.hudStyle==="classic"?"classic":"biomask",
     largeGlyphs:typeof raw.largeGlyphs==="boolean"?raw.largeGlyphs:true,
     gamepadButtons:valid?Object.fromEntries(HUNT_GAMEPAD_ACTIONS_V112.map(action=>[action,source[action]])) as Record<HuntGamepadActionV112,number>:{...DEFAULT_HUNT_GAMEPAD_V112},
   };

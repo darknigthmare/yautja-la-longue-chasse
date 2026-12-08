@@ -1,5 +1,7 @@
 # SYS-15 — Progression Yautja — rangs, rites et responsabilités
 
+**Approfondissement R4 — 8 décembre 2026 :** [chapitre détaillé](SYS15-RANGS-RITES-RESPONSABILITES-R4-20261208.md) et [raccords carrière/rangs/époques](LOT-PARALLELE-SYS14-SYS15-SYS16-R4-20261208.md). Quatre parcours originaux en six phases, douze tâches et douze recettes de vérification complètent cette fiche. Les audits distinguent code inspecté, rapports de branches non fusionnées et conception à produire.
+
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
 > **Périmètre et priorité.** La progression est une reconnaissance sociale et rituelle, pas seulement des XP : une promotion change responsabilités, contacts, accès et défis tout en préservant la cohérence de la campagne.

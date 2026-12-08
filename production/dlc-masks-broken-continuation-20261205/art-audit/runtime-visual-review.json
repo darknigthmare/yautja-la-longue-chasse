@@ -1,0 +1,840 @@
+{
+  "schema": "yautja.masks-broken-lesson.runtime-visual-review.20261205.v1",
+  "date": "2026-12-05",
+  "status": "PASS_FOR_REVIEWED_RUNTIME_PRESENTATION",
+  "reviewer": "pending_art — independent agent visual inspection; not human artistic approval",
+  "sourceParentCommit": "2a93898daf2e49abcd4a7c38d040a684fa0d3979",
+  "scope": "Production lesson/prologue source review and the final captured browser presentation at desktop 1440 px, mobile 390 px and mobile 320 px. Silex remains candidate pedagogical art; existing native combat identity is checked for coherence, not newly certified as Silex gameplay.",
+  "basis": {
+    "browserReport": {
+      "path": "production/dlc-masks-broken-continuation-20261205/browser/report.json",
+      "sha256": "8d6418bfd285ee1f417062802d96fe7b5a4ebfef9f6f71af2417f3bce6d77d0d",
+      "status": "PASS",
+      "passedScenarios": 10,
+      "scenarioCount": 10,
+      "browserVersion": "153.0.8010.0"
+    },
+    "executedBundleInputs": {
+      "path": "production/dlc-masks-broken-continuation-20261205/browser/bundle-inputs.json",
+      "sha256": "ba0cfce90149e146257e38e8e641eeb5e0705f2b43754241e3abc9a7528db7cb",
+      "count": 310,
+      "reviewScope": "Five directly reviewed lesson/prologue files were rehashed and match the executed bundle. This review does not independently re-audit the other 305 inputs."
+    },
+    "sourceArtAudit": "production/dlc-masks-broken-continuation-20261205/art-audit/source-visual-audit.json"
+  },
+  "coverage": {
+    "captureFiles": 29,
+    "distinctCaptureSha256": 26,
+    "directlyViewedFinalImages": 26,
+    "additionalFilesVerifiedByIdenticalSha256": 3,
+    "poseGeometryMeasurements": 16,
+    "nativeSilexPngsVerified": 9,
+    "allNineDesktopPosesViewed": true,
+    "mobilePosesViewedPerWidth": [
+      "idle_00.png",
+      "special_1_00.png",
+      "special_1_01.png"
+    ],
+    "applicationOrImageEditsByReviewer": false
+  },
+  "findings": [
+    {
+      "id": "native-images",
+      "status": "PASS",
+      "finding": "All nine source paths are rendered as ordinary native PNG images and have matching original dimensions and SHA-256 across browser, local file and source audit. Every pose is reachable and represented by a desktop figure capture; original-pose links are exposed."
+    },
+    {
+      "id": "common-registration",
+      "status": "PASS",
+      "finding": "All 16 measurements have left/top offsets 0 within the surface and transform:none. Ordinary images use 2/3 of the surface width; specials use its full width, with equal height. This prevents the 64 px shift caused by centering 256-wide and 384-wide images independently. Absolute viewport Y may change with scrolling; relative image/surface origin is what is checked.",
+      "maximumWidthRoundingErrorPixels": 0.010416666666657193,
+      "roundingLimitPixels": 0.015625,
+      "noCombatPivotInferred": true
+    },
+    {
+      "id": "desktop-completeness",
+      "status": "PASS",
+      "finding": "All nine desktop poses retain the full native character and weapon; captions identify the action and image number. The active thrust tip is visible inside the surface."
+    },
+    {
+      "id": "mobile-active-thrust",
+      "status": "PASS",
+      "finding": "At 320 and 390 px viewport width, the active thrust retains the near-edge spear tip and both feet. Image and controls remain within the viewport horizontally; source notice/link are readable in the separate details view."
+    },
+    {
+      "id": "candidate-status-and-identity",
+      "status": "PASS",
+      "finding": "The expanded Repérage de la leçon identifies the nine poses as candidate illustrations with artistic review open. The prologue explicitly describes Silex demonstrating in the courtyard, then Jungle Hunter as the initial native fighter in the Fosse. Selection and briefing screenshots confirm Jungle Hunter, without a new Silex roster/atlas claim."
+    },
+    {
+      "id": "playback-separation",
+      "status": "PASS",
+      "finding": "Source code uses an 800 ms presentation cadence. Manual controls, finite completion, reduced motion and failure/retry are covered by the final browser scenarios. These are demonstration controls, not authored combat timings or new animation frames."
+    },
+    {
+      "id": "native-trial-coherence",
+      "status": "PASS",
+      "finding": "The final browser receipt records four real keyboard guards/ripostes in 552 ticks, zero mistakes and no match/run callbacks. Success and courtyard-evidence captures agree with that receipt. The visual reviewer inspected the report and captures and did not independently replay or inject the combat."
+    }
+  ],
+  "resolvedObservation": {
+    "id": "mobile-thrust-proof",
+    "initialObservation": "The first mobile captures showed the armement pose, while the active estoc has only 3 native pixels of right margin.",
+    "resolution": "Added and directly inspected mobile-320-frame-7-special_1_01.png and mobile-390-frame-7-special_1_01.png. Both show the entire spear tip and feet.",
+    "remainingIssue": false
+  },
+  "diagnostics": {
+    "pageErrors": 0,
+    "unexpectedHttpFailures": 0,
+    "expectedHttpFailures": [
+      {
+        "path": "/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/idle_00.png",
+        "status": 503,
+        "expected": true
+      }
+    ],
+    "requestFailures": 0,
+    "note": "The single HTTP 503 is deliberately injected for the missing-image/retry scenario. It is not counted as an unexpected network failure."
+  },
+  "limitations": [
+    "This is an agent source/capture review, not human artistic validation or canonical-franchise certification.",
+    "Whole-component desktop captures can exceed the viewport height. Mobile frame and details views are separate; no claim is made that the entire prologue fits on one screen.",
+    "No opposite-facing Silex view, hurt/KO, in-between frame, combat pivot, hitbox, attack timing or playable Silex fighter is added or validated.",
+    "Mobile image completeness is directly inspected for rest, armement and the widest active thrust; all nine poses are directly inspected on desktop. The other mobile pose states were not separately screenshot-reviewed.",
+    "Browser behavior is limited to the recorded Chromium headless harness and production components, not every browser or full deployed application.",
+    "Chromium headless shell reports all pages visible and focused. Blur is dispatched as an event; hidden visibility is emulated only at the browser document property while dispatching visibilitychange, then its original descriptor is restored. No simulation or progression state is changed. This does not claim an operating-system tab-switch test."
+  ],
+  "reviewedCode": [
+    {
+      "path": "app/game/PitMasksBrokenLesson.tsx",
+      "bytes": 7710,
+      "sha256": "0c253b093fc6bc30fcf3c2233ac99431fdd2526088fba0855c503f78b2bb303e",
+      "matchesExecutedBundle": true
+    },
+    {
+      "path": "app/game/PitMasksBrokenLesson.module.css",
+      "bytes": 1443,
+      "sha256": "e03c21c91acfe410f62893396ad0e1ecfab591417a6e7d8818ca047fd9644ce2",
+      "matchesExecutedBundle": true
+    },
+    {
+      "path": "app/game/systems/pitMasksBrokenLesson.ts",
+      "bytes": 3461,
+      "sha256": "cb7f223e2e7e18f9ad3e7d5d01e3b5e4cbd7a2d2d2b90444169a0a0f0f9896eb",
+      "matchesExecutedBundle": true
+    },
+    {
+      "path": "app/game/PitMasksBrokenPrologue.tsx",
+      "bytes": 5428,
+      "sha256": "c586c73081e07346969609b965f79fb99b3c13c2989d0191417df22fe2a8aba6",
+      "matchesExecutedBundle": true
+    },
+    {
+      "path": "app/game/PitMasksBrokenPrologue.module.css",
+      "bytes": 1701,
+      "sha256": "5bf7df73ad9354a0595e9637a2f81eae4ed961b30064ba3cbd92fe287aa0e444",
+      "matchesExecutedBundle": true
+    }
+  ],
+  "poseGeometry": [
+    {
+      "label": "desktop",
+      "index": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/idle_00.png",
+      "sha256": "72c127810506cc5ff1f28fe315e6ef41793e80c554068ecc4be7bad85bf3c5fe",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 256,
+      "imageHeight": 384,
+      "nativeWidth": 256,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "desktop",
+      "index": 1,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/idle_01.png",
+      "sha256": "e4c86c6ea37020801981a1f60a8d1aab8d4a612088b47ee114fb5e5a543c4564",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 256,
+      "imageHeight": 384,
+      "nativeWidth": 256,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "desktop",
+      "index": 2,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/walk_00.png",
+      "sha256": "1f0352b76b9ac9d322804afc68770a5fb9508f62f5cea56364e606e5edd9e38d",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 256,
+      "imageHeight": 384,
+      "nativeWidth": 256,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "desktop",
+      "index": 3,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/walk_01.png",
+      "sha256": "5a3f14e3d7250198f7d3ecc282d9b2585df6ac6fb85962fbf22231fdf81e9cf5",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 256,
+      "imageHeight": 384,
+      "nativeWidth": 256,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "desktop",
+      "index": 4,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/guard_00.png",
+      "sha256": "bee2f3ad1bc89970eff22558d7329544e9e7263c90cb71757bbacbd7cf564999",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 256,
+      "imageHeight": 384,
+      "nativeWidth": 256,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "desktop",
+      "index": 5,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/guard_01.png",
+      "sha256": "046bd2d4e7e77974b0489caf4e48715f9c44b554fa96e6b02ec26b6e3ad87531",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 256,
+      "imageHeight": 384,
+      "nativeWidth": 256,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "desktop",
+      "index": 6,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_00.png",
+      "sha256": "48f2cd9cf6c1dcc5276e0a53517828686a4d0b24c43693889421aca2a8229a8b",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 384,
+      "imageHeight": 384,
+      "nativeWidth": 384,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "desktop",
+      "index": 7,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_01.png",
+      "sha256": "8cccdbda671e1e1e492a13b40af66b5f8e937f466bcece455595330b6e1f9b51",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 384,
+      "imageHeight": 384,
+      "nativeWidth": 384,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "desktop",
+      "index": 8,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_02.png",
+      "sha256": "eebb90b422161ee9915c7bd093825b36b609e2b1831edd29925b48a22c61140a",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 384,
+      "imageHeight": 384,
+      "nativeWidth": 384,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "retry",
+      "index": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/idle_00.png",
+      "sha256": "72c127810506cc5ff1f28fe315e6ef41793e80c554068ecc4be7bad85bf3c5fe",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 384,
+      "surfaceHeight": 384,
+      "imageWidth": 256,
+      "imageHeight": 384,
+      "nativeWidth": 256,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    {
+      "label": "mobile-390",
+      "index": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/idle_00.png",
+      "sha256": "72c127810506cc5ff1f28fe315e6ef41793e80c554068ecc4be7bad85bf3c5fe",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 330.40625,
+      "surfaceHeight": 330.40625,
+      "imageWidth": 220.265625,
+      "imageHeight": 330.40625,
+      "nativeWidth": 256,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 0.86041259765625,
+      "scaleY": 0.8604329427083334
+    },
+    {
+      "label": "mobile-390",
+      "index": 6,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_00.png",
+      "sha256": "48f2cd9cf6c1dcc5276e0a53517828686a4d0b24c43693889421aca2a8229a8b",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 330.40625,
+      "surfaceHeight": 330.40625,
+      "imageWidth": 330.40625,
+      "imageHeight": 330.40625,
+      "nativeWidth": 384,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 0.8604329427083334,
+      "scaleY": 0.8604329427083334
+    },
+    {
+      "label": "mobile-390",
+      "index": 7,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_01.png",
+      "sha256": "8cccdbda671e1e1e492a13b40af66b5f8e937f466bcece455595330b6e1f9b51",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 330.40625,
+      "surfaceHeight": 330.40625,
+      "imageWidth": 330.40625,
+      "imageHeight": 330.40625,
+      "nativeWidth": 384,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 0.8604329427083334,
+      "scaleY": 0.8604329427083334
+    },
+    {
+      "label": "mobile-320",
+      "index": 0,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/idle_00.png",
+      "sha256": "72c127810506cc5ff1f28fe315e6ef41793e80c554068ecc4be7bad85bf3c5fe",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 260.40625,
+      "surfaceHeight": 260.40625,
+      "imageWidth": 173.59375,
+      "imageHeight": 260.40625,
+      "nativeWidth": 256,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 0.6781005859375,
+      "scaleY": 0.6781412760416666
+    },
+    {
+      "label": "mobile-320",
+      "index": 6,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_00.png",
+      "sha256": "48f2cd9cf6c1dcc5276e0a53517828686a4d0b24c43693889421aca2a8229a8b",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 260.40625,
+      "surfaceHeight": 260.40625,
+      "imageWidth": 260.40625,
+      "imageHeight": 260.40625,
+      "nativeWidth": 384,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 0.6781412760416666,
+      "scaleY": 0.6781412760416666
+    },
+    {
+      "label": "mobile-320",
+      "index": 7,
+      "path": "public/game/review/the-pit/les-masques-brises-v1/animations/lmb-silex/special_1_01.png",
+      "sha256": "8cccdbda671e1e1e492a13b40af66b5f8e937f466bcece455595330b6e1f9b51",
+      "matchesBrowserAndSourceAudit": true,
+      "offset": {
+        "left": 0,
+        "top": 0
+      },
+      "surfaceWidth": 260.40625,
+      "surfaceHeight": 260.40625,
+      "imageWidth": 260.40625,
+      "imageHeight": 260.40625,
+      "nativeWidth": 384,
+      "nativeHeight": 384,
+      "transform": "none",
+      "scaleX": 0.6781412760416666,
+      "scaleY": 0.6781412760416666
+    }
+  ],
+  "captures": [
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-prologue-overview.png",
+      "sha256": "eb56cbd96a40e2edb125162c9d6a9a8fb398116ed29eeefbe0748fd8306358b7",
+      "bytes": 950096,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole-component view shows courtyard, rack, lesson and native-practice explanation. It is taller than the viewport and does not claim simultaneous viewport fit."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-0-idle_00.png",
+      "sha256": "0597fee45f7aa24cbc425f5272ab3b2330357e2fa480f6b73cd337247c8a6691",
+      "bytes": 59461,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole native pose and caption visible; feet and weapon retained; same left origin within the 384px surface."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-1-idle_01.png",
+      "sha256": "afe2744f0adcc5c84eba13b5549dced99ea5555aac073debf53392208cbad57e",
+      "bytes": 60455,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole native pose and caption visible; feet and weapon retained; same left origin within the 384px surface."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-2-walk_00.png",
+      "sha256": "a610e6007a7432ed043005bf2721f3fea1c29dff3d899022a410255ff0eeda6a",
+      "bytes": 57548,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole native pose and caption visible; feet and weapon retained; same left origin within the 384px surface."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-3-walk_01.png",
+      "sha256": "a0288977b3a8ef297cb16c3bfe3b9d21505778b7f6158757c1cc04c27f195183",
+      "bytes": 53030,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole native pose and caption visible; feet and weapon retained; same left origin within the 384px surface."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-4-guard_00.png",
+      "sha256": "40124f2ba8f24746b88f4a34ca9c23f5be7f29789bfc17fa8aaab880e839b839",
+      "bytes": 62111,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole native pose and caption visible; feet and weapon retained; same left origin within the 384px surface."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-5-guard_01.png",
+      "sha256": "1578ec4d59a74eeb43fdef141ba31ab760ac2e2ca747849603a92f1a72cbe23b",
+      "bytes": 60707,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole native pose and caption visible; feet and weapon retained; same left origin within the 384px surface."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-6-special_1_00.png",
+      "sha256": "fda9a3db5fd72016e460a3d111f8228e2beaf2f24b4233bcaafc875131ce0378",
+      "bytes": 64680,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole native pose and caption visible; feet and weapon retained; same left origin within the 384px surface."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-7-special_1_01.png",
+      "sha256": "44cdc98c674337fce029ee1f5c27d2fb024693d2f61c4ce160f486e15c45ae6d",
+      "bytes": 61044,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole native pose and caption visible; feet and weapon retained; same left origin within the 384px surface."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-frame-8-special_1_02.png",
+      "sha256": "022127fb4897893178cce0d4b3b6106f9075046ca986ad70d903bf88ca722639",
+      "bytes": 63401,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "whole-component",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole native pose and caption visible; feet and weapon retained; same left origin within the 384px surface."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-source-status.png",
+      "sha256": "cdfb25a6e54160e6a165f4efc400307a16c84494c5e541731d2fbd996882a59b",
+      "bytes": 860578,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Expanded candidate-art notice and original-pose link readable. On mobile this is the details viewport; the companion frame screenshot supplies whole-image proof."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-complete-lesson.png",
+      "sha256": "2728f4cc072571445e2d716817f7e1e0016388311c7ffd5d62621a0d5833297b",
+      "bytes": 857190,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Ninth pose and completed-demonstration state visible; native-practice prerequisite is still separate."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-image-error.png",
+      "sha256": "5f62a16dbe8058a57bfbbf7243448c9f876c5289c4125bf18e2ee4634ca037e7",
+      "bytes": 854255,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Missing-pose placeholder and retry text/control visible; the lesson keeps its native-image layout and offers no invented substitute."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-image-retry-control.png",
+      "sha256": "5f62a16dbe8058a57bfbbf7243448c9f876c5289c4125bf18e2ee4634ca037e7",
+      "bytes": 854255,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": false,
+      "hashEquivalentTo": "desktop-image-error.png",
+      "observation": "Missing-pose placeholder and retry text/control visible; the lesson keeps its native-image layout and offers no invented substitute."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-frame-0-idle_00.png",
+      "sha256": "c6e7df78efc1c3851054d1ec6a135379747d7a89962b54fe807088faf3459c81",
+      "bytes": 73596,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole pose visible at uniform reduced scale; readable caption and action/playback controls; no horizontal clipping."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-frame-6-special_1_00.png",
+      "sha256": "fdff8dd5a553b4ead4d86bd3e2048dc541cad769ab7afc2aaea46f41a446b797",
+      "bytes": 77251,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole pose visible at uniform reduced scale; readable caption and action/playback controls; no horizontal clipping."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-frame-7-special_1_01.png",
+      "sha256": "67c92460640bb00f9dcf9d570c864d9b32d5dd84a97d7ce9f51345ce1d6ea310",
+      "bytes": 75740,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Active thrust entirely visible, including the near-edge spear tip and both feet; readable caption and controls; no horizontal clipping."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-controls.png",
+      "sha256": "67c92460640bb00f9dcf9d570c864d9b32d5dd84a97d7ce9f51345ce1d6ea310",
+      "bytes": 75740,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": false,
+      "hashEquivalentTo": "mobile-390-frame-7-special_1_01.png",
+      "observation": "Playback/action controls readable and reachable; exact duplicate bytes of the associated frame viewport."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-390-source-status.png",
+      "sha256": "b5a95f77d824ea53180fb7bd007d0424f6ad389d3f486791d714c7c62996c7dd",
+      "bytes": 83511,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Expanded candidate-art notice and original-pose link readable. On mobile this is the details viewport; the companion frame screenshot supplies whole-image proof."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-frame-0-idle_00.png",
+      "sha256": "1fb3ae4849071b1cd6acb7cdb05646712e6eb4b6a05c31614ae8f5c34de4f135",
+      "bytes": 60054,
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole pose visible at uniform reduced scale; readable caption and action/playback controls; no horizontal clipping."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-frame-6-special_1_00.png",
+      "sha256": "f06d48e6f71864e5b5740d66d6cc42c37e77dd5f80f887ff7115e86352de2c61",
+      "bytes": 63430,
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Whole pose visible at uniform reduced scale; readable caption and action/playback controls; no horizontal clipping."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-frame-7-special_1_01.png",
+      "sha256": "edf5dc73b56455fecbdd39b24a2bf892f834faef11c4ccc697c9c0df8746eda2",
+      "bytes": 61814,
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Active thrust entirely visible, including the near-edge spear tip and both feet; readable caption and controls; no horizontal clipping."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-controls.png",
+      "sha256": "edf5dc73b56455fecbdd39b24a2bf892f834faef11c4ccc697c9c0df8746eda2",
+      "bytes": 61814,
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": false,
+      "hashEquivalentTo": "mobile-320-frame-7-special_1_01.png",
+      "observation": "Playback/action controls readable and reachable; exact duplicate bytes of the associated frame viewport."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/mobile-320-source-status.png",
+      "sha256": "b545a5b663caa160cec12750fbd16de2190355468188e7e3dfe9db92315b94da",
+      "bytes": 69218,
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Expanded candidate-art notice and original-pose link readable. On mobile this is the details viewport; the companion frame screenshot supplies whole-image proof."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-rack-persisted.png",
+      "sha256": "f170d25de2c9b6687555fb7817f87eec7c5ac5a7ee7a19e280888104f4b60130",
+      "bytes": 905166,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Rack evidence and enabled native-practice entry visible; description names Jungle Hunter as the initial real fighter."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-native-practice-selection.png",
+      "sha256": "1790545e08cac9694d342c487685251e0a279e835da97db32d613f163c4dca67",
+      "bytes": 1328481,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Existing native selection visibly names Jungle Hunter as player1 and offers return to the courtyard; Silex is not presented as the selected playable fighter."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-native-trial-briefing.png",
+      "sha256": "3c84c1741e67268799520ea64b62e69910088c48bd0d6296265f5ea35f98a656",
+      "bytes": 1115266,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Existing riposte briefing visibly names Jungle Hunter/City Hunter and explains four guards/ripostes."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-native-trial-success.png",
+      "sha256": "8dfc97410dc36f4e87c9e5cbbcb8fa2ef7b1f735c82bfd9639decf175b5b6678",
+      "bytes": 1162208,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Native-trial success visibly shows four of four ripostes and zero errors; this screenshot is consistent with the final browser event receipt."
+    },
+    {
+      "file": "production/dlc-masks-broken-continuation-20261205/browser/desktop-authentic-guard-receipt.png",
+      "sha256": "8c932ad483505f78d633ca6675c9beeacc0e9cf0eb90fbe4d05ba39c5f0b1159",
+      "bytes": 910993,
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "captureMode": "actual-viewport",
+      "directlyViewed": true,
+      "hashEquivalentTo": null,
+      "observation": "Return to the courtyard displays the four-riposte evidence while keeping the Silex lesson distinct."
+    }
+  ]
+}

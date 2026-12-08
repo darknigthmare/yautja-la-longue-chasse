@@ -34,8 +34,9 @@ function stageAssault(){
   const team=state.teams.find(t=>t.id===teamId);
   return {id:teamId,teamId,side:"ally",unitId:team.unitId,hp:16,x:10+i*6};
  });
+ // Historical V144 synthetic HP precede V237 formation readiness records.
  return {state:{...state,active:{...state.active,assault:{
-  ...base,ap:70,actors,launched:[...ids]}}},ids};
+  ...base,supportV237:undefined,ap:70,actors,launched:[...ids]}}},ids};
 }
 function stageRts(){
  for(const id of api.WAR_SOURCE_RTS_IDS_V129){

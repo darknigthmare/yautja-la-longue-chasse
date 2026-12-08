@@ -54,7 +54,7 @@ test("a refused purchase acknowledgement never announces acquisition or grants a
   assert.deepEqual(Object.keys(h.updates[0]).sort(),["inventory","profile"]);
   assert.deepEqual(h.updates[0].inventory.fieldToolIds,["flaying-tool"]);
   assert.equal(h.updates[0].profile.clanMarks,120);
-  assert.match(h.toasts.at(-1),/Achat non confirmé/);
+  assert.match(h.toasts.at(-1),/Échange non confirmé/);
   assert.equal(h.toasts.some(value=>/acquis pour/.test(value)),false);
   assert.deepEqual(h.sounds,[]);
 });

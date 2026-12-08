@@ -1,0 +1,124 @@
+name: Modular weapons gameplay and persistence
+
+on:
+  pull_request:
+    paths:
+      - 'app/game/HuntCanvas.tsx'
+      - 'app/game/HunterRigPreview.tsx'
+      - 'app/game/ModularWeaponInspector.tsx'
+      - 'app/game/ProducedArsenalSection.tsx'
+      - 'app/game/WeaponModelGameplayDetails.tsx'
+      - 'app/game/modularWeapons.ts'
+      - 'app/game/producedArsenal.ts'
+      - 'app/game/data.ts'
+      - 'app/game/types.ts'
+      - 'app/game/save.ts'
+      - 'app/game/hunterRig.ts'
+      - 'app/game/systems/weaponModelGameplay.ts'
+      - 'app/game/systems/platformCollision.ts'
+      - 'app/game/systems/laserMineNetwork.ts'
+      - 'app/game/laserMineRendering.ts'
+      - 'app/game/systems/huntSystems.ts'
+      - 'app/game/systems/huntMeleeCombat.ts'
+      - 'app/game/systems/huntPlasmaTargeting.ts'
+      - 'app/game/systems/arsenal.ts'
+      - 'app/game/data/producedArsenal.json'
+      - 'app/game/data/modularWeaponKits.json'
+      - 'public/assets/produced-arsenal/**'
+      - 'app/game/ProducedArsenalSection.module.css'
+      - 'scripts/build-produced-arsenal-previews.mjs'
+      - 'public/assets/modular-weapons/**'
+      - 'production/modular-weapons-20261207/**'
+      - 'tests/weapon-model-*.test.mjs'
+      - 'tests/produced-arsenal-aim.test.mjs'
+      - 'tests/produced-arsenal.test.mjs'
+      - 'tests/produced-arsenal-render.test.mjs'
+      - 'tests/produced-arsenal-hunt-runtime.test.mjs'
+      - 'tests/produced-arsenal-save.test.mjs'
+      - 'tests/produced-arsenal-wrist-side.test.mjs'
+      - 'tests/hunt-melee-combat.test.mjs'
+      - 'tests/platform-collision.test.mjs'
+      - 'tests/modular-weapons.test.mjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/modular-weapons-gameplay.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  weapon-runtime:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1'
+      NODE_OPTIONS: '--max-old-space-size=4096'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/build-produced-arsenal-previews.mjs
+            /content/**/*.json
+            /public/**/manifest.json
+            /public/assets/produced-arsenal/
+            /public/assets/modular-weapons/
+            /production/modular-weapons-20261207/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install repository locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify native catalogue previews
+        run: node scripts/build-produced-arsenal-previews.mjs --check
+      - name: Check the combat and arsenal UI dependency graphs in separate processes
+        run: |
+          for target in hunt ui; do
+          YAUTJA_TYPECHECK_TARGET="$target" node --input-type=module <<'NODE'
+          import ts from 'typescript';
+          const config = ts.readConfigFile('tsconfig.json', ts.sys.readFile);
+          if (config.error) throw new Error(ts.flattenDiagnosticMessageText(config.error.messageText, '\n'));
+          const parsed = ts.parseJsonConfigFileContent(config.config, ts.sys, process.cwd());
+          const roots = ['node_modules/next/types/global.d.ts', ...(process.env.YAUTJA_TYPECHECK_TARGET === 'hunt'
+            ? ['app/game/HuntCanvas.tsx']
+            : ['app/game/HunterRigPreview.tsx', 'app/game/ModularWeaponInspector.tsx', 'app/game/ProducedArsenalSection.tsx'])];
+          const program = ts.createProgram(roots, {...parsed.options, noEmit: true, incremental: false});
+          const diagnostics = ts.getPreEmitDiagnostics(program);
+          console.log(ts.formatDiagnosticsWithColorAndContext(diagnostics, {
+            getCanonicalFileName: value => value, getCurrentDirectory: () => process.cwd(), getNewLine: () => '\n',
+          }));
+          if (diagnostics.length) process.exitCode = 1;
+          NODE
+          done
+      - name: Exercise model mechanics, native combat, checkpoints, rendering and ownership
+        run: >-
+          node --test --test-reporter=spec --test-concurrency=1
+          tests/weapon-model-gameplay.test.mjs
+          tests/weapon-model-checkpoint.test.mjs
+          tests/weapon-model-laser-mine.test.mjs
+          tests/weapon-model-world-collision.test.mjs
+          tests/weapon-model-recovery-physics.test.mjs
+          tests/produced-arsenal-hunt-runtime.test.mjs
+          tests/produced-arsenal-aim.test.mjs
+          tests/produced-arsenal.test.mjs
+          tests/produced-arsenal-render.test.mjs
+          tests/produced-arsenal-save.test.mjs
+          tests/produced-arsenal-wrist-side.test.mjs
+          tests/hunt-melee-combat.test.mjs
+          tests/platform-collision.test.mjs
+          tests/modular-weapons.test.mjs
+      - name: Verify the generated gameplay register matches production code
+        run: |
+          node production/modular-weapons-20261207/gameplay/export-profiles.mjs
+          git diff --exit-code -- production/modular-weapons-20261207/gameplay/profiles.json production/modular-weapons-20261207/gameplay/model-register.md

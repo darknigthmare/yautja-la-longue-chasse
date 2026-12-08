@@ -1,0 +1,75 @@
+{
+  "schema": "yautja.hunt-lifecycle-original-artifact-reference.v1",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "run": {
+    "id": 47209011706,
+    "attempt": 1,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47209011706",
+    "status": "completed",
+    "conclusion": "success",
+    "jobId": 144621069753,
+    "workflowPath": ".github/workflows/bible-tail-hunt-original-20261203.yml",
+    "workflowCommit": "92ed0eded51e9e6698fe7f6290e3cfaa8c101bb0"
+  },
+  "sourceCommit": "225c2262a71601d43cf3387b537179f6bb40ab1a",
+  "sourceAppTree": "b288ee4d1a5a518a14051cedd24914e10f027866",
+  "originalRecipe": {
+    "path": "scripts/qa-hunt-lifecycle-browser-v112.mjs",
+    "gitBlob": "f98eb4936d33a0cd1183c13e432b8768313ae2cb",
+    "directExecution": true,
+    "defaultWaitMs": 12000,
+    "observer": false,
+    "copiedRecipe": false,
+    "hostTimeoutExtended": false
+  },
+  "artifact": {
+    "id": 15777065780,
+    "name": "hunt-lifecycle-original-confirmation-92ed0eded51e9e6698fe7f6290e3cfaa8c101bb0",
+    "bytes": 2010112,
+    "url": "https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/47209011706/artifacts/15777065780",
+    "contains": [
+      "actual native report.json",
+      "original native PNG captures",
+      "raw execution.log",
+      "source.json",
+      "curated confirmation.json",
+      "runtime-materialization.json"
+    ],
+    "downloadedOrReconstructed": false
+  },
+  "stdoutEvidence": [
+    {
+      "path": "docs/qa/bible-tail-20261203/hunt-original-47209011706.source.stdout.log",
+      "gitBlob": "4bffaf7f9d7ddaf89796a67273396415634c7ca6"
+    },
+    {
+      "path": "docs/qa/bible-tail-20261203/hunt-original-47209011706.confirmation.stdout.log",
+      "gitBlob": "f0975ceb120db9d8605738814131529de2f5d780"
+    }
+  ],
+  "stdoutEvidenceKind": "Exact HUNT_ORIGINAL_SOURCE and HUNT_ORIGINAL_CONFIRMATION stdout lines recovered from the public Actions job log, with only the Actions timestamp prefixes omitted.",
+  "fullNativeReportReconstructed": false,
+  "interpretation": {
+    "originalScenariosPassed": 12,
+    "originalScenariosExpected": 12,
+    "actualNativeResources": 155,
+    "resourcePinsVerifiedAgainstSourceHead": true,
+    "jsErrors": 0,
+    "serverErrors": 0,
+    "httpErrors": 0,
+    "fallbackRequests": 0,
+    "trackedSourceClean": true,
+    "productMutation": false,
+    "observerRequiredForThisPass": false,
+    "initialRun": {
+      "id": 47192284890,
+      "conclusion": "FAIL",
+      "reclassified": false,
+      "causeProven": false
+    },
+    "performanceQualified": false,
+    "canonicalInventoryChecked": false,
+    "entireCampaignQualified": false,
+    "physicalDevicesQualified": false
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "startedAt": "2026-12-05T07:47:18.381Z",
+  "finishedAt": "2026-12-05T07:47:27.156Z",
+  "gitHead": "a4a83d844a98c6611cb81d2aff19521fb95d43f8",
+  "nodeVersion": "v24.22.3",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-concurrency=1",
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/produced-arsenal-render.test.mjs",
+    "tests/hunter-caster-colors-lot14.test.mjs",
+    "tests/user-hunter-variants.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs"
+  ],
+  "files": [
+    "tests/produced-arsenal-aim.test.mjs",
+    "tests/produced-arsenal-render.test.mjs",
+    "tests/hunter-caster-colors-lot14.test.mjs",
+    "tests/user-hunter-variants.test.mjs",
+    "tests/produced-arsenal-hunt-runtime.test.mjs"
+  ],
+  "inputSha256": {
+    "tests/produced-arsenal-aim.test.mjs": "92a0697599eb9124862b2efb6c7d7d7002b18fa7b36a6af419454f1d000d761e",
+    "tests/produced-arsenal-render.test.mjs": "d0fd5151a09d45742a94dd4b5c06a49ed2da229d87b0944f71c1bbd98ad1b77b",
+    "tests/hunter-caster-colors-lot14.test.mjs": "bbc39dfda82e9e5a93325b056478f92b9dff4349a820a1bad12c335fcc62aa11",
+    "tests/user-hunter-variants.test.mjs": "f87f5333465ef9bc17bd6c6b31b5a9306d548620653b620fe36aad627cbd1996",
+    "tests/produced-arsenal-hunt-runtime.test.mjs": "4e3d691bc31a99b2692a6752ef099952c3492bb83063373e28fba5cbffd5e6d5",
+    "app/game/producedArsenal.ts": "cb7e001aedcbd47d092df49efa6d40b55bf7008f2590e2b91ccf574747066ad8",
+    "app/game/HunterRigPreview.tsx": "b898cc71b22bd41cbf0b8af57950cd4a75e999be516ad75768b0536dd6902b61",
+    "app/game/HuntCanvas.tsx": "330b3e5164f018cfefcb0241812c96853014aae55c137664823bc0141c4275d8",
+    "app/game/data/userHunterVariants.json": "50ae0605f2cc0fa3e77d11e446eee5f27d0f3bebb68e42067def303b2bf7884f",
+    "app/game/data/producedArsenal.json": "719a643fad25b5d31bd02de22dfc069f33636c8fe9bfacefa1d110421f5ef35d"
+  },
+  "changedInputs": [],
+  "totals": {
+    "tests": 60,
+    "suites": 0,
+    "pass": 60,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "exitCode": 0,
+  "passed": true,
+  "log": "unit-tests.log",
+  "scope": "Targeted rerun after fixing complete user-reference cannon assembly shoulder attachment. Earlier 114-test report remains unchanged; counts are separate."
+}

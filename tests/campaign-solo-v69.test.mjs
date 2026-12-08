@@ -76,6 +76,23 @@ test('proofs with fabricated physical endpoints cannot be committed even if thei
   }
 });
 
+test('new observation checkpoints cannot exchange their rule or claim an unobserved patrol turn', () => {
+  const run = thresholdsCampaignRoute({ stop: 'signals' });
+  const turn = run.commits.find(commit => commit.receipts[0].id === 'veteran-observed');
+  const previous = turn.before.soloV69.checkpoint;
+  assert.equal(previous.observationRules, 1);
+  assert.equal(previous.observedTurns, 1);
+  const invented = structuredClone(turn.state);
+  invented.veteran.turns = previous.veteran.turns;
+  assert.equal(p.withSoloV69Progress(turn.before, turn.receipts, invented, stamp), null);
+  for (const observationRules of [undefined, 2]) {
+    const changed = { ...turn.state, observationRules };
+    assert.equal(p.withSoloV69Progress(turn.before, turn.receipts, changed, stamp), null);
+  }
+  const displaced = structuredClone(turn.state); displaced.player.facing = -1;
+  assert.equal(p.withSoloV69Progress(turn.before, turn.receipts, displaced, stamp), null);
+});
+
 test('the real 120-tick UI cadence commits physical subobjectives immediately and freezes exact retry arguments on refusal', () => {
   let save = p.startSoloV69Campaign(cohortCampaignRoute().save, stamp), state = p.createSoloV69State(), lastWrite = 0, writes = 0;
   const refused = new Set(), groundProofs = [];
@@ -86,7 +103,7 @@ test('the real 120-tick UI cadence commits physical subobjectives immediately an
     const argument = state, serializedArgument = JSON.stringify(argument);
     const write = () => out.receipts.length ? p.withSoloV69Progress(save, out.receipts, argument, stamp) : p.withSoloV69Checkpoint(save, argument, stamp);
     const candidate = write(); assert(candidate, `cadence rejected ${state.phase} tick${state.tick} posts${state.shadowPosts}`);
-    const kind = state.shadowPosts > before.shadowPosts ? 'post' : state.gateTimers.some((t, j) => t > before.gateTimers[j]) ? 'sas-open' : state.waitingSignal && !before.waitingSignal ? 'safe-wait' : state.scouted && !before.scouted ? 'river-scout' : '';
+    const kind = state.observedTurns > before.observedTurns ? 'observed-turn' : state.shadowPosts > before.shadowPosts ? 'post' : state.gateTimers.some((t, j) => t > before.gateTimers[j]) ? 'sas-open' : state.waitingSignal && !before.waitingSignal ? 'safe-wait' : state.scouted && !before.scouted ? 'river-scout' : '';
     if (kind && !refused.has(kind)) {
       // Simulate a durable callback refusing quota/readback: the candidate is
       // not installed, and no second simulation step may move from the proof.
@@ -100,7 +117,7 @@ test('the real 120-tick UI cadence commits physical subobjectives immediately an
     save = candidate; lastWrite = argument.tick; writes++;
   }
   assert.equal(state.phase, 'complete'); assert.equal(save.soloV69.status, 'completed'); assert.equal(save.soloV69.receipts.length, 12);
-  assert.deepEqual([...refused].sort(), ['post', 'river-scout', 'safe-wait', 'sas-open']); assert.equal(groundProofs.length, 4);
+  assert.deepEqual([...refused].sort(), ['observed-turn', 'post', 'river-scout', 'safe-wait', 'sas-open']); assert.equal(groundProofs.length, 5);
   assert(writes < 100, `movement must retain periodic autosave rather than writing every tick: ${writes}`);
   assert(save.soloV69.checkpoint.walked >= 10500); assert(save.soloV69.checkpoint.trainee.reached); assert(p.soloV69MatchesSave(save));
 });

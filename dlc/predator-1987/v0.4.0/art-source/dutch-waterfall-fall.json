@@ -1,0 +1,45 @@
+{
+  "id": "dutch-waterfall-fall",
+  "label": "Dutch — chute devant la cascade",
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "prompt": "Use case: stylized-concept. Asset type: one isolated transparent 2D game sprite.\nReconstruct Dutch's actual waterfall fall pose from Predator (1987), using the first attached film frame as the POSE and CLOTHING reference. Second image is existing game art for Arnold Schwarzenegger's face, wet short hair, muscular body, worn dark olive open utility vest, camo trousers and dark boots only; DO NOT copy its standing pose or backdrop.\nWhole adult man falling feet-down almost front-facing, leaning slightly toward screen left, his left-in-the-picture arm reaches outward sideways, right-in-the-picture arm raised and bent above shoulder, hands open, one knee bent inward, one leg lower and straighter, body off balance. Match the 1987 frame488 silhouette as closely as possible. Dark open tactical vest over bare chest and bare muscular arms, camo trousers, worn dark military boots, no gun, no shirt sleeves, no thick mud coating, no harness, no invented gear.\nDetailed semi-realistic painted 2D sprite, readable accurate anatomy, subdued damp blue-grey film lighting, similar edge and material treatment to existing sprite. Entire head, hands and both boots inside image with 10percent blank margin.\nTrue transparent alpha background outside the figure. Absolutely no waterfall, river, splashes, rocks, mist, smoke, glow, halo, gradient, floor, cast shadow, scenery, text, numbers, grid, border or duplicate poses. Single static falling pose, not an animation sheet.",
+  "transparentRequested": true,
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-488.jpg",
+      "filename": "frame-488.jpg",
+      "sha256": "39c85a57332849e26f07bbbce6fb4fd5910a1aed97825b0c4061abd760a283fe"
+    },
+    {
+      "role": "existing-game-art-identity-and-style",
+      "path": "assets/dutch-river.png",
+      "sha256": "1775879c56c2468a82c06faf76be3915a99b9bb432df6517941c0dadc6617367"
+    }
+  ],
+  "file": "assets/dutch-waterfall-fall.png",
+  "generatedSourceBasename": "exec-f4c56ff3-a976-45e2-9df3-2037d6f9ebb4.png",
+  "sha256": "2327173392e9b9ffc4f72411cc02f1e757a35decae706a847e8bf921ab60be75",
+  "width": 1024,
+  "height": 1536,
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "bounds": {
+    "x": 33,
+    "y": 24,
+    "width": 917,
+    "height": 1492
+  },
+  "reviewStatus": "reference-guided-candidate",
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "limitations": [
+    "Pose de chute guidée par le plan488; détails du visage et de l’équipement extrapolés depuis le sprite mouillé existant.",
+    "Une pose fixe. Son déplacement vertical dans la cinématique ne constitue pas une animation articulée de chute."
+  ]
+}

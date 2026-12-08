@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: V182: all six archived binary chunks have their exact sizes
+ok 1 - V182: all six archived binary chunks have their exact sizes
+  ---
+  duration_ms: 6.685024
+  type: 'test'
+  ...
+# Subtest: V182: candidate archive byte-level SHA256 is stable
+ok 2 - V182: candidate archive byte-level SHA256 is stable
+  ---
+  duration_ms: 178.653382
+  type: 'test'
+  ...
+# Subtest: V182: ZIP has exactly 10 transparent PNGs, valid CRCs and per-file SHA256
+ok 3 - V182: ZIP has exactly 10 transparent PNGs, valid CRCs and per-file SHA256
+  ---
+  duration_ms: 99.69963
+  type: 'test'
+  ...
+# Subtest: V182: forge offers a non-equippable review image, not a gameplay weapon
+ok 4 - V182: forge offers a non-equippable review image, not a gameplay weapon
+  ---
+  duration_ms: 6.071944
+  type: 'test'
+  ...
+# Subtest: V182: bible explicitly disclaims sourced 1-to-1 accuracy and marks crop-only studies
+ok 5 - V182: bible explicitly disclaims sourced 1-to-1 accuracy and marks crop-only studies
+  ---
+  duration_ms: 3.835113
+  type: 'test'
+  ...
+# Subtest: V182: no-repeat production ledger distinguishes draft PNG totals from approved art
+ok 6 - V182: no-repeat production ledger distinguishes draft PNG totals from approved art
+  ---
+  duration_ms: 1.791331
+  type: 'test'
+  ...
+# Subtest: all ten V182 gallery files match the immutable archived entries byte for byte
+ok 7 - all ten V182 gallery files match the immutable archived entries byte for byte
+  ---
+  duration_ms: 84.055969
+  type: 'test'
+  ...
+# Subtest: the ten paths contain nine decoded RGBA images, with the original mask/phase duplicate explicit
+ok 8 - the ten paths contain nine decoded RGBA images, with the original mask/phase duplicate explicit
+  ---
+  duration_ms: 281.244711
+  type: 'test'
+  ...
+# Subtest: every existing source, preference, pack and codex record keeps its complete ordered baseline
+ok 9 - every existing source, preference, pack and codex record keeps its complete ordered baseline
+  ---
+  duration_ms: 416.789853
+  type: 'test'
+  ...
+# Subtest: draft sources remain outside preference, character resolution and gameplay admission
+ok 10 - draft sources remain outside preference, character resolution and gameplay admission
+  ---
+  duration_ms: 19.933002
+  type: 'test'
+  ...
+# Subtest: each derivative compares to the same unaltered concept, without inventing independent parts or effects
+ok 11 - each derivative compares to the same unaltered concept, without inventing independent parts or effects
+  ---
+  duration_ms: 124.758391
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2509.819921

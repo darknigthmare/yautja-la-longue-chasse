@@ -1,0 +1,298 @@
+{
+  "schemaVersion": 1,
+  "id": "ref13-silhouette-e",
+  "full": [
+    15,
+    7,
+    468,
+    944
+  ],
+  "body": [
+    498,
+    22,
+    471,
+    935
+  ],
+  "gear": [
+    {
+      "slot": "mask",
+      "name": "Masque bronze à pointe courte",
+      "crop": [
+        1027,
+        6,
+        191,
+        224
+      ],
+      "target": [
+        0.378652,
+        -0.005513,
+        0.262921,
+        0.183021
+      ],
+      "nativePlacementRect": [
+        202,
+        33,
+        117,
+        166
+      ]
+    },
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks noirs",
+      "crop": [
+        1220,
+        5,
+        299,
+        243
+      ],
+      "target": [
+        0.232584,
+        -0.025358,
+        0.530337,
+        0.377067
+      ],
+      "nativePlacementRect": [
+        137,
+        15,
+        236,
+        342
+      ]
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière bronze gauche image",
+      "crop": [
+        1011,
+        234,
+        140,
+        165
+      ],
+      "target": [
+        0.162921,
+        0.167585,
+        0.222472,
+        0.126792
+      ],
+      "nativePlacementRect": [
+        106,
+        190,
+        99,
+        115
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière bronze droite image",
+      "crop": [
+        1353,
+        232,
+        158,
+        174
+      ],
+      "target": [
+        0.657303,
+        0.164278,
+        0.193258,
+        0.130099
+      ],
+      "nativePlacementRect": [
+        326,
+        187,
+        86,
+        118
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Harnais bronze croisé",
+      "crop": [
+        1143,
+        239,
+        209,
+        216
+      ],
+      "target": [
+        0.297753,
+        0.194046,
+        0.404494,
+        0.184123
+      ],
+      "nativePlacementRect": [
+        166,
+        214,
+        180,
+        167
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet gauche image à module rond",
+      "crop": [
+        1027,
+        407,
+        112,
+        155
+      ],
+      "target": [
+        0.085627,
+        0.344611,
+        0.127621,
+        0.115628
+      ],
+      "nativePlacementRect": [
+        59,
+        345,
+        82,
+        116
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet droit image",
+      "crop": [
+        1374,
+        404,
+        103,
+        163
+      ],
+      "target": [
+        0.806408,
+        0.344294,
+        0.124263,
+        0.121777
+      ],
+      "nativePlacementRect": [
+        379,
+        345,
+        82,
+        121
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture bronze et pagne brun",
+      "crop": [
+        1123,
+        480,
+        239,
+        244
+      ],
+      "target": [
+        0.3,
+        0.375965,
+        0.397753,
+        0.219405
+      ],
+      "nativePlacementRect": [
+        167,
+        379,
+        177,
+        199
+      ]
+    },
+    {
+      "slot": "knee-back",
+      "name": "Genouillère bronze gauche image",
+      "crop": [
+        1051,
+        594,
+        107,
+        124
+      ],
+      "target": [
+        0.24382,
+        0.629548,
+        0.173034,
+        0.101433
+      ],
+      "nativePlacementRect": [
+        142,
+        609,
+        77,
+        92
+      ]
+    },
+    {
+      "slot": "knee-front",
+      "name": "Genouillère bronze droite image",
+      "crop": [
+        1321,
+        594,
+        103,
+        124
+      ],
+      "target": [
+        0.601124,
+        0.629548,
+        0.168539,
+        0.101433
+      ],
+      "nativePlacementRect": [
+        301,
+        609,
+        75,
+        92
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Jambière bronze gauche image",
+      "crop": [
+        1071,
+        722,
+        116,
+        209
+      ],
+      "target": [
+        0.221973,
+        0.735637,
+        0.14257,
+        0.190247
+      ],
+      "nativePlacementRect": [
+        122,
+        702,
+        84,
+        179
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Jambière bronze droite image",
+      "crop": [
+        1291,
+        720,
+        119,
+        211
+      ],
+      "target": [
+        0.640336,
+        0.734232,
+        0.132811,
+        0.193057
+      ],
+      "nativePlacementRect": [
+        308,
+        701,
+        80,
+        181
+      ]
+    }
+  ],
+  "weapons": [],
+  "notes": [
+    "Microdétails et pieds hors champ reconstruits.",
+    "Aucune arme complète identifiable; aucune arme indépendante inventée.",
+    "Plaques latérales de hanche intégrées au kit ceinture plutôt que séparées."
+  ],
+  "sourceSheet": "generated/ref13-silhouette-e-kit.png",
+  "canvas": [
+    1536,
+    1024
+  ],
+  "cropCoordinateSystem": "absolute sheet pixels; polygon vertices also absolute",
+  "targetCoordinateSystem": "normalized to underlying body content bounds",
+  "reviewed": true,
+  "canonicalFidelity": "not-certified-1-to-1",
+  "placementReview": "2026-12-05: bounded to observed equipped native positions; source artwork unchanged."
+}

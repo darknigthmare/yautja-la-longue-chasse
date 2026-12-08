@@ -12,16 +12,18 @@ import {chromium} from "playwright-core";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const publicRoot=resolve(root,"public");
 const output=resolve(root,process.env.HUNT_GAUNTLET_V142_OUTPUT??"outputs/gauntlet-real-hunt-v142");
-const app=await build({
+const app=await build({external:['/game/*'],
   absWorkingDir:root,entryPoints:["tests/browser/gauntlet-real-hunt-v142.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",
+  // Native public URLs remain HTTP requests served from committed artwork below.
+  external:["/game/*"],
   outfile:"real-hunt-v142.js",logLevel:"warning",write:false,
 });
 const js=app.outputFiles.find(x=>x.path.endsWith(".js"))?.contents;
 const css=app.outputFiles.find(x=>x.path.endsWith(".css"))?.contents;
 assert.ok(js&&css,"Actual HuntCanvas fixture bundles JS and real CSS modules");
 const html=`<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>V142 Native HuntCanvas + V1 Save</title><style>body{margin:0;color:#e8faf0;background:#0d1720;font-family:system-ui}*{box-sizing:border-box}button{padding:7px 12px;min-height:40px}</style><link rel="stylesheet" href="/real-hunt-v142.css"></head><body><div id="root"></div><script src="/real-hunt-v142.js"></script></body></html>`;
-const served=new Map(),bad=[];
+const served=new Map(),bad=[],missingInterfaceAssets=new Set();
 const server=createServer(async(req,res)=>{
   try{
     const url=new URL(req.url??"/","http://127.0.0.1");
@@ -30,7 +32,7 @@ const server=createServer(async(req,res)=>{
     if(p==="/real-hunt-v142.js"){res.writeHead(200,{"content-type":"text/javascript; charset=utf-8"});res.end(js);return;}
     if(p==="/real-hunt-v142.css"){res.writeHead(200,{"content-type":"text/css; charset=utf-8"});res.end(css);return;}
     if(p==="/favicon.ico"){res.writeHead(204);res.end();return;}
-    if(p.startsWith("/game/assets/")&&/\.(webp|svg|png|jpg|jpeg)$/.test(p)){
+    if((p.startsWith("/game/assets/")||p.startsWith("/game/interface/"))&&/\.(webp|svg|png|jpg|jpeg)$/.test(p)){
       const path=resolve(publicRoot,p.slice(1));
       if(!path.startsWith(publicRoot+sep)){res.writeHead(403);res.end();return;}
       try{
@@ -42,6 +44,7 @@ const server=createServer(async(req,res)=>{
       }catch{
         // Sparse checkout excludes most unrelated gigabyte world art;
         // do NOT fake a successful film/biome asset or a gameplay claim.
+        if(p.startsWith("/game/interface/"))missingInterfaceAssets.add(p);
         if(bad.length<250)bad.push(p);
         res.writeHead(404,{"content-type":"text/plain"});res.end("asset unavailable in sparse QA checkout");
       }
@@ -162,6 +165,7 @@ try{
   browserErrors:errors,oneToOneFilmApproved:0,allMissionsTested:false,
  };
  await writeFile(resolve(output,"v142-real-hunt-browser-evidence.json"),JSON.stringify(report,null,2)+"\n");
+ assert.deepEqual([...missingInterfaceAssets],[],"Requested native HUD artwork must exist in the public tree");
  assert.equal(errors.length,0,JSON.stringify(errors));
  assert.equal(checks.length,4);
  console.log(JSON.stringify(report,null,2));

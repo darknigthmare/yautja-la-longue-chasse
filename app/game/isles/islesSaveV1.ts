@@ -1,6 +1,9 @@
 /** The Isles V1 · mode profile `islesV1`, stored under its own local key. It never reads or
  * writes the campaign slots (decision of 21 November 2026: no effect on the campaign). */
 
+import {altarCodexEntry, altarFragments} from "./islesAltarFragmentsV211.ts";
+import {normalizeIslesFieldcraftV268, type IslesFieldcraftPersistentV268} from "./islesFieldcraftV268";
+
 export const ISLES_PROFILE_KEY_V1 = "yautja.isles.profile.v1";
 export const ISLES_PROFILE_VERSION_V1 = 1;
 
@@ -31,6 +34,8 @@ export function isIslesBossSpoilKindV1(value: unknown): value is IslesBossSpoilK
   return value === "kost" || value === "hale-mask";
 }
 
+export type IslesReadyWeapon = "blade" | "plasma";
+
 /** The board of the free hunt of the whole archipelago (islesArchipelagoHuntV1.ts): the contracts read on a game day of a
  * world (its seed), on an island, and how far they are. Absent from the profiles written before it. */
 export interface IslesArchipelagoHuntSaveV1 {
@@ -41,6 +46,8 @@ export interface IslesArchipelagoHuntSaveV1 {
 }
 
 export interface IslesProfileV1 {
+  fieldcraftV268?: IslesFieldcraftPersistentV268;
+  readyWeapon: IslesReadyWeapon;
   version: 1;
   honor: number;
   /** Reputation levels lost to grave faults, applied on top of the honor thresholds. */
@@ -79,12 +86,12 @@ function migrateCordon(raw: unknown): IslesCordonProfileV1 | null {
 }
 
 export function defaultIslesProfileV1(): IslesProfileV1 {
-  return {version: 1, honor: 0, reputationPenalty: 0, faults: 0, worldSeconds: 0, trophies: [], lairs: [], fragments: [], codex: [],
+  return {version: 1, readyWeapon: "blade", honor: 0, reputationPenalty: 0, faults: 0, worldSeconds: 0, trophies: [], lairs: [], fragments: [], codex: [],
     bountiesClaimed: [], legendariesTaken: [], trialBestSeconds: null, trialMedals: [], missions: {}, contracts: {day: -1, accepted: [], done: [], progress: {}}};
 }
 
-const strings = (value: unknown, limit = 500): string[] =>
-  Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === "string" && item.length <= 80))].slice(0, limit) : [];
+const strings = (value: unknown, limit = 500, maxLength = 80): string[] =>
+  Array.isArray(value) ? [...new Set(value.filter((item): item is string => typeof item === "string" && item.length <= maxLength))].slice(0, limit) : [];
 const count = (value: unknown, max = 1e9) => typeof value === "number" && Number.isFinite(value) ? Math.min(max, Math.max(0, value)) : 0;
 
 /** Reads the stored board of the archipelago's hunt; anything that is not one gives none. */
@@ -125,6 +132,15 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
       bossSpoils.push({kind, x, y, z, inside: kind === "kost" ? "halcyon-manor" : null});
     }
   }
+  const fragments = strings(value.fragments, 100);
+  const codex = strings(value.codex, 200, 1000);
+  // Early profiles kept the fragment IDs but discarded inscriptions longer than 80 characters.
+  for (const fragment of altarFragments) {
+    if (fragments.includes(fragment.id)) {
+      const entry = altarCodexEntry(fragment);
+      if (!codex.includes(entry)) codex.push(entry);
+    }
+  }
   const contracts = (value.contracts ?? {}) as Record<string, unknown>;
   const progress: Record<string, number> = {};
   if (contracts.progress && typeof contracts.progress === "object") {
@@ -136,15 +152,18 @@ export function migrateIslesProfileV1(raw: unknown): IslesProfileV1 {
   if (value.missions && typeof value.missions === "object") {
     for (const [key, state] of Object.entries(value.missions as Record<string, unknown>)) if (state === "done" && key.length <= 40) missions[key] = "done";
   }
+  const fieldcraft=normalizeIslesFieldcraftV268(value.fieldcraftV268);
   return {
     version: 1,
+    ...(fieldcraft ? {fieldcraftV268:fieldcraft} : {}),
+    readyWeapon: value.readyWeapon === "plasma" ? "plasma" : "blade",
     honor: count(value.honor),
     reputationPenalty: Math.round(count(value.reputationPenalty, 9)),
     faults: Math.round(count(value.faults, 1e6)),
     worldSeconds: count(value.worldSeconds),
     trophies,
     ...(bossSpoils.length ? {bossSpoils} : {}),
-    lairs: strings(value.lairs, 50), fragments: strings(value.fragments, 100), codex: strings(value.codex, 200),
+    lairs: strings(value.lairs, 50), fragments, codex,
     bountiesClaimed: strings(value.bountiesClaimed, 50), legendariesTaken: strings(value.legendariesTaken, 50),
     trialBestSeconds: typeof value.trialBestSeconds === "number" && Number.isFinite(value.trialBestSeconds) && value.trialBestSeconds > 0 ? value.trialBestSeconds : null,
     trialMedals: strings(value.trialMedals, 10), missions,

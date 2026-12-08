@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "systemId": "INTERSYS-R4",
+  "status": "design-only-not-executed",
+  "sourceDocument": "LOT-PARALLELE-SYS14-SYS15-SYS16-R4-20261208.md",
+  "scenarios": [
+    {
+      "id": "INTERSYS-R4-QA-001",
+      "title": "Un résultat du PIT ne devient ni une seconde récompense ni plusieurs preuves rituelles",
+      "preconditions": [
+        "Un résultat natif admissible possède son identité de session, son mode, ses participants et sa confirmation chez le propriétaire du PIT.",
+        "Une demande de recevabilité de ce résultat existe dans le futur raccord de campagne, avec son propre dossier et son usage autorisé.",
+        "Un replay, une séance d'entraînement et un résultat distinct réellement joué sont également disponibles."
+      ],
+      "steps": [
+        "Présenter le résultat admissible, confirmer une seule réception prévue et recharger avant puis après son acquittement.",
+        "Représenter ce résultat par l'historique, le replay et une seconde demande ; tenter de le compter comme deux chasses indépendantes.",
+        "Produire assez de résultats natifs dans le banc du propriétaire pour dépasser la fenêtre des 1 024 identifiants récents, puis représenter l'ancienne demande déjà réglée.",
+        "Présenter un ancien résultat dont l'origine recevable n'est plus attestable, puis le résultat distinct réellement joué."
+      ],
+      "expected": [
+        "Le règlement du PIT reste dans son domaine ; aucune marque, mission, mort, propriété ou promotion de campagne ne découle d'une simple copie du résultat.",
+        "Le destinataire conserve l'usage déjà confirmé ; un reçu de qualification ne disparaît pas avec l'éviction du cache récent du PIT.",
+        "Le replay et l'entraînement ne créent pas un nouveau résultat qualifiant ; plusieurs présentations du même fait gardent une seule origine.",
+        "Une origine devenue invérifiable suspend ou refuse la nouvelle qualification, sans fabriquer une preuve ; la politique d'archives à produire est explicite.",
+        "Le résultat distinct peut suivre son propre contrat sans être confondu avec le précédent par la seule paire de combattants ou le même stage."
+      ],
+      "invariants": [
+        "Propriétaires de sauvegarde distincts",
+        "Origine unique des preuves",
+        "Cache récent distinct de droit permanent",
+        "Replay sans acquisition",
+        "Résultat distinct reconnu par sa vraie identité"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R4-QA-002",
+      "title": "Rang calculé, titre compétitif, certificat et mandat gardent leurs conditions",
+      "preconditions": [
+        "Une ancienne sauvegarde possède des accès réellement acquis et un rang de profil, sans les nouveaux champs du dossier R4.",
+        "Un dossier rituel exige plusieurs faits distincts conformément aux décisions de campagne ; une victoire du PIT ne remplit qu'une condition explicitement recevable, ou aucune.",
+        "Une restriction de droit décidée par SYS-06 et un mandat nécessitant personnes et moyens propres sont présents dans deux variantes."
+      ],
+      "steps": [
+        "Charger l'ancienne sauvegarde, consulter classement du PIT, rang calculé et chronique, puis ouvrir le dossier rituel proposé.",
+        "Présenter la seule victoire d'arène et tenter d'obtenir le rang ou le commandement sans les autres preuves.",
+        "Compléter réellement les conditions et recevoir la décision de l'autorité prévue, puis rejouer la présentation de cérémonie.",
+        "Demander un service restreint ou un départ d'équipage indisponible malgré le titre, puis résoudre les conditions par leurs vrais propriétaires."
+      ],
+      "expected": [
+        "Les accès historiques acquis sont préservés sans inventer des rites, témoins ou missions rétroactifs.",
+        "Le classement compétitif et le rang calculé ne sont pas assimilés au certificat narratif ; l'écart de propriétaires actuel reste visible.",
+        "La reconnaissance se règle une fois après les conditions appropriées ; revoir la cérémonie ne redonne ni rang, ni masque, ni prime.",
+        "La victoire ou le titre n'efface pas un jugement ; la restriction est levée seulement par la procédure recevable.",
+        "Un mandat ne recrute personne et ne crée ni coque, ni chambre, ni équipement ; disponibilité et moyens restent requis."
+      ],
+      "invariants": [
+        "L-01 à L-10 conservées",
+        "Compatibilité sans histoire inventée",
+        "Titre distinct de droit effectif",
+        "Cérémonie non rejouable pour gain",
+        "Sanction qualifiée par son autorité"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R4-QA-003",
+      "title": "Le préavis suit la commande d'époque et ses conséquences actuelles",
+      "preconditions": [
+        "Une commande identifiée de voyage ou d'ellipse change réellement l'époque selon son propriétaire ; une hausse de rang sans saut existe en contre-exemple.",
+        "Un allié effectivement recruté ou un contact déjà connu est concerné par la fermeture d'une fenêtre.",
+        "Les registres nécessaires sont lisibles ; l'un des participants peut devenir indisponible ou engagé entre l'aperçu et la confirmation."
+      ],
+      "steps": [
+        "Consulter le préavis, attendre dans le menu et modifier une préférence visuelle sans effet sur le projet ; vérifier que le simple temps de lecture n'avance rien.",
+        "Accepter l'aperçu, puis modifier une conséquence matérielle : autre commande, autre destination ou autre personne concernée.",
+        "Engager un soin, une mission ou des travaux financés sur une personne partante et tenter le départ avec l'ancien accord.",
+        "Résoudre le blocage par son propriétaire, relire les conséquences actuelles, confirmer l'action admissible puis tenter sa reprise après un refus d'écriture."
+      ],
+      "expected": [
+        "L'alerte concerne le vrai changement d'époque ; la hausse de rang sans saut n'invente aucune perte.",
+        "Le texte annonce les indisponibilités pertinentes connues sans révéler un destin inconnu ; l'acceptation est liée à la commande et aux effets présentés.",
+        "Un changement matériel invalide l'ancien accord ; une préférence sans conséquence ou le temps de lecture ne provoque pas de nouvelle autorisation artificielle.",
+        "Un accord valide ne contourne pas l'engagement médical, la mission ou les travaux ; les contrôles au départ et à l'application restent nécessaires.",
+        "Le refus d'écriture conserve l'état durable connu ; aucune époque avancée, personne effacée ou nouvelle récompense n'est annoncée comme confirmée."
+      ],
+      "invariants": [
+        "Préavis avant engagement irréversible",
+        "Consentement contextualisé",
+        "Disponibilité réelle",
+        "Temps civil sans progression",
+        "Écriture confirmée avant effet publié"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R4-QA-004",
+      "title": "Deux événements d'une même époque ne confondent pas départ, destin et nouvelle reçue",
+      "preconditions": [
+        "Un scénario original définit un appel, un départ, un événement ultérieur et la transmission de sa nouvelle, dans un ordre explicite sans année canon inventée.",
+        "Le joueur connaît l'appel mais n'a pas reçu de preuve du destin ultérieur.",
+        "Une personne en captivité, convalescence ou transit existe dans une variante bloquante."
+      ],
+      "steps": [
+        "Franchir le premier jalon et consulter les personnes recrutables, les archives et les dialogues avant le second événement.",
+        "Tenter d'appliquer les jalons dans le mauvais ordre, puis recharger entre deux jalons confirmés.",
+        "Tenter le même passage avec une personne captive, soignée ou transportée dont le propriétaire n'autorise pas le départ.",
+        "Après résolution recevable, appliquer l'événement autorisé, puis transmettre sa nouvelle par le canal réellement prévu."
+      ],
+      "expected": [
+        "Le départ rend l'individu indisponible selon son contrat sans le déclarer mort au même instant.",
+        "L'ordre des événements reste distinct d'une simple comparaison annuelle ; une granularité manquante n'est pas comblée par une date officielle supposée.",
+        "La reprise conserve les jalons acquis et ne rejoue ni départ ni effet ; une transition hors ordre est refusée ou reste en attente.",
+        "Le passage d'époque n'efface pas le dossier ni la localisation du captif, du patient ou du passager ; le blocage se résout par les opérations appropriées.",
+        "Le monde et la connaissance du joueur restent séparés : le journal ne révèle que les faits effectivement appris."
+      ],
+      "invariants": [
+        "Ordre des événements explicite",
+        "Absence distincte de mort",
+        "Personnes localisées",
+        "Archive durable",
+        "Information réellement reçue"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R4-QA-005",
+      "title": "Un nouveau membre reçoit une mémoire ou un legs sans devenir l'ancien compagnon",
+      "preconditions": [
+        "Un acteur antérieur possède des preuves, un enseignement ou un adieu déjà confirmé et conservé dans les archives.",
+        "Un membre de sa tribu proposé comme création originale possède une identité, un accord et une fenêtre propres ; aucune parenté officielle n'est inventée.",
+        "Un objet unique peut éventuellement être transmis selon un droit distinct, avec garde et destination connues."
+      ],
+      "steps": [
+        "Rendre l'ancien acteur indisponible par une cause confirmée, puis consulter les preuves et enseignements déjà reçus.",
+        "Rencontrer le nouveau membre et lui transmettre uniquement les informations autorisées réellement connues ; tenter de reprendre automatiquement l'ancien accord ou équipement.",
+        "Préparer séparément la transmission de l'objet, vérifier le mandat et sa disponibilité physique, puis confirmer sa réception.",
+        "Interrompre après réception mais avant acquittement source, recharger et demander à chacun d'utiliser le même objet."
+      ],
+      "expected": [
+        "Les preuves acquises survivent au départ de leur témoin ; aucun enseignement validé n'est retiré pour la seule absence ultérieure du mentor.",
+        "Le nouvel individu conserve ses propres traits, accord, équipement et relations ; l'ancien n'est pas ressuscité sous un nouvel intitulé.",
+        "La consultation d'une mémoire n'attribue ni quartier, ni recrutement, ni arme ; un legs matériel exige son droit et son transfert propres.",
+        "L'effet et le reçu sont écrits ensemble à destination ; avant clôture source, l'objet déjà reçu ne redevient pas disponible chez l'ancien propriétaire.",
+        "La reprise règle seulement l'acquittement restant et ne reproduit ni l'objet, ni l'accord, ni la récompense d'un arc antérieur."
+      ],
+      "invariants": [
+        "Individus distincts",
+        "Origine narrative qualifiée",
+        "Mémoire distincte de propriété",
+        "Transfert physique reçu",
+        "Aucun double bien après interruption"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R4-QA-006",
+      "title": "Sauter une présentation ou changer de session ne réécrit pas la campagne",
+      "preconditions": [
+        "Un règlement, une reconnaissance ou une transition possède un état durable avant sa présentation de conclusion.",
+        "Des sessions PIT, entraînement et Warp possèdent leurs propriétaires et politiques ; une représentation peut reprendre l'apparence d'un acteur de campagne.",
+        "Une ancienne sauvegarde sans extension R4, une donnée de version future et une demande de mauvais propriétaire servent de variantes."
+      ],
+      "steps": [
+        "Revoir puis sauter la présentation de conclusion ; suspendre l'application, changer d'onglet et recharger autour du règlement.",
+        "Entrer dans une session du PIT ou une destination Warp puis revenir, sans commande explicite d'avance de la campagne.",
+        "Charger l'ancien format, présenter la demande du mauvais propriétaire puis une version future inconnue.",
+        "Forcer successivement un refus d'écriture et une confirmation devenue incertaine ; reprendre depuis le dernier état durable attesté."
+      ],
+      "expected": [
+        "La présentation ne déclenche pas une seconde acquisition ; la politique de saut conserve les effets déjà confirmés et ne valide pas une action physique encore requise.",
+        "Une destination Warp n'est pas l'année nouvelle du présent ; un profil PIT ou une apparence importée ne clone pas le compagnon vivant et ne transmet pas sa politique de mort.",
+        "Le temps hors application, la pause et le replay ne terminent ni convalescence, ni mission, ni calendrier.",
+        "Les champs nouveaux absents ne créent ni départ historique, ni mort, ni certificat rétroactif ; les preuves et droits anciens attestés sont conservés.",
+        "La demande de mauvais propriétaire et la mutation de version future sont refusées sans effacer les données ; une confirmation incertaine se rapproche avant toute nouvelle écriture."
+      ],
+      "invariants": [
+        "Présentation distincte d'autorité",
+        "Modes et continuités séparés",
+        "Identité et propriétaire vérifiés",
+        "Migration sans événements inventés",
+        "Reprise depuis un état durable"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+✔ anatomical wrist metadata fails closed and unspecified historical weapons retain their exact fit (30.923354ms)
+✔ both real Viper kits use the correct forearm in DOM and both Hunt painters, with identical per-part transforms (444.356738ms)
+ℹ 64 equipped cases; standard and native variant bodies, four poses, two facings, retracted/deployed
+✔ inspection shows each model's actions and computed upgrade values, including distinct Viper wrists (35.55352ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6426.092036

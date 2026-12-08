@@ -169,7 +169,7 @@ async function qaDrawDiagnostic(){
 const instrumented=source.replace("export default function HuntCanvas","function HuntCanvas")
   .replace("image.onload = () => resolve(image);","image.onload = () => { qaImages.set(path,image); resolve(image); };")
   .replace("image.onerror = () => resolve(null);","image.onerror = () => { qaFailedImages.add(path); resolve(null); };");
-const bundle=await build({stdin:{contents:instrumented+fixture,resolveDir:join(root,"app/game"),loader:"tsx",sourcefile:"HuntReferenceFixture.tsx"},
+const bundle=await build({external:['/game/*'],stdin:{contents:instrumented+fixture,resolveDir:join(root,"app/game"),loader:"tsx",sourcefile:"HuntReferenceFixture.tsx"},
   bundle:true,write:false,platform:"browser",format:"iife",jsx:"automatic",loader:{".module.css":"empty"},
   define:{"process.env.NODE_ENV":'"production"'},minify:true,logLevel:"silent"});
 const html='<!doctype html><meta charset="utf-8"><title>Yautja — qualification Canvas native</title><style>html,body{margin:0;background:#050b0a}canvas{display:block;width:1280px;height:720px}</style><canvas width="1280" height="720"></canvas><script src="/fixture.js"></script>';

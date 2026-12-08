@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-homeworld-tatoue",
+  "fighterId": "user-homeworld-tatoue",
+  "title": "Bad Blood Homeworld — tatoué — Bassin des Chasses",
+  "stageIds": [
+    "arena-dlc-user-homeworld-tatoue-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1698,
+      "sha256": "c290dc56076340aae806a696de64c6ffcfee235487f661357ca3fbbf23b299c7"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 35040,
+      "sha256": "1c61f1481e4c3354590964cb449d03579ee0654fc8a8250520532f9a2646a1ca"
+    }
+  ],
+  "content": {
+    "id": "pit-user-homeworld-tatoue",
+    "fighterId": "user-homeworld-tatoue",
+    "title": "Bad Blood Homeworld — tatoué — Bassin des Chasses",
+    "sourceWork": "Comics — compléments",
+    "sourceUrls": [
+      "https://www.avpcentral.com/bad-blood-predators"
+    ],
+    "continuityNote": "Exposition originale commune dans le Bassin des Chasses du projet. Les quatre entrées sont nommées Homeworld dans le pack, mais aucun cadre précis n’est suffisamment vérifié ici ; ni Yellowstone ni monde natal yautja ne sont revendiqués.",
+    "intro": "Bad Blood Homeworld — tatoué entre en lice sur le terrain « Bassin des Chasses ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-homeworld-tatoue-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-homeworld-tatoue-duel",
+        "slug": "duel",
+        "name": "Bassin des Chasses · Bad Blood Homeworld — tatoué",
+        "setting": "Amphithéâtre naturel entouré de pistes anciennes",
+        "sector": 0,
+        "visualTheme": "Bassin des Chasses",
+        "landmarks": [],
+        "canonicalStatus": "Exposition originale commune dans le Bassin des Chasses du projet. Les quatre entrées sont nommées Homeworld dans le pack, mais aucun cadre précis n’est suffisamment vérifié ici ; ni Yellowstone ni monde natal yautja ne sont revendiqués.",
+        "palette": {
+          "sky": "#151b20",
+          "ground": "#2c3033",
+          "accent": "#a5b4be"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-047-bassin-des-chasses",
+    "stageBindingKind": "original-exhibition",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-homeworld-tatoue-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Bad Blood Homeworld — tatoué dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-homeworld-tatoue",
+        "role": "play-fighter",
+        "cosmeticReward": "user-homeworld-tatoue-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-homeworld-tatoue-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-homeworld-tatoue-title-duel",
+        "type": "title",
+        "label": "Bad Blood Homeworld — tatoué · Victoire en exhibition",
+        "description": "Titre de profil gagné sur Bassin des Chasses.",
+        "exclusiveToPack": "user-homeworld-tatoue"
+      }
+    ]
+  }
+}

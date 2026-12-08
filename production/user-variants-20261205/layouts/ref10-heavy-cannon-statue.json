@@ -1,0 +1,363 @@
+{
+  "id": "ref10-heavy-cannon-statue",
+  "full": [
+    24,
+    11,
+    406,
+    984
+  ],
+  "body": [
+    448,
+    10,
+    407,
+    985
+  ],
+  "alphaCutoff": 235,
+  "bodyState": "reconstructed-underlayer",
+  "gear": [
+    {
+      "slot": "dreads",
+      "name": "Dreadlocks gris clair",
+      "crop": [
+        1195,
+        24,
+        210,
+        211
+      ],
+      "target": [
+        0.22,
+        0.035,
+        0.56,
+        0.3
+      ],
+      "z": 39
+    },
+    {
+      "slot": "shoulder-back",
+      "name": "Épaulière noire gauche image",
+      "crop": [
+        909,
+        225,
+        132,
+        139
+      ],
+      "target": [
+        0.16,
+        0.19,
+        0.18,
+        0.12
+      ]
+    },
+    {
+      "slot": "chest",
+      "name": "Harnais, collier et plaque thoracique",
+      "crop": [
+        1040,
+        233,
+        188,
+        207
+      ],
+      "target": [
+        0.29,
+        0.175,
+        0.42,
+        0.26
+      ],
+      "polygon": [
+        [
+          1040,
+          233
+        ],
+        [
+          1083,
+          233
+        ],
+        [
+          1086,
+          257
+        ],
+        [
+          1097,
+          272
+        ],
+        [
+          1115,
+          280
+        ],
+        [
+          1143,
+          277
+        ],
+        [
+          1158,
+          264
+        ],
+        [
+          1169,
+          242
+        ],
+        [
+          1173,
+          233
+        ],
+        [
+          1228,
+          233
+        ],
+        [
+          1212,
+          282
+        ],
+        [
+          1176,
+          307
+        ],
+        [
+          1152,
+          329
+        ],
+        [
+          1124,
+          352
+        ],
+        [
+          1098,
+          380
+        ],
+        [
+          1083,
+          408
+        ],
+        [
+          1068,
+          435
+        ],
+        [
+          1040,
+          440
+        ]
+      ]
+    },
+    {
+      "slot": "shoulder-front",
+      "name": "Épaulière noire droite image",
+      "crop": [
+        1245,
+        245,
+        153,
+        131
+      ],
+      "target": [
+        0.64,
+        0.18,
+        0.26,
+        0.16
+      ]
+    },
+    {
+      "slot": "gauntlet-back",
+      "name": "Gantelet cuivre/noir gauche image",
+      "crop": [
+        911,
+        386,
+        90,
+        152
+      ],
+      "target": [
+        0.035,
+        0.37,
+        0.17,
+        0.16
+      ]
+    },
+    {
+      "slot": "gauntlet-front",
+      "name": "Gantelet cuivre/noir droite image",
+      "crop": [
+        1241,
+        388,
+        84,
+        149
+      ],
+      "target": [
+        0.795,
+        0.37,
+        0.17,
+        0.16
+      ]
+    },
+    {
+      "slot": "belt",
+      "name": "Ceinture cuir et poches",
+      "crop": [
+        1002,
+        451,
+        225,
+        95
+      ],
+      "target": [
+        0.27,
+        0.425,
+        0.46,
+        0.095
+      ]
+    },
+    {
+      "slot": "loincloth",
+      "name": "Pagne de peau indépendant",
+      "crop": [
+        1023,
+        552,
+        172,
+        281
+      ],
+      "target": [
+        0.32,
+        0.49,
+        0.36,
+        0.33
+      ]
+    },
+    {
+      "slot": "thigh-armor-back",
+      "name": "Cuissard noir gauche image",
+      "crop": [
+        934,
+        550,
+        82,
+        130
+      ],
+      "target": [
+        0.2,
+        0.5,
+        0.2,
+        0.22
+      ]
+    },
+    {
+      "slot": "thigh-armor-front",
+      "name": "Cuissard noir droite image",
+      "crop": [
+        1204,
+        544,
+        84,
+        136
+      ],
+      "target": [
+        0.6,
+        0.5,
+        0.2,
+        0.22
+      ]
+    },
+    {
+      "slot": "greave-back",
+      "name": "Grève noire gauche image",
+      "crop": [
+        923,
+        687,
+        101,
+        183
+      ],
+      "target": [
+        0.195,
+        0.74,
+        0.21,
+        0.2
+      ]
+    },
+    {
+      "slot": "greave-front",
+      "name": "Grève noire droite image",
+      "crop": [
+        1189,
+        687,
+        98,
+        182
+      ],
+      "target": [
+        0.595,
+        0.74,
+        0.21,
+        0.2
+      ]
+    },
+    {
+      "slot": "foot-armor-back",
+      "name": "Pied équipé gauche image",
+      "crop": [
+        933,
+        870,
+        127,
+        124
+      ],
+      "target": [
+        0.11,
+        0.925,
+        0.26,
+        0.075
+      ]
+    },
+    {
+      "slot": "foot-armor-front",
+      "name": "Pied équipé droite image",
+      "crop": [
+        1152,
+        869,
+        141,
+        125
+      ],
+      "target": [
+        0.63,
+        0.925,
+        0.26,
+        0.075
+      ]
+    },
+    {
+      "slot": "backpack",
+      "name": "Bloc d’alimentation dorsal",
+      "crop": [
+        1324,
+        625,
+        197,
+        258
+      ]
+    }
+  ],
+  "weapons": [
+    {
+      "name": "Canon dorsal lourd à grande bouche",
+      "type": "plasma-caster",
+      "crop": [
+        1328,
+        390,
+        204,
+        277
+      ],
+      "pivot": [
+        0.62,
+        0.65
+      ],
+      "rotationDegrees": 50,
+      "longSideRigPx": 127,
+      "muzzle": [
+        0.23,
+        0.21
+      ],
+      "flipX": true
+    }
+  ],
+  "notes": [
+    "Kit entièrement équipé après refus initial de sous-couche ; une sous-couche séparée a ensuite été générée.",
+    "Le milieu de planche reste un doublon équipé et est explicitement remplacé par bodyFile ; visage et zones cachées sous armures sont reconstruits.",
+    "La tête isolée est le visage sans masque : elle est volontairement exclue du slot mask.",
+    "Fond résiduel semi-transparent : alphaCutoff235 nécessaire.",
+    "Le pagne et la ceinture sont réellement séparés.",
+    "Arme tenue du premier plan source non identifiable : aucun ajout inventé de ce type.",
+    "Jambes et pieds reconstruits depuis une photographie recadrée.",
+    "QA assemblage : dreads descendues sous le sommet du crâne ; masses d’armure et ceinture resserrées. Le polygon du harnais retire l’éventail de plaques doublonnant l’épaule ainsi que le remplissage noir du col.",
+    "QA calage des couches : dreadlocks derrière le visage (z39, tête z40) pour préserver le crâne et les mandibules visibles."
+  ],
+  "bodyFile": "generated/ref10-heavy-cannon-statue-body-corrected.png"
+}

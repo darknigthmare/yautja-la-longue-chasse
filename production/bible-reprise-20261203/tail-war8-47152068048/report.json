@@ -1,0 +1,220 @@
+{
+  "sourceCommit": "7550f835966a9d269388e6a39c432dc607e9fec8",
+  "scope": "Actual free exercise panel/stores, native Web Locks and localStorage; explicit profile fixture and unmodified committed artwork; not a played campaign or artistic-fidelity qualification",
+  "browser": "158.0.8127.36",
+  "nativeAssets": {
+    "sourceCommit": "7550f835966a9d269388e6a39c432dc607e9fec8",
+    "publicPrefixes": [
+      "/game/"
+    ],
+    "scope": "Exact committed public bytes served from Git; no visual fidelity or full campaign certification",
+    "assets": [
+      {
+        "path": "public/game/p0-sprites-20261113/structures/s01-s06.png",
+        "mode": "100644",
+        "bytes": 2164707,
+        "gitBlob": "fc9d8fb0c57c429cbe8bf287fd7eea9dc95b668f",
+        "sha256": "8361836c3d7f6713a41a636a8be3c81af32c600bae55a2e74f02e694f32ea8cc",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/homeworld/v77/lava-transit-skiff.png",
+        "mode": "100644",
+        "bytes": 2422116,
+        "gitBlob": "570e56593792e4d50ac75934b8c6d965a7a10297",
+        "sha256": "ad4e5303e5a6d2a84cdf69e647aa904919fdf6f796e723aa4f22ef811a71d0b1",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v134/gauntlets/jungle-hunter/02-housing.svg",
+        "mode": "100644",
+        "bytes": 1939,
+        "gitBlob": "73e864ea50c798a2dbc7dfb2ff615a6a59422cd0",
+        "sha256": "a20b416e0266cb67fe1eec55461002b098ffa82a69831b9bcf1a385fa25e2144",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v134/gauntlets/jungle-hunter/01-arm.svg",
+        "mode": "100644",
+        "bytes": 770,
+        "gitBlob": "7c5c170e30a37b03d8ec74dc238921b6897b7c5b",
+        "sha256": "8d6b1c70dcaf02fd67d09a7ae8cf12bcb2c5db02075d694243de53d94c25c958",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v134/gauntlets/jungle-hunter/06-emitter.svg",
+        "mode": "100644",
+        "bytes": 509,
+        "gitBlob": "81b910e8bc62bc1c2911ba9ce67a08a61bfce2b2",
+        "sha256": "498d38ebbc632cad77dc47f02db6e7f4770627050b541d3482aefa1459e4bb0d",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v134/gauntlets/jungle-hunter/05-lid.svg",
+        "mode": "100644",
+        "bytes": 1982,
+        "gitBlob": "0eea4966500b6f07bfc1308e4cecd0f861766eb9",
+        "sha256": "63f394cb72b22039c583e4c525c088470f838e01200c326840f0b0ea37de6d0e",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v134/gauntlets/jungle-hunter/07-beam.svg",
+        "mode": "100644",
+        "bytes": 465,
+        "gitBlob": "34bc641da1a23782742cbdd2bd2214d70559b382",
+        "sha256": "43ca26db0cba4723a07c81819589e9dfd75622b1957299b06cab607f6d3d29c2",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v134/gauntlets/jungle-hunter/03-display-glyphs.svg",
+        "mode": "100644",
+        "bytes": 3122,
+        "gitBlob": "1bb9073ea93fa8cc31faf779bd692234e753a6d4",
+        "sha256": "9a8785ce05f4b5d97ed3658e4b0d4cc0f80484fc2b2b0de45c261799a5556cfd",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/assets/v134/gauntlets/jungle-hunter/04-hinge.svg",
+        "mode": "100644",
+        "bytes": 729,
+        "gitBlob": "994212ec353138edda3e8efc004777d1d7b7dd0e",
+        "sha256": "f34c71ca103bf4c6f57c9c77b4d1a82490e953989a50a3b5e2a8f8c8cb43d2a2",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/clan-ship/interiors/conseil-v1.webp",
+        "mode": "100644",
+        "bytes": 253562,
+        "gitBlob": "edf6e600d69527228782825a3dc18d6c22c6bf29",
+        "sha256": "87751d973c97ad2910c34dd02bf7286419d76e8fa7b75b5bf31806d5a06947d1",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/p0-sprites-20261113/props/medical-empty.png",
+        "mode": "100644",
+        "bytes": 1026401,
+        "gitBlob": "2689bb6b50adfe9c4e240631242e1c361177a9ba",
+        "sha256": "debcde50c31a3e5cf3eb5cf4f57de77a3f344651bd8e53f4d744966889869097",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/planets/v101/runtime/land-temperate.webp",
+        "mode": "100644",
+        "bytes": 99958,
+        "gitBlob": "5208e241617af8770cc08c009bb3d095dac95b14",
+        "sha256": "5e628641e60168c3200c75befacd1f274a5c11ed83b7f4df22c61775c2364bb2",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/planets/v101/runtime/surface-water.webp",
+        "mode": "100644",
+        "bytes": 97184,
+        "gitBlob": "3a91041211e418c8efe6cb4943791073411b1aef",
+        "sha256": "5b4d4ac20f3877f82029c287e06724e61c69a5670b2156de34a3a9b63df9b571",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/planets/v101/runtime/clouds-cirrus.webp",
+        "mode": "100644",
+        "bytes": 209032,
+        "gitBlob": "1c436fe9be6472c229f30bb0635f1496dfe54359",
+        "sha256": "501ad582f014d6ba9fcc0bcf346e3d3c1d90646bc4e419208c14c5b8e0688391",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/planets/v101/runtime/clouds-low.webp",
+        "mode": "100644",
+        "bytes": 128208,
+        "gitBlob": "e487f7358725145683d07d91aabb6a2f4e904477",
+        "sha256": "efb0035ecc1ccc37ff8a27b26a7ad7fdb481ae3c4f4f6c6baf434fbd2f44a6cf",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/clan-ship/props/council-table-v1.webp",
+        "mode": "100644",
+        "bytes": 144870,
+        "gitBlob": "7b56f261d66c75c7b478040c2fdb6dc99c08fe1f",
+        "sha256": "ad9f1452c0dac3b460923b9e2d301d98a94c344be37f7f48a5c270147244fc7a",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/clan-ship/props/berth-console-v1.webp",
+        "mode": "100644",
+        "bytes": 174630,
+        "gitBlob": "998391edfd7afa386c379116fb97f02a46c51e42",
+        "sha256": "b60d71e8c511164faf71bb215ed1ed84047f7b1852b1bf44a51498b0265418f7",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/clan-ship/props/armory-rack-v1.webp",
+        "mode": "100644",
+        "bytes": 213156,
+        "gitBlob": "5f645fc544bb266015733e6c889c3bfb8e192b7f",
+        "sha256": "e94a37c54d70030760792c91ce31c916a50fee656dbc663c7120820fda2148ae",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/clan-ship/props/medical-bed-v1.webp",
+        "mode": "100644",
+        "bytes": 137336,
+        "gitBlob": "878c3513dec0c327367d90f21c501c4813d556eb",
+        "sha256": "b291617187af6d05b33fd8740621ede91d1856b9058db85ca0cc17847026de0f",
+        "transport": "immutable-git-blob"
+      },
+      {
+        "path": "public/game/clan-ship/props/archive-terminal-v1.webp",
+        "mode": "100644",
+        "bytes": 144098,
+        "gitBlob": "ae0b6fa29dadfe62134e2c679a661fec31053cb9",
+        "sha256": "a8f2e997c3b1c5023f703dfa8f8b5c678387a14f66a7943e9ab7cef406bb767b",
+        "transport": "immutable-git-blob"
+      }
+    ],
+    "serverErrors": [],
+    "httpErrors": []
+  },
+  "lazyImagePolicy": "The harness eagerly requests declared native lazy images, including hidden doctrine art; no pixels or game state are replaced and image-loading performance is not qualified.",
+  "results": [
+    {
+      "name": "played preparation writes the canyon and survives reload without touching campaign bytes",
+      "status": "PASS"
+    },
+    {
+      "name": "parent suspension and an inert settings overlay stop the actual tactical clock",
+      "status": "PASS"
+    },
+    {
+      "name": "focus loss stops the clock before React cleanup; focus return resumes without catch-up",
+      "status": "PASS"
+    },
+    {
+      "name": "a returned formation is replaced by an available selection instead of blocking orders",
+      "status": "PASS"
+    },
+    {
+      "name": "dropped archive writes show an unconfirmed result and retry saves it without duplicate rewards",
+      "status": "PASS"
+    },
+    {
+      "name": "two live stores use native locks and cannot overwrite one another from a stale snapshot",
+      "status": "PASS"
+    },
+    {
+      "name": "new bytes arriving while a native lock is held are refused before a delayed write",
+      "status": "PASS"
+    },
+    {
+      "name": "unmount cancels the tactical timer rather than advancing an invisible battle",
+      "status": "PASS"
+    },
+    {
+      "name": "Every requested public resource matches the pinned Git source",
+      "status": "PASS"
+    },
+    {
+      "name": "No uncaught browser exceptions",
+      "status": "PASS",
+      "errors": []
+    }
+  ]
+}

@@ -1,4 +1,6 @@
 import rawData from "../data/shipBoardingV1.json";
+import { authoredBoardingCaptivesV10, type BoardingCaptiveActorV10 } from "./shipBoardingCaptivesV10";
+import type { BoardingApproachV2 } from "./shipBoardingResolutionV2";
 import { MISSION_BY_ID } from "../data";
 import type {
   BiomeId, EnemyArchetype, HonorRuleCondition, MissionDefinition, MissionId, MissionResult, ObjectiveKind,
@@ -32,7 +34,7 @@ import type {
  */
 
 export type ShipBoardingDirectionV1 = "attack" | "defence";
-export type ShipBoardingOutcomeIdV1 = "captured" | "repelled" | "lost" | "withdrawn";
+export type ShipBoardingOutcomeIdV1 = "captured" | "repelled" | "lost" | "withdrawn" | "destroyed" | "extracted";
 export type ShipBoardingEncounterOutcomeV1 = "victory" | "defeat" | "retreat";
 
 /** Result handed back to the space layer, exactly once per boarding. */
@@ -40,6 +42,35 @@ export interface ShipBoardingResultV1 {
   outcome: ShipBoardingOutcomeIdV1;
   /** Marks of dishonour: one per distinct honour-code violation of the hunt. */
   dishonour: number;
+  /** Optional V9, only after an attacked hostile ship was physically exited. */
+  aftermathV9?: import("./shipBoardingEscapeV9").ShipBoardingAftermathV9;
+  /** V2 explicit fate: capture, leave intact or destroy. Absence means legacy V1. */
+  shipFate?: "prize" | "spared" | "destroyed" | "undetermined";
+  /** Reactor/charge method actually initiated before the exit. */
+  sabotageMethod?: import("./shipBoardingResolutionV2").BoardingSabotageV2;
+  approach?: BoardingApproachV2;
+  escapeSeconds?: number;
+  escapeIntegrity?: number;
+  /** V2: actual physical arrival at the original airlock. Absent on V1 results. */
+  returnedToAirlock?: boolean;
+  /** Count of unique enemy AI alerts actually raised in HuntCanvas. */
+  hostileAlertsV2?: number;
+  /** Actual health and energy at completion of the boarded-hull HuntCanvas. */
+  exitVitalsV2?: MissionResult["boardingExitVitalsV2"];
+  /** Actual survivors from the outbound side-view simulation; no extra enemies. */
+  survivingHostilesV3?: MissionResult["boardingHostilesV3"];
+  exitPositionV3?: MissionResult["boardingExitPositionV3"];
+  /** Contacts really evaded/repelled on the return trip; no extra trophies. */
+  returnContactsV3?: { evaded: number; repelled: number };
+  /** V5: physically completed reactor disarm; never an explosive trophy. */
+  reactorDisarmedV5?: boolean;
+  /** V6: actually deployed and observed physical HuntCanvas companions. */
+  boardingCrewWitnessV6?: MissionResult["boardingCrewWitnessV6"];
+  /** Actual return result; campaign roster is updated transactionally by the owner. */
+  boardingCrewOutcomeV6?: import("./huntInsertion").HuntInsertionOutcome;
+  /** V10: witnessed original captive(s), never read from a trophy label. */
+  boardingCaptivesWitnessV10?: import("./shipBoardingCaptivesV10").BoardingCaptiveWitnessV10;
+  boardingCaptivesOutcomeV10?: import("./shipBoardingCaptivesV10").BoardingCaptivesOutcomeV10;
 }
 
 export interface ShipBoardingRequestV1 {
@@ -47,6 +78,8 @@ export interface ShipBoardingRequestV1 {
   /** Space-battle enemy class id; an unknown id falls back to the default class. */
   shipClassId: string;
   seed: number;
+  /** Entry style; absent means legacy assault. */
+  approach?: BoardingApproachV2;
   /** Display name of the hostile ship; defaults to the class label. */
   enemyName?: string;
 }
@@ -79,6 +112,8 @@ export interface ShipBoardingBriefingV1 {
 export interface ShipBoardingV1 {
   mission: MissionDefinition;
   level: HuntCustomLevelV1;
+  /** V10 original actors authored for this exact deck; no retroactive save mint. */
+  captivesV10: readonly BoardingCaptiveActorV10[];
   briefing: ShipBoardingBriefingV1;
   /** Host facts for `validateHuntCustomLevelV1(level, host)`. */
   host: Required<HuntCustomLevelHostV1>;
@@ -402,7 +437,7 @@ function buildWorld(
 
 const fill = (text: string, ship: string, boss: string): string => text.replaceAll("{ship}", ship).replaceAll("{boss}", boss);
 
-function buildMission(direction: ShipBoardingDirectionV1, cls: ClassDef, shipLabel: string): MissionDefinition {
+function buildMission(direction: ShipBoardingDirectionV1, cls: ClassDef, shipLabel: string, approach: BoardingApproachV2): MissionDefinition {
   const template = MISSION_BY_ID[cls.hostMissionId as MissionId];
   const text = D.text[direction];
   const leader = direction === "attack" ? cls.master : cls.boardingChief;
@@ -431,7 +466,12 @@ function buildMission(direction: ShipBoardingDirectionV1, cls: ClassDef, shipLab
       id: wave.id, trigger: wave.trigger as "start" | "objective",
       triggerId: wave.trigger === "objective"
         ? template.objectives.find((objective) => objective.kind === wave.objectiveKind)?.id ?? null : null,
-      archetype: wave.archetype as EnemyArchetype, count: wave.count, health: wave.health, damage: wave.damage,
+      archetype: wave.archetype as EnemyArchetype,
+      // Silent infiltration changes REAL initial enemy density; HuntCanvas keeps its
+      // existing sight, sound and combat AI. Subsequent objective waves remain intact.
+      count: direction === "attack" && approach === "stealth" && wave.trigger === "start"
+        ? Math.max(1, Math.ceil(wave.count / 2)) : wave.count,
+      health: wave.health, damage: wave.damage,
       moveSpeed: wave.moveSpeed, threatLevel: wave.threatLevel as 1 | 2 | 3, spawnDelaySeconds: wave.spawnDelaySeconds,
     })),
     boss: { ...template.boss, name: leader.name, title: leader.title,
@@ -458,19 +498,20 @@ export function createShipBoardingV1(request: ShipBoardingRequestV1): ShipBoardi
   const resolved = resolveShipBoardingClassIdV1(request.shipClassId);
   const cls = D.classes.find((item) => item.id === resolved.id)!;
   const seed = normaliseSeed(request.seed);
+  const approach: BoardingApproachV2 = direction === "attack" && request.approach === "stealth" ? "stealth" : "assault";
   const shipLabel = typeof request.enemyName === "string" && request.enemyName.trim()
     ? request.enemyName.trim().slice(0, 60) : cls.label;
-  const key = `${direction}|${cls.id}|${seed}|${shipLabel}`;
+  const key = `${direction}|${cls.id}|${seed}|${shipLabel}|${approach}`;
   const cached = cache.get(key);
   if (cached) return cached;
 
-  const mission = buildMission(direction, cls, shipLabel);
+  const mission = buildMission(direction, cls, shipLabel, approach);
   const host: Required<HuntCustomLevelHostV1> = {
     missionId: mission.id,
     recoverCount: mission.objectives.find((objective) => objective.kind === "recover")?.targetCount ?? 0,
     checkpointCount: D.world.checkpointCount,
   };
-  const baseId = `ship-boarding-${direction}-${cls.id}-${seed.toString(16)}`;
+  const baseId = `ship-boarding-${direction}-${cls.id}-${seed.toString(16)}` + (approach === "stealth" ? "-stealth" : "");
   let level: HuntCustomLevelV1 | null = null;
   let segments: PlacedSegment[] = [];
   let errors: readonly string[] = [];
@@ -499,7 +540,10 @@ export function createShipBoardingV1(request: ShipBoardingRequestV1): ShipBoardi
     debrief: Object.fromEntries(Object.entries(text.debrief).map(([outcome, entry]) =>
       [outcome, { title: f(entry.title), body: f(entry.body) }])),
   };
-  const boarding: ShipBoardingV1 = { mission, level: level!, briefing, host, encounterRun: D.encounterRun, errors };
+  const captivesV10=authoredBoardingCaptivesV10(cls.id,direction,
+    segments.map(segment=>({kind:segment.kind,startX:segment.startX,width:segment.def.width})),level!.world);
+  const boarding: ShipBoardingV1 = { mission, level: level!, captivesV10,
+    briefing, host, encounterRun: D.encounterRun, errors };
   if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value as string);
   cache.set(key, boarding);
   return boarding;
@@ -527,8 +571,47 @@ export function shipBoardingOutcomeV1(
   const violations = new Set(events.filter((event) => event?.kind === "violation").map((event) => event.id));
   const dishonour = Math.round(violations.size * D.dishonourPerViolation);
   const success = result?.outcome === "success";
-  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour };
-  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour };
+  const missionResult = result as MissionResult;
+  const alerts = Number.isSafeInteger(missionResult?.boardingHostileAlertsV2) &&
+    Number(missionResult.boardingHostileAlertsV2) >= 0
+    ? { hostileAlertsV2: Number(missionResult.boardingHostileAlertsV2) } : {};
+  const v = missionResult?.boardingExitVitalsV2;
+  const vitals = v && Number.isFinite(v.health) && Number.isFinite(v.maxHealth) &&
+    Number.isFinite(v.energy) && Number.isFinite(v.maxEnergy) &&
+    v.maxHealth > 0 && v.maxEnergy > 0 && v.health >= 0 && v.energy >= 0 &&
+    v.health <= v.maxHealth && v.energy <= v.maxEnergy ? { exitVitalsV2: { ...v } } : {};
+  const x = missionResult?.boardingExitPositionV3;
+  const exitPosition = x && Number.isFinite(x.x) && Number.isFinite(x.worldWidth) &&
+    x.worldWidth > 0 && x.x >= 0 && x.x <= x.worldWidth
+    ? { exitPositionV3: { x: x.x, worldWidth: x.worldWidth } } : {};
+  const captives=missionResult?.boardingCaptivesWitnessV10;
+  const captiveEvidence=captives?.version===1 &&
+    Array.isArray(captives.actors) && captives.actors.length<=3 &&
+    captives.actors.every(a=>a.origin==="project-original" &&
+      typeof a.id==="string" && Number.isFinite(a.x) && Number.isFinite(a.y))
+    ? {boardingCaptivesWitnessV10:captives} : {};
+  const crew = missionResult?.boardingCrewWitnessV6;
+  const boardingCrew = crew && crew.plan.team === "triad" &&
+    Array.isArray(crew.members) && crew.members.length === 2 &&
+    crew.members.every(member => member.health >= 0 && member.maxHealth > 0 &&
+      member.health <= member.maxHealth && Number.isFinite(member.x) &&
+      Number.isFinite(member.y))
+    ? { boardingCrewWitnessV6: crew } : {};
+  const survivors = Array.isArray(missionResult?.boardingHostilesV3)
+    ? { survivingHostilesV3: missionResult.boardingHostilesV3.filter(enemy =>
+      enemy && typeof enemy.id === "string" && enemy.id.length > 0 && enemy.id.length <= 160 &&
+      typeof enemy.archetype === "string" && enemy.archetype.length <= 100 &&
+      ["human", "beast", "yautja"].includes(enemy.kind) &&
+      Number.isFinite(enemy.x) && enemy.x >= 0 &&
+      (enemy.yV9 === undefined && enemy.heightV9 === undefined ||
+        Number.isFinite(enemy.yV9) && Number.isFinite(enemy.heightV9) &&
+        Number(enemy.yV9) >= -500 && Number(enemy.yV9) <= 4000 &&
+        Number(enemy.heightV9) > 0 && Number(enemy.heightV9) <= 1500) &&
+      Number.isFinite(enemy.health) && Number.isFinite(enemy.maxHealth) &&
+      enemy.maxHealth > 0 && enemy.health > 0 && enemy.health <= enemy.maxHealth &&
+      Number.isFinite(enemy.damage) && enemy.damage >= 0).slice(0, 30) } : {};
+  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts, ...vitals, ...survivors, ...exitPosition, ...boardingCrew, ...captiveEvidence };
+  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts, ...vitals, ...survivors, ...exitPosition, ...boardingCrew, ...captiveEvidence };
 }
 
 /** The two boarding results of the piloted space battle (structural: that module is owned elsewhere). */
@@ -542,6 +625,8 @@ export interface ShipBoardingLaunchV1 {
   shipClassId: string;
   seed: number;
   enemyName: string;
+  /** Space battle hullLeft is the HUNTER'S ship, never enemy vessel integrity. */
+  playerHullPercent?: number;
 }
 
 /**
@@ -554,7 +639,12 @@ export function spaceBattleBoardingToShipBoardingV1(result: SpaceBattleBoardingI
   const direction: ShipBoardingDirectionV1 = result.outcome === "boarding-defence" ? "defence" : "attack";
   const requested = result.outcome === "boarding-defence" ? result.attackerShipClassId : result.targetShipClassId;
   const { id } = resolveShipBoardingClassIdV1(requested);
-  return { direction, shipClassId: id, seed: normaliseSeed(result.seed), enemyName: D.classes.find((cls) => cls.id === id)!.label };
+  return {
+    direction, shipClassId: id, seed: normaliseSeed(result.seed),
+    enemyName: D.classes.find((cls) => cls.id === id)!.label,
+    ...(Number.isFinite(result.hullLeft) ? { playerHullPercent: Math.min(100,
+      Math.max(0, Math.round(Number(result.hullLeft)))) } : {}),
+  };
 }
 
 /** captured / repelled → "victory", lost → "defeat", withdrawn → "retreat". */
@@ -562,5 +652,5 @@ export function shipBoardingToEncounterOutcomeV1(
   result: ShipBoardingOutcomeIdV1 | Pick<ShipBoardingResultV1, "outcome">,
 ): ShipBoardingEncounterOutcomeV1 {
   const outcome = typeof result === "string" ? result : result.outcome;
-  return outcome === "captured" || outcome === "repelled" ? "victory" : outcome === "withdrawn" ? "retreat" : "defeat";
+  return outcome === "captured" || outcome === "repelled" || outcome === "destroyed" || outcome === "extracted" ? "victory" : outcome === "withdrawn" ? "retreat" : "defeat";
 }

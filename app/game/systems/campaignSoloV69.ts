@@ -55,10 +55,14 @@ function advance(save: SoloV69Save, raw: SoloV69State, incoming: readonly SoloV6
   const before = normalizeSoloV69Campaign(save.soloV69), next = normalizeSoloV69State(raw);
   if (!before || !next || !canStartSoloV69(save) || !iso(now) || Date.parse(now) < Date.parse(before.startedAt)) return null;
   const old = before.checkpoint, receipts = soloV69Receipts(next), delta = next.tick - old.tick, oldPhase = SOLO_V69_PHASES.indexOf(old.phase), newPhase = SOLO_V69_PHASES.indexOf(next.phase);
+  if (next.observationRules !== old.observationRules) return null;
   if (delta < 0 || next.phaseStartedAt < old.phaseStartedAt || newPhase < oldPhase || newPhase > oldPhase + 1 || before.status === 'completed' && !same(next, old) || next.walked < old.walked || next.walked - old.walked > delta * 3.5 + .1 || Math.abs(next.player.x - old.player.x) > delta * 3.5 + .1 || Math.abs(next.trainee.x - old.trainee.x) > delta * 2.9 + .1 || next.shadowPosts < old.shadowPosts || next.shadowPosts > old.shadowPosts + 1 || next.gatesCrossed < old.gatesCrossed || next.gatesCrossed > old.gatesCrossed + 1 || next.observedTicks < old.observedTicks || next.observedTurns < old.observedTurns || next.veteran.turns < old.veteran.turns || next.detections < old.detections || old.waitingSignal && !next.waitingSignal || old.scouted && !next.scouted || old.trainee.reached && !next.trainee.reached || next.escortSignals < old.escortSignals || next.escortSignals - old.escortSignals > Math.max(1, delta) || before.receipts.some((r, i) => !same(r, receipts[i]))) return null;
   const fresh = receipts.slice(before.receipts.length);
   if (fresh.length > 1 || fresh.some(r => !incoming.some(i => same(i, r))) || incoming.some(i => !receipts.some(r => same(i, r))) || new Set(incoming.map(i => i.id)).size !== incoming.length) return null;
   const near = (x: number, tolerance = 40) => Math.abs(next.player.x - x) < tolerance && next.player.y === 430;
+  if (next.observationRules === 1 && next.observedTurns > old.observedTurns &&
+      (old.phase !== 'observation' || !near(820) || next.player.facing !== 1 ||
+       next.observedTurns - old.observedTurns > next.veteran.turns - old.veteran.turns)) return null;
   if (next.shadowPosts > old.shadowPosts && (old.phase !== 'stealth' || !near(SOLO_V69_POSTS[old.shadowPosts]) || next.alarm !== 0)) return null;
   if (!old.waitingSignal && next.waitingSignal && (old.phase !== 'escort' || next.trainee.following || next.trainee.x < 4400 || next.trainee.x > 4520)) return null;
   if (!old.scouted && next.scouted && (old.phase !== 'escort' || !near(5050) || !next.waitingSignal || next.trainee.following || soloV69Hazard(next.tick) !== 'calm')) return null;

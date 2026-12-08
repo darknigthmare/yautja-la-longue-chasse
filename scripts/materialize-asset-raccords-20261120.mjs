@@ -119,7 +119,7 @@ if (mode === 'runtime') {
   assert.equal(new Set(api.ENVIRONMENT_PROP_SPECS.flatMap(spec => [spec.masterPath, spec.runtimePath])).size, 1600);
   const available = new Set(api.ENVIRONMENT_PROP_AVAILABLE_RUNTIME_IDS);
   assert.equal(available.size, api.ENVIRONMENT_PROP_AVAILABLE_RUNTIME_IDS.length);
-  assert.equal(available.size, 464, 'Dated source/runtime admission projection has 464 complete pairs.');
+  assert.equal(available.size, 800, 'Dated source/runtime admission projection has 800 complete pairs.');
   const catalogueTree = trackedTree(), presence = [];
   const completeIds = new Set();
   for (const spec of api.ENVIRONMENT_PROP_SPECS) {
@@ -138,7 +138,7 @@ if (mode === 'runtime') {
   }
   assert.equal(completeIds.size, available.size);
   await writeReport('catalogue-presence.json', {schemaVersion: 1, sourceCommit,
-    scope: 'All 1600 candidate source/runtime paths inspected independently in the Git tree before the 928 positive paths are materialized; absent and incomplete pairs are not inferred from sparse working-tree absence.',
+    scope: 'All 1600 candidate source/runtime paths inspected independently in the Git tree before the 1600 positive paths are materialized; absent and incomplete pairs are not inferred from sparse working-tree absence.',
     specs: presence.length, paths: presence.length * 2, declaredAvailable: available.size, completePairs: completeIds.size,
     incompleteOrAbsentPairs: presence.length - completeIds.size, entries: presence});
   const admitted = api.ENVIRONMENT_PROP_SPECS.filter(spec => available.has(spec.id));

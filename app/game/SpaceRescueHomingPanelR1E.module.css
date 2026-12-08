@@ -1,0 +1,29 @@
+.panel { max-width:860px; padding:clamp(.85rem,2vw,1.3rem); margin:1.1rem 0;
+  border:1px solid rgba(152,206,171,.47); border-radius:.6rem;
+  color:#e7f2e7; background:radial-gradient(ellipse at 18% 0%, #233d35, #0b181a 74%);
+  box-shadow:inset 0 1px 0 rgba(206,255,225,.12),0 8px 25px rgba(0,0,0,.25);
+}
+.panel:focus-visible {outline:2px solid #e8c588;outline-offset:3px}
+.panel h3 { margin:.3rem 0 .45rem; color:#f6fff4; font-size:clamp(1.05rem,2vw,1.4rem)}
+.panel header p:not(.eyebrow),.help {color:#b8cdbf;line-height:1.55;font-size:.88rem}
+.eyebrow {color:#a7d6b1;font-size:.72rem;font-weight:700;letter-spacing:.13em}
+.display {overflow:hidden;max-width:620px;margin:1rem auto; border:1px solid #345f4f;border-radius:.5rem;
+  background:#061512; box-shadow:0 0 0 4px rgba(17,45,36,.5)}
+.display svg {display:block;width:100%;height:auto}
+.metrics {display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.6rem;margin:1rem 0}
+.metrics p {padding:.6rem .5rem;margin:0;border:1px solid #3b6654;border-radius:.35rem;background:#112722}
+.metrics span {font-size:.77rem;display:block;color:#a6c5b2}
+.metrics strong {display:block;font-variant-numeric:tabular-nums;margin-top:.25rem;font-size:1.07rem}
+.controls {display:flex;flex-wrap:wrap;gap:.55rem;margin:1rem 0}
+.controls button,.panel>.primary {min-height:44px;background:#1a3e30;border:1px solid #78a788;color:#f5fff3;
+ border-radius:.4rem;padding:.55rem .85rem;font:inherit;font-weight:650;cursor:pointer}
+.controls button:hover:not(:disabled),.panel>.primary:hover:not(:disabled) {background:#315c45}
+.controls button:focus-visible,.panel>.primary:focus-visible {outline:2px solid #f1d399;outline-offset:3px}
+.controls button:disabled,.panel>.primary:disabled {opacity:.48;cursor:not-allowed}
+.controls .primary,.panel>.primary {background:#4f5130;border-color:#c3b56c}
+.feedback {padding:.65rem .8rem;border-left:3px solid #b2d8ab;color:#e5f4e3;background:rgba(78,133,95,.15)}
+@media (prefers-reduced-motion: reduce) {.panel * {scroll-behavior:auto;transition:none}}
+
+.restart {min-height:44px;padding:.6rem .9rem;border:1px solid #87978a;border-radius:.4rem;background:#1f3030;color:#e5f1e7;cursor:pointer;font:inherit}
+.restart:focus-visible {outline:2px solid #f1d399;outline-offset:3px}
+.restart:disabled {opacity:.48;cursor:not-allowed}

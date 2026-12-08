@@ -21,7 +21,7 @@ const sources=()=>Promise.all(sourceNames.map(async name=>[name,sha(await fs.rea
 const report={schemaVersion:1,startedAt:new Date().toISOString(),scope:'Actual multi-squad RTS component, source W3 rules, native Chromium focus and keyboard events. No patched clock, reducer, save or input. Component host only; not GameClient, full mission, physical gamepad, touch device or screen-reader certification.',
  checks:[],errors:[],httpErrors:[],screenshots:[],sourceBefore:await sources()};
 const pass=name=>report.checks.push({name,passed:true});
-const compiled=await build({stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';
+const compiled=await build({external:['/game/*'],stdin:{contents:`import React from 'react';import {createRoot} from 'react-dom/client';
  import Rts from './app/game/ClanWarRtsSquadsV133';import {DEFAULT_WAR_RULES_V6} from './app/game/systems/clanWarBibleV6';
  createRoot(document.getElementById('root')).render(<Rts rules={DEFAULT_WAR_RULES_V6}/>);`,
  resolveDir:root,loader:'tsx'},bundle:true,platform:'browser',format:'iife',jsx:'automatic',write:false,

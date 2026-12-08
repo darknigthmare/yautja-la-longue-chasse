@@ -1,0 +1,1866 @@
+{
+  "schemaVersion": 1,
+  "captureCount": 252,
+  "retainedPngCount": 26,
+  "archives": [
+    {
+      "path": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "bytes": 2874481,
+      "sha256": "487c13847fc189900d9dd479b003464299d1c1c92f158798922db9db7782ff09",
+      "files": 20,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "bytes": 2899041,
+      "sha256": "c238a2105ebb0d176b8276c045b09f8d87430f7c0c375cae277a0682d306f407",
+      "files": 20,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "bytes": 2994129,
+      "sha256": "0a7a54d1d69d0af8984f02f9b6e43400bb499d9806d64e6594f06a8459b8f826",
+      "files": 21,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "bytes": 2912510,
+      "sha256": "24a1e475cb2fa88e8854edd68426b834d78d05871bd405e48de96143a4c97929",
+      "files": 23,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "bytes": 2243191,
+      "sha256": "29aebf497470b608cc6fbb3a3222ad295c36f9a7476d9af56b693b41fac39c9f",
+      "files": 20,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-01.zip",
+      "bytes": 2906126,
+      "sha256": "1e9f416862ed7cc4f9833bd0e75efee85d15f87a755e4e99d70d1037e4210339",
+      "files": 20,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-02.zip",
+      "bytes": 2930528,
+      "sha256": "d6c4eba80c7d4d95a39dac3967c6c503433b472bb7b6c6b555a40f9c048c73cc",
+      "files": 20,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-03.zip",
+      "bytes": 2993121,
+      "sha256": "9f1f322247e7e834f7696503f36d76f581f55b2f091b3f91bd1799115e01ce09",
+      "files": 21,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-04.zip",
+      "bytes": 2911406,
+      "sha256": "baa549a0465dc5a156aa3ab80da3be1301bc457e06ea3d62ab1dc3e1b350621b",
+      "files": 23,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-05.zip",
+      "bytes": 2922502,
+      "sha256": "d427bb25b3a965e8edabc2d88ec1b04a4c995436c5db5b0fb5fb89ed26918682",
+      "files": 25,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-06.zip",
+      "bytes": 874889,
+      "sha256": "63e003f147e12f7b8161821613131f4be56c8a498a9d5387005bf76d9b27585b",
+      "files": 7,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-mask-recheck-01.zip",
+      "bytes": 2908850,
+      "sha256": "af758cf20099167dcbc1d9d161e9e37f0cae0622d34d76db5f74612e1a879517",
+      "files": 25,
+      "readbackIdentity": "PASS"
+    },
+    {
+      "path": "capture-archives/browser-mask-recheck-02.zip",
+      "bytes": 976281,
+      "sha256": "fbc27e52bef416f1caa75ffb80c0479cbb87b9d6e99fb3af78600ba9232fef6f",
+      "files": 7,
+      "readbackIdentity": "PASS"
+    }
+  ],
+  "captures": [
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-combined-canvas.png",
+      "bytes": 147067,
+      "sha256": "032f78051f8e7ba8b2cd9c3edf9bfb5ec6b9c1ba82b2fbcc312a97937c374391",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-combined-dom.png",
+      "bytes": 147476,
+      "sha256": "4854f7b026e662d259f7a73f58376c4e7f48c4a341fe896b33742d8843ce1425",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-idle-left-canvas.png",
+      "bytes": 147054,
+      "sha256": "a6da9f81a3c269d6d64c1871bc588c5cf730123bebe45dd346184d08e4313873",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-idle-left-dom.png",
+      "bytes": 147315,
+      "sha256": "234c3085484096a5ae4325e62fc8ebd32704310f8ac04d441b77b7f7ffeb4bdc",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-idle-right-canvas.png",
+      "bytes": 147067,
+      "sha256": "032f78051f8e7ba8b2cd9c3edf9bfb5ec6b9c1ba82b2fbcc312a97937c374391",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-idle-right-dom.png",
+      "bytes": 147476,
+      "sha256": "4854f7b026e662d259f7a73f58376c4e7f48c4a341fe896b33742d8843ce1425",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-run-left-canvas.png",
+      "bytes": 139115,
+      "sha256": "5b2d5d2db6a08aca6aa00d4dd27d4eaf570babafaeaee89ba2ddb9edf4962bf8",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-run-left-dom.png",
+      "bytes": 139324,
+      "sha256": "93c902c74c2e094123de5eb816e9c8eb0401ffe36bd25a3e1b6c5f8466f0ed22",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-run-right-canvas.png",
+      "bytes": 139101,
+      "sha256": "b4751e4bd852495959f013e731378174a736112734718ca6c5d1f2d94c8b7e4e",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-run-right-dom.png",
+      "bytes": 139445,
+      "sha256": "4baca05b5cbd8c4a28ad5114918c85263c63cc443ece22f832ff44497dffafe1",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-backpack-canvas.png",
+      "bytes": 147027,
+      "sha256": "1ede9010f5afc13e7d9c7cb8981074a6b072a657fdbd15c10d495d1db3e5e269",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-backpack-dom.png",
+      "bytes": 147442,
+      "sha256": "6cdf4e20dbee539d65f8e38297fa6fe1e349b6ae15d39d0f523978759c734187",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-belt-canvas.png",
+      "bytes": 144555,
+      "sha256": "37605a848f51ad14de6da3c83f82cdc00af7256da34b7ead1c057ecc0462e380",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-belt-dom.png",
+      "bytes": 144947,
+      "sha256": "dc5d75a996129027c5211f13d5bc57c117e8c98b961c9f8aed1154c1458588d8",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-chest-canvas.png",
+      "bytes": 143810,
+      "sha256": "64d21e5cb4c51b015623118e98549b1713da4b7cfe4a8c30d9819535512b7a55",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-chest-dom.png",
+      "bytes": 144086,
+      "sha256": "c8435a5df5b06502225d657cf5c056df55c7e344e31f75a66268bc8b5bdb0854",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-dreads-canvas.png",
+      "bytes": 140713,
+      "sha256": "34b07669e02e331899aeb4e2f951c798286f36564c60a0e327767d65ca80bd69",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-dreads-dom.png",
+      "bytes": 140939,
+      "sha256": "62cf0563acac0cb0200d910cb88e6c0fa6f9fced19d3029326767c71551fff19",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-gauntlet-back-canvas.png",
+      "bytes": 142281,
+      "sha256": "ea2426b13cc8506511d5b03ebae6f19765d56b0faa40cf05d94e376384ff16fb",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-gauntlet-back-dom.png",
+      "bytes": 142716,
+      "sha256": "13ea0b67e5342c79bc348f39877435f8f32fdeddba7d685ba9ece1c52d08ad7e",
+      "archive": "capture-archives/browser-before-cannon-alignment-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-gauntlet-front-canvas.png",
+      "bytes": 141971,
+      "sha256": "db7f280c3057eaeff0f9f1b7bda6c8ae268f3cfa589518be41098d0032b06e85",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-gauntlet-front-dom.png",
+      "bytes": 142279,
+      "sha256": "0b4da6c5d4030bc3b907b4cbb567be37a1481db13c7fd4c858f91a773872ec3a",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-greave-back-canvas.png",
+      "bytes": 144608,
+      "sha256": "6f5e2b4fc9d7f0c978400f28080eaf5ee67e3137e04dc4842569241eee201c3b",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-greave-back-dom.png",
+      "bytes": 144827,
+      "sha256": "9f719783c90c3b0120bfa28c7d8d7d8dfc88a45344916e313cc5fc8b2e568d87",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-greave-front-canvas.png",
+      "bytes": 144919,
+      "sha256": "6c8c77e32d270cb7aae014e0ace0c45d027ae1bed9dd19a1e9c40aa0dd41ffca",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-greave-front-dom.png",
+      "bytes": 145080,
+      "sha256": "600ae9b3b1b096059b07daf9dc62c5b615966d7d1f0ad02e98a5bf89eda73c57",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-loincloth-canvas.png",
+      "bytes": 141486,
+      "sha256": "1b8229a6cbd99938d18bcbf9ec7e49d4c755a58e7433c445ab70da0a98bea334",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-loincloth-dom.png",
+      "bytes": 142339,
+      "sha256": "13df9ed34c6e86881e9d810a030a3722a092966a408e6e440e03a02374ce7de8",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-mask-canvas.png",
+      "bytes": 144145,
+      "sha256": "70af9c3073fe8baa12cdc3d4b402b1994baec5a5c1343c2d0ff1baf4c95f8886",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-mask-dom.png",
+      "bytes": 145160,
+      "sha256": "45423117a74546d917e309596b80e2faaaac93a32613a62ee38efe2aab950f79",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-shoulder-back-canvas.png",
+      "bytes": 146698,
+      "sha256": "9656cbdab513a489f65496cb9b4604fdd7c0f29cbca63ec04489b0bb039cc5b9",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-shoulder-back-dom.png",
+      "bytes": 147082,
+      "sha256": "488e2a222bcee18dc8baf499ea120228e1a0a99f6adbcd59047f28a40e5049d5",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-shoulder-front-canvas.png",
+      "bytes": 146506,
+      "sha256": "64c4a789fc357db34b2a93596717b2217a1e77fea5605467bc699c2014bc7ef3",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-shoulder-front-dom.png",
+      "bytes": 146841,
+      "sha256": "de5c888a38d89d9e9793a1b968b7f249d585be5e38d9dd78894ef87dab865e9f",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-thigh-armor-back-canvas.png",
+      "bytes": 146163,
+      "sha256": "6711da4658be0b399efdd4ad07140729415f9821e121c3a81d5aadd2bf6f1e0b",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-thigh-armor-back-dom.png",
+      "bytes": 146402,
+      "sha256": "6db94cc1d4d96ec7b0425227258c6d00840c7744e7edc784052f5a7b926f1afa",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-thigh-armor-front-canvas.png",
+      "bytes": 146236,
+      "sha256": "a8a0e173fe47aa2cad435ef50fce370db942171dbbad7632c5eb25a576f07494",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-bronze-engraved-equipment-without-thigh-armor-front-dom.png",
+      "bytes": 146485,
+      "sha256": "a0973c9052c90938d7d5812cac0026873c74bca0f33de03a9fee0b5fc6981a17",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-combined-canvas.png",
+      "bytes": 146708,
+      "sha256": "bee409e9a1470c4a940025e7bf5824617aad25e3b079d91f1efe68bb4a3fc9e1",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-combined-dom.png",
+      "bytes": 148210,
+      "sha256": "56a03d3ed2a425a1392ce6a168b30a4a048640ea2687ed20ad279d0cedb1845d",
+      "archive": "capture-archives/browser-before-cannon-alignment-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-idle-left-canvas.png",
+      "bytes": 146843,
+      "sha256": "d61d84f1bc93b846a3b97e666a58e74911b42ff341bd37461d2fd072222ddd40",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-idle-left-dom.png",
+      "bytes": 148151,
+      "sha256": "34efc69d65781a0e0ac68f577c31debbc8836a955f38b93324577caf4ecc5b93",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-idle-right-canvas.png",
+      "bytes": 146708,
+      "sha256": "bee409e9a1470c4a940025e7bf5824617aad25e3b079d91f1efe68bb4a3fc9e1",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-idle-right-dom.png",
+      "bytes": 148210,
+      "sha256": "56a03d3ed2a425a1392ce6a168b30a4a048640ea2687ed20ad279d0cedb1845d",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-run-left-canvas.png",
+      "bytes": 135988,
+      "sha256": "9b306d20b7a4d6aa97dba4243e4d576b2f53080baa12b43b36e41e8fd89be8d2",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-run-left-dom.png",
+      "bytes": 137337,
+      "sha256": "66e8d331a8f8ec136366df31f919efb63435a9e8f22f6cc990db8706d9e93e27",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-run-right-canvas.png",
+      "bytes": 135806,
+      "sha256": "195022011a521ba4e8b72764b8c0601b68006f8780e0c7d62d895d6776ad1531",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-run-right-dom.png",
+      "bytes": 137207,
+      "sha256": "9323795983657d46d05572a4026e9656ff38314e33a744359e291d0b50a59bf4",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-belt-canvas.png",
+      "bytes": 144696,
+      "sha256": "1dfbaaf8ee00c1cb900912facbd9ca96bfec7237e5de34fc388f02cf9e3fdc92",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-belt-dom.png",
+      "bytes": 146044,
+      "sha256": "d9551fe47e8300c93c984f358831346bc888b1e5655c947011e65b82c83cdddb",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-chest-canvas.png",
+      "bytes": 141343,
+      "sha256": "fbbd7fb5d8f087828694a01dc4ba6071c03c271f2ba72b152df4fe96ffbc338b",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-chest-dom.png",
+      "bytes": 142854,
+      "sha256": "23b36b1671adc327fae0b769b6c434c07a1aa1574ab0c0722202c0f2ad4e7d80",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-dreads-canvas.png",
+      "bytes": 138246,
+      "sha256": "c50676c74063f427f459d878a2ab5c02f510bb88ecd946d1968598c53718ee36",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-dreads-dom.png",
+      "bytes": 139437,
+      "sha256": "aeb67c97b64196ab013389ebf8492cdf1930507c10651bbb568565e8693adf40",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-gauntlet-back-canvas.png",
+      "bytes": 144865,
+      "sha256": "01707f9491d045794bc136e28c5638691d76ec8b35576c76f1c2e3f106eb11be",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-gauntlet-back-dom.png",
+      "bytes": 146203,
+      "sha256": "320c8a41062741a47a6481c25868aecacb95db87e883fa908a99525349b3efdf",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-gauntlet-front-canvas.png",
+      "bytes": 143425,
+      "sha256": "3f089fea17d5d6373f33666bba22ec90bdb6fe08e944dfdc171cb8282c020c3e",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-gauntlet-front-dom.png",
+      "bytes": 144700,
+      "sha256": "ebddca512e32952b5039519e79521c9b718e6e23997d43b58cdb8d639596adbb",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-greave-back-canvas.png",
+      "bytes": 142907,
+      "sha256": "51331ce76d1bc8d5100ad03bffbefd83723ee5b061a74c619af1912a43a10792",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-greave-back-dom.png",
+      "bytes": 144418,
+      "sha256": "fb153f1b7d65f96b8c459423f84fc9faaed984d3e387808b600ab26a14a31b2b",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-greave-front-canvas.png",
+      "bytes": 143113,
+      "sha256": "af2015cb97cf08560240bd9a7d8fb7fe6b9c2288e438e307f903c7defcac55d8",
+      "archive": "capture-archives/browser-before-cannon-alignment-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-greave-front-dom.png",
+      "bytes": 144657,
+      "sha256": "f0606992e44ef50bde20434e87ed7cfac99844f6e60059e0a1fe529c35aa1ec9",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-head-crown-canvas.png",
+      "bytes": 144099,
+      "sha256": "1086c32e2999bce0d88f955c3205d5b000f8cb78118f8a8b54d8ef9289de4348",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-head-crown-dom.png",
+      "bytes": 145844,
+      "sha256": "8390e04457316db59e544ff8cc2006053a644584315079762d7c20bdf8cab56f",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-loincloth-canvas.png",
+      "bytes": 141622,
+      "sha256": "b1d7c9813bb09477831e270f535347ba7c08a3e4f3d66086495ae3609f0af7c2",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-loincloth-dom.png",
+      "bytes": 143078,
+      "sha256": "54ec618ede8579fe463e41ed780a1decf0c6f39195b6bc9170a26c5a2d89e3cc",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-shoulder-back-canvas.png",
+      "bytes": 146363,
+      "sha256": "7dae688bc07f442a844e0d276399bb15fbf8b5614bef081b703919ae7b960112",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-shoulder-back-dom.png",
+      "bytes": 147893,
+      "sha256": "04ca8c51b507c72b77f767cafcc0a453f67e227d959823898e0eb5d7135c549e",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-shoulder-front-canvas.png",
+      "bytes": 146299,
+      "sha256": "7428a395650a14ed023f2a149be86b099d4a1a47469b4970344db59b070b7a1e",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-shoulder-front-dom.png",
+      "bytes": 147717,
+      "sha256": "2fe62858c74d907f0353a6d75967fdbe24d9f3ba30a52d9270df2d9da521ab27",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-thigh-armor-back-canvas.png",
+      "bytes": 143052,
+      "sha256": "5b9a6f1fad17f6c2feda28f82c96a24db274c89d5f1aed3fb62096ede9f60ec8",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-thigh-armor-back-dom.png",
+      "bytes": 144547,
+      "sha256": "70c8a79e579fb680973e3e4f93bc8dd33f50d8126e21795cd7f34b4e9cf51301",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-thigh-armor-front-canvas.png",
+      "bytes": 143944,
+      "sha256": "43f3d1559fb8c137fd431c7ecf399b97ec13869f665f0b3b531c611538e02f34",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-green-chitin-warrior-equipment-without-thigh-armor-front-dom.png",
+      "bytes": 145478,
+      "sha256": "b09c9146d9b180575fc5c42f41e022e281a4f213548dc5ef23595f5788f713ce",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-assembled-canvas.png",
+      "bytes": 114799,
+      "sha256": "7170d6a7a53a78958f8236a00399e488f1ebb29e2df2032eab4a076e24eb283c",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-assembled-dom.png",
+      "bytes": 114520,
+      "sha256": "a83d8ced6935e7e82022b96473124e9da18729d7419f56479ad801cef153d6fa",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-climb-left-canvas.png",
+      "bytes": 77378,
+      "sha256": "045bb04d46cff0e5761c0fa98abda9abe9eda46857ec62abe53955e15a5b9e51",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-climb-left-dom.png",
+      "bytes": 77792,
+      "sha256": "6fb2d4b49c3d5493f7f5c4287d095fd0571803b95a54565061c69f7c57a2e38e",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-climb-right-canvas.png",
+      "bytes": 77315,
+      "sha256": "b6bca01a6b4e1bd3dbc3ed8e6328d27cda367c673756f25aace4b49ea6c3c148",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-climb-right-dom.png",
+      "bytes": 77758,
+      "sha256": "0f166088eada1139fe0d633e7cb88dc88166534796326dfe99b134e3d6d013bf",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-complete.png",
+      "bytes": 206104,
+      "sha256": "ab20260fcc0ecb303a1bf9fa400eec4f41c27323ca1e11ba065bc27ab2c48502",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-extract-left-canvas.png",
+      "bytes": 97876,
+      "sha256": "9603bb738ba05b77b6d5b83b5ac93524eda9a6608dc26b332fb7124c90b16f63",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-extract-left-dom.png",
+      "bytes": 97758,
+      "sha256": "8918da31760f881d98773f336d98c41b4de937b19979f9b859be842f74013cf6",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-extract-right-canvas.png",
+      "bytes": 97718,
+      "sha256": "00bc6c51309723732bbcc5c32719f4ffe9c4e83a2ce7cb5abe6a16521f821548",
+      "archive": "capture-archives/browser-before-cannon-alignment-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-extract-right-dom.png",
+      "bytes": 97761,
+      "sha256": "8ad9f3c6f6607876253a97d68c58ef4768b823bdc53dc78abf25a9b7ccccf135",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-fall-left-canvas.png",
+      "bytes": 86202,
+      "sha256": "be172831533b32d11dee6cee62fed301cdd2553ab98d538abc264d5b670e3f92",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-fall-left-dom.png",
+      "bytes": 86652,
+      "sha256": "309fcb97bd77a4a5453e84a8e94e7013b56b57e84ad1dd773878590ec59a9fe0",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-fall-right-canvas.png",
+      "bytes": 86089,
+      "sha256": "54725869402e1b571fd82f15b33df17a3372c953e0fe5a46e1f2fd3aa01f4a41",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-fall-right-dom.png",
+      "bytes": 86558,
+      "sha256": "90c74b0f9977f4117163c8dc271e1657b2e821bbc221bbceaf24789e8becfab7",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-idle-left-canvas.png",
+      "bytes": 114959,
+      "sha256": "8dd5c9a107b536787f14f43dcf958dc2d7727b5ca169b69ddcc25338fb86cd53",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-idle-left-dom.png",
+      "bytes": 114688,
+      "sha256": "670dfd3959cd3827914ac29750eb32c939232855d804b2756cf19ce25b18c2ca",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-idle-right-canvas.png",
+      "bytes": 114799,
+      "sha256": "7170d6a7a53a78958f8236a00399e488f1ebb29e2df2032eab4a076e24eb283c",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-idle-right-dom.png",
+      "bytes": 114557,
+      "sha256": "344efb23cbb711947470be472640871f6c4776cc35ac993232b107e5fbe1d786",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-jump-left-canvas.png",
+      "bytes": 102075,
+      "sha256": "8154349cb0110d1170682109376043664e40e723d43180bc9fdd0c07b45e4587",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-jump-left-dom.png",
+      "bytes": 102348,
+      "sha256": "d5b428b8414380210d92d7f3578936b17c4b8e9015433e497fc1e89fb4cb7800",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-jump-right-canvas.png",
+      "bytes": 102245,
+      "sha256": "648932fb83495feb4ff6e434fe4bbf7429015c5a3dc0ad0d44effe22f44c57a4",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-jump-right-dom.png",
+      "bytes": 102382,
+      "sha256": "a2b03256ae520f835bbb0a327af1b66decb3c2b35d3e3c73d537d04ffc2e3dd5",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-reference.png",
+      "bytes": 329371,
+      "sha256": "6b051f7b1de882341895ca72219764cf8d68c8196a4733132a0019696a0f820a",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-run-left-canvas.png",
+      "bytes": 110859,
+      "sha256": "4166a6c9f72a41d8ab6d7c457e39a8a298707835ae6ac3b1b9bcef344e0da920",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-run-left-dom.png",
+      "bytes": 110530,
+      "sha256": "e79b717af91ba56485d43130064856dc9ad46ac233a9946cbb8188b301cf6935",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-run-right-canvas.png",
+      "bytes": 110716,
+      "sha256": "2fcc3c78069e6231bfde0eafad55e318ead34643d8f40aec58b666188b47cfce",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-run-right-dom.png",
+      "bytes": 110525,
+      "sha256": "1831eeab03da583da298638e82a4fdd3fbcd62af32b4fd361fb80b376a36632e",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-underbody-canvas.png",
+      "bytes": 85352,
+      "sha256": "23bc5a461ebb3ce65b73fa47781c3c8118be8976cf56ec0c882e468772b777f3",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-before-cannon-alignment/series03-white-mask-red-streaks-underbody-dom.png",
+      "bytes": 85165,
+      "sha256": "08a50c07786adc5c163eae497992ba5c0d39775808d5f8a736ed9cdf55db7355",
+      "archive": "capture-archives/browser-before-cannon-alignment-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-combined-canvas.png",
+      "bytes": 148923,
+      "sha256": "c5a1e9f39289abc5f3c97e2f4cb169cfa16e1d5facdd75c550064d2b9083b363",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-combined-dom.png",
+      "bytes": 149306,
+      "sha256": "7e2337ac0e95ea3f3a075f20a45d296a699f347ac9322d0043136a5f58d023d2",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-idle-left-canvas.png",
+      "bytes": 148897,
+      "sha256": "50614a00204ecedb57de3c55a09cff5b3761b8b87a47614edee8a821c72e5bb0",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-idle-left-dom.png",
+      "bytes": 149086,
+      "sha256": "4c6f581b9afcff8677d20f7e02600363e2b4e7c6a83f83b980aba48b93c4e8ad",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-idle-right-canvas.png",
+      "bytes": 148923,
+      "sha256": "c5a1e9f39289abc5f3c97e2f4cb169cfa16e1d5facdd75c550064d2b9083b363",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-idle-right-dom.png",
+      "bytes": 149306,
+      "sha256": "7e2337ac0e95ea3f3a075f20a45d296a699f347ac9322d0043136a5f58d023d2",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-run-left-canvas.png",
+      "bytes": 140869,
+      "sha256": "192b7e5a9b26f73ee52a90b3eaaf40f9562dbdde7360a8681675238cb7aab281",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-run-left-dom.png",
+      "bytes": 141175,
+      "sha256": "b692d1c60160dcc7b9fde796f5c4e46dcc0045679a8de50d9b5e468c600b3ab6",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-run-right-canvas.png",
+      "bytes": 140863,
+      "sha256": "5fce0ccede120840bdf959f50af20717a86d8c85a5794d6227ce41b94dfcd644",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-run-right-dom.png",
+      "bytes": 141227,
+      "sha256": "1e5ab7c391c16f51b539e554e6e27d58db95c1105456d6e77f69183c7e51f2d6",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-backpack-canvas.png",
+      "bytes": 147027,
+      "sha256": "1ede9010f5afc13e7d9c7cb8981074a6b072a657fdbd15c10d495d1db3e5e269",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-backpack-dom.png",
+      "bytes": 147442,
+      "sha256": "6cdf4e20dbee539d65f8e38297fa6fe1e349b6ae15d39d0f523978759c734187",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-belt-canvas.png",
+      "bytes": 146304,
+      "sha256": "a2647ab3385f7ebfd290c29a992e3bfaf323f90934d496a63def72dde939a430",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-belt-dom.png",
+      "bytes": 146754,
+      "sha256": "ba27ab86c3909476a018df990a3124d7b54fc48847f2cee798a67254fed0da34",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-chest-canvas.png",
+      "bytes": 145544,
+      "sha256": "fcab7485de37e1a584dd38938ad30592401d24a975ee53e435077af48ffd734c",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-chest-dom.png",
+      "bytes": 145876,
+      "sha256": "9257648e9cf66724dcb785319fdf75f6f8e5128f4276db1ba7d156fc4d12b856",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-dreads-canvas.png",
+      "bytes": 142568,
+      "sha256": "d198a501510891daea8e7657a6a5f85607d133e25844bba4f5d7d774945da6f1",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-dreads-dom.png",
+      "bytes": 142876,
+      "sha256": "c69a7b56c369b4f88a9ac251483a78e3f99ab8b6979df4ea5a87f91272db2a8a",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-gauntlet-back-canvas.png",
+      "bytes": 144045,
+      "sha256": "7ec1ea85a4ba39159d8ac797ee738eb18c3b4cc2beb092932338010aa6a48d5c",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-gauntlet-back-dom.png",
+      "bytes": 144528,
+      "sha256": "bf25d0377bf18f052b3020df582f2eee42f0d6cf7c6f7e824fa4f2b197dd4bdb",
+      "archive": "capture-archives/browser-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-gauntlet-front-canvas.png",
+      "bytes": 143697,
+      "sha256": "f5335eab780b749b3302d1871cde4055961a17f1a960f2ce7ee83d2789969763",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-gauntlet-front-dom.png",
+      "bytes": 144090,
+      "sha256": "645a22ce3d31aa3ff7d1cfc76f87462495bc0c0e3c84a9c481b086c1cec863f7",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-greave-back-canvas.png",
+      "bytes": 146350,
+      "sha256": "4ef934849954988f055c7d10bcf117a81b8c634e6585fa6e48f9862d75e98325",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-greave-back-dom.png",
+      "bytes": 146632,
+      "sha256": "a61e74db4e9945ef54b41df914aec4d530a798f8329a98fa2f2df9d268ecc9e8",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-greave-front-canvas.png",
+      "bytes": 146658,
+      "sha256": "30f6ebe154474ed26efa056c7856e0834169859e52c6ea8dd9577627d4caf8af",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-greave-front-dom.png",
+      "bytes": 146881,
+      "sha256": "1b2568fbd687afd14e64b114672051512f680fc281a7f251c4d2fa40bcd90953",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-loincloth-canvas.png",
+      "bytes": 143221,
+      "sha256": "3452351f6ca081512d29528aacf563c0e7c069a6fea54076a31dfb33e2c712af",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-loincloth-dom.png",
+      "bytes": 144156,
+      "sha256": "c1b267bb89b9ef8079c38b39c4ddb2f96ad5d66c913a50fb4fceb1c9fcd93fb3",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-mask-canvas.png",
+      "bytes": 145898,
+      "sha256": "39d4e3eaf7b9a8af5fddd9f772b99dacf47e396381d101e7f6740ce9e2b2da81",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-mask-dom.png",
+      "bytes": 146984,
+      "sha256": "ff0e99bfdc30dece9399c8d00249f9d4941999a90ea3547fc491d4f42f9af9fc",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-shoulder-back-canvas.png",
+      "bytes": 148373,
+      "sha256": "65472ecc0e315d6b8cc0223fd6c921330db8fd628a0fe4e4868e55403e8532e1",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-shoulder-back-dom.png",
+      "bytes": 148826,
+      "sha256": "c180650b4a776b4913175372bebd2043f3d530271ec8fdc704faef90a02f4687",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-shoulder-front-canvas.png",
+      "bytes": 148210,
+      "sha256": "361b0259d7dd21163a6e3fd1b28e01d4ec3e8732fdd73bb88482870830702695",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-shoulder-front-dom.png",
+      "bytes": 148595,
+      "sha256": "65a7cf53c92c938966aebe915958c36dcf94fd73bae9b58b3347a240167a7555",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-thigh-armor-back-canvas.png",
+      "bytes": 147790,
+      "sha256": "b79d1e9d1c08276a98e9eb2851a729f1521de9ce4ca56c67bccf25aac5169a12",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-thigh-armor-back-dom.png",
+      "bytes": 148070,
+      "sha256": "839328b2450a1a21012ecd2d43b4abfb7786fe0e67c0d5f6b68bb4a8ccbca85b",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-thigh-armor-front-canvas.png",
+      "bytes": 147862,
+      "sha256": "fef03eaef14cf722f95d89a5c79917ed8b641b3b0863b1b44ef3ab134435c76c",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-bronze-engraved-equipment-without-thigh-armor-front-dom.png",
+      "bytes": 148173,
+      "sha256": "5cc916dde59a4f7a6cda1491bceb0a40a4f63bea16dac4a8d035c5bd0725ad7b",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-combined-canvas.png",
+      "bytes": 146708,
+      "sha256": "bee409e9a1470c4a940025e7bf5824617aad25e3b079d91f1efe68bb4a3fc9e1",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-combined-dom.png",
+      "bytes": 148210,
+      "sha256": "56a03d3ed2a425a1392ce6a168b30a4a048640ea2687ed20ad279d0cedb1845d",
+      "archive": "capture-archives/browser-02.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-idle-left-canvas.png",
+      "bytes": 146843,
+      "sha256": "d61d84f1bc93b846a3b97e666a58e74911b42ff341bd37461d2fd072222ddd40",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-idle-left-dom.png",
+      "bytes": 148151,
+      "sha256": "34efc69d65781a0e0ac68f577c31debbc8836a955f38b93324577caf4ecc5b93",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-idle-right-canvas.png",
+      "bytes": 146708,
+      "sha256": "bee409e9a1470c4a940025e7bf5824617aad25e3b079d91f1efe68bb4a3fc9e1",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-idle-right-dom.png",
+      "bytes": 148210,
+      "sha256": "56a03d3ed2a425a1392ce6a168b30a4a048640ea2687ed20ad279d0cedb1845d",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-run-left-canvas.png",
+      "bytes": 135988,
+      "sha256": "9b306d20b7a4d6aa97dba4243e4d576b2f53080baa12b43b36e41e8fd89be8d2",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-run-left-dom.png",
+      "bytes": 137337,
+      "sha256": "66e8d331a8f8ec136366df31f919efb63435a9e8f22f6cc990db8706d9e93e27",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-run-right-canvas.png",
+      "bytes": 135806,
+      "sha256": "195022011a521ba4e8b72764b8c0601b68006f8780e0c7d62d895d6776ad1531",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-run-right-dom.png",
+      "bytes": 137207,
+      "sha256": "9323795983657d46d05572a4026e9656ff38314e33a744359e291d0b50a59bf4",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-belt-canvas.png",
+      "bytes": 144696,
+      "sha256": "1dfbaaf8ee00c1cb900912facbd9ca96bfec7237e5de34fc388f02cf9e3fdc92",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-belt-dom.png",
+      "bytes": 146044,
+      "sha256": "d9551fe47e8300c93c984f358831346bc888b1e5655c947011e65b82c83cdddb",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-chest-canvas.png",
+      "bytes": 141343,
+      "sha256": "fbbd7fb5d8f087828694a01dc4ba6071c03c271f2ba72b152df4fe96ffbc338b",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-chest-dom.png",
+      "bytes": 142854,
+      "sha256": "23b36b1671adc327fae0b769b6c434c07a1aa1574ab0c0722202c0f2ad4e7d80",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-dreads-canvas.png",
+      "bytes": 138246,
+      "sha256": "c50676c74063f427f459d878a2ab5c02f510bb88ecd946d1968598c53718ee36",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-dreads-dom.png",
+      "bytes": 139437,
+      "sha256": "aeb67c97b64196ab013389ebf8492cdf1930507c10651bbb568565e8693adf40",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-gauntlet-back-canvas.png",
+      "bytes": 144865,
+      "sha256": "01707f9491d045794bc136e28c5638691d76ec8b35576c76f1c2e3f106eb11be",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-gauntlet-back-dom.png",
+      "bytes": 146203,
+      "sha256": "320c8a41062741a47a6481c25868aecacb95db87e883fa908a99525349b3efdf",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-gauntlet-front-canvas.png",
+      "bytes": 143425,
+      "sha256": "3f089fea17d5d6373f33666bba22ec90bdb6fe08e944dfdc171cb8282c020c3e",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-gauntlet-front-dom.png",
+      "bytes": 144700,
+      "sha256": "ebddca512e32952b5039519e79521c9b718e6e23997d43b58cdb8d639596adbb",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-greave-back-canvas.png",
+      "bytes": 142907,
+      "sha256": "51331ce76d1bc8d5100ad03bffbefd83723ee5b061a74c619af1912a43a10792",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-greave-back-dom.png",
+      "bytes": 144418,
+      "sha256": "fb153f1b7d65f96b8c459423f84fc9faaed984d3e387808b600ab26a14a31b2b",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-greave-front-canvas.png",
+      "bytes": 143113,
+      "sha256": "af2015cb97cf08560240bd9a7d8fb7fe6b9c2288e438e307f903c7defcac55d8",
+      "archive": "capture-archives/browser-03.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-greave-front-dom.png",
+      "bytes": 144657,
+      "sha256": "f0606992e44ef50bde20434e87ed7cfac99844f6e60059e0a1fe529c35aa1ec9",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-head-crown-canvas.png",
+      "bytes": 144099,
+      "sha256": "1086c32e2999bce0d88f955c3205d5b000f8cb78118f8a8b54d8ef9289de4348",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-head-crown-dom.png",
+      "bytes": 145844,
+      "sha256": "8390e04457316db59e544ff8cc2006053a644584315079762d7c20bdf8cab56f",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-loincloth-canvas.png",
+      "bytes": 141622,
+      "sha256": "b1d7c9813bb09477831e270f535347ba7c08a3e4f3d66086495ae3609f0af7c2",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-loincloth-dom.png",
+      "bytes": 143078,
+      "sha256": "54ec618ede8579fe463e41ed780a1decf0c6f39195b6bc9170a26c5a2d89e3cc",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-shoulder-back-canvas.png",
+      "bytes": 146363,
+      "sha256": "7dae688bc07f442a844e0d276399bb15fbf8b5614bef081b703919ae7b960112",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-shoulder-back-dom.png",
+      "bytes": 147893,
+      "sha256": "04ca8c51b507c72b77f767cafcc0a453f67e227d959823898e0eb5d7135c549e",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-shoulder-front-canvas.png",
+      "bytes": 146299,
+      "sha256": "7428a395650a14ed023f2a149be86b099d4a1a47469b4970344db59b070b7a1e",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-shoulder-front-dom.png",
+      "bytes": 147717,
+      "sha256": "2fe62858c74d907f0353a6d75967fdbe24d9f3ba30a52d9270df2d9da521ab27",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-thigh-armor-back-canvas.png",
+      "bytes": 143052,
+      "sha256": "5b9a6f1fad17f6c2feda28f82c96a24db274c89d5f1aed3fb62096ede9f60ec8",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-thigh-armor-back-dom.png",
+      "bytes": 144547,
+      "sha256": "70c8a79e579fb680973e3e4f93bc8dd33f50d8126e21795cd7f34b4e9cf51301",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-thigh-armor-front-canvas.png",
+      "bytes": 143944,
+      "sha256": "43f3d1559fb8c137fd431c7ecf399b97ec13869f665f0b3b531c611538e02f34",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-green-chitin-warrior-equipment-without-thigh-armor-front-dom.png",
+      "bytes": 145478,
+      "sha256": "b09c9146d9b180575fc5c42f41e022e281a4f213548dc5ef23595f5788f713ce",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-assembled-canvas.png",
+      "bytes": 114799,
+      "sha256": "7170d6a7a53a78958f8236a00399e488f1ebb29e2df2032eab4a076e24eb283c",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-assembled-dom.png",
+      "bytes": 114520,
+      "sha256": "a83d8ced6935e7e82022b96473124e9da18729d7419f56479ad801cef153d6fa",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-climb-left-canvas.png",
+      "bytes": 77378,
+      "sha256": "045bb04d46cff0e5761c0fa98abda9abe9eda46857ec62abe53955e15a5b9e51",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-climb-left-dom.png",
+      "bytes": 77792,
+      "sha256": "6fb2d4b49c3d5493f7f5c4287d095fd0571803b95a54565061c69f7c57a2e38e",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-climb-right-canvas.png",
+      "bytes": 77315,
+      "sha256": "b6bca01a6b4e1bd3dbc3ed8e6328d27cda367c673756f25aace4b49ea6c3c148",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-climb-right-dom.png",
+      "bytes": 77758,
+      "sha256": "0f166088eada1139fe0d633e7cb88dc88166534796326dfe99b134e3d6d013bf",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-complete.png",
+      "bytes": 206104,
+      "sha256": "ab20260fcc0ecb303a1bf9fa400eec4f41c27323ca1e11ba065bc27ab2c48502",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-extract-left-canvas.png",
+      "bytes": 97876,
+      "sha256": "9603bb738ba05b77b6d5b83b5ac93524eda9a6608dc26b332fb7124c90b16f63",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-extract-left-dom.png",
+      "bytes": 97758,
+      "sha256": "8918da31760f881d98773f336d98c41b4de937b19979f9b859be842f74013cf6",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-extract-right-canvas.png",
+      "bytes": 97718,
+      "sha256": "00bc6c51309723732bbcc5c32719f4ffe9c4e83a2ce7cb5abe6a16521f821548",
+      "archive": "capture-archives/browser-04.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-extract-right-dom.png",
+      "bytes": 97761,
+      "sha256": "8ad9f3c6f6607876253a97d68c58ef4768b823bdc53dc78abf25a9b7ccccf135",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-fall-left-canvas.png",
+      "bytes": 86202,
+      "sha256": "be172831533b32d11dee6cee62fed301cdd2553ab98d538abc264d5b670e3f92",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-fall-left-dom.png",
+      "bytes": 86652,
+      "sha256": "309fcb97bd77a4a5453e84a8e94e7013b56b57e84ad1dd773878590ec59a9fe0",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-fall-right-canvas.png",
+      "bytes": 86089,
+      "sha256": "54725869402e1b571fd82f15b33df17a3372c953e0fe5a46e1f2fd3aa01f4a41",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-fall-right-dom.png",
+      "bytes": 86558,
+      "sha256": "90c74b0f9977f4117163c8dc271e1657b2e821bbc221bbceaf24789e8becfab7",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-idle-left-canvas.png",
+      "bytes": 114959,
+      "sha256": "8dd5c9a107b536787f14f43dcf958dc2d7727b5ca169b69ddcc25338fb86cd53",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-idle-left-dom.png",
+      "bytes": 114688,
+      "sha256": "670dfd3959cd3827914ac29750eb32c939232855d804b2756cf19ce25b18c2ca",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-idle-right-canvas.png",
+      "bytes": 114799,
+      "sha256": "7170d6a7a53a78958f8236a00399e488f1ebb29e2df2032eab4a076e24eb283c",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-idle-right-dom.png",
+      "bytes": 114557,
+      "sha256": "344efb23cbb711947470be472640871f6c4776cc35ac993232b107e5fbe1d786",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-jump-left-canvas.png",
+      "bytes": 102075,
+      "sha256": "8154349cb0110d1170682109376043664e40e723d43180bc9fdd0c07b45e4587",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-jump-left-dom.png",
+      "bytes": 102348,
+      "sha256": "d5b428b8414380210d92d7f3578936b17c4b8e9015433e497fc1e89fb4cb7800",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-jump-right-canvas.png",
+      "bytes": 102245,
+      "sha256": "648932fb83495feb4ff6e434fe4bbf7429015c5a3dc0ad0d44effe22f44c57a4",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-jump-right-dom.png",
+      "bytes": 102382,
+      "sha256": "a2b03256ae520f835bbb0a327af1b66decb3c2b35d3e3c73d537d04ffc2e3dd5",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-reference.png",
+      "bytes": 329371,
+      "sha256": "6b051f7b1de882341895ca72219764cf8d68c8196a4733132a0019696a0f820a",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-run-left-canvas.png",
+      "bytes": 110859,
+      "sha256": "4166a6c9f72a41d8ab6d7c457e39a8a298707835ae6ac3b1b9bcef344e0da920",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-run-left-dom.png",
+      "bytes": 110530,
+      "sha256": "e79b717af91ba56485d43130064856dc9ad46ac233a9946cbb8188b301cf6935",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-run-right-canvas.png",
+      "bytes": 110716,
+      "sha256": "2fcc3c78069e6231bfde0eafad55e318ead34643d8f40aec58b666188b47cfce",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-run-right-dom.png",
+      "bytes": 110525,
+      "sha256": "1831eeab03da583da298638e82a4fdd3fbcd62af32b4fd361fb80b376a36632e",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-underbody-canvas.png",
+      "bytes": 85352,
+      "sha256": "23bc5a461ebb3ce65b73fa47781c3c8118be8976cf56ec0c882e468772b777f3",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/series03-white-mask-red-streaks-underbody-dom.png",
+      "bytes": 85165,
+      "sha256": "08a50c07786adc5c163eae497992ba5c0d39775808d5f8a736ed9cdf55db7355",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-bronze-engraved-equipment-weapon-1-collection-equipped-canvas.png",
+      "bytes": 148923,
+      "sha256": "c5a1e9f39289abc5f3c97e2f4cb169cfa16e1d5facdd75c550064d2b9083b363",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-bronze-engraved-equipment-weapon-1-collection-equipped-dom.png",
+      "bytes": 117088,
+      "sha256": "01c7ab66b44f4a4a960f4ab290d2bde2bc8cd6b770feac90198c7711f68b2039",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-bronze-engraved-equipment-weapon-2-collection-equipped-canvas.png",
+      "bytes": 148923,
+      "sha256": "c5a1e9f39289abc5f3c97e2f4cb169cfa16e1d5facdd75c550064d2b9083b363",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-bronze-engraved-equipment-weapon-2-collection-equipped-dom.png",
+      "bytes": 118583,
+      "sha256": "bb4d75256d4d1d13b3d5dc0e1009f6303dc4802fafe0032fb30c24c1c5967fce",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-bronze-engraved-equipment-weapon-3-collection-equipped-canvas.png",
+      "bytes": 148923,
+      "sha256": "c5a1e9f39289abc5f3c97e2f4cb169cfa16e1d5facdd75c550064d2b9083b363",
+      "archive": "capture-archives/browser-05.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-bronze-engraved-equipment-weapon-3-collection-equipped-dom.png",
+      "bytes": 112365,
+      "sha256": "d54677107e253106b47e303eda48504fad48fc89d6dce79fc1a16bb09ea09289",
+      "archive": "capture-archives/browser-06.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-green-chitin-warrior-equipment-weapon-1-collection-equipped-canvas.png",
+      "bytes": 146708,
+      "sha256": "bee409e9a1470c4a940025e7bf5824617aad25e3b079d91f1efe68bb4a3fc9e1",
+      "archive": "capture-archives/browser-06.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-green-chitin-warrior-equipment-weapon-1-collection-equipped-dom.png",
+      "bytes": 112396,
+      "sha256": "55d7005377a3b8ffc114feca9701e100bf38ba0af871797660ebc821ac32a63c",
+      "archive": "capture-archives/browser-06.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-green-chitin-warrior-equipment-weapon-2-collection-equipped-canvas.png",
+      "bytes": 146708,
+      "sha256": "bee409e9a1470c4a940025e7bf5824617aad25e3b079d91f1efe68bb4a3fc9e1",
+      "archive": "capture-archives/browser-06.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-green-chitin-warrior-equipment-weapon-2-collection-equipped-dom.png",
+      "bytes": 111053,
+      "sha256": "b987d9eacd20de4db419989095b14e7380a2d547a5dc633dab74d300850c0a04",
+      "archive": "capture-archives/browser-06.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-green-chitin-warrior-equipment-weapon-3-collection-equipped-canvas.png",
+      "bytes": 146708,
+      "sha256": "bee409e9a1470c4a940025e7bf5824617aad25e3b079d91f1efe68bb4a3fc9e1",
+      "archive": "capture-archives/browser-06.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser/user-series03-green-chitin-warrior-equipment-weapon-3-collection-equipped-dom.png",
+      "bytes": 102682,
+      "sha256": "862ce493b7a7df434444ad091b13ce86259ceb2012c01b226037b47b8354ed0b",
+      "archive": "capture-archives/browser-06.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-assembled-canvas.png",
+      "bytes": 128510,
+      "sha256": "3e37444ab5c36a4953df9f58f63084cab3f73c68de5fde4941d4b9f58159f28c",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-assembled-dom.png",
+      "bytes": 114520,
+      "sha256": "a83d8ced6935e7e82022b96473124e9da18729d7419f56479ad801cef153d6fa",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-climb-left-canvas.png",
+      "bytes": 120979,
+      "sha256": "0d22d3b3578e440449040170ec7cb9d0a6799e4f5ccb0eaa9d3d1279ab71ef4c",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-climb-left-dom.png",
+      "bytes": 77792,
+      "sha256": "6fb2d4b49c3d5493f7f5c4287d095fd0571803b95a54565061c69f7c57a2e38e",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-climb-right-canvas.png",
+      "bytes": 121041,
+      "sha256": "035f9cb153375d9ac652b8ea19e3adc138a2232172555b90eb4c6fc4bb810812",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-climb-right-dom.png",
+      "bytes": 77758,
+      "sha256": "0f166088eada1139fe0d633e7cb88dc88166534796326dfe99b134e3d6d013bf",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-complete.png",
+      "bytes": 206104,
+      "sha256": "ab20260fcc0ecb303a1bf9fa400eec4f41c27323ca1e11ba065bc27ab2c48502",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-extract-left-canvas.png",
+      "bytes": 127084,
+      "sha256": "77917bce280fc5787cbc0c7c413a4f23e3e9c9535a05b0fd40bfc599a11fbe48",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-extract-left-dom.png",
+      "bytes": 97758,
+      "sha256": "8918da31760f881d98773f336d98c41b4de937b19979f9b859be842f74013cf6",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-extract-right-canvas.png",
+      "bytes": 127282,
+      "sha256": "551d801a1b36c2c6fe7002f82e38eebc41bc5ce3e638b499cc9e294214c35bf3",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-extract-right-dom.png",
+      "bytes": 97761,
+      "sha256": "8ad9f3c6f6607876253a97d68c58ef4768b823bdc53dc78abf25a9b7ccccf135",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-fall-left-canvas.png",
+      "bytes": 126731,
+      "sha256": "2fa6ba8fe2f50c2a6de96073468c6bd6a709a12352e97fea86ac690b01910c0c",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-fall-left-dom.png",
+      "bytes": 86652,
+      "sha256": "309fcb97bd77a4a5453e84a8e94e7013b56b57e84ad1dd773878590ec59a9fe0",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-fall-right-canvas.png",
+      "bytes": 126609,
+      "sha256": "7804ab57470f26dd84e948700bb3595767785ba2503b77f9b48b4838d3af517a",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-fall-right-dom.png",
+      "bytes": 86558,
+      "sha256": "90c74b0f9977f4117163c8dc271e1657b2e821bbc221bbceaf24789e8becfab7",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-foreign-mask-canvas.png",
+      "bytes": 130948,
+      "sha256": "32798eda01e50875f3bbed637936002bd478339f836e366092594abf18049850",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-foreign-mask-dom.png",
+      "bytes": 116924,
+      "sha256": "819327655bab3c5c37e2158c9ee5ee860ce0b16d19b13fba49ce787f0876d382",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": true
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-idle-left-canvas.png",
+      "bytes": 128434,
+      "sha256": "48a8088fa90a96d3c7414e387a3fb3357041a1560a2c63da41e1db7f013d0128",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-idle-left-dom.png",
+      "bytes": 114688,
+      "sha256": "670dfd3959cd3827914ac29750eb32c939232855d804b2756cf19ce25b18c2ca",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-idle-right-canvas.png",
+      "bytes": 128510,
+      "sha256": "3e37444ab5c36a4953df9f58f63084cab3f73c68de5fde4941d4b9f58159f28c",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-idle-right-dom.png",
+      "bytes": 114557,
+      "sha256": "344efb23cbb711947470be472640871f6c4776cc35ac993232b107e5fbe1d786",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-jump-left-canvas.png",
+      "bytes": 129146,
+      "sha256": "556deb5295af6a6b5c9ce33ca12f4870589cbd1be6d7930799d5312c70162ece",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-jump-left-dom.png",
+      "bytes": 102348,
+      "sha256": "d5b428b8414380210d92d7f3578936b17c4b8e9015433e497fc1e89fb4cb7800",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-jump-right-canvas.png",
+      "bytes": 129253,
+      "sha256": "f05dcb1b2ea8ac66918ce885aeffe96db2cb616d48726e52eed10bef2000b047",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-jump-right-dom.png",
+      "bytes": 102382,
+      "sha256": "a2b03256ae520f835bbb0a327af1b66decb3c2b35d3e3c73d537d04ffc2e3dd5",
+      "archive": "capture-archives/browser-mask-recheck-01.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-reference.png",
+      "bytes": 329047,
+      "sha256": "4d03eac5e37b2d7fadc3b45b20371253c5632bf7d78e2e174792e665bd245455",
+      "archive": "capture-archives/browser-mask-recheck-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-run-left-canvas.png",
+      "bytes": 123941,
+      "sha256": "575ac0609a1db0f5f1d690d8637cbfc5c9bd3a8d62921de8a61203626d9c87e5",
+      "archive": "capture-archives/browser-mask-recheck-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-run-left-dom.png",
+      "bytes": 110530,
+      "sha256": "e79b717af91ba56485d43130064856dc9ad46ac233a9946cbb8188b301cf6935",
+      "archive": "capture-archives/browser-mask-recheck-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-run-right-canvas.png",
+      "bytes": 123683,
+      "sha256": "5ff4e7808fddb61e5b4a908e98bcc4f9d5dbd6d867a7074829f178134473f869",
+      "archive": "capture-archives/browser-mask-recheck-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-run-right-dom.png",
+      "bytes": 110525,
+      "sha256": "1831eeab03da583da298638e82a4fdd3fbcd62af32b4fd361fb80b376a36632e",
+      "archive": "capture-archives/browser-mask-recheck-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-underbody-canvas.png",
+      "bytes": 95096,
+      "sha256": "0d36b0659070463d00bd7259cad64dcf3e2e5bb63ba9980b02b195d3892d8a6a",
+      "archive": "capture-archives/browser-mask-recheck-02.zip",
+      "retainedAsPng": false
+    },
+    {
+      "path": "browser-mask-recheck/series03-white-mask-red-streaks-underbody-dom.png",
+      "bytes": 85165,
+      "sha256": "08a50c07786adc5c163eae497992ba5c0d39775808d5f8a736ed9cdf55db7355",
+      "archive": "capture-archives/browser-mask-recheck-02.zip",
+      "retainedAsPng": false
+    }
+  ],
+  "status": "PASS",
+  "method": "Every PNG archived and read back byte-for-byte before removing non-selected direct copies; no image recompression."
+}

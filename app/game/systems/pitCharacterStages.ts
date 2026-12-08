@@ -1,3 +1,4 @@
+import { getPitCampaignRival } from './pitCampaignRivals';
 import { PIT_VERSUS_FIGHTER_IDS, getPitFighterProfile } from "./pitRosterExpansion";
 import { PIT_LORE_STAGE_DEFINITIONS, PIT_EXPLICIT_STAGE_ASSOCIATIONS, type PitExplicitStageAssociation, type PitStageSourceClassification, type PitStageSourceStatus } from "./pitLoreStages";
 import { PIT_ORIGINAL_STAGE_ASSOCIATIONS_V56 } from './pitOriginalStagesV56';
@@ -44,6 +45,9 @@ export function getPitCharacterStageAssociation(fighterId: string): PitCharacter
   if (!(PIT_VERSUS_FIGHTER_IDS as readonly string[]).includes(fighterId)) return null;
   const fighter = getPitFighterProfile(fighterId as typeof PIT_VERSUS_FIGHTER_IDS[number]);
   const base = { fighterId, fighterName: fighter.name, exactGeometryCertified: false as const, classification: "unresolved" as const, sourceStatus: "unresolved" as const, sourceUrls: [] as readonly string[] };
+  const rival = getPitCampaignRival(fighterId);
+  if (rival) return { ...base, stageId: rival.stageId, classification: 'original-exhibition', sourceStatus: 'original-selected',
+    coverage: 'original-exhibition', reason: 'Terrain du Cercle attribué à ' + rival.name + ' dans la carrière de campagne.' };
   const explicit = PIT_ORIGINAL_STAGE_ASSOCIATIONS_V56.find(entry => entry.fighterId === fighterId)
     ?? PIT_EXPLICIT_STAGE_ASSOCIATIONS.find(entry => entry.fighterId === fighterId)
     ?? referencedAssociationsV79.find(entry => entry.fighterId === fighterId);

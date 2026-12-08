@@ -1,0 +1,94 @@
+{
+  "version": 239,
+  "date": "2026-12-04",
+  "baseCommit": "f40c3fc9595a28e9b5ee9dbeb7b6247a037aa867",
+  "node": "v24.22.3",
+  "regression": {
+    "command": "node --experimental-strip-types --test --test-concurrency=1 tests/homeworld-traversal-v231.test.mjs tests/homeworld-exploration-v232.test.mjs tests/homeworld-ramp-projection-v232.test.mjs tests/homeworld-checkpoint-v236.test.mjs tests/homeworld-navigation-v236.test.mjs tests/homeworld-wilds-v229.test.mjs tests/homeworld-open-world-v225.test.mjs tests/open-world-life-v227.test.mjs tests/homeworld-road-network-v237.test.mjs tests/homeworld-navigation-v237.test.mjs tests/homeworld-road-network-compat-v237.test.mjs tests/homeworld-road-render-v237.test.mjs tests/homeworld-mixed-travel-v238.test.mjs tests/homeworld-transport-guidance-v238.test.mjs tests/homeworld-transport-render-v238.test.mjs tests/mobility-core.test.mjs tests/mounts-v153.test.mjs tests/homeworld-multimodal-v239.test.mjs tests/homeworld-multimodal-render-v239.test.mjs tests/homeworld-navigation-intent-v239.test.mjs",
+    "exitCode": 0,
+    "tests": 215,
+    "pass": 215,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 91652.756178,
+    "newTests": {
+      "multimodal": 7,
+      "render": 6,
+      "navigationIntent": 9
+    }
+  },
+  "typecheck": {
+    "strict": true,
+    "targets": 10,
+    "dependencySourceFiles": 2306,
+    "diagnostics": 0,
+    "exitCode": 0,
+    "sourceHashesMatch": true,
+    "scope": "Changed implementation targets plus the real GameClient consumer; full application semantic check/build excluded."
+  },
+  "eslint": {
+    "targets": 13,
+    "errors": 16,
+    "warnings": 0,
+    "newDiagnostics": 0,
+    "equivalentBaselineMultisets": true,
+    "baseline": "f40c3fc9595a28e9b5ee9dbeb7b6247a037aa867",
+    "sourceHashesMatch": true,
+    "scope": "Targeted run remains nonzero on the 16 pre-existing diagnostics; no new directives or config change."
+  },
+  "fixture": {
+    "command": "node scripts/qa-homeworld-traversal-v236.mjs /mnt/data/qa-v236",
+    "exitCode": 0,
+    "bundleSha256": "740a475722d9e3bdfad6eaf973a238f1dfa0ec7fe2882ca354aa116cd8e0c8ee",
+    "browserUrl": "http://127.0.0.1:4173/qa-v236/",
+    "observations": 19,
+    "screenshots": 5,
+    "scope": "Native isolated Garage and renderer; route-gallery starting poses are controlled fixtures, not full driven journeys."
+  },
+  "sourceSha256": {
+    "app/dev/campaign-exercise.tsx": "96d7e7adc71e86ef78e817c72f85526b2a0c9353691f68823a7ff18e73746e4b",
+    "app/dev/updates.ts": "373cb83abce9e49056c24eb1f48dca45ac3b860dbd537068c49b543f7b38abc2",
+    "app/game/HomeworldOpenWorldV225.tsx": "985ddce8fa5f91d99fe5815a950b39c2f3701a5a237efd3e7f88b6e1f7b305c3",
+    "app/game/HomeworldOpenWorldV231.module.css": "698b786065d8cd633b4e9b4e17903803cd9401dd4992a9c7659790e4f6c02cff",
+    "app/game/MobilityGarage.tsx": "8825673c07dfc45729303dcedfbbdeab3998c4fab5d7b1584157fc6fef08086e",
+    "app/game/homeworldTraversalRendererV231.ts": "e88ff43224cb94da56d95bc6004aac91c05e0a8e0e7a9e5c5442722ea0a2add0",
+    "app/game/systems/homeworldTraversalCheckpointV236.ts": "c162495fbc2f8956b7e945e175e95a9448dbf3e59bdf47e03b94b66b4e4154ae",
+    "app/game/systems/homeworldTraversalMultimodalV239.ts": "593a85f9f96b8f9fb21f82e5228dae0385b357920ac8c5b1711b465a07375265",
+    "app/game/systems/homeworldTraversalNavigationIntentV239.ts": "91e8d92c23bcc2442465b793fdb5521a9bdcebe35ae7532c716e67fcdc7a675d",
+    "scripts/qa-homeworld-traversal-v236.mjs": "13877ef759d3549629da28a31c0e5184cdc25cb4ffffd952c936ff34d8a92115",
+    "tests/browser/homeworld-traversal-v236.fixture.tsx": "ec40302e84fb8a693ba9b6a6b421d1f31aef8c46030027454e201f10d315c8bc",
+    "tests/homeworld-multimodal-render-v239.test.mjs": "311d9d178c1a73585efa8409ac9054549da4bcf24a33e57bb566e85a956261a1",
+    "tests/homeworld-multimodal-v239.test.mjs": "fb0c850ce0ae6a318fb7ca502569544f1eb05c22cbad38d402981f9725c91e94",
+    "tests/homeworld-navigation-intent-v239.test.mjs": "c215362c30be457d680d6da27a8a0f4e10315863755d1a7bbf723a54e073940d"
+  },
+  "artifactSha256": {
+    "guidage-v239-atlas.jpg": "01ea179681061a4758bcbf489ce6d86e7fe47129d807d683fb6662e067f4bae5",
+    "guidage-v239-browser-observations.json": "59b62ec6a3e2387697bb1bbcf2769018c4a2e9b950746c7130195803a40224c4",
+    "guidage-v239-foot-leg.jpg": "2ec9493996831905854ce3c99ca1481bd759b8afe627a6e85a79fd5980bffb94",
+    "guidage-v239-mount-foot.jpg": "efb57e976ebc9d52d32ca0c082c628067a3132c8525c354a77daba473e6ff5b4",
+    "guidage-v239-save-recovery.jpg": "326042376fa67f45c6e4bf4cf2f251335bb2e46f35135000d476c0b4f358bc55",
+    "guidage-v239-transfer.jpg": "8572af1acfdf50c993ce4d0f09244ff9dccd8a7faaccf9d06a34690aec498103",
+    "lint-baseline.json": "348937d97f4fb11994c53b14db125d434b2d8fb740d1d49d6549735484c24a10",
+    "lint-targets.json": "e35cf6974b5f235a83321dc5700a0561a4967b9f8d72f5b7ed8b84b0668e58c5",
+    "lint-targets.log": "a8c8bc8d795952f267a8bc3ff95f1542189ba1192360da52d3f28e4e6857e660",
+    "regression-final.log": "487cf0dbfeb332e5c0a4807942bc9147ab175d6af724d5a3a5795d60a138c122",
+    "typecheck-final.json": "c6eb20c2e766be876764ff56932b1a05581b704d7ac2f66cbe651d44e2d8c539",
+    "typecheck-final.log": "051b1aa9600d0d14115d71e5bd21ed4f45d0492b52140dd40c96e8c05ac42056"
+  },
+  "gitDiffCheck": "passed",
+  "publicationScope": {
+    "branch": "feat/homeworld-traversee-v236",
+    "pr": 255,
+    "base": "codex/bible-consolidation-20261203",
+    "merge": false,
+    "productionDeploy": false
+  },
+  "limitations": [
+    "No full Next build or global semantic check established.",
+    "No physical mobile-device test or FPS measurement.",
+    "Planner examines only existing endpoints of V237 pedestrian trails, and static terrain.",
+    "Art assets retain prior review status."
+  ]
+}

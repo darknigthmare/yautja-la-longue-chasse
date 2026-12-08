@@ -1,0 +1,49 @@
+{
+  "id": "series03-horned-respirator-bust",
+  "number": 15,
+  "status": "generated-unvalidated",
+  "canonicalFidelity": "not-certified-1-to-1",
+  "admittedToCompiled": true,
+  "cataloguesModifiedByThisAgent": false,
+  "runtimeGameplayTested": false,
+  "sourceReference": "86ade4a366713b9b567806315b7abf3d.webp",
+  "sourceReferenceSha256": "c831e5a4a189e91d6670bf3c8491aed7e3e7cfe1bd296bf4da0ca6058f343067",
+  "sourceKitSha256": "8ccbfa04888fc7571500e576167a982b853a30a8ef7d892eaef6341251767639",
+  "sourceKitSize": [
+    1536,
+    1024
+  ],
+  "sourceAlphaRange": [
+    0,
+    254
+  ],
+  "sourceTransparentPixels": 124336,
+  "exportAlphaCutoff": 128,
+  "bodySegments": 15,
+  "bodyReconstructionMaxRGBAError": 0,
+  "bodyAnatomyTop": 0.1,
+  "equipmentCount": 9,
+  "weaponCount": 0,
+  "maxEquipmentRelativeAspectError": 2.849779388025553e-07,
+  "prompts": [
+    {
+      "path": "production/user-variants-series03/prompts/series03-horned-respirator-bust-edit.txt",
+      "sha256": "a5d9960ca65c407d40f3dc44863664d506f6abb62dddcfdf88ae6178d5b88e72"
+    },
+    {
+      "path": "production/user-variants-series03/prompts/series03-horned-respirator-bust.txt",
+      "sha256": "44fe408010b6eef500b9d0a825344e026652ae9479ab7f14cb275b5a6265f9b2"
+    }
+  ],
+  "limitations": [
+    "Buste sculpté comme référence: la couronne osseuse naturelle, les dreadlocks pâles, le respirateur, les éléments jaunes et l'écharpe sont les détails directement appuyés par l'image.",
+    "Tout le corps sous les épaules, les vêtements, avant-bras, chevilles et pieds sont reconstruits en style du jeu: ce personnage complet n'est pas certifiable 1:1 sur une seule vue de buste.",
+    "La base organique ne garde ni masque, ni dreads, ni chevillères: édition native ciblée des chevilles. Short opaque permanent. La grande couronne utilise une origine anatomique décalée de0.10 pour tête, mains et pivots.",
+    "Le seuil alpha128 supprime le voile de faible opacité de l'édition tout en conservant les surfaces et pièces isolées. Statut generated-unvalidated; silhouette et détails invisibles à revoir artistiquement."
+  ],
+  "visualReviewStatus": "assembled-contact-inspected-candidate",
+  "visualReviewDate": "2026-12-07",
+  "userArtValidation": false,
+  "layoutSha256": "34d7a89f4868320251774a19cfbadf30a20dec93f987568adbef7947c9afa46c",
+  "compiledSha256": "9b245a9b5a6947ebd1f80ec2f524565fc67c3f7115038002bed2d5b08d4e7975"
+}

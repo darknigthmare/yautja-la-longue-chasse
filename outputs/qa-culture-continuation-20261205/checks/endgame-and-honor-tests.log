@@ -1,0 +1,40 @@
+✔ Killing the disarmed Mira keeps an explicitly contested item, only after extraction (7364.259961ms)
+✔ Sparing Mira records honor and opens La disciple from the extracted report (30.960635ms)
+✔ The defeat leads to the existing cell and retreat leaves no outcome or trophy (49.594861ms)
+✔ A sealed V8 dossier retains its honor branch without an invented trophy or replay (227.33875ms)
+✔ A V9 journal cannot replace the actual duel with the previous abstract outcome (115.615469ms)
+✔ V208 : chaque fiche terrestre spécifiée a sa chasse jouable et enregistrée (6.340095ms)
+✔ V208 : la lecture des postures permet de gagner chaque chasse (0.623509ms)
+✔ Carver's surrender allows only mercy; crates enter the register after extraction (535.064793ms)
+✔ An armed pupil's final exchange and a tigress's retreat retain their own meanings (1.096163ms)
+✔ An older Carver journal keeps its history while the next command must honor his surrender (529.835957ms)
+✔ Each field hunt requires its original report and yields at most one authenticated trophy after return (3814.532523ms)
+✔ Reject counterfeit handling and record flight or defeat before a clean retry (955.872948ms)
+✔ The campaign save replays Sahl through the genuine Sundarbans admission, combat and archive (1456.161663ms)
+✔ Un civil sans arme peut repartir dès la rencontre ; sa capture n’est pas jouée comme un duel (1.971432ms)
+✔ Dans l’arène, tuer un captif sans défense n’ajoute aucune victoire reconnue (0.74297ms)
+✔ Laisser repartir le civil retire ce captif de l’arène sans faute ni mérite fabriqués (0.169646ms)
+✔ La scène rend le filet vivant, les choix applicables et le civil sans arme (55.756455ms)
+✔ Une ancienne confrontation active du civil reprend sans combat inventé ni effacement des blessures (0.314343ms)
+✔ V221 : une chasse réussie ouvre une capture jouée, sans créer un animal à bord (24.175026ms)
+✔ V221 : échec ou libération ne fabrique ni captif, ni trophée, ni réussite de capture (0.635288ms)
+✔ V221 : archives historiques conservées et piste nouvelle liée à sa vraie espèce (0.468566ms)
+✔ V221 : un retour ne peut consommer la piste d’une autre campagne ou une réussite absente (0.274594ms)
+✔ V218 : la réserve ne reçoit que des proies de mondes réellement chassés (2.386957ms)
+✔ V213 : capture vivante, relâche, intrusions repoussées, Warlord et arène (14.139671ms)
+✔ V213 : cinq ruches, Reine Mère en trois phases (Adjudicator), puis Philosopher (15.474383ms)
+✔ les huit missions ont des règles résolubles avec les valeurs exactes (226.470297ms)
+✔ Vey doit être scannée avant la frappe et sa technologie récupérée (0.324469ms)
+✔ la chasse de glace exige les scans et une plaque brisée par l'environnement (0.230607ms)
+✔ le Bad Blood sanctionne le duel rompu et la purge non stoppée (0.129265ms)
+✔ les cinq extensions imposent scan, retenue plasma et absence de Second Wind (0.197297ms)
+✔ les identifiants d'événement sont stables et uniques (0.26542ms)
+✔ l'évaluation ne modifie ni les faits ni les données de mission (1.087669ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 56480.471808

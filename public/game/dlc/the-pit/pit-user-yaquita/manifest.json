@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "gameId": "yautja-the-pit",
+  "contentVersion": "pit-dlc-v1",
+  "id": "pit-user-yaquita",
+  "fighterId": "user-yaquita",
+  "title": "Yaquita — UMF12 — habitat de chasse",
+  "stageIds": [
+    "arena-dlc-user-yaquita-duel"
+  ],
+  "files": [
+    {
+      "path": "assets/duel.json",
+      "size": 1730,
+      "sha256": "7191c3cfe5e87c64630abc0e6cfd5c60a5c5ab2836b2a7e5a26b7031b9c1bded"
+    },
+    {
+      "path": "assets/roster-icon.webp",
+      "size": 37308,
+      "sha256": "743e91022e9450d58dab640162ae07de6cf0e8e7783856d035f4a29039315870"
+    }
+  ],
+  "content": {
+    "id": "pit-user-yaquita",
+    "fighterId": "user-yaquita",
+    "title": "Yaquita — UMF12 — habitat de chasse",
+    "sourceWork": "Images fournies",
+    "sourceUrls": [
+      "https://titanbooks.com/8140-predator-incursion-the-rage-war-1/",
+      "https://www.avpgalaxy.net/website/interviews/tim-lebbon-interview-predator-incursion/"
+    ],
+    "continuityNote": "UMF12 est un habitat yautja de Rage War attesté par Tim Lebbon. Yaquita est une piste littéraire du pack ; présence exacte et apparence demandent un passage du roman. Aucune salle ou biographie personnelle inventée.",
+    "intro": "Yaquita entre en lice sur le terrain « UMF12 — habitat de chasse ».",
+    "ending": "Le titre de cette exhibition peut être équipé après la victoire dans le duel du pack.",
+    "stageIds": [
+      "arena-dlc-user-yaquita-duel"
+    ],
+    "stages": [
+      {
+        "id": "arena-dlc-user-yaquita-duel",
+        "slug": "duel",
+        "name": "UMF12 — habitat de chasse · Yaquita",
+        "setting": "Interprétation d’un immense habitat yautja nommé par l’auteur ; architecture et présence individuelle non certifiées.",
+        "sector": 0,
+        "visualTheme": "UMF12 — habitat de chasse",
+        "landmarks": [],
+        "canonicalStatus": "UMF12 est un habitat yautja de Rage War attesté par Tim Lebbon. Yaquita est une piste littéraire du pack ; présence exacte et apparence demandent un passage du roman. Aucune salle ou biographie personnelle inventée.",
+        "palette": {
+          "sky": "#242b2a",
+          "ground": "#414238",
+          "accent": "#c0a365"
+        }
+      }
+    ],
+    "runtimeArenaId": "arena-160-rage-war-umf12",
+    "stageBindingKind": "existing-work-setting",
+    "role": "fighter",
+    "silhouetteKind": "yautja",
+    "artStatus": "not-generated",
+    "selectable": true,
+    "challenges": [
+      {
+        "id": "user-yaquita-exhibition-victory",
+        "title": "Victoire en exhibition",
+        "objective": "Remporter le duel contre le CPU avec Yaquita dans l’arène de son pack.",
+        "kind": "victory",
+        "target": 1,
+        "subject": "player",
+        "requireVictory": true,
+        "stageSlugs": [
+          "duel"
+        ],
+        "playerFighterId": "user-yaquita",
+        "role": "play-fighter",
+        "cosmeticReward": "user-yaquita-title-duel"
+      }
+    ],
+    "rewards": [
+      "user-yaquita-title-duel"
+    ],
+    "rewardDefinitions": [
+      {
+        "id": "user-yaquita-title-duel",
+        "type": "title",
+        "label": "Yaquita · Victoire en exhibition",
+        "description": "Titre de profil gagné sur UMF12 — habitat de chasse.",
+        "exclusiveToPack": "user-yaquita"
+      }
+    ]
+  }
+}

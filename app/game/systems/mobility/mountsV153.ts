@@ -29,6 +29,7 @@
  */
 import { hasAnimalAppearance, normalizeAnimalAppearance, type AnimalAppearance } from "../animalAppearance.ts";
 import { MOBILITY_CATALOGUE, mobilityDefinition, mobilityRankIndex } from './catalogue.ts';
+import { replayOpenTravelV227, traversalTransportResourcesV238, validTravelSegmentsV227, validTravelSetupV227, type OpenTravelSegmentV227, type OpenTravelSetupV227 } from '../homeworldOpenWorldV225';
 import { inspectMobilityLedger, mobilityCampaignEligible, type MobilityLedger } from './ledger.ts';
 import type { SaveGame } from '../../types';
 import { mountExpeditionV153, mountExpeditionPrestigeRefusalV153 } from './mountExpeditionsV153.ts';
@@ -186,6 +187,22 @@ export interface MountTrialV153 {
   /** Position de marche dans un parcours de terrain, absente des anciennes approches. */
   fieldAt?: number;
 }
+export interface MountSaddleForgeV19 {
+  version: 1;
+  clanId: "CL7" | "CL15";
+  materialUnits: 3;
+  fatigueReduction: 2;
+}
+/** Original game-specific saddle, independent from cosmetic saddle pigments.
+ * One proof is attached to one recruited mount, not the species catalogue. */
+export function normalizeMountSaddleForgeV19(raw: unknown): MountSaddleForgeV19 | null {
+  if (!raw || typeof raw!=="object" || Array.isArray(raw)) return null;
+  const r=raw as Record<string,unknown>;
+  return Object.keys(r).length===4&&r.version===1&&(r.clanId==="CL7"||r.clanId==="CL15")&&
+    r.materialUnits===3&&r.fatigueReduction===2
+    ? {version:1,clanId:r.clanId,materialUnits:3,fatigueReduction:2} : null;
+}
+
 export interface MountV153 {
   id: string; recruitedRevision: number;
   proof:
@@ -193,6 +210,7 @@ export interface MountV153 {
     | { kind: 'tournament'; trialId: string; eventIds: string[]; rideId: number; ticks: number; impacts: number; adoptionMarks?: never };
   bond: number; fatigue: number; injury: number; sessions: number;
   appearance?: AnimalAppearance;
+  saddleForgeV19?: MountSaddleForgeV19;
 }
 export interface MountSessionV153 { id: string; mountId: string; gain: number; explosions: number }
 export interface MountsV153 {
@@ -219,7 +237,9 @@ export type MountOrderV153 =
   | { type: 'exercise'; sessionId: string; exerciseId: string; condition: MountConditionV153; eventId: string }
   | { type: 'close-session'; sessionId: string }
   | { type: 'care'; mountId: string; expectedCost: number }
-  | { type: 'customize'; mountId: string; appearance: AnimalAppearance };
+  | { type: 'customize'; mountId: string; appearance: AnimalAppearance }
+  /** V227 : chevauchée libre du monde natal rejouée ; fatigue et blessures inscrites (proposé). */
+  | { type: 'open-ride'; mountId: string; setup: OpenTravelSetupV227; segments: OpenTravelSegmentV227[] };
 export type MountCommandV153 = MountOrderV153 & { ownerCreatedAt: string; expectedRevision: number };
 export type MountOutcomeV153 = 'recorded' | 'passed' | 'interrupted' | 'completed' | 'refused' | 'panic';
 export interface MountResultV153 { accepted: boolean; message: string; state: MountsV153 | null; clanMarks: number; outcome: MountOutcomeV153 | null }
@@ -290,8 +310,11 @@ export function inspectMountsV153(raw: unknown, owner: string): { status: 'absen
   for (const m of raw.mounts) {
     if (!record(m) || typeof m.id !== 'string' || ids.has(m.id)) return bad;
     const painted = Object.hasOwn(m, 'appearance');
-    if (!keys(m, painted ? [...MOUNT_KEYS, 'appearance'] : MOUNT_KEYS) ||
-        (painted && !normalizeAnimalAppearance(m.appearance))) return bad;
+    const saddled = Object.hasOwn(m, 'saddleForgeV19');
+    if (!keys(m, [...MOUNT_KEYS,...(painted ? ['appearance'] : []),
+        ...(saddled ? ['saddleForgeV19'] : [])]) ||
+        (painted && !normalizeAnimalAppearance(m.appearance)) ||
+        (saddled && !normalizeMountSaddleForgeV19(m.saddleForgeV19))) return bad;
     const profile = mountProfileV153(m.id);
     if (!profile || (profile.recruitment !== 'trust-exercises' && m.id !== WAR_KHA_RHA_ID_V156)) return bad;
     if (!integer(m.recruitedRevision, 1) || m.recruitedRevision > (raw.revision as number) || !integer(m.bond, 0, MOUNT_BOND_MAX_V153) ||
@@ -452,7 +475,7 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     if (command.type === 'adopt') {
       const cost = KHA_RHA_ADOPTION_MARKS_V153;
       if (profile.id !== 'kha_rha') return refuse('L’élevage ne propose pas cette monture à l’adoption.');
-      if (command.expectedCost !== cost || marks < cost || state.spentMarks + cost > 1e9) return refuse('Devis périmé ou marques insuffisantes pour l’adoption.');
+      if (command.expectedCost !== cost || marks < cost || state.spentMarks + cost > 1e9) return refuse('Estimation périmée ou marques insuffisantes pour l’adoption.');
       marks -= cost;
       state.spentMarks += cost;
       proof.adoptionMarks = cost;
@@ -494,7 +517,11 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
       message = `Panique (${MOUNT_CONDITION_LABELS_V153[command.condition].toLowerCase()}) : séance interrompue, blessure +${MOUNT_PANIC_INJURY_V153}, aucun BOND. Le soigneur propose une reprise courte dans une nouvelle séance.`;
     } else {
       // Le BOND n'abaisse jamais la fatigue (STATE5-15).
-      m.fatigue = Math.min(100, m.fatigue + exercise.fatigue);
+      // A truly forged saddle redistributes load during completed exercises
+      // only. Panic still causes its full fatigue and injury; bond itself is
+      // never exchanged for rest (STATE5-15).
+      const fatigueAdded=Math.max(0,exercise.fatigue-(m.saddleForgeV19?.fatigueReduction ?? 0));
+      m.fatigue = Math.min(100, m.fatigue + fatigueAdded);
       const gain = Math.max(0, Math.min(exercise.gain, MOUNT_SESSION_GAIN_CAP_V153 - s.gain, MOUNT_BOND_MAX_V153 - m.bond));
       m.bond += gain; s.gain += gain;
       outcome = 'completed';
@@ -515,11 +542,25 @@ export function actMountsV153(campaign: Campaign, command: MountCommandV153): Mo
     if (hasAnimalAppearance(appearance)) mount.appearance = appearance;
     else delete mount.appearance;
     message = 'Apparence de la monture enregistrée.';
+  } else if (command.type === 'open-ride') {
+    const m = state.mounts.find(v => v.id === command.mountId);
+    if (!m) return refuse('Monture non recrutée.');
+    if (m.bond < 50 || m.injury >= 50) return refuse('Lien de 50 requis et blessures soignées pour monter en traversée.');
+    if (!validTravelSetupV227(command.setup) || !validTravelSegmentsV227(command.segments, command.setup)) return refuse('Relevé de chevauchée invalide.');
+    const end = replayOpenTravelV227(command.mountId, { isMount: true, energy: 100 - m.fatigue, condition: 100 - m.injury }, command.setup, command.segments);
+    const transport = traversalTransportResourcesV238(end);
+    // Proposé : 1 point de fatigue par 400 u parcourues (au plus 60 par sortie) ; les coups reçus deviennent des blessures.
+    m.fatigue = Math.min(100, m.fatigue + Math.min(60, Math.round(transport.distance / 400)));
+    m.injury = Math.min(100, Math.max(m.injury, Math.round(100 - transport.condition)));
+    // V229 : le lien monte avec la sortie (au plus 5 par séance, règle du « Lien des montures » du V6).
+    const bondGain = Math.min(5, MOUNT_BOND_MAX_V153 - m.bond, (transport.distance > 2000 ? 2 : transport.distance > 500 ? 1 : 0) + Math.min(3, end.takes.filter(t => t.by === "player").length));
+    m.bond += Math.max(0, bondGain);
+    message = 'Chevauchée consignée : ' + Math.round(transport.distance) + ' u, fatigue ' + m.fatigue + ', blessures ' + m.injury + ', lien ' + m.bond + '.';
   } else if (command.type === 'care') {
     const m = state.mounts.find(v => v.id === command.mountId);
     if (!m) return refuse('Monture non recrutée.');
     const cost = mountCareQuoteV153(state, m.id);
-    if (cost === null || cost !== command.expectedCost || cost > marks || state.spentMarks + cost > 1e9) return refuse('Soins inutiles, séance ouverte, devis périmé ou marques insuffisantes.');
+    if (cost === null || cost !== command.expectedCost || cost > marks || state.spentMarks + cost > 1e9) return refuse('Soins inutiles, séance ouverte, estimation périmée ou marques insuffisantes.');
     marks -= cost; state.spentMarks += cost;
     m.injury = 0; m.fatigue = 0;
     message = 'Soins et repos confirmés : blessures et fatigue traitées. Aucun BOND gratuit ; ce n’est pas une réparation mécanique.';

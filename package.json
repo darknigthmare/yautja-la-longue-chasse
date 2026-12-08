@@ -3,11 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "engines": {
-    "node": ">=22.13.0"
+    "node": "24.x"
   },
   "scripts": {
-    "prebuild": "node dlc/prey-2022/tools/prepare-runtime.mjs && npm run audio:manifest && npm run biome-decor:v19:runtime-data",
-    "predev": "node dlc/prey-2022/tools/prepare-runtime.mjs",
+    "prebuild": "npm run dlc:prepare && npm run audio:manifest && npm run biome-decor:v19:runtime-data",
     "dev": "node scripts/audio-dev.mjs",
     "build": "vinext build",
     "start": "node scripts/start-production.mjs",
@@ -60,7 +59,7 @@
     "audio:manifest": "node scripts/build-audio-manifest.mjs",
     "audio:watch": "node scripts/build-audio-manifest.mjs --watch",
     "audio:qa": "node scripts/build-audio-manifest.mjs && node --experimental-strip-types --test tests/sound-lifecycle.test.mjs tests/audio-files.test.mjs tests/audio-manifest.test.mjs",
-    "prebuild:desktop": "npm run audio:manifest && node scripts/stamp-desktop-build.mjs --before && node dlc/prey-2022/tools/prepare-runtime.mjs",
+    "prebuild:desktop": "npm run audio:manifest && npm run dlc:prepare && node scripts/stamp-desktop-build.mjs --before",
     "postbuild:desktop": "node scripts/stamp-desktop-build.mjs",
     "pit-arenas:v33:runtime-data": "node scripts/build-pit-arena-runtime-v33.mjs",
     "pit-arenas:v33:runtime-check": "node scripts/build-pit-arena-runtime-v33.mjs --check",
@@ -76,7 +75,19 @@
     "start:production": "next start",
     "qa:next-production": "node scripts/qa-next-production-v94.mjs",
     "qa:menu-controls:v94": "node scripts/qa-menu-controls-browser-v94.mjs",
-    "test:menu-controls:v94": "node --experimental-strip-types --test tests/menu-disabled-controls-v94.test.mjs tests/menu-navigation.test.mjs"
+    "test:menu-controls:v94": "node --experimental-strip-types --test tests/menu-disabled-controls-v94.test.mjs tests/menu-navigation.test.mjs",
+    "test:space:v7": "node --experimental-strip-types --test --test-concurrency=1 tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs",
+    "test:space:v8": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-elevator-cabin-v8.test.mjs tests/ship-pressure-network-v8.test.mjs tests/station-residents-v8.test.mjs tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs",
+    "test:space:v9": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-boarding-escape-v9.test.mjs tests/space-travel-boarding-v1.test.mjs tests/ship-elevator-cabin-v8.test.mjs tests/ship-pressure-network-v8.test.mjs tests/station-residents-v8.test.mjs tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs",
+    "test:space:v10": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-elevator-cabin-v8.test.mjs tests/ship-pressure-network-v8.test.mjs tests/station-residents-v8.test.mjs tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs tests/ship-boarding-escape-v9.test.mjs tests/ship-boarding-return-v10.test.mjs tests/ship-boarding-pressure-return-v10.test.mjs tests/ship-escape-crew-v10.test.mjs tests/space-travel-boarding-v1.test.mjs",
+    "test:space:v11": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-elevator-cabin-v8.test.mjs tests/ship-pressure-network-v8.test.mjs tests/station-residents-v8.test.mjs tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs tests/ship-boarding-escape-v9.test.mjs tests/ship-boarding-return-v10.test.mjs tests/ship-boarding-pressure-return-v10.test.mjs tests/ship-escape-crew-v10.test.mjs tests/space-travel-boarding-v1.test.mjs tests/ship-escape-decks-v11.test.mjs",
+    "test:space:v12": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-elevator-cabin-v8.test.mjs tests/ship-pressure-network-v8.test.mjs tests/station-residents-v8.test.mjs tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs tests/ship-boarding-escape-v9.test.mjs tests/ship-boarding-return-v10.test.mjs tests/ship-boarding-pressure-return-v10.test.mjs tests/ship-escape-crew-v10.test.mjs tests/space-travel-boarding-v1.test.mjs tests/ship-escape-decks-v11.test.mjs tests/ship-boarding-continuity-v12.test.mjs",
+    "test:space:v13": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-elevator-cabin-v8.test.mjs tests/ship-pressure-network-v8.test.mjs tests/station-residents-v8.test.mjs tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs tests/ship-boarding-escape-v9.test.mjs tests/ship-boarding-return-v10.test.mjs tests/ship-boarding-pressure-return-v10.test.mjs tests/ship-escape-crew-v10.test.mjs tests/space-travel-boarding-v1.test.mjs tests/ship-escape-decks-v11.test.mjs tests/ship-boarding-continuity-v12.test.mjs tests/ship-escape-bulkhead-vision-v13.test.mjs",
+    "test:space:v14": "node --experimental-strip-types --test --test-concurrency=1 tests/ship-elevator-cabin-v8.test.mjs tests/ship-pressure-network-v8.test.mjs tests/station-residents-v8.test.mjs tests/station-interior-traversal-v7.test.mjs tests/station-room-services-v7.test.mjs tests/space-station-port-v6.test.mjs tests/ship-atmosphere-crews-v6.test.mjs tests/skull-alien-rigs-v6.test.mjs tests/ship-boarding-interiors-v5.test.mjs tests/space-hunts-v4.test.mjs tests/ship-boarding-escape-v9.test.mjs tests/ship-boarding-return-v10.test.mjs tests/ship-boarding-pressure-return-v10.test.mjs tests/ship-escape-crew-v10.test.mjs tests/space-travel-boarding-v1.test.mjs tests/ship-escape-decks-v11.test.mjs tests/ship-boarding-continuity-v12.test.mjs tests/ship-escape-bulkhead-vision-v13.test.mjs tests/ship-escape-cloak-v14.test.mjs",
+    "test:space-map:v4": "node --experimental-strip-types --test --test-concurrency=1 tests/galaxy-operational-radar-v4.test.mjs tests/galaxy-ship-scale-v4.test.mjs tests/space-checkpoint-rebalance-v4.test.mjs tests/galaxy-survey-v1.test.mjs tests/interstellar-atlas-v2.test.mjs tests/space-hunts-v4.test.mjs",
+    "test:space-map:v14": "node --experimental-strip-types --test --test-concurrency=1 tests/galaxy-operational-radar-v4.test.mjs tests/galaxy-ship-scale-v4.test.mjs tests/space-checkpoint-rebalance-v4.test.mjs tests/galaxy-survey-v1.test.mjs tests/interstellar-atlas-v2.test.mjs tests/space-hunts-v4.test.mjs tests/space-traffic-patrol-v3.test.mjs tests/space-fleet-interception-v14.test.mjs",
+    "predev": "npm run dlc:prepare",
+    "dlc:prepare": "node scripts/prepare-installed-dlc.mjs"
   },
   "dependencies": {
     "drizzle-orm": "0.45.2",

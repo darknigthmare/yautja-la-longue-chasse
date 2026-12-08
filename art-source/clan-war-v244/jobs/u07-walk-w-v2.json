@@ -1,0 +1,11 @@
+{
+  "id": "u07-walk-w-v2",
+  "unitId": "W3-U07",
+  "direction": "W",
+  "ref": "/workspace/scratch/f5152268a65c/yautja-clanwars-sprites/art-source/clan-war-v244/sources/u07-walk-w.png",
+  "prompt": "Edit this exact four-frame transparent sprite sheet. Keep the two TOP ROW frames unchanged. Preserve all heads, body identity, armor, hands, spear, facing LEFT, camera, scale, colors and cell positions. Correct ONLY the LEGS and their natural hip movement in the BOTTOM ROW to be the OPPOSITE half of this gait. In the BOTTOM-LEFT cell put the FAR anatomical RIGHT leg, the leg on the same anatomical side as the spear hand, FORWARD toward screen LEFT. The NEAR anatomical LEFT leg under the free left hand must reach BACK toward screen RIGHT with its heel lifted. It must not repeat the upper-left near-leg-forward pose. In BOTTOM-RIGHT the FAR RIGHT leg remains planted as the support leg, and the NEAR LEFT leg swings past it, clearly off the ground. Trace each leg from the correct hip; keep two complete connected legs with correct greaves and clawed feet, no extra limb. Preserve the lance in the far right hand and free near left hand. Keep each whole sprite and both spear tips contained in its existing cell. Actual alpha transparency, no background, floor, text, grid, extra props or shadows. Functional four-frame alternating gait.",
+  "startedAt": "2026-12-05T08:16:00.321Z",
+  "replaces": "u07-walk-w",
+  "status": "generated",
+  "outputHint": "Generated images are saved to /workspace/scratch/f5152268a65c/generated_images as /workspace/scratch/f5152268a65c/generated_images/exec-f6d62779-23d2-45f0-b87d-be9f9ea946e6.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link."
+}

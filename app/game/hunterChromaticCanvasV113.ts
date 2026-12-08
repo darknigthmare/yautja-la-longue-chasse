@@ -62,18 +62,18 @@ function loadTextureV113(src: string): TextureLoad {
   return value;
 }
 
-function prepareMaterialV113(chromatics: unknown, channel: "biomask" | "dreads"): Promise<void> {
+export function prepareChromaticMaterialV113(chromatics: unknown, channel: ChromaticChannelV113): Promise<void> {
   const { texturePath } = chromaticCanvasDescriptorV113(chromatics, channel);
   return texturePath ? loadTextureV113(texturePath).settled : Promise.resolve();
 }
 
 /** DOM rigs wait on the same approved texture records used by the hunt loop. */
 export function prepareBiomaskTextureV113(chromatics: unknown): Promise<void> {
-  return prepareMaterialV113(chromatics, "biomask");
+  return prepareChromaticMaterialV113(chromatics, "biomask");
 }
 
 export function prepareDreadMaterialV113(chromatics: unknown): Promise<void> {
-  return prepareMaterialV113(chromatics, "dreads");
+  return prepareChromaticMaterialV113(chromatics, "dreads");
 }
 
 function biomaskTextureFrame(
@@ -124,7 +124,7 @@ export function chromaticCanvasSourceV113(
   channel:ChromaticChannelV113,
   placement?:Placement,
   baseFilter = "none",
-  biomaskZones: PieceColorsV146 | null = null,
+  pieceZones: PieceColorsV146 | null = null,
 ): HTMLCanvasElement | null {
   const material=chromaticCanvasDescriptorV113(chromatics,channel);
   const safe=normalizeHunterChromaticsV113(chromatics);
@@ -133,11 +133,22 @@ export function chromaticCanvasSourceV113(
   const requested = material.texturePath ? textures.has(material.texturePath) : false;
   const load = material.texturePath ? loadTextureV113(material.texturePath) : null;
   const texture = requested && load?.status === "ready" ? load.image : null;
-  const zones = channel === "biomask" && hasZoneColorsV148(biomaskZones) ? biomaskZones : null;
-  if (!material.color && !texture && !zones) return null;
+  const zones = hasZoneColorsV148(pieceZones) ? pieceZones : null;
+  // The legacy channel colour is also stored as the piece's primary colour
+  // during save migration. Painting it twice would flatten the selected zones.
+  // Biomasks already remove their inherited primary in biomaskZoneColorsV148.
+  let color = channel !== "biomask" && zones?.primary === material.color ? null : material.color;
+  if (!color && !texture) {
+    const zoned = zones ? pieceCanvasSourceV148(original, zones, placement, baseFilter) : null;
+    if (zoned) return zoned;
+    // Pixel access can be unavailable (privacy settings, tainted canvas). The
+    // existing single-channel pigment still works in that case.
+    color = material.color;
+    if (!color) return null;
+  }
 
   const key=[
-    channel, material.color ?? "", baseFilter,
+    channel, color ?? "", baseFilter,
     zones ? [zones.primary, zones.secondary, zones.accent, zones.finish].join(":") : "",
     material.texturePath ?? "", texture?"ready":"pending",
     // All 12 studies share one image path; the tile must remain part of the
@@ -150,7 +161,7 @@ export function chromaticCanvasSourceV113(
   if(hit)return hit;
   const canvas=document.createElement("canvas");
   canvas.width=CANVAS_W;canvas.height=CANVAS_H;
-  const ctx = canvas.getContext("2d", { willReadFrequently: channel === "biomask" && Boolean(texture) });
+  const ctx = canvas.getContext("2d", { willReadFrequently: Boolean(zones) || channel === "biomask" && Boolean(texture) });
   if(!ctx)return null;
   // Grade the original morphology before laying down custom paint. Previously
   // selecting any tint silently disabled the Super/Feral skin correction and
@@ -158,6 +169,13 @@ export function chromaticCanvasSourceV113(
   ctx.filter=baseFilter || "none";
   ctx.drawImage(original,placement?.x??0,placement?.y??0,placement?.width??CANVAS_W,placement?.height??CANVAS_H);
   ctx.filter="none";
+  // Successive source-atop operations can round very translucent edge pixels
+  // differently on the GPU. Keep the original alpha rather than accumulating
+  // those rounding errors when material and zone overlays are combined.
+  let authoredPixels: ImageData | null = null;
+  if (typeof ctx.getImageData === "function") {
+    try { authoredPixels = ctx.getImageData(0, 0, CANVAS_W, CANVAS_H); } catch { /* Keep the browser's compositing fallback. */ }
+  }
   ctx.globalCompositeOperation="source-atop";
   ctx.globalAlpha=material.opacity;
   // Material first, then the user pigment. The old order painted an opaque
@@ -168,11 +186,11 @@ export function chromaticCanvasSourceV113(
     if (atlas) paintAtlasTileV125(ctx, texture, atlas, frame);
     else paintCover(ctx, texture, frame);
   }
-  if(material.color){
+  if(color){
     ctx.globalAlpha=texture
       ? material.opacity * CHROMATIC_PIGMENT_OVER_TEXTURE_V117
       : material.opacity;
-    ctx.fillStyle=material.color;
+    ctx.fillStyle=color;
     ctx.fillRect(0,0,CANVAS_W,CANVAS_H);
   }
   if (zones) {
@@ -186,6 +204,11 @@ export function chromaticCanvasSourceV113(
   }
   ctx.globalCompositeOperation="source-over";
   ctx.globalAlpha=1;
+  if (authoredPixels && authoredPixels.data?.length === CANVAS_W * CANVAS_H * 4) {
+    const painted = ctx.getImageData(0, 0, CANVAS_W, CANVAS_H);
+    for (let i = 3; i < painted.data.length; i += 4) painted.data[i] = authoredPixels.data[i];
+    ctx.putImageData(painted, 0, 0);
+  }
   if(!cache){cache=new Map();composed.set(original,cache);}
   // Avoid unbounded user-driven color variations occupying GPU memory.
   if(cache.size>=16)cache.clear();

@@ -1,0 +1,91 @@
+{
+  "id": "military-ground-crew",
+  "file": "assets/military-ground-crew.png",
+  "generatedSourceBasename": "exec-e50a576e-acc1-4235-a8cf-98c451181e78.png",
+  "sha256": "8fcc0666f80464184afb919c869a317b94c855e1cc621151553d109b10a7bf42",
+  "width": 1024,
+  "height": 1536,
+  "mode": "RGBA",
+  "alphaExtrema": [
+    0,
+    254
+  ],
+  "alphaMeasurementThreshold": 16,
+  "bounds": {
+    "x": 202,
+    "y": 32,
+    "width": 576,
+    "height": 1485
+  },
+  "alphaNonzeroBounds": {
+    "x": 33,
+    "y": 30,
+    "width": 955,
+    "height": 1491
+  },
+  "transparentPixelRatio": 0.7135060628255209,
+  "generator": "OpenAI image_gen builtin",
+  "createdAt": "2026-12-06",
+  "transparentRequested": true,
+  "humanValidated": false,
+  "canonical1to1Validated": false,
+  "frames": 1,
+  "pixelEdits": [],
+  "copyPolicy": "byte-identical native image_gen PNG; no crop, rescale, recoloring or alpha repair",
+  "reviewStatus": "reference-guided-candidate",
+  "label": "Personnel au sol de la base côtière",
+  "prompt": "Use case: historical-scene\nAsset type: transparent background full-body supporting character sprite, 2D game adaptation of Predator (1987).\nInput images: image 1 is actual film screencap007, and image 2 is screencap009, showing the military ground personnel around the arrival helipad. Use the small soldier below the left helicopter and the other ground silhouettes as clothing and context references, not the general seen in the foreground. Image 3 is the game's phillips.png, a painted material/style reference only; do not copy this character's identity, age or facial features.\nPrimary request: one anonymous adult military ground crew member in subdued dark olive jungle fatigues with faint olive/brown camouflage, a simple matching field cap, plain web belt and black boots. A relaxed walking/working stance, three-quarter view facing toward the left, arms naturally lowered, one foot slightly advanced, attentive toward the landing helicopter. These are distant supporting crew in the source; keep facial detail restrained and shaded beneath the cap.\nComposition: entire figure from cap to both boot soles, all limbs complete, generous clean transparent margins. No dramatic pose. A clear boot contact line suitable for the helipad ground.\nStyle: detailed realistic painted 2D game sprite matching the existing game's material treatment, subdued twilight values, restrained cool edge illumination, no bright studio lighting.\nConstraints: actual alpha transparency, person only. No helicopter, no crate, no weapon, no ground plate, no contact shadow baked into a rectangle, no insignia text or invented rank, no watermark. Do not render the general from the reference. Do not claim a recognizable actor or identified character.",
+  "references": [
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-007.jpg",
+      "sha256": "16f71ca829d57ae4ede0d13e610ca2d5a4ccef26591dd38a9ae13695ca76bf1d"
+    },
+    {
+      "role": "film-screencap",
+      "url": "https://www.avpgalaxy.net/wordpress/wp-content/uploads/2020/11/predator1-bluray-009.jpg",
+      "sha256": "07f5d413eb81a07e81cf64b8e8000792fd1e9f348de6191b433bf6a73516f811"
+    },
+    {
+      "role": "existing-game-asset-style-reference",
+      "url": "../assets/phillips.png",
+      "sha256": "0d4c1bc888c81a4d2b6d005ff8b385c6b0cd79019a989489f879033e6555aba7"
+    }
+  ],
+  "limitations": [
+    "Les captures007/009 montrent des soldats de petite taille dans le plan; visage, motifs exacts et détails de tenue sont reconstruits.",
+    "La pose de marche est statique, sans cycle animé ni identité d’acteur attestée.",
+    "Alpha natif maximal254, corps généralement253; les halos RGB apparents dans certains aperçus ont un alpha0 et sont invisibles au compositing natif."
+  ],
+  "visualReview": {
+    "pose": "full-body restrained walking stance",
+    "facing": "image-left",
+    "notesFr": [
+      "Casquette, tenue olive camouflée et bottes complètes.",
+      "Personnage anonyme; aucune arme ni caisse ajoutée.",
+      "Variante plus lumineuse non retenue, conservée en étude."
+    ]
+  },
+  "compositionAnchors": {
+    "groundContact": {
+      "x": 389,
+      "y": 1513,
+      "boundsNormalizedX": 0.324653,
+      "boundsNormalizedY": 0.997306
+    },
+    "rearFoot": {
+      "x": 606,
+      "y": 1487,
+      "boundsNormalizedX": 0.701389,
+      "boundsNormalizedY": 0.979798
+    }
+  },
+  "scenePlacement": {
+    "sceneId": "A01",
+    "group": "arrival-helipad-personnel",
+    "relation": "Place next to the helicopter landing platform; keep separate from the coastal civilian group."
+  },
+  "archivedAlternatives": [
+    "archived-studies/military-ground-crew-alpha-study-20261206B.json"
+  ]
+}

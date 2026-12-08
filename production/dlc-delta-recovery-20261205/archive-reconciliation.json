@@ -1,0 +1,1621 @@
+{
+  "schema": "yautja.archive-reconciliation.metadata-and-current-tree.v1",
+  "date": "2026-12-05",
+  "generatedAtUtc": "2026-12-05T05:44:10.921663+00:00",
+  "repository": "darknigthmare/yautja-la-longue-chasse",
+  "baselineCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37",
+  "purpose": "Continue the latest-version-only DLC recovery without reinstalling old archives or duplicating already selected sources.",
+  "method": {
+    "archiveDownloadsInThisPass": 0,
+    "archiveExtractionsInThisPass": 0,
+    "repositoryMutationsByThisAgent": 0,
+    "freshMetadata": "Library list/search metadata, including a complete 145-ZIP listing for /Yautja The Long Hunt and five exact latest-archive title matches.",
+    "publishedReceipts": "Existing integration/lost-asset receipts read at the pinned baseline; their historical tests are not attributed to this pass.",
+    "currentGitTreeCheck": "Compare recorded archive member Git blob SHA1 values with the pinned HEAD tree, without fetching or rehashing each PNG.",
+    "scopeLimits": [
+      "No claim that all historical archive contents were unpacked again.",
+      "No new gameplay or art-fidelity certification.",
+      "No inference that differently named archives with different sizes contain the same bytes.",
+      "No new archive absence inferred from a missing report match."
+    ]
+  },
+  "summary": {
+    "candidateArchivesReconciled": 37,
+    "candidateStatusCounts": {
+      "REPORTED_INTEGRATED_DO_NOT_REIMPORT": 15,
+      "LATER_REPOSITORY_PLAYER_PRESERVED_DO_NOT_REIMPORT": 1,
+      "OLDER_PROGRAM_OR_DIAGNOSTIC_SNAPSHOT_DO_NOT_REIMPORT": 2,
+      "CURRENT_SELECTED_BLOBS_MATCH_DO_NOT_REIMPORT": 7,
+      "OLDER_PRODUCTION_PLAN_DO_NOT_REIMPORT": 3,
+      "HISTORICAL_FAMILY_DELIVERY_NOT_SELECTED_FOR_REIMPORT": 3,
+      "HISTORICAL_METADATA_ONLY_IDENTITY_NOT_RECONCILED": 2,
+      "LATER_REPOSITORY_CONTENT_PRESERVED_DO_NOT_REIMPORT": 4
+    },
+    "currentBlobEntriesCompared": 1028,
+    "currentBlobEntriesMatched": 1028,
+    "currentBlobMismatches": 0,
+    "olderVersionsExplicitlyExcluded": 35,
+    "newArchivesProvenMissingFromCurrentRepository": 0,
+    "historicalMetadataOnlyUnresolved": [
+      "YAUTJA_NECA_AVP_9_PNG.zip",
+      "YAUTJA_TOUTES_LES_IMAGES_50_PNG.rar"
+    ]
+  },
+  "currentBlobChecks": [
+    {
+      "archive": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "basis": "dlc/qa/latest-film-extractions-20261204.json",
+      "total": 59,
+      "matched": 59,
+      "pathless": 0,
+      "mismatches": []
+    },
+    {
+      "archive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "basis": "dlc/qa/latest-film-extractions-20261204.json",
+      "total": 414,
+      "matched": 414,
+      "pathless": 0,
+      "mismatches": []
+    },
+    {
+      "archive": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "basis": "dlc/qa/latest-film-extractions-20261204.json",
+      "total": 32,
+      "matched": 32,
+      "pathless": 0,
+      "mismatches": []
+    },
+    {
+      "archive": "PREDATOR_BADLANDS_V14_166_ASSETS.rar",
+      "basis": "dlc/qa/badlands-rar-deduplication-20261204.json",
+      "total": 178,
+      "matched": 178,
+      "pathless": 0,
+      "mismatches": []
+    },
+    {
+      "archive": "PREDATOR_BADLANDS_LOT14_7_AJOUTS.rar",
+      "basis": "dlc/qa/badlands-rar-deduplication-20261204.json",
+      "total": 19,
+      "matched": 19,
+      "pathless": 0,
+      "mismatches": []
+    },
+    {
+      "archive": "THE_PIT_DLC_V1_18_PACKS.zip",
+      "basis": "dlc/the-pit/source-map.json",
+      "total": 238,
+      "matched": 238,
+      "pathless": 0,
+      "mismatches": []
+    },
+    {
+      "archive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "basis": "production/archive-recovery-20261204/customisation-lot07.json",
+      "total": 88,
+      "matched": 88,
+      "pathless": 0,
+      "mismatches": []
+    }
+  ],
+  "evidenceFilesRead": [
+    {
+      "path": "dlc/CONTINUATION_20261204.md",
+      "gitBlob": "688fb4b30ed5adfd7fcee4b32f29bccfa4b8e807",
+      "sha256": "407cf440f5cbed63c9ff041f2e75c8d1049b195eb0d5863ee4f2453942521c5f",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    },
+    {
+      "path": "dlc/CONTINUATION_20261205.md",
+      "gitBlob": "0052da03b36613320148c54cfd78623537efc37a",
+      "sha256": "59e17d57a3241adedb0d3bd45d63fb08821d6d85181fc733c9aad80eef834085",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    },
+    {
+      "path": "dlc/INTEGRATION_20261204.md",
+      "gitBlob": "452db4e3f70dd177c0ee0809bc089d7506e53830",
+      "sha256": "f9778e5c6c61170ed3220db26ca06cc248eff723c8dfb09eb6b57ffb5246bd1e",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    },
+    {
+      "path": "dlc/LOST_ASSETS_20261204.md",
+      "gitBlob": "ee0f156dd856861c81ac5d831f4996ad1e54bc4f",
+      "sha256": "018f0da440c970a0f636f5c109b0b5cc68d2cbd41fe1025b91da7388690a2b21",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    },
+    {
+      "path": "dlc/RECOVERY_CONTINUATION_20261204.md",
+      "gitBlob": "ab8c29c239acc24d097678dcc0be68bbb36af2cf",
+      "sha256": "b799baf089b363bbaafa5abf09ec6b6451823eaf5a8fb5447e62803c4aad5353",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    },
+    {
+      "path": "dlc/qa/badlands-rar-deduplication-20261204.json",
+      "gitBlob": "bf6c00a8f4d6c8a1eb47201fd99ac3bb62d5b765",
+      "sha256": "9b980f411b8cf340320db3f869d6bec46208c9eb3db7c7064d9008457b6affd0",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    },
+    {
+      "path": "dlc/qa/latest-film-extractions-20261204.json",
+      "gitBlob": "25d90bf2b7f0b0b33f023f3bc5599459a8df8c6e",
+      "sha256": "87a4abd8aa3c6b53ae6960bb12e93680f52c8eb10a9230ea05b8035962ec6703",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    },
+    {
+      "path": "dlc/the-pit/source-map.json",
+      "gitBlob": "2ff72d34ff2c51664c840fa5392372bf76e2e11c",
+      "sha256": "3a788a6bc2d044eb4f730d41231aef242551b1bcc640c004d1db7fdc5f7b7e25",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    },
+    {
+      "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+      "gitBlob": "85705d16b8fb55578914a80f4e24f70fff7f1085",
+      "sha256": "0fd780abaf2f8228e1a687e4b63f223ebb50db7c3909681712e6cd4fc2c3fcad",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    },
+    {
+      "path": "production/archive-recovery-20261204/customisation-lot07.json",
+      "gitBlob": "db1488fed7e5aef3db25c3df29c6d8574843209f",
+      "sha256": "65b02137d7ee15f8f05b9f58be165eb15ef822a555dc0738e690d8e25b0f828d",
+      "readAtCommit": "d26f5cfdf66f7c7846e42fbeb671b3dfc3990d37"
+    }
+  ],
+  "entries": [
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 1988097,
+        "modifiedAt": "2026-09-29T22:15:08.677233Z",
+        "path": "/Yautja The Long Hunt/ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip"
+      },
+      "familyId": "avpr",
+      "selectedVersionOrSuccessor": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/9",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "HANDLED_BY_FILM_INTEGRATION",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/8",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 139,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.5.0.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 282272,
+        "modifiedAt": "2026-09-29T22:17:11.663876Z",
+        "path": "/Yautja The Long Hunt/ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.5.0.zip"
+      },
+      "familyId": "avp",
+      "selectedVersionOrSuccessor": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.5.0.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/8",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "HANDLED_BY_FILM_INTEGRATION",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/7",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 108,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_PREDATOR_BADLANDS_v0.1.0.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 1405111,
+        "modifiedAt": "2026-09-29T17:41:50.931326Z",
+        "path": "/Yautja The Long Hunt/ALIENS_TANTALUS_DLC_PREDATOR_BADLANDS_v0.1.0.zip"
+      },
+      "familyId": "badlands-player",
+      "selectedVersionOrSuccessor": "ALIENS_TANTALUS_DLC_PREDATOR_BADLANDS_v0.1.0.zip",
+      "status": "LATER_REPOSITORY_PLAYER_PRESERVED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/12",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "HANDLED_BY_FILM_INTEGRATION",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/9",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 43,
+          "comparisonRerunInThisPass": false
+        },
+        {
+          "path": "dlc/INTEGRATION_20261204.md",
+          "section": "Campagnes du Mausolée",
+          "kind": "published-integration-report",
+          "fact": "The current Badlands player is reconstructed V0.2; preserve its later implementation."
+        }
+      ],
+      "notes": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "archive": "Le-Serment-des-Trois-Cendres-DLC.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 21432422,
+        "modifiedAt": "2026-12-02T12:47:38.835219Z",
+        "path": "/Le-Serment-des-Trois-Cendres-DLC.zip"
+      },
+      "familyId": "trois-cendres",
+      "selectedVersionOrSuccessor": [
+        "Le-Serment-des-Trois-Cendres-DLC.zip version3",
+        "Le-Serment-des-Trois-Cendres-Sprites.zip version1"
+      ],
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/3",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "UPDATED_EXISTING_PLAYER_AND_RECOVERED_SOURCES",
+          "reportedVerification": "all archive bytes;reviewed changed text;two browser save-compatibility scenarios"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/15",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 263,
+          "comparisonRerunInThisPass": false
+        },
+        {
+          "path": "dlc/CONTINUATION_20261205.md",
+          "section": "Archives et autres livraisons recontrôlées",
+          "kind": "published-20261205-recheck",
+          "fact": "263 runtime plus 321 selected source/metadata entries were identical to the resumed Git blobs; archive SHA256 also matched.",
+          "recheckRerunByThisAgent": false
+        }
+      ],
+      "notes": "263runtime files=116unchanged+32updated+115added;318sourcePNGs with atlas mapping;242Jeu duplicates reused.Save key and host bridge preserved."
+    },
+    {
+      "archive": "Le-Serment-des-Trois-Cendres-Sprites.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 69125693,
+        "modifiedAt": "2026-12-02T12:47:40.269545Z",
+        "path": "/Le-Serment-des-Trois-Cendres-Sprites.zip"
+      },
+      "familyId": "trois-cendres",
+      "selectedVersionOrSuccessor": [
+        "Le-Serment-des-Trois-Cendres-DLC.zip version3",
+        "Le-Serment-des-Trois-Cendres-Sprites.zip version1"
+      ],
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/3",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "UPDATED_EXISTING_PLAYER_AND_RECOVERED_SOURCES",
+          "reportedVerification": "all archive bytes;reviewed changed text;two browser save-compatibility scenarios"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/14",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 563,
+          "comparisonRerunInThisPass": false
+        },
+        {
+          "path": "dlc/CONTINUATION_20261205.md",
+          "section": "Archives et autres livraisons recontrôlées",
+          "kind": "published-20261205-recheck",
+          "fact": "263 runtime plus 321 selected source/metadata entries were identical to the resumed Git blobs; archive SHA256 also matched.",
+          "recheckRerunByThisAgent": false
+        }
+      ],
+      "notes": "263runtime files=116unchanged+32updated+115added;318sourcePNGs with atlas mapping;242Jeu duplicates reused.Save key and host bridge preserved."
+    },
+    {
+      "archive": "PR-monde-ouvert-V225-V230.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 1149982,
+        "modifiedAt": "2026-12-02T10:07:25.411747+00:00",
+        "path": "/Yautja The Long Hunt/PR-monde-ouvert-V225-V230.zip"
+      },
+      "familyId": "old-patches",
+      "selectedVersionOrSuccessor": "PITV43,PR4suites,V94QA,V112requalification,V225–V230snapshot",
+      "status": "OLDER_PROGRAM_OR_DIAGNOSTIC_SNAPSHOT_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/32",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "OLDER_OR_DIAGNOSTIC_DELIVERIES_NOT_REINSTALLED",
+          "reportedVerification": "metadata and current source versions"
+        }
+      ],
+      "notes": "No rollback of the current consolidated program from older ZIPpatches or historical QA receipts."
+    },
+    {
+      "archive": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 69230,
+        "modifiedAt": "2026-09-29T19:54:26.553374Z",
+        "path": "/Yautja The Long Hunt/PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip"
+      },
+      "familyId": "predator2",
+      "selectedVersionOrSuccessor": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "status": "CURRENT_SELECTED_BLOBS_MATCH_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "current-git-tree-matches-published-member-blob-identities",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/14",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "HANDLED_BY_FILM_INTEGRATION",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/11",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 32,
+          "comparisonRerunInThisPass": false
+        },
+        {
+          "path": "dlc/qa/latest-film-extractions-20261204.json",
+          "kind": "current-git-tree-comparison",
+          "entries": 32,
+          "matched": 32,
+          "mismatches": [],
+          "archiveDownloadedInThisPass": false
+        }
+      ],
+      "notes": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "archive": "PREDATOR_BADLANDS_LOT14_7_AJOUTS.rar",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 13979918,
+        "modifiedAt": "2026-10-07T09:47:05.250272Z",
+        "path": "/PREDATOR_BADLANDS_LOT14_7_AJOUTS.rar"
+      },
+      "familyId": "badlands-rar",
+      "selectedVersionOrSuccessor": [
+        "PREDATOR_BADLANDS_V14_166_ASSETS.rar",
+        "PREDATOR_BADLANDS_LOT14_7_AJOUTS.rar"
+      ],
+      "status": "CURRENT_SELECTED_BLOBS_MATCH_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "current-git-tree-matches-published-member-blob-identities",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/6",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "ALREADY_EXTRACTED_IDENTICAL",
+          "reportedVerification": "RAR bytes compared by root integration task"
+        },
+        {
+          "path": "dlc/qa/badlands-rar-deduplication-20261204.json",
+          "kind": "current-git-tree-comparison",
+          "entries": 19,
+          "matched": 19,
+          "mismatches": [],
+          "archiveDownloadedInThisPass": false
+        }
+      ],
+      "notes": "178/178+19/19archive members identical to existing Git blobs;no old source replacement."
+    },
+    {
+      "archive": "PREDATOR_BADLANDS_V14_166_ASSETS.rar",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 315116749,
+        "modifiedAt": "2026-10-07T09:47:05.288161Z",
+        "path": "/PREDATOR_BADLANDS_V14_166_ASSETS.rar"
+      },
+      "familyId": "badlands-rar",
+      "selectedVersionOrSuccessor": [
+        "PREDATOR_BADLANDS_V14_166_ASSETS.rar",
+        "PREDATOR_BADLANDS_LOT14_7_AJOUTS.rar"
+      ],
+      "status": "CURRENT_SELECTED_BLOBS_MATCH_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "current-git-tree-matches-published-member-blob-identities",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/6",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "ALREADY_EXTRACTED_IDENTICAL",
+          "reportedVerification": "RAR bytes compared by root integration task"
+        },
+        {
+          "path": "dlc/qa/badlands-rar-deduplication-20261204.json",
+          "kind": "current-git-tree-comparison",
+          "entries": 178,
+          "matched": 178,
+          "mismatches": [],
+          "archiveDownloadedInThisPass": false
+        }
+      ],
+      "notes": "178/178+19/19archive members identical to existing Git blobs;no old source replacement."
+    },
+    {
+      "archive": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 3814017,
+        "modifiedAt": "2026-09-29T22:21:14.885193Z",
+        "path": "/Yautja The Long Hunt/PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip"
+      },
+      "familyId": "hopper",
+      "selectedVersionOrSuccessor": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "status": "CURRENT_SELECTED_BLOBS_MATCH_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "current-git-tree-matches-published-member-blob-identities",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/13",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "HANDLED_BY_FILM_INTEGRATION",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/3",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 59,
+          "comparisonRerunInThisPass": false
+        },
+        {
+          "path": "dlc/qa/latest-film-extractions-20261204.json",
+          "kind": "current-git-tree-comparison",
+          "entries": 59,
+          "matched": 59,
+          "mismatches": [],
+          "archiveDownloadedInThisPass": false
+        }
+      ],
+      "notes": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "archive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 13552075,
+        "modifiedAt": "2026-09-29T22:15:09.308080Z",
+        "path": "/Yautja The Long Hunt/PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip"
+      },
+      "familyId": "killer-of-killers",
+      "selectedVersionOrSuccessor": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "status": "CURRENT_SELECTED_BLOBS_MATCH_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "current-git-tree-matches-published-member-blob-identities",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/15",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "HANDLED_BY_FILM_INTEGRATION",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/5",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 414,
+          "comparisonRerunInThisPass": false
+        },
+        {
+          "path": "dlc/qa/latest-film-extractions-20261204.json",
+          "kind": "current-git-tree-comparison",
+          "entries": 414,
+          "matched": 414,
+          "mismatches": [],
+          "archiveDownloadedInThisPass": false
+        }
+      ],
+      "notes": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "archive": "THE_PIT_BIBLE_V54_EXCEL_ET_TABLES_DETAILLEES.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 1425936,
+        "modifiedAt": "2026-09-28T21:50:58.461852Z",
+        "path": "/Yautja The Long Hunt/THE_PIT_BIBLE_V54_EXCEL_ET_TABLES_DETAILLEES.zip"
+      },
+      "familyId": "pit-plans",
+      "selectedVersionOrSuccessor": [
+        "THE_PIT_BIBLE_V54_EXCEL_ET_TABLES_DETAILLEES.zip",
+        "THE_PIT_FINISHERS_PACK_ULTRA_COMPLET.zip",
+        "THE_PIT_CATALOGUE_ANIMATIONS_COMPLET.zip"
+      ],
+      "status": "OLDER_PRODUCTION_PLAN_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/29",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "OLDER_PRODUCTION_PLANS_NOT_REINSTALLED",
+          "reportedVerification": "all26archive members read and compared;README/content types inspected;newer code/docs inspected"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/10",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 8,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "These archives contain workbooks,CSV/JSON,prompts and a dashboard preview;no native delivered animation clips.The27Novemberbible and current V80/V93/V112systems are preserved.No claim that every old proposal is implemented."
+    },
+    {
+      "archive": "THE_PIT_CATALOGUE_ANIMATIONS_COMPLET.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 801760,
+        "modifiedAt": "2026-09-01T20:23:14.242728Z",
+        "path": "/Yautja The Long Hunt/THE_PIT_CATALOGUE_ANIMATIONS_COMPLET.zip"
+      },
+      "familyId": "pit-plans",
+      "selectedVersionOrSuccessor": [
+        "THE_PIT_BIBLE_V54_EXCEL_ET_TABLES_DETAILLEES.zip",
+        "THE_PIT_FINISHERS_PACK_ULTRA_COMPLET.zip",
+        "THE_PIT_CATALOGUE_ANIMATIONS_COMPLET.zip"
+      ],
+      "status": "OLDER_PRODUCTION_PLAN_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/29",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "OLDER_PRODUCTION_PLANS_NOT_REINSTALLED",
+          "reportedVerification": "all26archive members read and compared;README/content types inspected;newer code/docs inspected"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/4",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 5,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "These archives contain workbooks,CSV/JSON,prompts and a dashboard preview;no native delivered animation clips.The27Novemberbible and current V80/V93/V112systems are preserved.No claim that every old proposal is implemented."
+    },
+    {
+      "archive": "THE_PIT_DLC_V1_18_PACKS.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 230834604,
+        "modifiedAt": "2026-09-20T13:51:39.730696Z",
+        "path": "/THE_PIT_DLC_V1_18_PACKS.zip"
+      },
+      "familyId": "pit-18",
+      "selectedVersionOrSuccessor": "THE_PIT_DLC_V1_18_PACKS.zip",
+      "status": "CURRENT_SELECTED_BLOBS_MATCH_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "current-git-tree-matches-published-member-blob-identities",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/4",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "EXTRACTED_AND_CONNECTED_PIT",
+          "reportedVerification": "archive member SHA/Git blob comparison by PIT integration task"
+        },
+        {
+          "path": "dlc/the-pit/source-map.json",
+          "kind": "current-git-tree-comparison",
+          "entries": 238,
+          "matched": 238,
+          "mismatches": [],
+          "archiveDownloadedInThisPass": false
+        }
+      ],
+      "notes": "See PIT source map and integration report;existing stages and pixels reused where identical."
+    },
+    {
+      "archive": "THE_PIT_FINISHERS_PACK_ULTRA_COMPLET.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 2688547,
+        "modifiedAt": "2026-09-04T02:32:55.703746Z",
+        "path": "/Yautja The Long Hunt/THE_PIT_FINISHERS_PACK_ULTRA_COMPLET.zip"
+      },
+      "familyId": "pit-plans",
+      "selectedVersionOrSuccessor": [
+        "THE_PIT_BIBLE_V54_EXCEL_ET_TABLES_DETAILLEES.zip",
+        "THE_PIT_FINISHERS_PACK_ULTRA_COMPLET.zip",
+        "THE_PIT_CATALOGUE_ANIMATIONS_COMPLET.zip"
+      ],
+      "status": "OLDER_PRODUCTION_PLAN_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/29",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "OLDER_PRODUCTION_PLANS_NOT_REINSTALLED",
+          "reportedVerification": "all26archive members read and compared;README/content types inspected;newer code/docs inspected"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/0",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 13,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "These archives contain workbooks,CSV/JSON,prompts and a dashboard preview;no native delivered animation clips.The27Novemberbible and current V80/V93/V112systems are preserved.No claim that every old proposal is implemented."
+    },
+    {
+      "archive": "THE_PIT_LOT2_6_SPRITES_V1.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 28608546,
+        "modifiedAt": "2026-09-20T16:56:18.357018Z",
+        "path": "/THE_PIT_LOT2_6_SPRITES_V1.zip"
+      },
+      "familyId": "pit-reference-packs",
+      "selectedVersionOrSuccessor": [
+        "THE_PIT_REFERENCES_12_SPRITES_V1.zip",
+        "THE_PIT_LOT2_6_SPRITES_V1.zip"
+      ],
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/5",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+          "reportedVerification": "all40archive members classified by PIT integration task"
+        }
+      ],
+      "notes": "12referencePNG accessible in library:10new native blobs+2already in art-source now publicly accessible;6Lot2sprites already exact and connected."
+    },
+    {
+      "archive": "THE_PIT_REFERENCES_12_SPRITES_V1.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 53589752,
+        "modifiedAt": "2026-09-20T16:09:22.227522Z",
+        "path": "/THE_PIT_REFERENCES_12_SPRITES_V1.zip"
+      },
+      "familyId": "pit-reference-packs",
+      "selectedVersionOrSuccessor": [
+        "THE_PIT_REFERENCES_12_SPRITES_V1.zip",
+        "THE_PIT_LOT2_6_SPRITES_V1.zip"
+      ],
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/5",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+          "reportedVerification": "all40archive members classified by PIT integration task"
+        }
+      ],
+      "notes": "12referencePNG accessible in library:10new native blobs+2already in art-source now publicly accessible;6Lot2sprites already exact and connected."
+    },
+    {
+      "archive": "THE_PIT_V43_PATCH_SOURCE.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 402863,
+        "modifiedAt": "2026-09-20T13:51:39.815336Z",
+        "path": "/THE_PIT_V43_PATCH_SOURCE.zip"
+      },
+      "familyId": "old-patches",
+      "selectedVersionOrSuccessor": "PITV43,PR4suites,V94QA,V112requalification,V225–V230snapshot",
+      "status": "OLDER_PROGRAM_OR_DIAGNOSTIC_SNAPSHOT_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/32",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "OLDER_OR_DIAGNOSTIC_DELIVERIES_NOT_REINSTALLED",
+          "reportedVerification": "metadata and current source versions"
+        }
+      ],
+      "notes": "No rollback of the current consolidated program from older ZIPpatches or historical QA receipts."
+    },
+    {
+      "archive": "YAUTJA_COMPAGNONS_39_PNG_INDIVIDUELS_BROUILLONS.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 609025,
+        "modifiedAt": "2026-11-06T05:14:19.656331Z",
+        "path": "/Yautja The Long Hunt/YAUTJA_COMPAGNONS_39_PNG_INDIVIDUELS_BROUILLONS.zip"
+      },
+      "familyId": "companions",
+      "selectedVersionOrSuccessor": "YAUTJA_COMPAGNONS_39_PNG_INDIVIDUELS_BROUILLONS.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/24",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "ALREADY_EXTRACTED_SOURCE_DRAFTS",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/23",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 45,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "39/39PNG and2other files exact in HEAD.Existing newer actors/quarters preserved;draft portraits not activated as production companions."
+    },
+    {
+      "archive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 294257702,
+        "modifiedAt": "2026-12-04T14:19:13.338287Z",
+        "path": "/YAUTJA_CUSTOMISATION_LOT07_20261204.zip"
+      },
+      "familyId": "customisation",
+      "selectedVersionOrSuccessor": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "status": "CURRENT_SELECTED_BLOBS_MATCH_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "current-git-tree-matches-published-member-blob-identities",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/0",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+          "reportedVerification": "Complete archive SHA-256 matches delivery notice; all114 PNG SHA-256 verified; 88 current selections checked against preferred revisions and source manifests."
+        },
+        {
+          "path": "production/archive-recovery-20261204/customisation-lot07.json",
+          "kind": "current-git-tree-comparison",
+          "entries": 88,
+          "matched": 88,
+          "mismatches": [],
+          "archiveDownloadedInThisPass": false
+        }
+      ],
+      "notes": "88 selected current PNGs;26 superseded/rejected revisions excluded.86parts/states+2costumed body studies;no rig or human art approval.65existing selected paths/bytes preserved,23new selections including Feral handA R3,old uncommitted R1 excluded from this delivery.LOT06 is cumulative and superseded by completed LOT07;older receipts remain historical evidence only."
+    },
+    {
+      "archive": "YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 591169,
+        "modifiedAt": "2026-09-29T18:45:45.813297Z",
+        "path": "/Yautja The Long Hunt/YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip"
+      },
+      "familyId": "predator1987",
+      "selectedVersionOrSuccessor": "YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/7",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "HANDLED_BY_FILM_INTEGRATION",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/1",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 33,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "archive": "YAUTJA_DLC_THE_PREDATOR_2018_V0_5_CANDIDATE1.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 1978603,
+        "modifiedAt": "2026-09-29T22:25:20.687571Z",
+        "path": "/Yautja The Long Hunt/YAUTJA_DLC_THE_PREDATOR_2018_V0_5_CANDIDATE1.zip"
+      },
+      "familyId": "the-predator",
+      "selectedVersionOrSuccessor": "YAUTJA_DLC_THE_PREDATOR_2018_V0_5_CANDIDATE1.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/10",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "HANDLED_BY_FILM_INTEGRATION",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/2",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 51,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "archive": "YAUTJA_HOMEWORLD_10_PROPS_PERSPECTIVE_V1.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 44150244,
+        "modifiedAt": "2026-11-02T17:32:30.283466Z",
+        "path": "/Yautja The Long Hunt/YAUTJA_HOMEWORLD_10_PROPS_PERSPECTIVE_V1.zip"
+      },
+      "familyId": "homeworld",
+      "selectedVersionOrSuccessor": "YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip",
+      "status": "HISTORICAL_FAMILY_DELIVERY_NOT_SELECTED_FOR_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "family-successor-documented-specific-archive-not-recompared",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/1",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+          "reportedVerification": "archive bytes compared to eight Git trees"
+        }
+      ],
+      "notes": "Later selected Homeworld source archive and subsequent Git deliveries are documented. This particular historical archive was not unpacked or byte-compared in this pass."
+    },
+    {
+      "archive": "YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 505609499,
+        "modifiedAt": "2026-11-03T16:27:54.082460Z",
+        "path": "/YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip"
+      },
+      "familyId": "homeworld",
+      "selectedVersionOrSuccessor": "YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/1",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+          "reportedVerification": "archive bytes compared to eight Git trees"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/13",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 438,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "233 selected originals:83 already in Git,150 missing imported;unselected attempts not added.Three sectors of50."
+    },
+    {
+      "archive": "YAUTJA_HOMEWORLD_DOSSIER_AUDIT_20261103.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 89679,
+        "modifiedAt": "2026-11-03T10:45:43.253710Z",
+        "path": "/Yautja The Long Hunt/YAUTJA_HOMEWORLD_DOSSIER_AUDIT_20261103.zip"
+      },
+      "familyId": "homeworld",
+      "selectedVersionOrSuccessor": "YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip",
+      "status": "HISTORICAL_FAMILY_DELIVERY_NOT_SELECTED_FOR_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "family-successor-documented-specific-archive-not-recompared",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/1",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+          "reportedVerification": "archive bytes compared to eight Git trees"
+        }
+      ],
+      "notes": "Later selected Homeworld source archive and subsequent Git deliveries are documented. This particular historical archive was not unpacked or byte-compared in this pass."
+    },
+    {
+      "archive": "YAUTJA_HOMEWORLD_V162_PROPS_ET_SUIVI.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 11585801,
+        "modifiedAt": "2026-11-03T09:46:40.113293Z",
+        "path": "/Yautja The Long Hunt/YAUTJA_HOMEWORLD_V162_PROPS_ET_SUIVI.zip"
+      },
+      "familyId": "homeworld",
+      "selectedVersionOrSuccessor": "YAUTJA_HOMEWORLD_233_SPRITES_20261103.zip",
+      "status": "HISTORICAL_FAMILY_DELIVERY_NOT_SELECTED_FOR_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "family-successor-documented-specific-archive-not-recompared",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/1",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+          "reportedVerification": "archive bytes compared to eight Git trees"
+        }
+      ],
+      "notes": "Later selected Homeworld source archive and subsequent Git deliveries are documented. This particular historical archive was not unpacked or byte-compared in this pass."
+    },
+    {
+      "archive": "YAUTJA_NECA_AVP_9_PNG.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 21291296,
+        "modifiedAt": "2026-09-20T13:25:55.626223+00:00",
+        "path": "/Yautja The Long Hunt/NECA_Combat_2D_2026_09_20/YAUTJA_NECA_AVP_9_PNG.zip"
+      },
+      "familyId": null,
+      "selectedVersionOrSuccessor": null,
+      "status": "HISTORICAL_METADATA_ONLY_IDENTITY_NOT_RECONCILED",
+      "action": "do-not-reimport",
+      "verificationLevel": "fresh-library-metadata-only",
+      "currentEvidence": [
+        {
+          "path": "production/lost-assets-recovery-20261204/neca-two-archive-reconciliation.json",
+          "kind": "different-archive-name-warning",
+          "fact": "The existing reconciliation names YAUTJA_NECA_03_AVP_9_PNG.zip (21,364,171 bytes), not this 21,291,296-byte archive. No byte identity is inferred between these names."
+        }
+      ],
+      "notes": "No exact archive-specific receipt was identified in the inspected reports. This does not prove a missing asset, a latest version, or a required import. Do not import this historical candidate on its filename alone."
+    },
+    {
+      "archive": "YAUTJA_TOUTES_LES_IMAGES_50_PNG.rar",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 120737193,
+        "modifiedAt": "2026-09-21T16:16:18.781371Z",
+        "path": "/Yautja The Long Hunt/YAUTJA_TOUTES_LES_IMAGES_50_PNG.rar"
+      },
+      "familyId": null,
+      "selectedVersionOrSuccessor": null,
+      "status": "HISTORICAL_METADATA_ONLY_IDENTITY_NOT_RECONCILED",
+      "action": "do-not-reimport",
+      "verificationLevel": "fresh-library-metadata-only",
+      "currentEvidence": [],
+      "notes": "No exact archive-specific receipt was identified in the inspected reports. This does not prove a missing asset, a latest version, or a required import. Do not import this historical candidate on its filename alone."
+    },
+    {
+      "archive": "Yautja_Bible_Concepts_20261203.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 791776,
+        "modifiedAt": "2026-12-03T12:10:01.952999Z",
+        "path": "/Yautja The Long Hunt/Yautja_Bible_Concepts_20261203.zip"
+      },
+      "familyId": "bible-concepts",
+      "selectedVersionOrSuccessor": "Yautja_Bible_Concepts_20261203.zip",
+      "status": "LATER_REPOSITORY_CONTENT_PRESERVED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/30",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "RECONCILED_EXISTING_NEWER_DOCUMENTATION_PRESERVED",
+          "reportedVerification": "all30archive entries reconciled against current docs"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/22",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 30,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "18docs already present:11exact,7newer preserved;5tools superseded;3obsolete transport files;4historical proofs not rerun.No missing canonical document."
+    },
+    {
+      "archive": "Yautja_Galerie_Trophees_128_Sprites_Independants_V1.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 1653788,
+        "modifiedAt": "2026-10-05T07:39:37.523965Z",
+        "path": "/Yautja The Long Hunt/Yautja_Galerie_Trophees_128_Sprites_Independants_V1.zip"
+      },
+      "familyId": "trophy-gallery",
+      "selectedVersionOrSuccessor": "Yautja_Galerie_Trophees_128_Sprites_Independants_V1.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/2",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "EXTRACTED_AND_CONNECTED_SOURCE_REVIEW",
+          "reportedVerification": "all archive image bytes and source metadata"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/18",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 134,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "128 native small PNGs,1,587,595bytes;decor/support only,no trophy ownership or animation granted."
+    },
+    {
+      "archive": "Yautja_Guerres_Clans_V127_Pack_Valide.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 1754822,
+        "modifiedAt": "2026-10-30T18:54:24.118707Z",
+        "path": "/Yautja The Long Hunt/Yautja_Guerres_Clans_V127_Pack_Valide.zip"
+      },
+      "familyId": "clan-war-v127",
+      "selectedVersionOrSuccessor": "Yautja_Guerres_Clans_V127_Pack_Valide.zip",
+      "status": "LATER_REPOSITORY_CONTENT_PRESERVED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/22",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "CURRENT_IMPLEMENTATION_PRESERVED",
+          "reportedVerification": "regenerated source exports;6000IDs matched;field differences recorded"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/17",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 9,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "All6000profileIDs present;WGS84and audit outputs byte-identical.Later climate/scene/AI corrections retained rather than restoring old exported fields."
+    },
+    {
+      "archive": "Yautja_Guerres_de_clans_V120_Pack_1200_variantes.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 1613552,
+        "modifiedAt": "2026-10-30T17:54:53.041867Z",
+        "path": "/Yautja The Long Hunt/Yautja_Guerres_de_clans_V120_Pack_1200_variantes.zip"
+      },
+      "familyId": "clan-war-v120",
+      "selectedVersionOrSuccessor": "Yautja_Guerres_de_clans_V120_Pack_1200_variantes.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/21",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "ALREADY_REPRODUCIBLE_FROM_CURRENT_CODE",
+          "reportedVerification": "regenerated CSV and compared all parsed1200rows/44columns"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/19",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 5,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "1200/1200parsedrows identical;design registry does not represent1200finished levels."
+    },
+    {
+      "archive": "Yautja_PHG_V137_4_Excel_Pack.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 263932,
+        "modifiedAt": "2026-10-31T11:06:03.434811Z",
+        "path": "/Yautja The Long Hunt/Yautja_PHG_V137_4_Excel_Pack.zip"
+      },
+      "familyId": "phg",
+      "selectedVersionOrSuccessor": [
+        "YAUTJA_PHG_78_TEXTURES.zip",
+        "Yautja_V133_Decals_Masks_FINAL.zip",
+        "Yautja_PHG_V137_4_Excel_Pack.zip"
+      ],
+      "status": "LATER_REPOSITORY_CONTENT_PRESERVED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/20",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "ALREADY_PRESENT_WITH_NEWER_REGISTERS",
+          "reportedVerification": "runtime paths,archive image bytes,and later manifest versions"
+        }
+      ],
+      "notes": "78texture paths tracked;9/9V133images exact in HEAD.Current data throughV141preserved;older exported workbooks do not replace newer materials or code."
+    },
+    {
+      "archive": "Yautja_PREY_1719_DLC_v0.6.0.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 158419,
+        "modifiedAt": "2026-10-01T02:42:26.137044Z",
+        "path": "/Yautja The Long Hunt/Yautja_PREY_1719_DLC_v0.6.0.zip"
+      },
+      "familyId": "prey",
+      "selectedVersionOrSuccessor": "Yautja_PREY_1719_DLC_v0.6.0.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/11",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "HANDLED_BY_FILM_INTEGRATION",
+          "reportedVerification": "archive member Git blob comparison"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/6",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 57,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "Original source archive selected;more recent repository bridges/readers preserved.See film source-map/build manifest for final runtime reconciliation."
+    },
+    {
+      "archive": "Yautja_V129_Pack_Complet_24RTS_72Objectifs.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 101698,
+        "modifiedAt": "2026-10-30T20:24:44.924841Z",
+        "path": "/Yautja The Long Hunt/Yautja_V129_Pack_Complet_24RTS_72Objectifs.zip"
+      },
+      "familyId": "clan-war-v129",
+      "selectedVersionOrSuccessor": "Yautja_V129_Pack_Complet_24RTS_72Objectifs.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/23",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "ALREADY_REPRODUCIBLE_FROM_CURRENT_CODE",
+          "reportedVerification": "27regenerated files exact to archive bytes"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/21",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 29,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "24missionJSON+combinedJSON+auditJSON+CSV all byte-identical;spreadsheet is an export,not missing game content."
+    },
+    {
+      "archive": "Yautja_V133_Decals_Masks_FINAL.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 2275169,
+        "modifiedAt": "2026-10-31T08:40:19.452276Z",
+        "path": "/Yautja The Long Hunt/Yautja_V133_Decals_Masks_FINAL.zip"
+      },
+      "familyId": "phg",
+      "selectedVersionOrSuccessor": [
+        "YAUTJA_PHG_78_TEXTURES.zip",
+        "Yautja_V133_Decals_Masks_FINAL.zip",
+        "Yautja_PHG_V137_4_Excel_Pack.zip"
+      ],
+      "status": "LATER_REPOSITORY_CONTENT_PRESERVED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/20",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "ALREADY_PRESENT_WITH_NEWER_REGISTERS",
+          "reportedVerification": "runtime paths,archive image bytes,and later manifest versions"
+        },
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/directArchiveComparisons/20",
+          "kind": "historical-archive-comparison",
+          "membersCompared": 13,
+          "comparisonRerunInThisPass": false
+        }
+      ],
+      "notes": "78texture paths tracked;9/9V133images exact in HEAD.Current data throughV141preserved;older exported workbooks do not replace newer materials or code."
+    },
+    {
+      "archive": "Yautja_Warp_Universe_Lot06_13_PNG_PR116.zip",
+      "metadata": {
+        "source": "Library metadata inspected in this pass",
+        "sizeBytes": 29109466,
+        "modifiedAt": "2026-11-06T04:24:04.117475Z",
+        "path": "/Yautja The Long Hunt/Yautja_Warp_Universe_Lot06_13_PNG_PR116.zip"
+      },
+      "familyId": "warp",
+      "selectedVersionOrSuccessor": "Yautja_Warp_Universe_Lot06_13_PNG_PR116.zip",
+      "status": "REPORTED_INTEGRATED_DO_NOT_REIMPORT",
+      "action": "do-not-reimport",
+      "verificationLevel": "published-receipts-inspected-no-new-archive-byte-comparison",
+      "currentEvidence": [
+        {
+          "path": "production/archive-recovery-20261204/archive-family-coverage.json",
+          "jsonPointer": "/families/25",
+          "kind": "published-family-reconciliation",
+          "reportedStatus": "ALREADY_EXTRACTED_PARTIALLY_CONNECTED",
+          "reportedVerification": "13source GitblobSHA matched current HEAD;later runtime manifests inspected"
+        }
+      ],
+      "notes": "13/13originals tracked;3module candidates reused by later bay.Predators portraits remain review sources;later17candidate lot exists.No new mission completion claimed."
+    }
+  ],
+  "olderVersionsNotReimported": [
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.2.0-candidate.1.zip",
+      "modifiedAt": "2026-09-29T17:39:54.646742Z",
+      "sizeBytes": 42268,
+      "selectedArchive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.3.0-candidate.1.zip",
+      "modifiedAt": "2026-09-29T18:56:03.318649Z",
+      "sizeBytes": 1018722,
+      "selectedArchive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.4.0-candidate.1.zip",
+      "modifiedAt": "2026-09-29T20:08:39.897997Z",
+      "sizeBytes": 1421081,
+      "selectedArchive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.5.0-candidate.1.zip",
+      "modifiedAt": "2026-09-29T21:17:13.038064Z",
+      "sizeBytes": 1884004,
+      "selectedArchive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.6.0-candidate.1.zip",
+      "modifiedAt": "2026-09-29T21:57:37.436083Z",
+      "sizeBytes": 1962653,
+      "selectedArchive": "ALIENS_TANTALUS_DLC_AVPR_WOLF_v0.7.0-candidate.1.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.1.0.zip",
+      "modifiedAt": "2026-09-29T17:41:21.838943Z",
+      "sizeBytes": 197395,
+      "selectedArchive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.5.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.2.0.zip",
+      "modifiedAt": "2026-09-29T19:06:21.590992Z",
+      "sizeBytes": 2231151,
+      "selectedArchive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.5.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.3.0.zip",
+      "modifiedAt": "2026-09-29T20:12:32.317442Z",
+      "sizeBytes": 452060,
+      "selectedArchive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.5.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.4.0.zip",
+      "modifiedAt": "2026-09-29T21:11:47.046146Z",
+      "sizeBytes": 322883,
+      "selectedArchive": "ALIENS_TANTALUS_DLC_AVP_PREDATOR_v0.5.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.1.0.zip",
+      "modifiedAt": "2026-09-29T17:38:04.990052Z",
+      "sizeBytes": 696108,
+      "selectedArchive": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.2.0.zip",
+      "modifiedAt": "2026-09-29T18:40:12.182905Z",
+      "sizeBytes": 57218,
+      "selectedArchive": "PREDATOR_2_JUNGLE_URBAINE_DLC_v0.3.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_HOPPER_DLC_V0_1.zip",
+      "modifiedAt": "2026-09-29T17:37:47.920229Z",
+      "sizeBytes": 1441854,
+      "selectedArchive": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_HOPPER_DLC_V0_2_COMPLET.zip",
+      "modifiedAt": "2026-09-29T18:54:14.177623Z",
+      "sizeBytes": 2216293,
+      "selectedArchive": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_HOPPER_DLC_V0_3_COMPLET.zip",
+      "modifiedAt": "2026-09-29T20:15:15.816433Z",
+      "sizeBytes": 2108601,
+      "selectedArchive": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_HOPPER_DLC_V0_4_COMPLET.zip",
+      "modifiedAt": "2026-09-29T21:14:36.076715Z",
+      "sizeBytes": 4347354,
+      "selectedArchive": "PREDATOR_HOPPER_DLC_V0_5_COMPLET.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_1_0.zip",
+      "modifiedAt": "2026-09-29T17:39:17.218156Z",
+      "sizeBytes": 968950,
+      "selectedArchive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_2_0.zip",
+      "modifiedAt": "2026-09-29T19:02:50.362913Z",
+      "sizeBytes": 3742191,
+      "selectedArchive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_3_0.zip",
+      "modifiedAt": "2026-09-29T20:12:02.832891Z",
+      "sizeBytes": 13859431,
+      "selectedArchive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_4_0.zip",
+      "modifiedAt": "2026-09-29T21:12:02.488375Z",
+      "sizeBytes": 15193737,
+      "selectedArchive": "PREDATOR_KILLER_OF_KILLERS_DLC_V0_5_0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_CUSTOMISATION_LOT02_20261204.zip",
+      "modifiedAt": "2026-12-04T10:29:31.073202Z",
+      "sizeBytes": 115366998,
+      "selectedArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_CUSTOMISATION_LOT03_20261204.zip",
+      "modifiedAt": "2026-12-04T11:05:52.163199Z",
+      "sizeBytes": 144107910,
+      "selectedArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_CUSTOMISATION_LOT04_20261204.zip",
+      "modifiedAt": "2026-12-04T12:23:43.305484Z",
+      "sizeBytes": 190384306,
+      "selectedArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_CUSTOMISATION_LOT05_20261204.zip",
+      "modifiedAt": "2026-12-04T13:00:59.259780Z",
+      "sizeBytes": 240142919,
+      "selectedArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_CUSTOMISATION_LOT06_20261204.zip",
+      "modifiedAt": "2026-12-04T13:39:46.407742Z",
+      "sizeBytes": 276219307,
+      "selectedArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_CUSTOMISATION_SPRITES_20261204.zip",
+      "modifiedAt": "2026-12-04T09:27:14.023137Z",
+      "sizeBytes": 53992491,
+      "selectedArchive": "YAUTJA_CUSTOMISATION_LOT07_20261204.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_DLC_PREDATOR_1987_V0_1.zip",
+      "modifiedAt": "2026-09-29T17:47:23.697134Z",
+      "sizeBytes": 597001,
+      "selectedArchive": "YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_DLC_PREDATOR_1987_V0_2_TRAQUE_TOTALE.zip",
+      "modifiedAt": "2026-09-29T18:40:53.237874Z",
+      "sizeBytes": 592685,
+      "selectedArchive": "YAUTJA_DLC_PREDATOR_1987_V0_3_FILM_JOUABLE.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_DLC_THE_PREDATOR_2018_V0_2_CANDIDATE2.zip",
+      "modifiedAt": "2026-09-29T18:59:15.842218Z",
+      "sizeBytes": 1156492,
+      "selectedArchive": "YAUTJA_DLC_THE_PREDATOR_2018_V0_5_CANDIDATE1.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_DLC_THE_PREDATOR_2018_V0_3_CANDIDATE1.zip",
+      "modifiedAt": "2026-09-29T20:16:12.868603Z",
+      "sizeBytes": 1968766,
+      "selectedArchive": "YAUTJA_DLC_THE_PREDATOR_2018_V0_5_CANDIDATE1.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "YAUTJA_DLC_THE_PREDATOR_2018_V0_4_CANDIDATE1.zip",
+      "modifiedAt": "2026-09-29T21:15:38.655732Z",
+      "sizeBytes": 1886729,
+      "selectedArchive": "YAUTJA_DLC_THE_PREDATOR_2018_V0_5_CANDIDATE1.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "Yautja_PREY_1719_DLC_v0.1.0.zip",
+      "modifiedAt": "2026-09-29T17:42:59.943074Z",
+      "sizeBytes": 1401162,
+      "selectedArchive": "Yautja_PREY_1719_DLC_v0.6.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "Yautja_PREY_1719_DLC_v0.2.0.zip",
+      "modifiedAt": "2026-09-29T19:03:59.169347Z",
+      "sizeBytes": 967714,
+      "selectedArchive": "Yautja_PREY_1719_DLC_v0.6.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "Yautja_PREY_1719_DLC_v0.3.0.zip",
+      "modifiedAt": "2026-09-29T20:18:17.932944Z",
+      "sizeBytes": 99640,
+      "selectedArchive": "Yautja_PREY_1719_DLC_v0.6.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "Yautja_PREY_1719_DLC_v0.4.0.zip",
+      "modifiedAt": "2026-09-29T21:15:56.356125Z",
+      "sizeBytes": 123518,
+      "selectedArchive": "Yautja_PREY_1719_DLC_v0.6.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    },
+    {
+      "archive": "Yautja_PREY_1719_DLC_v0.5.0.zip",
+      "modifiedAt": "2026-09-29T22:05:27.179898Z",
+      "sizeBytes": 146480,
+      "selectedArchive": "Yautja_PREY_1719_DLC_v0.6.0.zip",
+      "status": "OLDER_VERSION_NOT_REIMPORTED",
+      "basis": "Current selected family version is explicitly recorded in the published integration receipts; no historical archive download in this pass."
+    }
+  ],
+  "currentSelectionGuardrails": [
+    {
+      "subject": "Predator 2 / AVP",
+      "evidence": "dlc/INTEGRATION_20261204.md",
+      "fact": "Branch labels v04 and v06 do not prove packages beyond P2 v0.3 and AVP v0.5."
+    },
+    {
+      "subject": "Predators 2010",
+      "evidence": "dlc/CONTINUATION_20261204.md",
+      "fact": "No playable campaign archive identified in the examined deliveries; static character sources are not a campaign."
+    },
+    {
+      "subject": "Customisation",
+      "evidence": "dlc/CONTINUATION_20261205.md",
+      "fact": "14 previously imported clothed body views are historical; LOT11 archived angles, rejected LOT12 Berserker and three rejected V240 attempts must not be reintroduced as preferred content."
+    },
+    {
+      "subject": "Badlands",
+      "evidence": "dlc/INTEGRATION_20261204.md",
+      "fact": "V14 and lot14 are duplicates of already preserved source files; later V15 additions remain selected."
+    },
+    {
+      "subject": "Unproduced redraws",
+      "evidence": "dlc/CONTINUATION_20261205.md",
+      "fact": "Hopper redraw plans do not establish lost image files. Ursa/Grendel source identities remain unresolved in this receipt."
+    }
+  ]
+}

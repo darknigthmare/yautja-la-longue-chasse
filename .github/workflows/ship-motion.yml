@@ -58,12 +58,14 @@ jobs:
           sparse-checkout: |
             /*
             !/*/
+            /public/game/planets/v10/
             /app/
             /scripts/
             /tests/
             /docs/
             /content/the-pit/les-masques-brises/art-index.v1.json
             /content/the-pit/les-masques-brises/extension.v1.json
+            /content/the-pit/les-masques-brises/poses.v209.json
             /desktop/
             /build/
             /.openai/hosting.json
@@ -72,6 +74,11 @@ jobs:
             /public/game/ship-interior/
             /public/game/planet-arrival/
             /public/game/cinematics/batch-01-20261105/
+            /public/game/ships/
+            /public/game/hud/
+            /public/game/vfx/
+            /public/game/interface/
+            /public/game/customisation/biomasks/rig-heads/
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'

@@ -1,0 +1,167 @@
+{
+  "id": "anubis-eye-of-ra-phg",
+  "label": "Anubis — Eye of Ra",
+  "family": "energy-rifle",
+  "character": "Anubis",
+  "binding": "energy-rifle",
+  "source": "production/modular-weapons-20261207/generated/anubis-eye-of-ra-phg.png",
+  "sourceUrls": [
+    "https://forum.predator.illfonic.com/t/patch-notes-3-2-0/36078",
+    "https://forum.predator.illfonic.com/uploads/default/original/3X/3/7/37673eba38c82af9576971c60256e32400f86b5a.jpeg"
+  ],
+  "pivot": {
+    "x": 587,
+    "y": 678
+  },
+  "registration": {
+    "anchor": "hand-grip",
+    "rigPivot": {
+      "x": 218,
+      "y": 229
+    },
+    "longSideRigPx": 130,
+    "rotationDegrees": 0,
+    "status": "working-placement"
+  },
+  "note": "Canon à main reconstitué depuis la vue officielle. Poignée masquée dans la référence et profil exact à valider. Aucun chargeur amovible ni mouvement interne revendiqué ; les découpes suivent les pièces visibles.",
+  "parts": [
+    {
+      "id": "receiver",
+      "label": "Corps et poignée",
+      "pivot": {
+        "x": 587,
+        "y": 678
+      },
+      "region": {
+        "type": "remainder"
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "body",
+      "z": 0
+    },
+    {
+      "id": "energy-lens",
+      "label": "Disque d’énergie Eye of Ra",
+      "parentId": "receiver",
+      "pivot": {
+        "x": 946,
+        "y": 273
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            944,
+            94
+          ],
+          [
+            1039,
+            116
+          ],
+          [
+            1095,
+            174
+          ],
+          [
+            1117,
+            251
+          ],
+          [
+            1108,
+            333
+          ],
+          [
+            1060,
+            405
+          ],
+          [
+            988,
+            447
+          ],
+          [
+            900,
+            453
+          ],
+          [
+            818,
+            415
+          ],
+          [
+            770,
+            348
+          ],
+          [
+            753,
+            269
+          ],
+          [
+            772,
+            190
+          ],
+          [
+            822,
+            128
+          ],
+          [
+            889,
+            104
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "emissive",
+      "z": 2
+    },
+    {
+      "id": "muzzle",
+      "label": "Embout de canon",
+      "parentId": "receiver",
+      "pivot": {
+        "x": 1446,
+        "y": 268
+      },
+      "region": {
+        "type": "polygon",
+        "points": [
+          [
+            1441,
+            153
+          ],
+          [
+            1605,
+            149
+          ],
+          [
+            1605,
+            380
+          ],
+          [
+            1461,
+            380
+          ],
+          [
+            1432,
+            352
+          ],
+          [
+            1434,
+            207
+          ]
+        ]
+      },
+      "joint": {
+        "type": "fixed"
+      },
+      "role": "muzzle",
+      "z": 1
+    }
+  ],
+  "muzzle": {
+    "x": 1586,
+    "y": 266
+  }
+}

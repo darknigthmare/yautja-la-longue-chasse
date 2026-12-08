@@ -9,6 +9,7 @@ import NativePaths from "./native-paths";
 
 const DevTravelSession = lazy(() => import("./session"));
 const IslesDevSession = lazy(() => import("./isles-session"));
+const LoreCoverageInventoryV5 = lazy(() => import("./lore-inventory"));
 
 const CATEGORIES = [
   { id: "all", label: "Tous les lieux" },
@@ -162,6 +163,8 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
           <p className={styles.eyebrow}>ACCÈS DIRECT / LIEUX JOUABLES</p>
           <h1 ref={catalogueHeading} tabIndex={-1}>Choisis ton point d’arrivée.</h1>
           <p className={styles.intro}>Teste les ajouts récents ou explore les vaisseaux, Homeworld et les chasses. Les parcours guidés ouvrent une scène jouable et indiquent les gestes à vérifier.</p>
+          <p className={styles.intro}><Link href="/dev/face-fx" prefetch={false} data-dev-face-fx>Atelier Visage / VFX / SFX Yautja · comparer les mandibules, lentilles et camouflages</Link></p>
+          <p className={styles.intro}><Link href="/dev/vision" prefetch={false} data-dev-vision>Atelier des visions · comparer les sprites, la chaleur et le refroidissement</Link></p>
         </div>
         <aside className={styles.sessionCard}>
           <span className={styles.sessionIcon} aria-hidden="true">↺</span>
@@ -177,6 +180,9 @@ export default function DevTravelClient({ initialDestinationId = null }: { initi
         </div>
         <label className={styles.search}><span>Rechercher un lieu ou un essai</span><input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="Canopée, écurie, M017, marché…" data-dev-search /></label>
       </section>
+      <Suspense fallback={<p className={styles.loading} role="status">Inventaire des éléments connus en préparation…</p>}>
+        <LoreCoverageInventoryV5 />
+      </Suspense>
       <div className={styles.listHeading}><h2>Destinations</h2><span role="status">{visible.length} lieu{visible.length > 1 ? "x" : ""}</span></div>
       <div className={styles.grid}>
         {visible.map(item => <article key={item.id} className={styles.card} data-dev-card={item.id}>

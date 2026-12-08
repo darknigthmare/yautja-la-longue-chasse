@@ -17,7 +17,7 @@ const output=resolve(root,"outputs/clan-war-v152-rts-lock");
 const key="yautja.clan-war.v115.operations.fenced.v2";
 const hunterKey="v152-unrelated-hunter-save";
 const lockName="yautja.clan-war.v115.operations.fenced.v2.write";
-const bundle=await build({absWorkingDir:root,
+const bundle=await build({external:['/game/*'],absWorkingDir:root,
   entryPoints:["tests/browser/clan-war-v151-four-modes.fixture.tsx"],
   bundle:true,platform:"browser",format:"iife",jsx:"automatic",write:false,
   outfile:"v152.js",logLevel:"warning"});

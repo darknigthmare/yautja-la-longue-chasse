@@ -92,3 +92,77 @@ Un Yautja aborde furtivement un cargo ; il vole la base de données des prises p
 - **P3 — Qualité :** assets, sprites modulaires, cinématiques, sound design, contrôles et QA artistique sur sources ; certifier chaque lot individuellement.
 
 **Non acquis :** ni l'intégration runtime, ni l'ensemble des assets, ni la réussite des tests ne sont déclarés par cette fiche.
+
+---
+
+## Avenant de réalisation — abordage V4, PR #270 (7 décembre 2026)
+
+Cette fiche était une **conception détaillée** au moment de sa création.
+Un premier parcours interactif est maintenant développé sur la branche
+`feature/ship-boarding-sabotage-escape-v2-20261207`, mais **la PR reste en
+brouillon**, et cette section n'atteste ni la réussite CI ni une sortie publique.
+
+### Étapes réellement raccordées dans le code
+
+| SYS-19 | Réalisation actuellement présente | Preuve de code / réserve |
+|---|---|---|
+| scan / intercept | Rencontres identifiées et abordage offensif/défensif depuis la route ; combat spatial piloté séparé selon l'entrée | `spaceTravelBoardingV1.ts`, `clanShipSpaceBattleV1.ts` |
+| dock / infiltrate / assault | `HuntCanvas` génère des ponts authentiques au seed de classe, avec accès furtif ou frontal ; l'IA relève ses propres alertes | `ShipBoardingV1.tsx`, `shipBoardingV1.ts` |
+| objectives / endChoice | Objectifs de chasse, honneur préexistant ; décision de laisser, revendiquer, saboter ou se retirer | Pas de propriété de flotte ni de prisonnier inventé |
+| sabotage | Retour à la console des machines/passerelle et interaction maintenue pour armer ; annulation possible **uniquement avant** armement | `shipBoardingResolutionV2.ts` |
+| countdown / escape | Compteur après armement, trois modes, avaries locales (vide, feu, cryogénie), vannes, portes, tourelles, survivants issus du combat aller | Moteur de retour dédié : pas encore la physique complète de `HuntCanvas` |
+| undock | Verrouiller le sas sous interaction, égaliser la pression, puis propulser réellement le vaisseau hors de la distance de sécurité | Le timer continue pendant les deux dernières étapes |
+| blast / debrief | Sorts distincts : détruit, intact, prise déclarée, perte ou retrait ; vignette CSS/SFX provisoire et journal de voyage | Aucune cinématique de franchise certifiée 1:1 |
+| save / resume | Un point V4 pour le contact exact, sauvegardé dès le début du retour, renouvelé périodiquement, restauré depuis la carte | `shipBoardingResumeV4.ts`, `GameClient.tsx`; combat initial non restauré par cette clé |
+
+### Matrice de décisions et conséquences
+
+| Situation | Mécanique attendue | Contrôle ajouté |
+|---|---|---|
+| Chasse gagnée, coque laissée intacte | Retour complet, sas pressurisé, séparation, rapport de coque épargnée | Pas de dégâts de réacteur ni de propriété attribuée |
+| Chasse gagnée, prise revendiquée | Retour complet et déclaration au clan | Le navire reste **non pilotable** tant qu'aucun remorquage/équipage n'est implémenté |
+| Surcharge du réacteur | Se rendre à la console, l'armer, fuir à travers ponts et compartiments dépressurisés | Pas de timer avant armement ; risque de vide + sas + rayon d'explosion |
+| Charges physiques | Même armement, risque d'incendie sur le retour | Temporisation différente, possibilité de confiner le danger |
+| Sabotage différé | Armement plus long, plus de temps de fuite, refroidissement cryogénique endommagé | Pas de destruction reportée avant l'action réelle |
+| Sabotage annulé avant armement | Conserver position et progression, retour avec coque intacte | Pas d'explosion fictive, aucun reroll des gardes |
+| Retraite avant objectif | Retour depuis le **vrai x** de la chasse, sans victoire ni butin supplémentaire | Route et position des survivants reportées du moteur d'aller |
+| Fermeture sans finir le retour | Reprise au bon contact / bon voyage depuis le dernier état écrit | Import owner-bound, refus d'un pont raccourci, abandon explicite possible |
+| Explosion au sas ou avant la distance de sécurité | Échec réel, non crédité en victoire | Le verrouillage et la poussée consomment encore du temps |
+
+### Contrats d'honneur et limites non simulées
+
+Le camouflage n'est **pas** considéré comme déshonorant en soi.
+Aucun trophée n'est octroyé pour repousser à nouveau un combattant
+déjà présent pendant l'aller, ni pour détruire une coque.
+Les captifs, les civils, les passagers, les acolytes et les soutes
+ne doivent pas être présumés sauvés, morts ou récupérés en l'absence
+d'entités de jeu et de reçus physiques. Une prise déclarée n'est pas
+une acquisition effective : il manque ses droits de transfert,
+son équipage, son état mécanique et sa logistique.
+
+### Priorités pour atteindre SYS-19 complet
+
+1. **Moteur physique unifié** : traversée retour dans une vraie instance
+   de `HuntCanvas`, portes et ascenseurs, collisions, IA survivantes,
+   détresses, états de coque et évacuation sans double ennemi.
+2. **Passagers, acolytes et prisonniers** : présence vérifiée à l'aller,
+   regroupement au sas, blessures et choix de départ qui les attend,
+   les abandonne ou tente de les sauver, avec conséquences durables.
+3. **Fret et droits de prise** : objets réellement pris et transportés,
+   inventaire à capacité limitée, remorquage et réception au clan,
+   épave visitable seulement après scène de création authentique.
+4. **Visuels et sons** : sas à pièces animées, équipement du joueur
+   aligné, coursives de classe, réacteur, vannes, équipages et
+   explosion externe multi-étages en pixels validés, référence par
+   référence, sans déclarer 1:1 un blocage CSS.
+5. **QA intégration** : exécuter les tests de `ship-boarding-v1`,
+   `ship-boarding-resolution-v2`, `ship-boarding-journal-v2`,
+   `ship-boarding-resume-v4`, `space-travel-boarding-v1` et
+   `hunt-physical-retreat-v1`, puis parcours PC/manette/mobile,
+   reprise après rechargement et déploiement.
+
+**État de preuve :** les tests déterministes de moteur pur ont déjà été
+exercés sur 300 combinaisons synthétiques, mais **aucune réussite globale
+TypeScript, CI ou navigateur n'est affirmée**. Le suivi le plus précis
+reste `docs/ship-boarding-v2-lifecycle-20261207.md` et
+`production/ship-boarding-v2-20261207/manifest.json`.

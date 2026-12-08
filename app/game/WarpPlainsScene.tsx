@@ -3,6 +3,7 @@
 import { useState, type KeyboardEvent } from "react";
 import type { SaveGame } from "./types";
 import { WarpWalker } from "./WarpCommonSceneR2";
+import { WarpHazardsV207, useWarpRealtimeV207 } from "./WarpRealtimeV207";
 import {
   W04_PLAINS_LIMIT, W04_PLAINS_STOPS, warpPlainsNextStage, type WarpPlainsAction, type WarpPlainsRecord,
 } from "./systems/warpPlainsW04";
@@ -20,11 +21,13 @@ export default function WarpPlainsScene({ record, identity, onAction }: {
   const [at, setAt] = useState<number>(record ? W04_PLAINS_STOPS[record.stage].position : 0);
   const [facing, setFacing] = useState<-1 | 1>(record?.stage === "tracked" ? -1 : 1);
   const [crouched, setCrouched] = useState(false);
+  const realtimeV207 = useWarpRealtimeV207("plains", at, crouched, cell => setAt(cell));
   const stage = warpPlainsNextStage(record?.stage);
   if (!stage) return null;
   const stop = W04_PLAINS_STOPS[stage];
 
   function move(direction: -1 | 1) {
+    if (!realtimeV207.gate(at, at + direction)) return;
     setFacing(direction);
     setAt(position => Math.max(0, Math.min(W04_PLAINS_LIMIT, position + direction)));
   }
@@ -50,7 +53,8 @@ export default function WarpPlainsScene({ record, identity, onAction }: {
       <span className={shared.landmark} style={{ left: positionAt(0), bottom: floor }} data-near={at === 0}>Ancre Warp</span>
       {stage !== "returned" && <span className={shared.landmark} style={{ left: positionAt(stop.position), bottom: floor }}
         data-near={at === stop.position}>{stop.landmark}</span>}
-      <WarpWalker identity={identity}
+      <WarpHazardsV207 sceneKey="plains" limit={W04_PLAINS_LIMIT} inset={10} floor={floor} clock={realtimeV207.clock} alert={realtimeV207.alert} airborne={realtimeV207.airborne} notice={realtimeV207.notice} onJump={realtimeV207.jump} />
+      <WarpWalker airborne={realtimeV207.airborne} identity={identity}
         position={at} facing={facing} limit={W04_PLAINS_LIMIT} floor={floor} inset={10} crouched={crouched} lightLoadout />
     </div>
     <div className={shared.actions} role="group" aria-label="Déplacements et gestes dans les Plaines">

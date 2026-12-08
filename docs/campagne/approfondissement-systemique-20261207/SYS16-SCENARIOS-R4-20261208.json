@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-16",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS16-CHRONOLOGIE-DEPARTS-HERITIERS-R4-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS16-QA-R4-001",
+      "title": "Prévenir avant la commande qui produit réellement une ellipse",
+      "preconditions": [
+        "Identifier une future révision intégrée et les propriétaires natifs de la mission, de la relève et de la chronologie ; R4 ne les implémente pas.",
+        "Préparer un contact accepté, un compagnon recruté affecté par la fenêtre et un personnage encore inconnu.",
+        "Distinguer une hausse de profile.rankId sans changement temporel d’une vraie commande narrative à ellipse."
+      ],
+      "steps": [
+        "Augmenter seulement l’honneur dans une situation autorisée puis consulter le résultat.",
+        "Préparer la mission à ellipse et examiner le préavis avant lancement.",
+        "Différer, accomplir un adieu facultatif puis revenir au même briefing.",
+        "Accepter le plan courant, jouer l’action native et régler seulement après ses preuves et son retour requis."
+      ],
+      "expected": [
+        "La hausse calculée sans saut ne retire personne et n’ouvre pas un préavis artificiel.",
+        "La vraie commande montre les personnes connues concernées et occasions encore ouvertes avant engagement.",
+        "Différer ne ferme aucune fenêtre ; l’adieu garde son reçu et ne remplace pas le consentement.",
+        "Le personnage inconnu n’est pas divulgué comme compagnon perdu ; le décès futur non appris reste caché.",
+        "L’accord ne donne ni certificat de rang ni succès de mission ; seul le règlement natif autorise les effets temporels."
+      ],
+      "invariants": [
+        "Préavis avant engagement",
+        "Rang calculé distinct d’époque",
+        "Connaissance bornée",
+        "Rite et consentement distincts"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-002",
+      "title": "Invalider un accord devenu différent sans punir le temps de lecture",
+      "preconditions": [
+        "Un plan temporel courant dispose d’un consentement lié à campagne, commande, avant/après et identités affectées.",
+        "La révision de correspondance et les engagements sont inspectables.",
+        "Préparer variantes de même plan, autre campagne, autre voyage et personne nouvellement acceptée."
+      ],
+      "steps": [
+        "Attendre dans la boîte de dialogue et modifier uniquement une préférence sonore.",
+        "Tenter le même accord après changement de compagnon, mission, durée ou continuité.",
+        "Tenter la confirmation avec une autre campagne ou un autre identifiant de voyage.",
+        "Afficher les différences et confirmer un nouveau plan admissible."
+      ],
+      "expected": [
+        "Lire longtemps et changer le son ne fabriquent ni nouveau passage d’époque ni invalidation de contenu.",
+        "Le contexte modifié suspend la commande avant ses effets et rend l’ancien accord insuffisant.",
+        "Aucun accord ne s’applique à une autre campagne ou un autre trajet.",
+        "Le nouveau préavis précise la différence ; la confirmation ne rejoue pas les préparations déjà acquises.",
+        "Une version de correspondance inconnue refuse la mutation au lieu de choisir silencieusement une date."
+      ],
+      "invariants": [
+        "Accord ciblé",
+        "Révisions relues",
+        "Aucun temps civil",
+        "Aucune permission permanente"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-003",
+      "title": "Ordonner deux appels partageant une période",
+      "preconditions": [
+        "Une future implémentation de S-V20-001 distingue deux sous-phases avec sources et précédence qualifiées.",
+        "Deux groupes distincts possèdent une disponibilité propre ; seul le premier appel est initialement autorisé.",
+        "La connaissance du joueur est suivie séparément des événements de continuité."
+      ],
+      "steps": [
+        "Confirmer le premier événement et inspecter les deux groupes.",
+        "Rejouer le même reçu et relire le message déjà reçu.",
+        "Rendre recevable le déclencheur du second appel, sans supposer que le joueur a vu son événement extérieur.",
+        "Dans une autre variante, prévoir une grande ellipse qui traverse les deux appels puis interrompre la confirmation.",
+        "Rendre durable le second événement puis perdre seulement sa confirmation ; recharger dans la suspension."
+      ],
+      "expected": [
+        "Le premier appel ferme uniquement sa fenêtre ; le second groupe ne part pas au même instant par partage d’une année.",
+        "Un reçu répété et un message relu n’ajoutent aucun événement ou preuve indépendante.",
+        "Le second appel suit sa précédence ; les détails encore inconnus n’apparaissent pas dans le journal.",
+        "La grande ellipse annonce les pertes cumulées connues et applique ses sous-phases dans l’ordre prévu.",
+        "Une reprise conserve les effets déjà durables et n’accorde ni adieux, équipement ni représentants gratuitement.",
+        "Le rapprochement retrouve le second reçu et rejoint directement son état acquis, sans rejouer le plan ni demander un nouveau consentement pour un effet déjà appliqué."
+      ],
+      "invariants": [
+        "Précédence distincte de date",
+        "Événements uniques",
+        "Départ distinct de décès",
+        "Vérité distincte d’information"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-004",
+      "title": "Conserver un disparu ou un patient avant une fermeture historique",
+      "preconditions": [
+        "Préparer un acteur historique missing puis recovering dans deux variantes, avec lieu connu ou recherche encore ouverte.",
+        "La fenêtre serait fermée par la mission préparée.",
+        "Le traitement et le rapatriement disposent de leurs coûts et reçus natifs."
+      ],
+      "steps": [
+        "Demander le départ chronologique dans chaque variante.",
+        "Différer la mission et jouer le secours ou l’intervention admissible sur les vrais postes.",
+        "Demander un secours concurrent pendant l’intervention et vérifier le refus de cumul ; jouer une interruption médicalement sûre ou confirmer une relève apte, après une consommation déjà engagée, puis reprendre.",
+        "Revenir au briefing avec l’état natif mis à jour et revalider le plan.",
+        "Après acceptation du nouveau préavis, introduire une incapacité nouvelle puis une modification du plan dans deux variantes avant le règlement."
+      ],
+      "expected": [
+        "Le changement incompatible est refusé ; la personne n’est ni effacée, ni tuée, ni guérie par la date.",
+        "Le secours et le traitement restent des opérations locales, avec leurs conditions de présence.",
+        "La reprise ne débite pas une seconde fois une dose déjà engagée ; une nouvelle tentative suit son contrat réel.",
+        "Le praticien reste réservé tant que l’interruption sûre ou la relève n’est pas confirmée ; une priorité nouvelle ne le dédouble pas.",
+        "L’affectation ou la réserve conserve ses droits de retour selon le propriétaire, sans avatar dédoublé.",
+        "Le plan est relu après résolution ; l’ancien consentement ne masque pas une conséquence modifiée.",
+        "Le règlement final relit le contexte : l’incapacité renvoie au blocage, le plan périmé au préavis actualisé ; aucun saut n’est validé avec l’ancien accord."
+      ],
+      "invariants": [
+        "Patient persistant",
+        "Coûts natifs",
+        "Secours distinct d’époque",
+        "Affectation distincte de présence"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-005",
+      "title": "Ne pas fermer une garde ou libérer un porteur par changement d’époque",
+      "preconditions": [
+        "Un acteur concerné par un départ est transporté ou garde un original confié.",
+        "Les propriétaires de position, portage et inventaire possèdent des révisions courantes.",
+        "Un point de dépôt réel ou un destinataire mandaté peut être atteint."
+      ],
+      "steps": [
+        "Tenter de clore le plan temporel avant dépôt ou réception.",
+        "Approcher le point valide et confirmer le dépôt ou la remise.",
+        "Refuser l’écriture de destination puis, dans une variante, perdre seulement son acquittement.",
+        "Reprendre et recalculer la disponibilité du porteur et du bien."
+      ],
+      "expected": [
+        "Clore un préflight ne ferme pas la garde native ; le porteur et son slot restent occupés tant que le lien le demande.",
+        "Une remise valide conserve l’ancre physique et clôt seulement le lien correspondant.",
+        "Si l’effet et le reçu destination sont déjà durables, la source reste réservée jusqu’à rapprochement, sans restitution du même original.",
+        "La chronologie ne fournit aucun transport, mandat ou capacité supplémentaire.",
+        "La fenêtre reste suspendue tant qu’un engagement incompatible n’est pas résolu."
+      ],
+      "invariants": [
+        "Original unique",
+        "Position réelle",
+        "Pas de transaction globale supposée",
+        "Clôture ciblée des liens"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-006",
+      "title": "Distinguer départ, absence, mort et nouvelle reçue",
+      "preconditions": [
+        "Préparer trois acteurs : rappel de clan confirmé, disparition non résolue, mort confirmée dans sa continuité.",
+        "Le joueur ne connaît pas encore l’issue du troisième acteur.",
+        "Un témoin peut transmettre une information identifiée au registre."
+      ],
+      "steps": [
+        "Franchir uniquement la fenêtre de rappel et consulter les dialogues de bord.",
+        "Demander un hommage posthume pour l’acteur seulement disparu.",
+        "Recevoir un témoignage valide sur le destin confirmé puis rendre son auteur indisponible.",
+        "Recharger et consulter les archives et possibilités de recrutement."
+      ],
+      "expected": [
+        "Le rappel retire la présence autorisée sans déclarer une mort jouée.",
+        "La disparition seule n’autorise ni décès certain, ni succession posthume imposée.",
+        "La nouvelle reçue rend disponibles les connaissances qu’elle apporte ; aucune information préalable n’est inventée.",
+        "L’absence ultérieure du témoin ne détruit pas la preuve déjà reçue.",
+        "Une instance morte ne redevient pas recrutable par rechargement, portrait ou autre libellé."
+      ],
+      "invariants": [
+        "Absence non assimilée à mort",
+        "Source qualifiée",
+        "Mémoire reçue conservée",
+        "Aucune résurrection"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-007",
+      "title": "Rencontrer un représentant original sans copier le prédécesseur",
+      "preconditions": [
+        "Un historique possède une mort confirmée et des témoignages reçus.",
+        "Un représentant déjà identifié dans le catalogue applicable a son propre accord et ses propres besoins.",
+        "Un objet original du prédécesseur demeure sous une garde connue."
+      ],
+      "steps": [
+        "Présenter une copie du témoignage puis l’original matériel sans mandat dans deux variantes.",
+        "Jouer la rencontre et accepter ou refuser les conditions de coopération.",
+        "Accomplir une mission propre au représentant avec résultat partiel puis remise de rapport.",
+        "Demander son admission et réouvrir ensuite le même épilogue."
+      ],
+      "expected": [
+        "La copie transmet le même fait ; elle n’est ni deuxième source indépendante ni objet possédé.",
+        "Le représentant n’hérite pas automatiquement d’un contrat, rang, masque, arme ou bonus du mort.",
+        "L’absence de mandat bloque la remise de l’original ; elle n’en blanchit pas la provenance.",
+        "Le nouvel individu conserve son ID, son consentement et sa disponibilité ; sa rencontre ne crée pas une cabine.",
+        "Une issue partielle garde ses questions ouvertes et la relecture ne paie ni ne recrute une seconde fois."
+      ],
+      "invariants": [
+        "Nouvel individu",
+        "Pas de filiation inventée",
+        "Propriété distincte de mémoire",
+        "Règlement unique"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-008",
+      "title": "Garder le legs entre parties dans son contrat V152",
+      "preconditions": [
+        "Un testament natif valide est scellé dans une partie source.",
+        "Préparer un emplacement vide, un emplacement occupé et un legs déjà réclamé dans un domaine inspectable.",
+        "Un représentant PNJ distinct existe aussi dans la campagne courante."
+      ],
+      "steps": [
+        "Tenter la réception dans la même partie puis dans l’emplacement occupé.",
+        "Créer une partie héritière admissible par createHeirCampaignSlot.",
+        "Déplacer l’arme léguée entre archives et port autorisé, puis répéter la réception.",
+        "Parler au représentant PNJ et vérifier ses biens et sa progression."
+      ],
+      "expected": [
+        "Le même propriétaire et l’emplacement occupé sont refusés sans écrasement.",
+        "La partie neuve reçoit seulement les effets autorisés par V152 ; aucun rang rituel n’est octroyé par cette réception.",
+        "L’original de l’arme a un seul lieu ; une réclamation déjà connue n’est pas répétée.",
+        "Le représentant PNJ ne reçoit aucun bonus de création de partie ni copie de l’arme.",
+        "La portée de déduplication reste celle des parties et sauvegardes inspectables, sans prétention de sécurité universelle contre copie externe."
+      ],
+      "invariants": [
+        "Propriétaires distincts",
+        "Emplacement protégé",
+        "Original unique",
+        "PNJ distinct de nouvelle partie"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-009",
+      "title": "Isoler Warp, représentation THE PIT et campagne vivante",
+      "preconditions": [
+        "Une campagne possède un événement temporel confirmé et un personnage devenu indisponible.",
+        "Le même personnage peut être représenté dans une Chronique ou un profil THE PIT admissible.",
+        "Une branche Warp dispose de son propre voyage actif et retour réservé."
+      ],
+      "steps": [
+        "Ouvrir la représentation et jouer ou relire son résultat dans le mode autorisé.",
+        "Visiter une destination plus ancienne puis une destination plus récente dans deux parcours Warp distincts.",
+        "Revenir selon le contrat natif et consulter date, roster et archives de campagne.",
+        "Tenter d’utiliser un reçu de session pour recruter le personnage ou annuler son départ."
+      ],
+      "expected": [
+        "La représentation ne crée pas un deuxième corps vivant dans la campagne.",
+        "L’année de destination ne remplace ni ne fait avancer automatiquement celle de la ligne principale.",
+        "La réservation de retour reste sous le moteur Warp ; les biens et morts de branche conservent leurs droits.",
+        "Le reçu de session ne vaut ni recrutement, ni certificat rituel, ni résurrection.",
+        "Une Réécriture conserve son étiquette et son domaine ; aucune conséquence alternative n’est importée sans contrat explicite."
+      ],
+      "invariants": [
+        "Isolation des modes",
+        "Retour réservé",
+        "Aucune année copiée",
+        "Aucun clonage d’acteur"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-010",
+      "title": "Rapprocher une écriture temporelle incertaine sans double départ",
+      "preconditions": [
+        "Une commande temporelle autorisée est prête à être réglée avec ses effets et son reçu.",
+        "Le stockage peut refuser avant écriture ou réussir avant une panne de confirmation.",
+        "Les acteurs et objets concernés conservent leurs IDs et propriétaires."
+      ],
+      "steps": [
+        "Refuser la première écriture et examiner affichage et source durable.",
+        "Dans une autre variante, rendre durable l’effet avec son reçu puis perdre seulement la confirmation.",
+        "Recharger et rapprocher l’opération selon le writer natif.",
+        "Présenter de nouveau la même commande puis une commande périmée provenant d’un autre contexte."
+      ],
+      "expected": [
+        "Aucun départ accompli n’est affiché après un refus sans effet durable.",
+        "La confirmation manquante ne justifie ni deuxième écriture des effets ni remise des acteurs dans leurs anciens lieux.",
+        "Les reçus acquis sont rapprochés et la commande déjà réglée ne se réarme pas.",
+        "Les consommations et préparations antérieures restent sous leurs propriétaires.",
+        "Le contexte périmé est refusé sans effacement de la sauvegarde récupérable."
+      ],
+      "invariants": [
+        "Effet et reçu communs chez leur propriétaire",
+        "Aucun résultat avant confirmation",
+        "Idempotence située",
+        "Refus conservateur"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-011",
+      "title": "Migrer sans inventer des événements rétrospectifs",
+      "preconditions": [
+        "Préparer une ancienne sauvegarde valide avec preuves Elder/Ancient, une sauvegarde sans extension R4 et une version future inconnue.",
+        "Préparer aussi une source temporelle dont la date exacte reste non confirmée.",
+        "Les propriétaires historiques et leur import natif sont disponibles."
+      ],
+      "steps": [
+        "Charger les sauvegardes anciennes sans nouveau champ puis consulter leurs acquis.",
+        "Proposer une nouvelle commande exigeant une correspondance temporelle absente.",
+        "Présenter la version future et une source marquée à confirmer.",
+        "Exporter puis réimporter les données récupérables par la voie native."
+      ],
+      "expected": [
+        "Les preuves historiques et accès antérieurs restent conservés ; aucune fausse histoire d’adieux, dettes, décès ou recrutement n’est créée.",
+        "Les 80/325 années narratives ne sont pas additionnées automatiquement au calendrier des arrivées.",
+        "La nouvelle conséquence globale non mappée reste indisponible avant engagement ; le rite historique n’est pas effacé.",
+        "Une version future refuse la mutation et garde les données ; une date incertaine ne devient pas officielle.",
+        "Le chargement seul n’exécute pas de transaction de départ historique."
+      ],
+      "invariants": [
+        "Compatibilité sans fabrication",
+        "Sources versionnées",
+        "Aucune addition d’horloges",
+        "Chargement sans effet de monde"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS16-QA-R4-012",
+      "title": "Traverser plusieurs sous-phases avec des domaines de sauvegarde distincts",
+      "preconditions": [
+        "Un plan logique traverse plusieurs événements ordonnés et implique un transfert vers un propriétaire séparé.",
+        "Chaque domaine dispose d’une révision et de reçus propres ; aucune transaction globale n’est supposée.",
+        "Une obligation de garde empêche l’une des étapes tant qu’elle reste non résolue."
+      ],
+      "steps": [
+        "Préparer le plan cumulé et vérifier toutes ses obligations avant engagement.",
+        "Rendre durable une réception puis interrompre l’acquittement source.",
+        "Tenter de poursuivre une sous-phase qui dépend du transfert encore incomplet.",
+        "Rapprocher la réception, clore la source puis reprendre la seule étape restante."
+      ],
+      "expected": [
+        "Le préavis annonce les conséquences connues cumulées sans jouer les actes locaux requis.",
+        "La source garde le bien indisponible après réception non acquittée ; aucun remboursement du bien déjà livré.",
+        "L’étape dépendante reste suspendue et conserve les lieux réels ; les événements indépendants suivent seulement leur contrat explicite.",
+        "La reprise n’annule ni ne rejoue les sous-phases déjà confirmées.",
+        "Le terminal d’un plan ne clôt pas silencieusement les opérations natives encore ouvertes ; leur statut reste visible."
+      ],
+      "invariants": [
+        "Précédences explicites",
+        "Pas d’atomicité inter-stockages inventée",
+        "Garde et réservation conservées",
+        "Reprise de la seule étape restante"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

@@ -14,10 +14,16 @@ Les fonctionnalités de campagne, du mausolée et de THE PIT ont des niveaux de
 complétude différents : un catalogue ou une fiche ne constitue pas une campagne
 jouable. Les validations automatisées ne remplacent pas une partie complète.
 
+[Les Derniers Regards](docs/campagne/derniers-regards/README.md) réunit 40 enquêtes de biomasques dans huit secteurs de campagne. La première piste se trouve dans les Marches de Cendre, sur la Corniche des convoyeurs. Les témoignages recueillis se relisent dans la Chronique du clan.
+
 La [bible du Pit](docs/the-pit/BIBLE_THE_PIT.md) relie le guide commun de combat
 et ses deux extensions aux systèmes existants. Les [manquants du guide](docs/the-pit/TRACEABILITE_GUIDES_20261127.md),
 le [prélude des Masques Brisés](docs/the-pit/MASQUES_BRISES_PRELUDE_V1.md)
 et [l’entraînement de précision](docs/the-pit/PRECISION_V1.md) détaillent leurs parcours et leurs preuves.
+
+Les [bibles V180–V185](docs/customisation-yautja-v185-neca-morphologie.md) et la nouvelle [passe V186 — Wasp, Armored Lost et corps comparés](docs/customisation-yautja-v186-anatomie-qa.md) regroupent **406 fiches de pièces, 19 profils morphologiques, 34 emplacements et 62 URL de référence**. Le [registre source complet](docs/customisation-yautja-v181-source-inventory.csv) distingue 21 modules locaux, 15 études de matières installées, 13 coloris simulés et **357 références dont les sprites spécifiques manquent**. Un mode **facultatif** compare à l'écran les corpulences en redimensionnant légèrement le rig V3 existant, **sans modifier le gameplay ni revendiquer un nouveau sprite 1:1**. Wasp (*Batman: Dead End*) est une figurine licenciée issue d'un fan-film ; Armored Lost est une tenue NECA alternative d'un membre de la Lost Tribe, **pas deux nouvelles races**. Les [19 profils sourcés](docs/customisation-yautja-v185-morphology-profiles.csv), les [260 tâches multi-angles](docs/customisation-yautja-v185-art-angle-backlog.csv) et les [7 parties V186](docs/customisation-yautja-v186-new-parts.csv) détaillent les futurs travaux graphiques. Les **16 ensembles documentaires** précédents restent enregistrables.
+
+La [bible de personnalisation Yautja V180](docs/customisation-yautja-v180-bible.md) décrit les corps et corpulences, les prothèses de survivants, l'atelier sans biomask, les dreadlocks, les armures et la vue de dos. Le [registre V180](docs/customisation-yautja-v180-art-backlog.csv) suit 540 unités **encore à produire ou valider** ; la vue arrière actuelle est un schéma technique, pas une nouvelle plaque fidèle 1:1.
 
 La [PR de fiabilisation V94](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/4)
 et la [correction du catalogue de PNJ](https://github.com/darknigthmare/yautja-la-longue-chasse/pull/3)

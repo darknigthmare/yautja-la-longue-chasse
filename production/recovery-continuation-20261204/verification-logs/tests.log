@@ -1,0 +1,48 @@
+✔ each hunter's legacy migration, writes and clear stay inside that hunter's DLC namespace (5.010472ms)
+✔ host pause and hidden tabs freeze animation time, delayed actions and interval time without a resume jump (2.454852ms)
+✔ pause and hidden tabs release held keys once for both document and window listeners before freezing input (4.35684ms)
+✔ frame cancellation applies within a frame and a paused frame is retained for resume (1.423564ms)
+✔ missing owners and failed persistence cannot advertise a ready or running game (3.03148ms)
+✔ return messages identify the pack and hunter and runtime errors stop further callbacks (1.531653ms)
+✔ all seven latest source players prepare with local scripts, no inline handlers and matching receipts (334.376697ms)
+✔ preparation rejects unsupported event code, path traversal and symlink resources (3.852137ms)
+✔ the three fixed portraits reuse the exact current sources and preserve their existing provenance (21.171267ms)
+✔ prepared readers receive only their own fixed portraits while every KOK animation retains its native bytes (176.674205ms)
+✔ Predator 2 restores all 28 omitted images byte-for-byte, overlays no old engine and retains all 18 V0.3 props (30.061706ms)
+✔ image overlays cannot replace current art, introduce scripts, or follow a symlink (6.997602ms)
+✔ KOK recovers only the 56 selected sources and leaves newer creature, event and UI art authoritative (95.826696ms)
+✔ Predator 2 shows recovered equipment as inventory cards without changing actors or simulation (1.220285ms)
+✔ KOK draws only named enemies with existing art, retaining generic enemies and one shared canonical opponent (1.581626ms)
+✔ KOK uses native six-frame and four-frame bounds, action states, and reduced-motion stills (0.752918ms)
+✔ KOK uses still portraits in cryostasis and resolves the actual delivered room backgrounds (0.750013ms)
+✔ the Back Biter's delivered side view faces its actual opponent on either side (0.658599ms)
+✔ AVP codex shows the complete delivered visual set with original files and provisional-art disclosure (24.337156ms)
+✔ AVP adapter refuses a changed insertion point or a second application and ignores unrelated source (0.581035ms)
+✔ two new lighting studies preserve their selected native outputs and distinct identities (6.585536ms)
+✔ both native photographs remain intact and the existing trophy-room source is reused (11.229308ms)
+✔ lighting sources are selectable decors without body, rig, animation or replacement mappings (5.144847ms)
+✔ the 2760 earlier full records keep their complete values and order beside RTS32 and lighting2 (106.532442ms)
+✔ all five selected native PNGs retain their original bytes, alpha and documented dimensions (10.275354ms)
+✔ the comparison photos are native byte copies, while Puffer108 keeps its existing path (27.845486ms)
+✔ new studies have separate source identities and never supply an NPC or fauna body (26.00574ms)
+✔ earlier selections and historical URL references remain available alongside the new shortcut (73.690627ms)
+✔ V15 connects the two already published original blobs separately from the five new reconstructions (23.08841ms)
+✔ V238 preserves 7 published originals and 25 published crops without new generation (62.164764ms)
+✔ crop records retain their native source, frame identity and producer geometry (60.973592ms)
+✔ 32 independently selectable source records never become NPC bodies or supersede earlier identities (28.295649ms)
+✔ all 2760 earlier records keep their identities, hashes, preferred selections and consumer kinds (6.612075ms)
+✔ known Git blobs and the complete published provenance survive byte for byte (111.18223ms)
+✔ all eight selected reconstructions are native distinct PNGs linked to their actual source bases (28.567018ms)
+✔ all eight poses remain queryable in the source library and cannot become NPC bodies (1.154988ms)
+✔ authored pre-combat scenery stays intact and only its existing after states gain matching appendages (0.357395ms)
+✔ head recoil remains an explicit source pose with its original canvas frame and no invented combat state (0.138604ms)
+✔ production scene renders the matching inactive art only after the existing boss-defeated transition (4325.790515ms)
+✔ receipt distinguishes reconstruction from recovered originals and excludes the discarded attempts (0.274083ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8058.72675

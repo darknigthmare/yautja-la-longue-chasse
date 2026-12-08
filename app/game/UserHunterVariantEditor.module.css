@@ -1,0 +1,42 @@
+.collection { display: grid; gap: .8rem; color: #e6f3ec; min-inline-size: 0; }
+.collection h3, .collection h4 { margin: 0; font-size: .95rem; }
+.control { display: grid; gap: .35rem; font-size: .85rem; }
+.collection :is(select, input) { min-inline-size: 0; inline-size: 100%; min-block-size: 2.6rem; padding: .4rem .55rem; border: 1px solid #6f9484; border-radius: .25rem; background: #102421; color: #e6f3ec; color-scheme: dark; font: inherit; }
+.actions, .views { display: flex; flex-wrap: wrap; gap: .4rem; }
+.collection button { min-block-size: 2.5rem; border: 1px solid #527568; border-radius: .3rem; padding: .4rem .65rem; background: #152b26; color: #d7ecdf; font: inherit; font-size: .8rem; cursor: pointer; }
+.collection button[aria-pressed="true"] { border-color: #b6d588; color: #f0ffe0; background: #304131; }
+.collection button:disabled { opacity: .5; cursor: default; }
+.collection :is(button, input, select, summary):focus-visible { outline: 2px solid #b5ee9b; outline-offset: 3px; }
+.figure { margin: 0; border: 1px solid #40594e; border-radius: .4rem; overflow: hidden; }
+.stage { display: grid; place-items: center; min-block-size: 20rem; padding: .8rem; background: radial-gradient(ellipse at 50% 40%, #2c4038, #0b1713 75%); }
+.stage > img { display: block; inline-size: 100%; block-size: clamp(20rem, 55vh, 30rem); object-fit: contain; }
+.stage p { max-inline-size: 24rem; line-height: 1.5; }
+.stage p button { display: block; margin-block-start: .7rem; }
+.figure figcaption { padding: .6rem .8rem; color: #c4d6c9; font-size: .85rem; }
+.description, .details, .empty { margin: 0; color: #bad1c1; line-height: 1.5; font-size: .85rem; }
+.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .6rem; }
+.part { display: grid; grid-template-columns: 3rem 1fr; gap: .45rem .6rem; align-items: center; border: 1px solid #3c574a; padding: .65rem; background: #0c1a17; border-radius: .3rem; font-size: .8rem; }
+.part > span:first-child { grid-column: 1 / -1; color: #d5e8d9; }
+.part img { inline-size: 3rem; block-size: 3rem; object-fit: contain; }
+.part select { max-inline-size: 100%; font-size: .78rem; }
+.absent { color: #9bab9d; font-size: .7rem; }
+.weapons { border-block-start: 1px solid #40594e; padding-block-start: .7rem; font-size: .85rem; }
+.weapons ul { margin-block: .4rem 0; padding-inline-start: 1.2rem; }
+.details { border-block-start: 1px solid #40594e; padding-block-start: .65rem; }
+.details summary { cursor: pointer; color: #d5e8d9; }
+.details p { margin-block: .5rem; }
+.details a { color: #d3efba; text-underline-offset: .15em; }
+.mountParts { display: grid; gap: .55rem; padding: .7rem; border: 1px solid #40594e; border-radius: .3rem; background: #10211b; }
+.partDownload { display: inline-flex; align-items: center; min-block-size: 2.5rem; padding-inline: .5rem; color: #d3efba; font-size: .8rem; text-underline-offset: .15em; }
+.partDownload:focus-visible { outline: 2px solid #b5ee9b; outline-offset: 3px; }
+.colorTools { display: grid; gap: .55rem; padding: .8rem; border: 1px solid #4d6954; border-radius: .35rem; background: #15241b; }
+.colorTools p { margin: 0; color: #d3e4d1; font-size: .82rem; line-height: 1.5; }
+.colorTools .colorNote { color: #a7bba7; font-size: .76rem; }
+.partColors { grid-column: 1 / -1; min-inline-size: 0; border-block-start: 1px solid #324a3e; padding-block-start: .5rem; }
+.partColors summary { cursor: pointer; color: #cae4bd; line-height: 1.5; }
+.colorRows { display: grid; gap: .45rem; margin-block: .6rem; }
+.colorRow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .5rem; align-items: center; }
+.colorRow label { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.colorRow input[type="color"] { inline-size: 3.4rem; block-size: 2.4rem; min-block-size: 2.4rem; padding: .2rem; cursor: pointer; }
+.colorRow > span { color: #aebfae; font: .75rem ui-monospace, monospace; }
+.colorRow > button { min-block-size: 2rem; padding: .2rem .45rem; font-size: .7rem; }

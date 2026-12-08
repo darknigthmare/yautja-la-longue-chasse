@@ -3,6 +3,8 @@
  * not create a new PHG silhouette, race, physical ability or source-accurate art.
  */
 import type { HunterAppearance, HunterBodyMorphId, HunterHeadStyleId } from "./types.ts";
+import { hunterBuildAllowedV180 } from "./hunterCustomizationV180.ts";
+import { compatibleMorphologyReferenceV185 } from "./hunterMorphologyProfilesV185.ts";
 
 export const HUNTER_BODY_OPTIONS_V178: readonly { id: HunterBodyMorphId; label: string; detail: string }[] = [
   {id:"classic",label:"Classique",detail:"Anatomie Hunter actuellement dessinée"},
@@ -18,11 +20,18 @@ export const HUNTER_HEAD_OPTIONS_V178: readonly { id: HunterHeadStyleId; label: 
   {id:"legacy-clan",label:"Ancienne tête du clan",detail:"Création originale du jeu ; non attribuée à un personnage canonique"},
 ];
 
-/** Keeps current skin, gear and armour while invalidating any PHG morph label. */
+/** Shared by both anatomy editors so the draft already matches the saved anatomy. */
 export function selectHunterBodyV178(appearance: HunterAppearance, bodyMorphId: unknown): HunterAppearance {
   const match = HUNTER_BODY_OPTIONS_V178.find(item => item.id === bodyMorphId);
   if (!match) return appearance;
-  return {...appearance, presetId:"custom", bodyMorphId:match.id, phgBodyReferenceIdV177:undefined};
+  const next: HunterAppearance = { ...appearance, presetId: "custom", bodyMorphId: match.id };
+  // Choosing an installed anatomy is no longer a named PHG selection.
+  delete next.phgBodyReferenceIdV177;
+  next.morphologyProfileIdV185 = compatibleMorphologyReferenceV185(appearance.morphologyProfileIdV185, match.id);
+  if (next.bodyBuildIdV180 && !hunterBuildAllowedV180(match.id, next.bodyBuildIdV180)) {
+    delete next.bodyBuildIdV180;
+  }
+  return next;
 }
 
 /** Heads in the current renderer are composed from exactly two available bases. */

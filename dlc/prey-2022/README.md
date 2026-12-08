@@ -1,5 +1,7 @@
 # PREY — La Chasse de 1719
 
+Ce dossier conserve l’import historique V0.6 et les sources de son raccordement local/PC. L’import initial (#123) était volontairement non activé ; son [README historique](https://github.com/darknigthmare/yautja-la-longue-chasse/blob/843c3e21a7a7f4f7e23facdeff85818a2e623f84/dlc/prey-2022/README.md), blob `ec08ef0c58a80b5aa7e5821196713b65d2469900`, reste la référence de cette étape. Les archives, empreintes et rapports antérieurs gardent leur portée d’origine.
+
 Le DLC propose **22 chapitres avec Naru et Taabe** et **15 avec le Feral Predator**. Le moteur, les objectifs et la progression partent de la V0.6. Le dossier [archives](archives/) rassemble les six ZIP d’origine, de la V0.1 à la V0.6, avec leurs empreintes.
 
 ## Jouer depuis le Mausolée
@@ -8,7 +10,9 @@ Lancer le jeu avec `npm run dev` ou utiliser la version PC préparée par `npm r
 
 À la manette, LT/L2 rappelle le tomahawk. RT/R2 appelle Sarii avec Naru ou active le bouclier avec le Feral. Vue/Select ramène le joueur au piédestal.
 
-Les deux campagnes conservent leurs checkpoints dans la sauvegarde PREY propre au chasseur. Le Mausolée affiche la chronique terminée lorsque les 22 identifiants humains et les 15 identifiants Feral figurent dans cette sauvegarde. Le build web public sur Vercel conserve son périmètre de distribution habituel.
+Les deux campagnes conservent leurs checkpoints dans la sauvegarde PREY propre au chasseur. Le Mausolée affiche la chronique terminée lorsque les 22 identifiants humains et les 15 identifiants Feral figurent dans cette sauvegarde. La préparation écrit uniquement le lecteur et ses ressources dans `public/game/dlc/prey-1719/`, puis publie `installed.json` en dernier (`id: prey-1719`, version `0.6.0`, entrée `index.html`, schéma de sauvegarde `6`). L’hôte ne l’active qu’après lecture de ce descripteur valide, en développement, sur localhost ou avec le protocole PC `yautja:`. Les sources historiques et la copie publique générée restent exclues de Vercel ; la présence des archives ne crée donc aucun bouton jouable sur le site public.
+
+Avant le lancement, le Mausolée doit enregistrer le propriétaire du chasseur, la chronique, la galerie et les coordonnées de retour. Un refus ou une exception d’écriture empêche le démarrage. La suspension de l’hôte gèle la même iframe ; la fermeture du lecteur revient au piédestal, sans transformer une consultation en victoire ni accorder un trophée de campagne.
 
 ## Personnages, animaux et décors
 
@@ -40,6 +44,21 @@ node --test dlc/prey-2022/tools/test-sprites.mjs dlc/prey-2022/tools/qa-scenery.
 python3 dlc/prey-2022/tools/qa-playable.py
 python3 dlc/prey-2022/tools/qa-opening-chapters.py
 ```
+
+### Vérification du raccordement du 3 décembre 2026
+
+La nouvelle recette utilise le vrai composant du Mausolée et les vrais documents du lecteur. Ses prérequis Ancient/aperçu sont synthétiques et isolés. Le mode Next utilise la route locale existante `/visual-qa-v90`, ouverte uniquement par deux flags du processus serveur ; aucune query ou sauvegarde ne peut ouvrir cette route en production.
+
+```sh
+node dlc/prey-2022/tools/prepare-runtime.mjs
+node --experimental-strip-types --test --test-concurrency=1 tests/mausoleum.test.mjs tests/prey-mausoleum.test.mjs tests/mausoleum-dlc-packaging-20261203.test.mjs
+# Sur un serveur Next déjà compilé et démarré avec les deux flags locaux :
+MAUSOLEUM_DLC_QA_URL=http://127.0.0.1:4174/visual-qa-v90 CHROMIUM_EXECUTABLE=/chemin/chromium node scripts/qa-mausoleum-dlc-20261203.mjs
+```
+
+Flags du serveur local : `YAUTJA_LOCAL_VISUAL_QA_V90=1` et `YAUTJA_LOCAL_MAUSOLEUM_DLC_QA_20261203=1`. Sans eux, et toujours sur Vercel, la route reste fermée. Les rapports et captures de cette recette vont dans `outputs/qa-mausoleum-dlc-20261203/` ou le dossier `MAUSOLEUM_DLC_QA_OUTPUT`. Les fichiers générés, leurs tailles et SHA256, le BUILD_ID et les scripts Next servis sont contrôlés séparément. Voir [le protocole complet](../../docs/qa/mausoleum-dlc-integration-20261203.md).
+
+Ces commandes décrivent la vérification à effectuer ; elles ne constituent pas une attestation PASS du composite courant. La validation des 37 chapitres joués intégralement, d’un exécutable Windows et de la fidélité artistique plan par plan reste distincte. Les visuels adaptent le film à la caméra 2D et ne sont pas certifiés 1:1 par cette intégration technique.
 
 ## Sources historiques de la V0.6
 

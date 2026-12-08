@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element -- native historical candidate art loaded exactly. */
 import { useCallback, useMemo, useState, type ComponentProps } from "react";
 import PitCanvas from "./PitCanvas";
+import PitMasksBrokenLesson from "./PitMasksBrokenLesson";
 import {
   advancePitMasksBrokenProgress, parsePitMasksBrokenProgress, persistPitMasksBrokenProgress,
   pitMasksBrokenKey, type PitMasksBrokenStep,
@@ -72,11 +73,18 @@ export default function PitMasksBrokenPrologue({ owner, pit, onClose }: Props) {
         {observed && <p role="status">{observed}</p>}
         {step !== "arrival" && <p data-pit-masks-rack-evidence>Marque de transfert relevée au râtelier.</p>}
         {step === "guard-practised" && <p data-pit-masks-training-evidence>La garde a vu les quatre ripostes. Le relevé peut rejoindre les preuves du dépôt.</p>}
-        <button type="button" disabled={step === "arrival"} data-pit-masks-start-practice
-          onClick={() => setPractice(true)}>Travailler la riposte à la Fosse</button>
+        <div className={styles.practice} data-pit-masks-practice-fighter="jungle-hunter">
+          <h3>Mettre la garde en pratique</h3>
+          <p>Silex montre les gestes dans la cour. À la Fosse, tu commenceras avec Jungle Hunter et pourras choisir un combattant disponible.</p>
+          <p>Bloque l’assaut bas, puis riposte avec une attaque normale. La garde attend quatre ripostes réussies.</p>
+          {step === "arrival" && <p>Relève d’abord les marques du râtelier. La démonstration de Silex est facultative.</p>}
+          <button type="button" disabled={step === "arrival"} data-pit-masks-start-practice
+            onClick={() => setPractice(true)}>Travailler la riposte à la Fosse</button>
+        </div>
         {notice && <p role="status">{notice}</p>}
       </article>
     </div>
+    <PitMasksBrokenLesson />
     <details className={styles.dossier}>
       <summary>Illustrations de repérage</summary>
       <div className={styles.controls} aria-label="Catégorie d’illustrations">

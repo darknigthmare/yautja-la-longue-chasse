@@ -457,7 +457,9 @@ export function safeCheckpointPositions(
     ),
   );
 
-  return desiredPositions.map((desiredX, index) => {
+  const placements: number[] = [];
+  let obstructedIndex = -1;
+  for (const [index, desiredX] of desiredPositions.entries()) {
     const previousDesired = desiredPositions[index - 1];
     const nextDesired = desiredPositions[index + 1];
     const slotMin =
@@ -477,12 +479,36 @@ export function safeCheckpointPositions(
       hazardMargin,
     );
     if (resolved === null) {
-      throw new RangeError(
-        `${blueprint.missionId} checkpoint ${index + 1} has no safe ground slot`,
-      );
+      obstructedIndex = index;
+      break;
     }
-    return resolved;
-  });
+    placements.push(resolved);
+  }
+  // An extended hazard (e.g. the Cryostalker's whiteout spanning the
+  // eastern quarter of the ice corridor) can swallow an entire local slot.
+  // Never place a checkpoint on that hazard or silently discard its relay.
+  // Rebalance *all* relays over the genuinely safe ground instead. This
+  // only runs on otherwise unsatisfiable levels, leaving historical
+  // checkpoint positions and suspended-hunt identities unchanged.
+  if (obstructedIndex < 0) return placements;
+  let alternative: number[] = [];
+  try {
+    alternative = safeObjectiveGroundPositions(
+      blueprint, count, { minX, maxX }, { hazardMargin },
+    );
+  } catch {
+    // Preserve the descriptive original error for completely blocked worlds.
+  }
+  const MIN_RELAY_SEPARATION = 60;
+  if (alternative.length === count &&
+      alternative.every((x, index) =>
+        isSafeGroundX(blueprint, x, hazardMargin) &&
+        (index === 0 || x - alternative[index - 1] >= MIN_RELAY_SEPARATION))) {
+    return alternative;
+  }
+  throw new RangeError(
+    `${blueprint.missionId} checkpoint ${obstructedIndex + 1} has no safe ground slot`,
+  );
 }
 
 const JUNGLE_WORLD_BASE: WorldBlueprint = {
@@ -787,7 +813,7 @@ function hazardBehavior(kind: HazardKind, variant: number): HazardBehavior {
   }
 }
 
-function surfaceBehavior(
+export function surfaceBehavior(
   material: SurfaceMaterial,
 ): Omit<TrackSurface, keyof WorldRect | "id" | "material"> {
   switch (material) {
@@ -1341,6 +1367,25 @@ export function isHazardActive(
   elapsedSeconds: number,
 ): boolean {
   return hazardPhaseAt(hazard, elapsedSeconds) === "active";
+}
+
+const visualHazards = {
+  "ice-cryostalker": "whiteout",
+  "desert-sandmaw": "glass-storm",
+  "ocean-leviathan": "rogue-wave",
+  "fungal-hivemind": "spore-cloud",
+} as const satisfies Partial<Record<MissionId, HazardKind>>;
+
+export type FieldEdgeHazard = typeof visualHazards[keyof typeof visualHazards];
+
+export function fieldEdgeAtPlayer(
+  mission: MissionId, player: WorldRect, maskOn: boolean, hazards: readonly WorldHazard[], elapsed: number,
+): FieldEdgeHazard | null {
+  const regionHazards: Partial<Record<MissionId, FieldEdgeHazard>> = visualHazards;
+  const kind = regionHazards[mission];
+  if (!kind || (kind === "glass-storm" && !maskOn)) return null;
+  return hazards.some(hazard => hazard.kind === kind && rectsOverlap(player, hazard) && isHazardActive(hazard, elapsed))
+    ? kind : null;
 }
 
 export type HazardPhase = "inactive" | "telegraph" | "active";

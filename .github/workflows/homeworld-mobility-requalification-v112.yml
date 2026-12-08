@@ -37,6 +37,7 @@ jobs:
             /scripts/
             /tests/
             /public/**/manifest.json
+            /content/the-pit/les-masques-brises/poses.v209.json
       - name: Select exact shared historical evidence
         id: evidence
         run: |
