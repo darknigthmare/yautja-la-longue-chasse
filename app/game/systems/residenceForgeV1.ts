@@ -1,7 +1,7 @@
-import type { PlayerInventory, SaveGame } from "../types";
+import type { SaveGame } from "../types";
 import {
   houseV149, normalizeResidenceV149, residenceAccessV149,
-  type ResidenceStateV149, type ResidenceContextV149,
+  type ResidenceContextV149,
 } from "./residenceV149";
 import { normalizeHarvestInventoryV112 } from "./harvestInventoryV112";
 import { EXCHANGE_MATERIAL_SPECIES_V147, TROPHY_EXCHANGE_CLANS_V147 } from "./trophyUsagesV147";
