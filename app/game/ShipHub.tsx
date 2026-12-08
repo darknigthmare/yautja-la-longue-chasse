@@ -22,7 +22,8 @@ import type { ShipTrainingReceiverV94 } from "./systems/shipTrainingAcknowledgem
 import { useMenuGamepad } from "./useMenuGamepad";
 import ShipRecoveredGalleryV85 from "./ShipRecoveredGalleryV85";
 import ShipAppearancePanel from "./ShipAppearancePanel";
-import { shipPaintFor, type ShipPaint } from "./systems/shipAppearance";
+import { shipPaintForHullV15, type ShipPaint } from "./systems/shipAppearance";
+import { shipReceiptV161 } from "./systems/shipReceiptV161";
 import ShipOperationsPanelV85, { type ShipOperationPresentationV85 } from "./ShipOperationsPanelV85";
 import DialogueBibleReaderV85, { type DialogueBibleSourceV85 } from "./DialogueBibleReaderV85";
 import {
@@ -1094,7 +1095,10 @@ export default function ShipHub({
               <ShipAppearancePanel
                 key={save.createdAt + ":" + progression.selectedShipId}
                 shipId={progression.selectedShipId}
-                savedPaint={shipPaintFor(save.shipAppearance, progression.selectedShipId)}
+                savedPaint={shipPaintForHullV15(save.shipAppearance, progression.selectedShipId,
+                  shipReceiptV161(save).receipt?.shipId === progression.selectedShipId
+                    ? shipReceiptV161(save).receipt?.instanceId : null)}
+                physicallyOwned={shipReceiptV161(save).receipt?.shipId === progression.selectedShipId}
                 disabled={suspended || !sidecarReady || !recoveryReady || lockShipSelection || trainingSession !== null || shipInspectionActive}
                 onApply={(expected, draft) => onShipAppearanceChange(progression.selectedShipId, expected, draft)}
               />
