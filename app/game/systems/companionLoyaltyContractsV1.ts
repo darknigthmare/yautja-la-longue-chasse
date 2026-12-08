@@ -1,3 +1,4 @@
+import { ADDITIONAL_HERO_LOYALTY_CONTRACTS_V20 } from './additionalCanonicalHeroesV20';
 import type { MissionId } from "../types";
 
 /** V1: six real *campaign field encounters* per recruited original ally.
@@ -2988,7 +2989,8 @@ export const COMPANION_LOYALTY_CONTRACTS_V1 = [
         ]
       }
     ]
-  }
+  },
+  ...ADDITIONAL_HERO_LOYALTY_CONTRACTS_V20,
 ] as const;
 export type LoyalPilotIdV1 = typeof COMPANION_LOYALTY_CONTRACTS_V1[number]["id"];
 export const companionLoyaltyContractV1 = (id: unknown) =>
