@@ -88,19 +88,31 @@ test("real reverse-travel reaches shuttle under the clock, with no free ship cap
   assert.deepEqual(tick(s).state, s, "finished escape cannot be replayed for another claim");
 });
 
-test("ignoring overload or suffering enough shipboard damage is a loss, not an evacuation success", () => {
+test("guard death and timer expiry are different valid failures, never successful escape", () => {
   let s = arm(escape.createShipEscapeV9(sample, "assaut"));
   for (let i = 0; i < 9000 && s.status === "running"; i++)
     s = tick(s, { move: 0 }).state;
-  assert.equal(s.status, "expired");
-  assert.equal(s.secondsLeft, 0);
+  // A hunter idling in a hostile engine room can die from real guard damage
+  // before the overload clock reaches zero. That is not a timer bug.
+  assert.equal(s.status, "killed");
+  assert.equal(s.health, 0);
+  assert(s.secondsLeft > 0);
+  assert.deepEqual(tick(s).state, s, "death cannot be replayed");
+
+  // Test the independent clock boundary without disabling real guard AI or
+  // inventing a captured ship: a valid running fixture just before the blast.
+  const imminent = { ...arm(escape.createShipEscapeV9(sample, "furtif")),
+    secondsLeft: 1 / 120, health: 100 };
+  const expired = tick(imminent, { move: 0 }, 1 / 60).state;
+  assert.equal(expired.status, "expired");
+  assert.equal(expired.secondsLeft, 0);
   assert.equal(escape.validateShipEscapeResultV9({
-    approach: "assaut", fate: "lost-in-blast", secondsLeft: 0, alarmCount: s.alarmCount,
+    approach: "furtif", fate: "lost-in-blast", secondsLeft: 0, alarmCount: expired.alarmCount,
   }), true);
   assert.equal(escape.validateShipEscapeResultV9({
-    approach: "assaut", fate: "destroyed", secondsLeft: 0, alarmCount: s.alarmCount,
+    approach: "furtif", fate: "destroyed", secondsLeft: 0, alarmCount: expired.alarmCount,
   }), false);
-  assert.deepEqual(tick(s).state, s);
+  assert.deepEqual(tick(expired).state, expired, "expired escape cannot be replayed");
 });
 
 test("stealth vs open assault changes real enemy waves, alerts and escape conditions", () => {
