@@ -7,6 +7,7 @@ import {
 } from "../game/systems/loreCoverageAuditV5";
 import { loreCandidateStatsV5 } from "../game/systems/loreCandidateStatsV5";
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1 } from "../game/systems/knownYoungBloodCompanionsV1";
+import { ALL_HEROES_SOURCE_COVERAGE_V20, HERO_COVERAGE_SUMMARY_V20 } from "../game/systems/additionalCanonicalHeroesV20";
 import { HISTORICAL_LEGACY_DIALOGUES_V1 } from '../game/systems/historicalLegacyConnectionsV1';
 import { KNOWN_HUNTER_MODULAR_ART_V1, KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1 } from "../game/systems/knownYoungBloodModularArtV1";
 import { HUNTER_ARCHETYPE_DESIGNS_V5, HUNTER_ARCHETYPE_COUNTS_V5 } from "../game/systems/hunterArchetypeDesignV5";
@@ -83,11 +84,32 @@ export default function LoreCoverageInventoryV5() {
             </article>)}
           </div>
         </details>
+        <details className={styles.statDetails} data-dev-all-hero-coverage-v20>
+          <summary>Couverture des héros de la franchise · {HERO_COVERAGE_SUMMARY_V20.sourceCharacters} identités ou rôles sourcés,
+            {" "}{HERO_COVERAGE_SUMMARY_V20.addedHistoricalActors} héros temporels ajoutés,
+            {" "}{HERO_COVERAGE_SUMMARY_V20.addedIndependentHeirs} héritiers originaux ajoutés</summary>
+          <p>Films, histoires animées, jeux, comics et figurines restent des continuités séparées.
+            Un rôle Enforcer ou une apparence NECA ne devient pas automatiquement un nouvel individu.
+            La date d'édition d'un film/jeu n'est pas forcément l'année de son histoire :
+            Wolf meurt en 2004 malgré un film sorti en 2007 ; Prey est en 1719, Killer of Killers
+            comprend 841, 1609 et 1942, Badlands n'a pas d'année exacte attestée.</p>
+          <div className={styles.archetypes}>{ALL_HEROES_SOURCE_COVERAGE_V20.map(item=><article key={item.presetId}
+            data-dev-hero-coverage={item.presetId}>
+            <strong>{item.character}</strong>
+            <small>{item.source} · {item.medium} · {item.storyYear??"époque non établie"}</small>
+            <small>État : {item.fate} · intégration : {item.plan} · source catalogue {item.rosterId??"non vérifiée"}</small>
+            <p>{item.notes}</p>
+            {item.successorId&&<p>Successeur lié/proposé : {item.successorId}.
+              Les IDs `design-only` n'ont pas encore de contrat jouable, et aucun lien de sang officiel n'est affirmé.</p>}
+          </article>)}</div>
+        </details>
         <details className={styles.statDetails} data-dev-known-young-blood-v8>
           <summary>Acolytes connus et héritiers · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} dossiers recrutables sous conditions, {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length*6} chasses personnelles</summary>
-          <p>Les cinq chasseurs morts des films (Jungle Hunter, City Hunter, Scar, Celtic et Chopper) restent morts : leurs représentants sont des personnages originaux.
-            Les personnages vivants Exalted et Dark n'acceptent qu'une rencontre alternative explicitement non canonique, avec rang et autonomie propres.
-            Aucune nouvelle sprite fidèle 1:1 ni arme célèbre n'est déclarée intégrée par ces fiches.</p>
+          <p>Les chasseurs morts de 1987, 1997, 2004, 2010 et 2018 conservent leur destin ;
+            les nouveaux porteurs de mémoire sont des personnages distincts. Les Super Predators et Upgrade
+            sont des antagonistes accessibles seulement par trêve alternative Bad Blood.
+            Exalted et Dark sont des invités de branches alternatives. Aucun nouveau sprite 1:1 ni arme signature
+            n'est automatiquement produit par ces fiches.</p>
           <div className={styles.archetypes}>
             {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(candidate=><article key={candidate.id} data-dev-acolyte-known={candidate.id}>
               <strong>{candidate.name}</strong>
