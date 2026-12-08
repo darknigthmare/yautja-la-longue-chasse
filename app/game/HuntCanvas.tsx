@@ -12673,6 +12673,11 @@ export default function HuntCanvas({
     }
     return stats;
   });
+  const preflightFieldRecordsV26 = loyaltyCombatV26
+    ? loyaltyCombatV26.proof==="companion-residence-field-receipts"
+      ? loyaltyCombatV26.fieldRecords ?? []
+      : []
+    : companionMasteryV22 ?? [];
   const [frozenCompanionWardrobesV21] = useState<CompanionWardrobeRecordV21[]>(() =>
     (companionWardrobesV21 ?? []).filter(record =>
       isOriginalYautjaWardrobeEligibleV21(record.id) &&
@@ -12680,7 +12685,7 @@ export default function HuntCanvas({
       .map(record => ({ id: record.id, style: { ...record.style } })));
   const [frozenMasteryCombatV22] = useState<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>(() => {
     const effects: Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>> = {};
-    for (const record of companionMasteryV22 ?? []) {
+    for (const record of preflightFieldRecordsV26) {
       if (isCompanionMasteryEligibleV22(record.id))
         effects[record.id] = companionMasteryCombatV22(record);
     }
@@ -12688,7 +12693,7 @@ export default function HuntCanvas({
   });
   const [frozenMasteryLevelsV22] = useState<Partial<Record<ExpeditionMemberId, CompanionMasterySnapshotV22>>>(() => {
     const snapshots: Partial<Record<ExpeditionMemberId, CompanionMasterySnapshotV22>> = {};
-    for (const record of companionMasteryV22 ?? []) {
+    for (const record of preflightFieldRecordsV26) {
       if (isCompanionMasteryEligibleV22(record.id))
         snapshots[record.id] = companionMasterySnapshotV22(record.id, record);
     }
