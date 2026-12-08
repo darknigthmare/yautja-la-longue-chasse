@@ -252,3 +252,55 @@ test("V26 uses a single trusted GameClient projection and freezes both tracks at
   assert.ok(!game.includes("loyaltyPledgedIds={activeMissionSave.companionResidence?.loyalty"),
     "no raw status filter should bypass the mission-bound verified projection");
 });
+
+
+test("V26 resumed mission uses its own live lease; a stale mission cannot borrow the earned bonus",()=>{
+  let save=ready();
+  const firstTwo=loyalty.companionLoyaltyContractV1(ID).chapters.slice(0,2);
+  for(const chapter of firstTwo){
+    save=loyaltyHunt(save,chapter);
+    const chosen=chapter.choiceOptions.find(option=>option.accepted && option.ending===null)??chapter.choiceOptions[0];
+    save=perform(save,{type:"loyalty-respond",id:ID,choiceId:chosen.id});
+  }
+  assert.equal(measured(save).members[0]?.damageCandidate,1);
+  const missionId="ice-cryostalker";
+  const encounterRun=save.missionProgress[missionId].attempts;
+  const bound=residence.bindCompanionResidenceMission(save,{
+    ownerCreatedAt:OWNER,missionId,encounterRun,shipId:SHIP,insertion:PLAN,
+  });
+  assert.equal(bound.accepted,true,bound.message);
+  assert.equal(bound.changed,true,"new field lease must be recorded for this squad");
+  const active={...save,companionResidence:bound.state};
+  assert.equal(residence.inspectCompanionResidence(active.companionResidence,OWNER).status,"valid");
+  assert.equal(bridge.verifiedLoyaltyCombatForHuntV26(active,PLAN,SHIP,{missionId,encounterRun})
+    .members[0]?.damageCandidate,1,
+    "resuming this exact mission retains its earned mastery");
+  assert.equal(bridge.verifiedLoyaltyCombatForHuntV26(active,PLAN,SHIP,
+    {missionId:"jungle-vey",encounterRun:active.missionProgress["jungle-vey"].attempts}).members.length,0,
+    "a different mission cannot steal the live deployment");
+  assert.equal(bridge.verifiedLoyaltyCombatForHuntV26(active,PLAN,SHIP).members.length,0,
+    "an active deployment without matching mission evidence is withheld");
+});
+
+test("V26 invalid, duplicated or future-version loyalty receipts cannot create a pledge or combat candidate",()=>{
+  let save=ready();
+  for(const chapter of loyalty.companionLoyaltyContractV1(ID).chapters){
+    save=loyaltyHunt(save,chapter);
+    const selected=chapter.choiceOptions.find(option=>option.accepted&&
+      (chapter.chapter===6?option.ending==="pledged":option.ending===null))??chapter.choiceOptions[0];
+    save=perform(save,{type:"loyalty-respond",id:ID,choiceId:selected.id});
+  }
+  const duplicated=clone(save);
+  duplicated.companionResidence.loyalty[0].receipts[1]=
+    {...duplicated.companionResidence.loyalty[0].receipts[0]};
+  assert.equal(measured(duplicated).members.length,0,
+    "serializing copied proofs does not validate repeated hunt receipts");
+  const futuristic=clone(save);
+  futuristic.companionResidence.version=999;
+  assert.equal(measured(futuristic).members.length,0,
+    "future saves fail closed and remain untouched");
+  const wrongPledge=clone(save);
+  wrongPledge.companionResidence.loyalty[0].status="pledged";
+  wrongPledge.companionResidence.loyalty[0].lastChoiceId="independent";
+  assert.equal(measured(wrongPledge).members.length,0);
+});
