@@ -8,6 +8,10 @@ on:
       - 'app/game/ConservationPanelV112.tsx'
       - 'app/game/systems/residenceForgeV1.ts'
       - 'app/game/systems/houndHarnessForgeV18.ts'
+      - 'app/game/systems/mountSaddleForgeV19.ts'
+      - 'app/game/systems/mobility/mountsV153.ts'
+      - 'app/game/MobilityMountsV153.tsx'
+      - 'app/game/MobilityGarage.tsx'
       - 'app/game/systems/huntingHoundsV147.ts'
       - 'app/game/HoundKennelPanelV147.tsx'
       - 'app/game/HomeworldHub.tsx'
@@ -16,6 +20,7 @@ on:
       - 'tests/field-tool-forge-v1.test.mjs'
       - 'tests/residence-forge-v1.test.mjs'
       - 'tests/hound-harness-forge-v18.test.mjs'
+      - 'tests/mount-saddle-forge-v19.test.mjs'
       - 'tests/harvest-inventory-v112.test.mjs'
       - 'tests/trophy-usages-v147.test.mjs'
       - '.github/workflows/forge-crafting-v1.yml'
@@ -26,6 +31,10 @@ on:
       - 'app/game/ConservationPanelV112.tsx'
       - 'app/game/systems/residenceForgeV1.ts'
       - 'app/game/systems/houndHarnessForgeV18.ts'
+      - 'app/game/systems/mountSaddleForgeV19.ts'
+      - 'app/game/systems/mobility/mountsV153.ts'
+      - 'app/game/MobilityMountsV153.tsx'
+      - 'app/game/MobilityGarage.tsx'
       - 'app/game/systems/huntingHoundsV147.ts'
       - 'app/game/HoundKennelPanelV147.tsx'
       - 'app/game/HomeworldHub.tsx'
@@ -34,6 +43,7 @@ on:
       - 'tests/field-tool-forge-v1.test.mjs'
       - 'tests/residence-forge-v1.test.mjs'
       - 'tests/hound-harness-forge-v18.test.mjs'
+      - 'tests/mount-saddle-forge-v19.test.mjs'
       - '.github/workflows/forge-crafting-v1.yml'
   workflow_dispatch:
 
@@ -87,6 +97,7 @@ jobs:
           tests/field-tool-forge-v1.test.mjs
           tests/residence-forge-v1.test.mjs
           tests/hound-harness-forge-v18.test.mjs
+          tests/mount-saddle-forge-v19.test.mjs
           tests/trophy-usages-v147.test.mjs
           tests/harvest-inventory-v112.test.mjs
           tests/mobility-forge-cooling-v1.test.mjs
@@ -96,7 +107,9 @@ jobs:
           app/game/systems/fieldToolForgeV1.ts
           app/game/systems/residenceForgeV1.ts
           app/game/systems/houndHarnessForgeV18.ts
+          app/game/systems/mountSaddleForgeV19.ts
           app/game/ConservationPanelV112.tsx
+          app/game/MobilityMountsV153.tsx
           app/game/HoundKennelPanelV147.tsx
           app/game/ResidencePanelV149.tsx
 
