@@ -3,6 +3,10 @@ import type { MissionDefinition } from "../types";
 import type { HuntTerrainPrimitiveV1 } from "./huntCustomLevelV1";
 import { shipPressureNetworkV8, shipPressureAtWorldX_V8 } from "./shipPressureNetworkV8";
 import { shipEscapeCrewContactsV10 } from "./shipEscapeCrewV10";
+import {
+  createShipEscapeCloakV14, stepShipEscapeCloakV14,
+  shipEscapeCloakDetectionFactorV14, type ShipEscapeCloakStateV14,
+} from "./shipEscapeCloakV14";
 import { shipEscapeGuardCanSeeV13 } from "./shipEscapeBulkheadVisionV13";
 import { boardingTerrainContinuityV12 } from "./shipBoardingContinuityV12";
 import {
@@ -34,7 +38,7 @@ export interface ShipEscapeGateV9 {
   /** A shut emergency bulkhead needs a deliberate override. */
   overrideSeconds: number;
 }
-export interface ShipEscapeStateV9 extends ShipEscapeDeckStateV11 {
+export interface ShipEscapeStateV9 extends ShipEscapeDeckStateV11, ShipEscapeCloakStateV14 {
   /** Intact withdrawal uses the SAME colliding ship route, without reactor bomb. */
   mode: ShipReturnModeV10;
   status: "arming" | "running" | "escaped" | "expired" | "killed";
@@ -67,6 +71,8 @@ export interface ShipEscapeInputV9 {
   interact: boolean;
   /** Crouching is quieter and safer against guards, but slower. */
   crouch?: boolean;
+  /** Wrist camouflage input; rising edge toggles, not every rendered frame. */
+  cloak?: boolean;
 }
 export interface ShipEscapeFrameV9 {
   state: ShipEscapeStateV9;
@@ -123,6 +129,7 @@ export function createShipEscapeV9(
     (mode==="sabotage"?deckLiftsV11.length*10:0));
   const handoff=boardingTerrainContinuityV12(plan,terrain,mode,initialTerrainV12);
   return {
+    ...createShipEscapeCloakV14(),
     ...startShipEscapeDeckV11(deckLiftsV11),
     mode,
     status:mode==="intact"?"running":"arming",approach,x:start,startingX:start,
@@ -164,16 +171,19 @@ export function stepShipEscapeV9(
   if(!finite(deltaSeconds)||deltaSeconds<0||deltaSeconds>.25||
       !finite(input.move)||typeof input.sprint!=="boolean"||
       typeof input.interact!=="boolean"||
-      (input.crouch!==undefined&&typeof input.crouch!=="boolean"))
+      (input.crouch!==undefined&&typeof input.crouch!=="boolean")||
+      (input.cloak!==undefined&&typeof input.cloak!=="boolean"))
     return deny("Commandes de navigation invalides.");
   const dt=Math.min(MAX_DT,deltaSeconds);
   if(dt<=0)return deny(null);
+  const cloakFrame=stepShipEscapeCloakV14(previous,input.cloak??false,dt,
+    input.sprint&&Math.abs(input.move)>.1);
   if(previous.status==="arming"){
     const required=previous.approach==="furtif"?2.8:1.9;
     const armingSeconds=input.interact?Math.min(required,previous.armingSeconds+dt):0;
     const armed=armingSeconds>=required;
     const alarm=armed?Math.min(100,previous.alarm+(previous.approach==="assaut"?14:4)):previous.alarm;
-    const state:ShipEscapeStateV9={...previous,
+    const state:ShipEscapeStateV9={...previous,...cloakFrame.state,
       status:armed?"running":"arming",
       armingSeconds,elapsed:previous.elapsed+dt,
       alarm,
@@ -206,7 +216,10 @@ export function stepShipEscapeV9(
     Math.abs(entry.x-x)<=75)??null;
   let overrideSeconds=0,activeGateId:string|null=null;
   const openedGateIds=[...previous.openedGateIds];
-  let warning:string|null=null;
+  let warning:string|null=cloakFrame.event==="activated"?"Camouflage optique activé."
+    :cloakFrame.event==="deactivated"?"Camouflage optique désactivé."
+    :cloakFrame.event==="depleted"?"Cellule optique épuisée : camouflage interrompu."
+    :null;
   let alarm=previous.alarm;
   if(gate&&input.interact&&Math.abs(gate.x-x)<=75){
     activeGateId=gate.id;
@@ -265,7 +278,10 @@ export function stepShipEscapeV9(
   const guards=liftV11.riding?[]:shipEscapeCrewContactsV10(plan,elapsed,previous.approach,alarm);
   const detected=guards.filter(guard=>shipEscapeGuardCanSeeV13(
     plan,openedGateIds,guard.x,x,
-    crouch?guard.crouchDetectionRange:guard.detectionRange,
+    (crouch?guard.crouchDetectionRange:guard.detectionRange)*
+    shipEscapeCloakDetectionFactorV14(
+      guard.doctrine,cloakFrame.state.cloakedV14,canSprint,crouch,
+    ),
   ));
   const nearbyGuards=detected.length;
   // Marines suppress farther away; synth drones retain infrared acquisition;
@@ -279,7 +295,10 @@ export function stepShipEscapeV9(
   const alarmCount=previous.alarmCount+(previous.alarm<75&&alarm>=75?1:0);
   const guardsHarming=guards.filter(guard=>shipEscapeGuardCanSeeV13(
     plan,openedGateIds,guard.x,x,
-    guard.attackRange*(crouch && alarm < 75 ? 0.65 : 1),
+    guard.attackRange*(crouch && alarm < 75 ? 0.65 : 1)*
+    shipEscapeCloakDetectionFactorV14(
+      guard.doctrine,cloakFrame.state.cloakedV14,canSprint,crouch,
+    ),
   ));
   let damage=guardsHarming.reduce((total,guard)=>
     total+guard.damagePerSecond,0)*(alarm>=75?1.5:1)*dt;
@@ -300,7 +319,7 @@ export function stepShipEscapeV9(
     previous.mode==="sabotage"&&secondsLeft<=0?"expired":
     x<=previous.shuttleX+1?"escaped":"running";
   const state:ShipEscapeStateV9={
-    ...previous,...liftV11.state,status,x,elapsed,secondsLeft,health,stamina,
+    ...previous,...liftV11.state,...cloakFrame.state,status,x,elapsed,secondsLeft,health,stamina,
     alarm,alarmCount,openedGateIds,activeGateId,overrideSeconds,
     activeRepairIdV10,repairSecondsV10,sealedLeakTimesV10,
     pressurePercentV10:Math.min(
