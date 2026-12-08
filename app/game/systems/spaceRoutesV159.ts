@@ -591,6 +591,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
 
   if (action.kind === 'engage' || action.kind === 'w3-authorize' || action.kind === 'w3-engage') {
     if (!context.ship.owned || !context.ship.shipId) return deny(context.ship.reason ?? 'Aucun vaisseau personnel possédé.');
+    if (hull?.integrityPercent === 0)
+      return deny('Coque détruite ou immobilisée : impossible de réserver une nouvelle route. Une récupération ou réparation réelle est nécessaire.');
     if (state.trip) return deny('Un voyage est déjà engagé : il doit arriver avant d’en commencer un autre.');
     if (state.tripSequence >= 10_000) return deny('Carnet de voyage arrivé à sa limite.');
     const entry = spaceRouteV159(action.routeId);
