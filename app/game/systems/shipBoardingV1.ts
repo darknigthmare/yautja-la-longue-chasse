@@ -66,6 +66,9 @@ export interface ShipBoardingResultV1 {
   boardingCrewWitnessV6?: MissionResult["boardingCrewWitnessV6"];
   /** Actual return result; campaign roster is updated transactionally by the owner. */
   boardingCrewOutcomeV6?: import("./huntInsertion").HuntInsertionOutcome;
+  /** V10: witnessed original captive(s), never read from a trophy label. */
+  boardingCaptivesWitnessV10?: import("./shipBoardingCaptivesV10").BoardingCaptiveWitnessV10;
+  boardingCaptivesOutcomeV10?: import("./shipBoardingCaptivesV10").BoardingCaptivesOutcomeV10;
 }
 
 export interface ShipBoardingRequestV1 {
@@ -579,6 +582,12 @@ export function shipBoardingOutcomeV1(
   const exitPosition = x && Number.isFinite(x.x) && Number.isFinite(x.worldWidth) &&
     x.worldWidth > 0 && x.x >= 0 && x.x <= x.worldWidth
     ? { exitPositionV3: { x: x.x, worldWidth: x.worldWidth } } : {};
+  const captives=missionResult?.boardingCaptivesWitnessV10;
+  const captiveEvidence=captives?.version===1 &&
+    Array.isArray(captives.actors) && captives.actors.length<=3 &&
+    captives.actors.every(a=>a.origin==="project-original" &&
+      typeof a.id==="string" && Number.isFinite(a.x) && Number.isFinite(a.y))
+    ? {boardingCaptivesWitnessV10:captives} : {};
   const crew = missionResult?.boardingCrewWitnessV6;
   const boardingCrew = crew && crew.plan.team === "triad" &&
     Array.isArray(crew.members) && crew.members.length === 2 &&
@@ -599,8 +608,8 @@ export function shipBoardingOutcomeV1(
       Number.isFinite(enemy.health) && Number.isFinite(enemy.maxHealth) &&
       enemy.maxHealth > 0 && enemy.health > 0 && enemy.health <= enemy.maxHealth &&
       Number.isFinite(enemy.damage) && enemy.damage >= 0).slice(0, 30) } : {};
-  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts, ...vitals, ...survivors, ...exitPosition, ...boardingCrew };
-  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts, ...vitals, ...survivors, ...exitPosition, ...boardingCrew };
+  if (direction === "defence") return { outcome: success ? "repelled" : "lost", dishonour, ...alerts, ...vitals, ...survivors, ...exitPosition, ...boardingCrew, ...captiveEvidence };
+  return { outcome: success ? "captured" : result?.outcome === "abandoned" ? "withdrawn" : "lost", dishonour, ...alerts, ...vitals, ...survivors, ...exitPosition, ...boardingCrew, ...captiveEvidence };
 }
 
 /** The two boarding results of the piloted space battle (structural: that module is owned elsewhere). */
