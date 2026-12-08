@@ -197,7 +197,7 @@ test("a surviving enemy can be repelled during the retreat without extra trophie
     [{ id: "human-3", kind: "human", archetype: "crew", x: 1300,
       health: 50, maxHealth: 100, damage: 2 }]);
   for (let frame = 0; frame < 1800 && state.status === "running"; frame++) {
-    state = m.stepBoardingEscapeV2(state, { forward: true, sprint: true, repel: true }, 0.1);
+    state = m.stepBoardingEscapeV2(state, { forward: true, sprint: true, repel: true, interact: true }, 0.1);
   }
   assert.equal(state.status, "docked");
   assert.equal(state.contacts[0].status, "repelled");
@@ -365,11 +365,14 @@ test("dangerous compartment can be crossed without a hard lock, or isolated at a
 test("pressure damage and oxygen reserve only start after sabotage is truly armed",()=>{
   const initial=m.prepareBoardingEscapeV2(DECKS,14,"overload","stealth");
   const zone=initial.breaches[0];
-  let unarmed={...initial,progress:zone.from+40,cleared:initial.hazards.map(x=>x.id)};
-  for(let i=0;i<30;i++)unarmed=m.stepBoardingEscapeV2(unarmed,{},.1);
+  const atZone={...initial,progress:zone.from+40,cleared:initial.hazards.map(x=>x.id)};
+  // Without arming, attempting to skip ahead is blocked by the real console.
+  const unarmed=m.stepBoardingEscapeV2(atZone,{},.1);
+  assert.ok(unarmed.progress<=initial.armingAt);
   assert.equal(unarmed.oxygenPercent,100);
   assert.equal(unarmed.integrity,100);
-  let armed={...unarmed,sabotageArmed:true};
+  // A legitimately armed hunter can then move into the damaged compartment.
+  let armed={...atZone,sabotageArmed:true};
   for(let i=0;i<30;i++)armed=m.stepBoardingEscapeV2(armed,{},.1);
   assert.ok(armed.oxygenPercent<100);
   assert.ok(armed.integrity<100);
