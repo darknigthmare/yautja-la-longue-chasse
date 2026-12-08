@@ -53,6 +53,18 @@ export interface BoardingHullPressureV3 {
   oxygenPerSecond: number;
   sealRequiredSeconds: number;
 }
+/** Source recorded by the real HuntCanvas at the end of the outward hunt. */
+export interface BoardingWorldHazardSourceV5 {
+  id: string; kind: string; x: number; y: number; width: number; height: number;
+  damagePerSecond: number;
+  cycle: { periodSeconds: number; activeSeconds: number; phaseSeconds: number } | null;
+}
+/** Reprojected on the backwards route. Unlike the legacy V2 blockers,
+ * these bounds, rates and timing come from the original world instance. */
+export interface BoardingNativeHazardV5 {
+  id: string; kind: string; from: number; to: number; damagePerSecond: number;
+  cycle: { periodSeconds: number; activeSeconds: number; phaseSeconds: number } | null;
+}
 export interface BoardingEscapeStateV2 {
   status: BoardingEscapeStatusV2;
   approach: BoardingApproachV2;
@@ -70,6 +82,10 @@ export interface BoardingEscapeStateV2 {
   reactorDisarmedV5?: boolean;
   route: readonly BoardingEscapeDeckV2[];
   hazards: readonly BoardingEscapeHazardV2[];
+  /** V5.2 optional: absent on older reports; [] means authoritatively no floor hazards. */
+  nativeHazardsV5?: readonly BoardingNativeHazardV5[];
+  nativeElapsedV5?: number;
+  nativeDamageRemainderV5?: number;
   /** A subset of the *actual* living hostiles, reverse-registered onto the
    * same physical deck; no additional enemies are invented on departure. */
   contacts: readonly BoardingHostileContactV3[];
@@ -118,6 +134,42 @@ export interface BoardingEscapeInputV2 {
   disarm?: boolean;
 }
 const clamp = (n: number, low: number, high: number) => Math.min(high, Math.max(low, n));
+/** Read actual authored hazard dimensions, and include only threats physically
+ * reaching the floor lane of this interim 1D retreat. Upper deck hazards remain
+ * visual only until a full 2D return is hosted by HuntCanvas. */
+export function projectBoardingWorldHazardsV5(
+  sources: readonly BoardingWorldHazardSourceV5[], distance: number,
+): readonly BoardingNativeHazardV5[] {
+  const ids = new Set<string>();
+  const projected: BoardingNativeHazardV5[] = [];
+  for (const hazard of sources) {
+    if (!hazard || !hazard.id || ids.has(hazard.id) ||
+        !Number.isFinite(hazard.x) || !Number.isFinite(hazard.y) ||
+        !Number.isFinite(hazard.width) || !Number.isFinite(hazard.height) ||
+        !Number.isFinite(hazard.damagePerSecond) || hazard.width <= 0 ||
+        hazard.height <= 0 || hazard.damagePerSecond < 0 ||
+        hazard.x < 0 || hazard.x + hazard.width > distance ||
+        hazard.y > 624 || hazard.y + hazard.height < 500) continue;
+    ids.add(hazard.id);
+    // Hazard cycles are authored by the original world and checked again by
+    // save import. Never substitute seeded security doors for a floor hazard.
+    const cycle = hazard.cycle && hazard.cycle.periodSeconds > 0 &&
+      hazard.cycle.activeSeconds >= 0 && hazard.cycle.activeSeconds <= hazard.cycle.periodSeconds &&
+      Number.isFinite(hazard.cycle.phaseSeconds) ? {
+      periodSeconds: hazard.cycle.periodSeconds,
+      activeSeconds: hazard.cycle.activeSeconds,
+      phaseSeconds: hazard.cycle.phaseSeconds,
+    } : null;
+    projected.push({
+      id: hazard.id, kind: hazard.kind,
+      from: distance - (hazard.x + hazard.width), to: distance - hazard.x,
+      damagePerSecond: clamp(hazard.damagePerSecond, 0, 100),
+      cycle,
+    });
+  }
+  return projected.sort((a, b) => a.from - b.from || a.id.localeCompare(b.id));
+}
+
 
 /** Reverse the ACTUAL authored boarding decks. No random fictional shortcut to the airlock. */
 export function prepareBoardingEscapeV2(
@@ -130,6 +182,9 @@ export function prepareBoardingEscapeV2(
   }[] = [],
   exitPosition?: { x: number; worldWidth: number },
   playerHullPercent = 100,
+  /** When supplied, disable legacy invented guards/doors during the return. */
+  realWorldHazardsV5?: readonly BoardingWorldHazardSourceV5[],
+  realWorldElapsedV5 = 0,
 ): BoardingEscapeStateV2 {
   if (!decks.length || !decks.every(deck => Number.isFinite(deck.width) && deck.width > 0)) {
     throw new Error("An escape needs a complete, valid boarding-deck route.");
@@ -146,10 +201,12 @@ export function prepareBoardingEscapeV2(
     Math.abs(exitPosition.worldWidth - distance) <= 1 &&
     exitPosition.x >= 0 && exitPosition.x <= distance
     ? clamp(distance - exitPosition.x, 0, distance) : 0;
+  const nativeHazardsV5 = realWorldHazardsV5 === undefined
+    ? undefined : projectBoardingWorldHazardsV5(realWorldHazardsV5, distance);
   const hazards: BoardingEscapeHazardV2[] = [];
   // All exits remain traversable. Hazards sit on the existing deck route, not on
   // an arbitrary menu randomizer. Airlocks themselves remain clear.
-  for (let index = 1; index < route.length - 1; index += 1) {
+  for (let index = 1; nativeHazardsV5 === undefined && index < route.length - 1; index += 1) {
     const deck = route[index];
     const hash = (Math.imul((seed | 0) ^ (index * 7117), 2654435761) >>> 0);
     const kind: BoardingHazardKindV2 =
@@ -245,6 +302,12 @@ export function prepareBoardingEscapeV2(
     ? clamp(Math.round(vitals.energy / vitals.maxEnergy * 100), 0, 100) : 100;
   return {
     status: "running", approach, method, mission: "sabotage", route, hazards, contacts,
+    ...(nativeHazardsV5 === undefined ? {} : {
+      nativeHazardsV5,
+      nativeElapsedV5: Number.isFinite(realWorldElapsedV5) ?
+        clamp(realWorldElapsedV5, 0, 100_000) : 0,
+      nativeDamageRemainderV5: 0,
+    }),
     breaches, sealedBreaches: [], valveSeconds: 0, oxygenPercent: 100,
     pressureDamageRemainder: 0,
     cleared: hazards.filter(hazard => hazard.at <= startProgress).map(hazard => hazard.id),
@@ -274,9 +337,12 @@ export function prepareBoardingReturnV2(
   }[] = [],
   exitPosition?: { x: number; worldWidth: number },
   playerHullPercent = 100,
+  /** When supplied, disable legacy invented guards/doors during the return. */
+  realWorldHazardsV5?: readonly BoardingWorldHazardSourceV5[],
+  realWorldElapsedV5 = 0,
 ): BoardingEscapeStateV2 {
   const planned = prepareBoardingEscapeV2(decks, seed, "delayed", approach, hostileAlerts, vitals,
-    survivors, exitPosition, playerHullPercent);
+    survivors, exitPosition, playerHullPercent, realWorldHazardsV5, realWorldElapsedV5);
   const returnHazards = (approach === "assault" || hostileAlerts > 0)
     ? planned.hazards.filter(hazard =>
       hazard.kind === "security" || hazard.kind === "bulkhead" || hazard.kind === "sentry") : [];
