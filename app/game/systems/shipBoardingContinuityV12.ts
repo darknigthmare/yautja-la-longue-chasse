@@ -11,6 +11,8 @@ export interface ShipBoardingTerrainSnapshotV12 {
   openedAt: Readonly<Record<string, number>>;
   healthRatio?:number;
   staminaRatio?:number;
+  energyRatio?:number;
+  cloaked?:boolean;
 }
 export interface ShipBoardingContinuityV12 {
   openedGateIds: string[];
@@ -19,6 +21,8 @@ export interface ShipBoardingContinuityV12 {
   alreadySealedLeaks: number;
   hunterHealthPercent:number;
   hunterStaminaPercent:number;
+  hunterEnergyPercent:number;
+  hunterCloaked:boolean;
 }
 
 const isObject=(value:unknown):value is Record<string,unknown> =>
@@ -38,14 +42,18 @@ export function boardingTerrainContinuityV12(
     openedGateIds:[],sealedLeakTimesV10:{},
     alreadyOpenDoors:0,alreadySealedLeaks:0,
     hunterHealthPercent:100,hunterStaminaPercent:100,
+    hunterEnergyPercent:100,hunterCloaked:false,
   });
   if(!isObject(raw)||!Object.hasOwn(raw,"openedAt")||
-      !Object.keys(raw).every(key=>["openedAt","healthRatio","staminaRatio"].includes(key))||
+      !Object.keys(raw).every(key=>["openedAt","healthRatio","staminaRatio","energyRatio","cloaked"].includes(key))||
       !isObject(raw.openedAt)||Object.keys(raw.openedAt).length>128||
       (raw.healthRatio!==undefined&&(typeof raw.healthRatio!=="number"||
         !Number.isFinite(raw.healthRatio)||raw.healthRatio<0||raw.healthRatio>1))||
       (raw.staminaRatio!==undefined&&(typeof raw.staminaRatio!=="number"||
-        !Number.isFinite(raw.staminaRatio)||raw.staminaRatio<0||raw.staminaRatio>1)))
+        !Number.isFinite(raw.staminaRatio)||raw.staminaRatio<0||raw.staminaRatio>1))||
+      (raw.energyRatio!==undefined&&(typeof raw.energyRatio!=="number"||
+        !Number.isFinite(raw.energyRatio)||raw.energyRatio<0||raw.energyRatio>1))||
+      (raw.cloaked!==undefined&&typeof raw.cloaked!=="boolean"))
     return empty();
 
   const opened=raw.openedAt;
@@ -75,12 +83,14 @@ export function boardingTerrainContinuityV12(
     alreadySealedLeaks:Object.keys(sealedLeakTimesV10).length,
     hunterHealthPercent:Math.round((typeof raw.healthRatio==="number"?raw.healthRatio:1)*10000)/100,
     hunterStaminaPercent:Math.round((typeof raw.staminaRatio==="number"?raw.staminaRatio:1)*10000)/100,
+    hunterEnergyPercent:Math.round((typeof raw.energyRatio==="number"?raw.energyRatio:1)*10000)/100,
+    hunterCloaked:raw.cloaked===true,
   };
 }
 
 export function snapshotBoardingTerrainV12(
   rawOpened:Readonly<Record<string,number>>,
-  vitals?:{healthRatio:number;staminaRatio:number},
+  vitals?:{healthRatio:number;staminaRatio:number;energyRatio?:number;cloaked?:boolean},
 ):ShipBoardingTerrainSnapshotV12 {
   const openedAt:Record<string,number>={};
   for(const [id,t] of Object.entries(rawOpened)){
@@ -93,5 +103,10 @@ export function snapshotBoardingTerrainV12(
       ? {healthRatio:vitals.healthRatio}:{}),
     ...(vitals&&Number.isFinite(vitals.staminaRatio)&&vitals.staminaRatio>=0&&vitals.staminaRatio<=1
       ? {staminaRatio:vitals.staminaRatio}:{}),
+    ...(vitals&&vitals.energyRatio!==undefined&&Number.isFinite(vitals.energyRatio)&&
+      vitals.energyRatio>=0&&vitals.energyRatio<=1
+      ? {energyRatio:vitals.energyRatio}:{}),
+    ...(vitals&&typeof vitals.cloaked==="boolean"
+      ? {cloaked:vitals.cloaked}:{}),
   };
 }
