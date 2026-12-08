@@ -8,6 +8,7 @@ import {
   routeHullStatusR1C, serviceSpaceRouteHullR1C, SPACE_ROUTE_HULL_RESTRICTED_R1C,
   type SpaceRouteHullR1C,
 } from './spaceRouteHullR1C';
+import { inspectSpaceHullSupplyR1D, installSpaceHullKitR1D, type SpaceHullSupplyR1D } from './spaceHullSupplyR1D';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
 
@@ -261,6 +262,8 @@ export interface SpaceRoutesStateV159 {
   retreatLogV1?: SpaceRouteRetreatRecordV1[];
   /** Damage is tied to V161 instance, not a cosmetic ship-model ID. */
   hullConditionsR1C?: SpaceRouteHullR1C[];
+  /** Portable repair kits bought at the actual Clan Ship hangar for this hull. */
+  shipHullSuppliesR1D?: SpaceHullSupplyR1D;
   /** Durable signals remain in the journal even after an aborted route. */
   distressLogR1C?: SpaceDistressSignalR1C[];
   /** Explicit approval for the next departure from the real W3-S18 post. */
@@ -335,6 +338,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : []),
         ...(Object.hasOwn(raw, 'retreatLogV1') ? ['retreatLogV1'] : []),
         ...(Object.hasOwn(raw, 'hullConditionsR1C') ? ['hullConditionsR1C'] : []),
+        ...(Object.hasOwn(raw, 'shipHullSuppliesR1D') ? ['shipHullSuppliesR1D'] : []),
         ...(Object.hasOwn(raw, 'distressLogR1C') ? ['distressLogR1C'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
@@ -345,6 +349,9 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
   const hullConditionsR1C = Object.hasOwn(raw, 'hullConditionsR1C')
     ? inspectSpaceRouteHullR1C(raw.hullConditionsR1C, ownerCreatedAt) : null;
   if (Object.hasOwn(raw, 'hullConditionsR1C') && !hullConditionsR1C) return invalid;
+  const shipHullSuppliesR1D = Object.hasOwn(raw, 'shipHullSuppliesR1D')
+    ? inspectSpaceHullSupplyR1D(raw.shipHullSuppliesR1D, ownerCreatedAt) : null;
+  if (Object.hasOwn(raw, 'shipHullSuppliesR1D') && !shipHullSuppliesR1D) return invalid;
   const sequence = Number(raw.tripSequence);
   const tripIdValid = (id: unknown): id is string => typeof id === 'string' &&
     /^voyage-v159-[1-9][0-9]*$/.test(id) && Number(id.slice('voyage-v159-'.length)) <= sequence;
@@ -496,6 +503,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     version: 1, ownerCreatedAt, tripSequence: sequence, location, currentSystemId: raw.currentSystemId,
     trip, incidentLog, arrivals, ...(Object.hasOwn(raw, 'retreatLogV1') ? { retreatLogV1 } : {}),
     ...(hullConditionsR1C ? { hullConditionsR1C } : {}),
+    ...(shipHullSuppliesR1D ? { shipHullSuppliesR1D } : {}),
     ...(Object.hasOwn(raw, 'distressLogR1C') ? { distressLogR1C } : {}),
     ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
   } };
@@ -580,7 +588,7 @@ export type SpaceRoutesActionV159 =
   | { kind: 'choose'; option: 0 | 1 }
   | { kind: 'cancel-before-movement' | 'begin-return' | 'return-align' | 'return-burn' | 'return-dock' }
   | { kind: 'return-steer' | 'return-throttle'; direction: -1 | 1 }
-  | { kind: 'hull-diagnose' | 'hull-stabilize' | 'send-distress' }
+  | { kind: 'hull-diagnose' | 'hull-stabilize' | 'send-distress' | 'install-hull-kit' }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
@@ -659,6 +667,18 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
 
   const trip = state.trip;
   if (!trip) return deny('Aucun voyage engagé.');
+  if (action.kind === 'install-hull-kit') {
+    if (!context.ship.owned || context.ship.docked || context.ship.shipId !== trip.manifest.shipId ||
+        !context.ship.instanceId) return deny('Kit inaccessible : cette coque doit être réellement acquise et en route.');
+    const installed=installSpaceHullKitR1D(state.shipHullSuppliesR1D,context.ownerCreatedAt,
+      {shipId:trip.manifest.shipId,instanceId:context.ship.instanceId},hull,trip.tripId);
+    if (!installed) return deny('Aucun kit valide, coque diagnostiquée ou capacité de réparation disponible.');
+    state.shipHullSuppliesR1D=installed.supply;
+    state.hullConditionsR1C=state.hullConditionsR1C!.map(record =>
+      record.hullInstanceId === context.ship.instanceId ? installed.hull : record);
+    return {accepted:true,changed:true,state,message:
+      `Kit ${installed.purchaseId} installé sur la coque du trajet : ${hull!.integrityPercent} % → ${installed.hull.integrityPercent} %. Diagnostic requis à nouveau avant une autre pose.`};
+  }
   if (action.kind === 'hull-diagnose' || action.kind === 'hull-stabilize') {
     if (context.ship.docked || context.ship.shipId !== trip.manifest.shipId)
       return deny('Le diagnostic demande la coque du voyage en cours, non amarrée.');
