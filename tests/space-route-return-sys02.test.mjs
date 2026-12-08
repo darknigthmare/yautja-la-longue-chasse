@@ -260,7 +260,7 @@ test('SYS-02 : SPACE-E24 « route de retour » reste un choix puis exige la man�
   const html=qa.render('app/game/SpaceRoutesPanelV159.tsx',{
     ownerCreatedAt:owner,state:chosen.state,ship,onAction:()=>({accepted:false,changed:false,state:chosen.state,message:''}),
   });
-  assert.match(html,/Exécuter le retour choisi à l.incident E24/);
+  assert.match(html,/Exécuter le retour choisi à l(?:'|&#x27;|&#39;)incident E24/);
   const turned=action(chosen.state,{kind:'begin-return'}).state;
   assert.equal(turned.trip.returnV1.startedFromLeg,pending.trip.legsDone);
   assert.equal(turned.trip.incident.option,1);
