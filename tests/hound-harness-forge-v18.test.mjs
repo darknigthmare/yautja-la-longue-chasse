@@ -85,6 +85,8 @@ test("one proof-driven harness is attached to the right individual and adds 8 ac
   const damage=api.hounds.damageHoundFieldV147(field,6);
   assert.equal(damage.health,80,"native damage handling unchanged");
   assert.equal(api.hounds.normalizeHuntingHoundsV147(grant.save.houndsV147).hounds[0].forgeHarnessV18.healthBonus,8);
+  assert.equal(api.saves.parseSaveImport(JSON.stringify(grant.save)).save?.houndsV147?.hounds[0]?.forgeHarnessV18?.healthBonus,8,
+    "valid paid harness survives a real import roundtrip");
 });
 
 test("reloading a crafted animal cannot mint a second set of armor or take another receipt",()=>{
@@ -144,6 +146,9 @@ test("strict forge proof rejects tampering, duplicate animal IDs, foreign clans 
     mutate(altered.forgeHarnessV18);
     assert.equal(api.hounds.normalizeHoundV147(altered),null);
     const invalid={...save,houndsV147:{...save.houndsV147,hounds:[altered]}};
+    assert.equal(api.hounds.invalidHoundHarnessReceiptV18(invalid.houndsV147),true);
+    assert.equal(api.saves.parseSaveImport(JSON.stringify(invalid)).save,null,
+      "invalid material receipt cannot erase a living dog by normalizing it out");
     assert.equal(forge(invalid).ok,false,"corrupt receipt never treated as an empty inventory slot");
   }
   const another={...save,houndsV147:{
