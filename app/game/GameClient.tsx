@@ -8310,6 +8310,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               ?.filter(arc=>arc.status==='pledged').map(arc=>arc.id) ?? []}
             companionWardrobesV21={activeMissionSave.companionResidence?.wardrobesV21 ?? []}
             companionMasteryV22={activeMissionSave.companionResidence?.masteryV22 ?? []}
+            companionTrainingV23={activeMissionSave.companionResidence?.trainingV23 ?? []}
             loadout={activeMissionSave.loadout}
             inventory={activeMissionSave.inventory}
             explorationProgress={activeMissionSave.exploration}
