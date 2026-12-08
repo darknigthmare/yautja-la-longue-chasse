@@ -147,4 +147,8 @@ test('the real companion panel shows inherited testimony without inventing XP or
   assert.match(text,/Les armes, le biomask et l'expérience du chasseur historique ne sont pas hérités automatiquement/);
   assert.match(text,/nextHeirHunt/);
   assert.match(text,/data-heir-loyalty-progress/);
+  const dev=readFileSync(new URL('../app/dev/lore-inventory.tsx',import.meta.url),'utf8');
+  assert.match(dev,/data-dev-historical-legacy-v19/);
+  assert.match(dev,/data-dev-heir-memory-blueprint/);
+  assert.match(dev,/KNOWN_YOUNG_BLOOD_COMPANIONS_V1\.length\*6/);
 });
