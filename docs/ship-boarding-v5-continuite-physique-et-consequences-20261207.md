@@ -97,3 +97,53 @@ la chronique spatiale distingue ce contre-ordre d'une coque intacte
 laissée sans sabotage. Le checkout minimal CI a été ajusté pour contenir
 les manifestes JSON réellement importés par les tests de retour.
 Les tests CI courants et le rendu 1:1 restent à qualifier. Les sections 3–7 sont des chantiers ouverts et ne doivent pas être cochées comme livrées.
+
+## 9. ÉTAPE V6 CODÉE — acolytes inscrits dans la véritable expédition spatiale
+
+Ce lot ne crée **aucun personnage** supplémentaire. Il s'appuie sur le
+`ExpeditionRoster` existant, les quartiers et installations du
+`CompanionResidence`, les vrais `HuntCompanion` du moteur, le bail de
+rencontre V159 et les transactions de `GameClient`.
+
+Le joueur choisit seul ou une équipe de **deux chasseurs** réellement prêts.
+L'aller se joue dans la simulation `HuntCanvas` normale ; le boss vaincu,
+aucun dropship de planète n'est invoqué dans le couloir hostile. Le joueur
+doit rejoindre l'extraction originale du niveau pour déclencher un
+`boardingCrewWitnessV6`, preuve de personnages et de blessures
+réellement observés. L'aller n'annonce pas un rapatriement terminé.
+
+Sur le trajet inverse V6 :
+- les deux corps ont des positions et une vitesse individuelles;
+- ils peuvent être rappelés par le joueur, subir dangers réels et
+  avaries de réacteur, s'arrêter devant un obstacle non franchi,
+  et être portés quand ils ne peuvent plus marcher;
+- toucher le sas ne valide pas leur embarquement : il faut une
+  interaction explicite, et les absents sont signalés nominativement;
+- l'abandon reste possible, mais exige une confirmation distincte au sas;
+- une fuite échouée n'attribue **aucun** compagnon sauvé.
+
+Le résultat est converti en `HuntInsertionOutcome` seulement depuis
+le vrai registre et sous une identité `boarding-v6:<tripId>:<contactId>`.
+`ExpeditionRoster` reçoit le statut `ready`, `recovering` ou
+`missing` dans **la même transaction** que la route, les gains du
+clan et le journal. Un acolyte évacué inconscient à **0 PV** est marqué
+en récupération médicale, pas considéré comme guéri. La répétition du
+bail ne solde pas une seconde fois la mission. Les archives pré-V6
+n'ont aucune nouvelle escouade inventée.
+
+**Périmètre et limites :** les campagnes défensives et les abordages
+sans bail V159 ne proposent pas encore cette escouade ; les hounds,
+synthétiques, civils et captifs doivent être intégrés à des registres
+d'entités adaptés à leur source, jamais réutilisés sous le type « Yautja
+recruté ». Le retour reste en **1D** et ne représente pas encore le
+même `HuntCanvas` avec ascenseurs, Y, plateformes, systèmes de combat
+et pathfinding intégraux. Les décisions de loyauté et la disparition
+de compagnons lors des sauts chronologiques devront être raccordées
+au moment de la réservation de chaque départ.
+
+**QA :** suites V6 dédiées (`tests/ship-boarding-crew-v6.test.mjs`,
+`tests/ship-boarding-resume-v4.test.mjs`,
+`tests/ship-boarding-journal-v2.test.mjs`), et test d'intégration
+HuntCanvas dans `tests/hunt-physical-retreat-v1.test.mjs`.
+Les tests ont été ajoutés, pas encore tous qualifiés sur le dernier
+commit ni par navigateur / manette / tactile.
