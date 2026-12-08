@@ -1,5 +1,7 @@
-import { EXPEDITION_MEMBER_HEALTH, expeditionMember,
+import { EXPEDITION_MEMBER_HEALTH, EXPEDITION_MEMBER_SIZE, expeditionMember,
   type ExpeditionMemberId } from "./planetInsertion";
+import { boardingReturnHazardDamageV7, stepBoardingReturnMotionV7,
+  type BoardingReturnBodyV7, type BoardingReturnWorldV7 } from "./shipBoardingReturnPhysicsV7";
 import type { MissionResult } from "../types";
 import type { HuntInsertionOutcome } from "./huntInsertion";
 import type { BoardingEscapeHazardV2, BoardingHostileContactV3,
@@ -15,6 +17,10 @@ export interface BoardingCrewActorV6 {
   maxHealth: number;
   order: "follow" | "hold";
   status: BoardingCrewStatusV6;
+  /** V8: exact 2D body on the reversed real HuntCanvas platform geometry.
+   * Optional for backwards-compatible V6 (x-only) checkpoints. */
+  physicalBodyV8?: BoardingReturnBodyV7;
+  damageRemainderV8?: number;
 }
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -55,16 +61,37 @@ export function validBoardingCrewWitnessV6(value: unknown): value is BoardingCre
 /** Source coordinates are HuntCanvas *body centres* on the outbound hull. */
 export function prepareBoardingCrewV6(
   evidence: BoardingCrewWitnessV6 | undefined, distance: number,
+  worldV8?: BoardingReturnWorldV7,
 ): readonly BoardingCrewActorV6[] | undefined {
   if (evidence === undefined) return undefined;
   if (!validBoardingCrewWitnessV6(evidence) || !numeric(distance, 100, 100_000) ||
       evidence.members.some(m => m.x > distance)) return undefined;
-  return evidence.members.map(member => ({
-    id: member.id, at: distance - member.x,
-    health: member.health, maxHealth: member.maxHealth,
-    order: member.order, status: member.status === "left-behind" ? "left-behind" :
-      member.health <= 0 ? "downed" : "active",
-  }));
+  const actors = evidence.members.map(member => {
+    const at = distance - member.x;
+    const bodyWidth = EXPEDITION_MEMBER_SIZE.width;
+    const bodyHeight = EXPEDITION_MEMBER_SIZE.height;
+    const physicalY = member.y - bodyHeight / 2;
+    const physicalX = at - bodyWidth / 2;
+    const grounded = worldV8 ? Math.abs(physicalY + bodyHeight - worldV8.floorY) < 3 ||
+      worldV8.platforms.some(p => Math.abs(physicalY + bodyHeight - p.y) < 3 &&
+        physicalX + bodyWidth > p.x && physicalX < p.x + p.width) : false;
+    return {
+      id: member.id, at,
+      health: member.health, maxHealth: member.maxHealth,
+      order: member.order, status: member.status === "left-behind" ? "left-behind" as const :
+        member.health <= 0 ? "downed" as const : "active" as const,
+      ...(worldV8 ? { physicalBodyV8: {
+        x:physicalX,y:physicalY,width:bodyWidth,height:bodyHeight,
+        velocityX:0,velocityY:0,grounded,climbing:false,
+      },damageRemainderV8:0 } : {}),
+    };
+  });
+  if (worldV8 && actors.some(actor => !actor.physicalBodyV8 ||
+      actor.physicalBodyV8.x < 0 ||
+      actor.physicalBodyV8.x + actor.physicalBodyV8.width > worldV8.width ||
+      actor.physicalBodyV8.y < worldV8.minY - 500 ||
+      actor.physicalBodyV8.y + actor.physicalBodyV8.height > worldV8.floorY + 1)) return undefined;
+  return actors;
 }
 
 export interface BoardingCrewStepV6 {
@@ -75,6 +102,9 @@ export interface BoardingCrewStepV6 {
   contacts: readonly BoardingHostileContactV3[];
   breaches: readonly BoardingHullPressureV3[]; sealedBreaches: readonly string[];
   nativeHazards?: readonly BoardingNativeHazardV5[]; nativeElapsed: number;
+  /** V8: true y-aware escort using the original 2D platform collision solver. */
+  physicalWorldV8?: BoardingReturnWorldV7;
+  physicalHunterV8?: BoardingReturnBodyV7;
 }
 
 const clamp = (x: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, x));
