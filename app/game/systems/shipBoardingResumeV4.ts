@@ -1,5 +1,7 @@
 import type { ShipBoardingResultV1 } from "./shipBoardingV1";
 import { BOARDING_REACTOR_DISARM_SECONDS_V5 } from "./shipBoardingResolutionV2";
+import { validBoardingCrewWitnessV6 } from "./shipBoardingCrewV6";
+import { expeditionMember, EXPEDITION_MEMBER_HEALTH, type ExpeditionMemberId } from "./planetInsertion";
 import type { BoardingApproachV2, BoardingEscapeStateV2 } from "./shipBoardingResolutionV2";
 
 /** A single active escape belonging to an actual encountered space-route ship.
@@ -57,6 +59,7 @@ const RESULTS = [
   "outcome", "dishonour", "shipFate", "sabotageMethod", "approach",
   "escapeSeconds", "escapeIntegrity", "returnedToAirlock", "hostileAlertsV2",
   "exitVitalsV2", "survivingHostilesV3", "exitPositionV3", "returnContactsV3",
+  "boardingCrewWitnessV6",
 ];
 
 function validBase(raw: unknown, decision: ShipBoardingResumeV4["decision"]): raw is ShipBoardingResultV1 {
@@ -69,6 +72,8 @@ function validBase(raw: unknown, decision: ShipBoardingResumeV4["decision"]): ra
       raw.escapeSeconds !== undefined || raw.escapeIntegrity !== undefined ||
       raw.returnContactsV3 !== undefined) return false;
   if (raw.hostileAlertsV2 !== undefined && !int(raw.hostileAlertsV2, 0, 10_000)) return false;
+  if (raw.boardingCrewWitnessV6 !== undefined &&
+      !validBoardingCrewWitnessV6(raw.boardingCrewWitnessV6)) return false;
   if (raw.exitVitalsV2 !== undefined) {
     const v = raw.exitVitalsV2;
     if (!isObj(v) || !exact(v, ["health", "maxHealth", "energy", "maxEnergy"]) ||
@@ -110,7 +115,7 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
   ];
   const optionalV5 = [
     "disarmHoldSecondsV5", "reactorDisarmedV5",
-    "nativeHazardsV5", "nativeElapsedV5", "nativeDamageRemainderV5",
+    "nativeHazardsV5", "nativeElapsedV5", "nativeDamageRemainderV5", "crewV6",
   ].filter(key => key in raw);
   if (!exact(raw, [...keys, ...optionalV5]) || raw.status !== "running" || raw.approach !== approach ||
       !include(["return", "sabotage"], raw.mission) ||
@@ -157,6 +162,21 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
     cursor = deck.to;
   }
   if (cursor !== raw.distance || route[route.length - 1].kind !== "airlock") return false;
+  if (raw.crewV6 !== undefined) {
+    if (!Array.isArray(raw.crewV6) || raw.crewV6.length !== 2 ||
+        new Set(raw.crewV6.map(x => isObj(x) ? x.id : null)).size !== 2) return false;
+    for (const companion of raw.crewV6) {
+      if (!isObj(companion) || !exact(companion, ["id", "at", "health", "maxHealth", "order", "status"]) ||
+          !expeditionMember(companion.id) ||
+          companion.maxHealth !== EXPEDITION_MEMBER_HEALTH[companion.id as ExpeditionMemberId] ||
+          !finite(companion.at, 0, raw.distance) ||
+          !finite(companion.health, 0, companion.maxHealth as number) ||
+          !include(["follow", "hold"], companion.order) ||
+          !include(["active", "downed", "carried", "embarked", "left-behind"], companion.status) ||
+          ((companion.status === "downed" || companion.status === "carried") && companion.health !== 0) ||
+          (companion.status === "active" && companion.health === 0)) return false;
+    }
+  }
   const hasNative = raw.nativeHazardsV5 !== undefined;
   if (hasNative !== (raw.nativeElapsedV5 !== undefined) ||
       hasNative !== (raw.nativeDamageRemainderV5 !== undefined)) return false;
@@ -256,6 +276,15 @@ export function inspectShipBoardingResumeV4(raw: unknown, ownerCreatedAt: string
       !include(decisions, raw.decision) ||
       !validBase(raw.baseResult, raw.decision) ||
       !validEscape(raw.escape, raw.decision, raw.approach)) return invalid;
+  const sourceCrew = raw.baseResult.boardingCrewWitnessV6;
+  const returnCrew = raw.escape.crewV6;
+  if (Boolean(sourceCrew) !== Boolean(returnCrew)) return invalid;
+  if (sourceCrew && (!returnCrew || sourceCrew.runId !==
+      "boarding-v6:" + raw.tripId + ":" + raw.contactId ||
+      returnCrew.some((member, index) =>
+        member.id !== sourceCrew.members[index]?.id ||
+        member.maxHealth !== sourceCrew.members[index]?.maxHealth ||
+        member.health > sourceCrew.members[index]?.health))) return invalid;
   try {
     const json = JSON.stringify(raw);
     if (json.length > 65_536) return invalid;
