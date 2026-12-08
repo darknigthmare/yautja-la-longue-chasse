@@ -3076,6 +3076,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           previous.escape.playerHullPercent !== checkpoint.escape.playerHullPercent ||
           previous.escape.shipSeparation > checkpoint.escape.shipSeparation ||
           JSON.stringify(previous.escape.route) !== JSON.stringify(checkpoint.escape.route) ||
+          JSON.stringify(previous.escape.nativeHazardsV5) !==
+            JSON.stringify(checkpoint.escape.nativeHazardsV5) ||
+          (previous.escape.nativeElapsedV5 !== undefined &&
+            (checkpoint.escape.nativeElapsedV5 === undefined ||
+              checkpoint.escape.nativeElapsedV5 < previous.escape.nativeElapsedV5 - .001)) ||
           previous.escape.contacts.length !== checkpoint.escape.contacts.length ||
           previous.escape.contacts.some(contact => {
             const next = checkpoint.escape.contacts.find(item => item.id === contact.id);
