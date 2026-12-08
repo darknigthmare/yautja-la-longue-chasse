@@ -73,4 +73,8 @@ test("native extraction AI invokes real geometric visibility for guard alerts an
   assert.match(src,/shipEscapeGuardCanSeeV13/);
   assert.match(src,/const detected=guards\.filter\(guard=>shipEscapeGuardCanSeeV13/);
   assert.match(src,/const guardsHarming=guards\.filter\(guard=>shipEscapeGuardCanSeeV13/);
+  const view=fs.readFileSync("app/game/ShipBoardingEscapeV9.tsx","utf8");
+  const css=fs.readFileSync("app/game/ShipBoardingEscapeV9.module.css","utf8");
+  assert.match(view,/data-occluded-v13=/);
+  assert.match(css,/data-occluded-v13="true"/);
 });
