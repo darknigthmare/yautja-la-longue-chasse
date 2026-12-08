@@ -43,6 +43,7 @@ Après un achat, le garage possède un sélecteur d'instance. Le **premier exemp
 - La commande `start` de la piste peut cibler un châssis additionnel. Le trajet enregistre son `chassisIdV21` dans le **même `MobilityRun`**. La simulation, le contrôleur d'inputs, les dégâts et l'odomètre écrivent sur l'instance effectivement sortie.
 - Le rapport de retour peut identifier ce châssis. Le remorquage applique le coût de récupération habituel, sans réparer par défaut une autre moto. Pendant une conduite, le joueur ne peut ni changer le châssis physique de la session ni lui appliquer une transaction d'atelier.
 - Le panneau de propriété affiche séparément l'entrée de base et chaque immatriculation V21, sa provenance et ses véritables statistiques.
+- Le **catalogue de progression** crée une fiche individuelle `vehicle-instance:chassis-v21-XXXX` en plus de la carte modèle : vitesse, accélération, maniabilité, blindage, capacité, refroidissement, consommation, condition, énergie, kilométrage, quatre modules et vraie provenance du prix/révision. Le palier `1 + somme des modules` reste un **stade d'atelier, pas de l'XP fictive**.
 
 **Exception explicite :** les contrats de **livraison historique des Forges**, la remise du Grav-Sled, le Skimmer de quête et le cadeau de Sevrak continuent d'utiliser le premier véhicule V1. La nouvelle ligne achetée sert à la conduite générale et aux services. Il n'existe pas de moyen d'obtenir un second module unique de quête par achat d'une seconde coque.
 
