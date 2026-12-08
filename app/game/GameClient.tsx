@@ -3040,6 +3040,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Escouade étrangère à ce contact. Retour et récompenses suspendus.");
         return false;
       }
+      // Recheck the resident's actually installed berth and current ship
+      // availability at the ATOMIC commit, not only in the departure menu.
+      // A stale tab cannot claim two borrowed or withdrawn companions.
+      const eligibleNow = eligibleShipBoardingCrewV6(current, ownedShip);
+      if (!crewWitness.plan.memberIds ||
+          crewWitness.plan.memberIds.length !== 2 ||
+          !crewWitness.plan.memberIds.every(id => eligibleNow.includes(id))) {
+        setToast("Acolytes indisponibles ou retirés du navire : résultat d'abordage non enregistré.");
+        return false;
+      }
       crewRoster = settleExpeditionOutcome(current.expeditionRoster,
         current.createdAt, crewReceipt.runId, crewReceipt.plan, ownedShip, crewReceipt);
       if (!crewRoster) {
