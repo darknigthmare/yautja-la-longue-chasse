@@ -168,6 +168,27 @@ test("V5 disarm checkpoint survives legacy V4 schema without forging an explosio
   assert.equal(m.inspectShipBoardingResumeV4(untrue,owner).status,"invalid-save");
 });
 
+
+test("V5.2 sourced physical hazards survive checkpoint and reject mutated geometry or missing timer",()=>{
+  const baseEscape=prepare("leave").escape;
+  const hazard={id:"vent-deck-7",kind:"steam-vent",from:1320,to:1400,
+    damagePerSecond:30,cycle:null};
+  const sourceState={...baseEscape,nativeHazardsV5:[hazard],
+    nativeElapsedV5:55,nativeDamageRemainderV5:.5};
+  const snap=m.captureShipBoardingResumeV4(owner,contact,"stealth","leave",base,sourceState);
+  assert.ok(snap);
+  assert.equal(m.inspectShipBoardingResumeV4(JSON.parse(JSON.stringify(snap)),owner).status,"valid");
+  const noClock=structuredClone(snap);
+  delete noClock.escape.nativeElapsedV5;
+  assert.equal(m.inspectShipBoardingResumeV4(noClock,owner).status,"invalid-save");
+  const outside=structuredClone(snap);
+  outside.escape.nativeHazardsV5[0].to=outside.escape.distance+200;
+  assert.equal(m.inspectShipBoardingResumeV4(outside,owner).status,"invalid-save");
+  const fakeCycle=structuredClone(snap);
+  fakeCycle.escape.nativeHazardsV5[0].cycle={periodSeconds:1,activeSeconds:2,phaseSeconds:0};
+  assert.equal(m.inspectShipBoardingResumeV4(fakeCycle,owner).status,"invalid-save");
+});
+
 test("an ongoing escape survives the actual native SaveGame export/import pipeline",async()=>{
   const built=await build({stdin:{
     contents:"export { defaultSave, normalizeSave, exportSave, parseSaveImport } from './app/game/save';",
