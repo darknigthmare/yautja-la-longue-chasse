@@ -195,6 +195,7 @@ export interface HomeworldHubProps {
   /** Save a kennel action after Homeworld has checked the hunter's physical reach. */
   kennelLockedByHunt?: boolean;
   onKennelActionV147?(action: HoundKennelActionV147): boolean;
+  onKennelHarnessForgeV18?(houndId:string,clanId:string):boolean;
   onReturnShip(): void;
   /** Available only at the physically reached mentor after the chief. */
   onYouthTraining?(): boolean;
@@ -232,7 +233,7 @@ function pointInCurrentSpace(actor: { x: number; y: number }, room: HomeworldInt
   return original ? { ...original, ...target.position } : null;
 }
 
-export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, suspended, navigation, welcome, onProgress: persistProgress, onAdjutantAppointment, recoveryStorage, ephemeralSession = false, onService, kennelLockedByHunt = false, onKennelActionV147, onReturnShip, onExpedition, onNotify, onYouthTraining, onChildhoodSound, onChildhoodCeremonyAudio, onSoloV66, onSoloV67, onRegionalLoopM014, regionalLoopM014Admission, onSoloV68, onSoloV69, onSoloV70, onSoloV90, onRegionV68, onMinorArcsV160, arrivalV67, onRegionHuntV1, regionHuntIdsV1 }: HomeworldHubProps) {
+export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, suspended, navigation, welcome, onProgress: persistProgress, onAdjutantAppointment, recoveryStorage, ephemeralSession = false, onService, kennelLockedByHunt = false, onKennelActionV147, onKennelHarnessForgeV18, onReturnShip, onExpedition, onNotify, onYouthTraining, onChildhoodSound, onChildhoodCeremonyAudio, onSoloV66, onSoloV67, onRegionalLoopM014, regionalLoopM014Admission, onSoloV68, onSoloV69, onSoloV70, onSoloV90, onRegionV68, onMinorArcsV160, arrivalV67, onRegionHuntV1, regionHuntIdsV1 }: HomeworldHubProps) {
   const [initialLocationV77] = useState(() => resolveCargoArrivalV108(save.homeworld.locationV77,save.createdAt,save.homeworld.cargoV108,{cartographyV104:save.homeworld.cartographyV104,cartographyV105:save.homeworld.cartographyV105,archiveV106:save.homeworld.archiveV106,archiveComparisonV107:save.homeworld.archiveComparisonV107}));
   const [upgradeRecoveryPendingV112,setUpgradeRecoveryPendingV112]=useState(()=>!initialLocationV77.migrationBackup&&homeworldGeometryRecoveryRequiredV112(save.homeworld.locationV77,save.createdAt,homeworldGeometryRecoveryLedgersV112(save.homeworld)));
   const upgradeRecoveryPendingRefV112=useRef(upgradeRecoveryPendingV112);
@@ -1688,6 +1689,13 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
     }
     return onKennelActionV147?.(action) ?? false;
   };
+  const handleKennelHarnessForgeV18=(houndId:string,clanId:string):boolean=>{
+    if(!atKennelV147()||kennelLockedByHunt||cargoMigrationPendingV108){
+      onNotify("Le chenil ou la sauvegarde sont indisponibles pour cette fabrication.");
+      return false;
+    }
+    return onKennelHarnessForgeV18?.(houndId,clanId)??false;
+  };
   const youthCityErrand = progress.youthCityErrandV172?.ownerCreatedAt === save.createdAt ? progress.youthCityErrandV172 : undefined;
   const youthCityStop = youthCityErrand && nextYouthCityStopV172(youthCityErrand);
   const saarGuidePending = youthCityGuidePendingM003(youthCityErrand);
@@ -2329,6 +2337,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
             <>
               {kennelLockedByHunt && <p role="status" data-hound-kennel-locked>Les choix et les soins attendent la fin de la chasse suspendue.</p>}
               <HoundKennelPanelV147 hounds={save.houndsV147} clanMarks={save.profile.clanMarks}
+                forgeSave={save} onForgeHarness={handleKennelHarnessForgeV18}
                 residentAdmissions={residentKennelAdmissionsV147(save, selectedShipId)}
                 disabled={kennelLockedByHunt || cargoMigrationPendingV108 || suspended || paused || inactive}
                 onAction={handleKennelActionV147} />
