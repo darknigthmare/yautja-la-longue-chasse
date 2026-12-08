@@ -182,3 +182,6 @@ pointer-events:none;filter:drop-shadow(0 5px 5px #000b);opacity:.88}
 .deckLiftV11[data-lift-completed="true"]{opacity:.56;border-color:#69847c}
 @media(max-width:640px){.deckLiftV11 strong{font-size:8px}.deckLiftV11 small{font-size:7px}.deckLiftV11{padding:3px 0;height:213px}}
 @media(prefers-reduced-motion:reduce){.liftCabinV11{transition:none}}
+
+/* SPACE-13: opaque sealed bulkheads block the hunter's sight as well as crew fire. */
+.guard[data-occluded-v13="true"]{opacity:.08;filter:grayscale(.8);pointer-events:none}
