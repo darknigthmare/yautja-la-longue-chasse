@@ -25,12 +25,12 @@ export interface MaskSourceRequirementV241 {
   nextAction: string;
 }
 
-const selectable = new Set(CURRENT_BIOMASK_PRODUCTION_V24.map(entry => entry.id));
+const selectable = new Set<string>(CURRENT_BIOMASK_PRODUCTION_V24.map(entry => entry.id));
 const studyNames = new Set(studies.items.map(item => item.id));
 const conceptName = (name:string): string | null => {
   const clean=name.trim().toLocaleLowerCase("en").replaceAll(" ","-");
   const candidate="concept-v133-"+clean;
-  return selectable.has(candidate as never)?candidate:null;
+  return selectable.has(candidate)?candidate:null;
 };
 
 export const PHG_MASK_SOURCE_RECONCILIATION_V241:readonly MaskSourceRequirementV241[] = [
@@ -66,7 +66,7 @@ export const PHG_MASK_SOURCE_RECONCILIATION_V241:readonly MaskSourceRequirementV
     label:item.maskId,category:"compatibility" as const,
     sourceUrl:item.source,sourceEvidence:item.evidence ??
       ("Règle/bug PHG à vérifier : "+(item.issue??"compatibilité")),
-    nativeMaskId:selectable.has(item.maskId as never)?item.maskId:null,
+    nativeMaskId:selectable.has(item.maskId)?item.maskId:null,
     conceptStudyMaskId:null,originalStudyAvailable:false,
     canGrantGameMask:false as const,fidelityCertified1to1:false as const,
     nextAction:"Appliquer seulement si le propriétaire runtime du masque et la variante source sont attestés ; ne pas déverrouiller un masque absent.",
