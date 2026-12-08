@@ -68,7 +68,7 @@ export function normalizeAcolyteBracerV24(value:unknown):AcolyteBracerV24|null {
   if(hasWear && (!isRecord(receipt) || Reflect.ownKeys(receipt).length!==4 ||
     !["runId","missionId","encounterRun","loss"].every(key=>Object.hasOwn(receipt,key)) ||
     typeof receipt.runId!=="string" || receipt.runId.length<1 || receipt.runId.length>160 ||
-    /[\\x00-\\x1f\\x7f]/.test(receipt.runId) ||
+    /[\x00-\x1f\x7f]/.test(receipt.runId) ||
     !MISSIONS_V25.includes(receipt.missionId as MissionId) ||
     !Number.isSafeInteger(receipt.encounterRun) || Number(receipt.encounterRun)<0 ||
     ![ACOLYTE_BRACER_MAINTENANCE_V25.fullHealthWear,ACOLYTE_BRACER_MAINTENANCE_V25.woundedWear]
