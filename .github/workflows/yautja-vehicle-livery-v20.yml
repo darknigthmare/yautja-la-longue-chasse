@@ -1,4 +1,4 @@
-name: Yautja V20–V22 Owned Mobility QA
+name: Yautja V20–V23 Owned Mobility & Clan Honor QA
 
 on:
   pull_request:
@@ -7,6 +7,8 @@ on:
       - 'app/game/systems/mobility/vehicleLiveryV20.ts'
       - 'app/game/systems/mobility/chassisV21.ts'
       - 'app/game/systems/mobility/wreckSalvageV22.ts'
+      - 'app/game/systems/mobility/derelictRecoveryV23.ts'
+      - 'tests/mobility-derelict-clan-v23.test.mjs'
       - 'app/game/systems/mobility/course.ts'
       - 'tests/mobility-wreck-salvage-v22.test.mjs'
       - 'app/game/systems/mobility/workshop.ts'
@@ -26,6 +28,8 @@ on:
       - 'app/game/systems/mobility/vehicleLiveryV20.ts'
       - 'app/game/systems/mobility/chassisV21.ts'
       - 'app/game/systems/mobility/wreckSalvageV22.ts'
+      - 'app/game/systems/mobility/derelictRecoveryV23.ts'
+      - 'tests/mobility-derelict-clan-v23.test.mjs'
       - 'app/game/systems/mobility/course.ts'
       - 'tests/mobility-wreck-salvage-v22.test.mjs'
       - 'app/game/systems/mobility/workshop.ts'
@@ -95,12 +99,13 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: V20 paints, V21 paid chassis, V22 wreck salvage and Forge regressions
+      - name: V20 paints, V21 paid chassis, V22 parts, V23 honorable salvage and Forge regressions
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/mobility-vehicle-livery-v20.test.mjs
           tests/mobility-multi-chassis-v21.test.mjs
           tests/mobility-wreck-salvage-v22.test.mjs
+          tests/mobility-derelict-clan-v23.test.mjs
           tests/mobility-forge-cooling-v1.test.mjs
       - name: Generate project types
         run: node node_modules/next/dist/bin/next typegen
@@ -112,4 +117,5 @@ jobs:
           app/game/systems/mobility/vehicleLiveryV20.ts
           app/game/systems/mobility/chassisV21.ts
           app/game/systems/mobility/wreckSalvageV22.ts
+          app/game/systems/mobility/derelictRecoveryV23.ts
           app/game/MobilityLiveryPanelV20.tsx
