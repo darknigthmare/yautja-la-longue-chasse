@@ -176,7 +176,7 @@ export default function ShipBoardingEscapeV9({
             data-room={room.kind} data-pressure={room.atmosphere}
             style={{left:room.startX,width:room.width}}>
             <span className={styles.roomTitle}>{room.title}</span>
-            <span className={styles.roomDetail}>{room.deckLevel} // {room.atmosphere}</span>
+            <span className={styles.roomDetail}>{room.deckLevel} · {room.atmosphere}</span>
           </div>)}
           {arming&&<div className={styles.reactorConsole}
             data-reactor-overload-v9 style={{left:game.startingX+42}}>
@@ -239,7 +239,7 @@ export default function ShipBoardingEscapeV9({
           <div className={styles.yautja}
             style={{left:game.x,bottom:game.activeLiftIdV11
               ? 25+game.liftProgressV11*140:25}}
-            data-running={game.stamina<99} data-crouch={input.current.crouch}
+            data-running={game.stamina<99} data-crouch={game.crouchingV14}
             data-cloaked-v14={game.cloakedV14} aria-hidden="true">
             <span className={styles.head}/><span className={styles.torso}/>
             <span className={styles.legs}/>
@@ -302,7 +302,7 @@ export default function ShipBoardingEscapeV9({
       <h2>{mode==="sabotage"&&game.status==="expired"?
         "La surcharge s'est déclenchée avant le retour":
         "Le chasseur est hors combat dans les coursives"}</h2>
-      <p>L'extraction principale a échoué : aucune victoire, prime ou propriété n'est attribuée.
+      <p>L’extraction principale a échoué : aucune victoire, prime ou propriété n’est attribuée.
         Ce résultat est un échec de chasse et non une mort canonique automatiquement imposée
         au personnage de campagne. Le système de récupération est encore à développer.</p>
       <button type="button" data-ship-escape-v9-failed onClick={()=>report(false)}>
