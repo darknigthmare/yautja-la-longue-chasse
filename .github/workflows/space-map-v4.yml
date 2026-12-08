@@ -60,6 +60,7 @@ jobs:
             /next.config.*
             /eslint.config.*
             /public/game/ships/v13/
+            /public/game/assets/v15/trophies/manifest.json
             /public/game/assets/v16/franchise-trophies/manifest.json
             /public/game/assets/v17/enemy-trophies/manifest.json
       - name: Setup Node 22 + npm cache
