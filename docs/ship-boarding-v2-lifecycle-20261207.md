@@ -892,7 +892,8 @@ retour V10 existant; elle ne crée aucun nouveau captif.
 tests/ship-boarding-captives-v11.test.mjs, branchée au workflow
 ship-boarding-v2.yml, couvre ascension par vraie échelle, échelle
 absente, survivant réellement bloquant dans les deux sens, ennemi d'un
-autre étage et refus de l'embarquement depuis une coursive supérieure.
+autre étage, refus de l'embarquement depuis une coursive supérieure
+et affichage indicatif de l'échelle directement observée par le HUD.
 Ce sont des tests écrits, **pas une affirmation de CI, build ou
 validation navigateur réussis**.
 
