@@ -194,3 +194,34 @@ test('real garage, driving controller, overlay and ownership registry all use th
  assert.match(controller,/state.active.chassisIdV21!==active.chassisIdV21/);
  assert.match(registry,/Achat de châssis V21/);
 });
+
+test('V21 physical recovery archives the exact chassis and bills towing without restoring it',()=>{
+ const s=fixture(),purchased=buy(s),current=advance(s,purchased),id='chassis-v21-0001';
+ const launched=command(current,{type:'start',modelId:BIKE,loaned:false,chassisIdV21:id});
+ assert.equal(launched.accepted,true,launched.message);
+ const running=advance(current,launched);
+ const simulated=command(running,{type:'drive',runId:launched.state.active.id,
+  inputs:Array.from({length:12},()=>({...INPUT}))});
+ assert.equal(simulated.accepted,true,simulated.message);
+ const beforeExtra=structuredClone(simulated.state.chassisV21.entries[0]);
+ const beforePrimary=structuredClone(simulated.state.owned[0]);
+ const recovered=command(advance(running,simulated),{type:'recover',runId:launched.state.active.id});
+ assert.equal(recovered.accepted,true,recovered.message);
+ assert.equal(recovered.state.active,null);
+ assert.equal(recovered.state.lastReport.chassisIdV21,id);
+ assert.equal(recovered.state.lastReport.modelId,BIKE);
+ assert.equal(recovered.state.lastReport.result,'recovered');
+ assert(recovered.state.recoveryDebt>=20);
+ assert.deepEqual(recovered.state.chassisV21.entries[0],beforeExtra,
+  'towing never fixes or resets the actual transported vehicle');
+ assert.deepEqual(recovered.state.owned[0],beforePrimary,
+  'another bike is not changed by recovering the extra one');
+ assert.equal(ledger.inspectMobilityLedger(recovered.state,OWNER).status,'valid');
+ const debtSave=advance(running,recovered);
+ assert.equal(buy(debtSave).accepted,false,'unpaid towing locks additional purchases');
+ const paid=command(debtSave,{type:'settle-recovery',expectedCost:recovered.state.recoveryDebt});
+ assert.equal(paid.accepted,true,paid.message);
+ assert.equal(paid.state.recoveryDebt,0);
+ assert.deepEqual(paid.state.chassisV21.entries[0],beforeExtra,'payment never repairs the bike');
+ assert.equal(ledger.inspectMobilityLedger(paid.state,OWNER).status,'valid');
+});
