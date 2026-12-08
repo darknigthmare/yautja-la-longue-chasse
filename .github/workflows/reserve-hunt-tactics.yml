@@ -111,7 +111,9 @@ jobs:
           if-no-files-found: warn
   reserve-hunt:
     name: Reserve and legacy regressions, then the real browser recipe
-    runs-on: ubuntu-latest
+    # Keep the browser's OS/font baseline stable instead of inheriting a new
+    # ubuntu-latest image and its large system-library upgrades mid-recipe.
+    runs-on: ubuntu-24.04
     timeout-minutes: 35
     steps:
       - name: Checkout the complete source graph and selected runtime assets
@@ -267,7 +269,7 @@ jobs:
       - name: Install the Chromium headless shell pinned by playwright-core
         id: browser-install
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
-        timeout-minutes: 8
+        timeout-minutes: 12
         # npm ci pins playwright-core; its bundled CLI selects the matching browser
         # revision. No separate Playwright package or host Chrome is substituted.
         run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
