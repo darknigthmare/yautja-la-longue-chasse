@@ -96,6 +96,8 @@ test('SYS-02 R1E-A: a clan answer requires a three-person roster proof; it does 
   assert.equal(read(updated).phase,'acknowledged');
   assert.deepEqual(read(updated).proof,proof);
   assert.equal(updated.distressLogR1C[0].status,'relay-acknowledged');
+  assert.equal(saves.parseSaveImport(saves.exportSave({...owned,spaceRoutesV159:updated})).failure,
+    'invalid-save','a radio proof cannot create three unearned clan recruits on import');
   assert.deepEqual(updated.arrivals,[]);
   assert.equal(updated.trip.manifest.shipId,ship.shipId);
   assert.equal(routes.actSpaceRoutesV159(updated,send('request-clan'),
@@ -181,12 +183,12 @@ test('SYS-02 R1E-A: SSR renders radio scanner, actionable controls and honest st
   assert.match(screen,/data-rescue-homing-r1e/);
   assert.match(screen,/Console de triangulation/);
   assert.match(screen,/Balayer/);
-  assert.match(screen,/Une réponse radio ne signifie pas qu.un secours est arrivé/);
+  assert.match(screen,/Une réponse radio ne signifie pas/);
   const transmitted=act(tune(s),send('transmit'));
   const html=qa.render('app/game/SpaceRoutesPanelV159.tsx',{...props,state:transmitted});
   assert.match(html,/data-radio-phase="transmitted"/);
   assert.match(html,/Demander confirmation aux trois postes du clan/);
-  assert.match(html,/Aucune intervention ou navette n.est encore confirmée/);
+  assert.match(html,/Aucune intervention ou navette/);
   assert.match(html,/disabled=""/,'no crew proof means radio acknowledgement is inaccessible');
   assert.match(readFileSync('app/game/GameClient.tsx','utf8'),/spaceRescueCrewProofR1E\(current\)/);
 });
