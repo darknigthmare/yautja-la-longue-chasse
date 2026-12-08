@@ -172,6 +172,11 @@ export interface BoardingCaptiveReturnInputV10 {
   player:BoardingReturnBodyV7;world:BoardingReturnWorldV7;
   release:boolean;carry:boolean;interact:boolean;atHatch:boolean;
   leave:boolean; armed:boolean;
+  reactorDisarmed?:boolean;
+  /** Live hostile contacts and sabotage breaches from this SAME boarding. */
+  contacts?:readonly {id:string;at:number;status:string;yV9?:number;heightV9?:number}[];
+  breaches?:readonly {id:string;from:number;to:number;damagePerSecond:number}[];
+  sealedBreaches?:readonly string[];
 }
 export function stepBoardingReturnCaptivesV10(
   old:readonly BoardingReturnCaptiveV10[], i:BoardingCaptiveReturnInputV10,
@@ -207,11 +212,35 @@ export function stepBoardingReturnCaptivesV10(
       const stepped=stepBoardingReturnMotionV7(a.body,i.world,{
         desiredProgress:desired,dt,jump:false,climbUp:false,climbDown:false});
       a.body=stepped.body;
+      for(const hostile of i.contacts??[]){
+        if(hostile.status!=="active")continue;
+        const barrier=hostile.at-24;
+        if(center>=barrier||a.body.x+a.body.width/2<barrier)continue;
+        // A guard at another floor is not an invisible blocker.
+        if(hostile.yV9!==undefined&&hostile.heightV9!==undefined &&
+           Math.abs(a.body.y+a.body.height/2-hostile.yV9)>
+             (a.body.height+hostile.heightV9)/2+18)continue;
+        a.body={...a.body,
+          x:clamp(barrier-a.body.width/2,0,i.world.width-a.body.width),
+          velocityX:0};
+      }
     }
     if(a.status==="freed"||a.status==="restrained"){
       const harm=boardingReturnHazardDamageV7(i.world,original,a.body,i.elapsed,dt,a.damageRemainder);
-      a.damageRemainder=harm.residual;
-      a.health=Math.max(0,a.health-harm.damage);
+      let total=harm.damage+harm.residual;
+      if(i.armed||i.reactorDisarmed)for(const breach of i.breaches??[]){
+        if(i.sealedBreaches?.includes(breach.id))continue;
+        const beforeX=original.x+original.width/2,afterX=a.body.x+a.body.width/2;
+        const length=Math.abs(afterX-beforeX);
+        const crossed=Math.max(0,Math.min(Math.max(beforeX,afterX),breach.to)-
+          Math.max(Math.min(beforeX,afterX),breach.from));
+        const exposed=length>0?dt*crossed/length:
+          afterX>=breach.from&&afterX<=breach.to?dt:0;
+        total+=exposed*breach.damagePerSecond;
+      }
+      const damage=Math.floor(total);
+      a.damageRemainder=total-damage;
+      a.health=Math.max(0,a.health-damage);
       if(a.health===0)a.status="downed";
     }
     const near= i.atHatch && Math.abs(a.body.x+a.body.width/2-i.distance)<=90 &&
