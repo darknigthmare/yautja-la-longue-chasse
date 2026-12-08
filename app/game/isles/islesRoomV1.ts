@@ -1,6 +1,7 @@
 import {createIslesPresentationStoreV269, parseIslesAppearancePacketV269, parseIslesPresentationPacketV269,
   islesPresentationSessionValidV269, islesRecordV269, ISLES_PRESENTATION_LIMITS_V269,
   type IslesAppearancePacketV269, type IslesPresentationPacketV269} from "./islesHunterPresentationV269";
+import {createIslesVocalStoreV270, parseIslesVocalPacketV270, type IslesVocalPacketV270} from "./islesVocalProtocolV270";
 /** The Isles V1 · minimal network room for the test island (production step 2: 2 then 6 players).
  * Server-side and transport-free: the WebSocket service (scripts/serve-isles-room-v1.mjs) feeds it
  * messages and broadcasts its snapshots. Movement is predicted by each client and checked here
@@ -23,7 +24,8 @@ export type IslesClientMessageV1 =
   | {t: "input"; seq: number; x: number; y: number; z: number; facing: number; cloaked: boolean}
   | {t: "strike"; seq: number; target: string}
   | {t: "appearance"; packet: IslesAppearancePacketV269}
-  | {t: "presentation"; packet: IslesPresentationPacketV269};
+  | {t: "presentation"; packet: IslesPresentationPacketV269}
+  | {t: "vocal"; packet: IslesVocalPacketV270};
 
 export type IslesServerMessageV1 =
   | {t: "welcome"; id: string; protocol: number; spawn: {x: number; z: number}; maxPlayers: number; snapshotHz: number}
@@ -35,7 +37,8 @@ export type IslesServerMessageV1 =
   | {t: "kill"; prey: string; by: string; name: string}
   | {t: "left"; id: string}
   | {t: "appearance"; id: string; packet: IslesAppearancePacketV269}
-  | {t: "presentation"; id: string; packet: IslesPresentationPacketV269};
+  | {t: "presentation"; id: string; packet: IslesPresentationPacketV269}
+  | {t: "vocal"; id: string; packet: IslesVocalPacketV270};
 
 interface Seat extends IslesNetPlayerV1 { lastInputAt: number; lastSeq: number; lastStrikeAt: number; spawnIndex: number }
 
@@ -64,8 +67,9 @@ export function parseIslesClientMessageV1(text: string): IslesClientMessageV1 | 
     return name ? {t: "hello", name, protocol: ISLES_PROTOCOL_V1,
       ...(islesPresentationSessionValidV269(m.presentationSession) ? {presentationSession: m.presentationSession} : {})} : null;
   }
-  if (m.t === "appearance" || m.t === "presentation") {
+  if (m.t === "appearance" || m.t === "presentation" || m.t === "vocal") {
     if (Object.keys(m).some(key => key !== "t" && key !== "packet")) return null;
+    if (m.t === "vocal") { const packet = parseIslesVocalPacketV270(m.packet); return packet ? {t: "vocal", packet} : null; }
     if (m.t === "appearance") { const packet = parseIslesAppearancePacketV269(m.packet); return packet ? {t: "appearance", packet} : null; }
     const packet = parseIslesPresentationPacketV269(m.packet); return packet ? {t: "presentation", packet} : null;
   }
@@ -83,9 +87,10 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
   const {map, net} = options;
   const seats = new Map<string, Seat>();
   const cosmetics = createIslesPresentationStoreV269();
+  const vocals = createIslesVocalStoreV270(cosmetics.clock);
   const appearances = new Map<string, IslesAppearancePacketV269>(), presentations = new Map<string, IslesPresentationPacketV269>();
   const presentationAt = new Map<string, number>(), appearanceAt = new Map<string, number>();
-  const syncCosmetics = () => cosmetics.sync([...seats.values()]);
+  const syncCosmetics = () => { const members = [...seats.values()]; cosmetics.sync(members); vocals.sync(members); };
   const spawns = (map.markers.netSpawns ?? map.markers.spawn).map(([x, z]) => tileCenterV1(map, x, z));
   const preyHome = options.preyStart ?? markerV1(map, "prey");
   const prey: IslesNetPreyV1 & {respawnAt: number; goalX: number; goalZ: number} = {
@@ -138,6 +143,11 @@ export function createIslesRoomV1(options: IslesRoomOptionsV1) {
       if (!seats.has(id) || !packet || now - (presentationAt.get(id) ?? -Infinity) < .04 || !cosmetics.presentation(id, packet, now * 1000)) return null;
       presentations.set(id, packet); presentationAt.set(id, now);
       return {t: "presentation", id, packet};
+    },
+    /** A live transient only. Identity comes from the socket seat; no join/snapshot replay exists. */
+    vocal(id: string, raw: unknown, now: number): IslesServerMessageV1 | null {
+      const packet = parseIslesVocalPacketV270(raw);
+      return seats.has(id) && packet && vocals.receive(id, packet, now * 1000) ? {t: "vocal", id, packet} : null;
     },
     /** A join restores only the current appearance and pose; transient cues are baselines. */
     presentationReplay(now: number = 0): IslesServerMessageV1[] {
@@ -234,8 +244,9 @@ export function parseIslesServerMessageV1(text: string): IslesServerMessageV1 | 
   const n = (v: unknown, min: number, max: number): v is number => typeof v === "number" && Number.isFinite(v) && v >= min && v <= max;
   const integer = (v: unknown, min: number, max = 2147483647): v is number => Number.isInteger(v) && n(v, min, max);
   const point = (v: unknown): v is Record<string, unknown> & {x: number; z: number} => islesRecordV269(v) && n(v.x, -1e6, 1e6) && n(v.z, -1e6, 1e6);
-  if (m.t === "appearance" || m.t === "presentation") {
+  if (m.t === "appearance" || m.t === "presentation" || m.t === "vocal") {
     if (!id(m.id) || Object.keys(m).some(key => !["t", "id", "packet"].includes(key))) return null;
+    if (m.t === "vocal") { const packet = parseIslesVocalPacketV270(m.packet); return packet ? {t: "vocal", id: m.id, packet} : null; }
     if (m.t === "appearance") { const packet = parseIslesAppearancePacketV269(m.packet); return packet ? {t: "appearance", id: m.id, packet} : null; }
     const packet = parseIslesPresentationPacketV269(m.packet); return packet ? {t: "presentation", id: m.id, packet} : null;
   }

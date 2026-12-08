@@ -14,7 +14,7 @@ const built = await build({ stdin: { contents: `${source}
 export { makeGameState, makeEnemy, stepGame, hurtPlayer, damageEnemy, updateHuntRitesV77,
   riteContextV77, riteRuntimeOptionsV112, syncCarcassTransportV112, drawHuntRiteCorpsesV77,
   createEmptyHunterAssetBank, renderGame, interact, finishTrophyExtraction, captureCheckpoint, resultFor, riteSourceLabelV77,
-  currentHuntFieldWorkV112, solvePlayerRigFrame, drawHunterLayeredParts, restoreCheckpoint, serializeActiveHuntCheckpoint };
+  currentHuntFieldWorkV112, currentHuntSuspensionV271, solvePlayerRigFrame, drawHunterLayeredParts, restoreCheckpoint, serializeActiveHuntCheckpoint };
 export { defaultSave } from './save';
 export { MISSION_BY_ID } from './data';
 export { startHuntRiteV77 } from './systems/ritesOfHuntV77';
@@ -23,6 +23,7 @@ export { deliverHarvestV112, harvestInventoryForV112 } from './systems/harvestIn
 export { enemyTrophyGameplayForEnemyId } from './enemyTrophyGameplayV18';
 export { USER_HUNTER_VARIANTS, selectUserHunterVariant, userHunterVariantParts } from './userHunterVariants';
 export { describeSuspendedCorpseV270 } from './systems/huntRitualPresentationV270';
+export { huntSuspensionCableV271 } from './systems/huntSuspensionPresentationV271';
 export const decodeStoredCheckpoint = serialized => deserializeActiveHuntCheckpoint(JSON.parse(serialized));`,
   resolveDir: fileURLToPath(new URL('../app/game/', import.meta.url)), sourcefile: fileURLToPath(canvasUrl), loader: 'tsx' },
   bundle: true, write: false, format: 'cjs', platform: 'node', jsx: 'automatic',
@@ -402,5 +403,121 @@ test('a suspended native carcass drips from its head, then from its remaining ne
     assert.equal(f.state.goreParticles.length, 1);
     assert.equal(f.state.goreParticles[0].x, origin.x); assert.equal(f.state.goreParticles[0].y, origin.y);
     assert.notDeepEqual(plain(pose.neck), plain(pose.head), 'the two emitters are spatially distinct');
+  }
+});
+
+test('a relocated structural socket keeps the confirmed cable, body and saved anchor together without repeating the hang', () => {
+  const f = fixture(); completeRite(f, 'flay'); completeRite(f, 'carry'); completeRite(f, 'hang');
+  const original = plain(f.state.huntRites), oldAnchor = original.corpses[0].hangingAt;
+  f.state.world.climbables[0].x += 24; f.state.world.climbables[0].y -= 18;
+  r.syncCarcassTransportV112(f.state);
+  const corpse = f.state.huntRites.corpses[0];
+  assert.deepEqual(plain(corpse.hangingAt), { x: oldAnchor.x + 24, y: oldAnchor.y - 18 });
+  assert.equal(corpse.x, corpse.hangingAt.x); assert.equal(corpse.y, corpse.hangingAt.y + 82);
+  assert.equal(f.enemy.x + f.enemy.width / 2, corpse.x); assert.equal(f.enemy.y + f.enemy.height, corpse.y);
+  const pose = r.describeSuspendedCorpseV270({ corpse, width: f.enemy.width, height: f.enemy.height, elapsed: f.state.elapsed });
+  assert.deepEqual(plain(pose.anchor), plain(corpse.hangingAt));
+  assert.equal(corpse.suspendedAtV270, original.corpses[0].suspendedAtV270);
+  assert.equal(f.state.huntRites.honorDelta, original.honorDelta);
+  assert.deepEqual(plain(f.state.huntRites.completedEventIds), original.completedEventIds);
+  const saved = r.captureCheckpoint(f.state, 'resume');
+  // The rite ledger is restored against this authored geometry. The global
+  // mission decoder intentionally rebuilds the canonical map, not our moved fixture tree.
+  const restored = r.restoreRitesRuntimeV77(plain(saved.huntRites), saved.huntRites.runId, f.mission.id,
+    saved.enemies, saved.elapsed, r.riteSourceLabelV77, r.riteRuntimeOptionsV112(f.state));
+  assert.ok(restored); assert.deepEqual(plain(restored.corpses[0].hangingAt), plain(corpse.hangingAt));
+  const stable = JSON.stringify(f.state.huntRites); r.syncCarcassTransportV112(f.state);
+  assert.equal(JSON.stringify(f.state.huntRites), stable, 'reconciling the same geometry is idempotent');
+});
+
+test('native hauling pauses, cancels and resumes its saved progress before one attachment receipt', () => {
+  const f = fixture(); completeRite(f, 'flay'); completeRite(f, 'carry');
+  const rewards = JSON.stringify({ honor: f.state.honor, drops: f.state.regularTrophyDrops,
+    specimens: f.state.huntRites.specimensV112, inventory: f.save.inventory });
+  startRite(f, 'hang'); for (let i = 0; i < 15; i++) f.riteTick();
+  const hauling = r.currentHuntSuspensionV271(f.state); assert.ok(hauling);
+  assert.equal(hauling.duration, 2.5); assert.equal(hauling.supportId, r.riteRuntimeOptionsV112(f.state).supports[0].id);
+  assert.equal(r.currentHuntFieldWorkV112(f.state), null, 'the dedicated suspension gesture owns hang');
+  const pausedFrame = plain(r.solvePlayerRigFrame(f.state)); f.state.paused = true;
+  const paused = JSON.stringify({ elapsed: f.state.elapsed, player: f.state.player, rites: f.state.huntRites });
+  f.tick(90);
+  const draw = recorder(); r.drawHunterLayeredParts(draw.context, f.state, f.save.loadout, f.save.appearance, artBank(), 1, false);
+  assert.equal(JSON.stringify({ elapsed: f.state.elapsed, player: f.state.player, rites: f.state.huntRites }), paused);
+  assert.deepEqual(plain(r.solvePlayerRigFrame(f.state)), pausedFrame);
+  assert.equal(r.currentHuntSuspensionV271(f.state, { ...f.state.player }), null, 'a different actor cannot borrow this operation');
+  const companion = { ...f.state, player: { ...f.state.player }, huntRites: { ...f.state.huntRites, operation: null } };
+  assert.equal(r.currentHuntSuspensionV271(companion), null, 'the companion facade has no hauling gesture');
+
+  f.state.paused = false; f.state.damageTaken++; f.riteTick();
+  assert.equal(f.state.huntRites.operation, null); assert.equal(r.currentHuntSuspensionV271(f.state), null);
+  assert.equal(f.state.huntRites.corpses[0].supportId, null); assert.equal(f.state.huntRites.corpses[0].suspendedAtV270, undefined);
+  assert.equal(f.state.huntRites.completedEventIds.includes('hang:body'), false);
+  startRite(f, 'hang'); for (let i = 0; i < 18; i++) f.riteTick();
+  const snapshot = r.captureCheckpoint(f.state, 'resume'), beforeRestore = plain(r.solvePlayerRigFrame(f.state));
+  const restored = r.restoreRitesRuntimeV77(plain(snapshot.huntRites), snapshot.huntRites.runId, f.mission.id,
+    snapshot.enemies, snapshot.elapsed, r.riteSourceLabelV77, r.riteRuntimeOptionsV112(f.state));
+  assert.ok(restored); f.state.huntRites = restored;
+  assert.equal(f.state.huntRites.operation.elapsed, snapshot.huntRites.operation.elapsed);
+  assert.deepEqual(plain(r.solvePlayerRigFrame(f.state)), beforeRestore, 'the restored operation resumes the same grip and effort');
+  const elapsedAtResume = f.state.huntRites.operation.elapsed;
+  let resumedSeconds = 0;
+  for (let i = 0; i < 100 && f.state.huntRites.operation; i++) { f.riteTick(); resumedSeconds += .05; }
+  assert.equal(f.state.huntRites.operation, null);
+  assert.ok(Math.abs(elapsedAtResume + resumedSeconds - 2.5) <= .050001, 'presentation adds no time to the admitted rite');
+  assert.equal(r.currentHuntSuspensionV271(f.state), null);
+  assert.equal(f.state.huntRites.completedEventIds.filter(id => id === 'hang:body').length, 1);
+  assert.equal(f.state.huntRites.corpses.length, 1); assert.equal(f.state.enemies.length, 1);
+  assert.equal(JSON.stringify({ honor: f.state.honor, drops: f.state.regularTrophyDrops,
+    specimens: f.state.huntRites.specimensV112, inventory: f.save.inventory }), rewards);
+  const completed = JSON.stringify(f.state.huntRites); r.syncCarcassTransportV112(f.state);
+  r.drawHunterLayeredParts(recorder().context, f.state, f.save.loadout, f.save.appearance, artBank(), 1, false);
+  assert.equal(JSON.stringify(f.state.huntRites), completed, 'post-completion rendering cannot repeat the receipt');
+});
+
+test('native hauling runs the cable through both selected palms above armor, stows props and releases the hands', () => {
+  for (const variantId of [null, 'series03-bone-shield-spear', 'series03-gold-trophy-red-cape']) for (const facing of [-1, 1]) {
+    const f = fixture('colonial-marine', true, variantId), bank = artBank(), selected = f.save.appearance;
+    selected.trophyAdornmentId = 'none'; selected.skinPatternIdV146 = undefined;
+    selected.chromaticsV113 = null; selected.piecesV146 = {};
+    const image = id => ({ fixtureId: id, src: `fixture:${id}`, width: 256, height: 384,
+      complete: true, naturalWidth: 256, naturalHeight: 384 });
+    let armor, front, back, carried;
+    if (variantId) {
+      const parts = r.userHunterVariantParts(selected);
+      selected.userVariant.slotColors = Object.fromEntries(parts.map(part => [part.slot, null]));
+      for (const part of parts) bank.hunterUserVariants[part.id] = image(part.id);
+      const sprite = slot => bank.hunterUserVariants[parts.find(part => part.slot === slot).id];
+      armor = sprite('chest'); front = sprite('hand-front'); back = sprite('hand-back');
+      carried = sprite(variantId.includes('shield') ? 'shield' : 'held-trophy');
+    } else {
+      for (const part of Object.keys(bank.hunterBodyParts)) bank.hunterBodyParts[part] = image(part);
+      bank.hunterArmor.knee = image('native-knee-plate');
+      armor = bank.hunterArmor.knee; front = bank.hunterBodyParts['hand-front']; back = bank.hunterBodyParts['hand-back'];
+    }
+    completeRite(f, 'flay'); completeRite(f, 'carry');
+    f.state.player.facing = facing;
+    f.state.world.climbables[0].x += facing < 0 ? -52 : 0;
+    r.syncCarcassTransportV112(f.state);
+    startRite(f, 'hang'); for (let i = 0; i < 15; i++) f.riteTick();
+    const suspension = r.currentHuntSuspensionV271(f.state), frame = r.solvePlayerRigFrame(f.state);
+    assert.ok(suspension); assert.equal(suspension.facing, facing);
+    const cable = r.huntSuspensionCableV271(suspension, frame), draw = recorder();
+    const original = JSON.stringify({ player: f.state.player, rites: f.state.huntRites, selected });
+    r.drawHunterLayeredParts(draw.context, f.state, { ...f.save.loadout, weaponIds: [], gearIds: [] }, selected, bank, 1, false);
+    assert.equal(JSON.stringify({ player: f.state.player, rites: f.state.huntRites, selected }), original);
+    const cableIndex = draw.calls.findIndex((call, index) => call[0] === 'moveTo' && call[1] === cable.anchor.x && call[2] === cable.anchor.y &&
+      draw.calls[index + 1]?.[0] === 'lineTo' && draw.calls[index + 1][1] === cable.frontGrip.x && draw.calls[index + 1][2] === cable.frontGrip.y &&
+      draw.calls[index + 2]?.[0] === 'lineTo' && draw.calls[index + 2][1] === cable.backGrip.x && draw.calls[index + 2][2] === cable.backGrip.y);
+    const layerIndex = sprite => draw.calls.findLastIndex(([op, img]) => op === 'drawImage' && img === sprite);
+    assert.ok(cableIndex > layerIndex(armor) && layerIndex(armor) >= 0, `${variantId ?? 'native'}/${facing}: cable clears the armor`);
+    assert.ok(layerIndex(front) > cableIndex && layerIndex(back) > cableIndex, 'both palms cover the strand at their solved contact');
+    if (carried) assert.equal(layerIndex(carried), -1, 'a shield or carried trophy cannot occupy a hauling hand');
+    f.state.damageTaken++; f.riteTick();
+    assert.equal(r.currentHuntSuspensionV271(f.state), null);
+    const released = recorder(); r.drawHunterLayeredParts(released.context, f.state,
+      { ...f.save.loadout, weaponIds: [], gearIds: [] }, selected, bank, 1, false);
+    assert.equal(released.calls.some(call => call[0] === 'moveTo' && call[1] === cable.anchor.x && call[2] === cable.anchor.y), false);
+    if (carried) assert.ok(released.calls.some(([op, img]) => op === 'drawImage' && img === carried));
+    assert.equal(f.state.huntRites.completedEventIds.includes('hang:body'), false);
   }
 });

@@ -56,7 +56,11 @@ Le geste est recalculé après adaptation aux proportions des personnages person
 
 Un cri `yautja-pain`, le signal facial de douleur et un bruit perceptible par l'IA sont déclenchés une seule fois à un marqueur de la phase payée. Une pause, une interruption ou une reprise ne répète pas ce marqueur ni la consommation du médicomp. Le bruit de douleur porte à 420 unités avec une intensité de .68, choix de gameplay explicite. Le soin conserve sa durée historique (.65 s de préparation et 1.25 s d'application), son gain de 46 % de santé maximale et sa consommation d'une charge. La douleur n'inflige pas de dégâts supplémentaires.
 
-## Vérification de la suite
+## Suite V271
+
+La [suite V271](hunt-feedback-v271.md) ajoute la traction du câble à deux mains, la présentation anatomique des prises dans l'atelier et le rangement de la pince avant fermeture du médicomp. Elle corrige aussi le raccord du crochet pendant la sortie du camouflage. Ses preuves sont conservées séparément dans [`production/hunt-feedback-v271`](../production/hunt-feedback-v271/verification.json).
+
+## Vérification de la suite V270
 
 Le [complément détaillé](hunt-feedback-followthrough-v270.md) décrit les corrections apportées après la première publication. Ses preuves sont conservées dans [`production/hunt-feedback-v270/followthrough`](../production/hunt-feedback-v270/followthrough/verification.json).
 

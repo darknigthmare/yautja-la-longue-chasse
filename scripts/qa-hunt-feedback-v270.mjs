@@ -27,7 +27,7 @@ const bundle = await build({ absWorkingDir: root, entryPoints: ['tests/browser/h
         const anchor = '    canvas,\n    /** Ground anchor in top-left texture coordinates';
         assert.ok(contents.includes(anchor), 'exact native renderer return identified');
         contents = contents.replace(anchor, '    qaBank: bank,\n    canvas,\n    /** Ground anchor in top-left texture coordinates');
-        contents += '\nexport const qaHuntFeedbackV270 = { makeGameState, makeEnemy, stepGame, damageEnemy, updateHuntRitesV77, riteContextV77, solvePlayerRigFrame, drawHunterLayered, drawHuntRiteCorpsesV77, drawNamedTrophyAtAnchor, createModularHunterCanvasRenderer };\n';
+        contents += '\nexport const qaHuntFeedbackV270 = { makeGameState, makeEnemy, stepGame, damageEnemy, updateHuntRitesV77, riteContextV77, riteRuntimeOptionsV112, syncCarcassTransportV112, currentHuntSuspensionV271, forceDecloak, renderGame, solvePlayerRigFrame, drawHunterLayered, drawHuntRiteCorpsesV77, drawNamedTrophyAtAnchor, createModularHunterCanvasRenderer };\n';
       }
       return { contents, loader: extension === 'css' ? (args.path.endsWith('.module.css') ? 'local-css' : 'css') : extension };
     });
@@ -66,6 +66,22 @@ async function check(name, run) {
   try { const evidence = await run(); checks.push({ name, status: 'pass', evidence }); console.log('PASS', name); }
   catch (error) { checks.push({ name, status: 'fail', error: String(error) }); throw error; }
 }
+function checkHaulingEvidence(r) {
+  assert.equal(r.receiptCount, 1); assert.equal(r.bodyCount, 1); assert.equal(r.enemyCount, 1);
+  assert.equal(r.operationComplete, true); assert.equal(r.frozen, true); assert.equal(r.duration, 2.5);
+  assert.deepEqual(r.missing, []); assert.equal(new Set(r.samples.map(sample => sample.digest)).size, 6);
+  for (const sample of r.samples.slice(0, -1)) {
+    const bodyAnchor = { x: sample.pose.anchor.x, y: sample.pose.anchor.y };
+    assert.deepEqual(bodyAnchor, { x: r.support.x, y: r.support.y });
+    assert.deepEqual(sample.cable.anchor, bodyAnchor); assert.deepEqual(sample.cable.frontGrip, sample.hand);
+    assert.ok(sample.footDrift < 1e-6);
+    assert.ok(sample.layers.armor >= 0 && sample.layers.cable > sample.layers.armor);
+    assert.ok(sample.layers.front > sample.layers.cable && sample.layers.back > sample.layers.cable);
+  }
+  assert.equal(r.samples.at(-1).cable, null); assert.equal(r.samples.at(-1).layers.cable, -1);
+  assert.ok(r.samples[0].pose.ankles.y > r.samples.at(-1).pose.ankles.y + 30, 'the admitted corpse actually rises to its socket');
+  for (let i = 1; i < r.samples.length; i++) assert.ok(r.samples[i].pose.ankles.y <= r.samples[i - 1].pose.ankles.y + 1e-6);
+}
 try {
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? '/tmp/chromium', headless: true,
     args: ['--no-sandbox', '--disable-dev-shm-usage', '--disable-gpu'] });
@@ -86,6 +102,48 @@ try {
   await check('reduced motion and gore keep the treatment legible through the same simulation', async () => {
     const r = await page.evaluate(() => window.huntFeedbackQA.medicalSheet(true, true));
     assert.equal(r.sounds.filter(s => s === 'yautja-pain').length, 1); return capture('medicomp-reduced', r);
+  });
+  await check('the native clamp returns to its open tray at 1.64 seconds and is stowed before the kit closes at 1.82 seconds', async () => {
+    const r = await page.evaluate(() => window.huntFeedbackQA.medicalTailSheet());
+    assert.ok(Math.abs(r.samples[0].elapsed - 1.64) < 1e-8); assert.ok(Math.abs(r.samples[1].elapsed - 1.82) < 1e-8);
+    assert.equal(r.samples[0].kitOpen, 1); assert.equal(r.samples[0].drawer, 1); assert.equal(r.samples[0].toolReach, 0);
+    assert.ok(r.samples[0].toolVisibility > 0 && r.samples[0].toolVisibility < 1);
+    assert.equal(r.samples[1].toolVisibility, 0); assert.equal(r.samples[1].drawer, 0);
+    assert.ok(r.samples[1].kitOpen > 0 && r.samples[1].kitOpen < 1); assert.ok(r.samples[1].settle < r.samples[0].settle);
+    assert.notEqual(r.samples[0].digest, r.samples[1].digest); assert.equal(r.sounds.filter(s => s === 'yautja-pain').length, 1);
+    assert.equal(r.charges, 0); assert.ok(Math.abs(r.health / r.maxHealth - .81) < 1e-6);
+    return capture('medicomp-return-and-stow', r);
+  });
+  await check('six native hauling phases connect both hands to the admitted socket and finish with one attached body', async () => {
+    const r = await page.evaluate(() => window.huntFeedbackQA.haulingSheet()); checkHaulingEvidence(r);
+    assert.ok(r.samples[2].hand.y > r.samples[1].hand.y + 3); assert.ok(r.samples[4].hand.y > r.samples[3].hand.y + 3);
+    assert.ok(r.samples.every(sample => sample.facing === 1)); return capture('native-hauling-sequence', r);
+  });
+  await check('the left-facing custom shield anatomy frees both hauling hands and restores its shield after the actual receipt', async () => {
+    const r = await page.evaluate(() => window.huntFeedbackQA.haulingSheet('series03-bone-shield-spear', -1)); checkHaulingEvidence(r);
+    assert.equal(r.loadedParts, 30); assert.ok(r.samples.every(sample => sample.facing === -1));
+    assert.deepEqual(r.samples.map(sample => sample.carriedDraws), [0, 0, 0, 0, 0, 1]);
+    return capture('custom-hauling-left', r);
+  });
+  await check('reduced-motion hauling holds the same two grips while the admitted body continues to its socket', async () => {
+    const r = await page.evaluate(() => window.huntFeedbackQA.haulingSheet(null, 1, true)); checkHaulingEvidence(r);
+    for (const sample of r.samples.slice(2, 5)) {
+      assert.deepEqual(sample.cable.frontGrip, r.samples[1].cable.frontGrip);
+      assert.deepEqual(sample.cable.backGrip, r.samples[1].cable.backGrip);
+    }
+    return capture('hauling-reduced-motion', r);
+  });
+  await check('actual cloak buffers preserve pixels at both lateral hauling guides during native decloaking', async () => {
+    const r = await page.evaluate(() => window.huntFeedbackQA.haulingCloakSheet());
+    assert.deepEqual(r.samples.map(sample => sample.facing), [1, -1]);
+    for (const sample of r.samples) {
+      assert.equal(sample.outsidePreviousBounds, true); assert.ok(sample.oldGap > 18);
+      assert.ok(sample.cloakAmount > .6 && sample.cloakAmount < .7); assert.ok(Math.abs(sample.progress - .1) < 1e-8);
+      const present = sample.buffers.filter(buffer => buffer.guideAlphaPixels > 0);
+      assert.ok(present.length >= 2, 'the real body and refracted silhouette both keep nontransparent guide pixels');
+      assert.ok(present.every(buffer => sample.screenGuide.x - 4 >= buffer.x && sample.screenGuide.x + 4 <= buffer.x + buffer.width));
+    }
+    return capture('lateral-hauling-during-decloak', r);
   });
   await check('the hanging body moves while the cable anchor and final length remain fixed', async () => {
     const r = await page.evaluate(() => window.huntFeedbackQA.suspendedSheet());

@@ -33,16 +33,26 @@ export function sampleYautjaCloakV267(args: {
   reduceMotion?: boolean; rupture?: boolean | YautjaCloakRupture;
 }) {
   const cfg = YAUTJA_CLOAK_PROFILES_V267[args.profile];
-  const age = Math.max(0,(Number.isFinite(args.now)?args.now:0)-(args.changedAt??-100));
+  const now=Number.isFinite(args.now)?args.now:0;
+  const changedAt=Number.isFinite(args.changedAt)?args.changedAt!:-100;
+  const age = Math.max(0,now-changedAt);
   const rupture = args.rupture === true ? "damage" : args.rupture || "manual";
   const duration = cfg.duration * (rupture === "damage" ? .5 : rupture === "energy" ? 1.22 : rupture === "water" ? .72 : 1);
   const transition = args.reduceMotion ? 1 : ease(age / duration);
   const target = args.cloaked ? 1 : 0;
   const from = args.fromAmount === undefined ? 1-target : clamp(args.fromAmount);
   const cloakAmount = from + (target-from)*transition;
-  const ripple = args.reduceMotion ? 0 : Math.sin(args.now * (args.profile === "upgrade-2018" ? 14 : 8))*cfg.shimmer;
+  return { ...sampleYautjaCloakAppearanceV270({...args,now,amount:cloakAmount,rupture}), transition };
+}
+/** Appearance of an already resolved amount; renderers must not restart its transition. */
+export function sampleYautjaCloakAppearanceV270(args:{
+  profile:YautjaCloakStyleV267;amount:number;now:number;reduceMotion?:boolean;rupture?:boolean|YautjaCloakRupture;
+}) {
+  const cfg=YAUTJA_CLOAK_PROFILES_V267[args.profile],cloakAmount=clamp(args.amount),now=Number.isFinite(args.now)?args.now:0;
+  const rupture=args.rupture===true?"damage":args.rupture||"manual";
+  const ripple = args.reduceMotion ? 0 : Math.sin(now * (args.profile === "upgrade-2018" ? 14 : 8))*cfg.shimmer;
   return {
-    alpha: clamp(1-cloakAmount*.84+ripple*cloakAmount*.3), cloakAmount, transition,
+    alpha: clamp(1-cloakAmount*.84+ripple*cloakAmount*.3), cloakAmount,
     refractionPx: args.reduceMotion ? 0 : cfg.refractionPx*cloakAmount,
     edgePulse: args.reduceMotion ? 0 : cfg.edge*cloakAmount*(rupture === "manual" ? .45 : 1),
     edgeColor: rupture === "water" ? "#bddcf4" : cfg.edgeColor,
@@ -66,13 +76,14 @@ export const YAUTJA_OPTICAL_MASKS_V267 = ["jungle","city","scar","celtic","chopp
 export function yautjaMaskHasLensesV267(maskId: string | null | undefined): boolean {
   return !!maskId && (YAUTJA_OPTICAL_MASKS_V267 as readonly string[]).includes(maskId);
 }
+export const YAUTJA_MASK_FLASH_DURATION_V267=.56;
 export function yautjaMaskFlashV267(args: {
   maskId: string | null | undefined; now: number; firedAt?: number | null;
   aiming?: boolean; scanning?: boolean; reducedFlashes?: boolean; intensity?: number; automatic?: boolean;
 }) {
   if (!yautjaMaskHasLensesV267(args.maskId)) return 0;
   const age=args.now-(args.firedAt??-100);
-  const pulse=age>=0&&age<.56?Math.sin(age/.56*Math.PI)**1.2:0;
+  const pulse=age>=0&&age<YAUTJA_MASK_FLASH_DURATION_V267?Math.sin(age/YAUTJA_MASK_FLASH_DURATION_V267*Math.PI)**1.2:0;
   const automatic=args.automatic===false?0:args.aiming?.10:args.scanning?.18:0;
   const value=(pulse*.92+automatic)*(args.intensity===undefined?.85:clamp(args.intensity));
   return clamp(Math.min(args.reducedFlashes?.28:1,value));

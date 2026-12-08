@@ -185,6 +185,10 @@ interface Peer {
   seq: number; t: number; offset: number | null; receivedAt: number; arrivalAt: number; appearanceAt: number; flashSeq: number; faceSeq: number;
   flashAt: number | null; face: IslesHunterPresentationViewV269["faceCue"];
 }
+/** Local-only clock mapping shared by transient companion streams; never sent on V269 wire. */
+export interface IslesPresentationClockV269 {
+  session: string; revision: number; offsetMs: number; receivedAt: number;
+}
 /** Membership owns all cache lifetimes. No pre-join buffering, and no departed ID can allocate a peer. */
 export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESENTATION_LIMITS_V269.peers) {
   const peers = new Map<string, Peer>();
@@ -228,6 +232,12 @@ export function createIslesPresentationStoreV269(maxPeers: number = ISLES_PRESEN
         fresh: ageMs <= ISLES_PRESENTATION_LIMITS_V269.freshMs,
         maskFlashAt: peer.flashAt !== null && now / 1000 - peer.flashAt < ISLES_PRESENTATION_LIMITS_V269.cueMs / 1000 ? peer.flashAt : null,
         faceCue: peer.face && now / 1000 - peer.face.at < ISLES_PRESENTATION_LIMITS_V269.cueMs / 1000 ? peer.face : null};
+    },
+    clock(id: string): IslesPresentationClockV269 | null {
+      const peer = peers.get(id);
+      return peer?.profile && peer.frame && peer.offset !== null ? {
+        session: peer.session, revision: peer.revision, offsetMs: peer.offset, receivedAt: peer.receivedAt,
+      } : null;
     },
     clear() { peers.clear(); }, size: () => peers.size,
   };

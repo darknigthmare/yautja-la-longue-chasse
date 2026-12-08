@@ -23,6 +23,8 @@ export interface MedicompPresentationV270 {
   kitOpen: number;
   drawer: number;
   toolReach: number;
+  /** The tool fades only while being returned into the still-open tray. */
+  toolVisibility: number;
   toolClosure: number;
   pain: number;
   tremor: number;
@@ -50,16 +52,19 @@ export function sampleMedicompV270(
   const age = MEDICOMP_PHASE_SECONDS_V270[treatment.phase] - treatment.remainingSeconds;
   const elapsed = age + (preparation ? 0 : MEDICOMP_PHASE_SECONDS_V270.preparation);
   const total = MEDICOMP_PHASE_SECONDS_V270.preparation + MEDICOMP_PHASE_SECONDS_V270.application;
-  const settle = smooth(elapsed / .24) * (1 - smooth((elapsed - (total - .25)) / .25));
+  // Keep the hands on the kit until the tool is inside. Standing up before
+  // that transfer pulled the visible clamp away from an already closed tray.
+  const settle = smooth(elapsed / .24) * (1 - smooth((elapsed - (total - .23)) / .23));
   const pain = preparation ? 0 : smooth((age - MEDICOMP_PAIN_AT_V270) / .12) * (1 - smooth((age - .70) / .30));
   const contact = preparation ? 0 : smooth((age - .19) / .04) * (1 - smooth((age - .78) / .07));
   const stage: MedicompStageV270 = preparation ? age < .25 ? 'open-kit' : 'draw-tool'
     : age < MEDICOMP_PAIN_AT_V270 ? 'position-tool' : age < .72 ? 'close-wound' : age < 1.02 ? 'recover' : 'stow-kit';
   return {
     stage, label: labels[stage], elapsed, progress: elapsed / total, settle,
-    kitOpen: smooth(elapsed / .24) * (1 - smooth((elapsed - 1.68) / .22)),
-    drawer: smooth((elapsed - .20) / .27) * (1 - smooth((elapsed - 1.55) / .25)),
-    toolReach: preparation ? smooth((age - .40) / .25) * .18 : mix(.18, 1, smooth(age / .22)) * (1 - smooth((age - .84) / .30)),
+    kitOpen: smooth(elapsed / .24) * (1 - smooth((elapsed - 1.75) / .15)),
+    drawer: smooth((elapsed - .20) / .27) * (1 - smooth((elapsed - 1.67) / .13)),
+    toolReach: preparation ? smooth((age - .40) / .25) * .18 : mix(.18, 1, smooth(age / .22)) * (1 - smooth((age - .84) / .13)),
+    toolVisibility: smooth((elapsed - .3) / .22) * (1 - smooth((elapsed - 1.62) / .05)),
     toolClosure: preparation ? 0 : smooth((age - .13) / .13) * (1 - smooth((age - .73) / .18)),
     pain, contact,
     // No noise/random/wall-clock dependence: reload and pause keep the same pose.
@@ -174,7 +179,7 @@ export function drawMedicompV270(
 
   const hand = frame.anchors.handGrip, direction = Math.atan2(wound.y - hand.y, wound.x - hand.x);
   // Tool follows the actual grip. It never stretches to disguise a distant hand.
-  context.save(); context.globalAlpha *= treatment.settle * smooth((treatment.elapsed - .3) / .22);
+  context.save(); context.globalAlpha *= treatment.settle * treatment.toolVisibility;
   context.translate(hand.x, hand.y); context.rotate(direction); context.scale(scale, scale);
   context.strokeStyle = '#d1d1b5'; context.fillStyle = '#555b47'; context.lineWidth = 2.4;
   context.beginPath(); context.ellipse(-4, 0, 7, 4, 0, 0, Math.PI * 2); context.fill(); context.stroke();

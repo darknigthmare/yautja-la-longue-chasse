@@ -1,18 +1,21 @@
 "use client";
-import {useState} from "react";
+import {useEffect,useState} from "react";
 import type {PlayerInventory} from "./types";
 import {enemyV7ForId} from "./enemyRosterV7";
 import {ecologyV8EnemyForId} from "./ecologyV8";
 import {CONSERVATION_STEPS_V112,HARVEST_DEPOT_LIMIT_V112,SPECIMEN_STAGE_LABELS_V112,
-  harvestInventoryForV112,flayingToolWorkMultiplierV112,fieldToolWearPerUseV112,type FieldSpecimenV112} from "./systems/harvestInventoryV112";
+  harvestInventoryForV112,flayingToolWorkMultiplierV112,fieldToolWearPerUseV112} from "./systems/harvestInventoryV112";
 import styles from "./ConservationPanelV112.module.css";
 import {DEFAULT_HUNT_GAMEPAD_V112,HUNT_GAMEPAD_LABELS_V112,type HuntGamepadButtonsV112} from "./systems/huntAccessibilityV112";
+import {ConservationSpecimenV271,ConservationStagesV271,type ConservationGestureV271} from "./ConservationSpecimenV271";
 
 export type ConservationPanelActionV112 = "start" | "work" | "pause" | "resume" | "repair" | "archive";
 export interface ConservationPanelV112Props {
   inventory: PlayerInventory;
   clanMarks: number;
   disabled?: boolean;
+  reducedGore?: boolean;
+  reducedMotion?: boolean;
   gamepadButtons?: HuntGamepadButtonsV112;
   onClose?():void;
   onAction(action:ConservationPanelActionV112,id:string):{ok:boolean;message:string};
@@ -23,24 +26,22 @@ const LEGACY_PREY_LABELS_V112:Readonly<Record<string,string>>=Object.freeze({
   "razor-hound":"Limier rasoir","bad-blood-initiate":"Initié Bad Blood",
 });
 const speciesLabelV112=(id:string)=>ecologyV8EnemyForId(id)?.name??enemyV7ForId(id)?.name??LEGACY_PREY_LABELS_V112[id]??"Proie de terrain";
-function SpecimenGlyphV112({item}:{item:FieldSpecimenV112}) {
-  const shape=item.partId==="skull"?"M28 5C8 5 7 28 19 31V39H37V31C49 28 48 5 28 5ZM28 39V53M21 45H35M22 51H34":
-    item.partId.includes("hide")?"M18 8 28 15 38 8 44 25 38 48 18 48 12 25Z":
-    item.partId.includes("tissue")?"M28 9C4 13 12 48 28 48C45 46 52 14 28 9Z":"M19 9C6 3 4 19 15 23L24 35C14 46 29 55 34 43L37 30C51 24 43 11 33 18Z";
-  return <svg className={styles.glyph} viewBox="0 0 56 56" aria-hidden="true">
-    <path d={shape} fill="currentColor" opacity=".3" stroke="currentColor" strokeWidth="2"/>
-    <path d={item.partId==="skull"?"M18 23h6m8 0h6M26 31h4":"M18 29h20M28 18v23"} stroke="currentColor" strokeWidth="2"/>
-    {item.stage==="mounted"&&<path d="M8 3h40v50H8Z" fill="none" stroke="currentColor"/>}
-  </svg>;
-}
-export default function ConservationPanelV112({inventory,clanMarks,disabled=false,onAction,gamepadButtons=DEFAULT_HUNT_GAMEPAD_V112,onClose}:ConservationPanelV112Props) {
+export default function ConservationPanelV112({inventory,clanMarks,disabled=false,reducedGore=true,reducedMotion=false,onAction,gamepadButtons=DEFAULT_HUNT_GAMEPAD_V112,onClose}:ConservationPanelV112Props) {
   const [feedback,setFeedback]=useState("");
+  const [gesture,setGesture]=useState<(ConservationGestureV271&{specimenId:string})|null>(null);
   const ledger=harvestInventoryForV112(inventory),owned=inventory.fieldToolIds.includes("flaying-tool");
+  useEffect(()=>{
+    if(!gesture)return;
+    const timer=setTimeout(()=>setGesture(current=>current?.serial===gesture.serial?null:current),720);
+    return ()=>clearTimeout(timer);
+  },[gesture]);
   const act=(action:ConservationPanelActionV112,id:string)=> {
     if(disabled)return;
     const result=onAction(action,id);setFeedback(result.message);
+    const job=action==="work"?ledger.jobs.find(entry=>entry.id===id&&entry.status==="active"):undefined;
+    if(result.ok&&job)setGesture(previous=>({specimenId:job.specimenId,stage:job.toStage,serial:(previous?.serial??0)+1}));
   };
-  return <section className={styles.panel} aria-labelledby="conservation-v112-title">
+  return <section className={styles.panel} aria-labelledby="conservation-v112-title" data-conservation-motion={reducedMotion?"reduced":"full"}>
     <div className={styles.header}><div><p>Atelier de terrain // Conservation</p>
       <h2 id="conservation-v112-title">Préserver les prises</h2>
       <p>Nettoyage, traitement, séchage puis montage. Chaque geste compte seulement après son enregistrement. Aucun travail ne progresse pendant votre absence.</p>
@@ -59,10 +60,12 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
         const job=ledger.jobs.find(j=>j.specimenId===item.id&&j.status!=="completed");
         const next=CONSERVATION_STEPS_V112.find(s=>s.from===item.stage);
         return <article className={styles.card} key={item.id} aria-label={item.label} data-specimen-id-v112={item.id}>
-          <SpecimenGlyphV112 item={item}/>
-          <div><h3>{item.label}</h3><p>{speciesLabelV112(item.speciesId)} · qualité {item.quality}/100</p>
+          <ConservationSpecimenV271 item={item} reducedGore={reducedGore} reducedMotion={reducedMotion}
+            gesture={!disabled&&gesture?.specimenId===item.id?gesture:undefined}/>
+          <div className={styles.specimenIdentity}><h3>{item.label}</h3><p>{speciesLabelV112(item.speciesId)} · qualité {item.quality}/100</p>
             <p>{item.massKg.toFixed(1)} kg · {item.volumeUnits.toFixed(1)} volumes · <strong>{SPECIMEN_STAGE_LABELS_V112[item.stage]}</strong></p>
             </div>
+          <ConservationStagesV271 item={item} job={job}/>
           {job?<div className={styles.work}>
             <label htmlFor={"conservation-progress-"+item.id}>{job.status==="paused"?"Suspendu · ":""}{SPECIMEN_STAGE_LABELS_V112[job.toStage]} : {job.unitsDone}/{job.unitsRequired} gestes · {job.costPaid} marques déjà payées</label>
             <progress id={"conservation-progress-"+item.id} max={job.unitsRequired} value={job.unitsDone}/>
@@ -78,6 +81,9 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
             <p className={styles.mounted}>Prise montée et exposée dans cet atelier. La collection de trophées et les rangs restent distincts.<br/><button type="button" className="button" disabled={disabled} onClick={()=>act("archive",item.id)}>Ranger en réserve · {item.label}</button><small>Libère un emplacement. La prise reste possédée dans la réserve comptée ci-dessous.</small></p>}
         </article>;
       })}</div>}
-    {ledger.archive.length>0&&<div className={styles.reserve}><h3>Réserve permanente</h3><ul>{ledger.archive.map(a=><li key={a.speciesId+":"+a.partId}>{a.count} × {a.label} · {speciesLabelV112(a.speciesId)} · qualité moyenne {Math.round(a.qualityTotal/a.count)}/100</li>)}</ul></div>}
+    {ledger.archive.length>0&&<div className={styles.reserve}><h3>Réserve permanente</h3><ul>{ledger.archive.map(a=><li key={a.speciesId+":"+a.partId}>
+      <ConservationSpecimenV271 item={{...a,stage:"mounted"}} reducedGore={reducedGore} reducedMotion={reducedMotion} compact/>
+      <span>{a.count} × {a.label} · {speciesLabelV112(a.speciesId)} · qualité moyenne {Math.round(a.qualityTotal/a.count)}/100</span>
+    </li>)}</ul></div>}
   </section>;
 }

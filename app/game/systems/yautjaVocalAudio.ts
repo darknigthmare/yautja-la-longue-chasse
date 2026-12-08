@@ -2,8 +2,13 @@ import { GameSceneAudio, type SceneAudioOwner, type SceneAudioSound } from "./sc
 export type YautjaVocalCue = "click" | "growl" | "roar" | "pain" | "breath";
 export interface YautjaVocalReceipt {
   cue:YautjaVocalCue;startedAt:number;duration:number;source:"synth"|"recording";
+  /** Selected take, not a random seed that another actor may change. */
+  variant?:number;
   /** Audio-clock seconds; null after stop, pre-emption, pause or disposal. */
   time:()=>number|null;
+}
+export interface YautjaVocalOptions {
+  maskClosed?:boolean;variant?:number;gain?:number;pan?:number;offsetSeconds?:number;
 }
 export const YAUTJA_VOCAL_PRESETS = {
   click:{duration:1.1,priority:1,cooldown:.3},growl:{duration:1.6,priority:2,cooldown:.5},
@@ -44,26 +49,42 @@ export class YautjaVocalAudio extends GameSceneAudio {
   private variant=0;
   private dead=false;
   constructor(owner:SceneAudioOwner){super(owner);this.vocalOwner=owner;}
-  cue(cue:YautjaVocalCue,options:{maskClosed?:boolean;variant?:number}={}):YautjaVocalReceipt|null {
-    if(this.dead)return null;
+  cue(cue:YautjaVocalCue,options:YautjaVocalOptions={}):YautjaVocalReceipt|null {
+    if(this.dead||!Object.hasOwn(YAUTJA_VOCAL_PRESETS,cue))return null;
+    const offset=options.offsetSeconds??0;
+    if(!Number.isFinite(offset)||offset<0)return null;
     const graph=this.vocalOwner.graph();if(!graph)return null;
-    const now=graph.context.currentTime,preset=YAUTJA_VOCAL_PRESETS[cue];
+    const context=graph.context,now=context.currentTime,preset=YAUTJA_VOCAL_PRESETS[cue];
+    if(!Number.isFinite(now)||now<0)return null;
     if(this.active&&this.active.until>now&&YAUTJA_VOCAL_PRESETS[this.active.cue].priority>preset.priority)return null;
     const last=this.last.get(cue);if(last!==undefined&&now-last<preset.cooldown)return null;
-    super.stop();const token=++this.token;
-    const take=((Math.trunc(options.variant??this.variant++)%3)+3)%3;
+    const rawTake=options.variant??this.variant++;
+    const take=Number.isFinite(rawTake)?((Math.trunc(rawTake)%3)+3)%3:0;
     const candidates=YAUTJA_VOCAL_RECORDING_SLOTS[cue];
-    let source:"synth"|"recording"="synth",duration:number=preset.duration,played=false;
+    let selected:{id:string;duration:number;variant:number}|null=null;
     for(let i=0;i<candidates.length;i++){
       const id=candidates[(take+i)%candidates.length],buffer=this.vocalOwner.sample?.(id);
-      if(!buffer||buffer.duration<=0)continue;
-      played=this.playRecorded(id,{gain:options.maskClosed?.84:1,pan:0,lowpassHz:options.maskClosed?1050:12000,preserveEnvelope:true});
-      if(played){source="recording";duration=buffer.duration;break;}
+      if(!buffer||!Number.isFinite(buffer.duration)||buffer.duration<=0)continue;
+      selected={id,duration:buffer.duration,variant:(take+i)%candidates.length};break;
     }
-    if(!played)played=this.play(yautjaVocalSynthesis(cue,options.maskClosed,take));
+    if(offset>=(selected?.duration??preset.duration))return null;
+    super.stop();const token=++this.token;
+    if(options.gain!==undefined||options.pan!==undefined)this.setSpatial(options.gain??1,options.pan??0);
+    let source:"synth"|"recording"="synth",duration:number=preset.duration,played=false,variant=take;
+    if(selected){
+      played=this.playRecorded(selected.id,{gain:options.maskClosed?.84:1,pan:0,lowpassHz:options.maskClosed?1050:12000,preserveEnvelope:true,offsetSeconds:offset});
+      if(played){source="recording";duration=selected.duration;variant=selected.variant;}
+    }
+    if(!played)played=this.play(yautjaVocalSynthesis(cue,options.maskClosed,take),{offsetSeconds:offset});
     if(!played)return null;
-    this.last.set(cue,now);this.active={cue,until:now+duration,token};
-    return {cue,startedAt:now,duration,source,time:()=>this.dead||this.token!==token||!this.active?null:Math.max(0,graph.context.currentTime-now)};
+    this.last.set(cue,now);this.active={cue,until:now+duration-offset,token};
+    let expired=false,lastAge=offset;
+    return {cue,startedAt:now-offset,duration,source,variant,time:()=>{
+      const age=context.currentTime-now+offset;
+      if(expired||this.dead||this.token!==token||!this.active||this.vocalOwner.graph()?.context!==context||
+        !Number.isFinite(age)||age<lastAge||age>=duration){expired=true;return null;}
+      lastAge=age;return age;
+    }};
   }
   override stop():void{super.stop();this.token+=1;this.active=null;this.last.clear();}
   override dispose():void{if(this.dead)return;this.dead=true;super.dispose();}

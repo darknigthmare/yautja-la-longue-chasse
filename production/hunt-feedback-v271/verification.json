@@ -1,0 +1,157 @@
+{
+  "status": "pass",
+  "checkedAt": "2026-12-08T17:50:02.697780+00:00",
+  "branch": "feat/hunt-rituals-mimicry-medicomp-20261208",
+  "continuationOf": "30bd3639b5bbff6be1a898c4a77b12dd97bc9af9",
+  "integratedFoundation": "1d5e4a0c57c3e64aa663874d6f4449a9d4a3b65f",
+  "foundationPullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/267",
+  "pullRequest": "https://github.com/darknigthmare/yautja-la-longue-chasse/pull/290",
+  "tests": {
+    "files": 23,
+    "tests": 271,
+    "suites": 0,
+    "pass": 271,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 35946.01236,
+    "command": "node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1 tests/hunt-ritual-blood-v270.test.mjs tests/medicomp-presentation-v270.test.mjs tests/hunt-rituals-feedback-v270.test.mjs tests/hunt-rituals-runtime-v270.test.mjs tests/biomask-audio-capture-v270.test.mjs tests/hunt-medicomp-runtime.test.mjs tests/hunt-rites-v77.test.mjs tests/carcass-anatomy-v112.test.mjs tests/hunt-catalogue-contract-v112.test.mjs tests/hunt-field-presentation-v112.test.mjs tests/isles-fieldcraft-v268.test.mjs tests/earth-congo-voice.test.mjs tests/hunt-fieldwork-anatomy-v270.test.mjs tests/human-skull-conservation-v270.test.mjs tests/harvest-inventory-v112.test.mjs tests/campaign-coop-rewards.test.mjs tests/trophy-usages-v147.test.mjs tests/hunt-suspension-presentation-v271.test.mjs tests/trophy-conservation-presentation-v271.test.mjs tests/hunt-suspension-cloak-v271.test.mjs tests/yautja-mask-runtime-v270.test.mjs tests/yautja-effects-lifecycle-v270.test.mjs tests/yautja-spatial-vocal-v270.test.mjs",
+    "report": "checks/node-test-details.json",
+    "output": "checks/targeted-tests.txt"
+  },
+  "typescript": {
+    "files": 23,
+    "sourceFilesResolved": 2553,
+    "diagnostics": 0,
+    "scope": "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies in sequential workers. Not a full repository tsc or production build.",
+    "base": "1d5e4a0c57c3e64aa663874d6f4449a9d4a3b65f",
+    "command": "YAUTJA_FEEDBACK_BASE_REF=1d5e4a0c57c3e64aa663874d6f4449a9d4a3b65f YAUTJA_FEEDBACK_CHECKS_OUTPUT=/tmp/hunt-v271-checks node --max-old-space-size=3072 scripts/check-hunt-feedback-v270.mjs",
+    "report": "checks/typescript-details.json",
+    "workers": [
+      {
+        "id": "gameclient",
+        "status": "PASS",
+        "sourceFiles": 2549,
+        "exitCode": 0,
+        "signal": null
+      },
+      {
+        "id": "remaining",
+        "status": "PASS",
+        "sourceFiles": 931,
+        "exitCode": 0,
+        "signal": null
+      }
+    ]
+  },
+  "eslint": {
+    "files": 40,
+    "errors": 0,
+    "warnings": 1,
+    "messages": [
+      {
+        "file": "app/game/EarthCongoVoiceBank.tsx",
+        "messages": [
+          {
+            "ruleId": "@next/next/no-img-element",
+            "severity": 1,
+            "message": "Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element",
+            "line": 173,
+            "column": 11,
+            "nodeType": "JSXOpeningElement",
+            "endLine": 173,
+            "endColumn": 106
+          }
+        ]
+      }
+    ],
+    "report": "checks/eslint-details.json"
+  },
+  "browser": {
+    "hunt": {
+      "checks": 17,
+      "assets": 114,
+      "sourceFiles": 618,
+      "errors": [],
+      "missing": [],
+      "report": "qa/verification.json"
+    },
+    "conservation": {
+      "checks": 8,
+      "assets": 2,
+      "sourceFiles": 505,
+      "errors": [],
+      "missing": [],
+      "report": "conservation/report.json"
+    },
+    "biomask": {
+      "checks": 9,
+      "assets": 9,
+      "freshRun": false,
+      "reuseBasis": "All 20 bundled sources, 9 real assets and 4 linked screenshots still match V270 followthrough hashes. No mimicry source changed in V271.",
+      "errors": [],
+      "missing": [],
+      "report": "../hunt-feedback-v270/followthrough/biomask/report.json",
+      "reportSha256": "05f6c0109b775b1c27afff26528b5a83c297035483c242702018c972a126e0ce"
+    }
+  },
+  "proofConsistency": {
+    "sourceHashAssertions": 1256,
+    "uniqueSourceFiles": 659,
+    "assetHashAssertions": 125,
+    "uniqueAssets": 123,
+    "linkedScreenshotHashes": 20,
+    "mismatches": []
+  },
+  "artifactSha256": {
+    "README.md": "9582bbf3cb5c67c21f16da81c879b16548ee16d3b7cc1947c5518aa506e8eb7a",
+    "checks/eslint-details.json": "4734b43041ddfa33052051b4cc8caaa2ed4d34d4fdf973fee9134774cd7886cc",
+    "checks/eslint.txt": "b51db455c59d264b219f5fe41a46a9dde27e0ef3b59bdba30bc1a5b8302edd30",
+    "checks/node-test-details.json": "23e8f8777fc3e47ed4270219106ee1b83a27c53c3bc686efa016b2a92989dd3c",
+    "checks/targeted-tests.txt": "87ff74e0dca3457030cb1fa7a29dc8f7e5b31b81e9327fa19d083ebc1b31a2fe",
+    "checks/typescript-attempts.json": "5968152a2612fb173949abc4efebc12c4a17c3f0dbc58ef3ea60bfe7188c0bff",
+    "checks/typescript-details.json": "43659e07a37efb5001ba97952cb84074292f5bfdc7dc406536fd144b85894ca9",
+    "checks/typescript-targets.json": "666c9af92bd9eec0e0762f408155980c15cfdd477b54dcd83496931b16367aa7",
+    "checks/typescript-worker-gameclient.json": "6f51fe3012b915281ca8cbcec43ff5df4589cb31eaca42792905fc32813425d1",
+    "checks/typescript-worker-remaining.json": "cd7909d8e904461569a14fab0b770987d8507b49dc9bdbeae74304dc3f743e81",
+    "checks/typescript.txt": "daecdcf2aee41e7f285b6ed4d231a860295c7c2ab3fc37a24f6a2a319d880997",
+    "conservation/01-prise-brute.png": "4468402c656138b6cc7f148fa7484f6b02e3b18ccd31e8caab435c5cdcc888fa",
+    "conservation/02-prise-montee.png": "1694ad47d2d990b0f2b0725e0a62b82c8049099adcd8737be4f38122bb6a44e2",
+    "conservation/03-reserve.png": "c8e9b97e69655f455ca1d27469218db5f84933b5356d9fe6acee5d25d258455b",
+    "conservation/04-mobile-reduit.png": "e5f4bda2ae545f61222b4fb9b580fc7b66d976357f682a2692cf3f02842df195",
+    "conservation/report.json": "33f5a72ef7048e4cfb626fe7e698bc4133baa49fefd3308368a5b6d0d226ea2d",
+    "qa/articulated-trophies.png": "4051199e92e5f3779b6959065ecd66666153e3032b3c4697f1b4c28b10a2ecd8",
+    "qa/browser-overview.png": "dc3e9187d7d33371efadf411a1b2109cae162bb136e81ca2ceb7f9988778164a",
+    "qa/custom-anatomy-fieldwork.png": "379f271d03839a7313540a68ed902801e7ca50bf28f805d9eb84e9ae3d19d9bb",
+    "qa/custom-hauling-left.png": "68a93832d552aa2560720195c6a69dbe1c725e273c4a342926737e52fabaea12",
+    "qa/hauling-reduced-motion.png": "cca9003329021289ee477c4d19bdf8b2c3efecc88dac3052e34f1d346f14fe5b",
+    "qa/human-skull-extraction.png": "d847b6cb2fddc8ecdf171b99a6200fddf2c433564e8e9824b747b8c93d540356",
+    "qa/lateral-hauling-during-decloak.png": "9477d0be13d63ea5ff3681fedcbad8cb5dc9c240f244a94290879d1a72bc568c",
+    "qa/medicomp-native-sequence.png": "a41440b658e091c8c8d689368dcd597425844fd0b849bcd5a404111e91579903",
+    "qa/medicomp-reduced.png": "9fb40e9e462244f02bef759775ab7b684a51f06c2551c7fe841bd6030faa7a7b",
+    "qa/medicomp-return-and-stow.png": "882ad9040e3b68254e175db1059e931a9891d6524799e7c1cf49cb2f058637ff",
+    "qa/native-hauling-sequence.png": "31ec50da0c33dfa42b3ce6559efb06e208ad9efd43bba0df837b088ad43c75d7",
+    "qa/species-blood-reduced.png": "54109992c92d8b9f395c3191a0064f93749dc9bc2517f45087c08ec8b0eb01e4",
+    "qa/species-blood-settled.png": "965864e90d6cd332d969c05f15032b30ad33af6ffaeb8a4fa3541a637c141f6b",
+    "qa/species-blood.png": "b8f68836c04f8b9d35355f1ab66f5a2a7555faf1195c59f13f40d46ee5b5c6c3",
+    "qa/suspended-body-and-reduced.png": "4524b0ed3cb23e039c74e7286ee295a6ae7d3eb046cda64e8ae8ee8248942b84",
+    "qa/suspension-reduced-motion.png": "3ae5664c7eee482ada57076247ab69528b521254dcc0b647ce74ea9686601fc0",
+    "qa/trophies-reduced-motion.png": "ebd4735f42a2d9df98d27637af0ac5ba4dfc6d872f30c7cc19fca1966f7a9aaa",
+    "qa/verification.json": "b346a63fd9ac73f55c2f652b5213a9ee59a579ecaa14168ea256ee3a54b61188"
+  },
+  "executionNotes": [
+    "The full GameClient import graph required isolated workers and a healthy host. Initial stopped attempts and the successful final run are recorded in checks/typescript-attempts.json.",
+    "The workshop browser experienced one page crash at 3 scenarios before host disconnection, then a launch failure after the temporary Chromium executable was lost. Restoring the exact local Chromium 158.0.8127.0 binary and closing contexts sequentially produced the final 8/8 pass.",
+    "The final native and workshop browser evidence was refreshed after integrating the current foundation. All successful final reports are checked against the exact sources and assets in this tree."
+  ],
+  "limits": [
+    "Strict diagnostics cover every changed app/browser-fixture TypeScript file, including the complete GameClient file. This is not a full repository typecheck or production build.",
+    "Browser fixtures exercise production rendering and conservation, not a full campaign walkthrough or comparative performance benchmark.",
+    "The conservation fixture uses actual reducers and local test-save reloads; GameClient preference wiring is type checked, not a full GameClient save-owner browser walkthrough.",
+    "Native rig checks cover 76 anatomies in both facings. Screenshots inspect the native hunter and two actual custom variants, not all 76.",
+    "The socket relocation regression restores the rite against supplied fixture geometry; it does not add moving trees or certify global saved-world migration.",
+    "The earlier biomask browser evidence is reused after complete source/media/screenshot hash validation, not reported as a new browser run.",
+    "Movie Screencaps pages 35/36 and pinned external custom-engines/game-feel guides were unavailable; no shot-for-shot film fidelity is certified."
+  ]
+}

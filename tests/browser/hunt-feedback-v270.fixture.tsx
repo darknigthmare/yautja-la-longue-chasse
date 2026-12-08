@@ -3,11 +3,14 @@
 import { qaHuntFeedbackV270 as native } from '../../app/game/HuntCanvas';
 import { defaultSave } from '../../app/game/save';
 import { MISSION_BY_ID } from '../../app/game/data';
-import { sampleMedicompV270 } from '../../app/game/systems/medicompPresentationV270';
+import { medicompKitAnchorV270, sampleMedicompV270 } from '../../app/game/systems/medicompPresentationV270';
 import { describeSuspendedCorpseV270, drawArticulatedTrophyV270, solveTrophySpineV270, HUMAN_SKULL_ART_V270 } from '../../app/game/systems/huntRitualPresentationV270';
 import { createHuntBloodBurstV270, drawHuntBloodV270, stepHuntBloodV270, huntBloodProfileV270 } from '../../app/game/systems/huntBloodV270';
 import { startHuntRiteV77, riteOperationSecondsV77 } from '../../app/game/systems/ritesOfHuntV77';
 import { selectUserHunterVariant, userHunterVariantParts } from '../../app/game/userHunterVariants';
+import { huntSuspensionCableV271 } from '../../app/game/systems/huntSuspensionPresentationV271';
+import { getHuntFacePerformance } from '../../app/game/huntFacePerformance';
+import { sampleYautjaCloakV267, selectedYautjaCloakProfile } from '../../app/game/biomaskStealthEffectsV267';
 
 const canvas = document.createElement('canvas'); canvas.id = 'feedback';
 canvas.style.width = 'min(100%, 1200px)'; canvas.style.height = 'auto';
@@ -42,11 +45,14 @@ function digest(rect: [number, number, number, number]) {
   for (const byte of data) hash = Math.imul(hash ^ byte, 16777619) >>> 0;
   return hash.toString(16);
 }
-function observeCanvasDraws(onPaint: (op: 'drawImage' | 'fillRect', args: unknown[], alpha: number) => void) {
-  return new Proxy(context, {
+type ObservedPaint = 'drawImage' | 'fillRect' | 'moveTo' | 'lineTo' | 'quadraticCurveTo' | 'stroke';
+function observeCanvasDraws(onPaint: (op: ObservedPaint, args: unknown[], alpha: number) => void,
+  canvasContext: CanvasRenderingContext2D = context) {
+  return new Proxy(canvasContext, {
     get(target, property) {
       const value = Reflect.get(target, property, target);
-      if (property === 'drawImage' || property === 'fillRect') return (...args: unknown[]) => {
+      if (property === 'drawImage' || property === 'fillRect' || property === 'moveTo' || property === 'lineTo' ||
+        property === 'quadraticCurveTo' || property === 'stroke') return (...args: unknown[]) => {
         onPaint(property, args, target.globalAlpha); return Reflect.apply(value, target, args);
       };
       return typeof value === 'function' ? value.bind(target) : value;
@@ -67,8 +73,8 @@ function newGame(reducedMotion = false, reducedGore = false, selectedAppearance 
     previousGamepadButtons: [], activeGamepadIndex: null, gamepadNeedsNeutral: true, gamepadDialogActions: [], pointerScreen: null };
   const sounds: string[] = [];
   return { game, input, sounds,
-    tick(frames = 1) { for (let i = 0; i < frames; i++) {
-      native.stepGame(game, mission, loadout, save.inventory, selectedAppearance, 'hunter', input, 1 / 60, () => {});
+    tick(frames = 1, seconds = 1 / 60) { for (let i = 0; i < frames; i++) {
+      native.stepGame(game, mission, loadout, save.inventory, selectedAppearance, 'hunter', input, seconds, () => {});
       sounds.push(...game.soundEvents.splice(0));
     } },
   };
@@ -100,6 +106,178 @@ function medicalSheet(reducedMotion = false, reducedGore = false) {
   fixture.tick(8);
   return { png: canvas.toDataURL(), samples, sounds: fixture.sounds, health: p.health, maxHealth: p.maxHealth,
     charges: p.medicomps, reducedMotion, reducedGore };
+}
+function medicalTailSheet() {
+  begin(1000, 570, 'MÉDICOMP · RETOUR DE LA PINCE ET FERMETURE',
+    'Deux instants du traitement réel : la pince rejoint le tiroir avant sa fermeture et le retour du corps au repos.');
+  const f = newGame(), p = f.game.player, samples = [];
+  f.input.pressed.add('heal'); f.tick();
+  for (const [index, target] of [1.64, 1.82].entries()) {
+    // Sample the treatment clock, not a second presentation timer. Stop exactly
+    // on a phase boundary so the native transition loses no simulated remainder.
+    for (let n = 0; n < 180; n++) {
+      const current = sampleMedicompV270(p.medicompTreatment);
+      if (!current) throw new Error('Treatment ended before the stow sample');
+      if (current.elapsed >= target - 1e-8) break;
+      f.tick(1, Math.min(1 / 60, target - current.elapsed, p.medicompTreatment.remainingSeconds));
+    }
+    const medical = sampleMedicompV270(p.medicompTreatment)!;
+    const x = 12 + index * 494;
+    card(x, 82, 482, 472, index ? '1,82 s · FERMETURE DU KIT' : '1,64 s · PINCE RENDUE AU TIROIR',
+      index ? 'Outil rangé · fermeture puis redressement' : 'Tiroir encore ouvert · la main accompagne la pince');
+    paintHunter(f.game, x + 250, 509, 3.25);
+    const frame = native.solvePlayerRigFrame(f.game);
+    samples.push({ elapsed: medical.elapsed, stage: medical.stage, kitOpen: medical.kitOpen,
+      drawer: medical.drawer, toolReach: medical.toolReach, toolVisibility: medical.toolVisibility,
+      settle: medical.settle, hand: frame.anchors.handGrip, kit: medicompKitAnchorV270(frame),
+      digest: digest([x + 25, 115, 432, 399]) });
+  }
+  f.tick(12);
+  return { png: canvas.toDataURL(), samples, sounds: f.sounds, health: p.health, maxHealth: p.maxHealth, charges: p.medicomps };
+}
+
+async function haulingSheet(variantId: string | null = null, facing: -1 | 1 = 1, reducedMotion = false) {
+  begin(1200, 1030, reducedMotion ? 'SUSPENSION · PRISE STABLE EN MOUVEMENTS RÉDUITS' : 'SUSPENSION · DEUX TRACTIONS VERS LE SUPPORT RÉEL',
+    'Dépeçage, portage et suspension admis par le jeu ; le corps monte au même crochet que le brin tenu à deux mains.');
+  const selected = selectUserHunterVariant(appearance, variantId), parts = userHunterVariantParts(selected);
+  if (selected.userVariant) selected.userVariant.slotColors = Object.fromEntries(parts.map(part => [part.slot, null]));
+  const selectedRenderer = variantId ? await native.createModularHunterCanvasRenderer({ appearance: selected, loadout }) : renderer;
+  const selectedBank = selectedRenderer.qaBank;
+  selectedBank.flayedHumanV270 = bank.flayedHumanV270;
+  const f = newGame(reducedMotion, false, { ...selected, bodyMorphId: 'classic', headStyleId: 'reference', biomaskId: null });
+  const g = f.game, p = g.player;
+  Object.assign(p, { x: 1100, y: 624 - p.height, previousY: 624 - p.height,
+    grounded: true, climbing: false, velocityX: 0, velocityY: 0, facing });
+  g.world.climbables = [{ id: 'qa-haul-tree', x: p.x + p.width / 2 + facing * 46 - 164, y: 248,
+    width: 132, height: 376, kind: 'tree', routeId: 'canopy', climbSpeedMultiplier: 1, staminaPerSecond: 3, dismounts: [] }];
+  const enemy = native.makeEnemy('qa-haul-body', 'colonial-marine', mission.id, 1120, g.world.width, 80, 10, 0, 1, 1);
+  Object.assign(enemy, { x: p.x + p.width / 2 + 30 - 20, y: 564, width: 40, height: 60, health: 80, maxHealth: 80, scanned: true });
+  g.enemies = [enemy]; g.elapsed = 1; g.phase = 'tracking'; native.damageEnemy(g, mission, enemy, 80, 'melee');
+  const start = (action: 'flay' | 'carry' | 'hang') => {
+    const support = native.riteRuntimeOptionsV112(g).supports[0];
+    const admitted = startHuntRiteV77(g.huntRites, enemy.id, action, native.riteContextV77(g), { supportId: support.id });
+    if (!admitted.accepted) throw new Error(admitted.message);
+    g.huntRites = admitted.state; g.riteOperationDamageStart = g.damageTaken;
+  };
+  const tick = (seconds = .05) => { g.elapsed += seconds; native.updateHuntRitesV77(g, seconds); };
+  start('flay'); for (let n = 0; n < 160 && g.huntRites.operation; n++) tick();
+  start('carry'); native.syncCarcassTransportV112(g);
+  const standing = native.solvePlayerRigFrame({ ...g, elapsed: 0 }, p, undefined, undefined, selected);
+  const support = native.riteRuntimeOptionsV112(g).supports[0], duration = riteOperationSecondsV77('hang', enemy.archetype);
+  start('hang');
+  const samples = [], targets = [.08, .12, .305, .49, .675, 1];
+  let frozen = false;
+  const partSprite = (slot: string) => variantId
+    ? selectedBank.hunterUserVariants[parts.find(part => part.slot === slot)!.id]
+    : slot === 'chest' ? selectedBank.hunterArmor.knee : selectedBank.hunterBodyParts[slot];
+  const carried = parts.find(part => part.slot === 'shield' || part.slot === 'held-trophy');
+  for (let index = 0; index < targets.length; index++) {
+    const target = targets[index] * duration;
+    for (let n = 0; n < 160 && g.huntRites.operation && g.huntRites.operation.elapsed < target - 1e-8; n++) {
+      tick(Math.min(.05, target - g.huntRites.operation.elapsed));
+    }
+    if (index === targets.length - 1 && g.huntRites.operation) tick(1e-8);
+    const suspension = native.currentHuntSuspensionV271(g), frame = native.solvePlayerRigFrame(g, p, undefined, undefined, selected);
+    if (index === 2) {
+      const paused = JSON.stringify({ elapsed: g.elapsed, rites: g.huntRites, frame });
+      g.paused = true; f.tick(30); g.paused = false;
+      frozen = JSON.stringify({ elapsed: g.elapsed, rites: g.huntRites,
+        frame: native.solvePlayerRigFrame(g, p, undefined, undefined, selected) }) === paused;
+    }
+    const cable = suspension ? huntSuspensionCableV271(suspension, frame) : null;
+    const corpse = g.huntRites.corpses[0];
+    const pose = describeSuspendedCorpseV270({ corpse, width: enemy.width, height: enemy.height, elapsed: g.elapsed, reducedMotion,
+      hoist: suspension ? { support, progress: suspension.progress } : undefined });
+    const x = 12 + index % 3 * 396, y = 82 + Math.floor(index / 3) * 472;
+    card(x, y, 384, 458, ['PRISE DU BRIN', 'MAINS EN HAUT', 'PREMIÈRE TRACTION', 'REPRISE DE LA PRISE', 'DEUXIÈME TRACTION', 'ATTACHE CONFIRMÉE'][index],
+      `${Math.round(targets[index] * 100)} % · ${suspension ? 'deux paumes sur le câble' : 'un reçu · mains libérées'}`);
+    const commands: { op: ObservedPaint; args: unknown[] }[] = [];
+    const observed = observeCanvasDraws((op, args) => commands.push({ op, args }));
+    context.save(); context.beginPath(); context.rect(x + 6, y + 29, 372, 398); context.clip();
+    context.translate(x + 192 - facing * 40, y + 406); context.scale(2.15, 2.15); context.translate(-p.x - p.width / 2, -p.y - p.height);
+    context.strokeStyle = '#45614f'; context.lineWidth = .65; context.beginPath();
+    context.moveTo(p.x - 35, p.y + p.height); context.lineTo(p.x + p.width + 62, p.y + p.height); context.stroke();
+    native.drawHuntRiteCorpsesV77(context, g, selectedBank);
+    native.drawHunterLayered(observed, g, loadout, selected, selectedBank, 1, reducedMotion); context.restore();
+    const cableIndex = cable ? commands.findIndex((call, n) => call.op === 'moveTo' && call.args[0] === cable.anchor.x && call.args[1] === cable.anchor.y &&
+      commands[n + 1]?.op === 'lineTo' && commands[n + 1].args[0] === cable.frontGrip.x && commands[n + 1].args[1] === cable.frontGrip.y &&
+      commands[n + 2]?.op === 'lineTo' && commands[n + 2].args[0] === cable.backGrip.x && commands[n + 2].args[1] === cable.backGrip.y) : -1;
+    const lastImage = (image: unknown) => commands.findLastIndex(command => command.op === 'drawImage' && command.args[0] === image);
+    const footDrift = Math.max(...['footFront', 'footBack'].map(foot =>
+      Math.hypot(frame.bones[foot].e - standing.bones[foot].e, frame.bones[foot].f - standing.bones[foot].f)));
+    samples.push({ progress: suspension?.progress ?? 1, phase: suspension?.phase ?? 'confirmed', pose, cable,
+      hand: frame.anchors.handGrip, footDrift, facing: frame.facing, digest: digest([x + 6, y + 29, 372, 398]),
+      layers: { cable: cableIndex, armor: lastImage(partSprite('chest')), front: lastImage(partSprite('hand-front')), back: lastImage(partSprite('hand-back')) },
+      carriedDraws: carried ? commands.filter(command => command.op === 'drawImage' && command.args[0] === selectedBank.hunterUserVariants[carried.id]).length : null });
+  }
+  return { png: canvas.toDataURL(), samples, frozen, variantId, reducedMotion, support, duration,
+    loadedParts: variantId ? Object.values(selectedBank.hunterUserVariants).filter(Boolean).length : 15,
+    missing: selectedRenderer.missingAssets, bodyCount: g.huntRites.corpses.length, enemyCount: g.enemies.length,
+    receiptCount: g.huntRites.completedEventIds.filter((id: string) => id === `hang:${enemy.id}`).length,
+    operationComplete: g.huntRites.operation === null };
+}
+
+function haulingCloakSheet() {
+  begin(1200, 620, 'SUSPENSION · CÂBLE CONSERVÉ PENDANT LE DÉCAMOUFLAGE',
+    'Rendu complet du jeu à 0,25 s : le crochet latéral reste dans les vrais tampons du camouflage, à droite comme à gauche.');
+  const samples = [];
+  for (const [index, facing] of ([1, -1] as const).entries()) {
+    const f = newGame(), g = f.game, p = g.player;
+    const playerX = facing > 0 ? 264 : 864;
+    Object.assign(p, { x: playerX, y: 832, width: 72, height: 116, previousY: 832,
+      grounded: true, climbing: false, velocityX: 0, velocityY: 0, facing });
+    g.world.floorY = 1000; g.world.width = 1600; g.world.minY = 0;
+    g.world.platforms = [{ id: 'qa-haul-ledge', x: facing > 0 ? 250 : 838, y: 948, width: 112, height: 20, collision: 'solid' }];
+    g.world.climbables = [{ id: 'qa-cloak-tree', x: facing > 0 ? 318 : 618, y: 600, width: 100, height: 400,
+      kind: 'tree', routeId: 'canopy', climbSpeedMultiplier: 1, staminaPerSecond: 3, dismounts: [] }];
+    const enemy = native.makeEnemy('qa-cloak-body', 'colonial-marine', mission.id, 1120, g.world.width, 80, 10, 0, 1, 1);
+    Object.assign(enemy, { x: p.x + p.width / 2 + facing * 38 - 26, y: 876, width: 52, height: 72,
+      health: 80, maxHealth: 80, scanned: true });
+    g.enemies = [enemy]; g.elapsed = 1; g.phase = 'tracking'; native.damageEnemy(g, mission, enemy, 80, 'melee');
+    const support = native.riteRuntimeOptionsV112(g).supports[0];
+    const start = (action: 'flay' | 'carry' | 'hang') => {
+      const admitted = startHuntRiteV77(g.huntRites, enemy.id, action, native.riteContextV77(g), { supportId: support.id });
+      if (!admitted.accepted) throw new Error(admitted.message);
+      g.huntRites = admitted.state; g.riteOperationDamageStart = g.damageTaken;
+    };
+    const tick = () => { g.elapsed += .05; native.updateHuntRitesV77(g, .05); };
+    start('flay'); for (let n = 0; n < 160 && g.huntRites.operation; n++) tick();
+    start('carry'); native.syncCarcassTransportV112(g); p.cloaked = true;
+    start('hang'); native.forceDecloak(g); for (let n = 0; n < 5; n++) tick();
+    g.cameraX = facing > 0 ? 150 : 600; g.cameraY = 650; g.screenShake = 0; g.goreParticles = [];
+    const suspension = native.currentHuntSuspensionV271(g);
+    if (!suspension) throw new Error('Lateral native hang lost admission');
+    const performance = getHuntFacePerformance(g);
+    const cloak = sampleYautjaCloakV267({ profile: selectedYautjaCloakProfile(appearance), cloaked: p.cloaked,
+      now: g.elapsed, changedAt: performance.cloakAt, fromAmount: performance.cloakFrom, rupture: performance.cloakRupture });
+    const screenGuide = { x: support.x - g.cameraX, y: support.y - g.cameraY };
+    const scene = document.createElement('canvas'); scene.width = 1280; scene.height = 720;
+    const sceneContext = scene.getContext('2d', { willReadFrequently: true })!;
+    const buffers: { x: number; y: number; width: number; height: number; guideAlphaPixels: number }[] = [];
+    const observed = observeCanvasDraws((op, args) => {
+      if (op !== 'drawImage' || args.length !== 9 || !(args[0] instanceof HTMLCanvasElement)) return;
+      const [source, sx, sy, sw, sh, dx, dy, dw, dh] = args as [HTMLCanvasElement, number, number, number, number, number, number, number, number];
+      if (sx !== 0 || sy !== 0 || sw !== source.width || sh !== source.height || dw <= 0 || dh <= 0) return;
+      const x = Math.round((screenGuide.x - dx) * sw / dw), y = Math.round((screenGuide.y - dy) * sh / dh);
+      let guideAlphaPixels = 0;
+      if (x >= 4 && y >= 4 && x + 5 <= sw && y + 5 <= sh) {
+        const rgba = source.getContext('2d')!.getImageData(x - 4, y - 4, 9, 9).data;
+        for (let at = 3; at < rgba.length; at += 4) if (rgba[at] > 0) guideAlphaPixels++;
+      }
+      buffers.push({ x: dx, y: dy, width: dw, height: dh, guideAlphaPixels });
+    }, sceneContext);
+    native.renderGame(observed, g, mission, loadout, appearance, bank, 0, 1, false);
+    const x = 12 + index * 594;
+    card(x, 82, 582, 522, facing > 0 ? 'CROCHET LATÉRAL À DROITE' : 'CROCHET LATÉRAL À GAUCHE',
+      'Camouflage en transition · guide et brin présents dans le tampon réel');
+    context.drawImage(scene, 25, 115, 400, 320, x + 11, 124, 560, 448);
+    const priorLeft = p.x - p.width * 1.15 - 12, priorRight = p.x + p.width * 2.15 + 12;
+    samples.push({ facing, support: { x: support.x, y: support.y }, screenGuide, progress: suspension.progress,
+      cloakAmount: cloak.cloakAmount, buffers, outsidePreviousBounds: support.x < priorLeft || support.x > priorRight,
+      oldGap: facing > 0 ? support.x - priorRight : priorLeft - support.x,
+      digest: digest([x + 11, 124, 560, 448]) });
+  }
+  return { png: canvas.toDataURL(), samples };
 }
 function suspendedSheet(reducedMotion = false, reducedGore = false) {
   begin(1000, 520, 'CORPS SUSPENDU · ANCRAGE ET CÂBLE', 'Même support confirmé, deux instants de simulation ; sprite humain réservé au corps humain écorché.');
@@ -295,6 +473,6 @@ const qa = {
   assets() { return { missing: renderer.missingAssets, bodyParts: Object.entries(bank.hunterBodyParts).filter(([, v]) => !!v).length,
     flayed: [bank.flayedHumanV270.naturalWidth, bank.flayedHumanV270.naturalHeight],
     humanSkull: [bank.humanSkullV270.naturalWidth, bank.humanSkullV270.naturalHeight] }; },
-  medicalSheet, suspendedSheet, trophiesSheet, harvestSheet, fieldAnatomySheet, bloodSheet,
+  medicalSheet, medicalTailSheet, haulingSheet, haulingCloakSheet, suspendedSheet, trophiesSheet, harvestSheet, fieldAnatomySheet, bloodSheet,
 };
 (window as unknown as { huntFeedbackQA: typeof qa }).huntFeedbackQA = qa;
