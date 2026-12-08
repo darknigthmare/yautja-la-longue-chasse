@@ -43,7 +43,8 @@ const FIELD_CREW = [
   { id: 'cinder-warden', name: 'Cendre-de-Fer', role: 'Veilleur original du confinement', color: '#a2a3a0',
     invitation: 'Atteins Elite, remplis les dossiers de ruche et glace, puis mène sa contre-chasse sur Cinder-12 et installe son quartier.' },
   ...KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile=>({
-    id:profile.id,name:profile.name,role:profile.role,color:'#aaa6a0',
+    id:profile.id,name:profile.name,role:('role' in profile && typeof profile.role === 'string'
+      ? profile.role : 'Allié mémoriel ou invité Yautja'),color:'#aaa6a0',
     invitation:'Termine ses chasses, les trois épreuves et l’alcôve. '+profile.sourceContinuity+
       ' : recrue mémorielle originale ou allié invité de fan-game ; aucun personnage mort n’est ressuscité.',
   })),
