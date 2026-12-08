@@ -381,7 +381,8 @@ function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
     const named = (RESIDENT_HOUND_IDS_V147 as readonly string[]).includes(id);
     const tier = named ? 3 : real?.mode === "attack" ? 3 : 2;
     const stats = [
-      stat("health", "Vie du rôle", real?.health ?? null, "PV", real ? "runtime" : "missing"),
+      stat("health", "Vie du rôle", real ? real.health + (companion?.forgeHarnessV18?.healthBonus ?? 0) : null,
+        "PV", real ? "runtime" : "missing"),
       stat("speed", "Vitesse du rôle", real?.speed ?? null, "u/s", real ? "runtime" : "missing"),
       stat("mark", "Distance de piste", real?.markDistance ?? null, "u", real ? "runtime" : "missing"),
       stat("drive", "Force de rabattage", real?.pushSpeed ?? null, "u/s", real ? "runtime" : "missing"),
@@ -396,7 +397,11 @@ function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       stat("obedience", "Obéissance avancée", null, "/100", "design-only"),
       stat("stamina", "Endurance individuelle", null, "/100", "design-only"),
       stat("genetics", "Patrimoine ADN", null, "traits", "design-only"),
-      stat("armor", "Protection équipée", null, "pièces", "design-only"),
+      stat("armor", "Protection équipée", companion?.forgeHarnessV18
+        ? "Harnais de clan " + companion.forgeHarnessV18.clanId
+        : null, "pièces", companion?.forgeHarnessV18 ? "runtime" : "design-only"),
+      stat("harnessHealth", "Bonus PV du harnais", companion?.forgeHarnessV18?.healthBonus ?? 0,
+        "PV", "runtime"),
     ];
     return {
       kind:"hound",id,label:entry?.name ?? id,sourceId:id,tier,rarity:grade(tier),
@@ -428,6 +433,11 @@ function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       stat("biteDamage", "Dégâts morsure", null, "points", "design-only"),
     ];
     const stats = originalStats.map(field => {
+      if (field.id === "health" && typeof field.value === "number") return stat(field.id, field.label,
+        field.value + (hound.forgeHarnessV18?.healthBonus ?? 0), field.unit, "runtime");
+      if (field.id === "armor") return stat(field.id, field.label,
+        hound.forgeHarnessV18 ? "Harnais de clan " + hound.forgeHarnessV18.clanId : null,
+        field.unit, hound.forgeHarnessV18 ? "runtime" : "design-only");
       if (field.id === "bond") return stat(field.id, field.label, hound.bond, field.unit, "runtime");
       if (field.id === "condition") return stat(field.id, field.label, hound.condition, field.unit, "runtime");
       if (field.id === "activeHound") return stat(field.id, field.label,
@@ -436,6 +446,10 @@ function houndProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
     });
     if (!stats.some(field => field.id === "bond")) stats.push(stat("bond", "Lien BOND", hound.bond, "/100", "runtime"));
     if (!stats.some(field => field.id === "condition")) stats.push(stat("condition", "État de l'animal", hound.condition, "", "runtime"));
+    stats.push(stat("harnessHealth", "Bonus santé du harnais réel",
+      hound.forgeHarnessV18?.healthBonus ?? 0, "PV", "runtime"),
+      stat("harnessClan", "Provenance du harnais", hound.forgeHarnessV18?.clanId ?? null,
+        "", hound.forgeHarnessV18 ? "runtime" : "missing"));
     return {
       kind:"hound", id:"hound-instance:" + hound.id, sourceId:hound.catalogueId ?? hound.id,
       label, tier:source?.tier ?? 2, rarity:source?.rarity ?? "inhabituel",
