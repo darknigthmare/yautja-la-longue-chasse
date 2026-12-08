@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'app/game/systems/historicalCompanionDeadlinesV13.ts'
+      - 'app/game/systems/historicalFarewellsV1.ts'
+      - 'app/game/systems/historicalLegacyConnectionsV1.ts'
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/systems/historicalYoungBloodsV1.ts'
       - 'app/game/systems/temporalDepartureWarningV1.ts'
@@ -15,12 +17,16 @@ on:
       - 'app/game/CompanionResidencePanel.tsx'
       - 'app/game/TemporalDepartureDialogV1.tsx'
       - 'tests/historical-companion-deadlines-v13.test.mjs'
+      - 'tests/historical-legacy-connections-v19.test.mjs'
+      - 'tests/companion-residence.test.mjs'
       - 'tests/temporal-departure-warning-v1.test.mjs'
       - '.github/workflows/yautja-historical-v13.yml'
   push:
     branches: [docs/ownership-customization-alignment-20261207]
     paths:
       - 'app/game/systems/historicalCompanionDeadlinesV13.ts'
+      - 'app/game/systems/historicalFarewellsV1.ts'
+      - 'app/game/systems/historicalLegacyConnectionsV1.ts'
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/systems/historicalYoungBloodsV1.ts'
       - 'app/game/systems/temporalDepartureWarningV1.ts'
@@ -31,6 +37,8 @@ on:
       - 'app/game/CompanionResidencePanel.tsx'
       - 'app/game/TemporalDepartureDialogV1.tsx'
       - 'tests/historical-companion-deadlines-v13.test.mjs'
+      - 'tests/historical-legacy-connections-v19.test.mjs'
+      - 'tests/companion-residence.test.mjs'
       - 'tests/temporal-departure-warning-v1.test.mjs'
       - '.github/workflows/yautja-historical-v13.yml'
   workflow_dispatch:
@@ -95,6 +103,8 @@ jobs:
           node --experimental-strip-types --test --test-concurrency=1
           tests/temporal-departure-warning-v1.test.mjs
           tests/historical-companion-deadlines-v13.test.mjs
+          tests/historical-legacy-connections-v19.test.mjs
+          tests/companion-residence.test.mjs
       - name: Generate Next.js project types
         run: node node_modules/next/dist/bin/next typegen
       - name: Typecheck gameplay
@@ -105,6 +115,9 @@ jobs:
           app/game/systems/historicalCompanionDeadlinesV13.ts
           app/game/systems/temporalDepartureWarningV1.ts
           app/game/systems/historicalDepartureV1.ts
+          app/game/systems/historicalFarewellsV1.ts
+          app/game/systems/historicalLegacyConnectionsV1.ts
+          app/game/systems/companionResidence.ts
           app/game/GalacticChronologyPanelV1.tsx
           app/game/useMenuGamepad.ts
           app/game/CompanionResidencePanel.tsx
