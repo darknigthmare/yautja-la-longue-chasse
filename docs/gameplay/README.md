@@ -1,5 +1,14 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V27 — Mêlée des compagnons : combistick et wristblades réellement équipés
+
+- **[Bible des armes portées V27](equipement-combat-armes-compagnons-v27.md)** : portée/stance et slots d'armes existantes, distinction des créations originales, des personnages de films et des héritiers, production d'animations et pièces 1:1 toujours ouverte.
+- **[Source Loadout et portée](../../app/game/systems/companionCloseCombatV27.ts)** : combistick physique 146 unités, wristblades 108, défense rapprochée d'appoint 108 si le kit ne déclare aucune des deux. Choix dynamique Suivre/Couvrir contre Tenir/Regrouper/Extraction ; **aucun nouveau canon, disc, masque ou arme signature créé**.
+- **[Vrai combat d'escorte](../../app/game/systems/huntInsertion.ts)** et **[HuntCanvas](../../app/game/HuntCanvas.tsx)** : ligne de vue, couverts, ennemi engagé et physique inchangés ; le corps animé choisit son **vrai emplacement d'arme** et non le slot 0 générique ; aucun bonus de dégâts ajouté au plafond V26.1.
+- **[Fiche d'allié dans les quartiers](../../app/game/CompanionResidencePanel.tsx)** : PV, frappe, cadence et source des deux postures, sans mutation de l'inventaire ni faux accès aux équipements historiques.
+- **[Tests du kit et de la portée réelle](../../tests/companion-close-combat-v27.test.mjs)** et [**CI V27**](../../.github/workflows/yautja-companion-melee-kit-v27.yml) : roster complet, deux slots, frappe à 130 unités, mur/LOS, ennemi en fuite, boss et refus de prétention d'art certifié. **Tests CI/browser à confirmer sur SHA définitif, branche non fusionnée.**
+
+
 ## V26 — Loyauté personnelle réellement branchée à la maîtrise terrain sans bonus cumulatif
 
 - **[Bible complète de réconciliation V26](reconciliation-maitrise-terrain-loyaute-v26.md)** : sources V22 (maîtrise de terrain 1–50), V1/V23 (six chasses personnelles, XP de coopération et serment), plafonnement V25.1 : max(terrain 0–4, loyauté 0–3) + serment réel 0/2 = **6 dégâts au maximum**, jamais +9.
