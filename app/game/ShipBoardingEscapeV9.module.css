@@ -185,3 +185,7 @@ pointer-events:none;filter:drop-shadow(0 5px 5px #000b);opacity:.88}
 
 /* SPACE-13: opaque sealed bulkheads block the hunter's sight as well as crew fire. */
 .guard[data-occluded-v13="true"]{opacity:.08;filter:grayscale(.8);pointer-events:none}
+
+/* SPACE-14: optical Yautja camouflage distorts the exit sprite; no source-film fidelity claim. */
+.yautja[data-cloaked-v14="true"]{opacity:.27;filter:drop-shadow(0 0 10px #a5e3d4) saturate(.35);mix-blend-mode:screen}
+@media(prefers-reduced-motion:reduce){.yautja[data-cloaked-v14="true"]{transition:none;animation:none}}
