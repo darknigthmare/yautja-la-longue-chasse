@@ -71,13 +71,17 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
         : "Réseau des compagnons";
       const contact = residence.state?.contacts.find(entry => entry.id === definition.id);
       const loyalty = residence.state?.loyalty?.find(entry => entry.id === definition.id);
+      const bracer = residence.state?.bracersV24?.find(entry=>entry.memberId===definition.id);
       const provenance = definition.source === "clan" ? "Contrats de bord et accord du clan" :
         definition.source === "triad" ? "Recrutement de la triade" :
           contact?.proof ? "Accord après chasse " + contact.proof.missionId :
             "Accord reconnu, dossier à retrouver";
       result.push(row(kind, definition.id, definition.name, state, location,
-        inactive ? "inactive-agreement" : "recruited", "companionResidence", provenance,
-        loyalty ? "Loyauté " + loyalty.chapterIndex + "/6 · " + loyalty.status : "Loyauté non enregistrée"));
+        inactive ? "inactive-agreement" : "recruited", "companionResidence",
+        provenance + (bracer ? " · brassard forgé CL"+bracer.clanId.slice(2)+
+          " ("+bracer.materialUnits+" matériaux)" : ""),
+        (loyalty ? "Loyauté " + loyalty.chapterIndex + "/6 · " + loyalty.status : "Loyauté non enregistrée")+
+          (bracer ? " · brassard "+(bracer.worn?"porté":"rangé") : "")));
     }
   }
 
