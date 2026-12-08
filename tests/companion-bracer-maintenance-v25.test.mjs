@@ -41,6 +41,8 @@ test("verified living full-health return loses eight points and resists double-r
   assert.equal(JSON.stringify(original),before,"pure wear cannot mutate saved owner");
   assert.strictEqual(wear(worked,"bracer-run-1"),worked,"same mission run cannot wear twice");
   assert.equal(wear(worked,"bracer-run-2").conditionV25,84);
+  assert.strictEqual(wear(worked,"bad\nrun"),worked,
+    "control characters cannot create a persisted mission receipt");
   assert.equal(rules.normalizeAcolyteBracerV24(worked).conditionV25,92);
 });
 
