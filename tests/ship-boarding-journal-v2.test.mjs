@@ -160,3 +160,28 @@ test("V6 journal records exact rescued and missing crew counts without implying 
   const historical=m.appendShipBoardingJournalV2(null,owner,event(62));
   assert.equal(historical.entries[0].crewExtractedV6,undefined);
 });
+
+test("V10 journal records only confirmed original captive rescue and remaining life signs",()=>{
+  const rescue={outcome:"extracted",shipFate:"spared",approach:"stealth",
+    dishonour:0,boardingCaptivesOutcomeV10:{
+      rescued:["barge-ecorcheuse-captive-01"],missing:[],dead:[],
+    }};
+  const saved=m.appendShipBoardingJournalV2(null,owner,{
+    ...event(71,rescue,11),shipClassId:"barge-ecorcheuse",shipName:"Barge écorcheuse",
+  });
+  assert.ok(saved);
+  assert.equal(saved.entries[0].captivesRescuedV10,1);
+  assert.equal(saved.entries[0].captivesMissingV10,0);
+  assert.equal(saved.entries[0].captivesDeadV10,0);
+  assert.equal(saved.entries[0].fate,"spared");
+  assert.equal(m.inspectShipBoardingJournalV2(saved,owner).status,"valid");
+  const falseDead=structuredClone(saved);
+  falseDead.entries[0].captivesDeadV10=1;
+  assert.equal(m.inspectShipBoardingJournalV2(falseDead,owner).status,"valid",
+    "journal only bounds counts; final campaign receipt separately checks original actor identity");
+  falseDead.entries[0].captivesRescuedV10=3;
+  assert.equal(m.inspectShipBoardingJournalV2(falseDead,owner).status,"invalid-save");
+  const absent=m.appendShipBoardingJournalV2(null,owner,event(72));
+  assert.equal(absent.entries[0].captivesRescuedV10,undefined);
+  assert.equal(m.inspectShipBoardingJournalV2(absent,owner).status,"valid");
+});
