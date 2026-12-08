@@ -5,6 +5,7 @@ import type { ShipBoardingResultV1 } from "./systems/shipBoardingV1";
 import type { ShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
 import type { BoardingEscapeStateV2 } from "./systems/shipBoardingResolutionV2";
 import { resumeMatchesAuthoredRouteV4 } from "./systems/shipBoardingResumeV4";
+import { sameBoardingWorldV7 } from "./systems/shipBoardingReturnPhysicsV7";
 import { createShipBoardingV1 } from "./systems/shipBoardingV1";
 import { spaceTravelBoardingLaunchV1, type SpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 
@@ -35,11 +36,14 @@ export default function SpaceTravelBoardingHandoffV1({ contact, hunter, onComple
   onCheckpoint?(state: BoardingEscapeStateV2,
     decision: ShipBoardingResumeV4["decision"], base: ShipBoardingResultV1): boolean;
 }) {
-  const restored = resume && contact.direction === "attack" &&
-    resumeMatchesAuthoredRouteV4(resume, createShipBoardingV1({
-      direction: contact.direction, shipClassId: contact.shipClassId, seed: contact.seed,
-      enemyName: contact.shipName, approach: resume.approach,
-    }).briefing.decks) ? resume : null;
+  const authored = resume && contact.direction === "attack" ? createShipBoardingV1({
+    direction: contact.direction, shipClassId: contact.shipClassId, seed: contact.seed,
+    enemyName: contact.shipName, approach: resume.approach,
+  }) : null;
+  const restored = resume && authored && resumeMatchesAuthoredRouteV4(resume, authored.briefing.decks) &&
+    (!resume.escape.returnWorldV7 ||
+      sameBoardingWorldV7(resume.escape.returnWorldV7, authored.level.world))
+    ? resume : null;
   if (resume && !restored) return <div role="alert" data-boarding-resume-incompatible
     style={{ position: "fixed", inset: 0, zIndex: 2147483000,
       overflow: "auto", padding: 32, background: "#05080a", color: "#ecf4ed" }}>
