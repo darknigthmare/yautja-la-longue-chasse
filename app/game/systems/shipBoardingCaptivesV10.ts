@@ -236,3 +236,22 @@ export function boardingCaptivesOutcomeV10(
     missing:actors.filter(a=>a.status!=="dead"&&(!safe||a.status!=="embarked")).map(a=>a.id),
     dead:actors.filter(a=>a.status==="dead").map(a=>a.id)};
 }
+
+/** A loaded checkpoint cannot invent an authored prisoner that was not
+ * instantiated on this class/seed/deck. Old pre-V10 saves with no witness
+ * remain prisoner-free, never retroactively gaining a new rescue target. */
+export function matchingAuthoredBoardingCaptivesV10(
+  witness:BoardingCaptiveWitnessV10|undefined,
+  authored:readonly BoardingCaptiveActorV10[],
+):boolean {
+  if(!witness)return true;
+  if(witness.version!==1||!Array.isArray(witness.actors)||
+     witness.actors.length!==authored.length||!authored.length)return false;
+  return witness.actors.every((actor,index)=>{
+    const source=authored[index];
+    return !!source&&actor.id===source.id&&actor.name===source.name&&
+      actor.species===source.species&&actor.origin===source.origin&&
+      actor.maxHealth===source.maxHealth&&actor.width===source.width&&
+      actor.height===source.height&&actor.health>=0&&actor.health<=source.health;
+  });
+}
