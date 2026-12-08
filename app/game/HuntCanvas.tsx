@@ -733,9 +733,6 @@ interface MissionCheckpointPayload {
   trophyExtracting: boolean;
   trophyExtraction: number;
   trophyCarried: boolean;
-  /** Enemy-hull sortie after completing the original objective; the parent
-   * starts the actual reverse-deck evacuation, never a planetary dropship. */
-  boardingExitRequestedV6?: boolean;
   /** SYS-01: an active physical retreat without an Apex trophy (checkpointed). */
   retreatRequestedV1?: boolean;
   /** SYS-01 R3 flight is preserved in the same hunt checkpoint. */
@@ -1009,6 +1006,8 @@ interface GameState {
   trophyExtracting: boolean;
   trophyExtraction: number;
   trophyCarried: boolean;
+  /** Only the live enemy-hull hunt uses this transition flag. */
+  boardingExitRequestedV6?: boolean;
   /** SYS-01: an active physical retreat without an Apex trophy (checkpointed). */
   retreatRequestedV1?: boolean;
   /** SYS-01 R3 flight is preserved in the same hunt checkpoint. */
