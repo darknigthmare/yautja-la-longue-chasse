@@ -2230,6 +2230,18 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (firstInterstellar.state && (shipReceiptV161(save).receipt?.instanceId !== firstInterstellar.state.hullInstanceId ||
       (save.spaceRoutesV159?.trip && firstInterstellarInFlightV173(firstInterstellar.state, campaignOwner))))
     return { save: null, failure: "invalid-save" };
+  // R1E: a radio acknowledgement must not import fictitious clan recruits.
+  // Crew can be reassigned or lost later: require historical recruitment and a
+  // revision that existed, NOT current presence on the day of save import.
+  const rescueReceipts = save.spaceRoutesV159?.rescueHomingLogR1E?.flatMap(entry =>
+    entry.orders.filter(order => order.kind === "request-clan").map(order => order.proof)) ?? [];
+  if (rescueReceipts.length) {
+    const crewArchive = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
+    if (!crewArchive || rescueReceipts.some(proof =>
+      proof.rosterRevision > crewArchive.revision ||
+      proof.crewIds.some(id => !crewArchive.recruitedNpcIds.includes(id))))
+      return { save: null, failure: "invalid-save" };
+  }
   if (earth.state && !earthOkavangoHistoryMatchesV171(save, earth.state)) {
     return { save: null, failure: "invalid-save" };
   }
