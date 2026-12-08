@@ -12897,6 +12897,7 @@ export default function HuntCanvas({
   externallyPaused = false,
   mission,
   customLevel,
+  boardingCaptivesV10,
   encounterRun,
   insertionPlan,
   insertionRunId,
