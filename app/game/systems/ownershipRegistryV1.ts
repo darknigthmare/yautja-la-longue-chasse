@@ -134,6 +134,25 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
           ", carénage " + (paint.trim??"origine") + ", feux " + (paint.signal??"origine") : "")));
   }
 
+  // Additional paid machines remain in the SAME native ledger, distinct from
+  // both a loan and the one-off quest/recruitment grant of the model.
+  if(machines.status==="valid")for(const chassis of machines.state!.chassisV21?.entries??[]){
+    const definition=mobilityDefinition(chassis.id);
+    const deployed=machines.state?.active?.chassisIdV21===chassis.chassisIdV21;
+    const state=deployed?"En sortie":chassis.condition<25||chassis.energy<10
+      ?"Entretien nécessaire":"Au garage";
+    const paint=vehicleLiveryForV20(chassis);
+    result.push(row("vehicle",chassis.chassisIdV21,
+      (definition?.name??chassis.id)+" · "+chassis.chassisIdV21,
+      state,"Garage des Forges","owned","mobilityV1.chassisV21",
+      "Achat de châssis V21 · "+chassis.purchaseCostV21+
+      " Marques · reçu rev. "+chassis.purchaseRevisionV21,
+      "Modules "+Object.values(chassis.upgrades).reduce((sum,n)=>sum+n,0)+
+      "/12 · état "+Math.round(chassis.condition)+"% · réserve "+Math.round(chassis.energy)+
+      "% · distance "+Math.round(chassis.distance)+
+      (chassis.liveryV20?" · peinture "+(paint.body??"origine"):"")));
+  }
+
   const ownedShip = shipReceiptV161(save);
   if (ownedShip.status === "owned" && ownedShip.receipt) {
     result.push(row("personal-ship", ownedShip.receipt.instanceId,
