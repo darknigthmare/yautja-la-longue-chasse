@@ -15,6 +15,7 @@ import { createReserveHuntFieldV1, stepReserveHuntField, reserveHuntFieldValidV1
   type ReserveHuntInputV1, type ReserveHuntFieldV1 } from './reserveHuntSimulationV1';
 import { upgradeReserveHuntFieldV2 } from './reserveHuntSimulationV2';
 import { enableReserveHuntTacticsV1 } from './reserveHuntTacticsV1';
+import { enableReserveHuntHabitatV1 } from './reserveHuntHabitatV1';
 export type { ReserveHuntInputV1, ReserveHuntFieldV1 } from './reserveHuntSimulationV1';
 
 export interface ReserveHuntDraftV1 {
@@ -37,7 +38,7 @@ export interface ReserveHuntReportV1 {
 type CommandPayload =
   | { type: 'buy'; offerId: string }
   | { type: 'configure'; draft: ReserveHuntDraftV1 }
-  | { type: 'launch'; layout?: 'hybrid-v2'; encounterRules?: 'tactics-v1' }
+  | { type: 'launch'; layout?: 'hybrid-v2'; encounterRules?: 'tactics-v1'; terrainRules?: 'habitat-v1' }
   | { type: 'field-advance'; frames: ReserveHuntInputV1[] }
   | { type: 'archive' } | { type: 'restock' };
 export type ReserveHuntCommandV1 = CommandPayload & { ownerCreatedAt: string; expectedRevision: number; commandId: string };
@@ -93,7 +94,8 @@ function commandValid(v: unknown): v is ReserveHuntCommandV1 {
   if (v.type === 'field-advance') return exact(v, [...base, 'frames']) && Array.isArray(v.frames) && v.frames.length > 0 && v.frames.length <= 120 && v.frames.every(reserveHuntInputValidV1);
   if (v.type === 'launch') return exact(v, base)
     || exact(v, [...base, 'layout']) && v.layout === 'hybrid-v2'
-    || exact(v, [...base, 'layout', 'encounterRules']) && v.layout === 'hybrid-v2' && v.encounterRules === 'tactics-v1';
+    || exact(v, [...base, 'layout', 'encounterRules']) && v.layout === 'hybrid-v2' && v.encounterRules === 'tactics-v1'
+    || exact(v, [...base, 'layout', 'encounterRules', 'terrainRules']) && v.layout === 'hybrid-v2' && v.encounterRules === 'tactics-v1' && v.terrainRules === 'habitat-v1';
   return (v.type === 'archive' || v.type === 'restock') && exact(v, base);
 }
 function reportValid(v: unknown, state: ReserveHuntStateV1): v is ReserveHuntReportV1 {
@@ -360,6 +362,7 @@ export function runReserveHuntCommand(save: SaveGame, command: ReserveHuntComman
       // the command desk explicitly freeze the authored, connected V2 world.
       if (command.layout === 'hybrid-v2') state.active = upgradeReserveHuntFieldV2(state.active);
       if (command.encounterRules === 'tactics-v1') state.active = enableReserveHuntTacticsV1(state.active);
+      if (command.terrainRules === 'habitat-v1') state.active = enableReserveHuntHabitatV1(state.active);
       if (state.draft.source === 'stasis') state.captives = state.captives.map(captive => state.draft.preyIds.includes(captive.id) ? { ...captive, status: 'deployed', lastRunId: runId } : captive);
       state.nextRun += 1; state.spentMarks += view.quote.cost;
       update.profile = { ...save.profile, clanMarks: save.profile.clanMarks - view.quote.cost };

@@ -1,5 +1,8 @@
 # Réserves — perception, ripostes et HUD de terrain
 
+Suite du chantier : [ramures et dissimulation sur plusieurs plans](reserve-hunt-habitat-v1.md).
+Les attestations ci-dessous restent celles du jalon tactique indiqué.
+
 **Continuation du 8 décembre 2026.** Ce chantier prolonge les [28 secteurs hybrides](reserve-hunt-hybrid-v2.md) et la [préparation persistante](reserve-hunt-command-v1.md). Il concerne les nouvelles chasses engagées depuis la console, la lecture du terrain et la réaction des individus déjà présents au manifeste.
 
 Les profils de combat, les distances, les durées et les adaptations d'interface sont des règles originales du jeu. Ils ne constituent pas une affirmation de comportement universel des humains, espèces extraterrestres ou clans Yautja. Les ressources et identités du catalogue existant sont conservées.

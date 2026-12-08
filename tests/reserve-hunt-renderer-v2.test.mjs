@@ -5,16 +5,18 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 const source = homeworldSceneSsrV78();
 const { defaultSave } = source.load('app/game/save.ts');
 const { createReserveHuntV1 } = source.load('app/game/systems/reserveHuntV1.ts');
-const { createReserveHuntFieldV1 } = source.load('app/game/systems/reserveHuntSimulationV1.ts');
+const { createReserveHuntFieldV1, stepReserveHuntField } = source.load('app/game/systems/reserveHuntSimulationV1.ts');
 const { upgradeReserveHuntFieldV2 } = source.load('app/game/systems/reserveHuntSimulationV2.ts');
 const { enableReserveHuntTacticsV1 } = source.load('app/game/systems/reserveHuntTacticsV1.ts');
+const { enableReserveHuntHabitatV1 } = source.load('app/game/systems/reserveHuntHabitatV1.ts');
+const { reserveHuntHabitatSceneV1, RESERVE_HABITAT_SCENES_V1 } = source.load('app/game/systems/reserveHuntHabitatWorldsV1.ts');
 const { RESERVE_HUNT_WORLDS_V2, reserveSceneProjectV2 } = source.load('app/game/systems/reserveHuntWorldsV2.ts');
 const FIELD = 'app/game/ReserveHuntFieldV2.tsx';
 const OWNER = '2026-12-08T14:00:00.000Z';
 
 /** Render-only fixtures never enter campaign storage. The production actor and
  * world factories run; CSS class names are the only SSR substitution. */
-function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard', tactics = false) {
+function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard', tactics = false, habitat = false) {
   const save = defaultSave(OWNER);
   save.profile.hunterName = 'Darknigthmare';
   save.loadout = { armorId: 'hunter', weaponIds: ['wristblades', 'plasma-caster'], gearIds: ['netgun', 'motion-sensor'] };
@@ -24,7 +26,8 @@ function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard'
     loadout: save.loadout, paidCost: 52, launchRevision: 1,
     prey: [{ id: 'stasis:1:sere-voss', definitionId: 'sere-voss', source: 'stasis' }], supports: [] });
   const upgraded = upgradeReserveHuntFieldV2(base);
-  const active = tactics ? enableReserveHuntTacticsV1(upgraded) : upgraded, world = RESERVE_HUNT_WORLDS_V2.find(item => item.id === worldId);
+  const encounter = tactics || habitat ? enableReserveHuntTacticsV1(upgraded) : upgraded;
+  const active = habitat ? enableReserveHuntHabitatV1(encounter) : encounter, world = RESERVE_HUNT_WORLDS_V2.find(item => item.id === worldId);
   const scene = world.scenes.find(item => item.mode === mode);
   active.phase = 'hunt'; active.tick = 240;
   Object.assign(active.player, scene.spawn); Object.assign(active.hybrid.player, { sceneId: scene.id, z: 0, vz: 0, grounded: true });
@@ -241,4 +244,114 @@ test('le retour automatique et le rappel à bord sont visibles lorsque toutes le
   assert.match(html, /À BORD · RAPPEL DU GROUPE/);
   assert.match(html, /opacity:0" data-reserve-hunter/);
   assert.match(html, /Les alliés restent sur le terrain jusqu’à leur arrivée au point de retour/);
+});
+
+test('les anciennes sorties ne reçoivent ni arbre interactif ni couche de dissimulation', () => {
+  for (const tactics of [false, true]) {
+    const { save } = fixture('vharuun', 'belt', 'standard', tactics), html = render(freeze(save));
+    assert.match(html, /data-field-habitat="false"/);
+    assert(!html.includes('data-reserve-tree=') && !html.includes('data-reserve-cover='));
+    assert(!html.includes('data-reserve-habitat-readout'));
+  }
+});
+
+test('les huit habitats rendent les couverts aux bons plans sans planter de forêt dans la glace ou le désert', () => {
+  for (const habitat of RESERVE_HABITAT_SCENES_V1) {
+    const world = RESERVE_HUNT_WORLDS_V2.find(world => world.scenes.some(scene => scene.id === habitat.sceneId));
+    const { save, active } = fixture(world.id, 'belt', 'standard', true, true);
+    const scene = world.scenes.find(scene => scene.id === habitat.sceneId);
+    active.hybrid.sceneId = scene.id;
+    Object.assign(active.hybrid.player, { sceneId: scene.id });
+    Object.assign(active.player, scene.spawn);
+    const before = structuredClone(save), html = render(freeze(save));
+    assert.match(html, /data-field-habitat="true"/);
+    for (const cover of habitat.covers) assert(html.includes(`data-reserve-cover="${cover.id}"`));
+    for (const tree of habitat.trees) assert(html.includes(`data-reserve-tree="${tree.id}"`));
+    for (const perch of habitat.perches) {
+      assert(html.includes(`data-reserve-perch="${perch.id}"`));
+      assert(html.includes(`data-perch-z="${perch.z}"`));
+      const projected = reserveSceneProjectV2(scene, perch, perch.z);
+      assert(html.includes(`left:${projected.x - perch.width / 2}px;top:${projected.y}px;width:${perch.width}px`), 'La surface de branche utilise exactement son altitude physique.');
+    }
+    if (['iskhel', 'khar-duun'].includes(world.id)) assert(!html.includes('data-reserve-tree='));
+    assert.deepEqual(save, before, 'Rendre les couches de terrain ne modifie aucun acteur ni checkpoint.');
+  }
+});
+
+test('le tronc proche propose la même interaction sur clavier et commandes tactiles', () => {
+  const { save, active, scene } = fixture('vharuun', 'belt', 'standard', true, true);
+  const tree = reserveHuntHabitatSceneV1(scene.id).trees[0];
+  Object.assign(active.player, { x: tree.x, y: tree.y });
+  const html = render(freeze(save));
+  assert.match(html, /data-tree-near="true"/);
+  assert.match(html, /data-context-action="climb"/);
+  assert.match(html, /data-reserve-control="interact"[^>]*><span>Grimper<\/span>/);
+  assert(html.includes(tree.label));
+  assert.match(html, /aria-label="Arbres et couverts"/);
+  assert.match(html, /La végétation ne bloque pas les projectiles/);
+});
+
+test('la pose de grimpe et les liaisons de branche suivent la vraie simulation', () => {
+  const fixtureState = fixture('vharuun', 'belt', 'standard', true, true);
+  const { save, scene, prey } = fixtureState, tree = reserveHuntHabitatSceneV1(scene.id).trees[0];
+  let active = fixtureState.active;
+  Object.assign(active.player, { x: tree.x, y: tree.y });
+  active.hybrid.actors[prey.id].sceneId = 'vharuun-deep';
+  active = stepReserveHuntField(active, { interact: true });
+  save.reserveHuntV1.active = active;
+  let html = render(save);
+  assert.match(html, /data-canopy-mode="climb"/);
+  assert.match(html, /data-pose="climb"/);
+  assert.match(html, /data-context-action="traversal"/);
+  for (let tick = 0; tick < 45; tick += 1) active = stepReserveHuntField(active, {});
+  save.reserveHuntV1.active = active;
+  html = render(save);
+  assert.match(html, /data-canopy-mode="perch"/);
+  assert.match(html, /data-reserve-control="jump"[^>]*><span>Bondir<\/span>/);
+  assert.match(html, /data-reserve-control="interact"[^>]*><span>Descendre<\/span>/);
+  assert.match(html, /data-canopy-link-target=/);
+  assert.match(html, /PLAN ARRIÈRE/);
+  assert.match(html, /data-target-reason="height"|data-field-contact="false"/);
+});
+
+test('le couvert du joueur expose son mouvement et son délai sans promettre une invisibilité absolue', () => {
+  const { save, active, scene } = fixture('vharuun', 'belt', 'standard', true, true);
+  const cover = reserveHuntHabitatSceneV1(scene.id).covers.find(cover => cover.kind === 'fern');
+  Object.assign(active.player, { x: cover.x + cover.width / 2, y: cover.y + cover.height / 2 });
+  let html = render(save);
+  assert.match(html, /data-field-cover-reason="hidden"/);
+  assert.match(html, /Couvert · immobile/);
+  assert.match(html, /data-cover-occludes-player="true"/);
+  assert.match(html, /le flair, le scanner et la proximité peuvent encore te trahir/);
+  active.hybrid.habitat.actors.player.movingUntil = active.tick + 6;
+  html = render(save);
+  assert.match(html, /data-field-cover-reason="moving"/);
+  assert.match(html, /mouvement perceptible/);
+  active.hybrid.habitat.actors.player.exposedUntil = active.tick + 75;
+  html = render(freeze(save));
+  assert.match(html, /data-field-cover-reason="exposed"/);
+  assert.match(html, /Position exposée · 3 s/);
+});
+
+test('une proie immobile dans la végétation reste absente du DOM puis devient seulement une signature au scanner', () => {
+  const { save, active, scene, prey } = fixture('vharuun', 'belt', 'standard', true, true);
+  const cover = reserveHuntHabitatSceneV1(scene.id).covers.find(cover => cover.kind === 'fern');
+  Object.assign(prey, { x: cover.x + cover.width / 2, y: cover.y + cover.height / 2, stun: 34 });
+  Object.assign(active.player, { x: cover.x - 170, y: prey.y });
+  const brain = active.hybrid.tactics.prey[prey.id];
+  brain.intent = 'windup';
+  brain.attack = { kind: 'burst', startedTick: active.tick - 10, resolveTick: active.tick + 11, finishTick: active.tick + 59,
+    target: { x: active.player.x, y: active.player.y, z: 0, sceneId: scene.id }, targetId: 'player' };
+  let html = render(save);
+  assert(!html.includes(`data-prey-id="${prey.id}"`));
+  assert(!html.includes(`data-reserve-target="${prey.id}"`));
+  assert(!html.includes('data-enemy-telegraph="burst"'));
+  active.hybrid.scanUntil = active.tick + 60;
+  html = render(freeze(save));
+  assert.match(html, /data-contact-visibility="outline"/);
+  assert.match(html, /Signature partielle/);
+  assert(!html.includes('aria-label="Vitalité du contact"'));
+  assert(!html.includes('data-target-stun='));
+  assert(!html.includes('data-enemy-windup="burst"'));
+  assert(!html.includes('data-enemy-telegraph="burst"'));
 });

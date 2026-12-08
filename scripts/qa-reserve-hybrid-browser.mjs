@@ -127,6 +127,7 @@ try {
  await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor({timeout:25000});
  check('New sortie freezes the V2 layout and charges only once',await page.evaluate(({marks,cost})=>window.__reserveQa.view.state.active.hybrid.version===2&&window.__reserveQa.save.profile.clanMarks===marks-cost,beforeLaunch));
  check('New sortie freezes tactical rules with the same manifest',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.tactics.version===1&&window.__reserveQa.view.state.lastCommand.encounterRules==='tactics-v1'));
+ check('New sortie freezes habitat rules in the same launch receipt',await page.evaluate(()=>window.__reserveQa.view.state.active.hybrid.habitat.version===1&&window.__reserveQa.view.state.lastCommand.terrainRules==='habitat-v1'));
  check('Active terrain replaces the preparation masthead',await page.locator('[data-reserve-terrain-active="true"]').count()===1&&await page.getByText('LA LONGUE CHASSE / INTENDANCE',{exact:true}).count()===0);
  check('Scene starts paused until native resources are ready',(await getState()).fieldPaused==='true');
  const mapCheckpoint=await page.evaluate(()=>({field:JSON.stringify(window.__reserveQa.view.state.active),bytes:localStorage.getItem('reserve-qa')}));
@@ -305,6 +306,75 @@ try {
  const encounterCheckpoint=await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active));
  await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
  check('Encounter memory and attack feedback survive an exact reload',encounterCheckpoint===await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active)));
+ // Independent canopy campaign keeps the intended captive in the far sector,
+ // so a nearby stunned captive cannot take priority over the shared E action.
+ await apply();await page.close();
+ page=await browser.newPage({viewport:{width:1440,height:900}});observePage(page);
+ await page.goto(`http://127.0.0.1:${address.port}/`,{waitUntil:'networkidle'});
+ await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
+ await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
+ await page.getByRole('button',{name:/Acquérir ·/}).first().click();
+ await page.getByRole('button',{name:'← Soute de stase'}).click();await page.getByRole('button',{name:'Ajouter à la chasse'}).click();
+ await page.locator('nav[aria-label="Étapes de préparation"] button').nth(3).click();
+ await page.getByRole('button',{name:/^Armement neutralisé/}).click();
+ await page.locator('nav[aria-label="Étapes de préparation"] button').nth(4).click();
+ await page.getByLabel('Secteur de largage des proies').selectOption('far');
+ await page.getByLabel('Avance accordée aux proies').selectOption('0');
+ await page.getByRole('button',{name:/^Chasse sans restriction/}).click();
+ await page.getByRole('button',{name:'Préparer le départ →'}).click();await page.getByRole('button',{name:/Engager la chasse/}).click();
+ await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
+ await page.waitForFunction(()=>Number(document.querySelector('[data-reserve-managed-field]')?.dataset.fieldTick)>185);
+ await navigate('vharuun-floodplain',s=>s.fieldScene==='vharuun-floodplain');await page.waitForTimeout(700);
+ // The canopy is reached through normal ground inputs. Pauses and reloads use
+ // the component's real controls and writer; no actor coordinates are injected.
+ check('Belt habitat renders six climbable trees and cover at three depths',await page.locator('[data-reserve-tree]').count()===6
+  &&await page.locator('[data-reserve-cover][data-habitat-plane="back"]').count()>0
+  &&await page.locator('[data-reserve-cover][data-habitat-plane="middle"]').count()>0
+  &&await page.locator('[data-reserve-cover][data-habitat-plane="front"]').count()>0);
+ await navigate({x:345,y:115},s=>Math.hypot(Number(s.fieldX)-345,Number(s.fieldY)-115)<18);
+ await page.waitForTimeout(1400);
+ check('Standing in the far reed island gives real optical shelter',(await getState()).fieldCoverReason==='hidden');
+ check('Tree access has a contextual climb command',await page.locator('[data-context-action="climb"]').count()===1&&await page.getByRole('button',{name:'Grimper',exact:true}).isEnabled());
+ await page.screenshot({path:out+'/09-ground-shelter.png'});
+ await pulse('KeyE',50);
+ await page.waitForFunction(()=>{const n=document.querySelector('[data-reserve-managed-field]');return n?.dataset.canopyMode==='climb'&&Number(n.dataset.fieldZ)>10;});
+ await page.getByRole('button',{name:'Mettre la chasse en pause',exact:true}).click();
+ const climbingState=await getState();
+ check('The climb gains height over time while keeping its ground plane',climbingState.canopyMode==='climb'&&Number(climbingState.fieldZ)>0&&Number(climbingState.fieldZ)<132&&Math.abs(Number(climbingState.fieldY)-115)<18);
+ const canopyCheckpoint=await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active));
+ await page.reload({waitUntil:'networkidle'});await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).waitFor();
+ check('Reload preserves the exact in-progress tree climb',canopyCheckpoint===await page.evaluate(()=>JSON.stringify(window.__reserveQa.view.state.active))&&(await getState()).canopyMode==='climb');
+ await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('[data-reserve-managed-field]')?.dataset.canopyMode==='perch');
+ await page.waitForTimeout(1000);
+ check('Canopy foliage gives shelter at the actual branch height',(await getState()).fieldCoverReason==='hidden'&&Number((await getState()).fieldZ)===132);
+ check('The branch displays its physically linked leap target',await page.locator('[data-canopy-link-target]').count()===1);
+ await page.screenshot({path:out+'/10-canopy-far-plane.png'});
+ await apply({move:1,jump:true});
+ await page.waitForFunction(()=>document.querySelector('[data-reserve-managed-field]')?.dataset.canopyMode==='leap');
+ await apply();
+ const leapState=await getState();
+ check('A linked leap interpolates position instead of teleporting',Number(leapState.fieldX)>=345&&Number(leapState.fieldX)<665&&Math.abs(Number(leapState.fieldY)-115)<1);
+ await page.getByRole('button',{name:'Mettre la chasse en pause',exact:true}).click();
+ await page.screenshot({path:out+'/11-canopy-leap.png'});
+ await page.getByRole('button',{name:'Reprendre la chasse',exact:true}).click();
+ await page.waitForFunction(()=>{const n=document.querySelector('[data-reserve-managed-field]');return n?.dataset.canopyMode==='perch'&&n.dataset.canopyPerch==='vharuun-floodplain:back-middle:perch';});
+ check('The second branch retains independent depth and elevation',Number((await getState()).fieldZ)===164&&Math.abs(Number((await getState()).fieldY)-115)<1);
+ await pulse('KeyE',60);await page.waitForFunction(()=>{const n=document.querySelector('[data-reserve-managed-field]');return n?.dataset.canopyMode==='ground'&&Number(n.dataset.fieldZ)===0;});
+ await navigate({x:785,y:510},s=>Math.hypot(Number(s.fieldX)-785,Number(s.fieldY)-510)<18);
+ await pulse('KeyE',60);await page.waitForFunction(()=>document.querySelector('[data-reserve-managed-field]')?.dataset.canopyMode==='perch');
+ check('The near-plane tree is reached through the actual ground depth',Number((await getState()).fieldY)===510&&Number((await getState()).fieldZ)===126);
+ await page.screenshot({path:out+'/12-canopy-near-plane.png'});
+ await page.setViewportSize({width:390,height:844});
+ check('Canopy mobile controls remain44px and inside the viewport',await page.locator('[aria-label="Commandes tactiles de chasse"] button').evaluateAll(ns=>ns.every(n=>{
+  const b=n.getBoundingClientRect();return b.height>=43.8&&b.width>=43.8&&b.bottom<=innerHeight+1&&b.left>=0&&b.right<=innerWidth+1;
+ }))&&await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.screenshot({path:out+'/13-canopy-mobile390.png'});
+ await page.getByRole('button',{name:'Descendre',exact:true}).click();
+ await page.waitForFunction(()=>{const n=document.querySelector('[data-reserve-managed-field]');return n?.dataset.canopyMode==='ground'&&Number(n.dataset.fieldZ)===0;});
+ check('The touch descent returns to the matching tree foot',Math.abs(Number((await getState()).fieldX)-785)<1&&Number((await getState()).fieldY)===510);
+ await page.setViewportSize({width:1440,height:900});
  check('No browser exceptions',errors.length===0);check('Every requested native asset is available',missing.length===0);
  await fs.writeFile(out+'/report.json',JSON.stringify({scope:'Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.',viewports:[[1440,900],[1440,1400],[390,844],[360,800]],sourceHashes,terrainMetrics,resourceSamples,checks,errors,missing},null,2));
  console.log(JSON.stringify({passed:checks.length,errors,missing}));
