@@ -50,7 +50,8 @@ const chronology = (window: readonly [number, number] | null | undefined, year: 
   if (year === null || !Number.isSafeInteger(year)) return "unconfirmed";
   return year >= window[0] && year <= window[1] ? "compatible" : "outside-era";
 };
-const recognizedYear = (year: number | null) => Number.isSafeInteger(year) ? year : null;
+const recognizedYear = (year: number | null) =>
+  typeof year === "number" && Number.isSafeInteger(year) ? year : null;
 const RESERVED_PLANET_SYSTEMS = new Set(["system-kaail"]);
 const warned = (body: GalaxyBodyRegistryEntry): boolean =>
   /fortifi|militaris|artillerie|tourelles|armé|armes|guerre|hors contrôle/i.test(
