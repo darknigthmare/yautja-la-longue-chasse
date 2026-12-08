@@ -244,6 +244,12 @@ test("campaign import/export retains a started physical hunt and its completed r
   assert.equal(archived.save.spaceRoutesV159.spaceHuntsV4.active, null);
   assert.deepEqual(archived.save.spaceRoutesV159.spaceHuntsV4.reports,
     completed.spaceHuntsV4.reports);
-  assert.deepEqual(archived.save.profile, acquired.profile);
-  assert.deepEqual(archived.save.inventory, acquired.inventory);
+  // Import migration normalises this legacy fixture's rankId ("blooded")
+  // against its unchanged acquiredRankIdV166 ("young-blood"). Compare to the
+  // *same* baseline import, not the pre-validation fixture, so the hunt still
+  // proves it never mints honor, rank, marks, gear or campaign rewards.
+  const baseline = saves.parseSaveImport(JSON.stringify(acquired));
+  assert(baseline.save, baseline.failure);
+  assert.deepEqual(archived.save.profile, baseline.save.profile);
+  assert.deepEqual(archived.save.inventory, baseline.save.inventory);
 });
