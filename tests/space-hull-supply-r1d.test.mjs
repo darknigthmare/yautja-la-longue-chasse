@@ -258,10 +258,15 @@ test('SYS-02 R1D — UI exists only at the reached hangar and the GameClient com
   });
   assert.match(missing,/data-hull-service-eligible="false"/);
   assert.doesNotMatch(missing,/data-hull-service-eligible="true"/);
-  const hub=readFileSync('app/game/ClanShipHub.tsx','utf8');
   const client=readFileSync('app/game/GameClient.tsx','utf8');
-  assert.match(hub,/state.roomId === 'hangar' && !temporarySession/);
-  assert.match(hub,/ShipHullMaintenancePanelR1D/);
+  const renderHub = (save, temporarySession = false) => qa.render('app/game/ClanShipHub.tsx', {
+    state:save.clanShipDocking, save, selectedShipId:ship.shipId, suspended:false, temporarySession,
+    onAction:()=>true, onOperations:()=>true, onService:()=>{}, onExit:()=>{}, onOpenSettings:()=>{},
+    onHullRepairR1D:()=>({accepted:false,message:'QA refusal'}),
+  });
+  assert.match(renderHub(s), /data-space-hull-maintenance-r1d/);
+  assert.doesNotMatch(renderHub({...s,clanShipDocking:{...s.clanShipDocking,roomId:'soins'}}), /data-space-hull-maintenance-r1d/);
+  assert.doesNotMatch(renderHub(s,true), /data-space-hull-maintenance-r1d/);
   assert.match(client,/actSpaceHullDockServiceR1D\(current,action\)/);
   assert.match(client,/spaceRoutesV159:result.state,\s*profile:\{\.\.\.current.profile,clanMarks:result.clanMarks\}/);
 });

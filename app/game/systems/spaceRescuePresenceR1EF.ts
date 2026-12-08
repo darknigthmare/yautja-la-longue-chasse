@@ -1,6 +1,6 @@
 import { inspectSpaceRouteHullR1C } from './spaceRouteHullR1C';
 import { inspectRescueHomingR1E, type RescueCrewProofR1E } from './spaceRescueHomingR1E';
-import { inspectRescueSortieR1EB } from './spaceRescueSortieR1EB';
+import { inspectRescueSortieR1EB, rescueSortieClosedR1EB } from './spaceRescueSortieR1EB';
 
 /** A structural campaign view keeps residence independent of the V159 reducer.
  * The save boundary still owns route topology and acquired-hull validation. */
@@ -87,7 +87,7 @@ export function activeSpaceRescuePresenceR1EF(
     ownerCreatedAt: save.createdAt, tripId: trip.tripId, routeId: trip.routeId,
     hullInstanceId: beacon.hullInstanceId, atLeg: beacon.atLeg, sourceSystemId: trip.fromSystemId,
   }, acknowledged.readout.proof);
-  if (!inspected.record || !inspected.readout || inspected.readout.phase === 'closed-no-extraction') return null;
+  if (!inspected.record || !inspected.readout || rescueSortieClosedR1EB(inspected.readout)) return null;
   const intervention = inspected.readout.intervention;
   const playerInCutter = intervention?.player.kind === 'cutter';
   return {

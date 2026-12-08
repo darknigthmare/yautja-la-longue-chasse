@@ -15,8 +15,14 @@ import {
 } from './spaceRescueHomingR1E';
 import {
   actRescueSortieR1EB, inspectRescueSortieR1EB, RESCUE_SORTIE_PRICE_R1EB,
-  type RescueSortieRecordR1EB, type RescueSortieOrderR1EB,
+  rescueSortieClosedR1EB,
+  type RescueSortieRecordR1EB, type RescueSortieOrderR1EB, type RescueSortieReadoutR1EB,
 } from './spaceRescueSortieR1EB';
+import {
+  rescuePlayerOnPersonalHullR1EE,
+  type RescuePlayerSourceObservationR1EE, type RescuePlayerWalkObservationR1EE,
+} from './spaceRescueTransferR1EE';
+import {clanShipHasPersonalBerth} from './clanShipDocking';
 import {activeSpaceRescuePresenceR1EF} from './spaceRescuePresenceR1EF';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
@@ -277,7 +283,7 @@ export interface SpaceRoutesStateV159 {
   distressLogR1C?: SpaceDistressSignalR1C[];
   /** Radio course replayed from input orders and bound to the exact SOS. */
   rescueHomingLogR1E?: RescueHomingRecordR1E[];
-  /** Original cutter: paid reservation, manually flown legs, never an extraction. */
+  /** Original cutter: paid reservation, flight and observed player-only passage. */
   rescueSortieLogR1EB?: RescueSortieRecordR1EB[];
   /** Explicit approval for the next departure from the real W3-S18 post. */
   w3S18Passage?: W3S18PassageAgreementV159;
@@ -556,7 +562,9 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       if (!inspected.record || !inspected.readout ||
         rescueSortieLogR1EB.some(item => item.tripId === signal.tripId) ||
         (inspected.readout.phase !== 'closed-no-extraction' &&
-          trip?.tripId !== signal.tripId)) return invalid;
+          trip?.tripId !== signal.tripId) ||
+        (inspected.readout.player && inspected.readout.player.stage !== 'cancelled' &&
+          (trip?.legsDone !== signal.atLeg || trip?.returnV1))) return invalid;
       rescueSortieLogR1EB.push(inspected.record);
     }
   }
@@ -597,7 +605,7 @@ export interface SpacePersonalShipV159 {
 export function spacePersonalShipV159(
   save: Pick<SaveGame, 'createdAt' | 'profile' | 'prologue' | 'shipAcquisitionV89' | 'clanShipDocking'>,
 ): SpacePersonalShipV159 {
-  const docked = !!save.clanShipDocking && save.clanShipDocking.status !== 'free-flight';
+  const docked = clanShipHasPersonalBerth(save.clanShipDocking);
   if (docked) return { owned: false, shipId: null, source: null, docked,
     reason: 'Le vaisseau personnel est amarré au Clan Ship : désamarre-le avant de prendre une route.' };
   const owned = shipReceiptV161(save);
@@ -621,6 +629,24 @@ export function spaceHullForPersonalShipV159(
   return routeHullForShipR1C(state?.hullConditionsR1C, ship);
 }
 
+/** Read the one sortie belonging to the still-present personal hull trip.
+ * A received player does not finish or move that abandoned hull's journey. */
+export function currentRescueSortieReadoutR1EE(
+  state: SpaceRoutesStateV159 | null | undefined,
+): RescueSortieReadoutR1EB | null {
+  const trip = state?.trip;
+  if (!state || !trip) return null;
+  const signal = state.distressLogR1C?.find(entry => entry.tripId === trip.tripId);
+  const radio = state.rescueHomingLogR1E?.find(entry => entry.tripId === trip.tripId);
+  const sortie = state.rescueSortieLogR1EB?.find(entry => entry.tripId === trip.tripId);
+  const ack = radio ? inspectRescueHomingR1E(radio, state.ownerCreatedAt).readout?.proof : null;
+  return signal && sortie && ack ? inspectRescueSortieR1EB(sortie, {
+    ownerCreatedAt: state.ownerCreatedAt, tripId: signal.tripId, routeId: signal.routeId,
+    hullInstanceId: signal.hullInstanceId, atLeg: signal.atLeg,
+    sourceSystemId: signal.originSystemId,
+  }, ack).readout : null;
+}
+
 /** Settle hull damage together with the existing incident choice in one save write. */
 export function recordRouteBattleHullV159(
   state: SpaceRoutesStateV159, context: SpaceRoutesContextV159,
@@ -629,6 +655,7 @@ export function recordRouteBattleHullV159(
   const inspected = inspectSpaceRoutesV159(state, context.ownerCreatedAt).state;
   const trip = inspected?.trip;
   if (!inspected || !trip || !context.ship.instanceId || !context.ship.owned ||
+      !rescuePlayerOnPersonalHullR1EE(currentRescueSortieReadoutR1EE(inspected)?.player) ||
       context.ship.docked || context.ship.shipId !== trip.manifest.shipId ||
       trip.tripId !== evidence.tripId || trip.incident?.incidentId !== evidence.incidentId ||
       trip.incident.option === null ||
@@ -659,8 +686,12 @@ export type SpaceRoutesActionV159 =
   | { kind: 'rescue-homing'; command:'turn'|'band'; direction:-1|1 }
   | { kind: 'rescue-homing'; command:'scan'|'transmit'|'request-clan'|'reset' }
   | { kind: 'rescue-sortie'; command:Exclude<RescueSortieOrderR1EB['kind'],
-      'pilot-steer'|'pilot-throttle'|'dock-align'|'intervention-move'|'intervention-door'> }
+      'pilot-steer'|'pilot-throttle'|'dock-align'|'player-transfer-enter'|'player-transfer-step'|'player-reception-step'|
+      'intervention-move'|'intervention-door'> }
   | { kind: 'rescue-sortie'; command:'pilot-steer'|'pilot-throttle'|'dock-align'; direction:-1|1 }
+  | { kind: 'rescue-sortie'; command:'player-transfer-enter'; observation:RescuePlayerSourceObservationR1EE }
+  | { kind: 'rescue-sortie'; command:'player-transfer-step'; direction:-1|1; observation:RescuePlayerWalkObservationR1EE }
+  | { kind: 'rescue-sortie'; command:'player-reception-step'; observation:RescuePlayerWalkObservationR1EE }
   | { kind: 'rescue-sortie'; command:'intervention-move'; x:number; y:number }
   | { kind: 'rescue-sortie'; command:'intervention-door'; doorId:string }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
@@ -693,6 +724,10 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (!action || typeof action !== 'object' || !('kind' in action) || typeof action.kind !== 'string')
     return deny('Commande de route illisible.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
+  if (action.kind !== 'rescue-sortie' &&
+    !rescuePlayerOnPersonalHullR1EE(currentRescueSortieReadoutR1EE(state)?.player)) {
+    return deny('Le chasseur a quitté sa coque. Son voyage, ses avaries et son SOS restent sur place ; aucune manœuvre ni réparation à distance.');
+  }
   const hull = spaceHullForPersonalShipV159(state, context.ship);
   if (action.kind !== 'rescue-sortie' && activeSpaceRescuePresenceR1EF({
     createdAt:context.ownerCreatedAt, spaceRoutesV159:state,
@@ -840,12 +875,19 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     } else if (!current) return deny('Aucun cotre réservé sur ce signal.');
     if (trip.legsDone !== signal.atLeg && (action.command.startsWith('intervention-') ||
       ['dock-start','dock-approach','dock-clamp-port',
-        'dock-clamp-starboard','dock-seal','dock-equalize','dock-open'].includes(action.command)))
+      'dock-clamp-starboard','dock-seal','dock-equalize','dock-open','player-transfer-enter',
+      'player-transfer-step'].includes(action.command)))
       return deny('La coque ne se trouve plus à la position du SOS. Dégage le sas si nécessaire et ramène le cotre.');
     let command:RescueSortieOrderR1EB;
     if (action.command === 'reserve') command = {kind:'reserve',proof:context.rescueCrewProof!};
     else if (action.command === 'pilot-steer' || action.command === 'pilot-throttle' || action.command === 'dock-align')
       command = {kind:action.command,direction:action.direction};
+    else if (action.command === 'player-transfer-step')
+      command = {kind:action.command,direction:action.direction,observation:action.observation};
+    else if (action.command === 'player-transfer-enter')
+      command = {kind:action.command,observation:action.observation};
+    else if (action.command === 'player-reception-step')
+      command = {kind:action.command,observation:action.observation};
     else if (action.command === 'intervention-move') command = {kind:action.command,x:action.x,y:action.y};
     else if (action.command === 'intervention-door') command = {kind:action.command,doorId:action.doorId};
     else if (action.command === 'intervention-start' || action.command === 'intervention-assist' ||
@@ -860,9 +902,11 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     const steps:Record<string,string> = {
       prepared:'Cotre original réservé : équipage confirmé et carburant préparé ; aucun décollage encore réalisé.',
       outbound:'Sortie en cours : chaque segment de vol consomme une unité de carburant.',
-      'on-station':'Cotre sur la zone du SOS. Le sas ouvert permet une intervention et un embarquement réversible.',
+      'on-station':'Le cotre est stabilisé au signal. Le poste de sas contrôle l’arrimage ; le journal distingue chaque franchissement du chasseur.',
       inbound:'Rappel engagé : le cotre doit encore parcourir les segments de retour.',
       'closed-no-extraction':'Cotre revenu au point de départ, sans évacuation ni remorquage.',
+      'at-clan-with-player':'Le cotre est revenu au hangar du clan avec le chasseur. Le débarquement doit encore être parcouru à pied.',
+      'closed-player-rescued':'Le chasseur a franchi la réception du Clan Ship. Sa coque personnelle, ses avaries et son voyage restent à la position du SOS.',
     };
     const pilot = result.readout.pilot;
     const navLine = pilot
@@ -882,8 +926,16 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       (docking.starboardClamp ? 'tribord fixée' : 'tribord libre') +
       ', étanchéité ' + (!docking.scanned ? 'à analyser' : docking.sealUnstable ? 'suspecte' : 'prévue stable') +
       '.' : '';
+    const player = result.readout.player;
+    const playerLine = player ? player.stage === 'cancelled'
+      ? ' Passage annulé depuis la coque personnelle.'
+      : player.stage === 'transfer'
+        ? ' Passage du chasseur : seuil ' + player.checkpoint + '/6 confirmé' +
+          (player.checkpoint === 6 ? ' à bord du cotre.' : player.checkpoint === 0 ? ' côté coque.' : ' dans le sas.')
+        : player.stage === 'reception' ? ' Réception : seuil ' + player.checkpoint + '/2 confirmé.'
+          : ' Présence du chasseur confirmée dans le hangar du clan.' : '';
     const intervention = result.readout.intervention;
-    const interventionLine = intervention
+    const interventionLine = intervention && !player
       ? ' Intervention : Suture Noire ' + (intervention.rescuer.kind === 'cutter'
         ? 'à bord du cotre' : 'dans ' + intervention.rescuer.roomId) +
         ', chasseur ' + (intervention.player.kind === 'cutter'
@@ -893,7 +945,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       ? ' Retour guidé : manœuvre ' + result.readout.safeReturnSteps +
         ' enregistrée. Le carburant, les avaries et le signal de détresse sont conservés.' : '';
     return {accepted:true,changed:true,state,message:steps[result.readout.phase] +
-      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine + dockingLine + interventionLine + returnLine,
+      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine + dockingLine + playerLine + interventionLine + returnLine,
       ...(action.command === 'reserve'
         ? {clanMarksAfterRescueR1EB:Number(context.clanMarks) - RESCUE_SORTIE_PRICE_R1EB} : {})};
   }
@@ -929,7 +981,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       hullInstanceId:signal.hullInstanceId,atLeg:signal.atLeg,
       sourceSystemId:signal.originSystemId,
     },ack).readout : null;
-    if (sortie?.phase !== 'closed-no-extraction' && (action.kind === 'advance' ||
+    if ((!sortie || !rescueSortieClosedR1EB(sortie)) && (action.kind === 'advance' ||
       action.kind === 'begin-return' || action.kind === 'cancel-before-movement' ||
       action.kind.startsWith('return-')))
       return deny('Une sortie de secours est en vol : ramenez d’abord le cotre à son origine sans effacer son équipage.');

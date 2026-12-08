@@ -7,6 +7,7 @@ import styles from "./SpaceRoutesPanelV159.module.css";
 import { shipForId } from "./shipCatalogue";
 import SpaceRescueHomingPanelR1E from "./SpaceRescueHomingPanelR1E";
 import SpaceRescueSortiePanelR1EB from "./SpaceRescueSortiePanelR1EB";
+import { rescueInterventionClearForDepartureR1EF, rescueSortieReturnRequiredR1EB } from "./systems/spaceRescueSortieR1EB";
 import {rescueHomingReadoutR1E} from "./systems/spaceRescueHomingR1E";
 import { pendingSpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 import { routeHullStatusR1C, SPACE_ROUTE_HULL_RESTRICTED_R1C } from "./systems/spaceRouteHullR1C";
@@ -24,6 +25,7 @@ import {
   spaceLegacyTripV159,
   spaceHullForPersonalShipV159,
   createSpaceRoutesV159,
+  currentRescueSortieReadoutR1EE,
   type SpacePersonalShipV159,
   type SpaceRoutesActionV159,
   type SpaceRoutesResultV159,
@@ -52,9 +54,12 @@ export interface SpaceRoutesPanelV159Props {
   rescueCrewReady?: boolean;
   /** Spendable balance read from the campaign profile, not from route UI state. */
   clanMarks?: number;
+  /** Opens the personal deck; the player still walks to its real airlock. */
+  onWalkToRescueAirlock?: () => void;
+  rescuePlayerEntryRefusal?: string | null;
 }
 
-export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disabled = false, onAction, travelContact, incidentPilot, rescueCrewReady = false, clanMarks }: SpaceRoutesPanelV159Props) {
+export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disabled = false, onAction, travelContact, incidentPilot, rescueCrewReady = false, clanMarks, onWalkToRescueAirlock, rescuePlayerEntryRefusal }: SpaceRoutesPanelV159Props) {
   const [message, setMessage] = useState<string | null>(null);
   const mapDestination = useContext(GalaxyRouteDestinationContext);
   const confirmW3S18Post = useContext(W3S18RoutePostContext);
@@ -81,6 +86,10 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
   const rescueRecordR1E=trip ? view.rescueHomingLogR1E?.find(item=>item.tripId===trip.tripId) ?? null : null;
   const rescueReadoutR1E=rescueOriginR1E ? rescueHomingReadoutR1E(rescueRecordR1E,rescueOriginR1E) : null;
   const rescueSortieR1EB=trip ? view.rescueSortieLogR1EB?.find(item=>item.tripId===trip.tripId)??null : null;
+  const rescuePassageR1EE = currentRescueSortieReadoutR1EE(view);
+  const rescueAirlockOpenR1EE = rescuePassageR1EE?.docking?.phase === 'open' &&
+    rescueInterventionClearForDepartureR1EF(rescuePassageR1EE) && !rescueSortieReturnRequiredR1EB(rescuePassageR1EE) &&
+    (!rescuePassageR1EE.player || rescuePassageR1EE.player.stage === 'cancelled');
   const neutralContactBeforeReturn = pendingSpaceTravelContactV1(view, ship)?.stance === "passant";
   const itineraryOrigin = trip?.toSystemId ?? view.currentSystemId;
   const itinerary = destination ? planSpaceRouteV159(itineraryOrigin, destination) : null;
@@ -188,6 +197,17 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
           ackProof={rescueReadoutR1E.proof} record={rescueSortieR1EB}
           clanMarks={clanMarks} crewReady={rescueCrewReady} disabled={disabled}
           onAction={onAction} />
+      )}
+      {rescueAirlockOpenR1EE && onWalkToRescueAirlock && (
+        <section className={styles.note} aria-label="Rejoindre le passage de secours" data-rescue-airlock-entry-r1ee>
+          <h3>Le passage vers le cotre est ouvert</h3>
+          <p>Reviens au pont, puis marche jusqu’au sas de lancement pour embarquer.
+            Le cotre ramènera ton chasseur au clan ; ta coque restera sur cette route.</p>
+          {rescuePlayerEntryRefusal && <p role="status">{rescuePlayerEntryRefusal}</p>}
+          <button type="button" className="alien-button" disabled={disabled || !!rescuePlayerEntryRefusal} onClick={onWalkToRescueAirlock}>
+            Revenir au pont pour rejoindre le sas
+          </button>
+        </section>
       )}
       {!trip && lastDistressR1C && (
         <p className={styles.note} data-space-last-distress-r1c={lastDistressR1C.tripId}>

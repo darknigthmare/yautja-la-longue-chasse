@@ -1,6 +1,7 @@
 import type {
   RescueSortieOrderR1EB, RescueSortieReadoutR1EB,
 } from './spaceRescueSortieR1EB';
+import {rescuePlayerInPassageR1EE} from './spaceRescueTransferR1EE';
 import {nextRescueInterventionReturnR1EF} from './spaceRescueInterventionR1EF';
 
 export interface RescueSafeReturnStepR1E {
@@ -12,18 +13,26 @@ export interface RescueSafeReturnStepR1E {
 /**
  * One real maneuver towards the launch bay. The sortie replays this plan from
  * its own journal; neither the UI nor an imported checkpoint supplies position,
- * pressure, fuel or success. No time, health, passenger or ownership is granted.
+ * pressure, fuel or success. No time, health or ownership is granted. Walking
+ * remains an observed player action: this planner never fabricates a crossing.
  *
  * Each command strictly advances the return procedure. From the supported
  * eight-sector corridor even an open airlock needs at most 20 commands. This
- * fits the separately reserved 32 navigation commands. R1E-F1 adds a bounded
- * interior reserve: return the hunter to the source hull, then walk Suture
+ * fits the separately reserved 32 commands without trimming any old history.
+ * Five real passage checkpoints and two real reception checkpoints still fit
+ * that reserve. They are handled by the passage scene, never synthesized here.
+ * R1E-F1 separately adds a bounded interior reserve: return the hunter to the
+ * source hull, then walk Suture
  * Noire back aboard before closing the airlock. It grants no evacuation.
  */
 export function nextRescueSafeReturnR1E(
   state: RescueSortieReadoutR1EB,
 ): RescueSafeReturnStepR1E | null {
-  if (state.phase === 'closed-no-extraction') return null;
+  if (state.phase === 'closed-no-extraction' || state.phase === 'closed-player-rescued' ||
+    state.phase === 'at-clan-with-player' || rescuePlayerInPassageR1EE(state.player)) return null;
+  if (state.player?.stage === 'transfer' && state.player.checkpoint === 0) {
+    return {command: {kind: 'player-transfer-cancel'}, label: 'Annuler le passage depuis la coque personnelle'};
+  }
   const command = (kind: 'recall' | 'home-leg' | 'pilot-burn' | 'pilot-dock') =>
     ({kind});
 

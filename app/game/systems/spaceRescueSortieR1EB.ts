@@ -1,7 +1,8 @@
 /**
  * SYS-02 R1E-B — original clan cutter sortie, a LIMITED playable logistics
- * vertical slice. A reserved/commanded craft is not a physically docked rescue,
- * passenger transfer, tow, new player-owned hull, or healed personal ship.
+ * vertical slice. Reserving or flying the craft grants no evacuation. R1E-E
+ * records the player's observed passage and reception separately; no tow,
+ * new player-owned hull, other passenger or healed personal ship is granted.
  * The only external authority for radio acknowledgement is R1E-A.
  */
 import {
@@ -18,6 +19,12 @@ import {
   type RescueDockingOrderR1ED, type RescueDockingReadoutR1ED,
 } from './spaceRescueDockingR1ED';
 import {nextRescueSafeReturnR1E} from './spaceRescueSafeReturnR1E';
+import {
+  isRescuePlayerExitWalkOrderR1EE, parseRescuePlayerTransferOrderR1EE,
+  rescuePlayerAboardCutterR1EE, rescuePlayerInPassageR1EE,
+  stepRescuePlayerTransferR1EE,
+  type RescuePlayerTransferOrderR1EE, type RescuePlayerTransferReadoutR1EE,
+} from './spaceRescueTransferR1EE';
 import {
   initialRescueInterventionR1EF, parseRescueInterventionOrderR1EF,
   stepRescueInterventionR1EF, RESCUE_INTERVENTION_MAX_ORDERS_R1EF,
@@ -55,6 +62,7 @@ export type RescueSortieOrderR1EB =
   | { kind: 'safe-return-step' }
   | RescuePilotCommandR1EC
   | RescueDockingOrderR1ED
+  | RescuePlayerTransferOrderR1EE
   | RescueInterventionOrderR1EF;
 export interface RescueSortieRecordR1EB extends RescueSortieOriginR1EB {
   version: 1;
@@ -64,7 +72,8 @@ export interface RescueSortieRecordR1EB extends RescueSortieOriginR1EB {
   orders: RescueSortieOrderR1EB[];
 }
 export type RescueSortiePhaseR1EB =
-  | 'prepared' | 'outbound' | 'on-station' | 'inbound' | 'closed-no-extraction';
+  | 'prepared' | 'outbound' | 'on-station' | 'inbound' | 'closed-no-extraction'
+  | 'at-clan-with-player' | 'closed-player-rescued';
 export interface RescueSortieReadoutR1EB {
   phase: RescueSortiePhaseR1EB;
   legsRequired: number;
@@ -79,6 +88,8 @@ export interface RescueSortieReadoutR1EB {
   docking?: RescueDockingReadoutR1ED;
   /** Derived from the journal. Once present, only the return procedure is allowed. */
   safeReturnSteps?: number;
+  /** R1E-E: one existing hunter, replayed physical crossing checkpoints. */
+  player?: RescuePlayerTransferReadoutR1EE;
   /** R1E-F1: positions and boarding are derived, never imported checkpoints. */
   intervention?: RescueInterventionReadoutR1EF;
   /** Manual interior commands, excluding the separately reserved safe return. */
@@ -88,8 +99,8 @@ export interface RescueSortieReadoutR1EB {
 export const rescueSortieManualOrdersUsedR1EB = (state: RescueSortieReadoutR1EB) =>
   state.ordersUsed - (state.interventionOrdersUsed ?? 0) - (state.safeReturnSteps ?? 0);
 
-/** Until the passenger arrival contract exists, the player must remain in the
- * source hull before the cutter closes its airlock and departs. */
+/** F's reversible boarding must return the hunter to the source hull. Only a
+ * later, separately observed E passage can authorize transport to the clan. */
 export const rescueInterventionClearForDepartureR1EF = (state: RescueSortieReadoutR1EB) =>
   !state.intervention || state.intervention.rescuer.kind === 'cutter' &&
     state.intervention.player.kind === 'source' && !state.intervention.escorting;
@@ -122,10 +133,16 @@ const isDockingOrder = (command:RescueSortieOrderR1EB):command is RescueDockingO
   command.kind.startsWith('dock-');
 const isPilotOrder = (command:RescueSortieOrderR1EB):command is RescuePilotCommandR1EC =>
   command.kind.startsWith('pilot-');
+const isPlayerOrder = (command:RescueSortieOrderR1EB):command is RescuePlayerTransferOrderR1EE =>
+  command.kind.startsWith('player-');
+
+export function rescueSortieClosedR1EB(readout: RescueSortieReadoutR1EB): boolean {
+  return readout.phase === 'closed-no-extraction' || readout.phase === 'closed-player-rescued';
+}
 
 /** Shared UI signal. Reaching a normal cap must expose the preserved return path. */
 export function rescueSortieReturnRequiredR1EB(readout: RescueSortieReadoutR1EB): boolean {
-  return readout.phase !== 'closed-no-extraction' && (
+  return !rescueSortieClosedR1EB(readout) && (
     readout.safeReturnSteps !== undefined ||
     rescueSortieManualOrdersUsedR1EB(readout) >= RESCUE_SORTIE_MAX_ORDERS_R1EB ||
     (readout.interventionOrdersUsed ?? 0) >= RESCUE_INTERVENTION_MAX_ORDERS_R1EF ||
@@ -156,13 +173,19 @@ function step(
   if (command.kind === 'safe-return-step') {
     if (!before || safetyReturnStep ||
       (before.safeReturnSteps ?? 0) >= RESCUE_SORTIE_RETURN_STEPS_R1EB +
-        (before.intervention ? RESCUE_INTERVENTION_RETURN_STEPS_R1EF : 0)) return null;
+        (before.intervention && !before.player ? RESCUE_INTERVENTION_RETURN_STEPS_R1EF : 0)) return null;
     const planned = nextRescueSafeReturnR1E(before);
     if (!planned) return null;
     const returned = step(origin, ack, before, planned.command, true);
     return returned ? {...returned, safeReturnSteps:(before.safeReturnSteps ?? 0) + 1} : null;
   }
-  if (before?.safeReturnSteps !== undefined && !safetyReturnStep) return null;
+  // Physical walking is never synthesized by the return planner. Its observed
+  // adjacent checkpoints can use the same reserve when a normal cap is reached.
+  const reserveWalk = !!before && isPlayerOrder(command) &&
+    rescueSortieReturnRequiredR1EB(before) &&
+    isRescuePlayerExitWalkOrderR1EE(before.player, command);
+  if (reserveWalk && (before!.safeReturnSteps ?? 0) >= RESCUE_SORTIE_RETURN_STEPS_R1EB) return null;
+  if (before?.safeReturnSteps !== undefined && !safetyReturnStep && !reserveWalk) return null;
   if (command.kind === 'reserve') {
     if (before) return null;
     const proof = inspectRescueCrewProofR1E(command.proof, origin.ownerCreatedAt);
@@ -175,13 +198,28 @@ function step(
       ordersUsed: 1, proof,
     };
   }
-  if (!before || before.ordersUsed >= RESCUE_SORTIE_INTERVENTION_REPLAY_LIMIT_R1EF) return null;
+  if (!before || rescueSortieClosedR1EB(before) ||
+    before.ordersUsed >= RESCUE_SORTIE_INTERVENTION_REPLAY_LIMIT_R1EF) return null;
   const interventionOrder = parseRescueInterventionOrderR1EF(command);
-  if (!safetyReturnStep && (interventionOrder
+  if (!safetyReturnStep && !reserveWalk && (interventionOrder
     ? (before.interventionOrdersUsed ?? 0) >= RESCUE_INTERVENTION_MAX_ORDERS_R1EF
     : rescueSortieManualOrdersUsedR1EB(before) >= RESCUE_SORTIE_MAX_ORDERS_R1EB)) return null;
   const next = { ...before, ordersUsed: before.ordersUsed + 1 };
-  if (interventionOrder) {
+  if (isPlayerOrder(command)) {
+    if (!rescueInterventionClearForDepartureR1EF(before)) return null;
+    if (rescueSortieReturnRequiredR1EB(before) && !safetyReturnStep && !reserveWalk) return null;
+    const player = stepRescuePlayerTransferR1EE(before.player, command, {
+      ownerCreatedAt: origin.ownerCreatedAt,
+      boardingOpen: before.phase === 'on-station' && before.docking?.phase === 'open',
+      receptionOpen: before.phase === 'at-clan-with-player',
+    });
+    if (!player) return null;
+    next.player = player;
+    if (player.stage === 'received') next.phase = 'closed-player-rescued';
+  } else if (interventionOrder) {
+    // E already owns this actor's position, including a cancelled passage at
+    // the real airlock. F cannot respawn that same hunter on the bridge.
+    if (before.player) return null;
     if (before.phase !== 'on-station' || before.docking?.phase !== 'open' ||
       !before.pilot || before.pilot.throttle !== 0 || before.pilot.integrityPercent <= 0) return null;
     if (interventionOrder.kind === 'intervention-start' && rescueSortieReturnRequiredR1EB(before)) return null;
@@ -196,6 +234,8 @@ function step(
     if (!updated) return null;
     next.intervention = updated;
     if (!safetyReturnStep) next.interventionOrdersUsed = (before.interventionOrdersUsed ?? 0) + 1;
+  } else if (before.phase === 'at-clan-with-player' || before.phase === 'closed-player-rescued') {
+    return null;
   } else if (command.kind === 'configure-pilot') {
     if (before.phase !== 'prepared' || before.pilot || before.legsFromBase !== 0) return null;
     next.pilot = initialRescuePilotR1EC(origin, before.legsRequired);
@@ -228,12 +268,16 @@ function step(
     next.docking = initialRescueDockingR1ED(origin);
   } else if (isDockingOrder(command)) {
     if (before.phase !== 'on-station' || !before.docking) return null;
+    // At checkpoint zero the hunter can explicitly cancel the passage first.
+    // Neither ordinary controls nor the reserve may close on an engaged actor.
+    if (before.player?.stage === 'transfer' && before.player.checkpoint < 6) return null;
     if (!rescueInterventionClearForDepartureR1EF(before)) return null;
     const updated = stepRescueDockingR1ED(before.docking,command,before.fuelRemaining,safetyReturnStep);
     if (!updated) return null;
     next.docking = updated.docking;
     next.fuelRemaining -= updated.fuelSpent;
   } else if (before.pilot && isPilotOrder(command)) {
+    if (rescuePlayerInPassageR1EE(before.player)) return null;
     const moved = stepRescuePilotR1EC(before.pilot, {
       phase:before.phase, legsFromBase:before.legsFromBase,
       legsRequired:before.legsRequired,fuelRemaining:before.fuelRemaining,
@@ -243,11 +287,17 @@ function step(
     next.pilot = moved.pilot;
     next.legsFromBase = moved.legsFromBase;
     next.fuelRemaining -= moved.fuelSpent;
+    if (moved.phase === 'closed-no-extraction' && rescuePlayerAboardCutterR1EE(before.player)) {
+      next.phase = 'at-clan-with-player';
+      next.player = {actorId: before.player!.actorId, stage: 'reception', checkpoint: 0};
+    }
   } else return null;
+  if (reserveWalk) next.safeReturnSteps = (before.safeReturnSteps ?? 0) + 1;
   return next;
 }
 function parseOrder(raw: unknown, owner: string): RescueSortieOrderR1EB | null {
   if (!object(raw) || typeof raw.kind !== 'string') return null;
+  if (raw.kind.startsWith('player-')) return parseRescuePlayerTransferOrderR1EE(raw);
   if (raw.kind.startsWith('intervention-')) return parseRescueInterventionOrderR1EF(raw);
   if (raw.kind === 'reserve') {
     const proof = inspectRescueCrewProofR1E(raw.proof, owner);

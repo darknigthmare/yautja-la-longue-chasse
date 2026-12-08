@@ -23,6 +23,15 @@ on:
       - "app/game/SpaceRescueInterventionPanelR1EF.tsx"
       - "app/game/SpaceRescueInterventionPanelR1EF.module.css"
       - "app/game/systems/spaceRescueContinuityR1E.ts"
+      - "app/game/systems/spaceRescueTransferR1EE.ts"
+      - "app/game/systems/spaceRescuePresenceR1EE.ts"
+      - "app/game/systems/spaceRescueWalkR1EE.ts"
+      - "app/game/systems/clanShipDocking.ts"
+      - "app/game/SpaceRescueTransferSceneR1EE.tsx"
+      - "app/game/SpaceRescueTransferSceneR1EE.module.css"
+      - "app/game/ShipInterior25D.tsx"
+      - "app/game/ClanShipInterior.tsx"
+      - "app/game/ClanWarPanelV85.tsx"
       - "app/game/SpaceRescueSortiePanelR1EB.tsx"
       - "app/game/SpaceRescuePilotPanelR1EC.tsx"
       - "app/game/SpaceRescueSafeReturnPanelR1E.tsx"
@@ -60,9 +69,17 @@ on:
       - "tests/main-menu-modes-v81.test.mjs"
       - "tests/space-rescue-return-budget-r1e.test.mjs"
       - "tests/space-rescue-continuity-r1e.test.mjs"
+      - "tests/space-rescue-transfer-r1ee.test.mjs"
+      - "tests/space-rescue-presence-save-r1ee.test.mjs"
+      - "tests/space-rescue-command-only-r1ee.test.mjs"
+      - "tests/ship-interior-25d.test.mjs"
+      - "tests/clan-ship-interior.test.mjs"
       - "tests/browser/space-rescue-r1e/**"
-      - "tests/browser/space-rescue-intervention-r1ef/**"
+      - "tests/browser/space-rescue-r1ee/**"
       - "scripts/qa-space-rescue-browser-r1e.mjs"
+      - "scripts/qa-space-rescue-browser-r1ee.mjs"
+      - "tests/helpers/space-rescue-player-campaign-r1ee.mjs"
+      - "tests/browser/space-rescue-intervention-r1ef/**"
       - "scripts/qa-space-rescue-intervention-browser-r1ef.mjs"
       - "tests/helpers/homeworld-scene-ssr-v78.mjs"
       - "tests/helpers/ship-receipt-v161.mjs"
@@ -163,6 +180,11 @@ jobs:
           tests/main-menu-modes-v81.test.mjs
           tests/space-rescue-return-budget-r1e.test.mjs
           tests/space-rescue-continuity-r1e.test.mjs
+          tests/space-rescue-transfer-r1ee.test.mjs
+          tests/space-rescue-presence-save-r1ee.test.mjs
+          tests/space-rescue-command-only-r1ee.test.mjs
+          tests/ship-interior-25d.test.mjs
+          tests/clan-ship-interior.test.mjs
       - name: Generate Next.js route types
         run: node node_modules/next/dist/bin/next typegen
       - name: TypeScript project contract
@@ -187,6 +209,14 @@ jobs:
           app/game/systems/mainMenuModesV81.ts
           app/game/SpaceRescueInterventionPanelR1EF.tsx
           app/game/systems/spaceRescueContinuityR1E.ts
+          app/game/systems/spaceRescueTransferR1EE.ts
+          app/game/systems/spaceRescuePresenceR1EE.ts
+          app/game/systems/spaceRescueWalkR1EE.ts
+          app/game/systems/clanShipDocking.ts
+          app/game/SpaceRescueTransferSceneR1EE.tsx
+          app/game/ShipInterior25D.tsx
+          app/game/ClanShipInterior.tsx
+          app/game/ClanWarPanelV85.tsx
           app/game/systems/spaceRouteIncidentBattleV1.ts
           app/game/systems/clanShipSpaceBattleV1.ts
           app/game/SpaceRoutesPanelV159.tsx
@@ -203,6 +233,8 @@ jobs:
           app/game/GameClient.tsx
           scripts/qa-space-rescue-browser-r1e.mjs
           tests/browser/space-rescue-r1e/fixture.tsx
+          scripts/qa-space-rescue-browser-r1ee.mjs
+          tests/browser/space-rescue-r1ee/fixture.tsx
           scripts/qa-space-rescue-intervention-browser-r1ef.mjs
           tests/browser/space-rescue-intervention-r1ef/fixture.tsx
       - name: Install pinned Chromium for rescue browser checks
@@ -211,6 +243,10 @@ jobs:
         env:
           QA_RESCUE_OUTPUT: ${{ runner.temp }}/sys02-space-rescue-browser
         run: node scripts/qa-space-rescue-browser-r1e.mjs
+      - name: Player walking, checkpoint recovery and clan reception in Chromium
+        env:
+          QA_RESCUE_PLAYER_OUTPUT: ${{ runner.temp }}/sys02-space-rescue-player-browser
+        run: node scripts/qa-space-rescue-browser-r1ee.mjs
       - name: Interior rescue, reversible boarding and withdrawal in Chromium
         env:
           QA_RESCUE_INTERVENTION_OUTPUT: ${{ runner.temp }}/sys02-space-rescue-intervention
@@ -222,6 +258,7 @@ jobs:
           name: sys02-rescue-browser-${{ github.event.pull_request.head.sha || github.sha }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/sys02-space-rescue-browser/
+            ${{ runner.temp }}/sys02-space-rescue-player-browser/
             ${{ runner.temp }}/sys02-space-rescue-intervention/
           if-no-files-found: warn
           retention-days: 14

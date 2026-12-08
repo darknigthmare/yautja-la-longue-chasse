@@ -133,7 +133,10 @@ import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, sp
 import { actSpaceHullDockServiceR1D, type SpaceHullDockActionR1D } from './systems/spaceHullDockServiceR1D';
 import { spaceRescueCrewProofR1E } from './systems/spaceRescueCrewProofR1E';
 import { activeSpaceRescuePresenceR1EF } from './systems/spaceRescuePresenceR1EF';
+import { rescueInterventionClearForDepartureR1EF, rescueSortieReturnRequiredR1EB } from './systems/spaceRescueSortieR1EB';
 import { spaceRescueClanVisitRefusalR1E } from './systems/spaceRescueContinuityR1E';
+import { spaceRescuePlayerPresenceR1EE, spaceRescueCampaignArrivalR1EE, spaceRescuePlayerEntryRefusalR1EE } from './systems/spaceRescuePresenceR1EE';
+import SpaceRescueTransferSceneR1EE from './SpaceRescueTransferSceneR1EE';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, spaceRescueContactBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -1071,6 +1074,20 @@ export default function GameClient() {
   return <CloudAccountV71><CampaignFrontEnd SessionComponent={GameSession} /></CloudAccountV71>;
 }
 
+const RESCUE_CLAN_SCREENS_R1EE: ReadonlySet<Screen> = new Set([
+  'clan-ship', 'armory', 'customization', 'trophies', 'codex', 'medbay', 'training',
+  'justice', 'clan-chronicle', 'clan-war', 'sprite-library',
+]);
+
+/** A stale callback must not create another physical player while rescue owns them. */
+function rescuePhysicalActivityRefusalR1EE(save: SaveGame): string | null {
+  const presence = spaceRescuePlayerPresenceR1EE(save);
+  if (presence.activeTransfer) return 'Reprends le passage de secours à son dernier seuil confirmé avant de changer de lieu.';
+  if (presence.clanArrival) return 'Tu es arrivé au clan par le cotre. Ta coque reste sur sa route ; son accès attend une récupération réelle.';
+  if (activeSpaceRescuePresenceR1EF(save)?.interventionActive) return 'Termine le repli de Suture Noire avant de changer de lieu.';
+  return null;
+}
+
 function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMainMenu: () => void }) {
   const gameFocusedV89 = useSyncExternalStore(subscribeGameFocusV89, readGameFocusV89, serverGameFocusV89);
   const reducedMotionV90 = useHomeworldReducedMotionV77();
@@ -1232,23 +1249,55 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     screen === "briefing" || screen === "armory" || screen === "customization" ||
     screen === "trophies" || screen === "codex" || screen === "medbay" ||
     screen === "training" || screen === "justice" || screen === "mobility";
+  const rescuePresenceR1EE = useMemo(() => spaceRescuePlayerPresenceR1EE(save), [save]);
+  const rescueInterventionActiveR1EF = useMemo(() => !!activeSpaceRescuePresenceR1EF(save)?.interventionActive, [save]);
+  const rescuePassageReadoutR1EE = rescuePresenceR1EE.readout;
+  const rescueEntryRefusalR1EE = spaceRescuePlayerEntryRefusalR1EE(save);
+  const rescueSourceR1EF = !rescuePassageReadoutR1EE?.player && rescuePassageReadoutR1EE?.intervention &&
+    rescueInterventionClearForDepartureR1EF(rescuePassageReadoutR1EE) &&
+    rescuePassageReadoutR1EE.intervention.player.kind === 'source'
+    ? rescuePassageReadoutR1EE.intervention.player : null;
+  const rescueCanEnterR1EE = !!rescuePassageReadoutR1EE && rescuePassageReadoutR1EE.phase === 'on-station' &&
+    rescuePassageReadoutR1EE.docking?.phase === 'open' &&
+    rescueInterventionClearForDepartureR1EF(rescuePassageReadoutR1EE) &&
+    !rescueSortieReturnRequiredR1EB(rescuePassageReadoutR1EE) &&
+    (!rescuePassageReadoutR1EE.player || rescuePassageReadoutR1EE.player.stage === 'cancelled');
   const personalLegacyOverlayR2 = screen === "legacy-finale-r2" && legacyVisitR2?.site.kind === "ship";
-  const deckVisible = !newGamePhase && (screen === "deck" || personalLegacyOverlayR2 || (shipStationOpen && hubLocation === "deck"));
+  const rescueOwnsPhysicalSceneR1EE = rescuePresenceR1EE.activeTransfer || rescueInterventionActiveR1EF;
+  const deckVisible = !rescueOwnsPhysicalSceneR1EE && !rescuePresenceR1EE.clanArrival && !newGamePhase &&
+    (screen === "deck" || personalLegacyOverlayR2 || (shipStationOpen && hubLocation === "deck"));
   const clanShipState = normalizeClanShipDocking(save.clanShipDocking, save.createdAt, selectedShipId);
   const clanShipActiveContract = save.clanShipOperations?.activeContract
     ? clanShipContract(save.clanShipOperations.activeContract.contractId) : null;
   const clanShipVisible = screen === "clan-ship" || (shipStationOpen && hubLocation === "clan-ship");
   // Keep the physical room and avatar alive while consulting any of its services,
   // including the council (which has its own full-screen panel).
-  const clanShipMounted = clanShipVisible ||
+  const clanShipMounted = !rescueOwnsPhysicalSceneR1EE && (clanShipVisible ||
     (screen === "legacy-finale-r2" && legacyVisitR2?.site.kind === "clan-ship") ||
-    (screen === "clan-war" && archiveReturnV85 === "clan-ship" && clanShipState?.status === "aboard");
+    (screen === "clan-war" && archiveReturnV85 === "clan-ship" && clanShipState?.status === "aboard"));
   const firstShock = screen === "homeworld" && hydrated ? firstShockActiveO6(save) : null;
   const cohortRace = screen === "homeworld" && hydrated ? activeCohortRaceO6(save) : null;
   const rivalRace = screen === "homeworld" && hydrated ? activeRivalRaceO6(save) : null;
   const littleTrail = screen === "homeworld" && hydrated ? activeLittleTrailO6(save) : null;
   const littleTrailListening = littleTrail !== null;
-  const homeworldMounted = !firstShock && !cohortRace && !rivalRace && !littleTrail && (screen === "homeworld" || (hubLocation === "homeworld" && (shipStationOpen || (screen === "clan-chronicle" && chronicleReturnScreen === "homeworld") || screen === "clan-war" || screen === "sprite-library" || screen === "mausoleum" || screen === "pit" || screen === "pit-narrative" || screen === "homeworld-region-v68" || screen === "homeworld-passage-v67" || screen === "homeworld-expedition" || screen === "glass-desert-expedition" || screen === "ship-acquisition-v89")));
+  const homeworldMounted = !rescueOwnsPhysicalSceneR1EE && !rescuePresenceR1EE.clanArrival && !firstShock && !cohortRace && !rivalRace && !littleTrail && (screen === "homeworld" || (hubLocation === "homeworld" && (shipStationOpen || (screen === "clan-chronicle" && chronicleReturnScreen === "homeworld") || screen === "clan-war" || screen === "sprite-library" || screen === "mausoleum" || screen === "pit" || screen === "pit-narrative" || screen === "homeworld-region-v68" || screen === "homeworld-passage-v67" || screen === "homeworld-expedition" || screen === "glass-desert-expedition" || screen === "ship-acquisition-v89")));
+  useEffect(() => {
+    if (!hydrated) return;
+    const destination = rescuePresenceR1EE.activeTransfer ? 'deck'
+      : rescuePresenceR1EE.clanArrival ? 'clan-ship' : rescueInterventionActiveR1EF ? 'map' : null;
+    const physicalHub = destination === 'clan-ship' ? 'clan-ship' : 'deck';
+    const correctScreen = rescuePresenceR1EE.activeTransfer ? screen === 'deck'
+      : rescuePresenceR1EE.clanArrival ? RESCUE_CLAN_SCREENS_R1EE.has(screen) : screen === 'map';
+    if (!destination || hubLocation === physicalHub && correctScreen) return;
+    // The priority renderer already withholds incompatible scenes. Synchronize
+    // their navigation state before the next browser frame after hydration.
+    const restore = window.requestAnimationFrame(() => {
+      setHubLocation(physicalHub);
+      if (!correctScreen) setScreen(destination);
+    });
+    return () => window.cancelAnimationFrame(restore);
+  }, [hydrated, rescuePresenceR1EE.activeTransfer, rescuePresenceR1EE.clanArrival, rescueInterventionActiveR1EF, screen, hubLocation]);
+
   const previousMasterVolumeRef = useRef(
     save.settings.masterVolume > 0 ? save.settings.masterVolume : 0.8,
   );
@@ -2851,7 +2900,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     evaluateShipPreparationV88(current.shipPreparationV88, shipPreparationContextV88(current)).ready,
     current.firstInterstellarV173);
   const voyageContextAvailable = (current: SaveGame) => {
-    if (activeSpaceRescuePresenceR1EF(current)?.interventionActive) return false;
+    if (rescuePhysicalActivityRefusalR1EE(current)) return false;
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !gameFocusedV89 ||
         settingsOpen || trophyWorkshop !== null || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
         campaignOperationRef.current || resumableHunt || activeHuntSessionRef.current ||
@@ -2894,11 +2943,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       suspended: settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy };
   };
   const openShipAcquisitionV89 = () => {
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
+    if (rescueRefusal) { setToast(rescueRefusal); return; }
     if (pendingTrophyCommitRef.current) { setToast("Le rite en attente doit être confirmé avant de rejoindre le chantier naval."); return; }
     const current = saveRef.current;
-    if (activeSpaceRescuePresenceR1EF(current)?.interventionActive) {
-      setToast('Termine le repli de Suture Noire avant de rejoindre le chantier.'); return;
-    }
     if (current.clanShipDocking && current.clanShipDocking.status !== "free-flight") {
       setToast("Désamarre ton vaisseau personnel avant de rejoindre le chantier naval."); return;
     }
@@ -3013,8 +3061,22 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const refused = (message: string): SpaceRoutesResultV159 => ({ accepted: false, changed: false, state: current.spaceRoutesV159 ?? null, message });
     const refusal = spaceRouteRefusalV159(current);
     if (refusal) return refused(refusal);
+    const presence = spaceRescuePlayerPresenceR1EE(current);
+    if (presence.clanArrival || (presence.activeTransfer && action.kind !== 'rescue-sortie'))
+      return refused('La coque personnelle reste à son emplacement. Termine le passage et le retour du cotre avant toute autre action.');
+    if (action.kind === 'rescue-sortie' && action.command === 'player-transfer-enter' &&
+      (screen !== 'deck' || !gameFocusedV89 || resumableHunt || activeHuntSessionRef.current ||
+       selectedShipId !== current.spaceRoutesV159?.trip?.manifest.shipId ||
+       spaceTravelBoardingV1?.fighting || spaceRouteIncidentBattleV1?.fighting ||
+       current.clanShipDocking && current.clanShipDocking.status !== 'free-flight'))
+      return refused('Rejoins réellement le sas de ta coque pour commencer le passage.');
+    if (action.kind === 'rescue-sortie' && action.command === 'player-transfer-enter') {
+      const admissionRefusal = spaceRescuePlayerEntryRefusalR1EE(current);
+      if (admissionRefusal) return refused(admissionRefusal);
+    }
     if (action.kind === 'rescue-sortie' && action.command === 'intervention-start' &&
-        (activeHuntSessionRef.current || resumableHunt || current.planetArrival ||
+        (activeHuntSessionRef.current || resumableHunt || spaceTravelBoardingV1?.fighting || spaceRouteIncidentBattleV1?.fighting ||
+         current.planetArrival && current.planetArrival.status !== 'complete' ||
          current.wolfCastle && current.wolfCastle.status !== 'departed' ||
          current.buriedCradle && ['active', 'suspended'].includes(current.buriedCradle.status)))
       return refused('Termine ou reprends la scène active avant de commencer l’intervention de secours.');
@@ -3053,11 +3115,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!result.accepted || !result.changed) return result;
     // R1E-B reserve and clan-marks debit are one save transaction. A refused
     // write must not show a purchased cutter or silently spend the player's marks.
-    const delta = result.clanMarksAfterRescueR1EB === undefined
-      ? { spaceRoutesV159: result.state }
-      : { spaceRoutesV159: result.state,
-          profile: {...current.profile, clanMarks: result.clanMarksAfterRescueR1EB} };
-    if (!persistSocialProgress(delta)) return refused('Route ou sortie non confirmée dans la sauvegarde : aucun cotre ni débit n’est accordé.');
+    const candidate = spaceRescueCampaignArrivalR1EE({ ...current,
+      spaceRoutesV159: result.state,
+      ...(result.clanMarksAfterRescueR1EB === undefined ? {} : {
+        profile: {...current.profile, clanMarks: result.clanMarksAfterRescueR1EB},
+      }),
+    });
+    const delta = { spaceRoutesV159: candidate.spaceRoutesV159,
+      ...(result.clanMarksAfterRescueR1EB === undefined ? {} : {profile:candidate.profile}),
+      ...(candidate.clanShipDocking !== current.clanShipDocking ? {clanShipDocking:candidate.clanShipDocking} : {}),
+    };
+    if (!persistSocialProgress(delta)) return refused('Déplacement ou sortie non confirmé dans la sauvegarde : le dernier seuil reste conservé.');
+    if (spaceRescuePlayerPresenceR1EE(saveRef.current).clanArrival) {
+      setHubLocation('clan-ship'); setScreen('clan-ship');
+    }
     return { ...result, state: saveRef.current.spaceRoutesV159 ?? null };
   };
 
@@ -3079,6 +3150,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return true;
   };
   const engageSpaceTravelContactV1 = (contact: SpaceTravelContactStateV1) => {
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
+    if (rescueRefusal) { setToast(rescueRefusal); return; }
     const refusal = spaceRouteRefusalV159(saveRef.current);
     if (refusal) { setToast(refusal); return; }
     setSpaceTravelBoardingV1({ contact, fighting: true, result: null });
@@ -3115,6 +3188,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return true;
   };
   const engageSpaceRouteIncidentBattleV1 = (pilot: SpaceRouteIncidentPilotStateV1) => {
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
+    if (rescueRefusal) { setToast(rescueRefusal); return; }
     const refusal = spaceRouteRefusalV159(saveRef.current);
     if (refusal) { setToast(refusal); return; }
     setSpaceRouteIncidentBattleV1({ pilot, fighting: true, report: null });
@@ -3191,9 +3266,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     persistSocialProgress(update), [persistSocialProgress]);
 
   const openGameReserveV66 = useCallback((fresh = false, version: GameReserveChoiceV109 = 1): boolean => {
-    if (activeSpaceRescuePresenceR1EF(saveRef.current)?.interventionActive) {
-      setToast('Termine le repli intérieur avant de partir vers une réserve.'); return false;
-    }
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
+    if (rescueRefusal) { setToast(rescueRefusal); return false; }
     // The autonomous expedition cannot lend a ship or adult arsenal to a youth save.
     if (!sessionAliveRef.current || saveRef.current.createdAt !== entry.ownerCreatedAt || !mainMenuModeAccessV81(saveRef.current,mainMenuBrowserShipContextV81(saveRef.current))['game-reserve']) return false;
     if (saveRef.current.clanShipDocking && saveRef.current.clanShipDocking.status !== "free-flight") {
@@ -3226,14 +3300,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // The shared intervention clock advances only in active hubs/navigation.
   // It never erases a warrant and does not write once per animation frame.
   useEffect(() => {
-    if (settingsOpen || !["deck", "homeworld", "map", "justice"].includes(screen)) return;
+    if (settingsOpen || rescuePresenceR1EE.activeTransfer || rescueInterventionActiveR1EF || !["deck", "homeworld", "map", "justice"].includes(screen)) return;
     const timer = window.setInterval(() => {
       const current = saveRef.current.justice;
       if (document.hidden || current.detention || current.intervention.cooldownTicks <= 0) return;
       persistJusticeProgress(advanceJusticeTime(current, 300));
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [screen, settingsOpen, persistJusticeProgress]);
+  }, [screen, settingsOpen, rescuePresenceR1EE.activeTransfer, rescueInterventionActiveR1EF, persistJusticeProgress]);
 
   const go = useCallback(
     (next: Screen) => {
@@ -3247,6 +3321,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au garage ou retour de sécurité requis avant de quitter l’aire."); return; }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez la sauvegarde du rite ou exportez son résultat avant de changer de lieu."); return; }
       const currentFirstTrip = saveRef.current;
+      const rescuePresence = spaceRescuePlayerPresenceR1EE(currentFirstTrip);
+      if (rescuePresence.activeTransfer) {
+        setToast('Le passage de secours conserve ta présence. Termine le franchissement ou reprends son dernier seuil.'); return;
+      }
+      if (rescuePresence.clanArrival && !RESCUE_CLAN_SCREENS_R1EE.has(next)) {
+        setToast('Ta coque personnelle reste sur sa route. Les installations du clan sont accessibles depuis le hangar de réception.');
+        setHubLocation('clan-ship'); setScreen('clan-ship'); return;
+      }
       if (next === "clan-ship" && currentFirstTrip.spaceRoutesV159?.trip &&
           (!currentFirstTrip.clanShipDocking || currentFirstTrip.clanShipDocking.status === "free-flight")) {
         setToast("Termine le trajet spatial et le retour du cotre avant d’approcher le Clan Ship."); return;
@@ -3361,6 +3443,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const openWolfCastle = useCallback(() => {
     const current = saveRef.current;
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(current);
+    if (rescueRefusal) { setToast(rescueRefusal); return; }
     if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || !gameFocusedV89 || settingsOpen ||
         archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy || resumableHunt || current.planetArrival ||
         (current.clanShipDocking && current.clanShipDocking.status !== 'free-flight')) return;
@@ -3968,6 +4052,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [persistHomeworldProgress]);
 
   const openPit = useCallback((request?: PitHonorRouteRequestV1) => {
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
+    if (rescueRefusal) { setToast(rescueRefusal); return; }
     if (pendingTrophyCommitRef.current) { setToast("Confirmez le rite avant de changer d’arène ou de progresser dans THE PIT."); return; }
     // Interaction hints belong to the hub that emitted them, not the duel menu.
     // Clear before loading so a new PIT storage diagnostic remains visible.
@@ -4332,6 +4418,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   );
 
   const mountArrivalHunt = useCallback((arrival: PlanetArrivalState, run: PlanetArrivalRun): boolean => {
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
+    if (rescueRefusal) { setToast(rescueRefusal); return false; }
     if (blackGodStatusV162(saveRef.current) === "sacrificed") return false;
     if (!sessionAliveRef.current || arrivalMountedRunRef.current === arrival.runId) return arrivalMountedRunRef.current === arrival.runId;
     const current = saveRef.current;
@@ -4397,6 +4485,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, mountArrivalHunt, persistSocialProgress, screen, settingsOpen]);
 
   const launchMission = useCallback(() => {
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
+    if (rescueRefusal) { setToast(rescueRefusal); return; }
     if (normalizeSpaceRoutesV159(saveRef.current.spaceRoutesV159, saveRef.current.createdAt)?.trip) {
       setToast('Termine le voyage et le repli de secours avant de lancer une chasse.'); return;
     }
@@ -4514,6 +4604,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [hunterGauntlet.equippedId, insertionPlan, persistSocialProgress, playSound, resumableHunt, save, selectedMission]);
 
   const resumeActiveHunt = useCallback(() => {
+    const rescueRefusal = rescuePhysicalActivityRefusalR1EE(saveRef.current);
+    if (rescueRefusal) { setToast(rescueRefusal); return; }
     if (!sessionAliveRef.current || blackGodStatusV162(saveRef.current) === "sacrificed") return;
     if (!resumableHunt) return;
     const latest = loadActiveHuntSave();
@@ -5700,6 +5792,194 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       />
     ) : null;
 
+  const settingsDialogR1EE = settingsOpen && (
+        <div
+          className="modal-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.currentTarget === event.target && !archiveTransferBusy) {
+              setCompleteImportPlan(null); setImportCandidate(null); ++archiveSelectionRef.current;
+              setSettingsOpen(false);
+              setResetArmed(false);
+            }
+          }}
+        >
+          <section
+            className="modal-panel"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="settings-title"
+            ref={settingsDialogRef}
+          >
+            <h2 id="settings-title">Réglages du biomask</h2>
+            <button type="button" className="ghost-button" disabled={archiveTransferBusy || Boolean(archiveRecoveryIssue)} onClick={openCloudAccountV71}>Compte & sauvegardes synchronisées</button>
+            <p>
+              La difficulté modifie la résistance, les dégâts et la détection
+              des proies. La progression n’est jamais supprimée après un échec.
+            </p>
+            <CampaignSavePanel slot={campaignCatalog?.slots.find(slot => slot.id === entry.slotId) ?? null}
+              busy={campaignSaveBusy || archiveTransferBusy} message={campaignSaveMessage}
+              disabledReason={checkpointBlockedReason} onSave={(index, expectedRevision) => void saveManagedCheckpoint("manual", index, expectedRevision)} onMainMenu={() => void returnToMainMenu()} />
+            <div className="settings-list">
+              <div className="setting-row">
+                <label htmlFor="difficulty-select">Difficulté</label>
+                <select
+                  id="difficulty-select"
+                  value={save.settings.difficultyId}
+                  onChange={(event) =>
+                    updateSettings({
+                      difficultyId: event.target.value as DifficultyId,
+                    })
+                  }
+                >
+                  {DIFFICULTIES.map((difficulty) => (
+                    <option
+                      key={difficulty.id}
+                      value={difficulty.id}
+                      disabled={
+                        difficulty.id === "elder" && !save.storyCompleted
+                      }
+                    >
+                      {difficulty.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <SettingToggle
+                label="Audio procédural"
+                checked={save.settings.masterVolume > 0}
+                onChange={(checked) => {
+                  if (!checked && save.settings.masterVolume > 0) {
+                    previousMasterVolumeRef.current =
+                      save.settings.masterVolume;
+                  }
+                  updateSettings({
+                    masterVolume: checked
+                      ? previousMasterVolumeRef.current
+                      : 0,
+                  });
+                }}
+              />
+              <SettingSlider
+                label="Volume musique"
+                value={save.settings.musicVolume}
+                onChange={(musicVolume) =>
+                  updateSettings({ musicVolume })
+                }
+              />
+              <SettingSlider
+                label="Volume effets"
+                value={save.settings.effectsVolume}
+                onChange={(effectsVolume) =>
+                  updateSettings({ effectsVolume })
+                }
+              />
+              <SettingToggle
+                label="Secousse d’écran"
+                checked={save.settings.screenShake}
+                onChange={(screenShake) => updateSettings({ screenShake })}
+              />
+              <SettingToggle
+                label="Violence atténuée"
+                checked={save.settings.reducedGore}
+                onChange={(reducedGore) => updateSettings({ reducedGore })}
+              />
+              <SettingToggle
+                label="Vision à contraste élevé"
+                checked={save.settings.highContrastVision}
+                onChange={(highContrastVision) =>
+                  updateSettings({ highContrastVision })
+                }
+              />
+              <Suspense fallback={<p role="status">Chargement des aides de chasse…</p>}>
+                <HuntAccessibilityPanelV112 value={save.settings.huntAccessibility} onChange={(huntAccessibility) => updateSettings({ huntAccessibility })}/>
+              </Suspense>
+              <section aria-labelledby="keyboard-controls-title">
+                <h3 id="keyboard-controls-title">Commandes clavier</h3>
+                <Suspense
+                  fallback={
+                    <p role="status" aria-live="polite">
+                      Chargement des commandes…
+                    </p>
+                  }
+                >
+                  <ControlBindingsPanel
+                    bindings={save.settings.controlBindings}
+                    onChange={(controlBindings) =>
+                      updateSettings({ controlBindings })
+                    }
+                  />
+                </Suspense>
+              </section>
+            </div>
+            <section className="save-transfer" aria-labelledby="save-transfer-title">
+              <h3 id="save-transfer-title">Archives et récupération</h3>
+              <p>L’export léger conserve la campagne, les options, l’inventaire, l’apparence, les trophées, Homeworld et la Justice. L’archive intégrale ajoute la chasse suspendue et son checkpoint, le vaisseau, ses préréglages, l’atelier, l’entraînement, l’infirmerie, THE PIT et son dernier replay.</p>
+              <p>Seules les données déjà enregistrées sont transférées. La position instantanée d’une visite du hub et une expédition non rapportée ne sont pas des checkpoints sauvegardés. Sans compte connecté, aucun cloud ni envoi automatique. Le panneau Compte permet de synchroniser les cinq parties entre appareils.</p>
+              <div className="modal-actions">
+                <button type="button" className="ghost-button" onClick={exportCampaign}>Exporter la campagne légère</button>
+                <button type="button" className="ghost-button" disabled={archiveTransferBusy} onClick={exportComplete}>Exporter l’archive intégrale</button>
+                <button type="button" className="ghost-button" onClick={() => persist(save)}>Réessayer la sauvegarde</button>
+              </div>
+              <p>Pour une nouvelle progression, créez une autre partie au menu principal. L’import JSON de remplacement et la remise à zéro sont protégés dans ce gestionnaire ; les exports restent disponibles.</p>
+              <label className="save-import-label">Charger une archive JSON (remplacement protégé)
+                <input type="file" accept="application/json,.json" disabled={true} onChange={readArchiveFile} />
+              </label>
+              {screen !== "title" && <p>Pour remplacer les archives, suspendez la chasse éventuelle puis revenez au titre.
+                {screen !== "mission" && !save.prologue && !pendingHuntResult && <button type="button" className="ghost-button" onClick={() => { if (pendingTrophyCommitRef.current) { setSaveTransferMessage("Rite en attente : confirmez la sauvegarde avant de quitter."); return; } setSettingsOpen(false); setScreen("title"); }}>Revenir au titre pour importer</button>}
+              </p>}
+              {archiveTransferBusy && <p role="status">Vérification des archives…</p>}
+              {completeImportPlan && <div className="save-import-confirm" aria-label="Prévisualisation de l’archive intégrale">
+                <p><strong>{completeImportPlan.archive.campaign.profile.hunterName}</strong> · {completeImportPlan.archive.campaign.statistics.missionsCompleted} chasses terminées · contenu {completeImportPlan.archive.contentVersion}</p>
+                <ul>{completeArchiveSummary(completeImportPlan.archive).map((line) => <li key={line}>{line}</li>)}</ul>
+                <p>Fermez les autres fenêtres du jeu avant cette opération. Elle remplace la campagne et toutes les annexes indiquées. Une annexe absente retire la donnée correspondante pour cette campagne ; les archives THE PIT d’autres campagnes restent intactes. Exportez l’état actuel avant remplacement. Un changement local depuis cette prévisualisation annule la confirmation.</p>
+                <button type="button" className="ghost-button danger" disabled={archiveTransferBusy} onClick={confirmCompleteImport}>Confirmer le remplacement intégral</button>
+                <button type="button" className="ghost-button" disabled={archiveTransferBusy} onClick={() => { ++archiveSelectionRef.current; setCompleteImportPlan(null); }}>Annuler l’import intégral</button>
+              </div>}
+              {importCandidate && <div className="save-import-confirm">
+                <p><strong>{importCandidate.profile.hunterName}</strong> · {importCandidate.statistics.missionsCompleted} chasses terminées · {formatTime(importCandidate.profile.playTimeSeconds)}</p>
+                <p>Cette opération remplace la campagne actuelle et retire sa chasse suspendue. Les archives THE PIT ne sont ni importées ni supprimées ; les données locales déjà liées à cette campagne seront reprises.</p>
+                <button type="button" className="ghost-button danger" onClick={confirmImport}>Confirmer le remplacement par cette archive</button>
+                <button type="button" className="ghost-button" onClick={() => setImportCandidate(null)}>Annuler l’import</button>
+              </div>}
+              {saveTransferMessage && <p role="status">{saveTransferMessage}</p>}
+              <p className="source-badge">Manette : croix ou stick pour naviguer, A pour valider, B pour revenir ; gauche/droite pour ajuster un réglage.</p>
+            </section>
+            <details className="game-credits">
+              <summary>Crédits et statut du projet</summary>
+              <GameVersionBadge />
+              <p>Version de contenu {GAME_CONTENT_VERSION} · {GAME_CONTENT_LABEL}</p>
+              <p>La Longue Chasse : projet original de fan inspiré de Predator. Création et intégration des visuels avec OpenAI ; ambiances et effets sonores procéduraux.</p>
+              <p>Projet non commercial, sans affiliation officielle revendiquée. Les références de franchise restent identifiées dans le codex. Une diffusion commerciale et une certification sur consoles ou Steam Deck ne sont pas acquises.</p>
+            </details>
+            <div className="modal-actions">
+              <button
+                type="button"
+                className="ghost-button danger"
+                onClick={resetProgress}
+                disabled={true}
+              >
+                {resetArmed
+                  ? "Confirmer la réinitialisation"
+                  : "Réinitialiser la progression"}
+              </button>
+              <button
+                type="button"
+                className="alien-button small"
+                disabled={archiveTransferBusy}
+                onClick={() => {
+                  setCompleteImportPlan(null); setImportCandidate(null); ++archiveSelectionRef.current;
+                  setSettingsOpen(false);
+                  setResetArmed(false);
+                }}
+              >
+                Fermer
+              </button>
+            </div>
+          </section>
+        </div>
+      );
+
   if (!hydrated && !archiveRecoveryIssue) return <DeferredGameScreen />;
 
   if (archiveRecoveryIssue) return (
@@ -5741,6 +6021,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     </main>
   );
 
+  // The rescue journal owns the only rendered player during passage and reception.
+  if (rescuePresenceR1EE.activeTransfer && rescuePresenceR1EE.readout) return (
+    <main className="game-shell" data-rescue-player-session-r1ee>
+      <div className="screen-safe">
+        <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Pause / réglages</button>
+        <SpaceRescueTransferSceneR1EE save={save} readout={rescuePresenceR1EE.readout}
+          suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !gameFocusedV89}
+          onAction={onSpaceRouteActionV159}
+          onReturnToDeck={() => { setHubLocation('deck'); setScreen('deck'); }} />
+        {toast && <p role="status">{toast}</p>}
+      </div>
+      {settingsDialogR1EE}
+    </main>
+  );
+  if (rescuePresenceR1EE.clanArrival && (!RESCUE_CLAN_SCREENS_R1EE.has(screen) || hubLocation !== 'clan-ship')) return <DeferredGameScreen />;
+  if (rescueInterventionActiveR1EF && screen !== 'map') return <DeferredGameScreen />;
+
   return (
     <main
       ref={gameShellRef} data-game-screen={screen}
@@ -5764,6 +6061,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <Suspense fallback={<DeferredGameScreen />}>
           <ClanWarPanelV85 save={save} createSceneAudio={createSceneAudio} onClose={() => go(archiveReturnV85)}
             suspended={settingsOpen}
+            commandOnly={!!rescuePresenceR1EE.clanArrival}
             heroHunter={importWarHeroHunterV116(save,appearanceForModeV147(save,"multiplayer",normalizeHunterAppearanceV146).appearance,null,save.gauntletV134?.equippedId??null)}
             onHeroSound={playGameplaySound} onHeroMusicContext={setWarHeroMusicContext}
             onHeroInputOwnerChange={setWarHeroInputOwner} onHeroExitReadyChange={reportWarHeroExitReady}
@@ -5774,6 +6072,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               state={normalizeSpaceRoutesV159(save.spaceRoutesV159, save.createdAt)} ship={spacePersonalShipV159(save)}
               disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
               onAction={onSpaceRouteActionV159} travelContact={spaceTravelContactPromptV1}
+              onWalkToRescueAirlock={() => go('deck')}
+              rescuePlayerEntryRefusal={rescueEntryRefusalR1EE}
               incidentPilot={spaceRouteIncidentPilotPromptV1} rescueCrewReady={rescueCrewAvailableR1E} clanMarks={save.profile.clanMarks} />}
           />
         </Suspense>
@@ -6483,6 +6783,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 </button>
               </div>
               <ShipInterior25D
+                rescueTransfer={rescueCanEnterR1EE || rescueSourceR1EF || rescuePassageReadoutR1EE?.player?.stage === 'cancelled' ? {
+                  restoreKey: rescuePassageReadoutR1EE?.player?.stage === 'cancelled'
+                    ? rescuePresenceR1EE.missionId + ':personal-airlock'
+                    : rescueSourceR1EF ? rescuePresenceR1EE.missionId + ':intervention-source:' + rescuePassageReadoutR1EE?.intervention?.steps : undefined,
+                  restoreSource: rescueSourceR1EF ?? undefined,
+                  entryRefusal: rescueEntryRefusalR1EE,
+                  onBegin: rescueCanEnterR1EE ? (observation) => onSpaceRouteActionV159({kind:'rescue-sortie',
+                    command:'player-transfer-enter',observation}).accepted : undefined,
+                } : undefined}
                 appearance={save.appearance}
                 loadout={save.loadout}
                 activeShipPaint={shipPaintFor(save.shipAppearance, selectedShipId)}
@@ -6573,7 +6882,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             onApplyLoadout={applyShipLoadout}
             onShipAppearanceChange={commitShipAppearance}
             onSelectedShipChange={setSelectedShipId}
-            lockShipSelection={!!resumableHunt}
+            lockShipSelection={!!resumableHunt || !!rescuePresenceR1EE.clanArrival}
             onNotify={setToast}
           />
         </Suspense>
@@ -6619,7 +6928,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               onOpenPit={openPit}
               onApplyLoadout={applyShipLoadout}
               onSelectedShipChange={setSelectedShipId}
-              lockShipSelection={!!resumableHunt}
+              lockShipSelection={!!resumableHunt || !!rescuePresenceR1EE.clanArrival}
               onNotify={setToast}
             />
           </section>
@@ -6659,6 +6968,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 ship={spaceShipV159 ?? spacePersonalShipV159(save)}
                 disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
                 onAction={onSpaceRouteActionV159}
+                onWalkToRescueAirlock={() => go('deck')}
+                rescuePlayerEntryRefusal={rescueEntryRefusalR1EE}
                 travelContact={spaceTravelContactPromptV1}
                 incidentPilot={spaceRouteIncidentPilotPromptV1}
                 rescueCrewReady={rescueCrewAvailableR1E} clanMarks={save.profile.clanMarks}
@@ -8283,193 +8594,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         </Suspense>
       )}
 
-      {settingsOpen && (
-        <div
-          className="modal-backdrop"
-          role="presentation"
-          onMouseDown={(event) => {
-            if (event.currentTarget === event.target && !archiveTransferBusy) {
-              setCompleteImportPlan(null); setImportCandidate(null); ++archiveSelectionRef.current;
-              setSettingsOpen(false);
-              setResetArmed(false);
-            }
-          }}
-        >
-          <section
-            className="modal-panel"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="settings-title"
-            ref={settingsDialogRef}
-          >
-            <h2 id="settings-title">Réglages du biomask</h2>
-            <button type="button" className="ghost-button" disabled={archiveTransferBusy || Boolean(archiveRecoveryIssue)} onClick={openCloudAccountV71}>Compte & sauvegardes synchronisées</button>
-            <p>
-              La difficulté modifie la résistance, les dégâts et la détection
-              des proies. La progression n’est jamais supprimée après un échec.
-            </p>
-            <CampaignSavePanel slot={campaignCatalog?.slots.find(slot => slot.id === entry.slotId) ?? null}
-              busy={campaignSaveBusy || archiveTransferBusy} message={campaignSaveMessage}
-              disabledReason={checkpointBlockedReason} onSave={(index, expectedRevision) => void saveManagedCheckpoint("manual", index, expectedRevision)} onMainMenu={() => void returnToMainMenu()} />
-            <div className="settings-list">
-              <div className="setting-row">
-                <label htmlFor="difficulty-select">Difficulté</label>
-                <select
-                  id="difficulty-select"
-                  value={save.settings.difficultyId}
-                  onChange={(event) =>
-                    updateSettings({
-                      difficultyId: event.target.value as DifficultyId,
-                    })
-                  }
-                >
-                  {DIFFICULTIES.map((difficulty) => (
-                    <option
-                      key={difficulty.id}
-                      value={difficulty.id}
-                      disabled={
-                        difficulty.id === "elder" && !save.storyCompleted
-                      }
-                    >
-                      {difficulty.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <SettingToggle
-                label="Audio procédural"
-                checked={save.settings.masterVolume > 0}
-                onChange={(checked) => {
-                  if (!checked && save.settings.masterVolume > 0) {
-                    previousMasterVolumeRef.current =
-                      save.settings.masterVolume;
-                  }
-                  updateSettings({
-                    masterVolume: checked
-                      ? previousMasterVolumeRef.current
-                      : 0,
-                  });
-                }}
-              />
-              <SettingSlider
-                label="Volume musique"
-                value={save.settings.musicVolume}
-                onChange={(musicVolume) =>
-                  updateSettings({ musicVolume })
-                }
-              />
-              <SettingSlider
-                label="Volume effets"
-                value={save.settings.effectsVolume}
-                onChange={(effectsVolume) =>
-                  updateSettings({ effectsVolume })
-                }
-              />
-              <SettingToggle
-                label="Secousse d’écran"
-                checked={save.settings.screenShake}
-                onChange={(screenShake) => updateSettings({ screenShake })}
-              />
-              <SettingToggle
-                label="Violence atténuée"
-                checked={save.settings.reducedGore}
-                onChange={(reducedGore) => updateSettings({ reducedGore })}
-              />
-              <SettingToggle
-                label="Vision à contraste élevé"
-                checked={save.settings.highContrastVision}
-                onChange={(highContrastVision) =>
-                  updateSettings({ highContrastVision })
-                }
-              />
-              <Suspense fallback={<p role="status">Chargement des aides de chasse…</p>}>
-                <HuntAccessibilityPanelV112 value={save.settings.huntAccessibility} onChange={(huntAccessibility) => updateSettings({ huntAccessibility })}/>
-              </Suspense>
-              <section aria-labelledby="keyboard-controls-title">
-                <h3 id="keyboard-controls-title">Commandes clavier</h3>
-                <Suspense
-                  fallback={
-                    <p role="status" aria-live="polite">
-                      Chargement des commandes…
-                    </p>
-                  }
-                >
-                  <ControlBindingsPanel
-                    bindings={save.settings.controlBindings}
-                    onChange={(controlBindings) =>
-                      updateSettings({ controlBindings })
-                    }
-                  />
-                </Suspense>
-              </section>
-            </div>
-            <section className="save-transfer" aria-labelledby="save-transfer-title">
-              <h3 id="save-transfer-title">Archives et récupération</h3>
-              <p>L’export léger conserve la campagne, les options, l’inventaire, l’apparence, les trophées, Homeworld et la Justice. L’archive intégrale ajoute la chasse suspendue et son checkpoint, le vaisseau, ses préréglages, l’atelier, l’entraînement, l’infirmerie, THE PIT et son dernier replay.</p>
-              <p>Seules les données déjà enregistrées sont transférées. La position instantanée d’une visite du hub et une expédition non rapportée ne sont pas des checkpoints sauvegardés. Sans compte connecté, aucun cloud ni envoi automatique. Le panneau Compte permet de synchroniser les cinq parties entre appareils.</p>
-              <div className="modal-actions">
-                <button type="button" className="ghost-button" onClick={exportCampaign}>Exporter la campagne légère</button>
-                <button type="button" className="ghost-button" disabled={archiveTransferBusy} onClick={exportComplete}>Exporter l’archive intégrale</button>
-                <button type="button" className="ghost-button" onClick={() => persist(save)}>Réessayer la sauvegarde</button>
-              </div>
-              <p>Pour une nouvelle progression, créez une autre partie au menu principal. L’import JSON de remplacement et la remise à zéro sont protégés dans ce gestionnaire ; les exports restent disponibles.</p>
-              <label className="save-import-label">Charger une archive JSON (remplacement protégé)
-                <input type="file" accept="application/json,.json" disabled={true} onChange={readArchiveFile} />
-              </label>
-              {screen !== "title" && <p>Pour remplacer les archives, suspendez la chasse éventuelle puis revenez au titre.
-                {screen !== "mission" && !save.prologue && !pendingHuntResult && <button type="button" className="ghost-button" onClick={() => { if (pendingTrophyCommitRef.current) { setSaveTransferMessage("Rite en attente : confirmez la sauvegarde avant de quitter."); return; } setSettingsOpen(false); setScreen("title"); }}>Revenir au titre pour importer</button>}
-              </p>}
-              {archiveTransferBusy && <p role="status">Vérification des archives…</p>}
-              {completeImportPlan && <div className="save-import-confirm" aria-label="Prévisualisation de l’archive intégrale">
-                <p><strong>{completeImportPlan.archive.campaign.profile.hunterName}</strong> · {completeImportPlan.archive.campaign.statistics.missionsCompleted} chasses terminées · contenu {completeImportPlan.archive.contentVersion}</p>
-                <ul>{completeArchiveSummary(completeImportPlan.archive).map((line) => <li key={line}>{line}</li>)}</ul>
-                <p>Fermez les autres fenêtres du jeu avant cette opération. Elle remplace la campagne et toutes les annexes indiquées. Une annexe absente retire la donnée correspondante pour cette campagne ; les archives THE PIT d’autres campagnes restent intactes. Exportez l’état actuel avant remplacement. Un changement local depuis cette prévisualisation annule la confirmation.</p>
-                <button type="button" className="ghost-button danger" disabled={archiveTransferBusy} onClick={confirmCompleteImport}>Confirmer le remplacement intégral</button>
-                <button type="button" className="ghost-button" disabled={archiveTransferBusy} onClick={() => { ++archiveSelectionRef.current; setCompleteImportPlan(null); }}>Annuler l’import intégral</button>
-              </div>}
-              {importCandidate && <div className="save-import-confirm">
-                <p><strong>{importCandidate.profile.hunterName}</strong> · {importCandidate.statistics.missionsCompleted} chasses terminées · {formatTime(importCandidate.profile.playTimeSeconds)}</p>
-                <p>Cette opération remplace la campagne actuelle et retire sa chasse suspendue. Les archives THE PIT ne sont ni importées ni supprimées ; les données locales déjà liées à cette campagne seront reprises.</p>
-                <button type="button" className="ghost-button danger" onClick={confirmImport}>Confirmer le remplacement par cette archive</button>
-                <button type="button" className="ghost-button" onClick={() => setImportCandidate(null)}>Annuler l’import</button>
-              </div>}
-              {saveTransferMessage && <p role="status">{saveTransferMessage}</p>}
-              <p className="source-badge">Manette : croix ou stick pour naviguer, A pour valider, B pour revenir ; gauche/droite pour ajuster un réglage.</p>
-            </section>
-            <details className="game-credits">
-              <summary>Crédits et statut du projet</summary>
-              <GameVersionBadge />
-              <p>Version de contenu {GAME_CONTENT_VERSION} · {GAME_CONTENT_LABEL}</p>
-              <p>La Longue Chasse : projet original de fan inspiré de Predator. Création et intégration des visuels avec OpenAI ; ambiances et effets sonores procéduraux.</p>
-              <p>Projet non commercial, sans affiliation officielle revendiquée. Les références de franchise restent identifiées dans le codex. Une diffusion commerciale et une certification sur consoles ou Steam Deck ne sont pas acquises.</p>
-            </details>
-            <div className="modal-actions">
-              <button
-                type="button"
-                className="ghost-button danger"
-                onClick={resetProgress}
-                disabled={true}
-              >
-                {resetArmed
-                  ? "Confirmer la réinitialisation"
-                  : "Réinitialiser la progression"}
-              </button>
-              <button
-                type="button"
-                className="alien-button small"
-                disabled={archiveTransferBusy}
-                onClick={() => {
-                  setCompleteImportPlan(null); setImportCandidate(null); ++archiveSelectionRef.current;
-                  setSettingsOpen(false);
-                  setResetArmed(false);
-                }}
-              >
-                Fermer
-              </button>
-            </div>
-          </section>
-        </div>
-      )}
+      {settingsDialogR1EE}
 
       {regionHuntActiveV1 && regionHuntV1 && (
         <Suspense fallback={<p role="status">Le sentier de chasse se dessine…</p>}>

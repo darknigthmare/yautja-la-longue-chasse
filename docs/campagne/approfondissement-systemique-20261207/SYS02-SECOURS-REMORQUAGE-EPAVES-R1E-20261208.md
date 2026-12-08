@@ -1,5 +1,7 @@
 # SYS-02 R1E — Sauvetages interstellaires, remorquage, évacuation et épaves visitées
 
+**Avenant courant du 8 décembre :** [passage du joueur et réception au clan](SYS02-TRANSFERT-JOUEUR-RECEPTION-CLAN-R1E-E-20261208.md). Le joueur seul peut désormais marcher jusqu’au cotre, rentrer et débarquer, sans déplacer sa coque. Le raccord F→E est exclusif. Les états historiques ci-dessous et la spécification complète ne doivent pas être confondus avec ce périmètre livré ; récupération de coque, blessés, compagnons et fret restent ouverts.
+
 **Bilan ultérieur du même jour :** [continuité des coques et validation Chromium](SYS02-CONTINUITE-REPRISE-VALIDATION-R1E-20261208.md). Les contrôles navigateur y sont désormais exécutés dans un harness isolé ; les limitations historiques de cette fiche restent datées. Les vrais transferts physiques demeurent à produire.
 
 **État au 8 décembre 2026 : R1E-A radio codé ; [R1E-B cotre, réservation et vol segmenté](SYS02-COTRE-SECOURS-SORTIE-R1E-B-20261208.md) ajouté à la PR #278 en prototype, CI non confirmée. Les sous-verticales [R1E-C1/D1 — pilotage 2D et procédure de sas](SYS02-PILOTAGE-SAS-TACTIQUE-R1E-C1-D1-20261208.md) sont maintenant codées en prototypes, CI et navigateur à confirmer. Cette spécification R1E-C2/D2/E–I de secours réellement physique reste À PRODUIRE.**

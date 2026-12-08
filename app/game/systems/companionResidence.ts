@@ -8,6 +8,7 @@ import { isNearShipInterior25dStation, isShipInterior25dRoomId, type ShipInterio
 import { TRIO_MEMBERS, assignExpeditionMember, expeditionMemberIds, inspectExpeditionRoster, isExpeditionCrewId,
   normalizePlanetInsertionPlan, recruitExpeditionMember, type ExpeditionMemberId, type ExpeditionRoster, type PlanetInsertionPlan } from './planetInsertion';
 import { activeSpaceRescuePresenceR1EF } from './spaceRescuePresenceR1EF';
+import { spaceRescuePlayerPresenceR1EE } from './spaceRescuePresenceR1EE';
 
 /** C1/C2 of the campaign bible. Recruitment stays in its existing owner for the
  * triad and the clan circle. This ledger owns their refits, never a second copy
@@ -492,6 +493,11 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   const refuse = (message: string): CompanionResidenceResult => ({ accepted: false, changed: false, state: current, clanMarks: marks, message });
   if (inspected.status === 'invalid-save' || inspected.status === 'future-version') return refuse('Le registre enregistré doit être récupéré avant une modification.');
   if (!validCommand(action) || action.ownerCreatedAt !== save.createdAt || !context.active || !count(marks)) return refuse('Cette commande ne correspond pas à la campagne active.');
+  if (spaceRescuePlayerPresenceR1EE(save).activeTransfer || activeSpaceRescuePresenceR1EF(save)?.interventionActive)
+    return refuse('Termine le passage et le retour du chasseur avant une autre affectation.');
+  const absentPersonalHull = save.clanShipDocking?.arrival?.kind === 'rescue-cutter';
+  if (absentPersonalHull && context.site === 'personal')
+    return refuse('La coque personnelle est restée au signal de détresse. Ses postes ne sont pas accessibles depuis le clan.');
   const state = current ?? createCompanionResidence(save.createdAt);
   if (action.expectedRevision !== state.revision) return refuse('Le registre a changé. Relis le dossier avant cette action.');
   if (state.revision >= Number.MAX_SAFE_INTEGER - 1) return refuse('Le registre ne peut plus accepter de révision.');
@@ -560,6 +566,11 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   const definition = companionResidenceDefinition(id)!;
   let member = next.members.find(entry => entry.id === id);
   if (!member) { member = blankMember(id, definition.source === 'clan'); next.members.push(member); }
+  if (companionReservedForRescue(save, id))
+    return refuse('Cet allié doit être disponible avant de modifier son poste. Il est affecté au cotre de secours jusqu’à son retour.');
+  if (absentPersonalHull && (action.type === 'plan-refit' && action.host.kind === 'personal' ||
+    member.assignment?.kind === 'personal' || member.installation?.host.kind === 'personal' || member.refit?.host.kind === 'personal'))
+    return refuse('Le réaménagement exige la coque personnelle au quai. Elle est restée au signal de détresse.');
   const availability = companionResidenceAvailability(save, member);
   if (isResidentHoundIdV147(id) && availability === 'dead' && action.type !== 'cancel-refit' && action.type !== 'reserve')
     return refuse(`${definition.name} figure au registre des chiens tombés. Aucun nouvel aménagement n’est possible.`);

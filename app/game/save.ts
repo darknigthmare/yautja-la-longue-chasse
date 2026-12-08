@@ -84,6 +84,7 @@ import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
 import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
 import {activeSpaceRescuePresenceR1EF} from "./systems/spaceRescuePresenceR1EF";
 import { spaceRescueClanVisitSuccessorR1E } from "./systems/spaceRescueContinuityR1E";
+import { spaceRescueCampaignMatchesR1EE, spaceRescuePlayerSuccessorR1EE } from "./systems/spaceRescuePresenceR1EE";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
   inspectEarthOkavangoV171 } from "./systems/earthOkavangoV171";
@@ -1800,8 +1801,13 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
     if (!isRecord(progress) || progress.status === "locked" || progress.attempts !== arrival.state.encounterRun ||
         (arrivalRun.state?.difficultyId === "elder" && !value.storyCompleted)) return { save: null, failure: "invalid-save" };
   }
+  // A completed old arrival can remain as history when the hunter later walks
+  // off the rescue cutter. The complete rescue proof is checked below.
+  const completedArrivalBeforeRescue = arrival.state?.status === "complete" &&
+    isRecord(value.clanShipDocking) && isRecord(value.clanShipDocking.arrival) &&
+    value.clanShipDocking.arrival.kind === "rescue-cutter";
   if ((castle.state && castle.state.status !== "departed" && arrival.state) ||
-      ((castle.state && castle.state.status !== "departed" || arrival.state) &&
+      ((castle.state && castle.state.status !== "departed" || arrival.state && !completedArrivalBeforeRescue) &&
        isRecord(value.clanShipDocking) && value.clanShipDocking.status !== "free-flight")) {
     return { save: null, failure: "invalid-save" };
   }
@@ -2246,14 +2252,16 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
       proof.crewIds.some(id => !crewArchive.recruitedNpcIds.includes(id))))
       return { save: null, failure: "invalid-save" };
   }
+  if (!spaceRescueCampaignMatchesR1EE(save)) return { save: null, failure: "invalid-save" };
   const rescuePresence = activeSpaceRescuePresenceR1EF(save);
   if (rescuePresence?.interventionActive) {
     const sourceHull = save.spaceRoutesV159?.trip?.distressR1C?.hullInstanceId;
+    const ownedHull = shipReceiptV161(save).receipt;
     // The intervention cannot coexist with another physical visit or borrow a
     // catalogue hull. Historical, completed rescue logs keep their old proof.
-    if (shipReceiptV161(save).receipt?.instanceId !== sourceHull ||
+    if (ownedHull?.instanceId !== sourceHull || ownedHull?.shipId !== save.spaceRoutesV159?.trip?.manifest.shipId ||
         save.clanShipDocking && save.clanShipDocking.status !== 'free-flight' ||
-        save.planetArrival || save.wolfCastle && save.wolfCastle.status !== 'departed' ||
+        save.planetArrival && save.planetArrival.status !== 'complete' || save.wolfCastle && save.wolfCastle.status !== 'departed' ||
         save.buriedCradle && ['active', 'suspended'].includes(save.buriedCradle.status))
       return { save: null, failure: "invalid-save" };
   }
@@ -2397,6 +2405,7 @@ function persistCampaign(
     }
     if (!replaceExisting && previous) {
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
+      if (!spaceRescuePlayerSuccessorR1EE(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueClanVisitSuccessorR1E(previous, requested)) return failed("save-conflict", previous);
       if (previous.prologue?.ceremonyM006 !== requested.prologue?.ceremonyM006 ||
           previous.prologue?.templeTriadFirstM017 !== requested.prologue?.templeTriadFirstM017) return failed("save-conflict", previous);

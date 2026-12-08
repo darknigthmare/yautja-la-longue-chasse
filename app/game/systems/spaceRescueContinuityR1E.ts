@@ -3,6 +3,10 @@ import {
   actClanShipDocking, inspectClanShipDocking,
   type ClanShipDockingAction, type ClanShipDockingState,
 } from './clanShipDocking';
+import {
+  spaceRescueCampaignArrivalR1EE, spaceRescuePlayerJournalSuccessorR1EE,
+  spaceRescuePlayerPresenceR1EE,
+} from './spaceRescuePresenceR1EE';
 
 /** Read the existing campaign owners; this guard creates no location ledger. */
 export type SpaceRescueContinuityCampaignR1E = Pick<SaveGame,
@@ -12,6 +16,7 @@ export type SpaceRescueClanRecoveryActionR1E = {
 };
 
 function exitFor(docking: ClanShipDockingState | null): SpaceRescueClanRecoveryActionR1E | null {
+  if (docking?.arrival) return null;
   if (docking?.status === 'approach') return { type: 'cancel-approach' };
   if (docking?.status === 'aboard') return { type: 'return-to-personal' };
   if (docking?.status === 'docked') return { type: 'undock' };
@@ -31,6 +36,10 @@ export function spaceRescueClanVisitRefusalR1E(
   save: SpaceRescueContinuityCampaignR1E,
   action: ClanShipDockingAction,
 ): string | null {
+  const presence = spaceRescuePlayerPresenceR1EE(save);
+  if (presence.clanArrival) return action.type === 'move-room' ? null
+    : 'Tu es arrivé au Clan Ship par le cotre. Ta coque personnelle est restée au signal de détresse.';
+  if (presence.activeTransfer) return 'Le chasseur se trouve dans le passage ou le cotre de secours. Termine ce déplacement avant une autre visite.';
   if (!save.spaceRoutesV159?.trip) return null;
   const recovery = spaceRescueClanRecoveryActionR1E(save);
   if (recovery?.type === action.type) return null;
@@ -55,7 +64,6 @@ export function spaceRescueClanVisitSuccessorR1E(
   if (previous.createdAt !== next.createdAt) return false;
   const beforeTrip = previous.spaceRoutesV159?.trip;
   const afterTrip = next.spaceRoutesV159?.trip;
-  if (!beforeTrip && !afterTrip) return true;
 
   const beforeInspection = inspectClanShipDocking(previous.clanShipDocking, previous.createdAt);
   const afterInspection = inspectClanShipDocking(next.clanShipDocking, next.createdAt);
@@ -63,6 +71,28 @@ export function spaceRescueClanVisitSuccessorR1E(
     !['absent', 'valid'].includes(afterInspection.status)) return false;
   const beforeDock = beforeInspection.state;
   const afterDock = afterInspection.state;
+  if (beforeDock?.arrival || afterDock?.arrival) {
+    const before = spaceRescuePlayerPresenceR1EE(previous);
+    const after = spaceRescuePlayerPresenceR1EE(next);
+    if (!spaceRescuePlayerJournalSuccessorR1EE(previous, next) || !after.clanArrival) return false;
+    if (beforeDock?.arrival) {
+      if (!before.clanArrival || !afterDock || !same(beforeDock.arrival, afterDock.arrival) ||
+        !same(previous.spaceRoutesV159, next.spaceRoutesV159)) return false;
+      if (same(beforeDock, afterDock)) return true;
+      const moved = actClanShipDocking(beforeDock, { type: 'move-room', roomId: afterDock.roomId }, {
+        ownerCreatedAt: previous.createdAt, personalShipId: beforeDock.personalShipId,
+      });
+      return moved.accepted && moved.changed && same(moved.state, afterDock);
+    }
+    // The last physical reception step and the new visit must be written together.
+    if (before.phase !== 'at-clan-with-player' || before.player?.stage !== 'reception' ||
+      before.player.checkpoint !== 1 || after.phase !== 'closed-player-rescued' ||
+      after.player?.stage !== 'received' || after.player.checkpoint !== 2 ||
+      !before.record || !after.record || after.record.orders.length !== before.record.orders.length + 1) return false;
+    const received = spaceRescueCampaignArrivalR1EE({ ...next, clanShipDocking: previous.clanShipDocking });
+    return same(received.clanShipDocking, afterDock);
+  }
+  if (!beforeTrip && !afterTrip) return true;
   const recovery = beforeTrip ? exitFor(beforeDock) : null;
   if (recovery && beforeDock) {
     if (!same(previous.spaceRoutesV159, next.spaceRoutesV159)) return false;

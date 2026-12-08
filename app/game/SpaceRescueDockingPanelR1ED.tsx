@@ -3,9 +3,8 @@
 import {useId} from "react";
 import type {RescueSortieReadoutR1EB} from "./systems/spaceRescueSortieR1EB";
 import type {SpaceRoutesActionV159} from "./systems/spaceRoutesV159";
-import type {RescueSortieOrderR1EB} from "./systems/spaceRescueSortieR1EB";
+import {RESCUE_DOCKING_MAX_STEPS_R1ED,type RescueDockingOrderR1ED} from "./systems/spaceRescueDockingR1ED";
 import {rescueInterventionClearForDepartureR1EF} from "./systems/spaceRescueSortieR1EB";
-import {RESCUE_DOCKING_MAX_STEPS_R1ED} from "./systems/spaceRescueDockingR1ED";
 import styles from "./SpaceRescueDockingPanelR1ED.module.css";
 
 export default function SpaceRescueDockingPanelR1ED({
@@ -18,13 +17,16 @@ export default function SpaceRescueDockingPanelR1ED({
   const titleId=useId();
   const dock=readout.docking;
   if (!readout.pilot||readout.phase!=='on-station')return null;
+  const passageOccupied=readout.player?.stage==='transfer'&&readout.player.checkpoint>0&&readout.player.checkpoint<6;
+  const playerAboard=readout.player?.stage==='transfer'&&readout.player.checkpoint===6;
   const actorsClear=rescueInterventionClearForDepartureR1EF(readout);
-  const controlsDisabled=disabled||!actorsClear||!!dock&&dock.steps>=RESCUE_DOCKING_MAX_STEPS_R1ED;
-  const act=(command:Exclude<Extract<RescueSortieOrderR1EB['kind'],`dock-${string}`>,'dock-align'>)=>
-    {if(!controlsDisabled)send({kind:'rescue-sortie',command});};
-  // Only the two discrete lateral corrections require a direction field.
-  const align=(direction:-1|1)=>
-    {if(!controlsDisabled)send({kind:'rescue-sortie',command:'dock-align',direction});};
+  const controlsDisabled=disabled||passageOccupied||!actorsClear||!!dock&&dock.steps>=RESCUE_DOCKING_MAX_STEPS_R1ED;
+  const act=(command:Exclude<RescueDockingOrderR1ED['kind'],'dock-align'>)=>{
+    if(!controlsDisabled)send({kind:'rescue-sortie',command});
+  };
+  const align=(direction:-1|1)=>{
+    if(!controlsDisabled)send({kind:'rescue-sortie',command:'dock-align',direction});
+  };
   const canWithdraw=!!dock&&['approach','contact'].includes(dock.phase) &&
     !dock.portClamp&&!dock.starboardClamp&&readout.fuelRemaining>=1;
   const phaseLabel=dock?{
@@ -115,9 +117,10 @@ export default function SpaceRescueDockingPanelR1ED({
           onClick={()=>act('dock-depressurize')}>Dépressuriser le raccord</button>
       </div>}
       {dock.phase==='open'&&<>
-        <p role="status">Sas ouverts. {actorsClear
-          ? 'L’intervention peut commencer, ou le sas peut être refermé après le repli.'
-          : 'Refermeture suspendue : ramène le chasseur dans sa coque et Suture Noire dans le cotre. Le retour guidé peut terminer ces déplacements.'}</p>
+        <p role="status">{passageOccupied ? 'Le chasseur traverse la liaison. Les trappes restent ouvertes pendant son passage.'
+          : playerAboard ? 'Le chasseur est dans la cabine du cotre. Referme les trappes avant de préparer la séparation.'
+            : !actorsClear ? 'Refermeture suspendue : termine l’intervention de Suture Noire et regroupe les deux acteurs avant de fermer le sas.'
+              : 'Trappes ouvertes. Rejoins à pied le poste du sas de départ de ta coque pour emprunter la liaison avec le cotre, ou engage l’intervention de Suture Noire.'}</p>
         <button type="button" disabled={controlsDisabled}
           onClick={()=>act('dock-close')}>Refermer les trappes du sas</button>
       </>}
@@ -126,13 +129,13 @@ export default function SpaceRescueDockingPanelR1ED({
       {canWithdraw&&<button type="button" className={styles.primary} disabled={controlsDisabled}
         onClick={()=>act('dock-withdraw')}>Reculer le cotre et dégager le couloir (−1 carburant)</button>}
       {dock.phase==='clear'&&<p role="status">Sas fermé, pinces libérées et séparation enregistrée.
-        Le pilote peut rappeler le cotre. Aucune extraction n’a encore été accomplie.</p>}
+        {playerAboard ? ' Le cotre peut repartir vers le clan avec le chasseur.'
+          : ' Le pilote peut rappeler le cotre. Aucune extraction n’a encore été accomplie.'}</p>}
       {dock.steps>=RESCUE_DOCKING_MAX_STEPS_R1ED&&dock.phase!=='clear'&&<p role="status">
         Les manœuvres libres du sas sont épuisées. Poursuis le dégagement avec le retour guidé.
       </p>}
     </>}
-    <p className={styles.note}>Phase procédurale originale. La position et la pression sont des
-      paramètres tactiques bornés. L&apos;intérieur R1E-F1 conserve les positions du groupe ;
-      la dépressurisation physique, les modules avariés et le retour avec passagers restent à produire.</p>
+    <p className={styles.note}>Schéma tactique provisoire. La traversée du chasseur se joue
+      à pied depuis le sas de sa coque, après ouverture de la liaison et fin de l’intervention intérieure.</p>
   </section>;
 }

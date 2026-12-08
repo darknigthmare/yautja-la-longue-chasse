@@ -7,18 +7,14 @@ import {actSpaceRoutesV159, spacePersonalShipV159, type SpaceRoutesActionV159,
   type SpaceRoutesResultV159} from '../../../app/game/systems/spaceRoutesV159';
 import {spaceRescueCrewProofR1E} from '../../../app/game/systems/spaceRescueCrewProofR1E';
 import {spaceRescueContactBlockedV1} from '../../../app/game/systems/spaceTravelBoardingV1';
-import {inspectRescueSortieR1EB} from '../../../app/game/systems/spaceRescueSortieR1EB';
-import {inspectRescueHomingR1E} from '../../../app/game/systems/spaceRescueHomingR1E';
+import {spaceRescuePlayerPresenceR1EE} from '../../../app/game/systems/spaceRescuePresenceR1EE';
 import type {SaveGame} from '../../../app/game/types';
 
 const STORAGE_KEY='qa-space-rescue-r1e';
 type Fixtures=Record<string,SaveGame>;
 
 function readout(save:SaveGame) {
-  const record=save.spaceRoutesV159?.rescueSortieLogR1EB?.[0];
-  const radio=save.spaceRoutesV159?.rescueHomingLogR1E?.find(item=>item.tripId===record?.tripId);
-  const proof=radio?inspectRescueHomingR1E(radio,save.createdAt).readout?.proof:null;
-  return record&&proof?inspectRescueSortieR1EB(record,record,proof).readout:null;
+  return spaceRescuePlayerPresenceR1EE(save).readout;
 }
 
 function Fixture({fixtures}:{fixtures:Fixtures}) {

@@ -12,6 +12,7 @@ import {
 import { inspectRescueHomingR1E } from "./spaceRescueHomingR1E";
 import { actRescueSortieR1EB, inspectRescueSortieR1EB } from "./spaceRescueSortieR1EB";
 import { nextRescueSafeReturnR1E } from "./spaceRescueSafeReturnR1E";
+import { isRescuePlayerExitWalkOrderR1EE, parseRescuePlayerTransferOrderR1EE } from "./spaceRescueTransferR1EE";
 
 /**
  * Ship contacts on a space route (V1) — boarding belongs to space exploration.
@@ -230,8 +231,9 @@ export function spaceTravelAdvanceBlockedV1(
  * boarding: its settlement advances the personal route, which a live sortie
  * correctly forbids. Replay the real SOS/radio/sortie journal: a cutter at its
  * hangar may cancel, and an already-launched cutter may take only the next
- * deterministic safe-return step. Neither exception settles a report, boards
- * passengers or moves the hunter's vessel.
+ * deterministic safe-return step. A player already in the passage can finish
+ * the observed walk to safety; no exception starts a new boarding, settles a
+ * report or moves the hunter's vessel.
  */
 export function spaceRescueContactBlockedV1(
   rawRoutes: unknown,
@@ -251,7 +253,8 @@ export function spaceRescueContactBlockedV1(
   const hostile = contact?.stance === "hostile" && trip?.legsDone === contact.atLeg;
   if (!hostile && !context.unsettledBoarding && !context.unsettledIncident) return null;
 
-  if (state && trip && (action.command === "recall" || action.command === "safe-return-step")) {
+  if (state && trip && (action.command === "recall" || action.command === "safe-return-step" ||
+      action.command === "player-transfer-step" || action.command === "player-reception-step")) {
     const signal = state.distressLogR1C?.find(entry => entry.tripId === trip.tripId);
     const radio = state.rescueHomingLogR1E?.find(entry => entry.tripId === trip.tripId);
     const sortie = state.rescueSortieLogR1EB?.find(entry => entry.tripId === trip.tripId);
@@ -268,6 +271,13 @@ export function spaceRescueContactBlockedV1(
           (!readout.pilot || readout.pilot.throttle === 0) && !readout.docking) return null;
       if (action.command === "safe-return-step" && readout && nextRescueSafeReturnR1E(readout) &&
           actRescueSortieR1EB(sortie, origin, acknowledgement.proof, {kind:"safe-return-step"})) return null;
+      if (readout && (action.command === "player-transfer-step" || action.command === "player-reception-step")) {
+        const command = parseRescuePlayerTransferOrderR1EE(action.command === "player-transfer-step"
+          ? {kind: action.command, direction: action.direction, observation: action.observation}
+          : {kind: action.command, observation: action.observation});
+        if (command && isRescuePlayerExitWalkOrderR1EE(readout.player, command) &&
+            actRescueSortieR1EB(sortie, origin, acknowledgement.proof, command)) return null;
+      }
     }
   }
   if (context.unsettledBoarding)

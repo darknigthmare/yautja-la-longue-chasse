@@ -88,13 +88,17 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
   const signature = `${state.ownerCreatedAt}:${state.status}:${state.roomId}:${state.personalShipId}`;
   const error = failure?.signature === signature ? failure.message : "";
   const aboard = state.status === "aboard";
+  const rescueArrival = aboard && state.arrival?.kind === 'rescue-cutter';
   // Older saves could contain an active route and an unfinished clan visit.
   // Keep the route intact and expose only the existing exit transitions.
-  const routeRecovery = !temporarySession && !!save.spaceRoutesV159?.trip;
+  const routeRecovery = !temporarySession && !!save.spaceRoutesV159?.trip && !rescueArrival;
   const status = STATUS[state.status];
   const personalId = state.status === "free-flight" ? selectedShipId : state.personalShipId;
   const personal = shipForId(personalId);
-  const room = ROOMS.find((entry) => entry.id === state.roomId) ?? ROOMS[0];
+  const ordinaryRoom = ROOMS.find((entry) => entry.id === state.roomId) ?? ROOMS[0];
+  const room = rescueArrival && state.roomId === 'hangar' ? { ...ordinaryRoom,
+    detail: 'Le cotre t’a ramené au clan. Ta coque personnelle reste au point de détresse.',
+    action: 'Rejoindre l’accueil du hangar' } : ordinaryRoom;
   const activeStep = state.status === "free-flight" ? -1 : state.status === "approach" ? 0 : state.status === "docked" ? 1 : 2;
 
   useEffect(() => {
@@ -134,6 +138,7 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
   const clanShipClosed = !tribunalAccessV147(save.tribunalV147).clanShip;
   const goBack = useCallback(() => {
     if (suspended) return;
+    if (rescueArrival) { setTargetRoomId('hangar'); return; }
     if (clanShipClosed || routeRecovery) {
       const departure = tribunalClanShipDepartureV147(state.status);
       if (departure) act({ type: departure });
@@ -147,7 +152,7 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
     }
     else if (state.status === "approach") act({ type: "cancel-approach" });
     else onExit();
-  }, [act, clanShipClosed, routeRecovery, onExit, state.status, suspended]);
+  }, [act, clanShipClosed, rescueArrival, routeRecovery, onExit, state.status, suspended]);
 
   useMenuGamepad(rootRef, !suspended && (!aboard || clanShipClosed || routeRecovery), `clan-ship-${state.status}`, goBack);
 
@@ -185,7 +190,13 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
     return () => cancelAnimationFrame(frame);
   }, [aboard, operationsOpen, routeRecovery, suspended]);
   const changeInteriorRoom = useCallback((roomId: ClanShipRoomId) => act({ type: "move-room", roomId }), [act]);
-  const returnToPersonal = useCallback(() => { act({ type: "return-to-personal" }); }, [act]);
+  const returnToPersonal = useCallback(() => {
+    if (rescueArrival) {
+      setFailure({ signature, message: 'Ta coque est restée au point de détresse. Le cotre a ramené le chasseur au clan.' });
+      return;
+    }
+    act({ type: "return-to-personal" });
+  }, [act, rescueArrival, signature]);
   const clearTarget = useCallback(() => setTargetRoomId(null), []);
   const targetName = ROOMS.find((entry) => entry.id === targetRoomId)?.name;
 
@@ -210,6 +221,14 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
   }
 
   if (clanShipClosed) {
+    if (rescueArrival) return <section ref={rootRef} className={styles.hub} aria-label="Accueil du secours au Clan Ship"
+      aria-hidden={suspended || undefined} data-clan-ship-status={state.status} data-clan-ship-arrival="rescue-cutter">
+      <div className={styles.dockingPanel}><h1>Accueil au hangar du clan</h1>
+        <p>Le cotre t’a ramené au clan. Ta coque personnelle reste au point de détresse.</p>
+        <p>L’accès aux autres salles est fermé par le tribunal.</p>
+        <button type="button" className={styles.primaryButton} disabled={suspended} onClick={onOpenSettings}>Ouvrir les paramètres</button>
+      </div>
+    </section>;
     const departure = tribunalClanShipDepartureV147(state.status);
     const label = departure === "cancel-approach" ? "Annuler l’approche"
       : departure === "undock" ? "Désamarrer" : "Rejoindre mon vaisseau";
@@ -225,12 +244,12 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
   }
 
   return (
-    <section ref={rootRef} className={`${styles.hub} ${aboard ? styles.hubAboard : ""}`} aria-label="Clan Ship — vaisseau-mère AVP" aria-hidden={suspended || undefined} data-clan-ship-status={state.status} data-clan-ship-room={state.roomId} data-clan-ship-target={targetRoomId ?? undefined} onKeyDown={onKeyDown}>
+    <section ref={rootRef} className={`${styles.hub} ${aboard ? styles.hubAboard : ""}`} aria-label="Clan Ship — vaisseau-mère AVP" aria-hidden={suspended || undefined} data-clan-ship-status={state.status} data-clan-ship-room={state.roomId} data-clan-ship-target={targetRoomId ?? undefined} data-clan-ship-arrival={rescueArrival ? 'rescue-cutter' : undefined} onKeyDown={onKeyDown}>
       <header className={styles.header} inert={operationsOpen || suspended}>
         <div className={styles.identity}>
           <span className={styles.eyebrow}>CLAN SHIP · VAISSEAU DU CLAN</span>
           <h1>{aboard ? room.name : "Vaisseau-mère AVP"}</h1>
-          <p>{save.profile.hunterName} <span aria-hidden="true">/</span> {aboard ? `${personal.name} · amarré au hangar` : status.label}</p>
+          <p>{save.profile.hunterName} <span aria-hidden="true">/</span> {rescueArrival ? 'Ramené par le cotre du clan · coque personnelle laissée au signal' : aboard ? `${personal.name} · amarré au hangar` : status.label}</p>
         </div>
         <div className={styles.headerActions}>
           <button type="button" className={styles.quietButton} disabled={suspended} onClick={() => { if (!suspended) onOpenSettings(); }} aria-label="Ouvrir les paramètres">Paramètres</button>
@@ -290,7 +309,7 @@ export default function ClanShipHub({ state, save, selectedShipId, suspended, te
               onTargetReached={clearTarget}
               onTargetCancelled={clearTarget}
             />
-            {state.roomId === 'hangar' && !temporarySession && onHullRepairR1D && (
+            {state.roomId === 'hangar' && !rescueArrival && !temporarySession && onHullRepairR1D && (
               <ShipHullMaintenancePanelR1D save={save} disabled={suspended || operationsOpen}
                 onAction={onHullRepairR1D} />
             )}

@@ -21,14 +21,11 @@ const qa=homeworldSceneSsrV78(root);
 const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
 const hull=qa.load('app/game/systems/spaceRouteHullR1C.ts');
 const radio=qa.load('app/game/systems/spaceRescueHomingR1E.ts');
-const sortie=qa.load('app/game/systems/spaceRescueSortieR1EB.ts');
 const crew=qa.load('app/game/systems/spaceRescueCrewProofR1E.ts');
+const presence=qa.load('app/game/systems/spaceRescuePresenceR1EE.ts');
 const saves=qa.load('app/game/save.ts');
 function readout(save){
-  const record=save.spaceRoutesV159.rescueSortieLogR1EB?.[0];
-  const signal=save.spaceRoutesV159.rescueHomingLogR1E?.find(item=>item.tripId===record?.tripId);
-  const proof=signal?radio.inspectRescueHomingR1E(signal,save.createdAt).readout?.proof:null;
-  return record&&proof?sortie.inspectRescueSortieR1EB(record,record,proof).readout:null;
+  return presence.spaceRescuePlayerPresenceR1EE(save).readout;
 }
 function act(save,action){
   const result=routes.actSpaceRoutesV159(save.spaceRoutesV159,action,{
@@ -94,6 +91,10 @@ const tracked=['app/game/SpaceRoutesPanelV159.tsx','app/game/SpaceRescuePilotPan
   'app/game/SpaceRescueSortiePanelR1EB.module.css','tests/browser/space-rescue-r1e/fixture.tsx',
   'tests/helpers/space-rescue-campaign-r1e.mjs','scripts/qa-space-rescue-browser-r1e.mjs',
   'app/game/systems/spaceRoutesV159.ts','app/game/systems/spaceRescueSortieR1EB.ts',
+  'app/game/systems/spaceRescuePresenceR1EE.ts','app/game/systems/spaceRescueTransferR1EE.ts',
+  'app/game/systems/spaceRescueWalkR1EE.ts','app/game/systems/spaceRescueCrewProofR1E.ts',
+  'app/game/SpaceRescueInterventionPanelR1EF.tsx','app/game/SpaceRescueInterventionPanelR1EF.module.css',
+  'app/game/systems/spaceRescueInterventionR1EF.ts',
   'app/game/systems/spaceRescuePilotR1EC.ts','app/game/systems/spaceRescueDockingR1ED.ts'];
 const report={scope:'Isolated production SpaceRoutesPanelV159, rescue components and reducers; real campaign import/export. Storage-failure injection is in the harness, not a full GameClient run.',
   node:process.version,browser:null,

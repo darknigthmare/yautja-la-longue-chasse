@@ -1,5 +1,7 @@
 # SYS-02 R1E-F1 — Intervention intérieure et embarquement réversible
 
+**Prolongement vérifié :** [R1E-E — passage du joueur et réception au clan](SYS02-TRANSFERT-JOUEUR-RECEPTION-CLAN-R1E-E-20261208.md) peut succéder à cette intervention après son dégagement manuel. Cette fiche conserve les résultats et le périmètre F1 de sa publication ; le nouveau bilan décrit leur intégration et les vérifications rejouées.
+
 **8 décembre 2026 — contrat partiel de la PR #278.**
 
 F1 permet à Suture Noire de franchir le sas ouvert du cotre, de parcourir l’intérieur du vaisseau personnel, de rejoindre le joueur et de l’accompagner jusqu’à un embarquement local attesté. Cet embarquement reste réversible : le joueur regagne sa coque avant le départ du cotre. Le retour guidé prend en charge ce repli, puis la fermeture du sas et le trajet de retour existants.

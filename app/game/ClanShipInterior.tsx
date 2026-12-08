@@ -25,6 +25,7 @@ import clanPropManifest from '../../public/game/clan-ship/props/manifest.json';
 import { shipForId, shipProfileAssetPath, type ShipId } from './shipCatalogue';
 import type { SaveGame } from './types';
 import type { ClanShipRoomId } from './systems/clanShipDocking';
+import { RESCUE_CLAN_ENTRY_R1EE } from './systems/spaceRescueWalkR1EE';
 import {
   CLAN_SHIP_INTERIOR_METRICS as METRICS,
   CLAN_SHIP_INTERIOR_ROOM_ORDER as ROOM_ORDER,
@@ -126,7 +127,10 @@ function InteriorRoom(props: ClanShipInteriorProps & {
   onNavigateTarget: (roomId: ClanShipRoomId) => void;
 }) {
   const { roomId, save, suspended, targetRoomId, enteredFrom } = props;
-  const room = ROOMS[roomId];
+  const rescueArrival = save.clanShipDocking?.arrival?.kind === 'rescue-cutter';
+  const room = rescueArrival && roomId === 'hangar' ? { ...ROOMS[roomId],
+    subtitle: 'Accueil du cotre de secours · coque personnelle restée au signal',
+    serviceLabel: 'Poste d’accueil du hangar' } : ROOMS[roomId];
   const rootRef = useRef<HTMLElement | null>(null);
   const viewportRef = useRef<HTMLDivElement | null>(null);
   const worldRef = useRef<HTMLDivElement | null>(null);
@@ -134,7 +138,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
   const latestRef = useRef(props);
   const commandsRef = useRef<Commands>(emptyCommands());
   const [presentation, setPresentation] = useState<Presentation>(() => ({
-    actor: clanShipInteriorSpawn(roomId, enteredFrom), phase: 0, moving: false, waypoints: [], navigating: false,
+    actor: rescueArrival && roomId === 'hangar' && !enteredFrom ? { ...RESCUE_CLAN_ENTRY_R1EE } : clanShipInteriorSpawn(roomId, enteredFrom), phase: 0, moving: false, waypoints: [], navigating: false,
     escort: inspectClanShipReturnEscort(save.clanShipReturnEscort, save.createdAt).state,
     escortFrozen: !!props.returnEscort?.checkpointFailed && save.clanShipReturnEscort?.phase === 'escorting',
   }));
@@ -197,7 +201,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
   }, []);
 
   useEffect(() => {
-    let actor = clanShipInteriorSpawn(roomId, enteredFrom);
+    let actor = rescueArrival && roomId === 'hangar' && !enteredFrom ? { ...RESCUE_CLAN_ENTRY_R1EE } : clanShipInteriorSpawn(roomId, enteredFrom);
     let waypoints: ClanShipInteriorPoint[] = [];
     let goal: Goal | null = null;
     let phase = 0;
@@ -321,7 +325,9 @@ function InteriorRoom(props: ClanShipInteriorProps & {
       waypoints = []; goal = null; moving = false; clearHeld();
       latestRef.current.onTargetReached?.();
       publish();
-      if (roomId === 'hangar') latestRef.current.onReturnToPersonal();
+      if (roomId === 'hangar' && latestRef.current.save.clanShipDocking?.arrival?.kind === 'rescue-cutter') {
+        setStatus('Le cotre t’a ramené au clan. Ta coque personnelle est restée au point de détresse.');
+      } else if (roomId === 'hangar') latestRef.current.onReturnToPersonal();
       else latestRef.current.onService();
     };
     const setTarget = (target: ClanShipRoomId | null) => {
@@ -608,7 +614,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         style={{ width: METRICS.width, height: METRICS.height, transform: `translate(${cameraX}px, ${cameraY}px) scale(${scale})` }}
         onPointerDown={startFloorPointer} onPointerUp={finishFloorPointer}
         onPointerCancel={() => { floorTouchRef.current = null; }}>
-        <RoomScenery roomId={roomId} personalShipId={selectedShipId} sealIncident={sealIncident.accepted} relayIncident={relayIncident.accepted} />
+        <RoomScenery roomId={roomId} personalShipId={selectedShipId} personalShipPresent={!rescueArrival} sealIncident={sealIncident.accepted} relayIncident={relayIncident.accepted} />
         <ClanShipIncidentScene save={save} roomId={roomId} position={{ roomId, x: actor.x, y: actor.y }}
           suspended={suspended || !props.incidents} onNavigate={navigateIncident} onAction={actIncident}
           onHearingAction={props.incidents?.onHearingAction ? actHearing : undefined} onOpenDossier={openIncidentDossier} />
@@ -663,7 +669,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         </div>
       </div>
       <div className={styles.viewportVignette} aria-hidden="true" />
-      {roomId === 'hangar' && <span className={styles.berthLabel}>Vaisseau personnel · amarré</span>}
+      {roomId === 'hangar' && <span className={styles.berthLabel}>{rescueArrival ? 'Cotre de secours · chasseur débarqué' : 'Vaisseau personnel · amarré'}</span>}
       {blocked && <div className={styles.suspendedVeil} aria-hidden="true">{presentation.escortFrozen ? 'Sauvegarde du retour attendue' : 'Pont en pause'}</div>}
       <div className={styles.locationTrack} aria-label="Position dans la salle">
         <span>{ROOMS[room.doors[0].targetRoomId].label}</span><div><i style={{ left: `${actor.x / METRICS.width * 100}%` }} /></div><span>{ROOMS[room.doors[1].targetRoomId].label}</span>
@@ -692,7 +698,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
           <button type="button" disabled={blocked || (!presentation.navigating && !targetRoomId)} data-interior-cancel
             onClick={() => commandsRef.current.cancel()}>Arrêter le trajet</button>
           {!serviceReady && <button type="button" disabled={blocked} data-interior-approach-service onClick={() => commandsRef.current.service()}>
-            {roomId === 'hangar' ? 'Rejoindre la passerelle' : 'Approcher l’installation'}</button>}
+            {roomId === 'hangar' ? rescueArrival ? 'Approcher l’accueil du hangar' : 'Rejoindre la passerelle' : 'Approcher l’installation'}</button>}
         </div>
       </div>
       <p className={styles.keyHelp}><span>Sol : cliquer pour marcher</span><span>Flèches / ZQSD / WASD · E : service · R : dossier du poste · I : incidents</span><span>Manette : stick, A : service · X : dossier · Y : incidents · B : hangar · Start : réglages</span></p>
@@ -759,8 +765,8 @@ const Fixture = memo(function Fixture({ fixture }: { fixture: ClanShipInteriorFi
   </div>;
 });
 
-const RoomScenery = memo(function RoomScenery({ roomId, personalShipId, sealIncident = false, relayIncident = false }: {
-  roomId: ClanShipRoomId; personalShipId: ShipId; sealIncident?: boolean; relayIncident?: boolean;
+const RoomScenery = memo(function RoomScenery({ roomId, personalShipId, personalShipPresent = true, sealIncident = false, relayIncident = false }: {
+  roomId: ClanShipRoomId; personalShipId: ShipId; personalShipPresent?: boolean; sealIncident?: boolean; relayIncident?: boolean;
 }) {
   const [backgroundFailed, setBackgroundFailed] = useState(false);
   const [shipFailed, setShipFailed] = useState(false);
@@ -772,7 +778,7 @@ const RoomScenery = memo(function RoomScenery({ roomId, personalShipId, sealInci
         onError={() => { if (!backgroundFailed) setBackgroundFailed(true); }} />
       <div className={styles.backgroundGrade} />
     </div>
-    {roomId === 'hangar' && <div className={styles.personalShip} data-interior-personal-ship={personalShipId}>
+    {roomId === 'hangar' && personalShipPresent && <div className={styles.personalShip} data-interior-personal-ship={personalShipId}>
       {!shipFailed && <img src={shipProfileAssetPath(personalShipId)} alt={shipForId(personalShipId).name} draggable={false} onError={() => setShipFailed(true)} />}
       <span className={styles.berthLight} aria-hidden="true" />
     </div>}

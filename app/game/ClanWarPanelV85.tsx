@@ -72,6 +72,9 @@ import {
 type WarPanelTab = "bible" | "canyon" | "composition" | "korthas" | "operations" | "dossier" | "m035" | "m037" | "conquest";
 type CommandLayer = "worlds" | "settings" | "archives" | "help" | "territory" | "orders" | "forces" | "convoy" | "journal" | "sources" | "stations";
 type CommandStation = "conduct" | "deployment" | "records";
+/** These views command detached units or read their records; they do not
+ * instantiate the campaign hunter in a second physical scene. */
+const COMMAND_ONLY_TABS: readonly WarPanelTab[] = ["korthas", "composition", "dossier"];
 const WAR_COMMAND_POST_LABELS: Record<WarPanelTab, string> = {
   korthas: "Carte du front", bible: "Mandats du clan", operations: "Opérations",
   canyon: "Exercice du canyon", composition: "Formations", dossier: "Dossiers historiques",
@@ -112,7 +115,7 @@ function Entry({ entry }: { entry: ClanWarEntryV85 }) {
 /** Council-room art of the command console, served from public/ (a CSS variable: bundlers leave runtime assets alone). */
 const COUNCIL_ART_STYLE = {"--clan-war-council-art": 'url("/game/clan-ship/interiors/conseil-v1.webp")'} as CSSProperties;
 
-export default function ClanWarPanelV85({ save, onClose, suspended = false, initialPlanetId, onGauntletSound,onEquipGauntlet,onClaimGauntletStudy,createSceneAudio,campaignRoutesPanel,onNarrativeCommand,onConquestCommand,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { save: SaveGame; onClose: () => void; suspended?: boolean; initialPlanetId?: string; onGauntletSound?: (theme: GauntletThemeV132) => void; onEquipGauntlet?: (id:string)=>boolean; onClaimGauntletStudy?: (id:string)=>boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; campaignRoutesPanel?: ReactNode; onNarrativeCommand?: (command: WarNarrativeCommandR2M035) => { ok: boolean; message: string }; onConquestCommand?: (command: ConquestCommandR2M037) => { ok: boolean; message: string }; heroHunter?:WarHeroHunterV116|null; onHeroSound?:(sound:GameSfxId)=>void; onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
+export default function ClanWarPanelV85({ save, onClose, suspended = false, commandOnly = false, initialPlanetId, onGauntletSound,onEquipGauntlet,onClaimGauntletStudy,createSceneAudio,campaignRoutesPanel,onNarrativeCommand,onConquestCommand,heroHunter=null,onHeroSound,onHeroMusicContext,onHeroInputOwnerChange,onHeroExitReadyChange }: { save: SaveGame; onClose: () => void; suspended?: boolean; commandOnly?: boolean; initialPlanetId?: string; onGauntletSound?: (theme: GauntletThemeV132) => void; onEquipGauntlet?: (id:string)=>boolean; onClaimGauntletStudy?: (id:string)=>boolean; createSceneAudio?: () => RecordedSceneAudioPort | null; campaignRoutesPanel?: ReactNode; onNarrativeCommand?: (command: WarNarrativeCommandR2M035) => { ok: boolean; message: string }; onConquestCommand?: (command: ConquestCommandR2M037) => { ok: boolean; message: string }; heroHunter?:WarHeroHunterV116|null; onHeroSound?:(sound:GameSfxId)=>void; onHeroMusicContext?:(context:GameMusicContext|null)=>void;onHeroInputOwnerChange?:(owns:boolean)=>void;onHeroExitReadyChange?:(ready:boolean)=>void }) {
   const root = useRef<HTMLElement>(null);
   const focusPlanetSelection = useRef(Boolean(initialPlanetId));
   const pageActive = useSyncExternalStore(subscribePageActivityV94, pageActivitySnapshotV94, serverPageActivityV94);
@@ -122,7 +125,15 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
   const closeCommandLayer = () => setCommandLayer(null);
   function openFrontCommand(layer: CommandLayer) { setTab("korthas"); setRunning(false); setCommandLayer(layer); }
   function openCommandStation(station: CommandStation) { setCommandStation(station); setCommandLayer("stations"); }
-  function navigateCommand(next: WarPanelTab) { setTab(next); setRunning(false); setCommandLayer(null); }
+  function navigateCommand(next: WarPanelTab) {
+    if (commandOnly && !COMMAND_ONLY_TABS.includes(next)) return;
+    setTab(next); setRunning(false); setCommandLayer(null);
+  }
+  useEffect(() => {
+    if (!commandOnly) return;
+    onHeroInputOwnerChange?.(false);
+    onHeroExitReadyChange?.(true);
+  }, [commandOnly, onHeroInputOwnerChange, onHeroExitReadyChange]);
   // Presentation is independent from the war archive. Server and first client render match.
   const [presentation, setPresentation] = useState<ClanWarPresentationV131>(DEFAULT_WAR_PRESENTATION_V131);
   const presentationTouched = useRef(false);
@@ -528,7 +539,7 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
 
   if (!loaded) return <section className={styles.panel} aria-labelledby="clan-war-loading-title" data-clan-war-v85="loading" inert={suspended} ref={root}><h2 id="clan-war-loading-title">Archives des exercices</h2><p role="status">Vérification des archives et des écritures interrompues…</p><button type="button" onClick={onClose}>Retour</button></section>;
 
-  return <section className={`${styles.panel} ${styles.commandShell} ${presentation === "gauntlet" ? gauntletStyles.holoPanel : ""}`} aria-labelledby="clan-war-v85-title" data-clan-war-v85="free-profile" data-war-campaign-write={tab === "m035" && onNarrativeCommand ? "narrative" : tab === "m037" && onConquestCommand ? "conquest" : "none"} data-war-presentation={presentation} inert={suspended} ref={root} style={COUNCIL_ART_STYLE}>
+  return <section className={`${styles.panel} ${styles.commandShell} ${presentation === "gauntlet" ? gauntletStyles.holoPanel : ""}`} aria-labelledby="clan-war-v85-title" data-clan-war-v85="free-profile" data-war-command-only={commandOnly || undefined} data-war-campaign-write={!commandOnly && tab === "m035" && onNarrativeCommand ? "narrative" : !commandOnly && tab === "m037" && onConquestCommand ? "conquest" : "none"} data-war-presentation={presentation} inert={suspended} ref={root} style={COUNCIL_ART_STYLE}>
     <header className={styles.commandHeader}>
       <div className={styles.commandIdentity}><span className={styles.commandSigil} aria-hidden="true"><CommandMark kind="operations"/></span><div><p className={styles.eyebrow}>CONSEIL DE GUERRE · LIAISON DU CLAN</p><h2 id="clan-war-v85-title">Guerres de territoire</h2></div></div>
       <div className={styles.commandOperator}><strong>{save.profile.hunterName}</strong><span>{save.profile.rankId} · {persistedWar ? "Archive locale confirmée" : pendingWrites > 0 ? "Transmission…" : "Front en mémoire"}</span></div>
@@ -542,12 +553,12 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
           ["korthas", "Planètes · conquête", "Carte du front", "01"],
           ["bible", "Bible V6 · règles actuelles", "Mandats du clan", "02"],
           ["operations", "Opérations multi-modes V114", "Opérations", "03"],
-        ] as const).map(([id, label, short, number]) => <button type="button" key={id} aria-label={label} aria-pressed={tab === id} data-command-section={id} onClick={() => navigateCommand(id)}><CommandMark kind={id}/><span><small>{number}</small>{short}</span></button>)}
-        {onNarrativeCommand && <button type="button" aria-pressed={tab === "m035"} data-command-section="m035"
+        ] as const).map(([id, label, short, number]) => <button type="button" key={id} aria-label={label} aria-pressed={tab === id} data-command-section={id} disabled={commandOnly && !COMMAND_ONLY_TABS.includes(id)} onClick={() => navigateCommand(id)}><CommandMark kind={id}/><span><small>{number}</small>{short}</span></button>)}
+        {onNarrativeCommand && <button type="button" aria-pressed={tab === "m035"} data-command-section="m035" disabled={commandOnly}
           onClick={() => navigateCommand("m035")}><CommandMark kind="korthas"/><span>L’éclaireur du canyon</span></button>}
-        {onConquestCommand && <button type="button" aria-pressed={tab === "m037"} data-command-section="m037"
+        {onConquestCommand && <button type="button" aria-pressed={tab === "m037"} data-command-section="m037" disabled={commandOnly}
           onClick={() => navigateCommand("m037")}><CommandMark kind="korthas"/><span>Campagne · Passage des Lames Plates</span></button>}
-        <button type="button" aria-label="Campagnes de bataille · guerre contre un clan" aria-pressed={tab === "conquest"} data-command-section="conquest"
+        <button type="button" aria-label="Campagnes de bataille · guerre contre un clan" aria-pressed={tab === "conquest"} data-command-section="conquest" disabled={commandOnly}
           onClick={() => navigateCommand("conquest")}><CommandMark kind="bible"/><span><small>04</small>Campagnes de bataille</span></button>
         <div className={styles.railSecondary}>
           <button type="button" aria-expanded={commandLayer === "archives"} aria-pressed={["canyon", "composition", "dossier"].includes(tab)} data-command-open="archives" onClick={() => setCommandLayer("archives")}><CommandMark kind="archive"/><span>Archives du conseil<small>Exercices et anciennes fiches</small></span></button>
@@ -575,23 +586,24 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
     {gauntletStorageWarning && <p className={styles.storage} role="status">{gauntletStorageWarning}</p>}
     {pendingWrites > 0 && <p className={styles.storage} role="status">Enregistrement des exercices en cours…</p>}
     {canRetryPersistence && <button type="button" disabled={pendingWrites > 0} onClick={() => { sessionStore.retryPersistence(); if (planetSession !== sessionStore) planetSession.retryPersistence(); }}>Réessayer la sauvegarde des exercices</button>}
-    <div hidden={tab !== "bible"}><ClanWarBibleV6Panel active={tab === "bible" && !suspended && pageActive && commandLayer === null} gauntletId={equippedGauntletId} holographic={presentation==="gauntlet"} createSceneAudio={createSceneAudio} campaignRoutesPanel={campaignRoutesPanel} campaignOwnerCreatedAt={save.createdAt} w3S10Campaign={save} fieldSave={save} heroHunter={heroHunter} onHeroSound={onHeroSound} onHeroMusicContext={onHeroMusicContext} onHeroInputOwnerChange={onHeroInputOwnerChange} onHeroExitReadyChange={onHeroExitReadyChange}/></div>
-    {tab === "operations" && <ClanWarMissionsV114 key={planet.id} save={save} simulation={simulation} planetName={planet.name} active={!suspended && pageActive && commandLayer === null && pendingWrites === 0 && strategic.writableWar} onPrepareSite={(from, to, kind) => { setTab("korthas"); prepareSite(from, to, kind); }}/>}
+    {commandOnly && <p role="status" data-war-personal-deployment-blocked>Vous commandez depuis le conseil. Votre coque reste à la position du SOS : une liaison physique est nécessaire avant un déploiement personnel. Les raids et sorties déjà enregistrés restent conservés ; la carte du front, les formations et les dossiers sont accessibles.</p>}
+    {!commandOnly && <div hidden={tab !== "bible"}><ClanWarBibleV6Panel active={tab === "bible" && !suspended && pageActive && commandLayer === null} gauntletId={equippedGauntletId} holographic={presentation==="gauntlet"} createSceneAudio={createSceneAudio} campaignRoutesPanel={campaignRoutesPanel} campaignOwnerCreatedAt={save.createdAt} w3S10Campaign={save} fieldSave={save} heroHunter={heroHunter} onHeroSound={onHeroSound} onHeroMusicContext={onHeroMusicContext} onHeroInputOwnerChange={onHeroInputOwnerChange} onHeroExitReadyChange={onHeroExitReadyChange}/></div>}
+    {!commandOnly && tab === "operations" && <ClanWarMissionsV114 key={planet.id} save={save} simulation={simulation} planetName={planet.name} active={!suspended && pageActive && commandLayer === null && pendingWrites === 0 && strategic.writableWar} onPrepareSite={(from, to, kind) => { setTab("korthas"); prepareSite(from, to, kind); }}/>}
 
-    {tab === "m035" && onNarrativeCommand && <WarNarrativePanelR2M035 save={save}
+    {!commandOnly && tab === "m035" && onNarrativeCommand && <WarNarrativePanelR2M035 save={save}
       disabled={suspended || !pageActive || commandLayer !== null} onCommand={onNarrativeCommand}/>}
-    {tab === "conquest" && <ClanWarConquestV1 save={save} active={!suspended && pageActive && commandLayer === null}/>}
-    {tab === "m037" && onConquestCommand && <WarConquestR2M037Panel save={save}
+    {!commandOnly && tab === "conquest" && <ClanWarConquestV1 save={save} active={!suspended && pageActive && commandLayer === null}/>}
+    {!commandOnly && tab === "m037" && onConquestCommand && <WarConquestR2M037Panel save={save}
       disabled={suspended || !pageActive || commandLayer !== null} onCommand={onConquestCommand}/>}
     {tab === "composition" && <div>
       <div className={styles.sectionHeader}><div><h3>Formations et limites de composition</h3><p>Le commandement compte aussi les réserves et les groupes en transit.</p></div><button type="button" onClick={() => { setSelection({ ...CANYON_PRESET_V85 }); setMessage("Effectif d’exemple du classeur : 12 commandement, 112 matériaux et 60 énergie."); }}>Effectif du classeur</button></div>
       <div className={styles.metrics}><p>Commandement <strong>{composition.used.command}/{composition.limits.command}</strong></p><p>Matériaux tactiques <strong>{composition.used.materials}/{composition.limits.materials}</strong></p><p>Énergie tactique <strong>{composition.used.energy}/{composition.limits.energy}</strong></p></div>
       <p className={composition.allowed ? styles.positive : styles.warning}>{composition.allowed ? "Manifeste de composition admissible." : "Ajustez les quantités pour respecter les trois limites."} Ces points de composition ne deviennent pas des lots S/M/I.</p>
       <div className={styles.units}>{WAR_UNITS_V85.map(unit => <article key={unit.id} className={styles.unit} data-war-unit={unit.id}><p className={styles.eyebrow}>{unit.id} · {unit.category}</p><h4>{unit.name}</h4>{artRoles[unit.id] && <WarArt role={artRoles[unit.id]}/>}<p>{unit.role}</p><p className={styles.cost}>C{unit.command} · M{unit.materials} · E{unit.energy}</p><label>Formations<input type="number" min={0} max={12} step={1} value={selection[unit.id] ?? 0} onChange={event => setSelection(current => ({ ...current, [unit.id]: Math.max(0, Math.min(12, Math.floor(Number(event.target.value) || 0))) }))} /></label><details><summary>Personnes, terrain et contres</summary><p>{unit.formation}</p><p><strong>Équipement :</strong> {unit.equipment}</p><p><strong>Comportement :</strong> {unit.behavior}</p><p><strong>Contre :</strong> {unit.counter}</p><p><strong>Faiblesse :</strong> {unit.weakness}</p><p><strong>Portée :</strong> {unit.range}</p><p>{unit.terrain}</p><p>{unit.evolution}</p></details></article>)}</div>
-      <button type="button" onClick={() => setTab("canyon")}>Préparer ce détachement au canyon</button>
+      <button type="button" disabled={commandOnly} onClick={() => navigateCommand("canyon")}>Préparer ce détachement au canyon</button>
     </div>}
 
-    {tab === "canyon" && <div>
+    {!commandOnly && tab === "canyon" && <div>
       {running && !pageActive && <p role="status">Temps tactique suspendu hors de la fenêtre de jeu.</p>}
       <div className={styles.sectionHeader}><div><h3>Canyon des Deux Balises</h3><p>CON-T09 · territoire F03 · opération de convoyage sans annexion.</p></div><button type="button" onClick={() => { if (!window.confirm("Recommencer uniquement l’exercice libre du canyon ?")) return;
     setCanyon(createCanyonV85(`free-canyon-${Date.now()}`)); sessionStore.unlockCanyonAfterExplicitReset(); setRunning(false); setSelectedFormation(""); setMessage("Reconnaissance du canyon recommencée."); }}>Nouvel exercice</button></div>
@@ -720,10 +732,10 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
           {commandStation === "conduct" && <>
             <p className={styles.stationBrief}>Choisissez l’échelle de commandement. Le théâtre et les détachements conservent leurs archives.</p>
             <button type="button" data-war-room-action="front" onClick={() => navigateCommand("korthas")}><CommandMark kind="korthas"/><span><strong>Carte du front</strong><small>Reconnaissance, territoires et ordres réservés.</small></span><span aria-hidden="true">›</span></button>
-            <button type="button" onClick={() => navigateCommand("bible")}><CommandMark kind="bible"/><span><strong>Mandats du clan</strong><small>Assaut, RTS, opérations extérieures et raid du chasseur.</small></span><span aria-hidden="true">›</span></button>
-            <button type="button" onClick={() => navigateCommand("operations")}><CommandMark kind="operations"/><span><strong>Opérations du théâtre</strong><small>Préparer une mission depuis les positions du front.</small></span><span aria-hidden="true">›</span></button>
-            {onNarrativeCommand && <button type="button" onClick={() => navigateCommand("m035")}><CommandMark kind="operations"/><span><strong>L’éclaireur du canyon</strong><small>Reprendre le mandat de campagne.</small></span><span aria-hidden="true">›</span></button>}
-            {onConquestCommand && <button type="button" onClick={() => navigateCommand("m037")}><CommandMark kind="korthas"/><span><strong>Passage des Lames Plates</strong><small>Conquête de campagne et décisions du conseil.</small></span><span aria-hidden="true">›</span></button>}
+            <button type="button" disabled={commandOnly} onClick={() => navigateCommand("bible")}><CommandMark kind="bible"/><span><strong>Mandats du clan</strong><small>Assaut, RTS, opérations extérieures et raid du chasseur.</small></span><span aria-hidden="true">›</span></button>
+            <button type="button" disabled={commandOnly} onClick={() => navigateCommand("operations")}><CommandMark kind="operations"/><span><strong>Opérations du théâtre</strong><small>Préparer une mission depuis les positions du front.</small></span><span aria-hidden="true">›</span></button>
+            {onNarrativeCommand && <button type="button" disabled={commandOnly} onClick={() => navigateCommand("m035")}><CommandMark kind="operations"/><span><strong>L’éclaireur du canyon</strong><small>Reprendre le mandat de campagne.</small></span><span aria-hidden="true">›</span></button>}
+            {onConquestCommand && <button type="button" disabled={commandOnly} onClick={() => navigateCommand("m037")}><CommandMark kind="korthas"/><span><strong>Passage des Lames Plates</strong><small>Conquête de campagne et décisions du conseil.</small></span><span aria-hidden="true">›</span></button>}
           </>}
           {commandStation === "deployment" && <>
             <p className={styles.stationBrief}>Consultez les moyens présents et leurs liaisons avant de réserver une action.</p>
@@ -745,7 +757,7 @@ export default function ClanWarPanelV85({ save, onClose, suspended = false, init
     <ClanWarCommandOverlay open={commandLayer === "archives"} onClose={closeCommandLayer} title="Archives du conseil" eyebrow="EXERCICES TACTIQUES ANTÉRIEURS">
       <p className={styles.drawerLead}>Les anciennes doctrines restent consultables et jouables dans leurs exercices propres. Elles ne remplacent pas les mandats actuels.</p>
       <nav className={styles.archiveChoices} aria-label="Exercices et fiches V3">
-        {([["canyon", "Exercice V3 · canyon", "Canyon des Deux Balises", "Reconnaissance, convoi et extraction."], ["composition", "Exercice V3 · formations", "Formations", "Effectifs, équipement et limites de composition."], ["dossier", "Archive V3 · fiches et clans", "Fiches et clans", "Dossiers et règles historiques du conseil."]] as const).map(([id, label, title, text]) => <button type="button" key={id} aria-label={label} aria-pressed={tab === id} onClick={() => navigateCommand(id)}><CommandMark kind="archive"/><span><strong>{title}</strong><small>{text}</small></span><span aria-hidden="true">{">"}</span></button>)}
+        {([["canyon", "Exercice V3 · canyon", "Canyon des Deux Balises", "Reconnaissance, convoi et extraction."], ["composition", "Exercice V3 · formations", "Formations", "Effectifs, équipement et limites de composition."], ["dossier", "Archive V3 · fiches et clans", "Fiches et clans", "Dossiers et règles historiques du conseil."]] as const).map(([id, label, title, text]) => <button type="button" key={id} aria-label={label} aria-pressed={tab === id} disabled={commandOnly && !COMMAND_ONLY_TABS.includes(id)} onClick={() => navigateCommand(id)}><CommandMark kind="archive"/><span><strong>{title}</strong><small>{text}</small></span><span aria-hidden="true">{">"}</span></button>)}
       </nav>
     </ClanWarCommandOverlay>
     <ClanWarCommandOverlay open={commandLayer === "settings"} onClose={closeCommandLayer} title="Projection du commandement" eyebrow="GAUNTLET ET AFFICHAGE">

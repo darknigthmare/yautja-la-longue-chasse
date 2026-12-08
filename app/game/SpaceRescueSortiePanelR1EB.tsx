@@ -29,7 +29,8 @@ export default function SpaceRescueSortiePanelR1EB({
   const [message,setMessage]=useState("");
   const info=record ? inspectRescueSortieR1EB(record,origin,ackProof).readout : null;
   const returnRequired=!!info&&rescueSortieReturnRequiredR1EB(info);
-  const controlsDisabled=disabled||returnRequired;
+  const passageOccupied=info?.player?.stage==='transfer'&&info.player.checkpoint>0&&info.player.checkpoint<6;
+  const controlsDisabled=disabled||returnRequired||passageOccupied;
   const issue=(action:SpaceRoutesActionV159)=>{
     if(disabled)return;
     const outcome=onAction(action);
@@ -46,7 +47,7 @@ export default function SpaceRescueSortiePanelR1EB({
     <dl className={styles.metrics}>
       <div><dt>Appareil</dt><dd>{RESCUE_CUTTER_R1EB.name}</dd></div>
       <div><dt>Équipage</dt><dd>Veille des Astres · Suture Noire · Garde du Seuil</dd></div>
-      <div><dt>Capacité · passage réversible du chasseur</dt><dd>{RESCUE_CUTTER_R1EB.passengerPlaces} places,
+      <div><dt>Capacité prévue du cotre</dt><dd>{RESCUE_CUTTER_R1EB.passengerPlaces} places,
         {" "}{RESCUE_CUTTER_R1EB.medicalBerths} place médicalisée,
         {" "}{RESCUE_CUTTER_R1EB.cargoSlots} unités cargo · remorquage non disponible</dd></div>
     </dl>
@@ -64,7 +65,9 @@ export default function SpaceRescueSortiePanelR1EB({
         <div><dt>Phase</dt><dd>{info.phase==='prepared'?'Prête au lancement':
           info.phase==='outbound'?'En route vers le signal':
           info.phase==='on-station'?'Position stabilisée au signal':
-          info.phase==='inbound'?'Retour au clan':'Retour clos sans extraction'}</dd></div>
+          info.phase==='inbound'?'Retour au clan':
+          info.phase==='at-clan-with-player'?'Au clan · débarquement à pied':
+          info.phase==='closed-player-rescued'?'Chasseur reçu au Clan Ship':'Retour clos sans extraction'}</dd></div>
         <div><dt>Distance du point d’origine</dt><dd>{info.legsFromBase}/{info.legsRequired} segments</dd></div>
         <div><dt>Carburant restant</dt><dd>{info.fuelRemaining}/{info.fuelLoaded} unités</dd></div>
       </dl>
@@ -86,18 +89,20 @@ export default function SpaceRescueSortiePanelR1EB({
           onClick={()=>sortie('recall')}>Ordonner le demi-tour</button>
       </div>}
       {info.phase==='on-station'&&<>
-        <p role="status">Contact avec la <strong>zone</strong> du SOS.
-          La procédure du sas permet l&apos;approche et le désarrimage.
-          Après ouverture, Suture Noire peut rejoindre le chasseur et l&apos;accompagner au cotre.
-          Ce passage reste réversible ; le retour avec passager reste à intégrer.</p>
-        <button type="button" disabled={controlsDisabled || !rescueInterventionClearForDepartureR1EF(info) || !!info.docking && info.docking.phase !== 'clear'}
-          onClick={()=>sortie('recall')}>Rappeler le cotre sans extraction</button>
+        <p>Signal atteint. {info.pilot?"Le poste de sas permet de préparer l'arrimage.":
+          "Le cotre attend l'ordre de retour."} {info.player?.stage==='transfer'
+            ? info.player.checkpoint===6?'Tu as rejoint la cabine du cotre. Le retour peut commencer.':'Le passage du chasseur est en cours ; rejoins la scène du sas.'
+            : !rescueInterventionClearForDepartureR1EF(info)
+              ? 'Suture Noire intervient dans ta coque. Termine cette intervention avant de rejoindre le sas pour partir avec le cotre.'
+              : 'Lorsque les trappes sont ouvertes, rejoins à pied le sas de départ de ta coque pour embarquer. Suture Noire peut aussi mener une intervention locale réversible.'}</p>
+        <button type="button" disabled={controlsDisabled||!rescueInterventionClearForDepartureR1EF(info)||!!info.docking&&info.docking.phase!=='clear'}
+          onClick={()=>sortie('recall')}>{info.player?.stage==='transfer'&&info.player.checkpoint===6?'Repartir vers le clan':'Rappeler le cotre sans extraction'}</button>
       </>}
       {info.pilot&&<SpaceRescuePilotPanelR1EC readout={info} disabled={controlsDisabled} send={issue} />}
       {info.pilot&&info.phase==='on-station'&&
         <SpaceRescueDockingPanelR1ED readout={info} disabled={controlsDisabled} send={issue} />}
-      <SpaceRescueInterventionPanelR1EF readout={info}
-        disabled={disabled || !info.intervention && returnRequired} send={issue} />
+      {!info.player && <SpaceRescueInterventionPanelR1EF readout={info}
+        disabled={disabled || !info.intervention && returnRequired} send={issue} />}
       {info.phase==='outbound'&&info.pilot&&<button type="button"
         disabled={controlsDisabled||info.pilot.throttle!==0} onClick={()=>sortie('recall')}>
         Ordonner le demi-tour à poussée nulle
@@ -110,6 +115,10 @@ export default function SpaceRescueSortiePanelR1EB({
         Le cotre est rentré sans personne ni cargaison récupérée. Le SOS reste actif
         sur la coque en détresse.
       </p>}
+      {info.phase==='at-clan-with-player'&&<p role="status">Le cotre a atteint le hangar.
+        Termine la traversée de la passerelle à pied pour être reçu au Clan Ship.</p>}
+      {info.phase==='closed-player-rescued'&&<p role="status">Tu as été reçu au Clan Ship.
+        Ta coque personnelle et ses avaries restent au point de détresse ; elle n’a pas été remorquée.</p>}
       {record&&<details className={styles.receipt}>
         <summary>Journal de la sortie</summary>
         <dl className={styles.metrics}>
@@ -120,6 +129,7 @@ export default function SpaceRescueSortiePanelR1EB({
     </>}
     {message&&<p className={styles.feedback} role="status">{message}</p>}
     <p className={styles.note}>Cotre original et vue tactique provisoire. Le carburant est
-      réservé à cette sortie. L’évacuation, les soins à bord et le remorquage sont indisponibles.</p>
+      réservé à cette sortie. Le chasseur peut traverser le sas à pied ; le transfert d’autres
+      occupants, de cargaison, les soins à bord et le remorquage restent indisponibles.</p>
   </section>;
 }
