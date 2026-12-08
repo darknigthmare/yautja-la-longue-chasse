@@ -5,6 +5,7 @@ import { COMPANION_RESIDENCE_DEFINITIONS, companionHasRecruitment, inspectCompan
 import { isResidentHoundIdV147, normalizeHuntingHoundsV147 } from "./huntingHoundsV147";
 import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
 import { inspectMobilityLedger } from "./mobility/ledger";
+import { vehicleLiveryForV20 } from "./mobility/vehicleLiveryV20";
 import { inspectMountsV153 } from "./mobility/mountsV153";
 import { mobilityDefinition } from "./mobility/catalogue";
 import { houseV149, normalizeResidenceV149 } from "./residenceV149";
@@ -123,10 +124,14 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       machine.id === "trophy_carrier" ? "Salle des trophées agrandie" :
         "Récompense de quête, source détaillée non conservée";
     const coolingReceipt = machine.id === "clan_hoverbike" && !!machines.state?.forgeCoolingRewardV1;
+    const paint = vehicleLiveryForV20(machine);
     result.push(row("vehicle", machine.id, name, state, "Garage des Forges", "owned", "mobilityV1",
-      origin + (coolingReceipt ? " · échangeur récupéré à la livraison" : ""),
+      origin + (coolingReceipt ? " · échangeur récupéré à la livraison" : "") +
+        (machine.liveryV20 ? " · peinture atelier V20" : ""),
       "Modules " + Object.values(machine.upgrades).reduce((sum,n) => sum + n,0) +
-        "/12 · état " + Math.round(machine.condition) + "%"));
+        "/12 · état " + Math.round(machine.condition) + "%" +
+        (machine.liveryV20 ? " · Peinture V20 : coque " + (paint.body??"origine") +
+          ", carénage " + (paint.trim??"origine") + ", feux " + (paint.signal??"origine") : "")));
   }
 
   const ownedShip = shipReceiptV161(save);
