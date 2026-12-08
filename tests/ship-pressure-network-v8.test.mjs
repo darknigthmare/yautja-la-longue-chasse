@@ -62,10 +62,14 @@ test("a repaired breach recovers pressure, not an instant magical full-ship rese
 });
 
 test("pressure is deterministic from the existing terrain timestamps; no second save clock",()=>{
-  const a=pressure.shipPressureNetworkV8(sample,[leak],{},22);
-  const b=pressure.shipPressureNetworkV8(sample,[leak],{},22);
+  // Compare before saturation (late fixed-time readings legitimately share the
+  // same .04 floor and therefore must NOT be considered a clock failure).
+  const a=pressure.shipPressureNetworkV8(sample,[leak],{},2);
+  const b=pressure.shipPressureNetworkV8(sample,[leak],{},2);
   assert.deepEqual(a,b);
-  assert.notDeepEqual(a,pressure.shipPressureNetworkV8(sample,[leak],{},35));
+  const later=pressure.shipPressureNetworkV8(sample,[leak],{},7);
+  assert(get(later,"r1").pressure<get(a,"r1").pressure);
+  assert.notDeepEqual(a,later);
   assert.deepEqual(pressure.shipPressureNetworkV8(sample,[],{},35).rooms.map(x=>x.pressure),[1,1,1]);
 });
 
