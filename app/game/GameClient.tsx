@@ -79,7 +79,8 @@ import {
   ARMOR_STYLE_OPTIONS, ARMOR_TINT_OPTIONS, DREAD_OPTIONS,
   DREAD_TINT_OPTIONS, MASK_OPTIONS,
 } from "./hunterLookOptions";
-import { HOUND_KENNEL_LOCATION_V147 } from "./systems/huntingHoundsV147";
+import { HOUND_KENNEL_LOCATION_V147, isResidentHoundIdV147 } from "./systems/huntingHoundsV147";
+import { forgeHoundHarnessV18 } from "./systems/houndHarnessForgeV18";
 import { activeKennelHoundV147, applyKennelActionV147, kennelRefusalTextV147, residentKennelAdmissionsV147 } from "./systems/houndKennelV147";
 import HunterPieceForgeV146, { type CustomizationApplyV146 } from "./HunterPieceForgeV146";
 import { HUNTER_LASER_SPECTRA, customHunterLaserHex, hunterLaserSpectrum, setHunterLaserAppearance } from "./hunterLaserOptics";
@@ -6304,6 +6305,27 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   });
                   if (persisted) setToast(change.message);
                   return persisted;
+                }}
+                onKennelHarnessForgeV18={(houndId,clanId)=>{
+                  const current=saveRef.current;
+                  if(!sessionAliveRef.current||current.createdAt!==entry.ownerCreatedAt||
+                     screen!=="homeworld"||settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||
+                     campaignSaveBusy||!!resumableHunt||!!activeHuntSessionRef.current){
+                    setToast("Chenil ou session de sauvegarde indisponible pour cette fabrication.");
+                    return false;
+                  }
+                  const animal=current.houndsV147?.hounds.find(h=>h.id===houndId);
+                  const admissions=residentKennelAdmissionsV147(current,loadShipProgression(current).selectedShipId);
+                  const permitted=!animal||!isResidentHoundIdV147(animal.catalogueId)||
+                    admissions.includes(animal.catalogueId);
+                  const forged=forgeHoundHarnessV18(current,houndId,clanId,{atKennel:true,residentAdmitted:permitted});
+                  if(!forged.ok){setToast(forged.message);return false;}
+                  const committed=persistSocialProgress({
+                    houndsV147:forged.save.houndsV147,
+                    inventory:forged.save.inventory,
+                  });
+                  setToast(committed?forged.message:"Fabrication non enregistrée : ni matériau ni harnais attribué.");
+                  return committed;
                 }}
                 onProgress={persistHomeworldProgress}
                 onAdjutantAppointment={(homeworld, prologue) => persistSocialProgress({ homeworld, prologue })}
