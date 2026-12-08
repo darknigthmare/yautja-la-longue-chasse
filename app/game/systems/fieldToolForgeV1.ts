@@ -15,6 +15,11 @@ export const FIELD_TOOL_FORGE_V1 = {
   allowedClanIds: ["CL7", "CL15"],
   materialUnits: 2,
   toolId: "flaying-tool",
+  tier: 2,
+  rarity: "inhabituel",
+  recommendedLevel: 11,
+  targetLevelCap: 50,
+  levelSource: "proposal",
   baseWear: fieldToolWearPerUseV112(false),
   reinforcedWear: fieldToolWearPerUseV112(true),
 } as const;
