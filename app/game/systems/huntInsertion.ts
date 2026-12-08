@@ -13,6 +13,8 @@ import { isCompanionMasteryEligibleV22, MASTERY_V22_MAX_DAMAGE_BONUS,
 import { combineCompanionCombatBonusesV251 } from './companionCombatBalanceV251';
 import { companionCloseCombatKitV27, companionStrikeInReachV27,
   companionMeleeCorridorClearV271 } from './companionCloseCombatV27';
+import { companionActorPlatformsV27, companionMeleeRepositionV27,
+  companionSupportExitV27, resolveCompanionLeapMotionV27, COMPANION_GRAVITY_V27 } from './companionMeleeRepositionV27';
 import { huntTacticalGoalV25, huntTacticalMayTargetV25,
   huntTacticalShouldChaseV25, validHuntTacticalOrderV25, type HuntTacticalOrderV25 } from './huntTacticalOrdersV25';
 
@@ -63,7 +65,7 @@ export interface HuntInsertionOutcome {
 const MEMBER_HEALTH = EXPEDITION_MEMBER_HEALTH;
 const WIDTH = EXPEDITION_MEMBER_SIZE.width;
 const HEIGHT = EXPEDITION_MEMBER_SIZE.height;
-const GRAVITY = 1_850;
+const GRAVITY = COMPANION_GRAVITY_V27;
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
 const point = (body: WorldRect) => ({ x: body.x + body.width / 2, y: body.y + body.height / 2 });
 const finite = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
@@ -249,7 +251,8 @@ export interface CompanionStepInput {
 }
 
 /** Follow/hold preserve stealth; only a live threat authorizes defensive support (QA-C21). */
-function companionMayEngage(enemy: InsertionEnemy, state: HuntInsertionState, input: CompanionStepInput): boolean {
+function companionMayEngage(enemy: InsertionEnemy, state: HuntInsertionState,
+  input: Pick<CompanionStepInput, 'enemyBrains'>): boolean {
   const brain = input.enemyBrains?.[enemy.id];
   // A short-lived engage state can outlast real contact. Do not turn its memory,
   // an interrupted telegraph or a retreat into a new attack by the escort.
@@ -257,6 +260,55 @@ function companionMayEngage(enemy: InsertionEnemy, state: HuntInsertionState, in
   const attacksGroup = !!enemy.pendingAttackId && (enemy.pendingAttackTargetId === 'hunter' ||
     state.companions.some(member => member.id === enemy.pendingAttackTargetId && member.status === 'active'));
   return attacksGroup || !!brain && ['engage', 'cover', 'coordinate'].includes(brain.mode);
+}
+
+export type CompanionMeleeReasonV27 = 'inactive' | 'watching' | 'recovering' | 'out-of-reach' |
+  'player-in-lane' | 'ally-in-lane' | 'ready';
+export interface CompanionMeleeEvaluationV27 {
+  candidates: InsertionEnemy[];
+  strikeTarget: InsertionEnemy | undefined;
+  reason: CompanionMeleeReasonV27;
+  cooldownSeconds: number;
+}
+type CompanionMeleeInputV27 = Pick<CompanionStepInput,
+  'player' | 'world' | 'enemies' | 'enemyBrains' | 'covers'>;
+
+/** One read-only decision for both live impact and the player's squad readout. */
+export function evaluateCompanionMeleeV27(state: HuntInsertionState, member: HuntCompanion,
+  input: CompanionMeleeInputV27): CompanionMeleeEvaluationV27 {
+  const cooldownSeconds = Math.max(0, member.attackCooldown);
+  const result = (reason: CompanionMeleeReasonV27, candidates: InsertionEnemy[] = [],
+    strikeTarget?: InsertionEnemy): CompanionMeleeEvaluationV27 =>
+    ({ candidates, strikeTarget, reason, cooldownSeconds });
+  if (member.status !== 'active') return result('inactive');
+  const self = point(member), leader = point(input.player);
+  const candidates = input.enemies.filter(enemy => enemy.active && enemy.alive && !enemy.boss &&
+    companionMayEngage(enemy, state, input) &&
+    Math.abs(point(enemy).x - leader.x) <= 720 && Math.abs(point(enemy).y - self.y) < 90 &&
+    Math.abs(point(enemy).x - self.x) <= (
+      member.order === 'hold' ? 100 : member.order === 'follow' ? 240 : 175
+    ) &&
+    huntTacticalMayTargetV25({
+      order: member.order,
+      immediateThreat: !!enemy.pendingAttackId &&
+        (enemy.pendingAttackTargetId === 'hunter' || state.companions.some(companion =>
+          companion.status === 'active' && companion.id === enemy.pendingAttackTargetId)),
+      distanceToLeader: Math.abs(point(enemy).x - leader.x),
+    }) && huntInsertionLineOfSight(self, point(enemy), input.world, input.covers))
+    .sort((a, b) => Math.abs(point(a).x - self.x) - Math.abs(point(b).x - self.x));
+  if (!candidates.length) return result('watching');
+  if (cooldownSeconds > 0) return result('recovering', candidates);
+  const kit = companionCloseCombatKitV27(member.id, member.order);
+  const inReach = candidates.filter(enemy => companionStrikeInReachV27(kit, self, point(enemy)));
+  if (!inReach.length) return result('out-of-reach', candidates);
+  const playerBody = { x: input.player.x, y: input.player.y, width: input.player.width,
+    height: input.player.height, status: 'active' as const };
+  const partners = state.companions.filter(comrade => comrade.id !== member.id);
+  const friends = [playerBody, ...partners];
+  const strikeTarget = inReach.find(enemy => companionMeleeCorridorClearV271(self, point(enemy), friends));
+  if (strikeTarget) return result('ready', candidates, strikeTarget);
+  const playerBlocks = !companionMeleeCorridorClearV271(self, point(inReach[0]), [playerBody]);
+  return result(playerBlocks ? 'player-in-lane' : 'ally-in-lane', candidates);
 }
 
 const intersects = (a: WorldRect, b: WorldRect) => a.x < b.x + b.width && a.x + a.width > b.x &&
@@ -336,38 +388,46 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
       leaderFacing:input.player.facing,extractionX:input.world.extraction.x,
       extracting:input.extracting,
     });
-    const targets = member.status !== 'active' ? [] : input.enemies.filter(enemy => enemy.active && enemy.alive && !enemy.boss &&
-      companionMayEngage(enemy, state, input) &&
-      Math.abs(point(enemy).x - leader.x) <= 720 && Math.abs(point(enemy).y - self.y) < 90 &&
-      Math.abs(point(enemy).x - self.x) <= (
-        member.order === 'hold' ? 100 : member.order === 'follow' ? 240 : 175
-      ) &&
-      huntTacticalMayTargetV25({
-        order:member.order,
-        immediateThreat:!!enemy.pendingAttackId &&
-          (enemy.pendingAttackTargetId === 'hunter' ||
-            state.companions.some(companion =>
-              companion.status === 'active' && companion.id === enemy.pendingAttackTargetId)),
-        distanceToLeader:Math.abs(point(enemy).x - leader.x),
-      }) &&
-      huntInsertionLineOfSight(self, point(enemy), input.world, input.covers))
-      .sort((a, b) => Math.abs(point(a).x - self.x) - Math.abs(point(b).x - self.x));
-    const target = targets[0];
-    const targetX = huntTacticalShouldChaseV25(member.order) && target
+    const melee = evaluateCompanionMeleeV27(state, member, input);
+    const target = melee.candidates[0];
+    const partners = state.companions.filter(comrade => comrade.id !== member.id && comrade.status !== 'extracted');
+    const playerBody = { x: input.player.x, y: input.player.y, width: input.player.width,
+      height: input.player.height, status: 'active' as const };
+    const friends = [playerBody, ...partners];
+    const hostiles = input.enemies.filter(enemy => enemy.active && enemy.alive);
+    const reposition = delta > 0 && member.order === 'follow' && member.status === 'active' &&
+      member.grounded && member.attackCooldown === 0 && target && !melee.strikeTarget
+      ? companionMeleeRepositionV27({ body: member, target, kit: closeKitV27,
+        friends, obstacles: [...friends, ...hostiles], world: input.world, covers: input.covers }) : null;
+    const targetX = reposition?.kind === 'retreat' ? reposition.goalX
+      : huntTacticalShouldChaseV25(member.order) && target
       ? point(target).x - Math.sign(point(target).x - self.x) * 76
       : stance.x;
     const canMove = member.status === 'active' && stance.advance;
     const gap = targetX - self.x;
-    const moving = canMove && Math.abs(gap) > 16;
+    const moving = canMove && Math.abs(gap) > (reposition?.kind === 'retreat' ? 1 : 16);
     const direction = moving ? Math.sign(gap) : 0;
     const speed = member.health < member.maxHealth * .3 ? 125 : 205;
     const committedVelocityX = member.velocityX;
     member.velocityX = direction * Math.min(speed, Math.abs(gap) * 3);
-    if (member.jumpTargetX !== null && !member.grounded) member.velocityX = committedVelocityX;
-    else if (member.grounded) member.jumpTargetX = null;
+    if (member.jumpTargetX !== null) {
+      const worldSupport = member.grounded && resolvePlatformMotion(member,
+        { x: member.x, y: member.y }, input.world.platforms, input.world.floorY).grounded;
+      // Landing on a moving actor does not end physical flight protection.
+      // Keep sweeping actors until the body reaches real world support.
+      if (worldSupport) member.jumpTargetX = null;
+      else if (!member.grounded) member.velocityX = committedVelocityX;
+      else if (canMove) {
+        const exitX = companionSupportExitV27(member, member.jumpTargetX, [...friends, ...hostiles], input.world);
+        if (exitX !== null) {
+          member.jumpTargetX = exitX;
+          member.velocityX = Math.sign(exitX - self.x) * Math.min(speed, Math.abs(exitX - self.x) * 3);
+        } else member.velocityX = 0;
+      }
+    }
     if (direction) member.facing = direction as -1 | 1;
     member.climbing = false;
-    const climb = canMove && Math.abs(leader.y - self.y) > 85
+    const climb = canMove && member.jumpTargetX === null && !reposition && Math.abs(leader.y - self.y) > 85
       ? input.world.climbables.filter(zone => zone.x < member.x + WIDTH + 55 && zone.x + zone.width > member.x - 55 &&
         member.y + HEIGHT > zone.y && member.y < zone.y + zone.height)[0] : undefined;
     if (climb && Math.abs(leader.x - self.x) < 320) {
@@ -378,10 +438,12 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
       }
     }
     if (!member.climbing) {
-      const leap = moving && member.grounded ? companionLeap(member, direction, targetX, input.world, input.elapsed) : null;
+      const leap = reposition?.kind === 'leap'
+        ? { x: reposition.goalX, velocityX: reposition.velocityX, velocityY: reposition.velocityY }
+        : !reposition && moving && member.grounded ? companionLeap(member, direction, targetX, input.world, input.elapsed) : null;
       if (leap) { member.jumpTargetX = leap.x; member.velocityX = leap.velocityX; member.velocityY = leap.velocityY; }
-      else if (moving && member.grounded && leader.y < self.y - 55 && Math.abs(gap) < 240) member.velocityY = -630;
-      member.velocityY = Math.min(1_250, member.velocityY + GRAVITY * delta);
+      else if (!reposition && moving && member.grounded && leader.y < self.y - 55 && Math.abs(gap) < 240) member.velocityY = -630;
+      if (member.jumpTargetX === null) member.velocityY = Math.min(1_250, member.velocityY + GRAVITY * delta);
     }
     const desiredX = clamp(member.x + member.velocityX * delta, 0, input.world.width - WIDTH);
     const nextBody = { ...member, x: desiredX };
@@ -394,8 +456,16 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
         : direction < 0 && desiredX < member.x && targetX <= hazard.x);
       return !exiting;
     });
-    const collision = resolvePlatformMotion(member, { x: dangerous ? member.x : desiredX, y: member.y + member.velocityY * delta },
-      input.world.platforms, input.world.floorY);
+    const screenedPursuit = member.order === 'follow' && target &&
+      !companionMeleeCorridorClearV271(self, point(target), friends);
+    const motionPlatforms = reposition || member.jumpTargetX !== null || screenedPursuit
+      ? [...input.world.platforms,
+        ...companionActorPlatformsV27([...friends, ...(member.jumpTargetX !== null || reposition ? hostiles : [])])]
+      : input.world.platforms;
+    const collision = member.jumpTargetX !== null && !member.climbing
+      ? resolveCompanionLeapMotionV27(member, delta, motionPlatforms, input.world)
+      : resolvePlatformMotion(member, { x: dangerous ? member.x : desiredX, y: member.y + member.velocityY * delta },
+        motionPlatforms, input.world.floorY);
     Object.assign(member, { x: collision.x, y: collision.y, velocityX: collision.velocityX, velocityY: collision.velocityY, grounded: collision.grounded });
     if (dangerous) member.velocityX = 0;
     member.blockedSeconds = moving && (collision.hitWall || dangerous) ? Math.min(10, member.blockedSeconds + delta) : 0;
@@ -412,21 +482,10 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
         if (member.health === 0) { member.status = 'downed'; member.velocityX = 0; member.climbing = false; }
       }
     }
-    if (targets.length > 0 && member.status === 'active' && member.attackCooldown === 0) {
-      // Keep the pursuit above even when its nearest target is temporarily
-      // screened. At impact, another eligible enemy may have a clear lane.
-      const strikeOrigin = point(member);
-      const friends = [
-        ...state.companions.filter(comrade => comrade.id !== member.id),
-        { x: input.player.x, y: input.player.y, width: input.player.width,
-          height: input.player.height, status: 'active' as const },
-      ];
-      const strikeTarget = targets.find(enemy =>
-        companionStrikeInReachV27(closeKitV27, strikeOrigin, point(enemy)) &&
-        companionMeleeCorridorClearV271(strikeOrigin, point(enemy), friends) &&
-        huntInsertionLineOfSight(strikeOrigin, point(enemy), input.world, input.covers));
-      if (!strikeTarget) continue;
-      member.facing = point(strikeTarget).x < strikeOrigin.x ? -1 : 1;
+    const impact = evaluateCompanionMeleeV27(state, member, input);
+    if (impact.strikeTarget) {
+      const strikeTarget = impact.strikeTarget;
+      member.facing = point(strikeTarget).x < point(member).x ? -1 : 1;
       const attack = EXPEDITION_MEMBER_ATTACK[member.id];
       const mastery = isCompanionMasteryEligibleV22(member.id) ? input.masteryCombatV22?.[member.id] : null;
       const attackFactor = mastery && Number.isFinite(mastery.attackCooldownMultiplier)

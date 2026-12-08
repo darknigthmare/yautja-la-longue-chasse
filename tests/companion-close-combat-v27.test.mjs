@@ -124,7 +124,6 @@ test("V27 real HuntCanvas visual selects only equipped melee slot and exposes ta
   assert.match(canvas,/activeWeaponSlot: closeKitV27\.weaponSlot/);
   assert.match(canvas,/bladeExtension: closeKitV27\.bladeExtensionOnStrike/);
   assert.match(canvas,/data-hunt-companion-close-kit-v27/);
-  assert.match(native,/companionStrikeInReachV27\(closeKitV27/);
   assert.doesNotMatch(native,/damage: attack\.damage \+ .*kit.*\.reach/,
     "a physical reach must not be used as damage, rank or extra XP");
 });

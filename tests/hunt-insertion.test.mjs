@@ -472,6 +472,41 @@ test('V27.2 native companion damage and noise wait until the player clears the s
   assert.ok(f.state.noiseEvents.length > 0, 'the accepted native hit emits its actual melee noise');
 });
 
+test('V27.3 native support reaches its screened target physically before spending a strike', () => {
+  const { f, member, enemy } = escortEncounter('follow');
+  Object.assign(f.state.player, { x: 570, y: f.state.world.floorY - f.state.player.height, facing: 1 });
+  Object.assign(enemy, { x: 630, pendingAttackId: 'regular-melee', pendingAttackTargetId: 'hunter' });
+  Object.assign(f.state.aiBrains[enemy.id], { mode: 'engage', lostContactSeconds: 0 });
+  const playerHealth = f.state.player.health;
+  const memberKeys = Object.keys(member).sort();
+  const overlaps = (a, b) => a.x < b.x + b.width - 1e-6 && a.x + a.width > b.x + 1e-6 &&
+    a.y < b.y + b.height - 1e-6 && a.y + a.height > b.y + 1e-6;
+  let steppedBack = false, airborne = false;
+  for (let frame = 0; frame < 300 && enemy.health === 100; frame++) {
+    const previousX = member.x;
+    f.state.elapsed += 1 / 60;
+    r.updateHuntInsertionCompanions(f.state, f.mission, 1 / 60);
+    steppedBack ||= member.x < 499;
+    airborne ||= !member.grounded && member.jumpTargetX !== null;
+    assert.ok(Math.abs(member.x - previousX) <= 400 / 60 + 1e-6, 'native movement never teleports');
+    assert.equal(overlaps(member, f.state.player), false, 'the route never traverses the hunter');
+    assert.equal(overlaps(member, enemy), false, 'the route never traverses its target');
+    if (enemy.health === 100) {
+      assert.equal(member.attackCooldown, 0, 'moving does not spend the melee cooldown');
+      assert.equal(member.attackFlash, 0);
+      assert.equal(f.state.noiseEvents.length, 0, 'a search for a clear lane emits no fake strike');
+    }
+  }
+  assert.equal(steppedBack, true, 'the close obstacle requires a real takeoff adjustment');
+  assert.equal(airborne, true, 'the native simulation commits a real ballistic passage');
+  assert.equal(enemy.health, 91, 'only the accepted native strike deals ordinary support damage');
+  assert.equal(f.state.player.health, playerHealth);
+  assert.ok(member.attackCooldown > 0);
+  assert.ok(member.attackFlash > 0);
+  assert.ok(f.state.noiseEvents.some(event => event.sourceId === member.id), 'the accepted strike emits native companion noise');
+  assert.deepEqual(Object.keys(member).sort(), memberKeys, 'movement does not add checkpoint fields');
+});
+
 test('pledged companion alone receives a bounded real +2 defensive strike, not a global outfit buff',()=>{
   const ordinary=escortEncounter();
   const loyal=escortEncounter();

@@ -64,6 +64,13 @@ try {
   await page.locator('summary').filter({ hasText: 'Triade · ordres et état' }).click();
   const card = page.locator('[data-hunt-companion-id="karhek"]');
   const readout = card.locator('[data-hunt-companion-close-kit-v27]');
+  const expectMeleeStatus = async (reason, label) => {
+    // The paused native loop still publishes UI snapshots. Wait for that real
+    // React update instead of reading the fixture's state as a proxy for text.
+    const status = card.locator(`[data-hunt-companion-melee-status-v27][data-melee-reason="${reason}"]`);
+    await status.waitFor({ state: 'visible' });
+    assert.match(await status.textContent(), label);
+  };
   const read = () => page.evaluate(() => window.__companionMeleeBrowserV27.state());
   const capture = async name => {
     const file = `${name}.png`;
@@ -95,6 +102,7 @@ try {
     const first = await page.evaluate(() => window.__companionMeleeBrowserV27.tick(0));
     assert.equal(first.enemies[0].health, 91);
     assert.ok(first.members[0].attackCooldown > 0);
+    await expectMeleeStatus('recovering', /Reprend sa garde/);
     await card.getByRole('button', { name: /tenir la position/i }).click();
     assert.match(await readout.textContent(), /Lames de poignet/);
     await card.getByRole('button', { name: /suivre/i }).click();
@@ -103,6 +111,7 @@ try {
     assert.equal(second.enemies[0].health, first.enemies[0].health);
     assert.equal(second.members[0].attackCooldown, first.members[0].attackCooldown);
     assert.equal(second.paused, true);
+    await expectMeleeStatus('recovering', /Reprend sa garde/);
   });
 
   for (const blocker of ['player', 'partner']) await scenario(`native browser combat waits for the ${blocker} to clear the strike corridor`, async () => {
@@ -114,18 +123,24 @@ try {
     assert.equal(blocked.player.health, seeded.player.health);
     assert.equal(blocked.members[1].health, seeded.members[1].health);
     assert.equal(blocked.members[0].x, seeded.members[0].x, 'safety does not teleport the attacker');
+    await expectMeleeStatus(blocker === 'player' ? 'player-in-lane' : 'ally-in-lane',
+      blocker === 'player' ? /Dégage sa trajectoire pour le laisser frapper/
+        : /Attend que son équipier dégage la trajectoire/);
     await page.evaluate(() => window.__companionMeleeBrowserV27.clearBlocker());
     const clear = await page.evaluate(() => window.__companionMeleeBrowserV27.tick(0));
     assert.equal(clear.enemies[0].health, 91);
+    await expectMeleeStatus('recovering', /Reprend sa garde/);
   });
 
   await scenario('a clear alternate target remains attackable behind a blocked nearest target', async () => {
     const seeded = await page.evaluate(() => window.__companionMeleeBrowserV27.seed({ blocker: 'partner', secondEnemy: true }));
     await card.getByRole('button', { name: /couvrir/i }).click();
+    await expectMeleeStatus('ready', /Prêt à frapper/);
     const current = await page.evaluate(() => window.__companionMeleeBrowserV27.tick(0));
     assert.equal(current.enemies.find(enemy => enemy.id === 'qa-v27-front').health, 100);
     assert.equal(current.enemies.find(enemy => enemy.id === 'qa-v27-clear').health, 91);
     assert.equal(current.members[0].x, seeded.members[0].x);
+    await expectMeleeStatus('recovering', /Reprend sa garde/);
   });
 
   await scenario('keyboard activation updates the native readout at a narrow viewport', async () => {

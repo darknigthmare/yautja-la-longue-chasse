@@ -2,7 +2,7 @@
 
 **Projet :** Yautja — La Longue Chasse. **Date :** 8 décembre 2026.  
 **Branche :** V27 empilée sur PR #284, qui dépend de la triade tactique V25.1 et de la maîtrise terrain du propriétaire #269.  
-**Statut :** V27.2 : couloir protégeant également le joueur, sélection d'une frappe réalisable, contrôles exécutés et réparations des blocages hérités. Le détail des preuves et de leurs limites figure à la fin de ce document. Branche de travail ouverte, sans nouvelle production artistique ni fusion.
+**Statut :** V27.3 : passage physique pour les compagnons en Suivre et diagnostic de mêlée partagé avec le HUD, après la protection du joueur et la sélection d'une cible accessible de V27.2. Le détail des preuves et de leurs limites figure à la fin de ce document. Branche de travail ouverte, sans nouvelle production artistique ni fusion.
 
 ## 1. Le manque corrigé
 
@@ -173,3 +173,89 @@ node --experimental-strip-types --test --test-concurrency=1 \
 ```
 
 Les mêmes neuf suites sont inscrites dans le workflow V27. La fidélité artistique, les animations modulaires nouvelles, une campagne complète dans le navigateur et la réconciliation des branches avant fusion restent des travaux distincts.
+
+## V27.3 — Passage physique et motif d'attente
+
+### Le défaut de déplacement
+
+La protection de la frappe en V27.2 laissait subsister un problème de poursuite. Au sol, avec le compagnon à `x=500`, le joueur à `x=570` et la seule cible à `x=630`, le compagnon avançait dans le corps du joueur puis ne pouvait plus frapper. Une simulation de trois secondes reproduisait cette superposition. Un simple objectif horizontal placé de l'autre côté ne pouvait pas résoudre correctement cette géométrie 2D.
+
+`companionMeleeRepositionV27.ts` cherche maintenant un passage local pour **Suivre**. Il examine au maximum deux départs et une arrivée : partir de la position actuelle, ou reculer brièvement avant de sauter au-dessus de l'obstruction. Le recul n'est proposé qu'après vérification du trajet complet, jusqu'à une position d'où l'arme réellement équipée peut atteindre la cible.
+
+Les limites sont volontairement précises :
+
+- compagnon actif et au sol global ; cible déjà admissible selon les règles normales d'engagement ;
+- aucune cible immédiatement frappable avec un couloir libre ; une alternative sûre reste prioritaire ;
+- recul borné à 96 unités, vitesse de saut et vitesse horizontale dans les limites déjà admises par les sauvegardes ;
+- balayage des plateformes, des corps présents et des limites du monde ; vérification de la portée, du couloir et de la visibilité à l'arrivée ;
+- refus du détour si un danger dommageable occupe son volume, même si ce danger est momentanément inactif ;
+- aucune recherche de détour depuis une plateforme, aucun itinéraire général à travers le niveau.
+
+Si aucun passage n'est sûr, le compagnon attend au bord du corps bloquant. Il ne reçoit pas de portée supplémentaire et ne dépense pas son coup. **Tenir, Couvrir, Regrouper et Extraction conservent leurs objectifs de formation** : ils ne déclenchent pas cette nouvelle poursuite.
+
+### Même physique lors de la préparation et du mouvement
+
+Le saut utilise le solveur natif `resolvePlatformMotion`. Sa gravité et ses balayages sont découpés en étapes d'au plus `1/60 s`, y compris quand une mise à jour reçoit `0,1 s`. Cela évite de valider une trajectoire fine puis d'exécuter un arc différent lors d'une image longue.
+
+Le balayage contre les acteurs reste actif pendant le mouvement engagé, pour réagir à un joueur ou à un ennemi entrant dans la trajectoire après sa préparation. Cette collision concerne le passage de combat et le saut engagé ; elle ne transforme pas tous les déplacements ordinaires de formation en corps solides susceptibles de bloquer Regrouper ou Extraction.
+
+Un contact sur le dessus d'un acteur ne compte pas comme un retour au terrain. Si l'ordre permet le mouvement, le compagnon cherche une sortie de ce support, à 160 unités au maximum, avec une colonne de descente libre et sans danger dommageable. Il conserve le balayage physique jusqu'au vrai sol ou à une plateforme du monde. Si aucune sortie sûre n'existe, il attend ; Tenir conserve l'arrêt demandé.
+
+Les champs existants `jumpTargetX` et les vitesses portent le mouvement engagé. La V27.3 n'ajoute aucun champ de sauvegarde, aucune migration, aucun bonus d'expérience ou d'équipement. Après le déplacement, l'admissibilité de la cible est recalculée avant chaque frappe.
+
+### Un diagnostic commun au moteur et au panneau
+
+`evaluateCompanionMeleeV27` fournit maintenant la sélection admissible, l'éventuelle cible frappable et un motif. Le moteur l'utilise pour la poursuite et l'impact ; `snapshot()` l'utilise avec les mêmes ennemis, états d'IA et couverts encore présents. Le panneau ne maintient pas sa propre copie des règles de combat.
+
+| Situation réelle | Retour affiché |
+| --- | --- |
+| Aucune cible admissible | Surveille les environs. |
+| Délai entre deux frappes encore actif | Reprend sa garde, avec le temps restant. |
+| Cible admissible trop éloignée | Cible hors de portée. |
+| Joueur sur le couloir de frappe | Dégage sa trajectoire pour le laisser frapper. |
+| Compagnon sur le couloir de frappe | Attend que son équipier dégage la trajectoire. |
+| Frappe autorisée sur une cible | Prêt à frapper. |
+| Compagnon indisponible | Le statut déjà affiché reste suffisant. |
+
+La présence d'une cible alternative accessible prime sur le blocage de la cible la plus proche. Un ennemi en fuite, oublié ou caché n'est pas réintroduit pour alimenter le texte du HUD. Les lectures du snapshot ne font pas avancer les délais et n'écrivent pas le diagnostic dans l'archive.
+
+### Preuves de cette tranche
+
+Le nouveau scénario natif de `tests/hunt-insertion.test.mjs` échouait avant l'intégration sur la traversée du joueur. Avec le passage physique, il constate le recul, le saut et la première frappe réelle, en vérifiant à chaque étape l'absence de pénétration des corps et la borne de déplacement. Jusqu'au coup accepté : aucun dégât, aucun flash, aucun cooldown dépensé et aucun bruit d'impact. Le coup autorisé inflige les 9 dégâts de soutien ordinaires dans cette rencontre et émet le bruit du compagnon.
+
+La suite de vue comporte désormais sept tests. Les quatre nouveaux exécutent le snapshot natif puis rendent le vrai retour React en SSR : joueur et équipier bloquants, alternative accessible, récupération, portée, perte de contact, destruction d'un couvert et absence de mutation de l'archive. Les 350 combinaisons de projection des équipements restent vérifiées.
+
+La nouvelle suite `tests/companion-melee-reposition-v27.test.mjs` comporte neuf tests : passages gauche/droite avec pas fixes et variables jusqu'à `0,1 s`, partenaire présent, plafond bas, mur de recul, dangers, bord du monde, autres ordres, reprise en plein saut, interruption par un corps, arrêt Tenir et poursuite d'un recul hors de portée immédiate. Un scénario déplace réellement le joueur à 190 unités/s sous le saut, puis le laisse immobile : le compagnon doit quitter le support et retrouver le terrain sans traverser les corps. Les boucles d'attente de ces scénarios sont bornées.
+
+La recette navigateur comporte des assertions supplémentaires pour ces diagnostics. Son état reste **non exécuté** dans cet environnement : aucune validation de clics, de focus, de rendu responsive ou de pixels n'est déduite des tests Node et SSR.
+
+### Validation finale V27.3 du 8 décembre 2026
+
+Les dix suites du workflow ont terminé ensemble : **164 tests réussis, 0 échec, 0 ignoré**, en **56,12 s** sous Node 24.22.3. Ce total reprend les 150 tests V27.2, quatre tests supplémentaires du panneau, le scénario natif de frappe après déplacement et neuf tests de repositionnement. La revue indépendante a aussi vérifié le retour au terrain après contact avec le joueur et reprise de l'insertion sur ce support, ainsi que le maintien de la formation Couvrir.
+
+```bash
+node --experimental-strip-types --test --test-concurrency=1 \
+  tests/companion-close-combat-v27.test.mjs \
+  tests/companion-close-combat-view-v27.test.mjs \
+  tests/companion-melee-reposition-v27.test.mjs \
+  tests/companion-loyalty-mastery-bridge-v26.test.mjs \
+  tests/companion-residence.test.mjs \
+  tests/hunt-insertion.test.mjs \
+  tests/mobility-wreck-salvage-v22.test.mjs \
+  tests/mobility-multi-chassis-v21.test.mjs \
+  tests/temporal-departure-warning-v1.test.mjs \
+  tests/historical-legacy-connections-v19.test.mjs
+```
+
+Le workflow inclut le nouveau module et la suite de déplacement ; ses filtres couvrent aussi le solveur natif et la recette navigateur. Le lint vérifie la recette et sa fixture, sans les faire passer pour une exécution navigateur. Le YAML a été analysé et les dix chemins de suites vérifiés.
+
+La génération des types Next et le contrôle TypeScript complet ont également réussi sur cette version :
+
+```bash
+node node_modules/next/dist/bin/next typegen
+node --max-old-space-size=4096 node_modules/typescript/bin/tsc --noEmit
+```
+
+Le `tsconfig.json` et ses exigences strictes sont conservés. Les résultats GitHub Actions sous Node 22 et l'état de la prévisualisation doivent être lus séparément sur le SHA publié ; ces contrôles locaux ne certifient pas un déploiement.
+
+ESLint avec `--max-warnings=0` a réussi sur les dix modules de production du workflow, les quatre suites modifiées/créées de ce lot et les deux fichiers de recette navigateur. `node --check` de la recette et `git diff --check` ont également réussi. Aucune mesure de FPS ni validation artistique n'est revendiquée.

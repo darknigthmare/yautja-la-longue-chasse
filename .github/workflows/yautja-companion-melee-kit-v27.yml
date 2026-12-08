@@ -7,6 +7,8 @@ on:
   pull_request:
     paths:
       - "app/game/systems/companionCloseCombatV27.ts"
+      - "app/game/systems/companionMeleeRepositionV27.ts"
+      - "app/game/systems/platformCollision.ts"
       - "app/game/systems/huntInsertion.ts"
       - "app/game/systems/planetInsertion.ts"
       - "app/game/systems/huntTacticalOrdersV25.ts"
@@ -22,6 +24,7 @@ on:
       - "app/game/systems/mobility/chassisV21.ts"
       - "tests/companion-close-combat-v27.test.mjs"
       - "tests/companion-close-combat-view-v27.test.mjs"
+      - "tests/companion-melee-reposition-v27.test.mjs"
       - "tests/companion-loyalty-mastery-bridge-v26.test.mjs"
       - "tests/hunt-insertion.test.mjs"
       - "tests/companion-residence.test.mjs"
@@ -30,6 +33,8 @@ on:
       - "tests/temporal-departure-warning-v1.test.mjs"
       - "tests/historical-legacy-connections-v19.test.mjs"
       - "tests/helpers/homeworld-scene-ssr-v78.mjs"
+      - "tests/browser/companion-melee-v27.fixture.jsx"
+      - "scripts/qa-companion-melee-browser-v27.mjs"
       - "package.json"
       - "package-lock.json"
       - "tsconfig.json"
@@ -90,11 +95,12 @@ jobs:
           cache: npm
       - name: Install checked-in packages without desktop downloads
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Real equipped weapons, LOS, melee, squad and personal mission receipts
+      - name: Equipped weapons, physical repositioning, squad and mission receipts
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/companion-close-combat-v27.test.mjs
           tests/companion-close-combat-view-v27.test.mjs
+          tests/companion-melee-reposition-v27.test.mjs
           tests/companion-loyalty-mastery-bridge-v26.test.mjs
           tests/hunt-insertion.test.mjs
           tests/companion-residence.test.mjs
@@ -112,6 +118,7 @@ jobs:
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionCloseCombatV27.ts
+          app/game/systems/companionMeleeRepositionV27.ts
           app/game/systems/companionMasteryV22.ts
           app/game/systems/companionResidence.ts
           app/game/systems/mobility/chassisV21.ts
@@ -120,3 +127,7 @@ jobs:
           app/game/CompanionResidencePanel.tsx
           app/game/MobilityDrivingYard.tsx
           app/game/MobilityGarage.tsx
+          tests/companion-melee-reposition-v27.test.mjs
+          tests/companion-close-combat-view-v27.test.mjs
+          scripts/qa-companion-melee-browser-v27.mjs
+          tests/browser/companion-melee-v27.fixture.jsx

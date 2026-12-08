@@ -347,7 +347,7 @@ import { companionMasteryCombatV22, companionMasterySnapshotV22, isCompanionMast
 import {
   aidHuntCompanion, beginHuntCompanionBoarding, canAidHuntCompanion, cloneHuntInsertion,
   completeHuntCompanionBoarding, createHuntInsertion, huntInsertionLineOfSight, huntInsertionOutcome, huntInsertionPatrols,
-  hurtHuntCompanion, missingHuntCompanions, restoreHuntInsertion, stepHuntCompanions,
+  evaluateCompanionMeleeV27, hurtHuntCompanion, missingHuntCompanions, restoreHuntInsertion, stepHuntCompanions,
   type HuntCompanion, type HuntInsertionState,
 } from "./systems/huntInsertion";
 import { hunterFarGreaveColorPieceV178, chromaticsForPieceV146, lightColorV146, type HunterPieceIdV146 } from "./hunterPiecesV146";
@@ -1056,6 +1056,8 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
     canReadHeritageFieldMarkerV152(marker, state.player);
 }
 
+type CompanionMeleeReadoutV27 = Pick<ReturnType<typeof evaluateCompanionMeleeV27>, 'reason' | 'cooldownSeconds'>;
+
 interface UiSnapshot {
   heritageField: { x: number; readable: boolean } | null;
   wristcomp: WristcompState;
@@ -1069,7 +1071,7 @@ interface UiSnapshot {
     method: PlanetInsertionPlan['method']; searchRemaining: number;
     team: PlanetInsertionPlan['team']; runId: string; shipId: ShipId | null;
     members: (Pick<HuntCompanion, 'id' | 'health' | 'maxHealth' | 'order' | 'status' | 'x' | 'y' | 'blockedSeconds'> &
-      { distance: number; canAid: boolean; canLeave: boolean })[];
+      { distance: number; canAid: boolean; canLeave: boolean; meleeV27: CompanionMeleeReadoutV27 })[];
   };
   fieldPackV112: {
     carried:import("./systems/harvestInventoryV112").FieldSpecimenV112[];
@@ -3494,6 +3496,11 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     projectile.recovery === "return" && projectile.weaponSlotIndex === state.player.activeWeaponSlot,
   );
   const heritageField = heritageFieldHuntsV152.get(state);
+  const companionCoversV27 = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
+  const companionCombatInputV27 = {
+    player: state.player, world: state.world, enemies: state.enemies,
+    enemyBrains: state.aiBrains, covers: companionCoversV27,
+  };
   return {
     heritageField: heritageField?.active() ? {
       x: heritageField.marker.x, readable: canReadHuntHeritageFieldV152(state, heritageField.marker),
@@ -3519,15 +3526,19 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
       team: state.insertion?.plan.team ?? 'solo', runId: state.insertionRunId ?? '',
       shipId: state.insertion?.plan.method === 'ship' ? state.insertionShipId ?? null : null,
       searchRemaining: Math.max(0, (state.insertion?.searchUntil ?? 0) - state.elapsed),
-      members: (state.insertion?.companions ?? []).map(member => ({
-        id: member.id, health: member.health, maxHealth: member.maxHealth, order: member.order, status: member.status,
-        x: member.x, y: member.y, blockedSeconds: member.blockedSeconds,
-        distance: Math.round(distance({ x: member.x + member.width / 2, y: member.y + member.height / 2 },
-          { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height / 2 })),
-        canAid: canAidHuntCompanion(member, state.player, state.world, state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id))),
-        canLeave: state.phase === 'extraction' && Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 115 &&
-          missingHuntCompanions(state.insertion, state.world).some(missing => missing.id === member.id),
-      })),
+      members: (state.insertion?.companions ?? []).map(member => {
+        const { reason, cooldownSeconds } = evaluateCompanionMeleeV27(state.insertion, member, companionCombatInputV27);
+        return {
+          id: member.id, health: member.health, maxHealth: member.maxHealth, order: member.order, status: member.status,
+          x: member.x, y: member.y, blockedSeconds: member.blockedSeconds,
+          meleeV27: { reason, cooldownSeconds },
+          distance: Math.round(distance({ x: member.x + member.width / 2, y: member.y + member.height / 2 },
+            { x: state.player.x + state.player.width / 2, y: state.player.y + state.player.height / 2 })),
+          canAid: canAidHuntCompanion(member, state.player, state.world, companionCoversV27),
+          canLeave: state.phase === 'extraction' && Math.abs(state.player.x + state.player.width / 2 - state.world.extraction.x) <= 115 &&
+            missingHuntCompanions(state.insertion, state.world).some(missing => missing.id === member.id),
+        };
+      }),
     },
     fieldPackV112:{
       carried:fieldItems,
@@ -14182,6 +14193,7 @@ export default function HuntCanvas({
             Mêlée : {companionCloseCombatLabelV27(closeKitV27)}
             {' '}· portée {closeKitV27.reach}.
           </p>
+          <CompanionMeleeStatusV27 id={member.id} readiness={member.meleeV27} />
           {masteryHud && <p data-hunt-companion-mastery-v22={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
             Maîtrise niveau {masteryHud.level}/50 · {masteryHud.xp} XP · +{masteryHud.damageBonus} frappe ·
             cadence ×{masteryHud.attackCooldownMultiplier.toFixed(2)}
@@ -14939,6 +14951,25 @@ export default function HuntCanvas({
  * overlays open only after browser effects have loaded the hunt assets. */
 function HuntViewportDialogV79({ children }: { children: ReactNode }) {
   return typeof document === "undefined" ? null : createPortal(children, document.body);
+}
+
+/** Derived from the same evaluation as combat; never advances a cooldown. */
+function CompanionMeleeStatusV27({ id, readiness }: {
+  id: ExpeditionMemberId; readiness: CompanionMeleeReadoutV27;
+}) {
+  if (readiness.reason === 'inactive') return null;
+  const labels = {
+    watching: 'Surveille les environs.',
+    'out-of-reach': 'Cible hors de portée.',
+    'player-in-lane': 'Dégage sa trajectoire pour le laisser frapper.',
+    'ally-in-lane': 'Attend que son équipier dégage la trajectoire.',
+    ready: 'Prêt à frapper.',
+  };
+  const label = readiness.reason === 'recovering'
+    ? `Reprend sa garde · ${readiness.cooldownSeconds.toFixed(1).replace('.', ',')} s`
+    : labels[readiness.reason];
+  return <p data-hunt-companion-melee-status-v27={id} data-melee-reason={readiness.reason}
+    style={{ margin: '4px 0', fontSize: 12 }}>{label}</p>;
 }
 
 function ResourceMeter({
