@@ -1,0 +1,186 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
+import { playShipAcquisitionV161 } from './helpers/ship-receipt-v161.mjs';
+
+const qa=homeworldSceneSsrV78();
+const saves=qa.load('app/game/save.ts');
+const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
+const hull=qa.load('app/game/systems/spaceRouteHullR1C.ts');
+const supplies=qa.load('app/game/systems/spaceHullSupplyR1D.ts');
+const dock=qa.load('app/game/systems/spaceHullDockServiceR1D.ts');
+const docking=qa.load('app/game/systems/clanShipDocking.ts');
+const owner='2026-12-08T11:00:00.000Z';
+const baseline=saves.defaultSave(owner); baseline.profile.rankId='blooded'; baseline.profile.honor=250;
+const earned=playShipAcquisitionV161(qa,baseline);
+const ship=qa.load('app/game/systems/shipReceiptV161.ts').shipReceiptV161(earned).receipt;
+assert.ok(ship?.instanceId,'ship rights must be played through V89');
+const identity={shipId:ship.shipId,instanceId:ship.instanceId};
+function shipDamage(percent=45) {
+  return hull.recordSpaceRouteBattleHullR1C(undefined,{
+    ownerCreatedAt:owner,hullInstanceId:ship.instanceId,shipId:ship.shipId,
+    tripId:'voyage-v159-1',incidentId:'SPACE-E05',hullLeft:percent,
+  });
+}
+function fixture(percent=45,marks=600) {
+  const local=docking.createClanShipDockingState(owner,ship.shipId);
+  const routesState={...routes.createSpaceRoutesV159(owner),tripSequence:1,hullConditionsR1C:shipDamage(percent)};
+  assert.equal(routes.inspectSpaceRoutesV159(routesState,owner).status,'valid');
+  return {...earned,profile:{...earned.profile,clanMarks:marks},
+    clanShipDocking:{...local,status:'aboard',roomId:'hangar'},spaceRoutesV159:routesState};
+}
+function command(save,action) {
+  const result=dock.actSpaceHullDockServiceR1D(save,action);
+  assert.equal(result.accepted,true,result.message);
+  assert.equal(routes.inspectSpaceRoutesV159(result.state,owner).status,'valid');
+  return {...save,spaceRoutesV159:result.state,profile:{...save.profile,clanMarks:result.clanMarks}};
+}
+const quote=n=>({kind:'buy-kit',expectedPurchaseCount:n,expectedPriceMarks:supplies.SPACE_HULL_KIT_PRICE_R1D});
+const kitCount=s=>supplies.hullKitStockR1D(s.spaceRoutesV159.shipHullSuppliesR1D);
+const integrity=s=>routes.spaceHullForPersonalShipV159(s.spaceRoutesV159,
+  {shipId:ship.shipId,instanceId:ship.instanceId})?.integrityPercent;
+const stocks=s=>s.spaceRoutesV159.shipHullSuppliesR1D;
+
+test('SYS-02 R1D — purchase at the actual Clan Ship hangar debits real marks once, no repair on purchase',()=>{
+  let s=fixture();
+  const first=dock.actSpaceHullDockServiceR1D(s,quote(0));
+  assert.equal(first.accepted,true,first.message);
+  assert.equal(first.clanMarks,600-supplies.SPACE_HULL_KIT_PRICE_R1D);
+  assert.equal(first.state.hullConditionsR1C[0].integrityPercent,45);
+  s=command(s,quote(0));
+  assert.equal(kitCount(s),1);
+  assert.equal(stocks(s).purchases[0].source,'clan-ship-hangar');
+  const before=structuredClone(s);
+  assert.equal(dock.actSpaceHullDockServiceR1D(s,quote(0)).accepted,false,'stale quote must not double debit');
+  assert.deepEqual(s,before);
+  assert.equal(s.profile.clanMarks,510);
+});
+
+test('SYS-02 R1D — installation is a separate diagnosed action and uses one unique purchased kit',()=>{
+  let s=command(fixture(),quote(0));
+  assert.equal(dock.actSpaceHullDockServiceR1D(s,{kind:'install-kit'}).accepted,false);
+  s=command(s,{kind:'diagnose-hull'});
+  assert.equal(integrity(s),45);
+  s=command(s,{kind:'install-kit'});
+  assert.equal(integrity(s),70);
+  assert.equal(kitCount(s),0);
+  assert.equal(stocks(s).uses.length,1);
+  assert.equal(stocks(s).uses[0].before,45);
+  assert.equal(stocks(s).uses[0].after,70);
+  assert.equal(stocks(s).uses[0].tripId,null);
+  assert.equal(s.profile.clanMarks,510,'installation does not debit marks a second time');
+  assert.equal(dock.actSpaceHullDockServiceR1D(s,{kind:'install-kit'}).accepted,false);
+});
+
+test('SYS-02 R1D — two-slot locker, quote, currency, room, ownership and suspended dock are enforced',()=>{
+  let s=command(fixture(),quote(0));
+  s=command(s,quote(1));
+  assert.equal(kitCount(s),2);
+  assert.equal(dock.actSpaceHullDockServiceR1D(s,quote(2)).accepted,false);
+  assert.equal(dock.actSpaceHullDockServiceR1D({...s,profile:{...s.profile,clanMarks:0}},quote(2)).accepted,false);
+  assert.equal(dock.actSpaceHullDockServiceR1D(fixture(45,10),quote(0)).accepted,false);
+  assert.equal(dock.actSpaceHullDockServiceR1D({...s,clanShipDocking:{...s.clanShipDocking,roomId:'conseil'}},quote(2)).accepted,false);
+  assert.equal(dock.actSpaceHullDockServiceR1D({...s,clanShipDocking:{...s.clanShipDocking,status:'docked'}},quote(2)).accepted,false);
+  assert.equal(dock.actSpaceHullDockServiceR1D({...s,shipAcquisitionV89:null},quote(2)).accepted,false);
+  assert.equal(dock.actSpaceHullDockServiceR1D(s,{kind:'buy-kit',expectedPurchaseCount:2,expectedPriceMarks:91}).accepted,false);
+});
+
+test('SYS-02 R1D — a purchased kit can be carried on the same V159 hull and installed once on a live route',()=>{
+  let s=command(fixture(23),quote(0));
+  let r=s.spaceRoutesV159;
+  // Travel is engaged from the owner's actual V89 receipt after leaving dock.
+  const context={ownerCreatedAt:owner,ship:{
+    owned:true,shipId:ship.shipId,instanceId:ship.instanceId,
+    source:'recu-chantier-v89',reason:null,docked:false,
+  }};
+  const launched=routes.actSpaceRoutesV159(r,{kind:'engage',routeId:'route-oseris-nivalis'},context);
+  assert.equal(launched.accepted,true,launched.message);
+  r=launched.state;
+  const refused=routes.actSpaceRoutesV159(r,{kind:'install-hull-kit'},context);
+  assert.equal(refused.accepted,false,'a kit may not be installed without inspection');
+  r=routes.actSpaceRoutesV159(r,{kind:'hull-diagnose'},context).state;
+  const installed=routes.actSpaceRoutesV159(r,{kind:'install-hull-kit'},context);
+  assert.equal(installed.accepted,true,installed.message);
+  r=installed.state;
+  assert.equal(r.hullConditionsR1C[0].integrityPercent,48);
+  assert.equal(r.shipHullSuppliesR1D.uses.length,1);
+  assert.equal(r.shipHullSuppliesR1D.uses[0].tripId,'voyage-v159-2');
+  assert.equal(routes.inspectSpaceRoutesV159(r,owner).status,'valid');
+  assert.equal(routes.actSpaceRoutesV159(r,{kind:'install-hull-kit'},context).accepted,false);
+  assert.equal(stocks({...s,spaceRoutesV159:r}).purchases[0].id,
+    stocks(s).purchases[0].id,'the purchased item keeps its identity while travelling');
+});
+
+test('SYS-02 R1D — repairs near 100 are clamped, destroyed hull cannot consume a free resurrection',()=>{
+  let s=command(fixture(94),quote(0));
+  s=command(s,{kind:'diagnose-hull'});
+  s=command(s,{kind:'install-kit'});
+  assert.equal(integrity(s),100);
+  assert.equal(kitCount(s),0);
+  assert.equal(stocks(s).uses[0].after,100);
+  let broken=command(fixture(0),quote(0));
+  assert.equal(dock.actSpaceHullDockServiceR1D(broken,{kind:'diagnose-hull'}).accepted,false);
+  assert.equal(dock.actSpaceHullDockServiceR1D(broken,{kind:'install-kit'}).accepted,false);
+  assert.equal(kitCount(broken),1,'destroyed hull does not consume a kit for fictitious resurrection');
+});
+
+test('SYS-02 R1D — damaged hull and purchased kits survive SaveGame export/import with unchanged marks',()=>{
+  let s=command(fixture(38),quote(0));
+  s=command(s,{kind:'diagnose-hull'});
+  s=command(s,{kind:'install-kit'});
+  const data=saves.exportSave(s);
+  const result=saves.parseSaveImport(data);
+  assert.ok(result.save,result.failure);
+  assert.equal(integrity(result.save),63);
+  assert.deepEqual(result.save.spaceRoutesV159.shipHullSuppliesR1D,stocks(s));
+  assert.equal(result.save.profile.clanMarks,s.profile.clanMarks);
+  const bought=stocks(s).purchases[0].id;
+  assert.equal(result.save.spaceRoutesV159.shipHullSuppliesR1D.uses[0].purchaseId,bought);
+});
+
+test('SYS-02 R1D — malformed, foreign, future and duplicated supply records are refused',()=>{
+  let s=command(fixture(),quote(0));
+  s=command(s,{kind:'diagnose-hull'});
+  s=command(s,{kind:'install-kit'});
+  const bad=[
+    x=>{x.version=2;},
+    x=>{x.ownerCreatedAt='foreign';},
+    x=>{x.hullInstanceId='alien-hull';},
+    x=>{x.purchases[0].id='hull-kit-r1d:other:1';},
+    x=>{x.purchases[0].costMarks=0;},
+    x=>{x.uses[0].after=99;},
+    x=>{x.uses.push({...x.uses[0]});},
+    x=>{x.purchases.push({...x.purchases[0]});},
+    x=>{x.uses[0].tripId='bad trip';},
+  ];
+  for(const mutate of bad){
+    const changed=structuredClone(stocks(s));mutate(changed);
+    assert.equal(supplies.inspectSpaceHullSupplyR1D(changed,owner),null);
+    const forged={...s.spaceRoutesV159,shipHullSuppliesR1D:changed};
+    assert.equal(routes.inspectSpaceRoutesV159(forged,owner).status,'invalid-save');
+  }
+});
+
+test('SYS-02 R1D — UI exists only at the reached hangar and the GameClient commits currency + kit together',()=>{
+  const s=fixture();
+  const html=qa.render('app/game/ShipHullMaintenancePanelR1D.tsx',{
+    save:s,onAction:()=>({accepted:false,message:'QA refusal'}),
+  });
+  assert.match(html,/data-space-hull-maintenance-r1d/);
+  assert.match(html,/data-hull-service-eligible="true"/);
+  assert.match(html,/Acquérir un kit/);
+  assert.match(html,/90 marques/);
+  const missing=qa.render('app/game/ShipHullMaintenancePanelR1D.tsx',{
+    save:{...s,clanShipDocking:{...s.clanShipDocking,roomId:'soins'}},
+    onAction:()=>({accepted:false,message:'QA refusal'}),
+  });
+  assert.match(missing,/data-hull-service-eligible="false"/);
+  assert.doesNotMatch(missing,/data-hull-service-eligible="true"/);
+  const hub=readFileSync('app/game/ClanShipHub.tsx','utf8');
+  const client=readFileSync('app/game/GameClient.tsx','utf8');
+  assert.match(hub,/state.roomId === 'hangar' && !temporarySession/);
+  assert.match(hub,/ShipHullMaintenancePanelR1D/);
+  assert.match(client,/actSpaceHullDockServiceR1D\(current,action\)/);
+  assert.match(client,/spaceRoutesV159:result.state,\s*profile:\{\.\.\.current.profile,clanMarks:result.clanMarks\}/);
+});
