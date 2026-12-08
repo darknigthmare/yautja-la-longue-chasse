@@ -102,6 +102,12 @@ test("editor, quarters and mission all apply plate dyes via shared Wardrobe V21"
   const crew=readFileSync("app/game/CompanionQuartersScene.tsx","utf8");
   const hunt=readFileSync("app/game/HuntCanvas.tsx","utf8");
   assert.match(panel,/data-companion-plate-dyes-v22/);
+  assert.match(panel,/data-acolyte-pose-preview/);
+  assert.match(panel,/RIG_POSES_V22/);
+  for(const pose of ["idle","run","jump","fall","climb","extract"])
+    assert.match(panel,new RegExp('id:"'+pose+'"'));
+  assert.match(panel,/pose=\{rigPose\}/);
+  assert.match(panel,/phase=\{rigPhase\}/);
   assert.match(panel,/data-acolyte-plate-dye/);
   assert.match(panel,/plateColorsV22/);
   assert.match(crew,/companionWardrobeAppearanceV21/);
