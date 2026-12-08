@@ -396,7 +396,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       const beacon = t.distressR1C;
       if (!record(beacon) || !exact(beacon, ['version','hullInstanceId','atLeg']) ||
         beacon.version !== 1 || typeof beacon.hullInstanceId !== 'string' ||
-        !count(beacon.atLeg, Number(t.legsDone)) || beacon.atLeg !== t.legsDone ||
+        !count(beacon.atLeg, Number(t.legsDone)) ||
         !hullConditionsR1C?.some(entry => entry.hullInstanceId === beacon.hullInstanceId &&
           entry.shipId === t.manifest.shipId &&
           entry.integrityPercent <= 15)) return invalid;
