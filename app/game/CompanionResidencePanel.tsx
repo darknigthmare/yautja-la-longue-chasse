@@ -6,7 +6,7 @@ import type { SaveGame } from './types';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
 import CompanionWardrobePanelV21 from './CompanionWardrobePanelV21';
-import { isOriginalYautjaWardrobeEligibleV21, companionWardrobeForV21 } from './systems/companionWardrobeV21';
+import { isOriginalYautjaWardrobeEligibleV21, companionWardrobeAppearanceV21, companionWardrobeForV21 } from './systems/companionWardrobeV21';
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
@@ -365,7 +365,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     </section>}
     {knownYoungBlood && <>
       <figure className={styles.preview} data-known-young-blood-rig={knownYoungBlood.id}>
-        <HunterRigPreview appearance={knownYoungBloodAppearanceV1(knownYoungBlood.id)}
+        <HunterRigPreview appearance={companionWardrobeAppearanceV21(knownYoungBloodAppearanceV1(knownYoungBlood.id),wardrobe)}
           {...knownYoungBloodLoadoutV1(knownYoungBlood.id)}
           size={148} pose="idle" phase={0} speed={0} facing={1} label={knownYoungBlood.name} />
         <figcaption>{knownYoungBlood.discipline} · rig de secours existant ; art unique 1:1 encore à réaliser.</figcaption>
@@ -402,7 +402,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     </section>}
     {rare && <>
       <figure className={styles.preview} data-companion-rare-rig={rare.id}>
-        <HunterRigPreview appearance={rareHuntAppearanceV1(rare.id)} {...rareHuntLoadoutV1(rare.id)}
+        <HunterRigPreview appearance={companionWardrobeAppearanceV21(rareHuntAppearanceV1(rare.id),wardrobe)} {...rareHuntLoadoutV1(rare.id)}
           size={148} pose="idle" phase={0} speed={0} facing={1} label={rare.name} />
         <figcaption>{rare.discipline} · chasse compatible avec le roster existant, art spécifique 1:1 à produire</figcaption>
       </figure>
@@ -458,7 +458,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     </section>}
     {cadet && <>
       <figure className={styles.preview} data-companion-acolyte-rig={cadet.id}>
-        <HunterRigPreview appearance={acolyteAppearanceV1(cadet.id)} {...acolyteLoadoutV1(cadet.id)}
+        <HunterRigPreview appearance={companionWardrobeAppearanceV21(acolyteAppearanceV1(cadet.id),wardrobe)} {...acolyteLoadoutV1(cadet.id)}
           size={148} pose="idle" phase={0} speed={0} facing={1} label={cadet.name} />
         <figcaption>{cadet.discipline} · rig jeune Yautja natif · équipement d’apprentissage</figcaption>
       </figure>
