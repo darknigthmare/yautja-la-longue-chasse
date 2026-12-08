@@ -3017,10 +3017,18 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (fought) return refused(fought);
     const result = actSpaceRoutesV159(current.spaceRoutesV159, action,
       { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current),
-        rescueCrewProof: action.kind === 'rescue-homing' && action.command === 'request-clan'
-          ? spaceRescueCrewProofR1E(current) : null });
+        rescueCrewProof: (action.kind === 'rescue-homing' && action.command === 'request-clan') ||
+          (action.kind === 'rescue-sortie' && action.command === 'reserve')
+          ? spaceRescueCrewProofR1E(current) : null,
+        clanMarks: current.profile.clanMarks });
     if (!result.accepted || !result.changed) return result;
-    if (!persistSocialProgress({ spaceRoutesV159: result.state })) return refused('Route non confirmée dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
+    // R1E-B reserve and clan-marks debit are one save transaction. A refused
+    // write must not show a purchased cutter or silently spend the player's marks.
+    const delta = result.clanMarksAfterRescueR1EB === undefined
+      ? { spaceRoutesV159: result.state }
+      : { spaceRoutesV159: result.state,
+          profile: {...current.profile, clanMarks: result.clanMarksAfterRescueR1EB} };
+    if (!persistSocialProgress(delta)) return refused('Route ou sortie non confirmée dans la sauvegarde : aucun cotre ni débit n’est accordé.');
     return { ...result, state: saveRef.current.spaceRoutesV159 ?? null };
   };
 
