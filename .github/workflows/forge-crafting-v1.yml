@@ -6,8 +6,11 @@ on:
     paths:
       - 'app/game/systems/fieldToolForgeV1.ts'
       - 'app/game/ConservationPanelV112.tsx'
+      - 'app/game/systems/residenceForgeV1.ts'
+      - 'app/game/ResidencePanelV149.tsx'
       - 'app/game/GameClient.tsx'
       - 'tests/field-tool-forge-v1.test.mjs'
+      - 'tests/residence-forge-v1.test.mjs'
       - 'tests/harvest-inventory-v112.test.mjs'
       - 'tests/trophy-usages-v147.test.mjs'
       - '.github/workflows/forge-crafting-v1.yml'
@@ -16,8 +19,11 @@ on:
     paths:
       - 'app/game/systems/fieldToolForgeV1.ts'
       - 'app/game/ConservationPanelV112.tsx'
+      - 'app/game/systems/residenceForgeV1.ts'
+      - 'app/game/ResidencePanelV149.tsx'
       - 'app/game/GameClient.tsx'
       - 'tests/field-tool-forge-v1.test.mjs'
+      - 'tests/residence-forge-v1.test.mjs'
       - '.github/workflows/forge-crafting-v1.yml'
   workflow_dispatch:
 
@@ -69,6 +75,7 @@ jobs:
         run: >-
           node --experimental-strip-types --test --test-concurrency=1
           tests/field-tool-forge-v1.test.mjs
+          tests/residence-forge-v1.test.mjs
           tests/trophy-usages-v147.test.mjs
           tests/harvest-inventory-v112.test.mjs
           tests/mobility-forge-cooling-v1.test.mjs
@@ -76,7 +83,9 @@ jobs:
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/fieldToolForgeV1.ts
+          app/game/systems/residenceForgeV1.ts
           app/game/ConservationPanelV112.tsx
+          app/game/ResidencePanelV149.tsx
 
   repository-typecheck:
     runs-on: ubuntu-24.04
