@@ -91,9 +91,23 @@ test("actual 12k-line HuntCanvas preloads per-hunter assets once and preserves b
   assert.match(runtime,/assets\.hunterWristblades\.blades/);
   assert.match(runtime,/"armFrontLower"/);
   assert.match(preview,/gauntletRigSpriteV139\(rigGauntletId, "base", livery\)/);
-  const i=game.indexOf('<HuntCanvas');
-  assert.ok(i>0);
-  assert.match(game.slice(i,i+1200),/gauntletVariantId=\{huntResumePayload\?\.gauntletVariantId \?\? hunterGauntlet\.equippedId\}/);
+  // Inspect the complete JSX element; unrelated props must not truncate the
+  // frozen mission identity at an arbitrary source-character boundary.
+  const gameTree=ts.createSourceFile("GameClient.tsx",game,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
+  const huntElements=[];
+  const collectHunts=node=>{
+    if((ts.isJsxSelfClosingElement(node)||ts.isJsxOpeningElement(node))&&
+      ts.isIdentifier(node.tagName)&&node.tagName.text==="HuntCanvas")huntElements.push(node);
+    ts.forEachChild(node,collectHunts);
+  };
+  collectHunts(gameTree);
+  assert.equal(huntElements.length,1);
+  const identities=huntElements[0].attributes.properties.filter(prop=>
+    ts.isJsxAttribute(prop)&&prop.name.getText(gameTree)==="gauntletVariantId");
+  assert.equal(identities.length,1);
+  assert.ok(identities[0].initializer&&ts.isJsxExpression(identities[0].initializer));
+  assert.equal(identities[0].initializer.expression?.getText(gameTree),
+    "huntResumePayload?.gauntletVariantId ?? hunterGauntlet.equippedId");
   assert.equal((runtime.match(/loadGauntletRigPartV141\(/g)||[]).length,1);
   assert.ok(!read("app/game/systems/gauntletMissionVisualV141.ts").includes("damage"));
   assert.ok(!read("app/game/systems/gauntletMissionVisualV141.ts").includes("advanceWarTurnV85"));

@@ -201,6 +201,8 @@ Ces huit suites représentent **95 tests**. Le moteur historique V66 possède en
 
 **Résultats constatés : 95/95 et 11/11 réussis, aucun test ignoré.** Après la dernière correction des appuis rapprochés, les 23 tests de rendu V2 et de routage ont été exécutés à nouveau avec succès. Le contrôle TypeScript strict ciblé et le lint des fichiers concernés hors monolithe `GameClient.tsx` ont réussi; ses branches de rendu et de reprise sont exécutées par la suite de routage.
 
+La revue des contrôles distants a ensuite adapté deux contrats de tests des gantelets. V133 évalue désormais l'attribut réel du rig pour vérifier à la fois l'identité choisie, son repli et l'absence de gantelet imposée par une sortie à mains nues. V141 inspecte la propriété du vrai élément JSX sans la tronquer à 1 200 caractères. Les deux suites regroupent **9 tests supplémentaires réussis**, avec lint réussi. Aucun comportement du jeu n'a été changé pour satisfaire ces assertions.
+
 ```sh
 node --experimental-strip-types --test --test-concurrency=1 \
   tests/reserve-hunt-v1.test.mjs \
@@ -240,4 +242,8 @@ Le scénario fait suivre un acolyte et un chien réellement inscrits dans la fix
 
 Les vues isométrique, latérale, en profondeur et mobile ont également été ouvertes pour inspection visuelle. Les preuves sont des captures du renderer exécuté, sans retouche ni maquette substituée.
 
-La fixture n'est jamais importée par le jeu. Elle ne constitue pas un parcours du `GameClient` de production complet, ni un essai sur une manette physique. Le typage strict des composants et de leurs imports transitifs, le lint ciblé et les tests de routage complètent cette recette. Le build complet et la publication Vercel restent des contrôles séparés; la limite mémoire déjà constatée sur le monolithe ne devient pas une attestation de réussite globale.
+La fixture n'est jamais importée par le jeu. Elle ne constitue pas un parcours du `GameClient` de production complet, ni un essai sur une manette physique. Le typage strict des composants et de leurs imports transitifs, le lint ciblé et les tests de routage complètent cette recette.
+
+**Le typecheck global distant a également réussi** : l'étape « Full TypeScript graph, including GameClient, save and live scenarios » du [workflow V136 sur le commit `0067170`](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48095169118/job/147579188564) exécute `npm run typecheck`, donc `tsc --noEmit`, avec succès. Ce résultat porte sur les mêmes sources de production que les captures conservées. Les corrections suivantes ne modifient que les tests V133/V141 et ce document.
+
+Le build de production de ce run a été ignoré après l'échec du vieux test V141, désormais corrigé. Sa réussite et celle de toute la chaîne de déploiement ne sont donc pas déduites du typecheck global. Le profilage sur matériel cible, le parcours complet de l'application et la validation artistique restent à effectuer.
