@@ -32,6 +32,7 @@ export default function CompanionWardrobePanelV21({
   canCommit:boolean; onApply(style:CompanionWardrobeStyleV21):void; onNavigate():void;
 }) {
   const [open,setOpen]=useState(false);
+  const [unmaskedPreview,setUnmaskedPreview]=useState(false);
   const [pending,setPending]=useState<CompanionWardrobeStyleV21 | null>(null);
   const original=companionWardrobeBaseV21(appearance);
   const retained=saved??original;
@@ -48,10 +49,16 @@ export default function CompanionWardrobePanelV21({
         dreadlocks, leurs pigments, la teinte de l’armure et la couleur du laser.
         Le masque, les armes, le gabarit biologique, l’ADN, le rang et les statistiques restent inchangés.
         Les personnages historiques gardent leur apparence originale.</p>
+      <label className={styles.maskSwitch}>
+        <input type="checkbox" checked={unmaskedPreview}
+          onChange={event=>setUnmaskedPreview(event.target.checked)}
+          data-acolyte-face-preview={id}/>
+        Examiner le visage original sans biomask (aperçu seulement, masque équipé inchangé)
+      </label>
       <div className={styles.previews} aria-label="Aperçu de la tenue en deux directions">
-        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose="idle" phase={0} speed={0}
+        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose="idle" phase={0} speed={0} maskWorn={!unmaskedPreview}
           facing={1} label={name}/><figcaption>Vue vers la droite</figcaption></figure>
-        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose="idle" phase={0} speed={0}
+        <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose="idle" phase={0} speed={0} maskWorn={!unmaskedPreview}
           facing={-1} label={name}/><figcaption>Vue vers la gauche</figcaption></figure>
       </div>
       <div className={styles.presets} role="group" aria-label="Ensembles du clan">
