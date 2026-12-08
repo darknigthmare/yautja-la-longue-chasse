@@ -101,6 +101,7 @@ test('a genuine completed run produces only ONE recovered part and NO new chassi
  assert.equal(finished.state.wreckSalvageV22.siteId,v22.WRECK_SALVAGE_V22.siteId);
  assert.equal(finished.state.wreckSalvageV22.runId,ongoing.mobilityV1.active.id);
  assert.equal(finished.state.wreckSalvageV22.cargoKg,25);
+ assert.equal(finished.state.wreckSalvageV22.recoveredRevision,finished.state.revision);
  assert.equal(finished.state.wreckSalvageV22.installation,undefined);
  assert.equal(ledger.inspectMobilityLedger(finished.state,OWNER).status,'valid');
  assert.equal(JSON.stringify(save),old,'never modify older save during recovery');
@@ -214,7 +215,10 @@ test('V22 schema rejects forged salvage receipts, invalid modules, and future ve
   s=>s.wreckSalvageV22.version=99,
   s=>s.wreckSalvageV22.siteId='free-car',
   s=>s.wreckSalvageV22.runId=999,
+  s=>s.wreckSalvageV22.recoveredRevision=0,
   s=>s.wreckSalvageV22.cargoKg=0,
+  s=>s.lastReport.result='recovered',
+  s=>s.lastReport.ticks=0,
   s=>s.wreckSalvageV22.ticks=0,
   s=>s.wreckSalvageV22.finalCondition=12,
   s=>s.wreckSalvageV22.extra='free armor',
@@ -230,6 +234,7 @@ test('V22 schema rejects forged salvage receipts, invalid modules, and future ve
   s=>s.wreckSalvageV22.installation.paidMarks=0,
   s=>s.wreckSalvageV22.installation.previousLevel=3,
   s=>s.wreckSalvageV22.installation.newLevel=0,
+  s=>s.wreckSalvageV22.installation.installedRevision=s.wreckSalvageV22.recoveredRevision,
   s=>s.wreckSalvageV22.installation.module='drive',
   s=>s.owned[0].upgrades.armor=0,
  ]) {
