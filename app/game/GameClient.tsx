@@ -232,7 +232,7 @@ import {
 import { PIT_FIRST_EDITION_FIGHTER_IDS } from "./systems/pitFirstEdition";
 import { normalizePitHonorRouteV1, type PitHonorRouteRequestV1 } from "./systems/pitHonorGalleryV1";
 import V6AtlasSprite from "./V6AtlasSprite";
-import { repaintShip, shipPaintFor, shipPaintMatches, type ShipPaint } from "./systems/shipAppearance";
+import { repaintShip, repaintOwnedHullV15, shipPaintForHullV15, shipPaintMatches, type ShipPaint } from "./systems/shipAppearance";
 import { actAtPlayerAnchorage, hasPlayerAnchorageRank, openPlayerAnchorage, type AnchorageAction } from "./systems/playerAnchorage";
 import {
   DEFAULT_SHIP_ID,
@@ -2830,11 +2830,18 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
         activeHuntSessionRef.current || resumableHunt || current.planetArrival) return false;
     const fleet = loadShipProgression(current);
-    if (fleet.selectedShipId !== shipId || !shipPaintMatches(shipPaintFor(current.shipAppearance, shipId), expected)) {
+    const owned = shipReceiptV161(current).receipt;
+    const instanceId = owned?.shipId === shipId ? owned.instanceId : null;
+    if (fleet.selectedShipId !== shipId ||
+        !shipPaintMatches(shipPaintForHullV15(current.shipAppearance, shipId, instanceId), expected)) {
       setToast("La coque ou sa livrée a changé. Rouvre le hangar pour actualiser l’aperçu.");
       return false;
     }
-    const shipAppearance = repaintShip(current.shipAppearance, shipId, draft);
+    // A real chantier receipt scopes its cosmetic to the physical hull.
+    // Preview/model palettes remain V1 until that hull has truly been acquired.
+    const shipAppearance = instanceId
+      ? repaintOwnedHullV15(current.shipAppearance, shipId, instanceId, draft)
+      : repaintShip(current.shipAppearance, shipId, draft);
     if (!shipAppearance || !persistSocialProgress({ shipAppearance })) return false;
     setToast("Livrée enregistrée pour cette coque.");
     return true;
@@ -6631,7 +6638,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               <ShipInterior25D
                 appearance={save.appearance}
                 loadout={save.loadout}
-                activeShipPaint={shipPaintFor(save.shipAppearance, selectedShipId)}
+                activeShipPaint={shipPaintForHullV15(save.shipAppearance, selectedShipId,
+                  shipReceiptV161(save).receipt?.shipId === selectedShipId
+                    ? shipReceiptV161(save).receipt?.instanceId : null)}
                 cradleReturn={{ save, selectedShipId, onAction: commitCradleReturn }}
                 trophyDisplays={deckTrophyDisplays}
                 trophyHallSlots={mobilityTrophyHallSlots(save.mobilityV1)}
@@ -6779,7 +6788,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               !!save.spaceRoutesV159?.spaceHuntsV4?.active}
             missionProgress={save.missionProgress}
             selectedShipId={selectedShipId}
-            shipHullPaint={shipPaintFor(save.shipAppearance, selectedShipId).hull}
+            shipHullPaint={shipPaintForHullV15(save.shipAppearance, selectedShipId,
+                  shipReceiptV161(save).receipt?.shipId === selectedShipId
+                    ? shipReceiptV161(save).receipt?.instanceId : null).hull}
             controlBindings={save.settings.controlBindings}
             initialState={galaxyNavigationState}
             onStateChange={setGalaxyNavigationState}
