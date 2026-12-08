@@ -340,6 +340,8 @@ import { companionWardrobeAppearanceV21, companionWardrobeForV21,
 import { companionMasteryCombatV22, companionMasterySnapshotV22, isCompanionMasteryEligibleV22,
   type CompanionMasteryCombatV22, type CompanionMasteryRecordV22,
   type CompanionMasterySnapshotV22 } from "./systems/companionMasteryV22";
+import { cadetTrainingDoctrineV23, isCadetDrillV23,
+  type CadetTrainingRecordV23, type CadetDrillSpecialtyV23 } from "./systems/companionTrainingV23";
 import {
   aidHuntCompanion, beginHuntCompanionBoarding, canAidHuntCompanion, cloneHuntInsertion,
   completeHuntCompanionBoarding, createHuntInsertion, huntInsertionLineOfSight, huntInsertionOutcome, huntInsertionPatrols,
@@ -411,6 +413,7 @@ interface HuntCanvasProps {
   companionWardrobesV21?: readonly CompanionWardrobeRecordV21[];
   /** Save-verified earned skill snapshots, also frozen for a resumed hunt. */
   companionMasteryV22?: readonly CompanionMasteryRecordV22[];
+  companionTrainingV23?: readonly CadetTrainingRecordV23[];
   loadout: Loadout;
   inventory: PlayerInventory;
   difficulty: DifficultyId;
@@ -2093,11 +2096,12 @@ function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCo
 
 function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number,
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
-  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>): void {
+  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
+  trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>): void {
   if (!state.insertion || state.paused || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished') return;
   const strikes = stepHuntCompanions(state.insertion, { delta, elapsed: state.elapsed, world: state.world,
     player: state.player, enemies: state.enemies, extracting: state.phase === 'extraction',
-    loyaltyPledgedIds, masteryCombatV22,
+    loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23,
     enemyBrains: state.aiBrains,
     covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)),
     boardingProgress: state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x).boardingProgress : 0 });
@@ -12410,6 +12414,7 @@ function stepGame(
   finish: (result: MissionResult) => void,
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
   masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
+  trainingDoctrineV23?: Readonly<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>,
 ): void {
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
@@ -12488,7 +12493,7 @@ function stepGame(
   );
   if (state.paused) return;
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
-  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, masteryCombatV22);
+  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, masteryCombatV22, trainingDoctrineV23);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
@@ -12584,6 +12589,7 @@ export default function HuntCanvas({
   loyaltyPledgedIds,
   companionWardrobesV21,
   companionMasteryV22,
+  companionTrainingV23,
   loadout,
   inventory,
   difficulty,
@@ -12649,6 +12655,15 @@ export default function HuntCanvas({
         snapshots[record.id] = companionMasterySnapshotV22(record.id, record);
     }
     return snapshots;
+  });
+  const [frozenCadetDoctrineV23] = useState<Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>>>(() => {
+    const known: Partial<Record<ExpeditionMemberId, CadetDrillSpecialtyV23>> = {};
+    for (const record of companionTrainingV23 ?? []) {
+      if (!isCadetDrillV23(record.id)) continue;
+      const doctrine = cadetTrainingDoctrineV23(record);
+      if (doctrine) known[record.id] = doctrine;
+    }
+    return known;
   });
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
@@ -13877,6 +13892,7 @@ export default function HuntCanvas({
           },
           frozenLoyaltyPledges,
           frozenMasteryCombatV22,
+          frozenCadetDoctrineV23,
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         for (const sound of game.soundEvents.splice(0)) {
@@ -13984,6 +14000,7 @@ export default function HuntCanvas({
     frozenHound,
     frozenCompanionWardrobesV21,
     frozenMasteryCombatV22,
+    frozenCadetDoctrineV23,
     frozenHeavyWear,
     frozenCustomLevel,
     hardcoreHunt,
@@ -14101,6 +14118,7 @@ export default function HuntCanvas({
     <div role="group" aria-label="Ordres de la triade" data-hunt-trio="true" style={{ display: 'grid', gap: 12, margin: '12px 0' }}>
       {ui.insertion.members.map(member => {
         const definition = expeditionMember(member.id)!;
+        const cadetDoctrine = isCadetDrillV23(member.id) ? frozenCadetDoctrineV23[member.id] : null;
         const masteryHud = isCompanionMasteryEligibleV22(member.id)
           ? frozenMasteryLevelsV22[member.id] ?? companionMasterySnapshotV22(member.id, null) : null;
         const unavailable = !assetsReady || missionOpeningOpen || ui.phase === 'dead' || ui.phase === 'finished' ||
@@ -14116,6 +14134,9 @@ export default function HuntCanvas({
           {masteryHud && <p data-hunt-companion-mastery-v22={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
             Maîtrise niveau {masteryHud.level}/50 · {masteryHud.xp} XP · +{masteryHud.damageBonus} frappe ·
             cadence ×{masteryHud.attackCooldownMultiplier.toFixed(2)}
+          </p>}
+          {cadetDoctrine && <p data-hunt-cadet-doctrine-v23={member.id} style={{ margin:'4px 0',fontSize:12 }}>
+            Entraînement validé · {cadetDoctrine === 'tracking' ? 'Piste : suivi accéléré' : 'Garde : interception de couloir'}
           </p>}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 7 }}>
             <button type="button" style={styles.secondaryButton} disabled={unavailable || member.status !== 'active'}
