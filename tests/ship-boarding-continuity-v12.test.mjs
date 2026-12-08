@@ -174,3 +174,52 @@ test("corrupt vitals are refused without altering source-of-truth ship property"
   assert.equal(clean.healthRatio,undefined);
   assert.equal(clean.staminaRatio,undefined);
 });
+
+
+test("energy and wrist cloak are also inherited from combat, with no free battery reset",()=>{
+  const snap=continuity.snapshotBoardingTerrainV12(captured,{
+    healthRatio:.27,staminaRatio:.46,energyRatio:.09,cloaked:true,
+  });
+  assert.equal(snap.energyRatio,.09);
+  assert.equal(snap.cloaked,true);
+  const state=continuity.boardingTerrainContinuityV12(plan,primitives,"intact",snap);
+  assert.equal(state.hunterEnergyPercent,9);
+  assert.equal(state.hunterCloaked,true);
+  const started=escape.createShipEscapeV9(plan,"furtif","intact",primitives,snap);
+  assert.equal(started.health,27);
+  assert.equal(started.stamina,46);
+  assert.equal(started.cloakChargeV14,9);
+  assert.equal(started.cloakedV14,true,
+    "a cloak already active with 9% energy remains active until its cell drains");
+  const noSnapshot=escape.createShipEscapeV9(plan,"furtif","intact");
+  assert.equal(noSnapshot.cloakChargeV14,100,
+    "legacy V9 games without an energy snapshot keep their original fallback");
+  assert.equal(noSnapshot.cloakedV14,false);
+  const hunter=fs.readFileSync("app/game/HuntCanvas.tsx","utf8");
+  assert.match(hunter,/energyRatio:game\.player\.maxEnergy>0/);
+  assert.match(hunter,/cloaked:game\.player\.cloaked/);
+  const panel=fs.readFileSync("app/game/ShipBoardingV1.tsx","utf8");
+  assert.match(panel,/nativeExit\.hunterEnergyPercent/);
+  assert.match(panel,/nativeExit\.hunterCloaked/);
+});
+
+test("fake energy ratios and nonboolean cloak state are rejected at the scene boundary",()=>{
+  for(const fake of [
+    {energyRatio:1.2,cloaked:true},
+    {energyRatio:-.3,cloaked:false},
+    {energyRatio:Infinity,cloaked:true},
+    {energyRatio:.5,cloaked:"yes"},
+  ]){
+    const read=continuity.boardingTerrainContinuityV12(plan,primitives,"intact",{
+      openedAt:captured,...fake,
+    });
+    assert.equal(read.hunterEnergyPercent,100);
+    assert.equal(read.hunterCloaked,false);
+    assert.deepEqual(read.openedGateIds,[]);
+  }
+  const dirty=continuity.snapshotBoardingTerrainV12({},{
+    healthRatio:1,staminaRatio:1,energyRatio:NaN,cloaked:true,
+  });
+  assert.equal(dirty.energyRatio,undefined);
+  assert.equal(dirty.cloaked,true);
+});
