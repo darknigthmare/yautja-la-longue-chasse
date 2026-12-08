@@ -536,9 +536,9 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
       if (candidate.completed.some(receipt =>
         !proofBelongsToCadet(receipt.proof) || receipt.completedRevision > raw.revision) ||
         candidate.active && (!proofBelongsToCadet(candidate.active.proof) ||
-          candidate.active.site === 'clan'
+          (candidate.active.site === 'clan'
             ? candidate.active.shipId !== 'avp-predator-mothership'
-            : !isShipId(candidate.active.shipId))) return invalid;
+            : !isShipId(candidate.active.shipId)))) return invalid;
       trainingV23.push(JSON.parse(JSON.stringify(candidate)) as CadetTrainingRecordV23);
     }
   }
