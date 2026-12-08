@@ -38,6 +38,18 @@ Les **15 voies d'acquisition** déjà documentées dans la bible économique V4 
 
 Le menu `CompanionWardrobePanelV21` autorise activation/retrait de la teinture et aperçu des **deux directions**. Un contrôleur permet d'inspecter **six postures natives** (`idle/run/jump/fall/climb/extract`) et leur **phase de mouvement** pour détecter les décalages de pivot sans prétendre certifier un nouvel art 1:1. Les quatre ensembles précomposés conservent les colorations individuelles déjà sélectionnées ; seule la commande explicite de retour à l'origine les réinitialise. Une teinture désactivée révèle la couleur **native du personnage**, sans couleur artificielle supplémentaire. La fiche de la V21 possède déjà huit styles de dreads, trois couleurs de dreads, trois métaux généraux, cinq lasers, quatre préréglages et l'aperçu du visage sans biomask : **V22 complète cette base sans créer une autre interface concurrente**.
 
+## 2.1. Complément V23 — 24 zones de couleur et huit finitions d'origine
+
+Le moteur V146 définit **trois zones graphiques pour chacune des huit pièces** : `primary` (plaques), `secondary` (sangles/pagne), `accent` (rivets et gravures). Les huit zones primaires déjà livrées en V22 restent intactes. Le module [`companionArmorDetailsV23.ts`](../../app/game/systems/companionArmorDetailsV23.ts) ajoute les **seize réglages secondaires/accent**, ainsi qu'une sélection de finition `matte` / `polished` **pour la plaque physiquement déjà rendue**. Les deux couleurs et la finition sont **indépendantes** par pièce.
+
+**Affichage physique :** [l'éditeur](../../app/game/CompanionWardrobePanelV21.tsx) possède un panneau avancé repliable avec huit blocs, chacun avec ses deux interrupteurs de couleur et son sélecteur de finition. Chaque changement est visible dans les vues gauche et droite du personnage et dans l'aperçu des six poses animées. Les ensembles de clan prédéfinis conservent les colorations de chaque pièce ; seules les commandes explicites de retour à l'origine les retirent.
+
+**Persistance :** le champ optionnel `plateDetailsV23` est enregistré **dans le même `companionResidence.wardrobesV21[].style`**, sans nouveau propriétaire de sauvegarde. Les vieux records à quatre champs ou en V22 (`plateColorsV22`) restent valides et conservent leurs couleurs d'origine. Le vrai rendu applique d'abord la couleur `primary` V22 puis `secondary`, `accent` et la finition V23 sur les mêmes ID de pièces, sans fabriquer de nouveaux sprites.
+
+**Règles de source :** `bone` et `gold` existent bien parmi les finitions du joueur en V148, mais leur droit dépend de trophées ou de rang. V23 **n'en permet pas la sélection** avant de créer un système de preuves individuellement lié à l'Acolyte. Les armes, biomasks, peau, marques, visages, cicatrices et parties d'ADN restent protégés contre la triche par des noms de clés. La finition d'origine déjà portée par le modèle, même cérémonielle, n'est pas effacée lorsque le joueur laisse ce champ vide : la V23 n'en devient jamais propriétaire.
+
+**QA :** [`tests/companion-armor-details-v23.test.mjs`](../../tests/companion-armor-details-v23.test.mjs) couvre les 8×3 canaux, le rejet des valeurs non autorisées, les finitions non gagnées, les contrôles du panneau et la persistance V21/V22/V23. Les tests de [`companion-residence.test.mjs`](../../tests/companion-residence.test.mjs) couvrent aussi deux alliés réellement recrutés ayant des peintures/finitions différentes, la sauvegarde et l'anti-écrasement concurrent.
+
 ## 3. Sauvegardes, sécurité et concurrence
 
 - Ancien format de tenue avec **quatre champs seulement** : toujours accepté, ne fabrique aucune `piecesV146`.
