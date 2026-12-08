@@ -13,6 +13,8 @@ import {
   type ExpeditionMemberId, type PlanetInsertionPlan,
 } from "./planetInsertion";
 import { historicalFilmFateV1, galacticChronologyV1 } from "./galacticChronologyV1";
+import { COOPERATION_MASTERIES_V23 } from "./companionCooperationMathV23";
+export { COOPERATION_MASTERIES_V23 } from "./companionCooperationMathV23";
 
 /**
  * V23: existing *accepted*, physically recorded loyalty experience becomes
@@ -22,12 +24,6 @@ import { historicalFilmFateV1, galacticChronologyV1 } from "./galacticChronology
  * The V1 pledge strike bonus (+2) is deliberately kept separate.
  * No maximum health, attack cooldown, checkpoint format or roster stat changes.
  */
-export const COOPERATION_MASTERIES_V23 = [
-  { chapters: 2, minimumXp: 375, bonusDamage: 1 },
-  { chapters: 4, minimumXp: 900, bonusDamage: 2 },
-  { chapters: 6, minimumXp: 1500, bonusDamage: 3 },
-] as const;
-
 export interface CompanionMasteryV23 {
   id: ExpeditionMemberId;
   confirmedChapters: number;
@@ -104,8 +100,3 @@ export function companionCooperationForHuntV23(
   return profiles;
 }
 
-/** Never trust arbitrary scene inputs as combat multipliers. */
-export function normalizeCooperationBonusV23(raw: unknown): number {
-  return typeof raw === "number" && Number.isInteger(raw) &&
-    raw >= 0 && raw <= COOPERATION_MASTERIES_V23.at(-1)!.bonusDamage ? raw : 0;
-}
