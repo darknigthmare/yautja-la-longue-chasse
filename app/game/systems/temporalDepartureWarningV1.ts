@@ -4,6 +4,7 @@ import { galacticChronologyV1, GALACTIC_CHRONOLOGY_STAGES_V1,
 import { inspectCompanionResidence } from "./companionResidence";
 import { inspectExpeditionRoster } from "./planetInsertion";
 import { companionLoyaltyContractV1, LOYALTY_CHAPTERS_COUNT_V1 } from "./companionLoyaltyContractsV1";
+import { historicalFarewellScriptV1 } from "./historicalFarewellsV1";
 
 /** No rank is intrinsically a time jump. Check the real old/new dates; this
  * helper also works for a future rank or mission action whose SAVE projection
@@ -41,6 +42,7 @@ export interface TemporalCompanionLossV1 {
   /** Read-only personal quest preview, never a grant of XP or a quest receipt. */
   loyaltyCompleted:number; loyaltyTotal:number; loyaltyPendingDebrief:boolean;
   loyaltyNextMission:string|null;
+  farewellCompleted:number; farewellTotal:number;
 }
 export interface TemporalDepartureWarningV1 {
   owner:string; beforeYear:number; afterYear:number;
@@ -78,6 +80,8 @@ export function temporalDepartureWarningV1(save:Pick<SaveGame,
       member.refit!==null||member.deployment!==null);
     const alreadyLeft=member?.relation==="suspended"&&!member.assignment&&!member.installation&&!deployed;
     const arc=residence.state?.loyalty?.find(entry=>entry.id===fate.id);
+    const farewell=residence.state?.historicalFarewellsV1?.find(entry=>entry.id===fate.id);
+    const farewellScript=historicalFarewellScriptV1(fate.id);
     const quest=companionLoyaltyContractV1(fate.id);
     const nextChapter=quest?.chapters[arc?.chapterIndex??0];
     const personal={
@@ -89,6 +93,8 @@ export function temporalDepartureWarningV1(save:Pick<SaveGame,
       loyaltyTotal:quest?LOYALTY_CHAPTERS_COUNT_V1:0,
       loyaltyPendingDebrief:arc?.status==="awaiting-debrief",
       loyaltyNextMission:nextChapter?.missionId??null,
+      farewellCompleted:farewell?.choiceIds.length??0,
+      farewellTotal:farewellScript?.steps.length??0,
     };
     if((current||deployed)&&!alreadyLeft)affected.push({...personal,stage:"companion"});
     else if(contact?.stage==="accepted")contacts.push({...personal,stage:"accepted-contact"});
