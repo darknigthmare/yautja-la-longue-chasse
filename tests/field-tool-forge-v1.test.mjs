@@ -45,6 +45,9 @@ test("recipe uses native trophy-exchange materials and native 5-to-4 tool wear",
   assert.equal(api.forge.FIELD_TOOL_FORGE_V1.baseWear,5);
   assert.equal(api.forge.FIELD_TOOL_FORGE_V1.reinforcedWear,4);
   assert.equal(api.forge.FIELD_TOOL_FORGE_V1.materialUnits,2);
+  assert.equal(api.forge.FIELD_TOOL_FORGE_V1.tier,2);
+  assert.equal(api.forge.FIELD_TOOL_FORGE_V1.recommendedLevel,11);
+  assert.equal(api.forge.FIELD_TOOL_FORGE_V1.levelSource,"proposal");
   assert.deepEqual([...api.forge.FIELD_TOOL_FORGE_V1.allowedClanIds],["CL7","CL15"]);
   assert.equal(api.harvest.fieldToolWearPerUseV112(false),5);
   assert.equal(api.harvest.fieldToolWearPerUseV112(true),4);
