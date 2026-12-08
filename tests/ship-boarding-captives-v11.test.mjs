@@ -99,3 +99,15 @@ test("V11 rescue still requires the real LOWER-deck hatch after taking a ladder"
     "elevated hostage is never rescued through another deck's exit");
   assert.equal(next.health,60);
 });
+
+
+test("V11 the HUD reports a direct observed ladder but never invents an escape route",()=>{
+  assert.equal(m.boardingCaptiveRouteHintV11(captive(),hunter(),world()),
+    "direct-ladder");
+  assert.equal(m.boardingCaptiveRouteHintV11(captive(),hunter(),{
+    ...world(),climbables:[],
+  }),"no-direct-ladder");
+  assert.equal(m.boardingCaptiveRouteHintV11(captive(),{
+    ...hunter(),y:504,
+  },world()),"same-deck");
+});
