@@ -100,7 +100,7 @@ test('a stale briefing restored aboard the clan routes back to its actual hub wi
   }
 });
 
-test('an ordinary free-flight briefing routes a reserve patient toward the clan through the personal deck, even without marks', () => {
+test('an ordinary free-flight briefing routes a reserve patient to the actual clan docking controls, even without marks', () => {
   for (const availability of ['missing', 'recovering']) {
     const session = careSessionV28({ availability, screen: 'briefing', balance: 0, dockingStatus: 'free-flight' });
     const before = structuredClone(session.bindings.saveRef.current), bytes = [...session.data];
@@ -112,7 +112,7 @@ test('an ordinary free-flight briefing routes a reserve patient toward the clan 
       active: false, site: 'personal', observation: null }, 'karhek');
     assert.equal(offer.location.site, 'clan');
     session.callbacks().visitCompanionCareV28('karhek', availability);
-    assert.deepEqual(session.destinations, ['deck']);
+    assert.deepEqual(session.destinations, ['clan-ship']);
     assert.match(session.messages.at(-1), availability === 'missing' ? /quai.*Clan Ship.*60 marques/ : /infirmerie.*Clan Ship.*20 marques/);
     assert.deepEqual(session.bindings.saveRef.current, before);
     assert.deepEqual([...session.data], bytes, 'navigation cannot perform an approach, dock, payment or medical change');

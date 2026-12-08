@@ -1,5 +1,14 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V29 — Préparation du départ depuis le briefing
+
+- **[Parcours, compatibilité et recette V29](preparation-depart-compagnons-v29.md)** : corrige l’impasse des résidents soignés puis mis en réserve, auxquels le briefing proposait des commandes legacy refusées ou aucune étape pour préparer leur quartier.
+- **[Projection commune](../../app/game/systems/companionDepartureV29.ts)** : lit les vrais droits d’embarquement, le recrutement, les soins, les accords, les quartiers et la coque. Préserve les anciennes triades et l’inscription d’une alcôve déjà payée ; aucun nouveau registre ni paiement implicite.
+- **[Briefing](../../app/game/InsertionPlanPanel.tsx)**, **[fiche](../../app/game/CompanionResidencePanel.tsx)** et **[session](../../app/game/GameClient.tsx)** : même motif et prochaine étape ; navigation vers les véritables contrôles du Clan Ship pour approcher, amarrer, embarquer, annuler ou désamarrer avant de changer de coque. Les transactions restent soumises aux gardes de session et au writer confirmé.
+- **[11 cas de projection](../../tests/companion-departure-v29.test.mjs)**, **[8 cas de composants](../../tests/companion-departure-view-v29.test.mjs)** et **[11 cas de session](../../tests/companion-departure-session-v29.test.mjs)** : 30 cas nouveaux ; avec le socle V28, **242 tests réussis dans 17 suites**, aucun échec ni test ignoré. Les 20 tests de session ont été rejoués après le raccord des véritables commandes d’amarrage. Typegen, typage strict et lint réussis ; contrôles distants à lire sur le SHA publié.
+- **[Recette QA reproductible](../../scripts/qa-companion-departure-v29.mjs)** : exports synthétiques préparés avec les réducteurs, le writer et le parseur natifs. Le menu déployé V28 a été inspecté, mais le navigateur a planté pendant la tentative d’import ; le parcours jusqu’au réaménagement puis au briefing reste **non validé en navigateur**.
+- **Intégration :** PR #285 maintenue en brouillon. Les travaux de #269 et #279 restent à réconcilier ; cette tranche ne les déclare pas intégrés.
+
 ## V28 — Soins et rapatriement aux postes de bord
 
 - **[Parcours, sauvegarde et recette V28](soins-rapatriement-compagnons-v28.md)** : les soins proposés depuis la fiche d'un blessé sont désormais confirmés au poste médical de son véritable navire. Le briefing indique le service à rejoindre ; le paiement exige sa présence physique.

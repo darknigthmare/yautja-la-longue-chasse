@@ -5,12 +5,15 @@ import { createRequire } from 'node:module';
 import { build } from 'esbuild';
 import ts from 'typescript';
 
-// Execute the four actual GameSession callbacks with their actual imported
+// Execute the actual GameSession companion callbacks with their actual imported
 // reducers and save writer. Only React callback registration, session state and
 // storage I/O are supplied by the harness. This is not a browser or hydration test.
 const root = process.cwd(), filename = path.join(root, 'app/game/GameClient.tsx');
 const source = ts.createSourceFile(filename, fs.readFileSync(filename, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-const callbackNames = ['persistSocialProgress', 'commitCompanionResidence', 'go', 'visitCompanionCareV28'];
+const callbackNames = ['persistSocialProgress', 'commitCompanionResidence', 'companionBriefingActiveV29',
+  'recruitExpeditionHunter', 'assignExpeditionHunter', 'reserveExpeditionHunter', 'go',
+  'commitClanShipAction',
+  'visitCompanionDestinationV29', 'visitCompanionCareV28', 'visitCompanionPreparationV29'];
 const declarations = new Map(), referenced = new Set();
 function visit(node) {
   if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && callbackNames.includes(node.name.text)) {
@@ -40,18 +43,21 @@ const closure = [
   'pendingTemporalRouteRefV1', 'pendingTemporalProgressionRefV1', 'activeHuntSessionRef',
   'setToast', 'setSaveFailure', 'setSave', 'setPendingTemporalProgressionV1', 'reconcileHuntWrite',
   'entry', 'screen', 'gameFocusedV89', 'settingsOpen', 'archiveTransferBusy', 'archiveRecoveryIssue',
-  'campaignSaveBusy', 'trophyWorkshop', 'resumableHunt', 'pendingHuntResult',
-  'warHeroExitReadyRef', 'setScreen', 'setHubLocation', 'setTrophyTutorialOpen', 'playSound',
+  'campaignSaveBusy', 'campaignOperationRef', 'trophyWorkshop', 'resumableHunt', 'pendingHuntResult',
+  'warHeroExitReadyRef', 'setScreen', 'setHubLocation', 'setTrophyTutorialOpen', 'playSound', 'setSelectedShipId',
 ];
 const compiled = await build({ stdin: { contents: `${imports.join('\n')}
 export function attachNativeCallbacks(bindings) {
   const {${closure.join(',')}} = bindings;
   const useCallback = callback => callback;
   ${callbackNames.map(name => `const ${declarations.get(name)};`).join('\n')}
-  return {persistSocialProgress, commitCompanionResidence, visitCompanionCareV28};
+  return {persistSocialProgress, commitCompanionResidence, companionBriefingActiveV29,
+    recruitExpeditionHunter, assignExpeditionHunter, reserveExpeditionHunter, commitClanShipAction,
+    visitCompanionCareV28, visitCompanionPreparationV29};
 }
 export * as saves from './app/game/save';
 export * as residence from './app/game/systems/companionResidence';
+export * as departure from './app/game/systems/companionDepartureV29';
 export * as triad from './app/game/systems/planetInsertion';
 export * as docking from './app/game/systems/clanShipDocking';
 export * as clan from './app/game/systems/clanShipInterior';
@@ -66,7 +72,7 @@ const OWNER = '2026-11-08T09:00:00.000Z', SHIP = 'classic-predator-spaceship';
 
 export function careSessionV28({ availability = 'recovering', screen = 'clan-ship', balance = 1200,
   dockingStatus = 'aboard', personalPatient = false, selectEarnedHull = false } = {}) {
-  const data = new Map(), writes = [], messages = [], confirmed = [], failures = [], destinations = [];
+  const data = new Map(), writes = [], messages = [], confirmed = [], failures = [], destinations = [], selectedShips = [];
   const fault = { mode: null, unreadable: false };
   let primaryKey;
   const storage = {
@@ -175,9 +181,11 @@ export function careSessionV28({ availability = 'recovering', screen = 'clan-shi
     setSave: save => confirmed.push(save), setPendingTemporalProgressionV1: () => { throw Error('medical care changed the calendar'); },
     reconcileHuntWrite: () => { throw Error('medical care wrote during a hunt'); },
     entry: { ownerCreatedAt: OWNER }, screen, gameFocusedV89: true, settingsOpen: false, archiveTransferBusy: false,
-    archiveRecoveryIssue: null, campaignSaveBusy: false, trophyWorkshop: null, resumableHunt: null, pendingHuntResult: null,
+    archiveRecoveryIssue: null, campaignSaveBusy: false, campaignOperationRef: { current: false },
+    trophyWorkshop: null, resumableHunt: null, pendingHuntResult: null,
     warHeroExitReadyRef: { current: true }, setScreen: destination => destinations.push(destination),
     setHubLocation: () => {}, setTrophyTutorialOpen: () => {}, playSound: () => {},
+    setSelectedShipId: shipId => selectedShips.push(shipId),
   };
   const personalRoom = availability === 'missing' ? 'launch-airlock' : 'medical-bay';
   const point = personalPatient ? api.personal.SHIP_INTERIOR_25D_ROOMS[personalRoom].station.approach
@@ -185,7 +193,7 @@ export function careSessionV28({ availability = 'recovering', screen = 'clan-shi
   const observation = { site: personalPatient ? 'personal' : 'clan', roomId: personalPatient ? personalRoom : roomId, x: point.x, y: point.y };
   const action = { type: 'care-expedition', id: 'karhek', expectedAvailability: availability,
     ownerCreatedAt: OWNER, expectedRevision: loaded.save.companionResidence?.revision ?? 0 };
-  return { api, data, writes, messages, confirmed, failures, destinations, fault, bindings, observation, action,
+  return { api, storage, data, writes, messages, confirmed, failures, destinations, selectedShips, fault, bindings, observation, action,
     callbacks: () => api.attachNativeCallbacks(bindings),
     primaryWrites: () => writes.filter(([key]) => key === primaryKey),
     durable: () => JSON.parse(data.get(primaryKey)),

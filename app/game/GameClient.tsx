@@ -166,7 +166,9 @@ import GameVersionBadge from "./GameVersionBadge";
 import { campaignWelcomeV69 } from "./systems/campaignWelcomeV69";
 import { useHomeworldReducedMotionV77 } from "./useHomeworldReducedMotionV77";
 import { campaignWorldResumeV70 } from "./systems/campaignWorldResumeV70";
-import { actClanShipDocking, normalizeClanShipDocking, type ClanShipDockingAction } from "./systems/clanShipDocking";
+import { actClanShipDocking, isClanShipRoomId, normalizeClanShipDocking, type ClanShipDockingAction } from "./systems/clanShipDocking";
+import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
+import { SHIP_INTERIOR_25D_ROOMS } from './systems/shipInterior25d';
 import { actClanShipOperations, bindClanShipMission, clanShipContract, createClanShipOperations, evaluateClanShipAccess, inspectClanShipOperations, releaseClanShipMissionBinding, settleClanShipMission, type ClanShipNpcId, type ClanShipOperationsAction } from "./systems/clanShipOperations";
 import { actClanShipIncident, actClanShipTrophyHearing, type ClanShipIncidentAction, type ClanShipIncidentObservation } from './systems/clanShipIncidents';
 import type { ClanShipTrophyHearingAction } from './systems/clanShipTrophyHearing';
@@ -188,6 +190,7 @@ import { actCompanionResidence, bindCompanionResidenceMission, settleCompanionRe
   registerCompanionResidenceRecruitment, registerInstalledExpeditionCrew, expeditionCrewMatchesCabins, expeditionBoardingIssue,
   availableClanResidenceCrew, clanResidenceCrewPostRooms, companionCareOfferV28,
   type CompanionResidenceAction, type CompanionResidenceObservation } from './systems/companionResidence';
+import { companionDepartureOfferV29, type CompanionDepartureNextActionV29 } from './systems/companionDepartureV29';
 import { verifiedLoyaltyCombatForHuntV26 } from "./systems/companionLoyaltyMasteryBridgeV26";
 import { createWolfCastleVisit, inspectWolfCastleVisit, actWolfCastle, applyWolfCastleCheckpoint, type WolfCastleAction, type WolfCastleCheckpoint } from "./systems/wolfCastle";
 import { createPlanetArrival, inspectPlanetArrival, completePlanetArrivalHandoff, planetArrivalDestination, type PlanetArrivalState } from "./systems/planetArrival";
@@ -2612,8 +2615,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const current = saveRef.current;
     if (screen === "clan-ship" && !tribunalAccessV147(current.tribunalV147).clanShip) return false;
     const active = sessionAliveRef.current && current.createdAt === entry.ownerCreatedAt && gameFocusedV89 &&
-      !settingsOpen && !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy && !trophyWorkshop &&
+      !settingsOpen && !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy && !campaignOperationRef.current && !trophyWorkshop &&
       !activeHuntSessionRef.current && !resumableHunt && !pendingHuntResult && !current.planetArrival && !current.planetArrivalRun &&
+      !pendingTrophyCommitRef.current && !pendingTerminalRunRef.current &&
       !pendingTemporalRouteRefV1.current && !pendingTemporalProgressionRefV1.current &&
       !(current.buriedCradle && ['active', 'suspended'].includes(current.buriedCradle.status)) &&
       (screen === 'deck' || screen === 'clan-ship');
@@ -2775,54 +2779,73 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return {accepted:true,message:result.message,state:saveRef.current.mountRidesV156??null};
   },[entry.ownerCreatedAt,screen,stationReturnScreen,archiveTransferBusy,archiveRecoveryIssue,campaignSaveBusy,resumableHunt,gameFocusedV89,settingsOpen,persistSocialProgress]);
 
+  const companionBriefingActiveV29 = useCallback((forNavigation = false): boolean => {
+    const current = saveRef.current;
+    return sessionAliveRef.current && current.createdAt === entry.ownerCreatedAt && screen === 'briefing' && gameFocusedV89 &&
+      !settingsOpen && !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy && !campaignOperationRef.current &&
+      !trophyWorkshop && !pendingHuntResult && !pendingTerminalRunRef.current && !activeHuntSessionRef.current && !resumableHunt &&
+      !current.planetArrival && !current.planetArrivalRun && !pendingTemporalRouteRefV1.current && !pendingTemporalProgressionRefV1.current &&
+      evaluateClanShipAccess(current).allowed &&
+      // Navigation still goes through `go`, which preserves its rite refusal
+      // and its physical return route from the Cradle. Neither may permit a write.
+      (forNavigation || !pendingTrophyCommitRef.current &&
+        !(current.buriedCradle && ['active', 'suspended'].includes(current.buriedCradle.status)));
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
+    pendingHuntResult, resumableHunt, screen, settingsOpen, trophyWorkshop]);
+
   const recruitExpeditionHunter = useCallback((id: ExpeditionMemberId) => {
     const current = saveRef.current;
-    if (screen !== 'briefing' || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
-        activeHuntSessionRef.current || resumableHunt || current.planetArrival || !evaluateClanShipAccess(current).allowed) return;
+    if (!companionBriefingActiveV29()) return;
+    const fleet = loadShipProgression(current);
+    const offer = companionDepartureOfferV29({ save: current, selectedShipId: fleet.selectedShipId,
+      ownedShipIds: fleet.unlockedShipIds, active: true }, id);
+    if (!offer || !(offer.legacy.canRecruit || offer.canRegisterInstalled)) {
+      setToast(offer?.reason ?? 'Le dossier du compagnon doit être vérifié avant son recrutement.'); return;
+    }
     if (isExpeditionCrewId(id)) {
-      const roster = registerInstalledExpeditionCrew(current, id, loadShipProgression(current).selectedShipId);
+      const roster = registerInstalledExpeditionCrew(current, id, fleet.selectedShipId);
       if (!roster) { setToast('Confirme l’accord du compagnon et son alcôve sur cette coque au quai.'); return; }
       if (persistSocialProgress({ expeditionRoster: roster })) setToast(`${expeditionMember(id)?.name} : place de terrain confirmée.`);
       return;
     }
     const roster = recruitExpeditionMember(current.expeditionRoster, current.createdAt, id);
     if (persistSocialProgress({ expeditionRoster: roster })) setToast(`${expeditionMember(id)?.name} : recrutement confirmé. Choisis ensuite son affectation.`);
-  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, persistSocialProgress, resumableHunt, screen, settingsOpen]);
+  }, [companionBriefingActiveV29, persistSocialProgress]);
 
   const assignExpeditionHunter = useCallback((id: ExpeditionMemberId, expectedShipId: ShipId) => {
     const current = saveRef.current;
     if (isExpeditionCrewId(id)) return;
-    if (screen !== 'briefing' || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
-        activeHuntSessionRef.current || resumableHunt || current.planetArrival || !evaluateClanShipAccess(current).allowed) return;
-    const shipId = loadShipProgression(current).selectedShipId;
+    if (!companionBriefingActiveV29()) return;
+    const fleet = loadShipProgression(current), shipId = fleet.selectedShipId;
     if (shipId !== expectedShipId) {
       setSelectedShipId(shipId);
       setToast('La coque sélectionnée a changé. Vérifie le vaisseau avant de confirmer l’affectation.'); return;
     }
-    if (!current.expeditionRoster?.members.some(member => member.id === id)) {
-      setToast('Recrute ce compagnon avant de lui proposer une affectation.'); return;
-    }
-    if (current.companionResidence?.members.some(member => member.id === id)) {
-      setToast('Gère cette affectation depuis le registre des compagnons au quai.'); return;
+    const offer = companionDepartureOfferV29({ save: current, selectedShipId: shipId,
+      ownedShipIds: fleet.unlockedShipIds, active: true }, id);
+    if (!offer?.legacy.canAssign) {
+      setToast(offer?.reason ?? 'Le dossier du compagnon doit être vérifié avant son affectation.'); return;
     }
     const roster = assignExpeditionMember(current.expeditionRoster, current.createdAt, shipId, id);
     if (persistSocialProgress({ expeditionRoster: roster })) setToast(`${expeditionMember(id)?.name} : affectation au vaisseau confirmée.`);
-  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, persistSocialProgress, resumableHunt, screen, settingsOpen]);
+  }, [companionBriefingActiveV29, persistSocialProgress]);
 
   const reserveExpeditionHunter = useCallback((id: ExpeditionMemberId, expectedShipId: ShipId) => {
     const current = saveRef.current;
     if (isExpeditionCrewId(id)) return;
-    if (screen !== 'briefing' || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
-        activeHuntSessionRef.current || resumableHunt || current.planetArrival || !evaluateClanShipAccess(current).allowed) return;
+    if (!companionBriefingActiveV29()) return;
+    const fleet = loadShipProgression(current);
+    const offer = companionDepartureOfferV29({ save: current, selectedShipId: fleet.selectedShipId,
+      ownedShipIds: fleet.unlockedShipIds, active: true }, id);
+    if (!offer?.legacy.canReserve) {
+      setToast(offer?.reason ?? 'Le dossier du compagnon doit être vérifié avant sa mise en réserve.'); return;
+    }
     if (current.expeditionRoster?.members.find(member => member.id === id)?.assignedShipId !== expectedShipId) {
       setToast('L’affectation a changé. Vérifie le dossier du compagnon avant sa mise en réserve.'); return;
     }
-    if (current.companionResidence?.members.some(member => member.id === id)) {
-      setToast('Gère cette affectation depuis le registre des compagnons au quai.'); return;
-    }
     const roster = reserveExpeditionMember(current.expeditionRoster, current.createdAt, id);
     if (persistSocialProgress({ expeditionRoster: roster })) setToast(`${expeditionMember(id)?.name} : mise en réserve confirmée. Son recrutement et son état sont conservés.`);
-  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, persistSocialProgress, resumableHunt, screen, settingsOpen]);
+  }, [companionBriefingActiveV29, persistSocialProgress]);
 
   const rechargeInsertionShip = useCallback((expectedShipId: ShipId, expectedCharge: number) => {
     const current = saveRef.current;
@@ -4253,14 +4276,42 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     [go],
   );
 
+  // Resolve the next physical step without changing the hull, docking state
+  // or actor position. `go` remains the authority for movement restrictions.
+  const visitCompanionDestinationV29 = useCallback((location: CompanionDepartureNextActionV29['location'], message: string) => {
+    const current = saveRef.current, fleet = loadShipProgression(current);
+    const docking = current.clanShipDocking?.ownerCreatedAt === current.createdAt ? current.clanShipDocking : null;
+    if (location.site === 'personal' && location.host.shipId !== fleet.selectedShipId) {
+      const hull = shipForId(location.host.shipId).name;
+      if (docking?.status === 'aboard')
+        go('clan-ship', `${message} Rejoins le hangar, retourne dans ton vaisseau puis ouvre la liaison au Clan Ship pour désamarrer avant de choisir ${hull}.`);
+      else if (docking?.status === 'docked')
+        go('clan-ship', `${message} Désamarre depuis la liaison au Clan Ship avant de choisir ${hull}.`);
+      else if (docking?.status === 'approach')
+        go('clan-ship', `${message} Annule l’approche du Clan Ship avant de choisir ${hull}.`);
+      else go('ship', `${message} Choisis ${hull} dans la flotte disponible.`);
+      return;
+    }
+    if (location.site === 'clan') {
+      if (docking?.status === 'aboard') go('clan-ship', message);
+      else go('clan-ship', `${message} ${docking?.status === 'docked' ? 'Confirme l’embarquement depuis la liaison au Clan Ship.'
+        : docking?.status === 'approach' ? 'Termine l’amarrage puis embarque à bord du Clan Ship.'
+          : 'Approche le Clan Ship, amarre ton vaisseau puis confirme l’embarquement.'}`);
+      return;
+    }
+    if (docking?.status === 'aboard') {
+      go('clan-ship', `${message} Rejoins le hangar pour retourner dans ton vaisseau personnel.`); return;
+    }
+    const quay = location.roomId === 'launch-airlock' && docking?.status !== 'docked';
+    go(quay ? 'clan-ship' : 'deck', quay ? `${message} ${docking?.status === 'approach' ? 'Termine l’amarrage'
+      : 'Approche le Clan Ship et amarre ton vaisseau'}, puis reviens au pont et rejoins le registre au sas.` : message);
+  }, [go]);
+
   // The briefing only routes the player. Payment and medical state are
   // confirmed by the observed station's native residence transaction.
   const visitCompanionCareV28 = useCallback((id: ExpeditionMemberId, expectedAvailability: 'recovering' | 'missing') => {
     const current = saveRef.current;
-    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== 'briefing' ||
-        !gameFocusedV89 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
-        pendingHuntResult || activeHuntSessionRef.current || resumableHunt || current.planetArrival || current.planetArrivalRun ||
-        pendingTemporalRouteRefV1.current || pendingTemporalProgressionRefV1.current) return;
+    if (!companionBriefingActiveV29(true)) return;
     const fleet = loadShipProgression(current);
     const offer = companionCareOfferV28({ save: current, selectedShipId: fleet.selectedShipId,
       ownedShipIds: fleet.unlockedShipIds, active: false, site: 'personal', observation: null }, id);
@@ -4269,17 +4320,34 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     }
     if (!offer.location) { setToast(offer.reason); return; }
     const location = offer.location;
-    const aboardClan = current.clanShipDocking?.ownerCreatedAt === current.createdAt && current.clanShipDocking.status === 'aboard';
     const service = expectedAvailability === 'missing' ? 'le quai de rapatriement' : 'l’infirmerie';
     const destination = location.site === 'clan'
       ? 'du Clan Ship' : `de ${shipForId(location.host.shipId).name}`;
     const message = `${expeditionMember(id)?.name ?? 'Ce compagnon'} : rejoins ${service} ${destination}. ` +
       `${offer.cost} marques seront à confirmer au poste.`;
-    if (aboardClan) go('clan-ship', message);
-    else if (location.site === 'personal' && location.host.shipId !== fleet.selectedShipId) go('ship', message);
-    else go('deck', message);
-  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
-    go, pendingHuntResult, resumableHunt, screen, settingsOpen]);
+    visitCompanionDestinationV29(location, message);
+  }, [companionBriefingActiveV29, visitCompanionDestinationV29]);
+
+  const visitCompanionPreparationV29 = useCallback((id: ExpeditionMemberId, expectedShipId: ShipId) => {
+    const current = saveRef.current;
+    if (!companionBriefingActiveV29(true)) return;
+    const fleet = loadShipProgression(current);
+    if (fleet.selectedShipId !== expectedShipId) {
+      setSelectedShipId(fleet.selectedShipId);
+      setToast('La coque sélectionnée a changé. Vérifie le vaisseau avant de préparer cet embarquement.'); return;
+    }
+    const offer = companionDepartureOfferV29({ save: current, selectedShipId: fleet.selectedShipId,
+      ownedShipIds: fleet.unlockedShipIds, active: false }, id);
+    if (!offer?.nextAction) { setToast(offer?.reason ?? 'Le dossier du compagnon doit être vérifié avant le départ.'); return; }
+    if (offer.nextAction.kind === 'care' && offer.nextAction.expectedAvailability) {
+      visitCompanionCareV28(id, offer.nextAction.expectedAvailability); return;
+    }
+    const location = offer.nextAction.location;
+    const room = isClanShipRoomId(location.roomId) ? CLAN_SHIP_INTERIOR_ROOMS[location.roomId].label
+      : SHIP_INTERIOR_25D_ROOMS[location.roomId].label;
+    const host = location.site === 'clan' ? 'Clan Ship' : shipForId(location.host.shipId).name;
+    visitCompanionDestinationV29(location, `${expeditionMember(id)?.name ?? 'Ce compagnon'} : ${offer.reason} Rejoins ${room} (${host}).`);
+  }, [companionBriefingActiveV29, visitCompanionCareV28, visitCompanionDestinationV29]);
 
   const openClanShipService = useCallback((service: ClanShipService) => {
     const current = saveRef.current;
@@ -5882,6 +5950,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const resumableMission = resumableHunt
     ? MISSIONS.find(({ id }) => id === resumableHunt.missionId) ?? null
     : null;
+  const companionDepartureContextV29 = screen === 'briefing' ? {
+    save, selectedShipId, ownedShipIds: loadShipProgression(save).unlockedShipIds,
+    // Render from reactive state; event callbacks additionally check the live
+    // refs so a click cannot race a synchronous save or terminal settlement.
+    active: hydrated && save.createdAt === entry.ownerCreatedAt && gameFocusedV89 && !settingsOpen &&
+      !archiveTransferBusy && !archiveRecoveryIssue && !campaignSaveBusy && !trophyWorkshop && !pendingTrophyCommit && !pendingHuntResult &&
+      !resumableHunt && !save.planetArrival && !save.planetArrivalRun && !temporalDecisionOpen &&
+      !(save.buriedCradle && ['active', 'suspended'].includes(save.buriedCradle.status)),
+  } : null;
 
   const topBar =
     screen !== 'wolf-castle' && screen !== 'planet-arrival' && screen !== 'buried-cradle' &&
@@ -6738,7 +6815,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 selectedDestination={selectedMission?.planetName}
                 companions={{ save, selectedShipId, ownedShipIds: loadShipProgression(save).unlockedShipIds, onAction: commitCompanionResidence }}
               preflightV88={{ evaluation: shipPreparationEvaluationV88, onInspect: onInspectShipPreparationV88 }}
-                suspended={shipStationOpen || settingsOpen || trophyWorkshop !== null || personalLegacyOverlayR2}
+                suspended={shipStationOpen || settingsOpen || trophyWorkshop !== null || personalLegacyOverlayR2 ||
+                  archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !gameFocusedV89}
                 showShortcuts={quickAccessOpen}
                 highContrast={save.settings.highContrastVision}
                 controlBindings={save.settings.controlBindings}
@@ -7097,9 +7175,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                   ownerCreatedAt={save.createdAt} roster={save.expeditionRoster} clanMarks={save.profile.clanMarks}
                   campaignAccess={evaluateClanShipAccess(save)}
                   boardingIssue={id => expeditionBoardingIssue(save, id, selectedShipId)}
-                  busy={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !!resumableHunt}
+                  departureFor={id => companionDepartureContextV29 ? companionDepartureOfferV29(companionDepartureContextV29, id) : null}
+                  busy={!companionDepartureContextV29?.active}
                   onChange={setInsertionPlan} onRecruit={recruitExpeditionHunter} onAssign={assignExpeditionHunter}
-                  onReserve={reserveExpeditionHunter} onCare={visitCompanionCareV28} />
+                  onReserve={reserveExpeditionHunter} onCare={visitCompanionCareV28} onPrepare={visitCompanionPreparationV29} />
                 {resumableHunt && <p role="status">Une chasse est suspendue. Reprends-la avant un nouveau départ.</p>}
                 <div className="briefing-actions">
                   {resumableHunt && <button type="button" className="alien-button" onClick={resumeActiveHunt}>

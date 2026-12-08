@@ -16,6 +16,7 @@ import { historicalLegacyConnectionV1 } from './systems/historicalLegacyConnecti
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { loyaltyMasteryReadoutV26 } from './systems/companionLoyaltyMasteryBridgeV26';
 import { companionCloseCombatKitV27, companionCloseCombatLabelV27 } from './systems/companionCloseCombatV27';
+import { companionDepartureOfferV29, type CompanionDepartureOfferV29 } from './systems/companionDepartureV29';
 import { expeditionMember, EXPEDITION_CARE_COST, EXPEDITION_MEMBER_ATTACK, EXPEDITION_MEMBER_HEALTH } from './systems/planetInsertion';
 import { HOUND_KENNEL_NAME_V147, isResidentHoundIdV147 } from './systems/huntingHoundsV147';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
@@ -317,6 +318,8 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
   const fieldIdentityV27=expeditionMember(definition.id);
+  const departureV29 = fieldIdentityV27 ? companionDepartureOfferV29({ save,
+    selectedShipId: controlled.selectedShipId, ownedShipIds, active: false }, fieldIdentityV27.id) : null;
   const approachKitV27=fieldIdentityV27
     ? companionCloseCombatKitV27(fieldIdentityV27.id,"follow") : null;
   const holdKitV27=fieldIdentityV27
@@ -341,6 +344,10 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
     <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
+    {departureV29 && <CompanionDepartureSectionV29 offer={departureV29} selectedShipId={controlled.selectedShipId}
+      host={site === 'personal' ? { kind: 'personal', shipId: controlled.selectedShipId }
+        : { kind: 'clan', shipId: 'avp-predator-mothership' }}
+      canNavigate={canNavigate} navigate={navigate} />}
     {fieldIdentityV27 && approachKitV27 && holdKitV27 && <section
       className={styles.preparation} data-companion-kit-v27={fieldIdentityV27.id}>
       <strong>Équipement de mêlée</strong>
@@ -538,7 +545,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       station={site === 'personal' ? 'appearance-forge' : 'armurerie'}
       act={act} navigate={navigate} />}
     {art && member?.relation === 'active' && <figure className={styles.preview}><img src={art.src} alt={definition.moduleLabel} loading="lazy" decoding="async" width={art.sourceWidth} height={art.sourceHeight} /><figcaption>{definition.moduleLabel} · installation confirmée</figcaption></figure>}
-    <p className={styles.hint}>{definition.fieldReady ? "Les chasseurs de la triade et les cadets reconnus ne sont disponibles qu’après accord, installation et affectation sur la coque de départ." : 'Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.'}</p>
+    {!definition.fieldReady && <p className={styles.hint}>Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.</p>}
     {careOffer && <CompanionCareSectionV28 offer={careOffer} clanMarks={save.profile.clanMarks}
       host={site === 'personal' ? { kind: 'personal', shipId: controlled.selectedShipId }
         : { kind: 'clan', shipId: 'avp-predator-mothership' }}
@@ -568,6 +575,30 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       </div>
     </>}
   </article>;
+}
+
+function CompanionDepartureSectionV29({ offer, selectedShipId, host, canNavigate, navigate }: {
+  offer: CompanionDepartureOfferV29; selectedShipId: ShipId; host: CompanionHost; canNavigate: boolean;
+  navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
+}) {
+  // Medical offers retain their own price, physical confirmation and route.
+  const action = offer.nextAction?.kind !== 'care' ? offer.nextAction : null;
+  const location = action?.location;
+  const sameHost = location?.site === host.kind && location.host.shipId === host.shipId;
+  return <section className={styles.preparation} data-companion-departure-v29={offer.id}
+    data-companion-departure-status={offer.status}>
+    <strong>{offer.ready ? 'Prêt pour la triade' : 'Préparation avant la chasse'}</strong>
+    <p>Coque de départ : {shipForId(selectedShipId).name}.</p>
+    <p>{offer.reason}</p>
+    {action && location && <>
+      <p>Étape suivante : {action.label}. Poste : {roomLabel(location.site, location.roomId)} · {companionHostLabel(location.host)}.</p>
+      {sameHost && <button type="button" disabled={!canNavigate}
+        data-companion-departure-navigate-v29={offer.id}
+        onClick={() => { if (canNavigate) navigate(location.roomId); }}>
+        Rejoindre {roomLabel(location.site, location.roomId)}
+      </button>}
+    </>}
+  </section>;
 }
 
 function CompanionCareSectionV28({ offer, clanMarks, host, canNavigate, act, navigate }: {
