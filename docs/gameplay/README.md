@@ -2,6 +2,16 @@
 
 > **PR #269 — branche de développement, audit V5 (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
+## V16 — Fabrication matérielle à partir de vrais trophées
+
+- **[Bible des matériaux et fabrications V16](recyclage-trophees-artisanat-v16.md)** : 2 matériaux d'échange CL7 ou CL15, fabrication physique à l'armurerie et renfort du Flaying Tool. Les futures recettes pour Acolytes, chiens, montures, véhicules, vaisseaux, Clan Ships et maisons sont toujours **à produire**.
+- **[Recette jouable](../../app/game/systems/fieldToolForgeV1.ts)** : une opération réelle consomme 2 unités du dépôt V112 gagnées par [échange V147](../../app/game/systems/trophyUsagesV147.ts), applique le bonus natif d'usure de 5 à 4 points par utilisation et interdit une deuxième remise.
+- **[Reçu additif, sauvegarde ancienne préservée](../../app/game/systems/harvestInventoryV112.ts)** : `forgedToolReceiptV1` note le clan CL7/CL15 et la quantité. Une ancienne partie dotée de `reinforcedTool` reste légitime sans provenance inventée ; les reçus falsifiés sont refusés.
+- **[Interface de l'armurerie](../../app/game/ConservationPanelV112.tsx)** : stock exact par clan, conditions de fabrication, tier T2 et niveau conseillé 11 de **conception**, sans XP ni grade gratuit ; l'enregistrement passe par [GameClient](../../app/game/GameClient.tsx) et le commit existant.
+- **[Tests du craft et de ses échanges](../../tests/field-tool-forge-v1.test.mjs)** : vrais trophées retirés, solde, source CL7/CL15, usure moteur, doublons, absence de forge dans la Salle des trophées, anciennes sauvegardes et reçus corrompus.
+- **[Workflow GitHub V16](../../.github/workflows/forge-crafting-v1.yml)** : tests de mécanique indépendants du typecheck global ; la suite historique V14/V15 comporte encore des erreurs non liées dans les modules de Clan Ship et de niveaux spatiaux.
+- Le suivi [CSV](plan-production-ecosysteme-v1.csv) compte **au moins 565 travaux**, dont 16 nouveaux ID `MATCRAFT-xxx`. Les fiches restent distinctes des systèmes réellement jouables, et les animations 2D 1:1 restent à créer.
+
 ## V15 — Peinture par coque V161 réellement acquise (code branché, QA en cours)
 
 - **[Dossier de migration et de recette V15](livrees-coques-individuelles-v15.md)** : les anciennes couleurs par modèle sont conservées ; les nouvelles livrées sont rattachées à l'**identifiant physique** du vrai reçu du chantier V89/V161, jamais à une sélection de catalogue déguisée en propriété.
@@ -135,8 +145,8 @@ Lire d'abord **[V4 — 15 voies, niveaux et statistiques par catégorie](economi
 
 ## Suivi et validations
 
-- [Backlog CSV pour Excel : 541 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
-- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie statuts non implémentés, 20 arcs, 120 chapitres, liens héritiers originaux, 541 tâches et ID uniques.
+- [Backlog CSV pour Excel : au moins 565 tâches identifiées](plan-production-ecosysteme-v1.csv) — import UTF-8 ; colonnes ID, jalon, domaine, priorité, état, modules sources, demande, acceptation et dépendance. Chaque `ARC-001..020` est une vraie mission narrative **à implémenter** sur six épisodes.
+- [Test statique de conformité](../../tests/acolyte-story-design-v2.test.mjs) — commande proposée : `node --test tests/acolyte-story-design-v2.test.mjs` après checkout de la PR. Le test vérifie les statuts non implémentés, 20 arcs, 120 chapitres, les liens d'héritiers originaux, au moins 565 tâches et des ID uniques.
 - **Preuves statiques du connecteur** : fichiers JSON et CSV relus et cohérence structurelle contrôlée. Les tests Node et le parcours navigateur **ne sont pas déclarés exécutés** par les documents.
 - **Excel et bibles** : `docs/YAUTJA_V112_SUIVI.xlsx` et classeurs précédents, bible V6 et suivi Clan War V140 restent sources à rapprocher **cellule par cellule** par les futures tâches INT-009/KNOWN-001 ; ne jamais écrire « Excel entièrement intégré » sur la base de cette PR.
 
