@@ -14,6 +14,7 @@ import { historicalCompanionDeadlinesV13 } from './systems/historicalCompanionDe
 import { historicalFarewellScriptV1, historicalFarewellWindowV1 } from './systems/historicalFarewellsV1';
 import { historicalLegacyConnectionV1 } from './systems/historicalLegacyConnectionsV1';
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
+import { confirmedCooperationMasteryV23 } from './systems/companionCooperationCombatV23';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
@@ -414,6 +415,12 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       {loyalty && <p data-loyalty-earned-xp={loyaltyExperienceV1(loyalty)}>
         Coopération : niveau {loyaltyCooperationLevelV1(loyalty)} / 50 · {loyaltyExperienceV1(loyalty)} XP issus de chasses vérifiées.
         Ce niveau ne remplace ni son rang, ni son physique, ni les bonus de combat.
+      </p>}
+      {loyalty && <p data-companion-mastery-v23={definition.id}>
+        Maîtrise validée : {confirmedCooperationMasteryV23(loyalty).confirmedChapters}/6 débriefs,
+        {' '}+{confirmedCooperationMasteryV23(loyalty).bonusDamage} dégât(s) par frappe du partenaire éligible.
+        S'applique uniquement à un membre réellement affecté de la triade, sans progression de rang.
+        Le bonus du serment final reste distinct ; une chasse sans débrief n'améliore pas la maîtrise.
       </p>}
       {!loyalty && <>
         <p>Six chasses de loyauté avec ce Yautja physiquement présent dans la triade, suivies de six débriefs aux archives. Aucun score ancien ne valide une étape.</p>
