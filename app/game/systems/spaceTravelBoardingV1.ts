@@ -243,7 +243,7 @@ export function spaceRescueContactBlockedV1(
     unsettledIncident?: boolean;
   },
 ): string | null {
-  if (action.kind !== "rescue-sortie") return null;
+  if (action.kind !== "rescue-sortie" && action.kind !== "rescue-recovery") return null;
   const state = inspectSpaceRoutesV159(rawRoutes, context.ownerCreatedAt).state;
   const trip = state?.trip;
   // An incident can temporarily hide the contact prompt on this same leg.
@@ -252,6 +252,19 @@ export function spaceRescueContactBlockedV1(
     ? drawSpaceTravelContactV1(context.ownerCreatedAt, trip.tripId, trip.routeId) : null;
   const hostile = contact?.stance === "hostile" && trip?.legsDone === contact.atLeg;
   if (!hostile && !context.unsettledBoarding && !context.unsettledIncident) return null;
+
+  // H starts a new paid expedition from a received player. Its reservation
+  // cannot ignore a contact or an unsaved report. Once reserved, the source
+  // route is frozen by the save owner; finishing that promised passage must
+  // stay possible without deleting an existing contact or moving the hull.
+  if (action.kind === 'rescue-recovery') {
+    if (action.command !== 'reserve') return null;
+    if (context.unsettledBoarding)
+      return 'Le rapport d’abordage doit être confirmé avant une nouvelle expédition vers la coque.';
+    if (context.unsettledIncident)
+      return 'Le rapport du combat spatial doit être confirmé avant une nouvelle expédition vers la coque.';
+    return contact ? fill(D.text.blocked, { ship: contact.shipName }) : null;
+  }
 
   if (state && trip && (action.command === "recall" || action.command === "safe-return-step" ||
       action.command === "player-transfer-step" || action.command === "player-reception-step")) {

@@ -26,6 +26,7 @@ import { shipForId, shipProfileAssetPath, type ShipId } from './shipCatalogue';
 import type { SaveGame } from './types';
 import type { ClanShipRoomId } from './systems/clanShipDocking';
 import { RESCUE_CLAN_ENTRY_R1EE } from './systems/spaceRescueWalkR1EE';
+import { isRescueRecoveryEntryObservationR1EH } from './systems/spaceRescueRecoveryR1EH';
 import {
   CLAN_SHIP_INTERIOR_METRICS as METRICS,
   CLAN_SHIP_INTERIOR_ROOM_ORDER as ROOM_ORDER,
@@ -68,6 +69,11 @@ export interface ClanShipInteriorProps {
   /** A passenger visit owns no personal berth. Its caller supplies the real
    * campaign unchanged and a separate transport action at the hangar point. */
   passengerTransport?: { vesselName: string; serviceLabel: string };
+  /** Prepared post-rescue recovery boards only at the physical cutter threshold. */
+  rescueRecovery?: {
+    approachRequest: number;
+    onEnter: (observation: { roomId: 'hangar'; x: number; y: number }) => { accepted: boolean; message: string };
+  };
 }
 
 type Direction = 'up' | 'down' | 'left' | 'right';
@@ -95,8 +101,9 @@ interface Commands {
   observeIncidents: () => ClanShipIncidentObservation | null;
   escort: (command: ClanShipReturnEscortCommand) => void;
   retryEscort: () => void;
+  recovery: () => void;
 }
-const emptyCommands = (): Commands => ({ point: () => {}, door: () => {}, service: () => {}, operations: () => {}, interact: () => {}, cancel: () => {}, target: () => {}, touch: () => {}, observeCompanions: () => null, observeIncidents: () => null, escort: () => {}, retryEscort: () => {} });
+const emptyCommands = (): Commands => ({ point: () => {}, door: () => {}, service: () => {}, operations: () => {}, interact: () => {}, cancel: () => {}, target: () => {}, touch: () => {}, observeCompanions: () => null, observeIncidents: () => null, escort: () => {}, retryEscort: () => {}, recovery: () => {} });
 const distance = (a: ClanShipInteriorPoint, b: ClanShipInteriorPoint) => Math.hypot(a.x - b.x, a.y - b.y);
 const MOVE_KEYS: Readonly<Record<string, Direction>> = {
   ArrowUp: 'up', KeyW: 'up', KeyZ: 'up', ArrowDown: 'down', KeyS: 'down',
@@ -110,10 +117,12 @@ const INTERACTIVE_TARGET = 'input,textarea,select,summary,[data-companion-reside
 export default function ClanShipInterior(props: ClanShipInteriorProps) {
   const [entry, setEntry] = useState<{ roomId: ClanShipRoomId; from?: ClanShipRoomId }>({ roomId: props.roomId });
   const [returnTarget, setReturnTarget] = useState<ClanShipRoomId | null>(null);
+  const consumedRecoveryRequest = useRef(0);
   if (entry.roomId !== props.roomId) setEntry({ roomId: props.roomId, from: entry.roomId });
   return <InteriorRoom
     key={`${props.save.createdAt}:${entry.roomId}`}
     {...props}
+    consumedRecoveryRequest={consumedRecoveryRequest}
     enteredFrom={entry.from}
     targetRoomId={props.targetRoomId ?? returnTarget}
     onNavigateTarget={roomId => {
@@ -128,8 +137,9 @@ export default function ClanShipInterior(props: ClanShipInteriorProps) {
 function InteriorRoom(props: ClanShipInteriorProps & {
   enteredFrom?: ClanShipRoomId;
   onNavigateTarget: (roomId: ClanShipRoomId) => void;
+  consumedRecoveryRequest: { current: number };
 }) {
-  const { roomId, save, suspended, targetRoomId, enteredFrom } = props;
+  const { roomId, save, suspended, targetRoomId, enteredFrom, consumedRecoveryRequest } = props;
   const rescueArrival = !props.passengerTransport && save.clanShipDocking?.arrival?.kind === 'rescue-cutter';
   const room = props.passengerTransport ? {
     ...ROOMS[roomId], serviceLabel: props.passengerTransport.serviceLabel,
@@ -323,6 +333,18 @@ function InteriorRoom(props: ClanShipInteriorProps & {
     };
     const interact = () => {
       if (!active() || performance.now() - lastActivation < 250) return;
+      const recovery = latestRef.current.rescueRecovery;
+      const observation = { roomId, x: actor.x, y: actor.y };
+      if (recovery && isRescueRecoveryEntryObservationR1EH(observation)) {
+        if (!flushEscort()) return;
+        lastActivation = performance.now();
+        waypoints = []; goal = null; moving = false; clearHeld();
+        latestRef.current.onTargetReached?.();
+        const result = recovery.onEnter(observation);
+        setStatus(result.message);
+        if (result.accepted) pendingTransition = true;
+        publish(); return;
+      }
       const nearby = nearbyClanShipInteriorInteraction(roomId, actor);
       if (!nearby) { setStatus('Approche-toi d’une porte ou de l’installation éclairée avant d’interagir.'); return; }
       lastActivation = performance.now();
@@ -400,6 +422,14 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         worldRef.current?.focus({ preventScroll: true });
       },
       service, operations, interact, cancel, target: setTarget,
+      recovery: () => {
+        if (!active() || roomId !== 'hangar' || !latestRef.current.rescueRecovery) return;
+        cancel(false);
+        if (plan(RESCUE_CLAN_ENTRY_R1EE, { kind: 'walk' }, 'Marche vers le seuil du cotre. Confirme ensuite l’embarquement avec E ou Interagir.')) {
+          consumedRecoveryRequest.current = latestRef.current.rescueRecovery.approachRequest;
+          worldRef.current?.focus({ preventScroll: true });
+        }
+      },
       touch: (direction, held) => { if (held && active()) touch.add(direction); else touch.delete(direction); },
       observeCompanions: () => active() && distance(actor, room.servicePoint) <= METRICS.interactionReach
         ? { site: 'clan', roomId, x: actor.x, y: actor.y } : null,
@@ -544,16 +574,21 @@ function InteriorRoom(props: ClanShipInteriorProps & {
   // A route requested in the same frame as a pause/autosave must be planned
   // once this room regains input. Replanning starts at the preserved feet.
   useEffect(() => { if (!suspended) commandsRef.current.target(targetRoomId ?? null); }, [targetRoomId, suspended]);
+  const recoveryApproach = props.rescueRecovery?.approachRequest ?? 0;
+  useEffect(() => {
+    if (!suspended && recoveryApproach > consumedRecoveryRequest.current) commandsRef.current.recovery();
+  }, [consumedRecoveryRequest, recoveryApproach, suspended]);
 
   const actor = presentation.actor;
   const blocked = suspended || presentation.escortFrozen;
   const nearby = nearbyClanShipInteriorInteraction(roomId, actor);
   const serviceReady = distance(actor, room.servicePoint) <= METRICS.interactionReach;
+  const recoveryReady = !!props.rescueRecovery && isRescueRecoveryEntryObservationR1EH({ roomId, x: actor.x, y: actor.y });
   const selectedShipId = props.personalShipId ?? save.clanShipDocking?.personalShipId ?? 'classic-predator-spaceship';
   const actorWidth = 122;
   const actorFootY = HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width * actorWidth;
   const marker = presentation.waypoints.at(-1);
-  const interactLabel = nearby?.type === 'door' ? `Entrer : ${ROOMS[nearby.point.targetRoomId].label}` : nearby?.type === 'service' ? room.serviceLabel : 'Approche d’une installation';
+  const interactLabel = recoveryReady ? 'Embarquer vers ma coque' : nearby?.type === 'door' ? `Entrer : ${ROOMS[nearby.point.targetRoomId].label}` : nearby?.type === 'service' ? room.serviceLabel : 'Approche d’une installation';
   const gatheredWitnesses = CLAN_SHIP_TROPHY_WITNESSES.filter(id => isClanShipTrophyWitnessGathered(save, id));
   // A specialist can explain a missing proof before a recruitment is offered.
   // Existing residence assignments and gathered witnesses still own presence.
@@ -623,7 +658,7 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         onPointerCancel={() => { floorTouchRef.current = null; }}>
         <RoomScenery roomId={roomId} personalShipId={selectedShipId}
           personalShipPresent={!rescueArrival && !props.passengerTransport}
-          transportName={props.passengerTransport?.vesselName}
+          transportName={props.passengerTransport?.vesselName ?? (props.rescueRecovery ? 'Cotre de récupération du clan' : undefined)}
           sealIncident={sealIncident.accepted} relayIncident={relayIncident.accepted} />
         <ClanShipIncidentScene save={save} roomId={roomId} position={{ roomId, x: actor.x, y: actor.y }}
           suspended={suspended || !props.incidents} onNavigate={navigateIncident} onAction={actIncident}
@@ -666,6 +701,15 @@ function InteriorRoom(props: ClanShipInteriorProps & {
           onClick={() => commandsRef.current.service()} aria-label={`${serviceReady ? '' : 'Approcher : '}${room.serviceLabel}`}>
           <span className={styles.beaconRing} aria-hidden="true" /><span className={styles.beaconLabel}>{serviceReady ? 'E / A · ' : ''}{room.serviceLabel}</span>
         </button>
+        {props.rescueRecovery && roomId === 'hangar' && <button type="button" className={styles.serviceBeacon}
+          disabled={blocked} tabIndex={suspended || !controlInView(RESCUE_CLAN_ENTRY_R1EE.x, 120) ? -1 : 0}
+          data-rescue-recovery-threshold data-recovery-ready={recoveryReady}
+          style={{ left: RESCUE_CLAN_ENTRY_R1EE.x, top: RESCUE_CLAN_ENTRY_R1EE.y, zIndex: Math.round(RESCUE_CLAN_ENTRY_R1EE.y) - 1 }}
+          onClick={() => recoveryReady ? commandsRef.current.interact() : commandsRef.current.recovery()}
+          aria-label={recoveryReady ? 'Embarquer vers ma coque' : 'Marcher au seuil du cotre'}>
+          <span className={styles.beaconRing} aria-hidden="true" />
+          <span className={styles.beaconLabel}>{recoveryReady ? 'E / A · Embarquer' : 'Seuil du cotre'}</span>
+        </button>}
         {marker && <div className={styles.destination} aria-hidden="true" style={{ left: marker.x, top: marker.y }} />}
         <div className={styles.actor} data-interior-hunter data-interior-facing={actor.facing}
           style={{ left: actor.x, top: actor.y, zIndex: Math.round(actor.y) }}>
@@ -693,8 +737,8 @@ function InteriorRoom(props: ClanShipInteriorProps & {
         {touchButton('down', 'Marcher vers l’avant', '↓')}{touchButton('right', 'Marcher à droite', '→')}
       </div>
       <div className={styles.actionGroup}>
-        <button type="button" className={styles.interactButton} disabled={blocked || !nearby}
-          data-interior-interact data-interior-ready={!!nearby}
+        <button type="button" className={styles.interactButton} disabled={blocked || !nearby && !recoveryReady}
+          data-interior-interact data-interior-ready={!!nearby || recoveryReady}
           onClick={() => commandsRef.current.interact()}><span className={styles.keycap}>E / A</span><span>{interactLabel}</span></button>
         <div className={styles.secondaryControls}>
           {props.incidents && <button type="button" disabled={blocked} data-interior-incidents onClick={openIncidentDossier}>I / Y · Dossiers du bord</button>}
@@ -712,6 +756,8 @@ function InteriorRoom(props: ClanShipInteriorProps & {
           {!serviceReady && <button type="button" disabled={blocked} data-interior-approach-service onClick={() => commandsRef.current.service()}>
             {roomId === 'hangar' ? props.passengerTransport ? 'Rejoindre le cotre'
               : rescueArrival ? 'Approcher l’accueil du hangar' : 'Rejoindre la passerelle' : 'Approcher l’installation'}</button>}
+          {props.rescueRecovery && roomId === 'hangar' && !recoveryReady && <button type="button" disabled={blocked}
+            data-recovery-approach onClick={() => commandsRef.current.recovery()}>Marcher au seuil du cotre</button>}
         </div>
       </div>
       <p className={styles.keyHelp}><span>Sol : cliquer pour marcher</span>{props.passengerTransport

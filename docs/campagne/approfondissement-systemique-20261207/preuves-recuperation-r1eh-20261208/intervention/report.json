@@ -1,0 +1,46 @@
+{
+  "scope": "Isolated production SpaceRescueSortiePanelR1EB and intervention controls, production reducers and real SaveGame import/export. Write refusal is injected at the harness boundary. No full GameClient, final art or physical-device claim.",
+  "node": "v24.22.3",
+  "browser": "158.0.8127.0",
+  "commit": "a094faba08196d32e43c84cd92fbf63af888926f",
+  "worktree": "M .github/workflows/sys02-route-return.yml\n M app/game/ClanShipHub.tsx\n M app/game/ClanShipInterior.tsx\n M app/game/GameClient.tsx\n M app/game/SpaceRescueSortiePanelR1EB.tsx\n M app/game/SpaceRoutesPanelV159.tsx\n M app/game/save.ts\n M app/game/systems/campaignSlots.ts\n M app/game/systems/completeArchive.ts\n M app/game/systems/spaceRescueContinuityR1E.ts\n M app/game/systems/spaceRescuePresenceR1EE.ts\n M app/game/systems/spaceRescuePresenceR1EF.ts\n M app/game/systems/spaceRescueSortieR1EB.ts\n M app/game/systems/spaceRescueTransportR1EG.ts\n M app/game/systems/spaceRoutesV159.ts\n M app/game/systems/spaceTravelBoardingV1.ts\n M tests/helpers/space-rescue-player-campaign-r1ee.mjs\n?? app/game/SpaceRescueRecoverySceneR1EH.module.css\n?? app/game/SpaceRescueRecoverySceneR1EH.tsx\n?? app/game/systems/spaceRescueRecoveryPresenceR1EH.ts\n?? app/game/systems/spaceRescueRecoveryR1EH.ts\n?? docs/campagne/approfondissement-systemique-20261207/SYS02-RETOUR-COQUE-APRES-RECEPTION-R1E-H-20261208.md\n?? scripts/qa-space-rescue-recovery-browser-r1eh.mjs\n?? tests/browser/space-rescue-recovery-r1eh/\n?? tests/helpers/space-rescue-recovery-fixture-r1eh.mjs\n?? tests/space-rescue-recovery-r1eh.test.mjs\n?? tests/space-rescue-recovery-save-r1eh.test.mjs",
+  "sourceSha256": {
+    "scripts/qa-space-rescue-intervention-browser-r1ef.mjs": "ecaea4ccdfe4a152949af3edf9c3520ef7bfe886f9fd38cccdf80b11fe7d5dba",
+    "tests/browser/space-rescue-intervention-r1ef/fixture.tsx": "4a857e4d5ff9727da51c81651f95def67d1019677a724434274fc1edc9d2d864",
+    "tests/helpers/space-rescue-intervention-fixture-r1ef.mjs": "2fd475825ecad11eb3a53e197bc5031e74359d9821effcf36a4f680de627fa27",
+    "app/game/SpaceRescueSortiePanelR1EB.tsx": "da42553fc32b6619cb3493131ef6bcac8dbdcc84abeaa6d8ecd6c339046056eb",
+    "app/game/SpaceRescueSortiePanelR1EB.module.css": "b920ad1c4a4e4afd94c7c60f99a6129284fd485d162d25cad21ac0fa3744c916",
+    "app/game/SpaceRescueInterventionPanelR1EF.tsx": "5cdc1df3f8baa0e4c5c9dc18543faf20716000723aff6a3af1c76ee72d1ec7e5",
+    "app/game/SpaceRescueInterventionPanelR1EF.module.css": "afc80473723c62ab1ef3a9dd63e92ecd354c60e747b17b23a8461e5fe9ac1eec",
+    "app/game/SpaceRescueDockingPanelR1ED.tsx": "ce5b3ba98f5f937c00786e83542be4ddc6a17b72c22ed73f786cfcaf5948420c",
+    "app/game/SpaceRescueSafeReturnPanelR1E.tsx": "fea88a8f8071e5b00bfb56ba7ef118e490590ab5f7f334777ccbbf07d2973fab",
+    "app/game/systems/spaceRescueInterventionR1EF.ts": "9fbc6f44c42d3009ea9883faff8fc5ba109a2a77d3a0959e1668de019c6eeb4d",
+    "app/game/systems/spaceRescuePresenceR1EF.ts": "04571aa3bbe479efb7c94df5d92b2e86bb3ef208eabb8a269116d3afdd43e4bd",
+    "app/game/systems/spaceRescueSortieR1EB.ts": "ea05f41879d9e1936034a72bb28fbaef145fbf61341fa426116fc6841866bfe3",
+    "app/game/systems/spaceRescueSafeReturnR1E.ts": "155dad2d7bef4b4334f279e5be35efe9d2772a80ed7537bdf4519da73d43ad09",
+    "app/game/systems/spaceRescueCrewProofR1E.ts": "cab013e7a2327f3de358f1e9b07dc936fb7e6b3966524d2dfd77bdc9da606f3e",
+    "app/game/systems/spaceTravelBoardingV1.ts": "9cad61abf27208361e5aa543a6e17a51c38c74527527d4163d18aaef347c1e12",
+    "app/game/systems/companionResidence.ts": "0620f704533a1f2425dc96141697bbf622d4f011c657e95587c0d60bbf18d161",
+    "app/game/systems/shipInterior25d.ts": "3b01f103a599ebd2152c47700be7f2f838c0403adfb2c7534d0b3cafc9f9a9c1",
+    "app/game/systems/spaceRoutesV159.ts": "8390c52a936cb52610817509411250bbbbda041e90c8958037bc7fc7b78903fe",
+    "app/game/save.ts": "4e065848b70f579cbaec62d3fed3c37f64278c0639911a9ab00eeff0bbf9f8e5"
+  },
+  "checks": [
+    "Open paid sortie replays through historical radio proof while its three officers are unavailable. Interior start, real floor pointer and focused keyboard repeat suppression work. Injected storage refusal changes neither actor nor persisted campaign.",
+    "Solo approach and consenting escort used 58 bounded, collision-checked movement orders and 8 physically gated door crossings. Only the actual campaign player boarded; manifest 0→1 and exact campaign state survived browser reload.",
+    "15 explicit safe-return clicks returned the hunter to their own hull, walked the medic aboard, closed the airlock and returned the same cutter. Reload mid-return stayed exact; no hull repair, player arrival, route change or extra charge occurred; crew became available only after closure.",
+    "320px emulated touch viewport: real touch pointer on the floor and tactile direction button each persist one bounded move; page width 320px; all interior controls ≥44.0px high. This is not a physical-device test."
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-source-airlock.png",
+    "02-consented-escort.png",
+    "03-player-boarded.png",
+    "04-return-complete.png",
+    "05-mobile-320px.png"
+  ],
+  "movementOrders": 60,
+  "doorCrossings": 8,
+  "visualReview": "Screenshots are retained for a separate visual inspection; this script does not certify art.",
+  "passed": true
+}

@@ -22,6 +22,7 @@ import { PIT_SAVE_STORAGE_KEY, pitSaveStorageKey, loadPitSave, PIT_SAVE_VERSION 
 import { PIT_REPLAY_STORAGE_KEY, pitReplayStorageKey, PIT_REPLAY_STORAGE_VERSION, normalizePitReplayArchive } from "./pitReplayStorage";
 import { isMenuSceneKeyV1 } from "./menuSceneKeyV1";
 import {currentSpaceRescueMissionR1EF} from './spaceRescuePresenceR1EF';
+import {currentSpaceRescueRecoveryR1EH, spaceRescueRecoveryActiveR1EH} from './spaceRescueRecoveryPresenceR1EH';
 
 export const CAMPAIGN_SLOT_IDS = [1, 2, 3, 4, 5] as const;
 export const CAMPAIGN_MANUAL_COUNT = 10;
@@ -103,6 +104,7 @@ const iso = (v: unknown): v is string => typeof v === "string" && v.length <= 12
 const slotIdValid = (v: unknown): v is CampaignSlotId => CAMPAIGN_SLOT_IDS.includes(v as CampaignSlotId);
 const locationValid = (v: unknown): v is CampaignResumeLocation => ["new-game", "prologue", "youth-training", "deck", "clan-ship", "rescue-transport", "wolf-castle", "buried-cradle", "planet-arrival", "homeworld", "mission", "game-reserve"].includes(v as string);
 const rescueTransportActive = (save:SaveGame):boolean => {
+  if (spaceRescueRecoveryActiveR1EH(currentSpaceRescueRecoveryR1EH(save))) return true;
   const transport = currentSpaceRescueMissionR1EF(save)?.readout.transport;
   return !!transport && transport.phase !== 'closed';
 };

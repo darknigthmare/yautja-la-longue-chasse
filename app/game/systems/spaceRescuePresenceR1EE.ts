@@ -16,6 +16,11 @@ import { shipReceiptV161 } from './shipReceiptV161';
 import { activeSpaceRescuePresenceR1EF } from './spaceRescuePresenceR1EF';
 import { spaceRescueTransportSuccessorR1EG } from './spaceRescueTransportContinuityR1EG';
 import { tribunalAccessV147 } from './honorTribunalV147';
+import {rescueRecoveryCompletesExtractionR1EH} from './spaceRescueRecoveryR1EH';
+import {
+  currentSpaceRescueRecoveryR1EH, spaceRescueRecoveryActiveR1EH,
+  spaceRescueRecoveryStateSuccessorR1EH, type SpaceRescueRecoveryMissionR1EH,
+} from './spaceRescueRecoveryPresenceR1EH';
 
 /** Projection only: the existing sortie journal owns the player's passage. */
 export type SpaceRescuePresenceCampaignR1EE = Pick<SaveGame,
@@ -32,6 +37,8 @@ export interface SpaceRescuePlayerPresenceR1EE {
   player: RescuePlayerTransferReadoutR1EE | null;
   record: RescueSortieRecordR1EB | null;
   readout: RescueSortieReadoutR1EB | null;
+  /** H owns its separate physical controller; activeTransfer remains E-only. */
+  recovery: SpaceRescueRecoveryMissionR1EH | null;
 }
 interface ReplayedSortieR1EE {
   record: RescueSortieRecordR1EB;
@@ -85,6 +92,7 @@ export function spaceRescuePlayerPresenceR1EE(
   const record = current?.record ?? null;
   const readout = current?.readout ?? null;
   const player = readout?.player ?? null;
+  const recovery = currentSpaceRescueRecoveryR1EH(save);
   const arrived = !!record && readout?.phase === 'closed-player-rescued' &&
     player?.stage === 'received' && same(docking?.arrival, arrivalFor(record));
   const activeTransfer = player?.stage === 'transfer' || player?.stage === 'reception';
@@ -96,12 +104,15 @@ export function spaceRescuePlayerPresenceR1EE(
     ? 'personal-hull' : player.checkpoint === 6 ? 'cutter' : 'airlock';
   else if (!player && readout?.intervention) location = readout.intervention.player.kind === 'clan'
     ? 'clan-ship' : readout.intervention.player.kind === 'cutter' ? 'cutter' : 'personal-hull';
+  if (recovery && recovery.readout.phase !== 'cancelled') location = recovery.readout.player.location === 'source'
+    ? 'personal-hull' : recovery.readout.player.location === 'clan' ? 'clan-ship' : recovery.readout.player.location;
   return {
     actorId: rescuePlayerActorIdR1EE(save.createdAt), phase: readout?.phase ?? 'inactive', location,
-    activeTransfer, onPersonalHull: rescuePlayerOnPersonalHullR1EE(player ?? undefined) && location === 'personal-hull',
+    activeTransfer, onPersonalHull: recovery && recovery.readout.phase !== 'cancelled'
+      ? location === 'personal-hull' : rescuePlayerOnPersonalHullR1EE(player ?? undefined) && location === 'personal-hull',
     clanArrival: arrived ? docking!.arrival! : null,
     missionId: record?.missionId ?? null, craftInstanceId: record?.craftInstanceId ?? null,
-    player, record, readout,
+    player, record, readout, recovery,
   };
 }
 
@@ -111,7 +122,8 @@ export function spaceRescueCampaignArrivalR1EE<T extends SpaceRescuePresenceCamp
   const presence = spaceRescuePlayerPresenceR1EE(save);
   const trip = save.spaceRoutesV159?.trip;
   if (!presence.record || presence.phase !== 'closed-player-rescued' ||
-    presence.player?.stage !== 'received' || !trip || trip.tripId !== presence.record.tripId) return save;
+    presence.player?.stage !== 'received' || !trip || trip.tripId !== presence.record.tripId ||
+    rescueRecoveryCompletesExtractionR1EH(save.spaceRoutesV159, presence.record.missionId)) return save;
   const inspected = inspectClanShipDocking(save.clanShipDocking, save.createdAt);
   if (inspected.status !== 'absent' && inspected.status !== 'valid') return save;
   const arrival = arrivalFor(presence.record);
@@ -132,7 +144,8 @@ export function spaceRescueCampaignMatchesR1EE(save: SaveGame): boolean {
     (readout.player.actorId !== readout.intervention.playerId ||
       readout.intervention.rescuer.kind !== 'cutter' || readout.intervention.player.kind !== 'source' ||
       readout.intervention.escorting))) return false;
-  const held = candidates.filter(entry => entry.readout.player && entry.readout.player.stage !== 'cancelled');
+  const held = candidates.filter(entry => entry.readout.player && entry.readout.player.stage !== 'cancelled' &&
+    !rescueRecoveryCompletesExtractionR1EH(save.spaceRoutesV159, entry.record.missionId));
   if (!held.length) return !docking?.arrival;
   if (held.length !== 1) return false;
   const { record, readout } = held[0];
@@ -162,6 +175,9 @@ export function spaceRescuePlayerJournalSuccessorR1EE(
   previous: SpaceRescuePresenceCampaignR1EE,
   next: SpaceRescuePresenceCampaignR1EE,
 ): boolean {
+  if (spaceRescueRecoveryActiveR1EH(currentSpaceRescueRecoveryR1EH(previous)) ||
+      spaceRescueRecoveryActiveR1EH(currentSpaceRescueRecoveryR1EH(next)))
+    return spaceRescueRecoveryStateSuccessorR1EH(previous, next);
   const before = spaceRescuePlayerPresenceR1EE(previous);
   const after = spaceRescuePlayerPresenceR1EE(next);
   const leased = before.activeTransfer || after.activeTransfer || before.clanArrival || after.clanArrival ||

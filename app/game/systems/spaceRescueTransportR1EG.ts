@@ -124,6 +124,19 @@ export function nextRescueTransportStepR1EG(state:RescueSortieReadoutR1EB):Rescu
       : {command:{kind:'transport-refuel-return'},
         label:`Charger la réserve de retour déjà payée (+${rescueTransportReturnFuelR1EG(state)} carburant)`};
   }
+  if (state.phase === 'on-station' && !transport.sourceDockingStarted) return {
+    command:{kind:'transport-source-contact'},label:'Établir le second rendez-vous avec la coque',
+  };
+  return nextRescueCutterSourceApproachR1EG(state);
+}
+
+/** Shared vessel-only approach. Passenger consent, identities and the first
+ * contact remain the caller's responsibility; this plans no actor movement. */
+export function nextRescueCutterSourceApproachR1EG(
+  state:RescueSortieReadoutR1EB,
+):RescueTransportPlanR1EG|null {
+  const pilot = state.pilot;
+  if (!pilot || pilot.integrityPercent <= 0) return null;
   if (state.phase === 'outbound') {
     if (state.legsFromBase === state.legsRequired) {
       if (pilot.throttle > 0) return {command:{kind:'pilot-throttle',direction:-1},label:'Freiner près de la coque'};
@@ -137,9 +150,6 @@ export function nextRescueTransportStepR1EG(state:RescueSortieReadoutR1EB):Rescu
     return state.fuelRemaining >= 1 ? {command:{kind:'pilot-burn'},label:'Parcourir un secteur vers la coque (−1 carburant)'} : null;
   }
   if (state.phase !== 'on-station') return null;
-  if (!transport.sourceDockingStarted) return {
-    command:{kind:'transport-source-contact'},label:'Établir le second rendez-vous avec la coque',
-  };
   const docking = state.docking;
   if (!docking) return null;
   switch (docking.phase) {

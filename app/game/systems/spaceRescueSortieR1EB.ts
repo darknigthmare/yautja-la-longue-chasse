@@ -230,6 +230,7 @@ function step(
   command: RescueSortieStepOrderR1EG,
   safetyReturnStep = false,
   transportManeuver = false,
+  initialCutterIntegrityPercent = 100,
 ): RescueSortieReadoutR1EB | null {
   if (command.kind==='transport-confirm') {
     if (!before || safetyReturnStep || transportManeuver ||
@@ -349,7 +350,8 @@ function step(
     return null;
   } else if (command.kind === 'configure-pilot') {
     if (before.phase !== 'prepared' || before.pilot || before.legsFromBase !== 0) return null;
-    next.pilot = initialRescuePilotR1EC(origin, before.legsRequired);
+    next.pilot = {...initialRescuePilotR1EC(origin, before.legsRequired),
+      integrityPercent:initialCutterIntegrityPercent};
   } else if (command.kind === 'launch') {
     if (before.phase !== 'prepared') return null;
     next.phase = 'outbound';
@@ -449,10 +451,13 @@ function parseOrder(raw: unknown, owner: string): RescueSortieOrderR1EB | null {
 /** Strict, identity-bound replay. No caller-supplied fuel, phase or craft ownership. */
 export function inspectRescueSortieR1EB(
   raw: unknown, origin: RescueSortieOriginR1EB, ackProof: RescueCrewProofR1E,
+  initialization?: {initialCutterIntegrityPercent:number},
 ): { record: RescueSortieRecordR1EB | null; readout: RescueSortieReadoutR1EB | null } {
   const invalid = { record: null, readout: null };
   const ack = inspectRescueCrewProofR1E(ackProof, origin.ownerCreatedAt);
-  if (!validOrigin(origin) || !ack || !object(raw) ||
+  const initialIntegrity = initialization?.initialCutterIntegrityPercent ?? 100;
+  if (!Number.isSafeInteger(initialIntegrity) || initialIntegrity < 1 || initialIntegrity > 100 ||
+    !validOrigin(origin) || !ack || !object(raw) ||
     !exact(raw, ['version', 'ownerCreatedAt', 'tripId', 'routeId', 'hullInstanceId',
       'atLeg', 'sourceSystemId', 'missionId', 'craftInstanceId', 'feeMarks', 'orders']) ||
     raw.version !== 1 || raw.ownerCreatedAt !== origin.ownerCreatedAt ||
@@ -469,7 +474,7 @@ export function inspectRescueSortieR1EB(
   for (const rawOrder of raw.orders) {
     const cmd = parseOrder(rawOrder, origin.ownerCreatedAt);
     if (!cmd) return invalid;
-    readout = step(origin, ack, readout, cmd);
+    readout = step(origin, ack, readout, cmd, false, false, initialIntegrity);
     if (!readout) return invalid;
     orders.push(cmd);
   }
@@ -484,14 +489,17 @@ export function actRescueSortieR1EB(
   origin: RescueSortieOriginR1EB,
   ackProof: RescueCrewProofR1E,
   command: RescueSortieOrderR1EB,
+  initialization?: {initialCutterIntegrityPercent:number},
 ): { record: RescueSortieRecordR1EB; readout: RescueSortieReadoutR1EB } | null {
   const ack = inspectRescueCrewProofR1E(ackProof, origin.ownerCreatedAt);
-  if (!validOrigin(origin) || !ack) return null;
-  const inspected = raw ? inspectRescueSortieR1EB(raw, origin, ack) : null;
+  const initialIntegrity = initialization?.initialCutterIntegrityPercent ?? 100;
+  if (!Number.isSafeInteger(initialIntegrity) || initialIntegrity < 1 || initialIntegrity > 100 ||
+    !validOrigin(origin) || !ack) return null;
+  const inspected = raw ? inspectRescueSortieR1EB(raw, origin, ack, initialization) : null;
   if (raw && (!inspected?.record || !inspected.readout)) return null;
   const normalized = parseOrder(command, origin.ownerCreatedAt);
   if (!normalized) return null;
-  const next = step(origin, ack, inspected?.readout ?? null, normalized);
+  const next = step(origin, ack, inspected?.readout ?? null, normalized, false, false, initialIntegrity);
   if (!next) return null;
   const record: RescueSortieRecordR1EB = {
     ...origin, version: 1, missionId: rescueSortieMissionIdR1EB(origin.tripId),

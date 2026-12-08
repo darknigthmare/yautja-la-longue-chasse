@@ -7,6 +7,10 @@ import {
   spaceRescueCampaignArrivalR1EE, spaceRescuePlayerJournalSuccessorR1EE,
   spaceRescuePlayerPresenceR1EE,
 } from './spaceRescuePresenceR1EE';
+import {
+  currentSpaceRescueRecoveryR1EH, spaceRescueRecoveryActiveR1EH,
+  spaceRescueRecoveryStateSuccessorR1EH,
+} from './spaceRescueRecoveryPresenceR1EH';
 
 /** Read the existing campaign owners; this guard creates no location ledger. */
 export type SpaceRescueContinuityCampaignR1E = Pick<SaveGame,
@@ -36,6 +40,9 @@ export function spaceRescueClanVisitRefusalR1E(
   save: SpaceRescueContinuityCampaignR1E,
   action: ClanShipDockingAction,
 ): string | null {
+  const recoveryMission = currentSpaceRescueRecoveryR1EH(save);
+  if (spaceRescueRecoveryActiveR1EH(recoveryMission) && recoveryMission!.readout.phase !== 'prepared')
+    return 'Le retour vers ta coque est engagé. Termine la rotation du cotre avant de reprendre une visite.';
   const presence = spaceRescuePlayerPresenceR1EE(save);
   if (presence.clanArrival) return action.type === 'move-room' ? null
     : 'Tu es arrivé au Clan Ship par le cotre. Ta coque personnelle est restée au signal de détresse.';
@@ -62,6 +69,9 @@ export function spaceRescueClanVisitSuccessorR1E(
   next: SpaceRescueContinuityCampaignR1E,
 ): boolean {
   if (previous.createdAt !== next.createdAt) return false;
+  if (spaceRescueRecoveryActiveR1EH(currentSpaceRescueRecoveryR1EH(previous)) ||
+      spaceRescueRecoveryActiveR1EH(currentSpaceRescueRecoveryR1EH(next)))
+    return spaceRescueRecoveryStateSuccessorR1EH(previous, next);
   const beforeTrip = previous.spaceRoutesV159?.trip;
   const afterTrip = next.spaceRoutesV159?.trip;
 

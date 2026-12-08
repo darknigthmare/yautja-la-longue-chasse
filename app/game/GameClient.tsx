@@ -137,6 +137,10 @@ import { rescueInterventionClearForDepartureR1EF, rescueSortieReturnRequiredR1EB
 import { spaceRescueClanVisitRefusalR1E } from './systems/spaceRescueContinuityR1E';
 import { spaceRescuePlayerPresenceR1EE, spaceRescueCampaignArrivalR1EE, spaceRescuePlayerEntryRefusalR1EE } from './systems/spaceRescuePresenceR1EE';
 import SpaceRescueTransferSceneR1EE from './SpaceRescueTransferSceneR1EE';
+import SpaceRescueRecoverySceneR1EH from './SpaceRescueRecoverySceneR1EH';
+import { currentSpaceRescueRecoveryR1EH, spaceRescueRecoveryCampaignR1EH } from './systems/spaceRescueRecoveryPresenceR1EH';
+import type { RescueRecoveryReadoutR1EH } from './systems/spaceRescueRecoveryR1EH';
+import { clanShipInteriorRoomRoute } from './systems/clanShipInterior';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, spaceRescueContactBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -1080,8 +1084,26 @@ const RESCUE_CLAN_SCREENS_R1EE: ReadonlySet<Screen> = new Set([
   'justice', 'clan-chronicle', 'clan-war', 'sprite-library',
 ]);
 
+/** Preparation still belongs to the real clan room. Only an observed entry
+ * gives the recovery scene ownership of the hunter and their controls. */
+function rescueRecoveryOwnsSceneR1EH(phase: RescueRecoveryReadoutR1EH['phase'] | undefined): boolean {
+  return phase !== undefined && !['prepared', 'cancelled', 'closed-returned'].includes(phase);
+}
+
+function rescueRecoveryArrivalContextR1EH(save: SaveGame) {
+  const docking = save.clanShipDocking;
+  return docking?.status === 'aboard' && docking.arrival ? {
+    missionId: docking.arrival.missionId,
+    craftInstanceId: docking.arrival.craftInstanceId,
+    roomId: docking.roomId,
+  } : null;
+}
+
 /** A stale callback must not create another physical player while rescue owns them. */
 function rescuePhysicalActivityRefusalR1EE(save: SaveGame): string | null {
+  const recovery = currentSpaceRescueRecoveryR1EH(save)?.readout;
+  if (recovery && !['cancelled', 'closed-returned'].includes(recovery.phase))
+    return 'Le retour vers ta coque est engagé. Reprends le contrat du cotre avant de commencer une autre activité.';
   const presence = spaceRescuePlayerPresenceR1EE(save);
   if (presence.activeTransfer) return 'Reprends le passage de secours à son dernier seuil confirmé avant de changer de lieu.';
   if (presence.clanArrival) return 'Tu es arrivé au clan par le cotre. Ta coque reste sur sa route ; son accès attend une récupération réelle.';
@@ -1254,6 +1276,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     screen === "trophies" || screen === "codex" || screen === "medbay" ||
     screen === "training" || screen === "justice" || screen === "mobility";
   const rescuePresenceR1EE = useMemo(() => spaceRescuePlayerPresenceR1EE(save), [save]);
+  const rescueRecoveryR1EH = useMemo(() => currentSpaceRescueRecoveryR1EH(save), [save]);
+  const rescueRecoveryReadoutR1EH = rescueRecoveryR1EH?.readout ?? null;
+  const rescueRecoveryActiveR1EH = !!rescueRecoveryReadoutR1EH &&
+    !['cancelled', 'closed-returned'].includes(rescueRecoveryReadoutR1EH.phase);
+  const rescueRecoverySceneR1EH = rescueRecoveryOwnsSceneR1EH(rescueRecoveryReadoutR1EH?.phase);
+  const rescueRecoveryReturnedR1EH = rescueRecoveryReadoutR1EH?.phase === 'closed-returned';
   const rescueInterventionActiveR1EF = useMemo(() => !!activeSpaceRescuePresenceR1EF(save)?.interventionActive, [save]);
   const rescuePassageReadoutR1EE = rescuePresenceR1EE.readout;
   const rescueEntryRefusalR1EE = spaceRescuePlayerEntryRefusalR1EE(save);
@@ -1267,13 +1295,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     !rescueSortieReturnRequiredR1EB(rescuePassageReadoutR1EE) &&
     (!rescuePassageReadoutR1EE.player || rescuePassageReadoutR1EE.player.stage === 'cancelled');
   const personalLegacyOverlayR2 = screen === "legacy-finale-r2" && legacyVisitR2?.site.kind === "ship";
-  const rescueOwnsPhysicalSceneR1EE = rescuePresenceR1EE.activeTransfer || rescueInterventionActiveR1EF || rescueTransportActiveR1EG;
+  const rescueOwnsPhysicalSceneR1EE = rescueRecoverySceneR1EH || rescuePresenceR1EE.activeTransfer || rescueInterventionActiveR1EF || rescueTransportActiveR1EG;
   const deckVisible = !rescueOwnsPhysicalSceneR1EE && !rescuePresenceR1EE.clanArrival && !newGamePhase &&
     (screen === "deck" || personalLegacyOverlayR2 || (shipStationOpen && hubLocation === "deck"));
   const clanShipState = normalizeClanShipDocking(save.clanShipDocking, save.createdAt, selectedShipId);
   const clanShipActiveContract = save.clanShipOperations?.activeContract
     ? clanShipContract(save.clanShipOperations.activeContract.contractId) : null;
-  const clanShipVisible = !rescueTransportActiveR1EG && (screen === "clan-ship" || (shipStationOpen && hubLocation === "clan-ship"));
+  const clanShipVisible = !rescueRecoverySceneR1EH && !rescueTransportActiveR1EG && (screen === "clan-ship" || (shipStationOpen && hubLocation === "clan-ship"));
   // Keep the physical room and avatar alive while consulting any of its services,
   // including the council (which has its own full-screen panel).
   const clanShipMounted = !rescueOwnsPhysicalSceneR1EE && (clanShipVisible ||
@@ -1287,10 +1315,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const homeworldMounted = !rescueOwnsPhysicalSceneR1EE && !rescuePresenceR1EE.clanArrival && !firstShock && !cohortRace && !rivalRace && !littleTrail && (screen === "homeworld" || (hubLocation === "homeworld" && (shipStationOpen || (screen === "clan-chronicle" && chronicleReturnScreen === "homeworld") || screen === "clan-war" || screen === "sprite-library" || screen === "mausoleum" || screen === "pit" || screen === "pit-narrative" || screen === "homeworld-region-v68" || screen === "homeworld-passage-v67" || screen === "homeworld-expedition" || screen === "glass-desert-expedition" || screen === "ship-acquisition-v89")));
   useEffect(() => {
     if (!hydrated) return;
-    const destination = rescuePresenceR1EE.activeTransfer ? 'deck'
+    const destination = rescueRecoverySceneR1EH || rescuePresenceR1EE.activeTransfer ? 'deck'
       : rescuePresenceR1EE.clanArrival ? 'clan-ship' : rescueInterventionActiveR1EF ? 'map' : null;
     const physicalHub = destination === 'clan-ship' ? 'clan-ship' : 'deck';
-    const correctScreen = rescuePresenceR1EE.activeTransfer ? screen === 'deck'
+    const correctScreen = rescueRecoverySceneR1EH || rescuePresenceR1EE.activeTransfer ? screen === 'deck'
       : rescuePresenceR1EE.clanArrival ? RESCUE_CLAN_SCREENS_R1EE.has(screen) : screen === 'map';
     if (!destination || hubLocation === physicalHub && correctScreen) return;
     // The priority renderer already withholds incompatible scenes. Synchronize
@@ -1300,7 +1328,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (!correctScreen) setScreen(destination);
     });
     return () => window.cancelAnimationFrame(restore);
-  }, [hydrated, rescuePresenceR1EE.activeTransfer, rescuePresenceR1EE.clanArrival, rescueInterventionActiveR1EF, screen, hubLocation]);
+  }, [hydrated, rescueRecoverySceneR1EH, rescuePresenceR1EE.activeTransfer, rescuePresenceR1EE.clanArrival, rescueInterventionActiveR1EF, screen, hubLocation]);
 
   const previousMasterVolumeRef = useRef(
     save.settings.masterVolume > 0 ? save.settings.masterVolume : 0.8,
@@ -2983,6 +3011,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // The actual clan posts determine whether a rescue RADIO may be acknowledged.
   // This is deliberately separate from dispatch, boarding and passenger transfer.
   const rescueCrewAvailableR1E = useMemo(() => !!spaceRescueCrewProofR1E(save), [save]);
+  // The same pure reducer used by the durable action supplies the hangar's
+  // refusal. Preparing this result neither writes a receipt nor spends marks.
+  const rescueRecoveryReservationRefusalR1EH = useMemo(() => {
+    if (!rescuePresenceR1EE.clanArrival || rescueRecoveryActiveR1EH) return null;
+    const action = { kind: 'rescue-recovery', command: 'reserve' } as const;
+    const ship = spacePersonalShipV159(save);
+    const blocked = spaceRescueContactBlockedV1(save.spaceRoutesV159, action, {
+      ownerCreatedAt: save.createdAt, ship,
+    });
+    if (blocked) return blocked;
+    const result = actSpaceRoutesV159(save.spaceRoutesV159, action, {
+      ownerCreatedAt: save.createdAt, ship, clanMarks: save.profile.clanMarks,
+      rescueCrewProof: spaceRescueCrewProofR1E(save),
+      rescueRecoveryArrival: rescueRecoveryArrivalContextR1EH(save),
+    });
+    return result.accepted ? null : result.message;
+  }, [save, rescuePresenceR1EE.clanArrival, rescueRecoveryActiveR1EH]);
   const spaceTravelContactV1 = useMemo(() => screen === 'map' || screen === 'clan-war'
     ? pendingSpaceTravelContactV1(save.spaceRoutesV159, spacePersonalShipV159(save)) : null, [save, screen]);
   const spaceRouteIncidentPilotV1 = useMemo(() => screen === 'map' || screen === 'clan-war'
@@ -3067,8 +3112,23 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const refusal = spaceRouteRefusalV159(current);
     if (refusal) return refused(refusal);
     const presence = spaceRescuePlayerPresenceR1EE(current);
-    if (presence.clanArrival || (presence.activeTransfer && action.kind !== 'rescue-sortie'))
+    const recovery = currentSpaceRescueRecoveryR1EH(current)?.readout;
+    const recoveryActive = !!recovery && !['cancelled', 'closed-returned'].includes(recovery.phase);
+    if ((presence.clanArrival && action.kind !== 'rescue-recovery') ||
+      (recoveryActive && action.kind !== 'rescue-recovery') ||
+      (presence.activeTransfer && action.kind !== 'rescue-sortie'))
       return refused('La coque personnelle reste à son emplacement. Termine le passage et le retour du cotre avant toute autre action.');
+    if (action.kind === 'rescue-recovery') {
+      if (!gameFocusedV89 || resumableHunt || activeHuntSessionRef.current ||
+          spaceTravelBoardingV1?.fighting || spaceRouteIncidentBattleV1?.fighting)
+        return refused('Le retour vers la coque attend le poste actif et la fin de toute autre scène.');
+      if (['reserve', 'enter'].includes(action.command) &&
+          (screen !== 'clan-ship' || hubLocation !== 'clan-ship' ||
+           current.clanShipDocking?.status !== 'aboard' || current.clanShipDocking.roomId !== 'hangar'))
+        return refused('Rejoins le hangar de réception du clan pour préparer le retour vers ta coque.');
+      if (!['reserve', 'enter', 'cancel'].includes(action.command) && !rescueRecoveryOwnsSceneR1EH(recovery?.phase))
+        return refused('Aucun passage de récupération n’est engagé dans cette scène.');
+    }
     if (action.kind === 'rescue-sortie' && action.command === 'player-transfer-enter' &&
       (screen !== 'deck' || !gameFocusedV89 || resumableHunt || activeHuntSessionRef.current ||
        selectedShipId !== current.spaceRoutesV159?.trip?.manifest.shipId ||
@@ -3117,24 +3177,30 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const result = actSpaceRoutesV159(current.spaceRoutesV159, action,
       { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current),
         rescueCrewProof: (action.kind === 'rescue-homing' && action.command === 'request-clan') ||
-          (action.kind === 'rescue-sortie' && action.command === 'reserve')
+          (action.kind === 'rescue-sortie' && action.command === 'reserve') ||
+          (action.kind === 'rescue-recovery' && action.command === 'reserve')
           ? spaceRescueCrewProofR1E(current) : null,
+        rescueRecoveryArrival: rescueRecoveryArrivalContextR1EH(current),
         clanMarks: current.profile.clanMarks });
     if (!result.accepted || !result.changed) return result;
     // R1E-B reservation / F2 prepaid rotation and debit are one save transaction. A refused
     // write must not show a purchased cutter or silently spend the player's marks.
-    const candidate = spaceRescueCampaignArrivalR1EE({ ...current,
+    const candidate = spaceRescueRecoveryCampaignR1EH(spaceRescueCampaignArrivalR1EE({ ...current,
       spaceRoutesV159: result.state,
       ...(result.clanMarksAfterRescueR1EB === undefined ? {} : {
         profile: {...current.profile, clanMarks: result.clanMarksAfterRescueR1EB},
       }),
-    });
+    }));
     const delta = { spaceRoutesV159: candidate.spaceRoutesV159,
       ...(result.clanMarksAfterRescueR1EB === undefined ? {} : {profile:candidate.profile}),
       ...(candidate.clanShipDocking !== current.clanShipDocking ? {clanShipDocking:candidate.clanShipDocking} : {}),
     };
     if (!persistSocialProgress(delta)) return refused('Déplacement ou sortie non confirmé dans la sauvegarde : le dernier seuil reste conservé.');
-    if (spaceRescuePlayerPresenceR1EE(saveRef.current).clanArrival) {
+    const recovered = currentSpaceRescueRecoveryR1EH(saveRef.current)?.readout;
+    if (action.kind === 'rescue-recovery' &&
+        (recovered?.phase === 'closed-returned' || rescueRecoveryOwnsSceneR1EH(recovered?.phase))) {
+      setHubLocation('deck'); setScreen('deck');
+    } else if (spaceRescuePlayerPresenceR1EE(saveRef.current).clanArrival) {
       setHubLocation('clan-ship'); setScreen('clan-ship');
     }
     return { ...result, state: saveRef.current.spaceRoutesV159 ?? null };
@@ -3308,17 +3374,21 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   // The shared intervention clock advances only in active hubs/navigation.
   // It never erases a warrant and does not write once per animation frame.
   useEffect(() => {
-    if (settingsOpen || rescuePresenceR1EE.activeTransfer || rescueInterventionActiveR1EF || !["deck", "homeworld", "map", "justice"].includes(screen)) return;
+    if (settingsOpen || rescueRecoverySceneR1EH || rescuePresenceR1EE.activeTransfer || rescueInterventionActiveR1EF || !["deck", "homeworld", "map", "justice"].includes(screen)) return;
     const timer = window.setInterval(() => {
       const current = saveRef.current.justice;
       if (document.hidden || current.detention || current.intervention.cooldownTicks <= 0) return;
       persistJusticeProgress(advanceJusticeTime(current, 300));
     }, 5000);
     return () => window.clearInterval(timer);
-  }, [screen, settingsOpen, rescuePresenceR1EE.activeTransfer, rescueInterventionActiveR1EF, persistJusticeProgress]);
+  }, [screen, settingsOpen, rescueRecoverySceneR1EH, rescuePresenceR1EE.activeTransfer, rescueInterventionActiveR1EF, persistJusticeProgress]);
 
   const go = useCallback(
     (next: Screen) => {
+      if (rescueRecoveryOwnsSceneR1EH(currentSpaceRescueRecoveryR1EH(saveRef.current)?.readout.phase)) {
+        setToast('Le passage du cotre conserve ta présence. Termine le retour vers ta coque ou reprends son dernier seuil.');
+        return;
+      }
       if (activeSpaceRescuePresenceR1EF(saveRef.current)?.interventionActive &&
           !['map', 'title'].includes(next)) {
         setScreen('map');
@@ -3506,6 +3576,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const commitClanShipAction = useCallback((action: ClanShipDockingAction): boolean => {
     const current = saveRef.current;
+    if (rescueRecoveryOwnsSceneR1EH(currentSpaceRescueRecoveryR1EH(current)?.readout.phase)) {
+      setToast('Le chasseur a quitté le hangar par le cotre. Termine sa traversée avant de changer de salle.'); return false;
+    }
     if (activeSpaceRescuePresenceR1EF(current)?.interventionActive) {
       setToast('L’intervention à bord doit être terminée avant une manœuvre au Clan Ship.'); return false;
     }
@@ -3519,7 +3592,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const personalShipId = loadShipProgression(current).selectedShipId;
     const state = normalizeClanShipDocking(current.clanShipDocking, current.createdAt, personalShipId);
     if (!state) return false;
-    if (!tribunalAccessV147(current.tribunalV147).clanShip && action.type !== tribunalClanShipDepartureV147(state.status)) {
+    const rescueDepartureRoom = !!spaceRescuePlayerPresenceR1EE(current).clanArrival &&
+      action.type === 'move-room' && clanShipInteriorRoomRoute(state.roomId, 'hangar')[1] === action.roomId;
+    if (!tribunalAccessV147(current.tribunalV147).clanShip &&
+        action.type !== tribunalClanShipDepartureV147(state.status) && !rescueDepartureRoom) {
       setToast("Le navire de clan est fermé pendant l’exil. Rejoins le pont personnel."); return false;
     }
     const result = actClanShipDocking(state, action, { ownerCreatedAt: current.createdAt, personalShipId });
@@ -5637,7 +5713,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     );
   }, [clearHuntSession, importCandidate, screen, archiveTransferBusy]);
 
-  const campaignLocation: CampaignResumeLocation = rescueTransportActiveR1EG ? 'rescue-transport' : screen === "game-reserve" ? "game-reserve" : screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90" || soloV90NeedsScene(save.soloV90) || soloV70NeedsScene(save.soloV70) || soloV69NeedsScene(save.soloV69) || soloV68NeedsScene(save.soloV68) || soloV67NeedsScene(save.soloV67) || soloV66NeedsScene(save.soloV66) || youthCampaignNeedsScene(save.youthTraining) ? "youth-training" : screen === "prologue" || save.prologue?.status === "active" ? "prologue" : screen === "mission" || resumableHunt ? "mission"
+  const campaignLocation: CampaignResumeLocation = rescueRecoveryActiveR1EH || rescueTransportActiveR1EG ? 'rescue-transport' : screen === "game-reserve" ? "game-reserve" : screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90" || soloV90NeedsScene(save.soloV90) || soloV70NeedsScene(save.soloV70) || soloV69NeedsScene(save.soloV69) || soloV68NeedsScene(save.soloV68) || soloV67NeedsScene(save.soloV67) || soloV66NeedsScene(save.soloV66) || youthCampaignNeedsScene(save.youthTraining) ? "youth-training" : screen === "prologue" || save.prologue?.status === "active" ? "prologue" : screen === "mission" || resumableHunt ? "mission"
     : newGamePhase ? "new-game" : save.planetArrival ? "planet-arrival"
     : screen === "wolf-castle" || (save.wolfCastle && save.wolfCastle.status !== 'departed') ? 'wolf-castle'
     : save.buriedCradle && ['active', 'suspended'].includes(save.buriedCradle.status) ? 'buried-cradle'
@@ -6026,6 +6102,22 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       data-menu-gamepad-enabled={menuGamepadEnabled&&!warHeroOwnsInput} data-war-hero-input-owner={warHeroOwnsInput} data-war-hero-exit-ready={warHeroExitReady} data-game-content-version={GAME_CONTENT_VERSION} data-campaign-session={entry.slotId} data-campaign-owner={entry.ownerCreatedAt}>
       <BlackGodChronicleClosedV162 save={save} busy={campaignSaveBusy} onMainMenu={() => { void returnToMainMenu(); }} />
       {campaignSaveMessage && <p role="status">{campaignSaveMessage}</p>}
+    </main>
+  );
+
+  // The recovery journal takes over the same received hunter. Keeping the old
+  // E receipt in the save must not mount its clan avatar behind this scene.
+  if (rescueRecoverySceneR1EH && rescueRecoveryReadoutR1EH) return (
+    <main ref={gameShellRef} className="game-shell" data-rescue-recovery-session-r1eh>
+      <div className="screen-safe">
+        <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Pause / réglages</button>
+        <button type="button" className="ghost-button" onClick={() => { void returnToMainMenu(); }}>Menu · retour conservé</button>
+        <SpaceRescueRecoverySceneR1EH save={save} readout={rescueRecoveryReadoutR1EH}
+          suspended={settingsOpen || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy || !gameFocusedV89}
+          onAction={onSpaceRouteActionV159} />
+        {toast && <p role="status">{toast}</p>}
+      </div>
+      {settingsDialogR1EE}
     </main>
   );
 
@@ -6705,6 +6797,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 onOperations={commitClanShipOperations}
                 onHullProject={onClanHullProject}
                 onHullRepairR1D={onHullRepairR1D}
+                rescueRecovery={rescuePresenceR1EE.clanArrival ? {
+                  readout: rescueRecoveryReadoutR1EH,
+                  refusal: rescueRecoveryReservationRefusalR1EH,
+                  onAction: onSpaceRouteActionV159,
+                } : undefined}
                 elderWorkshop={canWorkWithClanArmorerV172(save) ? (
                   <ElderWorkshopV172 save={save} disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy ||
                     !!archiveRecoveryIssue || campaignSaveBusy || !gameFocusedV89} onCommand={onElderWorkshopCommandV172} />
@@ -6791,11 +6888,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 </button>
               </div>
               <ShipInterior25D
-                rescueTransfer={rescueCanEnterR1EE || rescueSourceR1EF || rescuePassageReadoutR1EE?.player?.stage === 'cancelled' ? {
-                  restoreKey: rescuePassageReadoutR1EE?.player?.stage === 'cancelled'
+                rescueTransfer={rescueRecoveryReturnedR1EH || rescueCanEnterR1EE || rescueSourceR1EF || rescuePassageReadoutR1EE?.player?.stage === 'cancelled' ? {
+                  restoreKey: rescueRecoveryReturnedR1EH ? rescueRecoveryR1EH!.record.missionId + ':recovered-airlock'
+                    : rescuePassageReadoutR1EE?.player?.stage === 'cancelled'
                     ? rescuePresenceR1EE.missionId + ':personal-airlock'
                     : rescueSourceR1EF ? rescuePresenceR1EE.missionId + ':intervention-source:' + rescuePassageReadoutR1EE?.intervention?.steps : undefined,
-                  restoreSource: rescueSourceR1EF ?? undefined,
+                  restoreSource: rescueRecoveryReturnedR1EH ? undefined : rescueSourceR1EF ?? undefined,
                   entryRefusal: rescueEntryRefusalR1EE,
                   onBegin: rescueCanEnterR1EE ? (observation) => onSpaceRouteActionV159({kind:'rescue-sortie',
                     command:'player-transfer-enter',observation}).accepted : undefined,
@@ -6890,7 +6988,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             onApplyLoadout={applyShipLoadout}
             onShipAppearanceChange={commitShipAppearance}
             onSelectedShipChange={setSelectedShipId}
-            lockShipSelection={!!resumableHunt || !!rescuePresenceR1EE.clanArrival}
+            lockShipSelection={!!resumableHunt || rescueRecoveryActiveR1EH || !!rescuePresenceR1EE.clanArrival}
             onNotify={setToast}
           />
         </Suspense>
@@ -6936,7 +7034,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               onOpenPit={openPit}
               onApplyLoadout={applyShipLoadout}
               onSelectedShipChange={setSelectedShipId}
-              lockShipSelection={!!resumableHunt || !!rescuePresenceR1EE.clanArrival}
+              lockShipSelection={!!resumableHunt || rescueRecoveryActiveR1EH || !!rescuePresenceR1EE.clanArrival}
               onNotify={setToast}
             />
           </section>

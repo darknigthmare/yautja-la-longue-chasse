@@ -1,5 +1,7 @@
 # SYS-02 R1E-E — Passage du joueur, retour du cotre et réception au clan
 
+**Complément courant — 8 décembre 2026 :** le [retour H vers la coque](SYS02-RETOUR-COQUE-APRES-RECEPTION-R1E-H-20261208.md) ajoute une expédition après réception E durable, pour **180 marques sur le solde courant**, avec une coque d’intégrité **strictement positive**, trois spécialistes disponibles et le même cotre. Le joueur rejoint physiquement sa coque ; sa route reprend après le retour du cotre vide. Le [contrat anticipé F2](SYS02-TRANSPORT-PASSAGER-ACCUEIL-R1E-F2-20261208.md) demeure distinct et doit être payé avant le premier départ. Le bilan E ci-dessous conserve ses preuves, ses nombres de vérification et ses limites historiques ; ses mentions d’une récupération encore ouverte décrivent ce lot. SYS-02 global reste partiel.
+
 **8 décembre 2026 — prolongement vérifié de la PR #278, conservée en brouillon.**
 
 Le chasseur peut désormais gagner son véritable sas, parcourir à pied la liaison avec le cotre, rentrer à son bord et débarquer au Clan Ship. Son vaisseau personnel reste à la position du SOS, avec le même voyage, les mêmes avaries et le même reçu de propriété. L’arrivée du joueur ne crée pas de mouillage pour cette coque.

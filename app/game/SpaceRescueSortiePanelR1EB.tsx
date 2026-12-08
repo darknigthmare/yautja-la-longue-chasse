@@ -17,7 +17,7 @@ import type {SpaceRoutesActionV159, SpaceRoutesResultV159} from "./systems/space
 import styles from "./SpaceRescueSortiePanelR1EB.module.css";
 
 export default function SpaceRescueSortiePanelR1EB({
-  origin, ackProof, record, crewReady, clanMarks, save, disabled = false, onAction,
+  origin, ackProof, record, crewReady, clanMarks, save, recoveredToHull = false, disabled = false, onAction,
 }: {
   origin:RescueSortieOriginR1EB;
   ackProof:RescueCrewProofR1E;
@@ -25,6 +25,8 @@ export default function SpaceRescueSortiePanelR1EB({
   crewReady:boolean;
   clanMarks:number|undefined;
   save?:SaveGame;
+  /** Presentation of E's historical receipt after a separately proved H return. */
+  recoveredToHull?:boolean;
   disabled?:boolean;
   onAction:(action:SpaceRoutesActionV159)=>SpaceRoutesResultV159;
 }) {
@@ -46,8 +48,10 @@ export default function SpaceRescueSortiePanelR1EB({
     data-sortie-phase={info?.phase??'unreserved'} aria-labelledby={titleId}>
     <p className={styles.eyebrow}>URGENCE / SECOURS DU CLAN</p>
     <h3 id={titleId}>{info ? 'Mission du cotre de secours' : 'Préparer un cotre de secours'}</h3>
-    <p>La réponse radio est authentifiée. Prépare le cotre, rejoins le signal de détresse
-      et contrôle le sas. Garde assez de carburant pour le retour au clan.</p>
+    {recoveredToHull ? <p>Le secours et la réception au clan restent au journal.
+      Une expédition distincte t’a ensuite ramené dans ta coque.</p>
+      : <p>La réponse radio est authentifiée. Prépare le cotre, rejoins le signal de détresse
+        et contrôle le sas. Garde assez de carburant pour le retour au clan.</p>}
     <dl className={styles.metrics}>
       <div><dt>Appareil</dt><dd>{RESCUE_CUTTER_R1EB.name}</dd></div>
       <div><dt>Équipage</dt><dd>Veille des Astres · Suture Noire · Garde du Seuil</dd></div>
@@ -73,7 +77,7 @@ export default function SpaceRescueSortiePanelR1EB({
           info.phase==='clan-hangar'?'Cotre au hangar du clan':
           info.phase==='closed-transport'?'Passage et retour du chasseur terminés':
           info.phase==='at-clan-with-player'?'Au clan · débarquement à pied':
-          info.phase==='closed-player-rescued'?'Chasseur reçu au Clan Ship':'Retour clos sans extraction'}</dd></div>
+          info.phase==='closed-player-rescued'?(recoveredToHull?'Réception au clan · historique':'Chasseur reçu au Clan Ship'):'Retour clos sans extraction'}</dd></div>
         <div><dt>Distance du point d’origine</dt><dd>{info.legsFromBase}/{info.legsRequired} segments</dd></div>
         <div><dt>Carburant restant</dt><dd>{info.fuelRemaining}/{info.fuelLoaded} unités</dd></div>
       </dl>
@@ -132,8 +136,9 @@ export default function SpaceRescueSortiePanelR1EB({
       </p>}
       {info.phase==='at-clan-with-player'&&<p role="status">Le cotre a atteint le hangar.
         Termine la traversée de la passerelle à pied pour être reçu au Clan Ship.</p>}
-      {info.phase==='closed-player-rescued'&&<p role="status">Tu as été reçu au Clan Ship.
-        Ta coque personnelle et ses avaries restent au point de détresse ; elle n’a pas été remorquée.</p>}
+      {info.phase==='closed-player-rescued'&&<p role="status">{recoveredToHull
+        ? 'Tu as retrouvé ta coque par son sas. Le cotre est rentré au clan ; le poste de route relit maintenant l’état réel de ton vaisseau.'
+        : 'Tu as été reçu au Clan Ship. Ta coque personnelle et ses avaries restent au point de détresse ; elle n’a pas été remorquée.'}</p>}
       {record&&<details className={styles.receipt}>
         <summary>Journal de la sortie</summary>
         <dl className={styles.metrics}>

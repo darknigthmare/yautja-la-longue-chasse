@@ -87,6 +87,8 @@ import {spaceRescueContactBlockedV1} from "./systems/spaceTravelBoardingV1";
 import { spaceRescueClanVisitSuccessorR1E } from "./systems/spaceRescueContinuityR1E";
 import { spaceRescueTransportSuccessorR1EG } from "./systems/spaceRescueTransportContinuityR1EG";
 import { spaceRescueCampaignMatchesR1EE, spaceRescuePlayerSuccessorR1EE } from "./systems/spaceRescuePresenceR1EE";
+import {spaceRescueRecoveryCampaignMatchesR1EH, spaceRescueRecoverySuccessorR1EH} from './systems/spaceRescueRecoveryPresenceR1EH';
+import {spaceRescueCrewProofR1E} from './systems/spaceRescueCrewProofR1E';
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
   inspectEarthOkavangoV171 } from "./systems/earthOkavangoV171";
@@ -2247,14 +2249,17 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
     entry.orders.flatMap(order => order.kind === "request-clan" ? [order.proof] : [])) ?? [];
   const sortieReceipts = save.spaceRoutesV159?.rescueSortieLogR1EB?.flatMap(entry =>
     entry.orders.flatMap(order => order.kind === "reserve" ? [order.proof] : [])) ?? [];
-  if (rescueReceipts.length || sortieReceipts.length) {
+  const recoveryReceipts = save.spaceRoutesV159?.rescueRecoveryLogR1EH?.flatMap(entry =>
+    entry.orders.flatMap(order => order.kind === 'reserve' ? [order.proof] : [])) ?? [];
+  if (rescueReceipts.length || sortieReceipts.length || recoveryReceipts.length) {
     const crewArchive = inspectClanShipOperations(save.clanShipOperations, save.createdAt).state;
-    if (!crewArchive || [...rescueReceipts, ...sortieReceipts].some(proof =>
+    if (!crewArchive || [...rescueReceipts, ...sortieReceipts, ...recoveryReceipts].some(proof =>
       proof.rosterRevision > crewArchive.revision ||
       proof.crewIds.some(id => !crewArchive.recruitedNpcIds.includes(id))))
       return { save: null, failure: "invalid-save" };
   }
-  if (!spaceRescueCampaignMatchesR1EE(save)) return { save: null, failure: "invalid-save" };
+  if (!spaceRescueCampaignMatchesR1EE(save) || !spaceRescueRecoveryCampaignMatchesR1EH(save))
+    return { save: null, failure: "invalid-save" };
   const rescuePresence = activeSpaceRescuePresenceR1EF(save);
   const rescueTransport = currentSpaceRescueMissionR1EF(save)?.readout.transport;
   // An imported F2 contract may not bypass the hostile-contact admission that
@@ -2418,6 +2423,8 @@ function persistCampaign(
       if (!spaceRescuePlayerSuccessorR1EE(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueClanVisitSuccessorR1E(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueTransportSuccessorR1EG(previous, requested)) return failed("save-conflict", previous);
+      if (!spaceRescueRecoverySuccessorR1EH(previous, requested, spaceRescueCrewProofR1E(previous)))
+        return failed("save-conflict", previous);
       if (previous.prologue?.ceremonyM006 !== requested.prologue?.ceremonyM006 ||
           previous.prologue?.templeTriadFirstM017 !== requested.prologue?.templeTriadFirstM017) return failed("save-conflict", previous);
       // This receipt ledger belongs to the confirmed campaign write. Refuse a

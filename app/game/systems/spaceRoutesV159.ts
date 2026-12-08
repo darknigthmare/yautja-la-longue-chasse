@@ -26,6 +26,13 @@ import {clanShipHasPersonalBerth} from './clanShipDocking';
 import {activeSpaceRescuePresenceR1EF} from './spaceRescuePresenceR1EF';
 import {RESCUE_TRANSPORT_PRICE_R1EG} from './spaceRescueTransportR1EG';
 import type {ClanShipRoomId} from './clanShipDocking';
+import {
+  actRescueRecoveryR1EH, inspectRescueRecoveryR1EH, currentRescueRecoveryR1EH,
+  rescueRecoveryExtractionR1EH, rescueRecoveryClosedR1EH,
+  RESCUE_RECOVERY_PRICE_R1EH,
+  type RescueRecoveryRecordR1EH, type RescueRecoveryOrderR1EH,
+  type RescueRecoveryEntryObservationR1EH,
+} from './spaceRescueRecoveryR1EH';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
 
@@ -287,6 +294,8 @@ export interface SpaceRoutesStateV159 {
   rescueHomingLogR1E?: RescueHomingRecordR1E[];
   /** Original cutter: paid reservation, flight and observed player-only passage. */
   rescueSortieLogR1EB?: RescueSortieRecordR1EB[];
+  /** Latest paid post-extraction rotation per SOS; the extraction never resets. */
+  rescueRecoveryLogR1EH?: RescueRecoveryRecordR1EH[];
   /** Explicit approval for the next departure from the real W3-S18 post. */
   w3S18Passage?: W3S18PassageAgreementV159;
   orbitalSignals?: OrbitalSignalReceiptV175[];
@@ -354,6 +363,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
 } {
   if (raw === undefined || raw === null) return { status: 'absent', state: null };
   if (record(raw) && typeof raw.version === 'number' && raw.version > SPACE_ROUTES_V159_VERSION) return { status: 'future-version', state: null };
+  if (record(raw) && Array.isArray(raw.rescueRecoveryLogR1EH) && raw.rescueRecoveryLogR1EH.some(entry =>
+    record(entry) && typeof entry.version === 'number' && entry.version > 1)) return {status:'future-version',state:null};
   const invalid = { status: 'invalid-save' as const, state: null };
   if (!record(raw) || !optionalPassageKeys(raw, ['version', 'ownerCreatedAt', 'tripSequence', 'location', 'currentSystemId', 'trip', 'incidentLog', 'arrivals',
         ...(Object.hasOwn(raw, 'orbitalSignals') ? ['orbitalSignals'] : []),
@@ -362,6 +373,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         ...(Object.hasOwn(raw, 'shipHullSuppliesR1D') ? ['shipHullSuppliesR1D'] : []),
         ...(Object.hasOwn(raw, 'distressLogR1C') ? ['distressLogR1C'] : []),
         ...(Object.hasOwn(raw, 'rescueHomingLogR1E') ? ['rescueHomingLogR1E'] : []),
+        ...(Object.hasOwn(raw, 'rescueRecoveryLogR1EH') ? ['rescueRecoveryLogR1EH'] : []),
         ...(Object.hasOwn(raw, 'rescueSortieLogR1EB') ? ['rescueSortieLogR1EB'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
@@ -561,17 +573,40 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         hullInstanceId: signal.hullInstanceId, atLeg: signal.atLeg,
         sourceSystemId: signal.originSystemId,
       }, acknowledgment.proof);
+      const recoveries = Array.isArray(raw.rescueRecoveryLogR1EH)
+        ? raw.rescueRecoveryLogR1EH.filter(candidate => record(candidate) && candidate.extractionMissionId === inspected.record?.missionId) : [];
+      const recovered = recoveries.length === 1 && !!inspected.record && !!inspected.readout &&
+        inspectRescueRecoveryR1EH(recoveries[0],inspected.record,inspected.readout).readout?.phase === 'closed-returned';
       if (!inspected.record || !inspected.readout ||
         rescueSortieLogR1EB.some(item => item.tripId === signal.tripId) ||
-        (!['closed-no-extraction','closed-transport'].includes(inspected.readout.phase) &&
+        (!recovered && !['closed-no-extraction','closed-transport'].includes(inspected.readout.phase) &&
           trip?.tripId !== signal.tripId) ||
-        (inspected.readout.player && inspected.readout.player.stage !== 'cancelled' &&
+        (!recovered && inspected.readout.player && inspected.readout.player.stage !== 'cancelled' &&
           (trip?.legsDone !== signal.atLeg || trip?.returnV1))) return invalid;
       // F2 carries the player separately. Its source hull cannot leave the
       // rendezvous during the promised return rotation, even in an import.
       if (inspected.readout.transport && inspected.readout.transport.phase !== 'closed' &&
           (!trip || trip.legsDone !== signal.atLeg || trip.returnV1)) return invalid;
       rescueSortieLogR1EB.push(inspected.record);
+    }
+  }
+  const rescueRecoveryLogR1EH:RescueRecoveryRecordR1EH[]=[];
+  if (Object.hasOwn(raw,'rescueRecoveryLogR1EH')) {
+    if (!Array.isArray(raw.rescueRecoveryLogR1EH) || raw.rescueRecoveryLogR1EH.length > LOG_LIMIT) return invalid;
+    const projection={ownerCreatedAt,trip,distressLogR1C,rescueHomingLogR1E,rescueSortieLogR1EB};
+    for (const candidate of raw.rescueRecoveryLogR1EH) {
+      if (record(candidate) && typeof candidate.version === 'number' && candidate.version > 1)
+        return {status:'future-version',state:null};
+      if (!record(candidate) || typeof candidate.extractionMissionId !== 'string') return invalid;
+      const extraction=rescueRecoveryExtractionR1EH(projection,candidate.extractionMissionId);
+      const recovery=extraction && inspectRescueRecoveryR1EH(candidate,extraction.record,extraction.readout);
+      if (!extraction || !recovery?.record || !recovery.readout ||
+        rescueRecoveryLogR1EH.some(item => item.tripId === recovery.record!.tripId)) return invalid;
+      if (recovery.readout.phase !== 'closed-returned' &&
+        (!trip || trip.tripId !== extraction.record.tripId || trip.legsDone !== extraction.record.atLeg || trip.returnV1)) return invalid;
+      if (!rescueRecoveryClosedR1EH(recovery.readout) &&
+        !hullConditionsR1C?.some(hull => hull.hullInstanceId === extraction.record.hullInstanceId && hull.integrityPercent > 0)) return invalid;
+      rescueRecoveryLogR1EH.push(recovery.record);
     }
   }
   // A resolved incident of the active trip is logged exactly once.
@@ -586,6 +621,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     ...(Object.hasOwn(raw, 'distressLogR1C') ? { distressLogR1C } : {}),
     ...(Object.hasOwn(raw, 'rescueHomingLogR1E') ? { rescueHomingLogR1E } : {}),
     ...(Object.hasOwn(raw, 'rescueSortieLogR1EB') ? { rescueSortieLogR1EB } : {}),
+    ...(Object.hasOwn(raw, 'rescueRecoveryLogR1EH') ? { rescueRecoveryLogR1EH } : {}),
     ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
   } };
 }
@@ -661,7 +697,8 @@ export function recordRouteBattleHullV159(
   const inspected = inspectSpaceRoutesV159(state, context.ownerCreatedAt).state;
   const trip = inspected?.trip;
   if (!inspected || !trip || !context.ship.instanceId || !context.ship.owned ||
-      !rescuePlayerOnPersonalHullR1EE(currentRescueSortieReadoutR1EE(inspected)?.player) ||
+      (!rescuePlayerOnPersonalHullR1EE(currentRescueSortieReadoutR1EE(inspected)?.player) &&
+        currentRescueRecoveryR1EH(inspected)?.readout.phase !== 'closed-returned') ||
       context.ship.docked || context.ship.shipId !== trip.manifest.shipId ||
       trip.tripId !== evidence.tripId || trip.incident?.incidentId !== evidence.incidentId ||
       trip.incident.option === null ||
@@ -701,6 +738,9 @@ export type SpaceRoutesActionV159 =
   | { kind: 'rescue-sortie'; command:'intervention-move'; x:number; y:number }
   | { kind: 'rescue-sortie'; command:'intervention-door'; doorId:string }
   | { kind: 'rescue-sortie'; command:'transport-room'; roomId:ClanShipRoomId }
+  | { kind: 'rescue-recovery'; command:'reserve'|'flight-step'|'confirm-source'|'cancel' }
+  | { kind: 'rescue-recovery'; command:'enter'; observation:RescueRecoveryEntryObservationR1EH }
+  | { kind: 'rescue-recovery'; command:'walk'; direction:-1|1; observation:RescuePlayerWalkObservationR1EE }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
@@ -712,6 +752,8 @@ export interface SpaceRoutesContextV159 {
   ownerCreatedAt: string; ship: SpacePersonalShipV159;
   /** Read from existing clan operations and companion residence, never UI-supplied. */
   rescueCrewProof?: RescueCrewProofR1E | null;
+  /** Confirmed E receipt and current clan room, read from the campaign owner. */
+  rescueRecoveryArrival?: {missionId:string;craftInstanceId:string;roomId:ClanShipRoomId} | null;
   /** Real balance from the campaign profile, not a balance generated by this subsystem. */
   clanMarks?: number;
 }
@@ -731,7 +773,10 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (!action || typeof action !== 'object' || !('kind' in action) || typeof action.kind !== 'string')
     return deny('Commande de route illisible.');
   const state = structuredClone(inspected.state ?? createSpaceRoutesV159(context.ownerCreatedAt));
-  if (action.kind !== 'rescue-sortie' &&
+  const recovery=currentRescueRecoveryR1EH(state);
+  if (action.kind !== 'rescue-recovery' && recovery && !rescueRecoveryClosedR1EH(recovery.readout))
+    return deny('La récupération est engagée : retrouve la coque et confirme le retour à vide du cotre avant une autre opération.');
+  if (action.kind !== 'rescue-sortie' && action.kind !== 'rescue-recovery' && recovery?.readout.phase !== 'closed-returned' &&
     !rescuePlayerOnPersonalHullR1EE(currentRescueSortieReadoutR1EE(state)?.player)) {
     return deny('Le chasseur a quitté sa coque. Son voyage, ses avaries et son SOS restent sur place ; aucune manœuvre ni réparation à distance.');
   }
@@ -795,6 +840,53 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
 
   const trip = state.trip;
   if (!trip) return deny('Aucun voyage engagé.');
+  if (action.kind === 'rescue-recovery') {
+    const extractionRecord=state.rescueSortieLogR1EB?.find(item => item.tripId === trip.tripId);
+    const extraction=extractionRecord && rescueRecoveryExtractionR1EH(state,extractionRecord.missionId);
+    if (!extraction || !context.ship.owned || context.ship.docked ||
+      context.ship.instanceId !== extraction.record.hullInstanceId || context.ship.shipId !== trip.manifest.shipId ||
+      trip.legsDone !== extraction.record.atLeg || trip.returnV1)
+      return deny('La récupération exige le reçu d’extraction E et la même coque, toujours au point du SOS.');
+    if (!hull || hull.integrityPercent <= 0)
+      return deny('Cette coque est à 0 % : le cotre ne peut ni la réparer ni la remorquer. Aucun départ de récupération n’est possible.');
+    const arrival=context.rescueRecoveryArrival;
+    if ((action.command === 'reserve' || action.command === 'enter') &&
+      (!arrival || arrival.missionId !== extraction.record.missionId ||
+        arrival.craftInstanceId !== extraction.record.craftInstanceId || arrival.roomId !== 'hangar'))
+      return deny('Rejoins le hangar du Clan Ship avec le reçu de ton arrivée par ce cotre.');
+    const previous=state.rescueRecoveryLogR1EH?.find(item => item.tripId === trip.tripId) ?? null;
+    const previousReadout=previous && inspectRescueRecoveryR1EH(previous,extraction.record,extraction.readout).readout;
+    if (action.command === 'reserve') {
+      if (previous && previousReadout?.phase !== 'cancelled')
+        return deny('Une récupération est déjà préparée ou terminée pour cette coque.');
+      if (!context.rescueCrewProof || !Number.isSafeInteger(context.clanMarks) ||
+        Number(context.clanMarks) < RESCUE_RECOVERY_PRICE_R1EH)
+        return deny('La récupération exige trois officiers disponibles à leur poste et 180 marques pour sa rotation.');
+    } else if (!previous) return deny('Prépare d’abord une expédition de récupération depuis le hangar.');
+    let order:RescueRecoveryOrderR1EH;
+    if (action.command === 'reserve') order={kind:'reserve',proof:context.rescueCrewProof!};
+    else if (action.command === 'enter') order={kind:'enter',observation:action.observation};
+    else if (action.command === 'walk') order={kind:'walk',direction:action.direction,observation:action.observation};
+    else order={kind:action.command};
+    const result=actRescueRecoveryR1EH(action.command === 'reserve' ? null : previous,
+      extraction.record,extraction.readout,order,action.command === 'reserve' ? (previous?.serial ?? 0)+1 : previous?.serial);
+    if (!result) return deny('Étape de récupération impossible : le dernier emplacement confirmé reste conservé.');
+    // Only a cancelled PRE-FLIGHT episode is compacted into its next paid
+    // serial. It has never moved or damaged this cutter. E is never rewritten,
+    // and repeated cancellations cannot exhaust the global 64-SOS journal.
+    state.rescueRecoveryLogR1EH=[...(state.rescueRecoveryLogR1EH ?? []).filter(item => item.tripId !== trip.tripId),result.record];
+    const messages:Record<typeof result.readout.phase,string>={
+      prepared:'Rotation de récupération préparée. Rejoins à pied le seuil d’embarquement du hangar.',
+      'clan-passage':'Parcours la passerelle du clan vers le cotre. Les franchissements sont sauvegardés séparément.',
+      'to-source':'Le cotre rejoint la coque restée au signal, sans déplacer ni réparer celle-ci.',
+      'source-passage':'Sas ouvert sur la coque retrouvée. Parcours réellement la liaison vers son seuil.',
+      'returning-empty':'Le chasseur a rejoint sa coque. Ferme le sas et ramène le cotre vide avant de reprendre le voyage.',
+      'closed-returned':'Retour à la coque confirmé et cotre rentré à vide. Les avaries et le SOS historiques sont conservés.',
+      cancelled:'Récupération annulée au clan avant le décollage. Une nouvelle préparation payante reste possible.',
+    };
+    return {accepted:true,changed:true,state,message:messages[result.readout.phase],
+      ...(action.command === 'reserve' ? {clanMarksAfterRescueR1EB:Number(context.clanMarks)-RESCUE_RECOVERY_PRICE_R1EH} : {})};
+  }
   if (action.kind === 'install-hull-kit') {
     if (!context.ship.owned || context.ship.docked || context.ship.shipId !== trip.manifest.shipId ||
         !context.ship.instanceId) return deny('Kit inaccessible : cette coque doit être réellement acquise et en route.');
@@ -994,6 +1086,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       state.rescueHomingLogR1E = state.rescueHomingLogR1E.filter(entry => retainedSignals.has(entry.tripId));
     if (state.rescueSortieLogR1EB)
       state.rescueSortieLogR1EB = state.rescueSortieLogR1EB.filter(entry => retainedSignals.has(entry.tripId));
+    if (state.rescueRecoveryLogR1EH)
+      state.rescueRecoveryLogR1EH = state.rescueRecoveryLogR1EH.filter(entry => retainedSignals.has(entry.tripId));
     return { accepted:true,changed:true,state,message:
       'Balise de détresse enregistrée sur cette route. Aucun secours, transfert de passagers ou réparation n’est encore confirmé.' };
   }

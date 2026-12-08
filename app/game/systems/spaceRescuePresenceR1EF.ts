@@ -3,6 +3,8 @@ import { inspectRescueHomingR1E, type RescueCrewProofR1E } from './spaceRescueHo
 import { inspectRescueSortieR1EB, rescueSortieClosedR1EB,
   type RescueSortieRecordR1EB, type RescueSortieReadoutR1EB } from './spaceRescueSortieR1EB';
 import type {ClanShipRoomId} from './clanShipDocking';
+import {currentRescueRecoveryR1EH, rescueRecoveryClosedR1EH} from './spaceRescueRecoveryR1EH';
+import type {SpaceRoutesStateV159} from './spaceRoutesV159';
 
 /** A structural campaign view keeps residence independent of the V159 reducer.
  * The save boundary still owns route topology and acquired-hull validation. */
@@ -114,7 +116,21 @@ export function activeSpaceRescuePresenceR1EF(
   save: SpaceRescuePresenceCampaignR1EF,
 ): ActiveSpaceRescuePresenceR1EF | null {
   const mission = currentSpaceRescueMissionR1EF(save);
-  if (!mission || rescueSortieClosedR1EB(mission.readout)) return null;
+  if (!mission) return null;
+  const routes = save.spaceRoutesV159;
+  if (record(routes) && routes.rescueRecoveryLogR1EH !== undefined) {
+    if (!Array.isArray(routes.rescueRecoveryLogR1EH) ||
+        !routes.rescueRecoveryLogR1EH.every(record)) return null;
+    const recovery = currentRescueRecoveryR1EH(routes as unknown as SpaceRoutesStateV159);
+    if (recovery && !rescueRecoveryClosedR1EH(recovery.readout)) return {
+      crewIds:[...recovery.readout.flight.proof.crewIds],
+      // F/F2 own their own controller. H owns a separate physical passage.
+      interventionActive:false,
+      playerInCutter:false,
+      missionId:recovery.record.missionId,
+    };
+  }
+  if (rescueSortieClosedR1EB(mission.readout)) return null;
   const intervention = mission.readout.intervention;
   const playerInCutter = intervention?.player.kind === 'cutter';
   return {

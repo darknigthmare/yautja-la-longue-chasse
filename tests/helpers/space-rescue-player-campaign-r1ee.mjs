@@ -4,7 +4,7 @@ import {createRescueCampaignR1E} from './space-rescue-campaign-r1e.mjs';
 /** Real recruited officers, real acquired hull and actual sortie reducers.
  * Battle damage and reached coordinates are explicit test inputs; this helper
  * does not claim that a person walked the browser scene. */
-export function createRescuePlayerJourneyR1EE(qa) {
+export function createRescuePlayerJourneyR1EE(qa, {hullLeft = 0, kitCount = 0, clanMarks = 500, approachLeg = 0} = {}) {
   const saves = qa.load('app/game/save.ts');
   const routes = qa.load('app/game/systems/spaceRoutesV159.ts');
   const radio = qa.load('app/game/systems/spaceRescueHomingR1E.ts');
@@ -13,8 +13,30 @@ export function createRescuePlayerJourneyR1EE(qa) {
   const presence = qa.load('app/game/systems/spaceRescuePresenceR1EE.ts');
   const walk = qa.load('app/game/systems/spaceRescueWalkR1EE.ts');
   const interior = qa.load('app/game/systems/shipInterior25d.ts');
-  const base = createRescueCampaignR1E(qa, '2026-12-08T15:15:00.000Z');
+  let base = createRescueCampaignR1E(qa, '2026-12-08T15:15:00.000Z');
+  base = {...base, profile:{...base.profile, clanMarks}};
   const ship = routes.spacePersonalShipV159(base);
+  if (kitCount) {
+    const docking = qa.load('app/game/systems/clanShipDocking.ts');
+    const service = qa.load('app/game/systems/spaceHullDockServiceR1D.ts');
+    const supply = qa.load('app/game/systems/spaceHullSupplyR1D.ts');
+    const visit = type => {
+      const result = docking.actClanShipDocking(base.clanShipDocking, {type}, {
+        ownerCreatedAt:base.createdAt, personalShipId:ship.shipId,
+      });
+      assert.equal(result.accepted, true, result.message);
+      base = {...base, clanShipDocking:result.state};
+    };
+    for (const type of ['approach', 'dock', 'board']) visit(type);
+    for (let index = 0; index < kitCount; index++) {
+      const result = service.actSpaceHullDockServiceR1D(base, {kind:'buy-kit',
+        expectedPurchaseSerial:index, expectedPriceMarks:supply.SPACE_HULL_KIT_PRICE_R1D});
+      assert.equal(result.accepted, true, result.message);
+      base = {...base, spaceRoutesV159:result.state, profile:{...base.profile, clanMarks:result.clanMarks}};
+    }
+    for (const type of ['return-to-personal', 'undock']) visit(type);
+    assert.ok(saves.parseSaveImport(saves.exportSave(base)).save);
+  }
   const read = save => presence.spaceRescuePlayerPresenceR1EE(save);
   function propose(save, action) {
     const result = routes.actSpaceRoutesV159(save.spaceRoutesV159, action, {
@@ -43,10 +65,15 @@ export function createRescuePlayerJourneyR1EE(qa) {
     return {space, x:point.x, y:point.y};
   };
   let save = take(base, {kind:'engage', routeId:'route-oseris-nivalis'});
+  for (let leg = 0; leg < approachLeg; leg++) {
+    if (routes.pendingSpaceIncidentV159(save.spaceRoutesV159)) save = take(save, {kind:'choose', option:0});
+    save = take(save, {kind:'advance'});
+  }
+  if (routes.pendingSpaceIncidentV159(save.spaceRoutesV159)) save = take(save, {kind:'choose', option:0});
   save = {...save, spaceRoutesV159:{...save.spaceRoutesV159,
     hullConditionsR1C:hull.recordSpaceRouteBattleHullR1C(undefined, {
       ownerCreatedAt:save.createdAt, hullInstanceId:ship.instanceId, shipId:ship.shipId,
-      tripId:save.spaceRoutesV159.trip.tripId, incidentId:'SPACE-E33', hullLeft:0,
+      tripId:save.spaceRoutesV159.trip.tripId, incidentId:'SPACE-E33', hullLeft,
     })}};
   save = take(save, {kind:'send-distress'});
   const signal = save.spaceRoutesV159.distressLogR1C[0];

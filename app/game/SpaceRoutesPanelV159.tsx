@@ -10,6 +10,7 @@ import SpaceRescueHomingPanelR1E from "./SpaceRescueHomingPanelR1E";
 import SpaceRescueSortiePanelR1EB from "./SpaceRescueSortiePanelR1EB";
 import { rescueInterventionClearForDepartureR1EF, rescueSortieReturnRequiredR1EB } from "./systems/spaceRescueSortieR1EB";
 import {rescueHomingReadoutR1E} from "./systems/spaceRescueHomingR1E";
+import {currentRescueRecoveryR1EH} from "./systems/spaceRescueRecoveryR1EH";
 import { pendingSpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 import { routeHullStatusR1C, SPACE_ROUTE_HULL_RESTRICTED_R1C } from "./systems/spaceRouteHullR1C";
 import { hullKitStockR1D, SPACE_HULL_KIT_GAIN_R1D } from "./systems/spaceHullSupplyR1D";
@@ -90,6 +91,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, save, state, ship
   const rescueReadoutR1E=rescueOriginR1E ? rescueHomingReadoutR1E(rescueRecordR1E,rescueOriginR1E) : null;
   const rescueSortieR1EB=trip ? view.rescueSortieLogR1EB?.find(item=>item.tripId===trip.tripId)??null : null;
   const rescuePassageR1EE = currentRescueSortieReadoutR1EE(view);
+  const rescueRecoveryR1EH = currentRescueRecoveryR1EH(view);
   const rescueAirlockOpenR1EE = !rescuePassageR1EE?.transport && rescuePassageR1EE?.docking?.phase === 'open' &&
     rescueInterventionClearForDepartureR1EF(rescuePassageR1EE) && !rescueSortieReturnRequiredR1EB(rescuePassageR1EE) &&
     (!rescuePassageR1EE.player || rescuePassageR1EE.player.stage === 'cancelled');
@@ -179,7 +181,10 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, save, state, ship
                 </button>
               )}
               {trip.distressR1C && <p role="status">
-                Balise de détresse émise sur ce voyage. Aucun secours n&apos;est encore arrivé ni confirmé.
+                Balise de détresse émise sur ce voyage. {rescueRecoveryR1EH?.readout.phase === 'closed-returned'
+                  ? 'Ton retour dans cette coque est confirmé ; le signal reste dans son historique.'
+                  : rescuePassageR1EE ? 'La mission du cotre et les passages confirmés sont consignés ci-dessous.'
+                    : 'Aucun secours n’est encore arrivé ni confirmé.'}
               </p>}
             </div>
           )}
@@ -197,6 +202,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, save, state, ship
       )}
       {rescueOriginR1E && trip && rescueReadoutR1E?.phase==='acknowledged' && rescueReadoutR1E.proof && (
         <SpaceRescueSortiePanelR1EB origin={{...rescueOriginR1E,sourceSystemId:trip.fromSystemId}}
+          recoveredToHull={rescueRecoveryR1EH?.readout.phase === 'closed-returned'}
           save={save}
           ackProof={rescueReadoutR1E.proof} record={rescueSortieR1EB}
           clanMarks={clanMarks} crewReady={rescueCrewReady} disabled={disabled}
@@ -216,7 +222,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, save, state, ship
       {!trip && lastDistressR1C && (
         <p className={styles.note} data-space-last-distress-r1c={lastDistressR1C.tripId}>
           Dernière détresse : signal émis sur {lastDistressR1C.routeId}, à l&apos;étape {lastDistressR1C.atLeg}.
-          {" "}Aucune extraction confirmée. Le journal de signal subsiste après la fin du voyage.
+          {" "}Le signal et les missions de secours enregistrées restent au journal après la fin du voyage.
         </p>
       )}
 
