@@ -32,6 +32,8 @@ export interface WreckSalvageV22 {
   distance:number;
   impacts:number;
   finalCondition:number;
+  /** Checkpoint revision when the cargo was physically returned to the Forge. */
+  recoveredRevision:number;
   installation?:WreckSalvageInstallationV22;
 }
 const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -46,12 +48,13 @@ const finite=(v:unknown,lo:number,hi:number)=>typeof v==='number'&&Number.isFini
  */
 export function inspectWreckSalvageV22(raw:unknown, nextRunId:number,revision:number):WreckSalvageV22|null {
   if(!record(raw)||!keys(raw,['version','siteId','runId','carrierModelId','cargoKg','ticks',
-      'distance','impacts','finalCondition',
+      'distance','impacts','finalCondition','recoveredRevision',
       ...(Object.hasOwn(raw,'installation')?['installation']:[])]))return null;
   if(raw.version!==1||raw.siteId!==WRECK_SALVAGE_V22.siteId||
      raw.carrierModelId!==WRECK_SALVAGE_V22.carrierModelId||
      raw.cargoKg!==WRECK_SALVAGE_V22.cargoKg||
      !integer(raw.runId,1,nextRunId-1)||
+     !integer(raw.recoveredRevision,1,revision)||
      !integer(raw.ticks,WRECK_SALVAGE_V22.minimumTicks,72_000)||
      !integer(raw.impacts,0,raw.ticks as number)||
      !finite(raw.distance,0,300000)||!finite(raw.finalCondition,50,100))return null;
@@ -65,7 +68,8 @@ export function inspectWreckSalvageV22(raw:unknown, nextRunId:number,revision:nu
        i.module!==WRECK_SALVAGE_V22.component||
        !integer(i.previousLevel,0,2)||i.newLevel!==Number(i.previousLevel)+1||
        i.paidMarks!==WRECK_SALVAGE_V22.installMarks||
-       !integer(i.installedRevision,1,revision)||i.installedRevision<=0)return null;
+       !integer(i.installedRevision,1,revision)||
+       Number(i.installedRevision)<=Number(raw.recoveredRevision))return null;
   }
   return raw as unknown as WreckSalvageV22;
 }
