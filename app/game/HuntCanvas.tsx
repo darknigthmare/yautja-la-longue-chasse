@@ -3835,6 +3835,30 @@ function resultFor(
                 status: member.status, order: member.order,
               })),
             } } : {}),
+          boardingWorldGeometryV7: {
+            width: state.world.width, floorY: state.world.floorY,
+            minY: state.world.minY ?? 0,
+            player: {
+              x: state.player.x, y: state.player.y,
+              width: state.player.width, height: state.player.height,
+              velocityY: state.player.velocityY, grounded: state.player.grounded,
+            },
+            platforms: state.world.platforms.map(platform => ({
+              id: platform.id, x: platform.x, y: platform.y,
+              width: platform.width, height: platform.height,
+              collision: platform.collision,
+            })),
+            climbables: state.world.climbables.map(ladder => ({
+              id: ladder.id, kind: ladder.kind,
+              x: ladder.x, y: ladder.y, width: ladder.width, height: ladder.height,
+            })),
+            hazards: state.world.hazards.map(hazard => ({
+              id: hazard.id, kind: hazard.kind,
+              x: hazard.x, y: hazard.y, width: hazard.width, height: hazard.height,
+              damagePerSecond: hazard.damagePerSecond,
+              cycle: hazard.cycle ? { ...hazard.cycle } : null,
+            })),
+          },
           boardingWorldHazardsV5: state.world.hazards.map(hazard => ({
             id: hazard.id, kind: hazard.kind,
             x: hazard.x, y: hazard.y, width: hazard.width, height: hazard.height,
