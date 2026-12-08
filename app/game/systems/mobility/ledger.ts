@@ -457,7 +457,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
         return refuse('Les emplacements de garage ou le plafond de ce modèle sont atteints.');
       if(command.expectedCost!==model.purchasePrice||!pay(model.purchasePrice!))
         return refuse('Devis de châssis périmé ou Marques insuffisantes.');
-      const garage=state.chassisV21??{version:1 as const,nextSerial:1,entries:[]};
+      const garage:ChassisGarageV21=state.chassisV21??{version:1,nextSerial:1,entries:[]};
       const serial=garage.nextSerial;
       garage.entries.push({id:model.id,acquiredBy:'purchase',condition:100,energy:100,
         bond:0,upgrades:emptyMobilityLevels(),distance:0,
