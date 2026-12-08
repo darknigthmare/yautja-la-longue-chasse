@@ -3123,10 +3123,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           (Boolean(previous.escape.crewV6) !== Boolean(checkpoint.escape.crewV6)) ||
           (previous.escape.crewV6?.some(member => {
             const next = checkpoint.escape.crewV6?.find(crew => crew.id === member.id);
+            const oldBody=member.physicalBodyV8;
+            const newBody=next?.physicalBodyV8;
+            const seconds=(checkpoint.escape.nativeElapsedV5 ?? 0)-
+              (previous.escape.nativeElapsedV5 ?? 0);
             return !next || next.maxHealth !== member.maxHealth ||
               next.health > member.health + .001 ||
               (['embarked', 'left-behind'].includes(member.status) &&
-                next.status !== member.status);
+                next.status !== member.status) ||
+              (!!oldBody && (!newBody ||
+                Math.abs(newBody.x-oldBody.x)>205*Math.max(0,seconds)+96 ||
+                Math.abs(newBody.y-oldBody.y)>700*Math.max(0,seconds)+130));
           }) ?? false)) {
         setToast("Reprise refusée : ce point reviendrait avant un événement irréversible.");
         return false;
