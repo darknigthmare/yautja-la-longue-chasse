@@ -12,6 +12,7 @@ import { HISTORICAL_YOUNG_BLOODS_V1, historicalYoungBloodV1, historicalYoungBloo
 import GalacticChronologyPanelV1 from './GalacticChronologyPanelV1';
 import { historicalCompanionDeadlinesV13 } from './systems/historicalCompanionDeadlinesV13';
 import { historicalFarewellScriptV1, historicalFarewellWindowV1 } from './systems/historicalFarewellsV1';
+import { historicalLegacyConnectionV1 } from './systems/historicalLegacyConnectionsV1';
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
@@ -271,6 +272,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const cadet = acolyteProfileV1(definition.id);
   const rare = rareHuntCompanionProfileV1(definition.id);
   const knownYoungBlood = knownYoungBloodProfileV1(definition.id);
+  const legacy=knownYoungBlood?historicalLegacyConnectionV1(save,knownYoungBlood.id):null;
   const historicalYoungBlood=historicalYoungBloodV1(definition.id);
   const historicalDeadline = historicalYoungBlood
     ? historicalCompanionDeadlinesV13(save).entries.find(entry => entry.id === definition.id) : null;
@@ -358,6 +360,22 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
         cadence {knownYoungBlood.attack.cooldown} s. Ses armes historiques uniques demandent encore le rig dédié.
       </p>
     </>}
+    {legacy && legacy.historyKnownToPlayer && <section className={styles.preparation}
+      data-historical-legacy={legacy.successorId} data-memorial-evidence={legacy.state}>
+      <strong>Héritage du clan : {legacy.sourceName} · {legacy.sourceFilm}</strong>
+      <p>{legacy.intro}</p>
+      <p>{legacy.motivation}</p>
+      <p><em>Dialogue original à produire : « {legacy.voiceLine} »</em></p>
+      <p>Source historique déjà rencontrée par le joueur :
+        {legacy.playerMetSource?" oui, dossier réel conservé.":" non, uniquement sources externes et mémoire collective."}
+        {" "}Entretiens d'adieux consignés : {legacy.farewellChoicesRecorded} / {legacy.farewellChoicesTotal}.
+        {" "}Chapitres de loyauté historiques conservés : {legacy.originalLoyaltyChapters} / 6.
+      </p>
+      {legacy.nextHeirHunt && <p>Première chasse personnelle propre au nouveau Yautja :
+        {" "}{legacy.nextHeirHunt}. Son accord et son déploiement restent soumis à leurs propres conditions.</p>}
+      <p>Les armes, le biomask et l'expérience du chasseur historique ne sont pas hérités automatiquement.
+        Ce nouveau personnage conserve son identité et sa loyauté personnelles.</p>
+    </section>}
     {rare && <>
       <figure className={styles.preview} data-companion-rare-rig={rare.id}>
         <HunterRigPreview appearance={rareHuntAppearanceV1(rare.id)} {...rareHuntLoadoutV1(rare.id)}
