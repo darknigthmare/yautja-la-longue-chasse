@@ -17,7 +17,7 @@
     "Ne jamais marquer 1:1 sans preuve source et revue artistique humaine",
     "Ne jamais qualifier un navire de capturé dans la flotte sans validation de propriété",
     "La fuite est réussie seulement si le joueur arrive physiquement au sas",
-    "Les victimes non combattantes ne sont pas simulées et ne doivent pas être inventées",
+    "Les victimes non combattantes ne peuvent être comptées que si des acteurs ont été réellement instanciés et observés dans la même coque",
     "Le camouflage n'est pas déshonorant en soi"
   ],
   "work": [
@@ -595,7 +595,7 @@
       "category": "source",
       "id": "v10-complex-captive-pathfinding",
       "status": "missing",
-      "detail": "Pathfinding physique multi-ponts / ascenseurs, réaction IA aux combats, protection contre tirs et dialogues de captifs à produire"
+      "detail": "V11 couvre la poursuite locale et de vraies échelles/chaînes; graphe global multi-ponts/ascenseurs, portes mobiles, IA de protection/tirs et dialogues restent NON livrés"
     },
     {
       "category": "source",
@@ -620,6 +620,30 @@
       "id": "vacuum-decompression",
       "status": "missing",
       "detail": "Compartiments sous vide et pression persistante"
+    },
+    {
+      "category": "source",
+      "id": "v11-captive-ladder-navigation",
+      "status": "wired",
+      "detail": "Seul captif ORIGINAL réellement présent; poursuite à vitesse bornée, montée/descente sur échelles sources et collision du solveur 2D; aucun acteur ni pont inventé"
+    },
+    {
+      "category": "source",
+      "id": "v11-captive-hostile-two-way",
+      "status": "wired",
+      "detail": "Un ennemi encore vivant bloque le captif sur le même étage dans les deux sens; autre étage non bloquant; ennemi repoussé toujours vivant"
+    },
+    {
+      "category": "qa",
+      "id": "v11-captive-ladder-node",
+      "status": "pending",
+      "detail": "Cinq cas de non-régression écrits et ajoutés au workflow; CI et navigateur à confirmer"
+    },
+    {
+      "category": "source",
+      "id": "v11-full-route-graph-elevators",
+      "status": "missing",
+      "detail": "Navigation multi-étages globale, ascenseurs et écoutilles mobiles, évitement tactique; V11 n'est qu'un suivi local sur échelle réelle"
     }
   ]
 }
