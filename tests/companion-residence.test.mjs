@@ -1667,3 +1667,124 @@ test('V22 level 50, real technique thresholds, damage and cadence remain bounded
   assert.equal(mastery.companionMasterySnapshotV22('cadet-sable',record).level,1,
     'another identity never borrows the master skills');
 });
+
+
+test('V23 Saar-Kesh drill requires a real earned extraction, personal training station and three valid steps',()=>{
+  const training=qa.load('app/game/systems/companionTrainingV23.ts');
+  let save=recruitTriad(travelled()), id='cadet-sable';
+  save=pilot(save,id);
+  save=refit(save,id);
+  save=refit(save,'karhek');
+  const program=training.cadetDrillProgramV23(id);
+  assert.equal(program.stages.length,3);
+  assert.equal(training.isCadetDrillV23('pred-jungle-pre1987'),false);
+  assert.equal(save.companionResidence.trainingV23,undefined,'old save never manufactures training');
+  refused(save,{type:'begin-cadet-drill',id},'training-arena',
+    'personal');
+  const chapter=loyaltyRules.companionLoyaltyContractV1(id).chapters[0];
+  save=loyaltyHunt(save,id,chapter,Math.max(chapter.requiredScore,90),Math.max(chapter.requiredScans,4));
+  const balance=save.profile.clanMarks,rank=save.profile.rankId;
+  refused(save,{type:'begin-cadet-drill',id},'clan-archives');
+  refused(save,{type:'begin-cadet-drill',id:'cadet-cendre'},'training-arena');
+  save=perform(save,{type:'begin-cadet-drill',id},'training-arena');
+  let record=save.companionResidence.trainingV23[0];
+  assert.equal(record.active.choiceIds.length,0);
+  assert.equal(record.active.site,'personal');
+  assert.equal(record.active.shipId,SHIP);
+  assert.equal(record.active.proof.missionId,chapter.missionId);
+  assert.equal(record.completed.length,0);
+  for(const [index,stage] of program.stages.entries()){
+    const wrong=stage.choices.find(c=>!c.accepted),right=stage.choices.find(c=>c.accepted);
+    refused(save,{type:'cadet-drill-choice',id,stepId:stage.id,choiceId:wrong.id},'training-arena');
+    refused(save,{type:'cadet-drill-choice',id,stepId:'wrong-step',choiceId:right.id},'training-arena');
+    refused(save,{type:'cadet-drill-choice',id,stepId:stage.id,choiceId:right.id},'clan-archives');
+    save=perform(save,{type:'cadet-drill-choice',id,stepId:stage.id,choiceId:right.id},'training-arena');
+    record=save.companionResidence.trainingV23[0];
+    if(index<program.stages.length-1)
+      assert.equal(record.active.choiceIds.length,index+1);
+  }
+  assert.equal(record.active,null,'completed sessions are not left editable');
+  assert.equal(record.completed.length,1);
+  assert.equal(record.completed[0].choiceIds.length,3);
+  assert.equal(record.completed[0].completedRevision,save.companionResidence.revision);
+  assert.equal(record.fatigue,30);
+  assert.equal(training.cadetTrainingDoctrineV23(record),'tracking');
+  assert.equal(save.profile.clanMarks,balance,'training never sells cadets or charges them');
+  assert.equal(save.profile.rankId,rank,'an exercise does not confer any social rank');
+  assert.equal(save.companionResidence.masteryV22.find(x=>x.id===id).receipts.length,1,
+    'completion reuses the field proof but never mints additional hunt XP');
+  refused(save,{type:'begin-cadet-drill',id},'training-arena');
+  const round=saves.normalizeSave(save);
+  assert.equal(round.companionResidence.trainingV23[0].completed.length,1);
+  assert.equal(round.companionResidence.trainingV23[0].fatigue,30);
+  save=perform(round,{type:'reserve',id},'launch-airlock');
+  assert.equal(training.cadetTrainingDoctrineV23(save.companionResidence.trainingV23[0]),'tracking');
+  refused(save,{type:'begin-cadet-drill',id},'training-arena');
+});
+
+test('V23 Vrakh-Sen training cancellation is reversible; each new field receipt buys only one drill',()=>{
+  const training=qa.load('app/game/systems/companionTrainingV23.ts');
+  let save=recruitTriad(travelled()),id='cadet-cendre';
+  save=pilot(save,id);
+  save=refit(save,id);
+  save=refit(save,'karhek');
+  const chapter=loyaltyRules.companionLoyaltyContractV1(id).chapters[0];
+  save=loyaltyHunt(save,id,chapter);
+  const proof=save.companionResidence.masteryV22.find(x=>x.id===id).receipts[0];
+  save=perform(save,{type:'begin-cadet-drill',id},'training-arena');
+  save=perform(save,{type:'cancel-cadet-drill',id},'training-arena');
+  assert.equal(save.companionResidence.trainingV23[0].completed.length,0);
+  assert.equal(save.companionResidence.trainingV23[0].fatigue,0);
+  assert.equal(training.cadetTrainingProofAvailableV23([proof],save.companionResidence.trainingV23[0]).encounterRun,proof.encounterRun);
+  save=perform(save,{type:'begin-cadet-drill',id},'training-arena');
+  for(const stage of training.cadetDrillProgramV23(id).stages){
+    save=perform(save,{type:'cadet-drill-choice',id,stepId:stage.id,
+      choiceId:stage.choices.find(c=>c.accepted).id},'training-arena');
+  }
+  assert.equal(training.cadetTrainingDoctrineV23(save.companionResidence.trainingV23[0]),'rear-guard');
+  assert.equal(save.companionResidence.trainingV23[0].fatigue,30);
+  refused(save,{type:'begin-cadet-drill',id},'training-arena');
+  const after=loyaltyHunt(save,id,chapter);
+  assert.equal(after.companionResidence.trainingV23[0].fatigue,15,
+    'newly completed field extraction recovers fatigue in the same residence commit');
+  assert.equal(after.companionResidence.trainingV23[0].completed.length,1);
+  assert.equal(after.companionResidence.masteryV22.find(x=>x.id===id).receipts.length,2);
+  assert.ok(training.cadetTrainingProofAvailableV23(
+    after.companionResidence.masteryV22.find(x=>x.id===id).receipts,
+    after.companionResidence.trainingV23[0]));
+  const archive={...after.companionResidence};
+  delete archive.trainingV23;
+  assert.equal(residence.inspectCompanionResidence(archive,OWNER).status,'valid',
+    'V22 saves without V23 optional data still validate');
+});
+
+test('V23 training records are bound to actor, real V22 hunt receipts, station and save revision',()=>{
+  const training=qa.load('app/game/systems/companionTrainingV23.ts');
+  let save=recruitTriad(travelled()),id='cadet-sable';
+  save=pilot(save,id);
+  save=refit(save,id);
+  save=refit(save,'karhek');
+  const chapter=loyaltyRules.companionLoyaltyContractV1(id).chapters[0];
+  save=loyaltyHunt(save,id,chapter);
+  save=perform(save,{type:'begin-cadet-drill',id},'training-arena');
+  const original=clone(save.companionResidence);
+  const record=original.trainingV23[0];
+  const poison=candidate=>({...original,trainingV23:[candidate]});
+  for(const forged of [
+    {...record,id:'pred-jungle-pre1987'},
+    {...record,id:'cadet-cendre'},
+    {...record,fatigue:500},
+    {...record,active:{...record.active,shipId:'ship-does-not-exist'}},
+    {...record,active:{...record.active,proof:{...record.active.proof,runId:'other-session'}}},
+    {...record,active:{...record.active,choiceIds:['bad-code']}},
+    {...record,completed:[{proof:record.active.proof,choiceIds:[],
+      mentorId:'player',completedRevision:999999}]},
+  ]) assert.equal(residence.inspectCompanionResidence(poison(forged),OWNER).status,'invalid-save',
+    'invalid or disconnected training is rejected');
+  assert.equal(residence.inspectCompanionResidence({
+    ...original,trainingV23:[record,clone(record)]},OWNER).status,'invalid-save');
+  assert.equal(training.cadetTrainingDoctrineV23(record),null,
+    'starting a drill does not grant a skill before all choices');
+  assert.equal(training.cadetTrainingDoctrineV23({id:'cadet-sable',fatigue:0,
+    completed:[],active:null}),null);
+});
