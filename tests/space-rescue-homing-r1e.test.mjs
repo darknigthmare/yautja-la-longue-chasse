@@ -190,3 +190,21 @@ test('SYS-02 R1E-A: SSR renders radio scanner, actionable controls and honest st
   assert.match(html,/disabled=""/,'no crew proof means radio acknowledgement is inaccessible');
   assert.match(readFileSync('app/game/GameClient.tsx','utf8'),/spaceRescueCrewProofR1E\(current\)/);
 });
+
+test('SYS-02 R1E-A: after 24 commands the radio restarts without suppressing the only SOS',()=>{
+  let s=distress();
+  for(let i=0;i<24;i++)s=act(s,send('scan'));
+  assert.equal(read(s).ordersUsed,24);
+  assert.equal(routes.actSpaceRoutesV159(s,send('scan'),context).accepted,false);
+  const old=structuredClone(s.distressLogR1C);
+  s=act(s,send('reset'));
+  assert.deepEqual(s.distressLogR1C,old);
+  assert.deepEqual(s.rescueHomingLogR1E,[]);
+  assert.equal(s.trip.distressR1C.hullInstanceId,ship.instanceId);
+  s=tune(s);
+  assert.equal(read(s).phase,'locked');
+  s=act(s,send('transmit'));
+  s=act(s,send('request-clan'),{...context,rescueCrewProof:proof});
+  assert.equal(routes.actSpaceRoutesV159(s,send('reset'),context).accepted,false,
+    'an acknowledged signal is a historical radio receipt and cannot be erased');
+});
