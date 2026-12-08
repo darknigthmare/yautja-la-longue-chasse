@@ -186,6 +186,8 @@ test("V26 uses true recruitment, six hunts, six archive choices and one unique s
   const imported=saves.parseSaveImport(saves.exportSave(save));
   assert.ok(imported.save,imported.failure);
   assert.equal(measured(imported.save).members[0].damageCandidate,3);
+  assert.deepEqual(measured(imported.save).fieldRecords.map(row=>row.id).sort(),
+    [ID,"karhek"].sort(),"verified V22 field mastery must belong to real selected squad members");
   assert.equal(measured(imported.save).pledgedIds.length,1);
   const invalidPlan={version:1,method:"ship",team:"solo"};
   assert.equal(bridge.verifiedLoyaltyCombatForHuntV26(save,invalidPlan,SHIP,session(save)).members.length,0);
@@ -243,7 +245,9 @@ test("V26 uses a single trusted GameClient projection and freezes both tracks at
   const canvas=readFileSync(new URL("../app/game/HuntCanvas.tsx",import.meta.url),"utf8");
   const quarters=readFileSync(new URL("../app/game/CompanionResidencePanel.tsx",import.meta.url),"utf8");
   assert.match(game,/loyaltyCombatV26=\{verifiedLoyaltyCombatForHuntV26\(/);
-  assert.match(game,/companionMasteryV22=\{/);
+  assert.doesNotMatch(game,/companionMasteryV22=\{activeMissionSave/,
+    "GameClient must not pass raw V22 records outside the verified preflight");
+  assert.match(canvas,/preflightFieldRecordsV26/);
   assert.match(canvas,/frozenLoyaltyMasteryV26/);
   assert.match(canvas,/cooperationDamageBonusV23/);
   assert.match(canvas,/frozenMasteryCombatV22/);
@@ -303,4 +307,33 @@ test("V26 invalid, duplicated or future-version loyalty receipts cannot create a
   wrongPledge.companionResidence.loyalty[0].status="pledged";
   wrongPledge.companionResidence.loyalty[0].lastChoiceId="independent";
   assert.equal(measured(wrongPledge).members.length,0);
+});
+
+
+test("V26 legitimate V22 field mastery works even if no personal loyalty story exists",()=>{
+  let save=recruitCadet(fresh());
+  save=refit(save,ID);
+  save=refit(save,"karhek");
+  assert.equal(save.companionResidence.loyalty,undefined);
+  const members=PLAN.memberIds.map(id=>({id,status:"extracted",
+    health:triad.EXPEDITION_MEMBER_HEALTH[id],maxHealth:triad.EXPEDITION_MEMBER_HEALTH[id]}));
+  const result={version:1,runId:"v26-field-only",plan:PLAN,members,
+    extracted:[...PLAN.memberIds],leftBehind:[],injured:[]};
+  save=successfulHunt(save,"jungle-vey",PLAN,{insertionOutcome:result});
+  const projection=measured(save);
+  assert.equal(projection.members.length,0,
+    "V22 terrain hunts do not retroactively grant a personal loyalty pact");
+  assert.deepEqual(projection.fieldRecords.map(row=>row.id).sort(),[ID,"karhek"].sort());
+  assert.equal(projection.pledgedIds.length,0);
+  const saved=saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(saved.save,saved.failure);
+  assert.deepEqual(measured(saved.save).fieldRecords.map(row=>row.id).sort(),[ID,"karhek"].sort());
+  const manipulated=clone(save);
+  manipulated.companionResidence.masteryV22.find(row=>row.id===ID).receipts[0].score=101;
+  assert.equal(measured(manipulated).fieldRecords.length,0,
+    "fake field XP above valid scores cannot grant damage");
+  const relocated=clone(save);
+  relocated.expeditionRoster.members.find(row=>row.id===ID).assignedShipId="wolf-ship";
+  assert.equal(measured(relocated).fieldRecords.length,0,
+    "an actual physical hull assignment still governs both mastery tracks");
 });
