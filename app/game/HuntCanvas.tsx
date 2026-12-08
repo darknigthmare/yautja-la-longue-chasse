@@ -1,6 +1,7 @@
 "use client";
 
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
+import { normalizeCooperationBonusV23, type CompanionMasteryV23 } from "./systems/companionCooperationCombatV23";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
@@ -400,6 +401,8 @@ interface HuntCanvasProps {
   insertionShipId?: ShipId;
   /** Only verified personal pledges, not the general recruitment roster. */
   loyaltyPledgedIds?: readonly ExpeditionMemberId[];
+  /** Real, preflight-validated cooperation stats for this selected triad only. */
+  loyaltyMasteryV23?: readonly CompanionMasteryV23[];
   loadout: Loadout;
   inventory: PlayerInventory;
   difficulty: DifficultyId;
@@ -2081,11 +2084,12 @@ function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCo
 }
 
 function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number,
-  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>): void {
+  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
+  cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>): void {
   if (!state.insertion || state.paused || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished') return;
   const strikes = stepHuntCompanions(state.insertion, { delta, elapsed: state.elapsed, world: state.world,
     player: state.player, enemies: state.enemies, extracting: state.phase === 'extraction',
-    loyaltyPledgedIds,
+    loyaltyPledgedIds, cooperationDamageBonusV23,
     enemyBrains: state.aiBrains,
     covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)),
     boardingProgress: state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x).boardingProgress : 0 });
@@ -12397,6 +12401,7 @@ function stepGame(
   delta: number,
   finish: (result: MissionResult) => void,
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
+  cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>,
 ): void {
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
@@ -12475,7 +12480,7 @@ function stepGame(
   );
   if (state.paused) return;
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
-  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds);
+  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, cooperationDamageBonusV23);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
@@ -12569,6 +12574,7 @@ export default function HuntCanvas({
   insertionRunId,
   insertionShipId,
   loyaltyPledgedIds,
+  loyaltyMasteryV23,
   loadout,
   inventory,
   difficulty,
@@ -12614,6 +12620,17 @@ export default function HuntCanvas({
   });
   const [frozenInsertionShipId] = useState(insertionShipId);
   const [frozenLoyaltyPledges] = useState(() => new Set<ExpeditionMemberId>(loyaltyPledgedIds ?? []));
+  const [frozenCooperationMasteryV23] = useState(() => {
+    const allowed = new Set(frozenInsertion.team === "triad" ?
+      (frozenInsertion.memberIds ?? ["karhek", "saketh"]) : []);
+    const bonuses = new Map<ExpeditionMemberId, number>();
+    for (const profile of loyaltyMasteryV23 ?? []) {
+      if (!allowed.has(profile.id) || bonuses.has(profile.id)) continue;
+      const bonus = normalizeCooperationBonusV23(profile.bonusDamage);
+      if (bonus) bonuses.set(profile.id, bonus);
+    }
+    return bonuses;
+  });
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
   const externallyPausedRef=useRef(externallyPaused);
@@ -13836,6 +13853,7 @@ export default function HuntCanvas({
             finishRef.current(result);
           },
           frozenLoyaltyPledges,
+          frozenCooperationMasteryV23,
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         for (const sound of game.soundEvents.splice(0)) {
@@ -13942,6 +13960,7 @@ export default function HuntCanvas({
     frozenInsertionShipId,
     frozenHound,
     frozenHeavyWear,
+    frozenCooperationMasteryV23,
     frozenCustomLevel,
     hardcoreHunt,
     insertionRunId,
