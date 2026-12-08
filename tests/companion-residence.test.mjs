@@ -1488,11 +1488,12 @@ test('V21 companion wardrobe is earned per original Yautja, edited at the actual
   const oldHealth=triad.EXPEDITION_MEMBER_HEALTH[id],oldAttack=clone(triad.EXPEDITION_MEMBER_ATTACK[id]);
   refused(save,{type:'equip-wardrobe',id,style},'clan-archives');
   refused(save,{type:'equip-wardrobe',id,style},'armurerie','clan',
-    {save:{...save}}); // member is assigned to personal hull, not the clan
+    {}); // actual clan station, but the actor is assigned to a personal hull
   refused(save,{type:'equip-wardrobe',id,style:{...style,armorTintId:'secret-bonus'}},'appearance-forge');
   const stale={...action(save,{type:'equip-wardrobe',id,style}),expectedRevision:save.companionResidence.revision-1};
   assert.equal(residence.actCompanionResidence(stale,context(save,'appearance-forge')).accepted,false);
-  const original=JSON.stringify(save);
+  const originalRevision=save.companionResidence.revision;
+  const baseLook=clone(triad.expeditionMemberAppearance(id));
   save=perform(save,{type:'equip-wardrobe',id,style},'appearance-forge');
   assert.equal(save.companionResidence.wardrobesV21.length,1);
   assert.equal(save.companionResidence.wardrobesV21[0].id,id);
@@ -1501,12 +1502,12 @@ test('V21 companion wardrobe is earned per original Yautja, edited at the actual
   assert.equal(save.profile.rankId,oldRank);
   assert.equal(triad.EXPEDITION_MEMBER_HEALTH[id],oldHealth);
   assert.deepEqual(triad.EXPEDITION_MEMBER_ATTACK[id],oldAttack);
-  assert.equal(JSON.stringify(save).length>original.length,true);
+  assert.equal(save.companionResidence.revision,originalRevision+1,'only the residency revision advances');
   const styled=wardrobe.companionWardrobeAppearanceV21(triad.expeditionMemberAppearance(id),style);
   assert.equal(styled.dreadStyleId,'braided');
   assert.equal(styled.armorTintId,'gunmetal');
-  assert.deepEqual(triad.expeditionMemberAppearance(id),triad.expeditionMemberAppearance(id),
-    'base rig is still immutable and shared by no other companion');
+  assert.deepEqual(triad.expeditionMemberAppearance(id),baseLook,
+    'base rig remains unchanged rather than altering the identity of another ally');
   assert.equal(wardrobe.companionWardrobeForV21(save.companionResidence,'cadet-cendre'),null);
   const revised=save.companionResidence.revision;
   save=perform(save,{type:'equip-wardrobe',id,style},'appearance-forge');
