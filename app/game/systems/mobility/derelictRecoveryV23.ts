@@ -41,6 +41,11 @@ export interface DerelictRecoveryV23 {
     cargoKg:typeof DERELICT_RECOVERY_V23.originalCargoKg;
     recoveredRevision:number;
   };
+  /** Alternative honorable outcome: the derelict remains collective property. */
+  returnedToClan?:{
+    runId:number;
+    restitutionRevision:number;
+  };
   commissioned?:{
     runId:number;
     restorationMarks:typeof DERELICT_RECOVERY_V23.restorationMarks;
@@ -62,7 +67,8 @@ export function inspectDerelictRecoveryV23(
   if(!record(raw)||!exact(raw,['version','siteId','ownerFinding','quartermaster',
     'proofTrophyId','honorAtClearance','clearanceRevision',
     ...(Object.hasOwn(raw,'recovered')?['recovered']:[]),
-    ...(Object.hasOwn(raw,'commissioned')?['commissioned']:[])]))return null;
+    ...(Object.hasOwn(raw,'commissioned')?['commissioned']:[]),
+    ...(Object.hasOwn(raw,'returnedToClan')?['returnedToClan']:[])]))return null;
   if(raw.version!==1||raw.siteId!==DERELICT_RECOVERY_V23.siteId||
      raw.ownerFinding!==DERELICT_RECOVERY_V23.ownerFinding||
      raw.quartermaster!==DERELICT_RECOVERY_V23.quartermaster||
@@ -77,6 +83,13 @@ export function inspectDerelictRecoveryV23(
        !integer(r.impacts,0,r.ticks as number)||!number(r.finalCondition,50,100)||
        r.cargoKg!==DERELICT_RECOVERY_V23.originalCargoKg||
        !integer(r.recoveredRevision,(raw.clearanceRevision as number)+1,revision))return null;
+  }
+  if(Object.hasOwn(raw,'returnedToClan')){
+    const r=raw.returnedToClan,hauling=raw.recovered;
+    if(!record(r)||!record(hauling)||Object.hasOwn(raw,'commissioned')||
+       !exact(r,['runId','restitutionRevision'])||r.runId!==hauling.runId||
+       !integer(r.restitutionRevision,(hauling.recoveredRevision as number)+1,revision))
+      return null;
   }
   if(Object.hasOwn(raw,'commissioned')){
     const c=raw.commissioned,hauling=raw.recovered;
