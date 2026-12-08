@@ -1406,7 +1406,7 @@ export default function GalaxyMapPanel({
         {orbitalLog && orbitalLog.stationEconomyV6 &&
           (displayedSystemId || orbitalLog.routes.stationPortV6?.active) && (
           <SpaceStationPortV6
-            displayedSystemId={displayedSystemId}
+            displayedSystemId={displayedSystemId ?? null}
             routes={orbitalLog.routes}
             shipId={orbitalLog.ship.owned && orbitalLog.ship.shipId === selectedShipId
               ? selectedShipId : null}
