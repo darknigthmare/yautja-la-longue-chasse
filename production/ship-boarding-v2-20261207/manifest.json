@@ -383,6 +383,18 @@
     },
     {
       "category": "source",
+      "id": "native-hunt-hazard-v5-2",
+      "status": "wired",
+      "detail": "Danger réel HuntCanvas projeté sur le couloir de retour au niveau du sol; cycle temporel, dégâts et checkpoint conservés, mais pas de pleine collision 2D"
+    },
+    {
+      "category": "qa",
+      "id": "native-hunt-hazard-v5-2",
+      "status": "pending",
+      "detail": "Tests écrits pour cycles et sauvegarde des dangers factuels, vérification CI et parcours navigateur à confirmer"
+    },
+    {
+      "category": "source",
       "id": "reactor-manual-disarm-v5",
       "status": "wired",
       "detail": "Maintien 5,5 s sur la console réelle pour annuler une surcharge armée ; départ physique toujours requis, CI et navigateur non qualifiés"
