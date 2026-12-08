@@ -779,7 +779,7 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     ...(state.historicalFarewellsV1 ? { historicalFarewellsV1:
       state.historicalFarewellsV1.map(entry=>JSON.parse(JSON.stringify(entry)) as HistoricalFarewellRecordV1) } : {}),
     ...(state.wardrobesV21 ? { wardrobesV21: state.wardrobesV21.map(entry =>
-      ({id:entry.id,style:{...entry.style}})) } : {}) };
+      ({id:entry.id,style:JSON.parse(JSON.stringify(entry.style)) as CompanionWardrobeStyleV21})) } : {}) };
   const finish = (message: string, balance = marks, roster?: ExpeditionRoster): CompanionResidenceResult => {
     next.revision += 1;
     return { accepted: true, changed: true, state: next, clanMarks: balance, message, ...(roster ? { expeditionRoster: roster } : {}) };
