@@ -120,7 +120,11 @@ export function stepBoardingCrewV6(
   crew: readonly BoardingCrewActorV6[], input: BoardingCrewStepV6,
 ): readonly BoardingCrewActorV6[] {
   if (!crew.length || !numeric(input.dt, 0, .15)) return crew;
-  if (input.physicalWorldV8 && input.physicalHunterV8)
+  // A pre-V8 checkpoint can have the hunter's physical V7 world while its
+  // existing crew is x-only V6. Keep that old save playable: never strand it
+  // by invoking the V8 solver with missing actor bodies.
+  if (input.physicalWorldV8 && input.physicalHunterV8 &&
+      crew.every(member => !!member.physicalBodyV8))
     return stepBoardingCrewPhysicsV8(crew,input);
   let carried = crew.some(member => member.status === "carried");
   return crew.map(member => {
