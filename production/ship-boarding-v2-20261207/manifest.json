@@ -83,6 +83,12 @@
     },
     {
       "category": "art",
+      "id": "v10-original-captive-animated-1to1",
+      "status": "missing",
+      "detail": "Repère géométrique provisoire; sprite original complet et animations de liens, libération, panique, blessure et portage à produire"
+    },
+    {
+      "category": "art",
       "id": "vacuum-sparks",
       "status": "missing",
       "detail": "Jets atmosphériques, gel, débris, feu et fumée à l'échelle"
@@ -239,6 +245,12 @@
     },
     {
       "category": "qa",
+      "id": "v10-original-captive-tests",
+      "status": "pending",
+      "detail": "Tests Node ajoutés pour création autorisée, libération, suivi, faux captifs, évacuation et compatibilité sauvegarde; CI et navigateur à confirmer"
+    },
+    {
+      "category": "qa",
       "id": "visual-canonical-1to1",
       "status": "pending",
       "detail": "Revue source film/comics/jeu/figurines par classe non effectuée"
@@ -318,8 +330,8 @@
     {
       "category": "source",
       "id": "captives-life-signs",
-      "status": "missing",
-      "detail": "Prisonniers réels et choix de sauvetage enregistrés"
+      "status": "pending",
+      "detail": "V10 pilote : 1 noncombattant ORIGINAL physiquement placé sur Barge écorcheuse si une soute sûre existe, libération sur l'aller et traçage 2D du retour; autres coques, autres captifs et rendu 1:1 encore manquants"
     },
     {
       "category": "source",
@@ -566,6 +578,42 @@
       "id": "space-battle-hull-transfer",
       "status": "wired",
       "detail": "Coque du vaisseau du joueur uniquement transmise depuis combat piloté; impact sur poussée de séparation"
+    },
+    {
+      "category": "source",
+      "id": "v10-captive-campaign-receipt",
+      "status": "wired",
+      "detail": "Rapport rescued/missing/dead depuis les acteurs réellement témoins; journal et transaction du trajet exigent une partition exacte, jamais de décès inféré de l'explosion"
+    },
+    {
+      "category": "source",
+      "id": "v10-captive-return",
+      "status": "wired",
+      "detail": "Témoin original transmis au retour, X/Y véritable et libération/portage/abandon/embarquement, sas verrouillé si captif non comptabilisé"
+    },
+    {
+      "category": "source",
+      "id": "v10-complex-captive-pathfinding",
+      "status": "missing",
+      "detail": "Pathfinding physique multi-ponts / ascenseurs, réaction IA aux combats, protection contre tirs et dialogues de captifs à produire"
+    },
+    {
+      "category": "source",
+      "id": "v10-more-captive-lore",
+      "status": "missing",
+      "detail": "Captifs des autres coques et espèces connues à définir par sources authentiques ou par créations déclarées; pas de génération arbitraire"
+    },
+    {
+      "category": "source",
+      "id": "v10-original-barge-captive",
+      "status": "wired",
+      "detail": "Placement ORIGINAL deterministic sur cargo-bay sûre de la Barge écorcheuse; aucun captif sur les coques sans registre explicite"
+    },
+    {
+      "category": "source",
+      "id": "v10-physical-captive-huntcanvas",
+      "status": "wired",
+      "detail": "Instanciation HCanvas, corps au sol, repère visuel provisoire, libération à bonne hauteur, déplacement limité, danger et checkpoint forward"
     },
     {
       "category": "source",
