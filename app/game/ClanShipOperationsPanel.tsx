@@ -369,17 +369,17 @@ export default function ClanShipOperationsPanel({ state, save, roomId, suspended
   <h3>Ambassade des Badlands · accord avec le clan de Dek</h3>
   <p>Ce pacte concerne un clan indépendant. Dek, Thia et Bud conservent leurs identités,
     leur équipement et leur liberté. Il ne transfère aucun personnage, vaisseau, animal ou canon
-    dans l'inventaire du joueur.</p>
-  <p>Le film Badlands n'attribue pas d'année exacte : la période après {DEK_ALLIANCE_V1.minimumProposedYear}
+    dans l&apos;inventaire du joueur.</p>
+  <p>Le film Badlands n&apos;attribue pas d&apos;année exacte : la période après {DEK_ALLIANCE_V1.minimumProposedYear}
     est un repère de fan-game proposé. La ligne galactique actuelle indique
     {" "}{galacticChronologyV1(save).year??"date non attestée"}.</p>
-  <p>Dialogue au vrai conseil : accepte l'invitation, accomplis une nouvelle chasse
+  <p>Dialogue au vrai conseil : accepte l&apos;invitation, accomplis une nouvelle chasse
     {DEK_ALLIANCE_V1.firstMissionId}, remets sa preuve, puis une nouvelle chasse
     {DEK_ALLIANCE_V1.secondMissionId}. Deux conclusions diplomatiques sont possibles.</p>
   <strong>État du pacte : {state.dekAllianceV1?.stage??"aucune invitation acceptée"}</strong>
   {state.dekAllianceV1?.stage==="pledged" && <p>Alliance libre conclue : les chasseurs de Dek restent auprès
-    de leur propre clan et aucun droit de propriété n'est créé.</p>}
-  {state.dekAllianceV1?.stage==="independent" && <p>Respect mutuel conclu sans engagement d'escouade.</p>}
+    de leur propre clan et aucun droit de propriété n&apos;est créé.</p>}
+  {state.dekAllianceV1?.stage==="independent" && <p>Respect mutuel conclu sans engagement d&apos;escouade.</p>}
   {(["contact","first-proof","pledge","independent"] as const).map(order=>{
     const access=save.justice?dekClanAllianceAccessV1(save,state.dekAllianceV1??null,order):
       {allowed:false,reason:"Statut judiciaire indisponible."};

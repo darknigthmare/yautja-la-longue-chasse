@@ -185,7 +185,7 @@
       "rank": 5,
       "domain": "Abordage et réception des survivants",
       "code_state": "Le combat, l’extraction, le retour à la coque et les checkpoints d’abordage existent. Le delta V16 est inclus dans le rapprochement demandé.",
-      "validation_state": "La tête #290 0f3aa754 est en cours d’intégration. Les rapports V15/SYS-02 restent historiques ; leurs tests ne qualifient pas les nouvelles résolutions.",
+      "validation_state": "La tête #270 1fb98927 est en cours d’intégration. Les rapports V15/SYS-02 restent historiques ; leurs tests ne qualifient pas les nouvelles résolutions.",
       "remaining": "Éprouver ensemble captif, passagers, fret et coque. INT-02 ajoute une réception partielle et une réparation de poste encore conçues.",
       "action": "Rejouer un abordage avec captif et conteneur, une issue furtive et une extraction sous sabotage, jusqu’à la réception au clan.",
       "acceptance": "Seuls les individus et objets embarqués arrivent. Reprise avant et après désamarrage. Pas de coque, prime ou trophée doublé.",

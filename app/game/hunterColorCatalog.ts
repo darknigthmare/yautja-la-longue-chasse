@@ -14,7 +14,7 @@ import { HUNTER_PIECES_V146, normalizeHexV146, normalizePieceColorsV146,
 import { HUNTER_PRESETS } from "./hunterLore.ts";
 import { HUNTER_SKIN_TONES } from "./hunterSkinTones.ts";
 import { USER_HUNTER_COLOR_BINDINGS, userHunterColorBinding } from "./userHunterColors.ts";
-import { userHunterVariantParts } from "./userHunterVariants.ts";
+import { USER_HUNTER_VARIANTS, userHunterVariantParts } from "./userHunterVariants.ts";
 import type { UserHunterSlot } from "./userHunterVariants";
 import type { HunterAppearance } from "./types";
 
@@ -119,14 +119,31 @@ const byId = new Map(HUNTER_COLOR_PALETTES.map(palette => [palette.id, palette])
 export interface HunterColorReference {
   readonly id: string; readonly name: string; readonly family: string; readonly origin: string; readonly channel: string;
   readonly sourceUrl: string; readonly sourceKind: string; readonly evidence: string;
+  readonly sourceId?: string;
   readonly variantId?: string; readonly variantNames: readonly string[]; readonly existingMaterialIds: readonly string[];
   readonly notes?: string;
   readonly nameMapping?: { readonly menuLabel?: string };
-  readonly assetRefs: readonly { readonly sourceAssetId?: string; readonly materialId: string; readonly path: string; readonly status: string }[];
+  readonly assetRefs: readonly { readonly sourceAssetId?: string; readonly materialId: string; readonly path: string; readonly status: string; readonly officialPixels?: boolean }[];
 }
 const referenceById = new Map((sources.records as readonly HunterColorReference[]).map(record => [record.id, record]));
 for (const record of continuations.flatMap(catalogue => catalogue.records ?? [])) {
   referenceById.set(record.id, { ...referenceById.get(record.id), ...record });
+}
+// Newly installed user variants keep their actual reference and reconstruction
+// limits. The historical registry remains authoritative for existing notices.
+const missingUserReferences = USER_HUNTER_VARIANTS.filter(variant =>
+  !referenceById.has("user-palette-" + variant.id) &&
+  ![...referenceById.values()].some(record => record.variantId === variant.id));
+for (const variant of missingUserReferences) {
+  const materialId = "user-full-" + variant.id;
+  referenceById.set("user-palette-" + variant.id, {
+    id: "user-palette-" + variant.id, name: variant.name, family: "Existing user variant", origin: "user-reference", channel: "palette",
+    sourceId: "user-" + variant.referenceId, sourceUrl: variant.referenceSrc ?? variant.fullBodySrc,
+    sourceKind: variant.referenceSrc ? "user-reference" : "project-art", evidence: "authored-asset-not-certified",
+    variantId: variant.id, variantNames: [variant.id, variant.name], existingMaterialIds: [materialId],
+    assetRefs: [{ materialId, path: variant.fullBodySrc, status: variant.artStatus, officialPixels: false, sourceAssetId: variant.id }],
+    notes: variant.fidelityNote,
+  });
 }
 export const HUNTER_COLOR_REFERENCES: readonly HunterColorReference[] = Object.freeze([...referenceById.values()]);
 export interface HunterColorReferenceResolution {
@@ -138,9 +155,17 @@ export interface HunterColorReferenceResolution {
   readonly paletteIds?: readonly string[];
 }
 export const HUNTER_COLOR_RESOLUTIONS: readonly HunterColorReferenceResolution[] = Object.freeze(continuations.flatMap(catalogue => catalogue.resolutions ?? []));
-export const HUNTER_COLOR_SOURCE_RECORDS = Object.freeze([...new Map([
+const sourceById = new Map([
   ...sources.sources, ...continuations.flatMap(catalogue => catalogue.sources ?? []),
-].map(source => [source.id, source])).values()]);
+].map(source => [source.id, source]));
+for (const variant of missingUserReferences) {
+  const sourceId = "user-" + variant.referenceId;
+  if (!sourceById.has(sourceId)) sourceById.set(sourceId, {
+    id: sourceId, title: variant.referenceSrc ? "Référence utilisateur " + variant.referenceId : "Illustration du projet " + variant.id,
+    url: variant.referenceSrc ?? variant.fullBodySrc, kind: variant.referenceSrc ? "user-reference" : "project-art", checkedOn: null,
+  });
+}
+export const HUNTER_COLOR_SOURCE_RECORDS = Object.freeze([...sourceById.values()]);
 const explicitLinks = new Map<string, Set<string>>();
 for (const link of [...referenceLinks.links, ...continuations.flatMap(catalogue => catalogue.links ?? [])]) {
   if (!explicitLinks.has(link.paletteId)) explicitLinks.set(link.paletteId, new Set());

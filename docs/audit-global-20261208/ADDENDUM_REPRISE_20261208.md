@@ -112,7 +112,7 @@ Sources : [huntPreyContinuityV1.ts](../../app/game/systems/huntPreyContinuityV1.
 
 **Code observé.** Le combat, l’extraction, le retour à la coque et les checkpoints d’abordage existent. Le delta V16 est inclus dans le rapprochement demandé.
 
-**État de validation.** La tête #290 0f3aa754 est en cours d’intégration. Les rapports V15/SYS-02 restent historiques ; leurs tests ne qualifient pas les nouvelles résolutions.
+**État de validation.** La tête #270 1fb98927 est en cours d’intégration. Les rapports V15/SYS-02 restent historiques ; leurs tests ne qualifient pas les nouvelles résolutions.
 
 **Reste à avancer.** Éprouver ensemble captif, passagers, fret et coque. INT-02 ajoute une réception partielle et une réparation de poste encore conçues. Rejouer un abordage avec captif et conteneur, une issue furtive et une extraction sous sabotage, jusqu’à la réception au clan.
 

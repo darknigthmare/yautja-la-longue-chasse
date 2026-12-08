@@ -8,6 +8,8 @@ on:
       - feat/v129-w3-rts24-source-objectives
       - main
     paths:
+      - 'scripts/materialize-dlc-build-inputs.mjs'
+      - 'tests/dlc-build-inputs.test.mjs'
       - 'app/game/**'
       - 'app/gauntlet-qa-v135/**'
       - 'app/gauntlet-qa-v136/**'
@@ -199,6 +201,10 @@ jobs:
           path: outputs/clan-war-real-panel-v143/
           retention-days: 30
           if-no-files-found: warn
+      - name: Materialize the current local DLC producer inputs
+        run: |
+          node --test tests/dlc-build-inputs.test.mjs
+          node scripts/materialize-dlc-build-inputs.mjs
       - name: Frontend production build (code-only checkout, diagnostic)
         run: npm run build
       - name: Sanity check real campaign persistence test bundle

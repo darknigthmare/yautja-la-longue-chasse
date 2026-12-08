@@ -5,6 +5,8 @@ import { homeworldSceneSsrV78 } from "./helpers/homeworld-scene-ssr-v78.mjs";
 
 const qa = homeworldSceneSsrV78();
 const audit = qa.load("app/game/systems/customizationAssetQueueV22.ts");
+const companions = qa.load("app/game/systems/knownYoungBloodCompanionsV1.ts");
+const sourceArt = qa.load("app/game/systems/knownYoungBloodModularArtV1.ts");
 
 test("V22 builds a reproducible eight-domain queue with unique production identities", () => {
   const first = audit.customizationAssetQueueV22();
@@ -42,6 +44,24 @@ test("V22 preserves each famous hunter, heirs, 6 rig morphologies, all required 
     assert.ok(jobs.every(item => item.kind === "companion"), id);
   }
   assert.ok(!all.some(item => item.ownerId === "avp-scar-memory" && item.task.includes("transfer-owned")));
+});
+
+test("V22 tracks every existing original successor without borrowing a historical actor's identity or art certification", () => {
+  const all = audit.customizationAssetQueueV22();
+  const originals = companions.KNOWN_YOUNG_BLOOD_COMPANIONS_V1.filter(actor => actor.sourceStatus.startsWith("original-memorial"));
+  assert.ok(originals.length >= 5);
+  for (const actor of originals) {
+    const jobs = all.filter(job => job.ownerId === actor.id);
+    assert.ok(jobs.some(job => job.stage === "identity" && job.status === "source-review"), actor.id);
+    assert.ok(jobs.every(job => job.ownerName === actor.name && job.kind === "companion"));
+    assert.ok(jobs.every(job => job.source.startsWith("Original memorial character /")));
+    assert.ok(jobs.every(job => job.sourceAsset === null && job.certified1to1 === false));
+    const ownBlueprint = sourceArt.KNOWN_HUNTER_MODULAR_ART_V1.find(pack => pack.actorId === actor.id);
+    for (const part of ownBlueprint?.parts ?? [])
+      assert.ok(jobs.some(job => job.task.startsWith("Separate part: " + part.id + " /")), "an existing original blueprint must retain its own parts");
+    for (const view of audit.CUSTOMIZATION_VIEWS_V22)
+      assert.ok(jobs.some(job => job.stage === "piece" && job.view === view), actor.id + ":" + view);
+  }
 });
 
 test("V22 original cadets and uncommon companions are distinct without spawning new NPCs", () => {

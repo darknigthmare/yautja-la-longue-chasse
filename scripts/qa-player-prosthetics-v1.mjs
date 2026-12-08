@@ -10,7 +10,7 @@ import { build } from "esbuild";
 import { createServer } from "vite";
 import { chromium } from "playwright-core";
 import { playerProstheticsBrowserHostV1 } from "./helpers/player-prosthetics-browser-host-v1.mjs";
-import { fixtureExports, runClanMedicalQa } from "./helpers/player-prosthetics-clan-browser-v1.mjs";
+import { comparePlayerMedicalReloadV1, fixtureExports, runClanMedicalQa } from "./helpers/player-prosthetics-clan-browser-v1.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const output = path.resolve(root, process.env.YAUTJA_PROSTHETICS_QA_OUTPUT ?? "outputs/qa-player-prosthetics-v1");
@@ -129,8 +129,8 @@ try {
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.locator('[data-campaign-menu="main"]').waitFor();
   const reloaded = await disk();
-  check("The medical result survives a complete browser reload", reloaded.prostheticsV1.limbs.torso.condition === "sound" &&
-    reloaded.prostheticsV1.receipts.length === 1 && reloaded.profile.clanMarks === report.fixture.marks);
+  const reloadComparison = comparePlayerMedicalReloadV1(treated, reloaded);
+  check("The medical result survives a complete browser reload", reloadComparison.passed, reloadComparison);
   await page.close(); page = null;
   }
   if (scenario !== "ship") await runClanMedicalQa({ browser, origin: server.origin ?? "http://127.0.0.1:4116", q, check, report, output, screenshots });

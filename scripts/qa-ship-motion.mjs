@@ -356,6 +356,7 @@ async function frame(page) {
           [name, rectangle(layer.querySelector(`[data-arrival-view-anchor="${name}"]`))])),
       })),
     } : null;
+    // The descent handover is observed once, including its source and geometry.
     const dorsalElement = root.querySelector('[data-arrival-dorsal-view]');
     const dorsalImage = dorsalElement?.querySelector('img');
     const dorsalStyle = dorsalElement ? getComputedStyle(dorsalElement) : null;
@@ -388,9 +389,6 @@ async function frame(page) {
       stage: rectangle(root.querySelector('[data-arrival-stage]')),
       carrier: hull(root.querySelector('[data-arrival-carrier]')), dorsal,
       ground: hull(root.querySelector('[data-arrival-ground-ship]')),
-      // During descent the carrier cross-fades into its dedicated dorsal-view hull.
-      dorsal: (element => element ? { ship: element.getAttribute('data-arrival-dorsal-view'), images: images(element) } : null)(
-        root.querySelector('[data-arrival-dorsal-view]')),
       anchors: [...root.querySelectorAll('[data-arrival-anchor]')].map(element => ({
         id: element.getAttribute('data-arrival-anchor'), ...rectangle(element),
       })),

@@ -1,5 +1,28 @@
 import assert from 'node:assert/strict';
 import path from 'node:path';
+import { isDeepStrictEqual } from 'node:util';
+
+/** Compare the complete clinical result, not just its balance and receipt count.
+ * Travel/play time and the general save timestamp can change after treatment;
+ * the medical dossier and these stable campaign/profile values cannot. */
+export function comparePlayerMedicalReloadV1(expected, actual) {
+  const snapshot = save => ({
+    ownerCreatedAt: save?.createdAt,
+    profile: save?.profile && {
+      clanMarks: save.profile.clanMarks,
+      honor: save.profile.honor,
+      rankId: save.profile.rankId,
+      acquiredRankIdV166: save.profile.acquiredRankIdV166,
+    },
+    prostheticsV1: save?.prostheticsV1,
+  });
+  const before = snapshot(expected), after = snapshot(actual);
+  return {
+    passed: !!before.ownerCreatedAt && !!before.profile && !!before.prostheticsV1 && isDeepStrictEqual(after, before),
+    expected: before,
+    actual: after,
+  };
+}
 
 export const fixtureExports = `
 export {migrateLegacyCampaignSlot,saveCampaignCheckpoint,loadCampaignSlots} from './app/game/systems/campaignSlots';
@@ -170,8 +193,9 @@ export async function runClanMedicalQa({ browser, origin, q, check, report, outp
     await clan.reload({ waitUntil: 'domcontentloaded' });
     await clan.locator('[data-campaign-menu="main"]').waitFor();
     const reloaded = await disk();
+    const reloadComparison = comparePlayerMedicalReloadV1(transformed, reloaded);
     check('Clan: treatment and elective receipt survive full reload',
-      reloaded.profile.clanMarks === 40 && reloaded.prostheticsV1.receipts.length === transformed.prostheticsV1.receipts.length);
+      reloadComparison.passed, reloadComparison);
   } catch (error) {
     report.clanFailure = error.message;
     if (clan) {

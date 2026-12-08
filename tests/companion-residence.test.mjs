@@ -2644,7 +2644,6 @@ test('V24 bracer is a single individual object, can be stored, re-equipped and k
   assert.equal(save.companionResidence.bracersV24.length,2,'two paid objects, two owners');
   assert.equal(bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable').clanId,'CL7');
   assert.equal(bracers.acolyteBracerForV24(save.companionResidence,'cadet-cendre').clanId,'CL15');
-  const owned=bracers.acolyteBracerForV24(save.companionResidence,'cadet-sable');
   const original=triad.expeditionMemberAppearance('cadet-sable');
   const beforeRevision=save.companionResidence.revision;
   refused(save,{type:'set-bracer-worn',id:'cadet-sable',worn:false,expectedWorn:false},'wall-armory');

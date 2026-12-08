@@ -7,7 +7,7 @@ import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import {RUNTIME_AUDIO_ADMISSION_20261208 as audioAdmission, verifyRuntimeAudioAdmission20261208} from '../scripts/lib/runtime-audio-admission-20261208.mjs';
-import {RUNTIME_AUDIO_GENERATION_20261208 as audioGeneration, verifyRuntimeAudioGeneration20261208} from '../scripts/lib/runtime-audio-generation-20261208.mjs';
+import {RUNTIME_AUDIO_GENERATION_20261208 as audioGeneration, runtimeAudioRecordingPins20261208, verifyRuntimeAudioGeneration20261208} from '../scripts/lib/runtime-audio-generation-20261208.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const gitBytes = args => execFileSync('git', args, {cwd: root, maxBuffer: 8 * 1024 * 1024});
@@ -152,6 +152,30 @@ test('78-slot admission rejects altered bytes, wrong HEAD, stale input and chang
   await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, scriptBytes}), /Audio producer SHA256 changed/);
   const soundBytes = Buffer.from(generatedAudioInput.soundBytes); soundBytes[0] ^= 1;
   await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, soundBytes}), /Audio slot source SHA256 changed/);
+});
+
+test('a clean historical sparse checkout gains exactly twelve pinned recordings before audio reproduction', async t => {
+  const audioRoot = await fs.mkdtemp(path.join(os.tmpdir(), 'yautja-audio-sparse-'));
+  t.after(() => fs.rm(audioRoot, {recursive: true, force: true}));
+  const pins = runtimeAudioRecordingPins20261208(generatedAudioInput.currentBytes);
+  assert.equal(pins.length, 38);
+  const supplemental = pins.filter(pin => !historicalRows.has(pin.path));
+  assert.equal(supplemental.length, 12);
+  const mount = async pin => {
+    const source = gitBytes(['show', audioGeneration.sourceCommit + ':' + pin.path]);
+    assert.equal(git(['rev-parse', 'HEAD:' + pin.path]), blob(source));
+    assert.equal(source.length, pin.bytes); assert.equal(sha256(source), pin.sha256);
+    const target = path.join(audioRoot, pin.path.slice('public/audio/'.length));
+    await fs.mkdir(path.dirname(target), {recursive: true}); await fs.writeFile(target, source);
+  };
+  for (const pin of pins.filter(pin => historicalRows.has(pin.path))) await mount(pin);
+  await assert.rejects(verifyRuntimeAudioGeneration20261208({...generatedAudioInput, audioRoot}),
+    /Reproduced current audio manifest size changed/);
+  for (const pin of supplemental) await mount(pin);
+  const receipt = await verifyRuntimeAudioGeneration20261208({...generatedAudioInput, audioRoot});
+  assert.equal(receipt.generation.reproducedExactBytes, true);
+  assert.equal(receipt.generation.recordings, 38);
+  assert.equal(blob(historicalRaw), declaration.historicalInventoryGitBlob, 'The original inventory is never rewritten to hide its smaller asset set');
 });
 
 test('the current audio proof rejects a corrupted recording even when its size and the committed manifest are unchanged', async t => {

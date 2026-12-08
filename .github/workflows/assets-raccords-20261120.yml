@@ -4,6 +4,8 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'scripts/materialize-dlc-build-inputs.mjs'
+      - 'tests/dlc-build-inputs.test.mjs'
       - 'app/game/**'
       - 'scripts/materialize-asset-raccords-20261120.mjs'
       - 'scripts/materialize-bible-runtime-20261203.mjs'
@@ -208,6 +210,10 @@ jobs:
             tests/hunter-rig-origin.test.mjs \
             tests/clan-war-gauntlets-v133.test.mjs \
             2>&1 | tee outputs/qa-asset-raccords-20261120/native-regressions.log
+      - name: Materialize the current local DLC producer inputs
+        run: |
+          node --test tests/dlc-build-inputs.test.mjs
+          node scripts/materialize-dlc-build-inputs.mjs
       - name: Build the actual Next production application
         run: npm run build:production
       - name: Smoke the compiled Next HTTP server and required resources

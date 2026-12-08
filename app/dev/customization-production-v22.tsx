@@ -82,13 +82,13 @@ export default function CustomizationProductionBoardV22() {
         Inventaire calculé depuis les vrais catalogues du jeu. Les tâches sont des
         contrôles de production, pas des fichiers créés. Un modèle présent en jeu,
         un visuel candidat ou un rig de secours ne prouve pas une fidélité 1:1.
-        La certification reste à zéro jusqu'à validation des sources, sprites,
+        La certification reste à zéro jusqu&apos;à validation des sources, sprites,
         pivots, animations et intégrations sur les fichiers réels.
       </p>
       <div className={styles.counts} data-customization-art-summary-v22>
         <span>{summary.owners} sujets distincts</span>
         <span>{summary.tickets} tickets déterministes</span>
-        <span>{summary.production} productions d'images/animations à vérifier</span>
+        <span>{summary.production} productions d&apos;images/animations à vérifier</span>
         <span>{summary.technicalReview} calibrages/recettes</span>
         <span>{summary.sourceReview} sources à examiner</span>
         <span>{summary.certified1to1} lots certifiés 1:1 dans ce nouvel audit</span>
@@ -126,7 +126,7 @@ export default function CustomizationProductionBoardV22() {
       </div>
       <p data-asset-results-v22>
         {filtered.length} travaux correspondent aux filtres.
-        {" "}L'écran affiche les 120 premiers ; l'export inclut toute la sélection.
+        {" "}L&apos;écran affiche les 120 premiers ; l&apos;export inclut toute la sélection.
       </p>
       <button type="button" disabled={!filtered.length} data-asset-export-csv-v22
         onClick={exportCsv}>Exporter les {filtered.length} travaux filtrés en CSV</button>

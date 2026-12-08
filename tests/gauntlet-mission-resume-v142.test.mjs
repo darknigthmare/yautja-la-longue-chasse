@@ -21,6 +21,12 @@ const {normalizePlanetInsertionPlan,shipSupportsSurfaceInsertion,expeditionTrioR
 const {evaluateClanShipAccess}=qa.load("app/game/systems/clanShipOperations.ts");
 const {hasShipInsertionDebit}=qa.load("app/game/systems/shipInsertionEnergy.ts");
 const {blackGodStatusV162}=qa.load("app/game/systems/blackGodV162.ts");
+const {currentSpaceRescueRecoveryR1EH}=qa.load("app/game/systems/spaceRescueRecoveryPresenceR1EH.ts");
+const {spaceRescuePlayerPresenceR1EE}=qa.load("app/game/systems/spaceRescuePresenceR1EE.ts");
+const {activeSpaceRescuePresenceR1EF}=qa.load("app/game/systems/spaceRescuePresenceR1EF.ts");
+const {readCampaignHuntSupportFlightV2}=qa.load("app/game/huntSupportCampaignV2.ts");
+const {readCampaignFieldSupplyFlightV3}=qa.load("app/game/fieldSupplyCampaignV3.ts");
+const {inspectPlayerProstheticsV1}=qa.load("app/game/systems/playerProstheticsV1.ts");
 const {isShipId}=qa.load("app/game/shipCatalogue.ts");
 const {
   defaultSave,exportSave,parseSaveImport,normalizeSave,RANK_THRESHOLDS,
@@ -126,11 +132,18 @@ test("GameClient writes launch-time visual identity, preserves it across writes,
   assert.match(client,/gauntletVariantId=\{huntResumePayload\?\.gauntletVariantId \?\? hunterGauntlet\.equippedId\}/);
   assert.match(runtime,/const \[gauntletVisualId\]=useState\(\(\)=>gauntletVariantId \?\? "jungle-hunter"\)/);
   const runtimeAst=ts.createSourceFile("HuntCanvas.tsx",runtime,ts.ScriptTarget.Latest,true,ts.ScriptKind.TSX);
-  const loads=matching(runtimeAst,node=>ts.isCallExpression(node)&&
-    ts.isIdentifier(node.expression)&&node.expression.text==="loadGauntletRigPartV141");
-  assert.equal(loads.length,1,"The worn gauntlet must be loaded by exactly one call in the hunt.");
-  assert.deepEqual(loads[0].arguments.map(node=>node.getText(runtimeAst)),
-    ["gauntletVisualId","moduleId","loadImage","legacyPath","gauntletColors"]);
+  for(const [owner,identity,moduleId,fallback] of [
+    ["HuntCanvas","gauntletVisualId","moduleId","legacyPath"],
+    ["createModularHunterCanvasRenderer",'options.gauntletVariantId ?? "jungle-hunter"',"id","fallback"],
+  ]){
+    const owners=matching(runtimeAst,node=>ts.isFunctionDeclaration(node)&&node.name?.text===owner);
+    assert.equal(owners.length,1,"The visual owner must be unique: "+owner);
+    const loads=matching(owners[0],node=>ts.isCallExpression(node)&&
+      ts.isIdentifier(node.expression)&&node.expression.text==="loadGauntletRigPartV141");
+    assert.equal(loads.length,1,"The worn gauntlet must be loaded exactly once by its own visual owner: "+owner);
+    assert.deepEqual(loads[0].arguments.map(node=>node.getText(runtimeAst)),
+      [identity,moduleId,"source => loadHunterNativeAccessory(appearance.bodyMorphId, source, loadImage)",fallback,"gauntletColors"]);
+  }
   assert.ok(!read("app/game/systems/huntGauntletIdentityV142.ts").includes("damage"));
   assert.ok(!read("app/game/systems/huntGauntletIdentityV142.ts").includes("rewards"));
   assert.ok(!client.includes("setHuntResumePayload({snapshot: resumed.snapshot, retryCheckpoint: resumed.retryCheckpoint})"));
@@ -160,6 +173,9 @@ test("Arrival handoff and first-mount recovery retain the captured gauntlet afte
     normalizeSave,normalizeHuntAccessibilityV112,captureHuntGauntletV142,resumeHuntGauntletV142,
     normalizePlanetInsertionPlan,isShipId,evaluateClanShipAccess,shipSupportsSurfaceInsertion,
     expeditionTrioReady,hasShipInsertionDebit,blackGodStatusV162,
+    currentSpaceRescueRecoveryR1EH,spaceRescuePlayerPresenceR1EE,activeSpaceRescuePresenceR1EF,
+    readCampaignHuntSupportFlightV2,readCampaignFieldSupplyFlightV3,
+    inspectPlayerProstheticsV1,
     setHuntResumePayload(value){environment.huntResumePayload=value;},
     setHuntRuntimeSave(value){environment.huntRuntimeSave=value;},
     setPendingHuntResult(){},setLastResult(){},setLastRewardSummary(){},setSelectedMission(){},
@@ -173,7 +189,7 @@ test("Arrival handoff and first-mount recovery retain the captured gauntlet afte
       (ts.isVariableDeclaration(node)&&node.name.getText(ast)===name));
     return evaluate((ts.isFunctionDeclaration(node)?node:node.initializer.arguments[0]).getText(ast));
   };
-  for(const name of ["isJsonObject","huntConfiguration","normalizeHuntConfiguration"]) environment[name]=implementation(name);
+  for(const name of ["isJsonObject","huntConfiguration","normalizeHuntConfiguration","rescuePhysicalActivityRefusalR1EE"]) environment[name]=implementation(name);
   const arrival=completePlanetArrivalHandoff(requestPlanetArrivalHandoff(createPlanetArrival({
     ownerCreatedAt:owner,runId:"v142-arrival-001",missionId:"jungle-vey",encounterRun:save.missionProgress["jungle-vey"].attempts,
     personalShipId:"classic-predator-spaceship",hunterPresetId:save.appearance.presetId,

@@ -25,10 +25,16 @@ export function productionBuildStepsV94(root, nextCli) {
     ['static-output', [resolve(root,'scripts/compact-vercel-static-v87.mjs')]],
   ].map(([id,args]) => ({id,command:process.execPath,args}));
 }
-export function runProductionBuildV94({root=projectRoot,nextCli,spawn=spawnSync,log=console.log}={}) {
+export function runProductionBuildV94({root=projectRoot,nextCli,spawn=spawnSync,log=console.log,env=process.env}={}) {
   for(const step of productionBuildStepsV94(root,nextCli ?? nextExecutable(root))) {
     log(`[production] ${step.id}`);
-    const result=spawn(step.command,step.args,{cwd:root,stdio:'inherit',shell:false});
+    // Next 16.3.5 reads this module-task limit without replacing its build
+    // worker. Reduce the default 100 in-flight tasks on the observed 2-core,
+    // 8 GB builder; remote qualification must still establish the memory gain.
+    // Preserve an explicit caller limit and never mutate the parent environment.
+    const stepEnv=step.id==='next'?{...env,NEXT_WEBPACK_PARALLELISM:env.NEXT_WEBPACK_PARALLELISM??'4'}:env;
+    if(step.id==='next')log(`[production] Parallélisme des modules Webpack : ${stepEnv.NEXT_WEBPACK_PARALLELISM}`);
+    const result=spawn(step.command,step.args,{cwd:root,stdio:'inherit',shell:false,env:stepEnv});
     if(result.error || result.signal || result.status !== 0) {
       log(`[production] Échec de ${step.id}; les étapes suivantes ne seront pas exécutées.`);
       return {ok:false,step:step.id,exitCode:Number.isInteger(result.status)&&result.status>0?result.status:1};

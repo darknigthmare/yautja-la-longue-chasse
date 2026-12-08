@@ -59,6 +59,13 @@ test("the 2010 catalogue row derives real manifest geometry and adds one identit
   assert.equal(row.width, 512); assert.equal(row.height, 256); assert.deepEqual(plain(row.alphaBounds), [32, 30, 472, 226]);
   assert.equal(row.imagePath, "/assets/hunt-support-v1/tracker-hound-2010-idle-right.png");
   assert.equal(m.HOUND_CATALOGUE_V147.length, m.originalCatalogue.entries.length + 1);
+  const installedTracker = m.HOUND_CATALOGUE_V147.filter(entry => entry.id === row.id);
+  assert.equal(installedTracker.length, 1, "the V251 label does not register a duplicate Tracker");
+  for (const key of ["imagePath", "facing", "width", "height"]) assert.equal(installedTracker[0][key], row[key]);
+  assert.deepEqual(plain(installedTracker[0].alphaBounds), plain(row.alphaBounds), "geometry comes from delivered pixels, not the editorial V251 snapshot");
+  const recruited = m.recruitAtKennelV147(m.emptyHuntingHoundsV147(), { catalogueId: row.id, locationId: m.HOUND_KENNEL_LOCATION_V147 });
+  assert.equal(recruited.ok, true);
+  assert.equal(recruited.state.hounds[0].catalogueId, row.id);
   for (const original of m.originalCatalogue.entries) {
     const installed = m.HOUND_CATALOGUE_V147.find(entry => entry.id === original.id);
     assert.ok(installed);
@@ -77,6 +84,16 @@ test("missing or malformed delivery metadata cannot register a recruitable invis
   invalid.assets.find(asset => asset.id === "tracker-hound-2010-idle-right").bounds.width = 900;
   const broken = await load(invalid);
   assert.equal(broken.huntHoundCatalogueAdditionsV1().length, 0);
+  for (const unavailable of [absent, broken]) {
+    assert.equal(unavailable.HOUND_CATALOGUE_V147.some(entry => entry.id === "tracker-hound-2010"), false);
+    assert.equal(unavailable.kennelCandidatesV147(unavailable.emptyHuntingHoundsV147()).some(entry => entry.id === "tracker-hound-2010"), false);
+    const refused = unavailable.recruitAtKennelV147(unavailable.emptyHuntingHoundsV147(), {
+      catalogueId: "tracker-hound-2010", locationId: unavailable.HOUND_KENNEL_LOCATION_V147,
+    });
+    assert.deepEqual(plain(refused), { ok: false, reason: "unknown-identity" }, "V251 editorial metadata cannot bypass the delivery guard");
+    assert.equal(unavailable.HOUND_CATALOGUE_V147.length, unavailable.originalCatalogue.entries.length);
+    assert.equal(unavailable.HOUND_CATALOGUE_V147.filter(entry => entry.id === "user-preddog-2018").length, 1);
+  }
 });
 
 test("the two explicit identities select their own loaded poses and never override an original companion", () => {

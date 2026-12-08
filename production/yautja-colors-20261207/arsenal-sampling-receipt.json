@@ -1,17 +1,17 @@
 {
   "schemaVersion": 1,
   "method": "opaque-pixel-weighted-clusters-v2",
-  "sourceCatalogueSha256": "340c21b6326000d7e21b074290aa7a9608cfe048024dbedab8dee50d6937ad7c",
+  "sourceCatalogueSha256": "cbec0167628d195f0e7b1550c84c7fd0afa9fb476d32c4b95818d36cc68a3248",
   "sourceLabelCatalogueSha256": "31982770d32d6f9d549a87cf4a8e80376a7c0482f1eb0188f1c8610727f19e24",
   "sampler": {
     "path": "scripts/build-yautja-color-library.py",
     "sha256": "89e834d50f8377b213867ac9b000933f8a9bd1f7683accdeb10dab4f582b00a3"
   },
-  "palettes": 229,
-  "modelPaletteCount": 222,
+  "palettes": 237,
+  "modelPaletteCount": 230,
   "accessoryPaletteCount": 7,
-  "sampleCount": 244,
-  "sourceAssetCount": 243,
+  "sampleCount": 252,
+  "sourceAssetCount": 250,
   "samples": [
     {
       "paletteId": "arsenal-ahab-engineer-gun",
@@ -4810,6 +4810,164 @@
       ],
       "sourceUrls": [
         "https://www.sideshow.com/collectibles/aliens-vs-predator-requiem-wolf-predator-heavy-weaponry-hot-toys-903149/"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-feral-gauntlet-neca",
+      "sampleId": "feral-gauntlet-neca",
+      "modelId": "feral-gauntlet-neca",
+      "assetId": "feral-gauntlet-neca",
+      "path": "/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "sha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "bytes": 2318251,
+      "width": 1076,
+      "height": 1462,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "feral-gauntlet-2024-native"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive",
+        "https://store.necaonline.com/cdn/shop/files/51726_UNP_1.jpg?v=1719410594"
+      ],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-1",
+      "sampleId": "user-observations-bone-crown-weapon-1",
+      "modelId": "user-observations-bone-crown-weapon-1",
+      "assetId": "user-observations-bone-crown-weapon-1",
+      "path": "/assets/produced-arsenal/user-observations-bone-crown-weapon-1.png",
+      "sha256": "f3c6d5929515b8bdf7033d60381b50e49d21056b1a295dc70338a5c3a63e026a",
+      "bytes": 68277,
+      "width": 69,
+      "height": 722,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-2",
+      "sampleId": "user-observations-bone-crown-weapon-2",
+      "modelId": "user-observations-bone-crown-weapon-2",
+      "assetId": "user-observations-bone-crown-weapon-2",
+      "path": "/assets/produced-arsenal/user-observations-bone-crown-weapon-2.png",
+      "sha256": "7b8c801f8f0cfe8f80b9bb3fc2ed3393e5ad8df31f365a6d01635c3bc5a005e7",
+      "bytes": 58669,
+      "width": 71,
+      "height": 785,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-3",
+      "sampleId": "user-observations-bone-crown-weapon-3",
+      "modelId": "user-observations-bone-crown-weapon-3",
+      "assetId": "user-observations-bone-crown-weapon-3",
+      "path": "/assets/produced-arsenal/user-observations-bone-crown-weapon-3.png",
+      "sha256": "cb1e5e831c834fe487951dfec39468ed50d37dd2043bf265910c96a66cd3fe7a",
+      "bytes": 44930,
+      "width": 152,
+      "height": 154,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-4",
+      "sampleId": "user-observations-bone-crown-weapon-4",
+      "modelId": "user-observations-bone-crown-weapon-4",
+      "assetId": "user-observations-bone-crown-weapon-4",
+      "path": "/assets/produced-arsenal/user-observations-bone-crown-weapon-4.png",
+      "sha256": "7929a88dc5d3f2fd1fd7a4777f5a03779900108113ecf27fcc9dc288a89162da",
+      "bytes": 20635,
+      "width": 165,
+      "height": 109,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-5",
+      "sampleId": "user-observations-bone-crown-weapon-5",
+      "modelId": "user-observations-bone-crown-weapon-5",
+      "assetId": "user-observations-bone-crown-weapon-5",
+      "path": "/assets/produced-arsenal/user-observations-bone-crown-weapon-5.png",
+      "sha256": "6c4642540a45e13fcee191e59bf35b74599813602fe59e545f844a93591c01ff",
+      "bytes": 20835,
+      "width": 60,
+      "height": 199,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-6",
+      "sampleId": "user-observations-bone-crown-weapon-6",
+      "modelId": "user-observations-bone-crown-weapon-6",
+      "assetId": "user-observations-bone-crown-weapon-6",
+      "path": "/assets/produced-arsenal/user-observations-bone-crown-weapon-6.png",
+      "sha256": "1042703ce3110b0b61d9715746bc6b3ec953b5f0bd9282b5f2178f9140a262b5",
+      "bytes": 21726,
+      "width": 88,
+      "height": 119,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "observations-bone-crown-ref"
+      ],
+      "sourceUrls": [],
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "paletteId": "arsenal-emissary2-neca-rifle-view",
+      "sampleId": "emissary2-rifle-packout-view-neca",
+      "modelId": "emissary2-neca-rifle-view",
+      "assetId": "emissary2-rifle-packout-view-neca",
+      "path": "/assets/produced-arsenal/emissary2-rifle-packout-view-neca.png",
+      "sha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
+      "bytes": 621816,
+      "width": 968,
+      "height": 1624,
+      "role": "main",
+      "state": "default",
+      "referenceIds": [
+        "v183-emissary2-arme-emissary-2-rifle"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-emissary-2/",
+        "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-emissary-predator-3"
       ],
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"

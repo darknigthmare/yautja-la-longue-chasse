@@ -3,22 +3,22 @@
   "reviewedOn": "2026-12-07",
   "note": "Coverage of the current project resources and documented references; no claim of official RGB or franchise-wide completeness.",
   "totals": {
-    "palettes": 844,
-    "sourceSamples": 3588,
-    "distinctHexPigments": 23697,
-    "distinctTripletHexPigments": 8490,
-    "supplementaryPigmentSwatches": 18697,
-    "modularCharacters": 76,
-    "modularParts": 2267,
-    "colorSlotBindings": 52,
-    "producedArsenalModels": 163,
-    "documentedReferences": 350,
-    "documentedSources": 207,
-    "referencesWithPalette": 282,
+    "palettes": 918,
+    "sourceSamples": 3861,
+    "distinctHexPigments": 25480,
+    "distinctTripletHexPigments": 9108,
+    "supplementaryPigmentSwatches": 20487,
+    "modularCharacters": 83,
+    "modularParts": 2460,
+    "colorSlotBindings": 57,
+    "producedArsenalModels": 230,
+    "documentedReferences": 357,
+    "documentedSources": 214,
+    "referencesWithPalette": 289,
     "referencesWithoutReviewedPigment": 68
   },
   "byOrigin": {
-    "user-reference": 83,
+    "user-reference": 90,
     "phg": 270,
     "film": 52,
     "animated-film": 9,
@@ -26,25 +26,25 @@
     "comic": 103,
     "novel": 1,
     "clan": 20,
-    "produced-arsenal": 170,
+    "produced-arsenal": 237,
     "project-archive": 102,
     "licensed-fan-film": 3,
     "licensed-figure": 14,
     "licensed-game": 9
   },
   "inputSha256": {
-    "app/game/data/yautjaColorLibrary.json": "ab8d80d24f9fa6e2c35d68ea1392919870094f04ec49a880f801e5232b16ada8",
+    "app/game/data/yautjaColorLibrary.json": "7aa9d9d93e1bcd7a98abbe7f4b1a7989c5deed207bcd9ce0a6693c397861808e",
     "app/game/data/yautjaArchiveColorPalettes.json": "90a9ac8b2db9f16b1c385013ffc92d853009d6b91d00d8d4c178dcd959c11365",
-    "app/game/data/yautjaArsenalColorPalettes.json": "8c99ccb790648fd0467e5eef01bf73bb26bf75b4d91b2f28f7d4c41a1f223870",
-    "app/game/data/yautjaColorSources.json": "1a9afff0784ff627a2a76994d24ef68e453a74e46322b1e824a614959c3fd1a3",
-    "app/game/data/yautjaExtendedPigments.json": "6b99eef7d45e098ad7eba9b916ea638b7a4861c663935bfcff3a9c5b16e25b34",
+    "app/game/data/yautjaArsenalColorPalettes.json": "549d97764ea6cf08f5fa2b231a1634b75c292bd99fc92c6b64a768597ad51a03",
+    "app/game/data/yautjaColorSources.json": "484ddfaa44463173e9093642e0182a9696f20cbc0324031a73ee23bb6f43f1bd",
+    "app/game/data/yautjaExtendedPigments.json": "aff69bf68b02fe7adc608cdadb4103181863ec15de2318b827a66c934db79399",
     "app/game/data/yautjaPhgColorContinuation.json": "8ef829ebeafe3c9b7f3f6f34825f320407d7429f765619c4c664afbaefbe4dc1",
     "app/game/data/yautjaExpandedUniverseColorContinuation.json": "f268017bee1788f3d922b02c15eeb2d171f666d111edcd044b9adfa45c934234",
     "app/game/data/yautjaColorReferenceLinks.json": "09291fd5c81a6091c6e27e6b32d598a22e393057e8e1c04fa1eda4370c8a515a",
-    "app/game/data/userHunterVariants.json": "48dcc8c11e2cbf0cf3f56d4eb86721b4fdd7bb03607f277563307ed7607a5bc0",
-    "app/game/data/producedArsenal.json": "6b9a8066bde96ee904c93791a8381365c30994a54cb59b821d43b9e3504b04a2",
-    "app/game/hunterColorCatalog.ts": "4e03f02bccff986acaf561825a364b2b1814e694701c1f3c5196e04e058ff027",
-    "app/game/hunterLore.ts": "3d2a9bb8b60f52a61dee828ec8e5c03d0b1fcdbbf9338968ac014704df990f65",
+    "app/game/data/userHunterVariants.json": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442",
+    "app/game/data/producedArsenal.json": "cbec0167628d195f0e7b1550c84c7fd0afa9fb476d32c4b95818d36cc68a3248",
+    "app/game/hunterColorCatalog.ts": "4b106575f47cb7efb19f2c99566590d7025e656b30497b9f02007a8ab01a7f51",
+    "app/game/hunterLore.ts": "ebdc28324dcee3885fd95776ae304245048d64058c0093ef6eb56070b5e87c0a",
     "app/game/hunterSkinTones.ts": "cc4142a6aa570a13564e3f5eec793128756ec4a61129caaaf01f4d02e85f5f26"
   },
   "palettes": [
@@ -1156,8 +1156,8 @@
         "armor",
         "outfit"
       ],
-      "sampleCount": 33,
-      "supplementaryPigmentCount": 97,
+      "sampleCount": 38,
+      "supplementaryPigmentCount": 103,
       "referenceIds": [
         "user-palette-series03-bone-crown-lineart"
       ]
@@ -1341,8 +1341,8 @@
         "armor",
         "outfit"
       ],
-      "sampleCount": 30,
-      "supplementaryPigmentCount": 232,
+      "sampleCount": 33,
+      "supplementaryPigmentCount": 241,
       "referenceIds": [
         "user-palette-series03-gold-trophy-red-cape"
       ]
@@ -1358,8 +1358,8 @@
         "dreads",
         "armor"
       ],
-      "sampleCount": 28,
-      "supplementaryPigmentCount": 120,
+      "sampleCount": 31,
+      "supplementaryPigmentCount": 125,
       "referenceIds": [
         "user-palette-series03-xeno-ribbed-hybrid"
       ]
@@ -1435,6 +1435,135 @@
       "supplementaryPigmentCount": 97,
       "referenceIds": [
         "user-palette-series03-white-mask-red-streaks"
+      ]
+    },
+    {
+      "id": "user-series03-bronze-engraved",
+      "label": "Exiled Predator — armure gravée",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "biomask",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 21,
+      "supplementaryPigmentCount": 127,
+      "referenceIds": [
+        "user-palette-series03-bronze-engraved"
+      ]
+    },
+    {
+      "id": "user-series03-phg-halfmask-jade-sash",
+      "label": "Pirate Predator — demi-masque et étoffe jade",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "biomask",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 26,
+      "supplementaryPigmentCount": 155,
+      "referenceIds": [
+        "user-palette-series03-phg-halfmask-jade-sash"
+      ]
+    },
+    {
+      "id": "user-series03-green-chitin-warrior",
+      "label": "Armure chitine verte et chair rouge",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 19,
+      "supplementaryPigmentCount": 170,
+      "referenceIds": [
+        "user-palette-series03-green-chitin-warrior"
+      ]
+    },
+    {
+      "id": "user-series03-green-axe-warrior",
+      "label": "Chasseur vert à hache et orbe rouge",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "biomask",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 34,
+      "supplementaryPigmentCount": 199,
+      "referenceIds": [
+        "user-palette-series03-green-axe-warrior"
+      ]
+    },
+    {
+      "id": "user-observations-spiked-tail",
+      "label": "Spiked Tail · référence utilisateur",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "biomask",
+        "armor"
+      ],
+      "sampleCount": 32,
+      "supplementaryPigmentCount": 263,
+      "referenceIds": [
+        "user-palette-observations-spiked-tail"
+      ]
+    },
+    {
+      "id": "user-observations-hornhead",
+      "label": "Hornhead · Life & Death / NECA Series 18",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "biomask",
+        "armor"
+      ],
+      "sampleCount": 28,
+      "supplementaryPigmentCount": 241,
+      "referenceIds": [
+        "user-palette-observations-hornhead"
+      ]
+    },
+    {
+      "id": "user-observations-bone-crown",
+      "label": "Couronne osseuse — référence fournie",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "channels": [
+        "skin",
+        "dreads",
+        "biomask",
+        "armor",
+        "outfit"
+      ],
+      "sampleCount": 32,
+      "supplementaryPigmentCount": 108,
+      "referenceIds": [
+        "user-palette-observations-bone-crown"
       ]
     },
     {
@@ -5691,7 +5820,7 @@
     },
     {
       "id": "preset-broken-tusk",
-      "label": "Broken Tusk / Dachande",
+      "label": "Broken Tusk",
       "origin": "comic",
       "family": "Aliens vs. Predator",
       "evidence": "project-preset",
@@ -7846,6 +7975,743 @@
       "channels": [],
       "sampleCount": 1,
       "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-user-series03-phg-halfmask-jade-sash-weapon-1",
+      "label": "Pirate — lame de poignet complète · Pirate Predator — demi-masque et étoffe jade",
+      "origin": "produced-arsenal",
+      "family": "wristblades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-user-series03-phg-halfmask-jade-sash-weapon-2",
+      "label": "Pirate — canon plasma complet et support · Pirate Predator — demi-masque et étoffe jade",
+      "origin": "produced-arsenal",
+      "family": "plasma-caster",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-user-series03-green-axe-warrior-weapon-1",
+      "label": "Hache à disque rouge et lame ajourée · Chasseur vert à hache et orbe rouge",
+      "origin": "produced-arsenal",
+      "family": "heavy-melee",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-jungle-articulated-arm",
+      "label": "Jungle Hunter — bras articulé indépendant",
+      "origin": "produced-arsenal",
+      "family": "articulated-arm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-jungle-wrist-gauntlet",
+      "label": "Jungle Hunter — gantelet de contrôle",
+      "origin": "produced-arsenal",
+      "family": "wrist-gauntlet",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 2,
+      "supplementaryPigmentCount": 15,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-city-wrist-gauntlet",
+      "label": "City Hunter — gantelet à volet",
+      "origin": "produced-arsenal",
+      "family": "wrist-gauntlet",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-feral-wrist-shield",
+      "label": "Feral — bouclier de poignet",
+      "origin": "produced-arsenal",
+      "family": "wrist-shield",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 2,
+      "supplementaryPigmentCount": 14,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-city-wrist-blades",
+      "label": "City Hunter — gantelet à lames doubles",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-lasershot-cyber-claw",
+      "label": "Lasershot — griffe cybernétique articulée",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-anubis-eye-of-ra-phg",
+      "label": "Anubis — Eye of Ra",
+      "origin": "produced-arsenal",
+      "family": "energy-rifle",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-exalted-dual-swords-phg",
+      "label": "Exalted — épée maîtresse du duo",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-father-yautja-sword-phg",
+      "label": "Father — épée Yautja à tranchant plasma",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-gladiator-trident-phg",
+      "label": "Gladiator — trident",
+      "origin": "produced-arsenal",
+      "family": "polearm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-jotun-shock-gauntlet-phg",
+      "label": "Jotun — gantelet sonique",
+      "origin": "produced-arsenal",
+      "family": "wrist-gauntlet",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-jungle-wrist-blades",
+      "label": "Jungle Hunter — gantelet à lames doubles",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-witch-scout-drone-phg",
+      "label": "Witch — drone de reconnaissance",
+      "origin": "produced-arsenal",
+      "family": "reconnaissance",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-city-plasma-caster",
+      "label": "City Hunter — plasmacaster",
+      "origin": "produced-arsenal",
+      "family": "plasma-caster",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-clan-leader-tentacle-neca",
+      "label": "Clan Leader — tentacule mécanique",
+      "origin": "produced-arsenal",
+      "family": "tentacle",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 7,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-cleopatra-ancient-disc-phg",
+      "label": "Cléopâtre — Ancient Disc",
+      "origin": "produced-arsenal",
+      "family": "smart-disc",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-lasershot-assault-cannon-neca",
+      "label": "Lasershot — canon d’assaut lance-grappin",
+      "origin": "produced-arsenal",
+      "family": "assault-cannon",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 2,
+      "supplementaryPigmentCount": 17,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-war-club-phg",
+      "label": "War Club — modèle standard PHG",
+      "origin": "produced-arsenal",
+      "family": "heavy-melee",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 5,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-wolf-chain-whip-avpr",
+      "label": "Wolf — fouet segmenté",
+      "origin": "produced-arsenal",
+      "family": "chain-whip",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 7,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-wolf-plasma-caster-avpr",
+      "label": "Wolf — plasmacaster articulé",
+      "origin": "produced-arsenal",
+      "family": "plasma-caster",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-wolf-wrist-blades-avpr",
+      "label": "Wolf — gantelet à lames doubles",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 4,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-wolf-articulated-arm",
+      "label": "Wolf — bras articulé indépendant",
+      "origin": "produced-arsenal",
+      "family": "articulated-arm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-smart-disc-phg",
+      "label": "Smart Disc — Hunting Grounds",
+      "origin": "produced-arsenal",
+      "family": "smart-disc",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 5,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-dek-bow-badlands",
+      "label": "Dek — arc à énergie (Badlands)",
+      "origin": "produced-arsenal",
+      "family": "bow",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-dek-combistick-badlands",
+      "label": "Dek — combistick asymétrique (Badlands)",
+      "origin": "produced-arsenal",
+      "family": "combistick",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 8,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-dek-sword-badlands",
+      "label": "Dek — épée déployée (Badlands)",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-feral-wrist-blades",
+      "label": "Feral — gantelet à lames courbes (Prey)",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-kwei-shield-badlands",
+      "label": "Kwei — bouclier à deux ailes (Badlands)",
+      "origin": "produced-arsenal",
+      "family": "shield",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-samurai-katana-phg",
+      "label": "Katana Samurai — Hunting Grounds",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 3,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-dek-training-wrist-blades",
+      "label": "Dek — gantelet d’entraînement à lames dentelées",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 6,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-lasershot-wrist-shield-neca",
+      "label": "Lasershot — bouclier énergétique de poignet",
+      "origin": "produced-arsenal",
+      "family": "shield",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-wolf-plasma-pistol-avpr",
+      "label": "Wolf — pistolet plasma (AVPR)",
+      "origin": "produced-arsenal",
+      "family": "plasma-pistol",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-scar-plasma-caster-avp",
+      "label": "Scar — plasmacaster et bras articulé",
+      "origin": "produced-arsenal",
+      "family": "plasma-caster",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 4,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-celtic-plasma-caster-avp",
+      "label": "Celtic — plasmacaster à support compact",
+      "origin": "produced-arsenal",
+      "family": "plasma-caster",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 5,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-chopper-plasma-caster-avp",
+      "label": "Chopper — plasmacaster nervuré",
+      "origin": "produced-arsenal",
+      "family": "plasma-caster",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 4,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-scar-wrist-blades-avp",
+      "label": "Scar — longues lames de poignet",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 6,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-celtic-wrist-blades-avp",
+      "label": "Celtic — lames courtes de poignet",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 4,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-chopper-right-gauntlet-avp",
+      "label": "Chopper — gantelet droit à trois lames",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 4,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-scar-articulated-arm-avp",
+      "label": "Scar — bras articulé indépendant AVP",
+      "origin": "produced-arsenal",
+      "family": "articulated-arm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 5,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-celtic-articulated-arm-avp",
+      "label": "Celtic — bras articulé indépendant AVP",
+      "origin": "produced-arsenal",
+      "family": "articulated-arm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 4,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-chopper-articulated-arm-avp",
+      "label": "Chopper — bras articulé indépendant AVP",
+      "origin": "produced-arsenal",
+      "family": "articulated-arm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 4,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-viper-wrist-gauntlet-right-neca",
+      "label": "Viper — gantelet droit à deux lames",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-viper-wrist-gauntlet-left-neca",
+      "label": "Viper — gantelet gauche à deux lames",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-ahab-wrist-blades-three-neca",
+      "label": "Ahab — gantelet à trois lames droites",
+      "origin": "produced-arsenal",
+      "family": "wrist-blades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 4,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-falconer-drone",
+      "label": "Falconer — drone de reconnaissance",
+      "origin": "produced-arsenal",
+      "family": "reconnaissance",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 8,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-wolf-combistick-avpr",
+      "label": "Wolf — combistick (AVPR)",
+      "origin": "produced-arsenal",
+      "family": "combistick",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-wolf-shuriken-avpr",
+      "label": "Wolf — shuriken à six lames (AVPR)",
+      "origin": "produced-arsenal",
+      "family": "shuriken",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 8,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-armored-lost-sword-neca",
+      "label": "Armored Lost — épée (NECA Ultimate)",
+      "origin": "produced-arsenal",
+      "family": "sword",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-scout-long-range-blaster-neca",
+      "label": "Scout — fusil longue portée (NECA Ultimate)",
+      "origin": "produced-arsenal",
+      "family": "rifle",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 5,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-blade-fighter-wing-gun-a-neca",
+      "label": "Blade Fighter — arme d’aile A (NECA, profil 4,5 pouces du jouet)",
+      "origin": "produced-arsenal",
+      "family": "rifle",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 3,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-renegade-battle-blade-neca",
+      "label": "Renegade — Battle Blade (NECA TRU 2015)",
+      "origin": "produced-arsenal",
+      "family": "polearm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 8,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-renegade-rifle-neca",
+      "label": "Renegade — fusil (NECA TRU 2015)",
+      "origin": "produced-arsenal",
+      "family": "rifle",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-golden-angel-smart-disc-neca",
+      "label": "Golden Angel — Smart Disc ouvert (NECA Ultimate)",
+      "origin": "produced-arsenal",
+      "family": "smart-disc",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-clan-wing-scout-original",
+      "label": "Éclaireur ailé du clan — création originale",
+      "origin": "produced-arsenal",
+      "family": "reconnaissance animale",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-wolf-trace-syringe",
+      "label": "Wolf — seringue de traçage",
+      "origin": "produced-arsenal",
+      "family": "gadget de terrain",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 5,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-wolf-cleaner",
+      "label": "Wolf — liquide dissolvant",
+      "origin": "produced-arsenal",
+      "family": "gadget de terrain",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-feral-gauntlet-neca",
+      "label": "Feral — gantelet NECA Camo Reveal",
+      "origin": "produced-arsenal",
+      "family": "wrist-gauntlet",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 7,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-user-observations-bone-crown-weapon-1",
+      "label": "Arme d’hast à deux lames courbes · Couronne osseuse — référence fournie",
+      "origin": "produced-arsenal",
+      "family": "polearm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 7,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-user-observations-bone-crown-weapon-2",
+      "label": "Lance à deux pointes · Couronne osseuse — référence fournie",
+      "origin": "produced-arsenal",
+      "family": "combistick",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 9,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-user-observations-bone-crown-weapon-3",
+      "label": "Disque à lames et prise centrale · Couronne osseuse — référence fournie",
+      "origin": "produced-arsenal",
+      "family": "smart-disc",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 5,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-user-observations-bone-crown-weapon-4",
+      "label": "Arme de poing courbe · Couronne osseuse — référence fournie",
+      "origin": "produced-arsenal",
+      "family": "spear-gun",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 6,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-user-observations-bone-crown-weapon-5",
+      "label": "Trois longues lames de poignet · Couronne osseuse — référence fournie",
+      "origin": "produced-arsenal",
+      "family": "wristblades",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 3,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-user-observations-bone-crown-weapon-6",
+      "label": "Dispositif cylindrique d’épaule · Couronne osseuse — référence fournie",
+      "origin": "produced-arsenal",
+      "family": "plasma-caster",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 4,
+      "referenceIds": []
+    },
+    {
+      "id": "arsenal-emissary2-neca-rifle-view",
+      "label": "Emissary #2 — fusil, vue NECA",
+      "origin": "produced-arsenal",
+      "family": "firearm",
+      "evidence": "sampled-game-art",
+      "channels": [],
+      "sampleCount": 1,
+      "supplementaryPigmentCount": 6,
       "referenceIds": []
     },
     {
@@ -18822,6 +19688,104 @@
         "user-series03-white-mask-red-streaks"
       ],
       "sourceUrl": "/assets/user-variants/series03-white-mask-red-streaks-ref.webp",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-series03-bronze-engraved",
+      "name": "Exiled Predator — armure gravée",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-series03-bronze-engraved"
+      ],
+      "sourceUrl": "/assets/user-variants/series03-bronze-engraved-ref.webp",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-series03-phg-halfmask-jade-sash",
+      "name": "Pirate Predator — demi-masque et étoffe jade",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-series03-phg-halfmask-jade-sash"
+      ],
+      "sourceUrl": "/assets/user-variants/series03-phg-halfmask-jade-sash-ref.webp",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-series03-green-chitin-warrior",
+      "name": "Armure chitine verte et chair rouge",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-series03-green-chitin-warrior"
+      ],
+      "sourceUrl": "/assets/user-variants/series03-green-chitin-warrior-ref.webp",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-series03-green-axe-warrior",
+      "name": "Chasseur vert à hache et orbe rouge",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-series03-green-axe-warrior"
+      ],
+      "sourceUrl": "/assets/user-variants/series03-green-axe-warrior-ref.webp",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-observations-spiked-tail",
+      "name": "Spiked Tail · référence utilisateur",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-observations-spiked-tail"
+      ],
+      "sourceUrl": "/assets/user-variants/observations-spiked-tail-ref.webp",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-observations-hornhead",
+      "name": "Hornhead · Life & Death / NECA Series 18",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-observations-hornhead"
+      ],
+      "sourceUrl": "/assets/user-variants/observations-hornhead/reference.webp",
+      "evidence": "authored-asset-not-certified",
+      "officialColorCertification": false
+    },
+    {
+      "id": "user-palette-observations-bone-crown",
+      "name": "Couronne osseuse — référence fournie",
+      "family": "Existing user variant",
+      "origin": "user-reference",
+      "channel": "palette",
+      "status": "palette-associated",
+      "paletteIds": [
+        "user-observations-bone-crown"
+      ],
+      "sourceUrl": "/assets/user-variants/observations-bone-crown-ref.webp",
       "evidence": "authored-asset-not-certified",
       "officialColorCertification": false
     }

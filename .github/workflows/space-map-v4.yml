@@ -80,7 +80,11 @@ jobs:
             /public/game/assets/v16/franchise-trophies/manifest.json
             /public/game/assets/v17/enemy-trophies/manifest.json
             /public/**/manifest.json
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
             /content/the-pit/les-masques-brises/poses.v209.json
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
       - name: Setup Node 22 + npm cache
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:

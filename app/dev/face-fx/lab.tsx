@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { HUNTER_HEAD_ART_V62 } from "../../game/hunterHeadArtV62";
 import { YAUTJA_FACE_FAMILIES_V267, YAUTJA_FACE_REGISTRATION_V267, type YautjaFaceCueV267, type YautjaFaceFamilyV267 } from "../../game/facialPerformanceV267";
 import { composeYautjaFacialRasterV267 } from "../../game/facialCanvasV267";
@@ -25,11 +25,13 @@ export default function YautjaFaceFxLab(){
   const [tab,setTab]=useState<"face"|"lenses"|"cloak"|"voice">("face"),[audioState,setAudioState]=useState("Synthèse originale · prête"),[revision,setRevision]=useState(0);
   const canvasRef=useRef<HTMLCanvasElement>(null),clockRef=useRef({elapsed:0,cueAt:0,last:0}),ownerRef=useRef({}),audioRef=useRef<GameAudio|null>(null),voiceRef=useRef<YautjaVocalAudio|null>(null),receiptRef=useRef<YautjaVocalReceipt|null>(null),requestRef=useRef(0),opticsRef=useRef(createYautjaMaskOpticsV270());
   const controlsRef=useRef({family,cue,maskId,worn,profile,cloaked,reduced,freeze,speed,markers,eyeColor,rupture,look,effort,automaticFlash});
-  controlsRef.current={family,cue,maskId,worn,profile,cloaked,reduced,freeze,speed,markers,eyeColor,rupture,look,effort,automaticFlash};
+  useLayoutEffect(()=>{
+    controlsRef.current={family,cue,maskId,worn,profile,cloaked,reduced,freeze,speed,markers,eyeColor,rupture,look,effort,automaticFlash};
+  },[family,cue,maskId,worn,profile,cloaked,reduced,freeze,speed,markers,eyeColor,rupture,look,effort,automaticFlash]);
   const stopVoice=()=>{requestRef.current++;voiceRef.current?.stop();receiptRef.current=null;releaseHuntFaceVoice(ownerRef.current);setAudioState("Canal arrêté · retour visuel au repos");};
-  useEffect(()=>{const audio=new GameAudio();audioRef.current=audio;voiceRef.current=audio.createYautjaVocalChannel();
-    const stop=()=>{requestRef.current++;voiceRef.current?.stop();receiptRef.current=null;releaseHuntFaceVoice(ownerRef.current);opticsRef.current.clear();};window.addEventListener("blur",stop);document.addEventListener("visibilitychange",stop);
-    return()=>{window.removeEventListener("blur",stop);document.removeEventListener("visibilitychange",stop);stop();audio.dispose();clearHuntFacePerformance(ownerRef.current);audioRef.current=null;voiceRef.current=null;};},[]);
+  useEffect(()=>{const audio=new GameAudio(),owner=ownerRef.current;audioRef.current=audio;voiceRef.current=audio.createYautjaVocalChannel();
+    const stop=()=>{requestRef.current++;voiceRef.current?.stop();receiptRef.current=null;releaseHuntFaceVoice(owner);opticsRef.current.clear();};window.addEventListener("blur",stop);document.addEventListener("visibilitychange",stop);
+    return()=>{window.removeEventListener("blur",stop);document.removeEventListener("visibilitychange",stop);stop();audio.dispose();clearHuntFacePerformance(owner);audioRef.current=null;voiceRef.current=null;};},[]);
   const trigger=(next:YautjaFaceCueV267,voice?:YautjaVocalCue)=>{
     const owner=ownerRef.current;clockRef.current.cueAt=clockRef.current.elapsed;setCue(next);setRevision(n=>n+1);
     if(!voice){if(next==="idle")stopVoice();triggerHuntFaceCue(owner,next,clockRef.current.elapsed,null);return;}

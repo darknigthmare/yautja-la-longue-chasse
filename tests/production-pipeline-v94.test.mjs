@@ -13,6 +13,30 @@ test('success runs the native Git preflight and all seven subsequent stages with
  const calls=[];const result=runProductionBuildV94({root,nextCli,log:()=>{},spawn:(command,args,options)=>{calls.push({command,args,options});return {status:0};}});
  assert.equal(result.ok,true);assert.equal(calls.length,8);assert.ok(calls.every(c=>c.options.cwd===root&&c.options.shell===false));
 });
+test('only the Next stage receives the default module-task limit and the parent environment is preserved',()=>{
+ const env=Object.freeze({NODE_OPTIONS:'--max-old-space-size=6144',YAUTJA_PIPELINE_SENTINEL:'preserved'});
+ const before={...env},calls=[];
+ const result=runProductionBuildV94({root,nextCli,env,log:()=>{},spawn:(command,args,options)=>{calls.push({command,args,options});return {status:0};}});
+ assert.equal(result.ok,true);assert.equal(calls.length,8);
+ for(const [index,step] of productionBuildStepsV94(root,nextCli).entries()){
+  const call=calls[index];
+  assert.equal(call.command,step.command);assert.deepEqual(call.args,step.args);
+  assert.deepEqual(call.options.env,step.id==='next'?{...before,NEXT_WEBPACK_PARALLELISM:'4'}:before);
+  if(step.id==='next')assert.notEqual(call.options.env,env);
+  else assert.equal(call.options.env,env);
+ }
+ assert.deepEqual(env,before);assert.equal(Object.hasOwn(env,'NEXT_WEBPACK_PARALLELISM'),false);
+});
+test('an explicitly configured module-task limit remains intact for every production stage',()=>{
+ for(const parallelism of ['2','12']){
+  const env=Object.freeze({NEXT_WEBPACK_PARALLELISM:parallelism,NODE_OPTIONS:'--trace-warnings'}),calls=[];
+  const result=runProductionBuildV94({root,nextCli,env,log:()=>{},spawn:(_command,_args,options)=>{calls.push(options);return {status:0};}});
+  assert.equal(result.ok,true);assert.equal(calls.length,8);
+  assert.ok(calls.every(options=>options.env.NEXT_WEBPACK_PARALLELISM===parallelism));
+  assert.ok(calls.every(options=>options.env.NODE_OPTIONS==='--trace-warnings'));
+  assert.deepEqual(env,{NEXT_WEBPACK_PARALLELISM:parallelism,NODE_OPTIONS:'--trace-warnings'});
+ }
+});
 for(let failed=0;failed<8;failed++)test(`production is fail-fast at stage ${failed+1}`,()=>{
  let calls=0;const result=runProductionBuildV94({root,nextCli,log:()=>{},spawn:()=>({status:calls++===failed?7:0})});
  assert.equal(result.ok,false);assert.equal(result.exitCode,7);assert.equal(calls,failed+1);
@@ -28,6 +52,7 @@ test('npm production and Vercel invoke the very same checked pipeline',()=>{
  const vercel=JSON.parse(readFileSync(new URL('../vercel.json',import.meta.url),'utf8'));
  assert.equal(pkg.scripts['build:production'],'node scripts/build-production-v94.mjs');assert.equal(vercel.buildCommand,pkg.scripts['build:production']);
  assert.match(pkg.scripts['qa:production'],/npm run test:audit:v94/);assert.match(pkg.scripts['qa:production'],/npm run build:production/);
+ assert.match(pkg.scripts['qa:production'],/npm run typecheck/);assert.match(pkg.scripts['qa:production'],/npm run qa:next-production/);
 });
 
 // Use Git's ignore-pattern engine in a private fixture, not an exact-line

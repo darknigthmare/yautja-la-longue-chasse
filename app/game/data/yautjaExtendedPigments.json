@@ -26420,6 +26420,1042 @@
           "accent": "#898781"
         }
       }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-head",
+        "label": "Tête",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-head",
+        "colors": {
+          "primary": "#684845",
+          "secondary": "#362322",
+          "accent": "#e3cdc2"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-torso",
+        "label": "Torse",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-torso",
+        "colors": {
+          "primary": "#674a45",
+          "secondary": "#1f100f",
+          "accent": "#d4bdb4"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-pelvis",
+        "label": "Bassin",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-pelvis",
+        "colors": {
+          "primary": "#725c50",
+          "secondary": "#1c110e",
+          "accent": "#cdb5ac"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-upper-arm-back",
+        "label": "Bras arrière",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-upper-arm-back",
+        "colors": {
+          "primary": "#8b6964",
+          "secondary": "#231617",
+          "accent": "#d3bcb4"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-forearm-back",
+        "label": "Avant-bras arrière",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-forearm-back",
+        "colors": {
+          "primary": "#7c5d55",
+          "secondary": "#352323",
+          "accent": "#dfcdc4"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-forearm-front",
+        "label": "Avant-bras avant",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-forearm-front",
+        "colors": {
+          "primary": "#7b5c55",
+          "secondary": "#352223",
+          "accent": "#d9c4bc"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-hand-back",
+        "label": "Main arrière",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-hand-back",
+        "colors": {
+          "primary": "#674a3e",
+          "secondary": "#261915",
+          "accent": "#cdb9aa"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-hand-front",
+        "label": "Main avant",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-hand-front",
+        "colors": {
+          "primary": "#78584d",
+          "secondary": "#33231e",
+          "accent": "#dccabf"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-thigh-back",
+        "label": "Cuisse arrière",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-thigh-back",
+        "colors": {
+          "primary": "#483232",
+          "secondary": "#241819",
+          "accent": "#d4bdb4"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-thigh-front",
+        "label": "Cuisse avant",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-thigh-front",
+        "colors": {
+          "primary": "#614542",
+          "secondary": "#251819",
+          "accent": "#d3beb2"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-shin-back",
+        "label": "Jambe arrière",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-shin-back",
+        "colors": {
+          "primary": "#927068",
+          "secondary": "#342325",
+          "accent": "#d0b9ae"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-shin-front",
+        "label": "Jambe avant",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-shin-front",
+        "colors": {
+          "primary": "#795851",
+          "secondary": "#352324",
+          "accent": "#d1baae"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-foot-back",
+        "label": "Pied arrière",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-foot-back",
+        "colors": {
+          "primary": "#785851",
+          "secondary": "#302120",
+          "accent": "#d1bab1"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-foot-front",
+        "label": "Pied avant",
+        "channel": "skin",
+        "partId": "observations-spiked-tail-foot-front",
+        "colors": {
+          "primary": "#583f3a",
+          "secondary": "#2e1e1d",
+          "accent": "#d4bcb1"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-shoulder-back",
+        "label": "Épaulière olive simple",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-shoulder-back",
+        "colors": {
+          "primary": "#75643a",
+          "secondary": "#15110a",
+          "accent": "#b9a77b"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-shoulder-front",
+        "label": "Épaulière olive segmentée",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-shoulder-front",
+        "colors": {
+          "primary": "#5f5028",
+          "secondary": "#110b05",
+          "accent": "#d7c999"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-gauntlet-back",
+        "label": "Brassard olive gauche",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-gauntlet-back",
+        "colors": {
+          "primary": "#625229",
+          "secondary": "#0f0a04",
+          "accent": "#e0d8ba"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-gauntlet-front",
+        "label": "Brassard olive droit",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-gauntlet-front",
+        "colors": {
+          "primary": "#6d5d2f",
+          "secondary": "#0d0905",
+          "accent": "#dacda0"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-thigh-armor-back",
+        "label": "Plaque externe de cuisse gauche",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-thigh-armor-back",
+        "colors": {
+          "primary": "#60512c",
+          "secondary": "#392d13",
+          "accent": "#cdc098"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-thigh-armor-front",
+        "label": "Plaque externe de cuisse droite",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-thigh-armor-front",
+        "colors": {
+          "primary": "#61522c",
+          "secondary": "#392d14",
+          "accent": "#cfc096"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-knee-back",
+        "label": "Genouillère olive et argent gauche",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-knee-back",
+        "colors": {
+          "primary": "#4e4022",
+          "secondary": "#645b4b",
+          "accent": "#d6d1cb"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-knee-front",
+        "label": "Genouillère olive et argent droite",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-knee-front",
+        "colors": {
+          "primary": "#635531",
+          "secondary": "#44381d",
+          "accent": "#d1ccc5"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-greave-back",
+        "label": "Grève olive gauche",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-greave-back",
+        "colors": {
+          "primary": "#69592e",
+          "secondary": "#1f180a",
+          "accent": "#d5ccb1"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-greave-front",
+        "label": "Grève olive droite",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-greave-front",
+        "colors": {
+          "primary": "#544621",
+          "secondary": "#291f0d",
+          "accent": "#d0c7ad"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-foot-armor-back",
+        "label": "Protection de pied gauche",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-foot-armor-back",
+        "colors": {
+          "primary": "#4d412c",
+          "secondary": "#1d160d",
+          "accent": "#dad7ce"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-foot-armor-front",
+        "label": "Protection de pied droite",
+        "channel": "armor",
+        "partId": "observations-spiked-tail-foot-armor-front",
+        "colors": {
+          "primary": "#4d4129",
+          "secondary": "#20190e",
+          "accent": "#dfddd8"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sample": {
+        "id": "part-observations-spiked-tail-glove-back",
+        "label": "Gant articulé bronze gauche",
+        "channel": "outfit",
+        "partId": "observations-spiked-tail-glove-back",
+        "colors": {
+          "primary": "#5c371f",
+          "secondary": "#321c0e",
+          "accent": "#ccb19b"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-head",
+        "label": "Tête",
+        "channel": "skin",
+        "partId": "observations-hornhead-head",
+        "colors": {
+          "primary": "#85503c",
+          "secondary": "#28140f",
+          "accent": "#eac6a2"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-torso",
+        "label": "Torse",
+        "channel": "skin",
+        "partId": "observations-hornhead-torso",
+        "colors": {
+          "primary": "#b17756",
+          "secondary": "#261612",
+          "accent": "#e3b895"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-pelvis",
+        "label": "Bassin",
+        "channel": "skin",
+        "partId": "observations-hornhead-pelvis",
+        "colors": {
+          "primary": "#cb926a",
+          "secondary": "#2b211d",
+          "accent": "#e2b48d"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-upper-arm-back",
+        "label": "Bras arrière",
+        "channel": "skin",
+        "partId": "observations-hornhead-upper-arm-back",
+        "colors": {
+          "primary": "#8e5d45",
+          "secondary": "#3d241d",
+          "accent": "#e7c1a4"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-forearm-back",
+        "label": "Avant-bras arrière",
+        "channel": "skin",
+        "partId": "observations-hornhead-forearm-back",
+        "colors": {
+          "primary": "#b17655",
+          "secondary": "#41251d",
+          "accent": "#e3b28f"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-forearm-front",
+        "label": "Avant-bras avant",
+        "channel": "skin",
+        "partId": "observations-hornhead-forearm-front",
+        "colors": {
+          "primary": "#b17452",
+          "secondary": "#492e24",
+          "accent": "#e2ae87"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-hand-back",
+        "label": "Main arrière",
+        "channel": "skin",
+        "partId": "observations-hornhead-hand-back",
+        "colors": {
+          "primary": "#b37654",
+          "secondary": "#2e1d18",
+          "accent": "#e2b391"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-hand-front",
+        "label": "Main avant",
+        "channel": "skin",
+        "partId": "observations-hornhead-hand-front",
+        "colors": {
+          "primary": "#b57652",
+          "secondary": "#31221f",
+          "accent": "#eac4a6"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-thigh-back",
+        "label": "Cuisse arrière",
+        "channel": "skin",
+        "partId": "observations-hornhead-thigh-back",
+        "colors": {
+          "primary": "#b07655",
+          "secondary": "#3b2620",
+          "accent": "#e3b48f"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-thigh-front",
+        "label": "Cuisse avant",
+        "channel": "skin",
+        "partId": "observations-hornhead-thigh-front",
+        "colors": {
+          "primary": "#b27853",
+          "secondary": "#3d251f",
+          "accent": "#e2b38b"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-shin-back",
+        "label": "Jambe arrière",
+        "channel": "skin",
+        "partId": "observations-hornhead-shin-back",
+        "colors": {
+          "primary": "#af7555",
+          "secondary": "#3e2620",
+          "accent": "#e0af8c"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-shin-front",
+        "label": "Jambe avant",
+        "channel": "skin",
+        "partId": "observations-hornhead-shin-front",
+        "colors": {
+          "primary": "#8c5a40",
+          "secondary": "#402720",
+          "accent": "#e2b28c"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-foot-back",
+        "label": "Pied arrière",
+        "channel": "skin",
+        "partId": "observations-hornhead-foot-back",
+        "colors": {
+          "primary": "#bb7d5e",
+          "secondary": "#2d2020",
+          "accent": "#d3a082"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-foot-front",
+        "label": "Pied avant",
+        "channel": "skin",
+        "partId": "observations-hornhead-foot-front",
+        "colors": {
+          "primary": "#af7656",
+          "secondary": "#2d1e1c",
+          "accent": "#dfb18e"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-shoulder-back",
+        "label": "Épaulière gauche à lames",
+        "channel": "armor",
+        "partId": "observations-hornhead-shoulder-back",
+        "colors": {
+          "primary": "#6f727e",
+          "secondary": "#212833",
+          "accent": "#d7d2d5"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-shoulder-front",
+        "label": "Épaulière droite à lames",
+        "channel": "armor",
+        "partId": "observations-hornhead-shoulder-front",
+        "colors": {
+          "primary": "#6c737e",
+          "secondary": "#222934",
+          "accent": "#d6d2d4"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-gauntlet-back",
+        "label": "Gantelet gauche Hornhead",
+        "channel": "armor",
+        "partId": "observations-hornhead-gauntlet-back",
+        "colors": {
+          "primary": "#8a8890",
+          "secondary": "#1c1e29",
+          "accent": "#dad4d6"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-gauntlet-front",
+        "label": "Gantelet droit Hornhead",
+        "channel": "armor",
+        "partId": "observations-hornhead-gauntlet-front",
+        "colors": {
+          "primary": "#6d6e76",
+          "secondary": "#191d26",
+          "accent": "#e5e0e0"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-thigh-armor-back",
+        "label": "Plaques de cuisse gauche Hornhead",
+        "channel": "armor",
+        "partId": "observations-hornhead-thigh-armor-back",
+        "colors": {
+          "primary": "#73737b",
+          "secondary": "#24232a",
+          "accent": "#c5c1c4"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-thigh-armor-front",
+        "label": "Plaques de cuisse droite Hornhead",
+        "channel": "armor",
+        "partId": "observations-hornhead-thigh-armor-front",
+        "colors": {
+          "primary": "#5b5b63",
+          "secondary": "#19191e",
+          "accent": "#d1cdcf"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-greave-back",
+        "label": "Grève gauche Hornhead",
+        "channel": "armor",
+        "partId": "observations-hornhead-greave-back",
+        "colors": {
+          "primary": "#60636f",
+          "secondary": "#18181f",
+          "accent": "#d7d3d4"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sample": {
+        "id": "part-observations-hornhead-greave-front",
+        "label": "Grève droite Hornhead",
+        "channel": "armor",
+        "partId": "observations-hornhead-greave-front",
+        "colors": {
+          "primary": "#a09ea2",
+          "secondary": "#2d2f37",
+          "accent": "#d0cdcf"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-head",
+        "label": "Tête",
+        "channel": "skin",
+        "partId": "observations-bone-crown-head",
+        "colors": {
+          "primary": "#766250",
+          "secondary": "#1e1510",
+          "accent": "#ccb79c"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-torso",
+        "label": "Torse",
+        "channel": "skin",
+        "partId": "observations-bone-crown-torso",
+        "colors": {
+          "primary": "#b19b81",
+          "secondary": "#43372a",
+          "accent": "#c6b298"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-pelvis",
+        "label": "Bassin",
+        "channel": "skin",
+        "partId": "observations-bone-crown-pelvis",
+        "colors": {
+          "primary": "#b19b81",
+          "secondary": "#605141",
+          "accent": "#c5b195"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-upper-arm-back",
+        "label": "Bras arrière",
+        "channel": "skin",
+        "partId": "observations-bone-crown-upper-arm-back",
+        "colors": {
+          "primary": "#7d6a55",
+          "secondary": "#362c21",
+          "accent": "#c4b096"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-forearm-back",
+        "label": "Avant-bras arrière",
+        "channel": "skin",
+        "partId": "observations-bone-crown-forearm-back",
+        "colors": {
+          "primary": "#9d856c",
+          "secondary": "#4d4033",
+          "accent": "#c9b498"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-forearm-front",
+        "label": "Avant-bras avant",
+        "channel": "skin",
+        "partId": "observations-bone-crown-forearm-front",
+        "colors": {
+          "primary": "#9d856b",
+          "secondary": "#3e3227",
+          "accent": "#cab396"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-hand-back",
+        "label": "Main arrière",
+        "channel": "skin",
+        "partId": "observations-bone-crown-hand-back",
+        "colors": {
+          "primary": "#b79d7f",
+          "secondary": "#231e1a",
+          "accent": "#d3bca0"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-hand-front",
+        "label": "Main avant",
+        "channel": "skin",
+        "partId": "observations-bone-crown-hand-front",
+        "colors": {
+          "primary": "#aa9074",
+          "secondary": "#1e1a19",
+          "accent": "#cab294"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-thigh-back",
+        "label": "Cuisse arrière",
+        "channel": "skin",
+        "partId": "observations-bone-crown-thigh-back",
+        "colors": {
+          "primary": "#9c846a",
+          "secondary": "#544638",
+          "accent": "#c4af93"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-thigh-front",
+        "label": "Cuisse avant",
+        "channel": "skin",
+        "partId": "observations-bone-crown-thigh-front",
+        "colors": {
+          "primary": "#9b8369",
+          "secondary": "#544537",
+          "accent": "#c5af92"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-shin-back",
+        "label": "Jambe arrière",
+        "channel": "skin",
+        "partId": "observations-bone-crown-shin-back",
+        "colors": {
+          "primary": "#9c856b",
+          "secondary": "#4b3f33",
+          "accent": "#c4ae91"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-shin-front",
+        "label": "Jambe avant",
+        "channel": "skin",
+        "partId": "observations-bone-crown-shin-front",
+        "colors": {
+          "primary": "#9c856b",
+          "secondary": "#544739",
+          "accent": "#c4af92"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-foot-back",
+        "label": "Pied arrière",
+        "channel": "skin",
+        "partId": "observations-bone-crown-foot-back",
+        "colors": {
+          "primary": "#bba488",
+          "secondary": "#25211e",
+          "accent": "#d9c7ae"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-foot-front",
+        "label": "Pied avant",
+        "channel": "skin",
+        "partId": "observations-bone-crown-foot-front",
+        "colors": {
+          "primary": "#b59d82",
+          "secondary": "#2f2a26",
+          "accent": "#cfba9f"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-shoulder-back",
+        "label": "Épaulière gauche de l’image",
+        "channel": "armor",
+        "partId": "observations-bone-crown-shoulder-back",
+        "colors": {
+          "primary": "#4c4a48",
+          "secondary": "#201e1d",
+          "accent": "#e0dedb"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-shoulder-front",
+        "label": "Épaulière droite de l’image",
+        "channel": "armor",
+        "partId": "observations-bone-crown-shoulder-front",
+        "colors": {
+          "primary": "#b7b3b1",
+          "secondary": "#21201f",
+          "accent": "#7c7976"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-gauntlet-back",
+        "label": "Brassard argenté nervuré",
+        "channel": "armor",
+        "partId": "observations-bone-crown-gauntlet-back",
+        "colors": {
+          "primary": "#403e3d",
+          "secondary": "#100e0d",
+          "accent": "#d0cdca"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-gauntlet-front",
+        "label": "Brassard noir à voyants rouges",
+        "channel": "armor",
+        "partId": "observations-bone-crown-gauntlet-front",
+        "colors": {
+          "primary": "#545352",
+          "secondary": "#180e0d",
+          "accent": "#3f3c3b"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-hip-clothing",
+        "label": "Pans gris du bassin",
+        "channel": "outfit",
+        "partId": "observations-bone-crown-hip-clothing",
+        "colors": {
+          "primary": "#51504f",
+          "secondary": "#242221",
+          "accent": "#d0cdc8"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-knee-back",
+        "label": "Genouillère gauche de l’image",
+        "channel": "armor",
+        "partId": "observations-bone-crown-knee-back",
+        "colors": {
+          "primary": "#d0cdcb",
+          "secondary": "#221f1e",
+          "accent": "#bcb8b5"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-knee-front",
+        "label": "Genouillère droite de l’image",
+        "channel": "armor",
+        "partId": "observations-bone-crown-knee-front",
+        "colors": {
+          "primary": "#b6b3b0",
+          "secondary": "#232120",
+          "accent": "#e6e4e2"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-greave-back",
+        "label": "Grève gauche de l’image",
+        "channel": "armor",
+        "partId": "observations-bone-crown-greave-back",
+        "colors": {
+          "primary": "#424140",
+          "secondary": "#131111",
+          "accent": "#dddbd8"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-greave-front",
+        "label": "Grève droite de l’image",
+        "channel": "armor",
+        "partId": "observations-bone-crown-greave-front",
+        "colors": {
+          "primary": "#434240",
+          "secondary": "#131110",
+          "accent": "#d7d3d0"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-foot-armor-back",
+        "label": "Protection ouverte du pied gauche",
+        "channel": "armor",
+        "partId": "observations-bone-crown-foot-armor-back",
+        "colors": {
+          "primary": "#201f1e",
+          "secondary": "#3e3c3b",
+          "accent": "#dbd9d8"
+        }
+      }
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sample": {
+        "id": "part-observations-bone-crown-foot-armor-front",
+        "label": "Protection ouverte du pied droit",
+        "channel": "armor",
+        "partId": "observations-bone-crown-foot-armor-front",
+        "colors": {
+          "primary": "#464442",
+          "secondary": "#131211",
+          "accent": "#d8d6d4"
+        }
+      }
     }
   ],
   "entries": [
@@ -40033,6 +41069,622 @@
         {
           "hex": "#d9d6c8",
           "sampledShare": 0.005525
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "upper-arm-front",
+      "pigments": [
+        {
+          "hex": "#a9827e",
+          "sampledShare": 0.053802
+        },
+        {
+          "hex": "#bb9f96",
+          "sampledShare": 0.078028
+        },
+        {
+          "hex": "#453130",
+          "sampledShare": 0.077189
+        },
+        {
+          "hex": "#886f6a",
+          "sampledShare": 0.034609
+        },
+        {
+          "hex": "#7f5549",
+          "sampledShare": 0.005768
+        },
+        {
+          "hex": "#695d65",
+          "sampledShare": 0.006293
+        },
+        {
+          "hex": "#eee4dd",
+          "sampledShare": 0.002412
+        },
+        {
+          "hex": "#968a91",
+          "sampledShare": 0.002517
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "mask",
+      "pigments": [
+        {
+          "hex": "#a28c47",
+          "sampledShare": 0.012868
+        },
+        {
+          "hex": "#938c88",
+          "sampledShare": 0.037278
+        },
+        {
+          "hex": "#735e2e",
+          "sampledShare": 0.041258
+        },
+        {
+          "hex": "#655e5a",
+          "sampledShare": 0.051207
+        },
+        {
+          "hex": "#493610",
+          "sampledShare": 0.013133
+        },
+        {
+          "hex": "#e2d39e",
+          "sampledShare": 0.005041
+        },
+        {
+          "hex": "#31210c",
+          "sampledShare": 0.023614
+        },
+        {
+          "hex": "#c1bbb6",
+          "sampledShare": 0.017511
+        },
+        {
+          "hex": "#b6a369",
+          "sampledShare": 0.012735
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "chest",
+      "pigments": [
+        {
+          "hex": "#897340",
+          "sampledShare": 0.044539
+        },
+        {
+          "hex": "#e56f12",
+          "sampledShare": 0.002424
+        },
+        {
+          "hex": "#2f230c",
+          "sampledShare": 0.072233
+        },
+        {
+          "hex": "#6d5c3e",
+          "sampledShare": 0.022557
+        },
+        {
+          "hex": "#b4a158",
+          "sampledShare": 0.005876
+        },
+        {
+          "hex": "#7e746a",
+          "sampledShare": 0.012532
+        },
+        {
+          "hex": "#52493f",
+          "sampledShare": 0.013354
+        },
+        {
+          "hex": "#d7d5cb",
+          "sampledShare": 0.005793
+        },
+        {
+          "hex": "#584c21",
+          "sampledShare": 0.013806
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "backpack",
+      "pigments": [
+        {
+          "hex": "#9c6944",
+          "sampledShare": 0.055261
+        },
+        {
+          "hex": "#6c3e1f",
+          "sampledShare": 0.152679
+        },
+        {
+          "hex": "#cb986f",
+          "sampledShare": 0.008328
+        },
+        {
+          "hex": "#7f543c",
+          "sampledShare": 0.017172
+        },
+        {
+          "hex": "#a9866e",
+          "sampledShare": 0.009748
+        },
+        {
+          "hex": "#5f4029",
+          "sampledShare": 0.010071
+        },
+        {
+          "hex": "#f6ebde",
+          "sampledShare": 0.001808
+        },
+        {
+          "hex": "#705751",
+          "sampledShare": 0.00213
+        },
+        {
+          "hex": "#9f8981",
+          "sampledShare": 0.002001
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "belt",
+      "pigments": [
+        {
+          "hex": "#423319",
+          "sampledShare": 0.067479
+        },
+        {
+          "hex": "#938b84",
+          "sampledShare": 0.040751
+        },
+        {
+          "hex": "#b6a057",
+          "sampledShare": 0.008757
+        },
+        {
+          "hex": "#8e7434",
+          "sampledShare": 0.016255
+        },
+        {
+          "hex": "#695f57",
+          "sampledShare": 0.022321
+        },
+        {
+          "hex": "#a28654",
+          "sampledShare": 0.021864
+        },
+        {
+          "hex": "#cfbd86",
+          "sampledShare": 0.0087
+        },
+        {
+          "hex": "#845631",
+          "sampledShare": 0.006983
+        },
+        {
+          "hex": "#877053",
+          "sampledShare": 0.009787
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "upper-arm-front",
+      "pigments": [
+        {
+          "hex": "#6c3f2e",
+          "sampledShare": 0.096422
+        },
+        {
+          "hex": "#d39870",
+          "sampledShare": 0.105648
+        },
+        {
+          "hex": "#8d563a",
+          "sampledShare": 0.046917
+        },
+        {
+          "hex": "#5c433c",
+          "sampledShare": 0.021827
+        },
+        {
+          "hex": "#9f837c",
+          "sampledShare": 0.0036
+        },
+        {
+          "hex": "#a95d2c",
+          "sampledShare": 0.001463
+        },
+        {
+          "hex": "#1d0e09",
+          "sampledShare": 0.010351
+        },
+        {
+          "hex": "#c78151",
+          "sampledShare": 0.004275
+        },
+        {
+          "hex": "#745645",
+          "sampledShare": 0.007201
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "dreads",
+      "pigments": [
+        {
+          "hex": "#4a484c",
+          "sampledShare": 0.062094
+        },
+        {
+          "hex": "#edd2a0",
+          "sampledShare": 0.002219
+        },
+        {
+          "hex": "#49351f",
+          "sampledShare": 0.010394
+        },
+        {
+          "hex": "#ab8658",
+          "sampledShare": 0.006813
+        },
+        {
+          "hex": "#7b5930",
+          "sampledShare": 0.008214
+        },
+        {
+          "hex": "#635b57",
+          "sampledShare": 0.02219
+        },
+        {
+          "hex": "#c3a171",
+          "sampledShare": 0.004321
+        },
+        {
+          "hex": "#757277",
+          "sampledShare": 0.005061
+        },
+        {
+          "hex": "#9d8667",
+          "sampledShare": 0.00218
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "mask",
+      "pigments": [
+        {
+          "hex": "#97100e",
+          "sampledShare": 0.002012
+        },
+        {
+          "hex": "#494b56",
+          "sampledShare": 0.060805
+        },
+        {
+          "hex": "#a5a3ad",
+          "sampledShare": 0.067609
+        },
+        {
+          "hex": "#4a090b",
+          "sampledShare": 0.001917
+        },
+        {
+          "hex": "#545e74",
+          "sampledShare": 0.025491
+        },
+        {
+          "hex": "#9b8a71",
+          "sampledShare": 0.003067
+        },
+        {
+          "hex": "#68605a",
+          "sampledShare": 0.008577
+        },
+        {
+          "hex": "#958c86",
+          "sampledShare": 0.012985
+        },
+        {
+          "hex": "#73090a",
+          "sampledShare": 0.00206
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "chest",
+      "pigments": [
+        {
+          "hex": "#8c8d97",
+          "sampledShare": 0.058111
+        },
+        {
+          "hex": "#8d6e5c",
+          "sampledShare": 0.031673
+        },
+        {
+          "hex": "#5d5d67",
+          "sampledShare": 0.039853
+        },
+        {
+          "hex": "#aea5a3",
+          "sampledShare": 0.017342
+        },
+        {
+          "hex": "#161217",
+          "sampledShare": 0.006479
+        },
+        {
+          "hex": "#757672",
+          "sampledShare": 0.00301
+        },
+        {
+          "hex": "#6d758b",
+          "sampledShare": 0.002029
+        },
+        {
+          "hex": "#343a40",
+          "sampledShare": 0.00216
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "backpack",
+      "pigments": [
+        {
+          "hex": "#61442f",
+          "sampledShare": 0.034385
+        },
+        {
+          "hex": "#a5a3aa",
+          "sampledShare": 0.027375
+        },
+        {
+          "hex": "#6b7782",
+          "sampledShare": 0.034037
+        },
+        {
+          "hex": "#3d3331",
+          "sampledShare": 0.05816
+        },
+        {
+          "hex": "#404c55",
+          "sampledShare": 0.042152
+        },
+        {
+          "hex": "#8b6d56",
+          "sampledShare": 0.007894
+        },
+        {
+          "hex": "#815732",
+          "sampledShare": 0.004484
+        },
+        {
+          "hex": "#7d736f",
+          "sampledShare": 0.011777
+        },
+        {
+          "hex": "#bebeba",
+          "sampledShare": 0.006694
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "belt",
+      "pigments": [
+        {
+          "hex": "#56433c",
+          "sampledShare": 0.049365
+        },
+        {
+          "hex": "#a7a4ab",
+          "sampledShare": 0.055029
+        },
+        {
+          "hex": "#8d6e5c",
+          "sampledShare": 0.016309
+        },
+        {
+          "hex": "#4a4a54",
+          "sampledShare": 0.03584
+        },
+        {
+          "hex": "#8a8a95",
+          "sampledShare": 0.047363
+        },
+        {
+          "hex": "#6e5b54",
+          "sampledShare": 0.026221
+        },
+        {
+          "hex": "#978b86",
+          "sampledShare": 0.018311
+        },
+        {
+          "hex": "#6d748b",
+          "sampledShare": 0.005127
+        },
+        {
+          "hex": "#373634",
+          "sampledShare": 0.004736
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "upper-arm-front",
+      "pigments": [
+        {
+          "hex": "#a0896f",
+          "sampledShare": 0.250411
+        },
+        {
+          "hex": "#2b231b",
+          "sampledShare": 0.009753
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "dreads",
+      "pigments": [
+        {
+          "hex": "#4b4846",
+          "sampledShare": 0.074306
+        },
+        {
+          "hex": "#d6d4ca",
+          "sampledShare": 0.00111
+        },
+        {
+          "hex": "#a7a19b",
+          "sampledShare": 0.005158
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "mask",
+      "pigments": [
+        {
+          "hex": "#a18a70",
+          "sampledShare": 0.148413
+        },
+        {
+          "hex": "#3f3429",
+          "sampledShare": 0.056102
+        },
+        {
+          "hex": "#5b4836",
+          "sampledShare": 0.049471
+        },
+        {
+          "hex": "#b4a393",
+          "sampledShare": 0.005811
+        },
+        {
+          "hex": "#512d1f",
+          "sampledShare": 0.002161
+        },
+        {
+          "hex": "#805640",
+          "sampledShare": 0.002831
+        },
+        {
+          "hex": "#f5e3c9",
+          "sampledShare": 0.00231
+        },
+        {
+          "hex": "#bea079",
+          "sampledShare": 0.001788
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "chest",
+      "pigments": [
+        {
+          "hex": "#7a7572",
+          "sampledShare": 0.020216
+        },
+        {
+          "hex": "#a9a5a2",
+          "sampledShare": 0.036447
+        },
+        {
+          "hex": "#5d5d5a",
+          "sampledShare": 0.03047
+        },
+        {
+          "hex": "#ecece8",
+          "sampledShare": 0.00709
+        },
+        {
+          "hex": "#141112",
+          "sampledShare": 0.004102
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "loincloth",
+      "pigments": [
+        {
+          "hex": "#252322",
+          "sampledShare": 0.009985
+        },
+        {
+          "hex": "#797673",
+          "sampledShare": 0.003227
+        },
+        {
+          "hex": "#eeeceb",
+          "sampledShare": 0.001827
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "belt",
+      "pigments": [
+        {
+          "hex": "#7b726a",
+          "sampledShare": 0.011896
+        },
+        {
+          "hex": "#5b5b59",
+          "sampledShare": 0.047205
+        },
+        {
+          "hex": "#968e85",
+          "sampledShare": 0.007931
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "trophies",
+      "pigments": [
+        {
+          "hex": "#60481e",
+          "sampledShare": 0.05812
+        },
+        {
+          "hex": "#bc9f5a",
+          "sampledShare": 0.070726
+        },
+        {
+          "hex": "#d2bd83",
+          "sampledShare": 0.028632
+        },
+        {
+          "hex": "#453418",
+          "sampledShare": 0.029487
+        },
+        {
+          "hex": "#ead389",
+          "sampledShare": 0.027137
+        },
+        {
+          "hex": "#f8f1cb",
+          "sampledShare": 0.005983
         }
       ]
     },
@@ -70289,6 +71941,242 @@
         {
           "hex": "#594836",
           "sampledShare": 0.00138
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-feral-gauntlet-neca",
+      "sampleId": "feral-gauntlet-neca",
+      "pigments": [
+        {
+          "hex": "#a18a6d",
+          "sampledShare": 0.049349
+        },
+        {
+          "hex": "#807469",
+          "sampledShare": 0.049505
+        },
+        {
+          "hex": "#aea296",
+          "sampledShare": 0.023785
+        },
+        {
+          "hex": "#cab597",
+          "sampledShare": 0.011393
+        },
+        {
+          "hex": "#615e54",
+          "sampledShare": 0.014827
+        },
+        {
+          "hex": "#5c4c39",
+          "sampledShare": 0.002622
+        },
+        {
+          "hex": "#f2ede2",
+          "sampledShare": 0.002934
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-1",
+      "sampleId": "user-observations-bone-crown-weapon-1",
+      "pigments": [
+        {
+          "hex": "#6f1213",
+          "sampledShare": 0.029412
+        },
+        {
+          "hex": "#948b84",
+          "sampledShare": 0.034214
+        },
+        {
+          "hex": "#1a100e",
+          "sampledShare": 0.019162
+        },
+        {
+          "hex": "#aba79e",
+          "sampledShare": 0.00471
+        },
+        {
+          "hex": "#75746d",
+          "sampledShare": 0.004063
+        },
+        {
+          "hex": "#252521",
+          "sampledShare": 0.003232
+        },
+        {
+          "hex": "#edebe7",
+          "sampledShare": 0.001801
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-2",
+      "sampleId": "user-observations-bone-crown-weapon-2",
+      "pigments": [
+        {
+          "hex": "#635e5a",
+          "sampledShare": 0.063205
+        },
+        {
+          "hex": "#2e0606",
+          "sampledShare": 0.035022
+        },
+        {
+          "hex": "#3a3533",
+          "sampledShare": 0.074858
+        },
+        {
+          "hex": "#862021",
+          "sampledShare": 0.011273
+        },
+        {
+          "hex": "#918b86",
+          "sampledShare": 0.022039
+        },
+        {
+          "hex": "#960c0f",
+          "sampledShare": 0.001267
+        },
+        {
+          "hex": "#762826",
+          "sampledShare": 0.002027
+        },
+        {
+          "hex": "#eceae8",
+          "sampledShare": 0.003673
+        },
+        {
+          "hex": "#aaa7a9",
+          "sampledShare": 0.001077
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-3",
+      "sampleId": "user-observations-bone-crown-weapon-3",
+      "pigments": [
+        {
+          "hex": "#383432",
+          "sampledShare": 0.078907
+        },
+        {
+          "hex": "#928c88",
+          "sampledShare": 0.039242
+        },
+        {
+          "hex": "#74746f",
+          "sampledShare": 0.014462
+        },
+        {
+          "hex": "#ecebe6",
+          "sampledShare": 0.006681
+        },
+        {
+          "hex": "#aba5a7",
+          "sampledShare": 0.001269
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-4",
+      "sampleId": "user-observations-bone-crown-weapon-4",
+      "pigments": [
+        {
+          "hex": "#867056",
+          "sampledShare": 0.044143
+        },
+        {
+          "hex": "#3b3530",
+          "sampledShare": 0.0968
+        },
+        {
+          "hex": "#5a4835",
+          "sampledShare": 0.037522
+        },
+        {
+          "hex": "#a9a4a1",
+          "sampledShare": 0.012612
+        },
+        {
+          "hex": "#78736f",
+          "sampledShare": 0.020022
+        },
+        {
+          "hex": "#b49c7c",
+          "sampledShare": 0.003311
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-5",
+      "sampleId": "user-observations-bone-crown-weapon-5",
+      "pigments": [
+        {
+          "hex": "#4d4a48",
+          "sampledShare": 0.118228
+        },
+        {
+          "hex": "#8f8c8a",
+          "sampledShare": 0.027782
+        },
+        {
+          "hex": "#a8a7a3",
+          "sampledShare": 0.010187
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-user-observations-bone-crown-weapon-6",
+      "sampleId": "user-observations-bone-crown-weapon-6",
+      "pigments": [
+        {
+          "hex": "#928d8b",
+          "sampledShare": 0.025106
+        },
+        {
+          "hex": "#262322",
+          "sampledShare": 0.104974
+        },
+        {
+          "hex": "#635e5b",
+          "sampledShare": 0.041582
+        },
+        {
+          "hex": "#bdbcb5",
+          "sampledShare": 0.010356
+        }
+      ]
+    },
+    {
+      "paletteId": "arsenal-emissary2-neca-rifle-view",
+      "sampleId": "emissary2-rifle-packout-view-neca",
+      "pigments": [
+        {
+          "hex": "#636252",
+          "sampledShare": 0.054443
+        },
+        {
+          "hex": "#787679",
+          "sampledShare": 0.048967
+        },
+        {
+          "hex": "#3c3922",
+          "sampledShare": 0.002483
+        },
+        {
+          "hex": "#5c5d5e",
+          "sampledShare": 0.007068
+        },
+        {
+          "hex": "#8d8a6a",
+          "sampledShare": 0.00121
+        },
+        {
+          "hex": "#b9b8bb",
+          "sampledShare": 0.002388
         }
       ]
     },
@@ -122190,6 +124078,2390 @@
         {
           "hex": "#bcbcb5",
           "sampledShare": 0.002071
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-head",
+      "pigments": [
+        {
+          "hex": "#ad827e",
+          "sampledShare": 0.0549
+        },
+        {
+          "hex": "#bc9f96",
+          "sampledShare": 0.046604
+        },
+        {
+          "hex": "#897068",
+          "sampledShare": 0.025102
+        },
+        {
+          "hex": "#996b5e",
+          "sampledShare": 0.021078
+        },
+        {
+          "hex": "#1d1111",
+          "sampledShare": 0.025314
+        },
+        {
+          "hex": "#785a4a",
+          "sampledShare": 0.006496
+        },
+        {
+          "hex": "#8b4e51",
+          "sampledShare": 0.002083
+        },
+        {
+          "hex": "#532b24",
+          "sampledShare": 0.00233
+        },
+        {
+          "hex": "#52464c",
+          "sampledShare": 0.004095
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-torso",
+      "pigments": [
+        {
+          "hex": "#a9837e",
+          "sampledShare": 0.042794
+        },
+        {
+          "hex": "#44312e",
+          "sampledShare": 0.080278
+        },
+        {
+          "hex": "#bb9f96",
+          "sampledShare": 0.082292
+        },
+        {
+          "hex": "#886f67",
+          "sampledShare": 0.03483
+        },
+        {
+          "hex": "#83564c",
+          "sampledShare": 0.008193
+        },
+        {
+          "hex": "#efe6df",
+          "sampledShare": 0.00357
+        },
+        {
+          "hex": "#54474d",
+          "sampledShare": 0.003799
+        },
+        {
+          "hex": "#482d39",
+          "sampledShare": 0.002609
+        },
+        {
+          "hex": "#958991",
+          "sampledShare": 0.001419
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-pelvis",
+      "pigments": [
+        {
+          "hex": "#44332c",
+          "sampledShare": 0.098904
+        },
+        {
+          "hex": "#ab8480",
+          "sampledShare": 0.028193
+        },
+        {
+          "hex": "#644242",
+          "sampledShare": 0.029644
+        },
+        {
+          "hex": "#9d8874",
+          "sampledShare": 0.020629
+        },
+        {
+          "hex": "#391e20",
+          "sampledShare": 0.006265
+        },
+        {
+          "hex": "#f1e6dd",
+          "sampledShare": 0.002101
+        },
+        {
+          "hex": "#6a5960",
+          "sampledShare": 0.002789
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-upper-arm-back",
+      "pigments": [
+        {
+          "hex": "#594541",
+          "sampledShare": 0.062857
+        },
+        {
+          "hex": "#bc9f97",
+          "sampledShare": 0.084034
+        },
+        {
+          "hex": "#a9837f",
+          "sampledShare": 0.052219
+        },
+        {
+          "hex": "#4f2e2f",
+          "sampledShare": 0.032395
+        },
+        {
+          "hex": "#3e3137",
+          "sampledShare": 0.014989
+        },
+        {
+          "hex": "#f2e8df",
+          "sampledShare": 0.003385
+        },
+        {
+          "hex": "#695d64",
+          "sampledShare": 0.004352
+        },
+        {
+          "hex": "#928d90",
+          "sampledShare": 0.002224
+        },
+        {
+          "hex": "#684237",
+          "sampledShare": 0.001741
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-forearm-back",
+      "pigments": [
+        {
+          "hex": "#b99e95",
+          "sampledShare": 0.065305
+        },
+        {
+          "hex": "#5b443f",
+          "sampledShare": 0.061397
+        },
+        {
+          "hex": "#a68672",
+          "sampledShare": 0.0353
+        },
+        {
+          "hex": "#1d0e0c",
+          "sampledShare": 0.006934
+        },
+        {
+          "hex": "#6a5c62",
+          "sampledShare": 0.004791
+        },
+        {
+          "hex": "#92898f",
+          "sampledShare": 0.002143
+        },
+        {
+          "hex": "#492f22",
+          "sampledShare": 0.002648
+        },
+        {
+          "hex": "#4a303d",
+          "sampledShare": 0.001513
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-forearm-front",
+      "pigments": [
+        {
+          "hex": "#a4887e",
+          "sampledShare": 0.061025
+        },
+        {
+          "hex": "#5b443e",
+          "sampledShare": 0.073585
+        },
+        {
+          "hex": "#bf9e8b",
+          "sampledShare": 0.022456
+        },
+        {
+          "hex": "#767279",
+          "sampledShare": 0.003426
+        },
+        {
+          "hex": "#52444d",
+          "sampledShare": 0.006978
+        },
+        {
+          "hex": "#1d1110",
+          "sampledShare": 0.007359
+        },
+        {
+          "hex": "#efe4dd",
+          "sampledShare": 0.003552
+        },
+        {
+          "hex": "#563127",
+          "sampledShare": 0.001903
+        },
+        {
+          "hex": "#9b8e93",
+          "sampledShare": 0.002537
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-hand-back",
+      "pigments": [
+        {
+          "hex": "#a68772",
+          "sampledShare": 0.067986
+        },
+        {
+          "hex": "#45322b",
+          "sampledShare": 0.115631
+        },
+        {
+          "hex": "#8d7067",
+          "sampledShare": 0.031206
+        },
+        {
+          "hex": "#f4eae0",
+          "sampledShare": 0.004179
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-hand-front",
+      "pigments": [
+        {
+          "hex": "#a68571",
+          "sampledShare": 0.040081
+        },
+        {
+          "hex": "#5b433b",
+          "sampledShare": 0.068051
+        },
+        {
+          "hex": "#b99f95",
+          "sampledShare": 0.036621
+        },
+        {
+          "hex": "#d2b39c",
+          "sampledShare": 0.009227
+        },
+        {
+          "hex": "#533024",
+          "sampledShare": 0.008074
+        },
+        {
+          "hex": "#f8f0e7",
+          "sampledShare": 0.004325
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-thigh-back",
+      "pigments": [
+        {
+          "hex": "#936b67",
+          "sampledShare": 0.057555
+        },
+        {
+          "hex": "#664242",
+          "sampledShare": 0.063617
+        },
+        {
+          "hex": "#bca097",
+          "sampledShare": 0.06583
+        },
+        {
+          "hex": "#735b54",
+          "sampledShare": 0.055236
+        },
+        {
+          "hex": "#a78876",
+          "sampledShare": 0.014811
+        },
+        {
+          "hex": "#f1e6dd",
+          "sampledShare": 0.003004
+        },
+        {
+          "hex": "#797378",
+          "sampledShare": 0.001001
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-thigh-front",
+      "pigments": [
+        {
+          "hex": "#aa817d",
+          "sampledShare": 0.036643
+        },
+        {
+          "hex": "#44312e",
+          "sampledShare": 0.079925
+        },
+        {
+          "hex": "#bea198",
+          "sampledShare": 0.062795
+        },
+        {
+          "hex": "#89705f",
+          "sampledShare": 0.018955
+        },
+        {
+          "hex": "#825a4f",
+          "sampledShare": 0.009934
+        },
+        {
+          "hex": "#f0e8df",
+          "sampledShare": 0.003446
+        },
+        {
+          "hex": "#695c62",
+          "sampledShare": 0.003953
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-shin-back",
+      "pigments": [
+        {
+          "hex": "#674241",
+          "sampledShare": 0.067181
+        },
+        {
+          "hex": "#715851",
+          "sampledShare": 0.06303
+        },
+        {
+          "hex": "#bb9f8c",
+          "sampledShare": 0.025141
+        },
+        {
+          "hex": "#f4e7df",
+          "sampledShare": 0.001838
+        },
+        {
+          "hex": "#1c1116",
+          "sampledShare": 0.004032
+        },
+        {
+          "hex": "#55454c",
+          "sampledShare": 0.002312
+        },
+        {
+          "hex": "#492b38",
+          "sampledShare": 0.001957
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-shin-front",
+      "pigments": [
+        {
+          "hex": "#a5877d",
+          "sampledShare": 0.054524
+        },
+        {
+          "hex": "#5c4540",
+          "sampledShare": 0.061414
+        },
+        {
+          "hex": "#4f2e31",
+          "sampledShare": 0.034931
+        },
+        {
+          "hex": "#1c1017",
+          "sampledShare": 0.004793
+        },
+        {
+          "hex": "#f0e4dd",
+          "sampledShare": 0.001138
+        },
+        {
+          "hex": "#655a5f",
+          "sampledShare": 0.001378
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-foot-back",
+      "pigments": [
+        {
+          "hex": "#aa827f",
+          "sampledShare": 0.054165
+        },
+        {
+          "hex": "#5a443d",
+          "sampledShare": 0.077991
+        },
+        {
+          "hex": "#946b5d",
+          "sampledShare": 0.019541
+        },
+        {
+          "hex": "#bc9c8d",
+          "sampledShare": 0.009942
+        },
+        {
+          "hex": "#4d454b",
+          "sampledShare": 0.009942
+        },
+        {
+          "hex": "#7b7277",
+          "sampledShare": 0.002914
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-foot-front",
+      "pigments": [
+        {
+          "hex": "#936c68",
+          "sampledShare": 0.050194
+        },
+        {
+          "hex": "#705951",
+          "sampledShare": 0.061641
+        },
+        {
+          "hex": "#bb9f96",
+          "sampledShare": 0.056006
+        },
+        {
+          "hex": "#a88875",
+          "sampledShare": 0.026066
+        },
+        {
+          "hex": "#3b3337",
+          "sampledShare": 0.009158
+        },
+        {
+          "hex": "#8c8c89",
+          "sampledShare": 0.003522
+        },
+        {
+          "hex": "#504b4d",
+          "sampledShare": 0.004931
+        },
+        {
+          "hex": "#f0e4dd",
+          "sampledShare": 0.002113
+        },
+        {
+          "hex": "#161113",
+          "sampledShare": 0.004931
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-shoulder-back",
+      "pigments": [
+        {
+          "hex": "#403319",
+          "sampledShare": 0.061622
+        },
+        {
+          "hex": "#8f7433",
+          "sampledShare": 0.024548
+        },
+        {
+          "hex": "#5c4a21",
+          "sampledShare": 0.037276
+        },
+        {
+          "hex": "#998a55",
+          "sampledShare": 0.022629
+        },
+        {
+          "hex": "#6b6158",
+          "sampledShare": 0.007273
+        },
+        {
+          "hex": "#9b886a",
+          "sampledShare": 0.010405
+        },
+        {
+          "hex": "#bc9e5a",
+          "sampledShare": 0.00495
+        },
+        {
+          "hex": "#e0d3ac",
+          "sampledShare": 0.002323
+        },
+        {
+          "hex": "#938b82",
+          "sampledShare": 0.001919
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-shoulder-front",
+      "pigments": [
+        {
+          "hex": "#9d8d56",
+          "sampledShare": 0.035478
+        },
+        {
+          "hex": "#30240e",
+          "sampledShare": 0.047516
+        },
+        {
+          "hex": "#897340",
+          "sampledShare": 0.045253
+        },
+        {
+          "hex": "#b6a259",
+          "sampledShare": 0.022355
+        },
+        {
+          "hex": "#493813",
+          "sampledShare": 0.014571
+        },
+        {
+          "hex": "#827253",
+          "sampledShare": 0.011766
+        },
+        {
+          "hex": "#796021",
+          "sampledShare": 0.009865
+        },
+        {
+          "hex": "#aea37f",
+          "sampledShare": 0.006697
+        },
+        {
+          "hex": "#e0d082",
+          "sampledShare": 0.001991
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-gauntlet-back",
+      "pigments": [
+        {
+          "hex": "#9b8a57",
+          "sampledShare": 0.034601
+        },
+        {
+          "hex": "#423317",
+          "sampledShare": 0.067489
+        },
+        {
+          "hex": "#cabb83",
+          "sampledShare": 0.019356
+        },
+        {
+          "hex": "#8c7332",
+          "sampledShare": 0.016273
+        },
+        {
+          "hex": "#b8a258",
+          "sampledShare": 0.011648
+        },
+        {
+          "hex": "#76776d",
+          "sampledShare": 0.006166
+        },
+        {
+          "hex": "#272018",
+          "sampledShare": 0.035286
+        },
+        {
+          "hex": "#504942",
+          "sampledShare": 0.008736
+        },
+        {
+          "hex": "#b1a582",
+          "sampledShare": 0.009421
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-gauntlet-front",
+      "pigments": [
+        {
+          "hex": "#3f3316",
+          "sampledShare": 0.063974
+        },
+        {
+          "hex": "#9b8b55",
+          "sampledShare": 0.049111
+        },
+        {
+          "hex": "#cfbb72",
+          "sampledShare": 0.014863
+        },
+        {
+          "hex": "#272119",
+          "sampledShare": 0.037157
+        },
+        {
+          "hex": "#544a2b",
+          "sampledShare": 0.022779
+        },
+        {
+          "hex": "#887131",
+          "sampledShare": 0.00937
+        },
+        {
+          "hex": "#857554",
+          "sampledShare": 0.008724
+        },
+        {
+          "hex": "#b7a486",
+          "sampledShare": 0.005493
+        },
+        {
+          "hex": "#4d4842",
+          "sampledShare": 0.00517
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-thigh-armor-back",
+      "pigments": [
+        {
+          "hex": "#9b8b56",
+          "sampledShare": 0.0369
+        },
+        {
+          "hex": "#80746c",
+          "sampledShare": 0.012989
+        },
+        {
+          "hex": "#514840",
+          "sampledShare": 0.022435
+        },
+        {
+          "hex": "#d1bd75",
+          "sampledShare": 0.009299
+        },
+        {
+          "hex": "#1a1207",
+          "sampledShare": 0.013727
+        },
+        {
+          "hex": "#7e7350",
+          "sampledShare": 0.017417
+        },
+        {
+          "hex": "#887132",
+          "sampledShare": 0.013137
+        },
+        {
+          "hex": "#efefea",
+          "sampledShare": 0.00428
+        },
+        {
+          "hex": "#a89f97",
+          "sampledShare": 0.009151
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-thigh-armor-front",
+      "pigments": [
+        {
+          "hex": "#9e8a44",
+          "sampledShare": 0.014649
+        },
+        {
+          "hex": "#877240",
+          "sampledShare": 0.044395
+        },
+        {
+          "hex": "#908881",
+          "sampledShare": 0.011659
+        },
+        {
+          "hex": "#b5a56f",
+          "sampledShare": 0.02571
+        },
+        {
+          "hex": "#52493f",
+          "sampledShare": 0.02003
+        },
+        {
+          "hex": "#191105",
+          "sampledShare": 0.012855
+        },
+        {
+          "hex": "#edebe9",
+          "sampledShare": 0.005082
+        },
+        {
+          "hex": "#ccb96f",
+          "sampledShare": 0.009417
+        },
+        {
+          "hex": "#c3bbb3",
+          "sampledShare": 0.008969
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-knee-back",
+      "pigments": [
+        {
+          "hex": "#887341",
+          "sampledShare": 0.056371
+        },
+        {
+          "hex": "#958d87",
+          "sampledShare": 0.059459
+        },
+        {
+          "hex": "#2f230c",
+          "sampledShare": 0.017246
+        },
+        {
+          "hex": "#b6a369",
+          "sampledShare": 0.004118
+        },
+        {
+          "hex": "#3c3329",
+          "sampledShare": 0.020592
+        },
+        {
+          "hex": "#685d3b",
+          "sampledShare": 0.011583
+        },
+        {
+          "hex": "#cfc09e",
+          "sampledShare": 0.003346
+        },
+        {
+          "hex": "#aba89c",
+          "sampledShare": 0.01184
+        },
+        {
+          "hex": "#9a886a",
+          "sampledShare": 0.003089
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-knee-front",
+      "pigments": [
+        {
+          "hex": "#968b84",
+          "sampledShare": 0.060576
+        },
+        {
+          "hex": "#9c8b55",
+          "sampledShare": 0.023585
+        },
+        {
+          "hex": "#665e56",
+          "sampledShare": 0.040715
+        },
+        {
+          "hex": "#86713e",
+          "sampledShare": 0.044439
+        },
+        {
+          "hex": "#857559",
+          "sampledShare": 0.007448
+        },
+        {
+          "hex": "#3b3327",
+          "sampledShare": 0.013158
+        },
+        {
+          "hex": "#b0a585",
+          "sampledShare": 0.003227
+        },
+        {
+          "hex": "#f2f0ea",
+          "sampledShare": 0.0072
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-greave-back",
+      "pigments": [
+        {
+          "hex": "#413419",
+          "sampledShare": 0.09018
+        },
+        {
+          "hex": "#9e8943",
+          "sampledShare": 0.021215
+        },
+        {
+          "hex": "#847540",
+          "sampledShare": 0.048772
+        },
+        {
+          "hex": "#655d56",
+          "sampledShare": 0.013341
+        },
+        {
+          "hex": "#776021",
+          "sampledShare": 0.012831
+        },
+        {
+          "hex": "#b4a36b",
+          "sampledShare": 0.009623
+        },
+        {
+          "hex": "#3c342c",
+          "sampledShare": 0.011591
+        },
+        {
+          "hex": "#857455",
+          "sampledShare": 0.007436
+        },
+        {
+          "hex": "#a9a29e",
+          "sampledShare": 0.003281
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-greave-front",
+      "pigments": [
+        {
+          "hex": "#9f8b44",
+          "sampledShare": 0.027299
+        },
+        {
+          "hex": "#715d2c",
+          "sampledShare": 0.091325
+        },
+        {
+          "hex": "#7b746f",
+          "sampledShare": 0.007317
+        },
+        {
+          "hex": "#cdbb82",
+          "sampledShare": 0.007458
+        },
+        {
+          "hex": "#160f05",
+          "sampledShare": 0.034616
+        },
+        {
+          "hex": "#4f4843",
+          "sampledShare": 0.00978
+        },
+        {
+          "hex": "#695f3f",
+          "sampledShare": 0.018293
+        },
+        {
+          "hex": "#a8a29f",
+          "sampledShare": 0.004292
+        },
+        {
+          "hex": "#988967",
+          "sampledShare": 0.001759
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-foot-armor-back",
+      "pigments": [
+        {
+          "hex": "#918881",
+          "sampledShare": 0.034731
+        },
+        {
+          "hex": "#86713f",
+          "sampledShare": 0.021774
+        },
+        {
+          "hex": "#675e56",
+          "sampledShare": 0.068382
+        },
+        {
+          "hex": "#5c4920",
+          "sampledShare": 0.027893
+        },
+        {
+          "hex": "#6d5d41",
+          "sampledShare": 0.028433
+        },
+        {
+          "hex": "#bda05c",
+          "sampledShare": 0.004679
+        },
+        {
+          "hex": "#302410",
+          "sampledShare": 0.018715
+        },
+        {
+          "hex": "#998668",
+          "sampledShare": 0.005759
+        },
+        {
+          "hex": "#bfbab3",
+          "sampledShare": 0.011517
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-foot-armor-front",
+      "pigments": [
+        {
+          "hex": "#a18a54",
+          "sampledShare": 0.015462
+        },
+        {
+          "hex": "#7c736b",
+          "sampledShare": 0.037526
+        },
+        {
+          "hex": "#735d30",
+          "sampledShare": 0.041001
+        },
+        {
+          "hex": "#514841",
+          "sampledShare": 0.072794
+        },
+        {
+          "hex": "#a6a19d",
+          "sampledShare": 0.013899
+        },
+        {
+          "hex": "#6b5b3f",
+          "sampledShare": 0.024496
+        },
+        {
+          "hex": "#31240e",
+          "sampledShare": 0.024844
+        },
+        {
+          "hex": "#cebf89",
+          "sampledShare": 0.003822
+        },
+        {
+          "hex": "#564a20",
+          "sampledShare": 0.009382
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "part-observations-spiked-tail-glove-back",
+      "pigments": [
+        {
+          "hex": "#996843",
+          "sampledShare": 0.040874
+        },
+        {
+          "hex": "#6a5d54",
+          "sampledShare": 0.01014
+        },
+        {
+          "hex": "#1d0e04",
+          "sampledShare": 0.046958
+        },
+        {
+          "hex": "#a7866a",
+          "sampledShare": 0.014665
+        },
+        {
+          "hex": "#80543b",
+          "sampledShare": 0.021685
+        },
+        {
+          "hex": "#3e322a",
+          "sampledShare": 0.023713
+        },
+        {
+          "hex": "#8c6c51",
+          "sampledShare": 0.014197
+        },
+        {
+          "hex": "#978782",
+          "sampledShare": 0.006552
+        },
+        {
+          "hex": "#fbf0e7",
+          "sampledShare": 0.002184
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-head",
+      "pigments": [
+        {
+          "hex": "#bb805d",
+          "sampledShare": 0.070466
+        },
+        {
+          "hex": "#542c21",
+          "sampledShare": 0.079772
+        },
+        {
+          "hex": "#ab6347",
+          "sampledShare": 0.034393
+        },
+        {
+          "hex": "#e2ad85",
+          "sampledShare": 0.036072
+        },
+        {
+          "hex": "#886f58",
+          "sampledShare": 0.007915
+        },
+        {
+          "hex": "#452f27",
+          "sampledShare": 0.018132
+        },
+        {
+          "hex": "#b89d80",
+          "sampledShare": 0.006476
+        },
+        {
+          "hex": "#5e4534",
+          "sampledShare": 0.009642
+        },
+        {
+          "hex": "#803c29",
+          "sampledShare": 0.003454
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-torso",
+      "pigments": [
+        {
+          "hex": "#6b3f2e",
+          "sampledShare": 0.080342
+        },
+        {
+          "hex": "#d19870",
+          "sampledShare": 0.121953
+        },
+        {
+          "hex": "#8d5538",
+          "sampledShare": 0.035047
+        },
+        {
+          "hex": "#43302a",
+          "sampledShare": 0.033434
+        },
+        {
+          "hex": "#6f5950",
+          "sampledShare": 0.008061
+        },
+        {
+          "hex": "#411f16",
+          "sampledShare": 0.007025
+        },
+        {
+          "hex": "#aa8770",
+          "sampledShare": 0.002226
+        },
+        {
+          "hex": "#c38251",
+          "sampledShare": 0.002303
+        },
+        {
+          "hex": "#8b6b58",
+          "sampledShare": 0.003224
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-pelvis",
+      "pigments": [
+        {
+          "hex": "#84533f",
+          "sampledShare": 0.064667
+        },
+        {
+          "hex": "#a46949",
+          "sampledShare": 0.091747
+        },
+        {
+          "hex": "#55453f",
+          "sampledShare": 0.038513
+        },
+        {
+          "hex": "#552e23",
+          "sampledShare": 0.025922
+        },
+        {
+          "hex": "#b38167",
+          "sampledShare": 0.011295
+        },
+        {
+          "hex": "#f0ceb0",
+          "sampledShare": 0.007962
+        },
+        {
+          "hex": "#816d66",
+          "sampledShare": 0.004027
+        },
+        {
+          "hex": "#3b1d18",
+          "sampledShare": 0.005555
+        },
+        {
+          "hex": "#745745",
+          "sampledShare": 0.004583
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-upper-arm-back",
+      "pigments": [
+        {
+          "hex": "#d2976e",
+          "sampledShare": 0.098792
+        },
+        {
+          "hex": "#6a3f2d",
+          "sampledShare": 0.091177
+        },
+        {
+          "hex": "#a96341",
+          "sampledShare": 0.016245
+        },
+        {
+          "hex": "#5c453e",
+          "sampledShare": 0.026906
+        },
+        {
+          "hex": "#b07e66",
+          "sampledShare": 0.018479
+        },
+        {
+          "hex": "#867168",
+          "sampledShare": 0.006701
+        },
+        {
+          "hex": "#1d0c09",
+          "sampledShare": 0.010864
+        },
+        {
+          "hex": "#785847",
+          "sampledShare": 0.012692
+        },
+        {
+          "hex": "#c09e87",
+          "sampledShare": 0.005584
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-forearm-back",
+      "pigments": [
+        {
+          "hex": "#81533e",
+          "sampledShare": 0.098231
+        },
+        {
+          "hex": "#d3966d",
+          "sampledShare": 0.106511
+        },
+        {
+          "hex": "#944f33",
+          "sampledShare": 0.011542
+        },
+        {
+          "hex": "#624434",
+          "sampledShare": 0.021955
+        },
+        {
+          "hex": "#846f68",
+          "sampledShare": 0.003764
+        },
+        {
+          "hex": "#efccb0",
+          "sampledShare": 0.007025
+        },
+        {
+          "hex": "#c88251",
+          "sampledShare": 0.005395
+        },
+        {
+          "hex": "#8c6a56",
+          "sampledShare": 0.004893
+        },
+        {
+          "hex": "#b6978c",
+          "sampledShare": 0.001631
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-forearm-front",
+      "pigments": [
+        {
+          "hex": "#83543e",
+          "sampledShare": 0.078621
+        },
+        {
+          "hex": "#965134",
+          "sampledShare": 0.015377
+        },
+        {
+          "hex": "#d9935f",
+          "sampledShare": 0.008557
+        },
+        {
+          "hex": "#f1cdb1",
+          "sampledShare": 0.011533
+        },
+        {
+          "hex": "#614433",
+          "sampledShare": 0.020213
+        },
+        {
+          "hex": "#c8784b",
+          "sampledShare": 0.008185
+        },
+        {
+          "hex": "#aa8571",
+          "sampledShare": 0.002976
+        },
+        {
+          "hex": "#231210",
+          "sampledShare": 0.002976
+        },
+        {
+          "hex": "#8e6b56",
+          "sampledShare": 0.005208
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-hand-back",
+      "pigments": [
+        {
+          "hex": "#6a3f2b",
+          "sampledShare": 0.07513
+        },
+        {
+          "hex": "#8b5336",
+          "sampledShare": 0.064397
+        },
+        {
+          "hex": "#d0956c",
+          "sampledShare": 0.068691
+        },
+        {
+          "hex": "#544a45",
+          "sampledShare": 0.007973
+        },
+        {
+          "hex": "#b2816b",
+          "sampledShare": 0.015639
+        },
+        {
+          "hex": "#4b2f23",
+          "sampledShare": 0.01012
+        },
+        {
+          "hex": "#c37f4d",
+          "sampledShare": 0.0046
+        },
+        {
+          "hex": "#262226",
+          "sampledShare": 0.008586
+        },
+        {
+          "hex": "#f3ceb1",
+          "sampledShare": 0.004906
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-hand-front",
+      "pigments": [
+        {
+          "hex": "#6b3f2c",
+          "sampledShare": 0.084915
+        },
+        {
+          "hex": "#d3946b",
+          "sampledShare": 0.096494
+        },
+        {
+          "hex": "#8c5437",
+          "sampledShare": 0.051142
+        },
+        {
+          "hex": "#635b56",
+          "sampledShare": 0.004181
+        },
+        {
+          "hex": "#c8784b",
+          "sampledShare": 0.009971
+        },
+        {
+          "hex": "#4d3225",
+          "sampledShare": 0.008684
+        },
+        {
+          "hex": "#151214",
+          "sampledShare": 0.006111
+        },
+        {
+          "hex": "#3b3739",
+          "sampledShare": 0.005146
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-thigh-back",
+      "pigments": [
+        {
+          "hex": "#6b402f",
+          "sampledShare": 0.095966
+        },
+        {
+          "hex": "#d0966e",
+          "sampledShare": 0.090854
+        },
+        {
+          "hex": "#8b5538",
+          "sampledShare": 0.046313
+        },
+        {
+          "hex": "#5c453e",
+          "sampledShare": 0.027028
+        },
+        {
+          "hex": "#8c6c57",
+          "sampledShare": 0.006681
+        },
+        {
+          "hex": "#ebcaad",
+          "sampledShare": 0.00739
+        },
+        {
+          "hex": "#201412",
+          "sampledShare": 0.00415
+        },
+        {
+          "hex": "#a5604f",
+          "sampledShare": 0.002683
+        },
+        {
+          "hex": "#c48350",
+          "sampledShare": 0.001974
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-thigh-front",
+      "pigments": [
+        {
+          "hex": "#6b412f",
+          "sampledShare": 0.092138
+        },
+        {
+          "hex": "#d1986d",
+          "sampledShare": 0.124711
+        },
+        {
+          "hex": "#8b5538",
+          "sampledShare": 0.058843
+        },
+        {
+          "hex": "#5b443c",
+          "sampledShare": 0.017706
+        },
+        {
+          "hex": "#8d6f5b",
+          "sampledShare": 0.005581
+        },
+        {
+          "hex": "#f0ceb0",
+          "sampledShare": 0.005677
+        },
+        {
+          "hex": "#211412",
+          "sampledShare": 0.004811
+        },
+        {
+          "hex": "#c59e82",
+          "sampledShare": 0.002261
+        },
+        {
+          "hex": "#e8ac73",
+          "sampledShare": 0.001588
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-shin-back",
+      "pigments": [
+        {
+          "hex": "#6c4130",
+          "sampledShare": 0.099937
+        },
+        {
+          "hex": "#d0966e",
+          "sampledShare": 0.090875
+        },
+        {
+          "hex": "#8d5539",
+          "sampledShare": 0.045437
+        },
+        {
+          "hex": "#8d6d58",
+          "sampledShare": 0.009875
+        },
+        {
+          "hex": "#5d443c",
+          "sampledShare": 0.013562
+        },
+        {
+          "hex": "#7d5851",
+          "sampledShare": 0.002938
+        },
+        {
+          "hex": "#1e1211",
+          "sampledShare": 0.001937
+        },
+        {
+          "hex": "#efc9ad",
+          "sampledShare": 0.001875
+        },
+        {
+          "hex": "#99847c",
+          "sampledShare": 0.0015
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-shin-front",
+      "pigments": [
+        {
+          "hex": "#bb8059",
+          "sampledShare": 0.16132
+        },
+        {
+          "hex": "#6b412f",
+          "sampledShare": 0.094621
+        },
+        {
+          "hex": "#aa6245",
+          "sampledShare": 0.015318
+        },
+        {
+          "hex": "#785947",
+          "sampledShare": 0.019177
+        },
+        {
+          "hex": "#5d463d",
+          "sampledShare": 0.01369
+        },
+        {
+          "hex": "#c9967b",
+          "sampledShare": 0.008383
+        },
+        {
+          "hex": "#d49762",
+          "sampledShare": 0.004704
+        },
+        {
+          "hex": "#a4826c",
+          "sampledShare": 0.003558
+        },
+        {
+          "hex": "#ebcbaf",
+          "sampledShare": 0.003015
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-foot-back",
+      "pigments": [
+        {
+          "hex": "#6d4234",
+          "sampledShare": 0.065903
+        },
+        {
+          "hex": "#9d6a56",
+          "sampledShare": 0.069471
+        },
+        {
+          "hex": "#615f65",
+          "sampledShare": 0.006384
+        },
+        {
+          "hex": "#4b2a27",
+          "sampledShare": 0.020841
+        },
+        {
+          "hex": "#95523a",
+          "sampledShare": 0.006572
+        },
+        {
+          "hex": "#5b423e",
+          "sampledShare": 0.015208
+        },
+        {
+          "hex": "#9f8e86",
+          "sampledShare": 0.002441
+        },
+        {
+          "hex": "#795948",
+          "sampledShare": 0.006572
+        },
+        {
+          "hex": "#d69360",
+          "sampledShare": 0.002253
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-foot-front",
+      "pigments": [
+        {
+          "hex": "#6d4232",
+          "sampledShare": 0.077632
+        },
+        {
+          "hex": "#d3986f",
+          "sampledShare": 0.09523
+        },
+        {
+          "hex": "#8f573a",
+          "sampledShare": 0.033553
+        },
+        {
+          "hex": "#503f39",
+          "sampledShare": 0.014967
+        },
+        {
+          "hex": "#8a8a91",
+          "sampledShare": 0.002632
+        },
+        {
+          "hex": "#4f2d27",
+          "sampledShare": 0.0125
+        },
+        {
+          "hex": "#8e6c55",
+          "sampledShare": 0.004112
+        },
+        {
+          "hex": "#646064",
+          "sampledShare": 0.003454
+        },
+        {
+          "hex": "#b79e99",
+          "sampledShare": 0.002961
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-shoulder-back",
+      "pigments": [
+        {
+          "hex": "#a6a4af",
+          "sampledShare": 0.101263
+        },
+        {
+          "hex": "#484b58",
+          "sampledShare": 0.052239
+        },
+        {
+          "hex": "#838c95",
+          "sampledShare": 0.019862
+        },
+        {
+          "hex": "#0d121b",
+          "sampledShare": 0.014925
+        },
+        {
+          "hex": "#506174",
+          "sampledShare": 0.007233
+        },
+        {
+          "hex": "#6d6362",
+          "sampledShare": 0.002526
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-shoulder-front",
+      "pigments": [
+        {
+          "hex": "#a3a3ac",
+          "sampledShare": 0.08706
+        },
+        {
+          "hex": "#484c58",
+          "sampledShare": 0.033284
+        },
+        {
+          "hex": "#546076",
+          "sampledShare": 0.015284
+        },
+        {
+          "hex": "#978d88",
+          "sampledShare": 0.010302
+        },
+        {
+          "hex": "#0d1119",
+          "sampledShare": 0.010302
+        },
+        {
+          "hex": "#6a635b",
+          "sampledShare": 0.001698
+        },
+        {
+          "hex": "#798a9f",
+          "sampledShare": 0.001925
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-gauntlet-back",
+      "pigments": [
+        {
+          "hex": "#494954",
+          "sampledShare": 0.072965
+        },
+        {
+          "hex": "#a7a3ac",
+          "sampledShare": 0.06531
+        },
+        {
+          "hex": "#2d374c",
+          "sampledShare": 0.013275
+        },
+        {
+          "hex": "#5c6167",
+          "sampledShare": 0.017151
+        },
+        {
+          "hex": "#6d768d",
+          "sampledShare": 0.003391
+        },
+        {
+          "hex": "#545d75",
+          "sampledShare": 0.002907
+        },
+        {
+          "hex": "#f2efe9",
+          "sampledShare": 0.003682
+        },
+        {
+          "hex": "#bdbcb6",
+          "sampledShare": 0.002422
+        },
+        {
+          "hex": "#423838",
+          "sampledShare": 0.002035
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-gauntlet-front",
+      "pigments": [
+        {
+          "hex": "#a6a3ab",
+          "sampledShare": 0.063804
+        },
+        {
+          "hex": "#494a54",
+          "sampledShare": 0.080302
+        },
+        {
+          "hex": "#c3bab8",
+          "sampledShare": 0.039058
+        },
+        {
+          "hex": "#27384b",
+          "sampledShare": 0.010336
+        },
+        {
+          "hex": "#928986",
+          "sampledShare": 0.011926
+        },
+        {
+          "hex": "#5e5d58",
+          "sampledShare": 0.004274
+        },
+        {
+          "hex": "#5a6178",
+          "sampledShare": 0.002584
+        },
+        {
+          "hex": "#3b3837",
+          "sampledShare": 0.001292
+        },
+        {
+          "hex": "#fffffd",
+          "sampledShare": 0.001292
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-thigh-armor-back",
+      "pigments": [
+        {
+          "hex": "#5b4640",
+          "sampledShare": 0.045043
+        },
+        {
+          "hex": "#484b57",
+          "sampledShare": 0.054025
+        },
+        {
+          "hex": "#a6a3ac",
+          "sampledShare": 0.069195
+        },
+        {
+          "hex": "#837069",
+          "sampledShare": 0.026214
+        },
+        {
+          "hex": "#565f75",
+          "sampledShare": 0.024285
+        },
+        {
+          "hex": "#9a8a83",
+          "sampledShare": 0.015569
+        },
+        {
+          "hex": "#2e374b",
+          "sampledShare": 0.00652
+        },
+        {
+          "hex": "#8389a1",
+          "sampledShare": 0.003859
+        },
+        {
+          "hex": "#ece6e2",
+          "sampledShare": 0.00346
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-thigh-armor-front",
+      "pigments": [
+        {
+          "hex": "#8d8c97",
+          "sampledShare": 0.063298
+        },
+        {
+          "hex": "#715a52",
+          "sampledShare": 0.046082
+        },
+        {
+          "hex": "#42312b",
+          "sampledShare": 0.025856
+        },
+        {
+          "hex": "#333640",
+          "sampledShare": 0.024154
+        },
+        {
+          "hex": "#6d7680",
+          "sampledShare": 0.036853
+        },
+        {
+          "hex": "#ada29e",
+          "sampledShare": 0.018655
+        },
+        {
+          "hex": "#414b60",
+          "sampledShare": 0.014728
+        },
+        {
+          "hex": "#8d7261",
+          "sampledShare": 0.0036
+        },
+        {
+          "hex": "#454744",
+          "sampledShare": 0.00144
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-greave-back",
+      "pigments": [
+        {
+          "hex": "#a6a4ab",
+          "sampledShare": 0.159854
+        },
+        {
+          "hex": "#343641",
+          "sampledShare": 0.03752
+        },
+        {
+          "hex": "#948b88",
+          "sampledShare": 0.026066
+        },
+        {
+          "hex": "#454d63",
+          "sampledShare": 0.012391
+        },
+        {
+          "hex": "#655e5a",
+          "sampledShare": 0.005776
+        },
+        {
+          "hex": "#848aa1",
+          "sampledShare": 0.001432
+        },
+        {
+          "hex": "#393733",
+          "sampledShare": 0.001135
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "part-observations-hornhead-greave-front",
+      "pigments": [
+        {
+          "hex": "#5e606b",
+          "sampledShare": 0.113581
+        },
+        {
+          "hex": "#7e7672",
+          "sampledShare": 0.014886
+        },
+        {
+          "hex": "#131319",
+          "sampledShare": 0.011745
+        },
+        {
+          "hex": "#424a5f",
+          "sampledShare": 0.006622
+        },
+        {
+          "hex": "#514946",
+          "sampledShare": 0.004302
+        },
+        {
+          "hex": "#6d7389",
+          "sampledShare": 0.00261
+        },
+        {
+          "hex": "#f2f0ec",
+          "sampledShare": 0.002078
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-head",
+      "pigments": [
+        {
+          "hex": "#a08a71",
+          "sampledShare": 0.187149
+        },
+        {
+          "hex": "#40342a",
+          "sampledShare": 0.050503
+        },
+        {
+          "hex": "#5c4a38",
+          "sampledShare": 0.035691
+        },
+        {
+          "hex": "#694033",
+          "sampledShare": 0.005915
+        },
+        {
+          "hex": "#9a6d5b",
+          "sampledShare": 0.003235
+        },
+        {
+          "hex": "#e2d4c2",
+          "sampledShare": 0.001769
+        },
+        {
+          "hex": "#c3a079",
+          "sampledShare": 0.001011
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-torso",
+      "pigments": [
+        {
+          "hex": "#88735c",
+          "sampledShare": 0.162676
+        },
+        {
+          "hex": "#695a4a",
+          "sampledShare": 0.010359
+        },
+        {
+          "hex": "#17120c",
+          "sampledShare": 0.003019
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-pelvis",
+      "pigments": [
+        {
+          "hex": "#88735c",
+          "sampledShare": 0.161917
+        },
+        {
+          "hex": "#2c2218",
+          "sampledShare": 0.007319
+        },
+        {
+          "hex": "#decdb4",
+          "sampledShare": 0.00102
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-upper-arm-back",
+      "pigments": [
+        {
+          "hex": "#9f8970",
+          "sampledShare": 0.231911
+        },
+        {
+          "hex": "#56483a",
+          "sampledShare": 0.061499
+        },
+        {
+          "hex": "#19130d",
+          "sampledShare": 0.005053
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-forearm-back",
+      "pigments": [
+        {
+          "hex": "#715e4b",
+          "sampledShare": 0.113697
+        },
+        {
+          "hex": "#2d241e",
+          "sampledShare": 0.004619
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-forearm-front",
+      "pigments": [
+        {
+          "hex": "#705d49",
+          "sampledShare": 0.114129
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-hand-back",
+      "pigments": [
+        {
+          "hex": "#6f5d49",
+          "sampledShare": 0.120631
+        },
+        {
+          "hex": "#544638",
+          "sampledShare": 0.066516
+        },
+        {
+          "hex": "#3a3026",
+          "sampledShare": 0.055242
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-hand-front",
+      "pigments": [
+        {
+          "hex": "#705d49",
+          "sampledShare": 0.131665
+        },
+        {
+          "hex": "#40342b",
+          "sampledShare": 0.067465
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-thigh-back",
+      "pigments": [
+        {
+          "hex": "#715e4a",
+          "sampledShare": 0.155888
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-thigh-front",
+      "pigments": [
+        {
+          "hex": "#705d49",
+          "sampledShare": 0.144713
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-shin-back",
+      "pigments": [
+        {
+          "hex": "#715f4b",
+          "sampledShare": 0.128695
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-shin-front",
+      "pigments": [
+        {
+          "hex": "#705e4a",
+          "sampledShare": 0.120169
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-foot-back",
+      "pigments": [
+        {
+          "hex": "#725f4c",
+          "sampledShare": 0.076501
+        },
+        {
+          "hex": "#a0896f",
+          "sampledShare": 0.206211
+        },
+        {
+          "hex": "#53473b",
+          "sampledShare": 0.047499
+        },
+        {
+          "hex": "#737573",
+          "sampledShare": 0.004796
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-foot-front",
+      "pigments": [
+        {
+          "hex": "#715e4b",
+          "sampledShare": 0.065271
+        },
+        {
+          "hex": "#52473c",
+          "sampledShare": 0.055914
+        },
+        {
+          "hex": "#17120f",
+          "sampledShare": 0.016262
+        },
+        {
+          "hex": "#7b7b76",
+          "sampledShare": 0.003119
+        },
+        {
+          "hex": "#615f5b",
+          "sampledShare": 0.005569
+        },
+        {
+          "hex": "#998879",
+          "sampledShare": 0.004455
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-shoulder-back",
+      "pigments": [
+        {
+          "hex": "#a9a5a2",
+          "sampledShare": 0.10894
+        },
+        {
+          "hex": "#7a7572",
+          "sampledShare": 0.016578
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-shoulder-front",
+      "pigments": [
+        {
+          "hex": "#4b4948",
+          "sampledShare": 0.095432
+        },
+        {
+          "hex": "#d6d2d0",
+          "sampledShare": 0.025091
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-gauntlet-back",
+      "pigments": [
+        {
+          "hex": "#918c88",
+          "sampledShare": 0.058833
+        },
+        {
+          "hex": "#625e5b",
+          "sampledShare": 0.062439
+        },
+        {
+          "hex": "#242422",
+          "sampledShare": 0.024746
+        },
+        {
+          "hex": "#eeede9",
+          "sampledShare": 0.009833
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-gauntlet-front",
+      "pigments": [
+        {
+          "hex": "#c80408",
+          "sampledShare": 0.03294
+        },
+        {
+          "hex": "#6f0202",
+          "sampledShare": 0.019338
+        },
+        {
+          "hex": "#960505",
+          "sampledShare": 0.025402
+        },
+        {
+          "hex": "#4b0706",
+          "sampledShare": 0.013438
+        },
+        {
+          "hex": "#e90606",
+          "sampledShare": 0.015896
+        },
+        {
+          "hex": "#f84841",
+          "sampledShare": 0.003114
+        },
+        {
+          "hex": "#2a0705",
+          "sampledShare": 0.006883
+        },
+        {
+          "hex": "#ba1516",
+          "sampledShare": 0.003278
+        },
+        {
+          "hex": "#747470",
+          "sampledShare": 0.006391
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-hip-clothing",
+      "pigments": [
+        {
+          "hex": "#a28b54",
+          "sampledShare": 0.001474
+        },
+        {
+          "hex": "#383836",
+          "sampledShare": 0.030636
+        },
+        {
+          "hex": "#8f8d8c",
+          "sampledShare": 0.002703
+        },
+        {
+          "hex": "#47371f",
+          "sampledShare": 0.001638
+        },
+        {
+          "hex": "#aca8a6",
+          "sampledShare": 0.006307
+        },
+        {
+          "hex": "#747370",
+          "sampledShare": 0.002867
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-knee-back",
+      "pigments": [
+        {
+          "hex": "#645e5a",
+          "sampledShare": 0.040297
+        },
+        {
+          "hex": "#393736",
+          "sampledShare": 0.047389
+        },
+        {
+          "hex": "#938c87",
+          "sampledShare": 0.007737
+        },
+        {
+          "hex": "#efefec",
+          "sampledShare": 0.008704
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-knee-front",
+      "pigments": [
+        {
+          "hex": "#4c4947",
+          "sampledShare": 0.098323
+        },
+        {
+          "hex": "#78746f",
+          "sampledShare": 0.016113
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-greave-back",
+      "pigments": [
+        {
+          "hex": "#918c88",
+          "sampledShare": 0.016516
+        },
+        {
+          "hex": "#635f5c",
+          "sampledShare": 0.03919
+        },
+        {
+          "hex": "#bdb9b6",
+          "sampledShare": 0.009238
+        },
+        {
+          "hex": "#fffffe",
+          "sampledShare": 0.0014
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-greave-front",
+      "pigments": [
+        {
+          "hex": "#918c89",
+          "sampledShare": 0.020323
+        },
+        {
+          "hex": "#625e5b",
+          "sampledShare": 0.044421
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-foot-armor-back",
+      "pigments": [
+        {
+          "hex": "#8f8b88",
+          "sampledShare": 0.024749
+        },
+        {
+          "hex": "#635f5d",
+          "sampledShare": 0.051112
+        },
+        {
+          "hex": "#bfbdbc",
+          "sampledShare": 0.0217
+        }
+      ]
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "part-observations-bone-crown-foot-armor-front",
+      "pigments": [
+        {
+          "hex": "#908b88",
+          "sampledShare": 0.026082
+        },
+        {
+          "hex": "#635f5d",
+          "sampledShare": 0.055606
         }
       ]
     }

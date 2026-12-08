@@ -1,6 +1,6 @@
 import { ADDITIONAL_HISTORICAL_FILM_FATES_V20 } from './additionalCanonicalHeroesV20';
 import type { SaveGame } from "../types";
-import { inspectSpaceRoutesV159, type SpaceRoutesStateV159 } from "./spaceRoutesV159";
+import { inspectSpaceRoutesV159 } from "./spaceRoutesV159";
 
 /**
  * Proposed calendar for the fan-game's main branch, NOT a claim that the

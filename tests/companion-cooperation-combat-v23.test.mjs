@@ -188,7 +188,14 @@ test("V23 real battlefield strike receives bounded mastery and preserves existin
   const player={x:390,y:open.floorY-112,width:64,height:112,facing:1,grounded:true};
   const enemy={id:"assailant",x:370,y:open.floorY-112,width:64,height:112,active:true,alive:true,boss:false,
     pendingAttackId:"attack-1",pendingAttackTargetId:"hunter"};
-  const base=hunt.stepHuntCompanions(state,{delta:0,elapsed:1,world:open,player,enemies:[enemy],extracting:false});
+  const guarded={delta:0,elapsed:1,world:open,player,enemies:[enemy],extracting:false};
+  assert.equal(hunt.evaluateCompanionMeleeV27(state,cadet,guarded).reason,"player-in-lane",
+    "the historical fixture overlaps the protected player's melee corridor");
+  assert.deepEqual(hunt.stepHuntCompanions(state,guarded),[],"mastery never authorizes striking through the hunter");
+  player.x=500;
+  assert.equal(hunt.evaluateCompanionMeleeV27(state,cadet,guarded).reason,"ready",
+    "the damage comparison requires a physically clear strike");
+  const base=hunt.stepHuntCompanions(state,guarded);
   const ordinary=base.find(s=>s.memberId===ID);
   assert.ok(ordinary,"verified hostile must provoke normal squad defense");
   cadet.attackCooldown=0;
@@ -210,11 +217,12 @@ test("V23 game client, HuntCanvas and quarters all wire into the real simulation
   const canvas=readFileSync(new URL("../app/game/HuntCanvas.tsx",import.meta.url),"utf8");
   const step=readFileSync(new URL("../app/game/systems/huntInsertion.ts",import.meta.url),"utf8");
   const panel=readFileSync(new URL("../app/game/CompanionResidencePanel.tsx",import.meta.url),"utf8");
-  assert.match(game,/loyaltyMasteryV23=\{companionCooperationForHuntV23/);
-  assert.match(canvas,/frozenCooperationMasteryV23/);
+  assert.match(game,/loyaltyCombatV26=\{verifiedLoyaltyCombatForHuntV26\(/);
+  assert.match(canvas,/const \[frozenLoyaltyMasteryV26\] = useState\(/);
   assert.match(canvas,/cooperationDamageBonusV23/);
-  assert.match(step,/attack\.damage \+ loyaltyBonus \+ masteryBonus/);
-  assert.match(panel,/data-companion-mastery-v23/);
+  assert.match(step,/const combined=combineCompanionCombatBonusesV251\(\{/);
+  assert.match(step,/damage: attack\.damage \+ combined\.total/);
+  assert.match(panel,/data-companion-loyalty-mastery-v26/);
   assert.doesNotMatch(step,/COOPERATION_MASTERIES_V23\s*=\s*\[/,
     "combat uses lightweight shared caps, not another tier definition");
 });

@@ -47,6 +47,26 @@ function verifyBytes(bytes, pin, label) {
   assert.equal(gitBlob(bytes), pin.gitBlob, label + " Git blob changed");
 }
 
+/** The frozen historical runtime inventory omits twelve recordings which its
+ * audio manifest already names. A clean sparse checkout must mount the complete
+ * pinned recording set before attempting to reproduce that manifest. */
+export function runtimeAudioRecordingPins20261208(currentBytes) {
+  verifyBytes(currentBytes, RUNTIME_AUDIO_GENERATION_20261208.current, "Generated current audio manifest");
+  const pins = new Map();
+  for (const entry of JSON.parse(currentBytes).entries) for (const source of entry.sources) {
+    assert.ok(source.url.startsWith("/audio/"), "Audio recording must use a local public URL");
+    const url = new URL(source.url, "https://local.invalid");
+    const file = "public" + decodeURIComponent(url.pathname);
+    assert.ok(/^[A-Za-z0-9._/-]+$/.test(file) && file.split("/").every(part => part && part !== "." && part !== ".."), "Unsafe audio recording path");
+    assert.ok(Number.isSafeInteger(source.bytes) && source.bytes > 0 && /^[a-f0-9]{64}$/.test(source.sha256), "Invalid audio recording pin");
+    assert.equal(url.searchParams.get("v"), source.sha256.slice(0, 16), "Audio URL must retain its content version");
+    assert.ok(!pins.has(file), "Duplicate audio recording path");
+    pins.set(file, { path: file, bytes: source.bytes, sha256: source.sha256 });
+  }
+  assert.equal(pins.size, 38, "All original recordings are required by the pinned producer");
+  return [...pins.values()].sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0);
+}
+
 export async function verifyRuntimeAudioGeneration20261208({
   historicalPin, historicalBytes, previousBytes, currentBytes, headGitBlob,
   scriptBytes, soundBytes, audioRoot,

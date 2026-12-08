@@ -1,5 +1,5 @@
 import { ADDITIONAL_MEMORIAL_HEIRS_V20 } from './additionalCanonicalHeroesV20';
-import type { HunterAppearance, Loadout, MissionId, RankId, SaveGame } from "../types";
+import type { HunterAppearance, Loadout, RankId, SaveGame } from "../types";
 import { rankIndexV166 } from "./honorProgressionV166";
 import { galacticChronologyV1, historicalFilmFateForSourceV1, HISTORICAL_AVP_EVENT_YEAR_V1 } from './galacticChronologyV1';
 

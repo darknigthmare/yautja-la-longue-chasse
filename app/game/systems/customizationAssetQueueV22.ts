@@ -1,4 +1,5 @@
 import { KNOWN_HUNTER_MODULAR_ART_V1 } from "./knownYoungBloodModularArtV1";
+import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1 } from "./knownYoungBloodCompanionsV1";
 import { ACOLYTE_PROFILES_V1 } from "./acolyteProfilesV1";
 import { RARE_HUNT_COMPANIONS_V1 } from "./rareHuntCompanionsV1";
 import { HOUND_CATALOGUE_V147 } from "./houndKennelV147";
@@ -77,6 +78,8 @@ function idFor(...parts: readonly string[]): string {
 
 export function customizationAssetQueueV22(): readonly CustomizationArtTaskV22[] {
   const jobs: CustomizationArtTaskV22[] = [];
+  const memorials = KNOWN_YOUNG_BLOOD_COMPANIONS_V1.filter(actor => actor.sourceStatus.startsWith("original-memorial"));
+  const modularActors = new Set<string>(KNOWN_HUNTER_MODULAR_ART_V1.map(actor => actor.actorId));
   const seen = new Set<string>();
   const add = (
     kind: CustomizationArtKindV22, ownerId: string, ownerName: string,
@@ -96,9 +99,13 @@ export function customizationAssetQueueV22(): readonly CustomizationArtTaskV22[]
   // Each known source actor gets a unique look, matching its own film/game.
   // Source characters and memorial heirs must NEVER share a new ownership ID.
   for (const actor of KNOWN_HUNTER_MODULAR_ART_V1) {
-    const source = actor.source;
+    const memorial = memorials.find(profile => profile.id === actor.actorId);
+    const ownerName = memorial?.name ?? actor.actorId;
+    const source = memorial ? "Original memorial character / knownYoungBloodCompanionsV1; historical reference: " + memorial.sourceCharacter : actor.source;
+    if (memorial) add("companion", actor.actorId, ownerName, "identity", "P0", "source-review",
+      "Approve the original successor's own design and modular requirements", "reference", source);
     for (const morph of CUSTOMIZATION_MORPHS_V22) {
-      add("companion", actor.actorId, actor.actorId, "rig", "P0",
+      add("companion", actor.actorId, ownerName, "rig", "P0",
         "technical-review", "Actor-specific anchors / anatomy: " + morph,
         morph, source);
     }
@@ -107,7 +114,7 @@ export function customizationAssetQueueV22(): readonly CustomizationArtTaskV22[]
         const ready = Boolean(part.sourceAssetPath && part.sourceScale &&
           part.sourcePerspective && typeof part.pivotX === "number" && Number.isFinite(part.pivotX) &&
           typeof part.pivotY === "number" && Number.isFinite(part.pivotY) && part.frameCount > 0);
-        add("companion", actor.actorId, actor.actorId, "piece", "P0",
+        add("companion", actor.actorId, ownerName, "piece", "P0",
           ready ? "technical-review" : "sprite-production",
           "Separate part: " + part.id + " / attach " + part.attachment, view, source,
           part.sourceAssetPath);
@@ -115,15 +122,16 @@ export function customizationAssetQueueV22(): readonly CustomizationArtTaskV22[]
     }
     for (const action of actor.actions)
       for (const view of CUSTOMIZATION_VIEWS_V22)
-        add("companion", actor.actorId, actor.actorId, "animation", "P0",
+        add("companion", actor.actorId, ownerName, "animation", "P0",
           "sprite-production", "Action: " + action, view, source);
-    add("companion", actor.actorId, actor.actorId, "integration", "P0",
+    add("companion", actor.actorId, ownerName, "integration", "P0",
       "technical-review", "Game hitboxes, pivots, body scale and gameplay proof",
       "in-game", source);
   }
 
-  // The two cadets and the rare original allies have existing playable rigs
-  // but no uniquely certified part packs. Don't duplicate the historical cast.
+  // Original successors have their own identity and design work; the source
+  // actor's modular blueprint cannot certify a memorial character's body/kit.
+  // All these actors already exist. This backlog does not recruit or grant one.
   const originals = [
     ...ACOLYTE_PROFILES_V1.map(actor => ({
       kind: "acolyte" as const, id: actor.id, name: actor.name,
@@ -132,6 +140,10 @@ export function customizationAssetQueueV22(): readonly CustomizationArtTaskV22[]
     ...RARE_HUNT_COMPANIONS_V1.map(actor => ({
       kind: "companion" as const, id: actor.id, name: actor.name,
       source: "Original character / rareHuntCompanionsV1",
+    })),
+    ...memorials.filter(actor => !modularActors.has(actor.id)).map(actor => ({
+      kind: "companion" as const, id: actor.id, name: actor.name,
+      source: "Original memorial character / knownYoungBloodCompanionsV1; historical reference: " + actor.sourceCharacter,
     })),
   ];
   for (const actor of originals) {

@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [main, fix/cinematic-spatial-audit-20261105]
     paths:
+      - 'scripts/materialize-dlc-build-inputs.mjs'
+      - 'tests/dlc-build-inputs.test.mjs'
+      - 'app/game/data/archiveDlcCatalogue.json'
       - 'app/game/PlanetArrivalCinematic*'
       - 'app/game/systems/planetArrival*.ts'
       - 'app/game/systems/planetInsertion.ts'
@@ -164,6 +167,10 @@ jobs:
           node node_modules/eslint/bin/eslint.js --max-warnings=0 app/game/PlanetArrivalCinematic.tsx app/game/InsertionPlanPanel.tsx app/game/systems/planetArrival*.ts app/game/systems/planetInsertion.ts app/game/systems/shipInsertionEnergy.ts app/game/systems/huntInsertion.ts scripts/qa-planet-arrival-spatial.mjs tests/planet-arrival*.test.mjs tests/planet-insertion.test.mjs tests/ship-insertion-energy.test.mjs tests/hunt-insertion.test.mjs
       - name: Geometry, timeline and audio regressions
         run: node --experimental-strip-types --test --test-concurrency=1 tests/planet-arrival*.test.mjs tests/planet-insertion.test.mjs tests/ship-insertion-energy.test.mjs tests/hunt-insertion.test.mjs
+      - name: Materialize the current local DLC producer inputs
+        run: |
+          node --test tests/dlc-build-inputs.test.mjs
+          node scripts/materialize-dlc-build-inputs.mjs
       - name: Build the production application used by the native route
         shell: bash
         run: |

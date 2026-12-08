@@ -30,9 +30,9 @@ const built = await build({ stdin: { contents: `
     decodeOutfitShareCodeV146 } from "./app/game/systems/hunterCustomizationV146.ts";
 `, resolveDir: root, loader: "ts" }, bundle: true, write: false, format: "cjs", platform: "node",
   target: "es2022", packages: "external", logLevel: "silent" });
-const module = { exports: {} };
-new Function("require", "module", "exports", built.outputFiles[0].text)(createRequire(import.meta.url), module, module.exports);
-const m = module.exports;
+const loaded = { exports: {} };
+new Function("require", "module", "exports", built.outputFiles[0].text)(createRequire(import.meta.url), loaded, loaded.exports);
+const m = loaded.exports;
 const hex = /^#[0-9a-f]{6}$/;
 const sha = data => createHash("sha256").update(data).digest("hex");
 const wholePalette = m.HUNTER_COLOR_PALETTES.find(p => m.HUNTER_COLOR_CHANNELS.every(c => p.channels[c]));
@@ -82,7 +82,8 @@ const fixture = () => ({ ...structuredClone(m.DEFAULT_HUNTER_APPEARANCE), preset
 });
 
 function identityAndLight(appearance) {
-  const { presetId: _preset, chromaticsV113, piecesV146, userVariant, assembliesV188, ...identity } = appearance;
+  const { chromaticsV113, piecesV146, userVariant, assembliesV188, ...identity } = appearance;
+  delete identity.presetId;
   const chromatics = { ...chromaticsV113 };
   for (const field of colorFields) delete chromatics[field];
   const assembly = structuredClone(assembliesV188);
@@ -95,7 +96,8 @@ function identityAndLight(appearance) {
   for (const part of assembly?.maskAttachments ?? []) delete part.color;
   if (assembly?.belt) { delete assembly.belt.colors; for (const item of assembly.belt.items) delete item.color; }
   if (assembly) delete assembly.dreadColors;
-  const { slotColors: _local, ...selection } = userVariant ?? {};
+  const selection = { ...userVariant };
+  delete selection.slotColors;
   return { identity, chromatics, selection, assembly,
     pieceLightsAndFinishes: Object.fromEntries(Object.entries(piecesV146 ?? {})
       .filter(([, p]) => p.light || p.finish).map(([id, p]) => [id, { light: p.light, finish: p.finish }])) };
@@ -116,6 +118,36 @@ test("every current source character and accessory collection contributes its ow
       assert.ok(palette.channels.skin, "a whole character has skin pigments: " + owner.id);
       assert.ok(m.hunterPaletteReferences(palette).some(ref => ref.variantId === owner.id));
     }
+  }
+});
+
+test("new observation palettes keep their three native identities and unvalidated source provenance without replacing historical notices", () => {
+  const registry = json("app/game/data/yautjaColorSources.json");
+  for (const prior of registry.records.filter(record => record.variantId)) {
+    assert.deepEqual(m.HUNTER_COLOR_REFERENCES.find(record => record.id === prior.id), prior, prior.id);
+  }
+  for (const id of ["observations-spiked-tail", "observations-hornhead", "observations-bone-crown"]) {
+    const owner = users.variants.find(variant => variant.id === id);
+    assert.ok(owner, id);
+    const references = m.hunterPaletteReferences(m.hunterColorPalette("user-" + id)).filter(reference => reference.variantId === id);
+    assert.equal(references.length, 1, id);
+    const reference = references[0];
+    assert.equal(reference.id, "user-palette-" + id);
+    assert.equal(reference.name, owner.name);
+    assert.equal(reference.sourceId, "user-" + owner.referenceId);
+    assert.equal(reference.sourceUrl, owner.referenceSrc);
+    assert.ok(read("public" + reference.sourceUrl).byteLength > 0, id + " reference file is delivered");
+    assert.equal(reference.sourceKind, "user-reference");
+    assert.equal(reference.evidence, "authored-asset-not-certified");
+    assert.equal(reference.notes, owner.fidelityNote);
+    assert.deepEqual(reference.assetRefs, [{ materialId: "user-full-" + id, path: owner.fullBodySrc,
+      status: "generated-unvalidated", officialPixels: false, sourceAssetId: id }]);
+    assert.ok(read("public" + owner.fullBodySrc).byteLength > 0, id + " native body file is delivered");
+    const documentedSources = m.HUNTER_COLOR_SOURCE_RECORDS.filter(source => source.id === reference.sourceId);
+    assert.equal(documentedSources.length, 1);
+    assert.equal(documentedSources[0].url, owner.referenceSrc);
+    assert.equal(documentedSources[0].kind, "user-reference");
+    assert.equal(documentedSources[0].checkedOn, null);
   }
 });
 

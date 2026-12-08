@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "method": "opaque-pixel-weighted-clusters-v2",
-  "sourceCatalogueSha256": "954d0ac943618f33c81fe61eaad1b42d900634aab004ff79d3df19280e9db302",
-  "palettes": 320,
+  "sourceCatalogueSha256": "bbd505ab56997ee7db7d476b8592672af86026f93f206ade3b39c26651ea6442",
+  "palettes": 323,
   "byOrigin": {
-    "user-reference": 87,
+    "user-reference": 90,
     "phg": 233
   },
-  "sampleCount": 724,
+  "sampleCount": 742,
   "archives": [
     {
       "name": "YAUTJA_PHG_ARMURES_01_SUR_03.zip",
@@ -2853,6 +2853,114 @@
       "sampleId": "belt",
       "path": "/assets/user-variants/series03-green-axe-warrior/belt.png",
       "sha256": "d881295a8cced50e1fd678d39f84ecdceadff774169ea5145d0b4edc97eeab8c"
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/observations-spiked-tail/upper-arm-front.png",
+      "sha256": "fb6dd24df4f1bffa068ad474d0a0250a6508068c766ac47d2df69a822a2c484c"
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/observations-spiked-tail/mask.png",
+      "sha256": "899b115b4505829051afe76834d6f5f5646f2e94759976da2fd556261a017e05"
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/observations-spiked-tail/chest.png",
+      "sha256": "970e7fb9a42330a94ca65125e85674d2a4e0d558aafe37c0df951721a6c84f71"
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/observations-spiked-tail/backpack.png",
+      "sha256": "54ff491c77e3fbdc6045c111c198b811bb583d35a1ad5275dcca1bc10f418369"
+    },
+    {
+      "paletteId": "user-observations-spiked-tail",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/observations-spiked-tail/belt.png",
+      "sha256": "036a1a3e82a4be7d858c0ad39f58dbbc40dc1bec7213fc42ac7cf6e12b94c377"
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/observations-hornhead/upper-arm-front.png",
+      "sha256": "91c3cc2cafa71f870eb8b6328155bf722f4f5686140b8c55ec749ca18a633af8"
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/observations-hornhead/dreads.png",
+      "sha256": "97586255580ee8034b38615ac5a5de65e28693e2a54fd3b581b7c9e35eb53ee1"
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/observations-hornhead/mask.png",
+      "sha256": "8c8123623e020395d2bdae92757dfdbf493ad642d6778ac478f4982738bb9d61"
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/observations-hornhead/chest.png",
+      "sha256": "c7491297c3e1da094bf55fcaf27aa9bad9431ce3c8b91bacabab05fbafe0a5d8"
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "backpack",
+      "path": "/assets/user-variants/observations-hornhead/backpack.png",
+      "sha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8"
+    },
+    {
+      "paletteId": "user-observations-hornhead",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/observations-hornhead/belt.png",
+      "sha256": "e12620101ed549b9b0a6e4c621692cf016bb8ab8a2b842400a52858a047f5256"
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "upper-arm-front",
+      "path": "/assets/user-variants/observations-bone-crown/upper-arm-front.png",
+      "sha256": "f173512d74b5c771c7a159102466fb96bea92440e55c4d25f54b99e8e913f7a4"
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "dreads",
+      "path": "/assets/user-variants/observations-bone-crown/dreads.png",
+      "sha256": "c609961a3467d995a5650dbeb6a8d4e5e2e1333e362caa1746b8eaefe664a49d"
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "mask",
+      "path": "/assets/user-variants/observations-bone-crown/mask.png",
+      "sha256": "f9eaa4a3f280611163266990cb1a155fef2215a67d4f637e6cfa8bb4aa1c1d27"
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "chest",
+      "path": "/assets/user-variants/observations-bone-crown/chest.png",
+      "sha256": "49f2a6a41bdc6397e5756c2da9e5517a0aef3d031b0271332b78db46557bada5"
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "loincloth",
+      "path": "/assets/user-variants/observations-bone-crown/loincloth.png",
+      "sha256": "b64f0cba0eb4fb937bc2ea684faf73590f497e58b31445ac2a8170aa4ddd0eaf"
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "belt",
+      "path": "/assets/user-variants/observations-bone-crown/belt.png",
+      "sha256": "0da6e2499941b79b5ed1f5f49921f1e085af492698cf35103f9578b490a95ff5"
+    },
+    {
+      "paletteId": "user-observations-bone-crown",
+      "sampleId": "trophies",
+      "path": "/assets/user-variants/observations-bone-crown/trophies.png",
+      "sha256": "61e492ae6ebdbe5aa792466064ec8c5dc38caac4dd5b99ff3c3da41f84fd523c"
     },
     {
       "paletteId": "user-series02-masks",

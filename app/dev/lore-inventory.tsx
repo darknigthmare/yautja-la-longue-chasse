@@ -71,8 +71,8 @@ export default function LoreCoverageInventoryV5() {
         <details className={styles.statDetails} data-dev-modular-weapon-art-v9>
           <summary>Production des armes, masques et pièces modulaires · {KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1.assemblies} ensembles,
             {" "}{KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1.pieces} pièces à réaliser</summary>
-          <p>Les fiches définissent la décomposition visuelle attendue des armes d'Exalted, de Dark et des trois chasseurs d'AVP 2004.
-            Les images, les pivots et les perspectives ne sont PAS encore vérifiés en 1:1. Aucun modèle 3D, sprite, animation ou objet de jeu n'est généré ici.</p>
+          <p>Les fiches définissent la décomposition visuelle attendue des armes d&apos;Exalted, de Dark et des trois chasseurs d&apos;AVP 2004.
+            Les images, les pivots et les perspectives ne sont PAS encore vérifiés en 1:1. Aucun modèle 3D, sprite, animation ou objet de jeu n&apos;est généré ici.</p>
           <div className={styles.archetypes}>
             {KNOWN_HUNTER_MODULAR_ART_V1.map(assembly=><article key={assembly.id} data-weapon-art-blueprint={assembly.id}>
               <strong>{assembly.source}</strong>
@@ -80,7 +80,7 @@ export default function LoreCoverageInventoryV5() {
               <p>{assembly.parts.length} pièces indépendantes, {assembly.requiredViews.length} vues,
                 {" "}{assembly.actions.length} clips prévus, gabarits à contrôler séparément.</p>
               <details>
-                <summary>Liste des pièces, fixations et états d'animation</summary>
+                <summary>Liste des pièces, fixations et états d&apos;animation</summary>
                 <ul>{assembly.parts.map(part=><li key={part.id}>
                   {part.id} — {part.attachment} — {part.purpose}
                   <small> · {part.status} · pivot non calibré, aucun atlas validé</small>
@@ -95,9 +95,9 @@ export default function LoreCoverageInventoryV5() {
             {" "}{HERO_COVERAGE_SUMMARY_V20.addedIndependentHeirs} héritiers originaux ajoutés</summary>
           <p>Films, histoires animées, jeux, comics et figurines restent des continuités séparées.
             Un rôle Enforcer ou une apparence NECA ne devient pas automatiquement un nouvel individu.
-            La date d'édition d'un film/jeu n'est pas forcément l'année de son histoire :
+            La date d&apos;édition d&apos;un film/jeu n&apos;est pas forcément l&apos;année de son histoire :
             Wolf meurt en 2004 malgré un film sorti en 2007 ; Prey est en 1719, Killer of Killers
-            comprend 841, 1609 et 1942, Badlands n'a pas d'année exacte attestée.</p>
+            comprend 841, 1609 et 1942, Badlands n&apos;a pas d&apos;année exacte attestée.</p>
           <div className={styles.archetypes}>{ALL_HEROES_SOURCE_COVERAGE_V20.map(item=><article key={item.presetId}
             data-dev-hero-coverage={item.presetId}>
             <strong>{item.character}</strong>
@@ -105,17 +105,17 @@ export default function LoreCoverageInventoryV5() {
             <small>État : {item.fate} · intégration : {item.plan} · source catalogue {item.rosterId??"non vérifiée"}</small>
             <p>{item.notes}</p>
             {item.successorId&&<p>Successeur lié/proposé : {item.successorId}.
-              Les IDs `design-only` n'ont pas encore de contrat jouable, et aucun lien de sang officiel n'est affirmé.</p>}
+              Les IDs `design-only` n&apos;ont pas encore de contrat jouable, et aucun lien de sang officiel n&apos;est affirmé.</p>}
           </article>)}</div>
         </details>
         <details className={styles.statDetails} data-dev-extra-hero-presets-v20>
           <summary>Réconciliation complète · {HERO_PRESET_RECONCILIATION_V20.visualPresets} presets Yautja,
-            {" "}{HERO_PRESET_RECONCILIATION_V20.sourceRows} lignes d'inventaire documentées,
+            {" "}{HERO_PRESET_RECONCILIATION_V20.sourceRows} lignes d&apos;inventaire documentées,
             {" "}{ADDITIONAL_SOURCE_PRESET_AUDIT_V20.length} profils complémentaires</summary>
           <p>Les images existantes de Boar, Shaman, Borg, Snake, Warrior, Guardian, Scout, Stalker,
             les gardes de temple, Bull, Bonegrill et les héros de jeux/comics
             ne prouvent pas automatiquement une identité recrutée, un décès, une parenté ou une année de film.
-            Aucun nouveau sprite 1:1, personnage ou héritier n'a été validé par cette réconciliation.</p>
+            Aucun nouveau sprite 1:1, personnage ou héritier n&apos;a été validé par cette réconciliation.</p>
           <p>Presets visuels non rapprochés :
             {HERO_PRESET_RECONCILIATION_V20.visualPresetsUnmapped.length
               ? HERO_PRESET_RECONCILIATION_V20.visualPresetsUnmapped.join(", ")
@@ -135,7 +135,7 @@ export default function LoreCoverageInventoryV5() {
             les nouveaux porteurs de mémoire sont des personnages distincts. Les Super Predators et Upgrade
             sont des antagonistes accessibles seulement par trêve alternative Bad Blood.
             Exalted et Dark sont des invités de branches alternatives. Aucun nouveau sprite 1:1 ni arme signature
-            n'est automatiquement produit par ces fiches.</p>
+            n&apos;est automatiquement produit par ces fiches.</p>
           <div className={styles.archetypes}>
             {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(candidate=><article key={candidate.id} data-dev-acolyte-known={candidate.id}>
               <strong>{candidate.name}</strong>
@@ -219,7 +219,7 @@ export default function LoreCoverageInventoryV5() {
               <div className={styles.balance} data-lore-balance={e.id}>
                 <span>Tier {e.balancing.tier} · {e.balancing.rarity}</span>
                 <strong>Niveau conseillé {e.balancing.recommendedLevel}/{e.balancing.targetCap}</strong>
-                <small>Barème de conception uniquement · pas d'XP ni bonus de puissance accordés</small>
+                <small>Barème de conception uniquement · pas d&apos;XP ni bonus de puissance accordés</small>
               </div>
               <p>{e.notes}</p>
               <div className={styles.pills} aria-label="Rattachement au dépôt">
@@ -241,7 +241,7 @@ export default function LoreCoverageInventoryV5() {
               </dl>
               <details className={styles.statDetails} data-lore-stat-panel={e.id}>
                 <summary>Fiche complète des statistiques et paramètres · {loreCandidateStatsV5(e).length} champs</summary>
-                <p>Les valeurs non développées restent indéfinies ; les indices d'un véhicule déjà catalogué sont seulement des références source, jamais des attributs de la nouvelle recrue.</p>
+                <p>Les valeurs non développées restent indéfinies ; les indices d&apos;un véhicule déjà catalogué sont seulement des références source, jamais des attributs de la nouvelle recrue.</p>
                 <dl className={styles.statGrid}>
                   {loreCandidateStatsV5(e).map(field=><div key={field.id} data-lore-stat={field.id}>
                     <dt>{field.label}</dt>
@@ -254,7 +254,7 @@ export default function LoreCoverageInventoryV5() {
               <details className={styles.production}>
                 <summary>Art, rig et validations encore nécessaires</summary>
                 <p>{e.assetGap}</p>
-                <p>En attente d'une source visuelle examinée, de pivots, de vrais assets runtime et d'une QA 1:1. L'index n'en crée aucun.</p>
+                <p>En attente d&apos;une source visuelle examinée, de pivots, de vrais assets runtime et d&apos;une QA 1:1. L&apos;index n&apos;en crée aucun.</p>
               </details>
               {e.link && <a className={styles.reference} href={e.link} rel="noreferrer noopener" target="_blank">
                 Voir la référence indiquée

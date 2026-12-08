@@ -189,7 +189,10 @@ test('22 classes of gameplay are not 22 new races, weapons, purchases or automat
     assert.ok(item.unlockProposal.gate && item.sourceFiles.length);
     assert.ok(item.statsFocus.length>=2 && item.weaknesses.length>=1);
     if(item.faction==='enforcer') assert.ok(/mandat|judiciaire/i.test(item.unlockProposal.gate));
-    if(item.faction==='bad-blood') assert.ok(/renégat|rupture|réseau/i.test(item.unlockProposal.gate));
+    if(item.faction==='bad-blood') {
+      assert.equal(item.unlockProposal.method,'faction');
+      assert.ok(/renégat|rupture|réseau|pacte clandestin/i.test(item.unlockProposal.gate));
+    }
   }
   const dev=readFileSync(new URL('../app/dev/lore-inventory.tsx',import.meta.url),'utf8');
   assert.match(dev,/data-dev-lore-archetypes-v5/);
@@ -197,4 +200,6 @@ test('22 classes of gameplay are not 22 new races, weapons, purchases or automat
   assert.ok(roster.some(item=>item.id==='hound-master'));
   assert.ok(roster.some(item=>item.id==='enforcer-tracker'));
   assert.ok(roster.some(item=>item.id==='clan-scout-pilot'));
+  assert.match(roster.find(item=>item.id==='bad-blood-hunter').unlockProposal.gate,/distinct d’un exil non coupable/,
+    'An exile without guilt must not automatically qualify a Bad Blood faction pact');
 });

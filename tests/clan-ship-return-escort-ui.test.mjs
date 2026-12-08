@@ -10,6 +10,11 @@ import { qa, escort, motion, docking, saves, clone, fixture, started, medicalApp
 // Hydration, movement inputs and pixels are covered by the separate browser recipe.
 const Scene = qa.load('app/game/ClanShipReturnEscortScene.tsx');
 const { tribunalAccessV147, tribunalClanShipDepartureV147 } = qa.load('app/game/systems/honorTribunalV147.ts');
+const { confirmedMainlineYearV1 } = qa.load('app/game/systems/galacticChronologyV1.ts');
+const { currentSpaceRescueRecoveryR1EH } = qa.load('app/game/systems/spaceRescueRecoveryPresenceR1EH.ts');
+const { activeSpaceRescuePresenceR1EF } = qa.load('app/game/systems/spaceRescuePresenceR1EF.ts');
+const { spaceRescuePlayerPresenceR1EE } = qa.load('app/game/systems/spaceRescuePresenceR1EE.ts');
+const { spaceRescueClanVisitRefusalR1E } = qa.load('app/game/systems/spaceRescueContinuityR1E.ts');
 const count = (html, attr, value) => html.split(`${attr}="${value}"`).length - 1;
 const button = (html, key) => [...html.matchAll(/<button\b[^>]*>/g)].map(x => x[0]).find(tag => tag.includes(`data-return-escort-command="${key}"`));
 function controls(save, position, extra = {}) {
@@ -81,9 +86,10 @@ const source = fs.readFileSync('app/game/GameClient.tsx', 'utf8');
 const ast = ts.createSourceFile('GameClient.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
 function callback(name, environment) {
   let declaration;
-  const visit = node => { if (ts.isVariableDeclaration(node) && node.name.getText(ast) === name) declaration = node; else ts.forEachChild(node, visit); };
+  const visit = node => { if ((ts.isVariableDeclaration(node) || ts.isFunctionDeclaration(node)) && node.name?.getText(ast) === name) declaration = node; else ts.forEachChild(node, visit); };
   visit(ast); assert.ok(declaration, `actual ${name} callback exists`);
-  const code = ts.transpileModule(`const handler = ${declaration.initializer.arguments[0].getText(ast)}; return handler;`,
+  const expression = ts.isFunctionDeclaration(declaration) ? declaration.getText(ast) : declaration.initializer.arguments[0].getText(ast);
+  const code = ts.transpileModule(`const handler = ${expression}; return handler;`,
     { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None } }).outputText;
   // The ordinary application uses one realm. Keep the genuine plain-object
   // validators in that same realm instead of weakening them for a VM fixture.
@@ -106,6 +112,10 @@ function client(initial) {
     activeHuntSessionRef: { current: null }, pendingTrophyCommitRef: { current: null }, pendingTerminalRunRef: { current: null },
     pendingSocialWriteRef: { current: null }, actClanShipReturnEscort: escort.actClanShipReturnEscort,
     tribunalAccessV147, tribunalClanShipDepartureV147,
+    confirmedMainlineYearV1, currentSpaceRescueRecoveryR1EH, activeSpaceRescuePresenceR1EF,
+    spaceRescuePlayerPresenceR1EE, spaceRescueClanVisitRefusalR1E,
+    clanShipInteriorRoomRoute: motion.clanShipInteriorRoomRoute,
+    rescueRecoveryOwnsSceneR1EH: callback('rescueRecoveryOwnsSceneR1EH', {}),
     isExplorationMission: () => assert.fail('no hunt is active'), explorationWriteFailure: () => assert.fail('no exploration write'),
     reconcileHuntWrite: () => assert.fail('no hunt write'),
     writeSaveWithStatus: save => saves.writeSaveWithStatus(save, disk),

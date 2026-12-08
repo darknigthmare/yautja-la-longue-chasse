@@ -4,6 +4,9 @@ on:
   pull_request:
     branches: [main]
     paths:
+      - 'scripts/materialize-dlc-build-inputs.mjs'
+      - 'tests/dlc-build-inputs.test.mjs'
+      - 'app/game/data/archiveDlcCatalogue.json'
       - 'app/dev/**'
       - 'app/game/HomeworldHub.tsx'
       - 'app/game/HomeworldRegionV68.tsx'
@@ -170,6 +173,10 @@ jobs:
           tests/clan-ship-interior.test.mjs
       - name: Install the pinned Chromium browser
         run: node node_modules/playwright-core/cli.js install --with-deps chromium
+      - name: Materialize the current local DLC producer inputs
+        run: |
+          node --test tests/dlc-build-inputs.test.mjs
+          node scripts/materialize-dlc-build-inputs.mjs
       - name: Build the actual production application
         shell: bash
         run: |

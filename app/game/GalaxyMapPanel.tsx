@@ -465,7 +465,7 @@ export default function GalaxyMapPanel({
           confirmedYear,
         }, orbitalLog.routes.trafficWatchV3)
       : [],
-    [displayedSystemId, orbitalLog?.routes.ownerCreatedAt, orbitalLog?.routes.trafficWatchV3, confirmedYear],
+    [displayedSystemId, orbitalLog, confirmedYear],
   );
   const selectedTraffic = traffic.find(contact => contact.id === selectedTrafficId) ?? null;
   const selectedTrafficReport = patrolWatch?.reports.find(report => report.id === selectedTrafficId) ?? null;

@@ -7524,6 +7524,288 @@
       ]
     },
     {
+      "id": "user-observations-spiked-tail",
+      "label": "Spiked Tail · référence utilisateur",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "referenceId": "observations-spiked-tail-ref",
+      "variantId": "observations-spiked-tail",
+      "note": "Couleurs prélevées sur les sprites du jeu. Les parties reconstruites gardent leurs réserves de fidélité.",
+      "channels": {
+        "skin": {
+          "primary": "#614543",
+          "secondary": "#24181a",
+          "accent": "#d4bdb3"
+        },
+        "biomask": {
+          "primary": "#483f32",
+          "secondary": "#221a12",
+          "accent": "#e3dfd6"
+        },
+        "armor": {
+          "primary": "#46391b",
+          "secondary": "#1f170c",
+          "accent": "#aea38c"
+        }
+      },
+      "samples": [
+        {
+          "id": "upper-arm-front",
+          "label": "Peau",
+          "channel": "skin",
+          "colors": {
+            "primary": "#614543",
+            "secondary": "#24181a",
+            "accent": "#d4bdb3"
+          }
+        },
+        {
+          "id": "mask",
+          "label": "Biomask",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#483f32",
+            "secondary": "#221a12",
+            "accent": "#e3dfd6"
+          }
+        },
+        {
+          "id": "chest",
+          "label": "Armure",
+          "channel": "armor",
+          "colors": {
+            "primary": "#46391b",
+            "secondary": "#1f170c",
+            "accent": "#aea38c"
+          }
+        },
+        {
+          "id": "backpack",
+          "label": "Appendice dorsal épineux brun",
+          "channel": "armor",
+          "colors": {
+            "primary": "#4a2812",
+            "secondary": "#271006",
+            "accent": "#dec0a6"
+          }
+        },
+        {
+          "id": "belt",
+          "label": "Ceinture et protection pelvienne olive",
+          "channel": "armor",
+          "colors": {
+            "primary": "#6d5b32",
+            "secondary": "#1c150a",
+            "accent": "#d7cdb1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "user-observations-hornhead",
+      "label": "Hornhead · Life & Death / NECA Series 18",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "referenceId": "observations-hornhead-neca-series18",
+      "variantId": "observations-hornhead",
+      "note": "Couleurs prélevées sur les sprites du jeu. Les parties reconstruites gardent leurs réserves de fidélité.",
+      "channels": {
+        "skin": {
+          "primary": "#b47958",
+          "secondary": "#351f1a",
+          "accent": "#e8bfa2"
+        },
+        "dreads": {
+          "primary": "#242222",
+          "secondary": "#0f0f0f",
+          "accent": "#82705e"
+        },
+        "biomask": {
+          "primary": "#737781",
+          "secondary": "#221f24",
+          "accent": "#d2cdd1"
+        },
+        "armor": {
+          "primary": "#5f4b44",
+          "secondary": "#352b2b",
+          "accent": "#d1cdd0"
+        }
+      },
+      "samples": [
+        {
+          "id": "upper-arm-front",
+          "label": "Peau",
+          "channel": "skin",
+          "colors": {
+            "primary": "#b47958",
+            "secondary": "#351f1a",
+            "accent": "#e8bfa2"
+          }
+        },
+        {
+          "id": "dreads",
+          "label": "Dreads",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#242222",
+            "secondary": "#0f0f0f",
+            "accent": "#82705e"
+          }
+        },
+        {
+          "id": "mask",
+          "label": "Biomask",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#737781",
+            "secondary": "#221f24",
+            "accent": "#d2cdd1"
+          }
+        },
+        {
+          "id": "chest",
+          "label": "Armure",
+          "channel": "armor",
+          "colors": {
+            "primary": "#5f4b44",
+            "secondary": "#352b2b",
+            "accent": "#d1cdd0"
+          }
+        },
+        {
+          "id": "backpack",
+          "label": "Fourreau Hornhead — asset existant",
+          "channel": "armor",
+          "colors": {
+            "primary": "#5e5b5b",
+            "secondary": "#251e1f",
+            "accent": "#e7e7e8"
+          }
+        },
+        {
+          "id": "belt",
+          "label": "Ceinture et garde du bassin Hornhead",
+          "channel": "armor",
+          "colors": {
+            "primary": "#6b676c",
+            "secondary": "#27201f",
+            "accent": "#d1cbca"
+          }
+        }
+      ]
+    },
+    {
+      "id": "user-observations-bone-crown",
+      "label": "Couronne osseuse — référence fournie",
+      "origin": "user-reference",
+      "family": "Personnages et pièces créés",
+      "evidence": "sampled-game-art",
+      "referenceId": "observations-bone-crown-ref",
+      "variantId": "observations-bone-crown",
+      "note": "Couleurs prélevées sur les sprites du jeu. Les parties reconstruites gardent leurs réserves de fidélité.",
+      "channels": {
+        "skin": {
+          "primary": "#786550",
+          "secondary": "#524436",
+          "accent": "#c5af93"
+        },
+        "dreads": {
+          "primary": "#262423",
+          "secondary": "#100f0e",
+          "accent": "#77736e"
+        },
+        "biomask": {
+          "primary": "#76624e",
+          "secondary": "#201913",
+          "accent": "#d5c0a4"
+        },
+        "armor": {
+          "primary": "#3e3d3c",
+          "secondary": "#2a2826",
+          "accent": "#cbc9c6"
+        },
+        "outfit": {
+          "primary": "#474646",
+          "secondary": "#a4a19f",
+          "accent": "#bbb8b5"
+        }
+      },
+      "samples": [
+        {
+          "id": "upper-arm-front",
+          "label": "Peau",
+          "channel": "skin",
+          "colors": {
+            "primary": "#786550",
+            "secondary": "#524436",
+            "accent": "#c5af93"
+          }
+        },
+        {
+          "id": "dreads",
+          "label": "Dreads",
+          "channel": "dreads",
+          "colors": {
+            "primary": "#262423",
+            "secondary": "#100f0e",
+            "accent": "#77736e"
+          }
+        },
+        {
+          "id": "mask",
+          "label": "Biomask",
+          "channel": "biomask",
+          "colors": {
+            "primary": "#76624e",
+            "secondary": "#201913",
+            "accent": "#d5c0a4"
+          }
+        },
+        {
+          "id": "chest",
+          "label": "Armure",
+          "channel": "armor",
+          "colors": {
+            "primary": "#3e3d3c",
+            "secondary": "#2a2826",
+            "accent": "#cbc9c6"
+          }
+        },
+        {
+          "id": "loincloth",
+          "label": "Étoffes et filets",
+          "channel": "outfit",
+          "colors": {
+            "primary": "#474646",
+            "secondary": "#a4a19f",
+            "accent": "#bbb8b5"
+          }
+        },
+        {
+          "id": "belt",
+          "label": "Sangle de ceinture",
+          "channel": "armor",
+          "colors": {
+            "primary": "#403e3d",
+            "secondary": "#2a2827",
+            "accent": "#b5afa6"
+          }
+        },
+        {
+          "id": "trophies",
+          "label": "Trois crânes dorés",
+          "channel": "armor",
+          "colors": {
+            "primary": "#91763d",
+            "secondary": "#161007",
+            "accent": "#f2e3a8"
+          }
+        }
+      ]
+    },
+    {
       "id": "user-series02-masks",
       "label": "Biomasks de la planche de références",
       "origin": "user-reference",
