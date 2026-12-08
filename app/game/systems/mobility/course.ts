@@ -12,7 +12,7 @@ export const MOBILITY_YARD = {
   mud: { x: 630, y: 430, w: 100, h: 115 },
   cargo: { x: 820, y: 130, kg: 25 },
 } as const;
-export type MobilityRoute = 'forge-delivery' | 'dunes-crossing' | 'trophy-convoy';
+export type MobilityRoute = 'forge-delivery' | 'dunes-crossing' | 'trophy-convoy' | 'wreck-recovery';
 
 export const FORGE_DELIVERY_YARD = {
   ...MOBILITY_YARD,
@@ -31,6 +31,20 @@ const DUNES_CROSSING_YARD = {
   cargo: { x: 870, y: 490, kg: 25 },
 } as const;
 
+/** This is a traversable original wilderness recovery course, not an instant
+ * loot button. A derelict assembly must be loaded after two checkpoints and
+ * physically returned to the Forge depot in the existing fixed-step physics.
+ */
+export const WRECK_RECOVERY_YARD_V22 = {
+  ...MOBILITY_YARD,
+  name:'Ravin des épaves · retour au comptoir',
+  track:'M140 490 H870 V125 H140 Z',
+  checkpoints:[{x:470,y:490},{x:870,y:490},{x:870,y:125}],
+  obstacles:[{x:330,y:235,w:325,h:150},{x:750,y:215,w:55,h:100}],
+  mud:{x:255,y:425,w:445,h:120},
+  cargo:{x:870,y:490,kg:25},
+} as const;
+
 const TROPHY_CONVOY_YARD = {
   ...MOBILITY_YARD,
   name: 'Convoi de la Salle des trophées',
@@ -43,6 +57,7 @@ const routes = {
   'forge-delivery': FORGE_DELIVERY_YARD,
   'dunes-crossing': DUNES_CROSSING_YARD,
   'trophy-convoy': TROPHY_CONVOY_YARD,
+  'wreck-recovery': WRECK_RECOVERY_YARD_V22,
 } as const;
 export const isMobilityRoute = (route: unknown): route is MobilityRoute =>
   typeof route==='string'&&Object.hasOwn(routes,route);
