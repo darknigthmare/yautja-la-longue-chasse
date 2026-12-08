@@ -62,7 +62,12 @@ export default function ConservationPanelV112({inventory,clanMarks,disabled=fals
           pour forger l'échangeur du tranchant. Ce travail original consomme {FIELD_TOOL_FORGE_V1.materialUnits}
           unités d'une même provenance, sans créer un autre outil ni ajouter de Marques.</p>
         <p>Usure : {FIELD_TOOL_FORGE_V1.baseWear} → {FIELD_TOOL_FORGE_V1.reinforcedWear} points par utilisation.
-          {ledger.reinforcedTool?" Outil déjà renforcé : remise unique conservée.":""}</p>
+          {ledger.forgedToolReceiptV1
+            ? " Renfort déjà enregistré : " + ledger.forgedToolReceiptV1.materialUnits +
+              " unités du clan " + ledger.forgedToolReceiptV1.clanId + "."
+            : ledger.reinforcedTool
+              ? " Ancien renfort conservé ; le clan d'origine n'était pas inscrit sur cette sauvegarde."
+              : ""}</p>
         {!atForge && <p>Forge physique indisponible ici : rejoins l'armurerie du clan.</p>}
         <div className={styles.work}>
           {TROPHY_EXCHANGE_CLANS_V147.filter(clan=>
