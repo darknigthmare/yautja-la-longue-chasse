@@ -524,6 +524,10 @@ export function stepBoardingEscapeV2(
     if (physical.hitWall && Math.abs(progress - state.progress) < 1)
       event = "Obstacle du vrai pont : saute ou emprunte l'échelle de l'aller.";
   }
+  const atFloorConsoleV7 = !state.returnWorldV7 || !!returnBodyV7 &&
+    returnBodyV7.grounded &&
+    Math.abs(returnBodyV7.y + returnBodyV7.height -
+      state.returnWorldV7.floorY) <= 3;
   let sabotageArmed = state.sabotageArmed;
   let armingSeconds = state.armingSeconds;
   // An armed charge is not cancellable from a menu. Returning in person to
@@ -531,7 +535,8 @@ export function stepBoardingEscapeV2(
   // the only way to save this hull; the live countdown still runs.
   let disarmHoldSecondsV5 = state.disarmHoldSecondsV5 ?? 0;
   if (state.mission === "sabotage" && sabotageArmed) {
-    const atConsole = Math.abs(state.progress - (state.armingAt - 24)) <= 34 &&
+    const atConsole = atFloorConsoleV7 &&
+      Math.abs(state.progress - (state.armingAt - 24)) <= 34 &&
       Math.abs(progress - state.progress) < 0.01;
     disarmHoldSecondsV5 = input.disarm && atConsole
       ? Math.min(BOARDING_REACTOR_DISARM_SECONDS_V5, disarmHoldSecondsV5 + dt) : 0;
@@ -559,7 +564,7 @@ export function stepBoardingEscapeV2(
     const target = state.armingAt - 24;
     if (progress >= target) {
       progress = Math.min(progress, target);
-      if (input.interact && state.progress >= target - 48) {
+      if (input.interact && atFloorConsoleV7 && state.progress >= target - 48) {
         armingSeconds = Math.min(state.armingRequiredSeconds, armingSeconds + dt);
         if (armingSeconds >= state.armingRequiredSeconds) {
           sabotageArmed = true;
@@ -580,7 +585,8 @@ export function stepBoardingEscapeV2(
       // The control panel may be activated on purpose; avoiding it instead
       // remains possible, so a burnt corridor can never become an arbitrary
       // hard-locked gate if there is not enough time on the clock.
-      if (input.interact && progress >= threshold && state.progress <= threshold + 30) {
+      if (input.interact && atFloorConsoleV7 &&
+          progress >= threshold && state.progress <= threshold + 30) {
         progress = Math.min(progress, threshold);
         if (state.progress >= threshold - 50) {
           valveSeconds = Math.min(breach.sealRequiredSeconds, state.valveSeconds + dt);
@@ -663,7 +669,8 @@ export function stepBoardingEscapeV2(
   // A companion must walk across the same resolved doors, contacts and
   // recorded environmental hazards. Downed crew cannot teleport to the hatch.
   const crewV6 = state.crewV6 === undefined ? undefined : stepBoardingCrewV6(state.crewV6, {
-    progress, distance: state.distance, dt, atHatch: progress >= state.distance,
+    progress, distance: state.distance, dt,
+    atHatch: progress >= state.distance && atFloorConsoleV7,
     interact: !!input.interact, recall: !!input.recallCrew,
     carry: !!input.carryCrew, leave: !!input.leaveCrew,
     sabotageArmed, reactorDisarmed: state.reactorDisarmedV5 === true,
@@ -685,9 +692,7 @@ export function stepBoardingEscapeV2(
       member.status === "embarked" || member.status === "left-behind");
     // Interlock only when the hunter's REAL body stands at the floor-level
     // docking hatch. Standing on an upper catwalk is not the airlock.
-    const hatchFootingV7 = !state.returnWorldV7 || !!returnBodyV7 &&
-      returnBodyV7.grounded && Math.abs(returnBodyV7.y + returnBodyV7.height -
-        state.returnWorldV7.floorY) <= 3;
+    const hatchFootingV7 = atFloorConsoleV7;
     const hatchSeconds = input.interact && crewAccountedFor && hatchFootingV7
       ? Math.min(state.hatchRequiredSeconds, state.hatchSeconds + dt) : 0;
     const hatchSealed = hatchSeconds >= state.hatchRequiredSeconds;
