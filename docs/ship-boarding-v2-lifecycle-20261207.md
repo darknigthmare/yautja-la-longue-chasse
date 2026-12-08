@@ -497,3 +497,70 @@ installations des étages supérieurs, phase de laser périodique,
 dégâts continus, pause, ancien fallback, checkpoint intact/corrompu.
 Le typecheck et les tests GitHub Actions du dernier lot sont encore
 à confirmer avant de qualifier V5.2 de validé.
+
+## V6 — les acolytes réellement présents peuvent quitter une coque ennemie
+
+**Portée livrée dans le code, qualification CI/navigateur en cours :** les
+rencontres d'abordage d'une **route V159** peuvent désormais lancer la chasse
+avec zéro ou **deux acolytes recrutés et prêts**, affectés au **vaisseau
+personnel réellement possédé** et installés dans ses quartiers. La sélection est
+explicite avant l'aller : un seul membre sélectionné ne peut pas lancer un
+faux équipage incomplet. Les réservistes, blessés indisponibles, personnages
+absents de leur époque et membres d'une autre coque ne sont pas invoqués.
+
+1. `eligibleShipBoardingCrewV6` lit `companionResidencePresence` et
+   `ExpeditionRoster`; le catalogue des PNJ ne crée aucun droit de présence.
+   Les autres types de combats spatiaux sans bail de voyage V159 restent
+   **solo**, en attendant un contrat de persistance adapté.
+2. Le `HuntCanvas` d'**aller** reçoit un plan `triad/ship` et instancie les
+   deux véritables `HuntCompanion` (corps, PV, IA, ordres suivre/tenir,
+   attaques et dangers). Il n'ajoute pas les patrouilles planétaires issues
+   d'un pod et ne fait **jamais** apparaître un dropship sur la coque ennemie.
+3. En quittant l'aller, `boardingCrewWitnessV6` transmet **les deux corps
+   réellement simulés**, identifiant de session, santé, posture, coordonnées,
+   ordre et composition explicite (y compris les deux membres par défaut).
+   Une liste de recrutement seule **ne suffit pas** à produire ce reçu.
+4. Le retour existant reste **en bande de sol 1D** : les chasseurs se
+   déplacent individuellement vers le joueur à vitesse bornée, ralentissent
+   lorsqu'ils sont blessés, subissent les dangers réels du pont et les
+   avaries de sabotage. Ils ne traversent pas une porte non dégagée ni un
+   hostile encore actif. Le joueur peut les rappeler, s'approcher pour
+   porter un blessé inconscient (course ralentie), puis les embarquer
+   **physiquement** au sas.
+5. Le sas refuse sa fermeture tant qu'un membre est actif, inconscient ou
+   porté mais non embarqué : aucun sauvetage automatique à l'arrivée du
+   joueur. Un abandon exige une action **distincte et confirmée** devant
+   le sas; il inscrit « laissé derrière », jamais « sauvé ».
+6. Si la fuite est effectivement sûre, seuls les acteurs `embarked`
+   deviennent `extracted`. Si la coque personnelle est détruite pendant
+   l'évasion, même un membre qui venait d'embarquer **n'est pas crédité
+   sauveteur**. Un camarade inconscient porté jusqu'au vaisseau reste à
+   santé 0, devient `recovering` à l'accueil du clan, sans guérison fictive.
+7. Le résultat est validé contre l'identité de la session/du contact,
+   puis `settleExpeditionOutcome` est préparé avant **une seule écriture**
+   comprenant `ExpeditionRoster`, voyage, marques, journal spatial et
+   suppression du checkpoint. Le registre conserve les nombres réels
+   évacués / manquants et refuse les comptes incohérents.
+8. Le point de reprise V4 conserve en option les corps individuels, la
+   santé, les ordres et les statuts. Il refuse un équipier étranger,
+   une régénération de PV, un sas déjà fermé avec des membres encore
+   dehors, ou la disparition d'une personne après checkpoint. Les
+   anciens contacts sans V6 restent parfaitement **solo**.
+
+**Contrôles prévus dans CI :** `tests/ship-boarding-crew-v6.test.mjs`,
+`tests/ship-boarding-resume-v4.test.mjs`,
+`tests/ship-boarding-journal-v2.test.mjs`, ainsi que les tests V2/V5
+de sabotage, repli et chronomètre. L'exécution du **dernier commit**
+GitHub, le `npm run typecheck`, le test réel navigateur,
+l'accessibilité, les animations, manettes et tactile doivent encore
+être confirmés.
+
+**Limites ouvertes, sans faux terminé :** les acolytes utilisent leur
+IA et collisions natives **sur l'aller**; au retour le déplacement demeure
+un système intérimaire 1D, pas un deuxième `HuntCanvas` partagé. La
+continuité des étages, ascenseurs, ordre Y, pathfinding et blessures de
+combat en temps réel demande encore une instance physique commune.
+Aucun prisonnier, civil, groupe inconnu, hound ou équipage de film
+n'est créé ou « sauvé » par ce lot. Les missions de loyauté,
+les sauts temporels et les héritiers doivent être branchés au
+contrat de déploiement avant d'affirmer les avoir couverts.
