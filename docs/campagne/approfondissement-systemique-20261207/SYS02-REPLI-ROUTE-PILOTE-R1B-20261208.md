@@ -17,7 +17,7 @@ Un nouveau voyage fictif ou une téléportation au hangar aurait contourné les 
 - `app/game/systems/spaceRoutesV159.ts` : actions typées, pilotage déterministe, validation stricte, journal de repli dans le même carnet, départ suivant lié au prochain tripId.
 - `app/game/SpaceRoutesPanelV159.tsx` : gestes et retour de télémétrie, progression et bilan directement au poste de route déjà affiché sur la carte et dans la guerre des clans.
 - `app/game/systems/spaceTravelBoardingV1.ts` : un contact hostile déjà engagé ne disparaît pas via un ordre de demi-tour ; les contacts de l'aller ne sont pas redéclenchés durant le parcours inverse.
-- `tests/space-route-return-sys02.test.mjs` : 8 scénarios ajoutés, indépendants du nombre de tests des suites historiques.
+- `tests/space-route-return-sys02.test.mjs` : 9 scénarios ajoutés, indépendants du nombre de tests des suites historiques.
 - `.github/workflows/sys02-route-return.yml` : job ciblé de qualification par GitHub Actions (suite V159, contacts, combat et nouveau repli, plus lint ciblé).
 
 ### Phases réellement pilotées par action
@@ -37,7 +37,8 @@ Un nouveau voyage fictif ou une téléportation au hangar aurait contourné les 
 - Les nouvelles propriétés `trip.returnV1` et `spaceRoutesV159.retreatLogV1` sont **facultatives**, dans le schéma versionné V159. Les parties antérieures sans ces champs restent acceptées par `inspectSpaceRoutesV159`.
 - Chaque checkpoint relu vérifie propriétaire, tripId, route, segment d'origine, progression, phase, correction latérale, vitesse, limites de compteur et correspondance entre log d'arrivées et logs de retraites. Une version future ou un autre propriétaire est refusé sans effacement par la logique de sauvegarde.
 - Une tentative d'incident non résolu au segment courant bloque le début du repli : la décision ne peut pas être effacée. Un vaisseau encore amarré au Clan Ship ne peut pas piloter.
-- La passerelle de contact refuse `begin-return` si un assaillant hostile est déjà en attente, empêchant un contournement gratuit. Aucun contact supplémentaire n'est tiré durant le parcours inverse dans ce premier modèle discret.
+- La passerelle de contact refuse `begin-return` si un assaillant hostile est déjà en attente, empêchant un contournement gratuit. Un navire de passage non hostile peut être laissé derrière par demi-tour sans combat.
+- Si un affrontement contre un contact a déjà eu lieu mais que sa sauvegarde a échoué, `GameClient` interdit `advance` et `begin-return` jusqu'à confirmation du rapport : la retraite ne fait pas disparaître les pertes ou la prise. Aucun contact supplémentaire n'est tiré durant le parcours inverse dans ce premier modèle discret.
 - Les transitions sont produites en mémoire puis **écrites par `GameClient.persistSocialProgress` déjà existant** ; si l'écriture durable échoue, l'ancien état reste présenté au joueur et la manœuvre n'est pas revendiquée comme confirmée.
 - Le carnet conserve les 64 derniers replis au plus et ne déduit aucune nouvelle coque acquise de l'issue de ce repli.
 - Les crans ne sont pas des kilomètres, secondes ou newtons canoniques. Le rendu utilise le poste actuel, pas une nouvelle planche de sprites 1:1.
@@ -66,8 +67,9 @@ La suite `tests/space-route-return-sys02.test.mjs` spécifie :
 - lecture de sauvegarde, export/import, et vérification d'absence de prime ;
 - refus des checkpoints altérés, propriétaire étranger, fausse arrivée et logs dupliqués ;
 - hostilité non contournable et tirages de l'aller désactivés pendant le repli ;
-- UI SSR du retour et bilan sans fausse arrivée ;
-- incident E24 : décision de retour puis manœuvre obligatoire.
+- UI SSR du retour, contact non hostile et bilan sans fausse arrivée ;
+- incident E24 : décision de retour puis manœuvre obligatoire ;
+- contact passant évitable par une retraite, mais garde du résultat de combat déjà joué et non enregistré.
 
 **Avant de qualifier INTÉGRÉ/TESTÉ :** consulter le SHA du commit testé et les résultats CI (et la recette navigateur). Une suite créée n'est pas une suite réussie ; un contrôle SSR n'est pas un test de manette ni une validation artistique.
 
