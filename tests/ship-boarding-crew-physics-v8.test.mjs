@@ -146,6 +146,27 @@ test("V8 real 2D hazard hits only when companion's collision body enters its bou
   assert.equal(inactive.health,floor.health,"preserve the actual original hazard phase");
 });
 
+test("V8 a following Yautja can physically close the final 90-unit gap and board",()=>{
+  const world={width:1000,floorY:624,minY:0,platforms:[],climbables:[],hazards:[]};
+  const hunter={x:936,y:504,width:64,height:120,
+    velocityX:0,velocityY:0,grounded:true,climbing:false};
+  let members=[{
+    id:"karhek",at:232,health:100,maxHealth:100,
+    order:"follow",status:"active",
+    physicalBodyV8:{x:200,y:512,width:64,height:112,
+      velocityX:0,velocityY:0,grounded:true,climbing:false},
+    damageRemainderV8:0,
+  }];
+  for(let i=0;i<130&&members[0].status!=="embarked";i++)
+    members=m.stepBoardingCrewPhysicsV8(members,fields(world,hunter,{
+      progress:1000,distance:1000,atHatch:true,interact:true,
+    }));
+  assert.equal(members[0].status,"embarked",
+    "no companion may soft-lock exactly 96 units from the real hatch");
+  assert.ok(members[0].at>=910&&members[0].at<=968);
+  assert.equal(members[0].health,100);
+});
+
 test("V8 source-bound companions roundtrip through checkpoint with exact 2D bodies",()=>{
   const state=started();
   const owner="2026-12-08T09:00:00.000Z";
