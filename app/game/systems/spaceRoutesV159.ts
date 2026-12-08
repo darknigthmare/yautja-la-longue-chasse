@@ -650,8 +650,8 @@ export type SpaceRoutesActionV159 =
   | { kind: 'hull-diagnose' | 'hull-stabilize' | 'send-distress' | 'install-hull-kit' }
   | { kind: 'rescue-homing'; command:'turn'|'band'; direction:-1|1 }
   | { kind: 'rescue-homing'; command:'scan'|'transmit'|'request-clan'|'reset' }
-  | { kind: 'rescue-sortie'; command:Exclude<RescueSortieOrderR1EB['kind'],'pilot-steer'|'pilot-throttle'> }
-  | { kind: 'rescue-sortie'; command:'pilot-steer'|'pilot-throttle'; direction:-1|1 }
+  | { kind: 'rescue-sortie'; command:Exclude<RescueSortieOrderR1EB['kind'],'pilot-steer'|'pilot-throttle'|'dock-align'> }
+  | { kind: 'rescue-sortie'; command:'pilot-steer'|'pilot-throttle'|'dock-align'; direction:-1|1 }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
@@ -823,7 +823,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     } else if (!current) return deny('Aucun cotre réservé sur ce signal.');
     let command:RescueSortieOrderR1EB;
     if (action.command === 'reserve') command = {kind:'reserve',proof:context.rescueCrewProof!};
-    else if (action.command === 'pilot-steer' || action.command === 'pilot-throttle')
+    else if (action.command === 'pilot-steer' || action.command === 'pilot-throttle' || action.command === 'dock-align')
       command = {kind:action.command,direction:action.direction};
     else command = {kind:action.command};
     const result = actRescueSortieR1EB(current,origin,acknowledgement.proof,command);
@@ -844,8 +844,14 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
         'coque du cotre ' + pilot.integrityPercent + ' %, impacts ' + pilot.impacts +
         ', actions tactiques ' + pilot.tacticalTicks + '.'
       : ' Navigation segmentée historique sans cockpit C1.';
+    const docking = result.readout.docking;
+    const dockingLine = docking ? ' R1E-D1 : contact ' + docking.phase +
+      ', séparation ' + docking.range + '/2, pinces ' +
+      (docking.portClamp ? 'P' : '-') + (docking.starboardClamp ? 'S' : '-') +
+      ', étanchéité ' + (docking.sealUnstable ? 'suspecte' : 'prévue stable') +
+      '. Aucun passager déplacé.' : '';
     return {accepted:true,changed:true,state,message:steps[result.readout.phase] +
-      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine,
+      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine + dockingLine,
       ...(action.command === 'reserve'
         ? {clanMarksAfterRescueR1EB:Number(context.clanMarks) - RESCUE_SORTIE_PRICE_R1EB} : {})};
   }
