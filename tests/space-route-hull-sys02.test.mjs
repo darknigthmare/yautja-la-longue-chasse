@@ -211,7 +211,7 @@ test('SYS-02 R1C — critical hull can send an SOS without receiving a fictitiou
   // A return is not a fake rescue: the signal's origin remains in the journal
   // even when the ship later reaches a system under its own power.
   state=act(state,{kind:'begin-return'});
-  while(state.trip.returnV1) {
+  while(state.trip?.returnV1) {
     if(state.trip.returnV1.phase==='align'){
       while(state.trip.returnV1.lateral!==0)
         state=act(state,{kind:'return-steer',direction:state.trip.returnV1.lateral>0?-1:1});
