@@ -1552,6 +1552,7 @@ test('V24 bracer consumes three real clan materials only at the installed compan
   refused(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL2'},'wall-armory');
   assert.equal(JSON.stringify(save),old,'non-forge actions have no cost');
   const marks=save.profile.clanMarks;
+  const armorUnlocks=[...save.inventory.unlockedArmorIds],equipment=[...save.inventory.unlockedWeaponIds];
   save=perform(save,{type:'forge-bracer',id:'cadet-sable',clanId:'CL7'},'wall-armory');
   assert.equal(save.profile.clanMarks,marks,'raw materials replace a money price');
   assert.equal(materialStockV24(save,'CL7').count,2,'five real material units minus three spent');
@@ -1567,9 +1568,10 @@ test('V24 bracer consumes three real clan materials only at the installed compan
   assert.equal(worn.biomaskId,triad.expeditionMemberAppearance('cadet-sable').biomaskId);
   assert.equal(triad.EXPEDITION_MEMBER_HEALTH['cadet-sable'],78,'crafted cosmetics do not mint combat armor');
   assert.equal(triad.EXPEDITION_MEMBER_ATTACK['cadet-sable'].damage,5);
-  assert.equal(save.inventory.unlockedArmorIds.length,
-    materialForBracerV24(recruitTriad(travelled()),'CL7','smith-unused','flawless').inventory.unlockedArmorIds.length,
-    'bracer does not purchase a loadout armor class');
+  assert.deepEqual(save.inventory.unlockedArmorIds,armorUnlocks,
+    'bracer does not unlock a new armor class for the player');
+  assert.deepEqual(save.inventory.unlockedWeaponIds,equipment,
+    'clan material cannot mint a wristblade, cannon or other real weapon');
   const imported=saves.parseSaveImport(saves.exportSave(save));
   assert.ok(imported.save,imported.failure);
   assert.deepEqual(imported.save.companionResidence.bracersV24,save.companionResidence.bracersV24,
