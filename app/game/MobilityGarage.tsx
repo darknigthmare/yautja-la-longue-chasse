@@ -175,7 +175,8 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
            {ledger.wreckSalvageV22.installation?' Assemblage déjà reforgé sur '+
              (ledger.wreckSalvageV22.installation.chassisIdV21??'le châssis historique')+'.':
              ' Choisis une machine et fais installer son blindage au comptoir.'}</p>:
-           <button type="button" disabled={!canDrive}
+           <p>Préparation au ravin : coque 65 % minimum et énergie 70 % minimum.</p>
+           <button type="button" disabled={!canDrive||baseChassis.condition<65||baseChassis.energy<70}
              onClick={()=>order({type:'start',modelId:model.id,loaned:false,route:WRECK_SALVAGE_V22.route})}>
              Partir récupérer l’assemblage au ravin
            </button>}
