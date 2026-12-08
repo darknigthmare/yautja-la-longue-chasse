@@ -1,7 +1,7 @@
 # SYS-02 R1E-B — Mission de secours : réservation, équipement, carburant et sortie de cotre
 
 **8 décembre 2026 — lot R1E-B ajouté à la PR #278 (brouillon, non fusionnée, non déployée).**
-**État : R1E-B PROTOTYPE CODÉ, tests ajoutés mais CI et QA navigateur non confirmées. R1E-C à R1E-I NON LIVRÉS.**
+**État : R1E-B PROTOTYPE CODÉ, tests ajoutés mais CI et QA navigateur non confirmées. Les compléments [R1E-C1 et D1](SYS02-PILOTAGE-SAS-TACTIQUE-R1E-C1-D1-20261208.md) sont désormais codés en sous-verticales tactiques, sans vraie extraction. R1E-C2/D2/E–I NON LIVRÉS.**
 
 ## 1. Position exacte dans le grand système SYS-02
 
@@ -10,7 +10,7 @@ La succession de preuves doit rester :
 2. V159/R1C : voyage, avarie de coque issue du combat, SOS et secteur d'émission.
 3. R1E-A : balayage manuel, transmission de balise, puis accusé fondé sur les trois vrais postes du Clan Ship.
 4. **R1E-B : réservation explicite d'une mission de cotre, paiement et journal de sortie, propulsion à segments et carburant.**
-5. **R1E-C–I, à produire : navigation physique et temps, arrimage, transfert réel, retour des êtres, cargo, remorquage, conséquences et visuels 1:1.**
+5. **R1E-C1/D1 : cockpit tactique et procédure de sas codés en prototype. R1E-C2/D2/E–I, à produire : navigation physique et temps, arrimage intérieur, transfert réel, retour des êtres, cargo, remorquage, conséquences et visuels 1:1.**
 
 Un accusé n'est pas une navette ; un cotre réservé n'est pas un cotre arrivé ; un cotre dans la zone radio n'a pas franchi le sas ; aucun corps transféré n'est « sauvé » sans transition vérifiée et retour.
 
