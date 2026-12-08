@@ -179,6 +179,9 @@ test('SYS-02 : refus des checkpoints trafiqués, futurs ou liés à une autre ca
   let ended=stepHome(midway);
   ended=action(ended,{kind:'return-throttle',direction:-1}).state;
   ended=action(ended,{kind:'return-dock'}).state;
+  const forgedDistance=structuredClone(ended);
+  forgedDistance.retreatLogV1[0].legsRecovered=99;
+  assert.equal(routes.inspectSpaceRoutesV159(forgedDistance,owner).status,'invalid-save');
   const duplicated=structuredClone(ended);
   duplicated.retreatLogV1.push(structuredClone(duplicated.retreatLogV1[0]));
   assert.equal(routes.inspectSpaceRoutesV159(duplicated,owner).status,'invalid-save');
