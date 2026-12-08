@@ -105,3 +105,21 @@ Les personnages historiques gardent leurs propres équipements ; leurs héritier
 - validation du **SHA final de la PR** obligatoire, plus inspection de l'interface et des 46 fiches du suivi original, non disponibles comme matrice certifiée à ce stade.
 
 **Non livré :** création de fichiers d'image, retouches 1:1, nouveau biomask équipé, attribution de propriété, animations, scènes de mise/retrait, validation de toutes les références de la franchise, résolution réelle des 46 masques signalés, déploiement Vercel. Ces tâches ne peuvent pas être clôturées sur la seule base de ce rapport.
+
+
+## V24.1 — Rapprochement des catégories officielles PHG déjà présentes dans le dépôt
+
+**Extension de la même PR (08/12/2026).** Le catalogue historique app/game/data/phgOfficialCosmeticsV141.json fournit des références de personnalisation nommées ; elles sont maintenant consultées **sans confondre leurs natures** par app/game/systems/biomaskSourceReconciliationV241.ts et la page Dev.
+
+| Famille source | Fiches PHG cataloguées | Comparaison au jeu |
+| --- | ---: | --- |
+| Masques de **géométrie** nommés | 3 | Mr Black, City Hunter Rebreather, Saber : référencés comme **formes à étudier**, aucune coque runtime automatiquement attribuée |
+| **Teintes / matières** de biomask | 8 | Sept étudiées par des originaux V132 ; Ogre est seulement référencé à une autre étude V131, **pas déclaré installé comme V132** |
+| **Warpaints** appliquées | 6 | Motifs et peintures de guerre ; ne créent **aucun** BiomaskId ni une nouvelle coque |
+| **Compatibilités/correctifs** PHG | 3 | Pirate n'est pas magiquement débloqué par une note de patch ; Scar/Jungle exigent une revue source et contexte |
+
+Les **vingt fiches de rapprochement** sont une matrice de **sources et règles**, pas un ajout de 20 masques, ni une réduction automatique du suivi des 46 manquants. Les sept études V132 Requiem, Nova, Instinct, Glypic, Tyrant, Warlord et Paroxysm sont **des créations interprétatives non certifiées 1:1**, malgré la similarité de nom avec une teinte officielle PHG.
+
+Cette section est aussi filtrable dans /dev/lore-inventory, où elle affiche l'URL de référence, l'item PHG, l'étude originale éventuelle, la catégorie et le travail artistique à accomplir. Aucun bouton d'acquisition n'est introduit.
+
+Le script de vérification physique et le workflow V24 ont été durcis : checkout **sparse** du code et des **répertoires biomask réels** V62/V3/V133 plutôt qu'un clonage intégral des gigaoctets du jeu ; vérification alpha/hachage/dimensions ; génération des types Next et contrôles TypeScript/ESLint. **Les CI restent à valider** sur le SHA définitif, la revue artistique 1:1 et la réconciliation Excel/anciens lots ne sont pas déclarées effectuées.
