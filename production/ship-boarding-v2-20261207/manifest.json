@@ -637,7 +637,7 @@
       "category": "qa",
       "id": "v11-captive-ladder-node",
       "status": "pending",
-      "detail": "Cinq cas de non-régression écrits et ajoutés au workflow; CI et navigateur à confirmer"
+      "detail": "Six cas de non-régression écrits et ajoutés au workflow : échelle réelle, absence d'échelle, garde dans les deux sens, ennemi autre étage, sas supérieur, diagnostic HUD; CI et navigateur à confirmer"
     },
     {
       "category": "source",
