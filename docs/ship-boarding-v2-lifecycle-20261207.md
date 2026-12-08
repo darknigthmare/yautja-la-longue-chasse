@@ -759,3 +759,100 @@ les étages n'est pas encore une session unique `HuntCanvas`.
 L'affichage des survivants est une preuve de continuité,
 pas un sprite source-film 1:1 terminé. Le QA navigateur,
 les manettes et le CI des nouveaux commits restent à confirmer.
+
+## V10 — captifs ORIGINAUX réellement instanciés et évacués
+
+**Contenu écrit dans le dépôt, tests GitHub et navigateur encore à
+qualifier** : le moteur d'abordage possède maintenant un contrat de
+vie prisonnière *physiquement sourcé*, sans confondre les crânes des
+trophées, le nombre de membres d'équipage et l'existence de civils.
+
+Le registre `BOARDING_CAPTIVE_DEFINITIONS_V10` contient **une seule
+rencontre originale explicitement documentée** : un non-combattant
+retenu par la *Barge écorcheuse*. Il n'apparaît QUE lors d'un
+abordage d'attaque si le niveau généré contient vraiment une
+`cargo-bay` et qu'un point de sol sûr est disponible. Les
+Rôdeurs Épine, Frégates Braise, missions défensives et configurations
+sans cette soute n'ont **aucun prisonnier créé automatiquement**.
+Cet acteur est une création du jeu et n'est pas présenté comme un
+personnage connu de film, de comic ou de figurine.
+
+### La vie du captif suit la véritable instance de combat
+
+Dès `createShipBoardingV1`, sa géométrie, son identité, sa
+santé et ses entraves sont transmises à `HuntCanvas`.
+L'acteur est visible dans la soute de l'**aller** et possède un
+corps `WorldRect` réel, collisions et dommages environnementaux.
+Le joueur doit s'approcher à la bonne hauteur et interagir pour
+libérer physiquement ses entraves. Une fois libéré, le captif
+suit le chasseur lentement sans téléportation. À la fin de la
+chasse, le rapport `boardingCaptivesWitnessV10` contient
+**uniquement les corps présents à l'écran avec leur vrai état**.
+L'absence de captif signifie absence de témoin et interdit
+d'inventer un sauvetage après la victoire.
+
+Les checkpoints de chasse conservent la position, les blessures,
+la libération et les entraves, et refusent les personnages
+étrangers à la rencontre. Les anciennes archives sans V10
+restent sans nouveau captif ajouté a posteriori.
+
+### La fuite et son prix
+
+La même personne est ensuite projetée dans les mêmes ponts de
+retour avec un corps 2D et un statut :
+`restrained/freed/downed/carried/embarked/left-behind/dead`.
+
+- Interaction de libération (T), portage d'un inconscient (H),
+  progression plafonnée, vraie proximité X/Y, risques de
+  chaleur, de plasma ou de dépressurisation.
+- La porte du sas refuse la pressurisation tant qu'un captif
+  encore identifié n'a pas été réellement embarqué,
+  explicitement abandonné ou confirmé mort.
+- L'abandon exige une seconde confirmation au sas et une
+  **écriture de checkpoint reconnue** avant de masquer le
+  choix. Un corps blessé ne compte pas comme « sauvé »
+  parce qu'il se trouve dans la soute à proximité.
+- Après une fuite sûre, **seuls** les captifs
+  `embarked` sont déclarés `rescued`. Une
+  perte de liaison pendant la fuite ne crédite aucun
+  sauvetage, même si une personne avait atteint le sas.
+- Les états non confirmés sont `missing`, pas
+  automatiquement `dead`. Les décès ne sont enregistrés
+  que si le moteur les a réellement constatés; la
+  destruction du vaisseau ne devient pas un certificat
+  inventé sans preuve d'issue.
+
+La clôture de la route vérifie une partition exacte de
+l'ensemble original `rescued/missing/dead`. La transaction
+de sauvegarde écrit ensemble le trajet, les marques et
+le journal, qui affiche séparément les comptes de captifs
+réellement sauvés, restés à bord et déclarés morts.
+
+### Compatibilité, sécurité et limites
+
+La reprise V4 conserve éventuellement le témoin et les
+acteurs du retour. Elle valide l'identité et la santé
+maximale des personnes originales, les dimensions des
+corps, les états, la position dans le plan physique,
+l'embarquement et les changements irréversibles. Le
+rechargement vérifie aussi la liste de captifs de la
+**même classe/variante de vaisseau**, de sorte qu'un
+prisonnier ne peut pas être déplacé d'une autre coque.
+
+La silhouette actuelle est un **repère technique
+original**, pas un asset final « 1:1 » ; le rig
+spécifique et les animations de chaîne, libération,
+traînée/portage, dialogue et panique sont encore à
+produire. Les captifs ne savent pas encore emprunter
+les échelles multi-étages de façon complète et
+ne disposent pas d'une IA de négociation ou de
+combat. Les captifs d'autres espèces ou réellement
+documentés dans les films devront être **référencés et
+instanciés chacun depuis une source vérifiable**, pas
+inférés de l'arrière-plan d'une coque.
+
+**QA ajoutée** : `tests/ship-boarding-captives-v10.test.mjs`,
+extension `tests/hunt-physical-retreat-v1.test.mjs` sur la
+vraie Barge écorcheuse, tests du journal, workflow de
+l'abordage. Le CI, le build complet, les contrôles
+manette, tactile et navigateur restent à confirmer.
