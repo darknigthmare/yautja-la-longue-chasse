@@ -28,7 +28,7 @@ test("strict color validation rejects fraudulent mask, materials, 3-digit colors
   for(const invalid of [
     {biomask:"#FF0011"}, {shoulder:"gold"}, {chest:"#abc"},
     {bracer:"#12345678"}, {chest:"#abcdef",cannon:"#ffffff"},
-    {shin:12}, {chest:null}, {"__proto__":"#FFFFFF"},
+    {shin:12}, {chest:null}, JSON.parse('{"__proto__":"#FFFFFF"}'),
   ]){
     if(Object.keys(invalid).length===0)continue;
     assert.equal(dyes.normalizeCompanionArmorDyesV22(invalid),null);
@@ -37,7 +37,7 @@ test("strict color validation rejects fraudulent mask, materials, 3-digit colors
   Object.defineProperty(accessor,"chest",{enumerable:true,get(){throw Error("getter must not execute");}});
   assert.equal(dyes.normalizeCompanionArmorDyesV22(accessor),null);
   assert.equal(dyes.normalizeCompanionArmorDyesV22(Object.create({chest:"#FFFFFF"})),null);
-  assert.equal(dyes.normalizeCompanionArmorDyesV22({}),Object.hasOwn({},'not-real')?null:{});
+  assert.deepEqual(dyes.normalizeCompanionArmorDyesV22({}),{});
 });
 
 test("V21 saves accept optional V22 plate dyes and preserve original four-field records",()=>{
