@@ -7059,6 +7059,36 @@ function renderGame(
   if (state.phase !== "dead" && state.phase !== "finished") {
     drawCanopyNavigationMarkersV112(context, currentCanopyNavigationV112(state).markers);
   }
+  // V10 ORIGINAL captive in the real ship, not a fictional post-mission
+  // counter. The silhouette is a temporary technical marker, not 1:1 art.
+  for(const captive of state.boardingCaptivesV10 ?? []){
+    if(captive.x+captive.width<state.cameraX-120||
+       captive.x>state.cameraX+VIEW_WIDTH+120)continue;
+    context.save();
+    const cx=captive.x+captive.width/2;
+    context.globalAlpha=captive.status==="dead"?.35:1;
+    context.fillStyle=captive.status==="restrained"?"#c5b48e":
+      captive.status==="freed"?"#94cbb8":"#b95a50";
+    context.beginPath();
+    context.ellipse(cx,captive.y+18,15,17,0,0,Math.PI*2);
+    context.fill();
+    context.fillRect(cx-15,captive.y+36,30,captive.height-38);
+    if(captive.status==="restrained"){
+      context.strokeStyle="#d4aa6b";context.lineWidth=3;
+      context.strokeRect(captive.x-8,captive.y-8,captive.width+16,captive.height+16);
+      context.beginPath();context.moveTo(captive.x-8,captive.y-8);
+      context.lineTo(captive.x+captive.width+8,captive.y+captive.height+8);
+      context.moveTo(captive.x+captive.width+8,captive.y-8);
+      context.lineTo(captive.x-8,captive.y+captive.height+8);context.stroke();
+    }
+    context.font="bold 12px system-ui, sans-serif";
+    context.textAlign="center";context.fillStyle="#f1e7d0";
+    context.fillText(captive.name,cx,captive.y-22,210);
+    context.fillText(captive.status==="restrained"?"LIBÉRER · E":
+      captive.status==="freed"?"SUIS LE CHASSEUR":
+      captive.status==="downed"?"BLESSÉ": "INERTE",cx,captive.y-9,170);
+    context.restore();
+  }
   drawHuntCompanions(context, state, assets);
   drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147);
   const hunterAlpha = state.player.cloaked
