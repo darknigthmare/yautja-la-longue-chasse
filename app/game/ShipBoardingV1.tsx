@@ -93,6 +93,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   // second set of generated doors. Optional on resumed V4 archives.
   const [worldHazardsV5, setWorldHazardsV5] = useState<MissionResult["boardingWorldHazardsV5"]>();
   const [worldHazardElapsedV5, setWorldHazardElapsedV5] = useState(0);
+  /** The exact same 2D platforms, climbables, hazards and player Y as the hunt. */
+  const [worldGeometryV7, setWorldGeometryV7] = useState<MissionResult["boardingWorldGeometryV7"]>();
   const effectiveApproach = direction === "attack" ? approach : "assault";
   const boarding = useMemo(
     () => createShipBoardingV1({ direction, shipClassId, seed, enemyName, approach: effectiveApproach }),
@@ -130,6 +132,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     settled.current = true;
     setWorldHazardsV5(missionResult.boardingWorldHazardsV5);
     setWorldHazardElapsedV5(missionResult.boardingHazardElapsedV5 ?? 0);
+    setWorldGeometryV7(missionResult.boardingWorldGeometryV7);
     const base = shipBoardingOutcomeV1(
       aborted ? { ...missionResult, outcome: "abandoned" } : missionResult, direction,
     );
@@ -143,7 +146,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         base.hostileAlertsV2 ?? 0, base.exitVitalsV2,
         base.survivingHostilesV3 ?? [], base.exitPositionV3,
         props.playerHullPercent, missionResult.boardingWorldHazardsV5,
-        missionResult.boardingHazardElapsedV5 ?? 0, base.boardingCrewWitnessV6);
+        missionResult.boardingHazardElapsedV5 ?? 0, base.boardingCrewWitnessV6,
+        missionResult.boardingWorldGeometryV7);
       if (props.onEscapeCheckpoint?.(planned, "withdraw", base) === false) {
         setCheckpointError(true);
         setBaseResult(base);
@@ -173,7 +177,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
       baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
       props.playerHullPercent, worldHazardsV5, worldHazardElapsedV5,
-      baseResult.boardingCrewWitnessV6);
+      baseResult.boardingCrewWitnessV6, worldGeometryV7);
     if (props.onEscapeCheckpoint?.(planned, decision, baseResult) === false) {
       setCheckpointError(true);
       return;
@@ -189,7 +193,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
       baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
       props.playerHullPercent, worldHazardsV5, worldHazardElapsedV5,
-      baseResult.boardingCrewWitnessV6);
+      baseResult.boardingCrewWitnessV6, worldGeometryV7);
     if (props.onEscapeCheckpoint?.(state, "sabotage", baseResult) === false) {
       setCheckpointError(true);
       return;
@@ -283,7 +287,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
               baseResult.hostileAlertsV2 ?? 0, baseResult.exitVitalsV2,
               baseResult.survivingHostilesV3 ?? [], baseResult.exitPositionV3,
               props.playerHullPercent, worldHazardsV5, worldHazardElapsedV5,
-      baseResult.boardingCrewWitnessV6);
+      baseResult.boardingCrewWitnessV6, worldGeometryV7);
             if (props.onEscapeCheckpoint?.(planned, "withdraw", baseResult) === false) {
               setCheckpointError(true); return;
             }
