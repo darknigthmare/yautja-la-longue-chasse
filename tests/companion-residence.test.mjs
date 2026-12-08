@@ -1709,6 +1709,13 @@ test('V23 Saar-Kesh drill requires a real earned extraction, personal training s
   assert.equal(record.completed[0].completedRevision,save.companionResidence.revision);
   assert.equal(record.fatigue,30);
   assert.equal(training.cadetTrainingDoctrineV23(record),'tracking');
+  const catalogue=qa.load('app/game/systems/acquisitionProgressionV1.ts')
+    .acquisitionProgressionCatalogueV1(save);
+  const ownProfile=catalogue.find(x=>x.kind==='acolyte'&&x.id===id);
+  assert.equal(ownProfile.stats.find(x=>x.id==='trainingV23Sessions')?.value,1);
+  assert.equal(ownProfile.stats.find(x=>x.id==='trainingV23Fatigue')?.value,30);
+  assert.equal(ownProfile.stats.find(x=>x.id==='trainingV23Specialty')?.value,'tracking');
+  assert.equal(ownProfile.stats.find(x=>x.id==='trainingV23Available')?.value,'non');
   assert.equal(save.profile.clanMarks,balance,'training never sells cadets or charges them');
   assert.equal(save.profile.rankId,rank,'an exercise does not confer any social rank');
   assert.equal(save.companionResidence.masteryV22.find(x=>x.id===id).receipts.length,1,
