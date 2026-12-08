@@ -90,7 +90,10 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       "huntingHoundsV147",
       "Identité source " + (hound.catalogueId ?? "inconnue") +
         " · voie d'obtention non conservée par V147",
-      "Lien " + hound.bond + "/100"));
+      "Lien " + hound.bond + "/100" +
+        (hound.forgeHarnessV18
+          ? " · harnais " + hound.forgeHarnessV18.clanId + " +" +
+            hound.forgeHarnessV18.healthBonus + " PV de chasse" : "")));
   }
 
   const mounts = inspectMountsV153(save.mountsV153, save.createdAt);
