@@ -314,6 +314,19 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
        (body.x as number)<(world.width as number)-(body.width as number)-1)return false;
     if(raw.hatchSealed && (!body.grounded ||
       Math.abs((body.y as number)+(body.height as number)-(world.floorY as number))>3))return false;
+    if(Array.isArray(raw.captivesV10))for(const captive of raw.captivesV10){
+      if(!isObj(captive)||!isObj(captive.body))return false;
+      const prisonBody=captive.body;
+      const bodyX=prisonBody.x as number+(prisonBody.width as number)/2;
+      if(captive.status==="embarked"&&
+          (bodyX<(world.width as number)-90 ||
+           prisonBody.grounded!==true ||
+           Math.abs((prisonBody.y as number)+(prisonBody.height as number)-
+             (world.floorY as number))>3))return false;
+      if(captive.status==="carried"&&
+          (Math.abs((prisonBody.x as number)-(body.x as number))>100 ||
+           Math.abs((prisonBody.y as number)-(body.y as number))>140))return false;
+    }
     // Genuine boarding requires the same lower-floor hatch. Carrying must
     // retain physical proximity to the real player's rectangle.
     if(Array.isArray(raw.crewV6))for(const companion of raw.crewV6){
