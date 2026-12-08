@@ -161,7 +161,7 @@ export default function MobilityDrivingYard(props:Props){
        <circle cx="40" cy="16" r="13" fill="#222D2D" stroke="#92876A" strokeWidth="4"/>
        <text y="-44" fontSize="12" fill="#E0C89E" textAnchor="middle">CARCASSE · 150 KG</text>
      </g>}
-   {!course.cargoDelivered&&course.cargoKg===0&&!wreck&&!derelictHaul&&<rect data-mobility-loading-bay x={layout.cargo.x-15} y={layout.cargo.y-18} width="30" height="32" fill="#aa7e44" stroke="#ebc789"/>
+   {!course.cargoDelivered&&course.cargoKg===0&&!wreck&&!derelictHaul&&<rect data-mobility-loading-bay x={layout.cargo.x-15} y={layout.cargo.y-18} width="30" height="32" fill="#aa7e44" stroke="#ebc789"/>}
    {npcs.map(n=><g key={n.id} data-mobility-npc={n.state} transform={`translate(${n.x} ${n.y})`}><circle r="34" fill="none" stroke={n.state==='yielding'?'#e9bc73':'#537777'}/><image href={mobilityDefinition(n.modelId)?.previewPath??''} x="-48" y="-36" width="96" height="64"/><text y="-39" textAnchor="middle" fill="#c9dbdb" fontSize="12">{n.state==='yielding'?'CÈDE LE PASSAGE':'CONVOI'}</text></g>)}
    <g transform={`translate(${course.x} ${course.y})`}><ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>
     {Math.abs(course.speed)>20&&<path d={`M${-Math.cos(course.heading)*35} ${-Math.sin(course.heading)*35} l${-Math.cos(course.heading)*Math.min(55,Math.abs(course.speed)/2)} ${-Math.sin(course.heading)*Math.min(55,Math.abs(course.speed)/2)}`} stroke="#caa66c" strokeWidth="7" opacity=".35"/>}
@@ -185,12 +185,20 @@ export default function MobilityDrivingYard(props:Props){
         strokeLinecap="round" opacity=".9"/>}
     </g>}
     <path d="M26 0 L42 0 M34 -6 L42 0 L34 6" fill="none" stroke="#b7ecdc" strokeWidth="3" transform={`rotate(${course.heading*180/Math.PI})`}/>
-    {course.cargoKg>0&&(derelictHaul?<g data-derelict-transported-v23>
-       <rect x="-35" y="-25" width="70" height="20" rx="8" fill="#65706C"
-         stroke="#CBAB78" strokeWidth="3"/>
-       <path d="M-30 -25 L-16 -5 M30 -25 L16 -5" fill="none"
-         stroke="#DBB879" strokeWidth="3"/>
-     </g>:<rect x="-8" y="18" width="16" height="12" fill="#c19859"/>)} 
+    {course.cargoKg>0&&(derelictHaul?
+       <g data-derelict-transported-v23
+         transform={`rotate(${course.heading*180/Math.PI})`}
+         aria-label="Carcasse entière plus longue que le porteur, remorquée à l’extérieur">
+         <path d="M-45 5 L-84 5" stroke="#D3AC75" strokeWidth="5"
+           strokeLinecap="round" fill="none"/>
+         <ellipse cx="-139" cy="16" rx="62" ry="15" fill="#060809" opacity=".55"/>
+         <rect x="-198" y="-23" width="118" height="56" rx="17"
+           fill="#454F4D" stroke="#C1A16D" strokeWidth="4"/>
+         <path d="M-180 -21 L-148 32 M-117 -21 L-90 32"
+           stroke="#D4AE71" strokeWidth="4" fill="none"/>
+         <circle cx="-173" cy="26" r="8" fill="#252F33" stroke="#8E9893"/>
+         <circle cx="-99" cy="26" r="8" fill="#252F33" stroke="#8E9893"/>
+       </g>:<rect x="-8" y="18" width="16" height="12" fill="#c19859"/>)} 
    </g>
   </svg>
   <p className={styles.hint}>{derelictHaul?'Ravin des Anciens : conduis ton porteur personnel au deuxième point de repère, attache la carcasse complète de 150 kg à l’arrêt, franchis le troisième point et reviens au sas pour décharger et remiser. Le maître des Forges doit encore l’examiner et la réimmatriculer contre des Marques.':wreck?'Ravin des épaves : suis les deux premières balises, immobilise ta moto près du vieux blindage, récupère les 25 kg, passe la troisième balise puis ramène le chargement au sas à l’arrêt. Seul un trajet réussi crée un reçu, à reforger ensuite aux Forges.':delivery?'Prends les deux premières balises à l’ouest. Charge la caisse à l’arrêt au quai nord-ouest, valide la balise est puis décharge au sas. Remise la moto pour faire consigner la livraison.':dunes?'Sur les plaques dures, le Skimmer ralentit. Sur le sable, garde le cap malgré le vent. Charge à la deuxième balise, monte à la troisième, puis rapporte la caisse au sas.':convoy?'Charge le coffre de 75 kg à l’arrêt après la deuxième balise. Franchis la troisième, rapporte le coffre au sas puis remise le porteur.':'Passe les balises dans l’ordre. À la deuxième, freine et charge la caisse. Rapporte-la au sas, à l’arrêt.'} Les convois circulent sur leur voie logistique.</p>
