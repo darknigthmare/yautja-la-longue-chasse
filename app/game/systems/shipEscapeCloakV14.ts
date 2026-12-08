@@ -21,9 +21,13 @@ export const SHIP_ESCAPE_CLOAK_RECHARGE_V14 = 9;
 export const SHIP_ESCAPE_CLOAK_MIN_ACTIVATION_V14 = 10;
 const clamp=(value:number,min:number,max:number)=>Math.max(min,Math.min(max,value));
 
-export const createShipEscapeCloakV14=():ShipEscapeCloakStateV14=>({
-  cloakedV14:false,cloakChargeV14:100,cloakButtonHeldV14:false,
-});
+export const createShipEscapeCloakV14=(
+  initialCharge=100,initialActive=false,
+):ShipEscapeCloakStateV14=>{
+  const charge=Number.isFinite(initialCharge)?clamp(initialCharge,0,100):0;
+  return {cloakedV14:initialActive===true&&charge>0,
+    cloakChargeV14:charge,cloakButtonHeldV14:false};
+};
 
 /**
  * Button edge semantics are identical for keyboard, gamepad and touch:
