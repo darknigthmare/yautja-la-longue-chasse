@@ -10,6 +10,7 @@ import { isHazardActive, resolveNearestSafeGroundX, type WorldBlueprint, type Wo
 import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, type HuntPodRecovery } from './huntPodRecovery';
 import { isCompanionMasteryEligibleV22, MASTERY_V22_MAX_DAMAGE_BONUS,
   type CompanionMasteryCombatV22 } from './companionMasteryV22';
+import { combineCompanionCombatBonusesV251 } from './companionCombatBalanceV251';
 import { huntTacticalGoalV25, huntTacticalMayTargetV25,
   huntTacticalShouldChaseV25, validHuntTacticalOrderV25, type HuntTacticalOrderV25 } from './huntTacticalOrdersV25';
 
@@ -239,6 +240,8 @@ export interface CompanionStepInput {
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>;
   /** Validated V22 earned bonuses; frozen on mission entry, original Yautja only. */
   masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>;
+  /** Optional future V23 source. The V22 & V23 mastery tracks share ONE earned-damage cap. */
+  loyaltyMasteryDamageV23?: ReadonlyMap<ExpeditionMemberId, number>;
   extracting: boolean;
   boardingProgress?: number;
 }
@@ -417,9 +420,13 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
         ? clamp(mastery.damageBonus, 0, MASTERY_V22_MAX_DAMAGE_BONUS) : 0;
       member.attackCooldown = attack.cooldown * attackFactor;
       member.attackFlash = .18;
-      const loyaltyBonus = input.loyaltyPledgedIds?.has(member.id) ? 2 : 0;
+      const combined=combineCompanionCombatBonusesV251({
+        fieldMasteryDamage:masteryDamage,
+        loyaltyMasteryDamage:input.loyaltyMasteryDamageV23?.get(member.id),
+        pledged:input.loyaltyPledgedIds?.has(member.id) === true,
+      });
       strikes.push({ memberId: member.id, enemyId: target.id,
-        damage: attack.damage + loyaltyBonus + masteryDamage });
+        damage: attack.damage + combined.total });
     }
   }
   return strikes;
