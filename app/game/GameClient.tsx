@@ -6133,7 +6133,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 Termine leurs contrats de loyauté et les dialogues en attente avant de franchir leur échéance.</p>
               <ul>{rankChronologyAlertV1.map(item=><li key={item.id}
                 data-rank-temporal-companion={item.id}>
-                <strong>{item.name}</strong> — {item.film} ({item.departureYear}) :
+                <strong>{item.name}</strong> — {item.film} ({item.fateYear}) :
                 {" "}{item.arrivalsRemaining===0?"échéance déjà atteinte":
                   item.arrivalsRemaining===1?"dernier voyage avant départ":
                   item.arrivalsRemaining+" voyages restants"} ;
