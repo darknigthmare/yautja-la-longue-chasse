@@ -1,10 +1,12 @@
 # Avenant systémique — les 19 cycles complets
 
-**Version documentaire : 2026-12-07 · Lot de conception, aucun gameplay ajouté dans cette PR.**
+**Socle documentaire : 2026-12-07 · Approfondissement parallèle R1 : 2026-12-08.** Les nouveaux dossiers R1 sont de la conception ; les livraisons de code SYS-01 sont identifiées séparément ci-dessous.
 
 Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index](../README.md), les [annexes de compagnons](../COMPAGNONS_ET_ALLIES_PREMIUM.md), la [mobilité](../mobilite/README.md), [Warp Universe](../WARP_UNIVERSE.md) et la [bible de THE PIT](../../the-pit/BIBLE_THE_PIT.md). Il **ne remplace ni les 68 missions historiques, ni les décisions L-01 à L-10, ni les systèmes déjà livrés, ni la version vivante extérieure**. Toute contradiction doit être remontée et tranchée avant le code.
 
 ## Lecture et méthode
+
+**Lot parallèle R1 du 8 décembre :** [trois systèmes approfondis et leurs contrats communs](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md), [36 travaux de production](SUIVI-PRODUCTION-PARALLELE-R1-20261208.csv) et [vérification documentaire](VERIFICATION-PARALLELE-R1-20261208.md). Les expéditions, l'occupation et les audiences reçoivent chacun quatre parcours originaux et douze recettes. Les six recettes inter-systèmes complètent ce lot : **42 scénarios décrits, non exécutés**.
 
 **Lot R5A de SYS-01 :** [terrain instancié conservé après repli/échec régional](SYS01-REPRISE-REGION-INSTANCIEE-R5A.md). Les véritables passages inter-régions et la persistance des proies instanciées nécessitent encore les lots R5B/R6.
 
@@ -13,7 +15,7 @@ Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index
 **Livraison de code SYS-01 :** [R1/R2 — repli physique et mémoire](SYS01-REPLI-PHYSIQUE-R1.md) et [R3 — proie Apex persistante et fuite](SYS01-PROIES-PERSISTANTES-R3.md), avec limitations et recettes propres. Tous les autres domaines restent à rapprocher du runtime.
 
 1. Lire les [règles communes](REGLES_TRANSVERSALES.md), notamment les états, l'idempotence, le statut lore et la non-duplication.
-2. Reprendre les cycles **dans l'ordre SYS-01 → SYS-19** ci-dessous ; chaque fiche possède 10 sections : parcours, règles, sorties, persistance, art, scénario et recettes.
+2. Conserver les identifiants **SYS-01 à SYS-19**. À la demande du 8 décembre, développer les chantiers **en parallèle selon leurs dépendances**, comme défini dans le lot R1 ; l'ancien ordre séquentiel ne bloque plus la conception. Chaque fiche historique conserve ses 10 sections et ses compléments datés.
 3. Utiliser la [feuille de route](FEUILLE_DE_ROUTE.md) et les [scénarios transversaux](MATRICE_SCENARIOS_QA.md) pour passer de **conçu** à **jouable et vérifié** sans mélanger les preuves.
 
 ## Index des chantiers
@@ -22,10 +24,10 @@ Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index
 | --- | --- | --- |
 | SYS-01 | [Chasse et trophées](01-chasse-de-la-traque-au-trophee.md) | SYS-13 / 17 / 07 / 09 / 18 |
 | SYS-02 | [Voyages spatiaux](02-voyage-spatial-depart-retour-secours.md) | SYS-08 / 09 / 10 / 16 / 19 |
-| SYS-03 | [Exploration planétaire](03-exploration-planetaire-expedition.md) | SYS-10 / 13 / 12 / 18 |
+| SYS-03 | [Exploration planétaire](03-exploration-planetaire-expedition.md) · [R1 détaillé](SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md) | SYS-10 / 13 / 12 / 18 |
 | SYS-04 | [Compagnons et acolytes](04-compagnons-loyaute-et-lignees.md) | SYS-07 / 11 / 12 / 16 |
-| SYS-05 | [Guerre et occupation](05-guerre-des-clans-conquete-occupation.md) | SYS-07 / 09 / 11 / 13 |
-| SYS-06 | [Honneur et Enforcers](06-honneur-rites-et-bad-blood.md) | SYS-01 / 04 / 12 / 15 |
+| SYS-05 | [Guerre et occupation](05-guerre-des-clans-conquete-occupation.md) · [R1 détaillé](SYS05-OCCUPATION-RAVITAILLEMENT-R1-20261208.md) | SYS-07 / 09 / 11 / 13 |
+| SYS-06 | [Honneur et Enforcers](06-honneur-rites-et-bad-blood.md) · [R1 détaillé](SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md) | SYS-01 / 04 / 12 / 15 |
 | SYS-07 | [Blessures, mort et secours](07-mort-blessures-secours-et-recuperation.md) | SYS-04 / 08 / 10 / 11 |
 | SYS-08 | [Armes, modules et statistiques](08-armes-armures-stats-modularite.md) | SYS-09 / 14 / 17 |
 | SYS-09 | [Économie et acquisition](09-economie-provenance-et-circulation.md) | SYS-05 / 08 / 10 / 11 |

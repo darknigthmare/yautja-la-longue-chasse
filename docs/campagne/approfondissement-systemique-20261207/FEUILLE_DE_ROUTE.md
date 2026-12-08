@@ -1,6 +1,12 @@
-# Feuille de route — intégration séquentielle des cycles
+# Feuille de route — développement parallèle et raccords des cycles
 
 **Statut : plan de travail, non preuve de réalisation.** Respecter la [bible principale](../BIBLE_DE_CAMPAGNE.md) et le [guide de développement](../../GAMEDEV_AGENT_GUIDE.md). Chaque lot passe par audit source → contrat de données → vertical slice → conséquences → production artistique → tests ; les étiquettes P0–P3 de la fiche sont des niveaux de lot, pas une promesse de date.
+
+## Décision du 8 décembre — trois chantiers en parallèle
+
+La demande actuelle remplace l'obligation de parcourir les systèmes strictement un après l'autre. Le [lot parallèle R1](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md) approfondit **SYS-03, SYS-05 et SYS-06** pendant que SYS-01, SYS-02, SYS-19 et l'écosystème de personnalisation conservent leurs travaux. Les numéros ci-dessous sont des identifiants stables, pas des verrous séquentiels.
+
+Chaque chantier dispose de 12 tâches identifiées dans le [suivi commun](SUIVI-PRODUCTION-PARALLELE-R1-20261208.csv). Les premières boucles locales peuvent avancer ensemble ; les transferts de stock, acteurs, droits et preuves exigent ensuite les vrais propriétaires de sauvegarde. Les [six recettes de raccord](SCENARIOS-INTERSYSTEMES-R1-20261208.json) s'ajoutent aux 36 recettes propres aux trois chapitres. Toutes restent à exécuter.
 
 ## Avant toute nouvelle boucle : fondations communes
 
@@ -10,7 +16,7 @@
 - **SOC-04** : travailler avec des états explicites et reçus idempotents ; test de double récompense et de réimport.
 - **SOC-05** : une seule grille de statut (conçu/données/partiel/intégré/testé/art/livré) par lot ; pas de certification 1:1 implicite.
 
-## Ordre détaillé — traiter un cycle après l'autre, sans prétendre qu'ils sont indépendants
+## Registre détaillé — garder les dépendances pendant le travail parallèle
 
 | Ordre | Parcours vertical prioritaire | Dépendances à maintenir | Premier test de bout en bout |
 | --- | --- | --- | --- |
@@ -18,7 +24,7 @@
 | SYS-02 | Prévol → transit → incident → atterrissage → retour | SYS-08, 09, 16, 18 | Détour + réparation + reprise sans duplication |
 | SYS-03 | Explorer une grotte à plusieurs niveaux, affronter une crue et extraire | SYS-10, 13, 18 | Aller-retour et voie de secours persistants |
 | SYS-04 | Recruter, partir en loyauté, subir une capture, secourir ou perdre | SYS-07, 12, 16 | Un compagnon physiquement unique à chaque étape |
-| SYS-05 | Préparer armée, siège, retraite, occuper et défendre | SYS-07, 09, 11 | Un territoire sans ravitaillement se révolte |
+| SYS-05 | Préparer armée, siège, retraite, occuper et défendre | SYS-07, 09, 11 | Pénurie annoncée, services limités et choix de relève/repli, sans révolte automatique |
 | SYS-06 | Prouver acte, audience, jugement, sanction ou réhabilitation | SYS-01, 12, 15 | Rumeur seule ne déclenche pas la chasse Enforcer |
 | SYS-07 | Blessure, stabilisation, portage, soins, convalescence | SYS-04, 08, 11 | Changement d'instance pendant évacuation |
 | SYS-08 | Obtenir un module, le monter, l'utiliser, le casser et réparer | SYS-07, 09, 14 | L'arme segmentée reste alignée et unique |

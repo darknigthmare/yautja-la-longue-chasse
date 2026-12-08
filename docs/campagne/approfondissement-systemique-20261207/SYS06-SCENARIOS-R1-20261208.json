@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-06",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS06-QA-001",
+      "title": "Un fait inconnu de l'autorité reste distinct d'une accusation recevable",
+      "preconditions": [
+        "Événement de terrain original identifié, sans témoin disponible ni transmission reçue.",
+        "Campagne sans mandat pour cet événement ; dossier de rumeur contenant une identité non établie."
+      ],
+      "steps": [
+        "Régler la mission par son propriétaire et conserver l'événement local.",
+        "Présenter la rumeur au prévôt sans ajouter de preuve d'identité.",
+        "Recharger puis ouvrir un contrôle sur une autre juridiction."
+      ],
+      "expected": [
+        "La rumeur est lisible avec ses limites ; aucune condamnation ni capture du joueur n'est créée.",
+        "La seconde juridiction ne connaît pas une preuve jamais transmise.",
+        "L'événement peut laisser une trace future sans être effacé du monde."
+      ],
+      "invariants": [
+        "Fait simulé, pièce disponible, connaissance de l'autorité et culpabilité restent distincts.",
+        "Ni honneur faible ni échec de chasse ne crée un crime."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-002",
+      "title": "Plusieurs copies d'une source ne multiplient ni charge ni sanction",
+      "preconditions": [
+        "Dossier recevable avec une pièce source et deux copies portant parentEvidenceId.",
+        "Une remise et sa révision attendue sont préparées."
+      ],
+      "steps": [
+        "Présenter les trois supports.",
+        "Confirmer deux fois la même commande de remise.",
+        "Importer une sauvegarde contenant le reçu puis relancer la présentation."
+      ],
+      "expected": [
+        "Une seule origine probante est reconnue pour le fait concerné.",
+        "Le nombre de supports n'aggrave pas la peine.",
+        "Un seul reçu est appliqué et aucun objet supplémentaire n'est consommé."
+      ],
+      "invariants": [
+        "Copies matérielles et observations indépendantes ne sont pas confondues.",
+        "Une commande acquittée est idempotente."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-003",
+      "title": "La destruction du relais n'efface pas une pièce reçue",
+      "preconditions": [
+        "Pièce authentique limitée à un fait, présente localement.",
+        "Relais actif et deux autorités A/B distinctes."
+      ],
+      "steps": [
+        "Transmettre à A et obtenir l'accusé durable.",
+        "Détruire le relais avant la transmission à B.",
+        "Recharger le lieu et consulter les dossiers A et B."
+      ],
+      "expected": [
+        "A garde la pièce, sa provenance et sa portée.",
+        "B ne reçoit aucune copie par simple connaissance globale du jeu.",
+        "Le support détruit garde son état physique ; la preuve reçue ne disparaît pas."
+      ],
+      "invariants": [
+        "Réception confirmée et présence actuelle du relais sont des états distincts.",
+        "Une autorité ne reçoit pas les effets d'une autre sans transfert attesté."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-004",
+      "title": "Ordre ambigu et contre-ordre non reçu ne deviennent pas un ordre criminel",
+      "preconditions": [
+        "Compagnon original réellement déployé ; ordre de tenir le passage reçu.",
+        "Liaison ensuite coupée avant un contre-ordre ; action et état de cible consignés par le terrain."
+      ],
+      "steps": [
+        "Jouer l'action du compagnon avec son information disponible.",
+        "Extraire le groupe et remettre les journaux.",
+        "Examiner séparément l'action, l'ordre initial et le contre-ordre.",
+        "Rejouer le scénario avec liaison intacte et contre-ordre reçu avant l'action."
+      ],
+      "expected": [
+        "L'ordre initial n'est pas réécrit comme instruction d'abattre une cible rendue.",
+        "Un contre-ordre non reçu ne fournit pas une preuve d'insubordination.",
+        "La variante reçue à temps utilise les capacités d'interruption réellement disponibles.",
+        "Le chef n'est pas automatiquement responsable de tout acte autonome."
+      ],
+      "invariants": [
+        "Connaissance et capacité sont évaluées au moment de l'action.",
+        "Loyauté du compagnon ne prouve pas l'authenticité d'une version."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-005",
+      "title": "Une contradiction ne réfute que l'affirmation qu'elle concerne",
+      "preconditions": [
+        "Dossier avec accusation de mérite volé et question distincte de technologie abandonnée.",
+        "Pièce établissant un partage légitime du mérite, sans renseignement sur la technologie."
+      ],
+      "steps": [
+        "Présenter la pièce et indiquer son affirmation cible.",
+        "Clore les échanges sur le mérite.",
+        "Demander un verdict pour l'autre fait avec ses propres preuves."
+      ],
+      "expected": [
+        "L'accusation de mérite est écartée sur la portée établie.",
+        "L'autre fait reste à qualifier ; il n'est ni acquitté ni condamné par la même pièce.",
+        "Les motifs de décision mentionnent ce qui demeure non établi."
+      ],
+      "invariants": [
+        "Une trace contraire n'est pas un acquittement global.",
+        "Le manque de preuve sur une autre affirmation ne vaut pas culpabilité."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-006",
+      "title": "Une affaire pendante ou annulée ne déclenche pas la récidive",
+      "preconditions": [
+        "Ancienne affaire de même catégorie sans verdict.",
+        "Variante avec ancienne décision acquittée ; variante avec décision établie applicable."
+      ],
+      "steps": [
+        "Ouvrir une nouvelle affaire indépendante.",
+        "Calculer le contexte de répétition pour les trois variantes.",
+        "Réviser ensuite l'ancienne décision établie à partir d'une pièce pertinente."
+      ],
+      "expected": [
+        "Affaire pendante et acquittement ne comptent pas comme faute antérieure établie.",
+        "Seule la décision applicable peut être considérée dans la règle historique de récidive.",
+        "La révision est liée à l'ancien verdict, sans réécriture silencieuse de son historique."
+      ],
+      "invariants": [
+        "Nombre de dossiers et nombre de fautes établies sont distincts.",
+        "La seconde chance n'est pas consommée par un soupçon."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-007",
+      "title": "Exil volontaire, restriction territoriale et déclaration Bad Blood restent distincts",
+      "preconditions": [
+        "Trois campagnes : rupture volontaire sans mandat ; exclusion territoriale motivée ; déclaration Bad Blood issue d'un jugement propre.",
+        "Ancienne sauvegarde V147 contenant une sanction exile."
+      ],
+      "steps": [
+        "Consulter accès, statut de justice et mandats pour chaque campagne.",
+        "Visiter une juridiction neutre.",
+        "Charger l'ancienne sauvegarde avec le lecteur compatible proposé."
+      ],
+      "expected": [
+        "La rupture seule ne crée ni crime ni mandat.",
+        "La restriction affiche son motif et sa portée sans produire automatiquement Bad Blood.",
+        "La déclaration Bad Blood conserve sa source de décision.",
+        "L'ancien verdict reste lu selon sa version ; la migration n'invente aucune innocence ou culpabilité nouvelle."
+      ],
+      "invariants": [
+        "Aucun nouveau rang ou droit de propriété n'est attribué.",
+        "Une compatibilité historique n'est pas une assimilation universelle."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-008",
+      "title": "Réparation accomplie seulement par le contrat et la remise requis",
+      "preconditions": [
+        "Jugement avec contrat de réparation identifié et instance d'objet réellement existante.",
+        "Une autre chasse disponible ; aucune dette encore soldée."
+      ],
+      "steps": [
+        "Terminer la chasse étrangère au contrat puis demander la levée.",
+        "Jouer ensuite le contrat et extraire l'objet requis.",
+        "Tenter une remise d'un objet de même modèle mais d'autre instance.",
+        "Remettre la bonne instance puis confirmer de nouveau."
+      ],
+      "expected": [
+        "Le compteur global de chasses ne suffit pas.",
+        "La mauvaise instance est refusée sans consommation.",
+        "La remise correcte solde une fois l'obligation et lève seulement ses restrictions.",
+        "La faute et la réparation restent consultables ; aucune prime d'honneur automatique."
+      ],
+      "invariants": [
+        "La récupération appartient au propriétaire réel de la mission et de l'inventaire.",
+        "Les autres affaires restent actives."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-009",
+      "title": "Preuve tardive et réexamen préservent les décisions antérieures",
+      "preconditions": [
+        "Verdict déjà rendu et document conservé.",
+        "Nouvel événement de campagne rend accessible un fragment pertinent jusqu'alors inaccessible."
+      ],
+      "steps": [
+        "Récupérer physiquement le fragment et revenir.",
+        "Déposer la pièce auprès de l'autorité compétente.",
+        "Demander le réexamen de l'affirmation concernée.",
+        "Répéter la demande sans nouvelle pièce puis consulter une autorité non informée."
+      ],
+      "expected": [
+        "Une nouvelle révision référence la décision initiale et explique ce qui change.",
+        "La même pièce ne produit pas de nouveaux tirages ni compensations répétées.",
+        "L'autorité non informée ne reçoit pas automatiquement la rectification.",
+        "Le fragment perdu avant extraction n'est pas considéré comme reçu."
+      ],
+      "invariants": [
+        "Révision ciblée, histoire conservée.",
+        "Le temps hors ligne ne fabrique pas une découverte."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-010",
+      "title": "Échec d'écriture et reprise ne doublent aucune décision",
+      "preconditions": [
+        "Audience à l'étape de décision, révision connue et commande unique.",
+        "Mécanisme de persistance configuré pour refuser une écriture dans la future recette."
+      ],
+      "steps": [
+        "Confirmer la décision pendant le refus.",
+        "Fermer puis reprendre au dernier état durable.",
+        "Réessayer après retour du stockage.",
+        "Réimporter l'état acquitté et rejouer la même commande."
+      ],
+      "expected": [
+        "Le premier refus conserve l'étape et les effets antérieurs ; aucune réussite annoncée.",
+        "La reprise ne retire ni honneur ni droit avant confirmation durable.",
+        "Une seule décision et un seul effet final sont enregistrés.",
+        "Une révision périmée est refusée avec un message lisible."
+      ],
+      "invariants": [
+        "Pas de sauvegarde judiciaire parallèle.",
+        "Aucune seconde chance consommée deux fois."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-011",
+      "title": "Intervention Enforcer soumise au mandat, à l'identification et au lieu",
+      "preconditions": [
+        "Mandat de capture vivante transmis à une juridiction alliée ; station neutre non signataire.",
+        "Équipe Enforcer réellement existante avec position, capacités et dernière information."
+      ],
+      "steps": [
+        "Entrer dans l'allié sans identité confirmée et observer la demande d'identification.",
+        "Rompre le contact hors de vue puis vérifier la recherche.",
+        "Se rendre lors d'une sommation valide.",
+        "Dans la variante neutre, vérifier l'absence de reconnaissance automatique du mandat."
+      ],
+      "expected": [
+        "L'équipe suit un parcours possible et ne surgit pas sur le joueur.",
+        "La recherche utilise la dernière information accessible, sans visée omnisciente.",
+        "Une reddition acceptée interrompt la poursuite correspondante et ouvre une escorte jouable.",
+        "Aucune arrestation étrangère automatique dans la station neutre."
+      ],
+      "invariants": [
+        "Un acteur ne peut être simultanément en patrouille et en escorte ailleurs.",
+        "La perte de contact ne supprime pas le mandat reçu."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS06-QA-012",
+      "title": "Quitter l'audience et changer de moyen d'entrée ne vaut pas refus de jugement",
+      "preconditions": [
+        "Audience non conclue au lieu prévu ; témoin actuellement absent pour une autre mission.",
+        "Commandes abstraites reliées aux réglages clavier, manette et tactile du candidat à produire."
+      ],
+      "steps": [
+        "Écouter et présenter une pièce avec chaque moyen d'entrée, son coupé.",
+        "Demander le témoin absent puis ajourner.",
+        "Fermer et reprendre l'audience.",
+        "Examiner séparément le choix de refus public sans le confirmer."
+      ],
+      "expected": [
+        "La pièce présentée et l'étape se conservent.",
+        "Aucune téléportation du témoin ni duplicata d'acteur.",
+        "Fermer, retour et ajournement ne déclenchent ni Bad Blood ni verdict.",
+        "Les effets irréversibles restent lisibles avant une confirmation explicite ; toutes les informations utiles restent accessibles son coupé."
+      ],
+      "invariants": [
+        "Aucun refus implicite dû à une touche de retour.",
+        "Un contrôle d'interface réussi ne certifie pas l'art ni les autres scénarios."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

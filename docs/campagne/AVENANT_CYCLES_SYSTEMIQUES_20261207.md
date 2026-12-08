@@ -1,5 +1,7 @@
 # Avenant du 7 décembre 2026 — Cycles de vie des systèmes
 
+**Complément du 8 décembre :** le [lot parallèle R1 — SYS-03, SYS-05 et SYS-06](approfondissement-systemique-20261207/LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md) développe les expéditions, l'occupation et la justice, avec audit des fondations, transitions, parcours, besoins d'art et recettes. Les fiches du 7 décembre sont conservées ; la méthode permet désormais de travailler plusieurs systèmes en parallèle selon leurs dépendances.
+
 Ce texte est une **annexe officielle de lecture du dossier GitHub** rattachée à [BIBLE_DE_CAMPAGNE.md](BIBLE_DE_CAMPAGNE.md). Elle ne remplace pas le document vivant externe indiqué dans [l'index de campagne](README.md) et ne doit pas écraser silencieusement les avenants antérieurs.
 
 Le besoin est né d'une lacune identifiée sur les abordages : la V1 prévoit déjà objectifs, couloirs, ennemis et extraction, mais ne couvrait pas de bout en bout **sabotage → compte à rebours → fuite par les ponts → retour au sas → désamarrage → cinématique d'explosion → conséquences persistantes**. La même méthode a été appliquée à 18 autres systèmes.

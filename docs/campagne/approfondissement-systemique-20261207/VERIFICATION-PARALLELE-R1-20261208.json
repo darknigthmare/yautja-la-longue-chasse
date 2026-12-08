@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-08",
+  "scope": "documentation-only",
+  "sourceCommit": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+  "documentsChanged": 21,
+  "checks": {
+    "scenarioJson": "passed",
+    "scenarioIdsUnique": 42,
+    "scenarioCounts": {
+      "SYS-03+SYS-05+SYS-06": 6,
+      "SYS-03": 12,
+      "SYS-05": 12,
+      "SYS-06": 12
+    },
+    "allScenarioExecutionStatuses": "not-executed",
+    "productionCsvRows": 36,
+    "taskIdsUnique": 36,
+    "taskSourceConcordance": "passed",
+    "namedTaskDependenciesExist": "passed",
+    "namedTaskDependencyGraph": "acyclic",
+    "historicalBibleBytePreservationExceptAdditiveParagraph": "passed",
+    "documentaryScopeOnly": "passed",
+    "gitDiffWhitespace": "passed",
+    "localLinkOccurrencesChecked": 85,
+    "localLinkTargetsUnique": 44,
+    "codePathOccurrencesChecked": 11
+  },
+  "chapterWordCounts": {
+    "SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md": 5336,
+    "SYS05-OCCUPATION-RAVITAILLEMENT-R1-20261208.md": 4683,
+    "SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md": 4240
+  },
+  "runtimeTestsExecuted": 0,
+  "browserScenariosExecuted": 0,
+  "assetsGenerated": 0,
+  "limitations": [
+    "Les scénarios JSON sont des recettes non exécutées.",
+    "Les contrats proposés ne sont pas implémentés par ce lot.",
+    "Les contrôles de liens portent sur les nouveaux liens des documents modifiés et tous les liens des nouveaux documents.",
+    "Les sources Git et symboles ont été inspectés, sans build ni qualification du jeu."
+  ],
+  "files": [
+    {
+      "path": "docs/campagne/AVENANT_CYCLES_SYSTEMIQUES_20261207.md",
+      "sha256": "19dd9bd2fcd9eb0cf986e92f619587edfc9a6842a6aebee04ae9e4e7a6ce4171"
+    },
+    {
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "sha256": "24ff55c708f407e6f0f62f1ee23dc0a9fe95ea390b47d9c7702e25c171a5123e"
+    },
+    {
+      "path": "docs/campagne/README.md",
+      "sha256": "a666b96482a6a4503eeb2b48df214fc1bf8937fefd44de92de9bf471235b5dbf"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/03-exploration-planetaire-expedition.md",
+      "sha256": "716edb52993037326c60062a3e4e3ec1a7cf3d09be4e2b3295cf6552f5d195bc"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/05-guerre-des-clans-conquete-occupation.md",
+      "sha256": "417a14315c10ba0cbf6f76f27c9a0505ead446d291d50296cf6f6bd73ef6cb28"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/06-honneur-rites-et-bad-blood.md",
+      "sha256": "4fb60a8d7ceba273053501fc8dbf3c09ec7b4eb71adb254bacb1a2118f12b01a"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md",
+      "sha256": "0074882d67b1a8c740d69eea057d5d03425ea12cd4ddfb96ffc914c87950ea0b"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md",
+      "sha256": "e79665031916ea0cc47002c10bb9af54babe5887bd6b91c1e6ec1704eaabdd5a"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/MATRICE_SCENARIOS_QA.md",
+      "sha256": "f575f10e8e0d109fe9221346cfabf6158c40bf3bf2769c7786271cf3793d445e"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/README.md",
+      "sha256": "5ee61d9b9a7f7959266d40cdf8bd46f2d8bf404b036fda1dcbb05d156e7f685f"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/REGLES_TRANSVERSALES.md",
+      "sha256": "a307000e109b507a082b2afe00d117b321e30e91ad45fa005c30845cd2ca3e9b"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SCENARIOS-INTERSYSTEMES-R1-20261208.json",
+      "sha256": "e80e8ff8ec7193631efc561e7adbda1a7fcb613246af5459d1d9fa350635f33d"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R1-20261208.csv",
+      "sha256": "563dfeb9a4ce7be473fee4eb2dd971e659f306bb5c378001b028ae1c71629f18"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md",
+      "sha256": "ca812ee0e4b08dabf998aad5dbbd51447c6d0c685a681ab6639cd324c0bce11f"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS03-SCENARIOS-R1-20261208.json",
+      "sha256": "74b07ef6bb75be7f6a56477ca745ac47d98930cf1ce68a06ae07c74d7ec7d1d7"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS05-OCCUPATION-RAVITAILLEMENT-R1-20261208.md",
+      "sha256": "26b8403b804e7963feb8e4d79639309b85fda2c0daa5d1a5e93db47236f9449f"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS05-SCENARIOS-R1-20261208.json",
+      "sha256": "6d35da0c074f437e83e99e7a0110dd5e7906ea7338cd1b3898d672fe5212a594"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md",
+      "sha256": "12a28615daa6414acfad79db7c75de328c7e11c179b2049d61d6676fb3241cda"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS06-SCENARIOS-R1-20261208.json",
+      "sha256": "8fce9b9fb07e7bfb7bd3d2a12c34d0811fd2fc3d7fd81f6daef590c52647a4c7"
+    }
+  ]
+}

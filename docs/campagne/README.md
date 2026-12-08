@@ -1,5 +1,7 @@
 # Bible de campagne
 
+**8 décembre 2026 — trois chantiers approfondis en parallèle :** [SYS-03 expéditions, SYS-05 occupation/ravitaillement et SYS-06 preuves/justice](approfondissement-systemique-20261207/LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md). Douze parcours originaux décrits, [36 travaux de production](approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R1-20261208.csv) et 42 recettes non exécutées. Statut : conception détaillée raccordée aux sources ; aucun nouveau gameplay ni sprite produit dans ce lot.
+
 **Nouveau complément transversal (7 décembre 2026) :** [Avenant des cycles systémiques](AVENANT_CYCLES_SYSTEMIQUES_20261207.md) — [19 dossiers de gameplay](approfondissement-systemique-20261207/README.md), [règles communes](approfondissement-systemique-20261207/REGLES_TRANSVERSALES.md) et [feuille de route](approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md). Statut de ce lot : documentation conçue, sans intégration runtime ou nouveaux sprites.
 
 ## Document principal et note de référence

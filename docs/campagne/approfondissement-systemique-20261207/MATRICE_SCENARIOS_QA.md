@@ -2,6 +2,10 @@
 
 **À exécuter pendant les PR de code futures ; aucune de ces recettes n'est validée par la seule rédaction du document.** Les IDs de recettes détaillées par système sont dans chaque fiche.
 
+## Complément R1 — 8 décembre 2026
+
+Le [lot parallèle SYS-03/SYS-05/SYS-06](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md) ajoute **42 scénarios déclaratifs non exécutés**, avec préconditions, actions, résultats attendus et invariants : [12 expéditions](SYS03-SCENARIOS-R1-20261208.json), [12 occupations](SYS05-SCENARIOS-R1-20261208.json), [12 audiences/justice](SYS06-SCENARIOS-R1-20261208.json) et [6 raccords inter-systèmes](SCENARIOS-INTERSYSTEMES-R1-20261208.json). Les identifiants historiques ci-dessous restent conservés ; la validation de structure des JSON ne valide pas leur gameplay.
+
 ## Scénarios par cycle
 
 | Système | Situation à provoquer | Invariant attendu |

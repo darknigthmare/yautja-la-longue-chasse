@@ -61,6 +61,8 @@ type ProposedCycleReceipt = {
 
 **Principes transactionnels :** retenir la méthode de sauvegarde actuelle et écrire les effets sous un reçu unique ; une tentative interrompue rejoue seulement l'étape non appliquée. Les inventaires, la réputation et les droits de clan ne doivent pas être mis à jour en trois écritures indépendantes susceptibles de diverger.
 
+**Précision R1 du 8 décembre :** cette atomicité concerne les effets détenus par le même propriétaire de sauvegarde. `SaveGame`, les fronts libres et les campagnes de conquête disposent de stockages distincts dans la base inspectée. Leur [protocole de transfert proposé](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md) exige réservation, preuve source, application idempotente et confirmation ; aucune transaction globale déjà implémentée n'est supposée. Un transfert incomplet reste visible comme tel et ne rend pas le même acteur ou stock disponible aux deux extrémités.
+
 ## 4. Dictionnaire de statuts obligatoires
 
 | Statut | Définition |
