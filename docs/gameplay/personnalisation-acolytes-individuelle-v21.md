@@ -21,12 +21,14 @@ La possession d'un masque de film, le rang ou le droit d'un clan ne sont **jamai
 
 | Composant | Choix V21 | Effet de gameplay |
 | --- | --- | --- |
-| Coiffure dreadlocks | classique / cerclée / tressée / vétéran | Variation visuelle, rig Yautja existant |
+| Coiffure dreadlocks | classique / cerclée / tressée / vétéran / ancienne / temple / Feral / chasseuse | Variation visuelle, rig Yautja existant |
 | Teinte dreadlocks | obsidienne / terre sombre / cendres | Pigment, aucun ADN modifié |
 | Teinte générale de l'armure | bronze / acier sombre / obsidienne | Peinture, pas une nouvelle plaque ou résistance |
 | Couleur du laser de visée | ambre / cyan / rouge / violet / électrique | Couleur visuelle, aucun module ni cible garanti |
 
-La vue préalable propose les **deux directions G/D**. Les mêmes quatre propriétés sont appliquées aux rigs natifs des quartiers (et emplacements de soin) et aux assets individuels des chasseurs en triade. Les compagnons ont leurs propres banques de corps/armures/masques ; l'apparence du joueur **n'est pas réutilisée**.
+Quatre préréglages purement cosmétiques — **Bronze du clan**, **Traque nocturne**, **Cendres des Forges** et **Rites des dunes** — utilisent les mêmes paramètres, sans activer de nouveau statut de faction ni vendre une tenue. Les huit coiffures déjà prises en charge par le rig restent disponibles et la remise à l'origine conserve même les dreadlocks ancestrales/du Temple/Feral/chasseuse.
+
+La vue préalable propose les **deux directions G/D**, et un commutateur d’inspection du visage **sans biomask**, qui ne déséquipe pas réellement le masque ni ne modifie la sauvegarde. Aucun nouvel asset facial n'est déclaré certifié 1:1. Les mêmes quatre propriétés sont appliquées aux rigs natifs des quartiers (et emplacements de soin) et aux assets individuels des chasseurs en triade. Les compagnons ont leurs propres banques de corps/armures/masques ; l'apparence du joueur **n'est pas réutilisée**.
 
 Le jeu **fige une copie des tenues au montage d'une chasse** pour que la personnalisation ne transforme pas le partenaire pendant une simulation, un replay ou une reprise de checkpoint.
 
