@@ -87,6 +87,8 @@ export function deformYautjaFacePointV267(x: number, y: number, sample: YautjaFa
   }
   const jaw = weight(reg.mouth[0], reg.mouth[1] + .075, .13, .14);
   dy += jaw * sample.jawOpen * .032;
+  // Reuse the registered lower-mouth field for soft compression, without a new anatomical anchor.
+  dx += (reg.mouth[0] - x) * sample.throatCompression * .10 * jaw;
   for (const [eye, blink] of [[reg.leftEye, sample.leftBlink], [reg.rightEye, sample.rightBlink]] as const) {
     const w = weight(eye[0], eye[1], .072, .065);
     dy += (eye[1] - y) * blink * .86 * w;

@@ -28,6 +28,11 @@ import {createIslesHunterSupportV268,stepIslesHunterSupportV268,commandIslesHoun
 import {IslesFieldPanelV268,IslesSupportPanelV268,islesSupportRefusalV268,type IslesSupportCommandV268} from "./isles/IslesFieldPanelsV268";
 import {houndOrdersV147} from "./systems/huntingHoundsV147";
 import { previewIslesLeapV268 } from "./isles/islesLeapV268";
+import type {ModularHunterCanvasFrame} from "./HuntCanvas";
+import {buildIslesHunterAppearanceV269,type IslesHunterPresentationFrameV269} from "./isles/islesHunterPresentationV269";
+import {createIslesRemoteHuntersV269} from "./isles/islesRemoteHunterV269";
+import {createIslesWorldClockV269} from "./isles/islesWorldClockV269";
+import {createIslesNetClientV1,islesRoomUrlV1} from "./isles/islesNetClientV1";
 import tuningJson from "./data/islesTuningV1.json";
 import testMapJson from "./data/islesMapTestV1.json";
 import verdantMapJson from "./data/islesMapVerdantV1.json";
@@ -210,7 +215,9 @@ function drawLocalTerrain(canvas: HTMLCanvasElement, map: IslesMapV1, centerX: n
 /** A hunt with others: the code of the room and the name of this hunter. */
 interface IslesRoomV1 { code: string; name: string }
 
-function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hunter}: {
+function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hunter, roomSocket, localRoom}: {
+  roomSocket?: (url:string)=>IslesSocketV1;
+  localRoom?:{url:string;name:string};
   hunter: IslesHunterLoadoutV268;
   kind: PlayKind;
   seed: number;
@@ -288,7 +295,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
     let faceCue:{cue:YautjaVocalCue;at:number;receipt:YautjaVocalReceipt|null}|null=null;
     let cloakChangedAt=-100,cloakFromAmount=0,cloakRupture:YautjaCloakRupture="manual";
     let leap=freshPredatorLeapState(),leapPreview=previewIslesLeapV268(actor,map,movement,0);
-    let pausedNow=false,footstepAt=0,aiming=false;
+    let pausedNow=false,footstepAt=0,aiming=false,hunterDeadFor=0;
     const accessibility=normalizeHuntAccessibilityV112(hunter.settings.huntAccessibility);
     let holdToggles=stepHoldTogglesV112(undefined,{up:false,aim:false},true);
     let aimTarget:ReturnType<typeof collectIslesSubjectsV268>[number]|undefined;
@@ -383,7 +390,8 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
       const at = placePoint(placeId, lair.tile);
       return at ? [{...at, text: lair.text}] : [];
     })) : [];
-    const worldHour = () => freeRules.clock.startHour + seconds / freeRules.clock.realSecondsPerHour;
+    const worldClock=createIslesWorldClockV269();
+    const worldHour = () => freeRules.clock.startHour + worldClock.worldSeconds(seconds) / freeRules.clock.realSecondsPerHour;
     const living = archipelago ? (() => {
       const ground = (x: number, z: number) => archipelago.tileAt(Math.floor(x / map.tileMeters), Math.floor(z / map.tileMeters));
       let network = createIslesTransportNetworkV1(livingJson as unknown as IslesLivingTransportV1, archipelagoJson as unknown as IslesArchipelagoSourceV1, ground);
@@ -403,7 +411,26 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
     // The room of the hunt with others: the same world (its seed comes from the code), the other hunters, the shared deaths and clock.
     const hunterId = (globalThis.crypto?.randomUUID?.() ?? String(Math.random()).slice(2)).slice(0, 36);
     const realtime: IslesRealtimeClientV1 | null = living && roomCode ? createIslesRealtimeClientV1({projectUrl: cloudConfigJson.url, publishableKey: cloudConfigJson.publishableKey,
-      code: roomCode, id: hunterId, name: roomName, open: url => new WebSocket(url) as unknown as IslesSocketV1, clock: () => performance.now()}) : null;
+      code: roomCode, id: hunterId, name: roomName, open: roomSocket??(url => new WebSocket(url) as unknown as IslesSocketV1), clock: () => performance.now()}) : null;
+    // The existing loopback test-island protocol can be hosted by a client fixture.
+    // Standard game sessions never enable this seam and retain their authorities.
+    const localNet=kind==="view"&&localRoom&&islesRoomUrlV1(localRoom.url)?createIslesNetClientV1(localRoom.url,localRoom.name,()=>{}):null;
+    const remoteHunters=createIslesRemoteHuntersV269();
+    const nativeAppearance=buildIslesHunterAppearanceV269(hunter);
+    let appearanceSent=false,localNetSpawned=false,netStateAt=-1;
+    let flashSequence=0,lastNetworkFlash=-100,faceSequence=0,lastNetworkFace=-100;
+    let lastNetworkCue:IslesHunterPresentationFrameV269["faceCue"];
+    const presentationFrame=():IslesHunterPresentationFrameV269=>{
+      const frame=localHunterFrame();
+      if(maskFlashAt!==lastNetworkFlash){lastNetworkFlash=maskFlashAt;if(maskFlashAt>=0)flashSequence++;}
+      if(faceCue&&faceCue.at!==lastNetworkFace&&faceCue.receipt?.time()!=null){lastNetworkFace=faceCue.at;faceSequence++;lastNetworkCue={seq:faceSequence,cue:faceCue.cue};}
+      return {pose:frame.pose,phase:frame.phase??seconds*(frame.pose==="run"?1.8:.25),speed:(frame.speed??0)/40,verticalVelocity:(frame.verticalVelocity??0)/40,
+        maskWorn,weaponSlot:equipment.selected,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),plasmaHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),aiming:frame.aiming??false,aimAngle:frame.aimAngle??0,bladeExtension:frame.bladeExtension??0,
+        mud:fieldcraft.mud.coating,cloakProfile,cloakAmount:sampleYautjaCloakV267({profile:cloakProfile,cloaked:actor.cloaked,now:seconds,changedAt:cloakChangedAt,fromAmount:cloakFromAmount}).cloakAmount,
+        ...(leap.phase!=="idle"?{leap:{phase:leap.phase,charge:leap.charge,elapsedSeconds:leap.elapsedSeconds}}:{}),
+        ...(flashSequence?{maskFlash:{seq:flashSequence}}:{}),
+        ...(lastNetworkCue?{faceCue:lastNetworkCue}:{})};
+    };
     let roomStateAt = 0, roomClockAt = 0, roomMission = ISLES_ROOM_NO_MISSION_V1, roomChat: IslesRoomChatLineV1[] = [], roomHunters = 0;
     const missionSteps = Object.fromEntries((missionsJson as unknown as IslesMissionsRulesV1).list.map(item => [item.id, item.steps.length]));
     /** Sends where this hunter stands in its mission, and keeps it as the room's mission seen from here. */
@@ -432,13 +459,23 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
     };
     /** Sends this hunter's state, takes the messages of the others: kills, clock of the eldest, forced events. */
     const syncRoom = () => {
+      const networkNow=performance.now()/1000;
+      if(localNet?.status==="open"){
+        if(!localNetSpawned&&localNet.spawn){actor=createIslesActorV1(map,localNet.spawn.x,localNet.spawn.z,cloak);localNetSpawned=true;}
+        const correction=localNet.takeCorrection();if(correction)actor={...actor,...correction,vx:0,vy:0,vz:0};
+      }
+      const visualClient=realtime??localNet;
+      if(visualClient?.status==="open"){
+        if(!appearanceSent&&nativeAppearance)appearanceSent=visualClient.sendAppearance(nativeAppearance);
+        if(networkNow-netStateAt>=ISLES_REALTIME_TIMING_V1.stateSeconds){netStateAt=networkNow;visualClient.sendPresentation(presentationFrame());localNet?.sendInput(actor);}
+      }
       if (!realtime || !living || realtime.status !== "open") return;
-      if (seconds - roomStateAt >= ISLES_REALTIME_TIMING_V1.stateSeconds) {
-        roomStateAt = seconds;
-        realtime.send({type: "state", t: seconds, state: {x: actor.x, y: actor.y, z: actor.z, facing: actor.facing, cloaked: actor.cloaked,
+      if (networkNow - roomStateAt >= ISLES_REALTIME_TIMING_V1.stateSeconds) {
+        roomStateAt = networkNow;
+        realtime.send({type: "state", t: networkNow, state: {x: actor.x, y: actor.y, z: actor.z, facing: actor.facing, cloaked: actor.cloaked,
           health: Math.max(0, living.health), riding: living.riding, inside: inside?.placeId ?? null}});
       }
-      if (realtime.eldest() && seconds - roomClockAt >= ISLES_REALTIME_TIMING_V1.clockSeconds) { roomClockAt = seconds; realtime.send({type: "clock", seconds}); }
+      if (realtime.eldest() && networkNow - roomClockAt >= ISLES_REALTIME_TIMING_V1.clockSeconds) { roomClockAt = networkNow; realtime.send({type: "clock", seconds:worldClock.worldSeconds(seconds)}); }
       const note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
       const taken = realtime.take(), hunters = realtime.hunters();
       // The room's mission: the eldest leads, a companion can only move it forward (islesRoomMissionV1).
@@ -472,7 +509,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
         }
         if (message.type === "kill" && message.kind === "person") living.people = islesPeopleRemoteDeathV1(living.people, message.target);
         else if (message.type === "kill") living.fauna = islesFaunaRemoteDeathV1(living.fauna, message.target);
-        else if (message.type === "clock" && !realtime.eldest() && Math.abs(message.seconds - seconds) > 0.5) seconds = message.seconds;
+        else if (message.type === "clock" && !realtime.eldest() && message.from===hunters[0]?.id) worldClock.follow(message.seconds,seconds);
         else if (message.type === "event") living.forcedEvents = {...living.forcedEvents, [message.id]: worldHour()};
       }
     };
@@ -838,7 +875,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
         living.reacting = reactions;
         if (peopleRules.crews?.reactions) living.delays = islesVehicleDelaysStepV1(living.delays, reactions, peopleRules.crews.reactions, dt);
         const vehiclesFrom = nowMs();
-        living.vehicles = islesVehiclesAtV1(living.network, seconds + dt, {x: actor.x, z: actor.z, radius: 420}, {delays: living.delays})
+        living.vehicles = islesVehiclesAtV1(living.network, worldClock.worldSeconds(seconds + dt), {x: actor.x, z: actor.z, radius: 420}, {delays: living.delays})
           // Aircraft keep clear of the relief between two stops, whatever their cruise altitude.
           .map(v => v.cls === "air" && !v.stopped ? {...v, y: Math.max(v.y, Math.min(v.y + AIR_CLEARANCE, archipelago.tileAt(Math.floor(v.x / map.tileMeters), Math.floor(v.z / map.tileMeters)).height + AIR_CLEARANCE * Math.min(1, v.speed / 20)))} : v);
         spent("vehicles", vehiclesFrom);
@@ -884,7 +921,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
         // Wildlife of the island: it flees, charges or hunts; the wrist blades and the plasma caster answer.
         const h = {...livingJson.hunter,health:armor.maxHealth}, note = (text: string) => { living.log.push(text); if (living.log.length > 4) living.log.shift(); };
         // Lava bombs of an eruption around the summit.
-        const lava = living.deadFor <= 0 && !living.riding ? islesEventHazardDamageV1(living.events, zoneAt, actor, seconds, seconds + dt, seed) : 0;
+        const lava = living.deadFor <= 0 && !living.riding ? islesEventHazardDamageV1(living.events, zoneAt, actor, worldClock.worldSeconds(seconds), worldClock.worldSeconds(seconds + dt), seed) : 0;
         if (lava > 0) { living.health -= lava; living.hurtAt = seconds; note("Bombe de lave : − " + lava); }
         const fired = arsenal.events.includes("plasma");
         if (fired) living.plasmaAt = seconds;
@@ -1148,6 +1185,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
       if(actor.grounded&&Math.hypot(actor.vx,actor.vz)>1&&seconds-footstepAt>(actor.running?.24:.42)){audio.playSfx("footstep");footstepAt=seconds;}
       if(health()<beforeHealth){audio.playSfx("hit");speak("pain");}
       if(maskWorn&&effects.automaticEyeFlash&&arsenal.events.includes("plasma"))maskFlashAt=seconds;
+      hunterDeadFor=health()<=0?hunterDeadFor+dt:0;
       seconds += dt;
       syncRoom();
       spent("simulate", simulateFrom);
@@ -1162,20 +1200,27 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
     ] : [];
     const markerPoint = (name: string, index: number) => { const [x, z] = map.markers[name][index]; return tileCenterV1(map, x, z); };
 
+    const localHunterFrame=():ModularHunterCanvasFrame=>{
+      const front=Math.sin(actor.facing-yaw)>=0?1:-1, speed=Math.hypot(actor.vx,actor.vz)*40;
+      const faceTime=faceCue?.receipt?.time();
+      const activeFace=faceCue&&faceCue.cue!=="breath"&&faceTime!==null?{cue:faceCue.cue,at:faceCue.at}:undefined;
+      const aimAngle=aimTarget?Math.atan2(-(aimTarget.y+1-actor.y-1.35),Math.hypot(aimTarget.x-actor.x,aimTarget.z-actor.z)):0;
+      const aim=aiming||equipment.chargeSeconds>0;
+      return {seconds,paused:pausedNow,weaponChargeSeconds:equipment.chargeSeconds,weaponHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),plasmaHeat:Math.min(1,equipment.heat/freeRules.player.plasmaOverheat),pose:actor.climbing?"climb":!actor.grounded?(actor.vy>0?"jump":"fall"):speed>12?"run":"idle",
+        speed,verticalVelocity:-actor.vy*40,facing:front,maskWorn,weaponSlot:equipment.selected,
+        bladeExtension:equipment.melee.phase!=="idle"?1:0,aiming:aim,aimAngle,faceCue:activeFace,vocalReceipt:faceTime!==null?faceCue?.receipt:undefined,maskFlashAt,
+        faceIntent:{gaze:aim?{x:Math.cos(aimAngle)*.7,y:Math.sin(aimAngle)*.7,weight:1}:null,exertion:Math.min(1,Math.max(speed/400,Math.abs(actor.vy*40)/700))},
+        rigFrame:leap.phase!=="idle"?solvePredatorLeapRig({pose:"idle",worldX:64,worldY:70,scale:1,facing:front,verticalVelocity:-actor.vy*40},leap):undefined};
+    };
+
     const entities = (): IslesViewEntityV1[] => {
       const list: IslesViewEntityV1[] = [];
       const hunterDown = (match && match.yautja.health <= 0) || free?.player.dead || !!living && living.deadFor>0;
       // Under rain the cloak shimmers: the hunter shows for an instant several times a second.
       const shimmer = actor.cloaked && !!living?.weather?.cloakFlicker && Math.sin(seconds * 23) + Math.sin(seconds * 7.3) > 1.2;
-      const front=Math.sin(actor.facing-yaw)>=0?1:-1;
-      const faceTime=faceCue?.receipt?.time();
-      const activeFace=faceCue&&faceTime!==null?{cue:faceCue.cue==="breath"?"idle" as const:faceCue.cue,at:faceTime===undefined?faceCue.at:seconds-faceTime}:undefined;
       list.push({id:"me",kind:"yautja",x:actor.x,y:actor.y,z:actor.z,facing:actor.facing,cloaked:actor.cloaked,opacity:hunterDown?.3:1,
-        cloakProfile,cloakChangedAt,cloakFromAmount,cloakRupture,signature:{material:"yautja",heat:shimmer?.8:undefined,alive:!hunterDown,mud:fieldcraft.mud.coating},
-        hunterFrame:{seconds,pose:actor.climbing?"climb":!actor.grounded?(actor.vy>0?"jump":"fall"):Math.hypot(actor.vx,actor.vz)>.3?"run":"idle",
-          speed:Math.hypot(actor.vx,actor.vz)*40,verticalVelocity:-actor.vy*40,facing:front,maskWorn,weaponSlot:equipment.selected,
-          bladeExtension:equipment.melee.phase!=="idle"?1:0,aiming:aiming||equipment.chargeSeconds>0,aimAngle:aimTarget?Math.atan2(-(aimTarget.y+1-actor.y-1.35),Math.hypot(aimTarget.x-actor.x,aimTarget.z-actor.z)):0,faceCue:activeFace,vocalReceipt:activeFace?faceCue?.receipt:undefined,maskFlashAt,
-          rigFrame:leap.phase!=="idle"?solvePredatorLeapRig({pose:"idle",worldX:64,worldY:70,scale:1,facing:front,verticalVelocity:-actor.vy*40},leap):undefined}});
+        cloakProfile,cloakChangedAt,cloakFromAmount,cloakRupture,signature:{material:"yautja",heat:shimmer?.8:undefined,alive:!hunterDown,deadFor:hunterDeadFor,mud:fieldcraft.mud.coating},
+        hunterFrame:localHunterFrame()});
       for(const member of support.companions)list.push({id:"support:"+member.id,kind:"yautja",x:member.x,y:member.y,z:member.z,facing:member.facing,downed:member.status==="downed",alive:true,
         hunterKit:{appearance:member.appearance,loadout:member.loadout},hunterFrame:{seconds,pose:(supportSpeeds.get(member.id)??0)>.3?"run":"idle",speed:(supportSpeeds.get(member.id)??0)*40,
           facing:Math.sin(member.facing-yaw)>=0?1:-1,maskWorn:!!member.appearance.biomaskId,bladeExtension:member.attackCooldown>.5?1:0}});
@@ -1207,12 +1252,17 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
         if (!living.trophies.taken.includes(spoil.id)) list.push({id: "spoils:" + spoil.kind, kind: "piece", x: spoil.x, y: spoil.y, z: spoil.z,
           facing: 0, color: "#cca66d"});
       }
-      // The other hunters of the room, in the same place (on the surface or in the same place below or inside).
-      for (const other of realtime?.remotes(performance.now()) ?? []) {
-        if (other.state.inside !== (inside?.placeId ?? null)) continue;
-        list.push({id: "remote:" + other.id, kind: "yautja", x: other.state.x, y: other.state.y, z: other.state.z, facing: other.state.facing,
-          cloaked: other.state.cloaked, opacity: other.state.health > 0 ? 1 : 0.3, color: "#8fb0a0"});
+      // Same native compositor and observer vision for both transports; absent
+      // cosmetic packets retain the older peer's established simple-volume body.
+      const peerNow=performance.now(),peerIds:string[]=[];
+      for(const other of realtime?.remotes(peerNow).slice(0,5)??[]){
+        if(other.state.inside!==(inside?.placeId??null))continue;
+        peerIds.push(other.id);list.push(remoteHunters.entity({id:other.id,state:other.state,presentation:realtime!.presentation(other.id,peerNow),nowMs:peerNow,seconds,yaw}));
       }
+      for(const other of localNet?.view(ISLES_REALTIME_TIMING_V1.viewDelayMs).players.slice(0,7)??[]){
+        peerIds.push(other.id);list.push(remoteHunters.entity({id:other.id,state:other,presentation:localNet!.presentation(other.id,peerNow),nowMs:peerNow,seconds,yaw}));
+      }
+      remoteHunters.retain(peerIds);
       if (match) {
         for (const h of match.humans) {
           if (h.status === "escaped" || h.status === "trophy" || h.fieldErasedV268) continue;
@@ -1358,7 +1408,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
         leap:leap.phase,leapCharge:leap.charge,leapValid:leapPreview.valid,notice:equipment.message,scan:Math.max(0,fieldcraft.scanReadyAt-seconds),paused:pausedNow,heat:equipment.heat/freeRules.player.plasmaOverheat,overheated:equipment.overheated,stats: scene.stats(), reverse, free: freeHud,
         world: archipelago ? (() => {
           const place = archipelago.placeAt(actor.x, actor.z);
-          const hour = worldHour() % 24, w = living?.weather, stop = living ? islesNearestStopV1(living.network, actor.x, actor.z, seconds) : null;
+          const hour = worldHour() % 24, w = living?.weather, stop = living ? islesNearestStopV1(living.network, actor.x, actor.z, worldClock.worldSeconds(seconds)) : null;
           const board = living && !living.riding ? living.vehicles.find(v => Math.hypot(v.x - actor.x, v.z - actor.z) < v.length / 2 + 6 && Math.abs(v.y + v.height - actor.y) < 16) : undefined;
           const label = (kindOf: string) => livingJson.transports[kindOf as keyof typeof livingJson.transports]?.label ?? kindOf;
           return {island: place?.island ?? "En mer", biome: place?.biome ?? "", zone: place?.zone ?? null, east: actor.x / 1000, south: actor.z / 1000,
@@ -1477,7 +1527,7 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
     if (process.env.NEXT_PUBLIC_ISLES_V1_QA === "1" && navigator.webdriver) {
       // Browser QA hooks (scripts/qa-isles-browser-v1.mjs); absent for players.
       window.__islesV1 = {
-        kind, equipment:()=>equipment,leap:()=>leap,vision:()=>vision,paused:()=>pausedNow,mask:()=>maskWorn,seconds:()=>seconds,
+        kind, hunterVisuals:()=>scene.hunterVisuals(),nativeCapture:(id:string)=>scene.nativeHunterCapture(id),nativeAppearance:()=>nativeAppearance,localRoom:()=>localNet&&({id:localNet.id,status:localNet.status,view:localNet.view(ISLES_REALTIME_TIMING_V1.viewDelayMs)}),remotePresentation:()=>({slots:remoteHunters.size(),peers:(realtime?.remotes(performance.now()).map(peer=>({id:peer.id,view:realtime.presentation(peer.id)}))??localNet?.view(150).players.map(peer=>({id:peer.id,view:localNet.presentation(peer.id)}))??[])}), equipment:()=>equipment,leap:()=>leap,vision:()=>vision,paused:()=>pausedNow,mask:()=>maskWorn,seconds:()=>seconds,
         face:()=>({cue:faceCue?.cue,audioAge:faceCue?.receipt?.time()??null,maskFlashAt,cloakChangedAt,cloakProfile}),
         actor: () => actor, match: () => match, free: () => free, world: () => world, stats: () => scene.stats(),
         timing: (reset = false) => { const copy = {...timing}; if (reset) for (const key of Object.keys(timing)) delete timing[key]; return copy; }, rotation: () => rotation,
@@ -1513,7 +1563,8 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
         calm: () => { if (living) { living.people = islesPeopleClearAlertV1(living.people, peopleRules); living.health = armor.maxHealth; living.deadFor = 0; } },
         living: () => living && {honor: living.honor, health: living.health, log: living.log, vehicles: living.vehicles, riding: living.riding, weather: living.weather, hour: worldHour(), stops: living.network.stops, lines: living.network.lines.map(l => ({id: l.id, kind: l.kind, vehicles: l.vehicles}))},
         vehiclesAt: (time: number, x: number, z: number, radius: number) => living ? islesVehiclesAtV1(living.network, time, {x, z, radius}) : [],
-        clock: (to: number) => { seconds = to; },
+        clock: (to: number) => { worldClock.follow(to,seconds); },
+        roomClock:()=>({simulationSeconds:seconds,worldSeconds:worldClock.worldSeconds(seconds)}),
         // The next game day (from `fromDay`) when a legendary is met (recipe).
         legendaryDay: (id: string, fromDay: number) => {
           const list = livingJson.legendaries as unknown as IslesFaunaLegendaryV1[], index = list.findIndex(item => item.id === id);
@@ -1545,11 +1596,11 @@ function IslesPlayV1({kind, seed, room, onQuit, readProfileStorage, embedded, hu
       window.removeEventListener("blur", blur);
       canvas.removeEventListener("wheel", wheel);
       persist();
-      realtime?.close();
+      realtime?.close();localNet?.close();remoteHunters.clear();
       scene.dispose();
       delete window.__islesV1;
     };
-  }, [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter]);
+  }, [kind, seed, restart, readProfileStorage, roomCode, roomName, hunter, roomSocket, localRoom]);
 
   const r = hud?.reverse, f = hud?.free, w = hud?.world;
   const ariaLabel = kind === "reverse" ? "Verdant, vue isométrique de la Chasse inversée" : kind === "free" ? "Verdant en chasse libre, vue isométrique" : kind === "world" ? "Archipel entier, vue isométrique" : "Île de test, vue isométrique";
@@ -1720,6 +1771,10 @@ function profileSummary(profile: IslesProfileV1): string {
 }
 
 interface IslesModeProps {
+  /** Client-only transport seam; normal play uses the configured Realtime socket. */
+  roomSocket?:(url:string)=>IslesSocketV1;
+  /** Existing test-island service, accepted only on loopback and only for view mode. */
+  localRoom?:{url:string;name:string};
   hunter?:IslesHunterLoadoutV268;
   onExit: () => void;
   readProfileStorage?: () => IslesStorageV1 | null;
@@ -1730,7 +1785,7 @@ interface IslesModeProps {
 const randomSeed = () => 1 + Math.floor(Math.random() * 99999);
 
 /** Hub of the mode, then the chosen prototype. */
-export default function IslesModeV1({onExit, readProfileStorage = storage, embedded = false, initialSeed,hunter:providedHunter}: IslesModeProps) {
+export default function IslesModeV1({onExit, readProfileStorage = storage, embedded = false, initialSeed,hunter:providedHunter,roomSocket,localRoom}: IslesModeProps) {
   const [hunter]=useState(()=>providedHunter??islesHunterLoadoutV268(defaultSave()));
   const [play, setPlay] = useState<{kind: PlayKind; seed: number; room?: IslesRoomV1} | null>(null);
   const [hunterName, setHunterName] = useState("Chasseur");
@@ -1745,7 +1800,7 @@ export default function IslesModeV1({onExit, readProfileStorage = storage, embed
     const {profile, warning} = loadIslesProfileV1(readProfileStorage());
     queueMicrotask(() => { setSummary(warning ?? profileSummary(profile)); setSavedProfile(profile); });
   }, [play, readProfileStorage]);
-  if (play) return <IslesPlayV1 {...play} hunter={hunter} readProfileStorage={readProfileStorage} embedded={embedded} onQuit={() => {
+  if (play) return <IslesPlayV1 {...play} hunter={hunter} roomSocket={roomSocket} localRoom={localRoom} readProfileStorage={readProfileStorage} embedded={embedded} onQuit={() => {
     setPlay(null);
     if (initialSeed === undefined) setSeed(randomSeed());
   }} />;

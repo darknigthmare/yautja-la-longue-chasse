@@ -7,14 +7,15 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const out = path.join(root, "production/restoration-20261208/checks");
+const out = path.resolve(root, process.env.YAUTJA_RESTORATION_CHECKS_OUTPUT ?? "production/restoration-20261208/checks");
 await mkdir(out, { recursive: true });
 const named = [
   "yautja-face-stealth-audio-v267", "yautja-face-restoration", "yautja-vocal-restoration", "scene-audio", "sound-lifecycle", "audio-manifest", "audio-files",
   "predator-leap", "hunt-predator-leap-runtime", "jump-assist", "hunt-jump-assist-runtime", "hunt-held-controls", "control-bindings", "control-bindings-runtime-wiring",
   "vision-materials", "hunt-rites-v77", "field-tools-rites-v111", "carcass-anatomy-v112", "harvest-inventory-v112", "field-stash-v112", "hunt-field-stash-runtime-v112",
+  "yautja-face-mixer-v269", "hunter-vision-v269",
 ].map(name => name + ".test.mjs");
-const testFiles = [...new Set([...(await readdir(path.join(root, "tests"))).filter(name => /^isles-.*\.test\.mjs$/.test(name)), ...named])].sort().map(name => "tests/" + name);
+const testFiles = [...new Set([...(await readdir(path.join(root, "tests"))).filter(name => /^isles-.*\.test\.(?:mjs|ts)$/.test(name)), ...named])].sort().map(name => "tests/" + name);
 const changed = execFileSync("git", ["diff", "--name-only", "724eb64e0c5a7c599b137a4f3057201c80e282df"], { cwd: root, encoding: "utf8" });
 const added = execFileSync("git", ["ls-files", "--others", "--exclude-standard"], { cwd: root, encoding: "utf8" });
 const observedFiles = [...new Set([...testFiles, ...(changed + "\n" + added).split("\n").filter(file => /^(?:app\/|tests\/browser\/).*\.tsx?$/.test(file))])].sort();

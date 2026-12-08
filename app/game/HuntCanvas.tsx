@@ -1,7 +1,9 @@
 "use client";
 
-import { VISION_MODES, cycleVisionMode, effectiveVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, type VisionMode, type VisionSignature } from "./visionMaterials";
-import { createVisionCanvasContext, withVisionSignature, unwrapVisionCanvasContext, markVisionImageImmutable } from "./visionCanvas";
+import { VISION_MODES, cycleVisionMode, effectiveVisionMode, getSessionVisionMode, setSessionVisionMode, inferVisionSignature, normalizeVisionMode, type VisionMode, type VisionSignature } from "./visionMaterials";
+import { createVisionCanvasContext, withVisionSignature, unwrapVisionCanvasContext, markVisionImageImmutable, markVisionProcessed, currentCanvasVision } from "./visionCanvas";
+import { registeredHunterVisionPartV269, userHunterSlotVisionV269, withHunterVisionSignalsV269, withHunterVisionPartV269, type HunterVisionPartV269, type HunterVisionSignalsV269 } from "./hunterVisionV269";
+import type { YautjaFaceIntentV269 } from "./facialMixerV269";
 import { sampleYautjaFaceV267, type YautjaFaceCueV267, type YautjaFaceSampleV267 } from "./facialPerformanceV267";
 import type { YautjaVocalAudio, YautjaVocalFactory, YautjaVocalCue, YautjaVocalReceipt } from "./systems/yautjaVocalAudio";
 import { drawHunterMaskEyes } from "./hunterMaskEyes";
@@ -47,7 +49,7 @@ import {
   MISSIONS,
 } from "./data";
 import { defaultSave } from "./save";
-import { getHuntFacePerformance, triggerHuntFaceCue, pulseHunterMask, transitionHunterCloak, sampleHuntFace, attachHuntVocalReceipt, clearHuntFacePerformance } from "./huntFacePerformance";
+import { getHuntFacePerformance, triggerHuntFaceCue, pulseHunterMask, transitionHunterCloak, sampleHuntFace, attachHuntVocalReceipt, clearHuntFacePerformance, setHuntFaceIntent, releaseHuntFaceVoice } from "./huntFacePerformance";
 import { trophyHuntVisualForDefinitionId } from "./trophyVisualRegistry";
 import FieldPackV112 from "./FieldPackV112";
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
@@ -3949,6 +3951,7 @@ function drawFallbackCharacter(
 }
 
 interface RegisteredLayerOptions {
+  visionPart?: HunterVisionPartV269;
   /** Native uncovered head only; cosmetic, never changes collision. */
   facialPerformanceV267?: YautjaFaceSampleV267;
   placement?: HunterLayerPlacement;
@@ -4140,6 +4143,18 @@ function drawRegisteredLayer(
   boneId: HunterRigBoneId,
   options: RegisteredLayerOptions = {},
 ): boolean {
+  const part = registeredHunterVisionPartV269({ part: options.visionPart, channel: options.chromatics?.channel,
+    piece: options.chromatics?.piece ?? options.pieceTint?.piece, bone: boneId, path: image?.src });
+  return withHunterVisionPartV269(context, part, () => drawRegisteredHunterLayer(context, image, frame, boneId, options));
+}
+
+function drawRegisteredHunterLayer(
+  context: CanvasRenderingContext2D,
+  image: HTMLImageElement | null,
+  frame: HunterRigFrame,
+  boneId: HunterRigBoneId,
+  options: RegisteredLayerOptions = {},
+): boolean {
   if (!image) return false;
   const nativeAccessory = hunterNativeAccessoryForCutSource(image.src);
   if (nativeAccessory) {
@@ -4245,6 +4260,21 @@ function drawProducedArsenalLayer(
   boneId: HunterRigBoneId,
   options: Pick<RegisteredLayerOptions, "registration" | "alpha"> & { appearance?: HunterAppearance } = {},
 ): boolean {
+  const anchor = visual.registration.anchor;
+  const part: HunterVisionPartV269 = anchor === "shoulder-cannon" ? "caster"
+    : anchor === "wrist-cannon" ? "energy-weapon" : anchor === "wrist-blades" ? "blade"
+    : registeredHunterVisionPartV269({ piece: anchor === "gear-mount" ? "gear" : "weapons", path: visual.src });
+  return withHunterVisionPartV269(context, part, () => drawProducedHunterArsenal(context, assets, visual, frame, boneId, { ...options, visionPart: part }));
+}
+
+function drawProducedHunterArsenal(
+  context: CanvasRenderingContext2D,
+  assets: AssetBank,
+  visual: ProducedArsenalVisual,
+  frame: HunterRigFrame,
+  boneId: HunterRigBoneId,
+  options: Pick<RegisteredLayerOptions, "registration" | "alpha" | "visionPart"> & { appearance?: HunterAppearance } = {},
+): boolean {
   const image = assets.hunterProducedArsenal[visual.id] ?? null;
   if (!image) return false;
   const painted = options.appearance && producedArsenalColorPiece(visual)
@@ -4257,6 +4287,7 @@ function drawProducedArsenalLayer(
       relativeBoneMatrix(frame, HUNTER_BIND_FRAME, producedArsenalCasterShoulderBone(visual))), fit.registration)
     : fit.registration;
   if (painted) {
+    markVisionImageImmutable(painted);
     // Draw the native rectangle after recolouring: an intermediate body-sized
     // canvas would cut off swords, combisticks and wide shoulder assemblies.
     context.save();
@@ -4268,6 +4299,7 @@ function drawProducedArsenalLayer(
     return true;
   }
   return drawRegisteredLayer(context, image, frame, boneId, {
+    visionPart: options.visionPart,
     alpha: options.alpha,
     placement: fit.placement,
     registration: options.registration
@@ -4371,7 +4403,10 @@ function drawWrappedLayerV145(
   local.globalCompositeOperation = "source-over";
   context.save();
   applyAffine(context, relativeBoneMatrix(frame, HUNTER_BIND_FRAME, boneId));
-  context.drawImage(canvas, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height);
+  withHunterVisionPartV269(context, registeredHunterVisionPartV269({ part: options.visionPart,
+    channel: options.chromatics?.channel, piece: options.chromatics?.piece ?? options.pieceTint?.piece,
+    bone: boneId, path: image.src }), () =>
+    context.drawImage(canvas, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height));
   context.restore();
 }
 
@@ -4440,8 +4475,11 @@ function drawSkinPatternV146(
     context.clip();
   }
   context.globalAlpha *= SKIN_PATTERN_OPACITY;
-  context.globalCompositeOperation = "multiply";
-  context.drawImage(canvas, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height);
+  // Spectral pigment retains subtle texture contrast, without multiplying a
+  // thermal palette over itself and manufacturing an unrelated hue.
+  context.globalCompositeOperation = currentCanvasVision(context) === "normal" ? "multiply" : "source-over";
+  withHunterVisionPartV269(context, "skin", () =>
+    context.drawImage(canvas, 0, 0, HUNTER_RIG_CANVAS.width, HUNTER_RIG_CANVAS.height));
   context.restore();
 }
 
@@ -4822,7 +4860,12 @@ function drawExtractingTrophyLayers(
   context.restore();
 }
 
+const companionRenderStatesV269 = new WeakMap<GameState, Map<string, GameState>>();
 function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState, assets: AssetBank): void {
+  let views = companionRenderStatesV269.get(state);
+  if (!views) { views = new Map(); companionRenderStatesV269.set(state, views); }
+  const liveIds = new Set<string>((state.insertion?.companions ?? []).map(member => member.id));
+  for (const [id, owner] of views) if (!liveIds.has(id)) { clearHuntFacePerformance(owner); views.delete(id); }
   for (const member of state.insertion?.companions ?? []) {
     const visual = assets.insertionCompanions?.[member.id];
     if (!visual || member.status === 'extracted' || member.x + member.width < state.cameraX - 100 ||
@@ -4830,8 +4873,12 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
     const boarding = member.status === 'boarding' && state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x) : null;
     if (boarding && boarding.boardingProgress > .93) continue;
     const player = companionPlayerState(state.player, member);
-    const renderState = { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null },
-      trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false };
+    // Keep a visual owner across frames: rebuilding the facade each render
+    // would reset the facial mixer's gaze and exertion interpolation every time.
+    const renderState = views.get(member.id) ?? { ...state };
+    Object.assign(renderState, { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null },
+      trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false });
+    views.set(member.id, renderState);
     const definition = expeditionMember(member.id)!;
     const centerX = member.x + member.width / 2;
     context.save();
@@ -4840,7 +4887,8 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
       context.rotate(-Math.PI / 2);
       context.translate(-centerX, -member.y - member.height);
     }
-    drawHunterLayered(context, renderState, visual.loadout, visual.appearance, visual.assets, member.status === 'left-behind' ? .6 : 1);
+    drawHunterLayered(context, renderState, visual.loadout, visual.appearance, visual.assets, member.status === 'left-behind' ? .6 : 1,
+      false, undefined, { alive: true }); // A downed companion is still alive and can receive aid.
     context.restore();
     context.save();
     context.fillStyle = '#07100fd9'; context.fillRect(centerX - 38, member.y - 25, 76, 5);
@@ -4877,7 +4925,10 @@ function drawUserHunterInHunt(
   const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
     draw: () => {
       const image = assets.hunterUserVariants[layer.part.id]!;
-      drawUserHunterVariantLayer(context, userHunterColorCanvasSource(image, appearance, layer.part) ?? image, layer);
+      const painted = userHunterColorCanvasSource(image, appearance, layer.part) ?? image;
+      markVisionImageImmutable(painted);
+      withHunterVisionPartV269(context, userHunterSlotVisionV269(layer.part.slot), () =>
+        drawUserHunterVariantLayer(context, painted, layer));
     } }));
   const add = (z: number, draw: () => void) => events.push({ z, draw });
   const player = state.player;
@@ -4933,7 +4984,40 @@ function hunterMaskCoversFace(appearance: HunterAppearance): boolean {
     hunterBodyPartPath(appearance.bodyMorphId, "head", appearance.headStyleId));
 }
 
+const hunterDeathVisionAtV269 = new WeakMap<GameState, number>();
+
 function drawHunterLayered(
+  context: CanvasRenderingContext2D,
+  state: GameState,
+  loadout: Loadout,
+  appearance: HunterAppearance,
+  assets: AssetBank,
+  alpha: number,
+  reducedMotion = false,
+  heavyWearV146?: CustomizationV146["heavyWear"],
+  visionSignals?: HunterVisionSignalsV269,
+): void {
+  const activeWeaponId = loadout.weaponIds[state.player.activeWeaponSlot];
+  if (!externalHunterFrames.has(state)) setHuntFaceIntent(state, hunterFaceIntentForPlayer(state.player));
+  withHunterVisionSignalsV269(context, {
+    alive: state.phase !== "dead",
+    deadFor: state.phase === "dead" ? Math.max(0, state.elapsed - (hunterDeathVisionAtV269.get(state) ?? state.elapsed)) : 0,
+    mud: 1 - state.mud.thermalVisibility, activeWeaponId,
+    charge: hunterWeaponChargeRatio(activeWeaponId, state.player.weaponChargeSeconds),
+    energyLocked: state.energyWeaponsLocked, ...visionSignals,
+  }, () => drawHunterLayeredParts(context, state, loadout, appearance, assets, alpha, reducedMotion, heavyWearV146));
+}
+
+function hunterFaceIntentForPlayer(player: PlayerState): YautjaFaceIntentV269 {
+  return {
+    gaze: player.aiming ? { x: Math.cos(player.aimAngle) * player.facing, y: Math.sin(player.aimAngle), weight: .7 } : null,
+    exertion: Math.min(1, Math.max(Math.abs(player.velocityX) / 300 * .35,
+      !player.grounded ? Math.abs(player.velocityY) / 700 * .5 : 0,
+      player.melee.phase === "active" ? .6 : 0)),
+  };
+}
+
+function drawHunterLayeredParts(
   context: CanvasRenderingContext2D,
   state: GameState,
   loadout: Loadout,
@@ -5141,7 +5225,7 @@ function drawHunterLayered(
     drawAtomicBodyPart(context, assets, frame, appearance, "head",
       player.maskOn && assets.hunterMask ? assets.hunterCoveredHead : null,
       !player.maskOn || !hunterMaskCoversFace(appearance) ? sampleHuntFace(state, { morph: appearance.bodyMorphId,
-        now: state.elapsed, reduceMotion: reducedMotion }) : undefined);
+        now: state.elapsed, reduceMotion: reducedMotion, paused: state.paused }) : undefined);
     for (const partId of HUNTER_FRONT_PARTS) {
       drawAtomicBodyPart(context, assets, frame, appearance, partId);
     }
@@ -5202,6 +5286,7 @@ function drawHunterLayered(
     const native = image ? hunterNativeAccessoryForCutSource(image.src) : null;
     const registered = !!image && (isGauntletRigSpriteV139(image.src) || native?.key.startsWith("gauntlet-factory-") === true);
     return {
+      visionPart: "gauntlet",
       registration: gauntletFrontArmMatrixV145(appearance.bodyMorphId, registered),
       pieceTint: registered ? undefined : { appearance, piece: "gauntlet" },
     };
@@ -5318,6 +5403,16 @@ function drawHuntMaskLenses(context: CanvasRenderingContext2D, state: GameState,
 
 /** V146: procedural marks in head-bone source space (same paths as the DOM preview). */
 function drawMarksV146(
+  context: CanvasRenderingContext2D,
+  frame: HunterRigFrame,
+  appearance: HunterAppearance,
+  layer: "biomask" | "skin",
+  anchor: { x: number; y: number; width: number; height: number },
+): void {
+  withHunterVisionPartV269(context, layer, () => drawHunterMarksV146(context, frame, appearance, layer, anchor));
+}
+
+function drawHunterMarksV146(
   context: CanvasRenderingContext2D,
   frame: HunterRigFrame,
   appearance: HunterAppearance,
@@ -7094,7 +7189,7 @@ function renderGame(
     compositeHunterCloak(unwrapVisionCanvasContext(context), {
       bounds: { x: state.player.x - state.player.width * 1.15, y: state.player.y - state.player.height * .6,
         width: state.player.width * 3.3, height: state.player.height * 1.85 },
-      profile: cloakProfile, amount: cloakFrame.cloakAmount, now: state.elapsed,
+      profile: cloakProfile, amount: vision === "normal" ? cloakFrame.cloakAmount : 0, now: state.elapsed,
       reduceMotion: reducedMotion, rupture: facePerformance.cloakRupture,
       drawHunter(target) {
         const spectral = createVisionCanvasContext(target, vision);
@@ -7913,6 +8008,7 @@ function hurtPlayer(
   player.health = 0;
   delete player.medicompTreatment;
   state.phase = "dead";
+  hunterDeathVisionAtV269.set(state, state.elapsed);
   state.paused = true;
   forceDecloak(state);
   addHonor(state, "hunt-failed", `Défaite sur ${mission.planetName}`, -15, "violation");
@@ -12634,6 +12730,15 @@ function stepGame(
 
 export interface ModularHunterCanvasFrame {
   seconds: number;
+  paused?: boolean;
+  /** Observer's effective vision; the rendered hunter's own mask does not gate it. */
+  visionMode?: VisionMode;
+  mud?: number;
+  alive?: boolean;
+  deadFor?: number;
+  weaponChargeSeconds?: number;
+  weaponHeat?: number;
+  plasmaHeat?: number;
   pose: HunterRigPose;
   phase?: number;
   speed?: number;
@@ -12645,6 +12750,7 @@ export interface ModularHunterCanvasFrame {
   bladeExtension?: number;
   weaponSlot?: 0 | 1;
   faceCue?: { cue: YautjaFaceCueV267; at: number };
+  faceIntent?: YautjaFaceIntentV269;
   vocalReceipt?: YautjaVocalReceipt | null;
   maskFlashAt?: number;
   /** Shared rig solvers can supply their leap frame without a second sprite pipeline. */
@@ -12708,7 +12814,7 @@ export async function createModularHunterCanvasRenderer(options: {
   for (const id of loadout.gearIds) queue(hunterRegisteredAssetPath("gear", id), image => { bank.hunterGear[id] = image; });
   await Promise.all(tasks);
   const canvas = document.createElement("canvas"); canvas.width = 384; canvas.height = 512;
-  const context = canvas.getContext("2d");
+  const context = canvas.getContext("2d", { willReadFrequently: true });
   if (!context) throw new Error("Le rendu du chasseur modulaire demande Canvas 2D.");
   const defaults = defaultSave("2026-12-08T00:00:00.000Z");
   const game = makeGameState(MISSIONS[0], loadout, defaults.inventory, "hunter", appearance, true, false, "visual-compositor");
@@ -12717,6 +12823,7 @@ export async function createModularHunterCanvasRenderer(options: {
   Object.assign(player, { x: 64, y: 70, width: 256, height: 384, gauntletOpen: 0 });
   let lastTime = 0;
   let lastCue: ModularHunterCanvasFrame["faceCue"];
+  let lastReceipt: YautjaVocalReceipt | undefined;
   return {
     canvas,
     /** Ground anchor in top-left texture coordinates, independent of the current pose. */
@@ -12724,32 +12831,38 @@ export async function createModularHunterCanvasRenderer(options: {
     missingAssets,
     render(frame: ModularHunterCanvasFrame) {
       if (disposed) return;
-      const seconds = Number.isFinite(frame.seconds) ? Math.max(0, frame.seconds) : lastTime;
+      const seconds = !frame.paused && Number.isFinite(frame.seconds) ? Math.max(0, frame.seconds) : lastTime;
       const delta = Math.min(.05, Math.max(0, seconds - lastTime)); lastTime = seconds; game.elapsed = seconds;
+      game.paused = frame.paused ?? false;
       player.velocityX = frame.speed ?? 0; player.velocityY = frame.verticalVelocity ?? 0;
       player.facing = frame.facing ?? 1; player.maskOn = (frame.maskWorn ?? true) && hunterAppearanceHasMask(visualAppearance);
       player.aiming = frame.aiming ?? false; player.aimAngle = frame.aimAngle ?? (player.facing > 0 ? 0 : Math.PI);
       player.bladeExtension = frame.bladeExtension ?? 0; player.activeWeaponSlot = frame.weaponSlot ?? 0;
+      player.weaponChargeSeconds = Number.isFinite(frame.weaponChargeSeconds) ? Math.max(0, frame.weaponChargeSeconds!) : 0;
       player.grounded = frame.pose !== "jump" && frame.pose !== "fall"; player.climbing = frame.pose === "climb";
       const dreads = stepHunterDreadsV63({ angles: player.dreadAngles, velocities: player.dreadVelocities }, delta, player.velocityX * player.facing, player.velocityY);
       player.dreadAngles = dreads.angles; player.dreadVelocities = dreads.velocities;
-      if (frame.faceCue && (frame.faceCue.at !== lastCue?.at || frame.faceCue.cue !== lastCue?.cue)) {
-        triggerHuntFaceCue(game, frame.faceCue.cue, frame.faceCue.at, frame.vocalReceipt ?? null); lastCue = frame.faceCue;
-      } else if (frame.faceCue && frame.vocalReceipt) {
-        getHuntFacePerformance(game).vocalReceipt = frame.vocalReceipt;
-      } else if (!frame.faceCue && lastCue) {
-        const face = getHuntFacePerformance(game);
-        face.faceCue = undefined; face.vocalReceipt = undefined; face.pendingPrevious = undefined;
-        lastCue = undefined;
-      }
+      if (lastReceipt && lastReceipt !== frame.vocalReceipt) releaseHuntFaceVoice(game);
+      if (frame.faceCue && !(frame.faceCue.cue === "idle" && frame.vocalReceipt?.cue === "breath") &&
+          (frame.faceCue.at !== lastCue?.at || frame.faceCue.cue !== lastCue?.cue))
+        triggerHuntFaceCue(game, frame.faceCue.cue, frame.faceCue.at, frame.vocalReceipt ?? null);
+      else if (!frame.faceCue && lastCue && !frame.vocalReceipt) releaseHuntFaceVoice(game);
+      if (frame.vocalReceipt) attachHuntVocalReceipt(game, frame.vocalReceipt);
+      lastCue = frame.faceCue; lastReceipt = frame.vocalReceipt ?? undefined;
+      setHuntFaceIntent(game, frame.faceIntent ?? hunterFaceIntentForPlayer(player));
       if (frame.maskFlashAt !== undefined) getHuntFacePerformance(game).maskFlashAt = frame.maskFlashAt;
       externalHunterFrames.set(game, frame.rigFrame ?? solveHunterRig({ pose: frame.pose, phase: frame.phase ?? seconds * (frame.pose === "run" ? 1.8 : .25),
         facing: player.facing, speed: player.velocityX, verticalVelocity: player.velocityY, scale: 1,
         aimAngle: player.aiming ? player.aimAngle : undefined, worldX: 64, worldY: 70 }));
       context.setTransform(1, 0, 0, 1, 0, 0); context.clearRect(0, 0, canvas.width, canvas.height);
-      drawHunterLayered(context, game, loadout, visualAppearance, bank, 1, options.reducedMotion, options.heavyWearV146);
+      const vision = normalizeVisionMode(frame.visionMode);
+      const spectral = createVisionCanvasContext(context, vision);
+      drawHunterLayered(spectral, game, loadout, visualAppearance, bank, 1, options.reducedMotion, options.heavyWearV146,
+        { mud: frame.mud, alive: frame.alive, deadFor: frame.deadFor,
+          weaponHeat: frame.weaponHeat, plasmaHeat: frame.plasmaHeat });
+      markVisionProcessed(canvas, vision);
     },
-    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; },
+    dispose() { if (disposed) return; disposed = true; externalHunterFrames.delete(game); hunterDeathVisionAtV269.delete(game); clearHuntFacePerformance(game); canvas.width = 1; canvas.height = 1; },
   };
 }
 
@@ -13084,7 +13197,7 @@ export default function HuntCanvas({
     let assetsLoaded = false;
     let runtimeAppearance = appearance;
     let vocalAudio: YautjaVocalAudio | null = null;
-    const stopVocals = () => { vocalAudio?.stop(); getHuntFacePerformance(game).faceCue = undefined; getHuntFacePerformance(game).vocalReceipt = undefined; };
+    const stopVocals = () => { vocalAudio?.stop(); releaseHuntFaceVoice(game); };
     let frameId = 0;
     let lastTime = performance.now();
     let accumulator = 0;

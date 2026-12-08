@@ -3,16 +3,17 @@ import { deformYautjaFacePointV267, type YautjaFaceSampleV267 } from "./facialPe
 
 const RIG_W = 256, RIG_H = 384, GRID = 20;
 interface Scratch { original: HTMLCanvasElement; output: HTMLCanvasElement; base: CanvasRenderingContext2D; context: CanvasRenderingContext2D }
-const scratchBySource = new WeakMap<object, Scratch>();
-function scratch(source: CanvasImageSource): Scratch | null {
-  const key = source as object, cached = scratchBySource.get(key);
+const scratchBySource = new WeakMap<object, Map<number,Scratch>>();
+function scratch(source: CanvasImageSource, scale: number): Scratch | null {
+  const key = source as object;let cache = scratchBySource.get(key);const cached = cache?.get(scale);
   if (cached) return cached;
   if (typeof document === "undefined") return null;
   const original = document.createElement("canvas"), output = document.createElement("canvas");
-  original.width = output.width = RIG_W; original.height = output.height = RIG_H;
+  original.width = output.width = RIG_W * scale; original.height = output.height = RIG_H * scale;
   const base = original.getContext("2d", { willReadFrequently: true }), context = output.getContext("2d", { willReadFrequently: true });
   if (!base || !context) return null;
-  const value = { original, output, base, context }; scratchBySource.set(key, value); return value;
+  base.setTransform(scale,0,0,scale,0,0);context.setTransform(scale,0,0,scale,0,0);
+  const value = { original, output, base, context };if(!cache){cache=new Map();scratchBySource.set(key,cache);}cache.set(scale,value); return value;
 }
 interface P { x: number; y: number }
 /** Edge-normal expansion keeps neighbouring affine triangles joined at any display scale. */
@@ -37,18 +38,23 @@ function triangle(ctx: CanvasRenderingContext2D, image: CanvasImageSource, src: 
   const ff = (p.y*(b.x*c.y-c.x*b.y)+q.y*(c.x*a.y-a.x*c.y)+r.y*(a.x*b.y-b.x*a.y))/den;
   const clip = expandedTriangle(dst, .9);
   ctx.save();ctx.beginPath();ctx.moveTo(clip[0].x,clip[0].y);ctx.lineTo(clip[1].x,clip[1].y);ctx.lineTo(clip[2].x,clip[2].y);ctx.closePath();ctx.clip();
-  ctx.transform(aa,bb,cc,dd,ee,ff);ctx.drawImage(image,0,0);ctx.restore();
+  ctx.transform(aa,bb,cc,dd,ee,ff);ctx.drawImage(image,0,0,RIG_W,RIG_H);ctx.restore();
 }
-/** Two reused canvases per source. Pigments/marks already baked into a rig-sized source move with the skin. */
-export function composeYautjaFacialRasterV267(source: CanvasImageSource, placement: HunterLayerPlacement, sample: YautjaFaceSampleV267, sourceIsRigSized = false): HTMLCanvasElement | null {
-  if (sample.jawOpen < .001 && Math.max(sample.leftBlink,sample.rightBlink) < .001 && Math.abs(sample.browLift) < .001 && Math.abs(sample.gazeX) < .001) return null;
-  const s = scratch(source); if (!s) return null;
+/**
+ * Two reused canvases per source/resolution. Default 1 preserves the in-game actor budget.
+ * Close-up review may request 2 or 3; draw the returned bitmap into a logical 256×384 rig.
+ * Pigments/marks already baked into a rig-sized source move with the skin.
+ */
+export function composeYautjaFacialRasterV267(source: CanvasImageSource, placement: HunterLayerPlacement, sample: YautjaFaceSampleV267, sourceIsRigSized = false, rasterScale: 1 | 2 | 3 = 1): HTMLCanvasElement | null {
+  if (sample.jawOpen < .001 && sample.throatCompression < .001 && sample.upperFaceTension < .001 && Math.max(sample.leftBlink,sample.rightBlink) < .001 && Math.abs(sample.browLift) < .001 && Math.max(Math.abs(sample.gazeX),Math.abs(sample.gazeY)) < .001 && Object.values(sample.mandibles).every(value=>Math.abs(value)<.001)) return null;
+  const scale=rasterScale===2||rasterScale===3?rasterScale:1;
+  const s = scratch(source,scale); if (!s) return null;
   const { base, context, original, output } = s;
   base.clearRect(0,0,RIG_W,RIG_H);context.clearRect(0,0,RIG_W,RIG_H);
   if (sourceIsRigSized) base.drawImage(source,0,0,RIG_W,RIG_H);
   else base.drawImage(source,placement.x,placement.y,placement.width,placement.height);
   // Preserve any other rig content without erasing independently cut facial pieces.
-  context.save();context.beginPath();context.rect(0,0,RIG_W,RIG_H);context.rect(placement.x,placement.y,placement.width,placement.height);context.clip("evenodd");context.drawImage(original,0,0);context.restore();
+  context.save();context.beginPath();context.rect(0,0,RIG_W,RIG_H);context.rect(placement.x,placement.y,placement.width,placement.height);context.clip("evenodd");context.drawImage(original,0,0,RIG_W,RIG_H);context.restore();
   const sourcePoints: P[] = [], destPoints: P[] = [];
   for (let row=0;row<=GRID;row++) for(let col=0;col<=GRID;col++) {
     const x=col/GRID,y=row/GRID,p=deformYautjaFacePointV267(x,y,sample);

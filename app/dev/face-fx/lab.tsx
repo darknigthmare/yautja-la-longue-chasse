@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { HUNTER_HEAD_ART_V62 } from "../../game/hunterHeadArtV62";
-import { YAUTJA_FACE_FAMILIES_V267, YAUTJA_FACE_REGISTRATION_V267, YAUTJA_FACE_DURATIONS_V267, sampleYautjaFaceV267, type YautjaFaceCueV267, type YautjaFaceFamilyV267 } from "../../game/facialPerformanceV267";
+import { YAUTJA_FACE_FAMILIES_V267, YAUTJA_FACE_REGISTRATION_V267, type YautjaFaceCueV267, type YautjaFaceFamilyV267 } from "../../game/facialPerformanceV267";
 import { composeYautjaFacialRasterV267 } from "../../game/facialCanvasV267";
 import { REFERENCE_BIOMASKS_V62 } from "../../game/biomaskCatalogueV62";
 import { YAUTJA_CLOAK_PROFILES_V267, sampleYautjaCloakV267, yautjaMaskFlashV267, type YautjaCloakStyleV267, type YautjaCloakRupture } from "../../game/biomaskStealthEffectsV267";
@@ -9,7 +9,7 @@ import { drawHunterMaskEyes, hunterMaskEyePolygons } from "../../game/hunterMask
 import { compositeHunterCloak } from "../../game/hunterCloakCanvas";
 import { GameAudio } from "../../game/sound";
 import { YautjaVocalAudio, type YautjaVocalCue, type YautjaVocalReceipt } from "../../game/systems/yautjaVocalAudio";
-import { getHuntFacePerformance, transitionHunterCloak } from "../../game/huntFacePerformance";
+import { attachHuntVocalReceipt, clearHuntFacePerformance, getHuntFacePerformance, releaseHuntFaceVoice, sampleHuntFace, setHuntFaceIntent, transitionHunterCloak, triggerHuntFaceCue } from "../../game/huntFacePerformance";
 
 const panel:CSSProperties={background:"#12201c",padding:18,border:"1px solid #354d43",borderRadius:10};
 const button:CSSProperties={background:"#213b31",color:"#edf4df",border:"1px solid #557a64",padding:"9px 12px",borderRadius:6,cursor:"pointer",font: "inherit"};
@@ -19,20 +19,33 @@ export default function YautjaFaceFxLab(){
   const [family,setFamily]=useState<YautjaFaceFamilyV267>("classic"),[cue,setCue]=useState<YautjaFaceCueV267>("idle");
   const [maskId,setMaskId]=useState("jungle"),[worn,setWorn]=useState(false),[profile,setProfile]=useState<YautjaCloakStyleV267>("classic-1987");
   const [cloaked,setCloaked]=useState(false),[reduced,setReduced]=useState(false),[audioEnabled,setAudioEnabled]=useState(true),[freeze,setFreeze]=useState(false);
+  const [look,setLook]=useState("auto"),[effort,setEffort]=useState(0);
   const [speed,setSpeed]=useState(1),[markers,setMarkers]=useState(false),[eyeColor,setEyeColor]=useState("#ffe0a2"),[rupture,setRupture]=useState<YautjaCloakRupture>("manual");
   const [tab,setTab]=useState<"face"|"lenses"|"cloak"|"voice">("face"),[audioState,setAudioState]=useState("Synthèse originale · prête"),[revision,setRevision]=useState(0);
   const canvasRef=useRef<HTMLCanvasElement>(null),clockRef=useRef({elapsed:0,cueAt:0,maskAt:-100,last:0}),ownerRef=useRef({}),audioRef=useRef<GameAudio|null>(null),voiceRef=useRef<YautjaVocalAudio|null>(null),receiptRef=useRef<YautjaVocalReceipt|null>(null),requestRef=useRef(0);
-  const controlsRef=useRef({family,cue,maskId,worn,profile,cloaked,reduced,freeze,speed,markers,eyeColor,rupture});
-  controlsRef.current={family,cue,maskId,worn,profile,cloaked,reduced,freeze,speed,markers,eyeColor,rupture};
-  const stopVoice=()=>{requestRef.current++;voiceRef.current?.stop();receiptRef.current=null;};
+  const controlsRef=useRef({family,cue,maskId,worn,profile,cloaked,reduced,freeze,speed,markers,eyeColor,rupture,look,effort});
+  controlsRef.current={family,cue,maskId,worn,profile,cloaked,reduced,freeze,speed,markers,eyeColor,rupture,look,effort};
+  const stopVoice=()=>{requestRef.current++;voiceRef.current?.stop();receiptRef.current=null;releaseHuntFaceVoice(ownerRef.current);setAudioState("Canal arrêté · retour visuel au repos");};
   useEffect(()=>{const audio=new GameAudio();audioRef.current=audio;voiceRef.current=audio.createYautjaVocalChannel();
-    const stop=()=>{requestRef.current++;voiceRef.current?.stop();receiptRef.current=null;};window.addEventListener("blur",stop);document.addEventListener("visibilitychange",stop);
-    return()=>{window.removeEventListener("blur",stop);document.removeEventListener("visibilitychange",stop);stop();audio.dispose();audioRef.current=null;voiceRef.current=null;};},[]);
+    const stop=()=>{requestRef.current++;voiceRef.current?.stop();receiptRef.current=null;releaseHuntFaceVoice(ownerRef.current);};window.addEventListener("blur",stop);document.addEventListener("visibilitychange",stop);
+    return()=>{window.removeEventListener("blur",stop);document.removeEventListener("visibilitychange",stop);stop();audio.dispose();clearHuntFacePerformance(ownerRef.current);audioRef.current=null;voiceRef.current=null;};},[]);
   const trigger=(next:YautjaFaceCueV267,voice?:YautjaVocalCue)=>{
-    stopVoice();clockRef.current.cueAt=clockRef.current.elapsed;setCue(next);setRevision(n=>n+1);
-    if(!voice||!audioEnabled||freeze||speed!==1)return;
+    const owner=ownerRef.current;clockRef.current.cueAt=clockRef.current.elapsed;setCue(next);setRevision(n=>n+1);
+    if(!voice){if(next==="idle")stopVoice();triggerHuntFaceCue(owner,next,clockRef.current.elapsed,null);return;}
+    if(!audioEnabled||freeze||speed!==1){
+      stopVoice();if(voice!=="breath")triggerHuntFaceCue(owner,next,clockRef.current.elapsed,null);
+      setAudioState(voice==="breath"?"Respiration sonore suspendue · régler l’effort pour l’animation muette":"Inspection muette · horloge de scène");return;
+    }
     const request=++requestRef.current;
-    void audioRef.current?.unlock().then(()=>{if(request!==requestRef.current)return;const receipt=voiceRef.current?.cue(voice,{maskClosed:worn&&maskId!=="feral"})??null;receiptRef.current=receipt;setAudioState(receipt?receipt.source==="recording"?"Prise chargée · canal possédé":"Synthèse originale · en lecture":"Audio non disponible · animation seule");});
+    void audioRef.current?.unlock().then(()=>{
+      if(request!==requestRef.current)return;
+      const receipt=voiceRef.current?.cue(voice,{maskClosed:controlsRef.current.worn&&controlsRef.current.maskId!=="feral"})??null;
+      if(receipt){
+        if(voice!=="breath")triggerHuntFaceCue(owner,next,clockRef.current.elapsed,receipt);
+        attachHuntVocalReceipt(owner,receipt);receiptRef.current=receipt;
+      }
+      setAudioState(receipt?receipt.source==="recording"?"Prise chargée · canal possédé":"Synthèse originale · en lecture":"Demande refusée ou audio indisponible · expression précédente conservée");
+    });
   };
   const flash=()=>{clockRef.current.maskAt=clockRef.current.elapsed;setRevision(n=>n+1);};
   const toggleMask=()=>{if(!worn)flash();setWorn(v=>!v);};
@@ -47,16 +60,17 @@ export default function YautjaFaceFxLab(){
       if(!alive)return;const state=controlsRef.current,clock=clockRef.current;
       if(clock.last&&!state.freeze&&!document.hidden)clock.elapsed+=Math.min(.1,(time-clock.last)/1000)*state.speed;clock.last=time;
       const head=HUNTER_HEAD_ART_V62[state.family],image=images.get(head.path)!,maskArt=REFERENCE_BIOMASKS_V62.find(x=>x.id===state.maskId),mask=images.get(`/game/sprites/v62/masks/${state.maskId}.png`)!;
-      const receipt=receiptRef.current,voicedTime=receipt?.time();
-      const face=sampleYautjaFaceV267({morph:state.family,cue:state.cue,cueAt:voicedTime!=null?0:clock.cueAt,now:voicedTime!=null?voicedTime*YAUTJA_FACE_DURATIONS_V267[state.cue]/Math.max(.001,receipt!.duration):clock.elapsed,maskWorn:state.worn&&state.maskId!=="feral",reduceMotion:state.reduced});
-      const runtime=getHuntFacePerformance(ownerRef.current),cloak=sampleYautjaCloakV267({profile:state.profile,cloaked:state.cloaked,changedAt:runtime.cloakAt,fromAmount:runtime.cloakFrom,now:clock.elapsed,reduceMotion:state.reduced,rupture:state.rupture});
+      const gaze=state.look==="auto"?null:{x:state.look==="left"?-.9:state.look==="right"?.9:0,y:state.look==="up"?-.9:state.look==="down"?.9:0,weight:1};
+      setHuntFaceIntent(ownerRef.current,{gaze,exertion:state.effort});
+      const face=sampleHuntFace(ownerRef.current,{morph:state.family,now:clock.elapsed,maskWorn:state.worn&&state.maskId!=="feral",reduceMotion:state.reduced});
+      const runtime=getHuntFacePerformance(ownerRef.current),receipt=runtime.vocalReceipt,cloak=sampleYautjaCloakV267({profile:state.profile,cloaked:state.cloaked,changedAt:runtime.cloakAt,fromAmount:runtime.cloakFrom,now:clock.elapsed,reduceMotion:state.reduced,rupture:state.rupture});
       context.setTransform(1,0,0,1,0,0);context.clearRect(0,0,640,480);
       const bg=context.createLinearGradient(0,0,640,480);bg.addColorStop(0,"#32473a");bg.addColorStop(1,"#0a1616");context.fillStyle=bg;context.fillRect(0,0,640,480);
       for(let x=0;x<640;x+=40){context.fillStyle=x%80===0?"#687454":"#253b32";context.fillRect(x,0,7,480);}
       for(let y=20;y<480;y+=50){context.strokeStyle="#68857055";context.beginPath();context.moveTo(0,y);context.lineTo(640,y+20);context.stroke();}
       const draw=(target:CanvasRenderingContext2D)=>{
         target.save();target.translate(-128,30);target.scale(3.2,3.2);
-        if(image.complete&&image.naturalWidth){const output=composeYautjaFacialRasterV267(image,head.placement,face);if(output)target.drawImage(output,0,0);else target.drawImage(image,head.placement.x,head.placement.y,head.placement.width,head.placement.height);}
+        if(image.complete&&image.naturalWidth){const output=composeYautjaFacialRasterV267(image,head.placement,face,false,3);if(output)target.drawImage(output,0,0,256,384);else target.drawImage(image,head.placement.x,head.placement.y,head.placement.width,head.placement.height);}
         if(state.worn&&mask.complete&&mask.naturalWidth&&maskArt){target.drawImage(mask,maskArt.placement.x,maskArt.placement.y,maskArt.placement.width,maskArt.placement.height);
           drawHunterMaskEyes(target,{maskId:state.maskId,placement:maskArt.placement,intensity:yautjaMaskFlashV267({maskId:state.maskId,now:clock.elapsed,firedAt:clock.maskAt,reducedFlashes:state.reduced}),color:state.eyeColor,reduceFlashes:state.reduced});}
         if(state.markers){target.lineWidth=.35;target.strokeStyle="#70ffe1";target.fillStyle="#70ffe1";
@@ -66,14 +80,14 @@ export default function YautjaFaceFxLab(){
       };
       compositeHunterCloak(context,{bounds:{x:140,y:55,width:360,height:360},profile:state.profile,amount:cloak.cloakAmount,now:clock.elapsed,reduceMotion:state.reduced,rupture:state.rupture,drawHunter:draw});
       context.fillStyle="#dfebd7";context.font="12px system-ui";context.fillText(`${state.family.toUpperCase()} / ${state.cue.toUpperCase()} / ${clock.elapsed.toFixed(2)} s`,18,447);context.fillStyle="#9eb4a3";context.fillText(`${state.profile} · camouflage ${Math.round(cloak.cloakAmount*100)} % · ${state.worn?state.maskId:"visage libre"}`,18,467);
-      canvas.dataset.cue=state.cue;canvas.dataset.cloak=String(cloak.cloakAmount);canvas.dataset.elapsed=String(clock.elapsed);canvas.dataset.audioSource=receipt?.source??"silent";canvas.dataset.jaw=String(face.jawOpen);
+      canvas.dataset.cue=state.cue;canvas.dataset.cloak=String(cloak.cloakAmount);canvas.dataset.elapsed=String(clock.elapsed);canvas.dataset.audioSource=receipt?.source??"silent";canvas.dataset.jaw=String(face.jawOpen);canvas.dataset.activeCue=face.cue;canvas.dataset.voiceCue=receipt?.cue??"none";canvas.dataset.gazeX=String(face.gazeX);canvas.dataset.gazeY=String(face.gazeY);canvas.dataset.blink=String(face.leftBlink);canvas.dataset.throat=String(face.throatCompression);
       raf=requestAnimationFrame(render);
     };raf=requestAnimationFrame(render);return()=>{alive=false;cancelAnimationFrame(raf);};
   },[]);
   const step=()=>{stopVoice();setFreeze(true);clockRef.current.elapsed+=1/30;setRevision(n=>n+1);};
   return <main data-face-fx-lab data-revision={revision} style={{minHeight:"100vh",background:"#091411",color:"#e8f0de",padding:"clamp(12px,3vw,32px)",fontFamily:"system-ui,sans-serif"}}>
     <a href="/dev" style={{color:"#abd8b5"}}>← Atelier de développement</a>
-    <header style={{maxWidth:1000,margin:"22px 0"}}><p style={{fontSize:12,letterSpacing:2,color:"#9eb58f"}}>YAUTJA · PERFORMANCE MODULAIRE</p><h1 style={{fontSize:"clamp(25px,4vw,40px)",margin:"8px 0"}}>Visage, lentilles et camouflage</h1><p style={{lineHeight:1.55,maxWidth:850,color:"#b7c8b7"}}>Quatre familles anatomiques. Les couches peintes restent les sources du personnage. Observe les articulations, déclenche les flashes et compare la réfraction du décor. Les vocalisations ci-dessous sont une synthèse originale provisoire.</p></header>
+    <header style={{maxWidth:1000,margin:"22px 0"}}><p style={{fontSize:12,letterSpacing:2,color:"#9eb58f"}}>YAUTJA · PERFORMANCE MODULAIRE</p><h1 style={{fontSize:"clamp(25px,4vw,40px)",margin:"8px 0"}}>Visage, lentilles et camouflage</h1><p style={{lineHeight:1.55,maxWidth:850,color:"#b7c8b7"}}>Quatre familles anatomiques. Regard, paupières, effort et vocalisation se superposent ; les couches peintes restent les sources du personnage. Observe les articulations, déclenche les flashes et compare la réfraction du décor. Les vocalisations ci-dessous sont une synthèse originale provisoire.</p></header>
     <nav aria-label="Chantiers" style={{display:"flex",flexWrap:"wrap",gap:8,marginBottom:16}}>{([["face","Visage"],["lenses","Lentilles"],["cloak","Camouflage"],["voice","Voix"]] as const).map(([id,label])=><button type="button" data-lab-tab={id} key={id} onClick={()=>setTab(id)} aria-pressed={tab===id} style={{...button,background:tab===id?"#406347":"#172a21"}}>{label}</button>)}</nav>
     <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,340px),1fr))",gap:20,maxWidth:1140}}>
       <section style={{...panel,alignSelf:"start"}}><canvas ref={canvasRef} width={640} height={480} aria-label="Aperçu animé avec réfraction réelle et lentilles calibrées" style={{width:"100%",display:"block",borderRadius:6}}/>
@@ -83,6 +97,7 @@ export default function YautjaFaceFxLab(){
       <section style={{...panel,display:"grid",gap:17,alignContent:"start"}}>
         <label style={field}>Famille anatomique<select data-lab-family style={button} value={family} onChange={e=>setFamily(e.target.value as YautjaFaceFamilyV267)}>{YAUTJA_FACE_FAMILIES_V267.map(id=><option key={id}>{id}</option>)}</select></label>
         {(tab==="face"||tab==="voice")&&<div><strong>Expressions</strong><div style={{display:"flex",flexWrap:"wrap",gap:7,marginTop:10}}>{cues.map(c=><button type="button" data-face-cue={c.id} key={c.id} aria-pressed={cue===c.id} style={button} onClick={()=>trigger(c.id,c.voice)}>{c.label}</button>)}</div></div>}
+        {tab==="face"&&<><label style={field}>Regard indépendant<select data-lab-look style={button} value={look} onChange={e=>setLook(e.target.value)}><option value="auto">Repos / observation</option><option value="left">Gauche</option><option value="right">Droite</option><option value="up">Haut</option><option value="down">Bas</option><option value="center">Centre attentif</option></select></label><label style={field}>Effort physique · {Math.round(effort*100)} %<input data-lab-effort type="range" min="0" max="1" step="0.05" value={effort} onChange={e=>setEffort(Number(e.target.value))}/></label><p style={{fontSize:13,lineHeight:1.5,color:"#b7c8b7"}}>Pendant un growl ou un rugissement, change le regard et clique sur Cligner. La voix garde son horloge. Remets l’effort à zéro pour observer le retour respiratoire.</p></>}
         {(tab==="face"||tab==="lenses")&&<><label style={field}>Biomask<select data-lab-mask style={button} value={maskId} onChange={e=>setMaskId(e.target.value)}>{REFERENCE_BIOMASKS_V62.map(mask=><option key={mask.id} value={mask.id}>{mask.label}</option>)}</select></label><div style={{display:"flex",flexWrap:"wrap",gap:8}}><button type="button" data-lab-mask-toggle style={button} onClick={toggleMask}>{worn?"Retirer":"Porter"} le biomask</button><button type="button" data-lab-flash disabled={!worn||maskId==="feral"} style={button} onClick={flash}>Flash lentilles</button></div><label style={field}>Teinte des lentilles<input aria-label="Teinte des lentilles" type="color" value={eyeColor} onChange={e=>setEyeColor(e.target.value)}/></label></>}
         {tab==="cloak"&&<><label style={field}>Profil de camouflage<select data-lab-cloak-profile style={button} value={profile} onChange={e=>setProfile(e.target.value as YautjaCloakStyleV267)}>{Object.entries(YAUTJA_CLOAK_PROFILES_V267).map(([id,p])=><option key={id} value={id}>{p.label}</option>)}</select></label><label style={field}>Décamouflage<select aria-label="Cause de décamouflage" style={button} value={rupture} onChange={e=>setRupture(e.target.value as YautjaCloakRupture)}><option value="manual">Commande manuelle</option><option value="damage">Impact subi</option><option value="water">Contact de l’eau</option><option value="energy">Énergie épuisée</option></select></label><button type="button" data-lab-cloak style={button} onClick={toggleCloak}>{cloaked?"Décamoufler":"Camoufler"}</button><p style={{fontSize:13,lineHeight:1.5,color:"#b7c8b7"}}>La silhouette déforme les lignes du décor. Une inversion en cours de transition repart de la quantité de camouflage déjà visible.</p></>}
         {tab==="voice"&&<><button type="button" data-lab-breath style={button} onClick={()=>trigger("idle","breath")}>Respiration</button><output aria-live="polite" style={{fontSize:13,color:"#bed7a8"}}>{audioState}</output><p style={{fontSize:13,lineHeight:1.5}}>Le biomask fermé étouffe la voix. La douleur interrompt une vocalisation moins prioritaire. Pause, perte de focus et sortie coupent le canal.</p></>}

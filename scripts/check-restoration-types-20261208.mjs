@@ -3,7 +3,7 @@
 import ts from "typescript";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,6 +39,8 @@ const result = { status: diagnostics.length || changedDuringCheck.length ? "FAIL
     message: ts.flattenDiagnosticMessageText(d.messageText, "\n") })),
   scope: "Strict syntactic and semantic diagnostics of every changed app/browser-fixture TypeScript file, resolving real dependencies. Not a full repository tsc or production build.",
 };
-writeFileSync(path.join(root, "production/restoration-20261208/checks/typescript-details.json"), JSON.stringify(result, null, 2) + "\n");
+const out = path.resolve(root, process.env.YAUTJA_RESTORATION_CHECKS_OUTPUT ?? "production/restoration-20261208/checks");
+mkdirSync(out, { recursive: true });
+writeFileSync(path.join(out, "typescript-details.json"), JSON.stringify(result, null, 2) + "\n");
 console.log(JSON.stringify({ status: result.status, checkedFiles: targets.length, sourceFiles: result.sourceFiles, diagnostics: result.diagnostics, changedDuringCheck }, null, 2));
 if (result.status !== "PASS") process.exitCode = 1;

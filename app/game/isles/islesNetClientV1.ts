@@ -1,5 +1,8 @@
+import {buildIslesHunterAppearanceV269, createIslesPresentationStoreV269, islesPresentationSessionV269, parseIslesPresentationFrameV269,
+  ISLES_PRESENTATION_LIMITS_V269, type IslesAppearancePacketV269, type IslesHunterAppearanceV269,
+  type IslesHunterPresentationFrameV269, type IslesHunterPresentationViewV269} from "./islesHunterPresentationV269";
 /** The Isles V1 · browser side of the test-island room (scripts/serve-isles-room-v1.mjs). */
-import {ISLES_PROTOCOL_V1, interpolatePlayerV1, type IslesNetPlayerV1, type IslesNetPreyV1, type IslesServerMessageV1} from "./islesRoomV1";
+import {ISLES_PROTOCOL_V1, interpolatePlayerV1, parseIslesServerMessageV1, type IslesNetPlayerV1, type IslesNetPreyV1} from "./islesRoomV1";
 
 export type IslesNetStatusV1 = "connecting" | "open" | "full" | "closed" | "error";
 
@@ -24,6 +27,9 @@ export interface IslesNetClientV1 {
   takeCorrection(): {x: number; y: number; z: number} | null;
   sendInput(actor: {x: number; y: number; z: number; facing: number; cloaked: boolean}): void;
   strike(target: string): void;
+  sendAppearance(profile: IslesHunterAppearanceV269): boolean;
+  sendPresentation(frame: IslesHunterPresentationFrameV269): boolean;
+  presentation(id: string, now?: number): IslesHunterPresentationViewV269 | null;
   /** Remote players and the prey, interpolated `delayMs` in the past. */
   view(delayMs: number): {players: IslesNetPlayerV1[]; self: IslesNetPlayerV1 | null; prey: IslesNetPreyV1 | null; serverTime: number};
   close(): void;
@@ -33,28 +39,45 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
   let status: IslesNetStatusV1 = "connecting", id: string | null = null, spawn: {x: number; z: number} | null = null;
   let correction: {x: number; y: number; z: number} | null = null, seq = 0;
   const feed: string[] = [];
+  const session = islesPresentationSessionV269(), cosmetics = createIslesPresentationStoreV269();
+  let localAppearance: IslesAppearancePacketV269 | null = null, appearanceKey = "", appearanceSent = 0;
+  let appearanceAt = -Infinity, presentationAt = -Infinity, presentationSeq = 0, snapshotTick = -1;
   const buffer: {time: number; receivedAt: number; players: IslesNetPlayerV1[]; prey: IslesNetPreyV1}[] = [];
   const path = islesRoomUrlV1(url);
   if (!path) throw new TypeError("Adresse locale de la salle The Isles requise.");
   const socket = new WebSocket(path);
   const note = (text: string) => { feed.push(text); if (feed.length > 6) feed.shift(); onChange(); };
-  socket.addEventListener("open", () => socket.send(JSON.stringify({t: "hello", name, protocol: ISLES_PROTOCOL_V1})));
+  const clearRoom = () => { cosmetics.clear(); buffer.splice(0); correction = null; };
+  const flushAppearance = () => {
+    if (!localAppearance || status !== "open" || socket.readyState !== WebSocket.OPEN) return false;
+    if (appearanceSent === localAppearance.revision) return true;
+    const now = performance.now(); if (now - appearanceAt < ISLES_PRESENTATION_LIMITS_V269.appearanceIntervalMs) return false;
+    socket.send(JSON.stringify({t: "appearance", packet: localAppearance})); appearanceAt = now; appearanceSent = localAppearance.revision; return true;
+  };
+  socket.addEventListener("open", () => socket.send(JSON.stringify({t: "hello", name, protocol: ISLES_PROTOCOL_V1, presentationSession: session})));
   socket.addEventListener("message", event => {
-    let message: IslesServerMessageV1;
-    try { message = JSON.parse(String(event.data)); } catch { return; }
-    if (!message || typeof message !== "object") return;
-    if (message.t === "welcome") { status = "open"; id = message.id; spawn = message.spawn; note("Connecté à la salle (" + message.maxPlayers + " places)."); }
+    if (status === "closed" || status === "full") return;
+    const message = parseIslesServerMessageV1(String(event.data));
+    if (!message) return;
+    if (message.t === "welcome") { status = "open"; id = message.id; spawn = message.spawn; flushAppearance(); note("Connecté à la salle (" + message.maxPlayers + " places)."); }
     else if (message.t === "full") { status = "full"; note("Salle complète : " + message.maxPlayers + " chasseurs au plus."); }
     else if (message.t === "snapshot") {
+      if (message.tick <= snapshotTick || message.time < (buffer[buffer.length - 1]?.time ?? -Infinity)) return;
+      snapshotTick = message.tick; cosmetics.sync(message.players);
       buffer.push({time: message.time, receivedAt: performance.now(), players: message.players, prey: message.prey});
       while (buffer.length > 30) buffer.shift();
-    } else if (message.t === "correction") correction = {x: message.x, y: message.y, z: message.z};
+    } else if (message.t === "appearance") { if (message.id !== id) cosmetics.appearance(message.id, message.packet, performance.now()); }
+    else if (message.t === "presentation") { if (message.id !== id) cosmetics.presentation(message.id, message.packet, performance.now()); }
+    else if (message.t === "correction") correction = {x: message.x, y: message.y, z: message.z};
     else if (message.t === "kill") note((message.by === id ? "Vous abattez" : message.name + " abat") + " le sanglier.");
     else if (message.t === "strike-result" && !message.ok && message.reason) note("Coup refusé : " + message.reason + ".");
-    else if (message.t === "left") note("Un chasseur quitte l’île.");
+    else if (message.t === "left") {
+      for (const snapshot of buffer) snapshot.players = snapshot.players.filter(p => p.id !== message.id);
+      cosmetics.sync(buffer[buffer.length - 1]?.players ?? []); note("Un chasseur quitte l’île.");
+    }
   });
-  socket.addEventListener("close", () => { if (status !== "full") status = "closed"; onChange(); });
-  socket.addEventListener("error", () => { status = "error"; onChange(); });
+  socket.addEventListener("close", () => { if (status !== "full") status = "closed"; clearRoom(); onChange(); });
+  socket.addEventListener("error", () => { status = "error"; clearRoom(); onChange(); });
   return {
     get status() { return status; },
     get id() { return id; },
@@ -68,6 +91,20 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
     strike(target) {
       if (status === "open" && socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({t: "strike", seq: ++seq, target}));
     },
+    sendAppearance(profile) {
+      const clean = buildIslesHunterAppearanceV269(profile); if (!clean) return false;
+      const key = JSON.stringify(clean);
+      if (key !== appearanceKey) { appearanceKey = key; localAppearance = {v: 1, session, revision: (localAppearance?.revision ?? 0) + 1, profile: clean}; }
+      return flushAppearance();
+    },
+    sendPresentation(frame) {
+      const clean = parseIslesPresentationFrameV269(frame), now = performance.now();
+      if (!clean || !localAppearance || !flushAppearance() || status !== "open" || socket.readyState !== WebSocket.OPEN || now - presentationAt < ISLES_PRESENTATION_LIMITS_V269.presentationIntervalMs) return false;
+      presentationAt = now;
+      socket.send(JSON.stringify({t: "presentation", packet: {v: 1, session, revision: localAppearance.revision,
+        seq: ++presentationSeq, t: now / 1000, frame: clean}})); return true;
+    },
+    presentation: (id, now = performance.now()) => cosmetics.view(id, now),
     view(delayMs) {
       const last = buffer[buffer.length - 1];
       if (!last) return {players: [], self: null, prey: null, serverTime: 0};
@@ -76,6 +113,6 @@ export function createIslesNetClientV1(url: string, name: string, onChange: () =
       const players = last.players.filter(p => p.id !== id).map(p => interpolatePlayerV1(buffer, p.id, renderTime) ?? p);
       return {players, self: last.players.find(p => p.id === id) ?? null, prey: last.prey, serverTime};
     },
-    close() { socket.close(); },
+    close() { clearRoom(); status = "closed"; socket.close(); },
   };
 }

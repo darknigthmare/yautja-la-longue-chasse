@@ -70,8 +70,9 @@ test('a rejected lower-priority vocal restores the previous audible expression',
  triggerHuntFaceCue(owner,'click',.3);attachHuntVocalReceipt(owner,null);
  const sample=sampleHuntFace(owner,{morph:'classic',now:.3});assert.equal(sample.cue,'roar');assert.ok(sample.jawOpen>.8);
 });
-test('face timing follows audible time at low simulation FPS and stops with its voice',()=>{
+test('mandibles follow audible time at low simulation FPS and settle after the voice stops',()=>{
  const owner={};let at=.7;triggerHuntFaceCue(owner,'roar',0);attachHuntVocalReceipt(owner,{cue:'roar',startedAt:0,duration:2.1,source:'synth',time:()=>at});
- const a=sampleHuntFace(owner,{morph:'classic',now:.1}),b=sampleHuntFace(owner,{morph:'classic',now:.3});assert.deepEqual(a,b);
- at=null;const ended=sampleHuntFace(owner,{morph:'classic',now:.4});assert.equal(ended.cue,'idle');assert.equal(ended.jawOpen,0);
+ const a=sampleHuntFace(owner,{morph:'classic',now:.1}),b=sampleHuntFace(owner,{morph:'classic',now:.3});assert.equal(a.jawOpen,b.jawOpen);assert.deepEqual(a.mandibles,b.mandibles);assert.notEqual(a.leftBlink,b.leftBlink);
+ at=null;const releasing=sampleHuntFace(owner,{morph:'classic',now:.4});assert.equal(releasing.cue,'idle');assert.equal(releasing.jawOpen,b.jawOpen);
+ const ended=sampleHuntFace(owner,{morph:'classic',now:.6});assert.equal(ended.jawOpen,0);
 });
