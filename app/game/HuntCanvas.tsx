@@ -330,6 +330,7 @@ import {
   huntPodRecoveryPersistenceKey, stepHuntPodRecovery, type HuntPodSafetyInput, type HuntPodSafety,
 } from "./systems/huntPodRecovery";
 import { companionWardrobeAppearanceV21, type CompanionWardrobeRecordV21 } from "./systems/companionWardrobeV21";
+import { acolyteBracerAppearanceV24, type AcolyteBracerV24 } from "./systems/companionBracerV24";
 import {
   DEFAULT_PLAN, expeditionMember, expeditionMemberAppearance, expeditionMemberLoadout,
   normalizePlanetInsertionPlan, planetInsertionPressure, samePlanetInsertion,
@@ -401,6 +402,8 @@ interface HuntCanvasProps {
   insertionShipId?: ShipId;
   /** Existing per-Yautja civilian palette. Cosmetic only; frozen with this hunt's actors. */
   companionWardrobesV21?: readonly CompanionWardrobeRecordV21[];
+  /** Physical bracers owned by the original companions, frozen for the current sortie. */
+  companionBracersV24?: readonly AcolyteBracerV24[];
   /** Only verified personal pledges, not the general recruitment roster. */
   loyaltyPledgedIds?: readonly ExpeditionMemberId[];
   loadout: Loadout;
@@ -12572,6 +12575,7 @@ export default function HuntCanvas({
   insertionRunId,
   insertionShipId,
   companionWardrobesV21,
+  companionBracersV24,
   loyaltyPledgedIds,
   loadout,
   inventory,
@@ -12619,6 +12623,8 @@ export default function HuntCanvas({
   const [frozenInsertionShipId] = useState(insertionShipId);
   const [frozenCompanionWardrobesV21] = useState(() =>
     (companionWardrobesV21??[]).map(row=>({id:row.id,style:{...row.style}})));
+  const [frozenCompanionBracersV24] = useState(() =>
+    (companionBracersV24??[]).map(record=>({...record})));
   const [frozenLoyaltyPledges] = useState(() => new Set<ExpeditionMemberId>(loyaltyPledgedIds ?? []));
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
@@ -13168,7 +13174,9 @@ export default function HuntCanvas({
     assets.insertionCompanions = {};
     for (const member of game.insertion.companions) {
       const ownWardrobe=frozenCompanionWardrobesV21.find(record=>record.id===member.id)?.style;
-      const look = companionWardrobeAppearanceV21(expeditionMemberAppearance(member.id),ownWardrobe);
+      const ownBracer=frozenCompanionBracersV24.find(record=>record.memberId===member.id);
+      const look = acolyteBracerAppearanceV24(
+        companionWardrobeAppearanceV21(expeditionMemberAppearance(member.id),ownWardrobe),ownBracer);
       const kit = expeditionMemberLoadout(member.id);
       const bank: AssetBank = { ...assets, insertionCompanions: undefined, hunterBodyFull: null, hunterMask: null, hunterDreads: null,
         hunterBodyParts: { ...assets.hunterBodyParts }, hunterNetParts: { ...assets.hunterNetParts },
@@ -13949,6 +13957,7 @@ export default function HuntCanvas({
     frozenInsertion,
     frozenInsertionShipId,
     frozenCompanionWardrobesV21,
+    frozenCompanionBracersV24,
     frozenHound,
     frozenHeavyWear,
     frozenCustomLevel,
