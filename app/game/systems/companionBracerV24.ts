@@ -122,6 +122,28 @@ export function acolyteBracerMaterialQuoteV24(inventory:PlayerInventory|undefine
       "Stock authentifié. La fabrication consomme trois unités et inscrit un unique brassard pour cet Acolyte."};
 }
 
+export function acolyteBracerRepairQuoteV25(inventory:PlayerInventory|undefined,
+  record:AcolyteBracerV24|null|undefined):{
+    eligible:boolean;available:number;required:number;current:number;restored:number;reason:string
+  } {
+  const valid=record ? normalizeAcolyteBracerV24(record) : null;
+  const harvest=inventory ? normalizeHarvestInventoryV112(inventory.harvestV112) : null;
+  const item=valid && harvest?.archive.find(row=>
+    row.speciesId===ACOLYTE_FORGED_BRACER_V24.materialSpecies&&row.partId===valid.clanId);
+  const current=valid ? acolyteBracerConditionV25(valid) : 0;
+  const restored=Math.min(100,current+ACOLYTE_BRACER_MAINTENANCE_V25.repairPoints);
+  const available=item?.count??0;
+  const required=ACOLYTE_BRACER_MAINTENANCE_V25.repairUnits;
+  const reason=!valid?"Brassard individuel manquant ou illisible.":
+    !harvest?"Réserve de matériaux incompatible : les fournitures restent protégées.":
+    current>=100?"Brassard déjà en parfait état, aucune matière à dépenser.":
+    available<required?"Un matériau du même clan que ce brassard est requis pour la réparation.":
+    "Réparer ce brassard de "+(restored-current)+" points en consommant "+
+      required+" matériau "+valid.clanId+" réellement échangé.";
+  return {eligible:!!valid&&!!harvest&&current<100&&available>=required,
+    available,required,current,restored,reason};
+}
+
 /** Applies a visual source mark to the existing modular bracer only when
  * worn. Recoloring the plate itself remains the independent V22/V23 choice.
  * No new model, hitbox, armor rating, mask or loadout is created.
