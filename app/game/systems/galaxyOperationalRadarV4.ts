@@ -7,7 +7,6 @@ import { SPACE_HUNT_SITES_V4 } from "./spaceHuntSitesV4";
 import { stationPortSpecV6 } from "./spaceStationPortV6";
 import { orbitalSignalsInV175, type OrbitalSignalReceiptV175 } from "./orbitalSignalsV175";
 import type { StationReconJournalV3 } from "./spaceStationOpsV3";
-import { SPACE_ROUTES_V159 } from "./spaceRoutesV159";
 
 /**
  * Grounded tactical map overlays. Every plotted coordinate is from a real
