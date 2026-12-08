@@ -304,7 +304,7 @@
 .fleetPrediction>p{margin:0;font-size:.67rem;line-height:1.4;color:#e3e5d7}
 .fleetPrediction>small{font-size:.63rem;line-height:1.45;color:#abd4c7}
 .fleetAction{min-height:37px;border:1px solid #93bb9e;border-radius:4px;padding:7px 10px;
-  font:700 .65rem/1.35 inherit;background:#25554c;color:#f2f2d8;cursor:pointer}
+  font:inherit;font-weight:700;font-size:.65rem;line-height:1.35;background:#25554c;color:#f2f2d8;cursor:pointer}
 .fleetAction:hover:not(:disabled),.fleetAction:focus-visible:not(:disabled){background:#337767;outline:1px solid #f4dbb2}
 .fleetAction:disabled{opacity:.52;cursor:not-allowed}
 .interceptGhost{position:absolute;z-index:11;left:var(--intercept-x);top:var(--intercept-y);
