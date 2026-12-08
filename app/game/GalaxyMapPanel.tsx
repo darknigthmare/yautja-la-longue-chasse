@@ -65,6 +65,7 @@ import SpaceStationPortV6 from "./SpaceStationPortV6";
 import GalaxyOperationalRadarV4 from "./GalaxyOperationalRadarV4";
 import { galaxyOperationalContactsV4, type GalaxyRadarContactV4 } from "./systems/galaxyOperationalRadarV4";
 import { galaxyShipScreenScaleV4 } from "./systems/galaxyShipScaleV4";
+import { spaceFleetInterceptV14, type SpaceFleetInterceptPredictionV14 } from "./systems/spaceFleetInterceptionV14";
 import { SPACE_HUNT_SITES_V4 } from "./systems/spaceHuntSitesV4";
 import {
   planSpaceCourseV3,
@@ -467,6 +468,15 @@ export default function GalaxyMapPanel({
   );
   const selectedTraffic = traffic.find(contact => contact.id === selectedTrafficId) ?? null;
   const selectedTrafficReport = patrolWatch?.reports.find(report => report.id === selectedTrafficId) ?? null;
+  const fleetPredictionV14 = selectedTraffic && displayedSystemId && orbitalLog
+    ? spaceFleetInterceptV14({
+        systemId:displayedSystemId,
+        campaignOwner:orbitalLog.routes.ownerCreatedAt,
+        confirmedYear,
+      },orbitalLog.routes.trafficWatchV3,{
+        x:flight.position.x/stageAspect,y:flight.position.y,
+      },stageAspect,selectedTraffic.id)
+    : null;
   const trafficNear = selectedTraffic
     ? isGalaxyFlightNear(flight.position,
         galaxyFlightPointFromMapPosition({ x: selectedTraffic.x, y: selectedTraffic.y }, stageAspect),
@@ -476,7 +486,8 @@ export default function GalaxyMapPanel({
   // Retarget its latest saved position rather than chasing an obsolete marker.
   useEffect(() => {
     const target = flightTargetRef.current;
-    const contact = target && traffic.find(candidate => candidate.id === target.id);
+    const contact = target && traffic.find(candidate =>
+      candidate.id === target.id || target.id === "intercept-" + candidate.id);
     if (!target || !contact) return;
     flightTargetRef.current = {
       ...target,
@@ -658,6 +669,16 @@ export default function GalaxyMapPanel({
     setFlight(next);
     setFlightMessage(`Trajectoire verrouillée : ${label}`);
   }, [controlBindings]);
+
+  const traceFleetInterceptV14 = () => {
+    if(!fleetPredictionV14?.canPlotIntercept||!fleetPredictionV14.intercept||
+        trafficControlsDisabled||suspendedRef.current)return;
+    const intercept=fleetPredictionV14.intercept;
+    stageRef.current?.focus({preventScroll:true});
+    traceFlightTarget("intercept-"+fleetPredictionV14.id,
+      "Rendez-vous radar · "+fleetPredictionV14.label,
+      galaxyFlightPointFromMapPosition(intercept,stageAspectRef.current));
+  };
 
   const traceTraffic = (contact: InterstellarTrafficV2) => {
     if (suspendedRef.current) return;
@@ -1139,6 +1160,7 @@ export default function GalaxyMapPanel({
               preferredRoutes={new Set(itinerary?.segments.map(segment => segment.route.id) ?? [])}
               radarContacts={radarContactsV4}
               stagePixelWidth={stagePixelWidth}
+              interceptPrediction={fleetPredictionV14}
             />
           ) : previewBody ? (
             <PlanetDossier
@@ -1218,6 +1240,32 @@ export default function GalaxyMapPanel({
                   <small>{selectedTraffic.faction} · {selectedTraffic.role} {selectedTraffic.rare ? "· anomalie rare" : ""}</small>
                   <p>{trafficNear ? "Coque à portée des capteurs de proximité." : "Contact distant : approche nécessaire avant le relevé."}</p>
                   <p>{selectedTraffic.description}</p>
+                  {fleetPredictionV14&&<div className={strategicStyles.fleetPrediction}
+                    data-fleet-intercept-v14={fleetPredictionV14.id}
+                    data-forecast-status={fleetPredictionV14.status}>
+                    <strong>Analyse de trajectoire · SPACE-14</strong>
+                    <small>Relèvements : {fleetPredictionV14.stepsRecorded}/{fleetPredictionV14.stepsRequired}
+                      {" · "}Cap estimé {fleetPredictionV14.headingDegrees}°
+                      {" · "}Distance {fleetPredictionV14.distanceToContact.toFixed(1)} unités
+                    </small>
+                    <p>{fleetPredictionV14.caution}</p>
+                    <small>{fleetPredictionV14.nearbyEchoes} écho(s) voisins ·
+                      proximité radar, affiliation non confirmée.
+                    </small>
+                    <p>{fleetPredictionV14.intercept
+                      ? "Position prévue pour la fenêtre de veille "+fleetPredictionV14.nextWatchTick+
+                        " · distance "+(fleetPredictionV14.distanceToIntercept??0).toFixed(1)+
+                        " unités. La prochaine observation devra être faite à portée réelle."
+                      : "Identifie puis suis le contact au moins une fois depuis deux fenêtres de veille distinctes pour calculer son rendez-vous."}</p>
+                    <button type="button" className={strategicStyles.fleetAction}
+                      data-plot-intercept-v14={fleetPredictionV14.id}
+                      disabled={!fleetPredictionV14.canPlotIntercept||trafficControlsDisabled}
+                      onClick={traceFleetInterceptV14}>
+                      {fleetPredictionV14.canPlotIntercept
+                        ? "Tracer une interception prédite"
+                        : "Prévision verrouillée · premier relèvement requis"}
+                    </button>
+                  </div>}
                   <small>Veille {patrolWatch?.tick ?? 0} · {selectedTrafficReport?.identified ? "identifié" : "non identifié"}
                     {" · "}Filature {selectedTrafficReport?.tracks ?? 0}/{SPACE_TRAFFIC_SHADOW_STEPS_V3}
                     {selectedTrafficReport?.hailed ? " · appel effectué" : ""}
@@ -1553,6 +1601,7 @@ function SpatialMap({
   preferredRoutes,
   radarContacts,
   stagePixelWidth,
+  interceptPrediction,
 }: {
   level: GalaxyNavigationState["level"];
   items: readonly GalaxyNavigationItem[];
@@ -1569,6 +1618,7 @@ function SpatialMap({
   preferredRoutes: ReadonlySet<string>;
   radarContacts:readonly GalaxyRadarContactV4[];
   stagePixelWidth:number;
+  interceptPrediction:SpaceFleetInterceptPredictionV14|null;
 }) {
   const lanes: Array<{
     id: string;
@@ -1656,6 +1706,17 @@ function SpatialMap({
         </>
       ) : null}
 
+      {level==="system"&&interceptPrediction?.intercept&&(
+        <span className={strategicStyles.interceptGhost}
+          data-predicted-fleet-position-v14={interceptPrediction.id}
+          aria-hidden="true"
+          style={{
+            "--intercept-x":interceptPrediction.intercept.x+"%",
+            "--intercept-y":interceptPrediction.intercept.y+"%",
+          } as CSSProperties}>
+          <span>◇</span><em>Rendez-vous prévu</em>
+        </span>
+      )}
       {level === "system" && traffic.map(contact => (
         <button type="button" key={contact.id} className={strategicStyles.trafficMarker}
           data-space-traffic={contact.id} data-faction={contact.faction}
