@@ -15,6 +15,7 @@ const built=await build({stdin:{
       'export * as references from "./app/game/biomaskCatalogueV62.ts";',
       'export * as concepts from "./app/game/conceptBiomasksV133.ts";',
       'export * as roster from "./app/game/hunterLore.ts";',
+      'export * as phg from "./app/game/systems/biomaskSourceReconciliationV241.ts";',
     ].join("\n"),resolveDir:root,loader:"ts"},
   bundle:true,platform:"node",format:"esm",write:false,logLevel:"silent",
 });
@@ -106,4 +107,46 @@ test("V24 is connected to Dev inventory with filters and never creates an acquis
   assert.match(board,/contentType\.startsWith\("image\/"/);
   assert.match(board,/Chemins candidats et travaux à accomplir/);
   assert.doesNotMatch(src,/(applySave|grantItem|purchaseBiomask|unlockMask|setSave)\(/);
+});
+
+
+test("V24.1 cross-checks official PHG shapes, mask tints, warpaints and compatibility as different things",()=>{
+  const counts=api.phg.PHG_MASK_SOURCE_COUNTS_V241;
+  const entries=api.phg.PHG_MASK_SOURCE_RECONCILIATION_V241;
+  assert.deepEqual({
+    geometry:counts.geometry,tint:counts.tint,warpaint:counts.warpaint,
+    compatibility:counts.compatibility,studiedTints:counts.studiedTints,
+  },{geometry:3,tint:8,warpaint:6,compatibility:3,studiedTints:7});
+  assert.equal(entries.length,20);
+  assert.equal(new Set(entries.map(entry=>entry.id)).size,entries.length);
+  assert.ok(entries.every(entry=>entry.canGrantGameMask===false&&
+    entry.fidelityCertified1to1===false&&entry.sourceUrl.startsWith("https://")));
+  const geometry=api.phg.phgMaskSourceRequirementsV241({kind:"geometry"});
+  assert.equal(geometry.length,3);
+  assert.ok(geometry.every(entry=>entry.nativeMaskId===null &&
+    entry.nextAction.includes("coque indépendante")),
+    "mask source geometry remains distinct from runtime City/Berserker masks");
+  const tints=api.phg.phgMaskSourceRequirementsV241({kind:"tint"});
+  assert.equal(tints.length,8);
+  assert.equal(tints.filter(x=>x.originalStudyAvailable).length,7);
+  assert.equal(tints.filter(x=>x.conceptStudyMaskId!==null).length,7);
+  const ogre=tints.find(x=>x.sourceId==="mask-ogre");
+  assert.equal(ogre.originalStudyAvailable,false);
+  assert.equal(ogre.conceptStudyMaskId,null);
+  assert.ok(tints.some(x=>x.sourceId==="mask-requiem" &&
+    x.conceptStudyMaskId==="concept-v133-requiem"));
+  assert.equal(api.phg.phgMaskSourceRequirementsV241({kind:"warpaint"}).length,6);
+  assert.equal(entries.find(x=>x.id==="phg-compatibility:pirate").nativeMaskId,null,
+    "a compatibility rule for an unregistered mask never manufactures it");
+  assert.equal(counts.newlySelectableByThisAudit,0);
+  assert.equal(counts.officialGeometryCertified1to1,0);
+});
+
+test("V24.1 PHG reconciliation appears in the actual Dev page as references, not grants",()=>{
+  const ui=readFileSync(new URL("../app/dev/biomask-production-v24.tsx",import.meta.url),"utf8");
+  assert.match(ui,/data-dev-phg-mask-source-v241/);
+  assert.match(ui,/data-phg-mask-source-filter-v241/);
+  assert.match(ui,/data-phg-source-id-v241/);
+  assert.match(ui,/sourceUrl/);
+  assert.doesNotMatch(ui,/onClick=.*unlock|grantBiomask\(/);
 });
