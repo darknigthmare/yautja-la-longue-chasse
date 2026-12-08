@@ -2620,6 +2620,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if (!result.accepted) { setToast(result.message); return false; }
     if (result.changed && !persistSocialProgress({ companionResidence: result.state,
         profile: { ...current.profile, clanMarks: result.clanMarks },
+        ...(result.inventory ? { inventory: result.inventory } : {}),
         ...(result.expeditionRoster ? { expeditionRoster: result.expeditionRoster } : {}) })) return false;
     setToast(result.message); return true;
   }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89, persistSocialProgress,
