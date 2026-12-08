@@ -32,11 +32,14 @@ export interface RescueInterventionSourceActorR1EF {
   actor:ShipInterior25dActor;
 }
 export type RescueInterventionLocationR1EF = RescueInterventionSourceActorR1EF | {kind:'cutter'};
+/** F2 may transfer the same player into the clan reception after the actual
+ * cutter arrival. The sortie's transport journal owns the clan room checkpoint. */
+export type RescueInterventionPlayerLocationR1EF = RescueInterventionLocationR1EF | {kind:'clan'};
 export interface RescueInterventionReadoutR1EF extends RescueInterventionOriginR1EF {
   version:1;
   playerId:string;
   rescuerId:'black-suture';
-  player:RescueInterventionLocationR1EF;
+  player:RescueInterventionPlayerLocationR1EF;
   rescuer:RescueInterventionLocationR1EF;
   escorting:boolean;
   /** Total accepted intervention orders; the sortie owns the manual/reserve split. */
@@ -79,9 +82,10 @@ export function parseRescueInterventionOrderR1EF(raw:unknown):RescueIntervention
       'intervention-leave-player'|'intervention-release'|'intervention-return-rescuer'}:null;
 }
 
-function validLocation(value:unknown):value is RescueInterventionLocationR1EF {
+function validLocation(value:unknown,allowClan=false):value is RescueInterventionPlayerLocationR1EF {
   if(!plain(value))return false;
   if(value.kind==='cutter')return exact(value,['kind']);
+  if(value.kind==='clan')return allowClan&&exact(value,['kind']);
   return value.kind==='source' && exact(value,['kind','roomId','actor']) &&
     isShipInterior25dRoomId(value.roomId) && plain(value.actor) && exact(value.actor,['x','y','facing']) &&
     (value.actor.facing===-1||value.actor.facing===1) &&
@@ -92,8 +96,8 @@ function validState(state:RescueInterventionReadoutR1EF):boolean {
     state.rescuerId!=='black-suture' || typeof state.escorting!=='boolean' ||
     !Number.isSafeInteger(state.steps) || state.steps<1 ||
     state.steps>RESCUE_INTERVENTION_MAX_ORDERS_R1EF+RESCUE_INTERVENTION_RETURN_STEPS_R1EF ||
-    !validLocation(state.player)||!validLocation(state.rescuer))return false;
-  if(state.player.kind==='cutter' && state.rescuer.kind!=='cutter')return false;
+    !validLocation(state.player,true)||!validLocation(state.rescuer))return false;
+  if(state.player.kind!=='source' && state.rescuer.kind!=='cutter')return false;
   return !state.escorting || (state.player.kind==='source' && state.rescuer.kind==='source' &&
     state.player.roomId===state.rescuer.roomId);
 }
@@ -116,7 +120,7 @@ export function initialRescueInterventionR1EF(
     rescuer:sourceAtThreshold(),escorting:false,steps:1};
 }
 
-function atThreshold(location:RescueInterventionLocationR1EF):boolean {
+function atThreshold(location:RescueInterventionPlayerLocationR1EF):boolean {
   return location.kind==='source' && location.roomId==='launch-airlock' &&
     distance(location.actor,RESCUE_INTERVENTION_THRESHOLD_R1EF)<=RESCUE_INTERVENTION_REACH_R1EF+EPS &&
     isShipInterior25dSegmentWalkable(location.roomId,location.actor,RESCUE_INTERVENTION_THRESHOLD_R1EF);
@@ -172,7 +176,9 @@ export function stepRescueInterventionR1EF(
   if(!validState(before)||!command||command.kind==='intervention-start' ||
     before.steps>=RESCUE_INTERVENTION_MAX_ORDERS_R1EF+(returnStep?RESCUE_INTERVENTION_RETURN_STEPS_R1EF:0))return null;
   if(returnStep && JSON.stringify(nextRescueInterventionReturnR1EF(before))!==JSON.stringify(command))return null;
-  const next={...before,player:cloneLocation(before.player),rescuer:cloneLocation(before.rescuer),steps:before.steps+1};
+  const next:RescueInterventionReadoutR1EF={...before,
+    player:before.player.kind==='clan'?{kind:'clan'}:cloneLocation(before.player),
+    rescuer:cloneLocation(before.rescuer),steps:before.steps+1};
   if(command.kind==='intervention-leave-player') {
     if(before.player.kind!=='cutter'||before.rescuer.kind!=='cutter')return null;
     // Both traverse the still-open paired threshold; the caller checks that
@@ -254,6 +260,7 @@ export function nextRescueInterventionReturnR1EF(
   state:RescueInterventionReadoutR1EF,
 ):RescueInterventionOrderR1EF|null {
   if(!validState(state))return null;
+  if(state.player.kind==='clan')return null;
   if(state.player.kind==='cutter')return {kind:'intervention-leave-player'};
   if(state.rescuer.kind==='cutter')return null;
   const leader=state.rescuer;

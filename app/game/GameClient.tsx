@@ -132,7 +132,7 @@ import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, sp
   spaceHullForPersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { actSpaceHullDockServiceR1D, type SpaceHullDockActionR1D } from './systems/spaceHullDockServiceR1D';
 import { spaceRescueCrewProofR1E } from './systems/spaceRescueCrewProofR1E';
-import { activeSpaceRescuePresenceR1EF } from './systems/spaceRescuePresenceR1EF';
+import { activeSpaceRescuePresenceR1EF, currentSpaceRescueMissionR1EF } from './systems/spaceRescuePresenceR1EF';
 import { rescueInterventionClearForDepartureR1EF, rescueSortieReturnRequiredR1EB } from './systems/spaceRescueSortieR1EB';
 import { spaceRescueClanVisitRefusalR1E } from './systems/spaceRescueContinuityR1E';
 import { spaceRescuePlayerPresenceR1EE, spaceRescueCampaignArrivalR1EE, spaceRescuePlayerEntryRefusalR1EE } from './systems/spaceRescuePresenceR1EE';
@@ -471,6 +471,7 @@ const QueenHuntPanelV163 = React.lazy(() => import("./QueenHuntPanelV163"));
 const ShipInterior25D = React.lazy(() => import("./ShipInterior25D"));
 const ShipAcquisitionV89 = React.lazy(() => import("./ShipAcquisitionV89"));
 const SpaceRoutesPanelV159 = React.lazy(() => import("./SpaceRoutesPanelV159"));
+const SpaceRescueSortiePanelR1EB = React.lazy(() => import("./SpaceRescueSortiePanelR1EB"));
 // On-foot boarding of a ship met on a space route (hunt engine), loaded only when a boarding starts.
 const SpaceTravelBoardingHandoffV1 = React.lazy(() => import("./SpaceTravelBoardingHandoffV1"));
 // Real-time battle of a combat route incident (« Piloter soi-même »), loaded only when the player takes the helm.
@@ -1084,14 +1085,14 @@ function rescuePhysicalActivityRefusalR1EE(save: SaveGame): string | null {
   const presence = spaceRescuePlayerPresenceR1EE(save);
   if (presence.activeTransfer) return 'Reprends le passage de secours à son dernier seuil confirmé avant de changer de lieu.';
   if (presence.clanArrival) return 'Tu es arrivé au clan par le cotre. Ta coque reste sur sa route ; son accès attend une récupération réelle.';
-  if (activeSpaceRescuePresenceR1EF(save)?.interventionActive) return 'Termine le repli de Suture Noire avant de changer de lieu.';
+  if (activeSpaceRescuePresenceR1EF(save)?.interventionActive) return 'Termine l’intervention ou le transport de secours avant de changer de lieu.';
   return null;
 }
 
 function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMainMenu: () => void }) {
   const gameFocusedV89 = useSyncExternalStore(subscribeGameFocusV89, readGameFocusV89, serverGameFocusV89);
   const reducedMotionV90 = useHomeworldReducedMotionV77();
-  const [screen, setScreen] = useState<Screen>(entry.location === "new-game" ? "customization" : entry.location === "mission" ? "title" : entry.location);
+  const [screen, setScreen] = useState<Screen>(entry.location === "new-game" ? "customization" : entry.location === "mission" ? "title" : entry.location === 'rescue-transport' ? 'map' : entry.location);
   const [chronicleReturnScreen, setChronicleReturnScreen] = useState<"deck" | "title" | "homeworld">("deck");
   const [legacyVisitR2, setLegacyVisitR2] = useState<{
     scene: LegacySceneR2; site: LegacySiteR2; siteLabel: string; from: "deck" | "homeworld-region-v68" | "trophies";
@@ -1245,6 +1246,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [shipAcquisitionReturnV89, setShipAcquisitionReturnV89] = useState<"deck" | "homeworld">("homeworld");
   const [briefingAtAirlock, setBriefingAtAirlock] = useState(false);
   const [shipDrillActive, setShipDrillActive] = useState(false);
+  const rescueMissionR1EF = useMemo(() => currentSpaceRescueMissionR1EF(save), [save]);
+  const rescueTransportActiveR1EG = !!rescueMissionR1EF?.readout.transport &&
+    rescueMissionR1EF.readout.transport.phase !== 'closed';
   const shipStationOpen = screen === "ship" || screen === "map" ||
     screen === "briefing" || screen === "armory" || screen === "customization" ||
     screen === "trophies" || screen === "codex" || screen === "medbay" ||
@@ -1263,13 +1267,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     !rescueSortieReturnRequiredR1EB(rescuePassageReadoutR1EE) &&
     (!rescuePassageReadoutR1EE.player || rescuePassageReadoutR1EE.player.stage === 'cancelled');
   const personalLegacyOverlayR2 = screen === "legacy-finale-r2" && legacyVisitR2?.site.kind === "ship";
-  const rescueOwnsPhysicalSceneR1EE = rescuePresenceR1EE.activeTransfer || rescueInterventionActiveR1EF;
+  const rescueOwnsPhysicalSceneR1EE = rescuePresenceR1EE.activeTransfer || rescueInterventionActiveR1EF || rescueTransportActiveR1EG;
   const deckVisible = !rescueOwnsPhysicalSceneR1EE && !rescuePresenceR1EE.clanArrival && !newGamePhase &&
     (screen === "deck" || personalLegacyOverlayR2 || (shipStationOpen && hubLocation === "deck"));
   const clanShipState = normalizeClanShipDocking(save.clanShipDocking, save.createdAt, selectedShipId);
   const clanShipActiveContract = save.clanShipOperations?.activeContract
     ? clanShipContract(save.clanShipOperations.activeContract.contractId) : null;
-  const clanShipVisible = screen === "clan-ship" || (shipStationOpen && hubLocation === "clan-ship");
+  const clanShipVisible = !rescueTransportActiveR1EG && (screen === "clan-ship" || (shipStationOpen && hubLocation === "clan-ship"));
   // Keep the physical room and avatar alive while consulting any of its services,
   // including the council (which has its own full-screen panel).
   const clanShipMounted = !rescueOwnsPhysicalSceneR1EE && (clanShipVisible ||
@@ -1690,7 +1694,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (nestedDialog && nestedDialog !== dialog) return;
       if (event.key === "Escape") {
         event.preventDefault();
-        if (trophyTutorialOpen) closeTrophyTutorial();
+        if (activeSpaceRescuePresenceR1EF(saveRef.current)?.interventionActive) setSettingsOpen(true);
+        else if (trophyTutorialOpen) closeTrophyTutorial();
         else if (newGamePhase === "identity") setSettingsOpen(true);
         else if (newGamePhase === "briefing") { setNewGamePhase("identity"); setScreen("customization"); }
         else if (screen === "mobility" && saveRef.current.mobilityV1?.active) setToast("Mets la conduite en pause puis remise au garage ou retour de sécurité.");
@@ -3074,12 +3079,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       const admissionRefusal = spaceRescuePlayerEntryRefusalR1EE(current);
       if (admissionRefusal) return refused(admissionRefusal);
     }
-    if (action.kind === 'rescue-sortie' && action.command === 'intervention-start' &&
+    if (action.kind === 'rescue-sortie' && (action.command === 'intervention-start' || action.command === 'transport-confirm') &&
         (activeHuntSessionRef.current || resumableHunt || spaceTravelBoardingV1?.fighting || spaceRouteIncidentBattleV1?.fighting ||
          current.planetArrival && current.planetArrival.status !== 'complete' ||
          current.wolfCastle && current.wolfCastle.status !== 'departed' ||
          current.buriedCradle && ['active', 'suspended'].includes(current.buriedCradle.status)))
       return refused('Termine ou reprends la scène active avant de commencer l’intervention de secours.');
+    if (action.kind === 'rescue-sortie' && action.command === 'transport-confirm' &&
+        !tribunalAccessV147(current.tribunalV147).clanShip)
+      return refused('L’accès au clan est fermé pendant l’exil. Le repli sans passager reste disponible.');
     // A finished contact whose durable write was refused must be settled before
     // either sailing forward or starting a return; do not erase its real result.
     const unsettledContact = spaceTravelBoardingV1 && !spaceTravelBoardingV1.fighting &&
@@ -3113,7 +3121,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           ? spaceRescueCrewProofR1E(current) : null,
         clanMarks: current.profile.clanMarks });
     if (!result.accepted || !result.changed) return result;
-    // R1E-B reserve and clan-marks debit are one save transaction. A refused
+    // R1E-B reservation / F2 prepaid rotation and debit are one save transaction. A refused
     // write must not show a purchased cutter or silently spend the player's marks.
     const candidate = spaceRescueCampaignArrivalR1EE({ ...current,
       spaceRoutesV159: result.state,
@@ -3314,7 +3322,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (activeSpaceRescuePresenceR1EF(saveRef.current)?.interventionActive &&
           !['map', 'title'].includes(next)) {
         setScreen('map');
-        setToast('L’intervention est encore ouverte. Rejoins le sas ou utilise le retour guidé avant de changer de lieu.');
+        setToast('Le secours ou le transport est engagé. Poursuis sa procédure enregistrée avant de changer de lieu.');
         return;
       }
       if(next!=="clan-war"){if(screen==="clan-war"&&!warHeroExitReadyRef.current){setToast("Mets le raid en pause puis sauvegarde-le, ou ordonne son repli, avant de quitter la guerre.");return;}}
@@ -5629,7 +5637,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     );
   }, [clearHuntSession, importCandidate, screen, archiveTransferBusy]);
 
-  const campaignLocation: CampaignResumeLocation = screen === "game-reserve" ? "game-reserve" : screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90" || soloV90NeedsScene(save.soloV90) || soloV70NeedsScene(save.soloV70) || soloV69NeedsScene(save.soloV69) || soloV68NeedsScene(save.soloV68) || soloV67NeedsScene(save.soloV67) || soloV66NeedsScene(save.soloV66) || youthCampaignNeedsScene(save.youthTraining) ? "youth-training" : screen === "prologue" || save.prologue?.status === "active" ? "prologue" : screen === "mission" || resumableHunt ? "mission"
+  const campaignLocation: CampaignResumeLocation = rescueTransportActiveR1EG ? 'rescue-transport' : screen === "game-reserve" ? "game-reserve" : screen === "youth-training" || screen === "solo-v66" || screen === "solo-v67" || screen === "solo-v68" || screen === "solo-v69" || screen === "solo-v70" || screen === "solo-v90" || soloV90NeedsScene(save.soloV90) || soloV70NeedsScene(save.soloV70) || soloV69NeedsScene(save.soloV69) || soloV68NeedsScene(save.soloV68) || soloV67NeedsScene(save.soloV67) || soloV66NeedsScene(save.soloV66) || youthCampaignNeedsScene(save.youthTraining) ? "youth-training" : screen === "prologue" || save.prologue?.status === "active" ? "prologue" : screen === "mission" || resumableHunt ? "mission"
     : newGamePhase ? "new-game" : save.planetArrival ? "planet-arrival"
     : screen === "wolf-castle" || (save.wolfCastle && save.wolfCastle.status !== 'departed') ? 'wolf-castle'
     : save.buriedCradle && ['active', 'suspended'].includes(save.buriedCradle.status) ? 'buried-cradle'
@@ -6023,7 +6031,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // The rescue journal owns the only rendered player during passage and reception.
   if (rescuePresenceR1EE.activeTransfer && rescuePresenceR1EE.readout) return (
-    <main className="game-shell" data-rescue-player-session-r1ee>
+    <main ref={gameShellRef} className="game-shell" data-rescue-player-session-r1ee>
       <div className="screen-safe">
         <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>Pause / réglages</button>
         <SpaceRescueTransferSceneR1EE save={save} readout={rescuePresenceR1EE.readout}
@@ -6068,7 +6076,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             onGauntletSound={playGauntletSignal} onEquipGauntlet={equipGauntletCampaignV134} onClaimGauntletStudy={claimGauntletResearchV134}
             onNarrativeCommand={archiveReturnV85 === "clan-ship" ? onWarNarrativeCommandR2M035 : undefined}
             onConquestCommand={["deck", "clan-ship"].includes(archiveReturnV85) ? onConquestCommandR2M037 : undefined}
-            campaignRoutesPanel={<SpaceRoutesPanelV159 ownerCreatedAt={save.createdAt}
+            campaignRoutesPanel={<SpaceRoutesPanelV159 ownerCreatedAt={save.createdAt} save={save}
               state={normalizeSpaceRoutesV159(save.spaceRoutesV159, save.createdAt)} ship={spacePersonalShipV159(save)}
               disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
               onAction={onSpaceRouteActionV159} travelContact={spaceTravelContactPromptV1}
@@ -6838,11 +6846,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
       {shipStationOpen && (
         <div className="ship-station-layer" data-station-screen={screen} role="dialog" aria-modal="true"
-          aria-label={hubLocation === "homeworld" ? "Service du monde natal" : hubLocation === "clan-ship" ? "Installation du Clan Ship AVP" : "Installation du vaisseau personnel"} ref={stationDialogRef} tabIndex={-1}
+          aria-label={rescueTransportActiveR1EG ? "Passage du chasseur par le cotre de secours" : hubLocation === "homeworld" ? "Service du monde natal" : hubLocation === "clan-ship" ? "Installation du Clan Ship AVP" : "Installation du vaisseau personnel"} ref={stationDialogRef} tabIndex={-1}
           inert={settingsOpen || trophyWorkshop !== null}>
           {!newGamePhase && <div className="ship-station-toolbar" inert={shipDrillActive}>
-            <button type="button" className="ghost-button" onClick={() => go(hubLocation)}>
-              {hubLocation === "homeworld" ? "← Retour à la cité · Échap" : hubLocation === "clan-ship" ? "← Retour au Clan Ship · Échap" : "← Retour au pont · Échap"}
+            <button type="button" className="ghost-button" onClick={() => rescueTransportActiveR1EG ? void returnToMainMenu() : go(hubLocation)}>
+              {rescueTransportActiveR1EG ? "Menu · passage conservé" : hubLocation === "homeworld" ? "← Retour à la cité · Échap" : hubLocation === "clan-ship" ? "← Retour au Clan Ship · Échap" : "← Retour au pont · Échap"}
             </button>
             <button type="button" className="ghost-button" onClick={() => setSettingsOpen(true)}>
               Réglages
@@ -6935,7 +6943,18 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         </Suspense>
       )}
 
-      {screen === "map" && (
+      {screen === "map" && rescueTransportActiveR1EG && rescueMissionR1EF && (
+        <Suspense fallback={<DeferredGameScreen />}>
+          <section className="screen panel-screen" data-rescue-transport-campaign-r1eg>
+            <SpaceRescueSortiePanelR1EB origin={rescueMissionR1EF.record}
+              ackProof={rescueMissionR1EF.readout.proof} record={rescueMissionR1EF.record}
+              save={save} crewReady={false} clanMarks={save.profile.clanMarks}
+              disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
+              onAction={onSpaceRouteActionV159} />
+          </section>
+        </Suspense>
+      )}
+      {screen === "map" && !rescueTransportActiveR1EG && (
         <Suspense fallback={<DeferredGameScreen />}>
           <GalaxyMapPanel
             suspended={settingsOpen || trophyWorkshop !== null || spaceTravelFightingV1}
@@ -6964,6 +6983,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             routesPanel={
               <SpaceRoutesPanelV159
                 ownerCreatedAt={save.createdAt}
+                save={save}
                 state={normalizeSpaceRoutesV159(save.spaceRoutesV159, save.createdAt)}
                 ship={spaceShipV159 ?? spacePersonalShipV159(save)}
                 disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}

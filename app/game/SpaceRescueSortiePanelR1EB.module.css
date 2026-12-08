@@ -7,9 +7,12 @@
 .metrics dt { color:#a4c7b1; font-size:.72rem; }
 .metrics dd { margin:.2rem 0 0; font-weight:650; }
 .actions { display:flex; flex-wrap:wrap; gap:.55rem; margin:.9rem 0; }
-.panel button { background:#17392c; color:#e4f7ea; border:1px solid #6c9a7b; border-radius:.35rem; padding:.65rem .85rem; min-height:44px; max-width:100%; cursor:pointer; }
-.panel button:disabled { opacity:.5; cursor:not-allowed; }
-.panel button:focus-visible { outline:3px solid #e5c27c; outline-offset:2px; }
+/* The native clan scene owns its scaled world controls and unscaled touch
+   alternatives. Parent panel constraints must not squeeze absolute door labels
+   against their zero-width world anchors. */
+.panel button:not(:where([data-clan-interior] button)) { background:#17392c; color:#e4f7ea; border:1px solid #6c9a7b; border-radius:.35rem; padding:.65rem .85rem; min-height:44px; max-width:100%; cursor:pointer; }
+.panel button:not(:where([data-clan-interior] button)):disabled { opacity:.5; cursor:not-allowed; }
+.panel button:not(:where([data-clan-interior] button)):focus-visible { outline:3px solid #e5c27c; outline-offset:2px; }
 .panel button.primary, .primary { background:#41684a; }
 .panel progress { width:100%; min-height:.7rem; }
 .feedback { color:#e7cd89; }

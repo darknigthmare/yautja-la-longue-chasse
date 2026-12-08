@@ -1,6 +1,7 @@
 "use client";
 
 import { useContext, useId, useRef, useState, type ReactNode } from "react";
+import type {SaveGame} from "./types";
 import { W3S18RoutePostContext } from "./W3S18RoutePostContext";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import styles from "./SpaceRoutesPanelV159.module.css";
@@ -34,6 +35,8 @@ import {
 
 export interface SpaceRoutesPanelV159Props {
   ownerCreatedAt: string;
+  /** Real campaign for the passenger reception scene; never a fabricated berth. */
+  save?: SaveGame;
   /** Saved state; null/absent means no route has been engaged yet. */
   state: SpaceRoutesStateV159 | null;
   ship: SpacePersonalShipV159;
@@ -59,7 +62,7 @@ export interface SpaceRoutesPanelV159Props {
   rescuePlayerEntryRefusal?: string | null;
 }
 
-export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disabled = false, onAction, travelContact, incidentPilot, rescueCrewReady = false, clanMarks, onWalkToRescueAirlock, rescuePlayerEntryRefusal }: SpaceRoutesPanelV159Props) {
+export default function SpaceRoutesPanelV159({ ownerCreatedAt, save, state, ship, disabled = false, onAction, travelContact, incidentPilot, rescueCrewReady = false, clanMarks, onWalkToRescueAirlock, rescuePlayerEntryRefusal }: SpaceRoutesPanelV159Props) {
   const [message, setMessage] = useState<string | null>(null);
   const mapDestination = useContext(GalaxyRouteDestinationContext);
   const confirmW3S18Post = useContext(W3S18RoutePostContext);
@@ -87,7 +90,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
   const rescueReadoutR1E=rescueOriginR1E ? rescueHomingReadoutR1E(rescueRecordR1E,rescueOriginR1E) : null;
   const rescueSortieR1EB=trip ? view.rescueSortieLogR1EB?.find(item=>item.tripId===trip.tripId)??null : null;
   const rescuePassageR1EE = currentRescueSortieReadoutR1EE(view);
-  const rescueAirlockOpenR1EE = rescuePassageR1EE?.docking?.phase === 'open' &&
+  const rescueAirlockOpenR1EE = !rescuePassageR1EE?.transport && rescuePassageR1EE?.docking?.phase === 'open' &&
     rescueInterventionClearForDepartureR1EF(rescuePassageR1EE) && !rescueSortieReturnRequiredR1EB(rescuePassageR1EE) &&
     (!rescuePassageR1EE.player || rescuePassageR1EE.player.stage === 'cancelled');
   const neutralContactBeforeReturn = pendingSpaceTravelContactV1(view, ship)?.stance === "passant";
@@ -194,6 +197,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
       )}
       {rescueOriginR1E && trip && rescueReadoutR1E?.phase==='acknowledged' && rescueReadoutR1E.proof && (
         <SpaceRescueSortiePanelR1EB origin={{...rescueOriginR1E,sourceSystemId:trip.fromSystemId}}
+          save={save}
           ackProof={rescueReadoutR1E.proof} record={rescueSortieR1EB}
           clanMarks={clanMarks} crewReady={rescueCrewReady} disabled={disabled}
           onAction={onAction} />

@@ -81,9 +81,11 @@ import { normalizeGameReserveV66, gameReserveV66Supported } from "./systems/game
 import { normalizeReserveSurvey, reserveSurveySuccessor } from "./systems/reserveSurvey";
 import { normalizeShipPreparationV88 } from "./systems/shipPreparationV88";
 import { normalizeShipAcquisitionV89 } from "./systems/shipAcquisitionV89";
-import { inspectSpaceRoutesV159 } from "./systems/spaceRoutesV159";
-import {activeSpaceRescuePresenceR1EF} from "./systems/spaceRescuePresenceR1EF";
+import { inspectSpaceRoutesV159, spacePersonalShipV159 } from "./systems/spaceRoutesV159";
+import {activeSpaceRescuePresenceR1EF, currentSpaceRescueMissionR1EF} from "./systems/spaceRescuePresenceR1EF";
+import {spaceRescueContactBlockedV1} from "./systems/spaceTravelBoardingV1";
 import { spaceRescueClanVisitSuccessorR1E } from "./systems/spaceRescueContinuityR1E";
+import { spaceRescueTransportSuccessorR1EG } from "./systems/spaceRescueTransportContinuityR1EG";
 import { spaceRescueCampaignMatchesR1EE, spaceRescuePlayerSuccessorR1EE } from "./systems/spaceRescuePresenceR1EE";
 import { inspectFirstInterstellarV173, firstInterstellarInFlightV173 } from "./systems/firstInterstellarV173";
 import { earthOkavangoAccessV171, earthOkavangoHistoryMatchesV171, earthOkavangoSuccessorV171,
@@ -2254,6 +2256,14 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   }
   if (!spaceRescueCampaignMatchesR1EE(save)) return { save: null, failure: "invalid-save" };
   const rescuePresence = activeSpaceRescuePresenceR1EF(save);
+  const rescueTransport = currentSpaceRescueMissionR1EF(save)?.readout.transport;
+  // An imported F2 contract may not bypass the hostile-contact admission that
+  // protects the live command. The source leg is fixed throughout transport.
+  if (rescueTransport && rescueTransport.phase !== 'closed' &&
+      spaceRescueContactBlockedV1(save.spaceRoutesV159,
+        {kind:'rescue-sortie',command:'transport-step'},
+        {ownerCreatedAt:save.createdAt,ship:spacePersonalShipV159(save)}))
+    return {save:null,failure:'invalid-save'};
   if (rescuePresence?.interventionActive) {
     const sourceHull = save.spaceRoutesV159?.trip?.distressR1C?.hullInstanceId;
     const ownedHull = shipReceiptV161(save).receipt;
@@ -2407,6 +2417,7 @@ function persistCampaign(
       if (previous.createdAt !== requested.createdAt) return failed("save-conflict");
       if (!spaceRescuePlayerSuccessorR1EE(previous, requested)) return failed("save-conflict", previous);
       if (!spaceRescueClanVisitSuccessorR1E(previous, requested)) return failed("save-conflict", previous);
+      if (!spaceRescueTransportSuccessorR1EG(previous, requested)) return failed("save-conflict", previous);
       if (previous.prologue?.ceremonyM006 !== requested.prologue?.ceremonyM006 ||
           previous.prologue?.templeTriadFirstM017 !== requested.prologue?.templeTriadFirstM017) return failed("save-conflict", previous);
       // This receipt ledger belongs to the confirmed campaign write. Refuse a

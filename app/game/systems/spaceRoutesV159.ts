@@ -24,6 +24,8 @@ import {
 } from './spaceRescueTransferR1EE';
 import {clanShipHasPersonalBerth} from './clanShipDocking';
 import {activeSpaceRescuePresenceR1EF} from './spaceRescuePresenceR1EF';
+import {RESCUE_TRANSPORT_PRICE_R1EG} from './spaceRescueTransportR1EG';
+import type {ClanShipRoomId} from './clanShipDocking';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
 
@@ -561,10 +563,14 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       }, acknowledgment.proof);
       if (!inspected.record || !inspected.readout ||
         rescueSortieLogR1EB.some(item => item.tripId === signal.tripId) ||
-        (inspected.readout.phase !== 'closed-no-extraction' &&
+        (!['closed-no-extraction','closed-transport'].includes(inspected.readout.phase) &&
           trip?.tripId !== signal.tripId) ||
         (inspected.readout.player && inspected.readout.player.stage !== 'cancelled' &&
           (trip?.legsDone !== signal.atLeg || trip?.returnV1))) return invalid;
+      // F2 carries the player separately. Its source hull cannot leave the
+      // rendezvous during the promised return rotation, even in an import.
+      if (inspected.readout.transport && inspected.readout.transport.phase !== 'closed' &&
+          (!trip || trip.legsDone !== signal.atLeg || trip.returnV1)) return invalid;
       rescueSortieLogR1EB.push(inspected.record);
     }
   }
@@ -687,18 +693,19 @@ export type SpaceRoutesActionV159 =
   | { kind: 'rescue-homing'; command:'scan'|'transmit'|'request-clan'|'reset' }
   | { kind: 'rescue-sortie'; command:Exclude<RescueSortieOrderR1EB['kind'],
       'pilot-steer'|'pilot-throttle'|'dock-align'|'player-transfer-enter'|'player-transfer-step'|'player-reception-step'|
-      'intervention-move'|'intervention-door'> }
+      'intervention-move'|'intervention-door'|'transport-room'> }
   | { kind: 'rescue-sortie'; command:'pilot-steer'|'pilot-throttle'|'dock-align'; direction:-1|1 }
   | { kind: 'rescue-sortie'; command:'player-transfer-enter'; observation:RescuePlayerSourceObservationR1EE }
   | { kind: 'rescue-sortie'; command:'player-transfer-step'; direction:-1|1; observation:RescuePlayerWalkObservationR1EE }
   | { kind: 'rescue-sortie'; command:'player-reception-step'; observation:RescuePlayerWalkObservationR1EE }
   | { kind: 'rescue-sortie'; command:'intervention-move'; x:number; y:number }
   | { kind: 'rescue-sortie'; command:'intervention-door'; doorId:string }
+  | { kind: 'rescue-sortie'; command:'transport-room'; roomId:ClanShipRoomId }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
   arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159; withdrawnTo?: string;
-  /** An atomic debit of the real clan-marks balance, only when reserving. */
+  /** Atomic debit for the initial sortie or the one prepaid passenger rotation. */
   clanMarksAfterRescueR1EB?: number;
 }
 export interface SpaceRoutesContextV159 {
@@ -732,7 +739,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
   if (action.kind !== 'rescue-sortie' && activeSpaceRescuePresenceR1EF({
     createdAt:context.ownerCreatedAt, spaceRoutesV159:state,
   })?.interventionActive) return deny(
-    'L’intervention intérieure est ouverte : termine l’accompagnement ou le repli avant une autre opération de coque.');
+    'L’intervention intérieure ou le transport est engagé : retrouve ta coque et termine le retour du cotre avant une autre opération de coque.');
 
   if (action.kind === 'orbital-act') {
     if (!context.ship.owned || !context.ship.shipId || context.ship.docked) {
@@ -873,7 +880,11 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
         Number(context.clanMarks) < RESCUE_SORTIE_PRICE_R1EB)
         return deny('Réserve de marques insuffisante pour carburant et préparation du cotre de secours.');
     } else if (!current) return deny('Aucun cotre réservé sur ce signal.');
-    if (trip.legsDone !== signal.atLeg && (action.command.startsWith('intervention-') ||
+    if (action.command === 'transport-confirm' && (!Number.isSafeInteger(context.clanMarks) ||
+        Number(context.clanMarks) < RESCUE_TRANSPORT_PRICE_R1EG))
+      return deny('La préparation du passage au clan et de sa rotation de retour exige ' +
+        RESCUE_TRANSPORT_PRICE_R1EG + ' marques disponibles avant le départ.');
+    if (trip.legsDone !== signal.atLeg && (action.command.startsWith('intervention-') || action.command.startsWith('transport-') ||
       ['dock-start','dock-approach','dock-clamp-port',
       'dock-clamp-starboard','dock-seal','dock-equalize','dock-open','player-transfer-enter',
       'player-transfer-step'].includes(action.command)))
@@ -890,6 +901,10 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       command = {kind:action.command,observation:action.observation};
     else if (action.command === 'intervention-move') command = {kind:action.command,x:action.x,y:action.y};
     else if (action.command === 'intervention-door') command = {kind:action.command,doorId:action.doorId};
+    else if (action.command === 'transport-room') command = {kind:action.command,roomId:action.roomId};
+    else if (action.command === 'transport-confirm' || action.command === 'transport-step' ||
+      action.command === 'transport-disembark-clan' || action.command === 'transport-reboard' ||
+      action.command === 'transport-disembark-source') command = {kind:action.command};
     else if (action.command === 'intervention-start' || action.command === 'intervention-assist' ||
       action.command === 'intervention-board' || action.command === 'intervention-leave-player' ||
       action.command === 'intervention-release' || action.command === 'intervention-return-rescuer')
@@ -905,6 +920,8 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       'on-station':'Le cotre est stabilisé au signal. Le poste de sas contrôle l’arrimage ; le journal distingue chaque franchissement du chasseur.',
       inbound:'Rappel engagé : le cotre doit encore parcourir les segments de retour.',
       'closed-no-extraction':'Cotre revenu au point de départ, sans évacuation ni remorquage.',
+      'clan-hangar':'Cotre amarré au clan ; la présence du passager reste distincte de la coque personnelle.',
+      'closed-transport':'Passage au clan et retour vers la coque terminés ; le cotre est rentré et son équipage libéré.',
       'at-clan-with-player':'Le cotre est revenu au hangar du clan avec le chasseur. Le débarquement doit encore être parcouru à pied.',
       'closed-player-rescued':'Le chasseur a franchi la réception du Clan Ship. Sa coque personnelle, ses avaries et son voyage restent à la position du SOS.',
     };
@@ -939,15 +956,26 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       ? ' Intervention : Suture Noire ' + (intervention.rescuer.kind === 'cutter'
         ? 'à bord du cotre' : 'dans ' + intervention.rescuer.roomId) +
         ', chasseur ' + (intervention.player.kind === 'cutter'
-          ? 'embarqué provisoirement dans le cotre' : 'dans sa coque, ' + intervention.player.roomId) +
-        '. Aucun départ avec passager ni soin n’est confirmé.' : '';
+          ? 'à bord du cotre' : intervention.player.kind === 'clan'
+            ? 'accueilli au clan, sans sa coque' : 'dans sa coque, ' + intervention.player.roomId) +
+        '. Aucun soin ni remorquage n’est accordé.' : '';
+    const transportPhase = result.readout.transport ? ({
+      'to-clan':'trajet vers le clan', 'clan-docked':'arrivé au hangar, débarquement attendu',
+      'clan-visit':'visite du clan', 'to-source':'trajet vers ta coque',
+      'source-docked':'sas rejoint, retour dans ta coque attendu',
+      'returning-empty':'retour final du cotre vide', closed:'rotation terminée',
+    } as const)[result.readout.transport.phase] : '';
+    const transportLine = result.readout.transport
+      ? ' Passage au clan : ' + transportPhase +
+        '. Une rotation de retour vers la coque est comprise dans la préparation payée.' : '';
     const returnLine = result.readout.safeReturnSteps !== undefined
       ? ' Retour guidé : manœuvre ' + result.readout.safeReturnSteps +
         ' enregistrée. Le carburant, les avaries et le signal de détresse sont conservés.' : '';
     return {accepted:true,changed:true,state,message:steps[result.readout.phase] +
-      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine + dockingLine + playerLine + interventionLine + returnLine,
-      ...(action.command === 'reserve'
-        ? {clanMarksAfterRescueR1EB:Number(context.clanMarks) - RESCUE_SORTIE_PRICE_R1EB} : {})};
+      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine + dockingLine + playerLine + interventionLine + transportLine + returnLine,
+      ...(action.command === 'reserve' || action.command === 'transport-confirm'
+        ? {clanMarksAfterRescueR1EB:Number(context.clanMarks) - (action.command === 'reserve'
+          ? RESCUE_SORTIE_PRICE_R1EB : RESCUE_TRANSPORT_PRICE_R1EG)} : {})};
   }
   if (action.kind === 'send-distress') {
     if (!hull || hull.integrityPercent > 15 || !context.ship.owned || context.ship.docked ||

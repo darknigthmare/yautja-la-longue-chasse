@@ -31,6 +31,14 @@ import {
   RESCUE_INTERVENTION_RETURN_STEPS_R1EF,
   type RescueInterventionOrderR1EF, type RescueInterventionReadoutR1EF,
 } from './spaceRescueInterventionR1EF';
+import {
+  initialRescueTransportR1EG, parseRescueTransportOrderR1EG,
+  nextRescueTransportStepR1EG, rescueTransportCanVisitRoomR1EG,
+  rescueTransportReturnFuelR1EG, RESCUE_TRANSPORT_MAX_ORDERS_R1EG,
+  RESCUE_TRANSPORT_MANEUVER_STEPS_R1EG,
+  type RescueTransportOrderR1EG, type RescueTransportInternalOrderR1EG,
+  type RescueTransportReadoutR1EG,
+} from './spaceRescueTransportR1EG';
 
 export const RESCUE_SORTIE_R1EB_VERSION = 1 as const;
 export const RESCUE_SORTIE_PRICE_R1EB = 180 as const;
@@ -63,7 +71,9 @@ export type RescueSortieOrderR1EB =
   | RescuePilotCommandR1EC
   | RescueDockingOrderR1ED
   | RescuePlayerTransferOrderR1EE
-  | RescueInterventionOrderR1EF;
+  | RescueInterventionOrderR1EF
+  | RescueTransportOrderR1EG;
+type RescueSortieStepOrderR1EG = RescueSortieOrderR1EB|RescueTransportInternalOrderR1EG;
 export interface RescueSortieRecordR1EB extends RescueSortieOriginR1EB {
   version: 1;
   missionId: string;
@@ -73,7 +83,8 @@ export interface RescueSortieRecordR1EB extends RescueSortieOriginR1EB {
 }
 export type RescueSortiePhaseR1EB =
   | 'prepared' | 'outbound' | 'on-station' | 'inbound' | 'closed-no-extraction'
-  | 'at-clan-with-player' | 'closed-player-rescued';
+  | 'at-clan-with-player' | 'closed-player-rescued'
+  | 'clan-hangar' | 'closed-transport';
 export interface RescueSortieReadoutR1EB {
   phase: RescueSortiePhaseR1EB;
   legsRequired: number;
@@ -94,16 +105,22 @@ export interface RescueSortieReadoutR1EB {
   intervention?: RescueInterventionReadoutR1EF;
   /** Manual interior commands, excluding the separately reserved safe return. */
   interventionOrdersUsed?: number;
+  /** F2 explicit prepaid round trip. Its counters never reset F1 history. */
+  transport?: RescueTransportReadoutR1EG;
 }
 
 export const rescueSortieManualOrdersUsedR1EB = (state: RescueSortieReadoutR1EB) =>
-  state.ordersUsed - (state.interventionOrdersUsed ?? 0) - (state.safeReturnSteps ?? 0);
+  state.ordersUsed - (state.interventionOrdersUsed ?? 0) - (state.safeReturnSteps ?? 0) -
+    (state.transport?.steps ?? 0);
 
-/** F's reversible boarding must return the hunter to the source hull. Only a
- * later, separately observed E passage can authorize transport to the clan. */
+/** F1 normally leaves the hunter in the source hull. An observed E passage
+ * can then own that actor, or an exclusive prepaid F2 contract can carry the
+ * already boarded hunter. Neither path borrows the other's location proof. */
 export const rescueInterventionClearForDepartureR1EF = (state: RescueSortieReadoutR1EB) =>
   !state.intervention || state.intervention.rescuer.kind === 'cutter' &&
-    state.intervention.player.kind === 'source' && !state.intervention.escorting;
+    !state.intervention.escorting && (state.intervention.player.kind === 'source' ||
+      state.intervention.player.kind === 'cutter' && !!state.transport &&
+      ['to-clan','to-source','source-docked'].includes(state.transport.phase));
 
 const object = (x: unknown): x is Record<string, unknown> =>
   x !== null && typeof x === 'object' && !Array.isArray(x) &&
@@ -129,20 +146,23 @@ function validOrigin(origin: RescueSortieOriginR1EB): boolean {
     identifier(origin.sourceSystemId) && leg(origin.atLeg) && origin.atLeg <= 8 &&
     rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId).length <= 160;
 }
-const isDockingOrder = (command:RescueSortieOrderR1EB):command is RescueDockingOrderR1ED =>
+const isDockingOrder = (command:RescueSortieStepOrderR1EG):command is RescueDockingOrderR1ED =>
   command.kind.startsWith('dock-');
-const isPilotOrder = (command:RescueSortieOrderR1EB):command is RescuePilotCommandR1EC =>
+const isPilotOrder = (command:RescueSortieStepOrderR1EG):command is RescuePilotCommandR1EC =>
   command.kind.startsWith('pilot-');
-const isPlayerOrder = (command:RescueSortieOrderR1EB):command is RescuePlayerTransferOrderR1EE =>
+const isPlayerOrder = (command:RescueSortieStepOrderR1EG):command is RescuePlayerTransferOrderR1EE =>
   command.kind.startsWith('player-');
 
 export function rescueSortieClosedR1EB(readout: RescueSortieReadoutR1EB): boolean {
-  return readout.phase === 'closed-no-extraction' || readout.phase === 'closed-player-rescued';
+  return readout.phase === 'closed-no-extraction' || readout.phase === 'closed-player-rescued' ||
+    readout.phase === 'closed-transport';
 }
 
 /** Shared UI signal. Reaching a normal cap must expose the preserved return path. */
 export function rescueSortieReturnRequiredR1EB(readout: RescueSortieReadoutR1EB): boolean {
-  return !rescueSortieClosedR1EB(readout) && (
+  if (rescueSortieClosedR1EB(readout)) return false;
+  if (readout.transport) return readout.transport.phase !== 'closed';
+  return (
     readout.safeReturnSteps !== undefined ||
     rescueSortieManualOrdersUsedR1EB(readout) >= RESCUE_SORTIE_MAX_ORDERS_R1EB ||
     (readout.interventionOrdersUsed ?? 0) >= RESCUE_INTERVENTION_MAX_ORDERS_R1EF ||
@@ -163,13 +183,74 @@ export function rescueSortieReturnOrderR1EB(
 ): {kind:'safe-return-step'} | null {
   return nextRescueSafeReturnR1E(readout) ? {kind:'safe-return-step'} : null;
 }
+
+/** Explicit passenger boundaries and room checkpoints. No live actor position,
+ * payment amount or fuel claim is accepted from a browser or saved command. */
+function transportAction(
+  before:RescueSortieReadoutR1EB,command:RescueTransportOrderR1EG,
+):RescueSortieReadoutR1EB|null {
+  const transport=before.transport,actors=before.intervention;
+  if (!transport || transport.phase==='closed' || !actors ||
+    before.ordersUsed>=RESCUE_SORTIE_INTERVENTION_REPLAY_LIMIT_R1EF ||
+    transport.steps>=RESCUE_TRANSPORT_MAX_ORDERS_R1EG) return null;
+  const next:RescueSortieReadoutR1EB={...before,ordersUsed:before.ordersUsed+1,
+    transport:{...transport,steps:transport.steps+1}};
+  if (command.kind==='transport-disembark-clan') {
+    if (transport.phase!=='clan-docked' || before.phase!=='clan-hangar' ||
+      before.legsFromBase!==0 || before.pilot?.throttle!==0 || before.docking?.phase!=='clear' ||
+      actors.player.kind!=='cutter' || actors.rescuer.kind!=='cutter' || actors.escorting) return null;
+    next.intervention={...actors,player:{kind:'clan'}};
+    next.transport!.phase='clan-visit';next.transport!.roomId='hangar';
+  } else if (command.kind==='transport-room') {
+    if (!rescueTransportCanVisitRoomR1EG(before,command.roomId)) return null;
+    next.transport!.roomId=command.roomId;
+    next.transport!.visitSteps+=1;
+  } else if (command.kind==='transport-reboard') {
+    if (transport.phase!=='clan-visit' || transport.roomId!=='hangar' ||
+      before.phase!=='clan-hangar' || actors.player.kind!=='clan' || actors.rescuer.kind!=='cutter' ||
+      transport.returnFuelLoaded || transport.sourceDockingStarted) return null;
+    next.intervention={...actors,player:{kind:'cutter'}};
+    next.transport!.phase='to-source';
+  } else if (command.kind==='transport-disembark-source') {
+    if (transport.phase!=='source-docked' || !transport.returnFuelLoaded || !transport.sourceDockingStarted ||
+      before.phase!=='on-station' || before.legsFromBase!==before.legsRequired ||
+      before.docking?.phase!=='open' || before.pilot?.throttle!==0 ||
+      actors.player.kind!=='cutter' || actors.rescuer.kind!=='cutter' || actors.escorting) return null;
+    const crossed=stepRescueInterventionR1EF(actors,{kind:'intervention-leave-player'},true);
+    if (!crossed) return null;
+    next.intervention=crossed;next.transport!.phase='returning-empty';
+  } else return null;
+  return next;
+}
+
 function step(
   origin: RescueSortieOriginR1EB,
   ack: RescueCrewProofR1E,
   before: RescueSortieReadoutR1EB | null,
-  command: RescueSortieOrderR1EB,
+  command: RescueSortieStepOrderR1EG,
   safetyReturnStep = false,
+  transportManeuver = false,
 ): RescueSortieReadoutR1EB | null {
+  if (command.kind==='transport-confirm') {
+    if (!before || safetyReturnStep || transportManeuver ||
+      before.ordersUsed>=RESCUE_SORTIE_INTERVENTION_REPLAY_LIMIT_R1EF) return null;
+    const transport=initialRescueTransportR1EG(before);
+    return transport ? {...before,ordersUsed:before.ordersUsed+1,transport} : null;
+  }
+  if (command.kind==='transport-step' || command.kind==='safe-return-step' && before?.transport) {
+    if (!before?.transport || transportManeuver ||
+      before.transport.steps>=RESCUE_TRANSPORT_MAX_ORDERS_R1EG ||
+      before.transport.maneuverSteps>=RESCUE_TRANSPORT_MANEUVER_STEPS_R1EG) return null;
+    const planned=nextRescueTransportStepR1EG(before);
+    if (!planned) return null;
+    const returned=step(origin,ack,before,planned.command,true,true);
+    return returned?.transport ? {...returned,transport:{...returned.transport,
+      steps:before.transport.steps+1,maneuverSteps:before.transport.maneuverSteps+1}} : null;
+  }
+  if (before?.transport && !transportManeuver) {
+    const normalized=parseRescueTransportOrderR1EG(command);
+    return normalized ? transportAction(before,normalized) : null;
+  }
   if (command.kind === 'safe-return-step') {
     if (!before || safetyReturnStep ||
       (before.safeReturnSteps ?? 0) >= RESCUE_SORTIE_RETURN_STEPS_R1EB +
@@ -204,9 +285,39 @@ function step(
   if (!safetyReturnStep && !reserveWalk && (interventionOrder
     ? (before.interventionOrdersUsed ?? 0) >= RESCUE_INTERVENTION_MAX_ORDERS_R1EF
     : rescueSortieManualOrdersUsedR1EB(before) >= RESCUE_SORTIE_MAX_ORDERS_R1EB)) return null;
-  const next = { ...before, ordersUsed: before.ordersUsed + 1 };
+  const next = { ...before, ordersUsed: before.ordersUsed + 1,
+    ...(before.transport ? {transport:{...before.transport}} : {}) };
+  if (command.kind==='transport-refuel-return') {
+    if (!transportManeuver || before.transport?.phase!=='to-source' ||
+      before.transport.returnFuelLoaded || before.phase!=='clan-hangar' ||
+      before.legsFromBase!==0 || before.fuelRemaining!==0 || before.pilot?.throttle!==0 ||
+      before.docking?.phase!=='clear' || before.intervention?.player.kind!=='cutter' ||
+      before.intervention.rescuer.kind!=='cutter') return null;
+    const fuel=rescueTransportReturnFuelR1EG(before);
+    next.fuelLoaded+=fuel;next.fuelRemaining+=fuel;
+    next.transport!.returnFuelLoaded=true;
+    return next;
+  }
+  if (command.kind==='transport-launch-return') {
+    if (!transportManeuver || before.transport?.phase!=='to-source' ||
+      !before.transport.returnFuelLoaded || before.transport.sourceDockingStarted ||
+      before.phase!=='clan-hangar' || before.legsFromBase!==0 ||
+      before.pilot?.throttle!==0 || before.pilot.lateral!==0 ||
+      before.fuelRemaining!==rescueTransportReturnFuelR1EG(before)) return null;
+    next.phase='outbound';return next;
+  }
+  if (command.kind==='transport-source-contact') {
+    if (!transportManeuver || before.transport?.phase!=='to-source' ||
+      !before.transport.returnFuelLoaded || before.transport.sourceDockingStarted ||
+      before.phase!=='on-station' || before.legsFromBase!==before.legsRequired ||
+      before.pilot?.throttle!==0 || before.pilot.lateral!==0 || before.docking?.phase!=='clear') return null;
+    // A second attested rendezvous, not a reset of the old procedure's counter.
+    next.docking={...initialRescueDockingR1ED(origin),steps:before.docking.steps};
+    next.transport!.sourceDockingStarted=true;
+    return next;
+  }
   if (isPlayerOrder(command)) {
-    if (!rescueInterventionClearForDepartureR1EF(before)) return null;
+    if (before.transport || !rescueInterventionClearForDepartureR1EF(before)) return null;
     if (rescueSortieReturnRequiredR1EB(before) && !safetyReturnStep && !reserveWalk) return null;
     const player = stepRescuePlayerTransferR1EE(before.player, command, {
       ownerCreatedAt: origin.ownerCreatedAt,
@@ -276,7 +387,11 @@ function step(
     if (!updated) return null;
     next.docking = updated.docking;
     next.fuelRemaining -= updated.fuelSpent;
+    if (transportManeuver && next.transport?.phase==='to-source' &&
+      next.transport.sourceDockingStarted && updated.docking.phase==='open')
+      next.transport.phase='source-docked';
   } else if (before.pilot && isPilotOrder(command)) {
+    if (before.phase==='clan-hangar' || before.phase==='closed-transport') return null;
     if (rescuePlayerInPassageR1EE(before.player)) return null;
     const moved = stepRescuePilotR1EC(before.pilot, {
       phase:before.phase, legsFromBase:before.legsFromBase,
@@ -287,7 +402,13 @@ function step(
     next.pilot = moved.pilot;
     next.legsFromBase = moved.legsFromBase;
     next.fuelRemaining -= moved.fuelSpent;
-    if (moved.phase === 'closed-no-extraction' && rescuePlayerAboardCutterR1EE(before.player)) {
+    if (transportManeuver && moved.phase==='closed-no-extraction') {
+      if (before.transport?.phase==='to-clan') {
+        next.phase='clan-hangar';next.transport!.phase='clan-docked';
+      } else if (before.transport?.phase==='returning-empty') {
+        next.phase='closed-transport';next.transport!.phase='closed';
+      } else return null;
+    } else if (moved.phase === 'closed-no-extraction' && rescuePlayerAboardCutterR1EE(before.player)) {
       next.phase = 'at-clan-with-player';
       next.player = {actorId: before.player!.actorId, stage: 'reception', checkpoint: 0};
     }
@@ -299,6 +420,7 @@ function parseOrder(raw: unknown, owner: string): RescueSortieOrderR1EB | null {
   if (!object(raw) || typeof raw.kind !== 'string') return null;
   if (raw.kind.startsWith('player-')) return parseRescuePlayerTransferOrderR1EE(raw);
   if (raw.kind.startsWith('intervention-')) return parseRescueInterventionOrderR1EF(raw);
+  if (raw.kind.startsWith('transport-')) return parseRescueTransportOrderR1EG(raw);
   if (raw.kind === 'reserve') {
     const proof = inspectRescueCrewProofR1E(raw.proof, owner);
     return exact(raw, ['kind', 'proof']) && proof ? { kind: 'reserve', proof } : null;

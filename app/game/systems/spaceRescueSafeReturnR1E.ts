@@ -3,6 +3,9 @@ import type {
 } from './spaceRescueSortieR1EB';
 import {rescuePlayerInPassageR1EE} from './spaceRescueTransferR1EE';
 import {nextRescueInterventionReturnR1EF} from './spaceRescueInterventionR1EF';
+import {nextRescueTransportStepR1EG} from './spaceRescueTransportR1EG';
+import type {RescuePilotCommandR1EC} from './spaceRescuePilotR1EC';
+import type {RescueDockingOrderR1ED} from './spaceRescueDockingR1ED';
 
 export interface RescueSafeReturnStepR1E {
   command: Exclude<RescueSortieOrderR1EB,
@@ -28,17 +31,17 @@ export interface RescueSafeReturnStepR1E {
 export function nextRescueSafeReturnR1E(
   state: RescueSortieReadoutR1EB,
 ): RescueSafeReturnStepR1E | null {
+  if (state.transport) {
+    const planned = nextRescueTransportStepR1EG(state);
+    return planned ? {command:{kind:'transport-step'},label:planned.label} : null;
+  }
   if (state.phase === 'closed-no-extraction' || state.phase === 'closed-player-rescued' ||
+    state.phase === 'closed-transport' ||
     state.phase === 'at-clan-with-player' || rescuePlayerInPassageR1EE(state.player)) return null;
   if (state.player?.stage === 'transfer' && state.player.checkpoint === 0) {
     return {command: {kind: 'player-transfer-cancel'}, label: 'Annuler le passage depuis la coque personnelle'};
   }
-  const command = (kind: 'recall' | 'home-leg' | 'pilot-burn' | 'pilot-dock') =>
-    ({kind});
-
-  if (state.phase === 'prepared') {
-    return {command: command('recall'), label: 'Annuler le départ au hangar'};
-  }
+  if (state.phase === 'prepared') return nextRescueCutterReturnR1E(state);
 
   const intervention = state.intervention;
   if (intervention && (intervention.rescuer.kind !== 'cutter' ||
@@ -56,6 +59,23 @@ export function nextRescueSafeReturnR1E(
     };
     return {command: planned, label: labels[planned.kind] ?? 'Poursuivre le repli intérieur'};
   }
+
+  return nextRescueCutterReturnR1E(state);
+}
+
+/** Shared physical return primitives. F1 supplies an empty cleared cutter;
+ * E or the exclusive F2 contract can supply its proven passenger. This helper plans
+ * only the vessel maneuvers and never moves or creates a passenger itself. */
+export function nextRescueCutterReturnR1E(state:RescueSortieReadoutR1EB):{
+  command:RescuePilotCommandR1EC|RescueDockingOrderR1ED|{kind:'recall'|'home-leg'};
+  label:string;
+}|null {
+  if (state.phase === 'closed-no-extraction' || state.phase === 'closed-player-rescued' ||
+    state.phase === 'closed-transport' || state.phase === 'clan-hangar' ||
+    state.phase === 'at-clan-with-player' ||
+    state.player?.stage === 'transfer' && state.player.checkpoint < 6) return null;
+  const command = <Kind extends 'recall'|'home-leg'|'pilot-burn'|'pilot-dock'>(kind:Kind):{kind:Kind} => ({kind});
+  if (state.phase === 'prepared') return {command:command('recall'),label:'Annuler le départ au hangar'};
 
   const docking = state.docking;
   if (docking && docking.phase !== 'clear') {

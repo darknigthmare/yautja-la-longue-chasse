@@ -21,13 +21,14 @@ import { ACTIVE_HUNT_STORAGE_KEY, ACTIVE_HUNT_SAVE_VERSION } from "./activeHuntS
 import { PIT_SAVE_STORAGE_KEY, pitSaveStorageKey, loadPitSave, PIT_SAVE_VERSION } from "./pitSave";
 import { PIT_REPLAY_STORAGE_KEY, pitReplayStorageKey, PIT_REPLAY_STORAGE_VERSION, normalizePitReplayArchive } from "./pitReplayStorage";
 import { isMenuSceneKeyV1 } from "./menuSceneKeyV1";
+import {currentSpaceRescueMissionR1EF} from './spaceRescuePresenceR1EF';
 
 export const CAMPAIGN_SLOT_IDS = [1, 2, 3, 4, 5] as const;
 export const CAMPAIGN_MANUAL_COUNT = 10;
 export const CAMPAIGN_AUTO_COUNT = 2;
 export const CAMPAIGN_SLOT_VERSION = 1;
 export type CampaignSlotId = typeof CAMPAIGN_SLOT_IDS[number];
-export type CampaignResumeLocation = "new-game" | "prologue" | "youth-training" | "deck" | "clan-ship" | "wolf-castle" | "buried-cradle" | "planet-arrival" | "homeworld" | "mission" | "game-reserve";
+export type CampaignResumeLocation = "new-game" | "prologue" | "youth-training" | "deck" | "clan-ship" | "rescue-transport" | "wolf-castle" | "buried-cradle" | "planet-arrival" | "homeworld" | "mission" | "game-reserve";
 export type CampaignCheckpointId = `manual-${number}` | `auto-${number}`;
 export type CampaignSlotFailure = "storage-unavailable" | "read-failed" | "write-failed" | "quota-exceeded" | "unconfirmed-write" | "lock-unavailable" | "protected-save" | "future-version" | "invalid-slot" | "slot-occupied" | "slots-full" | "empty-slot" | "missing-checkpoint" | "save-conflict" | "owner-conflict" | "migration-required" | "recovery-required" | "invalid-archive" | "invalid-location" | "too-large";
 export interface CampaignCheckpointSummary {
@@ -100,7 +101,11 @@ const record = (v: unknown): v is Record<string, unknown> => !!v && typeof v ===
 const bytes = (v: string) => new TextEncoder().encode(v).byteLength;
 const iso = (v: unknown): v is string => typeof v === "string" && v.length <= 128 && Number.isFinite(Date.parse(v));
 const slotIdValid = (v: unknown): v is CampaignSlotId => CAMPAIGN_SLOT_IDS.includes(v as CampaignSlotId);
-const locationValid = (v: unknown): v is CampaignResumeLocation => ["new-game", "prologue", "youth-training", "deck", "clan-ship", "wolf-castle", "buried-cradle", "planet-arrival", "homeworld", "mission", "game-reserve"].includes(v as string);
+const locationValid = (v: unknown): v is CampaignResumeLocation => ["new-game", "prologue", "youth-training", "deck", "clan-ship", "rescue-transport", "wolf-castle", "buried-cradle", "planet-arrival", "homeworld", "mission", "game-reserve"].includes(v as string);
+const rescueTransportActive = (save:SaveGame):boolean => {
+  const transport = currentSpaceRescueMissionR1EF(save)?.readout.transport;
+  return !!transport && transport.phase !== 'closed';
+};
 export const campaignSlotStorageKey = (id: CampaignSlotId): string => {
   if (!slotIdValid(id)) throw new Error("Invalid campaign slot");
   return SLOT_PREFIX + id;
@@ -139,6 +144,7 @@ function parseSlot(raw: string, id: CampaignSlotId): SlotDocument {
       (c.resumeLocation === "prologue" && archive.campaign.prologue?.status !== "active") ||
       (c.resumeLocation === "youth-training" && !archive.campaign.youthTraining) ||
       (c.resumeLocation === "clan-ship" && !archive.campaign.clanShipDocking) ||
+      (c.resumeLocation === "rescue-transport" && !rescueTransportActive(archive.campaign)) ||
       (c.resumeLocation === "wolf-castle" && (!archive.campaign.wolfCastle || archive.campaign.wolfCastle.status === 'departed')) ||
       (c.resumeLocation === 'buried-cradle' && (!archive.campaign.buriedCradle || !['active', 'suspended'].includes(archive.campaign.buriedCradle.status))) ||
       (c.resumeLocation === "planet-arrival" && !archive.campaign.planetArrival) ||
@@ -292,6 +298,8 @@ function checkpoint(archive: CompleteArchive, kind: "manual" | "auto", index: nu
     : archive.campaign.prologue?.status === "completed" && location === "youth-training" ? "homeworld"
     : archive.campaign.prologue?.status === "completed" && (location === "prologue" || location === "new-game") ? "homeworld"
     : hasActiveHunt ? "mission"
+    : rescueTransportActive(archive.campaign) ? 'rescue-transport'
+    : location === 'rescue-transport' ? 'deck'
     : archive.campaign.planetArrival ? 'planet-arrival'
     : archive.campaign.wolfCastle && archive.campaign.wolfCastle.status !== 'departed' ? 'wolf-castle'
     : archive.campaign.buriedCradle && ['active', 'suspended'].includes(archive.campaign.buriedCradle.status) ? 'buried-cradle'

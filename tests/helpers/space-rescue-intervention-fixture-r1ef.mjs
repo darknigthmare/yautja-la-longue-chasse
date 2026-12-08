@@ -95,8 +95,11 @@ export function createSpaceRescueCampaignFixtureR1E(qa, {
   ownerCreatedAt = initialCampaign?.createdAt ?? RESCUE_CAMPAIGN_OWNER_R1E,
   stage = 'airlock-open',
   hullLeft = 0,
+  routeId = 'route-oseris-nivalis',
+  approachLeg = 0,
 } = {}) {
   assert.ok(['reserved','on-station','airlock-open'].includes(stage), stage);
+  assert.ok(Number.isInteger(approachLeg) && approachLeg >= 0, 'the SOS approach is a whole number of actual legs');
   const saves = qa.load('app/game/save.ts');
   const routes = qa.load('app/game/systems/spaceRoutesV159.ts');
   const crew = qa.load('app/game/systems/spaceRescueCrewProofR1E.ts');
@@ -161,7 +164,8 @@ export function createSpaceRescueCampaignFixtureR1E(qa, {
       return campaign;
     },
   };
-  f.actRoute({kind:'engage', routeId:'route-oseris-nivalis'});
+  f.actRoute({kind:'engage', routeId});
+  for (let leg = 0; leg < approachLeg; leg++) f.actRoute({kind:'advance'});
   const damage = hull.recordSpaceRouteBattleHullR1C(undefined, {
     ownerCreatedAt, hullInstanceId:ship.instanceId, shipId:ship.shipId,
     tripId:campaign.spaceRoutesV159.trip.tripId, incidentId:'SPACE-E33', hullLeft});

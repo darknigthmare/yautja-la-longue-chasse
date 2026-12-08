@@ -14,6 +14,7 @@ import {
 } from './spaceRescueTransferR1EE';
 import { shipReceiptV161 } from './shipReceiptV161';
 import { activeSpaceRescuePresenceR1EF } from './spaceRescuePresenceR1EF';
+import { spaceRescueTransportSuccessorR1EG } from './spaceRescueTransportContinuityR1EG';
 import { tribunalAccessV147 } from './honorTribunalV147';
 
 /** Projection only: the existing sortie journal owns the player's passage. */
@@ -93,8 +94,8 @@ export function spaceRescuePlayerPresenceR1EE(
   else if (player?.stage === 'reception') location = player.checkpoint === 0 ? 'cutter' : 'airlock';
   else if (player?.stage === 'transfer') location = player.checkpoint === 0
     ? 'personal-hull' : player.checkpoint === 6 ? 'cutter' : 'airlock';
-  else if (!player && readout?.intervention) location = readout.intervention.player.kind === 'cutter'
-    ? 'cutter' : 'personal-hull';
+  else if (!player && readout?.intervention) location = readout.intervention.player.kind === 'clan'
+    ? 'clan-ship' : readout.intervention.player.kind === 'cutter' ? 'cutter' : 'personal-hull';
   return {
     actorId: rescuePlayerActorIdR1EE(save.createdAt), phase: readout?.phase ?? 'inactive', location,
     activeTransfer, onPersonalHull: rescuePlayerOnPersonalHullR1EE(player ?? undefined) && location === 'personal-hull',
@@ -206,8 +207,16 @@ export function spaceRescuePlayerSuccessorR1EE(previous: SaveGame, next: SaveGam
   const newOrder = after.record && after.record.orders.length === (before.record?.orders.length ?? 0) + 1
     ? after.record.orders.at(-1) : null;
   if (newOrder?.kind === 'player-transfer-enter' && spaceRescuePlayerEntryRefusalR1EE(previous)) return false;
-  if (before.activeTransfer || after.activeTransfer || beforeOccupation?.interventionActive || afterOccupation?.interventionActive)
-    return same(otherProgress(previous), otherProgress(next));
+  const paidTransport = newOrder?.kind === 'transport-confirm';
+  if (paidTransport && !spaceRescueTransportSuccessorR1EG(previous, next)) return false;
+  if (before.activeTransfer || after.activeTransfer || beforeOccupation?.interventionActive || afterOccupation?.interventionActive) {
+    // The exclusive F2 confirmation debits exactly its fixed prepaid fare,
+    // validated above against the one-command journal and previous wallet.
+    // All other profile fields and cross-scene progress remain identical.
+    const comparableNext = paidTransport
+      ? {...next, profile: {...next.profile, clanMarks: previous.profile.clanMarks}} : next;
+    return same(otherProgress(previous), otherProgress(comparableNext));
+  }
   if (!before.clanArrival && !after.clanArrival) return true;
   const fixed: readonly (keyof SaveGame)[] = [
     'shipAcquisitionV89', 'shipAppearance', 'shipPreparationV88', 'shipInsertionEnergy',

@@ -78,8 +78,8 @@ export default function SpaceRescueInterventionPanelR1EF({readout, disabled, sen
     <p className={styles.eyebrow}>SYS-02 / R1E-F1 / Intervention intérieure</p>
     <h4 id={titleId}>Suture Noire à bord</h4>
     <p>Rejoins le chasseur, propose-lui un accompagnement, puis guide-le jusqu&apos;au sas.
-      L&apos;embarquement au cotre est réversible. Avant le rappel, le chasseur doit regagner
-      sa coque : le débarquement d&apos;un passager au Clan Ship reste à raccorder.</p>
+      L&apos;embarquement au cotre est réversible. Une fois à bord, prépare le passage au clan
+      et le retour vers ta coque, ou ramène le chasseur dans sa coque avant le repli sans passager.</p>
     {!info ? <>
       <p>Le sas est ouvert et sous pression. Cette scène commence avec Suture Noire au seuil
         et le chasseur au point de rassemblement de la passerelle.</p>

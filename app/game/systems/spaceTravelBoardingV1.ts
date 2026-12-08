@@ -269,7 +269,7 @@ export function spaceRescueContactBlockedV1(
       const readout = inspectRescueSortieR1EB(sortie, origin, acknowledgement.proof).readout;
       if (action.command === "recall" && readout?.phase === "prepared" && readout.legsFromBase === 0 &&
           (!readout.pilot || readout.pilot.throttle === 0) && !readout.docking) return null;
-      if (action.command === "safe-return-step" && readout && nextRescueSafeReturnR1E(readout) &&
+      if (action.command === "safe-return-step" && readout && !readout.transport && nextRescueSafeReturnR1E(readout) &&
           actRescueSortieR1EB(sortie, origin, acknowledgement.proof, {kind:"safe-return-step"})) return null;
       if (readout && (action.command === "player-transfer-step" || action.command === "player-reception-step")) {
         const command = parseRescuePlayerTransferOrderR1EE(action.command === "player-transfer-step"

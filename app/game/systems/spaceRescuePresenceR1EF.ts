@@ -1,6 +1,8 @@
 import { inspectSpaceRouteHullR1C } from './spaceRouteHullR1C';
 import { inspectRescueHomingR1E, type RescueCrewProofR1E } from './spaceRescueHomingR1E';
-import { inspectRescueSortieR1EB, rescueSortieClosedR1EB } from './spaceRescueSortieR1EB';
+import { inspectRescueSortieR1EB, rescueSortieClosedR1EB,
+  type RescueSortieRecordR1EB, type RescueSortieReadoutR1EB } from './spaceRescueSortieR1EB';
+import type {ClanShipRoomId} from './clanShipDocking';
 
 /** A structural campaign view keeps residence independent of the V159 reducer.
  * The save boundary still owns route topology and acquired-hull validation. */
@@ -14,6 +16,20 @@ export interface ActiveSpaceRescuePresenceR1EF {
   interventionActive: boolean;
   playerInCutter: boolean;
   missionId: string;
+}
+
+export interface SpaceRescueMissionR1EF {
+  record: RescueSortieRecordR1EB;
+  readout: RescueSortieReadoutR1EB;
+}
+
+export interface SpaceRescuePlayerLocationR1EG {
+  playerId: string;
+  missionId: string;
+  hullInstanceId: string;
+  kind: 'source' | 'cutter' | 'clan';
+  /** Existing clan room checkpoint; walking within it remains scene-local. */
+  clanRoomId?: ClanShipRoomId;
 }
 
 const record = (value: unknown): value is Record<string, unknown> =>
@@ -48,9 +64,9 @@ function tripEntry(log: unknown, tripId: string): Record<string, unknown> | null
  * Live availability is deliberately not consulted: the historical proof must
  * remain valid after its own occupation removes those officers from service.
  */
-export function activeSpaceRescuePresenceR1EF(
+export function currentSpaceRescueMissionR1EF(
   save: SpaceRescuePresenceCampaignR1EF,
-): ActiveSpaceRescuePresenceR1EF | null {
+): SpaceRescueMissionR1EF | null {
   if (!save || !identifier(save.createdAt)) return null;
   const routes = save.spaceRoutesV159;
   if (!record(routes) || routes.version !== 1 || routes.ownerCreatedAt !== save.createdAt ||
@@ -87,13 +103,44 @@ export function activeSpaceRescuePresenceR1EF(
     ownerCreatedAt: save.createdAt, tripId: trip.tripId, routeId: trip.routeId,
     hullInstanceId: beacon.hullInstanceId, atLeg: beacon.atLeg, sourceSystemId: trip.fromSystemId,
   }, acknowledged.readout.proof);
-  if (!inspected.record || !inspected.readout || rescueSortieClosedR1EB(inspected.readout)) return null;
-  const intervention = inspected.readout.intervention;
+  if (inspected.readout?.transport && inspected.readout.transport.phase !== 'closed' &&
+      (trip.legsDone !== beacon.atLeg || trip.returnV1)) return null;
+  return inspected.record && inspected.readout ? {record:inspected.record, readout:inspected.readout} : null;
+}
+
+/** Crew occupation remains separate from passenger location. F2 reserves its
+ * three specialists through the prepaid visit and the final empty rotation. */
+export function activeSpaceRescuePresenceR1EF(
+  save: SpaceRescuePresenceCampaignR1EF,
+): ActiveSpaceRescuePresenceR1EF | null {
+  const mission = currentSpaceRescueMissionR1EF(save);
+  if (!mission || rescueSortieClosedR1EB(mission.readout)) return null;
+  const intervention = mission.readout.intervention;
   const playerInCutter = intervention?.player.kind === 'cutter';
   return {
-    crewIds: [...inspected.readout.proof.crewIds],
-    interventionActive: !!intervention && (intervention.rescuer.kind === 'source' || playerInCutter),
+    crewIds: [...mission.readout.proof.crewIds],
+    interventionActive: !!mission.readout.transport || !!intervention &&
+      (intervention.rescuer.kind === 'source' || playerInCutter || intervention.player.kind === 'clan'),
     playerInCutter,
-    missionId: inspected.record.missionId,
+    missionId: mission.record.missionId,
+  };
+}
+
+/** A replayed passenger is never inferred from personal-hull docking. After
+ * the contract closes, ordinary campaign location owners regain authority. */
+export function spaceRescuePlayerLocationR1EG(
+  save: SpaceRescuePresenceCampaignR1EF,
+): SpaceRescuePlayerLocationR1EG | null {
+  const mission = currentSpaceRescueMissionR1EF(save);
+  const intervention = mission?.readout.intervention;
+  // Once E has observed this hunter, its passage/reception projection owns
+  // their location, including a cancelled passage. F cannot expose a stale
+  // interior checkpoint as a second current actor.
+  if (!mission || mission.readout.player || !intervention || rescueSortieClosedR1EB(mission.readout)) return null;
+  return {
+    playerId:intervention.playerId, missionId:mission.record.missionId,
+    hullInstanceId:mission.record.hullInstanceId, kind:intervention.player.kind,
+    ...(intervention.player.kind === 'clan' && mission.readout.transport
+      ? {clanRoomId:mission.readout.transport.roomId} : {}),
   };
 }
