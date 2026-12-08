@@ -259,6 +259,20 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
        (body.x as number)<(world.width as number)-(body.width as number)-1)return false;
     if(raw.hatchSealed && (!body.grounded ||
       Math.abs((body.y as number)+(body.height as number)-(world.floorY as number))>3))return false;
+    // Genuine boarding requires the same lower-floor hatch. Carrying must
+    // retain physical proximity to the real player's rectangle.
+    if(Array.isArray(raw.crewV6))for(const companion of raw.crewV6){
+      if(!isObj(companion)||!isObj(companion.physicalBodyV8))continue;
+      const passenger=companion.physicalBodyV8;
+      if(companion.status==="embarked"&&
+        ((companion.at as number)<(world.width as number)-90 ||
+         passenger.grounded!==true ||
+         Math.abs((passenger.y as number)+(passenger.height as number)-
+           (world.floorY as number))>3))return false;
+      if(companion.status==="carried"&&
+        (Math.abs((passenger.x as number)-(body.x as number))>100 ||
+         Math.abs((passenger.y as number)-(body.y as number))>140))return false;
+    }
   }
   const hasNative = raw.nativeHazardsV5 !== undefined;
   if (hasNative !== (raw.nativeElapsedV5 !== undefined) ||
