@@ -1,3 +1,4 @@
+import { ADDITIONAL_HERO_FAREWELLS_V20 } from './additionalCanonicalHeroesV20';
 import type { SaveGame } from "../types";
 import { GALACTIC_CHRONOLOGY_STAGES_V1, galacticChronologyV1 } from "./galacticChronologyV1";
 
@@ -345,7 +346,8 @@ export const HISTORICAL_FAREWELL_SCRIPTS_V1 = [
     "noPhysicalReward": true,
     "status": "dialogue-in-existing-archives-not-new-cinematic",
     "source": "Film continuity + original fan-game farewell script"
-  }
+  },
+  ...ADDITIONAL_HERO_FAREWELLS_V20,
 ] as const;
 export type HistoricalFarewellIdV1 = typeof HISTORICAL_FAREWELL_SCRIPTS_V1[number]["id"];
 export interface HistoricalFarewellRecordV1 {
