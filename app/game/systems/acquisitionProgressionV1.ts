@@ -142,6 +142,7 @@ function mobileWays(model: MobilityDefinition): AcquisitionWayEntryV1[] {
       way("agreement", profile?.recruitment === "trust-exercises" ? "runtime" : "design-only",
         profile?.recruitment === "trust-exercises" ? "Épreuves de confiance au terrain et adoption explicite (pas une capture libre)." : "Présentation par un éleveur ou un clan, puis série d'épreuves de confiance."),
       way("tournament", tournament ? "runtime" : "design-only", tournament ? "Tournoi des Bêtes V156 : victoire et preuve." : "Tournoi de clan adapté à l'espèce (à écrire)."),
+      way("craft", "non-ownership", "Sellerie V19 au comptoir, 3 matériaux CL7/CL15 après vrai recrutement, BOND 50 ; n'accorde pas l'animal."),
       way("shop", "design-only", "Éleveur et lignée autorisés dans une véritable écurie physique."),
       way("reward", "design-only", "Récompense unique de chasse ou de rite, reçu authentique exigé."),
       way("event", "design-only", "Événement saisonnier réellement scénarisé et autorisé."),
@@ -190,7 +191,13 @@ function mobileProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       stat("sessions", "Séances confirmées", mount?.sessions ?? null, "séances", mount ? "runtime" : "missing"),
       stat("temperament", "Tempérament", null, "profil", "design-only"),
       stat("genetics", "Traits ADN héréditaires", null, "profil", "design-only"),
-      stat("tack", "Armure / sellerie modulaire", null, "modules", "design-only"),
+      stat("tack", "Armure / sellerie modulaire", mount?.saddleForgeV19
+        ? "Selle de clan " + mount.saddleForgeV19.clanId
+        : null, "modules", mount?.saddleForgeV19 ? "runtime" : "design-only"),
+      stat("saddleFatigueReduction", "Fatigue évitée par exercice réussi",
+        mount?.saddleForgeV19?.fatigueReduction ?? 0, "points", "runtime"),
+      stat("saddleProvenance", "Clan de la selle",
+        mount?.saddleForgeV19?.clanId ?? null, "", mount?.saddleForgeV19 ? "runtime" : "missing"),
       stat("minimumRank", "Rang requis par le profil", model.minimumRank, "", "source-catalogue"),
       stat("acquisitionMode", "Obtention indiquée dans le catalogue", model.acquisitionMode, "", "source-catalogue"),
     ] : [
