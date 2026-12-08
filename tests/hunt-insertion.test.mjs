@@ -769,7 +769,7 @@ test('V25.1 an actual living escort strike never adds separate V22+V23 raw damag
   const combined=r.stepHuntCompanions(f.state.insertion,{
     ...base,
     masteryCombatV22:{[actor.id]:{damageBonus:4,attackCooldownMultiplier:0.94}},
-    loyaltyMasteryDamageV23:new Map([[actor.id,3]]),
+    cooperationDamageBonusV23:new Map([[actor.id,3]]),
     loyaltyPledgedIds:new Set([actor.id]),
   });
   assert.equal(combined.find(s=>s.memberId===actor.id).damage,a.damage+6,
