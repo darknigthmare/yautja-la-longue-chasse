@@ -621,6 +621,9 @@ export interface MissionResult {
       order: import("./systems/huntInsertion").HuntCompanionOrder;
     }[];
   };
+  /** V7: one exact authored 2D world and hunter physical body at the outbound
+   * extraction checkpoint; never regenerated independently on the return. */
+  boardingWorldGeometryV7?: import("./systems/shipBoardingReturnPhysicsV7").BoardingReturnWorldSourceV7;
   boardingWorldHazardsV5?: {
     id: string; kind: string; x: number; y: number; width: number; height: number;
     damagePerSecond: number;
