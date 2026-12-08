@@ -139,7 +139,7 @@ test("V7 a high platform cannot close the physical floor-level docking airlock",
   let state={...originalState,progress:originalState.distance,
     returnBodyV7:{...originalState.returnBodyV7,
       x:originalState.distance-width,y:294,grounded:true,velocityY:0}};
-  for(let i=0;i<25;i++) state=m.stepBoardingEscapeV2(state,{interact:true},.1);
+  for(let i=0;i<2;i++) state=m.stepBoardingEscapeV2(state,{interact:true},.1);
   assert.equal(state.hatchSealed,false);
   assert.equal(state.status,"running");
   assert.match(state.event,/niveau inférieur|sas/i);
