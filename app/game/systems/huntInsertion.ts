@@ -241,7 +241,7 @@ export interface CompanionStepInput {
   /** Validated V22 earned bonuses; frozen on mission entry, original Yautja only. */
   masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>;
   /** Optional future V23 source. The V22 & V23 mastery tracks share ONE earned-damage cap. */
-  loyaltyMasteryDamageV23?: ReadonlyMap<ExpeditionMemberId, number>;
+  cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>;
   extracting: boolean;
   boardingProgress?: number;
 }
@@ -422,7 +422,7 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
       member.attackFlash = .18;
       const combined=combineCompanionCombatBonusesV251({
         fieldMasteryDamage:masteryDamage,
-        loyaltyMasteryDamage:input.loyaltyMasteryDamageV23?.get(member.id),
+        loyaltyMasteryDamage:input.cooperationDamageBonusV23?.get(member.id),
         pledged:input.loyaltyPledgedIds?.has(member.id) === true,
       });
       strikes.push({ memberId: member.id, enemyId: target.id,
