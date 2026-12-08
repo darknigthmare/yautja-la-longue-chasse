@@ -175,20 +175,20 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <h2 className={styles.title}>Comment terminer cet abordage ?</h2>
         <p className={styles.lead}>Le navire ennemi est temporairement sécurisé. Les deux issues exigent de
           rejoindre physiquement ta navette par les coursives et sas du navire.
-          Laisser la coque intacte évite le compte à rebours, alors qu'une
+          Laisser la coque intacte évite le compte à rebours, alors qu’une
           surcharge du réacteur attire des renforts. Aucune coque adverse
-          n'est attribuée sans reçu de propriété.</p>
+          n’est attribuée sans reçu de propriété.</p>
         <dl className={styles.ledger} data-board-continuity-v12>
           <div><dt>Intégrité du chasseur</dt><dd>{nativeExit.hunterHealthPercent}%</dd></div>
           <div><dt>Endurance restante</dt><dd>{nativeExit.hunterStaminaPercent}%</dd></div>
-          <div><dt>Énergie d'équipement restante</dt><dd>{nativeExit.hunterEnergyPercent}%</dd></div>
+          <div><dt>Énergie d’équipement restante</dt><dd>{nativeExit.hunterEnergyPercent}%</dd></div>
           <div><dt>Camouflage en fin de chasse</dt><dd>{nativeExit.hunterCloaked?"Actif":"Inactif"}</dd></div>
           <div><dt>Cloisons déjà déverrouillées</dt><dd>{nativeExit.alreadyOpenDoors}</dd></div>
           <div><dt>Fuites déjà réparées</dt><dd>{nativeExit.alreadySealedLeaks}</dd></div>
         </dl>
         <p>Ces états viennent de la chasse précédente. Une surcharge peut
           réenclencher des cloisons de sécurité, mais les fuites colmatées
-          restent réparées. Aucun choix ne rend gratuitement la santé ou l'endurance.</p>
+          restent réparées. Aucun choix ne rend gratuitement la santé ou l’endurance.</p>
         <div className={styles.actions}>
           <button type="button" className={styles.secondary} data-boarding-v9-intact
             data-boarding-return-v10 onClick={leaveIntact}>
@@ -269,8 +269,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <summary>Plan complet du bord · {interior.rooms.length} compartiments, {interior.doorways.length} passages, {interior.doorways.filter(door => door.locked).length} sas scellés</summary>
         <p data-board-systems-v8>
           {cabinCount} cabine(s) mobile(s) · {magneticLiftCount} champ(s) de levage · {breachCount} fuite(s) de pression potentielle(s).
-          Les cabines ont deux arrêts et transportent le chasseur lorsqu'il se tient sur leur plateforme.
-          Les compartiments perdent de l'air si une fuite reste active ; une cloison scellée limite la propagation.
+          Les cabines ont deux arrêts et transportent le chasseur lorsqu’il se tient sur leur plateforme.
+          Les compartiments perdent de l’air si une fuite reste active ; une cloison scellée limite la propagation.
           Approche la dalle de réparation pour colmater le conduit.
         </p>
         <p>Les passerelles, échelles, couvertures, portes scellées et dalles de pression sont de vrais éléments du moteur de combat.
@@ -309,7 +309,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       </div>
       {direction === "attack" && <div className={styles.boardingStyleV9}
         aria-label="Approche de l'abordage" data-boarding-approach-v9>
-        <h3>Choisir la méthode d'abordage</h3>
+        <h3>Choisir la méthode d’abordage</h3>
         <button type="button" aria-pressed={approach==="furtif"} onClick={()=>setApproach("furtif")}>
           Furtif · patrouilles réduites, alerte plus tardive
         </button>
@@ -317,7 +317,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           Assaut · renforts immédiats, résistance plus forte
         </button>
         <p>Cette décision modifie les véritables vagues ennemies dans le moteur HuntCanvas.
-          Le choix du sabotage se fera après la victoire, et l'extraction restera obligatoire.</p>
+          Le choix du sabotage se fera après la victoire, et l’extraction restera obligatoire.</p>
       </div>}
       <div className={styles.actions}>
         {direction === "attack" && onExit &&
