@@ -2,6 +2,15 @@
 
 > **PR #269 — branche de développement, audit V5 (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
+## V15 — Peinture par coque V161 réellement acquise (code branché, QA en cours)
+
+- **[Dossier de migration et de recette V15](livrees-coques-individuelles-v15.md)** : les anciennes couleurs par modèle sont conservées ; les nouvelles livrées sont rattachées à l'**identifiant physique** du vrai reçu du chantier V89/V161, jamais à une sélection de catalogue déguisée en propriété.
+- **[Réducteur cosmétique V15](../../app/game/systems/shipAppearance.ts)** : `byHull` facultatif et validé, palette d'origine explicite, identité de modèle contrôlée, couleurs hexadécimales strictes, API `shipPaintForHullV15` / `repaintOwnedHullV15`. Ce champ **ne crée pas** de seconde coque.
+- **[Raccordement réel UI](../../app/game/GameClient.tsx)**, **[hangar](../../app/game/ShipHub.tsx)** et **[éditeur](../../app/game/ShipAppearancePanel.tsx)** : peinture au reçu de la coque acquise, déco de pont et carte galactique alignées. Avant acquisition, simple aperçu de modèle.
+- **[Tests](../../tests/ship-appearance.test.mjs)** : indépendance de deux clés d'exemplaires en fixture, migration V1, import/export, retour à l'origine, couleurs invalides, clé non autorisée, contrôle statique de la vérification du reçu. Première exécution Node de ce test **réussie** ; le premier Next typegen était bloqué par l'absence de `scripts/` dans le checkout CI et a été corrigé dans le workflow.
+- **[Workflow ciblé](../../.github/workflows/yautja-hull-paints-v15.yml)** : les résultats Node, Next typegen, TypeScript et lint doivent être relus sur le **dernier HEAD**, avant tout merge.
+- **Limites non levées** : un seul droit de coque V161 réellement acquis aujourd'hui ; multiple coques, moteurs modulaires, arrière d'engin, peintures de Clan Ship, équipages propres aux films et art 1:1 demandent d'autres travaux.
+
 ## V13 — Pièce de récupération des Forges réellement attribuable
 
 - **[Réducteur de mobilité](../../app/game/systems/mobility/ledger.ts)** : une livraison `forge-delivery` achevée, déjà munie de son reçu natif, rend éligible **une pièce de refroidissement restaurée**. L'action `claim-forge-cooling` est distincte du retour de mission, à usage unique, owner/revision-bound. Elle monte **un seul niveau** sur la moto possédée (maximum 3/3), sans inventer de second véhicule, réparer ou recharger son moteur, modifier l'honneur ou payer des Marques.
