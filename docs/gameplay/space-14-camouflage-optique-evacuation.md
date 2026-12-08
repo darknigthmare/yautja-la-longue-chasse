@@ -23,7 +23,7 @@ Le HUD du camouflage et les alertes sont des éléments originaux. Les différen
 
 ## Continuité et sauvegarde
 
-La charge utilisée pendant la courte séquence d’évacuation appartient uniquement à son **état de combat local**, non à une nouvelle monnaie, propriété de vaisseau ou ressource de campagne. Les quatre valeurs strictes du rapport `boardingClosuresV9` demeurent inchangées. Les anciens appels de `stepShipEscapeV9` n’envoyant pas `cloak` restent valides : la valeur est facultative et le camouflage démarre à zéro.
+La charge utilisée pendant l’évacuation reprend **la fraction d’énergie restante au moment de la victoire dans HuntCanvas**, transmise par la continuité SPACE-12, ainsi que l’état actif/inactif du camouflage. Un Yautja ayant terminé avec 9 % d’énergie ne reçoit donc plus une cellule miraculeusement rechargée à 100 % ; s’il était déjà camouflé, le champ reste actif jusqu’à épuisement. Ensuite, cette charge évolue dans l’**état de combat local** du retour, sans devenir une nouvelle monnaie, propriété de vaisseau ou ressource de campagne. Les quatre valeurs strictes du rapport `boardingClosuresV9` demeurent inchangées. Les anciens appels de `stepShipEscapeV9` n’envoyant pas `cloak` restent valides : la valeur est facultative et le camouflage démarre à zéro.
 
 ## Tests
 
