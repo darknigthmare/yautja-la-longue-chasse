@@ -9,6 +9,8 @@
 .presets { padding: 9px; border: 1px solid rgba(131,171,159,.28); background: rgba(25,49,46,.45); display: grid; gap: 8px; border-radius: 4px; }
 .presets strong { color: #dfd6b5; font-size: 11px; }
 .presets button[aria-pressed="true"] { border-color: #e2c47d; background: #476253; }
+.maskSwitch { display: flex; gap: 8px; align-items: center; padding: 8px; border: 1px solid rgba(131,171,159,.28); border-radius: 4px; color: #d7ddc9; font-size: 11px; }
+.maskSwitch input { width: 18px; height: 18px; accent-color: #9ac09d; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,190px),1fr)); gap: 8px; }
 .fields label { display: grid; gap: 5px; font-size: 11px; color: #d3ddce; }
 .fields select { min-height: 38px; width: 100%; color: #eaece1; background: #1b3234; border: 1px solid #536e67; border-radius: 4px; padding: 7px; font: inherit; }
