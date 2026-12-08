@@ -93,6 +93,7 @@ test('production CSV retains all baseline deliverables and traceable artisanat r
   assert.equal(new Set(ids).size, ids.length);
   for(let n=1;n<=16;n++)assert.ok(ids.includes('MATCRAFT-'+String(n).padStart(3,'0')), 'missing crafting receipt '+n);
   for(let n=1;n<=8;n++)assert.ok(ids.includes('HOMECRAFT-'+String(n).padStart(3,'0')), 'missing home crafting trace '+n);
+  for(let n=1;n<=10;n++)assert.ok(ids.includes('HOUNDCRAFT-'+String(n).padStart(3,'0')), 'missing hound crafting trace '+n);
   for(let n=1;n<=10;n++)assert.ok(ids.includes('FARE-'+String(n).padStart(3,'0')), 'missing historical farewell task '+n);
   for(let n=1;n<=7;n++)assert.ok(ids.includes('HEIR-'+String(n).padStart(3,'0')), 'missing source-aware heir continuity task '+n);
   for (let i = 1; i <= 20; i++) {
