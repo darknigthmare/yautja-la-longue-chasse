@@ -1,5 +1,12 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V24.1 — PHG : formes réelles, teintes, peintures et compatibilités séparées
+
+- **[Rapprochement de 20 références PHG](../../app/game/systems/biomaskSourceReconciliationV241.ts)** depuis les sources officielles déjà recensées : 3 géométries, 8 teintes, 6 warpaints, 3 contraintes de compatibilité. **Ni 20 nouveaux biomasks ni 20 assets certifiés**.
+- **[Inventaire Dev enrichi](../../app/dev/biomask-production-v24.tsx)** : catégorie, fiche/source PHG, étude originale V132 liée, résultat de rapprochement et action artistique attendue ; aucune acquisition gratuite.
+- **[Tests](../../tests/biomask-customization-audit-v24.test.mjs)** et [**CI avec checkout sparse des masques réels**](../../.github/workflows/biomask-source-audit-v24.yml) : preuves attendues sur le SHA définitif, **toujours sans clôturer les 46 masques annoncés manquants**.
+
+
 ## V24 — Biomasks : 33 identités sélectionnables, fichiers physiques et usage par les héros
 
 - **[Bible des biomasks V24](reconciliation-biomasks-asset-audit-v24.md)** : 14 références V62, 11 coques de clan conservées et partagées, 7 concepts originaux V133, un Elder original ; rapprochement à faire avec le signalement antérieur de **46 manquants**, non supprimé.
