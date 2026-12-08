@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-08",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS08-ARMES-MODULES-USURE-RECUPERATION-R6-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS08-QA-R6-001",
+      "title": "Un modèle débloqué ne remet pas un exemplaire ni les biens d’un autre porteur",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Préparer un inventaire historique avec déverrouillage d’un modèle, un canon personnel identifié et un support appartenant au clan.",
+        "Prévoir une remise autorisée, une demande sans droit, un compagnon indisponible et deux représentations visuelles de la même pièce."
+      ],
+      "steps": [
+        "Consulter le modèle débloqué, sélectionner son apparence puis demander un montage exigeant un exemplaire qui n’a pas été remis.",
+        "Recevoir une seule fois le support prêté avec source, destination, propriétaire et droits de garde ; répéter la commande et son accusé.",
+        "Essayer d’utiliser les biens du compagnon indisponible sans transfert autorisé.",
+        "Présenter un troc dont tous les inventaires et le reçu appartiennent au même écrivain natif, puis un troc traversant deux stockages sans protocole admis."
+      ],
+      "expected": [
+        "La sélection et la référence visuelle ne fabriquent ni pièce, ni dose, ni adaptateur ; le contrat historique agrégé reste admissible sans numéros de série fictifs.",
+        "Le support a un propriétaire et un lieu effectif uniques ; le prêt laisse le droit du clan explicite et ne duplique pas la pièce après reprise.",
+        "Blessure, absence ou ouverture d’une cabine ne transfèrent pas les biens du compagnon.",
+        "Le premier troc n’est confirmé qu’avec débit des deux contreparties et reçu dans une même écriture native ; le second reste indisponible sans prétention d’atomicité globale."
+      ],
+      "invariants": [
+        "Modèle distinct d’exemplaire",
+        "Original unique",
+        "Droits de propriété conservés",
+        "Un seul écrivain pour le troc natif"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-002",
+      "title": "Le montage contrôle corps, sockets et bouche avant toute utilisation",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Disposer des six gabarits réellement produits et d’un canon, support, gantelet et ensemble de lames à identités distinctes.",
+        "Préparer un montage qualifié, un socket incompatible, un adaptateur non acquis et une posture provoquant une interférence visible."
+      ],
+      "steps": [
+        "Monter les pièces compatibles à l’atelier, puis parcourir visée, retournement, marche, saut, chute et pose de rangement.",
+        "Suivre la bouche à travers la chaîne du support et vérifier les prises de main et le volume balayé des lames.",
+        "Tenter le montage incompatible puis celui nécessitant l’adaptateur absent.",
+        "Démonter une pièce admise vers un contenant accessible, sans changer l’identité du canon resté intact."
+      ],
+      "expected": [
+        "Le projectile part de la bouche transformée ; une symétrie d’image ne remplace pas la qualification des ancrages.",
+        "Aucun preset ne crée un bras anatomique, un troisième emplacement ou un contact supplémentaire par lame.",
+        "Le refus précède la dépense et le départ ; il indique la fonction manquante sans réduire arbitrairement l’objet pour le faire tenir.",
+        "La pièce déposée possède un lieu et un état explicites ; aucun objet n’existe simultanément au socket et dans le contenant."
+      ],
+      "invariants": [
+        "Corps et pièces distincts",
+        "Compatibilité attestée",
+        "Bouche et prise effectives",
+        "Démontage sans duplication"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-003",
+      "title": "Le plasma garde son point de consommation et les limites réelles du verrou",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Isoler le profil plasma classique audité et, séparément, un profil modulaire intégré avec ses propres paramètres documentés.",
+        "Préparer énergie suffisante ou insuffisante, cible visible puis masquée par un obstacle, masque équipé ou absent et changement d’arme."
+      ],
+      "steps": [
+        "Viser avec verrou, déplacer la cible derrière un obstacle puis tenter un tir suivant le contrat courant.",
+        "Tirer manuellement avec le profil classique sans masque ; essayer un second tir pendant le délai interdit et avec énergie insuffisante.",
+        "Changer d’emplacement pendant la charge puis revenir au canon.",
+        "Comparer départ réel, consommation, projectile et effets visuels ; interrompre la présentation et réduire les effets accessibles."
+      ],
+      "expected": [
+        "Le verrou respecte portée, cible, visée et occlusion ; son acquisition n’assure pas une touche future.",
+        "L’absence de masque ne crée pas une interdiction générale du tir manuel classique ; énergie et délai natifs restent appliqués.",
+        "L’énergie est engagée une fois au tir accepté ; refus, lumière différée et recul visuel ne produisent pas de seconde dépense.",
+        "Le changement d’arme annule charge et verrou selon le moteur ; chaleur et réarmement d’un autre modèle ne sont pas importés dans ce profil."
+      ],
+      "invariants": [
+        "Verrou distinct de projectile",
+        "Coût au point natif",
+        "Aucune énergie négative",
+        "Feedback après événement confirmé"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-004",
+      "title": "Une séquence de mêlée garde ses phases, son coût et son budget de contacts",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Préparer lames et Combistick en mêlée, une cible dégagée, une cible protégée et une demande mise en file admissible.",
+        "Identifier la révision du moteur intégré et le budget de contacts de chaque action ; ne pas appliquer un plafond universel aux modèles voisins."
+      ],
+      "steps": [
+        "Demander une attaque au repos, pendant la fenêtre de mise en file puis hors fenêtre autorisée.",
+        "Comparer dépense d’endurance, préparation, phase active, récupération et répétition des contacts sur une même cible.",
+        "Exécuter le geste devant un obstacle protecteur puis avec plusieurs lames visibles.",
+        "Interrompre par pause ou perte de focus ; reprendre sans nouvelle entrée puis rejouer un geste réellement demandé."
+      ],
+      "expected": [
+        "La demande acceptée, y compris sa mise en file selon le contrat natif, supporte son coût ; une demande rejetée ne le supporte pas.",
+        "Seule la fenêtre active admissible peut toucher ; la cible déjà enregistrée ne reçoit pas un impact supplémentaire pour chaque lame visible.",
+        "Les obstacles et le budget du profil intégré restent effectifs ; les corrections de #268 ne sont pas attribuées au main avant intégration.",
+        "Aucune commande maintenue ou animation retardée ne fabrique une attaque lors de la reprise."
+      ],
+      "invariants": [
+        "Intention distincte de contact",
+        "Coût natif du buffer conservé",
+        "Budget de cibles par action",
+        "Pause sans nouvelle attaque"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-005",
+      "title": "Netgun et gestes Wolf conservent leurs consommations différentes",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Préparer deux slots natifs, un Netgun chargé et les gestes Wolf V3 réellement intégrés dans une session de recette distincte.",
+        "Prévoir un tir de filet sans cible, une contention réussie, un geste Wolf interrompu et un geste Wolf réussi ; relever les stocks initiaux."
+      ],
+      "steps": [
+        "Activer le Netgun sans cible admissible après acceptation de la commande puis recommencer après son délai natif.",
+        "Employer une charge sur une cible et observer expiration de la contention sans entreprendre de transport.",
+        "Interrompre un geste Wolf avant sa réussite puis en terminer un autre ; répéter le retour de son résultat.",
+        "Changer de slot, de niveau ou d’apparence et ouvrir la mallette sans service de ravitaillement autorisé."
+      ],
+      "expected": [
+        "La charge du Netgun est dépensée à l’activation acceptée même si le tir manque ; une commande refusée ne consomme rien.",
+        "L’entrave temporaire ne donne ni capture transportée, ni compagnon recruté, ni trophée.",
+        "La dose Wolf n’est dépensée qu’au geste réellement réussi selon V3 ; l’interruption reste sans dépense et le résultat répété sans second débit.",
+        "Aucun troisième slot ni réserve supplémentaire n’apparaît ; le total du stock ne s’ajoute pas une deuxième fois au chargeur abstrait."
+      ],
+      "invariants": [
+        "Deux emplacements de gadget",
+        "Point de consommation par contrat",
+        "Contention distincte de capture",
+        "Aucune recharge par présentation"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-006",
+      "title": "Le projectile récupérable suit son support et retourne au bon emplacement",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Utiliser le modèle de support réel intégré de #268 ou marquer cette précondition bloquante ; le main audité utilise encore certains dépôts au sol global.",
+        "Préparer un Combistick lancé dans une scène à plusieurs niveaux, un support destructible, une route praticable et un autre emplacement sélectionnable."
+      ],
+      "steps": [
+        "Lancer une fois, relever l’identité du projectile et son emplacement d’origine, puis changer d’arme.",
+        "Faire toucher un appui puis supprimer cet appui et observer la chute vers le premier support admissible.",
+        "Reprendre par resume pendant la chute et récupérer au contact ; répéter l’entrée de ramassage et le reçu futur si celui-ci est intégré.",
+        "Dans une autre campagne de recette, employer retry selon son contrat natif ; comparer séparément les sécurités du Smart Disc après obstruction ou expiration."
+      ],
+      "expected": [
+        "Le support réel, la position et la gravité restent cohérents ; la disparition d’un appui ne téléporte pas la lance au gant.",
+        "Le ramassage restitue au plus une charge à l’emplacement d’origine dans sa borne native, même si les lames sont sélectionnées.",
+        "Resume conserve la rencontre et les ressources engagées ; retry peut rembourser le projectile effacé selon sa règle explicite, sans se prétendre récupération physique.",
+        "Le rappel de sécurité du disque est conservé là où il existe ; il ne devient ni pouvoir canonique ni règle de retour automatique du Combistick."
+      ],
+      "invariants": [
+        "Un projectile engagé",
+        "Emplacement d’origine conservé",
+        "Resume distinct de retry",
+        "Sécurité du disque non généralisée"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-007",
+      "title": "Le diagnostic sépare panne, usure d’armure et blessure du porteur",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Préparer un défaut mécanique proposé sur gantelet, une pièce d’armure V146 usée et une blessure traitée par SYS-07.",
+        "Préparer séparément un brassard compagnon V25 lié à son véritable membre, clan et sortie attestée."
+      ],
+      "steps": [
+        "Constater un mécanisme bloqué après une attaque engagée ; tenter de déployer à nouveau puis choisir un rangement ou transport sécurisé admis.",
+        "Examiner le gantelet, la lame, la plaque et le bras du porteur comme quatre états distincts.",
+        "Réparer l’armure par sa recette native puis le défaut par sa future recette qualifiée ; comparer santé, énergie et stocks.",
+        "Comparer l’usure V25 d’une extraction attestée, d’un membre absent de la sortie et d’un simple réaffichage du dernier run."
+      ],
+      "expected": [
+        "Le défaut explique la fonction indisponible et offre une issue praticable ; aucune rétraction dangereuse n’est imposée par une animation.",
+        "L’usure visuelle ou lourde de l’armure n’invente ni panne générale d’arme, ni amputation, ni dégât gratuit.",
+        "Chaque réparation cible son objet ; elle ne guérit pas la main et ne réapprovisionne pas le lanceur.",
+        "V25 reste lié à ses preuves natives de sortie ; son dernier run n’est pas présenté comme un journal illimité d’antirejeu pour tous les systèmes."
+      ],
+      "invariants": [
+        "Fonctions et tissus distincts",
+        "Issue sûre prévue par le contrat",
+        "Réparation ciblée",
+        "Usure compagnon non universelle"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-008",
+      "title": "La forge confirme le devis, les matériaux et la remise de la bonne pièce",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Préparer un propriétaire valide à son poste, un état de pièce attendu et des matériaux historiques avec quantités et qualité connues.",
+        "Prévoir changement de devis, remplacement de pièce, écrivain concurrent, interruption avant engagement et résultat durable dont la lecture immédiate échoue."
+      ],
+      "steps": [
+        "Afficher un devis puis modifier prix ou état par une opération concurrente avant confirmation.",
+        "Répéter avec devis courant ; interrompre avant l’étape engagée, puis pendant une étape consommée admise par le futur atelier.",
+        "Provoquer une absence d’accusé après écriture effective ; relire et rapprocher l’effet avant toute nouvelle tentative.",
+        "Recevoir la pièce, rééquiper puis comparer inventaire matière, qualité restante, état d’armure ou arme, santé et ressources de combat."
+      ],
+      "expected": [
+        "Propriétaire, pièce, révision, montant et devis sont revalidés ; une divergence ne débite rien.",
+        "Le writer natif enregistre matériaux et effet ensemble ; les étapes réellement consommées ne sont pas remboursées par un simple changement de vue.",
+        "Un résultat durable retrouvé évite le second paiement ; aucun protocole ne prétend rendre atomiques des archives indépendantes.",
+        "Les règles de qualité et de quantité restent celles de l’archive ; remise et équipement n’inventent ni santé, ni énergie, ni munitions."
+      ],
+      "invariants": [
+        "Devis exact et propriétaire attendu",
+        "Bilan matière conservé",
+        "Effet durable rapproché",
+        "Réparation distincte de ravitaillement"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-009",
+      "title": "Le retour du support prêté résiste à un accusé perdu et à une remise partielle",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Utiliser SYS08-ASSEMBLY-01 avec canon personnel, support du clan et opération de retour identifiée.",
+        "Préparer un atelier destinataire accessible et une variante où une pièce demeure sur le terrain avec obligation ouverte."
+      ],
+      "steps": [
+        "Réserver le retour et prouver la prise en charge ; couper avant réception puis reprendre depuis l’état réel.",
+        "Enregistrer la réception effective et son reçu dans la même écriture locale durable ; couper avant l’accusé source.",
+        "Répéter la demande de retour et son accusé après reprise.",
+        "Clore séparément la variante partielle avec issue motivée et emplacement ou dossier de perte autorisé."
+      ],
+      "expected": [
+        "Une coupure avant réception ne marque pas le prêt entièrement rendu ; le propriétaire conserve sa créance et la localisation connue.",
+        "Après réception, le support reste chez le destinataire même sans accusé ; la source ne redevient pas disponible et ne rembourse pas l’objet.",
+        "Le rapprochement confirme un seul retour ; le canon personnel reste distinct du support du clan.",
+        "Le terminal partiel clôt l’opération décrite sans effacer l’original, l’obligation ou le dossier de perte ; une nouvelle action possède une nouvelle identité."
+      ],
+      "invariants": [
+        "Réception physique attestée",
+        "Effet et reçu localement durables",
+        "Accusé perdu sans duplication",
+        "Clôture partielle sans extinction des droits"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-010",
+      "title": "Le reliquat suit la rencontre stable et son contrat de stock réel",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Préparer une chasse V3 avec stock Wolf acquis, bail navigateur et identité stable de rencontre distincts.",
+        "Préparer une ancienne chasse sans contrat de stock et une proposition Netgun avec dépôt persistant explicitement intégrée ou explicitement absente."
+      ],
+      "steps": [
+        "Confirmer le départ et relever stock emporté et dépôt restant ; changer de bail lors d’une reprise.",
+        "Consommer une dose autorisée, sortir avec un reliquat puis répéter le rapport terminal et sa réception après interruption.",
+        "Comparer une sortie dont le dernier snapshot est plus ancien que le rapport terminal natif.",
+        "Terminer l’ancienne chasse puis solliciter le dépôt Netgun absent et le helper de ravitaillement hors service autorisé."
+      ],
+      "expected": [
+        "Le nouveau bail ne recrée pas une réserve ; la quantité initiale suit le départ et l’identité stable de rencontre.",
+        "Le reliquat attesté et les effets terminaux sont appliqués une seule fois par leur écrivain ; un ancien snapshot ne remplace pas arbitrairement un rapport plus récent.",
+        "La chasse historique termine selon son contrat sans dette de doses rétroactive.",
+        "L’extension Netgun n’est pas annoncée livrée par #287 ; sans intégration, la voie historique reste explicitement distincte et aucun helper disponible n’autorise un service gratuit."
+      ],
+      "invariants": [
+        "Rencontre distincte du bail navigateur",
+        "Départ et retour uniques",
+        "Compatibilité historique explicite",
+        "Extension de dépôt non présumée"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-011",
+      "title": "Une archive future ou incohérente reste conservée et ne devient pas un arsenal neuf",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Préparer sauvegardes lisibles historiques, état de version future présent, propriétaire étranger, snapshot incohérent et reçu terminal durable.",
+        "Identifier les validateurs de l’hôte et le writer natif ; distinguer leur admission des helpers capables de normaliser un runtime de combat."
+      ],
+      "steps": [
+        "Présenter chaque entrée à l’import ou à la reprise puis conserver les octets et le diagnostic des cas refusés.",
+        "Essayer de contourner le refus par sélection d’arme, changement d’apparence ou création d’un runtime neuf.",
+        "Simuler lecture indécidable après écriture terminale et demander une nouvelle confirmation avant rapprochement.",
+        "Après relecture recevable, répéter le résultat et fermer la rencontre selon les accusés natifs."
+      ],
+      "expected": [
+        "Absence compatible et version présente inconnue ne suivent pas la même migration ; la version future et les données étrangères restent refusées sans effacement.",
+        "Le fallback de normalizeArsenalRuntime ou deserializeArsenalRuntime ne certifie pas un import strict et ne recrée pas un stock gratuit.",
+        "L’incertitude conserve l’état d’opération et bloque son double engagement ; une compensation n’est pas exécutée sans preuve du résultat réel.",
+        "La récompense, la pièce et le reliquat déjà reçus ne sont pas recrédités ; les clôtures ne suppriment la preuve qu’au point prévu par leur propriétaire."
+      ],
+      "invariants": [
+        "Archives inconnues préservées",
+        "Admission par l’hôte",
+        "Résultat indécidable conservé",
+        "Aucune seconde récompense"
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS08-QA-R6-012",
+      "title": "Les restrictions du mode restent cohérentes entre corps, commandes et présentation",
+      "preconditions": [
+        "Utiliser une future révision intégrée identifiée ; cette recette de conception n’a pas été exécutée par R6.",
+        "Identifier séparément les modes réellement intégrés : chasse classique, THE PIT, guerre, Warp et éventuelle épreuve de Réserve.",
+        "Préparer un profil complet, un profil lames seules et un profil mains nues uniquement là où le mode les prévoit ; produire les assets nécessaires sans les déclarer validés 1:1."
+      ],
+      "steps": [
+        "Entrer dans chaque variante avec configuration engagée puis essayer toutes les commandes d’arme, de rappel et de gadget.",
+        "Comparer sockets, rig visible, HUD, collisions et ressources avec les interdictions du mode.",
+        "Vider ou interdire l’arme sélectionnée et observer le fallback ; quitter vers la campagne par sa transition native.",
+        "Observer départ, impact, blocage et retour avec options réduites ; distinguer contrôle technique d’image et revue artistique humaine."
+      ],
+      "expected": [
+        "Le profil ne reçoit que les armes autorisées ; une variante mains nues ne récupère pas des lames via le fallback historique d’une autre chasse.",
+        "La variante PIT sans canon n’est pas généralisée à tous les visages découverts ; aucun profil de session ne crée un bien de campagne.",
+        "Rig, commandes, HUD et collision expriment la même restriction ; quitter le mode n’invente ni perte ni acquisition persistante.",
+        "Caméra, son et lumière suivent les événements confirmés sans déplacer le corps simulé ; PNG présent, montage cohérent, résultat de gameplay et fidélité artistique restent des preuves distinctes."
+      ],
+      "invariants": [
+        "Restrictions natives de chaque mode",
+        "Aucun fallback interdit",
+        "Session distincte de propriété",
+        "Art et gameplay qualifiés séparément"
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

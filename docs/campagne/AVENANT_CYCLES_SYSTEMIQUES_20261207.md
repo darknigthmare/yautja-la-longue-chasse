@@ -1,5 +1,7 @@
 # Avenant du 7 décembre 2026 — Cycles de vie des systèmes
 
+**Complément R6 — 8 décembre 2026 :** [SYS-01, SYS-04, SYS-08 et SYS-19 approfondis en parallèle](approfondissement-systemique-20261207/LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md). Seize parcours originaux, 48 tâches et 56 recettes non exécutées précisent chasse, relations, équipement et abordage jusqu’aux réceptions et suites réelles. Les **19 dossiers** ont désormais un approfondissement dédié ; identité, connaissance, garde et droit restent distincts. La capture des Réserves, les contrats de loyauté, les armes et le retour d’abordage déjà développés gardent leurs versions et propriétaires.
+
 **Complément R5 — 8 décembre 2026 :** [SYS-02, SYS-10 et SYS-18 approfondis en parallèle](approfondissement-systemique-20261207/LOT-PARALLELE-SYS02-SYS10-SYS18-R5-20261208.md). Douze parcours originaux, 36 tâches et 42 recettes non exécutées précisent qui voyage, ce qui franchit réellement un passage, les retours déjà payés et la continuité après une interruption. La coque, les personnes, les animaux et le fret conservent leurs propriétaires ; les présentations suivent les faits acquis.
 
 **Complément R4 — 8 décembre 2026 :** [SYS-14, SYS-15 et SYS-16 approfondis en parallèle](approfondissement-systemique-20261207/LOT-PARALLELE-SYS14-SYS15-SYS16-R4-20261208.md). Douze parcours originaux, 36 tâches et 42 recettes non exécutées complètent les trois passes précédentes ; les modes de combat, les rites et les horloges conservent leurs autorités propres.

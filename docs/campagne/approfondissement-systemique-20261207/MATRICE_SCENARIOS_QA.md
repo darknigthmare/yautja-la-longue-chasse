@@ -2,6 +2,12 @@
 
 **À exécuter pendant les PR de code futures ; aucune de ces recettes n'est validée par la seule rédaction du document.** Les IDs de recettes détaillées par système sont dans chaque fiche.
 
+## Complément R6 — 8 décembre 2026
+
+Le [lot SYS-01/SYS-04/SYS-08/SYS-19](LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md) ajoute **56 recettes non exécutées** : [12 chasse et prélèvement](SYS01-SCENARIOS-R6-20261208.json), [12 compagnons et relève](SYS04-SCENARIOS-R6-20261208.json), [12 armes et récupération](SYS08-SCENARIOS-R6-20261208.json), [12 abordage et extraction](SYS19-SCENARIOS-R6-20261208.json) et [8 raccords](SCENARIOS-INTERSYSTEMES-R6-20261208.json). **Cumul R1–R6 : 266 recettes déclaratives**, distinctes des exemples historiques.
+
+Les raccords vérifient préflight commun, coûts propres aux gestes, capture vivante située, portage partagé, attribution des prises, réception durable malgré un accusé perdu, perte du remorqueur après livraison, écrivains et versions incompatibles, horloges et présentation. Les contrôles documentaires ne jouent aucune de ces situations.
+
 ## Complément R5 — 8 décembre 2026
 
 Le [lot SYS-02/SYS-10/SYS-18](LOT-PARALLELE-SYS02-SYS10-SYS18-R5-20261208.md) ajoute **42 recettes non exécutées** : [12 voyages et secours](SYS02-SCENARIOS-R5-20261208.json), [12 montures et véhicules](SYS10-SCENARIOS-R5-20261208.json), [12 transitions et continuité](SYS18-SCENARIOS-R5-20261208.json) et [6 raccords](SCENARIOS-INTERSYSTEMES-R5-20261208.json). **Cumul R1/R2/R3/R4/R5 : 210 recettes déclaratives**, distinctes des exemples historiques.
