@@ -3,8 +3,10 @@
 import {useId, useState} from "react";
 import SpaceRescuePilotPanelR1EC from "./SpaceRescuePilotPanelR1EC";
 import SpaceRescueDockingPanelR1ED from "./SpaceRescueDockingPanelR1ED";
+import SpaceRescueSafeReturnPanelR1E from "./SpaceRescueSafeReturnPanelR1E";
 import {
   inspectRescueSortieR1EB, RESCUE_CUTTER_R1EB, RESCUE_SORTIE_PRICE_R1EB,
+  RESCUE_SORTIE_MAX_ORDERS_R1EB,
   type RescueSortieOriginR1EB, type RescueSortieRecordR1EB,
 } from "./systems/spaceRescueSortieR1EB";
 import type {RescueCrewProofR1E} from "./systems/spaceRescueHomingR1E";
@@ -25,6 +27,8 @@ export default function SpaceRescueSortiePanelR1EB({
   const titleId=useId();
   const [message,setMessage]=useState("");
   const info=record ? inspectRescueSortieR1EB(record,origin,ackProof).readout : null;
+  const controlsDisabled = disabled || !!info &&
+    (info.safeReturnSteps !== undefined || info.ordersUsed >= RESCUE_SORTIE_MAX_ORDERS_R1EB);
   const issue=(action:SpaceRoutesActionV159)=>{
     if(disabled)return;
     const outcome=onAction(action);
@@ -38,7 +42,7 @@ export default function SpaceRescueSortiePanelR1EB({
     <h3 id={titleId}>Préparer un cotre de secours</h3>
     <p>La réponse radio est authentifiée. La sortie du clan mobilise un équipage et une enveloppe
       limitée de carburant. Le cotre est une création originale provisoire, sans sprites 1:1
-      ni scène d'arrimage intégrée.</p>
+      ni scène d&apos;arrimage intégrée.</p>
     <dl className={styles.metrics}>
       <div><dt>Appareil</dt><dd>{RESCUE_CUTTER_R1EB.name}</dd></div>
       <div><dt>Équipage</dt><dd>Veille des Astres · Suture Noire · Garde du Seuil</dd></div>
@@ -55,54 +59,55 @@ export default function SpaceRescueSortiePanelR1EB({
         à leurs postes réels pour réserver la sortie.</p>}
       <button type="button" className={styles.primary}
         disabled={disabled||!crewReady||clanMarks===undefined||clanMarks<RESCUE_SORTIE_PRICE_R1EB}
-        onClick={()=>sortie('reserve')}>Réserver l'équipage et le carburant</button>
+        onClick={()=>sortie('reserve')}>Réserver l&apos;équipage et le carburant</button>
     </> : <>
+      <SpaceRescueSafeReturnPanelR1E readout={info} disabled={disabled} send={issue} />
       <dl className={styles.metrics}>
         <div><dt>Mission</dt><dd>{record?.missionId}</dd></div>
         <div><dt>Phase</dt><dd>{info.phase==='prepared'?'Prête au lancement':
           info.phase==='outbound'?'En route vers le signal':
           info.phase==='on-station'?'Zone radio atteinte':
           info.phase==='inbound'?'Retour au clan':'Retour clos sans extraction'}</dd></div>
-        <div><dt>Distance du point d'origine</dt><dd>{info.legsFromBase}/{info.legsRequired} segments</dd></div>
+        <div><dt>Distance du point d&apos;origine</dt><dd>{info.legsFromBase}/{info.legsRequired} segments</dd></div>
         <div><dt>Carburant restant</dt><dd>{info.fuelRemaining}/{info.fuelLoaded} unités</dd></div>
       </dl>
       <progress value={info.legsFromBase} max={info.legsRequired}
         aria-label="Progression du cotre depuis sa base" />
       {info.phase==='prepared'&&<div className={styles.actions}>
-        {!info.pilot ? <button type="button" className={styles.primary} disabled={disabled}
+        {!info.pilot ? <button type="button" className={styles.primary} disabled={controlsDisabled}
           onClick={()=>sortie('configure-pilot')}>Armer la console de pilotage 2D (R1E-C1)</button>
-          : <button type="button" className={styles.primary} disabled={disabled}
+          : <button type="button" className={styles.primary} disabled={controlsDisabled}
             onClick={()=>sortie('launch')}>Décoller avec pilotage manuel</button>}
-        <button type="button" disabled={disabled}
+        <button type="button" disabled={controlsDisabled}
           onClick={()=>sortie('recall')}>Annuler le départ (sans remboursement)</button>
       </div>}
       {info.phase==='outbound'&&!info.pilot&&<div className={styles.actions}>
-        <button type="button" className={styles.primary} disabled={disabled}
+        <button type="button" className={styles.primary} disabled={controlsDisabled}
           onClick={()=>sortie('fly-leg')}>Piloter le segment suivant (−1 carburant)</button>
-        <button type="button" disabled={disabled}
+        <button type="button" disabled={controlsDisabled}
           onClick={()=>sortie('recall')}>Ordonner le demi-tour</button>
       </div>}
       {info.phase==='on-station'&&<>
-        <p role="status">Contact avec la <strong>zone</strong> du SOS. Pas encore d'arrimage,
-          de transfert de personne, de soin ni de remorquage. Cette limite est volontaire
-          tant que les scènes et manifestes ne sont pas raccordés.</p>
-        <button type="button" disabled={disabled||!!info.docking&&info.docking.phase!=='clear'}
+        <p role="status">Contact avec la <strong>zone</strong> du SOS.
+          La procédure du sas permet l&apos;approche et le désarrimage.
+          Le transfert de personnes, les soins et le remorquage restent indisponibles.</p>
+        <button type="button" disabled={controlsDisabled || !!info.docking && info.docking.phase !== 'clear'}
           onClick={()=>sortie('recall')}>Rappeler le cotre sans extraction</button>
       </>}
-      {info.pilot&&<SpaceRescuePilotPanelR1EC readout={info} disabled={disabled} send={issue} />}
+      {info.pilot&&<SpaceRescuePilotPanelR1EC readout={info} disabled={controlsDisabled} send={issue} />}
       {info.pilot&&info.phase==='on-station'&&
-        <SpaceRescueDockingPanelR1ED readout={info} disabled={disabled} send={issue} />}
+        <SpaceRescueDockingPanelR1ED readout={info} disabled={controlsDisabled} send={issue} />}
       {info.phase==='outbound'&&info.pilot&&<button type="button"
-        disabled={disabled||info.pilot.throttle!==0} onClick={()=>sortie('recall')}>
+        disabled={controlsDisabled||info.pilot.throttle!==0} onClick={()=>sortie('recall')}>
         Ordonner le demi-tour à poussée nulle
       </button>}
       {info.phase==='inbound'&&!info.pilot&&<button type="button" className={styles.primary}
-        disabled={disabled} onClick={()=>sortie('home-leg')}>
+        disabled={controlsDisabled} onClick={()=>sortie('home-leg')}>
         Parcourir un segment vers la base (−1 carburant)
       </button>}
       {info.phase==='closed-no-extraction'&&<p role="status">
         Le cotre est rentré. Les marques dépensées et les actions restent au journal.
-        Aucun survivant, trophée ou vaisseau n'a été récupéré par cette sortie.
+        Aucun survivant, trophée ou vaisseau n&apos;a été récupéré par cette sortie.
       </p>}
     </>}
     {message&&<p className={styles.feedback} role="status">{message}</p>}

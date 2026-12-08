@@ -420,13 +420,14 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         setbacks: Number(back.setbacks) };
     }
     let distressR1C: SpaceTripV159['distressR1C'];
+    const manifestShipId = t.manifest.shipId;
     if (Object.hasOwn(t, 'distressR1C')) {
       const beacon = t.distressR1C;
       if (!record(beacon) || !exact(beacon, ['version','hullInstanceId','atLeg']) ||
         beacon.version !== 1 || typeof beacon.hullInstanceId !== 'string' ||
         !count(beacon.atLeg, Number(t.legsDone)) ||
         !hullConditionsR1C?.some(entry => entry.hullInstanceId === beacon.hullInstanceId &&
-          entry.shipId === t.manifest.shipId &&
+          entry.shipId === manifestShipId &&
           entry.integrityPercent <= 15)) return invalid;
       distressR1C = {version:1, hullInstanceId:beacon.hullInstanceId,atLeg:Number(beacon.atLeg)};
     }
@@ -850,8 +851,11 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       (docking.portClamp ? 'P' : '-') + (docking.starboardClamp ? 'S' : '-') +
       ', étanchéité ' + (docking.sealUnstable ? 'suspecte' : 'prévue stable') +
       '. Aucun passager déplacé.' : '';
+    const returnLine = result.readout.safeReturnSteps !== undefined
+      ? ' Retour guidé : manœuvre ' + result.readout.safeReturnSteps +
+        ' enregistrée. Le carburant, les avaries et le signal de détresse sont conservés.' : '';
     return {accepted:true,changed:true,state,message:steps[result.readout.phase] +
-      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine + dockingLine,
+      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.' + navLine + dockingLine + returnLine,
       ...(action.command === 'reserve'
         ? {clanMarksAfterRescueR1EB:Number(context.clanMarks) - RESCUE_SORTIE_PRICE_R1EB} : {})};
   }

@@ -4,6 +4,7 @@ import {useId} from "react";
 import type {RescueSortieReadoutR1EB} from "./systems/spaceRescueSortieR1EB";
 import type {SpaceRoutesActionV159} from "./systems/spaceRoutesV159";
 import type {RescueSortieOrderR1EB} from "./systems/spaceRescueSortieR1EB";
+import {RESCUE_DOCKING_MAX_STEPS_R1ED} from "./systems/spaceRescueDockingR1ED";
 import styles from "./SpaceRescueDockingPanelR1ED.module.css";
 
 export default function SpaceRescueDockingPanelR1ED({
@@ -16,21 +17,23 @@ export default function SpaceRescueDockingPanelR1ED({
   const titleId=useId();
   const dock=readout.docking;
   if (!readout.pilot||readout.phase!=='on-station')return null;
+  const controlsDisabled=disabled||!!dock&&dock.steps>=RESCUE_DOCKING_MAX_STEPS_R1ED;
   const act=(command:Exclude<RescueSortieOrderR1EB['kind'],'pilot-steer'|'pilot-throttle'|'dock-align'>)=>
-    send({kind:'rescue-sortie',command});
+    {if(!controlsDisabled)send({kind:'rescue-sortie',command});};
   // Only the two discrete lateral corrections require a direction field.
-  const align=(direction:-1|1)=>send({kind:'rescue-sortie',command:'dock-align',direction});
+  const align=(direction:-1|1)=>
+    {if(!controlsDisabled)send({kind:'rescue-sortie',command:'dock-align',direction});};
   const canWithdraw=!!dock&&['approach','contact'].includes(dock.phase) &&
     !dock.portClamp&&!dock.starboardClamp&&readout.fuelRemaining>=1;
   return <section className={styles.panel} aria-labelledby={titleId}
     data-rescue-docking-r1ed data-docking-phase={dock?.phase??'unstarted'}>
     <p className={styles.eyebrow}>SYS-02 / R1E-D1 / Interconnexion de sas</p>
     <h4 id={titleId}>Approche et étanchéité</h4>
-    <p>L'immobilisation à la balise permet une rencontre tactique entre deux coques.
-      L'arrimage exige une analyse, un alignement, deux pinces et une mise en pression.
-      Le sas ouvert n'est pas encore une scène intérieure traversable.</p>
-    {!dock ? <button type="button" className={styles.primary} disabled={disabled}
-      onClick={()=>act('dock-start')}>Commencer la procédure d'arrimage</button> : <>
+    <p>L&apos;immobilisation à la balise permet une rencontre tactique entre deux coques.
+      L&apos;arrimage exige une analyse, un alignement, deux pinces et une mise en pression.
+      Le sas ouvert n&apos;est pas encore une scène intérieure traversable.</p>
+    {!dock ? <button type="button" className={styles.primary} disabled={controlsDisabled}
+      onClick={()=>act('dock-start')}>Commencer la procédure d&apos;arrimage</button> : <>
       <div className={styles.radar} role="img"
         aria-label={`Séparation ${dock.range} crans. Axe ${dock.lateral}, cible ${dock.targetLateral}. Pinces : port ${dock.portClamp?'fixée':'libre'}, tribord ${dock.starboardClamp?'fixée':'libre'}. État ${dock.phase}.`}>
         <svg viewBox="0 0 480 150" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -58,54 +61,57 @@ export default function SpaceRescueDockingPanelR1ED({
         <div><dt>Pression</dt><dd>{dock.phase==='equalized'||dock.phase==='open'?'Équilibrée':dock.phase==='sealed'?'Isolée':'Non confirmée'}</dd></div>
         <div><dt>Carburant</dt><dd>{readout.fuelRemaining} unités</dd></div>
       </dl>
-      {!dock.scanned&&dock.phase==='survey'&&<button type="button" disabled={disabled}
+      {!dock.scanned&&dock.phase==='survey'&&<button type="button" disabled={controlsDisabled}
         onClick={()=>act('dock-scan')}>Analyser le sas et sa signature</button>}
       {dock.scanned&&dock.sealUnstable&&dock.phase!=='clear'&&<p role="alert">
-        Joint instable détecté. Impossible d'égaliser sans une réparation spécialisée
+        Joint instable détecté. Impossible d&apos;égaliser sans une réparation spécialisée
         (non encore intégrée). Dégage les pinces puis abandonne cet arrimage.</p>}
       {dock.phase==='approach'&&<div className={styles.controls}>
-        <button type="button" disabled={disabled||dock.lateral<=-2}
+        <button type="button" disabled={controlsDisabled||dock.lateral<=-2}
           onClick={()=>align(-1)}>Corriger axe −</button>
-        <button type="button" disabled={disabled||dock.lateral>=2}
+        <button type="button" disabled={controlsDisabled||dock.lateral>=2}
           onClick={()=>align(1)}>Corriger axe +</button>
-        <button type="button" className={styles.primary} disabled={disabled||
+        <button type="button" className={styles.primary} disabled={controlsDisabled||
           dock.lateral!==dock.targetLateral||(dock.range===2&&readout.fuelRemaining<1)}
-          onClick={()=>act('dock-approach')}>Approcher d'un cran</button>
+          onClick={()=>act('dock-approach')}>Approcher d&apos;un cran</button>
       </div>}
-      {dock.phase==='contact'&&!dock.portClamp&&<button type="button" disabled={disabled}
+      {dock.phase==='contact'&&!dock.portClamp&&<button type="button" disabled={controlsDisabled}
         onClick={()=>act('dock-clamp-port')}>Verrouiller pince bâbord</button>}
-      {dock.phase==='contact'&&dock.portClamp&&!dock.starboardClamp&&<button type="button" disabled={disabled}
+      {dock.phase==='contact'&&dock.portClamp&&!dock.starboardClamp&&<button type="button" disabled={controlsDisabled}
         onClick={()=>act('dock-clamp-starboard')}>Verrouiller pince tribord</button>}
       {dock.phase==='clamped'&&<div className={styles.controls}>
-        <button type="button" className={styles.primary} disabled={disabled}
+        <button type="button" className={styles.primary} disabled={controlsDisabled}
           onClick={()=>act('dock-seal')}>Isoler les deux sas</button>
-        <button type="button" disabled={disabled}
+        <button type="button" disabled={controlsDisabled}
           onClick={()=>act('dock-release-starboard')}>Libérer pince tribord</button>
       </div>}
       {dock.phase==='sealed'&&<div className={styles.controls}>
-        <button type="button" className={styles.primary} disabled={disabled||dock.sealUnstable}
+        <button type="button" className={styles.primary} disabled={controlsDisabled||dock.sealUnstable}
           onClick={()=>act('dock-equalize')}>Équilibrer la pression</button>
-        <button type="button" disabled={disabled}
-          onClick={()=>act('dock-unseal')}>Défaire l'isolation</button>
+        <button type="button" disabled={controlsDisabled}
+          onClick={()=>act('dock-unseal')}>Défaire l&apos;isolation</button>
       </div>}
       {dock.phase==='equalized'&&<div className={styles.controls}>
-        <button type="button" className={styles.primary} disabled={disabled}
+        <button type="button" className={styles.primary} disabled={controlsDisabled}
           onClick={()=>act('dock-open')}>Ouvrir les trappes du sas simulé</button>
-        <button type="button" disabled={disabled}
+        <button type="button" disabled={controlsDisabled}
           onClick={()=>act('dock-depressurize')}>Ré-isoler la pression avant séparation</button>
       </div>}
       {dock.phase==='open'&&<>
-        <p role="status">Sas ouverts dans la procédure. Aucune personne ni cargaison n'a franchi
-          une transition d'intérieur. La sortie ne peut pas être conclue dans cet état.</p>
-        <button type="button" disabled={disabled}
+        <p role="status">Sas ouverts dans la procédure. Aucune personne ni cargaison n&apos;a franchi
+          une transition d&apos;intérieur. La sortie ne peut pas être conclue dans cet état.</p>
+        <button type="button" disabled={controlsDisabled}
           onClick={()=>act('dock-close')}>Refermer les trappes du sas</button>
       </>}
       {dock.phase==='contact'&&dock.portClamp&&!dock.starboardClamp&&<button type="button"
-        disabled={disabled} onClick={()=>act('dock-release-port')}>Libérer pince bâbord</button>}
-      {canWithdraw&&<button type="button" className={styles.primary} disabled={disabled}
+        disabled={controlsDisabled} onClick={()=>act('dock-release-port')}>Libérer pince bâbord</button>}
+      {canWithdraw&&<button type="button" className={styles.primary} disabled={controlsDisabled}
         onClick={()=>act('dock-withdraw')}>Reculer le cotre et dégager le couloir (−1 carburant)</button>}
       {dock.phase==='clear'&&<p role="status">Sas fermé, pinces libérées et séparation enregistrée.
-        Le pilote peut rappeler le cotre. Aucune extraction n'a encore été accomplie.</p>}
+        Le pilote peut rappeler le cotre. Aucune extraction n&apos;a encore été accomplie.</p>}
+      {dock.steps>=RESCUE_DOCKING_MAX_STEPS_R1ED&&dock.phase!=='clear'&&<p role="status">
+        Les manœuvres libres du sas sont épuisées. Poursuis le dégagement avec le retour guidé.
+      </p>}
     </>}
     <p className={styles.note}>Phase procédurale originale. La position et la pression sont des
       paramètres tactiques bornés ; un niveau intérieur 2,5D, la dépressurisation

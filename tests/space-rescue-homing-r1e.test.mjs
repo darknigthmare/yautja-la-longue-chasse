@@ -96,8 +96,11 @@ test('SYS-02 R1E-A: a clan answer requires a three-person roster proof; it does 
   assert.equal(read(updated).phase,'acknowledged');
   assert.deepEqual(read(updated).proof,proof);
   assert.equal(updated.distressLogR1C[0].status,'relay-acknowledged');
-  assert.equal(saves.parseSaveImport(saves.exportSave({...owned,spaceRoutesV159:updated})).failure,
-    'invalid-save','a radio proof cannot create three unearned clan recruits on import');
+  const missingRoster={...owned,spaceRoutesV159:updated};
+  assert.throws(()=>saves.exportSave(missingRoster),
+    'a radio proof cannot export three unearned clan recruits');
+  assert.equal(saves.parseSaveImport(JSON.stringify(missingRoster)).failure,
+    'invalid-save','import also rejects three unearned clan recruits');
   assert.deepEqual(updated.arrivals,[]);
   assert.equal(updated.trip.manifest.shipId,ship.shipId);
   assert.equal(routes.actSpaceRoutesV159(updated,send('request-clan'),

@@ -9,6 +9,9 @@ import {
   type SpacePersonalShipV159, type SpaceRouteTypeV159, type SpaceRoutesActionV159, type SpaceRoutesContextV159,
   type SpaceRoutesStateV159,
 } from "./spaceRoutesV159";
+import { inspectRescueHomingR1E } from "./spaceRescueHomingR1E";
+import { actRescueSortieR1EB, inspectRescueSortieR1EB } from "./spaceRescueSortieR1EB";
+import { nextRescueSafeReturnR1E } from "./spaceRescueSafeReturnR1E";
 
 /**
  * Ship contacts on a space route (V1) — boarding belongs to space exploration.
@@ -220,6 +223,58 @@ export function spaceTravelAdvanceBlockedV1(
   const contact = pendingSpaceTravelContactV1(rawRoutes, ship);
   // A hostile that has made contact cannot be erased by turning around before defending.
   return contact?.stance === "hostile" ? fill(D.text.blocked, { ship: contact.shipName }) : null;
+}
+
+/**
+ * A rescue reservation must not create a circular lock with an unresolved
+ * boarding: its settlement advances the personal route, which a live sortie
+ * correctly forbids. Replay the real SOS/radio/sortie journal: a cutter at its
+ * hangar may cancel, and an already-launched cutter may take only the next
+ * deterministic safe-return step. Neither exception settles a report, boards
+ * passengers or moves the hunter's vessel.
+ */
+export function spaceRescueContactBlockedV1(
+  rawRoutes: unknown,
+  action: SpaceRoutesActionV159,
+  context: Pick<SpaceRoutesContextV159, "ownerCreatedAt" | "ship"> & {
+    unsettledBoarding?: boolean;
+    unsettledIncident?: boolean;
+  },
+): string | null {
+  if (action.kind !== "rescue-sortie") return null;
+  const state = inspectSpaceRoutesV159(rawRoutes, context.ownerCreatedAt).state;
+  const trip = state?.trip;
+  // An incident can temporarily hide the contact prompt on this same leg.
+  // Respect that already-drawn hostile before reserving or launching a cutter.
+  const contact = trip && !trip.returnV1 && !context.ship.docked
+    ? drawSpaceTravelContactV1(context.ownerCreatedAt, trip.tripId, trip.routeId) : null;
+  const hostile = contact?.stance === "hostile" && trip?.legsDone === contact.atLeg;
+  if (!hostile && !context.unsettledBoarding && !context.unsettledIncident) return null;
+
+  if (state && trip && (action.command === "recall" || action.command === "safe-return-step")) {
+    const signal = state.distressLogR1C?.find(entry => entry.tripId === trip.tripId);
+    const radio = state.rescueHomingLogR1E?.find(entry => entry.tripId === trip.tripId);
+    const sortie = state.rescueSortieLogR1EB?.find(entry => entry.tripId === trip.tripId);
+    const acknowledgement = radio
+      ? inspectRescueHomingR1E(radio, context.ownerCreatedAt).readout : null;
+    if (signal && sortie && acknowledgement?.phase === "acknowledged" && acknowledgement.proof) {
+      const origin = {
+        ownerCreatedAt: context.ownerCreatedAt, tripId: signal.tripId,
+        routeId: signal.routeId, hullInstanceId: signal.hullInstanceId,
+        atLeg: signal.atLeg, sourceSystemId: signal.originSystemId,
+      };
+      const readout = inspectRescueSortieR1EB(sortie, origin, acknowledgement.proof).readout;
+      if (action.command === "recall" && readout?.phase === "prepared" && readout.legsFromBase === 0 &&
+          (!readout.pilot || readout.pilot.throttle === 0) && !readout.docking) return null;
+      if (action.command === "safe-return-step" && readout && nextRescueSafeReturnR1E(readout) &&
+          actRescueSortieR1EB(sortie, origin, acknowledgement.proof, {kind:"safe-return-step"})) return null;
+    }
+  }
+  if (context.unsettledBoarding)
+    return "Un résultat d’abordage reste à enregistrer : consignez-le avant de réserver ou déployer un cotre. Un cotre déjà réservé peut seulement annuler son départ ou suivre le retour guidé, sans déplacer votre vaisseau.";
+  if (context.unsettledIncident)
+    return "Rapport du combat spatial non encore enregistré : consignez-le avant de réserver ou déployer un cotre. Un cotre déjà réservé peut seulement annuler son départ ou suivre le retour guidé, sans déplacer votre vaisseau.";
+  return contact ? fill(D.text.blocked, { ship: contact.shipName }) : null;
 }
 
 /**

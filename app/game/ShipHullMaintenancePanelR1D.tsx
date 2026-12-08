@@ -44,7 +44,7 @@ export default function ShipHullMaintenancePanelR1D({
     data-hull-service-eligible={safe} aria-label="Atelier de coque au hangar du Clan Ship">
     <div className={styles.top}>
       <span className={styles.eyebrow}>CLAN SHIP / HANGAR / SERVICE DE COQUE</span>
-      <h3>Atelier de réparation d'urgence</h3>
+      <h3>Atelier de réparation d&apos;urgence</h3>
       <p>La coque et son casier de pièces restent liés au vaisseau acquis. Pas de soin automatique ni de propriété offerte.</p>
     </div>
     {!safe && <p role="status">Rejoignez réellement le hangar avec votre vaisseau personnel acquis et une route terminée.</p>}
@@ -71,7 +71,7 @@ export default function ShipHullMaintenancePanelR1D({
       )}
       {condition && condition.diagnosed && condition.integrityPercent>0 && condition.integrityPercent<100 && stock>0 && (
         <button type="button" disabled={locked} onClick={()=>order({kind:'install-kit'})}>
-          Installer un kit · jusqu'à +{SPACE_HULL_KIT_GAIN_R1D} points
+          Installer un kit · jusqu&apos;à +{SPACE_HULL_KIT_GAIN_R1D} points
         </button>
       )}
     </div>

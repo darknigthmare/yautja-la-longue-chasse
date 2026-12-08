@@ -67,9 +67,10 @@ export function inspectRescueCrewProofR1E(raw:unknown,ownerCreatedAt:string):Res
   if(!object(raw)||!exact(raw,['ownerCreatedAt','rosterRevision','crewIds','postIds'])||
     raw.ownerCreatedAt!==ownerCreatedAt||!whole(raw.rosterRevision,1_000_000_000)||
     raw.rosterRevision===0||!Array.isArray(raw.crewIds)||!Array.isArray(raw.postIds)||
-    raw.crewIds.length!==3||raw.postIds.length!==3||
-    !RESCUE_CLAN_CREW_R1E.every((crew,i)=>raw.crewIds[i]===crew)||
-    !RESCUE_CLAN_POSTS_R1E.every((post,i)=>raw.postIds[i]===post))return null;
+    raw.crewIds.length!==3||raw.postIds.length!==3)return null;
+  const crewIds=raw.crewIds,postIds=raw.postIds;
+  if(!RESCUE_CLAN_CREW_R1E.every((crew,i)=>crewIds[i]===crew)||
+    !RESCUE_CLAN_POSTS_R1E.every((post,i)=>postIds[i]===post))return null;
   return {ownerCreatedAt,rosterRevision:Number(raw.rosterRevision),
     crewIds:[...RESCUE_CLAN_CREW_R1E],postIds:[...RESCUE_CLAN_POSTS_R1E]};
 }

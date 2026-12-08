@@ -124,8 +124,11 @@ test('R1E-C1 collision damages only rescue cutter and survives re-import/replay'
   const copy=structuredClone(s);
   assert.deepEqual(info(copy),info(s));
   assert.equal(routes.inspectSpaceRoutesV159(copy,owner).status,'valid');
-  assert.equal(saves.parseSaveImport(saves.exportSave({...owned,spaceRoutesV159:s})).failure,
-    'invalid-save','source campaign cannot forge missing historical clan recruits');
+  const missingRoster={...owned,spaceRoutesV159:s};
+  assert.throws(()=>saves.exportSave(missingRoster),
+    'source campaign cannot export forged historical clan recruits');
+  assert.equal(saves.parseSaveImport(JSON.stringify(missingRoster)).failure,
+    'invalid-save','import also rejects missing historical clan recruits');
 });
 
 test('R1E-C1 overburn at 2 throttle must fail without fuel loss or hidden movement',()=>{

@@ -14,8 +14,10 @@ on:
       - "app/game/systems/spaceRescueSortieR1EB.ts"
       - "app/game/systems/spaceRescuePilotR1EC.ts"
       - "app/game/systems/spaceRescueDockingR1ED.ts"
+      - "app/game/systems/spaceRescueSafeReturnR1E.ts"
       - "app/game/SpaceRescueSortiePanelR1EB.tsx"
       - "app/game/SpaceRescuePilotPanelR1EC.tsx"
+      - "app/game/SpaceRescueSafeReturnPanelR1E.tsx"
       - "app/game/SpaceRescuePilotPanelR1EC.module.css"
       - "app/game/SpaceRescueDockingPanelR1ED.tsx"
       - "app/game/SpaceRescueDockingPanelR1ED.module.css"
@@ -40,10 +42,16 @@ on:
       - "tests/space-rescue-sortie-r1eb.test.mjs"
       - "tests/space-rescue-pilot-r1ec.test.mjs"
       - "tests/space-rescue-docking-r1ed.test.mjs"
+      - "tests/space-rescue-safe-return-r1e.test.mjs"
+      - "tests/space-rescue-contact-lock-r1e.test.mjs"
       - "tests/clan-ship-space-battle-v1.test.mjs"
       - "tests/space-routes-v159.test.mjs"
       - "tests/space-travel-boarding-v1.test.mjs"
       - "tests/space-route-incident-battle-v1.test.mjs"
+      - ".openai/hosting.json"
+      - "build/sites-vite-plugin.ts"
+      - "content/the-pit/les-masques-brises/art-index.v1.json"
+      - "content/the-pit/les-masques-brises/extension.v1.json"
       - ".github/workflows/sys02-route-return.yml"
   workflow_dispatch:
 
@@ -61,6 +69,7 @@ jobs:
     env:
       ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
       NEXT_TELEMETRY_DISABLED: "1"
+      NODE_OPTIONS: "--max-old-space-size=6144"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -75,8 +84,21 @@ jobs:
             /app/
             /tests/
             /scripts/
+            /types/
             /data/
+            /.openai/hosting.json
+            /build/sites-vite-plugin.ts
+            /content/the-pit/les-masques-brises/art-index.v1.json
+            /content/the-pit/les-masques-brises/extension.v1.json
             /public/game/dialogues/
+            /public/game/assets/v14/hunter-kit/manifest.json
+            /public/game/assets/v15/trophies/manifest.json
+            /public/game/assets/v16/franchise-trophies/manifest.json
+            /public/game/assets/v17/enemy-trophies/manifest.json
+            /public/game/assets/v18/enemy-trophy-gameplay/manifest.json
+            /public/game/assets/v28/sprite-review/manifest.json
+            /public/game/clan-ship/props/manifest.json
+            /public/game/companions/actors-v1/manifest.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: "22"
@@ -101,6 +123,10 @@ jobs:
           tests/space-rescue-sortie-r1eb.test.mjs
           tests/space-rescue-pilot-r1ec.test.mjs
           tests/space-rescue-docking-r1ed.test.mjs
+          tests/space-rescue-safe-return-r1e.test.mjs
+          tests/space-rescue-contact-lock-r1e.test.mjs
+      - name: Generate Next.js route types
+        run: node node_modules/next/dist/bin/next typegen
       - name: TypeScript project contract
         run: node node_modules/typescript/bin/tsc --noEmit
       - name: Lint updated runtime and route interface
@@ -116,6 +142,7 @@ jobs:
           app/game/systems/spaceRescueSortieR1EB.ts
           app/game/systems/spaceRescuePilotR1EC.ts
           app/game/systems/spaceRescueDockingR1ED.ts
+          app/game/systems/spaceRescueSafeReturnR1E.ts
           app/game/systems/spaceRouteIncidentBattleV1.ts
           app/game/systems/clanShipSpaceBattleV1.ts
           app/game/SpaceRoutesPanelV159.tsx
@@ -124,6 +151,7 @@ jobs:
           app/game/SpaceRescueSortiePanelR1EB.tsx
           app/game/SpaceRescuePilotPanelR1EC.tsx
           app/game/SpaceRescueDockingPanelR1ED.tsx
+          app/game/SpaceRescueSafeReturnPanelR1E.tsx
           app/game/save.ts
           app/game/ClanShipHub.tsx
           app/game/SpaceRouteIncidentBattleHandoffV1.tsx

@@ -132,7 +132,7 @@ import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, sp
   spaceHullForPersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { actSpaceHullDockServiceR1D, type SpaceHullDockActionR1D } from './systems/spaceHullDockServiceR1D';
 import { spaceRescueCrewProofR1E } from './systems/spaceRescueCrewProofR1E';
-import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
+import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, spaceRescueContactBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
 import { pendingSpaceRouteIncidentPilotV1, resolveSpaceRouteIncidentBattleV1, spaceRouteIncidentChooseBlockedV1, type SpaceRouteIncidentBattleReportV1, type SpaceRouteIncidentPilotV1 as SpaceRouteIncidentPilotStateV1 } from './systems/spaceRouteIncidentBattleV1';
@@ -3004,16 +3004,20 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     // either sailing forward or starting a return; do not erase its real result.
     const unsettledContact = spaceTravelBoardingV1 && !spaceTravelBoardingV1.fighting &&
       spaceTravelBoardingV1.result && current.spaceRoutesV159?.trip?.tripId === spaceTravelBoardingV1.contact.tripId;
-    const rescueMovementR1EB = action.kind === 'rescue-sortie' && action.command !== 'reserve';
-    if (unsettledContact && (action.kind === 'advance' || action.kind === 'begin-return' || rescueMovementR1EB)) {
+    if (unsettledContact && (action.kind === 'advance' || action.kind === 'begin-return')) {
       return refused('Un résultat d’abordage reste à enregistrer : confirmez ce rapport avant de déplacer un vaisseau.');
     }
-    const blockedRescueR1EB = rescueMovementR1EB
-      ? spaceTravelAdvanceBlockedV1(current.spaceRoutesV159, {kind:'advance'}, spacePersonalShipV159(current)) : null;
+    // Reserve is guarded too: otherwise a prepared cutter prevents settlement
+    // of the hostile contact that in turn prevents cancelling that same cutter.
+    // Only journal-proved cancellation or the cutter's safe return can break
+    // that old lock; neither advances the hunter or erases a combat report.
+    const blockedRescueR1EB = spaceRescueContactBlockedV1(current.spaceRoutesV159, action, {
+      ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current),
+      unsettledBoarding: !!unsettledContact,
+      unsettledIncident: !!(spaceRouteIncidentBattleV1 && !spaceRouteIncidentBattleV1.fighting &&
+        spaceRouteIncidentBattleV1.report && current.spaceRoutesV159?.trip?.tripId === spaceRouteIncidentBattleV1.pilot.tripId),
+    });
     if (blockedRescueR1EB) return refused(blockedRescueR1EB);
-    if (rescueMovementR1EB && spaceRouteIncidentBattleV1 && !spaceRouteIncidentBattleV1.fighting &&
-      spaceRouteIncidentBattleV1.report && current.spaceRoutesV159?.trip?.tripId === spaceRouteIncidentBattleV1.pilot.tripId)
-      return refused('Rapport du combat spatial non encore enregistré : le cotre ne peut pas avancer.');
     // A ship that has boarded the hunter's vessel holds the route until the boarding is fought.
     const boarded = spaceTravelAdvanceBlockedV1(current.spaceRoutesV159, action, spacePersonalShipV159(current));
     if (boarded) return refused(boarded);

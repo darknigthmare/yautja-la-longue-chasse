@@ -54,10 +54,10 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
       <p className={styles.eyebrow}>SYS-02 / URGENCE / BALISE DE COQUE</p>
       <h3 id={titleId}>Console de triangulation</h3>
       <p>Les capteurs reconstituent le cap et la fréquence du signal.
-        Verrouille les deux, puis transmets-le. Une réponse radio ne signifie pas qu'un secours est arrivé.</p>
+        Verrouille les deux, puis transmets-le. Une réponse radio ne signifie pas qu&apos;un secours est arrivé.</p>
     </header>
     <div className={styles.display} role="img"
-      aria-label={\`Signal direction \${r.bearing}, fréquence \${r.band}, qualité \${r.quality} %, statut \${r.phase}\`}>
+      aria-label={`Signal direction ${r.bearing}, fréquence ${r.band}, qualité ${r.quality} %, statut ${r.phase}`}>
       <svg viewBox="0 0 320 144" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <defs>
           <linearGradient id="rescueRadarSweepR1E" x1="0" y1="0" x2="1" y2="1">
@@ -69,13 +69,13 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
         <path d="M10 116H310 M160 12V138 M45 45H275" fill="none" stroke="#286451" strokeWidth="1"/>
         <path d="M25 117 A135 135 0 0 1 295 117 M67 117 A93 93 0 0 1 253 117 M110 117 A50 50 0 0 1 210 117"
           fill="none" stroke="#417b65" strokeWidth="1" strokeDasharray="3 4"/>
-        <path d={\`M160 116 L\${beamX.toFixed(2)} \${beamY.toFixed(2)} L160 116\`}
+        <path d={`M160 116 L${beamX.toFixed(2)} ${beamY.toFixed(2)} L160 116`}
           fill="url(#rescueRadarSweepR1E)" stroke="#a9e3ad" strokeWidth="2"/>
         <circle cx="160" cy="116" r="6" fill="#ade7c4" />
         <path d="M153 124 L167 124" stroke="#d7f0dc" strokeWidth="1.5"/>
         {r.phase!=='search'&&<>
           <circle cx={beamX} cy={beamY} r="7" stroke="#eac982" strokeWidth="2" fill="#8b6a36"/>
-          <path d={\`M\${beamX-11} \${beamY} H\${beamX+11} M\${beamX} \${beamY-11} V\${beamY+11}\`} stroke="#ffe8b1"/>
+          <path d={`M${beamX-11} ${beamY} H${beamX+11} M${beamX} ${beamY-11} V${beamY+11}`} stroke="#ffe8b1"/>
         </>}
         <text x="12" y="16" fill="#a0d4b8" fontSize="10" fontFamily="monospace">
           CH/RESCUE-R1E {r.phase==='acknowledged'?'RX-CONFIRM':'TX-UNCONFIRMED'}
@@ -103,7 +103,7 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
         <button type="button" disabled={!canAct||r.band===2}
           onClick={()=>issue({kind:'rescue-homing',command:'band',direction:1})}>Bande +</button>
         <button type="button" className={styles.primary} disabled={!canAct}
-          onClick={()=>issue({kind:'rescue-homing',command:'scan'})}>Balayer / mesurer l'écho</button>
+          onClick={()=>issue({kind:'rescue-homing',command:'scan'})}>Balayer / mesurer l&apos;écho</button>
       </div>
       <p className={styles.help}>Flèches : cap et bande · Espace : balayage.
         Corrige les paramètres puis relance un écho. Le signal est dérivé de cette route, sans tirage aléatoire après sauvegarde.</p>
@@ -113,7 +113,7 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
       Retransmettre la balise verrouillée
     </button>}
     {r.phase==='transmitted'&&<>
-      <p role="status">Signal directionnel transmis. Aucune intervention ou navette n'est encore confirmée.</p>
+      <p role="status">Signal directionnel transmis. Aucune intervention ou navette n&apos;est encore confirmée.</p>
       <button type="button" className={styles.primary} disabled={!askReady||!canAct}
         onClick={()=>issue({kind:'rescue-homing',command:'request-clan'})}>
         Demander confirmation aux trois postes du clan
@@ -129,7 +129,7 @@ export default function SpaceRescueHomingPanelR1E({origin,record,crewReady,disab
       </button>}
     {r.phase==='acknowledged'&&<p role="status">
       <strong>Réponse RADIO confirmée.</strong> Le personnel du clan a reconnu le signal.
-      La navette, l'arrimage, l'évacuation et le remorquage restent des opérations distinctes
+      La navette, l&apos;arrimage, l&apos;évacuation et le remorquage restent des opérations distinctes
       et ne sont pas déclarés accomplis par cet accusé.</p>}
     {message&&<p className={styles.feedback} role="status">{message}</p>}
     <p className={styles.help}>Épreuve de transmission originale du jeu. Rendu de diagnostic vectoriel temporaire,

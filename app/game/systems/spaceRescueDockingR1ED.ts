@@ -5,6 +5,7 @@
  * Origin fields are the existing SOS/route/craft identity, never UI-passed.
  */
 export const RESCUE_DOCKING_R1ED_VERSION = 1 as const;
+export const RESCUE_DOCKING_MAX_STEPS_R1ED = 32;
 export type RescueDockingPhaseR1ED =
   | 'survey' | 'approach' | 'contact' | 'clamped' | 'sealed'
   | 'equalized' | 'open' | 'clear';
@@ -53,8 +54,12 @@ export function stepRescueDockingR1ED(
   before:RescueDockingReadoutR1ED,
   action:RescueDockingOrderR1ED,
   fuelRemaining:number,
+  /** Keeps all physical checks; only the sortie's reserved return budget differs. */
+  safetyReturnStep = false,
 ):RescueDockingStepR1ED|null {
-  if(before.version!==1 || before.steps>=32 || before.phase==='clear')return null;
+  if(before.version!==1 ||
+    (!safetyReturnStep && before.steps>=RESCUE_DOCKING_MAX_STEPS_R1ED) ||
+    before.phase==='clear')return null;
   const next={...before,steps:before.steps+1};
   let spent:0|1=0;
   if(action.kind==='dock-scan'){

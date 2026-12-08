@@ -1,0 +1,32 @@
+"use client";
+
+import {useId} from 'react';
+import type {RescueSortieReadoutR1EB} from './systems/spaceRescueSortieR1EB';
+import {nextRescueSafeReturnR1E} from './systems/spaceRescueSafeReturnR1E';
+import type {SpaceRoutesActionV159} from './systems/spaceRoutesV159';
+import styles from './SpaceRescueSortiePanelR1EB.module.css';
+
+export default function SpaceRescueSafeReturnPanelR1E({
+  readout, disabled, send,
+}: {
+  readout: RescueSortieReadoutR1EB;
+  disabled: boolean;
+  send: (action: SpaceRoutesActionV159) => void;
+}) {
+  const titleId = useId();
+  const next = nextRescueSafeReturnR1E(readout);
+  if (!next) return null;
+  const returning = readout.safeReturnSteps !== undefined;
+  return <section aria-labelledby={titleId} data-rescue-safe-return-r1e
+    data-return-steps={readout.safeReturnSteps ?? 0}>
+    <h4 id={titleId}>{returning ? 'Retour guidé engagé' : 'Retour guidé au hangar'}</h4>
+    <p>{returning
+      ? 'Poursuis les manœuvres indiquées. Le sas doit être dégagé avant le trajet de retour.'
+      : 'Engager cette procédure met fin aux opérations sur le signal. L’équipage guide le dégagement du sas et le retour, une manœuvre à la fois.'}</p>
+    <p>Le cotre utilise le carburant restant et conserve ses avaries. Le retour ne transfère aucun survivant.</p>
+    <button type="button" className={styles.primary} disabled={disabled}
+      onClick={() => {if (!disabled) send({kind:'rescue-sortie', command:'safe-return-step'});}}>
+      {returning ? next.label : `Engager le retour : ${next.label.toLocaleLowerCase('fr-FR')}`}
+    </button>
+  </section>;
+}

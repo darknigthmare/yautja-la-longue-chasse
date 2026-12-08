@@ -17,10 +17,15 @@ import {
   initialRescueDockingR1ED, stepRescueDockingR1ED,
   type RescueDockingOrderR1ED, type RescueDockingReadoutR1ED,
 } from './spaceRescueDockingR1ED';
+import {nextRescueSafeReturnR1E} from './spaceRescueSafeReturnR1E';
 
 export const RESCUE_SORTIE_R1EB_VERSION = 1 as const;
 export const RESCUE_SORTIE_PRICE_R1EB = 180 as const;
 export const RESCUE_SORTIE_MAX_ORDERS_R1EB = 96;
+/** Separate reserve: old full journals remain readable and can still fly home. */
+export const RESCUE_SORTIE_RETURN_STEPS_R1EB = 32;
+export const RESCUE_SORTIE_MAX_REPLAY_ORDERS_R1EB =
+  RESCUE_SORTIE_MAX_ORDERS_R1EB + RESCUE_SORTIE_RETURN_STEPS_R1EB;
 export const RESCUE_CUTTER_R1EB = Object.freeze({
   modelId: 'original-clan-rescue-cutter-r1eb',
   name: 'Cotre de secours du clan (prototype original)',
@@ -35,6 +40,7 @@ export interface RescueSortieOriginR1EB extends RescueHomingOriginR1E {
 export type RescueSortieOrderR1EB =
   | { kind: 'reserve'; proof: RescueCrewProofR1E }
   | { kind: 'launch' | 'fly-leg' | 'recall' | 'home-leg' }
+  | { kind: 'safe-return-step' }
   | RescuePilotCommandR1EC
   | RescueDockingOrderR1ED;
 export interface RescueSortieRecordR1EB extends RescueSortieOriginR1EB {
@@ -58,6 +64,8 @@ export interface RescueSortieReadoutR1EB {
   pilot?: RescuePilotReadoutR1EC;
   /** R1E-D1: 2D contact/airlock procedural state, NOT a passenger manifest. */
   docking?: RescueDockingReadoutR1ED;
+  /** Derived from the journal. Once present, only the return procedure is allowed. */
+  safeReturnSteps?: number;
 }
 
 const object = (x: unknown): x is Record<string, unknown> =>
@@ -86,12 +94,24 @@ function validOrigin(origin: RescueSortieOriginR1EB): boolean {
 }
 const isDockingOrder = (command:RescueSortieOrderR1EB):command is RescueDockingOrderR1ED =>
   command.kind.startsWith('dock-');
+const isPilotOrder = (command:RescueSortieOrderR1EB):command is RescuePilotCommandR1EC =>
+  command.kind.startsWith('pilot-');
 function step(
   origin: RescueSortieOriginR1EB,
   ack: RescueCrewProofR1E,
   before: RescueSortieReadoutR1EB | null,
   command: RescueSortieOrderR1EB,
+  safetyReturnStep = false,
 ): RescueSortieReadoutR1EB | null {
+  if (command.kind === 'safe-return-step') {
+    if (!before || safetyReturnStep ||
+      (before.safeReturnSteps ?? 0) >= RESCUE_SORTIE_RETURN_STEPS_R1EB) return null;
+    const planned = nextRescueSafeReturnR1E(before);
+    if (!planned) return null;
+    const returned = step(origin, ack, before, planned.command, true);
+    return returned ? {...returned, safeReturnSteps:(before.safeReturnSteps ?? 0) + 1} : null;
+  }
+  if (before?.safeReturnSteps !== undefined && !safetyReturnStep) return null;
   if (command.kind === 'reserve') {
     if (before) return null;
     const proof = inspectRescueCrewProofR1E(command.proof, origin.ownerCreatedAt);
@@ -104,7 +124,8 @@ function step(
       ordersUsed: 1, proof,
     };
   }
-  if (!before || before.ordersUsed >= RESCUE_SORTIE_MAX_ORDERS_R1EB) return null;
+  if (!before || before.ordersUsed >= (safetyReturnStep
+    ? RESCUE_SORTIE_MAX_REPLAY_ORDERS_R1EB : RESCUE_SORTIE_MAX_ORDERS_R1EB)) return null;
   const next = { ...before, ordersUsed: before.ordersUsed + 1 };
   if (command.kind === 'configure-pilot') {
     if (before.phase !== 'prepared' || before.pilot || before.legsFromBase !== 0) return null;
@@ -137,15 +158,15 @@ function step(
     next.docking = initialRescueDockingR1ED(origin);
   } else if (isDockingOrder(command)) {
     if (before.phase !== 'on-station' || !before.docking) return null;
-    const updated = stepRescueDockingR1ED(before.docking,command,before.fuelRemaining);
+    const updated = stepRescueDockingR1ED(before.docking,command,before.fuelRemaining,safetyReturnStep);
     if (!updated) return null;
     next.docking = updated.docking;
     next.fuelRemaining -= updated.fuelSpent;
-  } else if (before.pilot) {
+  } else if (before.pilot && isPilotOrder(command)) {
     const moved = stepRescuePilotR1EC(before.pilot, {
       phase:before.phase, legsFromBase:before.legsFromBase,
       legsRequired:before.legsRequired,fuelRemaining:before.fuelRemaining,
-    },command);
+    },command,safetyReturnStep);
     if (!moved) return null;
     next.phase = moved.phase;
     next.pilot = moved.pilot;
@@ -165,7 +186,7 @@ function parseOrder(raw: unknown, owner: string): RescueSortieOrderR1EB | null {
       ? {kind:raw.kind,direction:raw.direction} : null;
   }
   return exact(raw, ['kind']) && [
-    'launch','fly-leg','recall','home-leg','configure-pilot',
+    'launch','fly-leg','recall','home-leg','configure-pilot','safe-return-step',
     'pilot-scan','pilot-burn','pilot-hold','pilot-dock',
     'dock-start','dock-scan','dock-approach','dock-clamp-port',
     'dock-clamp-starboard','dock-seal','dock-equalize','dock-open',
@@ -173,7 +194,7 @@ function parseOrder(raw: unknown, owner: string): RescueSortieOrderR1EB | null {
     'dock-release-port','dock-withdraw',
   ].includes(raw.kind)
     ? { kind: raw.kind as
-      'launch' | 'fly-leg' | 'recall' | 'home-leg' | 'configure-pilot' |
+      'launch' | 'fly-leg' | 'recall' | 'home-leg' | 'configure-pilot' | 'safe-return-step' |
       'pilot-scan' | 'pilot-burn' | 'pilot-hold' | 'pilot-dock' |
       'dock-start' | 'dock-scan' | 'dock-approach' | 'dock-clamp-port' |
       'dock-clamp-starboard' | 'dock-seal' | 'dock-equalize' | 'dock-open' |
@@ -198,7 +219,7 @@ export function inspectRescueSortieR1EB(
     raw.craftInstanceId !== rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId) ||
     raw.feeMarks !== RESCUE_SORTIE_PRICE_R1EB ||
     !Array.isArray(raw.orders) || raw.orders.length === 0 ||
-    raw.orders.length > RESCUE_SORTIE_MAX_ORDERS_R1EB) return invalid;
+    raw.orders.length > RESCUE_SORTIE_MAX_REPLAY_ORDERS_R1EB) return invalid;
   const orders: RescueSortieOrderR1EB[] = [];
   let readout: RescueSortieReadoutR1EB | null = null;
   for (const rawOrder of raw.orders) {
@@ -232,7 +253,7 @@ export function actRescueSortieR1EB(
     ...origin, version: 1, missionId: rescueSortieMissionIdR1EB(origin.tripId),
     craftInstanceId: rescueSortieCraftInstanceR1EB(origin.ownerCreatedAt, origin.tripId),
     feeMarks: RESCUE_SORTIE_PRICE_R1EB,
-    orders: [...(inspected?.record.orders ?? []), normalized],
+    orders: [...(inspected?.record?.orders ?? []), normalized],
   };
   return { record, readout: next };
 }

@@ -7,6 +7,7 @@
  * R1E-B owns the craft/fee/fuel/mission; this controls only its steering.
  */
 export const RESCUE_PILOT_R1EC_VERSION = 1 as const;
+export const RESCUE_PILOT_MAX_TICKS_R1EC = 80;
 export type RescuePilotAxisR1EC = -2 | -1 | 0 | 1 | 2;
 export type RescuePilotThrottleR1EC = 0 | 1 | 2;
 export type RescuePilotHazardR1EC = 'debris' | 'ion' | 'wreck-fragments';
@@ -65,12 +66,14 @@ export function stepRescuePilotR1EC(
   state:RescuePilotReadoutR1EC,
   input:RescuePilotStepInputR1EC,
   command:RescuePilotCommandR1EC,
+  /** Only the sortie's replayed, bounded return procedure may use its reserve. */
+  safetyReturnStep = false,
 ):RescuePilotStepOutputR1EC|null {
   if (state.version!==1 || input.legsRequired<1 || input.legsFromBase<0 ||
     input.legsFromBase>input.legsRequired || input.fuelRemaining<0 ||
     input.phase==='closed-no-extraction' || input.phase==='prepared')return null;
   const next={...state,tacticalTicks:state.tacticalTicks+1};
-  if(next.tacticalTicks>80)return null;
+  if(!safetyReturnStep && next.tacticalTicks>RESCUE_PILOT_MAX_TICKS_R1EC)return null;
   const moving=input.phase==='outbound'||input.phase==='inbound';
   if(command.kind==='pilot-scan'){
     if(!moving||state.scanned)return null;

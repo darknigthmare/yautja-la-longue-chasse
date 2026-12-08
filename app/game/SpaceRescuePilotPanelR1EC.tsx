@@ -3,6 +3,7 @@
 import {useId,type KeyboardEvent} from "react";
 import type {RescueSortieReadoutR1EB} from "./systems/spaceRescueSortieR1EB";
 import type {SpaceRoutesActionV159} from "./systems/spaceRoutesV159";
+import {RESCUE_PILOT_MAX_TICKS_R1EC} from "./systems/spaceRescuePilotR1EC";
 import styles from "./SpaceRescuePilotPanelR1EC.module.css";
 
 /**
@@ -20,6 +21,7 @@ export default function SpaceRescuePilotPanelR1EC({
   const titleId=useId();
   const pilot=readout.pilot;
   if(!pilot)return null;
+  const controlsDisabled = disabled || pilot.tacticalTicks >= RESCUE_PILOT_MAX_TICKS_R1EC;
   const moving=readout.phase==='outbound'||readout.phase==='inbound';
   const position=readout.legsFromBase;
   const total=readout.legsRequired;
@@ -32,9 +34,9 @@ export default function SpaceRescuePilotPanelR1EC({
     pilot.lateral===0 && pilot.throttle===0;
   const canDock=readout.phase==='inbound' && position===0 &&
     pilot.lateral===0 && pilot.throttle===0;
-  const issue=(action:SpaceRoutesActionV159)=>{if(!disabled)send(action);};
+  const issue=(action:SpaceRoutesActionV159)=>{if(!controlsDisabled)send(action);};
   const key=(e:KeyboardEvent<HTMLElement>)=>{
-    if(e.repeat||disabled||!moving||e.target!==e.currentTarget)return;
+    if(e.repeat||controlsDisabled||!moving||e.target!==e.currentTarget)return;
     const codes:Record<string,SpaceRoutesActionV159>={
       ArrowUp:{kind:'rescue-sortie',command:'pilot-steer',direction:1},
       ArrowDown:{kind:'rescue-sortie',command:'pilot-steer',direction:-1},
@@ -101,26 +103,26 @@ export default function SpaceRescuePilotPanelR1EC({
       <p><small>Impacts</small><strong>{pilot.impacts}</strong></p>
     </div>
     {moving&&<div className={styles.controls}>
-      <button type="button" disabled={disabled||pilot.lateral>=2}
+      <button type="button" disabled={controlsDisabled||pilot.lateral>=2}
         onClick={()=>issue({kind:'rescue-sortie',command:'pilot-steer',direction:1})}>Voie +</button>
-      <button type="button" disabled={disabled||pilot.lateral<=-2}
+      <button type="button" disabled={controlsDisabled||pilot.lateral<=-2}
         onClick={()=>issue({kind:'rescue-sortie',command:'pilot-steer',direction:-1})}>Voie −</button>
-      <button type="button" disabled={disabled||pilot.throttle>=2}
+      <button type="button" disabled={controlsDisabled||pilot.throttle>=2}
         onClick={()=>issue({kind:'rescue-sortie',command:'pilot-throttle',direction:1})}>Poussée +</button>
-      <button type="button" disabled={disabled||pilot.throttle<=0}
+      <button type="button" disabled={controlsDisabled||pilot.throttle<=0}
         onClick={()=>issue({kind:'rescue-sortie',command:'pilot-throttle',direction:-1})}>Freiner −</button>
-      <button type="button" disabled={disabled||pilot.scanned}
+      <button type="button" disabled={controlsDisabled||pilot.scanned}
         onClick={()=>issue({kind:'rescue-sortie',command:'pilot-scan'})}>Scanner obstacles</button>
-      <button type="button" className={styles.primary} disabled={disabled||!canBurn}
+      <button type="button" className={styles.primary} disabled={controlsDisabled||!canBurn}
         onClick={()=>issue({kind:'rescue-sortie',command:'pilot-burn'})}>
         Pousser de {pilot.throttle} secteur(s)
       </button>
     </div>}
-    {canHold&&<button type="button" className={styles.primary} disabled={disabled}
+    {canHold&&<button type="button" className={styles.primary} disabled={controlsDisabled}
       onClick={()=>issue({kind:'rescue-sortie',command:'pilot-hold'})}>
       Immobiliser au signal (sans ouvrir le sas)
     </button>}
-    {canDock&&<button type="button" className={styles.primary} disabled={disabled}
+    {canDock&&<button type="button" className={styles.primary} disabled={controlsDisabled}
       onClick={()=>issue({kind:'rescue-sortie',command:'pilot-dock'})}>
       Confirmer le retour au point de départ
     </button>}
@@ -128,7 +130,11 @@ export default function SpaceRescuePilotPanelR1EC({
       ↑ ↓ changer de voie, ← → poussée/freinage, Espace avancer.
       Une poussée trop forte ou hors du corridor est refusée sans consommation.
       Traverser un obstacle sur la voie 0 endommage durablement le cotre, pas la coque du joueur.</p>}
+    {pilot.tacticalTicks >= RESCUE_PILOT_MAX_TICKS_R1EC &&
+      readout.phase !== 'closed-no-extraction' && <p role="status">
+      Les manœuvres libres sont épuisées. Le retour guidé reste disponible au poste de secours.
+    </p>}
     {readout.phase==='on-station'&&<p role="status">Cotre stabilisé dans la zone du signal.
-      Le sas, la pression, les personnes et le remorquage ne sont pas encore simulés.</p>}
+      La procédure d&apos;arrimage est disponible. L&apos;ouverture du sas ne transfère encore aucun passager.</p>}
   </section>;
 }

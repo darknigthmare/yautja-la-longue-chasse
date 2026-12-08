@@ -141,8 +141,8 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
             {" "}{hullR1C.stabilized ? "Redistribution de puissance active (provisoire)." :
               hullR1C.diagnosed ? "Diagnostic effectué." : "Diagnostic à effectuer."}
           </p>
-          <p>Aucune valeur de coque n'est restaurée par un changement d'écran ou une stabilisation provisoire.
-            {" "}Kits de réparation du casier : {kitStockR1D}. Ils s'obtiennent au hangar du Clan Ship.</p>
+          <p>Aucune valeur de coque n&apos;est restaurée par un changement d&apos;écran ou une stabilisation provisoire.
+            {" "}Kits de réparation du casier : {kitStockR1D}. Ils s&apos;obtiennent au hangar du Clan Ship.</p>
           {trip && (
             <div className={styles.choices}>
               {hullR1C.integrityPercent > 0 && !hullR1C.diagnosed && (
@@ -167,13 +167,13 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
                 </button>
               )}
               {trip.distressR1C && <p role="status">
-                Balise de détresse émise sur ce voyage. Aucun secours n'est encore arrivé ni confirmé.
+                Balise de détresse émise sur ce voyage. Aucun secours n&apos;est encore arrivé ni confirmé.
               </p>}
             </div>
           )}
           {!trip && hullStatusR1C !== "operational" && (
             <p>Une réparation réelle exige un atelier et des ressources enregistrés. Cette console
-              n'accorde ni réparation gratuite ni droits sur une autre coque.</p>
+              n&apos;accorde ni réparation gratuite ni droits sur une autre coque.</p>
           )}
         </section>
       )}
@@ -191,7 +191,7 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
       )}
       {!trip && lastDistressR1C && (
         <p className={styles.note} data-space-last-distress-r1c={lastDistressR1C.tripId}>
-          Dernière détresse : signal émis sur {lastDistressR1C.routeId}, à l'étape {lastDistressR1C.atLeg}.
+          Dernière détresse : signal émis sur {lastDistressR1C.routeId}, à l&apos;étape {lastDistressR1C.atLeg}.
           {" "}Aucune extraction confirmée. Le journal de signal subsiste après la fin du voyage.
         </p>
       )}
@@ -313,8 +313,8 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
             <section className={styles.note} data-space-return-v1 data-return-phase={returnV1.phase}
               aria-label="Pilotage du retour spatial">
               <h3>Repli piloté · même coque et même route</h3>
-              <p>La destination prévue n'a pas été atteinte. Revenez par les segments déjà parcourus,
-                puis freinez et confirmez le retour au point d'origine.</p>
+              <p>La destination prévue n&apos;a pas été atteinte. Revenez par les segments déjà parcourus,
+                puis freinez et confirmez le retour au point d&apos;origine.</p>
               <p role="status">Phase : {returnV1.phase === "align" ? "Alignement"
                 : returnV1.phase === "burn" ? "Poussée du segment" : "Freinage final"}.
                 {" "}Écart : {returnV1.lateral} · Poussée : {returnV1.speed}/2
@@ -327,19 +327,19 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
                     <button type="button" className="ghost-button" disabled={disabled || returnV1.lateral >= 2}
                       onClick={() => run({ kind: "return-steer", direction: 1 })}>Corriger à droite</button>
                     <button type="button" className="alien-button" disabled={disabled || returnV1.lateral !== 0}
-                      onClick={() => run({ kind: "return-align" })}>Confirmer l'axe de retour</button>
+                      onClick={() => run({ kind: "return-align" })}>Confirmer l&apos;axe de retour</button>
                   </>
                 )}
                 {(returnV1.phase === "burn" || returnV1.phase === "brake") && (
                   <>
                     <button type="button" className="ghost-button" disabled={disabled || returnV1.speed <= 0}
-                      onClick={() => run({ kind: "return-throttle", direction: -1 })}>Freiner d'un cran</button>
+                      onClick={() => run({ kind: "return-throttle", direction: -1 })}>Freiner d&apos;un cran</button>
                     {returnV1.phase === "burn" && (
                       <button type="button" className="ghost-button"
                         disabled={disabled || returnV1.speed >= 2 ||
                           !!(hullR1C && hullR1C.integrityPercent <= SPACE_ROUTE_HULL_RESTRICTED_R1C &&
                             (!hullR1C.stabilized || returnV1.speed >= 1))}
-                        onClick={() => run({ kind: "return-throttle", direction: 1 })}>Pousser d'un cran</button>
+                        onClick={() => run({ kind: "return-throttle", direction: 1 })}>Pousser d&apos;un cran</button>
                     )}
                     {returnV1.phase === "burn" && (
                       <button type="button" className="alien-button"
@@ -350,13 +350,13 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
                     )}
                     {returnV1.phase === "brake" && (
                       <button type="button" className="alien-button" disabled={disabled || returnV1.speed !== 0}
-                        onClick={() => run({ kind: "return-dock" })}>Confirmer le retour à l'origine</button>
+                        onClick={() => run({ kind: "return-dock" })}>Confirmer le retour à l&apos;origine</button>
                     )}
                   </>
                 )}
               </div>
               <small>Ordres de pilotage à crans, sans distance canonique inventée.
-                Chaque ordre est conservé dans le carnet de route ; l'issue finale n'accorde ni trophée ni navire.</small>
+                Chaque ordre est conservé dans le carnet de route ; l&apos;issue finale n&apos;accorde ni trophée ni navire.</small>
             </section>
           )}
           {!returnV1 && !pending && travelContact}

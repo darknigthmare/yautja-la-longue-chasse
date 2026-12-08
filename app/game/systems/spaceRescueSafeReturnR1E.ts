@@ -1,0 +1,96 @@
+import type {
+  RescueSortieOrderR1EB, RescueSortieReadoutR1EB,
+} from './spaceRescueSortieR1EB';
+
+export interface RescueSafeReturnStepR1E {
+  command: Exclude<RescueSortieOrderR1EB,
+    {kind:'reserve'} | {kind:'safe-return-step'}>;
+  label: string;
+}
+
+/**
+ * One real maneuver towards the launch bay. The sortie replays this plan from
+ * its own journal; neither the UI nor an imported checkpoint supplies position,
+ * pressure, fuel or success. No time, health, passenger or ownership is granted.
+ *
+ * Each command strictly advances the return procedure. From the supported
+ * eight-sector corridor even an open airlock needs at most 20 commands. This
+ * fits the separately reserved 32 commands without trimming any old history.
+ */
+export function nextRescueSafeReturnR1E(
+  state: RescueSortieReadoutR1EB,
+): RescueSafeReturnStepR1E | null {
+  if (state.phase === 'closed-no-extraction') return null;
+  const command = (kind: 'recall' | 'home-leg' | 'pilot-burn' | 'pilot-dock') =>
+    ({kind});
+
+  if (state.phase === 'prepared') {
+    return {command: command('recall'), label: 'Annuler le départ au hangar'};
+  }
+
+  const docking = state.docking;
+  if (docking && docking.phase !== 'clear') {
+    if (state.phase !== 'on-station') return null;
+    switch (docking.phase) {
+      case 'open':
+        return {command: {kind:'dock-close'}, label: 'Fermer le sas'};
+      case 'equalized':
+        return {command: {kind:'dock-depressurize'}, label: 'Dépressuriser le sas fermé'};
+      case 'sealed':
+        return {command: {kind:'dock-unseal'}, label: 'Libérer le joint du sas'};
+      case 'clamped':
+        return {command: {kind:'dock-release-starboard'}, label: 'Libérer la pince tribord'};
+      case 'contact':
+        if (docking.portClamp) {
+          return {command: {kind:'dock-release-port'}, label: 'Libérer la pince bâbord'};
+        }
+        break;
+      case 'survey':
+        return {command: {kind:'dock-scan'}, label: 'Vérifier le dégagement autour du sas'};
+      case 'approach':
+        break;
+    }
+    if (state.fuelRemaining < 1) return null;
+    return {command: {kind:'dock-withdraw'}, label: 'Éloigner le cotre du sas (−1 carburant)'};
+  }
+
+  const pilot = state.pilot;
+  if (state.phase === 'outbound' || state.phase === 'on-station') {
+    if (pilot && pilot.throttle > 0) {
+      return {command: {kind:'pilot-throttle', direction:-1}, label: 'Réduire la poussée avant le demi-tour'};
+    }
+    if (pilot && state.legsFromBase === 0 && pilot.lateral !== 0) {
+      return {command: {kind:'pilot-steer', direction:pilot.lateral > 0 ? -1 : 1},
+        label: 'Recentrer le cotre au point de départ'};
+    }
+    return {command: command('recall'), label: state.legsFromBase === 0
+      ? 'Confirmer l’annulation du départ' : 'Orienter le cotre vers le hangar'};
+  }
+
+  if (state.phase !== 'inbound') return null;
+  if (!pilot) {
+    return state.legsFromBase > 0 && state.fuelRemaining > 0
+      ? {command: command('home-leg'), label: 'Revenir d’un secteur (−1 carburant)'} : null;
+  }
+  if (state.legsFromBase === 0) {
+    if (pilot.throttle > 0) {
+      return {command: {kind:'pilot-throttle', direction:-1}, label: 'Freiner à l’entrée du hangar'};
+    }
+    if (pilot.lateral !== 0) {
+      return {command: {kind:'pilot-steer', direction:pilot.lateral > 0 ? -1 : 1},
+        label: 'Aligner le cotre sur le hangar'};
+    }
+    return {command: command('pilot-dock'), label: 'Confirmer le retour au hangar'};
+  }
+  if (pilot.throttle > 1) {
+    return {command: {kind:'pilot-throttle', direction:-1}, label: 'Limiter la poussée à un secteur'};
+  }
+  if (pilot.lateral === 0) {
+    return {command: {kind:'pilot-steer', direction:1}, label: 'Prendre la voie de dégagement'};
+  }
+  if (pilot.throttle === 0) {
+    return {command: {kind:'pilot-throttle', direction:1}, label: 'Régler la poussée de retour'};
+  }
+  return state.fuelRemaining >= 1
+    ? {command: command('pilot-burn'), label: 'Revenir d’un secteur (−1 carburant)'} : null;
+}

@@ -11,7 +11,7 @@ const crew=qa.load('app/game/systems/spaceRescueCrewProofR1E.ts');
 const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
 const hull=qa.load('app/game/systems/spaceRouteHullR1C.ts');
 const radio=qa.load('app/game/systems/spaceRescueHomingR1E.ts');
-const {MISSION_BY_ID}=qa.load('app/game/data.ts');
+const {MISSION_BY_ID,MISSIONS}=qa.load('app/game/data.ts');
 const owner='2026-12-08T12:00:00.000Z';
 const SHIP='classic-predator-spaceship';
 
@@ -47,21 +47,31 @@ function interior(save,id){
     save=act(save,'interior-step',{stepId:step.id},step.roomId);
   return save;
 }
-function field(save,id){
-  save=act(save,'accept-contract',{contractId:id});
-  const contract=ops.clanShipContract(id), missionId=contract.missionId, mission=MISSION_BY_ID[missionId];
-  const encounterRun=save.missionProgress[missionId].attempts;
-  const bound=ops.bindClanShipMission(save.clanShipOperations,
-    {ownerCreatedAt:owner,missionId,encounterRun,expectedRevision:save.clanShipOperations.revision});
-  assert.equal(bound.accepted,true,bound.message);
-  save={...save,clanShipOperations:bound.state};
-  const result={missionId,difficultyId:'hunter',outcome:'success',score:85,scans:3,elapsedSeconds:220,
+function missionResult(missionId){
+  const mission=MISSION_BY_ID[missionId];
+  return {missionId,difficultyId:'hunter',outcome:'success',score:85,scans:3,elapsedSeconds:220,
     completedObjectiveIds:mission.objectives.filter(item=>item.required||item.kind==='extract').map(item=>item.id),
     honorEvents:[],trophyQuality:'elite',
     trophyClaims:[{id:missionId+'-r1e-proof',definitionId:mission.trophy.id,
       targetName:mission.targetName,targetKind:mission.targetKind,partId:mission.trophy.partId,
       condition:'pristine',quality:'elite'}],
     kills:3,secondWindUsed:false,completedAt:'2026-12-08T12:10:00.000Z'};
+}
+function field(save,id){
+  const contract=ops.clanShipContract(id), missionId=contract.missionId, mission=MISSION_BY_ID[missionId];
+  // The field contract requires the mission to be unlocked in this campaign.
+  // Complete its actual preceding missions rather than fabricating a status.
+  for(const previous of MISSIONS.filter(item=>item.order<mission.order)){
+    if(save.missionProgress[previous.id].status!=='completed')
+      save=saves.applyMissionResult(save,missionResult(previous.id));
+  }
+  save=act(save,'accept-contract',{contractId:id});
+  const encounterRun=save.missionProgress[missionId].attempts;
+  const bound=ops.bindClanShipMission(save.clanShipOperations,
+    {ownerCreatedAt:owner,missionId,encounterRun,expectedRevision:save.clanShipOperations.revision});
+  assert.equal(bound.accepted,true,bound.message);
+  save={...save,clanShipOperations:bound.state};
+  const result=missionResult(missionId);
   const progressed=saves.applyMissionResult(save,result);
   const settled=ops.settleClanShipMission(save.clanShipOperations,save,progressed,result,
     {ownerSaveCreatedAt:owner,missionId,encounterRun});

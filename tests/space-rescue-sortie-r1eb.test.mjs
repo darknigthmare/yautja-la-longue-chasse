@@ -158,8 +158,11 @@ test('a sortie without valid radio history, or with a duplicated record, cannot 
   const doubled=structuredClone(s);
   doubled.rescueSortieLogR1EB.push(structuredClone(doubled.rescueSortieLogR1EB[0]));
   assert.equal(routes.inspectSpaceRoutesV159(doubled,owner).status,'invalid-save');
-  assert.equal(saves.parseSaveImport(saves.exportSave({...owned,spaceRoutesV159:s})).failure,
-    'invalid-save','source campaign cannot forge missing historical clan recruitments');
+  const missingRoster={...owned,spaceRoutesV159:s};
+  assert.throws(()=>saves.exportSave(missingRoster),
+    'source campaign cannot export forged historical clan recruitments');
+  assert.equal(saves.parseSaveImport(JSON.stringify(missingRoster)).failure,
+    'invalid-save','import also rejects missing historical clan recruitments');
 });
 
 test('legacy R1E-A save still parses and new sortie replay remains deterministic',()=>{
