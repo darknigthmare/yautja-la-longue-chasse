@@ -27,6 +27,7 @@ on:
       - "tests/space-route-hull-sys02.test.mjs"
       - "tests/space-hull-supply-r1d.test.mjs"
       - "tests/space-rescue-homing-r1e.test.mjs"
+      - "tests/space-rescue-clan-roster-r1e.test.mjs"
       - "tests/clan-ship-space-battle-v1.test.mjs"
       - "tests/space-routes-v159.test.mjs"
       - "tests/space-travel-boarding-v1.test.mjs"
@@ -84,6 +85,7 @@ jobs:
           tests/space-route-hull-sys02.test.mjs
           tests/space-hull-supply-r1d.test.mjs
           tests/space-rescue-homing-r1e.test.mjs
+          tests/space-rescue-clan-roster-r1e.test.mjs
       - name: TypeScript project contract
         run: node node_modules/typescript/bin/tsc --noEmit
       - name: Lint updated runtime and route interface
