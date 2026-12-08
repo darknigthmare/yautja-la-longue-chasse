@@ -100,7 +100,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
     () => createShipBoardingV1({ direction, shipClassId, seed, enemyName, approach: effectiveApproach }),
     [direction, shipClassId, seed, enemyName, effectiveApproach],
   );
-  const { briefing, mission, level, errors } = boarding;
+  const { briefing, mission, level, errors, captivesV10 } = boarding;
   const rootRef = useRef<HTMLElement>(null);
   const settled = useRef(false);
   const reported = useRef(false);
@@ -243,6 +243,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       <div className={styles.field}>
         <Suspense fallback={<p className={styles.loading} role="status">Ouverture du sas…</p>}>
           <HuntCanvas key={level.id} mission={mission} customLevel={level} encounterRun={boarding.encounterRun}
+            boardingCaptivesV10={captivesV10}
             insertionPlan={crewPlanV6} insertionRunId={crewPlanV6 ? props.boardingRunIdV6 : undefined}
             loadout={props.loadout} inventory={props.inventory} appearance={props.appearance} difficulty={props.difficulty}
             controlBindings={props.controlBindings} huntAccessibility={props.huntAccessibility}
