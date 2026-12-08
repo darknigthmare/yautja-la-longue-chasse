@@ -3054,7 +3054,10 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         checkpoint.escape.reactorDisarmedV5 === true &&
         checkpoint.escape.disarmHoldSecondsV5 === BOARDING_REACTOR_DISARM_SECONDS_V5 &&
         checkpoint.escape.secondsLeft === 0 && checkpoint.escape.secondsTotal === 0 &&
-        !checkpoint.escape.sabotageArmed && checkpoint.escape.breaches.length === 0;
+        !checkpoint.escape.sabotageArmed &&
+        // Shutting down the reactor does not magically repair piping.
+        JSON.stringify(previous.escape.breaches) === JSON.stringify(checkpoint.escape.breaches) &&
+        previous.escape.sealedBreaches.every(id => checkpoint.escape.sealedBreaches.includes(id));
       // Monotone irreversible acts: an armed reactor cannot be silently reset;
       // a sealed hatch cannot reopen, an enemy already evaded cannot respawn.
       if (JSON.stringify(previous.baseResult) !== JSON.stringify(checkpoint.baseResult) ||
@@ -3067,8 +3070,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           (previous.decision !== checkpoint.decision &&
             !(previous.decision === "sabotage" && checkpoint.decision === "leave" &&
               (!previous.escape.sabotageArmed || physicalDisarm))) ||
-          previous.escape.cleared.some(id => !checkpoint.escape.cleared.includes(id) &&
-            !(physicalDisarm && id === 'reactor-seal')) ||
+          previous.escape.cleared.some(id => !checkpoint.escape.cleared.includes(id)) ||
+          previous.escape.sealedBreaches.some(id => !checkpoint.escape.sealedBreaches.includes(id)) ||
           previous.escape.integrity < checkpoint.escape.integrity - .001 ||
           previous.escape.playerHullPercent !== checkpoint.escape.playerHullPercent ||
           previous.escape.shipSeparation > checkpoint.escape.shipSeparation ||
