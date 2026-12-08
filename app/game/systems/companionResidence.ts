@@ -9,6 +9,8 @@ import { ADDITIONAL_HISTORICAL_HEROES_V20, ADDITIONAL_MEMORIAL_HEIRS_V20 } from 
 import { isHistoricalFarewellIdV1, historicalFarewellScriptV1, historicalFarewellWindowV1,
   historicalFarewellInspectionV1, type HistoricalFarewellRecordV1 } from './historicalFarewellsV1';
 import { galacticChronologyV1 } from './galacticChronologyV1';
+import { isCompanionMasteryEligibleV22, validCompanionMasteryRecordV22, MASTERY_V22_MAX_RECEIPTS,
+  type CompanionMasteryRecordV22, type CompanionMasteryReceiptV22 } from './companionMasteryV22';
 import { companionWardrobeBaseV21, companionWardrobeEqualV21, isOriginalYautjaWardrobeEligibleV21,
   normalizeCompanionWardrobeStyleV21, type CompanionWardrobeRecordV21, type CompanionWardrobeStyleV21 } from './companionWardrobeV21';
 
@@ -310,6 +312,9 @@ export interface CompanionResidenceState {
   /** Personal outfit of consenting original Yautja. Additive, never a new unit,
    * rank, armour bonus or canonical mask. Records survive reserve/medical leave. */
   wardrobesV21?: CompanionWardrobeRecordV21[];
+  /** A verified, bounded field-history sidecar. XP and levels are derived
+   * from extraction receipts, never arbitrary editable points. */
+  masteryV22?: CompanionMasteryRecordV22[];
 }
 export type CompanionResidenceInspection = { status: 'absent' | 'valid' | 'future-version' | 'invalid-save'; state: CompanionResidenceState | null };
 
@@ -361,9 +366,10 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   const hasLoyalty = object(raw) && Object.hasOwn(raw, 'loyalty');
   const hasFarewells = object(raw) && Object.hasOwn(raw, 'historicalFarewellsV1');
   const hasWardrobes = object(raw) && Object.hasOwn(raw, 'wardrobesV21');
+  const hasMastery = object(raw) && Object.hasOwn(raw, 'masteryV22');
   if (!object(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'clanCapacity', 'contacts', 'members',
     ...(hasLoyalty ? ['loyalty'] : []), ...(hasFarewells ? ['historicalFarewellsV1'] : []),
-    ...(hasWardrobes ? ['wardrobesV21'] : [])]) ||
+    ...(hasWardrobes ? ['wardrobesV21'] : []), ...(hasMastery ? ['masteryV22'] : [])]) ||
       raw.version !== COMPANION_RESIDENCE_VERSION || raw.ownerCreatedAt !== ownerCreatedAt || !identity(ownerCreatedAt) ||
       !count(raw.revision) || typeof raw.clanCapacity !== 'number' || ![7, 13, 19].includes(raw.clanCapacity) || !Array.isArray(raw.contacts) ||
       raw.contacts.length > COMPANION_PILOT_IDS.length || !Array.isArray(raw.members) || raw.members.length > COMPANION_RESIDENCE_DEFINITIONS.length) return invalid;
@@ -490,6 +496,20 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
       wardrobesV21.push({ id: record.id, style });
     }
   }
+  const masteryV22: CompanionMasteryRecordV22[] = [];
+  if (hasMastery) {
+    if (!Array.isArray(raw.masteryV22) || raw.masteryV22.length > COMPANION_RESIDENCE_DEFINITIONS.length)
+      return invalid;
+    for (const candidate of raw.masteryV22) {
+      if (!validCompanionMasteryRecordV22(candidate) ||
+          masteryV22.some(record => record.id === candidate.id) ||
+          !members.some(member => member.id === candidate.id) ||
+          (companionResidenceDefinition(candidate.id)?.source === 'pilot' &&
+            !contacts.some(contact => contact.id === candidate.id && contact.stage === 'recruited')))
+        return invalid;
+      masteryV22.push(JSON.parse(JSON.stringify(candidate)) as CompanionMasteryRecordV22);
+    }
+  }
   const occupied = new Set<string>();
   for (const member of members) {
     for (const slot of [member.installation && { host: member.installation.host, berth: member.installation.berth },
@@ -505,7 +525,8 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
     clanCapacity: raw.clanCapacity as 7 | 13 | 19, contacts, members,
     ...(hasLoyalty ? { loyalty } : {}),
     ...(hasFarewells ? { historicalFarewellsV1 } : {}),
-    ...(hasWardrobes ? { wardrobesV21 } : {}) } };
+    ...(hasWardrobes ? { wardrobesV21 } : {}),
+    ...(hasMastery ? { masteryV22 } : {}) } };
 }
 
 export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' | 'expeditionRoster' |
@@ -637,6 +658,16 @@ export function evaluateCompanionResidenceCampaign(state: CompanionResidenceStat
        !companionHasRecruitment(save,record.id)||
        !state.members.some(member=>member.id===record.id))
       return {allowed:false,reason:'Un entretien historique ne peut être antidaté, cloné ou transféré à une autre campagne.'};
+  }
+  for (const record of state.masteryV22 ?? []) {
+    if (!companionHasRecruitment(save, record.id))
+      return { allowed: false, reason: 'Un allié sans accord réel ne peut recevoir d’expérience de chasse.' };
+    for (const receipt of record.receipts) {
+      const progress = save.missionProgress?.[receipt.missionId];
+      if (!progress || progress.status !== 'completed' ||
+          progress.attempts <= receipt.encounterRun || progress.completions < 1)
+        return { allowed: false, reason: 'Une preuve de progression personnelle ne correspond pas à une chasse reconnue.' };
+    }
   }
   for (const record of state.wardrobesV21 ?? []) {
     if (!companionHasRecruitment(save, record.id))
@@ -779,7 +810,9 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     ...(state.historicalFarewellsV1 ? { historicalFarewellsV1:
       state.historicalFarewellsV1.map(entry=>JSON.parse(JSON.stringify(entry)) as HistoricalFarewellRecordV1) } : {}),
     ...(state.wardrobesV21 ? { wardrobesV21: state.wardrobesV21.map(record=>({
-      id:record.id,style:{...record.style} })) } : {}) };
+      id:record.id,style:{...record.style} })) } : {}),
+    ...(state.masteryV22 ? { masteryV22: state.masteryV22.map(record=>({
+      id:record.id, receipts:record.receipts.map(receipt=>({ ...receipt })) })) } : {}) };
   const finish = (message: string, balance = marks, roster?: ExpeditionRoster): CompanionResidenceResult => {
     next.revision += 1;
     return { accepted: true, changed: true, state: next, clanMarks: balance, message, ...(roster ? { expeditionRoster: roster } : {}) };
@@ -1194,6 +1227,39 @@ export function settleCompanionResidenceMission(before: CompanionCampaign, progr
       completedAt: result.completedAt });
     arc.status = 'awaiting-debrief';
     arc.lastChoiceId = null;
+  }
+  // V22: reward only earned ORIGINAL Yautja with an actual, bound slot who
+  // were physically returned alive in the real campaign's extraction receipt.
+  // This is independent of beginning or completing a loyalty arc.
+  const extracted = result.insertionOutcome;
+  if (succeeded && extracted && typeof session.runId === 'string' &&
+      session.runId.length > 0 && extracted.runId === session.runId &&
+      extracted.plan.team === 'triad') {
+    for (const member of state.members) {
+      const lease = member.deployment;
+      if (!isCompanionMasteryEligibleV22(member.id) || !lease ||
+          lease.missionId !== result.missionId || lease.encounterRun !== session.encounterRun ||
+          !expeditionMemberIds(extracted.plan).includes(member.id) ||
+          !extracted.extracted.includes(member.id) ||
+          !extracted.members.some(row => row.id === member.id &&
+            row.status === 'extracted' && row.health > 0) ||
+          !companionHasRecruitment(before, member.id)) continue;
+      const records = next.masteryV22 ?? [];
+      let record = records.find(row => row.id === member.id);
+      if (record?.receipts.some(row => row.missionId === result.missionId &&
+          row.encounterRun === session.encounterRun)) continue;
+      if (record && record.receipts.length >= MASTERY_V22_MAX_RECEIPTS) continue;
+      const receipt: CompanionMasteryReceiptV22 = {
+        missionId: result.missionId, encounterRun: session.encounterRun,
+        runId: session.runId, score: result.score, scans: result.scans,
+        completedAt: result.completedAt,
+      };
+      if (!record) {
+        record = { id: member.id, receipts: [] };
+        next.masteryV22 = [...records, record];
+      }
+      record.receipts.push(receipt);
+    }
   }
   for (const member of next.members) {
     if (member.deployment?.missionId !== result.missionId) continue;
