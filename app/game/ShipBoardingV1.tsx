@@ -208,6 +208,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           personalShipId={props.personalShipId}
           reducedMotion={props.reducedMotion ?? false}
           interactButton={props.huntAccessibility?.gamepadButtons.interact ?? 1}
+          cloakButton={props.huntAccessibility?.gamepadButtons.cloak ?? 3}
           onComplete={finishEvacuation} />
       </Suspense>
     </section>;
