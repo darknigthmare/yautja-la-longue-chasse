@@ -1500,6 +1500,14 @@ test('V21 companion wardrobe is earned per original Yautja, edited at the actual
   assert.deepEqual(save.companionResidence.wardrobesV21[0].style,style);
   assert.equal(save.profile.clanMarks,oldMarks);
   assert.equal(save.profile.rankId,oldRank);
+  const readonlyCatalogue=qa.load('app/game/systems/acquisitionProgressionV1.ts')
+    .acquisitionProgressionCatalogueV1(save);
+  const indexedCadet=readonlyCatalogue.find(profile=>profile.kind==='acolyte'&&profile.id===id);
+  assert.ok(indexedCadet,'the existing acquisitions index still owns the readonly profile');
+  assert.equal(indexedCadet.stats.find(stat=>stat.id==='wardrobeV21Dreads')?.value,'braided');
+  assert.equal(indexedCadet.stats.find(stat=>stat.id==='wardrobeV21ArmorTint')?.value,'gunmetal');
+  assert.equal(indexedCadet.stats.find(stat=>stat.id==='wardrobeV21LaserTint')?.value,'violet');
+  assert.equal(indexedCadet.stats.find(stat=>stat.id==='wardrobeV21Dreads')?.evidence,'runtime');
   assert.equal(triad.EXPEDITION_MEMBER_HEALTH[id],oldHealth);
   assert.deepEqual(triad.EXPEDITION_MEMBER_ATTACK[id],oldAttack);
   assert.equal(save.companionResidence.revision,originalRevision+1,'only the residency revision advances');
