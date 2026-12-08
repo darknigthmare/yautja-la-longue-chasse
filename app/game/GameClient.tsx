@@ -3004,9 +3004,16 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     // either sailing forward or starting a return; do not erase its real result.
     const unsettledContact = spaceTravelBoardingV1 && !spaceTravelBoardingV1.fighting &&
       spaceTravelBoardingV1.result && current.spaceRoutesV159?.trip?.tripId === spaceTravelBoardingV1.contact.tripId;
-    if (unsettledContact && (action.kind === 'advance' || action.kind === 'begin-return')) {
-      return refused('Un résultat d’abordage reste à enregistrer : confirmez ce rapport avant de déplacer le vaisseau.');
+    const rescueMovementR1EB = action.kind === 'rescue-sortie' && action.command !== 'reserve';
+    if (unsettledContact && (action.kind === 'advance' || action.kind === 'begin-return' || rescueMovementR1EB)) {
+      return refused('Un résultat d’abordage reste à enregistrer : confirmez ce rapport avant de déplacer un vaisseau.');
     }
+    const blockedRescueR1EB = rescueMovementR1EB
+      ? spaceTravelAdvanceBlockedV1(current.spaceRoutesV159, {kind:'advance'}, spacePersonalShipV159(current)) : null;
+    if (blockedRescueR1EB) return refused(blockedRescueR1EB);
+    if (rescueMovementR1EB && spaceRouteIncidentBattleV1 && !spaceRouteIncidentBattleV1.fighting &&
+      spaceRouteIncidentBattleV1.report && current.spaceRoutesV159?.trip?.tripId === spaceRouteIncidentBattleV1.pilot.tripId)
+      return refused('Rapport du combat spatial non encore enregistré : le cotre ne peut pas avancer.');
     // A ship that has boarded the hunter's vessel holds the route until the boarding is fought.
     const boarded = spaceTravelAdvanceBlockedV1(current.spaceRoutesV159, action, spacePersonalShipV159(current));
     if (boarded) return refused(boarded);
