@@ -13957,6 +13957,7 @@ export default function HuntCanvas({
     frozenInsertion,
     frozenInsertionShipId,
     frozenHound,
+    frozenCompanionWardrobesV21,
     frozenHeavyWear,
     frozenCustomLevel,
     hardcoreHunt,
