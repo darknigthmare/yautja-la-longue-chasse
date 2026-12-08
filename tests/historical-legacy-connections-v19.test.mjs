@@ -47,8 +47,8 @@ const addArchive=(save,sourceId,year,steps=2)=>{
 
 test('five heirs remain distinct from historical actors and unavailable before their film',()=>{
   const scripts=legacy.HISTORICAL_LEGACY_DIALOGUES_V1;
-  assert.equal(scripts.length,5);
-  assert.equal(new Set(scripts.map(item=>item.id)).size,5);
+  assert.equal(scripts.length,12);
+  assert.equal(new Set(scripts.map(item=>item.id)).size,12);
   for(const [heir,source,before,after,year] of lineage){
     assert.equal(chronology.galacticChronologyV1(make(after)).year,year);
     const early=legacy.historicalLegacyConnectionV1(make(before),heir);
@@ -135,8 +135,8 @@ test('pre-space and invalid saved residence never disclose fabricated memories',
     companionResidence:{version:9000,ownerCreatedAt:OWNER,revision:0,contacts:[],members:[]}},
     'avp-scar-memory'),null);
   const observed=legacy.historicalLegacyConnectionsV1(make(20));
-  assert.equal(observed.length,5);
-  assert.equal(new Set(observed.map(x=>x.successorId)).size,5);
+  assert.equal(observed.length,12);
+  assert.equal(new Set(observed.map(x=>x.successorId)).size,12);
 });
 
 test('the real companion panel shows inherited testimony without inventing XP or 1:1 art',()=>{
