@@ -7,6 +7,7 @@ import styles from "./SpaceRoutesPanelV159.module.css";
 import { shipForId } from "./shipCatalogue";
 import { pendingSpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 import { routeHullStatusR1C, SPACE_ROUTE_HULL_RESTRICTED_R1C } from "./systems/spaceRouteHullR1C";
+import { hullKitStockR1D, SPACE_HULL_KIT_GAIN_R1D } from "./systems/spaceHullSupplyR1D";
 import {
   SPACE_ROUTE_DESTINATIONS_V159,
   SPACE_ROUTE_TYPES_V159,
@@ -65,6 +66,9 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
   const lastDistressR1C = view.distressLogR1C?.at(-1) ?? null;
   const hullR1C = spaceHullForPersonalShipV159(view, ship);
   const hullStatusR1C = hullR1C ? routeHullStatusR1C(hullR1C.integrityPercent) : null;
+  const shipLockerR1D=view.shipHullSuppliesR1D;
+  const kitStockR1D=shipLockerR1D?.hullInstanceId===ship.instanceId &&
+    shipLockerR1D?.shipId===ship.shipId ? hullKitStockR1D(shipLockerR1D) : 0;
   const neutralContactBeforeReturn = pendingSpaceTravelContactV1(view, ship)?.stance === "passant";
   const itineraryOrigin = trip?.toSystemId ?? view.currentSystemId;
   const itinerary = destination ? planSpaceRouteV159(itineraryOrigin, destination) : null;
@@ -125,7 +129,8 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
             {" "}{hullR1C.stabilized ? "Redistribution de puissance active (provisoire)." :
               hullR1C.diagnosed ? "Diagnostic effectué." : "Diagnostic à effectuer."}
           </p>
-          <p>Aucune valeur de coque n'est restaurée par un changement d'écran ou une stabilisation provisoire.</p>
+          <p>Aucune valeur de coque n'est restaurée par un changement d'écran ou une stabilisation provisoire.
+            {" "}Kits de réparation du casier : {kitStockR1D}. Ils s'obtiennent au hangar du Clan Ship.</p>
           {trip && (
             <div className={styles.choices}>
               {hullR1C.integrityPercent > 0 && !hullR1C.diagnosed && (
@@ -141,6 +146,13 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
               {hullR1C.integrityPercent <= 15 && !trip.distressR1C && (
                 <button type="button" className="ghost-button" disabled={disabled}
                   onClick={() => run({kind:"send-distress"})}>Émettre une balise de détresse</button>
+              )}
+              {hullR1C.diagnosed && hullR1C.integrityPercent>0 && hullR1C.integrityPercent<100 &&
+                kitStockR1D>0 && (
+                <button type="button" className="ghost-button" disabled={disabled}
+                  onClick={() => run({kind:"install-hull-kit"})}>
+                  Installer le kit embarqué · +{SPACE_HULL_KIT_GAIN_R1D} points max.
+                </button>
               )}
               {trip.distressR1C && <p role="status">
                 Balise de détresse émise sur ce voyage. Aucun secours n'est encore arrivé ni confirmé.
