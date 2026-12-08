@@ -328,7 +328,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       <strong>Brassard personnel forgé · {ACOLYTE_FORGED_BRACER_V24.label}</strong>
       <p>Cette pièce originale est liée à {definition.name} et utilise le brassard déjà présent
         dans son rig. Elle demande trois matériaux réellement échangés avec un clan forgeron.
-        Aucun nouveau masque, canon plasma, bonus d'armure ni rang n'est créé.</p>
+        Aucun nouveau masque, canon plasma, bonus d’armure ni rang n’est créé.</p>
       <p>Tier {ACOLYTE_FORGED_BRACER_V24.tier} · niveau conseillé
         {ACOLYTE_FORGED_BRACER_V24.recommendedLevel} (équilibrage proposé, non XP).</p>
       {bracer ? <>
@@ -343,7 +343,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
           {bracer.worn?'Ranger le brassard':'Équiper le brassard'}
         </button>
       </> : <>
-        <p>La fabrication s'effectue à l'armurerie de la coque où se trouve son vrai quartier.
+        <p>La fabrication s’effectue à l’armurerie de la coque où se trouve son vrai quartier.
           Un vêtement du catalogue ne constitue pas un objet possédé.</p>
         {TROPHY_EXCHANGE_CLANS_V147.filter(clan=>
           (ACOLYTE_FORGED_BRACER_V24.allowedClanIds as readonly string[]).includes(clan.id)
@@ -359,7 +359,8 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
             <p>{clan.name} · {quote.available}/{quote.required} matériaux</p>
             <p>{quote.reason}</p>
             <button type="button" disabled={!physicallyPresent||!quote.eligible}
-              onClick={()=>act({type:'forge-bracer',id:definition.id,clanId:clan.id})}>
+              onClick={()=>act({type:'forge-bracer',id:definition.id,
+                clanId:clan.id === 'CL7' ? 'CL7' : 'CL15'})}>
               Forger et attribuer le brassard
             </button>
           </div>;
@@ -367,7 +368,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       </>}
       <button type="button" disabled={!ready}
         onClick={()=>navigate(site==='personal'?'wall-armory':'armurerie')}>
-        Rejoindre l'armurerie de la coque
+        Rejoindre l’armurerie de la coque
       </button>
     </section>}
     {historicalYoungBlood && <p className={styles.hint}
