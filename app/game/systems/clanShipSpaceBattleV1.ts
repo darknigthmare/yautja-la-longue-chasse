@@ -170,7 +170,7 @@ export function validateSpaceBattleConfigV1(raw: unknown): string[] {
 }
 
 /** Creates a fresh battle. The hostile class comes from the seed unless `enemyClassId` names one. */
-export function createSpaceBattleStateV1(seed: number, options: { enemyClassId?: string } = {}): SpaceBattleStateV1 {
+export function createSpaceBattleStateV1(seed: number, options: { enemyClassId?: string; initialHullPercent?: number } = {}): SpaceBattleStateV1 {
   let rng = (Math.floor(finite(seed)) | 0) ^ 0x51ab3c;
   const next = () => { const [v, s] = spaceBattleRandomV1(rng); rng = s; return v; };
   const classPick = C.enemyClasses[Math.floor(next() * C.enemyClasses.length)];
@@ -188,7 +188,12 @@ export function createSpaceBattleStateV1(seed: number, options: { enemyClassId?:
   }
   return {
     version: 1, seed, rngState: rng, tick: 0, time: 0,
-    player: { x: 0, y: 0, vx: 0, vy: 0, angle: bearing, hull: C.player.hull, shield: C.player.shield, energy: C.player.energy, lastHitAt: -999,
+    // Only the route's receipt-bound battle passes initialHullPercent. Legacy
+    // battles retain their historical full-hull start. No service is implied.
+    player: { x: 0, y: 0, vx: 0, vy: 0, angle: bearing,
+      hull: Number.isSafeInteger(options.initialHullPercent) && options.initialHullPercent! >= 0 &&
+        options.initialHullPercent! <= 100 ? C.player.hull * options.initialHullPercent! / 100 : C.player.hull,
+      shield: C.player.shield, energy: C.player.energy, lastHitAt: -999,
       cloaked: false, cloakReadyAt: 0, plasmaReadyAt: 0, lanceReadyAt: 0, lanceFlashUntil: 0 },
     enemy: { classId: cls.id, x: ex, y: ey, vx: 0, vy: 0, angle: bearing + Math.PI, hull: cls.hull, shield: cls.shield, lastHitAt: -999, state: "approach",
       fireReadyAt: 1.5, orbitDir: next() < 0.5 ? 1 : -1, lastSeenX: 0, lastSeenY: 0, lastSeenAt: 0, grappleReadyAt: 0, disabledAt: null, fleeFarSeconds: 0 },
