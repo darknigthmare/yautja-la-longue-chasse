@@ -16,6 +16,7 @@ export { makeGameState, makeEnemy, applyHuntInsertion, updateHuntInsertionCompan
   emitNoise };
 export * from './systems/huntInsertion';
 export * from './systems/huntTacticalOrdersV25';
+export * from './systems/companionCombatBalanceV251';
 export { ACHERON_VACUUM_MISSION } from './systems/acheronVacuum';
 export { DEFAULT_PLAN, EXPEDITION_MEMBER_SIZE } from './systems/planetInsertion';
 export { WORLD_BLUEPRINTS_BY_MISSION, worldBlueprintFor } from './systems/worldBlueprints';
@@ -731,4 +732,47 @@ test('V25 regroup suppresses opportunistic strikes; guard responds only to visib
   r.updateHuntInsertionCompanions(f.state,f.mission,0);
   assert.ok(enemy.health<100,'guard may protect when a nearby enemy actively engages');
   assert.equal(other.order,'hold');
+});
+
+
+test('V25.1 learned field and confirmed loyalty damage use one earned cap, pledge stays separate',()=>{
+  const bonus=r.combineCompanionCombatBonusesV251;
+  assert.deepEqual(plain(bonus({fieldMasteryDamage:0,loyaltyMasteryDamage:0,pledged:false})),
+    {field:0,loyalty:0,earned:0,pledged:0,total:0});
+  assert.equal(bonus({fieldMasteryDamage:4,loyaltyMasteryDamage:3,pledged:true}).total,6,
+    '4 + 3 + 2 must NOT become +9 as two copies of the same earned skill');
+  assert.equal(bonus({fieldMasteryDamage:0,loyaltyMasteryDamage:3,pledged:true}).total,5,
+    'a source-locked guest can gain cooperation and an earned pledge without field XP');
+  assert.equal(bonus({fieldMasteryDamage:4,loyaltyMasteryDamage:0,pledged:false}).total,4,
+    'original V22 field-only combat must remain byte-equivalent');
+  assert.equal(bonus({fieldMasteryDamage:999,loyaltyMasteryDamage:3,pledged:false}).total,3,
+    'a forged field bonus is rejected, not clamped into a new entitlement');
+  assert.equal(bonus({fieldMasteryDamage:1.5,loyaltyMasteryDamage:-4,pledged:true}).total,2);
+  assert.equal(bonus({fieldMasteryDamage:NaN,loyaltyMasteryDamage:Infinity,pledged:false}).total,0);
+  assert.equal(r.COMPANION_DAMAGE_CAPS_V251.combinedMax,6);
+});
+
+test('V25.1 an actual living escort strike never adds separate V22+V23 raw damage together',()=>{
+  const f=arena(),[actor,other]=f.state.insertion.companions;
+  const enemy=regular(f,{x:actor.x+65,health:100});
+  Object.assign(actor,{order:'hold',attackCooldown:0,y:f.state.world.floorY-actor.height});
+  other.x=3500;other.order='hold';
+  Object.assign(f.state.player,{x:actor.x+110,facing:1});
+  enemy.pendingAttackId='melee-attack';
+  enemy.pendingAttackTargetId='hunter';
+  const base={delta:0,elapsed:1,world:f.state.world,player:f.state.player,
+    enemies:[enemy],extracting:false};
+  const ordinary=r.stepHuntCompanions(f.state.insertion,base);
+  const a=ordinary.find(s=>s.memberId===actor.id);
+  assert.ok(a,'a genuinely telegraphed hostile target must be in melee reach');
+  actor.attackCooldown=0;
+  const combined=r.stepHuntCompanions(f.state.insertion,{
+    ...base,
+    masteryCombatV22:{[actor.id]:{damageBonus:4,attackCooldownMultiplier:0.94}},
+    loyaltyMasteryDamageV23:new Map([[actor.id,3]]),
+    loyaltyPledgedIds:new Set([actor.id]),
+  });
+  assert.equal(combined.find(s=>s.memberId===actor.id).damage,a.damage+6,
+    'single cap +4 and already verified pledged +2; never +9');
+  assert.equal(actor.maxHealth,100,'no health inflation or bypass of checkpoint bounds');
 });
