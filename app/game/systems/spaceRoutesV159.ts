@@ -628,6 +628,7 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     if (action.kind === 'return-burn') {
       if (back.phase !== 'burn' || back.speed === 0) return deny('Alignez puis engagez un cran de poussée avant d’avancer.');
       if (back.speed > 1) {
+        if (back.setbacks >= 10000) return deny('Limite d’avaries de pilotage atteinte : ce checkpoint doit être examiné.');
         back.speed = 0;
         back.lateral = 1;
         back.phase = 'align';
@@ -660,7 +661,10 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     trip.legsTotal += delayLegs;
     state.incidentLog = [...state.incidentLog, { tripId: trip.tripId, incidentId: incident.id, option: action.option, delayLegs }].slice(-LOG_LIMIT);
     return { accepted: true, changed: true, state,
-      message: `${incident.id} — « ${incident.choices[action.option]} » enregistré.${delayLegs ? ` Le trajet compte ${delayLegs} étape de plus.` : ''}` };
+      message: `${incident.id} — « ${incident.choices[action.option]} » enregistré.${delayLegs ? ` Le trajet compte ${delayLegs} étape de plus.` : ''}${
+        incident.id === 'SPACE-E24' && action.option === 1
+          ? ' Retour choisi : engagez ensuite la manœuvre de demi-tour pour réellement rejoindre le système de départ.' : ''
+      }` };
   }
 
   // advance
