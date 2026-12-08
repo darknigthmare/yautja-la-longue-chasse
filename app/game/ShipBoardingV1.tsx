@@ -181,6 +181,8 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <dl className={styles.ledger} data-board-continuity-v12>
           <div><dt>Intégrité du chasseur</dt><dd>{nativeExit.hunterHealthPercent}%</dd></div>
           <div><dt>Endurance restante</dt><dd>{nativeExit.hunterStaminaPercent}%</dd></div>
+          <div><dt>Énergie d'équipement restante</dt><dd>{nativeExit.hunterEnergyPercent}%</dd></div>
+          <div><dt>Camouflage en fin de chasse</dt><dd>{nativeExit.hunterCloaked?"Actif":"Inactif"}</dd></div>
           <div><dt>Cloisons déjà déverrouillées</dt><dd>{nativeExit.alreadyOpenDoors}</dd></div>
           <div><dt>Fuites déjà réparées</dt><dd>{nativeExit.alreadySealedLeaks}</dd></div>
         </dl>
