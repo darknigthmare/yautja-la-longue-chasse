@@ -141,7 +141,7 @@ import { canStartWarNarrativeR2M035, hasWarNarrativeCampaignR2M035, inspectWarNa
   isWarNarrativeSuccessorR2M035 } from "./systems/warNarrativeR2M035";
 import { conquestMatchesCampaignR2M037, inspectConquestR2M037, isConquestSuccessorR2M037 } from "./systems/warConquestR2M037";
 import { applyHoundHuntReportV147, huntSessionIdV147, isFutureHuntingHoundsV147,
-  normalizeHoundHuntReportV147, normalizeHuntingHoundsV147 } from "./systems/huntingHoundsV147";
+  normalizeHoundHuntReportV147, normalizeHuntingHoundsV147, invalidHoundHarnessReceiptV18 } from "./systems/huntingHoundsV147";
 import {
   ECOLOGY_V8_BOSS_ENEMY_IDS,
   ECOLOGY_V8_ENEMIES,
@@ -1824,6 +1824,8 @@ function inspectSavePayload(value: unknown): SaveImportParseResult {
   if (isFutureTrophyUsagesV147(value.trophyUsagesV147)) return { save: null, failure: "future-version" };
   if (isFutureHuntingHoundsV147(value.houndsV147))
     return { save: null, failure: "future-version" };
+  if (invalidHoundHarnessReceiptV18(value.houndsV147))
+    return { save: null, failure: "invalid-save" };
   // V147: a newer or unreadable tribunal record is refused, never silently cleared.
   // V168 trial archives are owned by the pilot branch until the canonical rites exist.
   // Refuse to replace them with a campaign that cannot read those receipts.
