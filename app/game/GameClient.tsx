@@ -131,6 +131,7 @@ import { evaluateShipPreparationV88, inspectShipPreparationV88, readShipPreparat
 import { actSpaceRoutesV159, createSpaceRoutesV159, normalizeSpaceRoutesV159, spacePersonalShipV159,
   spaceHullForPersonalShipV159, type SpaceRoutesActionV159, type SpaceRoutesResultV159 } from './systems/spaceRoutesV159';
 import { actSpaceHullDockServiceR1D, type SpaceHullDockActionR1D } from './systems/spaceHullDockServiceR1D';
+import { spaceRescueCrewProofR1E } from './systems/spaceRescueCrewProofR1E';
 import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAdvanceBlockedV1, type SpaceTravelContactResolutionV1, type SpaceTravelContactV1 as SpaceTravelContactStateV1 } from './systems/spaceTravelBoardingV1';
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import SpaceTravelContactV1 from './SpaceTravelContactV1';
@@ -2915,6 +2916,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   };
 
   const spaceShipV159 = useMemo(() => screen === 'map' ? spacePersonalShipV159(save) : null, [save, screen]);
+  // The actual clan posts determine whether a rescue RADIO may be acknowledged.
+  // This is deliberately separate from dispatch, boarding and passenger transfer.
+  const rescueCrewAvailableR1E = useMemo(() => !!spaceRescueCrewProofR1E(save), [save]);
   const spaceTravelContactV1 = useMemo(() => screen === 'map' || screen === 'clan-war'
     ? pendingSpaceTravelContactV1(save.spaceRoutesV159, spacePersonalShipV159(save)) : null, [save, screen]);
   const spaceRouteIncidentPilotV1 = useMemo(() => screen === 'map' || screen === 'clan-war'
@@ -3012,7 +3016,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       spacePersonalShipV159(current));
     if (fought) return refused(fought);
     const result = actSpaceRoutesV159(current.spaceRoutesV159, action,
-      { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current) });
+      { ownerCreatedAt: current.createdAt, ship: spacePersonalShipV159(current),
+        rescueCrewProof: action.kind === 'rescue-homing' && action.command === 'request-clan'
+          ? spaceRescueCrewProofR1E(current) : null });
     if (!result.accepted || !result.changed) return result;
     if (!persistSocialProgress({ spaceRoutesV159: result.state })) return refused('Route non confirmée dans la sauvegarde. Le dernier relevé enregistré reste conservé ; réessaie.');
     return { ...result, state: saveRef.current.spaceRoutesV159 ?? null };
@@ -5706,7 +5712,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             campaignRoutesPanel={<SpaceRoutesPanelV159 ownerCreatedAt={save.createdAt}
               state={normalizeSpaceRoutesV159(save.spaceRoutesV159, save.createdAt)} ship={spacePersonalShipV159(save)}
               disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
-              onAction={onSpaceRouteActionV159} travelContact={spaceTravelContactPromptV1} incidentPilot={spaceRouteIncidentPilotPromptV1} />}
+              onAction={onSpaceRouteActionV159} travelContact={spaceTravelContactPromptV1}
+              incidentPilot={spaceRouteIncidentPilotPromptV1} rescueCrewReady={rescueCrewAvailableR1E} />}
           />
         </Suspense>
       </section>}
@@ -6593,6 +6600,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 onAction={onSpaceRouteActionV159}
                 travelContact={spaceTravelContactPromptV1}
                 incidentPilot={spaceRouteIncidentPilotPromptV1}
+                rescueCrewReady={rescueCrewAvailableR1E}
               />
             }
           />
