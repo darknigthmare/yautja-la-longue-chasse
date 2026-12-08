@@ -141,7 +141,9 @@ test("V23 actual cadet recruitment, 6 campaign field receipts, import and 8 prer
     assert.equal(pending.chapterIndex,index);
     const before=coop.confirmedCooperationMasteryV23(pending);
     assert.equal(before.confirmedChapters,index,"awaiting-debrief does not mint a bonus");
-    save=perform(save,{type:"loyalty-respond",id:ID,choiceId:"respect"});
+    const choice=chapter.choiceOptions.find(option => option.accepted &&
+      (index===5 ? option.ending==="pledged" : option.ending===null)) ?? chapter.choiceOptions[0];
+    save=perform(save,{type:"loyalty-respond",id:ID,choiceId:choice.id});
     const mastery=coop.companionCooperationForHuntV23(save,PLAN,SHIP);
     const expected=index<1?0:index<3?1:index<5?2:3;
     assert.equal(mastery[0]?.bonusDamage??0,expected,"chapter "+(index+1));
