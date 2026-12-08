@@ -86,7 +86,6 @@ test('seven missing screen hunters and seven original unrelated memorial Yautja 
 });
 
 test('2010 super-predator and 2018 Upgrade heroes require Bad Blood; honest and accused paths stay distinct',()=>{
- const s=scenario(35);
  for(const id of dangerous){
    const hero=historical.historicalYoungBloodV1(id);
    const before=scenario(hero.fateYear===2018?43:35);
@@ -113,7 +112,7 @@ test('2010 super-predator and 2018 Upgrade heroes require Bad Blood; honest and 
 });
 
 test('all seven new departures occur at the STORY year and their own heirs become eligible only later',()=>{
- for(const [actor,successor,_preset,_name,year]of linked){
+ for(const [actor,successor,,,year]of linked){
    const before=scenario(year===2004?19:year===2010?35:43);
    const after=scenario(sequenceFor(year));
    assert.doesNotMatch(historical.historicalYoungBloodGateV1(before,actor)??'',/est parti/);
