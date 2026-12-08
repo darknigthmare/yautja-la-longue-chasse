@@ -1325,6 +1325,26 @@ export function settleCompanionResidenceMission(before: CompanionCampaign, progr
   for (const member of next.members) {
     if (member.deployment?.missionId !== result.missionId) continue;
     if (member.deployment.encounterRun !== session.encounterRun) return missionRefused(state, 'Un autre départ possède encore ce passager.');
+    // V25: the field mission itself is the only source of equipment wear.
+    // The participant must have actually departed on this run AND returned
+    // alive in the native triad extraction outcome. No abstract playtime,
+    // codex or old mission score can damage (or repair) their own item.
+    const outing=result.insertionOutcome;
+    const returned=!!outing && !!session.runId && outing.runId===session.runId &&
+      outing.plan.team==='triad' && expeditionMemberIds(outing.plan).includes(member.id as ExpeditionMemberId) &&
+      outing.extracted.includes(member.id as ExpeditionMemberId) &&
+      outing.members.find(actor=>actor.id===member.id && actor.status==='extracted' && actor.health>0);
+    if(returned && next.bracersV24?.length) {
+      const currentBracer=next.bracersV24.find(item=>item.memberId===member.id);
+      if(currentBracer) {
+        const used=wearAcolyteBracerV25(currentBracer,{
+          runId:outing!.runId,missionId:result.missionId,encounterRun:session.encounterRun,
+          health:returned.health,maxHealth:returned.maxHealth,
+        });
+        if(used!==currentBracer) next.bracersV24=next.bracersV24.map(item=>
+          item.memberId===member.id?used:item);
+      }
+    }
     member.deployment = null;
   }
   next.revision += 1;
