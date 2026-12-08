@@ -417,9 +417,11 @@ désamorcer accidentellement pendant une fuite en maintenant la touche
 d'ouverture des portes.
 
 Une fois l'opération achevée, le mode passe de `sabotage` à `return`.
-Les zones créées uniquement par l'armement sont supprimées et aucun
-trophée de destruction n'est crédité, mais les blessures, énergie,
-oxygène, position, acteurs survivants et portes forcées sont conservés.
+Le compte à rebours est supprimé et aucun trophée de destruction n'est
+crédité, mais les **brèches de coque déjà ouvertes et leurs vannes restent**
+avec leurs dégâts : désamorcer le réacteur ne ressoude pas les tuyaux. Les
+blessures, énergie, oxygène, position, acteurs survivants et portes forcées
+sont conservés ; la traversée des fuites reste dangereuse.
 Le trajet inverse, le sas, le désamarrage et la distance de sécurité
 restent obligatoires. On ne peut pas transformer cette manœuvre en
 « prise confirmée » : c'est un départ coque épargnée.
@@ -444,8 +446,10 @@ en navigateur réel.
 
 Le contre-ordre au réacteur ne constitue ni des captifs sauvés,
 ni une capture effective de la coque, ni une IA de pont persistante.
-Le registre `shipBoardingJournalV2` conserve le sort final épargné
-mais ne possède pas encore d'événement détaillé distinct de désarmement.
+Le registre `shipBoardingJournalV2` conserve maintenant un reçu facultatif
+de désarmement réel distinct de l'annulation avant armement, visible dans
+la chronique de la route. Le journal reste une preuve de mission,
+pas une coque acquise.
 La fiche de production V5 doit continuer avec des acteurs **sourcés
 depuis l'instance réelle du vaisseau**, le déploiement d'acolytes
 autorisé par le roster de campagne, les ascenseurs et collisions du
