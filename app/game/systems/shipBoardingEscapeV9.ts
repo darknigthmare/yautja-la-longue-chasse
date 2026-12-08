@@ -129,7 +129,7 @@ export function createShipEscapeV9(
     (mode==="sabotage"?deckLiftsV11.length*10:0));
   const handoff=boardingTerrainContinuityV12(plan,terrain,mode,initialTerrainV12);
   return {
-    ...createShipEscapeCloakV14(),
+    ...createShipEscapeCloakV14(handoff.hunterEnergyPercent,handoff.hunterCloaked),
     ...startShipEscapeDeckV11(deckLiftsV11),
     mode,
     status:mode==="intact"?"running":"arming",approach,x:start,startingX:start,
