@@ -20,6 +20,24 @@ export interface CompanionWardrobeStyleV21 {
   laserColorId: typeof WARDROBE_LASER_TINTS_V21[number];
 }
 export interface CompanionWardrobeRecordV21 { id: string; style: CompanionWardrobeStyleV21 }
+/** Four original clan display recipes, not items or Enforcer/Bad Blood status. */
+export const COMPANION_WARDROBE_PRESETS_V21: readonly {
+  id:string; label:string; style:CompanionWardrobeStyleV21;
+}[] = [
+  { id:"clan-bronze", label:"Bronze du clan", style:{
+    dreadStyleId:"classic", dreadTintId:"umber", armorTintId:"bronze", laserColorId:"amber",
+  } },
+  { id:"shadow-hunter", label:"Traque nocturne", style:{
+    dreadStyleId:"ringed", dreadTintId:"obsidian", armorTintId:"gunmetal", laserColorId:"cyan",
+  } },
+  { id:"cinder-forge", label:"Cendres des Forges", style:{
+    dreadStyleId:"braided", dreadTintId:"ashen", armorTintId:"obsidian", laserColorId:"violet",
+  } },
+  { id:"desert-path", label:"Rites des dunes", style:{
+    dreadStyleId:"veteran", dreadTintId:"umber", armorTintId:"bronze", laserColorId:"electric",
+  } },
+];
+
 
 const pureRecord = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value) &&
