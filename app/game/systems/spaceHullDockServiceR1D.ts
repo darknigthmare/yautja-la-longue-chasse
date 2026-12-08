@@ -15,7 +15,7 @@ import {
  * No global player inventory is bypassed: the kit has its own V159 ship locker
  * and is paid for in the campaign's existing clan marks. */
 export type SpaceHullDockActionR1D =
-  | {kind:'buy-kit'; expectedPurchaseCount:number; expectedPriceMarks:number}
+  | {kind:'buy-kit'; expectedPurchaseSerial:number; expectedPriceMarks:number}
   | {kind:'diagnose-hull' | 'install-kit'};
 export type SpaceHullDockSaveR1D = Pick<SaveGame,
   'createdAt' | 'profile' | 'prologue' | 'shipAcquisitionV89' | 'clanShipDocking' | 'spaceRoutesV159'>;
@@ -52,8 +52,8 @@ export function actSpaceHullDockServiceR1D(
   const hull=spaceHullForPersonalShipV159(state,{shipId:ship.shipId,instanceId:ship.instanceId,
     owned:true,source:'recu-chantier-v89',reason:null,docked:true});
   if (action.kind === 'buy-kit') {
-    if (!Number.isSafeInteger(action.expectedPurchaseCount) ||
-        action.expectedPurchaseCount !== (state.shipHullSuppliesR1D?.purchases.length ?? 0) ||
+    if (!Number.isSafeInteger(action.expectedPurchaseSerial) ||
+        action.expectedPurchaseSerial !== (state.shipHullSuppliesR1D?.purchaseSerial ?? 0) ||
         action.expectedPriceMarks !== SPACE_HULL_KIT_PRICE_R1D)
       return refuse('Le devis ou le stock de votre casier a changé : vérifiez-le avant de confirmer l’achat.');
     const bought=purchaseSpaceHullKitR1D(state.shipHullSuppliesR1D,save.createdAt,ship,marks);
