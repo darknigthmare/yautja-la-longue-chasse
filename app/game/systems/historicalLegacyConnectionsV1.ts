@@ -62,6 +62,8 @@ export type HistoricalLegacyConnectionV1={
   farewellChoicesRecorded:number;
   farewellChoicesTotal:3;
   originalLoyaltyChapters:number;
+  heirLoyaltyChapters:number;
+  heirLoyaltyStatus:"not-started"|"active"|"awaiting-debrief"|"pledged"|"independent";
   nextHeirHunt:string|null;
   intro:string;
   motivation:string;
@@ -85,11 +87,14 @@ export function historicalLegacyConnectionV1(save:LegacySaveV1,successorId:unkno
      inspected.status==="invalid-save"||inspected.status==="future-version")return null;
   const firstContact=inspected.state?.contacts.find(c=>c.id===source.id);
   const sourceMember=inspected.state?.members.find(m=>m.id===source.id);
-  const playerMetSource=!!sourceMember || !!firstContact && firstContact.stage!=="discovered";
+  const playerMetSource=!!sourceMember || !!firstContact &&
+    (firstContact.stage!=="discovered" || firstContact.baselineAttempts>0 ||
+      firstContact.baselineCompletions>0);
   const farewell=inspected.state?.historicalFarewellsV1?.find(record=>record.id===source.id);
   const progress=farewell?.choiceIds.length??0;
   const oldArc=inspected.state?.loyalty?.find(record=>record.id===source.id);
-  const next=companionLoyaltyContractV1(script.id)?.chapters[0];
+  const heirArc=inspected.state?.loyalty?.find(record=>record.id===script.id);
+  const next=companionLoyaltyContractV1(script.id)?.chapters[heirArc?.chapterIndex??0];
   const passed=clock.year>=source.fateYear;
   const state:HistoricalLegacyConnectionV1["state"]=!passed?"not-yet":
     progress>=3?"farewell-complete":progress>0?"farewell-partial":
@@ -107,6 +112,8 @@ export function historicalLegacyConnectionV1(save:LegacySaveV1,successorId:unkno
     fateYear:source.fateYear,state,historyKnownToPlayer:passed,playerMetSource,
     farewellChoicesRecorded:progress,farewellChoicesTotal:3,
     originalLoyaltyChapters:oldArc?.chapterIndex??0,
+    heirLoyaltyChapters:heirArc?.chapterIndex??0,
+    heirLoyaltyStatus:heirArc?.status??"not-started",
     nextHeirHunt:next?.questId??null,
     intro,motivation:script.motive,voiceLine:script.dialogue,
     inheritsItems:false,inheritsXp:false,autoRecruited:false};
