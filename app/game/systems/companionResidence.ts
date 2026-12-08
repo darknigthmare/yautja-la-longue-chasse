@@ -2,8 +2,9 @@ import { isShipId, shipForId, type ShipId } from '../shipCatalogue';
 import type { MissionId, PlayerInventory, SaveGame } from '../types';
 import { normalizeHarvestInventoryV112 } from './harvestInventoryV112';
 import { EXCHANGE_MATERIAL_SPECIES_V147 } from './trophyUsagesV147';
-import { ACOLYTE_FORGED_BRACER_V24, acolyteBracerForV24,
-  acolyteBracerMaterialQuoteV24, normalizeAcolyteBracerV24,
+import { ACOLYTE_FORGED_BRACER_V24, ACOLYTE_BRACER_MAINTENANCE_V25,
+  acolyteBracerForV24, acolyteBracerConditionV25, acolyteBracerRepairQuoteV25,
+  acolyteBracerMaterialQuoteV24, normalizeAcolyteBracerV24, wearAcolyteBracerV25,
   type AcolyteBracerClanV24, type AcolyteBracerV24 } from './companionBracerV24';
 import { isResidentHoundIdV147 } from './huntingHoundsV147';
 import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
@@ -699,6 +700,7 @@ export type CompanionResidenceCommand =
   | { type: 'plan-refit'; id: CompanionResidentId; host: CompanionHost }
   | { type: 'forge-bracer'; id: CompanionResidentId; clanId: AcolyteBracerClanV24 }
   | { type: 'set-bracer-worn'; id: CompanionResidentId; worn: boolean; expectedWorn: boolean }
+  | { type: 'repair-bracer'; id: CompanionResidentId; expectedConditionV25: number }
   | { type: 'set-wardrobe'; id: CompanionResidentId; style: CompanionWardrobeStyleV21;
       /** Compare-and-swap with the actual prior palette, null before first styling. */
       expectedStyle: CompanionWardrobeStyleV21 | null }
@@ -786,6 +788,10 @@ function validCommand(action: unknown): action is CompanionResidenceAction {
   if (action.type === 'set-bracer-worn') return exact(action,[...base,'id','worn','expectedWorn']) &&
     isOriginalYautjaWardrobeEligibleV21(action.id) &&
     typeof action.worn==='boolean' && typeof action.expectedWorn==='boolean';
+  if (action.type === 'repair-bracer') return exact(action,[...base,'id','expectedConditionV25']) &&
+    isOriginalYautjaWardrobeEligibleV21(action.id) &&
+    Number.isSafeInteger(action.expectedConditionV25) &&
+    action.expectedConditionV25>=0 && action.expectedConditionV25<100;
   if (action.type === 'set-wardrobe') return exact(action, [...base, 'id', 'style', 'expectedStyle']) &&
     isOriginalYautjaWardrobeEligibleV21(action.id) &&
     !!normalizeCompanionWardrobeStyleV21(action.style) &&
@@ -957,7 +963,7 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   let member = next.members.find(entry => entry.id === id);
   if (!member) { member = blankMember(id, definition.source === 'clan'); next.members.push(member); }
   const availability = companionResidenceAvailability(save, member);
-  if (action.type === 'forge-bracer' || action.type === 'set-bracer-worn') {
+  if (action.type === 'forge-bracer' || action.type === 'set-bracer-worn' || action.type === 'repair-bracer') {
     if (!isOriginalYautjaWardrobeEligibleV21(id) || !definition.fieldReady)
       return refuse('Seul un chasseur Yautja original recruté peut porter ce brassard.');
     if (member.relation!=='active' || member.deployment || member.refit || crewBusy(save,member) ||
@@ -973,12 +979,43 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     const currentBracer=acolyteBracerForV24(next,id);
     if (action.type==='set-bracer-worn') {
       if (!currentBracer) return refuse('Aucun brassard individuel n’a été forgé.');
+      if (action.worn && acolyteBracerConditionV25(currentBracer)===0)
+        return refuse('Brassard hors service : répare-le avant de le remettre.');
       if (currentBracer.worn!==action.expectedWorn)
         return refuse('Le brassard a changé entre deux consultations. Relis le registre.');
       if (currentBracer.worn===action.worn) return same('Le brassard est déjà dans cet état.');
       next.bracersV24=(next.bracersV24??[]).map(item=>item.memberId===id
         ? {...item,worn:action.worn}:item);
       return finish(action.worn?'Brassard rééquipé sur son propriétaire.':'Brassard rangé pour son propriétaire.');
+    }
+    if (action.type==='repair-bracer') {
+      if (!currentBracer) return refuse('Aucun brassard personnel à réparer.');
+      const currentCondition=acolyteBracerConditionV25(currentBracer);
+      if (currentCondition!==action.expectedConditionV25)
+        return refuse('L’état du brassard a changé depuis le devis : contrôle le reçu avant de confirmer.');
+      const quote=acolyteBracerRepairQuoteV25(save.inventory,currentBracer);
+      if(!quote.eligible || !save.inventory) return refuse(quote.reason);
+      const harvest=normalizeHarvestInventoryV112(save.inventory.harvestV112);
+      const source=harvest?.archive.find(item=>
+        item.speciesId===EXCHANGE_MATERIAL_SPECIES_V147 && item.partId===currentBracer.clanId);
+      if(!harvest||!source||source.count<ACOLYTE_BRACER_MAINTENANCE_V25.repairUnits)
+        return refuse('Matériau d’atelier manquant : aucune réparation.');
+      const remaining=source.count-ACOLYTE_BRACER_MAINTENANCE_V25.repairUnits;
+      const qualityRemaining=remaining===0?0:
+        source.qualityTotal-Math.floor(
+          source.qualityTotal*ACOLYTE_BRACER_MAINTENANCE_V25.repairUnits/source.count);
+      const archive=harvest.archive.flatMap(entry=>
+        entry.speciesId===source.speciesId && entry.partId===source.partId
+          ?remaining>0?[{...entry,count:remaining,qualityTotal:qualityRemaining}]:[]
+          :[entry]);
+      const updatedMaterials=normalizeHarvestInventoryV112({...harvest,archive});
+      if(!updatedMaterials)return refuse('Matériaux incompatibles, réparation annulée sans débit.');
+      const restored=normalizeAcolyteBracerV24({...currentBracer,conditionV25:quote.restored});
+      if(!restored)return refuse('Le brassard est devenu illisible, réparation annulée.');
+      next.bracersV24=(next.bracersV24??[]).map(item=>item.memberId===id?restored:item);
+      return finish('Réparation de '+(quote.restored-currentCondition)+
+        ' points après dépense d’un matériau '+currentBracer.clanId+'. Brassard conservé par le même Acolyte.',
+        marks,undefined,{...save.inventory,harvestV112:updatedMaterials});
     }
     if (currentBracer) return refuse('Un brassard a déjà été forgé pour cet individu.');
     const quote=acolyteBracerMaterialQuoteV24(save.inventory,action.clanId);
