@@ -24,11 +24,12 @@ const LEGACY_PREY_LABELS_V112:Readonly<Record<string,string>>=Object.freeze({
 });
 const speciesLabelV112=(id:string)=>ecologyV8EnemyForId(id)?.name??enemyV7ForId(id)?.name??LEGACY_PREY_LABELS_V112[id]??"Proie de terrain";
 function SpecimenGlyphV112({item}:{item:FieldSpecimenV112}) {
-  const shape=item.partId.includes("hide")?"M18 8 28 15 38 8 44 25 38 48 18 48 12 25Z":
+  const shape=item.partId==="skull"?"M28 5C8 5 7 28 19 31V39H37V31C49 28 48 5 28 5ZM28 39V53M21 45H35M22 51H34":
+    item.partId.includes("hide")?"M18 8 28 15 38 8 44 25 38 48 18 48 12 25Z":
     item.partId.includes("tissue")?"M28 9C4 13 12 48 28 48C45 46 52 14 28 9Z":"M19 9C6 3 4 19 15 23L24 35C14 46 29 55 34 43L37 30C51 24 43 11 33 18Z";
   return <svg className={styles.glyph} viewBox="0 0 56 56" aria-hidden="true">
     <path d={shape} fill="currentColor" opacity=".3" stroke="currentColor" strokeWidth="2"/>
-    <path d="M18 29h20M28 18v23" stroke="currentColor" strokeWidth="2"/>
+    <path d={item.partId==="skull"?"M18 23h6m8 0h6M26 31h4":"M18 29h20M28 18v23"} stroke="currentColor" strokeWidth="2"/>
     {item.stage==="mounted"&&<path d="M8 3h40v50H8Z" fill="none" stroke="currentColor"/>}
   </svg>;
 }

@@ -4,7 +4,7 @@
 import type {ArmorId, FieldToolId, SaveGame} from "../types";
 import {effectiveArmorStats} from "../systems/arsenal";
 import {normalizeFieldToolIdsV111} from "../systems/fieldToolsV111";
-import {anatomyPartsV112, anatomyIntegrityV112, applyAnatomyDamageV112, type AnatomyActionV112} from "../systems/anatomyHarvestV112";
+import {anatomyPartsV112, anatomyPartEligibleV112, anatomyIntegrityV112, applyAnatomyDamageV112} from "../systems/anatomyHarvestV112";
 import {createRitesOfHuntV77, registerRitePreyV77, startHuntRiteV77, stepHuntRiteV77,
   discoverHuntRiteV77, riteOperationSecondsV77, HUNT_RITE_ACTIONS_V77,
   type RitesOfHuntV77, type HuntRiteActionV77, type RiteLiveContextV77, type RitePreyProofV77} from "../systems/ritesOfHuntV77";
@@ -270,12 +270,13 @@ export function stepIslesFieldcraftV268(state:IslesFieldcraftV268,input:IslesFie
   return {...result(state,stepped.accepted,op?stepped.message:dropped?"Carcasse déposée avant déplacement ou combat.":"",changed,0,state.rites.honorDelta-beforeHonor),witnesses};
 }
 
-const labels:Record<HuntRiteActionV77,string>={analyze:"Analyser",mark:"Marquer",flay:"Dépecer",hang:"Suspendre",carry:"Porter la carcasse",drop:"Déposer la carcasse",leave:"Laisser",erase:"Effacer la trace","harvest-hide":"Prélever la peau","harvest-tissue":"Prélever le tissu","harvest-bone":"Prélever l’os secondaire"};
+const labels:Record<HuntRiteActionV77,string>={analyze:"Analyser",mark:"Marquer",flay:"Dépecer",hang:"Suspendre",carry:"Porter la carcasse",drop:"Déposer la carcasse",leave:"Laisser",erase:"Effacer la trace","harvest-hide":"Prélever la peau","harvest-tissue":"Prélever le tissu","harvest-bone":"Prélever l’os secondaire","harvest-skull":"Prélever le crâne et la colonne"};
 export function islesFieldcraftViewV268(state:IslesFieldcraftV268,input:IslesFieldcraftInputV268){
   const context=contextFor(state,input),activeBodies=new Set(context.prey.map(p=>p.id));
   const nearest=state.rites.corpses.filter(c=>activeBodies.has(c.id)&&!c.erased&&bodyFor(state,c.id)&&distance(bodyFor(state,c.id)!.position,input.actor)<=88/PX)
     .sort((a,b)=>distance(bodyFor(state,a.id)!.position,input.actor)-distance(bodyFor(state,b.id)!.position,input.actor))[0];
-  const actions=nearest?HUNT_RITE_ACTIONS_V77.map(action=>{
+  const actions=nearest?HUNT_RITE_ACTIONS_V77.filter(action=>action!=="harvest-skull"||
+    anatomyPartsV112(nearest.sourceEnemyId).some(part=>part.action===action&&anatomyPartEligibleV112(part,nearest))).map(action=>{
     const support=input.supports?.filter(s=>s.suitable&&distance(s,input.actor)<=180/PX).sort((a,b)=>distance(a,input.actor)-distance(b,input.actor))[0];
     const projected=action==="hang"?hangingProjection(state,input,nearest.id,support?.id):{rites:state.rites,context,restore:(r:RitesOfHuntV77)=>r};
     const dishonor=(action==="flay"||action==="hang")&&(nearest.protectedPrey||!nearest.worthy);

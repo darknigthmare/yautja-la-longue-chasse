@@ -1,6 +1,6 @@
 import {carriedFieldSpecimensV112} from "./fieldStashV112.ts";
 import type { WorldBlueprint } from "./worldBlueprints";
-import { anatomyPartsV112, anatomyIntegrityV112, anatomyBodyMassV112, specimenQualityV112, makeAnatomySpecimenV112 } from "./anatomyHarvestV112.ts";
+import { anatomyPartsV112, anatomyPartEligibleV112, anatomyIntegrityV112, anatomyBodyMassV112, specimenQualityV112, makeAnatomySpecimenV112 } from "./anatomyHarvestV112.ts";
 import { CARCASS_HANG_DROP_V112, carcassFitsSocketV112 } from "./carcassSupportsV112.ts";
 import type { FieldSpecimenV112 } from "./harvestInventoryV112";
 import {fieldLoadV112,TOOL_WEAR_PER_COMPLETION_V112} from "./harvestInventoryV112.ts";
@@ -167,7 +167,7 @@ export function huntRiteMenuSnapshotV77(state:RitesOfHuntV77,actor:{x:number;y:n
     Math.hypot(s.x-actor.x,s.y-actor.y)<=180&&corpse.y-s.y>=90&&!state.corpses.some(c=>c.id!==corpse.id&&c.supportId===s.id))
     .sort((a,b)=>Math.hypot(a.x-actor.x,a.y-actor.y)-Math.hypot(b.x-actor.x,b.y-actor.y))[0];
   const canHang=carrying&&corpse.flayed&&!corpse.supportId&&!!support&&!worksiteLockedReason;
-  const parts=anatomyPartsV112(corpse.sourceEnemyId).map(part=>{
+  const parts=anatomyPartsV112(corpse.sourceEnemyId).filter(part=>anatomyPartEligibleV112(part,corpse)).map(part=>{
     const item=makeAnatomySpecimenV112(state.runId,corpse.id,corpse.sourceEnemyId,part.action,corpse.integrity??100,corpse.analyzed)!;
     const harvested=state.completedEventIds.includes(part.action+':'+corpse.id);
     const preview=harvested?undefined:options.specimenPreview?.(item);

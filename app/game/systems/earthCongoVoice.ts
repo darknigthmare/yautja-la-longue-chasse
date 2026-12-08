@@ -9,6 +9,13 @@ export const CONGO_VOICES = [
 export const CONGO_OUTPUTS = { voix: "À voix haute", radio: "Sur la radio du camp" } as const;
 export type CongoOutput = keyof typeof CONGO_OUTPUTS;
 export type CongoVoice = typeof CONGO_VOICES[number];
+export type CongoFrequency = CongoVoice["frequency"];
+
+/** Called only after the native order AND its save have returned success. */
+export function congoCapturedFrequencyV270(contractId: string, goalId: string | undefined, commandKind: string, accepted: boolean): CongoFrequency | null {
+  if (!accepted || contractId !== "T-CT-07A" || commandKind !== "interact") return null;
+  return goalId === "radios-a" ? "A" : goalId === "radios-b" ? "B" : null;
+}
 
 export function congoVoiceRecorded(voice: CongoVoice, completed: readonly string[]) {
   return completed.includes(voice.frequency === "A" ? "radios-a" : "radios-b");

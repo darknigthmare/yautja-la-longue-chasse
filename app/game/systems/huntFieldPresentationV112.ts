@@ -1,4 +1,4 @@
-import { anatomyPartsV112 } from './anatomyHarvestV112.ts';
+import { anatomyPartsV112, anatomyPartEligibleV112 } from './anatomyHarvestV112.ts';
 import type { AnatomyActionV112 } from './anatomyHarvestV112';
 import type { HuntRiteActionV77, RiteCorpseV77 } from './ritesOfHuntV77';
 import {
@@ -28,6 +28,8 @@ export interface HuntFieldWorkV112 {
   facing: -1 | 1;
   settle: number;
   stroke: number;
+  /** A real skull rite rises from incision to a held anatomical attachment. */
+  pull?: number;
 }
 /** World-space length used by BOTH the actual drawn tool and its reach check. */
 export const HUNT_FIELD_TOOL_LENGTH_V112 = 13;
@@ -38,6 +40,7 @@ const labels = {
   'harvest-hide': 'Détacher la peau',
   'harvest-tissue': 'Isoler le tissu',
   'harvest-bone': 'Dégager l’os secondaire',
+  'harvest-skull': 'Extraire le crâne et la colonne',
 } as const;
 
 export function describeHuntFieldWorkV112(input: HuntFieldWorkInputV112): HuntFieldWorkV112 | null {
@@ -56,12 +59,16 @@ export function describeHuntFieldWorkV112(input: HuntFieldWorkInputV112): HuntFi
   const edgeX = facing > 0 ? Math.max(centerX + 6, nearEdge) : Math.min(centerX - 6, nearEdge);
   const settle = ease(progress / .12) * (1 - ease((progress - .92) / .08));
   const active = progress > .12 && progress < .92;
-  const stroke = active ? Math.sin(input.elapsed * (action === 'harvest-bone' ? 9 : 13)) * settle : 0;
+  const pull = action === 'harvest-skull' ? ease((progress - .38) / .48) : 0;
+  const stroke = active ? Math.sin(input.elapsed * (action === 'harvest-bone' || action === 'harvest-skull' ? 9 : 13)) * settle * (1 - pull) : 0;
+  const nearY = input.corpse.y - 7 - corpseHeight * .12;
+  const liftX = centerX + facing * input.player.width * .72;
+  const liftY = input.player.y + input.player.height * .45;
   return {
     action, label: labels[action], progress, elapsed: input.elapsed, duration: input.duration,
     phase: progress < .12 ? 'approach' : progress < .92 ? 'work' : 'secure',
-    workPoint: { x: edgeX + stroke * 2, y: input.corpse.y - 7 - corpseHeight * .12 },
-    playerCenterX: centerX, facing, settle, stroke,
+    workPoint: { x: edgeX + (liftX - edgeX) * pull + stroke * 2, y: nearY + (liftY - nearY) * pull },
+    playerCenterX: centerX, facing, settle, stroke, pull,
   };
 }
 
@@ -84,10 +91,11 @@ export function solveHuntFieldWorkRigV112(input: HunterRigInput, work: HuntField
     aimAngle: undefined, handAimAngle: undefined, recoil: 0, jointRotations: undefined,
     rootOffset: undefined, rootRotation: 0 };
   const standing = solveHunterRig(base);
+  const kneel = work.settle * (1 - (work.pull ?? 0) * .62);
   const joints: NonNullable<HunterRigInput['jointRotations']> = {
-    pelvis: -.06 * work.settle, torso: .42 * work.settle, head: .12 * work.settle,
+    pelvis: -.06 * kneel, torso: .42 * kneel, head: .12 * kneel,
   };
-  const posed: HunterRigInput = { ...base, rootOffset: { x: 12 * work.settle, y: 60 * work.settle }, jointRotations: joints };
+  const posed: HunterRigInput = { ...base, rootOffset: { x: 12 * kneel, y: 60 * kneel }, jointRotations: joints };
   const body = solveHunterRig(posed);
   const pelvisInverse = invertAffine(body.bones.pelvis);
   // Knees bend, while both original foot pivots remain planted at their idle
@@ -144,11 +152,14 @@ export interface PreparedCorpsePresentationV112 {
   parts: { action: AnatomyActionV112; label: string; harvested: boolean }[];
 }
 export function describePreparedCorpseV112(
-  corpse: Pick<RiteCorpseV77, 'id' | 'sourceEnemyId' | 'x' | 'y' | 'flayed'>,
+  corpse: Pick<RiteCorpseV77, 'id' | 'sourceEnemyId' | 'x' | 'y' | 'flayed'> &
+    Partial<Pick<RiteCorpseV77, 'kind' | 'worthy' | 'protectedPrey'>>,
   completedEventIds: readonly string[],
 ): PreparedCorpsePresentationV112 {
   return { id: corpse.id, x: corpse.x, y: corpse.y, prepared: corpse.flayed,
-    parts: anatomyPartsV112(corpse.sourceEnemyId).map(part => ({ action: part.action, label: part.label,
+    parts: anatomyPartsV112(corpse.sourceEnemyId).filter(part => anatomyPartEligibleV112(part, {
+      kind: corpse.kind ?? '', worthy: corpse.worthy === true, protectedPrey: corpse.protectedPrey !== false,
+    })).map(part => ({ action: part.action, label: part.label,
       harvested: completedEventIds.includes(`${part.action}:${corpse.id}`) })) };
 }
 
@@ -203,13 +214,16 @@ export function drawHuntFieldWorkV112(
   const hand = frame.anchors.handGrip;
   const dx = work.workPoint.x - hand.x, dy = work.workPoint.y - hand.y;
   const angle = Math.atan2(dy, dx), toolLength = HUNT_FIELD_TOOL_LENGTH_V112;
-  context.save(); context.globalAlpha = .95 * work.settle;
+  context.save(); context.globalAlpha = .95 * work.settle * (1 - (work.pull ?? 0));
   context.translate(hand.x, hand.y); context.rotate(angle);
   context.fillStyle = '#413c2d'; context.strokeStyle = '#ccb98d'; context.lineWidth = 1;
   context.fillRect(-4, -2.5, 7, 5); context.strokeRect(-4, -2.5, 7, 5);
   context.fillStyle = '#dce0cb'; context.beginPath(); context.moveTo(3, -2); context.lineTo(toolLength, -1);
   context.lineTo(toolLength - 3, 2); context.lineTo(3, 2); context.closePath(); context.fill();
   context.restore();
+  // The lifted head is the work attachment. A second intent line or meter at
+  // this moving point would cross its face; the existing rite HUD owns progress.
+  if (work.action === 'harvest-skull' && work.progress >= .38) return;
   context.save();
   context.strokeStyle = '#eed6a3'; context.lineWidth = 1.3;
   const span = 4 + work.progress * 10;
