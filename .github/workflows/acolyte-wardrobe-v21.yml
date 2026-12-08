@@ -7,6 +7,7 @@ on:
     paths:
       - 'app/game/systems/companionWardrobeV21.ts'
       - 'app/game/systems/companionArmorDyesV22.ts'
+      - 'app/game/systems/companionArmorDetailsV23.ts'
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/CompanionWardrobePanelV21.tsx'
       - 'app/game/CompanionResidencePanel.tsx'
@@ -15,6 +16,7 @@ on:
       - 'app/game/GameClient.tsx'
       - 'tests/companion-wardrobe-v21.test.mjs'
       - 'tests/companion-armor-dyes-v22.test.mjs'
+      - 'tests/companion-armor-details-v23.test.mjs'
       - 'tests/companion-residence.test.mjs'
       - '.github/workflows/acolyte-wardrobe-v21.yml'
   push:
@@ -22,6 +24,7 @@ on:
     paths:
       - 'app/game/systems/companionWardrobeV21.ts'
       - 'app/game/systems/companionArmorDyesV22.ts'
+      - 'app/game/systems/companionArmorDetailsV23.ts'
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/CompanionWardrobePanelV21.tsx'
       - 'app/game/CompanionResidencePanel.tsx'
@@ -30,6 +33,7 @@ on:
       - 'app/game/GameClient.tsx'
       - 'tests/companion-wardrobe-v21.test.mjs'
       - 'tests/companion-armor-dyes-v22.test.mjs'
+      - 'tests/companion-armor-details-v23.test.mjs'
       - 'tests/companion-residence.test.mjs'
       - '.github/workflows/acolyte-wardrobe-v21.yml'
   workflow_dispatch:
@@ -83,12 +87,14 @@ jobs:
           node --experimental-strip-types --test --test-concurrency=1
           tests/companion-wardrobe-v21.test.mjs
           tests/companion-armor-dyes-v22.test.mjs
+          tests/companion-armor-details-v23.test.mjs
           tests/companion-residence.test.mjs
       - name: ESLint modified wardrobe and panel
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionWardrobeV21.ts
           app/game/systems/companionArmorDyesV22.ts
+          app/game/systems/companionArmorDetailsV23.ts
           app/game/CompanionWardrobePanelV21.tsx
           app/game/CompanionResidencePanel.tsx
           app/game/CompanionQuartersScene.tsx
