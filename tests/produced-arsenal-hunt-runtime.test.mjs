@@ -7,7 +7,7 @@ import ts from "typescript";
 import { build } from "esbuild";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const batchModels = new Set(JSON.parse(await readFile(root + "production/modular-weapons-20261207/spec.json", "utf8")).weapons.map(entry => entry.id));
+const batchModels = new Set(JSON.parse(await readFile(root + "production/modular-weapons-20261207/spec.json", "utf8")).weapons.map(entry => entry.modelId ?? entry.id));
 const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/producedArsenal.ts";
@@ -770,6 +770,81 @@ test("the selected Jotun gauntlet applies a sonic impact only inside its visible
     runtime.playerWeapon(occupied.state, occupied.mission, occupied.loadout, occupied.inventory, selected);
     assert.equal(occupied.state.player.energy, 100, "an occupied sonic forearm cannot discharge");
     assert.equal(occupied.state.player.weaponCooldown, 0);
+  }
+});
+
+test("the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs", () => {
+  const runtime = nativeRuntime(), f = fixture("wrist-gauntlet"), modelId = "feral-gauntlet-neca";
+  const appearance = { producedArsenalSelections: { "wrist-gauntlet": modelId } };
+  assert.equal(m.selectedProducedArsenal(appearance, "wrist-gauntlet").id, modelId, "the real installed catalogue selects Feral");
+  assert.ok(m.MODULAR_WEAPON_KITS.some(kit => kit.modelId === modelId), "the profile belongs to a delivered native kit");
+  const profile = m.resolveWeaponModelGameplay("wrist-gauntlet", modelId);
+  const attack = m.resolveWeaponModelAttack("wrist-gauntlet", m.effectiveWeaponStats("wrist-gauntlet", 0), 0, modelId);
+  assert.equal(profile.mechanism, "targeting");
+  assert.deepEqual([attack.rangePx, attack.energyCost, attack.cooldownSeconds, attack.maxTargetHits], [248, 11.9, 2.16, 2]);
+  assert.deepEqual(m.weaponModelImpactControl("wrist-gauntlet", modelId), { restrainSeconds: 0, pullSpeedPx: 0, pushSpeedPx: 0 });
+  assert.equal(profile.bleeding, null); assert.equal(profile.heatPerUse, 0);
+  const origin = { x: f.state.player.x + f.state.player.width / 2, y: f.state.player.y + f.state.player.height * 0.4 };
+  const target = (id, x, y = 0) => ({ ...prey(id, origin.x + x - 5, origin.y + y - 10), scanned: false });
+  const nearest = target("nearest-visible", 90), second = target("second-visible", 130, 5), third = target("third-visible", 160),
+    wall = target("nearer-behind-wall", 35, 20), cover = target("nearer-behind-cover", 50, -30),
+    rear = target("behind-hunter", -30), outside = target("outside-cone", 10, -80), far = target("out-of-range", 249),
+    dead = { ...target("dead", 20), alive: false }, inactive = { ...target("inactive", 25), active: false };
+  f.state.world.platforms = [{ id: "scan-wall", x: origin.x + 17, y: origin.y + 5, width: 3, height: 20, collision: "solid" }];
+  f.state.world.covers = [{ id: "scan-cover", x: origin.x + 25, y: origin.y - 22, width: 3, height: 12, protection: 1 }];
+  f.state.enemies = [third, far, second, wall, rear, nearest, cover, outside, dead, inactive];
+  const before = new Map(f.state.enemies.map(enemy => [enemy.id, plain(enemy)]));
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+  assert.deepEqual(f.state.enemies.filter(enemy => enemy.scanned).map(enemy => enemy.id).sort(), [nearest.id, second.id]);
+  assert.equal(f.state.player.energy, 88.1); assert.equal(f.state.player.weaponCooldown, 2.16);
+  assert.equal(f.state.player.weaponAmmo[1], -1); assert.equal(f.state.projectiles.length, 0); assert.deepEqual(runtime.hits, []);
+  assert.equal(f.state.player.weaponMechanics.models[modelId].heat, 0);
+  assert.equal(f.state.player.weaponMechanics.shieldRemainingSeconds, 0);
+  for (const enemy of f.state.enemies) {
+    const { scanned, ...after } = plain(enemy), { scanned: previousScan, ...previous } = before.get(enemy.id);
+    assert.deepEqual(after, previous, `${enemy.id}: targeting changes no damage, restraint, telegraph or velocity`);
+  }
+  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+  assert.equal(f.state.player.energy, 88.1, "another request during cooldown cannot spend energy again");
+  assert.equal(third.scanned, false, "cooldown cannot reveal an additional target");
+});
+
+test("Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again", () => {
+  const blockers = [
+    ["ritual", f => { f.state.huntRites = { operation: { action: "flay" } }; }, f => { f.state.huntRites.operation = null; }],
+    ["trophy", f => { f.state.trophyExtracting = true; }, f => { f.state.trophyExtracting = false; }],
+    ["victory", f => { f.state.trophyVictory = { complete: false }; }, f => { f.state.trophyVictory.complete = true; }],
+    ["climbing", f => { f.state.player.climbing = true; }, f => { f.state.player.climbing = false; }],
+    ["treatment", f => { f.state.player.medicompTreatment = { interrupted: false }; }, f => { f.state.player.medicompTreatment.interrupted = true; }],
+    ["melee", f => { f.state.player.melee = m.requestHuntMeleeAttack(f.state.player.melee,
+      { weaponId: "wristblades", damage: 30, cooldownSeconds: 0.26, reachPx: 112, maxTargetHits: 2,
+        noiseLoudness: 0.5, noiseRadius: 280 }, 1).state; }, f => { f.state.player.melee = m.createHuntMeleeState(); }],
+    ["parry", f => { f.state.player.melee = m.requestHuntMeleeParry(f.state.player.melee).state; }, f => { f.state.player.melee = m.createHuntMeleeState(); }],
+    ["boarding", f => { f.state.dropShip = { phase: "boarding" }; }, f => { f.state.dropShip = undefined; }],
+    ["dead", f => { f.state.phase = "dead"; }, f => { f.state.phase = "target"; }],
+    ["finished", f => { f.state.phase = "finished"; }, f => { f.state.phase = "target"; }],
+    ["energy", f => { f.state.player.energy = 0; }, f => { f.state.player.energy = 100; }],
+    ["jam", f => { f.state.energyWeaponsLocked = true; }, f => { f.state.energyWeaponsLocked = false; }],
+    ["cooldown", f => { f.state.player.weaponCooldown = 0.5; }, f => { f.state.player.weaponCooldown = 0; }],
+  ];
+  for (const modelId of ["feral-gauntlet-neca", "jungle-wrist-gauntlet", "city-wrist-gauntlet"]) for (const [label, block, release] of blockers) {
+    const runtime = nativeRuntime(), f = fixture("wrist-gauntlet"), enemy = { ...prey("visible", 400, 385), scanned: false };
+    const appearance = { producedArsenalSelections: { "wrist-gauntlet": modelId } };
+    assert.equal(m.selectedProducedArsenal(appearance, "wrist-gauntlet").id, modelId);
+    f.state.enemies = [enemy]; block(f);
+    const previous = { energy: f.state.player.energy, cooldown: f.state.player.weaponCooldown, enemy: plain(enemy) };
+    runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+    assert.equal(f.state.player.energy, previous.energy, `${modelId}:${label}: no cost while blocked`);
+    assert.equal(f.state.player.weaponCooldown, previous.cooldown, `${modelId}:${label}: no new cooldown while blocked`);
+    assert.deepEqual(plain(enemy), previous.enemy, `${modelId}:${label}: no targeting through the gate`);
+    assert.equal(f.state.player.weaponMechanics, undefined, "a rejected request cannot create a mechanism or deploy a different power");
+    release(f);
+    const energy = f.state.player.energy;
+    runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+    assert.equal(enemy.scanned, true, `${modelId}:${label}: releasing the gate restores normal control`);
+    assert.ok(f.state.player.energy < energy); assert.ok(f.state.player.weaponCooldown > 0);
+    assert.equal(enemy.health, 1000); assert.equal(enemy.restrainedUntil, 0); assert.equal(enemy.pendingAttackId, "attack");
+    assert.equal(f.state.projectiles.length, 0); assert.deepEqual(runtime.hits, []);
   }
 });
 

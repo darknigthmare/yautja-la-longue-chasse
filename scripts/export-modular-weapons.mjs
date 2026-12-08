@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 /** Portable native asset pack. Only the overview thumbnails are resized. */
-import {readFile,writeFile,mkdir,copyFile} from 'node:fs/promises';
+import {readFile,writeFile,mkdir,copyFile,cp} from 'node:fs/promises';
 import {existsSync} from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {isDeepStrictEqual} from 'node:util';
 import {build} from 'esbuild';
 import sharp from 'sharp';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -13,10 +14,28 @@ const out=path.resolve(destination),production=path.join(root,'production/modula
 const readJson=async p=>JSON.parse(await readFile(p,'utf8'));
 const spec=await readJson(path.join(production,'spec.json'));
 const catalog=await readJson(path.join(production,'compiled-arsenal.json'));
+const installedCatalog=await readJson(path.join(root,'app/game/data/producedArsenal.json'));
+const exportAssetIds=new Set(catalog.entries.flatMap(entry=>entry.visuals.map(view=>view.assetId)));
+const installedAssets=new Map(installedCatalog.assets.map(asset=>[asset.id,asset]));
+const exportAssets=new Map();
+for(const asset of catalog.assets){
+  if(exportAssets.has(asset.id))throw Error('Duplicate export asset: '+asset.id);
+  if(!isDeepStrictEqual(installedAssets.get(asset.id),asset))throw Error('Export asset differs from installed catalogue: '+asset.id);
+  exportAssets.set(asset.id,asset);
+}
+for(const id of exportAssetIds){
+  const asset=installedAssets.get(id);
+  if(!asset)throw Error('Missing referenced companion: '+id);
+  if(!exportAssets.has(id))exportAssets.set(id,asset);
+}
+if([...exportAssets.keys()].some(id=>!exportAssetIds.has(id)))throw Error('Unreferenced export asset');
+catalog.assets=[...exportAssets.values()];
 const kits=await readJson(path.join(root,'app/game/data/modularWeaponKits.json'));
 const gameplay=await readJson(path.join(production,'gameplay/profiles.json'));
-const ids=new Set(spec.weapons.map(w=>w.id));
-if(kits.kits.length!==ids.size||gameplay.models.filter(w=>ids.has(w.id)).length!==ids.size)throw Error('Export source is stale');
+const kitIds=new Set(spec.weapons.map(w=>w.id));
+const modelIds=new Set(spec.weapons.map(w=>w.modelId??w.id));
+if(kits.kits.length!==kitIds.size||kits.kits.some(k=>!kitIds.has(k.id)||!modelIds.has(k.modelId))
+  ||gameplay.models.filter(w=>modelIds.has(w.id)).length!==modelIds.size)throw Error('Export source is stale');
 await mkdir(out,{recursive:true});
 await mkdir(path.join(out,'masters'),{recursive:true});
 for(const a of catalog.assets)await copyFile(path.join(root,'public'+a.src),path.join(out,'masters',a.id+'.png'));
@@ -29,13 +48,35 @@ await writeFile(path.join(out,'native-geometry.json'),JSON.stringify({
   kits:kits.kits.map(kit=>({...kit,projectMasterSrc:kit.masterSrc,masterSrc:'masters/'+path.basename(kit.masterSrc),
     parts:kit.parts.map(part=>({...part,projectSrc:part.src,src:'parts/'+kit.id+'/'+part.id+'.png'}))})),
   nativeAssetDirectory:'masters',nativePartDirectory:'parts',
+  catalogueEntries:catalog.entries,
   masters:catalog.assets.map(asset=>({...asset,projectSrc:asset.src,src:'masters/'+asset.id+'.png'})),
 },null,2)+'\n');
-await writeFile(path.join(out,'gameplay.json'),JSON.stringify({...gameplay,models:gameplay.models.filter(m=>ids.has(m.id))},null,2)+'\n');
+await writeFile(path.join(out,'gameplay.json'),JSON.stringify({...gameplay,models:gameplay.models.filter(m=>modelIds.has(m.id))},null,2)+'\n');
 await copyFile(path.join(production,'verification.json'),path.join(out,'pixel-verification.json'));
 await copyFile(path.join(production,'gameplay/model-register.md'),path.join(out,'GAMEPLAY.md'));
 await copyFile(path.join(production,'gameplay/README.md'),path.join(out,'GAMEPLAY-MECANIQUES.md'));
 const reportFiles=[
+  ['continuation-20261208b.md','BILAN-20261208B.md'],
+  ['qa/continuation-20261208b/verification.json','VERIFICATION-20261208B.json'],
+  ['qa/continuation-20261208b/browser/verification.json','NAVIGATEUR-20261208B.json'],
+  ['qa/continuation-20261208b/portable/verification.json','PAQUET-20261208B.json'],
+  ['qa/continuation-20261208b/portable/capture-jaw.json','CAPTURE-JAW-20261208B.json'],
+  ['qa/continuation-20261208b/tests.json','TESTS-20261208B.json'],
+  ['qa/continuation-20261208b/native-render-tests.json','RENDU-NATIF-20261208B.json'],
+  ['qa/continuation-20261208b/typecheck-hunt.json','TYPES-CHASSE-20261208B.json'],
+  ['qa/continuation-20261208b/typecheck-ui.json','TYPES-INTERFACE-20261208B.json'],
+  ['qa/continuation-20261208b/retention.json','RETENTION-20261208B.json'],
+  ['qa/continuation-20261208b/browser/visual-review.json','REVUE-VISUELLE-20261208B.json'],
+  ['qa/continuation-20261208b/browser/crash-analysis.md','ANALYSE-NAVIGATEUR-20261208B.md'],
+  ['continuation-20261208b/native-review.md','DECOUPES-20261208B.md'],
+  ['qa/continuation-20261208b/independent-review.md','REVUE-INDEPENDANTE-20261208B.md'],
+  ['continuation-20261208.md','BILAN-20261208.md'],
+  ['qa/continuation-20261208/summary.json','VERIFICATION-20261208.json'],
+  ['qa/continuation-20261208/browser/verification.json','NAVIGATEUR-20261208.json'],
+  ['qa/continuation-20261208/browser/visual-review.json','REVUE-VISUELLE-20261208.json'],
+  ['qa/continuation-20261208/portable/verification.json','PAQUET-20261208.json'],
+  ['qa/continuation-20261208/portable/capture-jaw-browser.json','CAPTURE-JAW-NAVIGATEUR-20261208.json'],
+  ['qa/continuation-20261208/portable/capture-jaw-source-hashes.json','CAPTURE-JAW-EMPREINTES-20261208.json'],
   ['continuation.md','REPRISE.md'],
   ['next-wave.md','NOUVELLE_VAGUE.md'],
   ['next-wave-gameplay.md','GAMEPLAY-NOUVELLE-VAGUE.md'],
@@ -55,6 +96,17 @@ const reportFiles=[
   ['research/next-wave-reference-manifest.json','references-next-wave.json'],
   ['research/remaining-model-readiness-20261207.md','REFERENCES-A-POURSUIVRE.md'],
   ['research/remaining-model-readiness-20261207.json','references-readiness.json'],
+  ['continuation-20261208-inspector.md','INSPECTEUR-20261208.md'],
+  ['continuation-20261208/legacy-kit-review.md','DECOUPES-20261208.md'],
+  ['qa/continuation-20261208/retention.json','RETENTION-20261208.json'],
+  ['qa/continuation-20261208/tests.json','TESTS-20261208.json'],
+  ['qa/continuation-20261208/typecheck-hunt.json','TYPES-CHASSE-20261208.json'],
+  ['qa/continuation-20261208/typecheck-ui.json','TYPES-INTERFACE-20261208.json'],
+  ['continuation-20261208-gameplay.md','PHYSIQUE-20261208.md'],
+  ['research/continuation-20261208.md','RECHERCHE-20261208.md'],
+  ['research/continuation-20261208.json','research-20261208.json'],
+  ['continuation-20261208/generations.json','generation-provenance-20261208.json'],
+  ['continuation-20261208/generations-more.json','generation-provenance-20261208-more.json'],
 ];
 const localReportLinks=new Map([...reportFiles,
   ['gameplay/model-register.md','GAMEPLAY.md'],['gameplay/README.md','GAMEPLAY-MECANIQUES.md']]
@@ -75,21 +127,23 @@ for(const [source,target] of reportFiles){
 await writeFile(path.join(out,'GAMEPLAY-MECANIQUES.md'),await reportText('gameplay/README.md'));
 const references=catalog.entries.map(w=>`## ${w.label}\n\n${w.note}\n\n${w.sourceUrls.map(u=>'- '+u).join('\n')}`).join('\n\n');
 await writeFile(path.join(out,'REFERENCES.md'),'# Références et limites artistiques\n\nAucun de ces maîtres générés ne porte une certification canonique 1:1.\n\n'+references+'\n');
-await writeFile(path.join(out,'LIRE_MOI.md'),`# Yautja — arsenal modulaire\n\n${kits.kits.length} modèles, ${catalog.assets.length} vues complètes et ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces PNG séparées.\n\nOuvrir **index.html** pour examiner les assemblages, écarter les pièces, afficher les pivots et tester le déploiement. Ce fichier fonctionne avec les dossiers voisins ; conserver leur organisation.\n\n## Importer dans un logiciel d’animation\n\n- Chaque PNG de pièce conserve les pixels de son maître : une unité source = un pixel, sans redimensionnement individuel.\n- Le rectangle source donne la position du coin supérieur gauche de chaque découpe dans le maître.\n- Le pivot est exprimé dans les coordonnées du maître ; le pivot local d’une découpe vaut pivot − sourceRect.xy.\n- Les relations parentId et joint définissent les mouvements proposés. L’assemblage au déploiement 1 reconstitue exactement l’image source.\n- Appliquer le même facteur de taille à toutes les pièces d’un modèle.\n\nLes valeurs du jeu, les amplitudes d’animation et les placements sur le personnage sont des choix de La Longue Chasse. Les faces cachées absentes des références restent absentes. Le contrôle pixel par pixel ne certifie pas la fidélité aux œuvres.\n\n**planche-apercu.png** est une planche de vignettes réduites, chacune ajustée à sa case. Pour l’échelle de travail, utiliser exclusivement les PNG natifs et les coordonnées JSON.\n\nLes références et les réserves sont dans REFERENCES.md ; les actions et valeurs réellement implémentées sont dans GAMEPLAY.md et gameplay.json.\n`);
-const titles=Object.fromEntries(catalog.entries.map(e=>[e.id,e.label]));
+await writeFile(path.join(out,'LIRE_MOI.md'),`# Yautja — arsenal modulaire\n\n${modelIds.size} modèles équipables, ${kits.kits.length} kits de vues, ${catalog.assets.length} images maîtres/compagnons et ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces PNG séparées. Un modèle peut posséder plusieurs états et un compagnon ne devient pas une nouvelle arme.\n\nLe bilan actuel se trouve dans **BILAN-20261208B.md**, avec ses reçus dans **VERIFICATION-20261208B.json**, **PAQUET-20261208B.json** et **NAVIGATEUR-20261208B.json**. Les documents des vagues antérieures sont conservés comme historique et portent leurs propres périmètres.\n\nOuvrir **index.html** pour examiner les assemblages, écarter les pièces, afficher les pivots et tester le déploiement. Ce fichier fonctionne avec les dossiers voisins ; conserver leur organisation.\n\n## Importer dans un logiciel d’animation\n\n- Chaque PNG de pièce conserve les pixels de son maître : une unité source = un pixel, sans redimensionnement individuel.\n- Le rectangle source donne la position du coin supérieur gauche de chaque découpe dans le maître.\n- Le pivot est exprimé dans les coordonnées du maître ; le pivot local d’une découpe vaut pivot − sourceRect.xy.\n- Les relations parentId et joint définissent les mouvements proposés. L’assemblage au déploiement 1 reconstitue exactement l’image source.\n- Appliquer le même facteur de taille à toutes les pièces d’un modèle.\n\nLes valeurs du jeu, les amplitudes d’animation et les placements sur le personnage sont des choix de La Longue Chasse. Les faces cachées absentes des références restent absentes. Le contrôle pixel par pixel ne certifie pas la fidélité aux œuvres.\n\n**planche-apercu.png** est une planche de vignettes réduites, chacune ajustée à sa case. Pour l’échelle de travail, utiliser exclusivement les PNG natifs et les coordonnées JSON.\n\nLes références et les réserves sont dans REFERENCES.md ; les actions et valeurs réellement implémentées sont dans GAMEPLAY.md et gameplay.json.\n\n## Capture Jaw, module véhicule séparé\n\nLe dossier **vehicle-capture-jaw** contient un maître complet, quatre pièces natives supplémentaires et son propre **index.html**. La fiche de gameplay de ce module est une proposition détaillée ; son attaque véhicule reste non raccordée au jeu. Ses quatre pièces ne sont pas incluses dans le total des pièces équipables ci-dessus. L’inspecteur ne simule aucun mouvement mécanique non vérifié.\n`);
+const entryTitles=Object.fromEntries(catalog.entries.map(e=>[e.id,e.label]));
+const stateTitles={folded:'replié',extended:'déployé',deployed:'déployé',coiled:'enroulé',alternate:'autre vue',default:'vue principale'};
+const titles=Object.fromEntries(kits.kits.map(k=>[k.id,`${entryTitles[k.modelId]}${k.id!==k.modelId?' · '+(stateTitles[catalog.entries.find(e=>e.id===k.modelId)?.visuals.find(v=>v.assetId===k.visualId)?.state]??'vue principale'):''}`]));
 const source=`import React,{useState} from 'react';import{createRoot}from'react-dom/client';
 import Inspector from './app/game/ModularWeaponInspector';import{MODULAR_WEAPON_KITS}from'./app/game/modularWeapons';
 const titles=${JSON.stringify(titles)};function Pack(){const[id,setId]=useState(MODULAR_WEAPON_KITS[0].id);return <main>
-<header><p>YAUTJA · LA LONGUE CHASSE</p><h1>Arsenal modulaire</h1><p>${kits.kits.length} modèles · ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces natives</p></header>
+<header><p>YAUTJA · LA LONGUE CHASSE</p><h1>Arsenal modulaire</h1><p>${modelIds.size} modèles · ${kits.kits.length} kits · ${kits.kits.reduce((n,k)=>n+k.parts.length,0)} pièces natives</p></header>
 <label>Équipement <select value={id} onChange={e=>setId(e.target.value)}>{MODULAR_WEAPON_KITS.map(k=><option key={k.id} value={k.id}>{titles[k.id]}</option>)}</select></label>
-<Inspector key={id} visualId={id}/><footer>Coordonnées communes aux pièces ; fidélité aux œuvres à valider avec les références. <a href="LIRE_MOI.md">Guide d’importation</a> · <a href="GAMEPLAY.md">Gameplay</a> · <a href="REFERENCES.md">Références</a></footer></main>}createRoot(document.getElementById('root')).render(<Pack/>);`;
+<Inspector key={id} visualId={id}/><footer>Coordonnées communes aux pièces ; fidélité aux œuvres à valider avec les références. <a href="LIRE_MOI.md">Guide d’importation</a> · <a href="GAMEPLAY.md">Gameplay</a> · <a href="REFERENCES.md">Références</a> · <a href="vehicle-capture-jaw/index.html">Capture Jaw — module véhicule en attente</a></footer></main>}createRoot(document.getElementById('root')).render(<Pack/>);`;
 const bundle=await build({stdin:{contents:source,loader:'tsx',resolveDir:root},bundle:true,write:false,platform:'browser',format:'iife',jsx:'automatic',target:'es2022',minify:true,outfile:'pack.js',logLevel:'silent'});
 const js=bundle.outputFiles.find(f=>f.path.endsWith('.js')).text.replaceAll('/assets/produced-arsenal/','masters/').replaceAll('/assets/modular-weapons/','parts/').replaceAll('</script','<\\/script');
 const css=bundle.outputFiles.find(f=>f.path.endsWith('.css'))?.text??'';
 await writeFile(path.join(out,'index.html'),`<!doctype html><html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yautja — arsenal modulaire</title><style>${css}body{margin:0;background:#0d1712;color:#edf1e9;font:16px system-ui,sans-serif}main{max-width:980px;margin:auto;padding:28px}header{border-bottom:1px solid #536447;padding-bottom:15px;margin-bottom:20px}header>p:first-child{color:#d8bf7b;letter-spacing:.18em;font-size:12px}h1{font-size:36px}label,select{font:inherit}select,button{padding:9px;border:1px solid #708467;background:#213528;color:#edf1e9;border-radius:4px;max-width:100%}a{color:#d8df9b}footer{margin-top:24px;color:#b9c9b2;font-size:14px}svg{max-height:640px}</style><div id="root"></div><script>${js}</script></html>`);
 const cols=4,cw=480,ch=330,header=150,rows=Math.ceil(kits.kits.length/cols),width=cols*cw,height=header+rows*ch+70;
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-let labels=`<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg"><style>text{font-family:DejaVu Sans,sans-serif;fill:#edf3e6}.muted{fill:#b8c5b0}.gold{fill:#d7bc70}</style><text x="38" y="42" class="gold" font-size="18" letter-spacing="3">YAUTJA · LA LONGUE CHASSE</text><text x="38" y="92" font-size="38" font-weight="bold">Arsenal modulaire — ${kits.kits.length} modèles</text><text x="38" y="124" class="muted" font-size="17">Vues d’ensemble réduites · PNG et pièces natifs dans le paquet · fidélité aux références à valider</text>`;
+let labels=`<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg"><style>text{font-family:DejaVu Sans,sans-serif;fill:#edf3e6}.muted{fill:#b8c5b0}.gold{fill:#d7bc70}</style><text x="38" y="42" class="gold" font-size="18" letter-spacing="3">YAUTJA · LA LONGUE CHASSE</text><text x="38" y="92" font-size="38" font-weight="bold">Arsenal modulaire — ${kits.kits.length} kits de vues</text><text x="38" y="124" class="muted" font-size="17">Vues d’ensemble réduites · PNG et pièces natifs dans le paquet · fidélité aux références à valider</text>`;
 const overlays=[];
 for(let i=0;i<kits.kits.length;i++){
   const kit=kits.kits[i],asset=catalog.assets.find(a=>a.id===kit.visualId),x=(i%cols)*cw,y=header+Math.floor(i/cols)*ch;
@@ -100,4 +154,6 @@ for(let i=0;i<kits.kits.length;i++){
 }
 labels+=`<text x="38" y="${height-28}" class="muted" font-size="16">Chaque découpe conserve l’échelle de son maître. Les tailles des vignettes ne sont pas comparables entre armes.</text></svg>`;
 await sharp({create:{width,height,channels:4,background:'#0c1510'}}).composite([{input:Buffer.from(labels)},...overlays]).png().toFile(path.join(out,'planche-apercu.png'));
-console.log(JSON.stringify({directory:out,models:kits.kits.length,views:catalog.assets.length,parts:kits.kits.reduce((n,k)=>n+k.parts.length,0)}));
+const vehicleSource=path.join(production,'continuation-20261208/capture-jaw');
+if(existsSync(path.join(vehicleSource,'manifest.json')))await cp(vehicleSource,path.join(out,'vehicle-capture-jaw'),{recursive:true});
+console.log(JSON.stringify({directory:out,models:modelIds.size,kits:kits.kits.length,views:catalog.assets.length,parts:kits.kits.reduce((n,k)=>n+k.parts.length,0)}));

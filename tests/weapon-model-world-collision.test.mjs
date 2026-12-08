@@ -21,6 +21,12 @@ const loaded = { exports: {} };
 runInNewContext(bundle.outputFiles[0].text, { module: loaded, exports: loaded.exports, require: createRequire(import.meta.url),
   TextEncoder, TextDecoder, document: { hidden: false, hasFocus: () => true }, navigator: { getGamepads: () => [] } });
 const m = loaded.exports;
+const deliveredModels = [...new Map(m.MODULAR_WEAPON_KITS.map(kit => {
+  const entry = m.PRODUCED_ARSENAL.find(candidate => candidate.id === kit.modelId);
+  assert.ok(entry, `${kit.id}: every modular view must retain its actual catalogue model`);
+  assert.ok(entry.visuals.some(visual => visual.id === kit.visualId), `${kit.id}: the model must own this exact modular view`);
+  return [entry.id, entry];
+})).values()];
 
 function fixture(weaponId, modelId) {
   const save = m.defaultSave("2026-12-07T12:00:00.000Z"), mission = m.MISSION_BY_ID["jungle-vey"];
@@ -78,13 +84,11 @@ test("native blades cannot apply wounds through cover; open, soft and destroyed 
 
 const throwingFamilies = new Set(["plasma-caster", "energy-rifle", "wrist-cannon", "rifle", "spear-gun", "grappling-hook",
   "smart-disc", "yautja-bow", "combistick", "shuriken"]);
-const projectileModels = m.MODULAR_WEAPON_KITS.map(kit => m.PRODUCED_ARSENAL.find(entry => entry.id === kit.id))
-  .filter(entry => entry?.binding.kind === "weapon" && throwingFamilies.has(entry.binding.id));
+const projectileModels = deliveredModels.filter(entry => entry.binding.kind === "weapon" && throwingFamilies.has(entry.binding.id));
 
 test("every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact", t => {
   const meleeFamilies = new Set(["wristblades", "sword", "polearm", "heavy-melee", "whip", "combistick"]);
-  const models = m.MODULAR_WEAPON_KITS.map(kit => m.PRODUCED_ARSENAL.find(entry => entry.id === kit.id))
-    .filter(entry => entry?.binding.kind === "weapon" && meleeFamilies.has(entry.binding.id));
+  const models = deliveredModels.filter(entry => entry.binding.kind === "weapon" && meleeFamilies.has(entry.binding.id));
   assert.ok(models.length >= 22, "all delivered melee kits remain in the audit");
   for (const entry of models) {
     const f = fixture(entry.binding.id, entry.id);
@@ -167,8 +171,7 @@ test("structural launch overlap stays blocked while a disc can physically leave 
 });
 
 test("every delivered Smart Disc shares one contact budget across outbound flight and return", () => {
-  const discs = m.MODULAR_WEAPON_KITS.map(kit => m.PRODUCED_ARSENAL.find(entry => entry.id === kit.id))
-    .filter(entry => entry?.binding.kind === "weapon" && entry.binding.id === "smart-disc");
+  const discs = deliveredModels.filter(entry => entry.binding.kind === "weapon" && entry.binding.id === "smart-disc");
   assert.ok(discs.length >= 2);
   for (const entry of discs) for (const earlyRecall of [false, true]) {
     const f = fixture("smart-disc", entry.id), initialAmmo = f.state.player.weaponAmmo[1];

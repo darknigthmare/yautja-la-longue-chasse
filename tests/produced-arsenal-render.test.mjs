@@ -102,7 +102,7 @@ test("Feral's separated blade is available for inspection but never replaces the
     assert.deepEqual(m.producedArsenalVisualsFor(save.appearance, "combistick", state)
       .map(visual => visual.id), ["feral-combistick-collapsed"]);
   }
-  assert.deepEqual(producedImages(preview(save)), ["/assets/produced-arsenal/feral-combistick-collapsed.png"]);
+  assertNativeVisuals(preview(save), [entry.visuals.find(visual => visual.id === "feral-combistick-collapsed")], entry.id);
 });
 
 test("the Assassin blade equips the existing wrist housing and follows its deployment state", () => {
@@ -155,9 +155,10 @@ test("stored models follow the real climbing/extraction pose state without addin
   ];
   for (const [id, open, stored] of cases) {
     const save = select(id);
-    assert.deepEqual(producedImages(preview(save)), [`/assets/produced-arsenal/${open}.png`], id);
+    const entry = m.producedArsenalById(id);
+    assertNativeVisuals(preview(save), [entry.visuals.find(visual => visual.id === open)], id);
     for (const pose of ["climb", "extract"]) {
-      assert.deepEqual(producedImages(preview(save, { pose })), [`/assets/produced-arsenal/${stored}.png`], `${id}:${pose}`);
+      assertNativeVisuals(preview(save, { pose }), [entry.visuals.find(visual => visual.id === stored)], `${id}:${pose}`);
     }
     assert.equal(save.loadout.weaponIds.length, 2, id);
   }

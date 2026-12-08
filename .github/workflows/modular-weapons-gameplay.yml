@@ -9,6 +9,7 @@ on:
       - 'app/game/ProducedArsenalSection.tsx'
       - 'app/game/WeaponModelGameplayDetails.tsx'
       - 'app/game/modularWeapons.ts'
+      - 'app/game/modularWeaponInspection.ts'
       - 'app/game/producedArsenal.ts'
       - 'app/game/data.ts'
       - 'app/game/types.ts'
@@ -27,6 +28,7 @@ on:
       - 'public/assets/produced-arsenal/**'
       - 'app/game/ProducedArsenalSection.module.css'
       - 'scripts/build-produced-arsenal-previews.mjs'
+      - 'scripts/export-modular-weapons.mjs'
       - 'public/assets/modular-weapons/**'
       - 'production/modular-weapons-20261207/**'
       - 'tests/weapon-model-*.test.mjs'
@@ -39,6 +41,8 @@ on:
       - 'tests/hunt-melee-combat.test.mjs'
       - 'tests/platform-collision.test.mjs'
       - 'tests/modular-weapons.test.mjs'
+      - 'tests/modular-weapon-inspection.test.mjs'
+      - 'tests/modular-weapon-catalogue-reuse.test.mjs'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/modular-weapons-gameplay.yml'
@@ -69,6 +73,12 @@ jobs:
             /app/
             /tests/
             /scripts/build-produced-arsenal-previews.mjs
+            /scripts/build-modular-weapons.mjs
+            /scripts/build-produced-arsenal-manifest.py
+            /scripts/export-modular-weapons.mjs
+            /types/
+            /docs/**/*.md
+            /docs/**/*.json
             /content/**/*.json
             /public/**/manifest.json
             /public/assets/produced-arsenal/
@@ -109,6 +119,7 @@ jobs:
           tests/weapon-model-laser-mine.test.mjs
           tests/weapon-model-world-collision.test.mjs
           tests/weapon-model-recovery-physics.test.mjs
+          tests/weapon-model-reaction-physics.test.mjs
           tests/produced-arsenal-hunt-runtime.test.mjs
           tests/produced-arsenal-aim.test.mjs
           tests/produced-arsenal.test.mjs
@@ -118,7 +129,19 @@ jobs:
           tests/hunt-melee-combat.test.mjs
           tests/platform-collision.test.mjs
           tests/modular-weapons.test.mjs
+          tests/modular-weapon-inspection.test.mjs
+          tests/modular-weapon-catalogue-reuse.test.mjs
       - name: Verify the generated gameplay register matches production code
         run: |
           node production/modular-weapons-20261207/gameplay/export-profiles.mjs
           git diff --exit-code -- production/modular-weapons-20261207/gameplay/profiles.json production/modular-weapons-20261207/gameplay/model-register.md
+      - name: Build the portable native arsenal package
+        run: node scripts/export-modular-weapons.mjs "$RUNNER_TEMP/yautja-arsenal-native-kits"
+      - name: Attach the portable package to this validated run
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: yautja-arsenal-native-kits
+          path: ${{ runner.temp }}/yautja-arsenal-native-kits
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 30

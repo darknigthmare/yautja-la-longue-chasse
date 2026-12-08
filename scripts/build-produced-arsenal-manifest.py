@@ -275,7 +275,7 @@ def retain_installed_arsenal_order(result, root=ROOT):
 
 
 def include_modular_weapon_arsenal(result, root=ROOT):
-    """Append independent mechanical identities; keep every historical record intact."""
+    """Add new identities or exact existing views; never rewrite a historical record."""
     directory = root / "production/modular-weapons-20261207"
     compiled = directory / "compiled-arsenal.json"
     if not compiled.is_file():
@@ -291,15 +291,32 @@ def include_modular_weapon_arsenal(result, root=ROOT):
     verification = json.loads((directory / "verification.json").read_text())
     if verification.get("sourceSha256") != hashlib.sha256(specification).hexdigest():
         raise ValueError("Stale modular-weapon source verification")
+    catalogue_sources = list(dict.fromkeys(weapon["catalogueSource"] for weapon in json.loads(specification)["weapons"]
+                                         if "catalogueSource" in weapon))
+    if catalogue_sources:
+        expected = []
+        for source in catalogue_sources:
+            if not isinstance(source, str) or source.startswith("/") or "\\" in source or any(part in ("", "..") for part in source.split("/")):
+                raise ValueError("Unsafe modular-weapon catalogue source")
+            expected.append({"source": source, "sha256": hashlib.sha256((root / source).read_bytes()).hexdigest()})
+        if verification.get("catalogueSources") != expected:
+            raise ValueError("Stale modular-weapon catalogue verification")
     for entry in payload["entries"]:
         if entry.get("artStatus") != "generated-unvalidated" or entry.get("canonicalFidelity") != "not-certified-1-to-1":
             raise ValueError("Unsubstantiated modular-weapon fidelity")
         if entry.get("binding", {}).get("id") not in set(FAMILY_BINDINGS.values()) | {"energy-rifle", "wrist-gauntlet", "wrist-shield", "articulated-arm", "recon-drone"}:
             raise ValueError("Unbound modular weapon")
-    combined = {**result, "assets": [*result["assets"], *payload["assets"]],
-                "entries": [*result["entries"], *payload["entries"]]}
-    unique_by(combined["assets"], "id", "combined modular asset")
-    unique_by(combined["entries"], "id", "combined modular weapon")
+    combined = {**result}
+    for field in ("assets", "entries"):
+        historical = unique_by(result[field], "id", "historical modular " + field)
+        incoming = unique_by(payload[field], "id", "compiled modular " + field)
+        combined[field] = list(result[field])
+        for ident, record in incoming.items():
+            if ident in historical:
+                if historical[ident] != record:
+                    raise ValueError(f"Divergent historical modular {field}: {ident}")
+            else:
+                combined[field].append(record)
     return retain_installed_arsenal_order(combined, root)
 
 

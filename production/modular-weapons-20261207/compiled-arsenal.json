@@ -2228,6 +2228,554 @@
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "feral-combistick-collapsed",
+      "src": "/assets/produced-arsenal/feral-combistick-collapsed.png",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 257,
+        "y": 94,
+        "width": 210,
+        "height": 1977
+      },
+      "pivot": {
+        "x": 370,
+        "y": 930
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 80,
+        "rotationDegrees": 88.329,
+        "status": "working-placement"
+      },
+      "sha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+      "bytes": 860406,
+      "referenceIds": [
+        "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "feral-combistick-blade-half-neca",
+      "src": "/assets/produced-arsenal/feral-combistick-blade-half-neca.png",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 294,
+        "y": 86,
+        "width": 121,
+        "height": 2004
+      },
+      "pivot": {
+        "x": 351,
+        "y": 1900
+      },
+      "pivotStatus": "gallery-candidate-only-not-a-complete-weapon",
+      "registration": {
+        "anchor": "companion",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 105,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "b581881cbe5c036462e6276096f67f8a54796a5242157ad562422bc43d26029b",
+      "bytes": 455221,
+      "referenceIds": [
+        "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "golden-angel-back-scabbard",
+      "src": "/assets/produced-arsenal/golden-angel-back-scabbard.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 273,
+        "y": 104,
+        "width": 428,
+        "height": 1350
+      },
+      "pivot": {
+        "x": 492,
+        "y": 203
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "registration": {
+        "anchor": "companion",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 140,
+        "rotationDegrees": 91.149,
+        "status": "working-placement"
+      },
+      "sha256": "95eef44dfcebcf1baadfa663369ce0c651c65d89fbb7623723a79f03d4d68b4f",
+      "bytes": 1958578,
+      "referenceIds": [
+        "v182-golden-dos-ornement-golden-angel-fourreau-dorsal"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/toy-fair/toy-fair-2018-day-2-reveals-action-figures-from-aliens-series-13-alien-vs-predator-arcade-more"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "golden-angel-sword-r2",
+      "src": "/assets/produced-arsenal/golden-angel-sword-r2.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 160,
+        "y": 77,
+        "width": 764,
+        "height": 1411
+      },
+      "pivot": {
+        "x": 800,
+        "y": 255
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 160,
+        "rotationDegrees": -116.801,
+        "status": "working-placement"
+      },
+      "sha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+      "bytes": 1110569,
+      "referenceIds": [
+        "v182-golden-arme-golden-angel-epee"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/toy-fair/toy-fair-2018-day-2-reveals-action-figures-from-aliens-series-13-alien-vs-predator-arcade-more"
+      ],
+      "revisionOf": "golden-angel-sword",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "feral-spear-gun-neca-r2",
+      "src": "/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+      "width": 1122,
+      "height": 1402,
+      "bounds": {
+        "x": 471,
+        "y": 104,
+        "width": 180,
+        "height": 1216
+      },
+      "pivot": {
+        "x": 561,
+        "y": 1050
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "muzzle": {
+        "x": 561,
+        "y": 115
+      },
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 115,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+      "bytes": 346587,
+      "referenceIds": [
+        "v185-feral-prey-screen-arme-feral-neca-spear-gun-distinct-du-plasmacaster"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+      ],
+      "revisionOf": "feral-spear-gun-neca",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "jungle-plasmacaster-support",
+      "src": "/assets/produced-arsenal/jungle-plasmacaster-support.png",
+      "width": 1312,
+      "height": 1199,
+      "bounds": {
+        "x": 390,
+        "y": 119,
+        "width": 670,
+        "height": 916
+      },
+      "pivot": {
+        "x": 530,
+        "y": 1005
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 151,
+          "y": 32
+        },
+        "longSideRigPx": 75,
+        "rotationDegrees": 59.381,
+        "status": "working-placement"
+      },
+      "sha256": "396bc678ca9415a6eeeb67da088d92f6b1e37aa6189f362b36d6f46b281ab275",
+      "bytes": 669084,
+      "referenceIds": [
+        "plasmacaster-necajungle-jungle-hunter-canon-articule-blast"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-restocks-of-the-ultimate-jungle-hunter-predator-1",
+        "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "jungle-plasmacaster-blast",
+      "src": "/assets/produced-arsenal/jungle-plasmacaster-blast.png",
+      "width": 724,
+      "height": 2172,
+      "bounds": {
+        "x": 156,
+        "y": 91,
+        "width": 418,
+        "height": 1992
+      },
+      "pivot": {
+        "x": 363,
+        "y": 2040
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 151,
+          "y": 32
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": 90,
+        "status": "working-placement"
+      },
+      "sha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
+      "bytes": 981043,
+      "referenceIds": [
+        "plasmacaster-necajungle-jungle-hunter-canon-articule-blast"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-restocks-of-the-ultimate-jungle-hunter-predator-1"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "jungle-plasmacaster-barrel",
+      "src": "/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+      "width": 1774,
+      "height": 887,
+      "bounds": {
+        "x": 118,
+        "y": 123,
+        "width": 1548,
+        "height": 631
+      },
+      "pivot": {
+        "x": 1081,
+        "y": 662
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "registration": {
+        "anchor": "shoulder-cannon",
+        "rigPivot": {
+          "x": 151,
+          "y": 32
+        },
+        "longSideRigPx": 100,
+        "rotationDegrees": -5.356,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "bytes": 1650515,
+      "referenceIds": [
+        "plasmacaster-necajungle-jungle-hunter-canon-articule-blast"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-restocks-of-the-ultimate-jungle-hunter-predator-1",
+        "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "city-combistick-collapsed",
+      "src": "/assets/produced-arsenal/city-combistick-collapsed.png",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 81,
+        "y": 242,
+        "width": 2009,
+        "height": 234
+      },
+      "pivot": {
+        "x": 1060,
+        "y": 362
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 70,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+      "bytes": 1105548,
+      "referenceIds": [
+        "v183-city-arme-secondaire-city-hunter-lance-repliee"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "city-combistick-extended",
+      "src": "/assets/produced-arsenal/city-combistick-extended.png",
+      "width": 2172,
+      "height": 724,
+      "bounds": {
+        "x": 32,
+        "y": 325,
+        "width": 2106,
+        "height": 70
+      },
+      "pivot": {
+        "x": 1080,
+        "y": 360
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 225,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+      "bytes": 322563,
+      "referenceIds": [
+        "v183-city-arme-city-hunter-lance-deployee"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "city-smart-disc-front",
+      "src": "/assets/produced-arsenal/city-smart-disc-front.png",
+      "width": 1536,
+      "height": 1024,
+      "bounds": {
+        "x": 294,
+        "y": 43,
+        "width": 916,
+        "height": 935
+      },
+      "pivot": {
+        "x": 775,
+        "y": 512
+      },
+      "pivotStatus": "model-assisted-native-visual-candidate",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 65,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+      "bytes": 2375238,
+      "referenceIds": [
+        "v183-city-dos-city-hunter-smart-disc-a-accrocher"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-predator-2-ultimate-city-hunter-action-figure",
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "src": "/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "width": 1076,
+      "height": 1462,
+      "bounds": {
+        "x": 74,
+        "y": 51,
+        "width": 935,
+        "height": 1364
+      },
+      "pivot": {
+        "x": 470,
+        "y": 760
+      },
+      "pivotStatus": "inspected-master-pixel-registration",
+      "registration": {
+        "anchor": "wrist-gauntlet",
+        "rigPivot": {
+          "x": 200,
+          "y": 200
+        },
+        "longSideRigPx": 76,
+        "rotationDegrees": -26,
+        "status": "working-placement"
+      },
+      "sha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "bytes": 2318251,
+      "referenceIds": [
+        "feral-gauntlet-2024-native"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive",
+        "https://store.necaonline.com/cdn/shop/files/51726_UNP_1.jpg?v=1719410594"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "src": "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "width": 1983,
+      "height": 793,
+      "bounds": {
+        "x": 236,
+        "y": 125,
+        "width": 1497,
+        "height": 583
+      },
+      "pivot": {
+        "x": 1555,
+        "y": 683
+      },
+      "pivotStatus": "model-assisted-candidate-wrist-attachment",
+      "muzzle": {
+        "x": 248,
+        "y": 272
+      },
+      "registration": {
+        "anchor": "wrist-cannon",
+        "rigPivot": {
+          "x": 197.2,
+          "y": 185.8
+        },
+        "longSideRigPx": 95,
+        "rotationDegrees": -360,
+        "status": "working-placement",
+        "flipX": true
+      },
+      "sha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "bytes": 981622,
+      "referenceIds": [
+        "v183-assassin-gauntlet-assassin-wrist-cannon-amovible"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
+    },
+    {
+      "id": "warrior-flail-neca-r2",
+      "src": "/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "width": 1024,
+      "height": 1536,
+      "bounds": {
+        "x": 106,
+        "y": 61,
+        "width": 782,
+        "height": 1421
+      },
+      "pivot": {
+        "x": 808,
+        "y": 1210
+      },
+      "pivotStatus": "model-assisted-candidate-grip",
+      "registration": {
+        "anchor": "hand-grip",
+        "rigPivot": {
+          "x": 218,
+          "y": 229
+        },
+        "longSideRigPx": 155,
+        "rotationDegrees": 0,
+        "status": "working-placement"
+      },
+      "sha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+      "bytes": 1310970,
+      "referenceIds": [
+        "arme-necaother-warrior-fleau-et-hache-neca"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/"
+      ],
+      "revisionOf": null,
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1"
     }
   ],
   "entries": [
@@ -3855,6 +4403,296 @@
       ],
       "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
       "note": "Disque ouvert de NECA Ultimate Elder The Golden Angel, édition livrée en 2019. Le master V2 conserve quatre ouvertures du moyeu et les ajours des deux demi-couronnes. Trois pièces natives fixes : moyeu central et demi-couronnes gauche/droite. Les photos montrent deux accessoires distincts ouverts et fermés ; elles ne prouvent pas un mécanisme continu de coulissement ou de charnière. Aucun repli complet n’est donc simulé. La séparation de l’inspecteur sert à examiner les découpes, sans prétendre révéler des surfaces cachées. Projection et dimensions physiques non certifiées 1:1.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "feral-combistick",
+      "label": "Feral Ultimate — combistick",
+      "family": "combistick",
+      "character": "Feral",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "v185-feral-prey-screen-arme-secondaire-feral-neca-lance-repliee"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+      ],
+      "defaultAssetId": "feral-combistick-collapsed",
+      "visuals": [
+        {
+          "assetId": "feral-combistick-collapsed",
+          "role": "main",
+          "state": "folded"
+        },
+        {
+          "assetId": "feral-combistick-blade-half-neca",
+          "role": "component",
+          "state": "alternate"
+        }
+      ],
+      "grouping": "weapon-with-companions",
+      "note": "Combistick Feral NECA : état replié complet et moitié à lame séparée. La moitié séparée est consultable comme pièce détachée ; elle ne remplace jamais le visuel principal en chasse. Vue assemblée déployée complète encore manquante.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "golden-angel-sword",
+      "label": "Golden Angel — épée",
+      "family": "sword",
+      "character": "Golden Angel",
+      "binding": {
+        "kind": "weapon",
+        "id": "sword"
+      },
+      "referenceIds": [
+        "v182-golden-arme-golden-angel-epee",
+        "v182-golden-dos-ornement-golden-angel-fourreau-dorsal"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/toy-fair/toy-fair-2018-day-2-reveals-action-figures-from-aliens-series-13-alien-vs-predator-arcade-more"
+      ],
+      "defaultAssetId": "golden-angel-sword-r2",
+      "visuals": [
+        {
+          "assetId": "golden-angel-back-scabbard",
+          "role": "sheath",
+          "state": "default"
+        },
+        {
+          "assetId": "golden-angel-sword-r2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "weapon-with-companions",
+      "note": "Une entrée d’arme accompagnée de son support, effet ou fourreau ; aucune arme supplémentaire créée par les compagnons.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "feral-spear-gun-neca",
+      "label": "Feral NECA — lance-projectiles",
+      "family": "spear-gun",
+      "character": "Feral",
+      "binding": {
+        "kind": "weapon",
+        "id": "spear-gun"
+      },
+      "referenceIds": [
+        "v185-feral-prey-screen-arme-feral-neca-spear-gun-distinct-du-plasmacaster"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
+      ],
+      "defaultAssetId": "feral-spear-gun-neca-r2",
+      "visuals": [
+        {
+          "assetId": "feral-spear-gun-neca-r2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "jungle-plasmacaster",
+      "label": "Jungle Hunter — canon d’épaule, module principal",
+      "family": "shoulder-cannon",
+      "character": "Jungle Hunter",
+      "binding": {
+        "kind": "weapon",
+        "id": "plasma-caster"
+      },
+      "referenceIds": [
+        "plasmacaster-necajungle-jungle-hunter-canon-articule-blast"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/blogs/news/shipping-this-week-restocks-of-the-ultimate-jungle-hunter-predator-1",
+        "https://store.necaonline.com/products/predator-ultimate-jungle-hunter-7-scale-action-figure"
+      ],
+      "defaultAssetId": "jungle-plasmacaster-barrel",
+      "visuals": [
+        {
+          "assetId": "jungle-plasmacaster-support",
+          "role": "support",
+          "state": "default"
+        },
+        {
+          "assetId": "jungle-plasmacaster-blast",
+          "role": "effect",
+          "state": "default"
+        },
+        {
+          "assetId": "jungle-plasmacaster-barrel",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "weapon-with-companions",
+      "note": "Une entrée d’arme accompagnée de son support, effet ou fourreau ; aucune arme supplémentaire créée par les compagnons.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "city-combistick",
+      "label": "City Hunter — combistick",
+      "family": "combistick",
+      "character": "City Hunter",
+      "binding": {
+        "kind": "weapon",
+        "id": "combistick"
+      },
+      "referenceIds": [
+        "v183-city-arme-city-hunter-lance-deployee",
+        "v183-city-arme-secondaire-city-hunter-lance-repliee"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+      ],
+      "defaultAssetId": "city-combistick-extended",
+      "visuals": [
+        {
+          "assetId": "city-combistick-collapsed",
+          "role": "main",
+          "state": "folded"
+        },
+        {
+          "assetId": "city-combistick-extended",
+          "role": "main",
+          "state": "extended"
+        }
+      ],
+      "grouping": "distinct-states",
+      "note": "Les noms déclarés ou le même variant_id rattachent des états distincts ; compatibilité mécanique, échelle et transition non validées.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "city-smart-disc",
+      "label": "City Hunter — Smart Disc, face",
+      "family": "throwing-disc",
+      "character": "City Hunter",
+      "binding": {
+        "kind": "weapon",
+        "id": "smart-disc"
+      },
+      "referenceIds": [
+        "v183-city-dos-city-hunter-smart-disc-a-accrocher"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
+      ],
+      "defaultAssetId": "city-smart-disc-front",
+      "visuals": [
+        {
+          "assetId": "city-smart-disc-front",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Regroupement logique proposé pour le catalogue ; ne constitue pas un nombre de modèles physiques attestés.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "label": "Feral — gantelet NECA Camo Reveal",
+      "family": "wrist-gauntlet",
+      "character": "Feral",
+      "binding": {
+        "kind": "weapon",
+        "id": "wrist-gauntlet"
+      },
+      "referenceIds": [
+        "feral-gauntlet-2024-native"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive",
+        "https://store.necaonline.com/cdn/shop/files/51726_UNP_1.jpg?v=1719410594"
+      ],
+      "defaultAssetId": "feral-gauntlet-neca",
+      "visuals": [
+        {
+          "assetId": "feral-gauntlet-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "Arme distincte ; les pièces articulées partagent son identité et son échelle.",
+      "note": "Trois surfaces visibles fixes : doublure et cuff, renfort de gauche dans l’image, plaque extérieure de droite. Projection trois-quarts conservée. Le côté anatomique et les surfaces masquées restent inconnus ; aucune charnière, course, écran, lame ou capacité canonique ne sont inférés. Aucun alias avec le detonator Feral, dont l’identité commune n’est pas prouvée. Tous les pixels du master sont conservés, y compris les résidus alpha 1 aux bords : bornes alpha > 0 [0,0,1040,1462], alpha > 1 [70,48,1012,1418] en coordonnées left/top/right/bottom exclusives. Le pivot et l’échelle de rig sont des placements de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "label": "Canon de poignet de l’Assassin — NECA",
+      "family": "wrist-cannon",
+      "character": "Assassin",
+      "binding": {
+        "kind": "weapon",
+        "id": "wrist-cannon"
+      },
+      "referenceIds": [
+        "v183-assassin-gauntlet-assassin-wrist-cannon-amovible"
+      ],
+      "sourceUrls": [
+        "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
+      ],
+      "defaultAssetId": "assassin-wrist-cannon-neca",
+      "visuals": [
+        {
+          "assetId": "assassin-wrist-cannon-neca",
+          "role": "main",
+          "state": "deployed"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Module canon et petit support articulé de l’Assassin. Équipement de poignet sur le gauntlet existant ; ni arme tenue, ni Plasmacaster d’épaule. Seule la vue déployée est disponible. La petite racine de fixation est reconstruite et le placement de travail reste à valider. Le profil de tir énergétique appartient au jeu, sans spécifications canoniques revendiquées.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "warrior-flail-neca",
+      "label": "Warrior — fléau NECA",
+      "family": "flail",
+      "character": "Warrior",
+      "binding": {
+        "kind": "weapon",
+        "id": "heavy-melee"
+      },
+      "referenceIds": [
+        "arme-necaother-warrior-fleau-et-hache-neca"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/"
+      ],
+      "defaultAssetId": "warrior-flail-neca-r2",
+      "visuals": [
+        {
+          "assetId": "warrior-flail-neca-r2",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "single-component",
+      "note": "Fléau NECA Ultimate Warrior ; référence de figurine, pas une arme attestée à l’écran dans Predator 2. Vue et calibration de travail à valider artistiquement.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

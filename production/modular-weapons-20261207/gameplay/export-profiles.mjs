@@ -13,7 +13,7 @@ const compiled = await build({ stdin: { contents: `
   export {PRODUCED_WEAPON_FAMILY_IDS} from './app/game/data';
 `, loader: "ts", resolveDir: root }, bundle: true, write: false, format: "esm", platform: "node", logLevel: "silent" });
 const m = await import("data:text/javascript;base64," + Buffer.from(compiled.outputFiles[0].text).toString("base64"));
-const batchIds = new Set(batch.weapons.map(weapon => weapon.id));
+const batchIds = new Set(batch.weapons.map(weapon => weapon.modelId ?? weapon.id));
 const rawWeapons = raw.entries.filter(entry => entry.binding.kind === "weapon");
 const weapons = m.PRODUCED_ARSENAL.filter(entry => entry.binding.kind === "weapon");
 const rejectedIds = rawWeapons.filter(entry => !weapons.some(weapon => weapon.id === entry.id)).map(entry => entry.id);
@@ -35,7 +35,7 @@ const models = weapons.map(entry => {
   };
 });
 const report = {
-  schemaVersion: 1, date: "2026-12-07", generatedFromProductionCode: true,
+  schemaVersion: 1, date: "2026-12-08", generatedFromProductionCode: true,
   scope: "Modèles réellement compilés dans ce dépôt ; ce registre ne certifie pas l’exhaustivité de toute la franchise.",
   numericPolicy: "Toutes les valeurs sont des choix d’équilibrage de La Longue Chasse. Aucune mesure ou statistique canonique 1:1 n’est revendiquée.",
   visualPolicy: "Les preuves visuelles et la fidélité des maîtres restent séparées de la validation du gameplay.",
@@ -48,7 +48,7 @@ await mkdir(target, { recursive: true });
 await writeFile(target + "profiles.json", JSON.stringify(report, null, 2) + "\n");
 const focused = models.filter(model => model.includedInThisBatch);
 const rows = focused.map(model => `| ${model.label.replaceAll("|", "/")} | \`${model.id}\` | ${model.profile.actions.join(", ")} | ${model.profile.gameplayNote.replaceAll("|", "/")} |`).join("\n");
-await writeFile(target + "model-register.md", `# Registre gameplay — 7 décembre 2026
+await writeFile(target + "model-register.md", `# Registre gameplay — 8 décembre 2026
 
 Ce fichier est calculé par \`export-profiles.mjs\` depuis les fonctions employées dans la chasse. Le lot courant contient **${focused.length} modèles d’armes** et le catalogue compilé **${models.length} modèles d’armes**. Les autres équipements restent dans leur système existant.
 

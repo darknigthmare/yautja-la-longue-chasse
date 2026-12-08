@@ -8896,27 +8896,35 @@ function stepEnemyMeleeHitReaction(
     return false;
   }
 
-  const reactionDelta = Math.max(0, delta);
-  const horizontalMotion = resolvePlatformMotion(
-    { ...enemy, velocityX: knockbackVelocityX, velocityY: 0 },
-    { x: clamp(enemy.x + knockbackVelocityX * reactionDelta, minimumX, maximumX), y: enemy.y },
-    world.platforms,
-    world.floorY,
-  );
-  enemy.x = horizontalMotion.x;
-  enemy.knockbackVelocityX = horizontalMotion.hitWall
-    ? 0 : knockbackVelocityX * Math.exp(-8.5 * reactionDelta);
+  if (!Number.isFinite(delta) || delta <= 0) return true;
+  const reactionDelta = delta;
+  const ecologyDefinition = ecologyV8EnemyForId(enemy.archetype);
+  const returnsToFlightAltitude = ecologyDefinition !== null &&
+    ecologyV8RuntimeProfile(ecologyDefinition).mobility === "flying";
+  // Grounded species must reach an actual support after being pushed off an
+  // edge. Flying species retain their authored altitude of recovery.
   const verticalReaction = stepHuntMeleeVerticalReaction(
     {
       y: enemy.y,
       velocityY: knockbackVelocityY,
-      restY: knockbackRestY,
+      restY: returnsToFlightAltitude ? knockbackRestY : world.floorY - enemy.height,
     },
     reactionDelta,
   );
-  enemy.y = verticalReaction.state.y;
-  enemy.knockbackVelocityY = verticalReaction.state.velocityY;
-  enemy.knockbackRestY = verticalReaction.state.restY;
+  // Sweep both axes together: a ceiling stops the rise, a one-way underside
+  // stays passable, and a descending body lands on its first real support.
+  const motion = resolvePlatformMotion(
+    { ...enemy, velocityX: knockbackVelocityX, velocityY: verticalReaction.state.velocityY },
+    { x: clamp(enemy.x + knockbackVelocityX * reactionDelta, minimumX, maximumX), y: verticalReaction.state.y },
+    world.platforms,
+    world.floorY,
+  );
+  enemy.x = motion.x;
+  enemy.y = motion.y;
+  enemy.knockbackVelocityX = motion.hitWall
+    ? 0 : knockbackVelocityX * Math.exp(-8.5 * reactionDelta);
+  enemy.knockbackVelocityY = motion.velocityY;
+  enemy.knockbackRestY = motion.grounded ? motion.y : verticalReaction.state.restY;
   enemy.velocityX = enemy.knockbackVelocityX;
   enemy.hitStunSeconds = Math.max(0, hitStunSeconds - delta);
   enemy.telegraph = 0;
@@ -8971,7 +8979,7 @@ function playerWeapon(
     !modelId || !nativeLaserMineAsset(modelId))) return;
   const profile = resolveWeaponModelGameplay(weapon.id, modelId);
   const attack = resolveWeaponModelAttack(weapon.id, weapon, player.weaponChargeSeconds, modelId);
-  if (profile.mechanism === "sonic" && wristCannonActionBlocked(state)) return;
+  if ((profile.mechanism === "sonic" || profile.mechanism === "targeting") && wristCannonActionBlocked(state)) return;
   if (state.energyWeaponsLocked && attack.energyCost > 0) {
     announce(
       state,

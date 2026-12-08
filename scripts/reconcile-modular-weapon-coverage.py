@@ -16,6 +16,9 @@ INPUTS = {
     'kits': 'app/game/data/modularWeaponKits.json',
     'spec': 'production/modular-weapons-20261207/spec.json',
     'next-wave-generations': 'production/modular-weapons-20261207/next-wave-generations.json',
+    'continuation-generations': 'production/modular-weapons-20261207/continuation-20261208/generations.json',
+    'continuation-generations-more': 'production/modular-weapons-20261207/continuation-20261208/generations-more.json',
+    'capture-jaw-manifest': 'production/modular-weapons-20261207/continuation-20261208/capture-jaw/manifest.json',
 }
 raw = {k: (ROOT / p).read_bytes() for k, p in INPUTS.items()}
 data = {k: json.loads(v) for k, v in raw.items()}
@@ -23,6 +26,12 @@ entries = {e['id']: e for e in data['catalogue']['entries']}
 assets = {e['id']: e for e in data['catalogue']['assets']}
 kits = {e['id']: e for e in data['kits']['kits']}
 specs = {e['id']: e for e in data['spec']['weapons']}
+kits_by_model = collections.defaultdict(list)
+specs_by_model = collections.defaultdict(list)
+for kit in kits.values():
+    kits_by_model[kit['modelId']].append(kit)
+for spec in specs.values():
+    specs_by_model[spec.get('modelId', spec['id'])].append(spec)
 
 ALIASES = {
     'jungle-wrist-computer': {
@@ -63,6 +72,16 @@ generation_blocks = {
     for record in data['next-wave-generations']['generations']
     if record.get('status') == 'moderation-blocked'
 }
+for input_id in ['continuation-generations', 'continuation-generations-more']:
+    for record in data[input_id]['jobs']:
+        if record.get('status') == 'moderation-blocked':
+            error = record.get('error', record)
+            generation_blocks[record['id']] = {
+                'tool': 'image_gen.imagegen', 'status': 'moderation_blocked',
+                'stage': error['stage'], 'categories': error.get('categories', [error.get('category')]),
+                'requestId': error['requestId'], 'outputProduced': False,
+                'evidencePath': INPUTS[input_id],
+            }
 IN_PROGRESS = {'wolf-combistick-avpr', 'wolf-shuriken-avpr'}
 SESSION_BLOCKS = {
     'wolf-laser-mine-avpr': {
@@ -87,7 +106,7 @@ STATUS = {
 
 REASONS = {
     'city-articulated-arm': 'Les vues NECA q3/4/5/8/9/10/14 montrent surtout le canon et masquent le support par la tête et les dreadlocks. Un montage court sur rail est documenté sur la figurine; profil complet, raccord et face arrière manquent. Ne pas substituer le long bras Jungle/Wolf ni les pieds du présentoir HCG.',
-    'wolf-combistick-avpr': 'Master intégré en neuf pièces natives. Courses télescopiques proposées de 130 et 140 pixels par étage; sections cachées et rétraction complète restent à documenter.',
+    'wolf-combistick-avpr': 'Master déployé intégré en neuf pièces natives. Courses télescopiques proposées de 130 et 140 pixels par étage. La nouvelle vue compacte a été bloquée à l’entrée le 8 décembre (violence, requête 8f6a9013-743f-4430-b752-655ec9892af6) ; aucun PNG compact et aucune relance. Le kit déployé reste présent. Les sections cachées et le repli complet ne sont pas validés.',
     'wolf-shuriken-avpr': 'Master V2 intégré en treize pièces après restitution des douze ajours des bras. Six pivots recalibrés sur les rivets; démonstration limitée de rotation −12° à 0°, sans validation du repli complet ni des faces cachées. Voir qa/continuation/art-review.md.',
     'wolf-laser-mine-avpr': 'Cinq photos du prop HeroProp obtenues, mais génération refusée par le contrôle automatique en sortie (illicit), selon le retour du responsable de session. Aucun visuel produit ni kit de mine à compter; aucun contournement. Gameplay préparé et testé séparément, sans visuel sélectionnable; cet audit documentaire ne remplace pas le rapport des tests. Les références montrent trois branches; les artifices électriques de tournage ne sont pas des commandes Yautja attestées.',
     'blade-fighter-wing-gun-neca': 'La planche officielle distingue deux fusils amovibles : A de 4,5 pouces et B de 4 pouces à l’échelle du jouet. Le modèle A reprend le profil S après rejet de la première silhouette. La génération B a été refusée en sortie (illicit), requête 2bd9e004-b91b-414a-8437-ced2970eb98a; aucun PNG ni contournement. Les détails fins et la finition de A restent interprétés depuis le petit dessin; aucune affectation gauche/droite ni double montage simultané n’est certifiée.',
@@ -103,7 +122,7 @@ REASONS = {
     'golden-angel-smart-disc-neca': 'Accessoire attesté par le fabricant; faces et états ouvert/replié à comparer avant de réutiliser un autre disque.',
     'falconer-drone': 'Un kit Hot Toys MMS137 est présent. Le candidat historique cite NECA Series 7, dont les ailes diffèrent visiblement. L’identité de drone Falconer est couverte par le modèle Hot Toys, mais la géométrie NECA reste à comparer; aucun alias entre éditions n’est certifié.',
     'falconer-wrist-blade': 'Lame et compatibilité avec deux accessoires du drone attestées pour la figurine NECA. Vue opaque complète du gantelet et de la lame, côté et état rétracté à isoler; la compatibilité du jouet ne prouve pas une transformation dans le film.',
-    'feral-detonator-gauntlet': 'Accessoire attesté par le fabricant; corps, logement et seules pièces réellement visibles doivent être isolés dans une vue complète. Ne pas confondre avec le gantelet à lames ou le bouclier.',
+    'feral-detonator-gauntlet': 'Un gantelet détaché de la Camo Reveal 2024 est désormais produit sous feral-gauntlet-neca. Son identité exacte de détonateur et son mécanisme ne sont pas prouvés par cette vue. Aucun alias avec le candidat détonateur, les lames ou le bouclier n’est déclaré.',
     'feral-net-ball': 'Boule-filet attestée; vue fermée complète, déploiement et points de liaison du filet encore à documenter.',
     'dek-organic-gauntlet-badlands': 'Les fabricants emploient des noms différents (vulture beak / Luna Bug fang). Il reste à arbitrer l’identité à l’écran et isoler la silhouette organique finale, sans fusionner les interprétations.',
     'dek-squirt-badlands': 'Squirt attesté par NECA et Hot Toys; vues complètes du corps, cou, tête et bouche nécessaires. L’émission de gameplay ne justifie pas un mécanisme métallique inventé.',
@@ -138,9 +157,28 @@ def sha(path):
 def public_file(src):
     return ROOT / 'public' / src.lstrip('/')
 
+def kit_evidence(k):
+    part_checks = []
+    for part in k['parts']:
+        path = public_file(part['src'])
+        part_checks.append({'id': part['id'], 'src': part['src'], 'present': path.is_file(), 'sha256Matches': sha(path) == part.get('sha256')})
+    return {
+        'id': k['id'], 'visualId': k['visualId'], 'partCount': len(k['parts']), 'masterSrc': k['masterSrc'],
+        'masterPresent': public_file(k['masterSrc']).is_file(),
+        'masterHashMatches': sha(public_file(k['masterSrc'])) == k['masterSha256'],
+        'parts': part_checks,
+        'allPartsPresentAndHashesMatch': all(v['present'] and v['sha256Matches'] for v in part_checks),
+        'sourceScale': k.get('sourceScale'), 'sourceView': k.get('sourceView'),
+        'hiddenSurfaceStatus': k.get('hiddenSurfaceStatus'),
+        'recordedMaxAlphaError': k.get('maxAlphaError'),
+        'recordedMaxVisibleChannelError': k.get('maxVisibleChannelError'),
+        'recompositionCheckedInThisAudit': False,
+    }
+
 def model_evidence(model_id):
     e = entries.get(model_id)
-    k = kits.get(model_id)
+    model_kits = kits_by_model.get(model_id, [])
+    k = next((kit for kit in model_kits if e and kit['visualId'] == e['defaultAssetId']), model_kits[0] if model_kits else None)
     a = assets.get(e.get('defaultAssetId')) if e else None
     details = {
         'modelId': model_id,
@@ -149,31 +187,16 @@ def model_evidence(model_id):
         'defaultAssetPresent': bool(a and public_file(a['src']).is_file()),
         'artStatus': e.get('artStatus') if e else None,
         'canonicalFidelity': e.get('canonicalFidelity') if e else None,
-        'specPresent': model_id in specs,
+        'specPresent': model_id in specs_by_model,
+        'kitIds': [kit['id'] for kit in model_kits],
+        'nativePartCountAcrossViews': sum(len(kit['parts']) for kit in model_kits),
     }
     if e:
         details.update(label=e['label'], sourceUrls=e.get('sourceUrls', []), note=e.get('note'))
     if a:
         details.update(assetSrc=a['src'], assetSha256=sha(public_file(a['src'])), assetHashMatchesCatalogue=sha(public_file(a['src'])) == a.get('sha256'))
-    if k:
-        part_checks = []
-        for part in k['parts']:
-            path = public_file(part['src'])
-            part_checks.append({'id': part['id'], 'src': part['src'], 'present': path.is_file(), 'sha256Matches': sha(path) == part.get('sha256')})
-        details['kit'] = {
-            'id': k['id'], 'partCount': len(k['parts']), 'masterSrc': k['masterSrc'],
-            'masterPresent': public_file(k['masterSrc']).is_file(),
-            'masterHashMatches': sha(public_file(k['masterSrc'])) == k['masterSha256'],
-            'parts': part_checks,
-            'allPartsPresentAndHashesMatch': all(v['present'] and v['sha256Matches'] for v in part_checks),
-            'sourceScale': k.get('sourceScale'), 'sourceView': k.get('sourceView'),
-            'hiddenSurfaceStatus': k.get('hiddenSurfaceStatus'),
-            'recordedMaxAlphaError': k.get('maxAlphaError'),
-            'recordedMaxVisibleChannelError': k.get('maxVisibleChannelError'),
-            'recompositionCheckedInThisAudit': False,
-        }
-    else:
-        details['kit'] = None
+    details['kits'] = [kit_evidence(kit) for kit in model_kits]
+    details['kit'] = next((detail for detail in details['kits'] if k and detail['id'] == k['id']), None)
     return details
 
 def kit_complete(m):
@@ -203,7 +226,7 @@ for rid, r in records.items():
     r['sourceIds'] = list(dict.fromkeys(r['sourceIds']))
     target_id = ALIASES.get(rid, {}).get('target', rid)
     direct = model_evidence(target_id)
-    r['sourceUrls'] = list(dict.fromkeys(r['sourceUrls'] + specs.get(target_id, {}).get('sourceUrls', [])))
+    r['sourceUrls'] = list(dict.fromkeys(r['sourceUrls'] + [url for spec in specs_by_model.get(target_id, []) for url in spec.get('sourceUrls', [])]))
     r['matchingRule'] = 'verified-identity-alias' if rid in ALIASES else 'exact-id-with-variant-scope-check'
     r['resolvedModelId'] = target_id if direct['catalogueEntryPresent'] else None
     r['modelEvidence'] = direct if direct['catalogueEntryPresent'] or direct['specPresent'] else None
@@ -213,6 +236,9 @@ for rid, r in records.items():
     if rid in PARTIAL_GAUNTLETS:
         related.add(PARTIAL_GAUNTLETS[rid])
         r['matchingRule'] = 'partial-right-gauntlet-coverage-no-unqualified-alias'
+    if rid == 'feral-detonator-gauntlet':
+        related.add('feral-gauntlet-neca')
+        r['matchingRule'] = 'detached-cuff-not-certified-as-detonator'
     if rid == 'falconer-drone':
         related.add('falconer-drone')
         r['matchingRule'] = 'same-weapon-different-licensed-edition'
@@ -225,6 +251,9 @@ for rid, r in records.items():
         r['submodelToolBlocks'] = {mid: generation_blocks[mid] for mid in SUBMODELS[rid] if mid in generation_blocks}
         r['sourceUrls'] = list(dict.fromkeys(r['sourceUrls'] + [url for mid in SUBMODELS[rid] for url in specs.get(mid, {}).get('sourceUrls', [])]))
     generated_path = ROOT / 'production/modular-weapons-20261207/generated' / (target_id + '.png')
+    dated_generated = ROOT / 'production/modular-weapons-20261207/continuation-20261208/generated' / (target_id + '.png')
+    if not generated_path.is_file() and dated_generated.is_file():
+        generated_path = dated_generated
     r['generationFile'] = str(generated_path.relative_to(ROOT)) if generated_path.is_file() else None
     r['generationFilePresent'] = generated_path.is_file()
     blocked = next((o for o in original_rows if o.get('productionStatus') == 'blocked-tool-moderation'), None)
@@ -262,7 +291,7 @@ for rid, r in records.items():
     r['runtimeBehaviorTestedByThisAudit'] = False
     reason = REASONS.get(rid)
     if rid in generation_blocks:
-        reason = 'Génération refusée par le système automatique, stade ' + generation_blocks[rid]['stage'] + ', catégories ' + ', '.join(generation_blocks[rid]['categories']) + ', requête ' + generation_blocks[rid]['requestId'] + '. Aucun PNG produit, aucun kit intégré et aucune nouvelle tentative. Les références et le dessin SPEAR GUN restent des preuves de recherche seulement.'
+        reason = 'Génération refusée par le système automatique, stade ' + generation_blocks[rid]['stage'] + ', catégories ' + ', '.join(generation_blocks[rid]['categories']) + ', requête ' + generation_blocks[rid]['requestId'] + '. Aucun PNG produit, aucun kit intégré et aucune nouvelle tentative. Les références restent des preuves de recherche seulement.'
     if status == 'kit_modulaire_disponible' and rid in {
         'renegade-rifle-neca', 'renegade-battle-blade-neca',
         'scout-long-range-blaster-neca', 'armored-lost-sword-neca',
@@ -354,7 +383,7 @@ for finding in visual_findings:
 
 matched_ids = {r['resolvedModelId'] for r in records.values() if r['status'] in {'kit_modulaire_disponible', 'integre_catalogue'} and r['resolvedModelId']}
 additional_models = []
-for mid in kits:
+for mid in kits_by_model:
     if mid not in matched_ids:
         m = model_evidence(mid)
         m['reasonForSeparateListing'] = ('Édition Hot Toys disponible; candidat historique NECA conservé à comparer.' if mid == 'falconer-drone' else
@@ -364,9 +393,13 @@ for mid in kits:
         additional_models.append(m)
 
 counts = collections.Counter(r['status'] for r in records.values())
+vehicle = data['capture-jaw-manifest']
+vehicle_directory = (ROOT / INPUTS['capture-jaw-manifest']).parent
+vehicle_checks = [{'src': row['src'], 'sha256Matches': sha(vehicle_directory / row['src']) == row['sha256']}
+                  for row in [{'src': vehicle['masterSrc'], 'sha256': vehicle['masterSha256']}, *vehicle['parts']]]
 report = {
     'schemaVersion': 1,
-    'auditDate': '2026-12-07',
+    'auditDate': '2026-12-08',
     'scope': 'Réconciliation intégrale de deux registres de recherche ciblés avec le catalogue local; pas un inventaire exhaustif de la franchise.',
     'notFranchiseExhaustive': True,
     'basis': {
@@ -375,6 +408,7 @@ report = {
         'workingTreeSnapshot': True,
         'inputs': [{'id': key, 'path': INPUTS[key], 'sha256': hashlib.sha256(raw[key]).hexdigest()} for key in INPUTS],
         'catalogueEntryCount': len(entries), 'catalogueAssetCount': len(assets), 'modularKitCount': len(kits),
+        'modularWeaponModelCount': len(kits_by_model),
         'modularPartCount': sum(len(k['parts']) for k in kits.values()),
         'sourceRegisterOccurrences': {'films-neca': len(data['films-neca']['entries']), 'games-comics': len(data['games-comics']['candidates'])},
         'uniqueCandidateCount': len(records),
@@ -387,6 +421,12 @@ report = {
     'records': list(records.values()),
     'additionalModularModelsAndScopedCoverage': additional_models,
     'additionalGenerationBlocks': generation_blocks,
+    'standaloneVehicleModules': [{
+        'id': vehicle['id'], 'status': vehicle['status'], 'runtimeEnabled': vehicle['runtimeEnabled'],
+        'includedInPlayableKitCount': False, 'partCount': len(vehicle['parts']),
+        'manifestPath': INPUTS['capture-jaw-manifest'], 'nativeFiles': vehicle_checks,
+        'canonicalFidelityCertified': False,
+    }],
     'visualFindings': visual_findings,
     'outstandingScopeFromOriginalResearch': data['games-comics']['additionalCoverageGaps'],
     'globalLimits': [
@@ -415,7 +455,7 @@ def source_links(r):
     return ' · '.join('[source ' + str(i + 1) + '](' + url + ')' for i, url in enumerate(r['sourceUrls']))
 
 md = [
-    '# Couverture de la continuation — 7 décembre 2026', '',
+    '# Couverture de la continuation — 8 décembre 2026', '',
     '**Ce rapport réconcilie tous les candidats des deux registres ciblés. Il ne prétend pas couvrir toutes les armes de toute la franchise.**', '',
     f"Base : branche `{report['basis']['branch']}`, commit `{report['basis']['headCommit']}`, avec les fichiers de travail présents lors de l’audit. Les SHA-256 exacts des {len(INPUTS)} entrées se trouvent dans le JSON compagnon.", '',
     f"Les registres contiennent **{len(data['films-neca']['entries'])} lignes films/NECA** et **{len(data['games-comics']['candidates'])} lignes jeux/comics**, soit **{len(records)} identités uniques**. `machiko-rifle-neca` apparaît deux fois; les deux preuves sont conservées. Le catalogue local contient {len(entries)} entrées et {len(assets)} assets; le fichier modulaire contient {len(kits)} kits et {report['basis']['modularPartCount']} pièces. Ces totaux sont ceux du catalogue, pas des armes distinctes attestées dans la franchise.", '',
@@ -435,7 +475,7 @@ md += ['', 'Les candidats `scar-gauntlet`, `celtic-gauntlet` et `chopper-gauntle
        '| Candidat exact | État | Modèle / kit observé | Source et suite nécessaire |', '| --- | --- | --- | --- |']
 for r in records.values():
     m = r['modelEvidence']
-    observed = ('`' + m['modelId'] + '`' + (f" — {m['kit']['partCount']} pièces" if m.get('kit') else ' — sans kit')) if m else 'Aucun modèle exact'
+    observed = ('`' + m['modelId'] + '`' + (f" — {m['nativePartCountAcrossViews']} pièces / {len(m['kitIds'])} vue(s)" if m.get('kit') else ' — sans kit')) if m else 'Aucun modèle exact'
     if not m and r['generationFilePresent']:
         observed = 'PNG généré présent; intégration catalogue/kit non constatée'
     if r['relatedModelsToCompare']:
@@ -447,7 +487,10 @@ md += ['', '## Kits supplémentaires et couverture de portée limitée', '',
        'Ces modèles sont effectivement au catalogue modulaire. Ils complètent le suivi historique ou couvrent seulement une édition/un côté d’un candidat encore à comparer.', '',
        '| Modèle exact | Pièces | Portée |', '| --- | ---: | --- |']
 for m in additional_models:
-    md.append(f"| `{m['modelId']}` — {esc(m['label'])} | {m['kit']['partCount']} | {esc(m['reasonForSeparateListing'])} |")
+    md.append(f"| `{m['modelId']}` — {esc(m['label'])} | {m['nativePartCountAcrossViews']} / {len(m['kitIds'])} vue(s) | {esc(m['reasonForSeparateListing'])} |")
+md += ['', '## Module véhicule séparé', '',
+       f"La Capture Jaw du Blade Fighter possède un maître et {len(vehicle['parts'])} pièces natives dans `continuation-20261208/capture-jaw/`. Le manifeste indique `{vehicle['status']}` et `runtimeEnabled: false`. Les {len(vehicle_checks)} empreintes de fichiers natifs sont contrôlées ; ce module n’entre pas dans les totaux de kits équipables. Son gameplay est une proposition de conception et son montage véhicule reste à réaliser.", '',
+       'La tentative d’état compact du combistick Wolf est bloquée séparément. Elle ne retire pas le kit déployé existant et ne crée pas une nouvelle arme dans le catalogue.', '']
 md += ['', '## Références inspectées pendant la continuation', '',
        'Les photos restent des références originales; aucune modification de ces photos n’est nécessaire à ce rapport. Seules les références effectivement choisies par la production doivent être reprises dans son manifeste natif. Références conservées dans `production/modular-weapons-20261207/research/continuation-references/`.', '']
 for v in visual_findings:

@@ -138,6 +138,39 @@ function fixture(weaponId, modelId, aiming = true, facing = 1, angle = 0) {
   const assets = { hunterProducedArsenal: visual ? { [visual.id]: image } : {}, hunterWeapons: { "yautja-bow": image, arrow: null } };
   return { state, loadout, inventory, appearance, visual, assets };
 }
+/** Populate the actual native part slots: these cases must never pass through the master fallback. */
+function loadNativeParts(f) {
+  const kit = m.modularWeaponKit(f.visual.id);
+  assert.ok(kit, `${f.visual.id}: the modular continuation must be installed`);
+  for (const part of kit.parts) f.assets.hunterProducedArsenal[part.src] = {
+    id: part.src, naturalWidth: part.sourceRect.width, naturalHeight: part.sourceRect.height,
+  };
+  return kit;
+}
+
+/** Recover source coordinates independently from every crop drawn by the production painter. */
+function fixedAssemblyMatrix(draws, f, markup, slot) {
+  const kit = m.modularWeaponKit(f.visual.id);
+  assert.ok(kit);
+  assert.equal(draws.length, kit.parts.length, `${kit.id}: every piece drawn once, without the master`);
+  assert.deepEqual(draws.map(draw => draw.image.id).sort(), kit.parts.map(part => part.src).sort());
+  let sourceMatrix;
+  for (const part of kit.parts) {
+    assert.equal(part.joint.type, "fixed", `${kit.id}: this test only claims a fixed native assembly`);
+    const drawn = draws.find(draw => draw.image.id === part.src);
+    const restored = m.multiplyAffine(drawn.matrix,
+      { a: 1, b: 0, c: 0, d: 1, e: -part.sourceRect.x, f: -part.sourceRect.y });
+    if (sourceMatrix) matrixClose(restored, sourceMatrix, 1e-8, `${kit.id}:${part.id}: native master coordinates`);
+    else sourceMatrix = restored;
+    if (markup) {
+      const dom = domSourceMatrix(markup, `${slot}-${part.id}`,
+        { id: part.src, width: part.sourceRect.width, height: part.sourceRect.height });
+      matrixClose(dom, drawn.matrix, 0.0005, `${kit.id}:${f.renderCaseLabel ?? ""}:${part.id}: DOM and Canvas crop transforms`);
+    }
+  }
+  return sourceMatrix;
+}
+
 function cannonOwnerAppearance(appearance, entry) {
   const variants = m.USER_HUNTER_VARIANTS.filter(item => item.weaponEntryIds.includes(entry.id));
   const collections = m.USER_HUNTER_ACCESSORY_COLLECTIONS.filter(item => item.weaponEntryIds?.includes(entry.id));
@@ -623,6 +656,7 @@ test("the Assassin cannon mounts to the forearm, retains its gauntlet and shares
     const aimAngle = facing > 0 ? localAim : Math.PI - localAim;
     const f = fixture("wrist-cannon", "assassin-wrist-cannon-neca", true, facing, aimAngle);
     f.appearance.bodyMorphId = morph;
+    loadNativeParts(f);
     assert.equal(f.visual.registration.anchor, "wrist-cannon");
     assert.equal(runtime.selectedHandWeapon(f.loadout, 1), null);
     const input = { pose: "idle", phase: 0, facing, aimAngle, wristAimAngle: aimAngle };
@@ -630,9 +664,8 @@ test("the Assassin cannon mounts to the forearm, retains its gauntlet and shares
     runtime.drawHunterHandWeapon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
     assert.equal(canvas.draws.length, 0, "no cannon in a hand layer");
     runtime.drawHunterWristCannon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
-    assert.equal(canvas.draws.length, 1);
-    const actual = canvas.draws[0].matrix;
     const markup = previewMarkup(f, input);
+    const actual = fixedAssemblyMatrix(canvas.draws, f, markup, "produced-wrist-cannon");
     assert.match(markup, /data-rig-slot="gauntlet-base"/);
     assert.match(markup, /data-rig-slot="gauntlet-lid"/);
     assert.doesNotMatch(markup, /data-rig-slot="(?:produced-caster|caster-cannon|produced-weapon-wrist-cannon)"/);
@@ -648,7 +681,7 @@ test("the Assassin cannon mounts to the forearm, retains its gauntlet and shares
     const worldFrame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, aimAngle);
     const worldCanvas = canvasRecorder();
     runtime.drawHunterWristCannon(worldCanvas.context, f.state, f.loadout, f.assets, worldFrame, f.appearance);
-    const expectedMuzzle = point(worldCanvas.draws[0].matrix, f.visual.muzzle);
+    const expectedMuzzle = point(fixedAssemblyMatrix(worldCanvas.draws, f), f.visual.muzzle);
     runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
     assert.equal(f.state.projectiles.length, 1);
     pointClose(f.state.projectiles[0], expectedMuzzle);
@@ -676,18 +709,21 @@ test("wrist aim raises its own forearm and leaves the other arm and legacy hand 
 test("the mounted cannon follows the resting/climbing/extracting arm instead of residual aim", () => {
   for (const pose of ["idle", "climb", "extract"]) for (const facing of [-1, 1]) {
     const f = fixture("wrist-cannon", "assassin-wrist-cannon-neca", pose !== "idle", facing, -0.4);
+    const kit = loadNativeParts(f);
     f.state.player.climbing = pose === "climb";
     f.state.trophyExtracting = pose === "extract";
     assert.equal(runtime.wristCannonAimAngle(f.state), undefined);
     const frame = m.solveHunterRig({ pose, facing, phase: 0 });
     const canvas = canvasRecorder();
     runtime.drawHunterWristCannon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
-    assert.equal(canvas.draws.length, 1, "the weapon remains physically mounted");
+    const resting = fixedAssemblyMatrix(canvas.draws, f);
+    assert.equal(canvas.draws.length, kit.parts.length, "every cannon piece remains physically mounted");
     f.state.player.aimAngle = 1.1;
     runtime.drawHunterWristCannon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
-    matrixClose(canvas.draws[0].matrix, canvas.draws[1].matrix);
     const markup = previewMarkup(f, { pose, phase: 0, facing });
-    matrixClose(domSourceMatrix(markup, "produced-wrist-cannon", f.visual), canvas.draws[1].matrix, 0.0005);
+    const current = fixedAssemblyMatrix(canvas.draws.slice(kit.parts.length), f, markup, "produced-wrist-cannon");
+    matrixClose(resting, current);
+    matrixClose(domSourceMatrix(markup, "produced-wrist-cannon", f.visual), current, 0.0005);
     assert.match(markup, /data-rig-slot="gauntlet-base"/);
     if (pose !== "idle") {
       runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
@@ -696,6 +732,7 @@ test("the mounted cannon follows the resting/climbing/extracting arm instead of 
     }
   }
   const f = fixture("wrist-cannon", "assassin-wrist-cannon-neca", false, 1, -0.4);
+  loadNativeParts(f);
   assert.equal(runtime.wristCannonAimAngle(f.state), undefined);
   runtime.playerWeapon(f.state, { id: "ordinary", honorRules: [] }, f.loadout, f.inventory, f.appearance);
   assert.equal(f.state.projectiles.length, 1, "hip fire briefly presents the cannon");
@@ -703,9 +740,52 @@ test("the mounted cannon follows the resting/climbing/extracting arm instead of 
   const frame = runtime.solvePlayerRigFrame(f.state, f.state.player, undefined, runtime.wristCannonAimAngle(f.state));
   const canvas = canvasRecorder();
   runtime.drawHunterWristCannon(canvas.context, f.state, f.loadout, f.assets, frame, f.appearance);
-  pointClose(f.state.projectiles[0], point(canvas.draws[0].matrix, f.visual.muzzle));
+  pointClose(f.state.projectiles[0], point(fixedAssemblyMatrix(canvas.draws, f), f.visual.muzzle));
   f.state.player.wristCannonFirePoseSeconds = 0;
   assert.equal(runtime.wristCannonAimAngle(f.state), undefined);
+});
+
+test("the Assassin cannon and Warrior flail preserve the historical master placement and fall back only as a complete assembly", () => {
+  for (const [family, modelId, slot] of [
+    ["wrist-cannon", "assassin-wrist-cannon-neca", "produced-wrist-cannon"],
+    ["heavy-melee", "warrior-flail-neca", "produced-weapon-heavy-melee"],
+  ]) for (const facing of [-1, 1]) for (const pose of ["idle", "run", "jump", "climb", "extract"]) {
+    const aiming = !["climb", "extract"].includes(pose);
+    const angle = facing > 0 ? -0.35 : Math.PI + 0.35;
+    const f = fixture(family, modelId, aiming, facing, angle);
+    f.renderCaseLabel = `${pose}/${facing}`;
+    f.state.player.climbing = pose === "climb";
+    f.state.trophyExtracting = pose === "extract";
+    // The preview defaults extractionProgress to 0; the bare solver otherwise
+    // uses phase. Supply the same explicit extraction progress to both callers.
+    const input = { pose, phase: 0.35, facing, extractionProgress: pose === "extract" ? 0.35 : 0,
+      aimAngle: aiming ? angle : undefined,
+      wristAimAngle: family === "wrist-cannon" && aiming ? angle : undefined };
+    const frame = m.solveHunterRig(input);
+    const paint = family === "wrist-cannon" ? runtime.drawHunterWristCannon : runtime.drawHunterHandWeapon;
+    const baseline = canvasRecorder();
+    paint(baseline.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    assert.equal(baseline.draws.length, 1, `${modelId}:${pose}: complete historical master fallback`);
+    assert.equal(baseline.draws[0].image.id, f.visual.id);
+    const kit = loadNativeParts(f), native = canvasRecorder();
+    paint(native.context, f.state, f.loadout, f.assets, frame, f.appearance);
+    const nativeMatrix = fixedAssemblyMatrix(native.draws, f, previewMarkup(f, input), slot);
+    matrixClose(nativeMatrix, baseline.draws[0].matrix, 1e-8, `${modelId}:${pose}:${facing}: historical scale and anchor`);
+    pointClose(point(nativeMatrix, f.visual.pivot), point(baseline.draws[0].matrix, f.visual.pivot));
+    if (f.visual.muzzle) pointClose(point(nativeMatrix, f.visual.muzzle), point(baseline.draws[0].matrix, f.visual.muzzle));
+    // A cold or missing native part must not leave a partial cannon/flail or
+    // render both the complete master and the available pieces together.
+    for (const missing of kit.parts) {
+      const image = f.assets.hunterProducedArsenal[missing.src];
+      delete f.assets.hunterProducedArsenal[missing.src];
+      const partial = canvasRecorder();
+      paint(partial.context, f.state, f.loadout, f.assets, frame, f.appearance);
+      assert.equal(partial.draws.length, 1, `${kit.id}:${missing.id}: whole fallback only`);
+      assert.equal(partial.draws[0].image.id, f.visual.id);
+      matrixClose(partial.draws[0].matrix, baseline.draws[0].matrix);
+      f.assets.hunterProducedArsenal[missing.src] = image;
+    }
+  }
 });
 
 test("the actual recon drone painter shares its simulation anchor, recomposes loaded parts and falls back as a whole", () => {

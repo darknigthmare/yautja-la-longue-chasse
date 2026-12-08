@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "source": "spec.json",
-  "sourceSha256": "d6012db9e065973f25c0212ef3cd7fe867796a476cbf7dff104740b2c797cb37",
-  "weapons": 53,
-  "kits": 53,
-  "parts": 196,
+  "sourceSha256": "2ae19bc71482076b8fc0ed9e7912aca79a7630e20611e50d8b56413f20a2c0db",
+  "weapons": 62,
+  "kits": 63,
+  "parts": 233,
   "meaning": "Pixel-identical reassembly and common source scale; does not certify canonical proportions or unseen surfaces.",
   "items": [
     {
@@ -589,6 +589,126 @@
       "maxAlphaError": 0,
       "maxVisibleChannelError": 0,
       "touchesImageEdge": false
+    },
+    {
+      "id": "feral-combistick-collapsed",
+      "parts": 3,
+      "status": "extracted-same-scale",
+      "nativeSha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+      "visiblePixels": 296084,
+      "transparentPixels": 1276444,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": false
+    },
+    {
+      "id": "golden-angel-sword-r2",
+      "parts": 3,
+      "status": "extracted-same-scale",
+      "nativeSha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+      "visiblePixels": 96536,
+      "transparentPixels": 1476328,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": false
+    },
+    {
+      "id": "feral-spear-gun-neca-r2",
+      "parts": 5,
+      "status": "extracted-same-scale",
+      "nativeSha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+      "visiblePixels": 122984,
+      "transparentPixels": 1450060,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": false
+    },
+    {
+      "id": "jungle-plasmacaster-barrel",
+      "parts": 2,
+      "status": "extracted-same-scale",
+      "nativeSha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "visiblePixels": 651123,
+      "transparentPixels": 922415,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": true
+    },
+    {
+      "id": "city-combistick-extended",
+      "parts": 5,
+      "status": "extracted-same-scale",
+      "nativeSha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+      "visiblePixels": 104240,
+      "transparentPixels": 1468288,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": false
+    },
+    {
+      "id": "city-combistick-collapsed",
+      "parts": 5,
+      "status": "extracted-same-scale",
+      "nativeSha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+      "visiblePixels": 408608,
+      "transparentPixels": 1163920,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": true
+    },
+    {
+      "id": "city-smart-disc-front",
+      "parts": 2,
+      "status": "extracted-same-scale",
+      "nativeSha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+      "visiblePixels": 588842,
+      "transparentPixels": 984022,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": false
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "parts": 3,
+      "status": "extracted-same-scale",
+      "nativeSha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "visiblePixels": 884387,
+      "transparentPixels": 688725,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": true
+    },
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "parts": 3,
+      "status": "extracted-same-scale",
+      "nativeSha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "visiblePixels": 348260,
+      "transparentPixels": 1224259,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": false
+    },
+    {
+      "id": "warrior-flail-neca-r2",
+      "parts": 6,
+      "status": "extracted-same-scale",
+      "nativeSha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+      "visiblePixels": 192220,
+      "transparentPixels": 1380644,
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "touchesImageEdge": false
+    }
+  ],
+  "catalogueSources": [
+    {
+      "source": "production/modular-weapons-20261207/continuation-20261208/existing-catalogue.json",
+      "sha256": "30d7afef0f591689017ca2d68658891e1610fedb212298828c8b7a4b62b9f3af"
+    },
+    {
+      "source": "production/modular-weapons-20261207/continuation-20261208b/existing-catalogue.json",
+      "sha256": "6e4f4caddb477373eb5d1fed331b9aba8879a9460c13489cd02f5cbd17e41752"
     }
   ]
 }

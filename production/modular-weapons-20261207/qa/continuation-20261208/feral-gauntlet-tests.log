@@ -1,0 +1,48 @@
+✔ the runtime loads only equipped native models, their states and pairs (8.942775ms)
+✔ both produced net launchers use the real gear charges, cooldown and prey restraint without changing weapons (9.508513ms)
+✔ produced melee models load from their selected family and enter the actual melee runtime (22.192108ms)
+✔ native hand sprites share placement and aim transforms, select compact states and preserve colors (4.260871ms)
+✔ new melee families enter the real melee runtime and the whip restrains only after contact (20.362099ms)
+✔ the energy rifle charges, fires beyond the hand, spends its real energy and never uses a caster lock (8.923146ms)
+✔ LOT16 PHG bow and handheld caster load their native models, charge, spend resources and hit through the real hunt runtime (22.195475ms)
+✔ the hook flies without disc steering, pulls only the struck prey, and restores exactly one charge (3.701652ms)
+✔ the Assassin cannon consumes energy once, respects cooldown across slot changes, and hits through the real collision path (3.400527ms)
+✔ wrist shots respect jamming, energy and occupied-arm states without charging or acquiring shoulder lock (21.343863ms)
+✔ a wall stops the grapple before its control effect and manual recall preserves ammunition (3.311244ms)
+✔ spear and shuriken become physical pickups while rifle rounds are consumed (7.995272ms)
+✔ charged energy-rifle splash uses the real cover-aware collision path (5.459176ms)
+✔ native thrown sprites and selected caster effects render without borrowing rifle art (3.91595ms)
+✔ the actual rifle action empties a magazine, reloads from its remaining supply and cancels reload on a slot change (4.541406ms)
+✔ the actual wrist cannon refuses an overheated shot without consuming energy or resetting heat on a switch (3.915059ms)
+✔ the actual shield action creates only a timed guard and the articulated arm only accelerates caster acquisition (3.241921ms)
+✔ deferred burst projectiles cannot hit during their delay or paused time (2.591138ms)
+✔ real shield impacts reduce frontal damage, leave rear and area damage intact, and overload against limited energy (10.247297ms)
+✔ the actual recon drone deploys without a projectile, reveals only visible prey, pauses and returns (3.525312ms)
+✔ pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment (2.757034ms)
+✔ a ranged hunter extends the selected backup blades during melee startup and damages only after deployment (4.697147ms)
+✔ the selected Jotun gauntlet applies a sonic impact only inside its visible cone while computer gauntlets only mark (3.401468ms)
+✔ the delivered Feral gauntlet marks only its two nearest visible in-cone targets with its authored support costs (3.62613ms)
+✔ Feral, Jungle and City targeting gauntlets respect occupied-forearm, energy, jam and cooldown gates and become usable again (105.381237ms)
+✔ every delivered melee model in the modular batch applies its own identity, damage, target cap and contact control (40.701855ms)
+ℹ 23 actual installed melee models from this production batch
+✔ the delivered Lasershot cannon launches a recoverable claw from its mount and Ancient Disc retains guided return (3.314508ms)
+✔ a protective cover stops native whip contact, restraint and pull before any enemy state changes (80.339432ms)
+✔ native blades cannot apply wounds through cover; open, soft and destroyed cover retain real contact (14.032264ms)
+✔ every delivered melee kit, including both Combisticks, waits for an unobstructed actual contact (54.117424ms)
+ℹ 27 real modular melee models checked against protective cover and an open path
+✔ real newly launched modular projectiles cannot bypass a nearby cover or structural wall during their launch grace (72.345532ms)
+ℹ 23 real modular models fired into both cover and structural walls
+✔ launch grace permits leaving the containing cover but never skips a second obstacle (2.900856ms)
+✔ structural launch overlap stays blocked while a disc can physically leave the wall it has just hit (5.148605ms)
+✔ every delivered Smart Disc shares one contact budget across outbound flight and return (12.125169ms)
+✔ a blocked or expired disc return preserves the existing one-time safety recovery (2.807418ms)
+✔ real Jotun knockback stops regular prey and bosses at structural walls while open and one-way paths stay free (40.389562ms)
+✔ new hostile shots respect the same immediate cover protection (3.545011ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3772.929995

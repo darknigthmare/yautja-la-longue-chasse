@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-07",
+  "date": "2026-12-08",
   "generatedFromProductionCode": true,
   "scope": "Modèles réellement compilés dans ce dépôt ; ce registre ne certifie pas l’exhaustivité de toute la franchise.",
   "numericPolicy": "Toutes les valeurs sont des choix d’équilibrage de La Longue Chasse. Aucune mesure ou statistique canonique 1:1 n’est revendiquée.",
   "visualPolicy": "Les preuves visuelles et la fidélité des maîtres restent séparées de la validation du gameplay.",
   "counts": {
-    "installedWeaponModels": 217,
-    "batchWeaponModels": 53
+    "installedWeaponModels": 218,
+    "batchWeaponModels": 62
   },
   "additiveFamilies": [
     "polearm",
@@ -638,7 +638,7 @@
       "id": "assassin-wrist-cannon-neca",
       "label": "Canon de poignet de l’Assassin — NECA",
       "weaponId": "wrist-cannon",
-      "includedInThisBatch": false,
+      "includedInThisBatch": true,
       "balanceSource": "la-longue-chasse-game-design",
       "sourceUrls": [
         "https://store.necaonline.com/products/predator-2018-deluxe-armored-assassin-predator-12-inch-action-figure"
@@ -666,7 +666,7 @@
         "pushSpeedPx": 0,
         "maxTargetHits": null,
         "bleeding": null,
-        "gameplayNote": "Statistiques et contraintes mécaniques de La Longue Chasse ; référence visuelle conservée séparément.",
+        "gameplayNote": "Canon de poignet Assassin : un projectile énergétique par activation, tir direct sans charge maintenue, chauffe puis refroidissement de la famille canon de poignet. Le tir part de la bouche calibrée et suit la visée de l’avant-bras ; les occupations incompatibles bloquent l’activation. Trois surfaces natives fixes conservent le montage et le brassard, sans course de charnière ou mécanisme caché déduit de leur découpe. Statistiques historiques de La Longue Chasse conservées.",
         "actions": [
           "tir",
           "surchauffe",
@@ -1241,7 +1241,7 @@
       "id": "city-combistick",
       "label": "City Hunter — combistick",
       "weaponId": "combistick",
-      "includedInThisBatch": false,
+      "includedInThisBatch": true,
       "balanceSource": "la-longue-chasse-game-design",
       "sourceUrls": [
         "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
@@ -1269,7 +1269,7 @@
         "pushSpeedPx": 0,
         "maxTargetHits": null,
         "bleeding": null,
-        "gameplayNote": "Statistiques et contraintes mécaniques de La Longue Chasse ; référence visuelle conservée séparément.",
+        "gameplayNote": "Combistick City : deux états visuels, compact et étendu, pour une seule arme. Mêlée, lancer consommant l’exemplaire porté et récupération physique ; sans exemplaire, les lames prennent le relais en mêlée. Les deux vues conservent leurs pièces visibles sans attester une géométrie interne cachée. Statistiques historiques du jeu conservées.",
         "actions": [
           "combo de trois coups",
           "lourd",
@@ -1330,7 +1330,7 @@
       "id": "city-smart-disc",
       "label": "City Hunter — Smart Disc, face",
       "weaponId": "smart-disc",
-      "includedInThisBatch": false,
+      "includedInThisBatch": true,
       "balanceSource": "la-longue-chasse-game-design",
       "sourceUrls": [
         "https://store.necaonline.com/products/predator-7-scale-action-figure-ultimate-city-hunter"
@@ -1358,7 +1358,7 @@
         "pushSpeedPx": 0,
         "maxTargetHits": null,
         "bleeding": null,
-        "gameplayNote": "Statistiques et contraintes mécaniques de La Longue Chasse ; référence visuelle conservée séparément.",
+        "gameplayNote": "Disque City : un seul exemplaire en vol, guidage, rappel et rattrapage avec quatre contacts au maximum sur l’ensemble de l’aller et du retour. Un retour bloqué ou expiré laisse une récupération physique de sécurité. Le découpage conserve la vue frontale visible, sans inventer d’état plié ni de mécanisme interne. Statistiques historiques du jeu conservées.",
         "actions": [
           "lancer",
           "guidage",
@@ -1762,7 +1762,7 @@
       "id": "feral-combistick",
       "label": "Feral Ultimate — combistick",
       "weaponId": "combistick",
-      "includedInThisBatch": false,
+      "includedInThisBatch": true,
       "balanceSource": "la-longue-chasse-game-design",
       "sourceUrls": [
         "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
@@ -1790,7 +1790,7 @@
         "pushSpeedPx": 0,
         "maxTargetHits": null,
         "bleeding": null,
-        "gameplayNote": "Statistiques et contraintes mécaniques de La Longue Chasse ; référence visuelle conservée séparément.",
+        "gameplayNote": "Combistick Feral : mêlée, lancer d’un exemplaire et récupération physique, avec lames de secours quand l’arme n’est plus portée. La vue compacte et la demi-lame séparée ne constituent pas une vue complète étendue ni une preuve de cinématique interne. Les actions et les valeurs restent celles de la famille dans La Longue Chasse.",
         "actions": [
           "combo de trois coups",
           "lourd",
@@ -1851,7 +1851,7 @@
       "id": "feral-spear-gun-neca",
       "label": "Feral NECA — lance-projectiles",
       "weaponId": "spear-gun",
-      "includedInThisBatch": false,
+      "includedInThisBatch": true,
       "balanceSource": "la-longue-chasse-game-design",
       "sourceUrls": [
         "https://store.necaonline.com/products/prey-7-action-figure-ultimate-feral-predator"
@@ -1879,7 +1879,7 @@
         "pushSpeedPx": 0,
         "maxTargetHits": null,
         "bleeding": null,
-        "gameplayNote": "Statistiques et contraintes mécaniques de La Longue Chasse ; référence visuelle conservée séparément.",
+        "gameplayNote": "Lance-lances Feral : un projectile et une charge de réserve consommée par tir, récupération du projectile et réarmement réel depuis la réserve restante. Le profil historique conserve trois tirs abstraits avant 1,25 seconde de réarmement ; les trois canaux visibles ne prouvent ni trois commandes de tir indépendantes, ni une salve simultanée, ni un chargeur amovible. Valeurs et fonctionnement adaptés au jeu.",
         "actions": [
           "tir",
           "chargeur",
@@ -2106,7 +2106,7 @@
       "id": "golden-angel-sword",
       "label": "Golden Angel — épée",
       "weaponId": "sword",
-      "includedInThisBatch": false,
+      "includedInThisBatch": true,
       "balanceSource": "la-longue-chasse-game-design",
       "sourceUrls": [
         "https://store.necaonline.com/blogs/toy-fair/toy-fair-2018-day-2-reveals-action-figures-from-aliens-series-13-alien-vs-predator-arcade-more"
@@ -2134,7 +2134,7 @@
         "pushSpeedPx": 0,
         "maxTargetHits": null,
         "bleeding": null,
-        "gameplayNote": "Statistiques et contraintes mécaniques de La Longue Chasse ; référence visuelle conservée séparément.",
+        "gameplayNote": "Épée Golden Angel à lame fixe visible, avec fourreau conservé comme accessoire du même modèle. Combo, coup lourd, aérien et parade de la famille épée, sans rétraction, transformation, chauffe ou mécanisme caché déduit du découpage. Statistiques historiques du jeu conservées.",
         "actions": [
           "combo de trois coups",
           "lourd",
@@ -2281,7 +2281,7 @@
       "id": "jungle-plasmacaster",
       "label": "Jungle Hunter — canon d’épaule, module principal",
       "weaponId": "plasma-caster",
-      "includedInThisBatch": false,
+      "includedInThisBatch": true,
       "balanceSource": "la-longue-chasse-game-design",
       "sourceUrls": [
         "https://store.necaonline.com/blogs/news/shipping-this-week-restocks-of-the-ultimate-jungle-hunter-predator-1",
@@ -2310,7 +2310,7 @@
         "pushSpeedPx": 0,
         "maxTargetHits": null,
         "bleeding": null,
-        "gameplayNote": "Statistiques et contraintes mécaniques de La Longue Chasse ; référence visuelle conservée séparément.",
+        "gameplayNote": "Canon Jungle distinct de son support : tir, charge, chauffe et refroidissement réels du Plasmacaster. Le support visuel conservé avec ce modèle ne devient pas un deuxième canon ; le bras articulé équipé séparément garde son action de stabilisation. Statistiques historiques du jeu conservées, sans capacité canonique ajoutée.",
         "actions": [
           "tir",
           "charge",
@@ -3496,7 +3496,7 @@
       "id": "warrior-flail-neca",
       "label": "Warrior — fléau NECA",
       "weaponId": "heavy-melee",
-      "includedInThisBatch": false,
+      "includedInThisBatch": true,
       "balanceSource": "la-longue-chasse-game-design",
       "sourceUrls": [
         "https://necaonline.com/2022/01/predator-2-7-scale-action-figure-ultimate-warrior-predator-30th-anniversary/"
@@ -3524,7 +3524,7 @@
         "pushSpeedPx": 0,
         "maxTargetHits": 2,
         "bleeding": null,
-        "gameplayNote": "Statistiques et contraintes mécaniques de La Longue Chasse ; référence visuelle conservée séparément.",
+        "gameplayNote": "Fléau Warrior NECA : combo, coup lourd, aérien, parade, projection et exécution de la famille lourde. Allonge accrue de 15 %, récupération allongée de 10 % et deux cibles au maximum par frappe. Les éléments séparés n’ajoutent aucun impact, enroulement, traction ou simulation de chaîne ; leurs joints restent fixes dans cette vue. Équilibrage historique de La Longue Chasse conservé.",
         "actions": [
           "combo de trois coups",
           "lourd",
@@ -18647,6 +18647,91 @@
         "familyInSave": "smart-disc",
         "modelInSave": "appearance.producedArsenalSelections.smart-disc",
         "runtimeMechanism": "player.weaponMechanics.models.golden-angel-smart-disc-neca"
+      }
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "label": "Feral — gantelet NECA Camo Reveal",
+      "weaponId": "wrist-gauntlet",
+      "includedInThisBatch": true,
+      "balanceSource": "la-longue-chasse-game-design",
+      "sourceUrls": [
+        "https://store.necaonline.com/products/prey-ultimate-camo-reveal-feral-predator-scale-action-figure-2024-con-exclusive",
+        "https://store.necaonline.com/cdn/shop/files/51726_UNP_1.jpg?v=1719410594"
+      ],
+      "artNote": "Trois surfaces visibles fixes : doublure et cuff, renfort de gauche dans l’image, plaque extérieure de droite. Projection trois-quarts conservée. Le côté anatomique et les surfaces masquées restent inconnus ; aucune charnière, course, écran, lame ou capacité canonique ne sont inférés. Aucun alias avec le detonator Feral, dont l’identité commune n’est pas prouvée. Tous les pixels du master sont conservés, y compris les résidus alpha 1 aux bords : bornes alpha > 0 [0,0,1040,1462], alpha > 1 [70,48,1012,1418] en coordonnées left/top/right/bottom exclusives. Le pivot et l’échelle de rig sont des placements de travail.",
+      "profile": {
+        "modelId": "feral-gauntlet-neca",
+        "weaponId": "wrist-gauntlet",
+        "balanceSource": "la-longue-chasse-game-design",
+        "mechanism": "targeting",
+        "damageMultiplier": 1,
+        "cooldownMultiplier": 1.2,
+        "reachMultiplier": 0.8,
+        "energyMultiplier": 0.85,
+        "projectileSpeedMultiplier": 1,
+        "heatPerUse": 0,
+        "coolingPerSecond": 0,
+        "magazineCapacity": 0,
+        "reloadSeconds": 0,
+        "deploySeconds": 0,
+        "burstCount": 1,
+        "burstIntervalSeconds": 0,
+        "restrainSeconds": 0,
+        "pullSpeedPx": 0,
+        "pushSpeedPx": 0,
+        "maxTargetHits": 2,
+        "bleeding": null,
+        "gameplayNote": "Repérage de proximité des deux cibles visibles les plus proches dans le cône : portée réduite, coût énergétique réduit et récupération plus longue. Aucun dégât, projectile, contrôle, bouclier ou détonation. Cette action et ses valeurs sont des choix de La Longue Chasse ; l’identité de l’accessoire ne prouve pas une capacité canonique de détonateur ou de bouclier.",
+        "actions": [
+          "repérage ciblé",
+          "interruption par brouillage",
+          "récupération"
+        ]
+      },
+      "levelZeroAttack": {
+        "weaponId": "wrist-gauntlet",
+        "family": "support",
+        "chargeRatio": 0,
+        "damage": 0,
+        "cooldownSeconds": 2.16,
+        "rangePx": 248,
+        "projectileSpeedPx": 0,
+        "staminaCost": 0,
+        "energyCost": 11.9,
+        "ammoCost": 0,
+        "meleeReachPx": 0,
+        "projectileRadius": 0,
+        "splashRadius": 0,
+        "maxTargetHits": 2,
+        "recovery": "none",
+        "noiseLoudness": 0.5,
+        "noiseRadius": 350
+      },
+      "levelZeroFullyChargedAttack": {
+        "weaponId": "wrist-gauntlet",
+        "family": "support",
+        "chargeRatio": 0,
+        "damage": 0,
+        "cooldownSeconds": 2.16,
+        "rangePx": 248,
+        "projectileSpeedPx": 0,
+        "staminaCost": 0,
+        "energyCost": 11.9,
+        "ammoCost": 0,
+        "meleeReachPx": 0,
+        "projectileRadius": 0,
+        "splashRadius": 0,
+        "maxTargetHits": 2,
+        "recovery": "none",
+        "noiseLoudness": 0.5,
+        "noiseRadius": 350
+      },
+      "actualDamagePolicy": "Aucun dégât : action de support uniquement.",
+      "persistence": {
+        "familyInSave": "wrist-gauntlet",
+        "modelInSave": "appearance.producedArsenalSelections.wrist-gauntlet",
+        "runtimeMechanism": "player.weaponMechanics.models.feral-gauntlet-neca"
       }
     }
   ]

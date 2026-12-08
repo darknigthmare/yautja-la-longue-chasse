@@ -6186,6 +6186,1104 @@
           "visiblePixels": 248948
         }
       ]
+    },
+    {
+      "id": "feral-combistick-collapsed",
+      "modelId": "feral-combistick",
+      "visualId": "feral-combistick-collapsed",
+      "width": 724,
+      "height": 2172,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/feral-combistick-collapsed.png",
+      "masterSha256": "ec3bdcca2ba2f3d269fa1ce38c01f8aa8515ef6c66de5eb28c287d5a97433e1f",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "existing-generated-front-projection-folded-state",
+      "hiddenSurfaceStatus": "deployed-full-assembly-and-internal-travel-not-established",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "grip",
+          "label": "Poignée centrale sculptée et colliers visibles",
+          "parentId": null,
+          "src": "/assets/modular-weapons/feral-combistick-collapsed/grip.png",
+          "sourceRect": {
+            "x": 57,
+            "y": 544,
+            "width": 629,
+            "height": 794
+          },
+          "pivot": {
+            "x": 370,
+            "y": 930
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "grip",
+          "sha256": "b116ab6f03375eab4fd5cf544b2d0073bd8e6b3f7c01bdcd2edb86dbda3be458",
+          "bytes": 379061,
+          "visiblePixels": 110030
+        },
+        {
+          "id": "upper-blade",
+          "label": "Pointe supérieure dans l’état replié",
+          "parentId": "grip",
+          "src": "/assets/modular-weapons/feral-combistick-collapsed/upper-blade.png",
+          "sourceRect": {
+            "x": 118,
+            "y": 70,
+            "width": 592,
+            "height": 474
+          },
+          "pivot": {
+            "x": 366,
+            "y": 538
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "blade",
+          "sha256": "e76011ef5a54bc723be61c9420cb1578d8b32924b39fdeae56d90b2a64af8756",
+          "bytes": 138832,
+          "visiblePixels": 39293
+        },
+        {
+          "id": "lower-end",
+          "label": "Extrémité inférieure métallique dans l’état replié",
+          "parentId": "grip",
+          "src": "/assets/modular-weapons/feral-combistick-collapsed/lower-end.png",
+          "sourceRect": {
+            "x": 71,
+            "y": 1338,
+            "width": 639,
+            "height": 810
+          },
+          "pivot": {
+            "x": 369,
+            "y": 1338
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "blade",
+          "sha256": "9deaf7eb9b487f3ce0b4e6a7ba0a2528b2c90ac946e5004511106c6540eccfe1",
+          "bytes": 471441,
+          "visiblePixels": 146761
+        }
+      ]
+    },
+    {
+      "id": "golden-angel-sword-r2",
+      "modelId": "golden-angel-sword",
+      "visualId": "golden-angel-sword-r2",
+      "width": 1024,
+      "height": 1536,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/golden-angel-sword-r2.png",
+      "masterSha256": "35c3e806d1bd8b396fca5a08de547ca2e5f4f2aee2b8b7d22a99a8f5f6d81b27",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "existing-generated-oblique-front-projection",
+      "hiddenSurfaceStatus": "opposite-face-and-sheath-fit-not-established; blade-has-no-authored-extension",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "grip-pommel",
+          "label": "Poignée annelée et pommeau",
+          "parentId": null,
+          "src": "/assets/modular-weapons/golden-angel-sword-r2/grip-pommel.png",
+          "sourceRect": {
+            "x": 257,
+            "y": 72,
+            "width": 721,
+            "height": 300
+          },
+          "pivot": {
+            "x": 800,
+            "y": 255
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "grip",
+          "sha256": "b6a842351799d0d73a0a73c44d9b3402c2e5c02df63574f894934064e190fb6b",
+          "bytes": 75129,
+          "visiblePixels": 20552
+        },
+        {
+          "id": "guard",
+          "label": "Garde polygonale et insert rouge",
+          "parentId": "grip-pommel",
+          "src": "/assets/modular-weapons/golden-angel-sword-r2/guard.png",
+          "sourceRect": {
+            "x": 635,
+            "y": 343,
+            "width": 197,
+            "height": 137
+          },
+          "pivot": {
+            "x": 716,
+            "y": 400
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 3,
+          "role": "housing",
+          "sha256": "cb563aa0bac913090a221834194908dd1b852eb18a63c4b047810ccb14f0ae2d",
+          "bytes": 43909,
+          "visiblePixels": 13367
+        },
+        {
+          "id": "blade",
+          "label": "Lame dentée et longue pointe continue",
+          "parentId": "guard",
+          "src": "/assets/modular-weapons/golden-angel-sword-r2/blade.png",
+          "sourceRect": {
+            "x": 121,
+            "y": 181,
+            "width": 663,
+            "height": 1310
+          },
+          "pivot": {
+            "x": 696,
+            "y": 446
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "blade",
+          "sha256": "c3d59038a5611188a4260055e6bf657e132124b6398a6669ac42a0e2481d05fe",
+          "bytes": 212393,
+          "visiblePixels": 62617
+        }
+      ]
+    },
+    {
+      "id": "feral-spear-gun-neca-r2",
+      "modelId": "feral-spear-gun-neca",
+      "visualId": "feral-spear-gun-neca-r2",
+      "width": 1122,
+      "height": 1402,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/feral-spear-gun-neca-r2.png",
+      "masterSha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "existing-generated-front-projection-closed-lateral-branches",
+      "hiddenSurfaceStatus": "reverse-face-and-opening-travel-not-established; three-visible-channels-do-not-prove-three-independent-projectiles",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "central-block",
+          "label": "Bloc central et boîtier de mécanisme visibles",
+          "parentId": null,
+          "src": "/assets/modular-weapons/feral-spear-gun-neca-r2/central-block.png",
+          "sourceRect": {
+            "x": 103,
+            "y": 614,
+            "width": 529,
+            "height": 232
+          },
+          "pivot": {
+            "x": 561,
+            "y": 746
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "body",
+          "sha256": "3cf678f8925ec3c28c4b005e300a16f4715dd7bd033afcf85e6acbe4a29c9b2e",
+          "bytes": 79447,
+          "visiblePixels": 24003
+        },
+        {
+          "id": "left-folded-branch",
+          "label": "Branche latérale gauche de l’image, fermée",
+          "parentId": "central-block",
+          "src": "/assets/modular-weapons/feral-spear-gun-neca-r2/left-folded-branch.png",
+          "sourceRect": {
+            "x": 464,
+            "y": 444,
+            "width": 66,
+            "height": 268
+          },
+          "pivot": {
+            "x": 507,
+            "y": 667
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 3,
+          "role": "housing",
+          "sha256": "c8a24cc26766eea6426873dd4f02f1b47162174ed8d0115baa6455c85fd448d6",
+          "bytes": 32330,
+          "visiblePixels": 10909
+        },
+        {
+          "id": "right-folded-branch",
+          "label": "Branche latérale droite de l’image, fermée",
+          "parentId": "central-block",
+          "src": "/assets/modular-weapons/feral-spear-gun-neca-r2/right-folded-branch.png",
+          "sourceRect": {
+            "x": 597,
+            "y": 443,
+            "width": 62,
+            "height": 270
+          },
+          "pivot": {
+            "x": 615,
+            "y": 667
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 3,
+          "role": "housing",
+          "sha256": "3de9f63728e70bf82a63a8b3ff71cce1b91a3f1c9885ce75f4f612d2be359653",
+          "bytes": 30672,
+          "visiblePixels": 10210
+        },
+        {
+          "id": "upper-rails",
+          "label": "Ensemble supérieur à trois canaux visibles",
+          "parentId": "central-block",
+          "src": "/assets/modular-weapons/feral-spear-gun-neca-r2/upper-rails.png",
+          "sourceRect": {
+            "x": 49,
+            "y": 53,
+            "width": 959,
+            "height": 561
+          },
+          "pivot": {
+            "x": 561,
+            "y": 613
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "barrel",
+          "sha256": "8207c51430e59d7595c0921850b45211a73444bcf2e5e550bbaa994b8d0effc9",
+          "bytes": 166770,
+          "visiblePixels": 47550
+        },
+        {
+          "id": "handle",
+          "label": "Long manche segmenté et talon",
+          "parentId": "central-block",
+          "src": "/assets/modular-weapons/feral-spear-gun-neca-r2/handle.png",
+          "sourceRect": {
+            "x": 57,
+            "y": 846,
+            "width": 1003,
+            "height": 538
+          },
+          "pivot": {
+            "x": 561,
+            "y": 1050
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "grip",
+          "sha256": "0408b56c86e39afce1ac3302d45da727aa6cfc50e20cb8b7c1fc764e1addbdca",
+          "bytes": 104800,
+          "visiblePixels": 30312
+        }
+      ]
+    },
+    {
+      "id": "jungle-plasmacaster-barrel",
+      "modelId": "jungle-plasmacaster",
+      "visualId": "jungle-plasmacaster-barrel",
+      "width": 1774,
+      "height": 887,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/jungle-plasmacaster-barrel.png",
+      "masterSha256": "6880df69857f3b7c663c19160cf2cf464150a2e3c1246295c9dc8b36420577d3",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "existing-generated-three-quarter-projection",
+      "hiddenSurfaceStatus": "opposite-face-and-internal-recoil-not-established; articulated-support-remains-independent",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "housing",
+          "label": "Corps arrière et raccord inférieur du module",
+          "parentId": null,
+          "src": "/assets/modular-weapons/jungle-plasmacaster-barrel/housing.png",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 1771,
+            "height": 887
+          },
+          "pivot": {
+            "x": 1081,
+            "y": 662
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "body",
+          "sha256": "3eab587c7ec151bbb12efc0aa53b1834f72fa86b4bcc8afa760a00b5714e6927",
+          "bytes": 1245806,
+          "visiblePixels": 416680
+        },
+        {
+          "id": "barrel",
+          "label": "Fût avant, tubes et bouche visibles",
+          "parentId": "housing",
+          "src": "/assets/modular-weapons/jungle-plasmacaster-barrel/barrel.png",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 965,
+            "height": 653
+          },
+          "pivot": {
+            "x": 900,
+            "y": 421
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "barrel",
+          "sha256": "569b00f0d498caac3647af60c49f2970f0c08cb00ac51aeddb57a7ed551abc7c",
+          "bytes": 702103,
+          "visiblePixels": 234443
+        }
+      ]
+    },
+    {
+      "id": "city-combistick-extended",
+      "modelId": "city-combistick",
+      "visualId": "city-combistick-extended",
+      "width": 2172,
+      "height": 724,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/city-combistick-extended.png",
+      "masterSha256": "b52aec3d88abcfeab16b6719f7d914d562302bcc1dfd1f65628bc2f9e798d437",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "existing-generated-side-projection-extended-state",
+      "hiddenSurfaceStatus": "hidden-telescoping-sections-and-inter-state-scale-not-established",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "central-grip",
+          "label": "Poignée centrale et carters sculptés",
+          "parentId": null,
+          "src": "/assets/modular-weapons/city-combistick-extended/central-grip.png",
+          "sourceRect": {
+            "x": 871,
+            "y": 45,
+            "width": 430,
+            "height": 526
+          },
+          "pivot": {
+            "x": 1080,
+            "y": 360
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 3,
+          "role": "grip",
+          "sha256": "ab9859be0b79e86eebb00a7ff2b658a928cef76cbf6394a637ea2279af89d19c",
+          "bytes": 101229,
+          "visiblePixels": 32277
+        },
+        {
+          "id": "left-fluted-shaft",
+          "label": "Fût cannelé gauche et bagues visibles",
+          "parentId": "central-grip",
+          "src": "/assets/modular-weapons/city-combistick-extended/left-fluted-shaft.png",
+          "sourceRect": {
+            "x": 365,
+            "y": 136,
+            "width": 506,
+            "height": 510
+          },
+          "pivot": {
+            "x": 871,
+            "y": 360
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "shaft",
+          "sha256": "a68f75b607ffdb2ab93ccdcfe7d50065fd5b94344e71139059f6ebd466c2e00a",
+          "bytes": 82296,
+          "visiblePixels": 26442
+        },
+        {
+          "id": "left-tip-rod",
+          "label": "Tige terminale et pointe gauches",
+          "parentId": "left-fluted-shaft",
+          "src": "/assets/modular-weapons/city-combistick-extended/left-tip-rod.png",
+          "sourceRect": {
+            "x": 29,
+            "y": 192,
+            "width": 336,
+            "height": 337
+          },
+          "pivot": {
+            "x": 365,
+            "y": 360
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "blade",
+          "sha256": "e0d3072fd35c7c9d1814470cf23bda4495c578ddc6a906d102bd03405f448014",
+          "bytes": 26386,
+          "visiblePixels": 8910
+        },
+        {
+          "id": "right-fluted-shaft",
+          "label": "Fût cannelé droit et bagues visibles",
+          "parentId": "central-grip",
+          "src": "/assets/modular-weapons/city-combistick-extended/right-fluted-shaft.png",
+          "sourceRect": {
+            "x": 1301,
+            "y": 31,
+            "width": 501,
+            "height": 605
+          },
+          "pivot": {
+            "x": 1301,
+            "y": 360
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "shaft",
+          "sha256": "68955cdc7f45433c4dd6f7d5a1f337166b3d7e2ad54eef00d5bc0f66b4876c63",
+          "bytes": 82079,
+          "visiblePixels": 26859
+        },
+        {
+          "id": "right-tip-rod",
+          "label": "Tige terminale et pointe droites",
+          "parentId": "right-fluted-shaft",
+          "src": "/assets/modular-weapons/city-combistick-extended/right-tip-rod.png",
+          "sourceRect": {
+            "x": 1802,
+            "y": 198,
+            "width": 356,
+            "height": 325
+          },
+          "pivot": {
+            "x": 1802,
+            "y": 360
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "blade",
+          "sha256": "6948bb43a6b7e93ce487a692b6a9e7e370c89a4f8f813c73a01a55e28f3de009",
+          "bytes": 28248,
+          "visiblePixels": 9752
+        }
+      ]
+    },
+    {
+      "id": "city-combistick-collapsed",
+      "modelId": "city-combistick",
+      "visualId": "city-combistick-collapsed",
+      "width": 2172,
+      "height": 724,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/city-combistick-collapsed.png",
+      "masterSha256": "c9f35551832fcbf1ce96a7b276c3df748955a3a0b1e60c3f77e1f93097eac8ec",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "existing-generated-side-projection-folded-state",
+      "hiddenSurfaceStatus": "internal-shafts-and-inter-state-scale-not-established",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "central-grip",
+          "label": "Poignée centrale à reliefs métalliques",
+          "parentId": null,
+          "src": "/assets/modular-weapons/city-combistick-collapsed/central-grip.png",
+          "sourceRect": {
+            "x": 878,
+            "y": 71,
+            "width": 347,
+            "height": 603
+          },
+          "pivot": {
+            "x": 1060,
+            "y": 362
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 3,
+          "role": "grip",
+          "sha256": "c3cc65e1ed5e63981fddc73d35a378383e7186c0e733dd70dc2edd1373455f76",
+          "bytes": 208163,
+          "visiblePixels": 68095
+        },
+        {
+          "id": "left-housing",
+          "label": "Carter sculpté gauche replié et collerette",
+          "parentId": "central-grip",
+          "src": "/assets/modular-weapons/city-combistick-collapsed/left-housing.png",
+          "sourceRect": {
+            "x": 278,
+            "y": 13,
+            "width": 600,
+            "height": 657
+          },
+          "pivot": {
+            "x": 878,
+            "y": 360
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "housing",
+          "sha256": "69297dc1c157351831311758834704a7db25e05f8d6dea56e87b2022e1685419",
+          "bytes": 398682,
+          "visiblePixels": 133966
+        },
+        {
+          "id": "left-endcap",
+          "label": "Embout pointu gauche replié",
+          "parentId": "left-housing",
+          "src": "/assets/modular-weapons/city-combistick-collapsed/left-endcap.png",
+          "sourceRect": {
+            "x": 0,
+            "y": 33,
+            "width": 278,
+            "height": 625
+          },
+          "pivot": {
+            "x": 278,
+            "y": 360
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "blade",
+          "sha256": "0c9ad1976c4f5a5bb1629649292f383fc764fc3b7a2b5bc67328b6fd617ed44e",
+          "bytes": 87300,
+          "visiblePixels": 26233
+        },
+        {
+          "id": "right-housing",
+          "label": "Carter sculpté droit replié et collerette",
+          "parentId": "central-grip",
+          "src": "/assets/modular-weapons/city-combistick-collapsed/right-housing.png",
+          "sourceRect": {
+            "x": 1225,
+            "y": 20,
+            "width": 674,
+            "height": 654
+          },
+          "pivot": {
+            "x": 1225,
+            "y": 360
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "housing",
+          "sha256": "c873f436ff0b14a3524144ec716bd51af6fbc6ea7311805026e386bc8c920a31",
+          "bytes": 457997,
+          "visiblePixels": 153672
+        },
+        {
+          "id": "right-endcap",
+          "label": "Embout pointu droit replié",
+          "parentId": "right-housing",
+          "src": "/assets/modular-weapons/city-combistick-collapsed/right-endcap.png",
+          "sourceRect": {
+            "x": 1899,
+            "y": 65,
+            "width": 259,
+            "height": 586
+          },
+          "pivot": {
+            "x": 1899,
+            "y": 360
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "blade",
+          "sha256": "7d896992b93e9da8fc9380b39d76ca72fb2f45d671a1ab67634e1978c64feb18",
+          "bytes": 83682,
+          "visiblePixels": 26642
+        }
+      ]
+    },
+    {
+      "id": "city-smart-disc-front",
+      "modelId": "city-smart-disc",
+      "visualId": "city-smart-disc-front",
+      "width": 1536,
+      "height": 1024,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/city-smart-disc-front.png",
+      "masterSha256": "7da340b74e3637de2dfbad2c7778cb6e3439a69cc458ec58a970d7f49a45da07",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "existing-generated-front-oblique-projection",
+      "hiddenSurfaceStatus": "reverse-face-and-opening-kinematics-not-established",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "disc-plate",
+          "label": "Couronne, plaque périphérique et ajours visibles",
+          "parentId": null,
+          "src": "/assets/modular-weapons/city-smart-disc-front/disc-plate.png",
+          "sourceRect": {
+            "x": 33,
+            "y": 19,
+            "width": 1433,
+            "height": 989
+          },
+          "pivot": {
+            "x": 775,
+            "y": 512
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "blade",
+          "sha256": "3bf262d86b6be5d99ef5abe1416dd5f8c0d26ee89b70fcde306193970608c1bc",
+          "bytes": 1640617,
+          "visiblePixels": 470189
+        },
+        {
+          "id": "central-hub",
+          "label": "Moyeu central en relief et traverse de prise",
+          "parentId": "disc-plate",
+          "src": "/assets/modular-weapons/city-smart-disc-front/central-hub.png",
+          "sourceRect": {
+            "x": 580,
+            "y": 309,
+            "width": 391,
+            "height": 393
+          },
+          "pivot": {
+            "x": 775,
+            "y": 512
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "grip",
+          "sha256": "e800fd506867c505f3dcbba966ac05384d12501b3d775a42ff8fbbec2e9bb905",
+          "bytes": 394507,
+          "visiblePixels": 118653
+        }
+      ]
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "modelId": "feral-gauntlet-neca",
+      "visualId": "feral-gauntlet-neca",
+      "width": 1076,
+      "height": 1462,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "masterSha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "observed-three-quarter-projection",
+      "hiddenSurfaceStatus": "opposite-face-hidden-cuff-surfaces-and-mechanisms-not-established; anatomical-side-not-established",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "cuff-lining",
+          "label": "Cuff et doublure nervurée visible",
+          "parentId": null,
+          "src": "/assets/modular-weapons/feral-gauntlet-neca/cuff-lining.png",
+          "sourceRect": {
+            "x": 0,
+            "y": 0,
+            "width": 720,
+            "height": 1462
+          },
+          "pivot": {
+            "x": 470,
+            "y": 760
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 0,
+          "role": "housing",
+          "sha256": "f98247dd6cedb8d183802b6de7ee6e7d83dcd4a756049563a2d3b64388306b29",
+          "bytes": 657673,
+          "visiblePixels": 263761
+        },
+        {
+          "id": "inner-brace",
+          "label": "Renfort sur le bord gauche de l’image",
+          "parentId": "cuff-lining",
+          "src": "/assets/modular-weapons/feral-gauntlet-neca/inner-brace.png",
+          "sourceRect": {
+            "x": 65,
+            "y": 148,
+            "width": 239,
+            "height": 977
+          },
+          "pivot": {
+            "x": 261,
+            "y": 660
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "housing",
+          "sha256": "34c6a37b851609a1b6659372370a537ac804804fceaa0abee2da3499168ebc00",
+          "bytes": 420972,
+          "visiblePixels": 143715
+        },
+        {
+          "id": "outer-plate",
+          "label": "Plaque extérieure asymétrique sur le bord droit de l’image",
+          "parentId": "cuff-lining",
+          "src": "/assets/modular-weapons/feral-gauntlet-neca/outer-plate.png",
+          "sourceRect": {
+            "x": 433,
+            "y": 47,
+            "width": 607,
+            "height": 1415
+          },
+          "pivot": {
+            "x": 515,
+            "y": 761
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "housing",
+          "sha256": "83be317030dc189f9642f617cfe015723863c0f43133010b31dfd6ae87463dd7",
+          "bytes": 1454681,
+          "visiblePixels": 476911
+        }
+      ]
+    },
+    {
+      "id": "assassin-wrist-cannon-neca",
+      "modelId": "assassin-wrist-cannon-neca",
+      "visualId": "assassin-wrist-cannon-neca",
+      "width": 1983,
+      "height": 793,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/assassin-wrist-cannon-neca.png",
+      "masterSha256": "2531495bc9eaaa9d699d09638bdd54709188d373e9ca1dad3d1a463d293906e1",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": true,
+      "includesHousing": false,
+      "sourceView": "existing-generated-shallow-side-left",
+      "hiddenSurfaceStatus": "opposite-face-and-hinge-travel-not-established; forearm-gauntlet-is-existing-runtime-equipment",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "mount-base",
+          "label": "Racine de poignet et carter inférieur visibles",
+          "parentId": null,
+          "src": "/assets/modular-weapons/assassin-wrist-cannon-neca/mount-base.png",
+          "sourceRect": {
+            "x": 1390,
+            "y": 36,
+            "width": 492,
+            "height": 678
+          },
+          "pivot": {
+            "x": 1555,
+            "y": 683
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 0,
+          "role": "mount",
+          "sha256": "fbb79d1815edeb9a943b1e11d9155b369810d27274a0fbb6e7a06a43b53136c9",
+          "bytes": 269382,
+          "visiblePixels": 88536
+        },
+        {
+          "id": "support-arm",
+          "label": "Bras oblique nervuré visible",
+          "parentId": "mount-base",
+          "src": "/assets/modular-weapons/assassin-wrist-cannon-neca/support-arm.png",
+          "sourceRect": {
+            "x": 614,
+            "y": 71,
+            "width": 856,
+            "height": 649
+          },
+          "pivot": {
+            "x": 1468,
+            "y": 461
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "mount",
+          "sha256": "bd4cfd7e8e2ad63b5bf7cc7c71a3a398e9a7aee2b1734a96405ce6ab2f81f503",
+          "bytes": 119782,
+          "visiblePixels": 35084
+        },
+        {
+          "id": "cannon",
+          "label": "Canon étagé et carter supérieur",
+          "parentId": "support-arm",
+          "src": "/assets/modular-weapons/assassin-wrist-cannon-neca/cannon.png",
+          "sourceRect": {
+            "x": 229,
+            "y": 118,
+            "width": 1096,
+            "height": 360
+          },
+          "pivot": {
+            "x": 1201,
+            "y": 385
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "barrel",
+          "sha256": "70774532634635f5869023d46e4caadb3a26f2ee0ecd8cfa34eac06d05f6cb6e",
+          "bytes": 677250,
+          "visiblePixels": 224640
+        }
+      ]
+    },
+    {
+      "id": "warrior-flail-neca-r2",
+      "modelId": "warrior-flail-neca",
+      "visualId": "warrior-flail-neca-r2",
+      "width": 1024,
+      "height": 1536,
+      "sourceScale": 1,
+      "masterSrc": "/assets/produced-arsenal/warrior-flail-neca-r2.png",
+      "masterSha256": "846b8ddf9666095857c50bf7904d7ad64be01ee76745afb3546cb35aac6c840c",
+      "sourcePixelUnit": "native-pixel",
+      "includesMount": false,
+      "includesHousing": false,
+      "sourceView": "existing-generated-curved-side-projection",
+      "hiddenSurfaceStatus": "opposite-face-and-hidden-link-overlaps-not-established; grouping-is-not-canonical-link-count",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "maxAlphaError": 0,
+      "maxVisibleChannelError": 0,
+      "parts": [
+        {
+          "id": "handle",
+          "label": "Poignée cuivrée et pommeau",
+          "parentId": null,
+          "src": "/assets/modular-weapons/warrior-flail-neca-r2/handle.png",
+          "sourceRect": {
+            "x": 25,
+            "y": 921,
+            "width": 841,
+            "height": 605
+          },
+          "pivot": {
+            "x": 808,
+            "y": 1210
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 0,
+          "role": "grip",
+          "sha256": "17295a64a0cce12da29bbc1bc781e8e65dc60d0affc54893b1df1918f342cc86",
+          "bytes": 174354,
+          "visiblePixels": 48783
+        },
+        {
+          "id": "link-proximal",
+          "label": "Liaison proximale et renfort en cloche",
+          "parentId": "handle",
+          "src": "/assets/modular-weapons/warrior-flail-neca-r2/link-proximal.png",
+          "sourceRect": {
+            "x": 233,
+            "y": 691,
+            "width": 661,
+            "height": 230
+          },
+          "pivot": {
+            "x": 810,
+            "y": 921
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 1,
+          "role": "chain",
+          "sha256": "ef6d5028be00a21bdedc9044efa4979701a2a11ad2c6234a8da56b3ea1083b20",
+          "bytes": 71078,
+          "visiblePixels": 21492
+        },
+        {
+          "id": "link-middle-lower",
+          "label": "Région de liaison centrale inférieure",
+          "parentId": "link-proximal",
+          "src": "/assets/modular-weapons/warrior-flail-neca-r2/link-middle-lower.png",
+          "sourceRect": {
+            "x": 43,
+            "y": 487,
+            "width": 821,
+            "height": 204
+          },
+          "pivot": {
+            "x": 810,
+            "y": 691
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 2,
+          "role": "chain",
+          "sha256": "50c641d6b03c968208b37589fe58f8d623682d00b855d93c77b49fbd3130230a",
+          "bytes": 64660,
+          "visiblePixels": 18741
+        },
+        {
+          "id": "link-middle-upper",
+          "label": "Région de liaison centrale supérieure",
+          "parentId": "link-middle-lower",
+          "src": "/assets/modular-weapons/warrior-flail-neca-r2/link-middle-upper.png",
+          "sourceRect": {
+            "x": 65,
+            "y": 80,
+            "width": 897,
+            "height": 407
+          },
+          "pivot": {
+            "x": 756,
+            "y": 487
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 3,
+          "role": "chain",
+          "sha256": "91b1b70b4c1fe61b21bc7a509bf59dcd49b1e5c4e28b2ad9705ea7922ad1b280",
+          "bytes": 70240,
+          "visiblePixels": 20214
+        },
+        {
+          "id": "link-distal",
+          "label": "Liaison distale sous la tête",
+          "parentId": "link-middle-upper",
+          "src": "/assets/modular-weapons/warrior-flail-neca-r2/link-distal.png",
+          "sourceRect": {
+            "x": 119,
+            "y": 95,
+            "width": 494,
+            "height": 273
+          },
+          "pivot": {
+            "x": 611,
+            "y": 346
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 4,
+          "role": "chain",
+          "sha256": "847354cce7408b4d9072e346e6206e54f3feb95bcdeb9cdbcf47f4606ade262b",
+          "bytes": 85849,
+          "visiblePixels": 26414
+        },
+        {
+          "id": "spiked-head",
+          "label": "Tête à pointes et son raccord visible",
+          "parentId": "link-distal",
+          "src": "/assets/modular-weapons/warrior-flail-neca-r2/spiked-head.png",
+          "sourceRect": {
+            "x": 87,
+            "y": 55,
+            "width": 367,
+            "height": 305
+          },
+          "pivot": {
+            "x": 399,
+            "y": 246
+          },
+          "joint": {
+            "type": "fixed"
+          },
+          "z": 5,
+          "role": "head",
+          "sha256": "4e3061f6885b8fda1b69aab6b567c7821957d85ea3c1988e4f40cfc26ab56f9b",
+          "bytes": 172832,
+          "visiblePixels": 56576
+        }
+      ]
     }
   ]
 }

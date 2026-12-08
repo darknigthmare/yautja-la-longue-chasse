@@ -2162,6 +2162,15 @@
       "height": 341,
       "nativeSha256": "3609e4b36967244208a5ba5f020df8761735885f3645bbe7610e73dea7b18ef2",
       "sha256": "f2e59b5c41e7cbf1d28dfe8345ed4887c4039988ad44e48d5c32c98933bbd239"
+    },
+    {
+      "id": "feral-gauntlet-neca",
+      "src": "/assets/produced-arsenal/previews/feral-gauntlet-neca.webp",
+      "nativeSrc": "/assets/produced-arsenal/feral-gauntlet-neca.png",
+      "width": 377,
+      "height": 512,
+      "nativeSha256": "11b5c00caf3a77445e37ae24f2a069e1fb095ca19a714e562fc9f2510b7017ef",
+      "sha256": "17d41ce914f53ef78c0cff2da6a91c851d1f74dfc0f63e7342c6ed14e749c27e"
     }
   ]
 }

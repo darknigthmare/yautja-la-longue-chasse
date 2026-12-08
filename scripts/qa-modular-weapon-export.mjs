@@ -20,7 +20,12 @@ for(const asset of [...geometry.masters,...geometry.kits.flatMap(k=>k.parts)]){
   images.push({path:asset.src,sha256:asset.sha256,bytes:bytes.length});
 }
 assert.equal(new Set(images.map(i=>i.path)).size,images.length,'one path per native exported image');
-assert.deepEqual(gameplay.models.map(m=>m.id).sort(),geometry.kits.map(k=>k.id).sort());
+assert.deepEqual(geometry.masters.map(asset=>asset.id).sort(),
+  [...new Set(geometry.catalogueEntries.flatMap(entry=>entry.visuals.map(view=>view.assetId)))].sort(),
+  'all model states, projectiles, supports and companions are actually exported');
+assert.deepEqual(gameplay.models.map(m=>m.id).sort(),geometry.catalogueEntries.map(entry=>entry.id).sort());
+for(const kit of geometry.kits)assert.ok(geometry.catalogueEntries.find(entry=>entry.id===kit.modelId)?.visuals.some(view=>view.assetId===kit.visualId),kit.id+' visual belongs to its model');
+assert.deepEqual(gameplay.models.map(m=>m.id).sort(),[...new Set(geometry.kits.map(k=>k.modelId))].sort());
 for(const kit of geometry.kits){assert.equal(kit.sourceScale,1);assert.ok(kit.masterSrc.startsWith('masters/'));}
 const errors=[],missing=[],results=[];
 let browser,failure;
@@ -55,7 +60,7 @@ try{
 }catch(error){failure=String(error);}
 finally{
   const report={status:failure?'FAIL':'PASS',browser:browser?.version(),failure,
-    models:geometry.kits.length,views:geometry.masters.length,parts:geometry.kits.reduce((n,k)=>n+k.parts.length,0),
+    models:gameplay.models.length,kits:geometry.kits.length,views:geometry.masters.length,parts:geometry.kits.reduce((n,k)=>n+k.parts.length,0),
     nativeImagesVerified:images.length,images,results,errors,missing,
     indexSha256:sha256(await readFile(path.join(directory,'index.html'))),
     scope:'file:// standalone inspector and native file hashes; no game campaign or artistic certification'};

@@ -20,3 +20,7 @@ art-source/xeno-prime/berceau-enfoui/v2.3/INVENTAIRE.csv -text whitespace=blank-
 
 # Recovered source packs retain their original bytes, including historical CRLF.
 art-source/project-recovery-20261117/corpus/** -text -whitespace
+
+# Preserve these two raw browser failure logs, including tool-emitted final spaces.
+production/modular-weapons-20261207/qa/continuation-20261208b/browser-development-crash.log -text -whitespace
+production/modular-weapons-20261207/qa/continuation-20261208b/browser-launch-unavailable.log -text -whitespace
