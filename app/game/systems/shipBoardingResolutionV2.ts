@@ -230,7 +230,8 @@ export function prepareBoardingEscapeV2(
     exitPosition.x >= 0 && exitPosition.x <= distance
     ? clamp(distance - exitPosition.x, 0, distance) : 0;
   const nativeHazardsV5 = realWorldHazardsV5 === undefined
-    ? undefined : projectBoardingWorldHazardsV5(realWorldHazardsV5, distance);
+    ? real2dV7 ? [] : undefined
+    : projectBoardingWorldHazardsV5(realWorldHazardsV5, distance);
   const hazards: BoardingEscapeHazardV2[] = [];
   // All exits remain traversable. Hazards sit on the existing deck route, not on
   // an arbitrary menu randomizer. Airlocks themselves remain clear.
