@@ -105,7 +105,9 @@ export function validMobilityCourse(v: unknown, route?: MobilityRoute): v is Mob
   const s = v as MobilityCourseState;
   const hasTow=Object.hasOwn(s,'towV24');
   if(Object.keys(s).length!==(hasTow?17:16)||hasTow&&
-    (route!==TOW_RIG_V24.route||!validTowRigV24(s.towV24)||s.checkpoint<2))
+    (route!==TOW_RIG_V24.route||!validTowRigV24(s.towV24)||s.checkpoint<2||
+      !(s.cargoKg===TOW_RIG_V24.payloadKg||
+        (s.cargoKg===0&&s.cargoDelivered&&s.checkpoint===3))))
     return false;
   const finite = (n: unknown, lo: number, hi: number) => typeof n === 'number' && Number.isFinite(n) && n >= lo && n <= hi;
   return Array.isArray(s.npcTicks) && s.npcTicks.length === 2 && s.npcTicks.every(t => Number.isSafeInteger(t) && t >= 0 && t <= s.tick) && finite(s.x,18,982) && finite(s.y,18,602) && finite(s.heading,-Math.PI,Math.PI) && finite(s.speed,-160,240) &&
