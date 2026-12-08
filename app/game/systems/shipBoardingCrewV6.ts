@@ -241,9 +241,12 @@ export function validBoardingCrewOutcomeV6(
     if (member.id !== source.id || member.maxHealth !== source.maxHealth ||
         !numeric(member.health, 0, source.health) ||
         (member.status !== "extracted" && member.status !== "left-behind") ||
-        (!safe && member.status === "extracted") ||
-        (member.status === "extracted" && member.health <= 0 &&
-          source.health > 0)) return false;
+        (!safe && member.status === "extracted")) return false;
+    // A companion may be downed by REAL hazards on the return even if the
+    // outward HuntCanvas observed them alive. When physically carried to the
+    // secured hatch, zero health is a medical evacuation, not resurrection.
+    // The embark status is constructed from stepBoardingCrewPhysicsV8 and
+    // confirmed in the owner-bound physical checkpoint.
     if (member.status === "extracted") {
       extracted.push(member.id);
       if (member.health < member.maxHealth) injured.push(member.id);
