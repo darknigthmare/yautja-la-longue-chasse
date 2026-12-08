@@ -1,10 +1,14 @@
 # Avenant systémique — les 19 cycles complets
 
-**Socle documentaire : 2026-12-07 · Approfondissements parallèles R1, R2, R3, R4, R5 et R6 : 2026-12-08.** Les nouveaux dossiers R1/R2/R3/R4/R5/R6 sont de la conception ; les livraisons de code SYS-01 sont identifiées séparément ci-dessous.
+**Socle documentaire : 2026-12-07 · Approfondissements R1–R6 et opérations d’intégration R7 : 2026-12-08.** Les nouveaux dossiers R1–R7 sont de la conception ; les livraisons de code SYS-01 sont identifiées séparément ci-dessous.
 
 Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index](../README.md), les [annexes de compagnons](../COMPAGNONS_ET_ALLIES_PREMIUM.md), la [mobilité](../mobilite/README.md), [Warp Universe](../WARP_UNIVERSE.md) et la [bible de THE PIT](../../the-pit/BIBLE_THE_PIT.md). Il **ne remplace ni les 68 missions historiques, ni les décisions L-01 à L-10, ni les systèmes déjà livrés, ni la version vivante extérieure**. Toute contradiction doit être remontée et tranchée avant le code.
 
 ## Lecture et méthode
+
+**Lot d’intégration R7 du 8 décembre :** [expédition, poste/convoi et parcours du PIT](LOT-PARALLELE-INTEGRATION-INT01-INT02-INT03-R7-20261208.md). Trois opérations originales relient les cycles dans des lieux et décisions de jeu : **24 moments jouables, neuf approches et douze issues**, sans remplacer les missions historiques. [Catalogue INT-01](INT01-PARCOURS-R7-20261208.json) · [INT-02](INT02-PARCOURS-R7-20261208.json) · [INT-03](INT03-PARCOURS-R7-20261208.json). [18 nouveaux travaux](SUIVI-PRODUCTION-PARALLELE-R7-20261208.csv) · [vérification](VERIFICATION-PARALLELE-R7-20261208.md).
+
+**État après R7 :** les **19 dossiers approfondis et 76 parcours par système** sont complétés par **trois opérations transversales**. Le [suivi atteint 246 travaux](SUIVI-PRODUCTION-PARALLELE-CUMUL-R7-20261208.csv) et les recettes déclaratives non exécutées sont au nombre de **290**. La [couverture des 19 systèmes dans ces opérations](COUVERTURE-INTEGRATION-19-SYSTEMES-R7-20261208.csv) renvoie à des moments et remises précis ; elle ne certifie pas une intégration runtime.
 
 **Lot parallèle R6 du 8 décembre :** [chasse, compagnons, armes et abordage](LOT-PARALLELE-SYS01-SYS04-SYS08-SYS19-R6-20261208.md). Chaque système reçoit quatre parcours originaux et douze recettes, plus huit raccords communs : **56 nouvelles recettes non exécutées**. Les catalogues décrivent [quatre chasses](SYS01-CHASSES-R6-20261208.json), [quatre relations](SYS04-RELATIONS-R6-20261208.json), [quatre assemblages](SYS08-ASSEMBLAGES-R6-20261208.json) et [quatre opérations](SYS19-OPERATIONS-R6-20261208.json), sans import runtime. [Suivi R6](SUIVI-PRODUCTION-PARALLELE-R6-20261208.csv) · [vérification](VERIFICATION-PARALLELE-R6-20261208.md).
 
@@ -44,9 +48,9 @@ Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index
 | --- | --- | --- |
 | SYS-01 | [Chasse et trophées](01-chasse-de-la-traque-au-trophee.md) · [Approfondissement R6](SYS01-CHASSE-PISTES-PRELEVEMENT-RETOUR-R6-20261208.md) | SYS-13 / 17 / 07 / 09 / 18 |
 | SYS-02 | [Voyages spatiaux](02-voyage-spatial-depart-retour-secours.md) · [R5 détaillé](SYS02-VOYAGES-MANIFESTES-SECOURS-R5-20261208.md) | SYS-08 / 09 / 10 / 16 / 19 |
-| SYS-03 | [Exploration planétaire](03-exploration-planetaire-expedition.md) · [R1 détaillé](SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md) | SYS-10 / 13 / 12 / 18 |
+| SYS-03 | [Exploration planétaire](03-exploration-planetaire-expedition.md) · [R1 détaillé](SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md) · [Opération R7](INT01-EXPEDITION-GROTTE-PISTE-SECOURS-R7-20261208.md) | SYS-10 / 13 / 12 / 18 |
 | SYS-04 | [Compagnons et acolytes](04-compagnons-loyaute-et-lignees.md) · [Approfondissement R6](SYS04-COMPAGNONS-LOYAUTE-CAPTIVITE-RELEVE-R6-20261208.md) | SYS-07 / 11 / 12 / 16 |
-| SYS-05 | [Guerre et occupation](05-guerre-des-clans-conquete-occupation.md) · [R1 détaillé](SYS05-OCCUPATION-RAVITAILLEMENT-R1-20261208.md) | SYS-07 / 09 / 11 / 13 |
+| SYS-05 | [Guerre et occupation](05-guerre-des-clans-conquete-occupation.md) · [R1 détaillé](SYS05-OCCUPATION-RAVITAILLEMENT-R1-20261208.md) · [Opération R7](INT02-POSTE-CONVOI-ABORDAGE-R7-20261208.md) | SYS-07 / 09 / 11 / 13 |
 | SYS-06 | [Honneur et Enforcers](06-honneur-rites-et-bad-blood.md) · [R1 détaillé](SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md) | SYS-01 / 04 / 12 / 15 |
 | SYS-07 | [Blessures, mort et secours](07-mort-blessures-secours-et-recuperation.md) · [R3 détaillé](SYS07-BLESSURES-SECOURS-RECUPERATION-R3-20261208.md) | SYS-04 / 08 / 10 / 11 |
 | SYS-08 | [Armes, modules et statistiques](08-armes-armures-stats-modularite.md) · [Approfondissement R6](SYS08-ARMES-MODULES-USURE-RECUPERATION-R6-20261208.md) | SYS-09 / 14 / 17 |
@@ -55,7 +59,7 @@ Ce dossier complète la [bible de campagne](../BIBLE_DE_CAMPAGNE.md), son [index
 | SYS-11 | [Habitations et Clan Ships](11-habitations-bases-clan-ships-vie.md) · [R3 détaillé](SYS11-BASES-SERVICES-INCIDENTS-R3-20261208.md) | SYS-04 / 05 / 07 / 09 |
 | SYS-12 | [Quêtes et ramifications](12-quetes-arcs-et-consequences-durables.md) · [R2 détaillé](SYS12-ARCS-CONSEQUENCES-R2-20261208.md) | SYS-01 / 04 / 06 / 16 / 18 |
 | SYS-13 | [IA et écosystèmes](13-ia-ecosystemes-et-memoire.md) · [R2 détaillé](SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md) | SYS-01 / 03 / 05 / 17 |
-| SYS-14 | [THE PIT](14-the-pit-carriere-rituels-et-resultats.md) · [R4 détaillé](SYS14-CARRIERE-RIVALITES-RETOUR-R4-20261208.md) | SYS-07 / 08 / 15 / 18 |
+| SYS-14 | [THE PIT](14-the-pit-carriere-rituels-et-resultats.md) · [R4 détaillé](SYS14-CARRIERE-RIVALITES-RETOUR-R4-20261208.md) · [Opération R7](INT03-PIT-RIVALITE-MANDAT-RELEVE-R7-20261208.md) | SYS-07 / 08 / 15 / 18 |
 | SYS-15 | [Rangs, rites et responsabilités](15-progression-rangs-rites-et-pouvoir.md) · [R4 détaillé](SYS15-RANGS-RITES-RESPONSABILITES-R4-20261208.md) | SYS-06 / 12 / 16 |
 | SYS-16 | [Chronologie et héritiers](16-timeline-vivante-canon-et-heritage.md) · [R4 détaillé](SYS16-CHRONOLOGIE-DEPARTS-HERITIERS-R4-20261208.md) | SYS-04 / 06 / 12 / 15 |
 | SYS-17 | [Furtivité, alarmes et poursuite](17-furtivite-suspicion-alarme-poursuite.md) · [R2 détaillé](SYS17-ALERTES-RECHERCHE-R2-20261208.md) | SYS-01 / 13 / 19 |

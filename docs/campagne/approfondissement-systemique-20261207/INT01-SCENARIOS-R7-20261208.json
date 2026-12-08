@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 1,
+  "systemId": "INT-01",
+  "status": "design-only-not-executed",
+  "sourceDocument": "INT01-EXPEDITION-GROTTE-PISTE-SECOURS-R7-20261208.md",
+  "scenarios": [
+    {
+      "id": "INT01-QA-R7-001",
+      "title": "Admission de l’annexe distincte du host régional et du trophée solo",
+      "preconditions": [
+        "Base de recette identifiée, ancienne sauvegarde conservée et sauvegarde de travail jetable ; ne pas confondre ce protocole avec une exécution déjà faite.",
+        "Seuil thermal-caves accessible selon les règles natives ; propriétaire, campagne et éventuelle activité concurrente connus.",
+        "Deux configurations documentées : hôte régional existant sans raccord INT-01, puis annexe produite avec propriétaire, cible et writer explicites."
+      ],
+      "steps": [
+        "Ouvrir la chasse régionale native et relever son contrat sans le réécrire en INT-01.",
+        "Demander l’annexe dans la configuration dépourvue de raccord durable et de propriétaire distinct.",
+        "Répéter après production du raccord, en solo à pied, puis avec un compagnon seulement affecté mais absent.",
+        "Essayer avec activité concurrente, monde incompatible puis écriture indisponible.",
+        "Lire le contrat admis et terminer une chasse annexe sur la configuration recevable."
+      ],
+      "expected": [
+        "La configuration non raccordée refuse l’annexe sans dégrader la chasse régionale native ni effacer la sauvegarde.",
+        "L’annexe reçoit une identité de cible propre ; le pilote ice-cryostalker et l’Alpha régional ne deviennent pas cet individu.",
+        "Affectation sans présence ne crée pas de compagnon dans la scène.",
+        "Conflits et versions incompatibles refusent le départ avec une issue récupérable.",
+        "Le succès annexe ne passe pas par homeworldRegionHuntOutcomeV1 pour gagner le trophée solo ou valider un acte natif.",
+        "Les 68 missions, personnages historiques et programmes de loyauté conservent leurs identités et règles."
+      ],
+      "invariants": [
+        "Admission, présence et sauvegarde sont des preuves distinctes.",
+        "Les branches ouvertes non fusionnées ne certifient pas un raccord régional.",
+        "Le lecteur de contrat peut quitter avant tout engagement sans butin ou déplacement fictif."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT01-QA-R7-002",
+      "title": "Deux circuits physiques et sortie de la descente avec charge réelle",
+      "preconditions": [
+        "Huit espaces, onze liaisons et contrôleurs de la tranche produite présents dans un monde versionné.",
+        "Volumes mesurés du chasseur équipé, d’une prise portée et, pour la variante produite, d’un porteur avec patient ; cotes enregistrées comme mesures de cette base.",
+        "Au moins un obstacle temporaire recevable sur le circuit du bassin, appuis sûrs accessibles et aucune monture admise dans les niveaux."
+      ],
+      "steps": [
+        "Parcourir S00–S01–S02–S03–S04–S05 puis revenir à pied sans charge.",
+        "Parcourir S00–S01–S04–S05 et revenir avec la prise réellement portée.",
+        "Bloquer temporairement S05–S04 ; rejoindre S06 puis S04 par le détour réel.",
+        "Tenter chaîne et corniche avec charge incompatible, puis avec patient porté si cette variante existe.",
+        "Rendre le retour large inconnu ou incompatible et essayer la descente S03 vers S06.",
+        "Rétablir et reconnaître S06–S04–S01, prendre la descente, puis sortir réellement sans emprunter son sens inverse.",
+        "Observer les points de pause, changements de charge et refus depuis des appuis sûrs."
+      ],
+      "expected": [
+        "L’existence d’un chemin dans le JSON n’est pas déclarée preuve de franchissabilité ; le rapport joint les mesures et les passages réellement observés.",
+        "La voie haute et la voie basse changent réellement appuis, exposition et charge admise.",
+        "Patient porté, monture et charge hors gabarit n’empruntent ni chaîne ni fente ; aucune réduction invisible du corps.",
+        "Un blocage de route possède le détour annoncé ou une attente depuis appui sûr ; aucun consommable absent n’est requis pour sortir.",
+        "Descente refusée tant que son retour n’est pas qualifié ; après engagement, le retour large est continu.",
+        "Aucun verrou dynamique ne ferme simultanément les seules sorties d’une configuration déjà admise.",
+        "Réception refusante à S07 ne piège pas le joueur dans la grotte."
+      ],
+      "invariants": [
+        "N0/N1/N2 ne sont pas des mètres de profondeur.",
+        "Les hauteurs métriques des Isles ne deviennent pas les unités du Canvas régional.",
+        "La monture optionnelle reste extérieure avec garde réelle ou la variante demeure fermée."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT01-QA-R7-003",
+      "title": "Trois approches, observation datée et cible qui reste la même",
+      "preconditions": [
+        "Profil de cible annexe et individus de faune identifiés ; perception, traces et géométrie réellement produites.",
+        "Mêmes conditions initiales reproductibles dans trois parties de recette distinctes, chacune avec identité d’opération propre.",
+        "Un moyen de diversion recevable est possédé dans la variante de rabattement ; une variante sans ce moyen est également préparée."
+      ],
+      "steps": [
+        "Suivre l’approche haute, lire la trace sèche puis la trace récente et perdre la cible derrière la paroi.",
+        "Suivre la route basse en évitant entièrement S02 ; acquérir l’observation locale de S04.",
+        "Préparer le rabattement seul par gestes successifs, puis essayer avec un compagnon réellement présent à son poste.",
+        "Répéter l’emploi du moyen de diversion sans inventaire disponible, puis hors perception de la cible.",
+        "Faire fuir l’individu par une route admise et franchir un seuil avant de le retrouver.",
+        "Produire un bruit animal local puis essayer d’émettre une demande d’aide sans canal recevable."
+      ],
+      "expected": [
+        "Les trois approches produisent des différences d’exposition, de moyens engagés et de passages, pas seulement un texte de choix.",
+        "La route basse possède son observation ; M03 non visité reste non crédité.",
+        "Une piste fournit provenance et ancienneté, pas coordonnées actuelles cachées ; une roche opaque ne devient pas transparente.",
+        "Une odeur ne traverse pas une paroi sans capacité admise ; les limites du gradient natif restent explicitement qualifiées.",
+        "Diversion absente ou non perçue ne rabat pas la cible et ne consomme pas un objet fantôme.",
+        "L’individu retrouvé conserve son identité et son état ; même seed ne crée pas une preuve de continuité.",
+        "Le bruit de faune reste un signal écologique ; aucun réseau de renforts ou arrivée de secours par simple émission."
+      ],
+      "invariants": [
+        "Piste, détection et connaissance actuelle sont distinctes.",
+        "Aucune étape obligatoire ne réclame deux opérateurs dans la version solo.",
+        "Un ID d’archétype ne constitue pas un groupe nommé universel."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT01-QA-R7-004",
+      "title": "Compagnon présent, blessure réelle et aide native conservée",
+      "preconditions": [
+        "Une partie solo et une partie avec compagnon recruté disponible sont préparées séparément.",
+        "Déplacement, coûts d’aide et limites natives relevés pour le code de recette ; aucune guérison de lieu activée.",
+        "La variante de portage est soit qualifiée, soit explicitement fermée avant admission ; ne pas la simuler par un changement d’animation."
+      ],
+      "steps": [
+        "Parcourir M01 à M06 en solo sans subir de dommage et vérifier qu’aucun patient n’est créé.",
+        "Partir avec un compagnon réellement présent ; lui demander de suivre à proximité du jet et d’une chaîne non admise.",
+        "Produire une blessure par un événement de combat ou de terrain réellement reçu.",
+        "Essayer l’aide sans dose, hors portée ou à travers une barrière, puis dans les conditions natives recevables.",
+        "Constater le coût et la restauration natifs, y compris le retour à l’état actif lorsqu’il a lieu.",
+        "Si le portage est qualifié, déposer la prise incompatible puis saisir le patient ; sinon vérifier que le scénario n’accorde pas un portage persistant.",
+        "Tenter la sortie en laissant le compagnon absent du point de retour, puis l’accomplir avec sa présence réelle."
+      ],
+      "expected": [
+        "Aucun allié gratuit ni blessure imposée par le scénario.",
+        "Le compagnon conserve identité, équipement, état et position ; ordre suivre ne supprime pas collisions ou dangers.",
+        "L’aide refusée n’applique ni consommation ni restauration ; l’aide admise conserve exactement les effets natifs.",
+        "Une restauration rendant actif n’est pas requalifiée en simple stabilisation pour forcer le portage.",
+        "Un patient porté et une prise incompatible ne sont pas simultanément chargés par raccourci de manifeste.",
+        "L’absent n’est pas déclaré reçu ; la fin du transport ne réinitialise pas l’aptitude médicale."
+      ],
+      "invariants": [
+        "Consentement, affectation, présence et réception restent séparés.",
+        "La niche ne soigne pas automatiquement.",
+        "Un acteur conserve un seul propriétaire pendant transfert et reprise."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT01-QA-R7-005",
+      "title": "Prélèvement recevable, original déposé et reprise sans second stock",
+      "preconditions": [
+        "Source anatomique de l’individu retenu explicitement qualifiée ; inclure un cas boss non admis au prélèvement secondaire.",
+        "Corps, outil, appui, inventaire et garde du spécimen identifiés ; possibilité de placer un corps en hauteur et une barrière entre joueur et corps.",
+        "Dépôt S06 et sauvegarde de garde terrain produits ; recette de support stable et recette de support retiré préparées."
+      ],
+      "steps": [
+        "Tenter le prélèvement du boss non admis, d’un corps hors portée puis d’un corps séparé par une paroi.",
+        "Commencer un prélèvement recevable et interrompre avant son terme par déplacement ou perte d’appui.",
+        "Achever un prélèvement réellement admis, relever son identité d’original et le coût effectif.",
+        "Porter la pièce jusqu’à S06, la déposer puis quitter la niche sans elle.",
+        "Recharger selon le contrat compatible, retrouver la pièce et la reprendre physiquement.",
+        "Répéter avec support retiré ; suivre la chute réellement produite au lieu d’en conserver une copie sur l’ancien appui.",
+        "Revenir au corps et tenter de prélever à nouveau la même partie anatomique."
+      ],
+      "expected": [
+        "Source non admise ou accès impossible refusent l’acquisition ; aucune pièce issue automatiquement du boss hôte.",
+        "L’interruption respecte le contrat natif sans accorder prématurément le résultat.",
+        "Un seul original existe entre source, porteur, dépôt et reprise ; le manifeste transporté exclut la pièce restée au sol.",
+        "La reprise conserve identité et état ; elle ne consomme pas un deuxième outil et ne recrée pas l’anatomie.",
+        "Le retrait de support ne laisse pas un original flottant doublé d’une copie tombée.",
+        "Un corps en hauteur exige contact réel avec son support ; aucune capture du prélèvement à distance verticale.",
+        "Le résultat confirme une prise annexe admise sans attribuer le trophée régional solo."
+      ],
+      "invariants": [
+        "Observation du corps ne vaut pas accès au corps.",
+        "Dépôt de l’original ne régénère aucun stock.",
+        "Le reçu local durable précède l’accusé et la fermeture de garde source."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT01-QA-R7-006",
+      "title": "Retour partiel : patient reçu, original laissé et récupération physique ultérieure",
+      "preconditions": [
+        "Variante de compagnon et portage entièrement qualifiée ; patient réellement blessé, prise réellement déposée en S06.",
+        "Circuit large reconnu avec patient, gardien présent en S07, capacité de garde et état médical distincts.",
+        "Une seconde configuration rend le gardien absent ou saturé ; état de l’original conserve son propriétaire."
+      ],
+      "steps": [
+        "Remonter S06–S04–S01–S07 avec le patient en laissant la prise au dépôt.",
+        "Attendre un cycle dans l’alcôve puis effectuer le passage réel ; vérifier l’absence de vague artificiellement recréée.",
+        "Présenter le patient au gardien recevable et demander le bilan de l’expédition.",
+        "Répéter la remise avec gardien absent ou capacité insuffisante.",
+        "Ouvrir une récupération de la prise sans encore repartir ; lire l’obligation puis suivre le trajet physique avec nouvelle identité d’opération.",
+        "Reprendre le même original à S06 et l’amener réellement au gardien.",
+        "Examiner séparément la destination médicale du compagnon et sa disponibilité ultérieure.",
+        "Après la blessure ou le dépôt, tenter de retirer acteur ou original du manifeste attendu pour afficher un retour confirmé."
+      ],
+      "expected": [
+        "Le bilan initial est PARTIAL, que la cible ait été résolue ou non ; l’original n’est pas compté dans les biens reçus.",
+        "Le patient effectivement reçu garde son état médical ; aucun soin, guérison ou disponibilité par clôture d’expédition.",
+        "Le gardien refusant n’efface ni patient, ni prise, ni transport en attente ; la garde demeure au propriétaire recevable.",
+        "Ouvrir la récupération n’accorde aucun retour ; la nouvelle opération reprend le même original, pas une nouvelle anatomie.",
+        "La réception finale de la prise exige son arrivée physique et son reçu durable.",
+        "Absence d’un acteur, si exercée dans une variante, reste une obligation de recherche avec état connu ou incertain, sans décès automatique.",
+        "Le compte rendu distingue succès de secours, objectif de chasse, prise reçue et soins encore ouverts.",
+        "Le manifeste attendu ne se réduit pas pour masquer une absence ou un dépôt ; le bilan reste partiel sans effacer les personnes et biens effectivement reçus."
+      ],
+      "invariants": [
+        "Le retour d’un sous-ensemble ne vaut pas retour du groupe entier.",
+        "Une opération nouvelle ne duplique pas la garde de terrain précédente.",
+        "La réception de proximité n’est pas un hôpital implicite."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT01-QA-R7-007",
+      "title": "Refus d’écriture, accusé perdu et terminal lisible sans reconstruction",
+      "preconditions": [
+        "Raccord durable INT-01 produit, propriétaire source/destination identifié et ancienne sauvegarde conservée.",
+        "Points d’injection disponibles avant effet, après effet et reçu durables locaux, avant accusé et avant fermeture source.",
+        "Même résultat terminal lisible dans une configuration où le monde de la grotte n’est plus reconstructible ; une archive active incompatible est aussi préparée."
+      ],
+      "steps": [
+        "Refuser l’écriture avant l’effet de remise et quitter le panneau sans perdre le résultat en attente.",
+        "Accomplir l’effet et son reçu durable à destination, couper l’accusé puis redemander la même opération.",
+        "Observer la garde source pendant cette coupure ; tenter une seconde utilisation du même original.",
+        "Recharger un résultat terminal déjà reçu avec l’ancien monde indisponible.",
+        "Présenter séparément une transition active dont la version de monde est incompatible.",
+        "Répéter sur sortie partielle et sur reçu de patient, puis vérifier absence de seconde récompense, dose ou transfert.",
+        "Comparer le comportement obtenu au host régional historique qui démonte la scène avant persistSocialProgress, sans prétendre que celui-ci fournissait déjà le résultat en attente."
+      ],
+      "expected": [
+        "Refus avant effet conserve commande, résultat à régler, garde et ancienne sauvegarde ; aucune réception annoncée.",
+        "Effet et reçu sont écrits ensemble dans une même écriture locale durable avant accusé et clôture source ; accusé perdu ne restitue pas l’objet à la source.",
+        "Même identité d’opération reçoit la même réponse terminale, sans seconde livraison ni répétition de coût.",
+        "Le terminal reçu est reconnu sans reconstruire le bassin, ressusciter la proie ou réanimer le patient.",
+        "Une transition active incompatible est conservée et refusée à la reprise physique, sans régénération présentée comme continuité.",
+        "Aucun démontage de scène ne détruit un résultat encore à régler dans le nouveau raccord.",
+        "Les limites de l’ancien host demeurent documentées ; aucun helper n’est présenté comme sauvegarde universelle."
+      ],
+      "invariants": [
+        "Propriétaire, opération, monde/version, source, destination et phase attestée restent appariés.",
+        "Le terminal porte sa preuve ; la reconstruction du monde n’est pas requise pour le reconnaître.",
+        "Une seule santé, un seul stock et une seule garde par acteur ou objet."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INT01-QA-R7-008",
+      "title": "Six phases lisibles, quatre issues exclusives et reprise sans temps hors application",
+      "preconditions": [
+        "Tranche jouable avec les huit moments écrits et variantes explicitement admises ; M03 reste facultatif sur route basse.",
+        "Configurations son coupé, mouvement réduit, pause/focus et dispositifs de commande effectivement pris en charge.",
+        "Cas préparés : objectif résolu avec manifeste soldé ; retour avec original laissé ; retrait sans objectif ni obligation ; défaite selon chaque mode réellement proposé."
+      ],
+      "steps": [
+        "Jouer la séquence d’apprentissage de l’évent sans son, puis revoir le même passage sous charge.",
+        "Suspendre pendant un cycle, un ordre, une attaque puis une transition non terminale ; revenir avec commandes relâchées.",
+        "Fermer et reprendre un monde compatible après une durée civile distincte ; comparer seulement les phases de simulation attestées.",
+        "Lire le bilan des quatre cas et vérifier l’ordre de priorité des issues.",
+        "Dans un mode permettant une reprise, choisir cette reprise explicitement ; dans un mode autorisant une perte irréversible, exercer seulement sa règle confirmée.",
+        "Examiner narration, gestes, VFX et SFX de réception pour vérifier qu’ils suivent les faits acquis.",
+        "Vérifier que le compte rendu ne déclare ni performance mesurée ni validation artistique à partir de cette seule recette."
+      ],
+      "expected": [
+        "Poussière, silhouette, direction et appui suffisent à comprendre le danger sans signal sonore unique.",
+        "Pause et fermeture n’ajoutent aucun déplacement, blessure, séchage, soin ou cycle hors application ; commandes neutres à la reprise.",
+        "Les six phases restent compréhensibles avec ou sans visite de M03 ; la voie basse ne crédite pas un moment absent.",
+        "DEFEAT prime si le propriétaire de mode confirme cette fin ; sinon PARTIAL pour récupération ouverte ; sinon CONFIRMED pour objectif résolu ; sinon WITHDRAWN.",
+        "Des soins seuls encore ouverts ne changent pas le résultat de transport ; une prise au sol force le bilan partiel.",
+        "Une reprise de jeu n’est pas racontée comme un secours physique ; un debrief ne fabrique pas une extraction, et une absence ne fabrique pas une mort.",
+        "Effets et répliques de réussite n’apparaissent qu’après fait recevable ; réception n’implique ni guérison ni trophée régional solo.",
+        "Preuves de source, données, commandes, parcours, art et performance restent séparées."
+      ],
+      "invariants": [
+        "Quatre issues exclusives, sans cinquième réussite de consolation.",
+        "Aucune blessure imposée pour faire fonctionner le scénario de secours.",
+        "Toutes les entrées de ce fichier restent not-executed tant que des preuves de recette distinctes ne sont pas produites."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

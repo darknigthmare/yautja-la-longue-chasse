@@ -4,6 +4,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Opération transversale R7 — 8 décembre 2026 :** [parcours détaillé](INT03-PIT-RIVALITE-MANDAT-RELEVE-R7-20261208.md) développant des duels lisibles, une rivalité située, une responsabilité recevable et une relève qui conserve les identités. Huit moments jouables, trois approches, quatre issues et six tâches d’intégration appliquent les contrats des cycles ; ils restent à produire et ne remplacent aucun résultat natif ni mission historique. [Lot commun](LOT-PARALLELE-INTEGRATION-INT01-INT02-INT03-R7-20261208.md).
+
 > **Périmètre et priorité.** THE PIT doit exister comme lieu et carrière : inscription, préparation, spectacle, match, conséquences, récupération, progression et mémoire, sans forcer une mort définitive de campagne après un round perdu.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [BIBLE_THE_PIT.md](../../../docs/the-pit/BIBLE_THE_PIT.md) · [pitCombat.ts](../../../app/game/systems/pitCombat.ts) · [pitSave.ts](../../../app/game/systems/pitSave.ts) · [pitReplay.ts](../../../app/game/systems/pitReplay.ts). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

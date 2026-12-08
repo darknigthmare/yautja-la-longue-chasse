@@ -4,6 +4,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Opération transversale R7 — 8 décembre 2026 :** [parcours détaillé](INT02-POSTE-CONVOI-ABORDAGE-R7-20261208.md) développant un poste sous pression, un convoi adverse à intercepter, une issue d’abordage et une remise compatible avec le service. Huit moments jouables, trois approches, quatre issues et six tâches d’intégration appliquent les contrats des cycles ; ils restent à produire et ne remplacent aucun résultat natif ni mission historique. [Lot commun](LOT-PARALLELE-INTEGRATION-INT01-INT02-INT03-R7-20261208.md).
+
 > **Périmètre et priorité.** Une bataille n'est qu'une phase d'une guerre. Il faut relier reconnaissance, ravitaillement, pertes, conquêtes, administration et revanche sur une carte cohérente.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [clanWarConquestStoreV1.ts](../../../app/game/systems/clanWarConquestStoreV1.ts) · [clanWarBattleModelV106.ts](../../../app/game/systems/clanWarBattleModelV106.ts) · [clanWarOperationsV115.ts](../../../app/game/systems/clanWarOperationsV115.ts) · [clan-war-30-planets-v146.md](../../../docs/clan-war-30-planets-v146.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.
