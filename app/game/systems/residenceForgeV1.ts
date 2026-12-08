@@ -47,12 +47,16 @@ export function residenceForgeQuoteV1(
   const recognized=(RESIDENCE_FORGE_V1.allowedClanIds as readonly string[]).includes(clanId) &&
     TROPHY_EXCHANGE_CLANS_V147.some(c=>c.id===clanId);
   const already=state?.objects.some(object=>object.id===existingObjectId)??false;
+  // V149 normalizes a malformed historical move to null for display. A new
+  // physical craft must NOT treat that invalid move as "free to craft".
+  const transferUncertain=!!save.residenceV149?.transfer && !state?.transfer;
   const access=house && state ? residenceAccessV149(state,house.id,context) : null;
   const reason=!house?"Maison inconnue.":
     !state?"Registre de résidence absent ou incompatible : aucun droit ni matériau attribué.":
     !harvest?"Matériaux d'une version inconnue : rien ne peut être consommé.":
     !recognized?"Ce clan ne fournit pas de métal adapté à cette applique.":
     already?"Une applique issue de cette demeure est déjà inscrite, même si elle a déménagé.":
+    transferUncertain?"Déménagement incohérent : les droits et matières sont protégés, sans création d'objet.":
     state.transfer?"Déménagement en cours : aucun nouvel original n'est créé pendant le transport.":
     context.atHouseId!==house.id?"Rejoins réellement l'intérieur de cette demeure.":
     state.activeResidenceId!==house.id?"Cette maison n'est pas ta résidence active.":
@@ -61,7 +65,7 @@ export function residenceForgeQuoteV1(
       "Deux matériaux issus d'un échange de trophée avec ce clan sont requis.":
       "Deux matériaux seront consommés, puis l'applique sera portée dans l'inventaire de cette maison.";
   return {
-    ok:!!house&&!!state&&!!harvest&&recognized&&!already&&!state.transfer&&
+    ok:!!house&&!!state&&!!harvest&&recognized&&!already&&!transferUncertain&&!state.transfer&&
       context.atHouseId===house.id&&state.activeResidenceId===house.id&&!!access?.furnish&&
       availableUnits>=RESIDENCE_FORGE_V1.materials,
     reason,houseId,clanId,availableUnits,requiredUnits:RESIDENCE_FORGE_V1.materials,
