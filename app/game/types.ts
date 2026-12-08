@@ -609,6 +609,18 @@ export interface MissionResult {
   boardingExitPositionV3?: { x: number; worldWidth: number };
   /** V5.2: world hazard geometry actually active in the outgoing HuntCanvas hull.
    * Raw authored fixtures, NOT generated return sentries or imaginary doors. */
+  /** V6: only companions whose bodies were active in this HuntCanvas boarding
+   * are eligible to appear on the return. Not a colony dropship manifest. */
+  boardingCrewWitnessV6?: {
+    runId: string;
+    plan: import("./systems/planetInsertion").PlanetInsertionPlan;
+    members: {
+      id: import("./systems/planetInsertion").ExpeditionMemberId;
+      x: number; y: number; health: number; maxHealth: number;
+      status: import("./systems/huntInsertion").HuntCompanionStatus;
+      order: import("./systems/huntInsertion").HuntCompanionOrder;
+    }[];
+  };
   boardingWorldHazardsV5?: {
     id: string; kind: string; x: number; y: number; width: number; height: number;
     damagePerSecond: number;
