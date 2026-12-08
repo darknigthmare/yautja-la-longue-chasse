@@ -64,6 +64,8 @@ test('five heirs remain distinct from historical actors and unavailable before t
     assert.equal(later.playerMetSource,false);
     assert.equal(later.farewellChoicesRecorded,0);
     assert.equal(later.originalLoyaltyChapters,0);
+    assert.equal(later.heirLoyaltyChapters,0);
+    assert.equal(later.heirLoyaltyStatus,'not-started');
     assert.equal(later.inheritsItems,false);
     assert.equal(later.inheritsXp,false);
     assert.equal(later.autoRecruited,false);
@@ -86,6 +88,8 @@ test('recorded historical last words are contextual testimony, never duplicated 
   assert.equal(recorded.farewellChoicesRecorded,2);
   assert.equal(recorded.farewellChoicesTotal,3);
   assert.equal(recorded.originalLoyaltyChapters,0);
+  assert.equal(recorded.heirLoyaltyChapters,0);
+  assert.equal(recorded.heirLoyaltyStatus,'not-started');
   assert.equal(recorded.playerMetSource,true);
   assert.equal(recorded.autoRecruited,false);
   assert.match(recorded.intro,/incomplets/);
@@ -124,4 +128,5 @@ test('the real companion panel shows inherited testimony without inventing XP or
   assert.match(text,/legacy\.farewellChoicesRecorded/);
   assert.match(text,/Les armes, le biomask et l'expérience du chasseur historique ne sont pas hérités automatiquement/);
   assert.match(text,/nextHeirHunt/);
+  assert.match(text,/data-heir-loyalty-progress/);
 });
