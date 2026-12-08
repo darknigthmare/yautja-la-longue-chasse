@@ -5,7 +5,8 @@ import { fileURLToPath } from "node:url";
 const root=fileURLToPath(new URL("../",import.meta.url));
 const built=await build({stdin:{
   contents:`export * from './app/game/systems/shipBoardingCrewV6';
-export * from './app/game/systems/shipBoardingResolutionV2';`,
+export * from './app/game/systems/shipBoardingResolutionV2';
+export { settleExpeditionOutcome } from './app/game/systems/planetInsertion';`,
   resolveDir:root,
 },bundle:true,format:"esm",platform:"node",write:false,logLevel:"silent",
   loader:{".png":"empty",".webp":"empty"}});
@@ -110,4 +111,45 @@ test("V6 loss cannot save a teammate who was only near a sealed hatch",()=>{
   assert.deepEqual(report.boardingCrewOutcomeV6.extracted,[]);
   assert.deepEqual(report.boardingCrewOutcomeV6.leftBehind,["karhek","saketh"]);
   assert.equal(m.validBoardingCrewOutcomeV6(witness(),report.boardingCrewOutcomeV6,false),true);
+});
+
+test("V6 physically carried unconscious hunter becomes recovering in the real campaign roster transaction",()=>{
+  const owner="2026-12-08T00:00:00.000Z";
+  const shipId="classic-predator-spaceship";
+  const source=witness();
+  const nativeRoster={version:2,ownerCreatedAt:owner,
+    settledRunIds:[],members:[
+      {id:"karhek",assignedShipId:shipId,availability:"ready"},
+      {id:"saketh",assignedShipId:shipId,availability:"ready"},
+    ]};
+  const outcome={version:1,runId:source.runId,plan:source.plan,
+    members:[
+      {id:"karhek",status:"extracted",health:0,maxHealth:100},
+      {id:"saketh",status:"extracted",health:120,maxHealth:120},
+    ],
+    extracted:["karhek","saketh"],leftBehind:[],injured:["karhek"]};
+  assert.equal(m.validBoardingCrewOutcomeV6({...source,members:[
+    {...source.members[0],health:0,status:"downed"},source.members[1],
+  ]},outcome,true),true);
+  const updated=m.settleExpeditionOutcome(nativeRoster,owner,source.runId,source.plan,shipId,outcome);
+  assert.ok(updated);
+  assert.equal(updated.members[0].availability,"recovering");
+  assert.equal(updated.members[1].availability,"ready");
+  assert.deepEqual(updated.settledRunIds,[source.runId]);
+  assert.equal(m.settleExpeditionOutcome(updated,owner,source.runId,source.plan,shipId,outcome),null,
+    "no double-credit or double loss for a repeat completion");
+  assert.equal(m.settleExpeditionOutcome(nativeRoster,owner,"planet-legacy-v1",source.plan,shipId,
+    {...outcome,runId:"planet-legacy-v1"}),null,
+    "only a specifically sourced ship boarding may evacuate a carried unconscious teammate at 0 HP");
+});
+
+test("V6 unchanged normal boardings never mint an expedition roster or invented companions",()=>{
+  const state=m.prepareBoardingReturnV2(DECKS,19,"stealth");
+  assert.equal(state.crewV6,undefined);
+  assert.equal(m.boardingCrewOutcomeV6(undefined,undefined,true),undefined);
+  assert.equal(m.validBoardingCrewOutcomeV6(undefined,undefined,true),true);
+  assert.equal(m.validBoardingCrewOutcomeV6(undefined,{
+    version:1,runId:"fabricated",plan:witness().plan,members:[],
+    extracted:[],leftBehind:[],injured:[],
+  },true),false);
 });
