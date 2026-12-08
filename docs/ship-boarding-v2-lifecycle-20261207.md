@@ -564,3 +564,61 @@ Aucun prisonnier, civil, groupe inconnu, hound ou équipage de film
 n'est créé ou « sauvé » par ce lot. Les missions de loyauté,
 les sauts temporels et les héritiers doivent être branchés au
 contrat de déploiement avant d'affirmer les avoir couverts.
+
+## V7 — retour avec vraies coordonnées 2D et solveur physique partagé
+
+**Codé sur la branche, pas encore déclaré « validé en navigateur » :** les
+dangers V5.2 ne sont plus les seuls éléments hérités de l'aller.
+`HuntCanvas` émet maintenant `boardingWorldGeometryV7` au moment précis
+où le chasseur quitte l'instance : dimensions du monde, planchers,
+plateformes solides ou sens unique, échelles et chaînes, dangers
+(avec coordonnées Y et cycles), ainsi que **le vrai rectangle du
+chasseur, sa hauteur, vitesse verticale et statut au sol**.
+
+`shipBoardingReturnPhysicsV7` renverse uniquement la coordonnée X pour
+l'axe de retour et appelle **le même `resolvePlatformMotion` que
+`HuntCanvas`**. Les collisions latérales d'une cloison solide empêchent
+le retour sans saut, contournement physique ou passage déjà ouvert.
+Les passerelles acceptent un saut et l'escalade utilise les
+échelles/chaînes du vrai niveau. Aucun nouveau pont n'est généré pour
+cette phase. La scène de retour déplace verticalement le rig du
+chasseur; Z/W ou RB saut, ↑/↓ montent ou descendent sur un
+élément d'escalade réel. Les contrôles tactiles ont leurs touches
+dédiées.
+
+Contrairement à la projection plane V5.2, les dangers de V7 calculent
+leur exposition sur les **rectangles dans les deux dimensions** et
+reprennent les cycles du monde réel. Le relevé antérieur V5 ne peut pas
+infliger un **double dégât** sur une traversée déjà traitée en 2D.
+Le sas, la console et les vannes ne peuvent pas être manipulés depuis
+une passerelle supérieure : le chasseur doit réellement être au niveau
+du plancher et près du point correct. Si un acolyte n'est pas embarqué
+ou explicitement abandonné, le sas reste fermé.
+
+`spaceBoardingResumeV4` accepte les champs optionnels
+`returnWorldV7`, `returnBodyV7`, `returnDamageRemainderV7`.
+Le validateur rejette les dimensions impossibles, corps hors
+limites, coordonnées de retour incompatibles, clés additionnelles
+et fermeture de sas sans vraie présence au sol. À la restauration,
+`SpaceTravelBoardingHandoffV1` **recompare toutes les plateformes,
+échelles, collisions et dangers au monde réellement régénéré** de
+la même classe / graine : un ancien checkpoint sur un plan différent
+est refusé sans attribuer de récompense. Les archives antérieures
+restent compatibles par le moteur de retour pré-V7.
+
+**Tests ajoutés** : `tests/ship-boarding-return-physics-v7.test.mjs`
+(miroir X, vraie collision, saut au-dessus d'un obstacle, échelle,
+installation dangereuse au sol mais pas sur passerelle, cycle,
+validation du checkpoint et sas), plus vraie source `HuntCanvas`
+dans `tests/hunt-physical-retreat-v1.test.mjs`. Inclure le fichier
+dans GitHub Actions avant de qualifier le lot. Tests CI, build complet,
+manette, tactile et audit visuel en attente.
+
+**Important : limites du lot** : le chasseur dispose désormais d'une
+physique 2D sur le retour, mais **les acolytes V6 restent un système
+de poursuite latérale** dans cette phase; ils ne partagent pas encore
+le pathfinding des ascenseurs et étages du `HuntCanvas`. Les
+événements d'équipage, les captifs, les portes mobiles avec IA
+persistante et les sous-ponts ne sont pas encore des scènes
+complètes en continuité. Des plateformes et échelles existent,
+pas une flotte d'intérieurs 1:1 validée artistiquement.
