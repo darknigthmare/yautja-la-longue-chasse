@@ -1604,6 +1604,11 @@ test('V24 cannot forge from absent consent, uninstalled quarters, future invento
   const repeated=clone(save);
   repeated.companionResidence.bracersV24.push(clone(repeated.companionResidence.bracersV24[0]));
   assert.equal(residence.inspectCompanionResidence(repeated.companionResidence,OWNER).status,'invalid-save');
+  const phantom=clone(save);
+  phantom.companionResidence.contacts=phantom.companionResidence.contacts.filter(
+    contact=>contact.id!=='cadet-sable');
+  assert.equal(residence.inspectCompanionResidence(phantom.companionResidence,OWNER).status,'invalid-save',
+    'a copied bracer cannot invent a recruitment contract absent from the source records');
 });
 
 test('V24 bracer is a single individual object, can be stored, re-equipped and kept on reserve',()=>{
