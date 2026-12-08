@@ -518,7 +518,7 @@ export function evaluateClanShipOperationsCampaign(state: ClanShipOperationsStat
         !dekClanAllianceCampaignMatchesV1({
           createdAt:campaign.createdAt,
           spaceRoutesV159:campaign.spaceRoutesV159 as SaveGame["spaceRoutesV159"],
-          justice:campaign.justice as SaveGame["justice"],
+          justice:campaign.justice as unknown as SaveGame["justice"],
           missionProgress:campaign.missionProgress as ClanShipCampaignEvidence["missionProgress"],
         },state.dekAllianceV1))
       return access(false,'Les étapes du pacte de Dek ne correspondent pas aux chasses de cette campagne.');
