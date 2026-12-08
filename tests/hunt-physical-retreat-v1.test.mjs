@@ -64,7 +64,7 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
   const built = await build({
     stdin: { contents: source.replace("export default function HuntCanvas", "function HuntCanvas") +
       '\nexport { makeGameState, orderHuntRetreatV1, resultFor, captureCheckpoint, serializeActiveHuntCheckpoint, deserializeActiveHuntCheckpoint };\n' +
-      'export { defaultSave } from "./save";\nexport { MISSION_BY_ID } from "./data";\nexport { createShipBoardingV1 } from "./systems/shipBoardingV1";',
+      'export { defaultSave } from "./save";\nexport { MISSION_BY_ID } from "./data";\nexport { createShipBoardingV1 } from "./systems/shipBoardingV1";\nexport { prepareBoardingReturnV2 } from "./systems/shipBoardingResolutionV2";',
       resolveDir: fileURLToPath(new URL("../app/game/", import.meta.url)), sourcefile: fileURLToPath(url), loader: "tsx" },
     bundle: true, write: false, format: "cjs", platform: "node", jsx: "automatic",
     loader: { ".module.css": "empty" }, external: ["react", "react/jsx-runtime", "react-dom"], logLevel: "silent",
@@ -116,6 +116,25 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
     Array.from(realHull.level.world.hazards,x=>x.id));
   assert.equal(witnessed.boardingWorldGeometryV7.player.width,realBoarded.player.width);
   assert.equal(witnessed.boardingWorldGeometryV7.player.y,realBoarded.player.y);
+  const physicallyReturned=r.prepareBoardingReturnV2(
+    realHull.briefing.decks,27,"stealth",witnessed.boardingHostileAlertsV2,
+    witnessed.boardingExitVitalsV2,witnessed.boardingHostilesV3,
+    witnessed.boardingExitPositionV3,100,witnessed.boardingWorldHazardsV5,
+    witnessed.boardingHazardElapsedV5,witnessed.boardingCrewWitnessV6,
+    witnessed.boardingWorldGeometryV7);
+  assert.equal(physicallyReturned.crewV6.length,2);
+  assert.ok(physicallyReturned.crewV6.every(actor=>actor.physicalBodyV8),
+    "real companions must each have a native 2D collision body on the way back");
+  assert.deepEqual(Array.from(physicallyReturned.crewV6,actor=>actor.id),
+    ["karhek","saketh"]);
+  for(let i=0;i<2;i++){
+    const source=witnessed.boardingCrewWitnessV6.members[i];
+    const actor=physicallyReturned.crewV6[i];
+    assert.equal(actor.at,realHull.level.world.width-source.x);
+    assert.equal(actor.physicalBodyV8.y,source.y-actor.physicalBodyV8.height/2);
+    assert.equal(actor.physicalBodyV8.x+actor.physicalBodyV8.width/2,actor.at);
+    assert.equal(actor.health,source.health);
+  }
   // SYS-01 keeps the real, original physical extraction for a planetary hunt.
   assert.equal(r.orderHuntRetreatV1(state), null);
   assert.equal(state.phase, "extraction");
