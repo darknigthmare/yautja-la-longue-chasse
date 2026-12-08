@@ -5,6 +5,9 @@ import { memo, useId, useMemo, useState } from 'react';
 import type { SaveGame } from './types';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
+import CompanionWardrobePanelV21 from './CompanionWardrobePanelV21';
+import { isOriginalYautjaWardrobeEligibleV21, companionWardrobeForV21 } from './systems/companionWardrobeV21';
+import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1, knownYoungBloodProfileV1, knownYoungBloodGateV1, knownYoungBloodAppearanceV1, knownYoungBloodLoadoutV1 } from './systems/knownYoungBloodCompanionsV1';
@@ -270,6 +273,10 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const selectId = useId();
   const { save, ownedShipIds } = controlled;
   const cadet = acolyteProfileV1(definition.id);
+  const customWardrobe = isOriginalYautjaWardrobeEligibleV21(definition.id);
+  const wardrobeBase = customWardrobe ? expeditionMemberAppearance(definition.id as ExpeditionMemberId) : null;
+  const wardrobeLoadout = customWardrobe ? expeditionMemberLoadout(definition.id as ExpeditionMemberId) : null;
+  const wardrobe = customWardrobe ? companionWardrobeForV21(state,definition.id) : null;
   const rare = rareHuntCompanionProfileV1(definition.id);
   const knownYoungBlood = knownYoungBloodProfileV1(definition.id);
   const legacy=knownYoungBlood?historicalLegacyConnectionV1(save,knownYoungBlood.id):null;
@@ -302,6 +309,17 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
     <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
+    {customWardrobe && wardrobeBase && wardrobeLoadout && member && <CompanionWardrobePanelV21
+      id={definition.id} name={definition.name} appearance={wardrobeBase}
+      loadout={wardrobeLoadout} saved={wardrobe}
+      canCommit={ready && !!member.installation && member.relation === 'active' &&
+        !member.deployment && !member.refit && availability === 'ready' &&
+        (site === 'personal' ? member.assignment?.kind === 'personal' &&
+          member.assignment.shipId === controlled.selectedShipId && stationId === 'appearance-forge'
+          : member.assignment?.kind === 'clan' && stationId === 'armurerie')}
+      onApply={style=>act({type:'set-wardrobe',id:definition.id,style})}
+      onNavigate={()=>navigate(site === 'personal' ? 'appearance-forge' : 'armurerie')}
+    />}
     {historicalYoungBlood && <p className={styles.hint}
       data-historical-young-blood-member={historicalYoungBlood.id}>
       {historicalYoungBlood.name} · personnage historique avant {historicalYoungBlood.fateYear}.
