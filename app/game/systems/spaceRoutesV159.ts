@@ -421,7 +421,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         !route.systems.includes(String(value.originSystemId)) ||
         value.avoidedSystemId !== otherEnd(route, String(value.originSystemId)) || !isShipId(value.shipId) ||
         !['cancelled-before-movement', 'returned-under-own-power'].includes(String(value.outcome)) ||
-        !count(value.legsRecovered, 64) || !count(value.setbacks) ||
+        !count(value.legsRecovered, route.legs + 1) || !count(value.setbacks) ||
         (value.outcome === 'cancelled-before-movement' && (value.legsRecovered !== 0 || value.setbacks !== 0)) ||
         (value.outcome === 'returned-under-own-power' && value.legsRecovered === 0) ||
         value.tripId === trip?.tripId || retreatLogV1.some(item => item.tripId === value.tripId) ||
