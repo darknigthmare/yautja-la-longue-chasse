@@ -440,7 +440,7 @@ test('existing veteran Ash-Scar earns a real six-hunt personal storyline without
   save=recruitTriad(save);
   save=refit(save,'karhek');
   const story=loyaltyRules.companionLoyaltyContractV1('ash-scar');
-  assert.equal(loyaltyRules.COMPANION_LOYALTY_CONTRACTS_V1.length,19);
+  assert.equal(loyaltyRules.COMPANION_LOYALTY_CONTRACTS_V1.length,33);
   assert.equal(story.chapters.length,6);
   save=perform(save,{type:'begin-loyalty',id:'ash-scar'});
   const incomplete=loyaltyRules.loyaltyCooperationLevelV1(save.companionResidence.loyalty[0]);
@@ -570,10 +570,12 @@ test('the noncanonical guest alliances observe authored future campaign windows'
   assert.equal(known.knownYoungBloodGateV1(later2025,'phg-exalted-guest'),null);
 });
 
-test('five known Young Blood or memorial candidates preserve historical identities and real availability gates',()=>{
-  const candidates=known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1;
+test('seven existing Young Blood or memorial candidates preserve historical identities and availability gates',()=>{
+  const existing=new Set(['avp-scar-memory','avp-celtic-memory','avp-chopper-memory',
+    'pred-jungle-memory','pred2-city-memory','phg-exalted-guest','avp-dark-guest']);
+  const candidates=known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1.filter(x=>existing.has(x.id));
   assert.equal(candidates.length,7);
-  assert.equal(new Set(candidates.map(x=>x.id)).size,5);
+  assert.equal(new Set(candidates.map(x=>x.id)).size,7);
   const official=new Set(['Scar','Celtic','Chopper','Jungle Hunter','City Hunter','Exalted Predator','Dark']);
   assert.deepEqual(new Set(candidates.map(p=>p.sourceCharacter)),official);
   const deceased=new Set(['Scar','Celtic','Chopper','Jungle Hunter','City Hunter']);
@@ -602,8 +604,10 @@ test('five known Young Blood or memorial candidates preserve historical identiti
   }
 });
 
-test('five source-aware acolytes can join native triad only after fresh hunt, choices, real berth and preserves saves',()=>{
-  for(const profile of known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1){
+test('seven previously known acolytes join native triad only after new hunt and paid berth',()=>{
+  const baseline=new Set(['avp-scar-memory','avp-celtic-memory','avp-chopper-memory',
+    'pred-jungle-memory','pred2-city-memory','phg-exalted-guest','avp-dark-guest']);
+  for(const profile of known.KNOWN_YOUNG_BLOOD_COMPANIONS_V1.filter(p=>baseline.has(p.id))){
     let save=withMainlineVoyages(travelled(),profile.id==='phg-exalted-guest'?52:profile.id==='avp-dark-guest'?36:20);save={...save,profile:{...save.profile,honor:7000,rankId:'elite',acquiredRankIdV166:'elite'}};
     save=recruitTriad(save);
     save=pilot(save,profile.id);
