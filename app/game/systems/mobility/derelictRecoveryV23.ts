@@ -40,6 +40,8 @@ export interface DerelictRecoveryV23 {
     finalCondition:number;
     cargoKg:typeof DERELICT_RECOVERY_V23.originalCargoKg;
     recoveredRevision:number;
+    /** Optional V24 measured trailer integrity; old V23 runs omit it. */
+    towIntegrityV24?:number;
   };
   /** Alternative honorable outcome: the derelict remains collective property. */
   returnedToClan?:{
@@ -77,11 +79,13 @@ export function inspectDerelictRecoveryV23(
      !integer(raw.clearanceRevision,1,revision))return null;
   if(Object.hasOwn(raw,'recovered')){
     const r=raw.recovered;
-    if(!record(r)||!exact(r,['runId','ticks','distance','impacts','finalCondition','cargoKg','recoveredRevision'])||
+    if(!record(r)||!exact(r,['runId','ticks','distance','impacts','finalCondition','cargoKg','recoveredRevision',
+       ...(Object.hasOwn(r,'towIntegrityV24')?['towIntegrityV24']:[])])||
        !integer(r.runId,1,nextRunId-1)||
        !integer(r.ticks,600,72000)||!number(r.distance,0,300000)||
        !integer(r.impacts,0,r.ticks as number)||!number(r.finalCondition,50,100)||
        r.cargoKg!==DERELICT_RECOVERY_V23.originalCargoKg||
+       (Object.hasOwn(r,'towIntegrityV24')&&!number(r.towIntegrityV24,35,100))||
        !integer(r.recoveredRevision,(raw.clearanceRevision as number)+1,revision))return null;
   }
   if(Object.hasOwn(raw,'returnedToClan')){
