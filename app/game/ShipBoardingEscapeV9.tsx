@@ -18,7 +18,7 @@ import { shipElevatorFrameV8 } from "./systems/shipElevatorCabinV8";
 import styles from "./ShipBoardingEscapeV9.module.css";
 
 type Phase = "escape" | "detonation" | "departure" | "failed";
-const keys = ["left","right","sprint","crouch","interact"] as const;
+const keys = ["left","right","sprint","crouch","cloak","interact"] as const;
 const EMPTY_ESCAPE_PRIMITIVES_V10:readonly HuntTerrainPrimitiveV1[]=Object.freeze([]);
 type Key = typeof keys[number];
 
@@ -30,7 +30,8 @@ type Key = typeof keys[number];
  */
 export default function ShipBoardingEscapeV9({
   plan,approach,mode="sabotage",pressurePrimitives=EMPTY_ESCAPE_PRIMITIVES_V10,
-  initialTerrainV12=null,personalShipId=null,onComplete,reducedMotion=false,interactButton=1,
+  initialTerrainV12=null,personalShipId=null,onComplete,reducedMotion=false,
+  interactButton=1,cloakButton=3,
 }:{
   plan:ShipInteriorPlanV5;
   approach:ShipBoardingApproachV9;
@@ -43,6 +44,7 @@ export default function ShipBoardingEscapeV9({
   onComplete:(result:{escaped:boolean;secondsLeft:number;alarmCount:number})=>void;
   reducedMotion?:boolean;
   interactButton?:number;
+  cloakButton?:number;
 }){
   const [game,setGame]=useState<ShipEscapeStateV9>(()=>createShipEscapeV9(plan,approach,mode,pressurePrimitives,initialTerrainV12));
   const gameRef=useRef(game);
@@ -52,7 +54,7 @@ export default function ShipBoardingEscapeV9({
   const [finishedCinema,setFinishedCinema]=useState(false);
   const [personalHullImageFailed,setPersonalHullImageFailed]=useState(false);
   const filmClock=useRef(0);
-  const input=useRef<Record<Key,boolean>>({left:false,right:false,sprint:false,crouch:false,interact:false});
+  const input=useRef<Record<Key,boolean>>({left:false,right:false,sprint:false,crouch:false,cloak:false,interact:false});
   const root=useRef<HTMLElement>(null);
   const stage=useRef<HTMLDivElement>(null);
   const [viewport,setViewport]=useState(920);
@@ -84,14 +86,15 @@ export default function ShipBoardingEscapeV9({
         const sprint=input.current.sprint||!!pad?.buttons[7]?.pressed;
         const interact=input.current.interact||!!pad?.buttons[interactButton]?.pressed;
         const crouch=input.current.crouch||!!pad?.buttons[0]?.pressed;
-        const result=stepShipEscapeV9(gameRef.current,{move,sprint,interact,crouch},dt,plan,pressurePrimitives);
+        const cloak=input.current.cloak||!!pad?.buttons[cloakButton]?.pressed;
+        const result=stepShipEscapeV9(gameRef.current,{move,sprint,interact,crouch,cloak},dt,plan,pressurePrimitives);
         gameRef.current=result.state;
         setGame(result.state);
         setWarning(result.warning);
         if(result.completed){
           phaseRef.current=result.state.status==="escaped"?(mode==="intact"?"departure":"detonation"):"failed";
           setPhase(phaseRef.current);
-          input.current={left:false,right:false,sprint:false,crouch:false,interact:false};
+          input.current={left:false,right:false,sprint:false,crouch:false,cloak:false,interact:false};
         }
       }else if(phaseRef.current==="detonation"||phaseRef.current==="departure"){
         filmClock.current=Math.min(4.5,filmClock.current+dt);
@@ -101,13 +104,14 @@ export default function ShipBoardingEscapeV9({
     };
     frame=requestAnimationFrame(advance);
     return ()=>cancelAnimationFrame(frame);
-  },[plan,interactButton,mode,pressurePrimitives]);
+  },[plan,interactButton,cloakButton,mode,pressurePrimitives]);
   const keyOf=(raw:string):Key|null=>{
     const k=raw.toLowerCase();
     if(["arrowleft","q","a"].includes(k))return "left";
     if(["arrowright","d"].includes(k))return "right";
     if(k==="shift")return "sprint";
     if(["c","control"].includes(k))return "crouch";
+    if(k==="f")return "cloak";
     if(["e","enter"," "].includes(k))return "interact";
     return null;
   };
@@ -139,7 +143,7 @@ export default function ShipBoardingEscapeV9({
       event.preventDefault();event.stopPropagation();setControl(key,false);}}
     onBlur={event=>{
       if(!event.currentTarget.contains(event.relatedTarget as Node|null))
-        input.current={left:false,right:false,sprint:false,crouch:false,interact:false};
+        input.current={left:false,right:false,sprint:false,crouch:false,cloak:false,interact:false};
     }}>
     <header className={styles.header}>
       <strong>{phase==="escape"?(mode==="intact"?"RETOUR AU VAISSEAU PERSONNEL":
@@ -157,6 +161,9 @@ export default function ShipBoardingEscapeV9({
         <span>Alerte {Math.ceil(game.alarm)}%</span>
         <span data-evac-guards-v10>Patrouilles {guards.length}</span>
         <span>Endurance {Math.ceil(game.stamina)}%</span>
+        <span data-wrist-cloak-v14={game.cloakedV14}>
+          Camouflage {game.cloakedV14?"ACTIF":"INACTIF"} · charge {Math.ceil(game.cloakChargeV14)}%
+        </span>
         {liftStationsV11.length>0&&<span data-ship-deck-v11>
           Pont {game.deckV11} · {game.completedLiftIdsV11.length}/{liftStationsV11.length} cabine(s)
         </span>}
@@ -232,27 +239,29 @@ export default function ShipBoardingEscapeV9({
           <div className={styles.yautja}
             style={{left:game.x,bottom:game.activeLiftIdV11
               ? 25+game.liftProgressV11*140:25}}
-            data-running={game.stamina<99} data-crouch={input.current.crouch} aria-hidden="true">
+            data-running={game.stamina<99} data-crouch={input.current.crouch}
+            data-cloaked-v14={game.cloakedV14} aria-hidden="true">
             <span className={styles.head}/><span className={styles.torso}/>
             <span className={styles.legs}/>
           </div>
         </div>
       </div>
       <p className={styles.help}>{mode==="intact"
-        ? "Rejoins réellement ta navette sans saboter la coque. Marche discrètement, C / Ctrl pour te baisser, Maj pour courir. E force un sas, colmate une fuite ou embarque dans une cabine à l'étage supérieur : l'alerte et les blessures restent possibles."
+        ? "Rejoins réellement ta navette sans saboter la coque. Marche discrètement : C / Ctrl pour te baisser, F pour activer le camouflage optique, Maj pour courir. E force un sas, colmate une fuite ou embarque dans une cabine à l'étage supérieur : l'alerte et les blessures restent possibles."
         : arming
         ? "Maintiens d'abord E / Interagir au cœur du réacteur pour amorcer la surcharge. Le chrono ne démarre qu'après la pose."
-        : "Rejoins ta navette à gauche avant la destruction. ←/→ ou Q/D : marcher, C : se baisser, Maj : sprinter. Maintiens E à un sas, à une vanne de fuite, ou dans une vraie cabine lorsque son étage supérieur est ouvert. Les cabines descendent entre les ponts."}</p>
+        : "Rejoins ta navette à gauche avant la destruction. ←/→ ou Q/D : marcher, C : se baisser, F : camouflage optique, Maj : sprinter. Maintiens E à un sas, à une vanne de fuite, ou dans une vraie cabine lorsque son étage supérieur est ouvert. Les cabines descendent entre les ponts."}</p>
       <div className={styles.controls}>
         {keys.map(name=><button type="button" key={name}
           aria-label={{left:"Marcher vers la gauche",right:"Marcher vers la droite",
-            sprint:"Courir",crouch:"Avancer accroupi",interact:"Interagir : sas, vanne ou cabine"}[name]}
+            sprint:"Courir",crouch:"Avancer accroupi",cloak:"Basculer le camouflage optique",
+            interact:"Interagir : sas, vanne ou cabine"}[name]}
           onPointerDown={event=>{event.currentTarget.setPointerCapture(event.pointerId);
             setControl(name,true);root.current?.focus({preventScroll:true});}}
           onPointerUp={()=>setControl(name,false)}
           onPointerCancel={()=>setControl(name,false)}
           onLostPointerCapture={()=>setControl(name,false)}>
-          {{left:"←",right:"→",sprint:"SPRINT",crouch:"BAS",interact:"SAS"}[name]}
+          {{left:"←",right:"→",sprint:"SPRINT",crouch:"BAS",cloak:"CAMO",interact:"SAS"}[name]}
         </button>)}
       </div>
       {warning&&<p className={styles.warning} role="status">{warning}</p>}
