@@ -296,3 +296,25 @@
   background:#43312b; color:#f1d0b1; border:1px solid #aa7760; cursor:pointer; }
 .escapeCrewLeaveButton:focus-visible { outline:2px solid #fff; outline-offset:2px; }
 @media (max-width:760px) { .escapeCrewRig { transform:translateX(-50%) scale(.78); transform-origin:bottom center; } }
+
+/* Native 2D return layout. Ladders, catwalks and Yautja use identical
+   world-to-screen coordinates; never paint an invented accessible shortcut. */
+.escapePhysicalLadderV8 {
+  position:absolute; z-index:1; pointer-events:none; opacity:.72;
+  border-inline:3px solid #aeb9a3;
+  background:repeating-linear-gradient(0deg,transparent 0 9px,
+    #cad3bfab 10px 13px,transparent 14px 19px);
+  box-shadow:0 0 8px #66877f4b;
+}
+.escapePhysicalGantry[data-platform-collision="solid"] {
+  border-top:2px solid #a0b8b4;
+  background:repeating-linear-gradient(90deg,#26383d 0 13px,#405052 14px 16px);
+}
+.escapePhysicalGantry[data-platform-collision="one-way"] {
+  background:linear-gradient(180deg,#708387,#384e50);
+  border-top:2px dashed #c3d2c4;
+}
+.escapeCrewRig[data-crew-status="active"] { transition: bottom 80ms linear; }
+@media (prefers-reduced-motion: reduce) {
+  .escapeCrewRig[data-crew-status="active"] { transition:none; }
+}
