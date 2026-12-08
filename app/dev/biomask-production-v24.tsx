@@ -97,6 +97,10 @@ export default function BiomaskProductionBoardV24() {
           <strong>{mask.label}</strong>
           <small>{mask.id} · {categories[mask.provenance]}</small>
           <p>Source : {mask.sourceWork}</p>
+          {!!mask.usedByPresetIds.length && <p>
+            Utilisations en fiches de chasseurs : {mask.usedByPresetIds.join(", ")}.
+            {mask.multiplePresetUsers?" Masque partagé par plusieurs profils : identité visuelle à vérifier, pas une faute canonique démontrée.":""}
+          </p>}
           {mask.originalSharedShapeId && <p>
             Forme visuelle actuelle héritée de {mask.originalSharedShapeId} :
             ce n'est pas encore une nouvelle coque indépendante.
