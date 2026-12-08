@@ -139,6 +139,13 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   if(Object.hasOwn(raw,'wreckSalvageV22')){
     const receipt=inspectWreckSalvageV22(raw.wreckSalvageV22,raw.nextRunId,raw.revision);
     if(!receipt||!ids.has(WRECK_SALVAGE_V22.carrierModelId)||!raw.circulationPermit)return bad;
+    // The returned cargo must have been confirmed by the SAME native ledger
+    // and may later be followed by other trips, but never by an older report.
+    const last=raw.lastReport;
+    if(!record(last)||!integer(last.runId,receipt.runId)||last.runId>=raw.nextRunId)return bad;
+    if(last.runId===receipt.runId&&(last.modelId!==WRECK_SALVAGE_V22.carrierModelId||
+       last.result!=='passed'||last.ticks!==receipt.ticks||
+       last.impacts!==receipt.impacts||last.distance!==receipt.distance))return bad;
     if(receipt.installation){
       const target=ownedChassisV21(raw as unknown as MobilityLedger,
         receipt.installation.modelId,receipt.installation.chassisIdV21);
@@ -505,6 +512,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
         cargoKg:WRECK_SALVAGE_V22.cargoKg,ticks:active.course.tick,
         distance:active.course.distance,impacts:active.course.impacts,
         finalCondition:active.course.condition,
+        recoveredRevision:state.revision+1,
       };
       message='Assemblage trouvé au ravin et réellement rapporté. La refonte du blindage attend aux Forges, sans nouveau véhicule.';
     }else if(active.route===WRECK_SALVAGE_V22.route&&command.type==='return'){
