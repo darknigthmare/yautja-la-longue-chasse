@@ -1,5 +1,15 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V22 — Ravin des épaves et refonte d'une pièce récupérée
+
+- **[Bible des épaves V22](recuperation-epaves-ravin-v22.md)** : véritable sortie de récupération au ravin périphérique avec deux balises avant arrimage de 25 kg, troisième balise, retour au sas et remise du véhicule. Un vieux morceau de blindage est récupéré, **pas une seconde moto**, et les images 1:1 de ce contenu sont toujours à produire.
+- **[Route et chargement](../../app/game/systems/mobility/course.ts)**, **[reçu d'épave et validation](../../app/game/systems/mobility/wreckSalvageV22.ts)**, **[réducteur natif](../../app/game/systems/mobility/ledger.ts)** : une archive par campagne après sortie réellement réussie, avec identité du trajet, masse, révisions et provenance ; échecs/remorquages sans butin.
+- **[Piste et assemblage visible](../../app/game/MobilityDrivingYard.tsx)**, **[garage/refonte](../../app/game/MobilityGarage.tsx)** : poste physique réel et moto personnelle préparée (≥65 % état, ≥70 % énergie), choix du châssis destinataire, coût de refonte **35 Marques**, armure **+1 niveau (plafond 3)**, aucune réparation ni copie de véhicule gratuite.
+- **[Registre](../../app/game/systems/ownershipRegistryV1.ts)** et **[statistiques](../../app/game/systems/acquisitionProgressionV1.ts)** : l'origine du module reste liée au véritable exemplaire renforcé ; le moteur de conduite calcule ensuite les performances normales de l'armure.
+- **[Tests du ravin](../../tests/mobility-wreck-salvage-v22.test.mjs)** et **[CI mobilité](../../.github/workflows/yautja-vehicle-livery-v20.yml)** : code/tests déposés, validation GitHub au dernier SHA à vérifier, pas de prétention à une recette web ou à un art canon certifié.
+- **Reste à livrer :** récupération de carcasses entières dans les régions libres, démontage/animation 1:1, transport par cargo ou Clan Ship, ateliers nomades, économie des pièces et événements climatiques de récupération.
+
+
 ## V22 — XP, niveaux et techniques de terrain des compagnons Yautja
 
 - **[Bible complète de maîtrise V22](compagnons-maitrise-terrain-v22.md)** : 1–50, XP calculés à partir de vrais reçus d'extraction vivante, paliers 5/15/20/30/40/45 ; identité physique originale, exclusions historiques et plafonds.
