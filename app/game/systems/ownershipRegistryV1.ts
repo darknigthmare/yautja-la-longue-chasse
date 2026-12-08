@@ -163,17 +163,18 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
 
   // This is a separate, legally recommissioned ordinary chassis — not the
   // equipment of a known Yautja, nor a film/NECA/faction prize.
-  if(machines.status==="valid"&&machines.state?.derelictV23?.commissioned){
-    const recovery=machines.state.derelictV23, vehicle=recovery.commissioned.vehicle;
-    const active=machines.state.active?.chassisIdV21===vehicle.chassisIdV21;
+  const recovery=machines.status==="valid"?machines.state?.derelictV23:undefined;
+  if(recovery?.commissioned){
+    const commissioned=recovery.commissioned, vehicle=commissioned.vehicle;
+    const active=machines.state?.active?.chassisIdV21===vehicle.chassisIdV21;
     const state=active?"En sortie":vehicle.condition<25||vehicle.energy<10
       ?"Immobilisé · réparations nécessaires":"Au garage";
     result.push(row("vehicle",vehicle.chassisIdV21,
       (mobilityDefinition(vehicle.id)?.name??vehicle.id)+" · carcasse rapatriée",
       state,"Garage des Forges","owned","mobilityV1.derelictV23",
       "Rapatriement autorisé V23 · maître des Forges · trophée témoin "+
-      recovery.proofTrophyId+" · sortie "+recovery.commissioned.runId+
-      " · restauration "+recovery.commissioned.restorationMarks+" Marques"+
+      recovery.proofTrophyId+" · sortie "+commissioned.runId+
+      " · restauration "+commissioned.restorationMarks+" Marques"+
       (recovery.recovered?.towIntegrityV24===undefined?"":
         " · attelage "+Math.round(recovery.recovered.towIntegrityV24)+"%"),
       "Modules "+Object.values(vehicle.upgrades).reduce((sum,n)=>sum+n,0)+

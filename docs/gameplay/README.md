@@ -1,12 +1,19 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V24 — Lance-Fendue et exercices mobiles des deux cadets
+
+- **[Livraison et contrat V24](acolytes-mentorat-arene-v24.md)** : mentor recruté, installé sur la coque et disponible ; une seule séance à la fois, présence déplacée de l’alcôve au cercle.
+- **[Moteur des exercices](../../app/game/systems/cadetSparringV24.ts)** et **[arène jouable](../../app/game/CadetSparringArenaV24.tsx)** : piste, scan avec ligne de vue, collisions et escorte pour Saar-Kesh ; parades temporisées, passage du partenaire et fermeture du sas pour Vrakh-Sen.
+- **[Sauvegarde propriétaire](../../app/game/systems/companionResidence.ts)** : même preuve V22 que les choix V23, relecture des entrées avant réussite, ancienne séance compatible, arrêt sans récompense après transfert/suspension, annulation récupérable depuis un poste réel.
+- **Validation locale :** 145 tests Node réussis sur sept suites, TypeScript global et ESLint réussis ; détails et limites de navigateur et CI dans le document de livraison. La fusion et la production restent distinctes de ces résultats.
+
 ## V23 — Exercices tactiques des acolytes au cercle physique
 
 - **[Bible des exercices et doctrines V23](acolytes-entrainement-tactique-v23.md)** : Saar-Kesh pisteur et Vrakh-Sen garde possèdent chacun trois situations de simulation distinctes, le mentor Blooded joueur, une preuve de chasse et de vraies stations sur la coque occupée.
 - **[Scripts de simulation et règles](../../app/game/systems/companionTrainingV23.ts)** et **[transaction sauvegardée](../../app/game/systems/companionResidence.ts)** : accord, chambre installée, choix vérifiés, annulation non payante, preuve V22 unique et fatigue 30/60, récupérée uniquement par extraction vivante.
 - **[Atelier de quartier](../../app/game/CompanionResidencePanel.tsx)** : défis de poste et état par cadet ; [combat réel](../../app/game/systems/huntInsertion.ts) : spécialiste pisteur suivant à 220 au lieu de 205, défenseur tenant un couloir à sélection 115 au lieu de 100 et frappe bornée à 108.
 - **[Mission et HUD](../../app/game/HuntCanvas.tsx)**, **[catalogue en lecture seule](../../app/game/systems/acquisitionProgressionV1.ts)** : doctrine figée à l'entrée de chasse, stats de source non transmises aux héros historiques.
-- **[Tests](../../tests/companion-residence.test.mjs)**, [**CI V23**](../../.github/workflows/yautja-cadet-training-v23.yml) et [**29 tâches V23/V24**](plan-production-ecosysteme-v1.csv) : code poussé sur la PR #269, Node, typecheck, lint et navigateur du HEAD à valider. Les vrais duels en 2D et les sprites 1:1 ne sont pas déclarés livrés.
+- **[Tests](../../tests/companion-residence.test.mjs)**, [**CI V23–V24**](../../.github/workflows/yautja-cadet-training-v23.yml) et [**suivi V23/V24**](plan-production-ecosysteme-v1.csv) : les erreurs de syntaxe V22 et de reçu terminé V23 sont corrigées dans le lot V24. Les anciennes situations textuelles restent disponibles à côté de l’exercice mobile. Les nouvelles animations de duel et les sprites 1:1 restent à produire.
 
 ## V24 — Remorque articulée, collision et intégrité de rapatriement
 

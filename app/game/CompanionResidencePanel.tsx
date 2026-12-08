@@ -5,6 +5,7 @@ import { memo, useId, useMemo, useState } from 'react';
 import type { SaveGame } from './types';
 import { shipForId, type ShipId } from './shipCatalogue';
 import HunterRigPreview from './HunterRigPreview';
+import CadetSparringArenaV24 from './CadetSparringArenaV24';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1, knownYoungBloodProfileV1, knownYoungBloodGateV1, knownYoungBloodAppearanceV1, knownYoungBloodLoadoutV1 } from './systems/knownYoungBloodCompanionsV1';
@@ -24,6 +25,7 @@ import {
   companionBerthCapacity, companionHasRecruitment, companionHostLabel,
   companionRecruitmentDefinition, companionResidenceAvailability, companionResidenceDefinition,
   companionResidencePresence, createCompanionResidence, inspectCompanionResidence,
+  companionTrainingAvailabilityV24, cadetSparringAvailabilityV24,
   type CompanionContact, type CompanionHost, type CompanionResident,
   type CompanionResidenceAction, type CompanionResidenceCommand, type CompanionResidenceContext,
   type CompanionResidenceDefinition, type CompanionResidenceObservation, type CompanionResidenceState,
@@ -80,15 +82,16 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
   const docking = save.clanShipDocking;
   const atDock = site === 'clan' ? stationId === 'hangar' && docking?.status === 'aboard' && docking.ownerCreatedAt === save.createdAt
     : stationId === 'launch-airlock' && docking?.ownerCreatedAt === save.createdAt && ['docked', 'aboard'].includes(docking.status) && docking.personalShipId === selectedShipId;
-  const act = (command: CompanionResidenceCommand) => {
-    if (!available) return;
+  const act = (command: CompanionResidenceCommand): boolean => {
+    if (!available) return false;
     const observation = observe();
     const action: CompanionResidenceAction = { ...command, ownerCreatedAt: save.createdAt, expectedRevision: state.revision };
     const preview = actCompanionResidence(action, { ...context(), observation });
-    if (!preview.accepted || !observation) { setStatus(preview.message); return; }
-    if (!preview.changed) { setStatus(preview.message); return; }
+    if (!preview.accepted || !observation) { setStatus(preview.message); return false; }
+    if (!preview.changed) { setStatus(preview.message); return true; }
     const persisted = controlled.onAction(action, observation);
     setStatus(persisted ? preview.message : 'La campagne n’a pas confirmé cette modification. Consulte l’état de sauvegarde puis rouvre le dossier avant de réessayer.');
+    return persisted;
   };
   const navigate = (room: ShipInterior25dRoomId | ClanShipRoomId) => { if (available) onNavigate(room); };
   const stationReady = available && stationId !== null;
@@ -179,7 +182,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
                 missions {person.requiredMissionIds.join(' + ')} ;
                 nouvelle chasse {person.missionId}, score {person.minimumScore} et {person.minimumScans} scans,
                 trois épreuves de consentement et alcôve à {COMPANION_RESIDENCE_DEFINITIONS.find(x=>x.id===person.id)?.installationCost} marques.
-                Les marques financent l'alcôve, jamais la personne.</p>
+                Les marques financent l’alcôve, jamais la personne.</p>
               <p>{contact?"Contact : "+contact.stage:issue?"Verrouillé : "+issue:
                 "Rencontre possible aux archives : pacte temporaire jusqu'au rite historique."}</p>
             </div>;
@@ -282,7 +285,7 @@ function ContactCard({ contact, save, site, stationId, ready, canNavigate, act, 
 function ResidentCard({ definition, member, state, controlled, site, stationId, ready, atDock, act, navigate }: {
   definition: CompanionResidenceDefinition; member?: CompanionResident; state: CompanionResidenceState;
   controlled: CompanionResidenceControlled; site: 'personal' | 'clan'; stationId: string | null; ready: boolean; atDock: boolean;
-  act: (action: CompanionResidenceCommand) => void; navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
+  act: (action: CompanionResidenceCommand) => boolean; navigate: (room: ShipInterior25dRoomId | ClanShipRoomId) => void;
 }) {
   const [destination, setDestination] = useState(site === 'clan' ? 'clan' : `personal:${controlled.selectedShipId}`);
   const selectId = useId();
@@ -317,13 +320,14 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const nextDrillProof = cadet ? cadetTrainingProofAvailableV23(
     companionMasteryRecordForV22(state,cadet.id)?.receipts ?? [],training) : null;
   const drillRoom = site === 'personal' ? 'training-arena' : 'entrainement';
-  const drillStationReady = ready && stationId === drillRoom && !!member &&
-    member.relation === 'active' && !member.deployment && !member.refit &&
-    companionResidenceAvailability(save,member) === 'ready' &&
-    !!member.installation && !!member.assignment &&
-    member.assignment.kind === site &&
-    member.assignment.shipId === (site === 'personal'
-      ? controlled.selectedShipId : 'avp-predator-mothership');
+  const trainingHost: CompanionHost = site === 'personal'
+    ? { kind:'personal', shipId:controlled.selectedShipId }
+    : { kind:'clan', shipId:'avp-predator-mothership' };
+  const drillAvailability = cadet ? companionTrainingAvailabilityV24(save, trainingHost, cadet.id) : null;
+  const sparringAvailability = cadet ? cadetSparringAvailabilityV24(save, trainingHost, cadet.id) : null;
+  const drillStationReady = ready && stationId === drillRoom && !!drillAvailability?.allowed;
+  const sparringReady = drillStationReady && !!sparringAvailability?.allowed &&
+    (!training?.active || training.active.site === site && training.active.shipId === trainingHost.shipId);
   const loyaltyRoom = site === 'personal' ? 'clan-archives' : 'archives';
   const canDebrief = ready && stationId === loyaltyRoom && member?.relation === 'active' && !member.deployment &&
     companionResidenceAvailability(controlled.save, member) === 'ready';
@@ -374,7 +378,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     {farewell && <section data-historical-farewell={farewell.id} className={styles.preparation}>
       <strong>Adieux historiques : {farewell.title}</strong>
       <p>Trois conversations originales du fan-game, aux archives avant la date du film.
-        Elles n'inventent ni survie alternative, ni objet, ni nouvelle animation certifiée 1:1.</p>
+        Elles n’inventent ni survie alternative, ni objet, ni nouvelle animation certifiée 1:1.</p>
       <p data-historical-farewell-progress={farewell.id}>
         {farewellRecord?.choiceIds.length??0} / {farewell.steps.length} entretiens enregistrés.
         {farewellRecord?.choiceIds.length===farewell.steps.length
@@ -420,7 +424,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       <p><em>Dialogue original à produire : « {legacy.voiceLine} »</em></p>
       <p>Source historique déjà rencontrée par le joueur :
         {legacy.playerMetSource?" oui, dossier réel conservé.":" non, uniquement sources externes et mémoire collective."}
-        {" "}Entretiens d'adieux consignés : {legacy.farewellChoicesRecorded} / {legacy.farewellChoicesTotal}.
+        {" "}Entretiens d’adieux consignés : {legacy.farewellChoicesRecorded} / {legacy.farewellChoicesTotal}.
         {" "}Chapitres de loyauté historiques conservés : {legacy.originalLoyaltyChapters} / 6.
       </p>
       <p data-heir-loyalty-progress={legacy.successorId}>
@@ -431,7 +435,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       </p>
       {legacy.nextHeirHunt && <p>Prochaine chasse personnelle propre au nouveau Yautja :
         {" "}{legacy.nextHeirHunt}. Son accord et son déploiement restent soumis à leurs propres conditions.</p>}
-      <p>Les armes, le biomask et l'expérience du chasseur historique ne sont pas hérités automatiquement.
+      <p>Les armes, le biomask et l’expérience du chasseur historique ne sont pas hérités automatiquement.
         Ce nouveau personnage conserve son identité et sa loyauté personnelles.</p>
     </section>}
     {rare && <>
@@ -493,13 +497,25 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     {cadet && drillProgram && <section className={styles.preparation}
       data-cadet-drill-v23={cadet.id} data-cadet-drill-active={training?.active ? 'yes' : 'no'}>
       <strong>Entraînement tactique · {drillProgram.title}</strong>
-      <p>Mentorat Blooded au cercle physique : {drillProgram.mentorRole}.
-        Chaque séance exige un retour de chasse en équipe vérifié. Aucun talent ne s’achète.</p>
-      <p>Doctrine : {training?.completed.length ? drillProgram.specialty + ' · confirmée' :
+      <p>Une nouvelle extraction vivante avec ce cadet ouvre une séance au cercle.
+        Lance-Fendue peut encadrer l’exercice mobile lorsqu’il est installé et disponible à bord.</p>
+      <p>Doctrine : {training?.completed.length ? (drillProgram.specialty === 'tracking' ? 'Pistage' : 'Arrière-garde') + ' · confirmée' :
         'non acquise'} · Séances : {training?.completed.length ?? 0}
         {' '}· Fatigue : {training?.fatigue ?? 0}/{CADET_DRILL_V23_FATIGUE_CAP}.
         La fatigue baisse uniquement après une nouvelle extraction réussie.</p>
-      {training?.active ? <>
+      {training?.active?.arenaV24 ? <>
+        <CadetSparringArenaV24 key={`${cadet.id}:${training.active.arenaV24.startedRevision}`}
+          cadetId={cadet.id} sessionRevision={training.active.arenaV24.startedRevision}
+          appearance={wornAppearance ?? acolyteAppearanceV1(cadet.id)} enabled={sparringReady}
+          onComplete={tape=>act({type:'finish-cadet-sparring',id:cadet.id,
+            startedRevision:training.active!.arenaV24!.startedRevision,tape})}
+          onCancel={()=>act({type:'cancel-cadet-drill',id:cadet.id})} />
+        {!sparringReady && <p role="status">{!sparringAvailability?.allowed
+          ? sparringAvailability?.reason : 'Reviens au cercle du vaisseau où la séance a commencé.'}</p>}
+        {!sparringReady && <button type="button" disabled={!ready}
+          data-cadet-drill-cancel={cadet.id}
+          onClick={()=>act({type:'cancel-cadet-drill',id:cadet.id})}>Libérer la séance et sa preuve de chasse</button>}
+      </> : training?.active ? <>
         <p>Exercice en cours : {training.active.proof.missionId} · tentative
           {' '}{training.active.proof.encounterRun} · étape
           {' '}{training.active.choiceIds.length+1}/{drillProgram.stages.length}.
@@ -515,22 +531,28 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
                   stepId:drillProgram.stages[training.active!.choiceIds.length].id,
                   choiceId:choice.id})}>{choice.label}</button>)}
           </div>}
-        <button type="button" disabled={!drillStationReady}
+        <button type="button" disabled={!ready}
           data-cadet-drill-cancel={cadet.id}
           onClick={()=>act({type:'cancel-cadet-drill',id:cadet.id})}>Annuler l’exercice sans crédit</button>
       </> : <>
         <p>{nextDrillProof
           ? 'Nouvelle preuve disponible : '+nextDrillProof.missionId+' · tentative '+nextDrillProof.encounterRun
           : 'Aucune nouvelle preuve : repars en chasse avec ce cadet et extrais-le vivant.'}</p>
+        <button type="button" disabled={!sparringReady || !nextDrillProof ||
+          (training?.fatigue??0)>=CADET_DRILL_V23_FATIGUE_CAP}
+          data-cadet-sparring-begin={cadet.id}
+          onClick={()=>act({type:'begin-cadet-sparring',id:cadet.id})}>Exercice mobile avec Lance-Fendue</button>
+        {!sparringAvailability?.allowed && <p>{sparringAvailability?.reason}</p>}
         <button type="button" disabled={!drillStationReady || !nextDrillProof ||
           (training?.fatigue??0)>=CADET_DRILL_V23_FATIGUE_CAP}
           data-cadet-drill-begin={cadet.id}
-          onClick={()=>act({type:'begin-cadet-drill',id:cadet.id})}>Commencer les trois situations tactiques</button>
+          onClick={()=>act({type:'begin-cadet-drill',id:cadet.id})}>Guider les trois situations tactiques</button>
       </>}
       {!drillStationReady && <button type="button" disabled={!ready}
         onClick={()=>navigate(drillRoom)}>Rejoindre le cercle d’entraînement</button>}
-      <p>Exercice scénarisé de poste, avec choix et validation de progression ;
-        une nouvelle animation de duel 1:1 n’est pas encore fournie.</p>
+      {training?.completed.some(receipt=>receipt.mentorId==='lance-fendue') &&
+        <p data-cadet-sparring-completed={cadet.id}>Exercices mobiles validés avec Lance-Fendue :{' '}
+          {training.completed.filter(receipt=>receipt.mentorId==='lance-fendue').length}.</p>}
     </section>}
     {cadet && <>
       <figure className={styles.preview} data-companion-acolyte-rig={cadet.id}>

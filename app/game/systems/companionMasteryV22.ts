@@ -148,8 +148,9 @@ export function companionMasterySnapshotV22(
 export function companionMasteryRecordForV22(
   state: { masteryV22?: readonly CompanionMasteryRecordV22[] } | null | undefined,
   id: string,
-): CompanionMasteryRecordV22 | null =>
-  state?.masteryV22?.find(record => record.id === id) ?? null;
+): CompanionMasteryRecordV22 | null {
+  return state?.masteryV22?.find(record => record.id === id) ?? null;
+}
 
 /** Converts the saved progress into an explicitly bounded combat effect. */
 export function companionMasteryCombatV22(

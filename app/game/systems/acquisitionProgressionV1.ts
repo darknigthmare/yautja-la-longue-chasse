@@ -5,7 +5,7 @@ import {
   COMPANION_RESIDENCE_DEFINITIONS, companionHasRecruitment, inspectCompanionResidence,
 } from "./companionResidence";
 import { isAcolyteCandidateV1 } from "./acolyteProfilesV1";
-import { rareHuntCompanionProfileV1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from "./rareHuntCompanionsV1";
+import { rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from "./rareHuntCompanionsV1";
 import { knownYoungBloodProfileV1, knownYoungBloodGateV1 } from "./knownYoungBloodCompanionsV1";
 import { historicalYoungBloodV1, historicalYoungBloodGateV1 } from "./historicalYoungBloodsV1";
 import { galacticChronologyV1 } from "./galacticChronologyV1";
@@ -108,7 +108,6 @@ export const ACQUISITION_WAYS_V1: Readonly<Record<AcquisitionWayV1, string>> = O
 export const PROGRESSION_RARITIES_V1 = ["commun", "inhabituel", "rare", "élite", "légendaire"] as const;
 const houndHasActive = (activeHoundId: string | undefined, candidateId: string) => activeHoundId === candidateId;
 const grade = (tier: number) => PROGRESSION_RARITIES_V1[Math.max(0, Math.min(4, Math.round(tier) - 1))];
-const finite = (n: unknown, fallback = 0): number => typeof n === "number" && Number.isFinite(n) ? n : fallback;
 const stat = (id: string, label: string, value: number | string | null, unit: string, evidence: StatEvidenceV1): ProgressionStatV1 =>
   ({ id, label, value, unit, evidence });
 const way = (id: AcquisitionWayV1, status: AcquisitionStatusV1, requirement: string, fixedMarks?: number): AcquisitionWayEntryV1 =>
@@ -674,6 +673,9 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
         stat("wardrobeV21LaserTint", "Couleur de la visée", outfitV21?.laserColorId ?? null,
           "", outfitV21 ? "runtime" : "missing"),
         stat("trainingV23Sessions", "Séances tactiques réellement conclues", trainingV23?.completed.length ?? null,
+          "séances", trainingV23 ? "runtime" : "missing"),
+        stat("trainingV24MentorSessions", "Exercices mobiles validés avec Lance-Fendue", trainingV23
+          ? trainingV23.completed.filter(receipt => receipt.mentorId === 'lance-fendue').length : null,
           "séances", trainingV23 ? "runtime" : "missing"),
         stat("trainingV23Fatigue", "Fatigue du cadet à la salle d'entraînement", trainingV23?.fatigue ?? null,
           "/60", trainingV23 ? "runtime" : "missing"),

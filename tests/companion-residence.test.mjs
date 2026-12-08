@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
+import { cadetSparringSolutionV24 } from './helpers/cadet-sparring-v24.mjs';
 
 const qa = homeworldSceneSsrV78();
 const residence = qa.load('app/game/systems/companionResidence.ts');
@@ -88,6 +89,7 @@ function travelled() {
 }
 function withMainlineVoyages(save, completed=20) {
   const state=routes.createSpaceRoutesV159(OWNER);
+  if(completed===0)return {...save,spaceRoutesV159:state};
   const connection=routes.SPACE_ROUTES_V159[0];
   return {...save,spaceRoutesV159:{...state,
     tripSequence:completed,
@@ -136,8 +138,9 @@ function newHunt(save, missionId, insertion = { version: 1, method: 'ship', team
   const bound = residence.bindCompanionResidenceMission(save, binding);
   assert.equal(bound.accepted, true, bound.message);
   const before = bound.changed ? { ...save, companionResidence: bound.state } : save;
-  const { testSessionRunIdOverride, ...huntValues } = values;
+  const { testSessionRunIdOverride, testOnProgressed, ...huntValues } = values;
   const raw = rawResult(missionId, huntValues), progressed = saves.applyMissionResult(before, raw);
+  if(testOnProgressed)testOnProgressed(progressed);
   const settled = residence.settleCompanionResidenceMission(before, progressed, raw,
     { ownerSaveCreatedAt: OWNER, missionId, encounterRun: binding.encounterRun,
       ...(raw.insertionOutcome ? { runId: testSessionRunIdOverride ?? raw.insertionOutcome.runId } : {}) });
@@ -155,7 +158,7 @@ function pilot(save, id) {
 }
 /** Synthetic test-only outcome. Production receives this from HuntCanvas after
  * settleExpeditionOutcome validated the run/roster/health. */
-function loyaltyHunt(save, id, chapter, score = chapter.requiredScore, scans = chapter.requiredScans, extracted = true, testSessionRunIdOverride) {
+function loyaltyHunt(save, id, chapter, score = chapter.requiredScore, scans = chapter.requiredScans, extracted = true, testSessionRunIdOverride, testOnProgressed) {
   const plan={version:1,method:'ship',team:'triad',memberIds:['karhek',id]};
   const members=plan.memberIds.map(memberId=>({
     id:memberId,status:memberId===id&&!extracted?'left-behind':'extracted',
@@ -166,7 +169,7 @@ function loyaltyHunt(save, id, chapter, score = chapter.requiredScore, scans = c
     extracted:members.filter(member=>member.status==='extracted').map(member=>member.id),
     leftBehind:members.filter(member=>member.status==='left-behind').map(member=>member.id),
     injured:[]};
-  return newHunt(save, chapter.missionId, plan, {score,scans,insertionOutcome:outcome,
+  return newHunt(save, chapter.missionId, plan, {score,scans,insertionOutcome:outcome,testOnProgressed,
     ...(testSessionRunIdOverride ? {testSessionRunIdOverride} : {})});
 }
 
@@ -302,7 +305,7 @@ test('two rare original hunters require real Elite, justice, honor and several p
     }
     save=perform(save,{type:'recruit',id:candidate.id});
     assert.equal(residence.companionHasRecruitment(save,candidate.id),true);
-    assert.equal(save.expeditionRoster.members.some(member=>member.id===candidate.id),false,
+    assert.equal(save.expeditionRoster?.members.some(member=>member.id===candidate.id)??false,false,
       'a newly recruited rare hunter stays in reserve until a paid berth');
     const paid=save.profile.clanMarks;
     save=refit(save,candidate.id);
@@ -410,6 +413,7 @@ test('rare champions may finish loyalty independently; no rank, marks, ship or h
   save=refit(save,'serpent-vanguard');
   save=refit(save,'karhek');
   const id='serpent-vanguard',arc=loyaltyRules.companionLoyaltyContractV1(id);
+  const originalAppearance=clone(save.appearance);
   save=perform(save,{type:'begin-loyalty',id});
   for(const [index,chapter] of arc.chapters.entries()){
     save=loyaltyHunt(save,id,chapter);
@@ -431,7 +435,7 @@ test('rare champions may finish loyalty independently; no rank, marks, ship or h
   assert.equal(save.profile.rankId,'elite','no promotion by loyalty');
   assert.equal(save.expeditionRoster.members.filter(m=>m.id===id).length,1,'no clone');
   assert.equal(save.mobilityV1?.owned?.some(vehicle=>vehicle.id==='blade_fighter_viper')??false,false);
-  assert.equal(save.appearance.presetId,'custom','original historical Viper not automatically equipped');
+  assert.deepEqual(save.appearance,originalAppearance,'loyalty does not equip the historical Viper or change appearance');
 });
 
 test('existing veteran Ash-Scar earns a real six-hunt personal storyline without being recruited a second time',()=>{
@@ -448,7 +452,8 @@ test('existing veteran Ash-Scar earns a real six-hunt personal storyline without
   assert.equal(incomplete,1,'no XP granted by accepting a story');
   for(const chapter of story.chapters){
     save=loyaltyHunt(save,'ash-scar',chapter);
-    save=perform(save,{type:'loyalty-respond',id:'ash-scar',choiceId:'respect'});
+    save=perform(save,{type:'loyalty-respond',id:'ash-scar',
+      choiceId:chapter.choiceOptions.find(choice=>choice.accepted&&choice.ending!=='independent').id});
   }
   assert.equal(save.companionResidence.loyalty[0].status,'pledged');
   assert.equal(save.companionResidence.loyalty[0].receipts.length,6);
@@ -481,7 +486,8 @@ test('Sevrak pledge grants exactly one ordinary clan bike after six live hunts, 
   save={...save,mobilityV1:ledger};
   for(const chapter of loyaltyRules.companionLoyaltyContractV1('serpent-vanguard').chapters){
     save=loyaltyHunt(save,'serpent-vanguard',chapter);
-    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',choiceId:'respect'});
+    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',
+      choiceId:chapter.choiceOptions.find(choice=>choice.accepted&&choice.ending!=='independent').id});
   }
   assert.equal(save.companionResidence.loyalty[0].status,'pledged');
   const offer=mobility.mobilitySerpentHuntOffer(save,save.mobilityV1);
@@ -538,7 +544,8 @@ test('already purchased clan bike is acknowledged without a duplicate or repair'
   save=perform(save,{type:'begin-loyalty',id:'serpent-vanguard'});
   for(const chapter of loyaltyRules.companionLoyaltyContractV1('serpent-vanguard').chapters){
     save=loyaltyHunt(save,'serpent-vanguard',chapter);
-    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',choiceId:'respect'});
+    save=perform(save,{type:'loyalty-respond',id:'serpent-vanguard',
+      choiceId:chapter.choiceOptions.find(choice=>choice.accepted&&choice.ending!=='independent').id});
   }
   const ledger={...mobility.createMobilityLedger(OWNER),circulationPermit:true};
   save={...save,mobilityV1:ledger};
@@ -1567,8 +1574,10 @@ test('V22 field mastery is paid only for a living original Yautja physically ext
   const initialMarks=save.profile.clanMarks, initialRank=save.profile.rankId;
   assert.equal(save.companionResidence.masteryV22,undefined,
     'an already completed old campaign mission is not retroactively rewarded');
+  let campaignProfileBeforeMastery;
   const extra=loyaltyHunt(save,id,chapter,Math.max(chapter.requiredScore,90),
-    Math.max(chapter.requiredScans,4));
+    Math.max(chapter.requiredScans,4),true,undefined,
+    progressed=>{campaignProfileBeforeMastery=clone(progressed.profile);});
   const history=extra.companionResidence.masteryV22;
   assert.ok(history?.length>=1,'real deployment earns a field mastery record');
   const own=history.find(x=>x.id===id);
@@ -1580,7 +1589,9 @@ test('V22 field mastery is paid only for a living original Yautja physically ext
   assert.equal(profile.xp,mastery.companionMasteryRewardV22(own.receipts[0].score,own.receipts[0].scans));
   assert.equal(profile.damageBonus,0,'no free combat bonus on a single hunt');
   assert.equal(profile.attackCooldownMultiplier,1);
-  assert.equal(extra.profile.clanMarks,initialMarks);
+  assert.ok(campaignProfileBeforeMastery.clanMarks>initialMarks,'the completed hunt keeps its ordinary campaign reward');
+  assert.deepEqual(extra.profile,campaignProfileBeforeMastery,
+    'companion mastery adds no marks, player XP or rank beyond the mission reward');
   assert.equal(extra.profile.rankId,initialRank);
   assert.equal(residence.inspectCompanionResidence(history?extra.companionResidence:null,OWNER).status,'valid');
   assert.equal(residence.evaluateCompanionResidenceCampaign(extra.companionResidence,extra).allowed,true);
@@ -1800,4 +1811,310 @@ test('V23 training records are bound to actor, real V22 hunt receipts, station a
     'starting a drill does not grant a skill before all choices');
   assert.equal(training.cadetTrainingDoctrineV23({id:'cadet-sable',fatigue:0,
     completed:[],active:null}),null);
+});
+
+function trainingCampaignV24(id='cadet-sable',withMentor=true) {
+  let save=recruitTriad(travelled());
+  save=refit(pilot(save,id),id);
+  save=refit(save,'karhek');
+  if(withMentor)save=refit(pilot(save,'lance-fendue'),'lance-fendue');
+  return loyaltyHunt(save,id,loyaltyRules.companionLoyaltyContractV1(id).chapters[0],90,4);
+}
+function independentTrainingAllyV24(save,id) {
+  save=perform(save,{type:'begin-loyalty',id});
+  const story=loyaltyRules.companionLoyaltyContractV1(id);
+  for(const [index,chapter] of story.chapters.entries()){
+    save=loyaltyHunt(save,id,chapter);
+    const choice=chapter.choiceOptions.find(option=>option.accepted&&
+      (index===story.chapters.length-1?option.ending==='independent':option.ending!=='independent'));
+    save=perform(save,{type:'loyalty-respond',id,choiceId:choice.id});
+  }
+  assert.equal(save.companionResidence.loyalty.find(arc=>arc.id===id).status,'independent');
+  return save;
+}
+function trainingFieldArrivalV24(save,id) {
+  const arrival=qa.load('app/game/systems/planetArrival.ts');
+  return {...save,planetArrival:arrival.createPlanetArrival({
+    ownerCreatedAt:OWNER,missionId:'jungle-vey',encounterRun:save.missionProgress['jungle-vey'].attempts,
+    runId:'training-presence-field-run',hunterPresetId:save.appearance.presetId,
+    personalShipId:SHIP,insertion:{version:1,method:'ship',team:'triad',memberIds:['karhek',id]},
+  })};
+}
+function trainingRecordV24(save,id='cadet-sable') {
+  return save.companionResidence.trainingV23.find(record=>record.id===id);
+}
+function finishSparringCommandV24(save,id,tape) {
+  return {type:'finish-cadet-sparring',id,
+    startedRevision:trainingRecordV24(save,id).active.arenaV24.startedRevision,tape};
+}
+
+test('V23 training respects actual field presence and a cadet who chose independence',()=>{
+  const id='cadet-sable',ready=trainingCampaignV24(id,false);
+  const deployed=trainingFieldArrivalV24(ready,id);
+  assert.equal(presence(deployed).find(entry=>entry.id===id).location,'mission');
+  assert.equal(member(deployed,id).deployment,null,'planet arrival can precede the residence mission lease');
+  refused(deployed,{type:'begin-cadet-drill',id},'training-arena');
+  const active=perform(ready,{type:'begin-cadet-drill',id},'training-arena');
+  const stage=qa.load('app/game/systems/companionTrainingV23.ts').cadetDrillProgramV23(id).stages[0];
+  refused(trainingFieldArrivalV24(active,id),{type:'cadet-drill-choice',id,stepId:stage.id,
+    choiceId:stage.choices.find(choice=>choice.accepted).id},'training-arena');
+  const independent=independentTrainingAllyV24(ready,id);
+  assert.equal(presence(independent).find(entry=>entry.id===id).serviceAvailable,false);
+  refused(independent,{type:'begin-cadet-drill',id},'training-arena');
+});
+
+test('V23 unfinished legacy sessions can be cancelled at another real station after reserve or transfer',()=>{
+  const id='cadet-cendre',ready=trainingCampaignV24(id,false);
+  const begun=perform(ready,{type:'begin-cadet-drill',id},'training-arena');
+  const original=clone(trainingRecordV24(begun,id));
+  let reserved=perform(begun,{type:'reserve',id},'launch-airlock');
+  assert.equal(trainingRecordV24(reserved,id).active,null,'new changes release the unfinished session');
+  reserved={...reserved,companionResidence:{...reserved.companionResidence,trainingV23:[clone(original)]}};
+  assert.equal(residence.inspectCompanionResidence(reserved.companionResidence,OWNER).status,'valid',
+    'a legacy orphan remains recoverable rather than invalidating the campaign');
+  refused(reserved,{type:'cancel-cadet-drill',id},'clan-archives','personal',{observation:null});
+  const cancelled=perform(reserved,{type:'cancel-cadet-drill',id},'clan-archives');
+  assert.equal(trainingRecordV24(cancelled,id).active,null);
+  assert.equal(trainingRecordV24(cancelled,id).completed.length,0);
+  assert.equal(trainingRecordV24(cancelled,id).fatigue,0);
+  assert.equal(cancelled.profile.clanMarks,reserved.profile.clanMarks);
+  const training=qa.load('app/game/systems/companionTrainingV23.ts');
+  assert.deepEqual(clone(training.cadetTrainingProofAvailableV23(
+    cancelled.companionResidence.masteryV22.find(record=>record.id===id).receipts,
+    trainingRecordV24(cancelled,id))),original.active.proof);
+  let transferred=mandate(begun);
+  transferred=refit(transferred,id,CLAN,'clan');
+  transferred={...transferred,companionResidence:{...transferred.companionResidence,trainingV23:[clone(original)]}};
+  assert.equal(member(transferred,id).assignment.kind,'clan');
+  const clanCancelled=perform(transferred,{type:'cancel-cadet-drill',id},'archives','clan');
+  assert.equal(trainingRecordV24(clanCancelled,id).active,null,
+    'cancellation does not require returning to the former ship or buying its alcove again');
+});
+
+for(const id of ['cadet-sable','cadet-cendre'])test(`V24 ${id} earns a saved doctrine by playing the mentor exercise once`,()=>{
+  const engine=qa.load('app/game/systems/cadetSparringV24.ts');
+  const training=qa.load('app/game/systems/companionTrainingV23.ts');
+  let save=trainingCampaignV24(id);
+  const before=clone(save),previousRevision=save.companionResidence.revision;
+  const beforePresence=presence(save);
+  save=perform(save,{type:'begin-cadet-sparring',id},'training-arena');
+  const active=trainingRecordV24(save,id).active;
+  assert.equal(active.mentorId,'lance-fendue');
+  assert.deepEqual(clone(active.arenaV24),{version:1,startedRevision:previousRevision+1});
+  assert.deepEqual(active.choiceIds,[]);
+  assert.equal(training.cadetTrainingDoctrineV23(trainingRecordV24(save,id)),null);
+  for(const actorId of [id,'lance-fendue']){
+    const actor=presence(save).find(entry=>entry.id===actorId);
+    assert.equal(actor.avatarRoomId,'training-arena');
+    assert.equal(actor.avatarVisible,true);
+    assert.equal(actor.roomId,beforePresence.find(entry=>entry.id===actorId).roomId,
+      'training relocates the actor without moving or copying the installed alcove');
+  }
+  const atCircle=qa.render('app/game/CompanionQuartersScene.tsx',{
+    save,site:'personal',shipId:SHIP,roomId:'training-arena'});
+  for(const actorId of [id,'lance-fendue']){
+    assert.equal((atCircle.match(new RegExp(`data-companion-avatar="${actorId}"`,'g'))??[]).length,1);
+    const elsewhere=personal.SHIP_INTERIOR_25D_ROOM_ORDER.filter(roomId=>roomId!=='training-arena')
+      .map(roomId=>qa.render('app/game/CompanionQuartersScene.tsx',{save,site:'personal',shipId:SHIP,roomId})).join('');
+    assert.doesNotMatch(elsewhere,new RegExp(`data-companion-avatar="${actorId}"`));
+  }
+  const stage=training.cadetDrillProgramV23(id).stages[0];
+  refused(save,{type:'cadet-drill-choice',id,stepId:stage.id,
+    choiceId:stage.choices.find(choice=>choice.accepted).id},'training-arena');
+  const {tape}=cadetSparringSolutionV24(engine,id);
+  const command=finishSparringCommandV24(save,id,tape);
+  save=perform(save,command,'training-arena');
+  const record=trainingRecordV24(save,id),receipt=record.completed[0];
+  assert.equal(record.active,null);
+  assert.equal(record.completed.length,1);
+  assert.equal(record.fatigue,30);
+  assert.equal(receipt.mentorId,'lance-fendue');
+  assert.deepEqual(receipt.choiceIds,[]);
+  assert.deepEqual(clone(receipt.arenaV24),{version:1,startedRevision:active.arenaV24.startedRevision,tape:clone(tape)});
+  assert.equal(receipt.completedRevision,save.companionResidence.revision);
+  assert.equal(training.cadetTrainingDoctrineV23(record),id==='cadet-sable'?'tracking':'rear-guard');
+  assert.deepEqual(save.profile,before.profile,'a mentor exercise grants no marks, player XP or social rank');
+  assert.deepEqual(save.companionResidence.masteryV22,before.companionResidence.masteryV22,
+    'the training proof cannot pay field XP twice');
+  refused(save,command,'training-arena');
+  refused(save,{type:'begin-cadet-drill',id},'training-arena');
+  refused(save,{type:'begin-cadet-sparring',id},'training-arena');
+  const portable=saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(portable.save,portable.failure);
+  assert.deepEqual(clone(trainingRecordV24(portable.save,id)),clone(record));
+  for(const actorId of [id,'lance-fendue']){
+    const actor=presence(portable.save).find(entry=>entry.id===actorId);
+    assert.equal(actor.avatarRoomId,actor.roomId,'completion returns the single actor to its own quarter');
+  }
+  if(id==='cadet-sable'){
+    save=loyaltyHunt(portable.save,id,loyaltyRules.companionLoyaltyContractV1(id).chapters[0],90,4);
+    assert.equal(trainingRecordV24(save,id).fatigue,15);
+    save=perform(save,{type:'begin-cadet-drill',id},'training-arena');
+    for(const textStage of training.cadetDrillProgramV23(id).stages)
+      save=perform(save,{type:'cadet-drill-choice',id,stepId:textStage.id,
+        choiceId:textStage.choices.find(choice=>choice.accepted).id},'training-arena');
+    const mixed=trainingRecordV24(save,id);
+    assert.equal(mixed.completed.length,2);
+    assert.equal(mixed.completed[1].mentorId,'player');
+    assert.equal(Object.hasOwn(mixed.completed[1],'arenaV24'),false);
+    assert.equal(training.validCadetTrainingRecordV23(mixed),true,
+      'legacy player-led receipts and mentor replays coexist without rewriting old history');
+  }
+});
+
+test('V24 mentoring requires the actual available veteran, same hull and an unused cadet field proof',()=>{
+  const id='cadet-sable',ready=trainingCampaignV24(id);
+  refused(trainingCampaignV24(id,false),{type:'begin-cadet-sparring',id},'training-arena');
+  const noProof=clone(ready);delete noProof.companionResidence.masteryV22;
+  refused(noProof,{type:'begin-cadet-sparring',id},'training-arena');
+  refused(ready,{type:'begin-cadet-sparring',id},'clan-archives');
+  refused(ready,{type:'begin-cadet-sparring',id},'entrainement','clan');
+  refused(ready,{type:'begin-cadet-sparring',id},'training-arena','personal',{active:false});
+  refused(ready,{type:'begin-cadet-sparring',id},'training-arena','personal',{
+    observation:{site:'personal',roomId:'training-arena',x:20,y:20}});
+  for(const actorId of [id,'lance-fendue']){
+    refused(trainingFieldArrivalV24(ready,actorId),{type:'begin-cadet-sparring',id},'training-arena');
+    for(const availability of ['recovering','missing']){
+      const unavailable=clone(ready);
+      unavailable.expeditionRoster.members.find(entry=>entry.id===actorId).availability=availability;
+      refused(unavailable,{type:'begin-cadet-sparring',id},'training-arena');
+    }
+    const reserved=perform(ready,{type:'reserve',id:actorId},'launch-airlock');
+    refused(reserved,{type:'begin-cadet-sparring',id},'training-arena');
+    const suspended=perform(ready,{type:'suspend',id:actorId},'launch-airlock');
+    refused(suspended,{type:'begin-cadet-sparring',id},'training-arena');
+    const refitting=perform(ready,{type:'plan-refit',id:actorId,host:{kind:'personal',shipId:OTHER_SHIP}});
+    refused(refitting,{type:'begin-cadet-sparring',id},'training-arena');
+    const independent=independentTrainingAllyV24(ready,actorId);
+    refused(independent,{type:'begin-cadet-sparring',id},'training-arena');
+  }
+  let shared=refit(pilot(ready,'cadet-cendre'),'cadet-cendre');
+  shared=loyaltyHunt(shared,'cadet-cendre',loyaltyRules.companionLoyaltyContractV1('cadet-cendre').chapters[0],90,4);
+  shared=perform(shared,{type:'begin-cadet-sparring',id},'training-arena');
+  refused(shared,{type:'begin-cadet-sparring',id:'cadet-cendre'},'training-arena');
+  assert.equal(shared.companionResidence.trainingV23.filter(record=>record.active?.mentorId==='lance-fendue').length,1,
+    'one veteran cannot be present in two simultaneous exercises');
+});
+
+test('V24 completion verifies replay, session identity and live availability instead of trusting a success claim',()=>{
+  const id='cadet-sable',engine=qa.load('app/game/systems/cadetSparringV24.ts');
+  const {tape}=cadetSparringSolutionV24(engine,id);
+  const save=perform(trainingCampaignV24(id),{type:'begin-cadet-sparring',id},'training-arena');
+  const command=finishSparringCommandV24(save,id,tape);
+  refused(save,{...command,tape:[]},'training-arena');
+  refused(save,{...command,tape:[{x:0,y:0,action:false,frames:2700}]},'training-arena');
+  refused(save,{...command,tape:[{x:0,y:0,action:false,frames:Infinity}]},'training-arena');
+  refused(save,{...command,startedRevision:command.startedRevision+1},'training-arena');
+  refused(save,{...command,success:true},'training-arena');
+  refused(save,command,'clan-archives');
+  refused(save,command,'training-arena','personal',{selectedShipId:OTHER_SHIP});
+  const stale={...action(save,command),expectedRevision:save.companionResidence.revision-1};
+  assert.equal(residence.actCompanionResidence(stale,context(save,'training-arena')).accepted,false);
+  assert.equal(residence.actCompanionResidence({...action(save,command),ownerCreatedAt:'another-campaign'},
+    context(save,'training-arena')).accepted,false);
+  for(const actorId of [id,'lance-fendue']){
+    refused(trainingFieldArrivalV24(save,actorId),command,'training-arena');
+    const wounded=clone(save);
+    wounded.expeditionRoster.members.find(entry=>entry.id===actorId).availability='recovering';
+    refused(wounded,command,'training-arena');
+  }
+  assert.equal(trainingRecordV24(save,id).completed.length,0);
+  assert.equal(trainingRecordV24(save,id).fatigue,0);
+  assert.ok(trainingRecordV24(save,id).active,'failed submissions preserve the playable session');
+  const resumed=saves.parseSaveImport(saves.exportSave(save));
+  assert.ok(resumed.save,resumed.failure);
+  const completed=perform(resumed.save,command,'training-arena');
+  assert.equal(trainingRecordV24(completed,id).completed.length,1,
+    'an imported active session can still be completed with its own valid replay');
+});
+
+test('V24 reserve, suspension and refit of either participant release the session without awarding anything',()=>{
+  const id='cadet-cendre';
+  const started=perform(trainingCampaignV24(id),{type:'begin-cadet-sparring',id},'training-arena');
+  const proof=clone(trainingRecordV24(started,id).active.proof);
+  const training=qa.load('app/game/systems/companionTrainingV23.ts');
+  for(const actorId of [id,'lance-fendue'])for(const command of [
+    {type:'reserve',id:actorId},{type:'suspend',id:actorId},
+    {type:'plan-refit',id:actorId,host:{kind:'personal',shipId:OTHER_SHIP}},
+  ]){
+    const changed=perform(started,command,command.type==='plan-refit'?'clan-archives':'launch-airlock');
+    const record=trainingRecordV24(changed,id);
+    assert.equal(record.active,null,`${actorId} ${command.type} interrupts their shared exercise`);
+    assert.equal(record.fatigue,0);
+    assert.equal(record.completed.length,0);
+    assert.deepEqual(changed.profile,started.profile);
+    assert.deepEqual(clone(training.cadetTrainingProofAvailableV23(
+      changed.companionResidence.masteryV22.find(entry=>entry.id===id).receipts,record)),proof);
+  }
+});
+
+test('V24 imported receipts validate mentor, replay and revision while retaining the legacy player format',()=>{
+  const id='cadet-sable',engine=qa.load('app/game/systems/cadetSparringV24.ts');
+  const {tape}=cadetSparringSolutionV24(engine,id);
+  let save=perform(trainingCampaignV24(id),{type:'begin-cadet-sparring',id},'training-arena');
+  const active=clone(trainingRecordV24(save,id));
+  const activeState=clone(save.companionResidence);
+  for(const change of [
+    record=>{record.active.mentorId='player';},
+    record=>{record.active.arenaV24.version=2;},
+    record=>{record.active.arenaV24.startedRevision=activeState.revision+1;},
+    record=>{record.active.choiceIds=['scan-and-mark'];},
+  ]){
+    const altered=clone(active);change(altered);
+    assert.equal(residence.inspectCompanionResidence({...activeState,trainingV23:[altered]},OWNER).status,'invalid-save');
+  }
+  save=perform(save,finishSparringCommandV24(save,id,tape),'training-arena');
+  const original=clone(save.companionResidence),record=trainingRecordV24(save,id);
+  for(const change of [
+    receipt=>{receipt.mentorId='player';},
+    receipt=>{receipt.arenaV24.version=2;},
+    receipt=>{receipt.arenaV24.tape=[];},
+    receipt=>{receipt.completedRevision=receipt.arenaV24.startedRevision;},
+    receipt=>{receipt.completedRevision=original.revision+1;},
+    receipt=>{receipt.completedAt=OWNER;delete receipt.completedRevision;},
+    receipt=>{receipt.proof.runId='unearned-hunt';},
+  ]){
+    const altered=clone(record);change(altered.completed[0]);
+    assert.equal(residence.inspectCompanionResidence({...original,trainingV23:[altered]},OWNER).status,'invalid-save');
+  }
+  const duplicate=clone(record);duplicate.completed.push(clone(duplicate.completed[0]));
+  assert.equal(residence.inspectCompanionResidence({...original,trainingV23:[duplicate]},OWNER).status,'invalid-save');
+  assert.equal(residence.inspectCompanionResidence(original,OWNER).status,'valid');
+});
+
+test('V24 clan training uses the assigned veteran once even when a cadet alcove is in the training room',()=>{
+  const id='cadet-cendre',engine=qa.load('app/game/systems/cadetSparringV24.ts');
+  let save=mandate(trainingCampaignV24(id));
+  save=refit(save,id,CLAN,'clan');
+  refused(save,{type:'begin-cadet-sparring',id},'entrainement','clan');
+  save=refit(save,'lance-fendue',CLAN,'clan');
+  assert.equal(presence(save,CLAN).find(entry=>entry.id===id).roomId,'entrainement',
+    'this fixture covers a training attendee whose installed quarter shares the room');
+  save=perform(save,{type:'begin-cadet-sparring',id},'entrainement','clan');
+  assert.equal(trainingRecordV24(save,id).active.site,'clan');
+  assert.equal(trainingRecordV24(save,id).active.shipId,CLAN.shipId);
+  const html=clan.CLAN_SHIP_INTERIOR_ROOM_ORDER.map(roomId=>qa.render('app/game/CompanionQuartersScene.tsx',{
+    save,site:'clan',shipId:CLAN.shipId,roomId})).join('');
+  for(const actorId of [id,'lance-fendue']){
+    assert.equal(presence(save,CLAN).find(entry=>entry.id===actorId).avatarRoomId,'entrainement');
+    assert.equal((html.match(new RegExp(`data-companion-avatar="${actorId}"`,'g'))??[]).length,1,
+      'the exercise does not duplicate its attendee in the alcove or another room');
+    assert.equal(presence(save,PERSONAL).some(entry=>entry.id===actorId),false);
+  }
+  const unavailable=clone(save);
+  unavailable.expeditionRoster.members.find(entry=>entry.id==='lance-fendue').availability='recovering';
+  const pausedHtml=qa.render('app/game/CompanionQuartersScene.tsx',{
+    save:unavailable,site:'clan',shipId:CLAN.shipId,roomId:'entrainement'});
+  assert.doesNotMatch(pausedHtml,/data-companion-training-v24=/,
+    'a berth in the training room must not impersonate an exercise when its mentor is unavailable');
+  assert.equal((pausedHtml.match(new RegExp(`data-companion-avatar="${id}"`,'g'))??[]).length,1,
+    'the available cadet remains in its real quarter while the mentor receives care');
+  const {tape}=cadetSparringSolutionV24(engine,id);
+  const command=finishSparringCommandV24(save,id,tape);
+  refused(save,command,'training-arena');
+  const finished=perform(save,command,'entrainement','clan');
+  assert.equal(trainingRecordV24(finished,id).completed.length,1);
+  const imported=saves.parseSaveImport(saves.exportSave(finished));
+  assert.ok(imported.save,imported.failure);
+  assert.equal(trainingRecordV24(imported.save,id).completed[0].mentorId,'lance-fendue');
 });

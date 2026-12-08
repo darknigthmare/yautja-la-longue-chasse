@@ -1,10 +1,16 @@
-name: Yautja V23 Cadet Training — source-bound gameplay QA
+name: Yautja V23–V24 Cadet Training — station, mentor and movement QA
 
 on:
   pull_request:
     branches: [main]
     paths:
       - 'app/game/systems/companionTrainingV23.ts'
+      - 'app/game/systems/companionMasteryV22.ts'
+      - 'app/game/systems/cadetSparringV24.ts'
+      - 'app/game/systems/ownershipRegistryV1.ts'
+      - 'app/game/systems/mobility/chassisV21.ts'
+      - 'app/game/CadetSparringArenaV24.*'
+      - 'app/game/CompanionQuartersScene.*'
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/systems/huntInsertion.ts'
       - 'app/game/systems/acquisitionProgressionV1.ts'
@@ -13,11 +19,23 @@ on:
       - 'app/game/GameClient.tsx'
       - 'tests/companion-residence.test.mjs'
       - 'tests/hunt-insertion.test.mjs'
+      - 'tests/cadet-sparring-v24.test.mjs'
+      - 'tests/helpers/cadet-sparring-v24.mjs'
+      - 'tests/acquisition-progression-v1.test.mjs'
+      - 'tests/ownership-workshops-v1.test.mjs'
+      - 'tests/mobility-multi-chassis-v21.test.mjs'
+      - 'tests/mobility-derelict-clan-v23.test.mjs'
       - '.github/workflows/yautja-cadet-training-v23.yml'
   push:
     branches: [docs/ownership-customization-alignment-20261207]
     paths:
       - 'app/game/systems/companionTrainingV23.ts'
+      - 'app/game/systems/companionMasteryV22.ts'
+      - 'app/game/systems/cadetSparringV24.ts'
+      - 'app/game/systems/ownershipRegistryV1.ts'
+      - 'app/game/systems/mobility/chassisV21.ts'
+      - 'app/game/CadetSparringArenaV24.*'
+      - 'app/game/CompanionQuartersScene.*'
       - 'app/game/systems/companionResidence.ts'
       - 'app/game/systems/huntInsertion.ts'
       - 'app/game/systems/acquisitionProgressionV1.ts'
@@ -26,6 +44,12 @@ on:
       - 'app/game/GameClient.tsx'
       - 'tests/companion-residence.test.mjs'
       - 'tests/hunt-insertion.test.mjs'
+      - 'tests/cadet-sparring-v24.test.mjs'
+      - 'tests/helpers/cadet-sparring-v24.mjs'
+      - 'tests/acquisition-progression-v1.test.mjs'
+      - 'tests/ownership-workshops-v1.test.mjs'
+      - 'tests/mobility-multi-chassis-v21.test.mjs'
+      - 'tests/mobility-derelict-clan-v23.test.mjs'
       - '.github/workflows/yautja-cadet-training-v23.yml'
   workflow_dispatch:
 
@@ -88,15 +112,27 @@ jobs:
           tests/companion-residence.test.mjs
           tests/hunt-insertion.test.mjs
           tests/acquisition-progression-v1.test.mjs
+          tests/cadet-sparring-v24.test.mjs
+          tests/ownership-workshops-v1.test.mjs
+          tests/mobility-multi-chassis-v21.test.mjs
+          tests/mobility-derelict-clan-v23.test.mjs
       - name: Generate project types
         run: node node_modules/next/dist/bin/next typegen
       - name: Typecheck all game modules
         run: npm run typecheck
-      - name: Lint V23 drills and owning reducer
+      - name: Lint station, mentor, moving arena and owning reducer
         run: >-
           node node_modules/eslint/bin/eslint.js --max-warnings=0
           app/game/systems/companionTrainingV23.ts
+          app/game/systems/companionMasteryV22.ts
+          app/game/systems/cadetSparringV24.ts
+          app/game/systems/ownershipRegistryV1.ts
+          app/game/systems/mobility/chassisV21.ts
           app/game/systems/companionResidence.ts
           app/game/systems/huntInsertion.ts
           app/game/systems/acquisitionProgressionV1.ts
           app/game/CompanionResidencePanel.tsx
+          app/game/CompanionQuartersScene.tsx
+          app/game/CadetSparringArenaV24.tsx
+          tests/cadet-sparring-v24.test.mjs
+          tests/helpers/cadet-sparring-v24.mjs

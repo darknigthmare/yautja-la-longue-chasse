@@ -1,11 +1,13 @@
 import type { MissionId } from "../types";
 import { isAcolyteCandidateV1, type AcolyteCandidateIdV1 } from "./acolyteProfilesV1";
 import { validCompanionMasteryReceiptV22, type CompanionMasteryReceiptV22 } from "./companionMasteryV22";
+import { replayCadetSparringV24, validCadetSparringTapeV24,
+  type CadetSparringFrameV24 } from "./cadetSparringV24";
 
 /**
  * V23 — ACTUAL workshop station and authoring bridge for the TWO original cadets.
- * These are interactive tactical drills at the existing physical training room,
- * not fabricated animation sprites, standalone sparring maps or social promotions.
+ * V23 station decisions and V24 moving exercises share the same field receipts
+ * and doctrine. Neither path grants social promotions or a second XP payout.
  * A completed original-Yautja field extraction funds ONE drill, never a Marks
  * purchase or a duplicated XP payout.
  */
@@ -115,15 +117,21 @@ export interface CadetDrillProofV23 {
 export interface CadetDrillReceiptV23 {
   proof: CadetDrillProofV23;
   choiceIds: string[];
-  mentorId: "player";
+  mentorId: "player" | "lance-fendue";
   completedRevision: number;
+  /** Added only by a successful replay of the V24 movement exercise. */
+  arenaV24?: CadetSparringLeaseV24 & { tape: CadetSparringFrameV24[] };
 }
+export interface CadetSparringLeaseV24 { version: 1; startedRevision: number }
 export interface CadetDrillSessionV23 {
   proof: CadetDrillProofV23;
   site: "personal" | "clan";
   shipId: string;
   choiceIds: string[];
-  mentorId: "player";
+  mentorId: "player" | "lance-fendue";
+  /** The station reservation survives reload. An unfinished movement attempt
+   * restarts from the entrance; it never becomes a completion on reload. */
+  arenaV24?: CadetSparringLeaseV24;
 }
 export interface CadetTrainingRecordV23 {
   id: AcolyteCandidateIdV1;
@@ -169,6 +177,23 @@ function acceptedChoices(program: CadetDrillProgramV23, choices: readonly string
     !!program.stages[index]?.choices.find(item => item.id === choice && item.accepted));
 }
 
+const validArenaLeaseV24 = (raw: Record<string, unknown>) =>
+  raw.version === 1 && safeCount(raw.startedRevision) && Number(raw.startedRevision) > 0;
+// Residence inspection is also used by scene rendering. Cache only successful,
+// content-addressed replays, bounded to the maximum two cadet dossiers. A mutable
+// object reference is deliberately never sufficient to reuse a validation.
+const verifiedSparringV24 = new Set<string>();
+function verifiedTapeV24(id: AcolyteCandidateIdV1, tape: unknown): boolean {
+  if (!validCadetSparringTapeV24(tape)) return false;
+  const key = id + ':' + JSON.stringify(tape);
+  if (verifiedSparringV24.has(key)) return true;
+  if (replayCadetSparringV24(id, tape)?.status !== 'success') return false;
+  if (verifiedSparringV24.size >= CADET_DRILL_V23_LIMIT * 2)
+    verifiedSparringV24.delete(verifiedSparringV24.values().next().value!);
+  verifiedSparringV24.add(key);
+  return true;
+}
+
 export function validCadetTrainingRecordV23(raw: unknown): raw is CadetTrainingRecordV23 {
   if (!plain(raw) || !exact(raw, ["id", "completed", "active", "fatigue"]) ||
       !isCadetDrillV23(raw.id) || !Array.isArray(raw.completed) ||
@@ -177,24 +202,39 @@ export function validCadetTrainingRecordV23(raw: unknown): raw is CadetTrainingR
   const program = cadetDrillProgramV23(raw.id)!;
   const used = new Set<string>();
   for (const receipt of raw.completed) {
-    if (!plain(receipt) || !exact(receipt, ["proof", "choiceIds", "mentorId", "completedAt"]) ||
-        !validProof(receipt.proof) || receipt.mentorId !== "player" ||
+    if (!plain(receipt)) return false;
+    const arena = Object.hasOwn(receipt, 'arenaV24');
+    if (!exact(receipt, ["proof", "choiceIds", "mentorId", "completedRevision", ...(arena ? ['arenaV24'] : [])]) ||
+        !validProof(receipt.proof) ||
         !safeCount(receipt.completedRevision) || Number(receipt.completedRevision) < 1 ||
-        !Array.isArray(receipt.choiceIds) || receipt.choiceIds.length !== program.stages.length ||
-        !receipt.choiceIds.every(safeText) || !acceptedChoices(program, receipt.choiceIds))
+        !Array.isArray(receipt.choiceIds))
       return false;
+    if (arena) {
+      if (receipt.mentorId !== 'lance-fendue' || receipt.choiceIds.length !== 0 ||
+          !plain(receipt.arenaV24) || !exact(receipt.arenaV24, ['version', 'startedRevision', 'tape']) ||
+          !validArenaLeaseV24(receipt.arenaV24) ||
+          Number(receipt.arenaV24.startedRevision) >= Number(receipt.completedRevision) ||
+          !verifiedTapeV24(raw.id, receipt.arenaV24.tape)) return false;
+    } else if (receipt.mentorId !== 'player' || receipt.choiceIds.length !== program.stages.length ||
+        !receipt.choiceIds.every(safeText) || !acceptedChoices(program, receipt.choiceIds)) return false;
     const key = receipt.proof.missionId + ":" + receipt.proof.encounterRun;
     if (used.has(key)) return false;
     used.add(key);
   }
   if (raw.active !== null) {
     const active = raw.active;
-    if (!plain(active) || !exact(active, ["proof", "site", "shipId", "choiceIds", "mentorId"]) ||
+    if (!plain(active)) return false;
+    const arena = Object.hasOwn(active, 'arenaV24');
+    if (!exact(active, ["proof", "site", "shipId", "choiceIds", "mentorId", ...(arena ? ['arenaV24'] : [])]) ||
         !validProof(active.proof) || !["personal", "clan"].includes(String(active.site)) ||
-        !safeText(active.shipId) || active.mentorId !== "player" ||
-        !Array.isArray(active.choiceIds) || active.choiceIds.length >= program.stages.length ||
-        !active.choiceIds.every(safeText) || !acceptedChoices(program, active.choiceIds) ||
+        !safeText(active.shipId) || !Array.isArray(active.choiceIds) ||
         used.has(active.proof.missionId + ":" + active.proof.encounterRun)) return false;
+    if (arena) {
+      if (active.mentorId !== 'lance-fendue' || active.choiceIds.length !== 0 ||
+          !plain(active.arenaV24) || !exact(active.arenaV24, ['version', 'startedRevision']) ||
+          !validArenaLeaseV24(active.arenaV24)) return false;
+    } else if (active.mentorId !== 'player' || active.choiceIds.length >= program.stages.length ||
+        !active.choiceIds.every(safeText) || !acceptedChoices(program, active.choiceIds)) return false;
   }
   return true;
 }

@@ -2,6 +2,8 @@
 
 **Statut au 8 décembre 2026 :** code de la vertical slice sur la branche de développement PR #269, non fusionné, sans publication Vercel validée. Les vrais sprites, animations de duel et cartes individuelles nouvelles ne sont pas déclarés livrés.
 
+**Suite V24 :** [mentorat avec Lance-Fendue et arène mobile](acolytes-mentorat-arene-v24.md). Cette suite corrige le validateur `completedRevision`, préserve les anciens reçus du joueur et ajoute une autre manière de gagner la même doctrine avec une preuve de chasse unique.
+
 ## 1. Place dans le système de progression
 
 - **V21 :** apparence indépendante, dreads, couleurs et combinaison par recrue, uniquement cosmétique.
@@ -39,7 +41,7 @@ La règle de provenance est la suivante : accord de recrutement réel → quarti
 
 Les salles réelles sont training-arena du vaisseau personnel et entrainement du Clan Ship. La station de service vérifie la proximité du joueur dans la scène réelle, le site actuel, le bon ID de coque et le contrat du cadet. La coque doit appartenir à la campagne, et un Clan Ship doit être autorisé.
 
-Le cadet doit être recruté, vivant, disponible, affecté à cette coque, installé dans une alcôve, hors déploiement et hors refit. Le joueur agit comme mentor Blooded actif dans cette première tranche. La formation avec Lance-Fendue ou un Elder physiquement présent est à ajouter en V24 avec leurs propres droits et préférences.
+Le cadet doit être recruté, vivant, disponible, affecté à cette coque, installé dans une alcôve, hors déploiement et hors refit. Son choix d’indépendance empêche une nouvelle séance. Le joueur guide les situations textuelles V23. Lance-Fendue peut désormais encadrer les exercices mobiles V24 ; les autres vétérans et les Elders restent à développer avec leurs propres droits et préférences.
 
 Le joueur peut commencer un exercice seulement si un reçu V22 d'une **nouvelle extraction réellement accomplie par ce cadet** n'a pas déjà servi. Une séance sauvegarde preuve, vaisseau, site et décisions de trois étapes. Un choix incohérent renvoie une explication sans récompense ; un choix correct fait avancer l'étape et la révision atomique du registre. L'annulation laisse la preuve inutilisée. Le dernier choix valide le reçu V23 avec la révision de résidence comme preuve de commit, et non une date client inventée.
 
@@ -73,9 +75,9 @@ Le cadrage de jeu reste Yautja : un rôle d'apprentissage ne peut confisquer un 
 
 ## 8. Chantiers V24 et ultérieurs explicitement non livrés
 
-**Mentorat réel :** Lance-Fendue, vétérans, Elders et spécialistes du Clan Ship comme mentors physiques ; vérifier leur propre contrat, présence, disponibilité, culture, honneur, désaccord, fatigue et autorité, sans Elder acheté.
+**Mentorat réel :** Lance-Fendue est raccordé dans la [suite V24](acolytes-mentorat-arene-v24.md). Les autres vétérans, Elders et spécialistes, leurs préférences et leur fatigue propre restent à produire, avec consentement et autorité propres.
 
-**Entraînement jouable en mouvement :** mini-arène 2D et éléments animés, cibles d'entraînement non vivantes, ripostes, détection de distance réelle, gestes, timing, QTE et simulation de porte/sas, puis bilan d'erreurs sans pénalité arbitraire.
+**Entraînement jouable en mouvement :** la suite V24 ajoute deux parcours de simulation avec déplacement, obstacles, portée, visibilité, parades et évacuation. Les duels libres, nouvelles poses de combat et variantes d’arènes restent à produire. Les réussites reposent sur la simulation, et non sur les trois choix V23.
 
 **Attaques signatures :** tracer des empreintes réellement présentes, poser des marqueurs de sûreté, interception de coup et formation en couloir avec consommation de ressources, cooldown et collisions ; ne pas se contenter d'un nouveau bonus numérique.
 

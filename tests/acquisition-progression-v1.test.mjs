@@ -170,11 +170,23 @@ test('all eight families have complete stat blueprints without overwriting runti
     assert.equal(unique.size, targets.length, kind);
     assert.ok(targets.length >= 20, kind + ' has a comprehensive field checklist');
     for (const row of rows.filter(item=>item.kind===kind)) {
+      const design = api.catalogue.CLAN_SHIP_CLASS_DESIGNS_V1.find(item=>item.id===row.id);
+      const proposedRole = kind==='personal-ship' ? api.ships.shipForId(row.sourceId).role
+        : kind==='clan-ship' ? design?.role ?? 'mothership' : null;
+      const balanceIds = ['hull','shield','weapons','speed','maneuver','cargo','sensors','range'];
+      const explicitTargets = design ? {crewCapacity:design.crewTarget,hangarBerths:design.hangarTarget,rooms:design.roomsTarget} : {};
       for (const field of targets) {
         const value = row.stats.find(s=>s.id===field.id);
         assert.ok(value, kind + ':' + row.id + ':' + field.id);
-        if (!value || value.evidence==='design-only') {
-          assert.equal(value?.value, null, 'a target must not silently become a stat');
+        if (value.evidence==='design-only') {
+          const index = balanceIds.indexOf(field.id);
+          const expected = proposedRole && index>=0 ? api.catalogue.SHIP_ROLE_BALANCE_V1[proposedRole][index]
+            : explicitTargets[field.id] ?? null;
+          assert.equal(value.value, expected, 'only authored design targets may be populated: '+row.id+':'+field.id);
+          if (expected!==null) {
+            assert.equal(row.owned,false,'a proposed stat never grants its hull');
+            assert.match(value.unit,/proposition|proposée|cible/,'a populated target is labelled as a proposal');
+          }
         }
       }
       assert.equal(new Set(row.stats.map(s=>s.id)).size,row.stats.length,'duplicate stat id '+row.id);
