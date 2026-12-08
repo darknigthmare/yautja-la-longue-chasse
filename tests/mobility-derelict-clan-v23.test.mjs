@@ -106,7 +106,7 @@ test('150kg full ordinary transport must be physically loaded and unloaded by th
  const step=course.stepMobilityCourse(initial,INPUT,V.carrierModelId,cat.emptyMobilityLevels(),V.route);
  assert.equal(step.tick,1);assert.equal(step.cargoKg,0);assert.equal(step.cargoDelivered,false);
  const atWreck={...course.createMobilityCourse(),x:route.cargo.x,y:route.cargo.y,
-   checkpoint:2,tick:700,npcTicks:[0,0]};
+   heading:-Math.PI/2,checkpoint:2,tick:700,npcTicks:[0,0]};
  assert.equal(course.validMobilityCourse(atWreck,V.route),true);
  const loaded=course.stepMobilityCourse(atWreck,
    {throttle:0,steer:0,brake:true,boost:false,interact:true},
