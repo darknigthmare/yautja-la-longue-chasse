@@ -59,7 +59,7 @@ export default function TemporalDepartureDialogV1({
         Ce sont des seuils de campagne proposés, non un changement de leur histoire officielle.
       </p>
       {!!warning.companions.length && <div data-temporal-lost-companions>
-        <h3>Compagnons qui vont quitter l'escouade ({warning.companions.length})</h3>
+        <h3>Compagnons qui vont quitter l’escouade ({warning.companions.length})</h3>
         <ul>{warning.companions.map(person=><li key={person.id} data-temporal-lost-id={person.id}>
           <strong>{person.name}</strong> — {person.film} ({person.fateYear}).
           {person.expeditionLost?" Retiré de ta triade.":""}
@@ -83,13 +83,13 @@ export default function TemporalDepartureDialogV1({
       {!!warning.contacts.length && <div data-temporal-expiring-contacts>
         <h3>Reconnaissances non terminées ({warning.contacts.length})</h3>
         <ul>{warning.contacts.map(person=><li key={person.id} data-temporal-expiring-id={person.id}>
-          <strong>{person.name}</strong> — l'appel personnel inachevé expirera lors de son départ pour {person.film}.
+          <strong>{person.name}</strong> — l’appel personnel inachevé expirera lors de son départ pour {person.film}.
           Les autres contacts ne seront pas bloqués.
         </li>)}</ul>
       </div>}
       <p>Leurs anciens rapports, les décisions de loyauté et leurs identités seront conservés.
         Leurs masques, armes, équipements et véhicules ne deviennent pas ta propriété.
-        Après l'événement historique, de nouveaux porteurs de mémoire originaux pourront être rencontrés sous conditions.</p>
+        Après l’événement historique, de nouveaux porteurs de mémoire originaux pourront être rencontrés sous conditions.</p>
       <p style={{color:"#f3cd88"}}><strong>Attention :</strong> tu peux encore terminer leurs missions personnelles
         et préparer leurs adieux avant de poursuivre. Cette confirmation ne se réutilisera pas
         pour une autre sauvegarde, une autre liste de compagnons ou un autre voyage.</p>
