@@ -332,10 +332,12 @@ test('future-version and unreadable companion registers block a film threshold b
 
 test('all five historical film characters have three farewell choices and zero implied ownership',()=>{
  const scripts=farewells.HISTORICAL_FAREWELL_SCRIPTS_V1;
- assert.equal(scripts.length,5);
- assert.equal(new Set(scripts.map(item=>item.id)).size,5);
+ assert.equal(scripts.length,12);
+ assert.equal(new Set(scripts.map(item=>item.id)).size,12);
+ const added=qa.load('app/game/systems/additionalCanonicalHeroesV20.ts');
  const dates={ 'pred-jungle-pre1987':1987,'pred2-city-pre1997':1997,
-   'avp-scar-pre2004':2004,'avp-celtic-pre2004':2004,'avp-chopper-pre2004':2004};
+   'avp-scar-pre2004':2004,'avp-celtic-pre2004':2004,'avp-chopper-pre2004':2004,
+   ...Object.fromEntries(added.ADDITIONAL_HISTORICAL_FILM_FATES_V20.map(x=>[x.id,x.fateYear])) };
  for(const script of scripts) {
    assert.equal(script.fateYear,dates[script.id]);
    assert.equal(script.steps.length,3);
