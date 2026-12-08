@@ -2,6 +2,7 @@
 import { HUNTER_OFFICIAL_SLOTS_V181, HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181, type HunterOfficialVariantV181 } from "./hunterOfficialVariantsV181";
 import { HUNTER_OFFICIAL_PART_ART_STUDIES_V215 } from "./hunterOfficialPartArtV215";
 import { hunterOfficialModularPartV250 } from "./hunterOfficialModularPartsV250";
+import { hunterOfficialArsenalLinksV251 } from "./hunterOfficialArsenalLinksV251";
 import type { HunterOfficialSlotV181 } from "./types";
 
 export interface HunterCustomizationCoverageV249 {
@@ -10,6 +11,8 @@ export interface HunterCustomizationCoverageV249 {
   readonly runtimeModuleCount: number;
   /** Source references with exact live modular links; a multi-part kit counts once. */
   readonly modularReferenceCount: number;
+  /** Exact source-to-model links with main art in the produced arsenal. */
+  readonly arsenalReferenceCount: number;
   readonly tintStudyCount: number;
   readonly materialStudyCount: number;
   readonly referenceOnlyCount: number;
@@ -25,19 +28,22 @@ export function hunterCustomizationCoverageV249(
   const entries = [...new Map(catalogue.map(entry => [entry.id, entry])).values()];
   const studies = new Set(studyReferenceIds);
   const modular = new Set(entries.filter(entry => hunterOfficialModularPartV250(entry.id)).map(entry => entry.id));
+  const arsenal = new Set(entries.filter(entry => !modular.has(entry.id) && hunterOfficialArsenalLinksV251(entry.id).length).map(entry => entry.id));
+  const unlinked = (id: string) => !modular.has(id) && !arsenal.has(id);
   return HUNTER_OFFICIAL_SLOTS_V181.map(slot => {
     const parts = entries.filter(entry => entry.slot === slot);
     return {
       slot,
       referenceCount: parts.length,
-      runtimeModuleCount: parts.filter(entry => !modular.has(entry.id) && entry.integration === "reuse-module").length,
+      runtimeModuleCount: parts.filter(entry => unlinked(entry.id) && entry.integration === "reuse-module").length,
       modularReferenceCount: parts.filter(entry => modular.has(entry.id)).length,
-      tintStudyCount: parts.filter(entry => !modular.has(entry.id) && entry.integration === "teinte-interpretee").length,
-      materialStudyCount: parts.filter(entry => !modular.has(entry.id) && entry.integration === "etude-materiau-local").length,
-      referenceOnlyCount: parts.filter(entry => !modular.has(entry.id) && entry.integration === "reference-a-illustrer").length,
-      producedStudyCount: parts.filter(entry => studies.has(entry.id)).length,
+      arsenalReferenceCount: parts.filter(entry => arsenal.has(entry.id)).length,
+      tintStudyCount: parts.filter(entry => unlinked(entry.id) && entry.integration === "teinte-interpretee").length,
+      materialStudyCount: parts.filter(entry => unlinked(entry.id) && entry.integration === "etude-materiau-local").length,
+      referenceOnlyCount: parts.filter(entry => unlinked(entry.id) && entry.integration === "reference-a-illustrer").length,
+      producedStudyCount: parts.filter(entry => unlinked(entry.id) && studies.has(entry.id)).length,
       missingArtCount: parts.filter(entry => entry.integration === "reference-a-illustrer"
-        && !modular.has(entry.id) && !studies.has(entry.id)).length,
+        && unlinked(entry.id) && !studies.has(entry.id)).length,
     };
   });
 }

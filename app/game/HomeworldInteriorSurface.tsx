@@ -69,11 +69,11 @@ export default function HomeworldInteriorSurface({ room, activePointId, trophies
         x={panel.localPaintPivot.x} y={panel.localPaintPivot.y} depth={0} />)}
     </div>)}
     <HomeworldInteriorPartitionsV72 room={room}/>
-    <HomeworldCntlipHostsV77 room={room}/>
+    <HomeworldCntlipHostsV77 room={room} seconds={seconds} reducedMotion={reducedMotion}/>
     {(room.monumentInhabitantsV81??[]).map(npc => <div key={npc.id} data-homeworld-monument-inhabitant-v81={npc.id}
       data-native-role={npc.role} data-interactive="false" data-native-animation-status={npc.motion} title={npc.label}
       style={{position:'absolute',left:npc.x,top:npc.y*HOMEWORLD_GEOMETRY_V64.depthScale,zIndex:Math.round(npc.y)+2,pointerEvents:'none'}}>
-      <HomeworldCivilianV72 npcId={npc.id} role={npc.role} facing={npc.facing} height={100}/>
+      <HomeworldCivilianV72 seconds={seconds} reducedMotion={reducedMotion} npcId={npc.id} role={npc.role} facing={npc.facing} height={100}/>
     </div>)}
     {(room.furniture??[]).map(item=><HomeworldFurnitureV72 key={item.id} {...item} actor={actorPosition}/>)}
     {(room.orientedDecorV76??[]).map(item=><HomeworldInteriorDecorV76 key={item.id} item={item} actor={actorPosition}/>)}

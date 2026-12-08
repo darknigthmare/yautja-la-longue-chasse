@@ -523,7 +523,7 @@ test('Silex and Rhazor earn separate agreements, habitats and unique field ident
   const rosterAction = (save, action, hull) => houndKennel.applyKennelActionV147(save, action, 'CITY-28',
     houndKennel.residentKennelAdmissionsV147(save, hull));
   let save = travelled();
-  assert.equal(houndKennel.kennelCandidatesV147(save.houndsV147).length, 11);
+  assert.equal(houndKennel.kennelCandidatesV147(save.houndsV147).length, houndKennel.HOUND_CATALOGUE_V147.length);
   assert.equal(rosterAction(save, actionFor('silex'), SHIP).reason, 'silex-campaign-required');
   assert.equal(rosterAction(save, actionFor('rhazor'), SHIP).reason, 'rhazor-campaign-required');
 

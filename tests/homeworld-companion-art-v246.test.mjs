@@ -74,3 +74,40 @@ test('V246 : new departure snapshots preserve the hound catalogue identity witho
   assert.equal(current[0].catalogueId, 'user-preddog-2018');
   assert.equal(current[0].id, old[0].id, 'saved individual identity is not replaced by the catalogue ID');
 });
+
+test('V251 : a legacy individual recovers only its own known campaign drawing, without rewriting the replay actor', () => {
+  const companion = { id: 'legacy-hound-251' }, before = structuredClone(companion);
+  const campaign = [{ id: 'other-animal', catalogueId: 'user-preddog-2018' },
+    { id: companion.id, catalogueId: 'tracker-hound-2010' }];
+  const identity = A.traversalHoundIdentityV251(companion, campaign);
+  assert.equal(identity.catalogueId, 'tracker-hound-2010');
+  assert.deepEqual(companion, before);
+  assert.equal(A.traversalHoundFrameV246(identity, pose).clip, 'stride-a');
+  for (const invalid of [[], campaign.slice(0, 1), [{ id: companion.id, catalogueId: 'unknown-asset' }],
+    [{ id: companion.id, catalogueId: 'tracker-hound-2010' }, { id: companion.id, catalogueId: 'user-preddog-2018' }]])
+    assert.equal(A.traversalHoundIdentityV251(companion, invalid), companion);
+  const recorded = { id: companion.id, catalogueId: 'original-companion-01' };
+  assert.equal(A.traversalHoundIdentityV251(recorded, campaign), recorded, 'an explicit recorded identity always wins');
+});
+
+test('V251 : Tracker 2010 is actually available through the existing kennel and keeps its animated source identity', () => {
+  const save = S.defaultSave('2026-12-08T16:00:00.000Z');
+  const candidate = K.kennelCandidatesV147(save.houndsV147).find(entry => entry.id === 'tracker-hound-2010');
+  assert.ok(candidate); assert.equal(candidate.status, 'available');
+  assert.equal(candidate.imagePath, source.assets.find(asset => asset.id === 'tracker-hound-2010-idle-right').src);
+  assert.equal(H.houndAptitudeV147(candidate.id), 'tracker');
+  const action = { type: 'recruit', catalogueId: candidate.id, name: 'Sillage' };
+  assert.equal(K.applyKennelActionV147(save, action, H.HOUND_KENNEL_LOCATION_V147).reason, 'insufficient-clan-marks');
+  save.profile.clanMarks = K.HOUND_KENNEL_ADOPTION_PRICE_V147;
+  const adopted = K.applyKennelActionV147(save, action, H.HOUND_KENNEL_LOCATION_V147);
+  assert.equal(adopted.ok, true); assert.equal(adopted.clanMarks, 0);
+  const campaign = { ...save, houndsV147: adopted.houndsV147, profile: { ...save.profile, clanMarks: adopted.clanMarks } };
+  const reloaded = S.parseSaveImport(JSON.stringify(campaign));
+  assert.equal(reloaded.failure, null);
+  assert.equal(reloaded.save.houndsV147.hounds[0].catalogueId, candidate.id);
+  const departure = C.traversalCompanionsV236(reloaded.save, true)[0];
+  assert.equal(departure.catalogueId, candidate.id);
+  assert.equal(A.traversalHoundFrameV246(departure, pose).clip, 'stride-a');
+  assert.equal(A.traversalHoundFrameV246(departure, { ...pose, distance: 35 }).clip, 'stride-b');
+  assert.equal(K.applyKennelActionV147(reloaded.save, action, H.HOUND_KENNEL_LOCATION_V147).reason, 'already-recruited');
+});

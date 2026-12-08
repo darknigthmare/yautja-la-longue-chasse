@@ -86,6 +86,7 @@ import HunterOfficialAssemblyPickerV183 from "./HunterOfficialAssemblyPickerV183
 import { applyHunterOfficialAssemblyV183, officialAssemblyByIdV183 } from "./hunterOfficialAssembliesV183";
 import { applyHunterOfficialVariantV181, officialMaterialAvailableV181, officialVariantByIdV181 } from "./hunterOfficialVariantsV181";
 import { hunterOfficialModularPartV250 } from "./hunterOfficialModularPartsV250";
+import { hunterOfficialNativeBodyTargetV251 } from "./hunterOfficialNativeSelectionV251";
 import HunterChromaticForgeV113 from "./HunterChromaticForgeV113";
 import HunterLookBasics from "./HunterLookBasics";
 import { progressFromSaveV196 } from "./hunterAssembliesV188";
@@ -7076,12 +7077,17 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             <HunterOfficialVariantArchiveV181
               appearance={save.appearance}
               disabled={settingsOpen || campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue}
-              onApply={variantId => {
+              onApply={(variantId, arsenalModelId) => {
                 const variant = officialVariantByIdV181(variantId);
                 if (!variant) return;
                 const modularPart = hunterOfficialModularPartV250(variantId);
-                const confirmation = modularPart
+                const nativeTarget = hunterOfficialNativeBodyTargetV251(saveRef.current.appearance, variant);
+                const confirmation = arsenalModelId
+                  ? "Modèle d’arsenal choisi. Il sera visible quand sa famille sera portée ; inventaire et emport conservés."
+                  : modularPart
                   ? "Pièce modulaire appliquée. Adaptation à valider, non certifiée 1:1."
+                  : nativeTarget
+                  ? `Pièce appliquée au corps natif « ${nativeTarget.label} ». Couleurs, modèles d’arsenal et emport conservés.`
                   : variant.integration === "reference-a-illustrer"
                   ? "Référence enregistrée dans la tenue : sprite officiel non intégré."
                   : variant.integration === "etude-materiau-local"
@@ -7093,7 +7099,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     : "Module graphique existant sélectionné ; vérification 1:1 encore requise.";
                 const applied = commitCustomizationV146(current => ({
                   ...current,
-                  appearance: applyHunterOfficialVariantV181(current.appearance, variantId),
+                  appearance: applyHunterOfficialVariantV181(current.appearance, variantId, arsenalModelId),
                 }), confirmation);
                 if (!applied) return;
                 setSelectedCatalogueEntryId(null);

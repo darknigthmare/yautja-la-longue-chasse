@@ -52,6 +52,7 @@ fixture.variants[0].mountStudy = { name: "Monture de référence", src: "/assets
 const bundle = await build({
   stdin: { contents: `
     export * from "./app/game/userHunterVariants.ts";
+    export * from "./app/game/userHunterPartCanvasV251.ts";
     export * from "./app/game/hunterRig.ts";
     export * from "./app/game/producedArsenal.ts";
     export { hunterWristbladeRegistrationMatrix } from "./app/game/hunterVisuals.ts";

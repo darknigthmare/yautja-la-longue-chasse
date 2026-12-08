@@ -8,7 +8,7 @@ import { hunterNativeArmorAsset } from './hunterNativeOutfits';
 import { hunterNativeAccessoryAsset, type HunterNativeAccessoryKey } from './hunterNativeAccessories';
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from './hunterPaletteFiltersV114';
 import { solveHunterDreadsV63, solveHunterSideDreadsV145 } from './hunterDreadsV63';
-import { retargetUserHunterRigFrame, userHunterVariantLayers } from './userHunterVariants';
+import { retargetUserHunterRigFrame, userHunterVariantLayers, type UserHunterSlot } from './userHunterVariants';
 import { mountedGripHandSelections, nativeMountedGripHand } from './mountedGripHands';
 import { hunterMountedBoneVisible, type HunterMountedLayerVisibility } from './hunterMountedPose';
 import { mountedHunterCarryLayers } from './hunterMountedCarry';
@@ -25,6 +25,7 @@ import { markColorV146, markLayerV146, markStrokesV146 } from './hunterMarksArtV
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, gauntletRigSpriteV139 } from './systems/gauntletRigSpritesV139';
 import { hunterWorldMorphologyV1 } from './hunterWorldMorphologyV1';
 import { userHunterPartChromaticsV250 } from './userHunterPartChromaticsV250';
+import { paintedUserHunterPartV251 } from './userHunterPartCanvasV251';
 import type { HunterMarkIdV146 } from './systems/hunterCustomizationV146';
 import type { ArmorId, GearId, HunterAppearance, WeaponId } from './types';
 
@@ -37,6 +38,7 @@ export interface TraversalAvatarLayerV246 {
   placement?: HunterLayerPlacement; filter?: string; channel?: ChromaticChannelV113;
   piece?: HunterPieceIdV146 | null; decal?: YautjaDecalZoneV133; alpha?: number;
   clip?: readonly (readonly [number, number, number, number])[]; skinPattern?: boolean;
+  userPartSlot?: UserHunterSlot;
   /** Full rig-frame silhouette, used to wrap the front of a plate onto its limb. */
   maskSrc?: string;
 }
@@ -62,7 +64,8 @@ export function traversalAvatarLayersV246(visual: TraversalPlayerVisualV246, inp
       if (grips.some(grip => grip.hidesAnatomy && grip.bone === layer.part.bone && layer.part.slot.startsWith('hand-'))) continue;
       const grip = grips.find(grip => grip.asset.sourcePartId === layer.part.id)?.asset;
       layers.push({ id: layer.part.id, src: grip?.src ?? layer.part.src, placement: grip?.placement ?? layer.part.placement,
-        bone: layer.part.bone, matrix: layer.matrix, z: layer.part.z, ...userHunterPartChromaticsV250(layer.part.slot, a) });
+        bone: layer.part.bone, matrix: layer.matrix, z: layer.part.z, userPartSlot: layer.part.slot,
+        ...userHunterPartChromaticsV250(layer.part.slot, a) });
     }
   } else {
     const dreads = hunterDreadPath(a.dreadStyleId);
@@ -224,10 +227,12 @@ export function drawTraversalAvatarV246(g: CanvasRenderingContext2D, visual: Tra
     const chromatics = layer.channel === 'biomask' ? maskChromaticsForAppearanceV131(a)
       : layer.piece ? chromaticsForPieceV146(a, layer.piece) : a.chromaticsV113;
     const colors = layer.channel === 'biomask' ? biomaskZoneColorsV148(a, chromatics?.maskHex ?? null) : pieceZoneColorsV148(a, layer.piece);
-    const zones = layer.channel !== 'biomask' ? pieceCanvasSourceV148(image, colors, layer.placement, layer.filter) : null;
-    const painted = zones ?? (layer.channel ? chromaticCanvasSourceV113(image, chromatics, layer.channel, layer.placement,
-      layer.filter, layer.channel === 'biomask' ? colors : null) : null);
-    const pattern = patterned(painted ?? image, layer, a, !!painted);
+    const zones = !layer.userPartSlot && layer.channel !== 'biomask' ? pieceCanvasSourceV148(image, colors, layer.placement, layer.filter) : null;
+    const painted = layer.userPartSlot && layer.placement
+      ? paintedUserHunterPartV251(image, { slot: layer.userPartSlot, placement: layer.placement }, a)
+      : zones ?? (layer.channel ? chromaticCanvasSourceV113(image, chromatics, layer.channel, layer.placement,
+        layer.filter, layer.channel === 'biomask' ? colors : null) : null);
+    const pattern = layer.userPartSlot ? null : patterned(painted ?? image, layer, a, !!painted);
     const decal = layer.decal ? decalCanvasSourceV133(pattern ?? painted ?? image, a.chromaticsV113, layer.decal,
       painted || pattern ? undefined : layer.placement, painted || pattern ? 'none' : layer.filter) : null;
     const material = decal ?? pattern ?? painted;

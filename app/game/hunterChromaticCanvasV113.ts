@@ -62,7 +62,7 @@ function loadTextureV113(src: string): TextureLoad {
   return value;
 }
 
-function prepareMaterialV113(chromatics: unknown, channel: "biomask" | "dreads"): Promise<void> {
+export function prepareMaterialV113(chromatics: unknown, channel: ChromaticChannelV113): Promise<void> {
   const { texturePath } = chromaticCanvasDescriptorV113(chromatics, channel);
   return texturePath ? loadTextureV113(texturePath).settled : Promise.resolve();
 }

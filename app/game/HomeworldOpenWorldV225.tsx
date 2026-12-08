@@ -1,5 +1,6 @@
 'use client';
 
+import { needsCompanionResumeV251 } from './systems/homeworldCompanionResumeV251';
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type PointerEvent as ReactPointerEvent, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { pageActivitySnapshotV94, serverPageActivityV94, subscribePageActivityV94 } from './systems/pageActivityV94';
 import { mobilityDefinition, type MobilityLevels } from './systems/mobility/catalogue';
@@ -88,7 +89,7 @@ export interface OpenWorldExitV225 { visited: HomeworldRegionIdV68[]; delivered:
  * V225 · Traversée du monde natal : conduite ou monte libre de la capitale aux dix régions, sentiers de
  * frontière, convois réels, chien et recrues qui suivent. Les portes ouvrent la région par onEnterRegion.
  */
-export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242, huntContentSetupV243, questSetupV244, questSetupV245, playerVisualV246 }: {
+export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, modelId, isMount = false, levels, energy, condition, companions, convoy, expeditions, suspended = false, onEnterRegion, onExit, initialState, knownDiscoveries = EMPTY_DISCOVERIES, immersive = false, runId, resume: restored, onCheckpoint, huntsSetupV242, huntContentSetupV243, questSetupV244, questSetupV245, playerVisualV246, companionArtV251 }: {
   net?: boolean; mountBond?: number; modelId: string; isMount?: boolean; levels?: MobilityLevels; energy?: number; condition?: number; companions: OpenCompanionV225[];
   convoy?: OpenConvoyIdV225; expeditions: Readonly<Record<string, unknown>>; suspended?: boolean;
   onEnterRegion: (regionId: HomeworldRegionIdV68, exit: OpenWorldExitV225) => boolean; onExit: (exit: OpenWorldExitV225) => boolean | void;
@@ -101,6 +102,7 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
   questSetupV244?: RegionalQuestSetupV244;
   questSetupV245?: RegionalQuestSetupV245;
   playerVisualV246?: TraversalViewV231['playerVisualV246'];
+  companionArtV251?: TraversalViewV231['companionArtV251'];
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const host = useRef<HTMLElement>(null);
@@ -326,11 +328,11 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
     const transferV239 = stage && route.length ? { ...stage.transfer, footRoute: stage.footRoute.points } : undefined;
     const explorationV240 = knowledge ? { knowledge, focusRegion: selectedRegion, feedback: fieldFeedback } : undefined;
     const instancesV241 = activeZone ? { zoneId: activeZone.id, waypoint: localWaypoint, route: localRoute?.points ?? [] } : undefined;
-    viewRef.current = { ...viewRef.current, playerVisualV246, zoom, waypoint, knownDiscoveries: discoveries, route, nextPassage: next, transferV239, explorationV240, instancesV241 };
+    viewRef.current = { ...viewRef.current, playerVisualV246, companionArtV251, zoom, waypoint, knownDiscoveries: discoveries, route, nextPassage: next, transferV239, explorationV240, instancesV241 };
     // Active frames already draw in RAF; HUD updates must not redraw the whole scene.
     if (paused) drawOpenWorldV225(canvasRef.current, stateRef.current, viewRef.current);
     if (showMap && mapTab === 'atlas') drawTraversalMapV231(mapRef.current, stateRef.current, waypoint, false, discoveries, route, transferV239, explorationV240, instancesV241);
-  }, [zoom, waypoint, showMap, mapTab, discoveries, paused, navigation, routeProgress, knowledge, selectedRegion, fieldFeedback, activeZone, localWaypoint, localRoute, instanceAssets, huntAssets, playerVisualV246]);
+  }, [zoom, waypoint, showMap, mapTab, discoveries, paused, navigation, routeProgress, knowledge, selectedRegion, fieldFeedback, activeZone, localWaypoint, localRoute, instanceAssets, huntAssets, playerVisualV246, companionArtV251]);
 
   useEffect(() => {
     const element = host.current, canvas = canvasRef.current;
@@ -452,6 +454,8 @@ export default function HomeworldOpenWorldV225({ net = false, mountBond = 0, mod
         const heldInput = controls.current.resolve();
         const heldCombat = new Set([...heldHuntKeys.current].map(key => HUNT_KEYS[key]));
         const input = { ...heldInput,
+          // Append the transition after historical commands; never rewrite the saved departure.
+          ...(needsCompanionResumeV251(stateRef.current) ? { resumeCompanionMotionV251: true } : {}),
           // A second quick tap also needs a recorded release if no frame saw keyup.
           interact: pendingInteract.current ? stateRef.current.exploration?.interactionHeld !== true : heldInput.interact,
           toggleMobility: pendingMobility.current ? stateRef.current.mobilityV238?.toggleHeld !== true : false,

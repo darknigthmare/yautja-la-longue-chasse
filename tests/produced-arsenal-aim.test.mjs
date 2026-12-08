@@ -14,6 +14,7 @@ const require = createRequire(import.meta.url);
 const rawCatalogue = JSON.parse(await readFile(root + "app/game/data/producedArsenal.json", "utf8"));
 const HISTORICAL_FIREARMS = ["ahab-engineer-gun", "broken-tusk-rifle-neca", "emissary-neca-rifle",
   "feral-spear-gun-neca", "fugitive-lab-rifle-neca", "scarface-spear-gun", "handheld-plasma-caster-phg"];
+const REQUIRED_FIREARMS_V251 = [...HISTORICAL_FIREARMS, "emissary2-neca-rifle-view"];
 const bundle = await build({
   stdin: { contents: `
     export { HunterRigPreview } from "./app/game/HunterRigPreview.tsx";
@@ -63,7 +64,7 @@ const runtime = runInNewContext(`${code}\n({${names.join(",")}})`, {
   // layers; the real pose solver, bone matrices and Canvas transforms all run.
   pieceZoneColorsV148: () => null, casterZoneColorsV188: () => null,
   currentHuntFieldWorkV112: () => null,
-  drawUserHunterVariantLayer(context, image) { context.drawUserVariant?.(image); }, drawHunterBeltLoadout() {},
+  drawPaintedUserHunterLayerV251(context, image) { context.drawUserVariant?.(image); }, drawHunterBeltLoadout() {},
   isHeld: (input, action) => input.held.has(action),
   forceDecloak() {}, announce() {}, queueSound() {}, emitNoise() {},
   ACHERON_VACUUM_MISSION: "other-mission",
@@ -179,7 +180,7 @@ test("native aim compensates real articulated hand rotation while preserving gri
 
 test("the actual DOM and Canvas agree on native firing axes and exact grips on both sides", t => {
   const entries = nativeEntriesFor(["rifle", "energy-rifle", "spear-gun", "grappling-hook", "yautja-bow"],
-    [...HISTORICAL_FIREARMS, "lasershot-grappling-hook-neca", "yautja-bow-phg", "handheld-plasma-caster-phg"]);
+    [...REQUIRED_FIREARMS_V251, "lasershot-grappling-hook-neca", "yautja-bow-phg", "handheld-plasma-caster-phg"]);
   t.diagnostic(`${entries.length} installed native models, including every historical firearm and grapple`);
   for (const entry of entries) for (const facing of [-1, 1]) for (const localAim of [-0.5, 0, 0.5]) {
     const aimAngle = facing > 0 ? localAim : Math.PI - localAim;
@@ -194,7 +195,8 @@ test("the actual DOM and Canvas agree on native firing axes and exact grips on b
     // This native pistol visibly points left; verify that its declared flip
     // really brings that source axis forward instead of trusting registration.
     const sourceForward = f.visual.id === "user-ref06-polearm-partner-weapon-2"
-      ? { x: -1, y: 0 } : vector(m.invertAffine(registered.sourceToRig), { x: 1, y: 0 });
+      ? { x: -1, y: 0 } : f.visual.id === "emissary2-rifle-packout-view-neca"
+      ? { x: 0, y: -1 } : vector(m.invertAffine(registered.sourceToRig), { x: 1, y: 0 });
     directionClose(vector(actual, sourceForward), aimAngle);
     directionClose(vector(dom, sourceForward), aimAngle, 2e-6);
     pointClose(point(actual, f.visual.pivot), frame.anchors.handGrip);
@@ -204,7 +206,7 @@ test("the actual DOM and Canvas agree on native firing axes and exact grips on b
 });
 
 test("each produced rifle fires from its visible native launch point across aim, facing and body scale", t => {
-  const entries = nativeEntriesFor(["rifle", "energy-rifle", "spear-gun"], HISTORICAL_FIREARMS);
+  const entries = nativeEntriesFor(["rifle", "energy-rifle", "spear-gun"], REQUIRED_FIREARMS_V251);
   t.diagnostic(`${entries.length} installed firearms tested across aim, facing and body scale`);
   for (const entry of entries) {
     for (const aiming of [false, true]) for (const facing of [-1, 1])

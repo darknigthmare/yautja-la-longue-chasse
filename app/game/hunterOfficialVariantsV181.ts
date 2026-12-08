@@ -18,6 +18,8 @@ import { HUNTER_OFFICIAL_ADDITIONS_V185 } from "./hunterOfficialAdditionsV185";
 import { HUNTER_OFFICIAL_ADDITIONS_V186 } from "./hunterOfficialAdditionsV186";
 import { PHG_OGRE_BIOMASK_ID_V131, alphaMaskEligibleV131 } from "./phgBiomaskTintsV131";
 import { applyHunterOfficialModularPartV250, hunterOfficialModularPartV250 } from "./hunterOfficialModularPartsV250";
+import { applyHunterOfficialArsenalV251 } from "./hunterOfficialArsenalLinksV251";
+import { prepareHunterOfficialNativeBodyV251 } from "./hunterOfficialNativeSelectionV251";
 import type { HunterAppearance, HunterOfficialSlotV181, HunterMorphologyProfileIdV185 } from "./types";
 
 export type HunterOfficialIntegrationV181 = "reuse-module" | "teinte-interpretee" | "etude-materiau-local" | "reference-a-illustrer";
@@ -2904,7 +2906,7 @@ export function hunterOfficialContinuityV184(
 
 export const HUNTER_OFFICIAL_WORKSHOP_VARIANTS_V181: readonly HunterOfficialVariantV181[] =
   HUNTER_OFFICIAL_VARIANTS_V181.map((record): HunterOfficialVariantV181 => {
-    if (record.slot !== "biomask" || record.native) return record;
+    if ((record.slot !== "biomask" && record.slot !== "masque-accessoire") || record.native) return record;
     const edition = EQUIPPABLE_BIOMASK_EDITIONS.find(item =>
       (item.edition === "jeu" || item.edition === "archive-b") && item.officialIds?.includes(record.id));
     if (!edition) return record;
@@ -2942,13 +2944,15 @@ export function normalizeOfficialSelectionsV181(source: unknown): HunterAppearan
  * Exact V250 source links, reuse-module and explicit palette studies modify rendered modules.
  */
 export function applyHunterOfficialVariantV181(
-  appearance: HunterAppearance, id: string,
+  appearance: HunterAppearance, id: string, arsenalModelId?: string,
 ): HunterAppearance {
   const variant = officialVariantByIdV181(id);
   if (!variant) return appearance;
+  if (arsenalModelId !== undefined) return applyHunterOfficialArsenalV251(appearance, variant, arsenalModelId);
   if (hunterOfficialModularPartV250(id)) return applyHunterOfficialModularPartV250(appearance, id);
   const refs = { ...(appearance.officialSelectionsV181 ?? {}), [variant.slot]: variant.id };
-  const next: HunterAppearance = { ...appearance, presetId: "custom", officialSelectionsV181: refs };
+  const nativeBody = prepareHunterOfficialNativeBodyV251(appearance, variant);
+  const next: HunterAppearance = { ...nativeBody, presetId: "custom", officialSelectionsV181: refs };
   if (variant.native) {
     if (variant.native.field === "biomaskId") {
       next.biomaskId = variant.native.value as HunterAppearance["biomaskId"];

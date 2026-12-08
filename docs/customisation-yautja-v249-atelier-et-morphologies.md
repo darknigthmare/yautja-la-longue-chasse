@@ -62,19 +62,20 @@ Le contenu des sacs et de la ceinture ajouté dans cet éditeur est cosmétique.
 
 Le [CSV de couverture V249](customisation-yautja-v249-coverage.csv) contient une ligne pour chacune des **34 catégories source** du catalogue officiel. Le script `node scripts/audit-hunter-workshop-v249.mjs --check` vérifie sa concordance avec les données. Le tableau est aussi consultable dans la forge.
 
-Le décompte porte sur **406 références**, et non sur 406 sprites finis :
+Le décompte actualisé par le [raccordement de l’arsenal et de cinq masques natifs V251](customisation-arsenal-v251.md) porte sur **406 références**, et non sur 406 sprites finis :
 
 | État déclaré par le catalogue | Références |
 |---|---:|
-| Réutilisation d'un module existant | 67 |
+| Réutilisation d'un module existant | 72 |
 | Teinte interprétée | 13 |
 | Étude locale de matériau | 15 |
 | Référence liée à un module articulé V250 | 6 |
-| Référence sans module articulé lié | 305 |
-| Dont étude fixe explicitement rattachée par identifiant source | 6 |
-| Référence sans module ni étude liée | 299 |
+| Référence liée à un modèle d’arsenal V251 | 43 |
+| Référence sans module articulé ni modèle d’arsenal lié | 257 |
+| Dont étude fixe restante explicitement rattachée par identifiant source | 5 |
+| Référence sans module, modèle d’arsenal ni étude liée | 252 |
 
-Les **299** dernières lignes ne prouvent pas qu'aucune image apparentée n'existe dans tous les autres fonds du projet. Elles indiquent l’absence de liaison exacte vers une étude ou un module dans le catalogue examiné. Le libellé visible est « À illustrer / relier ». Une étude fixe reste une étude ; elle ne devient pas automatiquement un module équipé. De même, plusieurs références peuvent réutiliser un seul module : le nombre 67 n'est pas un nombre de corps ou de jeux de sprites distincts.
+Les **252** dernières lignes ne prouvent pas qu'aucune image apparentée n'existe dans tous les autres fonds du projet. Elles indiquent l’absence de liaison exacte vers une étude, un module ou un modèle d’arsenal dans le catalogue examiné. Le libellé visible est « À illustrer / relier ». Une étude fixe reste une étude ; elle ne devient pas automatiquement un module équipé. De même, plusieurs références peuvent réutiliser un seul module : le nombre 72 n'est pas un nombre de corps ou de jeux de sprites distincts. Les 43 références d’arsenal correspondent à 41 modèles cosmétiques utilisant des images existantes ; leur sélection conserve l’inventaire et l’emport. Le choix explicite de la vue Emissary #2 conserve le groupe historique #1/#2. Les cinq masques supplémentaires utilisent leurs éditions natives existantes ; sur un corps modulaire, leur bouton annonce explicitement le passage au gabarit natif. Aucun ajustement à un autre crâne n’est déduit.
 
 | Famille fonctionnelle | Catégories source couvertes | Fonction existante accessible et limite restante |
 |---|---|---|

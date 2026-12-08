@@ -1,3 +1,4 @@
+import { COMPANION_RESUME_FLAG_V251, resumeCompanionMotionV251 } from './homeworldCompanionResumeV251';
 /**
  * V225 · Traversée du monde natal en monde ouvert (véhicules, montures, chiens et recrues).
  *
@@ -495,10 +496,11 @@ export function orderHoundV225(s: OpenWorldStateV225, order: HoundOrderIdV147): 
 }
 
 export type OpenTravelInputV232 = MobilityInput & { houndOrder?: 'recall' | 'track' | 'drive' | 'attack'; toggleMobility?: boolean;
-  melee?: boolean; ranged?: boolean; dodge?: boolean; questChoice?: 1 | 2 };
+  melee?: boolean; ranged?: boolean; dodge?: boolean; questChoice?: 1 | 2; resumeCompanionMotionV251?: boolean };
 
 export function stepOpenWorldV225(prev: OpenWorldStateV225, input: OpenTravelInputV232, levels: MobilityLevels = emptyMobilityLevels()):
   { state: OpenWorldStateV225; events: OpenEventV225[] } {
+  if (input.resumeCompanionMotionV251) prev = resumeCompanionMotionV251(prev);
   if (activeInstanceZoneV241(prev)) return stepActiveInstanceV241(prev, input, levels);
   let s: OpenWorldStateV225 = { ...prev, companions: prev.companions.map(c => ({ ...c,
     ...(c.motionV246 ? { motionV246: { ...c.motionV246 } } : {}) })), visited: [...prev.visited], openTrails: prev.openTrails,
@@ -835,12 +837,14 @@ export interface OpenTravelSetupV227 { companionMotionVersion?: 246; worldVersio
  * Existing 0–7 flags are unchanged. Codes 1–4 in bits 3–5 mean recall/track/drive/attack.
  * Bit 6 (64) is the V238 mobility action; bits 7–9 hold V242 combat commands.
  * V244/V245 use codes 1–2 in bits 10–11 for the local story decision. Each revision
- * accepts only the command bits enabled in its departure snapshot. */
+ * accepts only the command bits enabled in its departure snapshot. Bit 12 records
+ * the V251 live-resume transition for a legacy V231 companion departure. */
 export type OpenTravelSegmentV227 = [number, number, number, number];
 const TRAVEL_HOUND_ORDERS_V232 = [undefined, 'recall', 'track', 'drive', 'attack'] as const;
 const travelInputFlagsV232 = (input: OpenTravelInputV232) => (input.brake ? 1 : 0) | (input.boost ? 2 : 0) | (input.interact ? 4 : 0)
   | (Math.max(0, TRAVEL_HOUND_ORDERS_V232.indexOf(input.houndOrder)) << 3) | (input.toggleMobility ? 64 : 0)
-  | (input.melee ? 128 : 0) | (input.ranged ? 256 : 0) | (input.dodge ? 512 : 0) | ((input.questChoice ?? 0) << 10);
+  | (input.melee ? 128 : 0) | (input.ranged ? 256 : 0) | (input.dodge ? 512 : 0) | ((input.questChoice ?? 0) << 10)
+  | (input.resumeCompanionMotionV251 ? COMPANION_RESUME_FLAG_V251 : 0);
 export const OPEN_TRAVEL_MAX_TICKS_V227 = 60 * 60 * 30;
 export const OPEN_TRAVEL_MAX_SEGMENTS_V231 = 20000;
 export const OPEN_TRAVEL_WARNING_TICKS_V231 = 60 * 120;
@@ -865,11 +869,14 @@ export function encodeTravelInputV227(segments: OpenTravelSegmentV227[], input: 
 export function validTravelSegmentsV227(v: unknown, setup?: OpenTravelSetupV227): v is OpenTravelSegmentV227[] {
   if (!Array.isArray(v) || v.length < 1 || v.length > OPEN_TRAVEL_MAX_SEGMENTS_V231) return false;
   let total = 0;
+  const allowedFlags = 63 | (traversalMobilityEnabledV238(setup) ? 64 : 0) |
+    (setup?.huntsVersion === 242 ? 896 : 0) |
+    ((setup?.questVersion === 244 || setup?.questVersion === 245) ? 3072 : 0) |
+    (setup?.worldVersion === 231 && setup.companionMotionVersion === undefined ? COMPANION_RESUME_FLAG_V251 : 0);
   for (const seg of v) {
     if (!Array.isArray(seg) || seg.length !== 4 || ![-1, 0, 1].includes(seg[0]) || ![-1, 0, 1].includes(seg[1]) ||
-      !Number.isInteger(seg[2]) || seg[2] < 0 || seg[2] > ((setup?.questVersion === 244 || setup?.questVersion === 245) ? 3047 : setup?.huntsVersion === 242 ? 999 : traversalMobilityEnabledV238(setup) ? 103 : 39) ||
-      (seg[2] & ~(64 | (setup?.huntsVersion === 242 ? 896 : 0) | ((setup?.questVersion === 244 || setup?.questVersion === 245) ? 3072 : 0))) > 39
-      || (seg[2] >>> 10) > 2 || !Number.isInteger(seg[3]) || seg[3] < 1) return false;
+      !Number.isSafeInteger(seg[2]) || seg[2] < 0 || seg[2] > 8191 || (seg[2] & ~allowedFlags) !== 0 ||
+      ((seg[2] >>> 3) & 7) > 4 || ((seg[2] >>> 10) & 3) > 2 || !Number.isInteger(seg[3]) || seg[3] < 1) return false;
     total += seg[3];
   }
   return total <= OPEN_TRAVEL_MAX_TICKS_V227;
@@ -884,7 +891,8 @@ export function replayOpenTravelV227(modelId: string, start: { isMount?: boolean
       ...(flags > 7 ? { houndOrder: TRAVEL_HOUND_ORDERS_V232[(flags >>> 3) & 7] } : {}),
       ...(traversalMobilityEnabledV238(setup) ? { toggleMobility: !!(flags & 64) } : {}),
       ...(setup.huntsVersion === 242 ? { melee: !!(flags & 128), ranged: !!(flags & 256), dodge: !!(flags & 512) } : {}),
-      ...((setup.questVersion === 244 || setup.questVersion === 245) && (flags >>> 10) ? { questChoice: (flags >>> 10) as 1 | 2 } : {}) }, levels).state;
+      ...((setup.questVersion === 244 || setup.questVersion === 245) && ((flags >>> 10) & 3) ? { questChoice: ((flags >>> 10) & 3) as 1 | 2 } : {}),
+      ...(flags & COMPANION_RESUME_FLAG_V251 ? { resumeCompanionMotionV251: true } : {}) }, levels).state;
   return s;
 }
 export function validTravelSetupV227(v: unknown): v is OpenTravelSetupV227 {

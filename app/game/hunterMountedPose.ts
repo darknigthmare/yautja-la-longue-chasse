@@ -68,6 +68,8 @@ export interface MountedHunterPoseInput {
   readonly phase?: number;
   readonly seatAmount?: number;
   readonly hurtAmount?: number;
+  /** Boards/decks keep a standing balance pose while retaining the same contact solver. */
+  readonly stance?: 'seated' | 'standing';
   /** Inspection can compare the original art with the complete owned profile. */
   readonly bodyProfile?: boolean;
 }
@@ -184,7 +186,8 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
     e: seat.x - (pelvis.e + contactOffsets.saddle.x) * scale,
     f: seat.y - (pelvis.f + contactOffsets.saddle.y) * scale };
   const attack = action === "attack" ? Math.sin(clamp(phase) * Math.PI) : 0;
-  const lean = amount * ((action === "run" ? .23 : action === "walk" ? .12 : .08)
+  const lean = amount * ((input.stance === 'standing' ? action === "run" ? .1 : action === "walk" ? .06 : .015
+    : action === "run" ? .23 : action === "walk" ? .12 : .08)
     + Math.sin(cycle) * (action === "run" ? .035 : action === "walk" ? .02 : .008) + hurt * .16 + attack * .12);
   frame.localMatrices.torso = rotateLocal(frame.localMatrices.torso, lean);
   frame.localMatrices.head = rotateLocal(frame.localMatrices.head, -lean * .65);
@@ -223,7 +226,7 @@ export function solveMountedHunterPose(input: MountedHunterPoseInput): MountedHu
     // The shortest authored arms need a deeper forward reaction to the rhino's
     // lowered attack pommel. Search the smallest reachable lean inside this
     // bound; the source torso and arm segments remain rigid.
-    const leanLimit = action === "attack" || action === "hurt" ? .4 : .14;
+    const leanLimit = input.stance === 'standing' || action === "attack" || action === "hurt" ? .4 : .14;
     let chosenLean = lean, chosenError = initialArmError;
     for (const direction of [1, -1]) {
       const limitError = fitArms(lean + direction * leanLimit);

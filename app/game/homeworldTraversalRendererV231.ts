@@ -17,7 +17,8 @@ import {
 import { LIFE_POIS_V227, LIFE_TRAVELLERS_V227 } from './systems/openWorldLifeV227';
 import { homeworldYouthFrameV74, type HomeworldYouthDirectionV74 } from './systems/homeworldYouthMotionV74';
 import { companionPoseV246 } from './systems/homeworldCompanionMotionV246';
-import { traversalHoundFrameV246, traversalHoundSourcesV246 } from './homeworldCompanionArtV246';
+import { homeworldIdleBreathV1 } from './homeworldRigMotionV1';
+import { traversalHoundFrameV246, traversalHoundSourcesV246, traversalHoundIdentityV251, type TraversalHoundIdentityV251 } from './homeworldCompanionArtV246';
 import type { HomeworldRegionIdV68 } from './systems/homeworldRegionsV68';
 import {
   explorationInteractionV232, explorationSiteV232, explorationSitesV232,
@@ -61,6 +62,7 @@ export interface TraversalExplorationViewV240 {
 export interface TraversalViewV231 {
   /** Presentation comes from the current save, independent of the deterministic travel ledger. */
   playerVisualV246?: TraversalPlayerVisualV246;
+  companionArtV251?: readonly TraversalHoundIdentityV251[];
   waypoint?: TraversalWaypointV231 | null; zoom?: number; reducedMotion?: boolean;
   knownDiscoveries?: readonly string[];
   route?: readonly Vec[];
@@ -681,16 +683,31 @@ function drawTransportPoseV238(g: CanvasRenderingContext2D, p: Vec, mode: 'vehic
       selected += result.selected; ready += result.ready;
     };
     drawRider('far');
-    g.save(); g.translate(p.x, p.y);
-    if (art.mode === 'overhead') { g.scale(zoom, zoom * .8); g.rotate(geometry.rotation);
-      g.drawImage(transport, -geometry.width / 2, -geometry.height / 2, geometry.width, geometry.height); }
-    else { g.scale(zoom * geometry.flip, zoom);
-      g.drawImage(transport, -geometry.width / 2, -geometry.height * (1 - (art.footY ?? 0)), geometry.width, geometry.height); }
-    g.restore();
+    const drawTransport = () => {
+      g.save(); g.translate(p.x, p.y);
+      if (art.mode === 'overhead') { g.scale(geometry.zoom, geometry.zoom * .8); g.rotate(geometry.rotation);
+        g.drawImage(transport, -geometry.width / 2, -geometry.height / 2, geometry.width, geometry.height); }
+      else { g.scale(geometry.zoom * geometry.flip, geometry.zoom);
+        g.drawImage(transport, -geometry.width / 2, -geometry.height * (1 - (art.footY ?? 0)), geometry.width, geometry.height); }
+      g.restore();
+    };
+    drawTransport();
     drawRider('near');
-    if (pose && art.mode === 'overhead') {
+    if (pose && art.foreground?.length) {
+      // Reuse the exact source pixels for the near saddle rim, foot straps or
+      // control pedestal. These surfaces occlude the pilot before the hands.
+      g.save(); g.beginPath();
+      for (const polygon of art.foreground) polygon.forEach((point, index) => {
+        const world = geometry.point(point);
+        if (index === 0) g.moveTo(world.x, world.y); else g.lineTo(world.x, world.y);
+        if (index === polygon.length - 1) g.closePath();
+      });
+      g.clip(); drawTransport(); g.restore();
+    }
+    if (pose && (art.mode === 'overhead' || art.calibration === 'profile-sockets')) {
       // The sprite is projected on the ground; these short links connect its
       // authored supports to the rider's elevated grip and fitted stirrups.
+      // Profile control extensions also accommodate the selected rider's stature.
       g.save(); g.strokeStyle = mode === 'mount' ? '#725542' : '#a9aaa0'; g.lineWidth = Math.max(.8, 1.25 * zoom);
       for (const [sockets, contacts] of [[art.hands, ['handFront', 'handBack']], [art.feet, ['footFront', 'footBack']]] as const) {
         sockets?.forEach((socket, index) => {
@@ -1319,22 +1336,24 @@ export function drawTraversalWorldV231(canvas: HTMLCanvasElement | null, s: Open
     const p = project(companion, z(companion));
     const pose = companionPoseV246(companion);
     if (companion.kind === 'hound') {
+      const artIdentity = traversalHoundIdentityV251(companion, options.companionArtV251);
       drawGroundShadow(g, p, 20 * zoom);
       // Prime the complete native cycle before its first transition. Poses are
       // selected from the hound's actual travel, not the player's stride clock.
-      for (const src of traversalHoundSourcesV246(companion)) sprite(src);
-      let frame = traversalHoundFrameV246(companion, pose, { reducedMotion: options.reducedMotion,
+      for (const src of traversalHoundSourcesV246(artIdentity)) sprite(src);
+      let frame = traversalHoundFrameV246(artIdentity, pose, { reducedMotion: options.reducedMotion,
         biting: s.tick < (companion.motionV246?.biteUntil ?? 0) });
       let image = frame ? sprite(frame.src) : null;
       if (frame && !image) {
-        frame = traversalHoundFrameV246(companion, pose, { reducedMotion: true });
+        frame = traversalHoundFrameV246(artIdentity, pose, { reducedMotion: true });
         image = frame ? sprite(frame.src) : null;
       }
       if (frame && image) {
         const scale = 65 * zoom / frame.referenceBodyHeight;
         const facing = Math.cos(pose.heading) < -.05 ? -1 : 1;
         g.save(); g.translate(p.x, p.y);
-        g.scale(facing * (frame.nativeFacing === 'left' ? -1 : 1), 1);
+        g.scale(facing * (frame.nativeFacing === 'left' ? -1 : 1),
+          pose.moving ? 1 : homeworldIdleBreathV1(s.tick / 60, companion.id, options.reducedMotion));
         g.drawImage(image, -frame.groundPivot.x * scale, -frame.groundPivot.y * scale,
           frame.width * scale, frame.height * scale); g.restore();
       } else if (!frame) drawNative(g, '/game/hounds/v147/field-hound.webp', p, 65 * zoom, .88);

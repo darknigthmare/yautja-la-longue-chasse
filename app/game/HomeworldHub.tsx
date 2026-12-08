@@ -1885,20 +1885,20 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
         {!transitV77 && !skiffV77 && townBellActions.length > 0 && <HomeworldTownBellO6 save={save} actor={actor} level={levelIdV77}
           interiorId={interiorId} elevation={elevationV77} seconds={phase} reducedMotion={reducedMotionV77} />}
         {horizonSites.length > 0 && !interior && !transitV77 && !skiffV77 && <HomeworldHorizonsO6
-          level={levelIdV77} elevation={elevationV77} record={horizonRecord} />}
+          level={levelIdV77} elevation={elevationV77} seconds={phase} reducedMotion={reducedMotionV77} record={horizonRecord} />}
         {!horizonSites.length && (twilightActive || twilightReplays) && !interior && !transitV77 && !skiffV77 && <HomeworldTwilightReturnO6
-          level={levelIdV77} elevation={elevationV77} receipt={save.originV151?.twilightReturnO6} />}
+          level={levelIdV77} elevation={elevationV77} seconds={phase} reducedMotion={reducedMotionV77} receipt={save.originV151?.twilightReturnO6} />}
         {workshopPost && <div className={styles.saarGuideM003} data-o6-rival-host={rivalRaceAvailable || undefined}
           data-o6-little-trail-host={littleTrailAvailable || undefined} style={{ left: workshopPost.x, top: workshopPost.y,
           zIndex: homeworldSceneDepthV78(RIVAL_WORKSHOP_O6.point.y, elevationV77) }}>
-          <HomeworldCivilianV72 npcId={littleTrailAvailable ? "saar" : "harek"} role={littleTrailAvailable ? "instructor" : "apprentice"}
+          <HomeworldCivilianV72 seconds={phase} reducedMotion={reducedMotionV77} npcId={littleTrailAvailable ? "saar" : "harek"} role={littleTrailAvailable ? "instructor" : "apprentice"}
             height={littleTrailAvailable ? 108 : HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />
           <span>{littleTrailAvailable ? "Saar" : "Harek"}</span>
         </div>}
         {streetInView && streetJunction && streetSignal && <>
           <div className={styles.saarGuideM003} data-r2-m003-companion="yena"
             style={{ left: streetJunction.x, top: streetJunction.y, zIndex: homeworldSceneDepthV78(streetInView.junction.y, elevationV77) }}>
-            <HomeworldCivilianV72 npcId="yena" role="apprentice" height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />
+            <HomeworldCivilianV72 seconds={phase} reducedMotion={reducedMotionV77} npcId="yena" role="apprentice" height={HOMEWORLD_YOUTH_PLATE_V69.physicalHeight} />
             <span className={styles.streetSignM003}>Yena · Croisement</span>
           </div>
           <span className={styles.saarGuideM003} data-r2-m003-sign={streetInView.marker.kind}
@@ -1920,7 +1920,7 @@ export default function HomeworldHub({ save, gauntletVariantId, selectedShipId, 
         {triadCityPoint && cityStations.map((station, i) => {
           const partner = { x: triadCityPoint.x + (i === 0 ? 52 : -52), y: triadCityPoint.y + 16 };
           return <HomeworldTriadPartnerM016 key={station.partner} station={station}
-            position={homeworldProjectGroundV64(partner)} depth={Math.round(partner.y)} reducedMotion={reducedMotionV77} />;
+            position={homeworldProjectGroundV64(partner)} depth={Math.round(partner.y)} seconds={phase} reducedMotion={reducedMotionV77} />;
         })}
         <div className={styles.hero} data-homeworld-actor="true" data-homeworld-depth-layer-v81="1" data-homeworld-level-v77={levelIdV77} data-homeworld-elevation-v77={elevationV77.toFixed(3)} data-x={Math.round(actor.x)} data-y={Math.round(actor.y)} data-moving={(youthWelcome ? youthSpeedV74 : actorSpeed) > 5} data-homeworld-running-v81={!blocked && Math.hypot(actor.vx / HOMEWORLD_ACTOR.walkSpeed, actor.vy / HOMEWORLD_ACTOR.depthSpeed) > 1.01} data-facing={actor.facing} data-youth-distance-v74={youthWelcome ? youthMotionV74.distanceWorld.toFixed(3) : undefined} style={{ transform: `translate(${projectedActor.x}px,${projectedActor.y + heroBob}px)`, zIndex: interior ? Math.round(actor.y) : homeworldSceneDepthV78(actor.y,elevationV77) }}>
           <span className={styles.heroVisual} style={youthWelcome ? { transform: "none" } : undefined}>

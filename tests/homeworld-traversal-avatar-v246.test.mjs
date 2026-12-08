@@ -65,7 +65,7 @@ test('transport art belongs to the selected identity; unsupported IDs never borr
   assert.equal(m.traversalTransportArtV246('not-a-mount', 'mount'), null);
   assert.equal(m.traversalTransportArtV246('not-a-vehicle', 'vehicle'), null);
   assert.ok(m.traversalTransportArtV246('ice_fang', 'mount').src.includes('ice_fang'));
-  assert.equal(m.traversalTransportArtV246('ice_fang', 'mount').calibration, 'existing-saddle');
+  assert.equal(m.traversalTransportArtV246('ice_fang', 'mount').calibration, 'profile-sockets');
   assert.equal(m.traversalTransportArtV246('sand_skimmer', 'vehicle').calibration, 'native-sockets');
 });
 

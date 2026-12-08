@@ -6,16 +6,17 @@ import {
 import town from "./HomeworldCity.module.css";
 import styles from "./HomeworldTriadM016.module.css";
 
-export function HomeworldTriadPartnerM016({ station, position, depth, reducedMotion }: {
+export function HomeworldTriadPartnerM016({ station, position, depth, reducedMotion, seconds=0 }: {
   station: TriadCityStationM016;
   position: { x: number; y: number };
   depth: number;
   reducedMotion: boolean;
+  seconds?: number;
 }) {
   return (
     <div className={styles.actor} data-homeworld-m016-partner={station.partner}
       style={{ left: position.x, top: position.y, zIndex: depth }}>
-      <HomeworldCivilianV72 npcId={station.partner} role={station.partner === "saar" ? "instructor" : "apprentice"}
+      <HomeworldCivilianV72 seconds={seconds} npcId={station.partner} role={station.partner === "saar" ? "instructor" : "apprentice"}
         facing={station.partner === "yena" || station.partner === "tov" ? 1 : -1}
         height={station.partner === "tov" ? 98 : undefined} reducedMotion={reducedMotion} />
       <span className={styles.actorName}>{station.name}</span>

@@ -9,7 +9,9 @@ import { chromium } from 'playwright-core';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const observations = process.env.BODY_OBSERVATIONS_V250 === '1';
-const out = resolve(root, observations ? 'production/user-body-observations-20261208/integration' : 'docs/qa/freeroam-modular-20261208');
+const profiles = process.env.TRANSPORT_PROFILES_V251 === '1';
+const out = resolve(root, profiles ? 'production/freeroam-modular-presence-20261208/profiles-v251'
+  : observations ? 'production/user-body-observations-20261208/integration' : 'docs/qa/freeroam-modular-20261208');
 await mkdir(out, { recursive: true });
 const compiled = await build({ stdin: { resolveDir: root, loader: 'ts', contents: `
 import {drawTraversalFootHunterV246} from './app/game/homeworldTraversalAvatarV246';
@@ -18,6 +20,7 @@ import {defaultSave} from './app/game/save';
 import {selectUserHunterVariant,selectUserHunterPart,USER_HUNTER_EQUIPMENT_SLOTS} from './app/game/userHunterVariants';
 import {applyHunterMorphologyProfileV185} from './app/game/hunterMorphologyProfilesV185';
 const observations=${observations};
+const profiles=${profiles};
 const base=defaultSave('2026-12-08T00:00:00.000Z');
 const canvas=document.querySelector('canvas'), g=canvas.getContext('2d');
 const morphs=['classic','elder','super','feral','huntress','young'];
@@ -45,19 +48,28 @@ if(observations){
  }
  red={...cases[0].visual,appearance:{...cases[0].visual.appearance,piecesV146:red.appearance.piecesV146}};
 }
+if(profiles){
+ cases.length=0;
+ for(const [row,modelId] of ['clan_hoverbike','scout_grav_sled','trophy_carrier','ice_fang'].entries())
+  for(const [column,body] of ['classic','super','young','observations-spiked-tail'].entries()){
+   const selected=body.startsWith('observations-')?{...visual('classic'),appearance:selectUserHunterVariant(base.appearance,body)}:visual(body);
+   cases.push({id:modelId+'-'+body,label:modelId+' / '+body,visual:selected,x:188+column*375,y:270+row*270,
+    mode:modelId==='ice_fang'?'mount':'vehicle',modelId,zoom:1.55,heading:column%2===0?Math.PI:0});
+  }
+}
 window.qa={cases,results:[],tick:80,reduced:false};
 function render(){g.fillStyle='#18221f';g.fillRect(0,0,canvas.width,canvas.height);
-g.fillStyle='#d5d9c4';g.font='600 20px sans-serif';g.fillText(observations?'Corps des trois références — atelier et free roam':'Free roam — personnalisation et contacts du rig natif',24,30);
-g.font='13px sans-serif';g.fillStyle='#99afa3';g.fillText(observations?'Corps issus des références fournies • pièces articulées • vue frontale sur transports vus de dessus, fidélité des autres angles à valider':'Art existant • taille/proportions communes au corps et à son équipement • corps en vue 3/4, pas validation cinéma multi-vue',24,53);
+g.fillStyle='#d5d9c4';g.font='600 20px sans-serif';g.fillText(profiles?'Postes de conduite — sièges, plateformes et contacts mesurés':observations?'Corps des trois références — atelier et free roam':'Free roam — personnalisation et contacts du rig natif',24,30);
+g.font='13px sans-serif';g.fillStyle='#99afa3';g.fillText(profiles?'PNG existants • stature conservée • debout sur Sled et Carrier • commandes adaptées, vues opposées non produites':observations?'Corps issus des références fournies • pièces articulées • vue frontale sur transports vus de dessus, fidélité des autres angles à valider':'Art existant • taille/proportions communes au corps et à son équipement • corps en vue 3/4, pas validation cinéma multi-vue',24,53);
 const results=[];
-for(const item of cases){g.save();const top=item.mode==='foot'&&item.y<300?76:item.y-165;
-g.fillStyle='#24342e';g.fillRect(item.x-(item.y<300?119:181),top,item.y<300?238:362,item.y<300?190:286);
+for(const item of cases){g.save();const compact=item.mode==='foot'&&item.y<300,top=compact?76:item.y-165;
+g.fillStyle='#24342e';g.fillRect(item.x-(compact?119:181),top,compact?238:362,compact?190:profiles?260:286);
 g.strokeStyle='#496150';g.lineWidth=1;g.beginPath();g.ellipse(item.x,item.y,50,12,0,0,Math.PI*2);g.stroke();
 let result={selected:0,ready:0,error:0};
 if(item.mode==='foot')result=drawTraversalFootHunterV246(g,item.visual,{x:item.x,y:item.y,heading:item.heading,speed:0,distance:0,tick:window.qa.tick,zoom:item.zoom,reducedMotion:window.qa.reduced});
 else drawTraversalTransportV246(g,{x:item.x,y:item.y},item.mode,item.modelId,item.heading,item.zoom,item.visual?{visual:item.visual,speed:90,distance:window.qa.tick,reducedMotion:window.qa.reduced,report:(selected,ready,error,calibration)=>{result={selected,ready,error,calibration};}}:undefined);
-g.textAlign='center';g.fillStyle='#d5d9c4';g.font='13px sans-serif';g.fillText(item.label,item.x,item.y<300?252:item.y+105);
-g.fillStyle=result.selected===result.ready?'#9cc8a6':'#dfa979';g.font='11px monospace';if(item.visual)g.fillText(result.ready+'/'+result.selected+' calques',item.x,item.y<300?268:item.y+123);
+g.textAlign='center';g.fillStyle='#d5d9c4';g.font=profiles?'12px sans-serif':'13px sans-serif';g.fillText(item.label,item.x,compact?252:item.y+(profiles?65:105));
+g.fillStyle=result.selected===result.ready?'#9cc8a6':'#dfa979';g.font='11px monospace';if(item.visual)g.fillText(result.ready+'/'+result.selected+' calques',item.x,compact?268:item.y+(profiles?83:123));
 g.restore();results.push({id:item.id,...result});}window.qa.results=results;}
 window.qa.render=render;
 window.qa.sampleFoot=(reduced,tick,pigment=false)=>{const c=document.createElement('canvas');c.width=250;c.height=240;const g=c.getContext('2d');
@@ -87,7 +99,7 @@ try {
   await page.goto('http://127.0.0.1:' + server.address().port, { waitUntil: 'domcontentloaded' });
   console.log('Canvas QA fixture loaded');
   console.log('Canvas QA cases',await page.evaluate(()=>window.qa?.results?.length));
-  assert.equal(await page.evaluate(()=>window.qa?.results?.length),observations?12:18,'All fixture cases initialized');
+  assert.equal(await page.evaluate(()=>window.qa?.results?.length),profiles?16:observations?12:18,'All fixture cases initialized');
   // Paint static contact sheets at a bounded cadence; eighteen simultaneous
   // avatars must not become an artificial perpetual high-FPS load in software Chromium.
   for(let attempt=0;attempt<6;attempt++){
@@ -105,6 +117,7 @@ try {
       limitation:'Selected bodies are front/three-quarter drawings on overhead transports; loaded layers and physical anchors are verified, but directional artwork and cinema fidelity are not certified.'};
   });
   report.assetErrors=[...new Set(assetErrors)];report.pageErrors=pageErrors;
+  if(profiles)report.limitation='Source PNGs and pilot stations verified in sixteen Canvas compositions. Original full-body frontal/three-quarter art remains; no new directional body or canonical scale claim. Bounded control extensions connect the original console to the actual grip; unreachable authored grip distance remains reported.';
   await page.locator('canvas').screenshot({path:resolve(out,'canvas-contact-sheet.png')});
   await writeFile(resolve(out,'canvas-report.json'),JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify(report,null,2));

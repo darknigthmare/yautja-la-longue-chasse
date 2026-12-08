@@ -2,6 +2,7 @@ import manifest from "./data/userHunterVariants.json";
 import { HUNTER_RIG_BIND_POINTS, HUNTER_RIG_BONE_ORDER, multiplyAffine, transformPoint, relativeBoneMatrix, solveHunterRig,
   type AffineMatrix, type HunterRigBoneId, type HunterRigFrame } from "./hunterRig";
 import type { HunterAppearance } from "./types";
+import { fitUserHunterForeignPartV251 } from "./userHunterPartFitV251";
 
 /** Each anatomy segment stays present. Equipment can be replaced or removed independently. */
 export const USER_HUNTER_BODY_SLOTS = ["head", "torso", "pelvis", "upper-arm-back", "upper-arm-front",
@@ -311,8 +312,14 @@ export interface UserHunterLayer { readonly part: UserHunterPart; readonly matri
 export function userHunterVariantLayers(appearance: Pick<HunterAppearance, "userVariant">, frame: HunterRigFrame,
   maskWorn = true): readonly UserHunterLayer[] {
   const targetFrame = retargetUserHunterRigFrame(appearance, frame);
-  return userHunterVariantParts(appearance, maskWorn).map(part => ({ part,
-    matrix: relativeBoneMatrix(targetFrame, variantBindFrame(part.variantId), part.bone) }));
+  return userHunterVariantParts(appearance, maskWorn).map(part => {
+    const source = variantBindFrame(part.variantId);
+    // Keep an untouched kit pixel-identical. Only borrowed, measured limbs and
+    // their equipment adapt to the selected body's joint spacing.
+    const foreign = part.variantId !== appearance.userVariant?.variantId && !!userHunterVariantById(part.variantId);
+    return { part, matrix: foreign ? fitUserHunterForeignPartV251(targetFrame, source, part.bone)
+      : relativeBoneMatrix(targetFrame, source, part.bone) };
+  });
 }
 
 /** Draw a native transparent component using the exact same transform as the DOM preview. */

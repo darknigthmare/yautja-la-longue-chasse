@@ -70,7 +70,7 @@
           "y": 229
         },
         "longSideRigPx": 220,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "aa83482548d2b197b297cc1ca6329489373a343522607187c3de379c8644187b",
@@ -500,7 +500,7 @@
           "y": 32
         },
         "longSideRigPx": 110,
-        "rotationDegrees": 0,
+        "rotationDegrees": 0.0,
         "status": "working-placement",
         "flipX": true
       },
@@ -738,7 +738,7 @@
           "y": 229
         },
         "longSideRigPx": 90,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "6d883ed3aa2b532b8a9ef9126c85c0145aaad12f12eb6cbf826578e2f02df958",
@@ -855,7 +855,7 @@
           "y": 229
         },
         "longSideRigPx": 220,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "3479ca9b799477523afdc99211060100b7aa85ffc4bc10a585bf8104c32895b3",
@@ -973,7 +973,7 @@
           "y": 229
         },
         "longSideRigPx": 140,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "a83688e2e1db69a85bb162a14e98e165ac12a5c711a683e99cf0b636ef4fdaa9",
@@ -1012,7 +1012,7 @@
           "y": 229
         },
         "longSideRigPx": 140,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "6f1056c7e886f224cb81408a90e78ffdea4abac9e541f09fe95a6425748fe486",
@@ -1026,7 +1026,11 @@
       ],
       "revisionOf": null,
       "artStatus": "generated-unvalidated",
-      "canonicalFidelity": "not-certified-1-to-1"
+      "canonicalFidelity": "not-certified-1-to-1",
+      "muzzle": {
+        "x": 548,
+        "y": 32
+      }
     },
     {
       "id": "exiled-hook-war-club-phg",
@@ -1324,7 +1328,7 @@
           "y": 229
         },
         "longSideRigPx": 115,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "081dec49e38338812c7eb224304f4539f9c23b660b08c2eeba2b086d42012d00",
@@ -1366,7 +1370,7 @@
           "y": 229
         },
         "longSideRigPx": 130,
-        "rotationDegrees": 0,
+        "rotationDegrees": 0.0,
         "status": "working-placement",
         "flipX": true
       },
@@ -1521,7 +1525,7 @@
           "y": 229
         },
         "longSideRigPx": 130,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "ca1d040e2770904aea52802bcd9d4f48e8b3e81adad7b2521d8cad7c33a674a8",
@@ -1638,7 +1642,7 @@
           "y": 32
         },
         "longSideRigPx": 95,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "cc281895c278fcffba8abe79f1060c93a444d51d7bb5c4cd1bc3aa5e2895978e",
@@ -1792,7 +1796,7 @@
           "y": 229
         },
         "longSideRigPx": 100,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "fdd1c332a4cf371d2b5fcffca3caeb3fb8c08926106d11a4e95f1e9308845dfa",
@@ -2066,7 +2070,7 @@
           "y": 229
         },
         "longSideRigPx": 100,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "aef25ca777ea609a05c44edfb39bccac94e3a089e798c4e4f3aa3d865ed0031b",
@@ -2105,7 +2109,7 @@
           "y": 229
         },
         "longSideRigPx": 220,
-        "rotationDegrees": 90,
+        "rotationDegrees": 90.0,
         "status": "working-placement"
       },
       "sha256": "f7d16dbcc72afd326e47f17177c70550308325ec80770f74e02a93fc4f0c2d69",
@@ -2559,7 +2563,7 @@
         "height": 127
       },
       "pivot": {
-        "x": 154,
+        "x": 154.0,
         "y": 109.64999999999999
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -2678,7 +2682,7 @@
       },
       "pivot": {
         "x": 93.67,
-        "y": 42
+        "y": 42.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -2786,7 +2790,7 @@
       },
       "pivot": {
         "x": 275.08,
-        "y": 18
+        "y": 18.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -2857,8 +2861,8 @@
         "height": 190
       },
       "pivot": {
-        "x": 132,
-        "y": 96
+        "x": 132.0,
+        "y": 96.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3007,7 +3011,7 @@
       },
       "pivot": {
         "x": 644.0000000000001,
-        "y": 33
+        "y": 33.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3067,7 +3071,7 @@
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
-        "x": 133,
+        "x": 133.0,
         "y": 35.28
       }
     },
@@ -3160,7 +3164,7 @@
         "height": 169
       },
       "pivot": {
-        "x": 14,
+        "x": 14.0,
         "y": 147.06
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -3232,7 +3236,7 @@
         "height": 272
       },
       "pivot": {
-        "x": 124,
+        "x": 124.0,
         "y": 176.8
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -3257,7 +3261,7 @@
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
-        "x": 46,
+        "x": 46.0,
         "y": 57.12
       }
     },
@@ -3346,7 +3350,7 @@
       },
       "pivot": {
         "x": 463.5,
-        "y": 25
+        "y": 25.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3418,7 +3422,7 @@
       },
       "pivot": {
         "x": 34.72,
-        "y": 78
+        "y": 78.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3690,7 +3694,7 @@
       },
       "pivot": {
         "x": 64.4,
-        "y": 120
+        "y": 120.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3715,7 +3719,7 @@
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
         "x": 151.34,
-        "y": 33
+        "y": 33.0
       }
     },
     {
@@ -3766,7 +3770,7 @@
         "height": 71
       },
       "pivot": {
-        "x": 39,
+        "x": 39.0,
         "y": 28.8
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -3803,7 +3807,7 @@
       },
       "pivot": {
         "x": 646.41,
-        "y": 43
+        "y": 43.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -3957,7 +3961,7 @@
       },
       "pivot": {
         "x": 493.5,
-        "y": 79
+        "y": 79.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -4054,7 +4058,7 @@
       "canonicalFidelity": "not-certified-1-to-1",
       "muzzle": {
         "x": 3.33,
-        "y": 38
+        "y": 38.0
       }
     },
     {
@@ -4106,7 +4110,7 @@
       },
       "pivot": {
         "x": 54.5,
-        "y": 603
+        "y": 603.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -4141,7 +4145,7 @@
         "height": 532
       },
       "pivot": {
-        "x": 42,
+        "x": 42.0,
         "y": 63.96
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -4178,7 +4182,7 @@
       },
       "pivot": {
         "x": 42.2,
-        "y": 22
+        "y": 22.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5030,7 +5034,7 @@
       },
       "pivot": {
         "x": 21.5,
-        "y": 455
+        "y": 455.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5102,7 +5106,7 @@
       },
       "pivot": {
         "x": 34.5,
-        "y": 361
+        "y": 361.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5173,8 +5177,8 @@
         "height": 153
       },
       "pivot": {
-        "x": 76,
-        "y": 77
+        "x": 76.0,
+        "y": 77.0
       },
       "pivotStatus": "source-kit-grip-working-registration",
       "registration": {
@@ -5249,7 +5253,7 @@
         "height": 197
       },
       "pivot": {
-        "x": 33,
+        "x": 33.0,
         "y": 17.91
       },
       "pivotStatus": "source-kit-grip-working-registration",
@@ -8700,6 +8704,36 @@
       ],
       "grouping": "single-component",
       "note": "Adaptation de la référence utilisateur reference.webp. Arme séparée du personnage ; surfaces cachées et petits détails reconstruits. Calage de travail.",
+      "artStatus": "generated-unvalidated",
+      "canonicalFidelity": "not-certified-1-to-1",
+      "balanceSource": "la-longue-chasse-game-design"
+    },
+    {
+      "id": "emissary2-neca-rifle-view",
+      "label": "Emissary #2 — fusil, vue NECA",
+      "family": "firearm",
+      "character": "emissary2",
+      "binding": {
+        "kind": "weapon",
+        "id": "rifle"
+      },
+      "referenceIds": [
+        "v183-emissary2-arme-emissary-2-rifle"
+      ],
+      "sourceUrls": [
+        "https://necaonline.com/2019/02/predator-2018-7-scale-action-figure-ultimate-emissary-2/",
+        "https://store.necaonline.com/blogs/news/shipping-this-week-ultimate-emissary-predator-3"
+      ],
+      "defaultAssetId": "emissary2-rifle-packout-view-neca",
+      "visuals": [
+        {
+          "assetId": "emissary2-rifle-packout-view-neca",
+          "role": "main",
+          "state": "default"
+        }
+      ],
+      "grouping": "explicit-cosmetic-view",
+      "note": "Choix cosmétique explicite de la vue du fusil fournie avec Emissary #2. Le groupe historique #1/#2 conserve son image #1 et sa vue alternative #2 ; ce choix ne déclare pas une arme physique différente, ne crée aucune famille d’inventaire et conserve le déblocage ainsi que les statistiques du rifle existant. Placement de travail, fidélité 1:1 non certifiée.",
       "artStatus": "generated-unvalidated",
       "canonicalFidelity": "not-certified-1-to-1",
       "balanceSource": "la-longue-chasse-game-design"

@@ -11,7 +11,7 @@ import { homeworldIdleBreathV1 } from './homeworldRigMotionV1';
  * These individual source assets explicitly have no native walk cycle.
  * Culling remains with the owning scene, so only visible actors request images. */
 export default function HomeworldNpcSpriteV84({
-  npcId, role, regionId, facing = 1, height, moving = false, preserveNativeMotion = false, style, children, seconds = 0, reducedMotion = false,
+  npcId, role, regionId, facing = 1, height, moving = false, preserveNativeMotion = false, style, children, seconds, reducedMotion = false,
 }: {
   npcId: string;
   role?: HomeworldNpcVariantRoleV84;
@@ -40,7 +40,7 @@ export default function HomeworldNpcSpriteV84({
     data-native-facing={variant.nativeFacing}
     data-display-facing={facing}
     data-native-animation-status={variant.motionStatus}
-    data-idle-motion-v246="single-drawing-breath"
+    data-idle-motion-v246={seconds === undefined ? undefined : "single-drawing-breath"}
     data-actor-moving={moving}
     src={variant.src} alt="" aria-hidden="true" draggable={false}
     width={variant.sourceWidth} height={variant.sourceHeight}
@@ -50,7 +50,7 @@ export default function HomeworldNpcSpriteV84({
       position: 'absolute', maxWidth: 'none', pointerEvents: 'none', userSelect: 'none',
       left: -variant.pivot.x * scale, top: -variant.pivot.y * scale,
       width: variant.sourceWidth * scale, height: variant.sourceHeight * scale,
-      transform: `scale(${facing * variant.nativeFacing}, ${homeworldIdleBreathV1(seconds, key, reducedMotion)})`,
+      transform: seconds === undefined ? `scaleX(${facing * variant.nativeFacing})` : `scale(${facing * variant.nativeFacing}, ${homeworldIdleBreathV1(seconds, key, reducedMotion)})`,
       transformOrigin: `${variant.pivot.x * scale}px ${variant.pivot.y * scale}px`,
       ...style,
     }}

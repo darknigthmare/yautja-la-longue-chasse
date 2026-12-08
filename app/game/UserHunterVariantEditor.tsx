@@ -122,6 +122,10 @@ export default function UserHunterVariants({ appearance, onChange, disabled = fa
         <button type="button" aria-pressed={group === "equipment"} onClick={() => setGroup("equipment")}>Équipement</button>
         <button type="button" aria-pressed={group === "body"} onClick={() => setGroup("body")}>Anatomie</button>
       </div>
+      {group === "body" && <p className={styles.description} data-user-part-fit-v251>
+        Les bras, avant-bras, cuisses et jambes empruntés à un autre corps s’ajustent aux articulations du corps sélectionné.
+        Leur dessin conserve ses proportions ; les contours de peau et les raccords du torse restent à vérifier dans l’aperçu.
+      </p>}
       <div className={styles.parts} data-user-variant-parts={group}>
         {slots.filter(key => choices(key).length > 0).map(key => {
           const current = parts.find(part => part.slot === key);

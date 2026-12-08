@@ -97,6 +97,7 @@ const CATALOGUE_APTITUDES: Readonly<Partial<Record<string, HoundAptitudeV147>>> 
   "original-companion-09": "driver",
   "original-companion-10": "driver",
   "user-preddog-2018": "guard",
+  "tracker-hound-2010": "tracker",
   breche: "tracker",
   silex: "guard",
   rhazor: "driver",

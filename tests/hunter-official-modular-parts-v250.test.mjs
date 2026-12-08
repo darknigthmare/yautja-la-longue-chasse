@@ -100,11 +100,10 @@ for (const link of links) {
   });
 }
 
-test("the absent large braid, spiked biomask and terminal mace have no guessed modular link", () => {
+test("the absent large braid and terminal mace have no guessed modular link", () => {
   const before = api.applyHunterMorphologyProfileV185(api.defaultSave().appearance, "hornhead-life-and-death");
   for (const id of [
     "v185-spiked-tail-kenner-predlocks-spiked-tail-dreadlocks-en-grosse-tresse",
-    "v185-spiked-tail-kenner-masque-accessoire-spiked-tail-biomask-orne-de-pointes",
     "v185-spiked-tail-kenner-dos-ornement-spiked-tail-masse-terminale-fixee-aux-meches",
   ]) {
     assert.equal(api.hunterOfficialModularPartV250(id), null);

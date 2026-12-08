@@ -6,6 +6,7 @@
  * The campaign caller saves the roster and the clan-mark balance together.
  */
 import catalogue from "../data/companionCatalogueV56.json";
+import additionsV251 from "../data/houndCatalogueAdditionsV251.json";
 import residentArt from "../../../public/game/companions/actors-v1/manifest.json";
 import additionalResidentArt from "../data/residentHoundArtV147.json";
 import type { ShipId } from "../shipCatalogue";
@@ -38,7 +39,7 @@ export interface HoundCatalogueEntryV147 {
   readonly alphaBounds: readonly [number, number, number, number];
 }
 
-export const HOUND_CATALOGUE_V147: readonly HoundCatalogueEntryV147[] = Object.freeze(catalogue.entries.map(entry => Object.freeze({
+export const HOUND_CATALOGUE_V147: readonly HoundCatalogueEntryV147[] = Object.freeze([...catalogue.entries, ...additionsV251.entries].map(entry => Object.freeze({
   id: entry.id, name: entry.name, description: entry.description, imagePath: entry.imagePath,
   facing: entry.facing === "right" ? "right" as const : "left" as const,
   width: entry.width, height: entry.height,

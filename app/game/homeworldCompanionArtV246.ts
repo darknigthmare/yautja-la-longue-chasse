@@ -18,14 +18,28 @@ const identityPrefix: Readonly<Record<string, string>> = {
   'user-preddog-2018': 'assassin-hound-2018',
 };
 
-export function traversalHoundSourcesV246(companion: { id: string; catalogueId?: string }): readonly string[] {
+export interface TraversalHoundIdentityV251 { id: string; catalogueId?: string | null }
+
+/** Old immutable departures predate catalogueId. Presentation may recover it
+ * only from the same recruited animal in the current campaign. Never borrow
+ * the active dog's picture for a different saved individual or change replay data. */
+export function traversalHoundIdentityV251(companion: TraversalHoundIdentityV251,
+  campaign: readonly TraversalHoundIdentityV251[] = []): TraversalHoundIdentityV251 {
+  if (companion.catalogueId) return companion;
+  const matches = campaign.filter(candidate => candidate.id === companion.id);
+  const match = matches.length === 1 ? matches[0] : undefined;
+  return match?.catalogueId && houndCatalogueEntryV147(match.catalogueId)
+    ? { ...companion, catalogueId: match.catalogueId } : companion;
+}
+
+export function traversalHoundSourcesV246(companion: { id: string; catalogueId?: string | null }): readonly string[] {
   const prefix = identityPrefix[companion.catalogueId ?? companion.id];
   return prefix ? source.assets.filter(asset => asset.id.startsWith(prefix + '-')).map(asset => asset.src) : [];
 }
 
 /** Use each recruited animal's real identity. Original companions keep their
  * own drawing; a missing cycle never reskins them as one of the film hounds. */
-export function traversalHoundFrameV246(companion: { id: string; catalogueId?: string }, pose: CompanionPoseV246,
+export function traversalHoundFrameV246(companion: { id: string; catalogueId?: string | null }, pose: CompanionPoseV246,
   options: { reducedMotion?: boolean; biting?: boolean } = {}): TraversalHoundFrameV246 | null {
   const identity = companion.catalogueId ?? companion.id, prefix = identityPrefix[identity];
   if (prefix) {

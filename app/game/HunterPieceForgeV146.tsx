@@ -76,7 +76,7 @@ const PATTERN_LABELS: Record<SkinPatternIdV146, string> = {
 };
 const EMPTY: PieceColorsV146 = { primary: null, secondary: null, accent: null, light: null };
 /** These native overlays have no independent surface on a supplied modular body. */
-const NATIVE_ONLY_PIECES_V250 = new Set<HunterPieceIdV146>(["skin-pattern", "eyes", "mandibles", "scars", "warpaint", "jewelry"]);
+const NATIVE_ONLY_PIECES_V250 = new Set<HunterPieceIdV146>(["eyes", "mandibles", "scars", "warpaint", "jewelry"]);
 
 function earnedForSave(save: SaveGame) {
   return earnedCosmeticsV146({ honor: save.profile.honor, rankId: save.profile.rankId, trophies: save.trophies,
@@ -428,19 +428,20 @@ export default function HunterPieceForgeV146({
     {tab === "catalogue" && <div className={styles.panel} data-workshop-catalogue-v249>
       <details className={styles.group}>
         <summary>Couverture de toutes les catégories</summary>
-        <p className={styles.note}>Les références liées à des pièces modulaires sont comptées séparément des modules natifs et des études fixes. Un ensemble de plusieurs pièces compte pour une référence ; son adaptation reste à valider.</p>
+        <p className={styles.note}>Les pièces modulaires et les modèles d’arsenal sont comptés séparément des modules natifs et des études fixes restantes. Plusieurs pièces ou modèles liés à une même référence comptent une seule fois ; leur adaptation reste à valider.</p>
         <div className={styles.coverageScroll}><table className={styles.coverageTable}>
           <caption>Références de la bible et disponibilité actuelle</caption>
-          <thead><tr><th>Catégorie</th><th>Modules natifs</th><th>Références modulaires</th><th>Teintes / matières</th><th>Études fixes</th><th>À illustrer / relier</th></tr></thead>
+          <thead><tr><th>Catégorie</th><th>Modules natifs</th><th>Références modulaires</th><th>Modèles d’arsenal</th><th>Teintes / matières</th><th>Études fixes restantes</th><th>À illustrer / relier</th></tr></thead>
           <tbody>{coverage.map(row => <tr key={row.slot} data-workshop-coverage-slot={row.slot}>
             <th scope="row">{OFFICIAL_SLOT_LABELS_V181[row.slot]}</th><td>{row.runtimeModuleCount}</td>
             <td data-workshop-modular-coverage-v250={row.slot}>{row.modularReferenceCount}</td>
+            <td data-workshop-arsenal-coverage-v251={row.slot}>{row.arsenalReferenceCount}</td>
             <td>{row.tintStudyCount + row.materialStudyCount}</td><td>{row.producedStudyCount}</td><td>{row.missingArtCount}</td>
           </tr>)}</tbody>
         </table></div>
       </details>
       <HunterOfficialVariantArchiveV181 appearance={draft} disabled={disabled}
-        onApply={id => { if (!disabled) setDraft(current => applyHunterOfficialVariantV181(current, id)); }} />
+        onApply={(id, modelId) => { if (!disabled) setDraft(current => applyHunterOfficialVariantV181(current, id, modelId)); }} />
     </div>}
 
     {tab === "pieces" && <div className={styles.panel}>
@@ -476,7 +477,7 @@ export default function HunterPieceForgeV146({
           <p className={styles.note}>Cette pièce sera visible avec une armure équipée qui la porte.</p>}
         {ZONES.map(zone => piece.zones[zone] ? zoneInput(zone, `${ZONE_LABELS[zone]} : ${piece.zones[zone]}`) : null)}
         {piece.light && zoneInput("light", `Lumière : ${piece.light}`)}
-        <label className={styles.zone}><span>Finition</span>
+        {pieceId !== "skin-pattern" && <label className={styles.zone}><span>Finition</span>
           <select disabled={disabled} value={colors.finish ?? ""} onChange={event => setDraft(current => {
             const pieces = { ...(current.piecesV146 ?? {}) };
             const next: PieceColorsV146 = { ...(pieces[pieceId] ?? EMPTY) };
@@ -491,14 +492,16 @@ export default function HunterPieceForgeV146({
               const locked = !!finish.unlock && !earned.includes(finish.unlock);
               return <option key={id} value={id} disabled={locked}>{finish.label}{locked ? " (à gagner)" : ""}</option>;
             })}
-          </select><span /></label>
+          </select><span /></label>}
         {piece.channel && <div className={styles.presets} aria-label="Teintes du clan">
           {CHROMATIC_PALETTE_PRESETS_V115.filter(item => item.channel === piece.channel).map(item =>
             <button key={item.hex} type="button" title={item.label} disabled={disabled}
               style={{ background: item.hex }} onClick={() => setPieceColor("primary", item.hex)}>
               <span className={styles.visuallyHidden}>{item.label}</span></button>)}
         </div>}
-        <p className={styles.note}>{draft.userVariant
+        <p className={styles.note}>{pieceId === "skin-pattern"
+          ? "Ces deux teintes colorent le motif choisi dans « Peau ». Choisis « Aucun » pour retrouver le dessin de peau d’origine."
+          : draft.userVariant
           ? "Les couleurs et finitions s’appliquent aux modules présents. Les zones suivent les ombres et reflets du dessin ; leur séparation artistique reste à valider. Les armes illustrées du catalogue conservent leurs couleurs source."
           : pieceId === "gauntlet"
           ? "L’aperçu et le brassard porté reprennent le boîtier, le couvercle, les rivets et les éléments lumineux de ce modèle. Sans teinte de lumière locale, le brassard reprend la couleur d’écran réglée dans Lumières."
@@ -548,9 +551,10 @@ export default function HunterPieceForgeV146({
 
     {tab === "body" && <div className={styles.panel}>
       {draft.userVariant && <p className={styles.note} data-modular-native-overlays-v250>
-        Les motifs et marques ci-dessous sont dessinés pour les six gabarits natifs. Le corps modulaire conserve les motifs de son image ; ses couleurs et matières restent réglables dans « Pièces ».
+        Le motif choisi se superpose à la peau de chaque segment, sous les équipements, et suit ses mouvements.
+        « Aucun » conserve les motifs de l’image d’origine. Les marques gagnées ci-dessous restent réservées aux gabarits natifs.
       </p>}
-      <fieldset className={styles.group} disabled={disabled || Boolean(draft.userVariant)}>
+      <fieldset className={styles.group} disabled={disabled} data-user-skin-pattern-v251={draft.userVariant ? "supported" : undefined}>
         <legend>Motif de peau</legend>
         <label><input type="radio" name="pattern-v146" checked={!draft.skinPatternIdV146}
           onChange={() => setDraft(current => ({ ...current, skinPatternIdV146: null }))} /> Aucun</label>

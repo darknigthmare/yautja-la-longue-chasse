@@ -21,6 +21,8 @@ import { userHunterPartChromaticsV250 } from "./userHunterPartChromaticsV250";
 import { hunterFarGreaveColorPieceV178, pieceForArmorSlotV146 } from "./hunterPiecesV146";
 import { hunterLaserEmitter, hunterLaserHex, hunterLaserRays } from "./hunterLaserOptics";
 import { HunterMarksOverlayV146, SkinPatternSurfaceV146 } from "./HunterCosmeticOverlaysV146";
+import UserHunterPaintedSurfaceV251 from "./UserHunterPaintedSurfaceV251";
+import { userHunterPartNeedsComposedSurfaceV251 } from "./userHunterPartCanvasV251";
 import DecalSurfaceV133 from "./DecalSurfaceV133";
 import { maskChromaticsForAppearanceV131 } from "./hunterChromaticsV113";
 import { HUNTER_SKIN_FILTERS_V114, HUNTER_DREAD_FILTERS_V114, HUNTER_ARMOR_FILTERS_V114 } from "./hunterPaletteFiltersV114";
@@ -732,12 +734,17 @@ export function HunterRigPreview({
             }));
           return <span key={layer.renderKey} data-mounted-body-layer={layer.renderKey}
             style={blending ? { ...fullCanvasImage, mixBlendMode: "plus-lighter", opacity: layer.opacity } : undefined}>
-            {tint ? <ChromaticSurfaceV113
+            {userHunterPartNeedsComposedSurfaceV251(layer.part.slot, appearance)
+              ? <UserHunterPaintedSurfaceV251 appearance={appearance} part={layer.part} base={base}
+                slot={`user-variant-${layer.part.slot}`}
+                style={{ ...fullCanvasImage, zIndex: layer.part.z, transform: cssMatrix(layer.matrix), opacity: blending ? 1 : layer.opacity }} />
+              : tint ? <ChromaticSurfaceV113
               appearance={{ chromaticsV113: tint.channel === "biomask" ? maskChromaticsForAppearanceV131(appearance) : appearance.chromaticsV113,
                 piecesV146: appearance.piecesV146 }} channel={tint.channel} piece={tint.piece}
               maskPath={layer.part.src} placement={layer.part.placement} materialInRigFrame
               style={{ ...fullCanvasImage, zIndex: layer.part.z, transform: cssMatrix(layer.matrix), opacity: blending ? 1 : layer.opacity }}
-              slot={`user-variant-${layer.part.slot}`} base={base} /> : base}</span>;
+              slot={`user-variant-${layer.part.slot}`} base={base} /> : base}
+          </span>;
         });
         // Add premultiplied samples only within this part. Source-over between
         // two half-opacity views would make opaque overlap 25% transparent.

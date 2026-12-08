@@ -5,8 +5,9 @@ import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration,
   producedArsenalCasterDrawsBehindBody, producedArsenalCasterIncludesMount, producedArsenalCasterRegistration,
   producedArsenalWristCannonRegistration, producedArsenalMuzzlePoint,
   selectedProducedArsenal, type ProducedArsenalVisual } from "./producedArsenal";
-import { drawUserHunterVariantLayer, hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
+import { hunterAppearanceHasMask, normalizeUserHunterVariant, retargetUserHunterRigFrame, userHunterVariantLayers,
   userHunterVariantParts } from "./userHunterVariants";
+import { drawPaintedUserHunterLayerV251 } from "./userHunterPartCanvasV251";
 import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
@@ -4783,7 +4784,7 @@ function drawUserHunterInHunt(
   if (!layers.length || layers.some(layer => !assets.hunterUserVariants[layer.part.id])) return false;
   frame = retargetUserHunterRigFrame(appearance, frame);
   const events: { z: number; draw: () => void }[] = layers.map(layer => ({ z: layer.part.z,
-    draw: () => { drawUserHunterVariantLayer(context, assets.hunterUserVariants[layer.part.id], layer); } }));
+    draw: () => { drawPaintedUserHunterLayerV251(context, assets.hunterUserVariants[layer.part.id], layer, appearance); } }));
   const add = (z: number, draw: () => void) => events.push({ z, draw });
   const player = state.player;
   const fieldWork = currentHuntFieldWorkV112(state, player);
