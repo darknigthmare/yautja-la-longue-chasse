@@ -448,6 +448,9 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
        (model.id!==WRECK_SALVAGE_V22.carrierModelId||command.loaned||
         !!state.wreckSalvageV22||!owned||!state.circulationPermit))
       return refuse('La récupération du ravin exige ta moto personnelle et un composant non déjà ramené.');
+    if(route===WRECK_SALVAGE_V22.route && owned &&
+       (owned.condition<65||owned.energy<70))
+      return refuse('Prépare ta moto pour le ravin : au moins 65 % de châssis et 70 % de réserve avant l’expédition.');
     if(route==='forge-delivery'&&(model.id!==FORGE_DELIVERY_MODEL||
       !(owned?.acquiredBy==='purchase' || owned?.acquiredBy==='quest' &&
         state.serpentHuntRewardV1?.fulfillment==='granted-bike')||state.forgeDelivery))
