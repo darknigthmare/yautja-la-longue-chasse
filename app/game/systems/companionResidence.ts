@@ -5,6 +5,9 @@ import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from './rareHuntCompanionsV1';
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, isKnownYoungBloodV1, knownYoungBloodGateV1 } from './knownYoungBloodCompanionsV1';
 import { HISTORICAL_YOUNG_BLOODS_V1, isHistoricalYoungBloodV1, historicalYoungBloodGateV1 } from './historicalYoungBloodsV1';
+import { isHistoricalFarewellIdV1, historicalFarewellScriptV1, historicalFarewellWindowV1,
+  historicalFarewellInspectionV1, type HistoricalFarewellRecordV1 } from './historicalFarewellsV1';
+import { galacticChronologyV1 } from './galacticChronologyV1';
 
 import { companionLoyaltyContractV1, isLoyalPilotV1, loyaltyChapterForV1, LOYALTY_CHAPTERS_COUNT_V1, type LoyaltyArcV1 } from './companionLoyaltyContractsV1';
 import type { HuntInsertionOutcome } from './huntInsertion';
@@ -296,6 +299,9 @@ export interface CompanionResidenceState {
   /** Additive V1 sidecar. Omitted from old saves; written only on an explicit
    * personal quest action and never derived from stored scores. */
   loyalty?: LoyaltyArcV1[];
+  /** A conversation-only memorial sidecar. Retained after film departures,
+   * and never interpreted as an item or a replacement for six loyalty hunts. */
+  historicalFarewellsV1?: HistoricalFarewellRecordV1[];
 }
 export type CompanionResidenceInspection = { status: 'absent' | 'valid' | 'future-version' | 'invalid-save'; state: CompanionResidenceState | null };
 
@@ -345,7 +351,9 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   if (object(raw) && count(raw.version) && raw.version > COMPANION_RESIDENCE_VERSION) return { status: 'future-version', state: null };
   const invalid: CompanionResidenceInspection = { status: 'invalid-save', state: null };
   const hasLoyalty = object(raw) && Object.hasOwn(raw, 'loyalty');
-  if (!object(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'clanCapacity', 'contacts', 'members', ...(hasLoyalty ? ['loyalty'] : [])]) ||
+  const hasFarewells = object(raw) && Object.hasOwn(raw, 'historicalFarewellsV1');
+  if (!object(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'clanCapacity', 'contacts', 'members',
+    ...(hasLoyalty ? ['loyalty'] : []), ...(hasFarewells ? ['historicalFarewellsV1'] : [])]) ||
       raw.version !== COMPANION_RESIDENCE_VERSION || raw.ownerCreatedAt !== ownerCreatedAt || !identity(ownerCreatedAt) ||
       !count(raw.revision) || typeof raw.clanCapacity !== 'number' || ![7, 13, 19].includes(raw.clanCapacity) || !Array.isArray(raw.contacts) ||
       raw.contacts.length > COMPANION_PILOT_IDS.length || !Array.isArray(raw.members) || raw.members.length > COMPANION_RESIDENCE_DEFINITIONS.length) return invalid;
@@ -446,6 +454,18 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
       loyalty.push(JSON.parse(JSON.stringify(arc)) as LoyaltyArcV1);
     }
   }
+  const historicalFarewellsV1:HistoricalFarewellRecordV1[] = [];
+  if(hasFarewells){
+    if(!Array.isArray(raw.historicalFarewellsV1)||raw.historicalFarewellsV1.length>5)return invalid;
+    for(const farewell of raw.historicalFarewellsV1){
+      if(!historicalFarewellInspectionV1(farewell)||
+         historicalFarewellsV1.some(existing=>existing.id===farewell.id)||
+         !members.some(member=>member.id===farewell.id)||
+         !contacts.some(contact=>contact.id===farewell.id&&contact.stage==='recruited'))
+        return invalid;
+      historicalFarewellsV1.push(JSON.parse(JSON.stringify(farewell)) as HistoricalFarewellRecordV1);
+    }
+  }
   const occupied = new Set<string>();
   for (const member of members) {
     for (const slot of [member.installation && { host: member.installation.host, berth: member.installation.berth },
@@ -459,7 +479,8 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   if (raw.revision === 0 && (contacts.length || members.length || raw.clanCapacity !== 7)) return invalid;
   return { status: 'valid', state: { version: COMPANION_RESIDENCE_VERSION, ownerCreatedAt, revision: raw.revision,
     clanCapacity: raw.clanCapacity as 7 | 13 | 19, contacts, members,
-    ...(hasLoyalty ? { loyalty } : {}) } };
+    ...(hasLoyalty ? { loyalty } : {}),
+    ...(hasFarewells ? { historicalFarewellsV1 } : {}) } };
 }
 
 export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' | 'expeditionRoster' |
@@ -585,6 +606,13 @@ export function evaluateCompanionResidenceCampaign(state: CompanionResidenceStat
         return { allowed:false, reason:'La chasse personnelle doit correspondre à une progression de campagne authentique.' };
     }
   }
+  for(const record of state.historicalFarewellsV1??[]){
+    const actualYear=galacticChronologyV1(save).year;
+    if(actualYear===null||actualYear<record.yearAtFirstChoice||
+       !companionHasRecruitment(save,record.id)||
+       !state.members.some(member=>member.id===record.id))
+      return {allowed:false,reason:'Un entretien historique ne peut être antidaté, cloné ou transféré à une autre campagne.'};
+  }
   for (const contact of state.contacts) {
     const definition = companionRecruitmentDefinition(contact.id)!;
     const progress = save.missionProgress?.[definition.missionId];
@@ -614,6 +642,8 @@ export type CompanionResidenceCommand =
   | { type: 'prepare-contact'; id: CompanionPilotId; stepId: string; choiceId: string }
   | { type: 'begin-loyalty'; id: import('./companionLoyaltyContractsV1').LoyalPilotIdV1 }
   | { type: 'loyalty-respond'; id: import('./companionLoyaltyContractsV1').LoyalPilotIdV1; choiceId: string }
+  | { type: 'historical-farewell-choice'; id: import('./historicalFarewellsV1').HistoricalFarewellIdV1;
+      stepId:string; choiceId:string }
   | { type: 'plan-refit'; id: CompanionResidentId; host: CompanionHost }
   | { type: 'fund-refit' | 'complete-refit' | 'cancel-refit' | 'reserve' | 'suspend' | 'resume'; id: CompanionResidentId }
   | { type: 'expand-clan-quarters' };
@@ -685,6 +715,8 @@ function validCommand(action: unknown): action is CompanionResidenceAction {
   if (action.type === 'discover' || action.type === 'expand-clan-quarters') return exact(action, base);
   if (action.type === 'accept-contact' || action.type === 'cancel-contact' || action.type === 'recruit') return exact(action, [...base, 'id']) && !!companionRecruitmentDefinition(action.id);
   if (action.type === 'prepare-contact') return exact(action, [...base, 'id', 'stepId', 'choiceId']) && !!companionRecruitmentDefinition(action.id) && identity(action.stepId) && identity(action.choiceId);
+  if (action.type === 'historical-farewell-choice') return exact(action,[...base,'id','stepId','choiceId']) &&
+    isHistoricalFarewellIdV1(action.id) && identity(action.stepId) && identity(action.choiceId);
   if (action.type === 'begin-loyalty') return exact(action, [...base, 'id']) && isLoyalPilotV1(action.id);
   if (action.type === 'loyalty-respond') return exact(action, [...base, 'id', 'choiceId']) &&
     isLoyalPilotV1(action.id) && identity(action.choiceId);
@@ -710,13 +742,42 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   if (!room) return refuse('Approche physiquement un poste de bord avant de confirmer cette action.');
   const next: CompanionResidenceState = { ...state, members: state.members.map(member => JSON.parse(JSON.stringify(member)) as CompanionResident),
     contacts: state.contacts.map(contact => JSON.parse(JSON.stringify(contact)) as CompanionContact),
-    ...(state.loyalty ? { loyalty: state.loyalty.map(arc => JSON.parse(JSON.stringify(arc)) as LoyaltyArcV1) } : {}) };
+    ...(state.loyalty ? { loyalty: state.loyalty.map(arc => JSON.parse(JSON.stringify(arc)) as LoyaltyArcV1) } : {}),
+    ...(state.historicalFarewellsV1 ? { historicalFarewellsV1:
+      state.historicalFarewellsV1.map(entry=>JSON.parse(JSON.stringify(entry)) as HistoricalFarewellRecordV1) } : {}) };
   const finish = (message: string, balance = marks, roster?: ExpeditionRoster): CompanionResidenceResult => {
     next.revision += 1;
     return { accepted: true, changed: true, state: next, clanMarks: balance, message, ...(roster ? { expeditionRoster: roster } : {}) };
   };
   const same = (message: string): CompanionResidenceResult => ({ accepted: true, changed: false, state: current, clanMarks: marks, message });
   const archive = room === 'clan-archives' || room === 'archives';
+  if (action.type === 'historical-farewell-choice'){
+    if(!archive)return refuse('Un adieu personnel se tient aux archives réelles du Clan Ship.');
+    const member=next.members.find(entry=>entry.id===action.id);
+    if(!member||member.relation!=='active'||!companionHasRecruitment(save,action.id)||
+       member.deployment||member.refit||companionResidenceAvailability(save,member)!=='ready')
+      return refuse('Ce chasseur doit être vivant, recruté, présent et libre de mission ou de travaux.');
+    const window=historicalFarewellWindowV1(save,action.id);
+    if(!window.available)return refuse(window.reason);
+    const script=historicalFarewellScriptV1(action.id)!;
+    const existing=next.historicalFarewellsV1?.find(entry=>entry.id===action.id);
+    const step=script.steps[existing?.choiceIds.length??0];
+    if(!step)return same('Les trois adieux de ce chasseur sont déjà enregistrés. Son départ historique reste obligatoire.');
+    if(action.stepId!==step.id)return refuse('Cette étape ne correspond pas à la conversation actuellement disponible.');
+    const choice=step.choices.find(option=>option.id===action.choiceId);
+    if(!choice?.accepted)return refuse(choice?.response??'Décision de dialogue inconnue.');
+    if(existing)existing.choiceIds.push(choice.id);
+    else {
+      const currentYear=galacticChronologyV1(save).year;
+      if(currentYear===null)return refuse('Date galactique non établie.');
+      next.historicalFarewellsV1=[...(next.historicalFarewellsV1??[]),
+        {id:action.id,yearAtFirstChoice:currentYear,choiceIds:[choice.id]}];
+    }
+    const completed=(existing?.choiceIds.length??1)===script.steps.length;
+    return finish(choice.response+(completed
+      ? ' Les adieux sont enregistrés aux archives. Aucun masque, arme ou droit de possession n’est transféré.'
+      : ' La prochaine conversation se tient à nouveau aux archives.'));
+  }
   if (action.type === 'begin-loyalty' || action.type === 'loyalty-respond') {
     if (!archive) return refuse('Parle avec ton compagnon aux archives pour commencer ou conclure son chapitre.');
     const member = next.members.find(entry => entry.id === action.id);
