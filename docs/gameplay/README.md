@@ -1,5 +1,14 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V20 — Peintures payantes des véhicules réellement possédés
+
+- **[Bible V20 et recette détaillée](peintures-vehicules-reels-v20.md)** : 18 Marques proposées pour un service réel au garage, 3 canaux, 6 livrées, **un véhicule déjà possédé** et aucun ajout de modèle.
+- **[Peinture validée](../../app/game/systems/mobility/vehicleLiveryV20.ts)** et **[réducteur natif](../../app/game/systems/mobility/ledger.ts)** : sauvegarde optionnelle `owned[].liveryV20`, paiement et révision atomiques, refus de double clic et couleurs injectées ; les modules, distances et dégâts sont inchangés.
+- **[Éditeur au comptoir](../../app/game/MobilityLiveryPanelV20.tsx)**, **[garage](../../app/game/MobilityGarage.tsx)**, **[piste 2D](../../app/game/MobilityDrivingYard.tsx)**, **[registre de provenance](../../app/game/systems/ownershipRegistryV1.ts)** : les motifs de l'exemplaire se voient pendant la conduite, jamais sur une monture ou un engin emprunté.
+- **[Tests du vrai moteur](../../tests/mobility-vehicle-livery-v20.test.mjs)** et **[workflow dédié](../../.github/workflows/yautja-vehicle-livery-v20.yml)** : code enregistré ; l'exécution CI, le build et la recette navigateur ne sont **pas automatiquement validés** par la présence des tests.
+- **Reste à produire** : plusieurs exemplaires physiques identiques, pigments gagnés dans le monde, teintes par pièce 1:1, véritables peintures de réacteurs et de véhicules historiques.
+
+
 > **PR #269 — branche de développement, audit V5 (07/12/2026)**. Le lot rassemble les bibles de conception et une **première livraison de code V3 non fusionnée** (2 Acolytes recrutables en réserve et déployables en trio après accord/alcôve, presets cosmétiques et plans de garage, registres de propriété). `main` n'est pas modifié ; aucune CI complète / recette navigateur / fidélité artistique 1:1 n'est encore revendiquée.
 
 ## V19 — Sellerie des montures : fatigue réelle, origine et BOND
