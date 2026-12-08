@@ -187,6 +187,7 @@ import cradleArt from './data/buriedCradleArt.json';
 import { actCompanionResidence, bindCompanionResidenceMission, settleCompanionResidenceMission, releaseCompanionResidenceMission,
   registerCompanionResidenceRecruitment, registerInstalledExpeditionCrew, expeditionCrewMatchesCabins, expeditionBoardingIssue,
   availableClanResidenceCrew, clanResidenceCrewPostRooms, type CompanionResidenceAction, type CompanionResidenceObservation } from './systems/companionResidence';
+import { verifiedLoyaltyCombatForHuntV26 } from "./systems/companionLoyaltyMasteryBridgeV26";
 import { createWolfCastleVisit, inspectWolfCastleVisit, actWolfCastle, applyWolfCastleCheckpoint, type WolfCastleAction, type WolfCastleCheckpoint } from "./systems/wolfCastle";
 import { createPlanetArrival, inspectPlanetArrival, completePlanetArrivalHandoff, planetArrivalDestination, type PlanetArrivalState } from "./systems/planetArrival";
 import { deriveMenuSceneKeyV1 } from "./systems/menuSceneKeyV1";
@@ -8306,8 +8307,12 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             insertionPlan={huntResumePayload?.insertionPlan}
             insertionRunId={huntResumePayload?.insertionRunId}
             insertionShipId={huntResumePayload?.insertionShipId}
-            loyaltyPledgedIds={activeMissionSave.companionResidence?.loyalty
-              ?.filter(arc=>arc.status==='pledged').map(arc=>arc.id) ?? []}
+            loyaltyCombatV26={verifiedLoyaltyCombatForHuntV26(
+              activeMissionSave,
+              huntResumePayload?.insertionPlan ?? DEFAULT_PLAN,
+              huntResumePayload?.insertionShipId ?? selectedShipId,
+              {missionId:selectedMission.id,encounterRun:activeMissionSave.missionProgress[selectedMission.id].attempts},
+            )}
             companionWardrobesV21={activeMissionSave.companionResidence?.wardrobesV21 ?? []}
             companionMasteryV22={activeMissionSave.companionResidence?.masteryV22 ?? []}
             loadout={activeMissionSave.loadout}
