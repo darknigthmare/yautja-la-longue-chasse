@@ -8,6 +8,8 @@ import {createMobilityLedger,FORGE_DELIVERY_MARKS,FORGE_DELIVERY_MODEL,mobilityS
 import {mobilityUpgradePreview,MOBILITY_BUILD_PLANS_V1,mobilityBuildNextV1,MOBILITY_STAT_LABELS} from './systems/mobility/workshop';
 import {CHASSIS_LIMIT_PER_MODEL_V21,CHASSIS_TOTAL_LIMIT_V21,chassisCountV21} from './systems/mobility/chassisV21';
 import {WRECK_SALVAGE_V22} from './systems/mobility/wreckSalvageV22';
+import {DERELICT_RECOVERY_V23} from './systems/mobility/derelictRecoveryV23';
+import {tribunalAccessV147} from './systems/honorTribunalV147';
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
 import MobilitySourcePreview from './MobilitySourcePreview';
@@ -27,7 +29,10 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
  const model=MOBILITY_CATALOGUE.find(d=>d.id===selected)!;
  const baseChassis=ledger.owned.find(v=>v.id===model.id);
  const extraChassis=ledger.chassisV21?.entries.filter(v=>v.id===model.id)??[];
- const chosenExtra=extraChassis.find(v=>v.chassisIdV21===selectedChassisV21);
+ const restoredChassis=ledger.derelictV23?.commissioned?.vehicle;
+ const recoveredChassis=restoredChassis?.id===model.id?restoredChassis:null;
+ const chosenExtra=extraChassis.find(v=>v.chassisIdV21===selectedChassisV21) ??
+   (recoveredChassis?.chassisIdV21===selectedChassisV21?recoveredChassis:undefined);
  const selectedChassisIdV21=chosenExtra?.chassisIdV21;
  const chassisArg=selectedChassisIdV21?{chassisIdV21:selectedChassisIdV21}:{};
  const owned=chosenExtra??baseChassis;
@@ -44,6 +49,21 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
  const serpentOffer=mobilitySerpentHuntOffer(save,ledger);
  const forgeGift=mobilityForgeCoolingOfferV1(ledger);
  const recoveredWreckOffer=wreckArmorOfferV22(ledger,model.id,selectedChassisIdV21);
+ const derelict=ledger.derelictV23;
+ const hauler=ledger.owned.find(item=>item.id===DERELICT_RECOVERY_V23.carrierModelId);
+ const lawful=!['exiled','bad-blood'].includes(save.justice?.declaration??'recognized')&&
+   tribunalAccessV147(save.tribunalV147).city;
+ const canAuthorizeDerelict=paidAllowed&&!derelict&&!!ledger.trophyHallRefit&&!!hauler&&
+   !!ledger.owned.find(item=>item.id===DERELICT_RECOVERY_V23.lostModelId)&&lawful&&
+   ledger.circulationPermit&&save.profile.honor>=DERELICT_RECOVERY_V23.requiredHonor&&
+   mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded');
+ const canHaulDerelict=paidAllowed&&!!derelict&&!derelict.recovered&&!!hauler&&lawful&&
+   hauler.condition>=DERELICT_RECOVERY_V23.requiredCondition&&
+   hauler.energy>=DERELICT_RECOVERY_V23.requiredEnergy;
+ const canCommissionDerelict=paidAllowed&&lawful&&!!derelict?.recovered&&!derelict.commissioned&&
+   save.profile.clanMarks>=DERELICT_RECOVERY_V23.restorationMarks&&
+   chassisCountV21(ledger,DERELICT_RECOVERY_V23.lostModelId)<CHASSIS_LIMIT_PER_MODEL_V21&&
+   ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!ledger.derelictV23?.commissioned)<CHASSIS_TOTAL_LIMIT_V21;
  const claimAllowed=paidAllowed&&reward?.status==='available'&&mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex('blooded');
  const purchaseRequirements=[
   !ledger.circulationPermit?'Passer le permis avec le Grav-Sled de formation.':null,
@@ -54,7 +74,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
  const modelChassisCountV21=chassisCountV21(ledger,model.id);
  const canBuyExtra=paidAllowed&&!!baseChassis&&model.kind==='machine'&&model.shopEnabled&&
    purchaseRequirements.length===0&&modelChassisCountV21<CHASSIS_LIMIT_PER_MODEL_V21&&
-   ledger.owned.length+(ledger.chassisV21?.entries.length??0)<CHASSIS_TOTAL_LIMIT_V21;
+   ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!ledger.derelictV23?.commissioned)<CHASSIS_TOTAL_LIMIT_V21;
  const permitAndRank=ledger.circulationPermit&&mobilityRankIndex(save.profile.rankId)>=mobilityRankIndex(model.minimumRank);
  const skimmer=model.id===SAND_SKIMMER_MODEL;
  const carrier=model.id===TROPHY_CARRIER_MODEL;
@@ -65,7 +85,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
  const deliveryBike=!selectedChassisIdV21&&model.id===FORGE_DELIVERY_MODEL&&
    (baseChassis?.acquiredBy==='purchase'||baseChassis?.acquiredBy==='quest'&&ledger.serpentHuntRewardV1?.fulfillment==='granted-bike');
  return <section className={styles.shell} aria-labelledby="mobility-title" data-mobility-garage>
-  <header className={styles.heading}><div><small>FORGES · COMPTOIR DES CONVOIS</small><h2 id="mobility-title">Registre de mobilité</h2><p>Commande, entretien et aire de conduite du clan</p></div><div className={styles.balance}><strong>{save.profile.clanMarks.toLocaleString('fr-FR')}</strong><span>marques de clan</span><span>Permis : {ledger.circulationPermit?'confirmé':'à obtenir'}</span><span data-mobility-owned-count={ledger.owned.length}>{ledger.owned.length+(ledger.chassisV21?.entries.length??0)} engin(s) au garage</span></div></header>
+  <header className={styles.heading}><div><small>FORGES · COMPTOIR DES CONVOIS</small><h2 id="mobility-title">Registre de mobilité</h2><p>Commande, entretien et aire de conduite du clan</p></div><div className={styles.balance}><strong>{save.profile.clanMarks.toLocaleString('fr-FR')}</strong><span>marques de clan</span><span>Permis : {ledger.circulationPermit?'confirmé':'à obtenir'}</span><span data-mobility-owned-count={ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!derelict?.commissioned)}>{ledger.owned.length+(ledger.chassisV21?.entries.length??0)+Number(!!derelict?.commissioned)} engin(s) au garage</span></div></header>
   {ledger.recoveryDebt>0&&<section className={styles.notice} aria-label="Dette de remorquage"><strong>Récupération à régler · {ledger.recoveryDebt} marques</strong><p>Le retour de sécurité conserve les dommages et la réserve. Les sorties personnelles et l’atelier sont suspendus jusqu’au règlement ; les chasses à pied restent accessibles.</p><button disabled={!allowed||save.profile.clanMarks<ledger.recoveryDebt} onClick={()=>order({type:'settle-recovery',expectedCost:ledger.recoveryDebt})}>Régler le remorquage · {ledger.recoveryDebt} marques</button></section>}
   {ride&&onRideCommand&&!ledger.active ? <MountRidingYardV156 key={`${save.createdAt}:ride:${ride.active!.id}`} state={ride} appearance={rideMount?.appearance} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onRideCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : ledger.active ? <MobilityDrivingYard key={`${save.createdAt}:${ledger.active.id}`} state={ledger} bindings={save.settings.controlBindings} suspended={suspended} onCommand={onCommand} onSound={onSound} createSceneAudio={createSceneAudio}/> : <>
    <section className={styles.notice} aria-label="Prêt de formation"><strong>{ledger.circulationPermit?'Aire des convois':'Obtenir le permis de circulation'}</strong><p>Un Grav-Sled est prêté pour les trois balises, un chargement et le retour au sas. Ce prêt ne donne ni propriété, ni rang, ni honneur.</p><button onClick={()=>order({type:'start',modelId:'scout_grav_sled',loaned:true})} disabled={!allowed}>Prendre le Grav-Sled de formation</button></section>
@@ -100,6 +120,8 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
          <option value="">Premier exemplaire · historique {baseChassis.acquiredBy==='quest'?'(récompense)':'(achat)'}</option>
          {extraChassis.map(item=><option key={item.chassisIdV21} value={item.chassisIdV21}>
            {item.chassisIdV21} · acheté ({item.purchaseCostV21} Marques)</option>)}
+         {recoveredChassis&&<option value={recoveredChassis.chassisIdV21}>
+           {recoveredChassis.chassisIdV21} · ancien transport rapatrié et réimmatriculé</option>}
        </select>
        <p>Chaque châssis possède ses propres dommages, réserve, modules, kilomètres et peinture.
          Les récompenses historiques demeurent uniques : aucun second cadeau de quête.</p>
@@ -175,11 +197,11 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
            {ledger.wreckSalvageV22.installation?' Assemblage déjà reforgé sur '+
              (ledger.wreckSalvageV22.installation.chassisIdV21??'le châssis historique')+'.':
              ' Choisis une machine et fais installer son blindage au comptoir.'}</p>:
-           <p>Préparation au ravin : coque 65 % minimum et énergie 70 % minimum.</p>
+           <><p>Préparation au ravin : coque 65 % minimum et énergie 70 % minimum.</p>
            <button type="button" disabled={!canDrive||baseChassis.condition<65||baseChassis.energy<70}
              onClick={()=>order({type:'start',modelId:model.id,loaned:false,route:WRECK_SALVAGE_V22.route})}>
              Partir récupérer l’assemblage au ravin
-           </button>}
+           </button></>}
        </section>}
      {owned&&model.kind==='machine'&&ledger.wreckSalvageV22&&!ledger.wreckSalvageV22.installation&&
        <section className={styles.notice} data-wreck-armor-refit-v22={recoveredWreckOffer.eligible?'ready':'blocked'}>
