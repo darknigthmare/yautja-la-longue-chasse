@@ -618,6 +618,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
         finalCondition:active.course.condition,
         cargoKg:DERELICT_RECOVERY_V23.originalCargoKg,
         recoveredRevision:state.revision+1,
+        ...(active.course.towV24?{towIntegrityV24:active.course.towV24.integrity}:{}),
       };
       message='Carcasse complète ramenée sous mandat de clan. Inspection et frais de réimmatriculation requis.';
     }else if(active.route===DERELICT_RECOVERY_V23.route&&command.type==='return'){
