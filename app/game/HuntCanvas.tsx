@@ -3821,7 +3821,14 @@ function resultFor(
           ...(state.insertion.companions.length === 2 && state.insertion.plan.team === "triad"
             ? { boardingCrewWitnessV6: {
               runId: state.insertionRunId,
-              plan: { ...state.insertion.plan },
+              // normalizePlanetInsertionPlan omits the default pair from its
+              // compact form; eyewitness testimony must always enumerate the
+              // *actual two bodies* on the boarded ship, including that pair.
+              plan: { ...state.insertion.plan,
+                memberIds: [
+                  state.insertion.companions[0].id,
+                  state.insertion.companions[1].id,
+                ] as const },
               members: state.insertion.companions.map(member => ({
                 id: member.id, x: member.x + member.width / 2, y: member.y + member.height / 2,
                 health: member.health, maxHealth: member.maxHealth,
