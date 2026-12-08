@@ -98,7 +98,7 @@ export default function CompanionWardrobePanelV21({
       </div>
       {!canCommit&&<p className={styles.notice}>Enregistrement uniquement à la forge d’apparence du vaisseau
         ou à l’armurerie du Clan Ship, après accord, installation du quartier et retour de mission.</p>}
-      <p className={styles.note}>Le changement d'une couleur de laser n’accorde aucun mandat Enforcer,
+      <p className={styles.note}>Le changement d’une couleur de laser n’accorde aucun mandat Enforcer,
         statut Bad Blood ou technologie non possédée. Cette palette est cosmétique.</p>
     </div>}
   </details>;
