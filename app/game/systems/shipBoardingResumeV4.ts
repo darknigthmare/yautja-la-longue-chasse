@@ -167,7 +167,9 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
     if (!Array.isArray(raw.crewV6) || raw.crewV6.length !== 2 ||
         new Set(raw.crewV6.map(x => isObj(x) ? x.id : null)).size !== 2) return false;
     for (const companion of raw.crewV6) {
-      if (!isObj(companion) || !exact(companion, ["id", "at", "health", "maxHealth", "order", "status"]) ||
+      if (!isObj(companion)) return false;
+      const optionalV8 = ["physicalBodyV8","damageRemainderV8"].filter(k => k in companion);
+      if (!exact(companion, ["id", "at", "health", "maxHealth", "order", "status", ...optionalV8]) ||
           !expeditionMember(companion.id) ||
           companion.maxHealth !== EXPEDITION_MEMBER_HEALTH[companion.id as ExpeditionMemberId] ||
           !finite(companion.at, 0, raw.distance) ||
@@ -176,6 +178,26 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
           !include(["active", "downed", "carried", "embarked", "left-behind"], companion.status) ||
           ((companion.status === "downed" || companion.status === "carried") && companion.health !== 0) ||
           (companion.status === "active" && companion.health === 0)) return false;
+      if (optionalV8.length !== 0) {
+        const physical = companion.physicalBodyV8;
+        const world = raw.returnWorldV7;
+        if (optionalV8.length !== 2 || !isObj(world) || !isObj(physical) ||
+            !exact(physical,["x","y","width","height","velocityX","velocityY","grounded","climbing"]) ||
+            physical.width !== 64 || physical.height !== 112 ||
+            !finite(physical.x,0,raw.distance - 64) ||
+            !finite(physical.y,-500,3000) ||
+            !finite(physical.velocityX,-2000,2000) ||
+            !finite(physical.velocityY,-1500,1500) ||
+            typeof physical.grounded !== "boolean" ||
+            typeof physical.climbing !== "boolean" ||
+            !finite(companion.damageRemainderV8,0,.999999999) ||
+            Math.abs(companion.at as number - ((physical.x as number)+32)) > .01 ||
+            !finite(world.floorY,100,3000) ||
+            !finite(world.minY,-1200,world.floorY) ||
+            (physical.y as number) < (world.minY as number)-500 ||
+            (physical.y as number)+112 > (world.floorY as number)+.01)
+          return false;
+      }
     }
   }
   if (raw.crewV6 !== undefined && raw.hatchSealed &&
