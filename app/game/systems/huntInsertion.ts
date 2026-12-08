@@ -5,7 +5,7 @@ import {
 } from './planetInsertion';
 import { overlapsSolidPlatform, resolvePlatformMotion } from './platformCollision';
 import { huntStructuralBarrierV94 } from './huntStructuralBarrierV94';
-import { normalizeCooperationBonusV23 } from './companionCooperationCombatV23';
+import { normalizeCooperationBonusV23 } from './companionCooperationMathV23';
 import { calculateLineOfSightOcclusion, type AiBrain } from './huntSystems';
 import { isHazardActive, resolveNearestSafeGroundX, type WorldBlueprint, type WorldRect } from './worldBlueprints';
 import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, type HuntPodRecovery } from './huntPodRecovery';
