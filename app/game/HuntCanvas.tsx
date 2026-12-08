@@ -14144,6 +14144,11 @@ export default function HuntCanvas({
         const definition = expeditionMember(member.id)!;
         const masteryHud = isCompanionMasteryEligibleV22(member.id)
           ? frozenMasteryLevelsV22[member.id] ?? companionMasterySnapshotV22(member.id, null) : null;
+        const totalMasteryV26 = combineCompanionCombatBonusesV251({
+          fieldMasteryDamage: frozenMasteryCombatV22[member.id]?.damageBonus ?? 0,
+          loyaltyMasteryDamage: frozenLoyaltyMasteryV26.get(member.id),
+          pledged: frozenLoyaltyPledges.has(member.id),
+        });
         const unavailable = !assetsReady || missionOpeningOpen || ui.phase === 'dead' || ui.phase === 'finished' ||
           ui.dropShipPhase === 'boarding' || ui.dropShipPhase === 'departure';
         const stateLabel = member.status === 'downed' ? 'À stabiliser' : member.status === 'boarding' ? 'Embarque' :
@@ -14161,6 +14166,12 @@ export default function HuntCanvas({
           {masteryHud && <p data-hunt-companion-mastery-v22={member.id} style={{ margin: '4px 0', fontSize: 12 }}>
             Maîtrise niveau {masteryHud.level}/50 · {masteryHud.xp} XP · +{masteryHud.damageBonus} frappe ·
             cadence ×{masteryHud.attackCooldownMultiplier.toFixed(2)}
+          </p>}
+          {totalMasteryV26.total>0 && <p data-hunt-companion-total-bonus-v26={member.id}
+            style={{ margin: '4px 0', fontSize: 12 }}>
+            Dégâts de maîtrise : +{totalMasteryV26.earned} (terrain / loyauté, meilleur des deux)
+            {totalMasteryV26.pledged>0 ? ' · serment +'+totalMasteryV26.pledged : ''}
+            {' '}· total +{totalMasteryV26.total} / 6 maximum.
           </p>}
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 7 }}>
             <button type="button" style={styles.secondaryButton} disabled={unavailable || member.status !== 'active'}
