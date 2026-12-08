@@ -21,6 +21,7 @@ import ShipBoardingEscapeV2 from "./ShipBoardingEscapeV2";
 import type { GameMusicContext, GameSfxId } from "./sound";
 import type { DifficultyId, HunterAppearance, Loadout, MissionResult, PlayerInventory } from "./types";
 import type { ShipBoardingResumeV4 } from "./systems/shipBoardingResumeV4";
+import { expeditionMember, type ExpeditionMemberId, type PlanetInsertionPlan } from "./systems/planetInsertion";
 
 const HuntCanvas = lazy(() => import("./HuntCanvas"));
 
@@ -39,6 +40,11 @@ export interface ShipBoardingV1Props {
   playerShipId?: ShipId;
   /** Only the actual HUNTER ship hull %, when handed off from piloted battle. */
   playerHullPercent?: number;
+  /** Only physical, ready hunters confirmed aboard the player's actual ship.
+   * Candidates come from the campaign's recruited/installed residences. */
+  boardingCrewCandidatesV6?: readonly ExpeditionMemberId[];
+  /** Exact travel contact lease; a different ship cannot reuse the crew receipt. */
+  boardingRunIdV6?: string;
   loadout: Loadout;
   inventory: PlayerInventory;
   appearance: HunterAppearance;
@@ -73,6 +79,15 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
   const [departureChoice, setDepartureChoice] = useState<"claim" | "leave" | "withdraw" | null>(
     () => props.resume?.decision === "sabotage" ? null : props.resume?.decision ?? null);
   const [checkpointError, setCheckpointError] = useState(false);
+  const [selectedCrewV6, setSelectedCrewV6] = useState<ExpeditionMemberId[]>([]);
+  const eligibleCrewV6 = [...new Set((props.boardingCrewCandidatesV6 ?? [])
+    .filter(id => !!expeditionMember(id)))].slice(0, 5);
+  const readyCrewV6 = direction === "attack" && !!props.boardingRunIdV6 &&
+    selectedCrewV6.length === 2 && selectedCrewV6.every(id => eligibleCrewV6.includes(id));
+  const crewPlanV6: PlanetInsertionPlan | undefined = readyCrewV6 ? {
+    version: 1, method: "ship", team: "triad",
+    memberIds: [selectedCrewV6[0], selectedCrewV6[1]],
+  } : undefined;
   // Actual hazard instance from the finished HuntCanvas, not a fictional
   // second set of generated doors. Optional on resumed V4 archives.
   const [worldHazardsV5, setWorldHazardsV5] = useState<MissionResult["boardingWorldHazardsV5"]>();
@@ -218,6 +233,7 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       <div className={styles.field}>
         <Suspense fallback={<p className={styles.loading} role="status">Ouverture du sas…</p>}>
           <HuntCanvas key={level.id} mission={mission} customLevel={level} encounterRun={boarding.encounterRun}
+            insertionPlan={crewPlanV6} insertionRunId={crewPlanV6 ? props.boardingRunIdV6 : undefined}
             loadout={props.loadout} inventory={props.inventory} appearance={props.appearance} difficulty={props.difficulty}
             controlBindings={props.controlBindings} huntAccessibility={props.huntAccessibility}
             reducedGore={props.reducedGore ?? false} screenShake={props.screenShake ?? true}
@@ -399,6 +415,25 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
         <p className={styles.subtitle}>Le camouflage, les sons et les réactions des ennemis restent gérés par le moteur de chasse.
           L'infiltration ne garantit pas une traversée sans être repéré.</p>
       </section>}
+      {direction === "attack" && eligibleCrewV6.length > 0 && <section data-boarding-crew-v6>
+        <h3>Escouade embarquée au sas — au choix</h3>
+        <p>Seuls les chasseurs réellement recrutés, affectés, disponibles et installés sur ton navire
+          peuvent être sélectionnés. Pars seul ou avec exactement deux membres de ta triade.
+          Ils seront physiquement présents dans la chasse, pourront être blessés, et leur extraction
+          restera à confirmer au retour. Aucune apparition automatique depuis la réserve.</p>
+        <div className={styles.approachChoices}>
+          {eligibleCrewV6.map(id => <button key={id} type="button" aria-pressed={selectedCrewV6.includes(id)}
+            data-boarding-crew-select={id} onClick={() => setSelectedCrewV6(current =>
+              current.includes(id) ? current.filter(item => item !== id) :
+                current.length < 2 ? [...current, id] : current)}>
+            {expeditionMember(id)?.name} · {expeditionMember(id)?.role}
+          </button>)}
+          <button type="button" onClick={() => setSelectedCrewV6([])}
+            aria-pressed={selectedCrewV6.length === 0}>Partir seul</button>
+        </div>
+        {selectedCrewV6.length === 1 && <p role="status">Choisis un second membre ou pars seul : le modèle
+          de triade physique requiert deux chasseurs.</p>}
+      </section>}
       <div className={styles.hull} role="img"
         aria-label={"Plan des ponts : " + briefing.decks.map(deck => deck.label).join(", ")}>
         {briefing.decks.map((deck, index) => <div key={index} className={styles.deck} data-deck={deck.kind}
@@ -431,7 +466,9 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       <div className={styles.actions}>
         {direction === "attack" && onExit &&
           <button type="button" className={styles.secondary} data-ship-boarding-exit onClick={onExit}>Larguer les grappins</button>}
-        <button type="button" className={styles.primary} data-ship-boarding-start onClick={() => setPhase("hunt")} autoFocus>
+        <button type="button" className={styles.primary} data-ship-boarding-start
+          disabled={selectedCrewV6.length === 1 || selectedCrewV6.length === 2 && !readyCrewV6}
+          onClick={() => setPhase("hunt")} autoFocus>
           {direction === "attack" ? "Franchir le sas" : "Aux postes de défense"}
         </button>
       </div>
