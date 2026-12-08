@@ -33,8 +33,9 @@ export type ClanShipReturnEscortCommand = { type: 'accept' | 'start' | 'confirm-
   { type: 'advance'; frames: ClanShipReturnEscortFrame[] } |
   { type: 'transfer-room'; roomId: ClanShipRoomId };
 export type ClanShipReturnEscortAction = ClanShipReturnEscortCommand & { ownerCreatedAt: string; expectedRevision: number };
-export type ClanShipReturnEscortCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' |
-  'expeditionRoster' | 'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'clanShipReturnEscort'>;
+export type ClanShipReturnEscortCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' |
+  'expeditionRoster' | 'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' |
+  'houndsV147' | 'warpEpochsV165' | 'spaceRoutesV159' | 'clanShipReturnEscort'>;
 export interface ClanShipReturnEscortContext {
   save: ClanShipReturnEscortCampaign; active: boolean; observation: ClanShipReturnEscortObservation | null;
 }
