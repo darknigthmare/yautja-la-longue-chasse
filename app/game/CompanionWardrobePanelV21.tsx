@@ -31,7 +31,8 @@ export default function CompanionWardrobePanelV21({
 }: {
   id:string; name:string; appearance:HunterAppearance; loadout:Loadout;
   saved:CompanionWardrobeStyleV21 | null;
-  canCommit:boolean; onApply(style:CompanionWardrobeStyleV21):void; onNavigate():void;
+  canCommit:boolean; onApply(style:CompanionWardrobeStyleV21,
+    expectedStyle:CompanionWardrobeStyleV21|null):void; onNavigate():void;
 }) {
   const [open,setOpen]=useState(false);
   const [unmaskedPreview,setUnmaskedPreview]=useState(false);
@@ -138,7 +139,7 @@ export default function CompanionWardrobePanelV21({
       </section>
       <div className={styles.actions}>
         <button type="button" disabled={!canCommit||!hasChanges}
-          data-wardrobe-confirm={id} onClick={()=>onApply({...draft})}>
+          data-wardrobe-confirm={id} onClick={()=>onApply({...draft},saved)}>
           Enregistrer sur ce compagnon
         </button>
         <button type="button" onClick={()=>setPending({...original})}>Rétablir sa palette de départ</button>
