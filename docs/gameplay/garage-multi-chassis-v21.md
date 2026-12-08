@@ -72,7 +72,7 @@ La référence de chaque modèle existant doit être comparée aux illustrations
 
 ## Couverture de validation
 
-- `tests/mobility-multi-chassis-v21.test.mjs` : 6 scénarios de châssis payé, plafonds, identité, refus de duplication des quêtes, plans/modules, réparations, pigments, conduite, sauvegardes anciennes, altérations de reçus et contexte réel d'interface.
+- `tests/mobility-multi-chassis-v21.test.mjs` : 7 scénarios de châssis payé, plafonds, identité, refus de duplication des quêtes, plans/modules, réparations, pigments, conduite, sauvegardes anciennes, altérations de reçus et contexte réel d'interface.
 - `tests/mobility-vehicle-livery-v20.test.mjs` et `tests/mobility-forge-cooling-v1.test.mjs` : compatibilité des peintures/contrats précédents.
 - `.github/workflows/yautja-vehicle-livery-v20.yml` : tests Node, génération Next, compilation TS et lint des nouveaux modules.
 - À vérifier en navigateur : deux motos identiques réellement acquises, une abîmée/une neuve, peinture distincte, choix de châssis, trajet, remorquage, conflit deux onglets et import/export V1.
