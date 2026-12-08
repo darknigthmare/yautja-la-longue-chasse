@@ -342,6 +342,8 @@ export function stepBoardingEscapeV2(
   const cleared = [...state.cleared];
   for (const hazard of state.hazards) {
     if (cleared.includes(hazard.id)) continue;
+    // The overload's own pipe rupture does not exist until the reactor is armed.
+    if (hazard.id === "reactor-seal" && !state.sabotageArmed && !state.reactorDisarmedV5) continue;
     if (hazard.kind === "steam" || hazard.kind === "sentry") {
       if (state.progress < hazard.at && progress >= hazard.at) {
         if (hazard.kind === "steam" || !cloaked) {
@@ -421,14 +423,16 @@ export function stepBoardingEscapeV2(
         disarmHoldSecondsV5: BOARDING_REACTOR_DISARM_SECONDS_V5,
         reactorDisarmedV5: true,
         secondsTotal: 0, secondsLeft: 0,
-        breaches: [], sealedBreaches: [], valveSeconds: 0,
-        pressureDamageRemainder: 0,
-        hazards: state.hazards.filter(hazard => hazard.id !== "reactor-seal"),
-        cleared: cleared.filter(id => id !== "reactor-seal"),
+        // Emergency shutdown stops the destruction sequence but cannot mend
+        // burst piping, restore oxygen or reverse already welded seals.
+        breaches: state.breaches, sealedBreaches: state.sealedBreaches,
+        valveSeconds: state.valveSeconds,
+        pressureDamageRemainder: state.pressureDamageRemainder,
+        hazards: state.hazards, cleared,
         contacts, progress, integrity, energyPercent, cloaked,
         cuttingSeconds: 0,
         // Oxygen and injuries are NOT restored by disarming a reactor.
-        event: "Réacteur désarmé sur place. Les avaries cessent de progresser ; regagne le sas sans détruire cette coque.",
+        event: "Destruction désamorcée sur place. Attention : les brèches restent ouvertes. Rejoins le sas ou isole les fuites.",
       };
     }
   }
@@ -450,7 +454,7 @@ export function stepBoardingEscapeV2(
   let valveSeconds = 0;
   let pressureDamageRemainder = state.pressureDamageRemainder;
   let oxygenPercent = state.oxygenPercent;
-  if (state.mission === "sabotage" && sabotageArmed) {
+  if ((state.mission === "sabotage" && sabotageArmed) || state.reactorDisarmedV5 === true) {
     for (const breach of state.breaches) {
       if (sealedBreaches.includes(breach.id)) continue;
       const threshold = breach.from - 24;
