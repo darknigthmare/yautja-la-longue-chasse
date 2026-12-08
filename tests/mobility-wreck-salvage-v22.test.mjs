@@ -68,6 +68,25 @@ test('real V22 wilderness course has physical checkpoints, cargo and native move
  assert.equal(step.cargoKg,0);
  assert.equal(step.checkpoint,0);
  assert.equal(course.mobilityCoursePassed(step),false);
+ // Same native physics actually picks up the visible assembly at its cargo
+ // coordinates, then unloads it at the depot; no click-to-own shortcut.
+ const pick={...course.createMobilityCourse(),x:layout.cargo.x,y:layout.cargo.y,
+   checkpoint:2,tick:620,npcTicks:[0,0]};
+ assert.equal(course.validMobilityCourse(pick,route),true);
+ const loaded=course.stepMobilityCourse(pick,
+   {throttle:0,steer:0,brake:true,boost:false,interact:true},
+   BIKE,catalogue.emptyMobilityLevels(),route);
+ assert.equal(loaded.cargoKg,25,'one real 25 kg component is loaded at the ravine');
+ assert.equal(loaded.cargoDelivered,false);
+ const atDepot={...loaded,x:140,y:490,heading:0,speed:0,checkpoint:3,tick:700,
+   npcTicks:[0,0],cargoKg:25,cargoDelivered:false};
+ assert.equal(course.validMobilityCourse(atDepot,route),true);
+ const unloaded=course.stepMobilityCourse(atDepot,
+   {throttle:0,steer:0,brake:true,boost:false,interact:true},
+   BIKE,catalogue.emptyMobilityLevels(),route);
+ assert.equal(unloaded.cargoKg,0);
+ assert.equal(unloaded.cargoDelivered,true,'only a real unload at the Forge depot counts');
+
 });
 test('a genuine completed run produces only ONE recovered part and NO new chassis or free armor',()=>{
  const save=startSave(),old=JSON.stringify(save);
