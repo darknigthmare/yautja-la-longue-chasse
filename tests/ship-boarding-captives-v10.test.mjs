@@ -14,7 +14,7 @@ const m=await import("data:text/javascript;base64,"+
   Buffer.from(built.outputFiles[0].text).toString("base64"));
 const DECKS=[
   {kind:"airlock",label:"Sas",startX:0,width:700},
-  {kind:"corridor",label:"Pont 1",startX:700,width:900},
+  {kind:"engine-room",label:"Machines",startX:700,width:900},
   {kind:"cargo-bay",label:"Soute",startX:1600,width:800},
   {kind:"exit-airlock",label:"Sas cible",startX:2400,width:700},
 ];
