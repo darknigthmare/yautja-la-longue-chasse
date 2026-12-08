@@ -35,6 +35,8 @@ import { companionWardrobeAppearanceV21, companionWardrobeBaseV21, companionWard
 import type { CompanionPilotId } from './systems/companionResidence';
 import { companionMasteryRecordForV22, companionMasterySnapshotV22,
   isCompanionMasteryEligibleV22, MASTERY_V22_LEVEL_CAP } from './systems/companionMasteryV22';
+import { CADET_DRILL_V23_FATIGUE_CAP, cadetDrillProgramV23,
+  cadetTrainingRecordForV23, cadetTrainingProofAvailableV23 } from './systems/companionTrainingV23';
 import styles from './CompanionResidencePanel.module.css';
 
 /** Controlled by the normal campaign writer. The scene supplies live world
@@ -310,6 +312,18 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const mastery = isCompanionMasteryEligibleV22(definition.id)
     ? companionMasterySnapshotV22(definition.id, companionMasteryRecordForV22(state, definition.id))
     : null;
+  const drillProgram = cadet ? cadetDrillProgramV23(cadet.id) : null;
+  const training = cadet ? cadetTrainingRecordForV23(state, cadet.id) : null;
+  const nextDrillProof = cadet ? cadetTrainingProofAvailableV23(
+    companionMasteryRecordForV22(state,cadet.id)?.receipts ?? [],training) : null;
+  const drillRoom = site === 'personal' ? 'training-arena' : 'entrainement';
+  const drillStationReady = ready && stationId === drillRoom && !!member &&
+    member.relation === 'active' && !member.deployment && !member.refit &&
+    companionResidenceAvailability(save,member) === 'ready' &&
+    !!member.installation && !!member.assignment &&
+    member.assignment.kind === site &&
+    member.assignment.shipId === (site === 'personal'
+      ? controlled.selectedShipId : 'avp-predator-mothership');
   const loyaltyRoom = site === 'personal' ? 'clan-archives' : 'archives';
   const canDebrief = ready && stationId === loyaltyRoom && member?.relation === 'active' && !member.deployment &&
     companionResidenceAvailability(controlled.save, member) === 'ready';
@@ -475,6 +489,48 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
           : 'Partenaire reconnu mais indépendant : il conserve ses propres décisions.'}
         Les {loyalty.receipts.length} preuves de terrain restent enregistrées et ne donnent aucun bonus fantôme en son absence.
       </p>}
+    </section>}
+    {cadet && drillProgram && <section className={styles.preparation}
+      data-cadet-drill-v23={cadet.id} data-cadet-drill-active={training?.active ? 'yes' : 'no'}>
+      <strong>Entraînement tactique · {drillProgram.title}</strong>
+      <p>Mentorat Blooded au cercle physique : {drillProgram.mentorRole}.
+        Chaque séance exige un retour de chasse en équipe vérifié. Aucun talent ne s’achète.</p>
+      <p>Doctrine : {training?.completed.length ? drillProgram.specialty + ' · confirmée' :
+        'non acquise'} · Séances : {training?.completed.length ?? 0}
+        {' '}· Fatigue : {training?.fatigue ?? 0}/{CADET_DRILL_V23_FATIGUE_CAP}.
+        La fatigue baisse uniquement après une nouvelle extraction réussie.</p>
+      {training?.active ? <>
+        <p>Exercice en cours : {training.active.proof.missionId} · tentative
+          {' '}{training.active.proof.encounterRun} · étape
+          {' '}{training.active.choiceIds.length+1}/{drillProgram.stages.length}.
+          Il doit se terminer dans le même vaisseau.</p>
+        {drillProgram.stages[training.active.choiceIds.length] &&
+          <div className={styles.preparation}>
+            <strong>{drillProgram.stages[training.active.choiceIds.length].title}</strong>
+            <p>{drillProgram.stages[training.active.choiceIds.length].description}</p>
+            {drillProgram.stages[training.active.choiceIds.length].choices.map(choice =>
+              <button type="button" key={choice.id} disabled={!drillStationReady}
+                data-cadet-drill-choice={cadet.id + ':' + choice.id}
+                onClick={()=>act({type:'cadet-drill-choice',id:cadet.id,
+                  stepId:drillProgram.stages[training.active!.choiceIds.length].id,
+                  choiceId:choice.id})}>{choice.label}</button>)}
+          </div>}
+        <button type="button" disabled={!drillStationReady}
+          data-cadet-drill-cancel={cadet.id}
+          onClick={()=>act({type:'cancel-cadet-drill',id:cadet.id})}>Annuler l’exercice sans crédit</button>
+      </> : <>
+        <p>{nextDrillProof
+          ? 'Nouvelle preuve disponible : '+nextDrillProof.missionId+' · tentative '+nextDrillProof.encounterRun
+          : 'Aucune nouvelle preuve : repars en chasse avec ce cadet et extrais-le vivant.'}</p>
+        <button type="button" disabled={!drillStationReady || !nextDrillProof ||
+          (training?.fatigue??0)>=CADET_DRILL_V23_FATIGUE_CAP}
+          data-cadet-drill-begin={cadet.id}
+          onClick={()=>act({type:'begin-cadet-drill',id:cadet.id})}>Commencer les trois situations tactiques</button>
+      </>}
+      {!drillStationReady && <button type="button" disabled={!ready}
+        onClick={()=>navigate(drillRoom)}>Rejoindre le cercle d’entraînement</button>}
+      <p>Exercice scénarisé de poste, avec choix et validation de progression ;
+        une nouvelle animation de duel 1:1 n’est pas encore fournie.</p>
     </section>}
     {cadet && <>
       <figure className={styles.preview} data-companion-acolyte-rig={cadet.id}>
