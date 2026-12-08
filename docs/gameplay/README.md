@@ -1,5 +1,15 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V24 — Remorque articulée, collision et intégrité de rapatriement
+
+- **[Bible V24 et contrôle des limites](remorquage-articule-v24.md)** : les droits Yautja de récupération V23 sont inchangés ; la pièce transporte toujours une carcasse **ordinaire originale sans propriétaire**, jamais le bien d’un héros connu ou d’un clan allié.
+- **[Géométrie et collisions indépendantes](../../app/game/systems/mobility/towRigV24.ts)** : angle de remorque persisté, attelage arrière, emprise 2D orientée, collisions SAT avec obstacle, murs et convois, baisse d’intégrité lors de contacts violents.
+- **[Simulation native](../../app/game/systems/mobility/course.ts)** : une remorque de 150 kg se déplace avec lacet limité à **1,35 rad/s**, ralentit vitesse/accélération/braquage/freinage et bloque le rapatriement si l'attelage est endommagé sous **35 %** ; les anciennes courses sans ce champ facultatif restent lisibles.
+- **[Piste et HUD](../../app/game/MobilityDrivingYard.tsx)** : remorque visuelle réellement articulée séparément du porteur, gabarit plus long, affichage de l'intégrité, raccord au même état que le collisionneur. **[Reçu](../../app/game/systems/mobility/derelictRecoveryV23.ts)** : intégrité du retour facultativement sauvegardée et contrôlée, sans produire de véhicule avant l'expertise payée.
+- **[Tests du moteur et de la compatibilité](../../tests/mobility-articulated-tow-v24.test.mjs)** et [CI V20–V24](../../.github/workflows/yautja-vehicle-livery-v20.yml) : sept scénarios supplémentaires ; pas de déclaration de CI verte, de fusion ou de recette navigateur avant preuve.
+- **Reste à produire** : sprites modulaires 1:1, roues et suspensions, attache/détache détaillé, cinématiques maître des Forges, environnement libre multi-niveaux et convois/Clan Ship pouvant porter de véritables épaves.
+
+
 ## V23 — Rapatriement d'une carcasse entière sous droit de clan
 
 - **[Bible complète, lore et statut V23](rapatriement-carcase-yautja-v23.md)** : **source vs invention** clairement séparées, une carcasse de moto ordinaire fictionnelle et sans ayant droit connu. Ni véhicule de film, ni propriété d'un Yautja vivant, ni droit universel du Codex.
