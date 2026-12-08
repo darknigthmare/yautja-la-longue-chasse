@@ -1551,6 +1551,8 @@ function SpatialMap({
   selectedTrafficId,
   onTrafficSelect,
   preferredRoutes,
+  radarContacts,
+  stagePixelWidth,
 }: {
   level: GalaxyNavigationState["level"];
   items: readonly GalaxyNavigationItem[];
@@ -1565,6 +1567,8 @@ function SpatialMap({
   selectedTrafficId: string | null;
   onTrafficSelect: (contact: InterstellarTrafficV2) => void;
   preferredRoutes: ReadonlySet<string>;
+  radarContacts:readonly GalaxyRadarContactV4[];
+  stagePixelWidth:number;
 }) {
   const lanes: Array<{
     id: string;
@@ -1657,7 +1661,14 @@ function SpatialMap({
           data-space-traffic={contact.id} data-faction={contact.faction}
           data-selected={selectedTrafficId === contact.id}
           aria-label={"Identifier le contact " + contact.label}
-          style={{ "--traffic-x": contact.x + "%", "--traffic-y": contact.y + "%" } as CSSProperties}
+          style={{
+             "--traffic-x":contact.x+"%",
+             "--traffic-y":contact.y+"%",
+             "--traffic-icon-width":(contact.shipId
+               ? galaxyShipScreenScaleV4(contact.shipId,"system",zoom,stagePixelWidth).contactWidthPx:27)+"px",
+             "--traffic-frame-width":(contact.shipId
+               ? galaxyShipScreenScaleV4(contact.shipId,"system",zoom,stagePixelWidth).contactWidthPx+24:61)+"px",
+           } as CSSProperties}
           onClick={() => onTrafficSelect(contact)}>
           {contact.shipId ? (
             <img src={shipTopAssetPath(contact.shipId)} alt="" aria-hidden="true"
@@ -1674,6 +1685,7 @@ function SpatialMap({
         const body = selection.system?.bodies.find(({ id }) => id === item.id);
         const huntCount = body ? SPACE_HUNT_SITES_V4.filter(site => site.anchorBodyId === body.id).length : 0;
         const selected = activeItem?.id === item.id;
+        const bodyIntel=body?radarContacts.filter(contact=>contact.bodyId===body.id):[];
         const image = body
           ? galaxyBodyVisualPath(body)
           : item.kind === "sector"
@@ -1688,6 +1700,11 @@ function SpatialMap({
             data-map-x={position.x}
             data-map-y={position.y}
             data-body-orbit-radius={body?.orbit.radius}
+            data-radar-port={bodyIntel.some(contact=>contact.kind==="station")}
+            data-radar-reserve={bodyIntel.some(contact=>contact.kind==="reserve")}
+            data-radar-security={bodyIntel.some(contact=>contact.kind==="security")}
+            data-radar-era-locked={bodyIntel.some(contact=>
+              contact.era==="outside-era"||contact.era==="unconfirmed")}
             style={{
               "--node-x": `${position.x}%`,
               "--node-y": `${position.y}%`,
