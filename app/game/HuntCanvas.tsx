@@ -733,6 +733,9 @@ interface MissionCheckpointPayload {
   trophyExtracting: boolean;
   trophyExtraction: number;
   trophyCarried: boolean;
+  /** Enemy-hull sortie after completing the original objective; the parent
+   * starts the actual reverse-deck evacuation, never a planetary dropship. */
+  boardingExitRequestedV6?: boolean;
   /** SYS-01: an active physical retreat without an Apex trophy (checkpointed). */
   retreatRequestedV1?: boolean;
   /** SYS-01 R3 flight is preserved in the same hunt checkpoint. */
@@ -1979,6 +1982,19 @@ function makeGameState(
 
 /** Applied only to a new simulation; restored enemies and awareness are never reinserted. */
 function applyHuntInsertion(state: GameState, mission: MissionDefinition, difficulty: DifficultyId): void {
+  // A real boarding uses its ship's existing crew/enemies, NOT planetary
+  // insertion patrols or an off-world dropship. A recruited triad may spawn
+  // as physical allies at the original entry airlock only when explicitly
+  // supplied by the campaign launch.
+  if (state.customLevel?.id.startsWith("ship-boarding-")) {
+    state.insertion.patrolIds = [];
+    state.insertion.alertedIds = [];
+    if (state.insertion.companions.length) {
+      state.message = "Escouade embarquée au sas : les chasseurs suivent tes ordres.";
+      state.messageTimer = 4;
+    }
+    return;
+  }
   const pressure = planetInsertionPressure(state.insertion.plan);
   const template = mission.enemyWaves.find(wave => wave.trigger === 'start') ?? mission.enemyWaves[0];
   const originalEnemies = state.enemies.filter(enemy => {
@@ -3803,6 +3819,16 @@ function resultFor(
           // These exact survivors remain where the hunt left them. The V3
           // return engine may present these opponents as checkpoint contacts;
           // it must NOT respawn a dead enemy or award a second trophy.
+          ...(state.insertion.companions.length === 2 && state.insertion.plan.team === "triad"
+            ? { boardingCrewWitnessV6: {
+              runId: state.insertionRunId,
+              plan: { ...state.insertion.plan },
+              members: state.insertion.companions.map(member => ({
+                id: member.id, x: member.x + member.width / 2, y: member.y + member.height / 2,
+                health: member.health, maxHealth: member.maxHealth,
+                status: member.status, order: member.order,
+              })),
+            } } : {}),
           boardingWorldHazardsV5: state.world.hazards.map(hazard => ({
             id: hazard.id, kind: hazard.kind,
             x: hazard.x, y: hazard.y, width: hazard.width, height: hazard.height,
@@ -9162,7 +9188,7 @@ function finishTrophyExtraction(
   state.trophyCarried = true;
   state.trophyRitual = null;
   state.trophyVictory = createTrophyVictory();
-  state.dropShip = createDropShipArrival();
+  state.dropShip = state.customLevel?.id.startsWith("ship-boarding-") ? null : createDropShipArrival();
   state.trophyClaim = {
     id: uniqueTrophyClaimId(state, mission),
     definitionId: mission.trophy.id,
@@ -9375,6 +9401,14 @@ function interact(
     }
     if (!hasExtractionFootingV112(state)) {
       announce(state, "Rejoins le sol au pied de la balise avant d’embarquer.", 2.6);
+      return;
+    }
+    if (state.customLevel?.id.startsWith("ship-boarding-")) {
+      // Fin de l'aller : l'équipe reste physiquement sur cette coque.
+      // L'extraction du groupe aura lieu dans l'instance de retour, et non
+      // dans un faisceau de dropship sur un pont hostile.
+      state.boardingExitRequestedV6 = true;
+      announce(state, "Objectif rempli. Le sas de retour s'ouvre par les coursives.", 3, "tactical");
       return;
     }
     state.dropShip ??= createDropShipArrival();
@@ -12661,6 +12695,16 @@ function stepGame(
     finish,
   );
   if (state.paused) return;
+  if (state.boardingExitRequestedV6 && state.customLevel?.id.startsWith("ship-boarding-")) {
+    // The enemy-hull hunt is done, but no companion is "extracted" here.
+    // Physically escort them through the reverse route before any payout.
+    state.boardingExitRequestedV6 = false;
+    completeObjective(state, mission, objectiveByKind(mission, "extract")?.id);
+    state.phase = "finished";
+    state.paused = true;
+    finish(resultFor(state, mission, difficulty, "success"));
+    return;
+  }
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
   if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
