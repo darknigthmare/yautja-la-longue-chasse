@@ -86,11 +86,10 @@ export function normalizeShipAppearance(value: unknown): ShipAppearance | undefi
           !record(candidate.paint)) continue;
       // Preserve ALL-NULL palette: it intentionally overrides a legacy model
       // paint with original colors for this one acquired hull.
-      const paint=normalizePaint(candidate.paint);
-      if (SHIP_PAINT_ZONES.some(zone =>
-        candidate.paint && record(candidate.paint) &&
-        candidate.paint[zone] !== null && candidate.paint[zone] !== undefined &&
-        paint[zone] === null)) continue;
+      const rawPaint = candidate.paint;
+      const paint = normalizePaint(rawPaint);
+      if (SHIP_PAINT_ZONES.some(zone => rawPaint[zone] !== null &&
+        rawPaint[zone] !== undefined && paint[zone] === null)) continue;
       byHull[instanceId]={shipId:candidate.shipId,paint};
     }
   }
