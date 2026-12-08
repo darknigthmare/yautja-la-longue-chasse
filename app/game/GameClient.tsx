@@ -132,6 +132,7 @@ import { pendingSpaceTravelContactV1, resolveSpaceTravelContactV1, spaceTravelAd
 import type { ShipBoardingResultV1 } from './systems/shipBoardingV1';
 import { appendShipBoardingJournalV2 } from './systems/shipBoardingJournalV2';
 import { eligibleShipBoardingCrewV6 } from './systems/shipBoardingCrewEligibilityV6';
+import { validBoardingCrewOutcomeV6 } from './systems/shipBoardingCrewV6';
 import { captureShipBoardingResumeV4, matchingShipBoardingResumeV4,
   type ShipBoardingResumeV4 } from './systems/shipBoardingResumeV4';
 import { BOARDING_REACTOR_DISARM_SECONDS_V5, type BoardingEscapeStateV2 } from './systems/shipBoardingResolutionV2';
@@ -3019,7 +3020,35 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast('Journal d’abordage non validé. Aucun résultat spatial n’a été écrit.');
       return false;
     }
+    // Real deployed companions must be settled with the EXACT route result,
+    // crew journal and clan marks. A missing/stale roster refuses the entire
+    // transaction; never pay the boarding reward while silently losing allies.
+    const crewWitness = resolution.kind === 'boarding'
+      ? resolution.result.boardingCrewWitnessV6 : undefined;
+    const crewReceipt = resolution.kind === 'boarding'
+      ? resolution.result.boardingCrewOutcomeV6 : undefined;
+    if (resolution.kind === 'boarding' && !validBoardingCrewOutcomeV6(
+        crewWitness, crewReceipt, resolution.result.returnedToAirlock === true)) {
+      setToast("Résultat des acolytes incohérent : aucun gain ni transfert n'a été validé.");
+      return false;
+    }
+    let crewRoster = null;
+    if (crewWitness && crewReceipt) {
+      const ownedShip = spacePersonalShipV159(current).shipId;
+      if (!contacted || crewReceipt.runId !==
+            'boarding-v6:' + contacted.tripId + ':' + contacted.contactId || !ownedShip) {
+        setToast("Escouade étrangère à ce contact. Retour et récompenses suspendus.");
+        return false;
+      }
+      crewRoster = settleExpeditionOutcome(current.expeditionRoster,
+        current.createdAt, crewReceipt.runId, crewReceipt.plan, ownedShip, crewReceipt);
+      if (!crewRoster) {
+        setToast("Acolytes indisponibles ou mission déjà réglée : résultat spatial non enregistré.");
+        return false;
+      }
+    }
     if (!persistSocialProgress({ spaceRoutesV159: result.state,
+      ...(crewRoster ? { expeditionRoster: crewRoster } : {}),
       ...(resolution.kind === 'boarding' ? { spaceBoardingResumeV4: null } : {}),
       ...(journal ? { spaceBoardingJournalV2: journal } : {}),
       ...(result.clanMarksDelta !== 0 ? { profile: { ...current.profile, clanMarks: result.clanMarks } } : {}) })) {
@@ -3086,7 +3115,15 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
           previous.escape.contacts.some(contact => {
             const next = checkpoint.escape.contacts.find(item => item.id === contact.id);
             return !next || (contact.status !== "active" && next.status === "active");
-          })) {
+          }) ||
+          (Boolean(previous.escape.crewV6) !== Boolean(checkpoint.escape.crewV6)) ||
+          (previous.escape.crewV6?.some(member => {
+            const next = checkpoint.escape.crewV6?.find(crew => crew.id === member.id);
+            return !next || next.maxHealth !== member.maxHealth ||
+              next.health > member.health + .001 ||
+              (['embarked', 'left-behind'].includes(member.status) &&
+                next.status !== member.status);
+          }) ?? false)) {
         setToast("Reprise refusée : ce point reviendrait avant un événement irréversible.");
         return false;
       }
