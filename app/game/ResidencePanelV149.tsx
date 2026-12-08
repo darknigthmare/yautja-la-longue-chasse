@@ -5,7 +5,9 @@
  * `onAction`, qui ne met à jour l'écran qu'après l'écriture confirmée.
  */
 import { useState } from "react";
-import type { TrophyRecord } from "./types";
+import type { SaveGame, TrophyRecord } from "./types";
+import { residenceForgeQuoteV1, RESIDENCE_FORGE_V1 } from "./systems/residenceForgeV1";
+import { TROPHY_EXCHANGE_CLANS_V147 } from "./systems/trophyUsagesV147";
 import { trophyIntroductionMission } from "./systems/trophyIntroductionR2M038";
 import {
   RESIDENCE_HOUSES_V149, RESIDENCE_SLOTS_V149, RESIDENCE_SLOT_IDS_V149, houseMissionActionsV149,
@@ -25,13 +27,16 @@ const ACTION_LABELS: Record<ResidenceProofActionV149, string> = {
 };
 const RANK_LABELS: Record<string, string> = { unblooded: "Unblooded", "young-blood": "Young Blood", blooded: "Blooded", elite: "Elite" };
 
-export default function ResidencePanelV149({ house, residence, rankId, disabled, regionAllowed, onAction, threshold = false, displayedTrophies = [] }: {
+export default function ResidencePanelV149({ house, residence, rankId, disabled, regionAllowed, onAction, onForge, forgingSave, threshold = false, displayedTrophies = [] }: {
   house: ResidenceHouseV149;
   residence: unknown;
   rankId: string;
   disabled: boolean;
   threshold?: boolean;
   displayedTrophies?: readonly TrophyRecord[];
+  /** Active campaign is read-only for quoting; GameClient confirms again at the real house. */
+  forgingSave?: SaveGame;
+  onForge?(clanId: string): { ok: boolean; message: string };
   regionAllowed(regionId: string): boolean;
   onAction(action: ResidenceActionV149): { ok: boolean; message: string };
 }) {
@@ -121,6 +126,30 @@ export default function ResidencePanelV149({ house, residence, rankId, disabled,
       </p>}
 
       {access.active && <>
+        {forgingSave&&onForge&&<section className={styles.block} data-residence-sconce-forge={house.id}>
+          <h4>Artisanat du foyer · {RESIDENCE_FORGE_V1.label}</h4>
+          <p>Un trophée réellement échangé fournit les matériaux du clan.
+            Fabrique une applique originale pour ta demeure, puis place-la via les emplacements du coffre/établi.
+            La fabrication consomme {RESIDENCE_FORGE_V1.materials} unités et conserve un seul objet identifiable.</p>
+          <p>Tier {RESIDENCE_FORGE_V1.tier} · {RESIDENCE_FORGE_V1.rarity}
+            · niveau conseillé {RESIDENCE_FORGE_V1.recommendedLevel} (équilibrage proposé, non XP).</p>
+          <div className={styles.choices}>
+            {TROPHY_EXCHANGE_CLANS_V147.filter(clan=>
+              (RESIDENCE_FORGE_V1.allowedClanIds as readonly string[]).includes(clan.id)
+            ).map(clan=>{
+              const quote=residenceForgeQuoteV1(forgingSave,house.id,clan.id,context);
+              return <div key={clan.id} data-residence-forge-clan={clan.id}>
+                <p>{clan.name} · {quote.availableUnits}/{quote.requiredUnits} matériaux de ce clan</p>
+                <p className={styles.note}>{quote.reason}</p>
+                <button type="button" disabled={disabled||!quote.ok} onClick={()=>{
+                  if(!onForge)return;
+                  const result=onForge(clan.id);
+                  setMessage(result.message);
+                }}>Fabriquer l’applique · {clan.name}</button>
+              </div>;
+            })}
+          </div>
+        </section>}
         <section className={styles.block} data-residence-floorplan>
           <h4>Plan d'aménagement · {house.title}</h4>
           <p>Les objets restent uniques et sont déplacés depuis leurs emplacements réels. Le plan ne crée ni meuble ni nouveau droit de propriété.</p>
