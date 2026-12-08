@@ -8,6 +8,8 @@ import HunterRigPreview from './HunterRigPreview';
 import CompanionWardrobePanelV21 from './CompanionWardrobePanelV21';
 import { isOriginalYautjaWardrobeEligibleV21, companionWardrobeAppearanceV21, companionWardrobeForV21 } from './systems/companionWardrobeV21';
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
+import { ACOLYTE_FORGED_BRACER_V24, acolyteBracerForV24, acolyteBracerMaterialQuoteV24 } from './systems/companionBracerV24';
+import { TROPHY_EXCHANGE_CLANS_V147 } from './systems/trophyUsagesV147';
 import { acolyteAppearanceV1, acolyteLoadoutV1, acolyteProfileV1 } from './systems/acolyteProfilesV1';
 import { RARE_HUNT_COMPANIONS_V1, rareHuntAppearanceV1, rareHuntLoadoutV1, rareHuntCompanionProfileV1, rareHuntCompanionGateV1 } from './systems/rareHuntCompanionsV1';
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1, knownYoungBloodProfileV1, knownYoungBloodGateV1, knownYoungBloodAppearanceV1, knownYoungBloodLoadoutV1 } from './systems/knownYoungBloodCompanionsV1';
@@ -277,6 +279,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const wardrobeBase = customWardrobe ? expeditionMemberAppearance(definition.id as ExpeditionMemberId) : null;
   const wardrobeLoadout = customWardrobe ? expeditionMemberLoadout(definition.id as ExpeditionMemberId) : null;
   const wardrobe = customWardrobe ? companionWardrobeForV21(state,definition.id) : null;
+  const bracer = customWardrobe ? acolyteBracerForV24(state,definition.id) : null;
   const rare = rareHuntCompanionProfileV1(definition.id);
   const knownYoungBlood = knownYoungBloodProfileV1(definition.id);
   const legacy=knownYoungBlood?historicalLegacyConnectionV1(save,knownYoungBlood.id):null;
@@ -311,7 +314,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
     {customWardrobe && wardrobeBase && wardrobeLoadout && member && <CompanionWardrobePanelV21
       id={definition.id} name={definition.name} appearance={wardrobeBase}
-      loadout={wardrobeLoadout} saved={wardrobe}
+      loadout={wardrobeLoadout} saved={wardrobe} forgedBracer={bracer}
       canCommit={ready && !!member.installation && member.relation === 'active' &&
         !member.deployment && !member.refit && availability === 'ready' &&
         (site === 'personal' ? member.assignment?.kind === 'personal' &&
@@ -320,6 +323,53 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       onApply={(style,expectedStyle)=>act({type:'set-wardrobe',id:definition.id,style,expectedStyle})}
       onNavigate={()=>navigate(site === 'personal' ? 'appearance-forge' : 'armurerie')}
     />}
+    {customWardrobe && member && <section className={styles.preparation}
+      data-companion-bracer-v24={definition.id}>
+      <strong>Brassard personnel forgé · {ACOLYTE_FORGED_BRACER_V24.label}</strong>
+      <p>Cette pièce originale est liée à {definition.name} et utilise le brassard déjà présent
+        dans son rig. Elle demande trois matériaux réellement échangés avec un clan forgeron.
+        Aucun nouveau masque, canon plasma, bonus d'armure ni rang n'est créé.</p>
+      <p>Tier {ACOLYTE_FORGED_BRACER_V24.tier} · niveau conseillé
+        {ACOLYTE_FORGED_BRACER_V24.recommendedLevel} (équilibrage proposé, non XP).</p>
+      {bracer ? <>
+        <p data-acolyte-bracer-receipt={bracer.id}>Reçu unique :
+          {bracer.clanId} · {bracer.materialUnits} matériaux ·
+          {bracer.worn?' porté actuellement':' rangé au quartier'}.</p>
+        <button type="button" disabled={!ready || availability!=='ready' ||
+            !member.installation || !!member.deployment || !!member.refit ||
+            stationId !== (site==='personal'?'wall-armory':'armurerie')}
+          onClick={()=>act({type:'set-bracer-worn',id:definition.id,worn:!bracer.worn,
+            expectedWorn:bracer.worn})}>
+          {bracer.worn?'Ranger le brassard':'Équiper le brassard'}
+        </button>
+      </> : <>
+        <p>La fabrication s'effectue à l'armurerie de la coque où se trouve son vrai quartier.
+          Un vêtement du catalogue ne constitue pas un objet possédé.</p>
+        {TROPHY_EXCHANGE_CLANS_V147.filter(clan=>
+          (ACOLYTE_FORGED_BRACER_V24.allowedClanIds as readonly string[]).includes(clan.id)
+        ).map(clan=>{
+          const quote=acolyteBracerMaterialQuoteV24(save.inventory,clan.id);
+          const physicallyPresent=ready && availability==='ready' && member.relation==='active' &&
+            !!member.installation && !member.deployment && !member.refit &&
+            stationId === (site==='personal'?'wall-armory':'armurerie') &&
+            (site==='personal' ? member.installation.host.kind==='personal' &&
+              member.installation.host.shipId===controlled.selectedShipId
+            : member.installation.host.kind==='clan');
+          return <div key={clan.id} data-acolyte-bracer-clan={clan.id}>
+            <p>{clan.name} · {quote.available}/{quote.required} matériaux</p>
+            <p>{quote.reason}</p>
+            <button type="button" disabled={!physicallyPresent||!quote.eligible}
+              onClick={()=>act({type:'forge-bracer',id:definition.id,clanId:clan.id})}>
+              Forger et attribuer le brassard
+            </button>
+          </div>;
+        })}
+      </>}
+      <button type="button" disabled={!ready}
+        onClick={()=>navigate(site==='personal'?'wall-armory':'armurerie')}>
+        Rejoindre l'armurerie de la coque
+      </button>
+    </section>}
     {historicalYoungBlood && <p className={styles.hint}
       data-historical-young-blood-member={historicalYoungBlood.id}>
       {historicalYoungBlood.name} · personnage historique avant {historicalYoungBlood.fateYear}.
