@@ -1,5 +1,10 @@
 import { isShipId, shipForId, type ShipId } from '../shipCatalogue';
-import type { MissionId, SaveGame } from '../types';
+import type { MissionId, PlayerInventory, SaveGame } from '../types';
+import { normalizeHarvestInventoryV112 } from './harvestInventoryV112';
+import { EXCHANGE_MATERIAL_SPECIES_V147 } from './trophyUsagesV147';
+import { ACOLYTE_FORGED_BRACER_V24, acolyteBracerForV24,
+  acolyteBracerMaterialQuoteV24, normalizeAcolyteBracerV24,
+  type AcolyteBracerClanV24, type AcolyteBracerV24 } from './companionBracerV24';
 import { isResidentHoundIdV147 } from './huntingHoundsV147';
 import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
 import { isOriginalYautjaWardrobeEligibleV21, normalizeCompanionWardrobeStyleV21,
@@ -311,6 +316,9 @@ export interface CompanionResidenceState {
   /** Personal original Yautja styling, separate from recruitment, rank and
    * canonical identities. Optional V21: old companions remain untouched. */
   wardrobesV21?: CompanionWardrobeRecordV21[];
+  /** A real, clan-material forged original bound to a single consenting ally.
+   * Styling belongs to wardrobesV21; issued hardware does not. */
+  bracersV24?: AcolyteBracerV24[];
 }
 export type CompanionResidenceInspection = { status: 'absent' | 'valid' | 'future-version' | 'invalid-save'; state: CompanionResidenceState | null };
 
@@ -362,9 +370,11 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   const hasLoyalty = object(raw) && Object.hasOwn(raw, 'loyalty');
   const hasFarewells = object(raw) && Object.hasOwn(raw, 'historicalFarewellsV1');
   const hasWardrobesV21 = object(raw) && Object.hasOwn(raw, 'wardrobesV21');
+  const hasBracersV24 = object(raw) && Object.hasOwn(raw, 'bracersV24');
   if (!object(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'clanCapacity', 'contacts', 'members',
     ...(hasLoyalty ? ['loyalty'] : []), ...(hasFarewells ? ['historicalFarewellsV1'] : []),
-    ...(hasWardrobesV21 ? ['wardrobesV21'] : [])]) ||
+    ...(hasWardrobesV21 ? ['wardrobesV21'] : []),
+    ...(hasBracersV24 ? ['bracersV24'] : [])]) ||
       raw.version !== COMPANION_RESIDENCE_VERSION || raw.ownerCreatedAt !== ownerCreatedAt || !identity(ownerCreatedAt) ||
       !count(raw.revision) || typeof raw.clanCapacity !== 'number' || ![7, 13, 19].includes(raw.clanCapacity) || !Array.isArray(raw.contacts) ||
       raw.contacts.length > COMPANION_PILOT_IDS.length || !Array.isArray(raw.members) || raw.members.length > COMPANION_RESIDENCE_DEFINITIONS.length) return invalid;
@@ -491,6 +501,17 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
       wardrobesV21.push({ id: item.id, style });
     }
   }
+  const bracersV24: AcolyteBracerV24[] = [];
+  if (hasBracersV24) {
+    if (!Array.isArray(raw.bracersV24) || raw.bracersV24.length > COMPANION_RESIDENCE_DEFINITIONS.length ||
+        (raw.revision === 0 && raw.bracersV24.length > 0)) return invalid;
+    for (const entry of raw.bracersV24) {
+      const record = normalizeAcolyteBracerV24(entry);
+      if (!record || bracersV24.some(old=>old.memberId===record.memberId) ||
+          !members.some(member=>member.id===record.memberId)) return invalid;
+      bracersV24.push(record);
+    }
+  }
   const occupied = new Set<string>();
   for (const member of members) {
     for (const slot of [member.installation && { host: member.installation.host, berth: member.installation.berth },
@@ -506,11 +527,13 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
     clanCapacity: raw.clanCapacity as 7 | 13 | 19, contacts, members,
     ...(hasLoyalty ? { loyalty } : {}),
     ...(hasFarewells ? { historicalFarewellsV1 } : {}),
-    ...(hasWardrobesV21 ? { wardrobesV21 } : {}) } };
+    ...(hasWardrobesV21 ? { wardrobesV21 } : {}),
+    ...(hasBracersV24 ? { bracersV24 } : {}) } };
 }
 
 export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' | 'expeditionRoster' |
-  'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'houndsV147' | 'warpEpochsV165' | 'spaceRoutesV159'>;
+  'clanShipOperations' | 'clanShipDocking' | 'planetArrival' | 'companionResidence' | 'houndsV147' | 'warpEpochsV165' | 'spaceRoutesV159'> &
+  Partial<Pick<SaveGame,'inventory'>>;
 
 export function companionHasRecruitment(save: CompanionCampaign, id: CompanionResidentId): boolean {
   const definition = companionResidenceDefinition(id);
@@ -671,6 +694,8 @@ export type CompanionResidenceCommand =
   | { type: 'historical-farewell-choice'; id: import('./historicalFarewellsV1').HistoricalFarewellIdV1;
       stepId:string; choiceId:string }
   | { type: 'plan-refit'; id: CompanionResidentId; host: CompanionHost }
+  | { type: 'forge-bracer'; id: CompanionResidentId; clanId: AcolyteBracerClanV24 }
+  | { type: 'set-bracer-worn'; id: CompanionResidentId; worn: boolean; expectedWorn: boolean }
   | { type: 'set-wardrobe'; id: CompanionResidentId; style: CompanionWardrobeStyleV21;
       /** Compare-and-swap with the actual prior palette, null before first styling. */
       expectedStyle: CompanionWardrobeStyleV21 | null }
@@ -680,6 +705,8 @@ export type CompanionResidenceAction = CompanionResidenceCommand & { expectedRev
 export interface CompanionResidenceResult {
   accepted: boolean; changed: boolean; state: CompanionResidenceState | null; message: string;
   clanMarks: number; expeditionRoster?: ExpeditionRoster;
+  /** Material archive commits with the same campaign transaction as the item. */
+  inventory?: PlayerInventory;
 }
 
 export function companionObservationRoom(context: CompanionResidenceContext): string | null {
@@ -750,6 +777,12 @@ function validCommand(action: unknown): action is CompanionResidenceAction {
   if (action.type === 'loyalty-respond') return exact(action, [...base, 'id', 'choiceId']) &&
     isLoyalPilotV1(action.id) && identity(action.choiceId);
   if (action.type === 'plan-refit') return exact(action, [...base, 'id', 'host']) && !!companionResidenceDefinition(action.id) && host(action.host);
+  if (action.type === 'forge-bracer') return exact(action,[...base,'id','clanId']) &&
+    isOriginalYautjaWardrobeEligibleV21(action.id) &&
+    (action.clanId==='CL7'||action.clanId==='CL15');
+  if (action.type === 'set-bracer-worn') return exact(action,[...base,'id','worn','expectedWorn']) &&
+    isOriginalYautjaWardrobeEligibleV21(action.id) &&
+    typeof action.worn==='boolean' && typeof action.expectedWorn==='boolean';
   if (action.type === 'set-wardrobe') return exact(action, [...base, 'id', 'style', 'expectedStyle']) &&
     isOriginalYautjaWardrobeEligibleV21(action.id) &&
     !!normalizeCompanionWardrobeStyleV21(action.style) &&
@@ -779,10 +812,14 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     ...(state.historicalFarewellsV1 ? { historicalFarewellsV1:
       state.historicalFarewellsV1.map(entry=>JSON.parse(JSON.stringify(entry)) as HistoricalFarewellRecordV1) } : {}),
     ...(state.wardrobesV21 ? { wardrobesV21: state.wardrobesV21.map(entry =>
-      ({id:entry.id,style:JSON.parse(JSON.stringify(entry.style)) as CompanionWardrobeStyleV21})) } : {}) };
-  const finish = (message: string, balance = marks, roster?: ExpeditionRoster): CompanionResidenceResult => {
+      ({id:entry.id,style:JSON.parse(JSON.stringify(entry.style)) as CompanionWardrobeStyleV21})) } : {}),
+    ...(state.bracersV24 ? { bracersV24: state.bracersV24.map(x=>({...x})) } : {}) };
+  const finish = (message: string, balance = marks, roster?: ExpeditionRoster,
+    inventory?: PlayerInventory): CompanionResidenceResult => {
     next.revision += 1;
-    return { accepted: true, changed: true, state: next, clanMarks: balance, message, ...(roster ? { expeditionRoster: roster } : {}) };
+    return { accepted: true, changed: true, state: next, clanMarks: balance, message,
+      ...(roster ? { expeditionRoster: roster } : {}),
+      ...(inventory ? { inventory } : {}) };
   };
   const same = (message: string): CompanionResidenceResult => ({ accepted: true, changed: false, state: current, clanMarks: marks, message });
   const archive = room === 'clan-archives' || room === 'archives';
@@ -917,6 +954,55 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   let member = next.members.find(entry => entry.id === id);
   if (!member) { member = blankMember(id, definition.source === 'clan'); next.members.push(member); }
   const availability = companionResidenceAvailability(save, member);
+  if (action.type === 'forge-bracer' || action.type === 'set-bracer-worn') {
+    if (!isOriginalYautjaWardrobeEligibleV21(id) || !definition.fieldReady)
+      return refuse('Seul un chasseur Yautja original recruté peut porter ce brassard.');
+    if (member.relation!=='active' || member.deployment || member.refit || crewBusy(save,member) ||
+        availability!=='ready')
+      return refuse('L’Acolyte doit être présent, disponible, sans mission ni blessure.');
+    const properHost=member.installation && (context.site==='personal'
+      ? member.installation.host.kind==='personal' &&
+        member.installation.host.shipId===context.selectedShipId
+      : member.installation.host.kind==='clan');
+    if (!properHost || !(context.site==='personal' && room==='wall-armory' ||
+        context.site==='clan' && room==='armurerie'))
+      return refuse('Le vrai quartier et l’armurerie de cette coque sont requis.');
+    const currentBracer=acolyteBracerForV24(next,id);
+    if (action.type==='set-bracer-worn') {
+      if (!currentBracer) return refuse('Aucun brassard individuel n’a été forgé.');
+      if (currentBracer.worn!==action.expectedWorn)
+        return refuse('Le brassard a changé entre deux consultations. Relis le registre.');
+      if (currentBracer.worn===action.worn) return same('Le brassard est déjà dans cet état.');
+      next.bracersV24=(next.bracersV24??[]).map(item=>item.memberId===id
+        ? {...item,worn:action.worn}:item);
+      return finish(action.worn?'Brassard rééquipé sur son propriétaire.':'Brassard rangé pour son propriétaire.');
+    }
+    if (currentBracer) return refuse('Un brassard a déjà été forgé pour cet individu.');
+    const quote=acolyteBracerMaterialQuoteV24(save.inventory,action.clanId);
+    if (!quote.eligible || !save.inventory) return refuse(quote.reason);
+    const harvest=normalizeHarvestInventoryV112(save.inventory.harvestV112);
+    const source=harvest?.archive.find(item=>
+      item.speciesId===EXCHANGE_MATERIAL_SPECIES_V147 && item.partId===action.clanId);
+    const materialUnits=ACOLYTE_FORGED_BRACER_V24.materialUnits;
+    if (!harvest || !source || source.count<materialUnits)
+      return refuse('Les matériaux authentifiés sont insuffisants.');
+    const remaining=source.count-materialUnits;
+    const remainingQuality=remaining===0?0:
+      source.qualityTotal-Math.floor(source.qualityTotal*materialUnits/source.count);
+    const archive=harvest.archive.flatMap(entry=>
+      entry.speciesId===source.speciesId && entry.partId===source.partId
+        ? remaining>0?[{...entry,count:remaining,qualityTotal:remainingQuality}]:[]
+        :[entry]);
+    const updatedMaterials=normalizeHarvestInventoryV112({...harvest,archive});
+    if (!updatedMaterials) return refuse('Forge annulée : les archives de matériaux ne sont plus valides.');
+    const record:AcolyteBracerV24={
+      id:'acolyte-bracer:'+id,memberId:id,clanId:action.clanId,
+      materialUnits:3,worn:true,
+    };
+    next.bracersV24=[...(next.bracersV24??[]),record];
+    return finish('Brassard de clan forgé et attribué à cet Acolyte. Trois matériaux consommés ; aucun masque ou bonus de combat offert.',
+      marks,undefined,{...save.inventory,harvestV112:updatedMaterials});
+  }
   if (action.type === 'set-wardrobe') {
     // No purchased hunter, film guest, unearned biomask or fictional mutation.
     if (!isOriginalYautjaWardrobeEligibleV21(id)) return refuse('Ce personnage conserve son apparence de source.');
