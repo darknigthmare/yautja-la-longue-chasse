@@ -57,7 +57,7 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
   const inspection = useMemo(() => inspectCompanionResidence(save.companionResidence, save.createdAt), [save.companionResidence, save.createdAt]);
   const state = inspection.state ?? createCompanionResidence(save.createdAt);
   const historicalDeadlines = useMemo(() => historicalCompanionDeadlinesV13(save),
-    [save.createdAt, save.spaceRoutesV159, save.companionResidence, save.expeditionRoster]);
+    [save]);
   const access = evaluateClanShipAccess(save);
   const available = !suspended && access.allowed && !['future-version', 'invalid-save'].includes(inspection.status);
   const target: CompanionHost = site === 'personal' ? { kind: 'personal', shipId: selectedShipId } : { kind: 'clan', shipId: 'avp-predator-mothership' };
@@ -105,8 +105,8 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
           <summary>Échéances et loyautés historiques · {historicalDeadlines.status === 'ready'
             ? historicalDeadlines.entries.filter(entry => entry.state === 'active' || entry.state === 'contact' || entry.state === 'suspended').length
             : '—'} dossier(s)</summary>
-          {historicalDeadlines.status === 'pre-space' && <p>La date de campagne n'est pas établie avant le premier voyage spatial réellement enregistré. Aucun compte à rebours inventé.</p>}
-          {historicalDeadlines.status === 'invalid-save' && <p role="status">Les registres historiques ne peuvent pas être lus en sécurité. Vérifie la sauvegarde avant de décider d'une transition.</p>}
+          {historicalDeadlines.status === 'pre-space' && <p>La date de campagne n’est pas établie avant le premier voyage spatial réellement enregistré. Aucun compte à rebours inventé.</p>}
+          {historicalDeadlines.status === 'invalid-save' && <p role="status">Les registres historiques ne peuvent pas être lus en sécurité. Vérifie la sauvegarde avant de décider d’une transition.</p>}
           {historicalDeadlines.status === 'ready' && <>
             {historicalDeadlines.entries.length === 0 && <p>Aucun chasseur historique recruté ou en reconnaissance : les noms du codex ne comptent pas comme compagnons.</p>}
             {historicalDeadlines.entries.length > 0 && <ul>
@@ -125,10 +125,10 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
                     : entry.nextHunt && entry.state === 'active' ? ' Prochaine chasse : ' + entry.nextHunt.title + ' (' + entry.nextHunt.missionId + ').'
                     : entry.loyaltyEnding ? ' Serment ou indépendance déjà enregistré.' : ''}
                 </span>}
-                {entry.state === 'archived' && <span> Une voie mémorielle originale peut s'ouvrir sous conditions ; aucun retour automatique de l'acteur.</span>}
+                {entry.state === 'archived' && <span> Une voie mémorielle originale peut s’ouvrir sous conditions ; aucun retour automatique de l’acteur.</span>}
               </li>)}
             </ul>}
-            <p>Compte en arrivées réelles, jamais en minutes : un rang sans avance d'année ne retire personne. Les chapitres inachevés ne deviennent pas jouables rétroactivement après le départ.</p>
+            <p>Compte en arrivées réelles, jamais en minutes : un rang sans avance d’année ne retire personne. Les chapitres inachevés ne deviennent pas jouables rétroactivement après le départ.</p>
           </>}
         </details>
         <div className={styles.sectionTitle}><h4>Appels du réseau</h4>
@@ -154,8 +154,8 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         <details data-living-young-blood-recruitment className={styles.preparation}>
           <summary>Chasseurs historiques avant leur film · {HISTORICAL_YOUNG_BLOODS_V1.length} individus</summary>
           <p>Jungle Hunter peut accompagner avant 1987, City Hunter avant 1997, puis Scar, Celtic et Chopper
-            jusqu'au rite de 2004. Chacun repart dans sa propre continuité à l'année correspondante. Son représentant original
-            n'apparaît qu'après cette échéance ; les masques et armes du mort ne sont jamais copiés comme récompenses.</p>
+            jusqu’au rite de 2004. Chacun repart dans sa propre continuité à l’année correspondante. Son représentant original
+            n’apparaît qu’après cette échéance ; les masques et armes du mort ne sont jamais copiés comme récompenses.</p>
           {HISTORICAL_YOUNG_BLOODS_V1.map(person=>{
             const issue=historicalYoungBloodGateV1(save,person.id),contact=state.contacts.find(c=>c.id===person.id);
             return <div key={person.id} data-living-young-blood-offer={person.id}>
@@ -170,9 +170,9 @@ export default memo(function CompanionResidencePanel({ controlled, site, suspend
         </details>
         <details data-known-young-blood-recruitment className={styles.preparation}>
           <summary>Acolytes connus et héritiers mémoriels · {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.length} parcours</summary>
-          <p>Trois Young Blood d'AVP 2004 sont morts ; leurs représentants sont des personnages originaux sans filiation canonique imposée.
+          <p>Trois Young Blood d’AVP 2004 sont morts ; leurs représentants sont des personnages originaux sans filiation canonique imposée.
             Exalted et Dark restent des individus historiques connus : leur collaboration est une histoire alternative du fan-game, pas une réécriture officielle.
-            Jungle Hunter et City Hunter possèdent également des représentants originaux qui n'apparaissent qu'après 1987/1997.</p>
+            Jungle Hunter et City Hunter possèdent également des représentants originaux qui n’apparaissent qu’après 1987/1997.</p>
           {KNOWN_YOUNG_BLOOD_COMPANIONS_V1.map(profile=>{
             const issue=knownYoungBloodGateV1(save,profile.id),contact=state.contacts.find(row=>row.id===profile.id);
             return <div key={profile.id} data-known-young-blood-offer={profile.id}>
@@ -300,7 +300,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       {historicalYoungBlood.name} · personnage historique avant {historicalYoungBlood.fateYear}.
       Utilise le preset film existant et son kit projeté sur deux emplacements.
       Son départ pour {historicalYoungBlood.sourceContinuity} en {historicalYoungBlood.fateYear}
-      reste obligatoire ; aucun trophée historique n'est transféré au joueur.
+      reste obligatoire ; aucun trophée historique n’est transféré au joueur.
     </p>}
     {historicalDeadline && <p className={styles.requirement}
       data-historical-loyalty-deadline={historicalDeadline.id}>
@@ -343,7 +343,7 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       <strong>Histoire personnelle : {loyaltyContract.title}</strong>
       <p>{loyaltyContract.preface}</p>
       {historicalLoyaltyClosedV13 && <p data-historical-loyalty-archived={definition.id}>
-        Ce dossier appartient maintenant à l'histoire de la campagne.
+        Ce dossier appartient maintenant à l’histoire de la campagne.
         Ses reçus restent visibles, mais les chapitres restants ne se valident pas sans la présence du vrai chasseur.
         Un successeur original possède son propre contrat et ne reçoit pas automatiquement cette loyauté.
       </p>}
@@ -387,9 +387,9 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       <figure className={styles.preview} data-companion-acolyte-rig={cadet.id}>
         <HunterRigPreview appearance={acolyteAppearanceV1(cadet.id)} {...acolyteLoadoutV1(cadet.id)}
           size={148} pose="idle" phase={0} speed={0} facing={1} label={cadet.name} />
-        <figcaption>{cadet.discipline} · rig jeune Yautja natif · équipement d'apprentissage</figcaption>
+        <figcaption>{cadet.discipline} · rig jeune Yautja natif · équipement d’apprentissage</figcaption>
       </figure>
-      <p className={styles.hint} data-acolyte-loyalty-design={cadet.loyaltyArcId}>Trois épreuves d'accueil puis accord et alcôve payée avant toute chasse en trio. Six contrats personnels utilisant les missions existantes et l'XP de coopération vérifié sont disponibles ; six nouveaux niveaux narratifs et les talents avancés restent à produire.</p>
+      <p className={styles.hint} data-acolyte-loyalty-design={cadet.loyaltyArcId}>Trois épreuves d’accueil puis accord et alcôve payée avant toute chasse en trio. Six contrats personnels utilisant les missions existantes et l’XP de coopération vérifié sont disponibles ; six nouveaux niveaux narratifs et les talents avancés restent à produire.</p>
     </>}
     {art && member?.relation === 'active' && <figure className={styles.preview}><img src={art.src} alt={definition.moduleLabel} loading="lazy" decoding="async" width={art.sourceWidth} height={art.sourceHeight} /><figcaption>{definition.moduleLabel} · installation confirmée</figcaption></figure>}
     <p className={styles.hint}>{definition.fieldReady ? "Les chasseurs de la triade et les cadets reconnus ne sont disponibles qu’après accord, installation et affectation sur la coque de départ." : 'Accueil à bord et présence au réseau. Ce compagnon ne peut pas être ajouté à une équipe de chasse.'}</p>
