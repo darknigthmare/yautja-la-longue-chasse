@@ -92,7 +92,9 @@ export default function CompanionWardrobePanelV21({
           {COMPANION_WARDROBE_PRESETS_V21.map(preset=><button type="button" key={preset.id}
             data-acolyte-wardrobe-preset={preset.id}
             aria-pressed={companionWardrobeEqualV21(draft,preset.style)}
-            onClick={()=>setPending({...preset.style})}>{preset.label}</button>)}
+            onClick={()=>setPending({...preset.style,
+              ...(draft.plateColorsV22 ? {plateColorsV22:{...draft.plateColorsV22}} : {}),
+            })}>{preset.label}</button>)}
         </div>
       </div>
       <div className={styles.fields}>
