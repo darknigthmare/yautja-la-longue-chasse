@@ -318,3 +318,12 @@
 @media (prefers-reduced-motion: reduce) {
   .escapeCrewRig[data-crew-status="active"] { transition:none; }
 }
+
+/* A surviving hostile who was bypassed on a different physical deck is
+   still on that hull; a non-killing repel does not erase their sprite. */
+.escapeStageContact[data-contact-status="evaded"] {
+  opacity:.45; filter:saturate(.6) grayscale(.25); box-shadow:none;
+}
+.escapeStageContact[data-contact-status="repelled"] {
+  opacity:.32; filter:grayscale(.7); box-shadow:none;
+}
