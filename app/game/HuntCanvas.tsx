@@ -337,6 +337,8 @@ import {
 import { companionWardrobeAppearanceV21, companionWardrobeForV21,
   isOriginalYautjaWardrobeEligibleV21, normalizeCompanionWardrobeStyleV21,
   type CompanionWardrobeRecordV21 } from "./systems/companionWardrobeV21";
+import { companionMasteryCombatV22, isCompanionMasteryEligibleV22,
+  type CompanionMasteryCombatV22, type CompanionMasteryRecordV22 } from "./systems/companionMasteryV22";
 import {
   aidHuntCompanion, beginHuntCompanionBoarding, canAidHuntCompanion, cloneHuntInsertion,
   completeHuntCompanionBoarding, createHuntInsertion, huntInsertionLineOfSight, huntInsertionOutcome, huntInsertionPatrols,
@@ -406,6 +408,8 @@ interface HuntCanvasProps {
   /** Personal outfit snapshot, read only from the current save and frozen for
    * the hunt. No damage, movement, rights or source-locked heroes change. */
   companionWardrobesV21?: readonly CompanionWardrobeRecordV21[];
+  /** Save-verified earned skill snapshots, also frozen for a resumed hunt. */
+  companionMasteryV22?: readonly CompanionMasteryRecordV22[];
   loadout: Loadout;
   inventory: PlayerInventory;
   difficulty: DifficultyId;
@@ -2087,11 +2091,12 @@ function visibleHuntCompanionTarget(state: GameState, enemy: EnemyState): HuntCo
 }
 
 function updateHuntInsertionCompanions(state: GameState, mission: MissionDefinition, delta: number,
-  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>): void {
+  loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
+  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>): void {
   if (!state.insertion || state.paused || state.player.health <= 0 || state.phase === 'dead' || state.phase === 'finished') return;
   const strikes = stepHuntCompanions(state.insertion, { delta, elapsed: state.elapsed, world: state.world,
     player: state.player, enemies: state.enemies, extracting: state.phase === 'extraction',
-    loyaltyPledgedIds,
+    loyaltyPledgedIds, masteryCombatV22,
     enemyBrains: state.aiBrains,
     covers: state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id)),
     boardingProgress: state.dropShip ? dropShipVisual(state.dropShip, state.world.extraction.x).boardingProgress : 0 });
@@ -12403,6 +12408,7 @@ function stepGame(
   delta: number,
   finish: (result: MissionResult) => void,
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>,
+  masteryCombatV22?: Readonly<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>,
 ): void {
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
@@ -12481,7 +12487,7 @@ function stepGame(
   );
   if (state.paused) return;
   if (state.customLevel?.terrain?.primitives) stepHuntCustomTerrainV1(state, mission, delta, terrainXBeforeV1, terrainGroundedBeforeV1);
-  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds);
+  if (state.insertion?.companions.length) updateHuntInsertionCompanions(state, mission, delta, loyaltyPledgedIds, masteryCombatV22);
   if (consume(playerInput, 'podSelfDestruct')) commandHuntPod(state);
   updateHuntPodRecovery(state, delta);
   updateHuntTraps(state, delta);
@@ -12576,6 +12582,7 @@ export default function HuntCanvas({
   insertionShipId,
   loyaltyPledgedIds,
   companionWardrobesV21,
+  companionMasteryV22,
   loadout,
   inventory,
   difficulty,
@@ -12626,6 +12633,14 @@ export default function HuntCanvas({
       isOriginalYautjaWardrobeEligibleV21(record.id) &&
       normalizeCompanionWardrobeStyleV21(record.style) !== null)
       .map(record => ({ id: record.id, style: { ...record.style } })));
+  const [frozenMasteryCombatV22] = useState<Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>>>(() => {
+    const effects: Partial<Record<ExpeditionMemberId, CompanionMasteryCombatV22>> = {};
+    for (const record of companionMasteryV22 ?? []) {
+      if (isCompanionMasteryEligibleV22(record.id))
+        effects[record.id] = companionMasteryCombatV22(record);
+    }
+    return effects;
+  });
   const activeBindings = controlBindings ?? DEFAULT_CONTROL_BINDINGS;
   const activeAccessibility = huntAccessibility ?? DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112;
   const externallyPausedRef=useRef(externallyPaused);
@@ -13852,6 +13867,7 @@ export default function HuntCanvas({
             finishRef.current(result);
           },
           frozenLoyaltyPledges,
+          frozenMasteryCombatV22,
         );
         if (guideEnabled) guideLearning = observeFirstHunt(guideLearning, firstHuntObservation(game));
         for (const sound of game.soundEvents.splice(0)) {
@@ -13958,6 +13974,7 @@ export default function HuntCanvas({
     frozenInsertionShipId,
     frozenHound,
     frozenCompanionWardrobesV21,
+    frozenMasteryCombatV22,
     frozenHeavyWear,
     frozenCustomLevel,
     hardcoreHunt,
