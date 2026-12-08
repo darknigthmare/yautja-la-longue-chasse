@@ -1,5 +1,15 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V21 — Plusieurs châssis physiques d'un même véhicule
+
+- **[Bible multi-châssis V21](garage-multi-chassis-v21.md)** : achat réel d'un exemplaire supplémentaire pour les **machines effectivement vendues** aux Forges, trois exemplaires maximum par modèle, cinquante au total ; ancien modèle V1 conservé sans migration destructive.
+- **[Registre physique V21](../../app/game/systems/mobility/chassisV21.ts)** et **[transactions natives](../../app/game/systems/mobility/ledger.ts)** : série d'immatriculations `chassis-v21-0001`, reçu de prix/révision, contrôle rang/permis/dette, sauvegarde facultative `chassisV21`. Aucune deuxième récompense de Sevrak ou faux objet accordé.
+- **[Garage](../../app/game/MobilityGarage.tsx)** : sélection du châssis, achat, entretien/peinture et modules par exemplaire. **[Plans d'atelier](../../app/game/systems/mobility/workshop.ts)** et **[conduite](../../app/game/systems/mobility/controller.ts)** : les calculs suivent l'instance réellement sortie.
+- **[Rendu de piste](../../app/game/MobilityDrivingYard.tsx)** : pigments et overlays vectoriels des modules réellement installés, identifiés par la sortie. **[Registre de propriété](../../app/game/systems/ownershipRegistryV1.ts)** : une ligne par châssis additionnel acheté, sans confondre l'ancien exemplaire et le nouveau.
+- **[Tests](../../tests/mobility-multi-chassis-v21.test.mjs)** et [workflow V20/V21](../../.github/workflows/yautja-vehicle-livery-v20.yml) : compatibilité V1/V20, fraud checks et QA moteur. Résultat CI du dernier SHA à contrôler avant fusion.
+- **Non livré :** vrai art 1:1 de carrosserie par morceau, remorque/garage de Clan Ship, vente/revente, échanger des pièces via loot, récupération d'épaves, plusieurs voitures en escouade.
+
+
 ## V20 — Peintures payantes des véhicules réellement possédés
 
 - **[Bible V20 et recette détaillée](peintures-vehicules-reels-v20.md)** : 18 Marques proposées pour un service réel au garage, 3 canaux, 6 livrées, **un véhicule déjà possédé** et aucun ajout de modèle.
