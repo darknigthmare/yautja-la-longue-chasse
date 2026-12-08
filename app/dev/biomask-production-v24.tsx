@@ -5,6 +5,8 @@ import {
   BIOMASK_PRODUCTION_COUNTS_V24, biomaskProductionQueryV24,
   type BiomaskProvenanceV24,
 } from "../game/systems/biomaskProductionV24";
+import { PHG_MASK_SOURCE_COUNTS_V241, phgMaskSourceRequirementsV241,
+  type MaskSourceRequirementKindV241 } from "../game/systems/biomaskSourceReconciliationV241";
 import styles from "./lore-inventory.module.css";
 
 const categories: Record<BiomaskProvenanceV24,string> = {
@@ -19,12 +21,16 @@ export default function BiomaskProductionBoardV24() {
   const [q,setQ]=useState("");
   const [provenance,setProvenance]=useState<BiomaskProvenanceV24|"all">("all");
   const [sharedOnly,setSharedOnly]=useState(false);
+  const [phgKind,setPhgKind]=useState<MaskSourceRequirementKindV241|"all">("all");
   const [fileStatus,setFileStatus]=useState<Record<string,"available"|"missing"|"unknown">>({});
   const [checking,setChecking]=useState(false);
   const masks=useMemo(()=>!open?[]:biomaskProductionQueryV24({
     name:q,...(provenance==="all"?{}:{provenance}),sharedOnly,
   }),[open,q,provenance,sharedOnly]);
   const count=BIOMASK_PRODUCTION_COUNTS_V24;
+  const phgSourceQueue=useMemo(()=>!open?[]:phgMaskSourceRequirementsV241({
+    ...(phgKind==="all"?{}:{kind:phgKind}),
+  }),[open,phgKind]);
   const verifyDisplayed = async () => {
     if(checking || !masks.length)return;
     setChecking(true);
@@ -91,6 +97,41 @@ export default function BiomaskProductionBoardV24() {
       </button>
       <p>Les résultats « accessible » ne vérifient que le chemin HTTP et le type d'image.
         Seul l'audit hors navigateur vérifie la transparence, l'empreinte et la taille réelle.</p>
+
+      <details className={styles.statDetails} data-dev-phg-mask-source-v241>
+        <summary>Sources PHG à réconcilier · {PHG_MASK_SOURCE_COUNTS_V241.geometry} formes,
+          {" "}{PHG_MASK_SOURCE_COUNTS_V241.tint} teintes,
+          {" "}{PHG_MASK_SOURCE_COUNTS_V241.warpaint} peintures de guerre,
+          {" "}{PHG_MASK_SOURCE_COUNTS_V241.compatibility} règles de compatibilité</summary>
+        <p>Les catégories officielles restent séparées : les peintures et études V132 ne créent pas
+          de nouveaux biomasks jouables. Aucun élément de cette liste ne certifie une image 1:1.</p>
+        <label>Catégorie PHG
+          <select data-phg-mask-source-filter-v241 value={phgKind}
+            onChange={event=>setPhgKind(event.target.value as MaskSourceRequirementKindV241|"all")}>
+            <option value="all">Toutes</option>
+            <option value="geometry">Nouvelles formes documentées</option>
+            <option value="tint">Teintes de masque</option>
+            <option value="warpaint">Peintures de guerre</option>
+            <option value="compatibility">Compatibilité</option>
+          </select>
+        </label>
+        <div className={styles.list}>
+          {phgSourceQueue.map(entry=><article key={entry.id} className={styles.card}
+            data-phg-source-id-v241={entry.id}>
+            <strong>{entry.label}</strong>
+            <small>{entry.category} · {entry.sourceId}</small>
+            <p>{entry.sourceEvidence}</p>
+            <p>{entry.nextAction}</p>
+            {entry.conceptStudyMaskId && <p>Étude originale liée : {entry.conceptStudyMaskId}.
+              Ce n'est pas un modèle officiel PHG certifié.</p>}
+            {entry.nativeMaskId && <p>Masque du jeu concerné : {entry.nativeMaskId}.</p>}
+            <a href={entry.sourceUrl} target="_blank" rel="noopener noreferrer">
+              Voir la source PHG
+            </a>
+          </article>)}
+        </div>
+      </details>
+
       <div className={styles.list} data-biomask-entries-v24>
         {masks.map(mask=><article key={mask.id} className={styles.card}
           data-biomask-production-id-v24={mask.id}>
