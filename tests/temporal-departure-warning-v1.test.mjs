@@ -5,6 +5,7 @@ import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
 
 const qa=homeworldSceneSsrV78();
 const temporal=qa.load('app/game/systems/temporalDepartureWarningV1.ts');
+const farewells=qa.load('app/game/systems/historicalFarewellsV1.ts');
 const deadlines=qa.load('app/game/systems/historicalCompanionDeadlinesV13.ts');
 // All interfaces read the same V13 owner ledger; no second timeline projection.
 const countdown={
@@ -326,4 +327,31 @@ test('future-version and unreadable companion registers block a film threshold b
     'a corrupt save cannot be sent on a voyage ending in film death');
   assert.match(game,/temporalHistoricalSaveIntegrityV1\(stagedBefore,nextTime\)/,
     'a rank-related year jump cannot bypass a corrupt register either');
+});
+
+
+test('all five historical film characters have three farewell choices and zero implied ownership',()=>{
+ const scripts=farewells.HISTORICAL_FAREWELL_SCRIPTS_V1;
+ assert.equal(scripts.length,5);
+ assert.equal(new Set(scripts.map(item=>item.id)).size,5);
+ const dates={ 'pred-jungle-pre1987':1987,'pred2-city-pre1997':1997,
+   'avp-scar-pre2004':2004,'avp-celtic-pre2004':2004,'avp-chopper-pre2004':2004};
+ for(const script of scripts) {
+   assert.equal(script.fateYear,dates[script.id]);
+   assert.equal(script.steps.length,3);
+   assert.equal(script.noPhysicalReward,true);
+   assert.equal(script.status,'dialogue-in-existing-archives-not-new-cinematic');
+   assert.ok(script.steps.every(step=>step.choices.length===2));
+   assert.ok(script.steps.every(step=>step.choices.filter(c=>c.accepted).length===1));
+   assert.equal(new Set(script.steps.map(step=>step.id)).size,3);
+   assert.equal(farewells.isHistoricalFarewellIdV1(script.id),true);
+   assert.equal(farewells.historicalFarewellInspectionV1({
+     id:script.id,yearAtFirstChoice:script.fateYear-1,choiceIds:['respect']}),true);
+   assert.equal(farewells.historicalFarewellInspectionV1({
+     id:script.id,yearAtFirstChoice:script.fateYear,choiceIds:['respect']}),false);
+   assert.equal(farewells.historicalFarewellInspectionV1({
+     id:script.id,yearAtFirstChoice:script.fateYear-1,choiceIds:['force']}),false);
+   assert.equal(farewells.historicalFarewellInspectionV1({
+     id:script.id,yearAtFirstChoice:script.fateYear-1,choiceIds:['respect','respect','respect','respect']}),false);
+ }
 });
