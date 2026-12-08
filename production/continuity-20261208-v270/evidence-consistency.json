@@ -1,0 +1,70 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-08T16:04:20.217Z",
+  "status": "PASS",
+  "scope": "Current V270 targeted Node/strict, real offline audio, native effects lab and one full Isles observer plus a lightweight real protocol peer. Not a full repository tsc, production build, two full scene concurrency or artistic certification.",
+  "gates": [
+    {
+      "name": "checks",
+      "status": "PASS",
+      "sourceCount": 149,
+      "changedSources": [],
+      "nodeCounts": {
+        "tests": 755,
+        "suites": 0,
+        "pass": 755,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "strictFiles": 83,
+      "typescript": "5.9.3"
+    },
+    {
+      "name": "audio",
+      "status": "PASS",
+      "sourceCount": 4,
+      "changedSources": [],
+      "checks": 5
+    },
+    {
+      "name": "effects",
+      "status": "pass",
+      "sourceCount": 518,
+      "changedSources": [],
+      "checks": 8
+    },
+    {
+      "name": "isles",
+      "status": "PASS",
+      "sourceCount": 701,
+      "changedSources": [],
+      "checks": 13
+    }
+  ],
+  "problems": [],
+  "files": {
+    "production/continuity-20261208-v270/checks/verification.json": "7ce29db8333db96427f821e6945f580ef930c0d75f61ada94772bb7d5a4e13e2",
+    "production/continuity-20261208-v270/checks/node-tests.txt": "80e208f4d3f0a53d78c0f0964afa9385325139d9b22a25ac735620793316011f",
+    "production/continuity-20261208-v270/checks/typescript.txt": "78a673a7af7f1141df156ea3249c0c31b0cc4ba51983152add4f49b91ccdda93",
+    "production/continuity-20261208-v270/checks/typescript-details.json": "67fbb8bb3cbea0ba00ba6803f4fa6d35c897c9fa8eb4e7e6d6b1929e56b80ac2",
+    "production/continuity-20261208-v270/audio/verification.json": "95416c91dcfa5b4a9a0c852e2fe35db9d60de0b5d53cce49126d406a5874b845",
+    "production/continuity-20261208-v270/audio/original-synth-spatial-growl.wav": "34b9679ec88554906e334d32af46ba5c7fea4013dde0164f51c2de242bf8445d",
+    "production/yautja-effects-lifecycle-20261208-v270/review/verification.json": "93945de0be2a67fb3d279364ae9b1bf50acc368183fce6208552be33df01f5bc",
+    "production/yautja-effects-lifecycle-20261208-v270/review/compound-intents-owned-voice.png": "fce628a2149b65c87950696a421a37d8a9687561f37eef098c63956d4aa1603f",
+    "production/yautja-effects-lifecycle-20261208-v270/review/lifecycle-lab-mobile-390.png": "183728a1e164ffc138b2f2c519aeb4f6b9a85417a05217887e58f3d8c26873af",
+    "production/yautja-effects-lifecycle-20261208-v270/review/manual-optics-reduced-flashing.png": "7abb1cbec1ebc220818aaad5a0357d8ec1e19fe18cd7e6f7e34131b7d3070d19",
+    "production/yautja-effects-lifecycle-20261208-v270/review/native-four-profile-partial-cloak.png": "967a3a2cc19e5c96cda3d602569d3f956d0d9ffcff40a2475b74ca45b0ec013e",
+    "production/yautja-effects-lifecycle-20261208-v270/review/partial-cloak-owned-transition.png": "456046a2dcdc218f63097f729b4015d60decf7e6b843a881692cd427650ff1da",
+    "production/continuity-20261208-v270/isles/verification.json": "502e95ecd5e3d242490d98086b56f1893361f774f25762aa950a3a0f61b96770",
+    "production/continuity-20261208-v270/isles/01-native-feral-rest.png": "caed09d4128d6c775ccb46a157c50d22e0790b1f1d5622d81cd90369fce448b1",
+    "production/continuity-20261208-v270/isles/02-native-feral-speaking.png": "d0455a0fa2b1aa4626c4c66ccc12b7f70d774311944c1732b30abf7dff25cf15",
+    "production/continuity-20261208-v270/isles/03-world-normal.png": "ae3f0abf60f43c0ef0916cd16ce64f475bbe793a199835491cc459e46fda5a5b",
+    "production/continuity-20261208-v270/isles/04-world-thermal.png": "704a8c8baf4471947b642697ce7a5fba476012264fd69aea925b5a8ee0318323",
+    "production/continuity-20261208-v270/isles/05-native-thermal-pieces.png": "53e1f1a14e1a5388fa49678930e5f4fda2ed6a6ddd7bfc8a9839474bb1d72bad",
+    "production/continuity-20261208-v270/isles/06-native-leap-anticipation.png": "f67d2d77637e743cf34f4360ef3dd5c29ab234ef4c1756092a766521971f016f",
+    "production/continuity-20261208-v270/isles/07-native-leap-flight.png": "ee01a061de2e0b73a480b6b38b430b123507e4f1a241c397db325fe00be3ccbb"
+  },
+  "historical": "V269 two-full-scene current gate remains historical FAIL. Isles V270 attempt01 is a retained diagnostic, not a passing gate."
+}

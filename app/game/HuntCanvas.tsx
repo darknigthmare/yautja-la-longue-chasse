@@ -10,7 +10,7 @@ import { drawHunterMaskEyes } from "./hunterMaskEyes";
 import { compositeHunterCloak } from "./hunterCloakCanvas";
 import { decorateHunterFaceRaster } from "./hunterFaceDecorations";
 import { composeYautjaFacialRasterV267 } from "./facialCanvasV267";
-import { sampleYautjaCloakV267, yautjaCloakStyleForMaskV267, yautjaMaskFlashV267, yautjaMaskHasLensesV267, selectedYautjaCloakProfile, normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
+import { sampleYautjaCloakV267, yautjaCloakStyleForMaskV267, yautjaMaskHasLensesV267, selectedYautjaCloakProfile, normalizeYautjaEffectsPreferences } from "./biomaskStealthEffectsV267";
 
 import { drawHuntEffectV209, queueHuntEffectsV209, type HuntEffectSheetsV209 } from "./huntEffectsV209";
 import { producedArsenalAimRegistration, producedArsenalNockedArrowRegistration, producedArsenalRigPlacement, producedArsenalVisualFor, producedArsenalVisualsFor,
@@ -49,7 +49,7 @@ import {
   MISSIONS,
 } from "./data";
 import { defaultSave } from "./save";
-import { getHuntFacePerformance, triggerHuntFaceCue, pulseHunterMask, transitionHunterCloak, sampleHuntFace, attachHuntVocalReceipt, clearHuntFacePerformance, setHuntFaceIntent, releaseHuntFaceVoice } from "./huntFacePerformance";
+import { getHuntFacePerformance, triggerHuntFaceCue, pulseHunterMask, transitionHunterCloak, sampleHuntFace, attachHuntVocalReceipt, clearHuntFacePerformance, setHuntFaceIntent, releaseHuntFaceVoice, bindHunterMask, clearHunterMask, sampleHunterMask, adoptHunterMaskFlash } from "./huntFacePerformance";
 import { trophyHuntVisualForDefinitionId } from "./trophyVisualRegistry";
 import FieldPackV112 from "./FieldPackV112";
 import {drawFieldStashesV112} from "./fieldStashRenderingV112";
@@ -876,15 +876,22 @@ function hunterInitialMaskState(appearance: HunterAppearance): boolean {
   return hunterAppearanceHasMask(appearance);
 }
 
+function requestHunterMaskFlash(state: GameState, appearance: HunterAppearance, cause: "manual" | "activation" | "scan" | "weapon"): boolean {
+  bindHunterMask(state, {maskId: appearance.biomaskId, worn: state.player.maskOn, now: state.elapsed});
+  return pulseHunterMask(state, state.elapsed, cause, normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash);
+}
+
 /** A native mask and a historical mask have the same diegetic controls. */
 function toggleHunterMask(state: GameState, appearance: HunterAppearance): void {
   if (!hunterAppearanceHasMask(appearance)) {
     state.player.maskOn = false;
+    bindHunterMask(state, {maskId: appearance.biomaskId, worn: false, now: state.elapsed});
     announce(state, "Aucun biomask dans cette apparence.", 1.8, "routine");
     return;
   }
   state.player.maskOn = !state.player.maskOn;
-  if (state.player.maskOn && normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash) pulseHunterMask(state, state.elapsed);
+  bindHunterMask(state, {maskId: appearance.biomaskId, worn: state.player.maskOn, now: state.elapsed});
+  if (state.player.maskOn) requestHunterMaskFlash(state, appearance, "activation");
   announce(state, state.player.maskOn ? "Biomask verrouillé." : "Biomask retiré.", 1.4, "routine");
   queueSound(state, state.player.maskOn ? "mask-on" : "mask-off");
 }
@@ -4998,6 +5005,8 @@ function drawHunterLayered(
   visionSignals?: HunterVisionSignalsV269,
 ): void {
   const activeWeaponId = loadout.weaponIds[state.player.activeWeaponSlot];
+  bindHunterMask(state, {maskId: appearance.biomaskId, worn: state.player.maskOn && state.phase !== "dead" && state.phase !== "finished", now: state.elapsed});
+  if (state.paused || state.phase === "dead" || state.phase === "finished") clearHunterMask(state);
   if (!externalHunterFrames.has(state)) setHuntFaceIntent(state, hunterFaceIntentForPlayer(state.player));
   withHunterVisionSignalsV269(context, {
     alive: state.phase !== "dead",
@@ -5387,8 +5396,7 @@ function drawHuntMaskLenses(context: CanvasRenderingContext2D, state: GameState,
   frame: HunterRigFrame, reducedMotion: boolean, multiplier = 1): void {
   if (!state.player.maskOn || !appearance.biomaskId || !yautjaMaskHasLensesV267(appearance.biomaskId)) return;
   const preferences = normalizeYautjaEffectsPreferences(appearance.effectsV267);
-  const flash = yautjaMaskFlashV267({ maskId: appearance.biomaskId, now: state.elapsed,
-    firedAt: getHuntFacePerformance(state).maskFlashAt, aiming: state.player.aiming,
+  const flash = sampleHunterMask(state, { now: state.elapsed, aiming: state.player.aiming,
     scanning: state.scanPulse > 0, reducedFlashes: reducedMotion,
     automatic: preferences.automaticEyeFlash, intensity: preferences.eyeFlashIntensity });
   if (flash <= 0) return;
@@ -9039,6 +9047,7 @@ function playerWeapon(
     state,
     attack.energyCost > 0 ? "plasma" : "weapon-switch",
   );
+  if (attack.energyCost > 0 && appearance) requestHunterMaskFlash(state, appearance, "weapon");
   state.playerUsedRangedWeapon = true;
   state.playerUsedEnergyWeapon = attack.energyCost > 0;
   if (mission.id === ACHERON_VACUUM_MISSION && state.playerUsedEnergyWeapon) {
@@ -9984,13 +9993,13 @@ function updatePlayer(
     if (!player.maskOn) announce(state, "Équipe le biomask pour changer de vision.", 1.8);
     else {
       const mode = setSessionVisionMode(state, cycleVisionMode(getSessionVisionMode(state)));
-      if (normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash) pulseHunterMask(state, state.elapsed);
+      requestHunterMaskFlash(state, appearance, "scan");
       announce(state, `Vision ${VISION_MODES.find(item => item.id === mode)!.label.toLowerCase()}.`, 1.4);
       queueSound(state, "scan");
     }
   }
   if (consume(input, "maskFlash") && player.maskOn && yautjaMaskHasLensesV267(appearance.biomaskId)) {
-    if (pulseHunterMask(state, state.elapsed)) queueSound(state, "mask-flash");
+    if (requestHunterMaskFlash(state, appearance, "manual")) queueSound(state, "mask-flash");
   }
   for (const [action, cue, sound] of [
     ["yautjaClick", "click", "yautja-click"],
@@ -10384,7 +10393,7 @@ function updatePlayer(
   if (consume(input, "scan") && !actionLocked) {
     const scanBefore = state.scanPulse;
     playerScan(state, mission);
-    if (state.scanPulse > scanBefore && player.maskOn && normalizeYautjaEffectsPreferences(appearance.effectsV267).automaticEyeFlash) pulseHunterMask(state, state.elapsed);
+    if (state.scanPulse > scanBefore && player.maskOn) requestHunterMaskFlash(state, appearance, "scan");
   }
   if (consume(input, "wristcompTrack") && !actionLocked) playerTrackSurvey(state);
   if (consume(input, "heal") && !actionLocked) playerHeal(state, medicompBusy);
@@ -12834,8 +12843,10 @@ export async function createModularHunterCanvasRenderer(options: {
       const seconds = !frame.paused && Number.isFinite(frame.seconds) ? Math.max(0, frame.seconds) : lastTime;
       const delta = Math.min(.05, Math.max(0, seconds - lastTime)); lastTime = seconds; game.elapsed = seconds;
       game.paused = frame.paused ?? false;
+      if (frame.alive !== undefined) game.phase = frame.alive ? "tracking" : "dead";
       player.velocityX = frame.speed ?? 0; player.velocityY = frame.verticalVelocity ?? 0;
       player.facing = frame.facing ?? 1; player.maskOn = (frame.maskWorn ?? true) && hunterAppearanceHasMask(visualAppearance);
+      bindHunterMask(game, {maskId: visualAppearance.biomaskId, worn: player.maskOn, now: seconds});
       player.aiming = frame.aiming ?? false; player.aimAngle = frame.aimAngle ?? (player.facing > 0 ? 0 : Math.PI);
       player.bladeExtension = frame.bladeExtension ?? 0; player.activeWeaponSlot = frame.weaponSlot ?? 0;
       player.weaponChargeSeconds = Number.isFinite(frame.weaponChargeSeconds) ? Math.max(0, frame.weaponChargeSeconds!) : 0;
@@ -12850,7 +12861,8 @@ export async function createModularHunterCanvasRenderer(options: {
       if (frame.vocalReceipt) attachHuntVocalReceipt(game, frame.vocalReceipt);
       lastCue = frame.faceCue; lastReceipt = frame.vocalReceipt ?? undefined;
       setHuntFaceIntent(game, frame.faceIntent ?? hunterFaceIntentForPlayer(player));
-      if (frame.maskFlashAt !== undefined) getHuntFacePerformance(game).maskFlashAt = frame.maskFlashAt;
+      if (frame.maskFlashAt !== undefined) adoptHunterMaskFlash(game, {token: frame.maskFlashAt, at: frame.maskFlashAt, now: seconds});
+      if (frame.paused || frame.alive === false) clearHunterMask(game);
       externalHunterFrames.set(game, frame.rigFrame ?? solveHunterRig({ pose: frame.pose, phase: frame.phase ?? seconds * (frame.pose === "run" ? 1.8 : .25),
         facing: player.facing, speed: player.velocityX, verticalVelocity: player.velocityY, scale: 1,
         aimAngle: player.aiming ? player.aimAngle : undefined, worldX: 64, worldY: 70 }));
@@ -13197,7 +13209,7 @@ export default function HuntCanvas({
     let assetsLoaded = false;
     let runtimeAppearance = appearance;
     let vocalAudio: YautjaVocalAudio | null = null;
-    const stopVocals = () => { vocalAudio?.stop(); releaseHuntFaceVoice(game); };
+    const stopVocals = () => { vocalAudio?.stop(); releaseHuntFaceVoice(game); clearHunterMask(game); };
     let frameId = 0;
     let lastTime = performance.now();
     let accumulator = 0;

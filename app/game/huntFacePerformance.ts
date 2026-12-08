@@ -2,6 +2,7 @@ import { YAUTJA_FACE_DURATIONS_V267, sampleYautjaFaceV267, type YautjaFaceCueV26
 import { sampleYautjaCloakV267, type YautjaCloakRupture, type YautjaCloakStyleV267 } from "./biomaskStealthEffectsV267.ts";
 import type { YautjaVocalReceipt } from "./systems/yautjaVocalAudio";
 import { createYautjaFaceMixerV269, sampleYautjaFaceMixerV269, type YautjaFaceIntentV269, type YautjaFaceMixerV269, type YautjaFaceVoiceV269 } from "./facialMixerV269.ts";
+import { createYautjaMaskOpticsV270, type YautjaMaskFlashCauseV270, type YautjaMaskOpticsV270 } from "./biomaskOpticsV270.ts";
 
 interface FaceRuntime {
   faceCue?: {cue:YautjaFaceCueV267;at:number};
@@ -10,6 +11,7 @@ interface FaceRuntime {
   observeAt?:number;blinkAt?:number;intent?:YautjaFaceIntentV269;mixer?:YautjaFaceMixerV269;
   receiptIdentity?:YautjaVocalReceipt;receiptAge?:number;invalidReceipts?:WeakSet<YautjaVocalReceipt>;
   maskFlashAt?:number;
+  maskOptics?:YautjaMaskOpticsV270;
   cloakProfile?:YautjaCloakStyleV267;cloakAt?:number;cloakFrom?:number;cloakTarget?:boolean;cloakRupture?:YautjaCloakRupture;
 }
 /** Object identity isolates scenes, replays and new loads. None of this is serialized. */
@@ -50,15 +52,33 @@ export function setHuntFaceIntent(owner:object,intent:YautjaFaceIntentV269):void
   const runtime=getHuntFacePerformance(owner),previous=runtime.intent??{};
   runtime.intent={...previous,...intent,gaze:intent.gaze===undefined?previous.gaze:intent.gaze?{...intent.gaze}:null};
 }
-export function pulseHunterMask(owner:object,now:number):boolean {
+export function bindHunterMask(owner:object,input:{maskId:string|null|undefined;worn:boolean;now:number}):void {
+  const runtime=getHuntFacePerformance(owner);runtime.maskOptics??=createYautjaMaskOpticsV270();
+  runtime.maskOptics.bind(input);runtime.maskFlashAt=runtime.maskOptics.firedAt??undefined;
+}
+export function clearHunterMask(owner:object):void {
+  const runtime=getHuntFacePerformance(owner);runtime.maskOptics?.clear();runtime.maskFlashAt=undefined;
+}
+export function sampleHunterMask(owner:object,input:Parameters<YautjaMaskOpticsV270["sample"]>[0]):number {
+  const runtime=getHuntFacePerformance(owner),value=runtime.maskOptics?.sample(input)??0;
+  if(runtime.maskOptics)runtime.maskFlashAt=runtime.maskOptics.firedAt??undefined;
+  return value;
+}
+export function adoptHunterMaskFlash(owner:object,input:{token:string|number;at:number;now:number}):void {
+  const runtime=getHuntFacePerformance(owner);runtime.maskOptics?.adopt(input);
+  runtime.maskFlashAt=runtime.maskOptics?.firedAt??undefined;
+}
+export function pulseHunterMask(owner:object,now:number,cause:YautjaMaskFlashCauseV270="manual",automatic=true):boolean {
   if(!Number.isFinite(now))return false;
   const runtime=getHuntFacePerformance(owner);
+  if(runtime.maskOptics){const accepted=runtime.maskOptics.flash({now,cause,automatic});runtime.maskFlashAt=runtime.maskOptics.firedAt??undefined;return accepted;}
+  // Legacy low-level callers can still create an explicit pulse. Gameplay always binds its actual mask first.
   if(runtime.maskFlashAt!==undefined&&now>=runtime.maskFlashAt&&now-runtime.maskFlashAt<.18)return false;
   runtime.maskFlashAt=now;return true;
 }
 export function transitionHunterCloak(owner:object,cloaked:boolean,profile:YautjaCloakStyleV267,now:number,rupture:YautjaCloakRupture="manual"):void{
   const runtime=getHuntFacePerformance(owner);
-  const amount=sampleYautjaCloakV267({profile,cloaked:runtime.cloakTarget??!cloaked,now,changedAt:runtime.cloakAt,fromAmount:runtime.cloakFrom,rupture:runtime.cloakRupture}).cloakAmount;
+  const amount=sampleYautjaCloakV267({profile:runtime.cloakProfile??profile,cloaked:runtime.cloakTarget??!cloaked,now,changedAt:runtime.cloakAt,fromAmount:runtime.cloakFrom,rupture:runtime.cloakRupture}).cloakAmount;
   runtime.cloakProfile=profile;runtime.cloakAt=now;runtime.cloakFrom=amount;runtime.cloakTarget=cloaked;runtime.cloakRupture=rupture;
 }
 export function sampleHuntFace(owner:object,args:Parameters<typeof sampleYautjaFaceV267>[0]&{paused?:boolean}){

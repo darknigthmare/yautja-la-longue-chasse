@@ -14,6 +14,7 @@ const named = [
   "predator-leap", "hunt-predator-leap-runtime", "jump-assist", "hunt-jump-assist-runtime", "hunt-held-controls", "control-bindings", "control-bindings-runtime-wiring",
   "vision-materials", "hunt-rites-v77", "field-tools-rites-v111", "carcass-anatomy-v112", "harvest-inventory-v112", "field-stash-v112", "hunt-field-stash-runtime-v112",
   "yautja-face-mixer-v269", "hunter-vision-v269",
+  "yautja-effects-lifecycle-v270", "yautja-mask-runtime-v270", "yautja-spatial-vocal-v270",
 ].map(name => name + ".test.mjs");
 const testFiles = [...new Set([...(await readdir(path.join(root, "tests"))).filter(name => /^isles-.*\.test\.(?:mjs|ts)$/.test(name)), ...named])].sort().map(name => "tests/" + name);
 const changed = execFileSync("git", ["diff", "--name-only", "724eb64e0c5a7c599b137a4f3057201c80e282df"], { cwd: root, encoding: "utf8" });

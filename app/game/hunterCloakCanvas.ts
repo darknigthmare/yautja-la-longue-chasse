@@ -1,4 +1,4 @@
-import { sampleYautjaCloakV267, yautjaCloakCoverageAt, type YautjaCloakStyleV267, type YautjaCloakRupture } from "./biomaskStealthEffectsV267.ts";
+import { sampleYautjaCloakAppearanceV270, yautjaCloakCoverageAt, type YautjaCloakStyleV267, type YautjaCloakRupture } from "./biomaskStealthEffectsV267.ts";
 export interface HunterCloakBounds { x:number;y:number;width:number;height:number }
 interface Surface { canvas:HTMLCanvasElement;context:CanvasRenderingContext2D }
 interface Buffers { body:Surface;background:Surface;coverage:Surface;refraction:Surface;mask:Surface }
@@ -48,7 +48,8 @@ export function compositeHunterCloak(context:CanvasRenderingContext2D,options:{
   background.context.drawImage(context.canvas,box.x,box.y,box.width,box.height,0,0,w,h);
   body.context.setTransform(transform.a*scale,transform.b*scale,transform.c*scale,transform.d*scale,(transform.e-box.x)*scale,(transform.f-box.y)*scale);
   options.drawHunter(body.context);body.context.setTransform(1,0,0,1,0,0);
-  const cfg=sampleYautjaCloakV267({profile:options.profile,cloaked:true,now:options.now,changedAt:-100,fromAmount:amount,reduceMotion:options.reduceMotion,rupture:options.rupture});
+  const now=Number.isFinite(options.now)?options.now:0;
+  const cfg=sampleYautjaCloakAppearanceV270({profile:options.profile,amount,now,reduceMotion:options.reduceMotion,rupture:options.rupture});
   const reduced=options.reduceMotion===true;
   // Disjoint integer rectangles have no accumulating overlap seams or uncovered pixels.
   const cell=options.profile==="upgrade-2018"?Math.max(5,Math.round(full.width*scale/11)):Math.max(3,Math.round(full.width*scale/40));
@@ -65,13 +66,13 @@ export function compositeHunterCloak(context:CanvasRenderingContext2D,options:{
     if(options.profile==="upgrade-2018"){
       for(let x=0;x<w;x+=tile){
         const cw=Math.min(tile,w-x),u=(box.x+x/scale-full.x)/Math.max(1,full.width);
-        const dx=Math.sin(Math.floor(u*11)*2+Math.floor(v*19)*1.3+options.now*.8)*amplitude;
+        const dx=Math.sin(Math.floor(u*11)*2+Math.floor(v*19)*1.3+now*.8)*amplitude;
         const dy=Math.cos(Math.floor(v*19)*2.1)*amplitude*.5;
         const sx=Math.max(0,Math.min(w-cw,x+dx)),sy=Math.max(0,Math.min(h-rowHeight,y+dy));
         refraction.context.drawImage(background.canvas,sx,sy,cw,rowHeight,x,y,cw,rowHeight);
       }
     }else{
-      const phase=options.profile==="classic-1987"?Math.floor(v*14)*.8:options.profile==="feral-2022"?v*21-options.now*2:v*17+options.now*2.7;
+      const phase=options.profile==="classic-1987"?Math.floor(v*14)*.8:options.profile==="feral-2022"?v*21-now*2:v*17+now*2.7;
       const dx=Math.sin(phase)*amplitude,sy=Math.max(0,Math.min(h-rowHeight,y+Math.cos(phase*.7)*amplitude*.36));
       // Stretch the sampled background fractionally, with edge clamping rather than transparency.
       const inset=Math.min(w*.08,Math.abs(dx));

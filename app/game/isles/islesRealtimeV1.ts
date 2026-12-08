@@ -2,6 +2,8 @@ import {buildIslesHunterAppearanceV269, createIslesPresentationStoreV269, islesP
   parseIslesAppearancePacketV269, parseIslesPresentationFrameV269, parseIslesPresentationPacketV269, ISLES_PRESENTATION_LIMITS_V269,
   type IslesHunterAppearanceV269, type IslesHunterPresentationFrameV269, type IslesHunterPresentationViewV269,
   type IslesAppearancePacketV269, type IslesPresentationPacketV269} from "./islesHunterPresentationV269";
+import {createIslesVocalSenderV270, createIslesVocalStoreV270, parseIslesVocalPacketV270,
+  type IslesVocalEventV270, type IslesVocalPacketV270, type IslesVocalViewV270} from "./islesVocalProtocolV270";
 /**
  * The Isles V1 · hunting together in the whole archipelago, over Supabase Realtime (docs/campagne/ISLES_MULTIJOUEUR_20261129.md).
  * The room code gives the channel and the seed of the world, so every hunter of a room has the same archipelago; the
@@ -57,6 +59,7 @@ export interface IslesHunterStateV1 { x: number; y: number; z: number; facing: n
 export type IslesRealtimeMessageV1 =
   | {type: "appearance"; from: string; packet: IslesAppearancePacketV269}
   | {type: "presentation"; from: string; packet: IslesPresentationPacketV269}
+  | {type: "vocal"; from: string; packet: IslesVocalPacketV270}
   | {type: "state"; from: string; t: number; state: IslesHunterStateV1; session?: string}
   | {type: "kill"; from: string; target: string; kind: "person" | "animal"}
   | {type: "clock"; from: string; seconds: number}
@@ -95,8 +98,9 @@ function nearOf(value: unknown, from: string): IslesTrophyNearV1[] | null {
 export function islesRealtimeParseV1(event: unknown, payload: unknown, rules: IslesRoomRulesV1 = ISLES_ROOM_RULES_V1): IslesRealtimeMessageV1 | null {
   if (!object(payload) || !text(payload.from, 64)) return null;
   const from = payload.from;
-  if (event === "appearance" || event === "presentation") {
+  if (event === "appearance" || event === "presentation" || event === "vocal") {
     if (Object.keys(payload).some(key => key !== "from" && key !== "packet")) return null;
+    if (event === "vocal") { const packet = parseIslesVocalPacketV270(payload.packet); return packet ? {type: "vocal", from, packet} : null; }
     if (event === "appearance") { const packet = parseIslesAppearancePacketV269(payload.packet); return packet ? {type: "appearance", from, packet} : null; }
     const packet = parseIslesPresentationPacketV269(payload.packet); return packet ? {type: "presentation", from, packet} : null;
   }
@@ -304,6 +308,8 @@ export interface IslesRealtimeClientV1 {
   sendAppearance(profile: IslesHunterAppearanceV269): boolean;
   sendPresentation(frame: IslesHunterPresentationFrameV269): boolean;
   presentation(id: string, now?: number): IslesHunterPresentationViewV269 | null;
+  sendVocal(event: IslesVocalEventV270): boolean;
+  vocal(id: string, now?: number): IslesVocalViewV270 | null;
   /** The other hunters, interpolated (now in ms, the same clock as the received times). */
   remotes(now: number): {id: string; name: string; state: IslesHunterStateV1}[];
   /** Messages received since the last call (kills, clock, events, missions, trophies, phrases). */
@@ -327,6 +333,7 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
   const rules = options.rules ?? ISLES_ROOM_RULES_V1;
   let saidAt = -Infinity;
   const session = islesPresentationSessionV269(), cosmetics = createIslesPresentationStoreV269(ISLES_ROOM_MAX_HUNTERS_V1);
+  const vocals = createIslesVocalStoreV270(cosmetics.clock, ISLES_ROOM_MAX_HUNTERS_V1);
   let localAppearance: IslesAppearancePacketV269 | null = null, localPresentation: IslesPresentationPacketV269 | null = null;
   let appearanceKey = "", appearanceSent = 0, appearanceAt = -Infinity, presentationAt = -Infinity, presentationSeq = 0;
   const stateTimes = new Map<string, number>(), memberVersions = new Map<string, string>();
@@ -339,6 +346,10 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
     if (socket.readyState !== 1) return;
     socket.send(JSON.stringify({topic: topicOf, event, payload, ref: String(++ref), join_ref: topicOf === topic ? joinRef : undefined}));
   };
+  const vocalSender = createIslesVocalSenderV270(session, options.clock, packet => {
+    if (status !== "open" || socket.readyState !== 1) return false;
+    push("broadcast", {type: "broadcast", event: "vocal", payload: {from: options.id, packet}}); return true;
+  });
   const beat = (options.setInterval ?? ((fn: () => void, ms: number) => setInterval(fn, ms)))(() => push("heartbeat", {}, "phoenix"), ISLES_REALTIME_TIMING_V1.heartbeatMs);
   const hunters = () => islesRealtimePresenceV1(presence);
   const reannounce = () => {
@@ -349,14 +360,14 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
   };
   const syncMembers = () => {
     const list = hunters().slice(0, ISLES_ROOM_MAX_HUNTERS_V1), present = new Set(list.map(v => v.id));
-    cosmetics.sync(list);
+    cosmetics.sync(list); vocals.sync(list);
     for (const id of memberVersions.keys()) if (!present.has(id)) { samples.delete(id); stateTimes.delete(id); memberVersions.delete(id); }
     for (const member of list) {
       const version = `${member.joinedAt}:${member.presentationSession ?? "legacy"}`;
       if (memberVersions.get(member.id) !== version) { samples.delete(member.id); stateTimes.delete(member.id); memberVersions.set(member.id, version); }
     }
   };
-  const clearRoom = () => { cosmetics.clear(); samples.clear(); stateTimes.clear(); memberVersions.clear(); inbox.splice(0); presence = {}; };
+  const clearRoom = () => { cosmetics.clear(); vocals.clear(); vocalSender.clear(); samples.clear(); stateTimes.clear(); memberVersions.clear(); inbox.splice(0); presence = {}; };
   const checkFull = () => {
     const list = hunters(), rank = list.findIndex(item => item.id === options.id);
     if (rank >= ISLES_ROOM_MAX_HUNTERS_V1) { status = "full"; socket.close(); }
@@ -388,6 +399,7 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
       if (!message || message.from === options.id || status !== "open" || !hunters().slice(0, ISLES_ROOM_MAX_HUNTERS_V1).some(v => v.id === message.from)) return;
       if (message.type === "appearance") { cosmetics.appearance(message.from, message.packet, options.clock()); return; }
       if (message.type === "presentation") { cosmetics.presentation(message.from, message.packet, options.clock()); return; }
+      if (message.type === "vocal") { vocals.receive(message.from, message.packet, options.clock()); return; }
       if (message.type === "state") {
         // V1 legacy t is the adjustable simulation clock. Only V269 session-tagged states promise monotonic t.
         if (message.session) {
@@ -439,6 +451,14 @@ export function createIslesRealtimeClientV1(options: {projectUrl: string; publis
       push("broadcast", {type: "broadcast", event: "presentation", payload: {from: options.id, packet: localPresentation}}); return true;
     },
     presentation: (id, now = options.clock()) => cosmetics.view(id, now),
+    sendVocal(event) {
+      if (status !== "open" || socket.readyState !== 1) return false;
+      if (event.action === "stop") return vocalSender.send(event, 0);
+      if (!localAppearance || appearanceSent !== localAppearance.revision || localPresentation?.revision !== localAppearance.revision ||
+        status !== "open" || socket.readyState !== 1) return false;
+      return vocalSender.send(event, localAppearance.revision);
+    },
+    vocal: (id, now = options.clock()) => vocals.view(id, now),
     remotes(now) {
       const names = new Map(hunters().map(item => [item.id, item.name]));
       const out: {id: string; name: string; state: IslesHunterStateV1}[] = [];
