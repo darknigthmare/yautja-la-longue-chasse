@@ -5,7 +5,7 @@ import HunterRigPreview from "./HunterRigPreview";
 import type { HunterAppearance, Loadout } from "./types";
 import {
   WARDROBE_DREAD_STYLES_V21, WARDROBE_DREAD_TINTS_V21,
-  WARDROBE_ARMOR_TINTS_V21, WARDROBE_LASER_TINTS_V21,
+  WARDROBE_ARMOR_TINTS_V21, WARDROBE_LASER_TINTS_V21, COMPANION_WARDROBE_PRESETS_V21,
   companionWardrobeAppearanceV21, companionWardrobeBaseV21, companionWardrobeEqualV21,
   type CompanionWardrobeStyleV21,
 } from "./systems/companionWardrobeV21";
@@ -53,6 +53,15 @@ export default function CompanionWardrobePanelV21({
           facing={1} label={name}/><figcaption>Vue vers la droite</figcaption></figure>
         <figure><HunterRigPreview appearance={preview} {...loadout} size={160} pose="idle" phase={0} speed={0}
           facing={-1} label={name}/><figcaption>Vue vers la gauche</figcaption></figure>
+      </div>
+      <div className={styles.presets} role="group" aria-label="Ensembles du clan">
+        <strong>Ensembles cosmétiques des clans</strong>
+        <div className={styles.actions}>
+          {COMPANION_WARDROBE_PRESETS_V21.map(preset=><button type="button" key={preset.id}
+            data-acolyte-wardrobe-preset={preset.id}
+            aria-pressed={companionWardrobeEqualV21(draft,preset.style)}
+            onClick={()=>setPending({...preset.style})}>{preset.label}</button>)}
+        </div>
       </div>
       <div className={styles.fields}>
         <label>Coiffure de dreadlocks
