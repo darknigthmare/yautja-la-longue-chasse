@@ -1,4 +1,6 @@
 import type { WeaponId } from "../types";
+import { cloneHuntScoutV1, isHuntScoutKindV1, isHuntScoutSnapshotV1,
+  type HuntScoutKindV1, type HuntScoutStateV1 } from "./huntScoutV1";
 import {
   hunterWeaponImpactControl,
   resolveHunterWeaponAttack,
@@ -139,9 +141,11 @@ const MODEL_TUNING: Readonly<Record<string, Tuning & { weaponId: WeaponId }>> = 
   "chopper-articulated-arm-avp": { weaponId: "articulated-arm", mechanism: "stabilizer",
     gameplayNote: "Bras AVP de Chopper indépendant du canon : stabilisation temporaire, acquisition accélérée et recul réduit. Adaptation du jeu, aucun tir autonome." },
   "witch-scout-drone-phg": { weaponId: "recon-drone", mechanism: "recon",
-    gameplayNote: "Éclaireur volant à impulsions de repérage ; durée, portée et coût adaptés pour La Longue Chasse." },
+    gameplayNote: "Drone jetable camouflé : impulsions et positions observées temporaires. Deux appareils par chasse ; stock conservé après changement d’arme. Durées, portée et coût adaptés au jeu." },
   "falconer-drone": { weaponId: "recon-drone", mechanism: "recon", reachMultiplier: 1.12, maxTargetHits: 6,
-    gameplayNote: "Drone de reconnaissance Falconer : déploiement, impulsions sur cibles visibles et retour, sans arme ni dégât. Portée accrue et six cibles par impulsion sont un compromis d’équilibrage du jeu." },
+    gameplayNote: "Drone Falconer non armé : vol physique, surveillance, parcours, rappel et récupération. Batterie conservée au retour ; les relevés expirent après perte de vue. Paramètres adaptés au jeu." },
+  "clan-wing-scout-original": { weaponId: "recon-drone", mechanism: "recon", energyMultiplier: 0,
+    gameplayNote: "Animal éclaireur original du clan : vue, dressage, fatigue et retour au perchoir. Se repose au contact du chasseur. Aucun appareil électronique et aucune attribution canonique au Falconer." },
 };
 
 const finite = (value: unknown, fallback = 0): number =>
@@ -177,7 +181,7 @@ export function resolveWeaponModelGameplay(weaponId: WeaponId, modelId?: string 
     ...override,
   };
   const actions = profile.mechanism === "laser-network" ? ["lancer", "ancrage aux surfaces", "armement", "liaisons laser avec collision", "interruption par brouillage ou énergie", "récupération de proximité"]
-    : profile.mechanism === "recon" ? ["déployer", "vol d’accompagnement", "impulsions de repérage", "retour automatique"]
+    : profile.mechanism === "recon" ? ["déployer", "suivre", "observer sur place", "reconnaître devant", "patrouiller", "relevés temporaires", "rappeler", "récupérer à proximité"]
     : profile.mechanism === "targeting" ? ["repérage ciblé", "interruption par brouillage", "récupération"]
     : profile.mechanism === "sonic" ? ["cône sonique", "recul", "interruption", "surchauffe"]
       : profile.mechanism === "shield" ? ["déployer", "garde frontale", "absorption contre énergie", "surcharge", "repli automatique"]
@@ -280,6 +284,8 @@ export interface WeaponMechanicsState {
   droneModelId?: string | null;
   droneRemainingSeconds?: number;
   dronePulseRemainingSeconds?: number;
+  /** One persistent mission instance per equipped identity; switching never refills it. */
+  scoutsV1?: Partial<Record<HuntScoutKindV1, HuntScoutStateV1>>;
 }
 export function createWeaponMechanicsState(): WeaponMechanicsState {
   return { version: 1, activeModelId: null, models: {}, shieldModelId: null, shieldRemainingSeconds: 0,
@@ -294,6 +300,9 @@ export function isWeaponMechanicsSnapshot(raw: unknown): raw is WeaponMechanicsS
     (raw.stabilizerModelId !== null && !safeId(raw.stabilizerModelId)) ||
     finite(raw.shieldRemainingSeconds, -1) < 0 || finite(raw.shieldRemainingSeconds, 99) > 1.4 ||
     finite(raw.stabilizerRemainingSeconds, -1) < 0 || finite(raw.stabilizerRemainingSeconds, 99) > 8) return false;
+  if (raw.scoutsV1 !== undefined && (!object(raw.scoutsV1) || Object.keys(raw.scoutsV1).length > 3 ||
+    Object.entries(raw.scoutsV1).some(([kind, scout]) => !isHuntScoutKindV1(kind) ||
+      !isHuntScoutSnapshotV1(scout) || scout.kind !== kind))) return false;
   if ([raw.droneModelId, raw.droneRemainingSeconds, raw.dronePulseRemainingSeconds].some(value => value !== undefined) &&
     ((raw.droneModelId !== null && !safeId(raw.droneModelId)) ||
       finite(raw.droneRemainingSeconds, -1) < 0 || finite(raw.droneRemainingSeconds, 99) > 6 ||
@@ -326,6 +335,8 @@ export function normalizeWeaponMechanics(raw: unknown): WeaponMechanicsState {
   if (!isWeaponMechanicsSnapshot(raw)) return createWeaponMechanicsState();
   return { ...raw, droneModelId: raw.droneModelId ?? null, droneRemainingSeconds: raw.droneRemainingSeconds ?? 0,
     dronePulseRemainingSeconds: raw.dronePulseRemainingSeconds ?? 0,
+    ...(raw.scoutsV1 ? { scoutsV1: Object.fromEntries(Object.entries(raw.scoutsV1)
+      .map(([kind, scout]) => [kind, cloneHuntScoutV1(scout!)])) } : {}),
     models: Object.fromEntries(Object.entries(raw.models).map(([id, value]) => [id, { ...value }])) };
 }
 

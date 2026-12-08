@@ -375,6 +375,8 @@ function initialGearUpgrades(): Record<GearId, UpgradeLevel> {
     "motion-sensor": 0,
     "audio-decoy": 0,
     snare: 0,
+    "wolf-trace-syringe": 0,
+    "wolf-cleaner": 0,
   };
 }
 

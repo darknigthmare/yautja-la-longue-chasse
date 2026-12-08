@@ -7011,7 +7011,8 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                             id: gear.id,
                           })
                         }
-                        visualIds={[V6_GEAR_VISUAL_BY_ID[gear.id]]}
+                        visualIds={V6_GEAR_VISUAL_BY_ID[gear.id] ? [V6_GEAR_VISUAL_BY_ID[gear.id]!] : []}
+                        producedVisual={producedArsenalVisualFor(save.appearance, gear.id)}
                       />
                     );
                   })}

@@ -206,7 +206,8 @@ export function selectedProducedArsenal(
   const selected = catalogue === PRODUCED_ARSENAL ? producedArsenalById(selectedId)
     : catalogue.find(entry => entry.id === selectedId);
   if (selected?.binding.id === equipmentId) return selected;
-  const defaultId = DEFAULT_MODEL_BY_FAMILY[equipmentId as keyof typeof DEFAULT_MODEL_BY_FAMILY];
+  const defaultId = DEFAULT_MODEL_BY_FAMILY[equipmentId as keyof typeof DEFAULT_MODEL_BY_FAMILY]
+    ?? (equipmentId === "wolf-trace-syringe" || equipmentId === "wolf-cleaner" ? equipmentId : undefined);
   if (!defaultId) return null;
   const preferred = catalogue === PRODUCED_ARSENAL ? producedArsenalById(defaultId)
     : catalogue.find(entry => entry.id === defaultId);

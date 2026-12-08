@@ -379,12 +379,13 @@ export const V6_WEAPON_VISUAL_BY_ID: Readonly<Partial<Record<WeaponId, V6VisualI
   "yautja-bow": "weapon-yautja-bow",
 };
 
-export const V6_GEAR_VISUAL_BY_ID = {
+/** New standalone gear sprites have no cell in the immutable V6 atlas. */
+export const V6_GEAR_VISUAL_BY_ID: Readonly<Partial<Record<GearId, V6VisualId>>> = {
   netgun: "gear-netgun",
   "motion-sensor": "equipment-wrist-computer",
   "audio-decoy": "equipment-audio-decoy",
   snare: "gear-proximity-mine",
-} as const satisfies Readonly<Record<GearId, V6VisualId>>;
+};
 
 /** The cannon and its movable support remain two independently renderable cells. */
 export const V6_PLASMA_CASTER_ASSEMBLY = {

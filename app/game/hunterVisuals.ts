@@ -387,6 +387,8 @@ export const HUNTER_GEAR_V3 = {
   "motion-sensor": hunterGearPath("motion-sensor"),
   "audio-decoy": hunterGearPath("audio-decoy"),
   snare: hunterGearPath("snare"),
+  "wolf-trace-syringe": "/assets/hunt-support-v1/wolf-trace-syringe.png",
+  "wolf-cleaner": "/assets/hunt-support-v1/wolf-cleaner.png",
 } as const satisfies Readonly<Record<GearId, string>>;
 
 export const HUNTER_TROPHIES_V3 = {

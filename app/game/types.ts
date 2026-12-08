@@ -86,7 +86,9 @@ export type GearId =
   | "netgun"
   | "motion-sensor"
   | "audio-decoy"
-  | "snare";
+  | "snare"
+  | "wolf-trace-syringe"
+  | "wolf-cleaner";
 
 export type ArmorId = "scout" | "hunter" | "berserker";
 

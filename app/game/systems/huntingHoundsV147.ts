@@ -20,6 +20,12 @@
  */
 
 import { hasAnimalAppearance, normalizeAnimalAppearance, type AnimalAppearance } from "./animalAppearance";
+import {
+  HOUND_LEASH_V1, constrainHoundLeashCollarV1, constrainHoundLeashHandV1,
+  createHoundLeashV1, isHoundLeashSegmentClearV1, restoreHoundLeashV1,
+  snapshotHoundLeashV1, stepHoundLeashV1,
+  type HoundLeashEnvironmentV1, type HoundLeashPointV1, type HoundLeashStateV1,
+} from "./houndLeashV1";
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
   v !== null && typeof v === "object" && !Array.isArray(v);
@@ -97,6 +103,7 @@ const CATALOGUE_APTITUDES: Readonly<Partial<Record<string, HoundAptitudeV147>>> 
   "original-companion-09": "driver",
   "original-companion-10": "driver",
   "user-preddog-2018": "guard",
+  "tracker-hound-2010": "tracker",
   breche: "tracker",
   silex: "guard",
   rhazor: "driver",
@@ -483,6 +490,8 @@ export interface HoundFieldV147 {
   markedIds: string[];
   wounded: boolean;
   dead: boolean;
+  /** Optional physical tether; legacy field states remain free-roaming. */
+  leashV1?: HoundLeashStateV1;
 }
 
 export type HoundFieldEventV147 =
@@ -547,6 +556,30 @@ export function issueHoundOrderV147(
   return { ok: true, field: { ...field, order, targetId, orderDone: false, markedIds: [...field.markedIds] } };
 }
 
+export type HoundLeashRefusalV1 = "dead" | "too-far" | "blocked" | "invalid-length";
+
+/** Release the handle at any distance; clipping it on again requires contact. */
+export function issueHoundLeashV1(
+  field: HoundFieldV147, attached: boolean, input: HoundLeashEnvironmentV1 & { length?: number },
+): { ok: true; field: HoundFieldV147 } | { ok: false; reason: HoundLeashRefusalV1 } {
+  if (!attached) return { ok: true, field: { ...field,
+    ...(field.leashV1 ? { leashV1: { ...snapshotHoundLeashV1(field.leashV1), attached: false } } : {}),
+  } };
+  if (field.dead) return { ok: false, reason: "dead" };
+  const length = input.length ?? field.leashV1?.length ?? HOUND_LEASH_V1.length;
+  if (!Number.isFinite(length) || length < HOUND_LEASH_V1.minLength || length > HOUND_LEASH_V1.maxLength) return { ok: false, reason: "invalid-length" };
+  if (field.leashV1?.attached) {
+    // Length changes are deliberately refused here: the hunter must release and
+    // return to the collar. Reattaching cannot be used to reel a dog through walls.
+    return length === field.leashV1.length ? { ok: true, field } : { ok: false, reason: "invalid-length" };
+  }
+  const offset = input.collarOffset ?? { x: 0, y: 0 };
+  const collar = { x: field.x + offset.x, y: field.y + offset.y };
+  if (Math.hypot(input.hand.x - collar.x, input.hand.y - collar.y) > HOUND_LEASH_V1.attachDistance) return { ok: false, reason: "too-far" };
+  const leashV1 = createHoundLeashV1(field.houndId, input.hand, collar, length, input.obstacles);
+  return leashV1 ? { ok: true, field: { ...field, leashV1 } } : { ok: false, reason: "blocked" };
+}
+
 export function damageHoundFieldV147(field: HoundFieldV147, amount: number): HoundFieldV147 {
   if (field.dead) return field;
   const health = Math.max(0, field.health - Math.max(0, amount));
@@ -554,15 +587,25 @@ export function damageHoundFieldV147(field: HoundFieldV147, amount: number): Hou
   const wounded = !dead && health <= field.maxHealth * HOUND_FIELD_V147.woundedShare;
   // A wounded hound drops its order and comes back to the hunter.
   return { ...field, health, dead, wounded: field.wounded || wounded,
+    ...(dead && field.leashV1 ? { leashV1: { ...snapshotHoundLeashV1(field.leashV1), attached: false } } : {}),
     ...(wounded && !field.wounded ? { order: "recall" as const, targetId: null, orderDone: true } : {}) };
 }
 
-function moveToward(field: HoundFieldV147, x: number, y: number, dt: number): number {
+function moveToward(field: HoundFieldV147, x: number, y: number, dt: number, leash?: HoundLeashEnvironmentV1): number {
   const dx = x - field.x, dy = y - field.y, distance = Math.hypot(dx, dy);
   const speed = field.aptitude ? HOUND_APTITUDES_V147[field.aptitude].speed : HOUND_FIELD_V147.speed;
   const step = Math.min(distance, speed * dt);
-  if (distance > 0) { field.x += dx / distance * step; field.y += dy / distance * step; }
-  return distance - step;
+  if (distance > 0) {
+    const desired = { x: field.x + dx / distance * step, y: field.y + dy / distance * step };
+    if (leash && field.leashV1?.attached) {
+      const offset = leash.collarOffset ?? { x: 0, y: 0 };
+      const permitted = constrainHoundLeashCollarV1(field.leashV1,
+        { x: field.x + offset.x, y: field.y + offset.y },
+        { x: desired.x + offset.x, y: desired.y + offset.y }, leash.hand, leash.obstacles);
+      field.x = permitted.position.x - offset.x; field.y = permitted.position.y - offset.y;
+    } else { field.x = desired.x; field.y = desired.y; }
+  }
+  return Math.hypot(x - field.x, y - field.y);
 }
 
 function freshestPrey(prey: readonly FieldPreyV147[], from: HoundFieldV147, skip: readonly string[]): FieldPreyV147 | null {
@@ -575,16 +618,30 @@ function freshestPrey(prey: readonly FieldPreyV147[], from: HoundFieldV147, skip
 /** One simulation step. The caller applies `push` moves and `bite` damage. */
 export function stepHoundFieldV147(
   current: HoundFieldV147,
-  input: { dt: number; player: { x: number; y: number }; prey: readonly FieldPreyV147[] },
-): { field: HoundFieldV147; events: HoundFieldEventV147[] } {
+  input: { dt: number; player: { x: number; y: number }; prey: readonly FieldPreyV147[]; leash?: HoundLeashEnvironmentV1 },
+): { field: HoundFieldV147; events: HoundFieldEventV147[]; leashHand?: HoundLeashPointV1 } {
   const field: HoundFieldV147 = { ...current, markedIds: [...current.markedIds] };
   const events: HoundFieldEventV147[] = [];
-  if (field.dead) return { field, events };
+  if (field.dead || !Number.isFinite(input.dt) || input.dt <= 0) return { field, events };
   const dt = Math.max(0, Math.min(0.1, input.dt));
+  let leash: HoundLeashEnvironmentV1 | undefined;
+  if (field.leashV1?.attached) {
+    const requested = input.leash ?? { hand: field.leashV1.hand,
+      collarOffset: { x: field.leashV1.collar.x - field.x, y: field.leashV1.collar.y - field.y } };
+    const permitted = constrainHoundLeashHandV1(field.leashV1, requested.hand, requested.obstacles);
+    leash = { ...requested, hand: permitted.position };
+  }
+  const move = (x: number, y: number) => moveToward(field, x, y, dt, leash);
+  const clearContact = (prey: FieldPreyV147) => {
+    if (!leash) return true;
+    const offset = leash.collarOffset ?? { x: 0, y: 0 };
+    return isHoundLeashSegmentClearV1({ x: field.x + offset.x, y: field.y + offset.y },
+      { x: prey.x + offset.x, y: prey.y + offset.y }, leash.obstacles);
+  };
   field.biteCooldown = Math.max(0, field.biteCooldown - dt);
   const complete = () => { if (!field.orderDone) { field.orderDone = true; field.ordersCompleted += 1; } };
   const target = () => input.prey.find(entry => entry.id === field.targetId && entry.alive) ?? null;
-  const heel = () => moveToward(field, input.player.x, input.player.y, dt) <= HOUND_FIELD_V147.heelDistance;
+  const heel = () => move(input.player.x, input.player.y) <= HOUND_FIELD_V147.heelDistance;
 
   const mode = houndOrderModeV147(field.order, field.aptitude);
   const role = field.aptitude ? HOUND_APTITUDES_V147[field.aptitude] : null;
@@ -607,7 +664,7 @@ export function stepHoundFieldV147(
       if (!prey) { prey = freshestPrey(input.prey, field, field.markedIds); field.targetId = prey?.id ?? null; }
       if (!prey) { heel(); break; }
       const markDistance = (role?.markDistance ?? HOUND_FIELD_V147.markDistance) + (signature ? 65 : 0);
-      if (moveToward(field, prey.x, prey.y, dt) <= markDistance) {
+      if (move(prey.x, prey.y) <= markDistance) {
         field.markedIds.push(prey.id);
         complete();
         events.push({ type: "marked", preyId: prey.id, ...(signature ? { visibleSeconds: HOUND_SIGNATURE_MARK_SECONDS_V147 } : {}) });
@@ -621,7 +678,7 @@ export function stepHoundFieldV147(
       if (!prey) { heel(); break; }
       const away = Math.sign(prey.x - input.player.x) || 1;
       const flankX = prey.x + away * HOUND_FIELD_V147.flankOffset;
-      if (moveToward(field, flankX, prey.y, dt) <= 20) {
+      if (move(flankX, prey.y) <= 20 && clearContact(prey)) {
         const dx = input.player.x - prey.x, dy = input.player.y - prey.y, distance = Math.hypot(dx, dy);
         const drivenDistance = signature ? 105 : HOUND_FIELD_V147.drivenDistance;
         if (distance <= drivenDistance) { complete(); events.push({ type: "driven", preyId: prey.id }); }
@@ -648,7 +705,7 @@ export function stepHoundFieldV147(
         break;
       }
       if (field.orderDone) { heel(); break; }
-      if (moveToward(field, prey.x, prey.y, dt) <= HOUND_FIELD_V147.biteDistance && field.biteCooldown === 0) {
+      if (move(prey.x, prey.y) <= HOUND_FIELD_V147.biteDistance && field.biteCooldown === 0 && clearContact(prey)) {
         field.biteCooldown = HOUND_FIELD_V147.biteInterval;
         const damage = HOUND_FIELD_V147.biteDamage + (signature ? 8 : 0);
         events.push({ type: "bite", preyId: prey.id, damage });
@@ -659,7 +716,12 @@ export function stepHoundFieldV147(
     case null:
       break;
   }
-  return { field, events };
+  if (leash && field.leashV1) {
+    const offset = leash.collarOffset ?? { x: 0, y: 0 };
+    field.leashV1 = stepHoundLeashV1(field.leashV1, { dt, hand: leash.hand,
+      collar: { x: field.x + offset.x, y: field.y + offset.y }, obstacles: leash.obstacles });
+  }
+  return { field, events, ...(leash ? { leashHand: leash.hand } : {}) };
 }
 
 /** End-of-hunt report from the field state (for MissionResult.houndV147). */
@@ -722,7 +784,8 @@ export function pickHoundTargetV147(
   return closestTo(ahead.length ? ahead : near, hunter.x, hunter.y);
 }
 
-export const HOUND_FIELD_SNAPSHOT_VERSION_V147 = 2 as const;
+/** V1 = historical orders, V2 = aptitudes, V3 = optional physical leash nodes. */
+export const HOUND_FIELD_SNAPSHOT_VERSION_V147 = 3 as const;
 
 export interface HoundFieldSnapshotV147 extends HoundFieldV147 {
   version: typeof HOUND_FIELD_SNAPSHOT_VERSION_V147;
@@ -730,7 +793,9 @@ export interface HoundFieldSnapshotV147 extends HoundFieldV147 {
 
 /** JSON form stored in a hunt checkpoint (optional field). */
 export function snapshotHoundFieldV147(field: HoundFieldV147): HoundFieldSnapshotV147 {
-  return { version: HOUND_FIELD_SNAPSHOT_VERSION_V147, ...field, markedIds: [...field.markedIds] };
+  return { version: HOUND_FIELD_SNAPSHOT_VERSION_V147, ...field, markedIds: [...field.markedIds],
+    ...(field.leashV1 ? { leashV1: snapshotHoundLeashV1(field.leashV1) } : {}),
+  };
 }
 
 /** A checkpoint written by a newer hound format is refused, never reduced. */
@@ -739,11 +804,12 @@ export function isFutureHoundFieldV147(raw: unknown): boolean {
 }
 
 /**
- * Strict reader for a checkpointed hound. Returns null for anything that is
- * not a coherent supported field (including a future version).
+ * Strict reader for a checkpointed hound. V1/V2 remain free-roaming; V3 may
+ * carry a complete tether. Returns null for an incoherent field, malformed or
+ * foreign tether, or future version rather than partially restoring its nodes.
  */
 export function restoreHoundFieldV147(raw: unknown): HoundFieldV147 | null {
-  if (!isRecord(raw) || (raw.version !== 1 && raw.version !== HOUND_FIELD_SNAPSHOT_VERSION_V147)) return null;
+  if (!isRecord(raw) || (raw.version !== 1 && raw.version !== 2 && raw.version !== HOUND_FIELD_SNAPSHOT_VERSION_V147)) return null;
   const aptitude = raw.aptitude;
   if (aptitude !== undefined && (
     raw.version === 1 || typeof aptitude !== "string" || !Object.hasOwn(HOUND_APTITUDES_V147, aptitude)
@@ -763,6 +829,8 @@ export function restoreHoundFieldV147(raw: unknown): HoundFieldV147 | null {
   if (!Number.isInteger(orders) || orders < 0 || orders > 9_999) return null;
   const dead = raw.dead as boolean;
   if (dead !== (health <= 0)) return null;
+  const leashV1 = raw.leashV1 === undefined ? undefined : restoreHoundLeashV1(raw.leashV1, raw.houndId);
+  if (leashV1 === null || (leashV1 && (raw.version !== HOUND_FIELD_SNAPSHOT_VERSION_V147 || dead && leashV1.attached))) return null;
   return {
     houndId: raw.houndId, ...(aptitude === undefined ? {} : { aptitude: aptitude as HoundAptitudeV147 }),
     x: raw.x as number, y: raw.y as number, health, maxHealth,
@@ -770,5 +838,6 @@ export function restoreHoundFieldV147(raw: unknown): HoundFieldV147 | null {
     biteCooldown: Math.max(0, Math.min(HOUND_FIELD_V147.biteInterval, raw.biteCooldown as number)),
     orderDone: raw.orderDone, ordersCompleted: orders, markedIds: [...raw.markedIds as string[]],
     wounded: raw.wounded as boolean, dead,
+    ...(leashV1 ? { leashV1 } : {}),
   };
 }

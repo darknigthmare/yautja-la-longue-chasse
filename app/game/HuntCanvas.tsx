@@ -12,13 +12,24 @@ import { huntStructuralBarrierV94 } from "./systems/huntStructuralBarrierV94";
 import { stepHuntPlasmaLock, type HuntPlasmaLock } from "./systems/huntPlasmaTargeting";
 import { resolveWeaponModelGameplay, resolveWeaponModelAttack, normalizeWeaponMechanics,
   isWeaponMechanicsSnapshot, selectWeaponMechanism, tickWeaponMechanics, requestWeaponMechanismFire, interruptWeaponMechanics,
-  weaponModelImpactControl, weaponSonicConeContains, resolveWeaponShieldBlock, weaponMechanismMessage, weaponReconDronePose, weaponMeleeDeploymentSeconds,
+  weaponModelImpactControl, weaponSonicConeContains, resolveWeaponShieldBlock, weaponMechanismMessage, weaponMeleeDeploymentSeconds,
   applyWeaponBleed, isWeaponBleedSnapshot, tickWeaponBleed,
   type WeaponMechanicsState, type WeaponBleedState } from "./systems/weaponModelGameplay";
 import { cloneLaserMineNetwork, isLaserMineNetworkSnapshot, laserMineGeometryValid, laserMineLinks,
   recoverLaserMine, requestLaserMineThrow, stepLaserMineNetwork, LASER_MINE_TUNING,
   type LaserMineNetworkState, type LaserMineRect, type LaserMineWorld } from "./systems/laserMineNetwork";
 import { drawWorldLaserMines, laserMineWorldFor, nativeLaserMineAsset } from "./laserMineRendering";
+import { createHuntScoutV1, commandHuntScoutV1, tickHuntScoutV1, damageHuntScoutV1,
+  isHuntScoutKindV1, huntScoutCommandMessageV1, HUNT_SCOUT_PROFILES_V1,
+  type HuntScoutKindV1, type HuntScoutCommandV1, type HuntScoutWorldV1, type HuntScoutStateV1 } from "./systems/huntScoutV1";
+import { HUNT_SUPPORT_ART_V1, type HuntSupportAssetBankV1 } from "./huntSupportArtV1";
+import { drawHuntScoutV1 } from "./huntScoutRenderingV1";
+import { drawHuntHoundV1 } from "./huntHoundArtV1";
+import HuntScoutOrdersV1 from "./HuntScoutOrdersV1";
+import { createFieldGadgetsV1, commandFieldGadgetV1, normalizeFieldGadgetsV1, isFieldGadgetV1,
+  type FieldGadgetsStateV1 } from "./systems/fieldGadgetsV1";
+import { buildHuntFieldGadgetContextV1, nearestHuntFieldGadgetTraceV1,
+  applyHuntFieldGadgetEventsV1, drawHuntFieldGadgetsV1 } from "./huntFieldGadgetBridgeV1";
 import { loadGauntletRigPartV141 } from "./systems/gauntletMissionVisualV141";
 import { gauntletFrontArmMatrixV145, gauntletRigColorsV139, isGauntletRigSpriteV139 } from "./systems/gauntletRigSpritesV139";
 import { createCorpseDiscoveryV112, stepCorpseDiscoveryV112, restoreCorpseDiscoveryV112,
@@ -186,9 +197,11 @@ import {
 import {
   createArsenalRuntime,
   effectiveArmorStats,
+  effectiveGearStats,
   effectiveWeaponStats,
   removeGearEffect,
   tickArsenalRuntime,
+  stepArsenalFieldGadgetsV1,
   useGearSlot as activateArsenalGearSlot,
   type ArsenalRuntimeState,
   type GearEffectEvent,
@@ -354,11 +367,14 @@ import { HUNTER_SKIN_FILTERS_V114 } from "./hunterPaletteFiltersV114";
 import { SKIN_PATTERN_OPACITY, SKIN_PATTERN_TILE_SIZE, skinPatternPaint, type SkinPatternColors } from "./hunterSkinPatterns";
 import {
   HOUND_MARK_SECONDS_V147, createHoundFieldV147, damageHoundFieldV147, houndHuntReportFromFieldV147,
-  houndOrderModeV147, houndOrdersV147, issueHoundOrderV147, houndStickOrderV147, nextHoundOrderV147,
+  houndOrderModeV147, houndOrdersV147, issueHoundOrderV147, issueHoundLeashV1, houndStickOrderV147, nextHoundOrderV147,
   pickHoundTargetV147, restoreHoundFieldV147, restoreHoundMarkV147, snapshotHoundFieldV147,
   stepHoundFieldV147, type FieldPreyV147, type HoundAptitudeV147, type HoundMarkV147, type HoundOrderIdV147,
   type HoundFieldSnapshotV147, type HoundFieldV147, type HoundV147,
 } from "./systems/huntingHoundsV147";
+import { HOUND_LEASH_V1, constrainHoundLeashHandV1, isHoundLeashSegmentClearV1, reanchorHoundLeashV1,
+  type HoundLeashEnvironmentV1 } from "./systems/houndLeashV1";
+import { drawHoundLeashV1, houndCollarOffsetV1 } from "./houndLeashRenderingV1";
 import { BRECHE_HOUND_ID_V147, FIELD_HOUND_SPRITE_V147, houndCatalogueEntryV147, type HoundCatalogueEntryV147 } from "./systems/houndKennelV147";
 import { renderAnimalAppearance } from "./animalAppearanceCanvas";
 import { biomaskZoneColorsV148, pieceCanvasSourceV148, pieceZoneColorsV148 } from "./hunterPieceZonesV148";
@@ -678,6 +694,7 @@ interface GearSlotSnapshot {
 }
 
 interface MissionCheckpointPayload {
+  fieldGadgetsV1?: FieldGadgetsStateV1;
   wristcomp?: WristcompState;
   /** V147: written only when a hound joined the hunt. */
   houndFieldV147?: HoundFieldSnapshotV147;
@@ -883,6 +900,7 @@ function toggleHunterMask(state: GameState, appearance: HunterAppearance): void 
 }
 
 interface AssetBank {
+  huntSupportV1?: HuntSupportAssetBankV1;
   huntEffectsV209: HuntEffectSheetsV209;
   adultHydra?: HTMLImageElement | null;
   purgeGlyphAtlas?: HTMLImageElement | null;
@@ -941,6 +959,7 @@ type HuntDialogGamepadAction = "previous" | "next" | "activate";
 type CorpseRiteGamepadActionV112 = HuntDialogGamepadAction | "close";
 
 interface InputHub {
+  scoutCommandV1?: { kind: HuntScoutKindV1; command: HuntScoutCommandV1 } | null;
   accessibility?: HuntAccessibilityV112;
   holdTogglesV112?: HoldToggleStateV112;
   gripReleaseV112?: boolean;
@@ -952,6 +971,8 @@ interface InputHub {
   previousGamepadButtons: boolean[];
   /** V147: explicit order from a HUD button or a right-stick edge. */
   houndDirectOrderV147?: HoundOrderIdV147 | null;
+  /** One edge from the visible leash button; discarded on pause and focus loss. */
+  houndLeashCommandV1?: boolean | null;
   houndStickHeldV147?: HoundOrderIdV147 | null;
   gamepadHoundOrderV147?: HoundOrderIdV147 | null;
   activeGamepadIndex: number | null;
@@ -969,14 +990,18 @@ interface InputHub {
 }
 
 interface GameState {
+  fieldGadgetsV1?: FieldGadgetsStateV1;
   /** Cosmetic transient only; an impact is never replayed on checkpoint restore. */
   lastBossHitAtV209?: number;
   /** V147: the hunting hound in the field (absent when no hound joined). */
   houndFieldV147?: HoundFieldV147;
-  houndV147?: Pick<HoundV147, "name" | "bond" | "appearance">;
+  houndV147?: Pick<HoundV147, "name" | "bond" | "appearance" | "catalogueId">;
+  /** Actual modular hand from the last field tick, for tether HUD projection only. */
+  houndLeashHandV1?: Vec2;
   /** Prey the hound marked, shown above it for a few seconds. */
   houndMarkV147?: HoundMarkV147 | null;
   houndFacingV147?: -1 | 1;
+  houndMovingV1?: boolean;
   insertion: HuntInsertionState;
   /** Live session identity, deliberately outside checkpoint authority. */
   insertionRunId: string;
@@ -1100,6 +1125,8 @@ function canReadHuntHeritageFieldV152(state: GameState, marker: HeritageFieldMar
 }
 
 interface UiSnapshot {
+  fieldGadgetsV1?: { label: string; progress: number; remaining: number; observations: number } | null;
+  scoutOwnerV1: { x: number; y: number; facing: -1 | 1 };
   heritageField: { x: number; readable: boolean } | null;
   wristcomp: WristcompState;
   wristcompTrackUnavailable?: string;
@@ -1230,6 +1257,7 @@ function isHeldKeyboardAction(action: Action): boolean {
 const DEFAULT_HUNT_ACCESSIBILITY_CANVAS_V112 = normalizeHuntAccessibilityV112(undefined);
 
 const EMPTY_UI: UiSnapshot = {
+  scoutOwnerV1: { x: 0, y: 0, facing: 1 },
   heritageField: null,
   smartDiscFlight: null,
   wristcomp: EMPTY_WRISTCOMP,
@@ -1350,6 +1378,17 @@ function currentHuntFieldWorkV112(state: GameState, player: PlayerState = state.
     duration, player, corpse: { ...corpse, width: body.width, height: body.height } });
 }
 
+/** Reuse the articulated contact pose; its clock remains the gadget operation. */
+function currentHuntFieldGadgetWorkV1(state: GameState, player: PlayerState = state.player) {
+  const operation = state.fieldGadgetsV1?.operation;
+  if (!operation || player !== state.player || state.phase === "dead" || state.phase === "finished") return null;
+  const trace = buildHuntFieldGadgetContextV1(state).traces.find(entry => entry.id === operation.targetId);
+  if (!trace) return null;
+  return describeHuntFieldWorkV112({ action: "flay", elapsed: Math.max(0, state.elapsed - operation.startedAt),
+    duration: operation.completesAt - operation.startedAt, player,
+    corpse: { x: trace.x, y: trace.y, width: 12, height: 10 } });
+}
+
 function activeCanopyTransferOriginV112(transfer: GameState["canopyTransfer"]): string | undefined {
   return transfer && (transfer.holdUntilReleased || transfer.remainingSeconds > 0) ? transfer.departedSupportId : undefined;
 }
@@ -1428,6 +1467,8 @@ function solvePlayerRigFrame(
   const fieldWork = currentHuntFieldWorkV112(state, player);
   const finishFrame = (frame: HunterRigFrame) => appearance?.userVariant ? retargetUserHunterRigFrame(appearance, frame) : frame;
   if (fieldWork) return finishFrame(solveHuntFieldWorkRigV112(rigInput, fieldWork));
+  const gadgetWork = currentHuntFieldGadgetWorkV1(state, player);
+  if (gadgetWork) return finishFrame(solveHuntFieldWorkRigV112(rigInput, gadgetWork));
   const swing = player.canopySwing;
   if (player.climbing && swing) {
     const support = state.world.climbables.find(zone => zone.id === swing.supportId);
@@ -2337,6 +2378,8 @@ function captureCheckpoint(
     insertion: state.insertion ? cloneHuntInsertion(state.insertion) : undefined,
     ecosystem: state.ecosystem ? JSON.parse(JSON.stringify(state.ecosystem)) : undefined,
     huntRites: state.huntRites ? JSON.parse(JSON.stringify(state.huntRites)) : undefined,
+    ...(state.fieldGadgetsV1 ? { fieldGadgetsV1: normalizeFieldGadgetsV1(state.fieldGadgetsV1,
+      state.huntRites.runId, state.world.missionId)! } : {}),
     riteOperationDamageStart: state.riteOperationDamageStart ?? null,
     exploration: normalizeExplorationProgress(state.exploration),
     visitedScreenIds: [...(state.visitedScreenIds ?? [])],
@@ -2510,6 +2553,10 @@ function isValidSerializedAiBrains(value: JsonObject): boolean {
 
 function isValidSerializedArsenal(value: JsonObject): boolean {
   if (
+    value.schemaVersion !== 1 || typeof value.difficultyId !== "string" ||
+    !Object.hasOwn(DIFFICULTY_BY_ID, value.difficultyId) ||
+    !isFiniteJsonNumber(value.elapsedSeconds) || value.elapsedSeconds < 0 ||
+    !Number.isSafeInteger(value.sequence) || (value.sequence as number) < 0 ||
     !Array.isArray(value.slots) ||
     value.slots.length !== 2 ||
     !value.slots.every(isJsonObject) ||
@@ -2517,6 +2564,17 @@ function isValidSerializedArsenal(value: JsonObject): boolean {
   ) {
     return false;
   }
+  for (const [index, rawSlot] of value.slots.entries()) {
+    const slot = rawSlot as JsonObject;
+    if (slot.slotIndex !== index || typeof slot.gearId !== "string" || !Object.hasOwn(GEAR_BY_ID, slot.gearId) ||
+      (slot.upgradeLevel !== 0 && slot.upgradeLevel !== 1 && slot.upgradeLevel !== 2)) return false;
+    const stats = effectiveGearStats(slot.gearId as GearId, slot.upgradeLevel, value.difficultyId as DifficultyId);
+    if (!Number.isSafeInteger(slot.charges) || (slot.charges as number) < 0 ||
+      (slot.charges as number) > stats.maxCharges || slot.maxCharges !== stats.maxCharges ||
+      !isFiniteJsonNumber(slot.cooldownRemainingSeconds) || slot.cooldownRemainingSeconds < 0 ||
+      slot.cooldownRemainingSeconds > stats.cooldownSeconds + 1e-6) return false;
+  }
+  if ((value.slots[0] as JsonObject).gearId === (value.slots[1] as JsonObject).gearId) return false;
   return value.activeEffects.every(
     (effect) =>
       isJsonObject(effect) &&
@@ -2783,6 +2841,12 @@ function deserializeActiveHuntCheckpoint(
   ) return null;
 
   if (checkpoint.wristcomp !== undefined && !isWristcompState(checkpoint.wristcomp, checkpoint.elapsed as number)) return null;
+  if (checkpoint.fieldGadgetsV1 !== undefined) {
+    if (!isJsonObject(checkpoint.huntRites) || typeof checkpoint.huntRites.runId !== "string" ||
+      typeof checkpoint.huntRites.missionId !== "string") return null;
+    const restored = normalizeFieldGadgetsV1(checkpoint.fieldGadgetsV1, checkpoint.huntRites.runId, checkpoint.huntRites.missionId);
+    if (!restored || restored.elapsed > (checkpoint.elapsed as number)) return null;
+  }
   if (!isValidSerializedLaserMineNetwork(checkpoint)) return null;
   if (checkpoint.huntRites !== undefined) {
     const raw = checkpoint.huntRites;
@@ -2871,6 +2935,11 @@ function restoreCheckpoint(
     : restoreRitesRuntimeV77(checkpoint.huntRites, state.huntRites.runId,
     state.world.missionId, checkpoint.enemies, checkpoint.elapsed, riteSourceLabelV77, {flayingToolOwned:state.flayingToolOwned,maximumSpecimens:state.harvestDepotFreeV112,harvestArmorId:state.harvestArmorIdV112,...carcassGeometryV112(restoredWorldV112)});
   if (checkpoint.huntRites!==undefined&&(!restoredRites||!fieldStashGeometryValidV112(restoredRites,restoredWorldV112))) return {...state, paused:true, message:'Les traces de chasse ne correspondent pas à cette rencontre ; reprise refusée.', messageTimer:5};
+  const restoredFieldGadgets = checkpoint.fieldGadgetsV1 === undefined ? undefined :
+    normalizeFieldGadgetsV1(checkpoint.fieldGadgetsV1, state.huntRites.runId, state.world.missionId);
+  if (checkpoint.fieldGadgetsV1 !== undefined && (!restoredFieldGadgets || restoredFieldGadgets.elapsed > checkpoint.elapsed)) {
+    return { ...state, paused: true, message: "Les gadgets de terrain ne correspondent pas à cette chasse ; reprise refusée.", messageTimer: 5 };
+  }
   const restoredEcosystem=restoreCorpseDiscoveryV112(checkpoint.ecosystem,state.huntRites?.runId??"legacy",
     restoredRites?.corpses??[],discoveryActorsV112(checkpoint.enemies),checkpoint.elapsed);
   if(!restoredEcosystem)return {...state,paused:true,message:"Les événements de découverte ne correspondent pas aux proies et témoins ; reprise refusée.",messageTimer:5};
@@ -2943,7 +3012,9 @@ function restoreCheckpoint(
     plasmaLock: null,
     ecosystem: restoredEcosystem,
     huntRites: restoredRites ?? state.huntRites,
+    fieldGadgetsV1: restoredFieldGadgets ?? undefined,
     houndFieldV147: houndField,
+    houndMovingV1: false,
     houndMarkV147: restoreHoundMarkV147(checkpoint.houndMarkV147, houndField, checkpoint.elapsed, checkpoint.enemies),
     riteMenuCorpseId: null,
     riteOperationDamageStart: checkpoint.riteOperationDamageStart ?? null,
@@ -3665,6 +3736,15 @@ function snapshot(state: GameState, mission: MissionDefinition): UiSnapshot {
     fieldEdge: fieldEdgeAtPlayer(mission.id, state.player, state.player.maskOn, state.world.hazards, state.elapsed),
     plasmaCooldownSeconds: state.player.weaponCooldown,
     weaponMechanics: state.player.weaponMechanics ? normalizeWeaponMechanics(state.player.weaponMechanics) : null,
+    scoutOwnerV1: huntScoutWorldV1(state).owner,
+    fieldGadgetsV1: state.fieldGadgetsV1?.operation ? {
+      label: state.fieldGadgetsV1.operation.gadgetId === "wolf-cleaner" ? "Dissolution" : "Prélèvement",
+      progress: clamp((state.elapsed - state.fieldGadgetsV1.operation.startedAt) /
+        (state.fieldGadgetsV1.operation.completesAt - state.fieldGadgetsV1.operation.startedAt), 0, 1),
+      remaining: Math.max(0, state.fieldGadgetsV1.operation.completesAt - state.elapsed),
+      observations: state.fieldGadgetsV1.observations.length,
+    } : state.fieldGadgetsV1?.sample ? { label: "Signature calibrée", progress: 1,
+      remaining: Math.max(0, state.fieldGadgetsV1.sample.expiresAt - state.elapsed), observations: state.fieldGadgetsV1.observations.length } : null,
     laserMines: state.laserMineNetwork?.mines.length ? {
       deployed: state.laserMineNetwork.mines.length,
       armed: state.laserMineNetwork.mines.filter(mine => mine.stage === "armed").length,
@@ -4547,6 +4627,7 @@ function drawHunterHandWeapon(
   frame: HunterRigFrame,
   appearance?: HunterAppearance,
 ): void {
+  if (state.fieldGadgetsV1?.operation) return;
   const weaponTint = appearance ? { pieceTint: { appearance, piece: "weapons" as const } } : {};
   const weaponId = selectedHandWeapon(
     loadout,
@@ -4671,26 +4752,7 @@ function drawHunterWeaponMechanisms(context: CanvasRenderingContext2D, state: Ga
       modularPose:{deployment,recoil:clamp(state.player.weaponCooldown*8,0,1),phase:state.elapsed},
     });
   }
-  const remaining=state.player.weaponMechanics?.droneRemainingSeconds??0;
-  if(remaining<=0 || !loadout.weaponIds.includes('recon-drone'))return;
-  const visual=producedArsenalVisualFor(appearance,'recon-drone');
-  if(!visual || visual.id!==state.player.weaponMechanics?.droneModelId)return;
-  const pose=weaponReconDronePose(state.player,remaining);
-  const fit=producedArsenalRigPlacement(visual,{rigPivot:{x:0,y:0}});
-  const kit=modularWeaponKit(visual.id);
-  const droneScale=state.player.height/HUNTER_RIG_CANVAS.height;
-  context.save();context.translate(pose.x,pose.y);context.scale(state.player.facing*droneScale,droneScale);
-  if(kit&&kit.parts.every(part=>assets.hunterProducedArsenal[part.src])) {
-    for(const {part,matrix} of solveModularWeapon(kit,{deployment:pose.deployment,phase:state.elapsed})) {
-      const m=multiplyAffine(fit.sourceToRig,matrix);
-      context.save();context.transform(m.a,m.b,m.c,m.d,m.e,m.f);
-      context.drawImage(assets.hunterProducedArsenal[part.src]!,0,0);context.restore();
-    }
-  } else {
-    const image=assets.hunterProducedArsenal[visual.id];
-    if(image){const m=fit.sourceToRig;context.transform(m.a,m.b,m.c,m.d,m.e,m.f);context.drawImage(image,0,0);}
-  }
-  context.restore();
+
 }
 
 /** Use the native launch point under the same bone, aim and registration as the visible model. */
@@ -4914,6 +4976,7 @@ function drawHuntCompanions(context: CanvasRenderingContext2D, state: GameState,
     if (boarding && boarding.boardingProgress > .93) continue;
     const player = companionPlayerState(state.player, member);
     const renderState = { ...state, player, projectiles: [], huntRites: { ...state.huntRites, operation: null },
+      fieldGadgetsV1: undefined,
       trophyExtracting: false, trophyExtraction: 0, trophyVictory: null, trophyCarried: false };
     const definition = expeditionMember(member.id)!;
     const centerX = member.x + member.width / 2;
@@ -7162,7 +7225,10 @@ function renderGame(
     drawCanopyNavigationMarkersV112(context, currentCanopyNavigationV112(state).markers);
   }
   drawHuntCompanions(context, state, assets);
-  drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147);
+  drawHoundV147(context, state, assets.houndPortraitV147, assets.houndPortraitEntryV147, assets.huntSupportV1 ?? {});
+  for (const scout of Object.values(state.player.weaponMechanics?.scoutsV1 ?? {})) {
+    if (scout) drawHuntScoutV1(context, assets.huntSupportV1 ?? {}, scout);
+  }
   const hunterAlpha = state.player.cloaked
     ? 0.24 + Math.sin(state.elapsed * 8) * 0.07
     : 1;
@@ -7186,6 +7252,8 @@ function renderGame(
       heavyWearV146,
     );
     drawAimAssist(context, state, loadout, appearance);
+    drawHuntFieldGadgetsV1(context, assets.huntSupportV1 ?? {}, state,
+      solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.handGrip);
   }
   const meleePhaseLabel = huntMeleePhaseLabel(state.player.melee);
   if (!hunterInsideShip && meleePhaseLabel) {
@@ -7563,6 +7631,28 @@ function updateRevealEffects(state: GameState): void {
   );
 }
 
+function nativeFieldGadgetContextV1(state: GameState) {
+  const context = buildHuntFieldGadgetContextV1(state);
+  return { ...context, actor: { ...context.actor,
+    interrupted: context.actor.interrupted || !!state.riteMenuCorpseId || state.trophyExtracting ||
+      !!state.huntRites.carryingCorpseId || !!state.trophyVictory && !state.trophyVictory.complete ||
+      state.dropShip?.phase === "boarding" || state.dropShip?.phase === "departure" } };
+}
+
+/** Commits contact, charge and scene effects in the same live simulation tick. */
+function updateFieldGadgetsV1(state: GameState): void {
+  if (!state.fieldGadgetsV1 || state.paused || state.phase === "dead" || state.phase === "finished") return;
+  const context = nativeFieldGadgetContextV1(state);
+  const result = stepArsenalFieldGadgetsV1(state.arsenal, state.fieldGadgetsV1, context);
+  state.arsenal = result.arsenal;
+  state.fieldGadgetsV1 = result.fieldGadgets;
+  const applied = applyHuntFieldGadgetEventsV1(state, result.events);
+  if (applied.noiseEvents.length) state.noiseEvents.push(...applied.noiseEvents);
+  if (result.events.some(event => event.kind === "sampled")) queueSound(state, "scan");
+  if (result.events.some(event => event.kind === "cleaned")) queueSound(state, "weapon-switch");
+  if (result.message) announce(state, result.message, 2.4, "routine");
+}
+
 function activateGearSlot(
   state: GameState,
   slotIndex: 0 | 1,
@@ -7579,6 +7669,24 @@ function activateGearSlot(
         y: state.world.floorY - 18,
       };
   const slot = state.arsenal.slots[slotIndex];
+  if (isFieldGadgetV1(slot.gearId)) {
+    const context = nativeFieldGadgetContextV1(state);
+    const field = state.fieldGadgetsV1 ?? createFieldGadgetsV1(context.runId, context.missionId);
+    if (context.suspended) return;
+    const kind = slot.gearId === "wolf-trace-syringe" ? "sample" : "clean";
+    const trace = nearestHuntFieldGadgetTraceV1(context, kind);
+    if (!field.operation && !trace) {
+      announce(state, kind === "sample" ? "Approche une trace fraîche et visible, biomask actif." :
+        "Approche des restes accessibles ; récupère d’abord leur trophée.", 2.4);
+      return;
+    }
+    const result = commandFieldGadgetV1(field, field.operation ? { kind: "cancel" } : { kind, targetId: trace!.id },
+      { ...context, slots: [slot] });
+    state.fieldGadgetsV1 = result.state;
+    if (result.message) announce(state, result.message, 2.4);
+    return;
+  }
+  if (state.fieldGadgetsV1?.operation) state.fieldGadgetsV1 = { ...state.fieldGadgetsV1, operation: null };
   // A decoy uses the chosen point, including a point behind an Apex.
   const targetEnemy = slot.gearId === "audio-decoy"
     ? null
@@ -9010,6 +9118,15 @@ function playerWeapon(
       : "Lancer bloqué par la surface : dégage la main avant de poser la mine.", 2);
     return;
   }
+  const scoutWorld = profile.mechanism === "recon" ? huntScoutWorldV1(state) : null;
+  const scoutKind = isHuntScoutKindV1(profile.modelId) ? profile.modelId : null;
+  const scoutDeployment = scoutWorld && scoutKind ? commandHuntScoutV1(
+    player.weaponMechanics?.scoutsV1?.[scoutKind] ?? createHuntScoutV1(scoutKind, scoutWorld.owner),
+    { type: "deploy" }, scoutWorld) : null;
+  if (profile.mechanism === "recon" && !scoutDeployment?.accepted) {
+    announce(state, huntScoutCommandMessageV1(scoutDeployment?.reason ?? "invalid-order"), 1.8);
+    return;
+  }
   const mechanism = requestWeaponMechanismFire(player.weaponMechanics, profile,
     player.weaponAmmo[slotIndex], attack.chargeRatio);
   player.weaponMechanics = mechanism.state;
@@ -9036,10 +9153,13 @@ function playerWeapon(
   }
   if (["targeting", "sonic", "shield", "stabilizer", "recon"].includes(profile.mechanism)) {
     if (profile.mechanism === "recon") {
-      player.weaponMechanics.droneModelId = profile.modelId;
-      player.weaponMechanics.droneRemainingSeconds = 6;
-      player.weaponMechanics.dronePulseRemainingSeconds = 0.4;
-      announce(state, "Drone déployé : reconnaissance visible pendant six secondes, puis retour automatique.", 2);
+      if (scoutDeployment?.accepted && scoutKind) {
+        player.weaponMechanics.scoutsV1 = { ...player.weaponMechanics.scoutsV1, [scoutKind]: scoutDeployment.state };
+        player.weaponMechanics.droneModelId = null;
+        player.weaponMechanics.droneRemainingSeconds = 0;
+        player.weaponMechanics.dronePulseRemainingSeconds = 0;
+        announce(state, HUNT_SCOUT_PROFILES_V1[scoutKind].label + " déployé. Ordres de reconnaissance disponibles.", 2);
+      }
     } else if (profile.mechanism === "shield") {
       player.weaponMechanics.shieldModelId = profile.modelId;
       player.weaponMechanics.shieldRemainingSeconds = 1.4;
@@ -9768,6 +9888,7 @@ function selectWeaponSlot(
   appearance?: HunterAppearance,
 ): void {
   if (state.player.activeWeaponSlot === slotIndex) return;
+  if (state.fieldGadgetsV1?.operation) state.fieldGadgetsV1 = { ...state.fieldGadgetsV1, operation: null };
   state.plasmaLock = null;
   state.player.activeWeaponSlot = slotIndex;
   state.player.weaponChargeSeconds = 0;
@@ -9982,30 +10103,85 @@ function updatePlayerJump(state: GameState, input: InputHub, delta: number, acti
   }), moveRight === moveLeft ? player.facing : moveRight ? 1 : -1, holdTransferGrip);
 }
 
-/** A deployed drone reveals real visible prey, follows the player and never creates a damage projectile. */
-function updateReconDrone(state: GameState, loadout: Loadout, appearance: HunterAppearance, delta: number): void {
-  const mechanics = state.player.weaponMechanics;
-  if (!mechanics?.droneModelId) return;
-  const selectedModelId = resolveWeaponModelGameplay("recon-drone", selectedProducedArsenal(appearance, "recon-drone")?.id).modelId;
-  if (state.phase === "dead" || state.phase === "finished" || !loadout.weaponIds.includes("recon-drone") ||
-    selectedModelId !== mechanics.droneModelId) {
-    mechanics.droneModelId = null; mechanics.droneRemainingSeconds = 0; mechanics.dronePulseRemainingSeconds = 0;
+/** Scout sensors and flight use the same visible solid geometry as the hunt. */
+function huntScoutWorldV1(state: GameState): HuntScoutWorldV1 {
+  const player = state.player;
+  return {
+    owner: { x: player.x + player.width / 2, y: player.y + player.height * 0.22, facing: player.facing },
+    ownerAlive: player.health > 0 && state.phase !== "dead" && state.phase !== "finished",
+    signalJammed: state.energyWeaponsLocked,
+    targets: [...state.enemies, state.boss].filter(enemy => enemy.active && enemy.alive)
+      .map(enemy => ({ id: enemy.id, x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2, alive: true })),
+    obstacles: [...state.world.platforms.filter(platform => platform.collision === "solid"),
+      ...state.world.covers.filter(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id))]
+      .map(rect => ({ x: rect.x, y: rect.y, width: rect.width, height: rect.height })),
+    groundY: state.world.floorY,
+    bounds: { minX: 0, maxX: state.world.width, minY: -1200, maxY: state.world.floorY },
+  };
+}
+
+function selectedHuntScoutKindV1(appearance: HunterAppearance): HuntScoutKindV1 | null {
+  const model = selectedProducedArsenal(appearance, "recon-drone")?.id;
+  return isHuntScoutKindV1(model) ? model : null;
+}
+
+/** Commands are consumed by the simulation, never executed from a React render. */
+function issueHuntScoutCommandV1(state: GameState, mission: MissionDefinition, loadout: Loadout,
+  inventory: PlayerInventory, appearance: HunterAppearance,
+  request: { kind: HuntScoutKindV1; command: HuntScoutCommandV1 }): void {
+  if (state.paused || state.player.health <= 0 || state.phase === "dead" || state.phase === "finished" ||
+    !loadout.weaponIds.includes("recon-drone") || selectedHuntScoutKindV1(appearance) !== request.kind ||
+    state.trophyExtracting || state.huntRites?.operation) return;
+  if (request.command.type === "deploy") {
+    const originalSlot = state.player.activeWeaponSlot;
+    state.player.activeWeaponSlot = loadout.weaponIds.indexOf("recon-drone") as 0 | 1;
+    playerWeapon(state, mission, loadout, inventory, appearance);
+    state.player.activeWeaponSlot = originalSlot;
     return;
   }
-  if (!Number.isFinite(delta) || delta <= 0 || (mechanics.droneRemainingSeconds ?? 0) <= 0.4 ||
-    (mechanics.dronePulseRemainingSeconds ?? 0) > 0) return;
-  mechanics.dronePulseRemainingSeconds = 1.2;
-  const origin = weaponReconDronePose(state.player, mechanics.droneRemainingSeconds ?? 0);
-  const attack = resolveWeaponModelAttack("recon-drone", effectiveWeaponStats("recon-drone", 0), 0, mechanics.droneModelId);
-  const covers = state.world.covers.filter(cover => !state.brokenPillarIds.has(cover.id));
-  const targets = [...state.enemies, state.boss].filter(enemy => enemy.active && enemy.alive)
-    .map(enemy => ({ enemy, center: { x: enemy.x + enemy.width / 2, y: enemy.y + enemy.height / 2 } }))
-    .filter(({ center }) => distance(origin, center) <= attack.rangePx &&
-      !huntStructuralBarrierV94(origin, center, state.world.platforms) && calculateLineOfSightOcclusion(origin, center, covers) < 0.5)
-    .sort((a, b) => distance(origin, a.center) - distance(origin, b.center)).slice(0, attack.maxTargetHits);
-  for (const { enemy } of targets) enemy.scanned = true;
-  state.scanPulse = 0.55;
-  emitNoise(state, "weapon", attack.noiseLoudness, attack.noiseRadius, origin);
+  const scout = state.player.weaponMechanics?.scoutsV1?.[request.kind];
+  if (!scout) return;
+  const result = commandHuntScoutV1(scout, request.command, huntScoutWorldV1(state));
+  if (result.accepted) {
+    state.player.weaponMechanics!.scoutsV1![request.kind] = result.state;
+    const labels: Record<HuntScoutCommandV1["type"], string> = { deploy: "Déploiement", recall: request.kind === "witch-scout-drone-phg" ? "Désactivation" : "Retour", hold: "Observation sur place", follow: "Accompagnement", recover: "Récupération", scout: "Reconnaissance", patrol: "Patrouille" };
+    announce(state, HUNT_SCOUT_PROFILES_V1[request.kind].label + " : " + labels[request.command.type] + ".", 1.5);
+    queueSound(state, "weapon-switch");
+  } else announce(state, huntScoutCommandMessageV1(result.reason), 1.8);
+}
+
+/** Relevés expire with the scout's simulation clock; they do not grant permanent scans. */
+function updateReconDrone(state: GameState, loadout: Loadout, appearance: HunterAppearance, delta: number): void {
+  const mechanics = state.player.weaponMechanics;
+  if (!mechanics || !Number.isFinite(delta) || delta <= 0 || state.paused) return;
+  const world = huntScoutWorldV1(state);
+  // Old six-second checkpoints retain their remaining battery without a second player-energy debit.
+  const legacyKind = mechanics.droneModelId;
+  if (isHuntScoutKindV1(legacyKind) && !mechanics.scoutsV1?.[legacyKind] && (mechanics.droneRemainingSeconds ?? 0) > 0) {
+    const legacy = commandHuntScoutV1(createHuntScoutV1(legacyKind, world.owner), { type: "deploy" }, world);
+    if (legacy.accepted) {
+      legacy.state.resource = Math.min(1, (mechanics.droneRemainingSeconds ?? 0) / HUNT_SCOUT_PROFILES_V1[legacyKind].enduranceSeconds);
+      mechanics.scoutsV1 = { ...mechanics.scoutsV1, [legacyKind]: legacy.state };
+    }
+    mechanics.droneModelId = null; mechanics.droneRemainingSeconds = 0; mechanics.dronePulseRemainingSeconds = 0;
+  }
+  const equippedKind = loadout.weaponIds.includes("recon-drone") ? selectedHuntScoutKindV1(appearance) : null;
+  for (const [kind, current] of Object.entries(mechanics.scoutsV1 ?? {})) {
+    if (!current || !isHuntScoutKindV1(kind)) continue;
+    let scout = current;
+    if (kind !== equippedKind && ["following", "holding", "scouting", "patrolling"].includes(scout.phase)) {
+      const recalled = commandHuntScoutV1(scout, { type: "recall" }, world);
+      if (recalled.accepted) scout = recalled.state;
+    }
+    const result = tickHuntScoutV1(scout, delta, world);
+    mechanics.scoutsV1![kind] = result.state;
+    for (const event of result.events) {
+      if (event.type === "returned") announce(state, HUNT_SCOUT_PROFILES_V1[kind].label + " revenu au portage.", 1.5, "routine");
+      else if (event.type === "link-lost") announce(state, "Liaison de reconnaissance perdue : retour autonome.", 1.6, "routine");
+      else if (event.type === "landed") announce(state, "Éclaireur posé : approche pour le récupérer.", 1.8, "routine");
+      else if (event.type === "spent") announce(state, "Drone jetable désactivé. Unité consommée.", 1.6, "routine");
+    }
+  }
 }
 
 function updatePlayerWeaponMechanics(state: GameState, loadout: Loadout, appearance: HunterAppearance, delta: number): void {
@@ -12110,15 +12286,25 @@ function updateProjectiles(
     const firstCoverTime = coverImpact?.time ?? Infinity;
     if (!consumed && projectile.hostile) {
       const impacts = [
-        { companion: null as HuntCompanion | null, body: state.player },
-        ...(state.insertion?.companions ?? []).filter(member => member.status === 'active').map(member => ({ companion: member, body: member })),
+        { companion: null as HuntCompanion | null, scout: null as HuntScoutStateV1 | null, body: state.player },
+        ...(state.insertion?.companions ?? []).filter(member => member.status === 'active').map(member => ({ companion: member, scout: null, body: member })),
+        ...Object.values(state.player.weaponMechanics?.scoutsV1 ?? {}).filter((scout): scout is HuntScoutStateV1 =>
+          !!scout && scout.health > 0 && !["docked", "spent"].includes(scout.phase)).map(scout => {
+            const radius = HUNT_SCOUT_PROFILES_V1[scout.kind].radius;
+            return { companion: null, scout, body: { x: scout.x - radius, y: scout.y - radius, width: radius * 2, height: radius * 2 } };
+          }),
       ].map(target => ({ ...target, time: sweptProjectileImpactTime(movementStart, movementEnd, projectile.radius, target.body) }))
         .filter((hit): hit is typeof hit & { time: number } => hit.time !== null && hit.time < firstCoverTime)
         .sort((a, b) => a.time - b.time);
       const impact = impacts[0];
       if (impact) {
         placeAtImpact(impact.time);
-        if (impact.companion) hurtHuntCompanion(impact.companion, projectile.damage);
+        if (impact.scout) {
+          const damaged = damageHuntScoutV1(impact.scout, projectile.damage);
+          state.player.weaponMechanics!.scoutsV1![impact.scout.kind] = damaged.state;
+          if (damaged.events.some(event => event.type === "damaged")) announce(state,
+            HUNT_SCOUT_PROFILES_V1[impact.scout.kind].label + " hors service : retour au clan nécessaire.", 2);
+        } else if (impact.companion) hurtHuntCompanion(impact.companion, projectile.damage);
         else hurtPlayer(state, projectile.damage, mission, movementStart.x);
         consumed = true;
       }
@@ -12510,13 +12696,18 @@ interface HoundUiV147 {
   healthShare: number;
   wounded: boolean;
   dead: boolean;
+  leashAttached: boolean;
+  leashTension: number;
+  leashObstructed: boolean;
+  leashDistance: number;
+  leashCanAttach: boolean;
 }
 
 function attachHoundV147(state: GameState, hound: HoundV147): void {
   // Field coordinates are at ground level (feet), like the hunter's and the prey's.
   const at = { x: state.player.x + state.player.width / 2 - 40, y: state.world.floorY };
   state.houndFieldV147 = createHoundFieldV147(hound, at);
-  state.houndV147 = { name: hound.name, bond: hound.bond, appearance: hound.appearance };
+  state.houndV147 = { name: hound.name, bond: hound.bond, appearance: hound.appearance, catalogueId: hound.catalogueId };
   state.houndMarkV147 = null;
 }
 
@@ -12554,14 +12745,95 @@ function houndPreyV147(state: GameState, tracking: boolean, attackTargetId: stri
 const houndOrderDefinitionV147 = (order: HoundOrderIdV147, aptitude?: HoundAptitudeV147) =>
   houndOrdersV147(aptitude).find(entry => entry.id === order);
 
+/** Only closed solids obstruct the chain; one-way platforms remain traversable. */
+function nativeHoundLeashEnvironmentV1(state: GameState, appearance?: HunterAppearance): HoundLeashEnvironmentV1 & { collarOffset: { x: number; y: number } } {
+  const houndX = state.houndFieldV147?.x ?? state.player.x;
+  const facing = state.houndFacingV147 ?? (state.player.x + state.player.width / 2 >= houndX ? 1 : -1);
+  return {
+    hand: solvePlayerRigFrame(state, state.player, undefined, undefined, appearance).anchors.handGrip,
+    collarOffset: houndCollarOffsetV1(state.houndV147?.catalogueId, facing),
+    obstacles: [
+      ...state.world.platforms.filter(platform => platform.collision === "solid"),
+      ...state.world.covers.filter(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id)),
+      { x: 0, y: state.world.floorY, width: state.world.width, height: 2000 },
+    ],
+  };
+}
+
+/** Final rig reconciliation only: no hound movement, combat, or physics time is advanced. */
+function finalizeHoundLeashNativeV1(state: GameState, field: HoundFieldV147, appearance?: HunterAppearance): HoundFieldV147 {
+  if (field.leashV1?.attached) {
+    const tether = field.leashV1;
+    const surfaces = [
+      ...state.world.platforms,
+      ...state.world.covers.filter(cover => cover.protection >= 0.5 && !state.brokenPillarIds.has(cover.id))
+        .map(cover => ({ ...cover, collision: "solid" as const })),
+    ];
+    let corrected = false;
+    // Stopping a pull changes the rig from run/jump to idle/fall. Reproject that
+    // real pose as well: otherwise its new hand can silently add chain length.
+    // Four bounded passes allow the body, velocity and rig pose to agree.
+    for (let pass = 0; pass < 4; pass++) {
+      const actual = nativeHoundLeashEnvironmentV1(state, appearance);
+      // A turned body moves its neck socket even when the hunter hand is still.
+      const collar = { x: field.x + actual.collarOffset.x, y: field.y + actual.collarOffset.y };
+      const allowed = constrainHoundLeashHandV1({ ...tether, collar }, actual.hand, actual.obstacles, state.player.grounded ? "horizontal" : "both");
+      const correction = { x: allowed.position.x - actual.hand.x, y: allowed.position.y - actual.hand.y };
+      if (Math.hypot(correction.x, correction.y) <= 0.00001) break;
+      corrected = true;
+      const motion = resolvePlatformMotion(state.player, {
+        x: clamp(state.player.x + correction.x, 0, state.world.width - state.player.width),
+        y: state.player.y + correction.y,
+      }, surfaces, state.world.floorY);
+      state.player.x = motion.x; state.player.y = motion.y;
+      if (Math.abs(correction.x) > 0.00001) state.player.velocityX = 0;
+      if (Math.abs(correction.y) > 0.00001) state.player.velocityY = 0;
+      state.player.grounded = motion.grounded;
+    }
+    const actual = nativeHoundLeashEnvironmentV1(state, appearance);
+    const collar = { x: field.x + actual.collarOffset.x, y: field.y + actual.collarOffset.y };
+    if (corrected || Math.hypot(actual.hand.x - tether.hand.x, actual.hand.y - tether.hand.y) > 0.00001 ||
+      Math.hypot(collar.x - tether.collar.x, collar.y - tether.collar.y) > 0.00001) {
+      // A render reanchor is accepted only at the real hand and only within the
+      // available chain length. It does not consume another simulation tick.
+      const anchored = reanchorHoundLeashV1(tether, actual.hand, collar, actual.obstacles);
+      if (anchored) field.leashV1 = anchored;
+      else {
+        // If a moving solid or changed rig pose makes the constraint impossible,
+        // release the handle visibly; never teleport an actor through a wall.
+        const released = issueHoundLeashV1(field, false, actual);
+        if (released.ok) field = released.field;
+        announce(state, "Poignée libérée : le point d’accroche est bloqué.", 2);
+      }
+    }
+    state.houndLeashHandV1 = actual.hand;
+  }
+  if (!field.leashV1?.attached) state.houndLeashHandV1 = nativeHoundLeashEnvironmentV1(state, appearance).hand;
+  return field;
+}
+
 function updateHoundV147(
   state: GameState, mission: MissionDefinition, input: InputHub, delta: number,
   /** Order chosen directly in the HUD or with the right stick. */
   directOrder: HoundOrderIdV147 | null = null,
+  directLeash: boolean | null = null,
+  appearance?: HunterAppearance,
 ): void {
   let field = state.houndFieldV147;
   const hound = state.houndV147;
   if (!field || !hound) { input.pressed.delete("houndOrder"); return; }
+  const leash = nativeHoundLeashEnvironmentV1(state, appearance);
+  state.houndLeashHandV1 = leash.hand;
+  if (directLeash !== null) {
+    const issued = issueHoundLeashV1(field, directLeash, leash);
+    if (issued.ok) {
+      field = issued.field;
+      announce(state, directLeash ? `${hound.name} est en laisse.` : `${hound.name} est libre.`, 1.6);
+    } else announce(state, issued.reason === "too-far" ? "Rapproche-toi du collier pour fixer la chaîne."
+      : issued.reason === "dead" ? `${hound.name} est mort.`
+      : issued.reason === "blocked" ? "Le point d’accroche est bloqué. Rapproche-toi sans obstacle."
+      : "Cette longueur de laisse n’est pas disponible.", 2);
+  }
   const player = { x: state.player.x + state.player.width / 2, y: state.world.floorY };
   const cycled = consume(input, "houndOrder");
   if (cycled || directOrder) {
@@ -12586,8 +12858,9 @@ function updateHoundV147(
   const wasWounded = field.wounded, wasDead = field.dead, fromX = field.x;
   const mode = houndOrderModeV147(field.order, field.aptitude);
   const prey = houndPreyV147(state, mode === "track", mode === "attack" ? field.targetId : null);
-  const step = stepHoundFieldV147(field, { dt: delta, player, prey });
+  const step = stepHoundFieldV147(field, { dt: delta, player, prey, leash });
   field = step.field;
+  field = finalizeHoundLeashNativeV1(state, field, appearance);
   for (const event of step.events) {
     const enemy = "preyId" in event ? state.enemies.find(entry => entry.id === event.preyId) : undefined;
     if (event.type === "push" && enemy && enemy.alive) {
@@ -12615,6 +12888,7 @@ function updateHoundV147(
   if (field.dead && !wasDead) announce(state, `${hound.name} est mort. Il ne reviendra pas.`, 4);
   else if (field.wounded && !wasWounded) announce(state, `${hound.name} est blessé et revient au pied.`, 3);
   if (Math.abs(field.x - fromX) > 0.5) state.houndFacingV147 = field.x > fromX ? 1 : -1;
+  state.houndMovingV1 = Math.abs(field.x - fromX) > 0.15;
   if (state.houndMarkV147 && (field.dead || state.houndMarkV147.until <= state.elapsed)) state.houndMarkV147 = null;
   state.houndFieldV147 = field;
 }
@@ -12622,14 +12896,24 @@ function updateHoundV147(
 function houndUiV147(state: GameState): HoundUiV147 | null {
   const field = state.houndFieldV147, hound = state.houndV147;
   if (!field || !hound) return null;
+  const environment = nativeHoundLeashEnvironmentV1(state);
+  const hand = state.houndLeashHandV1 ?? environment.hand;
+  const collar = { x: field.x + environment.collarOffset.x, y: field.y + environment.collarOffset.y };
+  const leashDistance = Math.hypot(hand.x - collar.x, hand.y - collar.y);
   return { name: hound.name, bond: hound.bond, aptitude: field.aptitude, order: field.order, orderDone: field.orderDone,
     ordersCompleted: field.ordersCompleted, healthShare: field.health / field.maxHealth,
-    wounded: field.wounded, dead: field.dead };
+    wounded: field.wounded, dead: field.dead,
+    leashAttached: !!field.leashV1?.attached, leashTension: field.leashV1?.tension ?? 0,
+    leashObstructed: !!field.leashV1?.obstructed, leashDistance,
+    leashCanAttach: !field.dead && leashDistance <= HOUND_LEASH_V1.attachDistance &&
+      isHoundLeashSegmentClearV1(hand, collar, environment.obstacles),
+  };
 }
 
 function drawHoundV147(
   context: CanvasRenderingContext2D, state: GameState,
   portrait?: HTMLImageElement | null, entry?: HoundCatalogueEntryV147,
+  supportArt: HuntSupportAssetBankV1 = {},
 ): void {
   const field = state.houndFieldV147;
   if (!field) return;
@@ -12644,9 +12928,14 @@ function drawHoundV147(
       context.restore();
     }
   }
-  if (field.x < state.cameraX - 120 || field.x > state.cameraX + VIEW_WIDTH + 120) return;
+  if ((field.x < state.cameraX - 120 || field.x > state.cameraX + VIEW_WIDTH + 120) && !field.leashV1?.attached) return;
   const facing = state.houndFacingV147 ?? (state.player.x + state.player.width / 2 >= field.x ? 1 : -1);
   const groundY = field.y;
+  const nativeBody = drawHuntHoundV1(context, supportArt, state.houndV147?.catalogueId, {
+    x: field.x, y: groundY, facing, clockSeconds: state.elapsed, appearance: state.houndV147?.appearance,
+    phase: field.dead ? "dead" : field.biteCooldown > 0.64 ? "bite" : state.houndMovingV1 ? "moving" : "idle",
+  });
+  if (!nativeBody) {
   context.save();
   context.translate(field.x, groundY);
   if (field.dead) { context.rotate(facing * Math.PI / 2.4); context.globalAlpha = 0.7; }
@@ -12684,6 +12973,8 @@ function drawHoundV147(
     }
   }
   context.restore();
+  }
+  drawHoundLeashV1(context, supportArt, field, facing, houndCollarOffsetV1(state.houndV147?.catalogueId, facing));
   if (!field.dead) {
     context.save();
     context.fillStyle = "#07100fd9"; context.fillRect(field.x - 26, groundY - 62, 52, 4);
@@ -12767,7 +13058,15 @@ function stepGame(
 ): void {
   const wasPaused = state.paused;
   const interruption = pollGamepad(input);
-  if (wasPaused || interruption || input.pressed.has("pause")) input.gamepadHoundOrderV147 = null;
+  if (wasPaused || interruption || input.pressed.has("pause")) {
+    input.gamepadHoundOrderV147 = null;
+    input.houndLeashCommandV1 = null;
+    input.scoutCommandV1 = null;
+  }
+  if (state.phase === "dead" || state.phase === "finished") {
+    input.houndLeashCommandV1 = null;
+    input.scoutCommandV1 = null;
+  }
   if(input.accessibility) {
     const physical={up:input.keyboardHeld.has("up")||input.touchHeld.has("up")||(!state.riteMenuCorpseId&&input.gamepadHeld.has("up")),
       aim:input.keyboardHeld.has("aim")||input.touchHeld.has("aim")||(!state.riteMenuCorpseId&&input.gamepadHeld.has("aim"))};
@@ -12833,6 +13132,9 @@ function stepGame(
     ? [...state.enemies, state.boss].filter(enemy => enemy.active && enemy.alive).map(enemy => [enemy.id,
       { x: enemy.x, y: enemy.y, width: enemy.width, height: enemy.height }]) : []);
 
+  const scoutRequestV1 = input.scoutCommandV1;
+  input.scoutCommandV1 = null;
+  if (scoutRequestV1 && !state.riteMenuCorpseId) issueHuntScoutCommandV1(state, mission, loadout, inventory, appearance, scoutRequestV1);
   updatePlayer(
     state,
     mission,
@@ -12856,9 +13158,11 @@ function stepGame(
   }
   const directHoundOrder = state.riteMenuCorpseId
     ? null : input.houndDirectOrderV147 ?? input.gamepadHoundOrderV147 ?? null;
+  const directLeash = state.riteMenuCorpseId ? null : input.houndLeashCommandV1 ?? null;
   input.houndDirectOrderV147 = null;
+  input.houndLeashCommandV1 = null;
   input.gamepadHoundOrderV147 = null;
-  updateHoundV147(state, mission, playerInput, delta, directHoundOrder);
+  updateHoundV147(state, mission, playerInput, delta, directHoundOrder, directLeash, appearance);
   updateBoss(state, mission, difficulty, delta);
   if (mission.id === "ruins-ancient-guardian") updateGuardianArena(state, delta);
   state.playerUsedRangedWeapon = false;
@@ -12867,8 +13171,13 @@ function stepGame(
   updateLaserMines(state, mission, delta, previousMineTargets);
   updateGoreParticles(state, delta);
   if(state.huntRites)updateHuntRitesV77(state, delta);
+  updateFieldGadgetsV1(state);
   updateObjectiveFlow(state, mission, difficulty);
   if (state.player.medicompTreatment && state.player.health > 0) stepPlayerMedicomp(state, delta);
+  if (!state.paused && state.player.health > 0 && state.houndFieldV147) {
+    // Field work or an objective may have changed the final modular hand pose.
+    state.houndFieldV147 = finalizeHoundLeashNativeV1(state, state.houndFieldV147, appearance);
+  }
 
   const currentWorldScreen = getWorldScreenAtX(
     mission.id,
@@ -13216,6 +13525,8 @@ export default function HuntCanvas({
       input.gamepadNeedsNeutral = true;
       input.gamepadDialogActions = [];
       input.houndDirectOrderV147 = null;
+      input.houndLeashCommandV1 = null;
+    input.scoutCommandV1 = null;
       input.gamepadHoundOrderV147 = null;
       game.jumpAssist = freshJumpAssistState({ requireRelease: true });
       lastTime = performance.now();
@@ -13310,6 +13621,8 @@ export default function HuntCanvas({
         "motion-sensor": null,
         "audio-decoy": null,
         snare: null,
+        "wolf-trace-syringe": null,
+        "wolf-cleaner": null,
       },
       hunterTrophies: Object.fromEntries(
         HUNTER_TROPHY_VISUAL_IDS.map((trophyId) => [trophyId, null]),
@@ -13351,6 +13664,8 @@ export default function HuntCanvas({
     input.gamepadHeld.clear();
     input.pressed.clear();
     input.houndDirectOrderV147 = null;
+    input.houndLeashCommandV1 = null;
+    input.scoutCommandV1 = null;
     input.previousGamepadButtons = [];
     input.activeGamepadIndex = null;
     input.gamepadNeedsNeutral = true;
@@ -13474,6 +13789,26 @@ export default function HuntCanvas({
     }
     queueCoveredHead(appearance, assets);
     queueProducedArsenalRuntime(appearance, loadout, assets, queueImage);
+    assets.huntSupportV1 = {};
+    const scoutKindsV1 = new Set<HuntScoutKindV1>(Object.values(game.player.weaponMechanics?.scoutsV1 ?? {})
+      .filter((scout): scout is HuntScoutStateV1 => !!scout && scout.phase !== "spent" && scout.phase !== "docked")
+      .map(scout => scout.kind));
+    const equippedScoutV1 = loadout.weaponIds.includes("recon-drone") ? selectedHuntScoutKindV1(appearance) : null;
+    if (equippedScoutV1) scoutKindsV1.add(equippedScoutV1);
+    const houndPrefixV1 = frozenHound?.catalogueId === "tracker-hound-2010" ? "tracker-hound-2010-"
+      : frozenHound?.catalogueId === "user-preddog-2018" ? "assassin-hound-2018-" : null;
+    for (const sprite of HUNT_SUPPORT_ART_V1) {
+      const needed = scoutKindsV1.has("falconer-drone") && sprite.id.startsWith("falconer-")
+        || scoutKindsV1.has("witch-scout-drone-phg") && sprite.id === "witch-scout-drone-phg"
+        || scoutKindsV1.has("clan-wing-scout-original") && sprite.id.startsWith("clan-wing-")
+        || !!houndPrefixV1 && sprite.id.startsWith(houndPrefixV1)
+        || !!frozenHound && /^(chain-|hound-collar)/.test(sprite.id)
+        || loadout.gearIds.includes("wolf-trace-syringe") && sprite.id === "wolf-trace-syringe"
+        || loadout.gearIds.includes("wolf-cleaner") && sprite.id === "wolf-cleaner";
+      if (needed) queueImage(sprite.src, image => {
+        assets.huntSupportV1![sprite.id] = image?.naturalWidth === sprite.width && image.naturalHeight === sprite.height ? image : null;
+      });
+    }
     queueUserHunterVariantRuntime(appearance, assets, queueImage);
     queueImage(hunterBodyFullPath(appearance.bodyMorphId), (image) => {
       assets.hunterBodyFull = image;
@@ -13650,6 +13985,7 @@ export default function HuntCanvas({
       queueImage("/game/assets/v3/actors/yautja/hunter/gear/motion-sensor.webp", image => { assets.pilotModule = image; });
     }
     for (const gearId of loadout.gearIds) {
+      if (isFieldGadgetV1(gearId)) continue; // Real PNGs are queued by the support/produced art loaders.
       queueImage(
         hunterRegisteredAssetPath("gear", gearId),
         (image) => {
@@ -13871,6 +14207,8 @@ export default function HuntCanvas({
       accumulator = 0;
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
+      input.houndLeashCommandV1 = null;
+    input.scoutCommandV1 = null;
       input.keyboardHeld.clear();
       input.touchHeld.clear();
       input.gamepadHeld.clear();
@@ -13907,6 +14245,8 @@ export default function HuntCanvas({
       if (game.phase === "dead" || game.phase === "finished") return;
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
+      input.houndLeashCommandV1 = null;
+    input.scoutCommandV1 = null;
       game.paused = !game.paused;
       if (!game.paused) {
         input.gamepadHeld.clear();
@@ -14091,6 +14431,8 @@ export default function HuntCanvas({
       input.touchHeld.clear();
       input.pressed.clear();
       input.houndDirectOrderV147 = null;
+      input.houndLeashCommandV1 = null;
+    input.scoutCommandV1 = null;
       if(input.accessibility){
         input.holdTogglesV112=stepHoldTogglesV112(input.holdTogglesV112,{up:false,aim:false},true);
         input.ritualAssistEventV112=null;game.ritualAssistV112=freshRitualAssistV112();
@@ -14949,9 +15291,26 @@ export default function HuntCanvas({
       {assetsReady && ui.houndV147 && !missionOpeningOpen && !huntDialogOpen && !ui.huntRiteMenu?.open && <HoundOrdersV147
         hound={ui.houndV147} disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}
         shortcut={controlActionShortcut("hunt.houndOrder", activeBindings)}
-        onOrder={order => { inputRef.current.houndDirectOrderV147 = order; }} />}
+        onOrder={order => { inputRef.current.houndDirectOrderV147 = order; }}
+        onLeash={attached => { inputRef.current.houndLeashCommandV1 = attached; }} />}
+
+      {assetsReady && loadout.weaponIds.includes("recon-drone") && selectedHuntScoutKindV1(appearance) &&
+        !missionOpeningOpen && !huntDialogOpen && !ui.huntRiteMenu?.open && <HuntScoutOrdersV1
+          kind={selectedHuntScoutKindV1(appearance)!}
+          scout={ui.weaponMechanics?.scoutsV1?.[selectedHuntScoutKindV1(appearance)!] ?? null}
+          owner={ui.scoutOwnerV1} disabled={ui.paused || ui.phase === "dead" || ui.phase === "finished"}
+          onCommand={command => { inputRef.current.scoutCommandV1 = { kind: selectedHuntScoutKindV1(appearance)!, command }; }} />}
 
       {/* Bloc : contrôles tactiles et aide clavier/manette. */}
+      {assetsReady && ui.fieldGadgetsV1 && !huntDialogOpen && !missionOpeningOpen &&
+        ui.phase !== "dead" && ui.phase !== "finished" && <div role="status" aria-live="polite"
+          style={{ margin: "8px 0", padding: "10px 14px", border: "1px solid #547f86", borderRadius: 8, background: "#091c24", color: "#d2f3ed" }}>
+          <strong>{ui.fieldGadgetsV1.label}</strong> · {ui.fieldGadgetsV1.remaining.toFixed(1)} s
+          {ui.fieldGadgetsV1.label === "Signature calibrée"
+            ? <span> · {ui.fieldGadgetsV1.observations} trace(s) relevée(s)</span>
+            : <><progress value={ui.fieldGadgetsV1.progress} max={1} aria-label="Manipulation du gadget" style={{ margin: "0 12px" }} />
+              <span>Reste immobile. Appuie à nouveau sur le gadget pour annuler.</span></>}
+        </div>}
       <div className={presentationStyles.controls}>
         <div className={presentationStyles.moveControls} style={styles.moveControls} role="group" aria-label="Déplacement tactile">
           <button
@@ -15259,11 +15618,12 @@ function ActionButton({
   );
 }
 
-function HoundOrdersV147({ hound, disabled, shortcut, onOrder }: {
+function HoundOrdersV147({ hound, disabled, shortcut, onOrder, onLeash }: {
   hound: HoundUiV147;
   disabled: boolean;
   shortcut: string;
   onOrder(order: HoundOrderIdV147): void;
+  onLeash(attached: boolean): void;
 }) {
   const condition = hound.dead ? "Mort" : hound.wounded ? "Blessé" :
     houndOrderDefinitionV147(hound.order, hound.aptitude)?.label ?? hound.order;
@@ -15284,6 +15644,20 @@ function HoundOrdersV147({ hound, disabled, shortcut, onOrder }: {
         </button>;
       })}
       <small>{shortcut} · ordre suivant · Stick droit</small>
+    </div>}
+    {!hound.dead && <div className={presentationStyles.houndButtonsV147} role="group" aria-label="Laisse du chien"
+      data-hound-leash-attached={hound.leashAttached} data-hound-leash-tension={hound.leashTension.toFixed(3)}
+      data-hound-leash-distance={hound.leashDistance.toFixed(1)}>
+      <button type="button" data-hound-leash-toggle aria-pressed={hound.leashAttached}
+        disabled={disabled || !hound.leashAttached && !hound.leashCanAttach}
+        onClick={() => onLeash(!hound.leashAttached)}
+        title={hound.leashAttached ? "Libérer la poignée et laisser le chien partir." : "Fixer la chaîne au collier quand le chien est au pied."}>
+        {hound.leashAttached ? "Libérer la laisse" : "Attacher la laisse"}
+      </button>
+      {hound.leashAttached ? <>
+        <meter min={0} max={1} value={hound.leashTension} aria-label="Tension de la laisse" />
+        <small>{hound.leashObstructed ? "Chaîne retenue par un obstacle" : hound.leashTension > 0.85 ? "Laisse tendue" : "Laisse souple"}</small>
+      </> : !hound.leashCanAttach && <small>Rapproche-toi du collier pour fixer la chaîne.</small>}
     </div>}
   </section>;
 }

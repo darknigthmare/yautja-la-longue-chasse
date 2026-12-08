@@ -18,9 +18,14 @@ const bundle = await build({
     export { isTrophyExtractionProtected } from "./app/game/systems/trophyRitual.ts";
     export { WEAPONS, WEAPON_BY_ID, GEAR_BY_ID } from "./app/game/data.ts";
     export { effectiveWeaponStats, effectiveArmorStats, effectiveGearStats, createArsenalRuntime,
-      useGearSlot as activateArsenalGearSlot, tickArsenalRuntime, removeGearEffect } from "./app/game/systems/arsenal.ts";
+      useGearSlot as activateArsenalGearSlot, tickArsenalRuntime, removeGearEffect,
+      stepArsenalFieldGadgetsV1 } from "./app/game/systems/arsenal.ts";
     export * from "./app/game/systems/huntSystems.ts";
     export * from "./app/game/systems/weaponModelGameplay.ts";
+    export * from "./app/game/systems/huntScoutV1.ts";
+    export * from "./app/game/systems/fieldGadgetsV1.ts";
+    export { buildHuntFieldGadgetContextV1, nearestHuntFieldGadgetTraceV1,
+      applyHuntFieldGadgetEventsV1 } from "./app/game/huntFieldGadgetBridgeV1.ts";
     export { stepHuntPlasmaLock } from "./app/game/systems/huntPlasmaTargeting.ts";
     export * from "./app/game/systems/huntMeleeCombat.ts";
     export { resolvePlatformMotion } from "./app/game/systems/platformCollision.ts";
@@ -42,6 +47,7 @@ const names = [
   "playerMelee", "playerMeleeTechnique", "updatePlayerMeleeCombat", "playerWeapon", "updateAimState",
   "restoreProjectileAmmo", "settleRecoverableProjectile", "applyProducedWeaponImpactControl", "updateProjectiles",
   "nearestActiveEnemy", "trapPositionForEffect", "revealWithinEffect", "activateGearSlot", "updateHuntTraps",
+  "nativeFieldGadgetContextV1", "updateFieldGadgetsV1", "huntScoutWorldV1", "selectedHuntScoutKindV1", "issueHuntScoutCommandV1",
   "updateReconDrone", "updatePlayerWeaponMechanics", "interruptPlayerWeapons", "hurtPlayer", "trophyExtractionProtected",
 ];
 const declarations = names.map(name => {
@@ -653,42 +659,95 @@ test("real shield impacts reduce frontal damage, leave rear and area damage inta
   }
 });
 
-test("the actual recon drone deploys without a projectile, reveals only visible prey, pauses and returns", () => {
-  const runtime = nativeRuntime(), f = fixture("recon-drone"), appearance = {};
-  const visible = prey("visible", 500, 300), covered = prey("covered", 740, 300),
-    walled = prey("wall", 400, 100), far = prey("far", 1300, 300), dead = { ...prey("dead", 510, 300), alive: false };
-  f.state.enemies = [visible, covered, walled, far, dead];
-  f.state.world.covers = [{ id: "pillar", x: 620, y: 200, width: 40, height: 200, protection: 1 }];
-  f.state.world.platforms = [{ id: "wall", x: 390, y: 210, width: 40, height: 30, collision: "solid" }];
-  runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
-  assert.equal(f.state.projectiles.length, 0); assert.equal(f.state.player.energy, 82);
-  assert.equal(f.state.player.weaponMechanics.droneRemainingSeconds, 6);
-  runtime.updateReconDrone(f.state, f.loadout, appearance, 0);
-  assert.equal(visible.scanned, undefined);
-  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 0.4);
-  runtime.updateReconDrone(f.state, f.loadout, appearance, 0.4);
-  assert.equal(visible.scanned, true);
-  for (const enemy of [covered, walled, far, dead]) assert.equal(enemy.scanned, undefined, enemy.id);
-  for (const enemy of f.state.enemies) assert.equal(enemy.health, 1000, enemy.id);
-  assert.equal(f.state.player.energy, 82); assert.equal(runtime.hits.length, 0);
-  const newcomer = prey("newcomer", 520, 340); f.state.enemies.push(newcomer);
-  runtime.selectWeaponSlot(f.state, f.loadout, 0, appearance);
-  assert.equal(f.state.player.weaponMechanics.droneRemainingSeconds, 5.6);
-  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 1.1);
-  runtime.updateReconDrone(f.state, f.loadout, appearance, 1.1);
-  assert.equal(newcomer.scanned, undefined);
-  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 0.1);
-  runtime.updateReconDrone(f.state, f.loadout, appearance, 0.1);
-  assert.equal(newcomer.scanned, true);
-  f.state.player.weaponMechanics = m.tickWeaponMechanics(f.state.player.weaponMechanics, 4.4);
-  assert.equal(f.state.player.weaponMechanics.droneRemainingSeconds, 0);
-  assert.equal(f.state.player.weaponMechanics.droneModelId, null);
-  assert.equal(f.state.projectiles.length, 0);
-  const cancelled = fixture("recon-drone");
-  runtime.playerWeapon(cancelled.state, cancelled.mission, cancelled.loadout, cancelled.inventory, appearance);
-  cancelled.state.phase = "dead";
-  runtime.updateReconDrone(cancelled.state, cancelled.loadout, appearance, 0);
-  assert.equal(cancelled.state.player.weaponMechanics.droneRemainingSeconds, 0);
+test("native scouts retain only temporary visible observations, pause, and distinguish Falconer return from disposable Witch recall", () => {
+  for (const kind of ["falconer-drone", "witch-scout-drone-phg"]) {
+    const runtime = nativeRuntime(), f = fixture("recon-drone");
+    const appearance = { producedArsenalSelections: { "recon-drone": kind } };
+    const active = () => f.state.player.weaponMechanics.scoutsV1[kind];
+    const advance = seconds => {
+      for (let frame = 0; frame < Math.ceil(seconds * 60); frame++) {
+        runtime.updateReconDrone(f.state, f.loadout, appearance, 1 / 60);
+      }
+    };
+    const visible = prey("visible", 500, 300), covered = prey("covered", 600, 300),
+      walled = prey("wall", 400, 100), far = prey("far", 1300, 300), dead = { ...prey("dead", 510, 300), alive: false };
+    f.state.enemies = [visible, covered, walled, far, dead];
+    // Both sides of the physical deployment path are occluded consistently;
+    // a brief sighting while the drone flies out would legitimately be retained.
+    f.state.world.covers = [{ id: "pillar", x: 550, y: -1200, width: 24, height: 1900, protection: 1 }];
+    f.state.world.platforms = [{ id: "wall", x: 0, y: 230, width: 550, height: 20, collision: "solid" }];
+    runtime.playerWeapon(f.state, f.mission, f.loadout, f.inventory, appearance);
+    assert.equal(f.state.projectiles.length, 0); assert.equal(f.state.player.energy, 82);
+    assert.equal(active().phase, "deploying", kind);
+    assert.equal(active().deploymentSerial, 1, kind);
+    assert.equal(active().charges, kind === "witch-scout-drone-phg" ? 1 : 0, kind);
+    runtime.updateReconDrone(f.state, f.loadout, appearance, 0);
+    assert.equal(active().observations.length, 0);
+    advance(2);
+    const observed = active().observations.find(entry => entry.targetId === visible.id);
+    assert.ok(observed, `${kind} records the visible prey`);
+    assert.equal(observed.x, visible.x + visible.width / 2);
+    assert.equal(observed.y, visible.y + visible.height / 2);
+    assert.ok(observed.observedAt <= active().elapsedSeconds && observed.expiresAt > active().elapsedSeconds);
+    for (const enemy of [covered, walled, far, dead]) {
+      assert.equal(active().observations.some(entry => entry.targetId === enemy.id), false, `${kind}: ${enemy.id}`);
+    }
+    for (const enemy of f.state.enemies) {
+      assert.equal(enemy.scanned, undefined, `${kind} never grants a permanent scan`);
+      assert.equal(enemy.health, 1000, enemy.id);
+    }
+    assert.equal(f.state.player.energy, 82); assert.equal(runtime.hits.length, 0);
+
+    const newcomer = prey("newcomer", 480, 340); f.state.enemies.push(newcomer);
+    const stock = active().charges, serial = active().deploymentSerial;
+    runtime.selectWeaponSlot(f.state, f.loadout, 0, appearance);
+    advance(2);
+    assert.ok(active().observations.some(entry => entry.targetId === newcomer.id), kind);
+    assert.equal(newcomer.scanned, undefined);
+    assert.equal(active().charges, stock); assert.equal(active().deploymentSerial, serial);
+
+    const lastVisible = plain(active().observations.find(entry => entry.targetId === visible.id));
+    visible.x = 630;
+    advance(0.2);
+    assert.deepEqual(plain(active().observations.find(entry => entry.targetId === visible.id)), lastVisible,
+      `${kind} preserves the last observed position behind cover`);
+    f.state.paused = true;
+    const paused = plain(active());
+    runtime.updateReconDrone(f.state, f.loadout, appearance, 10);
+    assert.deepEqual(plain(active()), paused);
+    assert.equal(f.state.player.energy, 82);
+    f.state.paused = false;
+    advance(m.HUNT_SCOUT_PROFILES_V1[kind].observationLifetime + 0.2);
+    assert.equal(active().observations.some(entry => entry.targetId === visible.id), false,
+      `${kind} expires the old observation without learning the hidden position`);
+
+    const beforeRecall = { x: active().x, y: active().y, resource: active().resource };
+    runtime.issueHuntScoutCommandV1(f.state, f.mission, f.loadout, f.inventory, appearance,
+      { kind, command: { type: "recall" } });
+    assert.equal(active().charges, stock, "recall cannot refund a consumed unit");
+    assert.equal(active().x, beforeRecall.x); assert.equal(active().y, beforeRecall.y);
+    if (kind === "witch-scout-drone-phg") {
+      assert.equal(active().phase, "spent");
+      advance(2);
+      assert.equal(active().phase, "spent"); assert.equal(active().charges, 1);
+    } else {
+      assert.equal(active().phase, "returning");
+      advance(1 / 60);
+      assert.ok(Math.hypot(active().x - beforeRecall.x, active().y - beforeRecall.y) < 5);
+      advance(2);
+      assert.equal(active().phase, "docked");
+      assert.ok(active().resource < beforeRecall.resource, "the physical return spends the same battery");
+      const battery = active().resource; advance(1);
+      assert.equal(active().resource, battery, "portage never refills the technological battery");
+    }
+    assert.equal(f.state.projectiles.length, 0); assert.equal(runtime.hits.length, 0);
+
+    const cancelled = fixture("recon-drone");
+    runtime.playerWeapon(cancelled.state, cancelled.mission, cancelled.loadout, cancelled.inventory, appearance);
+    cancelled.state.phase = "dead";
+    runtime.updateReconDrone(cancelled.state, cancelled.loadout, appearance, 1 / 60);
+    assert.equal(cancelled.state.player.weaponMechanics.scoutsV1[kind].phase, "landed");
+  }
 });
 
 test("pause interruption cancels charge and reload without clearing heat or ammo and hunt end recalls temporary equipment", () => {
