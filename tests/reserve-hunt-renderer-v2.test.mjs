@@ -12,6 +12,7 @@ const { enableReserveHuntHabitatV1 } = source.load('app/game/systems/reserveHunt
 const { reserveHuntHabitatSceneV1, RESERVE_HABITAT_SCENES_V1 } = source.load('app/game/systems/reserveHuntHabitatWorldsV1.ts');
 const { RESERVE_HUNT_WORLDS_V2, reserveSceneProjectV2 } = source.load('app/game/systems/reserveHuntWorldsV2.ts');
 const FIELD = 'app/game/ReserveHuntFieldV2.tsx';
+const { createReserveHuntControlPulseV2 } = source.load(FIELD);
 const OWNER = '2026-12-08T14:00:00.000Z';
 
 /** Render-only fixtures never enter campaign storage. The production actor and
@@ -354,4 +355,65 @@ test('une proie immobile dans la végétation reste absente du DOM puis devient 
   assert(!html.includes('data-target-stun='));
   assert(!html.includes('data-enemy-windup="burst"'));
   assert(!html.includes('data-enemy-telegraph="burst"'));
+});
+
+test('des appuis brefs entre deux ticks produisent chacun un front et un relâchement sans bloquer une commande', () => {
+  const buffer = createReserveHuntControlPulseV2(), released = new Set();
+  // PointerDown + PointerUp, or Enter Down + Up, can both finish before30Hz.
+  buffer.press('interact');
+  buffer.press('interact');
+  assert.deepEqual(Array.from({ length: 5 }, () => buffer.sample(released).has('interact')), [true, false, true, false, false]);
+  buffer.press('jump');
+  assert.equal(buffer.sample(released).has('jump'), true);
+  assert.equal(buffer.sample(released).has('jump'), false);
+  for (let press = 0; press < 50; press += 1) buffer.press('scan');
+  assert.equal(Array.from({ length: 12 }, () => buffer.sample(released)).filter(frame => frame.has('scan')).length, 4, 'La file conserve au plus quatre fronts par action.');
+});
+
+test('la capture maintenue reste continue et les annulations ne rejouent aucun geste après la pause', () => {
+  const buffer = createReserveHuntControlPulseV2(), held = new Set(['interact']);
+  buffer.press('interact');
+  for (let tick = 0; tick < 50; tick += 1) assert.equal(buffer.sample(held).has('interact'), true, 'Un appui maintenu ne devient pas une répétition de clics.');
+  assert.equal(buffer.sample(new Set()).has('interact'), false);
+  buffer.press('jump'); buffer.cancel('jump');
+  assert.equal(buffer.sample(new Set()).has('jump'), false, 'PointerCancel retire un saut non consommé.');
+  buffer.press('interact');
+  assert.equal(buffer.sample(new Set()).has('interact'), true);
+  buffer.press('interact'); buffer.press('lethal'); buffer.clear();
+  assert.equal(buffer.sample(new Set()).size, 0, 'Pause, blur, changement de secteur et refus du writer vident les gestes en attente.');
+  buffer.press('interact');
+  assert.equal(buffer.sample(new Set()).has('interact'), true);
+  buffer.clear(); buffer.press('interact');
+  assert.equal(buffer.sample(new Set()).has('interact'), false, 'Après une pause sur un tick tenu, un nouveau geste commence par son relâchement physique.');
+  assert.equal(buffer.sample(new Set()).has('interact'), true);
+  assert.equal(buffer.sample(new Set()).has('interact'), false);
+  const loaded = createReserveHuntControlPulseV2(['interact', 'jump', 'scan', 'dodge', 'cloak', 'mount']);
+  for (const action of ['interact', 'jump', 'scan', 'dodge', 'cloak', 'mount']) loaded.press(action);
+  assert.equal(loaded.sample(new Set()).size, 0, 'Un clic juste après chargement respecte les fronts true du checkpoint.');
+  assert.equal(loaded.sample(new Set()).size, 6);
+  assert.equal(loaded.sample(new Set()).size, 0);
+});
+
+test('un clic bref conservé lance la grimpe puis la descente dans le vrai moteur', () => {
+  const fixtureState = fixture('vharuun', 'belt', 'standard', true, true);
+  const { scene, prey } = fixtureState, tree = reserveHuntHabitatSceneV1(scene.id).trees[0];
+  let active = fixtureState.active;
+  Object.assign(active.player, { x: tree.x, y: tree.y });
+  active.hybrid.actors[prey.id].sceneId = 'vharuun-deep';
+  const buffer = createReserveHuntControlPulseV2();
+  const tick = () => {
+    const buttons = buffer.sample(new Set());
+    active = stepReserveHuntField(active, { interact: buttons.has('interact'), capture: buttons.has('interact'), extract: buttons.has('interact') });
+  };
+  buffer.press('interact'); tick();
+  assert.equal(active.hybrid.habitat.actors.player.traversal?.kind, 'climb');
+  for (let frame = 0; frame < 45; frame += 1) tick();
+  assert.equal(active.hybrid.habitat.actors.player.perchId, tree.entryPerchId);
+  buffer.press('interact'); tick();
+  assert.equal(active.hybrid.habitat.actors.player.traversal?.kind, 'descend');
+  for (let frame = 0; frame < 35; frame += 1) tick();
+  assert.equal(active.hybrid.habitat.actors.player.perchId, null);
+  assert.equal(active.hybrid.player.z, 0);
+  assert.equal(active.player.x, tree.x);
+  assert.equal(active.player.y, tree.y);
 });

@@ -374,6 +374,30 @@ try {
  await page.getByRole('button',{name:'Descendre',exact:true}).click();
  await page.waitForFunction(()=>{const n=document.querySelector('[data-reserve-managed-field]');return n?.dataset.canopyMode==='ground'&&Number(n.dataset.fieldZ)===0;});
  check('The touch descent returns to the matching tree foot',Math.abs(Number((await getState()).fieldX)-785)<1&&Number((await getState()).fieldY)===510);
+ // Keep pointer taps short: holding them for a physics frame would conceal a
+ // lost-input bug. Exercise ascent and directional leap through the real
+ // controls, then activate the focused descent button with the keyboard.
+ await page.getByRole('button',{name:'Grimper',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('[data-reserve-managed-field]')?.dataset.canopyMode==='perch');
+ check('A brief pointer tap climbs the same tree without holding interact',Number((await getState()).fieldY)===510&&Number((await getState()).fieldZ)===126);
+ await page.keyboard.down('ArrowRight');
+ await page.getByRole('button',{name:'Bondir',exact:true}).click();
+ await page.waitForFunction(()=>document.querySelector('[data-reserve-managed-field]')?.dataset.canopyMode==='leap');
+ await page.keyboard.up('ArrowRight');
+ await page.waitForFunction(()=>{const n=document.querySelector('[data-reserve-managed-field]');return n?.dataset.canopyMode==='perch'&&n.dataset.canopyPerch==='vharuun-floodplain:front-middle:perch';});
+ check('A brief pointer leap reaches the linked front-plane branch',Number((await getState()).fieldY)===510&&Number((await getState()).fieldZ)===158);
+ await page.getByRole('button',{name:'Descendre',exact:true}).focus();
+ await page.keyboard.press('Enter');
+ await page.waitForFunction(()=>{const n=document.querySelector('[data-reserve-managed-field]');return n?.dataset.canopyMode==='ground'&&Number(n.dataset.fieldZ)===0;});
+ check('Keyboard activation of the focused descent button returns to ground',Math.abs(Number((await getState()).fieldX)-1085)<1&&Number((await getState()).fieldY)===510);
+ // A zero-detail click represents the button activation path used without a
+ // pointer sequence. This checks that path, not a physical screen reader.
+ await page.getByRole('button',{name:'Grimper',exact:true}).dispatchEvent('click',{detail:0});
+ await page.waitForFunction(()=>document.querySelector('[data-reserve-managed-field]')?.dataset.canopyMode==='perch');
+ await page.getByRole('button',{name:'Descendre',exact:true}).dispatchEvent('click',{detail:0});
+ await page.waitForFunction(()=>{const n=document.querySelector('[data-reserve-managed-field]');return n?.dataset.canopyMode==='ground'&&Number(n.dataset.fieldZ)===0;});
+ check('Button activation without a pointer sequence climbs and descends once',Math.abs(Number((await getState()).fieldX)-1085)<1&&Number((await getState()).fieldY)===510);
+ await page.screenshot({path:out+'/14-canopy-mobile-return.png'});
  await page.setViewportSize({width:1440,height:900});
  check('No browser exceptions',errors.length===0);check('Every requested native asset is available',missing.length===0);
  await fs.writeFile(out+'/report.json',JSON.stringify({scope:'Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.',viewports:[[1440,900],[1440,1400],[390,844],[360,800]],sourceHashes,terrainMetrics,resourceSamples,checks,errors,missing},null,2));

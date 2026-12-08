@@ -37,6 +37,33 @@ const ACTIONS = { left: "hunt.moveLeft", right: "hunt.moveRight", up: "hunt.move
   interact: "hunt.interact", cloak: "hunt.toggleCloak", scan: "hunt.scan", mount: "hunt.useGearTwo",
   order: "hunt.houndOrder", pause: "hunt.pause" } as const;
 type HeldAction = Exclude<keyof typeof ACTIONS, "pause">;
+const PULSED_ACTIONS = (Object.keys(ACTIONS) as (keyof typeof ACTIONS)[]).filter((action): action is HeldAction => action !== "pause" && action !== "order");
+/** Preserve presses shorter than one physics tick. Each new press gets a true
+ * frame and, when needed, a false frame before the next press. Held controls
+ * remain continuous for capture; cancellation discards only unconsumed intent.
+ * This buffer belongs to input, never to the campaign save. */
+export function createReserveHuntControlPulseV2(previouslyHeld: Iterable<HeldAction> = []) {
+  const pending = new Map<HeldAction, number>();
+  let previous = new Set<HeldAction>(previouslyHeld);
+  return {
+    press(action: HeldAction) { pending.set(action, Math.min(4, (pending.get(action) ?? 0) + 1)); },
+    cancel(action: HeldAction) { pending.delete(action); },
+    // Keep the last delivered frame so a fresh press after pause still receives
+    // its release edge if the last saved physics input was held.
+    clear() { pending.clear(); },
+    sample(held: ReadonlySet<HeldAction>): Set<HeldAction> {
+      const next = new Set<HeldAction>();
+      for (const action of PULSED_ACTIONS) {
+        const count = pending.get(action) ?? 0;
+        if (count > 0) {
+          if (!previous.has(action)) { next.add(action); if (count > 1) pending.set(action, count - 1); else pending.delete(action); }
+        } else if (held.has(action)) next.add(action);
+      }
+      previous = next;
+      return next;
+    },
+  };
+}
 const MODE = { isometric: "TRAQUE ISOMÉTRIQUE", side: "PASSAGE VERTICAL", belt: "COMBAT EN PROFONDEUR" } as const;
 // Same immutable atlas and source rectangles as homeworldLandscapeV75. A native
 // 418×627 cell tiles at 260×390 ground units before the single scene projection.
@@ -207,6 +234,10 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const revision = useRef(props.save.reserveHuntV1!.revision), frames = useRef<ReserveHuntInputV1[]>([]);
   const pending = useRef<ReserveHuntCommandV1 | null>(null), pausedRef = useRef(true), audio = useRef<SceneAudioPort | null>(null);
   const keys = useRef(new Set<string>()), held = useRef(new Set<HeldAction>()), blocked = useRef(new Set<string>());
+  const savedEdges: Partial<Record<HeldAction, boolean>> = { interact: initial.hybrid!.player.previousInteract,
+    jump: initial.hybrid!.player.previousJump, dodge: initial.hybrid!.player.previousDodge, scan: initial.hybrid!.player.previousScan,
+    cloak: initial.player.previousCloak, mount: initial.player.previousMount };
+  const controlPulses = useRef(createReserveHuntControlPulseV2(PULSED_ACTIONS.filter(action => savedEdges[action])));
   // Preserve distinct press events even when their releases fall between two
   // simulation ticks. This bounded UI queue never enters campaign state.
   const orderPresses = useRef(0);
@@ -227,7 +258,7 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   }, [createSceneAudio]);
   const clear = useCallback(() => {
     for (const key of keys.current) blocked.current.add(key);
-    keys.current.clear(); held.current.clear(); orderPresses.current = 0; setActorSpeeds({});
+    keys.current.clear(); held.current.clear(); controlPulses.current.clear(); orderPresses.current = 0; setActorSpeeds({});
   }, []);
   const flush = useCallback((): boolean => {
     if (!frames.current.length && !pending.current) return true;
@@ -314,6 +345,9 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
         if (!event.repeat) {
           blocked.current.delete(event.code); keys.current.add(event.code);
           if (!pausedRef.current && latest.current.save.settings.controlBindings[ACTIONS.order].includes(event.code)) enqueueOrder();
+          if (!pausedRef.current) for (const action of PULSED_ACTIONS) {
+            if (latest.current.save.settings.controlBindings[ACTIONS[action]].includes(event.code)) controlPulses.current.press(action);
+          }
           if (latest.current.save.settings.controlBindings[ACTIONS.lethal].includes(event.code)) setAttackIntent("lethal");
           else if (latest.current.save.settings.controlBindings[ACTIONS.stun].includes(event.code)) setAttackIntent("stun");
         }
@@ -347,21 +381,29 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
       const elapsed = previous ? Math.min(120, time - previous) : 0; previous = time;
       if (pausedRef.current || p.externallyPaused || document.hidden || !assetsReady || assetError || pending.current || done(field.current)) { accumulator = 0; padNeutralRequired = !!pad; return; }
       const has = (id: HeldAction) => held.current.has(id) || p.save.settings.controlBindings[ACTIONS[id]].some(key => keys.current.has(key));
-      const left = has("left") || padHas(14) || (!padNeutralRequired && (pad?.axes[0] ?? 0) < -.35);
-      const right = has("right") || padHas(15) || (!padNeutralRequired && (pad?.axes[0] ?? 0) > .35);
-      const up = has("up") || padHas(12) || (!padNeutralRequired && (pad?.axes[1] ?? 0) < -.35);
-      const down = has("down") || padHas(13) || (!padNeutralRequired && (pad?.axes[1] ?? 0) > .35);
-      const interact = has("interact") || padHas(map.interact), order = padHas(map.weaponNext);
+      const padButtons: Partial<Record<HeldAction, number>> = { left: 14, right: 15, up: 12, down: 13,
+        jump: map.jump, dodge: map.gearOne, scan: map.scan, interact: map.interact,
+        lethal: map.weapon, stun: map.melee, cloak: map.cloak, mount: map.gearTwo };
+      const order = padHas(map.weaponNext);
       accumulator += elapsed;
       while (accumulator >= 1000 / RESERVE_HUNT_HZ_V1) {
         accumulator -= 1000 / RESERVE_HUNT_HZ_V1;
         const before = field.current, hybrid = before.hybrid!;
         const cycleOrder = orderPresses.current > 0 || order && !previousOrder;
         if (orderPresses.current > 0) orderPresses.current -= 1;
+        const physicallyHeld = new Set(PULSED_ACTIONS.filter(action => has(action) || padButtons[action] !== undefined && padHas(padButtons[action]!)));
+        if (!padNeutralRequired) {
+          if ((pad?.axes[0] ?? 0) < -.35) physicallyHeld.add("left");
+          if ((pad?.axes[0] ?? 0) > .35) physicallyHeld.add("right");
+          if ((pad?.axes[1] ?? 0) < -.35) physicallyHeld.add("up");
+          if ((pad?.axes[1] ?? 0) > .35) physicallyHeld.add("down");
+        }
+        const pressed = controlPulses.current.sample(physicallyHeld);
+        const left = pressed.has("left"), right = pressed.has("right"), up = pressed.has("up"), down = pressed.has("down"), interact = pressed.has("interact");
         const input: ReserveHuntInputV1 = { move: left === right ? 0 : left ? -1 : 1, moveY: up === down ? 0 : up ? -1 : 1,
-          ...(has("lethal") || padHas(map.weapon) ? { attack: "lethal" as const } : has("stun") || padHas(map.melee) ? { attack: "stun" as const } : {}),
-          jump: has("jump") || padHas(map.jump), dodge: has("dodge") || padHas(map.gearOne), scan: has("scan") || padHas(map.scan),
-          capture: interact, extract: interact, interact, cloak: has("cloak") || padHas(map.cloak), mount: has("mount") || padHas(map.gearTwo),
+          ...(pressed.has("lethal") ? { attack: "lethal" as const } : pressed.has("stun") ? { attack: "stun" as const } : {}),
+          jump: pressed.has("jump"), dodge: pressed.has("dodge"), scan: pressed.has("scan"),
+          capture: interact, extract: interact, interact, cloak: pressed.has("cloak"), mount: pressed.has("mount"),
           ...(cycleOrder ? { order: ORDERS[(ORDERS.indexOf(hybrid.order) + 1) % ORDERS.length] } : {}) };
         previousOrder = order;
         if (input.attack) setAttackIntent(input.attack);
@@ -401,10 +443,11 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
   const hold = (id: HeldAction, event: PointerEvent<HTMLButtonElement>) => {
     if (pausedRef.current || props.externallyPaused) return;
     event.preventDefault(); event.currentTarget.setPointerCapture(event.pointerId);
-    if (id === "order") enqueueOrder(); else held.current.add(id);
+    if (id === "order") enqueueOrder(); else { held.current.add(id); controlPulses.current.press(id); }
     if (id === "stun" || id === "lethal") setAttackIntent(id);
   };
   const release = (id: HeldAction) => held.current.delete(id);
+  const cancel = (id: HeldAction) => { held.current.delete(id); controlPulses.current.cancel(id); };
   const hybrid = snapshot.hybrid!, world = reserveHuntWorldV2(snapshot.worldId)!, scene = reserveHuntSceneV2(snapshot.worldId, hybrid.sceneId)!;
   const player = snapshot.player, standard = snapshot.draft.equipment === "standard", scanning = snapshot.tick < hybrid.scanUntil;
   const habitat = reserveHuntHabitatReadoutV1(snapshot);
@@ -498,13 +541,21 @@ export default function ReserveHuntFieldV2(props: ReserveHuntFieldPropsV2) {
       || traversing && ["jump", "dodge", "interact", "stun", "lethal", "mount"].includes(action)
       || elevatedHabitat && action === "mount";
     return <button key={action} type="button" className={extraClass} aria-label={action === "left" ? "Se déplacer à gauche" : action === "right" ? "Se déplacer à droite" : action === "up" ? "Se déplacer vers le haut" : action === "down" ? "Se déplacer vers le bas" : label} disabled={disabled} data-reserve-control={action} data-control-cooldown={cooldown > 0} title={cooldown > 0 ? `Disponible dans ${Math.ceil(cooldown / 30)} s` : undefined}
-      onPointerDown={event => hold(action, event)} onPointerUp={() => release(action)} onPointerCancel={() => release(action)} onLostPointerCapture={() => release(action)}
+      onPointerDown={event => hold(action, event)} onPointerUp={() => release(action)} onPointerCancel={() => cancel(action)}
+      onLostPointerCapture={() => { if (held.current.has(action)) cancel(action); }}
+      onClick={event => {
+        // Assistive activation can emit only click(detail=0). Pointer clicks are
+        // already buffered above; Enter/Space prevent their native click below.
+        if (event.detail !== 0 || pausedRef.current || latest.current.externallyPaused) return;
+        if (action === "order") enqueueOrder(); else controlPulses.current.press(action);
+        if (action === "stun" || action === "lethal") setAttackIntent(action);
+      }}
       onKeyDown={event => { if ((event.key === " " || event.key === "Enter") && !pausedRef.current) {
         event.preventDefault();
-        if (action === "order") { if (!event.repeat) enqueueOrder(); } else held.current.add(action);
+        if (action === "order") { if (!event.repeat) enqueueOrder(); } else { held.current.add(action); if (!event.repeat) controlPulses.current.press(action); }
         if (action === "stun" || action === "lethal") setAttackIntent(action);
       } }}
-      onKeyUp={event => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); release(action); } }} onBlur={() => release(action)}>
+      onKeyUp={event => { if (event.key === " " || event.key === "Enter") { event.preventDefault(); release(action); } }} onBlur={() => cancel(action)}>
       <span>{label}</span><kbd>{cooldown > 0 ? `${(Math.ceil(cooldown / 3) / 10).toFixed(1)} s` : controlActionShortcut(ACTIONS[action], props.save.settings.controlBindings)}</kbd>
       {cooldown > 0 && <i className={styles.cooldownLine} style={{ width: `${clamp(cooldown / (action === "scan" ? RESERVE_HYBRID_PHYSICS_V2.scanCooldownTicks : RESERVE_HYBRID_PHYSICS_V2.dodgeCooldownTicks), 0, 1) * 100}%` }} /> }
     </button>;
