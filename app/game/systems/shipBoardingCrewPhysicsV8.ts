@@ -42,7 +42,12 @@ export function stepBoardingCrewPhysicsV8(
           (Math.abs(a.x+a.width/2-center)+Math.abs(a.x+a.width/2-hunterX)*.3)-
           (Math.abs(b.x+b.width/2-center)+Math.abs(b.x+b.width/2-hunterX)*.3));
         const ladder=ladders[0];
-        const target=ladder?ladder.x+ladder.width/2:clamp(hunterX-64,0,world.width);
+        // At the original hatch the normal 64-unit trailing formation
+        // would leave the ally 96 units from the edge: outside the 90-unit
+        // embark radius. Approach the *actual* hatch instead of stalling
+        // forever beside it. There is still no instant boarding.
+        const target=ladder?ladder.x+ladder.width/2:
+          input.atHatch ? world.width-58 : clamp(hunterX-64,0,world.width);
         const speed=next.health<next.maxHealth*.3?100:185;
         desiredProgress=clamp(center+clamp(target-center,
           -speed*input.dt,speed*input.dt),body.width/2,world.width-body.width/2);
