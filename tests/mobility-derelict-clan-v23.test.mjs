@@ -120,6 +120,25 @@ test('150kg full ordinary transport must be physically loaded and unloaded by th
    V.carrierModelId,cat.emptyMobilityLevels(),V.route);
  assert.equal(unloaded.cargoKg,0);assert.equal(unloaded.cargoDelivered,true);
 });
+
+test('V23 external tow handles a longer derelict with slower acceleration and steering',()=>{
+ const full={...course.createMobilityCourse(),x:490,y:490,heading:0,speed:45,
+   checkpoint:2,cargoKg:V.originalCargoKg,tick:640,npcTicks:[0,0]};
+ const empty={...full,cargoKg:0};
+ assert.equal(course.validMobilityCourse(full,V.route),true);
+ assert.equal(course.validMobilityCourse(empty,V.route),true);
+ const steer={throttle:1,steer:1,brake:false,boost:false,interact:false};
+ const heavy=course.stepMobilityCourse(full,steer,V.carrierModelId,cat.emptyMobilityLevels(),V.route);
+ const noTow=course.stepMobilityCourse(empty,steer,V.carrierModelId,cat.emptyMobilityLevels(),V.route);
+ assert(heavy.speed<=noTow.speed,'150kg externally towed chassis cannot accelerate faster');
+ assert(Math.abs(heavy.heading)<Math.abs(noTow.heading),'a longer towed chassis turns less sharply');
+ const yard=readFileSync('app/game/MobilityDrivingYard.tsx','utf8');
+ assert.match(yard,/data-derelict-transported-v23/);
+ assert.match(yard,/transform=\{\`rotate\(/);
+ assert.match(yard,/x="-198" y="-23" width="118"/,
+   'large derelict is depicted behind, not unrealistically on the short carrier deck');
+});
+
 test('only an actual successful return records a damaged whole vehicle WITHOUT granting ownership',()=>{
  const s=fixture();assert.equal(launch(s).accepted,false,'must obtain clearance first');
  const {save,result}=returned(s);
