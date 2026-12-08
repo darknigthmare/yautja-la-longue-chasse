@@ -282,6 +282,11 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
                   · {entry.crewExtractedV6} acolyte(s) évacué(s) ·
                   {entry.crewMissingV6} porté(s) disparu(s)
                 </>}
+                {entry.captivesRescuedV10 !== undefined && <>
+                  · {entry.captivesRescuedV10} captif(s) effectivement secouru(s)
+                  · {entry.captivesMissingV10} resté(s) à bord
+                  {entry.captivesDeadV10 ? <> · {entry.captivesDeadV10} décès confirmé(s)</> : null}
+                </>}
               </span>
             </li>)}
         </ol>
