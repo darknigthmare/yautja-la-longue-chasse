@@ -1,4 +1,4 @@
-import type { HunterAppearance, PlayerInventory } from "../types";
+import type { HunterAppearance, PlayerInventory, MissionId } from "../types";
 import { EXCHANGE_MATERIAL_SPECIES_V147, TROPHY_EXCHANGE_CLANS_V147 } from "./trophyUsagesV147";
 import { normalizeHarvestInventoryV112 } from "./harvestInventoryV112";
 import { isOriginalYautjaWardrobeEligibleV21 } from "./companionWardrobeV21";
@@ -26,7 +26,20 @@ export interface AcolyteBracerV24 {
   clanId: AcolyteBracerClanV24;
   materialUnits: 3;
   worn: boolean;
+  /** Optional V25: old V24 receipts remain pristine until a verified field sortie. */
+  conditionV25?: number;
+  lastWearV25?: AcolyteBracerWearReceiptV25;
 }
+export interface AcolyteBracerWearReceiptV25 {
+  runId: string; missionId: MissionId; encounterRun: number; loss: 8 | 14;
+}
+export const ACOLYTE_BRACER_MAINTENANCE_V25 = {
+  fullHealthWear: 8, woundedWear: 14, repairPoints: 25, repairUnits: 1,
+} as const;
+const MISSIONS_V25: readonly MissionId[] = [
+  "jungle-vey", "ice-cryostalker", "volcano-bad-blood", "swamp-hydra",
+  "desert-sandmaw", "ocean-leviathan", "fungal-hivemind", "ruins-ancient-guardian",
+];
 const isRecord=(value:unknown):value is Record<string,unknown> =>
   value !== null && typeof value === "object" && !Array.isArray(value) &&
   [Object.prototype,null].includes(Object.getPrototypeOf(value)) &&
@@ -38,16 +51,57 @@ export const acolyteBracerIdV24 = (memberId:string):string =>
   "acolyte-bracer:"+memberId;
 
 export function normalizeAcolyteBracerV24(value:unknown):AcolyteBracerV24|null {
-  if(!isRecord(value) || Reflect.ownKeys(value).length!==5 ||
+  const hasCondition=isRecord(value) && Object.hasOwn(value,"conditionV25");
+  const hasWear=isRecord(value) && Object.hasOwn(value,"lastWearV25");
+  if(!isRecord(value) || Reflect.ownKeys(value).length!==5+(hasCondition?1:0)+(hasWear?1:0) ||
      !["id","memberId","clanId","materialUnits","worn"].every(key=>Object.hasOwn(value,key)) ||
      !isOriginalYautjaWardrobeEligibleV21(value.memberId) ||
      value.id!==acolyteBracerIdV24(value.memberId) ||
      !["CL7","CL15"].includes(String(value.clanId)) ||
      value.materialUnits!==ACOLYTE_FORGED_BRACER_V24.materialUnits ||
-     typeof value.worn!=="boolean") return null;
+     typeof value.worn!=="boolean" ||
+     (hasCondition && (!Number.isSafeInteger(value.conditionV25) ||
+       Number(value.conditionV25)<0 || Number(value.conditionV25)>100)) ||
+     (hasCondition && value.conditionV25===0 && value.worn===true) ||
+     (hasWear && !hasCondition))return null;
+  const receipt=value.lastWearV25;
+  if(hasWear && (!isRecord(receipt) || Reflect.ownKeys(receipt).length!==4 ||
+    !["runId","missionId","encounterRun","loss"].every(key=>Object.hasOwn(receipt,key)) ||
+    typeof receipt.runId!=="string" || receipt.runId.length<1 || receipt.runId.length>160 ||
+    /[\\x00-\\x1f\\x7f]/.test(receipt.runId) ||
+    !MISSIONS_V25.includes(receipt.missionId as MissionId) ||
+    !Number.isSafeInteger(receipt.encounterRun) || Number(receipt.encounterRun)<0 ||
+    ![ACOLYTE_BRACER_MAINTENANCE_V25.fullHealthWear,ACOLYTE_BRACER_MAINTENANCE_V25.woundedWear]
+      .includes(receipt.loss as 8|14)))return null;
   return {id:value.id as string,memberId:value.memberId as string,
     clanId:value.clanId as AcolyteBracerClanV24,materialUnits:3,
-    worn:value.worn};
+    worn:value.worn,
+    ...(hasCondition ? {conditionV25:value.conditionV25 as number} : {}),
+    ...(hasWear && isRecord(receipt) ? {lastWearV25:{
+      runId:receipt.runId as string,missionId:receipt.missionId as MissionId,
+      encounterRun:receipt.encounterRun as number,loss:receipt.loss as 8|14,
+    }} : {})};
+}
+export function acolyteBracerConditionV25(record:AcolyteBracerV24):number {
+  return record.conditionV25 ?? 100;
+}
+/** Only the existing mission settlement can pass a genuine bound extraction.
+ * Calling this helper does not grant an inventory right, and it refuses a
+ * duplicate runId even if a stale API tries to settle the same sortie twice. */
+export function wearAcolyteBracerV25(record:AcolyteBracerV24,
+  outcome:{runId:string;missionId:MissionId;encounterRun:number;health:number;maxHealth:number}):AcolyteBracerV24 {
+  if(!record.worn || record.lastWearV25?.runId===outcome.runId ||
+    !normalizeAcolyteBracerV24(record) || !outcome.runId || outcome.runId.length>160 ||
+    !MISSIONS_V25.includes(outcome.missionId) ||
+    !Number.isSafeInteger(outcome.encounterRun) || outcome.encounterRun<0 ||
+    !Number.isFinite(outcome.health) || !Number.isFinite(outcome.maxHealth) ||
+    outcome.health<=0 || outcome.maxHealth<=0 || outcome.health>outcome.maxHealth) return record;
+  const loss=outcome.health<outcome.maxHealth
+    ? ACOLYTE_BRACER_MAINTENANCE_V25.woundedWear
+    : ACOLYTE_BRACER_MAINTENANCE_V25.fullHealthWear;
+  const conditionV25=Math.max(0,acolyteBracerConditionV25(record)-loss);
+  return {...record,conditionV25,worn:conditionV25>0,
+    lastWearV25:{runId:outcome.runId,missionId:outcome.missionId,encounterRun:outcome.encounterRun,loss}};
 }
 
 export const acolyteBracerForV24 = (
