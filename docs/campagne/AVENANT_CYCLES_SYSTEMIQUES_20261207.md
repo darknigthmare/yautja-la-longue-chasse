@@ -1,5 +1,7 @@
 # Avenant du 7 décembre 2026 — Cycles de vie des systèmes
 
+**Complément R5 — 8 décembre 2026 :** [SYS-02, SYS-10 et SYS-18 approfondis en parallèle](approfondissement-systemique-20261207/LOT-PARALLELE-SYS02-SYS10-SYS18-R5-20261208.md). Douze parcours originaux, 36 tâches et 42 recettes non exécutées précisent qui voyage, ce qui franchit réellement un passage, les retours déjà payés et la continuité après une interruption. La coque, les personnes, les animaux et le fret conservent leurs propriétaires ; les présentations suivent les faits acquis.
+
 **Complément R4 — 8 décembre 2026 :** [SYS-14, SYS-15 et SYS-16 approfondis en parallèle](approfondissement-systemique-20261207/LOT-PARALLELE-SYS14-SYS15-SYS16-R4-20261208.md). Douze parcours originaux, 36 tâches et 42 recettes non exécutées complètent les trois passes précédentes ; les modes de combat, les rites et les horloges conservent leurs autorités propres.
 
 **Troisième complément du 8 décembre :** le [lot parallèle R3 — SYS-07, SYS-09 et SYS-11](approfondissement-systemique-20261207/LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md) développe blessures/secours, économie/provenance et vie des lieux. Il précise admission, personnel, capacités, transformation et réparation, avec 36 nouveaux travaux et 42 nouvelles recettes non exécutées. Les trois passes approfondissent neuf chapitres ; les nouvelles règles restent à implémenter.

@@ -1,5 +1,7 @@
 # SYS-02 — Voyages spatiaux — départ, transit et retour
 
+**Approfondissement R5 — 8 décembre 2026 :** [voyages, manifestes et secours](SYS02-VOYAGES-MANIFESTES-SECOURS-R5-20261208.md) précise le parcours de chaque personne, coque et bien, la préparation, les arrivées partielles et les retours engagés. Quatre parcours originaux, [catalogue](SYS02-VOYAGES-R5-20261208.json), [douze recettes non exécutées](SYS02-SCENARIOS-R5-20261208.json) et douze tâches ; [raccord commun SYS-02/SYS-10/SYS-18](LOT-PARALLELE-SYS02-SYS10-SYS18-R5-20261208.md). Les contrats natifs V159 et voisins E/F2 sont distingués des nouvelles boucles à produire.
+
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
 > **Périmètre et priorité.** Un déplacement spatial est un parcours dans un monde navigable et une opération logistique, non un bouton qui téléporte le joueur d'une planète à l'autre.

@@ -1,5 +1,7 @@
 # SYS-18 — Transitions, cinématiques et continuité physique
 
+**Approfondissement R5 — 8 décembre 2026 :** [transitions, cinématiques et continuité](SYS18-TRANSITIONS-CINEMATIQUES-CONTINUITE-R5-20261208.md) développe passages, propriétaires de sauvegarde, reprise, commandes et séquences conditionnées par l’issue réelle. Quatre parcours originaux, [protocoles](SYS18-PROTOCOLES-R5-20261208.json), [douze recettes non exécutées](SYS18-SCENARIOS-R5-20261208.json) et douze tâches ; [raccord commun SYS-02/SYS-10/SYS-18](LOT-PARALLELE-SYS02-SYS10-SYS18-R5-20261208.md). Les garanties V14 voisines ne sont pas attribuées automatiquement aux callbacks historiques.
+
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
 > **Périmètre et priorité.** Chaque système doit joindre physiquement son entrée et sa sortie : extraction, chargement, décollage, déplacement à un autre étage, retour au foyer et véritable épilogue.

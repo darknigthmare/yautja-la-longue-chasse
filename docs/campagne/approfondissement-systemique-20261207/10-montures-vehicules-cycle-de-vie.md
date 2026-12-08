@@ -1,5 +1,7 @@
 # SYS-10 — Montures et véhicules — acquisition, transport et pertes
 
+**Approfondissement R5 — 8 décembre 2026 :** [montures, véhicules et récupération](SYS10-MONTURES-VEHICULES-RECUPERATION-R5-20261208.md) développe acquisition, aptitude, gabarit chargé, stationnement, incidents et retour réel. Quatre parcours originaux, [profils fonctionnels](SYS10-PROFILS-R5-20261208.json), [douze recettes non exécutées](SYS10-SCENARIOS-R5-20261208.json) et douze tâches ; [raccord commun SYS-02/SYS-10/SYS-18](LOT-PARALLELE-SYS02-SYS10-SYS18-R5-20261208.md). La reprise montée, le remorquage territorial et les capacités générales restent des exigences à produire selon les limites auditées.
+
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
 > **Périmètre et priorité.** Chaque monture et machine est un objet ou individu persistant dont le cycle complet va de l'obtention à la retraite, en passant par le dressage, le transport et les dangers du terrain.
