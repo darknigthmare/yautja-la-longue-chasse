@@ -124,9 +124,13 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
       machine.id === "trophy_carrier" ? "Salle des trophées agrandie" :
         "Récompense de quête, source détaillée non conservée";
     const coolingReceipt = machine.id === "clan_hoverbike" && !!machines.state?.forgeCoolingRewardV1;
+    const wreck=machines.state?.wreckSalvageV22;
+    const wreckInstalled=!!wreck?.installation && wreck.installation.modelId===machine.id &&
+      wreck.installation.chassisIdV21===null;
     const paint = vehicleLiveryForV20(machine);
     result.push(row("vehicle", machine.id, name, state, "Garage des Forges", "owned", "mobilityV1",
       origin + (coolingReceipt ? " · échangeur récupéré à la livraison" : "") +
+        (wreckInstalled ? " · récupération du ravin V22 · pièce de blindage reforgée" : "") +
         (machine.liveryV20 ? " · peinture atelier V20" : ""),
       "Modules " + Object.values(machine.upgrades).reduce((sum,n) => sum + n,0) +
         "/12 · état " + Math.round(machine.condition) + "%" +
@@ -142,11 +146,14 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
     const state=deployed?"En sortie":chassis.condition<25||chassis.energy<10
       ?"Entretien nécessaire":"Au garage";
     const paint=vehicleLiveryForV20(chassis);
+    const wreckInstalled=machines.state?.wreckSalvageV22?.installation?.chassisIdV21===chassis.chassisIdV21 &&
+      machines.state.wreckSalvageV22.installation.modelId===chassis.id;
     result.push(row("vehicle",chassis.chassisIdV21,
       (definition?.name??chassis.id)+" · "+chassis.chassisIdV21,
       state,"Garage des Forges","owned","mobilityV1.chassisV21",
       "Achat de châssis V21 · "+chassis.purchaseCostV21+
-      " Marques · reçu rev. "+chassis.purchaseRevisionV21,
+      " Marques · reçu rev. "+chassis.purchaseRevisionV21+
+      (wreckInstalled?" · récupération du ravin V22 · pièce de blindage reforgée":""),
       "Modules "+Object.values(chassis.upgrades).reduce((sum,n)=>sum+n,0)+
       "/12 · état "+Math.round(chassis.condition)+"% · réserve "+Math.round(chassis.energy)+
       "% · distance "+Math.round(chassis.distance)+
