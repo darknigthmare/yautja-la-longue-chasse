@@ -165,6 +165,21 @@ test("V9 a real survivor on an upper catwalk is physically evaded, not a phantom
     "an old V3 survivor with no physical Y evidence remains subject to legacy safety rules");
 });
 
+test("V9 a lower-corridor wall prevents claiming an upper-deck evade before actually crossing X",()=>{
+  const enemy={id:"remaining-crew",kind:"human",archetype:"guard",
+    x:1710,yV9:358,heightV9:112,health:50,maxHealth:100,damage:12};
+  const state=m.prepareBoardingReturnV2(DECKS,19,"stealth",0,undefined,
+    [enemy],{x:2372,worldWidth:3100},100,[],0,undefined,original());
+  assert.equal(state.contacts[0].at,1390);
+  const approach={...state,progress:1336,
+    returnBodyV7:{...state.returnBodyV7,
+      x:1304,y:504,grounded:true,velocityY:0}};
+  const blocked=m.stepBoardingEscapeV2(approach,{forward:true,sprint:true},.15);
+  assert.equal(blocked.contacts[0].status,"active",
+    "a wall must prevent crediting an unvisited enemy as physically evaded");
+  assert.ok(blocked.progress<=1344.01);
+});
+
 test("V9 a saved survivor cannot be moved to a different floor to bypass a confrontation",()=>{
   const enemy={id:"remaining-crew",kind:"human",archetype:"guard",
     x:1300,yV9:358,heightV9:112,health:50,maxHealth:100,damage:12};
