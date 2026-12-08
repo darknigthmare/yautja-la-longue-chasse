@@ -1,0 +1,181 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {homeworldSceneSsrV78} from './helpers/homeworld-scene-ssr-v78.mjs';
+import {playShipAcquisitionV161} from './helpers/ship-receipt-v161.mjs';
+
+const qa=homeworldSceneSsrV78();
+const sorties=qa.load('app/game/systems/spaceRescueSortieR1EB.ts');
+const radio=qa.load('app/game/systems/spaceRescueHomingR1E.ts');
+const routes=qa.load('app/game/systems/spaceRoutesV159.ts');
+const hull=qa.load('app/game/systems/spaceRouteHullR1C.ts');
+const saves=qa.load('app/game/save.ts');
+const owner='2026-12-08T12:45:00.000Z';
+const starter=saves.defaultSave(owner);
+starter.profile.rankId='blooded';starter.profile.honor=250;
+const owned=playShipAcquisitionV161(qa,starter);
+const ship=routes.spacePersonalShipV159(owned);
+assert.ok(ship.owned && ship.instanceId);
+const proof={ownerCreatedAt:owner,rosterRevision:11,
+  crewIds:['star-watch','black-suture','threshold-guard'],
+  postIds:['conseil','soins','hangar']};
+const context={ownerCreatedAt:owner,ship,clanMarks:360,rescueCrewProof:proof};
+const sortie=command=>({kind:'rescue-sortie',command});
+const homing=command=>({kind:'rescue-homing',command});
+function act(state,action,ctx=context) {
+  const result=routes.actSpaceRoutesV159(state,action,ctx);
+  assert.equal(result.accepted,true,result.message);
+  assert.equal(routes.inspectSpaceRoutesV159(result.state,owner).status,'valid');
+  return result;
+}
+function distress() {
+  let state=act(null,{kind:'engage',routeId:'route-oseris-nivalis'}).state;
+  const damage=hull.recordSpaceRouteBattleHullR1C(undefined,{
+    ownerCreatedAt:owner,hullInstanceId:ship.instanceId,shipId:ship.shipId,
+    tripId:state.trip.tripId,incidentId:'SPACE-E33',hullLeft:0,
+  });
+  assert.ok(damage);
+  state={...state,hullConditionsR1C:damage};
+  return act(state,{kind:'send-distress'}).state;
+}
+function acknowledged() {
+  let s=distress();
+  const origin={ownerCreatedAt:owner,tripId:s.trip.tripId,routeId:s.trip.routeId,
+    hullInstanceId:ship.instanceId,atLeg:s.trip.distressR1C.atLeg};
+  const aim=radio.rescueHomingTargetR1E(origin);
+  for(let n=0;n<Math.abs(aim.bearing);n++)
+    s=act(s,{kind:'rescue-homing',command:'turn',direction:aim.bearing<0?-1:1}).state;
+  for(let n=0;n<aim.band;n++)
+    s=act(s,{kind:'rescue-homing',command:'band',direction:1}).state;
+  for(const command of ['scan','transmit','request-clan'])
+    s=act(s,homing(command)).state;
+  assert.equal(s.distressLogR1C[0].status,'relay-acknowledged');
+  return s;
+}
+function info(s) {
+  const d=s.distressLogR1C.find(x=>x.tripId===s.trip.tripId);
+  const rec=s.rescueSortieLogR1EB.find(x=>x.tripId===d.tripId);
+  const origin={ownerCreatedAt:owner,tripId:d.tripId,routeId:d.routeId,
+    hullInstanceId:d.hullInstanceId,atLeg:d.atLeg,sourceSystemId:d.originSystemId};
+  return sorties.inspectRescueSortieR1EB(rec,origin,proof);
+}
+
+test('SYS-02 R1E-B refuses dispatch before genuine SOS and clan radio ack',()=>{
+  let s=act(null,{kind:'engage',routeId:'route-oseris-nivalis'}).state;
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('reserve'),context).accepted,false);
+  s=distress();
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('reserve'),context).accepted,false);
+  assert.equal(s.rescueSortieLogR1EB,undefined);
+});
+
+test('reservation costs real clan marks exactly once, same state transition as the manifest',()=>{
+  const s=acknowledged();
+  const result=act(s,sortie('reserve'));
+  assert.equal(result.clanMarksAfterRescueR1EB,180);
+  assert.equal(result.state.rescueSortieLogR1EB.length,1);
+  assert.equal(info(result.state).readout.phase,'prepared');
+  assert.equal(info(result.state).record.feeMarks,180);
+  assert.equal(info(result.state).record.craftInstanceId,
+    sorties.rescueSortieCraftInstanceR1EB(owner,s.trip.tripId));
+  assert.equal(routes.actSpaceRoutesV159(result.state,sortie('reserve'),context).accepted,false);
+  assert.equal(result.state.arrivals.length,0);
+  assert.equal(result.state.trip.manifest.shipId,ship.shipId);
+});
+
+test('absence of funds, false roster or unavailable posts cannot reserve a cutter',()=>{
+  const s=acknowledged();
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('reserve'),{...context,clanMarks:179}).accepted,false);
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('reserve'),{...context,rescueCrewProof:null}).accepted,false);
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('reserve'),
+    {...context,rescueCrewProof:{...proof,rosterRevision:3}}).accepted,false);
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('reserve'),{...context,clanMarks:-5}).accepted,false);
+});
+
+test('outbound legs burn finite fuel and reach only the beacon zone, not an extraction',()=>{
+  let s=act(acknowledged(),sortie('reserve')).state;
+  const initial=info(s).readout;
+  assert.equal(initial.fuelLoaded,4);
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('fly-leg'),context).accepted,false);
+  s=act(s,sortie('launch')).state;
+  assert.equal(info(s).readout.phase,'outbound');
+  s=act(s,sortie('fly-leg')).state;
+  assert.equal(info(s).readout.phase,'on-station');
+  assert.equal(info(s).readout.fuelRemaining,initial.fuelLoaded-1);
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('fly-leg'),context).accepted,false);
+  assert.equal(s.arrivals.length,0);
+  assert.equal(s.location.kind,'route');
+  assert.equal(s.trip.distressR1C.hullInstanceId,ship.instanceId);
+});
+
+test('recall must fly home leg by leg, and closes without passengers or bounty',()=>{
+  let s=act(acknowledged(),sortie('reserve')).state;
+  s=act(s,sortie('launch')).state;
+  s=act(s,sortie('fly-leg')).state;
+  s=act(s,sortie('recall')).state;
+  assert.equal(info(s).readout.phase,'inbound');
+  assert.equal(info(s).readout.legsFromBase,1);
+  s=act(s,sortie('home-leg')).state;
+  assert.equal(info(s).readout.phase,'closed-no-extraction');
+  assert.equal(info(s).readout.legsFromBase,0);
+  assert.equal(info(s).readout.fuelRemaining,2);
+  assert.equal(routes.actSpaceRoutesV159(s,sortie('home-leg'),context).accepted,false);
+  assert.equal(s.incidentLog.length,0);
+  assert.equal(s.arrivals.length,0);
+  assert.deepEqual(s.retreatLogV1??[],[]);
+});
+
+test('unreturned active cutter prevents the personal ship from erasing mission by travel or retreat',()=>{
+  let s=act(acknowledged(),sortie('reserve')).state;
+  s=act(s,sortie('launch')).state;
+  for(const action of [{kind:'advance'},{kind:'cancel-before-movement'},{kind:'begin-return'}]){
+    const result=routes.actSpaceRoutesV159(s,action,context);
+    assert.equal(result.accepted,false);
+    assert.match(result.message,/sortie de secours/i);
+  }
+  s=act(s,sortie('recall')).state;
+  assert.equal(info(s).readout.phase,'closed-no-extraction');
+});
+
+test('tampering with craft identity, owner, fuel log and impossible movement rejected on load',()=>{
+  const s=act(acknowledged(),sortie('reserve')).state;
+  for(const [key,value] of [
+    ['craftInstanceId','fake'],['ownerCreatedAt','2025-01-01'],
+    ['feeMarks',0],['atLeg',99],['routeId','route-nowhere'],
+  ]){
+    const altered=structuredClone(s);
+    altered.rescueSortieLogR1EB[0][key]=value;
+    assert.equal(routes.inspectSpaceRoutesV159(altered,owner).status,'invalid-save',key);
+  }
+  const impossible=structuredClone(s);
+  impossible.rescueSortieLogR1EB[0].orders.push({kind:'fly-leg'});
+  assert.equal(routes.inspectSpaceRoutesV159(impossible,owner).status,'invalid-save');
+});
+
+test('a sortie without valid radio history, or with a duplicated record, cannot import',()=>{
+  const s=act(acknowledged(),sortie('reserve')).state;
+  const missingRadio=structuredClone(s);
+  delete missingRadio.rescueHomingLogR1E;
+  assert.equal(routes.inspectSpaceRoutesV159(missingRadio,owner).status,'invalid-save');
+  const doubled=structuredClone(s);
+  doubled.rescueSortieLogR1EB.push(structuredClone(doubled.rescueSortieLogR1EB[0]));
+  assert.equal(routes.inspectSpaceRoutesV159(doubled,owner).status,'invalid-save');
+  assert.equal(saves.parseSaveImport(saves.exportSave({...owned,spaceRoutesV159:s})).failure,
+    'invalid-save','source campaign cannot forge missing historical clan recruitments');
+});
+
+test('legacy R1E-A save still parses and new sortie replay remains deterministic',()=>{
+  const base=acknowledged();
+  assert.equal(routes.inspectSpaceRoutesV159(base,owner).status,'valid');
+  let s=act(base,sortie('reserve')).state;
+  s=act(s,sortie('launch')).state;
+  s=act(s,sortie('fly-leg')).state;
+  const copy=structuredClone(s);
+  assert.deepEqual(info(copy).readout,info(s).readout);
+  assert.equal(routes.inspectSpaceRoutesV159(copy,owner).status,'valid');
+});
+
+test('original craft has explicit capacity and no unimplemented towing rights',()=>{
+  assert.equal(sorties.RESCUE_CUTTER_R1EB.towCapacity,0);
+  assert.equal(sorties.RESCUE_CUTTER_R1EB.passengerPlaces,2);
+  assert.equal(sorties.RESCUE_CUTTER_R1EB.medicalBerths,1);
+  assert.equal(sorties.RESCUE_CUTTER_R1EB.artStatus,'prototype-no-1to1-sprites');
+});
