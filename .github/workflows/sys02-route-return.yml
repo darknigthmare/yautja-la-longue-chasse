@@ -1,0 +1,68 @@
+name: SYS-02 space-route return and continuity
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "app/game/systems/spaceRoutesV159.ts"
+      - "app/game/systems/spaceTravelBoardingV1.ts"
+      - "app/game/SpaceRoutesPanelV159.tsx"
+      - "tests/space-route-return-sys02.test.mjs"
+      - "tests/space-routes-v159.test.mjs"
+      - "tests/space-travel-boarding-v1.test.mjs"
+      - "tests/space-route-incident-battle-v1.test.mjs"
+      - ".github/workflows/sys02-route-return.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sys02-return-\${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  route-return:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: "1"
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          # Test the PR's actual commit, not a synthetic merge or a different main.
+          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /app/
+            /tests/
+            /scripts/
+            /data/
+            /public/game/dialogues/
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install pinned dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Existing routes, contacts and piloted incidents — regression
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/space-routes-v159.test.mjs
+          tests/space-travel-boarding-v1.test.mjs
+          tests/space-route-incident-battle-v1.test.mjs
+      - name: SYS-02 reversed route, safe thrust, durable return and SSR
+        run: >-
+          node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
+          tests/space-route-return-sys02.test.mjs
+      - name: Lint updated runtime and route interface
+        run: >-
+          node node_modules/eslint/bin/eslint.js --max-warnings=0
+          app/game/systems/spaceRoutesV159.ts
+          app/game/systems/spaceTravelBoardingV1.ts
+          app/game/SpaceRoutesPanelV159.tsx
