@@ -1,5 +1,13 @@
 # Production gameplay — Recrutements, fidélité, équipements et propriétés
 
+## V22 — XP, niveaux et techniques de terrain des compagnons Yautja
+
+- **[Bible complète de maîtrise V22](compagnons-maitrise-terrain-v22.md)** : 1–50, XP calculés à partir de vrais reçus d'extraction vivante, paliers 5/15/20/30/40/45 ; identité physique originale, exclusions historiques et plafonds.
+- **[Moteur de progression](../../app/game/systems/companionMasteryV22.ts)** et [**résidence / règlement de mission**](../../app/game/systems/companionResidence.ts) : `masteryV22` facultatif, source originale validée, mission réellement liée, identité d'extraction, anti-doublon et sauvegarde sans compteur arbitraire.
+- **[Combat d'escorte](../../app/game/systems/huntInsertion.ts)** et [**chasse active](../../app/game/HuntCanvas.tsx)** : bonus de maîtrise individuel de 0 à 4 dégâts et cadence ×0,94 maximum, indépendants du bonus de loyauté ; photographie du bon acteur à l'entrée de mission.
+- **[Fiche d'allié](../../app/game/CompanionResidencePanel.tsx)** et [**catalogue d'acquisition](../../app/game/systems/acquisitionProgressionV1.ts)** : XP et palier réellement enregistrés sans promouvoir un Young Blood au rang social Elite.
+- **[Tests](../../tests/companion-residence.test.mjs)**, [**simulation de combat](../../tests/hunt-insertion.test.mjs)** et [**CI dédiée](../../.github/workflows/yautja-companion-mastery-v22.yml)** : code enregistré dans la PR #269, validation CI du SHA courant nécessaire avant fusion. **Ni sprites 1:1, ni nouvelles cartes de loyauté, ni déploiement Vercel ne sont certifiés.**
+
 ## V21 — Tenues cosmétiques personnelles des compagnons Yautja originaux
 
 - **[Bible des tenues individuelles V21](compagnons-tenues-individuelles-v21.md)** : les quatre réglages de dreadlocks, pigments et visée du rig existant sont maintenant reliés au **registre de résidence** et à une station physiquement présente, avec contrôle du recrutement, de la coque et de la disponibilité de l'allié.
