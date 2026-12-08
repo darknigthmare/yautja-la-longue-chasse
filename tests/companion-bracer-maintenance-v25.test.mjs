@@ -68,7 +68,7 @@ test("invalid receipts, phantom levels and control characters are rejected befor
     {...base,bonusDefenseV25:9000},
     {...base,lastWearV25:{...base.lastWearV25,loss:999}},
     {...base,lastWearV25:{...base.lastWearV25,missionId:"not-a-mission"}},
-    {...base,lastWearV25:{...base.lastWearV25,runId:"bad\\nline"}},
+    {...base,lastWearV25:{...base.lastWearV25,runId:"bad\nline"}},
     {...base,lastWearV25:{...base.lastWearV25,encounterRun:-2}},
     {...base,lastWearV25:{...base.lastWearV25,extra:"free mask"}},
   ])assert.equal(rules.normalizeAcolyteBracerV24(edited),null,JSON.stringify(edited));
