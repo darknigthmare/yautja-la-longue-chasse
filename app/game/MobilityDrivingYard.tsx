@@ -32,6 +32,7 @@ export default function MobilityDrivingYard(props:Props){
  const delivery=active.route==='forge-delivery';
  const dunes=active.route==='dunes-crossing';
  const wreck=active.route==='wreck-recovery';
+ const derelictHaul=active.route==='derelict-haul';
  const convoy=active.route==='trophy-convoy';
  const layout=mobilityCourseLayout(active.route);
  const sceneAudio=useRef<ReturnType<typeof createMobilityAudio>|null>(null);
@@ -117,7 +118,7 @@ export default function MobilityDrivingYard(props:Props){
    onLostPointerCapture={e=>held.current.release(`pointer:${e.pointerId}`)}>{label}</button>;
  const npcs=mobilityYardNpcs(course.npcTicks,course);
  return <section className={styles.yard} data-mobility-yard data-run-id={active.id} data-route={active.route??'yard'} data-x={course.x.toFixed(4)} data-y={course.y.toFixed(4)} data-heading={course.heading.toFixed(5)} data-speed={course.speed.toFixed(3)} data-tick={course.tick} data-loaned={active.loaned} data-paused={paused} data-checkpoint={course.checkpoint} data-cargo={course.cargoKg}>
-  <div className={styles.heading}><div><small>{layout.name.toLocaleUpperCase('fr-FR')} · SORTIE ENREGISTRÉE</small><h3>{model.name}{convoy?(active.loaned?' · prêt du clan':' · châssis personnel'):active.loaned?' · prêt de formation':''}</h3></div><strong>{paused?'EN PAUSE':'EN CONDUITE'}</strong></div>
+  <div className={styles.heading}><div><small>{layout.name.toLocaleUpperCase('fr-FR')} · SORTIE ENREGISTRÉE</small><h3>{model.name}{derelictHaul?' · escorte de carcasse autorisée':convoy?(active.loaned?' · prêt du clan':' · châssis personnel'):active.loaned?' · prêt de formation':''}</h3></div><strong>{paused?'EN PAUSE':'EN CONDUITE'}</strong></div>
   <div className={styles.metrics}>
    <span>État <b>{course.condition.toFixed(1)} %</b></span><span>Énergie <b>{course.energy.toFixed(1)} %</b></span>
    <span>Chaleur <b>{course.heat.toFixed(0)} %{course.overheated?' · boost coupé':''}</b></span><span>Charge <b>{course.cargoKg} kg</b></span>
@@ -129,13 +130,13 @@ export default function MobilityDrivingYard(props:Props){
    {vehiclePaint?.body&&<defs><filter id={vehiclePaintFilterId} colorInterpolationFilters="sRGB">
      <feColorMatrix type="matrix" values={shipHullPaintMatrix(vehiclePaint.body)}/>
    </filter></defs>}
-   <rect x="0" y="0" width="1000" height="620" rx="18" fill={wreck?'#272b27':dunes?'#2c2019':'#171b1d'}/>
+   <rect x="0" y="0" width="1000" height="620" rx="18" fill={derelictHaul?'#2d2925':wreck?'#272b27':dunes?'#2c2019':'#171b1d'}/>
    <path d={layout.track} fill="none" stroke={dunes?'#5e4735':'#394247'} strokeWidth="110"/>
    <path d={layout.track} fill="none" stroke={dunes?'#c8a06d':'#76818a'} strokeWidth="2" strokeDasharray="10 14"/>
    <rect x={layout.mud.x} y={layout.mud.y} width={layout.mud.w} height={layout.mud.h} fill={dunes?'#927045':'#514633'} opacity=".85"/>
-   <text x={dunes?288:wreck?365:640} y="570" fill="#d2b27b">{wreck?'RAVIN · SOL MEUBLE ET VESTIGES':dunes?'SABLE · CORRIGE LA DÉRIVE':'CENDRES · ADHÉRENCE RÉDUITE'}</text>
+   <text x={dunes?288:wreck?365:640} y="570" fill="#d2b27b">{derelictHaul?'RAVIN DES ANCIENS · TRANSPORT LOURD':wreck?'RAVIN · SOL MEUBLE ET VESTIGES':dunes?'SABLE · CORRIGE LA DÉRIVE':'CENDRES · ADHÉRENCE RÉDUITE'}</text>
    {layout.obstacles.map((o,i)=><rect key={i} x={o.x} y={o.y} width={o.w} height={o.h} rx="12" fill={dunes?'#48332a':'#29292a'} stroke="#a17d42" strokeWidth="4"/>)}
-   <text x="395" y="305" fill="#c8b17e">{wreck?'RAVIN · ÉBOULIS':dunes?'ROCHE · PASSAGE FERMÉ':'ATELIERS · ACCÈS INTERDIT'}</text>
+   <text x="395" y="305" fill="#c8b17e">{derelictHaul?'ANCIENNE VOIE · ACCÈS FERMÉ':wreck?'RAVIN · ÉBOULIS':dunes?'ROCHE · PASSAGE FERMÉ':'ATELIERS · ACCÈS INTERDIT'}</text>
    <circle cx="140" cy="490" r="50" fill="#254d45" stroke="#8ed9bd" strokeWidth="3"/><text x="82" y="586" fill="#b3e6cf">SAS DU GARAGE</text>
    {layout.checkpoints.map((p,i)=><g key={i}><circle cx={p.x} cy={p.y} r="38" fill="none" stroke={i<course.checkpoint?'#83d1ae':'#dfbd78'} strokeWidth="4"/><text x={p.x-6} y={p.y+7} fill="#fff" fontSize="24">{i+1}</text></g>)}
    {wreck&&!course.cargoDelivered&&course.cargoKg===0&&<g data-wreck-recovery-site-v22
@@ -148,7 +149,19 @@ export default function MobilityDrivingYard(props:Props){
        strokeWidth="3" fill="none" strokeLinecap="round"/>
      <circle cx="23" cy="-12" r="6" stroke="#d4b481" strokeWidth="2" fill="#293735"/>
    </g>}
-   {!course.cargoDelivered&&course.cargoKg===0&&!wreck&&<rect data-mobility-loading-bay x={layout.cargo.x-15} y={layout.cargo.y-18} width="30" height="32" fill="#aa7e44" stroke="#ebc789"/>
+   {derelictHaul&&!course.cargoDelivered&&course.cargoKg===0&&
+     <g data-derelict-hauled-v23 transform={`translate(${layout.cargo.x} ${layout.cargo.y})`}
+       role="img" aria-label="Carcasse entière de transport ordinaire sans propriétaire reconnu">
+       <ellipse rx="65" ry="36" fill="#121310" opacity=".8"/>
+       <path d="M-58 6 L-36 -18 L29 -25 L59 -11 L48 15 L-42 21 Z"
+         fill="#424946" stroke="#C1A16D" strokeWidth="4"/>
+       <path d="M-35 -13 L-10 -25 L34 -17 M-24 13 L23 14 M-4 -21 L12 -8"
+         stroke="#8D9290" strokeWidth="5" fill="none" strokeLinecap="round"/>
+       <circle cx="-43" cy="18" r="13" fill="#222D2D" stroke="#92876A" strokeWidth="4"/>
+       <circle cx="40" cy="16" r="13" fill="#222D2D" stroke="#92876A" strokeWidth="4"/>
+       <text y="-44" fontSize="12" fill="#E0C89E" textAnchor="middle">CARCASSE · 150 KG</text>
+     </g>}
+   {!course.cargoDelivered&&course.cargoKg===0&&!wreck&&!derelictHaul&&<rect data-mobility-loading-bay x={layout.cargo.x-15} y={layout.cargo.y-18} width="30" height="32" fill="#aa7e44" stroke="#ebc789"/>
    {npcs.map(n=><g key={n.id} data-mobility-npc={n.state} transform={`translate(${n.x} ${n.y})`}><circle r="34" fill="none" stroke={n.state==='yielding'?'#e9bc73':'#537777'}/><image href={mobilityDefinition(n.modelId)?.previewPath??''} x="-48" y="-36" width="96" height="64"/><text y="-39" textAnchor="middle" fill="#c9dbdb" fontSize="12">{n.state==='yielding'?'CÈDE LE PASSAGE':'CONVOI'}</text></g>)}
    <g transform={`translate(${course.x} ${course.y})`}><ellipse cy="12" rx="37" ry="14" fill="#000" opacity=".5"/>
     {Math.abs(course.speed)>20&&<path d={`M${-Math.cos(course.heading)*35} ${-Math.sin(course.heading)*35} l${-Math.cos(course.heading)*Math.min(55,Math.abs(course.speed)/2)} ${-Math.sin(course.heading)*Math.min(55,Math.abs(course.speed)/2)}`} stroke="#caa66c" strokeWidth="7" opacity=".35"/>}
@@ -172,10 +185,15 @@ export default function MobilityDrivingYard(props:Props){
         strokeLinecap="round" opacity=".9"/>}
     </g>}
     <path d="M26 0 L42 0 M34 -6 L42 0 L34 6" fill="none" stroke="#b7ecdc" strokeWidth="3" transform={`rotate(${course.heading*180/Math.PI})`}/>
-    {course.cargoKg>0&&<rect x="-8" y="18" width="16" height="12" fill="#c19859"/>}
+    {course.cargoKg>0&&(derelictHaul?<g data-derelict-transported-v23>
+       <rect x="-35" y="-25" width="70" height="20" rx="8" fill="#65706C"
+         stroke="#CBAB78" strokeWidth="3"/>
+       <path d="M-30 -25 L-16 -5 M30 -25 L16 -5" fill="none"
+         stroke="#DBB879" strokeWidth="3"/>
+     </g>:<rect x="-8" y="18" width="16" height="12" fill="#c19859"/>)} 
    </g>
   </svg>
-  <p className={styles.hint}>{wreck?'Ravin des épaves : suis les deux premières balises, immobilise ta moto près du vieux blindage, récupère les 25 kg, passe la troisième balise puis ramène le chargement au sas à l’arrêt. Seul un trajet réussi crée un reçu, à reforger ensuite aux Forges.':delivery?'Prends les deux premières balises à l’ouest. Charge la caisse à l’arrêt au quai nord-ouest, valide la balise est puis décharge au sas. Remise la moto pour faire consigner la livraison.':dunes?'Sur les plaques dures, le Skimmer ralentit. Sur le sable, garde le cap malgré le vent. Charge à la deuxième balise, monte à la troisième, puis rapporte la caisse au sas.':convoy?'Charge le coffre de 75 kg à l’arrêt après la deuxième balise. Franchis la troisième, rapporte le coffre au sas puis remise le porteur.':'Passe les balises dans l’ordre. À la deuxième, freine et charge la caisse. Rapporte-la au sas, à l’arrêt.'} Les convois circulent sur leur voie logistique.</p>
+  <p className={styles.hint}>{derelictHaul?'Ravin des Anciens : conduis ton porteur personnel au deuxième point de repère, attache la carcasse complète de 150 kg à l’arrêt, franchis le troisième point et reviens au sas pour décharger et remiser. Le maître des Forges doit encore l’examiner et la réimmatriculer contre des Marques.':wreck?'Ravin des épaves : suis les deux premières balises, immobilise ta moto près du vieux blindage, récupère les 25 kg, passe la troisième balise puis ramène le chargement au sas à l’arrêt. Seul un trajet réussi crée un reçu, à reforger ensuite aux Forges.':delivery?'Prends les deux premières balises à l’ouest. Charge la caisse à l’arrêt au quai nord-ouest, valide la balise est puis décharge au sas. Remise la moto pour faire consigner la livraison.':dunes?'Sur les plaques dures, le Skimmer ralentit. Sur le sable, garde le cap malgré le vent. Charge à la deuxième balise, monte à la troisième, puis rapporte la caisse au sas.':convoy?'Charge le coffre de 75 kg à l’arrêt après la deuxième balise. Franchis la troisième, rapporte le coffre au sas puis remise le porteur.':'Passe les balises dans l’ordre. À la deuxième, freine et charge la caisse. Rapporte-la au sas, à l’arrêt.'} Les convois circulent sur leur voie logistique.</p>
   <div className={styles.actions}><button onClick={paused?resume:pause} disabled={props.suspended||controller.blocked}>{paused?'Reprendre la conduite':'Pause et enregistrer'}</button>
    <button onClick={()=>finish('return')} disabled={props.suspended||!parkedAtDepot(course)||controller.blocked}>Remiser au garage</button>
    <button onClick={()=>{pause();setRecovery(true);}} disabled={props.suspended||controller.blocked}>Retour de sécurité</button>
