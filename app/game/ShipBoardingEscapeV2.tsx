@@ -5,6 +5,7 @@ import type { HunterAppearance, Loadout } from "./types";
 import type { GameSfxId } from "./sound";
 import type { WorldBlueprint } from "./systems/worldBlueprints";
 import { expeditionMember, expeditionMemberAppearance, expeditionMemberLoadout } from "./systems/planetInsertion";
+import { BOARDING_CAPTIVE_DEFINITIONS_V10 } from "./systems/shipBoardingCaptivesV10";
 import ShipHullImage from "./ShipHullImage";
 import { shipForId, shipProfileAssetPath, type ShipId } from "./shipCatalogue";
 const HunterRigPreview = lazy(() => import("./HunterRigPreview"));
@@ -53,6 +54,7 @@ export default function ShipBoardingEscapeV2({
   const lastCheckpointAt = useRef(0);
   const [checkpointError, setCheckpointError] = useState(false);
   const [confirmLeaveCrewV6, setConfirmLeaveCrewV6] = useState(false);
+  const [confirmLeaveCaptivesV10,setConfirmLeaveCaptivesV10]=useState(false);
   useEffect(() => { activeState.current = state; }, [state]);
   const disarmReported = useRef(false);
   useEffect(() => {
@@ -146,6 +148,8 @@ export default function ShipBoardingEscapeV2({
         disarm: held("KeyR") || held("disarm") || !!pad?.buttons[3]?.pressed,
         recallCrew: held("KeyV") || held("recallCrew") || !!pad?.buttons[12]?.pressed,
         carryCrew: held("KeyG") || held("carryCrew") || !!pad?.buttons[1]?.pressed,
+        releaseCaptive:held("KeyT")||held("releaseCaptive"),
+        carryCaptive:held("KeyH")||held("carryCaptive"),
         jump: held("KeyZ") || held("KeyW") || held("jump") || !!pad?.buttons[5]?.pressed,
         climbUp: held("ArrowUp") || held("climbUp") || !!pad?.buttons[12]?.pressed,
         climbDown: held("ArrowDown") || held("climbDown") || !!pad?.buttons[13]?.pressed,
@@ -219,6 +223,8 @@ export default function ShipBoardingEscapeV2({
       (state.returnBodyV7.y + state.returnBodyV7.height)) : 0;
   const unaccountedCrewV6 = state.crewV6?.filter(member =>
     member.status !== "embarked" && member.status !== "left-behind") ?? [];
+  const unaccountedCaptivesV10=state.captivesV10?.filter(actor=>
+    actor.status!=="embarked"&&actor.status!=="left-behind"&&actor.status!=="dead")??[];
   const sabotage = state.mission === "sabotage";
   const pending = nextBoardingEscapeHazardV2(state);
   const breach = state.sabotageArmed || state.reactorDisarmedV5
@@ -340,6 +346,42 @@ export default function ShipBoardingEscapeV2({
             setConfirmLeaveCrewV6(false);
           }}>Confirmer le départ sans eux</button>
           <button type="button" onClick={() => setConfirmLeaveCrewV6(false)}>Annuler</button>
+        </div>}
+    </div>}
+    {state.captivesV10?.length && !state.hatchSealed && <div className={styles.escapeDocking}
+      data-boarding-captives-v10 role="group" aria-label="Secours des captifs">
+      <strong>Vie à bord · {state.captivesV10.filter(a=>a.status==="embarked").length}
+        /{state.captivesV10.length} captif(s) évacué(s)</strong>
+      {state.captivesV10.map(actor=><span key={actor.id} data-captive-status={actor.status}>
+        {BOARDING_CAPTIVE_DEFINITIONS_V10.find(d=>d.id===actor.id)?.name??"Captif"}
+        · {actor.status==="restrained"?"toujours entravé":
+          actor.status==="freed"?"libéré, en route":
+          actor.status==="carried"?"transporté":
+          actor.status==="downed"?"inconscient":
+          actor.status==="embarked"?"embarqué":
+          actor.status==="left-behind"?"laissé à bord":"décédé"}
+        · Santé {Math.round(actor.health)}/{actor.maxHealth}
+        · {Math.round(Math.max(0,state.distance-actor.body.x-actor.body.width/2))} unités du sas
+      </span>)}
+      {unaccountedCaptivesV10.length>0&&<span>Un captif présent dans la coque
+        doit être physiquement évacué ou explicitement abandonné pour sceller le sas.</span>}
+      {atDockingHatch&&unaccountedCaptivesV10.length>0&&!confirmLeaveCaptivesV10&&
+        <button type="button" className={styles.escapeCrewLeaveButton} disabled={paused}
+          onClick={()=>setConfirmLeaveCaptivesV10(true)}>
+          Décider du départ sans les captifs restants
+        </button>}
+      {atDockingHatch&&unaccountedCaptivesV10.length>0&&confirmLeaveCaptivesV10&&
+        <div className={styles.escapeCancellation}>
+          <strong>Confirmer l'abandon de {unaccountedCaptivesV10.length} captif(s) ?</strong>
+          <span>Leurs vies ne seront pas créditées comme sauvées. En cas de
+            destruction du bâtiment, leur destin ne sera pas inventé.</span>
+          <button type="button" disabled={paused} onClick={()=>{
+            pressed.current.clear();touch.current.clear();
+            const next=stepBoardingEscapeV2(activeState.current,{leaveCaptives:true},.08);
+            if(next===activeState.current||!checkpoint(next))return;
+            activeState.current=next;setState(next);setConfirmLeaveCaptivesV10(false);
+          }}>Confirmer le départ sans eux</button>
+          <button type="button" onClick={()=>setConfirmLeaveCaptivesV10(false)}>Annuler</button>
         </div>}
     </div>}
     {escapingInShip && <div className={styles.escapeDocking} data-boarding-escape-thrust>
@@ -465,6 +507,15 @@ export default function ShipBoardingEscapeV2({
               label={expeditionMember(member.id)?.name ?? "Acolyte Yautja"} />
           </Suspense>
         </div>)}
+      {state.captivesV10?.filter(a=>a.status!=="embarked"&&a.status!=="left-behind"&&
+          Math.abs(a.body.x+a.body.width/2-state.progress)<630).map(a=>
+        <div key={a.id} className={styles.escapeCaptiveRigV10}
+          data-captive-actor={a.id} data-captive-status={a.status}
+          style={{left:screenX(a.body.x+a.body.width/2),
+            bottom:40+(state.returnWorldV7?
+              state.returnWorldV7.floorY-a.body.y-a.body.height:0)*PIXELS_PER_WORLD_UNIT}}>
+          <span aria-hidden="true">♟</span>
+        </div>)}
       {state.contacts.filter(enemy =>
         Math.abs(enemy.at - state.progress) < 630).map(enemy =>
         <div className={styles.escapeStageContact} key={enemy.id}
@@ -568,6 +619,10 @@ export default function ShipBoardingEscapeV2({
         <button type="button" {...hold("jump")}>Sauter · Z / W / RB</button>
         <button type="button" {...hold("climbUp")}>Monter · ↑ / Haut</button>
         <button type="button" {...hold("climbDown")}>Descendre · ↓ / Bas</button>
+      </>}
+      {unaccountedCaptivesV10.length>0&&!state.hatchSealed&&<>
+        <button type="button" {...hold("releaseCaptive")}>Libérer des entraves · T</button>
+        <button type="button" {...hold("carryCaptive")}>Porter un captif blessé · H</button>
       </>}
       {unaccountedCrewV6.length > 0 && !state.hatchSealed && <>
         <button type="button" {...hold("recallCrew")}>Ordonner suivre · V / Haut</button>
