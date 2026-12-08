@@ -1,3 +1,4 @@
+import { ADDITIONAL_HERO_LEGACY_DIALOGUES_V20 } from './additionalCanonicalHeroesV20';
 import type { SaveGame } from "../types";
 import { galacticChronologyV1, HISTORICAL_FILM_FATES_V1 } from "./galacticChronologyV1";
 import { inspectCompanionResidence } from "./companionResidence";
@@ -44,7 +45,8 @@ export const HISTORICAL_LEGACY_DIALOGUES_V1 = [
     "introNoWitness": "Les circonstances des Trois Ombres sont connues du film, mais aucun adieu personnel n'a été consigné par ce joueur.",
     "motive": "Cha'Ruun souhaite former sa propre garde et ne pas devenir un double de Chopper.",
     "dialogue": "Je surveillerai le flanc qui nous appartient aujourd'hui, pas celui d'une image passée."
-  }
+  },
+  ...ADDITIONAL_HERO_LEGACY_DIALOGUES_V20,
 ] as const;
 export type HistoricalLegacySuccessorV1=typeof HISTORICAL_LEGACY_DIALOGUES_V1[number]["id"];
 export const historicalLegacyScriptV1=(id:unknown)=>
