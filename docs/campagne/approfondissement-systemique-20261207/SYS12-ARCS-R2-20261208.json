@@ -1,0 +1,1432 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-12",
+  "status": "design-only-not-implemented",
+  "sourceDocument": "SYS12-ARCS-CONSEQUENCES-R2-20261208.md",
+  "arcs": [
+    {
+      "id": "SYS12-ARC-01",
+      "title": "La poursuite laissée ouverte",
+      "provenance": "original-game-design",
+      "entryConditions": [
+        "Accès de campagne autorisé à pillar-jungle.",
+        "Accroche réellement rencontrée ; aucune reprise automatique d’une mission historique.",
+        "Version de l’arc acceptée et propriétaire de campagne reconnu."
+      ],
+      "entryStageId": "SYS12-ARC-01-S1",
+      "stages": [
+        {
+          "id": "SYS12-ARC-01-S1",
+          "title": "Le masque sous la racine",
+          "playerAction": "Atteindre le biomask et décider de le prélever ou de conserver seulement sa localisation si l’accès est dangereux.",
+          "requiredEvidence": [
+            "Découverte physique dans la bonne instance de pillar-jungle.",
+            "État du support et du masque observé ; le sort du porteur reste distinct."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Le masque est accessible, prélevé et reçu dans un conteneur du joueur.",
+              "nextStageId": "SYS12-ARC-01-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver l’ID du masque et sa provenance.",
+                "Inscrire la possession physique sans attribuer un trophée ni une propriété définitive."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Le masque a été observé mais demeure inaccessible ; des traces externes et des repères réellement vus sur place ouvrent une piste indépendante de son contenu.",
+              "nextStageId": "SYS12-ARC-01-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver seulement emplacement, traces externes et observations qualifiées.",
+                "Marquer le masque non transporté et la mémoire non acquise ; aucune dernière image n’est supposée connue."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "La destruction matérielle du masque est observée avant prélèvement, mais des traces du même événement restent accessibles.",
+              "nextStageId": "SYS12-ARC-01-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver destruction et fragments effectivement observés.",
+                "Ouvrir la piste de terrain sans fabriquer un enregistrement lisible."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-01-S1",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-01-S1 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-01-S2",
+          "title": "Ce que l’image ne montre pas",
+          "playerAction": "Lire le contenu disponible ou utiliser les traces du lieu, puis rejoindre un repère de la poursuite.",
+          "requiredEvidence": [
+            "Provenance du fragment effectivement lu ou observations de terrain qualifiées.",
+            "Repère rejoint en personne, ou impossibilité d’accès constatée pendant cette sortie ; aucun simple clic de journal."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "La mémoire lisible et le repère actuel concordent sur le trajet ; les limites de l’image sont conservées.",
+              "nextStageId": "SYS12-ARC-01-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Confirmer la route observée.",
+                "Ne pas inférer l’identité d’un acteur hors champ."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "La mémoire est coupée ou absente, mais les traces actuelles désignent une zone de recherche atteignable.",
+              "nextStageId": "SYS12-ARC-01-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Ouvrir une poursuite incertaine avec un objectif de reconnaissance.",
+                "Ne pas marquer l’ancien porteur mort ni la proie identifiée."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Les observations actuelles démontrent une piste erronée et aucune route accessible ne permet de la poursuivre.",
+              "nextStageId": "SYS12-ARC-01-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Clore la poursuite locale comme non résolue.",
+                "Préparer le retour des seules informations et possessions réellement acquises."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-01-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-01-S2 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-01-S3",
+          "title": "La proie et le survivant",
+          "playerAction": "Suivre la menace réelle, choisir la poursuite ou protéger le chasseur blessé réellement présent, puis résoudre l’engagement.",
+          "requiredEvidence": [
+            "Rapport de la scène de chasse avec IDs des acteurs présents.",
+            "État réellement observé du blessé et de la proie après les actions, ou absence explicitement non résolue."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Le blessé est protégé et la menace de l’engagement est effectivement réglée.",
+              "nextStageId": "SYS12-ARC-01-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver le secours et le résultat de combat séparément.",
+                "Un trophée éventuel attend les conditions SYS-01 et son transport."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Le blessé est protégé mais la proie fuit, ou la menace est réglée sans pouvoir extraire encore le blessé.",
+              "nextStageId": "SYS12-ARC-01-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver chaque résultat acquis et la localisation du membre non évacué.",
+                "Ouvrir le retour prioritaire ; aucune réussite totale de chasse."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Le secours échoue selon les faits simulés ou la menace impose une fuite.",
+              "nextStageId": "SYS12-ARC-01-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver l’état vital réellement observé ; disparu ne devient pas mort par défaut.",
+                "Orienter l’étape suivante vers un retour sous contrainte, sans recréer le blessé."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-01-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-01-S3 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-01-S4",
+          "title": "Rouvrir le retour",
+          "playerAction": "Dégager la voie réellement obstruée ou gagner le détour SYS-03 ; réévaluer la charge et les personnes présentes.",
+          "requiredEvidence": [
+            "État de la route et appuis relevés dans la version de terrain courante.",
+            "Disponibilité réelle des outils et du groupe."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Une voie est praticable pour toutes les personnes et charges effectivement retenues.",
+              "nextStageId": "SYS12-ARC-01-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Référencer la voie confirmée et les acteurs prêts à sortir.",
+                "Débiter seulement le matériel réellement utilisé par son propriétaire."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Un détour permet au groupe de rentrer mais une charge doit rester dans un dépôt identifié.",
+              "nextStageId": "SYS12-ARC-01-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Enregistrer charge laissée et emplacement ; ne pas la compter dans le cargo.",
+                "Conserver le retour partiel accessible."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Aucune voie de mission n’est encore praticable ; un repli vers le refuge prévu reste possible.",
+              "nextStageId": "SYS12-ARC-01-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Transmettre au propriétaire de terrain un retour vers le refuge, pas une téléportation au hub.",
+                "Maintenir secours et transport en attente jusqu’à leur résolution réelle."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-01-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-01-S4 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-01-S5",
+          "title": "Rapporter les deux histoires",
+          "playerAction": "Parcourir la sortie, ramener les acteurs réellement présents et présenter le masque ou le rapport au dépositaire autorisé.",
+          "requiredEvidence": [
+            "Arrivée physique confirmée ou constat qualifié d’impossibilité de retour.",
+            "Manifeste reçu par le destinataire, ou preuve de non-réception."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Le retour et la réception du masque et des personnes attendues sont confirmés.",
+              "nextStageId": "SYS12-ARC-01-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Consigner le transfert unique et les survivants reçus.",
+                "Autoriser l’examen des seules données effectivement transmises."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Le retour est réel, mais seul un rapport, une partie du matériel ou des personnes attendues a été reçu.",
+              "nextStageId": "SYS12-ARC-01-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver la remise partielle et les absences exactes.",
+                "Laisser les objets abandonnés dans leur propriétaire terrain."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Le retour s’est réglé en perte ou aucune remise n’est possible ; le constat atteint physiquement une autorité recevable, au refuge si elle y est réellement présente.",
+              "nextStageId": "SYS12-ARC-01-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Consigner l’échec de remise sans détruire une possession encore récupérable.",
+                "Aucune prime de livraison autorisée.",
+                "Sans autorité atteinte ni retour réglé, rester suspendu ; aucune réception à distance n’est fabriquée."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-01-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-01-S5 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-01-S6",
+          "title": "Une place pour la mémoire",
+          "playerAction": "Faire reconnaître les faits remis et choisir explicitement ce qui peut être partagé.",
+          "requiredEvidence": [
+            "Reçus de retour et de réception, ou déclaration d’échec recevable.",
+            "Destinataire réel et choix de partage explicitement consignés."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Les obligations principales sont prouvées et les objets/personnes exigés ont été effectivement reçus.",
+              "nextStageId": null,
+              "terminalOutcome": "completed-full",
+              "effects": [
+                "Régler une seule fois les parts dues à cette instance d’arc.",
+                "Référencer les trophées éventuels déjà qualifiés par SYS-01 sans les attribuer de nouveau.",
+                "Préparer les conséquences conditionnelles, distinctes de la récompense."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Un secours, une information ou une restitution partielle est reconnu, sans satisfaire toutes les obligations principales.",
+              "nextStageId": null,
+              "terminalOutcome": "completed-partial",
+              "effects": [
+                "Régler uniquement les parts explicitement dues aux faits reconnus.",
+                "Conserver les objectifs manquants, pertes et incertitudes dans le récit final."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Aucune obligation acceptée n’est satisfaite et aucun résultat partiel recevable n’est reconnu ; le constat d’impossibilité est qualifié.",
+              "nextStageId": null,
+              "terminalOutcome": "closed-unresolved",
+              "effects": [
+                "Clore sans prime principale ; préserver les faits déjà établis.",
+                "Ne pas effacer l’histoire d’un secours ou d’une perte confirmés ; une preuve recevable de secours doit être traitée par la branche partielle."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-01-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-01-S6 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        }
+      ],
+      "delayedConsequences": [
+        {
+          "id": "SYS12-ARC-01-DC1",
+          "trigger": "Premier retour régional confirmé après règlement de l’arc.",
+          "conditions": [
+            "Un chasseur secouru a réellement été reçu vivant.",
+            "Ce même acteur est disponible et présent.",
+            "Le partage du récit est autorisé."
+          ],
+          "effects": [
+            "Proposer une réaction de ce survivant à son poste réel.",
+            "Aucun nouveau recrutement, soin ou gain de mission."
+          ],
+          "cancellationCondition": "Mort confirmée de cet acteur ou révocation du partage ; une indisponibilité temporaire reporte la rencontre."
+        },
+        {
+          "id": "SYS12-ARC-01-DC2",
+          "trigger": "Prochaine observation qualifiée de la voie utilisée au retour.",
+          "conditions": [
+            "Une voie a été confirmée pendant l’arc.",
+            "La nouvelle observation concerne le même site et sa version courante."
+          ],
+          "effects": [
+            "Mettre à jour le commentaire de route selon son état présent.",
+            "Conserver la réparation historique même si la voie a changé depuis."
+          ],
+          "cancellationCondition": "Le site est définitivement retiré de cette continuité ; conserver alors l’annotation historique sans annoncer de route sûre."
+        }
+      ]
+    },
+    {
+      "id": "SYS12-ARC-02",
+      "title": "La voie des deux charges",
+      "provenance": "original-game-design",
+      "entryConditions": [
+        "Accès autorisé à thermal-caves.",
+        "Responsable et demande réellement rencontrés.",
+        "L’arc ne remplace aucun contrat V68 ni dossier de loyauté."
+      ],
+      "entryStageId": "SYS12-ARC-02-S1",
+      "stages": [
+        {
+          "id": "SYS12-ARC-02-S1",
+          "title": "Une commande limitée",
+          "playerAction": "Accepter une obligation de passage et de transport avec le responsable effectivement présent.",
+          "requiredEvidence": [
+            "Commande locale proposée avec son périmètre et destinataire identifié, ou retrait confirmé avant acceptation.",
+            "Liste des charges et conditions de réussite présentée avant accord."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Le joueur accepte passage et transport, avec moyens réels disponibles.",
+              "nextStageId": "SYS12-ARC-02-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Enregistrer périmètre, charge et bénéficiaires.",
+                "Ne pas accorder la propriété des galeries."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Le responsable autorise explicitement une reconnaissance préalable faute de moyens de transport suffisants.",
+              "nextStageId": "SYS12-ARC-02-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Accepter seulement la reconnaissance, sans promettre de livraison.",
+                "Rendre les autres obligations conditionnelles à un accord ultérieur."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Le mandat est retiré ou refusé avant tout départ.",
+              "nextStageId": null,
+              "terminalOutcome": "declined-before-departure",
+              "effects": [
+                "Ne créer aucune dépense, pénalité ou succès de terrain."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-02-S1",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-02-S1 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-02-S2",
+          "title": "Les appuis chauds",
+          "playerAction": "Comparer les voies candidates en parcourant celles accessibles, observer les cycles de vapeur puis confirmer le périmètre réellement autorisé.",
+          "requiredEvidence": [
+            "Relevé de route SYS-03 relié à cette sortie, avec inconnues conservées.",
+            "Mandat actuel et moyens réellement présents ; le transport exige un porteur et un chargement identifiés."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Au moins une route est confirmée pour le transport ; le mandat de transport est accepté, au besoin par avenant réel à la reconnaissance, et porteur et chargement sont physiquement présents.",
+              "nextStageId": "SYS12-ARC-02-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Choisir la route confirmée pour le mode autorisé.",
+                "Conserver les autres voies inconnues si elles n’ont pas été parcourues ; aucune sûreté générale des galeries."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Une reconnaissance utile est confirmée, mais aucun mandat de transport ni de travaux avec moyens présents n’a été accepté ; une voie de retour réelle reste praticable.",
+              "nextStageId": "SYS12-ARC-02-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Préparer seulement le retour du groupe et de son relevé.",
+                "Ne créer ni porteur, ni chargement, ni engagement de livraison ; le rapport de reconnaissance peut régler la seule obligation acceptée."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Le mandat de travaux est accepté mais aucune route ne convient au transport ; un détour piéton autorisé reste disponible pour examiner la réparation.",
+              "nextStageId": "SYS12-ARC-02-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Passer à l’étude d’une réparation ou d’un détour.",
+                "Aucun transport n’est déclaré arrivé."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-02-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-02-S2 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-02-S3",
+          "title": "Tenir ou poursuivre",
+          "playerAction": "Protéger le porteur et sa charge ou poursuivre la bête qui menace le passage.",
+          "requiredEvidence": [
+            "Résultat réel de combat et présence constatée du porteur rencontré ; il n’est pas créé par la simple acceptation d’une reconnaissance.",
+            "Intégrité de la pièce et localisation du chargement."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "La menace immédiate est réglée et porteur et charge sont sauvegardés.",
+              "nextStageId": "SYS12-ARC-02-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver les faits de combat et le même chargement."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Le groupe est protégé mais la bête fuit, ou la pièce est endommagée avec une récupération encore possible.",
+              "nextStageId": "SYS12-ARC-02-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Distinguer sécurité actuelle du groupe et état de l’objectif technique.",
+                "Ouvrir le travail correctif correspondant au dommage réel."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Le transport est perdu ou la pièce est détruite selon la scène.",
+              "nextStageId": "SYS12-ARC-02-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver la perte ; aucune caisse de remplacement automatique.",
+                "Examiner uniquement les solutions autorisées restant physiquement possibles."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-02-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-02-S3 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-02-S4",
+          "title": "La pièce manquante",
+          "playerAction": "Monter la pièce possédée, récupérer une pièce encore localisée ou ouvrir un détour explicitement autorisé.",
+          "requiredEvidence": [
+            "Inventaire et localisation des pièces ou détours réellement examinés, y compris absence confirmée de solution.",
+            "État de l’autorisation ; si des travaux ont eu lieu, consommations et effets reçus par leurs propriétaires."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "L’installation ou le détour remplit les conditions techniques exigées pour la charge prévue ; un mandat réel autorise ces travaux et le transport, y compris après une reconnaissance initiale limitée.",
+              "nextStageId": "SYS12-ARC-02-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Référencer la preuve de travaux et la route vérifiée.",
+                "Aucun effacement du coût ou du dommage initial."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Une solution limitée permet seulement le passage des personnes ou d’une partie de la charge, dans le périmètre effectivement accepté.",
+              "nextStageId": "SYS12-ARC-02-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Réduire le périmètre du résultat, avec accord explicite si nécessaire.",
+                "Conserver les charges restantes à leur emplacement."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Aucun moyen correctif autorisé n’existe encore ; les personnes doivent se retirer.",
+              "nextStageId": "SYS12-ARC-02-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver le passage non réparé.",
+                "Préparer un retour d’échec sans matériau inventé."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-02-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-02-S4 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-02-S5",
+          "title": "Le passage sous charge",
+          "playerAction": "Conduire le transport réel ou le groupe survivant jusqu’au destinataire prévu.",
+          "requiredEvidence": [
+            "Trajet de retour joué avec le groupe réel et, seulement s’il a été accepté, son chargement présent ; ou arrêt de transport qualifié pendant cette sortie.",
+            "Réception ou constat de perte qualifié."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Un transport de charge était effectivement accepté, et cette charge ainsi que les personnes prévues sont reçues.",
+              "nextStageId": "SYS12-ARC-02-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Clore le transfert matériel unique.",
+                "Conserver la preuve du passage sous charge."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Le groupe avec son relevé, ou une partie seulement du chargement accepté, arrive réellement ; aucune livraison complète de charge n’est revendiquée.",
+              "nextStageId": "SYS12-ARC-02-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Identifier exactement ce qui est reçu et ce qui manque.",
+                "Ne pas convertir un retour piéton en essai réussi de véhicule."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "L’acheminement échoue et le rapport de perte est recevable.",
+              "nextStageId": "SYS12-ARC-02-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver l’absence de livraison et les états vitaux réellement établis."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-02-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-02-S5 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-02-S6",
+          "title": "Un accord à sa mesure",
+          "playerAction": "Présenter la route, les travaux et le transport réels au responsable autorisé.",
+          "requiredEvidence": [
+            "Obligation initiale et éventuels avenants acceptés.",
+            "Rapport de réception ou d’échec."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Toutes les obligations acceptées ont des preuves recevables.",
+              "nextStageId": null,
+              "terminalOutcome": "completed-full",
+              "effects": [
+                "Régler les parts dues une seule fois.",
+                "Préparer une demande limitée à SYS-05 ; aucun droit territorial automatique.",
+                "Si seule une reconnaissance a été acceptée, ne régler que cette obligation ; aucune livraison ni réparation ne découle de ce seul accord."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Des obligations distinctes sont réalisées mais le transport ou le passage reste incomplet.",
+              "nextStageId": null,
+              "terminalOutcome": "completed-partial",
+              "effects": [
+                "Régler seulement les parts reconnues.",
+                "Laisser les contraintes d’accès et réparations manquantes visibles."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Aucune obligation acceptée n’est satisfaite.",
+              "nextStageId": null,
+              "terminalOutcome": "closed-route-unrestored",
+              "effects": [
+                "Clore l’arc en échec sans effacer secours, pertes ou dépenses réels."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-02-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-02-S6 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        }
+      ],
+      "delayedConsequences": [
+        {
+          "id": "SYS12-ARC-02-DC1",
+          "trigger": "Prochain cycle territorial effectivement confirmé par son propriétaire.",
+          "conditions": [
+            "Une route sous charge a été prouvée.",
+            "SYS-05 reçoit la demande limitée de l’arc et accepte de l’examiner."
+          ],
+          "effects": [
+            "Présenter un accord de passage à accepter séparément.",
+            "Conserver stock, occupation et droits sous leur propriétaire."
+          ],
+          "cancellationCondition": "Nouvelle obstruction établie ou retrait du mandat avant accord ; aucune réécriture du succès historique."
+        },
+        {
+          "id": "SYS12-ARC-02-DC2",
+          "trigger": "Prochaine visite réelle au poste du porteur reçu.",
+          "conditions": [
+            "Le porteur concerné a été reçu vivant.",
+            "Il est présent et connaît le choix réellement joué."
+          ],
+          "effects": [
+            "Émettre une réplique selon protection, poursuite ou retour sans charge.",
+            "Ne pas augmenter automatiquement loyauté ou rang."
+          ],
+          "cancellationCondition": "Mort confirmée du porteur ou absence définitive de ce poste dans la continuité."
+        }
+      ]
+    },
+    {
+      "id": "SYS12-ARC-03",
+      "title": "Le masque porté par un autre",
+      "provenance": "original-game-design",
+      "entryConditions": [
+        "Accès autorisé à first-city-ruins.",
+        "Fragment ou accroche réellement rencontré.",
+        "Aucune identité canonique ni culpabilité n’est ajoutée par ce catalogue original."
+      ],
+      "entryStageId": "SYS12-ARC-03-S1",
+      "stages": [
+        {
+          "id": "SYS12-ARC-03-S1",
+          "title": "L’image empruntée",
+          "playerAction": "Récupérer ou examiner le fragment lié à un masque disparu dans les ruines.",
+          "requiredEvidence": [
+            "Fragment ou observation réellement obtenu à first-city-ruins.",
+            "Origine et limites du contenu identifiées."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Le fragment est lisible et sa provenance est conservée.",
+              "nextStageId": "SYS12-ARC-03-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver l’image sans conclure à l’identité de son porteur."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Le fragment est incomplet, mais donne un repère de terrain exploitable.",
+              "nextStageId": "SYS12-ARC-03-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver les lacunes et le repère seulement."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Le fragment est inutilisable et aucune piste actuelle qualifiée n’en découle.",
+              "nextStageId": null,
+              "terminalOutcome": "closed-no-current-trail",
+              "effects": [
+                "Conserver la découverte sans accuser un acteur ni attribuer de gain de chasse."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-03-S1",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-03-S1 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-03-S2",
+          "title": "La piste actuelle",
+          "playerAction": "Rejoindre les traces fraîches par le relief et observer la menace présente.",
+          "requiredEvidence": [
+            "Localisation physique dans la sortie courante.",
+            "Au moins une observation actuelle indépendante du simple nom du masque."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "La piste conduit à un acteur réellement observé et à une menace actuelle établie.",
+              "nextStageId": "SYS12-ARC-03-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Autoriser l’objectif de terrain correspondant à la menace réelle.",
+                "L’identité enregistrée reste limitée à ce qui est prouvé."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "La piste conduit à une zone, mais le porteur actuel n’est pas encore identifiable.",
+              "nextStageId": "SYS12-ARC-03-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Continuer en reconnaissance avec engagement conditionné à la menace observée."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Une observation actuelle contredit l’attribution initiale.",
+              "nextStageId": "SYS12-ARC-03-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver la contradiction sans effacer l’ancienne affirmation.",
+                "Ouvrir restitution ou correction de preuve, pas un kill compensatoire."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-03-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-03-S2 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-03-S3",
+          "title": "L’affrontement",
+          "playerAction": "Résoudre la menace réellement présente ; respecter une reddition observée et ne compter une capture qu’après son transport.",
+          "requiredEvidence": [
+            "Événements réels de combat, fuite, reddition ou absence de menace.",
+            "État observé de la cible, du masque et des témoins."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "La menace est réglée par une action admissible et les faits nécessaires sont conservés.",
+              "nextStageId": "SYS12-ARC-03-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver l’issue du combat distincte de la culpabilité.",
+                "La propriété du masque reste à décider chez son propriétaire."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "La cible fuit, se rend sans transport disponible ou n’offre pas de menace autorisant l’attaque.",
+              "nextStageId": "SYS12-ARC-03-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver localisation, reddition ou retrait constatés.",
+                "Ne pas déclarer une capture ni un trophée."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "L’engagement échoue ou une preuve est détruite selon la scène.",
+              "nextStageId": "SYS12-ARC-03-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver perte et responsabilité observée.",
+                "Aucune cible de remplacement n’est générée pour refaire la même histoire."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-03-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-03-S3 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-03-S4",
+          "title": "Ce qui peut être réparé",
+          "playerAction": "Retrouver l’objet encore localisé, restituer une pièce prise à tort ou préparer la contradiction d’une accusation.",
+          "requiredEvidence": [
+            "Localisation actuelle, perte confirmée ou localisation encore inconnue de l’objet ; autorité recevable identifiée.",
+            "Faits justifiant la restitution, la correction précise ou leur impossibilité constatée."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "L’objet est récupéré ou restitué correctement et les éléments de correction sont disponibles.",
+              "nextStageId": "SYS12-ARC-03-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver les transferts matériels réels.",
+                "Adresser au besoin une demande précise à SYS-06, sans réviser soi-même le verdict."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Seuls un fragment ou une contradiction documentée restent disponibles.",
+              "nextStageId": "SYS12-ARC-03-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Limiter le dossier à ces éléments.",
+                "Ne pas restaurer l’objet détruit ni convertir le doute en acquittement global."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Aucun correctif matériel n’est encore possible.",
+              "nextStageId": "SYS12-ARC-03-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver la perte et préparer un rapport d’impossibilité.",
+                "Aucune réparation automatique par simple dialogue."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-03-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-03-S4 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-03-S5",
+          "title": "Le retour des témoins",
+          "playerAction": "Ramener physiquement les personnes et pièces présentes à l’autorité recevable.",
+          "requiredEvidence": [
+            "Manifeste des personnes/objets réellement transférés.",
+            "Destinataire et lieu de réception vérifiés."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Toutes les personnes et pièces annoncées ont été reçues.",
+              "nextStageId": "SYS12-ARC-03-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver les reçus de transport et de remise."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Des preuves sont reçues, mais un témoin ou l’objet manque.",
+              "nextStageId": "SYS12-ARC-03-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Distinguer trace reçue, témoin absent et objet non remis.",
+                "Un enregistrement autorisé peut être consulté sans produire une personne vivante."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Aucune remise matérielle n’aboutit, mais le constat atteint une autorité réellement présente et habilitée à le recevoir.",
+              "nextStageId": "SYS12-ARC-03-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Déposer le constat sans créditer une escorte ou restitution réussie."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-03-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-03-S5 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-03-S6",
+          "title": "Le récit soumis",
+          "playerAction": "Présenter les faits, reconnaître leurs limites et demander la conclusion de l’autorité concernée.",
+          "requiredEvidence": [
+            "Preuves reçues ou constat qualifié d’échec.",
+            "Séparation explicite combat, propriété et attribution d’acte."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Toutes les obligations acceptées de recherche, chasse éventuelle et remise sont satisfaites ; la décision requise a été effectivement reçue, y compris si elle écarte l’accusation.",
+              "nextStageId": null,
+              "terminalOutcome": "completed-with-decision",
+              "effects": [
+                "Régler les seules parts dues à l’arc.",
+                "Référencer la décision SYS-06 sans ajouter ni modifier une sanction.",
+                "Une exonération fondée peut conclure la recherche accomplie ; aucune récompense n’exige de fabriquer un coupable."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Au moins une obligation acceptée est reconnue mais le dossier, la remise ou la décision obligatoire reste incomplet ; les conditions de réussite complète ne sont pas réunies.",
+              "nextStageId": null,
+              "terminalOutcome": "completed-evidence-limited",
+              "effects": [
+                "Consigner un résultat partiel et un éventuel dossier encore ouvert.",
+                "Aucune culpabilité ni restitution fictive."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Aucune obligation acceptée n’est satisfaite et aucun résultat partiel recevable n’est reconnu après constat qualifié d’impossibilité ; l’absence de culpabilité ne suffit jamais à choisir cette issue.",
+              "nextStageId": null,
+              "terminalOutcome": "closed-obligations-unmet",
+              "effects": [
+                "Clore l’arc pour obligations non remplies, sans effacer une exonération établie ni lui appliquer une pénalité d’échec.",
+                "Une réparation distincte peut être commandée par l’autorité avec un nouvel identifiant, pas un second gain de cet arc."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-03-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-03-S6 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        }
+      ],
+      "delayedConsequences": [
+        {
+          "id": "SYS12-ARC-03-DC1",
+          "trigger": "Réception d’une décision qualifiée de SYS-06 liée aux mêmes affirmations.",
+          "conditions": [
+            "L’arc a transmis les pièces effectivement reçues.",
+            "La décision concerne cette campagne, cette continuité et la révision de dossier attendue."
+          ],
+          "effects": [
+            "Adapter le récit futur à la portée précise de la décision.",
+            "Conserver la distinction entre succès de combat et jugement."
+          ],
+          "cancellationCondition": "Décision retirée ou remplacée avant consommation ; traiter la nouvelle révision avec sa propre provenance."
+        },
+        {
+          "id": "SYS12-ARC-03-DC2",
+          "trigger": "Prochaine rencontre réelle avec un ayant droit informé de la restitution.",
+          "conditions": [
+            "Un objet a été effectivement reçu par le bon destinataire.",
+            "Le droit et l’information de cet interlocuteur sont établis."
+          ],
+          "effects": [
+            "Proposer une réaction de reconnaissance ou de désaccord conforme aux faits.",
+            "Aucun deuxième objet, trophée ou gain de remise."
+          ],
+          "cancellationCondition": "Restitution invalidée par une décision recevable ultérieure ou décès confirmé de l’interlocuteur avant la rencontre."
+        }
+      ]
+    },
+    {
+      "id": "SYS12-ARC-04",
+      "title": "Le dernier rendez-vous du guetteur",
+      "provenance": "original-game-design",
+      "entryConditions": [
+        "Accès autorisé à cold-crown.",
+        "Guetteur original disponible au moment de l’accroche.",
+        "Fenêtre de départ rattachée à une transition narrative précise, pas à l’heure civile."
+      ],
+      "entryStageId": "SYS12-ARC-04-S1",
+      "stages": [
+        {
+          "id": "SYS12-ARC-04-S1",
+          "title": "Le rendez-vous",
+          "playerAction": "Accepter le relevé du plateau auprès du guetteur et lire sa fenêtre de départ narrative.",
+          "requiredEvidence": [
+            "Présence actuelle du guetteur à cold-crown, ou preuve qualifiée de fermeture de sa fenêtre depuis l’accroche.",
+            "Fenêtre de disponibilité et cause du départ annoncées."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "La commande et sa remise avant le départ sont acceptées.",
+              "nextStageId": "SYS12-ARC-04-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver la fenêtre et la fonction destinataire.",
+                "Aucun temps civil ni saut d’époque n’est déclenché."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Le guetteur autorise une reconnaissance préalable sans garantie de remise avant son départ.",
+              "nextStageId": "SYS12-ARC-04-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver les limites acceptées et la nécessité future de vérifier le destinataire."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "La fenêtre est déjà fermée et aucune commande distincte n’est recevable.",
+              "nextStageId": null,
+              "terminalOutcome": "unavailable-before-acceptance",
+              "effects": [
+                "N’inventer ni guetteur présent ni délégation rétroactive."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-04-S1",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-04-S1 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-04-S2",
+          "title": "La trace sur la corniche",
+          "playerAction": "Gagner le plateau par une route autorisée et relever le danger actuel.",
+          "requiredEvidence": [
+            "Progression réellement parcourue selon SYS-03, jusqu’au repère ou à l’obstruction constatée.",
+            "Observation actuelle liée au site et à cette sortie."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "La route et la menace requises ont été observées.",
+              "nextStageId": "SYS12-ARC-04-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver le relevé complet de cette étape."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Un détour donne un relevé incomplet mais permet un retour.",
+              "nextStageId": "SYS12-ARC-04-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver ce qui reste inconnu et la voie de retrait."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "La route devient inaccessible avant le relevé, avec repli réel disponible.",
+              "nextStageId": "SYS12-ARC-04-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver l’échec de relevé et le retour à jouer.",
+                "Ne pas ouvrir la zone Elite pour contourner artificiellement le refus."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-04-S2",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-04-S2 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-04-S3",
+          "title": "Ceux qui reviennent",
+          "playerAction": "Résoudre le danger ou privilégier une extraction réelle de personnes rencontrées.",
+          "requiredEvidence": [
+            "Événements de la scène courante et état des participants.",
+            "Relevé final qualifié par les choix joués."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Le danger et les obligations de protection sont effectivement résolus.",
+              "nextStageId": "SYS12-ARC-04-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver les deux résultats indépendants."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Une extraction ou un relevé partiel est obtenu, sans résoudre tout le danger.",
+              "nextStageId": "SYS12-ARC-04-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver l’issue partielle et les limites de la route."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "L’objectif échoue selon la scène et la sortie propriétaire règle les conséquences.",
+              "nextStageId": "SYS12-ARC-04-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver pertes et observations sans fabriquer un succès."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-04-S3",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-04-S3 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-04-S4",
+          "title": "Avant l’époque suivante",
+          "playerAction": "Choisir de rentrer maintenant ou examiner le préavis de la commande chronologique réelle avant de l’engager.",
+          "requiredEvidence": [
+            "Aperçu lié à la révision actuelle des arcs et acteurs si un saut d’époque est proposé.",
+            "Décision explicite d’annuler ou d’accepter si une commande chronologique est proposée ; sinon état de la fenêtre lors du retour."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Le joueur rentre avant le départ du guetteur ou annule le saut ; la fenêtre reste valide.",
+              "nextStageId": "SYS12-ARC-04-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver le destinataire initial sous réserve de sa présence au moment de la remise.",
+                "Ne pas attribuer de rang depuis cet arc."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Un passage d’époque indépendant est accepté après préavis valide et effectivement confirmé par son propriétaire.",
+              "nextStageId": "SYS12-ARC-04-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Marquer l’ancien rendez-vous indisponible pour départ, sans déclarer une mort.",
+                "Réévaluer délégation et destinataire avec les états de la nouvelle époque."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "La fenêtre se ferme par un événement narratif confirmé sans délégation recevable ; les obligations en suspens sont conservées.",
+              "nextStageId": "SYS12-ARC-04-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver les objets et le rapport en attente.",
+                "Ne pas fabriquer une autorisation ni un héritier."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-04-S4",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-04-S4 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-04-S5",
+          "title": "La bonne personne",
+          "playerAction": "Rejoindre le guetteur encore disponible ou sa déléguée distincte et vérifier sa capacité réelle à recevoir.",
+          "requiredEvidence": [
+            "État actuel et présence vérifiée des destinataires possibles, y compris absence qualifiée de receveur.",
+            "Mandat valide pour toute réception par remplaçant, ou absence de mandat conservée comme motif de refus."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Le destinataire légitime est présent et reçoit tout ce qui est effectivement dû.",
+              "nextStageId": "SYS12-ARC-04-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Consigner la réception et l’identité distincte du receveur.",
+                "Ne pas substituer l’identité de la déléguée à celle du guetteur dans les faits passés."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Un gardien autorisé reçoit une partie du matériel ou un rapport incomplet, sans acquérir la propriété.",
+              "nextStageId": "SYS12-ARC-04-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Consigner la garde ou remise partielle avec sa portée limitée."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Aucun destinataire légitime n’est disponible et le joueur choisit une clôture d’échec documentée.",
+              "nextStageId": "SYS12-ARC-04-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Conserver le dépôt non réglé chez son propriétaire.",
+                "Aucun contenu de soute n’est transféré à distance."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-04-S5",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-04-S5 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        },
+        {
+          "id": "SYS12-ARC-04-S6",
+          "title": "Un récit à transmettre",
+          "playerAction": "Régler la commande selon la remise réelle et choisir le partage permis du relevé.",
+          "requiredEvidence": [
+            "Reçu de remise légitime ou déclaration de non-remise.",
+            "Issue du relevé et droits de diffusion connus."
+          ],
+          "transitions": [
+            {
+              "outcome": "success",
+              "condition": "Le relevé exigé et la remise légitime sont complets.",
+              "nextStageId": null,
+              "terminalOutcome": "completed-valid-handover",
+              "effects": [
+                "Régler une seule fois les parts dues.",
+                "L’identité du destinataire final reste visible dans l’histoire."
+              ]
+            },
+            {
+              "outcome": "partial",
+              "condition": "Une remise partielle ou une garde autorisée est reçue, mais le relevé exigé ou la remise complète manque ; les conditions de réussite complète ne sont pas réunies.",
+              "nextStageId": null,
+              "terminalOutcome": "completed-limited-handover",
+              "effects": [
+                "Régler uniquement les parts annoncées pour ce résultat.",
+                "Conserver les obligations historiques non remplies et les objets non remis sans les transformer en don ; le présent règlement reste terminal."
+              ]
+            },
+            {
+              "outcome": "failure",
+              "condition": "Aucune remise recevable n’a abouti.",
+              "nextStageId": null,
+              "terminalOutcome": "closed-no-receiver",
+              "effects": [
+                "Clore la commande sans prime de livraison.",
+                "Une future demande sur le dépôt doit avoir son propre objet et reçu ; l’ancien résultat ne repaye jamais."
+              ]
+            },
+            {
+              "outcome": "withdrawal",
+              "condition": "Le joueur choisit de suspendre ; le retrait reste pris en charge physiquement par le propriétaire de la scène.",
+              "nextStageId": "SYS12-ARC-04-S6",
+              "terminalOutcome": null,
+              "effects": [
+                "Suspendre à SYS12-ARC-04-S6 ; ne pas relancer cette étape immédiatement.",
+                "Conserver les faits, pertes, blessures, consommations et localisations déjà confirmés.",
+                "Reprendre seulement sur demande, après retour réel, contrôle de disponibilité et validation de la même instance d’arc.",
+                "Ne verser aucun gain et ne réexécuter aucun reçu déjà réglé."
+              ]
+            }
+          ]
+        }
+      ],
+      "delayedConsequences": [
+        {
+          "id": "SYS12-ARC-04-DC1",
+          "trigger": "Prochain retour physique dans la région après remise qualifiée.",
+          "conditions": [
+            "Un relevé a réellement été reçu et sa diffusion est autorisée.",
+            "Le poste destinataire existe et l’annotation reste compatible avec l’état actuel de la route."
+          ],
+          "effects": [
+            "Afficher l’annotation utile et la personne qui l’a reçue.",
+            "Ne pas faire parler le guetteur parti depuis son ancien poste."
+          ],
+          "cancellationCondition": "Révocation du partage ou invalidation du relevé par un changement réel du terrain."
+        },
+        {
+          "id": "SYS12-ARC-04-DC2",
+          "trigger": "Prochaine réception d’un événement chronologique qualifié affectant le rendez-vous.",
+          "conditions": [
+            "L’événement a un propriétaire et un identifiant confirmé.",
+            "L’arc possède encore un dépôt non réglé ou un destinataire à réévaluer."
+          ],
+          "effects": [
+            "Actualiser les possibilités de remise ou de garde selon les mandats réellement disponibles.",
+            "Ne créer ni mort, ni filiation, ni recrutement automatique.",
+            "Une éventuelle nouvelle commande ne rembourse pas les parts déjà réglées de l’arc clos."
+          ],
+          "cancellationCondition": "Le dépôt a déjà été réglé ou n’existe plus selon son propriétaire ; conserver alors seulement l’historique."
+        }
+      ]
+    }
+  ]
+}

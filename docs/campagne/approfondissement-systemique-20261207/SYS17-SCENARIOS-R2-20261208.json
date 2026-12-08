@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-17",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS17-ALERTES-RECHERCHE-R2-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS17-QA-R2-001",
+      "title": "Un rapport relayé garde la zone observée et ne suit pas le joueur caché",
+      "preconditions": [
+        "SYS17-NET-01 initialisé avec identités de scène, réseau et acteurs.",
+        "Un observateur reçoit de SYS-13 un contact partiel avec zone estimée et incertitude.",
+        "Le joueur quitte ensuite cette zone hors de tout contact."
+      ],
+      "steps": [
+        "Émettre le rapport et déplacer le joueur hors de vue avant sa réception.",
+        "Recevoir au relais puis au commandement.",
+        "Examiner la recherche déclenchée et répéter le relais après vieillissement du rapport."
+      ],
+      "expected": [
+        "Les destinataires recherchent la zone du rapport, pas targetPosition actuelle.",
+        "Origine, instant et incertitude restent identiques après relais.",
+        "Aucune identité d'acteur ou de clan n'est ajoutée par la réception."
+      ],
+      "invariants": [
+        "Observation figée distincte de position cachée.",
+        "Relais ne rajeunit pas une preuve.",
+        "SYS-13 reste propriétaire de la perception individuelle."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-002",
+      "title": "Voix, caméra et messager restent soumis à leurs propres conditions",
+      "preconditions": [
+        "SYS17-NET-02 actif, radio de galerie indisponible.",
+        "Caméra devant une paroi opaque, console reliée et messager unique au croisement."
+      ],
+      "steps": [
+        "Passer derrière la paroi puis tester une observation limitée au champ.",
+        "Couper le câble avant une nouvelle capture complète.",
+        "Essayer un appel oral hors de portée acoustique.",
+        "Remettre un rapport au messager puis lui faire parcourir son vrai trajet."
+      ],
+      "expected": [
+        "Aucune image à travers la paroi.",
+        "Console et garde ignorent respectivement le message non reçu et la voix non entendue.",
+        "Aucune radio de secours n'apparaît automatiquement.",
+        "La réserve reçoit seulement après arrivée et remise du messager, même si latencySeconds vaut zéro."
+      ],
+      "invariants": [
+        "Canaux non interchangeables.",
+        "Un acteur ne livre pas depuis deux lieux.",
+        "Latence minimale ne remplace jamais le trajet."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-003",
+      "title": "Une émission interrompue avant réception ne produit pas un rapport complet",
+      "preconditions": [
+        "SYS17-NET-01, lien radio avant-relais utilisable au début.",
+        "Message lié à une observation identifiable mais sans identité de clan établie."
+      ],
+      "steps": [
+        "Commencer la transmission puis interrompre la source avant son achèvement.",
+        "Dans une variante, autoriser seulement un fragment effectivement reçu.",
+        "Réessayer sous le même identifiant dans les limites prévues."
+      ],
+      "expected": [
+        "Aucun reçu complet ni renfort n'est produit par la seule intention d'émettre.",
+        "Le fragment garde le statut incomplet et sa portée réelle.",
+        "Les répétitions ne constituent pas plusieurs observations indépendantes."
+      ],
+      "invariants": [
+        "Émission prévue distincte de réception.",
+        "Aucune culpabilité ou identité tirée d'un fragment insuffisant.",
+        "Réessais bornés."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-004",
+      "title": "Un accusé perdu n'efface pas la réception et ne redéploie pas de groupe",
+      "preconditions": [
+        "SYS17-NET-01, rapport reçu et contenu+reçu écrits ensemble au commandement.",
+        "Un groupe réservé pour l'ordre correspondant.",
+        "Variante SYS17-NET-04 : image encore locale dans l'archive, câble coupé, rapport indépendant de patrouille reçu au commandement."
+      ],
+      "steps": [
+        "Couper le lien retour avant l'accusé à l'expéditeur.",
+        "Mettre la source hors d'action après réception.",
+        "Reprendre depuis l'état durable et réémettre le même message.",
+        "Consulter réserve, reçus et connaissance des nœuds.",
+        "Dans la variante, recevoir l'accusé du rapport de patrouille puis rétablir le câble de l'archive ; présenter aussi un accusé d'une révision différente."
+      ],
+      "expected": [
+        "Le commandement conserve le rapport malgré perte d'accusé et de source.",
+        "L'expéditeur reste non confirmé, sans prétendre que le destinataire ignore le fait.",
+        "Un seul groupe reste réservé ; aucun second déploiement pour ce même ordre.",
+        "La reprise confirme le reçu existant.",
+        "Aucun de ces accusés ne confirme la réception distante de l'image jamais transmise : message, origine et révision doivent correspondre exactement."
+      ],
+      "invariants": [
+        "Contenu et reçu destinataire dans une même écriture locale.",
+        "Accusé source séparé.",
+        "Une même demande ne consomme pas deux groupes.",
+        "Un accusé d'une autre origine ou révision ne confirme jamais le message en attente."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-005",
+      "title": "Boucles de relais et saturation restent bornées sans effacer les faits",
+      "preconditions": [
+        "Graphe de test dérivé d'un réseau original avec boucle A-B-A.",
+        "Même sourceObservationId et révision sur toutes les copies.",
+        "File du site proche de trente-deux émissions en attente."
+      ],
+      "steps": [
+        "Relayer l'observation en boucle puis envoyer des répétitions et un nouvel incident distinct.",
+        "Atteindre le plafond de quatre sauts et la capacité de file.",
+        "Rétablir la capacité puis reprendre les émissions autorisées."
+      ],
+      "expected": [
+        "Chaque nœud ne reçoit qu'une fois l'origine/révision.",
+        "Les accusés ne créent pas une alerte additionnelle.",
+        "Les copies sont regroupées ; le nouvel incident est différé avec motif si nécessaire.",
+        "Aucune preuve déjà reçue ni réserve n'est réinitialisée pour libérer de la place."
+      ],
+      "invariants": [
+        "Pas de cascade infinie.",
+        "Aucun rafraîchissement artificiel d'observation.",
+        "Saturation visible, sans faux état de calme."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-006",
+      "title": "Un leurre découvert ne rend pas les gardes omniscients ou sourds",
+      "preconditions": [
+        "Cellule en routine avec garde disponible et chemin vers une zone de bruit.",
+        "Un leurre physique puis un vrai bruit distinct peuvent être produits."
+      ],
+      "steps": [
+        "Émettre la diversion, laisser le garde vérifier la zone estimée.",
+        "Faire découvrir le dispositif sans révéler le joueur caché.",
+        "Émettre ensuite un bruit réel depuis un autre lieu accessible."
+      ],
+      "expected": [
+        "Le premier signal provoque une vérification proportionnée, pas un tir sur une position inconnue.",
+        "La découverte renseigne sur ce leurre et ce contexte.",
+        "Le vrai bruit reste perceptible selon SYS-13 ; aucune immunité universelle à la diversion.",
+        "La recherche consomme ses ressources et se clôt selon ses conditions réelles."
+      ],
+      "invariants": [
+        "Adaptation contextualisée.",
+        "Aucune connaissance de position cachée.",
+        "Fausse alerte distincte d'absence de tout risque."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-007",
+      "title": "Une ronde manquée révèle une absence avant toute découverte d'un corps",
+      "preconditions": [
+        "Ronde identifiée avec checkpoint à trente secondes locales et marge de dix secondes dans le site de test.",
+        "Patrouille temporairement bloquée sans témoin de sa cause.",
+        "Poste de contrôle encore actif."
+      ],
+      "steps": [
+        "Passer le checkpoint attendu sans dépasser la marge.",
+        "Dépasser la marge par une avancée locale réellement jouée.",
+        "Envoyer une vérification sur le dernier tronçon prévu.",
+        "Dans deux variantes, retrouver la patrouille vivante ou découvrir réellement son corps."
+      ],
+      "expected": [
+        "Alerte d'absence seulement après échéance et marge validées.",
+        "Aucune mort ou identité de tueur supposée.",
+        "Le groupe de vérification se déplace sur une route réelle.",
+        "Seule la découverte constatée ajoute le fait correspondant, avec sa propre provenance."
+      ],
+      "invariants": [
+        "Temps local distinct du temps civil.",
+        "Absence, décès et culpabilité distincts.",
+        "Forces de vérification finies."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-008",
+      "title": "Découverte V112 unique et suites après départ sans temps hors ligne",
+      "preconditions": [
+        "Cadavre réel du run avec reçus ecosystem V112.",
+        "SYS17-NET-04 raccordé par un adaptateur futur identifié.",
+        "Liaison extérieure coupée et aucune réception au commandement."
+      ],
+      "steps": [
+        "Faire découvrir le corps par un observateur réel puis injecter le même reçu dans l'adaptateur deux fois.",
+        "Quitter le site en conservant les positions/archives.",
+        "Fermer le navigateur puis reprendre sans avancer le propriétaire du temps.",
+        "Valider ensuite l'événement autorisé de réparation et transmission."
+      ],
+      "expected": [
+        "Une seule origine de découverte déclenche la suite.",
+        "Le corps ne révèle pas la position du chasseur.",
+        "La fermeture seule ne produit ni nouvelle ronde ni transmission.",
+        "Après événement confirmé, le message conserve son âge et ses limites ; aucun site extérieur non relié n'est informé."
+      ],
+      "invariants": [
+        "Réutilisation du reçu V112 sans double réaction.",
+        "Différé conditionné par son propriétaire.",
+        "Pas d'effacement des archives reçues."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-009",
+      "title": "Renforts finis depuis une source réelle et route interrompue",
+      "preconditions": [
+        "SYS17-NET-01 avec deux groupes initiaux uniques à la réserve.",
+        "Une demande légitime et un chemin de déploiement existent.",
+        "Un second théâtre peut demander les mêmes acteurs."
+      ],
+      "steps": [
+        "Réserver le premier groupe et tenter une affectation concurrente.",
+        "Interrompre son chemin avant arrivée.",
+        "Réserver le second groupe puis émettre une troisième demande.",
+        "Recharger et vérifier départs, positions, pertes et affectations."
+      ],
+      "expected": [
+        "La double affectation est refusée.",
+        "Le groupe bloqué n'apparaît pas au rendez-vous ; attente ou détour confirmé.",
+        "La troisième demande est refusée faute de groupe, sans spawn de remplacement.",
+        "Nouvelle alerte et rechargement ne restaurent pas le budget."
+      ],
+      "invariants": [
+        "Deux groupes réels au total.",
+        "Un acteur et une affectation courante.",
+        "Arrivée distincte de l'ordre reçu."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-010",
+      "title": "Furtivité, combat et repli conservent la même scène sans réinterpréter V115",
+      "preconditions": [
+        "Scène d'action R2 activée avec portes, blessures, corps et objectifs identifiés.",
+        "Une archive historique V115 distincte possède sa règle d'exercice."
+      ],
+      "steps": [
+        "Commencer en infiltration, détruire un capteur puis être découvert.",
+        "Engager le combat, perdre le contact et rejoindre une sortie réelle.",
+        "Reprendre au cours du repli.",
+        "Charger ensuite l'archive V115 dans son mode historique."
+      ],
+      "expected": [
+        "Le changement d'état conserve terrain, acteurs, dégâts, capteur détruit et objectifs.",
+        "Le repli ne livre pas l'objectif laissé sur place.",
+        "La reprise n'engendre aucune deuxième récompense ou ennemi remplaçant.",
+        "V115 conserve sa règle d'alarme et sa politique de renfort connue, sans activation implicite de R2."
+      ],
+      "invariants": [
+        "Une instance continue par parcours d'action.",
+        "Anciennes campagnes préservées.",
+        "Pas de promotion d'un exercice en campagne réelle."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-011",
+      "title": "Vigilance du site et identification restent distinctes de la justice",
+      "preconditions": [
+        "SYS17-NET-03 ou NET-04 avec intrusion connue mais acteur/clan non établis.",
+        "Site en vigilance de niveau deux, réserve partiellement mobilisée et capteur endommagé.",
+        "Autorité SYS-06 non encore informée."
+      ],
+      "steps": [
+        "Clore la recherche sans nouveau contact et constater le capteur indisponible.",
+        "Valider le cycle calme prévu puis revenir après une activité autorisée.",
+        "Transmettre un signalement limité à SYS-06.",
+        "Tenter de déduire une identité d'un simple masque ou d'un niveau de vigilance."
+      ],
+      "expected": [
+        "La veille peut reprendre après diagnostic et clôture, sans alerte maximale perpétuelle.",
+        "La mémoire de site et les moyens dépensés restent conservés.",
+        "SYS-06 reçoit un signalement à qualifier, sans mandat ou déclaration automatique.",
+        "L'identité du porteur et du clan n'est pas ajoutée sans preuve propre."
+      ],
+      "invariants": [
+        "Vigilance 0-3 non morale et non monnaie d'honneur.",
+        "Intrusion, identité et culpabilité distinctes.",
+        "Aucun réapprovisionnement gratuit pendant l'accalmie."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS17-QA-R2-012",
+      "title": "Pause, échec d'écriture, import et changement de mode gardent les reçus",
+      "preconditions": [
+        "Transmission partielle, réserve réservée et horloges locale/stratégique/campagne distinctes.",
+        "Sauvegarde valide du run et version de graphe connues.",
+        "Moyen de refuser une écriture dans la future recette."
+      ],
+      "steps": [
+        "Mettre en pause et perdre le focus pendant l'émission.",
+        "Refuser l'écriture d'une réception, fermer puis reprendre au dernier état durable.",
+        "Réussir ensuite contenu+reçu et perdre seulement l'accusé source.",
+        "Réimporter, réessayer la même commande et tenter un autre propriétaire/une version future.",
+        "Changer de mode sans valider de tour ni de jalon."
+      ],
+      "expected": [
+        "Les délais locaux ne progressent pas pendant pause/focus perdu.",
+        "Aucun succès n'est annoncé après écriture refusée.",
+        "Réception et déploiement restent uniques malgré l'accusé manquant.",
+        "Import étranger/futur refusé sans écrasement ; version ancienne sans graphe conserve ses règles.",
+        "Aucun délai radio, stock stratégique ou fenêtre de vie ne progresse par conversion implicite."
+      ],
+      "invariants": [
+        "Propriétaires et versions vérifiés.",
+        "Pas d'atomicité globale supposée entre stockages.",
+        "Temps civil exclu.",
+        "Échec de sauvegarde visible."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

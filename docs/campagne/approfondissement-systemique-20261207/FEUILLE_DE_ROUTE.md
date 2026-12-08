@@ -1,8 +1,20 @@
-# Feuille de route — intégration séquentielle des cycles
+# Feuille de route — développement parallèle et raccords des cycles
 
 **Statut : plan de travail, non preuve de réalisation.** Respecter la [bible principale](../BIBLE_DE_CAMPAGNE.md) et le [guide de développement](../../GAMEDEV_AGENT_GUIDE.md). Chaque lot passe par audit source → contrat de données → vertical slice → conséquences → production artistique → tests ; les étiquettes P0–P3 de la fiche sont des niveaux de lot, pas une promesse de date.
 
+## Décision du 8 décembre — trois chantiers en parallèle
+
+La demande actuelle remplace l'obligation de parcourir les systèmes strictement un après l'autre. Le [lot parallèle R1](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md) approfondit **SYS-03, SYS-05 et SYS-06** pendant que SYS-01, SYS-02, SYS-19 et l'écosystème de personnalisation conservent leurs travaux. Les numéros ci-dessous sont des identifiants stables, pas des verrous séquentiels.
+
+Chaque chantier dispose de 12 tâches identifiées dans le [suivi commun](SUIVI-PRODUCTION-PARALLELE-R1-20261208.csv). Les premières boucles locales peuvent avancer ensemble ; les transferts de stock, acteurs, droits et preuves exigent ensuite les vrais propriétaires de sauvegarde. Les [six recettes de raccord](SCENARIOS-INTERSYSTEMES-R1-20261208.json) s'ajoutent aux 36 recettes propres aux trois chapitres. Toutes restent à exécuter.
+
 ## Avant toute nouvelle boucle : fondations communes
+
+**Troisième passe parallèle :** [SYS-07, SYS-09 et SYS-11](LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md) développent ensemble le retour du blessé, la circulation des biens et le fonctionnement du lieu d'accueil. Les premières tranches portent sur un patient avec admission, un lot avec transformation/livraison partielle et un service avec spécialiste/panne/réouverture. Le [suivi R3](SUIVI-PRODUCTION-PARALLELE-R3-20261208.csv) ajoute 36 tâches au [cumul de 108](SUIVI-PRODUCTION-PARALLELE-CUMUL-R3-20261208.csv). Les soins, transports et équipements déjà avancés dans les branches voisines restent des raccords à réconcilier, avec leurs preuves propres.
+
+Le [lot R2](LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md) ouvre simultanément **SYS-12, SYS-13 et SYS-17**. Les trois premières boucles sont : un arc à issue partielle avec remise mandatée ; un groupe suivi entre habitats avec mémoire locale ; un témoin relié à deux cellules et une réserve finie. Le [suivi R2](SUIVI-PRODUCTION-PARALLELE-R2-20261208.csv) fixe leurs 36 travaux et le [suivi cumulé](SUIVI-PRODUCTION-PARALLELE-CUMUL-R2-20261208.csv) conserve les 36 travaux R1. Les [six recettes communes R2](SCENARIOS-INTERSYSTEMES-R2-20261208.json) contrôlent leurs raccords ; elles restent à exécuter.
+
+Les numéros de système n'imposent aucun nouveau verrou séquentiel. Les équipes peuvent produire les contrats et boucles locales ensemble ; elles ne déclarent l'intégration qu'après raccord aux vrais propriétaires d'acteurs, de forces, de sauvegardes et de preuves. Le [triage des 19 fiches](COUVERTURE-19-SYSTEMES-R2-20261208.csv) distingue les approfondissements présents, les chantiers voisins observés et les besoins restant à auditer.
 
 - **SOC-01** : identifier le propriétaire exact des sauvegardes et journal d'effets dans les systèmes existants (ne pas ouvrir un save parallèle).
 - **SOC-02** : mesurer la continuité de toutes les sorties de mission (du lieu final au retour) et définir des ancrages d'extraction cohérents.
@@ -10,7 +22,7 @@
 - **SOC-04** : travailler avec des états explicites et reçus idempotents ; test de double récompense et de réimport.
 - **SOC-05** : une seule grille de statut (conçu/données/partiel/intégré/testé/art/livré) par lot ; pas de certification 1:1 implicite.
 
-## Ordre détaillé — traiter un cycle après l'autre, sans prétendre qu'ils sont indépendants
+## Registre détaillé — garder les dépendances pendant le travail parallèle
 
 | Ordre | Parcours vertical prioritaire | Dépendances à maintenir | Premier test de bout en bout |
 | --- | --- | --- | --- |
@@ -18,7 +30,7 @@
 | SYS-02 | Prévol → transit → incident → atterrissage → retour | SYS-08, 09, 16, 18 | Détour + réparation + reprise sans duplication |
 | SYS-03 | Explorer une grotte à plusieurs niveaux, affronter une crue et extraire | SYS-10, 13, 18 | Aller-retour et voie de secours persistants |
 | SYS-04 | Recruter, partir en loyauté, subir une capture, secourir ou perdre | SYS-07, 12, 16 | Un compagnon physiquement unique à chaque étape |
-| SYS-05 | Préparer armée, siège, retraite, occuper et défendre | SYS-07, 09, 11 | Un territoire sans ravitaillement se révolte |
+| SYS-05 | Préparer armée, siège, retraite, occuper et défendre | SYS-07, 09, 11 | Pénurie annoncée, services limités et choix de relève/repli, sans révolte automatique |
 | SYS-06 | Prouver acte, audience, jugement, sanction ou réhabilitation | SYS-01, 12, 15 | Rumeur seule ne déclenche pas la chasse Enforcer |
 | SYS-07 | Blessure, stabilisation, portage, soins, convalescence | SYS-04, 08, 11 | Changement d'instance pendant évacuation |
 | SYS-08 | Obtenir un module, le monter, l'utiliser, le casser et réparer | SYS-07, 09, 14 | L'arme segmentée reste alignée et unique |
@@ -57,6 +69,8 @@ Les dépendances ne sont pas des verrous absolus : une petite vertical slice peu
 ### Lot D — Réactivité du monde et arcs (SYS-12, 13, 17)
 
 - Événements d'enquête biomask + IA et recherche contextualisée ; rester centré sur chasse, combat et culture Yautja.
+- Approfondissement R2 : [arcs](SYS12-ARCS-CONSEQUENCES-R2-20261208.md), [écologie](SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md) et [alertes](SYS17-ALERTES-RECHERCHE-R2-20261208.md). Commencer les trois boucles en parallèle, avec progression suspendue, population sans double compte et message daté réellement transmis.
+- Conserver la différence entre résultat de mission et épilogue, individu suivi et population anonyme, observation locale et connaissance partagée. Une alarme mobilise une force existante ; une reprise ne régénère pas la cible de quête.
 - Preuve : un adversaire échappé ou alerte différée déclenche un événement plus tard sans refaire le même PNJ.
 
 ### Lot E — Modes et raccords cinématiques (SYS-14, 18, 19)

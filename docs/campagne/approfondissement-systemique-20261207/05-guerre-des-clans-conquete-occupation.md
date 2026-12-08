@@ -1,5 +1,7 @@
 # SYS-05 — Guerres des clans — du casus belli à l'occupation
 
+**Approfondissement R1 — 8 décembre 2026 :** [occupation, ravitaillement, garnisons et accords après bataille](SYS05-OCCUPATION-RAVITAILLEMENT-R1-20261208.md), avec préservation des captures historiques V1, quatre opérations originales et [12 recettes non exécutées](SYS05-SCENARIOS-R1-20261208.json). Voir les [contrats du lot parallèle](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md). Ce complément reste à implémenter.
+
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
 > **Périmètre et priorité.** Une bataille n'est qu'une phase d'une guerre. Il faut relier reconnaissance, ravitaillement, pertes, conquêtes, administration et revanche sur une carte cohérente.

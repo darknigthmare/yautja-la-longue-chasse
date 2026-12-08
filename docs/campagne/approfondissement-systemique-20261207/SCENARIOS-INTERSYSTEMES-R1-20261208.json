@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-03+SYS-05+SYS-06",
+  "status": "design-only-not-executed",
+  "sourceDocument": "LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md",
+  "scenarios": [
+    {
+      "id": "INTERSYS-R1-QA-001",
+      "title": "Un passage reconnu à pied ne certifie pas la route du convoi",
+      "preconditions": [
+        "Expédition et session d'occupation appartiennent à la même continuité explicitement reliée.",
+        "Le passage bas est initialement ouvert ; le passage haut est praticable à pied et incompatible avec le gabarit du convoi.",
+        "Le véhicule de l'expédition est garé sur un ancrage identifié."
+      ],
+      "steps": [
+        "Reconnaître le passage haut avec le chasseur, puis consigner son gabarit et ses deux extrémités.",
+        "Déclencher la crue annoncée du passage bas et transmettre seulement cette observation à la table de guerre.",
+        "Proposer le passage haut au convoi, puis choisir un détachement de charge compatible ou un détour réellement accessible.",
+        "Recharger avant le départ et vérifier les positions et états confirmés."
+      ],
+      "expected": [
+        "Le convoi incompatible ne reçoit pas une autorisation de passage sur la seule foi d'une reconnaissance pédestre.",
+        "Le détour ou changement de charge demande une nouvelle préparation réelle ; aucune livraison instantanée.",
+        "Le véhicule garé reste à son ancrage et le groupe revient par une connexion existante.",
+        "La crue affecte uniquement les tronçons réellement concernés ; un convoi déjà arrivé ailleurs n'est pas détruit."
+      ],
+      "invariants": ["Compatibilité des gabarits", "Identité et localisation uniques", "Connaissance datée et locale", "Aucune conversion implicite kilomètres/unités de collision"],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R1-QA-002",
+      "title": "Capture historique conservée après pénurie et restitution négociée",
+      "preconditions": [
+        "Une région possède une victoire de conquête V1 déjà confirmée.",
+        "L'extension d'occupation a été activée par son parcours versionné sans transformer rétroactivement les anciennes captures.",
+        "Un dépôt possède un stock connu et un convoi possède un chargement réservé réel."
+      ],
+      "steps": [
+        "Interrompre physiquement le convoi avant son arrivée et enregistrer son sort dans le propriétaire approprié.",
+        "Faire avancer uniquement les tours stratégiques confirmés jusqu'à l'alerte de réserve.",
+        "Choisir une relève réduite ou un accord de restitution, puis accomplir le départ des acteurs.",
+        "Ouvrir la chronique de conquête et reprendre la partie."
+      ],
+      "expected": [
+        "Le dépôt ne reçoit jamais la cargaison perdue ou encore en attente.",
+        "La pénurie annonce ses effets et options ; elle ne produit pas automatiquement une révolte ou une condamnation.",
+        "La victoire tactique historique reste lisible ; l'autorité territoriale actuelle change séparément.",
+        "La restitution respecte ses clauses sans rendre les membres de garnison disponibles avant leur retrait réel."
+      ],
+      "invariants": ["Stocks conservés sans duplication", "Histoire distincte de l'état présent", "Aucun jugement déduit d'une défaite", "Anciennes campagnes préservées"],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R1-QA-003",
+      "title": "Un même compagnon ne peut escorter, tenir la garnison et comparaître simultanément",
+      "preconditions": [
+        "Un compagnon nommé est recruté, disponible et rattaché à un propriétaire d'état identifié.",
+        "Une expédition, un poste de garnison et une audience peuvent demander sa présence.",
+        "Aucun autre acteur homonyme n'a été créé pour servir de doublure."
+      ],
+      "steps": [
+        "Réserver puis confirmer ce compagnon dans l'expédition.",
+        "Tenter de l'affecter à la garnison depuis un autre mode et de convoquer sa présence immédiate à l'audience.",
+        "Achever le retour physique, libérer l'affectation par son propriétaire et confirmer le nouveau déplacement.",
+        "Reprendre depuis une archive antérieure dans un second onglet pour tenter de doubler le transfert."
+      ],
+      "expected": [
+        "Les affectations concurrentes sont refusées ou placées en attente sans avatar supplémentaire.",
+        "Une déposition déjà enregistrée peut être citée comme enregistrement ; elle ne simule pas la présence du témoin.",
+        "La relève ne commence qu'après disponibilité et trajet confirmés.",
+        "Un onglet périmé ne rétablit pas une ancienne affectation."
+      ],
+      "invariants": ["Un acteur et une affectation courante", "Présence physique distincte d'un message", "Respect de la disponibilité chronologique", "Conflits de révision refusés"],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R1-QA-004",
+      "title": "Une infraction simulée sans transmission ne donne pas une connaissance omnisciente au clan",
+      "preconditions": [
+        "Un fait a été enregistré par la simulation d'expédition ou de bataille.",
+        "Le clan concerné n'a ni témoin revenu ni enregistrement reçu ; un autre clan détient seulement une rumeur.",
+        "Le joueur conserve des droits de passage distincts de ses droits de chasse."
+      ],
+      "steps": [
+        "Ouvrir la table de guerre puis entrer dans le périmètre d'une autorité non informée.",
+        "Faire transmettre une observation partielle à la première autorité avec provenance et limites.",
+        "Présenter la même observation à un second clan dont les compétences et coutumes diffèrent.",
+        "Consulter les dossiers et les restrictions de chaque aire."
+      ],
+      "expected": [
+        "Le fait moteur n'est pas injecté automatiquement dans tous les dossiers PNJ.",
+        "Une rumeur ou observation partielle peut ouvrir un signalement à qualifier ; la recevabilité exige réception par une autorité, provenance, identité, affirmation et portée examinées, sans conclure automatiquement à Bad Blood.",
+        "Les autorités appliquent seulement leurs compétences, droits et informations disponibles.",
+        "Aucune intervention de capture dirigée contre le joueur n'est déclenchée sans mandat applicable, identification, transmission et possibilité de rencontre prévus ; les gardes et patrouilles ordinaires restent possibles."
+      ],
+      "invariants": ["Fait distinct de la connaissance", "Accusation distincte d'une déclaration", "Compétences territoriales explicites", "Pas de génération d'ennemi omniscient"],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R1-QA-005",
+      "title": "Une preuve tardive corrige la bonne obligation et les bons destinataires",
+      "preconditions": [
+        "Une affaire comporte deux faits distincts et une restriction confirmée liée au premier.",
+        "Un second clan possède une décision indépendante, non couverte par cette affaire.",
+        "Une pièce matérielle utile existe dans une expédition et n'a pas encore été rapportée."
+      ],
+      "steps": [
+        "Récupérer réellement la pièce, conserver son identité et rentrer avec elle.",
+        "La présenter à l'autorité compétente puis faire réexaminer le premier fait seulement.",
+        "Exécuter l'obligation de réparation qui reste légitime et consigner son reçu spécifique.",
+        "Représenter la même pièce et rejouer le même reçu après rechargement."
+      ],
+      "expected": [
+        "La contradiction ne blanchit pas automatiquement le second fait ou une autre affaire.",
+        "Les droits injustement affectés sont rétablis après décision confirmée et transmission aux destinataires concernés.",
+        "L'histoire conserve accusation, jugement et révision sans effacer le passé.",
+        "La réparation et ses effets s'appliquent une fois ; les décisions indépendantes restent inchangées."
+      ],
+      "invariants": ["Portée de preuve par fait", "Réparation contextualisée", "Réhabilitation sans amnésie", "Idempotence des effets et absence de prime gratuite"],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "INTERSYS-R1-QA-006",
+      "title": "Interruption entre deux stockages et reprise sans saut temporel ni double crédit",
+      "preconditions": [
+        "Campagne et guerre utilisent leurs véritables stockages distincts avec des propriétaires et révisions connus.",
+        "Un transfert dispose d'une réservation source confirmée et d'une quantité ou identité connue.",
+        "Les horloges locale, stratégique et de campagne ont des états confirmés différents."
+      ],
+      "steps": [
+        "Confirmer l'arrivée matérielle et la preuve source, puis refuser l'écriture d'application chez le destinataire.",
+        "Fermer puis reprendre le jeu ; vérifier la réservation, le reçu source et l'absence d'accusé destinataire.",
+        "Rétablir l'écriture pour confirmer ensemble effet et reçu destinataires, puis refuser le retour de l'accusé à la source.",
+        "Réessayer deux fois la confirmation du même transfert, clôturer la source après lecture du reçu destinataire puis tenter une annulation avec remboursement.",
+        "Tenter ensuite une reprise par une autre campagne ou une version inconnue, puis revenir à l'archive valide.",
+        "Comparer les horloges avant/après sans avancer de tour ou confirmer de jalon."
+      ],
+      "expected": [
+        "Le transfert reste annoncé en attente jusqu'à confirmation ; le stock ou l'acteur n'est jamais disponible aux deux bouts.",
+        "La reprise vérifie les reçus existants ; le crédit et son reçu sont persistés ensemble, et un accusé retour perdu ne déclenche aucun nouveau crédit.",
+        "La source clôture sa réservation une seule fois après confirmation sans rendre le lot disponible à l'origine ; l'annulation avec remboursement est refusée après réception confirmée.",
+        "Un propriétaire étranger ou un format inconnu bloque le raccord sans écraser les archives.",
+        "La fermeture d'onglet n'épuise pas automatiquement un convoi, une convocation ou la fenêtre de vie d'un compagnon.",
+        "L'interface permet une reprise sûre et n'annonce pas un résultat déjà durable lorsqu'il ne l'est pas."
+      ],
+      "invariants": ["Pas d'atomicité globale supposée", "Autorité source conservée", "Reçus uniques et propriétaires vérifiés", "Trois échelles de temps explicites", "Échec d'écriture visible"],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R3 du 8 décembre :** [blessures, secours et récupération](SYS07-BLESSURES-SECOURS-RECUPERATION-R3-20261208.md), [quatre politiques de défaite/secours](SYS07-POLITIQUES-R3-20261208.json) et [12 recettes non exécutées](SYS07-SCENARIOS-R3-20261208.json). Les soins et portages situés existants gardent leurs règles ; le complément définit leurs frontières, l'admission et les suites sans mort universelle ni guérison à l'arrivée. [Raccords communs R3](LOT-PARALLELE-SYS07-SYS09-SYS11-R3-20261208.md).
+
 > **Périmètre et priorité.** La défaite doit ouvrir un parcours compréhensible de blessure, secours, capture, récupération ou mort suivant le mode. Le jeu ne doit ni effacer gratuitement les conséquences ni devenir injouable.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [clanWarMedicalV92.ts](../../../app/game/systems/clanWarMedicalV92.ts) · [activeHuntSave.ts](../../../app/game/systems/activeHuntSave.ts) · [AVENANT_EXCEL_BIBLE_20261108.md](../../../docs/campagne/AVENANT_EXCEL_BIBLE_20261108.md) · [BIBLE_DE_CAMPAGNE.md](../../../docs/campagne/BIBLE_DE_CAMPAGNE.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

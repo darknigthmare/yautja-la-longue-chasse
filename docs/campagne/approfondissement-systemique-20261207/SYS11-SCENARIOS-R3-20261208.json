@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-11",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS11-BASES-SERVICES-INCIDENTS-R3-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS11-QA-R3-001",
+      "title": "Conserver les deux plans et contrôler l’usage avec le vrai gabarit",
+      "preconditions": [
+        "Tranche future implémentée sur un SHA à préciser ; géométrie personnelle V21 et géométrie clan identifiées séparément.",
+        "Une personne seule et une charge de gabarit admis sont disponibles ; les obstacles et sorties ont des identifiants réels."
+      ],
+      "steps": [
+        "Visiter les huit espaces personnels puis les sept salles clan par leurs passages natifs.",
+        "Approcher un poste depuis l’arrivée et repartir par la route inverse.",
+        "Présenter une charge incompatible avec une porte ou une échelle ; placer ensuite un obstacle dans l’enveloppe de manipulation sans recouvrir le seul point de clic.",
+        "Couper une connexion de l’anneau clan dans une variante R3 et rechercher le détour réellement praticable."
+      ],
+      "expected": [
+        "Les IDs restent ceux de leurs fichiers sources ; aucune huitième salle clan ou neuvième installation personnelle n’apparaît.",
+        "La portée de clic ne suffit pas à autoriser un service dont le corps ou la charge ne peut atteindre et quitter le poste.",
+        "Le détour parcourt les mêmes salles ; il ne traverse pas une porte fermée ni un étage absent.",
+        "Les unités Homeworld et clan ne sont pas assimilées sans adaptation mesurée."
+      ],
+      "invariants": [
+        "Collision, enveloppe d’usage et droit d’accès sont contrôlés séparément.",
+        "La bible à quatre ponts ne constitue pas une preuve de quatre ponts Clan Ship implémentés."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-002",
+      "title": "Capacité, recrutement, présence et disponibilité ne se remplacent pas",
+      "preconditions": [
+        "Campagne avec au moins un compagnon recruté, un candidat non recruté et un ancien poste explicitement compatible.",
+        "Une réservation de mission ou de mentorat est disponible dans la branche effectivement intégrée pour la future recette."
+      ],
+      "steps": [
+        "Passer une capacité admissible de 7 à 13 puis 19 selon ses moyens et autorisations réels.",
+        "Affecter le compagnon, installer son quartier puis le déployer ; consulter ses deux lieux possibles.",
+        "Le rendre indisponible par une blessure réellement produite et comparer son poste, son quartier et sa présence médicale.",
+        "Tenter de réserver simultanément le même opérateur à un exercice, un atelier et la défense.",
+        "Recharger une sauvegarde contenant un poste historique sans résidence gérée et examiner sa politique de compatibilité."
+      ],
+      "expected": [
+        "Aucun recrutement ou matériel personnel n’apparaît avec le changement de capacité ; le joueur reste compris dans le total.",
+        "Quartier installé peut demeurer pendant le déploiement, sans avatar ou service dupliqué.",
+        "Une seule réservation compatible est active ; aucune prestation simultanée du compagnon blessé ou déployé.",
+        "Les postes historiques ne sont ni effacés ni convertis automatiquement en nouvelles installations ; les règles de santé intégrées restent applicables."
+      ],
+      "invariants": [
+        "Un individu, une identité et une localisation disponibles à la fois.",
+        "Capacité de travail du catalogue différente de capacité résidentielle."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-003",
+      "title": "BASE-01 : recevoir le bon patient sans fabriquer sa coque ou une chambre",
+      "preconditions": [
+        "Raccord de réception effectivement intégré, avec provenance et propriétaire connus.",
+        "Variante joueur seul ramené par cotre ; variante compagnon blessé réellement transporté ; une place médicale admissible existe.",
+        "Le soin et l’admission temporaire dépendent du contrat médical réellement intégré, pas du seul catalogue R3.",
+        "Deux variantes de contrat natif sont distinguées : dose consommée au geste préalable ; coût final encore dû seulement si le propriétaire le prévoit."
+      ],
+      "steps": [
+        "Recevoir d’abord le joueur seul au hangar et examiner la coque et les passagers restés ailleurs.",
+        "Dans l’autre variante, parcourir l’arrivée et accompagner le patient au poste après dégagement d’une charge réelle.",
+        "Rendre le praticien indisponible, choisir une attente protégée puis reprendre avec une aide légitime.",
+        "Confirmer l’admission ; dans la variante à dose préalable, consommer la dose selon le geste natif, interrompre puis reprendre la même commande à sa phase confirmée et simuler un refus d’écriture finale.",
+        "Dans une variante de danger, interrompre le soin alors que la voie d’abri est coupée ; conserver le patient au lieu réel, puis jouer le secours ou le parcours de mise en sécurité réellement disponible.",
+        "Après contrôle et réouverture du poste, présenter de nouveau le même soin déjà réglé ; tenter une nouvelle commande sans cause ni autorisation nouvelles, puis comparer avec une commande médicalement admissible.",
+        "Contrôler la sortie, le roster, l’affectation et les reçus après rechargement."
+      ],
+      "expected": [
+        "La réception du joueur seul ne matérialise ni son navire ni le compagnon absent.",
+        "Patient reçu, admis et soigné restent des étapes distinctes ; l’attente ne guérit pas.",
+        "Une admission temporaire ne donne aucun quartier, recrutement, arme ou équipement.",
+        "La consommation préalable reste acquise : le contrôle final rapproche son reçu et ne débite pas une seconde dose. Un coût final ne s’applique que si le contrat natif prévoit ce montant encore dû, avec son effet et son reçu dans la même confirmation locale.",
+        "OPS-B04 et ses return-alpha/beta ne servent pas à inventer le patient de cette opération.",
+        "Le cycle contrôle → accueil rouvre le poste sans rouvrir le soin terminé ; ses effets et son reçu restent conservés. Même commande réglée refusée, nouvelle tentative soumise à une cause qualifiée et une autorisation nouvelles.",
+        "La reprise conserve le même ID et la phase confirmée ; elle ne rembourse ni ne consomme de nouveau les gestes déjà réglés.",
+        "Le danger interrompt immédiatement le soin même sans voie d’abri ; le patient ne change de lieu ou de statut d’évacuation qu’après mouvement et réception réellement confirmés."
+      ],
+      "invariants": [
+        "La présence clinique dérive d’un transport reçu et d’une identité existante.",
+        "Le propriétaire médical garde la blessure et le traitement.",
+        "Aucun second débit d’une dose déjà consommée.",
+        "Aucun soin répété par simple réouverture du poste.",
+        "Arrêt pour danger distinct de déplacement à l’abri."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-004",
+      "title": "Un service dégradé conserve ses fonctions prouvées",
+      "preconditions": [
+        "Les six profils disposent de fonctions autorisées clairement déclarées.",
+        "La forge d’apparence conserve son usage historique ; un établi domestique a son gabarit limité."
+      ],
+      "steps": [
+        "Retirer un spécialiste réellement affecté en l’envoyant en mission.",
+        "Interrompre la transmission sans détruire la consultation locale des archives.",
+        "Bloquer l’accès au stock tout en gardant son manifeste consultable.",
+        "Demander une opération d’arme non prise en charge par la forge d’apparence, puis un travail lourd sur l’établi domestique.",
+        "Rétablir seulement une des causes et comparer les fonctions disponibles."
+      ],
+      "expected": [
+        "L’installation ne disparaît pas ; la liste précise des prestations ouvertes et refusées est visible.",
+        "Une fonction rétablie ne réactive pas celles dont la cause reste non résolue.",
+        "Consulter le manifeste ne rend pas les objets accessibles et n’affirme pas leur état présent.",
+        "Aucune réparation d’arme ou intervention lourde n’est accordée par la seule présence du décor."
+      ],
+      "invariants": [
+        "Installation, accès, personnel, ressources et capacité effective sont distincts.",
+        "Aucune nouvelle salle ou compétence pour compenser une indisponibilité."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-005",
+      "title": "Recevoir et consommer un lot une seule fois entre propriétaires",
+      "preconditions": [
+        "Un lot disponible avec ID, origine, révision et contenant ; deux travaux concurrents en demandent les mêmes unités.",
+        "Une destination possède une place physiquement compatible ; le protocole de transfert est implémenté pour les propriétaires concernés."
+      ],
+      "steps": [
+        "Réserver le lot pour le premier travail puis tenter la seconde réservation.",
+        "Déplacer la charge réellement et refuser un crédit destination avant son arrivée.",
+        "Confirmer effet et reçu destination dans la même écriture, puis perdre l’acquittement source.",
+        "Réémettre le même transfert, présenter un accusé d’une autre origine ou révision, puis le bon reçu.",
+        "Déclencher une perte partielle matériellement justifiée et recharger."
+      ],
+      "expected": [
+        "La seconde réservation est refusée ; aucune quantité négative ou disponible aux deux extrémités.",
+        "Le reçu destination connu empêche un deuxième crédit et une nouvelle consommation.",
+        "La source demeure réservée tant que son acquittement exact manque ; aucun remboursement arbitraire.",
+        "Seules les unités effectivement détruites sont retirées sous un reçu unique.",
+        "La capacité de file n’augmente pas la contenance réelle d’une coque ou d’un coffre."
+      ],
+      "invariants": [
+        "Effet et reçu atomiques chez le même propriétaire ; acquittement source distinct.",
+        "Un objet exposé n’est jamais sélectionné comme matériau de ce lot."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-006",
+      "title": "BASE-02 : réparation interrompue, pièce posée et essai réel",
+      "preconditions": [
+        "Défaut de support causé par une opération observée ; atelier accessible.",
+        "Pièce compatible réellement admise à un stock, distincte du composant historique OPS-B02 et de tout trophée."
+      ],
+      "steps": [
+        "Diagnostiquer, isoler la fonction dangereuse et réserver l’intervenant.",
+        "Recevoir la pièce au poste puis effectuer une partie du montage.",
+        "Suspendre, changer de scène selon le propriétaire, recharger et reprendre.",
+        "Achever le montage, échouer à l’essai puis réaliser le correctif admissible avec ses moyens réels.",
+        "Confirmer l’essai réussi, libérer les outils et revisiter le poste."
+      ],
+      "expected": [
+        "Le service ne redevient pas prêt au seul montage ; l’essai et la sortie restent requis.",
+        "L’interruption conserve pièce transportée ou installée et gestes confirmés ; elle ne rembourse pas une consommation réelle.",
+        "L’essai raté laisse un service dégradé ou isolé avec sa cause.",
+        "Le travail terminé n’octroie pas de deuxième objet, de deuxième reçu ni la gratification OPS-B02.",
+        "Faute de pièce admise, le travail reste indisponible et propose une mise en sécurité possible."
+      ],
+      "invariants": [
+        "Objet et composant conservent leur identité.",
+        "La lecture du diagnostic n’exécute aucun travail."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-007",
+      "title": "Un incident vient d’une cause et d’un temps autorisés",
+      "preconditions": [
+        "Un site possède un incident majeur admissible et deux défauts locaux associés selon le budget proposé.",
+        "Les événements de cause, leurs propriétaires de temps et les informations reçues sont identifiables."
+      ],
+      "steps": [
+        "Ouvrir un incident après sa cause physique et observer symptômes, personnes exposées et chemins connus.",
+        "Répéter le même signal d’alarme puis présenter un événement d’une autre continuité.",
+        "Fermer le navigateur, modifier l’heure civile puis reprendre sans activité de campagne.",
+        "Fournir ensuite un intervalle logique autorisé et réessayer la même consommation de cet intervalle.",
+        "Comparer les traces d’absence V150 au journal d’incidents et au roster."
+      ],
+      "expected": [
+        "Une même cause n’ouvre pas plusieurs dommages ou attaques.",
+        "Aucune progression ne vient de l’heure civile ou du rechargement ; le bon intervalle n’est consommé qu’une fois.",
+        "Le dépassement du budget refuse un nouvel incident sans purger les dommages déjà établis.",
+        "La poussière et la marque du seuil ne tuent ni ne déplacent des habitants.",
+        "Un danger non reçu par les personnages n’apparaît pas comme position ennemie certaine dans l’interface."
+      ],
+      "invariants": [
+        "Toute conséquence durable conserve une cause et un propriétaire.",
+        "Aucun massacre hors ligne ou repeuplement compensatoire."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-008",
+      "title": "BASE-03 : défense finie et évacuation avec un incapable de marcher",
+      "preconditions": [
+        "Entrée hostile réellement jouable, groupe adverse fini et au plus deux défenseurs existants réservables.",
+        "Une personne incapable de marcher et un contrat de portage réellement intégré ; seuils et refuges identifiés."
+      ],
+      "steps": [
+        "Recevoir l’alerte, affecter les défenseurs et contrôler les services qu’ils quittent.",
+        "Tenter de fermer une porte sur un occupant ou sa charge, puis faire franchir le seuil au groupe.",
+        "Couper une connexion ; parcourir le trajet opposé s’il reste réellement praticable.",
+        "Occuper le portage unique avec un captif puis demander un second porté ; choisir une solution réelle.",
+        "Couper aussi la voie de sortie et conserver le groupe dans le dernier refuge accessible avant reprise du secours.",
+        "Recevoir les évacués, rapprocher les absents et établir les dommages localement démontrés."
+      ],
+      "expected": [
+        "Les gardes déployés cessent leurs prestations incompatibles ; aucun renfort ne naît du changement de salle.",
+        "La porte refuse l’écrasement et l’évacuation n’est pas gagnée par un simple ordre.",
+        "Le second portage est refusé selon le contrat natif ; l’incapable ne monte pas une échelle incompatible.",
+        "La coupure conserve positions, aide et états vitaux ; aucun décès ou transport fictif au chargement.",
+        "Seuls les espaces et biens réellement atteints portent les pertes correspondantes."
+      ],
+      "invariants": [
+        "Une force et une réserve finies pour la défense.",
+        "Un seul emplacement de portage partagé selon son propriétaire.",
+        "Aucune capture Enforcer ciblée sans mandat recevable."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-009",
+      "title": "Réparer un relais ne rejoue ni ordre ni accusé étranger",
+      "preconditions": [
+        "Service de communication relié à SYS-17 et à un propriétaire stratégique identifié.",
+        "Un message d’archive et un rapport de patrouille différents ; un ordre historique déjà réglé."
+      ],
+      "steps": [
+        "Couper un canal avant transmission complète puis dans une autre variante après réception confirmée.",
+        "Isoler le poste, réparer avec la pièce réellement reçue et exécuter un essai sans ordre offensif.",
+        "Présenter l’accusé du rapport de patrouille à l’image encore locale et un accusé d’une mauvaise révision.",
+        "Rétablir le canal, rapprocher le bon message puis consulter l’ancien ordre."
+      ],
+      "expected": [
+        "Pas de réception complète avant transmission ; la réception confirmée demeure après coupure.",
+        "Message, origine et révision exacts sont requis ; aucun accusé étranger ne ferme l’attente.",
+        "La réparation ne rafraîchit pas une ancienne zone observée vers la position cachée actuelle.",
+        "L’ordre historique n’est pas réexécuté et aucune nouvelle force n’est créée par le terminal."
+      ],
+      "invariants": [
+        "Le service possède sa disponibilité ; SYS-17 possède transmission et connaissance.",
+        "État courant et diagnostic doivent correspondre avant une commande réelle."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-010",
+      "title": "BASE-04 : déménager un original sans double exposition",
+      "preconditions": [
+        "HOME-CM01 active ; droits de HOME-CM02 réellement acquis et route admise.",
+        "Un original exposé avec ID/propriétaire et un contenant compatible ; aucune pièce ou droit obtenu par fixture implicite."
+      ],
+      "steps": [
+        "Démonter l’exposition, emballer puis annuler avant départ depuis la maison source.",
+        "Recommencer et confirmer le départ au vrai seuil ; recharger pendant le transit.",
+        "Refuser une charge trop large au passage et conserver sa position jusqu’à solution réelle.",
+        "Au bon seuil destinataire, refuser une écriture puis confirmer l’arrivée avec la même charge.",
+        "Ranger et exposer le même original ; revenir consulter l’ancienne maison."
+      ],
+      "expected": [
+        "L’annulation avant départ déballe sur place ; après départ les données de transit sont conservées.",
+        "L’ancienne maison reste seule active jusqu’à confirmation de l’arrivée, puis ses droits demeurent sans deuxième résidence active.",
+        "Un seul original existe ; le meuble quitté reste vide et le trophée n’est jamais matière consommable.",
+        "Le refus d’écriture ne crédite pas deux réceptions ; reprendre ne multiplie aucun droit ou objet."
+      ],
+      "invariants": [
+        "Une résidence active et un emplacement par original.",
+        "La réception physique reste distincte de l’autorisation administrative."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-011",
+      "title": "Gardien, successeur et mémoire gardent leurs identités et leurs droits",
+      "preconditions": [
+        "Objet confiable, propriétaire existant et événement narratif de départ, incapacité, retraite ou décès qualifié.",
+        "Un gardien potentiel possède un mandat explicite ; un candidat sans mandat existe pour le cas de refus."
+      ],
+      "steps": [
+        "Présenter le dépôt au candidat sans mandat puis au gardien autorisé réellement présent.",
+        "Demander au gardien la propriété du bien, le recrutement du personnel et le rang du précédent titulaire.",
+        "Faire évoluer l’événement narratif par son propriétaire et réévaluer les droits de transmission.",
+        "Consulter un ancien enregistrement puis revenir au lieu de l’ancien titulaire."
+      ],
+      "expected": [
+        "Absence ou non-mandat autorise le refus et la conservation du dépôt, pas une remise fictive.",
+        "La garde ne transfère ni propriété, ni rang, ni personnel, ni consentement de compagnons.",
+        "Tout successeur admis conserve son identité distincte et les droits réellement accordés.",
+        "La voix enregistrée est située dans son contexte ; le disparu n’est pas annoncé mort et le mort ne réapparaît pas vivant."
+      ],
+      "invariants": [
+        "Aucun héritier automatique et aucune promotion produite par une habitation.",
+        "L’exposition d’une mémoire ne modifie pas les faits historiques."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS11-QA-R3-012",
+      "title": "Sauvegardes compatibles, writer natif et modes séparés",
+      "preconditions": [
+        "Ancienne sauvegarde valide sans extension R3 ; variantes future, étrangère et écriture de révision périmée.",
+        "Un travail commencé, un transfert en attente et une panne confirmée existent dans une campagne admise.",
+        "Le writer navigateur et ses chemins de reprise sont ceux de la branche effectivement intégrée."
+      ],
+      "steps": [
+        "Charger l’ancienne sauvegarde puis tenter les versions future et étrangère sans les remplacer.",
+        "Interrompre un montage, une admission et une réception ; provoquer refus d’écriture puis confirmation de la même tentative.",
+        "Perdre seulement la confirmation d’une écriture déjà durable et rapprocher son contenu avant nouvelle dépense.",
+        "Mettre en pause, perdre le focus et rouvrir ; réexaminer temps, positions et commandes maintenues.",
+        "Rejouer les reçus depuis une session périmée ; tenter de transférer dégâts ou habitants depuis THE PIT ou une Chronique.",
+        "Contrôler les identifiants d’hôte du docking et de résidence via leurs adaptateurs, sans remplacement global de chaînes."
+      ],
+      "expected": [
+        "Aucune panne, acquisition, personne ou dette rétroactive n’est créée par l’absence des champs R3.",
+        "Les données futures ou étrangères sont conservées et refusées ; aucune réinitialisation silencieuse.",
+        "Résultat et reçu sont confirmés ensemble chez le propriétaire ; la reprise n’applique ni second coût ni second effet.",
+        "Temps et commandes suivent la suspension native ; l’heure civile n’avance aucun chantier.",
+        "Les modes et propriétaires restent séparés, sans transaction globale imaginaire ni nouvel emplacement du même acteur.",
+        "Les historiques d’incidents, de résidence et de trophées sont conservés sans nouvelle gratification."
+      ],
+      "invariants": [
+        "Aucune annonce de succès avant confirmation durable.",
+        "Les deux noms d’hôte historiques ne sont pas réputés égaux par simple ressemblance.",
+        "Aucun test déclaré exécuté par la seule présence de cette recette."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # SYS-06 — Honneur, rites, Bad Blood et justice des clans
 
+**Approfondissement R1 — 8 décembre 2026 :** [faits, preuves, audiences, sanctions ciblées et réhabilitation](SYS06-PREUVES-AUDIENCES-REHABILITATION-R1-20261208.md), avec audit des écarts V147, quatre parcours originaux et [12 recettes non exécutées](SYS06-SCENARIOS-R1-20261208.json). Voir les [contrats du lot parallèle](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md). Ce complément reste à implémenter.
+
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
 > **Périmètre et priorité.** Les valeurs Yautja sont des obligations rituelles et sociales contextualisées par le clan, pas une morale humaine générique ou un simple bonus « kill propre ».

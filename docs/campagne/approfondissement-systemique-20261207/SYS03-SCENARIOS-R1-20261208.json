@@ -1,0 +1,296 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-03",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS03-QA-001",
+      "title": "Seuils appariés, trois niveaux et interaction au bon étage",
+      "preconditions": [
+        "EXP03-01 est implantée avec une surface, trois niveaux et des seuils appariés.",
+        "Le groupe et sa charge sont présents au seuil bas confirmé."
+      ],
+      "steps": [
+        "Franchir le seuil bas puis les deux changements de niveau.",
+        "Revenir jusqu’à une interaction partageant le même X mais située à un autre étage ; tenter de l’activer.",
+        "Rejoindre réellement la sortie haute, l’ouvrir puis retourner en surface."
+      ],
+      "expected": [
+        "Chaque arrivée retrouve la scène, le support, l’orientation et le seuil appariés.",
+        "L’interaction au mauvais étage est refusée sans consommation ni changement de scène.",
+        "La surface conserve l’entrée haute réelle ; le seuil bas n’est pas utilisé comme destination par défaut."
+      ],
+      "invariants": [
+        "Une position horizontale égale ne remplace pas la proximité physique.",
+        "Aucun groupe ni conteneur ne possède deux localisations confirmées."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-002",
+      "title": "Choix de route selon le gabarit et stationnement",
+      "preconditions": [
+        "Trois chemins locaux existent : piéton, monture et route large.",
+        "Une monture éligible V153 et un véhicule possédé sont disponibles dans leur propriétaire ; leurs enveloppes sont connues."
+      ],
+      "steps": [
+        "Tenter le goulet piéton avec le véhicule puis la monture.",
+        "Stationner au seuil autorisé, continuer à pied et porter une charge modifiant le gabarit.",
+        "Revenir vers chaque moyen de déplacement ; tenter un détour incompatible puis le passage valide."
+      ],
+      "expected": [
+        "Les deux refus expliquent largeur, capacité ou condition bloquante ; aucun modèle n’est réduit.",
+        "Le stationnement conserve le même ID et l’emplacement réel.",
+        "Le retour est évalué avec la charge actuelle ; une route large n’est pas inférée à partir de la grille stratégique V154."
+      ],
+      "invariants": [
+        "Aucun animal ou véhicule n’est attribué par défaut.",
+        "Le chemin critique possède une issue avec les capacités exigées à l’entrée."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-003",
+      "title": "Interruption pendant un changement d’instance",
+      "preconditions": [
+        "Une expédition active possède owner, runId, séquence et transaction de franchissement.",
+        "Le stockage peut être interrompu ou refuser une écriture dans un environnement de recette."
+      ],
+      "steps": [
+        "Arrêter avant réservation, après réservation puis après réception de la destination sur trois essais distincts.",
+        "Recharger chaque essai et tenter de confirmer deux fois le même transfert.",
+        "Simuler un refus d’écriture à la réception puis réessayer depuis la dernière révision valide."
+      ],
+      "expected": [
+        "Chaque essai reprend une seule extrémité confirmée ou termine la réception préparée.",
+        "L’ancienne instance ne supprime pas le groupe avant acceptation de la nouvelle.",
+        "L’échec d’écriture est visible ; aucun succès, objet dupliqué ou arrivée fictive n’est déclaré."
+      ],
+      "invariants": [
+        "Le propriétaire de campagne et les membres transférés sont identiques avant/après.",
+        "Une transition préparée n’est pas une preuve d’arrivée."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-004",
+      "title": "Carte incertaine et absence de divulgation",
+      "preconditions": [
+        "Le site possède une information rapportée, une silhouette topographique et un contenu encore inconnu.",
+        "Une route a été parcourue avant une crue mais n’a pas été revue depuis."
+      ],
+      "steps": [
+        "Ouvrir carte, légende, infobulles, sortie accessible et export avant observation.",
+        "Observer le pont puis le traverser réellement ; comparer les statuts.",
+        "Déclencher la crue, consulter la route à distance puis la revoir sur place."
+      ],
+      "expected": [
+        "Les états rapporté, aperçu, observé et parcouru gardent des informations distinctes.",
+        "Le contenu caché, le nom secret et les objectifs non découverts restent absents de tous les canaux.",
+        "Le pont garde sa géographie ; sa praticabilité devient ancienne puis actualisée seulement après observation valide."
+      ],
+      "invariants": [
+        "Un scan ne donne ni propriété, ni identité certaine de suspect, ni trophée.",
+        "La découverte suit une preuve de position ou d’observation autorisée."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-005",
+      "title": "Camp, dépôts et maintien interrompu",
+      "preconditions": [
+        "Le joueur possède exactement le matériel nécessaire dans des conteneurs identifiés.",
+        "Une aire sèche et un lit de crue sont accessibles ; le plafond proposé est un camp et deux dépôts."
+      ],
+      "steps": [
+        "Tenter une installation dans le lit de crue.",
+        "Installer dans l’aire sûre, interrompre le maintien puis recommencer jusqu’à confirmation.",
+        "Poser deux dépôts, tenter un troisième, recharger puis reprendre un seul dépôt et replier le camp."
+      ],
+      "expected": [
+        "Le site dangereux est refusé avec raison, sans débit.",
+        "Avant confirmation, le matériel reste dans son conteneur précédent ; après confirmation il existe au sol une seule fois.",
+        "Le plafond bloque la nouvelle création sans supprimer les anciens dépôts ; reload et reprise conservent les quantités."
+      ],
+      "invariants": [
+        "La halte ne répare pas gratuitement blessure, armure ou équipement.",
+        "Une sauvegarde de suspension reste indépendante de la présence du camp."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-006",
+      "title": "Crue physique, refuge et absence de double dommage",
+      "preconditions": [
+        "La durée mesurée jusqu’au refuge est connue pour le gabarit autorisé.",
+        "Le passage bas et le refuge haut sont présents dans la même version de terrain ; le danger possède un canal de dégâts désigné."
+      ],
+      "steps": [
+        "Déclencher l’avertissement puis mesurer la durée disponible avant fermeture du passage.",
+        "Rejoindre le refuge avec la charge prévue ; observer le changement de collision du passage bas.",
+        "Subir une exposition contrôlée, sauvegarder pendant la crue et recharger ; attendre ensuite son retrait logique."
+      ],
+      "expected": [
+        "Le préavis respecte le maximum de 12 secondes et du temps de refuge mesuré plus 5 secondes.",
+        "La fermeture affecte la route réelle ; le refuge reste atteignable sans matériel inaccessible.",
+        "Les dégâts ne sont pas cumulés par le danger physique et un second malus abstrait ; phase et révision survivent au reload."
+      ],
+      "invariants": [
+        "Un obstacle ne renaît pas intact par rechargement.",
+        "Aucun générateur ne condamne arbitrairement l’unique retour."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-007",
+      "title": "Pause, perte de focus et attente volontaire",
+      "preconditions": [
+        "Un danger vapeur/tempête est actif avec phase et durée persistées.",
+        "La conversion d’attente locale vers la durée de campagne a un propriétaire et un identifiant validés."
+      ],
+      "steps": [
+        "Mettre en pause, perdre le focus puis fermer l’application durant une période distincte.",
+        "Reprendre et comparer la phase, les réserves et les acteurs.",
+        "Choisir une attente autorisée, interrompre après son règlement puis recharger et rejouer sa confirmation."
+      ],
+      "expected": [
+        "Le temps du navigateur n’avance ni danger, ni fatigue, ni mort hors application.",
+        "La phase reprend au dernier état accepté.",
+        "La tranche d’attente choisie est appliquée une seule fois ; elle ne ferme pas une fenêtre narrative sans la règle du propriétaire chronologique."
+      ],
+      "invariants": [
+        "savedAt n’est pas une horloge du monde.",
+        "Aucun soin ou saut d’époque n’est déduit automatiquement de l’attente."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-008",
+      "title": "Repli sans objectif et charge abandonnée",
+      "preconditions": [
+        "Le site a été découvert sans terminer la chasse.",
+        "Un dépôt contient une charge identifiée et une autre charge est portée ; une vraie issue de retour est disponible."
+      ],
+      "steps": [
+        "Choisir le repli, laisser explicitement le dépôt puis parcourir le retour.",
+        "Tenter de régler le retour depuis un marqueur distant avant d’atteindre le seuil ou transport.",
+        "Atteindre réellement la sortie et confirmer la réception ; rejouer la même demande."
+      ],
+      "expected": [
+        "La commande initiale ne transporte personne et la tentative distante est refusée.",
+        "Le rapport conserve la découverte partielle, l’objectif ouvert et le dépôt au lieu d’abandon.",
+        "Seule la charge réellement reçue est remise ; le deuxième règlement ne donne aucun gain."
+      ],
+      "invariants": [
+        "Un repli physique n’est pas une victoire de chasse.",
+        "SYS-01 reste propriétaire du trophée et SYS-02 du transport spatial éventuel."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-009",
+      "title": "Accès Elite indépendant de la voie ordinaire",
+      "preconditions": [
+        "EXP03-04 possède une voie normale et une branche Elite avec droit distinct.",
+        "La partie de recette dispose du droit normal mais pas du droit Elite."
+      ],
+      "steps": [
+        "Parcourir la quête normale puis provoquer l’événement fermant un passage exposé.",
+        "Essayer l’accès Elite avant de s’engager.",
+        "Revenir par le refuge ou la galerie autorisée sans acquérir de nouveau rang."
+      ],
+      "expected": [
+        "Le refus Elite est annoncé au seuil et ne consomme rien.",
+        "L’objectif normal et au moins un retrait prévu restent faisables.",
+        "Aucune tâche obligatoire, charge requise ou sortie unique n’est cachée derrière le droit manquant."
+      ],
+      "invariants": [
+        "La géographie respecte les droits existants sans inventer de rang.",
+        "Un secteur endgame ne remplace pas le territoire ordinaire."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-010",
+      "title": "Quatre parcours, trois entrées et lisibilité",
+      "preconditions": [
+        "EXP03-01 à EXP03-04 ont été implantées avec leurs alternatives succès/retrait.",
+        "Les commandes réelles, un clavier, une manette et une configuration tactile de recette sont disponibles ; toute émulation est déclarée."
+      ],
+      "steps": [
+        "Jouer chaque parcours avec succès puis avec un retrait significatif.",
+        "Rejouer les interactions nouvelles dans les trois modes d’entrée et consulter la carte sans utiliser le son.",
+        "Capturer les seuils, silhouettes, objets portés, phases de danger et transitions de profondeur ; mesurer les durées."
+      ],
+      "expected": [
+        "Les mêmes intentions ont les mêmes conséquences dans les trois modes ; aucune touche inventée ne figure dans l’aide.",
+        "Les avertissements et routes restent compréhensibles sans audio ni couleur seule.",
+        "Les temps visés sont comparés aux temps observés ; collisions, rendu, animation et revue artistique possèdent des conclusions séparées."
+      ],
+      "invariants": [
+        "Un screenshot ou test de texte n’atteste pas un parcours interactif.",
+        "Un asset candidat ne devient pas validé 1:1 par simple chargement."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-011",
+      "title": "Sauvegardes anciennes, terrain incompatible et budgets",
+      "preconditions": [
+        "Des archives avant SYS-03 R1, une archive complète R1, une version future et un propriétaire étranger sont disponibles.",
+        "Une ancienne graine R5A existe ; une seconde version de données modifie sa géométrie."
+      ],
+      "steps": [
+        "Importer les quatre familles d’archives et examiner les champs ajoutés et refus.",
+        "Reprendre la graine sous la version compatible, puis tenter une reprise sur la géométrie incompatible.",
+        "Mesurer taille sérialisée et bornes de collection ; atteindre un plafond avec un dépôt non récupéré."
+      ],
+      "expected": [
+        "L’ancienne partie ne reçoit ni camp, ni observation, ni expédition fictifs.",
+        "Les archives étrangères/futures sont refusées sans effacer les données récupérables ; l’incompatibilité de terrain déclenche la récupération explicite prévue.",
+        "Le snapshot respecte notamment la limite existante de 512 Kio ; aucun dépôt valide n’est purgé pour faire de la place."
+      ],
+      "invariants": [
+        "Une graine identique ne garantit le même terrain qu’avec une version compatible.",
+        "Le registre régional conserve ses anciens résultats et trophées."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS03-QA-012",
+      "title": "Conséquences inter-SYS et concurrence",
+      "preconditions": [
+        "L’expédition produit un fait de route, un dommage observé et un rapport de charge, chacun identifié.",
+        "Des adaptateurs de recette enregistrent les demandes adressées aux propriétaires SYS-01/02/05/06/07/10/12/13/16 ; deux sessions concurrentes sont disponibles."
+      ],
+      "steps": [
+        "Régler la même expédition depuis deux sessions, dont une à révision périmée.",
+        "Présenter deux fois chaque fait aux consommateurs puis simuler leur refus temporaire.",
+        "Recharger, réessayer le consommateur refusé et inspecter observations, inventaires et conséquences."
+      ],
+      "expected": [
+        "La session périmée ne retire ni charge ni acteur une seconde fois.",
+        "Les consommateurs conservent leur décision : passage reconnu n’est pas occupation, dommage observé n’est pas condamnation et relevé de proie n’est pas trophée.",
+        "La reprise réessaie uniquement la demande non réglée ; aucune conséquence ni durée n’est doublée."
+      ],
+      "invariants": [
+        "Le chapitre ne possède pas un second registre de propriété, de justice ou de chronologie.",
+        "Une preuve locale et sa réception finale restent des états distincts."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

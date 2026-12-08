@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R2 du 8 décembre :** [arcs, issues partielles, remises et conséquences différées](SYS12-ARCS-CONSEQUENCES-R2-20261208.md), [quatre arcs originaux en 24 étapes](SYS12-ARCS-R2-20261208.json) et [12 recettes non exécutées](SYS12-SCENARIOS-R2-20261208.json). Ce complément distingue les fondations observées de la production future ; il ne remplace ni les 68 missions ni le programme des 40 quêtes biomask. Ses raccords avec l'écologie et les alertes figurent dans le [lot commun R2](LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md).
+
 > **Périmètre et priorité.** Une quête doit être un parcours narratif et mécanique complet, avec contexte, préparation, évènements, réactions, conclusion physique et conséquences différées ; les marqueurs ne remplacent pas le gameplay.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [BIBLE_DE_CAMPAGNE.md](../../../docs/campagne/BIBLE_DE_CAMPAGNE.md) · [QUETES_VIVANTES_20261109.md](../../../docs/campagne/QUETES_VIVANTES_20261109.md) · [QUETES_RETOURS_ET_ACCORDS_20261109.md](../../../docs/campagne/QUETES_RETOURS_ET_ACCORDS_20261109.md) · [MISSIONS_TEMPS_REEL_20261206.md](../../../docs/campagne/MISSIONS_TEMPS_REEL_20261206.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

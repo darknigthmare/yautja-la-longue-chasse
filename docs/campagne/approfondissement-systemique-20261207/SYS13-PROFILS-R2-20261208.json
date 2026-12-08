@@ -1,0 +1,1216 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-13",
+  "status": "design-only-not-implemented",
+  "sourceDocument": "SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md",
+  "profiles": [
+    {
+      "id": "SYS13-PROFILE-01",
+      "title": "Embuscade territoriale",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/ecologyV8.ts",
+          "symbol": "ECOLOGY_V8_ENEMY_BY_ID",
+          "limitation": "Candidat oseris-iv--amber-jaw-stalker : embuscade et vibration décrites dans le catalogue ; pas de machine d’états R2 déjà intégrée."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "stepAiBrain",
+          "limitation": "Base de décision et mémoire à adapter ; une coordonnée target technique ne doit pas servir de contact omniscient."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "resolveAiMovementLeash",
+          "limitation": "Bornes horizontales existantes ; ne prouvent pas le chemin vers un refuge ni la connectivité vibratoire."
+        }
+      ],
+      "perception": [
+        {
+          "channel": "vision",
+          "obstructionRule": "Ligne de vue, angle et obstacle du niveau ; aucun rafraîchissement derrière une paroi.",
+          "informationGranted": "Silhouette et mouvement visibles dans une zone limitée.",
+          "informationDenied": "Identité certaine hors vue ou trajet présent d’une cible perdue."
+        },
+        {
+          "channel": "vibration",
+          "obstructionRule": "Support connecté autorisé, atténuation par matériau et rupture ; graphe à construire.",
+          "informationGranted": "Impact récent et direction grossière sur les racines accessibles.",
+          "informationDenied": "Position à travers un vide, nom du porteur ou signal reçu dans toute la région."
+        }
+      ],
+      "states": [
+        {
+          "id": "rest",
+          "goal": "Rester couvert dans son habitat.",
+          "transitions": [
+            {
+              "to": "orient",
+              "condition": "Impact ou silhouette admissible à portée."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "orient",
+          "goal": "Vérifier la zone du signal.",
+          "transitions": [
+            {
+              "to": "ambush",
+              "condition": "Zone accessible et menace non confirmée."
+            },
+            {
+              "to": "rest",
+              "condition": "Indice expiré sans renouvellement."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "ambush",
+          "goal": "Attendre une ouverture observée.",
+          "transitions": [
+            {
+              "to": "charge",
+              "condition": "Cible perçue dans la distance permise et route libre."
+            },
+            {
+              "to": "retreat",
+              "condition": "Blessure ou menace supérieure observée."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "charge",
+          "goal": "Exécuter une attaque annoncée sur une trajectoire physique.",
+          "transitions": [
+            {
+              "to": "retreat",
+              "condition": "Attaque terminée ou interrompue ; refuge atteignable."
+            },
+            {
+              "to": "orient",
+              "condition": "Contact perdu avant engagement."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "retreat",
+          "goal": "Décrocher vers un abri connu.",
+          "transitions": [
+            {
+              "to": "recover",
+              "condition": "Refuge effectivement atteint."
+            },
+            {
+              "to": "orient",
+              "condition": "Trajet bloqué et indice encore admissible."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "recover",
+          "goal": "Se reposer sans guérison implicite.",
+          "transitions": [
+            {
+              "to": "rest",
+              "condition": "Intervalle local de récupération d’action achevé ; blessures conservées."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "dead",
+          "goal": "Conserver la mort et les ressources restantes selon leur propriétaire ; aucune transition de résurrection.",
+          "transitions": []
+        }
+      ],
+      "persistence": {
+        "individualFacts": [
+          "Identité et entrée de catalogue, profil et version.",
+          "État vital, blessures, ressource ou preuve attachée.",
+          "Habitat, groupe, dernière position justifiée et transfert en attente.",
+          "Observations utiles avec modalité, incertitude et instant logique.",
+          "Refuge choisi, coût de déplacement et route évitée après douleur."
+        ],
+        "aggregateFacts": [
+          "Cohorte des sujets jamais impliqués, habitat, stade et version.",
+          "Ressources disponibles, capacité et événements écologiques déjà appliqués."
+        ],
+        "invariants": [
+          "Une unité vivante comptée soit en cohorte anonyme, soit comme individu suivi, soit en transit.",
+          "Aucun blessé, témoin ou sujet de quête fusionné dans une cohorte anonyme.",
+          "Identité technique de la source distincte de son identification perceptive.",
+          "Aucune évolution déclenchée par le temps civil du navigateur.",
+          "Cible R3, boss unique et règle de trophée restent chez leur propriétaire.",
+          "Aucun échange d’habitat vers un point derrière le joueur sans trajet.",
+          "Retour au repos ne restitue pas les points de vie."
+        ]
+      },
+      "balanceParameters": [
+        {
+          "id": "vibration-range",
+          "value": 6,
+          "unit": "largeurs-du-corps-de-reference",
+          "min": 1,
+          "max": 12,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "visual-range",
+          "value": 8,
+          "unit": "largeurs-du-corps-de-reference",
+          "min": 2,
+          "max": 14,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "charge-warning",
+          "value": 1.2,
+          "unit": "secondes-simulation-locale",
+          "min": 0.6,
+          "max": 2.5,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "local-search-memory",
+          "value": 18,
+          "unit": "secondes-simulation-locale",
+          "min": 5,
+          "max": 45,
+          "status": "proposed-untested"
+        }
+      ]
+    },
+    {
+      "id": "SYS13-PROFILE-02",
+      "title": "Meute à relais",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/ecologyV8.ts",
+          "symbol": "ECOLOGY_V8_ENEMY_BY_ID",
+          "limitation": "Candidat nivalis-k--rime-claw : encerclement avec congénères décrit ; identité de meute et alternance R2 restent proposées."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "resolveAiCoordinationFaction",
+          "limitation": "La clé fauna actuelle suit l’archétype ; elle ne distingue pas deux meutes de la même espèce."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "perceivedNoise",
+          "limitation": "Primitif de bruit local réutilisable ; les signaux animaux R2 ne créent pas un réseau radio."
+        }
+      ],
+      "perception": [
+        {
+          "channel": "vision",
+          "obstructionRule": "Corps ou posture effectivement visible, angle et occultation appliqués.",
+          "informationGranted": "Présence, fuite d’un membre ou ouverture d’un passage observé.",
+          "informationDenied": "État exact de tous les membres hors champ ou identité du chasseur sans preuve."
+        },
+        {
+          "channel": "local-vocalization",
+          "obstructionRule": "Distance et obstacles acoustiques ; événement daté reçu par chaque auditeur.",
+          "informationGranted": "Inquiétude ou direction approximative liée au signal entendu.",
+          "informationDenied": "Coordonnée fraîche du joueur ou alerte universelle de tous les animaux du même archétype."
+        }
+      ],
+      "states": [
+        {
+          "id": "routine",
+          "goal": "Maintenir veille et déplacements dans l’habitat.",
+          "transitions": [
+            {
+              "to": "watch",
+              "condition": "Un membre perçoit un indice admissible."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "watch",
+          "goal": "Inspecter sans révéler la menace aux absents.",
+          "transitions": [
+            {
+              "to": "coordinate",
+              "condition": "Signal local reçu par au moins un autre membre apte."
+            },
+            {
+              "to": "routine",
+              "condition": "Indice expiré sans menace."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "coordinate",
+          "goal": "Répartir pression et interception sur des places praticables.",
+          "transitions": [
+            {
+              "to": "attack",
+              "condition": "Rôle attribué, ouverture observée et place libre."
+            },
+            {
+              "to": "regroup",
+              "condition": "Chef absent, membre isolé ou trajet bloqué."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "attack",
+          "goal": "Engager seulement le membre dont la fenêtre est ouverte.",
+          "transitions": [
+            {
+              "to": "coordinate",
+              "condition": "Attaque terminée et contact encore admissible."
+            },
+            {
+              "to": "regroup",
+              "condition": "Blessure ou perte de contact impose arrêt."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "regroup",
+          "goal": "Rejoindre un point connu et reconstituer les rôles existants.",
+          "transitions": [
+            {
+              "to": "withdraw",
+              "condition": "Menace supérieure ou groupe incapable de tenir."
+            },
+            {
+              "to": "watch",
+              "condition": "Membres aptes regroupés et nouvel indice."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "withdraw",
+          "goal": "Quitter le danger par un trajet réel.",
+          "transitions": [
+            {
+              "to": "routine",
+              "condition": "Refuge atteint ; rôles et blessures conservés."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "dead",
+          "goal": "Conserver la mort et les ressources restantes selon leur propriétaire ; aucune transition de résurrection.",
+          "transitions": []
+        }
+      ],
+      "persistence": {
+        "individualFacts": [
+          "Identité et entrée de catalogue, profil et version.",
+          "État vital, blessures, ressource ou preuve attachée.",
+          "Habitat, groupe, dernière position justifiée et transfert en attente.",
+          "Observations utiles avec modalité, incertitude et instant logique.",
+          "Membres, rôle de veille, leader présent ou vacance, messages physiques effectivement reçus."
+        ],
+        "aggregateFacts": [
+          "Cohorte des sujets jamais impliqués, habitat, stade et version.",
+          "Ressources disponibles, capacité et événements écologiques déjà appliqués.",
+          "Effectif anonyme de la même cohorte hors meute suivie."
+        ],
+        "invariants": [
+          "Une unité vivante comptée soit en cohorte anonyme, soit comme individu suivi, soit en transit.",
+          "Aucun blessé, témoin ou sujet de quête fusionné dans une cohorte anonyme.",
+          "Identité technique de la source distincte de son identification perceptive.",
+          "Aucune évolution déclenchée par le temps civil du navigateur.",
+          "Cible R3, boss unique et règle de trophée restent chez leur propriétaire.",
+          "Un membre reste unique entre rôles et lieux.",
+          "Vacance du chef ne génère ni adulte supplémentaire ni bonus d’équipement.",
+          "Aucune alerte radio humaine n’est émise par ce profil."
+        ]
+      },
+      "balanceParameters": [
+        {
+          "id": "initial-group-size",
+          "value": 3,
+          "unit": "individus",
+          "min": 2,
+          "max": 6,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "local-signal-range",
+          "value": 10,
+          "unit": "largeurs-du-corps-de-reference",
+          "min": 3,
+          "max": 16,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "simultaneous-attackers",
+          "value": 2,
+          "unit": "individus",
+          "min": 1,
+          "max": 3,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "regroup-window",
+          "value": 12,
+          "unit": "secondes-simulation-locale",
+          "min": 4,
+          "max": 30,
+          "status": "proposed-untested"
+        }
+      ]
+    },
+    {
+      "id": "SYS13-PROFILE-03",
+      "title": "Harde protectrice",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/ecologyV8.ts",
+          "symbol": "ECOLOGY_V8_ENEMY_BY_ID",
+          "limitation": "Candidat oseris-iv--vineback-grazer : harde et jeunes décrits ; reproduction, groupe persistant et corridors R2 non intégrés."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "stepAiBrain",
+          "limitation": "Moral/fuite existants ne simulent pas à eux seuls protection des jeunes, routine alimentaire ou cohésion d’une harde."
+        },
+        {
+          "path": "app/game/systems/homeworldRegionHuntLedgerV1.ts",
+          "symbol": "chooseHomeworldRegionTrailR5A",
+          "limitation": "Réutilise le terrain inachevé, sans conserver déjà cette harde ni ses blessures."
+        }
+      ],
+      "perception": [
+        {
+          "channel": "vision",
+          "obstructionRule": "Observation des silhouettes dans le volume réellement visible.",
+          "informationGranted": "Intrusion proche, séparation visible et ouverture de fuite.",
+          "informationDenied": "Nombre exact d’ennemis hors vue ou intention hostile à partir d’une simple présence."
+        },
+        {
+          "channel": "bruit",
+          "obstructionRule": "Portée et obstruction acoustiques du niveau.",
+          "informationGranted": "Événement proche et zone probable à surveiller.",
+          "informationDenied": "Identité automatique ou localisation courante après fin du bruit."
+        }
+      ],
+      "states": [
+        {
+          "id": "feed",
+          "goal": "Consommer une ressource végétale autorisée.",
+          "transitions": [
+            {
+              "to": "watch",
+              "condition": "Indice proche ou membre interrompant sa routine."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "watch",
+          "goal": "Évaluer une menace et la cohésion visible.",
+          "transitions": [
+            {
+              "to": "gather",
+              "condition": "Approche persistante vers les jeunes ou passage contraint."
+            },
+            {
+              "to": "feed",
+              "condition": "Indice dissipé et ressource disponible."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "gather",
+          "goal": "Rejoindre les membres par une route compatible.",
+          "transitions": [
+            {
+              "to": "warn",
+              "condition": "Groupe réuni et menace proche."
+            },
+            {
+              "to": "flee",
+              "condition": "Corridor ouvert et départ possible."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "warn",
+          "goal": "Afficher une intimidation avant charge.",
+          "transitions": [
+            {
+              "to": "defend",
+              "condition": "Intrusion maintenue et fuite inaccessible."
+            },
+            {
+              "to": "flee",
+              "condition": "Dégagement connu praticable."
+            },
+            {
+              "to": "feed",
+              "condition": "Intrusion retirée et sécurité constatée."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "defend",
+          "goal": "Défendre un espace limité avec charge annoncée.",
+          "transitions": [
+            {
+              "to": "flee",
+              "condition": "Ouverture de repli constatée."
+            },
+            {
+              "to": "warn",
+              "condition": "Charge terminée, cible hors portée."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "flee",
+          "goal": "Conduire les membres existants par le corridor.",
+          "transitions": [
+            {
+              "to": "settle",
+              "condition": "Destination atteinte avec manifeste du groupe."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "settle",
+          "goal": "Se regrouper sans restaurer les pertes.",
+          "transitions": [
+            {
+              "to": "feed",
+              "condition": "Ressource accessible et danger non renouvelé."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "dead",
+          "goal": "Conserver la mort et les ressources restantes selon leur propriétaire ; aucune transition de résurrection.",
+          "transitions": []
+        }
+      ],
+      "persistence": {
+        "individualFacts": [
+          "Identité et entrée de catalogue, profil et version.",
+          "État vital, blessures, ressource ou preuve attachée.",
+          "Habitat, groupe, dernière position justifiée et transfert en attente.",
+          "Observations utiles avec modalité, incertitude et instant logique.",
+          "Stade adulte/juvénile, liens du groupe, membre séparé et destination de fuite."
+        ],
+        "aggregateFacts": [
+          "Cohorte des sujets jamais impliqués, habitat, stade et version.",
+          "Ressources disponibles, capacité et événements écologiques déjà appliqués.",
+          "Naissances juvéniles acquittées et capacités de l’habitat."
+        ],
+        "invariants": [
+          "Une unité vivante comptée soit en cohorte anonyme, soit comme individu suivi, soit en transit.",
+          "Aucun blessé, témoin ou sujet de quête fusionné dans une cohorte anonyme.",
+          "Identité technique de la source distincte de son identification perceptive.",
+          "Aucune évolution déclenchée par le temps civil du navigateur.",
+          "Cible R3, boss unique et règle de trophée restent chez leur propriétaire.",
+          "Un juvénile ne devient pas adulte après un rechargement.",
+          "Une harde déplacée n’est plus réinstanciée au départ.",
+          "Aucun passage unique de début de campagne bloqué sans issue prévue."
+        ]
+      },
+      "balanceParameters": [
+        {
+          "id": "initial-herd-size",
+          "value": 6,
+          "unit": "individus",
+          "min": 3,
+          "max": 10,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "juvenile-count",
+          "value": 2,
+          "unit": "individus",
+          "min": 0,
+          "max": 3,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "warning-distance",
+          "value": 4,
+          "unit": "largeurs-du-corps-de-reference",
+          "min": 2,
+          "max": 8,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "defensive-warning",
+          "value": 1.6,
+          "unit": "secondes-simulation-locale",
+          "min": 0.8,
+          "max": 3,
+          "status": "proposed-untested"
+        }
+      ]
+    },
+    {
+      "id": "SYS13-PROFILE-04",
+      "title": "Charognard mobile",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/ecologyV8.ts",
+          "symbol": "ECOLOGY_V8_ENEMY_BY_ID",
+          "limitation": "Candidat common--interplanetary-scavenger : ressource cadavre et transport par cargos décrits ; l’odorat détaillé ci-dessous est une proposition originale à autoriser explicitement."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "sampleScentAt",
+          "limitation": "Direction et intensité disponibles ; absence actuelle de contrôle des volumes d’air à corriger pour ce profil."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "advanceScentField",
+          "limitation": "Vieillissement et vent disponibles ; ne fournit ni quantité alimentaire ni droit sur un trophée."
+        }
+      ],
+      "perception": [
+        {
+          "channel": "odeur",
+          "obstructionRule": "Volume d’air connecté, vent et ancienneté ; aucun passage dans un compartiment étanche.",
+          "informationGranted": "Gradient vers une ressource odorante admissible.",
+          "informationDenied": "Identité exacte du cadavre ou coordonnées fraîches de son ancien propriétaire."
+        },
+        {
+          "channel": "vision",
+          "obstructionRule": "Ligne de vue et obstacle appliqués.",
+          "informationGranted": "Compétiteur visible, ressource restante observable.",
+          "informationDenied": "Inventaire caché d’une caisse fermée ou réserve infinie derrière la scène."
+        }
+      ],
+      "states": [
+        {
+          "id": "search-resource",
+          "goal": "Chercher une ressource accessible sans apparition gratuite.",
+          "transitions": [
+            {
+              "to": "inspect",
+              "condition": "Indice admissible d’une ressource réelle."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "inspect",
+          "goal": "Évaluer ressource et compétiteurs visibles.",
+          "transitions": [
+            {
+              "to": "feed",
+              "condition": "Quantité disponible et prélèvement autorisé."
+            },
+            {
+              "to": "yield",
+              "condition": "Danger observé trop élevé."
+            },
+            {
+              "to": "search-resource",
+              "condition": "Ressource épuisée ou piste expirée."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "feed",
+          "goal": "Consommer un lot réservé auprès du propriétaire.",
+          "transitions": [
+            {
+              "to": "rest",
+              "condition": "Repas borné achevé."
+            },
+            {
+              "to": "yield",
+              "condition": "Compétiteur menaçant ou blessure."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "yield",
+          "goal": "S’éloigner vers un abri connu.",
+          "transitions": [
+            {
+              "to": "inspect",
+              "condition": "Danger disparu et ressource encore disponible."
+            },
+            {
+              "to": "rest",
+              "condition": "Refuge atteint."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "rest",
+          "goal": "Conserver les effets du repas et les blessures.",
+          "transitions": [
+            {
+              "to": "migrate",
+              "condition": "Habitat insuffisant et route admissible réservée."
+            },
+            {
+              "to": "search-resource",
+              "condition": "Nouveau besoin après intervalle autorisé."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "migrate",
+          "goal": "Suivre un transfert vers un habitat compatible.",
+          "transitions": [
+            {
+              "to": "search-resource",
+              "condition": "Arrivée confirmée et source clôturée."
+            },
+            {
+              "to": "rest",
+              "condition": "Départ annulé avant réception, retour justifié."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "dead",
+          "goal": "Conserver la mort et les ressources restantes selon leur propriétaire ; aucune transition de résurrection.",
+          "transitions": []
+        }
+      ],
+      "persistence": {
+        "individualFacts": [
+          "Identité et entrée de catalogue, profil et version.",
+          "État vital, blessures, ressource ou preuve attachée.",
+          "Habitat, groupe, dernière position justifiée et transfert en attente.",
+          "Observations utiles avec modalité, incertitude et instant logique.",
+          "Lot consommé, quantité emportée et reçu de ressource ; dernier habitat et transfert de migration."
+        ],
+        "aggregateFacts": [
+          "Cohorte des sujets jamais impliqués, habitat, stade et version.",
+          "Ressources disponibles, capacité et événements écologiques déjà appliqués.",
+          "Matière organique disponible après prélèvements des autres propriétaires."
+        ],
+        "invariants": [
+          "Une unité vivante comptée soit en cohorte anonyme, soit comme individu suivi, soit en transit.",
+          "Aucun blessé, témoin ou sujet de quête fusionné dans une cohorte anonyme.",
+          "Identité technique de la source distincte de son identification perceptive.",
+          "Aucune évolution déclenchée par le temps civil du navigateur.",
+          "Cible R3, boss unique et règle de trophée restent chez leur propriétaire.",
+          "Un même morceau ne nourrit pas deux fois et ne reste pas simultanément dans le trophée.",
+          "La distribution common ne produit pas une téléportation interplanétaire.",
+          "Repas ou combat animal n’accorde aucune expérience au joueur absent."
+        ]
+      },
+      "balanceParameters": [
+        {
+          "id": "odor-range",
+          "value": 12,
+          "unit": "largeurs-du-corps-de-reference",
+          "min": 3,
+          "max": 18,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "one-meal-cap",
+          "value": 2,
+          "unit": "unites-ressource-ecologique",
+          "min": 1,
+          "max": 4,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "feeding-action",
+          "value": 6,
+          "unit": "secondes-simulation-locale",
+          "min": 2,
+          "max": 12,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "danger-recheck",
+          "value": 3,
+          "unit": "pas-ecologiques-autorises",
+          "min": 1,
+          "max": 8,
+          "status": "proposed-untested"
+        }
+      ]
+    },
+    {
+      "id": "SYS13-PROFILE-05",
+      "title": "Fouisseur vibratoire",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/ecologyV8.ts",
+          "symbol": "ECOLOGY_V8_ENEMY_BY_ID",
+          "limitation": "Candidat nivalis-k--ice-bore : impacts en surface décrits ; graphe de support et trajet souterrain R2 restent à construire."
+        },
+        {
+          "path": "app/game/ecologyEncounterV8.ts",
+          "symbol": "ecologyV8RuntimeProfile",
+          "limitation": "Classe burrowing historique issue de marqueurs ; ne prouve pas une galerie traversable ni une modification sauvegardée du terrain."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "resolveAiMovementLeash",
+          "limitation": "Bornes de déplacement existantes, insuffisantes pour une traversée sous plusieurs niveaux."
+        }
+      ],
+      "perception": [
+        {
+          "channel": "vibration",
+          "obstructionRule": "Support glacé connecté et matériau autorisé ; fissure ou cavité interrompt/atténue selon données.",
+          "informationGranted": "Impact récent, secteur approximatif, intensité.",
+          "informationDenied": "Localisation parfaite au-dessus d’un vide ou identité de l’émetteur."
+        },
+        {
+          "channel": "vision-emerged",
+          "obstructionRule": "Vue autorisée seulement après émergence, avec occultation réelle.",
+          "informationGranted": "Silhouette visible à portée après sortie.",
+          "informationDenied": "Vision générale à travers la glace pendant l’enfouissement."
+        }
+      ],
+      "states": [
+        {
+          "id": "listen",
+          "goal": "Rester dans une cavité réellement définie.",
+          "transitions": [
+            {
+              "to": "approach",
+              "condition": "Vibration admissible et chemin souterrain compatible."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "approach",
+          "goal": "Rejoindre une zone d’émergence valide.",
+          "transitions": [
+            {
+              "to": "telegraph",
+              "condition": "Point atteint, sortie libre et impact encore pertinent."
+            },
+            {
+              "to": "listen",
+              "condition": "Signal perdu et retour connu."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "telegraph",
+          "goal": "Annoncer l’émergence par fissure/son/indice.",
+          "transitions": [
+            {
+              "to": "emerge",
+              "condition": "Délai achevé, géométrie toujours admissible."
+            },
+            {
+              "to": "retreat",
+              "condition": "Support invalidé ou danger incompatible."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "emerge",
+          "goal": "Sortir et attaquer sur un volume physique.",
+          "transitions": [
+            {
+              "to": "retreat",
+              "condition": "Attaque terminée ou blessure."
+            },
+            {
+              "to": "listen",
+              "condition": "Zone dégagée et cavité d’origine accessible."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "retreat",
+          "goal": "Rentrer par une ouverture réellement conservée.",
+          "transitions": [
+            {
+              "to": "recover",
+              "condition": "Abri atteint sans franchissement interdit."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "recover",
+          "goal": "Conserver blessures et nouvelle géométrie.",
+          "transitions": [
+            {
+              "to": "listen",
+              "condition": "Repos d’action terminé, état vital inchangé."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "dead",
+          "goal": "Conserver la mort et les ressources restantes selon leur propriétaire ; aucune transition de résurrection.",
+          "transitions": []
+        }
+      ],
+      "persistence": {
+        "individualFacts": [
+          "Identité et entrée de catalogue, profil et version.",
+          "État vital, blessures, ressource ou preuve attachée.",
+          "Habitat, groupe, dernière position justifiée et transfert en attente.",
+          "Observations utiles avec modalité, incertitude et instant logique.",
+          "Cavité, support, point d’émergence et modification terrain acceptée par SYS-03."
+        ],
+        "aggregateFacts": [
+          "Cohorte des sujets jamais impliqués, habitat, stade et version.",
+          "Ressources disponibles, capacité et événements écologiques déjà appliqués."
+        ],
+        "invariants": [
+          "Une unité vivante comptée soit en cohorte anonyme, soit comme individu suivi, soit en transit.",
+          "Aucun blessé, témoin ou sujet de quête fusionné dans une cohorte anonyme.",
+          "Identité technique de la source distincte de son identification perceptive.",
+          "Aucune évolution déclenchée par le temps civil du navigateur.",
+          "Cible R3, boss unique et règle de trophée restent chez leur propriétaire.",
+          "Aucune traversée d’un niveau absent ou d’une paroi dure sur simple tag burrowing.",
+          "Une émergence qui détruit la dernière issue exige un secours authored avant activation."
+        ]
+      },
+      "balanceParameters": [
+        {
+          "id": "vibration-range",
+          "value": 10,
+          "unit": "largeurs-du-corps-de-reference",
+          "min": 3,
+          "max": 16,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "emergence-warning",
+          "value": 2,
+          "unit": "secondes-simulation-locale",
+          "min": 1,
+          "max": 4,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "emergence-recovery",
+          "value": 8,
+          "unit": "secondes-simulation-locale",
+          "min": 3,
+          "max": 16,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "active-emergence-sites",
+          "value": 1,
+          "unit": "sites",
+          "min": 1,
+          "max": 2,
+          "status": "proposed-untested"
+        }
+      ]
+    },
+    {
+      "id": "SYS13-PROFILE-06",
+      "title": "Sentinelle florale thermosensible",
+      "provenance": "original-game-design",
+      "sourceBindings": [
+        {
+          "path": "app/game/ecologyV8.ts",
+          "symbol": "ECOLOGY_V8_ENEMY_BY_ID",
+          "limitation": "Candidat oseris-iv--sentinel-orchid : iris thermosensible et impulsion proche décrits ; propagation physique, réserve et obstruction R2 restent proposées."
+        },
+        {
+          "path": "app/game/ecologyEncounterV8.ts",
+          "symbol": "ecologyV8RuntimeProfile",
+          "limitation": "Flore fixe rendue par une famille beast ; ce classement n’en fait ni un animal, ni un usager radio, ni une nouvelle race."
+        },
+        {
+          "path": "app/game/systems/huntSystems.ts",
+          "symbol": "perceivedNoise",
+          "limitation": "Réutilisable seulement pour un signal sonore effectivement défini ; ne donne pas une transmission interespèces garantie."
+        }
+      ],
+      "perception": [
+        {
+          "channel": "thermal",
+          "obstructionRule": "Contraste dans le volume accessible et écrans thermiques définis ; pas de traversée automatique des parois.",
+          "informationGranted": "Présence chaude et zone observée par l’iris.",
+          "informationDenied": "Identité, culpabilité, inventaire ou trajectoire hors volume."
+        }
+      ],
+      "states": [
+        {
+          "id": "dormant",
+          "goal": "Conserver son emplacement et sa réserve.",
+          "transitions": [
+            {
+              "to": "watch",
+              "condition": "Routine du monde compatible et réserve disponible."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "watch",
+          "goal": "Observer le volume thermique autorisé.",
+          "transitions": [
+            {
+              "to": "orient",
+              "condition": "Contraste admissible persistant."
+            },
+            {
+              "to": "dormant",
+              "condition": "Phase de repos autorisée."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "orient",
+          "goal": "Ouvrir l’iris vers une zone réellement perçue.",
+          "transitions": [
+            {
+              "to": "signal",
+              "condition": "Contact encore valide et coût du signal disponible."
+            },
+            {
+              "to": "watch",
+              "condition": "Contact disparu avant émission."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "signal",
+          "goal": "Émettre un événement physique local identifié.",
+          "transitions": [
+            {
+              "to": "recover",
+              "condition": "Événement créé et réserve débitée une seule fois."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "recover",
+          "goal": "Reconstituer la capacité seulement selon ressource et temps admis.",
+          "transitions": [
+            {
+              "to": "watch",
+              "condition": "Réserve disponible et repos terminé."
+            },
+            {
+              "to": "dormant",
+              "condition": "Ressource absente ou routine de repos."
+            },
+            {
+              "to": "dead",
+              "condition": "Mort ou destruction effectivement établie par le propriétaire du corps ; priorité sur les autres transitions."
+            }
+          ]
+        },
+        {
+          "id": "dead",
+          "goal": "Conserver la mort et les ressources restantes selon leur propriétaire ; aucune transition de résurrection.",
+          "transitions": []
+        }
+      ],
+      "persistence": {
+        "individualFacts": [
+          "Identité et entrée de catalogue, profil et version.",
+          "État vital, blessures, ressource ou preuve attachée.",
+          "Habitat, groupe, dernière position justifiée et transfert en attente.",
+          "Observations utiles avec modalité, incertitude et instant logique.",
+          "Position fixe, réserve de signal, dernière émission et lésions."
+        ],
+        "aggregateFacts": [
+          "Cohorte des sujets jamais impliqués, habitat, stade et version.",
+          "Ressources disponibles, capacité et événements écologiques déjà appliqués.",
+          "Capacité végétale et éventuelle reproduction végétale distincte ; aucune naissance animale."
+        ],
+        "invariants": [
+          "Une unité vivante comptée soit en cohorte anonyme, soit comme individu suivi, soit en transit.",
+          "Aucun blessé, témoin ou sujet de quête fusionné dans une cohorte anonyme.",
+          "Identité technique de la source distincte de son identification perceptive.",
+          "Aucune évolution déclenchée par le temps civil du navigateur.",
+          "Cible R3, boss unique et règle de trophée restent chez leur propriétaire.",
+          "Un appel perçu n’est pas annulé par la neutralisation ultérieure de la plante.",
+          "Les auditeurs perçoivent localement ; aucune radio humaine ni coordonnée garantie de cible.",
+          "La récupération de capacité ne ressuscite pas une plante détruite."
+        ]
+      },
+      "balanceParameters": [
+        {
+          "id": "thermal-range",
+          "value": 7,
+          "unit": "largeurs-du-corps-de-reference",
+          "min": 2,
+          "max": 12,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "signal-local-range",
+          "value": 10,
+          "unit": "largeurs-du-corps-de-reference",
+          "min": 3,
+          "max": 16,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "signal-cost",
+          "value": 1,
+          "unit": "unites-reserve-du-profil",
+          "min": 1,
+          "max": 1,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "reserve-capacity",
+          "value": 3,
+          "unit": "unites-reserve-du-profil",
+          "min": 1,
+          "max": 6,
+          "status": "proposed-untested"
+        },
+        {
+          "id": "signal-recovery",
+          "value": 12,
+          "unit": "secondes-simulation-locale",
+          "min": 5,
+          "max": 30,
+          "status": "proposed-untested"
+        }
+      ]
+    }
+  ]
+}

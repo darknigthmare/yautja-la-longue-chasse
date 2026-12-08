@@ -1,0 +1,312 @@
+{
+  "schemaVersion": 1,
+  "systemId": "SYS-05",
+  "status": "design-only-not-executed",
+  "sourceDocument": "SYS05-OCCUPATION-RAVITAILLEMENT-R1-20261208.md",
+  "scenarios": [
+    {
+      "id": "SYS05-QA-001",
+      "title": "Victoire historique conservée et activation explicite",
+      "preconditions": [
+        "Archive Conquest V1 valide avec une région capturée et une victoire de duel consignée.",
+        "Aucune extension d’occupation activée."
+      ],
+      "steps": [
+        "Charger l’archive puis ouvrir le dossier R1.",
+        "Consulter le contrôle historique sans activer l’extension.",
+        "Tenter une activation sans propriétaire de théâtre admissible, puis avec un contexte d’essai explicitement accepté.",
+        "Dans cet essai, provoquer une contestation du site et recharger."
+      ],
+      "expected": [
+        "La première consultation ne modifie aucun octet de progression historique.",
+        "L’activation incomplète est refusée ; le contexte d’essai n’attribue rien à la campagne personnelle.",
+        "La contestation conserve les points accomplis et la victoire V1 ; l’état de présence figure séparément."
+      ],
+      "invariants": [
+        "Aucune réouverture rétroactive de point V1.",
+        "Aucune garnison, dette, perte de rang ni revenu inventé lors de la migration."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-002",
+      "title": "Même résultat présenté par plusieurs modes",
+      "preconditions": [
+        "Un résultat tactique admissible porte des identifiants stables de contexte, mission, tentative et théâtre.",
+        "Le prototype dispose du raccord de preuve spécifié."
+      ],
+      "steps": [
+        "Consigner la victoire depuis son mode d’origine.",
+        "Présenter le même reçu depuis la table de guerre puis depuis une autre vue de mode.",
+        "Recharger et présenter encore le reçu."
+      ],
+      "expected": [
+        "Une seule transition vers la sécurisation est créée.",
+        "Les affichages relisent le même résultat ; les ressources, incidents et récompenses ne sont pas recréés.",
+        "Un rapport V115 portant campaignMutation=false reste une preuve en lecture seule tant que le raccord campagne n’est pas livré."
+      ],
+      "invariants": [
+        "Un résultat source unique, un seul effet autorisé.",
+        "Une cohérence de source seule n’autorise pas une conquête de campagne."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-003",
+      "title": "Garde unique, relève physique et dernier garde",
+      "preconditions": [
+        "Deux personnes aptes sont présentes au site ; une troisième est réservée à Outer Ops.",
+        "Le contrat d’identité globale est disponible dans le contexte qualifié."
+      ],
+      "steps": [
+        "Tenter d’affecter la personne déjà réservée.",
+        "Affecter un garde présent et tenter de le déployer simultanément en chasse et en RTS.",
+        "Préparer sa relève avant arrivée du remplaçant.",
+        "Faire arriver le remplaçant puis retirer le dernier garde d’un autre site."
+      ],
+      "expected": [
+        "Les affectations incompatibles sont refusées sans création de doublon.",
+        "Le garde reste sur place jusqu’à une relève ou un retrait valide.",
+        "Le retrait du dernier garde demande une confirmation explicite et ne crée aucun revenu immédiat."
+      ],
+      "invariants": [
+        "Même identité et même localisation logique dans les parcours liés.",
+        "Personne morte, disparue ou indisponible jamais employée comme garde apte."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-004",
+      "title": "Route coupée après une première livraison",
+      "preconditions": [
+        "Plan V105 valide sur trois dépôts voisins contrôlés.",
+        "Premier tronçon livré et reçu conservé ; second tronçon pas encore résolu."
+      ],
+      "steps": [
+        "Rompre le contrôle ou l’accès du second tronçon.",
+        "Tenter de réserver la suite.",
+        "Recharger le front, retirer le plan puis préparer un trajet possible depuis la position effective."
+      ],
+      "expected": [
+        "La réservation est refusée avec la cause exacte.",
+        "Les lots déjà livrés restent au premier dépôt ; aucun lot n’atteint le dernier dépôt.",
+        "Le retrait libère seulement les réservations annulables ; le nouveau plan ne restaure aucune dépense."
+      ],
+      "invariants": [
+        "Une étape voisine par tour dans la tranche V105.",
+        "Plan conservé ou supprimé sans stock invisible ni téléportation."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-005",
+      "title": "Interception et perte partielle d’un chargement",
+      "preconditions": [
+        "Dépôt source avec lots distincts ; seule une quantité bornée est engagée.",
+        "Un passage expose le convoi à une intervention jouée ou une résolution stratégique identifiée."
+      ],
+      "steps": [
+        "Engager le lot et laisser le reliquat au dépôt.",
+        "Résoudre une interception avec perte d’une partie du lot et un porteur blessé identifié.",
+        "Représenter le même résultat par le débrief stratégique.",
+        "Acheminer le reliquat du convoi à un dépôt accessible puis recharger."
+      ],
+      "expected": [
+        "Seule la quantité effectivement perdue est retirée ou transférée selon la preuve.",
+        "Les réserves restées à l’arrière sont inchangées.",
+        "La blessure réduit les disponibilités réelles ; aucun deuxième effet au débrief.",
+        "La réception finale crédite exactement la quantité encore transportée."
+      ],
+      "invariants": [
+        "Conservation des quantités et des personnes.",
+        "Aucun double règlement entre séquence jouée et résultat stratégique."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-006",
+      "title": "Réserve insuffisante et crise motivée",
+      "preconditions": [
+        "Halte avec mandat actif, dépenses connues et horizon d’alerte défini.",
+        "Aucune nouvelle livraison confirmée."
+      ],
+      "steps": [
+        "Confirmer un tour menant sous l’horizon logistique.",
+        "Ouvrir plusieurs fois le site et le même avertissement.",
+        "Tenter une opération dont le coût excède les réserves.",
+        "Choisir ravitaillement, réduction d’engagement ou repli."
+      ],
+      "expected": [
+        "L’alerte expose les besoins connus et les choix disponibles.",
+        "Une même échéance ne produit qu’une hausse de pression.",
+        "L’opération non finançable est refusée ; pas de massacre automatique de la garnison.",
+        "Le choix est repris après rechargement et n’ajoute pas de réserve future au stock présent."
+      ],
+      "invariants": [
+        "Pressions liées à des événements uniques.",
+        "Aucune conversion tacite entre RAV et S/M/I."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-007",
+      "title": "Passage neutre distinct de souveraineté et de dépôt",
+      "preconditions": [
+        "Un territoire neutre possède un droit de transit valide mais aucun accord de dépôt.",
+        "Le voisinage réel permet un passage."
+      ],
+      "steps": [
+        "Faire évaluer la route de passage.",
+        "Tenter une livraison V105 dans le dépôt neutre sans adaptateur ni accord.",
+        "Consulter bannière, recettes et droits de chasse.",
+        "Faire expirer le transit lors d’un tour confirmé et réévaluer les nouveaux ordres."
+      ],
+      "expected": [
+        "Le passage suit les droits applicables ; aucune annexion n’est accordée.",
+        "La livraison non autorisée est refusée sans perdre ou créer un lot.",
+        "Le transit ne donne ni recettes ni droit général de chasse.",
+        "Les ordres futurs sont réévalués ; les faits déjà résolus restent archivés."
+      ],
+      "invariants": [
+        "Accès, stock et souveraineté sont distincts.",
+        "Les contrats V105 ne sont pas étendus silencieusement."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-008",
+      "title": "Attaque non attribuée et jugement séparé",
+      "preconditions": [
+        "Pacte actif entre deux autorités identifiées.",
+        "Une attaque est constatée, sans preuve suffisante de son auteur."
+      ],
+      "steps": [
+        "Enregistrer le constat et consulter les clauses menacées.",
+        "Suspendre si nécessaire le trajet exposé.",
+        "Escorter un témoin ou rapporter une preuve terrain.",
+        "Transmettre les faits à SYS-06 puis recevoir sa décision admissible."
+      ],
+      "expected": [
+        "La sécurité locale peut changer sans déclarer un clan coupable.",
+        "Aucune déclaration Bad Blood ni rupture punitive automatique n’est produite par une jauge.",
+        "Les preuves conservent leurs lacunes ; seule une décision compétente change les droits correspondants."
+      ],
+      "invariants": [
+        "Accusation distincte d’un verdict.",
+        "Un avertissement militaire ne crée pas de mandat Enforcer."
+      ],
+      "priority": "P1",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-009",
+      "title": "Retrait partiel avec blessés et caisse laissée",
+      "preconditions": [
+        "Site contesté avec route de repli accessible.",
+        "Un blessé et un lot dépassent ensemble la capacité disponible."
+      ],
+      "steps": [
+        "Arrêter le manifeste en annonçant l’élément laissé sur place.",
+        "Commencer le déplacement, porter le blessé et sauvegarder au milieu du parcours.",
+        "Recharger puis rejoindre la destination.",
+        "Consulter le site évacué et les disponibilités du groupe."
+      ],
+      "expected": [
+        "L’état reprend avec les mêmes personnes, quantités et réservations.",
+        "Seuls les acteurs arrivés redeviennent disponibles selon leur état de santé.",
+        "La caisse laissée conserve sa localisation jusqu’à un événement prouvé.",
+        "Le site perd la présence pertinente sans effacer la victoire tactique historique."
+      ],
+      "invariants": [
+        "Retour réel, pas de téléportation au clic de retrait.",
+        "Aucune guérison, recrue ou trophée créés par l’évacuation."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-010",
+      "title": "Écriture refusée ou conflit entre onglets",
+      "preconditions": [
+        "Dossier d’occupation chargé à une révision connue.",
+        "Un second onglet peut modifier le même propriétaire, ou le stockage peut refuser l’écriture."
+      ],
+      "steps": [
+        "Préparer une relève et un engagement de livraison.",
+        "Modifier l’archive dans le second onglet avant confirmation, puis tenter de confirmer dans le premier.",
+        "Répéter avec refus d’écriture.",
+        "Recharger l’état archivé et reprendre l’opération autorisée."
+      ],
+      "expected": [
+        "Le verrou refuse la confirmation périmée ou non durable.",
+        "L’interface n’annonce aucune occupation, livraison ou relève sauvegardée.",
+        "Le brouillon récupérable et les conséquences confirmées sont distingués.",
+        "Une reprise ne crédite pas deux fois les mêmes ressources."
+      ],
+      "invariants": [
+        "Pas d’écrasement d’une archive concurrente.",
+        "Le fence d’un store n’est pas annoncé comme transaction inter-stores."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-011",
+      "title": "Horloge de tours, fermeture et engagement temporel",
+      "preconditions": [
+        "Mandat provisoire à échéance future en tours confirmés.",
+        "Opération Outer Ops ayant ses propres dates en millisecondes."
+      ],
+      "steps": [
+        "Fermer puis rouvrir le jeu après un délai réel.",
+        "Comparer les deux horloges sans confirmer de tour stratégique.",
+        "Confirmer un tour puis proposer un saut d’époque avec crise en attente."
+      ],
+      "expected": [
+        "Le temps réel seul ne crée pas des tours, raids ou pénuries R1.",
+        "Outer Ops conserve son contrat propre sans conversion arbitraire.",
+        "Le tour confirmé applique chaque conséquence une seule fois.",
+        "Le saut d’époque annonce ou résout les engagements bloquants selon SYS-16, sans disparition cachée d’un personnage."
+      ],
+      "invariants": [
+        "Unités de temps explicites et distinctes.",
+        "Pas de punition d’absence inventée par la simulation d’occupation."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    },
+    {
+      "id": "SYS05-QA-012",
+      "title": "Import incompatible et limites de fin d’archive",
+      "preconditions": [
+        "Archive locale valide conservée avant import.",
+        "Fixtures : autre planète, contexte exercice/campagne mélangé, version future, identité absente, révision proche des bornes V105."
+      ],
+      "steps": [
+        "Tenter chaque import incompatible sans remplacer l’archive saine.",
+        "Charger un plan valide proche de sa limite de tours/révisions.",
+        "Tenter une nouvelle séquence ne laissant pas assez de marge pour sa résolution et son retrait.",
+        "Terminer ou retirer le plan encore admissible."
+      ],
+      "expected": [
+        "Les imports incompatibles sont refusés avec leur cause ; archive initiale conservée.",
+        "Aucune personne, dette ou victoire n’est recréée pour compléter un champ manquant.",
+        "Une séquence impossible à clore est refusée avant engagement.",
+        "Les voies de résolution et retrait autorisées restent praticables."
+      ],
+      "invariants": [
+        "Compatibilité explicite, sans migration automatique prétendue.",
+        "Préservation des marges et limites du propriétaire existant."
+      ],
+      "priority": "P0",
+      "executionStatus": "not-executed"
+    }
+  ]
+}

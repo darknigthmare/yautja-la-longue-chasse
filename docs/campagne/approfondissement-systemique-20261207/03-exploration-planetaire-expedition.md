@@ -1,5 +1,7 @@
 # SYS-03 — Exploration planétaire — expédition et évacuation
 
+**Approfondissement R1 — 8 décembre 2026 :** [expéditions multi-niveaux, routes, camps et dangers persistants](SYS03-EXPEDITIONS-MULTINIVEAUX-R1-20261208.md), avec audit des modules réels, quatre parcours originaux et [12 recettes non exécutées](SYS03-SCENARIOS-R1-20261208.json). Voir les [contrats du lot parallèle](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md). Ce complément reste à implémenter.
+
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
 > **Périmètre et priorité.** Une planète est un territoire à explorer par routes et profondeurs réelles ; la découverte n'a de valeur que si son accès, son risque et son retour sont joués.
