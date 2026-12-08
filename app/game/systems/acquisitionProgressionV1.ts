@@ -30,6 +30,8 @@ import { tribunalAccessV147 } from "./honorTribunalV147";
 import type { OwnershipKindV1 } from "./ownershipRegistryV1";
 import { ADDITIONAL_STAT_BLUEPRINTS_V1 } from "./acquisitionStatBlueprintsV1";
 import { companionWardrobeForV21, isOriginalYautjaWardrobeEligibleV21 } from "./companionWardrobeV21";
+import { companionMasteryRecordForV22, companionMasterySnapshotV22,
+  isCompanionMasteryEligibleV22 } from "./companionMasteryV22";
 
 /**
  * Catalogue de lecture, NON fournisseur d'acquisition.
@@ -74,7 +76,7 @@ export interface AcquisitionProgressionProfileV1 {
   targetCap: number;
   tier: number;
   rarity: string;
-  levelSource: "proposal" | "native-bond-stage" | "native-upgrade-stage";
+  levelSource: "proposal" | "native-bond-stage" | "native-upgrade-stage" | "earned-field-mastery";
   currentStage: number | null;
   currentStageLabel: string;
   owned: boolean;
@@ -537,6 +539,10 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       const canChooseWardrobeV21 = isOriginalYautjaWardrobeEligibleV21(def.id);
       const outfitV21 = canChooseWardrobeV21 && agreementRecorded
         ? companionWardrobeForV21(residence.state, def.id) : null;
+      const masteryEligible = agreementRecorded && isCompanionMasteryEligibleV22(def.id);
+      const fieldMastery = masteryEligible
+        ? companionMasterySnapshotV22(def.id, companionMasteryRecordForV22(residence.state, def.id))
+        : null;
       const tier = young ? (young.rarity === "légendaire" ? 5 : young.rarity === "élite" ? 4 : 3)
         : historical ? historical.requiredRank==="elite"?4:2
         : rare ? 4 : isCadet ? 1 : crew ? 3 : field ? 2 : 2;
@@ -602,6 +608,18 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
           "", outfitV21 ? "runtime" : "missing"),
         stat("wardrobeV21LaserTint", "Couleur de la visée", outfitV21?.laserColorId ?? null,
           "", outfitV21 ? "runtime" : "missing"),
+        stat("masteryV22Xp", "XP de maîtrise acquis sur le terrain", fieldMastery?.xp ?? null,
+          "XP", fieldMastery ? "runtime" : "missing"),
+        stat("masteryV22Level", "Niveau de maîtrise personnel", fieldMastery?.level ?? null,
+          "/50", fieldMastery ? "runtime" : "missing"),
+        stat("masteryV22Hunts", "Chasses personnellement extraites", fieldMastery?.hunts ?? null,
+          "preuves", fieldMastery ? "runtime" : "missing"),
+        stat("masteryV22AttackBonus", "Bonus dégâts de maîtrise", fieldMastery?.damageBonus ?? null,
+          "points", fieldMastery ? "runtime" : "missing"),
+        stat("masteryV22AttackCadence", "Cadence de maîtrise", fieldMastery?.attackCooldownMultiplier ?? null,
+          "multiplicateur", fieldMastery ? "runtime" : "missing"),
+        stat("masteryV22NextLevelXp", "XP au prochain palier de maîtrise", fieldMastery?.nextLevelXp ?? null,
+          "XP", fieldMastery ? "runtime" : "missing"),
         stat("experience","Expérience et progression individuelle",null,"XP","design-only"),
         stat("loyalty","Niveau de loyauté",null,"/100","design-only"),
         stat("weaponMastery","Maîtrise des armes",null,"/100","design-only"),
@@ -613,8 +631,10 @@ function companionProfiles(save: SaveGame): AcquisitionProgressionProfileV1[] {
       return {
         kind:isCadet?"acolyte":"companion",id:def.id,label:def.name,sourceId:def.id,
         tier,rarity:grade(tier),recommendedLevel:tierLevel(tier),targetCap:50,
-        currentStage:null,currentStageLabel:"Niveau/XP personnel encore à implémenter",
-        levelSource:"proposal",owned,
+        currentStage:fieldMastery?.level ?? null,
+        currentStageLabel:fieldMastery ? fieldMastery.xp + " XP · " + fieldMastery.hunts +
+          " chasse(s) avec extraction" : "Maîtrise personnelle non débloquée (accord/terrain requis)",
+        levelSource:fieldMastery ? "earned-field-mastery" : "proposal",owned,
         acquisition:[
           way("agreement",def.source==="pilot"?"runtime":"non-ownership",
             def.source==="pilot" ? (rare
