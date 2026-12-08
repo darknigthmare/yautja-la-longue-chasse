@@ -192,6 +192,8 @@ test('SYS-02 R1C — critical hull can send an SOS without receiving a fictitiou
   state=act(state,{kind:'send-distress'});
   assert.ok(state.trip.distressR1C);
   assert.equal(state.trip.distressR1C.hullInstanceId,physical.instanceId);
+  assert.equal(state.distressLogR1C.length,1);
+  assert.equal(state.distressLogR1C[0].status,'sent-unacknowledged');
   assert.equal(state.arrivals.length,0);
   assert.equal(routes.actSpaceRoutesV159(state,{kind:'send-distress'},ctx).accepted,false);
   assert.equal(routes.actSpaceRoutesV159(state,{kind:'advance'},ctx).accepted,false);
@@ -206,6 +208,32 @@ test('SYS-02 R1C — critical hull can send an SOS without receiving a fictitiou
   });
   assert.match(html,/data-space-hull-r1c="critical"/);
   assert.match(html,/Balise de détresse émise/);
+  // A return is not a fake rescue: the signal's origin remains in the journal
+  // even when the ship later reaches a system under its own power.
+  state=act(state,{kind:'begin-return'});
+  while(state.trip.returnV1) {
+    if(state.trip.returnV1.phase==='align'){
+      while(state.trip.returnV1.lateral!==0)
+        state=act(state,{kind:'return-steer',direction:state.trip.returnV1.lateral>0?-1:1});
+      state=act(state,{kind:'return-align'});
+    } else if(state.trip.returnV1.phase==='burn'){
+      state=act(state,{kind:'return-throttle',direction:1});
+      state=act(state,{kind:'return-burn'});
+    } else {
+      state=act(state,{kind:'return-throttle',direction:-1});
+      state=act(state,{kind:'return-dock'});
+    }
+  }
+  assert.equal(state.trip,null);
+  assert.equal(state.distressLogR1C.length,1);
+  const docked=qa.render('app/game/SpaceRoutesPanelV159.tsx',{
+    ownerCreatedAt:owner,state,ship:physical,
+    onAction:()=>({accepted:false,changed:false,state,message:''}),
+  });
+  assert.match(docked,/data-space-last-distress-r1c/);
+  const duplicate=structuredClone(state);
+  duplicate.distressLogR1C.push(duplicate.distressLogR1C[0]);
+  assert.equal(routes.inspectSpaceRoutesV159(duplicate,owner).status,'invalid-save');
 });
 
 test('SYS-02 R1C — destroyed hull refuses propulsion and keeps a call for future rescue',()=>{
