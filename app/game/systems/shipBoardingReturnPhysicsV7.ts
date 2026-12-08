@@ -98,7 +98,7 @@ export function projectBoardingReturnWorldV7(
  * generated ship. Injury and actor coordinates are not part of this signature. */
 export function sameBoardingWorldV7(
   projected: BoardingReturnWorldV7, source: Pick<BoardingReturnWorldSourceV7,
-    "width" | "floorY" | "platforms" | "climbables" | "hazards">,
+    "width" | "floorY" | "platforms" | "climbables" | "hazards"> & { minY?: number },
 ): boolean {
   const reverse = <T extends {x:number;width:number}>(item:T):T =>
     ({...item, x: source.width - item.x - item.width});
@@ -107,6 +107,7 @@ export function sameBoardingWorldV7(
     climbables:source.climbables.map(reverse),
     hazards:source.hazards.map(reverse)};
   return projected.width === observed.width && projected.floorY === observed.floorY &&
+    projected.minY === (source.minY ?? 0) &&
     JSON.stringify(projected.platforms) === JSON.stringify(observed.platforms) &&
     JSON.stringify(projected.climbables) === JSON.stringify(observed.climbables) &&
     JSON.stringify(projected.hazards) === JSON.stringify(observed.hazards);
