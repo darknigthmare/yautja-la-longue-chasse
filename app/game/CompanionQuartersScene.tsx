@@ -14,13 +14,15 @@ import residentHoundArt from './data/residentHoundArtV147.json';
 import { isResidentHoundIdV147 } from './systems/huntingHoundsV147';
 import { expeditionMemberAppearance, expeditionMemberLoadout, type ExpeditionMemberId } from './systems/planetInsertion';
 import { acolyteAppearanceV1, acolyteLoadoutV1, isAcolyteCandidateV1 } from './systems/acolyteProfilesV1';
+import { companionWardrobeAppearanceV21, companionWardrobeForV21 } from './systems/companionWardrobeV21';
 import { isRareHuntCompanionV1 } from './systems/rareHuntCompanionsV1';
 import { isKnownYoungBloodV1 } from './systems/knownYoungBloodCompanionsV1';
 import { isHistoricalYoungBloodV1 } from './systems/historicalYoungBloodsV1';
 import type { ClanShipNpcId } from './systems/clanShipOperations';
 import { projectShipInterior25d } from './systems/shipInterior25d';
 import {
-  companionResidencePresence, type CompanionHost, type CompanionPilotId, type CompanionPresence,
+  companionResidencePresence, inspectCompanionResidence,
+  type CompanionResidenceState, type CompanionHost, type CompanionPilotId, type CompanionPresence,
 } from './systems/companionResidence';
 import styles from './CompanionQuartersScene.module.css';
 
@@ -64,6 +66,8 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
 }) {
   const entries = useMemo(() => companionResidencePresence(save, site === 'personal'
     ? { kind: 'personal', shipId } : { kind: 'clan', shipId: 'avp-predator-mothership' }), [save, site, shipId]);
+  const wardrobeState=useMemo(()=>inspectCompanionResidence(save.companionResidence,save.createdAt).state,
+    [save.companionResidence,save.createdAt]);
   const patients = entries.filter(entry => entry.avatarVisible && entry.location === 'medical' &&
     !isResidentHoundIdV147(entry.id) && entry.avatarRoomId === roomId && !suppressedAvatarIds.includes(entry.id))
     .sort((a, b) => a.id.localeCompare(b.id));
@@ -81,7 +85,7 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
       <span className={styles.gallery} aria-hidden="true" style={{ width: socket.width + 28 }} />
       {art && <NativeBitmap asset={art} width={socket.width} height={socket.height} />}
       {entry.avatarVisible && entry.avatarRoomId === roomId && (entry.location !== 'medical' || isResidentHoundIdV147(entry.id)) &&
-        !suppressedAvatarIds.includes(entry.id) && <ResidentActor entry={entry} site={site} />}
+        !suppressedAvatarIds.includes(entry.id) && <ResidentActor entry={entry} site={site} wardrobeState={wardrobeState} />}
       {reservedForCare
         ? <div className={styles.reservedLabel} data-companion-reserved-label={entry.id}
           style={{ top: -socket.height - 85 }}>Alcôve réservée</div>
@@ -94,7 +98,7 @@ export default memo(function CompanionQuartersScene({ save, site, shipId, roomId
         data-companion-medical-x={socket.x} data-companion-medical-y={socket.y}
         style={{ left: position.x, top: position.y, zIndex: site === 'personal' ? 31 : 471 }}>
         <span className={styles.gallery} style={{ width: socket.width }} aria-hidden="true" />
-        <ResidentActor entry={entry} site={site} />
+        <ResidentActor entry={entry} site={site} wardrobeState={wardrobeState} />
         <div className={styles.label} data-companion-medical-label={entry.id}
           style={{ top: socket.labelTop }} title={`${entry.definition.name} · En soins · services suspendus`}>
           <strong>{entry.definition.name}</strong><span>En soins · indisponible</span>
@@ -114,30 +118,32 @@ function NativeBitmap({ asset, width, height }: { asset: NativeArt; width: numbe
       width: asset.sourceWidth * scale, height: asset.sourceHeight * scale, pointerEvents: 'none' }} />;
 }
 
-function ResidentActor({ entry, site }: { entry: CompanionPresence; site: CompanionHost['kind'] }) {
+function ResidentActor({ entry, site, wardrobeState }: { entry: CompanionPresence;
+  site: CompanionHost['kind']; wardrobeState: CompanionResidenceState | null }) {
   const definition = entry.definition;
   const art = definition.source === 'pilot' ? pilotArt[definition.id as CompanionPilotId] : null;
   const isAcolyte = isAcolyteCandidateV1(definition.id);
   const isRare = isRareHuntCompanionV1(definition.id);
   const isKnownYoungBlood = isKnownYoungBloodV1(definition.id);
   const isHistorical = isHistoricalYoungBloodV1(definition.id);
+  const wardrobe=companionWardrobeForV21(wardrobeState,definition.id);
   if (definition.source === 'pilot' && !art && !isAcolyte && !isRare && !isKnownYoungBlood && !isHistorical) return null;
   const width = site === 'personal' ? 108 : 120;
   const height = site === 'personal' ? 147 : 168;
   return <div className={styles.resident} data-companion-avatar={entry.id} data-companion-actor-location={entry.location}
     data-companion-motion={definition.source === 'triad' || isAcolyte || isRare || isKnownYoungBlood || isHistorical ? 'existing-rig-idle' : 'static'} role="img" aria-label={`${definition.name} · ${locationLabel[entry.location]}`}>
     <span className={styles.actorShadow} aria-hidden="true" />
-    {isAcolyte && <HunterRigPreview appearance={acolyteAppearanceV1(definition.id as 'cadet-sable' | 'cadet-cendre')}
+    {isAcolyte && <HunterRigPreview appearance={companionWardrobeAppearanceV21(acolyteAppearanceV1(definition.id as 'cadet-sable' | 'cadet-cendre'),wardrobe)}
       {...acolyteLoadoutV1(definition.id as 'cadet-sable' | 'cadet-cendre')}
       size={width} pose="idle" phase={0} speed={0} facing={1}
       label={definition.name} style={{ position: 'absolute', left: -width / 2,
         top: -width * HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width }} />}
-    {(isRare || isKnownYoungBlood || isHistorical) && <HunterRigPreview appearance={expeditionMemberAppearance(definition.id as ExpeditionMemberId)}
+    {(isRare || isKnownYoungBlood || isHistorical) && <HunterRigPreview appearance={companionWardrobeAppearanceV21(expeditionMemberAppearance(definition.id as ExpeditionMemberId),wardrobe)}
       {...expeditionMemberLoadout(definition.id as ExpeditionMemberId)}
       size={width} pose="idle" phase={0} speed={0} facing={1}
       label={definition.name} style={{ position: 'absolute', left: -width / 2,
         top: -width * HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width }} />}
-    {definition.source === 'triad' && <HunterRigPreview appearance={expeditionMemberAppearance(definition.id as ExpeditionMemberId)}
+    {definition.source === 'triad' && <HunterRigPreview appearance={companionWardrobeAppearanceV21(expeditionMemberAppearance(definition.id as ExpeditionMemberId),wardrobe)}
       {...expeditionMemberLoadout(definition.id as ExpeditionMemberId)} size={width} pose="idle" phase={0} speed={0} facing={1}
       label={definition.name} style={{ position: 'absolute', left: -width / 2, top: -width * HUNTER_RIG_CANVAS.groundY / HUNTER_RIG_CANVAS.width }} />}
     {definition.source === 'clan' && <HomeworldNpcSpriteV84 npcId={clanShipCrewArtIdentity(definition.id as ClanShipNpcId)} role={CLAN_SHIP_CREW_ART_ROLES[definition.id as ClanShipNpcId]} height={height} facing={-1} />}
