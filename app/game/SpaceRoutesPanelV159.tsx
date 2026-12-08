@@ -5,6 +5,7 @@ import { W3S18RoutePostContext } from "./W3S18RoutePostContext";
 import { GalaxyRouteDestinationContext } from "./GalaxyRouteDestinationContext";
 import styles from "./SpaceRoutesPanelV159.module.css";
 import { shipForId } from "./shipCatalogue";
+import SpaceRescueHomingPanelR1E from "./SpaceRescueHomingPanelR1E";
 import { pendingSpaceTravelContactV1 } from "./systems/spaceTravelBoardingV1";
 import { routeHullStatusR1C, SPACE_ROUTE_HULL_RESTRICTED_R1C } from "./systems/spaceRouteHullR1C";
 import { hullKitStockR1D, SPACE_HULL_KIT_GAIN_R1D } from "./systems/spaceHullSupplyR1D";
@@ -45,9 +46,11 @@ export interface SpaceRoutesPanelV159Props {
    * the two sourced choices in the same row. Absent: the two buttons alone.
    */
   incidentPilot?: ReactNode;
+  /** Actual clan posts available for the radio acknowledgment; no fabricated rescue. */
+  rescueCrewReady?: boolean;
 }
 
-export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disabled = false, onAction, travelContact, incidentPilot }: SpaceRoutesPanelV159Props) {
+export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disabled = false, onAction, travelContact, incidentPilot, rescueCrewReady = false }: SpaceRoutesPanelV159Props) {
   const [message, setMessage] = useState<string | null>(null);
   const mapDestination = useContext(GalaxyRouteDestinationContext);
   const confirmW3S18Post = useContext(W3S18RoutePostContext);
@@ -69,6 +72,9 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
   const shipLockerR1D=view.shipHullSuppliesR1D;
   const kitStockR1D=shipLockerR1D?.hullInstanceId===ship.instanceId &&
     shipLockerR1D?.shipId===ship.shipId ? hullKitStockR1D(shipLockerR1D) : 0;
+  const rescueOriginR1E=trip?.distressR1C ? {ownerCreatedAt,tripId:trip.tripId,routeId:trip.routeId,
+    hullInstanceId:trip.distressR1C.hullInstanceId,atLeg:trip.distressR1C.atLeg} : null;
+  const rescueRecordR1E=trip ? view.rescueHomingLogR1E?.find(item=>item.tripId===trip.tripId) ?? null : null;
   const neutralContactBeforeReturn = pendingSpaceTravelContactV1(view, ship)?.stance === "passant";
   const itineraryOrigin = trip?.toSystemId ?? view.currentSystemId;
   const itinerary = destination ? planSpaceRouteV159(itineraryOrigin, destination) : null;
@@ -166,6 +172,11 @@ export default function SpaceRoutesPanelV159({ ownerCreatedAt, state, ship, disa
         </section>
       )}
 
+      {rescueOriginR1E && (
+        <SpaceRescueHomingPanelR1E origin={rescueOriginR1E} record={rescueRecordR1E}
+          crewReady={rescueCrewReady} disabled={disabled}
+          onAction={onAction} />
+      )}
       {!trip && lastDistressR1C && (
         <p className={styles.note} data-space-last-distress-r1c={lastDistressR1C.tripId}>
           Dernière détresse : signal émis sur {lastDistressR1C.routeId}, à l'étape {lastDistressR1C.atLeg}.
