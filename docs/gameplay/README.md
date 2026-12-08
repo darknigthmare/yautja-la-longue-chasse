@@ -11,6 +11,15 @@
 - **Non livré :** vrai art 1:1 de carrosserie par morceau, remorque/garage de Clan Ship, vente/revente, échanger des pièces via loot, récupération d'épaves, plusieurs voitures en escouade.
 
 
+## V20 — Héros historiques, héritiers, factions et 53 presets réconciliés
+
+- **[Bible complète de couverture V20](heros-historiques-heritiers-factions-v20.md)** : **7 chasseurs historiques filmés ajoutés** (Wolf 2004, Crucified/Classic, Berserker, Falconer, Tracker en 2010 ; Fugitive et Upgrade en 2018), **7 successeurs originaux** sans parenté officielle inventée. Les Super Predators et Upgrade ne proposent qu'une **trêve alternative Bad Blood**, pas un recrutement honorable gratuit.
+- **[Source V20](../../app/game/systems/additionalCanonicalHeroesV20.ts)** : dates de l'histoire et non de la commercialisation, rang/honneur/justice, trois décisions, mission réelle, équipement déjà catalogué, id du personnage distinct, droits de départ. Le calendrier contient **12 échéances**, le recrutement **36 profils pilotables** dont les originaux antérieurs, et **33 parcours de loyauté de six chasses = 198 contrats de terrain** sur maps existantes.
+- **[Inventaire des 53 presets](../../app/game/systems/additionalHeroSourceAuditV20.ts)** : les 19 derniers presets (Lost Tribe, Bull, Bonegrill, gardes de temple, Stone Heart, Cleopatra, Valkyrie, Bionic, Hashori, etc.) sont recensés dans **56 dossiers de couverture**, sans prétendre qu'un rôle est un individu ni qu'un chasseur vivant a un héritier posthume.
+- **[Plans d'animation V20](../../app/game/systems/additionalHeroArtV20.ts)** : **14 ensembles de héros/héritiers, 168 nouvelles pièces à dessiner** ; total du chantier historique et V20 **21 ensembles / 227 pièces**. Rigs existants seulement, **zéro nouveau PNG ou sprite certifié 1:1**. Double plasmacaster/fouet de Wolf, drone Falconer, meute Tracker et géométrie Upgrade restent des productions spécifiques.
+- **[Tests du roster V20](../../tests/canonical-heroes-v20.test.mjs)**, **[sources 53/53](../../tests/additional-hero-source-audit-v20.test.mjs)**, **[sprites](../../tests/known-hunter-modular-art-v1.test.mjs)** et **[CI dédiée](../../.github/workflows/yautja-canonical-heroes-v20.yml)** : code/tests commités, mais **CI et typecheck non attestés verts**. La PR est encore en conflit avec `main`, et les vraies cinématiques DLC ne sont pas déclarées jouables.
+- Backlog : **au moins 927 tâches**, dont **295 lignes V20** (14 dossiers d'acteurs, 84 étapes de loyauté, 168 pièces modulaires, 19 références sources et 10 travaux transversaux). Classeurs Excel natifs non modifiés dans cette passe.
+
 ## V20 — Peintures payantes des véhicules réellement possédés
 
 - **[Bible V20 et recette détaillée](peintures-vehicules-reels-v20.md)** : 18 Marques proposées pour un service réel au garage, 3 canaux, 6 livrées, **un véhicule déjà possédé** et aucun ajout de modèle.
