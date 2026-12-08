@@ -1,0 +1,47 @@
+name: Yautja Biomask Source + File Audit V24
+
+on:
+  push:
+    branches:
+      - "feature/biomask-source-file-audit-v24-*"
+  pull_request:
+    paths:
+      - "app/game/systems/biomaskProductionV24.ts"
+      - "app/dev/biomask-production-v24.tsx"
+      - "app/dev/lore-inventory.tsx"
+      - "scripts/audit-biomask-customization-v24.mjs"
+      - "tests/biomask-customization-audit-v24.test.mjs"
+      - "docs/gameplay/reconciliation-biomasks-asset-audit-v24.md"
+      - ".github/workflows/biomask-source-audit-v24.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  verify-biomask-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install checked-in dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Check real source IDs and file auditor
+        run: node --experimental-strip-types --test --test-concurrency=1 tests/biomask-customization-audit-v24.test.mjs tests/known-hunter-modular-art-v1.test.mjs
+      - name: Audit mask file bytes, metadata and source bindings
+        if: always()
+        run: node scripts/audit-biomask-customization-v24.mjs --check --report outputs/qa-biomasks-v24/manifest.json
+      - name: Publish readable asset manifest
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: biomask-audit-v24
+          path: outputs/qa-biomasks-v24/manifest.json
+          if-no-files-found: warn
+      - name: Project typecheck
+        run: npm run typecheck
+      - name: Updated files ESLint
+        run: npx eslint app/game/systems/biomaskProductionV24.ts app/dev/biomask-production-v24.tsx app/dev/lore-inventory.tsx scripts/audit-biomask-customization-v24.mjs
