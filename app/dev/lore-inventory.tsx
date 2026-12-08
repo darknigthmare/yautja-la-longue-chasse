@@ -8,6 +8,7 @@ import {
 import { loreCandidateStatsV5 } from "../game/systems/loreCandidateStatsV5";
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1 } from "../game/systems/knownYoungBloodCompanionsV1";
 import { ALL_HEROES_SOURCE_COVERAGE_V20, HERO_COVERAGE_SUMMARY_V20 } from "../game/systems/additionalCanonicalHeroesV20";
+import { ADDITIONAL_SOURCE_PRESET_AUDIT_V20, HERO_PRESET_RECONCILIATION_V20 } from '../game/systems/additionalHeroSourceAuditV20';
 import { HISTORICAL_LEGACY_DIALOGUES_V1 } from '../game/systems/historicalLegacyConnectionsV1';
 import { KNOWN_HUNTER_MODULAR_ART_V1, KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1 } from "../game/systems/knownYoungBloodModularArtV1";
 import { HUNTER_ARCHETYPE_DESIGNS_V5, HUNTER_ARCHETYPE_COUNTS_V5 } from "../game/systems/hunterArchetypeDesignV5";
@@ -101,6 +102,27 @@ export default function LoreCoverageInventoryV5() {
             <p>{item.notes}</p>
             {item.successorId&&<p>Successeur lié/proposé : {item.successorId}.
               Les IDs `design-only` n'ont pas encore de contrat jouable, et aucun lien de sang officiel n'est affirmé.</p>}
+          </article>)}</div>
+        </details>
+        <details className={styles.statDetails} data-dev-extra-hero-presets-v20>
+          <summary>Réconciliation complète · {HERO_PRESET_RECONCILIATION_V20.visualPresets} presets Yautja,
+            {" "}{HERO_PRESET_RECONCILIATION_V20.sourceRows} lignes d'inventaire documentées,
+            {" "}{ADDITIONAL_SOURCE_PRESET_AUDIT_V20.length} profils complémentaires</summary>
+          <p>Les images existantes de Boar, Shaman, Borg, Snake, Warrior, Guardian, Scout, Stalker,
+            les gardes de temple, Bull, Bonegrill et les héros de jeux/comics
+            ne prouvent pas automatiquement une identité recrutée, un décès, une parenté ou une année de film.
+            Aucun nouveau sprite 1:1, personnage ou héritier n'a été validé par cette réconciliation.</p>
+          <p>Presets visuels non rapprochés :
+            {HERO_PRESET_RECONCILIATION_V20.visualPresetsUnmapped.length
+              ? HERO_PRESET_RECONCILIATION_V20.visualPresetsUnmapped.join(", ")
+              : "aucun dans la liste des presets actuelle"}.
+            Rôles/clans et identités individuelles restent différenciés.</p>
+          <div className={styles.archetypes}>{ADDITIONAL_SOURCE_PRESET_AUDIT_V20.map(item=><article key={item.presetId}
+            data-dev-source-preset-audit={item.presetId}>
+            <strong>{item.character}</strong>
+            <small>{item.source} · {item.medium} · statut : {item.plan}</small>
+            <p>{item.notes}</p>
+            <p>{item.proposedAcquisition} ; aucune récompense physique, mission ni héritier débloqués par cet inventaire.</p>
           </article>)}</div>
         </details>
         <details className={styles.statDetails} data-dev-known-young-blood-v8>
