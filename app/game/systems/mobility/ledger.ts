@@ -6,13 +6,19 @@ import { inspectCompanionResidence } from '../companionResidence';
 import { DEFAULT_VEHICLE_LIVERY_V20, VEHICLE_LIVERY_COST_V20,
   normalizeVehicleLiveryV20, vehicleLiveryForV20, vehicleLiveryMatchesV20,
   type VehicleLiveryV20 } from './vehicleLiveryV20';
+import { CHASSIS_LIMIT_PER_MODEL_V21, CHASSIS_TOTAL_LIMIT_V21,
+  chassisCountV21, chassisSerialIdV21, inspectChassisGarageV21,
+  ownedChassisV21, paidChassisModelV21, type ChassisGarageV21 } from './chassisV21';
 export interface OwnedMobility {
   id: string; acquiredBy: 'purchase'|'quest'; condition: number; energy: number; bond: number;
   upgrades: MobilityLevels; distance: number;
   /** Optional V20 paint of THIS uniquely owned row, never a catalogue grant. */
   liveryV20?: VehicleLiveryV20;
 }
-export interface MobilityRun { id: number; modelId: string; loaned: boolean; course: MobilityCourseState; route?: MobilityRoute }
+export interface MobilityRun { id: number; modelId: string; loaned: boolean; course: MobilityCourseState; route?: MobilityRoute;
+  /** Absent on all historical primary/loan records. */
+  chassisIdV21?:string;
+}
 export const FORGE_DELIVERY_MODEL = 'clan_hoverbike';
 export const FORGE_DELIVERY_MARKS = 30;
 export const TROPHY_HALL_REFIT_MARKS = 120;
@@ -32,7 +38,9 @@ export interface SerpentHuntRewardReceiptV1 {
 }
 export const SERPENT_HUNT_BIKE_V1 = FORGE_DELIVERY_MODEL;
 export const SERPENT_HUNT_QUEST_V1 = 'LOYPLAY-SERPENT-VANGUARD-6';
-export interface MobilityReport { runId: number; modelId: string; result: 'passed'|'returned'|'recovered'; distance: number; impacts: number; ticks: number }
+export interface MobilityReport { runId: number; modelId: string; result: 'passed'|'returned'|'recovered'; distance: number; impacts: number; ticks: number;
+  chassisIdV21?:string;
+}
 /** An earned, owner-bound receipt. Never inferred from a legacy permit or report. */
 export interface MobilityTrainingReward {
   version: 1; runId: number; status: 'available'|'claimed'; course: MobilityCourseState;
@@ -47,6 +55,8 @@ export interface MobilityLedger {
   trophyHallRefit?: TrophyHallRefitReceipt;
   serpentHuntRewardV1?: SerpentHuntRewardReceiptV1;
   forgeCoolingRewardV1?: ForgeCoolingRewardV1;
+  /** Optional V21 secondary physically purchased hulls in this SAME ledger. */
+  chassisV21?: ChassisGarageV21;
 }
 export const mobilityTrophyHallSlots = (ledger?: MobilityLedger | null): 4|6 => ledger?.trophyHallRefit ? 6 : 4;
 export type MobilityOrder =
@@ -57,10 +67,11 @@ export type MobilityOrder =
   | { type:'refit-trophy-hall'; trophyId:string; expectedCost:number }
   | { type:'settle-recovery'; expectedCost:number }
   | { type:'buy'; modelId:string; expectedCost:number }
-  | { type:'paint'; modelId:string; expectedCost:number; paint:VehicleLiveryV20 }
-  | { type:'upgrade'; modelId:string; module:MobilityModule; expectedCost:number }
-  | { type:'repair'|'recharge'|'care'; modelId:string; expectedCost:number }
-  | { type:'start'; modelId:string; loaned:boolean; route?:MobilityRoute }
+  | { type:'buy-chassis-v21'; modelId:string; expectedCost:number }
+  | { type:'paint'; modelId:string; expectedCost:number; paint:VehicleLiveryV20; chassisIdV21?:string }
+  | { type:'upgrade'; modelId:string; module:MobilityModule; expectedCost:number; chassisIdV21?:string }
+  | { type:'repair'|'recharge'|'care'; modelId:string; expectedCost:number; chassisIdV21?:string }
+  | { type:'start'; modelId:string; loaned:boolean; route?:MobilityRoute; chassisIdV21?:string }
   | { type:'drive'; runId:number; inputs:MobilityInput[] }
   | { type:'return'; runId:number }
   | { type:'recover'; runId:number };
@@ -83,11 +94,14 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   if(raw.version===1&&!Object.hasOwn(raw,'trainingReward'))raw={...raw,trainingReward:null};
   if(!record(raw))return bad;
   if(record(raw.trainingReward)&&typeof raw.trainingReward.version==='number'&&raw.trainingReward.version>1)return {status:'future-version',state:null};
+  if(record(raw.chassisV21)&&typeof raw.chassisV21.version==='number'&&raw.chassisV21.version>1)
+    return {status:'future-version',state:null};
   if(raw.version!==1||raw.ownerCreatedAt!==owner||!Number.isFinite(Date.parse(owner))||!keys(raw,['version','ownerCreatedAt','revision','circulationPermit','owned','active','nextRunId','lastReport','spentMarks','repairCount','recoveryDebt','recoveryCount','trainingReward',
        ...(Object.hasOwn(raw,'forgeDelivery')?['forgeDelivery']:[]),...(Object.hasOwn(raw,'sandSkimmer')?['sandSkimmer']:[]),
        ...(Object.hasOwn(raw,'trophyHallRefit')?['trophyHallRefit']:[]),
        ...(Object.hasOwn(raw,'serpentHuntRewardV1')?['serpentHuntRewardV1']:[]),
-       ...(Object.hasOwn(raw,'forgeCoolingRewardV1')?['forgeCoolingRewardV1']:[])])||
+       ...(Object.hasOwn(raw,'forgeCoolingRewardV1')?['forgeCoolingRewardV1']:[]),
+       ...(Object.hasOwn(raw,'chassisV21')?['chassisV21']:[])])||
      !integer(raw.revision)||typeof raw.circulationPermit!=='boolean'||!Array.isArray(raw.owned)||raw.owned.length>50||!integer(raw.nextRunId,1)||!integer(raw.spentMarks)||!integer(raw.repairCount)||!integer(raw.recoveryDebt)||!integer(raw.recoveryCount))return bad;
   const reward=raw.trainingReward;
   if(reward!==null&&(!record(reward)||!keys(reward,['version','runId','status','course'])||reward.version!==1||
@@ -112,6 +126,8 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     ids.add(item.id);
   }
   if(record(reward)&&((reward.status==='claimed')!==ids.has('scout_grav_sled')))return bad;
+  if(Object.hasOwn(raw,'chassisV21')&&!inspectChassisGarageV21(
+      raw.chassisV21,raw.owned as OwnedMobility[],raw.spentMarks,raw.revision))return bad;
 
   const eligibleForgeBike=raw.owned.some(v=>v.id===FORGE_DELIVERY_MODEL &&
     (v.acquiredBy==='purchase' || v.acquiredBy==='quest' &&
@@ -153,12 +169,16 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
   }
   if(raw.active!==null){
     const a=raw.active;
-    if(!record(a)||!keys(a,['id','modelId','loaned','course',...(Object.hasOwn(a,'route')?['route']:[])])||
+    if(!record(a)||!keys(a,['id','modelId','loaned','course',...(Object.hasOwn(a,'route')?['route']:[]),
+      ...(Object.hasOwn(a,'chassisIdV21')?['chassisIdV21']:[])])||
        !integer(a.id,1)||a.id>=raw.nextRunId||typeof a.modelId!=='string'||
        typeof a.loaned!=='boolean'||!mobilityDefinition(a.modelId)?.trialEnabled)return bad;
     const route=a.route;
     if(route!==undefined&&!isMobilityRoute(route))return bad;
     if(route===undefined&&Object.hasOwn(a,'route'))return bad;
+    if(Object.hasOwn(a,'chassisIdV21')&&
+       (typeof a.chassisIdV21!=='string'||a.loaned||route!==undefined||
+        !ownedChassisV21(raw as unknown as MobilityLedger,a.modelId,a.chassisIdV21)))return bad;
     if(!validMobilityCourse(a.course,route))return bad;
     if(a.loaned ? !(a.modelId==='scout_grav_sled'&&route===undefined||a.modelId===TROPHY_CARRIER_MODEL&&route==='trophy-convoy')
       : !ids.has(a.modelId))return bad;
@@ -169,19 +189,25 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     if((route==='trophy-convoy'||a.modelId===TROPHY_CARRIER_MODEL)&&
       (route!=='trophy-convoy'||a.modelId!==TROPHY_CARRIER_MODEL||!a.loaned&&!hall))return bad;
     if(!a.loaned){
-      const owned=raw.owned.find(v=>v.id===a.modelId);
-      if(owned.condition!==a.course.condition||owned.energy!==a.course.energy)return bad;
+      const owned=ownedChassisV21(raw as unknown as MobilityLedger,a.modelId,
+        typeof a.chassisIdV21==='string'?a.chassisIdV21:null);
+      if(!owned||owned.condition!==a.course.condition||owned.energy!==a.course.energy)return bad;
     }
   }
   if(raw.lastReport!==null){
     const r=raw.lastReport;
-    if(!record(r)||!keys(r,['runId','modelId','result','distance','impacts','ticks'])||!integer(r.runId,1)||r.runId>=raw.nextRunId||
+    if(!record(r)||!keys(r,['runId','modelId','result','distance','impacts','ticks',
+      ...(Object.hasOwn(r,'chassisIdV21')?['chassisIdV21']:[])])||
+      (Object.hasOwn(r,'chassisIdV21')&&(typeof r.chassisIdV21!=='string'||
+         !ownedChassisV21(raw as unknown as MobilityLedger,r.modelId as string,r.chassisIdV21)))||
+      !integer(r.runId,1)||r.runId>=raw.nextRunId||
       !mobilityDefinition(r.modelId)||!['passed','returned','recovered'].includes(String(r.result))||!finite(r.distance,0,300000)||!integer(r.impacts,0,72000)||!integer(r.ticks,0,72000))return bad;
   }
   return {status:'valid',state:structuredClone(raw) as unknown as MobilityLedger};
 }
-export function mobilityServiceQuote(state:MobilityLedger,id:string,type:'repair'|'recharge'|'care'|'upgrade',module?:MobilityModule):number|null {
-  const d=mobilityDefinition(id),v=state.owned.find(o=>o.id===id);
+export function mobilityServiceQuote(state:MobilityLedger,id:string,type:'repair'|'recharge'|'care'|'upgrade',
+  module?:MobilityModule,chassisIdV21?:string):number|null {
+  const d=mobilityDefinition(id),v=ownedChassisV21(state,id,chassisIdV21);
   if(!d||!v||state.active)return null;
   if(type==='repair')return d.kind==='machine'&&v.condition<100?Math.max(1,Math.ceil((100-v.condition)*(1+d.tier*.25))):null;
   if(type==='recharge')return d.kind==='machine'&&v.energy<100?Math.max(1,Math.ceil((100-v.energy)*.4)):null;
@@ -349,7 +375,9 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     if(!training&&(state.recoveryDebt>0||!state.circulationPermit||
       mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex(model.minimumRank)))
       return refuse('Permis, rang du modèle et récupérations réglées sont requis pour cette sortie.');
-    const owned=state.owned.find(v=>v.id===model.id);
+    const owned=ownedChassisV21(state,model.id,command.chassisIdV21);
+    if(command.chassisIdV21!==undefined&&(command.loaned||route!==undefined||!owned))
+      return refuse('Ce châssis n’est pas disponible pour ce trajet ni pour un prêt.');
     if(route==='trophy-convoy'){
       if(model.id!==TROPHY_CARRIER_MODEL)return refuse('Le convoi de trophées demande un porteur.');
       if(command.loaned&&!mobilityTrophyConvoyAvailable(campaign))
@@ -370,14 +398,14 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     if(state.nextRunId>=1e9)return refuse('Limite du registre atteinte.');
     state.active={id:state.nextRunId++,modelId:command.modelId,loaned:command.loaned,
       course:createMobilityCourse(command.loaned?100:owned!.energy,command.loaned?100:owned!.condition),
-      ...(route?{route}:{})};
+      ...(route?{route}:{}),...(command.chassisIdV21?{chassisIdV21:command.chassisIdV21}:{})};
     message=route==='trophy-convoy'?(command.loaned?'Porteur prêté par le clan.':'Porteur personnel sorti.')+' Rapporte le coffre de 75 kg au sas.':
       route==='dunes-crossing'?'Piste des dunes ouverte. Surveille la dérive latérale et les portions rocheuses.':
       route==='forge-delivery'?'Contrat ouvert. Rejoins le quai nord-ouest et rapporte la caisse au sas.':
       training?'Prêt de formation ouvert, sans propriété ni récompense de rang.':'Engin sorti sur l’aire des convois.';
   }else if(command.type==='drive'){
     if(!state.active||state.active.id!==command.runId||!Array.isArray(command.inputs)||command.inputs.length<1||command.inputs.length>60||!command.inputs.every(validMobilityInput))return refuse('Séquence de conduite invalide ou périmée.');
-    const owned=state.owned.find(v=>v.id===state.active!.modelId);
+    const owned=ownedChassisV21(state,state.active.modelId,state.active.chassisIdV21);
     const previousDistance=state.active.course.distance;
     for(const input of command.inputs)state.active.course=stepMobilityCourse(state.active.course,input,state.active.modelId,state.active.loaned?emptyMobilityLevels():owned?.upgrades??emptyMobilityLevels(),state.active.route);
     if(!state.active.loaned&&owned){owned.condition=state.active.course.condition;owned.energy=state.active.course.energy;owned.distance+=state.active.course.distance-previousDistance;}
@@ -394,7 +422,8 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       if(!state.trainingReward&&mobilityRankIndex(campaign.profile.rankId)>=mobilityRankIndex('blooded'))
         state.trainingReward={version:1,runId:active.id,status:'available',course:structuredClone(active.course)};
     }
-    state.lastReport={runId:active.id,modelId:active.modelId,result:command.type==='recover'?'recovered':passed?'passed':'returned',distance:active.course.distance,impacts:active.course.impacts,ticks:active.course.tick};
+    state.lastReport={runId:active.id,modelId:active.modelId,result:command.type==='recover'?'recovered':passed?'passed':'returned',distance:active.course.distance,impacts:active.course.impacts,ticks:active.course.tick,
+      ...(active.chassisIdV21?{chassisIdV21:active.chassisIdV21}:{})};
     if(command.type==='recover'&&!active.loaned){
       const fee=Math.min(120,20+Math.ceil(active.course.distance/50)+2*active.course.impacts);
       if(state.recoveryDebt+fee>1e9||state.recoveryCount>=1e9)return refuse('Limite du registre de récupération atteinte.');
@@ -417,7 +446,27 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
     if(state.active)return refuse('Remise au garage requise avant toute transaction.');
     if(state.recoveryDebt>0)return refuse('Règle le remorquage avant toute nouvelle transaction d’atelier.');
     const d=mobilityDefinition(command.modelId);if(!d)return refuse('Modèle inconnu.');
-    if(command.type==='buy'){
+    if(command.type==='buy-chassis-v21'){
+      const model=paidChassisModelV21(command.modelId);
+      if(!model||!state.owned.some(v=>v.id===model.id)||
+         !state.circulationPermit||
+         mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex(model.minimumRank))
+        return refuse('Ce second châssis exige une première acquisition, un modèle vendu aux Forges, le permis et son rang.');
+      if(state.owned.length+(state.chassisV21?.entries.length??0)>=CHASSIS_TOTAL_LIMIT_V21||
+         chassisCountV21(state,model.id)>=CHASSIS_LIMIT_PER_MODEL_V21)
+        return refuse('Les emplacements de garage ou le plafond de ce modèle sont atteints.');
+      if(command.expectedCost!==model.purchasePrice||!pay(model.purchasePrice!))
+        return refuse('Devis de châssis périmé ou Marques insuffisantes.');
+      const garage=state.chassisV21??{version:1 as const,nextSerial:1,entries:[]};
+      const serial=garage.nextSerial;
+      garage.entries.push({id:model.id,acquiredBy:'purchase',condition:100,energy:100,
+        bond:0,upgrades:emptyMobilityLevels(),distance:0,
+        chassisIdV21:chassisSerialIdV21(serial),
+        purchaseCostV21:model.purchasePrice!,purchaseRevisionV21:state.revision+1});
+      garage.nextSerial++;
+      state.chassisV21=garage;
+      message='Nouveau châssis acheté et immatriculé ; la moto historique et tous ses modules restent intacts.';
+    }else if(command.type==='buy'){
       if(!d.shopEnabled||d.acquisitionMode!=='purchase'||d.purchasePrice===null)return refuse('Ce modèle relève d’une quête, d’un service ou d’une faction ; il n’est pas vendu ici.');
       if(!state.circulationPermit||mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex(d.minimumRank))return refuse('Permis et rang Blooded requis pour cette commande.');
       if(state.owned.some(v=>v.id===d.id))return refuse('Ce modèle est déjà inscrit au registre.');
@@ -425,7 +474,8 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       state.owned.push({id:d.id,acquiredBy:'purchase',condition:100,energy:100,bond:0,upgrades:emptyMobilityLevels(),distance:0});
       message='Moto inscrite au garage des Forges. Aucun embarquement orbital automatique.';
     }else{
-      const vehicle=state.owned.find(v=>v.id===d.id);if(!vehicle)return refuse('Véhicule non possédé.');
+      const vehicle=ownedChassisV21(state,d.id,command.chassisIdV21);
+      if(!vehicle)return refuse('Châssis non possédé : aucune transaction de garage autorisée.');
       if(command.type==='paint'){
         // Paint is a real paid garage service; its only owner is the existing
         // physical row. Never issue a model, mark, repair or gameplay stat.
@@ -443,7 +493,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
         message='Livrée appliquée au véhicule réellement possédé. Les modules, dégâts et performances sont conservés.';
       }else{
       const upgradeModule=command.type==='upgrade'?command.module:undefined;
-      const cost=mobilityServiceQuote(state,d.id,command.type,upgradeModule);
+      const cost=mobilityServiceQuote(state,d.id,command.type,upgradeModule,command.chassisIdV21);
       if(cost===null||cost!==command.expectedCost||!pay(cost))return refuse('Intervention non applicable, devis périmé ou marques insuffisantes.');
       if(command.type==='upgrade'){vehicle.upgrades[command.module]++;message='Module installé. Masse, consommation et performances recalculées.';}
       if(command.type==='repair'){vehicle.condition=100;state.repairCount++;message='Réparation confirmée ; la recharge reste une opération distincte.';}
