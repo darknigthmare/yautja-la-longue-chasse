@@ -1,5 +1,7 @@
 # SYS-02 R1E — Sauvetages interstellaires, remorquage, évacuation et épaves visitées
 
+**État au 8 décembre 2026 : R1E-A radio codé ; [R1E-B cotre, réservation et vol segmenté](SYS02-COTRE-SECOURS-SORTIE-R1E-B-20261208.md) ajouté à la PR #278 en prototype, CI non confirmée. Cette spécification R1E-C–I de secours réellement physique reste À PRODUIRE.**
+
 **8 décembre 2026 — spécification de la mission physique complète, NON implémentée par ce dossier.**
 **R1E-A code déjà une [console de triangulation et accusé de détresse radio](SYS02-CONSOLE-RADIO-SOS-R1E-A-20261208.md) sur PR #278. Cela ne déplace encore aucun secouriste, vaisseau, passager ni pièce.** À traiter pour les étapes physiques ultérieures, après validation de R1B/R1C/R1D-M, sans créer de nouvelle sauvegarde hors V159.
 
