@@ -1,4 +1,5 @@
 import rawData from "../data/shipBoardingV1.json";
+import { authoredBoardingCaptivesV10, type BoardingCaptiveActorV10 } from "./shipBoardingCaptivesV10";
 import type { BoardingApproachV2 } from "./shipBoardingResolutionV2";
 import { MISSION_BY_ID } from "../data";
 import type {
@@ -106,6 +107,8 @@ export interface ShipBoardingBriefingV1 {
 export interface ShipBoardingV1 {
   mission: MissionDefinition;
   level: HuntCustomLevelV1;
+  /** V10 original actors authored for this exact deck; no retroactive save mint. */
+  captivesV10: readonly BoardingCaptiveActorV10[];
   briefing: ShipBoardingBriefingV1;
   /** Host facts for `validateHuntCustomLevelV1(level, host)`. */
   host: Required<HuntCustomLevelHostV1>;
@@ -532,7 +535,10 @@ export function createShipBoardingV1(request: ShipBoardingRequestV1): ShipBoardi
     debrief: Object.fromEntries(Object.entries(text.debrief).map(([outcome, entry]) =>
       [outcome, { title: f(entry.title), body: f(entry.body) }])),
   };
-  const boarding: ShipBoardingV1 = { mission, level: level!, briefing, host, encounterRun: D.encounterRun, errors };
+  const captivesV10=authoredBoardingCaptivesV10(cls.id,direction,
+    segments.map(segment=>({kind:segment.kind,startX:segment.startX,width:segment.def.width})),level!.world);
+  const boarding: ShipBoardingV1 = { mission, level: level!, captivesV10,
+    briefing, host, encounterRun: D.encounterRun, errors };
   if (cache.size >= CACHE_LIMIT) cache.delete(cache.keys().next().value as string);
   cache.set(key, boarding);
   return boarding;
