@@ -46,8 +46,9 @@ export function normalizeCompanionArmorDetailsV23(raw: unknown): CompanionArmorD
         if (!definition.zones[zone] || typeof value !== "string" || !HEX.test(value)) return null;
         next[zone]=value.toUpperCase();
       } else if (zone === "finish") {
-        if (!(COMPANION_PLATE_FINISHES_V23 as readonly unknown[]).includes(value) ||
-            !(value in PIECE_FINISHES_V148)) return null;
+        if (typeof value !== "string" ||
+            !(COMPANION_PLATE_FINISHES_V23 as readonly string[]).includes(value) ||
+            !Object.hasOwn(PIECE_FINISHES_V148,value)) return null;
         next.finish=value as CompanionPlateFinishV23;
       } else return null;
     }
