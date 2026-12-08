@@ -5,6 +5,7 @@ import {
 } from './planetInsertion';
 import { overlapsSolidPlatform, resolvePlatformMotion } from './platformCollision';
 import { huntStructuralBarrierV94 } from './huntStructuralBarrierV94';
+import { normalizeCooperationBonusV23 } from './companionCooperationCombatV23';
 import { calculateLineOfSightOcclusion, type AiBrain } from './huntSystems';
 import { isHazardActive, resolveNearestSafeGroundX, type WorldBlueprint, type WorldRect } from './worldBlueprints';
 import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, type HuntPodRecovery } from './huntPodRecovery';
@@ -233,6 +234,8 @@ export interface CompanionStepInput {
   /** Six-chapter pledge, frozen for the active hunt. A cosmetic preset or
    * mere recruitment does NOT grant this support bonus. */
   loyaltyPledgedIds?: ReadonlySet<ExpeditionMemberId>;
+  /** Accepted cooperation mastery, snapshotted for the same hunt at embarkation. */
+  cooperationDamageBonusV23?: ReadonlyMap<ExpeditionMemberId, number>;
   extracting: boolean;
   boardingProgress?: number;
 }
@@ -393,7 +396,8 @@ export function stepHuntCompanions(state: HuntInsertionState, input: CompanionSt
       member.attackCooldown = attack.cooldown;
       member.attackFlash = .18;
       const loyaltyBonus = input.loyaltyPledgedIds?.has(member.id) ? 2 : 0;
-      strikes.push({ memberId: member.id, enemyId: target.id, damage: attack.damage + loyaltyBonus });
+      const masteryBonus = normalizeCooperationBonusV23(input.cooperationDamageBonusV23?.get(member.id));
+      strikes.push({ memberId: member.id, enemyId: target.id, damage: attack.damage + loyaltyBonus + masteryBonus });
     }
   }
   return strikes;
