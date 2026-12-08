@@ -110,6 +110,24 @@ test('recorded historical last words are contextual testimony, never duplicated 
     'invalid archives must never be treated as trustworthy testimony');
 });
 
+test('a contact once accepted then archived counts as a real past encounter, not a free new recruit',()=>{
+  const base=make(4),src='pred-jungle-pre1987',heir='pred-jungle-memory';
+  const residenceBase=residence.createCompanionResidence(OWNER);
+  const oldContact={id:src,stage:'discovered',step:0,
+    baselineAttempts:2,baselineCompletions:1,encounterRun:null,proof:null};
+  const known={...base,companionResidence:{...residenceBase,revision:1,contacts:[oldContact]}};
+  assert.equal(residence.inspectCompanionResidence(known.companionResidence,OWNER).status,'valid');
+  const account=legacy.historicalLegacyConnectionV1(known,heir);
+  assert.equal(account.state,'known-source');
+  assert.equal(account.playerMetSource,true);
+  assert.equal(account.farewellChoicesRecorded,0);
+  assert.equal(account.autoRecruited,false);
+  const onlyRumour={...known,companionResidence:{...known.companionResidence,contacts:[
+    {...oldContact,baselineAttempts:0,baselineCompletions:0}]}};
+  assert.equal(legacy.historicalLegacyConnectionV1(onlyRumour,heir).state,'unrecorded');
+  assert.equal(legacy.historicalLegacyConnectionV1(onlyRumour,heir).playerMetSource,false);
+});
+
 test('pre-space and invalid saved residence never disclose fabricated memories',()=>{
   const base=make(null);
   assert.deepEqual(legacy.historicalLegacyConnectionsV1(base),[]);
