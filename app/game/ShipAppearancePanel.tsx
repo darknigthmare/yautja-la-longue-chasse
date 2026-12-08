@@ -43,7 +43,7 @@ export default function ShipAppearancePanel({
         ? "Livrée de la coque personnelle immatriculée"
         : "Livrée du modèle de vaisseau · aperçu"}</h3>
       <p>{ship.shortName}. {physicallyOwned
-        ? "La personnalisation est attachée à la coque réellement acquise, pas au catalogue entier."
+        ? "La personnalisation reste liée à la coque acquise, pas au catalogue entier."
         : "Une prévisualisation de modèle ne constitue ni acquisition ni reçu de propriété."}</p>
       <div className={styles.preview} aria-label="Aperçu de la livrée">
         <ShipHullImage src={shipTopAssetPath(shipId)} alt={"Vue de dessus de " + ship.name} paint={draft.hull} />
