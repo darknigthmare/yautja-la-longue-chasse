@@ -3,9 +3,14 @@ import { createMobilityCourse, isMobilityRoute, validMobilityCourse, validMobili
 import type { SaveGame } from '../../types';
 import { evaluateClanShipAccess } from '../clanShipOperations';
 import { inspectCompanionResidence } from '../companionResidence';
+import { DEFAULT_VEHICLE_LIVERY_V20, VEHICLE_LIVERY_COST_V20,
+  normalizeVehicleLiveryV20, vehicleLiveryForV20, vehicleLiveryMatchesV20,
+  type VehicleLiveryV20 } from './vehicleLiveryV20';
 export interface OwnedMobility {
   id: string; acquiredBy: 'purchase'|'quest'; condition: number; energy: number; bond: number;
   upgrades: MobilityLevels; distance: number;
+  /** Optional V20 paint of THIS uniquely owned row, never a catalogue grant. */
+  liveryV20?: VehicleLiveryV20;
 }
 export interface MobilityRun { id: number; modelId: string; loaned: boolean; course: MobilityCourseState; route?: MobilityRoute }
 export const FORGE_DELIVERY_MODEL = 'clan_hoverbike';
@@ -52,6 +57,7 @@ export type MobilityOrder =
   | { type:'refit-trophy-hall'; trophyId:string; expectedCost:number }
   | { type:'settle-recovery'; expectedCost:number }
   | { type:'buy'; modelId:string; expectedCost:number }
+  | { type:'paint'; modelId:string; expectedCost:number; paint:VehicleLiveryV20 }
   | { type:'upgrade'; modelId:string; module:MobilityModule; expectedCost:number }
   | { type:'repair'|'recharge'|'care'; modelId:string; expectedCost:number }
   | { type:'start'; modelId:string; loaned:boolean; route?:MobilityRoute }
@@ -89,7 +95,9 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     !raw.circulationPermit||!validMobilityCourse(reward.course)||!mobilityCoursePassed(reward.course)))return bad;
   const ids=new Set<string>();
   for(const item of raw.owned){
-    if(!record(item)||!keys(item,['id','acquiredBy','condition','energy','bond','upgrades','distance'])||typeof item.id!=='string'||ids.has(item.id))return bad;
+    if(!record(item)||!keys(item,['id','acquiredBy','condition','energy','bond','upgrades','distance',
+      ...(Object.hasOwn(item,'liveryV20')?['liveryV20']:[])])||
+      typeof item.id!=='string'||ids.has(item.id))return bad;
     const d=mobilityDefinition(item.id);if(!d||['faction','narrative','insertion','non-pilotable','clan-service'].includes(d.acquisitionMode))return bad;
     if(d.acquisitionMode==='training-loan'&&(item.id!=='scout_grav_sled'||!record(reward)||reward.status!=='claimed'||item.acquiredBy!=='quest'))return bad;
     if(item.acquiredBy!=='purchase'&&item.acquiredBy!=='quest'||item.acquiredBy==='purchase'&&d.acquisitionMode!=='purchase')return bad;
@@ -99,6 +107,8 @@ export function inspectMobilityLedger(raw:unknown,owner:string): {status:'absent
     if(!finite(item.condition,0,100)||!finite(item.energy,0,100)||!finite(item.bond,0,100)||!finite(item.distance,0,1e9)||!record(item.upgrades)||
        !keys(item.upgrades,['drive','armor','cargo','cooling'])||!Object.values(item.upgrades).every(n=>integer(n,0,3)))return bad;
     if(d.kind==='mount'&&Object.values(item.upgrades).some(n=>n!==0)||d.kind==='machine'&&item.bond!==0)return bad;
+    if(Object.hasOwn(item,'liveryV20') && (d.kind!=='machine'||
+       normalizeVehicleLiveryV20(item.liveryV20)===null))return bad;
     ids.add(item.id);
   }
   if(record(reward)&&((reward.status==='claimed')!==ids.has('scout_grav_sled')))return bad;
@@ -416,6 +426,22 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       message='Moto inscrite au garage des Forges. Aucun embarquement orbital automatique.';
     }else{
       const vehicle=state.owned.find(v=>v.id===d.id);if(!vehicle)return refuse('Véhicule non possédé.');
+      if(command.type==='paint'){
+        // Paint is a real paid garage service; its only owner is the existing
+        // physical row. Never issue a model, mark, repair or gameplay stat.
+        if(d.kind!=='machine'||!state.circulationPermit||
+           mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex(d.minimumRank))
+          return refuse('La peinture demande un véhicule possédé, un permis et le rang de cet engin.');
+        const paint=normalizeVehicleLiveryV20(command.paint);
+        if(!paint)return refuse('Livrée non valide : trois couleurs hexadécimales ou origine sont requises.');
+        if(vehicleLiveryMatchesV20(paint,vehicleLiveryForV20(vehicle)))
+          return refuse('Cette livrée est déjà appliquée : aucun débit.');
+        if(command.expectedCost!==VEHICLE_LIVERY_COST_V20||!pay(VEHICLE_LIVERY_COST_V20))
+          return refuse('Devis de peinture périmé ou Marques insuffisantes.');
+        if(vehicleLiveryMatchesV20(paint,DEFAULT_VEHICLE_LIVERY_V20))delete vehicle.liveryV20;
+        else vehicle.liveryV20=paint;
+        message='Livrée appliquée au véhicule réellement possédé. Les modules, dégâts et performances sont conservés.';
+      }else{
       const upgradeModule=command.type==='upgrade'?command.module:undefined;
       const cost=mobilityServiceQuote(state,d.id,command.type,upgradeModule);
       if(cost===null||cost!==command.expectedCost||!pay(cost))return refuse('Intervention non applicable, devis périmé ou marques insuffisantes.');
@@ -423,6 +449,7 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       if(command.type==='repair'){vehicle.condition=100;state.repairCount++;message='Réparation confirmée ; la recharge reste une opération distincte.';}
       if(command.type==='recharge'){vehicle.energy=100;message='Noyau rechargé ; les dommages sont inchangés.';}
       if(command.type==='care'){vehicle.condition=100;vehicle.energy=100;message='Soins et repos confirmés ; aucun lien BOND gratuit.';}
+      }
     }
   }
   state.revision++;
