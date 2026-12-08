@@ -8314,7 +8314,6 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               {missionId:selectedMission.id,encounterRun:activeMissionSave.missionProgress[selectedMission.id].attempts},
             )}
             companionWardrobesV21={activeMissionSave.companionResidence?.wardrobesV21 ?? []}
-            companionMasteryV22={activeMissionSave.companionResidence?.masteryV22 ?? []}
             loadout={activeMissionSave.loadout}
             inventory={activeMissionSave.inventory}
             explorationProgress={activeMissionSave.exploration}
