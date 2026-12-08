@@ -136,7 +136,9 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
        !derelict.commissioned?<><p>Carcasse réellement rapportée par la sortie
          n° {derelict.recovered.runId}. Inspection et réimmatriculation aux
          Forges : {DERELICT_RECOVERY_V23.restorationMarks} Marques. Le véhicule
-         reste hors service jusqu’à réparation et recharge payées séparément.</p>
+         reste hors service jusqu’à réparation et recharge payées séparément.
+         {derelict.recovered.towIntegrityV24!==undefined?
+           ' · Attelage à l’arrivée : '+derelict.recovered.towIntegrityV24.toFixed(1)+' %':''}</p>
        <button type="button" disabled={!canCommissionDerelict}
          onClick={()=>{const result=order({type:'commission-derelict-v23',
            runId:derelict.recovered!.runId,expectedCost:DERELICT_RECOVERY_V23.restorationMarks});
