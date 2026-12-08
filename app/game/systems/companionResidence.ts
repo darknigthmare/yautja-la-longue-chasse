@@ -2,6 +2,9 @@ import { isShipId, shipForId, type ShipId } from '../shipCatalogue';
 import type { MissionId, SaveGame } from '../types';
 import { isResidentHoundIdV147 } from './huntingHoundsV147';
 import { isAcolyteCandidateV1 } from './acolyteProfilesV1';
+import { isOriginalYautjaWardrobeEligibleV21, normalizeCompanionWardrobeStyleV21,
+  companionWardrobeEqualV21, companionWardrobeForV21, type CompanionWardrobeRecordV21,
+  type CompanionWardrobeStyleV21 } from './companionWardrobeV21';
 import { RARE_HUNT_COMPANIONS_V1, isRareHuntCompanionV1, rareHuntCompanionGateV1 } from './rareHuntCompanionsV1';
 import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, isKnownYoungBloodV1, knownYoungBloodGateV1 } from './knownYoungBloodCompanionsV1';
 import { HISTORICAL_YOUNG_BLOODS_V1, isHistoricalYoungBloodV1, historicalYoungBloodGateV1 } from './historicalYoungBloodsV1';
@@ -305,6 +308,9 @@ export interface CompanionResidenceState {
   /** A conversation-only memorial sidecar. Retained after film departures,
    * and never interpreted as an item or a replacement for six loyalty hunts. */
   historicalFarewellsV1?: HistoricalFarewellRecordV1[];
+  /** Personal original Yautja styling, separate from recruitment, rank and
+   * canonical identities. Optional V21: old companions remain untouched. */
+  wardrobesV21?: CompanionWardrobeRecordV21[];
 }
 export type CompanionResidenceInspection = { status: 'absent' | 'valid' | 'future-version' | 'invalid-save'; state: CompanionResidenceState | null };
 
@@ -355,8 +361,10 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   const invalid: CompanionResidenceInspection = { status: 'invalid-save', state: null };
   const hasLoyalty = object(raw) && Object.hasOwn(raw, 'loyalty');
   const hasFarewells = object(raw) && Object.hasOwn(raw, 'historicalFarewellsV1');
+  const hasWardrobesV21 = object(raw) && Object.hasOwn(raw, 'wardrobesV21');
   if (!object(raw) || !exact(raw, ['version', 'ownerCreatedAt', 'revision', 'clanCapacity', 'contacts', 'members',
-    ...(hasLoyalty ? ['loyalty'] : []), ...(hasFarewells ? ['historicalFarewellsV1'] : [])]) ||
+    ...(hasLoyalty ? ['loyalty'] : []), ...(hasFarewells ? ['historicalFarewellsV1'] : []),
+    ...(hasWardrobesV21 ? ['wardrobesV21'] : [])]) ||
       raw.version !== COMPANION_RESIDENCE_VERSION || raw.ownerCreatedAt !== ownerCreatedAt || !identity(ownerCreatedAt) ||
       !count(raw.revision) || typeof raw.clanCapacity !== 'number' || ![7, 13, 19].includes(raw.clanCapacity) || !Array.isArray(raw.contacts) ||
       raw.contacts.length > COMPANION_PILOT_IDS.length || !Array.isArray(raw.members) || raw.members.length > COMPANION_RESIDENCE_DEFINITIONS.length) return invalid;
@@ -469,6 +477,20 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
       historicalFarewellsV1.push(JSON.parse(JSON.stringify(farewell)) as HistoricalFarewellRecordV1);
     }
   }
+  const wardrobesV21: CompanionWardrobeRecordV21[] = [];
+  if (hasWardrobesV21) {
+    if (!Array.isArray(raw.wardrobesV21) || raw.wardrobesV21.length > COMPANION_RESIDENCE_DEFINITIONS.length ||
+        (raw.revision === 0 && raw.wardrobesV21.length > 0)) return invalid;
+    for (const item of raw.wardrobesV21) {
+      if (!object(item) || !exact(item, ['id', 'style']) ||
+          !isOriginalYautjaWardrobeEligibleV21(item.id) ||
+          !members.some(member => member.id === item.id) ||
+          wardrobesV21.some(existing => existing.id === item.id)) return invalid;
+      const style = normalizeCompanionWardrobeStyleV21(item.style);
+      if (!style) return invalid;
+      wardrobesV21.push({ id: item.id, style });
+    }
+  }
   const occupied = new Set<string>();
   for (const member of members) {
     for (const slot of [member.installation && { host: member.installation.host, berth: member.installation.berth },
@@ -483,7 +505,8 @@ export function inspectCompanionResidence(raw: unknown, ownerCreatedAt: string):
   return { status: 'valid', state: { version: COMPANION_RESIDENCE_VERSION, ownerCreatedAt, revision: raw.revision,
     clanCapacity: raw.clanCapacity as 7 | 13 | 19, contacts, members,
     ...(hasLoyalty ? { loyalty } : {}),
-    ...(hasFarewells ? { historicalFarewellsV1 } : {}) } };
+    ...(hasFarewells ? { historicalFarewellsV1 } : {}),
+    ...(hasWardrobesV21 ? { wardrobesV21 } : {}) } };
 }
 
 export type CompanionCampaign = Pick<SaveGame, 'createdAt' | 'prologue' | 'missionProgress' | 'profile' | 'justice' | 'expeditionRoster' |
@@ -648,6 +671,7 @@ export type CompanionResidenceCommand =
   | { type: 'historical-farewell-choice'; id: import('./historicalFarewellsV1').HistoricalFarewellIdV1;
       stepId:string; choiceId:string }
   | { type: 'plan-refit'; id: CompanionResidentId; host: CompanionHost }
+  | { type: 'set-wardrobe'; id: CompanionResidentId; style: CompanionWardrobeStyleV21 }
   | { type: 'fund-refit' | 'complete-refit' | 'cancel-refit' | 'reserve' | 'suspend' | 'resume'; id: CompanionResidentId }
   | { type: 'expand-clan-quarters' };
 export type CompanionResidenceAction = CompanionResidenceCommand & { expectedRevision: number; ownerCreatedAt: string };
@@ -724,6 +748,8 @@ function validCommand(action: unknown): action is CompanionResidenceAction {
   if (action.type === 'loyalty-respond') return exact(action, [...base, 'id', 'choiceId']) &&
     isLoyalPilotV1(action.id) && identity(action.choiceId);
   if (action.type === 'plan-refit') return exact(action, [...base, 'id', 'host']) && !!companionResidenceDefinition(action.id) && host(action.host);
+  if (action.type === 'set-wardrobe') return exact(action, [...base, 'id', 'style']) &&
+    isOriginalYautjaWardrobeEligibleV21(action.id) && !!normalizeCompanionWardrobeStyleV21(action.style);
   return ['fund-refit', 'complete-refit', 'cancel-refit', 'reserve', 'suspend', 'resume'].includes(String(action.type)) && exact(action, [...base, 'id']) && !!companionResidenceDefinition(action.id);
 }
 
@@ -747,7 +773,9 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
     contacts: state.contacts.map(contact => JSON.parse(JSON.stringify(contact)) as CompanionContact),
     ...(state.loyalty ? { loyalty: state.loyalty.map(arc => JSON.parse(JSON.stringify(arc)) as LoyaltyArcV1) } : {}),
     ...(state.historicalFarewellsV1 ? { historicalFarewellsV1:
-      state.historicalFarewellsV1.map(entry=>JSON.parse(JSON.stringify(entry)) as HistoricalFarewellRecordV1) } : {}) };
+      state.historicalFarewellsV1.map(entry=>JSON.parse(JSON.stringify(entry)) as HistoricalFarewellRecordV1) } : {}),
+    ...(state.wardrobesV21 ? { wardrobesV21: state.wardrobesV21.map(entry =>
+      ({id:entry.id,style:{...entry.style}})) } : {}) };
   const finish = (message: string, balance = marks, roster?: ExpeditionRoster): CompanionResidenceResult => {
     next.revision += 1;
     return { accepted: true, changed: true, state: next, clanMarks: balance, message, ...(roster ? { expeditionRoster: roster } : {}) };
@@ -885,6 +913,26 @@ export function actCompanionResidence(action: CompanionResidenceAction, context:
   let member = next.members.find(entry => entry.id === id);
   if (!member) { member = blankMember(id, definition.source === 'clan'); next.members.push(member); }
   const availability = companionResidenceAvailability(save, member);
+  if (action.type === 'set-wardrobe') {
+    // No purchased hunter, film guest, unearned biomask or fictional mutation.
+    if (!isOriginalYautjaWardrobeEligibleV21(id)) return refuse('Ce personnage conserve son apparence de source.');
+    if (member.relation !== 'active' || member.deployment || member.refit || crewBusy(save, member) ||
+        availability !== 'ready') return refuse('L’allié doit être présent, disponible et libre de mission ou de travaux.');
+    const correctHost = member.installation && (context.site === 'personal'
+      ? member.installation.host.kind === 'personal' &&
+        member.installation.host.shipId === context.selectedShipId
+      : member.installation.host.kind === 'clan');
+    if (!correctHost) return refuse('Un quartier réellement installé sur ce bord est requis avant de personnaliser cet Acolyte.');
+    if (!(context.site === 'personal' && room === 'appearance-forge' ||
+          context.site === 'clan' && room === 'armurerie'))
+      return refuse('Rejoins la forge d’apparence du vaisseau personnel ou l’armurerie du Clan Ship.');
+    const style = normalizeCompanionWardrobeStyleV21(action.style);
+    if (!style) return refuse('La palette contient une couleur ou des dreadlocks non autorisées.');
+    const old = companionWardrobeForV21(next,id);
+    if (old && companionWardrobeEqualV21(old,style)) return same('Cette tenue est déjà enregistrée.');
+    next.wardrobesV21 = [...(next.wardrobesV21??[]).filter(entry=>entry.id!==id),{id,style}];
+    return finish('Préférences cosmétiques enregistrées pour cet Acolyte unique. Aucun masque, arme, grade ou stat ne change.');
+  }
   if (isResidentHoundIdV147(id) && availability === 'dead' && action.type !== 'cancel-refit' && action.type !== 'reserve')
     return refuse(`${definition.name} figure au registre des chiens tombés. Aucun nouvel aménagement n’est possible.`);
   const rosterInspection = inspectExpeditionRoster(save.expeditionRoster, save.createdAt);
