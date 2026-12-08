@@ -104,7 +104,9 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
     result.push(row("mount", mount.id, name, state, "Écurie / aire des convois", "owned", "mountsV153",
       mount.proof.kind === "tournament" ? "Tournoi et épreuve enregistrés" :
         "Épreuves de confiance et adoption enregistrées",
-      "Lien " + mount.bond + "/100 · fatigue " + mount.fatigue + "/100 · séances " + mount.sessions));
+      "Lien " + mount.bond + "/100 · fatigue " + mount.fatigue + "/100 · séances " + mount.sessions +
+        (mount.saddleForgeV19 ? " · selle " + mount.saddleForgeV19.clanId +
+          " fatigue -" + mount.saddleForgeV19.fatigueReduction + "/exercice" : "")));
   }
 
   const machines = inspectMobilityLedger(save.mobilityV1, save.createdAt);
