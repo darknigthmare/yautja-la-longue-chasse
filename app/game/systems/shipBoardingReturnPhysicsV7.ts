@@ -160,7 +160,8 @@ export function stepBoardingReturnMotionV7(
   }
   const platforms: readonly WorldPlatform[] = world.platforms
     .filter(p=>!climbing || p.collision === "solid")
-    .map(p=>({...p, material:"metal", routeId:"ground", noiseMultiplier:1, trackPersistence:0}));
+    .map(p=>({...p, material:"metal" as const, routeId:"ground" as const,
+      noiseMultiplier:1, trackPersistence:0}));
   const moved = resolvePlatformMotion(
     {...body,velocityY},
     {x:clamp(targetX,0,world.width-body.width),y:targetY},
