@@ -3,6 +3,7 @@
 import { useState } from "react";
 import HunterRigPreview from "./HunterRigPreview";
 import type { HunterAppearance, Loadout } from "./types";
+import { COMPANION_ARMOR_DYE_PIECES_V22 } from "./systems/companionArmorDyesV22";
 import {
   WARDROBE_DREAD_STYLES_V21, WARDROBE_DREAD_TINTS_V21,
   WARDROBE_ARMOR_TINTS_V21, WARDROBE_LASER_TINTS_V21, COMPANION_WARDROBE_PRESETS_V21,
@@ -47,7 +48,8 @@ export default function CompanionWardrobePanelV21({
     <summary>Atelier personnel · dreadlocks et palette de {name}</summary>
     {open&&<div className={styles.content}>
       <p>Cette tenue concerne uniquement les variations déjà reconnues par le rig Yautja :
-        dreadlocks, leurs pigments, la teinte de l’armure et la couleur du laser.
+        dreadlocks, leurs pigments, la teinte de l’armure, les peintures des plaques
+        d’armure déjà présentes et la couleur du laser.
         Le masque, les armes, le gabarit biologique, l’ADN, le rang et les statistiques restent inchangés.
         Les personnages historiques gardent leur apparence originale.</p>
       <label className={styles.maskSwitch}>
@@ -105,6 +107,35 @@ export default function CompanionWardrobePanelV21({
           </select>
         </label>
       </div>
+      <section className={styles.platePanel} data-companion-plate-dyes-v22>
+        <h4>Peintures par plaque d’armure</h4>
+        <p>Les huit plaques utilisent les zones déjà dessinées sur le rig.
+          Activer une couleur ne fabrique pas une plaque absente et n’ajoute aucune protection.
+          Les finitions en os, or, masques et armes restent soumises à leurs propres preuves.</p>
+        <div className={styles.plateGrid}>
+          {COMPANION_ARMOR_DYE_PIECES_V22.map(piece=>{
+            const dye=draft.plateColorsV22?.[piece.id];
+            const baseColor="#687F7B";
+            return <div key={piece.id} className={styles.plateItem} data-acolyte-plate-dye={piece.id}>
+              <label>
+                <input type="checkbox" checked={dye!==undefined}
+                  onChange={event=>{
+                    const next={...(draft.plateColorsV22??{})};
+                    if(event.target.checked)next[piece.id]=baseColor;
+                    else delete next[piece.id];
+                    setPending({...draft,plateColorsV22:next});
+                  }} />
+                {piece.label}
+              </label>
+              <input type="color" aria-label={"Teinte du " + piece.label} value={dye??baseColor}
+                disabled={dye===undefined} onChange={event=>setPending({
+                  ...draft,plateColorsV22:{...(draft.plateColorsV22??{}),
+                    [piece.id]:event.target.value.toUpperCase()},
+                })} />
+            </div>;
+          })}
+        </div>
+      </section>
       <div className={styles.actions}>
         <button type="button" disabled={!canCommit||!hasChanges}
           data-wardrobe-confirm={id} onClick={()=>onApply({...draft})}>
