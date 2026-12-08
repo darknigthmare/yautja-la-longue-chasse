@@ -191,6 +191,7 @@ import { createWolfCastleVisit, inspectWolfCastleVisit, actWolfCastle, applyWolf
 import { createPlanetArrival, inspectPlanetArrival, completePlanetArrivalHandoff, planetArrivalDestination, type PlanetArrivalState } from "./systems/planetArrival";
 import { deriveMenuSceneKeyV1 } from "./systems/menuSceneKeyV1";
 import { inspectPlanetArrivalRun, type PlanetArrivalRun } from "./systems/planetArrivalRun";
+import { companionCooperationForHuntV23 } from "./systems/companionCooperationCombatV23";
 import { DEFAULT_PLAN, assignExpeditionMember, careForExpeditionMember, expeditionMember, expeditionMemberIds, expeditionTrioReady, isExpeditionCrewId,
   normalizePlanetInsertionPlan, recruitExpeditionMember, reserveExpeditionMember, samePlanetInsertion, settleExpeditionOutcome, shipSupportsSurfaceInsertion,
   type ExpeditionMemberId, type PlanetInsertionPlan } from "./systems/planetInsertion";
@@ -8308,6 +8309,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             insertionShipId={huntResumePayload?.insertionShipId}
             loyaltyPledgedIds={activeMissionSave.companionResidence?.loyalty
               ?.filter(arc=>arc.status==='pledged').map(arc=>arc.id) ?? []}
+            loyaltyMasteryV23={companionCooperationForHuntV23(activeMissionSave,
+              huntResumePayload?.insertionPlan ?? DEFAULT_PLAN,
+              huntResumePayload?.insertionShipId ?? selectedShipId)}
             loadout={activeMissionSave.loadout}
             inventory={activeMissionSave.inventory}
             explorationProgress={activeMissionSave.exploration}
