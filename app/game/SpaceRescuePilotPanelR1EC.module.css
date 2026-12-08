@@ -1,0 +1,16 @@
+.panel {border:1px solid rgba(135,194,163,.45);border-radius:.5rem;padding:1rem;margin:1rem 0;background:#0b211a;color:#def3e8}
+.panel h4{margin:.3rem 0 .7rem;font-size:1.04rem}
+.panel p{line-height:1.4}
+.eyebrow{font-size:.76rem;letter-spacing:.08em;color:#add2bc}
+.radar{max-width:680px;margin:.65rem auto}
+.radar svg{width:100%;height:auto;display:block}
+.metrics{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0}
+.metrics p{display:flex;flex-direction:column;min-width:80px;padding:.45rem .65rem;background:#17342a;border-radius:.4rem;margin:0}
+.metrics small{font-size:.72rem;color:#bed3c4}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
+.panel button{background:#1b4936;color:#edf9ef;border:1px solid #85b599;border-radius:.35rem;padding:.55rem .75rem;cursor:pointer}
+.panel button.primary,.primary{background:#3b7351}
+.panel button:disabled{opacity:.45;cursor:not-allowed}
+.panel button:focus-visible,.panel:focus-visible{outline:3px solid #e8c67a;outline-offset:3px}
+.help{font-size:.8rem;color:#bacfbe}
+@media (prefers-reduced-motion:reduce){.panel *{animation:none!important;transition:none!important}}
