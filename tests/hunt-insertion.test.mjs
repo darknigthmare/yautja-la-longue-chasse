@@ -631,3 +631,59 @@ test('V22 earned companion mastery is a bounded real strike and cadence modifier
   assert.equal(trained.f.state.insertion.companions.length,2,'mastery never spawns another actor');
   assert.equal(ordinary.f.state.insertion.companions.length,2);
 });
+
+
+test('V23 training makes Saar-Kesh a modestly faster follower without creating extra crew',()=>{
+  const base=arena(),trained=arena(),spoofed=arena();
+  const configure=f=>{
+    const member=f.state.insertion.companions[0];
+    member.id='cadet-sable'; member.x=450; member.y=f.state.world.floorY-member.height;
+    member.order='follow'; member.attackCooldown=0; member.grounded=true;
+    f.state.insertion.companions[1].order='hold';
+    Object.assign(f.state.player,{x:900,y:f.state.world.floorY-f.state.player.height,facing:1});
+    return member;
+  };
+  const b=configure(base),t=configure(trained),s=configure(spoofed);
+  const stepTraining=(f,ability)=>r.stepHuntCompanions(f.state.insertion,{
+    delta:.1,elapsed:1,player:f.state.player,world:f.state.world,enemies:[],
+    covers:[],extracting:false,
+    ...(ability?{trainingDoctrineV23:ability}:{})
+  });
+  const a=stepTraining(base),trainedHits=stepTraining(trained,{'cadet-sable':'tracking'});
+  stepTraining(spoofed,{'cadet-cendre':'rear-guard'});
+  assert.equal(a.length,0); assert.equal(trainedHits.length,0);
+  assert.ok(t.x>b.x,'field-trained pisteur follows faster in the same live collision solver');
+  close(s.x,b.x,.01);
+  assert.equal(trained.state.insertion.companions.length,2,'training never creates a third body');
+  assert.equal(t.maxHealth,b.maxHealth,'training does not alter health');
+});
+
+test('V23 rear-guard doctrine extends Vrakh-Sen defensive selection without granting blind fire',()=>{
+  const basic=escortEncounter(), trained=escortEncounter();
+  const prepare=sample=>{
+    sample.member.id='cadet-cendre';sample.member.order='hold';
+    sample.member.attackCooldown=0;
+    sample.member.health=sample.member.maxHealth;
+    const center=sample.member.x+sample.member.width/2;
+    sample.enemy.x=center+104-sample.enemy.width/2;
+    sample.enemy.y=sample.f.state.world.floorY-sample.enemy.height;
+    sample.f.state.aiBrains[sample.enemy.id].mode='engage';
+    sample.f.state.aiBrains[sample.enemy.id].lostContactSeconds=0;
+    const input={delta:1/60,elapsed:1,world:sample.f.state.world,player:sample.f.state.player,
+      enemies:sample.f.state.enemies,enemyBrains:sample.f.state.aiBrains,covers:[],
+      extracting:false};
+    return input;
+  };
+  const one=prepare(basic),two=prepare(trained);
+  const noSkill=r.stepHuntCompanions(basic.f.state.insertion,one);
+  const trainedSkill=r.stepHuntCompanions(trained.f.state.insertion,{
+    ...two,trainingDoctrineV23:{'cadet-cendre':'rear-guard'}});
+  assert.equal(noSkill.length,0,'hold reach 100 cannot reach this already identified threat');
+  assert.equal(trainedSkill.length,1,'real trained guard can intercept within a still bounded strike radius');
+  assert.equal(trainedSkill[0].memberId,'cadet-cendre');
+  assert.ok(trainedSkill[0].damage>0);
+  assert.equal(trained.f.state.insertion.companions.length,2);
+  assert.equal(trained.member.maxHealth,basic.member.maxHealth);
+  assert.equal(trained.member.status,'active');
+  assert.equal(trained.member.order,'hold');
+});
