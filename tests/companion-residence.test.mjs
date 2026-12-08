@@ -1474,8 +1474,7 @@ test('V21 wardrobe is individual and survives reserve; invalid colors, time, gue
   save=perform(save,{type:'reserve',id:'cadet-sable'},'launch-airlock');
   assert.deepEqual(styles.companionWardrobeForV21(save.companionResidence,'cadet-sable'),a,
     'a volunteer retains their own style after returning to reserve');
-  refused(save,{type:'set-wardrobe',id:'cadet-sable',style:b},'appearance-forge',
-    'reserve cannot dress an actor absent from the ship');
+  refused(save,{type:'set-wardrobe',id:'cadet-sable',style:b},'appearance-forge');
   const altered=clone(save);
   altered.companionResidence.wardrobesV21.push(clone(altered.companionResidence.wardrobesV21[0]));
   assert.equal(residence.inspectCompanionResidence(altered.companionResidence,OWNER).status,'invalid-save',
