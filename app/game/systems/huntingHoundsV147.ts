@@ -254,6 +254,16 @@ export function normalizeHuntingHoundsV147(source: unknown): HuntingHoundsV147 {
   return result;
 }
 
+/** New V18 receipts may not be erased by the tolerant legacy V147 hound
+ * normalizer. A forged/unknown receipt rejects the import rather than
+ * silently removing the dog and creating a free adoption slot. */
+export function invalidHoundHarnessReceiptV18(source: unknown): boolean {
+  if (!isRecord(source) || source.version !== 1 || !Array.isArray(source.hounds)) return false;
+  return source.hounds.some(value=>isRecord(value) &&
+    Object.hasOwn(value,"forgeHarnessV18") &&
+    (!normalizeHoundForgeHarnessV18(value.forgeHarnessV18) || !normalizeHoundV147(value)));
+}
+
 /** Import guard: a newer hound format is refused rather than reduced. */
 export function isFutureHuntingHoundsV147(source: unknown): boolean {
   return isRecord(source) && Number(source.version) > 1;
