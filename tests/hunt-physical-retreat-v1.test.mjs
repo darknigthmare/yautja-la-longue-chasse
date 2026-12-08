@@ -106,6 +106,16 @@ test("SYS-01 actual Canvas generates an abandoned result only after physical ext
     "the default pair must remain explicitly identified even if insertion normalization omits it");
   assert.equal(witnessed.boardingCrewWitnessV6.members.length,2);
   assert.ok(witnessed.boardingCrewWitnessV6.members.every(x=>x.health>0&&x.x>0));
+  assert.equal(witnessed.boardingWorldGeometryV7.width,realHull.level.world.width);
+  assert.equal(witnessed.boardingWorldGeometryV7.floorY,realHull.level.world.floorY);
+  assert.deepEqual(Array.from(witnessed.boardingWorldGeometryV7.platforms,x=>x.id),
+    Array.from(realHull.level.world.platforms,x=>x.id));
+  assert.deepEqual(Array.from(witnessed.boardingWorldGeometryV7.climbables,x=>x.id),
+    Array.from(realHull.level.world.climbables,x=>x.id));
+  assert.deepEqual(Array.from(witnessed.boardingWorldGeometryV7.hazards,x=>x.id),
+    Array.from(realHull.level.world.hazards,x=>x.id));
+  assert.equal(witnessed.boardingWorldGeometryV7.player.width,realBoarded.player.width);
+  assert.equal(witnessed.boardingWorldGeometryV7.player.y,realBoarded.player.y);
   // SYS-01 keeps the real, original physical extraction for a planetary hunt.
   assert.equal(r.orderHuntRetreatV1(state), null);
   assert.equal(state.phase, "extraction");
