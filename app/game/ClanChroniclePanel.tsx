@@ -71,11 +71,12 @@ function HomeworldRegionArt({ name }: { name: string }) {
 
 /** The dossier presents receipts and delegates each playable rite to its campaign owner. */
 export default function ClanChroniclePanel({
-  save, onClose, onGameReserveV66, reserveSurveyPanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand, onMaskCeremony,
+  save, onClose, onGameReserveV66, onReserveCommand, reserveSurveyPanel, onOpenCradle, onPassageCommand, onMentoringCommand, onAssemblyCommand, onMasteryCommand, onQuatzaCommand, quatzaSuspended, onBloodedTempleCommand, onEliteRecognitionCommand, onMaskCeremony,
 }: {
   save: SaveGame;
   onClose: () => void;
   onGameReserveV66?: (fresh: boolean, version?: GameReserveChoiceV109) => boolean;
+  onReserveCommand?: () => void;
   reserveSurveyPanel?: ReactNode;
   onOpenCradle?: () => void;
   onPassageCommand?: (command: PassageCommand) => PassageResponse;
@@ -282,6 +283,12 @@ export default function ClanChroniclePanel({
     </div>}
 
     {section === "worlds" && <div>
+      {onReserveCommand && <article className={styles.opening} data-reserve-command-entry>
+        <p className={styles.eyebrow}>COMMANDE ORBITALE · GESTION ELITE</p>
+        <h3>Préparer une chasse de réserve</h3>
+        <p>Choisis les occupants de tes caissons de stase, ton escouade et ton équipement. Prépare leur déploiement, puis rapporte les survivants au vaisseau.</p>
+        <button type="button" onClick={onReserveCommand}>{save.reserveHuntV1?.active ? "Reprendre la chasse et son manifeste" : "Ouvrir la console des réserves"}</button>
+      </article>}
       {reserveSurveyPanel}
       <GameReserveEntryV66 save={save} onOpen={onGameReserveV66} />
       <h3 className={styles.subheading}>Homeworld · cinq familles confirmées</h3>

@@ -123,6 +123,7 @@ import { recordNpcMissionReportV66 } from "./systems/homeworldNpcMissionsV66";
 import { createGameReserveV66, createGameReserveV104, createGameReserveV107, createGameReserveV108, createGameReserveV109, canAdvanceGameReserveV66, type GameReserveV66State, type GameReserveChoiceV109 } from "./systems/gameReserveV66";
 import { mainMenuModeAccessV81, mainMenuBrowserShipContextV81 } from './systems/mainMenuModesV81';
 import { reserveSurveyAccess, runReserveSurvey, type ReserveSurveyCommand, type ReserveSurveyResponse } from "./systems/reserveSurvey";
+import { runReserveHuntCommand, type ReserveHuntCommandV1 } from "./systems/reserveHuntV1";
 import { abandonQueenHuntContractV163, emptyQueenHuntV163, evaluateQueenHuntAccessV163, normalizeQueenHuntV163,
   playQueenDescentV163, QUEEN_HUNT_SUPPORT_MISSION_V163, settleQueenHuntMissionV163, syncFirstQueenFromCradleV163, takeQueenHuntContractV163 } from './systems/queenHuntV163';
 import type { QueenDescentAction } from './systems/queenDescent';
@@ -447,6 +448,8 @@ const HOMEWORLD_REGION_IDS_V1: readonly string[] = HOMEWORLD_REGIONS.map(region 
 const HOMEWORLD_REGION_HUNT_IDS_V1: readonly string[] = homeworldRegionHuntRegionIdsV1().filter(id => HOMEWORLD_REGION_IDS_V1.includes(id));
 const GameReserveV66 = React.lazy(() => import("./GameReserveV66"));
 const ReserveSurveyPanel = React.lazy(() => import("./ReserveSurveyPanel"));
+const ReserveHuntCommandV1 = React.lazy(() => import("./ReserveHuntCommandV1"));
+const ReserveHuntFieldV1 = React.lazy(() => import("./ReserveHuntFieldV1"));
 const HuntCanvas = React.lazy(() => import("./HuntCanvas"));
 const PitCanvas = React.lazy(() => import("./PitExperienceV79"));
 const PitNarrativeTrials = React.lazy(() => import("./PitNarrativeTrials"));
@@ -499,6 +502,7 @@ type Screen =
   | "homeworld-regional-loop-m014"
   | "homeworld-passage-v67"
   | "game-reserve"
+  | "reserve-command"
   | "ship-acquisition-v89"
   | "player-anchorage"
   | "first-interstellar-v173"
@@ -1080,6 +1084,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const [nurseryPersistenceError, setNurseryPersistenceError] = useState<string | null>(null);
   const nurseryWriteAttemptRef = useRef<SaveWriteResult | null>(null);
   const pendingSocialWriteRef = useRef<{ attempt: SaveWriteResult; updateSerialized: string } | null>(null);
+  const reserveFieldExitRef = useRef<{ saveAndExit(): void } | null>(null);
   const nurseryPersistenceHealthyRef = useRef(true);
   const [nurseryNextChapterReady, setNurseryNextChapterReady] = useState(false);
   const [nurseryChapterError, setNurseryChapterError] = useState<string | null>(null);
@@ -1306,7 +1311,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       const exileDeparture = tribunalClanShipDepartureV147(loadedSave.clanShipDocking?.status);
       if (!tribunalAccessV147(loadedSave.tribunalV147).city &&
           entry.location !== "mission" && entry.location !== "new-game" &&
-          (exileDeparture || (worldResume && worldResume !== "game-reserve") ||
+          (exileDeparture || (worldResume && worldResume !== "game-reserve" && worldResume !== "reserve-command") ||
             ["homeworld", "clan-ship", "prologue", "youth-training"].includes(entry.location))) {
         const destination = exileDeparture ? "clan-ship" : "deck";
         setHubLocation(destination); setNewGamePhase(null); setScreen(destination);
@@ -1509,7 +1514,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       : screen === "mission" ? huntMusicContext
       : screen === "clan-war" && warHeroInputOwner ? warHeroMusicContext
       : screen === 'buried-cradle' ? 'exploration'
-      : screen === "homeworld-regional-loop-m014" || screen === "homeworld-region-v68" || screen === "homeworld-passage-v67" || screen === "game-reserve" || screen === "homeworld-expedition" || screen === "glass-desert-expedition" ? "exploration"
+      : screen === "homeworld-regional-loop-m014" || screen === "homeworld-region-v68" || screen === "homeworld-passage-v67" || screen === "game-reserve" || screen === "reserve-command" || screen === "homeworld-expedition" || screen === "glass-desert-expedition" ? "exploration"
       : screen === "map" ? "galaxy"
       : screen === "pit" || screen === "pit-narrative" ? "combat"
       : hubLocation === "homeworld" && (screen === "homeworld" || shipStationOpen) ? "homeworld"
@@ -2285,7 +2290,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   // City choices are acknowledged only after durable storage confirms the write.
   // A failed write must not announce a completed investigation or apply a reward.
-  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
+  const persistSocialProgress = useCallback((update: Partial<Pick<SaveGame, "prologue" | "quatzaRij" | "bloodedTempleV174" | "eliteRecognitionV174" | "buriedCradle" | "warNarrativeR2M035" | "warConquestR2M037" | "elderPassageJudgmentV168" | "elderMentoringV168" | "elderAssemblyV168" | "elderWorkshopV172" | "eliteMasteryV170" | "companionResidence" | "clanShipIncidents" | "clanShipTrophyHearing" | "clanShipReturnEscort" | "inventory" | "profile" | "homeworld" | "justice" | "tribunalV147" | "gameReserveV66" | "reserveHuntV1" | "reserveSurvey" | "homeworldPassageV67" | "homeworldRegionV68" | "shipPreparationV88" | "shipAcquisitionV89" | "gauntletV134" | "spaceRoutesV159" | "firstInterstellarV173" | "earthV171" | "queenHuntV163" | "clanShipDocking" | "clanShipOperations" | "clanHullProjectV171" | "wolfCastle" | "planetArrival" | "planetArrivalRun" | "expeditionRoster" | "shipInsertionEnergy" | "shipAppearance" | "playerAnchorage" | "mobilityV1" | "mountsV153" | "mountRidesV156" | "trophyTutorialV6" | "houndsV147" | "residenceV149" | "residenceLifeV150" | "originV151" | "legacyFinaleR2" | "residenceScenesV154" | "pathObjectsV158" | "heritageV152" | "hardcoreV155" | "blackGodV162" | "minorArcsV160" | "warpEpochsV165" | "tantalusV164">>): boolean => {
     if (!sessionAliveRef.current) return false;
     const current = saveRef.current;
     if (pendingTrophyCommitRef.current) {
@@ -2295,7 +2300,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       setToast("Termine la sauvegarde du résultat de chasse avant de poursuivre le dossier.");
       return false;
     }
-    const updateSerialized = JSON.stringify({ prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
+    const updateSerialized = JSON.stringify({ prologue: update.prologue, warNarrativeR2M035: update.warNarrativeR2M035, warConquestR2M037: update.warConquestR2M037, bloodedTempleV174: update.bloodedTempleV174, eliteRecognitionV174: update.eliteRecognitionV174, buriedCradle: update.buriedCradle, elderPassageJudgmentV168: update.elderPassageJudgmentV168, elderWorkshopV172: update.elderWorkshopV172, companionResidence: update.companionResidence, clanShipIncidents: update.clanShipIncidents, clanShipTrophyHearing: update.clanShipTrophyHearing, clanShipReturnEscort: update.clanShipReturnEscort, inventory: update.inventory, profile: update.profile, homeworld: update.homeworld, justice: update.justice, tribunalV147: update.tribunalV147, gameReserveV66: update.gameReserveV66, reserveHuntV1: update.reserveHuntV1, reserveSurvey: update.reserveSurvey, homeworldPassageV67: update.homeworldPassageV67, homeworldRegionV68: update.homeworldRegionV68, shipPreparationV88: update.shipPreparationV88, shipAcquisitionV89: update.shipAcquisitionV89, gauntletV134: update.gauntletV134, spaceRoutesV159: update.spaceRoutesV159, firstInterstellarV173: update.firstInterstellarV173, earthV171: update.earthV171, queenHuntV163: update.queenHuntV163, clanShipDocking: update.clanShipDocking, clanShipOperations: update.clanShipOperations, wolfCastle: update.wolfCastle, planetArrival: update.planetArrival, planetArrivalRun: update.planetArrivalRun, expeditionRoster: update.expeditionRoster, shipInsertionEnergy: update.shipInsertionEnergy, shipAppearance: update.shipAppearance, playerAnchorage: update.playerAnchorage, mobilityV1: update.mobilityV1, mountsV153: update.mountsV153, mountRidesV156: update.mountRidesV156, trophyTutorialV6: update.trophyTutorialV6, houndsV147: update.houndsV147, residenceV149: update.residenceV149, residenceLifeV150: update.residenceLifeV150, originV151: update.originV151, legacyFinaleR2: update.legacyFinaleR2, residenceScenesV154: update.residenceScenesV154, pathObjectsV158: update.pathObjectsV158, heritageV152: update.heritageV152, hardcoreV155: update.hardcoreV155, blackGodV162: update.blackGodV162, minorArcsV160: update.minorArcsV160, warpEpochsV165: update.warpEpochsV165, tantalusV164: update.tantalusV164 });
     const pending = pendingSocialWriteRef.current;
     if (pending) {
       const recovered = reconcileSaveWrite(pending.attempt, current.createdAt);
@@ -3116,7 +3121,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const openGameReserveV66 = useCallback((fresh = false, version: GameReserveChoiceV109 = 1): boolean => {
     // The autonomous expedition cannot lend a ship or adult arsenal to a youth save.
-    if (!sessionAliveRef.current || saveRef.current.createdAt !== entry.ownerCreatedAt || !mainMenuModeAccessV81(saveRef.current,mainMenuBrowserShipContextV81(saveRef.current))['game-reserve']) return false;
+    if (saveRef.current.reserveHuntV1?.active || !sessionAliveRef.current || saveRef.current.createdAt !== entry.ownerCreatedAt || !mainMenuModeAccessV81(saveRef.current,mainMenuBrowserShipContextV81(saveRef.current))['game-reserve']) return false;
     if (saveRef.current.clanShipDocking && saveRef.current.clanShipDocking.status !== "free-flight") {
       setToast("Désamarre ton vaisseau personnel avant de partir vers une réserve de chasse."); return false;
     }
@@ -3144,6 +3149,26 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       : { ok: false, message: "Le relevé n’a pas été sauvegardé. Réessaie depuis le dossier." };
   }, [persistSocialProgress]);
 
+  const orderReserveHunt = useCallback((command: ReserveHuntCommandV1) => {
+    const current = saveRef.current;
+    if (!sessionAliveRef.current || current.createdAt !== entry.ownerCreatedAt || screen !== "reserve-command" ||
+        !gameFocusedV89 || settingsOpen || archiveTransferBusy || archiveRecoveryIssue || campaignSaveBusy ||
+        resumableHunt || activeHuntSessionRef.current) {
+      return { ok: false, message: "La console est en pause. Reviens dans la campagne active avant de poursuivre." };
+    }
+    const shipOwnership = mainMenuBrowserShipContextV81(current);
+    const fleet = loadShipProgression(current);
+    const result = runReserveHuntCommand(current, command, {
+      shipId: fleet.selectedShipId,
+      personalShipAvailable: shipOwnership.personalShipAvailable === true,
+    });
+    if (!result.ok) return result;
+    return persistSocialProgress(result.update)
+      ? { ok: true, message: result.message }
+      : { ok: false, message: "La sauvegarde n’est pas confirmée. L’ordre reste en attente ; réessaie sans quitter la console." };
+  }, [archiveRecoveryIssue, archiveTransferBusy, campaignSaveBusy, entry.ownerCreatedAt, gameFocusedV89,
+    persistSocialProgress, resumableHunt, screen, settingsOpen]);
+
   // The shared intervention clock advances only in active hubs/navigation.
   // It never erases a warrant and does not write once per animation frame.
   useEffect(() => {
@@ -3158,11 +3183,14 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
 
   const go = useCallback(
     (next: Screen) => {
+      if (saveRef.current.reserveHuntV1?.active && next !== "reserve-command") {
+        setScreen("reserve-command"); setToast("Rapporte les survivants et confirme le bilan de réserve avant de changer de destination."); return;
+      }
       if(next!=="clan-war"){if(screen==="clan-war"&&!warHeroExitReadyRef.current){setToast("Mets le raid en pause puis sauvegarde-le, ou ordonne son repli, avant de quitter la guerre.");return;}}
       if (screen === "mobility" && saveRef.current.mobilityV1?.active && next !== "mobility") { setToast("Remise au garage ou retour de sécurité requis avant de quitter l’aire."); return; }
       if (pendingTrophyCommitRef.current) { setToast("Confirmez la sauvegarde du rite ou exportez son résultat avant de changer de lieu."); return; }
       const currentFirstTrip = saveRef.current;
-      if (["homeworld", "map", "mission", "briefing", "game-reserve", "clan-ship", "wolf-castle"].includes(next) &&
+      if (["homeworld", "map", "mission", "briefing", "game-reserve", "reserve-command", "clan-ship", "wolf-castle"].includes(next) &&
           firstInterstellarInFlightV173(currentFirstTrip.firstInterstellarV173, currentFirstTrip.createdAt)) {
         setScreen("first-interstellar-v173");
         setToast("Terminez le retour à bord avant de choisir une autre destination.");
@@ -3187,7 +3215,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if ((next === "homeworld" && !tribunalAccess.city) || (next === "clan-ship" && !tribunalAccess.clanShip && !tribunalClanShipDepartureV147(docking?.status))) {
         setToast("Exil prononcé par le tribunal : la cité et le navire de clan te sont fermés. Le dossier de justice reste ouvert depuis le pont."); return;
       }
-      if (docking && docking.status !== "free-flight" && ["homeworld", "map", "briefing", "mission", "game-reserve", "ship-acquisition-v89", "wolf-castle", "planet-arrival"].includes(next)) {
+      if (docking && docking.status !== "free-flight" && ["homeworld", "map", "briefing", "mission", "game-reserve", "reserve-command", "ship-acquisition-v89", "wolf-castle", "planet-arrival"].includes(next)) {
         setToast("Désamarre le vaisseau personnel du Clan Ship avant de choisir une autre destination."); return;
       }
       if (docking?.status === "aboard" && (next === "deck" || next === "ship")) {
@@ -3195,7 +3223,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         setToast("Rejoins le hangar du Clan Ship pour retourner dans ton vaisseau personnel."); return;
       }
       const chronicle = saveRef.current.prologue?.chronicle;
-      if (chronicle && ["deck", "ship", "clan-ship", "map", "mission", "briefing", "title", "armory", "customization", "training", "medbay", "pit", "pit-narrative", "game-reserve"].includes(next) &&
+      if (chronicle && ["deck", "ship", "clan-ship", "map", "mission", "briefing", "title", "armory", "customization", "training", "medbay", "pit", "pit-narrative", "game-reserve", "reserve-command"].includes(next) &&
           !["blooded", "adjutant", "elite", "elder", "ancient"].includes(getChronicleRank(chronicle) ?? "")) {
         setToast("Le vaisseau personnel et les chasses autonomes attendent le rite Blooded. Ton apprentissage se poursuit sur le Homeworld."); return;
       }
@@ -4235,6 +4263,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   );
 
   const mountArrivalHunt = useCallback((arrival: PlanetArrivalState, run: PlanetArrivalRun): boolean => {
+    if (saveRef.current.reserveHuntV1?.active) return false;
     if (blackGodStatusV162(saveRef.current) === "sacrificed") return false;
     if (!sessionAliveRef.current || arrivalMountedRunRef.current === arrival.runId) return arrivalMountedRunRef.current === arrival.runId;
     const current = saveRef.current;
@@ -4414,6 +4443,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   }, [hunterGauntlet.equippedId, insertionPlan, persistSocialProgress, playSound, resumableHunt, save, selectedMission]);
 
   const resumeActiveHunt = useCallback(() => {
+    if (saveRef.current.reserveHuntV1?.active) { setScreen("reserve-command"); return; }
     if (!sessionAliveRef.current || blackGodStatusV162(saveRef.current) === "sacrificed") return;
     if (!resumableHunt) return;
     const latest = loadActiveHuntSave();
@@ -4496,6 +4526,9 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       if (arrivalStartupRef.current || !sessionAliveRef.current) return;
       arrivalStartupRef.current = true;
       const current = saveRef.current;
+      // An older completed arrival must not replace the currently deployed
+      // reserve manifest. Consume startup without deleting that history.
+      if (current.reserveHuntV1?.active) return;
       if (blackGodStatusV162(current) === "sacrificed") return;
       const arrival = inspectPlanetArrival(current.planetArrival, current.createdAt).state;
       const run = inspectPlanetArrivalRun(current.planetArrivalRun, arrival).state;
@@ -4528,6 +4561,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     const timer = window.setTimeout(() => {
       if (startupResumeRef.current) return;
       startupResumeRef.current = true;
+      if (saveRef.current.reserveHuntV1?.active) return;
       if (resumableHunt) resumeActiveHunt();
       else setCampaignSaveMessage("Le checkpoint de chasse n’est pas reprenable. Les archives sont conservées ; choisissez une autre sauvegarde depuis le menu.");
     }, 0);
@@ -5501,7 +5535,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
       // rotation here would suspend the yard while its pending frames flush,
       // turning an ordinary autosave into a refused drive command. Continue
       // captures this newer workspace; manual saves and menu exit stay intact.
-      if (!document.hidden && !(screen === "mobility" && saveRef.current.mobilityV1?.active)) {
+      if (!document.hidden && !(screen === "mobility" && saveRef.current.mobilityV1?.active) && !(screen === "reserve-command" && saveRef.current.reserveHuntV1?.active)) {
         void saveManagedCheckpoint("auto");
       }
     }, 30000);
@@ -5535,7 +5569,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     return () => document.removeEventListener("keydown", onBack);
   }, [screen, settingsOpen, menuBack, warHeroOwnsInput, spaceTravelFightingV1]);
   const menuGamepadEnabled = Boolean(archiveRecoveryIssue) || (!trophyWorkshop && !trophyTutorialOpen && (settingsOpen || Boolean(pendingHuntResult) ||
-    !["prologue", "youth-training", "solo-v66", "solo-v67", "solo-v68", "solo-v69", "solo-v70", "solo-v90", "homeworld-region-v68", "homeworld-passage-v67", "game-reserve", "mobility", "mission", "deck", "ship", "clan-ship", "wolf-castle", "planet-arrival", "buried-cradle", "map", "medbay", "training", "pit", "pit-narrative", "mausoleum", "homeworld", "homeworld-expedition", "glass-desert-expedition"].includes(screen)));
+    !["prologue", "youth-training", "solo-v66", "solo-v67", "solo-v68", "solo-v69", "solo-v70", "solo-v90", "homeworld-region-v68", "homeworld-passage-v67", "game-reserve", "reserve-command", "mobility", "mission", "deck", "ship", "clan-ship", "wolf-castle", "planet-arrival", "buried-cradle", "map", "medbay", "training", "pit", "pit-narrative", "mausoleum", "homeworld", "homeworld-expedition", "glass-desert-expedition"].includes(screen)));
   const conservationPadButtonsV112=normalizeHuntAccessibilityV112(save.settings.huntAccessibility).gamepadButtons;
   const conservationPadActiveV112=!trophyTutorialOpen&&!settingsOpen&&!pendingHuntResult&&!archiveRecoveryIssue&&(screen==="armory"||screen==="trophies");
   useMenuGamepad(gameShellRef, menuGamepadEnabled&&!warHeroOwnsInput, `${screen}:${settingsOpen}:${Boolean(pendingHuntResult)}:${Boolean(archiveRecoveryIssue)}:${warHeroOwnsInput}`, menuBack,
@@ -5583,7 +5617,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
   const topBar =
     screen !== 'wolf-castle' && screen !== 'planet-arrival' && screen !== 'buried-cradle' &&
     screen !== 'first-interstellar-v173' && screen !== "earth-okavango-v171" &&
-    !newGamePhase && !clanShipVisible && screen !== "prologue" && screen !== "youth-training" && screen !== "solo-v66" && screen !== "solo-v67" && screen !== "solo-v68" && screen !== "solo-v69" && screen !== "solo-v70" && screen !== "solo-v90" && screen !== "homeworld-region-v68" && screen !== "homeworld-passage-v67" && screen !== "game-reserve" && screen !== "ship-acquisition-v89" && screen !== "title" && screen !== "clan-chronicle" && screen !== "warp-epochs" && screen !== "mausoleum" && screen !== "mission" && screen !== "pit" && screen !== "pit-narrative" ? (
+    !newGamePhase && !clanShipVisible && screen !== "prologue" && screen !== "youth-training" && screen !== "solo-v66" && screen !== "solo-v67" && screen !== "solo-v68" && screen !== "solo-v69" && screen !== "solo-v70" && screen !== "solo-v90" && screen !== "homeworld-region-v68" && screen !== "homeworld-passage-v67" && screen !== "game-reserve" && screen !== "reserve-command" && screen !== "ship-acquisition-v89" && screen !== "title" && screen !== "clan-chronicle" && screen !== "warp-epochs" && screen !== "mausoleum" && screen !== "mission" && screen !== "pit" && screen !== "pit-narrative" ? (
       <TopBar
         save={save}
         onShip={() => {
@@ -5688,6 +5722,19 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
             onCheckpoint={checkpointGameReserveV66} onExit={() => { if (entry.menuMode) return returnToMainMenu(); setScreen("clan-chronicle"); }} />
         </Suspense>
       </section>}
+
+      {screen === "reserve-command" && hydrated && <Suspense fallback={<DeferredGameScreen />}>
+        <ReserveHuntCommandV1 save={save}
+          context={{ shipId: selectedShipId, personalShipAvailable: mainMenuBrowserShipContextV81(save).personalShipAvailable === true }}
+          blocked={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy}
+          onCommand={orderReserveHunt}
+          onClose={() => { if (saveRef.current.reserveHuntV1?.active) { reserveFieldExitRef.current?.saveAndExit(); } else go("clan-chronicle"); }}
+          onLegacy={() => { openGameReserveV66(false); }}
+          fieldSlot={save.reserveHuntV1?.active ? <ReserveHuntFieldV1 key={save.reserveHuntV1.active.runId} save={save}
+            onCommand={orderReserveHunt} reducedMotion={reducedMotionV90} exitRef={reserveFieldExitRef}
+            externallyPaused={settingsOpen || Boolean(archiveRecoveryIssue) || archiveTransferBusy || campaignSaveBusy || !gameFocusedV89}
+            onExit={returnToMainMenu} onSettings={() => setSettingsOpen(true)} /> : undefined} />
+      </Suspense>}
 
       {screen === "solo-v90" && hydrated && save.soloV90 && <section inert={settingsOpen} data-solo-v90-campaign>
         <Suspense fallback={<DeferredGameScreen />}>
@@ -5882,7 +5929,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
         <section className="screen panel-screen" inert={settingsOpen}>
           <div className="screen-safe">
             <Suspense fallback={<DeferredGameScreen />}>
-              <ClanChroniclePanel save={save} onGameReserveV66={openGameReserveV66} onClose={() => go(chronicleReturnScreen)}
+              <ClanChroniclePanel save={save} onGameReserveV66={openGameReserveV66} onReserveCommand={() => go("reserve-command")} onClose={() => go(chronicleReturnScreen)}
                 reserveSurveyPanel={<ReserveSurveyPanel save={save} onOrder={orderReserveSurvey}
                   blocked={reserveSurveyAccess(save, mainMenuBrowserShipContextV81(save))}
                   disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt} />}
@@ -6350,6 +6397,11 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 </button>
                 <button type="button" className="ghost-button" onClick={() => { setChronicleReturnScreen("deck"); go("clan-chronicle"); }}>
                   Dossier de campagne
+                </button>
+                <button type="button" className="ghost-button" data-reserve-orbital-entry
+                  disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt}
+                  onClick={() => go("reserve-command")}>
+                  Réserves · préparer la prochaine chasse
                 </button>
                 <button type="button" className="ghost-button" data-warp-deck-entry
                   disabled={campaignSaveBusy || archiveTransferBusy || !!archiveRecoveryIssue || !!resumableHunt}

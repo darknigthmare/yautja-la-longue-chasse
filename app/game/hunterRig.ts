@@ -47,6 +47,7 @@ export const HUNTER_RIG_BIND_POINTS = {
 export type HunterRigPose =
   | "idle"
   | "run"
+  | "mounted"
   | "jump"
   | "fall"
   | "climb"
@@ -339,6 +340,24 @@ function solvePose(input: HunterRigInput): PoseChannels {
       channels.armBackUpper = stride * 0.62;
       channels.armFrontLower = Math.max(0, stride) * 0.28;
       channels.armBackLower = Math.max(0, -stride) * 0.28;
+      break;
+    }
+
+    case "mounted": {
+      // Seated hips remain at the saddle anchor; the same bones carry every
+      // modular layer. No independent leg translation or disconnected armour.
+      const settle = Math.sin(cycle * 2) * speed;
+      channels.rootY = settle * 1.1;
+      channels.torso = -0.1;
+      channels.head = 0.08;
+      channels.legFrontUpper = -0.96;
+      channels.legFrontLower = 1.24;
+      channels.legBackUpper = -0.72;
+      channels.legBackLower = 1.04;
+      channels.armFrontUpper = -0.4;
+      channels.armFrontLower = -0.36;
+      channels.armBackUpper = -0.28;
+      channels.armBackLower = -0.3;
       break;
     }
 

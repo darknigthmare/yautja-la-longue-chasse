@@ -768,6 +768,8 @@ export interface SaveGame {
   /** Physical city/biome connector; separate from expedition evidence. */
   homeworldPassageV67?: HomeworldPassageStateV67 | null;
   gameReserveV66?: GameReserveV66State | null;
+  /** Managed reserve hunts: owned stasis occupants, a frozen manifest and its live field session. */
+  reserveHuntV1?: import("./systems/reserveHuntV1").ReserveHuntStateV1 | null;
   reserveSurvey?: import("./systems/reserveSurvey").ReserveSurveyRecord | null;
   /** Physical station inspections only; no hull acquisition or travel credit. */
   shipPreparationV88?: ShipPreparationStateV88 | null;

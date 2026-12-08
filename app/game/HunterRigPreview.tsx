@@ -69,6 +69,9 @@ export interface HunterRigPreviewProps {
   style?: CSSProperties;
   label?: string;
   maskWorn?: boolean;
+  /** Visual deployment restrictions; the owned loadout is preserved. */
+  showArmor?: boolean;
+  showGauntlet?: boolean;
   gauntletOpen?: boolean;
   /** Cosmetic wrist-unit identity; V139 loads independent but still unverified rig sprites. */
   gauntletVariantId?: string;
@@ -334,6 +337,8 @@ export function HunterRigPreview({
   style,
   label,
   maskWorn = appearance.biomaskId !== null,
+  showArmor = true,
+  showGauntlet = true,
   gauntletOpen = false,
   gauntletVariantId,
   bladesExtended = false,
@@ -558,7 +563,8 @@ export function HunterRigPreview({
       data-head-style={appearance.headStyleId ?? "reference"}
       data-armor={armorId}
       data-armor-style={appearance.armorStyleId}
-      data-gauntlet-equipped={selectedGauntlet?.id ?? "jungle-hunter"}
+      data-gauntlet-equipped={showGauntlet ? selectedGauntlet?.id ?? "jungle-hunter" : "none"}
+      data-armor-equipped={showArmor ? armorId : "none"}
       data-gauntlet-visual-validation="individual-v139-rig-blockout-not-film-approved"
       data-gauntlet-rig-registration="back-lower-arm-256x384"
       data-mask={
@@ -675,7 +681,7 @@ export function HunterRigPreview({
         ];
       })}
 
-      {armorSlots.map((slot) => {
+      {showArmor && armorSlots.map((slot) => {
         const matrix = slot.fit ? multiplyAffine(boneMatrix(slot.bone), slot.fit) : boneMatrix(slot.bone);
         const keep = HUNTER_ARMOR_KEEP_CLIP_V145[slot.id]?.[0];
         const clipPath = keep ? `inset(${cssPercentage(keep[1], 384)} ${cssPercentage(256 - keep[0] - keep[2], 256)} ${cssPercentage(384 - keep[1] - keep[3], 384)} ${cssPercentage(keep[0], 256)})` : undefined;
@@ -820,13 +826,13 @@ export function HunterRigPreview({
         </>
       )}
 
-      {registeredLayer(
+      {showGauntlet && registeredLayer(
         gauntletSprites.base,
         gauntletMatrix,
         47,
         "gauntlet-base",
       )}
-      {registeredLayer(
+      {showGauntlet && registeredLayer(
         gauntletSprites.lid,
         lidMatrix,
         47,

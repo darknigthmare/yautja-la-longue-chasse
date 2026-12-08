@@ -1,0 +1,81 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import test from 'node:test';
+import { runInNewContext } from 'node:vm';
+import ts from 'typescript';
+
+const source = readFileSync(new URL('../app/game/GameClient.tsx', import.meta.url), 'utf8');
+const tree = ts.createSourceFile('GameClient.tsx', source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+
+function nodeWhere(predicate) {
+  let found;
+  const visit = node => {
+    if (!found && predicate(node)) found = node;
+    if (!found) ts.forEachChild(node, visit);
+  };
+  visit(tree);
+  assert(found, 'le propriétaire de navigation existe dans le vrai GameClient');
+  return found;
+}
+
+function actualFunction(node, environment) {
+  const compiled = ts.transpileModule(`const actual = ${node.getText(tree)};`, {
+    compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.None },
+  }).outputText;
+  return runInNewContext(`(() => { ${compiled}; return actual; })()`, environment);
+}
+
+function callback(name, environment) {
+  const declaration = nodeWhere(node => ts.isVariableDeclaration(node) && node.name.getText(tree) === name);
+  return actualFunction(declaration.initializer.arguments[0], environment);
+}
+
+function effectWith(fragment, environment) {
+  const call = nodeWhere(node => ts.isCallExpression(node) && node.expression.getText(tree) === 'useEffect' &&
+    node.arguments[0]?.getText(tree).includes(fragment));
+  return actualFunction(call.arguments[0], environment);
+}
+
+// These minimal fixtures exercise routing ownership only. The actual engine's
+// capture, settlement and durable state validity are covered by the sibling tests.
+for (const phase of ['insertion', 'hunt', 'extraction', 'returned', 'incapacitated']) {
+  test(`navigation réelle : le manifeste ${phase} possède la scène jusqu’à son archivage`, () => {
+    const screens = [];
+    const current = { reserveHuntV1: { active: { phase } }, planetArrival: { status: 'complete' } };
+    const before = JSON.stringify(current);
+    const environment = { saveRef: { current }, setScreen: value => screens.push(value), setToast() {} };
+
+    assert.equal(callback('mountArrivalHunt', environment)({}, {}), false);
+    callback('resumeActiveHunt', environment)();
+    callback('go', environment)('deck');
+    assert.deepEqual(screens, ['reserve-command', 'reserve-command']);
+    assert.equal(callback('openGameReserveV66', environment)(true, 6), false);
+    assert.equal(JSON.stringify(current), before, 'les gardes ne modifient aucun checkpoint');
+  });
+
+  test(`reprise réelle : une ancienne arrivée ne remplace pas le manifeste ${phase}`, () => {
+    const current = { reserveHuntV1: { active: { phase } }, planetArrival: { status: 'complete' } };
+    const before = JSON.stringify(current), events = [];
+    const environment = {
+      saveRef: { current }, save: current, hydrated: true, sessionAliveRef: { current: true },
+      arrivalStartupRef: { current: false }, startupResumeRef: { current: false },
+      entry: { location: 'mission' }, resumableHunt: { runId: 'old-hunt' },
+      window: { setTimeout(fn) { events.push('scheduled'); fn(); return 1; }, clearTimeout() {} },
+      resumeActiveHunt() { throw Error('Une ancienne chasse ne doit pas remplacer le manifeste engagé.'); },
+      mountArrivalHunt() { throw Error('Une ancienne arrivée ne doit pas remplacer le manifeste engagé.'); },
+    };
+    const arrivalEffect = effectWith('arrivalStartupRef.current || !save.planetArrival', environment);
+    const missionEffect = effectWith('!hydrated || startupResumeRef.current || entry.location !== "mission"', environment);
+
+    arrivalEffect();
+    assert.equal(environment.arrivalStartupRef.current, true);
+    missionEffect();
+    assert.equal(environment.startupResumeRef.current, true);
+    assert.deepEqual(events, ['scheduled', 'scheduled']);
+    assert.equal(JSON.stringify(current), before, 'l’historique d’arrivée reste intact');
+
+    current.reserveHuntV1.active = null;
+    arrivalEffect(); missionEffect();
+    assert.deepEqual(events, ['scheduled', 'scheduled'], 'l’archivage ne relance pas ensuite la vieille arrivée');
+  });
+}
