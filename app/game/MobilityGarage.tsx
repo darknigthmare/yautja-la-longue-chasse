@@ -9,6 +9,8 @@ import {mobilityUpgradePreview,MOBILITY_BUILD_PLANS_V1,mobilityBuildNextV1,MOBIL
 import type {MobilityWriter} from './systems/mobility/controller';
 import MobilityDrivingYard from './MobilityDrivingYard';
 import MobilitySourcePreview from './MobilitySourcePreview';
+import MobilityLiveryPanelV20 from './MobilityLiveryPanelV20';
+import {VEHICLE_LIVERY_COST_V20,vehicleLiveryForV20,vehicleLiveryMatchesV20} from './systems/mobility/vehicleLiveryV20';
 import MobilityMountsV153 from './MobilityMountsV153';
 import type {MountWriterV153} from './systems/mobility/mountsV153';
 import MountRidingYardV156 from './MountRidingYardV156';
@@ -97,6 +99,16 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
       <button disabled={!paidAllowed||!permitAndRank||!displayedTrophy}
        onClick={()=>order({type:'start',modelId:TROPHY_CARRIER_MODEL,loaned:true,route:'trophy-convoy'})}>Emprunter le porteur du clan</button>
      </section>}
+     {owned&&model.kind==='machine'&&<MobilityLiveryPanelV20 key={model.id}
+       name={model.name} saved={vehicleLiveryForV20(owned)}
+       disabled={!paidAllowed||!permitAndRank} balance={save.profile.clanMarks}
+       onApply={(expected,paint)=>{
+         if(!vehicleLiveryMatchesV20(vehicleLiveryForV20(owned),expected)){
+           setMessage('Le véhicule ou sa peinture a changé. Relis le dossier avant un nouveau service.');
+           return false;
+         }
+         return !!order({type:'paint',modelId:model.id,paint,expectedCost:VEHICLE_LIVERY_COST_V20})?.accepted;
+       }}/>}
      {owned&&model.kind==='machine'&&<section className={styles.notice} data-mobility-build-planner>
        <h4>Plans de préparation de l'engin</h4>
        <p>Un plan indique les prochains modules à installer. L'atelier conserve le coût, le rang, le permis et les validations du registre d'origine. Une commande installe un seul module.</p>
