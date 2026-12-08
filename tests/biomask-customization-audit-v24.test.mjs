@@ -14,6 +14,7 @@ const built=await build({stdin:{
       'export * as options from "./app/game/hunterLookOptions.ts";',
       'export * as references from "./app/game/biomaskCatalogueV62.ts";',
       'export * as concepts from "./app/game/conceptBiomasksV133.ts";',
+      'export * as roster from "./app/game/hunterLore.ts";',
     ].join("\n"),resolveDir:root,loader:"ts"},
   bundle:true,platform:"node",format:"esm",write:false,logLevel:"silent",
 });
@@ -33,6 +34,11 @@ test("V24 tracks all and only genuinely selectable mask IDs, without claiming mi
   assert.equal(totals.preservedOriginal,api.references.PRESERVED_BIOMASKS_V62.length);
   assert.equal(totals.conceptOriginal,api.concepts.Y_A_U_T_J_A_CONCEPT_MASKS_V133.length);
   assert.equal(totals.clanOriginal,1);
+  assert.equal(totals.hunterPresets,api.roster.HUNTER_PRESETS.length);
+  assert.equal(registry.reduce((total,mask)=>total+mask.usedByPresetIds.length,0),
+    api.roster.HUNTER_PRESETS.filter(p=>p.biomaskId!==null).length,
+    "all source hunter presets must map to a real selectable mask ID");
+  assert.equal(totals.masksUsedByMultiplePresets,registry.filter(x=>x.multiplePresetUsers).length);
   assert.ok(registry.every(item=>item.actualFileVerified===false&&item.sourceFidelityCertified===false&&
     item.ownershipGranted===false&&item.distinctShapeCertified===false));
 });
