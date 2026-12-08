@@ -40,7 +40,8 @@ permissions:
 
 concurrency:
   group: yautja-historical-v13-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Let one historical continuity QA finish while companion work shares the PR.
+  cancel-in-progress: false
 
 jobs:
   historical-qa:
@@ -62,6 +63,7 @@ jobs:
             /*
             !/*/
             /app/
+            /scripts/
             /tests/
             /package.json
             /package-lock.json
