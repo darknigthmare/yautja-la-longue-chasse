@@ -43,6 +43,8 @@ export interface ShipEscapeStateV9 extends ShipEscapeDeckStateV11, ShipEscapeClo
   mode: ShipReturnModeV10;
   status: "arming" | "running" | "escaped" | "expired" | "killed";
   approach: ShipBoardingApproachV9;
+  /** Movement pose derived from the fixed game step, never a React ref during render. */
+  crouchingV14: boolean;
   x: number;
   startingX: number;
   shuttleX: number;
@@ -132,7 +134,7 @@ export function createShipEscapeV9(
     ...createShipEscapeCloakV14(handoff.hunterEnergyPercent,handoff.hunterCloaked),
     ...startShipEscapeDeckV11(deckLiftsV11),
     mode,
-    status:mode==="intact"?"running":"arming",approach,x:start,startingX:start,
+    status:mode==="intact"?"running":"arming",approach,crouchingV14:false,x:start,startingX:start,
     shuttleX:shipEscapeShuttleX_V9(plan),
     secondsLeft:mode==="intact"?0:total,totalSeconds:mode==="intact"?0:total,
     elapsed:0,armingSeconds:0,
@@ -319,7 +321,8 @@ export function stepShipEscapeV9(
     previous.mode==="sabotage"&&secondsLeft<=0?"expired":
     x<=previous.shuttleX+1?"escaped":"running";
   const state:ShipEscapeStateV9={
-    ...previous,...liftV11.state,...cloakFrame.state,status,x,elapsed,secondsLeft,health,stamina,
+    ...previous,...liftV11.state,...cloakFrame.state,crouchingV14:crouch,
+    status,x,elapsed,secondsLeft,health,stamina,
     alarm,alarmCount,openedGateIds,activeGateId,overrideSeconds,
     activeRepairIdV10,repairSecondsV10,sealedLeakTimesV10,
     pressurePercentV10:Math.min(
