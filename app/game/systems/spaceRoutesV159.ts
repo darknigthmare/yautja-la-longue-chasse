@@ -9,6 +9,10 @@ import {
   type SpaceRouteHullR1C,
 } from './spaceRouteHullR1C';
 import { inspectSpaceHullSupplyR1D, installSpaceHullKitR1D, type SpaceHullSupplyR1D } from './spaceHullSupplyR1D';
+import {
+  actRescueHomingR1E, inspectRescueHomingR1E,
+  type RescueCrewProofR1E, type RescueHomingOrderR1E, type RescueHomingRecordR1E,
+} from './spaceRescueHomingR1E';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
 
@@ -242,7 +246,7 @@ export interface SpaceRouteRetreatRecordV1 {
 }
 export interface SpaceDistressSignalR1C {
   tripId: string; routeId: string; originSystemId: string;
-  atLeg: number; hullInstanceId: string; status: 'sent-unacknowledged';
+  atLeg: number; hullInstanceId: string; status: 'sent-unacknowledged' | 'relay-acknowledged';
 }
 export interface SpaceIncidentRecordV159 { tripId: string; incidentId: SpaceIncidentIdV159; option: 0 | 1; delayLegs: number }
 export interface SpaceArrivalRecordV159 {
@@ -266,6 +270,8 @@ export interface SpaceRoutesStateV159 {
   shipHullSuppliesR1D?: SpaceHullSupplyR1D;
   /** Durable signals remain in the journal even after an aborted route. */
   distressLogR1C?: SpaceDistressSignalR1C[];
+  /** Radio course replayed from input orders and bound to the exact SOS. */
+  rescueHomingLogR1E?: RescueHomingRecordR1E[];
   /** Explicit approval for the next departure from the real W3-S18 post. */
   w3S18Passage?: W3S18PassageAgreementV159;
   orbitalSignals?: OrbitalSignalReceiptV175[];
@@ -339,7 +345,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         ...(Object.hasOwn(raw, 'retreatLogV1') ? ['retreatLogV1'] : []),
         ...(Object.hasOwn(raw, 'hullConditionsR1C') ? ['hullConditionsR1C'] : []),
         ...(Object.hasOwn(raw, 'shipHullSuppliesR1D') ? ['shipHullSuppliesR1D'] : []),
-        ...(Object.hasOwn(raw, 'distressLogR1C') ? ['distressLogR1C'] : [])]) ||
+        ...(Object.hasOwn(raw, 'distressLogR1C') ? ['distressLogR1C'] : []),
+        ...(Object.hasOwn(raw, 'rescueHomingLogR1E') ? ['rescueHomingLogR1E'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
@@ -482,11 +489,12 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       if (!record(value) || !exact(value, ['tripId', 'routeId', 'originSystemId', 'atLeg', 'hullInstanceId', 'status']) ||
         !tripIdValid(value.tripId) || !route || !route.systems.includes(String(value.originSystemId)) ||
         !count(value.atLeg, route.legs + 1) || typeof value.hullInstanceId !== 'string' || value.hullInstanceId.length < 1 ||
-        value.hullInstanceId.length > 160 || value.status !== 'sent-unacknowledged' ||
+        value.hullInstanceId.length > 160 ||
+        (value.status !== 'sent-unacknowledged' && value.status !== 'relay-acknowledged') ||
         distressLogR1C.some(item => item.tripId === value.tripId)) return invalid;
       distressLogR1C.push({tripId:String(value.tripId),routeId:route.id,
         originSystemId:String(value.originSystemId),atLeg:Number(value.atLeg),
-        hullInstanceId:value.hullInstanceId,status:'sent-unacknowledged'});
+        hullInstanceId:value.hullInstanceId,status:value.status as SpaceDistressSignalR1C['status']});
     }
     const currentDistress=distressLogR1C.find(signal => signal.tripId === trip?.tripId);
     if (currentDistress && (!trip?.distressR1C ||
@@ -495,6 +503,24 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
       currentDistress.hullInstanceId !== trip.distressR1C.hullInstanceId ||
       currentDistress.atLeg !== trip.distressR1C.atLeg)) return invalid;
   }
+  const rescueHomingLogR1E: RescueHomingRecordR1E[]=[];
+  if (Object.hasOwn(raw, 'rescueHomingLogR1E')) {
+    if (!Array.isArray(raw.rescueHomingLogR1E) || raw.rescueHomingLogR1E.length > LOG_LIMIT ||
+      !Object.hasOwn(raw,'distressLogR1C')) return invalid;
+    for (const entry of raw.rescueHomingLogR1E) {
+      const parsed=inspectRescueHomingR1E(entry,ownerCreatedAt);
+      const signal=parsed.record && distressLogR1C.find(item=>item.tripId===parsed.record!.tripId);
+      if (!parsed.record || !parsed.readout || !signal || !tripIdValid(parsed.record.tripId) ||
+        parsed.record.routeId!==signal.routeId ||
+        parsed.record.hullInstanceId!==signal.hullInstanceId || parsed.record.atLeg!==signal.atLeg ||
+        (parsed.readout.phase==='acknowledged' ? signal.status!=='relay-acknowledged' :
+          signal.status!=='sent-unacknowledged') ||
+        rescueHomingLogR1E.some(item=>item.tripId===parsed.record!.tripId)) return invalid;
+      rescueHomingLogR1E.push(parsed.record);
+    }
+    if (distressLogR1C.some(signal=>signal.status==='relay-acknowledged' &&
+      !rescueHomingLogR1E.some(entry=>entry.tripId===signal.tripId))) return invalid;
+  } else if (distressLogR1C.some(signal=>signal.status==='relay-acknowledged')) return invalid;
   // A resolved incident of the active trip is logged exactly once.
   if (trip?.incident?.option !== null && trip?.incident && !incidentLog.some(item =>
     item.tripId === trip!.tripId && item.incidentId === trip!.incident!.incidentId && item.option === trip!.incident!.option)) return invalid;
@@ -505,6 +531,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     ...(hullConditionsR1C ? { hullConditionsR1C } : {}),
     ...(shipHullSuppliesR1D ? { shipHullSuppliesR1D } : {}),
     ...(Object.hasOwn(raw, 'distressLogR1C') ? { distressLogR1C } : {}),
+    ...(Object.hasOwn(raw, 'rescueHomingLogR1E') ? { rescueHomingLogR1E } : {}),
     ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
   } };
 }
@@ -589,12 +616,18 @@ export type SpaceRoutesActionV159 =
   | { kind: 'cancel-before-movement' | 'begin-return' | 'return-align' | 'return-burn' | 'return-dock' }
   | { kind: 'return-steer' | 'return-throttle'; direction: -1 | 1 }
   | { kind: 'hull-diagnose' | 'hull-stabilize' | 'send-distress' | 'install-hull-kit' }
+  | { kind: 'rescue-homing'; command:'turn'|'band'; direction:-1|1 }
+  | { kind: 'rescue-homing'; command:'scan'|'transmit'|'request-clan' }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
   arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159; withdrawnTo?: string;
 }
-export interface SpaceRoutesContextV159 { ownerCreatedAt: string; ship: SpacePersonalShipV159 }
+export interface SpaceRoutesContextV159 {
+  ownerCreatedAt: string; ship: SpacePersonalShipV159;
+  /** Read from existing clan operations and companion residence, never UI-supplied. */
+  rescueCrewProof?: RescueCrewProofR1E | null;
+}
 
 /** L’incident attend une réponse à cette étape : le trajet ne peut pas continuer. */
 export function pendingSpaceIncidentV159(state: SpaceRoutesStateV159 | null): SpaceIncidentV159 | null {
@@ -687,6 +720,37 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
     if (!result) return deny('Diagnostic ou redistribution indisponible : coque incorrecte, déjà traitée ou inutilisable.');
     state.hullConditionsR1C = result.records;
     return { accepted: true, changed: true, state, message: result.message };
+  }
+  if (action.kind === 'rescue-homing') {
+    const signal=state.distressLogR1C?.find(entry=>entry.tripId===trip.tripId);
+    if (!trip.distressR1C || !signal || signal.hullInstanceId!==trip.distressR1C.hullInstanceId ||
+        !hull || hull.hullInstanceId!==signal.hullInstanceId ||
+        context.ship.docked || !context.ship.owned || context.ship.shipId!==trip.manifest.shipId)
+      return deny('La console de triangulation exige la détresse de cette coque et de ce trajet.');
+    const origin={ownerCreatedAt:context.ownerCreatedAt,tripId:trip.tripId,
+      routeId:trip.routeId,hullInstanceId:signal.hullInstanceId,atLeg:signal.atLeg};
+    const current=state.rescueHomingLogR1E?.find(entry=>entry.tripId===trip.tripId)??null;
+    let cmd:RescueHomingOrderR1E;
+    if (action.command==='turn'||action.command==='band')
+      cmd={kind:action.command,direction:action.direction};
+    else if (action.command==='request-clan') {
+      if (!context.rescueCrewProof) return deny(
+        'Aucune réponse clanique autorisée : recrutez et affectez les vrais postes de navigation, soins et confinement.');
+      cmd={kind:'request-clan',proof:context.rescueCrewProof};
+    } else cmd={kind:action.command};
+    const updated=actRescueHomingR1E(current,origin,cmd);
+    if (!updated) return deny('Ordre radio invalide, tentative déjà consignée ou seuil de commandes atteint.');
+    state.rescueHomingLogR1E=[...(state.rescueHomingLogR1E??[]).filter(entry=>entry.tripId!==trip.tripId),updated.record]
+      .slice(-LOG_LIMIT);
+    if (updated.readout.phase==='acknowledged') {
+      state.distressLogR1C=state.distressLogR1C!.map(entry=>entry.tripId===trip.tripId ?
+        {...entry,status:'relay-acknowledged' as const}:entry);
+    }
+    const phases:Record<string,string>={search:'Recherche de fréquence et de cap',
+      locked:'Signal orienté sur la balise ; transmission disponible',
+      transmitted:'Signal transmis ; aucune réception clanique confirmée',
+      acknowledged:'Réponse radio du clan enregistrée ; aucune navette ni évacuation encore constatée'};
+    return {accepted:true,changed:true,state,message:phases[updated.readout.phase]};
   }
   if (action.kind === 'send-distress') {
     if (!hull || hull.integrityPercent > 15 || context.ship.docked || trip.distressR1C)
