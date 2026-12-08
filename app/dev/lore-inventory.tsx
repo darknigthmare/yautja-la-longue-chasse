@@ -13,6 +13,7 @@ import { HISTORICAL_LEGACY_DIALOGUES_V1 } from '../game/systems/historicalLegacy
 import { KNOWN_HUNTER_MODULAR_ART_V1, KNOWN_HUNTER_MODULAR_ART_SUMMARY_V1 } from "../game/systems/knownYoungBloodModularArtV1";
 import { HUNTER_ARCHETYPE_DESIGNS_V5, HUNTER_ARCHETYPE_COUNTS_V5 } from "../game/systems/hunterArchetypeDesignV5";
 import CustomizationProductionBoardV22 from "./customization-production-v22";
+import BiomaskProductionBoardV24 from "./biomask-production-v24";
 import styles from "./lore-inventory.module.css";
 
 const categories: Record<string,string> = {
@@ -51,6 +52,7 @@ export default function LoreCoverageInventoryV5() {
       </summary>
       <div className={styles.content}>
         <CustomizationProductionBoardV22 />
+        <BiomaskProductionBoardV24 />
         <p className={styles.warning}>
           Vérification en lecture seule de la branche. Une entrée du catalogue ne constitue pas un sprite 1:1, un combattant jouable, une espèce reconnue ou un bien possédé.
           Les candidats « non reliés » ne sont pas nécessairement absents de tous les DLC ; leur provenance doit être conciliée avant création.
