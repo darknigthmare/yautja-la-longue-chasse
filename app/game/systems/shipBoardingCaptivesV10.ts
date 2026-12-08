@@ -200,7 +200,10 @@ export function stepBoardingReturnCaptivesV10(
       // A low-priority civilian follows at its own limited speed. No climbing
       // shortcut is fabricated: the victim may become stranded on complex decks.
       const speed=a.health<a.maxHealth*.35?65:95;
-      const desired=center+clamp(playerCenter-center-64,-speed*dt,speed*dt);
+      // A trailing civilian who remains 96 units behind at the hatch would
+      // fail the 90-unit embark check forever. They must walk the final gap.
+      const target=i.atHatch?i.distance-52:playerCenter-64;
+      const desired=center+clamp(target-center,-speed*dt,speed*dt);
       const stepped=stepBoardingReturnMotionV7(a.body,i.world,{
         desiredProgress:desired,dt,jump:false,climbUp:false,climbDown:false});
       a.body=stepped.body;
