@@ -268,7 +268,9 @@ try {
  await page.goto(`http://127.0.0.1:${address.port}/`,{waitUntil:'networkidle'});
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(1).click();
  await page.getByRole('button',{name:'Marché des caissons →',exact:true}).click();
- await page.locator('article').filter({has:page.getByRole('heading',{name:'Sere Voss',exact:true})}).getByRole('button',{name:/Acquérir ·/}).click();
+ const armedOfferName=await page.evaluate(()=>window.__reserveQa.view.offers.find(offer=>offer.definitionId==='sere-voss')?.name);
+ assert(armedOfferName,'The independent market offers the expected human captive');
+ await page.locator('article').filter({has:page.getByRole('heading',{name:armedOfferName,exact:true})}).getByRole('button',{name:/Acquérir ·/}).click();
  await page.getByRole('button',{name:'← Soute de stase'}).click();await page.getByRole('button',{name:'Ajouter à la chasse'}).click();
  await page.locator('nav[aria-label="Étapes de préparation"] button').nth(4).click();
  await page.getByLabel('Avance accordée aux proies').selectOption('0');
@@ -306,5 +308,13 @@ try {
  check('No browser exceptions',errors.length===0);check('Every requested native asset is available',missing.length===0);
  await fs.writeFile(out+'/report.json',JSON.stringify({scope:'Isolated real reserve UI, simulation, writer, localStorage and parser; keyboard/pointer, software rendering, no physical gamepad or full production route.',viewports:[[1440,900],[1440,1400],[390,844],[360,800]],sourceHashes,terrainMetrics,resourceSamples,checks,errors,missing},null,2));
  console.log(JSON.stringify({passed:checks.length,errors,missing}));
-} catch(error){await apply().catch(()=>{});await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,resourceSamples,state:await getState().catch(()=>null)},null,2));await page.screenshot({path:out+'/failure.png'}).catch(()=>{});console.error(error);process.exitCode=1;}
+} catch(error){
+ await apply().catch(()=>{});
+ const checkpointActors=await page.evaluate(()=>{
+  const active=window.__reserveQa?.view.state.active;
+  return active?{tick:active.tick,prey:active.prey.map(prey=>({id:prey.id,x:prey.x,y:prey.y,status:prey.status,scene:active.hybrid?.actors[prey.id]?.sceneId,z:active.hybrid?.actors[prey.id]?.z}))}:null;
+ }).catch(()=>null);
+ await fs.writeFile(out+'/failure.json',JSON.stringify({error:error.message,checks,errors,missing,resourceSamples,state:await getState().catch(()=>null),checkpointActors},null,2));
+ await page.screenshot({path:out+'/failure.png'}).catch(()=>{});console.error(error);process.exitCode=1;
+}
 finally{clearInterval(resourceTimer);await browser.close();await new Promise(resolve=>server.close(resolve));}

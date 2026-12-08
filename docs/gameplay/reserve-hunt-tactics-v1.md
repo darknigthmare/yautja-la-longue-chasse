@@ -86,15 +86,18 @@ La validation a aussi corrigé la fin d'approche du traqueur Yautja, qui restait
 
 | Contrôle | Résultat du lot tactique |
 | --- | --- |
-| Dix suites Réserve : préparation, campagne, rendu, routage, terrains, simulation et tactique | 121 cas distincts réussis. |
+| Dix suites Réserve : préparation, campagne, rendu, routage, terrains, simulation et tactique | 123 cas distincts réussis. |
 | Réserve V66 historique | 11 cas réussis. |
 | Contrats gantelet V133/V141 | 9 cas réussis. |
-| Total de logique et rendu | **141 cas distincts réussis**, aucun ignoré. |
+| Total de logique et rendu | **143 cas distincts réussis**, aucun ignoré. |
 | ESLint ciblé sur les sources, tests et recette modifiés | Réussi. |
-| TypeScript strict ciblé local | Processus interrompu par signal 9; contrôle global confié à la CI, sans présenter cette interruption comme une réussite. |
-| Recette navigateur complète du lot tactique | En cours de stabilisation sur l'environnement partagé; les preuves historiques V2 ne sont pas présentées comme celles de ce lot. |
+| TypeScript global, GameClient et sauvegardes compris | [Réussi sur les sources tactiques c7c4b86](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48106632726/job/147620077569). |
+| Build frontend `vinext` | [Réussi sur les mêmes sources tactiques](https://github.com/darknigthmare/yautja-la-longue-chasse/actions/runs/48106632352/job/147620067498). |
+| Recette navigateur du lot tactique | Premier parcours distant : 52 contrôles réussis, dont capture, retour du groupe, bilan, archivage, mains nues et sortie sauvegardée. Le scénario armé indépendant est relancé après correction de son sélecteur. |
 
-Le lancement groupé des tests a exécuté 137 cas puis signalé l'interruption du fichier de campagne V1. Ses quatre cas ont été exécutés à nouveau isolément et réussissent tous. Le total de 141 ne compte aucune répétition.
+Le premier lot de 141 tests a ensuite passé intégralement dans la CI. Deux régressions supplémentaires concernent le pilote de test : repartir d'une position légale près d'un obstacle, puis approcher une proie dont le centre est trop proche d'un couvert pour le gabarit du joueur. Les 28 cas de la suite simulation V2 réussissent après ces corrections, qui ne modifient pas le moteur du jeu. Le total de 143 ne compte aucune répétition.
+
+Le pilote garde une marge de navigation de 30 unités; seul le raccord depuis la position légale du joueur utilise son vrai rayon de 18. Pour une proie près du couvert, il choisit une approche accessible avec ligne libre à moins de 64 unités, puis continue à émettre les commandes ordinaires de déplacement, de neutralisation et de capture. Le marché conserve ses noms individuels incluant le convoi : le scénario armé lit désormais ce nom dans l'offre réelle, au lieu de chercher un titre incomplet.
 
 Le [workflow Réserves](../../.github/workflows/reserve-hunt-tactics.yml) automatise le graphe TypeScript global et, dans un autre job, ces treize suites puis le parcours navigateur. Il utilise le headless shell correspondant au `playwright-core` verrouillé, conserve les empreintes des sources ainsi que les captures et rapports, y compris en cas d'échec. Les changements de Réserves, de sauvegarde, de GameClient ou des dépendances déclenchent ce contrôle dans la PR; le push sur `main` le reconduit après intégration.
 

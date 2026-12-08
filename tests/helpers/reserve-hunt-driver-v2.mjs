@@ -7,26 +7,36 @@ export function reserveHuntDriverV2(worlds) {
   const radius = 30, cell = 32;
   const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   const sign = n => n > 4 ? 1 : n < -4 ? -1 : 0;
-  function localPath(scene, from, to) {
+  const segmentClear = (scene, a, b, clearance) => {
+    const count = Math.ceil(distance(a, b) / 12);
+    for (let i = 0; i <= count; i++) if (!worlds.reserveScenePointClearV2(scene,
+      { x: a.x + (b.x - a.x) * i / Math.max(1, count), y: a.y + (b.y - a.y) * i / Math.max(1, count) }, clearance)) return false;
+    return true;
+  };
+  function localPath(scene, from, to, preyTarget = false) {
     if (scene.mode === 'side') return [to];
     const clear = point => worlds.reserveScenePointClearV2(scene, point, radius);
-    const line = (a, b) => {
-      const count = Math.ceil(distance(a, b) / 12);
-      for (let i = 0; i <= count; i++) if (!clear({ x: a.x + (b.x - a.x) * i / Math.max(1, count), y: a.y + (b.y - a.y) * i / Math.max(1, count) })) return false;
-      return true;
-    };
+    const line = (a, b, clearance = radius) => segmentClear(scene, a, b, clearance);
     if (line(from, to)) return [to];
     const point = (x, y) => ({ x: radius + x * cell, y: radius + y * cell });
     const cols = Math.floor((scene.width - radius * 2) / cell), rows = Math.floor((scene.height - radius * 2) / cell);
-    const nearest = at => {
-      let candidate = null, best = Infinity;
+    const nearest = (at, connectorRadius = radius, maximumDistance = Infinity) => {
+      let candidate = null, best = maximumDistance;
       for (let y = 0; y <= rows; y++) for (let x = 0; x <= cols; x++) {
         const p = point(x, y), d = distance(p, at);
-        if (d < best && clear(p) && line(at, p)) { best = d; candidate = { x, y }; }
+        if (d < best && clear(p) && line(at, p, connectorRadius)) { best = d; candidate = { x, y }; }
       }
       return candidate;
     };
-    const start = nearest(from), goal = nearest(to);
+    // A dodge can finish on legal floor inside the steering margin. Rejoin a
+    // fully clear grid node with the real collider; all subsequent graph edges
+    // and path simplification retain the wider margin.
+    const approach = preyTarget && !clear(to);
+    // The target may fit closer to cover than our navigation envelope. A clear
+    // nearby node is enough for capture (85); the last sight line is never a
+    // movement edge, and its endpoint remains fully clear at radius 30.
+    const start = nearest(from, clear(from) ? radius : worlds.RESERVE_TERRAIN_METRICS_V2.actorRadius);
+    const goal = nearest(to, approach ? 0 : radius, approach ? 64 : Infinity);
     if (!start || !goal) throw Error(`No walkable endpoint in ${scene.id}`);
     const key = (x, y) => `${x},${y}`, goalKey = key(goal.x, goal.y), startKey = key(start.x, start.y);
     const queue = [{ ...start, key: startKey, cost: 0, score: 0 }], costs = new Map([[startKey, 0]]), previous = new Map();
@@ -37,7 +47,7 @@ export function reserveHuntDriverV2(worlds) {
       if (visited.has(at.key)) continue;
       visited.add(at.key);
       if (at.key === goalKey) {
-        const route = [to]; let cursor = goalKey;
+        const route = approach ? [] : [to]; let cursor = goalKey;
         while (cursor) { const [x, y] = cursor.split(',').map(Number); route.unshift(point(x, y)); cursor = previous.get(cursor); }
         const simplified = []; let anchor = from;
         for (let i = 0; i < route.length; i++) if (i === route.length - 1 || !line(anchor, route[i + 1])) { simplified.push(route[i]); anchor = route[i]; }
@@ -57,8 +67,13 @@ export function reserveHuntDriverV2(worlds) {
   /** @returns {import('../../app/game/systems/reserveHuntSimulationV1').ReserveHuntInputV1} */
   function toward(field, target) {
     const scene = worlds.reserveHuntSceneV2(field.worldId, field.hybrid.sceneId), motion = field.hybrid.player;
-    const key = `${scene.id}:${Math.round(target.x / 16)}:${Math.round(target.y / 16)}`;
-    if (!cached || cached.key !== key || field.tick - cached.tick > 240) cached = { key, tick: field.tick, points: localPath(scene, field.player, target) };
+    const preyTarget = field.prey.some(prey => prey.id === target.id);
+    const approach = preyTarget && scene.mode !== 'side' && !worlds.reserveScenePointClearV2(scene, target, radius);
+    const key = `${scene.id}:${Math.round(target.x / 16)}:${Math.round(target.y / 16)}:${approach}`;
+    const endpoint = cached?.points.at(-1);
+    const staleApproach = approach && endpoint && (distance(endpoint, target) > 64 || !segmentClear(scene, endpoint, target, 0));
+    if (!cached || cached.key !== key || staleApproach || field.tick - cached.tick > 240) cached = { key, tick: field.tick,
+      points: localPath(scene, field.player, target, preyTarget) };
     while (cached.points.length > 1 && distance(field.player, cached.points[0]) < 10) cached.points.shift();
     const next = cached.points[0] ?? target, dx = next.x - field.player.x, dy = next.y - field.player.y;
     let move = sign(dx), moveY = scene.mode === 'side' ? 0 : sign(dy);

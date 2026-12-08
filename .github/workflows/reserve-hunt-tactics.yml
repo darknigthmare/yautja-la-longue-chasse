@@ -110,7 +110,7 @@ jobs:
           retention-days: 14
           if-no-files-found: warn
   reserve-hunt:
-    name: 141 reserve and legacy checks, then the real browser recipe
+    name: Reserve and legacy regressions, then the real browser recipe
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -223,7 +223,7 @@ jobs:
       - name: Install the locked dependency tree
         id: dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Run the thirteen distinct suites (141 checks)
+      - name: Run the thirteen distinct regression suites
         timeout-minutes: 15
         run: |
           mkdir -p outputs/reserve-hunt-tactics

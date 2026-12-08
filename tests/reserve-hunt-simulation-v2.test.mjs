@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { homeworldSceneSsrV78 } from './helpers/homeworld-scene-ssr-v78.mjs';
+import { reserveHuntDriverV2 } from './helpers/reserve-hunt-driver-v2.mjs';
 
 const source = homeworldSceneSsrV78();
 const v1 = source.load('app/game/systems/reserveHuntSimulationV1.ts');
@@ -167,6 +168,72 @@ test('les obstacles arrêtent les tirs et le chemin local contourne leurs emprei
   assert(route.length > 1, 'le contour contient de vrais changements de direction');
   for (const point of route) assert(terrain.reserveScenePointClearV2(sector, point, 18));
   assert.deepEqual(route.at(-1), b);
+});
+
+test('le pilote repart d’un sol légal après esquive et rejoint sa marge de navigation sans déplacer le checkpoint', () => {
+  let field = place(quiet(ready()), 'vharuun-floodplain', { x: 539, y: 348 });
+  field.tick = 983;
+  const sector = scene(field), target = sector.portals.find(portal => portal.targetSceneId === 'vharuun-confluence');
+  const pilot = reserveHuntDriverV2(terrain);
+  assert(terrain.reserveScenePointClearV2(sector, field.player, 18));
+  assert(!terrain.reserveScenePointClearV2(sector, field.player, 30), 'repro : le vrai corps passe, sa marge de guidage ne passe pas');
+  let rejoined = false, skirted = false;
+  for (let tick = 0; tick < 600 && distance(field.player, target) > 15; tick += 1) {
+    const before = JSON.stringify(field), previous = { x: field.player.x, y: field.player.y };
+    const input = pilot.toward(field, target);
+    assert.equal(JSON.stringify(field), before, 'le pilote émet des commandes sans corriger la position');
+    field = step(field, input);
+    assert.equal(field.hybrid.sceneId, sector.id);
+    assert(distance(field.player, previous) <= 220 / 30 + .001, 'la reprise conserve la vitesse physique de marche');
+    assertNoSolid(field, field.player, field.hybrid.player);
+    rejoined ||= terrain.reserveScenePointClearV2(sector, field.player, 30);
+    if (field.player.x >= 560 && field.player.x <= 725) {
+      skirted = true;
+    }
+  }
+  assert(rejoined && skirted, 'le pilote rejoint la grille et contourne réellement l’îlot');
+  assert(distance(field.player, target) <= 15, 'le portail reste joignable par les commandes normales');
+  // A 50-unit opening admits the real collider but not the 60-unit steering
+  // envelope. Recovering a start must not silently widen this grid's routes.
+  const narrow = { ...sector, width: 400, height: 300, obstacles: [
+    { ...sector.obstacles[0], x: 180, y: 0, width: 40, height: 125 },
+    { ...sector.obstacles[1], x: 180, y: 175, width: 40, height: 125 },
+  ] };
+  assert(terrain.reserveScenePointClearV2(narrow, { x: 200, y: 150 }, 18));
+  assert(!terrain.reserveScenePointClearV2(narrow, { x: 200, y: 150 }, 30));
+  const constrained = reserveHuntDriverV2({ ...terrain, reserveHuntSceneV2: () => narrow });
+  assert.throws(() => constrained.toward({ ...field, player: { ...field.player, x: 60, y: 150 } }, { x: 340, y: 150 }), /No physical route/);
+});
+
+test('le pilote approche et capture près du couvert sans imposer le centre de la proie comme destination', () => {
+  let field = place(quiet(ready()), 'vharuun-deep', { x: 220, y: 660 });
+  const sector = scene(field), pilot = reserveHuntDriverV2(terrain), id = field.prey[0].id;
+  field = place(field, sector.id, { x: 524, y: 302 }, id);
+  field.prey[0].status = 'stunned'; field.prey[0].stun = 100; field.prey[0].stunnedUntil = field.tick + 450;
+  assert(v1.reserveHuntFieldValidV1(field));
+  assert(!terrain.reserveScenePointClearV2(sector, field.prey[0], 30));
+  // A narrower target footprint is also approachable; it never becomes a
+  // destination through which the player's larger collider must pass.
+  const narrowTarget = { ...field.prey[0], x: 522 };
+  assert(terrain.reserveScenePointClearV2(sector, narrowTarget, 16));
+  assert(!terrain.reserveScenePointClearV2(sector, narrowTarget, 18));
+  assert.doesNotThrow(() => pilot.toward(field, narrowTarget));
+  let changed = false;
+  for (let tick = 0; tick < 350 && field.prey[0].status !== 'captured'; tick += 1) {
+    // Reuse the same pilot after a real target-position change; its approach
+    // must follow the new side of the cover instead of keeping a stale goal.
+    if (tick === 12) { field = place(field, sector.id, { x: 524, y: 365 }, id); changed = true; }
+    const before = JSON.stringify(field), previous = { x: field.player.x, y: field.player.y };
+    const input = pilot.toward(field, field.prey[0]);
+    assert.equal(JSON.stringify(field), before);
+    field = step(field, { ...input, capture: true });
+    assert(distance(field.player, previous) <= 220 / 30 + .001);
+    assertNoSolid(field, field.player, field.hybrid.player);
+  }
+  assert(changed);
+  assert.equal(field.prey[0].status, 'captured', 'la bonne approche permet le vrai maintien de capture');
+  assert(distance(field.player, field.prey[0]) <= 85);
+  assert(distance(field.player, field.prey[0]) > 5, 'le centre de la proie ne sert pas de point final');
 });
 
 test('les alliés suivent les passages étroits physiquement et la monture rejoint le débouché par la route large', () => {
