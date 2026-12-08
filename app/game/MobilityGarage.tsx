@@ -14,9 +14,9 @@ import type {MountWriterV153} from './systems/mobility/mountsV153';
 import MountRidingYardV156 from './MountRidingYardV156';
 import type {MountRideWriterV156} from './systems/mobility/mountRidingV156';
 import styles from './MobilityGarage.module.css';
-export interface MobilityGarageProps {save:SaveGame;suspended?:boolean;onCommand:MobilityWriter;onMountCommand?:MountWriterV153;onRideCommand?:MountRideWriterV156;onClose:()=>void;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
+export interface MobilityGarageProps {save:SaveGame;suspended?:boolean;onCommand:MobilityWriter;onMountCommand?:MountWriterV153;onRideCommand?:MountRideWriterV156;onSaddleForge?:(mountId:string,clanId:string)=>boolean;onClose:()=>void;onSound?:(id:GameSfxId)=>void;createSceneAudio?:()=>SceneAudioPort|null}
 const modeLabels:Record<string,string>={purchase:'Commande aux Forges',quest:'Quête / recrutement',craft:'Fabrication',faction:'Réservé à une faction','training-loan':'Formation / remise du clan','clan-service':'Service du clan',insertion:'Insertion',narrative:'Narration','non-pilotable':'Non pilotable'};
-export default function MobilityGarage({save,suspended=false,onCommand,onMountCommand,onRideCommand,onClose,onSound,createSceneAudio}:MobilityGarageProps){
+export default function MobilityGarage({save,suspended=false,onCommand,onMountCommand,onRideCommand,onSaddleForge,onClose,onSound,createSceneAudio}:MobilityGarageProps){
  const [selected,setSelected]=useState(FORGE_DELIVERY_MODEL),[filter,setFilter]=useState('all'),[message,setMessage]=useState(''),[buildPlan,setBuildPlan]=useState('scout');
  const ledger=useMemo(()=>save.mobilityV1??createMobilityLedger(save.createdAt),[save.mobilityV1,save.createdAt]);
  const model=MOBILITY_CATALOGUE.find(d=>d.id===selected)!;
@@ -136,7 +136,7 @@ export default function MobilityGarage({save,suspended=false,onCommand,onMountCo
        <button disabled={!canDrive} onClick={()=>order({type:'start',modelId:model.id,loaned:false,route:'forge-delivery'})}>Prendre le contrat des Forges</button>
       </>}
      </section>}
-     {model.kind==='mount'&&<MobilityMountsV153 save={save} mountId={model.id} allowed={allowed} onCommand={onMountCommand} onRideCommand={onRideCommand} onMessage={setMessage}/>}
+     {model.kind==='mount'&&<MobilityMountsV153 save={save} mountId={model.id} allowed={allowed} onCommand={onMountCommand} onRideCommand={onRideCommand} onSaddleForge={onSaddleForge} onMessage={setMessage}/>}
      <details><summary>Doctrine, limites et biomes</summary><p>{model.source_class}</p><p>Biomes : {model.biomes.join(', ')}.</p><p>Contraintes : {model.weaknesses.join(' · ')}.</p><p>Capacités de conception : {model.abilities.join(' · ')}.</p><p>Gabarit proposé : {model.dimensions} · équipage : {model.crew}.</p><p>Chasses montées, transfert orbital, variantes d’état, animations et sons dédiés restent suivis séparément ; aucune propriété de compagnon n’est créée par ce catalogue.</p></details>
     </article>
    </div>
