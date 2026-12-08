@@ -79,5 +79,5 @@ export function shipEscapeCloakDetectionFactorV14(
   const baseline:Readonly<Record<ShipEscapeCrewDoctrineV10,number>>={
     colonial:.34,synthetic:.69,"bad-blood":.77,generic:.43,
   };
-  return clamp(baseline[doctrine]+(sprinting?.28:0)-(crouching?.08:0),.18,1);
+  return clamp(baseline[doctrine]+(sprinting ? 0.28 : 0)-(crouching ? 0.08 : 0),.18,1);
 }
