@@ -10,6 +10,10 @@ Chaque chantier dispose de 12 tâches identifiées dans le [suivi commun](SUIVI-
 
 ## Avant toute nouvelle boucle : fondations communes
 
+Le [lot R2](LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md) ouvre simultanément **SYS-12, SYS-13 et SYS-17**. Les trois premières boucles sont : un arc à issue partielle avec remise mandatée ; un groupe suivi entre habitats avec mémoire locale ; un témoin relié à deux cellules et une réserve finie. Le [suivi R2](SUIVI-PRODUCTION-PARALLELE-R2-20261208.csv) fixe leurs 36 travaux et le [suivi cumulé](SUIVI-PRODUCTION-PARALLELE-CUMUL-R2-20261208.csv) conserve les 36 travaux R1. Les [six recettes communes R2](SCENARIOS-INTERSYSTEMES-R2-20261208.json) contrôlent leurs raccords ; elles restent à exécuter.
+
+Les numéros de système n'imposent aucun nouveau verrou séquentiel. Les équipes peuvent produire les contrats et boucles locales ensemble ; elles ne déclarent l'intégration qu'après raccord aux vrais propriétaires d'acteurs, de forces, de sauvegardes et de preuves. Le [triage des 19 fiches](COUVERTURE-19-SYSTEMES-R2-20261208.csv) distingue les approfondissements présents, les chantiers voisins observés et les besoins restant à auditer.
+
 - **SOC-01** : identifier le propriétaire exact des sauvegardes et journal d'effets dans les systèmes existants (ne pas ouvrir un save parallèle).
 - **SOC-02** : mesurer la continuité de toutes les sorties de mission (du lieu final au retour) et définir des ancrages d'extraction cohérents.
 - **SOC-03** : standardiser les IDs de personnages, véhicules, équipements, équipages, faction, période et carte ; respecter les versions historiques.
@@ -63,6 +67,8 @@ Les dépendances ne sont pas des verrous absolus : une petite vertical slice peu
 ### Lot D — Réactivité du monde et arcs (SYS-12, 13, 17)
 
 - Événements d'enquête biomask + IA et recherche contextualisée ; rester centré sur chasse, combat et culture Yautja.
+- Approfondissement R2 : [arcs](SYS12-ARCS-CONSEQUENCES-R2-20261208.md), [écologie](SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md) et [alertes](SYS17-ALERTES-RECHERCHE-R2-20261208.md). Commencer les trois boucles en parallèle, avec progression suspendue, population sans double compte et message daté réellement transmis.
+- Conserver la différence entre résultat de mission et épilogue, individu suivi et population anonyme, observation locale et connaissance partagée. Une alarme mobilise une force existante ; une reprise ne régénère pas la cible de quête.
 - Preuve : un adversaire échappé ou alerte différée déclenche un événement plus tard sans refaire le même PNJ.
 
 ### Lot E — Modes et raccords cinématiques (SYS-14, 18, 19)

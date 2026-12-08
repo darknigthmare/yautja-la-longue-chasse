@@ -4,6 +4,8 @@ Nov 5, 2026 · @darknigthmare
 
 ## Mode d'emploi
 
+**Deuxième passe parallèle du 8 décembre 2026 :** [arcs et conséquences, écologie/mémoire et réseaux d'alerte — lot R2](approfondissement-systemique-20261207/LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md). SYS-12, SYS-13 et SYS-17 reçoivent leurs parcours détaillés, quatre arcs en 24 étapes, six profils fonctionnels, quatre réseaux de conception, 36 nouveaux travaux et 42 nouvelles recettes non exécutées. Avec R1 : six chapitres approfondis, 72 travaux et 84 recettes déclaratives. Les contrats relient cible unique, information réellement reçue, remise physique et conséquences différées ; cette passe reste documentaire et conserve les missions, règles et programmes de contenu existants.
+
 **Approfondissement parallèle du 8 décembre 2026 :** [expéditions planétaires, occupation après bataille et justice des clans — lot R1](approfondissement-systemique-20261207/LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md). Trois chapitres détaillent les états, retours, conséquences, quatre parcours originaux chacun, 36 travaux de production et 42 recettes à exécuter. Cette extension est **documentaire** ; les fondations existantes sont auditées séparément des nouveautés à implémenter. Le travail parallèle remplace l'ordre séquentiel imposé dans la méthode du 7 décembre, en conservant les dépendances et les propriétaires d'état.
 
 **Avenant du 7 décembre 2026 — cycles systémiques :** [19 chantiers approfondis avec fins de mission, échecs, conséquences et recettes QA](AVENANT_CYCLES_SYSTEMIQUES_20261207.md). Cet avenant est une **conception détaillée**, non un résultat de gameplay ; la bible historique, les 68 missions et les règles L-01 à L-10 restent conservées.

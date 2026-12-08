@@ -8,6 +8,14 @@ Le [lot parallèle SYS-03/SYS-05/SYS-06](LOT-PARALLELE-SYS03-SYS05-SYS06-R1-2026
 
 ## Scénarios par cycle
 
+### Complément R2 — 8 décembre 2026
+
+Le [lot parallèle SYS-12/SYS-13/SYS-17](LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md) ajoute **42 recettes déclaratives non exécutées** : [12 arcs et conséquences](SYS12-SCENARIOS-R2-20261208.json), [12 écologie et mémoire](SYS13-SCENARIOS-R2-20261208.json), [12 alertes et recherches](SYS17-SCENARIOS-R2-20261208.json) et [6 raccords communs](SCENARIOS-INTERSYSTEMES-R2-20261208.json). Les deux passes totalisent **84 recettes nouvelles**, sans remplacer les exemples historiques de cette matrice.
+
+Les six raccords R2 couvrent la migration d'une cible unique, la coupure radio avant/après réception, une remise après disparition du donneur, une route bloquée, les horloges et sauts d'époque, puis la concurrence sur une réserve de renforts. Les graphes JSON sont vérifiés comme données de conception ; ces contrôles ne prouvent aucun comportement en jeu.
+
+### Référentiel historique des 19 cycles
+
 | Système | Situation à provoquer | Invariant attendu |
 | --- | --- | --- |
 | SYS-01 | proie fuit, revient ou change de planète | proie unique, piste datée, pas de prime sans trophée |

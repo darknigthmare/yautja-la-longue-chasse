@@ -1,0 +1,178 @@
+{
+  "schemaVersion": 1,
+  "status": "documentary-checks-passed",
+  "date": "2026-12-08",
+  "baseCommit": "d62f7e942cdbf695aafebe0526e5c1bb21a0d176",
+  "sourceCodeCommit": "e8ef3b1fafe230ccb0c249ba14b1bea229cba762",
+  "scope": "Documentation and declarative design catalogs only; no gameplay execution.",
+  "checks": {
+    "changedFilesIncludingReports": 25,
+    "qaR2": {
+      "SYS12-SCENARIOS-R2-20261208.json": 12,
+      "SYS13-SCENARIOS-R2-20261208.json": 12,
+      "SYS17-SCENARIOS-R2-20261208.json": 12,
+      "SCENARIOS-INTERSYSTEMES-R2-20261208.json": 6
+    },
+    "qaR2Total": 42,
+    "qaCumulativeTotal": 84,
+    "arcs": {
+      "count": 4,
+      "stages": 24,
+      "transitions": 96,
+      "delayedConsequences": 8
+    },
+    "profiles": {
+      "count": 6,
+      "states": 42,
+      "transitions": 97,
+      "parameters": 25,
+      "sourceBindings": 18,
+      "uniqueSourceBindings": 9
+    },
+    "networks": {
+      "count": 4,
+      "nodes": 21,
+      "links": 29
+    },
+    "tracking": {
+      "tasksR2": 36,
+      "tasksCumulative": 72,
+      "taskDependencyEdges": 176,
+      "systemCoverage": 19
+    },
+    "bibleHistoricalTextPreserved": true,
+    "r1DeliverablesPreserved": 11,
+    "newLocalLinks": {
+      "occurrences": 102,
+      "uniqueTargets": 47,
+      "pendingReports": []
+    },
+    "diffWhitespaceClean": true,
+    "hashedFiles": 23
+  },
+  "failures": [],
+  "files": [
+    {
+      "path": "docs/campagne/AVENANT_CYCLES_SYSTEMIQUES_20261207.md",
+      "bytes": 3355,
+      "sha256": "ec32d520bd7a83873ec7010ed11bf96ecd24c3c83908321bb99ccc4e37c75c3c"
+    },
+    {
+      "path": "docs/campagne/BIBLE_DE_CAMPAGNE.md",
+      "bytes": 402141,
+      "sha256": "66224bbc6b5f0e4c62b791007d4aab71f69d862a9e91dee4f470424155903ebd"
+    },
+    {
+      "path": "docs/campagne/README.md",
+      "bytes": 21514,
+      "sha256": "100099438296644aa885a8723585847587b5312b32de318cbd68602069f3a195"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/12-quetes-arcs-et-consequences-durables.md",
+      "bytes": 8985,
+      "sha256": "720bffaecdf46bb9eaca8cfe252c44e256ccbbac42bd2d16d6a674fc36d3cd6b"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/13-ia-ecosystemes-et-memoire.md",
+      "bytes": 8606,
+      "sha256": "344d342889e8f0905c0b795fc7730a0217814033cbb9b6d6e54d71e86eb2d3c4"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/17-furtivite-suspicion-alarme-poursuite.md",
+      "bytes": 8549,
+      "sha256": "54d0ce3c4d5b06ecb0a1f48db8cfa63671cb491aa6a5aacdcd99cf3accf0b6b9"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/COUVERTURE-19-SYSTEMES-R2-20261208.csv",
+      "bytes": 7673,
+      "sha256": "9f1ab385a1e7cce3fb7ae23699abb65f3fd3c454498e4c60743130432c0b3ed0"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/FEUILLE_DE_ROUTE.md",
+      "bytes": 9735,
+      "sha256": "562a9186bf4be0f05761e1868f6e4df42458768eedc2af32aa54f0bfa8c7e005"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md",
+      "bytes": 21581,
+      "sha256": "9b10a7670c45a59fd3bb7455f4439c7dbedb5438168211a5868f076c945532c9"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/MATRICE_SCENARIOS_QA.md",
+      "bytes": 7536,
+      "sha256": "c39038caead1595ff9838c1d745c0aa61e9a980d0ac1223c45f366c504ba8a49"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/README.md",
+      "bytes": 8188,
+      "sha256": "bf75479b9c8c2c3f5a93b3855a7087e0360be8dec900e3c241f8fa0c977d2e22"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SCENARIOS-INTERSYSTEMES-R2-20261208.json",
+      "bytes": 12071,
+      "sha256": "9fc2572e4b0ecc513229801036cba79879e8c7dbc49b1704a6c8fa98b82275b6"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-CUMUL-R2-20261208.csv",
+      "bytes": 19172,
+      "sha256": "99bd79dfb28828f57f11b105cd629932be49ff36ef6c6570515c6e4d8bb56460"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SUIVI-PRODUCTION-PARALLELE-R2-20261208.csv",
+      "bytes": 9087,
+      "sha256": "a4428019e5d391e36d0da1a962dd155164216a0b42d6506484e5618806f321ab"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS12-ARCS-CONSEQUENCES-R2-20261208.md",
+      "bytes": 29578,
+      "sha256": "65adb3250d3fe34ca1c91eca2ff37ca631649a184c330a44e63c0314c6b1e569"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS12-ARCS-R2-20261208.json",
+      "bytes": 73341,
+      "sha256": "4e3b9a3dd2128b4e5bf511597468660354babea96a79afaefd95223297f77250"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS12-SCENARIOS-R2-20261208.json",
+      "bytes": 24977,
+      "sha256": "95e05630ad452bdc08190c1c7fff5a1537197b6ecbafc7ee769dcc136217e55f"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md",
+      "bytes": 30916,
+      "sha256": "35476100f2d78561a20598da74d9c867fb5daf99a370ef49cf148189283b903f"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS13-PROFILS-R2-20261208.json",
+      "bytes": 46259,
+      "sha256": "d5b852ad18a8a712bf421f11d01353fc4ff24f8a8dd8a1bb6ed1e9522994dfc1"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS13-SCENARIOS-R2-20261208.json",
+      "bytes": 15861,
+      "sha256": "84614991e62defaf3af35d4e3c3f3e7b4bbd97e76ed55a9e1ac6fa955a2c5500"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS17-ALERTES-RECHERCHE-R2-20261208.md",
+      "bytes": 29422,
+      "sha256": "59a9034eec2822fcde0b75ddf1067c7335b80697c557a7f004aed43a9d1b2083"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS17-RESEAUX-R2-20261208.json",
+      "bytes": 29086,
+      "sha256": "5df55d9697aaa49af2ab93a5bf227ea5b0accdbc8163d68a85b5eae1f6bed796"
+    },
+    {
+      "path": "docs/campagne/approfondissement-systemique-20261207/SYS17-SCENARIOS-R2-20261208.json",
+      "bytes": 16337,
+      "sha256": "fa2e527e62f45e0dff00540792e1b204ed245a4e97c2a00b05249a0d49edae26"
+    }
+  ],
+  "excludedFromOwnHash": [
+    "VERIFICATION-PARALLELE-R2-20261208.json",
+    "VERIFICATION-PARALLELE-R2-20261208.md"
+  ],
+  "runtimeTestsExecuted": 0,
+  "browserScenariosExecuted": 0,
+  "newArtAssets": 0
+}

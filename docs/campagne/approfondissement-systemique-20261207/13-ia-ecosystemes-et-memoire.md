@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R2 du 8 décembre :** [perception, groupes, populations et mémoire écologique](SYS13-ECOLOGIE-MEMOIRE-R2-20261208.md), [six profils fonctionnels rattachés à des références existantes](SYS13-PROFILS-R2-20261208.json) et [12 recettes non exécutées](SYS13-SCENARIOS-R2-20261208.json). Les profils ne sont pas six nouvelles espèces et ne sont pas importés par le runtime. Les raccords avec les quêtes, routes et alertes figurent dans le [lot commun R2](LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md).
+
 > **Périmètre et priorité.** La faune, les humains et les Yautja rivaux doivent avoir des objectifs, des moyens et une mémoire locale ; chaque interaction change leurs choix au lieu de déclencher une simple boucle spawn/attaque.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [huntSystems.ts](../../../app/game/systems/huntSystems.ts) · [ecologyV8.ts](../../../app/game/ecologyV8.ts) · [clanWarEnemyProfilesV126.ts](../../../app/game/systems/clanWarEnemyProfilesV126.ts) · [BIBLE_DE_CAMPAGNE.md](../../../docs/campagne/BIBLE_DE_CAMPAGNE.md). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

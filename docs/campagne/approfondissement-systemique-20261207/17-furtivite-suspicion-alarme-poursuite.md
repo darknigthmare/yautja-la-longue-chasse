@@ -2,6 +2,8 @@
 
 **Avenant de la bible de campagne — 7 décembre 2026. Statut : CONCEPTION DÉTAILLÉE / non livré en jeu par cet avenant.**
 
+**Approfondissement R2 du 8 décembre :** [messages, recherches, renforts finis et conséquences](SYS17-ALERTES-RECHERCHE-R2-20261208.md), [quatre réseaux de conception](SYS17-RESEAUX-R2-20261208.json) et [12 recettes non exécutées](SYS17-SCENARIOS-R2-20261208.json). Le réseau général reste à implémenter ; les radios locales et exercices existants conservent leurs comportements attestés. Les raccords avec la perception, les quêtes et les forces figurent dans le [lot commun R2](LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md).
+
 > **Périmètre et priorité.** La furtivité est une chaîne d'informations ennemies, pas un interrupteur invisible/visible : la nature de la preuve et sa diffusion changent le niveau d'alerte et les conséquences de mission.
 
 **Sources et points de raccord à vérifier lors de l'implémentation :** [clan-war-stealth-reconciliation-local.md](../../../docs/clan-war-stealth-reconciliation-local.md) · [shipBoardingV1.ts](../../../app/game/systems/shipBoardingV1.ts) · [MISSIONS_TEMPS_REEL_20261206.md](../../../docs/campagne/MISSIONS_TEMPS_REEL_20261206.md) · [huntSystems.ts](../../../app/game/systems/huntSystems.ts). Ce sont des points d'entrée, pas des preuves d'achèvement de toutes les exigences ci-dessous.

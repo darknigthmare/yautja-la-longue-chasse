@@ -1,5 +1,7 @@
 # Avenant du 7 décembre 2026 — Cycles de vie des systèmes
 
+**Deuxième complément du 8 décembre :** le [lot parallèle R2 — SYS-12, SYS-13 et SYS-17](approfondissement-systemique-20261207/LOT-PARALLELE-SYS12-SYS13-SYS17-R2-20261208.md) développe les arcs à issues durables, les individus/populations et les réseaux d'alerte. Il ajoute 36 travaux et 42 recettes à exécuter, avec catalogues de conception et contrats d'interaction. Les six chapitres R1/R2 sont approfondis dans la bible ; leur réalisation en jeu conserve des preuves distinctes.
+
 **Complément du 8 décembre :** le [lot parallèle R1 — SYS-03, SYS-05 et SYS-06](approfondissement-systemique-20261207/LOT-PARALLELE-SYS03-SYS05-SYS06-R1-20261208.md) développe les expéditions, l'occupation et la justice, avec audit des fondations, transitions, parcours, besoins d'art et recettes. Les fiches du 7 décembre sont conservées ; la méthode permet désormais de travailler plusieurs systèmes en parallèle selon leurs dépendances.
 
 Ce texte est une **annexe officielle de lecture du dossier GitHub** rattachée à [BIBLE_DE_CAMPAGNE.md](BIBLE_DE_CAMPAGNE.md). Elle ne remplace pas le document vivant externe indiqué dans [l'index de campagne](README.md) et ne doit pas écraser silencieusement les avenants antérieurs.
