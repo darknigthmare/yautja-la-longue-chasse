@@ -93,3 +93,19 @@ export function blockBoardingCaptiveByHostilesV11(
   return {...after,x:clamp(stop-after.width/2,0,world.width-after.width),
     velocityX:0};
 }
+
+
+/** Display-only observation, never a promise that the route is navigable.
+ * The body may still be separated by a solid wall, door or hostile. */
+export function boardingCaptiveRouteHintV11(
+  body:BoardingReturnBodyV7,
+  hunter:BoardingReturnBodyV7,
+  world:BoardingReturnWorldV7,
+):"same-deck"|"direct-ladder"|"no-direct-ladder" {
+  const feet=body.y+body.height,hunterFeet=hunter.y+hunter.height;
+  if(Math.abs(feet-hunterFeet)<=48)return "same-deck";
+  return world.climbables.some(zone=>
+    zone.y<=Math.min(feet,hunterFeet)+32 &&
+    zone.y+zone.height>=Math.max(feet,hunterFeet)-32)
+    ? "direct-ladder" : "no-direct-ladder";
+}
