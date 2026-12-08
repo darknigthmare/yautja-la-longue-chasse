@@ -52,6 +52,7 @@ jobs:
             /public/game/ships/v12/
             /public/game/ships/v13/
             /public/game/ships/v14/
+            /public/game/assets/v15/trophies/manifest.json
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
