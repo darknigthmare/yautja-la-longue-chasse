@@ -499,7 +499,12 @@ export function stepBoardingEscapeV2(
   for (const [index, hostile] of state.contacts.entries()) {
     if (hostile.status !== "active") continue;
     const threshold = hostile.at - 24;
-    if (progress < threshold || state.progress > hostile.at + 24) continue;
+    // A contact may only be evaded/engaged after the native platform
+    // collider actually reaches its X. A blocked wall must not grant an
+    // off-screen "evaded" receipt based on requested movement alone.
+    const realReachV9=bodyForContactV9
+      ? bodyForContactV9.x+bodyForContactV9.width/2 : progress;
+    if (realReachV9 < threshold || state.progress > hostile.at + 24) continue;
     if (hostile.yV9 !== undefined && hostile.heightV9 !== undefined &&
         bodyForContactV9 && state.returnBodyV7) {
       const intersectsHeight=(body: BoardingReturnBodyV7) =>
