@@ -3,6 +3,7 @@
 import {useId} from "react";
 import type {RescueSortieReadoutR1EB} from "./systems/spaceRescueSortieR1EB";
 import type {SpaceRoutesActionV159} from "./systems/spaceRoutesV159";
+import type {RescueSortieOrderR1EB} from "./systems/spaceRescueSortieR1EB";
 import styles from "./SpaceRescueDockingPanelR1ED.module.css";
 
 export default function SpaceRescueDockingPanelR1ED({
@@ -15,8 +16,8 @@ export default function SpaceRescueDockingPanelR1ED({
   const titleId=useId();
   const dock=readout.docking;
   if (!readout.pilot||readout.phase!=='on-station')return null;
-  const act=(command:Exclude<SpaceRoutesActionV159 & {kind:'rescue-sortie'},never>['command'])=>
-    send({kind:'rescue-sortie',command} as SpaceRoutesActionV159);
+  const act=(command:Exclude<RescueSortieOrderR1EB['kind'],'pilot-steer'|'pilot-throttle'|'dock-align'>)=>
+    send({kind:'rescue-sortie',command});
   // Only the two discrete lateral corrections require a direction field.
   const align=(direction:-1|1)=>send({kind:'rescue-sortie',command:'dock-align',direction});
   const canWithdraw=!!dock&&['approach','contact'].includes(dock.phase) &&
