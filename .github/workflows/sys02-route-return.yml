@@ -7,6 +7,11 @@ on:
       - "app/game/systems/spaceRoutesV159.ts"
       - "app/game/systems/spaceTravelBoardingV1.ts"
       - "app/game/systems/spaceRouteHullR1C.ts"
+      - "app/game/systems/spaceHullSupplyR1D.ts"
+      - "app/game/systems/spaceHullDockServiceR1D.ts"
+      - "app/game/ShipHullMaintenancePanelR1D.tsx"
+      - "app/game/ShipHullMaintenancePanelR1D.module.css"
+      - "app/game/ClanShipHub.tsx"
       - "app/game/systems/spaceRouteIncidentBattleV1.ts"
       - "app/game/systems/clanShipSpaceBattleV1.ts"
       - "app/game/ClanShipSpaceBattleV1.tsx"
@@ -15,6 +20,7 @@ on:
       - "app/game/SpaceRoutesPanelV159.tsx"
       - "tests/space-route-return-sys02.test.mjs"
       - "tests/space-route-hull-sys02.test.mjs"
+      - "tests/space-hull-supply-r1d.test.mjs"
       - "tests/clan-ship-space-battle-v1.test.mjs"
       - "tests/space-routes-v159.test.mjs"
       - "tests/space-travel-boarding-v1.test.mjs"
@@ -26,7 +32,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: sys02-return-\${{ github.event.pull_request.number || github.ref }}
+  group: sys02-return-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -40,7 +46,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           # Test the PR's actual commit, not a synthetic merge or a different main.
-          ref: \${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
           filter: blob:none
           sparse-checkout-cone-mode: false
@@ -70,6 +76,7 @@ jobs:
           node --experimental-strip-types --test --test-reporter=spec --test-concurrency=1
           tests/space-route-return-sys02.test.mjs
           tests/space-route-hull-sys02.test.mjs
+          tests/space-hull-supply-r1d.test.mjs
       - name: TypeScript project contract
         run: node node_modules/typescript/bin/tsc --noEmit
       - name: Lint updated runtime and route interface
@@ -78,9 +85,13 @@ jobs:
           app/game/systems/spaceRoutesV159.ts
           app/game/systems/spaceTravelBoardingV1.ts
           app/game/systems/spaceRouteHullR1C.ts
+          app/game/systems/spaceHullSupplyR1D.ts
+          app/game/systems/spaceHullDockServiceR1D.ts
           app/game/systems/spaceRouteIncidentBattleV1.ts
           app/game/systems/clanShipSpaceBattleV1.ts
           app/game/SpaceRoutesPanelV159.tsx
+          app/game/ShipHullMaintenancePanelR1D.tsx
+          app/game/ClanShipHub.tsx
           app/game/SpaceRouteIncidentBattleHandoffV1.tsx
           app/game/ClanShipSpaceBattleV1.tsx
           app/game/GameClient.tsx
