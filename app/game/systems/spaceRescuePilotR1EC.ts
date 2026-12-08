@@ -96,7 +96,7 @@ export function stepRescuePilotR1EC(
         ? input.legsFromBase<state.hazardLeg&&target>=state.hazardLeg
         : input.legsFromBase>=state.hazardLeg&&target<state.hazardLeg)){
       // Real effect on the cutter, not on the player's V161 personal hull.
-      next.integrityPercent=Math.max(10,state.integrityPercent-(state.throttle===2?35:25));
+      next.integrityPercent=Math.max(0,state.integrityPercent-(state.throttle===2?35:25));
       next.impacts+=1;
     }
     return {pilot:next,phase:input.phase,legsFromBase:target,fuelSpent:distance};
