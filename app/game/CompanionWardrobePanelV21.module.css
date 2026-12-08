@@ -15,6 +15,20 @@
 .presets button[aria-pressed="true"] { border-color: #e2c47d; background: #476253; }
 .maskSwitch { display: flex; gap: 8px; align-items: center; padding: 8px; border: 1px solid rgba(131,171,159,.28); border-radius: 4px; color: #d7ddc9; font-size: 11px; }
 .maskSwitch input { width: 18px; height: 18px; accent-color: #9ac09d; }
+.plateAdvanced { border: 1px solid rgba(147,171,154,.4); background: rgba(18,43,40,.64); padding: 10px 12px; border-radius: 5px; }
+.plateAdvanced > summary { cursor: pointer; color: #e2d2a7; font-size: 12px; font-weight: 650; min-height: 28px; }
+.plateAdvanced > p { margin: 8px 0 12px; }
+.advancedGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,205px),1fr)); gap: 9px; }
+.advancedPiece { display: grid; gap: 9px; align-content: start; padding: 10px; border: 1px solid rgba(147,171,154,.28); border-radius: 4px; background: rgba(12,33,31,.7); }
+.advancedPiece > strong { color: #e2d6b7; font-size: 12px; }
+.advancedZone { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.advancedZone label { display: flex; align-items: center; gap: 6px; color: #cdd9ce; font-size: 10px; line-height: 1.45; }
+.advancedZone input[type="checkbox"] { width: 18px; height: 18px; accent-color: #9ac09d; flex: none; }
+.advancedZone input[type="color"] { width: 42px; height: 31px; border: 1px solid #728982; background: transparent; padding: 2px; border-radius: 3px; flex: none; }
+.advancedZone input:disabled { opacity: .43; }
+.finish { display: grid; gap: 5px; font-size: 10px; color: #b7c8b9; }
+.finish select { min-height: 34px; padding: 6px; color: #ecf0e2; background: #19332f; border: 1px solid #58776d; border-radius: 4px; font: inherit; }
+.plateAdvanced :is(input,select,summary):focus-visible { outline: 3px solid #a2dac2; outline-offset: 3px; }
 .platePanel { display: grid; gap: 8px; border-top: 1px solid rgba(135,167,144,.3); padding-top: 12px; }
 .platePanel h4 { margin: 0; color: #decba2; font-size: 13px; }
 .plateGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr)); gap: 8px; }
