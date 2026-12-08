@@ -25,7 +25,10 @@ permissions:
 
 concurrency:
   group: space-v11-boarding-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Keep the running board QA alive while parallel gameplay work updates this PR.
+  # The latest pending run may supersede older pending runs, but a real audit
+  # must finish so we can inspect TypeScript/lint instead of perpetual cancel.
+  cancel-in-progress: false
 
 jobs:
   boarding:
