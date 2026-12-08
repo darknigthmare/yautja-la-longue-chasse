@@ -88,8 +88,13 @@ test('known companions remain in their original recruitment owner; group arcs do
 test('production CSV retains all baseline deliverables and traceable artisanat recipes', () => {
   const csv = readFileSync(new URL('../docs/gameplay/plan-production-ecosysteme-v1.csv', import.meta.url), 'utf8').replace(/^\uFEFF/, '');
   const lines = csv.trim().split(/\r?\n/);
-  assert.ok(lines.length >= 611, 'at least the 600 earlier tasks and ten mount crafting tasks must remain');
+  assert.ok(lines.length >= 928, 'at least 632 baseline tasks and 295 documented V20 hero/art/loyalty/source tasks must remain');
   const ids = lines.slice(1).map(line => line.split(',')[0]);
+  for(let n=1;n<=14;n++)assert.ok(ids.includes('HERO20-'+String(n).padStart(3,'0')));
+  for(let n=1;n<=84;n++)assert.ok(ids.includes('LOY20-'+String(n).padStart(3,'0')));
+  for(let n=1;n<=168;n++)assert.ok(ids.includes('ART20-'+String(n).padStart(3,'0')));
+  for(let n=1;n<=19;n++)assert.ok(ids.includes('SOURCE20-'+String(n).padStart(3,'0')));
+  for(let n=1;n<=10;n++)assert.ok(ids.includes('S-V20-'+String(n).padStart(3,'0')));
   assert.equal(new Set(ids).size, ids.length);
   for(let n=1;n<=16;n++)assert.ok(ids.includes('MATCRAFT-'+String(n).padStart(3,'0')), 'missing crafting receipt '+n);
   for(let n=1;n<=8;n++)assert.ok(ids.includes('HOMECRAFT-'+String(n).padStart(3,'0')), 'missing home crafting trace '+n);
