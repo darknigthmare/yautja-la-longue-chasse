@@ -76,6 +76,7 @@ export type MobilityOrder =
   | { type:'install-wreck-armor-v22'; runId:number; modelId:string; expectedCost:number; chassisIdV21?:string }
   | { type:'authorize-derelict-v23' }
   | { type:'commission-derelict-v23'; runId:number; expectedCost:number }
+  | { type:'return-derelict-to-clan-v23'; runId:number }
   | { type:'refit-trophy-hall'; trophyId:string; expectedCost:number }
   | { type:'settle-recovery'; expectedCost:number }
   | { type:'buy'; modelId:string; expectedCost:number }
@@ -411,10 +412,19 @@ export function actMobility(campaign:MobilityCampaign, command:MobilityCommand, 
       clearanceRevision:state.revision+1,
     };
     message='Le maître des Forges reconnaît un transport ordinaire sans ayant droit connu. Escorte autorisée, sans trophée ni véhicule accordé.';
+  }else if(command.type==='return-derelict-to-clan-v23'){
+    const permit=state.derelictV23,recovered=permit?.recovered;
+    if(state.active||state.recoveryDebt>0||!derelictClanAccessV23(campaign)||
+       !permit||!recovered||!!permit.commissioned||!!permit.returnedToClan||
+       command.runId!==recovered.runId)
+      return refuse('Restitution impossible : aucune carcasse récupérée, casier suspendu ou choix déjà définitif.');
+    permit.returnedToClan={runId:recovered.runId,restitutionRevision:state.revision+1};
+    message='Le maître des Forges reprend cette carcasse au nom du clan. Aucun châssis, honneur ou Marques gratuits : restitution archivée.';
   }else if(command.type==='commission-derelict-v23'){
     const permit=state.derelictV23,recovered=permit?.recovered;
     if(state.active||state.recoveryDebt>0||!derelictClanAccessV23(campaign)||
-       !permit||!recovered||!!permit.commissioned||command.runId!==recovered.runId||
+       !permit||!recovered||!!permit.commissioned||!!permit.returnedToClan||
+       command.runId!==recovered.runId||
        !state.circulationPermit||
        mobilityRankIndex(campaign.profile.rankId)<mobilityRankIndex('blooded'))
       return refuse('Réception impossible : carcasse non rapportée, mandat suspendu ou remise déjà faite.');
