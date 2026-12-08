@@ -10,7 +10,7 @@ import { isHazardActive, resolveNearestSafeGroundX, type WorldBlueprint, type Wo
 import { createHuntPodRecovery, cloneHuntPodRecovery, restoreHuntPodRecovery, type HuntPodRecovery } from './huntPodRecovery';
 import { isCompanionMasteryEligibleV22, MASTERY_V22_MAX_DAMAGE_BONUS,
   type CompanionMasteryCombatV22 } from './companionMasteryV22';
-import { HUNT_TACTICAL_ORDERS_V25, huntTacticalGoalV25, huntTacticalMayTargetV25,
+import { huntTacticalGoalV25, huntTacticalMayTargetV25,
   huntTacticalShouldChaseV25, validHuntTacticalOrderV25, type HuntTacticalOrderV25 } from './huntTacticalOrdersV25';
 
 export type HuntCompanionOrder = HuntTacticalOrderV25;
