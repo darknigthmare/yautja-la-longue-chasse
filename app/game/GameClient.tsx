@@ -52,6 +52,7 @@ import { actMountsV153, type MountCommandV153, type MountReceiptV153 } from "./s
 import { actMountRideV156, type MountRideCommandV156, type MountRideReceiptV156 } from "./systems/mobility/mountRidingV156";
 import { acceptTrophyTutorialCheckpointV6, inspectTrophyTutorialV6, type TrophyTutorialStateV6 } from "./systems/trophyTutorialV6";
 import ConservationPanelV112, {type ConservationPanelActionV112} from "./ConservationPanelV112";
+import { forgeReinforcedFieldToolV1 } from "./systems/fieldToolForgeV1";
 import {startConservationV112,workConservationV112,pauseConservationV112,resumeConservationV112,repairFieldToolV112,archiveMountedSpecimenV112,deliverHarvestV112,harvestInventoryForV112,capacityForArmorV112} from "./systems/harvestInventoryV112";
 import { normalizeHuntAccessibilityV112 } from "./systems/huntAccessibilityV112";
 import { FIELD_TOOLS_V111, quoteFieldToolV111, purchaseFieldToolV111 } from "./systems/fieldToolsV111";
@@ -5049,7 +5050,13 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
     if(settingsOpen||archiveTransferBusy||archiveRecoveryIssue||campaignSaveBusy||!(screen==="armory"||screen==="trophies"))
       return {ok:false,message:"Atelier suspendu : reprenez le poste actif avant de travailler."};
     const current=saveRef.current;
-    const result=action==="start"?startConservationV112(current,id):action==="work"?workConservationV112(current,id):action==="pause"?pauseConservationV112(current,id):action==="resume"?resumeConservationV112(current,id):action==="archive"?archiveMountedSpecimenV112(current,id):repairFieldToolV112(current);
+    const result=action==="start"?startConservationV112(current,id):
+      action==="work"?workConservationV112(current,id):
+      action==="pause"?pauseConservationV112(current,id):
+      action==="resume"?resumeConservationV112(current,id):
+      action==="archive"?archiveMountedSpecimenV112(current,id):
+      action==="forge-tool"?forgeReinforcedFieldToolV1(current,id,{atForge:screen==="armory"}):
+      repairFieldToolV112(current);
     if(!result.ok)return {ok:false,message:result.message};
     if(!persistSocialProgress({profile:result.save.profile,inventory:result.save.inventory}))
       return {ok:false,message:"Travail non confirmé : aucun succès annoncé. Réessayez le même geste pour récupérer son enregistrement."};
@@ -7222,7 +7229,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                     </article>;
                   })}
                 </ArmorySection>
-                <ConservationPanelV112 inventory={save.inventory} clanMarks={save.profile.clanMarks}
+                <ConservationPanelV112 inventory={save.inventory} clanMarks={save.profile.clanMarks} atForge
               gamepadButtons={conservationPadButtonsV112} onClose={menuBack}
                   disabled={settingsOpen||archiveTransferBusy||!!archiveRecoveryIssue||campaignSaveBusy} onAction={performConservationActionV112}/>
                 <p>Emport de l’armure : {capacityForArmorV112(save.loadout.armorId).massKg} kg / {capacityForArmorV112(save.loadout.armorId).volumeUnits} volumes. Au maximum : déplacement −32 %, saut −16 %, effort d’escalade +60 %, bruit +80 %. Une partie trop lourde reste sur la proie.</p>
