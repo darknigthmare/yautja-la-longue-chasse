@@ -5,6 +5,7 @@ import type { ReserveHuntFieldV1, ReserveFieldPreyV1, ReserveFieldSupportV1 } fr
 import type { ReserveHybridMotionV2, ReserveHybridTrackV2 } from './reserveHuntSimulationV2';
 import { reservePreyV1 } from './reserveHuntCatalogueV1';
 import { reserveHuntHabitatCanSeeV1, reserveHabitatSightLineV1, exposeReserveHuntHabitatActorV1, reserveHuntPreyShelterGoalV1, updateReserveHuntHabitatPreyV1, reserveHuntHabitatActorElevatedV1 } from './reserveHuntHabitatV1';
+import { reserveHuntDiveEvasionGoalV1, tryReserveHuntRivalLeapV1 } from './reserveHuntCanopyV1';
 import { reserveHuntWorldV2, reserveHuntSceneV2, reserveScenePointClearV2, type ReservePointV2, type ReserveHuntSceneV2 } from './reserveHuntWorldsV2';
 
 export type ReserveTacticalIntentV1 = 'unaware' | 'alert' | 'investigate' | 'search' | 'engage' | 'retreat' | 'windup' | 'recover';
@@ -141,6 +142,7 @@ export function recordReserveHuntTacticalStimuliV1(field: ReserveHuntFieldV1, pr
   t.feedback = t.feedback.filter(event => field.tick - event.tick <= 60).slice(-11);
   if (field.phase === 'hunt' && !reserveHuntArrivalProtectedV1(field) && h.sceneId === prior.sceneId) {
     if (h.lastAttack?.tick === field.tick) addNoise(field, 'player', pointOf(field.player, h.player), field.draft.equipment === 'standard' ? 350 : 170, 'weapon');
+    else if (h.canopy?.dive?.startedTick === field.tick) addNoise(field, 'player', pointOf(field.player, h.player), 220, 'step');
     else if (!prior.player.grounded && h.player.grounded) addNoise(field, 'player', pointOf(field.player, h.player), field.player.mounted ? 320 : 190, 'landing');
     else if (field.tick % 15 === 0 && (distance(field.player, previous.player) > 1 || h.habitat && Math.abs(h.player.z - prior.player.z) > 1)
       && (h.player.grounded || h.habitat?.actors.player.traversal)) {
@@ -329,8 +331,11 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
     const sensed = sense(field, prey, state, config);
     const armed = def.species === 'alien' || field.draft.preyArmament === 'original';
     const retreat = !armed || prey.hp / def.maxHealth <= config.retreatAt;
-    const canopyMotion = h.habitat && !state.attack && updateReserveHuntHabitatPreyV1(field, prey, state.lastKnown, !!sensed, services.navigate);
+    const canopyMotion = h.habitat && !state.attack && (tryReserveHuntRivalLeapV1(field, prey, state.lastKnown,
+      sensed ? { x: sensed.actor.x, y: sensed.actor.y, sceneId: sensed.motion.sceneId } : null)
+      || updateReserveHuntHabitatPreyV1(field, prey, state.lastKnown, !!sensed, services.navigate));
     const elevated = reserveHuntHabitatActorElevatedV1(field, prey.id);
+    const evasion = !elevated && reserveHuntDiveEvasionGoalV1(field, prey, !!sensed && sensed.id === 'player', state.alert);
     if (state.attack && !armed) state.attack = null;
     if (canopyMotion) {
       state.intent = 'retreat'; state.attack = null;
@@ -347,6 +352,9 @@ export function stepReserveHuntTacticsV1(field: ReserveHuntFieldV1, services: Re
       }
     } else if (state.intent === 'recover' && field.tick < state.phaseUntil) {
       // The recovery is real: the creature cannot immediately replace a missed strike.
+    } else if (evasion) {
+      state.intent = 'retreat';
+      if (distance(prey, evasion) > 12) services.navigate(prey, at, evasion, def.speed * 2.2);
     } else if (retreat) {
       state.intent = 'retreat';
       if (!elevated) {

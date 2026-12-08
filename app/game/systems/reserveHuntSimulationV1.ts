@@ -9,6 +9,8 @@ export interface ReserveHuntInputV1 {
   move?: -1 | 0 | 1; attack?: 'stun' | 'lethal'; capture?: boolean; extract?: boolean; cloak?: boolean; mount?: boolean;
   /** Hybrid terrain: screen-space intent, transformed to the current ground plane. */
   moveY?: -1 | 0 | 1; jump?: boolean; interact?: boolean; dodge?: boolean; scan?: boolean; order?: ReserveSquadOrderV2;
+  /** Accepted only by an explicitly launched habitat-v2 sortie. */
+  dive?: 'stun' | 'lethal';
 }
 export type ReservePreyStatusV1 = 'descending' | 'active' | 'stunned' | 'captured' | 'dead' | 'escaped';
 export interface ReserveFieldPreyV1 {
@@ -37,11 +39,12 @@ const approach = (at: number, target: number, speed: number) => at + clamp(targe
 export function reserveHuntInputValidV1(input: unknown): input is ReserveHuntInputV1 {
   if (!input || typeof input !== 'object' || Array.isArray(input)) return false;
   const i = input as Record<string, unknown>;
-  if (Object.keys(i).some(key => !['move', 'attack', 'capture', 'extract', 'cloak', 'mount', 'moveY', 'jump', 'interact', 'dodge', 'scan', 'order'].includes(key))) return false;
+  if (Object.keys(i).some(key => !['move', 'attack', 'capture', 'extract', 'cloak', 'mount', 'moveY', 'jump', 'interact', 'dodge', 'scan', 'order', 'dive'].includes(key))) return false;
   return (i.move === undefined || i.move === -1 || i.move === 0 || i.move === 1) &&
     (i.moveY === undefined || i.moveY === -1 || i.moveY === 0 || i.moveY === 1) &&
     (i.order === undefined || ['follow', 'hold', 'track'].includes(i.order as string)) &&
     (i.attack === undefined || i.attack === 'stun' || i.attack === 'lethal') &&
+    (i.dive === undefined || i.dive === 'stun' || i.dive === 'lethal') &&
     ['capture', 'extract', 'cloak', 'mount', 'jump', 'interact', 'dodge', 'scan'].every(key => i[key] === undefined || typeof i[key] === 'boolean');
 }
 export function createReserveHuntFieldV1(input: {
@@ -81,6 +84,7 @@ function attackRanges(field: ReserveHuntFieldV1) {
  * only the reducer can commit this exact replay and settle a terminal result. */
 export function stepReserveHuntField(previous: ReserveHuntFieldV1, input: ReserveHuntInputV1 = {}): ReserveHuntFieldV1 {
   if (!reserveHuntInputValidV1(input)) throw new TypeError('Commandes de terrain invalides.');
+  if (input.dive !== undefined && !previous.hybrid?.canopy) throw new TypeError('Cette sortie ne possède pas les règles d’embuscade.');
   if (previous.hybrid) return stepReserveHuntFieldV2(previous, input);
   if (previous.phase === 'returned' || previous.phase === 'incapacitated') return previous;
   const s = structuredClone(previous), world = reserveWorldV1(s.worldId)!;

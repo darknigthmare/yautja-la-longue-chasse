@@ -17,8 +17,9 @@ export function reserveHuntHabitatAssetsV1(world: ReserveHuntWorldV2): string[] 
 }
 const plane = (scene: ReserveHuntSceneV2, point: ReservePointV2) => point.y < scene.height / 3 ? "back" : point.y > scene.height * 2 / 3 ? "front" : "middle";
 
-export default function ReserveHuntHabitatLayerV1({ field, scene, readout }: {
+export default function ReserveHuntHabitatLayerV1({ field, scene, readout, interactionAvailable = true }: {
   field: ReserveHuntFieldV1; scene: ReserveHuntSceneV2; readout: ReturnType<typeof reserveHuntHabitatReadoutV1>;
+  interactionAvailable?: boolean;
 }) {
   const habitat = field.hybrid?.habitat && reserveHuntHabitatSceneV1(scene.id);
   if (!habitat) return null;
@@ -38,7 +39,7 @@ export default function ReserveHuntHabitatLayerV1({ field, scene, readout }: {
       return <div key={tree.id} className={styles.tree} data-reserve-tree={tree.id} data-habitat-plane={plane(scene, tree)}
         data-tree-near={near} style={{ left: foot.x, top: foot.y, zIndex: depth(tree) - 2 }}>
         <img src={tree.art ?? TRUNK} alt="" draggable={false} style={{ left: -width / 2, top: -height + 8, width, height, opacity: occludes ? .38 : 1 }} />
-        {near && readout.mode === "ground" && <span className={styles.access} aria-hidden="true"><i>↟</i><b>{tree.label}</b></span>}
+        {near && readout.mode === "ground" && interactionAvailable && <span className={styles.access} aria-hidden="true"><i>↟</i><b>{tree.label}</b></span>}
       </div>;
     })}
     {habitat.perches.map(perch => {
@@ -71,7 +72,7 @@ export default function ReserveHuntHabitatLayerV1({ field, scene, readout }: {
             transform: `scaleX(${index % 3 === 0 ? -1 : 1})`, filter: `brightness(${row === 0 ? .68 : .83}) saturate(.82)` }} />;
       });
     })}
-    {readout.mode === "perch" && <svg className={styles.connections} width={bounds.width} height={bounds.height} viewBox={`0 0 ${bounds.width} ${bounds.height}`} aria-hidden="true">
+    {readout.mode === "perch" && interactionAvailable && <svg className={styles.connections} width={bounds.width} height={bounds.height} viewBox={`0 0 ${bounds.width} ${bounds.height}`} aria-hidden="true">
       {readout.leapTargets.map(target => {
         const perch = habitat.perches.find(candidate => candidate.id === target.perchId);
         if (!perch) return null;

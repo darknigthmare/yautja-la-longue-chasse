@@ -20,6 +20,7 @@ on:
       - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/helpers/ship-receipt-v161.mjs'
       - 'scripts/qa-reserve-hybrid-browser.mjs'
+      - 'scripts/qa-reserve-canopy-legacy.mjs'
       - '.github/workflows/reserve-hunt-tactics.yml'
   pull_request:
     paths:
@@ -40,6 +41,7 @@ on:
       - 'tests/helpers/homeworld-scene-ssr-v78.mjs'
       - 'tests/helpers/ship-receipt-v161.mjs'
       - 'scripts/qa-reserve-hybrid-browser.mjs'
+      - 'scripts/qa-reserve-canopy-legacy.mjs'
       - '.github/workflows/reserve-hunt-tactics.yml'
   workflow_dispatch:
 permissions:
@@ -225,7 +227,7 @@ jobs:
       - name: Install the locked dependency tree
         id: dependencies
         run: npm ci --ignore-scripts --no-audit --no-fund
-      - name: Run the reserve, habitat and legacy regression suites
+      - name: Run the reserve, canopy and legacy regression suites
         timeout-minutes: 15
         run: |
           mkdir -p outputs/reserve-hunt-tactics
@@ -243,11 +245,13 @@ jobs:
             tests/reserve-hunt-habitat-worlds-v1.test.mjs \
             tests/reserve-hunt-habitat-v1.test.mjs \
             tests/reserve-hunt-habitat-campaign-v1.test.mjs \
+            tests/reserve-hunt-canopy-v1.test.mjs \
+            tests/reserve-hunt-canopy-campaign-v1.test.mjs \
             tests/game-reserve-v66.test.mjs \
             tests/clan-war-gauntlets-v133.test.mjs \
             tests/gauntlet-mission-v141.test.mjs \
             2>&1 | tee outputs/reserve-hunt-tactics/node-tests.log
-      - name: Lint the changed habitat integration and verification sources
+      - name: Lint the changed canopy integration and verification sources
         if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
         timeout-minutes: 8
         run: |
@@ -255,16 +259,23 @@ jobs:
             app/game/ReserveHuntCommandV1.tsx \
             app/game/ReserveHuntFieldV2.tsx \
             app/game/ReserveHuntHabitatLayerV1.tsx \
+            app/game/ReserveHuntCanopyOverlayV1.tsx \
             app/game/systems/reserveHuntV1.ts \
+            app/game/systems/reserveHuntSimulationV1.ts \
             app/game/systems/reserveHuntSimulationV2.ts \
             app/game/systems/reserveHuntTacticsV1.ts \
             app/game/systems/reserveHuntHabitatV1.ts \
             app/game/systems/reserveHuntHabitatWorldsV1.ts \
+            app/game/systems/reserveHuntCanopyV1.ts \
             tests/reserve-hunt-renderer-v2.test.mjs \
             tests/reserve-hunt-habitat-worlds-v1.test.mjs \
             tests/reserve-hunt-habitat-v1.test.mjs \
             tests/reserve-hunt-habitat-campaign-v1.test.mjs \
+            tests/reserve-hunt-canopy-v1.test.mjs \
+            tests/reserve-hunt-canopy-campaign-v1.test.mjs \
+            tests/browser/reserve-hunt-v2.fixture.tsx \
             scripts/qa-reserve-hybrid-browser.mjs \
+            scripts/qa-reserve-canopy-legacy.mjs \
             2>&1 | tee outputs/reserve-hunt-tactics/eslint.log
       - name: Install the Chromium headless shell pinned by playwright-core
         id: browser-install
@@ -273,7 +284,7 @@ jobs:
         # npm ci pins playwright-core; its bundled CLI selects the matching browser
         # revision. No separate Playwright package or host Chrome is substituted.
         run: node node_modules/playwright-core/cli.js install --with-deps --only-shell chromium
-      - name: Exercise preparation, physical traversal, capture and tactical encounters
+      - name: Exercise preparation, traversal, diving attacks and tactical encounters
         if: ${{ !cancelled() && steps.browser-install.outcome == 'success' }}
         timeout-minutes: 10
         env:

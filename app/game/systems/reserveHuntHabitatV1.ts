@@ -138,6 +138,8 @@ function beginTraversal(field: ReserveHuntFieldV1, actorId: string, kind: Reserv
   if (actorId === 'player') { h.player.jumpBufferUntil = 0; h.player.coyoteUntil = 0; }
   return true;
 }
+/** Shared physical primitive. Calling policies remain versioned independently. */
+export { beginTraversal as beginReserveHuntHabitatTraversalV1 };
 function advanceTraversal(field: ReserveHuntFieldV1, actorId: string): boolean {
   const entry = actorById(field, actorId)!, state = field.hybrid!.habitat!.actors[actorId], traversal = state.traversal;
   if (!traversal) return false;
@@ -236,7 +238,7 @@ export function updateReserveHuntHabitatPreyV1(field: ReserveHuntFieldV1, prey: 
   if (advanceTraversal(field, prey.id)) return true;
   const perch = perchOf(at.sceneId, state.perchId);
   if (perch) {
-    if (prey.status !== 'active' || field.tick >= state.canopyUntil || sensed && prey.definitionId === 'vek-thaar') {
+    if (prey.status !== 'active' || field.tick >= state.canopyUntil || sensed && prey.definitionId === 'vek-thaar' && (!h.canopy || h.canopy.rivals[prey.id].leaps >= 2)) {
       beginTraversal(field, prey.id, 'descend', treeOf(at.sceneId, perch.treeId)!, null); return true;
     }
     at.z = perch.z; at.grounded = true; at.vz = 0; return false;

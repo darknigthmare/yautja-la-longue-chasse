@@ -1,5 +1,6 @@
 import { reservePreyV1, reservePreyLabelV1 } from './reserveHuntCatalogueV1';
 import { updateReserveHuntHabitatPlayerV1, recordReserveHuntHabitatMotionV1, reserveHuntHabitatValidV1, reserveHuntHabitatCanSeeV1, reserveHabitatSightLineV1, type ReserveHuntHabitatStateV1 } from './reserveHuntHabitatV1';
+import { updateReserveHuntCanopyPlayerV1, reserveHuntCanopyBusyV1, reserveHuntCanopyValidV1, type ReserveHuntCanopyStateV1 } from './reserveHuntCanopyV1';
 import { reserveHuntTacticalContactsV1, reserveHuntArrivalProtectedV1, recordReserveHuntTacticalStimuliV1, stepReserveHuntTacticsV1, observeReserveHuntTacticsV1, reserveHuntKnownTrailV1, reserveHuntTacticsValidV1, type ReserveHuntTacticsStateV1 } from './reserveHuntTacticsV1';
 import { reserveHuntFieldValidV1, reserveHuntInputValidV1, type ReserveHuntFieldV1, type ReserveHuntInputV1, type ReserveFieldPreyV1, type ReserveFieldSupportV1 } from './reserveHuntSimulationV1';
 import {
@@ -38,6 +39,8 @@ export interface ReserveHybridStateV2 {
   tactics?: ReserveHuntTacticsStateV1;
   /** Explicit terrain opt-in; absence preserves every historic V2 rule. */
   habitat?: ReserveHuntHabitatStateV1;
+  /** Habitat-v2 encounter extension; habitat-v1 remains byte-compatible. */
+  canopy?: ReserveHuntCanopyStateV1;
 }
 
 export const RESERVE_HYBRID_PHYSICS_V2 = {
@@ -290,6 +293,7 @@ export function reserveHuntAttackReadoutV2(field: ReserveHuntFieldV1, kind: 'stu
   let reason: ReserveHuntAttackReasonV2 = target ? issue(target) : 'no-target';
   if (field.phase !== 'hunt') reason = 'phase';
   else if (reserveHuntArrivalProtectedV1(field)) reason = 'transition';
+  else if (reserveHuntCanopyBusyV1(field)) reason = 'traversal';
   else if (h.habitat?.actors.player.traversal) reason = 'traversal';
   else if (!range) reason = 'equipment';
   else if (field.tick < h.dodgeUntil) reason = 'dodging';
@@ -314,6 +318,14 @@ export function reserveHybridCanHitV2(scene: ReserveHuntSceneV2, from: ReservePo
     if (Math.hypot(dx, dy) > range || aim && dx * aim.x + dy * aim.y < -22) return false;
   }
   return lineClear(scene, from, target, 4);
+}
+/** Shared capture geometry for gameplay and the contextual HUD. Habitat-v2
+ * additionally prevents reaching a caisson through a solid corner. */
+export function reserveHuntCanCaptureV2(field: ReserveHuntFieldV1, preyId: string): boolean {
+  const h = field.hybrid, prey = field.prey.find(prey => prey.id === preyId);
+  if (!h || !prey || prey.status !== 'stunned' || h.actors[preyId].sceneId !== h.sceneId
+    || distance(prey, field.player) > 85 || Math.abs(h.player.z - h.actors[preyId].z) > 40) return false;
+  return !h.canopy || !reserveHuntCanopyBusyV1(field) && reserveHabitatSightLineV1(reserveHuntSceneV2(field.worldId, h.sceneId)!, field.player, h.player.z, prey, h.actors[preyId].z);
 }
 function stun(field: ReserveHuntFieldV1, prey: ReserveFieldPreyV1, amount: number): void {
   prey.stun = Math.min(100, prey.stun + amount);
@@ -360,6 +372,7 @@ function mountedGoal(field: ReserveHuntFieldV1, goal: ReservePointV2 & { sceneId
 }
 function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): void {
   const h = field.hybrid!, p = field.player, state = h.player;
+  const canopyBusy = reserveHuntCanopyBusyV1(field);
   const scene = reserveHuntSceneV2(field.worldId, h.sceneId)!, world = reserveHuntWorldV2(field.worldId)!;
   const mount = field.supports.find(actor => actor.kind === 'mount' && actor.status === 'active');
   if (!mount || h.actors[mount.id].sceneId !== h.sceneId) p.mounted = false;
@@ -376,12 +389,12 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
     if (h.tactics && h.tactics.snaredUntil > field.tick && (input.jump && !state.previousJump || input.dodge && !state.previousDodge)) {
       h.tactics.snaredUntil = field.tick; field.lastEvent = 'Liens rompus. Tu retrouves ta mobilité.';
     }
-    if (input.order && input.order !== h.order) {
+    if (!canopyBusy && input.order && input.order !== h.order) {
       h.order = input.order;
       if (h.order === 'hold') h.holdPosition = { sceneId: h.sceneId, x: p.x, y: p.y };
       field.lastEvent = h.order === 'hold' ? 'Le groupe tient cette position.' : h.order === 'track' ? 'Le groupe suit la piste des proies et tente de les immobiliser.' : 'Le groupe reprend la formation.';
     }
-    if (input.mount && !p.previousMount && mount && h.actors[mount.id].sceneId === h.sceneId && distance(p, mount) <= 95) {
+    if (!canopyBusy && input.mount && !p.previousMount && mount && h.actors[mount.id].sceneId === h.sceneId && distance(p, mount) <= 95) {
       const animalState = h.actors[mount.id];
       if (p.mounted) p.mounted = false;
       else if (!state.grounded || state.z !== 0 || !animalState.grounded || animalState.z !== 0) {
@@ -398,20 +411,20 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
         Object.assign(animalState, { lastSafeX: p.x, lastSafeY: p.y, route: [], routeGoal: '', routeTick: field.tick });
       }
     }
-    if (input.cloak && !p.previousCloak && field.draft.equipment === 'standard' && p.energy >= 10) p.cloak = !p.cloak;
+    if (!canopyBusy && input.cloak && !p.previousCloak && field.draft.equipment === 'standard' && p.energy >= 10) p.cloak = !p.cloak;
     if (p.cloak) { p.energy = Math.max(0, p.energy - .08); if (!p.energy) p.cloak = false; }
     else p.energy = Math.min(100, p.energy + .05);
-    if (input.scan && !state.previousScan && field.tick >= h.scanCooldownUntil && field.draft.equipment === 'standard' && p.energy >= 8) {
+    if (!canopyBusy && input.scan && !state.previousScan && field.tick >= h.scanCooldownUntil && field.draft.equipment === 'standard' && p.energy >= 8) {
       p.energy -= 8; h.scanUntil = field.tick + RESERVE_HYBRID_PHYSICS_V2.scanTicks;
       h.scanCooldownUntil = field.tick + RESERVE_HYBRID_PHYSICS_V2.scanCooldownTicks;
       field.lastEvent = 'Balayage du secteur. Les traces récentes révèlent une direction, sans déplacer les proies.';
     }
     const transitioning = h.transition && field.tick - h.transition.tick < RESERVE_HYBRID_PHYSICS_V2.transitionTicks;
     if (!transitioning) {
-      const priorityCapture = !!input.capture && field.prey.some(prey => prey.status === 'stunned' && h.actors[prey.id].sceneId === h.sceneId
-        && distance(prey, p) <= 85 && Math.abs(state.z - h.actors[prey.id].z) <= 40);
+      const priorityCapture = !!input.capture && field.prey.some(prey => reserveHuntCanCaptureV2(field, prey.id));
       const priorityReturn = !!input.extract && h.sceneId === world.extraction.sceneId && distance(p, world.extraction) <= world.extraction.radius && state.grounded && state.z < 1;
-      const habitatMotion = updateReserveHuntHabitatPlayerV1(field, input, !priorityCapture && !priorityReturn);
+      const canopyMotion = updateReserveHuntCanopyPlayerV1(field, input, { stun: (prey, amount) => stun(field, prey, amount), damage: (prey, amount) => damageActor(field, prey, amount) });
+      const habitatMotion = canopyMotion || updateReserveHuntHabitatPlayerV1(field, input, !priorityCapture && !priorityReturn);
       if (!habitatMotion) {
         const sx = input.move ?? 0, sy = scene.mode === 'side' ? 0 : input.moveY ?? 0;
         let dx: number = sx, dy: number = sy;
@@ -436,9 +449,9 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
       if (physics(p, state, scene)) { h.hitFlashUntil = field.tick + 12; field.lastEvent = 'Chute dans le passage. Tu reprends appui au dernier sol stable.'; }
       applyHazard(field, p, state, true);
       }
-      const dodging = h.dodgeUntil > field.tick, traversing = !!h.habitat?.actors.player.traversal;
-      const captureIntent = !traversing && !!input.capture && field.prey.some(prey => prey.status === 'stunned' && h.actors[prey.id].sceneId === h.sceneId
-        && distance(prey, p) <= 85 && Math.abs(state.z - h.actors[prey.id].z) <= 40);
+      if (canopyMotion) applyHazard(field, p, state, true);
+      const dodging = h.dodgeUntil > field.tick, traversing = !!h.habitat?.actors.player.traversal || reserveHuntCanopyBusyV1(field);
+      const captureIntent = !traversing && !!input.capture && field.prey.some(prey => reserveHuntCanCaptureV2(field, prey.id));
       const returnIntent = !traversing && !!input.extract && h.sceneId === world.extraction.sceneId && distance(p, world.extraction) <= world.extraction.radius && state.grounded && (!h.habitat || state.z < 1);
       if (!habitatMotion && !captureIntent && !returnIntent && input.interact && !state.previousInteract && state.grounded && state.z < 1 && field.tick - state.lastPortalTick >= 24) {
         const portal = [...scene.portals].sort((a, b) => distance(a, p) - distance(b, p))[0];
@@ -452,7 +465,7 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
         }
       }
       const currentScene = reserveHuntSceneV2(field.worldId, h.sceneId)!;
-      if (input.attack && p.cooldown === 0 && !dodging && !traversing) {
+      if (input.attack && !input.dive && p.cooldown === 0 && !dodging && !traversing) {
         const ranges = attackRanges(field), range = input.attack === 'stun' ? ranges.stun : ranges.lethal;
         if (range > 0) {
           const aim = currentScene.mode === 'isometric' ? { x: state.aimX, y: state.aimY } : { x: p.facing, y: 0 };
@@ -486,8 +499,7 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
         }
       }
       for (const prey of field.prey) {
-        const at = h.actors[prey.id];
-        if (!traversing && prey.status === 'stunned' && at.sceneId === h.sceneId && input.capture && distance(prey, p) <= 85 && Math.abs(state.z - at.z) <= 40) {
+        if (!traversing && input.capture && reserveHuntCanCaptureV2(field, prey.id)) {
           prey.captureTicks += 1;
           if (prey.captureTicks >= 45) { prey.status = 'captured'; field.lastEvent = `${reservePreyLabelV1(prey.definitionId, prey.id)} sécurisé vivant. Le caisson sera transféré après ton retour.`; }
         } else if (prey.status !== 'captured') prey.captureTicks = 0;
@@ -508,6 +520,7 @@ function updatePlayer(field: ReserveHuntFieldV1, input: ReserveHuntInputV1): voi
   p.previousMount = !!input.mount; p.previousCloak = !!input.cloak;
   state.previousJump = !!input.jump; state.previousInteract = !!input.interact;
   state.previousDodge = !!input.dodge; state.previousScan = !!input.scan;
+  if (h.canopy) h.canopy.previousDive = !!input.dive;
 }
 
 function updatePrey(field: ReserveHuntFieldV1): void {
@@ -619,10 +632,12 @@ function updateSupports(field: ReserveHuntFieldV1): void {
  * remain in the same authoritative field advanced by the existing transaction. */
 export function stepReserveHuntFieldV2(previous: ReserveHuntFieldV1, input: ReserveHuntInputV1 = {}): ReserveHuntFieldV1 {
   if (!reserveHuntInputValidV1(input)) throw new TypeError('Commandes de terrain invalides.');
+  if (input.dive !== undefined && !previous.hybrid?.canopy) throw new TypeError('Cette sortie ne possède pas les règles d’embuscade.');
   if (!previous.hybrid) throw new TypeError('Terrain hybride absent.');
   if (previous.phase === 'returned' || previous.phase === 'incapacitated') return previous;
   const field = structuredClone(previous);
   field.tick += 1;
+  if (field.hybrid!.canopy?.feedback && field.tick - field.hybrid!.canopy.feedback.tick > 60) field.hybrid!.canopy.feedback = null;
   updatePlayer(field, input);
   if (field.hybrid!.habitat) recordReserveHuntHabitatMotionV1(field, previous);
   updatePrey(field);
@@ -672,7 +687,7 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
   const f = value as unknown as ReserveHuntFieldV1, h = value.hybrid;
   const world = reserveHuntWorldV2(f.worldId), scene = reserveHuntSceneV2(f.worldId, h.sceneId);
   if (!world || !scene || !integer(f.tick, 0, 10_000_000) || !exact(h, ['version', 'sceneId', 'player', 'actors', 'visitedSceneIds', 'transition', 'order', 'holdPosition', 'scanUntil', 'scanCooldownUntil',
-    'dodgeUntil', 'dodgeCooldownUntil', 'combo', 'comboUntil', 'hitFlashUntil', 'preyEscapeTick', 'lastAttack', 'tracks', ...(Object.hasOwn(h, 'tactics') ? ['tactics'] : []), ...(Object.hasOwn(h, 'habitat') ? ['habitat'] : [])]) || h.version !== 2
+    'dodgeUntil', 'dodgeCooldownUntil', 'combo', 'comboUntil', 'hitFlashUntil', 'preyEscapeTick', 'lastAttack', 'tracks', ...(Object.hasOwn(h, 'tactics') ? ['tactics'] : []), ...(Object.hasOwn(h, 'habitat') ? ['habitat'] : []), ...(Object.hasOwn(h, 'canopy') ? ['canopy'] : [])]) || h.version !== 2
     || !motionValid(h.player, f, true) || h.player.sceneId !== h.sceneId || !record(h.actors)
     || !number(f.player.x, 18, scene.width - 18) || !number(f.player.y, 18, scene.height - 18)
     || scene.mode === 'side' && f.player.y !== scene.height / 2
@@ -716,6 +731,7 @@ export function reserveHuntFieldValidV2(value: unknown): value is ReserveHuntFie
   })) return false;
   if (Object.hasOwn(h, 'tactics') && !reserveHuntTacticsValidV1(f, h.tactics)) return false;
   if (Object.hasOwn(h, 'habitat') && !reserveHuntHabitatValidV1(f, h.habitat)) return false;
+  if (Object.hasOwn(h, 'canopy') && !reserveHuntCanopyValidV1(f, h.canopy)) return false;
   const legacy: ReserveHuntFieldV1 = { ...f, player: { ...f.player, x: 120, y: 438 },
     prey: f.prey.map(prey => ({ ...prey, x: 120, y: 438 })), supports: f.supports.map(actor => ({ ...actor, x: 120, y: 438 })) };
   delete legacy.hybrid;

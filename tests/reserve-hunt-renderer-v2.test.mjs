@@ -6,18 +6,19 @@ const source = homeworldSceneSsrV78();
 const { defaultSave } = source.load('app/game/save.ts');
 const { createReserveHuntV1 } = source.load('app/game/systems/reserveHuntV1.ts');
 const { createReserveHuntFieldV1, stepReserveHuntField } = source.load('app/game/systems/reserveHuntSimulationV1.ts');
-const { upgradeReserveHuntFieldV2 } = source.load('app/game/systems/reserveHuntSimulationV2.ts');
+const { upgradeReserveHuntFieldV2, reserveHuntCanCaptureV2 } = source.load('app/game/systems/reserveHuntSimulationV2.ts');
 const { enableReserveHuntTacticsV1 } = source.load('app/game/systems/reserveHuntTacticsV1.ts');
 const { enableReserveHuntHabitatV1 } = source.load('app/game/systems/reserveHuntHabitatV1.ts');
+const { enableReserveHuntCanopyV1, reserveHuntDiveReadoutV1 } = source.load('app/game/systems/reserveHuntCanopyV1.ts');
 const { reserveHuntHabitatSceneV1, RESERVE_HABITAT_SCENES_V1 } = source.load('app/game/systems/reserveHuntHabitatWorldsV1.ts');
 const { RESERVE_HUNT_WORLDS_V2, reserveSceneProjectV2 } = source.load('app/game/systems/reserveHuntWorldsV2.ts');
 const FIELD = 'app/game/ReserveHuntFieldV2.tsx';
-const { createReserveHuntControlPulseV2 } = source.load(FIELD);
+const { createReserveHuntControlPulseV2, consumeReserveHuntDivePressV2 } = source.load(FIELD);
 const OWNER = '2026-12-08T14:00:00.000Z';
 
 /** Render-only fixtures never enter campaign storage. The production actor and
  * world factories run; CSS class names are the only SSR substitution. */
-function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard', tactics = false, habitat = false) {
+function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard', tactics = false, habitat = false, canopy = false) {
   const save = defaultSave(OWNER);
   save.profile.hunterName = 'Darknigthmare';
   save.loadout = { armorId: 'hunter', weaponIds: ['wristblades', 'plasma-caster'], gearIds: ['netgun', 'motion-sensor'] };
@@ -27,8 +28,9 @@ function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard'
     loadout: save.loadout, paidCost: 52, launchRevision: 1,
     prey: [{ id: 'stasis:1:sere-voss', definitionId: 'sere-voss', source: 'stasis' }], supports: [] });
   const upgraded = upgradeReserveHuntFieldV2(base);
-  const encounter = tactics || habitat ? enableReserveHuntTacticsV1(upgraded) : upgraded;
-  const active = habitat ? enableReserveHuntHabitatV1(encounter) : encounter, world = RESERVE_HUNT_WORLDS_V2.find(item => item.id === worldId);
+  const encounter = tactics || habitat || canopy ? enableReserveHuntTacticsV1(upgraded) : upgraded;
+  const terrain = habitat || canopy ? enableReserveHuntHabitatV1(encounter) : encounter;
+  const active = canopy ? enableReserveHuntCanopyV1(terrain) : terrain, world = RESERVE_HUNT_WORLDS_V2.find(item => item.id === worldId);
   const scene = world.scenes.find(item => item.mode === mode);
   active.phase = 'hunt'; active.tick = 240;
   Object.assign(active.player, scene.spawn); Object.assign(active.hybrid.player, { sceneId: scene.id, z: 0, vz: 0, grounded: true });
@@ -38,6 +40,23 @@ function fixture(worldId = 'vharuun', mode = 'isometric', equipment = 'standard'
   Object.assign(active.hybrid.actors[prey.id], { sceneId: scene.id, z: 0, vz: 0, grounded: true });
   save.reserveHuntV1 = { ...state, draft, active };
   return { save, active, world, scene, prey };
+}
+function canopyFixture(equipment = 'standard') {
+  const state = fixture('vharuun', 'belt', equipment, true, true, true);
+  const tree = reserveHuntHabitatSceneV1(state.scene.id).trees[1];
+  let active = state.active;
+  Object.assign(active.player, { x: tree.x, y: tree.y });
+  active.hybrid.actors[state.prey.id].sceneId = 'vharuun-deep';
+  active = stepReserveHuntField(active, { interact: true });
+  for (let tick = 0; tick < 45; tick += 1) active = stepReserveHuntField(active, {});
+  assert.equal(active.hybrid.habitat.actors.player.perchId, tree.entryPerchId);
+  const prey = active.prey[0];
+  Object.assign(prey, { x: tree.x + 70, y: tree.y, status: 'stunned', stun: 100, stunnedUntil: active.tick + 450 });
+  Object.assign(active.hybrid.actors[prey.id], { sceneId: state.scene.id, z: 0, vz: 0, grounded: true });
+  active.hybrid.habitat.actors[prey.id].exposedUntil = active.tick + 90;
+  active.player.cooldown = 0;
+  state.save.reserveHuntV1.active = active;
+  return { ...state, active, prey, tree };
 }
 function freeze(value) {
   if (value && typeof value === 'object' && !Object.isFrozen(value)) { Object.freeze(value); Object.values(value).forEach(freeze); }
@@ -416,4 +435,189 @@ test('un clic bref conservé lance la grimpe puis la descente dans le vrai moteu
   assert.equal(active.hybrid.player.z, 0);
   assert.equal(active.player.x, tree.x);
   assert.equal(active.player.y, tree.y);
+});
+
+test('les anciennes règles habitat gardent leurs commandes et ne proposent aucun plongeon', () => {
+  const { save, active, scene } = fixture('vharuun', 'belt', 'standard', true, true);
+  const perch = reserveHuntHabitatSceneV1(scene.id).perches[1];
+  Object.assign(active.player, { x: perch.x, y: perch.y });
+  active.hybrid.player.z = perch.z;
+  active.hybrid.habitat.actors.player.perchId = perch.id;
+  const html = render(freeze(save));
+  assert.match(html, /data-field-canopy="false"/);
+  assert(!html.includes('data-reserve-dive="'));
+  assert(!html.includes('data-reserve-dive-marker'));
+  assert.match(html, /data-reserve-control="dodge"/);
+  assert.match(html, /data-reserve-control="jump"[^>]*><span>Bondir<\/span>/);
+});
+
+test('une branche stable propose deux embuscades explicites et la réception physique de la proie visible', () => {
+  const { save, active, prey } = canopyFixture(), before = structuredClone(save);
+  const readout = reserveHuntDiveReadoutV1(active, 'stun');
+  assert.equal(readout.canStart, true, readout.reason);
+  const html = render(freeze(save), { reducedMotion: true });
+  assert.match(html, /data-field-canopy="true"/);
+  assert.match(html, /data-dive-ready="true" data-dive-reason="ready"/);
+  assert.match(html, /data-reserve-dive="stun" aria-label="Neutraliser en chute"/);
+  assert.match(html, /data-reserve-dive="lethal" aria-label="Frapper en chute"/);
+  assert.match(html, /data-reserve-control="jump"[^>]*><span>Bondir<\/span>/);
+  assert.match(html, /data-reserve-dive-marker="true" data-dive-locked="false"/);
+  assert(html.includes(`data-dive-point-x="${prey.x}" data-dive-point-y="${prey.y}" data-dive-point-z="0"`));
+  assert.match(html, /RÉCEPTION POSSIBLE/);
+  assert.match(html, /18 ÉNERGIE · POINT FIXÉ AU DÉPART/);
+  assert.match(html, /data-target-mode="dive"/);
+  assert.deepEqual(save, before, 'La lecture de réception ne modifie ni cible, ni énergie, ni emplacement.');
+  const unarmed = canopyFixture('unarmed');
+  assert.equal(reserveHuntDiveReadoutV1(unarmed.active, 'lethal').reason, 'equipment');
+  assert.match(render(freeze(unarmed.save)), /data-reserve-dive="lethal" aria-label="Frapper en chute" disabled="" title="Frapper en chute · Ce paquetage ne permet pas une chute létale"/);
+});
+
+test('la chute conserve son point engagé lorsque le contact disparaît, sans jauges ni nouvelle position cachée', () => {
+  const state = canopyFixture();
+  let active = stepReserveHuntField(state.active, { dive: 'stun' });
+  const point = { ...active.hybrid.canopy.dive.landing };
+  for (let tick = 0; tick < 14; tick += 1) active = stepReserveHuntField(active, {});
+  assert.equal(reserveHuntDiveReadoutV1(active, 'stun').phase, 'dive');
+  Object.assign(active.prey[0], { x: 1200, y: 460 });
+  active.hybrid.actors[state.prey.id].sceneId = 'vharuun-deep';
+  state.save.reserveHuntV1.active = active;
+  const html = render(freeze(state.save), { reducedMotion: true });
+  assert.match(html, /data-dive-phase="dive" data-dive-locked="true"/);
+  assert.match(html, /data-reserve-dive-marker="true" data-dive-locked="true"/);
+  assert(html.includes(`data-dive-point-x="${point.x}" data-dive-point-y="${point.y}"`));
+  assert(!html.includes('data-dive-point-x="1200"'));
+  assert.match(html, /Point engagé · contact perdu/);
+  assert.match(html, /Descente vers le point engagé/);
+  assert(!html.includes('>POINT ENGAGÉ</text>'), 'Le marqueur ne superpose pas un second libellé aux noms des acteurs.');
+  assert.match(html, /aria-label="Progression de la descente"/);
+  assert.match(html, /data-pose="fall"/);
+  assert(!html.includes('data-target-stun='));
+  assert(!html.includes('aria-label="Vitalité du contact"'));
+  assert(!html.includes(`data-prey-id="${state.prey.id}"`));
+});
+
+test('un couvert non percé par la vue ou une simple signature scanner ne fournissent aucune réception ciblée', () => {
+  const { save, active, prey, scene } = canopyFixture();
+  const cover = reserveHuntHabitatSceneV1(scene.id).covers.find(item => item.id.endsWith(':reed-back-west'));
+  Object.assign(prey, { x: cover.x + cover.width / 2, y: cover.y + cover.height / 2, status: 'active' });
+  Object.assign(active.hybrid.habitat.actors[prey.id], { exposedUntil: 0, movingUntil: 0 });
+  assert.equal(reserveHuntDiveReadoutV1(active, 'stun').targetPoint, null);
+  let html = render(save);
+  assert(!html.includes(`data-prey-id="${prey.id}"`));
+  assert(!html.includes('data-reserve-dive-marker'));
+  active.hybrid.scanUntil = active.tick + 60;
+  assert.equal(reserveHuntDiveReadoutV1(active, 'stun').reason, 'no-target');
+  html = render(freeze(save));
+  assert.match(html, /data-contact-visibility="outline"/);
+  assert(!html.includes('data-reserve-dive-marker'));
+  assert(!html.includes('aria-label="Vitalité du contact"'));
+  assert(!html.includes('data-target-stun='));
+});
+
+test('le seul impact de chute suit le résultat enregistré, sans filet ou lame fantôme', () => {
+  for (const hit of [true, false]) {
+    const state = canopyFixture();
+    let active = stepReserveHuntField(state.active, { dive: 'stun' });
+    if (!hit) active.prey[0].x += 200;
+    const impactTick = active.hybrid.canopy.dive.impactTick;
+    while (active.tick < impactTick) active = stepReserveHuntField(active, {});
+    state.save.reserveHuntV1.active = active;
+    assert.equal(active.hybrid.canopy.feedback.hit, hit);
+    assert.equal(active.hybrid.lastAttack.tick, impactTick, 'Le moteur émet aussi son événement d’attaque normal.');
+    const html = render(freeze(state.save), { reducedMotion: true });
+    assert.match(html, /data-reserve-dive-impact="stun"/);
+    assert(html.includes(`data-dive-hit="${hit}" data-dive-outcome="${hit ? 'hit' : 'evaded'}"`));
+    assert.match(html, /aria-label="Récupération après réception"/);
+    assert.match(html, hit ? /Impact confirmé · reprends ton appui/ : /Point atteint, proie manquée · reprends ton appui/);
+    assert(!html.includes('data-reserve-projectile='));
+    assert(!html.includes('class="attackArc"'));
+    assert(!html.includes('data-context-action="capture"'), 'Le caisson attend la reprise d’appui.');
+    assert(!html.includes('class="access"'), 'La récupération ne propose pas de grimper dans le tronc voisin.');
+    assert(!html.includes('aria-label="Vitalité du contact"'));
+    assert(!html.includes('data-capture-progress='), 'Le HUD engagé garde identité, phase et progression de l’action.');
+    assert(!html.includes('>POINT ENGAGÉ</text>'));
+  }
+});
+
+test('un vrai tir presque vertical depuis la branche garde son projectile natif', () => {
+  for (const [kind, projectile] of [['stun', 'net'], ['lethal', 'plasma']]) {
+    const state = canopyFixture();
+    const active = stepReserveHuntField(state.active, { attack: kind });
+    assert.equal(active.hybrid.lastAttack.targetId, state.prey.id);
+    assert(Math.hypot(active.player.x - active.prey[0].x, active.player.y - active.prey[0].y) < 105);
+    state.save.reserveHuntV1.active = active;
+    const html = render(freeze(state.save));
+    assert(html.includes(`data-reserve-projectile="${projectile}"`));
+    assert(!html.includes('class="attackArc"'));
+  }
+});
+
+test('filet et attaque imminente passent avant les conseils passifs de canopée', () => {
+  const { save, active, prey, scene } = canopyFixture();
+  active.hybrid.tactics.snaredUntil = active.tick + 30;
+  let html = render(save);
+  assert.match(html, /data-context-action="snared"><span>Pris dans un filet/);
+  active.hybrid.tactics.snaredUntil = 0;
+  prey.status = 'active';
+  const brain = active.hybrid.tactics.prey[prey.id];
+  brain.intent = 'windup';
+  brain.attack = { kind: 'burst', startedTick: active.tick - 10, resolveTick: active.tick + 11, finishTick: active.tick + 59,
+    target: { x: active.player.x, y: active.player.y, z: active.hybrid.player.z, sceneId: scene.id }, targetId: 'player' };
+  html = render(freeze(save));
+  assert.match(html, /data-context-action="threat"><span>Rafale imminente/);
+  const committed = stepReserveHuntField(active, { dive: 'stun' });
+  assert(committed.hybrid.canopy.dive);
+  const committedSave = { ...save, reserveHuntV1: { ...save.reserveHuntV1, active: committed } };
+  html = render(freeze(committedSave));
+  assert.match(html, /data-context-action="dive"><span>Point engagé · mise en appui/);
+  assert(!html.includes('change de ligne ou esquive'), 'Une chute déjà engagée ne promet pas une esquive encore possible.');
+});
+
+test('le contexte capture respecte un coin solide et attend la fin de la descente', () => {
+  const ground = fixture('vharuun', 'belt', 'standard', true, true, true);
+  Object.assign(ground.active.player, { x: 540, y: 245 });
+  Object.assign(ground.prey, { x: 590, y: 195, status: 'stunned', stun: 100, stunnedUntil: ground.active.tick + 90 });
+  ground.active.hybrid.scanUntil = ground.active.tick + 60;
+  assert.equal(reserveHuntCanCaptureV2(ground.active, ground.prey.id), false);
+  assert(!render(freeze(ground.save)).includes('data-context-action="capture"'));
+  const state = canopyFixture();
+  Object.assign(state.prey, { x: state.tree.x + 10, y: state.tree.y });
+  let active = stepReserveHuntField(state.active, { interact: true });
+  while (active.hybrid.player.z > 40) active = stepReserveHuntField(active, {});
+  assert.equal(active.hybrid.habitat.actors.player.traversal.kind, 'descend');
+  assert.equal(reserveHuntCanCaptureV2(active, state.prey.id), true, 'La géométrie seule devient proche avant la fin de la traversée.');
+  state.save.reserveHuntV1.active = active;
+  const html = render(freeze(state.save));
+  assert.match(html, /data-context-action="traversal"/);
+  assert(!html.includes('data-context-action="capture"'));
+});
+
+test('un clic plongeant après checkpoint conserve son front sans convertir un accord maintenu en tir', () => {
+  const state = canopyFixture();
+  let active = state.active;
+  active.hybrid.canopy.previousDive = true;
+  const queue = ['stun'];
+  const release = consumeReserveHuntDivePressV2(queue, active.hybrid.canopy.previousDive);
+  assert.deepEqual(release, { requested: true, dive: undefined });
+  assert.deepEqual(queue, ['stun'], 'Le clic reste en attente pendant le relâchement du checkpoint.');
+  active = stepReserveHuntField(active, {});
+  assert.equal(active.hybrid.canopy.dive, null);
+  const press = consumeReserveHuntDivePressV2(queue, active.hybrid.canopy.previousDive);
+  active = stepReserveHuntField(active, { dive: press.dive });
+  assert.equal(active.hybrid.canopy.dive.kind, 'stun');
+  assert.deepEqual(queue, []);
+  const held = canopyFixture();
+  active = held.active;
+  active.prey[0].x = active.player.x + 370;
+  assert.equal(reserveHuntDiveReadoutV1(active, 'lethal').reason, 'range');
+  const hp = active.prey[0].hp;
+  for (let tick = 0; tick < 20; tick += 1) {
+    const input = consumeReserveHuntDivePressV2([], active.hybrid.canopy.previousDive, 'lethal');
+    assert.equal(input.requested, true);
+    assert.equal(input.dive, 'lethal', 'Un accord maintenu ne génère pas de relâchements synthétiques.');
+    active = stepReserveHuntField(active, { dive: input.dive });
+  }
+  assert.equal(active.hybrid.canopy.dive, null);
+  assert.equal(active.prey[0].hp, hp);
+  assert.equal(active.hybrid.lastAttack, null, 'L’intention plongeante refusée ne se transforme pas en tir disponible.');
 });
