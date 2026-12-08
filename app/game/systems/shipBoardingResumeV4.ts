@@ -177,6 +177,9 @@ function validEscape(raw: unknown, decision: ShipBoardingResumeV4["decision"], a
           (companion.status === "active" && companion.health === 0)) return false;
     }
   }
+  if (raw.crewV6 !== undefined && raw.hatchSealed &&
+      (raw.crewV6 as {status:string}[]).some(member =>
+        member.status !== "embarked" && member.status !== "left-behind")) return false;
   const hasNative = raw.nativeHazardsV5 !== undefined;
   if (hasNative !== (raw.nativeElapsedV5 !== undefined) ||
       hasNative !== (raw.nativeDamageRemainderV5 !== undefined)) return false;
