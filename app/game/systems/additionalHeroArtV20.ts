@@ -14,7 +14,7 @@ const sourcePart=(actorId:string,id:string,attachment:string,purpose:string,rig=
   sourceAssetPath:null,sourceScale:null,sourcePerspective:null,
   pivotX:null,pivotY:null,frameCount:0,status:"unreviewed" as const,certified1to1:false as const,
 });
-const parts=(id:string,person:string,heir:boolean)=>{
+const parts=(id:string,heir:boolean)=>{
   const basic=[
     sourcePart(id,"head-base","head","True Yautja head and anatomy, not a human face"),
     sourcePart(id,"upper-face-eyes","head-base","Independent pupil/eyelid eye VFX and blink"),
@@ -46,7 +46,7 @@ const animationNames=[
  "wrist-retract","melee-first","melee-followup","aim-plasma","plasma-shot",
  "cloak-on","cloak-off","mask-vision","mandible-growl","injury","stagger","retreat","departure"
 ] as const;
-const mk=(id:string,source:string,style:string,preset:string,heir:boolean)=>({
+const mk=(id:string,source:string,style:string,heir:boolean)=>({
  id:id+"-v20-art",actorId:id,source,
  primary:"source-props-and-actual-work-screenshots-required",
  style, fallback:["wristblades","combistick"],
@@ -54,7 +54,7 @@ const mk=(id:string,source:string,style:string,preset:string,heir:boolean)=>({
   "left-profile","right-profile","back","front","maskless"
  ],
  recommendedFrameLimits:{clipsPerAtlas:4,maxFramesPerClip:16,minFramesPerClip:6,allowPerClipSeparateImages:true},
- parts:parts(id,source,heir),
+ parts:parts(id,heir),
  actions:[...animationNames],
  sourceNeeds:[
   "Use the existing actor rig as a TEMPLATE only; validate every overlay against movie or original design source.",
@@ -73,9 +73,9 @@ const mk=(id:string,source:string,style:string,preset:string,heir:boolean)=>({
 });
 export const ADDITIONAL_MODULAR_HERO_ART_V20 = [
  ...ADDITIONAL_HISTORICAL_HEROES_V20.map(hero=>
-   mk(hero.id,hero.sourceContinuity,hero.discipline,hero.sourcePresetId,false)),
+   mk(hero.id,hero.sourceContinuity,hero.discipline,false)),
  ...ADDITIONAL_MEMORIAL_HEIRS_V20.map(heir=>
-   mk(heir.id,"Original homage · "+heir.sourceContinuity,heir.discipline,heir.sourcePresetId,true)),
+   mk(heir.id,"Original homage · "+heir.sourceContinuity,heir.discipline,true)),
 ] as const;
 export const ADDITIONAL_MODULAR_HERO_ART_COUNTS_V20=Object.freeze({
   actors:ADDITIONAL_MODULAR_HERO_ART_V20.length,
