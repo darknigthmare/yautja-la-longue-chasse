@@ -5721,7 +5721,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
               state={normalizeSpaceRoutesV159(save.spaceRoutesV159, save.createdAt)} ship={spacePersonalShipV159(save)}
               disabled={settingsOpen || trophyWorkshop !== null || archiveTransferBusy || !!archiveRecoveryIssue || campaignSaveBusy}
               onAction={onSpaceRouteActionV159} travelContact={spaceTravelContactPromptV1}
-              incidentPilot={spaceRouteIncidentPilotPromptV1} rescueCrewReady={rescueCrewAvailableR1E} />}
+              incidentPilot={spaceRouteIncidentPilotPromptV1} rescueCrewReady={rescueCrewAvailableR1E} clanMarks={save.profile.clanMarks} />}
           />
         </Suspense>
       </section>}
@@ -6608,7 +6608,7 @@ function GameSession({ entry, onMainMenu }: { entry: CampaignSessionEntry; onMai
                 onAction={onSpaceRouteActionV159}
                 travelContact={spaceTravelContactPromptV1}
                 incidentPilot={spaceRouteIncidentPilotPromptV1}
-                rescueCrewReady={rescueCrewAvailableR1E}
+                rescueCrewReady={rescueCrewAvailableR1E} clanMarks={save.profile.clanMarks}
               />
             }
           />
