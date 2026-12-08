@@ -135,3 +135,28 @@ test("V5 final chronicle records actual disarm without pretending to destroy or 
   const old=m.appendShipBoardingJournalV2(null,owner,event(32));
   assert.equal(old.entries[0].reactorDisarmedV5,undefined);
 });
+
+test("V6 journal records exact rescued and missing crew counts without implying fleet ownership",()=>{
+  const rescued={outcome:"extracted",shipFate:"spared",approach:"stealth",
+    dishonour:0,boardingCrewOutcomeV6:{
+      version:1,runId:"boarding-v6:voyage-v159-61:epine-ronce-grise",
+      plan:{version:1,method:"ship",team:"triad",memberIds:["karhek","saketh"]},
+      members:[{id:"karhek",status:"extracted",health:83,maxHealth:100},
+        {id:"saketh",status:"left-behind",health:98,maxHealth:120}],
+      extracted:["karhek"],leftBehind:["saketh"],injured:["karhek"],
+    }};
+  const saved=m.appendShipBoardingJournalV2(null,owner,event(61,rescued,8));
+  assert.ok(saved);
+  assert.equal(saved.entries[0].crewExtractedV6,1);
+  assert.equal(saved.entries[0].crewMissingV6,1);
+  assert.equal(saved.entries[0].fate,"spared");
+  assert.equal(m.inspectShipBoardingJournalV2(saved,owner).status,"valid");
+  const tooMany=structuredClone(saved);
+  tooMany.entries[0].crewExtractedV6=2;
+  assert.equal(m.inspectShipBoardingJournalV2(tooMany,owner).status,"invalid-save");
+  const oneSided=structuredClone(saved);
+  delete oneSided.entries[0].crewMissingV6;
+  assert.equal(m.inspectShipBoardingJournalV2(oneSided,owner).status,"invalid-save");
+  const historical=m.appendShipBoardingJournalV2(null,owner,event(62));
+  assert.equal(historical.entries[0].crewExtractedV6,undefined);
+});
