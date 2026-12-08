@@ -7066,7 +7066,7 @@ function renderGame(
        captive.x>state.cameraX+VIEW_WIDTH+120)continue;
     context.save();
     const cx=captive.x+captive.width/2;
-    context.globalAlpha=captive.status==="dead"?.35:1;
+    context.globalAlpha=captive.status==="dead" ? 0.35 : 1;
     context.fillStyle=captive.status==="restrained"?"#c5b48e":
       captive.status==="freed"?"#94cbb8":"#b95a50";
     context.beginPath();
