@@ -70,6 +70,39 @@ test("V10 a withheld captive never magically boards at the start of the return",
   assert.equal(atHatch.captivesV10[0].status,"restrained");
   assert.equal(atHatch.status,"running");
 });
+
+test("V10 a freed captive cannot run through a surviving guard and suffers a real armed reactor breach",()=>{
+  const state=escape(),world2=state.returnWorldV7;
+  const first=state.captivesV10[0];
+  const actor={...first,status:"freed",body:{...first.body,grounded:true}};
+  const player={...state.returnBodyV7,x:1650,y:504,grounded:true};
+  const guard={id:"surviving-guard",at:actor.body.x+actor.body.width/2+42,
+    status:"active",yV9:577,heightV9:94};
+  const input={dt:.1,progress:player.x+player.width/2,distance:state.distance,
+    elapsed:0,player,world:world2,release:false,carry:false,interact:false,
+    atHatch:false,leave:false,armed:false,contacts:[guard]};
+  let held=actor;
+  for(let i=0;i<20;i++)held=m.stepBoardingReturnCaptivesV10([held],input)[0];
+  assert.ok(held.body.x+held.body.width/2 <= guard.at-24+.01,
+    "a hostage cannot slip through a real living guard");
+  const released=m.stepBoardingReturnCaptivesV10([held],{
+    ...input,contacts:[{...guard,status:"repelled"}],
+  })[0];
+  assert.ok(released.body.x>=held.body.x);
+  const breach={id:"reactor-fire",from:held.body.x+held.body.width/2-20,
+    to:held.body.x+held.body.width/2+35,damagePerSecond:25};
+  const injured=m.stepBoardingReturnCaptivesV10([held],{
+    ...input,armed:true,contacts:[],breaches:[breach],sealedBreaches:[],
+    player:{...player,x:held.body.x},
+  })[0];
+  assert.ok(injured.health<held.health,"physically unresolved sabotage still hurts the prisoner");
+  const isolated=m.stepBoardingReturnCaptivesV10([held],{
+    ...input,armed:true,contacts:[],breaches:[breach],sealedBreaches:[breach.id],
+    player:{...player,x:held.body.x},
+  })[0];
+  assert.equal(isolated.health,held.health,"a genuinely sealed circuit does not inflict old leak damage");
+});
+
 test("V10 prisoner must be actually released and brought to the REAL airlock",()=>{
   const source=report(),state=escape(),captive=state.captivesV10[0];
   const physical=state.returnWorldV7;
