@@ -11,6 +11,7 @@ import { KNOWN_YOUNG_BLOOD_COMPANIONS_V1, KNOWN_YOUNG_BLOOD_DEFERRED_V1, knownYo
 import { HISTORICAL_YOUNG_BLOODS_V1, historicalYoungBloodV1, historicalYoungBloodGateV1 } from './systems/historicalYoungBloodsV1';
 import GalacticChronologyPanelV1 from './GalacticChronologyPanelV1';
 import { historicalCompanionDeadlinesV13 } from './systems/historicalCompanionDeadlinesV13';
+import { historicalFarewellScriptV1, historicalFarewellWindowV1 } from './systems/historicalFarewellsV1';
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
@@ -275,6 +276,10 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
     ? historicalCompanionDeadlinesV13(save).entries.find(entry => entry.id === definition.id) : null;
   const historicalLoyaltyClosedV13 = historicalDeadline?.state === 'archived' ||
     historicalDeadline?.state === 'pending-reconciliation';
+  const farewell=historicalFarewellScriptV1(definition.id);
+  const farewellRecord=state.historicalFarewellsV1?.find(record=>record.id===definition.id);
+  const farewellStep=farewell?.steps[farewellRecord?.choiceIds.length??0];
+  const farewellWindow=farewell?historicalFarewellWindowV1(save,farewell.id):null;
   const loyaltyContract = companionLoyaltyContractV1(definition.id);
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
@@ -312,6 +317,32 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
       {historicalDeadline.loyaltyPendingDebrief ? ' Le retour aux archives pour le débrief est prioritaire.' : ''}
       {historicalDeadline.nextArrivalCrossesThreshold ? ' La prochaine arrivée franchit la date de son film.' : ''}
     </p>}
+    {farewell && <section data-historical-farewell={farewell.id} className={styles.preparation}>
+      <strong>Adieux historiques : {farewell.title}</strong>
+      <p>Trois conversations originales du fan-game, aux archives avant la date du film.
+        Elles n'inventent ni survie alternative, ni objet, ni nouvelle animation certifiée 1:1.</p>
+      <p data-historical-farewell-progress={farewell.id}>
+        {farewellRecord?.choiceIds.length??0} / {farewell.steps.length} entretiens enregistrés.
+        {farewellRecord?.choiceIds.length===farewell.steps.length
+          ?" Adieux accomplis : le serment restera dans les archives après son départ."
+          : " Le chasseur doit être présent, disponible et libre de mission."}
+      </p>
+      {farewellStep && <>
+        <strong>{farewellStep.title}</strong>
+        <p>{farewellStep.description}</p>
+        <p>{farewellWindow?.reason}</p>
+        {farewellStep.choices.map(choice=><button type="button" key={choice.id}
+          data-historical-farewell-choice={farewell.id+':'+farewellStep.id+':'+choice.id}
+          disabled={!canDebrief||!farewellWindow?.available||historicalLoyaltyClosedV13}
+          onClick={()=>act({type:'historical-farewell-choice',id:farewell.id,
+            stepId:farewellStep.id,choiceId:choice.id})}>{choice.label}</button>)}
+        {(!canDebrief||!farewellWindow?.available) && !historicalLoyaltyClosedV13 &&
+          <button type="button" disabled={!ready} onClick={()=>navigate(loyaltyRoom)}>
+            Rejoindre les archives du clan pour les adieux
+          </button>}
+      </>}
+      {!farewellStep && <p>Ces conversations restent consultables après son départ, mais ne peuvent pas empêcher le film.</p>}
+    </section>}
     {knownYoungBlood && <>
       <figure className={styles.preview} data-known-young-blood-rig={knownYoungBlood.id}>
         <HunterRigPreview appearance={knownYoungBloodAppearanceV1(knownYoungBlood.id)}
