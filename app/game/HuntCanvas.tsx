@@ -13827,6 +13827,9 @@ export default function HuntCanvas({
                     clamp(game.player.health/game.player.maxHealth,0,1):1,
                   staminaRatio:game.player.maxStamina>0?
                     clamp(game.player.stamina/game.player.maxStamina,0,1):1,
+                  energyRatio:game.player.maxEnergy>0?
+                    clamp(game.player.energy/game.player.maxEnergy,0,1):1,
+                  cloaked:game.player.cloaked,
                 },
               ));
             }
