@@ -219,10 +219,13 @@ export function stepBoardingReturnCaptivesV10(
     return a;
   });
 }
+export interface BoardingCaptivesOutcomeV10 {
+  rescued:string[];missing:string[];dead:string[];
+}
 export function boardingCaptivesOutcomeV10(
   evidence:BoardingCaptiveWitnessV10|undefined,
   actors:readonly BoardingReturnCaptiveV10[]|undefined,safe:boolean,
-):{rescued:string[];missing:string[];dead:string[]}|undefined {
+):BoardingCaptivesOutcomeV10|undefined {
   if(!evidence)return undefined;
   if(!actors||actors.length!==evidence.actors.length ||
      actors.some((a,i)=>a.id!==evidence.actors[i].id))return undefined;
