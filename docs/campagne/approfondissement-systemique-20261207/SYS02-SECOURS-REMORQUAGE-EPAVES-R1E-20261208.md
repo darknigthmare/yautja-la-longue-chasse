@@ -1,7 +1,7 @@
 # SYS-02 R1E — Sauvetages interstellaires, remorquage, évacuation et épaves visitées
 
-**8 décembre 2026 — spécification de production, NON implémentée par ce dossier.**
-**À traiter après la validation de R1B, R1C et R1D-M ; préserver la sauvegarde V159, les droits V89/V161 et les systèmes de compagnons R2.**
+**8 décembre 2026 — spécification de la mission physique complète, NON implémentée par ce dossier.**
+**R1E-A code déjà une [console de triangulation et accusé de détresse radio](SYS02-CONSOLE-RADIO-SOS-R1E-A-20261208.md) sur PR #278. Cela ne déplace encore aucun secouriste, vaisseau, passager ni pièce.** À traiter pour les étapes physiques ultérieures, après validation de R1B/R1C/R1D-M, sans créer de nouvelle sauvegarde hors V159.
 
 ## 1. Objet : une détresse ne signifie pas un sauvetage
 
