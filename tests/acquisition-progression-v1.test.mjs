@@ -295,3 +295,29 @@ test('known Young Bloods are distinct individuals or alternate guest allies, nev
       'no known person has a shop price');
   }
 });
+
+
+test('V21 companion wardrobe is read-only provenance-aware metadata, not a new person or combat stat',()=>{
+  const save=fresh(), original=JSON.stringify(save);
+  const rows=profiles(save);
+  const cadet=entry(rows,'acolyte','cadet-sable');
+  const scope=cadet.stats.find(stat=>stat.id==='wardrobeV21Eligibility');
+  assert.match(scope.value,/Original.*accord de recrutement requis/);
+  assert.equal(scope.evidence,'runtime');
+  for(const key of ['wardrobeV21Dreads','wardrobeV21DreadTint','wardrobeV21ArmorTint','wardrobeV21LaserTint']){
+    const field=cadet.stats.find(s=>s.id===key);
+    assert.ok(field,key);
+    assert.equal(field.value,null,'no wardrobe is created by catalogue discovery');
+    assert.equal(field.evidence,'missing');
+  }
+  assert.equal(cadet.acquisition.find(route=>route.way==='shop').status,'non-ownership');
+  for(const id of ['phg-exalted-guest','avp-dark-guest']){
+    const guest=entry(rows,'companion',id);
+    assert.equal(guest.stats.find(s=>s.id==='wardrobeV21Eligibility')?.value,
+      'Tenue de continuité historique verrouillée');
+    assert.equal(guest.stats.find(s=>s.id==='wardrobeV21Dreads')?.value,null);
+    assert.equal(guest.owned,false);
+  }
+  assert.equal(JSON.stringify(save),original,'a readonly inspection cannot create a save sidecar');
+  assert.equal(new Set(rows.map(s=>s.kind+':'+s.id)).size,rows.length);
+});
