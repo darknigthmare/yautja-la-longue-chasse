@@ -128,3 +128,37 @@ test("V27 real HuntCanvas visual selects only equipped melee slot and exposes ta
   assert.doesNotMatch(native,/damage: attack\.damage \+ .*kit.*\.reach/,
     "a physical reach must not be used as damage, rank or extra XP");
 });
+
+
+test("V27.1 forbids a weapon stroke through another physical Yautja, even when downed",()=>{
+  const start={x:0,y:0},target={x:130,y:0};
+  const inLane={x:48,y:-32,width:48,height:64,status:"active"};
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[inLane]),false);
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[{...inLane,status:"downed"}]),false,
+    "a downed clan mate remains a body, not an intangible cover");
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[{...inLane,status:"left-behind"}]),false,
+    "a forgotten but still physical teammate must not be skewered");
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[{...inLane,status:"boarding"}]),true,
+    "an already departed/boarding actor does not trap other fighters forever");
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[{...inLane,status:"extracted"}]),true);
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[{...inLane,y:110}]),true);
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[{...inLane,x:-130}]),true);
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[{...inLane,x:160}]),true);
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[]),true);
+  assert.equal(kit.companionMeleeCorridorClearV271({x:NaN,y:0},target,[]),false);
+  assert.equal(kit.companionMeleeCorridorClearV271(start,target,[{...inLane,width:Infinity}]),false);
+});
+
+test("V27.1 real squad cannot strike through a partner's standing body, but can after physical clearance",()=>{
+  const t=trial();
+  t.actor.order="follow";
+  t.actor.attackCooldown=0;
+  Object.assign(t.partner,{x:570,y:t.actor.y,order:"hold",status:"active",health:90});
+  assert.equal(t.step().length,0,"standing partner inside spear lane prevents the attack");
+  assert.equal(t.partner.health,90,"no fictional friendly-fire damage is applied");
+  t.partner.x=1900;
+  t.actor.attackCooldown=0;
+  const accepted=t.step();
+  assert.equal(accepted.length,1,"once the partner is physically out of the corridor the hit is allowed");
+  assert.equal(accepted[0].enemyId,t.enemy.id);
+});
