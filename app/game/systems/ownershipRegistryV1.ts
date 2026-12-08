@@ -113,7 +113,8 @@ export function ownershipRegistryV1(save: SaveGame): readonly OwnershipRowV1[] {
   const machines = inspectMobilityLedger(save.mobilityV1, save.createdAt);
   if (machines.status === "valid") for (const machine of machines.state!.owned) {
     const name = mobilityDefinition(machine.id)?.name ?? machine.id;
-    const deployed = machines.state?.active?.modelId === machine.id && !machines.state.active.loaned;
+    const deployed = machines.state?.active?.modelId === machine.id &&
+      !machines.state.active.loaned && !machines.state.active.chassisIdV21;
     const state = deployed ? "En sortie" : machine.condition < 25 || machine.energy < 10
       ? "Entretien nécessaire" : "Au garage";
     const origin = machine.acquiredBy === "purchase" ? "Achat enregistré aux Forges" :
