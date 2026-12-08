@@ -398,6 +398,13 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
           {result.shipFate && <div><dt>Sort du bâtiment</dt><dd>{fate}</dd></div>}
           {result.escapeSeconds !== undefined &&
             <div><dt>Fuite sous chrono</dt><dd>{result.escapeSeconds} s · protection {result.escapeIntegrity}%</dd></div>}
+          {result.boardingCaptivesOutcomeV10 && <div data-boarding-captives-outcome-v10>
+            <dt>Vie prisonnière présente sur cette coque</dt>
+            <dd>{result.boardingCaptivesOutcomeV10.rescued.length} captif(s) véritablement embarqué(s)
+              · {result.boardingCaptivesOutcomeV10.missing.length} laissé(s) ou non localisé(s)
+              · {result.boardingCaptivesOutcomeV10.dead.length} mort(s) confirmé(s)
+            </dd>
+          </div>}
           {result.boardingCrewOutcomeV6 && <div data-boarding-crew-outcome-v6>
             <dt>Acolytes physiquement évacués</dt>
             <dd>{result.boardingCrewOutcomeV6.extracted.length} embarqués ·
