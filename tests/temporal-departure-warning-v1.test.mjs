@@ -165,6 +165,33 @@ test('paid quarters and companions deployed on a mission block the time jump bef
    ready,temporal.temporalDepartureWarningV1(ready,1987)),null);
 });
 
+test('departure alert names unfinished farewell interviews, but preserves completed memories',()=>{
+  const base=withHistoricalCompanion(campaign(19),'avp-celtic-pre2004');
+  const first=temporal.temporalDepartureWarningV1(base,2004);
+  assert.ok(first);
+  assert.equal(first.companions[0].farewellTotal,3);
+  assert.equal(first.companions[0].farewellCompleted,0);
+  const withRecord={...base,companionResidence:{...base.companionResidence,
+    historicalFarewellsV1:[{id:'avp-celtic-pre2004',yearAtFirstChoice:2003,
+      choiceIds:['respect','respect']}]}};
+  assert.equal(residence.inspectCompanionResidence(withRecord.companionResidence,OWNER).status,'valid');
+  const second=temporal.temporalDepartureWarningV1(withRecord,2004);
+  assert.equal(second.companions[0].farewellCompleted,2);
+  assert.equal(second.companions[0].farewellTotal,3);
+  assert.equal(second.companions[0].id,first.companions[0].id);
+  const tripId='voyage-v159-20';
+  assert.deepEqual(temporal.temporalConsentForTripV1(second,tripId),
+    temporal.temporalConsentForTripV1(first,tripId),
+    'memoir dialogue progress changes no film actor identity or film permission');
+  const gameDialog=readFileSync(new URL('../app/game/TemporalDepartureDialogV1.tsx',import.meta.url),'utf8');
+  assert.match(gameDialog,/data-temporal-farewell-progress/);
+  const chronoPanel=readFileSync(new URL('../app/game/GalacticChronologyPanelV1.tsx',import.meta.url),'utf8');
+  assert.match(chronoPanel,/farewellCompleted/);
+  const residentPanel=readFileSync(new URL('../app/game/CompanionResidencePanel.tsx',import.meta.url),'utf8');
+  assert.match(residentPanel,/data-historical-farewell-choice/);
+  assert.match(residentPanel,/historicalFarewellWindowV1/);
+});
+
 test('visible game dialog provides reversible confirmation and names affected companions',()=>{
  const code=readFileSync(new URL('../app/game/TemporalDepartureDialogV1.tsx',import.meta.url),'utf8');
  const game=readFileSync(new URL('../app/game/GameClient.tsx',import.meta.url),'utf8');
