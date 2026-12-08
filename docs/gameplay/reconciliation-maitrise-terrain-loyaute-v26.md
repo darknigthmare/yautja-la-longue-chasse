@@ -80,3 +80,17 @@ Ces valeurs sont un **équilibrage original du jeu**, non des statistiques étab
 - **QA obligatoire avant fusion :** typecheck, lint, test des six contrats, combat, anciennes sauvegardes, extraction, tests de départ historique, recette visuelle en navigateur, statut GitHub Actions sur le SHA définitif. Un workflow queued/pending/cancelled ne vaut pas une validation.
 
 **Livré dans cette tranche :** une réconciliation de gameplay **raccordée dans le code** et vérifiable par des tests. **Non livré :** fusion dans main, Vercel, voix, cinématiques, sprites modulaires UHD 1:1 ou certifications artistiques.
+
+
+## V26.1 — Validation unique de la maîtrise de terrain V22 et de la loyauté
+
+L'audit du raccord a identifié un risque résiduel : la V26 vérifiait les six reçus de loyauté, mais GameClient transmettait encore les **reçus de maîtrise de terrain V22 bruts** séparément à HuntCanvas. Ces reçus sont déjà bien normalisés par le moteur de campagne ; néanmoins, deux sources de préflight différentes pouvaient attribuer des chiffres à des équipages différents en cas de sauvegarde incohérente.
+
+**Correction codée :**
+- verifiedLoyaltyCombatForHuntV26 retourne désormais à la fois les candidats de loyauté **et les fieldRecords V22**, filtrés pour **les mêmes deux individus physiques**, le même vaisseau, les mêmes alcôves, la même mission et les mêmes statuts de disponibilité.
+- La vraie vérification passe par inspectCompanionResidence, evaluateCompanionResidenceCampaign, isCompanionMasteryEligibleV22 et validCompanionMasteryRecordV22 ; aucune copie libre de l'XP d'un personnage historique vers un jeune chasseur.
+- GameClient **ne transmet plus** directement le tableau raw masteryV22. HuntCanvas choisit les reçus attestés de la projection V26, puis fige les bonus V22 et V26 à la même ouverture de chasse. Ses anciens props restent compatibles pour les autres consommateurs, sans régression de la sauvegarde native.
+- **Important :** une maîtrise de terrain peut être gagnée **sans avoir accepté l'histoire personnelle de loyauté**. Ce droit a été conservé explicitement : le filtre V22 valide un chasseur original extrait vivant **même si son arc de six quêtes n'a pas encore été commencé**. Il n'obtient alors aucun bonus de loyauté ni serment.
+- Les tests V26 vérifient le scénario « expérience de terrain sans arc de loyauté », le même duo lors de la reprise, la conservation import/export, l'exclusion d'un score falsifié et le refus d'une coque différente.
+
+La source de la valeur combinée est donc cohérente au lancement : **V22 = maitrise de terrain validée ; V26 = loyauté validée ; V25.1 = plafond de dégâts réel**. Aucun XP, grade, équipement, ressource ou PNJ n'est créé par cette projection.
