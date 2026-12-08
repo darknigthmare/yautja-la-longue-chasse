@@ -15,6 +15,8 @@ import { historicalFarewellScriptV1, historicalFarewellWindowV1 } from './system
 import { historicalLegacyConnectionV1 } from './systems/historicalLegacyConnectionsV1';
 import { companionLoyaltyContractV1, loyaltyChapterForV1, loyaltyExperienceV1, loyaltyCooperationLevelV1 } from './systems/companionLoyaltyContractsV1';
 import { loyaltyMasteryReadoutV26 } from './systems/companionLoyaltyMasteryBridgeV26';
+import { companionCloseCombatKitV27, companionCloseCombatLabelV27 } from './systems/companionCloseCombatV27';
+import { expeditionMember, EXPEDITION_MEMBER_ATTACK, EXPEDITION_MEMBER_HEALTH } from './systems/planetInsertion';
 import { COMPANION_QUARTER_ART } from './companionQuarterArt';
 import { SHIP_INTERIOR_25D_ROOMS, type ShipInterior25dRoomId } from './systems/shipInterior25d';
 import { CLAN_SHIP_INTERIOR_ROOMS } from './systems/clanShipInterior';
@@ -308,6 +310,11 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   const loyaltyContract = companionLoyaltyContractV1(definition.id);
   const loyalty = state.loyalty?.find(entry => entry.id === definition.id);
   const loyaltyChapter = loyalty ? loyaltyChapterForV1(loyalty) : null;
+  const fieldIdentityV27=expeditionMember(definition.id);
+  const approachKitV27=fieldIdentityV27
+    ? companionCloseCombatKitV27(fieldIdentityV27.id,"follow") : null;
+  const holdKitV27=fieldIdentityV27
+    ? companionCloseCombatKitV27(fieldIdentityV27.id,"hold") : null;
   const mastery = isCompanionMasteryEligibleV22(definition.id)
     ? companionMasterySnapshotV22(definition.id, companionMasteryRecordForV22(state, definition.id))
     : null;
@@ -328,6 +335,21 @@ function ResidentCard({ definition, member, state, controlled, site, stationId, 
   return <article className={styles.card} data-companion-member={definition.id} data-companion-availability={availability}>
     <header className={styles.cardHeading}><div><span className={styles.eyebrow}>{definition.role}</span><h5>{definition.name}</h5></div><span className={styles.badge}>{deployment ? 'En mission' : availabilityLabel[availability]}</span></header>
     <dl className={styles.facts}><div><dt>Affectation</dt><dd>{assignment}</dd></div><div><dt>Quartier</dt><dd>{member?.installation ? definition.moduleLabel : 'Aucune installation personnelle'}</dd></div></dl>
+    {fieldIdentityV27 && approachKitV27 && holdKitV27 && <section
+      className={styles.preparation} data-companion-kit-v27={fieldIdentityV27.id}>
+      <strong>Équipement de mêlée réellement déclaré</strong>
+      <p>Statistiques de terrain propres à ce Yautja :
+        {' '}{EXPEDITION_MEMBER_HEALTH[fieldIdentityV27.id]} PV ;
+        {' '}{EXPEDITION_MEMBER_ATTACK[fieldIdentityV27.id].damage} dégâts de base ;
+        {' '}{EXPEDITION_MEMBER_ATTACK[fieldIdentityV27.id].cooldown} s entre frappes avant maîtrise.</p>
+      <p>Suivre / Couvrir : {companionCloseCombatLabelV27(approachKitV27)}
+        {' '}({approachKitV27.reach} unités de portée physique).
+        {' '}Tenir / Regrouper : {companionCloseCombatLabelV27(holdKitV27)}
+        {' '}({holdKitV27.reach} unités).</p>
+      <p>Choix déterminé uniquement par les deux armes du personnage.
+        Armes signatures, masques, projectiles et techniques des films non transférés ;
+        aucun nouveau sprite 1:1, achat, XP ou rang accordé par ce panneau.</p>
+    </section>}
     {mastery && <section className={styles.preparation} data-companion-mastery-v22={definition.id}>
       <strong>Maîtrise personnelle · niveau {mastery.level} / {MASTERY_V22_LEVEL_CAP}</strong>
       <p>{mastery.xp} XP de terrain, {mastery.hunts} chasses terminées avec extraction vivante.
