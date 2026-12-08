@@ -105,8 +105,8 @@ export function customizationAssetQueueV22(): readonly CustomizationArtTaskV22[]
     for (const part of actor.parts) {
       for (const view of CUSTOMIZATION_VIEWS_V22) {
         const ready = Boolean(part.sourceAssetPath && part.sourceScale &&
-          part.sourcePerspective && Number.isFinite(part.pivotX) &&
-          Number.isFinite(part.pivotY) && part.frameCount > 0);
+          part.sourcePerspective && typeof part.pivotX === "number" && Number.isFinite(part.pivotX) &&
+          typeof part.pivotY === "number" && Number.isFinite(part.pivotY) && part.frameCount > 0);
         add("companion", actor.actorId, actor.actorId, "piece", "P0",
           ready ? "technical-review" : "sprite-production",
           "Separate part: " + part.id + " / attach " + part.attachment, view, source,
