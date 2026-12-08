@@ -13,6 +13,10 @@ import {
   actRescueHomingR1E, inspectRescueHomingR1E,
   type RescueCrewProofR1E, type RescueHomingOrderR1E, type RescueHomingRecordR1E,
 } from './spaceRescueHomingR1E';
+import {
+  actRescueSortieR1EB, inspectRescueSortieR1EB, RESCUE_SORTIE_PRICE_R1EB,
+  type RescueSortieRecordR1EB, type RescueSortieOrderR1EB,
+} from './spaceRescueSortieR1EB';
 import { activeW3S18RoutePost, type W3S18RoutePost } from './w3S18RoutePost';
 import { commitOrbitalSignalV175, readOrbitalSignalJournalV175, type OrbitalSignalObservationV175, type OrbitalSignalReceiptV175 } from './orbitalSignalsV175';
 
@@ -272,6 +276,8 @@ export interface SpaceRoutesStateV159 {
   distressLogR1C?: SpaceDistressSignalR1C[];
   /** Radio course replayed from input orders and bound to the exact SOS. */
   rescueHomingLogR1E?: RescueHomingRecordR1E[];
+  /** Original cutter: paid reservation, manually flown legs, never an extraction. */
+  rescueSortieLogR1EB?: RescueSortieRecordR1EB[];
   /** Explicit approval for the next departure from the real W3-S18 post. */
   w3S18Passage?: W3S18PassageAgreementV159;
   orbitalSignals?: OrbitalSignalReceiptV175[];
@@ -346,7 +352,8 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
         ...(Object.hasOwn(raw, 'hullConditionsR1C') ? ['hullConditionsR1C'] : []),
         ...(Object.hasOwn(raw, 'shipHullSuppliesR1D') ? ['shipHullSuppliesR1D'] : []),
         ...(Object.hasOwn(raw, 'distressLogR1C') ? ['distressLogR1C'] : []),
-        ...(Object.hasOwn(raw, 'rescueHomingLogR1E') ? ['rescueHomingLogR1E'] : [])]) ||
+        ...(Object.hasOwn(raw, 'rescueHomingLogR1E') ? ['rescueHomingLogR1E'] : []),
+        ...(Object.hasOwn(raw, 'rescueSortieLogR1EB') ? ['rescueSortieLogR1EB'] : [])]) ||
       raw.version !== 1 || typeof ownerCreatedAt !== 'string' || raw.ownerCreatedAt !== ownerCreatedAt ||
       !count(raw.tripSequence) || !knownSystem(raw.currentSystemId) ||
       !Array.isArray(raw.incidentLog) || raw.incidentLog.length > LOG_LIMIT ||
@@ -521,6 +528,30 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     if (distressLogR1C.some(signal=>signal.status==='relay-acknowledged' &&
       !rescueHomingLogR1E.some(entry=>entry.tripId===signal.tripId))) return invalid;
   } else if (distressLogR1C.some(signal=>signal.status==='relay-acknowledged')) return invalid;
+  const rescueSortieLogR1EB: RescueSortieRecordR1EB[] = [];
+  if (Object.hasOwn(raw, 'rescueSortieLogR1EB')) {
+    if (!Array.isArray(raw.rescueSortieLogR1EB) ||
+      raw.rescueSortieLogR1EB.length > LOG_LIMIT ||
+      !Object.hasOwn(raw, 'rescueHomingLogR1E')) return invalid;
+    for (const entry of raw.rescueSortieLogR1EB) {
+      if (!record(entry)) return invalid;
+      const signal = distressLogR1C.find(item => item.tripId === entry.tripId);
+      const radio = rescueHomingLogR1E.find(item => item.tripId === entry.tripId);
+      const acknowledgment = radio ? inspectRescueHomingR1E(radio, ownerCreatedAt).readout : null;
+      if (!signal || !tripIdValid(signal.tripId) || !radio || acknowledgment?.phase !== 'acknowledged' ||
+        !acknowledgment.proof) return invalid;
+      const inspected = inspectRescueSortieR1EB(entry, {
+        ownerCreatedAt, tripId: signal.tripId, routeId: signal.routeId,
+        hullInstanceId: signal.hullInstanceId, atLeg: signal.atLeg,
+        sourceSystemId: signal.originSystemId,
+      }, acknowledgment.proof);
+      if (!inspected.record || !inspected.readout ||
+        rescueSortieLogR1EB.some(item => item.tripId === signal.tripId) ||
+        (inspected.readout.phase !== 'closed-no-extraction' &&
+          trip?.tripId !== signal.tripId)) return invalid;
+      rescueSortieLogR1EB.push(inspected.record);
+    }
+  }
   // A resolved incident of the active trip is logged exactly once.
   if (trip?.incident?.option !== null && trip?.incident && !incidentLog.some(item =>
     item.tripId === trip!.tripId && item.incidentId === trip!.incident!.incidentId && item.option === trip!.incident!.option)) return invalid;
@@ -532,6 +563,7 @@ export function inspectSpaceRoutesV159(raw: unknown, ownerCreatedAt: string): {
     ...(shipHullSuppliesR1D ? { shipHullSuppliesR1D } : {}),
     ...(Object.hasOwn(raw, 'distressLogR1C') ? { distressLogR1C } : {}),
     ...(Object.hasOwn(raw, 'rescueHomingLogR1E') ? { rescueHomingLogR1E } : {}),
+    ...(Object.hasOwn(raw, 'rescueSortieLogR1EB') ? { rescueSortieLogR1EB } : {}),
     ...(w3S18Passage ? { w3S18Passage } : {}), ...(orbitalSignals ? { orbitalSignals } : {}),
   } };
 }
@@ -618,15 +650,20 @@ export type SpaceRoutesActionV159 =
   | { kind: 'hull-diagnose' | 'hull-stabilize' | 'send-distress' | 'install-hull-kit' }
   | { kind: 'rescue-homing'; command:'turn'|'band'; direction:-1|1 }
   | { kind: 'rescue-homing'; command:'scan'|'transmit'|'request-clan'|'reset' }
+  | { kind: 'rescue-sortie'; command:RescueSortieOrderR1EB['kind'] }
   | { kind: 'orbital-act'; signalId: string; flightHull: ShipId; observation: OrbitalSignalObservationV175 };
 export interface SpaceRoutesResultV159 {
   accepted: boolean; changed: boolean; state: SpaceRoutesStateV159 | null; message: string;
   arrivedAt?: string; incidentTriggered?: SpaceIncidentIdV159; withdrawnTo?: string;
+  /** An atomic debit of the real clan-marks balance, only when reserving. */
+  clanMarksAfterRescueR1EB?: number;
 }
 export interface SpaceRoutesContextV159 {
   ownerCreatedAt: string; ship: SpacePersonalShipV159;
   /** Read from existing clan operations and companion residence, never UI-supplied. */
   rescueCrewProof?: RescueCrewProofR1E | null;
+  /** Real balance from the campaign profile, not a balance generated by this subsystem. */
+  clanMarks?: number;
 }
 
 /** L’incident attend une réponse à cette étape : le trajet ne peut pas continuer. */
@@ -760,6 +797,48 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       acknowledged:'Réponse radio du clan enregistrée ; aucune navette ni évacuation encore constatée'};
     return {accepted:true,changed:true,state,message:phases[updated.readout.phase]};
   }
+  if (action.kind === 'rescue-sortie') {
+    const signal = state.distressLogR1C?.find(entry => entry.tripId === trip.tripId);
+    const radio = state.rescueHomingLogR1E?.find(entry => entry.tripId === trip.tripId);
+    const acknowledgement = radio ? inspectRescueHomingR1E(radio, context.ownerCreatedAt).readout : null;
+    if (!signal || !trip.distressR1C || !radio ||
+      acknowledgement?.phase !== 'acknowledged' || !acknowledgement.proof ||
+      signal.status !== 'relay-acknowledged' ||
+      signal.hullInstanceId !== trip.distressR1C.hullInstanceId ||
+      !context.ship.owned || context.ship.docked ||
+      context.ship.instanceId !== signal.hullInstanceId ||
+      context.ship.shipId !== trip.manifest.shipId)
+      return deny('La sortie exige le SOS du voyage, son accusé clanique et la coque réellement possédée.');
+    const origin = {ownerCreatedAt:context.ownerCreatedAt, tripId:signal.tripId,
+      routeId:signal.routeId, hullInstanceId:signal.hullInstanceId,
+      atLeg:signal.atLeg,sourceSystemId:signal.originSystemId};
+    const current = state.rescueSortieLogR1EB?.find(entry => entry.tripId === signal.tripId) ?? null;
+    if (action.command === 'reserve') {
+      if (current || trip.returnV1 || !context.rescueCrewProof)
+        return deny('Le départ du cotre exige trois postes disponibles et aucun retour déjà engagé.');
+      if (!Number.isSafeInteger(context.clanMarks) ||
+        Number(context.clanMarks) < RESCUE_SORTIE_PRICE_R1EB)
+        return deny('Réserve de marques insuffisante pour carburant et préparation du cotre de secours.');
+    } else if (!current) return deny('Aucun cotre réservé sur ce signal.');
+    const command:RescueSortieOrderR1EB = action.command === 'reserve'
+      ? {kind:'reserve',proof:context.rescueCrewProof!}
+      : {kind:action.command};
+    const result = actRescueSortieR1EB(current,origin,acknowledgement.proof,command);
+    if (!result) return deny('Ordre de sortie invalide, équipage non prouvé ou trajet déjà terminé.');
+    state.rescueSortieLogR1EB = [...(state.rescueSortieLogR1EB ?? [])
+      .filter(entry => entry.tripId !== trip.tripId), result.record].slice(-LOG_LIMIT);
+    const steps:Record<string,string> = {
+      prepared:'Cotre original réservé : équipage confirmé et carburant préparé ; aucun décollage encore réalisé.',
+      outbound:'Sortie en cours : chaque segment de vol consomme une unité de carburant.',
+      'on-station':'Le cotre atteint la zone radio. Aucun arrimage ni transfert physique de passager n’est encore implémenté.',
+      inbound:'Rappel engagé : le cotre doit encore parcourir les segments de retour.',
+      'closed-no-extraction':'Cotre revenu au point de départ, sans évacuation ni remorquage.',
+    };
+    return {accepted:true,changed:true,state,message:steps[result.readout.phase] +
+      ' Réserve actuelle : ' + result.readout.fuelRemaining + '/' + result.readout.fuelLoaded + '.',
+      ...(action.command === 'reserve'
+        ? {clanMarksAfterRescueR1EB:Number(context.clanMarks) - RESCUE_SORTIE_PRICE_R1EB} : {})};
+  }
   if (action.kind === 'send-distress') {
     if (!hull || hull.integrityPercent > 15 || context.ship.docked || trip.distressR1C)
       return deny('Balise de détresse indisponible, déjà transmise ou coque incorrecte.');
@@ -772,6 +851,22 @@ export function actSpaceRoutesV159(raw: unknown, action: SpaceRoutesActionV159, 
       'Balise de détresse enregistrée sur cette route. Aucun secours, transfert de passagers ou réparation n’est encore confirmé.' };
   }
 
+  // A launched sortie cannot be silently erased by moving the player's ship.
+  const activeSortie = state.rescueSortieLogR1EB?.find(entry => entry.tripId === trip.tripId);
+  if (activeSortie) {
+    const radio = state.rescueHomingLogR1E?.find(entry => entry.tripId === trip.tripId);
+    const ack = radio ? inspectRescueHomingR1E(radio, context.ownerCreatedAt).readout?.proof : null;
+    const signal = state.distressLogR1C?.find(entry => entry.tripId === trip.tripId);
+    const sortie = ack && signal ? inspectRescueSortieR1EB(activeSortie, {
+      ownerCreatedAt:context.ownerCreatedAt,tripId:signal.tripId,routeId:signal.routeId,
+      hullInstanceId:signal.hullInstanceId,atLeg:signal.atLeg,
+      sourceSystemId:signal.originSystemId,
+    },ack).readout : null;
+    if (sortie?.phase !== 'closed-no-extraction' && (action.kind === 'advance' ||
+      action.kind === 'begin-return' || action.kind === 'cancel-before-movement' ||
+      action.kind.startsWith('return-')))
+      return deny('Une sortie de secours est en vol : ramenez d’abord le cotre à son origine sans effacer son équipage.');
+  }
   // SYS-02 R1B — une route engagée se retire par ses segments parcourus.
   // Pas d'arrivée à la destination initiale, pas de prime et pas de nouveau voyage.
   const returnLog = (outcome: SpaceRouteRetreatRecordV1['outcome'], legsRecovered: number, setbacks: number) => {
