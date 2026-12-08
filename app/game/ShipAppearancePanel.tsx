@@ -23,10 +23,12 @@ export function ShipBanner({ color, className }: { color: string; className?: st
 }
 
 export default function ShipAppearancePanel({
-  shipId, savedPaint = ORIGINAL_SHIP_PAINT, disabled, onApply,
+  shipId, savedPaint = ORIGINAL_SHIP_PAINT, physicallyOwned=false, disabled, onApply,
 }: {
   shipId: ShipId;
   savedPaint?: ShipPaint;
+  /** True only when the V161 shipyard authority confirms this physical hull. */
+  physicallyOwned?: boolean;
   disabled?: boolean;
   onApply: (expected: ShipPaint, draft: ShipPaint) => boolean;
 }) {
@@ -37,8 +39,12 @@ export default function ShipAppearancePanel({
   const ship = shipForId(shipId);
   return (
     <section className={styles.panel} data-ship-appearance-panel={shipId} aria-labelledby={headingId}>
-      <h3 id={headingId}>Livrée du vaisseau actif</h3>
-      <p>{ship.shortName}</p>
+      <h3 id={headingId}>{physicallyOwned
+        ? "Livrée de la coque personnelle immatriculée"
+        : "Livrée du modèle de vaisseau · aperçu"}</h3>
+      <p>{ship.shortName}. {physicallyOwned
+        ? "La personnalisation est attachée à la coque réellement acquise, pas au catalogue entier."
+        : "Une prévisualisation de modèle ne constitue ni acquisition ni reçu de propriété."}</p>
       <div className={styles.preview} aria-label="Aperçu de la livrée">
         <ShipHullImage src={shipTopAssetPath(shipId)} alt={"Vue de dessus de " + ship.name} paint={draft.hull} />
         {draft.banner && <ShipBanner color={draft.banner} />}
