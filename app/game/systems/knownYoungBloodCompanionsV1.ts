@@ -867,7 +867,10 @@ export function knownYoungBloodGateV1(save:CandidateSaveV1,id:KnownYoungBloodIdV
   const earned=save.profile.acquiredRankIdV166??save.profile.rankId;
   if(rankIndexV166(earned)<rankIndexV166(profile.requiredRank as RankId))return "Rang "+profile.requiredRank+" reconnu requis pour la rencontre.";
   if(save.profile.honor<profile.minimumHonor)return "Honneur de chasse insuffisant (minimum "+profile.minimumHonor+").";
-  if(!profile.allowedJustice.some(value=>value===save.justice.declaration))return "Un mandat reconnu est nécessaire ; la voie Bad Blood exige un autre contrat.";
+  if(!profile.allowedJustice.some(value=>value===save.justice.declaration))
+    return profile.allowedJustice.some(status=>status==="bad-blood")
+      ? "Cette mémoire est réservée à la voie Bad Blood, après des missions de clan renégat véritables."
+      : "Ce chasseur refuse le statut judiciaire actuel : accusation, exil et Bad Blood sont des situations différentes.";
   if(save.warpEpochsV165?.activeWarpTripId)return "Termine et referme le voyage temporel avant de signer un accord hors de cette branche.";
   for(const missionId of profile.requiredMissionIds)if(save.missionProgress[missionId]?.status!=="completed")
     return "Chasse préalable non achevée : "+missionId+".";
