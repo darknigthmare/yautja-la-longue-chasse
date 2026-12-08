@@ -3,6 +3,10 @@
 .panel[open] > summary { border-bottom: 1px solid rgba(180,161,106,.32); }
 .content { padding: 12px; display: grid; gap: 12px; min-width: 0; }
 .content p { font-size: 11px; line-height: 1.65; color: #bbcbc6; margin: 0; }
+.rigControls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,210px),1fr)); gap: 12px; padding: 8px; border: 1px solid rgba(133,167,152,.3); border-radius: 4px; background: rgba(15,35,34,.5); }
+.rigControls label { display: grid; gap: 6px; color: #e2dcc7; font-size: 11px; }
+.rigControls select { color: #eaece1; background: #1b3234; border: 1px solid #536e67; border-radius: 4px; min-height: 36px; font: inherit; padding: 6px; }
+.rigControls input[type="range"] { width: 100%; accent-color: #a4d5ba; min-height: 24px; }
 .previews { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
 .previews figure { border: 1px solid rgba(131,171,159,.28); min-height: 205px; margin: 0; padding: 10px 6px; border-radius: 4px; background: #10191c; text-align: center; display: grid; justify-items: center; align-content: center; gap: 7px; }
 .previews figcaption { color: #b7c8bc; font-size: 10px; }
