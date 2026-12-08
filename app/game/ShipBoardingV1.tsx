@@ -163,8 +163,9 @@ export function ShipBoardingV1(props: ShipBoardingV1Props) {
       setResult({ ...base, approach: effectiveApproach,
         ...(base.boardingCaptivesWitnessV10 ? {
           boardingCaptivesOutcomeV10:{
-            rescued:[],missing:base.boardingCaptivesWitnessV10.actors.map(a=>a.id),
-            dead:[],
+            rescued:[],
+            missing:base.boardingCaptivesWitnessV10.actors.filter(a=>a.status!=="dead").map(a=>a.id),
+            dead:base.boardingCaptivesWitnessV10.actors.filter(a=>a.status==="dead").map(a=>a.id),
           },
         } : {}),
         ...(base.boardingCrewWitnessV6
